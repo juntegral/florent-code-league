@@ -1,0 +1,54 @@
+{
+ "declaration": "001",
+ "per_opponent": [
+  {
+   "opponent": "starter",
+   "verdict": "W",
+   "valid": 20,
+   "n_registered": 20,
+   "mean": 1.0,
+   "se": 0.0,
+   "min_detectable": 0.0,
+   "per_map": {
+    "S1": 1.0,
+    "S2": 1.0,
+    "S3": 1.0,
+    "S4": 1.0,
+    "S5": 1.0
+   },
+   "clusters": 5,
+   "pos_clusters": 5,
+   "neg_clusters": 0,
+   "runs": 40,
+   "failed_pairs": 0
+  },
+  {
+   "opponent": "rush",
+   "verdict": "W",
+   "valid": 20,
+   "n_registered": 20,
+   "mean": 1.0,
+   "se": 0.0,
+   "min_detectable": 0.0,
+   "per_map": {
+    "S1": 1.0,
+    "S2": 1.0,
+    "S3": 1.0,
+    "S4": 1.0,
+    "S5": 1.0
+   },
+   "clusters": 5,
+   "pos_clusters": 5,
+   "neg_clusters": 0,
+   "runs": 40,
+   "failed_pairs": 0
+  }
+ ],
+ "overall": {
+  "mean_of_means": 1.0,
+  "worst": "starter",
+  "worst_mean": 1.0
+ },
+ "runs": 80,
+ "failed_pairs": 0
+}
