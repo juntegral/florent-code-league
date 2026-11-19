@@ -125,6 +125,13 @@ class HeaderTest(unittest.TestCase):
                 run = matchrun.run_game(dict(a=V1, b=ST, map=m, seed=900))
                 self.assertEqual(run["exit"], 0)
                 h = decode.decode(run["replay"])["header"]
+                if mp.get("pit") and not any("5" in "".join(str(t) for t in r.get("tiles", [])) for r in mp["rows"]):
+                    # an old-format pit map: the engine widens it by the pit width when it loads it (proto comment on Pit.at)
+                    self.assertEqual((h["width"], h["height"]), (mp["width"] + mp["pit"]["width"], mp["height"]))
+                    self.assertEqual((h["game_mode"], h["pit"]), (mp.get("game_mode", 0), mp.get("pit")))
+                    PROBE_ROWS.append("header of %s: map file %dx%d without void tiles + pit %s -> replay %dx%d (widened by the pit width, as the Pit comment says); game_mode and pit equal" % (
+                        m, mp["width"], mp["height"], mp["pit"], h["width"], h["height"]))
+                    continue
                 self.assertEqual((h["width"], h["height"]), (mp["width"], mp["height"]))
                 self.assertEqual(h["rows"], ["".join(str(t) for t in r.get("tiles", [])) for r in mp["rows"]])
                 self.assertEqual(sorted((c["id"], c["team"], tuple(c["pos"])) for c in h["cores"]),
@@ -132,6 +139,44 @@ class HeaderTest(unittest.TestCase):
                 self.assertEqual(h["game_mode"], mp.get("game_mode", 0))
                 self.assertEqual(h["pit"], mp.get("pit"))
                 PROBE_ROWS.append("header of %s equals the map file (size, rows, cores, game_mode=%s, pit=%s)" % (m, h["game_mode"], h["pit"]))
+
+
+SERVER_GAMES = [  # (replay file, match id, game number): read-only server data; maps are not scoring maps
+    ("ladder_innovex_g1.replay26", "983a67d2-f65a-4d7a-b72a-6bc833eadeb5", 1),
+    ("top_g1.replay26", "7c86ed3c-8810-4396-8775-c58f61f0696c", 1)]
+
+
+class PreServerReplayTest(unittest.TestCase):  # named so that it runs before ResultMatchTest, which writes the check file
+    """Server replays (folder in env FLORENT_SERVER_REPLAYS): winner side, win condition and rounds must equal `fcode match info <id> --json`
+    (games[].winnerSide, winCondition, turnsPlayed). There is no `fcode run` result for them, so the numbers are not compared."""
+
+    def test_server_games(self):
+        folder = os.environ.get("FLORENT_SERVER_REPLAYS")
+        if not folder:
+            self.skipTest("FLORENT_SERVER_REPLAYS not set")
+        for fn, mid, num in SERVER_GAMES:
+            path = os.path.join(folder, fn)
+            if not os.path.exists(path):
+                self.skipTest(path + " missing")
+            with self.subTest(replay=fn):
+                p = subprocess.run([matchrun.FCODE, "match", "info", mid, "--json"], cwd=ROOT, capture_output=True, text=True)
+                if p.returncode != 0:
+                    self.skipTest("fcode match info unavailable: " + p.stderr[-100:])
+                info = json.loads(p.stdout)
+                game = [g for g in info["games"] if g["gameNumber"] == num][0]
+                with open(os.path.join(ROOT, "harness", "pool_split.json")) as f:
+                    scoring = json.load(f)["split"]["score"]   # names only, to refuse scoring maps
+                self.assertNotIn(game["mapName"], scoring)
+                d = decode.decode(path)
+                self.assertEqual(d["result"]["winner"], game["winnerSide"].upper())
+                self.assertEqual(d["result"]["win_condition"], game["winCondition"])
+                self.assertEqual(d["result"]["turns"], game["turnsPlayed"])
+                self.assertEqual(d["result"].get("resign_message"), game["resignMessage"])
+                for side in "AB":   # the server's turret counts per side equal the turrets the decoder saw placed
+                    built = {k: v for k, v in d["result"]["built"][side].items() if k in decode.TURRETS}
+                    self.assertEqual(built, game["turrets" + side], side)
+                PROBE_ROWS.append("server game %s game %d (map %s, %dx%d): winner %s, win_condition %s, rounds %d equal fcode match info" % (
+                    mid[:8], num, game["mapName"], d["header"]["width"], d["header"]["height"], d["result"]["winner"], d["result"]["win_condition"], d["result"]["turns"]))
 
 
 class ResultMatchTest(unittest.TestCase):

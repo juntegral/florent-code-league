@@ -11,8 +11,8 @@ yes bots/v1                bots/starter             1    dev/gen_mx_12x12 titani
 yes bots/starter           bots/v1                  2    dev/gen_mx_12x12 titanium_collected -
 yes bots/v1                bots/_probe/rush.py      3    dev/gen_mx_12x12 titanium_collected -
 yes bots/_probe/rush.py    bots/v1                  4    dev/gen_mx_12x12 titanium_collected -
-yes bots/_probe/rush.py    bots/starter             5    dev/gen_mx_12x12 core_destroyed    -
-yes bots/starter           bots/_probe/rush.py      6    dev/gen_mx_12x12 core_destroyed    -
+yes bots/_probe/rush.py    bots/starter             5    dev/gen_mx_12x12 titanium_collected -
+yes bots/starter           bots/_probe/rush.py      6    dev/gen_mx_12x12 harvesters        -
 yes bots/v1                bots/starter             7    dev/dev_big20 titanium_collected -
 yes bots/starter           bots/v1                  8    dev/dev_big20 titanium_collected -
 yes bots/v1                bots/_probe/rush.py      9    dev/dev_big20 titanium_collected -
@@ -30,12 +30,12 @@ yes bots/starter           bots/v1                  20   dev/dev_open12 titanium
 yes bots/v1                bots/_probe/rush.py      21   dev/dev_open12 titanium_collected -
 yes bots/_probe/rush.py    bots/v1                  22   dev/dev_open12 titanium_collected -
 yes bots/_probe/rush.py    bots/starter             23   dev/dev_open12 core_destroyed    -
-yes bots/starter           bots/_probe/rush.py      24   dev/dev_open12 titanium_collected -
+yes bots/starter           bots/_probe/rush.py      24   dev/dev_open12 core_destroyed    -
 yes bots/v1                bots/starter             25   dev/gen_rot_16x16 titanium_collected -
 yes bots/starter           bots/v1                  26   dev/gen_rot_16x16 titanium_collected -
 yes bots/v1                bots/_probe/rush.py      27   dev/gen_rot_16x16 titanium_collected -
 yes bots/_probe/rush.py    bots/v1                  28   dev/gen_rot_16x16 titanium_collected -
-yes bots/_probe/rush.py    bots/starter             29   dev/gen_rot_16x16 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             29   dev/gen_rot_16x16 core_destroyed    -
 yes bots/starter           bots/_probe/rush.py      30   dev/gen_rot_16x16 core_destroyed    -
 yes bots/v1                bots/starter             31   dev/gen_my_24x14 titanium_collected -
 yes bots/starter           bots/v1                  32   dev/gen_my_24x14 titanium_collected -
@@ -57,25 +57,28 @@ yes bots/_probe/rush.py    bots/starter             47   fano          core_dest
 yes bots/v1                bots/_probe/rush.py      48   fano          titanium_collected -
 yes bots/v1                bots/starter             49   dovre         titanium_collected -
 yes bots/starter           bots/v1                  50   dovre         titanium_collected -
-yes bots/_probe/rush.py    bots/starter             51   dovre         core_destroyed    -
+yes bots/_probe/rush.py    bots/starter             51   dovre         titanium_collected -
 yes bots/v1                bots/_probe/rush.py      52   dovre         titanium_collected -
 yes bots/v1                bots/starter             53   hallands      titanium_collected -
 yes bots/starter           bots/v1                  54   hallands      titanium_collected -
 yes bots/_probe/rush.py    bots/starter             55   hallands      core_destroyed    -
 yes bots/v1                bots/_probe/rush.py      56   hallands      titanium_collected -
 
-SUMMARY games=56 matched=56 mismatched=0 core_destroyed_games=14 draws=0
-ENTITY KINDS PLACED over all games (from the decoded replays): {"builder_bot": 526, "conveyor": 5113, "gunner": 196, "harvester": 382}
-WIN CONDITIONS: {"core_destroyed": 14, "harvesters": 1, "titanium_collected": 40, "titanium_stored": 1}
+SUMMARY games=56 matched=56 mismatched=0 core_destroyed_games=13 draws=0
+ENTITY KINDS PLACED over all games (from the decoded replays): {"builder_bot": 526, "conveyor": 4929, "gunner": 221, "harvester": 343}
+WIN CONDITIONS: {"core_destroyed": 13, "harvesters": 2, "titanium_collected": 40, "titanium_stored": 1}
 
 PROBE (bots/_probe/decode_probe.py vs passive rush bot, dev_open12 seed 1): bot-reported builds equal decoded events
   header of dev/dev_open12 equals the map file (size, rows, cores, game_mode=0, pit=None)
   header of dev/gen_mx_12x12 equals the map file (size, rows, cores, game_mode=0, pit=None)
   header of dev/gen_rot_16x16 equals the map file (size, rows, cores, game_mode=0, pit=None)
   header of senja equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of oresund: map file 26x20 without void tiles + pit {'at': 13, 'width': 4} -> replay 30x20 (widened by the pit width, as the Pit comment says); game_mode and pit equal
   header of fano equals the map file (size, rows, cores, game_mode=0, pit=None)
   header of dovre equals the map file (size, rows, cores, game_mode=0, pit=None)
   header of hallands equals the map file (size, rows, cores, game_mode=0, pit=None)
+  server game 983a67d2 game 1 (map oresund, 30x20): winner B, win_condition titanium_collected, rounds 1000 equal fcode match info
+  server game 7c86ed3c game 1 (map hallands, 31x31): winner A, win_condition titanium_collected, rounds 1000 equal fcode match info
   round 1 conveyor at (1,0) facing EAST: bot said id 185254775; decoder says id 185254775 place event [1, 'conveyor', 1, 0], dir east
   round 3 splitter at (2,0) facing WEST: bot said id 370780532; decoder says id 370780532 place event [3, 'splitter', 2, 0], dir west
   round 5 mine at (3,0) facing -: bot said id 82106500; decoder says id 82106500 place event [5, 'mine', 3, 0], dir None
