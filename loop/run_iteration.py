@@ -69,7 +69,18 @@ def write_latest(paths, decl, res, outdir):
         decl["candidate"], decl["champion"], res["verdict"], res.get("stage_of_verdict")), "",
         "점수가 둘이다. d = 승패 점수의 맵별 평균(후보 대 챔피언, 후보 쪽 시점, -1..1), m = 여유 점수의 맵별 평균(-0.5..0.5, 모은 티타늄의 몫).",
         "고르기·새 맵 확인은 m으로, 풀 확인은 d로 가른다. 음수 맵이 후보가 새는 곳이다(표는 m 순).", ""]
-    for name in ("select", "confirm_new", "confirm_pool"):
+    if decl.get("target"):
+        tg = decl["target"]
+        L += ["## 표적 상대 모드: %s%s" % (tg["path"], " (local_target: true, 로컬 시험 봇이라 실제 상대의 근거가 아니다)" if tg["local_target"] else ""), "",
+              "표의 값은 Δ = (후보 대 표적) - (챔피언 대 표적), 같은 맵·seed. 음수 맵이 표적에게 나아지지 않은 곳이다.", ""]
+        for s_ in res["stages"]:
+            pm = s_.get("per_map_delta")
+            if pm:
+                L += ["### %s" % s_["stage"], "", "| 맵 | Δm | Δd |", "|---|---|---|"]
+                for m in sorted(pm, key=lambda k: (pm[k]["dm"] if pm[k]["dm"] is not None else 0)):
+                    L.append("| %s | %s | %s |" % (m, "%+.3f" % pm[m]["dm"] if pm[m]["dm"] is not None else "-", "%+.2f" % pm[m]["dd"] if pm[m]["dd"] is not None else "-"))
+                L.append("")
+    for name in ("select", "confirm_new", "confirm_pool", "champion_guard"):
         pth = os.path.join(outdir, name, "score_pairs.jsonl")
         t, tm = _table(pth), _table(pth, "m")
         if not t:
@@ -186,6 +197,7 @@ def main(argv=None):
     ap.add_argument("--propose-done", type=int, metavar="N")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--init-state", action="store_true")
+    ap.add_argument("--target", help="smoke only: target opponent path (a real proposal gives it as a `target:` line)")
     ap.add_argument("--axis")
     ap.add_argument("--candidate")
     ap.add_argument("--workers", type=int, default=1)
@@ -207,9 +219,13 @@ def main(argv=None):
         return 0
     if a.smoke:
         ov = common.read_json(os.path.join(paths.loop, "smoke.json"))
+        if a.target:
+            ov["target"] = a.target
         r = run(paths, kit, smoke=True, candidate=a.candidate or "bots/cand_000", axis=a.axis, workers=a.workers, overrides=ov,
                 changed=None if a.no_path_check else "auto")
     elif a.propose_done is not None:
+        if a.target:
+            ap.error("--target is for --smoke; a real iteration reads the `target:` line of loop/proposals/NNN.md")
         r = run(paths, kit, n=a.propose_done, candidate=a.candidate, axis=a.axis, workers=a.workers,
                 changed=None if a.no_path_check else "auto")
     else:

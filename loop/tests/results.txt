@@ -1,5 +1,5 @@
 # loop tests with the fake back end (no game is played). Written by the command below; EXIT is printed only if it fails.
-$ python3 -I -m unittest -v
+$ python3 -I -m unittest discover -s loop/tests -t . -v
 /home/user/florent-code-league/loop/tests/test_bank.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/index.json' mode='r' encoding='utf-8'>
   cls.idx = json.load(open(INDEX, encoding="utf-8"))["maps"]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
@@ -92,10 +92,20 @@ test_candidate_that_is_one_file_is_checked_as_main_py (loop.tests.test_loop3.Tes
 test_candidate_without_player_class_is_rejected_in_health_with_no_game (loop.tests.test_loop3.TestUploadLintInTheLoop.test_candidate_without_player_class_is_rejected_in_health_with_no_game) ... ok
 test_release_refuses_a_champion_that_fails_the_upload_check (loop.tests.test_loop3.TestUploadLintInTheLoop.test_release_refuses_a_champion_that_fails_the_upload_check) ... ok
 test_release_table_has_the_margin_column (loop.tests.test_loop3.TestUploadLintInTheLoop.test_release_table_has_the_margin_column) ... ok
+test_better_on_target_but_clearly_worse_against_champion_is_rejected (loop.tests.test_target.TestTarget.test_better_on_target_but_clearly_worse_against_champion_is_rejected) ... ok
+test_improved_against_target_only_passes (loop.tests.test_target.TestTarget.test_improved_against_target_only_passes) ... ok
+test_no_target_line_keeps_the_old_rules (loop.tests.test_target.TestTarget.test_no_target_line_keeps_the_old_rules) ... ok
+test_non_probe_target_is_not_local (loop.tests.test_target.TestTarget.test_non_probe_target_is_not_local) ... ok
+test_same_against_target_is_rejected_in_select (loop.tests.test_target.TestTarget.test_same_against_target_is_rejected_in_select) ... ok
+test_target_not_in_pool_is_void (loop.tests.test_target.TestTarget.test_target_not_in_pool_is_void) ... ok
+test_target_that_is_the_champion_is_void (loop.tests.test_target.TestTarget.test_target_that_is_the_champion_is_void) ... ok
+test_same_strength_pass_rate_in_target_mode (loop.tests.test_target.TestTargetSameStrength.test_same_strength_pass_rate_in_target_mode) ... ok
 
 ----------------------------------------------------------------------
-Ran 81 tests in 22.603s
+Ran 89 tests in 15.954s
 
 OK
 
 NULL_RATE same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 48, 'confirm_new': 0}); stronger by 0.15/0.30/0.50 passed 58/94/100 of 100
+
+NULL_RATE_TARGET same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 47, 'champion_guard': 45, 'confirm_new': 0})

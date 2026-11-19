@@ -1,0 +1,110 @@
+"""Tests of the target-opponent mode (docs/operations-v1.md section 6, K8; loop/PROTOCOL.md `target:` line), fake back end.
+python3 -I -m unittest discover -s loop/tests -t ."""
+import json
+import os
+import unittest
+
+from loop.tests import helpers as H
+from loop.tests.test_loop import Base, STRENGTHS, HERE
+from loop import common, referee
+
+RUSH = "bots/_probe/rush.py"
+CAND = "bots/cand_001"
+
+
+class TestTarget(Base):
+    def go(self, strengths, target=RUSH, **fake):
+        from loop import run_iteration as ri
+        H.add_cand(self.paths, 1)
+        H.write(self.paths.root, "loop/proposals/001.md", "# proposal 1\ntarget: %s\n" % target)
+        kit = H.kit_with(dict(STRENGTHS, **strengths), **fake)
+        log = []
+        r = ri.run(self.paths, kit, n=1, changed=[], log=log.append)
+        return r, log
+
+    def test_improved_against_target_only_passes(self):                       # (ㄱ)
+        r, log = self.go({CAND: 0.0}, map_sd=0.0, matchups={CAND + "|" + RUSH: 0.9})
+        self.assertEqual(r["verdict"], referee.PASS, "\n".join(log))
+        self.assertEqual(self.state()["champion"], CAND)
+        e = common.ledger_entries(self.paths)[-1]
+        self.assertEqual(e["target"], RUSH)
+        self.assertTrue(e["local_target"])
+        sel = [s for s in e["stages"] if s["stage"] == "select"][0]
+        self.assertEqual(sel["mode"], "target")
+        self.assertEqual(len(sel["per_map_delta"]), 10)            # the per-map deltas are in the ledger
+        self.assertGreater(sel["m_mean"], 0)
+        self.assertEqual([s["stage"] for s in e["stages"]], ["health", "select", "champion_guard", "confirm_new", "confirm_pool", "gauntlet"])
+        d = common.read_json(os.path.join(self.paths.declarations, "001.json"))
+        self.assertEqual(d["target"]["path"], RUSH)
+        self.assertIn("champion_guard", d["stages"])
+        with open(os.path.join(self.paths.reports, "latest.md"), encoding="utf-8") as f:
+            self.assertIn("표적 상대 모드", f.read())
+
+    def test_better_on_target_but_clearly_worse_against_champion_is_rejected(self):      # (ㄴ)
+        r, log = self.go({CAND: -0.6}, map_sd=0.0, matchups={CAND + "|" + RUSH: 1.5})
+        self.assertEqual(r["verdict"], referee.REJECT, "\n".join(log))
+        self.assertEqual(r["result"]["stage_of_verdict"], "champion_guard")
+        sel = [s for s in r["result"]["stages"] if s["stage"] == "select"][0]
+        self.assertEqual(sel["verdict"], "pass")                    # it did improve against the target
+        self.assertEqual(self.state()["champion"], "bots/v1")
+
+    def test_same_against_target_is_rejected_in_select(self):                 # (ㄷ)
+        r, log = self.go({CAND: 0.0}, map_sd=0.0, m_sd=0.0)
+        self.assertEqual(r["verdict"], referee.REJECT, "\n".join(log))
+        self.assertEqual(r["result"]["stage_of_verdict"], "select")
+        self.assertEqual(self.state()["bank_used"], {})
+
+    def test_target_not_in_pool_is_void(self):                                # (ㄹ)
+        r, log = self.go({CAND: 0.9}, target="bots/nowhere")
+        self.assertEqual(r["verdict"], referee.VOID)
+        self.assertTrue(any("not in the opponent pool" in p for p in r["problems"]))
+        self.assertEqual(self.state()["consecutive_invalid"], 1)
+        self.assertEqual(self.state()["champion"], "bots/v1")
+
+    def test_target_that_is_the_champion_is_void(self):
+        r, _ = self.go({CAND: 0.9}, target="bots/v1")                   # v1 is the champion but not in this pool: void either way
+        self.assertEqual(r["verdict"], referee.VOID)
+
+    def test_non_probe_target_is_not_local(self):                             # (ㅁ) the other side
+        r, _ = self.go({CAND: 0.0}, target="bots/starter", map_sd=0.0, matchups={CAND + "|bots/starter": 0.9})
+        e = common.ledger_entries(self.paths)[-1]
+        self.assertEqual(e["target"], "bots/starter")
+        self.assertFalse(e["local_target"])
+
+    def test_no_target_line_keeps_the_old_rules(self):
+        H.add_cand(self.paths, 1)
+        r, _ = H.run(self.paths, H.kit_with(dict(STRENGTHS, **{CAND: 0.9})), 1)
+        e = common.ledger_entries(self.paths)[-1]
+        self.assertNotIn("target", e)
+        self.assertEqual([s["stage"] for s in e["stages"]], ["health", "select", "confirm_new", "confirm_pool", "gauntlet"])
+
+
+class TestTargetSameStrength(unittest.TestCase):
+    def test_same_strength_pass_rate_in_target_mode(self):
+        paths = H.make_root()
+        self.addCleanup(H.cleanup, paths)
+        H.add_cand(paths, 1)
+        H.write(paths.root, "loop/proposals/001.md", "# p\ntarget: %s\n" % RUSH)
+        cfg = common.load_config(paths)
+        st = common.read_json(paths.state)
+        ops = common.read_json(paths.opponents)["opponents"]
+        d = referee.build_declaration(paths, cfg, st, ops, 1, CAND, "alpha")
+        self.assertEqual(d["target"]["path"], RUSH)
+        passes, stage = 0, {}
+        for seed in range(100):
+            kit = H.kit_with(dict(STRENGTHS, **{CAND: 0.3, "bots/v1": 0.3}), seed=seed, map_sd=0.1)
+            res = referee.judge(paths, d, kit, cfg, os.path.join(paths.runs, "t%d" % seed))
+            passes += res["verdict"] == referee.PASS
+            for s in res["stages"]:
+                stage[s["stage"]] = stage.get(s["stage"], 0) + (s["verdict"] == "pass")
+        out = {"trials": 100, "mode": "target (rush probe)", "map_sd": 0.1, "m_model": {"m_scale": 0.25, "m_sd": 0.05},
+               "same_strength_pass_rate": passes / 100, "same_strength_stage_passes": stage}
+        with open(os.path.join(HERE, "null_rate_target.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")
+        print("\nNULL_RATE_TARGET same-strength candidate passed %d of 100 (stage passes %s)" % (passes, stage))
+        self.assertLessEqual(passes / 100, 0.10)
+
+
+if __name__ == "__main__":
+    unittest.main()

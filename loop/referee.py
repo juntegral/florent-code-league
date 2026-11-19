@@ -20,6 +20,11 @@ Off-switch check (docs/loop-v0.md 1.1, lesson 8): when the proposal has an `off_
 switch off and the champion each play the champion (seat A, three select maps, one seed); winner and titanium collected must be
 equal, else the iteration is void. The opponent is the champion because the start bot draws unseeded random numbers (the same game
 gives other results, docs/design-v0.md 18) while the champion against itself repeats exactly (measured: 3 runs each on 3 maps). No line: the ledger says "끈 스위치 점검 없음".
+Target-opponent mode (docs/operations-v1.md section 6, K8): a proposal line `target: <bot path>` (the bot must be in the opponent pool, else the
+iteration is void) turns select / confirm into a measurement against that opponent: (candidate vs target) and (champion vs target) are
+played on the same units (map, seed) and the per-map differences (delta m, delta d) are what the stages judge. Added stage
+`champion_guard` (candidate vs champion on the select maps: reject if cluster mean of d < -2 SE). Health, off-switch and gauntlet are as before.
+A target under bots/_probe/ is written as `local_target: true`. No line: the rules above.
 Verdicts: pass / reject / undecidable (too few valid pairs or fewer than 2 map clusters); every stage prints the smallest
 difference it could detect (2.8 x SE). Games go through harness/core race.score with --cluster-stats semantics, so the unit of
 independence is the map. Standard library only."""
@@ -96,6 +101,31 @@ def off_candidate_line(paths, n):
     return m.group(1) if m else None
 
 
+TARGET_RE = re.compile(r"^[ \t]*target:[ \t]*(\S+)[ \t]*$", re.M)
+
+
+def target_line(paths, n):
+    """The path in the proposal's `target:` line, or None."""
+    p = os.path.join(paths.proposals, "%03d.md" % n)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        m = TARGET_RE.search(f.read())
+    return m.group(1) if m else None
+
+
+def target_plan(paths, ov, opponents, n):
+    """None (no target) or {requested, path, name, in_pool, local_target}. A target not in the opponent pool is flagged here and
+    voids the iteration in the protection check."""
+    req = ov.get("target") if "target" in ov else target_line(paths, n)
+    if not req:
+        return None
+    norm = os.path.normpath(req)
+    hit = next((o for o in opponents if os.path.normpath(o["path"]) == norm), None)
+    return {"requested": req, "path": hit["path"] if hit else req, "name": hit["name"] if hit else None, "in_pool": hit is not None,
+            "local_target": norm == "bots/_probe" or norm.startswith("bots/_probe/")}
+
+
 def off_switch_plan(paths, cfg, ov, sel, champion, c2, n):
     path = ov.get("off_candidate") if "off_candidate" in ov else off_candidate_line(paths, n)
     if not path:
@@ -142,6 +172,17 @@ def build_declaration(paths, cfg, state, opponents, n, candidate, axis, kind="it
                          "rule": "per opponent: reject if mean over maps of (candidate d - champion d) < -2 SE"},
         },
     }
+    tg = target_plan(paths, ov, opponents, n)
+    if tg:
+        spm = int(ov.get("seeds_select", cfg["seeds_select"]))
+        gseed = dict(c2["seed_base"]).get("guard", 2800)
+        decl["target"] = tg
+        st_ = decl["stages"]
+        st_["select"]["rule"] = "target mode: reject if cluster mean of delta m <= 0 (delta = m(candidate vs target) - m(champion vs target), same units)"
+        st_["confirm_new"]["rule"] = "target mode: pass if cluster mean of delta m > 2 SE and cluster mean of delta d >= 0"
+        st_["confirm_pool"]["rule"] = "target mode: reject if cluster mean of delta d < 0 (delta m written next to it)"
+        lo = gseed + max(0, n - 1) * spm
+        st_["champion_guard"] = {"maps": sel, "seeds": [lo, lo + spm - 1], "rule": "candidate vs champion: reject if cluster mean of d < -2 SE"}
     return decl
 
 
@@ -184,6 +225,12 @@ def protection(paths, decl, state, smoke=False, changed="auto"):
             probs.append("off_candidate %s does not exist" % off["candidate"])
         elif os.path.normpath(off["candidate"]) == os.path.normpath(state["champion"]):
             probs.append("off_candidate is the champion itself (it would prove nothing)")
+    tg = decl.get("target")
+    if tg:
+        if not tg["in_pool"]:
+            probs.append("target %s is not in the opponent pool (loop/opponents.json)" % tg["requested"])
+        elif os.path.normpath(tg["path"]) in (os.path.normpath(state["champion"]), os.path.normpath(cand)):
+            probs.append("target %s is the champion or the candidate itself" % tg["path"])
     prev = None
     for e in common.ledger_entries(paths):
         if e.get("event") == "result" and "opponents" in e:
@@ -378,6 +425,100 @@ def stage_confirm_pool(kit, decl, cfg, outdir, workers):
     return summarize("confirm_pool", res, rows, out, why, "d"), rows
 
 
+def target_delta(rows_c, rows_b):
+    """Per-unit differences (candidate vs target) - (champion vs target), matched by unit id, then averaged per map.
+    -> {"d": {...}, "m": {...}}, each {valid (paired units), maps, mean (of map means), se, per_map}."""
+    out = {}
+    for key in ("d", "m"):
+        def idx(rows):
+            return {r["unit"]: (r["cluster"], r[key]) for r in rows if r.get(key) is not None and r["d"] is not None}
+        a, b = idx(rows_c), idx(rows_b)
+        units = sorted(set(a) & set(b))
+        g = {}
+        for u in units:
+            g.setdefault(a[u][0], []).append(a[u][1] - b[u][1])
+        cm = {c: sum(v) / len(v) for c, v in g.items()}
+        n, mean, se = stats.mean_se(list(cm.values()))
+        out[key] = {"valid": len(units), "maps": n, "mean": mean, "se": se, "per_map": cm}
+    return out
+
+
+def _target_stage(kit, decl, outdir, workers, name, stage_key):
+    st = decl["stages"][stage_key]
+    tgt = decl["target"]["path"]
+    rc_res, rc = run_score(kit, st, decl["candidate"], tgt, decl["budget"], outdir, name + "/cand_vs_target", workers)
+    rb_res, rb = run_score(kit, st, decl["champion"], tgt, decl["budget"], outdir, name + "/champ_vs_target", workers)
+    dl = target_delta(rc, rb)
+    n_reg = len(st["maps"]) * (st["seeds"][1] - st["seeds"][0] + 1)
+    dm, dd = dl["m"], dl["d"]
+    ok = (race.enough(dm["valid"], n_reg) and dm["maps"] >= 2 and dm["mean"] is not None and dd["mean"] is not None
+          and dm["se"] is not None and dd["se"] is not None)
+    pm = {}
+    for mp in sorted(set(dm["per_map"]) | set(dd["per_map"])):
+        pm[mp] = {"dm": dm["per_map"].get(mp), "dd": dd["per_map"].get(mp)}
+    summ = {"stage": stage_key, "mode": "target", "target": tgt, "metric": "delta_m" if stage_key != "confirm_pool" else "delta_d",
+            "n_registered": n_reg, "valid": dm["valid"], "clusters": dm["maps"], "mean": dm["mean"], "se": dm["se"],
+            "d_mean": dd["mean"], "d_se": dd["se"], "m_mean": dm["mean"], "m_se": dm["se"],
+            "min_detectable": MDE_FACTOR * dm["se"] if dm["se"] is not None else None,
+            "min_detectable_d": MDE_FACTOR * dd["se"] if dd["se"] is not None else None,
+            "cand_vs_target": {"d_mean": rc_res.get("mean"), "m_mean": rc_res.get("m_mean")},
+            "champ_vs_target": {"d_mean": rb_res.get("mean"), "m_mean": rb_res.get("m_mean")},
+            "per_map_delta": pm, "runs": _runs(rc) + _runs(rb), "failed_pairs": _failed(rc) + _failed(rb)}
+    common.write_json(os.path.join(outdir, name, "deltas.json"), {"per_map_delta": pm, "d": {k: v for k, v in dd.items() if k != "per_map"},
+                                                                  "m": {k: v for k, v in dm.items() if k != "per_map"}})
+    return summ, ok, dm, dd, rc + rb
+
+
+def _fmt(x):
+    return "%.4f" % x if x is not None else "-"
+
+
+def stage_select_target(kit, decl, cfg, outdir, workers):
+    s, ok, dm, dd, rows = _target_stage(kit, decl, outdir, workers, "select_target", "select")
+    if not ok:
+        s["verdict"], s["why"] = "undecidable", "paired units %s of %s, maps %s" % (dm["valid"], s["n_registered"], dm["maps"])
+    elif dm["mean"] <= 0:
+        s["verdict"], s["why"] = "reject", "cluster mean of delta m %.4f <= 0 vs target (delta d %.3f)" % (dm["mean"], dd["mean"])
+    else:
+        s["verdict"], s["why"] = "pass", "cluster mean of delta m %.4f > 0 vs target (delta d %.3f)" % (dm["mean"], dd["mean"])
+    return s, rows
+
+
+def stage_confirm_new_target(kit, decl, cfg, outdir, workers):
+    s, ok, dm, dd, rows = _target_stage(kit, decl, outdir, workers, "confirm_new_target", "confirm_new")
+    if not ok:
+        s["verdict"], s["why"] = "undecidable", "paired units %s of %s, maps %s" % (dm["valid"], s["n_registered"], dm["maps"])
+    elif stats.verdict(dm["mean"], dm["se"], dm["maps"]) == "A" and dd["mean"] >= 0:
+        s["verdict"], s["why"] = "pass", "cluster mean of delta m %.4f > 2 SE (SE %.4f) and delta d %.3f >= 0 vs target" % (dm["mean"], dm["se"], dd["mean"])
+    elif stats.verdict(dm["mean"], dm["se"], dm["maps"]) != "A":
+        s["verdict"], s["why"] = "reject", "cluster mean of delta m %.4f within or below 2 SE (SE %.4f); delta d %.3f" % (dm["mean"], dm["se"], dd["mean"])
+    else:
+        s["verdict"], s["why"] = "reject", "cluster mean of delta m %.4f > 2 SE but delta d %.3f < 0" % (dm["mean"], dd["mean"])
+    return s, rows
+
+
+def stage_confirm_pool_target(kit, decl, cfg, outdir, workers):
+    s, ok, dm, dd, rows = _target_stage(kit, decl, outdir, workers, "confirm_pool_target", "confirm_pool")
+    if not ok:
+        s["verdict"], s["why"] = "undecidable", "paired units %s of %s, maps %s" % (dm["valid"], s["n_registered"], dm["maps"])
+    elif dd["mean"] < 0:
+        s["verdict"], s["why"] = "reject", "cluster mean of delta d %.3f < 0 vs target (delta m %s)" % (dd["mean"], _fmt(dm["mean"]))
+    else:
+        s["verdict"], s["why"] = "pass", "cluster mean of delta d %.3f >= 0 vs target (delta m %s)" % (dd["mean"], _fmt(dm["mean"]))
+    return s, rows
+
+
+def stage_champion_guard(kit, decl, cfg, outdir, workers):
+    res, rows = run_score(kit, decl["stages"]["champion_guard"], decl["candidate"], decl["champion"], decl["budget"], outdir, "champion_guard", workers)
+    if res.get("verdict") in ("invalid", "NA", "same", None) or res.get("mean") is None or res.get("se") is None:
+        out, why = "undecidable", _undec(res)
+    elif stats.verdict(res["mean"], res["se"], res["clusters"]) == "B":
+        out, why = "reject", "cluster mean of d %.3f < -2 SE (SE %.3f) against the champion" % (res["mean"], res["se"])
+    else:
+        out, why = "pass", "cluster mean of d %.3f not below -2 SE (SE %.3f) against the champion" % (res["mean"], res["se"])
+    return summarize("champion_guard", res, rows, out, why, "d"), rows
+
+
 def stage_gauntlet(kit, decl, cfg, outdir, workers):
     st = decl["stages"]["gauntlet"]
     per, allrows = [], []
@@ -421,6 +562,13 @@ def judge(paths, decl, kit, cfg, outdir, workers=1, continue_on_fail=False):
             ("confirm_new", lambda: stage_confirm_new(kit, decl, cfg, outdir, workers)),
             ("confirm_pool", lambda: stage_confirm_pool(kit, decl, cfg, outdir, workers)),
             ("gauntlet", lambda: stage_gauntlet(kit, decl, cfg, outdir, workers))]
+    if decl.get("target"):
+        plan = [plan[0],
+                ("select", lambda: stage_select_target(kit, decl, cfg, outdir, workers)),
+                ("champion_guard", lambda: stage_champion_guard(kit, decl, cfg, outdir, workers)),
+                ("confirm_new", lambda: stage_confirm_new_target(kit, decl, cfg, outdir, workers)),
+                ("confirm_pool", lambda: stage_confirm_pool_target(kit, decl, cfg, outdir, workers)),
+                plan[4]]
     off_note = {"verdict": "skipped", "why": "끈 스위치 점검 없음"}
     for name, fn in plan:
         s, rows = fn()
@@ -491,6 +639,7 @@ def conclude(paths, cfg, state, opponents, decl, res, protection_note=None, smok
     entry = {"event": "result", "n": n, "kind": decl["kind"], "smoke": smoke, "era": decl["era"], "id": decl["id"], "decl_sha256": common.sha_file(
         os.path.join(paths.declarations, "%s.json" % decl["id"])) if os.path.exists(os.path.join(paths.declarations, "%s.json" % decl["id"])) else None,
         "candidate": decl["candidate"], "champion": decl["champion"], "axis": axis, "verdict": verdict,
+        **({"target": decl["target"]["path"], "local_target": decl["target"]["local_target"]} if decl.get("target") else {}),
         "stage_of_verdict": res.get("stage_of_verdict"), "stages": res.get("stages", []), "protection_problems": protection_problems or [],
         "protection_note": protection_note, "offswitch": res.get("offswitch"), "health_rechecks": res.get("health_rechecks", []),
         "new_maps_used": res.get("new_maps_ran", []), "runs": res.get("runs", 0),
