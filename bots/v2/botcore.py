@@ -45,7 +45,7 @@ def make_player(cfg):
                 if self.unit is not None and hasattr(self.unit, "reset_soft"):
                     self.unit.reset_soft()
                 if report and self.errors <= 3:
-                    print("V1ERR " + self.last_err, file=sys.stderr)
+                    print("V2ERR " + self.last_err, file=sys.stderr)
             if report:
                 self.account(ct)
             self.in_run = False
@@ -65,7 +65,7 @@ def make_player(cfg):
                 self.over10 += 1
             r = ct.get_current_round()
             if r % 100 == 99 or r >= 999:
-                print("V1 " + json.dumps({
+                print("V2 " + json.dumps({
                     "team": "A" if ct.get_team() == Team.A else "B", "id": ct.get_id(),
                     "type": ct.get_entity_type().value, "round": r, "n": self.n,
                     "sum_us": self.sum_us, "max_us": self.max_us, "max_r": self.max_r, "over5": self.over5,

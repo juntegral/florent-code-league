@@ -1,10 +1,12 @@
-"""The builder bot: board reading, ore chains, exploration, core defence, reports."""
+"""The builder bot: board reading, ore chains with entrance loads, exploration, mines, core healing, pulse, reports."""
 import random
 import sys
 
-from fcode import Position
+from fcode import EntityType, Position
 
 import comms
+import mines
+from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_SPLIT, MapMem)
 from nav import chain_bfs, walk_bfs
 
@@ -18,8 +20,18 @@ class Builder:
         self.H = self.mem.H
         self.start_round = ct.get_current_round()
         self.num = None
-        self.head = (0, 0, 0, 0, 0, 0, 0)
-        self.enemy = (0, 0, 0, 0, 0, 0)
+        self.head = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+        self.enemy = (0, 0, 0, 0, 0, 0, 0)
+        self.ctrl = comms.unpack_ctrl(0)
+        self.eload_b = [0] * 8
+        self.eidx = None
+        self.eco = False
+        self.idle_n = 0
+        self.loads = None
+        self.loads_r = -1
+        self.pulse_h = None
+        self.clearing = None
+        self.n_mines = 0
         self.board = []
         self.board_pos = set()
         self.board_closed = set()
@@ -85,6 +97,15 @@ class Builder:
     def read_comms(self, ct):
         self.head = comms.unpack_head(ct.read_store(comms.S_HEAD))
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
+        self.ctrl = comms.unpack_ctrl(ct.read_store(comms.S_CTRL))
+        self.eload_b = comms.unpack_loads(ct.read_store(comms.S_LOADS))
+        if self.eidx is None and self.head[2]:
+            self.eidx = {}
+            for k, (x, y) in enumerate(comms.entrance_tiles(self.head[0], self.head[1])):
+                if 0 <= x < self.W and 0 <= y < self.H:
+                    self.eidx[y * self.W + x] = k
+        if self.head[2]:
+            self.eco = self.head[7] == comms.MODE_ECO
         if self.head[2] and self.mem.my_core is None:
             self.mem.my_core = (self.head[0], self.head[1])
         if self.head[3] in (1, 2, 3) and self.mem.cands != [self.head[3]]:
@@ -95,7 +116,7 @@ class Builder:
         bpos = set()
         bclosed = set()
         per = comms.board_per_slot(self.W, self.H)
-        for s in range(comms.S_BOARD, comms.S_BOARD + comms.N_BOARD // 2):
+        for s in range(comms.S_BOARD, comms.S_BOARD + comms.N_BOARD_SLOTS):
             v = ct.read_store(s)
             for half in range(per):
                 e = (v >> ((32 // per) * half)) & ((1 << (32 // per)) - 1)
@@ -129,21 +150,26 @@ class Builder:
             return self.enemy[2] == 1
         if typ == comms.R_SYM:
             return self.head[3] == it["x"]
-        return False
+        return it["sent"] >= 1
 
     def send_report(self, ct, r):
-        if self.num is None or not self.queue:
+        """Reports go out in turn (one writer per slot and round); with nothing queued the turn carries a heartbeat
+        (busy or idle) so the core knows which numbers live."""
+        if self.num is None:
             return
         keep = [it for it in self.queue if it["sent"] < 3 and not self.effect(it)]
         self.queue = keep
-        if not keep:
-            return
-        P = max(1, (self.head[4] + 1) // 2)
+        P = max(1, (max(1, self.head[4]) + 1) // 2)
         if r % P != (self.num // 2) % P:
             return
-        it = min(keep, key=lambda q: q["sent"])
-        ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(it["x"], it["y"], it["typ"], self.num, r & 1023))
-        it["sent"] += 1
+        if keep:
+            it = min(keep, key=lambda q: q["sent"])
+            ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(it["x"], it["y"], it["typ"], self.num, r))
+            it["sent"] += 1
+            return
+        pos = ct.get_position()
+        typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] else comms.R_HB
+        ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, self.num, r))
 
     def enqueue_sensed(self, ores, enemy):
         volt_ok = self.cfg["econ"]["voltium"] != "ignore"
@@ -160,6 +186,30 @@ class Builder:
             self.queue_report(comms.R_SYM, c[0], 0)
 
     # ------------------------------------------------------------ movement
+    def step_safe(self, ct, i):
+        """Mine check of the adjacent tile i before stepping on it (da-3). Returns "ok", "wait", "clearing" or "avoid"."""
+        if self.eco or not self.cfg["mines"]["detect"]:
+            return "ok"
+        mem = self.mem
+        P = Position(i % self.W, i // self.W)
+        m = mines.probe(ct, mem, P, i)
+        if m is None:
+            return "wait"
+        if not m:
+            if i in mem.mines:
+                mem.mines.discard(i)
+            return "ok"
+        if i not in mem.mines:
+            mem.mines.add(i)
+            self.n_mines += 1
+            self.queue_report(comms.R_MINE, P.x, P.y)
+            self.ev("mine at (%d,%d)" % (P.x, P.y))
+        if self.cfg["mines"]["clear"] and mines.hit(ct, P):
+            self.did = True
+            self.clearing = i
+            return "clearing"
+        return "avoid"
+
     def go_simple(self, ct, goals):
         W = self.W
         pos = ct.get_position()
@@ -174,17 +224,27 @@ class Builder:
         if gx is None or bd == 0:
             return "here"
         d0 = pos.cardinal_direction_to(Position(gx, gy))
-        if ct.can_move(d0):
-            ct.move(d0)
-            self.did = True
-            return "moved"
-        for d in DIRS:
-            nx = pos.x + DX[DIRS.index(d)]
-            ny = pos.y + DY[DIRS.index(d)]
-            if abs(nx - gx) + abs(ny - gy) < bd and ct.can_move(d):
+        order = [d0] + [d for d in DIRS if d != d0]
+        for d in order:
+            k = DIRS.index(d) if d in DIRS else -1
+            if k < 0:
+                continue
+            nx = pos.x + DX[k]
+            ny = pos.y + DY[k]
+            if d != d0 and abs(nx - gx) + abs(ny - gy) >= bd:
+                continue
+            if not ct.can_move(d):
+                continue
+            j = ny * W + nx
+            if j in self.mem.mines:
+                continue
+            sf = self.step_safe(ct, j)
+            if sf == "ok":
                 ct.move(d)
                 self.did = True
                 return "moved"
+            if sf != "avoid":
+                return "wait"
         return "blocked"
 
     def go(self, ct, goals, key):
@@ -214,12 +274,18 @@ class Builder:
         nxt = path[0]
         d = mem.dir_between(i, nxt)
         if ct.can_move(DIRS[d]):
+            sf = self.step_safe(ct, nxt)
+            if sf == "wait" or sf == "clearing":
+                return "wait"
+            if sf == "avoid":
+                self.path = None
+                return "blocked"
             ct.move(DIRS[d])
             path.pop(0)
             self.path_age += 1
             self.did = True
             return "moved"
-        if ct.get_move_cooldown() > 0:
+        if ct.get_move_cooldown() > 0 or not ct.can_act():
             return "wait"
         self.tmpb[nxt] = r + 3
         self.path = None
@@ -288,7 +354,50 @@ class Builder:
                     return True
         return False
 
-    def sources(self, conn):
+    def get_loads(self, r):
+        if self.loads_r != r or self.loads is None:
+            self.loads = Loads(self.mem)
+            self.loads_r = r
+        return self.loads
+
+    def entrance_of(self, q, r):
+        lo = self.get_loads(r)
+        e = lo.entr.get(q, -1)
+        if e < 0:
+            lo.follow(q)
+            e = lo.entr.get(q, -1)
+        return e
+
+    def line_load(self, q, r):
+        """Harvesters on the entrance that conveyor q leads to: the larger of this unit's own count and the core's
+        count of planned chains (slot S_LOADS). None when q does not reach the core; 99 for the reserved pulse line."""
+        lo = self.get_loads(r)
+        e = self.entrance_of(q, r)
+        if e < 0:
+            return None
+        ld = lo.load.get(e, 0.0)
+        k = self.eidx.get(e) if self.eidx else None
+        if k is not None:
+            b = self.eload_b[k]
+            if b == comms.LOAD_RESERVED:
+                return 99.0
+            ld = max(ld, float(b))
+        return ld
+
+    def line_ok(self, q, r):
+        """Can one more harvester feed the line through conveyor q (its entrance carries < line_cap harvesters)?"""
+        ld = self.line_load(q, r)
+        if ld is None:
+            return False
+        return ld + 1.0 <= self.cfg["econ"]["line_cap"] + 1e-6
+
+    def report_join(self, q, r, fresh):
+        e = q if fresh else self.entrance_of(q, r)
+        k = self.eidx.get(e) if (self.eidx and e >= 0) else None
+        if k is not None:
+            self.queue.append({"typ": comms.R_JOIN, "x": k, "y": 1 if fresh else 0, "sent": 0})
+
+    def sources(self, conn, r):
         mem = self.mem
         out = []
         fp = self.footprint()
@@ -296,8 +405,13 @@ class Builder:
         for f in fp:
             for v, d in mem.nbrs(f):
                 if v not in fps:
+                    k = self.eidx.get(v) if self.eidx else None
+                    if k is not None and self.eload_b[k] >= self.cfg["econ"]["line_cap"]:
+                        continue
                     out.append((v, (d + 2) % 4))
         for q in conn:
+            if not self.line_ok(q, r):
+                continue
             qd = mem.bdir[q] - 1
             for v, d in mem.nbrs(q):
                 if d != qd:
@@ -331,13 +445,15 @@ class Builder:
                 direct = True
             elif v in conn:
                 qd = mem.bdir[v] - 1
-                if qd >= 0 and mem.step(v, qd) != O:
+                if qd >= 0 and mem.step(v, qd) != O and self.line_ok(v, r):
                     direct = True
             if direct:
                 t["jobs"] = [] if has_h else [("h", O)]
+                if not has_h and v in conn:
+                    self.report_join(v, r, False)
                 return
         goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and mem.bkind[v] == 0)
-        sources = self.sources(conn)
+        sources = self.sources(conn, r)
         path = None
         if goals and sources:
             path = chain_bfs(mem, sources, goals, self.rng, self.cfg["rng"]["ties"])
@@ -349,6 +465,12 @@ class Builder:
                 self.finish(t, comms.R_BLOCKED)
             return
         conv = [("c", i, d) for (i, d) in reversed(path)]  # receiver end first
+        pm, pd = path[-1]
+        nxt = mem.step(pm, pd)
+        if nxt >= 0 and mem.bkind[nxt] == K_CORE:
+            self.report_join(pm, r, True)
+        elif nxt >= 0:
+            self.report_join(nxt, r, False)
         mode = ec["build_order"]
         if mode == "claim_if_contested":
             core = self.core_xy()
@@ -451,7 +573,16 @@ class Builder:
             ok = ct.can_build_conveyor(P, DIRS[job[2]])
         else:
             ok = ct.can_build_harvester(P)
+        if not ok and not self.eco and self.cfg["mines"]["detect"] and mines.probe(ct, mem, P, tile):
+            if tile not in mem.mines:
+                mem.mines.add(tile)
+                self.n_mines += 1
+                self.queue_report(comms.R_MINE, P.x, P.y)
+            if self.cfg["mines"]["clear"] and mines.hit(ct, P):
+                self.did = True
+            return
         if ok:
+            mem.mines.discard(tile)
             if job[0] == "c":
                 ct.build_conveyor(P, DIRS[job[2]])
                 mem.set_building(tile, -1, K_CONV, 1, job[2] + 1)
@@ -513,6 +644,8 @@ class Builder:
         if t is None:
             return False
         res = self.go(ct, {t}, ("x", t))
+        if self.logon and 300 <= ct.get_current_round() <= 304:
+            self.ev("explore go=%s path=%s mv=%s act=%s" % (res, self.path[:3] if self.path else None, ct.get_move_cooldown(), ct.can_act()))
         if res == "nopath":
             self.unreach.add(t)
             self.expl = None
@@ -539,8 +672,10 @@ class Builder:
             self.guard_pts = []
 
     def emergency(self, ct):
+        """Core healing (da-4 step 2): while the core is under alarm and hurt, builders within heal_radius go to the
+        tiles beside the core and heal it (4 HP for 1 Ti, docs/florent-docs.md "Heal")."""
         dcfg = self.cfg["defense"]
-        if not (self.head[5] and dcfg["heal_core"]):
+        if self.eco or not (self.head[5] and self.head[8] and dcfg["heal"]):
             return False
         c = self.core_xy()
         if c is None:
@@ -548,7 +683,7 @@ class Builder:
         pos = ct.get_position()
         W = self.W
         i = pos.y * W + pos.x
-        if self.dist_core(i) > dcfg["respond_dist"]:
+        if self.dist_core(i) > dcfg["heal_radius"]:
             return False
         fp = set(self.footprint())
         mem = self.mem
@@ -565,7 +700,7 @@ class Builder:
         ring = set()
         for f in fp:
             for v, d in mem.nbrs(f):
-                if v not in fp and mem.env[v] == 1 and mem.bkind[v] == 0:
+                if v not in fp and self.standable(v) and v not in mem.mines:
                     ring.add(v)
         if not ring:
             return False
@@ -584,6 +719,115 @@ class Builder:
                     self.did = True
                     return
 
+    # ------------------------------------------------------------ pulse, tiebreak, cull
+    def pulse(self, ct, r, rank, on):
+        """Destroy and rebuild one harvester every round (da-7 step 3, da-8). Returns True when the turn was used."""
+        mem = self.mem
+        W = self.W
+        h = self.pulse_h
+        if h is not None and not (mem.bkind[h] == 0 or (mem.bkind[h] == K_HARV and mem.bteam[h] == 1)):
+            h = None
+        if h is None:
+            if ct.get_cpu_time_elapsed() > self.cfg["cpu"]["soft_us"]:
+                return False
+            cands = pulse_candidates(mem, self.get_loads(r), self.cfg["econ"]["line_cap"], self.eidx, self.eload_b,
+                                     comms.LOAD_RESERVED)
+            cands = [c for c in cands if c[0] <= 1.0]
+            if len(cands) <= rank:
+                return self.seek_line(ct, r)
+            k = min(rank, len(cands) - 1)
+            h = cands[k][2]
+            self.pulse_h = h
+            self.pulse_len = cands[k][1]
+            self.ev("pulse target (%d,%d) score=%.2f len=%d" % (h % W, h // W, cands[k][0], cands[k][1]))
+        stand = set(v for v, d in mem.nbrs(h) if self.standable(v))
+        if not stand:
+            self.pulse_h = None
+            return False
+        res = self.go(ct, stand, ("pulse", h))
+        if res == "nopath":
+            self.pulse_h = None
+            return False
+        if res != "here":
+            return True
+        if r + self.pulse_len + 1 > 999 or not on:
+            return True
+        P = Position(h % W, h // W)
+        if mem.bkind[h] == K_HARV:
+            if ct.get_global_resources() >= ct.get_harvester_cost() and ct.can_destroy(P):
+                ct.destroy(P)
+                mem.clear_building(h)
+        if mem.bkind[h] == 0 and ct.can_build_harvester(P):
+            ct.build_harvester(P)
+            mem.set_building(h, -1, K_HARV, 1, 0)
+            self.did = True
+        return True
+
+    def seek_line(self, ct, r):
+        """No pulse target known: walk up the least loaded entrance line (the reserved one first) so that its
+        harvester comes into view."""
+        if not self.eidx:
+            return False
+        mem = self.mem
+        lo = self.get_loads(r)
+        best = None
+        for e, k in self.eidx.items():
+            b = self.eload_b[k]
+            if b == 0:
+                continue
+            key = (0 if b == comms.LOAD_RESERVED else 1, b, k)
+            if best is None or key < best[0]:
+                best = (key, e)
+        if best is None:
+            return False
+        e = best[1]
+        far = None
+        for j in mem.conv:
+            if lo.entr.get(j, -1) == e or (j not in lo.entr and lo.follow(j) == e):
+                if far is None or lo.length.get(j, 0) > lo.length.get(far, 0):
+                    far = j
+        goal = far if far is not None else e
+        res = self.go(ct, {goal}, ("seek", goal))
+        return res != "nopath"
+
+    def tiebreak(self, ct):
+        """Last rounds (late.tiebreak_harvesters_at): harvesters on free ore raise the second tiebreak (docs "Win condition")."""
+        mem = self.mem
+        W = self.W
+        pos = ct.get_position()
+        i = pos.y * W + pos.x
+        cost = ct.get_harvester_cost()
+        if ct.get_global_resources() < cost:
+            return False
+        for v, d in mem.nbrs(i):
+            if mem.env[v] in (3, 4) and mem.bkind[v] == 0:
+                P = Position(v % W, v // W)
+                if ct.can_build_harvester(P):
+                    ct.build_harvester(P)
+                    mem.set_building(v, -1, K_HARV, 1, 0)
+                    self.did = True
+                    return True
+        goals = set()
+        for j in range(mem.N):
+            if mem.env[j] in (3, 4) and mem.bkind[j] == 0 and abs(j % W - pos.x) + abs(j // W - pos.y) <= 8:
+                for v, d in mem.nbrs(j):
+                    if self.standable(v):
+                        goals.add(v)
+        if not goals:
+            return False
+        res = self.go(ct, goals, ("tb",))
+        return res in ("moved", "wait", "here")
+
+    def report_turrets(self):
+        c = self.core_xy()
+        for x, y, et in self.mem.new_eturrets:
+            if c is not None and (x - c[0]) ** 2 + (y - c[1]) ** 2 > 100:
+                continue
+            if et == EntityType.SENTINEL or et == EntityType.GUNNER:
+                self.queue_report(comms.R_ETURRET, x, y)
+            elif et == EntityType.SPIKE:
+                self.queue_report(comms.R_ESPIKE, x, y)
+
     # ------------------------------------------------------------ turn
     def turn(self, ct):
         r = ct.get_current_round()
@@ -591,22 +835,52 @@ class Builder:
         self.read_comms(ct)
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
+        if self.mem.new_eturrets:
+            self.report_turrets()
+        if self.mem.danger_dirty:
+            dc = self.cfg["defense"]
+            self.mem.rebuild_danger(ct, dc["spike_cost"], dc["turret_line_cost"])
+            self.path = None
         if self.mem.lost:
             if self.logon:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
             self.mem.lost = []
+        ctl = self.ctrl
+        if self.num is not None and ctl["cull"] == self.num and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
+                and self.task is None:
+            self.ev("cull")
+            self.flush_log(ct, r)
+            ct.self_destruct()
+            return
+        busy = True
         if not self.emergency(ct):
-            t = self.pick_task()
-            if t is not None:
-                self.do_task(ct, t, r)
+            used = False
+            if self.num is not None and self.num in ctl["pulsers"]:
+                used = self.pulse(ct, r, ctl["pulsers"].index(self.num), ctl["pulse_on"])
             else:
-                if not self.explore(ct):
-                    self.guard(ct, r)
+                self.pulse_h = None
+            if not used and ctl["tiebreak"]:
+                used = self.tiebreak(ct)
+            if not used:
+                t = self.pick_task()
+                if t is not None:
+                    self.do_task(ct, t, r)
+                elif not self.explore(ct):
+                    busy = False
+                    if not self.eco:
+                        self.guard(ct, r)
+        self.idle_n = 0 if busy else self.idle_n + 1
+        if self.logon and r % 50 == 0:
+            self.ev("state idle_n=%d task=%s expl=%s pulse=%s ctl=%s" % (self.idle_n, self.task is not None, self.expl,
+                                                                       self.pulse_h, ctl))
         if not self.did:
             self.heal_adjacent(ct)
         self.send_report(ct, r)
-        if self.logon:
-            if self.events:
-                p = ct.get_position()
-                print("V1LOG r=%d id=%d num=%s pos=(%d,%d) %s" % (r, ct.get_id(), self.num, p.x, p.y, "; ".join(self.events)), file=sys.stderr)
-                self.events = []
+        self.flush_log(ct, r)
+
+    def flush_log(self, ct, r):
+        if self.logon and self.events:
+            p = ct.get_position()
+            print("V2LOG r=%d id=%d num=%s pos=(%d,%d) %s" % (r, ct.get_id(), self.num, p.x, p.y, "; ".join(self.events)),
+                  file=sys.stderr)
+            self.events = []

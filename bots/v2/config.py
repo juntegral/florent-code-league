@@ -1,22 +1,32 @@
-"""Settings of the v1 baseline bot. A candidate is one entry file that calls merged({...})."""
+"""Settings of the v2 bot (docs/strategy-v2.md, da-1). Every knob is a value; a candidate is one entry file
+that calls merged({...}). Stage A implements survival and economy; the stage-B keys exist and stay off
+(strike.mode "none", volt.first False, defense.anti_turret "none")."""
 
 DEFAULT = {
-    "bots": {"n": 5, "by_area": None,  # by_area example: [[200, 4], [450, 5], [901, 6]] (area <= first value -> second value)
-             "spawn_gap": 2, "reserve_ti": 20},
-    "econ": {"build_order": "out",  # "out" | "claim_first" | "claim_if_contested"
-             "claim_enemy_side": True,
-             "max_chain": 40,
-             "far_ore": "claim_only",  # "skip" | "claim_only"
-             "assign_timeout": 150,
-             "voltium": "ignore"},  # only "ignore" is implemented in v1
+    "bots": {"n_open": 4, "n_max": 6,            # n_max <= 7 (3-bit worker numbers on the board)
+             "respawn": True, "spawn_gap": 1, "reserve_ti": 10,
+             "cull_idle": True, "idle_rounds": 6,  # an idle builder reports idle after this many rounds
+             "eco_n_max": 7},                     # builders allowed on an economy map while open ore remains
+    "open": {"launcher": False, "home_spikes": 0},   # stage B
+    "econ": {"ti_harvesters_early": 3, "ti_harvesters_max": 8, "max_chain": 40, "build_order": "out",
+             "expand_after_strike": True,
+             "claim_enemy_side": True, "far_ore": "claim_only", "assign_timeout": 150,
+             "line_cap": 4.0,                     # harvesters one entrance line may carry (10 Ti/round / 2.5)
+             "voltium": "ignore"},                # stage A: voltium ore is not posted (no ammo use yet)
+    "volt": {"harvesters": 2, "max_chain": 22, "first": False},  # stage B
+    "mines": {"detect": True, "clear": True, "lay_home": 0, "lay_lane": 0},  # laying: not in stage A
+    "strike": {"mode": "none", "squad": 3, "guns": 6, "depart_volt": 60, "fire_volt": 140, "fire_ti": 420,
+               "ring_min": 3, "ring_max": 5, "avoid_spike": True, "hold_fire": True, "reinforce": True},  # stage B
+    "defense": {"heal": True, "heal_radius": 8, "threat_r2": 18, "alarm_r2": 50, "alarm_hold": 20,
+                "anti_turret": "none",            # stage B: "gunner" | "spike" | "none"
+                "ammo_reserve": 24, "max_gunners": 2, "retire_gunner": True,
+                "spike_cost": 8, "turret_line_cost": 4},   # path cost added near enemy spikes / on turret lines
+    "eco_mode": {"script": False, "pulse": True, "pulsers": 1, "keep_ti": 20},
+    "late": {"pulse_from": 700, "pulse_keep_ti": 150, "pulsers": 2, "tiebreak_harvesters_at": 990},
     "explore": {"grid": 4},
-    "defense": {"threat_r2": 18, "respond_dist": 8, "heal_core": True,
-                "spike_on_threat": False, "mines_ring": False},  # last two: placeholders
-    "late": {"mode": "guard"},  # only "guard" is implemented in v1
-    "strike": {"mode": "none"},  # only "none" is implemented in v1
     "cpu": {"soft_us": 5000},
     "rng": {"ties": True},
-    "debug": {"report": False, "indicators": False, "log": False},
+    "debug": {"report": False, "log": False},
 }
 
 

@@ -1,5 +1,5 @@
-"""Per-unit map memory: terrain, buildings, symmetry candidates."""
-from fcode import Direction, EntityType, Environment
+"""Per-unit map memory: terrain, buildings, symmetry candidates, enemy turrets, path danger and found mines."""
+from fcode import Direction, EntityType, Environment, Position
 
 DIRS = (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)
 DX = (0, 1, 0, -1)
@@ -47,10 +47,16 @@ class MapMem:
         self.reg = {}             # building id -> (tiles, kind, team, dir)
         self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
         self.conv = set()         # my conveyor tiles
+        self.harv = set()         # my harvester tiles
         self.me = ct.get_team()
         self.cands = [1, 2, 3]    # symmetry candidates: 1 rotation, 2 left-right, 3 up-down
         self.my_core = None
         self.enemy_core = None
+        self.eturrets = {}        # tile -> (EntityType, Direction) of an enemy turret seen there
+        self.danger = None        # list of extra path cost per tile, or None when no enemy turret is known
+        self.danger_dirty = False
+        self.mines = set()        # tiles where an enemy mine was found and not yet cleared
+        self.new_eturrets = []
         pit = ct.get_pit()
         if pit is not None:
             axis, at, width = pit
@@ -153,13 +159,21 @@ class MapMem:
             self.conv.add(i)
         else:
             self.conv.discard(i)
+        if kind == K_HARV and team == 1:
+            self.harv.add(i)
+        else:
+            self.harv.discard(i)
 
     def clear_building(self, i):
+        if i in self.eturrets:
+            del self.eturrets[i]
+            self.danger_dirty = True
         self.bid[i] = 0
         self.bkind[i] = 0
         self.bteam[i] = 0
         self.bdir[i] = 0
         self.conv.discard(i)
+        self.harv.discard(i)
 
     # ---- sensing
     def sense(self, ct):
@@ -175,6 +189,7 @@ class MapMem:
             if env[i] == 0:
                 env[i] = ENVMAP.get(ct.get_tile_env(t), 1)
                 new_env.append(i)
+        self.new_eturrets = []
         ids = ct.get_nearby_buildings()
         idset = set(ids)
         new_enemy = None
@@ -212,6 +227,14 @@ class MapMem:
             else:
                 self.set_building(p.y * W + p.x, b, k, team, d)
                 self.reg[b] = ([p.y * W + p.x], k, team, d)
+                if k == K_TUR and team == 2:
+                    et = ct.get_entity_type(b)
+                    dr = None
+                    if et == EntityType.SENTINEL or et == EntityType.GUNNER:
+                        dr = ct.get_direction(b)
+                    self.eturrets[p.y * W + p.x] = (et, dr)
+                    self.danger_dirty = True
+                    self.new_eturrets.append((p.x, p.y, et))
         bid = self.bid
         bkind = self.bkind
         for i in vis:
@@ -242,3 +265,36 @@ class MapMem:
             if (e == 3 or e == 4) and self.bkind[i] == 0:
                 ores.append((i % W, i // W, 0 if e == 3 else 1))
         return ores, new_enemy
+
+    # ---- danger (path costs near enemy turrets)
+    def rebuild_danger(self, ct, spike_cost, line_cost):
+        self.danger_dirty = False
+        if not self.eturrets:
+            self.danger = None
+            return
+        W = self.W
+        H = self.H
+        dg = [0] * self.N
+        for i, (et, dr) in self.eturrets.items():
+            x = i % W
+            y = i // W
+            if et == EntityType.SPIKE:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx = x + dx
+                        ny = y + dy
+                        if 0 <= nx < W and 0 <= ny < H:
+                            j = ny * W + nx
+                            if dg[j] < spike_cost:
+                                dg[j] = spike_cost
+            elif dr is not None:
+                try:
+                    tiles = ct.get_attackable_tiles_from(Position(x, y), dr, et)
+                except Exception:
+                    tiles = []
+                for t in tiles:
+                    if 0 <= t.x < W and 0 <= t.y < H:
+                        j = t.y * W + t.x
+                        if dg[j] < line_cost:
+                            dg[j] = line_cost
+        self.danger = dg
