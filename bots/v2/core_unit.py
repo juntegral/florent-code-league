@@ -1,5 +1,6 @@
 """The core: ore board, assignments, worker numbers with liveness, respawn, alarm, pulse and cull control."""
 import random
+import sys
 
 from fcode import EntityType, Position, ResourceType
 
@@ -23,7 +24,7 @@ class CoreUnit:
         self.eco = self.pit and not ct.pit_crossable()
         self.mode = comms.MODE_ECO if self.eco else comms.MODE_WAR
         bc = cfg["bots"]
-        self.n_open = bc["n_open"]
+        self.n_open = bc["eco_n_open"] if self.eco else bc["n_open"]
         self.n_max = min(7, max(self.n_open, bc["eco_n_max"] if self.eco else bc["n_max"]))
         self.ores = {}            # (x, y) -> entry dict, every ore the core knows
         self.skipped = set()
@@ -45,7 +46,8 @@ class CoreUnit:
         self.workers = {}         # number -> {"id", "last", "idle", "born"}
         self.pulsers = []
         self.pulse_on = 0
-        self.cull_num = None
+        self.cull = set()         # worker numbers told to self-destruct
+        self.pulse_run = 0        # pulsers in the current unbroken run (0: no run)
         self.cull_since = -1
         self.rate = 0.0           # estimated titanium per round arriving at the core through its entrances
         self.entr = []            # (building id) of my conveyors on core-side tiles that point into the core
@@ -285,8 +287,7 @@ class CoreUnit:
             self.release(n)
             if n in self.pulsers:
                 self.pulsers.remove(n)
-            if self.cull_num == n:
-                self.cull_num = None
+            self.cull.discard(n)
 
     def n_alive(self, ct):
         return min(len(self.workers), max(0, ct.get_unit_count() - 1))
@@ -303,7 +304,7 @@ class CoreUnit:
                     e["asg"] = comms.ASG_NONE
                 else:
                     busy.add(e["asg"])
-        free = sorted(w for w in self.workers if w not in busy and w not in self.pulsers and w != self.cull_num
+        free = sorted(w for w in self.workers if w not in busy and w not in self.pulsers and w not in self.cull
                       and self.penalty.get(w, -1) <= r)
         if not free:
             return
@@ -361,8 +362,8 @@ class CoreUnit:
             if left == 0 and r >= 40:
                 return max(1, len(self.pulsers))
             t = self.n_open
-            if left > self.n_open and ct.get_global_resources() >= 150:
-                t = min(self.n_max, self.n_open + (left - self.n_open + 1) // 2)
+            if left >= self.cfg["bots"]["eco_more_from"] and ct.get_global_resources() >= 150:
+                t = self.n_max
             return t
         return self.n_open
 
@@ -372,7 +373,7 @@ class CoreUnit:
             return False
         if self.n_alive(ct) >= self.target_builders(ct, r):
             return False
-        if self.cull_num is not None:
+        if self.cull:
             return False
         if r - self.last_spawn < bc["spawn_gap"]:
             return False
@@ -416,11 +417,13 @@ class CoreUnit:
         lc = self.cfg["late"]
         k = 0
         keep = 0
+        slack = 0
         if self.eco and ec["pulse"] and not self.alarm:
             k = ec["pulsers"]
             keep = ec["keep_ti"]
-            if self.work_left() > 0 and ct.get_global_resources() < 600:
-                k = 0
+            slack = ec["start_slack"]
+            if self.work_left() > 0:
+                k = 0       # build-out first: a harvester pays more than a pulse
         elif not self.eco and r >= lc["pulse_from"] and not self.alarm:
             k = lc["pulsers"]
             keep = lc["pulse_keep_ti"]
@@ -428,22 +431,39 @@ class CoreUnit:
             k = 0       # the entrances are full: a pulse adds nothing
         T = ct.get_global_resources()
         C = ct.get_harvester_cost()
-        # Pulsers are assigned while pulsing is allowed; each pulse is made when the stock covers it (above keep).
-        # The number of pulses the stored titanium buys does not depend on when they are made, so spending as it
-        # comes leaves nothing unused at the end.
-        kk = k
-        if not self.eco:
-            kk = 0
+        # A pulse gains most in an unbroken run: a rebuild every round turns the harvester's 2.5 per round into 10, while
+        # scattered rebuilds lose its own outputs. So start a run when the stock carries j pulsers every round to the end
+        # (T + R * (income + 7.5 j - j C) >= keep, income measured before the run), then keep pulsing while the stock
+        # covers a pulse (docs/strategy-v2.md da-7 step 3; rules replication: pulse only from surplus).
+        R = max(0, 994 - r)
+        inc = 2.5 + self.rate
+        try:
+            sc = float(ct.get_scale_percent())
+            if sc > 10:
+                sc = sc / 100.0
+            Cp = int(20 * (sc - 0.05))      # the rebuild is priced after the demolition removed its 5% (doc "Cost scaling")
+            if Cp <= 0 or Cp > C:
+                Cp = C
+        except Exception:
+            Cp = C
+        kk = 0
+        if self.pulse_run > 0 and k > 0:
+            kk = min(k, self.pulse_run)
+            while kk > 0 and T < kk * C + keep:
+                kk -= 1
+        else:
             for j in range(1, k + 1):
-                if T >= j * C + keep:
+                if T >= j * C + keep and T + R * (inc + 7.5 * j - j * Cp) >= keep - slack:
                     kk = j
-            if len(self.pulsers) > kk and T >= C + keep:
-                kk = len(self.pulsers)
+        self.pulse_run = kk
+        on = kk > 0
+        if self.eco and k > 0 and kk == 0:
+            kk = k          # the pulser waits at its harvester for the run to start
         cur = [n for n in self.pulsers if n in self.workers]
         if len(cur) > kk:
             cur = cur[:kk]
         if len(cur) < kk:
-            cands = sorted((n for n in self.workers if n not in cur and n != self.cull_num),
+            cands = sorted((n for n in self.workers if n not in cur and n not in self.cull),
                            key=lambda n: (0 if self.workers[n]["idle"] >= 0 else 1, n))
             for n in cands:
                 if len(cur) >= kk:
@@ -451,28 +471,26 @@ class CoreUnit:
                 cur.append(n)
                 self.release(n)
         self.pulsers = cur
-        self.pulse_on = 1 if (cur and T >= C + keep) else 0
+        self.pulse_on = 1 if (cur and on) else 0
         if self.cfg["debug"]["log"] and r % 50 == 0:
-            import sys
             print("V2CORE r=%d k=%d kk=%d T=%d C=%d rate=%.1f left=%d pulsers=%s workers=%s eload=%s res=%d" % (
                 r, k, kk, T, C, self.rate, self.work_left(), self.pulsers, sorted(self.workers), [round(x, 1) for x in self.eload],
                 self.reserved), file=sys.stderr)
-        # culling: one idle builder at a time, never below what is still needed
+        # culling: idle builders beyond what is still needed, all at once (each builder adds 20% to every cost)
         if not self.cfg["bots"]["cull_idle"]:
-            self.cull_num = None
+            self.cull = set()
             return
-        if self.cull_num is not None:
-            if self.cull_num not in self.workers or r - self.cull_since > 30:
-                self.cull_num = None
-            else:
-                return
+        self.cull = set(n for n in self.cull if n in self.workers)
+        if self.cull and r - self.cull_since <= 30:
+            return
+        self.cull = set()
         need = self.target_builders(ct, r)
-        if self.n_alive(ct) <= need:
+        extra = self.n_alive(ct) - need
+        if extra <= 0:
             return
-        idle = [n for n, w in self.workers.items() if w["idle"] >= 0 and r - w["idle"] >= self.cfg["bots"]["idle_rounds"]
-                and n not in self.pulsers]
+        idle = sorted((n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers), reverse=True)
         if idle:
-            self.cull_num = max(idle)
+            self.cull = set(idle[:extra])
             self.cull_since = r
 
     def write_all(self, ct, r):
@@ -494,7 +512,7 @@ class CoreUnit:
             ct.write_store(comms.S_BOARD + s, vals[s] & comms.M32)
         tb = 1 if r >= self.cfg["late"]["tiebreak_harvesters_at"] else 0
         late = 1 if (not self.eco and r >= self.cfg["late"]["pulse_from"]) else 0
-        ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull_num, late, tb))
+        ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb))
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
 

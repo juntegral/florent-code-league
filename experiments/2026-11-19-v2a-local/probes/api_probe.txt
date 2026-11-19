@@ -1,0 +1,61 @@
+$ .venv/bin/fcode run experiments/2026-11-19-v2a-local/probes/api_probe.py experiments/2026-11-19-v2a-local/probes/api_probe.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/api_probe.replay26 2>&1 | grep -v "Completed turn" | grep -v "ore None" | grep -v "barrier on empty ore True" | head -60
+AP 1 Team.A core get_hp 906681840 40
+AP 1 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 1 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 1 Team.A core get_hp 185254775 40
+AP 1 Team.A core get_position 185254775 Position(x=2, y=1)
+AP 1 Team.A core get_entity_type 185254775 EntityType.BUILDER_BOT
+AP 1 Team.A unit_count 3
+AP 2 Team.A ore Position(x=6, y=1)
+AP 15 Team.A core get_hp 906681840 40
+AP 15 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 15 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 15 Team.A core get_hp 185254775 40
+AP 15 Team.A core get_position 185254775 Position(x=5, y=1)
+AP 15 Team.A core get_entity_type 185254775 EntityType.BUILDER_BOT
+AP 15 Team.A unit_count 3
+AP 20 Team.A built harvester; ti before 484 after 456 cost now 29
+AP 21 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 456 -> 428 can_move after False can_act False
+AP 22 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 428 -> 400 can_move after False can_act False
+AP 23 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 400 -> 372 can_move after False can_act False
+AP 24 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 382 -> 354 can_move after False can_act False
+AP 25 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 354 -> 326 can_move after False can_act False
+AP 26 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 326 -> 298 can_move after False can_act False
+AP 27 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 298 -> 270 can_move after False can_act False
+AP 28 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 280 -> 252 can_move after False can_act False
+AP 29 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 252 -> 224 can_move after False can_act False
+AP 30 Team.A core get_hp 906681840 40
+AP 30 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 30 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 30 Team.A core get_hp 185254775 40
+AP 30 Team.A core get_position 185254775 Position(x=5, y=1)
+AP 30 Team.A core get_entity_type 185254775 EntityType.BUILDER_BOT
+AP 30 Team.A unit_count 3
+AP 30 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 224 -> 196 can_move after False can_act False
+AP 31 Team.A core get_hp 906681840 40
+AP 31 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 31 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 31 Team.A core get_hp 185254775 40
+AP 31 Team.A core get_position 185254775 Position(x=5, y=1)
+AP 31 Team.A core get_entity_type 185254775 EntityType.BUILDER_BOT
+AP 31 Team.A unit_count 3
+AP 31 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 196 -> 168 can_move after False can_act False
+AP 32 Team.A core get_hp 906681840 40
+AP 32 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 32 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 32 Team.A core get_hp 185254775 40
+AP 32 Team.A core get_position 185254775 Position(x=5, y=1)
+AP 32 Team.A core get_entity_type 185254775 EntityType.BUILDER_BOT
+AP 32 Team.A unit_count 3
+AP 32 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 178 -> 150 can_move after False can_act False
+AP 33 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 150 -> 122 can_move after False can_act False
+AP 34 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 122 -> 94 can_move after False can_act False
+AP 35 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 94 -> 66 can_move after False can_act False
+AP 36 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 76 -> 48 can_move after False can_act False
+AP 37 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt True ti 48 -> 20 can_move after False can_act False
+AP 38 Team.A pulse can_destroy True cost before/after destroy 29 28 rebuilt False ti 20 -> 20 can_move after True can_act True
+AP 40 Team.A core get_hp 906681840 40
+AP 40 Team.A core get_position 906681840 Position(x=1, y=1)
+AP 40 Team.A core get_entity_type 906681840 EntityType.BUILDER_BOT
+AP 40 Team.A core get_hp 185254775 40
+AP 40 Team.A core get_position 185254775 Position(x=5, y=1)

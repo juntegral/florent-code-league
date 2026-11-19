@@ -1,0 +1,9 @@
+$ .venv/bin/fcode run experiments/2026-11-19-v2a-local/probes/dead_probe.py experiments/2026-11-19-v2a-local/probes/dead_probe.py maps/dev/dev_big20.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/dead_probe.replay26 2>&1 | grep -v "Completed turn" | grep -v "ore None" | grep -v "barrier on empty ore True" | head -60
+DP 0 Team.A get_hp 40 pos Position(x=1, y=1) units 2
+DP 12 Team.A raises GameError Entity out of vision range units 2
+DP 19 Team.A raises GameError Entity out of vision range units 2
+DP 19 Team.A self_destruct at Position(x=18, y=1)
+DP 20 Team.A raises GameError Entity out of vision range units 1
+DP 21 Team.A raises GameError Entity out of vision range units 1
+DP 25 Team.A raises GameError Entity out of vision range units 1
+{"replay": "/tmp/claude-0/dead_probe.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2970, "a_titanium_collected": 0, "b_titanium": 3000, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 1, "b_units": 0, "b_buildings": 1}

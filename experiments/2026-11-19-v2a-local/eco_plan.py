@@ -290,6 +290,12 @@ def simulate(out, dist, cap, B=5, rounds=1000):
     return col
 
 
+def score(p, exclusive):
+    """Selection score: simulated collected; on a pulse map (--exclusive-first) each conveyor also costs about 36
+    collected [model: +1% scale = 0.2 Ti on each of ~720 rebuilds, 144 Ti, at ~4 Ti of stock per collected via pulses]."""
+    return p["sim"] - (36.0 * p["conveyors"] if exclusive else 0.0)
+
+
 def main():
     """--restarts N --seed S: N randomised orders (ore order jittered by up to --noise steps, random ties); the plan with
     the highest planned rate, then the fewest conveyors, is printed."""
@@ -307,7 +313,7 @@ def main():
     rng = random.Random(seed)
     for i in range(n):
         q = plan(name, cap, ex, rng, noise, gc)
-        if q["sim"] > p["sim"]:
+        if score(q, ex) > score(p, ex):
             p = q
     print("# restarts=%d seed=%d noise=%.1f greedy_cost=%s; simulated collected [model] %.0f" % (n, seed, noise, gc, p["sim"]))
     print("# %s: %d chained harvesters, %d conveyors, planned rate %.1f Ti/round, %d ores left over" % (

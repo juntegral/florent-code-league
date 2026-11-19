@@ -893,6 +893,8 @@ class Builder:
                     mem.set_building(v, -1, K_HARV, 1, 0)
                     self.did = True
                     return True
+        if ct.get_cpu_time_elapsed() > self.cfg["cpu"]["soft_us"] // 2:
+            return False
         goals = set()
         for j in range(mem.N):
             if mem.env[j] in (3, 4) and mem.bkind[j] == 0 and abs(j % W - pos.x) + abs(j // W - pos.y) <= 8:
@@ -919,7 +921,7 @@ class Builder:
                 self.queue_report(comms.R_REOPEN, t % W, t // W)
             t = None
         if t is None:
-            if r < self.sweep_next:
+            if r < self.sweep_next or ct.get_cpu_time_elapsed() > self.cfg["cpu"]["soft_us"] // 2:
                 return False
             self.sweep_next = r + 10
             core = self.core_xy()
@@ -996,7 +998,7 @@ class Builder:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
             self.mem.lost = []
         ctl = self.ctrl
-        if self.num is not None and ctl["cull"] == self.num and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
+        if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
                 and self.task is None:
             self.ev("cull")
             self.flush_log(ct, r)
@@ -1015,7 +1017,7 @@ class Builder:
                 t = self.pick_task()
                 if t is not None:
                     self.do_task(ct, t, r)
-                elif not self.explore(ct):
+                elif self.script is not None or not self.explore(ct):
                     busy = False
                     if self.sweep(ct, r):
                         busy = True

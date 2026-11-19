@@ -1,0 +1,22 @@
+{
+  "experiment": "2026-11-19-v2a-local",
+  "what": "v2 stage A (survival and economy) built from bots/v1; local gates (a)-(e) from the task",
+  "bot": "bots/v2 (entry main.py; gates run bots/v2/c_report.py = same config plus stderr CPU/error summary lines)",
+  "engine": "fcode 2.6.0 local, every game --tle 10 --json (rungames.py adds --mark 0 --replay <tmp>)",
+  "maps": "development pool maps senja oresund fano dovre hallands tjorn heimaey lofoten samso inari; sealed scoring maps and maps/bank not used",
+  "files": {
+    "gates.sh": "the gate commands",
+    "rungames.py": "runs games in parallel, writes one JSON line per game (command, CLI result, replay summary)",
+    "summarize.py": "gate verdicts from gate_*.jsonl -> gates.txt",
+    "gate_a.*": "v2 vs bots/starter, 10 maps, both seats, seed 1",
+    "gate_b.*": "v1 and v2 vs minebot.py (mine-laying test opponent), 4 maps, both seats",
+    "gate_c.*": "v2 vs bots/starter on oresund and inari, both seats, seeds 1-2",
+    "gate_d.*": "v2 vs v1, 10 maps, both seats, seeds 1-2",
+    "gates.txt": "summary",
+    "eco_plan.py, plan_*.txt, make_eco_script.py, make_eco_script.txt": "offline plans for the two known economy maps -> bots/v2/eco_script_data.py",
+    "minebot.py": "test opponent for gate (b)",
+    "probes/": "rule probes: Core cannot read far own units (heartbeat liveness instead); destroy+rebuild in one turn; can_build_barrier True on empty ore",
+    "maps_info.py, show_map.py": "map size / ASCII view of allowed maps only"
+  },
+  "results_file": "gates.txt"
+}

@@ -6,7 +6,7 @@ DEFAULT = {
     "bots": {"n_open": 4, "n_max": 6,            # n_max <= 7 (3-bit worker numbers on the board)
              "respawn": True, "spawn_gap": 1, "reserve_ti": 10,
              "cull_idle": True, "idle_rounds": 6,  # an idle builder reports idle after this many rounds
-             "eco_n_max": 7},                     # builders allowed on an economy map while open ore remains
+             "eco_n_max": 5, "eco_more_from": 12, "eco_n_open": 4},                     # builders on an economy map while >= eco_more_from ores are open
     "open": {"launcher": False, "home_spikes": 0},   # stage B
     "econ": {"ti_harvesters_early": 3, "ti_harvesters_max": 8, "max_chain": 40, "max_chain_far": 12, "build_order": "out",
              "expand_after_strike": True,
@@ -24,7 +24,8 @@ DEFAULT = {
                 "spike_cost": 8, "turret_line_cost": 4},   # path cost added near enemy spikes / on turret lines
     "sweep": {"on": True, "min_ti": 60},          # idle builders remove enemy buildings that take our harvesters' output
                                                   # or sit on ore of our half (docs/rules-audit.md fact 4)
-    "eco_mode": {"script": True, "pulse": True, "pulsers": 1, "keep_ti": 20},
+    "eco_mode": {"script": True, "pulse": True, "pulsers": 1, "keep_ti": 20,
+                 "start_slack": 0},             # start the pulse run when it falls short of the end by at most this much
     "late": {"pulse_from": 700, "pulse_keep_ti": 150, "pulsers": 2, "tiebreak_harvesters_at": 990},
     "explore": {"grid": 4},
     "cpu": {"soft_us": 5000},

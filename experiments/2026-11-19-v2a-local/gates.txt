@@ -1,0 +1,52 @@
+== gate (a) health: v2 on 10 maps, both seats, vs v1 (gate_d seed 1) and vs starter (gate_a)
+  games 40, failing 0
+== gate (b) mines: v1 and v2 against experiments/2026-11-19-v2a-local/minebot.py
+  bots/v1/c_report.py    games 8  enemy mines laid 1210  my builders killed by mines 39  mines found (sum over my units) 0
+  bots/v2/c_report.py    games 8  enemy mines laid 1404  my builders killed by mines 0  mines found (sum over my units) 443
+== gate (c) economy maps vs bots/starter (titanium collected by v2)
+  oresund  target 25070: s1A=24940 s1B=24920 s2A=24940 s2B=24920  min 24920
+  inari    target 75180: s1A=71230 s1B=71470 s2A=71180 s2B=71470  min 71180
+== gate (d) v2 vs v1, 10 maps, both seats, seeds 1 and 2
+  senja     s1 seat A WIN   v2  17840  v1  11950  titanium_collected
+  senja     s1 seat B WIN   v2  17020  v1  16210  titanium_collected
+  senja     s2 seat A WIN   v2  15800  v1  11820  titanium_collected
+  senja     s2 seat B WIN   v2  15850  v1  14420  titanium_collected
+  oresund   s1 seat A WIN   v2  24940  v1  14610  titanium_collected
+  oresund   s1 seat B WIN   v2  24920  v1  19360  titanium_collected
+  oresund   s2 seat A WIN   v2  24940  v1  19390  titanium_collected
+  oresund   s2 seat B WIN   v2  24920  v1  19350  titanium_collected
+  fano      s1 seat A WIN   v2  10730  v1   6180  titanium_collected
+  fano      s1 seat B WIN   v2   9290  v1   7370  titanium_collected
+  fano      s2 seat A WIN   v2  10730  v1   6180  titanium_collected
+  fano      s2 seat B WIN   v2  10340  v1   6580  titanium_collected
+  dovre     s1 seat A LOSS  v2  11280  v1  11510  titanium_collected
+  dovre     s1 seat B WIN   v2  15960  v1  13430  titanium_collected
+  dovre     s2 seat A WIN   v2  15800  v1   9880  titanium_collected
+  dovre     s2 seat B LOSS  v2  10960  v1  11560  titanium_collected
+  hallands  s1 seat A WIN   v2  14910  v1   5820  titanium_collected
+  hallands  s1 seat B WIN   v2  16600  v1  12790  titanium_collected
+  hallands  s2 seat A WIN   v2  15030  v1   9460  titanium_collected
+  hallands  s2 seat B WIN   v2  16140  v1   9430  titanium_collected
+  tjorn     s1 seat A WIN   v2  13610  v1   3150  titanium_collected
+  tjorn     s1 seat B WIN   v2  14550  v1   1790  titanium_collected
+  tjorn     s2 seat A WIN   v2  13260  v1   3590  titanium_collected
+  tjorn     s2 seat B WIN   v2  11260  v1   8080  titanium_collected
+  heimaey   s1 seat A WIN   v2  22020  v1   8770  titanium_collected
+  heimaey   s1 seat B WIN   v2  16130  v1  13340  titanium_collected
+  heimaey   s2 seat A WIN   v2  15220  v1   7720  titanium_collected
+  heimaey   s2 seat B WIN   v2  15800  v1  11040  titanium_collected
+  lofoten   s1 seat A WIN   v2  23610  v1   9590  titanium_collected
+  lofoten   s1 seat B WIN   v2  16120  v1   9630  titanium_collected
+  lofoten   s2 seat A WIN   v2  23790  v1   9630  titanium_collected
+  lofoten   s2 seat B WIN   v2  22100  v1   9630  titanium_collected
+  samso     s1 seat A WIN   v2  12920  v1   9710  titanium_collected
+  samso     s1 seat B WIN   v2  15420  v1   9730  titanium_collected
+  samso     s2 seat A WIN   v2  19760  v1   9730  titanium_collected
+  samso     s2 seat B WIN   v2  18870  v1   9720  titanium_collected
+  inari     s1 seat A WIN   v2  71230  v1  19520  titanium_collected
+  inari     s1 seat B WIN   v2  71470  v1  24240  titanium_collected
+  inari     s2 seat A WIN   v2  71180  v1  24160  titanium_collected
+  inari     s2 seat B WIN   v2  71470  v1  19550  titanium_collected
+  v2 wins 38, losses 2
+== gate (e) CPU: max exec time of one v2 unit turn (replay exec_time_us), turns over 5 ms, timed-out turns
+  max 3392 us (('samso', 2, 'A', 'gate_d.jsonl')), turns >= 5 ms: 0, timed out: 0, games 76

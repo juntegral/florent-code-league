@@ -1,7 +1,7 @@
 """Test opponent for gate (b), never submitted: it only lays mines (docs/florent-docs.md "Mine").
 Three builders walk to ore tiles they see (nearest to the map centre first, then anything) and lay a hidden mine on every
 empty tile beside them that is more than 3 tiles from their own core: the tiles a harvester builder stands on. Between
-ores they walk to random points (seeded by unit id) and lay a mine on every second step. Up to 80 mines. No harvesting."""
+ores they walk to random points (seeded by unit id) and lay a mine on every second step. Up to 80 mines per builder. No harvesting."""
 import random
 
 from fcode import Direction, EntityType, Environment, Position

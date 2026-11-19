@@ -94,13 +94,13 @@ def unpack_report(v):
     return (v & 63, (v >> 6) & 63, (v >> 12) & 15, (v >> 16) & 63, (v >> 22) & 511, (v >> 31) & 1)
 
 
-def pack_ctrl(pulse_on, pulsers, cull_num, late, tiebreak):
-    """pulsers: list of up to 3 worker numbers that pulse; cull_num: number told to self-destruct, or None."""
+def pack_ctrl(pulse_on, pulsers, cull, late, tiebreak):
+    """pulsers: list of up to 3 worker numbers that pulse; cull: set of numbers told to self-destruct."""
     v = (pulse_on & 1) | (min(len(pulsers), 3) << 1)
     for k, n in enumerate(pulsers[:3]):
         v |= (n & 7) << (3 + 3 * k)
-    if cull_num is not None:
-        v |= (1 << 12) | ((cull_num & 7) << 13)
+    for n in cull:
+        v |= 1 << (18 + (n & 7))
     v |= (late & 1) << 16
     v |= (tiebreak & 1) << 17
     return v & M32
@@ -109,7 +109,7 @@ def pack_ctrl(pulse_on, pulsers, cull_num, late, tiebreak):
 def unpack_ctrl(v):
     k = (v >> 1) & 3
     pulsers = [(v >> (3 + 3 * i)) & 7 for i in range(k)]
-    cull = ((v >> 13) & 7) if (v >> 12) & 1 else None
+    cull = set(n for n in range(8) if (v >> (18 + n)) & 1)
     return {"pulse_on": v & 1, "pulsers": pulsers, "cull": cull, "late": (v >> 16) & 1, "tiebreak": (v >> 17) & 1}
 
 
