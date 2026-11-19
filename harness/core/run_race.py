@@ -58,6 +58,7 @@ def main(argv=None):
     pr.add_argument("--base", required=True)
     pr.add_argument("--candidates", required=True)
     pr.add_argument("--budget-screen")
+    pr.add_argument("--metric", choices=("d", "m"), help="the deciding score (default d)")
     pr.add_argument("--config")
     ps = sub.choices["score"]
     ps.add_argument("--race-dir", required=True)
@@ -82,6 +83,8 @@ def main(argv=None):
             cj["workers"] = a.workers
         if a.cluster_stats:
             cj["cluster_stats"] = True
+        if a.metric is not None:
+            cj["metric"] = a.metric
         cfg = race.RaceConfig(**cj)
         with open(a.candidates, encoding="utf-8") as f:
             cands = json.load(f)

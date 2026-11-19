@@ -4,5 +4,7 @@
  "result": {"from": "stdout", "kind": "json", "path": ["winner"],
             "table": {"A": "a", "B": "b", "None": "draw", "null": "draw", "draw": "draw", "Draw": "draw"}},
  "timeout_s": 600,
+ "margin": {"a_path": ["a_titanium_collected"], "b_path": ["b_titanium_collected"],
+            "decisive_path": ["win_condition"], "decisive_values": ["core_destroyed", "resigned"]},
  "version_cmd": ".venv/bin/fcode --version"
 }

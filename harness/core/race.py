@@ -10,6 +10,8 @@ from .ledger import Ledger, LedgerError
 from .stats import mean_se, leave_ok, LEAVE_RULES, wlt
 
 VALID_NUM, VALID_DEN = 4, 5     # a phase needs valid pairs >= 4/5 of the registered number
+METRICS = ("d", "m")            # d = win/loss score in [-1, 1], m = margin score in [-0.5, 0.5] (spec section 10)
+M_TOL = 1e-9
 
 
 class RaceError(Exception):
@@ -26,6 +28,7 @@ class RaceConfig:
     leave_rule: str = "mean>0"
     budget_S: dict = None
     cluster_stats: bool = False     # mean / SE over cluster means (one mean per cluster, equal weight)
+    metric: str = "d"               # the score that decides: leaving the base, survivor and target ranking ("d" or "m")
     batch_pairs: int = 8            # pairs reserved against the ledger together; independent of workers
     workers: int = 1                # concurrent pairs for a parallel-safe backend; not part of the record config
 
@@ -55,22 +58,39 @@ def cluster_stat(pairs):
             "pos": sum(1 for x in cm if x > 0), "neg": sum(1 for x in cm if x < 0)}
 
 
-def table_from_rows(rows, specs, n_units, n_reg, cluster=False):
+def _stat(rs, key, cluster):
+    """Statistics of one score over the rows that have it: dict(valid, mean, se, clusters, pos, neg)."""
+    pr = [r for r in rs if r.get(key) is not None]
+    if cluster:
+        return cluster_stat([(r.get("cluster", r["unit"]), r[key]) for r in pr])
+    n, m, se = mean_se([r[key] for r in pr])
+    return {"valid": n, "mean": m, "se": se, "clusters": n, "pos": None, "neg": None}
+
+
+def table_from_rows(rows, specs, n_units, n_reg, cluster=False, metric="d"):
     """Per-candidate table from pair rows (the same function is used by the record check).
+    `mean` / `se` / `valid` / `enough` are those of `metric` (the deciding score); both scores are always given as
+    d_* and m_* (valid, mean, se, and clusters with cluster=True).
     With cluster=True mean / SE are cluster statistics and a candidate with fewer than 2 clusters is not `enough`."""
+    if metric not in METRICS:
+        raise ValueError("unknown metric %r" % (metric,))
     out = []
     for sp in specs:
-        rs = [r for r in rows if r["cand"] == sp and r["d"] is not None]
-        n_run = sum(1 for r in rows if r["cand"] == sp)
+        rs = [r for r in rows if r["cand"] == sp]
+        n_run = len(rs)
+        sd, sm = _stat(rs, "d", cluster), _stat(rs, "m", cluster)
+        st = sd if metric == "d" else sm
+        row = {"cand": sp, "n_units": n_units, "n_run": n_run, "valid": st["valid"], "mean": st["mean"], "se": st["se"]}
         if cluster:
-            st = cluster_stat([(r.get("cluster", r["unit"]), r["d"]) for r in rs])
-            out.append({"cand": sp, "n_units": n_units, "n_run": n_run, "valid": st["valid"], "mean": st["mean"],
-                        "se": st["se"], "clusters": st["clusters"], "pos_clusters": st["pos"], "neg_clusters": st["neg"],
-                        "enough": enough(st["valid"], n_reg) and st["clusters"] >= 2})
+            row.update(clusters=st["clusters"], pos_clusters=st["pos"], neg_clusters=st["neg"],
+                       enough=enough(st["valid"], n_reg) and st["clusters"] >= 2)
         else:
-            n, m, se = mean_se([r["d"] for r in rs])
-            out.append({"cand": sp, "n_units": n_units, "n_run": n_run,
-                        "valid": n, "mean": m, "se": se, "enough": enough(n, n_reg)})
+            row["enough"] = enough(st["valid"], n_reg)
+        for k, x in (("d", sd), ("m", sm)):
+            row.update({k + "_valid": x["valid"], k + "_mean": x["mean"], k + "_se": x["se"]})
+            if cluster:
+                row[k + "_clusters"] = x["clusters"]
+        out.append(row)
     return out
 
 
@@ -165,8 +185,11 @@ class _Runner:
             d = res.d
             if d is not None and not (-1 <= d <= 1):
                 raise RaceError("backend returned d outside [-1, 1]: %r" % (d,))
+            m = getattr(res, "m", None)
+            if m is not None and (d is None or not (-0.5 - M_TOL <= m <= 0.5 + M_TOL)):
+                raise RaceError("backend returned m outside [-0.5, 0.5] or with no d: %r" % (m,))
             row = {"phase": phase, "cand": cand["spec"], "unit": unit, "cluster": self.backend.cluster_of(unit), "budget": btext,
-                   "d": d, "cost": cost, "flags": list(res.flags) + (["reused"] if cached else []), "detail": res.detail}
+                   "d": d, "m": m, "cost": cost, "flags": list(res.flags) + (["reused"] if cached else []), "detail": res.detail}
             self.rows.append(row)
             out.append(row)
         return out
@@ -190,6 +213,8 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
     cfg = config or RaceConfig()
     if cfg.leave_rule not in LEAVE_RULES:
         raise RaceError("unknown leave_rule %r" % cfg.leave_rule)
+    if cfg.metric not in METRICS:
+        raise RaceError("unknown metric %r" % (cfg.metric,))
     cands = normalize_candidates(candidates)
     base_c = backend.canonical(base)
     flags, seen = [], {base_c}
@@ -236,7 +261,7 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
                 m = run.mean_cost(btext)
                 led.reserve({c: cfg.n_confirm * v for c, v in m.items()})
         prows = [r for r in run.rows if r["phase"] == name]
-        tbl = table_from_rows(prows, specs, len(units), n_reg, cfg.cluster_stats)
+        tbl = table_from_rows(prows, specs, len(units), n_reg, cfg.cluster_stats, cfg.metric)
         status = "aborted" if aborted else ("ok" if any(r["enough"] for r in tbl) else "invalid")
         rnd = {"phase": name, "budget": btext, "n_registered": n_reg,
                "units": {"n": len(units), "sha256": sha_ids(units)}, "status": status, "table": tbl}
@@ -364,25 +389,31 @@ def score(backend, a, b, budget, n, exclude, cluster_stats=False, workers=1):
     else:
         with ThreadPoolExecutor(max_workers=min(w, len(jobs))) as ex:
             results = list(ex.map(lambda j: backend.play_pair(*j), jobs))
-    rows = [{"phase": "score", "cand": a, "unit": u, "cluster": backend.cluster_of(u), "budget": budget, "d": res.d,
-             "cost": {c: v for c, v in res.cost.items() if c not in tcur}, "flags": list(res.flags), "detail": res.detail}
-            for u, res in zip(units, results)]
-    ok_rows = [r for r in rows if r["d"] is not None]
+    rows = []
+    for u, res in zip(units, results):
+        m = getattr(res, "m", None)
+        if m is not None and (res.d is None or not (-0.5 - M_TOL <= m <= 0.5 + M_TOL)):
+            raise RaceError("backend returned m outside [-0.5, 0.5] or with no d: %r" % (m,))
+        rows.append({"phase": "score", "cand": a, "unit": u, "cluster": backend.cluster_of(u), "budget": budget, "d": res.d, "m": m,
+                     "cost": {c: v for c, v in res.cost.items() if c not in tcur}, "flags": list(res.flags), "detail": res.detail})
     out = {"a": ca, "b": cb, "budget": budget, "same": False, "n_registered": n,
            "units": {"n": len(units), "sha256": sha_ids(units)}}
-    if cluster_stats:
-        st = cluster_stat([(r["cluster"], r["d"]) for r in ok_rows])
-        nn, m, se, nc = st["valid"], st["mean"], st["se"], st["clusters"]
-        out.update(cluster_stats=True, clusters=nc, pos_clusters=st["pos"], neg_clusters=st["neg"])
-    else:
-        nn, m, se = mean_se([r["d"] for r in ok_rows])
-        nc = nn
-    ok = enough(nn, n)
-    out.update(valid=nn, mean=m, se=se, enough=ok)
-    if not ok:
-        out["verdict"] = "invalid"
-    elif nc < 2:
-        out["verdict"], out["note"] = "NA", "판정 불가: 묶음 2개 미만"
-    else:
-        out["verdict"] = wlt(m, se, nc)
+    # d: mean / se / verdict (as before). m: the same under m_*; each is judged on its own valid pairs.
+    for key, pre in (("d", ""), ("m", "m_")):
+        st = _stat(rows, key, cluster_stats)
+        nn, m_, se, nc = st["valid"], st["mean"], st["se"], st["clusters"]
+        if cluster_stats:
+            out.update({pre + "clusters": nc, pre + "pos_clusters": st["pos"], pre + "neg_clusters": st["neg"]})
+            if key == "d":
+                out["cluster_stats"] = True
+        ok = enough(nn, n)
+        out.update({pre + "valid": nn, pre + "mean": m_, pre + "se": se, pre + "enough": ok})
+        if not ok:
+            out[pre + "verdict"] = "invalid"
+        elif nc < 2:
+            out[pre + "verdict"] = "NA"
+            if key == "d":
+                out["note"] = "판정 불가: 묶음 2개 미만"
+        else:
+            out[pre + "verdict"] = wlt(m_, se, nc)
     return out, rows

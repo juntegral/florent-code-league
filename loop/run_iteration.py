@@ -50,7 +50,7 @@ def halt_reason(paths, cfg, state, kit, overrides=None, smoke=False):
     return None
 
 
-def _table(rows_path):
+def _table(rows_path, key="d"):
     import json
     g = {}
     if not os.path.exists(rows_path):
@@ -58,8 +58,8 @@ def _table(rows_path):
     with open(rows_path, encoding="utf-8") as f:
         for ln in f:
             r = json.loads(ln)
-            if r["d"] is not None:
-                g.setdefault(r["cluster"], []).append(r["d"])
+            if r.get(key) is not None:
+                g.setdefault(r["cluster"], []).append(r[key])
     return {k: sum(v) / len(v) for k, v in g.items()}
 
 
@@ -67,14 +67,16 @@ def write_latest(paths, decl, res, outdir):
     """The loss table the next proposer reads: where the candidate did worse than the champion or an opponent."""
     L = ["# 마지막 반복의 패배 표 (%s)" % decl["id"], "", "후보 %s, 챔피언 %s, 판정 %s (단계 %s)" % (
         decl["candidate"], decl["champion"], res["verdict"], res.get("stage_of_verdict")), "",
-        "맵별 d = 후보 쌍 점수 평균(후보 대 챔피언, 후보 쪽 시점, -1..1). 음수 맵이 후보가 새는 곳이다.", ""]
+        "점수가 둘이다. d = 승패 점수의 맵별 평균(후보 대 챔피언, 후보 쪽 시점, -1..1), m = 여유 점수의 맵별 평균(-0.5..0.5, 모은 티타늄의 몫).",
+        "고르기·새 맵 확인은 m으로, 풀 확인은 d로 가른다. 음수 맵이 후보가 새는 곳이다(표는 m 순).", ""]
     for name in ("select", "confirm_new", "confirm_pool"):
-        t = _table(os.path.join(outdir, name, "score_pairs.jsonl"))
+        pth = os.path.join(outdir, name, "score_pairs.jsonl")
+        t, tm = _table(pth), _table(pth, "m")
         if not t:
             continue
-        L += ["## %s" % name, "", "| 맵 | d |", "|---|---|"]
-        for m in sorted(t, key=lambda k: t[k]):
-            L.append("| %s | %+.2f |" % (m, t[m]))
+        L += ["## %s" % name, "", "| 맵 | d | m |", "|---|---|---|"]
+        for m in sorted(t, key=lambda k: (tm.get(k, 0), t[k])):
+            L.append("| %s | %+.2f | %s |" % (m, t[m], "%+.3f" % tm[m] if m in tm else "-"))
         L.append("")
     gdir = os.path.join(outdir, "gauntlet")
     if os.path.isdir(gdir):
@@ -145,8 +147,9 @@ def run(paths, kit, n=None, smoke=False, candidate=None, axis=None, workers=1, o
         smoke_id = "s%03d" % (1 + sum(1 for e in common.ledger_entries(paths) if e.get("event") == "declared" and e.get("kind") == "연기 시험"))
     cand = candidate or ("bots/cand_%03d" % n)
     kind = "연기 시험" if smoke else "iteration"
+    # the iteration number does not rise on a void iteration, so the same n comes again: the declaration gets NNN-2, NNN-3, ...
     decl = referee.build_declaration(paths, cfg, state, opponents["opponents"], n, cand, ax, kind=kind, overrides=overrides,
-                                     decl_id=smoke_id if smoke else None)
+                                     decl_id=smoke_id if smoke else referee.next_decl_id(paths, n))
     referee.write_declaration(paths, decl)
     outdir = os.path.join(paths.runs, decl["id"])
     probs, note = referee.protection(paths, decl, state, smoke=smoke, changed=changed)

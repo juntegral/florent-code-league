@@ -1,14 +1,19 @@
 """The referee of the improvement loop (docs/loop-v0.md 1.3). No language model in here: a declaration file is written and its
 sha256 goes into the ledger before anything runs; the verdict is computed from that file and the measured pairs alone.
 
+Two scores per pair (harness core_spec section 10): d = win/loss (-1..1), m = margin (-0.5..0.5, from the shares of the titanium
+collected; a game ended by a destroyed core or a resignation counts 1 / 0). Similar bots split the two seat-swapped games and d
+piles up at 0 (docs/decisions.md, after iteration 001), so the finer m selects and d is kept as a condition.
 Stages, in order (a stage that fails ends the iteration unless `continue_on_fail`, used by the dry run):
   (ga) protection check -- loop/protect.py, plus proposal present, candidate in bots/, opponents append-only, era unchanged
-  (na) health           -- candidate in seat A and in seat B on every select map: titanium collected 0, fewer than 3 buildings,
-                           an exception or a time cut => reject
-  (da) select race      -- candidate vs champion on the select maps; cluster mean <= 0 => reject
-  (ra) confirmation     -- on N_new bank maps never used before: cluster mean > 2 SE. On the pool's confirm maps: mean >= 0.
-  (ma) gauntlet         -- per opponent, on the same maps: candidate's result minus champion's result, mean over maps;
+  (na) health           -- upload check (tools/upload_lint.py) of the candidate, then the candidate in seat A and in seat B on every
+                           select map: titanium collected 0, fewer than 3 buildings, an exception or a time cut => reject
+  (da) select race      -- candidate vs champion on the select maps; cluster mean of m <= 0 => reject
+  (ra) confirmation     -- on N_new bank maps never used before: cluster mean of m > 2 SE AND cluster mean of d >= 0. On the pool's
+                           confirm maps: cluster mean of d >= 0 (the mean of m is written next to it).
+  (ma) gauntlet         -- per opponent, on the same maps: candidate's d minus champion's d, mean over maps;
                            below -2 SE => reject
+The smallest difference a stage could detect (2.8 x SE) is printed on the m basis (`min_detectable`; `min_detectable_d` for d).
 Health check: a game flagged only for turns over 10 ms is played once more, alone (the health stage runs one process at a time),
 and rejects only if the time cut shows again (a loaded machine is not a defect); the second run is written to the ledger.
 Off-switch check (docs/loop-v0.md 1.1, lesson 8): when the proposal has an `off_candidate: <path>` line, the configuration with the
@@ -23,7 +28,8 @@ import json
 import os
 import re
 
-from loop import common, bank, protect
+from loop import common, bank, protect  # noqa: E402
+from tools import upload_lint  # noqa: E402
 from harness.core import race, stats
 
 PASS, REJECT, UNDEC, VOID = "통과", "기각", "판정 불가", "무효"
@@ -65,12 +71,24 @@ def stage_seeds(cfg, stage, n, spm):
     return [lo, lo + spm - 1]
 
 
+def next_decl_id(paths, n):
+    """`NNN` for the first declaration of iteration n; a repeat of n after a void iteration (the number does not rise on a void)
+    gets `NNN-2`, `NNN-3`, ... so no declaration file is ever overwritten. The proposal stays loop/proposals/NNN.md."""
+    base = "%03d" % n
+    if not os.path.exists(os.path.join(paths.declarations, base + ".json")):
+        return base
+    k = 2
+    while os.path.exists(os.path.join(paths.declarations, "%s-%d.json" % (base, k))):
+        k += 1
+    return "%s-%d" % (base, k)
+
+
 OFF_RE = re.compile(r"^[ \t]*off_candidate:[ \t]*(\S+)[ \t]*$", re.M)
 
 
-def off_candidate_line(paths, decl_id):
+def off_candidate_line(paths, n):
     """The path in the proposal's `off_candidate:` line, or None (no proposal, or no such line)."""
-    p = os.path.join(paths.proposals, "%s.md" % decl_id)
+    p = os.path.join(paths.proposals, "%03d.md" % n)
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as f:
@@ -78,8 +96,8 @@ def off_candidate_line(paths, decl_id):
     return m.group(1) if m else None
 
 
-def off_switch_plan(paths, cfg, ov, sel, champion, decl_id, c2, n):
-    path = ov.get("off_candidate") if "off_candidate" in ov else off_candidate_line(paths, decl_id)
+def off_switch_plan(paths, cfg, ov, sel, champion, c2, n):
+    path = ov.get("off_candidate") if "off_candidate" in ov else off_candidate_line(paths, n)
     if not path:
         return None
     k = int(ov.get("offswitch_maps", cfg["offswitch_maps"]))
@@ -103,25 +121,25 @@ def build_declaration(paths, cfg, state, opponents, n, candidate, axis, kind="it
 
     def sd(stage, spm_key, nn=n):
         return stage_seeds(c2, stage, nn, int(ov.get(spm_key, cfg[spm_key])))
-    off = off_switch_plan(paths, cfg, ov, sel, state["champion"], decl_id or "%03d" % n, c2, n)
+    off = off_switch_plan(paths, cfg, ov, sel, state["champion"], c2, n)
     decl = {
-        "schema": 1, "id": decl_id or "%03d" % n, "n": n, "kind": kind, "era": state["era"], "axis": axis,
+        "schema": 2, "scores": "d = win/loss, m = margin (harness core_spec 10)", "id": decl_id or "%03d" % n, "n": n, "kind": kind, "era": state["era"], "axis": axis,
         "candidate": candidate, "champion": state["champion"],
         "candidate_sha256": common.sha_tree(os.path.join(paths.root, candidate)),
         "champion_sha256": common.sha_tree(os.path.join(paths.root, state["champion"])),
         "opponents": [{"name": o["name"], "path": o["path"]} for o in opponents],
         "budget": cfg["budget"],
         "bank_fresh_unused_before": len(bank.fresh_unused(paths, state)),
-        "min_detectable": "%.1f x SE per stage" % MDE_FACTOR,
+        "min_detectable": "%.1f x SE per stage (m basis; d next to it)" % MDE_FACTOR,
         "off_switch": off,
         "stages": {
             "health": {"maps": sel, "seats": ["A", "B"], "seed": sd("health", "seeds_select")[0], "opponent": state["champion"],
-                       "tle_over10_max": cfg["tle_over10_max"], "rule": "reject if ti collected 0, buildings < 3, exception or time cut"},
-            "select": {"maps": sel, "seeds": sd("select", "seeds_select"), "rule": "reject if cluster mean <= 0"},
-            "confirm_new": {"maps": new_maps, "seeds": sd("new", "seeds_new"), "rule": "pass if cluster mean > 2 SE"},
-            "confirm_pool": {"maps": pool_c, "seeds": sd("pool", "seeds_pool"), "rule": "reject if cluster mean < 0"},
+                       "tle_over10_max": cfg["tle_over10_max"], "rule": "reject if the upload check fails, ti collected 0, buildings < 3, exception or time cut"},
+            "select": {"maps": sel, "seeds": sd("select", "seeds_select"), "rule": "reject if cluster mean of m <= 0"},
+            "confirm_new": {"maps": new_maps, "seeds": sd("new", "seeds_new"), "rule": "pass if cluster mean of m > 2 SE and cluster mean of d >= 0"},
+            "confirm_pool": {"maps": pool_c, "seeds": sd("pool", "seeds_pool"), "rule": "reject if cluster mean of d < 0 (m written next to it)"},
             "gauntlet": {"maps": gaunt, "seeds": sd("gauntlet", "seeds_gauntlet"),
-                         "rule": "per opponent: reject if mean over maps of (candidate - champion) < -2 SE"},
+                         "rule": "per opponent: reject if mean over maps of (candidate d - champion d) < -2 SE"},
         },
     }
     return decl
@@ -156,8 +174,8 @@ def protection(paths, decl, state, smoke=False, changed="auto"):
         probs.append("candidate is the champion itself")
     if decl["era"] != state["era"]:
         probs.append("declaration era differs from the state's era")
-    if not smoke and not os.path.exists(os.path.join(paths.proposals, "%s.md" % decl["id"])):
-        probs.append("loop/proposals/%s.md is missing" % decl["id"])
+    if not smoke and not os.path.exists(os.path.join(paths.proposals, "%03d.md" % decl["n"])):
+        probs.append("loop/proposals/%03d.md is missing" % decl["n"])
     off = decl.get("off_switch")
     if off:
         if not off["candidate"].startswith("bots/") or ".." in off["candidate"].split("/"):
@@ -207,12 +225,18 @@ def _failed(rows):
     return sum(1 for r in rows if r["d"] is None)
 
 
-def summarize(name, res, rows, verdict, why):
-    se = res.get("se")
-    return {"stage": name, "verdict": verdict, "why": why, "n_registered": res.get("n_registered"), "valid": res.get("valid"),
-            "clusters": res.get("clusters"), "mean": res.get("mean"), "se": se,
-            "min_detectable": (MDE_FACTOR * se) if se is not None else None, "harness_verdict": res.get("verdict"),
-            "pos_clusters": res.get("pos_clusters"), "neg_clusters": res.get("neg_clusters"),
+def summarize(name, res, rows, verdict, why, metric="d"):
+    """Stage summary. `mean`, `se`, `valid`, `clusters`, `harness_verdict` are those of the deciding score `metric`; both scores are
+    given as d_* and m_*. `min_detectable` is 2.8 x SE on the m basis, `min_detectable_d` on the d basis."""
+    pre = "" if metric == "d" else "m_"
+    dse, mse = res.get("se"), res.get("m_se")
+    return {"stage": name, "verdict": verdict, "why": why, "metric": metric, "n_registered": res.get("n_registered"),
+            "valid": res.get(pre + "valid"), "clusters": res.get(pre + "clusters"), "mean": res.get(pre + "mean"), "se": res.get(pre + "se"),
+            "d_mean": res.get("mean"), "d_se": dse, "m_mean": res.get("m_mean"), "m_se": mse, "m_valid": res.get("m_valid"),
+            "min_detectable": (MDE_FACTOR * mse) if mse is not None else None,
+            "min_detectable_d": (MDE_FACTOR * dse) if dse is not None else None,
+            "harness_verdict": res.get(pre + "verdict"), "d_verdict": res.get("verdict"), "m_verdict": res.get("m_verdict"),
+            "pos_clusters": res.get(pre + "pos_clusters"), "neg_clusters": res.get(pre + "neg_clusters"),
             "runs": _runs(rows), "failed_pairs": _failed(rows)}
 
 
@@ -239,9 +263,17 @@ def _health_flags(h, st):
     return why
 
 
-def stage_health(kit, decl, cfg, outdir):
+def stage_health(kit, decl, cfg, outdir, root=None):
+    """`root`: the loop root, for the upload check of the candidate (judge always passes it; None skips that check)."""
     st = decl["stages"]["health"]
     rows, flagged, rechecks = [], [], []
+    if root is not None:
+        lint = upload_lint.lint(os.path.join(root, decl["candidate"]))
+        if lint:
+            os.makedirs(os.path.join(outdir, "health"), exist_ok=True)
+            return {"stage": "health", "verdict": "reject", "why": "upload check failed: " + "; ".join(lint[:4]) + (" ..." if len(lint) > 4 else ""),
+                    "games": 0, "flagged": 0, "runs": 0, "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None,
+                    "rechecks": [], "upload_lint": lint}, []
     for mp in st["maps"]:
         for seat in st["seats"]:
             h = kit.health(decl["candidate"], st["opponent"], mp, st["seed"], seat)
@@ -303,40 +335,47 @@ def stage_offswitch(kit, decl, cfg, outdir):
             "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None}
 
 
+def _undec(res):
+    return "valid pairs %s of %s, clusters %s (m: valid %s, clusters %s)" % (
+        res.get("valid"), res.get("n_registered"), res.get("clusters"), res.get("m_valid"), res.get("m_clusters"))
+
+
 def stage_select(kit, decl, cfg, outdir, workers):
     res, rows = run_score(kit, decl["stages"]["select"], decl["candidate"], decl["champion"], decl["budget"], outdir, "select", workers)
-    v = res.get("verdict")
-    if v in ("invalid", "NA", "same") or res.get("mean") is None:
-        out, why = "undecidable", "valid pairs %s of %s, clusters %s" % (res.get("valid"), res.get("n_registered"), res.get("clusters"))
-    elif res["mean"] <= 0:
-        out, why = "reject", "cluster mean %.3f <= 0" % res["mean"]
+    if res.get("m_verdict") in ("invalid", "NA", None) or res.get("m_mean") is None:
+        out, why = "undecidable", _undec(res)
+    elif res["m_mean"] <= 0:
+        out, why = "reject", "cluster mean of m %.4f <= 0 (d %s)" % (res["m_mean"], "%.3f" % res["mean"] if res.get("mean") is not None else "-")
     else:
-        out, why = "pass", "cluster mean %.3f > 0" % res["mean"]
-    return summarize("select", res, rows, out, why), rows
+        out, why = "pass", "cluster mean of m %.4f > 0 (d %s)" % (res["m_mean"], "%.3f" % res["mean"] if res.get("mean") is not None else "-")
+    return summarize("select", res, rows, out, why, "m"), rows
 
 
 def stage_confirm_new(kit, decl, cfg, outdir, workers):
     res, rows = run_score(kit, decl["stages"]["confirm_new"], decl["candidate"], decl["champion"], decl["budget"], outdir, "confirm_new", workers)
-    v = res.get("verdict")
-    if v in ("invalid", "NA", "same"):
-        out, why = "undecidable", "valid pairs %s of %s, clusters %s" % (res.get("valid"), res.get("n_registered"), res.get("clusters"))
-    elif v == "W":
-        out, why = "pass", "cluster mean %.3f > 2 SE (SE %.3f)" % (res["mean"], res["se"])
+    if res.get("m_verdict") in ("invalid", "NA", None) or res.get("verdict") in ("invalid", "NA", "same", None) or res.get("mean") is None:
+        out, why = "undecidable", _undec(res)
+    elif res["m_verdict"] == "W" and res["mean"] >= 0:
+        out, why = "pass", "cluster mean of m %.4f > 2 SE (SE %.4f) and cluster mean of d %.3f >= 0" % (res["m_mean"], res["m_se"], res["mean"])
+    elif res["m_verdict"] != "W":
+        out, why = "reject", "cluster mean of m %.4f within or below 2 SE (SE %s); d %.3f" % (
+            res["m_mean"], "%.4f" % res["m_se"] if res["m_se"] is not None else "-", res["mean"])
     else:
-        out, why = "reject", "cluster mean %.3f within or below 2 SE (SE %s)" % (res["mean"], "%.3f" % res["se"] if res["se"] is not None else "-")
-    return summarize("confirm_new", res, rows, out, why), rows
+        out, why = "reject", "cluster mean of m %.4f > 2 SE but cluster mean of d %.3f < 0" % (res["m_mean"], res["mean"])
+    return summarize("confirm_new", res, rows, out, why, "m"), rows
 
 
 def stage_confirm_pool(kit, decl, cfg, outdir, workers):
     res, rows = run_score(kit, decl["stages"]["confirm_pool"], decl["candidate"], decl["champion"], decl["budget"], outdir, "confirm_pool", workers)
     v = res.get("verdict")
+    mtxt = "m %s" % ("%.4f" % res["m_mean"] if res.get("m_mean") is not None else "-")
     if v in ("invalid", "NA", "same") or res.get("mean") is None:
-        out, why = "undecidable", "valid pairs %s of %s, clusters %s" % (res.get("valid"), res.get("n_registered"), res.get("clusters"))
+        out, why = "undecidable", _undec(res)
     elif res["mean"] < 0:
-        out, why = "reject", "cluster mean %.3f < 0" % res["mean"]
+        out, why = "reject", "cluster mean of d %.3f < 0 (%s)" % (res["mean"], mtxt)
     else:
-        out, why = "pass", "cluster mean %.3f >= 0" % res["mean"]
-    return summarize("confirm_pool", res, rows, out, why), rows
+        out, why = "pass", "cluster mean of d %.3f >= 0 (%s)" % (res["mean"], mtxt)
+    return summarize("confirm_pool", res, rows, out, why, "d"), rows
 
 
 def stage_gauntlet(kit, decl, cfg, outdir, workers):
@@ -377,7 +416,7 @@ def judge(paths, decl, kit, cfg, outdir, workers=1, continue_on_fail=False):
     os.makedirs(outdir, exist_ok=True)
     stages, runs, failed, first_bad = [], 0, 0, None
     new_ran = False
-    plan = [("health", lambda: stage_health(kit, decl, cfg, outdir)),
+    plan = [("health", lambda: stage_health(kit, decl, cfg, outdir, paths.root)),
             ("select", lambda: stage_select(kit, decl, cfg, outdir, workers)),
             ("confirm_new", lambda: stage_confirm_new(kit, decl, cfg, outdir, workers)),
             ("confirm_pool", lambda: stage_confirm_pool(kit, decl, cfg, outdir, workers)),
@@ -447,7 +486,8 @@ def conclude(paths, cfg, state, opponents, decl, res, protection_note=None, smok
                 st["closed_axes"].append(axis)
     else:
         st["consecutive_invalid"] = st.get("consecutive_invalid", 0) + 1
-    st["iteration"] = max(st["iteration"], n) if not smoke else st["iteration"]
+    if not smoke and verdict != VOID:      # the number rises when a verdict is reached (pass, reject, undecidable), not on a void iteration
+        st["iteration"] = max(st["iteration"], n)
     entry = {"event": "result", "n": n, "kind": decl["kind"], "smoke": smoke, "era": decl["era"], "id": decl["id"], "decl_sha256": common.sha_file(
         os.path.join(paths.declarations, "%s.json" % decl["id"])) if os.path.exists(os.path.join(paths.declarations, "%s.json" % decl["id"])) else None,
         "candidate": decl["candidate"], "champion": decl["champion"], "axis": axis, "verdict": verdict,

@@ -86,6 +86,8 @@ class CommandKit:
         conf = {"run": c["run"], "result": c["result"], "timeout_s": c.get("timeout_s", 600),
                 "maps": list(maps), "maps_by_phase": {"score": list(maps)},
                 "seed_ranges": {"select": [10 ** 6, 10 ** 6], "confirm": [10 ** 6 + 1, 10 ** 6 + 1], "score": [seed_lo, seed_hi]}}
+        if c.get("margin"):
+            conf["margin"] = c["margin"]          # the second score m (harness core_spec section 10)
         return CountedCommandBackend(conf, self.counter)
 
     def _entry(self, bot, prefer_report):
@@ -170,7 +172,9 @@ class FakeBackend(CommandBackend):
     """Pairs of a strength model. Spec -> strength from fake['strengths'] (default fake['default_strength']). One pair has
     E[d] = (s_cand - s_base) + map effects + matchup bonus; each of the two games is a Bernoulli draw from a hash, so the
     result is a pure function of (seed, specs, map, seed number). Map effects (fake['map_sd']) make maps differ per bot, like
-    real clusters do."""
+    real clusters do. The margin m of a pair (model, an assumption of these tests): each of the two games gives the candidate the share
+    clamp(0.5 + m_scale * mu + m_sd * z), z a standard normal drawn from a hash, mu as above; m = (share 1 + share 2) / 2 - 0.5.
+    fake['m_scale'] (default 0.25) and fake['m_sd'] (default 0.05) set it; fake['no_margin'] = True gives no m."""
 
     def __init__(self, config, fake):
         super().__init__(config)
@@ -195,7 +199,12 @@ class FakeBackend(CommandBackend):
         if unit in self.fake.get("fail_units", []):
             return PairResult(d=None, cost={"runs": 1, "wall_s": 0.0}, flags=["run_failed"], detail="fake failure")
         sc = [1.0 if _u(self.fake.get("seed", 0), "g", cand, base, unit, g) < p else 0.0 for g in (0, 1)]
-        return PairResult(d=sc[0] + sc[1] - 1, cost={"runs": 2, "wall_s": 0.0})
+        m = None
+        if not self.fake.get("no_margin"):
+            ms, sd = float(self.fake.get("m_scale", 0.25)), float(self.fake.get("m_sd", 0.05))
+            q = [min(1.0, max(0.0, 0.5 + ms * mu + sd * _ND.inv_cdf(_u(self.fake.get("seed", 0), "q", cand, base, unit, g)))) for g in (0, 1)]
+            m = (q[0] + q[1]) / 2 - 0.5
+        return PairResult(d=sc[0] + sc[1] - 1, cost={"runs": 2, "wall_s": 0.0}, m=m)
 
 
 class FakeKit:

@@ -1,0 +1,17 @@
+# v1(新 main.py) 대 submit_v1, 옛 v1(복사본) 대 v1(新): 맵 둘, 자리 바꿔, seed 5
+$ fcode run bots/v1 bots/submit_v1 maps/fano.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 7760, 'b_titanium_collected': 6980, 'a_buildings': 33, 'b_buildings': 26}
+$ fcode run bots/submit_v1 bots/v1 maps/fano.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 7760, 'b_titanium_collected': 6980, 'a_buildings': 33, 'b_buildings': 26}
+$ fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v1_old bots/v1 maps/fano.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 7760, 'b_titanium_collected': 6980, 'a_buildings': 33, 'b_buildings': 26}
+$ fcode run bots/v1 /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v1_old maps/fano.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 7760, 'b_titanium_collected': 6980, 'a_buildings': 33, 'b_buildings': 26}
+$ fcode run bots/v1 bots/submit_v1 maps/dev/gen_rot_16x16.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 9710, 'b_titanium_collected': 4860, 'a_buildings': 30, 'b_buildings': 27}
+$ fcode run bots/submit_v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 9710, 'b_titanium_collected': 4860, 'a_buildings': 30, 'b_buildings': 27}
+$ fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v1_old bots/v1 maps/dev/gen_rot_16x16.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 9710, 'b_titanium_collected': 4860, 'a_buildings': 30, 'b_buildings': 27}
+$ fcode run bots/v1 /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v1_old maps/dev/gen_rot_16x16.map26 --seed 5 --tle 10 --mark 0 --json
+{'winner': 'A', 'win_condition': 'titanium_collected', 'a_titanium_collected': 9710, 'b_titanium_collected': 4860, 'a_buildings': 30, 'b_buildings': 27}

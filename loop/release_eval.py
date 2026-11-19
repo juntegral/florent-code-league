@@ -20,6 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from loop import common, protect, referee, run_iteration as ri  # noqa: E402
+from tools import upload_lint  # noqa: E402
 from harness.core import race  # noqa: E402
 
 
@@ -66,11 +67,12 @@ def table_md(decl, per, overall):
     L = ["# 출시 평가 %s" % decl["id"], "", "챔피언 `%s`, 통과 %d번, 시대 `%s`, 채점용 맵 %d개(S1..S%d), seed %d..%d, 예산 %s." % (
         decl["champion"], decl["passes"], decl["era"][:12], decl["n_maps"], decl["n_maps"], decl["seeds"][0], decl["seeds"][1], decl["budget"]),
         "d = 챔피언 쪽 쌍 점수 평균(자리 바꾼 두 판, -1..1). 통계의 단위는 맵이다. 검출 가능한 최소 차이 = %s." % decl["min_detectable"], "",
-        "| 상대 | 유효/등록 쌍 | 평균 d | SE | 최소 차이 | 판정 | " + " | ".join(labs) + " |", "|---|---|---|---|---|---|" + "---|" * len(labs)]
+        "| 상대 | 유효/등록 쌍 | 평균 d | SE | 최소 차이 | 판정 | 평균 m(참고) | " + " | ".join(labs) + " |", "|---|---|---|---|---|---|---|" + "---|" * len(labs)]
     f = lambda v, p="%+.3f": (p % v) if v is not None else "-"      # noqa: E731
     for q in per:
-        L.append("| %s | %s/%s | %s | %s | %s | %s | %s |" % (
+        L.append("| %s | %s/%s | %s | %s | %s | %s | %s | %s |" % (
             q["opponent"], q["valid"], q["n_registered"], f(q["mean"]), f(q["se"], "%.3f"), f(q["min_detectable"], "%.3f"), q["verdict"],
+            f(q.get("m_mean"), "%+.4f"),
             " | ".join(f(q["per_map"].get(l), "%+.2f") for l in labs)))
     L += ["", "상대 전체의 평균 d(상대별 평균의 단순 평균): %s, 가장 낮은 상대: %s (%s)." % (
         f(overall["mean_of_means"]), overall["worst"], f(overall["worst_mean"])), ""]
@@ -89,6 +91,11 @@ def run(paths, kit, workers=1, changed="auto", log=print):
     if ri.compute_era(paths, kit) != state["era"]:
         log("REFUSED new era (CLI version or pool map list changed)")
         return {"refused": ["new era"]}
+    lint = upload_lint.lint(os.path.join(paths.root, state["champion"]))
+    if lint:                      # a champion the server's upload check would reject is not evaluated (nothing is declared or counted)
+        for p in lint:
+            log("REFUSED upload check of %s: %s" % (state["champion"], p))
+        return {"refused": ["upload check of the champion failed: " + "; ".join(lint[:4])]}
     ok, why = allowed(state)
     if not ok:
         log("REFUSED %s" % why)
@@ -131,7 +138,8 @@ def run(paths, kit, workers=1, changed="auto", log=print):
         per.append({"opponent": op["name"], "verdict": res.get("verdict") if res.get("verdict") not in ("invalid", "NA") else "판정 불가",
                     "valid": res.get("valid"), "n_registered": res.get("n_registered"), "mean": res.get("mean"), "se": se,
                     "min_detectable": referee.MDE_FACTOR * se if se is not None else None, "per_map": pm, "clusters": res.get("clusters"),
-                    "pos_clusters": res.get("pos_clusters"), "neg_clusters": res.get("neg_clusters"), "runs": nr, "failed_pairs": nf})
+                    "pos_clusters": res.get("pos_clusters"), "neg_clusters": res.get("neg_clusters"), "runs": nr, "failed_pairs": nf,
+                    "m_mean": res.get("m_mean"), "m_se": res.get("m_se")})
         log("RELEASE %s vs %-14s mean %s SE %s (%s)" % (rid, op["name"], per[-1]["mean"], se, per[-1]["verdict"]))
     means = [q for q in per if q["mean"] is not None]
     overall = {"mean_of_means": sum(q["mean"] for q in means) / len(means) if means else None,

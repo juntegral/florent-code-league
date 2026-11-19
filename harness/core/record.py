@@ -50,12 +50,16 @@ def render_md(rec):
          ""]
     for r in rec["rounds"]:
         cl = bool(rec["config"].get("cluster_stats"))
+        mt = rec["config"].get("metric", "d")
         L += ["## %s (예산 `%s`, 상태 %s, 단위 %d, 등록 %d쌍)" % (r["phase"], r["budget"], r["status"], r["units"]["n"], r["n_registered"]), "",
-              "| 후보 | 유효 쌍 | 평균 d | SE | 충분 |" + (" 묶음 수 | 양인 묶음 | 음인 묶음 |" if cl else ""),
-              "|---|---|---|---|---|" + ("---|---|---|" if cl else "")]
+              "| 후보 | 유효 쌍 | 평균 %s | SE | 충분 |" % mt + (" 묶음 수 | 양인 묶음 | 음인 묶음 |" if cl else "") + " 평균 d | SE d | 평균 m | SE m |",
+              "|---|---|---|---|---|" + ("---|---|---|" if cl else "") + "---|---|---|---|"]
         for t in r["table"]:
             L.append("| `%s` | %d | %s | %s | %s |" % (t["cand"], t["valid"], _fmt(t["mean"]), _fmt(t["se"]), "예" if t["enough"] else "아니오")
-                     + (" %d | %d | %d |" % (t["clusters"], t["pos_clusters"], t["neg_clusters"]) if cl else ""))
+                     + (" %d | %d | %d |" % (t["clusters"], t["pos_clusters"], t["neg_clusters"]) if cl else "")
+                     + " %s | %s | %s | %s |" % (_fmt(t.get("d_mean")), _fmt(t.get("d_se")), _fmt(t.get("m_mean")), _fmt(t.get("m_se"))))
+        L.append("")
+        L.append("(앞의 평균·SE는 결정에 쓰는 점수 %s의 것이고 d·m 둘은 따로 적었다. d = 승패 점수 −1..1, m = 여유 점수 −0.5..0.5)" % mt)
         if cl:
             L.append("")
             L.append("(평균·SE는 묶음 평균들의 평균과 그 SE)")
@@ -105,6 +109,9 @@ def check(out_dir):
         if r["unit"] not in units[r["phase"]]:
             units[r["phase"]].append(r["unit"])
     cl = bool(rec["config"].get("cluster_stats"))
+    if rec["config"].get("metric", "d") not in ("d", "m"):
+        P.append("config.metric %r is not d or m" % (rec["config"].get("metric"),))
+        return P
     if cl and any("cluster" not in r for r in rows):
         P.append("cluster_stats is on but pairs.jsonl rows lack the cluster key")
         return P
@@ -122,14 +129,18 @@ def check(out_dir):
         prow = [r for r in rows if r["phase"] == ph]
         if sha_ids(units.get(ph, [])) != rnd["units"]["sha256"] or len(units.get(ph, [])) != rnd["units"]["n"]:
             P.append("%s: unit list does not match its hash/count" % ph)
-        again = table_from_rows(prow, specs, rnd["units"]["n"], rnd["n_registered"], cl)
+        metric = rec["config"].get("metric", "d")       # records written before the second score have no metric: d
+        again = table_from_rows(prow, specs, rnd["units"]["n"], rnd["n_registered"], cl, metric)
+        # the d_* / m_* columns are checked when the record has them; a record that names a metric must have them
+        extra = tuple(k + s for k in ("d", "m") for s in ("_valid", "_mean", "_se") + (("_clusters",) if cl else ()))
         for a, b in zip(again, rnd["table"]):
-            for key in ("n_run", "valid", "enough") + (("clusters", "pos_clusters", "neg_clusters") if cl else ()):
+            for key in ("n_run", "valid", "enough") + (("clusters", "pos_clusters", "neg_clusters") if cl else ()) + tuple(
+                    k for k in extra if k.endswith(("_valid", "_clusters")) and (k in b or "metric" in rec["config"])):
                 if key not in b or a[key] != b[key]:
                     P.append("%s %s: %s recomputed %r, record %r" % (ph, a["cand"], key, a[key], b.get(key)))
-            for key in ("mean", "se"):
-                x, y = a[key], b[key]
-                if (x is None) != (y is None) or (x is not None and abs(x - y) > TOL):
+            for key in ("mean", "se") + tuple(k for k in extra if k.endswith(("_mean", "_se")) and (k in b or "metric" in rec["config"])):
+                x, y = a[key], b.get(key, "missing")
+                if y == "missing" or (x is None) != (y is None) or (x is not None and abs(x - y) > TOL):
                     P.append("%s %s: %s recomputed %r, record %r" % (ph, a["cand"], key, x, y))
     # decision recomputed from the tables
     dec, cfg = rec["decision"], rec["config"]

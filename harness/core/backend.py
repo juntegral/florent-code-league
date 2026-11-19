@@ -5,11 +5,14 @@ from typing import List, Optional
 
 @dataclass
 class PairResult:
-    """d = (cand score - base score) / 2 over two games with seats swapped, in [-1, 1]; None if the run failed."""
+    """d = (cand score - base score) / 2 over two games with seats swapped, in [-1, 1]; None if the run failed.
+    m = the second score, the margin, in [-0.5, 0.5]: (cand share in game 1 + cand share in game 2) / 2 - 0.5; None if the
+    backend has no margin or the run failed."""
     d: Optional[float]
     cost: dict = field(default_factory=dict)     # currency name -> amount
     flags: List[str] = field(default_factory=list)
     detail: str = ""                             # free text, never used for decisions
+    m: Optional[float] = None
 
 
 class Backend:

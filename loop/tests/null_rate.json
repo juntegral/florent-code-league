@@ -1,15 +1,39 @@
 {
  "trials": 100,
  "map_sd": 0.1,
- "same_strength_pass_rate": 0.01,
+ "m_model": {
+  "m_scale": 0.25,
+  "m_sd": 0.05,
+  "note": "model values, the pair margin m has E = m_scale x (strength difference)"
+ },
+ "rule": "select: mean m > 0; new maps: mean m > 2 SE and mean d >= 0; pool: mean d >= 0; gauntlet: d",
+ "same_strength_pass_rate": 0.0,
  "same_strength_stage_passes": {
   "health": 100,
-  "select": 40,
-  "confirm_new": 1,
-  "confirm_pool": 1,
-  "gauntlet": 1
+  "select": 48,
+  "confirm_new": 0
  },
- "pass_rate_when_stronger_by_0.15": 0.12,
- "pass_rate_when_stronger_by_0.30": 0.49,
- "pass_rate_when_stronger_by_0.50": 0.95
+ "pass_rate_when_stronger_by_0.15": 0.58,
+ "pass_rate_when_stronger_by_0.30": 0.94,
+ "pass_rate_when_stronger_by_0.50": 1.0,
+ "sensitivity": {
+  "m_scale=0.10,m_sd=0.10": {
+   "same_strength": 0.0,
+   "stronger_by_0.15": 0.08,
+   "stronger_by_0.30": 0.46,
+   "stronger_by_0.50": 0.95
+  },
+  "m_scale=0.25,m_sd=0.15": {
+   "same_strength": 0.0,
+   "stronger_by_0.15": 0.21,
+   "stronger_by_0.30": 0.84,
+   "stronger_by_0.50": 1.0
+  },
+  "m_scale=0.10,m_sd=0.05": {
+   "same_strength": 0.0,
+   "stronger_by_0.15": 0.32,
+   "stronger_by_0.30": 0.91,
+   "stronger_by_0.50": 1.0
+  }
+ }
 }

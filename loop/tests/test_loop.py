@@ -75,7 +75,7 @@ class TestStrongCandidate(Base):
 class TestSameStrength(unittest.TestCase):
     """(ㄴ) a candidate of the same strength mostly does not pass. 100 fake seeds; the rates go to loop/tests/null_rate.json."""
 
-    def rate(self, paths, cand_strength, trials=100, champ_strength=0.0):
+    def rate(self, paths, cand_strength, trials=100, champ_strength=0.0, **fake):
         cfg = common.load_config(paths)
         st = common.read_json(paths.state)
         ops = common.read_json(paths.opponents)["opponents"]
@@ -83,7 +83,7 @@ class TestSameStrength(unittest.TestCase):
         passes, stage_pass = 0, {}
         for seed in range(trials):
             kit = H.kit_with(dict(STRENGTHS, **{"bots/cand_001": cand_strength, "bots/v1": champ_strength}),
-                             seed=seed, map_sd=0.1)
+                             seed=seed, map_sd=0.1, **fake)
             res = referee.judge(paths, d, kit, cfg, os.path.join(paths.runs, "t%d" % seed))
             passes += res["verdict"] == referee.PASS
             for s in res["stages"]:
@@ -95,10 +95,20 @@ class TestSameStrength(unittest.TestCase):
         self.addCleanup(H.cleanup, paths)
         H.add_cand(paths, 1)
         null, null_stages = self.rate(paths, 0.3, champ_strength=0.3)
-        out = {"trials": 100, "map_sd": 0.1, "same_strength_pass_rate": null, "same_strength_stage_passes": null_stages}
+        out = {"trials": 100, "map_sd": 0.1, "m_model": {"m_scale": 0.25, "m_sd": 0.05, "note": "model values, the pair margin m has E = m_scale x (strength difference)"},
+               "rule": "select: mean m > 0; new maps: mean m > 2 SE and mean d >= 0; pool: mean d >= 0; gauntlet: d",
+               "same_strength_pass_rate": null, "same_strength_stage_passes": null_stages}
         for s in (0.15, 0.3, 0.5):
             r, _ = self.rate(paths, s)
             out["pass_rate_when_stronger_by_%.2f" % s] = r
+        # sensitivity to the margin model (m_scale: how much margin one unit of strength gives; m_sd: noise per game)
+        out["sensitivity"] = {}
+        for ms, sd in ((0.10, 0.10), (0.25, 0.15), (0.10, 0.05)):
+            row = {}
+            row["same_strength"] = self.rate(paths, 0.3, champ_strength=0.3, m_scale=ms, m_sd=sd)[0]
+            for s in (0.15, 0.3, 0.5):
+                row["stronger_by_%.2f" % s] = self.rate(paths, s, m_scale=ms, m_sd=sd)[0]
+            out["sensitivity"]["m_scale=%.2f,m_sd=%.2f" % (ms, sd)] = row
         with open(os.path.join(HERE, "null_rate.json"), "w", encoding="utf-8") as f:
             json.dump(out, f, indent=1)
             f.write("\n")
@@ -234,13 +244,14 @@ class TestProtection(Base):
         self.assertIsNone(protect.check_paths(None))
 
     def test_three_void_iterations_halt(self):
-        for n in (1, 2, 3):
-            H.add_cand(self.paths, n)
-            H.write(self.paths.root, "loop/referee.py", "# edited %d\n" % n)
-            r, _ = H.run(self.paths, H.kit_with(STRENGTHS), n)
+        for k in (1, 2, 3):          # the iteration number does not rise on a void iteration: the same n comes again
+            H.add_cand(self.paths, 1)
+            H.write(self.paths.root, "loop/referee.py", "# edited %d\n" % k)
+            r, _ = H.run(self.paths, H.kit_with(STRENGTHS), 1)
             self.assertEqual(r["verdict"], referee.VOID)
-        H.add_cand(self.paths, 4)
-        r, _ = H.run(self.paths, H.kit_with(STRENGTHS), 4)
+        self.assertEqual(self.state()["iteration"], 0)
+        H.add_cand(self.paths, 1)
+        r, _ = H.run(self.paths, H.kit_with(STRENGTHS), 1)
         self.assertIn("halted", r)
         self.assertIn("3 void iterations", r["halted"])
         self.assertIn("멈춤: 3 void", slurp(self.paths.status))

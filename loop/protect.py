@@ -19,7 +19,7 @@ from loop import common  # noqa: E402
 
 PROTECTED_GLOBS = ["loop/referee.py", "loop/run_iteration.py", "loop/common.py", "loop/backends.py", "loop/protect.py",
                    "loop/bank.py", "loop/release_eval.py", "loop/backend.json", "loop/config.json", "loop/smoke.json", "loop/PROTOCOL.md", "harness/core/*.py", "harness/core/backends/*.py",
-                   "harness/pool_split.json", "maps/bank/index.json", "tools/mapgen/mapcodec.py"]
+                   "harness/pool_split.json", "maps/bank/index.json", "tools/mapgen/mapcodec.py", "tools/upload_lint.py"]
 TEXT_EXT = (".py", ".json", ".md", ".txt", ".toml", ".cfg", ".yaml", ".yml", ".jsonl", ".sh")
 
 

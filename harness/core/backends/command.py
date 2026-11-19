@@ -8,6 +8,11 @@ Config (JSON dict):
   seed_ranges: {"select": [lo, hi], "confirm": [lo, hi], "score": [lo, hi]} inclusive, pairwise disjoint
   result:      {"from": "stdout" | "file", "kind": "json" | "regex", "path": ["key", ...] (json), "pattern": "..." (regex, group 1),
                 "table": {"<raw value>": "a" | "b" | "draw"}}
+  margin:      optional second score (m). {"a_path": [...], "b_path": [...]} read two numbers from the result JSON (the amounts of
+               slot a and slot b); share of slot a = a / (a + b) (0.5 when the sum is 0). Optional "decisive_path" (a JSON path)
+               with "decisive_values" (a list): when the value at that path is in the list the run was decided outright and the
+               winner's share is 1, the loser's 0. Pair m = (cand share in run 1 + cand share in run 2) / 2 - 0.5. A margin that
+               cannot be read makes the pair fail (run_failed), never a silent skip. No game names in here: only configuration.
   timeout_s:   per run
   budget_arg:  optional template appended to the command, e.g. "--budget {budget}"
 One pair = two runs on the same (map, seed) with the a/b slots swapped. Score: win 1, draw 0.5, loss 0.
@@ -59,6 +64,18 @@ class CommandBackend(Backend):
         if res.get("kind") not in ("json", "regex") or res.get("from", "stdout") not in ("stdout", "file"):
             raise ValueError("bad result spec")
         self.res = res
+        self.margin = None
+        mg = config.get("margin")
+        if mg is not None:
+            if not isinstance(mg, dict) or not isinstance(mg.get("a_path"), list) or not isinstance(mg.get("b_path"), list):
+                raise ValueError("margin needs a_path and b_path (lists)")
+            if (mg.get("decisive_path") is None) != (mg.get("decisive_values") is None):
+                raise ValueError("margin: decisive_path and decisive_values go together")
+            if mg.get("decisive_path") is not None and (not isinstance(mg["decisive_path"], list) or not isinstance(mg["decisive_values"], list)):
+                raise ValueError("margin: decisive_path and decisive_values must be lists")
+            if res.get("kind") != "json":
+                raise ValueError("margin needs a json result")
+            self.margin = mg
 
     def canonical(self, cand):
         t = " ".join(str(cand).split())
@@ -83,14 +100,41 @@ class CommandBackend(Backend):
     def cluster_of(self, unit):
         return unit.rpartition(":")[0]      # the map name
 
+    @staticmethod
+    def _walk(v, path):
+        for k in path:
+            v = v[k]
+        return v
+
+    def _share_a(self, doc, w):
+        """Share of slot a in one run, from the parsed result JSON (see `margin` above). ValueError if it cannot be read."""
+        mg = self.margin
+        try:
+            xa, xb = self._walk(doc, mg["a_path"]), self._walk(doc, mg["b_path"])
+        except (KeyError, IndexError, TypeError) as e:
+            raise ValueError("margin: path not found (%s)" % e)
+        for x in (xa, xb):
+            if isinstance(x, bool) or not isinstance(x, (int, float)) or x != x or x < 0 or x == float("inf"):
+                raise ValueError("margin: amount %r is not a finite number >= 0" % (x,))
+        if mg.get("decisive_path") is not None:
+            try:
+                dv = self._walk(doc, mg["decisive_path"])
+            except (KeyError, IndexError, TypeError) as e:
+                raise ValueError("margin: decisive path not found (%s)" % e)
+            if dv in mg["decisive_values"]:
+                return 1.0 if w == "a" else (0.0 if w == "b" else 0.5)
+        return 0.5 if xa + xb == 0 else xa / (xa + xb)
+
     def _read(self, stdout, outfile):
+        """-> (winner 'a' / 'b' / 'draw', share of slot a or None when there is no margin configuration)."""
         res = self.res
         text = stdout
         if res.get("from", "stdout") == "file":
             with open(outfile, encoding="utf-8") as f:
                 text = f.read()
+        doc = None
         if res["kind"] == "json":
-            v = json.loads(text)
+            doc = v = json.loads(text)
             for k in res["path"]:
                 v = v[k]
         else:
@@ -98,7 +142,8 @@ class CommandBackend(Backend):
             if mt is None:
                 raise ValueError("no match")
             v = mt.group(1)
-        return res["table"][str(v)]      # KeyError if the value is not in the table
+        w = res["table"][str(v)]      # KeyError if the value is not in the table
+        return w, (self._share_a(doc, w) if self.margin is not None else None)
 
     def _run_once(self, a, b, mp, seed, budget):
         with tempfile.TemporaryDirectory() as td:
@@ -125,11 +170,11 @@ class CommandBackend(Backend):
 
     def play_pair(self, cand, base, unit, budget):
         mp, _, seed = unit.rpartition(":")
-        scores, runs, t0, fail = [], 0, time.perf_counter(), None
+        scores, shares, runs, t0, fail = [], [], 0, time.perf_counter(), None
         for slot_a, slot_b, cand_is_a in ((cand, base, True), (base, cand, False)):
             runs += 1
             try:
-                w = self._run_once(slot_a, slot_b, mp, int(seed), budget)
+                w, sa = self._run_once(slot_a, slot_b, mp, int(seed), budget)
             except subprocess.TimeoutExpired:
                 fail = "timeout"
                 break
@@ -138,10 +183,13 @@ class CommandBackend(Backend):
                 break
             cw = 1.0 if (w == "a") == cand_is_a else 0.0
             scores.append(0.5 if w == "draw" else cw)
+            if sa is not None:
+                shares.append(sa if cand_is_a else 1.0 - sa)       # the candidate's share of this run
         cost = {"runs": runs, "wall_s": time.perf_counter() - t0}
         if fail:
             return PairResult(d=None, cost=cost, flags=["run_failed"], detail=fail)
-        return PairResult(d=scores[0] + scores[1] - 1, cost=cost)
+        m = (shares[0] + shares[1]) / 2 - 0.5 if len(shares) == 2 else None
+        return PairResult(d=scores[0] + scores[1] - 1, cost=cost, m=m)
 
     def currencies(self):
         return ["runs", "wall_s"]

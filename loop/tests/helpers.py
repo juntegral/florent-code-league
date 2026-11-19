@@ -41,7 +41,7 @@ def make_root(n_fresh=55, axes=("alpha", "beta")):
                      "sha256": hashlib.sha256(data).hexdigest()})
     write(root, "maps/bank/index.json", json.dumps({"maps": bank}))
     for b in ("v1", "starter", "cand_001", "cand_002", "cand_003", "cand_000"):
-        write(root, "bots/%s/main.py" % b, "# bot %s\n" % b)
+        write(root, "bots/%s/main.py" % b, "# bot %s\nclass Player:\n    pass\n" % b)      # the upload check wants a literal class Player
     write(root, "bots/_probe/rush.py", "# rush\n")
     write(root, "loop/queue.md", "\n".join("%d. [%s] axis %s" % (i + 1, a, a) for i, a in enumerate(axes)) + "\n")
     common.write_json(os.path.join(root, "loop", "opponents.json"), {"opponents": [
@@ -55,7 +55,7 @@ def make_root(n_fresh=55, axes=("alpha", "beta")):
 
 
 def add_cand(paths, n, extra=""):
-    write(paths.root, "bots/cand_%03d/main.py" % n, "# candidate %d\n%s" % (n, extra))
+    write(paths.root, "bots/cand_%03d/main.py" % n, "# candidate %d\nclass Player:\n    pass\n%s" % (n, extra))
     return "bots/cand_%03d" % n
 
 
