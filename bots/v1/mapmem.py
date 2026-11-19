@@ -44,7 +44,8 @@ class MapMem:
         self.bdir = [0] * n       # 0 none, 1..4 = DIRS index + 1 (conveyor, splitter)
         self.pre = bytearray(n)   # 1 = terrain preset from the pit (not used for symmetry checks)
         self.nb = [None] * n
-        self.reg = set()
+        self.reg = {}             # building id -> (tiles, kind, team, dir)
+        self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
         self.conv = set()         # my conveyor tiles
         self.me = ct.get_team()
         self.cands = [1, 2, 3]    # symmetry candidates: 1 rotation, 2 left-right, 3 up-down
@@ -177,10 +178,16 @@ class MapMem:
         ids = ct.get_nearby_buildings()
         idset = set(ids)
         new_enemy = None
+        bid_now = self.bid
         for b in ids:
-            if b in self.reg:
+            info = self.reg.get(b)
+            if info is not None:
+                # known building: put it back if its tile was cleared by mistake
+                t0 = info[0][0]
+                if bid_now[t0] != b:
+                    for t in info[0]:
+                        self.set_building(t, b, info[1], info[2], info[3])
                 continue
-            self.reg.add(b)
             p = ct.get_position(b)
             k = KINDMAP.get(ct.get_entity_type(b), K_OTHER)
             team = 1 if ct.get_team(b) == self.me else 2
@@ -188,12 +195,15 @@ class MapMem:
             if k == K_CONV or k == K_SPLIT:
                 d = DIDX.get(ct.get_direction(b), -1) + 1
             if k == K_CORE:
+                tl = []
                 for dx in (0, 1):
                     for dy in (0, 1):
                         x = p.x + dx
                         y = p.y + dy
                         if x < self.W and y < self.H:
                             self.set_building(y * W + x, b, k, team, 0)
+                            tl.append(y * W + x)
+                self.reg[b] = (tl, k, team, 0)
                 if team == 1:
                     self.my_core = (p.x, p.y)
                 elif self.enemy_core is None:
@@ -201,11 +211,14 @@ class MapMem:
                     self.set_enemy_core(p.x, p.y)
             else:
                 self.set_building(p.y * W + p.x, b, k, team, d)
+                self.reg[b] = ([p.y * W + p.x], k, team, d)
         bid = self.bid
         bkind = self.bkind
         for i in vis:
             b = bid[i]
             if b != 0 and b not in idset and bkind[i] != K_CORE:
+                if b > 0:
+                    self.lost.append((bkind[i], self.bteam[i], i))
                 self.clear_building(i)
         # symmetry
         if len(self.cands) > 1:

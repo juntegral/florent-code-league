@@ -1,0 +1,187 @@
+{
+ "date": "2026-11-19",
+ "bot": "bots/v1",
+ "spec": "docs/design-v0.md (la)",
+ "scripts": {
+  "t1_t2_t3": "experiments/2026-11-19-v1/t1_t2_t3.py -> t1_t2_t3.txt / t1_t2_t3.json",
+  "t4_t5_t6": "experiments/2026-11-19-v1/t4_t5_t6.py -> t4_t5_t6.txt",
+  "g1": "experiments/2026-11-19-v1/g1.py SEED0 -> g1_<SEED0>.txt / g1_<SEED0>.json; g1.txt = per-map tables of the three runs"
+ },
+ "g1_runs": {
+  "2900": {
+   "seeds": [
+    2900,
+    2901,
+    2902
+   ],
+   "wins": 55,
+   "losses": 5,
+   "errors": 0,
+   "tracebacks": 0,
+   "interrupted": 0,
+   "max_us": {
+    "core": 813,
+    "builder_bot": 2499
+   },
+   "per_map": {
+    "dev/gen_mx_10x10": {
+     "w": 1,
+     "l": 5
+    },
+    "dev/gen_my_12x12": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_14x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_16x16": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_18x18": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_24x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_20x20": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_24x24": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_30x20": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_30x30": {
+     "w": 6,
+     "l": 0
+    }
+   }
+  },
+  "2903": {
+   "seeds": [
+    2903,
+    2904,
+    2905
+   ],
+   "wins": 52,
+   "losses": 8,
+   "errors": 0,
+   "tracebacks": 0,
+   "interrupted": 0,
+   "max_us": {
+    "core": 1725,
+    "builder_bot": 2561
+   },
+   "per_map": {
+    "dev/gen_mx_10x10": {
+     "w": 1,
+     "l": 5
+    },
+    "dev/gen_my_12x12": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_14x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_16x16": {
+     "w": 5,
+     "l": 1
+    },
+    "dev/gen_my_18x18": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_24x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_20x20": {
+     "w": 4,
+     "l": 2
+    },
+    "dev/gen_my_24x24": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_30x20": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_30x30": {
+     "w": 6,
+     "l": 0
+    }
+   }
+  },
+  "2906": {
+   "seeds": [
+    2906,
+    2907,
+    2908
+   ],
+   "wins": 57,
+   "losses": 3,
+   "errors": 0,
+   "tracebacks": 0,
+   "interrupted": 0,
+   "max_us": {
+    "core": 733,
+    "builder_bot": 3978
+   },
+   "per_map": {
+    "dev/gen_mx_10x10": {
+     "w": 3,
+     "l": 3
+    },
+    "dev/gen_my_12x12": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_14x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_16x16": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_18x18": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_rot_24x14": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_20x20": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_24x24": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_mx_30x20": {
+     "w": 6,
+     "l": 0
+    },
+    "dev/gen_my_30x30": {
+     "w": 6,
+     "l": 0
+    }
+   }
+  }
+ },
+ "replays_kept": false
+}

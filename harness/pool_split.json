@@ -1,0 +1,26 @@
+{
+ "rule": "sorted by sha256('florent-pool-split-v1:'+name); first 5 select, next 5 confirm, last 5 score",
+ "split": {
+  "select": [
+   "senja",
+   "oresund",
+   "fano",
+   "dovre",
+   "hallands"
+  ],
+  "confirm": [
+   "tjorn",
+   "heimaey",
+   "lofoten",
+   "samso",
+   "inari"
+  ],
+  "score": [
+   "sognefjord",
+   "aland",
+   "andoya",
+   "gotland",
+   "varanger"
+  ]
+ }
+}

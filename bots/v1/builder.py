@@ -310,8 +310,8 @@ class Builder:
         self.task = None
         self.path = None
 
-    def replan(self, t):
-        self.ev("replan #%d ore=(%d,%d)" % (t["replans"] + 1, t["x"], t["y"]))
+    def replan(self, t, why=""):
+        self.ev("replan #%d ore=(%d,%d) %s" % (t["replans"] + 1, t["x"], t["y"], why))
         t["jobs"] = None
         t["replans"] += 1
         self.path = None
@@ -420,22 +420,22 @@ class Builder:
             if has_h and (t["claim_only"] or self.delivered(O, r)):
                 self.finish(t, comms.R_DONE)
             else:
-                self.replan(t)
+                self.replan(t, "emptyjobs")
             return
         job = jobs[0]
         tile = job[1]
         k = mem.bkind[tile]
         e = mem.env[tile]
         if e == 2 or e == 5 or k != 0 or (job[0] == "c" and e in (3, 4)) or (job[0] == "h" and e in (1, 2, 5)):
-            self.replan(t)
+            self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
             return
         stand = set(v for v, d in mem.nbrs(tile) if self.standable(v))
         if not stand:
-            self.replan(t)
+            self.replan(t, "nostand")
             return
         res = self.go(ct, stand, ("stand", tile))
         if res == "nopath":
-            self.replan(t)
+            self.replan(t, "nopath")
             return
         if res != "here":
             return
@@ -463,7 +463,7 @@ class Builder:
             t["fails"] += 1
             if t["fails"] >= 3:
                 t["fails"] = 0
-                self.replan(t)
+                self.replan(t, "buildfail %s ti=%s botat=%s bld=%s env=%s" % (job, ct.get_global_resources(), ct.get_tile_builder_bot_id(P), ct.get_tile_building_id(P), ct.get_tile_env(P)))
 
     # ------------------------------------------------------------ idle behaviour
     def compute_grid(self):
@@ -590,6 +590,10 @@ class Builder:
         self.read_comms(ct)
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
+        if self.mem.lost:
+            if self.logon:
+                self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
+            self.mem.lost = []
         if not self.emergency(ct):
             t = self.pick_task()
             if t is not None:

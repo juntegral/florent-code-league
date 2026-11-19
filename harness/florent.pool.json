@@ -1,0 +1,73 @@
+{
+ "run": ".venv/bin/fcode run {a} {b} maps/{map}.map26 --seed {seed} --tle 10 --mark 0 --json --replay {out}",
+ "maps": [
+  "aland",
+  "andoya",
+  "dovre",
+  "fano",
+  "gotland",
+  "hallands",
+  "heimaey",
+  "inari",
+  "lofoten",
+  "oresund",
+  "samso",
+  "senja",
+  "sognefjord",
+  "tjorn",
+  "varanger"
+ ],
+ "seed_ranges": {
+  "select": [
+   1000,
+   1999
+  ],
+  "confirm": [
+   2000,
+   2899
+  ],
+  "score": [
+   3000,
+   3899
+  ]
+ },
+ "result": {
+  "from": "stdout",
+  "kind": "json",
+  "path": [
+   "winner"
+  ],
+  "table": {
+   "A": "a",
+   "B": "b",
+   "None": "draw",
+   "null": "draw",
+   "draw": "draw",
+   "Draw": "draw"
+  }
+ },
+ "timeout_s": 600,
+ "maps_by_phase": {
+  "select": [
+   "senja",
+   "oresund",
+   "fano",
+   "dovre",
+   "hallands"
+  ],
+  "confirm": [
+   "tjorn",
+   "heimaey",
+   "lofoten",
+   "samso",
+   "inari"
+  ],
+  "score": [
+   "sognefjord",
+   "aland",
+   "andoya",
+   "gotland",
+   "varanger"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+# G1 (docs/design-v0.md ba-3): v1 vs bots/starter, 10 confirm maps x 3 seeds x both sides = 60 games per run, --tle 10.
+# v1 side = bots/v1/c_report.py (main.py settings + debug.report; only prints per-unit CPU/error counters).
+# Script: experiments/2026-11-19-v1/g1.py SEED0. Full command lines and outputs of every game: g1_<SEED0>.txt.
+# Run 1: seeds 2900-2902 (official first G1).  Run 2: seeds 2903-2905, run with NO behaviour change (only logging added) to see
+#   whether the failure was seed noise.  Run 3: seeds 2906-2908 after fix 1 (mapmem re-registers a building that is seen again
+#   after its tile was cleared). Pass rule: losses <= 2, exceptions 0, interrupted turns 0.
+
+## run 1
+## G1 table, seeds [2900, 2901, 2902], v1 vs starter (v1 wins / losses per map, 6 games each)
+dev/gen_mx_10x10       wins=1 losses=5  ended: harvesters:v1lost=1, titanium_collected:v1lost=4, titanium_collected:v1won=1
+dev/gen_my_12x12       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_14x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_16x16       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_18x18       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_24x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_20x20       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_24x24       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_30x20       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_30x30       wins=6 losses=0  ended: titanium_collected:v1won=6
+SUMMARY G1 games=60 v1_wins=55 v1_losses=5 winrate=0.917
+SUMMARY G1 exceptions(errors)=0 tracebacks=0 interrupted_turns=0 turns_over_5ms=0 failed_commands=0
+SUMMARY G1 max_cpu_us core=813 builder=2499
+SUMMARY G1 pass=False
+
+## run 2 (no behaviour change)
+## G1 table, seeds [2903, 2904, 2905], v1 vs starter (v1 wins / losses per map, 6 games each)
+dev/gen_mx_10x10       wins=1 losses=5  ended: harvesters:v1lost=2, titanium_collected:v1lost=3, titanium_stored:v1won=1
+dev/gen_my_12x12       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_14x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_16x16       wins=5 losses=1  ended: titanium_collected:v1lost=1, titanium_collected:v1won=5
+dev/gen_my_18x18       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_24x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_20x20       wins=4 losses=2  ended: harvesters:v1lost=1, titanium_collected:v1lost=1, titanium_collected:v1won=4
+dev/gen_my_24x24       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_30x20       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_30x30       wins=6 losses=0  ended: titanium_collected:v1won=6
+SUMMARY G1 games=60 v1_wins=52 v1_losses=8 winrate=0.867
+SUMMARY G1 exceptions(errors)=0 tracebacks=0 interrupted_turns=0 turns_over_5ms=0 failed_commands=0
+SUMMARY G1 max_cpu_us core=1725 builder=2561
+SUMMARY G1 pass=False
+
+## run 3 (after fix 1) = latest
+## G1 table, seeds [2906, 2907, 2908], v1 vs starter (v1 wins / losses per map, 6 games each)
+dev/gen_mx_10x10       wins=3 losses=3  ended: titanium_collected:v1lost=3, titanium_collected:v1won=3
+dev/gen_my_12x12       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_14x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_16x16       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_18x18       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_rot_24x14      wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_20x20       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_24x24       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_mx_30x20       wins=6 losses=0  ended: titanium_collected:v1won=6
+dev/gen_my_30x30       wins=6 losses=0  ended: titanium_collected:v1won=6
+SUMMARY G1 games=60 v1_wins=57 v1_losses=3 winrate=0.950
+SUMMARY G1 exceptions(errors)=0 tracebacks=0 interrupted_turns=0 turns_over_5ms=0 failed_commands=0
+SUMMARY G1 max_cpu_us core=733 builder=3978
+SUMMARY G1 pass=False
+

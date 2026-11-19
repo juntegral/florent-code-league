@@ -1,0 +1,2 @@
+# 대회 맵 풀에서 시작 봇(기본) 대 v1(후보). 고르는 맵 5개 × seed 4 = 20쌍, 확인 맵 5개 × seed 6 = 30쌍, 맵 단위 통계, 떠나는 규칙 mean>2se, --tle 10.
+$ python3 -I harness/core/run_race.py race --backend command --backend-config harness/florent.pool.json --budget tle10 --base bots/starter --candidates experiments/2026-11-19-pool-v1/candidates.json --config experiments/2026-11-19-pool-v1/race_config.json --cluster-stats --workers 4 --out experiments/2026-11-19-pool-v1/race

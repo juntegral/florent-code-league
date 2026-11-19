@@ -1,0 +1,47 @@
+## T4
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/dev_open12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 9965, "a_titanium_collected": 7410, "b_titanium": 10060, "b_titanium_collected": 7410, "a_units": 5, "a_buildings": 18, "b_units": 5, "b_buildings": 15}   # wall 2.76 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/dev_open12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 9965, "a_titanium_collected": 7410, "b_titanium": 10060, "b_titanium_collected": 7410, "a_units": 5, "a_buildings": 18, "b_units": 5, "b_buildings": 15}   # wall 2.51 s
+T4 map=dev/dev_open12 equal=True
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_mx_12x12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 7472, "a_titanium_collected": 4880, "b_titanium": 7465, "b_titanium_collected": 4890, "a_units": 5, "a_buildings": 23, "b_units": 5, "b_buildings": 26}   # wall 2.64 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_mx_12x12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 7472, "a_titanium_collected": 4880, "b_titanium": 7465, "b_titanium_collected": 4890, "a_units": 5, "a_buildings": 23, "b_units": 5, "b_buildings": 26}   # wall 2.55 s
+T4 map=dev/gen_mx_12x12 equal=True
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_24x14.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 11419, "a_titanium_collected": 8970, "b_titanium": 13012, "b_titanium_collected": 10630, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 43}   # wall 2.86 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_24x14.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 11419, "a_titanium_collected": 8970, "b_titanium": 13012, "b_titanium_collected": 10630, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 43}   # wall 3.04 s
+T4 map=dev/gen_rot_24x14 equal=True
+SUMMARY T4 equal=3/3
+## T5
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12508, "a_titanium_collected": 10060, "b_titanium": 7098, "b_titanium_collected": 4500, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 23}   # wall 3.41 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12902, "a_titanium_collected": 10450, "b_titanium": 6704, "b_titanium_collected": 4100, "a_units": 5, "a_buildings": 32, "b_units": 5, "b_buildings": 22}   # wall 3.04 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12068, "a_titanium_collected": 9620, "b_titanium": 7552, "b_titanium_collected": 4950, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 22}   # wall 3.07 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12088, "a_titanium_collected": 9640, "b_titanium": 7548, "b_titanium_collected": 4950, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 23}   # wall 3.41 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 5 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12218, "a_titanium_collected": 9710, "b_titanium": 7392, "b_titanium_collected": 4860, "a_units": 5, "a_buildings": 30, "b_units": 5, "b_buildings": 27}   # wall 2.8 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 6 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 11028, "a_titanium_collected": 8520, "b_titanium": 8582, "b_titanium_collected": 6050, "a_units": 5, "a_buildings": 30, "b_units": 5, "b_buildings": 27}   # wall 2.76 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 7 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12098, "a_titanium_collected": 9650, "b_titanium": 7530, "b_titanium_collected": 4950, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 26}   # wall 2.94 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 8 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12105, "a_titanium_collected": 9650, "b_titanium": 7548, "b_titanium_collected": 4950, "a_units": 5, "a_buildings": 32, "b_units": 5, "b_buildings": 23}   # wall 3.04 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 9 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 12619, "a_titanium_collected": 10110, "b_titanium": 6992, "b_titanium_collected": 4460, "a_units": 5, "a_buildings": 30, "b_units": 5, "b_buildings": 27}   # wall 2.58 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 10 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 9288, "a_titanium_collected": 6840, "b_titanium": 10318, "b_titanium_collected": 7720, "a_units": 5, "a_buildings": 33, "b_units": 5, "b_buildings": 23}   # wall 2.71 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 11 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 13315, "a_titanium_collected": 10860, "b_titanium": 6332, "b_titanium_collected": 3740, "a_units": 5, "a_buildings": 32, "b_units": 5, "b_buildings": 24}   # wall 2.69 s
+$ .venv/bin/fcode run bots/v1 bots/v1 maps/dev/gen_rot_16x16.map26 --seed 12 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 10217, "a_titanium_collected": 7680, "b_titanium": 9380, "b_titanium_collected": 6860, "a_units": 5, "a_buildings": 26, "b_units": 5, "b_buildings": 29}   # wall 2.51 s
+SUMMARY T5 distinct_results=12 of 12 seeds (map dev/gen_rot_16x16)
+## T6
+$ .venv/bin/fcode run bots/v1 bots/_probe/bench.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 17029, "a_titanium_collected": 14640, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 30, "b_units": 1, "b_buildings": 1}   # wall 1.68 s
+SUMMARY T6 a_titanium_collected=14640 pass=True
