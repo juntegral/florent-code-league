@@ -11,7 +11,10 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-SAMPLE = os.path.join(REPO, "replay.replay26")     # decodes to: winner A, core_destroyed, 101 turns
+SAMPLE = os.path.join(REPO, "ops", "fixtures", "sample.replay26")   # ops/fixtures/make_sample.sh: winner A, core_destroyed, 109 turns
+
+if not os.path.isfile(SAMPLE):
+    subprocess.run([os.path.join(REPO, "ops", "fixtures", "make_sample.sh")], capture_output=True)
 
 US, OPP, TOP = "us-id", "opp-id", "top-id"
 FAKE = r'''#!/usr/bin/env python3
@@ -47,7 +50,7 @@ def item(mid, a, b, sa, sb, winner, t, va=1, vb=2):
             "teamAVersion": va, "teamBId": b[0], "teamBName": b[1], "teamBVersion": vb, "ratingABefore": 1500, "ratingBBefore": 1500}
 
 
-def game(n, mp, side, cond="core_destroyed", turns=101):
+def game(n, mp, side, cond="core_destroyed", turns=109):
     return {"gameNumber": n, "mapName": mp, "mapSeed": 100 + n, "winnerSide": side, "winnerId": None, "winCondition": cond,
             "turnsPlayed": turns, "turretsA": {}, "turretsB": {}}
 

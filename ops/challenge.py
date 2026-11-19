@@ -349,7 +349,7 @@ class Ops:
                         share = 0.5 if a + b == 0 else a / float(a + b)
                 out.append({"version": version, "version_at_send": r.get("our_version_at_send"), "set": r.get("set"),
                             "team": m.get("team%sName" % them), "team_id": m.get("team%sId" % them), "sub": key_sub,
-                            "map": g.get("mapName"), "d": d, "share": share, "cond": g.get("winCondition"),
+                            "map": g.get("mapName"), "seat": us, "d": d, "share": share, "cond": g.get("winCondition"),
                             "match_id": m["id"], "game": g.get("gameNumber")})
         return out
 
@@ -375,16 +375,17 @@ class Ops:
             dm = None if None in sa or None in sb else mean(sb) - mean(sa)
             team = (v[va] or v[vb])[0]["team"]
             rows.append({"team": team, "team_id": k[0], "map": k[2], "dd": db - da, "dm": dm, "da": da, "db": db,
-                         "n_a": len(v[va]), "n_b": len(v[vb])})
+                         "n_a": len(v[va]), "n_b": len(v[vb]),
+                         "seat_a": "".join(sorted({g["seat"] for g in v[va]})), "seat_b": "".join(sorted({g["seat"] for g in v[vb]}))})
         verdict, lines = k10_verdict(rows)
         print("compare: our version %s (B) against %s (A)%s; %d paired blocks (opponent submission, map)" % (
             vb, va, (" on set " + set_name) if set_name else "", len(rows)))
         if warn:
             print("  warning: %d games whose active version at send differs from the version the platform recorded" % len(warn))
-        print("  %-14s %-9s %5s %5s %7s" % ("opponent", "map", "d_A", "d_B", "dm"))
+        print("  %-14s %-9s %5s %5s %7s  %s" % ("opponent", "map", "d_A", "d_B", "dm", "seats A/B"))
         for r in rows:
-            print("  %-14s %-9s %5.2f %5.2f %7s" % (r["team"][:14], r["map"], r["da"], r["db"],
-                                                    "-" if r["dm"] is None else "%+.3f" % r["dm"]))
+            print("  %-14s %-9s %5.2f %5.2f %7s  %s/%s" % (r["team"][:14], r["map"], r["da"], r["db"],
+                                                          "-" if r["dm"] is None else "%+.3f" % r["dm"], r["seat_a"], r["seat_b"]))
         for line in lines:
             print("  " + line)
         print("verdict: " + verdict)

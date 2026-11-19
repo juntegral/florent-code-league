@@ -12,7 +12,10 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-SAMPLE = os.path.join(REPO, "replay.replay26")
+SAMPLE = os.path.join(REPO, "ops", "fixtures", "sample.replay26")   # ops/fixtures/make_sample.sh
+if not os.path.isfile(SAMPLE):
+    subprocess.run([os.path.join(REPO, "ops", "fixtures", "make_sample.sh")], capture_output=True)
+
 US = "us-id"
 MAPS = ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"]
 
@@ -203,12 +206,12 @@ class TestCompare(Base):
         self.sets({"s": {"entries": [{"team": "T%d" % i, "team_id": "t%d" % i, "pin_match": "base-%d" % i, "maps": MAPS[:7]}
                                      for i in range(2)]}})
 
-    def make(self, base, cand, conds=None):
+    def make(self, base, cand, conds=None, cand_seat="A"):
         rows = []
         for i in range(2):
             opp = ("t%d" % i, "T%d" % i)
             self.fixture("info_base-%d.json" % i, info("base-%d" % i, "B", 1, opp, base[i], conds))
-            self.fixture("info_cand-%d.json" % i, info("cand-%d" % i, "A", 2, opp, cand[i], conds))
+            self.fixture("info_cand-%d.json" % i, info("cand-%d" % i, cand_seat, 2, opp, cand[i], conds))
             rows.append({"t": "2026-11-19T10:00:00.000Z", "kind": "unrated", "outcome": "sent", "team_id": "t%d" % i,
                          "pin_match": None, "maps": MAPS[:7], "match_id": "base-%d" % i, "our_version_at_send": 1})
             rows.append({"t": "2026-11-19T11:00:00.000Z", "kind": "unrated", "outcome": "sent", "team_id": "t%d" % i,
@@ -235,11 +238,11 @@ class TestCompare(Base):
 
     def test_titanium_games_use_replay_share(self):
         conds = ["titanium_collected"] * 7
-        r = self.make([list("LLLLLLL"), list("LLLLLLL")], [list("LLLLLLL"), list("LLLLLLL")], conds)
+        # both versions in seat B on the same replay -> identical shares -> dm 0 for every block
+        r = self.make([list("LLLLLLL"), list("LLLLLLL")], [list("LLLLLLL"), list("LLLLLLL")], conds, cand_seat="B")
         self.assertEqual(r.returncode, 0, r.stderr)
         ti = os.listdir(os.path.join(self.root, "ops", "cache", "challenge_ti"))
         self.assertEqual(len(ti), 28)
-        # same replay for both versions -> dm is 0 for every block -> not above 2 SE
         self.assertIn("verdict: fail (mean dm +0.0000 not above 2 SE", r.stdout)
 
 
@@ -262,3 +265,16 @@ class TestPure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSeatShare(Base):
+    """The titanium share is read from our seat: the same replay seen from the other seat gives the other share."""
+
+    def test_seat_flip(self):
+        tc = TestCompare("test_titanium_games_use_replay_share")
+        tc.__dict__.update(self.__dict__)
+        tc.sets({"s": {"entries": [{"team": "T%d" % i, "team_id": "t%d" % i, "pin_match": "base-%d" % i, "maps": MAPS[:7]}
+                                   for i in range(2)]}})
+        r = tc.make([list("LLLLLLL")] * 2, [list("LLLLLLL")] * 2, ["titanium_collected"] * 7, cand_seat="A")
+        # sample replay: seat A collected 0, seat B 1310 -> version 1 (seat B) share 1, version 2 (seat A) share 0
+        self.assertIn("dm mean -1.0000", r.stdout)
