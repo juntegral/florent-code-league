@@ -1,0 +1,7 @@
+# v3(단계 B) 업로드 (2026-11-19 ~22:10 UTC, 계획 docs/decisions.md 22:00 항목)
+$ .venv/bin/fcode submission upload bots/v3 --name v3b --json
+(출력은 컨테이너 재시작으로 잃음; 아래 목록이 결과)
+$ .venv/bin/fcode submission list --json   (요약, 22:16 UTC)
+3 v3b ready True
+2 v2a ready False
+1 None ready False
