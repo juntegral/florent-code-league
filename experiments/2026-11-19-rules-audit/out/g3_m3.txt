@@ -1,0 +1,168 @@
+$ PX=g3 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g3_m3.replay26
+PX r=0 A core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 B core#- spawned idx 1 id 82106500 at (11,6) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A core#- spawned idx 2 id 153334590 at (4,6) Ti now 392 scale 160.0 units 4
+PX r=2 A builder_bot#0 built harvester at (5,4) returned=439589518 cost=32 Ti 392->360 scale=165.0 units=4 acd=1 mcd=0 can_act=False
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=2 B builder_bot#1 first run pos=(11,6) id=82106500 acd=0 mcd=0 can_act=True
+PX r=3 A builder_bot#2 first run pos=(4,6) id=153334590 acd=0 mcd=0 can_act=True
+PX r=4 A builder_bot#0 built conveyor at (4,4) facing west returned=35615129 cost=4 Ti 370->366 scale=166.0 units=4 acd=1 mcd=0 can_act=False
+PX r=5 B builder_bot#0 built barrier at (9,1) returned=967916171 cost=4 Ti 444->440 scale=141.0 units=3 acd=1 mcd=0 can_act=False
+PX r=6 A core#- voltium=10 ammo=0 can_convert(all)=True -> voltium=0 ammo=20 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=6 B builder_bot#0 my hp None -> 40 at (10, 1)
+PX r=6 B builder_bot#1 built barrier at (8,8) returned=889640730 cost=4 Ti 440->436 scale=142.0 units=3 acd=1 mcd=0 can_act=False
+PX r=7 B builder_bot#1 my hp None -> 40 at (9, 8)
+PX r=7 A builder_bot#2 built conveyor at (7,8) facing east returned=973993395 cost=4 Ti 366->362 scale=167.0 units=4 acd=1 mcd=0 can_act=False
+PX r=9 A builder_bot#2 built gunner at (6,8) facing east returned=393417386 cost=33 Ti 372->339 scale=187.0 units=5 acd=1 mcd=0 can_act=False
+PX r=10 A core#- voltium=10 ammo=20 can_convert(all)=True -> voltium=0 ammo=40 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=10 A builder_bot#1 built barrier at (7,1) returned=553163684 cost=5 Ti 339->334 scale=188.0 units=5 acd=1 mcd=0 can_act=False
+PX r=10 A gunner#G first run pos=(6, 8) dir=east vision_r2=13 attackable=[(7, 8), (8, 8), (9, 8)]
+PX r=10 A gunner#G gunner_target=Position(x=7, y=8) can_fire per tile (7..9,8)=[True, False, False] ammo=40 acd=0 mcd=0 can_act=True | (7,8)=empty bld[conveyor A hp20] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=12 A builder_bot#1 built sentinel at (6,1) facing east returned=545313927 cost=56 Ti 344->288 scale=208.0 units=6 acd=1 mcd=0 can_act=False
+PX r=13 A sentinel#S first run pos=(6, 1) dir=east vision_r2=32 attackable=[(7, 1), (8, 1), (9, 1), (10, 1), (11, 1)]
+PX r=13 A sentinel#S pattern gunner facing north from (6,1): n=1 [(0, -1)]
+PX r=13 A sentinel#S pattern gunner facing northeast from (6,1): n=1 [(1, -1)]
+PX r=13 A sentinel#S pattern gunner facing east from (6,1): n=3 [(1, 0), (2, 0), (3, 0)]
+PX r=13 A sentinel#S pattern gunner facing southeast from (6,1): n=2 [(1, 1), (2, 2)]
+PX r=13 A sentinel#S pattern gunner facing south from (6,1): n=3 [(0, 1), (0, 2), (0, 3)]
+PX r=13 A sentinel#S pattern gunner facing southwest from (6,1): n=2 [(-1, 1), (-2, 2)]
+PX r=13 A sentinel#S pattern gunner facing west from (6,1): n=3 [(-1, 0), (-2, 0), (-3, 0)]
+PX r=13 A sentinel#S pattern gunner facing northwest from (6,1): n=1 [(-1, -1)]
+PX r=13 A sentinel#S pattern sentinel facing north from (6,1): n=1 [(0, -1)]
+PX r=13 A sentinel#S pattern sentinel facing northeast from (6,1): n=1 [(1, -1)]
+PX r=13 A sentinel#S pattern sentinel facing east from (6,1): n=5 [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+PX r=13 A sentinel#S pattern sentinel facing southeast from (6,1): n=4 [(1, 1), (2, 2), (3, 3), (4, 4)]
+PX r=13 A sentinel#S pattern sentinel facing south from (6,1): n=5 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)]
+PX r=13 A sentinel#S pattern sentinel facing southwest from (6,1): n=4 [(-1, 1), (-2, 2), (-3, 3), (-4, 4)]
+PX r=13 A sentinel#S pattern sentinel facing west from (6,1): n=5 [(-5, 0), (-4, 0), (-3, 0), (-2, 0), (-1, 0)]
+PX r=13 A sentinel#S pattern sentinel facing northwest from (6,1): n=1 [(-1, -1)]
+PX r=13 A sentinel#S pattern launcher from (6,1): n=60 max_d2=26
+PX r=13 A sentinel#S pattern spike from (6,1): n=8 max_d2=2
+PX r=13 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp30] | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=13 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp30] | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp12] | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=14 A core#- voltium=10 ammo=30 can_convert(all)=True -> voltium=0 ammo=50 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=14 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp12] | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=15 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp12] | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=15 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty bld[barrier B hp12] | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=16 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=17 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=17 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=18 A core#- voltium=10 ammo=30 can_convert(all)=True -> voltium=0 ammo=50 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=18 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=19 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=19 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=20 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=21 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=21 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=22 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=23 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=23 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=24 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=25 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=25 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=26 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=27 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=27 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=28 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=29 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=29 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=30 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=31 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=31 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=32 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=33 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=33 A sentinel#S FIRED at (9,1): ammo 40->30 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=34 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=50 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=35 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=50 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=35 A sentinel#S FIRED at (9,1): ammo 50->40 acd=2 mcd=0 can_act=False
+      before (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+      after  (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=36 A sentinel#S can_fire per tile (7..11,1)=[False, False, False, False, False] ammo=40 acd=1 mcd=0 can_act=False | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=37 A sentinel#S can_fire per tile (7..11,1)=[True, True, True, True, True] ammo=40 acd=0 mcd=0 can_act=True | (7,1)=empty bld[barrier A hp30] | (8,1)=empty | (9,1)=empty | (10,1)=empty bot[B hp40] | (11,1)=empty
+PX r=50 A gunner#G FIRED at (7,8): ammo 120->116 acd=1 mcd=0 can_act=False
+      before (7,8)=empty bld[conveyor A hp20] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty bld[conveyor A hp13] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=51 A gunner#G FIRED at (7,8): ammo 116->112 acd=1 mcd=0 can_act=False
+      before (7,8)=empty bld[conveyor A hp13] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty bld[conveyor A hp6] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=69 A builder_bot#2 destroy('(7,8)',) -> None
+PX r=69 A gunner#G gunner_target=Position(x=8, y=8) can_fire per tile (7..9,8)=[False, True, False] ammo=192 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=75 A gunner#G FIRED at (8,8): ammo 232->228 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp23] | (9,8)=empty bot[B hp40]
+PX r=76 A gunner#G FIRED at (8,8): ammo 228->224 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp23] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp16] | (9,8)=empty bot[B hp40]
+PX r=77 A gunner#G FIRED at (8,8): ammo 224->220 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp16] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp9] | (9,8)=empty bot[B hp40]
+PX r=78 A gunner#G FIRED at (8,8): ammo 240->236 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp9] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp2] | (9,8)=empty bot[B hp40]
+PX r=79 A gunner#G FIRED at (8,8): ammo 236->232 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp2] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+PX r=80 A gunner#G gunner_target=Position(x=9, y=8) can_fire per tile (7..9,8)=[False, False, True] ammo=232 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+PX r=80 A gunner#G FIRED at (9,8): ammo 232->228 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp33]
+PX r=81 B builder_bot#1 my hp 40 -> 33 at (9, 8)
+PX r=81 A gunner#G FIRED at (9,8): ammo 228->224 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp33]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp26]
+PX r=82 B builder_bot#1 my hp 33 -> 26 at (9, 8)
+PX r=82 A gunner#G FIRED at (9,8): ammo 244->240 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp26]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp19]
+PX r=83 B builder_bot#1 my hp 26 -> 19 at (9, 8)
+PX r=83 A gunner#G FIRED at (9,8): ammo 240->236 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp19]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp12]
+PX r=84 B builder_bot#1 my hp 19 -> 12 at (9, 8)
+PX r=84 A gunner#G FIRED at (9,8): ammo 236->232 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp12]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp5]
+PX r=85 B builder_bot#1 my hp 12 -> 5 at (9, 8)
+PX r=85 A gunner#G FIRED at (9,8): ammo 232->228 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp5]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=86 A gunner#G gunner_target=None can_fire per tile (7..9,8)=[False, False, False] ammo=248 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=130 A gunner#G rotate: can_rotate(N)=True can_rotate(E same)=False can_rotate(NE)=True acd=0 mcd=0 can_act=True
+PX r=130 A gunner#G rotate('Direction.NORTHEAST',) -> None
+PX r=130 A gunner#G after rotate: dir=northeast Ti 578->568 acd=1 mcd=0 can_act=False attackable=[(7, 7), (8, 6)]
+PX r=131 A gunner#G gunner_target=Position(x=7, y=7) can_fire per tile (7..9,8)=[False, False, False] ammo=468 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=250 A core#- Ti=868 voltium=0 ammo=1068 hp=500
+PX r=250 B core#- Ti=1046 voltium=0 ammo=0 hp=500
+PX r=500 A core#- Ti=1498 voltium=0 ammo=2308 hp=500
+PX r=500 B core#- Ti=1676 voltium=0 ammo=0 hp=500
+PX r=750 A core#- Ti=2118 voltium=0 ammo=3568 hp=500
+PX r=750 B core#- Ti=2296 voltium=0 ammo=0 hp=500
+{"replay": "out/g3_m3.replay26", "winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 2748, "a_titanium_collected": 0, "b_titanium": 2926, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 4, "b_units": 1, "b_buildings": 1}

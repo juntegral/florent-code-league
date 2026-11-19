@@ -1,0 +1,128 @@
+$ PX=g1 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m1.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g1_m1.replay26
+PX r=0 A core#- pos=(2,4) hp=500/500 Ti=500 volt=0 ammo=0 scale=100.0 units=1 vision_r2=36 map=16x10 pit=None
+PX r=0 A core#- vision tiles n=90 x 0..9 y 0..9 max_d2_from_pos=52
+PX r=0 A core#- get_nearby_tiles('2',) -> [Position(x=1, y=3), Position(x=2, y=3), Position(x=3, y=3), Position(x=4, y=3), Position(x=1, y=4), Position(x=2, y=4), Position(x=3, y=4), Position(x=4, y=4), Position(x=1, y=5), Position(x=2, y=5), Position(x=3, y=5), Position(x=4, y=5), Position(x=1, y=6), Position(x=2, y=6), Position(x=3, y=6), Position(x=4, y=6)]
+PX r=0 A core#- nearby_tiles(2) = [(1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6), (3, 3), (3, 4), (3, 5), (3, 6), (4, 3), (4, 4), (4, 5), (4, 6)]
+PX r=0 A core#- get_nearby_tiles('8',) -> [Position(x=0, y=2), Position(x=1, y=2), Position(x=2, y=2), Position(x=3, y=2), Position(x=4, y=2), Position(x=5, y=2), Position(x=0, y=3), Position(x=1, y=3), Position(x=2, y=3), Position(x=3, y=3), Position(x=4, y=3), Position(x=5, y=3), Position(x=0, y=4), Position(x=1, y=4), Position(x=2, y=4), Position(x=3, y=4), Position(x=4, y=4), Position(x=5, y=4), Position(x=0, y=5), Position(x=1, y=5), Position(x=2, y=5), Position(x=3, y=5), Position(x=4, y=5), Position(x=5, y=5), Position(x=0, y=6), Position(x=1, y=6), Position(x=2, y=6), Position(x=3, y=6), Position(x=4, y=6), Position(x=5, y=6), Position(x=0, y=7), Position(x=1, y=7), Position(x=2, y=7), Position(x=3, y=7), Position(x=4, y=7), Position(x=5, y=7)]
+PX r=0 A core#- nearby_tiles(8) = [(0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (3, 7), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7)]
+PX r=0 A core#- can_spawn tiles n=12: [(1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 6), (3, 3), (3, 6), (4, 3), (4, 4), (4, 5), (4, 6)]
+PX r=0 A core#- own footprint: (2,4)=empty bld[core A hp500] | (2,5)=empty bld[core A hp500] | (3,4)=empty bld[core A hp500] | (3,5)=empty bld[core A hp500]
+PX r=0 A core#- costs bot=30 harv=20 conv=3 split=6 barr=3 gun=20 sent=30 launch=20 spike=20 mine=6
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- pos=(12,4) hp=500/500 Ti=500 volt=0 ammo=0 scale=100.0 units=1 vision_r2=36 map=16x10 pit=None
+PX r=0 B core#- vision tiles n=90 x 6..15 y 0..9 max_d2_from_pos=41
+PX r=0 B core#- get_nearby_tiles('2',) -> [Position(x=11, y=3), Position(x=12, y=3), Position(x=13, y=3), Position(x=14, y=3), Position(x=11, y=4), Position(x=12, y=4), Position(x=13, y=4), Position(x=14, y=4), Position(x=11, y=5), Position(x=12, y=5), Position(x=13, y=5), Position(x=14, y=5), Position(x=11, y=6), Position(x=12, y=6), Position(x=13, y=6), Position(x=14, y=6)]
+PX r=0 B core#- nearby_tiles(2) = [(11, 3), (11, 4), (11, 5), (11, 6), (12, 3), (12, 4), (12, 5), (12, 6), (13, 3), (13, 4), (13, 5), (13, 6), (14, 3), (14, 4), (14, 5), (14, 6)]
+PX r=0 B core#- get_nearby_tiles('8',) -> [Position(x=10, y=2), Position(x=11, y=2), Position(x=12, y=2), Position(x=13, y=2), Position(x=14, y=2), Position(x=15, y=2), Position(x=10, y=3), Position(x=11, y=3), Position(x=12, y=3), Position(x=13, y=3), Position(x=14, y=3), Position(x=15, y=3), Position(x=10, y=4), Position(x=11, y=4), Position(x=12, y=4), Position(x=13, y=4), Position(x=14, y=4), Position(x=15, y=4), Position(x=10, y=5), Position(x=11, y=5), Position(x=12, y=5), Position(x=13, y=5), Position(x=14, y=5), Position(x=15, y=5), Position(x=10, y=6), Position(x=11, y=6), Position(x=12, y=6), Position(x=13, y=6), Position(x=14, y=6), Position(x=15, y=6), Position(x=10, y=7), Position(x=11, y=7), Position(x=12, y=7), Position(x=13, y=7), Position(x=14, y=7), Position(x=15, y=7)]
+PX r=0 B core#- nearby_tiles(8) = [(10, 2), (10, 3), (10, 4), (10, 5), (10, 6), (10, 7), (11, 2), (11, 3), (11, 4), (11, 5), (11, 6), (11, 7), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7)]
+PX r=0 B core#- can_spawn tiles n=12: [(11, 3), (11, 4), (11, 5), (11, 6), (12, 3), (12, 6), (13, 3), (13, 6), (14, 3), (14, 4), (14, 5), (14, 6)]
+PX r=0 B core#- own footprint: (12,4)=empty bld[core B hp500] | (12,5)=empty bld[core B hp500] | (13,4)=empty bld[core B hp500] | (13,5)=empty bld[core B hp500]
+PX r=0 B core#- costs bot=30 harv=20 conv=3 split=6 barr=3 gun=20 sent=30 launch=20 spike=20 mine=6
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,6) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- Ti 500 -> 470 (-30)
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 B core#- Ti 500 -> 470 (-30)
+PX r=1 B core#- spawned idx 1 id 82106500 at (11,4) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 A builder_bot#0 built harvester at (4,4) returned=153334590 cost=28 Ti 434->406 scale=145.0 units=3 acd=1 mcd=0 can_act=False
+PX r=1 B builder_bot#0 first run pos=(11,6) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A core#- Ti 470 -> 416 (-54)
+PX r=2 B core#- Ti 470 -> 434 (-36)
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=2 B builder_bot#1 first run pos=(11,4) id=82106500 acd=0 mcd=0 can_act=True
+PX r=3 A builder_bot#0 at (3,3) dir north: (3,2)=empty can_move=True is_tile_passable=True is_tile_empty=True
+PX r=3 A builder_bot#0 at (3,3) dir east: (4,3)=empty can_move=True is_tile_passable=True is_tile_empty=True
+PX r=3 A builder_bot#0 at (3,3) dir south: (3,4)=empty bld[core A hp500] can_move=False is_tile_passable=False is_tile_empty=False
+PX r=3 A builder_bot#0 at (3,3) dir west: (2,3)=empty can_move=True is_tile_passable=True is_tile_empty=True
+PX r=4 A core#- Ti 416 -> 426 (+10)
+PX r=4 B core#- Ti 434 -> 444 (+10)
+PX r=6 A core#- Ti 426 -> 436 (+10)
+PX r=7 B builder_bot#0 built harvester at (11,3) returned=298345439 cost=28 Ti 444->416 scale=145.0 units=3 acd=1 mcd=0 can_act=False
+PX r=8 A core#- Ti 436 -> 446 (+10)
+PX r=8 B core#- Ti 444 -> 426 (-18)
+PX r=8 A builder_bot#1 built harvester at (7,1) returned=967916171 cost=29 Ti 446->417 scale=150.0 units=3 acd=1 mcd=0 can_act=False
+PX r=8 B builder_bot#1 on ore (8,8)=ore_titanium: conveyor=True splitter=True barrier=True mine=True gunner=True sentinel=True launcher=True spike=True harvester=True
+PX r=9 A core#- Ti 446 -> 417 (-29)
+PX r=10 A core#- Ti 417 -> 427 (+10)
+PX r=10 A builder_bot#1 arrived next to conveyor site
+PX r=10 A builder_bot#1 built conveyor at (6,1) facing west returned=973993395 cost=4 Ti 427->423 scale=151.0 units=3 acd=1 mcd=0 can_act=False
+PX r=11 A core#- Ti 427 -> 423 (-4)
+PX r=11 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=423
+PX r=12 A core#- Ti 423 -> 433 (+10)
+PX r=12 B core#- Ti 426 -> 436 (+10)
+PX r=12 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=433
+PX r=13 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=433
+PX r=14 A core#- Ti 433 -> 443 (+10)
+PX r=14 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=443
+PX r=15 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=443
+PX r=16 A core#- Ti 443 -> 453 (+10)
+PX r=16 B core#- Ti 436 -> 446 (+10)
+PX r=16 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=453
+PX r=17 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=453
+PX r=18 A core#- Ti 453 -> 463 (+10)
+PX r=18 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=463
+PX r=19 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=463
+PX r=20 A core#- Ti 463 -> 473 (+10)
+PX r=20 B core#- Ti 446 -> 456 (+10)
+PX r=20 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=473
+PX r=21 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=473
+PX r=22 A core#- Ti 473 -> 483 (+10)
+PX r=22 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=483
+PX r=23 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=483
+PX r=24 A core#- Ti 483 -> 493 (+10)
+PX r=24 B core#- Ti 456 -> 466 (+10)
+PX r=24 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=493
+PX r=25 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=493
+PX r=26 A core#- Ti 493 -> 503 (+10)
+PX r=26 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=503
+PX r=27 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=503
+PX r=28 A core#- Ti 503 -> 513 (+10)
+PX r=28 B core#- Ti 466 -> 476 (+10)
+PX r=28 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=513
+PX r=29 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=513
+PX r=30 A core#- Ti 513 -> 523 (+10)
+PX r=30 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=523
+PX r=31 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=523
+PX r=32 A core#- Ti 523 -> 533 (+10)
+PX r=32 B core#- Ti 476 -> 486 (+10)
+PX r=32 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=533
+PX r=33 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=533
+PX r=34 A core#- Ti 533 -> 543 (+10)
+PX r=34 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=543
+PX r=35 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=543
+PX r=36 A core#- Ti 543 -> 553 (+10)
+PX r=36 B core#- Ti 486 -> 496 (+10)
+PX r=36 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=553
+PX r=37 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=553
+PX r=38 A core#- Ti 553 -> 563 (+10)
+PX r=38 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=563
+PX r=39 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=563
+PX r=40 A core#- Ti 563 -> 573 (+10)
+PX r=40 B core#- Ti 496 -> 506 (+10)
+PX r=40 A builder_bot#1 conveyor (6,1) stored=ResourceType.TITANIUM Ti=573
+PX r=42 A core#- Ti 573 -> 583 (+10)
+PX r=44 A core#- Ti 583 -> 593 (+10)
+PX r=44 B core#- Ti 506 -> 516 (+10)
+PX r=46 A core#- Ti 593 -> 603 (+10)
+PX r=48 A core#- Ti 603 -> 613 (+10)
+PX r=48 B core#- Ti 516 -> 526 (+10)
+PX r=50 A core#- Ti 613 -> 623 (+10)
+PX r=52 A core#- Ti 623 -> 633 (+10)
+PX r=52 B core#- Ti 526 -> 536 (+10)
+PX r=54 A core#- Ti 633 -> 643 (+10)
+PX r=56 A core#- Ti 643 -> 653 (+10)
+PX r=56 B core#- Ti 536 -> 546 (+10)
+PX r=58 A core#- Ti 653 -> 663 (+10)
+PX r=60 A core#- Ti 663 -> 673 (+10)
+PX r=60 B core#- Ti 546 -> 556 (+10)
+PX r=62 A core#- Ti 673 -> 683 (+10)
+PX r=64 A core#- Ti 683 -> 693 (+10)
+PX r=64 B core#- Ti 556 -> 566 (+10)
+PX r=66 A core#- Ti 693 -> 703 (+10)
+PX r=68 A core#- Ti 703 -> 713 (+10)
+PX r=68 B core#- Ti 566 -> 576 (+10)
+PX r=200 A core#- Ti=1373 units=3 scale=151.0
+PX r=200 B core#- Ti=906 units=3 scale=145.0
+PX r=999 A core#- Ti=5363 units=3 scale=151.0
+PX r=999 B core#- Ti=2896 units=3 scale=145.0
+{"replay": "out/g1_m1.replay26", "winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 5373, "a_titanium_collected": 2500, "b_titanium": 2906, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 4, "b_units": 2, "b_buildings": 2}

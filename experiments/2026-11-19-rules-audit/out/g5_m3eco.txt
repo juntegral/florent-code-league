@@ -1,0 +1,34 @@
+$ PX=g5 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3eco.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g5_m3eco.replay26
+PX r=0 A core#- pos=(2, 4) map=16x10 pit=None pit_crossable=False
+PX r=0 A core#- sees void tiles: []
+PX r=0 A core#- units None -> 1
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- pos=(12, 4) map=16x10 pit=None pit_crossable=False
+PX r=0 B core#- sees void tiles: []
+PX r=0 B core#- units None -> 1
+PX r=1 A core#- units 1 -> 2
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=2 A builder_bot#0 empty tile, all build types (6,3)=empty: can_build conveyor=True barrier=True mine=True gunner=True spike=True launcher=True harvester=False | can_fire=False can_heal=False can_destroy=False
+PX r=3 A builder_bot#0 built launcher at (6,3) returned=185254775 cost=24 Ti 470->446 scale=130.0 units=3 acd=1 mcd=0 can_act=False
+PX r=4 A core#- units 2 -> 3
+PX r=4 A launcher#L first run pos=(6, 3) map=16x10 pit=None pit_crossable=False
+PX r=15 A launcher#L can_launch((5,3)->(7,3)) = True d2=1 pit_separates(launcher,target)=False | (7,3)=empty
+PX r=15 A launcher#L can_launch((5,3)->(8,3)) = True d2=4 pit_separates(launcher,target)=False | (8,3)=empty
+PX r=15 A launcher#L can_launch((5,3)->(9,3)) = True d2=9 pit_separates(launcher,target)=False | (9,3)=empty
+PX r=15 A launcher#L can_launch((5,3)->(10,3)) = True d2=16 pit_separates(launcher,target)=False | (10,3)=empty
+PX r=15 A launcher#L can_launch((5,3)->(11,3)) = True d2=25 pit_separates(launcher,target)=False | (11,3)=empty
+PX r=15 A launcher#L can_launch((5,3)->(12,3)) = False d2=36 pit_separates(launcher,target)=False | (12,3)=unseen
+PX r=20 A launcher#L launching own bot to (10,3): units before=3
+PX r=20 A launcher#L launch('(5,3)', '(10,3)') -> None
+PX r=20 A launcher#L after: units=3 dst (10,3)=empty bot[A hp40]
+PX r=21 A builder_bot#0 pos=(10, 3) hp=40 acd=0 mcd=0 can_act=True
+PX r=22 A builder_bot#0 pos=(11, 3) hp=40 acd=0 mcd=0 can_act=True
+PX r=22 A launcher#L units two rounds later=3
+PX r=23 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True
+PX r=23 A builder_bot#0 next to enemy core: before (12,4)=empty bld[core B hp500] can_fire=True after (12,4)=empty bld[core B hp498] | at (11,3): can_build gunner=False sentinel=False spike=False launcher=False mine=False barrier=False conveyor=False
+PX r=24 B core#- core hp 500 -> 498
+PX r=24 A builder_bot#0 next to enemy core: before (12,4)=empty bld[core B hp498] can_fire=True after (12,4)=empty bld[core B hp496] | at (11,3): can_build gunner=False sentinel=False spike=False launcher=False mine=False barrier=False conveyor=False
+PX r=25 B core#- core hp 498 -> 496
+PX r=25 A builder_bot#0 next to enemy core: before (12,4)=empty bld[core B hp496] can_fire=True after (12,4)=empty bld[core B hp494] | at (11,3): can_build gunner=False sentinel=False spike=False launcher=False mine=False barrier=False conveyor=False
+PX r=26 B core#- core hp 496 -> 494
+{"replay": "out/g5_m3eco.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2940, "a_titanium_collected": 0, "b_titanium": 3000, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 1, "b_units": 0, "b_buildings": 1}

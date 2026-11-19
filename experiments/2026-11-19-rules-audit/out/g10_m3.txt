@@ -1,0 +1,14 @@
+$ PX=g10 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g10_m3.replay26
+PX r=0 A core#- alive, Ti=500 units=1
+PX r=0 B core#- alive, Ti=500 units=1
+PX r=0 B core#- spawned idx 0 id 906681840 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 B builder_bot#0 first run pos=(11,4) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 my hp None -> 40 at (11, 4)
+PX r=4 A core#- alive, Ti=510 units=1
+PX r=4 B core#- alive, Ti=480 units=2
+PX r=5 B core raising an uncaught exception on purpose
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/rules-audit/px/main.py", line 68, in run
+    raise RuntimeError("probe: uncaught exception in the core")
+RuntimeError: probe: uncaught exception in the core
+{"replay": "out/g10_m3.replay26", "winner": "A", "turns": 6, "win_condition": "core_destroyed", "resign_message": null, "a_titanium": 510, "a_titanium_collected": 0, "b_titanium": 480, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 1, "b_units": 1, "b_buildings": 0}

@@ -1,0 +1,19 @@
+total claims: 168
+  consistent                 114
+  contradicted                 8
+  unsupported                  5
+  needs engine: confirmed     39
+  needs engine: refuted        2
+per source (C X U EC EX | total):
+  docs/design-v0.md           58   3   1  17   0 | 79
+  docs/operations-v1.md       10   0   1   0   0 | 11
+  docs/decisions.md            2   0   1   2   0 | 5
+  README.md                    2   0   0   0   0 | 2
+  tools/replay/schema.md       4   0   0   3   1 | 8
+  bots/v1/                    17   1   2   9   0 | 29
+  tools/replay/dissect.py      4   1   0   2   0 | 7
+  loop/referee.py              3   2   0   0   0 | 5
+  docs/strategy-v2.md         14   1   0   6   1 | 22
+code claims: 41  doc claims: 127
+relevance H among X/U/EX: 5 of 15
+EC re-run by an audit probe (evidence names g<N>): 23 of 39

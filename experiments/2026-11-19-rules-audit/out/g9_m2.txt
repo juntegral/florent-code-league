@@ -1,0 +1,14 @@
+$ PX=g9 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m2.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g9_m2.replay26
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=5 B builder_bot#0 built mine at (8,4) returned=370780532 cost=7 Ti 480->473 scale=121.0 units=2 acd=1 mcd=0 can_act=False
+PX r=20 A builder_bot#0 enemy mine tile (8,4)=empty: is_tile_empty=True is_tile_passable=True building_id=None can_fire=True can_build barrier=False conveyor=False mine=False sentinel=False | Ti=520 acd=0 mcd=0 can_act=True
+PX r=21 A builder_bot#0 truly empty tile (7,3)=empty: is_tile_empty=True is_tile_passable=True building_id=None can_fire=False can_build barrier=True conveyor=True mine=True sentinel=True | Ti=520 acd=0 mcd=0 can_act=True
+PX r=22 A builder_bot#0 hit (8,4): can_fire=True Ti 520->518
+PX r=23 A builder_bot#0 hit (8,4): can_fire=True Ti 518->516
+PX r=24 A builder_bot#0 hit (8,4): can_fire=True Ti 526->524
+PX r=25 A builder_bot#0 hit (8,4): can_fire=False Ti 524->524
+PX r=26 A builder_bot#0 after the hits (8,4)=empty: is_tile_empty=True is_tile_passable=True building_id=None can_fire=False can_build barrier=True conveyor=True mine=True sentinel=True | Ti=524 acd=0 mcd=0 can_act=True
+{"replay": "out/g9_m2.replay26", "winner": "A", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2964, "a_titanium_collected": 0, "b_titanium": 2963, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 1, "b_buildings": 1}

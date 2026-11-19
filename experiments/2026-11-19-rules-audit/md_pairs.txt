@@ -1,0 +1,56 @@
+elements: 44 {'entity': 11, 'terrain': 5, 'resource': 4, 'action': 11, 'system': 13}
+possible unordered pairs incl. self-pairs: 990  without self-pairs: 946
+relation lines: 147  relations after expansion: 270
+  relations S: 215
+  relations A: 17
+  relations N: 38
+non-empty pairs: 234 = 23.6% of 990
+  pairs fully stated                             179   strategy-bearing 150
+  pairs has an ambiguous aspect                   17   strategy-bearing  14
+  pairs has an unstated aspect (none ambiguous)   38   strategy-bearing  18
+strategy-bearing pairs: 182  of them not fully stated: 32
+pairs per category block: {('action', 'entity'): 12, ('action', 'resource'): 10, ('action', 'system'): 21, ('action', 'terrain'): 2, ('entity', 'entity'): 55, ('entity', 'resource'): 20, ('entity', 'system'): 56, ('entity', 'terrain'): 34, ('resource', 'resource'): 4, ('resource', 'system'): 6, ('system', 'system'): 10, ('system', 'terrain'): 4}
+relations A or N: 55  of them with an engine observation (gN or operator): 46  still unprobed: 9
+| A | B | 상태 | 문서 줄 | 전략 | 내용 |
+|---|---|---|---|---|---|
+| CORE | BOT | A | 913 | Y | "active in the same round" vs first run the next round (g1) |
+| CORE | CNV | A | 1693 | Y | resources pushed into the opposing core: who is credited is not stated (not probed) |
+| CORE | HAR | A | 1223 | Y | harvester beside the core: direct delivery not stated (g1: yes, orthogonal only) |
+| CORE | SPL | N | - | N | splitter output into a core (not stated, not probed) |
+| BOT | SEN | A | 1092 | Y | "never blocked by units": whether units on the line are hit is not stated (g3: only the target tile) |
+| BOT | CNV | N | - | Y | a conveyor (and only a conveyor) can be built under a bot of either team (g2) |
+| GUN | CNV | N | - | Y | a gunner damages its own team's building on the line (g3) |
+| GUN | MIN | N | - | N | whether a mine blocks or is targetable by a gunner (not stated, not probed) |
+| SEN | BAR | N | - | Y | only the target tile is hit; an own building is damaged if targeted (g3, g7) |
+| SEN | MIN | N | - | N | sentinel against a mine (not stated, not probed) |
+| SPK | MIN | N | - | Y | a spike strike clears enemy mines around it (operator probe) |
+| HAR | CNV | A | 1693 | Y | an enemy conveyor beside a harvester receives its stacks; the share is not stated (g6: half) |
+| HAR | SPL | A | 1179,1223 | N | a splitter accepts from the back only: a harvester must sit behind it (implied, not probed) |
+| HAR | BAR | N | - | N | a non-accepting neighbour does not consume output (operator m5) |
+| HAR | HAR | N | - | N | harvester beside harvester (not stated, not probed) |
+| {BAR,CNV,MIN} | {T_ORE_TI,T_ORE_V} | N | - | Y | other cheap buildings may occupy an ore tile and deny the harvester (operator m5, g1) |
+| {GUN,SEN,LAU,SPK,SPL} | {T_ORE_TI,T_ORE_V} | N | - | N | turrets and splitters may also stand on ore (g1) |
+| LAU | T_WALL | N | - | N | throwing over walls (not stated, not probed) |
+| S_VISION | T_WALL | A | 819 | Y | "blocks line-of-sight", yet sensing sees through walls (g2) |
+| S_VISION | BAR | A | 1259 | N | "Blocks LOS: Yes": effect on sensing undefined (not probed) |
+| S_VISION | HAR | A | 1219 | N | "Blocks LOS: No": same (not probed) |
+| S_VISION | MIN | A | 1278 | Y | hidden from sensing, but can_fire / can_build_* reveal it (g9) |
+| S_VISION | S_EXC | N | - | Y | asking about an unseen tile raises GameError (operator m13) |
+| R_VOLT | S_TIEBREAK | N | - | Y | a voltium harvester counts in "most harvesters"; voltium is not "collected" (g3) |
+| R_AMMO | A_FIRE | N | - | Y | a sentinel may fire at an empty tile and still spends ammo (g3) |
+| R_STACK | A_DESTROY | A | 1204 | Y | "returns resources in transit" vs no refund (g2, operator m5) |
+| A_LAUNCH | S_ORDER | N | - | Y | a thrown bot keeps its turn: it acts the same round if it runs after the launcher (g4) |
+| A_ATTACK | BAR | N | - | N | a builder attack also damages its own team's building (g2) |
+| A_HEAL | CORE | N | - | N | can_heal is false on a full-health core (operator probe) |
+| A_FIRE | LAU | N | - | Y | can_fire on a launcher raises GameError instead of returning false (g4) |
+| S_SCALE | A_BUILD | A | 1334,1688,1337,1755 | Y | team-wide vs "of that category"; 1.0 vs percentage (g1: team-wide, 100.0) |
+| S_SCALE | A_ATTACK | N | - | N | action costs are not scaled (g2: 2 Ti at 162%) |
+| S_STORE | S_ORDER | N | - | Y | two writes to one slot in a round: the later unit wins (operator m5) |
+| S_STORE | S_EXC | A | 1589 | Y | "any non-negative integer" vs u32: 2^32 raises OverflowError, not GameError (operator m5) |
+| S_CPU | S_EXC | N | - | Y | a time cut is not catchable with except Exception (operator m13) |
+| S_EXC | CORE | A | 878 | Y | "removes that unit": for the core the game ends as a loss (g10) |
+| S_EXC | S_WINCORE | N | - | Y | same: core_destroyed is reported after a core exception (g10) |
+| S_TIEBREAK | HAR | A | 813 | Y | "most harvesters": which harvesters count is not stated (g2, g3: all of them) |
+| S_TIEBREAK | S_PASSIVE | A | 21,1676 | Y | "collected" vs "delivered to core": passive income is not counted (g1) |
+| S_MAP | T_VOID | A | 817,829,1462 | Y | a pit widens the map past the documented 30 (pool: 44 wide; g5 16 -> 18) |
+| S_PASSIVE | S_ORDER | N | - | N | passive income arrives at rounds divisible by 4 (g1) |

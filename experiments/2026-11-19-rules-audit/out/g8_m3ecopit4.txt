@@ -1,0 +1,33 @@
+$ PX=g8 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3ecopit4.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g8_m3ecopit4.replay26
+PX r=0 A core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 B core#- spawned idx 0 id 185254775 at (15,4) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(15,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A builder_bot#0 built harvester at (5,4) returned=82106500 cost=28 Ti 434->406 scale=145.0 units=3 acd=1 mcd=0 can_act=False
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=4 A builder_bot#0 built conveyor at (4,4) facing west returned=153334590 cost=4 Ti 416->412 scale=146.0 units=3 acd=1 mcd=0 can_act=False
+PX r=4 B builder_bot#0 built barrier at (12,3) returned=439589518 cost=3 Ti 480->477 scale=121.0 units=2 acd=1 mcd=0 can_act=False
+PX r=5 B builder_bot#0 my hp None -> 40 at (13, 3)
+PX r=6 A core#- voltium=10 ammo=0 can_convert(all)=True -> voltium=0 ammo=20 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=10 A core#- voltium=10 ammo=20 can_convert(all)=True -> voltium=0 ammo=40 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=10 A builder_bot#1 built sentinel at (7,3) facing east returned=967916171 cost=43 Ti 422->379 scale=166.0 units=4 acd=1 mcd=0 can_act=False
+PX r=11 A sentinel#S first run pos=(7, 3) dir=east attackable=[(8, 3), (9, 3), (10, 3), (11, 3), (12, 3)] pit=('x', 8, 4) pit_crossable=False
+PX r=11 A sentinel#S can_fire((12,3))=True ammo=40 | (8,3)=void | (9,3)=void | (10,3)=void | (11,3)=void | (12,3)=empty bld[barrier B hp30]
+PX r=11 A sentinel#S FIRED across the pit at (12,3): before (12,3)=empty bld[barrier B hp30] | after (12,3)=empty bld[barrier B hp12] | ammo=30
+PX r=12 A sentinel#S can_fire((12,3))=False ammo=30 | (8,3)=void | (9,3)=void | (10,3)=void | (11,3)=void | (12,3)=empty bld[barrier B hp12]
+PX r=13 A sentinel#S can_fire((12,3))=True ammo=30 | (8,3)=void | (9,3)=void | (10,3)=void | (11,3)=void | (12,3)=empty bld[barrier B hp12]
+PX r=13 A sentinel#S FIRED across the pit at (12,3): before (12,3)=empty bld[barrier B hp12] | after (12,3)=empty | ammo=20
+PX r=14 A core#- voltium=10 ammo=20 can_convert(all)=True -> voltium=0 ammo=40 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=14 A sentinel#S can_fire((12,3))=False ammo=40 | (8,3)=void | (9,3)=void | (10,3)=void | (11,3)=void | (12,3)=empty
+PX r=15 A sentinel#S can_fire((12,3))=True ammo=40 | (8,3)=void | (9,3)=void | (10,3)=void | (11,3)=void | (12,3)=empty
+PX r=18 A core#- voltium=10 ammo=40 can_convert(all)=True -> voltium=0 ammo=60 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=250 A core#- Ti=979 voltium=0 ammo=1220 hp=500
+PX r=250 B core#- Ti=1087 voltium=0 ammo=0 hp=500
+PX r=500 A core#- Ti=1609 voltium=0 ammo=2460 hp=500
+PX r=500 B core#- Ti=1717 voltium=0 ammo=0 hp=500
+PX r=750 A core#- Ti=2229 voltium=0 ammo=3720 hp=500
+PX r=750 B core#- Ti=2337 voltium=0 ammo=0 hp=500
+{"replay": "out/g8_m3ecopit4.replay26", "winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 2859, "a_titanium_collected": 0, "b_titanium": 2967, "b_titanium_collected": 0, "a_units": 3, "a_buildings": 3, "b_units": 1, "b_buildings": 1}

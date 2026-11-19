@@ -1,0 +1,118 @@
+$ PX=g3 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g3_m3.replay26
+PX r=0 A core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 voltium=0 ammo=0 hp=500
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 B core#- spawned idx 1 id 82106500 at (11,6) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A core#- spawned idx 2 id 153334590 at (4,6) Ti now 392 scale 160.0 units 4
+PX r=2 A builder_bot#0 built harvester at (5,4) returned=439589518 cost=32 Ti 392->360 scale=165.0 units=4 acd=1 mcd=0 can_act=False
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=2 B builder_bot#1 first run pos=(11,6) id=82106500 acd=0 mcd=0 can_act=True
+PX r=3 A builder_bot#2 first run pos=(4,6) id=153334590 acd=0 mcd=0 can_act=True
+PX r=4 A builder_bot#0 built conveyor at (4,4) facing west returned=35615129 cost=4 Ti 370->366 scale=166.0 units=4 acd=1 mcd=0 can_act=False
+PX r=5 B builder_bot#0 built barrier at (9,1) returned=967916171 cost=4 Ti 444->440 scale=141.0 units=3 acd=1 mcd=0 can_act=False
+PX r=6 A core#- voltium=10 ammo=0 can_convert(all)=True -> voltium=0 ammo=20 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=6 B builder_bot#0 my hp None -> 40 at (10, 1)
+PX r=6 B builder_bot#1 built barrier at (8,8) returned=889640730 cost=4 Ti 440->436 scale=142.0 units=3 acd=1 mcd=0 can_act=False
+PX r=7 B builder_bot#1 my hp None -> 40 at (9, 8)
+PX r=7 A builder_bot#2 built conveyor at (7,8) facing east returned=973993395 cost=4 Ti 366->362 scale=167.0 units=4 acd=1 mcd=0 can_act=False
+PX r=9 A builder_bot#2 built gunner at (6,8) facing east returned=393417386 cost=33 Ti 372->339 scale=187.0 units=5 acd=1 mcd=0 can_act=False
+PX r=10 A core#- voltium=10 ammo=20 can_convert(all)=True -> voltium=0 ammo=40 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=10 A gunner#G first run pos=(6, 8) dir=east vision_r2=13 attackable=[(7, 8), (8, 8), (9, 8)]
+PX r=10 A gunner#G gunner_target=Position(x=7, y=8) can_fire per tile (7..9,8)=[True, False, False] ammo=40 acd=0 mcd=0 can_act=True | (7,8)=empty bld[conveyor A hp20] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=14 A core#- voltium=10 ammo=40 can_convert(all)=True -> voltium=0 ammo=60 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=18 A core#- voltium=10 ammo=60 can_convert(all)=True -> voltium=0 ammo=80 acd=0 mcd=0 can_act=True | second convert same round: can_convert(1)=False
+PX r=50 A core#- Ti=439 voltium=0 ammo=240 hp=500
+PX r=50 B core#- Ti=546 voltium=0 ammo=0 hp=500
+PX r=50 A gunner#G FIRED at (7,8): ammo 240->236 acd=1 mcd=0 can_act=False
+      before (7,8)=empty bld[conveyor A hp20] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty bld[conveyor A hp13] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=51 A gunner#G FIRED at (7,8): ammo 236->232 acd=1 mcd=0 can_act=False
+      before (7,8)=empty bld[conveyor A hp13] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty bld[conveyor A hp6] | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=69 A builder_bot#2 destroy('(7,8)',) -> None
+PX r=69 A gunner#G gunner_target=Position(x=8, y=8) can_fire per tile (7..9,8)=[False, True, False] ammo=312 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+PX r=75 A gunner#G FIRED at (8,8): ammo 352->348 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp30] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp23] | (9,8)=empty bot[B hp40]
+PX r=76 A gunner#G FIRED at (8,8): ammo 348->344 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp23] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp16] | (9,8)=empty bot[B hp40]
+PX r=77 A gunner#G FIRED at (8,8): ammo 344->340 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp16] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp9] | (9,8)=empty bot[B hp40]
+PX r=78 A gunner#G FIRED at (8,8): ammo 360->356 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp9] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty bld[barrier B hp2] | (9,8)=empty bot[B hp40]
+PX r=79 A gunner#G FIRED at (8,8): ammo 356->352 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty bld[barrier B hp2] | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+PX r=80 A gunner#G gunner_target=Position(x=9, y=8) can_fire per tile (7..9,8)=[False, False, True] ammo=352 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+PX r=80 A gunner#G FIRED at (9,8): ammo 352->348 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp40]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp33]
+PX r=81 B builder_bot#1 my hp 40 -> 33 at (9, 8)
+PX r=81 A gunner#G FIRED at (9,8): ammo 348->344 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp33]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp26]
+PX r=82 B builder_bot#1 my hp 33 -> 26 at (9, 8)
+PX r=82 A gunner#G FIRED at (9,8): ammo 364->360 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp26]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp19]
+PX r=83 B builder_bot#1 my hp 26 -> 19 at (9, 8)
+PX r=83 A gunner#G FIRED at (9,8): ammo 360->356 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp19]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp12]
+PX r=84 B builder_bot#1 my hp 19 -> 12 at (9, 8)
+PX r=84 A gunner#G FIRED at (9,8): ammo 356->352 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp12]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp5]
+PX r=85 B builder_bot#1 my hp 12 -> 5 at (9, 8)
+PX r=85 A gunner#G FIRED at (9,8): ammo 352->348 acd=1 mcd=0 can_act=False
+      before (7,8)=empty | (8,8)=empty | (9,8)=empty bot[B hp5]
+      after  (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=86 A gunner#G gunner_target=None can_fire per tile (7..9,8)=[False, False, False] ammo=368 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=100 A core#- Ti=569 voltium=0 ammo=428 hp=500
+PX r=100 B core#- Ti=676 voltium=0 ammo=0 hp=500
+PX r=130 A gunner#G rotate: can_rotate(N)=True can_rotate(E same)=False can_rotate(NE)=True acd=0 mcd=0 can_act=True
+PX r=130 A gunner#G rotate('Direction.NORTHEAST',) -> None
+PX r=130 A gunner#G after rotate: dir=northeast Ti 639->629 acd=1 mcd=0 can_act=False attackable=[(7, 7), (8, 6)]
+PX r=131 A gunner#G gunner_target=Position(x=7, y=7) can_fire per tile (7..9,8)=[False, False, False] ammo=588 acd=0 mcd=0 can_act=True | (7,8)=empty | (8,8)=empty | (9,8)=empty
+PX r=150 A core#- Ti=679 voltium=0 ammo=688 hp=500
+PX r=150 B core#- Ti=796 voltium=0 ammo=0 hp=500
+PX r=200 A core#- Ti=809 voltium=0 ammo=928 hp=500
+PX r=200 B core#- Ti=926 voltium=0 ammo=0 hp=500
+PX r=250 A core#- Ti=929 voltium=0 ammo=1188 hp=500
+PX r=250 B core#- Ti=1046 voltium=0 ammo=0 hp=500
+PX r=300 A core#- Ti=1059 voltium=0 ammo=1428 hp=500
+PX r=300 B core#- Ti=1176 voltium=0 ammo=0 hp=500
+PX r=350 A core#- Ti=1179 voltium=0 ammo=1688 hp=500
+PX r=350 B core#- Ti=1296 voltium=0 ammo=0 hp=500
+PX r=400 A core#- Ti=1309 voltium=0 ammo=1928 hp=500
+PX r=400 B core#- Ti=1426 voltium=0 ammo=0 hp=500
+PX r=450 A core#- Ti=1429 voltium=0 ammo=2188 hp=500
+PX r=450 B core#- Ti=1546 voltium=0 ammo=0 hp=500
+PX r=500 A core#- Ti=1559 voltium=0 ammo=2428 hp=500
+PX r=500 B core#- Ti=1676 voltium=0 ammo=0 hp=500
+PX r=550 A core#- Ti=1679 voltium=0 ammo=2688 hp=500
+PX r=550 B core#- Ti=1796 voltium=0 ammo=0 hp=500
+PX r=600 A core#- Ti=1809 voltium=0 ammo=2928 hp=500
+PX r=600 B core#- Ti=1926 voltium=0 ammo=0 hp=500
+PX r=650 A core#- Ti=1929 voltium=0 ammo=3188 hp=500
+PX r=650 B core#- Ti=2046 voltium=0 ammo=0 hp=500
+PX r=700 A core#- Ti=2059 voltium=0 ammo=3428 hp=500
+PX r=700 B core#- Ti=2176 voltium=0 ammo=0 hp=500
+PX r=750 A core#- Ti=2179 voltium=0 ammo=3688 hp=500
+PX r=750 B core#- Ti=2296 voltium=0 ammo=0 hp=500
+PX r=800 A core#- Ti=2309 voltium=0 ammo=3928 hp=500
+PX r=800 B core#- Ti=2426 voltium=0 ammo=0 hp=500
+PX r=850 A core#- Ti=2429 voltium=0 ammo=4188 hp=500
+PX r=850 B core#- Ti=2546 voltium=0 ammo=0 hp=500
+PX r=900 A core#- Ti=2559 voltium=0 ammo=4428 hp=500
+PX r=900 B core#- Ti=2676 voltium=0 ammo=0 hp=500
+PX r=950 A core#- Ti=2679 voltium=0 ammo=4688 hp=500
+PX r=950 B core#- Ti=2796 voltium=0 ammo=0 hp=500
+{"replay": "out/g3_m3.replay26", "winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 2809, "a_titanium_collected": 0, "b_titanium": 2926, "b_titanium_collected": 0, "a_units": 4, "a_buildings": 3, "b_units": 1, "b_buildings": 2}

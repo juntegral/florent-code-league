@@ -1,0 +1,47 @@
+$ PX=g2 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m2.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g2_m2.replay26
+PX r=0 A core#- Ti=500 scale=100.0 units=1
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 scale=100.0 units=1
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A core#- spawned idx 2 id 82106500 at (4,6) Ti now 392 scale 160.0 units 4
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=3 A builder_bot#2 first run pos=(4,6) id=82106500 acd=0 mcd=0 can_act=True
+PX r=5 A builder_bot#0 vision at (6,1): get_nearby_tiles n=48, in-bounds tiles with d2<=20 n=48
+PX r=5 A builder_bot#0 behind wall: is_in_vision(7,1)=True (7,1)=wall
+PX r=5 A builder_bot#0 behind wall: is_in_vision(8,1)=True (8,1)=empty
+PX r=5 A builder_bot#0 behind wall: is_in_vision(9,1)=True (9,1)=empty
+PX r=5 A builder_bot#0 behind wall: is_in_vision(10,1)=True (10,1)=empty
+PX r=5 A builder_bot#0 behind wall: is_in_vision(8,0)=True (8,0)=empty
+PX r=8 A builder_bot#1 built harvester at (2,8) returned=153334590 cost=32 Ti 412->380 scale=165.0 units=4 acd=1 mcd=0 can_act=False
+PX r=10 A builder_bot#1 built conveyor at (1,8) facing south returned=439589518 cost=4 Ti 380->376 scale=166.0 units=4 acd=1 mcd=0 can_act=False
+PX r=11 A builder_bot#1 destroyed own conveyor (1,8) holding ResourceType.TITANIUM: Ti 376->376 scale 166.0->165.0
+PX r=12 A builder_bot#2 before move: acd=0 mcd=0 can_act=True can_move(E)=True can_build_barrier(S)=True
+PX r=12 A builder_bot#2 after move to (7,6): acd=0 mcd=1 can_act=True can_move(N)=False can_build_barrier(S)=False can_build_conveyor(S)=False
+PX r=12 A builder_bot#2 build_barrier('(7,7)',) RAISED GameError: Cannot build barrier
+PX r=13 A builder_bot#2 next round before build: acd=0 mcd=0 can_act=True can_move(N)=False can_build_barrier(S)=True
+PX r=13 A builder_bot#2 after build: acd=1 mcd=0 can_act=False can_move(N)=False can_move(W)=False can_destroy(S)=True
+PX r=13 A builder_bot#2 move('Direction.WEST',) RAISED GameError: Cannot move
+PX r=13 A builder_bot#2 destroy('(7,7)',) -> None
+PX r=13 A builder_bot#2 after destroy of own barrier: Ti 382->382 scale=165.0 acd=1 mcd=0 can_act=False can_move(N)=False
+PX r=16 A builder_bot#2 own-bot tile (7,5)=empty bot[A hp40]: can_build conveyor=True barrier=False mine=False gunner=False spike=False launcher=False harvester=False | can_fire=False can_heal=False can_destroy=False
+PX r=17 A builder_bot#1 built mine at (4,8) returned=967916171 cost=9 Ti 392->383 scale=166.0 units=4 acd=1 mcd=0 can_act=False
+PX r=17 A builder_bot#2 built conveyor at (7,5) facing north returned=889640730 cost=4 Ti 383->379 scale=167.0 units=4 acd=1 mcd=0 can_act=False
+PX r=18 A builder_bot#0 enemy-bot tile (8,5)=empty bot[B hp40]: can_build conveyor=True barrier=False mine=False gunner=False spike=False launcher=False harvester=False | can_fire=False can_heal=False can_destroy=False
+PX r=18 A builder_bot#1 own mine tile (4,8)=empty bld[mine A hp5] can_move(S)=True is_tile_passable=True is_tile_empty=False
+PX r=18 A builder_bot#1 moved onto own mine: hp=40 here (4,8)=empty bld[mine A hp5] bot[A hp40]
+PX r=18 A builder_bot#2 conveyor built under own bot
+PX r=19 A builder_bot#1 next round on own mine, still alive
+PX r=22 A builder_bot#0 enemy bot alone attack: before (8,5)=empty bot[B hp40] | can_fire=False | after (8,5)=empty bot[B hp40] | Ti 389->389 acd=0 mcd=0 can_act=True
+PX r=28 B builder_bot#0 built conveyor at (8,4) facing north returned=973993395 cost=3 Ti 540->537 scale=121.0 units=2 acd=1 mcd=0 can_act=False
+PX r=30 B builder_bot#0 standing on own conveyor at (8,4)
+PX r=36 A builder_bot#0 enemy bot on enemy conveyor #1 attack: before (8,4)=empty bld[conveyor B hp20] bot[B hp40] | can_fire=True | after (8,4)=empty bld[conveyor B hp18] bot[B hp40] | Ti 429->427 acd=1 mcd=0 can_act=False
+PX r=37 A builder_bot#0 enemy bot on enemy conveyor #2 attack: before (8,4)=empty bld[conveyor B hp18] bot[B hp40] | can_fire=True | after (8,4)=empty bld[conveyor B hp16] bot[B hp40] | Ti 427->425 acd=1 mcd=0 can_act=False
+PX r=38 A builder_bot#0 built barrier at (6,4) returned=53080087 cost=5 Ti 425->420 scale=168.0 units=4 acd=1 mcd=0 can_act=False
+PX r=39 A builder_bot#0 own barrier tile (6,4)=empty bld[barrier A hp30]: can_build conveyor=False barrier=False mine=False gunner=False spike=False launcher=False harvester=False | can_fire=True can_heal=False can_destroy=True
+PX r=40 A builder_bot#0 own barrier attack: before (6,4)=empty bld[barrier A hp30] | can_fire=True | after (6,4)=empty bld[barrier A hp28] | Ti 430->428 acd=1 mcd=0 can_act=False
+PX r=100 A core#- Ti=578 scale=168.0 units=4
+PX r=100 B core#- Ti=717 scale=121.0 units=2
+{"replay": "out/g2_m2.replay26", "winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 2828, "a_titanium_collected": 0, "b_titanium": 2967, "b_titanium_collected": 0, "a_units": 3, "a_buildings": 5, "b_units": 1, "b_buildings": 2}

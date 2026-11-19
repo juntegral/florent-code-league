@@ -1,0 +1,89 @@
+total claims: 168
+  consistent                 114
+  contradicted                 8
+  unsupported                  5
+  needs engine: confirmed     39
+  needs engine: refuted        2
+per source (C X U EC EX | total):
+  docs/design-v0.md           58   3   1  17   0 | 79
+  docs/operations-v1.md       10   0   1   0   0 | 11
+  docs/decisions.md            2   0   1   2   0 | 5
+  README.md                    2   0   0   0   0 | 2
+  tools/replay/schema.md       4   0   0   3   1 | 8
+  bots/v1/                    17   1   2   9   0 | 29
+  tools/replay/dissect.py      4   1   0   2   0 | 7
+  loop/referee.py              3   2   0   0   0 | 5
+  docs/strategy-v2.md         14   1   0   6   1 | 22
+code claims: 41  doc claims: 127
+relevance H among X/U/EX: 5 of 15
+EC re-run by an audit probe (evidence names g<N>): 23 of 39
+
+### contradicted
+| id | 곳 | 무게 | 주장 | 근거 |
+|---|---|---|---|---|
+| D58 | `docs/design-v0.md:160,380` | M | H4 볼티움 칸을 배리어로 막으면 상대 Gunner·Sentinel이 '평생' 못 쏜다 | doc:1261('An enemy can destroy a barrier'); 같은 문서 docs/design-v0.md:149(30 Ti·15 봇-라운드로 치움). 가설 표시는 있음 |
+| D64 | `docs/design-v0.md:262-263,272-273` | H | 진입 파일은 `Player = make_player(DEFAULT)` | doc:115('main.py must define a top-level class Player'). 서버가 거절함(docs/decisions.md:33). 코드는 고쳐졌고(bots/v1/main.py:7) 설계 문서의 줄은 그대로 |
+| D77 | `docs/design-v0.md:384` | M | Sentinel 하나(9/라운드)는 '고치는 봇 둘이면 막힌다' | doc:1028(봇 하나 4/라운드 → 둘이면 8) < doc:1090(18/2라운드 = 9). 셋이어야 막힌다(산수) |
+| B11 | `bots/v1/nav.py:28-33` | L | 길 찾기에서 컨베이어·스플리터가 아닌 건물은 모두 막힌다(자기 지뢰 포함) | doc:1276('bots of both teams can walk over it'); g2(r=18 자기 지뢰 위로 이동). v1은 지뢰를 안 지어 지금은 드러나지 않는다 |
+| T03 | `tools/replay/dissect.py:303` | M | '컨베이어가 무엇을 받는지(앞·옆·뒤 규칙)는 규칙 문서에 없다' | doc:1167(세 쪽에서 받음), doc:1179(스플리터는 뒤에서만), doc:1701-1702. 같은 레포의 docs/design-v0.md:87은 이 줄을 인용한다 |
+| R01 | `loop/referee.py:302-303` | H | 건강 점검: 모은 티타늄 0이면 결함으로 기각 | doc:811(코어를 부수면 이긴다: 티타늄 배달은 조건이 아님). 반례가 레포에 있다: experiments/2026-11-19-env/m6_rush.txt:7(A가 core_destroyed로 이김, a_titanium_collected 0) |
+| R02 | `loop/referee.py:304-305` | H | 건강 점검: 건물 3 미만이면 결함으로 기각 | 결과 JSON의 buildings는 포탑을 뺀다(tools/replay/schema.md:92; g4). 같은 반례(m6_rush.txt:7, a_buildings 1, 승) |
+| V08 | `docs/strategy-v2.md:138` | L | 발사대가 던질 수 있는 칸 82개 | r² ≤ 26인 칸은 맵에 안 잘리면 88개다(count.py lattice). 82는 그 시험의 자리에서 맵에 잘린 수(op: rules_probe_mine.stderr.txt:13); g4에서는 78 |
+
+### needs engine: refuted
+| id | 곳 | 무게 | 주장 | 근거 |
+|---|---|---|---|---|
+| S04 | `tools/replay/schema.md:32` | H | game_mode 1 = 경제: 전투 없음 | 규칙 문서에 game mode가 없다(grep 0건). 근거는 시각화 도구 안 proto의 주석뿐 → 엔진: g5(game_mode=1에서 빌더가 상대 코어를 침 500→494, Launcher가 폭 2 구덩이 너머로 던짐, 포탑 can_build True), g8(Sentinel이 폭 4 구덩이 너머 건물을 부숨) |
+| V05 | `docs/strategy-v2.md:20,42,180,219,367` | H | 넓은 구덩이 맵(pit_crossable 거짓)은 전투가 없다 → ECO에서는 전투 코드를 모두 끈다 | doc:843(사격은 사거리가 되면 건넌다) + 센티넬 직선 5칸(g3) → g8: 경제 모드·폭 4 구덩이에서 센티넬이 건너편 첫 칸의 건물을 2발에 부숨. 원문도 docs/strategy-v2.md:469에서 '미확인'으로 적었다 |
+
+### unsupported
+| id | 곳 | 무게 | 주장 | 근거 |
+|---|---|---|---|---|
+| D65 | `docs/design-v0.md:278` | L | os.environ·파일 입출력·time은 서버에서 막히거나 얼어 있을 수 있다 | 문서에 없음. 원문도 '미확인' |
+| O11 | `docs/operations-v1.md:179` | L | 스케줄러가 도는 때를 래더 경기 시각에서 어림해 그 직후에 바꾸면 후보의 레이팅 경기를 줄일 수 있다 | doc:189는 주기만 말한다. 원문도 '어림, 미확인' |
+| K05 | `docs/decisions.md:26` | M | 좌표 6비트(한 변 63까지)면 지금 풀에는 충분하다 | 문서의 상한(doc:817)이 이미 틀렸고 진짜 상한은 어디에도 없다. 원문도 '미해결' |
+| B02 | `bots/v1/comms.py:28-31` | M | 좌표 6비트(0..63)면 충분하다 | K05와 같음: 상한의 근거가 없다 |
+| B10 | `bots/v1/mapmem.py:51,114-128` | M | 대칭 후보는 회전·좌우 반사·상하 반사 셋뿐 | doc:1668('by reflection or rotation')은 종류를 세지 않는다. 맵 편집기의 대칭 값 셋(tools/mapgen/mapcodec.py:4)은 추론(tools/replay/schema.md:34) |
+
+### EC all
+| id | 곳 | 무게 | 주장 | 근거 |
+|---|---|---|---|---|
+| D01 | `docs/design-v0.md:17,35` | H | '모은 티타늄'은 코어로 배달된 양이고 수동 수입은 세지 않는다 | doc:21 대 doc:1676(표현이 다름) → 엔진: op:experiments/2026-11-19-env/m5_rules.txt:481, g1(A 2500 = 배달 250번) |
+| D03 | `docs/design-v0.md:20,106` | M | 같은 라운드에 한 칸에 두 유닛이 쓰면 나중에 도는 유닛의 값이 남는다 | 문서에 없음(doc:1655) → op:experiments/2026-11-19-env/m5_rules.txt:403-405(이 감사에서 다시 돌리지 않음) |
+| D14 | `docs/design-v0.md:50` | H | 끊김은 except Exception으로 잡히지 않는다 | 문서에 없음 → op:experiments/2026-11-19-env/m13_sandbox.txt:14-34(다시 돌리지 않음) |
+| D16 | `docs/design-v0.md:52` | H | finally·맨 except·except BaseException은 실행 전에 거절, 폴더의 모든 .py 검사 | 문서에 없음(doc:119는 다른 목록) → op:experiments/2026-11-19-env/m13_sandbox.txt:128-132(다시 돌리지 않음) |
+| D18 | `docs/design-v0.md:55` | M | 빌더는 만들어진 다음 라운드에 처음 돈다(문서는 같은 라운드) | doc:913과 다름 → op:experiments/2026-11-19-env/m13_sandbox.txt:3,8; g1(r=0 spawn, r=1 first run) → 4절 R2 |
+| D19 | `docs/design-v0.md:56` | L | 유닛 id는 --seed로 정해지고 코어 id는 1과 2 | 문서에 없음 → op:experiments/2026-11-19-env/m13_sandbox.txt:127(다시 돌리지 않음; 같은 seed의 id가 같은 것은 g1·g2에서 봄) |
+| D20 | `docs/design-v0.md:57` | H | 시야 밖·맵 밖 칸을 물으면 GameError | 문서에 없음 → op:experiments/2026-11-19-env/m13_sandbox.txt:35-46(다시 돌리지 않음) |
+| D22 | `docs/design-v0.md:64` | L | 수동 수입은 4의 배수 라운드에 들어오고 250번 | 문서에 시점 없음 → op: econ_output.txt:52-57; g1(r=4, 8, …에 +10) |
+| D36 | `docs/design-v0.md:88` | L | 하베스터 1 + 컨베이어 3 사슬이 4라운드마다 10을 배달 | op:experiments/2026-11-19-env/m5_rules.txt:27-31 |
+| D37 | `docs/design-v0.md:89` | L | 받지 못하는 건물이 붙어도 배달량은 그대로 | 문서에 없음 → op:experiments/2026-11-19-env/m5_rules.txt:140,199(다시 돌리지 않음) |
+| D38 | `docs/design-v0.md:90,350` | H | 상대 하베스터 옆 내 컨베이어에 그 하베스터가 묶음을 넣는다 | doc:1693(몫은 없음) → op: m5_rules.txt:246; g6(1230 대 1260: 반씩, 끝까지) |
+| D40 | `docs/design-v0.md:92` | H | 배리어는 광석 칸에도 지을 수 있고 그러면 하베스터를 못 짓는다 | 문서에 없음(doc:1261은 벽만 금지) → op: m5_rules.txt:392-393; g1(r=8: 광석 칸에 모든 건물 can_build True) |
+| D48 | `docs/design-v0.md:105` | H | 값은 u32, 2³²과 −1은 OverflowError | doc:1589('any non-negative integer')와 다름 → op: m5_rules.txt:409-411; fcode/_types.py:713 → 4절 R5 |
+| D50 | `docs/design-v0.md:143` | M | 빌더만으로 코어를 부술 수 있다(시작 봇 상대 48판 중 37판) | op:experiments/2026-11-19-env/m6_rush.txt |
+| D59 | `docs/design-v0.md:173,380` | M | 둘째 동률 규칙은 볼티움 하베스터와 잇지 않은 하베스터도 센다(문서는 '미확인') | doc:813(말 없음) → g2(잇지 않은 하베스터 1개로 harvesters 승), g3(볼티움 하베스터로 승) |
+| D60 | `docs/design-v0.md:185` | L | 난수 씨를 유닛 id로: id가 seed로 정해져 같은 판이 된다 | op: m13_sandbox.txt:127 |
+| D72 | `docs/design-v0.md:355` | M | Gunner는 표적이 상대 것일 때만 쏜다(아군을 맞히는지 '미확인') | 문서에 없음 → g3(r=50-51: 자기 컨베이어 20→13→6). 막는 코드가 필요하고 있다(bots/v1/turret.py:31) |
+| K01 | `docs/decisions.md:24` | H | 문서는 8×8–30×30이지만 풀의 inari는 44×24 | doc:817과 다름 → 맵 파일(operator), tools/mapgen/gen_bank.py:16-17 → 4절 R1 |
+| K03 | `docs/decisions.md:16` | H | 상대 컨베이어가 우리 하베스터 출력의 절반을 가져간다(원문 '추정, 미확인') | doc:1693(몫 없음) → g6(1230 대 1260) |
+| S03 | `tools/replay/schema.md:30` | H | 코어는 2×2이고 위치는 좌상단 칸 | doc:897(2×2), 위치 칸은 문서에 없음 → g1(pos=(2,4), 건물 칸 (2..3,4..5)) |
+| S05 | `tools/replay/schema.md:26,33` | M | 구덩이 맵은 엔진이 구덩이 너비만큼 넓혀 읽는다 | doc:1462 → g5(16칸 → 18, 19), g8(20) |
+| S08 | `tools/replay/schema.md:91-93` | M | 결과 JSON의 a_units는 코어를 빼고 a_buildings는 포탑을 뺀다(문서 정의와 다름) | doc:854-862와 다름 → g1(units 2, buildings 4), g4(units 5, buildings 3) → 4절 R8 |
+| B01 | `bots/v1/comms.py:3,46` | H | 공유 칸 값은 u32로 자른다 | doc:1589와 다름 → fcode/_types.py:713, op: m5_rules.txt:409-411 |
+| B03 | `bots/v1/core_unit.py:50-53; bots/v1/mapmem.py:198-211` | H | get_position(코어)는 2×2의 좌상단이고 발자국은 (x..x+1, y..y+1) | 문서에 없음 → g1 |
+| B07 | `bots/v1/core_unit.py:106` | L | get_nearby_entities(18)은 시야(36) 안이라 허용 | 문서에 없음 → fcode/_types.py:380-381(dist_sq는 시야를 넘지 못함) |
+| B12 | `bots/v1/builder.py:283-284,330-331` | H | 하베스터가 코어 칸에 동서남북으로 붙으면 컨베이어 없이 배달된다 | doc:1223('adjacent building')만으로는 모름. 설계 문서는 '미확인'(docs/design-v0.md:127)인데 코드는 기대고 있다 → g1(붙으면 2500, 대각이면 0) |
+| B14 | `bots/v1/builder.py:296-299` | H | 코어 칸에 붙어 코어를 보는 컨베이어가 배달한다 | doc:1157 → op: m5_rules.txt:27-31; g6 |
+| B22 | `bots/v1/botcore.py:32-34` | M | 끊긴 턴은 in_run 표시로 센다(끊김은 예외로 안 잡힘) | op: m13_sandbox.txt:14-34 |
+| B25 | `bots/v1/turret.py:29-32` | M | Gunner는 표적이 적일 때만 쏜다 | g3(아군 건물도 맞는다) |
+| B28 | `bots/v1/builder.py:141-145` | M | 보고 칸은 차례를 지켜 쓴다(겹치면 나중 값) | op: m5_rules.txt:403-405 |
+| B29 | `bots/v1/mapmem.py:173-178` | M | get_nearby_tiles()의 칸은 벽 뒤라도 물을 수 있다 | doc:819('blocks line-of-sight')와 달라 보임 → g2(벽 뒤 칸 is_in_vision True, 48 = 48칸) → 4절 R3 |
+| T01 | `tools/replay/dissect.py:68` | L | 코어 중심 = 좌상단 + 0.5(2×2) | g1 |
+| T06 | `tools/replay/dissect.py:305` | M | 리플레이에는 예외 기록이 없다 | doc:878('logs the traceback to the replay')과 다름 → g10 리플레이에 'RuntimeError' 0건(grep) → 4절 R10 |
+| V02 | `docs/strategy-v2.md:19,134-135,297` | H | 상대 지뢰 칸은 is_tile_empty가 참이어도 can_build_barrier 거짓·빌더 can_fire 참이고 공격 3번이면 없어진다 | doc:1278('never sense a Mine')과 다름 → op: experiments/2026-11-19-top5-anatomy/rules_probe_mine.stderr.txt:15; g9 → 4절 R4 |
+| V03 | `docs/strategy-v2.md:19,136` | M | 가시 한 번이면 둘레 8칸의 지뢰가 없어진다 | 문서에 없음 → op: experiments/2026-11-19-top5-anatomy/rules_probe_spike.stderr.txt(다시 돌리지 않음) |
+| V07 | `docs/strategy-v2.md:32-33,138` | H | 센티넬 직선 5칸·대각 4칸, 거너 직선 3칸·대각 2칸 | doc:1090, doc:1080(r²만 있음) → op: rules_probe_mine.stderr.txt:7-11; g3(pattern 줄) |
+| V15 | `docs/strategy-v2.md:191,363` | M | 상대 빌더를 내 지뢰 위나 넓은 구덩이로 던지면 죽는다 | doc:1280, doc:835 → g4(r=40 상대 빌더를 자기 지뢰로 던져 없앰), g5(m3pit3: 던진 봇이 사라짐) |
+| V17 | `docs/strategy-v2.md:299` | L | 건물이 있는 칸(자기 컨베이어)에는 지뢰가 놓일 수 없다 | doc:1691('empty tile') → op: experiments/2026-11-19-env/m5_rules.txt:394; g9(지뢰 칸에 can_build_* 거짓) |
+| V18 | `docs/strategy-v2.md:137` | L | 체력이 가득한 코어에는 can_heal이 거짓 | 문서에 없음 → fcode/_types.py:676-677; op: rules_probe_mine.stderr.txt |

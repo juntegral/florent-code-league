@@ -1,0 +1,69 @@
+$ PX=g4 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m3.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g4_m3.replay26
+PX r=0 A core#- Ti=500 scale=100.0 units=1
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,3) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 scale=100.0 units=1
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,4) Ti now 470 scale 120.0 units 2
+PX r=1 A core#- spawned idx 1 id 370780532 at (4,5) Ti now 434 scale 140.0 units 3
+PX r=1 B core#- spawned idx 1 id 82106500 at (11,6) Ti now 434 scale 140.0 units 3
+PX r=1 A builder_bot#0 first run pos=(4,3) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,4) id=185254775 acd=0 mcd=0 can_act=True
+PX r=2 A builder_bot#0 built launcher at (6,3) returned=153334590 cost=28 Ti 434->406 scale=150.0 units=4 acd=1 mcd=0 can_act=False
+PX r=2 A builder_bot#1 first run pos=(4,5) id=370780532 acd=0 mcd=0 can_act=True
+PX r=2 B builder_bot#1 first run pos=(11,6) id=82106500 acd=0 mcd=0 can_act=True
+PX r=3 A builder_bot#0 built mine at (5,2) returned=439589518 cost=9 Ti 406->397 scale=151.0 units=4 acd=1 mcd=0 can_act=False
+PX r=3 A launcher#L first run pos=(6, 3) vision_r2=26 attackable n=78 max_d2=26 acd=0 mcd=0 can_act=True
+PX r=4 A builder_bot#0 built spike at (5,4) returned=35615129 cost=30 Ti 407->377 scale=161.0 units=5 acd=1 mcd=0 can_act=False
+PX r=5 A builder_bot#0 pos=(5, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, False, True]
+PX r=5 B builder_bot#0 my hp None -> 40 at (7, 4)
+PX r=5 A spike#K first run pos=(5, 4) vision_r2=8 attackable=[(4, 3), (4, 4), (4, 5), (5, 3), (5, 5), (6, 3), (6, 4), (6, 5)] acd=0 mcd=0 can_act=True
+PX r=8 A spike#K FIRED: acd=4 mcd=0 can_act=False
+      before (5,5)=empty bot[B hp40]
+      after  (5,5)=empty bot[B hp28]
+PX r=9 A builder_bot#1 built conveyor at (8,1) facing east returned=298345439 cost=4 Ti 387->383 scale=162.0 units=5 acd=1 mcd=0 can_act=False
+PX r=9 B builder_bot#1 my hp None -> 28 at (5, 5)
+PX r=10 A builder_bot#1 built barrier at (9,2) returned=967916171 cost=4 Ti 383->379 scale=163.0 units=5 acd=1 mcd=0 can_act=False
+PX r=12 A spike#K FIRED: acd=4 mcd=0 can_act=False
+      before (5,5)=empty bot[B hp28]
+      after  (5,5)=empty bot[B hp16]
+PX r=13 B builder_bot#1 my hp 28 -> 16 at (5, 5)
+PX r=15 A launcher#L EXC GameError: Use can_launch() for launchers, not can_fire()
+PX r=16 A spike#K FIRED: acd=4 mcd=0 can_act=False
+      before (5,5)=empty bot[B hp16]
+      after  (5,5)=empty bot[B hp4]
+PX r=17 B builder_bot#1 my hp 16 -> 4 at (5, 5)
+PX r=19 A builder_bot#0 pos=(5, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, False, True]
+PX r=20 A builder_bot#0 pos=(5, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, False, True]
+PX r=20 A launcher#L before launch: acd=0 mcd=0 can_act=True (5,3)=empty bot[A hp40]
+PX r=20 A launcher#L launch('(5,3)', '(11,4)') -> None
+PX r=20 A launcher#L after launch: acd=1 mcd=0 can_act=False | src (5,3)=empty | dst (11,4)=empty bot[A hp40] | can_launch again same round (7,4)->(7,3)=False
+PX r=20 A spike#K FIRED: acd=4 mcd=0 can_act=False
+      before (5,5)=empty bot[B hp4]
+      after  (5,5)=empty
+PX r=21 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=21 A builder_bot#0 hit enemy core at (12,4): hp 500->498
+PX r=21 A launcher#L round after launch: acd=0 mcd=0 can_act=True
+PX r=22 A core#- spawned idx 2 id 889640730 at (4,3) Ti now 359 scale 183.0 units 6
+PX r=22 B core#- core hp 500 -> 498
+PX r=22 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=22 A builder_bot#0 hit enemy core at (12,4): hp 498->496
+PX r=23 B core#- core hp 498 -> 496
+PX r=23 A builder_bot#0 hit enemy core at (12,4): hp 496->494
+PX r=23 A builder_bot#2 first run pos=(4,3) id=889640730 acd=0 mcd=0 can_act=True
+PX r=24 B core#- core hp 496 -> 494
+PX r=24 A builder_bot#2 pos=(5, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, False, True]
+PX r=29 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=29 A builder_bot#2 pos=(5, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, False, True]
+PX r=30 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=30 A launcher#L launching the later-spawned bot: (5,3)=empty bot[A hp40]
+PX r=30 A launcher#L launch('(5,3)', '(10,3)') -> None
+PX r=30 A builder_bot#2 pos=(10, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, True, True, True]
+PX r=31 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=31 A builder_bot#2 pos=(10, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, True, True, True]
+PX r=32 A builder_bot#0 pos=(11, 4) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, False, True, True]
+PX r=32 A builder_bot#2 pos=(10, 3) hp=40 acd=0 mcd=0 can_act=True can_move N/E/S/W=[True, True, True, True]
+PX r=40 A launcher#L enemy bot (7,4)=empty bot[B hp40]: can_launch -> own mine (5,2)=True, -> (7,3)=True
+PX r=40 A launcher#L launch('(7,4)', '(5,2)') -> None
+PX r=40 A launcher#L after throwing the enemy bot onto own mine: src (7,4)=empty | mine tile (5,2)=empty
+PX r=100 A core#- Ti=555 scale=182.0 units=6
+PX r=100 B core#- Ti=684 scale=100.0 units=1
+{"replay": "out/g4_m3.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2805, "a_titanium_collected": 0, "b_titanium": 2934, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 3, "b_units": 0, "b_buildings": 1}

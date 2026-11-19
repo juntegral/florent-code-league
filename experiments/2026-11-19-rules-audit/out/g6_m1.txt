@@ -1,0 +1,25 @@
+$ PX=g6 /home/user/florent-code-league/.venv/bin/fcode run px px maps/m1.map26 --seed 1 --tle 10 --json --mark 0 --replay out/g6_m1.replay26
+PX r=0 A core#- Ti=500 scale=100.0
+PX r=0 A core#- spawned idx 0 id 906681840 at (4,5) Ti now 470 scale 120.0 units 2
+PX r=0 B core#- Ti=500 scale=100.0
+PX r=0 B core#- spawned idx 0 id 185254775 at (11,6) Ti now 470 scale 120.0 units 2
+PX r=1 A builder_bot#0 first run pos=(4,5) id=906681840 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 first run pos=(11,6) id=185254775 acd=0 mcd=0 can_act=True
+PX r=1 B builder_bot#0 built harvester at (11,5) returned=370780532 cost=24 Ti 470->446 scale=125.0 units=2 acd=1 mcd=0 can_act=False
+PX r=11 A builder_bot#0 built conveyor at (10,5) facing west returned=35615129 cost=3 Ti 490->487 scale=121.0 units=2 acd=1 mcd=0 can_act=False
+PX r=13 A builder_bot#0 built conveyor at (9,5) facing west returned=298345439 cost=3 Ti 497->494 scale=122.0 units=2 acd=1 mcd=0 can_act=False
+PX r=15 A builder_bot#0 built conveyor at (8,5) facing west returned=889640730 cost=3 Ti 494->491 scale=123.0 units=2 acd=1 mcd=0 can_act=False
+PX r=17 A builder_bot#0 built conveyor at (7,5) facing west returned=973993395 cost=3 Ti 501->498 scale=124.0 units=2 acd=1 mcd=0 can_act=False
+PX r=19 A builder_bot#0 built conveyor at (6,5) facing west returned=393417386 cost=3 Ti 498->495 scale=125.0 units=2 acd=1 mcd=0 can_act=False
+PX r=21 A builder_bot#0 built conveyor at (5,5) facing west returned=553163684 cost=3 Ti 505->502 scale=126.0 units=2 acd=1 mcd=0 can_act=False
+PX r=23 A builder_bot#0 built conveyor at (4,5) facing west returned=813980798 cost=3 Ti 502->499 scale=127.0 units=2 acd=1 mcd=0 can_act=False
+PX r=24 A builder_bot#0 chain complete
+PX r=100 A core#- Ti=799 scale=127.0
+PX r=100 B core#- Ti=836 scale=125.0
+PX r=300 A core#- Ti=1549 scale=127.0
+PX r=300 B core#- Ti=1586 scale=125.0
+PX r=500 A core#- Ti=2299 scale=127.0
+PX r=500 B core#- Ti=2336 scale=125.0
+PX r=999 A core#- Ti=4169 scale=127.0
+PX r=999 B core#- Ti=4196 scale=125.0
+{"replay": "out/g6_m1.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4179, "a_titanium_collected": 1230, "b_titanium": 4206, "b_titanium_collected": 1260, "a_units": 1, "a_buildings": 8, "b_units": 1, "b_buildings": 2}
