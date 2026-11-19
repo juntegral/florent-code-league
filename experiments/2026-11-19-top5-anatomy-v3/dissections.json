@@ -1,0 +1,562 @@
+[
+ {
+  "team": "we eat rocks",
+  "record": "v3 went 1-6 (match f01739e7, WER as A and us as B). The 6 losses: senja (core destroyed r236), oresund (titanium collected 24920 vs 25070), fano (titanium collected 290 vs 7300 at 1000; our core survived), dovre (core destroyed r398), hallands (titanium collected 170 vs 15670 at 1000), heimaey (core destroyed r200). The one win: tjorn (core_destroyed r162). For comparison, v1 went 0-7 (match 5eb2752e).",
+  "how_we_lose": [
+   {
+    "pattern": "P1. Forward spikes kill our titanium economy, so the salvo never leaves on titanium. Then WER's sentinel salvo kills our core.",
+    "games": [
+     "f01739e7_1 senja",
+     "f01739e7_7 heimaey"
+    ],
+    "evidence": "From our store (slot 0 bits 18-20, dec/*.comm.json), the strike phase is 0 in every round of both games, so the squad never left, never arrived and never fired. The voltium gate was met: stock (ammo//2+voltium) reached 60 at r29 in senja (max 1060) and at r52 in heimaey (max 246). The titanium gate (bots/v3/strike.py:70, need_ti at strike.py:35-44) never opened. Closest gap: senja 153 Ti at r32 (Ti 125, need 343 at scale 2.31); heimaey 245 Ti at r200 (need 387, scale 2.66). My recomputed gate reproduces the tjorn departure round exactly (r48, same as the store), so the gate model is checked. My cost-scale model matches the observed titanium spend to the unit in senja, dovre, tjorn and heimaey (1377/1377 and so on, wer_gate.py). Mean Ti from r50 to r200: senja 16, heimaey 26. What went wrong first: senja, WER spike at (21,21) (cheb 2 from our core) built r32, killed 4 conveyors r37, and our titanium collected froze at 110 from r36 to r150. Heimaey: spike (21,10) at cheb 3 built r13 killed conveyors r18 and harvester (25,9) r33, and spikes (15,18)/(16,17) killed both voltium harvesters at r85. In both games one WER builder, thrown at r2 and r4 by launchers, reached cheb<=8 of our core by r4-5 and built 2-7 forward spikes (wer_raider.py). Our losses to spikes: senja 17 conveyors, 4 harvesters, 1 gunner, 1 builder; heimaey 30 conveyors, 4 harvesters. Ti paid for things spikes later killed: 355 and 364. Core first hit: senja r214 by a sentinel at (22,19) built r213; heimaey r183 by a sentinel at (18,11) built r182. All core damage came from sentinels at cheb 3-4 (29 and 28 hits). Core heals: 3 and 0, because Ti was about 0. Curves: senja us tiC/voltC 110/420 at r100, 350/1090 at the end; WER 610/0 at r100, 1760/270 at the end. Heimaey us 90/270 at r100, 150/270 at the end; WER 410/0 at r100, 1860/250 at the end.",
+    "first_round": "senja r32 (first forward spike), heimaey r13"
+   },
+   {
+    "pattern": "P2. Forward spikes kill our voltium (and titanium) chains, so the salvo never leaves on voltium. WER then wins by salvo, or at 1000 rounds on titanium collected.",
+    "games": [
+     "f01739e7_3 fano",
+     "f01739e7_4 dovre",
+     "f01739e7_5 hallands"
+    ],
+    "evidence": "Strike phase was 0 in every round. Max voltium stock: fano 20, dovre 30, hallands 0, all under depart_volt 60 (config.py:18). Fano: spike (8,8) built r12 killed a conveyor r17 and the voltium harvester (9,8) r21. All 5 of our harvesters were dead to spikes by r86, and titanium collected froze at 290 from r84. 21 conveyors and 3 gunners were killed by spikes, and 688 of our 1201 Ti of builds were later killed. WER salvo: first core hit r193, sentinel (8,8) built r192. The core survived because of 1944 heals and our own spikes, which killed 2 of 5 sentinels (defend.py spike fallback, possible while Ti was 378 at r175). We lost on titanium collected, 290 vs 7300. Dovre: spike (29,24) built r46 killed harvester (29,25) r55. Voltium harvesters came only at r90 and r102, at cheb 11, and 46 conveyors were killed by spikes, so only 30 voltium arrived. Ti was not the binding gate there (Ti 364-497 from r50 to r150). Core first hit r349 by a sentinel at (24,25) built r348; core destroyed r398 after 34 sentinel hits and 27 heals. Hallands (neither side mined voltium): spike (27,21) built r31 cut our chains from r36. We collected 0 titanium for the first 170 rounds, while WER had 1220 at r175. Spikes killed 351 conveyors, 10 harvesters and 31 builders. The builders died in a respawn loop: spawned near our core and killed within 11-36 rounds at (24-26,23-25), cheb 3-5 from it. Ti paid for things spikes later killed: 2989 of 3090. Our core was never hit, and we lost 170 vs 15670. Builder deaths over the 6 losses: 35 to spikes, 1 to a mine (dovre r312, near the enemy core), 3 culled on oresund. We built 0 sentinels in all 6 losses. WER builders killed by us: 1 in the 5 combat losses (heimaey r118, by a gunner).",
+    "first_round": "fano r12, dovre r46, hallands r31"
+   },
+   {
+    "pattern": "P3. Losing the economy-map race by 150 titanium collected (no combat).",
+    "games": [
+     "f01739e7_2 oresund"
+    ],
+    "evidence": "Mode 1 (ECO) from r0, script bit set. We reached 8 harvesters at r33; WER at r24. Our harvesters came at r11,14,16,20,25,25,26,33 vs WER r10,12,12,12,18,21,22,24, so the titanium-collected gap was 100 by r50 and stayed 100 to r980. Endgame: from r260 to r999 we missed 9 pulse rounds (982,983,990,991,995-999) vs WER's 2. We ended with 8 harvesters vs 10 (WER built 2 at r998-999, each giving a stack in the round it is built, R-HAR-02) and 204 Ti unspent. The gap grew from 100 at r980 to 150 at r999. Cause in code: builder.py:1064 runs tiebreak() only when the builder did not pulse, and on oresund the only builder is the pulser. WER scored 25070 here in all three matches (5eb2752e_2, 76106338_2, f01739e7_2). The local v3 result is the same, 24920 as seat B (experiments/2026-11-19-v3-local/gates.txt:63).",
+    "first_round": "r11-r33 opening, then r982-r999"
+   }
+  ],
+  "how_we_won": "Tjorn (f01739e7_6). WER's economy delivered 0 titanium all game; our titanium collected was 250 at r100 and 900 at the end. The squad (numbers 0, 1, 3) left at r48, which is the round my gate model predicts. Numbers 3 and 1 died at r53 and r56 to WER spikes at cheb 2-3 from the WER core while working ore on the enemy side. The one survivor reached the rally ring and waited for titanium (placing began at r115). Fire was released at r124, the first sentinel shot came at r128, and 30 sentinel hits destroyed the WER core at r162. WER killed one of our 4 sentinels with a spike after 20 rounds and never hit our core. v1 lost tjorn at r156.",
+  "fixes": [
+   {
+    "fix": "F1. Save for the salvo and size it to what can be afforded (bots/v3/strike.py:35-44, :67-70, :98). Once the voltium stock is at least depart_volt, the core sets a 'save' flag. While it is set, builders make no new conveyors or harvesters inside the reach of a known enemy spike, the core spawns only up to n_open, and gunners are not built, except to heal the core. The salvo size n = number of sentinels becomes the largest of 4, 3 or 2 whose need_ti is covered: n=2 once stock>=140 and Ti covers it, n=3 and n=4 when Ti allows. reinforce keeps adding guns up to `guns`.",
+    "expected_effect": "Expected about +1 to +2 wins (senja, heimaey). Counterfactual [model, wer_save.py: Ti spent since the voltium gate added back, scale frozen, WER assumed unchanged]: senja's gate opens at r32 (2 guns), r48 (3) or r88 (4), against WER's first core hit at r214. Heimaey's opens at r76 (2), r100 (3) or r140 (4), against r183. In tjorn it took 38 rounds from first shot to kill with 4 guns placed one by one. WER healed its core 0 times in senja and heimaey, and 2 sentinels deal 18 per round, so about 28 rounds for 500 HP (docs/florent-docs.md:1090, :1366). Measurable prediction on the pinned rematch (same 7 maps): strike phase >=1 by r60 on senja and by r110 on heimaey (read from slot 0 bits 18-20 of our store), first sentinel hit on the WER core before r150 (senja) and r175 (heimaey), and WER's core destroyed before our core takes its first hit.",
+    "cost": "About 40 lines in strike.py, core_unit.py and builder.py, plus a 'save' bit in the slot-0 head. Risk: against teams that heal hard (Merch, 0-919 heals per game), a 2-gun salvo fails and the saved Ti is gone. It must clear the top5 compare (experiments/2026-11-19-v3-server compare_top5) without losing other pairs. Counterfactual numbers are a model, not measured.",
+    "rule_ids": [
+     "R-SCALE-01",
+     "R-AMMO-01",
+     "R-SEN-01",
+     "R-TUR-02"
+    ]
+   },
+   {
+    "fix": "F2. Economy map (oresund): close the 150 gap. (a) Retime the eco script for seat B so the 8 harvesters are up by r24 (eco_script_data.py; the plan comes from seat A and is moved by symmetry; why seat B lags is not established here). (b) Endgame: in the last 2-3 rounds the pulser spends all its Ti on harvesters on free ore. builder.py:1064 skips tiebreak() whenever pulse() used the turn, and pulse() stops at builder.py:879. (c) Plan the pulse run so it does not stall at r982-999.",
+    "expected_effect": "Expected +1 win (oresund), close to certain because the map has no combat and the game is deterministic. WER scored 25070 in all 3 matches. Prediction, local solo as seat B: titanium collected >= 25,080 (now 24,920, gates.txt:63); 8th harvester by r24 (now r33); pulse misses from r260 to r999 <= 2 (now 9); harvester count at r999 >= 10 (now 8; second tiebreak, R-TIE-02). Server rematch: oresund won on titanium_collected.",
+    "cost": "Small and local-only (eco mode path; combat maps untouched). Measured with deterministic local runs, both seats.",
+    "rule_ids": [
+     "R-HAR-02",
+     "R-TIE-01",
+     "R-TIE-02",
+     "R-CLM-05",
+     "R-DES-01"
+    ]
+   },
+   {
+    "fix": "F3. Stop feeding the spikes, then kill them. (a) Avoid spike reach: nav.chain_bfs (bots/v3/nav.py:45-112) ignores enemy turrets and checks only env, buildings and mines. Treat the 8 tiles around a known enemy spike as blocked for conveyor and harvester tiles. Do not rebuild a chain tile inside that reach while the spike lives; close that ore instead. Spawn builders on core-ring tiles out of spike reach (core_unit.py spawn), and do not respawn while every ring exit is inside spike reach. (b) Kill spikes that touch our chain. Allow spike targets in defend.py: today line 142 excludes them (`et != EntityType.SPIKE`). The gunner path (line 136) needs ammo >= 24, Ti >= gunner cost and a clear line, and our own conveyors block that line (R-GUN-01). Use a sentinel when ammo >= 30: 3 shots of 18 kill a 40-HP spike from 2-5 tiles away, and the shot is never blocked (R-SEN-01, R-TUR-02). Without ammo, use our own spike next to it, with the builder standing at cheb >= 2 from the enemy spike, or two spikes. We did see our spike kill a WER spike and a WER sentinel in fano (replay, f01739e7_3).",
+    "expected_effect": "Root cause in 5 of 6 losses. Expected wins +0.5 to +1.5: it unlocks F1 on senja and heimaey and the voltium gate on fano and dovre, but hallands and fano would still need a titanium race against WER's 15670 and 7300. Measurable prediction on the pinned rematch: our conveyors killed by spikes over the 5 combat maps <= 120 (now 465: 17+21+46+351+30); builders killed by spikes <= 5 (now 35, 31 of them on hallands); Ti paid for things later killed by spikes <= 1500 (now 5025); titanium collected at r200 >= 600 on senja, heimaey and hallands (now 190/150/70); voltium stock >= 140 by r150 on fano and dovre (now max 20/30).",
+    "cost": "Medium: about 80-120 lines across nav.py, builder.py, defend.py and core_unit.py. The chain search gains a blocked set, so it needs a CPU re-check against the 5 ms soft budget. Risk: fewer reachable ores. Spike-for-spike trades cost about 46+ Ti each (+10% scale, docs/florent-docs.md:1334, :1119). No WER mimic exists locally, so it can only be confirmed on the server rematch.",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SEN-01",
+     "R-TUR-02",
+     "R-GUN-01",
+     "R-SCALE-01",
+     "R-MIN-02"
+    ]
+   }
+  ]
+ },
+ {
+  "team": "Merch Trader (team id 4691bd56-45c2-460c-a5a5-eb7563c594cb, always seat A; we are seat B in every game)",
+  "record": "v3 went 1–6 against Merch Trader (match 62c8f982, top5 set, 7 maps). We won senja by core_destroyed at r141. We lost oresund (titanium_collected, 24,920 to 25,070), fano (480 to 7,980), dovre (290 to 14,130), tjorn (110 to 12,040) and heimaey (540 to 15,850), all at 1000 rounds on titanium collected, and hallands by core_destroyed at r302. For comparison, v1 went 0–7 in match 1bb0e79b and 0–7 in match 2a876890. Only 12 of v1's 14 replays could be decoded: the replays for 2a876890 games 1 and 5 are missing.\n\nSources: ops/cache/match_info/*.json and the decoded replays. All scripts and outputs are in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/anat3/merch/. The main outputs are out_summary.txt and out_anat3.txt (no EXIT lines), and the titanium and voltium curves for both sides, every 25 rounds, are in curves/*.csv. I worked in the merch/ subfolder because another job wrote into anat3/dec/ while I was working. No sealed map is among these games, and the repo was not modified.",
+  "how_we_won": "Senja (62c8f982_1). The nearest voltium ore is 2–3 steps from our core ring, so we had collected 170 voltium by r50 and 210 by r57 (Merch had 0).\n- The squad left at r43 (GO) and one builder arrived at r77. Placement started at r104, when the 60-round arrive_wait ran out with only that one arrival (strike.py:96-97).\n- Fire started at r113 and our core shots began at r116. We built 5 sentinels at Chebyshev 4–5 from their core, and the core died at r141: 31 hits, 558 damage, against 12 heals by Merch.\n- Merch still cut our economy on this map. Their ring spike went up at r53, our entrance conveyor died at r58, and our titanium collected stayed at 520 from r83. We won only because the voltium was already in stock.\n- v1 lost senja to sentinels (core first hit r235, destroyed r267), so the v3 salvo is what turned this game around.",
+  "how_we_lose": [
+   {
+    "pattern": "P1 Ring spike cuts the economy (root cause of every lost combat game). Merch builds a Spike at Chebyshev 2 from our core block. That is the closest tile the rule allows (R-SPK-02, doc:1125), and its 8 neighbours cover our core-ring entrance and spawn tiles (R-CORE-02, R-SPK-01). Our entrance conveyor (20 HP) dies on the second strike, 5 rounds after the spike appears, and titanium collection stops for the rest of the game. v3 never removes these spikes: across the 7 games, 2 of the 34 ring spikes died, and the median one lived 872 rounds.",
+    "games": [
+     "62c8f982_3 fano",
+     "62c8f982_4 dovre",
+     "62c8f982_5 hallands",
+     "62c8f982_6 tjorn",
+     "62c8f982_7 heimaey",
+     "62c8f982_1 senja (won anyway)",
+     "all 10 v1 combat games"
+    ],
+    "evidence": "Counted with table.py, spikes.py and volt.py.\n- Ring spike → entrance conveyor death → titanium collection frozen, per map:\n  - fano: r14 → r19; frozen at 130 from r75, 480 by r448.\n  - dovre: r38 → r43; frozen at 290 from r83.\n  - hallands: r49 → r54; frozen at 50 from r52.\n  - tjorn: r62 → r67; frozen at 110 from r81.\n  - heimaey: r19 → r24; frozen at 540 from r170.\n- Entrance conveyors that died: dovre 5 of 5, hallands 2/2, tjorn 4/4, heimaey 6/6, fano 5/6.\n- Before the cut we were level: at r50 heimaey was 80 to Merch's 30 and dovre 200 to 210. Merch's final totals were 7,980–15,850.\n- Our builders within Chebyshev 3 of our core when the first ring spike went up: 0 in all 6 combat games (raider.py).\n- Our answer, from response.py: in the 5 losses Merch built 77 spikes. We damaged 4 and killed 2, both with gunners that had ammo. Builder attacks on spikes: 0.\n- Code:\n  - defend.py:142 never answers an enemy Spike with a spike (`et != EntityType.SPIKE`).\n  - The gunner answer needs ammo ≥ 24 (defend.py:136).\n  - open.home_spikes is 0 (config.py:9) and nothing reads it.\n- v1 shows the same shape: ring spike at r12–64, entrance conveyor dead at r17–69.\n- Teams that beat Merch answer the ring spike with their own spike within 0–9 rounds. Merch's ring spikes then die within 4–38 rounds, e.g. O(1) senja d3410693_6, Cookie heimaey c0abfd17_1, WER dovre/heimaey 4ef95880 (others.py). Where the opponent never answers, Merch wins: Cookie lofoten (spikes lived 856–941 rounds, opponent collected 270) and O(1) fano.",
+    "first_round": "Ring spike at r14 (fano), r19 (heimaey), r38 (dovre), r49 (hallands), r62 (tjorn); our first entrance conveyor dies 5 rounds later each time."
+   },
+   {
+    "pattern": "P2 Builder death loops burn our passive income. The core respawns builders onto ring tiles next to a live enemy spike. On fano and tjorn the ore board keeps sending fresh builders to a goal tile guarded by a spike. Builders die 4–6 rounds after spawning, all game long.",
+    "games": [
+     "62c8f982_3 fano",
+     "62c8f982_4 dovre",
+     "62c8f982_7 heimaey",
+     "62c8f982_6 tjorn",
+     "62c8f982_5 hallands"
+    ],
+    "evidence": "- Builders spawned after r0 that appeared next to a live enemy spike, and how many of those died within 15 rounds (response.py):\n  - fano: 57 of 60, 46 died.\n  - dovre: 50 of 53, 47 died.\n  - heimaey: 14 of 17, 14 died.\n  - tjorn: 8 of 13, 6 died.\n  - hallands: 4 of 7, 3 died.\n- Where they died (anat3.py groups):\n  - dovre: 44 on corner spawn tile (26,26).\n  - heimaey: 14 on corner tile (20,12).\n  - fano: 46 at voltium ore (7,8), all killed by spike (8,9).\n  - tjorn: 7 at (15,17).\n- [model] Titanium paid for these camped builders (campcost.py): fano 1,452, dovre 2,320, heimaey 832, tjorn 396, hallands 216. That is roughly all the passive income those games had (passive income is about 2,500 per game).\n- Code: core_unit.py:428-446 picks the spawn tile by distance to the first open ore and only checks can_spawn. Nothing checks for spikes.",
+    "first_round": "Loops start at r93 (dovre), r126 (fano: first spike death of a builder; the 6-round respawn cycle runs from r477), r187 (tjorn), r220 (hallands), r307 (heimaey)."
+   },
+   {
+    "pattern": "P3 No voltium income, so the salvo never leaves. The squad needs a stock of 60 voltium (depart_volt) to leave. On dovre and hallands the voltium is mid-map; on fano and heimaey the ring or forward spikes cut the voltium chain.",
+    "games": [
+     "62c8f982_3 fano",
+     "62c8f982_4 dovre",
+     "62c8f982_5 hallands",
+     "62c8f982_7 heimaey"
+    ],
+    "evidence": "From volt.py and the head slot of the communication data:\n- Strike phase stays PREP for the whole game on fano, dovre, hallands and heimaey.\n- Voltium collected: fano 50, dovre 0, hallands 0, heimaey 10.\n- dovre and hallands: the nearest voltium ore is 19–26 steps from our ring (Chebyshev 11–14). Our voltium harvesters went up at r144/r156 and r180 but delivered 0.\n- heimaey: voltium harvester (16,17) built r15, but ring spikes (19,15) and (19,16), built r19/r21, sat on its route and cut it from r24.\n- fano: voltium is central (Chebyshev 4–5 from both cores). Our harvester (9,8) lived r10–r23 against spike (10,9) built r14, and (8,8) lived r22–r126.\n- Merch collected 0 voltium except on hallands (230), so they never build gunners and almost never sentinels.",
+    "first_round": "r14–r24 on fano and heimaey (voltium chain cut). On dovre and hallands the voltium never arrives at all."
+   },
+   {
+    "pattern": "P4 Tjorn: the salvo stalls on titanium, then a gunner burns its ammo into a spike Merch keeps healing.",
+    "games": [
+     "62c8f982_6 tjorn"
+    ],
+    "evidence": "- The squad left at r136 with 580 ammo, and by r169 three builders had arrived (counted against a squad of two after one member died).\n- Placement never started. strike.py:98 needs titanium ≥ need_ti: we had 117 against 392 at r169 and 161 against 334 at r200 [model] (needti.py). Titanium had been frozen since r81 (P1).\n- Meanwhile gunner (18,16) shot spike (20,14) 136 times: 980 damage over r146–r317.\n- Merch healed that spike 232 times (r184–r319). It never died; its lowest HP was 16.\n- Our ammo went 548 (r169) → 268 (r250) → 0 (r350).\n- The squad member that died was num 2, at r143, from a launcher throw onto a mine (see P5).",
+    "first_round": "r169: the squad is assembled and waiting, blocked by the titanium gate."
+   },
+   {
+    "pattern": "P5 Launcher throws onto mines. Merch launchers pick up our builders and throw them onto Merch mines in the same round (R-MIN-06). v3's step-by-step mine check cannot prevent this.",
+    "games": [
+     "62c8f982_4 dovre",
+     "62c8f982_6 tjorn",
+     "62c8f982_5 hallands",
+     "62c8f982_3 fano"
+    ],
+    "evidence": "All 8 of our mine deaths in these four games were throws: in each case the builder's last step before the jump was next to a live Merch launcher, and it landed on the mine tile in the same round.\n- dovre: 4 deaths, all at (8,7) via launcher (7,10), r185–r295.\n- tjorn: (4,9) at r143, a squad member, and (4,11) at r218, both via launcher (1,7).\n- hallands: (7,6) at r172 via launcher (6,8).\n- fano: (2,6) at r61 via launcher (3,6).",
+    "first_round": "r61 (fano), r143 (tjorn), r172 (hallands), r185 (dovre)."
+   },
+   {
+    "pattern": "P6 Oresund (economy map): we lose by exactly 150 to a deterministic 25,070.",
+    "games": [
+     "62c8f982_2 oresund"
+    ],
+    "evidence": "- Merch scored the same 25,070 in all three matches (62c8f982_2, 1bb0e79b_2, 2a876890_2).\n- Opening, −100: Merch finished its 8 harvesters at r10, 12, 12, 12, 18, 21, 22, 24 and had cut down to 1 builder by r24. Ours finished at r35, and we kept 4 builders until r41. The gap reached 100 at r50 and stayed there until r980.\n- Ending, −50: our pulse skipped 8 rounds between r982 and r998 (Merch skipped only r997). Merch built 2 extra harvesters at r996 and r998, ending with 10 to our 8. We ended with 204 titanium unspent.\n- Local gates show the same totals (24,940 seat A, 24,920 seat B; experiments/2026-11-19-v3-local/gates.txt).\n- Coreflood beat Merch here with 25,080 (581c6773_1).",
+    "first_round": "r20: the gap opens (50 vs 30 collected) and reaches 100 by r50."
+   },
+   {
+    "pattern": "P7 Hallands core loss, a consequence of P1. Two late Merch sentinels kill a core we cannot afford to heal.",
+    "games": [
+     "62c8f982_5 hallands"
+    ],
+    "evidence": "- First hit on our core at r273, a sentinel shot (-18). The sentinels were at (23,28), built r272, and (23,29), built r274, both Chebyshev 5 from our core. They fired 15 and 13 shots: 28 hits, 504 damage, core dead at r301.\n- Our heals: 0, with titanium at 10–18 (a heal costs 1 Ti, R-HEAL-01) and no ammo for gunners.\n- Our alarm turned on at r274.\n- Our core was never hit in the other 5 losses.\n- v1 lost hallands to sentinels at r307–336 too (v1 core first hit r307).",
+    "first_round": "r273"
+   }
+  ],
+  "fixes": [
+   {
+    "fix": "F1 Ring defense, aimed at P1 and P2 (largest expected gain). Four parts:\n(a) Build our own spikes on the diagonal corner tiles of our core by about r10, the 2 enemy-side corners first (WER builds 3–4 by r10 and goes 26–15 against Merch). corner_fit.py: the 4 corners reach all 34 of Merch's ring spikes from these 7 games, and the 2 enemy-side corners reach 21 of them. corners.py: 4 corners cover all 20 tiles at Chebyshev 2.\n(b) In defend.py, drop the `et != EntityType.SPIKE` exclusion at :142. Answer an enemy spike that touches our core ring or chains with our own spike in its 8-neighbourhood, placed so that a stand tile orthogonally next to our spike lies outside the enemy spike's reach. A builder on that tile heals our spike: +4 HP for 1 Ti (R-HEAL-01) against 12 HP per 4 rounds incoming (R-SPK-01). Spikes never hit their own side (doc:1121).\n(c) In core_unit.spawn, skip ring tiles inside a known enemy spike's 8-neighbourhood, and do not spawn when none is left.\n(d) Close any ore or goal tile inside a live enemy spike's 8-neighbourhood until that spike is gone, so builders stop walking into it (fano (7,8), tjorn (15,17)).",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SPK-02",
+     "R-CORE-02",
+     "R-HEAL-01",
+     "R-TUR-01"
+    ],
+    "expected_effect": "Testable in a rerun against Merch on the same 7 maps:\n- Median life of Merch ring spikes drops from 872 to 40 rounds or less, as for the teams that beat Merch (others.py).\n- Builders spawned next to a live enemy spike: 5 or fewer per game (now 50–57 on fano and dovre).\n- Our titanium collected at r300 is at least 1,500 on 4 or more of the 5 combat losses (now 50–540).\n- Senja is still won with the salvo firing by r140.\n[hypothesis] +1 to +2 wins against Merch, most likely tjorn (P4: the squad already had 548 ammo and lacked only titanium), heimaey (voltium chain no longer cut at r24) and fano (Cookie beat Merch there, core kill at r188).",
+    "cost": "About 150–250 lines across defend.py, core_unit.py and builder.py.\n- [model] 4 corner spikes at scale 1.8: 36+38+40+42 = 156 Ti early (doc:1334).\n- The +40% scale also adds about 12 Ti to every later builder and sentinel, which may delay the senja salvo, so measure it.\n- One home builder has to stay near the core: v3 had 0 there in all 6 games when the ring spike appeared."
+   },
+   {
+    "fix": "F2 Oresund economy script, aimed at P6.\n- Rebuild the oresund opening to Merch's timing: 8 harvesters done by r24, then cull builders down to 1 by about r24 (v3 keeps 4 until r41).\n- At the end, keep the pulse running every round through r998 and spend the remaining titanium on extra harvesters in the last rounds, so the tiebreak harvester count reaches at least 10.\n- Change eco_script_data / eco_mode only, and check by deterministic solo runs in both seats.",
+    "rule_ids": [
+     "R-CLM-05",
+     "R-DES-01",
+     "R-SCALE-01"
+    ],
+    "expected_effect": "Testable locally on oresund, solo, seats A and B:\n- Titanium collected at least 25,080 (now 24,940 in seat A and 24,920 in seat B). Coreflood's 25,080 beat Merch's 25,070 in 581c6773_1.\n- Collected at r50 at least 560 (now 460).\n- At most 1 round without a harvester build in r260–998 (now 8).\n- At least 10 harvesters at r999.\nThe payoff is +1 win against Merch, close to certain, because Merch's 25,070 is the same in all three matches. Win condition order: doc:813.",
+    "cost": "Small to medium: script-data edits and the end-of-game tiebreak logic, checked by single-threaded deterministic local runs. Nothing changes on combat maps."
+   },
+   {
+    "fix": "F3 Protect the salvo's ammo and let it start, aimed at P4.\n- While strike phase is GO or later, or while ammo is below fire_volt×2, gunners must not shoot spikes or other buildings.\n- Every gunner stops shooting a target whose HP has not dropped over 3 shots, which is the Merch-healing case.\n- In strike.py:98, use ammo ≥ 280 and titanium ≥ one sentinel's cost as a fallback start once the squad has waited 30 rounds on the titanium gate. Place sentinels as titanium allows and hold fire until 3 are up.",
+    "rule_ids": [
+     "R-HEAL-01",
+     "R-TUR-01"
+    ],
+    "expected_effect": "Testable on a tjorn rerun:\n- Ammo at the moment placement starts is at least 500 (now ammo reached 0 by r350 with no placement).\n- Gunner shots per enemy spike that never dies: 10 or fewer (now 136).\n[hypothesis] +0.5 win (tjorn), mostly when combined with F1.",
+    "cost": "About 30–50 lines in turret.py and strike.py. Risk: a fallback salvo with only 1–3 sentinels can be out-healed. Merch healed 12 times on senja and 232 times on tjorn."
+   },
+   {
+    "fix": "F4 Avoid launchers when walking, aimed at P5. Treat the 8 tiles around every known enemy launcher as blocked in path finding, and as off-limits rally/stand tiles for the squad. A launcher can pick up any builder adjacent to it, diagonals included (doc:1430).",
+    "rule_ids": [
+     "R-MIN-06",
+     "R-LAU-03"
+    ],
+    "expected_effect": "Testable in a rerun against Merch:\n- Our builder deaths from launcher throws onto mines drop from 8 to 1 or fewer across the 7 games.\n- The tjorn squad keeps all 3 members.\n[hypothesis] about +0.2 wins, mainly through squad survival and less builder churn.",
+    "cost": "About 15 lines in mapmem or nav (the launcher tiles feed the danger map). Some paths in the enemy half get longer."
+   },
+   {
+    "fix": "F5 Plan for maps without nearby voltium (dovre, hallands), aimed at P3. When the nearest voltium is more than 15 steps away, or no voltium has arrived by r120, switch to the NOAMMO branch of strategy-v2 (나-3). Send a builder to spike Merch's harvester chains, which Merch does not protect with home spikes.",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SPK-02"
+    ],
+    "expected_effect": "Testable on dovre and hallands reruns against Merch: Merch's titanium collected at r1000 falls below ours. For reference, Merch's own total collapsed to 20 against WER on hallands, 140 against AlphaDuck on tjorn and 1,410 against AlphaDuck on heimaey (others.py). [hypothesis] +0.3 to +0.5 win, and only if F1 keeps our own economy alive first.",
+    "cost": "Large: a new attack role with targeting of Merch's chains and the walk-and-defend logic for that builder. Spikes cost 20 Ti +10% scale each (doc:1334). Should be measured only after F1."
+   }
+  ]
+ },
+ {
+  "team": "Cookie SE",
+  "record": "v3 went 0–7 against Cookie SE in match 1871ec1f, where we were seat A. Cookie destroyed our core in 5 games (senja r216, fano r219, hallands r424, tjorn r231, heimaey r399) and won 2 on titanium_collected at r1000 (oresund 24,940 vs 25,070; dovre 2,100 vs 12,940). Source: ops/cache/match_info/1871ec1f-a660-4d4d-9e06-f4f824424d88.json. v1 went 0–14 against the same team (b7a6c920, seat A; 16d8aac3, seat B). Cookie's core HP stayed at 500 in all 7 v3 games: we never fired a sentinel, our builders never attacked their core, and our gunners never hit it.",
+  "how_we_won": "No wins to explain. Compared with v1, v3 fixed two things. (1) Mines killed 0 of our builders, against 26 in v1's 14 games (ck_v1a.txt, ck_v1b.txt). (2) Our core survived longer. In the 5 core-destroyed games v3 lasted to r216/219/424/231/399, while v1 lasted to r175/166/294/202/184 in b7a6c920. The reasons were core heals (54/224/145/5/204 in v3, against 0–10 in v1) and the anti-turret gunners in heimaey, which killed 4 of Cookie's 5 sentinels. Cookie's first sentinel hit came at about the same time against both versions (v3: r149/110/253/182/112; v1: r111–239), so neither change bought an earlier offence.",
+  "how_we_lose": [
+   {
+    "pattern": "P1. Cookie's spikes cut our economy and we have no answer without ammo. Cookie builds spikes touching our harvesters and conveyors 2-13 tiles from our core, starting at r14-r46 on the combat maps and r92 on dovre. Our income then stops. Spikes hit all 8 tiles around them for 12 every 4 rounds (R-SPK-01). The only answer in v3 is an anti-spike gunner, which needs ammo >= 24, Ti >= the gunner cost and fewer than 2 gunners (bots/v3/defend.py: use_gunner; the spike fallback is skipped when the target is a spike). Builders never attack spikes: all our builder attacks hit mines, plus enemy buildings on heimaey.",
+    "games": [
+     "senja",
+     "fano",
+     "dovre",
+     "hallands",
+     "tjorn",
+     "heimaey"
+    ],
+    "evidence": "anat3/cookie/ck_v3_harv*.txt and ck_v3_extra.txt (ck_harv.py, ck_waste.py, ck_attacks.py).\n- Cookie placed 114 spikes in these 6 games and we killed 17: senja 4/12 and heimaey 7/22 by gunners, fano 4/16, hallands 1/29, tjorn 1/12, dovre 0/23.\n- Our harvesters killed by spikes: senja 5 of 6, fano 6/6, dovre 7 of 8, hallands 6/6, tjorn 5/5, heimaey 7/7.\n- Our conveyors killed by spikes: 38/27/42/96/46/73.\n- Ti collected at r150, ours vs Cookie's: senja 100 vs 1300, fano 230 vs 860, dovre 700 vs 1120, hallands 50 vs 1110, tjorn 0 vs 730, heimaey 670 vs 1340.\n- Senja (r100), hallands and tjorn collected less early Ti than v1: 80/50/0 at r100 against v1's 330-400/190-290/20-220.\n- Most of our conveyors were built before a spike reached them ('conveyor_clear'). Rebuilding into a spike's reach is a minor share: 22 on hallands and 16 on tjorn.\n- Ledger check [model]: 500 + passive + collected - spent matches the replay's final Ti within 10 in all 7 games (ck_v3_detail.txt).\n- Our Ti mostly went to conveyors: senja 491 Ti for 67 conveyors, hallands 696 for 112.",
+    "first_round": "First enemy spike: senja r23, fano r16, hallands r46, tjorn r14, heimaey r26, dovre r92. On tjorn our Ti collected stayed 0 for the whole game; on hallands it stayed at 50 from r100."
+   },
+   {
+    "pattern": "P2. Voltium starvation: the salvo never had its ammo. Our voltium harvesters sit toward the middle of the map and Cookie spikes them early. On fano, hallands and tjorn the squad never left, because the stock (ammo/2 + voltium) never reached depart_volt 60. On dovre and heimaey the stock was below fire_volt 140. On heimaey the defensive gunners fired almost all the voltium we collected (115 shots x 4 ammo), so nothing was left for the offence. The ammo rules are 4 ammo per gunner shot and 2 ammo per voltium (doc:1070, R-AMMO-01).",
+    "games": [
+     "fano",
+     "hallands",
+     "tjorn",
+     "dovre",
+     "heimaey"
+    ],
+    "evidence": "anat3/cookie/ck_v3_harv_b.txt, ck_v3_detail.txt, ck_v3_extra.txt.\n- fano: voltium harvesters at d_enemy 4-5 lived r12-25, r25-50 and r41-92. Volt collected stayed at 60 from r75. Ammo hit 0 at r100 after the gunners fired 30 shots.\n- tjorn: voltium harvesters at (9,15) and (9,16) (d_our 5, d_enemy 8) died 10 rounds after being built. The first was killed by a spike Cookie built at r14, 1 round after our harvester. Volt collected stayed at 10 all game.\n- hallands: no voltium harvester was ever built and volt collected stayed 0. Voltium ore (14,14) went on our board at r55 and was claimed by workers 0 and 1 but never built. Why is 미확인 (ck_board.py).\n- dovre: volt collected stuck at 100 from about r125 to r999. Spikes at (4,7) r92 and (3,6) r104 touched the chain near home, and both voltium harvesters died r197/212.\n- heimaey: 230 voltium collected, 115 gunner shots fired; stock was 0 at r350.",
+    "first_round": "The voltium supply ended at r25 (fano), r23-43 (tjorn), never started (hallands), and stalled at about r125 (dovre)."
+   },
+   {
+    "pattern": "P3. The salvo squad deadlocks at the rally point. The squad leaves on a projected Ti income (Ti + (2.5 + rate) x travel >= need_ti, bots/v3/strike.py step). That income is then destroyed (P1), or the voltium never comes (P2). There is no timeout back to the economy: PH_GO only moves to PH_PLACE. So 3 of our ~5 builders stand at Chebyshev 7 from Cookie's core while home falls apart. No sentinel was built in any of the 7 games.",
+    "games": [
+     "senja",
+     "dovre",
+     "heimaey"
+    ],
+    "evidence": "anat3/cookie/ck_v3.txt go_check and go_trace (head slot phase and squad slot from bots/v3/comms.py, read per round from the replay).\n- senja: the squad left at r29 with mask 0b111. 1 member arrived at r50, 3 by r100. The squad spent 187 rounds in GO. Stock was >= 140 in 167 of those rounds (it reached 702, ammo 1404), but Ti was never >= need_ti (Ti 1-103 against need 387-435 [model, rebuilt scale]). The economy collapsed 3 rounds after departure: Ti harvester (23,7) died r32 to the spike built at r23.\n- dovre: left r102, arrived r115, 898 rounds in GO. Ti was enough in all 898 (548 rising to 4138, need 312-413). Stock was never >= 140 (100 throughout). Ti ended at 4,198 unspent.\n- heimaey: left r256, 143 rounds in GO. Neither Ti nor stock was ever enough.",
+    "first_round": "senja r29 (departure), dovre r102, heimaey r256."
+   },
+   {
+    "pattern": "P4. 2-5 Cookie sentinels at Chebyshev 3-4 kill our core, and the defence cannot afford to answer. Each sentinel is placed 1 round before its first hit, then shielded with barriers. A gunner's line stops at the first building (R-GUN-01). Sentinel lines reach 5 tiles straight and 4 diagonal (R-TUR-02) and ignore obstacles (R-SEN-01). The anti-turret gunners worked only on heimaey, the one game where we had Ti and ammo. On senja we had 1,188 ammo but 35 Ti. On fano, ammo was 0.",
+    "games": [
+     "senja",
+     "fano",
+     "hallands",
+     "tjorn",
+     "heimaey"
+    ],
+    "evidence": "anat3/cookie/ck_v3.txt and ck_v3_detail.txt.\n- First core hit, the sentinel that made it, and its Chebyshev distance to our core: senja r149 by (22,8), d4, placed r148; fano r110 by (8,8), d4, r109; hallands r253 by (6,6), d4, r252; tjorn r182 by (8,14), d4, r181; heimaey r112 by (8,10), d4, r111.\n- All hits on our core were from sentinels (senja 40, fano 78, hallands 60, tjorn 29), except heimaey: 55 sentinel + 47 gunner.\n- Barriers next to the sentinels: senja r150/151, fano r111/112, heimaey r112/149/150.\n- Cookie's sentinels that survived: senja 2/2 (no damage taken, Ti 35 against a gunner cost of about 50+); fano 2/2 (our spikes hit them 6 and 9 times, but Cookie healed the tiles 18 and 27 times).\n- heimaey: our gunners killed sentinels at (8,10) in 6, 3, 12 and 12 rounds. Cookie rebuilt on the same tile 5 times; the 5th lived once our ammo ran out (44 at r300).\n- What killed our units: builders, senja 0, fano 1 spike, hallands 1 spike, tjorn 5 spike, heimaey 4 spike, mines 0. Gunners, all to spikes: senja 1, fano 4, heimaey 7. Cookie built spikes touching our gunners ('touching gunner' rows in ck_v3_harv_b.txt).",
+    "first_round": "Core first hit: senja r149, fano r110, hallands r253, tjorn r182, heimaey r112."
+   },
+   {
+    "pattern": "P5. Economy map oresund lost by 130 (24,940 vs 25,070) with no interaction. Cookie's oresund line looks deterministic: 25,070 in all 3 matches, across both seats and 3 seeds. We fall behind in three ways: (1) a slower opening; (2) builders culled late; (3) we stockpile Ti and then pulse once per round from r263, where the one-pulser cap binds. Cookie pulses from surplus from r36. Ties on Ti collected go to harvester count, where Cookie has 10 and we have 8 (doc:813, R-TIE-01, R-TIE-02), so we need strictly more Ti collected.",
+    "games": [
+     "oresund"
+    ],
+    "evidence": "anat3/cookie/ck_v3_extra.txt (ck_oresund.py).\n- Harvester build rounds: ours 10, 14, 16, 17, 23, 26, 27, 33; Cookie's 10, 12, 12, 12, 18, 18, 21, 27.\n- Harvester-rounds over the game: ours 7,834, Cookie's 7,873. The 39 missing are about 97 Ti collected [model, 2.5 per round].\n- Builders: we had 4 until r40 and 1 from r70; Cookie had 1 from r30.\n- Pulses: ours 732, from r263 at 100 per 100 rounds, i.e. 732 of the 737 rounds possible. Cookie's 736 from r36 at about 76 per 100 rounds.\n- Ti left at r999: ours 186, Cookie's 103.\n- Ti collected at r262: ours 4,710, Cookie's 6,100.\n- Cookie's line was identical in matches b7a6c920 and 16d8aac3.\n- v1 got 14,580 and 14,630 on oresund.",
+    "first_round": "From r12: Cookie has 4 harvesters by r12, we have 2 by r14."
+   }
+  ],
+  "fixes": [
+   {
+    "fix": "1. Oresund script (bots/v3/eco_script_data.py and the eco_mode pulse rule). (a) Opening: 8 harvesters by r27 and builders culled to 1 by r30, using Cookie's order, which is a public replay line (strategy-v2 da-7 step 1). (b) Pulse from surplus as soon as all 8 harvesters are up (Cookie starts r36). Stop storing Ti for a burst from r263, where the one-pulser cap binds. (c) Spend the last stock on extra harvesters from r990 and leave about 0 Ti at r999. Target: strictly more than 25,070.",
+    "expected_effect": "Prediction (measurable, deterministic): a local solo oresund run with --tle 10 gives Ti collected >= 25,080 in both seats, against 24,940 for v3 on the server. Against Cookie on the server, oresund flips to a win, because their line has been 25,070 in 3/3 matches. That is about +1 game per 7-game match, the most certain gain here. Unlike the other fixes it does not depend on how Cookie reacts.",
+    "cost": "Low. One plan file plus local solo runs, about 2 seats x a few variants, each run 1000 rounds with no opponent. It touches no combat code. Check that inari's Ti collected does not drop. Risk: if Cookie changes its line to Coreflood's 25,080, the target becomes >= 25,090.",
+    "rule_ids": [
+     "R-TIE-01",
+     "R-TIE-02",
+     "R-HAR-02",
+     "R-DES-01",
+     "R-CLM-05"
+    ]
+   },
+   {
+    "fix": "2. Counter spikes without ammo, and lay mines on Cookie's approach (bots/v3/defend.py, mines.py, builder.py). (a) For an enemy spike touching one of our harvesters or the voltium chain: when ammo < 24, two builders attack it, one hitting and one healing the hitter. That is about 20 hits, roughly 40 Ti and 20 rounds per spike. Cookie pays 61-131 Ti per spike (its spend divided by its count). (b) Raise max_gunners to 4 for spike targets while ammo >= 24. (c) Implement mines.lay_home: the config key exists but v3 never lays mines. Lay 6-10 mines at 2-4 tiles from our chains on the enemy side; Cookie cannot see them. In these 7 games, 40 of Cookie's 114 spike builds were made from a tile within Chebyshev 4 of our core. Mines cost 6 Ti (doc:1276). (d) Voltium site: prefer ore with d_enemy - d_our >= 3 and stop rebuilding into a live spike's 8 neighbours.",
+    "expected_effect": "Predictions per combat game against Cookie:\n- Cookie builders killed by our mines >= 2 (0 now).\n- Enemy spikes killed by us >= 50% of those placed (17/114 now).\n- Our Ti collected at r150 >= 400 on senja, hallands and tjorn (100/50/0 now).\n- Voltium collected at r150 >= 140 on fano and tjorn (60/10 now).\nWin effect (가설, unconfirmed): this restores the Ti and voltium the salvo needs before Cookie's first sentinel (r110-253). Estimated +0 to +2 wins per match. It pays only together with fix 3. This is the root cause behind P1, P2 and P4.",
+    "cost": "High. New builder behaviour (paired attack and heal, mine placement), CPU checks (docs say 10 ms per unit, target 5 ms locally), and local gates. Server confirmation needs a full 7-game set against Cookie. The ladder budget in strategy-v2 라-2 limits server tries (5 per 20 minutes). Each mine adds +1% cost scale.",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-MIN-01",
+     "R-MIN-06",
+     "R-ATK-02",
+     "R-SCALE-03",
+     "R-HEAL-01",
+     "R-BLD-04"
+    ]
+   },
+   {
+    "fix": "3. Rework the squad trigger (bots/v3/strike.py). (a) Depart only when the Ti we hold now is >= need_ti, not on projected income. (b) If PH_GO lasts longer than arrive_wait + travel without reaching PH_PLACE, recall the squad to home duty and wait retry_gap before trying again. (c) While squad members are away, keep one sentinel's cost in reserve and stop conveyor rebuilds that would spend it.",
+    "expected_effect": "Predictions:\n- GO rounds that never reach PLACE drop to <= about 70 per attempt in every game (now senja 187, dovre 898, heimaey 143).\n- Senja's squad does not leave at r29 (Ti 194 against need about 390 [model]).\n- Home builder-rounds rise by about 500 on senja and about 2,600 on dovre.\nWin effect alone: about 0 (가설). It gives fix 2 the builders it needs and stops the dovre-style 885-round idle.",
+    "cost": "Low: about 30 lines in strike.py plus a local gate. Risk: against teams where the projected-income departure was right, the salvo leaves later. Measure on the top-5 set, not just Cookie."
+   },
+   {
+    "fix": "4. Dovre-type stall: Ti piles up while voltium is stuck (bots/v3/core_unit.py, strike.py). If voltium collected has been flat for 30 rounds while stock < fire_volt: (a) home builders rebuild or reroute a voltium chain, together with fix 2; (b) spend idle Ti above about 600 on Ti harvesters. (c) Optionally, squad members next to Cookie's core use builder attacks: 2 damage for a flat 2 Ti (R-ATK-03, R-SCALE-03), with the 20 shots that 100 voltium buys (360 damage, 18 per shot). This is only worth it when Ti is idle.",
+    "expected_effect": "Prediction on dovre: voltium collected >= 140 by r300 (now 100 all game) and the salvo reaches PH_FIRE. In dovre Cookie built no sentinels or gunners and healed 0 times, so a 28-shot salvo plausibly destroys its core (가설; how Cookie reacts to a salvo is unobserved in these games). Expected about +0.3 to +0.5 wins per match (dovre only). Cookie's Ti collected in dovre (12,940) cannot be reached by our economy.",
+    "cost": "Medium. A stall detector in the core and a voltium-rebuild task. The builder-attack siege is new code. Dovre runs are 1000 rounds, which is slow to measure.",
+    "rule_ids": [
+     "R-ATK-03",
+     "R-SCALE-03",
+     "R-AMMO-01"
+    ]
+   },
+   {
+    "fix": "5. Defensive reserve against Cookie's 2-5 sentinels at Chebyshev 3-4 (bots/v3/defend.py). From r90, while ammo >= 30, keep Ti >= one sentinel's cost. Answer an enemy sentinel with our own sentinel, whose shot ignores Cookie's barriers (R-SEN-01); a gunner's line stops at the barrier (R-GUN-01). Retire gunners when they have no target, which returns their +20% cost scale (doc:1395).",
+    "expected_effect": "Predictions:\n- Cookie sentinels near our core live <= 12 rounds (senja 2/2 and fano 2/2 now survive to the end).\n- The core's end round moves later on senja, fano and tjorn.\n- Senja's idle 1,188 ammo gets used.\nWin effect alone: about 0, because surviving does not beat Cookie's Ti collected at r1000 (1,300-4,630 by r150-300 against our 0-970). It is insurance that buys time for fixes 2-4.",
+    "cost": "Low to medium. A reserve rule plus sentinel placement in defend.py. Risk: the reserve slows economy rebuilding.",
+    "rule_ids": [
+     "R-SEN-01",
+     "R-GUN-01",
+     "R-TUR-02",
+     "R-TUR-01"
+    ]
+   }
+  ]
+ },
+ {
+  "team": "AlphaDuck (team_id 3a7b78b8-5d79-4e55-94a3-7732fcaa4105). Our v3 was side B in match 675ed986 (match_info teamBVersion 3).",
+  "record": "v3 went 1-6 against AlphaDuck in match 675ed986 (ops/challenges.jsonl line 31). The only win was oresund, on titanium_collected, 24920 to 19490. The six losses: senja (core destroyed r308), fano (core destroyed r256), dovre (titanium_collected, 1570 to 11720), hallands (titanium_collected, 370 to 13650), tjorn (titanium_collected, 10 to 4160) and heimaey (core destroyed r151). For comparison, v1 went 0-14 (matches 4a8da3e3 and 2af27d56). v3 also turned 5 of v1's core-destroyed maps into games that went to round 1000 (dovre in 4a8da3e3, hallands and tjorn in both v1 matches). In all 7 v3 games no damage reached AlphaDuck's core, and AlphaDuck never healed it (aduck_v3_totals.txt: enemy_core_dmg 0, enemy_core_heals 0).",
+  "how_we_lose": [
+   {
+    "pattern": "P1 (root cause, 6 of 6). AlphaDuck besieges our core entrances and our economy stalls, because v3 never repairs a cut chain. An AlphaDuck builder walks to our core and builds a spike at Chebyshev 2 from the core block (cheb 1 is forbidden, docs/florent-docs.md:1708, R-SPK-02 unprobed). That spike kills our entrance and chain conveyors (spike hits all 8 neighbours, R-SPK-01). AlphaDuck then plugs the gaps with barriers or its own conveyors and removes the spike after 6-21 rounds. v3 closes an ore for good once its chain is done (core_unit.py:157 close, builder.py:665 R_DONE) and never checks whether the chain still reaches the core. So the harvesters sit with no outlet, or feed AlphaDuck's conveyors (R-HAR-04), until the game ends.",
+    "games": [
+     "675ed986 g1 senja",
+     "675ed986 g3 fano",
+     "675ed986 g4 dovre",
+     "675ed986 g5 hallands",
+     "675ed986 g6 tjorn",
+     "675ed986 g7 heimaey"
+    ],
+    "first_round": "First AlphaDuck spike within cheb 2 of our core: senja r31, fano r11, dovre r46, hallands r49, tjorn r28, heimaey r25. First plug barrier within cheb 3: r37/15/45/51/32/34. Round from which our titanium_collected gains less than 5% more: r37/33/459/218/76/44 (dovre held out longer because two harvesters sat right beside the core, until AlphaDuck builder attacks killed them; 11 harvesters died that way). From aduck_summary.txt.",
+    "evidence": "Conveyors of ours killed by AlphaDuck in the 6 losses: 240. Of those, 111 tiles were never rebuilt by anyone, 108 were plugged by AlphaDuck (61 barrier, 33 conveyor, 10 spike, 3 gunner, 1 sentinel), and only 21 were rebuilt by us, 6 of them within 20 rounds (aduck_v3_totals.txt). v1 had the same failure: 526 killed, 17 rebuilt (aduck_v1_totals.txt). Chain traces show harvesters stuck 'GAP' then 'INTO barrier/A' from about r45 to the end; for example senja (21,22) and (22,19) were gaps at r45 and barriers by r100 (aduck_v3_chains.txt). All of AlphaDuck's spikes within cheb 2 were short-lived and nearly all were removed by AlphaDuck itself, for example senja (33-54), (39-56), (55-61) (aduck_v3_espikes.txt). So the tiles were free to rebuild. Titanium collected, ours vs AlphaDuck. senja: 140 flat from r50 vs 230@50, 790@100, 2250@200, 3850 final. fano: 40 flat vs 150@50, 370@100, 1060@200, 1670. dovre: 220@50, 480@100, 850@200, then 1570 flat from r500, vs 200@50, 620@100, 1370@200, 4740@500, 11720. hallands: 30@50, 50@100, 230@200, then 370 flat from r250, vs 90@50, 520@100, 1520@200, 4480@500, 13650. tjorn: 0@50 and 10 from r100, vs 40@50, 130@100, 370@200, 1690@500, 4160. heimaey: 70 flat from r50 vs 130@50, 450@100, 810@150. Voltium collected, ours vs AlphaDuck: 610/1320, 10/750, 0/2490, 0/120, 40/1800, 20/230 (aduck_v3_report.txt curves). Our harvester stacks reaching any building at all: senja 109 over 308 rounds; tjorn: 181 of 202 stacks went into AlphaDuck buildings from r263 on (aduck_v3_flow.txt)."
+   },
+   {
+    "pattern": "P2 (6 of 6). The salvo squad never left. Our strike phase stayed PREP in every round of every game. The head slot was valid, in WAR mode on the 6 combat maps and ECO on oresund (aduck_v3_head.txt), and slot 11 squad mask was 0 throughout. The departure gate needs voltium stock (volt + ammo/2) of at least 60 and titanium T + (2.5+rate)*travel of at least need_ti (strike.py:67, strike.py:70, need_ti at strike.py:35). senja: the voltium half was met from r28 (in 280 of 308 rounds, stock 540 by r300), but titanium was 18-176 against a need_ti of 330-365 [model: scale rebuilt from our live entities, docs/florent-docs.md:1334]. The two halves were never met together. Other 5 losses: voltium stock never reached 60, because the voltium harvesters were cut off the same way as P1 (fano (9,6), dovre (16,16) and heimaey (15,17) show NO OUTLET in aduck_v3_chains.txt). In senja 1080 ammo sat unused at the end. v3 built 0 sentinels in all 7 games.",
+    "games": [
+     "675ed986 g1 senja",
+     "675ed986 g3 fano",
+     "675ed986 g4 dovre",
+     "675ed986 g5 hallands",
+     "675ed986 g6 tjorn",
+     "675ed986 g7 heimaey"
+    ],
+    "first_round": "Never left (phase 0 in every round). senja was Ti-gated from r28; the others were voltium-gated from r0.",
+    "evidence": "aduck_v3_gate.txt gives rounds where the voltium stock was at least 60, rounds where the titanium half passed, and rounds where both passed. senja 280/14/0. fano 0/15/0. dovre 0/1000/0: Ti was never the limit there, our stored Ti ended at 2442 and was never spent. hallands 0/512/0. tjorn 0/271/0. heimaey 0/25/0. This matters because AlphaDuck never healed its core in 7 games, so a 28-hit salvo (18 x 28 = 504, docs/florent-docs.md:1706) would have nobody healing against it."
+   },
+   {
+    "pattern": "P3 (3 of 6). The core is killed by AlphaDuck turrets standing on our core's diagonal corner tiles or within cheb 2, and no builder answers. The killers were gunners on the corner tiles (they reach the core block diagonally) and sentinels at cheb 2-5. defend() ignores builders farther than heal_radius+6 (defend.py:120). It needs ammo of at least 24 to build a gunner (defend.py:136), and we had 0 ammo in 5 of 6 losses. It never answers a spike with a spike (defend.py:142). Core healing only recruits builders within heal_radius 8 (builder.py:811).",
+    "games": [
+     "675ed986 g1 senja",
+     "675ed986 g7 heimaey",
+     "675ed986 g3 fano"
+    ],
+    "first_round": "Our core was first hit at senja r85 by a gunner on corner (20,23), built r84; heimaey r108 by a gunner on corner (20,12), built r91, then a sentinel at cheb 2 from r112; fano r240 by sentinels at cheb 3/5 built r232-239. tjorn was hit at r299 by a sentinel on corner (16,15) but survived.",
+    "evidence": "Core damage in the 6 losses: 2399 in total. 1355 came from turrets on our 4 corner tiles and 486 from other tiles within cheb 2 (aduck_v3_totals.txt, aduck_v3_corner.txt). v1: 4704 of 7224 from corner tiles. Heals on our core: senja 168 (first r94; 672 HP healed, but the gunner dealt 1064), fano 0, heimaey 0. In heimaey all 4 of our builders were 8-20 tiles away, building far chains, while the core fell from 500 to 0 over r108-150 with our Ti at 4-52 (aduck_v3_endgame_heimaey.txt). In fano AlphaDuck sentinels first killed 3 of our 4 builders (r238, 239, 241), then the core fell from 464 at r240 to 0 at r255 (aduck_v3_endgame_fano.txt). Our builder deaths across the 6 losses were only 8: 4 to sentinels, 2 to spikes, 2 self-destructs. None died to mines (v1: 12 mine deaths in 12 combat games). Our gunners: senja 7 (killed by spike 3, gunner 3), tjorn 2, heimaey 2 (all killed by spikes)."
+   },
+   {
+    "pattern": "P4 (4 of 6). Idle builders burn titanium on targets AlphaDuck keeps healing. With no task open (P1), builders fall through to sweep(), which attacks enemy conveyors beside our harvesters and enemy harvesters on our half (builder.py:953-1010, config.py:31). An attack does 2 damage for 2 Ti (docs/florent-docs.md:1016, R-SCALE-03). A heal gives 4 HP for 1 Ti (docs/florent-docs.md:1028), and AlphaDuck healed the attacked tiles.",
+    "games": [
+     "675ed986 g3 fano",
+     "675ed986 g4 dovre",
+     "675ed986 g5 hallands",
+     "675ed986 g6 tjorn"
+    ],
+    "first_round": "First sweep attack: fano r10, dovre r215, hallands r281, tjorn r20 (aduck_v3_attacks.txt).",
+    "evidence": "2301 attacks in total, which is 4602 Ti [model] (aduck_v3_ledger.txt). That was 45% of our spending in fano (504 Ti), 46% in dovre (980), 58% in hallands (1916) and 45% in tjorn (1194). AlphaDuck healed the attacked tiles 1046 times. The attacks killed only 18 enemy entities across these 4 games: 9 mines, 7 harvesters, 2 conveyors. In hallands, 918 hits on harvesters killed 1 harvester."
+   },
+   {
+    "pattern": "P5 (3 of 6, titanium_collected losses). We survive to round 1000 but start the late game with no economy. v3's home spikes and gunners keep the core alive where v1 died: in tjorn our 12 spikes killed 11 barriers, 5 sentinels, 4 gunners and 2 spikes. But the 1000-round tiebreak counts only titanium delivered (R-TIE-01). We were at 1570, 370 and 10 against 11720, 13650 and 4160.",
+    "games": [
+     "675ed986 g4 dovre",
+     "675ed986 g5 hallands",
+     "675ed986 g6 tjorn"
+    ],
+    "first_round": "Same as P1, r459/218/76.",
+    "evidence": "aduck_v3_siege.txt (tjorn 'enemy entities killed by us'). aduck_summary.txt: v1 core-destroyed in 4a8da3e3_4 dovre r286, both hallands games (r480, r482) and both tjorn games (r155, r227)."
+   }
+  ],
+  "fixes": [
+   {
+    "fix": "1. Chain-integrity check and repair (core_unit.py and builder.py). Every N rounds, for each of our harvesters, walk our belts from the harvester using mapmem directions. If no route reaches a core entrance, reopen the ore. The R_REOPEN path already exists (builder.py:965, core_unit.py:289); it would be set as OPEN with a 'repair' flag. Then replan the chain with the danger map: spike_cost already marks enemy-spike reach (defend.py, mapmem rebuild_danger). Prefer an unbesieged entrance, and treat enemy barrier, conveyor and spike tiles as walls. Only if no route exists, attack the cheapest plug: barrier 30 HP, 15 hits. Voltium chains come first while stock is under depart_volt, so P2 can clear.",
+    "rule_ids": [
+     "R-HAR-03",
+     "R-HAR-04",
+     "R-CNV-03",
+     "R-SPK-01",
+     "R-TIE-01",
+     "R-ATK-02"
+    ],
+    "expected_effect": "Addresses P1 in 6 of 6 and the voltium half of P2 in 5 of 6. Measurable in a rematch on the same 7 maps against AlphaDuck. (a) Conveyor tiles of ours killed by AlphaDuck and rebuilt or bypassed by us within 20 rounds: at least 50% (v3: 6 of 240). (b) Median titanium_collected at r200 over the 6 combat maps: at least 400 (v3: 140, 40, 850, 230, 10, 70, median 105). (c) Voltium stock of at least 60 reached in at least 4 of 6 (v3: 1 of 6). Expected wins against AlphaDuck: +1 to +2 [hypothesis]. Most likely tjorn, where AlphaDuck collects only 4160 by r999, and one short core-destroyed map once the salvo can leave against a core AlphaDuck never heals.",
+    "cost": "Largest of the five: about 150-250 lines in core_unit.py and builder.py (belt walk and replan). CPU: one BFS per broken chain, under the 5 ms soft cap with the existing skip. Must keep the oresund win (economy mode) and the local gates (experiments/2026-11-19-v3-local). The repair conveyors are cheap (3 Ti, +1% scale each, docs/florent-docs.md:1701)."
+   },
+   {
+    "fix": "2. Implement open.home_spikes=4 (present in config.py:9 but unused). In WAR mode only, one opening builder builds our own spikes on the core's 4 diagonal corner tiles by about r10, as WER does (docs/strategy-v2.md 2-1). [model, aduck_ring.py] Together the 4 spikes reach every tile at cheb 1-2 except the corners themselves. That covers all 8 entrances, the cheb-2 ring where AlphaDuck's siege spike stands, the cheb-2 sentinel spots, and the corner tiles AlphaDuck's gunners used, which our spikes would occupy. Home builders heal these spikes (the heal path already exists).",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SPK-02",
+     "R-HEAL-01",
+     "R-SCALE-01"
+    ],
+    "expected_effect": "Addresses P3 and the first blow of P1. Damage to our core from turrets on corner tiles drops from 1355 to 0, since those tiles are occupied. Damage from other cheb 1-2 tiles drops from 486 to at most 100 over the 6 combat maps. Conveyor kills by spikes at cheb 2 fall below half of v3's (cheb-2 spike kills per game: 13, 10, 3, 10, 10, 12 in aduck_v3_siege.txt). Our core-destroyed losses go from 3 to at most 1. Expected wins: +0 to +1 on its own, because a game that survives with a dead economy still loses at r1000. With fix 1 it adds +1 [hypothesis].",
+    "cost": "4 spikes at about floor(20 x 1.8) = 36 each, about 144 Ti in r2-10 [model, scale with 4 builders]. Plus 40 percentage points of cost scale for the rest of the game (+10% each, docs/florent-docs.md:1334), roughly +17% on every later build at scale 2.3, which delays the first harvesters. About 40 lines (an opening task; the spike turn already exists at turret.py:33). R-SPK-02 (can't build next to the enemy core) is unprobed. Our own ring is a different case and needs one local probe that can_build_spike is True on our own corner tile."
+   },
+   {
+    "fix": "3. Stop futile sweeps (builder.py:953-1010). Remember each sweep target's HP when we start. After 6 hits, if its HP is not below the start value (the enemy is healing it), blacklist the tile for 100 rounds. Also never sweep while our titanium is below need_ti and a voltium or titanium chain is broken (fix 1 work comes first).",
+    "rule_ids": [
+     "R-SCALE-03",
+     "R-HEAL-01",
+     "R-ATK-02"
+    ],
+    "expected_effect": "Removes P4. Builder-attack Ti stays at or under 10% of our spending in every game (v3: 45-58% in fano, dovre, hallands and tjorn, 4602 Ti in total). AlphaDuck heals on tiles we attacked drop from 1046 to under 100. Wins on its own: about 0, because stored titanium counts only at the third tiebreak (R-TIE-01). It funds fixes 1 and 5.",
+    "cost": "About 15-20 lines, low risk. It can lose the few kills of unhealed targets: 6 enemy harvesters in dovre died to sweeps."
+   },
+   {
+    "fix": "4. Answer the core-killer with every builder. When the core has lost HP in the last 3 rounds and an enemy gunner or sentinel stands within cheb 2 of the core, recruit all non-squad builders, ignoring heal_radius (builder.py:811) and the heal_radius+6 cut (defend.py:120). The nearest 2 attack it from an orthogonally adjacent tile without needing ammo: gunner 25 HP takes 13 hits (26 Ti), sentinel 40 HP takes 20 hits. A gunner's line is fixed, so a builder beside it is not hit. The rest heal the core.",
+    "rule_ids": [
+     "R-ATK-02",
+     "R-GUN-01",
+     "R-TUR-02",
+     "R-HEAL-01"
+    ],
+    "expected_effect": "Addresses P3 where fix 2 is not up yet, or for turrets at cheb 3-5 (fano). In a rematch, every enemy gunner or sentinel at cheb 2 or less dies within 15 rounds of its first hit on our core. v3 counts: the senja corner gunner born r84 lived to r182; the heimaey corner gunner born r91 was alive at the end. Heals on our core while it takes damage: at least 1 per round of damage in heimaey (v3: 0). Expected wins: +0 to +1 (heimaey) [hypothesis].",
+    "cost": "About 40 lines in defend.py and builder.py. 26-40 Ti per turret killed. Pulls builders off chain work while the core is being shot."
+   },
+   {
+    "fix": "5. Trickle salvo when voltium is plentiful but titanium is short (strike.py:60-90). If stock is at least fire_volt (140) and the titanium gate fails, still depart with a squad of 1-2. Each squad member builds its next sentinel as soon as Ti covers get_sentinel_cost, and fires at once (hold_fire off on this path). Reason: AlphaDuck never healed its core in 7 games, so 28 hits kill it whatever the pace (504 = 18 x 28, docs/florent-docs.md:1706).",
+    "rule_ids": [
+     "R-SEN-01",
+     "R-SEN-02",
+     "R-TUR-02",
+     "R-AMMO-01"
+    ],
+    "expected_effect": "Addresses P2 on maps where voltium arrives (senja: stock of at least 140 from r47, with 1080 ammo unused). In a senja-type rematch: phase GO by r100, at least 1 sentinel built by r150, and damage to AlphaDuck's core above 0 (v3: 0 in all 7 games). Expected wins: +0 to +1 on its own (only senja had voltium), more once fix 1 restores voltium on other maps [hypothesis].",
+    "cost": "About 30 lines. Sentinels cost about 72-84 Ti each at scale 2.4 [model]. The risk is feeding single sentinels to AlphaDuck gunners: in senja AlphaDuck's gunner and spike killed 6 of our 7 home gunners."
+   }
+  ],
+  "how_we_won": "One win, oresund (an economy map: head mode 1 every round in aduck_v3_head.txt). We won titanium_collected 24920 to 19490 with the scripted economy and pulse: 731 harvester destroy-and-rebuild cycles and 3 builders culled at r41/61. Neither side fought (aduck_v3_report.txt game 2). No combat map was won. Every number above comes from the scripts in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/anat3/aduck/ (rebuild all with aduck_run.sh). Damage and kill attribution: each update in a turn belongs to the unit whose bot_output closes its block (checked with aduck/dump_turn.py). Note for the orchestrator: anat3/ is shared with other agents. My first write accidentally overwrote another agent's anat3/anat.py (their run_all.py imports it and uses anat.MI), and I could not restore it. I removed my copy, so they get an ImportError rather than the wrong module, and they need to recreate that file."
+ },
+ {
+  "team": "O(1) (team id 7419695b-3b8f-4a50-8cce-e545b086c670, rating about 2689 in the v1 match_info)",
+  "record": "v3 went 2-5 against O(1) in match 7dc0ee77 (7 maps). Wins: senja (core_destroyed, r238) and oresund (titanium_collected, 24940 vs 20680). Losses: fano (core, r391), dovre (titanium_collected, 2160 vs 9560), hallands (core, r398), tjorn (core, r282), heimaey (core, r224). There is a second v3 challenge, dfac6d2a (ops/challenges.jsonl, sent 23:07:42Z), but it has no ops/cache/match_info file and no replays, so it is not analysed here. For comparison, v1 went 0-7 (a4344bf9) and 1-6 (c6afcd29, which won dovre 10620 vs 10020). Scripts and outputs are in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/anat3/o1/ (extract.py, report.py, why.py, bdeath.py, volt.py, atk.py, tisink.py, misc.py, cmp.py, v3.json, v1.json). I put them in a subfolder o1/ because other analyses were already writing to anat3/. Every number below is counted by those scripts from the replays and from team A's 16 communication slots, read each round. Kill attribution pairs each damage event with a fire, attack or mine event in the same round that hit the same tile and deals exactly that damage: sentinel 18 (doc:1090), gunner 7 (doc:1080), spike 12 (R-SPK-01), builder 2 (doc:1016), mine 40 (doc:1276). All damage events in the 7 v3 games got a source.",
+  "how_we_lose": [
+   {
+    "pattern": "A. The salvo squad never left in any loss. The ammo it needs (voltium) was never there, because O(1)'s spikes killed our voltium harvesters early.",
+    "games": [
+     "7dc0ee77_3 fano",
+     "7dc0ee77_4 dovre",
+     "7dc0ee77_5 hallands",
+     "7dc0ee77_6 tjorn",
+     "7dc0ee77_7 heimaey"
+    ],
+    "first_round": "Our voltium harvesters died at r17 (fano), r93 (dovre), r25 (tjorn) and r101 (heimaey). On hallands they never delivered at all.",
+    "evidence": "Squad state, read from slot 0 bits 18-20 (bots/v3/comms.py pack_head) and slot 11 (pack_squad): phase=0 and squad mask=0 for every round of all 5 losses. Ammo//2 is what StrikeCtl.step counts as stock, and v3 converts all voltium every turn (core_unit.convert). Its maximum was 26 (r38), 40 (r378), 0, 26 (r30) and 82 (r46), against depart_volt 60 and fire_volt 140 (bots/v3/config.py:20). Voltium collected in the whole game was 30 / 40 / 0 / 40 / 90 for us, against O(1)'s 2110 / 2080 / 320 / 670 / 460. Fate of our voltium harvesters: fano (6,7) built r12, killed r17 by an O(1) spike placed at (5,8) on r12; (7,7) built r28, killed r36 by a spike placed at (7,8) on r13. Dovre: (14,14) r76 to r93, (13,14) r66 to r101, then rebuilt and killed at r151-155, r266-271 and r336-345, all by spikes. Tjorn: (9,15) r12 to r25, by a spike placed r24 on the adjacent voltium tile. Heimaey: (9,2) r15 to r101 by a spike, (10,2) r29 to r125 by a builder attack; voltium collected stalled at 90 from r50. Hallands: (15,13) r85 and (14,14) r112, sitting 12-13 tiles (Chebyshev) from our core, delivered 0. Heimaey is the only loss where stock reached 60 (r40-52). There the titanium gate failed: titanium was 213, 170 and 90 at r40, r42 and r50, against need_ti (StrikeCtl.need_ti, cost scale computed from our living entities, doc:1334 and R-SCALE-01) of 326, 352 and 378. Meanwhile 3 anti-turret gunners (built r42, r50, r52) raised the scale from 2.17 to 2.78. They spent 164 ammo: 25 hits on O(1) barriers, 13 on spikes, 3 on builders. Stock was down to 30 by r60. By contrast, in the senja win our voltium ores lay 3-4 tiles from our core and 16 from theirs, never died, and gave 150 voltium by r50."
+   },
+   {
+    "pattern": "B. O(1) creeps spikes into our base. They cut our conveyors and kill builder after builder on the same tiles, and we never attack a spike.",
+    "games": [
+     "7dc0ee77_3 fano",
+     "7dc0ee77_4 dovre",
+     "7dc0ee77_5 hallands",
+     "7dc0ee77_6 tjorn",
+     "7dc0ee77_7 heimaey"
+    ],
+    "first_round": "First O(1) spike within 4 tiles (Chebyshev) of our core: r12 fano, r92 dovre, r67 hallands, r27 tjorn, r30 heimaey. Within 6 tiles: r12, r77, r60, r18, r30.",
+    "evidence": "O(1) built 16 / 20 / 23 / 14 / 14 spikes. Our losses to spikes: conveyors 27/27, 43/49, 79/79, 18/18 and 26/32 of all conveyors lost. Builders killed: 62 in all, 53 of them by spikes (13, 12, 18, 5, 5). 40 of those 53 kills came from only 11 spikes that each killed 2 or more of our builders, on the same tile beside the core: fano spike (4,6) built r128 killed 5; hallands spikes (4,2) built r89 and (3,4) built r163 killed 5 each, plus (4,5) killed 4; dovre spike (3,5) built r438 killed 5; heimaey spike (6,5) built r72 killed 4 while they healed the core. Replacement builders often died 4-8 rounds after spawning (hallands: born 216, died 220; born 240, died 244; born 364, died 368; born 380, died 384). Our builders made 0 attacks on spikes in all 7 games. Their attacks went to O(1) conveyors (211, fano) and mines. Of the 87 O(1) spikes in the 5 losses, we destroyed 8. The code reason: defend.py:136 needs ammo >= 24 to build a gunner, and the spike fallback at defend.py:142 skips threats of kind SPIKE. standable() at builder.py:375, the heal ring in emergency() at builder.py:822-830 and the spawn-tile choice at core_unit.py:428-446 never exclude a spike's 8 neighbours; mapmem.rebuild_danger only adds a path cost of 8. Titanium collected flattened at 600 from r150 (fano), 220 from r100 (hallands), 20 (tjorn), 40 (heimaey) and 2160 from r450 (dovre). The respawns that fed the spikes cost, by the cost model in tisink.py: 627 / 1340 / 703 / 272 / 159 Ti (13 / 18 / 15 / 4 / 5 builders after the opening). On dovre our anti-turret fallback put 23 spikes on (4,3), (3,4) and (5,3); 17 were killed by O(1) spikes (15 by the one at (5,4), built r114), costing 1194 Ti by the model. O(1) defends its forward spikes: 192 O(1) heals on spikes within 6 tiles of our core on dovre, 20 on fano. v1 suffered the same creep (first spike within 4 tiles: fano r12-13, heimaey r30, tjorn r35-37, hallands r66-75) but spawned only 5 builders."
+   },
+   {
+    "pattern": "C. Once our builders near home are dead, O(1) puts a sentinel or gunner 1-2 tiles from our core and finishes it. We have no ammo to answer.",
+    "games": [
+     "7dc0ee77_3 fano",
+     "7dc0ee77_5 hallands",
+     "7dc0ee77_6 tjorn",
+     "7dc0ee77_7 heimaey",
+     "7dc0ee77_4 dovre (core survived; income cut)"
+    ],
+    "first_round": "First hit on our core: r242 fano (sentinel at (1,6), 2 tiles away, built r241); r339 hallands (sentinel at (3,3), 1 tile, built r338); r209 tjorn (gunner at (2,15), 1 tile, built r208; sentinels from r221); r74 heimaey (gunner at (6,3), 2 tiles, built r65); r438 dovre (gunner at (4,4), 1 tile; O(1) gunners from r429).",
+    "evidence": "Damage on our core: fano 739 (36 sentinel + 13 gunner hits, 56 heals); hallands 540 (30 sentinel shots, 9 heals); tjorn 610 (30 sentinel + 10 gunner, 25 heals); heimaey 1211 (173 gunner hits, 190 heals). Dovre: 1964 damage, but 516 heals kept the core alive to r1000. Our ammo when O(1)'s first turret arrived: 12 (fano), 0 (hallands), 4 then 0 (tjorn), 16 (heimaey), 76 then 0 (dovre). So defend() could not build gunners (ammo_reserve 24). On the two maps whose voltium sits in the centre, O(1)'s push came 1-4 rounds after O(1) first collected voltium: dovre r428 then r429, hallands r334 then r338; v1's hallands games show the same at r587 then r589 and r574 then r575. On hallands v3 met that push about 240 rounds earlier than v1 did (v1 died at r711 and r753, v3 at r398). Why O(1) took voltium earlier against v3 is unknown. Fano v3 lived longer than v1 (391 vs 162/171); heimaey was shorter (224 vs 308/332)."
+   },
+   {
+    "pattern": "D. Titanium sinks with no return: a mine-clearing loop against a mine O(1) keeps healing, and defensive spikes placed inside an enemy spike's reach.",
+    "games": [
+     "7dc0ee77_4 dovre"
+    ],
+    "first_round": "r699-830 (mine loop); r483-972 (defensive spikes)",
+    "evidence": "One of our builders at (24,25), 2 tiles from O(1)'s core, attacked the mine at (25,25) 131 times (262 Ti, R-SCALE-03) while O(1) healed it 128 times. bots/v3/mines.py hit() has no limit, called from builder.py:245 and :702. The 23 spikes are covered under pattern B. Titanium went from 1872 at r450 to 2 at r850, with 715 heals and 180 builder attacks over the game. On dovre, v1 won once with 10620 when O(1) never spiked our base, and lost once with 3760 when spikes came at r208. v3 reached 2160."
+   }
+  ],
+  "how_we_won": "Senja (r238): O(1) put no spike within 6 tiles of our core until r220. Our two voltium harvesters, 3-4 tiles from our core and 16 from theirs, never died: 150 voltium by r50, 410 by r100. The squad of 3 left at r38 (ammo 180), the first arrival was reported at r56, placing started at r99 and firing at r108; O(1)'s core was first hit at r109. 12 sentinels were built and 10 died (9 to O(1) sentinels, 1 to a builder attack); 81 hits did 1458 damage against O(1)'s healing. Oresund: the scripted economy collected 24940 against 20680. The salvo works only where our voltium is safe and O(1)'s spikes arrive late.",
+  "fixes": [
+   {
+    "fix": "1. Keep builders and our own buildings out of enemy spike reach. Treat the 8 tiles around every known enemy spike as forbidden as a destination: tiles to stand on, heal from or build from (builder.py:375 standable() when used as a goal, builder.py:822-830 heal ring), core spawn tiles (core_unit.py:430-446) and the spike or gunner spots in defend.py:142-150. Walking through stays allowed. If every free tile beside the core is in reach, heal from the far side or skip the heal; do not respawn into reach.",
+    "expected_effect": "Prediction for the next 7-map challenge against O(1) (same pinned maps): (a) no single O(1) spike kills more than one of our builders (now 11 spikes did, for 40 kills); (b) builders killed by spikes on the 5 maps lost now: 25 or fewer (now 53); (c) our spikes or gunners killed by an enemy spike within 15 rounds of being built: 2 or fewer per game (dovre now 17 of 23); (d) titanium spent on builders after r20: 400 or less on each of fano, dovre and hallands (now 627/1340/703, model). Expected wins: about +0.5 on its own (guess). It mostly frees titanium and builders for fixes 2 and 3; it does not remove the spikes.",
+    "cost": "About 40 lines in builder.py, core_unit.py and defend.py, using the spike set mapmem already keeps (mem.eturrets). Little extra CPU (8 tiles per spike, rebuilt only when the danger map is marked dirty). Risk: chains that must pass through an entrance in spike reach stall. That trade is intended, because today those builders die.",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SPK-02",
+     "R-CORE-03",
+     "R-SCALE-01",
+     "R-HEAL-01"
+    ]
+   },
+   {
+    "fix": "2. Clear spikes and close turrets near home with titanium only: melee with 3 builders. When an enemy spike, gunner or sentinel is within 5 tiles of our core block, or touches our chain or a voltium harvester, and our ammo is below ammo_reserve, gather 3 builders just outside its reach. They then step onto its orthogonal sides in the same round and attack until it dies. For a gunner or sentinel, use sides off its facing ray. Do not start while an O(1) builder stands next to the target (it heals). Today defend.py:142 never targets spikes and builders made 0 attacks on spikes.",
+    "expected_effect": "Model: 3 builders deal 6 per round (doc:1016), so a 40 HP spike (doc:1119) dies in 7 rounds. In that time it strikes at most twice (reload 4, 12 damage: R-SPK-01), 24 damage to each builder of 40 HP (doc:958). Cost 40 Ti per spike, against the 4-5 builders a lethal spike kills now. A 25 HP gunner dies in 5 rounds, a 40 HP sentinel in 7. Prediction for the next challenge: we destroy 20 or more O(1) spikes across the 5 maps (now 8 of 87); first hit on our core later than v3's r74 (heimaey), r209 (tjorn) and r242 (fano); titanium collected at r200 at least v1's levels: fano 400, tjorn 890, heimaey 220 (v3 now 600, 20, 40). Expected wins with fix 1: +1 (most likely tjorn or heimaey, where v1 lived to r696 and r332). This is a guess from one match; O(1)'s healers and its gunners near our core (heimaey r65) may blunt it.",
+    "cost": "About 80-120 lines: a role in builder.py with a meeting tile, a same-round start through a store bit, and abort when a healer appears. It pulls 3 builders off the economy for about 10 rounds per spike. Needs a local spike-rush test bot before it goes to the server. Pathing reuses go().",
+    "rule_ids": [
+     "R-ATK-01",
+     "R-ATK-02",
+     "R-SPK-01",
+     "R-TUR-02",
+     "R-GUN-01",
+     "R-SEN-01",
+     "R-STORE-03"
+    ]
+   },
+   {
+    "fix": "3. Protect what the salvo needs. (a) Pick voltium ore by safety: work an ore only if its distance to the enemy core minus its distance to our core is at least 3 (senja 12-13, heimaey 6-7, tjorn 3, fano -2 to 2, dovre and hallands -2 to 2). Where no such ore exists, skip the early salvo (strike.mode none until r300) and keep its builders on titanium and defence. (b) While the strike phase is PREP, gunners fire only at turrets and builders, not barriers or conveyors (turret.py gunner_turn). Defensive gunners are built only when the threat is within 3 tiles of our core block.",
+    "expected_effect": "Prediction: on heimaey the squad leaves (phase 1 in slot 0) before r80 and the sentinels fire (phase 3). Gunner ammo spent before departure stays at 40 or less (now 164, 100 of it on barriers). On tjorn and heimaey, voltium collected by r100 reaches 140 or more (now 40 and 90), provided fix 1 or 2 keeps the chain alive. Expected wins: +0.5, heimaey only (guess). On dovre and hallands this fix only keeps builders from being thrown at central voltium.",
+    "cost": "About 30 lines in core_unit.volt_allowed, config.py and turret.py. Risk: on fano no ore passes the test, so the salvo is skipped there, but it never fired on fano anyway (max stock 26).",
+    "rule_ids": [
+     "R-SEN-02",
+     "R-AMMO-01",
+     "R-SCALE-01",
+     "R-TUR-01"
+    ]
+   },
+   {
+    "fix": "4. Respawn guard. Do not respawn a builder within 20 rounds of a builder death caused by a spike whose reach touches a tile beside our core. Never spawn on a tile inside a known enemy spike's reach. Cap respawns at 1 per 25 rounds after two deaths within 20 rounds of spawning.",
+    "expected_effect": "Prediction: builders spawned after r20 on each lost map: 6 or fewer (now 13 / 18 / 15 / 4 / 5); no builder dies within 10 rounds of spawning (now at least 8 on hallands alone). That saves about 600-1100 Ti on fano, dovre and hallands (model), titanium fix 2 needs. Expected wins: 0 on its own; it enables fixes 1 and 2.",
+    "cost": "About 15 lines in core_unit.spawn. Risk: too few builders on maps where deaths come from other causes. Limit it to spike deaths.",
+    "rule_ids": [
+     "R-CORE-03",
+     "R-SPK-01",
+     "R-SCALE-01"
+    ]
+   },
+   {
+    "fix": "5. Limit mine clearing. In mines.hit / step_safe (builder.py:245, :702), count attacks per mine tile. After 4 attacks with the mine still present (can_fire still True), mark the tile avoided for 100 rounds and route around it.",
+    "expected_effect": "Prediction: no mine tile gets more than 6 of our attacks in a game (now 131 on dovre (25,25), 262 Ti). Expected wins: 0 against O(1), since 262 Ti does not close the dovre gap of 2160 vs 9560. It is a cheap leak fix.",
+    "cost": "About 10 lines. No risk to normal three-hit clearing (R-MIN-02).",
+    "rule_ids": [
+     "R-MIN-01",
+     "R-MIN-02",
+     "R-SCALE-03"
+    ]
+   },
+   {
+    "fix": "6. (Hypothesis, test later) Deny O(1) its central voltium on maps where voltium sits in the centre (dovre, hallands). Build one spike beside O(1)'s first central voltium harvester or its conveyor, using the forward-spike mechanism O(1) uses against us.",
+    "expected_effect": "Evidence: O(1)'s first turret near our core came 1-4 rounds after its first voltium (dovre r428 then r429, hallands r334 then r338, v1 hallands r587 then r589 and r574 then r575). Prediction: O(1)'s first sentinel or gunner within 3 tiles of our core on dovre and hallands moves past r600. That alone does not win the titanium race: O(1) collects 9440-10900 by r1000 on these maps. Expected wins: about 0.3 (guess, dovre only, together with fixes 1 and 2).",
+    "cost": "About 60 lines plus a forward builder role. Untested. The highest risk on this list.",
+    "rule_ids": [
+     "R-SPK-01",
+     "R-SPK-02",
+     "R-HAR-04"
+    ]
+   }
+  ]
+ }
+]
