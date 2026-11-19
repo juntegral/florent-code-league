@@ -56,7 +56,8 @@ def one(spec):
             last[d["id"]] = d
         errs[t] = {"units_reporting": len(last), "caught_errors": sum(d["errors"] for d in last.values()),
                    "last_errs": sorted(set(d["last_err"] for d in last.values() if d["last_err"]))[:5],
-                   "report_max_us": max([d["max_us"] for d in last.values()] or [0])}
+                   "report_max_us": max([d["max_us"] for d in last.values()] or [0]),
+                   "mines_found": sum(d.get("mines_found", 0) for d in last.values())}
     row["report"] = errs
     if os.path.exists(rp):
         out = decode.decode(rp, with_entities=True)
@@ -106,7 +107,8 @@ def main():
                 row["a"], row["b"], row["map"], row["seed"], r.get("winner"), r.get("win_condition"),
                 r.get("a_titanium_collected"), r.get("b_titanium_collected"),
                 row.get("replay", {}).get("tle_turns"), row.get("replay", {}).get("max_exec_us"),
-                row.get("replay", {}).get("mine_victims"), row["report"]["A"]["caught_errors"], row["report"]["B"]["caught_errors"]))
+                row.get("replay", {}).get("mine_victims"), row["report"]["A"]["caught_errors"], row["report"]["B"]["caught_errors"])
+              + " minesFound=%s/%s" % (row["report"]["A"]["mines_found"], row["report"]["B"]["mines_found"]))
             sys.stdout.flush()
 
 
