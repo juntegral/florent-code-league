@@ -1,0 +1,295 @@
+{
+ "completed_at": "2026-11-19T16:42:32.047Z",
+ "features": {
+  "A": {
+   "ammo_max": 110,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     68,
+     2
+    ]
+   ],
+   "builders_max": 3,
+   "built": {
+    "builder_bot": 4,
+    "conveyor": 11,
+    "core": 1,
+    "harvester": 5,
+    "sentinel": 4,
+    "spike": 2
+   },
+   "collected_at_250": 130,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     90
+    ],
+    [
+     68,
+     130
+    ]
+   ],
+   "collected_final": 130,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "builder_bot": 2,
+    "conveyor": 10,
+    "core": 1,
+    "harvester": 2,
+    "sentinel": 4,
+    "spike": 2
+   },
+   "first_attack_round": 20,
+   "first_build_round": 2,
+   "first_builder_attack_round": 20,
+   "first_builds": [
+    [
+     2,
+     "spike"
+    ],
+    [
+     3,
+     "conveyor"
+    ],
+    [
+     3,
+     "conveyor"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     8,
+     "spike"
+    ],
+    [
+     9,
+     "conveyor"
+    ],
+    [
+     9,
+     "conveyor"
+    ],
+    [
+     11,
+     "harvester"
+    ],
+    [
+     11,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 18,
+   "first_fire_round": 28,
+   "first_harvester_round": 11,
+   "first_turret_dist_own_core": 4.5,
+   "first_turret_kind": "spike",
+   "first_turret_round": 2,
+   "harvesters_at_100": 2,
+   "harvesters_at_250": 2,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     68,
+     2
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 0,
+   "mines_built": 0,
+   "mines_triggered_total": 1,
+   "rounds": 69,
+   "spikes_built": 2,
+   "tle_turns": 0,
+   "turrets_built": 6,
+   "voltium_collected": 250
+  },
+  "B": {
+   "ammo_max": 0,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     68,
+     4
+    ]
+   ],
+   "builders_max": 4,
+   "built": {
+    "builder_bot": 4,
+    "conveyor": 16,
+    "core": 1,
+    "harvester": 1,
+    "launcher": 1,
+    "mine": 5,
+    "spike": 7
+   },
+   "collected_at_250": 130,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     80
+    ],
+    [
+     68,
+     130
+    ]
+   ],
+   "collected_final": 130,
+   "core_hp_min": 0,
+   "final_kinds": {
+    "builder_bot": 4,
+    "conveyor": 14,
+    "harvester": 1,
+    "mine": 3,
+    "spike": 6
+   },
+   "first_attack_round": 24,
+   "first_build_round": 1,
+   "first_builder_attack_round": 37,
+   "first_builds": [
+    [
+     1,
+     "launcher"
+    ],
+    [
+     2,
+     "spike"
+    ],
+    [
+     3,
+     "spike"
+    ],
+    [
+     4,
+     "spike"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     5,
+     "mine"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     6,
+     "spike"
+    ],
+    [
+     7,
+     "mine"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     9,
+     "mine"
+    ],
+    [
+     10,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 22,
+   "first_fire_round": 8,
+   "first_harvester_round": 14,
+   "first_turret_dist_own_core": 2.0,
+   "first_turret_kind": "launcher",
+   "first_turret_round": 1,
+   "harvesters_at_100": 1,
+   "harvesters_at_250": 1,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     68,
+     1
+    ]
+   ],
+   "harvesters_max": 1,
+   "launchers_built": 1,
+   "mines_built": 5,
+   "mines_triggered_total": 1,
+   "rounds": 69,
+   "spikes_built": 7,
+   "tle_turns": 0,
+   "turrets_built": 8,
+   "voltium_collected": 0
+  }
+ },
+ "game": 4,
+ "kind": "unrated",
+ "map": "fano",
+ "match_id": "8c7f93c8-e4d7-43d2-a9ca-db2d631f6b24",
+ "rounds": 69,
+ "seed": 1583349376,
+ "teams": {
+  "A": {
+   "team_id": "ea0d33c8-ca2b-497a-9be0-1837379eab1e",
+   "team_name": "Coreflood",
+   "version": 157
+  },
+  "B": {
+   "team_id": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+   "team_name": "we eat rocks",
+   "version": 394
+  }
+ },
+ "win_condition": "core_destroyed",
+ "winner_side": "A"
+}
