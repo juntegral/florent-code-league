@@ -1,0 +1,244 @@
+"""Per-unit map memory: terrain, buildings, symmetry candidates."""
+from fcode import Direction, EntityType, Environment
+
+DIRS = (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)
+DX = (0, 1, 0, -1)
+DY = (-1, 0, 1, 0)
+DIDX = {Direction.NORTH: 0, Direction.EAST: 1, Direction.SOUTH: 2, Direction.WEST: 3}
+
+ENV_UNKNOWN = 0
+ENV_EMPTY = 1
+ENV_WALL = 2
+ENV_TI = 3
+ENV_VOLT = 4
+ENV_VOID = 5
+
+ENVMAP = {Environment.EMPTY: 1, Environment.WALL: 2, Environment.ORE_TITANIUM: 3, Environment.ORE_VOLTIUM: 4}
+if hasattr(Environment, "VOID"):
+    ENVMAP[Environment.VOID] = 5
+
+K_CORE = 1
+K_CONV = 2
+K_SPLIT = 3
+K_HARV = 4
+K_BARR = 5
+K_TUR = 6
+K_MINE = 7
+K_OTHER = 8
+
+KINDMAP = {EntityType.CORE: 1, EntityType.CONVEYOR: 2, EntityType.SPLITTER: 3, EntityType.HARVESTER: 4,
+           EntityType.BARRIER: 5, EntityType.GUNNER: 6, EntityType.SENTINEL: 6, EntityType.LAUNCHER: 6,
+           EntityType.SPIKE: 6, EntityType.MINE: 7}
+
+
+class MapMem:
+    def __init__(self, ct):
+        self.W = ct.get_map_width()
+        self.H = ct.get_map_height()
+        n = self.W * self.H
+        self.N = n
+        self.env = [0] * n
+        self.bid = [0] * n
+        self.bkind = [0] * n
+        self.bteam = [0] * n      # 0 none, 1 mine, 2 enemy
+        self.bdir = [0] * n       # 0 none, 1..4 = DIRS index + 1 (conveyor, splitter)
+        self.pre = bytearray(n)   # 1 = terrain preset from the pit (not used for symmetry checks)
+        self.nb = [None] * n
+        self.reg = {}             # building id -> (tiles, kind, team, dir)
+        self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
+        self.conv = set()         # my conveyor tiles
+        self.me = ct.get_team()
+        self.cands = [1, 2, 3]    # symmetry candidates: 1 rotation, 2 left-right, 3 up-down
+        self.my_core = None
+        self.enemy_core = None
+        pit = ct.get_pit()
+        if pit is not None:
+            axis, at, width = pit
+            for k in range(at, at + width):
+                if axis == "x":
+                    for y in range(self.H):
+                        if 0 <= k < self.W:
+                            self.env[y * self.W + k] = 5
+                            self.pre[y * self.W + k] = 1
+                else:
+                    for x in range(self.W):
+                        if 0 <= k < self.H:
+                            self.env[k * self.W + x] = 5
+                            self.pre[k * self.W + x] = 1
+
+    # ---- geometry
+    def nbrs(self, i):
+        t = self.nb[i]
+        if t is None:
+            W = self.W
+            x = i % W
+            y = i // W
+            n = []
+            if y > 0:
+                n.append((i - W, 0))
+            if x < W - 1:
+                n.append((i + 1, 1))
+            if y < self.H - 1:
+                n.append((i + W, 2))
+            if x > 0:
+                n.append((i - 1, 3))
+            t = tuple(n)
+            self.nb[i] = t
+        return t
+
+    def step(self, i, d):
+        """Index of the tile one step from i in direction d (0..3), or -1 when off the map."""
+        W = self.W
+        x = i % W + DX[d]
+        y = i // W + DY[d]
+        if x < 0 or y < 0 or x >= W or y >= self.H:
+            return -1
+        return y * W + x
+
+    def dir_between(self, a, b):
+        """Direction index of the step from tile a to the adjacent tile b, or -1."""
+        W = self.W
+        dx = b % W - a % W
+        dy = b // W - a // W
+        if dx == 0 and dy == -1:
+            return 0
+        if dx == 1 and dy == 0:
+            return 1
+        if dx == 0 and dy == 1:
+            return 2
+        if dx == -1 and dy == 0:
+            return 3
+        return -1
+
+    # ---- symmetry
+    def partner_xy(self, c, x, y):
+        if c == 1:
+            return self.W - 1 - x, self.H - 1 - y
+        if c == 2:
+            return self.W - 1 - x, y
+        return x, self.H - 1 - y
+
+    def core_partner_xy(self, c, cx, cy):
+        """Top-left of the enemy 2x2 core when the symmetry is c."""
+        if c == 1:
+            return self.W - 2 - cx, self.H - 2 - cy
+        if c == 2:
+            return self.W - 2 - cx, cy
+        return cx, self.H - 2 - cy
+
+    def sym_code(self):
+        return self.cands[0] if len(self.cands) == 1 else 0
+
+    def enemy_guess(self, mycore):
+        if self.enemy_core is not None:
+            return self.enemy_core
+        if self.cands and mycore is not None:
+            return self.core_partner_xy(self.cands[0], mycore[0], mycore[1])
+        return None
+
+    def set_enemy_core(self, ex, ey):
+        self.enemy_core = (ex, ey)
+        if self.my_core is not None:
+            keep = [c for c in self.cands if self.core_partner_xy(c, self.my_core[0], self.my_core[1]) == (ex, ey)]
+            if keep:
+                self.cands = keep
+
+    # ---- buildings
+    def set_building(self, i, b, kind, team, d):
+        self.bid[i] = b
+        self.bkind[i] = kind
+        self.bteam[i] = team
+        self.bdir[i] = d
+        if kind == K_CONV and team == 1:
+            self.conv.add(i)
+        else:
+            self.conv.discard(i)
+
+    def clear_building(self, i):
+        self.bid[i] = 0
+        self.bkind[i] = 0
+        self.bteam[i] = 0
+        self.bdir[i] = 0
+        self.conv.discard(i)
+
+    # ---- sensing
+    def sense(self, ct):
+        """Update memory from what this unit sees. Returns (new_ores, new_enemy_core).
+        new_ores: list of (x, y, kind) newly seen free ore tiles, kind 0 titanium / 1 voltium."""
+        W = self.W
+        env = self.env
+        new_env = []
+        vis = []
+        for t in ct.get_nearby_tiles():
+            i = t.y * W + t.x
+            vis.append(i)
+            if env[i] == 0:
+                env[i] = ENVMAP.get(ct.get_tile_env(t), 1)
+                new_env.append(i)
+        ids = ct.get_nearby_buildings()
+        idset = set(ids)
+        new_enemy = None
+        bid_now = self.bid
+        for b in ids:
+            info = self.reg.get(b)
+            if info is not None:
+                # known building: put it back if its tile was cleared by mistake
+                t0 = info[0][0]
+                if bid_now[t0] != b:
+                    for t in info[0]:
+                        self.set_building(t, b, info[1], info[2], info[3])
+                continue
+            p = ct.get_position(b)
+            k = KINDMAP.get(ct.get_entity_type(b), K_OTHER)
+            team = 1 if ct.get_team(b) == self.me else 2
+            d = 0
+            if k == K_CONV or k == K_SPLIT:
+                d = DIDX.get(ct.get_direction(b), -1) + 1
+            if k == K_CORE:
+                tl = []
+                for dx in (0, 1):
+                    for dy in (0, 1):
+                        x = p.x + dx
+                        y = p.y + dy
+                        if x < self.W and y < self.H:
+                            self.set_building(y * W + x, b, k, team, 0)
+                            tl.append(y * W + x)
+                self.reg[b] = (tl, k, team, 0)
+                if team == 1:
+                    self.my_core = (p.x, p.y)
+                elif self.enemy_core is None:
+                    new_enemy = (p.x, p.y)
+                    self.set_enemy_core(p.x, p.y)
+            else:
+                self.set_building(p.y * W + p.x, b, k, team, d)
+                self.reg[b] = ([p.y * W + p.x], k, team, d)
+        bid = self.bid
+        bkind = self.bkind
+        for i in vis:
+            b = bid[i]
+            if b != 0 and b not in idset and bkind[i] != K_CORE:
+                if b > 0:
+                    self.lost.append((bkind[i], self.bteam[i], i))
+                self.clear_building(i)
+        # symmetry
+        if len(self.cands) > 1:
+            pre = self.pre
+            for i in new_env:
+                if pre[i]:
+                    continue
+                x = i % W
+                y = i // W
+                for c in list(self.cands):
+                    px, py = self.partner_xy(c, x, y)
+                    j = py * W + px
+                    if pre[j]:
+                        continue
+                    e2 = env[j]
+                    if e2 != 0 and e2 != env[i] and len(self.cands) > 1:
+                        self.cands.remove(c)
+        ores = []
+        for i in new_env:
+            e = env[i]
+            if (e == 3 or e == 4) and self.bkind[i] == 0:
+                ores.append((i % W, i // W, 0 if e == 3 else 1))
+        return ores, new_enemy
