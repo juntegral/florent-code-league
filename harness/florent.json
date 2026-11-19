@@ -1,0 +1,7 @@
+{
+  "run": ".venv/bin/fcode run {a} {b} maps/{map}.map26 --seed {seed} --tle 10 --mark 0 --json --replay {out}",
+  "maps": ["dev/dev_open12", "dev/dev_walls16", "dev/dev_big20"],
+  "seed_ranges": {"select": [1000, 1999], "confirm": [2000, 2999], "score": [3000, 3999]},
+  "result": {"from": "stdout", "kind": "json", "path": ["winner"], "table": {"A": "a", "B": "b", "None": "draw", "null": "draw", "draw": "draw", "Draw": "draw"}},
+  "timeout_s": 600
+}
