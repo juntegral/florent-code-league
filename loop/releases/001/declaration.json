@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "id": "001",
+ "kind": "release",
+ "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
+ "champion": "bots/v1",
+ "champion_sha256": "e37a63a6e1445b7442bf692b2f50f1791a24659ddf47fe923dc7e52ddc99443b",
+ "passes": 0,
+ "opponents": [
+  {
+   "name": "starter",
+   "path": "bots/starter"
+  },
+  {
+   "name": "rush",
+   "path": "bots/_probe/rush.py"
+  }
+ ],
+ "n_maps": 5,
+ "score_maps_sha256": "8f47464bee56ac556c47547d1e71f680fd990ff29cbbe60cdd03f7b921d7adcb",
+ "labels": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5"
+ ],
+ "seeds": [
+  7000,
+  7003
+ ],
+ "budget": "tle10",
+ "unit": "map:seed, pair = both seat assignments",
+ "min_detectable": "2.8 x SE"
+}
