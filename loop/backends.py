@@ -145,6 +145,8 @@ class CommandKit:
         res["ran"] = True
         res["ti"] = js.get(me + "_titanium_collected")
         res["buildings"] = js.get(me + "_buildings")
+        # a win by destroying the enemy core is no idle bot, whatever it collected or still stands (docs/rules-audit.md finding 1)
+        res["won_decisive"] = js.get("winner") == seat and js.get("win_condition") in ("core_destroyed", "resigned")
         v = parse_v1_stderr(se)
         res["exceptions"] = v["errors"] + se.count("Traceback (most recent call last)")
         res["tle"] = v["over10"] + v["interrupted"]

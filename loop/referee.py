@@ -299,9 +299,11 @@ def _health_flags(h, st):
     why = []
     if not h["ran"] and h.get("detail") != "timeout":
         why.append("exc" if h["exceptions"] else "no_result")
-    if h["ran"] and (h["ti"] is None or h["ti"] == 0):
+    # the idle checks (ti=0, bld<3) do not apply to a game the candidate won outright (core destroyed / resigned)
+    idle_ok = h["ran"] and h.get("won_decisive")
+    if h["ran"] and not idle_ok and (h["ti"] is None or h["ti"] == 0):
         why.append("ti=0")
-    if h["ran"] and (h["buildings"] is None or h["buildings"] < 3):
+    if h["ran"] and not idle_ok and (h["buildings"] is None or h["buildings"] < 3):
         why.append("bld<3")
     if h["exceptions"] and "exc" not in why:
         why.append("exc")

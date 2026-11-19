@@ -108,3 +108,17 @@ class TestTargetSameStrength(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHealthDecisiveWin(unittest.TestCase):
+    """docs/rules-audit.md finding 1: a core-kill win with nothing collected must not be flagged idle."""
+
+    def test_flags(self):
+        from loop import referee
+        st = {"tle_over10_max": 0}
+        base = {"ran": True, "ti": 0, "buildings": 1, "exceptions": 0, "tle": 0, "detail": ""}
+        self.assertEqual(referee._health_flags(dict(base), st), ["ti=0", "bld<3"])
+        self.assertEqual(referee._health_flags(dict(base, won_decisive=False), st), ["ti=0", "bld<3"])
+        self.assertEqual(referee._health_flags(dict(base, won_decisive=True), st), [])
+        # exceptions and time-outs are still flagged on a win
+        self.assertEqual(referee._health_flags(dict(base, won_decisive=True, exceptions=1), st), ["exc"])
