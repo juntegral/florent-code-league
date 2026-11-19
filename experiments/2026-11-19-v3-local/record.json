@@ -1,0 +1,21 @@
+{
+  "experiment": "2026-11-19-v3-local",
+  "what": "v3 = v2 stage A + stage B (voltium first, sentinel salvo, anti-turret gunners); local gates (a)-(e)",
+  "bot": "bots/v3 (entry main.py; gates run bots/v3/c_report.py = same config plus stderr CPU/error summary lines)",
+  "engine": "fcode 2.6.0 local, every game --tle 10 --json (rungames.py adds --mark 0 --replay <tmp>)",
+  "maps": "development pool maps senja oresund fano dovre hallands tjorn heimaey lofoten samso inari; sealed scoring maps and maps/bank not used",
+  "opponents": {
+    "bots/starter": "CLI starter bot",
+    "bots/v2/c_report.py": "v2 stage A (frozen)",
+    "bots/_probe/bench.py": "do-nothing opponent (its core idles)",
+    "bots/_probe/early_sentinel.py": "threat bot: one Voltium chain, 2-3 sentinels 4-5 tiles from our core (Coreflood/WER shape)",
+    "bots/_probe/spike_mine.py": "threat bot: home corner spikes, approach mines, forward spikes on our chains (WER/Merch shape)"
+  },
+  "files": {
+    "gates.sh": "the gate commands",
+    "rungames.py": "runs games in parallel; one JSON line per game (command, CLI result, replay summary incl. core HP minimum)",
+    "summarize.py": "gate verdicts from gate_*.jsonl -> gates.txt",
+    "probes.txt": "rules/run_probes.py (29 probes) and the new rules/probes/check_heal.py (R-HEAL-01)"
+  },
+  "results_file": "gates.txt"
+}

@@ -90,6 +90,22 @@ def gunner_spots(b, t, et):
     return out
 
 
+def walk_dist(b, pos, cap):
+    """Breadth-first walking distances from pos over tiles a builder can stand on (at most cap tiles)."""
+    from collections import deque
+    mem = b.mem
+    s0 = pos.y * b.W + pos.x
+    dist = {s0: 0}
+    dq = deque([s0])
+    while dq and len(dist) < cap:
+        u = dq.popleft()
+        for v, d in mem.nbrs(u):
+            if v not in dist and b.standable(v) and v not in mem.mines:
+                dist[v] = dist[u] + 1
+                dq.append(v)
+    return dist
+
+
 def defend(b, ct, r):
     """Returns True when the turn was used."""
     dc = b.cfg["defense"]
@@ -137,25 +153,45 @@ def defend(b, ct, r):
         b.ev("defend th=%s ngun=%d ammo=%d ti=%d spots=%d" % ([(z[0] % b.W, z[0] // b.W) for z in th], ngun, ammo, ti, len(spots)))
     if not spots:
         return False
+    # keep the spot chosen earlier while it is still a candidate (no switching back and forth)
+    keep = getattr(b, "def_target", None)
     best = None
-    bd = 0
-    for g, dr, kind in spots:
-        stand = [v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines]
-        if not stand:
-            continue
-        d = abs(g % b.W - pos.x) + abs(g // b.W - pos.y)
-        if best is None or d < bd:
-            best = (g, dr, kind, stand)
-            bd = d
+    if keep is not None:
+        for g, dr, kind in spots:
+            if g == keep[0] and kind == keep[2]:
+                stand = [v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines]
+                if stand:
+                    best = (g, dr, kind, stand)
     if best is None:
+        dist = walk_dist(b, pos, 400)
+        bd = 0
+        for g, dr, kind in spots:
+            stand = [v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines]
+            ds = [dist[v] for v in stand if dist.get(v) is not None]
+            if not ds:
+                continue
+            d = min(ds)
+            if best is None or d < bd:
+                best = (g, dr, kind, stand)
+                bd = d
+    if best is None:
+        b.def_target = None
         return False
+    b.def_target = best
     g, dr, kind, stand = best
     res = b.go(ct, set(stand), ("def", g))
+    if b.logon and r % 5 == 0:
+        b.ev("defend go %s to (%d,%d) kind=%s res=%s" % ((t % b.W, t // b.W), g % b.W, g // b.W, kind, res))
     if res == "nopath":
+        b.def_target = None
         return False
     if res != "here":
         return True
     P = Position(g % b.W, g // b.W)
+    b.def_fails = getattr(b, "def_fails", 0) + 1
+    if b.def_fails > 4:
+        b.def_fails = 0
+        b.def_target = None
     if kind == "g":
         if ct.get_global_resources() >= ct.get_gunner_cost() and ct.can_build_gunner(P, dr):
             ct.build_gunner(P, dr)

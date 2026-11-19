@@ -1,0 +1,6 @@
+$ .venv/bin/fcode run bots/v3/c_report.py bots/v2/c_report.py maps/inari.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone; max exec time per unit turn from the replay)
+{"replay": "/tmp/claude-0/solo.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 67582, "a_titanium_collected": 71130, "b_titanium": 67909, "b_titanium_collected": 71470, "a_units": 1, "a_buildings": 207, "b_units": 1, "b_buildings": 207}
+max_exec_us {'A': 3038, 'B': 1284} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode run bots/v2/c_report.py bots/v3/c_report.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone; max exec time per unit turn from the replay)
+{"replay": "/tmp/claude-0/solo.replay26", "winner": "B", "turns": 273, "win_condition": "core_destroyed", "resign_message": null, "a_titanium": 3873, "a_titanium_collected": 4310, "b_titanium": 1568, "b_titanium_collected": 2280, "a_units": 6, "a_buildings": 91, "b_units": 10, "b_buildings": 106}
+max_exec_us {'A': 808, 'B': 1861} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}

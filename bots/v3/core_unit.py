@@ -69,6 +69,11 @@ class CoreUnit:
         self.strike = strike.StrikeCtl(cfg, self.eco)
         self.volt_done = set()
         self.volt_blocked = set()
+        self.volt_last = 0
+        self.volt_last_r = 0
+        self.volt_retries = 0
+        self.ammo_spent = 0
+        self.last_ammo = 0
         self.script = None
         if self.eco and cfg["eco_mode"]["script"]:
             self.script = eco_script.match(self.W, self.H, (self.cx, self.cy), ct.get_pit())
@@ -183,6 +188,7 @@ class CoreUnit:
         # economy maps are watched too: a sentinel can shoot across a wide pit (docs/rules-audit.md, g8)
         if hp < ct.get_max_hp() or r < self.threat_until or r % 2 == 0:
             me = ct.get_team()
+            tur = []
             for b in ct.get_nearby_units():
                 if ct.get_team(b) == me:
                     continue
@@ -190,10 +196,8 @@ class CoreUnit:
                 if et == EntityType.SENTINEL or et == EntityType.GUNNER:
                     self.alarm_until = r + dc["alarm_hold"]
                     p = ct.get_position(b)
-                    near = True
-                    tx, ty = p.x, p.y
-                    tk = 1
-                    break
+                    tur.append((p.x, p.y))
+                    continue
                 if KINDMAP.get(et, 0) == 6 or et == EntityType.BUILDER_BOT:
                     p = ct.get_position(b)
                     if (hp < ct.get_max_hp() or r < self.threat_until) and \
@@ -201,6 +205,12 @@ class CoreUnit:
                         near = True
                         tx, ty = p.x, p.y
                         tk = 2
+            if tur:
+                # one enemy turret a round, in turn, so builders that cannot see it learn of it (S_ENEMY threat fields)
+                tur.sort()
+                tx, ty = tur[(r // 2) % len(tur)]
+                near = True
+                tk = 1
         self.alarm = 1 if (r < self.alarm_until or (near and tk == 2)) else 0
         self.tvalid = 1 if near else 0
         self.tx, self.ty = tx, ty
@@ -553,6 +563,24 @@ class CoreUnit:
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
 
+    def volt_retry(self, ct, r):
+        """No ammo coming in although Voltium was worked: chains get cut and blocked ores stay closed. Every 60 rounds
+        without any new Voltium (up to 3 times), the Voltium ores are opened again (econ "volt", da-5)."""
+        stock = 2 * ct.get_global_voltium() + ct.get_global_ammo() + self.ammo_spent
+        if stock > self.volt_last:
+            self.volt_last = stock
+            self.volt_last_r = r
+        if self.eco or not self.strike.on or r < 100 or r - self.volt_last_r < 60 or self.volt_retries >= 3:
+            return
+        self.volt_retries += 1
+        self.volt_last_r = r
+        self.volt_blocked = set()
+        self.volt_done = set()
+        for e in self.ores.values():
+            if e["kind"] == 1 and e["state"] == comms.ST_CLOSED:
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+
     def convert(self, ct):
         """All Voltium into ammo, once per turn (R-AMMO-01, doc:1713): nothing is lost by converting early."""
         v = ct.get_global_voltium()
@@ -570,7 +598,12 @@ class CoreUnit:
             el[k] += 1.0
         self.eload = el
         self.liveness(ct, r)
+        a = ct.get_global_ammo()
+        if a < self.last_ammo:
+            self.ammo_spent += self.last_ammo - a
         self.convert(ct)
+        self.last_ammo = ct.get_global_ammo()
+        self.volt_retry(ct, r)
         self.strike.step(self, ct, r)
         self.control(ct, r)
         self.assign(r)

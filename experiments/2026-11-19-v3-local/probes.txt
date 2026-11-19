@@ -1,0 +1,36 @@
+$ python3 -I -B rules/run_probes.py
+fcode: fcode, version 2.6.0
+PASS P01 [R-CORE-01 R-CORE-02 R-CORE-03 R-CORE-04 R-CORE-08 R-SCALE-01 R-SCALE-02 R-BLD-01 R-BLD-03 R-HAR-01 R-HAR-03 R-PASS-01 R-TIE-01 R-UNIT-01 R-UNIT-02]  (21 expectations)
+PASS P02 [R-VIS-01 R-ACT-01 R-DES-01 R-CNV-01 R-BLD-02 R-BLD-04 R-ATK-01 R-ATK-02 R-SCALE-03 R-MIN-05 R-TIE-02 R-CORE-08]  (21 expectations)
+PASS P03 [R-AMMO-01 R-GUN-01 R-TUR-01 R-TUR-02 R-SEN-01 R-SEN-02 R-ROT-01 R-TIE-02]  (14 expectations)
+PASS P04 [R-LAU-01 R-LAU-02 R-LAU-03 R-LAU-04 R-ATK-03 R-MIN-06 R-SPK-01 R-UNIT-01]  (21 expectations)
+PASS P05 [R-MAP-03 R-LAU-02 R-CLM-01]  (6 expectations)
+PASS P06 [R-MAP-02 R-MAP-03 R-PIT-03 R-PIT-05 R-CLM-01]  (6 expectations)
+PASS P07 [R-MAP-02 R-PIT-04]  (5 expectations)
+PASS P08 [R-PIT-01 R-PIT-02 R-MAP-03 R-CLM-01 R-CLM-02 R-CLM-03]  (5 expectations)
+PASS P09 [R-PIT-01 R-MAP-03]  (5 expectations)
+PASS P10 [R-PIT-02 R-MAP-03 R-CLM-03]  (4 expectations)
+PASS P11 [R-PIT-01 R-CLM-03]  (4 expectations)
+PASS P12 [R-CORE-05 R-EXC-01 R-CORE-08]  (10 expectations)
+PASS P13 [R-CORE-06 R-TIE-03]  (5 expectations)
+PASS P14 [R-SEN-01 R-SEN-02 R-TUR-01]  (7 expectations)
+PASS P15 [R-TUR-01]  (5 expectations)
+PASS P16 [R-HAR-04 R-CNV-02 R-CLM-04]  (4 expectations)
+PASS P17 [R-HAR-04 R-CLM-04]  (2 expectations)
+PASS P18 [R-CNV-03 R-CNV-04]  (2 expectations)
+PASS P19 [R-HAR-04 R-CLM-04]  (1 expectations)
+PASS P20 [R-MIN-01 R-MIN-02 R-MIN-03 R-MIN-04 R-API-01]  (9 expectations)
+PASS P21 [R-HAR-02 R-DES-01 R-TIE-01 R-CLM-05]  (6 expectations)
+PASS P22 [R-HAR-02 R-HAR-01 R-TIE-01]  (4 expectations)
+PASS P23 [R-CLM-05]  (1 expectations)
+PASS P24 [R-HAR-03]  (3 expectations)
+PASS P25 [R-MAP-01 R-STORE-01 R-STORE-02 R-STORE-03 R-CORE-07]  (8 expectations)
+PASS P26 [R-CPU-01 R-VIS-02 R-MOV-01 R-CORE-03 R-CORE-06 R-CORE-08]  (13 expectations)
+PASS P27 [R-CPU-02]  (2 expectations)
+PASS P28 [R-CPU-02]  (2 expectations)
+PASS P29 [R-CPU-02]  (2 expectations)
+games: 29  pass: 29  fail: 0
+$ python3 -I -B rules/probes/check_heal.py
+HP r=4 heal can=True hp_before=16 hp_after=20 ti_before=473 ti_after=472
+HP r=5 next round hp=20
+PASS heal [R-HEAL-01]

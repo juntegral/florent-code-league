@@ -27,6 +27,8 @@ class Builder:
         self.enemy = (0, 0, 0, 0, 0, 0, 0)
         self.ctrl = comms.unpack_ctrl(0)
         self.sq = comms.unpack_squad(0)
+        self.core_seen = {}
+        self.planning_volt = False
         self.squadc = Squad(self)
         self.eload_b = [0] * 8
         self.eidx = None
@@ -113,6 +115,22 @@ class Builder:
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
         self.ctrl = comms.unpack_ctrl(ct.read_store(comms.S_CTRL))
         self.sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
+        en = self.enemy
+        r0 = ct.get_current_round()
+        if en[5] and en[6] == 1:
+            # the core sees an enemy sentinel or gunner here (kind unknown to me: treated as a sentinel, no line)
+            ti = en[4] * self.W + en[3]
+            if 0 <= ti < self.mem.N:
+                if ti not in self.mem.eturrets:
+                    self.mem.eturrets[ti] = (EntityType.SENTINEL, None)
+                    self.mem.danger_dirty = True
+                self.core_seen[ti] = r0
+        # turrets known only from the core expire when the core stops reporting them
+        for ti in [t for t, rr in self.core_seen.items() if r0 - rr > 30]:
+            del self.core_seen[ti]
+            if ti in self.mem.eturrets and self.mem.bkind[ti] == 0:
+                del self.mem.eturrets[ti]
+                self.mem.danger_dirty = True
         self.eload_b = comms.unpack_loads(ct.read_store(comms.S_LOADS))
         if self.eidx is None and self.head[2]:
             self.eidx = {}
@@ -326,6 +344,9 @@ class Builder:
             self.path = path
         nxt = path[0]
         d = mem.dir_between(i, nxt)
+        if not self.eco and (mem.env[nxt] in (2, 5) or (mem.bkind[nxt] and mem.bkind[nxt] not in (K_CONV, K_SPLIT))):
+            self.path = None      # the path ran into a tile found blocked since it was made
+            return "blocked"
         if ct.can_move(DIRS[d]):
             sf = self.step_safe(ct, nxt)
             if sf == "wait" or sf == "clearing":
@@ -340,6 +361,13 @@ class Builder:
             return "moved"
         if ct.get_move_cooldown() > 0 or not ct.can_act():
             return "wait"
+        P = Position(nxt % W, nxt // W)
+        try:
+            bot = ct.get_tile_builder_bot_id(P)
+        except Exception:
+            bot = None
+        if not self.eco and bot is not None and ct.get_team(bot) == ct.get_team() and bot < ct.get_id():
+            return "wait"       # two of mine face each other: the higher id waits, the lower one goes round
         self.tmpb[nxt] = r + 3
         self.path = None
         return "blocked"
@@ -438,10 +466,13 @@ class Builder:
         return ld
 
     def line_ok(self, q, r):
-        """Can one more harvester feed the line through conveyor q (its entrance carries < line_cap harvesters)?"""
+        """Can one more harvester feed the line through conveyor q (its entrance carries < line_cap harvesters)?
+        A Voltium chain may join a full line: a share of a line's stacks still brings ammo, the only ammo there is."""
         ld = self.line_load(q, r)
         if ld is None:
             return False
+        if self.planning_volt:
+            return ld < 90
         return ld + 1.0 <= self.cfg["econ"]["line_cap"] + 1e-6
 
     def report_join(self, q, r, fresh, O):
@@ -490,7 +521,9 @@ class Builder:
         t["noscript"] = True
         t["replans"] += 1
         self.path = None
-        if t["replans"] > 5:
+        # unknown tiles are planned as open, so a far chain meets walls one by one: a Voltium chain (the only ammo) gets
+        # more tries
+        if t["replans"] > (15 if self.mem.env[t["O"]] == 4 else 5):
             self.finish(t, comms.R_BLOCKED)
 
     def plan(self, ct, t, r):
@@ -498,6 +531,7 @@ class Builder:
         O = t["O"]
         ec = self.cfg["econ"]
         has_h = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+        self.planning_volt = mem.env[O] == 4
         if self.script is not None and not t.get("noscript"):
             o = (O % self.W, O // self.W)
             ch = self.script["chains"].get(o)
@@ -1019,11 +1053,11 @@ class Builder:
         in_squad = self.num is not None and (self.sq["mask"] >> self.num) & 1 and phase >= comms.PH_GO
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
+        elif not in_squad and defend.defend(self, ct, r):
+            pass        # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif not self.emergency(ct):
             used = False
-            if not in_squad and defend.defend(self, ct, r):
-                used = True
-            elif self.num is not None and self.num in ctl["pulsers"]:
+            if self.num is not None and self.num in ctl["pulsers"]:
                 used = self.pulse(ct, r, ctl["pulsers"].index(self.num), ctl["pulse_on"])
             else:
                 self.pulse_h = None

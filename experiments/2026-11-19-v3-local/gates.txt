@@ -1,0 +1,100 @@
+== gate (a) health: v3 on 10 maps, both seats, vs bots/starter (gate_a) and vs v2 (gate_d)
+  games 60, failing 0
+== gate (b) core-kill round on the 8 combat maps
+  vs bench (do nothing)        games 16  core_destroyed by v3 16 (median round 147.0, range 95-264)  v3 core lost 0
+  vs v2 (seeds 1-2)            games 32  core_destroyed by v3 31 (median round 143, range 81-273)  v3 core lost 0
+    bench senja     seat A  core_destroyed round 122
+    bench senja     seat B  core_destroyed round 125
+    bench fano      seat A  core_destroyed round 101
+    bench fano      seat B  core_destroyed round 95
+    bench dovre     seat A  core_destroyed round 215
+    bench dovre     seat B  core_destroyed round 216
+    bench hallands  seat A  core_destroyed round 169
+    bench hallands  seat B  core_destroyed round 204
+    bench tjorn     seat A  core_destroyed round 129
+    bench tjorn     seat B  core_destroyed round 152
+    bench heimaey   seat A  core_destroyed round 130
+    bench heimaey   seat B  core_destroyed round 159
+    bench lofoten   seat A  core_destroyed round 174
+    bench lofoten   seat B  core_destroyed round 264
+    bench samso     seat A  core_destroyed round 112
+    bench samso     seat B  core_destroyed round 142
+== gate (c) threat bots on the 8 combat maps, both seats (wins, v3 core HP min / at end)
+    early_sentinel.py              senja     seat A WIN  core_destroyed round 123  v3 core HP min 500
+    early_sentinel.py              senja     seat B WIN  core_destroyed round 119  v3 core HP min 500
+    early_sentinel.py              fano      seat A WIN  core_destroyed round 139  v3 core HP min 222
+    early_sentinel.py              fano      seat B WIN  core_destroyed round 112  v3 core HP min 436
+    early_sentinel.py              dovre     seat A WIN  core_destroyed round 202  v3 core HP min 500
+    early_sentinel.py              dovre     seat B WIN  core_destroyed round 302  v3 core HP min 354
+    early_sentinel.py              hallands  seat A WIN  titanium_collected round 1000  v3 core HP min 428
+    early_sentinel.py              hallands  seat B WIN  core_destroyed round 209  v3 core HP min 500
+    early_sentinel.py              tjorn     seat A WIN  core_destroyed round 497  v3 core HP min 500
+    early_sentinel.py              tjorn     seat B WIN  core_destroyed round 258  v3 core HP min 312
+    early_sentinel.py              heimaey   seat A WIN  core_destroyed round 187  v3 core HP min 500
+    early_sentinel.py              heimaey   seat B WIN  core_destroyed round 324  v3 core HP min 368
+    early_sentinel.py              lofoten   seat A WIN  core_destroyed round 179  v3 core HP min 414
+    early_sentinel.py              lofoten   seat B WIN  core_destroyed round 275  v3 core HP min 500
+    early_sentinel.py              samso     seat A WIN  core_destroyed round 172  v3 core HP min 268
+    early_sentinel.py              samso     seat B WIN  core_destroyed round 331  v3 core HP min 172
+  bots/_probe/early_sentinel.py  wins 16 / 16, v3 core HP min: median 432.0, lowest 172
+    spike_mine.py                  senja     seat A WIN  core_destroyed round 127  v3 core HP min 500
+    spike_mine.py                  senja     seat B WIN  core_destroyed round 123  v3 core HP min 500
+    spike_mine.py                  fano      seat A WIN  core_destroyed round 177  v3 core HP min 500
+    spike_mine.py                  fano      seat B WIN  core_destroyed round 121  v3 core HP min 500
+    spike_mine.py                  dovre     seat A WIN  core_destroyed round 200  v3 core HP min 500
+    spike_mine.py                  dovre     seat B WIN  core_destroyed round 211  v3 core HP min 500
+    spike_mine.py                  hallands  seat A WIN  core_destroyed round 258  v3 core HP min 500
+    spike_mine.py                  hallands  seat B WIN  core_destroyed round 229  v3 core HP min 500
+    spike_mine.py                  tjorn     seat A WIN  core_destroyed round 157  v3 core HP min 500
+    spike_mine.py                  tjorn     seat B WIN  core_destroyed round 209  v3 core HP min 500
+    spike_mine.py                  heimaey   seat A WIN  core_destroyed round 255  v3 core HP min 500
+    spike_mine.py                  heimaey   seat B WIN  core_destroyed round 290  v3 core HP min 500
+    spike_mine.py                  lofoten   seat A WIN  titanium_collected round 1000  v3 core HP min 500
+    spike_mine.py                  lofoten   seat B WIN  core_destroyed round 323  v3 core HP min 500
+    spike_mine.py                  samso     seat A WIN  core_destroyed round 150  v3 core HP min 500
+    spike_mine.py                  samso     seat B WIN  core_destroyed round 240  v3 core HP min 500
+  bots/_probe/spike_mine.py      wins 16 / 16, v3 core HP min: median 500.0, lowest 500
+== gate (d) v3 vs v2, 10 maps, both seats, seeds 1-2
+  senja     s1 seat A WIN   core_destroyed      round  131  v3   1450  v2   1050
+  senja     s1 seat B WIN   core_destroyed      round  143  v3   1530  v2   1360
+  senja     s2 seat A WIN   core_destroyed      round  146  v3   1720  v2   1250
+  senja     s2 seat B WIN   core_destroyed      round  133  v3   1380  v2   1310
+  oresund   s1 seat A WIN   titanium_collected  round 1000  v3  24940  v2  24920
+  oresund   s1 seat B LOSS  titanium_collected  round 1000  v3  24920  v2  24940
+  oresund   s2 seat A WIN   titanium_collected  round 1000  v3  24940  v2  24920
+  oresund   s2 seat B LOSS  titanium_collected  round 1000  v3  24920  v2  24940
+  fano      s1 seat A WIN   core_destroyed      round   93  v3    510  v2    580
+  fano      s1 seat B WIN   core_destroyed      round   94  v3    540  v2    590
+  fano      s2 seat A WIN   core_destroyed      round   81  v3    500  v2    420
+  fano      s2 seat B WIN   core_destroyed      round   90  v3    560  v2    510
+  dovre     s1 seat A WIN   core_destroyed      round  193  v3   1440  v2   1400
+  dovre     s1 seat B WIN   core_destroyed      round  246  v3   1610  v2   2000
+  dovre     s2 seat A WIN   core_destroyed      round  222  v3   2000  v2   1770
+  dovre     s2 seat B WIN   core_destroyed      round  233  v3   2120  v2   1750
+  hallands  s1 seat A WIN   core_destroyed      round  174  v3   1200  v2   1100
+  hallands  s1 seat B WIN   core_destroyed      round  202  v3   1760  v2   1930
+  hallands  s2 seat A WIN   core_destroyed      round  212  v3   1540  v2   2000
+  hallands  s2 seat B WIN   core_destroyed      round  207  v3   1180  v2   2170
+  tjorn     s1 seat A WIN   core_destroyed      round  101  v3    130  v2    390
+  tjorn     s1 seat B WIN   core_destroyed      round  148  v3    760  v2    730
+  tjorn     s2 seat A WIN   core_destroyed      round  166  v3   1090  v2    940
+  tjorn     s2 seat B WIN   core_destroyed      round  132  v3    330  v2    580
+  heimaey   s1 seat A WIN   core_destroyed      round  112  v3    590  v2    510
+  heimaey   s1 seat B WIN   core_destroyed      round  126  v3    900  v2    900
+  heimaey   s2 seat A WIN   core_destroyed      round  121  v3    570  v2    540
+  heimaey   s2 seat B WIN   core_destroyed      round  119  v3    690  v2    890
+  lofoten   s1 seat A WIN   core_destroyed      round  197  v3   2180  v2   1720
+  lofoten   s1 seat B WIN   core_destroyed      round  273  v3   2280  v2   4310
+  lofoten   s2 seat A WIN   core_destroyed      round  201  v3   1990  v2   1870
+  lofoten   s2 seat B LOSS  titanium_collected  round 1000  v3  15480  v2  16850
+  samso     s1 seat A WIN   core_destroyed      round  108  v3    680  v2    780
+  samso     s1 seat B WIN   core_destroyed      round  136  v3   1510  v2   1050
+  samso     s2 seat A WIN   core_destroyed      round  139  v3   1380  v2   1730
+  samso     s2 seat B WIN   core_destroyed      round  157  v3   1850  v2   1480
+  inari     s1 seat A LOSS  titanium_collected  round 1000  v3  71180  v2  71470
+  inari     s1 seat B WIN   titanium_collected  round 1000  v3  71470  v2  71230
+  inari     s2 seat A LOSS  titanium_collected  round 1000  v3  71130  v2  71470
+  inari     s2 seat B WIN   titanium_collected  round 1000  v3  71470  v2  71180
+  v3 wins 35, losses 5
+== gate (e) CPU: max exec time of one v3 unit turn (replay exec_time_us), turns over 5 ms, timed-out turns
+  max 6857 us (('inari', 2, 'A', 'gate_d')), turns >= 5 ms: 2, timed out: 0, games 108

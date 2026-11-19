@@ -62,7 +62,7 @@ class StrikeCtl:
         volt = ct.get_global_voltium()
         stock = ammo // 2 + volt            # in Voltium
         if self.phase == comms.PH_PREP:
-            if r < self.next_try or not (core.eknown or core.mem.sym_code() or core.mem.cands):
+            if r < self.next_try:
                 return
             if stock < sc["depart_volt"]:
                 return

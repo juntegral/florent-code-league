@@ -13,7 +13,7 @@ DEFAULT = {
              # max_chain_far: chain limit for ore nearer the enemy core than mine (long chains there get cut)
              "line_cap": 4.0,                     # harvesters one entrance line may carry (10 Ti/round / 2.5)
              "voltium": "harvest"},               # voltium ore is posted (only the volt.harvesters nearest are worked)
-    "volt": {"harvesters": 2, "max_chain": 35, "first": True},
+    "volt": {"harvesters": 2, "max_chain": 60, "first": True},
     "mines": {"detect": True, "clear": True, "lay_home": 0, "lay_lane": 0},  # laying: not in stage A
     "strike": {"mode": "burst", "squad": 3, "guns": 6, "depart_volt": 60, "fire_volt": 140, "fire_ti": 420,
                "ring_min": 3, "ring_max": 5, "avoid_spike": True, "hold_fire": True, "reinforce": True,
