@@ -208,11 +208,12 @@ class CoreUnit:
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
         opens = sorted([e for e in self.ores.values() if e["state"] == comms.ST_OPEN], key=self.key)
         closed = [e for e in self.ores.values() if e["state"] == comms.ST_CLOSED]
-        sel = (claimed + opens + closed)[:comms.N_BOARD]
+        per = comms.board_per_slot(self.W, self.H)
+        sel = (claimed + opens + closed)[:comms.board_capacity(self.W, self.H)]
         vals = [0] * (comms.N_BOARD // 2)
         for k, e in enumerate(sel):
-            ent = comms.pack_entry(e["x"], e["y"], e["kind"], e["state"], e["asg"])
-            vals[k // 2] |= ent << (16 * (k % 2))
+            ent = comms.pack_entry(e["x"], e["y"], e["kind"], e["state"], e["asg"], self.W, self.H)
+            vals[k // per] |= ent << ((32 // per) * (k % per))
         for s in range(len(vals)):
             ct.write_store(comms.S_BOARD + s, vals[s] & comms.M32)
 

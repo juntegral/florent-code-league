@@ -94,12 +94,13 @@ class Builder:
         board = []
         bpos = set()
         bclosed = set()
+        per = comms.board_per_slot(self.W, self.H)
         for s in range(comms.S_BOARD, comms.S_BOARD + comms.N_BOARD // 2):
             v = ct.read_store(s)
-            for half in (0, 1):
-                e = (v >> (16 * half)) & 0xFFFF
+            for half in range(per):
+                e = (v >> ((32 // per) * half)) & ((1 << (32 // per)) - 1)
                 if e:
-                    x, y, kind, state, asg = comms.unpack_entry(e)
+                    x, y, kind, state, asg = comms.unpack_entry(e, self.W, self.H)
                     if state:
                         board.append((x, y, kind, state, asg))
                         bpos.add((x, y))
