@@ -1,0 +1,136 @@
+$ .venv/bin/fcode run bots/_probe/sandbox.py bots/_probe/sandbox.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26   # rep 0
+LAB r=0 A core id=1 first run; Player instances in this module: 1
+LAB r=0 A core id=1 spawned bot id=906681840 at (1, 1); unit count 2; next bot cost 36
+LAB r=0 B core id=2 first run; Player instances in this module: 1
+LAB r=0 B core id=2 spawned bot id=185254775 at (7, 7); unit count 2; next bot cost 36
+LAB r=1 A core id=1 spawned bot id=370780532 at (1, 2); unit count 3; next bot cost 42
+LAB r=1 B core id=2 spawned bot id=82106500 at (7, 8); unit count 3; next bot cost 42
+LAB r=1 A builder_bot id=906681840 first run; Player instances in this module: 1
+LAB r=1 B builder_bot id=185254775 first run; Player instances in this module: 1
+LAB r=2 A core id=1 spawned bot id=153334590 at (1, 3); unit count 4; next bot cost 48
+LAB r=2 B core id=2 spawned bot id=439589518 at (7, 9); unit count 4; next bot cost 48
+LAB r=2 A builder_bot id=370780532 first run; Player instances in this module: 1
+LAB r=2 B builder_bot id=82106500 first run; Player instances in this module: 1
+LAB r=3 A builder_bot id=906681840 busy loop, cpu_us=3711
+LAB r=3 A builder_bot id=906681840 busy loop, cpu_us=7359
+LAB r=3 B builder_bot id=185254775 busy loop, cpu_us=3916
+LAB r=3 B builder_bot id=185254775 busy loop, cpu_us=7909
+LAB r=3 A builder_bot id=370780532 busy loop, cpu_us=3947
+LAB r=3 A builder_bot id=370780532 busy loop, cpu_us=8022
+LAB r=3 B builder_bot id=82106500 busy loop, cpu_us=4349
+LAB r=3 B builder_bot id=82106500 busy loop, cpu_us=8733
+LAB r=3 A builder_bot id=153334590 first run; Player instances in this module: 1
+LAB r=3 A builder_bot id=153334590 busy loop, cpu_us=3410
+LAB r=3 A builder_bot id=153334590 busy loop, cpu_us=7554
+LAB r=3 B builder_bot id=439589518 first run; Player instances in this module: 1
+LAB r=3 B builder_bot id=439589518 busy loop, cpu_us=2855
+LAB r=3 B builder_bot id=439589518 busy loop, cpu_us=6175
+LAB r=3 B builder_bot id=439589518 busy loop, cpu_us=9505
+LAB r=4 A builder_bot id=906681840 the previous run() did not reach its end
+LAB r=4 B builder_bot id=185254775 the previous run() did not reach its end
+LAB r=4 A builder_bot id=370780532 the previous run() did not reach its end
+LAB r=4 B builder_bot id=82106500 the previous run() did not reach its end
+LAB r=4 A builder_bot id=153334590 the previous run() did not reach its end
+LAB r=4 B builder_bot id=439589518 the previous run() did not reach its end
+LAB r=5 A builder_bot id=906681840 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=906681840 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=185254775 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=185254775 off-map query raised GameError: Position out of vision range
+LAB r=5 A builder_bot id=370780532 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=370780532 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=82106500 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=82106500 off-map query raised GameError: Position out of vision range
+LAB r=5 A builder_bot id=153334590 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=153334590 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=439589518 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=439589518 off-map query raised GameError: Position out of vision range
+LAB r=7 A builder_bot id=906681840 raising an uncaught ValueError now
+LAB r=7 A builder_bot id=370780532 raising an uncaught ValueError now
+LAB r=7 B builder_bot id=82106500 raising an uncaught ValueError now
+LAB r=7 A builder_bot id=153334590 raising an uncaught ValueError now
+LAB r=7 B builder_bot id=439589518 raising an uncaught ValueError now
+LAB r=8 B builder_bot id=185254775 still running
+LAB r=9 B builder_bot id=185254775 still running
+LAB r=12 A core id=1 unit count at round 12: 1
+LAB r=12 B core id=2 unit count at round 12: 2
+{"winner": "A", "turns": 13, "win_condition": "coinflip", "resign_message": "done", "a_titanium": 422, "a_titanium_collected": 0, "b_titanium": 422, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 0, "b_units": 1, "b_buildings": 0}   # wall 1.209 s; tracebacks on stderr: 5
+$ .venv/bin/fcode run bots/_probe/sandbox.py bots/_probe/sandbox.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26   # rep 1
+LAB r=0 A core id=1 spawned bot id=906681840 at (1, 1); unit count 2; next bot cost 36
+LAB r=0 B core id=2 spawned bot id=185254775 at (7, 7); unit count 2; next bot cost 36
+LAB r=1 A core id=1 spawned bot id=370780532 at (1, 2); unit count 3; next bot cost 42
+LAB r=1 B core id=2 spawned bot id=82106500 at (7, 8); unit count 3; next bot cost 42
+LAB r=2 A core id=1 spawned bot id=153334590 at (1, 3); unit count 4; next bot cost 48
+LAB r=2 B core id=2 spawned bot id=439589518 at (7, 9); unit count 4; next bot cost 48
+{"winner": "A", "turns": 13, "win_condition": "coinflip", "resign_message": "done", "a_titanium": 422, "a_titanium_collected": 0, "b_titanium": 422, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 0, "b_units": 1, "b_buildings": 0}   # wall 1.046 s; tracebacks on stderr: 5
+$ .venv/bin/fcode run bots/_probe/sandbox.py bots/_probe/sandbox.py maps/dev/dev_open12.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26   # rep 0
+LAB r=0 A core id=1 first run; Player instances in this module: 1
+LAB r=0 A core id=1 spawned bot id=72230980 at (1, 1); unit count 2; next bot cost 36
+LAB r=0 B core id=2 first run; Player instances in this module: 1
+LAB r=0 B core id=2 spawned bot id=210014715 at (7, 7); unit count 2; next bot cost 36
+LAB r=1 A core id=1 spawned bot id=426236834 at (1, 2); unit count 3; next bot cost 42
+LAB r=1 B core id=2 spawned bot id=431450616 at (7, 8); unit count 3; next bot cost 42
+LAB r=1 A builder_bot id=72230980 first run; Player instances in this module: 1
+LAB r=1 B builder_bot id=210014715 first run; Player instances in this module: 1
+LAB r=2 A core id=1 spawned bot id=533320909 at (1, 3); unit count 4; next bot cost 48
+LAB r=2 B core id=2 spawned bot id=243580310 at (7, 9); unit count 4; next bot cost 48
+LAB r=2 A builder_bot id=426236834 first run; Player instances in this module: 1
+LAB r=2 B builder_bot id=431450616 first run; Player instances in this module: 1
+LAB r=3 A builder_bot id=72230980 busy loop, cpu_us=3102
+LAB r=3 A builder_bot id=72230980 busy loop, cpu_us=6109
+LAB r=3 A builder_bot id=72230980 busy loop, cpu_us=8241
+LAB r=3 A builder_bot id=72230980 busy loop, cpu_us=10395
+LAB r=3 B builder_bot id=210014715 busy loop, cpu_us=2151
+LAB r=3 B builder_bot id=210014715 busy loop, cpu_us=4815
+LAB r=3 B builder_bot id=210014715 busy loop, cpu_us=7427
+LAB r=3 B builder_bot id=210014715 busy loop, cpu_us=9635
+LAB r=3 A builder_bot id=426236834 busy loop, cpu_us=2167
+LAB r=3 A builder_bot id=426236834 busy loop, cpu_us=4466
+LAB r=3 A builder_bot id=426236834 busy loop, cpu_us=6534
+LAB r=3 A builder_bot id=426236834 busy loop, cpu_us=9357
+LAB r=3 B builder_bot id=431450616 busy loop, cpu_us=4095
+LAB r=3 B builder_bot id=431450616 busy loop, cpu_us=8228
+LAB r=3 A builder_bot id=533320909 first run; Player instances in this module: 1
+LAB r=3 A builder_bot id=533320909 busy loop, cpu_us=4129
+LAB r=3 A builder_bot id=533320909 busy loop, cpu_us=8361
+LAB r=3 B builder_bot id=243580310 first run; Player instances in this module: 1
+LAB r=3 B builder_bot id=243580310 busy loop, cpu_us=3421
+LAB r=3 B builder_bot id=243580310 busy loop, cpu_us=7614
+LAB r=4 A builder_bot id=72230980 the previous run() did not reach its end
+LAB r=4 B builder_bot id=210014715 the previous run() did not reach its end
+LAB r=4 A builder_bot id=426236834 the previous run() did not reach its end
+LAB r=4 B builder_bot id=431450616 the previous run() did not reach its end
+LAB r=4 A builder_bot id=533320909 the previous run() did not reach its end
+LAB r=4 B builder_bot id=243580310 the previous run() did not reach its end
+LAB r=5 A builder_bot id=72230980 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=72230980 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=210014715 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=210014715 off-map query raised GameError: Position out of vision range
+LAB r=5 A builder_bot id=426236834 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=426236834 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=431450616 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=431450616 off-map query raised GameError: Position out of vision range
+LAB r=5 A builder_bot id=533320909 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 A builder_bot id=533320909 off-map query raised GameError: Position out of bounds
+LAB r=5 B builder_bot id=243580310 diagonal move raised GameError: Cannot move diagonally: builder bots move only in cardinal directions (N/E/S/W)
+LAB r=5 B builder_bot id=243580310 off-map query raised GameError: Position out of vision range
+LAB r=7 A builder_bot id=72230980 raising an uncaught ValueError now
+LAB r=7 A builder_bot id=426236834 raising an uncaught ValueError now
+LAB r=7 B builder_bot id=431450616 raising an uncaught ValueError now
+LAB r=7 B builder_bot id=243580310 raising an uncaught ValueError now
+LAB r=8 B builder_bot id=210014715 still running
+LAB r=8 A builder_bot id=533320909 still running
+LAB r=9 B builder_bot id=210014715 still running
+LAB r=9 A builder_bot id=533320909 still running
+LAB r=12 A core id=1 unit count at round 12: 2
+LAB r=12 B core id=2 unit count at round 12: 2
+{"winner": "B", "turns": 13, "win_condition": "coinflip", "resign_message": "done", "a_titanium": 422, "a_titanium_collected": 0, "b_titanium": 422, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 0, "b_units": 1, "b_buildings": 0}   # wall 0.898 s; tracebacks on stderr: 4
+SUMMARY bot ids seed 1 run 1 == seed 1 run 2: True; seed 1 == seed 2: False
+VALIDATOR except_BaseException: exit=12 Both bots failed validation: A=ValueError: <bot>/main.py:5: `BaseException` is not an allowed exception type, B=ValueError: <bot>/main.py:5: `BaseException` is not an allowed exception type
+VALIDATOR bare_except: exit=12 Both bots failed validation: A=ValueError: <bot>/main.py:5: bare `except:` is not allowed; use a specific exception type, B=ValueError: <bot>/main.py:5: bare `except:` is not allowed; use a specific exception type
+VALIDATOR finally_block: exit=12 Both bots failed validation: A=ValueError: <bot>/main.py:6: `finally` blocks are not allowed, B=ValueError: <bot>/main.py:6: `finally` blocks are not allowed
+VALIDATOR except_Exception: exit=0 {"winner": "A", "turns": 2, "win_condition": "coinflip", "resign_message": "x", "a_titanium": 500, "a_titanium_collected": 0, "b_titanium": 500, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 0, "b_units": 0, "b_buildings": 0}
+VALIDATOR valid main.py + an unimported sibling file with `finally`: exit=12 Both bots failed validation: A=ValueError: <bot>/unused_sibling.py:5: `finally` blocks are not allowed, B=ValueError: <bot>/unused_sibling.py:5: `finally` blocks are not allowed
+$ .venv/bin/fcode run <scratch>/cand <scratch>/cand/c_alt.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+CANDIDATE LAB settings seen by team A {'name': 'default', 'n': 5}
+CANDIDATE LAB settings seen by team B {'name': 'alt', 'n': 7}
+CANDIDATE exit=0

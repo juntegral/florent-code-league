@@ -1,0 +1,250 @@
+{
+ "date": "2026-11-19",
+ "fcode_version": "fcode, version 2.6.0",
+ "machine": {
+  "cpus": 4
+ },
+ "replays_kept": false,
+ "measurements": {
+  "m0_check_probe": {
+   "what": "probe bot wraps an unchanged copy of the starter (run on demand; prints sha256)",
+   "script": "experiments/2026-11-19-env/m0_check_probe.py",
+   "output": "experiments/2026-11-19-env/m0_check_probe.txt",
+   "summary": [],
+   "commands_recorded": 0,
+   "exit_lines": 0
+  },
+  "m1_walltime": {
+   "what": "wall time of one starter-vs-starter game, 1 and 4 processes",
+   "script": "experiments/2026-11-19-env/m1_walltime.py",
+   "output": "experiments/2026-11-19-env/m1_walltime.txt",
+   "summary": [
+    "SUMMARY procs=1 map=dev_open12 n=4 wall_s mean=9.34 min=5.68 max=10.84",
+    "SUMMARY procs=1 map=dev_walls16 n=4 wall_s mean=4.82 min=4.46 max=5.24",
+    "SUMMARY procs=1 map=dev_big20 n=4 wall_s mean=4.64 min=4.38 max=5.26",
+    "SUMMARY procs=1 failed_commands=0",
+    "SUMMARY procs=4 map=dev_open12 n=4 wall_s mean=9.59 min=5.42 max=13.26",
+    "SUMMARY procs=4 map=dev_walls16 n=4 wall_s mean=5.28 min=5.00 max=5.52",
+    "SUMMARY procs=4 map=dev_big20 n=4 wall_s mean=4.19 min=3.71 max=4.81",
+    "SUMMARY procs=4 failed_commands=0"
+   ],
+   "commands_recorded": 24,
+   "exit_lines": 0
+  },
+  "m2_determinism": {
+   "what": "same map and seed repeated: starter vs seeded copy, --tle 10 vs 0",
+   "script": "experiments/2026-11-19-env/m2_determinism.py",
+   "output": "experiments/2026-11-19-env/m2_determinism.txt",
+   "summary": [
+    "SUMMARY cell=starter_tle10_seed1 map=dev_open12 runs=5 distinct_results=5 winners=BBBAA collected(A,B)=[(5060, 7200), (3700, 3710), (3300, 8200), (4960, 4920), (6190, 2820)]",
+    "SUMMARY cell=starter_tle10_seed1 map=dev_walls16 runs=5 distinct_results=5 winners=BAABA collected(A,B)=[(2470, 4300), (7270, 7220), (7320, 7200), (2470, 4840), (7340, 4860)]",
+    "SUMMARY cell=starter_tle10_seed1 map=dev_big20 runs=5 distinct_results=5 winners=AAABA collected(A,B)=[(2430, 0), (2430, 0), (2430, 2220), (0, 0), (2420, 0)]",
+    "SUMMARY cell=starter_tle0_seed1 map=dev_open12 runs=5 distinct_results=5 winners=AAABA collected(A,B)=[(4950, 4790), (4950, 2250), (2480, 0), (2380, 2740), (6030, 3810)]",
+    "SUMMARY cell=starter_tle0_seed1 map=dev_walls16 runs=5 distinct_results=5 winners=ABBAB collected(A,B)=[(2480, 2230), (4940, 7060), (4580, 7280), (4860, 0), (4920, 6890)]",
+    "SUMMARY cell=starter_tle0_seed1 map=dev_big20 runs=5 distinct_results=5 winners=BBBBA collected(A,B)=[(4860, 6920), (2400, 4540), (0, 0), (0, 0), (7210, 0)]",
+    "SUMMARY cell=seeded_tle0_seed1 map=dev_open12 runs=5 distinct_results=1 winners=BBBBB collected(A,B)=[(2450, 4880), (2450, 4880), (2450, 4880), (2450, 4880), (2450, 4880)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle0_seed1 map=dev_walls16 runs=5 distinct_results=1 winners=BBBBB collected(A,B)=[(2310, 4630), (2310, 4630), (2310, 4630), (2310, 4630), (2310, 4630)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle0_seed1 map=dev_big20 runs=5 distinct_results=1 winners=AAAAA collected(A,B)=[(2440, 0), (2440, 0), (2440, 0), (2440, 0), (2440, 0)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed1 map=dev_open12 runs=5 distinct_results=1 winners=BBBBB collected(A,B)=[(2450, 4880), (2450, 4880), (2450, 4880), (2450, 4880), (2450, 4880)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed1 map=dev_walls16 runs=5 distinct_results=1 winners=BBBBB collected(A,B)=[(2310, 4630), (2310, 4630), (2310, 4630), (2310, 4630), (2310, 4630)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed1 map=dev_big20 runs=5 distinct_results=1 winners=AAAAA collected(A,B)=[(2440, 0), (2440, 0), (2440, 0), (2440, 0), (2440, 0)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed2 map=dev_open12 runs=2 distinct_results=1 winners=BB collected(A,B)=[(2680, 4660), (2680, 4660)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed2 map=dev_walls16 runs=2 distinct_results=1 winners=BB collected(A,B)=[(2310, 4630), (2310, 4630)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY cell=seeded_tle10_seed2 map=dev_big20 runs=2 distinct_results=1 winners=AA collected(A,B)=[(2440, 0), (2440, 0)] interrupted_turns=0 turns_over_8ms=0",
+    "SUMMARY failed_commands=0"
+   ],
+   "commands_recorded": 66,
+   "exit_lines": 0
+  },
+  "m3_side_bias": {
+   "what": "A/B side bias of starter-vs-starter on the first 3 maps, 24 seeds",
+   "script": "experiments/2026-11-19-env/m3_side_bias.py",
+   "output": "experiments/2026-11-19-env/m3_side_bias.txt",
+   "summary": [
+    "SUMMARY map=dev_open12 n=24 A_wins=19 B_wins=5 other=0 A_rate=0.792 wilson95=[0.595,0.908] win_conditions={\"core_destroyed\": 1, \"titanium_collected\": 23}",
+    "SUMMARY map=dev_open12 collected_A_minus_B mean=2367 sd=2502 | collected per side mean=4452 sd=1926 min=0 max=7880 sides_with_zero=1/48",
+    "SUMMARY map=dev_walls16 n=24 A_wins=18 B_wins=6 other=0 A_rate=0.750 wilson95=[0.551,0.880] win_conditions={\"titanium_collected\": 24}",
+    "SUMMARY map=dev_walls16 collected_A_minus_B mean=1924 sd=2876 | collected per side mean=3468 sd=2358 min=0 max=7320 sides_with_zero=10/48",
+    "SUMMARY map=dev_big20 n=24 A_wins=19 B_wins=5 other=0 A_rate=0.792 wilson95=[0.595,0.908] win_conditions={\"harvesters\": 2, \"titanium_collected\": 22}",
+    "SUMMARY map=dev_big20 collected_A_minus_B mean=1288 sd=1684 | collected per side mean=1928 sd=1601 min=0 max=4900 sides_with_zero=16/48",
+    "SUMMARY map=ALL n=72 A_wins=56 B_wins=16 other=0 A_rate=0.778 wilson95=[0.669,0.858] win_conditions={\"core_destroyed\": 1, \"harvesters\": 2, \"titanium_collected\": 69}",
+    "SUMMARY map=ALL collected_A_minus_B mean=1860 sd=2446 | collected per side mean=3283 sd=2241 min=0 max=7880 sides_with_zero=27/144",
+    "SUMMARY failed_commands=0"
+   ],
+   "commands_recorded": 72,
+   "exit_lines": 0
+  },
+  "m4_cpu": {
+   "what": "CPU per unit turn of the starter (probe copy), interruptions",
+   "script": "experiments/2026-11-19-env/m4_cpu.py",
+   "output": "experiments/2026-11-19-env/m4_cpu.txt",
+   "summary": [
+    "SUMMARY procs=1 map=ALL type=builder_bot units=119 turns=117743 mean_us=203 max_us=2379 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=ALL type=core units=24 turns=24000 mean_us=57 max_us=491 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=ALL type=gunner units=86 turns=72906 mean_us=5 max_us=287 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=ALL type=spike units=1 turns=944 mean_us=3 max_us=37 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_big20 type=builder_bot units=40 turns=39880 mean_us=191 max_us=731 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_big20 type=core units=8 turns=8000 mean_us=47 max_us=218 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_big20 type=gunner units=5 turns=4232 mean_us=5 max_us=39 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_open12 type=builder_bot units=39 turns=37983 mean_us=228 max_us=1452 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_open12 type=core units=8 turns=8000 mean_us=73 max_us=293 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_open12 type=gunner units=44 turns=35507 mean_us=5 max_us=287 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_open12 type=spike units=1 turns=944 mean_us=3 max_us=37 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_walls16 type=builder_bot units=40 turns=39880 mean_us=190 max_us=2379 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_walls16 type=core units=8 turns=8000 mean_us=52 max_us=491 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 map=dev_walls16 type=gunner units=37 turns=33167 mean_us=5 max_us=96 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=1 failed_commands=0",
+    "SUMMARY procs=4 map=ALL type=builder_bot units=120 turns=118940 mean_us=221 max_us=4321 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=ALL type=core units=24 turns=24000 mean_us=61 max_us=663 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=ALL type=gunner units=88 turns=79426 mean_us=5 max_us=159 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_big20 type=builder_bot units=40 turns=39880 mean_us=220 max_us=1547 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_big20 type=core units=8 turns=8000 mean_us=52 max_us=663 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_big20 type=gunner units=12 turns=9626 mean_us=6 max_us=82 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_open12 type=builder_bot units=40 turns=39180 mean_us=232 max_us=1921 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_open12 type=core units=8 turns=8000 mean_us=71 max_us=592 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_open12 type=gunner units=43 turns=39197 mean_us=5 max_us=159 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_walls16 type=builder_bot units=40 turns=39880 mean_us=212 max_us=4321 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_walls16 type=core units=8 turns=8000 mean_us=58 max_us=504 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 map=dev_walls16 type=gunner units=33 turns=30603 mean_us=5 max_us=140 over5ms=0 over8ms=0 over10ms=0 interrupted=0",
+    "SUMMARY procs=4 failed_commands=0"
+   ],
+   "commands_recorded": 24,
+   "exit_lines": 0
+  },
+  "m5_rules": {
+   "what": "rule checks with scripted bots (chain, steal, misc)",
+   "script": "experiments/2026-11-19-env/m5_rules.py",
+   "output": "experiments/2026-11-19-env/m5_rules.txt",
+   "summary": [],
+   "commands_recorded": 3,
+   "exit_lines": 0
+  },
+  "m6_rush": {
+   "what": "builder-bot-only core rush vs the starter",
+   "script": "experiments/2026-11-19-env/m6_rush.py",
+   "output": "experiments/2026-11-19-env/m6_rush.txt",
+   "summary": [
+    "SUMMARY K=4 map=dev_open12 games=8 rush_wins=4 by_core_destroyed=4 kill_turn median=394.0 min=130 max=594 rush_bot_max_cpu_us=1134",
+    "SUMMARY K=4 map=dev_walls16 games=8 rush_wins=7 by_core_destroyed=7 kill_turn median=603 min=141 max=970 rush_bot_max_cpu_us=789",
+    "SUMMARY K=4 map=dev_big20 games=8 rush_wins=7 by_core_destroyed=7 kill_turn median=151 min=109 max=538 rush_bot_max_cpu_us=1107",
+    "SUMMARY K=6 map=dev_open12 games=8 rush_wins=6 by_core_destroyed=6 kill_turn median=360.0 min=110 max=518 rush_bot_max_cpu_us=2501",
+    "SUMMARY K=6 map=dev_walls16 games=8 rush_wins=5 by_core_destroyed=5 kill_turn median=555 min=110 max=602 rush_bot_max_cpu_us=2308",
+    "SUMMARY K=6 map=dev_big20 games=8 rush_wins=8 by_core_destroyed=8 kill_turn median=115.0 min=109 max=151 rush_bot_max_cpu_us=1477",
+    "SUMMARY failed_commands=0 games_with_tracebacks=0"
+   ],
+   "commands_recorded": 48,
+   "exit_lines": 0
+  },
+  "m7_seed_effect": {
+   "what": "effect of --seed on games between deterministic bots",
+   "script": "experiments/2026-11-19-env/m7_seed_effect.py",
+   "output": "experiments/2026-11-19-env/m7_seed_effect.txt",
+   "summary": [
+    "SUMMARY map=dev_open12 seeds=12 distinct_results=2 winners_by_seed=BBBBBBBBBBBB seed_groups=[[1, 3, 4, 6, 9, 12], [2, 5, 7, 8, 10, 11]]",
+    "SUMMARY map=dev_walls16 seeds=12 distinct_results=1 winners_by_seed=BBBBBBBBBBBB seed_groups=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]",
+    "SUMMARY map=dev_big20 seeds=12 distinct_results=1 winners_by_seed=AAAAAAAAAAAA seed_groups=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]",
+    "SUMMARY failed_commands=0"
+   ],
+   "commands_recorded": 36,
+   "exit_lines": 0
+  },
+  "m8_pairs": {
+   "what": "pair noise, pairs needed, compute time (arithmetic)",
+   "script": "experiments/2026-11-19-env/m8_pairs.py",
+   "output": "experiments/2026-11-19-env/m8_pairs.txt",
+   "summary": [],
+   "commands_recorded": 0,
+   "exit_lines": 0
+  },
+  "m9_new_maps": {
+   "what": "the 26 generated maps load, play, and match the generator manifest",
+   "script": "experiments/2026-11-19-env/m9_new_maps.py",
+   "output": "experiments/2026-11-19-env/m9_new_maps.txt",
+   "summary": [
+    "SUMMARY starter games: 26 failed=0 wall_s mean=5.45 max=7.02",
+    "SUMMARY wall_s by map area (area, wall_s, map): [[64, 4.65, \"gen_rot_8x8\"], [100, 5.186, \"gen_mx_10x10\"], [144, 3.575, \"gen_my_12x12\"], [144, 5.073, \"gen_mx_12x12\"], [144, 5.623, \"gen_rot_12x12\"], [160, 5.875, \"gen_rot_16x10\"], [196, 5.542, \"gen_rot_14x14\"], [240, 6.055, \"gen_rot_12x20\"], [256, 5.249, \"gen_rot_16x16\"], [256, 5.456, \"gen_my_16x16\"], [256, 6.99, \"gen_mx_16x16\"], [324, 4.599, \"gen_my_18x18\"], [336, 4.52, \"gen_my_24x14\"], [336, 5.674, \"gen_rot_24x14\"], [336, 6.325, \"gen_mx_24x14\"], [400, 4.519, \"gen_rot_20x20\"], [400, 4.588, \"gen_mx_20x20\"], [400, 5.032, \"gen_my_20x20\"], [576, 5.888, \"gen_my_24x24\"], [576, 6.042, \"gen_rot_24x24\"], [576, 7.024, \"gen_mx_24x24\"], [600, 4.868, \"gen_mx_20x30\"], [600, 5.002, \"gen_mx_30x20\"], [600, 6.244, \"gen_rot_30x20\"], [600, 6.429, \"gen_my_30x20\"], [900, 5.703, \"gen_my_30x30\"]]",
+    "SUMMARY core position mismatches=0 of 26",
+    "SUMMARY failed_commands=0"
+   ],
+   "commands_recorded": 26,
+   "exit_lines": 0
+  },
+  "m10_side_bias_gen": {
+   "what": "side bias of starter-vs-starter on the 26 generated maps",
+   "script": "experiments/2026-11-19-env/m10_side_bias_gen.py",
+   "output": "experiments/2026-11-19-env/m10_side_bias_gen.txt",
+   "summary": [
+    "SUMMARY sym=rot n=40 A_wins=16 A_rate=0.400 wilson95=[0.263,0.554] win_conditions={\"core_destroyed\": 1, \"harvesters\": 2, \"titanium_collected\": 35, \"titanium_stored\": 2}",
+    "SUMMARY sym=mx n=32 A_wins=15 A_rate=0.469 wilson95=[0.309,0.636] win_conditions={\"harvesters\": 2, \"titanium_collected\": 30}",
+    "SUMMARY sym=my n=32 A_wins=17 A_rate=0.531 wilson95=[0.364,0.691] win_conditions={\"harvesters\": 1, \"titanium_collected\": 29, \"titanium_stored\": 2}",
+    "SUMMARY sym=ALL n=104 A_wins=48 A_rate=0.462 wilson95=[0.369,0.557] win_conditions={\"core_destroyed\": 1, \"harvesters\": 5, \"titanium_collected\": 94, \"titanium_stored\": 4}",
+    "SUMMARY maps by number of A wins out of 4: {\"0\": 7, \"1\": 4, \"2\": 7, \"3\": 2, \"4\": 6}",
+    "SUMMARY per map A wins: {\"gen_mx_10x10\": 4, \"gen_mx_12x12\": 2, \"gen_mx_16x16\": 1, \"gen_mx_20x20\": 2, \"gen_mx_20x30\": 0, \"gen_mx_24x14\": 3, \"gen_mx_24x24\": 1, \"gen_mx_30x20\": 2, \"gen_my_12x12\": 2, \"gen_my_16x16\": 2, \"gen_my_18x18\": 4, \"gen_my_20x20\": 2, \"gen_my_24x14\": 4, \"gen_my_24x24\": 3, \"gen_my_30x20\": 0, \"gen_my_30x30\": 0, \"gen_rot_12x12\": 0, \"gen_rot_12x20\": 1, \"gen_rot_14x14\": 1, \"gen_rot_16x10\": 0, \"gen_rot_16x16\": 0, \"gen_rot_20x20\": 0, \"gen_rot_24x14\": 4, \"gen_rot_24x24\": 4, \"gen_rot_30x20\": 2, \"gen_rot_8x8\": 4}",
+    "SUMMARY wall_s per game mean=5.38 max=12.33 -> 44.6 games/minute at 4 processes",
+    "SUMMARY failed_commands=0"
+   ],
+   "commands_recorded": 104,
+   "exit_lines": 0
+  },
+  "m11_map_split": {
+   "what": "select / confirm / score split of the 29 dev maps",
+   "script": "experiments/2026-11-19-env/m11_map_split.py",
+   "output": "experiments/2026-11-19-env/m11_map_split.txt",
+   "summary": [],
+   "commands_recorded": 0,
+   "exit_lines": 0
+  },
+  "m12_api_cost": {
+   "what": "CPU cost of sensing calls and of a full-grid search",
+   "script": "experiments/2026-11-19-env/m12_api_cost.py",
+   "output": "experiments/2026-11-19-env/m12_api_cost.txt",
+   "summary": [
+    "SUMMARY map=dev_open12 bfs_dict full-grid cost us: max=135 min=109 n=6",
+    "SUMMARY map=dev_open12 bfs_flat full-grid cost us: max=68 min=51 n=6",
+    "SUMMARY map=dev_open12 env_all us: max=67 min=32 n=4",
+    "SUMMARY map=dev_open12 building_id_all us: max=71 min=31 n=4",
+    "SUMMARY map=dev_open12 bot_id_all us: max=64 min=28 n=4",
+    "SUMMARY map=dev_open12 read_store x16 us: max=16 min=10 n=4",
+    "SUMMARY map=dev_open12 can_move x4 us: max=17 min=5 n=4",
+    "SUMMARY map=dev_open12 can_build x8 us: max=92 min=20 n=4",
+    "SUMMARY map=dev_open12 get_nearby_tiles us: max=30 min=17 n=4",
+    "SUMMARY map=dev_big20 bfs_dict full-grid cost us: max=240 min=192 n=6",
+    "SUMMARY map=dev_big20 bfs_flat full-grid cost us: max=215 min=124 n=6",
+    "SUMMARY map=dev_big20 env_all us: max=46 min=23 n=4",
+    "SUMMARY map=dev_big20 building_id_all us: max=56 min=25 n=4",
+    "SUMMARY map=dev_big20 bot_id_all us: max=43 min=21 n=4",
+    "SUMMARY map=dev_big20 read_store x16 us: max=10 min=7 n=4",
+    "SUMMARY map=dev_big20 can_move x4 us: max=12 min=5 n=4",
+    "SUMMARY map=dev_big20 can_build x8 us: max=31 min=16 n=4",
+    "SUMMARY map=dev_big20 get_nearby_tiles us: max=20 min=10 n=4",
+    "SUMMARY map=gen_my_30x30 bfs_dict full-grid cost us: max=792 min=646 n=6",
+    "SUMMARY map=gen_my_30x30 bfs_flat full-grid cost us: max=426 min=306 n=6",
+    "SUMMARY map=gen_my_30x30 env_all us: max=71 min=62 n=4",
+    "SUMMARY map=gen_my_30x30 building_id_all us: max=83 min=60 n=4",
+    "SUMMARY map=gen_my_30x30 bot_id_all us: max=59 min=49 n=4",
+    "SUMMARY map=gen_my_30x30 read_store x16 us: max=13 min=9 n=4",
+    "SUMMARY map=gen_my_30x30 can_move x4 us: max=16 min=6 n=4",
+    "SUMMARY map=gen_my_30x30 can_build x8 us: max=41 min=23 n=4",
+    "SUMMARY map=gen_my_30x30 get_nearby_tiles us: max=166 min=28 n=4"
+   ],
+   "commands_recorded": 3,
+   "exit_lines": 0
+  },
+  "m13_sandbox": {
+   "what": "bot runtime: no shared state between units, first run after spawn, ids per seed, time-limit interruption, validator",
+   "script": "experiments/2026-11-19-env/m13_sandbox.py",
+   "output": "experiments/2026-11-19-env/m13_sandbox.txt",
+   "summary": [
+    "SUMMARY bot ids seed 1 run 1 == seed 1 run 2: True; seed 1 == seed 2: False"
+   ],
+   "commands_recorded": 4,
+   "exit_lines": 0
+  }
+ },
+ "exit_lines_total": 0,
+ "notes": [
+  "m1_walltime.txt is the second run of the script; the first run's output was overwritten when the script was rerun after _lib.py stopped printing the replay path. The first run's 4-process means were higher (not kept).",
+  "m5_rules.txt is the run after the misc scenario was added and logging was trimmed; chain and steal results are from this run.",
+  "Map-level measurements (m3, m9, m10) used the starter bot only; no candidate bot has been measured on any map yet."
+ ]
+}

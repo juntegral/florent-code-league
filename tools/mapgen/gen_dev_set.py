@@ -9,9 +9,13 @@ per team, titanium ore about area/45 per side, 1-2 voltium ore per side near the
 wall segments 0-12% of the area. A map is kept only if every ore and the enemy core are reachable
 on foot from the core. Deterministic: random.Random(GEN_SEED).
 
-Usage (from an empty work folder; PNGs and a manifest are written there):
-  python3 <repo>/tools/mapgen/gen_dev_set.py OUT_DIR
-then convert with conv.js (see the header of this folder's README) and copy *.map26 to maps/dev/.
+Usage (OUT_DIR is a scratch folder; PNGs, ASCII pictures and manifest.json are written there):
+  python3 tools/mapgen/gen_dev_set.py OUT_DIR
+Convert to .map26 with the official map editor, as the first three maps were made:
+  (cd .venv/lib/python3.13/site-packages/fcode/data/visualiser && python3 -m http.server 8765 --bind 127.0.0.1 &)
+  (cd OUT_DIR && NODE_PATH=/opt/node-tools/node_modules node <repo>/tools/mapgen/conv.js $(ls *.png | sed 's/\.png$//'))
+then copy OUT_DIR/*.map26 to maps/dev/, manifest.json to tools/mapgen/gen_dev_set.manifest.json and the
+*.txt pictures to tools/mapgen/gen_dev_set_ascii/. Checked by experiments/2026-11-19-env/m9_new_maps.py.
 """
 import json
 import os

@@ -90,12 +90,12 @@ def sec_passive():
     print("== passive income ==")
     rate = v("PASSIVE_AMOUNT") / v("PASSIVE_INTERVAL")
     print(f"  rate = {v('PASSIVE_AMOUNT')}/{v('PASSIVE_INTERVAL')} = {rate} Ti/round (:1326)")
-    lo = (v("ROUNDS") - 1) // v("PASSIVE_INTERVAL")
     hi = v("ROUNDS") // v("PASSIVE_INTERVAL")
-    print(f"  payouts in {v('ROUNDS')} rounds: {lo} or {hi} depending on whether the end of the last round pays"
-          f" -> {lo * v('PASSIVE_AMOUNT')} or {hi * v('PASSIVE_AMOUNT')} Ti; with the start {v('START_TI')}:"
-          f" {v('START_TI') + lo * v('PASSIVE_AMOUNT')} or {v('START_TI') + hi * v('PASSIVE_AMOUNT')} Ti to spend with no harvester")
-    print("  the doc does not say which; experiments/2026-11-19-env/m5_rules.txt has the observed payout rounds")
+    print(f"  payouts in {v('ROUNDS')} rounds: {hi} -> {hi * v('PASSIVE_AMOUNT')} Ti; with the start {v('START_TI')}: "
+          f"{v('START_TI') + hi * v('PASSIVE_AMOUNT')} Ti to spend with no harvester")
+    print("  observed (the doc gives only the rate): the balance rises at the start of rounds 4, 8, 12, ... and once more")
+    print("  after the last round. experiments/2026-11-19-env/m5_rules.txt LAB=misc: final 2918 = 500 - 82 spent")
+    print("  (bots 30+36, mine 8, conveyor 4, barrier 4) + 2500, and 'titanium collected' stayed 0 -> passive is not 'collected'")
 
 
 def sec_bots():

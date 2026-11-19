@@ -1,0 +1,93 @@
+$ .venv/bin/fcode run bots/_probe/bench.py bots/_probe/bench.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=2 A sense tiles=33 get_nearby_tiles=25us env_all=37us building_id_all=32us bot_id_all=32us nearby_buildings(1)+3getters=16us
+LAB r=2 B sense tiles=69 get_nearby_tiles=30us env_all=64us building_id_all=63us bot_id_all=62us nearby_buildings(1)+3getters=10us
+LAB r=3 A sense tiles=33 get_nearby_tiles=17us env_all=32us building_id_all=31us bot_id_all=28us nearby_buildings(1)+3getters=9us
+LAB r=3 B sense tiles=69 get_nearby_tiles=28us env_all=67us building_id_all=71us bot_id_all=64us nearby_buildings(1)+3getters=11us
+LAB r=4 A read_store x16=16us can_move x4=17us can_build x8=92us
+LAB r=4 B read_store x16=11us can_move x4=11us can_build x8=34us
+LAB r=5 A read_store x16=11us can_move x4=7us can_build x8=24us
+LAB r=5 B read_store x16=10us can_move x4=5us can_build x8=20us
+LAB r=6 A bfs_dict full grid 12x12 visited=144 cost=135us
+LAB r=6 B bfs_dict full grid 12x12 visited=144 cost=133us
+LAB r=7 A bfs_dict full grid 12x12 visited=144 cost=134us
+LAB r=7 B bfs_dict full grid 12x12 visited=144 cost=109us
+LAB r=8 A bfs_dict full grid 12x12 visited=144 cost=113us
+LAB r=8 B bfs_dict full grid 12x12 visited=144 cost=109us
+LAB r=9 A bfs_flat full grid 12x12 visited=144 cost=68us
+LAB r=9 B bfs_flat full grid 12x12 visited=144 cost=59us
+LAB r=10 A bfs_flat full grid 12x12 visited=144 cost=52us
+LAB r=10 B bfs_flat full grid 12x12 visited=144 cost=52us
+LAB r=11 A bfs_flat full grid 12x12 visited=144 cost=54us
+LAB r=11 B bfs_flat full grid 12x12 visited=144 cost=51us
+{"winner": "A", "turns": 1000, "win_condition": "coinflip", "resign_message": null, "a_titanium": 2970, "a_titanium_collected": 0, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 1, "b_buildings": 1}   # wall 0.892 s
+SUMMARY map=dev_open12 bfs_dict full-grid cost us: max=135 min=109 n=6
+SUMMARY map=dev_open12 bfs_flat full-grid cost us: max=68 min=51 n=6
+SUMMARY map=dev_open12 env_all us: max=67 min=32 n=4
+SUMMARY map=dev_open12 building_id_all us: max=71 min=31 n=4
+SUMMARY map=dev_open12 bot_id_all us: max=64 min=28 n=4
+SUMMARY map=dev_open12 read_store x16 us: max=16 min=10 n=4
+SUMMARY map=dev_open12 can_move x4 us: max=17 min=5 n=4
+SUMMARY map=dev_open12 can_build x8 us: max=92 min=20 n=4
+SUMMARY map=dev_open12 get_nearby_tiles us: max=30 min=17 n=4
+$ .venv/bin/fcode run bots/_probe/bench.py bots/_probe/bench.py maps/dev/dev_big20.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=2 A sense tiles=33 get_nearby_tiles=15us env_all=26us building_id_all=25us bot_id_all=22us nearby_buildings(1)+3getters=11us
+LAB r=2 B sense tiles=69 get_nearby_tiles=20us env_all=46us building_id_all=44us bot_id_all=42us nearby_buildings(1)+3getters=7us
+LAB r=3 A sense tiles=33 get_nearby_tiles=10us env_all=23us building_id_all=56us bot_id_all=21us nearby_buildings(1)+3getters=8us
+LAB r=3 B sense tiles=69 get_nearby_tiles=15us env_all=45us building_id_all=50us bot_id_all=43us nearby_buildings(1)+3getters=6us
+LAB r=4 A read_store x16=10us can_move x4=12us can_build x8=31us
+LAB r=4 B read_store x16=7us can_move x4=8us can_build x8=21us
+LAB r=5 A read_store x16=8us can_move x4=5us can_build x8=17us
+LAB r=5 B read_store x16=8us can_move x4=5us can_build x8=16us
+LAB r=6 A bfs_dict full grid 20x20 visited=400 cost=240us
+LAB r=6 B bfs_dict full grid 20x20 visited=400 cost=235us
+LAB r=7 A bfs_dict full grid 20x20 visited=400 cost=227us
+LAB r=7 B bfs_dict full grid 20x20 visited=400 cost=201us
+LAB r=8 A bfs_dict full grid 20x20 visited=400 cost=193us
+LAB r=8 B bfs_dict full grid 20x20 visited=400 cost=192us
+LAB r=9 A bfs_flat full grid 20x20 visited=400 cost=215us
+LAB r=9 B bfs_flat full grid 20x20 visited=400 cost=132us
+LAB r=10 A bfs_flat full grid 20x20 visited=400 cost=124us
+LAB r=10 B bfs_flat full grid 20x20 visited=400 cost=150us
+LAB r=11 A bfs_flat full grid 20x20 visited=400 cost=130us
+LAB r=11 B bfs_flat full grid 20x20 visited=400 cost=127us
+{"winner": "A", "turns": 1000, "win_condition": "coinflip", "resign_message": null, "a_titanium": 2970, "a_titanium_collected": 0, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 1, "b_buildings": 1}   # wall 0.685 s
+SUMMARY map=dev_big20 bfs_dict full-grid cost us: max=240 min=192 n=6
+SUMMARY map=dev_big20 bfs_flat full-grid cost us: max=215 min=124 n=6
+SUMMARY map=dev_big20 env_all us: max=46 min=23 n=4
+SUMMARY map=dev_big20 building_id_all us: max=56 min=25 n=4
+SUMMARY map=dev_big20 bot_id_all us: max=43 min=21 n=4
+SUMMARY map=dev_big20 read_store x16 us: max=10 min=7 n=4
+SUMMARY map=dev_big20 can_move x4 us: max=12 min=5 n=4
+SUMMARY map=dev_big20 can_build x8 us: max=31 min=16 n=4
+SUMMARY map=dev_big20 get_nearby_tiles us: max=20 min=10 n=4
+$ .venv/bin/fcode run bots/_probe/bench.py bots/_probe/bench.py maps/dev/gen_my_30x30.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=2 A sense tiles=69 get_nearby_tiles=34us env_all=65us building_id_all=60us bot_id_all=55us nearby_buildings(1)+3getters=15us
+LAB r=2 B sense tiles=69 get_nearby_tiles=166us env_all=71us building_id_all=71us bot_id_all=49us nearby_buildings(1)+3getters=15us
+LAB r=3 A sense tiles=69 get_nearby_tiles=30us env_all=64us building_id_all=83us bot_id_all=59us nearby_buildings(1)+3getters=13us
+LAB r=3 B sense tiles=69 get_nearby_tiles=28us env_all=62us building_id_all=63us bot_id_all=59us nearby_buildings(1)+3getters=12us
+LAB r=4 A read_store x16=13us can_move x4=16us can_build x8=41us
+LAB r=4 B read_store x16=9us can_move x4=9us can_build x8=30us
+LAB r=5 A read_store x16=10us can_move x4=7us can_build x8=23us
+LAB r=5 B read_store x16=11us can_move x4=6us can_build x8=25us
+LAB r=6 A bfs_dict full grid 30x30 visited=900 cost=792us
+LAB r=6 B bfs_dict full grid 30x30 visited=900 cost=646us
+LAB r=7 A bfs_dict full grid 30x30 visited=900 cost=699us
+LAB r=7 B bfs_dict full grid 30x30 visited=900 cost=704us
+LAB r=8 A bfs_dict full grid 30x30 visited=900 cost=675us
+LAB r=8 B bfs_dict full grid 30x30 visited=900 cost=668us
+LAB r=9 A bfs_flat full grid 30x30 visited=900 cost=424us
+LAB r=9 B bfs_flat full grid 30x30 visited=900 cost=398us
+LAB r=10 A bfs_flat full grid 30x30 visited=900 cost=380us
+LAB r=10 B bfs_flat full grid 30x30 visited=900 cost=306us
+LAB r=11 A bfs_flat full grid 30x30 visited=900 cost=426us
+LAB r=11 B bfs_flat full grid 30x30 visited=900 cost=322us
+{"winner": "A", "turns": 1000, "win_condition": "coinflip", "resign_message": null, "a_titanium": 2970, "a_titanium_collected": 0, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 1, "b_buildings": 1}   # wall 0.772 s
+SUMMARY map=gen_my_30x30 bfs_dict full-grid cost us: max=792 min=646 n=6
+SUMMARY map=gen_my_30x30 bfs_flat full-grid cost us: max=426 min=306 n=6
+SUMMARY map=gen_my_30x30 env_all us: max=71 min=62 n=4
+SUMMARY map=gen_my_30x30 building_id_all us: max=83 min=60 n=4
+SUMMARY map=gen_my_30x30 bot_id_all us: max=59 min=49 n=4
+SUMMARY map=gen_my_30x30 read_store x16 us: max=13 min=9 n=4
+SUMMARY map=gen_my_30x30 can_move x4 us: max=16 min=6 n=4
+SUMMARY map=gen_my_30x30 can_build x8 us: max=41 min=23 n=4
+SUMMARY map=gen_my_30x30 get_nearby_tiles us: max=166 min=28 n=4

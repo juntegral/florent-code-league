@@ -1,0 +1,8 @@
+select: n=10 area min=64 median=336 max=600 symmetry={"mx": 4, "my": 1, "rot": 5}
+   gen_rot_8x8 gen_mx_12x12 gen_rot_16x10 dev_walls16 gen_rot_16x16 gen_my_24x14 gen_mx_20x20 gen_mx_24x24 gen_mx_20x30 gen_rot_30x20
+confirm: n=10 area min=100 median=336 max=900 symmetry={"mx": 3, "my": 5, "rot": 2}
+   gen_mx_10x10 gen_my_12x12 gen_rot_14x14 gen_mx_16x16 gen_my_18x18 gen_rot_24x14 gen_my_20x20 gen_my_24x24 gen_mx_30x20 gen_my_30x30
+score: n=9 area min=144 median=336 max=600 symmetry={"mx": 1, "my": 2, "rot": 6}
+   dev_open12 gen_rot_12x12 gen_rot_12x20 gen_my_16x16 gen_mx_24x14 dev_big20 gen_rot_20x20 gen_rot_24x24 gen_my_30x20
+overlap between sets: 0
+wrote map_split.json and florent.dev29.proposed.json

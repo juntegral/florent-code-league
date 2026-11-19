@@ -14,10 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FCODE = os.path.join(ROOT, ".venv", "bin", "fcode")
-SCRATCH = os.environ.get(
-    "FLORENT_SCRATCH",
-    "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent",
-)
+# replays are written here and deleted after each match; set FLORENT_SCRATCH to choose the folder
+SCRATCH = os.environ.get("FLORENT_SCRATCH") or os.path.join(tempfile.gettempdir(), "florent-scratch")
 MAPS = ["dev_open12", "dev_walls16", "dev_big20"]
 
 

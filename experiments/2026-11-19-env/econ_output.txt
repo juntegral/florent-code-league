@@ -1,0 +1,200 @@
+== constants (value, docs/florent-docs.md line) ==
+  ROUNDS                 1000   :813
+  START_TI                500   :1683
+  PASSIVE_AMOUNT           10   :1326
+  PASSIVE_INTERVAL          4   :1326
+  STACK                    10   :1159
+  UNIT_CAP                 50   :866
+  CORE_HP                 500   :897
+  BOT_HP                   40   :958
+  BOT_COST                 30   :958
+  BOT_ATTACK_DMG            2   :1016
+  BOT_ATTACK_COST           2   :1016
+  HEAL_HP                   4   :1028
+  HEAL_COST                 1   :1028
+  GUNNER_HP                25   :1080
+  GUNNER_COST              20   :1080
+  GUNNER_DMG                7   :1080
+  GUNNER_AMMO               4   :1080
+  GUNNER_RELOAD             1   :1080
+  GUNNER_R2                13   :1080
+  SENTINEL_HP              40   :1090
+  SENTINEL_COST            30   :1090
+  SENTINEL_DMG             18   :1090
+  SENTINEL_AMMO            10   :1090
+  SENTINEL_RELOAD           2   :1090
+  SENTINEL_R2              32   :1090
+  LAUNCHER_HP              30   :1100
+  LAUNCHER_COST            20   :1100
+  LAUNCHER_THROW_R2        26   :1100
+  SPIKE_HP                 40   :1119
+  SPIKE_COST               20   :1119
+  SPIKE_DMG                12   :1119
+  SPIKE_RELOAD              4   :1119
+  CONVEYOR_HP              20   :1376
+  CONVEYOR_COST             3   :1169
+  SPLITTER_HP              20   :1376
+  SPLITTER_COST             6   :1183
+  HARVESTER_HP             30   :1219
+  HARVESTER_COST           20   :1219
+  HARVESTER_OUT            10   :1219
+  HARVESTER_INTERVAL        4   :1219
+  BARRIER_HP               30   :1259
+  BARRIER_COST              3   :1259
+  MINE_HP                   5   :1276
+  MINE_COST                 6   :1276
+  MINE_DMG                 40   :1276
+  AMMO_PER_VOLTIUM          2   :917
+  ROTATE_COST              10   :1147
+  scale increments per build (:1334, mine :1276): {'conveyor': 0.01, 'splitter': 0.01, 'barrier': 0.01, 'mine': 0.01, 'harvester': 0.05, 'launcher': 0.1, 'spike': 0.1, 'bot': 0.2, 'gunner': 0.2, 'sentinel': 0.2}
+  cost = floor(scale * base) (:1688)
+
+== passive income ==
+  rate = 10/4 = 2.5 Ti/round (:1326)
+  payouts in 1000 rounds: 250 -> 2500 Ti; with the start 500: 3000 Ti to spend with no harvester
+  observed (the doc gives only the rate): the balance rises at the start of rounds 4, 8, 12, ... and once more
+  after the last round. experiments/2026-11-19-env/m5_rules.txt LAB=misc: final 2918 = 500 - 82 spent
+  (bots 30+36, mine 8, conveyor 4, barrier 4) + 2500, and 'titanium collected' stayed 0 -> passive is not 'collected'
+
+== builder bot cost by count (each bot +20% scale, :1334) ==
+  n  cost_of_nth  cumulative  scale_after%  left_of_500
+   1          30          30          120          470
+   2          36          66          140          434
+   3          42         108          160          392
+   4          48         156          180          344
+   5          54         210          200          290
+   6          60         270          220          230
+   7          66         336          240          164
+   8          72         408          260           92
+   9          78         486          280           14
+  10          84         570          300          -70
+  11          90         660          320         -160
+  12          96         756          340         -256
+  (scale also multiplies every later harvester, conveyor and turret)
+
+== harvester payback (Ti harvester, delivered to the core) ==
+  output 10 per 4 rounds = 2.5 Ti/round (:1219); first stack on the build round (:1223)
+  cost of (1 harvester + L conveyors) at a given scale, and rounds of its own output to repay it
+  (conveyor +1% each is applied while laying the chain; the harvester is bought first)
+  scale%   L=0          L=2          L=5          L=10         L=20
+    100     20Ti/   8r    26Ti/  11r    35Ti/  14r    50Ti/  20r    80Ti/  32r
+    120     24Ti/  10r    30Ti/  12r    39Ti/  16r    55Ti/  22r    95Ti/  38r
+    160     32Ti/  13r    40Ti/  16r    55Ti/  22r    80Ti/  32r   130Ti/  52r
+    200     40Ti/  16r    52Ti/  21r    70Ti/  28r   100Ti/  40r   160Ti/  64r
+    260     52Ti/  21r    66Ti/  27r    90Ti/  36r   130Ti/  52r   210Ti/  84r
+    300     60Ti/  24r    78Ti/  32r   105Ti/  42r   150Ti/  60r   240Ti/  96r
+    400     80Ti/  32r   104Ti/  42r   140Ti/  56r   200Ti/  80r   320Ti/ 128r
+    600    120Ti/  48r   156Ti/  63r   210Ti/  84r   300Ti/ 120r   480Ti/ 192r
+  transport delay: one tile per round per stack (:1159) -> a chain of L conveyors delays arrival by about L rounds [model: one hop per round]
+  value of one connected harvester from round t to the end, in 'titanium collected' (tiebreak 1, :813):
+    connected at round  20:    2450 Ti
+    connected at round  50:    2375 Ti
+    connected at round 100:    2250 Ti
+    connected at round 200:    2000 Ti
+    connected at round 400:    1500 Ti
+    connected at round 700:     750 Ti
+    connected at round 900:     250 Ti
+  a conveyor carries one stack per round (:1169) and a harvester makes one per 4 rounds, so one trunk conveyor line can carry 4 harvesters [model: no blocking]
+
+== is one more builder bot worth it? [model] ==
+  cost of the k-th bot = its price + 20% on everything bought after it.
+  break-even = rounds of ONE harvester's output that repay it; the bot is worth it if it
+  connects one harvester that many rounds earlier (or connects one that would not be connected).
+  k   price  +20% of later spend S=200  S=500   break-even rounds (S=200 / S=500)
+   1     30                      70     130       28 /   52
+   2     36                      76     136       30 /   54
+   3     42                      82     142       33 /   57
+   4     48                      88     148       35 /   59
+   5     54                      94     154       38 /   62
+   6     60                     100     160       40 /   64
+   7     66                     106     166       42 /   66
+   8     72                     112     172       45 /   69
+   9     78                     118     178       47 /   71
+  10     84                     124     184       50 /   74
+  'later spend at base prices' S is an input, not a rule: 200 = about 5 harvesters with short chains, 500 = a larger build
+
+== damage, cost and time to destroy ==
+  builder bot attack: 2 damage for 2 Ti per action, buildings only, orthogonally adjacent (:1016)
+  target        HP   bot-hits  Ti   rounds with 1/2/4/8 bots
+  conveyor      20       10    20  10/5/3/2
+  mine           5        3     6  3/2/1/1
+  gunner        25       13    26  13/7/4/2
+  harvester     30       15    30  15/8/4/2
+  barrier       30       15    30  15/8/4/2
+  launcher      30       15    30  15/8/4/2
+  sentinel      40       20    40  20/10/5/3
+  spike         40       20    40  20/10/5/3
+  core         500      250   500  250/125/63/32
+  the 2x2 core has 8 orthogonally adjacent tiles (2 per side) -> at most 8 bots hit it at once: 16 damage/round, 32 rounds
+  heal: 4 HP for 1 Ti per action (:1028) -> one healer cancels 2 attackers at 1/4 of their Ti; healers need the same 8 tiles (or tiles next to the damaged building)
+  attackers a, healers h on the 8 core tiles: net core damage/round = 2a - 4h
+    a=1: h=0:250r  h=1:never  h=2:never  h=3:never  h=4:never  h=5:never  h=6:never  h=7:never
+    a=2: h=0:125r  h=1:never  h=2:never  h=3:never  h=4:never  h=5:never  h=6:never
+    a=3: h=0:84r  h=1:250r  h=2:never  h=3:never  h=4:never  h=5:never
+    a=4: h=0:63r  h=1:125r  h=2:never  h=3:never  h=4:never
+    a=5: h=0:50r  h=1:84r  h=2:250r  h=3:never
+    a=6: h=0:42r  h=1:63r  h=2:125r
+    a=7: h=0:36r  h=1:50r
+    a=8: h=0:32r
+  turrets (ammo comes only from Voltium, 2 ammo per Voltium, :917; a Voltium harvester gives 2.5 V/round = 5 ammo/round):
+    gunner    7.0 dmg/round at  4.0 ammo/round = 2.00 Voltium/round; 1.75 dmg/ammo; shots to kill a bot 6 (24 ammo), the core 72 (288 ammo, 72 rounds for one turret, 58 rounds of one Voltium harvester)
+    sentinel  9.0 dmg/round at  5.0 ammo/round = 2.50 Voltium/round; 1.80 dmg/ammo; shots to kill a bot 3 (30 ammo), the core 28 (280 ammo, 56 rounds for one turret, 56 rounds of one Voltium harvester)
+    spike    12 to every enemy on its 8 neighbours every 4 rounds, no ammo (:1119): 3.0 dmg/round per target; a bot dies on strike 4, i.e. 12 rounds after the first strike; in that time the bot deals at most 26 damage
+    mine     40 damage once to the first enemy bot arriving (:1276) = one full-health bot for 6 Ti base (bot 30 Ti base, +20% scale)
+  cost-to-kill ratios at base prices (defender's building cost vs attacker's Ti to destroy it with bots):
+    conveyor   build   3 Ti   destroy  20 Ti and  10 bot-rounds
+    harvester  build  20 Ti   destroy  30 Ti and  15 bot-rounds
+    barrier    build   3 Ti   destroy  30 Ti and  15 bot-rounds
+    spike      build  20 Ti   destroy  40 Ti and  20 bot-rounds
+    gunner     build  20 Ti   destroy  26 Ti and  13 bot-rounds
+    sentinel   build  30 Ti   destroy  40 Ti and  20 bot-rounds
+
+== core rush with builder bots only [model: no defence except the stated healers] ==
+  rows: bots k; columns: round the bots reach the core; cell: round the core dies (- = never)
+  enemy healers on the core every round: 0
+    k\arrive   10    20    40    80
+    2          134   144   164   204
+    3           93   103   123   163
+    4           72    82   102   142
+    5           84    84    89   129
+    6          108   108   108   121
+    8          164   164   164   164
+  enemy healers on the core every round: 1
+    k\arrive   10    20    40    80
+    2            -     -     -     -
+    3            -     -     -     -
+    4            -     -     -     -
+    5            -     -     -     -
+    6            -     -     -     -
+    8            -     -     -     -
+  enemy healers on the core every round: 2
+    k\arrive   10    20    40    80
+    2            -     -     -     -
+    3            -     -     -     -
+    4            -     -     -     -
+    5            -     -     -     -
+    6            -     -     -     -
+    8            -     -     -     -
+  the limit is titanium (500 Ti of hits for 500 HP) as much as bot count: more bots leave less to hit with
+
+== what decides the round-1000 tiebreak (:813) ==
+  order: titanium collected > harvesters > titanium stored > coin flip (:813)
+  'collected' = titanium delivered to the core (:1676); passive income is not counted
+  (observed: experiments/2026-11-19-env/m5_rules.txt). Spending does not reduce it.
+  collected = sum over connected Ti harvesters of 2.5 * (rounds connected)  [model: no blocking, chain intact]
+  lead needed = one harvester-round is 2.5 Ti; examples of equal trades:
+    1 harvester(s) connected 100 rounds longer = 250 Ti collected
+    1 harvester(s) connected 400 rounds longer = 1000 Ti collected
+    2 harvester(s) connected 200 rounds longer = 1000 Ti collected
+    3 harvester(s) connected 300 rounds longer = 2250 Ti collected
+  ceiling per harvester over the whole match: 2500 Ti; with K harvesters connected at round t (K x 2.5 x (1000 - t)):
+    K\t      30      60     100     200
+    1       2425    2350    2250    2000
+    2       4850    4700    4500    4000
+    3       7275    7050    6750    6000
+    4       9700    9400    9000    8000
+    6      14550   14100   13500   12000
+    8      19400   18800   18000   16000
+  denial: cutting one enemy conveyor (20 Ti, 10 bot-rounds) stops everything upstream of it until
+  rebuilt (3 Ti base, one build action); destroying a harvester (30 Ti, 15 bot-rounds) frees the ore tile.
+
