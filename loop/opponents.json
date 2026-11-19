@@ -31,14 +31,20 @@
    "path": "bots/_probe/early_sentinel.py",
    "kind": "threat_probe",
    "added_iteration": 3,
-   "why": "threat shape of the top teams' early sentinels near our core by round 60-70 (docs/strategy-v2.md (\ub9c8)); not a team copy"
+   "why": "threat shape of the top teams' early sentinels near our core by round 60-70 (docs/strategy-v2.md (마)); not a team copy"
   },
   {
    "name": "spike_mine",
    "path": "bots/_probe/spike_mine.py",
    "kind": "threat_probe",
    "added_iteration": 3,
-   "why": "threat shape of home spikes + mines on the approach + forward spikes next to our conveyors (docs/strategy-v2.md (\ub9c8)); not a team copy"
+   "why": "threat shape of home spikes + mines on the approach + forward spikes next to our conveyors (docs/strategy-v2.md (마)); not a team copy"
+  },
+  {
+   "name": "prev_v2",
+   "path": "bots/v2",
+   "kind": "former_champion",
+   "added_iteration": 3
   }
  ]
 }
