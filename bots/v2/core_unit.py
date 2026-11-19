@@ -4,6 +4,7 @@ import random
 from fcode import EntityType, Position, ResourceType
 
 import comms
+import eco_script
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
 
@@ -62,6 +63,20 @@ class CoreUnit:
         P = max(1, (max(1, self.n_max) + 1) // 2)
         self.dead_after = 4 * P + 6
         self.r = 0
+        self.script = None
+        if self.eco and cfg["eco_mode"]["script"]:
+            self.script = eco_script.match(self.W, self.H, (self.cx, self.cy), ct.get_pit())
+            if self.script is not None and not self.check_script(ct):
+                self.script = None
+        self.script_set = set()
+        if self.script is not None:
+            for k, o in enumerate(self.script["order"]):
+                self.ores[o] = {"x": o[0], "y": o[1], "kind": 0, "state": comms.ST_OPEN, "asg": comms.ASG_NONE,
+                                "since": 0, "order": k}
+            for k, o in enumerate(self.script["extras"]):
+                self.ores[o] = {"x": o[0], "y": o[1], "kind": 0, "state": comms.ST_OPEN, "asg": comms.ASG_NONE,
+                                "since": 0, "order": 1000 + k, "extra": True}
+            self.script_set = set(self.ores)
 
     # ---- geometry
     def dist_to_core(self, x, y):
@@ -69,12 +84,30 @@ class CoreUnit:
         dy = max(self.cy - y, 0, y - (self.cy + 1))
         return dx + dy
 
+    def check_script(self, ct):
+        """Every planned ore and conveyor tile the core can see must have the planned terrain."""
+        from fcode import Environment
+        for o in self.script["order"]:
+            p = Position(o[0], o[1])
+            if ct.is_in_vision(p) and ct.get_tile_env(p) != Environment.ORE_TITANIUM:
+                return False
+        for o, ch in self.script["chains"].items():
+            for x, y, d in ch["conv"]:
+                p = Position(x, y)
+                if ct.is_in_vision(p) and ct.get_tile_env(p) != Environment.EMPTY:
+                    return False
+        return True
+
     def key(self, e):
+        if "order" in e:
+            return (0, e["order"])
         return (e["kind"], self.dist_to_core(e["x"], e["y"]))
 
     # ---- board bookkeeping
     def add_ore(self, ct, x, y, kind):
         if (x, y) in self.ores or (x, y) in self.skipped:
+            return
+        if self.script is not None:
             return
         if x < 0 or y < 0 or x >= self.W or y >= self.H:
             return
@@ -275,6 +308,10 @@ class CoreUnit:
         if not free:
             return
         opens = [e for e in self.ores.values() if e["state"] == comms.ST_OPEN]
+        if self.script is not None:
+            chain_left = any(e["state"] != comms.ST_CLOSED for e in self.ores.values() if not e.get("extra"))
+            if chain_left or self.rate < 72.0:
+                opens = [e for e in opens if not e.get("extra")]
         opens.sort(key=self.key)
         claimed = [(e["x"], e["y"]) for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
         for e in opens:
@@ -307,7 +344,10 @@ class CoreUnit:
 
     def work_left(self):
         n = 0
+        extras_ok = self.rate >= 72.0
         for e in self.ores.values():
+            if e.get("extra") and not extras_ok:
+                continue
             if e["state"] == comms.ST_OPEN or e["state"] == comms.ST_CLAIMED:
                 n += 1
         return n
@@ -438,7 +478,7 @@ class CoreUnit:
     def write_all(self, ct, r):
         hurt = 1 if ct.get_hp() < ct.get_max_hp() else 0
         ct.write_store(comms.S_HEAD, comms.pack_head(self.cx, self.cy, self.mem.sym_code(), self.mode, self.alarm, 0,
-                                                     self.n_max, hurt))
+                                                     self.n_max, hurt, 1, 1 if self.script is not None else 0))
         ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, self.tx, self.ty, self.tvalid,
                                                        self.tkind))
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]

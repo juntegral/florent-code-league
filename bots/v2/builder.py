@@ -5,6 +5,7 @@ import sys
 from fcode import EntityType, Position
 
 import comms
+import eco_script
 import mines
 from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_SPLIT, MapMem)
@@ -33,6 +34,9 @@ class Builder:
         self.clearing = None
         self.n_mines = 0
         self.expl_blk = 0
+        self.script = None
+        self.script_tried = False
+        self.pulse_built = {}
         self.stuck = 0
         self.guard_retry = -1
         self.sweep_t = None
@@ -112,6 +116,9 @@ class Builder:
                     self.eidx[y * self.W + x] = k
         if self.head[2]:
             self.eco = self.head[7] == comms.MODE_ECO
+            if self.head[9] and not self.script_tried:
+                self.script_tried = True
+                self.script = eco_script.match(self.W, self.H, (self.head[0], self.head[1]), ct.get_pit())
         if self.head[2] and self.mem.my_core is None:
             self.mem.my_core = (self.head[0], self.head[1])
         if self.head[3] in (1, 2, 3) and self.mem.cands != [self.head[3]]:
@@ -474,6 +481,7 @@ class Builder:
     def replan(self, t, why=""):
         self.ev("replan #%d ore=(%d,%d) %s" % (t["replans"] + 1, t["x"], t["y"], why))
         t["jobs"] = None
+        t["noscript"] = True
         t["replans"] += 1
         self.path = None
         if t["replans"] > 5:
@@ -484,6 +492,21 @@ class Builder:
         O = t["O"]
         ec = self.cfg["econ"]
         has_h = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+        if self.script is not None and not t.get("noscript"):
+            o = (O % self.W, O // self.W)
+            ch = self.script["chains"].get(o)
+            if ch is not None:
+                t["jobs"] = [("c", y * self.W + x, d) for x, y, d in ch["conv"]] + ([] if has_h else [("h", O)])
+                t["claim_only"] = True     # the downstream line may still be under construction by another builder
+                if not t.get("joined"):
+                    t["joined"] = True
+                    self.queue.append({"typ": comms.R_JOINF if ch["fresh"] else comms.R_JOIN, "x": o[0], "y": o[1],
+                                       "sent": 0, "k": ch["entr"]})
+                return
+            if o in self.script["extras"]:
+                t["claim_only"] = True
+                t["jobs"] = [] if has_h else [("h", O)]
+                return
         conn = self.connected(r)
         for v, d in mem.nbrs(O):
             direct = False
@@ -812,6 +835,9 @@ class Builder:
         if r + self.pulse_len + 1 > 999 or not on:
             return True
         P = Position(h % W, h // W)
+        b = self.pulse_built.get(h)
+        if mem.bkind[h] == K_HARV and b is not None and r > b and (r - b) % 4 == 0:
+            return True     # its own output round: the stack comes without a rebuild (rules replication, pulse)
         if mem.bkind[h] == K_HARV:
             if ct.get_global_resources() >= ct.get_harvester_cost() and ct.can_destroy(P):
                 ct.destroy(P)
@@ -819,6 +845,7 @@ class Builder:
         if mem.bkind[h] == 0 and ct.can_build_harvester(P):
             ct.build_harvester(P)
             mem.set_building(h, -1, K_HARV, 1, 0)
+            self.pulse_built[h] = r
             self.did = True
         return True
 

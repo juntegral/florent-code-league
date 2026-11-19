@@ -24,7 +24,7 @@ DEFAULT = {
                 "spike_cost": 8, "turret_line_cost": 4},   # path cost added near enemy spikes / on turret lines
     "sweep": {"on": True, "min_ti": 60},          # idle builders remove enemy buildings that take our harvesters' output
                                                   # or sit on ore of our half (docs/rules-audit.md fact 4)
-    "eco_mode": {"script": False, "pulse": True, "pulsers": 1, "keep_ti": 20},
+    "eco_mode": {"script": True, "pulse": True, "pulsers": 1, "keep_ti": 20},
     "late": {"pulse_from": 700, "pulse_keep_ti": 150, "pulsers": 2, "tiebreak_harvesters_at": 990},
     "explore": {"grid": 4},
     "cpu": {"soft_us": 5000},

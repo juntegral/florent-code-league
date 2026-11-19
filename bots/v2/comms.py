@@ -54,15 +54,15 @@ def board_capacity(W, H):
     return N_BOARD_SLOTS * board_per_slot(W, H)
 
 
-def pack_head(cx, cy, sym, mode, alarm, phase, nslots, hurt=0, valid=1):
+def pack_head(cx, cy, sym, mode, alarm, phase, nslots, hurt=0, valid=1, script=0):
     return (cx | (cy << 6) | (sym << 12) | (mode << 14) | (alarm << 17) | (phase << 18) | (min(nslots, 7) << 21)
-            | (valid << 24) | (hurt << 25)) & M32
+            | (valid << 24) | (hurt << 25) | (script << 26)) & M32
 
 
 def unpack_head(v):
-    """(cx, cy, valid, sym, nslots, alarm, phase, mode, hurt)"""
+    """(cx, cy, valid, sym, nslots, alarm, phase, mode, hurt, script)"""
     return (v & 63, (v >> 6) & 63, (v >> 24) & 1, (v >> 12) & 3, (v >> 21) & 7, (v >> 17) & 1, (v >> 18) & 7,
-            (v >> 14) & 7, (v >> 25) & 1)
+            (v >> 14) & 7, (v >> 25) & 1, (v >> 26) & 1)
 
 
 def pack_enemy(ex, ey, known, tx, ty, tvalid, kind=0):

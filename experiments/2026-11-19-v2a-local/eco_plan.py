@@ -38,7 +38,7 @@ def engine_grid(m):
     return W, H, rows, cores
 
 
-def plan(name, cap=4.0, exclusive_first=False, rng=None, noise=0.0):
+def plan(name, cap=4.0, exclusive_first=False, rng=None, noise=0.0, greedy_cost=False):
     assert name not in SEALED
     m = mapcodec.read(os.path.join(HERE, "..", "..", "maps", name + ".map26"))
     W, H, rows, cores = engine_grid(m)
@@ -114,7 +114,7 @@ def plan(name, cap=4.0, exclusive_first=False, rng=None, noise=0.0):
 
     out = []
     left = []
-    for O in ores:
+    def best_for(O):
         goals = {step(O, d) for d in range(4) if free(step(O, d))}
         best = None
         for k, (ex, ey, ed) in enumerate(ent):
@@ -177,6 +177,25 @@ def plan(name, cap=4.0, exclusive_first=False, rng=None, noise=0.0):
             key = (len(cand), rng.random() if rng else k)
             if best is None or key < best[0]:
                 best = (key, cand, et)
+        return best
+    remaining = list(ores)
+    while remaining:
+        if greedy_cost:
+            scored = []
+            for O in remaining:
+                b = best_for(O)
+                if b is not None:
+                    scored.append((len(b[1]) + (rng.random() * noise if rng else 0.0), dist[O], O, b))
+            if not scored:
+                left.extend(remaining)
+                break
+            scored.sort(key=lambda z: (z[0], z[1], z[2]))
+            O = scored[0][2]
+            best = scored[0][3]
+        else:
+            O = remaining[0]
+            best = best_for(O)
+        remaining.remove(O)
         if best is None:
             left.append(O)
             continue
@@ -190,9 +209,85 @@ def plan(name, cap=4.0, exclusive_first=False, rng=None, noise=0.0):
         out.append({"ore": O, "conv": cand, "entr": ent.index(next(e for e in ent if (e[0], e[1]) == et)),
                     "fresh": fresh})
     ld = loads(conv, harv)
-    return {"name": name, "W": W, "H": H, "core": (cx, cy), "pit": (pit["at"], pit["width"]) if pit else None,
+    sim = simulate(out, dist, cap)
+    if not exclusive_first:
+        out2 = reorder(out)
+        sim2 = simulate(out2, dist, cap)
+        if sim2 > sim:
+            out, sim = out2, sim2
+    return {"sim": sim, "name": name, "W": W, "H": H, "core": (cx, cy), "pit": (pit["at"], pit["width"]) if pit else None,
             "sym": m.get("symmetry", 0), "plan": out, "left": left, "conveyors": len(conv),
             "rate": 2.5 * sum(min(cap, v) for v in ld.values()), "loads": {str(k): v for k, v in ld.items()}}
+
+
+def reorder(out):
+    """Same chains, cheaper ones first: an item may go once the item owning the conveyor its chain feeds into is placed."""
+    owner = {}
+    for k, e in enumerate(out):
+        for t, d in e["conv"]:
+            owner[t] = k
+    DXY = ((0, -1), (1, 0), (0, 1), (-1, 0))
+    dep = []
+    for k, e in enumerate(out):
+        if e["conv"]:
+            t, d = e["conv"][0]
+            nxt = (t[0] + DXY[d][0], t[1] + DXY[d][1])
+            dep.append(owner.get(nxt) if owner.get(nxt) != k else None)
+        else:
+            near = [owner.get((e["ore"][0] + a, e["ore"][1] + b)) for a, b in DXY]
+            near = [x for x in near if x is not None and x < k]
+            dep.append(min(near) if near else None)
+    done = set()
+    order = []
+    while len(order) < len(out):
+        av = [k for k in range(len(out)) if k not in done and (dep[k] is None or dep[k] in done)]
+        if not av:
+            av = [k for k in range(len(out)) if k not in done]
+        k = min(av, key=lambda k: (len(out[k]["conv"]), k))
+        done.add(k)
+        order.append(out[k])
+    return order
+
+
+def simulate(out, dist, cap, B=5, rounds=1000):
+    """[model] Collected titanium by round 1000 if the plan is built in order by B builders: an item (its conveyors and
+    harvester) starts when a builder is free and the stock covers its cost, and takes walk + one round per build;
+    costs follow the scale rules (docs/florent-docs.md "Cost scaling"); an entrance passes at most `cap` harvesters."""
+    scale = 1.0
+    ti = 500.0
+    for _ in range(B):
+        ti -= 30 * scale
+        scale += 0.2
+    free_at = [0] * B
+    pos_cost = 0
+    load = {}
+    active = []      # (round it starts delivering, entrance)
+    i = 0
+    col = 0.0
+    for r in range(rounds):
+        if r % 4 == 0:
+            ti += 10
+        while i < len(out):
+            b = min(range(B), key=lambda k: free_at[k])
+            if free_at[b] > r:
+                break
+            e = out[i]
+            n = len(e["conv"])
+            cost = 3 * n * (scale + 0.005 * n) + 20 * (scale + 0.01 * n)
+            if ti < cost:
+                break
+            ti -= cost
+            scale += 0.01 * n + 0.05
+            t_done = r + dist.get(e["ore"], 10) // 2 + n + 1
+            free_at[b] = t_done
+            active.append((t_done, e["entr"]))
+            i += 1
+        inc = 0.0
+        for k in set(x[1] for x in active):
+            inc += 2.5 * min(cap, sum(1 for t, kk in active if kk == k and t <= r))
+        col += inc
+        ti += inc
+    return col
 
 
 def main():
@@ -207,13 +302,14 @@ def main():
     seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 1
     noise = float(sys.argv[sys.argv.index("--noise") + 1]) if "--noise" in sys.argv else 4.0
     ex = "--exclusive-first" in sys.argv
-    p = plan(name, cap, ex)
+    gc = "--greedy-cost" in sys.argv
+    p = plan(name, cap, ex, greedy_cost=gc)
     rng = random.Random(seed)
     for i in range(n):
-        q = plan(name, cap, ex, rng, noise)
-        if (q["rate"], -q["conveyors"]) > (p["rate"], -p["conveyors"]):
+        q = plan(name, cap, ex, rng, noise, gc)
+        if q["sim"] > p["sim"]:
             p = q
-    print("# restarts=%d seed=%d noise=%.1f" % (n, seed, noise))
+    print("# restarts=%d seed=%d noise=%.1f greedy_cost=%s; simulated collected [model] %.0f" % (n, seed, noise, gc, p["sim"]))
     print("# %s: %d chained harvesters, %d conveyors, planned rate %.1f Ti/round, %d ores left over" % (
         name, len(p["plan"]), p["conveyors"], p["rate"], len(p["left"])))
     print("# loads per entrance tile: %s" % p["loads"])
