@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Command line for the core.
   python3 -I harness/core/run_race.py race  --backend fake|h1|command --backend-config JSON|FILE --base SPEC
-        --candidates FILE --budget TXT [--budget-screen TXT] [--config JSON|FILE] --out DIR
+        --candidates FILE --budget TXT [--budget-screen TXT] [--config JSON|FILE] [--workers N] [--cluster-stats] --out DIR
   python3 -I harness/core/run_race.py score --backend ... --backend-config ... --race-dir DIR --a SPEC --b SPEC
-        --budget TXT --n N --out DIR
+        --budget TXT --n N [--workers N] [--cluster-stats] --out DIR
   python3 -I harness/core/run_race.py check --out DIR
 Exit status 1 if the record check fails or the run raised."""
 import os
@@ -52,6 +52,8 @@ def main(argv=None):
         p.add_argument("--backend-config")
         p.add_argument("--budget", required=True)
         p.add_argument("--out", required=True)
+        p.add_argument("--workers", type=int, help="concurrent pairs (only for a parallel-safe backend; otherwise 1)")
+        p.add_argument("--cluster-stats", action="store_true", help="mean / SE over cluster means")
     pr = sub.choices["race"]
     pr.add_argument("--base", required=True)
     pr.add_argument("--candidates", required=True)
@@ -75,7 +77,12 @@ def main(argv=None):
 
     be = make_backend(a.backend, _json_arg(a.backend_config))
     if a.cmd == "race":
-        cfg = race.RaceConfig(**_json_arg(a.config))
+        cj = _json_arg(a.config)
+        if a.workers is not None:
+            cj["workers"] = a.workers
+        if a.cluster_stats:
+            cj["cluster_stats"] = True
+        cfg = race.RaceConfig(**cj)
         with open(a.candidates, encoding="utf-8") as f:
             cands = json.load(f)
         rec, rows = race.run_race(be, a.base, cands, a.budget, a.budget_screen, cfg)
@@ -96,7 +103,7 @@ def main(argv=None):
         return 1 if probs else 0
     _, rows = record.read(a.race_dir)
     used = {r["unit"] for r in rows}
-    res, srows = race.score(be, a.a, a.b, a.budget, a.n, used)
+    res, srows = race.score(be, a.a, a.b, a.budget, a.n, used, a.cluster_stats, a.workers or 1)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "score.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(res, ensure_ascii=False, indent=1) + "\n")

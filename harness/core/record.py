@@ -49,10 +49,16 @@ def render_md(rec):
              "떠남" if d["action"] == "leave" else "물러섬", d["action"], d["chosen"], d["code"], d["rule_line"], d["note"]),
          ""]
     for r in rec["rounds"]:
+        cl = bool(rec["config"].get("cluster_stats"))
         L += ["## %s (예산 `%s`, 상태 %s, 단위 %d, 등록 %d쌍)" % (r["phase"], r["budget"], r["status"], r["units"]["n"], r["n_registered"]), "",
-              "| 후보 | 유효 쌍 | 평균 d | SE | 충분 |", "|---|---|---|---|---|"]
+              "| 후보 | 유효 쌍 | 평균 d | SE | 충분 |" + (" 묶음 수 | 양인 묶음 | 음인 묶음 |" if cl else ""),
+              "|---|---|---|---|---|" + ("---|---|---|" if cl else "")]
         for t in r["table"]:
-            L.append("| `%s` | %d | %s | %s | %s |" % (t["cand"], t["valid"], _fmt(t["mean"]), _fmt(t["se"]), "예" if t["enough"] else "아니오"))
+            L.append("| `%s` | %d | %s | %s | %s |" % (t["cand"], t["valid"], _fmt(t["mean"]), _fmt(t["se"]), "예" if t["enough"] else "아니오")
+                     + (" %d | %d | %d |" % (t["clusters"], t["pos_clusters"], t["neg_clusters"]) if cl else ""))
+        if cl:
+            L.append("")
+            L.append("(평균·SE는 묶음 평균들의 평균과 그 SE)")
         L.append("")
     L += ["## 장부", "", "`%s`" % _dump(rec["ledger"]), "", "## 깃발", ""]
     L += ["- %s" % f for f in rec["flags"]] or ["- 없음"]
@@ -98,6 +104,10 @@ def check(out_dir):
         units.setdefault(r["phase"], [])
         if r["unit"] not in units[r["phase"]]:
             units[r["phase"]].append(r["unit"])
+    cl = bool(rec["config"].get("cluster_stats"))
+    if cl and any("cluster" not in r for r in rows):
+        P.append("cluster_stats is on but pairs.jsonl rows lack the cluster key")
+        return P
     sel = set(units.get("screen", [])) | set(units.get("target", []))
     if sel & set(units.get("confirm", [])):
         P.append("units overlap between select phases and confirm: %d" % len(sel & set(units["confirm"])))
@@ -112,11 +122,11 @@ def check(out_dir):
         prow = [r for r in rows if r["phase"] == ph]
         if sha_ids(units.get(ph, [])) != rnd["units"]["sha256"] or len(units.get(ph, [])) != rnd["units"]["n"]:
             P.append("%s: unit list does not match its hash/count" % ph)
-        again = table_from_rows(prow, specs, rnd["units"]["n"], rnd["n_registered"])
+        again = table_from_rows(prow, specs, rnd["units"]["n"], rnd["n_registered"], cl)
         for a, b in zip(again, rnd["table"]):
-            for key in ("n_run", "valid", "enough"):
-                if a[key] != b[key]:
-                    P.append("%s %s: %s recomputed %r, record %r" % (ph, a["cand"], key, a[key], b[key]))
+            for key in ("n_run", "valid", "enough") + (("clusters", "pos_clusters", "neg_clusters") if cl else ()):
+                if key not in b or a[key] != b[key]:
+                    P.append("%s %s: %s recomputed %r, record %r" % (ph, a["cand"], key, a[key], b.get(key)))
             for key in ("mean", "se"):
                 x, y = a[key], b[key]
                 if (x is None) != (y is None) or (x is not None and abs(x - y) > TOL):

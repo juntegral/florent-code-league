@@ -11,11 +11,13 @@ Config (JSON dict):
   timeout_s:   per run
   budget_arg:  optional template appended to the command, e.g. "--budget {budget}"
 One pair = two runs on the same (map, seed) with the a/b slots swapped. Score: win 1, draw 0.5, loss 0.
+Time-out: the run starts in its own process group and the whole group is killed.
 Cost currencies: runs (number of runs started) and wall_s (wall clock, kept out of decisions)."""
 import json
 import os
 import re
 import shlex
+import signal
 import subprocess
 import tempfile
 import time
@@ -27,6 +29,7 @@ PHASES = ("select", "confirm", "score")
 
 class CommandBackend(Backend):
     name = "command"
+    parallel_safe = True
     timing_currencies = ("wall_s",)
 
     def __init__(self, config):
@@ -77,6 +80,9 @@ class CommandBackend(Backend):
                         return out
         return out
 
+    def cluster_of(self, unit):
+        return unit.rpartition(":")[0]      # the map name
+
     def _read(self, stdout, outfile):
         res = self.res
         text = stdout
@@ -101,10 +107,21 @@ class CommandBackend(Backend):
             toks = [t.format(**fm) for t in shlex.split(self.cfg["run"])]
             if self.cfg.get("budget_arg"):
                 toks += [t.format(**fm) for t in shlex.split(self.cfg["budget_arg"])]
-            p = subprocess.run(toks, capture_output=True, text=True, timeout=self.timeout, stdin=subprocess.DEVNULL)
+            # own session / process group, so a time-out can kill the whole tree of children, not just the first process
+            p = subprocess.Popen(toks, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, stdin=subprocess.DEVNULL,
+                                 start_new_session=True)
+            try:
+                stdout, _ = p.communicate(timeout=self.timeout)
+            except BaseException:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    pass
+                p.communicate()
+                raise
             if p.returncode != 0:
                 raise RuntimeError("exit %d" % p.returncode)
-            return self._read(p.stdout, out)
+            return self._read(stdout, out)
 
     def play_pair(self, cand, base, unit, budget):
         mp, _, seed = unit.rpartition(":")

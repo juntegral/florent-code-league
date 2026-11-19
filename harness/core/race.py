@@ -3,6 +3,7 @@ Also the separate scoring step. Deterministic: wall-clock values only go to reco
 import hashlib
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, asdict
 
 from .ledger import Ledger, LedgerError
@@ -24,9 +25,14 @@ class RaceConfig:
     n_confirm: int = 64
     leave_rule: str = "mean>0"
     budget_S: dict = None
+    cluster_stats: bool = False     # mean / SE over cluster means (one mean per cluster, equal weight)
+    batch_pairs: int = 8            # pairs reserved against the ledger together; independent of workers
+    workers: int = 1                # concurrent pairs for a parallel-safe backend; not part of the record config
 
     def to_dict(self):
-        return asdict(self)
+        d = asdict(self)
+        d.pop("workers")
+        return d
 
 
 def sha_ids(ids):
@@ -37,14 +43,34 @@ def enough(valid, n_reg):
     return valid * VALID_DEN >= VALID_NUM * n_reg
 
 
-def table_from_rows(rows, specs, n_units, n_reg):
-    """Per-candidate table from pair rows (the same function is used by the record check)."""
+def cluster_stat(pairs):
+    """pairs: [(cluster, d)] with d not None. -> dict(valid, clusters, mean, se, pos, neg): the mean of the cluster means
+    (every cluster weighs the same whatever its number of pairs) and the SE of those cluster means (None below 2 clusters)."""
+    groups = {}
+    for c, d in pairs:
+        groups.setdefault(c, []).append(d)
+    cm = [sum(v) / len(v) for v in groups.values()]
+    n, m, se = mean_se(cm)
+    return {"valid": len(pairs), "clusters": n, "mean": m, "se": se,
+            "pos": sum(1 for x in cm if x > 0), "neg": sum(1 for x in cm if x < 0)}
+
+
+def table_from_rows(rows, specs, n_units, n_reg, cluster=False):
+    """Per-candidate table from pair rows (the same function is used by the record check).
+    With cluster=True mean / SE are cluster statistics and a candidate with fewer than 2 clusters is not `enough`."""
     out = []
     for sp in specs:
-        ds = [r["d"] for r in rows if r["cand"] == sp and r["d"] is not None]
-        n, m, se = mean_se(ds)
-        out.append({"cand": sp, "n_units": n_units, "n_run": sum(1 for r in rows if r["cand"] == sp),
-                    "valid": n, "mean": m, "se": se, "enough": enough(n, n_reg)})
+        rs = [r for r in rows if r["cand"] == sp and r["d"] is not None]
+        n_run = sum(1 for r in rows if r["cand"] == sp)
+        if cluster:
+            st = cluster_stat([(r.get("cluster", r["unit"]), r["d"]) for r in rs])
+            out.append({"cand": sp, "n_units": n_units, "n_run": n_run, "valid": st["valid"], "mean": st["mean"],
+                        "se": st["se"], "clusters": st["clusters"], "pos_clusters": st["pos"], "neg_clusters": st["neg"],
+                        "enough": enough(st["valid"], n_reg) and st["clusters"] >= 2})
+        else:
+            n, m, se = mean_se([r["d"] for r in rs])
+            out.append({"cand": sp, "n_units": n_units, "n_run": n_run,
+                        "valid": n, "mean": m, "se": se, "enough": enough(n, n_reg)})
     return out
 
 
@@ -75,9 +101,10 @@ def normalize_candidates(cands):
 
 
 class _Runner:
-    def __init__(self, backend, ledger):
+    def __init__(self, backend, ledger, workers=1):
         self.backend, self.ledger = backend, ledger
-        self.rows, self.cache = [], {}
+        self.workers = max(1, workers) if getattr(backend, "parallel_safe", False) else 1
+        self.rows, self.cache, self.charged = [], {}, set()
         self.stat = {}      # budget -> [sum per currency dict, n]
         self.all = [{}, 0]
         self.timing = {}
@@ -92,40 +119,57 @@ class _Runner:
     def known(self):
         return self.all[1] > 0
 
-    def pair(self, phase, cand, base_c, unit, budget):
-        """Run (or reuse) one pair; None if the ledger refuses it."""
-        key = (cand["canon"], base_c, unit, budget)
-        est = {c: v for c, v in self.mean_cost(budget).items() if c not in self.tcur}
-        if key in self.cache:
-            res, cached = self.cache[key], True
-        else:
-            if self.known() and not self.ledger.can_afford(est):
-                self.ledger.refused.append({"phase": phase, "cost": est, "note": "estimate over limit"})
+    def _play(self, jobs):
+        """Run uncached pairs (cand canon, base canon, unit, budget); results in job order whatever the worker count."""
+        if self.workers == 1 or len(jobs) == 1:
+            return [self.backend.play_pair(*j) for j in jobs]
+        with ThreadPoolExecutor(max_workers=min(self.workers, len(jobs))) as ex:
+            return list(ex.map(lambda j: self.backend.play_pair(*j), jobs))
+
+    def batch(self, phase, items, base_c, btext):
+        """items: [(cand, unit)] in order. The batch is reserved as a whole against the ledger (mean cost per pair times the
+        number of pairs not yet run); if it does not fit, nothing of it is started and None is returned. Otherwise the pairs
+        run (up to `workers` at once) and are charged in order; None if a charge is refused. -> list of rows."""
+        keys = [(c["canon"], base_c, u, btext) for c, u in items]
+        need = []
+        for k in keys:
+            if k not in self.cache and k not in need:
+                need.append(k)
+        if need and self.known():
+            est = {c: v * len(need) for c, v in self.mean_cost(btext).items() if c not in self.tcur}
+            if not self.ledger.can_afford(est):
+                self.ledger.refused.append({"phase": phase, "cost": est, "note": "batch estimate over limit"})
                 return None
-            res, cached = self.backend.play_pair(cand["canon"], base_c, unit, budget), False
-            self.cache[key] = res
-        cost = {} if cached else {c: v for c, v in res.cost.items() if c not in self.tcur}
-        if not cached:
-            for c, v in res.cost.items():
-                if c in self.tcur:
-                    self.timing[c] = self.timing.get(c, 0) + v
-            try:
-                self.ledger.charge(phase, cost)
-            except LedgerError:
-                return None
-            s, n = self.stat.setdefault(budget, [{}, 0])
-            for c, v in cost.items():
-                s[c] = s.get(c, 0) + v
-                self.all[0][c] = self.all[0].get(c, 0) + v
-            self.stat[budget][1] = n + 1
-            self.all[1] += 1
-        d = res.d
-        if d is not None and not (-1 <= d <= 1):
-            raise RaceError("backend returned d outside [-1, 1]: %r" % (d,))
-        row = {"phase": phase, "cand": cand["spec"], "unit": unit, "budget": budget, "d": d, "cost": cost,
-               "flags": list(res.flags) + (["reused"] if cached else []), "detail": res.detail}
-        self.rows.append(row)
-        return row
+        if need:
+            for k, res in zip(need, self._play(need)):
+                self.cache[k] = res
+        out = []
+        for (cand, unit), key in zip(items, keys):
+            res, cached = self.cache[key], key in self.charged
+            cost = {} if cached else {c: v for c, v in res.cost.items() if c not in self.tcur}
+            if not cached:
+                try:
+                    self.ledger.charge(phase, cost)
+                except LedgerError:
+                    return None
+                self.charged.add(key)
+                for c, v in res.cost.items():
+                    if c in self.tcur:
+                        self.timing[c] = self.timing.get(c, 0) + v
+                s, n = self.stat.setdefault(btext, [{}, 0])
+                for c, v in cost.items():
+                    s[c] = s.get(c, 0) + v
+                    self.all[0][c] = self.all[0].get(c, 0) + v
+                self.stat[btext][1] = n + 1
+                self.all[1] += 1
+            d = res.d
+            if d is not None and not (-1 <= d <= 1):
+                raise RaceError("backend returned d outside [-1, 1]: %r" % (d,))
+            row = {"phase": phase, "cand": cand["spec"], "unit": unit, "cluster": self.backend.cluster_of(unit), "budget": btext,
+                   "d": d, "cost": cost, "flags": list(res.flags) + (["reused"] if cached else []), "detail": res.detail}
+            self.rows.append(row)
+            out.append(row)
+        return out
 
 
 def _get_units(backend, phase, n, exclude):
@@ -166,7 +210,9 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
         flags.append("truncated_candidates:%d" % (len(active) - cap))
         active = active[:cap]
     led = Ledger(cfg.budget_S)
-    run = _Runner(backend, led)
+    if cfg.workers < 1 or cfg.batch_pairs < 1:
+        raise RaceError("workers and batch_pairs must be >= 1")
+    run = _Runner(backend, led, cfg.workers)
     rounds, wall = [], {}
     state = {"decision": None, "pred": None}
 
@@ -178,18 +224,19 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
         specs = [c["spec"] for c in items]
         by = {c["spec"]: c for c in items}
         aborted = False
-        for u in units:
-            for sp in specs:
-                if run.pair(name, by[sp], base_c, u, btext) is None:
-                    aborted = True
-                    break
-            if aborted:
+        todo = [(by[sp], u) for u in units for sp in specs]
+        i = 0
+        while i < len(todo):
+            size = cfg.batch_pairs if run.known() else 1      # the first pair of a run teaches the cost
+            if run.batch(name, todo[i:i + size], base_c, btext) is None:
+                aborted = True
                 break
+            i += size
             if name != "confirm" and cfg.budget_S and run.known():
                 m = run.mean_cost(btext)
                 led.reserve({c: cfg.n_confirm * v for c, v in m.items()})
         prows = [r for r in run.rows if r["phase"] == name]
-        tbl = table_from_rows(prows, specs, len(units), n_reg)
+        tbl = table_from_rows(prows, specs, len(units), n_reg, cfg.cluster_stats)
         status = "aborted" if aborted else ("ok" if any(r["enough"] for r in tbl) else "invalid")
         rnd = {"phase": name, "budget": btext, "n_registered": n_reg,
                "units": {"n": len(units), "sha256": sha_ids(units)}, "status": status, "table": tbl}
@@ -292,7 +339,7 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
                    "passed": state["decision"]["action"] == "leave"}
     for fl in sorted({f for r in run.rows for f in r["flags"] if f != "reused"}):
         flags.append("pair_flag:%s" % fl)
-    tim = {"wall_s_total": time.perf_counter() - t0, "phase_wall_s": wall, "backend_wall": run.timing}
+    tim = {"workers": run.workers, "wall_s_total": time.perf_counter() - t0, "phase_wall_s": wall, "backend_wall": run.timing}
     record = {
         "backend": backend.name, "game": backend.game_name(), "base": base_c, "budget": budget,
         "budget_screen": budget_screen, "config": cfg.to_dict(),
@@ -302,20 +349,40 @@ def run_race(backend, base, candidates, budget, budget_screen=None, config=None)
     return record, run.rows
 
 
-def score(backend, a, b, budget, n, exclude):
-    """Separate scoring: configuration a against b on n fresh units. -> (result dict, pair rows)."""
+def score(backend, a, b, budget, n, exclude, cluster_stats=False, workers=1):
+    """Separate scoring: configuration a against b on n fresh units. -> (result dict, pair rows).
+    With cluster_stats the mean / SE / 2 SE verdict are cluster statistics; under 2 clusters the verdict is NA (undecidable)."""
     ca, cb = backend.canonical(a), backend.canonical(b)
     if ca == cb:
         return {"a": ca, "b": cb, "budget": budget, "same": True, "verdict": "same"}, []
     units = _get_units(backend, "score", n, set(exclude))
-    rows, tcur = [], set(backend.timing_currencies)
-    for u in units:
-        res = backend.play_pair(ca, cb, u, budget)
-        rows.append({"phase": "score", "cand": a, "unit": u, "budget": budget, "d": res.d,
-                     "cost": {c: v for c, v in res.cost.items() if c not in tcur}, "flags": list(res.flags), "detail": res.detail})
-    ds = [r["d"] for r in rows if r["d"] is not None]
-    nn, m, se = mean_se(ds)
+    tcur = set(backend.timing_currencies)
+    w = max(1, workers) if getattr(backend, "parallel_safe", False) else 1
+    jobs = [(ca, cb, u, budget) for u in units]
+    if w == 1 or len(jobs) < 2:
+        results = [backend.play_pair(*j) for j in jobs]
+    else:
+        with ThreadPoolExecutor(max_workers=min(w, len(jobs))) as ex:
+            results = list(ex.map(lambda j: backend.play_pair(*j), jobs))
+    rows = [{"phase": "score", "cand": a, "unit": u, "cluster": backend.cluster_of(u), "budget": budget, "d": res.d,
+             "cost": {c: v for c, v in res.cost.items() if c not in tcur}, "flags": list(res.flags), "detail": res.detail}
+            for u, res in zip(units, results)]
+    ok_rows = [r for r in rows if r["d"] is not None]
+    out = {"a": ca, "b": cb, "budget": budget, "same": False, "n_registered": n,
+           "units": {"n": len(units), "sha256": sha_ids(units)}}
+    if cluster_stats:
+        st = cluster_stat([(r["cluster"], r["d"]) for r in ok_rows])
+        nn, m, se, nc = st["valid"], st["mean"], st["se"], st["clusters"]
+        out.update(cluster_stats=True, clusters=nc, pos_clusters=st["pos"], neg_clusters=st["neg"])
+    else:
+        nn, m, se = mean_se([r["d"] for r in ok_rows])
+        nc = nn
     ok = enough(nn, n)
-    return {"a": ca, "b": cb, "budget": budget, "same": False, "n_registered": n,
-            "units": {"n": len(units), "sha256": sha_ids(units)}, "valid": nn, "mean": m, "se": se,
-            "verdict": wlt(m, se, nn) if ok else "invalid", "enough": ok}, rows
+    out.update(valid=nn, mean=m, se=se, enough=ok)
+    if not ok:
+        out["verdict"] = "invalid"
+    elif nc < 2:
+        out["verdict"], out["note"] = "NA", "판정 불가: 묶음 2개 미만"
+    else:
+        out["verdict"] = wlt(m, se, nc)
+    return out, rows

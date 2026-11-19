@@ -8,6 +8,7 @@ OFFSET = {"select": 0, "confirm": 1000000, "score": 2000000}
 
 class FakeBackend(Backend):
     name = "fake"
+    parallel_safe = True
 
     def __init__(self, seed=0, pool=None):
         self.seed = seed

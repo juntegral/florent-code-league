@@ -14,6 +14,7 @@ class PairResult:
 
 class Backend:
     name = "backend"
+    parallel_safe = False    # True: play_pair may be called from several threads at once (the core then honours `workers`)
     timing_currencies = ()   # currencies that are wall-clock values: kept out of decisions and out of pairs.jsonl
 
     def canonical(self, cand: str) -> str:
@@ -26,6 +27,10 @@ class Backend:
 
     def play_pair(self, cand: str, base: str, unit: str, budget: str) -> PairResult:
         raise NotImplementedError
+
+    def cluster_of(self, unit: str) -> str:
+        """Cluster key of a unit (units of one cluster are not independent: same map, same position family). Default: the unit."""
+        return unit
 
     def currencies(self) -> list:
         raise NotImplementedError
