@@ -1,0 +1,48 @@
+# M8 pairs and compute time (arithmetic on m1/m2/m3 outputs)
+## 1. side bias of starter-vs-starter, all games recorded today
+all starter-vs-starter games: n=126 A_wins=90 rate=0.714
+  dev_open12: n=42 A_wins=29 rate=0.690
+  dev_walls16: n=42 A_wins=30 rate=0.714
+  dev_big20: n=42 A_wins=31 rate=0.738
+  --seed 1: 22/39 = 0.564   other seeds: 68/87 = 0.782   Fisher exact two-sided p = 0.0184 (one unplanned comparison; not a confirmed effect)
+  M3 alone (planned measurement): A_rate=0.778 wilson95=[0.669, 0.858]
+## 2. noise of one pair when the two bots are equal (independent games)
+  Var(pair score) = 2 * pA * (1 - pA), pA = P(the A side wins)
+  no side bias                 var=0.500 sd=0.707
+  all games today pA=0.714     var=0.408 sd=0.639
+  M3 pA=0.778                  var=0.346 sd=0.588
+  unpaired alternative (one game, random side): score in {-1,+1}, sd=1.000 per game; two games sd of the mean 0.707
+## 3. pairs needed (one-sided alpha 0.05, power 0.80) to detect a candidate whose win rate,
+   averaged over the two sides, is 0.5 + delta. mean pair score = 2*delta; n = ((z_a + z_b) * sd / (2*delta))^2
+   z_a=1.645 z_b=0.842
+   delta   win_rate   pairs(sd=0.707)   pairs(sd from all games)   games(=2*pairs, sd=0.707)
+    0.05       0.55               310                        253          620
+    0.10       0.60                78                         64          156
+    0.15       0.65                35                         29           70
+    0.20       0.70                20                         16           40
+    0.25       0.75                13                         11           26
+    0.30       0.80                 9                          8           18
+    0.40       0.90                 5                          4           10
+   (normal approximation; the variance under the alternative is smaller, so these are slightly high)
+## 4. first gate: 'surely beats the starter' as a lower bound on the win rate
+   one-sided 95% Wilson lower bound for k wins in n games
+   n= 24 losses=0: win_rate=1.000 lower_bound=0.899
+   n= 48 losses=0: win_rate=1.000 lower_bound=0.947
+   n= 48 losses=1: win_rate=0.979 lower_bound=0.912
+   n= 48 losses=2: win_rate=0.958 lower_bound=0.882
+   n= 96 losses=0: win_rate=1.000 lower_bound=0.973
+   n= 96 losses=2: win_rate=0.979 lower_bound=0.939
+   n= 96 losses=4: win_rate=0.958 lower_bound=0.910
+   n=144 losses=5: win_rate=0.965 lower_bound=0.930
+## 5. compute time on this machine (4 cores): wall seconds per game in each batch run at 4 processes
+   (starter or starter-behaviour bots, --tle 10 except the tle-0 cells of M2)
+   M1 (4-process half)  games= 12 mean wall  6.35 s  max 13.26 s -> 37.8 games/minute at 4 processes
+   M2                   games= 66 mean wall 10.31 s  max 31.75 s -> 23.3 games/minute at 4 processes
+   M3                   games= 72 mean wall  5.83 s  max 12.72 s -> 41.2 games/minute at 4 processes
+   M7                   games= 36 mean wall  5.57 s  max  8.29 s -> 43.1 games/minute at 4 processes
+   range over batches: 23.3 to 43.1 games/minute (the machine is a shared VM; plan with the low end)
+   time for a comparison of one candidate against the current bot (low end .. high end):
+   delta=0.10: 78 pairs = 156 games = 3.6 .. 6.7 minutes
+   delta=0.15: 35 pairs = 70 games = 1.6 .. 3.0 minutes
+   delta=0.25: 13 pairs = 26 games = 0.6 .. 1.1 minutes
+   a bot that uses more CPU per turn or more units will be slower than the starter; re-measure with the real bot

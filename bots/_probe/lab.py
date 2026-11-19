@@ -1,6 +1,6 @@
 """Rule-check scripts (not a competition bot; never submit). Each unit follows a fixed list of
 steps on maps/dev/dev_open12.map26 and prints what it observes as `LAB ...` lines on stderr.
-Scenario is chosen by the environment variable LAB (chain | steal). Used by
+Scenario is chosen by the environment variable LAB (chain | steal | misc). Used by
 experiments/2026-11-19-env/m5_rules.py, which states what each scenario is meant to settle.
 
 Roles: the core spawns one bot per round and writes the spawn index to store slot 15; a bot
@@ -43,8 +43,16 @@ SCRIPTS = {
     # A1 stands on B's conveyor (10,7) and reports; then hits the conveyor at (10,8) from (10,7)
     ("steal", "A", 1): [("wait", 270), ("go", P(11, 7)), ("go", P(10, 7)), ("attack", P(10, 8), 270, 330),
                         ("idle",)],
+    # misc: barrier on an ore tile, mine on an empty tile / on a conveyor, same-round writes to one
+    # store slot, u32 bound, own core tile passable?; B1 walks onto A's mine at (5,4)
+    ("misc", "A", 0): [("go", P(6, 2)), ("probe_barrier_on_ore", P(6, 1)), ("wait", 20), ("store", 14, 111),
+                       ("wait", 22), ("store_bounds",), ("idle",)],
+    ("misc", "A", 1): [("go", P(4, 4)), ("mine", P(5, 4)), ("conv", P(4, 5), N), ("probe_mine_on_conv", P(4, 5)),
+                       ("probe_core_passable",), ("wait", 20), ("store", 14, 222), ("watch_tile", P(5, 4), 80), ("idle",)],
+    ("misc", "B", 0): [("wait", 30), ("go", P(5, 4)), ("say", "B0 reached (5,4) alive"), ("idle",)],
 }
-N_BOTS = {"chain": 2, "steal": 2}
+N_BOTS = {"chain": 2, "steal": 2, "misc": 2}
+VERBOSE_WINDOWS = ((0, 40), (148, 172), (198, 222))
 
 
 def log(ct, msg):
@@ -58,6 +66,7 @@ class Player:
         self.steps = None
         self.i = 0
         self.last_ti = None
+        self.units = 1
 
     def run(self, ct: Controller) -> None:
         try:
@@ -71,10 +80,15 @@ class Player:
     def core(self, ct):
         r = ct.get_current_round()
         ti = ct.get_global_resources()
-        if self.last_ti is not None and ti != self.last_ti:
+        if self.last_ti is not None and ti != self.last_ti and any(a <= r < b for a, b in VERBOSE_WINDOWS):
             log(ct, f"Ti {self.last_ti} -> {ti} ({ti - self.last_ti:+d}) hp={ct.get_hp()}")
-        if r in (0, 999):
-            log(ct, f"Ti={ti} hp={ct.get_hp()} pos={ct.get_position()} scale={ct.get_scale_percent()}")
+        if r % 100 == 0 or r == 999:
+            log(ct, f"Ti={ti} hp={ct.get_hp()} pos={ct.get_position()} scale={ct.get_scale_percent()} units={ct.get_unit_count()}")
+        if LAB == "misc" and r in (21, 22, 23, 24):
+            log(ct, f"store[14]={ct.read_store(14)} store[13]={ct.read_store(13)}")
+        if LAB == "misc" and self.units != ct.get_unit_count():
+            log(ct, f"unit count {self.units} -> {ct.get_unit_count()}")
+            self.units = ct.get_unit_count()
         if self.spawned < N_BOTS[LAB]:
             for p in ct.get_nearby_tiles(2):
                 if ct.can_spawn(p):
@@ -121,6 +135,57 @@ class Player:
                     ct.build_conveyor(st[1], st[2])
                     log(ct, f"built conveyor at {tuple(st[1])} facing {st[2].name} cost {cost}")
                     self.i += 1
+                return
+            if kind == "say":
+                log(ct, st[1])
+                self.i += 1
+                continue
+            if kind == "probe_barrier_on_ore":
+                ok = ct.can_build_barrier(st[1])
+                log(ct, f"can_build_barrier on ore tile {tuple(st[1])} env={ct.get_tile_env(st[1]).name}: {ok}")
+                if ok:
+                    ct.build_barrier(st[1])
+                    log(ct, f"built barrier on ore; can_build_harvester there now: {ct.can_build_harvester(st[1])}")
+                self.i += 1
+                return
+            if kind == "mine":
+                if ct.can_build_mine(st[1]):
+                    cost = ct.get_mine_cost()
+                    ct.build_mine(st[1])
+                    log(ct, f"built mine at {tuple(st[1])} cost {cost}")
+                    self.i += 1
+                return
+            if kind == "probe_mine_on_conv":
+                log(ct, f"can_build_mine on own conveyor tile {tuple(st[1])}: {ct.can_build_mine(st[1])}")
+                self.i += 1
+                continue
+            if kind == "probe_core_passable":
+                cp = P(2, 2)
+                log(ct, f"own core tile (2,2): in_vision={ct.is_in_vision(cp)} is_tile_passable={ct.is_tile_passable(cp)} "
+                        f"is_tile_empty={ct.is_tile_empty(cp)}")
+                self.i += 1
+                continue
+            if kind == "store":
+                ct.write_store(st[1], st[2])
+                log(ct, f"write_store({st[1]}, {st[2]})")
+                self.i += 1
+                return
+            if kind == "store_bounds":
+                for val in (2 ** 32 - 1, 2 ** 32, -1):
+                    try:
+                        ct.write_store(13, val)
+                        log(ct, f"write_store(13, {val}) accepted")
+                    except Exception as e:
+                        log(ct, f"write_store(13, {val}) raised {type(e).__name__}: {e}")
+                self.i += 1
+                return
+            if kind == "watch_tile":
+                _, tgt, r1 = st
+                if r % 5 == 0:
+                    log(ct, f"own mine tile {tuple(tgt)} building_id={ct.get_tile_building_id(tgt)} bot_there={ct.get_tile_builder_bot_id(tgt)}")
+                if r >= r1:
+                    self.i += 1
+                    continue
                 return
             if kind == "barrier":
                 if ct.can_build_barrier(st[1]):

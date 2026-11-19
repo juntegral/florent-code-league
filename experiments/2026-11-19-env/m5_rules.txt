@@ -1,0 +1,481 @@
+## LAB=chain
+$ LAB=chain .venv/bin/fcode run bots/_probe/lab.py bots/_probe/lab.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=0 A core Ti=500 hp=500 pos=Position(x=2, y=2) scale=100.0 units=1
+LAB r=0 B core Ti=500 hp=500 pos=Position(x=8, y=8) scale=100.0 units=1
+LAB r=1 A builder_bot first run, spawn index 0, pos Position(x=1, y=1), steps 9
+LAB r=1 B builder_bot first run, spawn index 0, pos Position(x=7, y=7), steps 13
+LAB r=2 A builder_bot first run, spawn index 1, pos Position(x=2, y=1), steps 3
+LAB r=2 B builder_bot first run, spawn index 1, pos Position(x=8, y=7), steps 3
+LAB r=4 A core Ti 434 -> 444 (+10) hp=500
+LAB r=4 B core Ti 434 -> 444 (+10) hp=500
+LAB r=5 A builder_bot built harvester at (1, 6) cost 28 scale now 145.0
+LAB r=5 B builder_bot built harvester at (10, 5) cost 28 scale now 145.0
+LAB r=6 A core Ti 444 -> 416 (-28) hp=500
+LAB r=6 B core Ti 444 -> 416 (-28) hp=500
+LAB r=7 A builder_bot built conveyor at (1, 5) facing NORTH cost 4
+LAB r=7 B builder_bot built conveyor at (10, 6) facing SOUTH cost 4
+LAB r=8 A core Ti 416 -> 422 (+6) hp=500
+LAB r=8 B core Ti 416 -> 422 (+6) hp=500
+LAB r=9 A builder_bot built conveyor at (1, 4) facing NORTH cost 4
+LAB r=9 B builder_bot built conveyor at (10, 7) facing SOUTH cost 4
+LAB r=10 A core Ti 422 -> 418 (-4) hp=500
+LAB r=10 B core Ti 422 -> 418 (-4) hp=500
+LAB r=11 A builder_bot built conveyor at (1, 3) facing EAST cost 4
+LAB r=11 B builder_bot built conveyor at (10, 8) facing WEST cost 4
+LAB r=12 A core Ti 418 -> 424 (+6) hp=500
+LAB r=12 B core Ti 418 -> 424 (+6) hp=500
+LAB r=13 A core Ti 424 -> 434 (+10) hp=500
+LAB r=13 B core Ti 424 -> 434 (+10) hp=500
+LAB r=15 A core Ti 434 -> 444 (+10) hp=500
+LAB r=15 B core Ti 434 -> 444 (+10) hp=500
+LAB r=16 A core Ti 444 -> 454 (+10) hp=500
+LAB r=16 B core Ti 444 -> 454 (+10) hp=500
+LAB r=19 A core Ti 454 -> 464 (+10) hp=500
+LAB r=19 B core Ti 454 -> 464 (+10) hp=500
+LAB r=20 A core Ti 464 -> 474 (+10) hp=500
+LAB r=20 B core Ti 464 -> 474 (+10) hp=500
+LAB r=23 A core Ti 474 -> 484 (+10) hp=500
+LAB r=23 B core Ti 474 -> 484 (+10) hp=500
+LAB r=24 A core Ti 484 -> 494 (+10) hp=500
+LAB r=24 B core Ti 484 -> 494 (+10) hp=500
+LAB r=27 A core Ti 494 -> 504 (+10) hp=500
+LAB r=27 B core Ti 494 -> 504 (+10) hp=500
+LAB r=28 A core Ti 504 -> 514 (+10) hp=500
+LAB r=28 B core Ti 504 -> 514 (+10) hp=500
+LAB r=31 A core Ti 514 -> 524 (+10) hp=500
+LAB r=31 B core Ti 514 -> 524 (+10) hp=500
+LAB r=32 A core Ti 524 -> 534 (+10) hp=500
+LAB r=32 B core Ti 524 -> 534 (+10) hp=500
+LAB r=35 A core Ti 534 -> 544 (+10) hp=500
+LAB r=35 B core Ti 534 -> 544 (+10) hp=500
+LAB r=36 A core Ti 544 -> 554 (+10) hp=500
+LAB r=36 B core Ti 544 -> 554 (+10) hp=500
+LAB r=39 A core Ti 554 -> 564 (+10) hp=500
+LAB r=39 B core Ti 554 -> 564 (+10) hp=500
+LAB r=60 A builder_bot attack (8, 8) type=core can_fire=True hp 500->498 Ti 674->672 standing_on_building=None
+LAB r=70 A builder_bot attack (8, 8) type=core can_fire=True hp 480->478 Ti 694->692 standing_on_building=None
+LAB r=80 A builder_bot attack (8, 8) type=core can_fire=True hp 460->458 Ti 734->732 standing_on_building=None
+LAB r=90 A builder_bot attack (8, 8) type=core can_fire=True hp 440->438 Ti 754->752 standing_on_building=None
+LAB r=100 A core Ti=794 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=100 B core Ti=874 hp=420 pos=Position(x=8, y=8) scale=148.0 units=3
+LAB r=100 A builder_bot attack (8, 8) type=core can_fire=True hp 420->418 Ti 794->792 standing_on_building=None
+LAB r=110 A builder_bot attack (8, 8) type=core can_fire=True hp 400->398 Ti 814->812 standing_on_building=None
+LAB r=120 A builder_bot attack (8, 8) type=core can_fire=True hp 380->378 Ti 854->852 standing_on_building=None
+LAB r=130 A builder_bot attack (8, 8) type=core can_fire=True hp 360->358 Ti 874->872 standing_on_building=None
+LAB r=140 A builder_bot attack (8, 8) type=core can_fire=True hp 340->338 Ti 914->912 standing_on_building=None
+LAB r=148 A core Ti 930 -> 938 (+8) hp=500
+LAB r=148 B core Ti 1104 -> 1114 (+10) hp=324
+LAB r=149 A core Ti 938 -> 936 (-2) hp=500
+LAB r=150 A core Ti 936 -> 934 (-2) hp=500
+LAB r=150 A builder_bot attack (8, 8) type=core can_fire=True hp 320->318 Ti 934->932 standing_on_building=None
+LAB r=150 B builder_bot heal (8, 8) can_heal=True hp 318->322 Ti 1114->1113
+LAB r=151 A core Ti 934 -> 942 (+8) hp=500
+LAB r=151 B core Ti 1114 -> 1123 (+9) hp=322
+LAB r=152 A core Ti 942 -> 950 (+8) hp=500
+LAB r=152 B core Ti 1123 -> 1132 (+9) hp=324
+LAB r=153 A core Ti 950 -> 948 (-2) hp=500
+LAB r=153 B core Ti 1132 -> 1131 (-1) hp=326
+LAB r=154 A core Ti 948 -> 946 (-2) hp=500
+LAB r=154 B core Ti 1131 -> 1130 (-1) hp=328
+LAB r=155 A core Ti 946 -> 954 (+8) hp=500
+LAB r=155 B core Ti 1130 -> 1139 (+9) hp=330
+LAB r=156 A core Ti 954 -> 962 (+8) hp=500
+LAB r=156 B core Ti 1139 -> 1148 (+9) hp=332
+LAB r=157 A core Ti 962 -> 960 (-2) hp=500
+LAB r=157 B core Ti 1148 -> 1147 (-1) hp=334
+LAB r=158 A core Ti 960 -> 958 (-2) hp=500
+LAB r=158 B core Ti 1147 -> 1146 (-1) hp=336
+LAB r=159 A core Ti 958 -> 966 (+8) hp=500
+LAB r=159 B core Ti 1146 -> 1155 (+9) hp=338
+LAB r=160 A core Ti 966 -> 974 (+8) hp=500
+LAB r=160 B core Ti 1155 -> 1164 (+9) hp=340
+LAB r=160 A builder_bot attack (8, 8) type=core can_fire=True hp 340->338 Ti 974->972 standing_on_building=None
+LAB r=160 B builder_bot heal (8, 8) can_heal=True hp 338->342 Ti 1164->1163
+LAB r=161 A core Ti 974 -> 972 (-2) hp=500
+LAB r=161 B core Ti 1164 -> 1163 (-1) hp=342
+LAB r=162 A core Ti 972 -> 970 (-2) hp=500
+LAB r=162 B core Ti 1163 -> 1162 (-1) hp=344
+LAB r=163 A core Ti 970 -> 978 (+8) hp=500
+LAB r=163 B core Ti 1162 -> 1171 (+9) hp=346
+LAB r=164 A core Ti 978 -> 986 (+8) hp=500
+LAB r=164 B core Ti 1171 -> 1180 (+9) hp=348
+LAB r=165 A core Ti 986 -> 984 (-2) hp=500
+LAB r=165 B core Ti 1180 -> 1179 (-1) hp=350
+LAB r=166 A core Ti 984 -> 982 (-2) hp=500
+LAB r=166 B core Ti 1179 -> 1178 (-1) hp=352
+LAB r=167 A core Ti 982 -> 990 (+8) hp=500
+LAB r=167 B core Ti 1178 -> 1187 (+9) hp=354
+LAB r=168 A core Ti 990 -> 998 (+8) hp=500
+LAB r=168 B core Ti 1187 -> 1196 (+9) hp=356
+LAB r=169 A core Ti 998 -> 996 (-2) hp=500
+LAB r=169 B core Ti 1196 -> 1195 (-1) hp=358
+LAB r=170 A core Ti 996 -> 994 (-2) hp=500
+LAB r=170 B core Ti 1195 -> 1194 (-1) hp=360
+LAB r=170 A builder_bot attack (8, 8) type=core can_fire=True hp 360->358 Ti 994->992 standing_on_building=None
+LAB r=170 B builder_bot heal (8, 8) can_heal=True hp 358->362 Ti 1194->1193
+LAB r=171 A core Ti 994 -> 1002 (+8) hp=500
+LAB r=171 B core Ti 1194 -> 1203 (+9) hp=362
+LAB r=180 A builder_bot attack (8, 8) type=core can_fire=True hp 380->378 Ti 1034->1032 standing_on_building=None
+LAB r=180 B builder_bot heal (8, 8) can_heal=True hp 378->382 Ti 1244->1243
+LAB r=190 A builder_bot attack (8, 8) type=core can_fire=True hp 400->398 Ti 1054->1052 standing_on_building=None
+LAB r=190 B builder_bot heal (8, 8) can_heal=True hp 398->402 Ti 1274->1273
+LAB r=198 A core Ti 1080 -> 1078 (-2) hp=500
+LAB r=198 B core Ti 1307 -> 1306 (-1) hp=416
+LAB r=199 A core Ti 1078 -> 1086 (+8) hp=500
+LAB r=199 B core Ti 1306 -> 1315 (+9) hp=418
+LAB r=200 A core Ti 1086 -> 1094 (+8) hp=500
+LAB r=200 A core Ti=1094 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=200 B core Ti 1315 -> 1324 (+9) hp=420
+LAB r=200 B core Ti=1324 hp=420 pos=Position(x=8, y=8) scale=148.0 units=3
+LAB r=200 A builder_bot attack (8, 8) type=core can_fire=True hp 420->418 Ti 1094->1092 standing_on_building=None
+LAB r=200 B builder_bot heal (8, 8) can_heal=True hp 418->422 Ti 1324->1323
+LAB r=201 A core Ti 1094 -> 1092 (-2) hp=500
+LAB r=201 B core Ti 1324 -> 1323 (-1) hp=422
+LAB r=202 A core Ti 1092 -> 1090 (-2) hp=500
+LAB r=202 B core Ti 1323 -> 1322 (-1) hp=424
+LAB r=203 A core Ti 1090 -> 1098 (+8) hp=500
+LAB r=203 B core Ti 1322 -> 1331 (+9) hp=426
+LAB r=204 A core Ti 1098 -> 1106 (+8) hp=500
+LAB r=204 B core Ti 1331 -> 1340 (+9) hp=428
+LAB r=204 B builder_bot built barrier at (11, 5)
+LAB r=205 A core Ti 1106 -> 1104 (-2) hp=500
+LAB r=205 B core Ti 1340 -> 1335 (-5) hp=430
+LAB r=206 A core Ti 1104 -> 1102 (-2) hp=500
+LAB r=206 B core Ti 1335 -> 1334 (-1) hp=432
+LAB r=207 A core Ti 1102 -> 1110 (+8) hp=500
+LAB r=207 B core Ti 1334 -> 1343 (+9) hp=434
+LAB r=208 A core Ti 1110 -> 1118 (+8) hp=500
+LAB r=208 B core Ti 1343 -> 1352 (+9) hp=436
+LAB r=209 A core Ti 1118 -> 1116 (-2) hp=500
+LAB r=209 B core Ti 1352 -> 1351 (-1) hp=438
+LAB r=210 A core Ti 1116 -> 1114 (-2) hp=500
+LAB r=210 B core Ti 1351 -> 1350 (-1) hp=440
+LAB r=210 A builder_bot attack (8, 8) type=core can_fire=True hp 440->438 Ti 1114->1112 standing_on_building=None
+LAB r=210 B builder_bot heal (8, 8) can_heal=True hp 438->442 Ti 1350->1349
+LAB r=211 A core Ti 1114 -> 1122 (+8) hp=500
+LAB r=211 B core Ti 1350 -> 1359 (+9) hp=442
+LAB r=212 A core Ti 1122 -> 1130 (+8) hp=500
+LAB r=212 B core Ti 1359 -> 1368 (+9) hp=444
+LAB r=213 A core Ti 1130 -> 1128 (-2) hp=500
+LAB r=213 B core Ti 1368 -> 1367 (-1) hp=446
+LAB r=214 A core Ti 1128 -> 1126 (-2) hp=500
+LAB r=214 B core Ti 1367 -> 1366 (-1) hp=448
+LAB r=215 A core Ti 1126 -> 1134 (+8) hp=500
+LAB r=215 B core Ti 1366 -> 1375 (+9) hp=450
+LAB r=216 A core Ti 1134 -> 1142 (+8) hp=500
+LAB r=216 B core Ti 1375 -> 1384 (+9) hp=452
+LAB r=217 A core Ti 1142 -> 1140 (-2) hp=500
+LAB r=217 B core Ti 1384 -> 1383 (-1) hp=454
+LAB r=218 A core Ti 1140 -> 1138 (-2) hp=500
+LAB r=218 B core Ti 1383 -> 1382 (-1) hp=456
+LAB r=219 A core Ti 1138 -> 1146 (+8) hp=500
+LAB r=219 B core Ti 1382 -> 1391 (+9) hp=458
+LAB r=220 A core Ti 1146 -> 1154 (+8) hp=500
+LAB r=220 B core Ti 1391 -> 1400 (+9) hp=460
+LAB r=220 A builder_bot attack (8, 8) type=core can_fire=True hp 460->458 Ti 1154->1152 standing_on_building=None
+LAB r=220 B builder_bot heal (8, 8) can_heal=True hp 458->462 Ti 1400->1399
+LAB r=221 A core Ti 1154 -> 1152 (-2) hp=500
+LAB r=221 B core Ti 1400 -> 1399 (-1) hp=462
+LAB r=230 A builder_bot attack (8, 8) type=core can_fire=True hp 480->478 Ti 1174->1172 standing_on_building=None
+LAB r=230 B builder_bot heal (8, 8) can_heal=True hp 478->482 Ti 1430->1429
+LAB r=240 A builder_bot attack (8, 8) type=core can_fire=True hp 500->498 Ti 1214->1212 standing_on_building=None
+LAB r=240 B builder_bot heal (8, 8) can_heal=True hp 498->500 Ti 1480->1479
+LAB r=300 A core Ti=1494 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=300 B core Ti=1770 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=400 A core Ti=1994 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=400 B core Ti=2270 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=500 A core Ti=2494 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=500 B core Ti=2770 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=600 A core Ti=2994 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=600 B core Ti=3270 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=700 A core Ti=3494 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=700 B core Ti=3770 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=800 A core Ti=3994 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=800 B core Ti=4270 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=900 A core Ti=4494 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=900 B core Ti=4770 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+LAB r=999 A core Ti=4984 hp=500 pos=Position(x=2, y=2) scale=148.0 units=3
+LAB r=999 B core Ti=5260 hp=500 pos=Position(x=8, y=8) scale=149.0 units=3
+{"winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 4994, "a_titanium_collected": 2480, "b_titanium": 5270, "b_titanium_collected": 2480, "a_units": 2, "a_buildings": 5, "b_units": 2, "b_buildings": 6}   # wall 0.926 s
+## LAB=steal
+$ LAB=steal .venv/bin/fcode run bots/_probe/lab.py bots/_probe/lab.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=0 A core Ti=500 hp=500 pos=Position(x=2, y=2) scale=100.0 units=1
+LAB r=0 B core Ti=500 hp=500 pos=Position(x=8, y=8) scale=100.0 units=1
+LAB r=1 A builder_bot first run, spawn index 0, pos Position(x=1, y=1), steps 9
+LAB r=1 B builder_bot first run, spawn index 0, pos Position(x=7, y=7), steps 9
+LAB r=2 A builder_bot first run, spawn index 1, pos Position(x=2, y=1), steps 5
+LAB r=2 B builder_bot first run, spawn index 1, pos Position(x=8, y=7), steps 1
+LAB r=4 A core Ti 434 -> 444 (+10) hp=500
+LAB r=4 B core Ti 434 -> 444 (+10) hp=500
+LAB r=5 B builder_bot built harvester at (10, 5) cost 28 scale now 145.0
+LAB r=6 B core Ti 444 -> 416 (-28) hp=500
+LAB r=7 B builder_bot built conveyor at (10, 6) facing SOUTH cost 4
+LAB r=8 A core Ti 444 -> 454 (+10) hp=500
+LAB r=8 B core Ti 416 -> 422 (+6) hp=500
+LAB r=9 B builder_bot built conveyor at (10, 7) facing SOUTH cost 4
+LAB r=10 B core Ti 422 -> 418 (-4) hp=500
+LAB r=11 B builder_bot built conveyor at (10, 8) facing WEST cost 4
+LAB r=12 A core Ti 454 -> 464 (+10) hp=500
+LAB r=12 B core Ti 418 -> 424 (+6) hp=500
+LAB r=13 B core Ti 424 -> 434 (+10) hp=500
+LAB r=15 B core Ti 434 -> 444 (+10) hp=500
+LAB r=16 A core Ti 464 -> 474 (+10) hp=500
+LAB r=16 B core Ti 444 -> 454 (+10) hp=500
+LAB r=19 B core Ti 454 -> 464 (+10) hp=500
+LAB r=20 A core Ti 474 -> 484 (+10) hp=500
+LAB r=20 B core Ti 464 -> 474 (+10) hp=500
+LAB r=23 B core Ti 474 -> 484 (+10) hp=500
+LAB r=24 A core Ti 484 -> 494 (+10) hp=500
+LAB r=24 B core Ti 484 -> 494 (+10) hp=500
+LAB r=27 B core Ti 494 -> 504 (+10) hp=500
+LAB r=28 A core Ti 494 -> 504 (+10) hp=500
+LAB r=28 B core Ti 504 -> 514 (+10) hp=500
+LAB r=31 B core Ti 514 -> 524 (+10) hp=500
+LAB r=32 A core Ti 504 -> 514 (+10) hp=500
+LAB r=32 B core Ti 524 -> 534 (+10) hp=500
+LAB r=35 B core Ti 534 -> 544 (+10) hp=500
+LAB r=36 A core Ti 514 -> 524 (+10) hp=500
+LAB r=36 B core Ti 544 -> 554 (+10) hp=500
+LAB r=39 B core Ti 554 -> 564 (+10) hp=500
+LAB r=100 A core Ti=684 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=100 B core Ti=874 hp=500 pos=Position(x=8, y=8) scale=148.0 units=3
+LAB r=100 A builder_bot built conveyor at (9, 5) facing WEST cost 4
+LAB r=101 A builder_bot watch own conveyor (9, 5) stored=None Ti=680
+LAB r=102 A builder_bot watch own conveyor (9, 5) stored=None Ti=680
+LAB r=103 A builder_bot watch own conveyor (9, 5) stored=None Ti=680
+LAB r=104 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=690
+LAB r=105 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=690
+LAB r=106 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=690
+LAB r=107 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=690
+LAB r=108 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=700
+LAB r=109 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=700
+LAB r=110 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=700
+LAB r=111 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=700
+LAB r=112 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=710
+LAB r=113 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=710
+LAB r=114 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=710
+LAB r=115 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=710
+LAB r=116 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=720
+LAB r=117 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=720
+LAB r=118 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=720
+LAB r=119 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=720
+LAB r=120 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=730
+LAB r=121 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=730
+LAB r=122 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=730
+LAB r=123 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=730
+LAB r=124 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=740
+LAB r=125 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=740
+LAB r=126 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=740
+LAB r=127 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=740
+LAB r=128 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=750
+LAB r=129 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=750
+LAB r=130 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=750
+LAB r=131 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=750
+LAB r=132 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=760
+LAB r=133 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=760
+LAB r=134 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=760
+LAB r=135 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=760
+LAB r=136 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=770
+LAB r=137 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=770
+LAB r=138 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=770
+LAB r=139 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=770
+LAB r=140 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=780
+LAB r=141 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=780
+LAB r=142 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=780
+LAB r=143 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=780
+LAB r=144 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=790
+LAB r=145 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=790
+LAB r=146 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=790
+LAB r=147 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=790
+LAB r=148 A core Ti 790 -> 800 (+10) hp=500
+LAB r=148 B core Ti 1094 -> 1104 (+10) hp=500
+LAB r=148 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=800
+LAB r=149 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=800
+LAB r=150 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=800
+LAB r=151 B core Ti 1104 -> 1114 (+10) hp=500
+LAB r=151 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=800
+LAB r=152 A core Ti 800 -> 810 (+10) hp=500
+LAB r=152 B core Ti 1114 -> 1124 (+10) hp=500
+LAB r=152 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=810
+LAB r=153 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=810
+LAB r=154 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=810
+LAB r=155 B core Ti 1124 -> 1134 (+10) hp=500
+LAB r=155 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=810
+LAB r=156 A core Ti 810 -> 820 (+10) hp=500
+LAB r=156 B core Ti 1134 -> 1144 (+10) hp=500
+LAB r=156 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=820
+LAB r=157 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=820
+LAB r=158 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=820
+LAB r=159 B core Ti 1144 -> 1154 (+10) hp=500
+LAB r=159 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=820
+LAB r=160 A core Ti 820 -> 830 (+10) hp=500
+LAB r=160 B core Ti 1154 -> 1164 (+10) hp=500
+LAB r=160 A builder_bot watch own conveyor (9, 5) stored=ResourceType.TITANIUM Ti=830
+LAB r=160 A builder_bot destroy own conveyor (9, 5) stored=ResourceType.TITANIUM Ti 830->830
+LAB r=163 B core Ti 1164 -> 1174 (+10) hp=500
+LAB r=164 A core Ti 830 -> 840 (+10) hp=500
+LAB r=164 B core Ti 1174 -> 1184 (+10) hp=500
+LAB r=167 B core Ti 1184 -> 1194 (+10) hp=500
+LAB r=168 A core Ti 840 -> 850 (+10) hp=500
+LAB r=168 B core Ti 1194 -> 1204 (+10) hp=500
+LAB r=171 B core Ti 1204 -> 1214 (+10) hp=500
+LAB r=199 B core Ti 1344 -> 1354 (+10) hp=500
+LAB r=200 A core Ti 920 -> 930 (+10) hp=500
+LAB r=200 A core Ti=930 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=200 B core Ti 1354 -> 1364 (+10) hp=500
+LAB r=200 B core Ti=1364 hp=500 pos=Position(x=8, y=8) scale=148.0 units=3
+LAB r=202 A core Ti 930 -> 928 (-2) hp=500
+LAB r=203 A core Ti 928 -> 926 (-2) hp=500
+LAB r=203 B core Ti 1364 -> 1374 (+10) hp=500
+LAB r=204 A core Ti 926 -> 934 (+8) hp=500
+LAB r=204 B core Ti 1374 -> 1384 (+10) hp=500
+LAB r=205 A core Ti 934 -> 932 (-2) hp=500
+LAB r=206 A core Ti 932 -> 930 (-2) hp=500
+LAB r=207 A core Ti 930 -> 928 (-2) hp=500
+LAB r=207 B core Ti 1384 -> 1394 (+10) hp=500
+LAB r=208 A core Ti 928 -> 936 (+8) hp=500
+LAB r=208 B core Ti 1394 -> 1404 (+10) hp=500
+LAB r=209 A core Ti 936 -> 934 (-2) hp=500
+LAB r=210 A core Ti 934 -> 932 (-2) hp=500
+LAB r=210 A builder_bot attack (10, 5) type=harvester can_fire=True hp 12->10 Ti 932->930 standing_on_building=None
+LAB r=211 A core Ti 932 -> 930 (-2) hp=500
+LAB r=211 B core Ti 1404 -> 1414 (+10) hp=500
+LAB r=212 A core Ti 930 -> 938 (+8) hp=500
+LAB r=212 B core Ti 1414 -> 1424 (+10) hp=500
+LAB r=213 A core Ti 938 -> 936 (-2) hp=500
+LAB r=214 A core Ti 936 -> 934 (-2) hp=500
+LAB r=215 A core Ti 934 -> 932 (-2) hp=500
+LAB r=215 B core Ti 1424 -> 1434 (+10) hp=500
+LAB r=216 A core Ti 932 -> 940 (+8) hp=500
+LAB r=216 B core Ti 1434 -> 1444 (+10) hp=500
+LAB r=216 A builder_bot attack target (10, 5) has no building (destroyed?)
+LAB r=220 A core Ti 940 -> 950 (+10) hp=500
+LAB r=220 B core Ti 1444 -> 1454 (+10) hp=500
+LAB r=290 A builder_bot attack (10, 8) type=conveyor can_fire=True hp 12->10 Ti 1112->1110 standing_on_building=298345439
+LAB r=296 A builder_bot attack target (10, 8) has no building (destroyed?)
+LAB r=300 A core Ti=1130 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=300 B core Ti=1654 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=400 A core Ti=1380 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=400 B core Ti=1904 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=500 A core Ti=1630 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=500 B core Ti=2154 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=600 A core Ti=1880 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=600 B core Ti=2404 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=700 A core Ti=2130 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=700 B core Ti=2654 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=800 A core Ti=2380 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=800 B core Ti=2904 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=900 A core Ti=2630 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=900 B core Ti=3154 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+LAB r=999 A core Ti=2870 hp=500 pos=Position(x=2, y=2) scale=140.0 units=3
+LAB r=999 B core Ti=3394 hp=500 pos=Position(x=8, y=8) scale=142.0 units=3
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 2880, "a_titanium_collected": 0, "b_titanium": 3404, "b_titanium_collected": 510, "a_units": 2, "a_buildings": 1, "b_units": 2, "b_buildings": 3}   # wall 0.898 s
+## LAB=misc
+$ LAB=misc .venv/bin/fcode run bots/_probe/lab.py bots/_probe/lab.py maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+LAB r=0 A core Ti=500 hp=500 pos=Position(x=2, y=2) scale=100.0 units=1
+LAB r=0 B core Ti=500 hp=500 pos=Position(x=8, y=8) scale=100.0 units=1
+LAB r=1 A core unit count 1 -> 2
+LAB r=1 B core unit count 1 -> 2
+LAB r=1 A builder_bot first run, spawn index 0, pos Position(x=1, y=1), steps 7
+LAB r=1 B builder_bot first run, spawn index 0, pos Position(x=7, y=7), steps 4
+LAB r=2 A core unit count 2 -> 3
+LAB r=2 B core unit count 2 -> 3
+LAB r=2 A builder_bot first run, spawn index 1, pos Position(x=2, y=1), steps 9
+LAB r=2 B builder_bot first run, spawn index 1, pos Position(x=8, y=7), steps 1
+LAB r=4 A core Ti 434 -> 444 (+10) hp=500
+LAB r=4 B core Ti 434 -> 444 (+10) hp=500
+LAB r=7 A builder_bot built mine at (5, 4) cost 8
+LAB r=8 A core Ti 444 -> 446 (+2) hp=500
+LAB r=8 B core Ti 444 -> 454 (+10) hp=500
+LAB r=8 A builder_bot built conveyor at (4, 5) facing NORTH cost 4
+LAB r=9 A core Ti 446 -> 442 (-4) hp=500
+LAB r=9 A builder_bot can_build_barrier on ore tile (6, 1) env=ORE_TITANIUM: True
+LAB r=9 A builder_bot built barrier on ore; can_build_harvester there now: False
+LAB r=9 A builder_bot can_build_mine on own conveyor tile (4, 5): False
+LAB r=9 A builder_bot own core tile (2,2): in_vision=True is_tile_passable=False is_tile_empty=False
+LAB r=10 A core Ti 442 -> 438 (-4) hp=500
+LAB r=12 A core Ti 438 -> 448 (+10) hp=500
+LAB r=12 B core Ti 454 -> 464 (+10) hp=500
+LAB r=16 A core Ti 448 -> 458 (+10) hp=500
+LAB r=16 B core Ti 464 -> 474 (+10) hp=500
+LAB r=20 A core Ti 458 -> 468 (+10) hp=500
+LAB r=20 B core Ti 474 -> 484 (+10) hp=500
+LAB r=20 A builder_bot write_store(14, 111)
+LAB r=20 A builder_bot write_store(14, 222)
+LAB r=21 A core store[14]=222 store[13]=0
+LAB r=21 B core store[14]=0 store[13]=0
+LAB r=22 A core store[14]=222 store[13]=0
+LAB r=22 B core store[14]=0 store[13]=0
+LAB r=22 A builder_bot write_store(13, 4294967295) accepted
+LAB r=22 A builder_bot write_store(13, 4294967296) raised OverflowError: number too large to fit in target type
+LAB r=22 A builder_bot write_store(13, -1) raised OverflowError: number too small to fit in target type
+LAB r=23 A core store[14]=222 store[13]=4294967295
+LAB r=23 B core store[14]=0 store[13]=0
+LAB r=24 A core Ti 468 -> 478 (+10) hp=500
+LAB r=24 A core store[14]=222 store[13]=4294967295
+LAB r=24 B core Ti 484 -> 494 (+10) hp=500
+LAB r=24 B core store[14]=0 store[13]=0
+LAB r=25 A builder_bot own mine tile (5, 4) building_id=153334590 bot_there=None
+LAB r=28 A core Ti 478 -> 488 (+10) hp=500
+LAB r=28 B core Ti 494 -> 504 (+10) hp=500
+LAB r=30 A builder_bot own mine tile (5, 4) building_id=153334590 bot_there=None
+LAB r=32 A core Ti 488 -> 498 (+10) hp=500
+LAB r=32 B core Ti 504 -> 514 (+10) hp=500
+LAB r=35 B core unit count 3 -> 2
+LAB r=35 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=36 A core Ti 498 -> 508 (+10) hp=500
+LAB r=36 B core Ti 514 -> 524 (+10) hp=500
+LAB r=40 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=45 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=50 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=55 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=60 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=65 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=70 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=75 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=80 A builder_bot own mine tile (5, 4) building_id=None bot_there=None
+LAB r=100 A core Ti=668 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=100 B core Ti=684 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=148 A core Ti 778 -> 788 (+10) hp=500
+LAB r=148 B core Ti 794 -> 804 (+10) hp=500
+LAB r=152 A core Ti 788 -> 798 (+10) hp=500
+LAB r=152 B core Ti 804 -> 814 (+10) hp=500
+LAB r=156 A core Ti 798 -> 808 (+10) hp=500
+LAB r=156 B core Ti 814 -> 824 (+10) hp=500
+LAB r=160 A core Ti 808 -> 818 (+10) hp=500
+LAB r=160 B core Ti 824 -> 834 (+10) hp=500
+LAB r=164 A core Ti 818 -> 828 (+10) hp=500
+LAB r=164 B core Ti 834 -> 844 (+10) hp=500
+LAB r=168 A core Ti 828 -> 838 (+10) hp=500
+LAB r=168 B core Ti 844 -> 854 (+10) hp=500
+LAB r=200 A core Ti 908 -> 918 (+10) hp=500
+LAB r=200 A core Ti=918 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=200 B core Ti 924 -> 934 (+10) hp=500
+LAB r=200 B core Ti=934 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=204 A core Ti 918 -> 928 (+10) hp=500
+LAB r=204 B core Ti 934 -> 944 (+10) hp=500
+LAB r=208 A core Ti 928 -> 938 (+10) hp=500
+LAB r=208 B core Ti 944 -> 954 (+10) hp=500
+LAB r=212 A core Ti 938 -> 948 (+10) hp=500
+LAB r=212 B core Ti 954 -> 964 (+10) hp=500
+LAB r=216 A core Ti 948 -> 958 (+10) hp=500
+LAB r=216 B core Ti 964 -> 974 (+10) hp=500
+LAB r=220 A core Ti 958 -> 968 (+10) hp=500
+LAB r=220 B core Ti 974 -> 984 (+10) hp=500
+LAB r=300 A core Ti=1168 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=300 B core Ti=1184 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=400 A core Ti=1418 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=400 B core Ti=1434 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=500 A core Ti=1668 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=500 B core Ti=1684 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=600 A core Ti=1918 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=600 B core Ti=1934 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=700 A core Ti=2168 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=700 B core Ti=2184 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=800 A core Ti=2418 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=800 B core Ti=2434 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=900 A core Ti=2668 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=900 B core Ti=2684 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+LAB r=999 A core Ti=2908 hp=500 pos=Position(x=2, y=2) scale=142.0 units=3
+LAB r=999 B core Ti=2924 hp=500 pos=Position(x=8, y=8) scale=120.0 units=2
+{"winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2918, "a_titanium_collected": 0, "b_titanium": 2934, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 3, "b_units": 1, "b_buildings": 1}   # wall 0.971 s

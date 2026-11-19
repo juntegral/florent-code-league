@@ -11,12 +11,15 @@ bots/_probe/lab.py, scenario by environment variable LAB. Output: the bots' LAB 
          watches it, destroys it (round 160), then hits B's harvester (round 200) and a conveyor.
          Settles: does an enemy conveyor next to a harvester take half its output; does destroying
          a loaded conveyor pay its owner; bot attack on harvester and conveyor.
+  misc   A: barrier on an ore tile; a mine on an empty tile and on a conveyor tile; two bots write
+         the same store slot in the same round (111 by the earlier-spawned bot, 222 by the later);
+         u32 bounds of a slot; is the own core tile passable. B: a bot walks onto A's mine.
 Run: python3 experiments/2026-11-19-env/m5_rules.py > experiments/2026-11-19-env/m5_rules.txt
 """
 import json
 from _lib import run_one
 
-for lab in ("chain", "steal"):
+for lab in ("chain", "steal", "misc"):
     r = run_one("bots/_probe/lab.py", "bots/_probe/lab.py", "dev_open12", 1, tle=10, env={"LAB": lab})
     print(f"## LAB={lab}")
     print(f"$ LAB={lab} " + r["cmd"])

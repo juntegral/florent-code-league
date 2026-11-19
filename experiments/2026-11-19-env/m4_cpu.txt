@@ -40,3 +40,40 @@ SUMMARY procs=1 map=dev_walls16 type=core units=8 turns=8000 mean_us=52 max_us=4
 SUMMARY procs=1 map=dev_walls16 type=gunner units=37 turns=33167 mean_us=5 max_us=96 over5ms=0 over8ms=0 over10ms=0 interrupted=0
 SUMMARY procs=1 failed_commands=0
 ## 4 process(es) at once
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4812, "a_titanium_collected": 2480, "b_titanium": 6983, "b_titanium_collected": 4930, "a_units": 8, "a_buildings": 32, "b_units": 12, "b_buildings": 28}   # wall 5.527 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 11759, "a_titanium_collected": 9830, "b_titanium": 2063, "b_titanium_collected": 0, "a_units": 13, "a_buildings": 39, "b_units": 13, "b_buildings": 23}   # wall 6.103 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6399, "a_titanium_collected": 5650, "b_titanium": 325, "b_titanium_collected": 270, "a_units": 5, "a_buildings": 56, "b_units": 11, "b_buildings": 32}   # wall 5.951 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3392, "a_titanium_collected": 1220, "b_titanium": 8323, "b_titanium_collected": 6120, "a_units": 10, "a_buildings": 37, "b_units": 9, "b_buildings": 30}   # wall 5.855 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6748, "a_titanium_collected": 4940, "b_titanium": 2303, "b_titanium_collected": 0, "a_units": 12, "a_buildings": 55, "b_units": 8, "b_buildings": 36}   # wall 5.566 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 2097, "a_titanium_collected": 0, "b_titanium": 9021, "b_titanium_collected": 7140, "a_units": 9, "a_buildings": 53, "b_units": 13, "b_buildings": 44}   # wall 5.955 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6955, "a_titanium_collected": 4740, "b_titanium": 9438, "b_titanium_collected": 7290, "a_units": 5, "a_buildings": 75, "b_units": 10, "b_buildings": 39}   # wall 5.038 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 7170, "a_titanium_collected": 4890, "b_titanium": 2228, "b_titanium_collected": 0, "a_units": 7, "a_buildings": 47, "b_units": 9, "b_buildings": 32}   # wall 4.479 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4450, "a_titanium_collected": 2440, "b_titanium": 2392, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 88, "b_units": 5, "b_buildings": 46}   # wall 4.028 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4087, "a_titanium_collected": 2420, "b_titanium": 2468, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 137, "b_units": 5, "b_buildings": 41}   # wall 3.963 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6972, "a_titanium_collected": 4860, "b_titanium": 4431, "b_titanium_collected": 2360, "a_units": 5, "a_buildings": 82, "b_units": 9, "b_buildings": 58}   # wall 5.178 s
+$ PROBE_CPU=1 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3931, "a_titanium_collected": 2450, "b_titanium": 3435, "b_titanium_collected": 1760, "a_units": 5, "a_buildings": 155, "b_units": 13, "b_buildings": 61}   # wall 5.193 s
+SUMMARY procs=4 map=ALL type=builder_bot units=120 turns=118940 mean_us=221 max_us=4321 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=ALL type=core units=24 turns=24000 mean_us=61 max_us=663 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=ALL type=gunner units=88 turns=79426 mean_us=5 max_us=159 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_big20 type=builder_bot units=40 turns=39880 mean_us=220 max_us=1547 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_big20 type=core units=8 turns=8000 mean_us=52 max_us=663 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_big20 type=gunner units=12 turns=9626 mean_us=6 max_us=82 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_open12 type=builder_bot units=40 turns=39180 mean_us=232 max_us=1921 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_open12 type=core units=8 turns=8000 mean_us=71 max_us=592 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_open12 type=gunner units=43 turns=39197 mean_us=5 max_us=159 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_walls16 type=builder_bot units=40 turns=39880 mean_us=212 max_us=4321 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_walls16 type=core units=8 turns=8000 mean_us=58 max_us=504 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 map=dev_walls16 type=gunner units=33 turns=30603 mean_us=5 max_us=140 over5ms=0 over8ms=0 over10ms=0 interrupted=0
+SUMMARY procs=4 failed_commands=0

@@ -1,0 +1,77 @@
+# M7 seed effect. _probe vs _probe, PROBE_SEED=7, --tle 10, 4 processes at once
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 7.098 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 7.26 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 7.423 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 6.641 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 5 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 6.941 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 6 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 6.44 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 7 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 6.775 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 8 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 8.293 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 9 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 7.066 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 10 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 7.106 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 11 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3809, "a_titanium_collected": 2680, "b_titanium": 3804, "b_titanium_collected": 4660, "a_units": 15, "a_buildings": 32, "b_units": 15, "b_buildings": 29}   # wall 8.111 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_open12.map26 --seed 12 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4488, "a_titanium_collected": 2450, "b_titanium": 5216, "b_titanium_collected": 4880, "a_units": 12, "a_buildings": 36, "b_units": 10, "b_buildings": 24}   # wall 6.773 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.052 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 6.088 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 4.813 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.34 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 5 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.037 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 6 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 4.722 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 7 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 4.693 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 8 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.695 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 9 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.546 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 10 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.417 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 11 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.62 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_walls16.map26 --seed 12 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4388, "a_titanium_collected": 2310, "b_titanium": 6603, "b_titanium_collected": 4630, "a_units": 9, "a_buildings": 57, "b_units": 12, "b_buildings": 43}   # wall 5.052 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.793 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.296 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.71 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.034 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 5 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.224 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 6 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.026 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 7 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.179 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 8 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.77 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 9 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.544 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 10 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 3.66 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 11 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.221 s
+$ PROBE_SEED=7 .venv/bin/fcode run _probe _probe maps/dev/dev_big20.map26 --seed 12 --tle 10 --mark 0 --json --replay <scratch>/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4374, "a_titanium_collected": 2440, "b_titanium": 2248, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 108, "b_units": 7, "b_buildings": 51}   # wall 4.122 s
+SUMMARY map=dev_open12 seeds=12 distinct_results=2 winners_by_seed=BBBBBBBBBBBB seed_groups=[[1, 3, 4, 6, 9, 12], [2, 5, 7, 8, 10, 11]]
+SUMMARY map=dev_walls16 seeds=12 distinct_results=1 winners_by_seed=BBBBBBBBBBBB seed_groups=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]
+SUMMARY map=dev_big20 seeds=12 distinct_results=1 winners_by_seed=AAAAAAAAAAAA seed_groups=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]
+SUMMARY failed_commands=0
