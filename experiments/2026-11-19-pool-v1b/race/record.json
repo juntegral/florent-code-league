@@ -1,0 +1,124 @@
+{
+ "backend": "command",
+ "game": "command",
+ "base": "bots/starter",
+ "budget": "tle10",
+ "budget_screen": null,
+ "config": {
+  "k_screen": 8,
+  "n_screen": 0,
+  "k_target": 3,
+  "n_target": 20,
+  "n_confirm": 30,
+  "leave_rule": "mean>2se",
+  "budget_S": null,
+  "cluster_stats": true,
+  "batch_pairs": 8
+ },
+ "candidates": [
+  {
+   "spec": "bots/v1",
+   "why": "기준 봇 v1(docs/design-v0.md (라)): 코어가 광석을 배정하고 일꾼이 컨베이어 사슬과 하베스터를 놓는다",
+   "basis": "docs/design-v0.md (라), experiments/2026-11-19-v1/g1.txt",
+   "expected_rank": 1,
+   "canon": "bots/v1",
+   "status": "active"
+  }
+ ],
+ "rounds": [
+  {
+   "phase": "target",
+   "budget": "tle10",
+   "n_registered": 20,
+   "units": {
+    "n": 20,
+    "sha256": "c5e01e7ba9a559db7bd567e82406238deb8be17cbeb925059c4261e5d3353ec5"
+   },
+   "status": "ok",
+   "table": [
+    {
+     "cand": "bots/v1",
+     "n_units": 20,
+     "n_run": 20,
+     "valid": 20,
+     "mean": 1.0,
+     "se": 0.0,
+     "clusters": 5,
+     "pos_clusters": 5,
+     "neg_clusters": 0,
+     "enough": true
+    }
+   ]
+  },
+  {
+   "phase": "confirm",
+   "budget": "tle10",
+   "n_registered": 30,
+   "units": {
+    "n": 30,
+    "sha256": "c78ee4fdba858f21007705d2ad0478bfce358baa54c199e1119fef465b6b69c6"
+   },
+   "status": "ok",
+   "table": [
+    {
+     "cand": "bots/v1",
+     "n_units": 30,
+     "n_run": 30,
+     "valid": 30,
+     "mean": 1.0,
+     "se": 0.0,
+     "clusters": 5,
+     "pos_clusters": 5,
+     "neg_clusters": 0,
+     "enough": true
+    }
+   ]
+  }
+ ],
+ "confirm": {
+  "cand": "bots/v1",
+  "mean": 1.0,
+  "se": 0.0,
+  "valid": 30,
+  "rule": "mean>2se",
+  "passed": true
+ },
+ "decision": {
+  "chosen": "bots/v1",
+  "action": "leave",
+  "code": "confirmed",
+  "rule_line": "3",
+  "note": "mean>2se"
+ },
+ "ledger": {
+  "limits": {},
+  "spent": {
+   "runs": 100
+  },
+  "by_phase": {
+   "target": {
+    "runs": 40
+   },
+   "confirm": {
+    "runs": 60
+   }
+  },
+  "refused": []
+ },
+ "flags": [],
+ "predictions_scored": {
+  "n": 1,
+  "match": 1
+ },
+ "timing": {
+  "workers": 3,
+  "wall_s_total": 169.48766039899965,
+  "phase_wall_s": {
+   "target": 66.18878527200013,
+   "confirm": 103.29874981600005
+  },
+  "backend_wall": {
+   "wall_s": 441.83396305399674
+  }
+ }
+}
