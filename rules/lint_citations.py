@@ -40,7 +40,7 @@ DECISION = {"H", "M", "L"}
 # `doc:12`, `doc:12-15`, `doc:12,14`, `docs/florent-docs.md:12`, `docs/florent-docs.md:12-15`
 CITE = re.compile(r"(?:(?<![\w/.-])doc|docs/florent-docs\.md):(\d+(?:[-–]\d+)?(?:,\d+(?:[-–]\d+)?)*)")
 REG_ID = re.compile(r"\bR-[A-Z]+-\d+\b")
-EVIDENCE = re.compile(r"(?:(?<![\w/.-])doc|docs/florent-docs\.md):\d|\bR-[A-Z]+-\d+\b|experiments/|미확인|가설")
+EVIDENCE = re.compile(r"(?:(?<![\w/.-])doc|docs/florent-docs\.md):\d|\bR-[A-Z]+-\d+\b|experiments/|\b(?:env|anat|op)[:/]|\b[\w.-]+\.(?:txt|json|jsonl|py|md):\d|미확인|가설|관측|추론")
 NUMBER = re.compile(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?")
 RULE_WORD = re.compile(
     r"\b(?:cost|costs|Ti|HP|hp|range|radius|r²|r2|d²|d2|damage|dmg|ammo|reload|cooldown|cap|scale)\b"
