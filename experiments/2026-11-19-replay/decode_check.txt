@@ -1,0 +1,146 @@
+# Decoder check: decoder final state vs `fcode run --json` (docs/operations-v1.md K2). Test: tools/replay/test_decode.py
+# Command: python3 -I tools/replay/test_decode.py   (games run with --tle 10, at most 4 processes, replays in a scratch folder)
+# Compared fields: winner, win_condition, a_titanium_collected, b_titanium_collected, a_titanium, b_titanium, a_units, b_units, a_buildings, b_buildings, turns
+# Select maps (harness/pool_split.json `select`) and dev maps only; the scoring maps are not used.
+# Counting rule for units/buildings found by this comparison (differs from docs/florent-docs.md:854-862):
+#   units = builder bots + turrets (core not counted); buildings = core + conveyor/splitter/harvester/barrier/mine (turrets not counted).
+# Games are not deterministic (the same command can give a different game), so each row compares the one run it lists.
+
+ok  a                      b                        seed map           win_condition     mismatch
+yes bots/v1                bots/starter             1    dev/gen_mx_12x12 titanium_collected -
+yes bots/starter           bots/v1                  2    dev/gen_mx_12x12 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      3    dev/gen_mx_12x12 titanium_collected -
+yes bots/_probe/rush.py    bots/v1                  4    dev/gen_mx_12x12 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             5    dev/gen_mx_12x12 core_destroyed    -
+yes bots/starter           bots/_probe/rush.py      6    dev/gen_mx_12x12 core_destroyed    -
+yes bots/v1                bots/starter             7    dev/dev_big20 titanium_collected -
+yes bots/starter           bots/v1                  8    dev/dev_big20 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      9    dev/dev_big20 titanium_collected -
+yes bots/_probe/rush.py    bots/v1                  10   dev/dev_big20 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             11   dev/dev_big20 core_destroyed    -
+yes bots/starter           bots/_probe/rush.py      12   dev/dev_big20 core_destroyed    -
+yes bots/v1                bots/starter             13   dev/dev_walls16 titanium_collected -
+yes bots/starter           bots/v1                  14   dev/dev_walls16 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      15   dev/dev_walls16 titanium_collected -
+yes bots/_probe/rush.py    bots/v1                  16   dev/dev_walls16 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             17   dev/dev_walls16 core_destroyed    -
+yes bots/starter           bots/_probe/rush.py      18   dev/dev_walls16 core_destroyed    -
+yes bots/v1                bots/starter             19   dev/dev_open12 titanium_collected -
+yes bots/starter           bots/v1                  20   dev/dev_open12 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      21   dev/dev_open12 titanium_collected -
+yes bots/_probe/rush.py    bots/v1                  22   dev/dev_open12 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             23   dev/dev_open12 core_destroyed    -
+yes bots/starter           bots/_probe/rush.py      24   dev/dev_open12 titanium_collected -
+yes bots/v1                bots/starter             25   dev/gen_rot_16x16 titanium_collected -
+yes bots/starter           bots/v1                  26   dev/gen_rot_16x16 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      27   dev/gen_rot_16x16 titanium_collected -
+yes bots/_probe/rush.py    bots/v1                  28   dev/gen_rot_16x16 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             29   dev/gen_rot_16x16 titanium_collected -
+yes bots/starter           bots/_probe/rush.py      30   dev/gen_rot_16x16 core_destroyed    -
+yes bots/v1                bots/starter             31   dev/gen_my_24x14 titanium_collected -
+yes bots/starter           bots/v1                  32   dev/gen_my_24x14 titanium_collected -
+yes bots/v1                bots/_probe/rush.py      33   dev/gen_my_24x14 titanium_stored   -
+yes bots/_probe/rush.py    bots/v1                  34   dev/gen_my_24x14 titanium_collected -
+yes bots/_probe/rush.py    bots/starter             35   dev/gen_my_24x14 core_destroyed    -
+yes bots/starter           bots/_probe/rush.py      36   dev/gen_my_24x14 core_destroyed    -
+yes bots/v1                bots/starter             37   senja         titanium_collected -
+yes bots/starter           bots/v1                  38   senja         titanium_collected -
+yes bots/_probe/rush.py    bots/starter             39   senja         core_destroyed    -
+yes bots/v1                bots/_probe/rush.py      40   senja         titanium_collected -
+yes bots/v1                bots/starter             41   oresund       titanium_collected -
+yes bots/starter           bots/v1                  42   oresund       titanium_collected -
+yes bots/_probe/rush.py    bots/starter             43   oresund       harvesters        -
+yes bots/v1                bots/_probe/rush.py      44   oresund       titanium_collected -
+yes bots/v1                bots/starter             45   fano          titanium_collected -
+yes bots/starter           bots/v1                  46   fano          titanium_collected -
+yes bots/_probe/rush.py    bots/starter             47   fano          core_destroyed    -
+yes bots/v1                bots/_probe/rush.py      48   fano          titanium_collected -
+yes bots/v1                bots/starter             49   dovre         titanium_collected -
+yes bots/starter           bots/v1                  50   dovre         titanium_collected -
+yes bots/_probe/rush.py    bots/starter             51   dovre         core_destroyed    -
+yes bots/v1                bots/_probe/rush.py      52   dovre         titanium_collected -
+yes bots/v1                bots/starter             53   hallands      titanium_collected -
+yes bots/starter           bots/v1                  54   hallands      titanium_collected -
+yes bots/_probe/rush.py    bots/starter             55   hallands      core_destroyed    -
+yes bots/v1                bots/_probe/rush.py      56   hallands      titanium_collected -
+
+SUMMARY games=56 matched=56 mismatched=0 core_destroyed_games=14 draws=0
+ENTITY KINDS PLACED over all games (from the decoded replays): {"builder_bot": 526, "conveyor": 5113, "gunner": 196, "harvester": 382}
+WIN CONDITIONS: {"core_destroyed": 14, "harvesters": 1, "titanium_collected": 40, "titanium_stored": 1}
+
+PROBE (bots/_probe/decode_probe.py vs passive rush bot, dev_open12 seed 1): bot-reported builds equal decoded events
+  header of dev/dev_open12 equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of dev/gen_mx_12x12 equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of dev/gen_rot_16x16 equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of senja equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of fano equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of dovre equals the map file (size, rows, cores, game_mode=0, pit=None)
+  header of hallands equals the map file (size, rows, cores, game_mode=0, pit=None)
+  round 1 conveyor at (1,0) facing EAST: bot said id 185254775; decoder says id 185254775 place event [1, 'conveyor', 1, 0], dir east
+  round 3 splitter at (2,0) facing WEST: bot said id 370780532; decoder says id 370780532 place event [3, 'splitter', 2, 0], dir west
+  round 5 mine at (3,0) facing -: bot said id 82106500; decoder says id 82106500 place event [5, 'mine', 3, 0], dir None
+  round 7 barrier at (3,1) facing -: bot said id 153334590; decoder says id 153334590 place event [7, 'barrier', 3, 1], dir None
+  round 9 gunner at (2,1) facing NORTHWEST: bot said id 439589518; decoder says id 439589518 place event [9, 'gunner', 2, 1], dir northwest
+  round 11 sentinel at (1,1) facing SOUTH: bot said id 35615129; decoder says id 35615129 place event [11, 'sentinel', 1, 1], dir south
+  round 14 launcher at (0,0) facing -: bot said id 298345439; decoder says id 298345439 place event [14, 'launcher', 0, 0], dir None
+  round 17 spike at (4,0) facing -: bot said id 967916171; decoder says id 967916171 place event [17, 'spike', 4, 0], dir None
+  resign probe: resign_message='probe resign' win_condition='resigned' turns=6 equal the result JSON; stdout text of round 2 seen in BotOutput.stdout
+  final counts equal the game's result JSON: a_units=5 (1 builder + 4 turrets), a_buildings=4 (core, splitter, mine, barrier)
+
+# Commands (one per game):
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/gen_mx_12x12.map26 --seed 1 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_gen_mx_12x12_s1.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/gen_mx_12x12.map26 --seed 2 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_gen_mx_12x12_s2.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/gen_mx_12x12.map26 --seed 3 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_gen_mx_12x12_s3.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/gen_mx_12x12.map26 --seed 4 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_gen_mx_12x12_s4.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/gen_mx_12x12.map26 --seed 5 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_gen_mx_12x12_s5.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/gen_mx_12x12.map26 --seed 6 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_gen_mx_12x12_s6.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/dev_big20.map26 --seed 7 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_dev_big20_s7.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/dev_big20.map26 --seed 8 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_dev_big20_s8.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/dev_big20.map26 --seed 9 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_dev_big20_s9.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/dev_big20.map26 --seed 10 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_dev_big20_s10.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/dev_big20.map26 --seed 11 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_dev_big20_s11.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/dev_big20.map26 --seed 12 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_dev_big20_s12.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/dev_walls16.map26 --seed 13 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_dev_walls16_s13.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/dev_walls16.map26 --seed 14 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_dev_walls16_s14.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/dev_walls16.map26 --seed 15 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_dev_walls16_s15.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/dev_walls16.map26 --seed 16 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_dev_walls16_s16.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/dev_walls16.map26 --seed 17 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_dev_walls16_s17.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/dev_walls16.map26 --seed 18 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_dev_walls16_s18.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/dev_open12.map26 --seed 19 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_dev_open12_s19.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/dev_open12.map26 --seed 20 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_dev_open12_s20.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/dev_open12.map26 --seed 21 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_dev_open12_s21.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/dev_open12.map26 --seed 22 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_dev_open12_s22.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/dev_open12.map26 --seed 23 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_dev_open12_s23.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/dev_open12.map26 --seed 24 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_dev_open12_s24.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/gen_rot_16x16.map26 --seed 25 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_gen_rot_16x16_s25.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/gen_rot_16x16.map26 --seed 26 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_gen_rot_16x16_s26.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/gen_rot_16x16.map26 --seed 27 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_gen_rot_16x16_s27.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/gen_rot_16x16.map26 --seed 28 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_gen_rot_16x16_s28.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/gen_rot_16x16.map26 --seed 29 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_gen_rot_16x16_s29.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/gen_rot_16x16.map26 --seed 30 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_gen_rot_16x16_s30.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dev/gen_my_24x14.map26 --seed 31 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dev_gen_my_24x14_s31.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dev/gen_my_24x14.map26 --seed 32 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dev_gen_my_24x14_s32.replay26
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dev/gen_my_24x14.map26 --seed 33 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dev_gen_my_24x14_s33.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/v1 maps/dev/gen_my_24x14.map26 --seed 34 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_v1_dev_gen_my_24x14_s34.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dev/gen_my_24x14.map26 --seed 35 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dev_gen_my_24x14_s35.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/starter bots/_probe/rush.py maps/dev/gen_my_24x14.map26 --seed 36 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_rush_dev_gen_my_24x14_s36.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/senja.map26 --seed 37 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_senja_s37.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/senja.map26 --seed 38 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_senja_s38.replay26
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/senja.map26 --seed 39 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_senja_s39.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/senja.map26 --seed 40 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_senja_s40.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/oresund.map26 --seed 41 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_oresund_s41.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/oresund.map26 --seed 42 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_oresund_s42.replay26
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/oresund.map26 --seed 43 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_oresund_s43.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/oresund.map26 --seed 44 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_oresund_s44.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/fano.map26 --seed 45 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_fano_s45.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/fano.map26 --seed 46 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_fano_s46.replay26
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/fano.map26 --seed 47 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_fano_s47.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/fano.map26 --seed 48 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_fano_s48.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/dovre.map26 --seed 49 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_dovre_s49.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/dovre.map26 --seed 50 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_dovre_s50.replay26
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/dovre.map26 --seed 51 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_dovre_s51.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/dovre.map26 --seed 52 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_dovre_s52.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/starter maps/hallands.map26 --seed 53 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_starter_hallands_s53.replay26
+$ .venv/bin/fcode run bots/starter bots/v1 maps/hallands.map26 --seed 54 --tle 10 --mark 0 --json --replay <scratch>/starter_vs_v1_hallands_s54.replay26
+$ .venv/bin/fcode run bots/_probe/rush.py bots/starter maps/hallands.map26 --seed 55 --tle 10 --mark 0 --json --replay <scratch>/rush_vs_starter_hallands_s55.replay26   # RUSH_K default 4
+$ .venv/bin/fcode run bots/v1 bots/_probe/rush.py maps/hallands.map26 --seed 56 --tle 10 --mark 0 --json --replay <scratch>/v1_vs_rush_hallands_s56.replay26   # RUSH_K default 4

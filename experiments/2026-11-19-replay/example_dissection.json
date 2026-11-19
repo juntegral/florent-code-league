@@ -1,0 +1,3424 @@
+{
+ "params": {
+  "min_ref": 3,
+  "persist": 10
+ },
+ "results": [
+  {
+   "file": "<scratch>/rush_vs_v1_dev_gen_my_16x16_s300.replay26",
+   "us": "B",
+   "outcome": "loss",
+   "map_id": "df5f68f887",
+   "result": {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 109,
+    "a_titanium_collected": 0,
+    "b_titanium_collected": 1300,
+    "a_titanium": 0,
+    "b_titanium": 1270
+   },
+   "n_ref": 12,
+   "refs": [
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s308.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s311.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s312.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s317.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s318.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s319.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s320.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s322.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s323.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s332.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s334.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s335.replay26"
+   ],
+   "series": [
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "us",
+     "first_deviation": {
+      "round": 52,
+      "direction": "high",
+      "target_value": 100,
+      "ref_min": 98,
+      "ref_max": 98,
+      "worse_for_us": true,
+      "gap_at_start": 2,
+      "gap_max": 32,
+      "small": false
+     }
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "opp",
+     "first_deviation": {
+      "round": 52,
+      "direction": "high",
+      "target_value": 100,
+      "ref_min": 98,
+      "ref_max": 98,
+      "worse_for_us": true,
+      "gap_at_start": 2,
+      "gap_max": 32,
+      "small": false
+     }
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "opp",
+     "first_deviation": {
+      "round": 52,
+      "direction": "high",
+      "target_value": 50,
+      "ref_min": 49,
+      "ref_max": 49,
+      "worse_for_us": null,
+      "gap_at_start": 1,
+      "gap_max": 16,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "us",
+     "first_deviation": {
+      "round": 101,
+      "direction": "low",
+      "target_value": 0,
+      "ref_min": 1,
+      "ref_max": 35,
+      "worse_for_us": true,
+      "gap_at_start": 1,
+      "gap_max": 8,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "us",
+     "first_deviation": {
+      "round": 52,
+      "direction": "low",
+      "target_value": 400,
+      "ref_min": 402,
+      "ref_max": 402,
+      "worse_for_us": true,
+      "gap_at_start": 2,
+      "gap_max": 32,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "collected_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "harvesters_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "stock_diff",
+     "role": "diff",
+     "first_deviation": {
+      "round": 68,
+      "direction": "high",
+      "target_value": 440,
+      "ref_min": 377,
+      "ref_max": 432,
+      "worse_for_us": false,
+      "gap_at_start": 8,
+      "gap_max": 21,
+      "small": true
+     }
+    }
+   ],
+   "scalars": [
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "us",
+     "target": 4,
+     "ref_values": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "status": "inside",
+     "ref_min": 4,
+     "ref_max": 4
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "us",
+     "target": 2,
+     "ref_values": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "status": "inside",
+     "ref_min": 2,
+     "ref_max": 2
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "us",
+     "target": 5,
+     "ref_values": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "status": "inside",
+     "ref_min": 5,
+     "ref_max": 5
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "us",
+     "target": 8,
+     "ref_values": [
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      7,
+      8,
+      8,
+      7
+     ],
+     "status": "inside",
+     "ref_min": 7,
+     "ref_max": 8
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "us",
+     "target": 0.0,
+     "ref_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "status": "inside",
+     "ref_min": 0.0,
+     "ref_max": 0.0
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "us",
+     "target": 32,
+     "ref_values": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ],
+     "status": "inside",
+     "ref_min": 32,
+     "ref_max": 32
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "opp",
+     "target": 8,
+     "ref_values": [
+      8,
+      6,
+      6,
+      6,
+      6,
+      6,
+      8,
+      6,
+      6,
+      8,
+      8,
+      6
+     ],
+     "status": "inside",
+     "ref_min": 6,
+     "ref_max": 8
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      60,
+      146,
+      160,
+      20,
+      146,
+      20,
+      20,
+      20,
+      84,
+      20,
+      60,
+      132
+     ],
+     "status": "outside",
+     "ref_min": 20,
+     "ref_max": 160,
+     "direction": "low",
+     "worse_for_us": true
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "opp",
+     "target": 500,
+     "ref_values": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+     ],
+     "status": "inside",
+     "ref_min": 500,
+     "ref_max": 500
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "us",
+     "target": 771,
+     "ref_values": [
+      536,
+      482,
+      771,
+      613,
+      3286,
+      557,
+      562,
+      647,
+      501,
+      672,
+      533,
+      491
+     ],
+     "status": "inside",
+     "ref_min": 482,
+     "ref_max": 3286
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "opp",
+     "target": 720,
+     "ref_values": [
+      695,
+      609,
+      879,
+      682,
+      958,
+      637,
+      714,
+      700,
+      651,
+      753,
+      638,
+      534
+     ],
+     "status": "inside",
+     "ref_min": 534,
+     "ref_max": 958
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    }
+   ],
+   "pieces": {
+    "경제 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "광석 차지": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "운반 손실": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "군사 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "교전": {
+     "status": "judged",
+     "first_round": 52,
+     "metric": "dmg_dealt_cum (opp)",
+     "note": null,
+     "deviations": [
+      {
+       "round": 52,
+       "metric": "attacks_cum",
+       "role": "opp",
+       "worse_for_us": null,
+       "kind": "series",
+       "small": false
+      },
+      {
+       "round": 52,
+       "metric": "dmg_dealt_cum",
+       "role": "opp",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      },
+      {
+       "round": 52,
+       "metric": "dmg_taken_cum",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      }
+     ],
+     "first_is_small": false
+    },
+    "코어 위협": {
+     "status": "judged",
+     "first_round": 52,
+     "metric": "core_hp (us)",
+     "note": null,
+     "deviations": [
+      {
+       "round": 52,
+       "metric": "core_hp",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      },
+      {
+       "round": 101,
+       "metric": "heals_cum",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      }
+     ],
+     "first_is_small": false
+    },
+    "동률 규칙": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "벗어난 지표는 있으나 우리에게 나쁜 방향이 아니거나 방향 없음",
+     "deviations": [
+      {
+       "round": 68,
+       "metric": "stock_diff",
+       "role": "diff",
+       "worse_for_us": false,
+       "kind": "series",
+       "small": true
+      }
+     ]
+    },
+    "실행": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    }
+   },
+   "judged": true,
+   "first_where": [
+    {
+     "round": 52,
+     "piece": "교전",
+     "metric": "dmg_dealt_cum (opp)",
+     "small": false
+    },
+    {
+     "round": 52,
+     "piece": "코어 위협",
+     "metric": "core_hp (us)",
+     "small": false
+    }
+   ]
+  },
+  {
+   "file": "<scratch>/rush_vs_v1_dev_gen_my_16x16_s301.replay26",
+   "us": "B",
+   "outcome": "loss",
+   "map_id": "df5f68f887",
+   "result": {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 109,
+    "a_titanium_collected": 0,
+    "b_titanium_collected": 1300,
+    "a_titanium": 0,
+    "b_titanium": 1292
+   },
+   "n_ref": 12,
+   "refs": [
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s308.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s311.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s312.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s317.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s318.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s319.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s320.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s322.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s323.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s332.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s334.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s335.replay26"
+   ],
+   "series": [
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "us",
+     "first_deviation": {
+      "round": 35,
+      "direction": "low",
+      "target_value": 31,
+      "ref_min": 32,
+      "ref_max": 36,
+      "worse_for_us": null,
+      "gap_at_start": 1,
+      "gap_max": 1,
+      "small": true
+     }
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "us",
+     "first_deviation": {
+      "round": 101,
+      "direction": "low",
+      "target_value": 0,
+      "ref_min": 1,
+      "ref_max": 35,
+      "worse_for_us": true,
+      "gap_at_start": 1,
+      "gap_max": 8,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "us",
+     "first_deviation": {
+      "round": 101,
+      "direction": "low",
+      "target_value": 20,
+      "ref_min": 24,
+      "ref_max": 160,
+      "worse_for_us": true,
+      "gap_at_start": 4,
+      "gap_max": 32,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "collected_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "harvesters_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "stock_diff",
+     "role": "diff",
+     "first_deviation": {
+      "round": 94,
+      "direction": "high",
+      "target_value": 1056,
+      "ref_min": 962,
+      "ref_max": 1051,
+      "worse_for_us": false,
+      "gap_at_start": 5,
+      "gap_max": 18,
+      "small": true
+     }
+    }
+   ],
+   "scalars": [
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "us",
+     "target": 4,
+     "ref_values": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "status": "inside",
+     "ref_min": 4,
+     "ref_max": 4
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "us",
+     "target": 2,
+     "ref_values": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "status": "inside",
+     "ref_min": 2,
+     "ref_max": 2
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "us",
+     "target": 5,
+     "ref_values": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "status": "inside",
+     "ref_min": 5,
+     "ref_max": 5
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "us",
+     "target": 8,
+     "ref_values": [
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      7,
+      8,
+      8,
+      7
+     ],
+     "status": "inside",
+     "ref_min": 7,
+     "ref_max": 8
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "us",
+     "target": 0.0,
+     "ref_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "status": "inside",
+     "ref_min": 0.0,
+     "ref_max": 0.0
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "us",
+     "target": 32,
+     "ref_values": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ],
+     "status": "inside",
+     "ref_min": 32,
+     "ref_max": 32
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "opp",
+     "target": 8,
+     "ref_values": [
+      8,
+      6,
+      6,
+      6,
+      6,
+      6,
+      8,
+      6,
+      6,
+      8,
+      8,
+      6
+     ],
+     "status": "inside",
+     "ref_min": 6,
+     "ref_max": 8
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      60,
+      146,
+      160,
+      20,
+      146,
+      20,
+      20,
+      20,
+      84,
+      20,
+      60,
+      132
+     ],
+     "status": "outside",
+     "ref_min": 20,
+     "ref_max": 160,
+     "direction": "low",
+     "worse_for_us": true
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "opp",
+     "target": 500,
+     "ref_values": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+     ],
+     "status": "inside",
+     "ref_min": 500,
+     "ref_max": 500
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "us",
+     "target": 793,
+     "ref_values": [
+      536,
+      482,
+      771,
+      613,
+      3286,
+      557,
+      562,
+      647,
+      501,
+      672,
+      533,
+      491
+     ],
+     "status": "inside",
+     "ref_min": 482,
+     "ref_max": 3286
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "opp",
+     "target": 818,
+     "ref_values": [
+      695,
+      609,
+      879,
+      682,
+      958,
+      637,
+      714,
+      700,
+      651,
+      753,
+      638,
+      534
+     ],
+     "status": "inside",
+     "ref_min": 534,
+     "ref_max": 958
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    }
+   ],
+   "pieces": {
+    "경제 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "광석 차지": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "운반 손실": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "벗어난 지표는 있으나 우리에게 나쁜 방향이 아니거나 방향 없음",
+     "deviations": [
+      {
+       "round": 35,
+       "metric": "conveyors",
+       "role": "us",
+       "worse_for_us": null,
+       "kind": "series",
+       "small": true
+      }
+     ]
+    },
+    "군사 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "교전": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "코어 위협": {
+     "status": "judged",
+     "first_round": 101,
+     "metric": "core_hp (us)",
+     "note": null,
+     "deviations": [
+      {
+       "round": 101,
+       "metric": "core_hp",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      },
+      {
+       "round": 101,
+       "metric": "heals_cum",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      }
+     ],
+     "first_is_small": false
+    },
+    "동률 규칙": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "벗어난 지표는 있으나 우리에게 나쁜 방향이 아니거나 방향 없음",
+     "deviations": [
+      {
+       "round": 94,
+       "metric": "stock_diff",
+       "role": "diff",
+       "worse_for_us": false,
+       "kind": "series",
+       "small": true
+      }
+     ]
+    },
+    "실행": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    }
+   },
+   "judged": true,
+   "first_where": [
+    {
+     "round": 101,
+     "piece": "코어 위협",
+     "metric": "core_hp (us)",
+     "small": false
+    }
+   ]
+  },
+  {
+   "file": "<scratch>/rush_vs_v1_dev_gen_my_16x16_s302.replay26",
+   "us": "B",
+   "outcome": "loss",
+   "map_id": "df5f68f887",
+   "result": {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 109,
+    "a_titanium_collected": 0,
+    "b_titanium_collected": 1310,
+    "a_titanium": 0,
+    "b_titanium": 1288
+   },
+   "n_ref": 12,
+   "refs": [
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s308.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s311.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s312.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s317.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s318.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s319.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s320.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s322.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s323.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s332.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s334.replay26",
+    "<scratch>/rush_vs_v1_dev_gen_my_16x16_s335.replay26"
+   ],
+   "series": [
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "builders",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "harvesters_fwd",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "conveyors_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "harvesters_lost",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "운반 손실",
+     "metric": "flow_in_cross",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "turrets",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "ammo",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "contact",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_taken_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "dmg_dealt_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "shots_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "교전",
+     "metric": "attacks_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "us",
+     "first_deviation": {
+      "round": 101,
+      "direction": "low",
+      "target_value": 0,
+      "ref_min": 1,
+      "ref_max": 35,
+      "worse_for_us": true,
+      "gap_at_start": 1,
+      "gap_max": 8,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "heals_cum",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "us",
+     "first_deviation": {
+      "round": 101,
+      "direction": "low",
+      "target_value": 20,
+      "ref_min": 24,
+      "ref_max": 160,
+      "worse_for_us": true,
+      "gap_at_start": 4,
+      "gap_max": 32,
+      "small": false
+     }
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "us",
+     "first_deviation": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "enemy_near_core",
+     "role": "opp",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "collected_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "harvesters_diff",
+     "role": "diff",
+     "first_deviation": null
+    },
+    {
+     "piece": "동률 규칙",
+     "metric": "stock_diff",
+     "role": "diff",
+     "first_deviation": null
+    }
+   ],
+   "scalars": [
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "us",
+     "target": 4,
+     "ref_values": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "status": "inside",
+     "ref_min": 4,
+     "ref_max": 4
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "us",
+     "target": 2,
+     "ref_values": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "status": "inside",
+     "ref_min": 2,
+     "ref_max": 2
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "ore_path_len",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "us",
+     "target": 5,
+     "ref_values": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "status": "inside",
+     "ref_min": 5,
+     "ref_max": 5
+    },
+    {
+     "piece": "경제 시작",
+     "metric": "first_delivery_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "us",
+     "target": 8,
+     "ref_values": [
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      7,
+      8,
+      8,
+      7
+     ],
+     "status": "inside",
+     "ref_min": 7,
+     "ref_max": 8
+    },
+    {
+     "piece": "광석 차지",
+     "metric": "first_forward_harvester_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_round",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "us",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "군사 시작",
+     "metric": "first_turret_dist_own_core",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "us",
+     "target": 0.0,
+     "ref_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "status": "inside",
+     "ref_min": 0.0,
+     "ref_max": 0.0
+    },
+    {
+     "piece": "교전",
+     "metric": "exchange_ratio",
+     "role": "opp",
+     "target": null,
+     "ref_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "status": "inside",
+     "ref_min": null,
+     "ref_max": null
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "us",
+     "target": 32,
+     "ref_values": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ],
+     "status": "inside",
+     "ref_min": 32,
+     "ref_max": 32
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "first_enemy_near_core_round",
+     "role": "opp",
+     "target": 8,
+     "ref_values": [
+      8,
+      6,
+      6,
+      6,
+      6,
+      6,
+      8,
+      6,
+      6,
+      8,
+      8,
+      6
+     ],
+     "status": "inside",
+     "ref_min": 6,
+     "ref_max": 8
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "turrets_placed_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "damage_dealt_in_window",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      60,
+      146,
+      160,
+      20,
+      146,
+      20,
+      20,
+      20,
+      84,
+      20,
+      60,
+      132
+     ],
+     "status": "outside",
+     "ref_min": 20,
+     "ref_max": 160,
+     "direction": "low",
+     "worse_for_us": true
+    },
+    {
+     "piece": "코어 위협",
+     "metric": "core_hp_min",
+     "role": "opp",
+     "target": 500,
+     "ref_values": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+     ],
+     "status": "inside",
+     "ref_min": 500,
+     "ref_max": 500
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "tle_turns",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "slow_turns_5ms",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "us",
+     "target": 767,
+     "ref_values": [
+      536,
+      482,
+      771,
+      613,
+      3286,
+      557,
+      562,
+      647,
+      501,
+      672,
+      533,
+      491
+     ],
+     "status": "inside",
+     "ref_min": 482,
+     "ref_max": 3286
+    },
+    {
+     "piece": "실행",
+     "metric": "max_exec_us",
+     "role": "opp",
+     "target": 795,
+     "ref_values": [
+      695,
+      609,
+      879,
+      682,
+      958,
+      637,
+      714,
+      700,
+      651,
+      753,
+      638,
+      534
+     ],
+     "status": "inside",
+     "ref_min": 534,
+     "ref_max": 958
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "units_vanished_unexplained",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "us",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    },
+    {
+     "piece": "실행",
+     "metric": "stdout_error_lines",
+     "role": "opp",
+     "target": 0,
+     "ref_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "inside",
+     "ref_min": 0,
+     "ref_max": 0
+    }
+   ],
+   "pieces": {
+    "경제 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "광석 차지": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "운반 손실": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "군사 시작": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "교전": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "코어 위협": {
+     "status": "judged",
+     "first_round": 101,
+     "metric": "core_hp (us)",
+     "note": null,
+     "deviations": [
+      {
+       "round": 101,
+       "metric": "core_hp",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      },
+      {
+       "round": 101,
+       "metric": "heals_cum",
+       "role": "us",
+       "worse_for_us": true,
+       "kind": "series",
+       "small": false
+      }
+     ],
+     "first_is_small": false
+    },
+    "동률 규칙": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    },
+    "실행": {
+     "status": "judged",
+     "first_round": null,
+     "metric": null,
+     "note": "정상 흩어짐 안",
+     "deviations": []
+    }
+   },
+   "judged": true,
+   "first_where": [
+    {
+     "round": 101,
+     "piece": "코어 위협",
+     "metric": "core_hp (us)",
+     "small": false
+    }
+   ]
+  }
+ ]
+}
