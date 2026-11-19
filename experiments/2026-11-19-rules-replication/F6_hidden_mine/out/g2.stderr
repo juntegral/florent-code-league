@@ -1,0 +1,60 @@
+R0 PROBER core at Position(x=1, y=3) team=Team.A spawned builder at Position(x=3, y=2)
+R0 LAYER core at Position(x=9, y=3) team=Team.B spawned builder at Position(x=8, y=2)
+R1 LAYER builder mirror=True
+R1 LAYER own-view pos=Position(x=8, y=2) T@5,6:? ring50@6,0:none ring60@5,0:none ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R2 LAYER own-view pos=Position(x=7, y=2) T@5,6:none ring50@6,0:none ring60@5,0:none ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R3 PROBER built spike id=611812211 at Position(x=5, y=1)
+R4 PROBER spike-view 6,0:e=True,f=True,b=None 5,0:e=True,f=True,b=None 4,0:e=True,f=True,b=None 6,1:e=True,f=True,b=None 4,1:e=True,f=True,b=None 6,2:e=True,f=True,b=None 5,2:e=True,f=True,b=None 4,2:e=True,f=True,b=None
+R6 LAYER own-view pos=Position(x=6, y=5) T@5,6:none ring50@6,0:? ring60@5,0:? ring70@4,0:? ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R7 LAYER own-view pos=Position(x=6, y=6) T@5,6:none ring50@6,0:? ring60@5,0:? ring70@4,0:? ring51@6,1:? ring71@4,1:? ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R7 LAYER built mine id=421117064 at Position(x=5, y=6) (stand Position(x=6, y=6)) ti=473
+R8 LAYER own-view pos=Position(x=6, y=6) T@5,6:MINE/421117064/hp5 ring50@6,0:? ring60@5,0:? ring70@4,0:? ring51@6,1:? ring71@4,1:? ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R9 LAYER own-view pos=Position(x=6, y=5) T@5,6:MINE/421117064/hp5 ring50@6,0:? ring60@5,0:? ring70@4,0:? ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R10 LAYER own-view pos=Position(x=6, y=4) T@5,6:MINE/421117064/hp5 ring50@6,0:none ring60@5,0:none ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R13 PROBER pos=Position(x=4, y=6) ti=476 T@5,6[empty=True barrier=False fire=True bid=None pass=True nearby_ids_on_tile=[]] | N@4,5[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | S@4,7[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | E@3,6[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]]
+R13 LAYER own-view pos=Position(x=6, y=1) T@5,6:? ring50@6,0:none ring60@5,0:none ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R14 LAYER built mine id=706679587 at Position(x=5, y=0) (stand Position(x=6, y=0)) ti=486
+R15 LAYER own-view pos=Position(x=6, y=0) T@5,6:? ring50@6,0:none ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R16 LAYER built mine id=24243409 at Position(x=6, y=0) (stand Position(x=7, y=0)) ti=489
+R17 LAYER own-view pos=Position(x=7, y=0) T@5,6:? ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R18 LAYER built mine id=115523185 at Position(x=6, y=1) (stand Position(x=7, y=1)) ti=482
+R19 LAYER own-view pos=Position(x=7, y=1) T@5,6:? ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R20 LAYER own-view pos=Position(x=7, y=2) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R20 LAYER built mine id=182623630 at Position(x=6, y=2) (stand Position(x=7, y=2)) ti=485
+R21 LAYER own-view pos=Position(x=7, y=2) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:MINE/182623630/hp5 ring62@5,2:none ring72@4,2:none
+R25 LAYER built mine id=686085163 at Position(x=5, y=2) (stand Position(x=5, y=3)) ti=488
+R26 LAYER own-view pos=Position(x=5, y=3) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:none
+R27 LAYER built mine id=861364872 at Position(x=4, y=2) (stand Position(x=4, y=3)) ti=481
+R28 LAYER own-view pos=Position(x=4, y=3) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R32 LAYER own-view pos=Position(x=3, y=1) T@5,6:? ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:none ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R32 LAYER built mine id=892798743 at Position(x=4, y=1) (stand Position(x=3, y=1)) ti=494
+R33 LAYER own-view pos=Position(x=3, y=1) T@5,6:? ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:none ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R34 LAYER built mine id=450805000 at Position(x=4, y=0) (stand Position(x=3, y=0)) ti=487
+R35 LAYER own-view pos=Position(x=3, y=0) T@5,6:? ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R37 LAYER own-view pos=Position(x=3, y=2) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R39 LAYER own-view pos=Position(x=3, y=4) T@5,6:MINE/421117064/hp5 ring50@6,0:? ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R41 LAYER own-view pos=Position(x=4, y=4) T@5,6:MINE/421117064/hp5 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R43 LAYER parked at Position(x=6, y=4)
+R89 PROBER pos=Position(x=4, y=6) ti=666 T@5,6[empty=True barrier=False fire=True bid=None pass=True nearby_ids_on_tile=[]] | N@4,5[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | S@4,7[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | E@3,6[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]]
+R90 PROBER fired at T hit#1 ti 666->664 | after: T[empty=True barrier=False fire=False bid=None pass=True nearby_ids_on_tile=[]]
+R90 LAYER own-view pos=Position(x=6, y=4) T@5,6:MINE/421117064/hp3 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R91 PROBER fired at T hit#2 ti 664->662 | after: T[empty=True barrier=False fire=False bid=None pass=True nearby_ids_on_tile=[]]
+R91 LAYER own-view pos=Position(x=6, y=4) T@5,6:MINE/421117064/hp1 ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R92 PROBER fired at T hit#3 ti 672->670 | after: T[empty=True barrier=False fire=False bid=None pass=True nearby_ids_on_tile=[]]
+R92 LAYER own-view pos=Position(x=6, y=4) T@5,6:none ring50@6,0:MINE/24243409/hp5 ring60@5,0:MINE/706679587/hp5 ring70@4,0:MINE/450805000/hp5 ring51@6,1:MINE/115523185/hp5 ring71@4,1:MINE/892798743/hp5 ring52@6,2:MINE/182623630/hp5 ring62@5,2:MINE/686085163/hp5 ring72@4,2:MINE/861364872/hp5
+R93 PROBER pos=Position(x=4, y=6) ti=670 T@5,6[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | N@4,5[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | S@4,7[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]] | E@3,6[empty=True barrier=True fire=False bid=None pass=True nearby_ids_on_tile=[]]
+Completed turn 100
+R105 PROBER empty-control fire test at Position(x=4, y=5) can_fire=False fire() raised GameError: Cannot fire
+R120 PROBER spike FIRED at Position(x=4, y=1)
+R121 LAYER own-view pos=Position(x=6, y=4) T@5,6:none ring50@6,0:none ring60@5,0:none ring70@4,0:none ring51@6,1:none ring71@4,1:none ring52@6,2:none ring62@5,2:none ring72@4,2:none
+R121 PROBER spike-view 6,0:e=True,f=False,b=None 5,0:e=True,f=False,b=None 4,0:e=True,f=False,b=None 6,1:e=True,f=False,b=None 4,1:e=True,f=False,b=None 6,2:e=True,f=False,b=None 5,2:e=True,f=False,b=None 4,2:e=True,f=False,b=None
+R124 PROBER spike-view 6,0:e=True,f=True,b=None 5,0:e=True,f=True,b=None 4,0:e=True,f=True,b=None 6,1:e=True,f=True,b=None 4,1:e=True,f=True,b=None 6,2:e=True,f=True,b=None 5,2:e=True,f=True,b=None 4,2:e=True,f=True,b=None
+Completed turn 200
+Completed turn 300
+Completed turn 400
+Completed turn 500
+Completed turn 600
+Completed turn 700
+Completed turn 800
+Completed turn 900
+Completed turn 1000

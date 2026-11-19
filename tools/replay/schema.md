@@ -29,7 +29,7 @@
 | Map.4 | cores (반복) | 코어 위치 | 확인 | H |
 | CorePosition.1 / .2 / .3 | id / team / position | 코어 개체 id, 팀(0 = A, 실리지 않으면 A), **좌상단 칸**. 코어는 2×2: 지도 대칭에서 맞음(예 `dev_open12` 12×12, 코어 (2,2)와 (8,8)은 2×2 좌상단일 때 서로 점대칭) | 확인 | H; 2×2는 `bots/_probe/rush.py` 주석과 JS `tileSpan` 2. 코어는 `PlaceEntity`로 오지 않고 **헤더에서 체력 500으로 생긴다**(JS 14908바이트 근처). 체력 500은 JS 상수이고, 코어가 체력 0에서 빠지는 판 G에서 맞음 |
 | Pos.1 / .2 | x / y | 칸 | 확인 | T1, H |
-| Map.7 | game_mode | 0 표준, 1 경제(전투 없음, 모은 티타늄 많은 쪽 승) | 값 같음 확인, 뜻은 JS | H(`oresund` = 1), 프로토 주석 |
+| Map.7 | game_mode | 0 표준, 1 경제(프로토 주석은 "전투 없음"이라고 하지만 **엔진은 전투를 막지 않는다**: game_mode 1에서도 센티넬이 폭 4 구덩이 너머를 쏘고 결과가 game_mode 0과 같았다, `experiments/2026-11-19-rules-replication/verdicts.json` F1, `docs/rules-audit.md` g8) | 값 같음 확인, 뜻은 JS | H(`oresund` = 1), 프로토 주석 |
 | Map.8 / Pit.1 / .2 / .3 | pit / axis / at / width | 구덩이. axis 0 = 동서 방향(실리지 않으면 0) | at, width 같음 확인; axis는 JS | H(`oresund`: at 13, width 4), S(서버 `oresund` 30×20) |
 | Map.5 | (선언 안 됨) | 지도 파일에만 있는 정수. 파일 이름과 맞음: `gen_rot` 0, `gen_mx` 1, `gen_my` 2 → 대칭 종류로 **추론** | 추론 | 지도 파일 29개 훑기. 리플레이 머리에는 안 실림. 해독기는 안 읽음 |
 | Map.6 | (선언 안 됨) | 지도 편집기의 꾸밈 | 미확인 | 프로토 주석에만 있음 |

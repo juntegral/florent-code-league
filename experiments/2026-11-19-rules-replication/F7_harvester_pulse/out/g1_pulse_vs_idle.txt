@@ -1,0 +1,264 @@
+$ .venv/bin/fcode run experiments/2026-11-19-rules-replication/F7_harvester_pulse/probe_pulse experiments/2026-11-19-rules-replication/F7_harvester_pulse/probe_idle experiments/2026-11-19-rules-replication/F7_harvester_pulse/maps/f7_adj12.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/repl/g1_pulse_vs_idle.replay26
+F7 core r=0 mode=pulse ti=500 scale=100.0 hcost=20
+F7 core r=0 footprint=[(2, 2), (2, 3), (3, 2), (3, 3)] ore=(4, 2)
+F7 core r=0 spawned builder at (4, 1) ti_after=470
+F7 core r=0 mode=idle ti=500 scale=100.0 hcost=20
+F7 core r=0 footprint=[(8, 8), (8, 9), (9, 8), (9, 9)] ore=(7, 9)
+F7 core r=0 spawned builder at (7, 8) ti_after=470
+F7 core r=1 mode=pulse ti=470 scale=120.0 hcost=24
+F7 core r=1 mode=idle ti=470 scale=120.0 hcost=24
+F7 bot r=1 pos=(4, 1) ore=(4, 2)
+F7 bot r=1 mode=pulse ti_start=470 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=446 builds=1 destroys=0 fails=0
+F7 bot r=1 pos=(7, 8) ore=(7, 9)
+F7 bot r=1 mode=idle ti_start=470 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=2 mode=pulse ti=456 scale=125.0 hcost=25
+F7 core r=2 mode=idle ti=470 scale=120.0 hcost=24
+F7 bot r=2 mode=pulse ti_start=456 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=456 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=432 builds=2 destroys=1 fails=0
+F7 bot r=2 mode=idle ti_start=470 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=3 mode=pulse ti=442 scale=125.0 hcost=25
+F7 core r=3 mode=idle ti=470 scale=120.0 hcost=24
+F7 bot r=3 mode=pulse ti_start=442 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=442 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=418 builds=3 destroys=2 fails=0
+F7 bot r=3 mode=idle ti_start=470 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=4 mode=pulse ti=438 scale=125.0 hcost=25
+F7 core r=4 mode=idle ti=480 scale=120.0 hcost=24
+F7 bot r=4 mode=pulse ti_start=438 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=438 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=414 builds=4 destroys=3 fails=0
+F7 bot r=4 mode=idle ti_start=480 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=5 mode=pulse ti=424 scale=125.0 hcost=25
+F7 core r=5 mode=idle ti=480 scale=120.0 hcost=24
+F7 bot r=5 mode=pulse ti_start=424 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=424 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=400 builds=5 destroys=4 fails=0
+F7 bot r=5 mode=idle ti_start=480 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=6 mode=pulse ti=410 scale=125.0 hcost=25
+F7 core r=6 mode=idle ti=480 scale=120.0 hcost=24
+F7 bot r=6 mode=pulse ti_start=410 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=410 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=386 builds=6 destroys=5 fails=0
+F7 bot r=6 mode=idle ti_start=480 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=7 mode=pulse ti=396 scale=125.0 hcost=25
+F7 core r=7 mode=idle ti=480 scale=120.0 hcost=24
+F7 bot r=7 mode=pulse ti_start=396 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=396 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=372 builds=7 destroys=6 fails=0
+F7 bot r=7 mode=idle ti_start=480 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=8 mode=pulse ti=392 scale=125.0 hcost=25
+F7 core r=8 mode=idle ti=490 scale=120.0 hcost=24
+F7 bot r=8 mode=pulse ti_start=392 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=392 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=368 builds=8 destroys=7 fails=0
+F7 bot r=8 mode=idle ti_start=490 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=9 mode=pulse ti=378 scale=125.0 hcost=25
+F7 core r=9 mode=idle ti=490 scale=120.0 hcost=24
+F7 bot r=9 mode=pulse ti_start=378 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=378 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=354 builds=9 destroys=8 fails=0
+F7 bot r=9 mode=idle ti_start=490 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=10 mode=pulse ti=364 scale=125.0 hcost=25
+F7 core r=10 mode=idle ti=490 scale=120.0 hcost=24
+F7 bot r=10 mode=pulse ti_start=364 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=364 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=340 builds=10 destroys=9 fails=0
+F7 bot r=10 mode=idle ti_start=490 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=11 mode=pulse ti=350 scale=125.0 hcost=25
+F7 core r=11 mode=idle ti=490 scale=120.0 hcost=24
+F7 bot r=11 mode=pulse ti_start=350 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=350 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=326 builds=11 destroys=10 fails=0
+F7 bot r=11 mode=idle ti_start=490 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=12 mode=pulse ti=346 scale=125.0 hcost=25
+F7 core r=12 mode=idle ti=500 scale=120.0 hcost=24
+F7 bot r=12 mode=pulse ti_start=346 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=346 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=322 builds=12 destroys=11 fails=0
+F7 bot r=12 mode=idle ti_start=500 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=13 mode=pulse ti=332 scale=125.0 hcost=25
+F7 core r=13 mode=idle ti=500 scale=120.0 hcost=24
+F7 bot r=13 mode=pulse ti_start=332 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=332 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=308 builds=13 destroys=12 fails=0
+F7 bot r=13 mode=idle ti_start=500 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=14 mode=pulse ti=318 scale=125.0 hcost=25
+F7 core r=14 mode=idle ti=500 scale=120.0 hcost=24
+F7 bot r=14 mode=pulse ti_start=318 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=318 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=294 builds=14 destroys=13 fails=0
+F7 bot r=14 mode=idle ti_start=500 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=15 mode=pulse ti=304 scale=125.0 hcost=25
+F7 core r=15 mode=idle ti=500 scale=120.0 hcost=24
+F7 bot r=15 mode=pulse ti_start=304 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=304 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=280 builds=15 destroys=14 fails=0
+F7 bot r=15 mode=idle ti_start=500 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=16 mode=pulse ti=300 scale=125.0 hcost=25
+F7 core r=16 mode=idle ti=510 scale=120.0 hcost=24
+F7 bot r=16 mode=pulse ti_start=300 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=300 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=276 builds=16 destroys=15 fails=0
+F7 bot r=16 mode=idle ti_start=510 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=17 mode=pulse ti=286 scale=125.0 hcost=25
+F7 core r=17 mode=idle ti=510 scale=120.0 hcost=24
+F7 bot r=17 mode=pulse ti_start=286 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=286 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=262 builds=17 destroys=16 fails=0
+F7 bot r=17 mode=idle ti_start=510 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=18 mode=pulse ti=272 scale=125.0 hcost=25
+F7 core r=18 mode=idle ti=510 scale=120.0 hcost=24
+F7 bot r=18 mode=pulse ti_start=272 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=272 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=248 builds=18 destroys=17 fails=0
+F7 bot r=18 mode=idle ti_start=510 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=19 mode=pulse ti=258 scale=125.0 hcost=25
+F7 core r=19 mode=idle ti=510 scale=120.0 hcost=24
+F7 bot r=19 mode=pulse ti_start=258 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=258 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=234 builds=19 destroys=18 fails=0
+F7 bot r=19 mode=idle ti_start=510 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=20 mode=pulse ti=254 scale=125.0 hcost=25
+F7 core r=20 mode=idle ti=520 scale=120.0 hcost=24
+F7 bot r=20 mode=pulse ti_start=254 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=254 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=230 builds=20 destroys=19 fails=0
+F7 bot r=20 mode=idle ti_start=520 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=21 mode=pulse ti=240 scale=125.0 hcost=25
+F7 core r=21 mode=idle ti=520 scale=120.0 hcost=24
+F7 bot r=21 mode=pulse ti_start=240 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=240 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=216 builds=21 destroys=20 fails=0
+F7 bot r=21 mode=idle ti_start=520 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=22 mode=pulse ti=226 scale=125.0 hcost=25
+F7 core r=22 mode=idle ti=520 scale=120.0 hcost=24
+F7 bot r=22 mode=pulse ti_start=226 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=226 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=202 builds=22 destroys=21 fails=0
+F7 bot r=22 mode=idle ti_start=520 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=23 mode=pulse ti=212 scale=125.0 hcost=25
+F7 core r=23 mode=idle ti=520 scale=120.0 hcost=24
+F7 bot r=23 mode=pulse ti_start=212 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=212 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=188 builds=23 destroys=22 fails=0
+F7 bot r=23 mode=idle ti_start=520 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=24 mode=pulse ti=208 scale=125.0 hcost=25
+F7 core r=24 mode=idle ti=530 scale=120.0 hcost=24
+F7 bot r=24 mode=pulse ti_start=208 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=208 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=184 builds=24 destroys=23 fails=0
+F7 bot r=24 mode=idle ti_start=530 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=25 mode=pulse ti=194 scale=125.0 hcost=25
+F7 core r=25 mode=idle ti=530 scale=120.0 hcost=24
+F7 bot r=25 mode=pulse ti_start=194 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=194 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=170 builds=25 destroys=24 fails=0
+F7 bot r=25 mode=idle ti_start=530 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=26 mode=pulse ti=180 scale=125.0 hcost=25
+F7 core r=26 mode=idle ti=530 scale=120.0 hcost=24
+F7 bot r=26 mode=pulse ti_start=180 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=180 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=156 builds=26 destroys=25 fails=0
+F7 bot r=26 mode=idle ti_start=530 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=27 mode=pulse ti=166 scale=125.0 hcost=25
+F7 core r=27 mode=idle ti=530 scale=120.0 hcost=24
+F7 bot r=27 mode=pulse ti_start=166 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=166 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=142 builds=27 destroys=26 fails=0
+F7 bot r=27 mode=idle ti_start=530 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=28 mode=pulse ti=162 scale=125.0 hcost=25
+F7 core r=28 mode=idle ti=540 scale=120.0 hcost=24
+F7 bot r=28 mode=pulse ti_start=162 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=162 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=138 builds=28 destroys=27 fails=0
+F7 bot r=28 mode=idle ti_start=540 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=29 mode=pulse ti=148 scale=125.0 hcost=25
+F7 core r=29 mode=idle ti=540 scale=120.0 hcost=24
+F7 bot r=29 mode=pulse ti_start=148 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=148 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=124 builds=29 destroys=28 fails=0
+F7 bot r=29 mode=idle ti_start=540 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=30 mode=pulse ti=134 scale=125.0 hcost=25
+F7 core r=30 mode=idle ti=540 scale=120.0 hcost=24
+F7 bot r=30 mode=pulse ti_start=134 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=134 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=110 builds=30 destroys=29 fails=0
+F7 bot r=30 mode=idle ti_start=540 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=31 mode=pulse ti=120 scale=125.0 hcost=25
+F7 core r=31 mode=idle ti=540 scale=120.0 hcost=24
+F7 bot r=31 mode=pulse ti_start=120 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=120 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=96 builds=31 destroys=30 fails=0
+F7 bot r=31 mode=idle ti_start=540 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=32 mode=pulse ti=116 scale=125.0 hcost=25
+F7 core r=32 mode=idle ti=550 scale=120.0 hcost=24
+F7 bot r=32 mode=pulse ti_start=116 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=116 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=92 builds=32 destroys=31 fails=0
+F7 bot r=32 mode=idle ti_start=550 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=33 mode=pulse ti=102 scale=125.0 hcost=25
+F7 core r=33 mode=idle ti=550 scale=120.0 hcost=24
+F7 bot r=33 mode=pulse ti_start=102 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=102 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=78 builds=33 destroys=32 fails=0
+F7 bot r=33 mode=idle ti_start=550 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=34 mode=pulse ti=88 scale=125.0 hcost=25
+F7 core r=34 mode=idle ti=550 scale=120.0 hcost=24
+F7 bot r=34 mode=pulse ti_start=88 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=88 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=64 builds=34 destroys=33 fails=0
+F7 bot r=34 mode=idle ti_start=550 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=35 mode=pulse ti=74 scale=125.0 hcost=25
+F7 core r=35 mode=idle ti=550 scale=120.0 hcost=24
+F7 bot r=35 mode=pulse ti_start=74 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=74 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=50 builds=35 destroys=34 fails=0
+F7 bot r=35 mode=idle ti_start=550 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=36 mode=pulse ti=70 scale=125.0 hcost=25
+F7 core r=36 mode=idle ti=560 scale=120.0 hcost=24
+F7 bot r=36 mode=pulse ti_start=70 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=70 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=46 builds=36 destroys=35 fails=0
+F7 bot r=36 mode=idle ti_start=560 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=37 mode=pulse ti=56 scale=125.0 hcost=25
+F7 core r=37 mode=idle ti=560 scale=120.0 hcost=24
+F7 bot r=37 mode=pulse ti_start=56 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=56 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=32 builds=37 destroys=36 fails=0
+F7 bot r=37 mode=idle ti_start=560 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=38 mode=pulse ti=42 scale=125.0 hcost=25
+F7 core r=38 mode=idle ti=560 scale=120.0 hcost=24
+F7 bot r=38 mode=pulse ti_start=42 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=42 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=18 builds=38 destroys=37 fails=0
+F7 bot r=38 mode=idle ti_start=560 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=39 mode=pulse ti=28 scale=125.0 hcost=25
+F7 core r=39 mode=idle ti=560 scale=120.0 hcost=24
+F7 bot r=39 mode=pulse ti_start=28 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=28 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=4 builds=39 destroys=38 fails=0
+F7 bot r=39 mode=idle ti_start=560 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=50 mode=pulse ti=16 scale=120.0 hcost=24
+F7 core r=50 mode=idle ti=590 scale=120.0 hcost=24
+F7 bot r=50 mode=pulse ti_start=16 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=16 builds=41 destroys=41 fails=9
+F7 bot r=50 mode=idle ti_start=590 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 100
+F7 core r=100 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=100 mode=idle ti=720 scale=120.0 hcost=24
+F7 bot r=100 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=50 destroys=50 fails=50
+F7 bot r=100 mode=idle ti_start=720 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=150 mode=pulse ti=14 scale=120.0 hcost=24
+F7 core r=150 mode=idle ti=840 scale=120.0 hcost=24
+F7 bot r=150 mode=pulse ti_start=14 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=14 builds=59 destroys=59 fails=91
+F7 bot r=150 mode=idle ti_start=840 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 200
+F7 core r=200 mode=pulse ti=32 scale=120.0 hcost=24
+F7 core r=200 mode=idle ti=970 scale=120.0 hcost=24
+F7 bot r=200 mode=pulse ti_start=32 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=8 builds=68 destroys=67 fails=132
+F7 bot r=200 mode=idle ti_start=970 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=250 mode=pulse ti=12 scale=120.0 hcost=24
+F7 core r=250 mode=idle ti=1090 scale=120.0 hcost=24
+F7 bot r=250 mode=pulse ti_start=12 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=12 builds=77 destroys=77 fails=173
+F7 bot r=250 mode=idle ti_start=1090 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 300
+F7 core r=300 mode=pulse ti=30 scale=120.0 hcost=24
+F7 core r=300 mode=idle ti=1220 scale=120.0 hcost=24
+F7 bot r=300 mode=pulse ti_start=30 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=6 builds=86 destroys=85 fails=214
+F7 bot r=300 mode=idle ti_start=1220 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=350 mode=pulse ti=10 scale=120.0 hcost=24
+F7 core r=350 mode=idle ti=1340 scale=120.0 hcost=24
+F7 bot r=350 mode=pulse ti_start=10 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=10 builds=95 destroys=95 fails=255
+F7 bot r=350 mode=idle ti_start=1340 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 400
+F7 core r=400 mode=pulse ti=28 scale=120.0 hcost=24
+F7 core r=400 mode=idle ti=1470 scale=120.0 hcost=24
+F7 bot r=400 mode=pulse ti_start=28 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=4 builds=104 destroys=103 fails=296
+F7 bot r=400 mode=idle ti_start=1470 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=450 mode=pulse ti=22 scale=120.0 hcost=24
+F7 core r=450 mode=idle ti=1590 scale=120.0 hcost=24
+F7 bot r=450 mode=pulse ti_start=22 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=22 builds=112 destroys=112 fails=338
+F7 bot r=450 mode=idle ti_start=1590 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 500
+F7 core r=500 mode=pulse ti=26 scale=120.0 hcost=24
+F7 core r=500 mode=idle ti=1720 scale=120.0 hcost=24
+F7 bot r=500 mode=pulse ti_start=26 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=2 builds=122 destroys=121 fails=378
+F7 bot r=500 mode=idle ti_start=1720 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=550 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=550 mode=idle ti=1840 scale=120.0 hcost=24
+F7 bot r=550 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=130 destroys=130 fails=420
+F7 bot r=550 mode=idle ti_start=1840 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 600
+F7 core r=600 mode=pulse ti=24 scale=120.0 hcost=24
+F7 core r=600 mode=idle ti=1970 scale=120.0 hcost=24
+F7 bot r=600 mode=pulse ti_start=24 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=0 builds=140 destroys=139 fails=460
+F7 bot r=600 mode=idle ti_start=1970 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=650 mode=pulse ti=18 scale=120.0 hcost=24
+F7 core r=650 mode=idle ti=2090 scale=120.0 hcost=24
+F7 bot r=650 mode=pulse ti_start=18 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=18 builds=148 destroys=148 fails=502
+F7 bot r=650 mode=idle ti_start=2090 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 700
+F7 core r=700 mode=pulse ti=22 scale=120.0 hcost=24
+F7 core r=700 mode=idle ti=2220 scale=120.0 hcost=24
+F7 bot r=700 mode=pulse ti_start=22 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=22 builds=157 destroys=157 fails=543
+F7 bot r=700 mode=idle ti_start=2220 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=750 mode=pulse ti=16 scale=120.0 hcost=24
+F7 core r=750 mode=idle ti=2340 scale=120.0 hcost=24
+F7 bot r=750 mode=pulse ti_start=16 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=16 builds=166 destroys=166 fails=584
+F7 bot r=750 mode=idle ti_start=2340 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 800
+F7 core r=800 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=800 mode=idle ti=2470 scale=120.0 hcost=24
+F7 bot r=800 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=175 destroys=175 fails=625
+F7 bot r=800 mode=idle ti_start=2470 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=850 mode=pulse ti=14 scale=120.0 hcost=24
+F7 core r=850 mode=idle ti=2590 scale=120.0 hcost=24
+F7 bot r=850 mode=pulse ti_start=14 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=14 builds=184 destroys=184 fails=666
+F7 bot r=850 mode=idle ti_start=2590 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 900
+F7 core r=900 mode=pulse ti=32 scale=120.0 hcost=24
+F7 core r=900 mode=idle ti=2720 scale=120.0 hcost=24
+F7 bot r=900 mode=pulse ti_start=32 hcost=24 scale=120.0 acd=0 bld=None can_build=True ti_after_build=8 builds=193 destroys=192 fails=707
+F7 bot r=900 mode=idle ti_start=2720 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=950 mode=pulse ti=12 scale=120.0 hcost=24
+F7 core r=950 mode=idle ti=2840 scale=120.0 hcost=24
+F7 bot r=950 mode=pulse ti_start=12 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=12 builds=202 destroys=202 fails=748
+F7 bot r=950 mode=idle ti_start=2840 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=997 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=997 mode=idle ti=2960 scale=120.0 hcost=24
+F7 bot r=997 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=210 destroys=210 fails=787
+F7 bot r=997 mode=idle ti_start=2960 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=998 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=998 mode=idle ti=2960 scale=120.0 hcost=24
+F7 bot r=998 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=210 destroys=210 fails=788
+F7 bot r=998 mode=idle ti_start=2960 hcost=24 scale=120.0 acd=0 bld=None
+F7 core r=999 mode=pulse ti=20 scale=120.0 hcost=24
+F7 core r=999 mode=idle ti=2960 scale=120.0 hcost=24
+F7 bot r=999 mode=pulse ti_start=20 hcost=24 scale=120.0 acd=0 bld=None can_build=False ti_after_build=20 builds=210 destroys=210 fails=789
+F7 bot r=999 mode=idle ti_start=2960 hcost=24 scale=120.0 acd=0 bld=None
+Completed turn 1000
+{"replay": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/repl/g1_pulse_vs_idle.replay26", "winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 30, "a_titanium_collected": 2100, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 1, "b_buildings": 1}

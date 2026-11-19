@@ -1,0 +1,185 @@
+{
+ "F1_pit_fire": {
+  "id": "F1_pit_fire",
+  "verdict": "partly",
+  "summary": "The claim is partly right. Two parts hold. On a game_mode=1 map with a pit exactly 4 wide, a Sentinel fired over the pit and destroyed an enemy Barrier. And game_mode=1 blocked no shot in any game: Sentinel and Gunner fire matched the game_mode=0 control exactly. Two parts do not hold. A Gunner can never hit across a pit 4 or more tiles wide: its shot reaches only 3 tiles, and with a 4-wide pit the nearest enemy tile is 5 tiles away. A Gunner did hit across a 2-wide pit in economy mode, so the mode is not what stops it. And \"at least 4 tiles\" is too broad even for the Sentinel. It reaches 5 tiles in a straight line, so a pit 4 wide is the widest it can shoot over: across a 5-wide pit it never fired in 1000 rounds and the Barriers survived. The rulebook never mentions game_mode or an economy mode. It says shots cross the pit if they have the range (lines 837 and 843), which matches what I saw. Note that tools/replay/schema.md (the Map.7 row) describes game_mode 1 as \"economy (no combat)\", citing a comment in the .proto; the engine does not behave that way. Each map has two islands with a mirrored core and one Voltium ore next to each core. Team A builds a Voltium harvester, then a Sentinel (row 1) and a Gunner (row 2) on the last column before the pit, both facing EAST, and fires at any enemy building it can. Team B builds Barriers (30 HP) on the first column past the pit, rows 1 and 2.",
+  "evidence": [
+   "Map check (make_maps.py, out/make_maps.txt): pit_econ game_mode=1 pit={'axis':'x','at':8,'width':4}, 20x10, mirror-x. pit_std is identical with game_mode=0. pit_econ_w2 has game_mode=1 and a pit at 9 of width 2. pit_econ_w5 has game_mode=1, is 21x10, and has a pit at 8 of width 5. The replay headers read back game_mode 1/0/1/1 and the same pits, so the engine loaded the mode.",
+   "Game 1: $ fcode run probe_pitfire probe_pitfire maps/pit_econ.map26 --seed 1 --tle 10 --json --replay ... -> {\"winner\": \"A\", \"turns\": 1000, \"win_condition\": \"harvesters\", ...}. Replay header: {'game_mode': 1, 'pit': {'at': 8, 'width': 4}}. Events: [8,'fire','A','sentinel',7,1,12,1], [8,'damage',153334590,'B','barrier',12,1,-18,12], [10,'fire','A','sentinel',7,1,12,1], [10,'damage',...,-18,-6], [10,'remove',153334590,'B','barrier',12,1].",
+   "Game 1 stderr: 'PROBE r8 A SENTINEL ... attackable [(8,1),(9,1),(10,1),(11,1),(12,1)]' and target (12,1) BARRIER hp30 in_attackable=True can_fire=True pit_separates=True d2=25 FIRED. The Barrier is gone from the list at r11.",
+   "Game 1 Gunner at (7,2) facing EAST: 'attackable [(8,2),(9,2),(10,2)]', which are all void pit tiles. enemy_bldgs=[], and the B Barrier at (12,2) was never in range (d2=26 > 13). The Gunner never fired.",
+   "Game 2 (control, game_mode=0): $ fcode run ... maps/pit_std.map26 --seed 1 --tle 10 --json -> the same events: sentinel fire r8 and r10, damage -18,-18, remove barrier (12,1) at r10. Combat was identical with and without economy mode.",
+   "Game 3 (repeat): $ fcode run ... maps/pit_econ.map26 --seed 2 --tle 10 --json -> game_mode 1, same fire/damage/remove sequence, Barrier (12,1) removed at r10.",
+   "Game 4 (Gunner, economy mode, 2-wide pit): $ fcode run ... maps/pit_econ_w2.map26 --seed 1 --tle 10 --json -> [11,'fire','A','gunner',8,2,11,2] ... five gunner shots of -7 each, [15,'remove',298345439,'B','barrier',11,2]. The Sentinel also destroyed (11,1) at r11. Gunner attackable [(9,2),(10,2),(11,2)], so it reaches 3 tiles.",
+   "Game 5 (economy mode, 5-wide pit): $ fcode run ... maps/pit_econ_w5.map26 --seed 1 --tle 10 --json -> {\"b_buildings\": 3, ...}. B built Barriers at (13,1) and (13,2) in r6 and r8. Sentinel attackable [(8,1)..(12,1)] are all void, and enemy_bldgs=[] through r900. No 'FIRED' line appears in the stderr (grep -c FIRED = 0), and the replay has no fire, damage or remove events.",
+   "No EXC lines in any stderr and all exit codes were 0. Commands are in out/*.cmd, outputs in out/*.json, out/*.stderr and out/*.replay_events.txt, all under /home/user/florent-code-league/experiments/2026-11-19-rules-replication/F1_pit_fire/."
+  ],
+  "games_run": 5,
+  "doc_lines": [
+   "docs/florent-docs.md:829 islands: a pit runs straight across the board and each team starts on its own island",
+   "docs/florent-docs.md:837 'The pit is real tiles ... a wide pit costs a shot, a throw or a line of sight that much range.'",
+   "docs/florent-docs.md:841 'Nothing touches across the pit' (only things that work on neighbouring tiles)",
+   "docs/florent-docs.md:843 'Vision and shots do cross, if they have the range ... Gunners and Sentinels can fire over the pit at targets close enough.'",
+   "docs/florent-docs.md:1080 Gunner: Vision / attack radius² 13, damage 7",
+   "docs/florent-docs.md:1090 and 1092 Sentinel: attack radius² 32, damage 18, reload 2, 'never blocked by walls or units'",
+   "docs/florent-docs.md:1692 void is open air, it does not block vision or gunner/sentinel shots; the pit's width costs range",
+   "The rulebook has no line about game_mode or an economy mode (grep for 'game_mode', 'game mode' and 'economy' as a mode finds nothing). Only tools/replay/schema.md (Map.7 row) calls it 'economy (no combat)', citing a .proto comment, and the engine contradicts that."
+  ]
+ },
+ "F2_core_exception": {
+  "id": "F2_core_exception",
+  "verdict": "confirmed",
+  "summary": "Confirmed on the local engine, on both sides and on two maps. When the CORE's run() raises an uncaught exception, the engine removes the Core at full HP (500, never damaged). The match then ends at the end of that same round as a loss for that team, with win_condition \"core_destroyed\". It ran 4 turns (rounds 0 to 3) with the crash in round 3. The units after the Core in that round still ran: the opponent's units and the crashing team's own builder. So \"immediately\" means the end of the current round, not a mid-round stop. When a BUILDER raises the same exception in round 3, only that builder is removed. The Core keeps acting every round and the game runs to 1000 turns, decided here by the coin-flip tiebreaker. The rulebook never says outright that a Core exception loses the game. The result follows from two rules together: docs line 878 (an uncaught exception permanently removes the unit) and lines 811/893 (losing the Core immediately loses the match).",
+  "evidence": [
+   "g1: /home/user/florent-code-league/.venv/bin/fcode run .../F2_core_exception/probe_corecrash .../F2_core_exception/probe_idle maps/dev/dev_open12.map26 --seed 1 --tle 10 --json --replay <scratch>/F2_g1_corecrashA_vs_idleB.replay26 -> {\"winner\": \"B\", \"turns\": 4, \"win_condition\": \"core_destroyed\", \"a_units\": 1, \"a_buildings\": 0, \"b_buildings\": 1}; stderr: '[corecrash] team=Team.A CORE raising at round=3' + RuntimeError traceback, then '[idle] team=Team.B CORE id=2 round=3 alive', '[corecrash] team=Team.A BUILDER id=906681840 round=3 alive' (the rest of round 3 still runs; no round 4)",
+   "g1 decoded replay (inspect_replay.py): remove event [3, 'remove', 1, 'A', 'core', 2, 2]; core id=1 team=A died=3 hp_min=500 hp_last=500 (removed with no damage); lost={'A': {'core': 1}}",
+   "g2 (sides swapped): fcode run .../probe_idle .../probe_corecrash maps/dev/dev_open12.map26 --seed 2 --tle 10 --json -> {\"winner\": \"A\", \"turns\": 4, \"win_condition\": \"core_destroyed\", \"b_buildings\": 0}; remove event [3, 'remove', 2, 'B', 'core', 8, 8], core B hp_min=500",
+   "g5 (other map): fcode run .../probe_corecrash .../probe_idle maps/dev/dev_walls16.map26 --seed 3 --tle 10 --json -> {\"winner\": \"B\", \"turns\": 4, \"win_condition\": \"core_destroyed\"}; remove event [3, 'remove', 1, 'A', 'core', 2, 2], hp_min=500",
+   "g3 (builder control): fcode run .../probe_buildercrash .../probe_idle maps/dev/dev_open12.map26 --seed 1 --tle 10 --json -> {\"winner\": \"A\", \"turns\": 1000, \"win_condition\": \"coinflip\", \"a_units\": 0, \"a_buildings\": 1}; remove event [3, 'remove', 906681840, 'A', 'builder_bot', 1, 1]; both cores died=None; stderr shows '[buildercrash] team=Team.A CORE id=1 round=900 alive' and the builder never logs again after round 3 (3 builder lines total, rounds 1-3)",
+   "g4 (builder control, swapped, dev_walls16): fcode run .../probe_idle .../probe_buildercrash maps/dev/dev_walls16.map26 --seed 3 --tle 10 --json -> {\"winner\": \"A\", \"turns\": 1000, \"win_condition\": \"coinflip\", \"b_units\": 0, \"b_buildings\": 1}; remove event [3, 'remove', 974855780, 'B', 'builder_bot', 11, 11]; stderr '[buildercrash] team=Team.B CORE id=2 round=900 alive'",
+   "Files: /home/user/florent-code-league/experiments/2026-11-19-rules-replication/F2_core_exception/{probe_corecrash,probe_idle,probe_buildercrash}/main.py, run.sh, inspect_replay.py, out/g1..g5.{cmd,json,stderr}, out/inspect_replay.txt. All 5 runs rc=0 (no EXIT lines). Replays are in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/repl/. Nothing committed."
+  ],
+  "games_run": 5,
+  "doc_lines": [
+   "docs/florent-docs.md:878 - 'if run() raises anything it doesn't catch (a GameError or otherwise), the engine logs the traceback to the replay and **permanently removes that unit from the match**. It will never act again for the rest of the match.' (applies to every unit; there is no Core-specific exception rule)",
+   "docs/florent-docs.md:811 - 'Destroy the opponent's **Core**. The Core is each team's single base unit; losing it immediately ends the match as a loss.'",
+   "docs/florent-docs.md:893 - 'It cannot be moved or rebuilt — if it is destroyed, the match is immediately lost.'",
+   "docs/florent-docs.md:21 - 'A team wins immediately by destroying the enemy Core. If neither Core is destroyed by then, the winner is decided by tiebreakers...'",
+   "docs/florent-docs.md:858,862 - the Core is a unit (runs its own bot code) and also a building, so line 878's removal covers it"
+  ]
+ },
+ "F3_sentinel_tile": {
+  "id": "F3_sentinel_tile",
+  "verdict": "confirmed",
+  "summary": "All three parts hold on the local engine, in 2 games (seeds 1 and 2, same results). (1) A Sentinel shot damages only the tile it targets. In every shot exactly one damage event (-18) lands, on the target tile. Buildings between the Sentinel and the target, and buildings behind the target, keep their HP. That held even for 2-HP conveyors, which any extra hit would have destroyed. (2) can_fire returned True for the empty in-line tile (5,4). (3) fire() on that empty tile took 10 ammo (60 -> 50), and the drop stayed in the next rounds' balance and in the replay's per-round ammo. Side observations, not part of the claim: can_fire is False for an off-line tile in range ((5,3)) and for an in-line tile beyond r²=32 ((10,4)). get_attackable_tiles for a Sentinel facing EAST at (4,4) is exactly (5..9,4). can_fire is True on your own building, and a shot at it damages it (friendly fire destroyed an own conveyor). The rulebook says 'line' (docs 1090/1092/1706) but never says whether every tile on the line is damaged. The engine treats the line as the set of tiles you may target, and the damage goes to the chosen tile only.",
+  "evidence": [
+   "Setup: map experiments/2026-11-19-rules-replication/F3_sentinel_tile/maps/sent16x8.map26 (16x8, mirror-x, built by make_map.py, out/make_map.txt). Probe bot probe_sentinel/main.py runs for both teams. Team A's Sentinel sits at (4,4) facing EAST. A's own conveyors are at (6,4),(7,4), B's conveyors at (8,4),(9,4), and (5,4) is empty. B is the mirror image.",
+   "$ /home/user/florent-code-league/.venv/bin/fcode run .../F3_sentinel_tile/probe_sentinel .../F3_sentinel_tile/probe_sentinel .../F3_sentinel_tile/maps/sent16x8.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/.../scratchpad/repl/F3_sent16x8_s1.replay26  -> {\"winner\": \"B\", \"turns\": 26, \"win_condition\": \"resigned\", \"resign_message\": \"F3 probe done\", ...} (rc=0; out/sent16x8_s1.{cmd,json,stderr}). Seed 2 gives identical results (out/sent16x8_s2.*).",
+   "stderr r=5: 'SENTINEL sentinel at Position(x=4, y=4) dir Direction.EAST attackable [(5, 4), (6, 4), (7, 4), (8, 4), (9, 4)]'",
+   "stderr r=11 (team A): \"phase 1 target E5 (5, 4) can_act True ammo_before 60 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}\" then 'FIRED at E5 (5, 4) ammo 60 -> 50'. The next rounds' snap_start shows ammo=50 at r=12 and r=13 (no conversion in between). B does the mirror shot at empty (10,4) with the same 60 -> 50.",
+   "Replay (out/replay_events.txt, via tools/replay/decode.py + replay_events.py): r11 has the event [11,'fire','A','sentinel',4,4,5,4] and no damage event. Team A ammo/shots by round: (10: 60, 0 shots), (11: 50, 1 shot), (12: 50), (13: 50).",
+   "Near target, r=14: A fires at (8,4). Replay [14,'fire','A','sentinel',4,4,8,4] is followed by exactly one [14,'damage',..,'B','conveyor',8,4,-18,2]. B's snap_start in the same round, after A's shot but before B fires, shows A's (7,4) conveyor still hp=20 and B's (9,4) hp=20. So the tiles in front of and behind (8,4) were not hit.",
+   "Far target, r=17: A fires at (9,4) through (5..8,4). Only [17,'damage',..,'B','conveyor',9,4,-18,2] appears. (7,4) and (8,4) were at hp=2 and survive: A's r=18 snap shows own7 hp=2 and en8 hp=2. A line hit would have destroyed them.",
+   "Across both games: 8 fire events and 6 damage events. Each non-empty shot made exactly one damage event, always on the fired-at tile. The 2 empty-tile shots made none.",
+   "Extra, r=20: A fires at its own conveyor (7,4), and can_fire on it was True. Replay [20,'damage',..,'A','conveyor',7,4,-18,-16] then [20,'remove',..]. Friendly fire applies to the targeted tile only. A's own (6,4), which is in the path, stays hp=2."
+  ],
+  "games_run": 2,
+  "doc_lines": [
+   "docs/florent-docs.md:1070 - Gunners and Sentinels fire from the team's global ammunition balance; each shot deducts its ammo cost (4 for a Gunner, 10 for a Sentinel).",
+   "docs/florent-docs.md:1090 - Sentinel property table: Damage 18, Ammo per shot 10, Fire pattern 'Single-tile-wide straight facing line (same width as Gunner, but longer and unblockable)', Reload 2, radius² 32.",
+   "docs/florent-docs.md:1092 - 'Sentinels hit a single tile-wide line along their facing direction ... never blocked by walls or units in the way'. This could be read as line damage; the engine damages only the targeted tile.",
+   "docs/florent-docs.md:1082 - Gunner, for contrast: 'The line stops at the first targetable tile ... empty tiles don't block it'.",
+   "docs/florent-docs.md:1430 - fire(target): Sentinels spend 10 per shot. can_fire(target): 'Check if this unit can fire at target (including having enough global ammunition)'. Nothing is said about empty tiles. get_attackable_tiles: the raw pattern.",
+   "docs/florent-docs.md:1706 - Sentinel summary: 'single-tile-wide line shot that ignores obstacles (unlike Gunner), dmg 18, reload 2, costs 10 ammo/shot'.",
+   "docs/florent-docs.md:1796 - can_fire/fire: 'gunners/sentinels spend team global ammo (4/10 per shot)'."
+  ]
+ },
+ "F4_friendly_fire": {
+  "id": "F4_friendly_fire",
+  "verdict": "confirmed",
+  "summary": "The claim holds on the local engine (fcode 2.6.0). I aimed a Gunner and a Sentinel at a tile holding a building of their own team. can_fire() returned True and fire() ran without error. Ammo was spent and the own building took the turret's full damage: 7 per Gunner shot and 18 per Sentinel shot. Repeated shots destroyed it. This happened for both building types tried (Barrier and Conveyor) and for both teams, over 2 games. The replay records each hit as a 'damage' event on the shooter's own team's building, and the destruction as 'remove'. The enemy was too far away to be the source: the enemy turrets were 9 or more tiles away, while the Gunner reaches about 3.6 tiles (r²=13) and the Sentinel about 5.7 (r²=32). For the Gunner, get_gunner_target() named the own barrier tile, so the engine treats an own building as targetable. The rulebook does not say this outright. It describes the Gunner and Sentinel lines without any team filter, and it gives a no-friendly-fire rule only for the Spike (and for Mines). Limits of the test: only Barrier and Conveyor targets were tried; own Core, turrets and harvesters were not. Only own buildings that were the targeted tile were tested, not own buildings that a Sentinel line passes through on the way. Variant 2's stderr messages still say 'own barrier' because I copied that text from variant 1. The actual targets were conveyors, as the replay events and the 'built own CONVEYOR' lines show.",
+  "evidence": [
+   "Map: experiments/2026-11-19-rules-replication/F4_friendly_fire/maps/ff20x10.map26 (20x10, mirror-x, cores (1,1)/(17,1), voltium (3,1)/(16,1)), made by make_map.py; layout printed in out/make_map.txt",
+   "$ /home/user/florent-code-league/.venv/bin/fcode run .../F4_friendly_fire/probe_ff .../F4_friendly_fire/probe_ff .../F4_friendly_fire/maps/ff20x10.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/repl/F4_g1_s1.replay26 -> rc=0, {\"winner\": \"B\", \"turns\": 151, \"win_condition\": \"resigned\", ...} (probe resigns at round 150)",
+   "g1 stderr: 'F4 r=7 side=L ... GUNNER at Position(x=3, y=5) facing Direction.EAST own_barrier id=973993395 at Position(x=5, y=5) same_team=True hp=30 ammo=40 cd=0 can_fire=True gunner_target=Position(x=5, y=5) clear=True'",
+   "g1 stderr: 'F4 r=7 side=L ... GUNNER FIRED at own barrier Position(x=5, y=5) (can_fire was True) ammo 40->36 hp_immediately=23' then 'r=8 ... AFTER-SHOT barrier id=973993395 hp_before=30 hp_now=23 alive=True'; further shots 23->16->9",
+   "g1 stderr: 'F4 r=16 side=L ... SENTINEL at Position(x=3, y=7) facing Direction.EAST own_barrier id=785207671 at Position(x=6, y=7) same_team=True hp=30 ... can_fire=True' then 'SENTINEL FIRED at own barrier Position(x=6, y=7) (can_fire was True) ammo 68->58 hp_immediately=12'",
+   "g1 replay events (out/g1_s1.events.txt, via tools/replay/decode.py + inspect_events.py): [7, 'damage', 973993395, 'A', 'barrier', 5, 5, -7, 23], [7, 'fire', 'A', 'gunner', 3, 5, 5, 5], [16, 'fire', 'A', 'sentinel', 3, 7, 6, 7], [16, 'damage', 785207671, 'A', 'barrier', 6, 7, -18, 12], [18, 'damage', 785207671, 'A', 'barrier', 6, 7, -18, -6], [18, 'remove', 785207671, 'A', 'barrier', 6, 7]; team B shows the same, mirrored: [7, 'damage', 53080087, 'B', 'barrier', 14, 5, -7, 23], [18, 'remove', 857986139, 'B', 'barrier', 13, 7]",
+   "$ /home/user/florent-code-league/.venv/bin/fcode run .../probe_ff2 .../probe_ff2 .../maps/ff20x10.map26 --seed 2 --tle 10 --json --replay .../repl/F4_g2_conv_s2.replay26 -> rc=0, winner B, turns 151, resigned (variant: own CONVEYORS as targets)",
+   "g2 stderr: 'F4 r=7 side=L ... built own CONVEYOR id=389571190 at Position(x=5, y=5) hp=20'; replay events: [7, 'damage', 389571190, 'A', 'conveyor', 5, 5, -7, 13], [10, 'remove', 389571190, 'A', 'conveyor', 5, 5], [16, 'damage', 257352484, 'A', 'conveyor', 6, 7, -18, 2], [18, 'remove', 257352484, 'A', 'conveyor', 6, 7]",
+   "No fire() call raised in either game (grep 'RAISED' gives nothing). The only EXC lines are 'Position out of vision range', from the probe's own line scan reaching beyond vision when no target was present. They do not affect any shot.",
+   "Rulebook docs/florent-docs.md:1082 says the Gunner line 'stops at the first targetable tile (a builder bot or a building)' with no team qualifier. :1092 says the Sentinel hits a single tile-wide line, with no team qualifier. :1430 and :1796 describe fire(target) / can_fire(target) without excluding own entities. :1121 states the opposite only for the Spike ('Your own bots and buildings are never hit'). :1708 says the Spike 'never hits friendlies'. :1282 says the same for Mines. The rulebook therefore never explicitly states Gunner/Sentinel friendly fire; the engine shows it."
+  ],
+  "games_run": 2,
+  "doc_lines": [
+   "docs/florent-docs.md:1082 (Gunner: line stops at first targetable tile, 'a builder bot or a building', no team filter)",
+   "docs/florent-docs.md:1092 (Sentinel: single tile-wide line, unblockable, no team filter)",
+   "docs/florent-docs.md:1430 (ct.fire(target) / can_fire(target), no own-team exclusion stated)",
+   "docs/florent-docs.md:1796 (can_fire/fire API row, no own-team exclusion stated)",
+   "docs/florent-docs.md:1121 (Spike only: 'Your own bots and buildings are never hit')",
+   "docs/florent-docs.md:1708 (Spike 'never hits friendlies')",
+   "docs/florent-docs.md:1282 (Mine: 'Never your own team')"
+  ]
+ },
+ "F5_conveyor_steal": {
+  "id": "F5_conveyor_steal",
+  "verdict": "partly",
+  "summary": "The claim's exact case holds, and exactly rather than \"about\": a harvester with one of our conveyors and one enemy conveyor next to it alternates its stacks strictly between them, 1:1. The stolen stacks count toward the enemy's titanium_collected. But \"half\" is not a general rule. The harvester gives each adjacent building that can take a stack an equal turn, in round-robin order (least recently used first). So the enemy's share is 1/(number of accepting neighbours), and only while its conveyor keeps draining. With two of our conveyors plus one enemy conveyor, the enemy took 1/3. An enemy conveyor that leads nowhere took one stack in total and then nothing. An enemy conveyor pointing its output at the harvester took nothing. Half holds only when the harvester has exactly two accepting neighbours, ours and the enemy's, and the enemy conveyor drains into a chain that keeps flowing (e.g. into its core). The map was the hand-made 20x10 map cs20x10 with titanium ore at (4,1), not touching either core. Victim conveyor: (3,1) facing WEST into the core. Enemy slot: (4,0), on the north side of the harvester. 5 games, no exceptions in any bot log (grep -c EXC gives 0 for all five), all files in experiments/2026-11-19-rules-replication/F5_conveyor_steal/, nothing committed.",
+  "evidence": [
+   "G1 `./run.sh victim thief_drain 1 g1_drain_s1` (= fcode run .../victim .../thief_drain .../maps/cs20x10.map26 --seed 1 --tle 10 --json --replay <scratchpad>/repl/F5_g1_drain_s1.replay26). analyze.py out/g1_drain_s1.stderr gives: 'pre-steal rounds [0,28): ours=6 enemy=0' and 'steal rounds [28,400]: ours=47 enemy=47'. 'first enemy stack rounds: [28, 36, 44, 52, ...]', 'first ours stack rounds in steal phase: [32, 40, 48, 56, ...]': strict alternation, one stack every 4 rounds. 'stack ids seen on both (3,1) and (4,0): 0'. 'distinct stacks reaching thief sink (17,0): 45'. JSON: a_titanium_collected 520, b_titanium_collected 450.",
+   "G2, sides swapped: `./run.sh thief_drain victim 2 g2_drain_swapped_s2`. Same counts mirrored (ours=47, enemy=47). JSON: a_titanium_collected 450 (thief), b_titanium_collected 520 (victim). So the effect does not depend on team or side.",
+   "G3, enemy conveyor leads nowhere: `./run.sh victim thief_deadend 3 g3_deadend_s3`. 'steal rounds [15,400]: ours=96 enemy=1', 'first enemy stack rounds: [16]'. JSON: a_titanium_collected 980, b_titanium_collected 0. The full enemy conveyor took one stack, then the harvester sent everything to ours.",
+   "G4, enemy conveyor at (4,0) facing SOUTH into the harvester: `./run.sh victim thief_facing 4 g4_facing_s4`. 'steal rounds [15,400]: ours=97 enemy=0'. JSON: a_titanium_collected 990, b_titanium_collected 0. A conveyor cannot accept on its output side.",
+   "G5, two of our conveyors ((3,1) and (4,2)) plus the enemy's draining (4,0): `./run.sh victim2 thief_drain 5 g5_two_own_s5`. 'steal rounds [28,400]: ours=31 ours2(4,2)=31 enemy=32'. Enemy stacks at rounds 28, 40, 52, ... (every 12 rounds); per-round trace 28 enemy, 32 ours2, 36 ours, 40 enemy, 44 ours2, 48 ours. Three-way round robin, so the enemy share is 1/3, not 1/2. JSON: a_titanium_collected 670, b_titanium_collected 300."
+  ],
+  "games_run": 5,
+  "doc_lines": [
+   "docs/florent-docs.md:1223 Every 4 rounds, a Harvester outputs one stack (10 Ti) to an adjacent building, prioritizing whichever of its 4 cardinal output directions was used least recently — the same round-robin pattern used by Splitters. The first output happens immediately on the round the Harvester is built",
+   "docs/florent-docs.md:1167 (Basic Conveyor) Accepts a stack from any of its three non-output (cardinal) sides and sends it onward in the direction it's pointing.",
+   "docs/florent-docs.md:1169 Basic Conveyor ... Holds 1 stack (10 Ti) at a time",
+   "docs/florent-docs.md:1215 Harvesters ... periodically output that resource to an adjacent building",
+   "docs/florent-docs.md:1693 Resource distribution happens once at end of round ... Resources can still be pushed onto an opposing team's conveyor network or core.",
+   "docs/florent-docs.md:1701 Conveyor | Faces a cardinal direction; accepts from 3 sides, outputs to the 4th",
+   "docs/florent-docs.md:1703 Harvester | outputs a stack every 4 rounds (first stack immediately on build)"
+  ]
+ },
+ "F6_hidden_mine": {
+  "id": "F6_hidden_mine",
+  "verdict": "confirmed",
+  "summary": "The claim is confirmed in 2 games on a 12x8 open map I made (mirror-x). Game g2 swapped sides and used a different seed, and every part held in both.\n\nEvery part of the claim held:\n- On the enemy mine's tile, is_tile_empty is True, can_build_barrier is False and the builder's can_fire is True.\n- get_tile_building_id is None and get_nearby_entities leaves the mine out.\n- Three builder attacks remove it: each hit costs 2 Ti and does 2 damage, so the mine's HP goes 5, 3, 1, then it is removed.\n- One Spike strike removes the enemy mines on all 8 tiles around it in the same round: 12 damage each, then removed.\n\nThe signal is usable as a detector, because on the three empty control tiles next to the probing builder can_fire was False and can_build_barrier was True. After the mine was gone, its tile read barrier=True and fire=False like a plain empty tile. A fire() on an empty control tile raised \"GameError: Cannot fire\".\n\nTwo side observations:\n- Right after an attack, can_fire on the mine tile reads False for the rest of that round (action cooldown). A detector should read it before acting.\n- The Spike's own can_fire was True on all 8 surrounding tiles whether they held mines or not, so a Spike cannot sense mines this way. Only the builder's can_fire tells them apart.\n\nThe rulebook says mines are hidden from get_nearby_entities, get_tile_building_id and is_tile_empty. It does not mention the can_build_barrier or can_fire leak. It gives the mine's HP as 5, a builder hit as 2 Ti for 2 damage and a Spike strike as 12 to every enemy around it, which matches 3 hits and 1 strike.\n\nEverything is in /home/user/florent-code-league/experiments/2026-11-19-rules-replication/F6_hidden_mine/:\n- the bots: layer/main.py and prober/main.py\n- the map: maps/mine12x8.map26, made by make_map.py\n- the run script run.sh and the replay checker replay_check.py\n- each command with its output: out/g1.* and out/g2.*\n- record.json\n\nReplays are in the scratchpad repl/ folder. Nothing was committed.",
+  "evidence": [
+   "$ /home/user/florent-code-league/.venv/bin/fcode run .../F6_hidden_mine/layer .../F6_hidden_mine/prober .../F6_hidden_mine/maps/mine12x8.map26 --seed 1 --tle 10 --json --replay .../scratchpad/repl/F6_g1.replay26  (rc=0, out/g1.cmd, out/g1.stderr)",
+   "g1 R7 LAYER built mine id=82106500 at Position(x=6, y=6) (stand Position(x=5, y=6))",
+   "g1 R13 PROBER pos=(7,6) T@6,6[empty=True barrier=False fire=True bid=None pass=True nearby_ids_on_tile=[]] | N@7,5[empty=True barrier=True fire=False bid=None ...] | S@7,7[empty=True barrier=True fire=False ...] | E@8,6[empty=True barrier=True fire=False ...]",
+   "g1 R90 PROBER fired at T hit#1 ti 666->664; R91 LAYER own-view T@6,6:MINE/82106500/hp3; R91 hit#2 -> R92 LAYER own-view hp1; R92 hit#3 -> R93 LAYER own-view T@6,6:none",
+   "g1 R93 PROBER T@6,6[empty=True barrier=True fire=False bid=None ...] (once removed, the mine tile reads like an empty control tile)",
+   "g1 R105 PROBER empty-control fire test at Position(x=7, y=5) can_fire=False fire() raised GameError: Cannot fire",
+   "g1 replay events (out/g1.replay.out): [90,'damage',82106500,'A','mine',6,6,-2,3] [91,...,-2,1] [92,...,-2,-1] [92,'remove',82106500,'A','mine',6,6]",
+   "g1 R120 PROBER spike FIRED at Position(x=7, y=1); R121 LAYER own-view: all 8 ring tiles (5..7,0..2 except 6,1) changed from MINE/.../hp5 to none",
+   "g1 replay: at round 120, for each of the 8 ring tiles, 'fire' B spike (6,1) -> tile, then 'damage' mine -12 -> hp -7, then 'remove' mine; replay kinds: A mine 8 at round 119 -> no mines at round 121",
+   "g1 R4/R121/R124 PROBER spike-view: f=True on all 8 ring tiles both before the mines were laid (R4) and after they were removed (R124), so the Spike's can_fire does not depend on a mine being there",
+   "$ .../fcode run .../prober .../layer .../mine12x8.map26 --seed 7 --tle 10 --json --replay .../F6_g2.replay26 (rc=0, sides swapped): R13 T@5,6[empty=True barrier=False fire=True bid=None]; controls barrier=True fire=False; HP 5->3->1->removed on hits at R90-92; R120 spike removed all 8 B mines (replay events, B mine 8 at round 119 -> 0 at round 121)",
+   "$ python3 -I tools/replay/decode.py .../F6_g1.replay26 --out .../F6_g1.json && python3 -I .../replay_check.py .../F6_g1.json (rc=0; same for g2)"
+  ],
+  "games_run": 2,
+  "doc_lines": [
+   "docs/florent-docs.md:1274 Mine: first enemy Builder Bot on the tile takes 40, the mine is destroyed when it goes off",
+   "docs/florent-docs.md:1276 Mine table: HP 5, Cost 6 Ti, Visibility Hidden from the other team",
+   "docs/florent-docs.md:1278 Hidden: get_nearby_entities() leaves it out, get_tile_building_id() returns None, is_tile_empty() reports the tile as empty (no mention of can_build_barrier or can_fire)",
+   "docs/florent-docs.md:1691 Mines summary: hidden via get_nearby_entities/get_tile_building_id/is_tile_empty",
+   "docs/florent-docs.md:1016 Builder Attack: attack the building on an orthogonally adjacent tile, 2 Ti per hit for 2 damage",
+   "docs/florent-docs.md:1711 attack (2 Ti -> 2 dmg to the building on an orthogonally adjacent tile)",
+   "docs/florent-docs.md:1121 Spike: hits all 8 surrounding tiles at once; with no enemy bot on a tile, an enemy building on it is hit instead",
+   "docs/florent-docs.md:1119 and 1708 Spike damage 12 to every enemy in reach, reload 4",
+   "docs/florent-docs.md:1740 is_tile_empty: 'No building and not a wall'",
+   "docs/florent-docs.md:1796 builder bots share can_fire/fire for their orthogonally adjacent tile attack"
+  ]
+ },
+ "F7_harvester_pulse": {
+  "id": "F7_harvester_pulse",
+  "verdict": "partly",
+  "summary": "Two of the three parts hold, with conditions. The third part, the strategy as stated, is wrong when taken literally.\n\n(1) What holds about the batch: a harvester delivers one 10 Ti batch in the round it is built, but only if a receiving building is next to it. Next to the core, the replay's titanium_collected goes up by 10 in the build round. With no building next to it (g4), nothing was collected or stored, from 123 builds.\n\n(2) What holds about destroying: it costs nothing. Titanium after destroy() equalled titanium at the start of the turn in all 82 logged destroys, with no refund. It used no action cooldown, since a rebuild in the same round succeeded. It also removed the harvester's +5% cost scale (cost went from 25 back to 24).\n\n(3) What fails about rebuilding every round: each extra batch costs a full harvester build. At 120% scale that is 24 Ti, for +10 collected and +10 back to stored, so stored drops by 14 for every 10 extra collected. Destroying and rebuilding every round, as the claim says, used up the titanium by about round 39. That bot then often destroyed a harvester it could not afford to rebuild. It finished with LESS collected (2100) than a harvester left alone (2500).\n\nWhat does work is a restricted version. The bot keeps the harvester on its own output rounds (every 4 rounds from the build) and destroys and rebuilds it only on the other rounds, only when the rebuild is affordable. That bot beat the kept harvester head to head on the first tiebreak, titanium collected (4380 vs 2500), at a cost of 5416 stored (30 vs 5446). So stored titanium does turn into extra collected titanium, but at a loss, only while titanium lasts, and only when the harvester delivers straight to the core or into a chain that reaches it.\n\nPassive income is never counted as collected: the idle side had 0 collected in g1 and g2. All four games came from my own probe bots on two 12x12 maps I made (no maps from maps/bank or the sealed set). No failed commands (no EXIT lines). g1–g3 were run before I added a fallback ore search to the bot. The fallback only runs when no ore touches the core, so it never ran on f7_adj12.",
+  "evidence": [
+   "$ .venv/bin/fcode run .../probe_pulse .../probe_idle .../maps/f7_adj12.map26 --seed 1 --tle 10 --json --replay <scratch>/g1_pulse_vs_idle.replay26 -> {\"winner\": \"A\", \"win_condition\": \"titanium_collected\", \"a_titanium\": 30, \"a_titanium_collected\": 2100, \"b_titanium\": 2970, \"b_titanium_collected\": 0} (out/g1_pulse_vs_idle.txt)",
+   "g1 stderr: 'F7 bot r=2 mode=pulse ti_start=456 hcost=25 scale=125.0 acd=0 bld=EntityType.HARVESTER can_destroy=True ti_after_destroy=456 bld_after=None hcost_after_destroy=24 can_build=True ti_after_build=432' (destroy changes titanium by 0, a rebuild in the same round is allowed, and the harvester's scale share is removed)",
+   "g1 stderr r=1: 'ti_start=470 ... can_build=True ti_after_build=446'; decoded replay row r=1: A titanium 456, titanium_collected 10 (out/inspect_g1_g3.txt): the batch arrives in the build round",
+   "g1 late game: 'F7 bot r=50 mode=pulse ti_start=16 hcost=24 ... bld=None can_build=False ... builds=41 destroys=41 fails=9'; collection rounds became gaps of 1 (39 times), then 4 (102) and 8 (68) (out/inspect_g1_g3.txt): titanium ran out after about 39 rounds",
+   "destroy-cost check over the logs: 'out/g1_pulse_vs_idle.txt destroy lines 38 ti changed by destroy 0', 'out/g3_smart_vs_static.txt destroy lines 44 ti changed by destroy 0'",
+   "$ .venv/bin/fcode run .../probe_static .../probe_idle .../maps/f7_adj12.map26 --seed 1 --tle 10 --json -> \"a_titanium\": 5446, \"a_titanium_collected\": 2500 (out/g2_static_vs_idle.txt); collection rounds 1,5,9,13,... gaps {4: 249} (out/inspect_g1_g3.txt)",
+   "$ .venv/bin/fcode run .../probe_smart .../probe_static .../maps/f7_adj12.map26 --seed 1 --tle 10 --json -> {\"winner\": \"A\", \"win_condition\": \"titanium_collected\", \"a_titanium\": 30, \"a_titanium_collected\": 4380, \"b_titanium\": 5446, \"b_titanium_collected\": 2500}; A built 305 harvesters and lost 304 (out/g3_smart_vs_static.txt, out/inspect_g1_g3.txt)",
+   "$ .venv/bin/fcode run .../probe_pulse .../probe_static .../maps/f7_far12.map26 --seed 1 --tle 10 --json -> {\"winner\": \"B\", \"win_condition\": \"harvesters\", \"a_titanium\": 18, \"a_titanium_collected\": 0, \"b_titanium\": 2946, \"b_titanium_collected\": 0}; A placed 123 harvesters, collected_rises 0 for both teams (out/g4_far_pulse_vs_static.txt, out/inspect_g4.txt): no adjacent building means no batch",
+   "Files: /home/user/florent-code-league/experiments/2026-11-19-rules-replication/F7_harvester_pulse/{run.sh, make_maps.py, inspect_replay.py, probe_template.py, probe_idle/, probe_static/, probe_pulse/, probe_smart/, maps/f7_adj12.map26, maps/f7_far12.map26, out/*.txt, record.json}"
+  ],
+  "games_run": 4,
+  "doc_lines": [
+   "docs/florent-docs.md:1223 'Every 4 rounds, a Harvester outputs one stack (10 Ti) to an adjacent building ... The first output happens immediately on the round the Harvester is built, not after waiting a full 4 rounds.' (matches g1-g3; g4 shows 'to an adjacent building' is a real condition)",
+   "docs/florent-docs.md:1219 'Base cost 20 Ti (scales +5% per Harvester built) Output 10 Ti or 10 Voltium every 4 rounds'",
+   "docs/florent-docs.md:1040 'Unlike Build, Attack, and Heal, Destroy costs no titanium and does not use the action cooldown'",
+   "docs/florent-docs.md:1241 'Use ct.destroy() to remove a Harvester you no longer need, same as a Conveyor or Splitter.'",
+   "docs/florent-docs.md:1334 and :1395 'destroying an entity removes its contribution again' (scale; observed cost 25 -> 24 after destroy)",
+   "docs/florent-docs.md:813 and :1676 tiebreakers: 'most titanium collected' / 'titanium delivered to core', then harvesters, then titanium stored (g3 won on collected; g4 was decided on harvesters)",
+   "docs/florent-docs.md:943 and :1326 passive income 10 Ti every 4 rounds (observed: it adds to stored but not to titanium_collected)",
+   "docs/florent-docs.md:1683 'Titanium also moves physically through the map in stacks of 10 via conveyors/splitters/harvesters, separate from the global pool'"
+  ]
+ }
+}

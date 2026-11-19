@@ -1,0 +1,24 @@
+$ python3 -I inspect_replay.py $R/g1_pulse_vs_idle.json A
+team A collected_rises 210 total 2100 first [(1, 10), (2, 10), (3, 10), (4, 10), (5, 10), (6, 10), (7, 10), (8, 10), (9, 10), (10, 10), (11, 10), (12, 10)]
+team A harvester place 210 remove 210
+team A rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 456, 10), (2, 442, 20), (3, 438, 30), (4, 424, 40), (5, 410, 50), (6, 396, 60), (7, 392, 70), (8, 378, 80), (9, 364, 90)]
+team A gaps between collection rounds: {1: 39, 4: 102, 8: 68} sizes: [10]
+result {'winner': 'A', 'win_condition': 'titanium_collected', 'resign_message': None, 'turns': 1000, 'a_titanium': 30, 'a_titanium_collected': 2100, 'a_units': 1, 'a_buildings': 1, 'b_titanium': 2970, 'b_titanium_collected': 0, 'b_units': 1, 'b_buildings': 1, 'tle_turns': {'A': 0, 'B': 0}, 'max_exec_us': {'A': 166, 'B': 217}, 'slow_turns_5ms': {'A': 0, 'B': 0}, 'built': {'A': {'core': 1, 'builder_bot': 1, 'harvester': 210}, 'B': {'core': 1, 'builder_bot': 1}}, 'lost': {'A': {'harvester': 210}, 'B': {}}, 'communication_last': {'A': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'B': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}
+$ python3 -I inspect_replay.py $R/g2_static_vs_idle.json A
+team A collected_rises 250 total 2500 first [(1, 10), (5, 10), (9, 10), (13, 10), (17, 10), (21, 10), (25, 10), (29, 10), (33, 10), (37, 10), (41, 10), (45, 10)]
+team A harvester place 1 remove 0
+team A rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 456, 10), (2, 456, 10), (3, 466, 10), (4, 466, 10), (5, 476, 20), (6, 476, 20), (7, 486, 20), (8, 486, 20), (9, 496, 30)]
+team A gaps between collection rounds: {4: 249} sizes: [10]
+result {'winner': 'A', 'win_condition': 'titanium_collected', 'resign_message': None, 'turns': 1000, 'a_titanium': 5446, 'a_titanium_collected': 2500, 'a_units': 1, 'a_buildings': 2, 'b_titanium': 2970, 'b_titanium_collected': 0, 'b_units': 1, 'b_buildings': 1, 'tle_turns': {'A': 0, 'B': 0}, 'max_exec_us': {'A': 168, 'B': 106}, 'slow_turns_5ms': {'A': 0, 'B': 0}, 'built': {'A': {'core': 1, 'builder_bot': 1, 'harvester': 1}, 'B': {'core': 1, 'builder_bot': 1}}, 'lost': {'A': {}, 'B': {}}, 'communication_last': {'A': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'B': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}
+$ python3 -I inspect_replay.py $R/g3_smart_vs_static.json A
+team A collected_rises 438 total 4380 first [(1, 10), (2, 10), (3, 10), (4, 10), (5, 10), (6, 10), (7, 10), (8, 10), (9, 10), (10, 10), (11, 10), (12, 10)]
+team A harvester place 305 remove 304
+team A rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 456, 10), (2, 442, 20), (3, 438, 30), (4, 424, 40), (5, 410, 50), (6, 396, 60), (7, 392, 70), (8, 378, 80), (9, 364, 90)]
+team A gaps between collection rounds: {1: 224, 3: 80, 4: 133} sizes: [10]
+result {'winner': 'A', 'win_condition': 'titanium_collected', 'resign_message': None, 'turns': 1000, 'a_titanium': 30, 'a_titanium_collected': 4380, 'a_units': 1, 'a_buildings': 2, 'b_titanium': 5446, 'b_titanium_collected': 2500, 'b_units': 1, 'b_buildings': 2, 'tle_turns': {'A': 0, 'B': 0}, 'max_exec_us': {'A': 264, 'B': 143}, 'slow_turns_5ms': {'A': 0, 'B': 0}, 'built': {'A': {'core': 1, 'builder_bot': 1, 'harvester': 305}, 'B': {'core': 1, 'builder_bot': 1, 'harvester': 1}}, 'lost': {'A': {'harvester': 304}, 'B': {}}, 'communication_last': {'A': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'B': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}
+$ python3 -I inspect_replay.py $R/g3_smart_vs_static.json B
+team B collected_rises 250 total 2500 first [(1, 10), (5, 10), (9, 10), (13, 10), (17, 10), (21, 10), (25, 10), (29, 10), (33, 10), (37, 10), (41, 10), (45, 10)]
+team B harvester place 1 remove 0
+team B rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 456, 10), (2, 456, 10), (3, 466, 10), (4, 466, 10), (5, 476, 20), (6, 476, 20), (7, 486, 20), (8, 486, 20), (9, 496, 30)]
+team B gaps between collection rounds: {4: 249} sizes: [10]
+result {'winner': 'A', 'win_condition': 'titanium_collected', 'resign_message': None, 'turns': 1000, 'a_titanium': 30, 'a_titanium_collected': 4380, 'a_units': 1, 'a_buildings': 2, 'b_titanium': 5446, 'b_titanium_collected': 2500, 'b_units': 1, 'b_buildings': 2, 'tle_turns': {'A': 0, 'B': 0}, 'max_exec_us': {'A': 264, 'B': 143}, 'slow_turns_5ms': {'A': 0, 'B': 0}, 'built': {'A': {'core': 1, 'builder_bot': 1, 'harvester': 305}, 'B': {'core': 1, 'builder_bot': 1, 'harvester': 1}}, 'lost': {'A': {'harvester': 304}, 'B': {}}, 'communication_last': {'A': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'B': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}

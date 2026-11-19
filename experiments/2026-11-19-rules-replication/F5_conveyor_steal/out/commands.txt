@@ -1,0 +1,9 @@
+# Commands run for F5 (each game's exact fcode command is in out/<tag>.cmd, outputs in out/<tag>.json / .stderr)
+python3 -I make_map.py maps/cs20x10.map26            -> out/make_map.txt
+python3 -I gen_bots.py                                -> writes victim/ victim2/ thief_drain/ thief_deadend/ thief_facing/ from template.py
+./run.sh victim thief_drain 1 g1_drain_s1             (run before victim2 was added to template.py; the only template change after g1 was the extra ours2 log field and the victim2 role)
+./run.sh thief_drain victim 2 g2_drain_swapped_s2
+./run.sh victim thief_deadend 3 g3_deadend_s3
+./run.sh victim thief_facing 4 g4_facing_s4
+./run.sh victim2 thief_drain 5 g5_two_own_s5
+python3 -I analyze.py out/<tag>.stderr                -> out/<tag>.analysis.txt

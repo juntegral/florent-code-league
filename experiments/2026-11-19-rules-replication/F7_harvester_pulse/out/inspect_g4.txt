@@ -1,0 +1,10 @@
+$ python3 -I inspect_replay.py $R/g4_far_pulse_vs_static.json A
+team A collected_rises 0 total 0 first []
+team A harvester place 123 remove 123
+team A rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 446, 0), (2, 422, 0), (3, 408, 0), (4, 384, 0), (5, 360, 0), (6, 336, 0), (7, 322, 0), (8, 298, 0), (9, 274, 0)]
+team A gaps between collection rounds: {} sizes: []
+$ python3 -I inspect_replay.py $R/g4_far_pulse_vs_static.json B
+team B collected_rises 0 total 0 first []
+team B harvester place 1 remove 0
+team B rounds 0-9 (r, titanium, collected): [(0, 470, 0), (1, 446, 0), (2, 446, 0), (3, 456, 0), (4, 456, 0), (5, 456, 0), (6, 456, 0), (7, 466, 0), (8, 466, 0), (9, 466, 0)]
+team B gaps between collection rounds: {} sizes: []

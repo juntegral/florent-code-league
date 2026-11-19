@@ -1,0 +1,16 @@
+{
+  "claim": "F7_harvester_pulse: a harvester produces one batch in the round it is built; destroying your own harvester costs nothing; so destroying and rebuilding every round turns stored titanium into extra titanium collected",
+  "games_run": 4,
+  "maps": {"f7_adj12": "ore tile orthogonally next to each core footprint", "f7_far12": "ore tile next to a spawn tile, no building next to it"},
+  "games": {
+    "g1_pulse_vs_idle":      {"map": "f7_adj12", "seed": 1, "a_collected": 2100, "a_stored": 30,   "b_collected": 0,    "b_stored": 2970, "a_harvester_builds": 210, "winner": "A", "win_condition": "titanium_collected"},
+    "g2_static_vs_idle":     {"map": "f7_adj12", "seed": 1, "a_collected": 2500, "a_stored": 5446, "b_collected": 0,    "b_stored": 2970, "a_harvester_builds": 1,   "winner": "A", "win_condition": "titanium_collected"},
+    "g3_smart_vs_static":    {"map": "f7_adj12", "seed": 1, "a_collected": 4380, "a_stored": 30,   "b_collected": 2500, "b_stored": 5446, "a_harvester_builds": 305, "winner": "A", "win_condition": "titanium_collected"},
+    "g4_far_pulse_vs_static":{"map": "f7_far12", "seed": 1, "a_collected": 0,    "a_stored": 18,   "b_collected": 0,    "b_stored": 2946, "a_harvester_builds": 123, "winner": "B", "win_condition": "harvesters"}
+  },
+  "findings": {
+    "batch_in_build_round": "holds when a building that accepts it (here the core) is adjacent: collected rises by 10 in the replay row of the build round (g1, g2, g3); with no adjacent building nothing is collected or stored (g4)",
+    "destroy_free": "holds: ti_after_destroy == ti_start in all 82 logged destroys (g1 38, g3 44); no refund; the harvester's +5% scale is removed (cost 25 -> 24)",
+    "pulse_converts_stored_to_collected": "partly: each extra batch costs a full harvester build (24 Ti at scale 120%) for +10 collected (+10 back to stored), net -14 stored; naive every-round pulsing ran out of titanium by round ~39 and ended with less collected than a kept harvester (2100 vs 2500); pulsing only on non-output rounds and only when affordable beat a kept harvester on collected (4380 vs 2500) at the cost of 5416 stored"
+  }
+}
