@@ -12,6 +12,13 @@
    "path": "bots/_probe/rush.py",
    "kind": "rush_probe",
    "added_iteration": 0
+  },
+  {
+   "name": "rush6",
+   "path": "bots/_probe/rush6.py",
+   "kind": "rush_probe",
+   "added_iteration": 1,
+   "why": "v1 loses to the 6-bot rush by the core-heal race (experiments/2026-11-19-replay/example_dissection.md); deterministic per seat and seed"
   }
  ]
 }
