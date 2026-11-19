@@ -1,0 +1,143 @@
+{
+ "schema": 2,
+ "scores": "d = win/loss, m = margin (harness core_spec 10)",
+ "id": "002",
+ "n": 2,
+ "kind": "iteration",
+ "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
+ "axis": "late.mode",
+ "candidate": "bots/v2",
+ "champion": "bots/v1",
+ "candidate_sha256": "e571e0475a254af83b04be88433fc8d5100df0ac291df1be6db766b708ff9a17",
+ "champion_sha256": "1d3bf868c569561b2dc7ec3b9829fd749cac6aad904afd4b5d2e33d50e2e453b",
+ "opponents": [
+  {
+   "name": "starter",
+   "path": "bots/starter"
+  },
+  {
+   "name": "rush",
+   "path": "bots/_probe/rush.py"
+  },
+  {
+   "name": "rush6",
+   "path": "bots/_probe/rush6.py"
+  }
+ ],
+ "budget": "tle10",
+ "bank_fresh_unused_before": 310,
+ "min_detectable": "2.8 x SE per stage (m basis; d next to it)",
+ "off_switch": null,
+ "stages": {
+  "health": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seats": [
+    "A",
+    "B"
+   ],
+   "seed": 502,
+   "opponent": "bots/v1",
+   "tle_over10_max": 0,
+   "rule": "reject if the upload check fails, ti collected 0, buildings < 3, exception or time cut"
+  },
+  "select": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seeds": [
+    1002,
+    1003
+   ],
+   "rule": "reject if cluster mean of m <= 0"
+  },
+  "confirm_new": {
+   "maps": [
+    "bank/b04_rot_22x22",
+    "bank/b08_rot_22x22",
+    "bank/b078_mx_23x23",
+    "bank/b204_my_16x22",
+    "bank/b248_my_20x30",
+    "bank/b319_my_10x14",
+    "bank/b116_my_28x28",
+    "bank/b318_mx_24x24",
+    "bank/b202_rot_18x24",
+    "bank/b117_my_20x30",
+    "bank/b083_rot_28x22_isl",
+    "bank/b099_rot_24x24_isl"
+   ],
+   "seeds": [
+    2002,
+    2003
+   ],
+   "rule": "pass if cluster mean of m > 2 SE and cluster mean of d >= 0"
+  },
+  "confirm_pool": {
+   "maps": [
+    "tjorn",
+    "heimaey",
+    "lofoten",
+    "samso",
+    "inari"
+   ],
+   "seeds": [
+    2302,
+    2303
+   ],
+   "rule": "reject if cluster mean of d < 0 (m written next to it)"
+  },
+  "gauntlet": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seeds": [
+    2601,
+    2601
+   ],
+   "rule": "per opponent: reject if mean over maps of (candidate d - champion d) < -2 SE"
+  }
+ }
+}
