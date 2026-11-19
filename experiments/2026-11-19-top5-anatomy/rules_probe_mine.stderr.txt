@@ -1,0 +1,32 @@
+RP 0 Team.A core Position(x=2, y=2) can_heal-any pit None
+RP 0 Team.B core Position(x=8, y=8) can_heal-any pit None
+RP 1 Team.A can_heal(core-side tile) Position(x=4, y=3) False
+RP 1 Team.A can_heal(core-side tile) Position(x=5, y=4) False
+RP 1 Team.A can_heal(core-side tile) Position(x=4, y=5) False
+RP 1 Team.A can_heal(core-side tile) Position(x=3, y=4) False
+RP 1 Team.A sentinel tiles Direction.NORTH [(0, -4), (0, -3), (0, -2), (0, -1)]
+RP 1 Team.A gunner tiles Direction.NORTH [(0, -1), (0, -2), (0, -3)]
+RP 1 Team.A sentinel tiles Direction.NORTHEAST [(4, -4), (3, -3), (2, -2), (1, -1)]
+RP 1 Team.A gunner tiles Direction.NORTHEAST [(1, -1), (2, -2)]
+RP 1 Team.A sentinel tiles Direction.EAST [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+RP 1 Team.A gunner tiles Direction.EAST [(1, 0), (2, 0), (3, 0)]
+RP 1 Team.A launcher tiles n 82
+RP 5 Team.A mine laid
+RP 16 Team.B senses at mine tile {'empty': True, 'passable': True, 'bid': None, 'can_move_W': True, 'can_barrier': False, 'can_mine': False, 'can_launcher': False, 'can_spike': False, 'can_conv': False, 'can_sentinel': False, 'can_fire': True, 'ti': 510}
+RP 16 Team.B control tile can_barrier True can_fire False
+RP 17 Team.B attacked mine tile
+RP 18 Team.B attacked mine tile
+RP 19 Team.B attacked mine tile
+RP 20 Team.B cannot attack; try build barrier on it
+RP 20 Team.B BUILT barrier on mine tile
+RP 21 Team.B after:  {'empty': False, 'passable': False, 'bid': 82106500, 'can_move_W': False, 'can_barrier': False, 'can_mine': False, 'can_launcher': False, 'can_spike': False, 'can_conv': False, 'can_sentinel': False, 'can_fire': True, 'ti': 511}
+Completed turn 100
+Completed turn 200
+Completed turn 300
+Completed turn 400
+Completed turn 500
+Completed turn 600
+Completed turn 700
+Completed turn 800
+Completed turn 900
+Completed turn 1000

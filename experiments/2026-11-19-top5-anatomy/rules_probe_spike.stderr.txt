@@ -1,0 +1,43 @@
+RP 0 Team.A core Position(x=2, y=2) can_heal-any pit None
+RP 0 Team.B core Position(x=8, y=8) can_heal-any pit None
+RP 1 Team.A can_heal(core-side tile) Position(x=4, y=3) False
+RP 1 Team.A can_heal(core-side tile) Position(x=5, y=4) False
+RP 1 Team.A can_heal(core-side tile) Position(x=4, y=5) False
+RP 1 Team.A can_heal(core-side tile) Position(x=3, y=4) False
+RP 1 Team.A sentinel tiles Direction.NORTH [(0, -4), (0, -3), (0, -2), (0, -1)]
+RP 1 Team.A gunner tiles Direction.NORTH [(0, -1), (0, -2), (0, -3)]
+RP 1 Team.A sentinel tiles Direction.NORTHEAST [(4, -4), (3, -3), (2, -2), (1, -1)]
+RP 1 Team.A gunner tiles Direction.NORTHEAST [(1, -1), (2, -2)]
+RP 1 Team.A sentinel tiles Direction.EAST [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+RP 1 Team.A gunner tiles Direction.EAST [(1, 0), (2, 0), (3, 0)]
+RP 1 Team.A launcher tiles n 82
+RP 5 Team.A mine laid
+RP 16 Team.B spike built at Position(x=7, y=5)
+RP 19 Team.B mine tile: can_barrier False can_fire True
+RP 20 Team.B spike can_fire(M) True can_fire(own tile) False
+RP 20 Team.B spike fired at M
+RP 21 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 22 Team.B mine tile: can_barrier True can_fire False
+RP 22 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 23 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 24 Team.B spike can_fire(M) True can_fire(own tile) False
+RP 24 Team.B spike fired at M
+RP 25 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 26 Team.B mine tile: can_barrier True can_fire False
+RP 26 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 27 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 28 Team.B spike can_fire(M) True can_fire(own tile) False
+RP 28 Team.B spike fired at M
+RP 29 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 30 Team.B spike can_fire(M) False can_fire(own tile) False
+RP 31 Team.B mine tile: can_barrier True can_fire False
+Completed turn 100
+Completed turn 200
+Completed turn 300
+Completed turn 400
+Completed turn 500
+Completed turn 600
+Completed turn 700
+Completed turn 800
+Completed turn 900
+Completed turn 1000
