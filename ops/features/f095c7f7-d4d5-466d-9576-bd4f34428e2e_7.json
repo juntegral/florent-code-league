@@ -1,0 +1,733 @@
+{
+ "completed_at": "2026-11-19T22:19:00.130Z",
+ "features": {
+  "A": {
+   "ammo_max": 0,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     150,
+     4
+    ],
+    [
+     200,
+     4
+    ],
+    [
+     250,
+     4
+    ],
+    [
+     300,
+     4
+    ],
+    [
+     350,
+     4
+    ],
+    [
+     400,
+     4
+    ],
+    [
+     450,
+     4
+    ],
+    [
+     500,
+     4
+    ],
+    [
+     550,
+     3
+    ],
+    [
+     600,
+     4
+    ],
+    [
+     650,
+     4
+    ],
+    [
+     700,
+     4
+    ],
+    [
+     750,
+     4
+    ],
+    [
+     800,
+     4
+    ],
+    [
+     850,
+     4
+    ],
+    [
+     900,
+     4
+    ],
+    [
+     950,
+     4
+    ],
+    [
+     999,
+     4
+    ]
+   ],
+   "builders_max": 4,
+   "built": {
+    "barrier": 56,
+    "builder_bot": 7,
+    "conveyor": 30,
+    "core": 1,
+    "gunner": 8,
+    "harvester": 4,
+    "launcher": 2,
+    "sentinel": 30
+   },
+   "collected_at_250": 2030,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     140
+    ],
+    [
+     100,
+     530
+    ],
+    [
+     150,
+     1030
+    ],
+    [
+     200,
+     1530
+    ],
+    [
+     250,
+     2030
+    ],
+    [
+     300,
+     2530
+    ],
+    [
+     350,
+     3030
+    ],
+    [
+     400,
+     3530
+    ],
+    [
+     450,
+     4030
+    ],
+    [
+     500,
+     4530
+    ],
+    [
+     550,
+     5030
+    ],
+    [
+     600,
+     5530
+    ],
+    [
+     650,
+     6030
+    ],
+    [
+     700,
+     6530
+    ],
+    [
+     750,
+     7030
+    ],
+    [
+     800,
+     7530
+    ],
+    [
+     850,
+     8030
+    ],
+    [
+     900,
+     8530
+    ],
+    [
+     950,
+     9030
+    ],
+    [
+     999,
+     9520
+    ]
+   ],
+   "collected_final": 9520,
+   "core_hp_min": 146,
+   "final_kinds": {
+    "barrier": 3,
+    "builder_bot": 4,
+    "conveyor": 30,
+    "core": 1,
+    "gunner": 8,
+    "harvester": 4,
+    "launcher": 2,
+    "sentinel": 23
+   },
+   "first_attack_round": 56,
+   "first_build_round": 1,
+   "first_builder_attack_round": 56,
+   "first_builds": [
+    [
+     1,
+     "conveyor"
+    ],
+    [
+     3,
+     "conveyor"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     9,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     14,
+     "conveyor"
+    ],
+    [
+     14,
+     "harvester"
+    ],
+    [
+     15,
+     "harvester"
+    ],
+    [
+     16,
+     "conveyor"
+    ],
+    [
+     16,
+     "conveyor"
+    ],
+    [
+     17,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 32,
+   "first_fire_round": null,
+   "first_harvester_round": 14,
+   "first_turret_dist_own_core": 28.3,
+   "first_turret_kind": "sentinel",
+   "first_turret_round": 40,
+   "harvesters_at_100": 4,
+   "harvesters_at_250": 4,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     150,
+     4
+    ],
+    [
+     200,
+     4
+    ],
+    [
+     250,
+     4
+    ],
+    [
+     300,
+     4
+    ],
+    [
+     350,
+     4
+    ],
+    [
+     400,
+     4
+    ],
+    [
+     450,
+     4
+    ],
+    [
+     500,
+     4
+    ],
+    [
+     550,
+     4
+    ],
+    [
+     600,
+     4
+    ],
+    [
+     650,
+     4
+    ],
+    [
+     700,
+     4
+    ],
+    [
+     750,
+     4
+    ],
+    [
+     800,
+     4
+    ],
+    [
+     850,
+     4
+    ],
+    [
+     900,
+     4
+    ],
+    [
+     950,
+     4
+    ],
+    [
+     999,
+     4
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 2,
+   "mines_built": 0,
+   "mines_triggered_total": 0,
+   "rounds": 1000,
+   "spikes_built": 0,
+   "tle_turns": 1,
+   "turrets_built": 40,
+   "voltium_collected": 0
+  },
+  "B": {
+   "ammo_max": 284,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     150,
+     5
+    ],
+    [
+     200,
+     5
+    ],
+    [
+     250,
+     5
+    ],
+    [
+     300,
+     5
+    ],
+    [
+     350,
+     5
+    ],
+    [
+     400,
+     5
+    ],
+    [
+     450,
+     5
+    ],
+    [
+     500,
+     5
+    ],
+    [
+     550,
+     5
+    ],
+    [
+     600,
+     5
+    ],
+    [
+     650,
+     5
+    ],
+    [
+     700,
+     5
+    ],
+    [
+     750,
+     5
+    ],
+    [
+     800,
+     5
+    ],
+    [
+     850,
+     5
+    ],
+    [
+     900,
+     5
+    ],
+    [
+     950,
+     5
+    ],
+    [
+     999,
+     5
+    ]
+   ],
+   "builders_max": 5,
+   "built": {
+    "builder_bot": 5,
+    "conveyor": 158,
+    "core": 1,
+    "gunner": 3,
+    "harvester": 9,
+    "sentinel": 8,
+    "spike": 1
+   },
+   "collected_at_250": 1430,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     40
+    ],
+    [
+     100,
+     280
+    ],
+    [
+     150,
+     560
+    ],
+    [
+     200,
+     930
+    ],
+    [
+     250,
+     1430
+    ],
+    [
+     300,
+     1890
+    ],
+    [
+     350,
+     2380
+    ],
+    [
+     400,
+     2990
+    ],
+    [
+     450,
+     3630
+    ],
+    [
+     500,
+     4140
+    ],
+    [
+     550,
+     4270
+    ],
+    [
+     600,
+     4400
+    ],
+    [
+     650,
+     4520
+    ],
+    [
+     700,
+     4640
+    ],
+    [
+     750,
+     4770
+    ],
+    [
+     800,
+     4900
+    ],
+    [
+     850,
+     5020
+    ],
+    [
+     900,
+     5140
+    ],
+    [
+     950,
+     5270
+    ],
+    [
+     999,
+     5390
+    ]
+   ],
+   "collected_final": 5390,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "builder_bot": 5,
+    "conveyor": 150,
+    "core": 1,
+    "gunner": 3,
+    "harvester": 9,
+    "sentinel": 8,
+    "spike": 1
+   },
+   "first_attack_round": 59,
+   "first_build_round": 12,
+   "first_builder_attack_round": null,
+   "first_builds": [
+    [
+     12,
+     "conveyor"
+    ],
+    [
+     13,
+     "conveyor"
+    ],
+    [
+     14,
+     "conveyor"
+    ],
+    [
+     15,
+     "conveyor"
+    ],
+    [
+     16,
+     "conveyor"
+    ],
+    [
+     17,
+     "conveyor"
+    ],
+    [
+     18,
+     "conveyor"
+    ],
+    [
+     19,
+     "conveyor"
+    ],
+    [
+     20,
+     "conveyor"
+    ],
+    [
+     21,
+     "conveyor"
+    ],
+    [
+     22,
+     "conveyor"
+    ],
+    [
+     23,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 41,
+   "first_fire_round": 59,
+   "first_harvester_round": 30,
+   "first_turret_dist_own_core": 3.2,
+   "first_turret_kind": "spike",
+   "first_turret_round": 58,
+   "harvesters_at_100": 5,
+   "harvesters_at_250": 9,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     100,
+     5
+    ],
+    [
+     150,
+     7
+    ],
+    [
+     200,
+     8
+    ],
+    [
+     250,
+     9
+    ],
+    [
+     300,
+     9
+    ],
+    [
+     350,
+     9
+    ],
+    [
+     400,
+     9
+    ],
+    [
+     450,
+     9
+    ],
+    [
+     500,
+     9
+    ],
+    [
+     550,
+     9
+    ],
+    [
+     600,
+     9
+    ],
+    [
+     650,
+     9
+    ],
+    [
+     700,
+     9
+    ],
+    [
+     750,
+     9
+    ],
+    [
+     800,
+     9
+    ],
+    [
+     850,
+     9
+    ],
+    [
+     900,
+     9
+    ],
+    [
+     950,
+     9
+    ],
+    [
+     999,
+     9
+    ]
+   ],
+   "harvesters_max": 9,
+   "launchers_built": 0,
+   "mines_built": 0,
+   "mines_triggered_total": 0,
+   "rounds": 1000,
+   "spikes_built": 1,
+   "tle_turns": 0,
+   "turrets_built": 12,
+   "voltium_collected": 690
+  }
+ },
+ "game": 7,
+ "kind": "ladder",
+ "map": "hallands",
+ "match_id": "f095c7f7-d4d5-466d-9576-bd4f34428e2e",
+ "rounds": 1000,
+ "seed": 598351500,
+ "teams": {
+  "A": {
+   "team_id": "86d0b484-783c-47dc-99d9-6ed9af2794f8",
+   "team_name": "lingling_40h",
+   "version": 118
+  },
+  "B": {
+   "team_id": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "team_name": "meowsaurus",
+   "version": 3
+  }
+ },
+ "win_condition": "titanium_collected",
+ "winner_side": "A"
+}
