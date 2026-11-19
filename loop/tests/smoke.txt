@@ -1,0 +1,10 @@
+# Smoke run on the real back end: bots/cand_000 (a copy of bots/v1) against bots/v1, small settings of loop/smoke.json, seed 1.
+# Games: health 4, select 4, confirm_new 4, confirm_pool 4, gauntlet 8 = 24 (this task: 15 before, 39 in all, allowance 40).
+$ python3 -I loop/run_iteration.py --smoke --no-path-check --counter-file <scratch>/games.count --game-cap 40
+STAGE health        pass         
+STAGE select        reject       cluster mean 0.000 <= 0
+STAGE confirm_new   reject       cluster mean 0.000 within or below 2 SE (SE 0.000)
+STAGE confirm_pool  pass         cluster mean 0.000 >= 0
+STAGE gauntlet      undecidable  starter: undecidable valid pairs 1 / 1 of 1, common maps 1; rush: undecidable valid pairs 1 / 1 of 1, common maps 1
+VERDICT s001 기각 (stage select), runs 24, failed pairs 0, state restored (smoke)
+EXIT 0

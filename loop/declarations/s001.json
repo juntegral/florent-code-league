@@ -1,0 +1,84 @@
+{
+ "schema": 1,
+ "id": "s001",
+ "n": 0,
+ "kind": "연기 시험",
+ "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
+ "axis": "late.mode",
+ "candidate": "bots/cand_000",
+ "champion": "bots/v1",
+ "candidate_sha256": "e37a63a6e1445b7442bf692b2f50f1791a24659ddf47fe923dc7e52ddc99443b",
+ "champion_sha256": "e37a63a6e1445b7442bf692b2f50f1791a24659ddf47fe923dc7e52ddc99443b",
+ "opponents": [
+  {
+   "name": "starter",
+   "path": "bots/starter"
+  },
+  {
+   "name": "rush",
+   "path": "bots/_probe/rush.py"
+  }
+ ],
+ "budget": "tle10",
+ "bank_fresh_unused_before": 55,
+ "min_detectable": "2.8 x SE per stage",
+ "stages": {
+  "health": {
+   "maps": [
+    "fano",
+    "oresund"
+   ],
+   "seats": [
+    "A",
+    "B"
+   ],
+   "seed": 1,
+   "opponent": "bots/v1",
+   "tle_over10_max": 0,
+   "rule": "reject if ti collected 0, buildings < 3, exception or time cut"
+  },
+  "select": {
+   "maps": [
+    "fano",
+    "oresund"
+   ],
+   "seeds": [
+    1,
+    1
+   ],
+   "rule": "reject if cluster mean <= 0"
+  },
+  "confirm_new": {
+   "maps": [
+    "bank/b36_my_8x8",
+    "bank/b16_my_14x14"
+   ],
+   "seeds": [
+    1,
+    1
+   ],
+   "rule": "pass if cluster mean > 2 SE"
+  },
+  "confirm_pool": {
+   "maps": [
+    "tjorn",
+    "heimaey"
+   ],
+   "seeds": [
+    1,
+    1
+   ],
+   "rule": "reject if cluster mean < 0"
+  },
+  "gauntlet": {
+   "maps": [
+    "fano"
+   ],
+   "seeds": [
+    1,
+    1
+   ],
+   "rule": "per opponent: reject if mean over maps of (candidate - champion) < -2 SE"
+  }
+ }
+}

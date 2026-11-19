@@ -1,0 +1,32 @@
+# Bank check: start bot vs start bot, seed 1, --tle 10, one game per map, one process at a time (games 2-15 of the 40-game allowance of this task)
+$ python3 -I tools/mapgen/check_bank.py --limit 14 --counter-file <scratch>/games.count --game-cap 40
+$ fcode run bots/starter bots/starter maps/bank/b28_mx_24x24_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 1923, "a_titanium_collected": 0, "b_titanium": 2226, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 103, "b_units": 5, "b_buildings": 85}   # ok, wall 4.0 s
+$ fcode run bots/starter bots/starter maps/bank/b57_my_28x28_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4590, "a_titanium_collected": 2460, "b_titanium": 6981, "b_titanium_collected": 4940, "a_units": 5, "a_buildings": 80, "b_units": 11, "b_buildings": 41}   # ok, wall 5.1 s
+$ fcode run bots/starter bots/starter maps/bank/b31_rot_26x18_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4487, "a_titanium_collected": 2480, "b_titanium": 1994, "b_titanium_collected": 0, "a_units": 11, "a_buildings": 35, "b_units": 11, "b_buildings": 35}   # ok, wall 5.8 s
+$ fcode run bots/starter bots/starter maps/bank/b20_mx_18x24_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6609, "a_titanium_collected": 4910, "b_titanium": 83, "b_titanium_collected": 4310, "a_units": 10, "a_buildings": 60, "b_units": 17, "b_buildings": 45}   # ok, wall 9.6 s
+$ fcode run bots/starter bots/starter maps/bank/b48_rot_20x14_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 9095, "a_titanium_collected": 7370, "b_titanium": 6693, "b_titanium_collected": 4960, "a_units": 14, "a_buildings": 52, "b_units": 15, "b_buildings": 40}   # ok, wall 7.4 s
+$ fcode run bots/starter bots/starter maps/bank/b37_mx_28x28_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4645, "a_titanium_collected": 2440, "b_titanium": 4566, "b_titanium_collected": 2480, "a_units": 5, "a_buildings": 76, "b_units": 9, "b_buildings": 54}   # ok, wall 4.2 s
+$ fcode run bots/starter bots/starter maps/bank/b51_my_18x24_isl.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 69, "a_titanium_collected": 2480, "b_titanium": 76, "b_titanium_collected": 2680, "a_units": 10, "a_buildings": 34, "b_units": 11, "b_buildings": 41}   # ok, wall 8.3 s
+$ fcode run bots/starter bots/starter maps/bank/b36_my_8x8.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 102, "win_condition": "core_destroyed", "resign_message": null, "a_titanium": 750, "a_titanium_collected": 0, "b_titanium": 46, "b_titanium_collected": 480, "a_units": 0, "a_buildings": 0, "b_units": 8, "b_buildings": 28}   # ok, wall 1.7 s
+$ fcode run bots/starter bots/starter maps/bank/b34_mx_30x30.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 10874, "a_titanium_collected": 9320, "b_titanium": 4057, "b_titanium_collected": 2430, "a_units": 15, "a_buildings": 56, "b_units": 15, "b_buildings": 52}   # ok, wall 7.5 s
+$ fcode run bots/starter bots/starter maps/bank/b54_rot_22x22.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 5055, "a_titanium_collected": 2480, "b_titanium": 367, "b_titanium_collected": 0, "a_units": 4, "a_buildings": 26, "b_units": 8, "b_buildings": 31}   # ok, wall 4.0 s
+$ fcode run bots/starter bots/starter maps/bank/b12_rot_12x16.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 9477, "a_titanium_collected": 7430, "b_titanium": 5063, "b_titanium_collected": 4980, "a_units": 11, "a_buildings": 37, "b_units": 13, "b_buildings": 25}   # ok, wall 5.9 s
+$ fcode run bots/starter bots/starter maps/bank/b15_mx_26x18.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 3253, "a_titanium_collected": 2310, "b_titanium": 3424, "b_titanium_collected": 2410, "a_units": 5, "a_buildings": 209, "b_units": 5, "b_buildings": 203}   # ok, wall 4.5 s
+$ fcode run bots/starter bots/starter maps/bank/b16_my_14x14.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "harvesters", "resign_message": null, "a_titanium": 2626, "a_titanium_collected": 0, "b_titanium": 2518, "b_titanium_collected": 0, "a_units": 5, "a_buildings": 23, "b_units": 5, "b_buildings": 34}   # ok, wall 3.9 s
+$ fcode run bots/starter bots/starter maps/bank/b10_rot_30x20.map26 --seed 1 --tle 10 --mark 0 --json
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 6924, "a_titanium_collected": 4940, "b_titanium": 9152, "b_titanium_collected": 7420, "a_units": 9, "a_buildings": 46, "b_units": 12, "b_buildings": 51}   # ok, wall 5.7 s
+checked 14 of 60, failed 0
+EXIT 0

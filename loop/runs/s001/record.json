@@ -1,0 +1,109 @@
+{
+ "declaration_n": 0,
+ "result": {
+  "verdict": "기각",
+  "stage_of_verdict": "select",
+  "stages": [
+   {
+    "stage": "health",
+    "verdict": "pass",
+    "why": "",
+    "games": 4,
+    "flagged": 0,
+    "runs": 4,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null
+   },
+   {
+    "stage": "select",
+    "verdict": "reject",
+    "why": "cluster mean 0.000 <= 0",
+    "n_registered": 2,
+    "valid": 2,
+    "clusters": 2,
+    "mean": 0.0,
+    "se": 0.0,
+    "min_detectable": 0.0,
+    "harness_verdict": "T",
+    "pos_clusters": 0,
+    "neg_clusters": 0,
+    "runs": 4,
+    "failed_pairs": 0
+   },
+   {
+    "stage": "confirm_new",
+    "verdict": "reject",
+    "why": "cluster mean 0.000 within or below 2 SE (SE 0.000)",
+    "n_registered": 2,
+    "valid": 2,
+    "clusters": 2,
+    "mean": 0.0,
+    "se": 0.0,
+    "min_detectable": 0.0,
+    "harness_verdict": "T",
+    "pos_clusters": 0,
+    "neg_clusters": 0,
+    "runs": 4,
+    "failed_pairs": 0
+   },
+   {
+    "stage": "confirm_pool",
+    "verdict": "pass",
+    "why": "cluster mean 0.000 >= 0",
+    "n_registered": 2,
+    "valid": 2,
+    "clusters": 2,
+    "mean": 0.0,
+    "se": 0.0,
+    "min_detectable": 0.0,
+    "harness_verdict": "T",
+    "pos_clusters": 0,
+    "neg_clusters": 0,
+    "runs": 4,
+    "failed_pairs": 0
+   },
+   {
+    "stage": "gauntlet",
+    "verdict": "undecidable",
+    "why": "starter: undecidable valid pairs 1 / 1 of 1, common maps 1; rush: undecidable valid pairs 1 / 1 of 1, common maps 1",
+    "per_opponent": [
+     {
+      "opponent": "starter",
+      "verdict": "undecidable",
+      "why": "valid pairs 1 / 1 of 1, common maps 1",
+      "diff_mean": 0.0,
+      "se": null,
+      "maps": 1,
+      "min_detectable": null,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     },
+     {
+      "opponent": "rush",
+      "verdict": "undecidable",
+      "why": "valid pairs 1 / 1 of 1, common maps 1",
+      "diff_mean": 0.0,
+      "se": null,
+      "maps": 1,
+      "min_detectable": null,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     }
+    ],
+    "runs": 8,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null
+   }
+  ],
+  "runs": 24,
+  "failed_pairs": 0,
+  "new_maps_ran": [
+   "bank/b36_my_8x8",
+   "bank/b16_my_14x14"
+  ]
+ }
+}

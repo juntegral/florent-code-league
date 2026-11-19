@@ -1,0 +1,7 @@
+{
+ "note": "append only: earlier entries are never changed or removed (the referee checks). A former champion is appended when a candidate passes.",
+ "opponents": [
+  {"name": "starter", "path": "bots/starter", "kind": "start_bot", "added_iteration": 0},
+  {"name": "rush", "path": "bots/_probe/rush.py", "kind": "rush_probe", "added_iteration": 0}
+ ]
+}

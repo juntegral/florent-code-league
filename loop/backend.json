@@ -1,0 +1,8 @@
+{
+ "kind": "command",
+ "run": ".venv/bin/fcode run {a} {b} maps/{map}.map26 --seed {seed} --tle 10 --mark 0 --json --replay {out}",
+ "result": {"from": "stdout", "kind": "json", "path": ["winner"],
+            "table": {"A": "a", "B": "b", "None": "draw", "null": "draw", "draw": "draw", "Draw": "draw"}},
+ "timeout_s": 600,
+ "version_cmd": ".venv/bin/fcode --version"
+}

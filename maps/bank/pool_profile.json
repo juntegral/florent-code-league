@@ -1,0 +1,273 @@
+{
+ "note": "pool select and confirm maps only; cores are (team, x, y) of the 2x2 block's top-left tile",
+ "maps": {
+  "senja": {
+   "w": 26,
+   "h": 26,
+   "sym": "my",
+   "area": 676,
+   "walls": 146,
+   "wall_frac": 0.216,
+   "ti": 20,
+   "volt": 6,
+   "ore_frac": 0.038,
+   "pit": null,
+   "economy": false,
+   "phase": "select",
+   "cores": [
+    [
+     0,
+     18,
+     3
+    ],
+    [
+     1,
+     18,
+     21
+    ]
+   ]
+  },
+  "oresund": {
+   "w": 26,
+   "h": 20,
+   "sym": "mx",
+   "area": 520,
+   "walls": 8,
+   "wall_frac": 0.015,
+   "ti": 16,
+   "volt": 12,
+   "ore_frac": 0.054,
+   "pit": {
+    "axis": "x",
+    "at": 13,
+    "width": 4
+   },
+   "economy": true,
+   "phase": "select",
+   "cores": [
+    [
+     0,
+     3,
+     9
+    ],
+    [
+     1,
+     21,
+     9
+    ]
+   ]
+  },
+  "fano": {
+   "w": 16,
+   "h": 16,
+   "sym": "rot",
+   "area": 256,
+   "walls": 10,
+   "wall_frac": 0.039,
+   "ti": 6,
+   "volt": 8,
+   "ore_frac": 0.055,
+   "pit": null,
+   "economy": false,
+   "phase": "select",
+   "cores": [
+    [
+     0,
+     3,
+     3
+    ],
+    [
+     1,
+     11,
+     11
+    ]
+   ]
+  },
+  "dovre": {
+   "w": 31,
+   "h": 31,
+   "sym": "rot",
+   "area": 961,
+   "walls": 402,
+   "wall_frac": 0.418,
+   "ti": 14,
+   "volt": 8,
+   "ore_frac": 0.023,
+   "pit": null,
+   "economy": false,
+   "phase": "select",
+   "cores": [
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     1,
+     27,
+     27
+    ]
+   ]
+  },
+  "hallands": {
+   "w": 31,
+   "h": 31,
+   "sym": "rot",
+   "area": 961,
+   "walls": 46,
+   "wall_frac": 0.048,
+   "ti": 14,
+   "volt": 8,
+   "ore_frac": 0.023,
+   "pit": null,
+   "economy": false,
+   "phase": "select",
+   "cores": [
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     28,
+     28
+    ]
+   ]
+  },
+  "tjorn": {
+   "w": 22,
+   "h": 18,
+   "sym": "mx",
+   "area": 396,
+   "walls": 58,
+   "wall_frac": 0.146,
+   "ti": 14,
+   "volt": 4,
+   "ore_frac": 0.045,
+   "pit": null,
+   "economy": false,
+   "phase": "confirm",
+   "cores": [
+    [
+     0,
+     3,
+     13
+    ],
+    [
+     1,
+     17,
+     13
+    ]
+   ]
+  },
+  "heimaey": {
+   "w": 26,
+   "h": 20,
+   "sym": "rot",
+   "area": 520,
+   "walls": 74,
+   "wall_frac": 0.142,
+   "ti": 20,
+   "volt": 8,
+   "ore_frac": 0.054,
+   "pit": null,
+   "economy": false,
+   "phase": "confirm",
+   "cores": [
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     1,
+     21,
+     13
+    ]
+   ]
+  },
+  "lofoten": {
+   "w": 28,
+   "h": 28,
+   "sym": "rot",
+   "area": 784,
+   "walls": 350,
+   "wall_frac": 0.446,
+   "ti": 18,
+   "volt": 6,
+   "ore_frac": 0.031,
+   "pit": null,
+   "economy": false,
+   "phase": "confirm",
+   "cores": [
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     25,
+     25
+    ]
+   ]
+  },
+  "samso": {
+   "w": 26,
+   "h": 26,
+   "sym": "rot",
+   "area": 676,
+   "walls": 42,
+   "wall_frac": 0.062,
+   "ti": 20,
+   "volt": 6,
+   "ore_frac": 0.038,
+   "pit": null,
+   "economy": false,
+   "phase": "confirm",
+   "cores": [
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     1,
+     21,
+     19
+    ]
+   ]
+  },
+  "inari": {
+   "w": 38,
+   "h": 24,
+   "sym": "rot",
+   "area": 912,
+   "walls": 0,
+   "wall_frac": 0.0,
+   "ti": 80,
+   "volt": 20,
+   "ore_frac": 0.11,
+   "pit": {
+    "axis": "x",
+    "at": 19,
+    "width": 6
+   },
+   "economy": true,
+   "phase": "confirm",
+   "cores": [
+    [
+     0,
+     2,
+     11
+    ],
+    [
+     1,
+     34,
+     11
+    ]
+   ]
+  }
+ }
+}

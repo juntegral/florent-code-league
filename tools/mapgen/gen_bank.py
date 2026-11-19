@@ -1,8 +1,8 @@
 """Map bank generator: 60 maps in maps/bank/ for the improvement loop (docs/loop-v0.md section 2).
 
 Why: the loop needs maps nobody tuned on. The competition pool has 15 maps, five of them sealed, so the bank imitates the
-pool's *kinds* (read from the ten pool maps that are not sealed: sizes, symmetry, wall and ore density, islands with the
-economy game mode) without copying any pool map. The bank is not the pool; docs/loop-v0.md section 6 says so.
+pool's *kinds* (profile of the ten pool maps that are not sealed, maps/bank/pool_profile.json: sizes, symmetry, wall and ore
+density, islands with the economy game mode) without copying any pool map. The bank is not the pool; docs/loop-v0.md section 6 says so.
 
 Kinds covered (counts are checked by loop/tests/test_bank.py): sizes 8x8 .. 30x30 (square and not), symmetry rot / mx / my,
 wall density none / sparse / medium / heavy, ore scattered or in blocks, and islands: a pit across the middle
@@ -37,7 +37,7 @@ SIZES_MID = [(14, 14), (16, 16), (18, 18), (20, 20), (16, 22), (22, 16), (18, 24
 SIZES_LARGE = [(22, 22), (24, 24), (26, 26), (28, 28), (30, 30), (30, 20), (20, 30), (28, 22), (26, 18)]
 SYMS = ["rot", "mx", "my"]
 SYM_CODE = {"rot": 0, "mx": 1, "my": 2}
-WALL_STYLES = {"none": 0.0, "sparse": 0.04, "medium": 0.10, "heavy": 0.28}   # share of the board (before mirroring)
+WALL_STYLES = {"none": 0.0, "sparse": 0.04, "medium": 0.10, "heavy": 0.40}   # share of the board (before mirroring)
 ORE_FRACS = [0.025, 0.035, 0.045, 0.055]
 
 

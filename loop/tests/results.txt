@@ -1,0 +1,51 @@
+# loop tests with the fake back end (no game is played). Written by the command below; EXIT is printed only if it fails.
+$ python3 -I -m unittest -v
+/home/user/florent-code-league/loop/tests/test_bank.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/index.json' mode='r' encoding='utf-8'>
+  cls.idx = json.load(open(INDEX, encoding="utf-8"))["maps"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_coverage (loop.tests.test_bank.TestBank.test_coverage) ... ok
+test_each_map_is_well_formed (loop.tests.test_bank.TestBank.test_each_map_is_well_formed) ... ok
+test_pool_profile_script_never_names_the_sealed_list (loop.tests.test_bank.TestBank.test_pool_profile_script_never_names_the_sealed_list) ... /home/user/florent-code-league/loop/tests/test_bank.py:95: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/tools/mapgen/pool_profile.py' mode='r' encoding='utf-8'>
+  src = open(os.path.join(REPO, "tools", "mapgen", "pool_profile.py"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_bank.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/pool_profile.json' mode='r' encoding='utf-8'>
+  prof = json.load(open(os.path.join(REPO, "maps", "bank", "pool_profile.json"), encoding="utf-8"))["maps"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_sixty_maps_with_matching_hashes (loop.tests.test_bank.TestBank.test_sixty_maps_with_matching_hashes) ... ok
+test_symmetry_of_tiles (loop.tests.test_bank.TestBank.test_symmetry_of_tiles) ... ok
+test_pit_fields (loop.tests.test_bank.TestCodec.test_pit_fields) ... ok
+test_round_trip_of_editor_maps_is_byte_identical (loop.tests.test_bank.TestCodec.test_round_trip_of_editor_maps_is_byte_identical) ... ok
+test_close_axis_then_queue_empty (loop.tests.test_loop.TestAxisClosing.test_close_axis_then_queue_empty) ... ok
+test_pass_resets_axis_count (loop.tests.test_loop.TestAxisClosing.test_pass_resets_axis_count) ... ok
+test_halt_when_bank_low (loop.tests.test_loop.TestBankShort.test_halt_when_bank_low) ... ok
+test_not_halted_just_above (loop.tests.test_loop.TestBankShort.test_not_halted_just_above) ... ok
+test_new_era_halts (loop.tests.test_loop.TestEraAndSmoke.test_new_era_halts) ... ok
+test_smoke_runs_every_stage_and_restores_state (loop.tests.test_loop.TestEraAndSmoke.test_smoke_runs_every_stage_and_restores_state) ... ok
+test_health_defect_rejected_before_any_race (loop.tests.test_loop.TestGauntlet.test_health_defect_rejected_before_any_race) ... ok
+test_regression_rejected (loop.tests.test_loop.TestGauntlet.test_regression_rejected) ... ok
+test_undecidable_when_pairs_fail (loop.tests.test_loop.TestGauntlet.test_undecidable_when_pairs_fail) ... ok
+test_weaker_candidate_rejected_at_select (loop.tests.test_loop.TestGauntlet.test_weaker_candidate_rejected_at_select) ... ok
+test_chain_detects_edit (loop.tests.test_loop.TestLedger.test_chain_detects_edit) ... ok
+test_failing_select_consumes_nothing (loop.tests.test_loop.TestNewMapsOnce.test_failing_select_consumes_nothing) ... ok
+test_new_maps_used_once (loop.tests.test_loop.TestNewMapsOnce.test_new_maps_used_once) ... ok
+test_declaration_edited_after_declaring (loop.tests.test_loop.TestProtection.test_declaration_edited_after_declaring) ... ok
+test_harness_changed (loop.tests.test_loop.TestProtection.test_harness_changed) ... ok
+test_missing_proposal_and_bad_candidate (loop.tests.test_loop.TestProtection.test_missing_proposal_and_bad_candidate) ... ok
+test_opponents_are_append_only (loop.tests.test_loop.TestProtection.test_opponents_are_append_only) ... ok
+test_path_check (loop.tests.test_loop.TestProtection.test_path_check) ... ok
+test_protected_file_changed (loop.tests.test_loop.TestProtection.test_protected_file_changed) ... ok
+test_sealed_map_name_in_candidate_and_proposal (loop.tests.test_loop.TestProtection.test_sealed_map_name_in_candidate_and_proposal) ... ok
+test_sealed_map_name_in_run_config (loop.tests.test_loop.TestProtection.test_sealed_map_name_in_run_config) ... ok
+test_three_void_iterations_halt (loop.tests.test_loop.TestProtection.test_three_void_iterations_halt) ... ok
+test_null_rate (loop.tests.test_loop.TestSameStrength.test_null_rate) ... ok
+test_one_use_per_ten_passes (loop.tests.test_loop.TestSealedMapBudget.test_one_use_per_ten_passes) ... ok
+test_fake_backend_is_deterministic (loop.tests.test_loop.TestStrongCandidate.test_fake_backend_is_deterministic) ... ok
+test_pass_and_replace (loop.tests.test_loop.TestStrongCandidate.test_pass_and_replace) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 4.831s
+
+OK
+
+NULL_RATE same-strength candidate passed 1 of 100 (stage passes {'health': 100, 'select': 40, 'confirm_new': 1, 'confirm_pool': 1, 'gauntlet': 1}); stronger by 0.15/0.30/0.50 passed 12/49/95 of 100
