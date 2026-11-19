@@ -1,18 +1,31 @@
 {
  "schema": 1,
- "champion": "bots/v1",
+ "champion": "bots/v2",
  "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
- "iteration": 1,
- "bank_used": {},
+ "iteration": 2,
+ "bank_used": {
+  "bank/b04_rot_22x22": 2,
+  "bank/b08_rot_22x22": 2,
+  "bank/b078_mx_23x23": 2,
+  "bank/b204_my_16x22": 2,
+  "bank/b248_my_20x30": 2,
+  "bank/b319_my_10x14": 2,
+  "bank/b116_my_28x28": 2,
+  "bank/b318_mx_24x24": 2,
+  "bank/b202_rot_18x24": 2,
+  "bank/b117_my_20x30": 2,
+  "bank/b083_rot_28x22_isl": 2,
+  "bank/b099_rot_24x24_isl": 2
+ },
  "score_uses": 1,
- "passes": 0,
+ "passes": 1,
  "axis_fails": {
-  "late.mode": 1
+  "late.mode": 0
  },
  "closed_axes": [],
  "consecutive_invalid": 0,
- "last_success": "2026-11-19T15:55:38Z",
- "runs_total": 176,
+ "last_success": "2026-11-19T20:57:40Z",
+ "runs_total": 514,
  "runs_failed": 0,
  "releases": [
   {
