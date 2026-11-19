@@ -1,0 +1,12 @@
+$ run bots/_probe/spike_mine.py bots/v3/c_report.py maps/heimaey.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 290; threat built {'spike': 7, 'mine': 12, 'barrier': 0}, heals 0; v3 lost {'conveyor': 36, 'gunner': 1, 'builder_bot': 1}; same result as v3-local gate_c: True
+$ run bots/_probe/spike_mine.py bots/v3/c_report.py maps/samso.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 240; threat built {'spike': 8, 'mine': 9, 'barrier': 0}, heals 0; v3 lost {'conveyor': 34, 'gunner': 1, 'builder_bot': 1}; same result as v3-local gate_c: True
+$ run bots/_probe/spike_mine_repair.py bots/v3/c_report.py maps/heimaey.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 248; threat built {'spike': 6, 'mine': 10, 'barrier': 0}, heals 34; v3 lost {'conveyor': 36, 'gunner': 2, 'builder_bot': 3}
+$ run bots/_probe/spike_mine_repair.py bots/v3/c_report.py maps/samso.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 184; threat built {'spike': 5, 'mine': 7, 'barrier': 0}, heals 0; v3 lost {'conveyor': 21, 'gunner': 1, 'builder_bot': 1}
+$ run bots/_probe/spike_mine_block.py bots/v3/c_report.py maps/heimaey.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 236; threat built {'spike': 7, 'mine': 8, 'barrier': 3}, heals 0; v3 lost {'conveyor': 8, 'gunner': 2, 'harvester': 1}
+$ run bots/_probe/spike_mine_block.py bots/v3/c_report.py maps/samso.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  winner B core_destroyed round 144; threat built {'spike': 5, 'mine': 5, 'barrier': 2}, heals 0; v3 lost {'conveyor': 9}

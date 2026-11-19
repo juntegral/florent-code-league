@@ -1,0 +1,8 @@
+$ fcode bots/v4a/c_report.py bots/v3/c_report.py maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  seat A: first 8 harvesters at [8, 12, 15, 16, 19, 19, 24, 30]; one builder from r55; first rebuild r261; rounds without a rebuild after it 4 [995, 996, 997, 998]; harvesters at the end 9; stored Ti 142; titanium collected 25010
+$ fcode bots/v3/c_report.py bots/v4a/c_report.py maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  seat B: first 8 harvesters at [8, 12, 15, 16, 19, 21, 24, 30]; one builder from r55; first rebuild r261; rounds without a rebuild after it 5 [995, 996, 997, 998, 999]; harvesters at the end 8; stored Ti 180; titanium collected 25010
+$ fcode bots/v3/c_report.py bots/v4a/c_report.py maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  seat A: first 8 harvesters at [10, 14, 16, 17, 23, 26, 27, 33]; one builder from r61; first rebuild r263; rounds without a rebuild after it 5 [995, 996, 997, 998, 999]; harvesters at the end 8; stored Ti 186; titanium collected 24940
+$ fcode bots/v4a/c_report.py bots/v3/c_report.py maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  seat B: first 8 harvesters at [11, 14, 16, 20, 25, 25, 26, 33]; one builder from r61; first rebuild r260; rounds without a rebuild after it 9 [982, 983, 990, 991, 995, 996, 997, 998, 999]; harvesters at the end 8; stored Ti 204; titanium collected 24920

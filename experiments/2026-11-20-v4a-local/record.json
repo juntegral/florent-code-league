@@ -1,0 +1,18 @@
+{
+  "experiment": "2026-11-20-v4a-local",
+  "what": "docs/strategy-v4.md section 3 steps 0 (ii) probes, (iii) threat bots, and 1 (C1: oresund script; bots/v4a = bots/v3 with the ECO path changed)",
+  "engine": "fcode 2.6.0 local, every game --tle 10 --json (rungames.py adds --mark 0 --replay <tmp>)",
+  "maps": "development pool maps senja oresund fano dovre hallands tjorn heimaey lofoten samso inari; sealed scoring maps and maps/bank not used",
+  "files": {
+    "probes.txt": "rules/run_probes.py (31 probes: new P30 R-SPK-02/R-SPK-03, P31 R-HEAL-01) and rules/lint_citations.py",
+    "threat_check.txt": "threat_check.py: bots/_probe/spike_mine_repair.py and spike_mine_block.py against v3; plain spike_mine.py unchanged by the hook",
+    "reorder_oresund.py/.txt": "the oresund plan order and builder owners written into bots/v4a/eco_script_data.py",
+    "gates.sh": "gate commands; summarize.py -> gates.txt",
+    "eco_v4a.*, eco_v3.*": "oresund and inari, both seats, seeds 1-3 (v4a against starter and v3; v3 against starter)",
+    "id_v4a.*, id_v3.*": "identity on the 8 combat maps: v4a and v3 against v2 and v3, both seats, seed 1",
+    "hs_v4a.*": "health: v4a against starter on the 8 combat maps",
+    "eco_stats.py/.txt": "C1 metrics on oresund (opening, end game)"
+  },
+  "notes": "bots/starter draws unseeded random numbers (docs/decisions.md 2026-11-19), so it is not used for the identity check.",
+  "results_file": "gates.txt"
+}

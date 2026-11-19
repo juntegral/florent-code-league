@@ -18,6 +18,12 @@ class Player:
         self.spikes = 0
         self.steps = 0
         self.wall = set()
+        self.my_spikes = []       # forward spikes I built (for the variants)
+        self.cut_targets = []     # enemy chain tiles those spikes were put next to
+
+    def extra(self, ct, pos):
+        """Hook for the variants (spike_mine_repair.py, spike_mine_block.py); the plain bot does nothing here."""
+        return False
 
     def run(self, ct):
         try:
@@ -109,6 +115,8 @@ class Player:
                 self.step_to(ct, Position(min(W - 1, max(0, ring.x)), min(H - 1, max(0, ring.y))))
             return
         # attackers
+        if self.extra(ct, pos):
+            return
         for b in ct.get_nearby_buildings():
             if ct.get_team(b) == me:
                 continue
@@ -122,6 +130,8 @@ class Player:
                     if abs(q.x - p.x) <= 1 and abs(q.y - p.y) <= 1 and ct.can_build_spike(q):
                         ct.build_spike(q)
                         self.spikes += 1
+                        self.my_spikes.append(q)
+                        self.cut_targets.append(p)
                         return
                 self.step_to(ct, p)
                 return

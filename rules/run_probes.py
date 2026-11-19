@@ -486,6 +486,27 @@ def c_val(msg):
     return f
 
 
+def c_spk(c):
+    """P30 (rules/probes/bots/spk): spike placement around cores, and what a spike strike hits."""
+    c.has(r"^SK r=1 A own4x4 \(\d+,\d+\) can_build_spike=True", "R-SPK-02: a spike may be built inside my own core's 4x4 block")
+    c.hasnot(r"^SK r=1 A own4x4 .*can_build_spike=False", "R-SPK-02: no own-4x4 tile refused")
+    c.has(r"^SK r=\d+ A enemy4x4 inside \(7,8\) can_build_spike=False; outside cheb2 \(6,7\) can_build_spike=True",
+          "R-SPK-02: refused on the enemy core's 4x4 block, allowed just outside it")
+    c.has(r"^SK r=26 A spike fired at \(7,4\)", "spike struck at r26")
+    c.has(r"^SK r=27 B pos=Position\(x=7, y=4\) bot_hp=28 conv\(7,4\)_hp=20 conv\(7,3\)_hp=8",
+          "R-SPK-03: the bot standing on the conveyor takes the 12 and its conveyor none; the conveyor with no bot takes 12")
+
+
+def c_heal(c):
+    """P31 (rules/probes/bots/v3_heal, also rules/probes/check_heal.py): a heal is +4 HP for 1 Ti on an adjacent tile."""
+    c.has(r"^HP r=\d+ heal can=True hp_before=16 hp_after=20 ti_before=(\d+) ti_after=", "R-HEAL-01: heal allowed, 16 -> 20 HP")
+    ln = c.g.lines(r"^HP r=\d+ heal can=True")
+    import re as _re
+    m = _re.search(r"ti_before=(\d+) ti_after=(\d+)", ln[0]) if ln else None
+    c.ok(m is not None and int(m.group(1)) - int(m.group(2)) == 1, "R-HEAL-01: the heal costs 1 Ti")
+    c.has(r"^HP r=\d+ heal can=True hp_before=16", "R-ATK-01: two own-builder attacks took the own conveyor 20 -> 16")
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:
