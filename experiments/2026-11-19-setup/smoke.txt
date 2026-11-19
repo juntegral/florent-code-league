@@ -1,0 +1,9 @@
+# 설치 뒤 연기 시험: 시작 봇끼리, 개발용 맵 셋, seed 1, --tle 10 (fcode 2.6.0)
+$ .venv/bin/fcode run starter starter maps/dev/dev_open12.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4362, "a_titanium_collected": 2360, "b_titanium": 1593, "b_titanium_collected": 7360, "a_units": 5, "a_buildings": 43, "b_units": 17, "b_buildings": 27}
+$ .venv/bin/fcode run starter starter maps/dev/dev_walls16.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/r.replay26
+{"winner": "B", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 5001, "a_titanium_collected": 2470, "b_titanium": 6424, "b_titanium_collected": 4880, "a_units": 5, "a_buildings": 38, "b_units": 15, "b_buildings": 56}
+$ .venv/bin/fcode run starter starter maps/dev/dev_big20.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/r.replay26
+{"winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 4010, "a_titanium_collected": 2430, "b_titanium": 4331, "b_titanium_collected": 2240, "a_units": 5, "a_buildings": 151, "b_units": 5, "b_buildings": 85}
+# 관찰: 같은 맵·같은 seed의 실행이 앞선 시험 실행(같은 명령, 이 파일을 쓰기 전)과 다른 결과를 냈다(dev_walls16은 승자가 A에서 B로 바뀜).
+# 원인은 가르지 않았다(가설: --tle 10의 CPU 시간 끊김이 기계 부하에 달림, 또는 시작 봇의 seed 없는 난수). 그래서 대전 결과는 seed를 고정해도 잡음이 있는 것으로 다룬다.
