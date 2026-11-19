@@ -2,7 +2,7 @@
 
 예약 작업이 깨우면 이것을 위에서부터 한다. 할 일이 없으면 4로 건너뛰고 짧게 끝낸다.
 
-1. **동기화.** 두 레포 `git pull`. `OPERATOR.md`의 허가 수준과 새 의견을 읽고 `OPERATOR-LOG.md`에 답한다. `juntegral/judgment-node-tree`의 `RESEARCH-CHANNEL.md`에서 새 R 항목을 본다.
+1. **동기화.** 두 레포 `git pull`. `python3 -I rules/epoch.py`: fcode 판이나 규칙 문서가 바뀌었으면 `python3 -I rules/run_probes.py`를 돌리고(실패가 있으면 그 규칙에 기대는 결정을 멈춘다), `doc:N` 인용을 `python3 -I rules/lint_citations.py`로 다시 본다. `OPERATOR.md`의 허가 수준과 새 의견을 읽고 `OPERATOR-LOG.md`에 답한다. `juntegral/judgment-node-tree`의 `RESEARCH-CHANNEL.md`에서 새 R 항목을 본다.
 2. **정보.** `python3 -I ops/intel.py` (래더 표, 우리 경기, 상위 팀 경기, 리플레이 받기·해독·특징, 상대 서류). 채점용 맵의 판은 받지 않는다.
 3. **카드.** `docs/operations-v1.md` 6절의 고르는 규칙대로 둘까지:
    - 진 판이 새로 있으면 해부(`tools/replay/dissect.py`)하고 격차 장부(`ops/gaps.jsonl`)를 고친다.
@@ -11,6 +11,6 @@
    - 허가 수준 1 이상이면 연습 대전(K10, `ops/challenge.py`가 생긴 뒤).
 4. **기록.** `ops/digest/<날짜>.md`에 이 주기의 한 줄(무엇을 봤고, 무엇을 했고, 무엇이 막혔나). 두 레포 커밋·푸시. 사용자만 할 수 있는 일은 judgment-node-tree의 `USER-TODO.md`에.
 
-지킬 것: 에이전트는 한 번에 둘까지. 한 주기의 벽시계 50분 안. 채점용 맵 다섯은 출시 평가 밖에서 쓰지 않는다. 허가 수준을 넘는 행동(연습 대전, 활성화, 제출)은 하지 않는다.
+지킬 것: 규칙을 말하는 새 문장은 규칙 장부(`rules/register.jsonl`)의 id나 `doc:N`을 단다. 장부에 없는 규칙에 기대는 결정은 먼저 탐침을 하나 더한다(`rules/README.md`). 에이전트는 한 번에 둘까지. 한 주기의 벽시계 50분 안. 채점용 맵 다섯은 출시 평가 밖에서 쓰지 않는다. 허가 수준을 넘는 행동(연습 대전, 활성화, 제출)은 하지 않는다.
 
 예약 작업: "Florent operations cycle"(id `trig_01MQpBJXsXQ1t15JMao3HEMs`), 매시 55분(UTC), 이 세션으로 깨운다. 2026-11-19 사용자 지시("손이 닿지 않아도 계속 반복해서 진화")로 걸었다.
