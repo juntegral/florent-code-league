@@ -1,0 +1,36 @@
+compare: our version 3 (B) against 1 (A) on set mid4; 28 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  Innovex        dovre      1.00  1.00  +0.260  A/A
+  Innovex        fano       1.00  1.00  +0.202  A/A
+  Innovex        hallands   1.00  1.00  +0.174  A/A
+  Innovex        heimaey    1.00  1.00  +0.058  A/A
+  Innovex        oresund    1.00  1.00  -0.091  A/A
+  Innovex        senja      0.50  1.00  +0.677  A/A
+  Innovex        tjorn      0.50  0.00  -0.661  A/A
+  PromptNPray    dovre      1.00  1.00  +0.281  B/A
+  PromptNPray    fano       1.00  1.00  +0.335  B/A
+  PromptNPray    hallands   1.00  1.00  +0.451  B/A
+  PromptNPray    heimaey    1.00  1.00  +0.434  B/A
+  PromptNPray    oresund    0.00  1.00  +0.136  B/A
+  PromptNPray    senja      0.50  1.00  +0.452  B/A
+  PromptNPray    tjorn      1.00  1.00  +0.069  B/A
+  Tim Tam        dovre      1.00  1.00  +0.279  AB/A
+  Tim Tam        fano       0.50  1.00  +0.449  AB/A
+  Tim Tam        hallands   1.00  1.00  -0.072  AB/A
+  Tim Tam        heimaey    1.00  1.00  +0.089  AB/A
+  Tim Tam        oresund    1.00  1.00  -0.002  AB/A
+  Tim Tam        senja      1.00  1.00  +0.232  AB/A
+  Tim Tam        tjorn      1.00  1.00  +0.107  AB/A
+  diverge        dovre      0.50  1.00  +0.627  AB/B
+  diverge        fano       1.00  1.00  +0.000  AB/B
+  diverge        hallands   0.50  1.00  +0.500  AB/B
+  diverge        heimaey    1.00  1.00  +0.000  AB/B
+  diverge        oresund    1.00  1.00  -0.018  AB/B
+  diverge        senja      1.00  1.00  +0.000  AB/B
+  diverge        tjorn      1.00  1.00  +0.000  AB/B
+  dm mean +0.1774 SE 0.0511 (detectable ~0.1431) | dd mean +0.1071 SE 0.0537 | d pairs better 6 worse 1, sign test p=0.0625
+  opponent Innovex        blocks 7  dd mean +0.000 SE 0.109
+  opponent PromptNPray    blocks 7  dd mean +0.214 SE 0.149
+  opponent Tim Tam        blocks 7  dd mean +0.071 SE 0.071
+  opponent diverge        blocks 7  dd mean +0.143 SE 0.092
+verdict: pass
