@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "id": "001",
+ "n": 1,
+ "kind": "iteration",
+ "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
+ "axis": "late.mode",
+ "candidate": "bots/cand_001/main.py",
+ "champion": "bots/v1",
+ "candidate_sha256": "472138ae979846c29615bd4a8424b5ae2e18b4a5e14949adf71ea50596f5dc53",
+ "champion_sha256": "e37a63a6e1445b7442bf692b2f50f1791a24659ddf47fe923dc7e52ddc99443b",
+ "opponents": [
+  {
+   "name": "starter",
+   "path": "bots/starter"
+  },
+  {
+   "name": "rush",
+   "path": "bots/_probe/rush.py"
+  }
+ ],
+ "budget": "tle10",
+ "bank_fresh_unused_before": 310,
+ "min_detectable": "2.8 x SE per stage",
+ "off_switch": {
+  "candidate": "bots/cand_001/main_off.py",
+  "candidate_sha256": "c42d3aa855262b83ceaf877d2f81df6145926f7a56c86b46734deba01c7adf3f",
+  "maps": [
+   "senja",
+   "bank/b283_rot_25x25",
+   "bank/b233_mx_26x26_isl"
+  ],
+  "seed": 3000,
+  "opponent": "bots/v1",
+  "rule": "void if winner or titanium collected differs between the off-switch configuration and the champion"
+ },
+ "stages": {
+  "health": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seats": [
+    "A",
+    "B"
+   ],
+   "seed": 500,
+   "opponent": "bots/v1",
+   "tle_over10_max": 0,
+   "rule": "reject if ti collected 0, buildings < 3, exception or time cut"
+  },
+  "select": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seeds": [
+    1000,
+    1001
+   ],
+   "rule": "reject if cluster mean <= 0"
+  },
+  "confirm_new": {
+   "maps": [
+    "bank/b04_rot_22x22",
+    "bank/b08_rot_22x22",
+    "bank/b078_mx_23x23",
+    "bank/b204_my_16x22",
+    "bank/b248_my_20x30",
+    "bank/b319_my_10x14",
+    "bank/b116_my_28x28",
+    "bank/b318_mx_24x24",
+    "bank/b202_rot_18x24",
+    "bank/b117_my_20x30",
+    "bank/b083_rot_28x22_isl",
+    "bank/b099_rot_24x24_isl"
+   ],
+   "seeds": [
+    2000,
+    2001
+   ],
+   "rule": "pass if cluster mean > 2 SE"
+  },
+  "confirm_pool": {
+   "maps": [
+    "tjorn",
+    "heimaey",
+    "lofoten",
+    "samso",
+    "inari"
+   ],
+   "seeds": [
+    2300,
+    2301
+   ],
+   "rule": "reject if cluster mean < 0"
+  },
+  "gauntlet": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b10_rot_30x20",
+    "bank/b12_rot_12x16",
+    "bank/b17_mx_28x28",
+    "bank/b26_my_22x22",
+    "bank/b48_rot_20x14_isl",
+    "bank/b070_mx_36x36_isl",
+    "bank/b076_rot_32x24",
+    "bank/b233_mx_26x26_isl",
+    "bank/b250_mx_27x27",
+    "bank/b283_rot_25x25"
+   ],
+   "seeds": [
+    2600,
+    2600
+   ],
+   "rule": "per opponent: reject if mean over maps of (candidate - champion) < -2 SE"
+  }
+ }
+}
