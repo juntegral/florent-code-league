@@ -56,6 +56,7 @@ class CoreUnit:
         self.etiles = comms.entrance_tiles(self.cx, self.cy)
         self.eload = [0.0] * 8
         self.ejoin = [-1000] * 8
+        self.ore_entr = {}        # ore (x, y) -> entrance number its planned chain feeds
         self.reserved = -1
         self.last_ore = {}        # worker number -> (x, y) of the ore it was last given
         P = max(1, (max(1, self.n_max) + 1) // 2)
@@ -126,7 +127,8 @@ class CoreUnit:
         near = False
         tx = ty = 0
         tk = 0
-        if not self.eco and (hp < ct.get_max_hp() or r < self.threat_until or r % 2 == 0):
+        # economy maps are watched too: a sentinel can shoot across a wide pit (docs/rules-audit.md, g8)
+        if hp < ct.get_max_hp() or r < self.threat_until or r % 2 == 0:
             me = ct.get_team()
             for b in ct.get_nearby_units():
                 if ct.get_team(b) == me:
@@ -172,7 +174,8 @@ class CoreUnit:
             if 0 <= x < self.W and 0 <= y < self.H:
                 i = y * self.W + x
                 if not (mem.bteam[i] == 1 and mem.bkind[i] == K_CONV) and self.r - self.ejoin[k] > 40:
-                    self.eload[k] = 0.0
+                    for o in [o for o, kk in self.ore_entr.items() if kk == k]:
+                        del self.ore_entr[o]
                     if self.reserved == k:
                         self.reserved = -1
         if self.reserved >= 0:
@@ -212,6 +215,15 @@ class CoreUnit:
                 self.add_ore(ct, x, y, 1)
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
                 self.close(x, y)
+                if typ == comms.R_BLOCKED:
+                    self.ore_entr.pop((x, y), None)
+            elif typ == comms.R_REOPEN:
+                e = self.ores.get((x, y))
+                if e is not None and e["state"] == comms.ST_CLOSED:
+                    e["state"] = comms.ST_OPEN
+                    e["asg"] = comms.ASG_NONE
+                elif e is None:
+                    self.add_ore(ct, x, y, 0)
             elif typ == comms.R_ENEMY_CORE:
                 if self.eknown == 0:
                     self.eknown = 1
@@ -220,12 +232,12 @@ class CoreUnit:
             elif typ == comms.R_SYM:
                 if x in (1, 2, 3) and len(self.mem.cands) != 1:
                     self.mem.cands = [x]
-            elif typ == comms.R_JOIN:
-                if 0 <= x < 8:
-                    self.eload[x] += 1.0
-                    self.ejoin[x] = r
-                    if y == 1 and self.reserved < 0 and self.eco and self.cfg["eco_mode"]["pulse"]:
-                        self.reserved = x
+            elif typ == comms.R_JOIN or typ == comms.R_JOINF:
+                k = stamp & 7
+                self.ore_entr[(x, y)] = k
+                self.ejoin[k] = r
+                if typ == comms.R_JOINF and self.reserved < 0 and self.eco and self.cfg["eco_mode"]["pulse"]:
+                    self.reserved = k
             elif typ == comms.R_ETURRET:
                 if (x - self.cx) ** 2 + (y - self.cy) ** 2 <= dc["alarm_r2"]:
                     self.alarm_until = r + dc["alarm_hold"]
@@ -302,6 +314,8 @@ class CoreUnit:
 
     def target_builders(self, ct, r):
         """How many builders the team should have now; spawning fills up to it and culling trims down to it."""
+        if self.alarm and self.cfg["defense"]["heal"] and ct.get_hp() < ct.get_max_hp():
+            return self.n_max
         if self.eco:
             left = self.work_left()
             if left == 0 and r >= 40:
@@ -310,8 +324,6 @@ class CoreUnit:
             if left > self.n_open and ct.get_global_resources() >= 150:
                 t = min(self.n_max, self.n_open + (left - self.n_open + 1) // 2)
             return t
-        if self.alarm and self.cfg["defense"]["heal"]:
-            return self.n_max
         return self.n_open
 
     def spawn(self, ct, r):
@@ -364,7 +376,7 @@ class CoreUnit:
         lc = self.cfg["late"]
         k = 0
         keep = 0
-        if self.eco and ec["pulse"]:
+        if self.eco and ec["pulse"] and not self.alarm:
             k = ec["pulsers"]
             keep = ec["keep_ti"]
             if self.work_left() > 0 and ct.get_global_resources() < 600:
@@ -452,6 +464,10 @@ class CoreUnit:
         self.sense(ct, r)
         self.measure_rate(ct)
         self.process_reports(ct, r)
+        el = [0.0] * 8
+        for k in self.ore_entr.values():
+            el[k] += 1.0
+        self.eload = el
         self.liveness(ct, r)
         self.control(ct, r)
         self.assign(r)

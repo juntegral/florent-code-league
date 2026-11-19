@@ -1,0 +1,20 @@
+== g1_corecrashA_vs_idleB: winner=B win_condition=core_destroyed turns=4 lost={'A': {'core': 1}, 'B': {}}
+  remove event: [3, 'remove', 1, 'A', 'core', 2, 2]
+  core id=1 team=A died=3 hp_min=500 hp_last=500
+  core id=2 team=B died=None hp_min=500 hp_last=500
+== g2_idleA_vs_corecrashB: winner=A win_condition=core_destroyed turns=4 lost={'A': {}, 'B': {'core': 1}}
+  remove event: [3, 'remove', 2, 'B', 'core', 8, 8]
+  core id=1 team=A died=None hp_min=500 hp_last=500
+  core id=2 team=B died=3 hp_min=500 hp_last=500
+== g3_buildercrashA_vs_idleB: winner=A win_condition=coinflip turns=1000 lost={'A': {'builder_bot': 1}, 'B': {}}
+  remove event: [3, 'remove', 906681840, 'A', 'builder_bot', 1, 1]
+  core id=1 team=A died=None hp_min=500 hp_last=500
+  core id=2 team=B died=None hp_min=500 hp_last=500
+== g4_idleA_vs_buildercrashB: winner=A win_condition=coinflip turns=1000 lost={'A': {}, 'B': {'builder_bot': 1}}
+  remove event: [3, 'remove', 974855780, 'B', 'builder_bot', 11, 11]
+  core id=1 team=A died=None hp_min=500 hp_last=500
+  core id=2 team=B died=None hp_min=500 hp_last=500
+== g5_corecrashA_vs_idleB_walls16: winner=B win_condition=core_destroyed turns=4 lost={'A': {'core': 1}, 'B': {}}
+  remove event: [3, 'remove', 1, 'A', 'core', 2, 2]
+  core id=1 team=A died=3 hp_min=500 hp_last=500
+  core id=2 team=B died=None hp_min=500 hp_last=500

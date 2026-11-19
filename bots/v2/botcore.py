@@ -70,7 +70,8 @@ def make_player(cfg):
                     "type": ct.get_entity_type().value, "round": r, "n": self.n,
                     "sum_us": self.sum_us, "max_us": self.max_us, "max_r": self.max_r, "over5": self.over5,
                     "over8": self.over8, "over10": self.over10, "interrupted": self.interrupted,
-                    "errors": self.errors, "last_err": self.last_err}), file=sys.stderr)
+                    "errors": self.errors, "last_err": self.last_err,
+                    "mines_found": getattr(self.unit, "n_mines", 0)}), file=sys.stderr)
 
         def turn(self, ct):
             if self.kind is None:

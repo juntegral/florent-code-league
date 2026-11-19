@@ -1,0 +1,97 @@
+F3 r=0 team=A CORE core_pos Position(x=1, y=1) side_a True ti 500
+F3 r=0 team=A CORE spawned_at Position(x=3, y=2)
+F3 r=0 team=B CORE core_pos Position(x=13, y=1) side_a False ti 500
+F3 r=0 team=B CORE spawned_at Position(x=12, y=2)
+F3 r=1 team=A BUILDER_BOT did harv (Position(x=3, y=1),) now_at Position(x=3, y=2)
+F3 r=1 team=B BUILDER_BOT did harv (Position(x=12, y=1),) now_at Position(x=12, y=2)
+F3 r=2 team=A CORE convert voltium 10 ammo 0 -> 20
+F3 r=2 team=B CORE convert voltium 10 ammo 0 -> 20
+F3 r=2 team=A BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=3, y=3)
+F3 r=2 team=B BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=12, y=3)
+F3 r=3 team=A BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=3, y=4)
+F3 r=3 team=B BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=12, y=4)
+F3 r=4 team=A BUILDER_BOT did sent (Position(x=4, y=4), <Direction.EAST: 'east'>) now_at Position(x=3, y=4)
+F3 r=4 team=B BUILDER_BOT did sent (Position(x=11, y=4), <Direction.WEST: 'west'>) now_at Position(x=12, y=4)
+F3 r=5 team=A BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=3, y=5)
+F3 r=5 team=B BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=12, y=5)
+F3 r=5 team=A SENTINEL sentinel at Position(x=4, y=4) dir Direction.EAST attackable [(5, 4), (6, 4), (7, 4), (8, 4), (9, 4)]
+F3 r=5 team=B SENTINEL sentinel at Position(x=11, y=4) dir Direction.WEST attackable [(6, 4), (7, 4), (8, 4), (9, 4), (10, 4)]
+F3 r=6 team=A CORE convert voltium 10 ammo 20 -> 40
+F3 r=6 team=B CORE convert voltium 10 ammo 20 -> 40
+F3 r=6 team=A BUILDER_BOT did move (<Direction.EAST: 'east'>,) now_at Position(x=4, y=5)
+F3 r=6 team=B BUILDER_BOT did move (<Direction.WEST: 'west'>,) now_at Position(x=11, y=5)
+F3 r=7 team=A BUILDER_BOT did move (<Direction.EAST: 'east'>,) now_at Position(x=5, y=5)
+F3 r=7 team=B BUILDER_BOT did move (<Direction.WEST: 'west'>,) now_at Position(x=10, y=5)
+F3 r=8 team=A BUILDER_BOT did move (<Direction.EAST: 'east'>,) now_at Position(x=6, y=5)
+F3 r=8 team=B BUILDER_BOT did move (<Direction.WEST: 'west'>,) now_at Position(x=9, y=5)
+F3 r=9 team=A BUILDER_BOT did conv (Position(x=6, y=4),) now_at Position(x=6, y=5)
+F3 r=9 team=B BUILDER_BOT did conv (Position(x=9, y=4),) now_at Position(x=9, y=5)
+F3 r=10 team=A CORE convert voltium 10 ammo 40 -> 60
+F3 r=10 team=B CORE convert voltium 10 ammo 40 -> 60
+F3 r=10 team=A BUILDER_BOT did move (<Direction.EAST: 'east'>,) now_at Position(x=7, y=5)
+F3 r=10 team=B BUILDER_BOT did move (<Direction.WEST: 'west'>,) now_at Position(x=8, y=5)
+F3 r=11 team=A BUILDER_BOT did conv (Position(x=7, y=4),) now_at Position(x=7, y=5)
+F3 r=11 team=B BUILDER_BOT did conv (Position(x=8, y=4),) now_at Position(x=8, y=5)
+F3 r=11 team=A SENTINEL snap_start ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=20 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=11 team=A SENTINEL phase 1 target E5 (5, 4) can_act True ammo_before 60 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=11 team=A SENTINEL FIRED at E5 (5, 4) ammo 60 -> 50
+F3 r=11 team=A SENTINEL snap_after_fire ammo=50 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=20 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=11 team=B SENTINEL snap_start ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=20 en8(7, 4):id=545313927,team=A,hp=20 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=11 team=B SENTINEL phase 1 target E5 (10, 4) can_act True ammo_before 60 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=11 team=B SENTINEL FIRED at E5 (10, 4) ammo 60 -> 50
+F3 r=11 team=B SENTINEL snap_after_fire ammo=50 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=20 en8(7, 4):id=545313927,team=A,hp=20 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=12 team=A BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=7, y=6)
+F3 r=12 team=B BUILDER_BOT did move (<Direction.SOUTH: 'south'>,) now_at Position(x=8, y=6)
+F3 r=12 team=A SENTINEL snap_start ammo=50 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=20 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=12 team=B SENTINEL snap_start ammo=50 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=20 en8(7, 4):id=545313927,team=A,hp=20 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=13 team=A SENTINEL snap_start ammo=50 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=20 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=13 team=B SENTINEL snap_start ammo=50 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=20 en8(7, 4):id=545313927,team=A,hp=20 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=14 team=A CORE convert voltium 10 ammo 50 -> 70
+F3 r=14 team=B CORE convert voltium 10 ammo 50 -> 70
+F3 r=14 team=A SENTINEL snap_start ammo=70 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=20 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=14 team=A SENTINEL phase 2 target en8 (8, 4) can_act True ammo_before 70 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=14 team=A SENTINEL FIRED at en8 (8, 4) ammo 70 -> 60
+F3 r=14 team=A SENTINEL snap_after_fire ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=20 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=14 team=B SENTINEL snap_start ammo=70 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=20 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=14 team=B SENTINEL phase 2 target en8 (7, 4) can_act True ammo_before 70 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=14 team=B SENTINEL FIRED at en8 (7, 4) ammo 70 -> 60
+F3 r=14 team=B SENTINEL snap_after_fire ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=15 team=A SENTINEL snap_start ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=15 team=B SENTINEL snap_start ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=16 team=A SENTINEL snap_start ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=16 team=B SENTINEL snap_start ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=20 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=17 team=A SENTINEL snap_start ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=20 x10(10, 4):id=novis,team=None,hp=None
+F3 r=17 team=A SENTINEL phase 3 target en9 (9, 4) can_act True ammo_before 60 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=17 team=A SENTINEL FIRED at en9 (9, 4) ammo 60 -> 50
+F3 r=17 team=A SENTINEL snap_after_fire ammo=50 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=20 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=17 team=B SENTINEL snap_start ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=20 x10(5, 4):id=novis,team=None,hp=None
+F3 r=17 team=B SENTINEL phase 3 target en9 (6, 4) can_act True ammo_before 60 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=17 team=B SENTINEL FIRED at en9 (6, 4) ammo 60 -> 50
+F3 r=17 team=B SENTINEL snap_after_fire ammo=50 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=18 team=A CORE convert voltium 10 ammo 50 -> 70
+F3 r=18 team=B CORE convert voltium 10 ammo 50 -> 70
+F3 r=18 team=A SENTINEL snap_start ammo=70 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=18 team=B SENTINEL snap_start ammo=70 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=19 team=A SENTINEL snap_start ammo=70 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=19 team=B SENTINEL snap_start ammo=70 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=545313927,team=A,hp=2 en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=20 team=A SENTINEL snap_start ammo=70 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=545313927,team=A,hp=2 en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=20 team=A SENTINEL phase 4 target own7 (7, 4) can_act True ammo_before 70 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=20 team=A SENTINEL FIRED at own7 (7, 4) ammo 70 -> 60
+F3 r=20 team=A SENTINEL snap_after_fire ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=813980798,team=B,hp=2 en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=20 team=B SENTINEL snap_start ammo=70 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=813980798,team=B,hp=2 en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=20 team=B SENTINEL phase 4 target own7 (8, 4) can_act True ammo_before 70 can_fire {'E5': True, 'own6': True, 'own7': True, 'en8': True, 'en9': True, 'x10_outrange': False, 'off_line(5,3)': False}
+F3 r=20 team=B SENTINEL FIRED at own7 (8, 4) ammo 70 -> 60
+F3 r=20 team=B SENTINEL snap_after_fire ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=21 team=A SENTINEL snap_start ammo=60 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=None,team=None,hp=None en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=21 team=B SENTINEL snap_start ammo=60 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=22 team=A CORE convert voltium 10 ammo 60 -> 80
+F3 r=22 team=B CORE convert voltium 10 ammo 60 -> 80
+F3 r=22 team=A SENTINEL snap_start ammo=80 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=None,team=None,hp=None en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=22 team=B SENTINEL snap_start ammo=80 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=23 team=A SENTINEL snap_start ammo=80 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=None,team=None,hp=None en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=23 team=B SENTINEL snap_start ammo=80 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=24 team=A SENTINEL snap_start ammo=80 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=None,team=None,hp=None en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=24 team=B SENTINEL snap_start ammo=80 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None
+F3 r=25 team=A SENTINEL snap_start ammo=80 E5(5, 4):id=None,team=None,hp=None own6(6, 4):id=973993395,team=A,hp=2 own7(7, 4):id=None,team=None,hp=None en8(8, 4):id=None,team=None,hp=None en9(9, 4):id=53080087,team=B,hp=2 x10(10, 4):id=novis,team=None,hp=None
+F3 r=25 team=A SENTINEL resigning
+F3 r=25 team=B SENTINEL snap_start ammo=80 E5(10, 4):id=None,team=None,hp=None own6(9, 4):id=53080087,team=B,hp=2 own7(8, 4):id=None,team=None,hp=None en8(7, 4):id=None,team=None,hp=None en9(6, 4):id=973993395,team=A,hp=2 x10(5, 4):id=novis,team=None,hp=None

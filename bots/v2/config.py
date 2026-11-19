@@ -8,9 +8,10 @@ DEFAULT = {
              "cull_idle": True, "idle_rounds": 6,  # an idle builder reports idle after this many rounds
              "eco_n_max": 7},                     # builders allowed on an economy map while open ore remains
     "open": {"launcher": False, "home_spikes": 0},   # stage B
-    "econ": {"ti_harvesters_early": 3, "ti_harvesters_max": 8, "max_chain": 40, "build_order": "out",
+    "econ": {"ti_harvesters_early": 3, "ti_harvesters_max": 8, "max_chain": 40, "max_chain_far": 12, "build_order": "out",
              "expand_after_strike": True,
              "claim_enemy_side": True, "far_ore": "claim_only", "assign_timeout": 150,
+             # max_chain_far: chain limit for ore nearer the enemy core than mine (long chains there get cut)
              "line_cap": 4.0,                     # harvesters one entrance line may carry (10 Ti/round / 2.5)
              "voltium": "ignore"},                # stage A: voltium ore is not posted (no ammo use yet)
     "volt": {"harvesters": 2, "max_chain": 22, "first": False},  # stage B
@@ -21,6 +22,8 @@ DEFAULT = {
                 "anti_turret": "none",            # stage B: "gunner" | "spike" | "none"
                 "ammo_reserve": 24, "max_gunners": 2, "retire_gunner": True,
                 "spike_cost": 8, "turret_line_cost": 4},   # path cost added near enemy spikes / on turret lines
+    "sweep": {"on": True, "min_ti": 60},          # idle builders remove enemy buildings that take our harvesters' output
+                                                  # or sit on ore of our half (docs/rules-audit.md fact 4)
     "eco_mode": {"script": False, "pulse": True, "pulsers": 1, "keep_ti": 20},
     "late": {"pulse_from": 700, "pulse_keep_ti": 150, "pulsers": 2, "tiebreak_harvesters_at": 990},
     "explore": {"grid": 4},

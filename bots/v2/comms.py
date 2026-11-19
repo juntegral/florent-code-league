@@ -35,9 +35,11 @@ R_THREAT = 6      # enemy builder next to my core
 R_SYM = 7
 R_ETURRET = 8     # enemy sentinel or gunner seen
 R_ESPIKE = 9      # enemy spike seen
-R_JOIN = 10       # a planned chain feeds entrance x (y = 1: a new entrance line)
+R_JOIN = 10       # the chain planned for ore (x, y) feeds an entrance; the stamp's low 3 bits carry the entrance number
+R_JOINF = 11      # the same, on a new entrance line
 R_MINE = 12       # enemy mine found
 R_IDLE = 13       # heartbeat, idle
+R_REOPEN = 14     # an enemy building on ore (x, y) was removed: the ore is free again
 
 XB = 6
 XM = 63

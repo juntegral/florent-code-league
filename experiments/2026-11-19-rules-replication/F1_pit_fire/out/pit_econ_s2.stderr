@@ -1,0 +1,334 @@
+PROBE r0 A CORE id1 pos Position(x=2, y=4) pit ('x', 8, 4) pit_crossable False map 20 10
+PROBE r0 A CORE id1 spawn Position(x=4, y=4) volt [Position(x=4, y=4)]
+PROBE r0 A CORE id1 ti 470 volt 0 ammo 0 hp 500
+PROBE r0 B CORE id2 pos Position(x=16, y=4) pit ('x', 8, 4) pit_crossable False map 20 10
+PROBE r0 B CORE id2 spawn Position(x=15, y=4) volt [Position(x=15, y=4)]
+PROBE r0 B CORE id2 ti 470 volt 0 ammo 0 hp 500
+PROBE r2 A BUILDER_BOT id72230980 built HARVESTER Position(x=4, y=4)
+PROBE r3 A CORE id1 convert 10 ammo_now 20
+PROBE r6 B BUILDER_BOT id210014715 built BARRIER Position(x=12, y=1) id 533320909
+PROBE r7 A CORE id1 convert 10 ammo_now 40
+PROBE r7 A BUILDER_BOT id72230980 built SENTINEL Position(x=7, y=1) facing EAST
+PROBE r8 B BUILDER_BOT id210014715 built BARRIER Position(x=12, y=2) id 40289747
+PROBE r8 A SENTINEL id469896723 pos Position(x=7, y=1) facing Direction.EAST vision_r2 32 attackable [(8, 1), (9, 1), (10, 1), (11, 1), (12, 1)]
+PROBE r8 A SENTINEL id469896723 ammo 30 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=1), 533320909, 'BARRIER', 30, True, True, True, 25), (Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] FIRED (Position(x=12, y=1), 533320909, 'BARRIER', 30)
+PROBE r9 A BUILDER_BOT id72230980 built GUNNER Position(x=7, y=2) facing EAST
+PROBE r9 A SENTINEL id469896723 ammo 30 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=1), 533320909, 'BARRIER', 12, True, False, True, 25), (Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r10 A SENTINEL id469896723 ammo 20 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=1), 533320909, 'BARRIER', 12, True, True, True, 25), (Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] FIRED (Position(x=12, y=1), 533320909, 'BARRIER', 12)
+PROBE r10 A GUNNER id1833296 pos Position(x=7, y=2) facing Direction.EAST vision_r2 13 attackable [(8, 2), (9, 2), (10, 2)]
+PROBE r10 A GUNNER id1833296 ammo 20 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r11 A CORE id1 convert 10 ammo_now 40
+PROBE r11 A SENTINEL id469896723 ammo 40 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r15 A CORE id1 convert 10 ammo_now 60
+PROBE r19 A CORE id1 convert 10 ammo_now 80
+PROBE r23 A CORE id1 convert 10 ammo_now 100
+PROBE r27 A CORE id1 convert 10 ammo_now 120
+PROBE r31 A CORE id1 convert 10 ammo_now 140
+PROBE r35 A CORE id1 convert 10 ammo_now 160
+PROBE r39 A CORE id1 convert 10 ammo_now 180
+PROBE r43 A CORE id1 convert 10 ammo_now 200
+PROBE r47 A CORE id1 convert 10 ammo_now 220
+PROBE r50 A CORE id1 ti 500 volt 0 ammo 220 hp 500
+PROBE r50 B CORE id2 ti 584 volt 0 ammo 0 hp 500
+PROBE r51 A CORE id1 convert 10 ammo_now 240
+PROBE r55 A CORE id1 convert 10 ammo_now 260
+PROBE r59 A CORE id1 convert 10 ammo_now 280
+PROBE r63 A CORE id1 convert 10 ammo_now 300
+PROBE r67 A CORE id1 convert 10 ammo_now 320
+PROBE r71 A CORE id1 convert 10 ammo_now 340
+PROBE r75 A CORE id1 convert 10 ammo_now 360
+PROBE r79 A CORE id1 convert 10 ammo_now 380
+PROBE r83 A CORE id1 convert 10 ammo_now 400
+PROBE r87 A CORE id1 convert 10 ammo_now 420
+PROBE r91 A CORE id1 convert 10 ammo_now 440
+PROBE r95 A CORE id1 convert 10 ammo_now 460
+PROBE r99 A CORE id1 convert 10 ammo_now 480
+Completed turn 100
+PROBE r100 A CORE id1 ti 630 volt 0 ammo 480 hp 500
+PROBE r100 B CORE id2 ti 714 volt 0 ammo 0 hp 500
+PROBE r100 A SENTINEL id469896723 ammo 480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r100 A GUNNER id1833296 ammo 480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r103 A CORE id1 convert 10 ammo_now 500
+PROBE r107 A CORE id1 convert 10 ammo_now 520
+PROBE r111 A CORE id1 convert 10 ammo_now 540
+PROBE r115 A CORE id1 convert 10 ammo_now 560
+PROBE r119 A CORE id1 convert 10 ammo_now 580
+PROBE r123 A CORE id1 convert 10 ammo_now 600
+PROBE r127 A CORE id1 convert 10 ammo_now 620
+PROBE r131 A CORE id1 convert 10 ammo_now 640
+PROBE r135 A CORE id1 convert 10 ammo_now 660
+PROBE r139 A CORE id1 convert 10 ammo_now 680
+PROBE r143 A CORE id1 convert 10 ammo_now 700
+PROBE r147 A CORE id1 convert 10 ammo_now 720
+PROBE r150 A CORE id1 ti 750 volt 0 ammo 720 hp 500
+PROBE r150 B CORE id2 ti 834 volt 0 ammo 0 hp 500
+PROBE r151 A CORE id1 convert 10 ammo_now 740
+PROBE r155 A CORE id1 convert 10 ammo_now 760
+PROBE r159 A CORE id1 convert 10 ammo_now 780
+PROBE r163 A CORE id1 convert 10 ammo_now 800
+PROBE r167 A CORE id1 convert 10 ammo_now 820
+PROBE r171 A CORE id1 convert 10 ammo_now 840
+PROBE r175 A CORE id1 convert 10 ammo_now 860
+PROBE r179 A CORE id1 convert 10 ammo_now 880
+PROBE r183 A CORE id1 convert 10 ammo_now 900
+PROBE r187 A CORE id1 convert 10 ammo_now 920
+PROBE r191 A CORE id1 convert 10 ammo_now 940
+PROBE r195 A CORE id1 convert 10 ammo_now 960
+PROBE r199 A CORE id1 convert 10 ammo_now 980
+Completed turn 200
+PROBE r200 A CORE id1 ti 880 volt 0 ammo 980 hp 500
+PROBE r200 B CORE id2 ti 964 volt 0 ammo 0 hp 500
+PROBE r200 A SENTINEL id469896723 ammo 980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r200 A GUNNER id1833296 ammo 980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r203 A CORE id1 convert 10 ammo_now 1000
+PROBE r207 A CORE id1 convert 10 ammo_now 1020
+PROBE r211 A CORE id1 convert 10 ammo_now 1040
+PROBE r215 A CORE id1 convert 10 ammo_now 1060
+PROBE r219 A CORE id1 convert 10 ammo_now 1080
+PROBE r223 A CORE id1 convert 10 ammo_now 1100
+PROBE r227 A CORE id1 convert 10 ammo_now 1120
+PROBE r231 A CORE id1 convert 10 ammo_now 1140
+PROBE r235 A CORE id1 convert 10 ammo_now 1160
+PROBE r239 A CORE id1 convert 10 ammo_now 1180
+PROBE r243 A CORE id1 convert 10 ammo_now 1200
+PROBE r247 A CORE id1 convert 10 ammo_now 1220
+PROBE r250 A CORE id1 ti 1000 volt 0 ammo 1220 hp 500
+PROBE r250 B CORE id2 ti 1084 volt 0 ammo 0 hp 500
+PROBE r251 A CORE id1 convert 10 ammo_now 1240
+PROBE r255 A CORE id1 convert 10 ammo_now 1260
+PROBE r259 A CORE id1 convert 10 ammo_now 1280
+PROBE r263 A CORE id1 convert 10 ammo_now 1300
+PROBE r267 A CORE id1 convert 10 ammo_now 1320
+PROBE r271 A CORE id1 convert 10 ammo_now 1340
+PROBE r275 A CORE id1 convert 10 ammo_now 1360
+PROBE r279 A CORE id1 convert 10 ammo_now 1380
+PROBE r283 A CORE id1 convert 10 ammo_now 1400
+PROBE r287 A CORE id1 convert 10 ammo_now 1420
+PROBE r291 A CORE id1 convert 10 ammo_now 1440
+PROBE r295 A CORE id1 convert 10 ammo_now 1460
+PROBE r299 A CORE id1 convert 10 ammo_now 1480
+Completed turn 300
+PROBE r300 A CORE id1 ti 1130 volt 0 ammo 1480 hp 500
+PROBE r300 B CORE id2 ti 1214 volt 0 ammo 0 hp 500
+PROBE r300 A SENTINEL id469896723 ammo 1480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r300 A GUNNER id1833296 ammo 1480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r303 A CORE id1 convert 10 ammo_now 1500
+PROBE r307 A CORE id1 convert 10 ammo_now 1520
+PROBE r311 A CORE id1 convert 10 ammo_now 1540
+PROBE r315 A CORE id1 convert 10 ammo_now 1560
+PROBE r319 A CORE id1 convert 10 ammo_now 1580
+PROBE r323 A CORE id1 convert 10 ammo_now 1600
+PROBE r327 A CORE id1 convert 10 ammo_now 1620
+PROBE r331 A CORE id1 convert 10 ammo_now 1640
+PROBE r335 A CORE id1 convert 10 ammo_now 1660
+PROBE r339 A CORE id1 convert 10 ammo_now 1680
+PROBE r343 A CORE id1 convert 10 ammo_now 1700
+PROBE r347 A CORE id1 convert 10 ammo_now 1720
+PROBE r350 A CORE id1 ti 1250 volt 0 ammo 1720 hp 500
+PROBE r350 B CORE id2 ti 1334 volt 0 ammo 0 hp 500
+PROBE r351 A CORE id1 convert 10 ammo_now 1740
+PROBE r355 A CORE id1 convert 10 ammo_now 1760
+PROBE r359 A CORE id1 convert 10 ammo_now 1780
+PROBE r363 A CORE id1 convert 10 ammo_now 1800
+PROBE r367 A CORE id1 convert 10 ammo_now 1820
+PROBE r371 A CORE id1 convert 10 ammo_now 1840
+PROBE r375 A CORE id1 convert 10 ammo_now 1860
+PROBE r379 A CORE id1 convert 10 ammo_now 1880
+PROBE r383 A CORE id1 convert 10 ammo_now 1900
+PROBE r387 A CORE id1 convert 10 ammo_now 1920
+PROBE r391 A CORE id1 convert 10 ammo_now 1940
+PROBE r395 A CORE id1 convert 10 ammo_now 1960
+PROBE r399 A CORE id1 convert 10 ammo_now 1980
+Completed turn 400
+PROBE r400 A CORE id1 ti 1380 volt 0 ammo 1980 hp 500
+PROBE r400 B CORE id2 ti 1464 volt 0 ammo 0 hp 500
+PROBE r400 A SENTINEL id469896723 ammo 1980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r400 A GUNNER id1833296 ammo 1980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r403 A CORE id1 convert 10 ammo_now 2000
+PROBE r407 A CORE id1 convert 10 ammo_now 2020
+PROBE r411 A CORE id1 convert 10 ammo_now 2040
+PROBE r415 A CORE id1 convert 10 ammo_now 2060
+PROBE r419 A CORE id1 convert 10 ammo_now 2080
+PROBE r423 A CORE id1 convert 10 ammo_now 2100
+PROBE r427 A CORE id1 convert 10 ammo_now 2120
+PROBE r431 A CORE id1 convert 10 ammo_now 2140
+PROBE r435 A CORE id1 convert 10 ammo_now 2160
+PROBE r439 A CORE id1 convert 10 ammo_now 2180
+PROBE r443 A CORE id1 convert 10 ammo_now 2200
+PROBE r447 A CORE id1 convert 10 ammo_now 2220
+PROBE r450 A CORE id1 ti 1500 volt 0 ammo 2220 hp 500
+PROBE r450 B CORE id2 ti 1584 volt 0 ammo 0 hp 500
+PROBE r451 A CORE id1 convert 10 ammo_now 2240
+PROBE r455 A CORE id1 convert 10 ammo_now 2260
+PROBE r459 A CORE id1 convert 10 ammo_now 2280
+PROBE r463 A CORE id1 convert 10 ammo_now 2300
+PROBE r467 A CORE id1 convert 10 ammo_now 2320
+PROBE r471 A CORE id1 convert 10 ammo_now 2340
+PROBE r475 A CORE id1 convert 10 ammo_now 2360
+PROBE r479 A CORE id1 convert 10 ammo_now 2380
+PROBE r483 A CORE id1 convert 10 ammo_now 2400
+PROBE r487 A CORE id1 convert 10 ammo_now 2420
+PROBE r491 A CORE id1 convert 10 ammo_now 2440
+PROBE r495 A CORE id1 convert 10 ammo_now 2460
+PROBE r499 A CORE id1 convert 10 ammo_now 2480
+Completed turn 500
+PROBE r500 A CORE id1 ti 1630 volt 0 ammo 2480 hp 500
+PROBE r500 B CORE id2 ti 1714 volt 0 ammo 0 hp 500
+PROBE r500 A SENTINEL id469896723 ammo 2480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r500 A GUNNER id1833296 ammo 2480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r503 A CORE id1 convert 10 ammo_now 2500
+PROBE r507 A CORE id1 convert 10 ammo_now 2520
+PROBE r511 A CORE id1 convert 10 ammo_now 2540
+PROBE r515 A CORE id1 convert 10 ammo_now 2560
+PROBE r519 A CORE id1 convert 10 ammo_now 2580
+PROBE r523 A CORE id1 convert 10 ammo_now 2600
+PROBE r527 A CORE id1 convert 10 ammo_now 2620
+PROBE r531 A CORE id1 convert 10 ammo_now 2640
+PROBE r535 A CORE id1 convert 10 ammo_now 2660
+PROBE r539 A CORE id1 convert 10 ammo_now 2680
+PROBE r543 A CORE id1 convert 10 ammo_now 2700
+PROBE r547 A CORE id1 convert 10 ammo_now 2720
+PROBE r550 A CORE id1 ti 1750 volt 0 ammo 2720 hp 500
+PROBE r550 B CORE id2 ti 1834 volt 0 ammo 0 hp 500
+PROBE r551 A CORE id1 convert 10 ammo_now 2740
+PROBE r555 A CORE id1 convert 10 ammo_now 2760
+PROBE r559 A CORE id1 convert 10 ammo_now 2780
+PROBE r563 A CORE id1 convert 10 ammo_now 2800
+PROBE r567 A CORE id1 convert 10 ammo_now 2820
+PROBE r571 A CORE id1 convert 10 ammo_now 2840
+PROBE r575 A CORE id1 convert 10 ammo_now 2860
+PROBE r579 A CORE id1 convert 10 ammo_now 2880
+PROBE r583 A CORE id1 convert 10 ammo_now 2900
+PROBE r587 A CORE id1 convert 10 ammo_now 2920
+PROBE r591 A CORE id1 convert 10 ammo_now 2940
+PROBE r595 A CORE id1 convert 10 ammo_now 2960
+PROBE r599 A CORE id1 convert 10 ammo_now 2980
+Completed turn 600
+PROBE r600 A CORE id1 ti 1880 volt 0 ammo 2980 hp 500
+PROBE r600 B CORE id2 ti 1964 volt 0 ammo 0 hp 500
+PROBE r600 A SENTINEL id469896723 ammo 2980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r600 A GUNNER id1833296 ammo 2980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r603 A CORE id1 convert 10 ammo_now 3000
+PROBE r607 A CORE id1 convert 10 ammo_now 3020
+PROBE r611 A CORE id1 convert 10 ammo_now 3040
+PROBE r615 A CORE id1 convert 10 ammo_now 3060
+PROBE r619 A CORE id1 convert 10 ammo_now 3080
+PROBE r623 A CORE id1 convert 10 ammo_now 3100
+PROBE r627 A CORE id1 convert 10 ammo_now 3120
+PROBE r631 A CORE id1 convert 10 ammo_now 3140
+PROBE r635 A CORE id1 convert 10 ammo_now 3160
+PROBE r639 A CORE id1 convert 10 ammo_now 3180
+PROBE r643 A CORE id1 convert 10 ammo_now 3200
+PROBE r647 A CORE id1 convert 10 ammo_now 3220
+PROBE r650 A CORE id1 ti 2000 volt 0 ammo 3220 hp 500
+PROBE r650 B CORE id2 ti 2084 volt 0 ammo 0 hp 500
+PROBE r651 A CORE id1 convert 10 ammo_now 3240
+PROBE r655 A CORE id1 convert 10 ammo_now 3260
+PROBE r659 A CORE id1 convert 10 ammo_now 3280
+PROBE r663 A CORE id1 convert 10 ammo_now 3300
+PROBE r667 A CORE id1 convert 10 ammo_now 3320
+PROBE r671 A CORE id1 convert 10 ammo_now 3340
+PROBE r675 A CORE id1 convert 10 ammo_now 3360
+PROBE r679 A CORE id1 convert 10 ammo_now 3380
+PROBE r683 A CORE id1 convert 10 ammo_now 3400
+PROBE r687 A CORE id1 convert 10 ammo_now 3420
+PROBE r691 A CORE id1 convert 10 ammo_now 3440
+PROBE r695 A CORE id1 convert 10 ammo_now 3460
+PROBE r699 A CORE id1 convert 10 ammo_now 3480
+Completed turn 700
+PROBE r700 A CORE id1 ti 2130 volt 0 ammo 3480 hp 500
+PROBE r700 B CORE id2 ti 2214 volt 0 ammo 0 hp 500
+PROBE r700 A SENTINEL id469896723 ammo 3480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r700 A GUNNER id1833296 ammo 3480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r703 A CORE id1 convert 10 ammo_now 3500
+PROBE r707 A CORE id1 convert 10 ammo_now 3520
+PROBE r711 A CORE id1 convert 10 ammo_now 3540
+PROBE r715 A CORE id1 convert 10 ammo_now 3560
+PROBE r719 A CORE id1 convert 10 ammo_now 3580
+PROBE r723 A CORE id1 convert 10 ammo_now 3600
+PROBE r727 A CORE id1 convert 10 ammo_now 3620
+PROBE r731 A CORE id1 convert 10 ammo_now 3640
+PROBE r735 A CORE id1 convert 10 ammo_now 3660
+PROBE r739 A CORE id1 convert 10 ammo_now 3680
+PROBE r743 A CORE id1 convert 10 ammo_now 3700
+PROBE r747 A CORE id1 convert 10 ammo_now 3720
+PROBE r750 A CORE id1 ti 2250 volt 0 ammo 3720 hp 500
+PROBE r750 B CORE id2 ti 2334 volt 0 ammo 0 hp 500
+PROBE r751 A CORE id1 convert 10 ammo_now 3740
+PROBE r755 A CORE id1 convert 10 ammo_now 3760
+PROBE r759 A CORE id1 convert 10 ammo_now 3780
+PROBE r763 A CORE id1 convert 10 ammo_now 3800
+PROBE r767 A CORE id1 convert 10 ammo_now 3820
+PROBE r771 A CORE id1 convert 10 ammo_now 3840
+PROBE r775 A CORE id1 convert 10 ammo_now 3860
+PROBE r779 A CORE id1 convert 10 ammo_now 3880
+PROBE r783 A CORE id1 convert 10 ammo_now 3900
+PROBE r787 A CORE id1 convert 10 ammo_now 3920
+PROBE r791 A CORE id1 convert 10 ammo_now 3940
+PROBE r795 A CORE id1 convert 10 ammo_now 3960
+PROBE r799 A CORE id1 convert 10 ammo_now 3980
+Completed turn 800
+PROBE r800 A CORE id1 ti 2380 volt 0 ammo 3980 hp 500
+PROBE r800 B CORE id2 ti 2464 volt 0 ammo 0 hp 500
+PROBE r800 A SENTINEL id469896723 ammo 3980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r800 A GUNNER id1833296 ammo 3980 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r803 A CORE id1 convert 10 ammo_now 4000
+PROBE r807 A CORE id1 convert 10 ammo_now 4020
+PROBE r811 A CORE id1 convert 10 ammo_now 4040
+PROBE r815 A CORE id1 convert 10 ammo_now 4060
+PROBE r819 A CORE id1 convert 10 ammo_now 4080
+PROBE r823 A CORE id1 convert 10 ammo_now 4100
+PROBE r827 A CORE id1 convert 10 ammo_now 4120
+PROBE r831 A CORE id1 convert 10 ammo_now 4140
+PROBE r835 A CORE id1 convert 10 ammo_now 4160
+PROBE r839 A CORE id1 convert 10 ammo_now 4180
+PROBE r843 A CORE id1 convert 10 ammo_now 4200
+PROBE r847 A CORE id1 convert 10 ammo_now 4220
+PROBE r850 A CORE id1 ti 2500 volt 0 ammo 4220 hp 500
+PROBE r850 B CORE id2 ti 2584 volt 0 ammo 0 hp 500
+PROBE r851 A CORE id1 convert 10 ammo_now 4240
+PROBE r855 A CORE id1 convert 10 ammo_now 4260
+PROBE r859 A CORE id1 convert 10 ammo_now 4280
+PROBE r863 A CORE id1 convert 10 ammo_now 4300
+PROBE r867 A CORE id1 convert 10 ammo_now 4320
+PROBE r871 A CORE id1 convert 10 ammo_now 4340
+PROBE r875 A CORE id1 convert 10 ammo_now 4360
+PROBE r879 A CORE id1 convert 10 ammo_now 4380
+PROBE r883 A CORE id1 convert 10 ammo_now 4400
+PROBE r887 A CORE id1 convert 10 ammo_now 4420
+PROBE r891 A CORE id1 convert 10 ammo_now 4440
+PROBE r895 A CORE id1 convert 10 ammo_now 4460
+PROBE r899 A CORE id1 convert 10 ammo_now 4480
+Completed turn 900
+PROBE r900 A CORE id1 ti 2630 volt 0 ammo 4480 hp 500
+PROBE r900 B CORE id2 ti 2714 volt 0 ammo 0 hp 500
+PROBE r900 A SENTINEL id469896723 ammo 4480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [(Position(x=12, y=2), 40289747, 'BARRIER', 30, False, False, True, 26)] nofire 
+PROBE r900 A GUNNER id1833296 ammo 4480 enemy_bldgs[pos,id,type,hp,in_attackable,can_fire,pit_separates,d2] [] nofire 
+PROBE r903 A CORE id1 convert 10 ammo_now 4500
+PROBE r907 A CORE id1 convert 10 ammo_now 4520
+PROBE r911 A CORE id1 convert 10 ammo_now 4540
+PROBE r915 A CORE id1 convert 10 ammo_now 4560
+PROBE r919 A CORE id1 convert 10 ammo_now 4580
+PROBE r923 A CORE id1 convert 10 ammo_now 4600
+PROBE r927 A CORE id1 convert 10 ammo_now 4620
+PROBE r931 A CORE id1 convert 10 ammo_now 4640
+PROBE r935 A CORE id1 convert 10 ammo_now 4660
+PROBE r939 A CORE id1 convert 10 ammo_now 4680
+PROBE r943 A CORE id1 convert 10 ammo_now 4700
+PROBE r947 A CORE id1 convert 10 ammo_now 4720
+PROBE r950 A CORE id1 ti 2750 volt 0 ammo 4720 hp 500
+PROBE r950 B CORE id2 ti 2834 volt 0 ammo 0 hp 500
+PROBE r951 A CORE id1 convert 10 ammo_now 4740
+PROBE r955 A CORE id1 convert 10 ammo_now 4760
+PROBE r959 A CORE id1 convert 10 ammo_now 4780
+PROBE r963 A CORE id1 convert 10 ammo_now 4800
+PROBE r967 A CORE id1 convert 10 ammo_now 4820
+PROBE r971 A CORE id1 convert 10 ammo_now 4840
+PROBE r975 A CORE id1 convert 10 ammo_now 4860
+PROBE r979 A CORE id1 convert 10 ammo_now 4880
+PROBE r983 A CORE id1 convert 10 ammo_now 4900
+PROBE r987 A CORE id1 convert 10 ammo_now 4920
+PROBE r991 A CORE id1 convert 10 ammo_now 4940
+PROBE r995 A CORE id1 convert 10 ammo_now 4960
+PROBE r999 A CORE id1 convert 10 ammo_now 4980
+Completed turn 1000

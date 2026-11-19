@@ -1,0 +1,19 @@
+[corecrash] team=Team.A CORE id=1 round=0 alive
+[idle] team=Team.B CORE id=2 round=0 alive
+[corecrash] team=Team.A CORE id=1 round=1 alive
+[idle] team=Team.B CORE id=2 round=1 alive
+[corecrash] team=Team.A BUILDER id=906681840 round=1 alive
+[idle] team=Team.B BUILDER id=185254775 round=1 alive
+[corecrash] team=Team.A CORE id=1 round=2 alive
+[idle] team=Team.B CORE id=2 round=2 alive
+[corecrash] team=Team.A BUILDER id=906681840 round=2 alive
+[idle] team=Team.B BUILDER id=185254775 round=2 alive
+[corecrash] team=Team.A CORE id=1 round=3 alive
+[corecrash] team=Team.A CORE raising at round=3
+Traceback (most recent call last):
+  File "/home/user/florent-code-league/experiments/2026-11-19-rules-replication/F2_core_exception/probe_corecrash/main.py", line 28, in run
+    raise RuntimeError("F2 probe: deliberate uncaught exception in CORE run()")
+RuntimeError: F2 probe: deliberate uncaught exception in CORE run()
+[idle] team=Team.B CORE id=2 round=3 alive
+[corecrash] team=Team.A BUILDER id=906681840 round=3 alive
+[idle] team=Team.B BUILDER id=185254775 round=3 alive

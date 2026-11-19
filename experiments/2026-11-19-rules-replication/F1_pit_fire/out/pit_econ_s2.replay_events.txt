@@ -1,0 +1,20 @@
+decoded /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/repl/pit_econ_s2.replay26: 1000 rounds, winner=A win_condition=harvesters
+header: {'width': 20, 'height': 10, 'cores': [{'id': 1, 'team': 'A', 'pos': [2, 4]}, {'id': 2, 'team': 'B', 'pos': [16, 4]}], 'game_mode': 1, 'pit': {'at': 8, 'width': 4}}
+result: {'winner': 'A', 'win_condition': 'harvesters', 'turns': 1000}
+event: [2, 'build_action', 72230980, 'A', 4, 3, 4, 4]
+event: [6, 'build_action', 210014715, 'B', 13, 1, 12, 1]
+event: [7, 'build_action', 72230980, 'A', 6, 1, 7, 1]
+event: [8, 'build_action', 210014715, 'B', 13, 2, 12, 2]
+event: [8, 'fire', 'A', 'sentinel', 7, 1, 12, 1]
+event: [8, 'damage', 533320909, 'B', 'barrier', 12, 1, -18, 12]
+event: [9, 'build_action', 72230980, 'A', 6, 2, 7, 2]
+event: [10, 'fire', 'A', 'sentinel', 7, 1, 12, 1]
+event: [10, 'damage', 533320909, 'B', 'barrier', 12, 1, -18, -6]
+event: [10, 'remove', 533320909, 'B', 'barrier', 12, 1]
+event: [0, 'place', 72230980, 'A', 'builder_bot', 4, 4, 40]
+event: [0, 'place', 210014715, 'B', 'builder_bot', 15, 4, 40]
+event: [2, 'place', 426236834, 'A', 'harvester', 4, 4, 30]
+event: [6, 'place', 533320909, 'B', 'barrier', 12, 1, 30]
+event: [7, 'place', 469896723, 'A', 'sentinel', 7, 1, 40]
+event: [8, 'place', 40289747, 'B', 'barrier', 12, 2, 30]
+event: [9, 'place', 1833296, 'A', 'gunner', 7, 2, 25]

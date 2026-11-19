@@ -1,0 +1,67 @@
+[idle] team=Team.A CORE id=1 round=0 alive
+[buildercrash] team=Team.B CORE id=2 round=0 alive
+[idle] team=Team.A CORE id=1 round=1 alive
+[buildercrash] team=Team.B CORE id=2 round=1 alive
+[idle] team=Team.A BUILDER id=56591859 round=1 alive
+[buildercrash] team=Team.B BUILDER id=974855780 round=1 alive
+[idle] team=Team.A CORE id=1 round=2 alive
+[buildercrash] team=Team.B CORE id=2 round=2 alive
+[idle] team=Team.A BUILDER id=56591859 round=2 alive
+[buildercrash] team=Team.B BUILDER id=974855780 round=2 alive
+[idle] team=Team.A CORE id=1 round=3 alive
+[buildercrash] team=Team.B CORE id=2 round=3 alive
+[idle] team=Team.A BUILDER id=56591859 round=3 alive
+[buildercrash] team=Team.B BUILDER id=974855780 round=3 alive
+[buildercrash] team=Team.B BUILDER raising at round=3
+Traceback (most recent call last):
+  File "/home/user/florent-code-league/experiments/2026-11-19-rules-replication/F2_core_exception/probe_buildercrash/main.py", line 31, in run
+    raise RuntimeError("F2 probe: deliberate uncaught exception in BUILDER run()")
+RuntimeError: F2 probe: deliberate uncaught exception in BUILDER run()
+[idle] team=Team.A CORE id=1 round=4 alive
+[buildercrash] team=Team.B CORE id=2 round=4 alive
+[idle] team=Team.A BUILDER id=56591859 round=4 alive
+[idle] team=Team.A CORE id=1 round=5 alive
+[buildercrash] team=Team.B CORE id=2 round=5 alive
+[idle] team=Team.A BUILDER id=56591859 round=5 alive
+[idle] team=Team.A CORE id=1 round=6 alive
+[buildercrash] team=Team.B CORE id=2 round=6 alive
+[idle] team=Team.A BUILDER id=56591859 round=6 alive
+[idle] team=Team.A BUILDER id=56591859 round=7 alive
+[idle] team=Team.A BUILDER id=56591859 round=8 alive
+Completed turn 100
+[idle] team=Team.A CORE id=1 round=100 alive
+[buildercrash] team=Team.B CORE id=2 round=100 alive
+[idle] team=Team.A BUILDER id=56591859 round=100 alive
+Completed turn 200
+[idle] team=Team.A CORE id=1 round=200 alive
+[buildercrash] team=Team.B CORE id=2 round=200 alive
+[idle] team=Team.A BUILDER id=56591859 round=200 alive
+Completed turn 300
+[idle] team=Team.A CORE id=1 round=300 alive
+[buildercrash] team=Team.B CORE id=2 round=300 alive
+[idle] team=Team.A BUILDER id=56591859 round=300 alive
+Completed turn 400
+[idle] team=Team.A CORE id=1 round=400 alive
+[buildercrash] team=Team.B CORE id=2 round=400 alive
+[idle] team=Team.A BUILDER id=56591859 round=400 alive
+Completed turn 500
+[idle] team=Team.A CORE id=1 round=500 alive
+[buildercrash] team=Team.B CORE id=2 round=500 alive
+[idle] team=Team.A BUILDER id=56591859 round=500 alive
+Completed turn 600
+[idle] team=Team.A CORE id=1 round=600 alive
+[buildercrash] team=Team.B CORE id=2 round=600 alive
+[idle] team=Team.A BUILDER id=56591859 round=600 alive
+Completed turn 700
+[idle] team=Team.A CORE id=1 round=700 alive
+[buildercrash] team=Team.B CORE id=2 round=700 alive
+[idle] team=Team.A BUILDER id=56591859 round=700 alive
+Completed turn 800
+[idle] team=Team.A CORE id=1 round=800 alive
+[buildercrash] team=Team.B CORE id=2 round=800 alive
+[idle] team=Team.A BUILDER id=56591859 round=800 alive
+Completed turn 900
+[idle] team=Team.A CORE id=1 round=900 alive
+[buildercrash] team=Team.B CORE id=2 round=900 alive
+[idle] team=Team.A BUILDER id=56591859 round=900 alive
+Completed turn 1000
