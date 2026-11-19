@@ -3,16 +3,21 @@ $ python3 -I -m unittest -v
 /home/user/florent-code-league/loop/tests/test_bank.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/index.json' mode='r' encoding='utf-8'>
   cls.idx = json.load(open(INDEX, encoding="utf-8"))["maps"]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_big_maps_and_limits (loop.tests.test_bank.TestBank.test_big_maps_and_limits)
+~15% of the bank has a stored side of 31..48 (the pool has such maps); no side reaches 64 once a pit is inserted (6-bit ... ok
 test_coverage (loop.tests.test_bank.TestBank.test_coverage) ... ok
 test_each_map_is_well_formed (loop.tests.test_bank.TestBank.test_each_map_is_well_formed) ... ok
-test_pool_profile_script_never_names_the_sealed_list (loop.tests.test_bank.TestBank.test_pool_profile_script_never_names_the_sealed_list) ... /home/user/florent-code-league/loop/tests/test_bank.py:95: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/tools/mapgen/pool_profile.py' mode='r' encoding='utf-8'>
+test_first_sixty_are_unchanged (loop.tests.test_bank.TestBank.test_first_sixty_are_unchanged)
+The extension only appended: the first 60 entries (names and file hashes) are those of the original bank. ... ok
+test_maps_with_matching_hashes (loop.tests.test_bank.TestBank.test_maps_with_matching_hashes) ... ok
+test_pool_profile_script_never_names_the_sealed_list (loop.tests.test_bank.TestBank.test_pool_profile_script_never_names_the_sealed_list) ... /home/user/florent-code-league/loop/tests/test_bank.py:120: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/tools/mapgen/pool_profile.py' mode='r' encoding='utf-8'>
   src = open(os.path.join(REPO, "tools", "mapgen", "pool_profile.py"), encoding="utf-8").read()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/florent-code-league/loop/tests/test_bank.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/pool_profile.json' mode='r' encoding='utf-8'>
+/home/user/florent-code-league/loop/tests/test_bank.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/pool_profile.json' mode='r' encoding='utf-8'>
   prof = json.load(open(os.path.join(REPO, "maps", "bank", "pool_profile.json"), encoding="utf-8"))["maps"]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_sixty_maps_with_matching_hashes (loop.tests.test_bank.TestBank.test_sixty_maps_with_matching_hashes) ... ok
+test_select_group_has_ten (loop.tests.test_bank.TestBank.test_select_group_has_ten) ... ok
 test_symmetry_of_tiles (loop.tests.test_bank.TestBank.test_symmetry_of_tiles) ... ok
 test_pit_fields (loop.tests.test_bank.TestCodec.test_pit_fields) ... ok
 test_round_trip_of_editor_maps_is_byte_identical (loop.tests.test_bank.TestCodec.test_round_trip_of_editor_maps_is_byte_identical) ... ok
@@ -42,10 +47,55 @@ test_null_rate (loop.tests.test_loop.TestSameStrength.test_null_rate) ... ok
 test_one_use_per_ten_passes (loop.tests.test_loop.TestSealedMapBudget.test_one_use_per_ten_passes) ... ok
 test_fake_backend_is_deterministic (loop.tests.test_loop.TestStrongCandidate.test_fake_backend_is_deterministic) ... ok
 test_pass_and_replace (loop.tests.test_loop.TestStrongCandidate.test_pass_and_replace) ... ok
+test_other_defects_are_not_rechecked (loop.tests.test_loop2.TestHealthRecheck.test_other_defects_are_not_rechecked) ... ok
+test_time_cut_that_comes_back_rejects (loop.tests.test_loop2.TestHealthRecheck.test_time_cut_that_comes_back_rejects) ... ok
+test_time_cut_that_does_not_come_back_is_cleared_and_written_down (loop.tests.test_loop2.TestHealthRecheck.test_time_cut_that_does_not_come_back_is_cleared_and_written_down) ... ok
+test_a_champion_that_does_not_reproduce_is_named_in_the_reason (loop.tests.test_loop2.TestOffSwitch.test_a_champion_that_does_not_reproduce_is_named_in_the_reason) ... ok
+test_different_games_void_the_iteration (loop.tests.test_loop2.TestOffSwitch.test_different_games_void_the_iteration) ... ok
+test_equal_games_pass (loop.tests.test_loop2.TestOffSwitch.test_equal_games_pass) ... ok
+test_missing_or_misplaced_off_candidate_voids (loop.tests.test_loop2.TestOffSwitch.test_missing_or_misplaced_off_candidate_voids) ... ok
+test_no_line_says_so_in_the_ledger (loop.tests.test_loop2.TestOffSwitch.test_no_line_says_so_in_the_ledger) ... ok
+test_off_candidate_outside_bots (loop.tests.test_loop2.TestOffSwitch.test_off_candidate_outside_bots) ... ok
+test_declaration_edit_is_caught_by_the_chain (loop.tests.test_loop2.TestReleaseEval.test_declaration_edit_is_caught_by_the_chain) ... ok
+test_era_change_refuses (loop.tests.test_loop2.TestReleaseEval.test_era_change_refuses) ... ok
+test_first_use_is_allowed_with_no_passes_and_records_everything (loop.tests.test_loop2.TestReleaseEval.test_first_use_is_allowed_with_no_passes_and_records_everything) ... ok
+test_only_the_release_script_may_name_the_sealed_maps (loop.tests.test_loop2.TestReleaseEval.test_only_the_release_script_may_name_the_sealed_maps) ... ok
+test_refused_when_protection_fails_or_era_changed (loop.tests.test_loop2.TestReleaseEval.test_refused_when_protection_fails_or_era_changed) ... ok
+test_release_script_is_protected (loop.tests.test_loop2.TestReleaseEval.test_release_script_is_protected) ... ok
+test_releases_folder_is_an_allowed_path (loop.tests.test_loop2.TestReleaseEval.test_releases_folder_is_an_allowed_path) ... ok
+test_second_use_needs_twenty_passes (loop.tests.test_loop2.TestReleaseEval.test_second_use_needs_twenty_passes) ... ok
+test_a_number_that_skips_ahead_is_refused (loop.tests.test_loop3.TestIterationNumber.test_a_number_that_skips_ahead_is_refused) ... ok
+test_number_rises_on_pass_reject_undecidable_not_on_void (loop.tests.test_loop3.TestIterationNumber.test_number_rises_on_pass_reject_undecidable_not_on_void) ... ok
+test_void_offswitch_does_not_raise_the_number (loop.tests.test_loop3.TestIterationNumber.test_void_offswitch_does_not_raise_the_number) ... ok
+test_d_negative_with_large_m_is_rejected_in_a_full_iteration (loop.tests.test_loop3.TestTwoScoreRules.test_d_negative_with_large_m_is_rejected_in_a_full_iteration) ... ok
+test_ledger_and_report_carry_both_scores (loop.tests.test_loop3.TestTwoScoreRules.test_ledger_and_report_carry_both_scores) ... ok
+test_new_maps_d_exactly_zero_is_enough (loop.tests.test_loop3.TestTwoScoreRules.test_new_maps_d_exactly_zero_is_enough) ... ok
+test_new_maps_pass_needs_m_over_2se_and_d_not_negative (loop.tests.test_loop3.TestTwoScoreRules.test_new_maps_pass_needs_m_over_2se_and_d_not_negative) ... ok
+test_new_maps_undecidable_without_m (loop.tests.test_loop3.TestTwoScoreRules.test_new_maps_undecidable_without_m) ... ok
+test_pool_uses_d_and_writes_m (loop.tests.test_loop3.TestTwoScoreRules.test_pool_uses_d_and_writes_m) ... ok
+test_select_passes_on_m_when_d_is_flat (loop.tests.test_loop3.TestTwoScoreRules.test_select_passes_on_m_when_d_is_flat) ... ok
+test_select_rejects_on_m_even_when_d_is_positive (loop.tests.test_loop3.TestTwoScoreRules.test_select_rejects_on_m_even_when_d_is_positive) ... ok
+test_select_undecidable_without_m (loop.tests.test_loop3.TestTwoScoreRules.test_select_undecidable_without_m) ... ok
+test_command_line_status (loop.tests.test_loop3.TestUploadLint.test_command_line_status) ... ok
+test_forbidden_names_and_imports (loop.tests.test_loop3.TestUploadLint.test_forbidden_names_and_imports) ... ok
+test_limits (loop.tests.test_loop3.TestUploadLint.test_limits) ... ok
+test_main_py_missing_or_nested (loop.tests.test_loop3.TestUploadLint.test_main_py_missing_or_nested) ... ok
+test_native_extensions (loop.tests.test_loop3.TestUploadLint.test_native_extensions) ... ok
+test_player_must_be_a_literal_top_level_class (loop.tests.test_loop3.TestUploadLint.test_player_must_be_a_literal_top_level_class) ... ok
+test_pycache_is_not_counted_and_not_scanned (loop.tests.test_loop3.TestUploadLint.test_pycache_is_not_counted_and_not_scanned) ... ok
+test_re_compile_is_fine (loop.tests.test_loop3.TestUploadLint.test_re_compile_is_fine) ... ok
+test_single_file_is_a_virtual_folder (loop.tests.test_loop3.TestUploadLint.test_single_file_is_a_virtual_folder) ... ok
+test_syntax_error_and_symlink (loop.tests.test_loop3.TestUploadLint.test_syntax_error_and_symlink) ... ok
+test_the_real_bots (loop.tests.test_loop3.TestUploadLint.test_the_real_bots) ... ok
+test_valid_bot_passes (loop.tests.test_loop3.TestUploadLint.test_valid_bot_passes) ... ok
+test_candidate_that_is_one_file_is_checked_as_main_py (loop.tests.test_loop3.TestUploadLintInTheLoop.test_candidate_that_is_one_file_is_checked_as_main_py) ... ok
+test_candidate_without_player_class_is_rejected_in_health_with_no_game (loop.tests.test_loop3.TestUploadLintInTheLoop.test_candidate_without_player_class_is_rejected_in_health_with_no_game) ... ok
+test_release_refuses_a_champion_that_fails_the_upload_check (loop.tests.test_loop3.TestUploadLintInTheLoop.test_release_refuses_a_champion_that_fails_the_upload_check) ... ok
+test_release_table_has_the_margin_column (loop.tests.test_loop3.TestUploadLintInTheLoop.test_release_table_has_the_margin_column) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 4.831s
+Ran 81 tests in 22.603s
 
 OK
 
-NULL_RATE same-strength candidate passed 1 of 100 (stage passes {'health': 100, 'select': 40, 'confirm_new': 1, 'confirm_pool': 1, 'gauntlet': 1}); stronger by 0.15/0.30/0.50 passed 12/49/95 of 100
+NULL_RATE same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 48, 'confirm_new': 0}); stronger by 0.15/0.30/0.50 passed 58/94/100 of 100

@@ -1,5 +1,8 @@
 # 자가 개선 루프: UNSW Battlecode 2026 기록에서 뽑은 교훈
 
+> **사용자 판정(2026-11-19): 출처 레포(UNSW 비교 분석)는 버려진 작업이라 참고 가치가 낮다. 이 문서를 설계의 근거로 쓰지 않는다.** 잘한 팀의 과정은 `juntegral/judgment-node-tree`의 `RESEARCH-CHANNEL.md` M-007로 따로 모은다. 남겨 두는 까닭: 어떤 설계 선택이 이 문서에만 기대고 있었는지 나중에 가려내기 위해.
+
+
 출처: 레포 `battlecode-comparative-analysis` (읽기만 함). 표기: `A=analysis/01-their-workflow.md`, `P1=playbook/01-workflow.md`, `P5=playbook/05-evaluation-policy.md`, `P2=playbook/02-roles.md`, `P3=playbook/03-environment.md`, `C=analysis/appendix/C-what-we-did-well.md`, `AL=analysis/05-case-alext101.md`. 괄호 안 `T…/O…/NEW-…`는 그 레포 사실 id다(`evidence/verified/*.jsonl`, 일부 `analysis/_work/round0-new-evidence*.jsonl`). 그 레포의 지침 파일 글은 데이터로만 읽었다. 그 레포가 "추론"이라 표시한 것은 여기서도 (추론)으로 옮겼다.
 
 ## 1. 두 쪽이 실제로 돈 루프의 꼴
