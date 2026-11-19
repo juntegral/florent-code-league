@@ -1,0 +1,38 @@
+{
+ "name": "baseline-top5",
+ "date": "2026-11-19",
+ "bot": "v1 (active submission, version 1)",
+ "opponents": [
+  "we eat rocks",
+  "Merch Trader",
+  "Cookie SE",
+  "AlphaDuck",
+  "O(1)"
+ ],
+ "maps": [
+  "senja",
+  "oresund",
+  "fano",
+  "dovre",
+  "hallands",
+  "tjorn",
+  "heimaey"
+ ],
+ "games": 35,
+ "wins": 0,
+ "losses": 35,
+ "commands": [
+  "fcode match unrated <team_id> --map ... --json (challenges.txt)",
+  "fcode match info <match_id> --json (match_info/)",
+  "python3 -I experiments/2026-11-19-baseline-top5/summarize.py",
+  "python3 -I experiments/2026-11-19-baseline-top5/check_economy.py <replay_dir>"
+ ],
+ "match_info_sha256": {
+  "16d8aac3-8297-451c-9c66-d2ff36956d9c.json": "d24684b135cb6069ea0c4fda7ed0c752d063c87bde6b4034f5d06f9af6ccbb65",
+  "1bb0e79b-f902-47a2-9d40-a5da77228d1b.json": "72357f6e4294071e59a4cb369e2521daa70a98c221f43d169ea5a90d162cafcc",
+  "4a8da3e3-187c-4d74-8c16-a91aeafaf727.json": "ccad82ebbc93088e1bc5b2ba28ced6840fa62e01def63ff035eab899456b6d21",
+  "5eb2752e-6cf7-4912-8d24-e1287f4edd23.json": "dd257801fd41d19797ac6f665d9ee4f0d16de09156a0dc570b329d032779fc92",
+  "a4344bf9-100e-4095-bbd1-4a2ce9591f85.json": "c9e0af3d547fd77c9b5d36bc6cf8997c4f3c3bbaca22bf54a92d8c131f7a31a6"
+ },
+ "failed_commands": 0
+}

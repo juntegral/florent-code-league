@@ -1,0 +1,56 @@
+Cookie SE     match=16d8aac3 us=B result 0-7
+   g1 senja     L core_destroyed      turns= 172 our_built={} their_built={'spike': 13, 'sentinel': 1}
+   g2 oresund   L titanium_collected  turns=1000 our_built={} their_built={}
+   g3 fano      L core_destroyed      turns= 167 our_built={} their_built={'spike': 11, 'sentinel': 2}
+   g4 dovre     L titanium_collected  turns=1000 our_built={} their_built={'spike': 20}
+   g5 hallands  L core_destroyed      turns= 291 our_built={} their_built={'spike': 19, 'sentinel': 2}
+   g6 tjorn     L core_destroyed      turns= 176 our_built={} their_built={'spike': 7, 'sentinel': 2}
+   g7 heimaey   L core_destroyed      turns= 165 our_built={} their_built={'spike': 11, 'sentinel': 2}
+Merch Trader  match=1bb0e79b us=B result 0-7
+   g1 senja     L core_destroyed      turns= 267 our_built={} their_built={'spike': 7, 'launcher': 1, 'sentinel': 2}
+   g2 oresund   L titanium_collected  turns=1000 our_built={} their_built={}
+   g3 fano      L titanium_collected  turns=1000 our_built={} their_built={'spike': 12}
+   g4 dovre     L titanium_collected  turns=1000 our_built={} their_built={'spike': 11, 'launcher': 2}
+   g5 hallands  L core_destroyed      turns= 336 our_built={} their_built={'spike': 6, 'launcher': 2, 'sentinel': 2}
+   g6 tjorn     L titanium_collected  turns=1000 our_built={} their_built={'spike': 9, 'launcher': 1}
+   g7 heimaey   L titanium_collected  turns=1000 our_built={} their_built={'spike': 16, 'launcher': 1}
+AlphaDuck     match=4a8da3e3 us=A result 0-7
+   g1 senja     L core_destroyed      turns= 162 our_built={} their_built={'spike': 9, 'gunner': 4, 'sentinel': 1}
+   g2 oresund   L titanium_collected  turns=1000 our_built={} their_built={}
+   g3 fano      L core_destroyed      turns= 172 our_built={} their_built={'spike': 9, 'gunner': 1, 'sentinel': 1}
+   g4 dovre     L core_destroyed      turns= 286 our_built={} their_built={'spike': 5, 'gunner': 2}
+   g5 hallands  L core_destroyed      turns= 480 our_built={} their_built={'spike': 27, 'gunner': 2}
+   g6 tjorn     L core_destroyed      turns= 227 our_built={} their_built={'spike': 11, 'gunner': 1, 'sentinel': 1}
+   g7 heimaey   L core_destroyed      turns= 143 our_built={} their_built={'spike': 9, 'gunner': 1, 'sentinel': 2}
+we eat rocks  match=5eb2752e us=B result 0-7
+   g1 senja     L core_destroyed      turns= 182 our_built={} their_built={'spike': 9, 'launcher': 2, 'sentinel': 4}
+   g2 oresund   L titanium_collected  turns=1000 our_built={} their_built={}
+   g3 fano      L core_destroyed      turns= 152 our_built={} their_built={'spike': 11, 'launcher': 1, 'sentinel': 3}
+   g4 dovre     L core_destroyed      turns= 242 our_built={} their_built={'spike': 10, 'launcher': 4, 'sentinel': 3}
+   g5 hallands  L titanium_collected  turns=1000 our_built={} their_built={'spike': 21, 'launcher': 2}
+   g6 tjorn     L core_destroyed      turns= 156 our_built={} their_built={'spike': 5, 'launcher': 2, 'sentinel': 2}
+   g7 heimaey   L core_destroyed      turns= 198 our_built={} their_built={'spike': 15, 'launcher': 2, 'sentinel': 5}
+O(1)          match=a4344bf9 us=A result 0-7
+   g1 senja     L core_destroyed      turns= 316 our_built={} their_built={'spike': 17, 'gunner': 3}
+   g2 oresund   L titanium_collected  turns=1000 our_built={} their_built={}
+   g3 fano      L core_destroyed      turns= 171 our_built={} their_built={'spike': 12, 'gunner': 2, 'sentinel': 2}
+   g4 dovre     L titanium_collected  turns=1000 our_built={} their_built={'spike': 25, 'gunner': 2}
+   g5 hallands  L core_destroyed      turns= 753 our_built={} their_built={'spike': 33, 'gunner': 3}
+   g6 tjorn     L core_destroyed      turns= 189 our_built={} their_built={'spike': 4, 'gunner': 3, 'sentinel': 2}
+   g7 heimaey   L core_destroyed      turns= 308 our_built={} their_built={'spike': 21, 'gunner': 1}
+games=35 wins=0 losses=35
+win conditions: {'core_destroyed': 23, 'titanium_collected': 12}
+core_destroyed end rounds: n=23 min=143 median=189 max=753
+turret counts are totals BUILT over the game (match info turretsA/B; equal to the decoder's result.built in 70/70 team-games, see check_economy.py)
+games where we built >=1 turret: 0
+opponent spike   : games with >=1: 30/35  range when present: 4-33
+opponent sentinel: games with >=1: 18/35  range when present: 1-5
+opponent gunner  : games with >=1: 12/35  range when present: 1-4
+opponent launcher: games with >=1: 11/35  range when present: 1-4
+map dovre     conds=['core_destroyed', 'titanium_collected'] opp_turrets_built=[20, 13, 7, 17, 27]
+map fano      conds=['core_destroyed', 'titanium_collected'] opp_turrets_built=[13, 12, 11, 15, 16]
+map hallands  conds=['core_destroyed', 'titanium_collected'] opp_turrets_built=[21, 10, 29, 23, 36]
+map heimaey   conds=['core_destroyed', 'titanium_collected'] opp_turrets_built=[13, 17, 12, 22, 22]
+map oresund   conds=['titanium_collected'] opp_turrets_built=[0, 0, 0, 0, 0]
+map senja     conds=['core_destroyed'] opp_turrets_built=[14, 10, 14, 15, 20]
+map tjorn     conds=['core_destroyed', 'titanium_collected'] opp_turrets_built=[9, 10, 13, 9, 9]
