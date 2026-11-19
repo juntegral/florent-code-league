@@ -1,0 +1,2 @@
+# 고친 v1(좌표를 5비트로 싸던 결함 수정 뒤)로 같은 경주를 다시. 풀의 확인용 맵은 결함을 찾는 데 한 번 쓰였다(inari). --tle 10, 맵 단위 통계, workers 3.
+$ python3 -I harness/core/run_race.py race --backend command --backend-config harness/florent.pool.json --budget tle10 --base bots/starter --candidates experiments/2026-11-19-pool-v1b/candidates.json --config experiments/2026-11-19-pool-v1b/race_config.json --cluster-stats --workers 3 --out experiments/2026-11-19-pool-v1b/race
