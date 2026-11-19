@@ -6,7 +6,7 @@ platform's rate limit, and the paired comparison of two of our submission versio
 
 Usage:
   python3 -I ops/challenge.py plan SET                 what `run SET` would send now (reads the platform, sends nothing)
-  python3 -I ops/challenge.py run SET [--max N]        send the set's challenges that our active version has not played yet,
+  python3 -I ops/challenge.py run SET [--max N] [--repeat K]  send the set's challenges our active version has played fewer than K times (default 1),
                                                        at most the free slots of the current rate window
   python3 -I ops/challenge.py collect                  fetch results of logged challenges; titanium of undecided games from replays
   python3 -I ops/challenge.py compare A B [--set SET]  paired table, our version B against version A; prints the K10 verdict
@@ -208,12 +208,15 @@ class Ops:
         return len(used)
 
     # ------------------------------------------------------------ plan / run
-    def pending(self, name, entries, version):
+    def pending(self, name, entries, version, repeat=1):
+        """Entries our `version` has played fewer than `repeat` times (a replicate run uses --repeat 2, 3, ...)."""
         # the opponent submission a logged challenge played: its pin, or (unpinned) the submission of that very match
-        done = {(r.get("team_id"), r.get("pin_match") or r.get("match_id"), tuple(r.get("maps", [])))
-                for r in read_jsonl(self.log_path)
-                if r.get("outcome") == "sent" and r.get("our_version_at_send") == version}
-        return [e for e in entries if (e["team_id"], e.get("pin_match"), tuple(e["maps"])) not in done]
+        done = {}
+        for r in read_jsonl(self.log_path):
+            if r.get("outcome") == "sent" and r.get("our_version_at_send") == version:
+                k = (r.get("team_id"), r.get("pin_match") or r.get("match_id"), tuple(r.get("maps", [])))
+                done[k] = done.get(k, 0) + 1
+        return [e for e in entries if done.get((e["team_id"], e.get("pin_match"), tuple(e["maps"])), 0) < repeat]
 
     def command(self, e):
         args = ["match", "unrated", e["team_id"]]
@@ -223,24 +226,24 @@ class Ops:
             args += ["--map", m]
         return args
 
-    def plan(self, name):
+    def plan(self, name, repeat=1):
         entries = self.get_set(name)
         version = self.active_version()
         now = now_utc()
         used = self.window_used(now, self.server_recent())
-        todo = self.pending(name, entries, version)
+        todo = self.pending(name, entries, version, repeat)
         print("set %s: %d entries, %d not yet played by our active version %s; rate window %d/%d used" % (
             name, len(entries), len(todo), version, used, WINDOW_N))
         for e in todo:
             print("  fcode " + " ".join(self.command(e)) + "   # " + e.get("team", ""))
         return todo
 
-    def run(self, name, max_n=None):
+    def run(self, name, max_n=None, repeat=1):
         entries = self.get_set(name)
         version = self.active_version()
         now = now_utc()
         free = WINDOW_N - self.window_used(now, self.server_recent())
-        todo = self.pending(name, entries, version)
+        todo = self.pending(name, entries, version, repeat)
         n = min(len(todo), max(0, free), max_n if max_n is not None else WINDOW_N)
         print("set %s: %d to play for our version %s, %d free slots, sending %d" % (name, len(todo), version, max(0, free), n))
         sent = 0
@@ -451,9 +454,11 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("plan")
     a.add_argument("set")
+    a.add_argument("--repeat", type=int, default=1)
     a = sub.add_parser("run")
     a.add_argument("set")
     a.add_argument("--max", type=int, default=None)
+    a.add_argument("--repeat", type=int, default=1, help="play each entry until our version has played it this many times")
     sub.add_parser("collect")
     a = sub.add_parser("compare")
     a.add_argument("a", type=int)
@@ -462,9 +467,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     ops = Ops()
     if args.cmd == "plan":
-        ops.plan(args.set)
+        ops.plan(args.set, args.repeat)
     elif args.cmd == "run":
-        ops.run(args.set, args.max)
+        ops.run(args.set, args.max, args.repeat)
     elif args.cmd == "collect":
         ops.collect()
     else:

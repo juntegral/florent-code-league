@@ -188,6 +188,8 @@ class TestRun(Base):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("6 not yet played", r.stdout)
         self.assertNotIn("unrated t0 ", r.stdout)
+        r = self.run_cli("plan", "s", "--repeat", "2")
+        self.assertIn("7 not yet played", r.stdout)
 
 
 class TestRefusals(unittest.TestCase):
