@@ -5,3 +5,7 @@ $ .venv/bin/fcode submission list --json   (요약)
 2 ready True
 1 ready False
 # 관측: 새 업로드는 검증이 끝나면 곧바로 활성이 된다(activate를 부르지 않았다). 규칙 문서는 이를 분명히 적지 않는다(docs/florent-docs.md:141-143).
+$ python3 -I ops/challenge.py compare 1 2 [--set top5|mid4]   -> compare_top5.txt (pass), compare_mid4.txt (fail: dm), compare_all.txt (fail: dm +0.0031 not above 2 SE 0.0426)
+$ .venv/bin/fcode submission activate 1 --json
+{"version": 1, "activated": true, "already_active": false}
+# v2가 활성이던 때: 약 21:00–21:25 UTC.

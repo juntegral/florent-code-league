@@ -1,0 +1,44 @@
+compare: our version 2 (B) against 1 (A) on set top5; 35 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  AlphaDuck      dovre      0.00  0.00  +0.133  A/A
+  AlphaDuck      fano       0.00  0.00  +0.000  A/A
+  AlphaDuck      hallands   0.00  0.00  +0.000  A/A
+  AlphaDuck      heimaey    0.00  0.00  +0.000  A/A
+  AlphaDuck      oresund    0.00  1.00  +0.133  A/A
+  AlphaDuck      senja      0.00  0.00  +0.000  A/A
+  AlphaDuck      tjorn      0.00  0.00  +0.011  A/A
+  Cookie SE      dovre      0.00  0.00  -0.110  B/B
+  Cookie SE      fano       0.00  0.00  +0.000  B/B
+  Cookie SE      hallands   0.00  0.00  +0.000  B/B
+  Cookie SE      heimaey    0.00  0.00  +0.000  B/B
+  Cookie SE      oresund    0.00  0.00  +0.130  B/B
+  Cookie SE      senja      0.00  0.00  +0.000  B/B
+  Cookie SE      tjorn      0.00  0.00  +0.000  B/B
+  Merch Trader   dovre      0.00  0.00  +0.008  B/A
+  Merch Trader   fano       0.00  0.00  -0.020  B/A
+  Merch Trader   hallands   0.00  0.00  +0.013  B/A
+  Merch Trader   heimaey    0.00  0.00  +0.000  B/A
+  Merch Trader   oresund    0.00  0.00  +0.131  B/A
+  Merch Trader   senja      0.00  0.00  +0.000  B/A
+  Merch Trader   tjorn      0.00  0.00  +0.018  B/A
+  O(1)           dovre      0.00  0.00  +0.073  A/B
+  O(1)           fano       0.00  0.00  +0.000  A/B
+  O(1)           hallands   0.00  0.00  +0.000  A/B
+  O(1)           heimaey    0.00  0.00  +0.000  A/B
+  O(1)           oresund    0.00  1.00  +0.132  A/B
+  O(1)           senja      0.00  0.00  +0.000  A/B
+  O(1)           tjorn      0.00  0.00  +0.000  A/B
+  we eat rocks   dovre      0.00  0.00  +0.000  B/A
+  we eat rocks   fano       0.00  0.00  +0.063  B/A
+  we eat rocks   hallands   0.00  0.00  -0.011  B/A
+  we eat rocks   heimaey    0.00  0.00  +0.000  B/A
+  we eat rocks   oresund    0.00  0.00  +0.130  B/A
+  we eat rocks   senja      0.00  0.00  +0.000  B/A
+  we eat rocks   tjorn      0.00  0.00  +0.000  B/A
+  dm mean +0.0238 SE 0.0095 (detectable ~0.0265) | dd mean +0.0571 SE 0.0398 | d pairs better 2 worse 0, sign test p=0.2500
+  opponent AlphaDuck      blocks 7  dd mean +0.143 SE 0.143
+  opponent Cookie SE      blocks 7  dd mean +0.000 SE 0.000
+  opponent Merch Trader   blocks 7  dd mean +0.000 SE 0.000
+  opponent O(1)           blocks 7  dd mean +0.143 SE 0.143
+  opponent we eat rocks   blocks 7  dd mean +0.000 SE 0.000
+verdict: pass

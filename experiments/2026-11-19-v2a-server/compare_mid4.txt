@@ -1,0 +1,36 @@
+compare: our version 2 (B) against 1 (A) on set mid4; 28 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  Innovex        dovre      1.00  1.00  -0.037  A/B
+  Innovex        fano       1.00  1.00  +0.001  A/B
+  Innovex        hallands   1.00  1.00  +0.204  A/B
+  Innovex        heimaey    1.00  1.00  -0.195  A/B
+  Innovex        oresund    1.00  1.00  -0.050  A/B
+  Innovex        senja      0.00  0.00  +0.498  A/B
+  Innovex        tjorn      1.00  1.00  +0.002  A/B
+  PromptNPray    dovre      1.00  1.00  -0.099  B/A
+  PromptNPray    fano       1.00  1.00  -0.001  B/A
+  PromptNPray    hallands   1.00  1.00  +0.141  B/A
+  PromptNPray    heimaey    1.00  1.00  +0.285  B/A
+  PromptNPray    oresund    0.00  1.00  +0.136  B/A
+  PromptNPray    senja      0.00  1.00  +0.053  B/A
+  PromptNPray    tjorn      1.00  1.00  -0.395  B/A
+  Tim Tam        dovre      1.00  1.00  +0.074  A/B
+  Tim Tam        fano       1.00  1.00  -0.032  A/B
+  Tim Tam        hallands   1.00  1.00  +0.106  A/B
+  Tim Tam        heimaey    1.00  0.00  -0.981  A/B
+  Tim Tam        oresund    1.00  1.00  -0.010  A/B
+  Tim Tam        senja      1.00  1.00  -0.012  A/B
+  Tim Tam        tjorn      1.00  1.00  -0.073  A/B
+  diverge        dovre      1.00  1.00  -0.068  A/A
+  diverge        fano       1.00  1.00  +0.000  A/A
+  diverge        hallands   1.00  1.00  -0.189  A/A
+  diverge        heimaey    1.00  1.00  +0.000  A/A
+  diverge        oresund    1.00  1.00  +0.000  A/A
+  diverge        senja      1.00  1.00  +0.000  A/A
+  diverge        tjorn      1.00  1.00  +0.000  A/A
+  dm mean -0.0229 SE 0.0464 (detectable ~0.1300) | dd mean +0.0357 SE 0.0626 | d pairs better 2 worse 1, sign test p=0.5000
+  opponent Innovex        blocks 7  dd mean +0.000 SE 0.000
+  opponent PromptNPray    blocks 7  dd mean +0.286 SE 0.184
+  opponent Tim Tam        blocks 7  dd mean -0.143 SE 0.143
+  opponent diverge        blocks 7  dd mean +0.000 SE 0.000
+verdict: fail (mean dm -0.0229 not above 2 SE = 0.0929)
