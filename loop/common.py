@@ -17,11 +17,14 @@ DEFAULTS = {
     "seeds_new": 2,
     "seeds_pool": 2,
     "seeds_gauntlet": 1,
-    "select_bank_max": 5,        # bank maps in the select bundle (next to the pool's five select maps)
+    "select_bank_max": 5,        # bank maps in the select bundle (next to the pool's five select maps); loop/config.json sets 10 for the real bank
     "bank_min_factor": 3,        # the loop stops when fresh unused maps < factor * n_new
     "axis_close_after": 8,       # consecutive non-passes that close an axis
     "max_consecutive_invalid": 3,
-    "seed_base": {"health": 500, "select": 1000, "new": 2000, "pool": 2300, "gauntlet": 2600},
+    "seed_base": {"health": 500, "select": 1000, "new": 2000, "pool": 2300, "gauntlet": 2600, "offswitch": 3000},
+    "offswitch_maps": 3,         # select maps on which the off-switch configuration is compared with the champion
+    "release_seeds": 4,          # seeds per sealed map in a release evaluation (5 maps x 4 seeds = 20 pairs per opponent)
+    "release_seed_base": 7000,
     "tle_over10_max": 0,         # health check: turns over 10 ms allowed
     "budget": "tle10",
     "gauntlet_uses": "select",   # the gauntlet runs on the select maps
@@ -30,7 +33,7 @@ STAGES = ("health", "select", "confirm_new", "confirm_pool", "gauntlet")
 ALLOWED_PREFIXES = ("bots/", "loop/proposals/", "loop/queue.md")      # what the proposer may change (docs/loop-v0.md 1.3 (가))
 # what the referee and the entry point write themselves; they are not the proposer's, but they are expected in the tree
 SELF_WRITTEN = ("loop/state.json", "loop/opponents.json", "loop/ledger.jsonl", "loop/STATUS.md", "loop/mistakes.md",
-                "loop/declarations/", "loop/runs/", "loop/reports/", "loop/ladder/")
+                "loop/declarations/", "loop/runs/", "loop/reports/", "loop/ladder/", "loop/releases/")
 
 
 class Paths:
@@ -50,6 +53,7 @@ class Paths:
         self.config = j("loop", "config.json")
         self.backend = j("loop", "backend.json")
         self.declarations = j("loop", "declarations")
+        self.releases = j("loop", "releases")
         self.runs = j("loop", "runs")
         self.reports = j("loop", "reports")
         self.proposals = j("loop", "proposals")
@@ -164,4 +168,10 @@ def ledger_verify(paths):
                 probs.append("declaration %s is missing" % e.get("id", e["n"]))
             elif sha_file(dp) != e["decl_sha256"]:
                 probs.append("declaration %s changed after it was declared" % e.get("id", e["n"]))
+        if e.get("event") == "release_declared":
+            dp = os.path.join(paths.releases, e["id"], "declaration.json")
+            if not os.path.exists(dp):
+                probs.append("release declaration %s is missing" % e["id"])
+            elif sha_file(dp) != e["decl_sha256"]:
+                probs.append("release declaration %s changed after it was declared" % e["id"])
     return probs

@@ -3,7 +3,7 @@ each map and plays it to the end. Writes the result into maps/bank/index.json ("
 The number of games is limited (--limit): maps are taken in an order that covers the kinds first (islands of every kind, then
 the extremes of size, walls, ore blocks, each symmetry), the rest stay "unchecked".
 
-  python3 -I tools/mapgen/check_bank.py --limit 14 [--counter-file F --game-cap N] [--dry]
+  python3 -I tools/mapgen/check_bank.py --limit 14 [--skip-checked] [--from-index N] [--counter-file F --game-cap N] [--dry]
 Prints one line per game: `$ command`, the result line, wall seconds."""
 import argparse
 import hashlib
@@ -39,6 +39,12 @@ def priority(maps):
         add(first_new([e for e in islands if c(e)]))
     for s in ("rot", "mx", "my"):
         add(first_new([e for e in islands if e["economy"] and e["sym"] == s]))
+    xl = sorted((e for e in maps if e["size_class"] == "xl"), key=key)         # sides 31..48 (like the pool's inari, dovre, hallands)
+    add(first_new([e for e in xl if not e["pit"] and e["wall_style"] == "heavy"]))
+    add(first_new([e for e in xl if e["pit"] and e["economy"]]))
+    add(first_new([e for e in xl if not e["pit"] and e["wall_style"] != "heavy"]))
+    add(first_new([e for e in xl if e["pit"] and not e["economy"]]))
+    add(first_new([e for e in maps if e["wall_style"] == "dense" and not e["pit"]]))
     whole = sorted((e for e in maps if not e["pit"]), key=key)
     area = lambda e: e["w"] * e["h"]   # noqa: E731
     add(min(whole, key=area))
@@ -57,9 +63,13 @@ def main():
     ap.add_argument("--counter-file")
     ap.add_argument("--game-cap", type=int)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--from-index", type=int, default=0, help="only maps whose number (bNN_ / bNNN_) is at least this")
+    ap.add_argument("--skip-checked", action="store_true", help="leave out maps whose check is already set (ok or fail)")
     a = ap.parse_args()
     doc = json.load(open(INDEX, encoding="utf-8"))
-    order = priority(doc["maps"])[:a.limit]
+    pool = [e for e in doc["maps"] if e.get("check", "unchecked") == "unchecked"] if a.skip_checked else doc["maps"]
+    pool = [e for e in pool if int(e["name"].split("/b")[1].split("_")[0]) >= a.from_index]
+    order = priority(pool)[:a.limit]
     if a.dry:
         for e in order:
             print(e["name"], e["w"], e["h"], e["sym"], e["pit"], e["economy"])

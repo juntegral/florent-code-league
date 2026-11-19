@@ -20,6 +20,7 @@ python3 -m venv .venv
 
 ## 상태 (2026-11-19)
 
-- CLI 2.6.0 설치, 시작 봇끼리의 로컬 대전이 개발용 맵 셋에서 돈다(`experiments/2026-11-19-setup/`).
-- 대회 맵 풀: 아직 없음(로그인 필요).
-- 하네스 핵심: judgment-node-tree에서 구현 중. 끝나면 `harness/core/`로 들여온다.
+- CLI 2.6.0, 대회 맵 풀 15개를 `maps/`에 받아 두었다(고르는 5, 확인용 5, 채점용 5: `harness/pool_split.json`).
+- 봇: `bots/v1`이 기준 챔피언이다(`docs/decisions.md`). 하네스 핵심은 `harness/core/`에 들어와 있다.
+- 개선 루프(`loop/`, 설계 `docs/loop-v0.md`): 심판·원장·보호 점검·맵 은행·출시 평가가 구현되어 있고 시험 `loop/tests/`가 돈다. 반복은 아직 한 번도 돌지 않았고 첫 출시 평가도 아직 하지 않았다.
+- 맵 은행: `maps/bank/` 320개(대회 맵의 크기·대칭·지형을 닮게 찍은 것, `tools/mapgen/gen_bank.py`). 한 변 31–48인 맵이 15%, 고르기 묶음 10개.

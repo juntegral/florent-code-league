@@ -39,28 +39,53 @@ class TestBank(unittest.TestCase):
     def setUpClass(cls):
         cls.idx = json.load(open(INDEX, encoding="utf-8"))["maps"]
 
-    def test_sixty_maps_with_matching_hashes(self):
-        self.assertEqual(len(self.idx), 60)
+    def test_maps_with_matching_hashes(self):
+        self.assertGreaterEqual(len(self.idx), 300)
         for e in self.idx:
             with open(os.path.join(REPO, e["file"]), "rb") as f:
                 self.assertEqual(hashlib.sha256(f.read()).hexdigest(), e["sha256"], e["name"])
-        self.assertEqual(len({e["name"] for e in self.idx}), 60)
+        self.assertEqual(len({e["name"] for e in self.idx}), len(self.idx))
+
+    def test_first_sixty_are_unchanged(self):
+        """The extension only appended: the first 60 entries (names and file hashes) are those of the original bank."""
+        first = sorted((e for e in self.idx if int(e["name"].split("/b")[1].split("_")[0]) < 60), key=lambda e: e["name"])
+        self.assertEqual(len(first), 60)
+        digest = hashlib.sha256("\n".join("%s %s" % (e["name"], e["sha256"]) for e in first).encode()).hexdigest()
+        self.assertEqual(digest, "a26a65699e3ea958cf2c338f9facaa7dae066273e70d845a31262cabb24b763c")
+
+    def test_big_maps_and_limits(self):
+        """~15% of the bank has a stored side of 31..48 (the pool has such maps); no side reaches 64 once a pit is inserted (6-bit
+        coordinates, docs/decisions.md)."""
+        xl = [e for e in self.idx if max(e["w"], e["h"]) >= 31]
+        self.assertTrue(0.13 <= len(xl) / len(self.idx) <= 0.17, len(xl) / len(self.idx))
+        self.assertTrue(all(e["size_class"] == "xl" for e in xl))
+        self.assertTrue(any(e["pit"] for e in xl) and any(not e["pit"] for e in xl))
+        for e in self.idx:
+            wid = e["pit"]["width"] if e["pit"] else 0
+            self.assertLess(max(e["w"] + (wid if e["pit"] and e["pit"]["axis"] == "x" else 0),
+                                e["h"] + (wid if e["pit"] and e["pit"]["axis"] == "y" else 0)), 64, e["name"])
+
+    def test_select_group_has_ten(self):
+        sel = [e for e in self.idx if e["group"] == "select"]
+        self.assertEqual(len(sel), 10)
+        self.assertTrue(any(e["size_class"] == "xl" for e in sel))
+        self.assertTrue(any(e["pit"] and e["economy"] for e in sel))
 
     def test_coverage(self):
         sizes = [(e["w"], e["h"]) for e in self.idx]
-        self.assertEqual((min(w for w, _ in sizes), max(w for w, _ in sizes)), (8, 30))
-        self.assertEqual((min(h for _, h in sizes), max(h for _, h in sizes)), (8, 30))
+        self.assertEqual((min(w for w, _ in sizes), max(w for w, _ in sizes)), (8, 48))
+        self.assertEqual((min(h for _, h in sizes), max(h for _, h in sizes)), (8, 36))
         self.assertGreaterEqual(sum(1 for w, h in sizes if w != h), 15)
         self.assertEqual(set(e["sym"] for e in self.idx), {"rot", "mx", "my"})
         self.assertTrue(all(c >= 15 for c in collections.Counter(e["sym"] for e in self.idx).values()))
-        self.assertEqual(set(e["wall_style"] for e in self.idx), {"none", "sparse", "medium", "heavy"})
-        self.assertEqual(set(e["size_class"] for e in self.idx), {"small", "mid", "large"})
+        self.assertEqual(set(e["wall_style"] for e in self.idx), {"none", "sparse", "medium", "dense", "heavy"})
+        self.assertEqual(set(e["size_class"] for e in self.idx), {"small", "mid", "large", "xl"})
         islands = [e for e in self.idx if e["pit"]]
         self.assertGreaterEqual(len(islands), 10)
         self.assertGreaterEqual(sum(1 for e in islands if e["economy"]), 6)
         self.assertGreaterEqual(sum(1 for e in islands if not e["economy"]), 3)
         self.assertTrue(any(e["pit"]["width"] <= 2 for e in islands) and any(e["pit"]["width"] > 2 for e in islands))
-        self.assertEqual(collections.Counter(e["group"] for e in self.idx), {"fresh": 55, "select": 5})
+        self.assertEqual(collections.Counter(e["group"] for e in self.idx), {"fresh": len(self.idx) - 10, "select": 10})
 
     def test_each_map_is_well_formed(self):
         for e in self.idx:

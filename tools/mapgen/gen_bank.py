@@ -1,4 +1,5 @@
-"""Map bank generator: 60 maps in maps/bank/ for the improvement loop (docs/loop-v0.md section 2).
+"""Map bank generator: maps in maps/bank/ for the improvement loop (docs/loop-v0.md section 2). The first 60 (b00..b59) come from
+`build_base`; `extend` adds more (b060.., GEN_SEED_EXT) up to N_TOTAL without touching the first 60 files or index entries.
 
 Why: the loop needs maps nobody tuned on. The competition pool has 15 maps, five of them sealed, so the bank imitates the
 pool's *kinds* (profile of the ten pool maps that are not sealed, maps/bank/pool_profile.json: sizes, symmetry, wall and ore
@@ -12,7 +13,13 @@ the tile grid is unchanged and `pit` = (axis, at = half the board, width); the e
 
 Deterministic: random.Random(GEN_SEED). Maps that fail the checks (every ore and, on a whole board, the enemy core reachable on
 foot) are redrawn.
-Usage:  python3 -I tools/mapgen/gen_bank.py            (writes maps/bank/*.map26, maps/bank/index.json, tools/mapgen/bank_ascii/)
+Extension (b060..): the pool profile has mostly large maps, rot symmetry, wall densities up to 0.45, two pit maps (both economy) and
+three maps with a side of 31..38 (one of them, inari, is 38x24 stored, 44x24 once the 6-wide pit is inserted). So the extension has
+~15% maps with a stored side of 31..48 ("xl"), ~70% of the rest large (22..30), rot 50% / mx 30% / my 20%, a "dense" wall style
+(0.20) next to the old four, ~20% pit maps (80% of them economy mode), and five more maps join the select group (hash rule inside
+five kinds that mimic the pool's kinds). Stored side + pit width stays below 64 (the bots' coordinates are 6 bits, docs/decisions.md).
+Usage:  python3 -I tools/mapgen/gen_bank.py            (writes maps/bank/*.map26, maps/bank/index.json, tools/mapgen/bank_ascii/;
+                                                        an index with 60 maps is extended to N_TOTAL, one with N_TOTAL is left alone)
 """
 import hashlib
 import json
@@ -27,7 +34,9 @@ sys.path.insert(0, HERE)
 import mapcodec as mc  # noqa: E402
 
 GEN_SEED = 20261120
+GEN_SEED_EXT = 20261121
 N_MAPS = 60
+N_TOTAL = 320
 N_SELECT_GROUP = 5          # the part of the bank that starts as the "select" bundle (chosen by a hash rule, not by content)
 BANK_DIR = os.path.join(ROOT, "maps", "bank")
 ASCII_DIR = os.path.join(HERE, "bank_ascii")
@@ -37,7 +46,7 @@ SIZES_MID = [(14, 14), (16, 16), (18, 18), (20, 20), (16, 22), (22, 16), (18, 24
 SIZES_LARGE = [(22, 22), (24, 24), (26, 26), (28, 28), (30, 30), (30, 20), (20, 30), (28, 22), (26, 18)]
 SYMS = ["rot", "mx", "my"]
 SYM_CODE = {"rot": 0, "mx": 1, "my": 2}
-WALL_STYLES = {"none": 0.0, "sparse": 0.04, "medium": 0.10, "heavy": 0.40}   # share of the board (before mirroring)
+WALL_STYLES = {"none": 0.0, "sparse": 0.04, "medium": 0.10, "dense": 0.20, "heavy": 0.40}   # share of the board (before mirroring)
 ORE_FRACS = [0.025, 0.035, 0.045, 0.055]
 
 
@@ -134,12 +143,16 @@ def make(rng, r):
         return None
     ti, vo = set(), set()
     if r["blocks"]:       # ore in blocks of 2 to 6 tiles, like the pool's inari
+        free_set, guard = set(free), 0
         while len(ti) < n_ti:
             x, y = rng.choice(free)
             bw, bh = rng.choice([(2, 1), (2, 2), (3, 1), (5, 2)])
             cells = [(x + i, y + j) for i in range(bw) for j in range(bh)]
-            if all(c in set(free) and c not in walls for c in cells):
+            if all(c in free_set and c not in walls for c in cells):
                 ti.update(cells)
+            guard += 1
+            if guard > 20000:
+                return None
     else:
         ti = set(rng.sample(free, n_ti))
 
@@ -192,10 +205,40 @@ def make(rng, r):
 
 def size_class(w, h):
     a = max(w, h)
-    return "small" if a <= 12 else ("mid" if a <= 20 else "large")
+    return "small" if a <= 12 else ("mid" if a <= 20 else ("large" if a <= 30 else "xl"))
 
 
-def main():
+def _entry(name, r, m, data, prof):
+    w, h = r["size"]
+    return {"name": "bank/" + name, "file": "maps/bank/%s.map26" % name, "w": w, "h": h, "sym": r["sym"],
+            "size_class": size_class(w, h), "wall_style": r["wall"], "walls": prof["walls"], "wall_frac": prof["wall_frac"],
+            "ti": prof["ti"], "volt": prof["volt"], "ore_blocks": bool(r["blocks"]), "pit": m["pit"],
+            "economy": bool(r["economy"]), "sha256": hashlib.sha256(data).hexdigest(), "check": "unchecked"}
+
+
+def _write_map(name, m):
+    data = mc.encode(m)
+    with open(os.path.join(BANK_DIR, name + ".map26"), "wb") as f:
+        f.write(data)
+    with open(os.path.join(ASCII_DIR, name + ".txt"), "w") as f:
+        f.write("\n".join(m["ascii"]) + "\n")
+    return data, mc.profile(mc.decode(data))
+
+
+def _write_index(index, split_rule):
+    doc = {"generator": "tools/mapgen/gen_bank.py", "gen_seed": GEN_SEED, "split_rule": split_rule, "maps": index}
+    if len(index) > N_MAPS:
+        doc["gen_seed_ext"] = GEN_SEED_EXT
+    with open(os.path.join(BANK_DIR, "index.json"), "w") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+BASE_SPLIT_RULE = "sorted by sha256('florent-bank-split-v1:'+name); first %d are the select group, the rest are fresh" % N_SELECT_GROUP
+EXT_SPLIT_RULE = BASE_SPLIT_RULE + "; b060.. extension: five more select maps, the hash-first map (sha256('florent-bank-split-v2:'+name)) of each of five pool-like kinds, see select_kinds() in gen_bank.py"
+
+
+def build_base():
     rng = random.Random(GEN_SEED)
     os.makedirs(BANK_DIR, exist_ok=True)
     os.makedirs(ASCII_DIR, exist_ok=True)
@@ -214,30 +257,121 @@ def main():
         name = "b%02d_%s_%dx%d%s" % (k, r["sym"], w, h, tag)
         assert name not in names
         names.add(name)
-        data = mc.encode(m)
-        path = os.path.join(BANK_DIR, name + ".map26")
-        with open(path, "wb") as f:
-            f.write(data)
-        with open(os.path.join(ASCII_DIR, name + ".txt"), "w") as f:
-            f.write("\n".join(m["ascii"]) + "\n")
-        prof = mc.profile(mc.decode(data))
-        index.append({"name": "bank/" + name, "file": "maps/bank/%s.map26" % name, "w": w, "h": h, "sym": r["sym"],
-                      "size_class": size_class(w, h), "wall_style": r["wall"], "walls": prof["walls"], "wall_frac": prof["wall_frac"],
-                      "ti": prof["ti"], "volt": prof["volt"], "ore_blocks": bool(r["blocks"]), "pit": m["pit"],
-                      "economy": bool(r["economy"]), "sha256": hashlib.sha256(data).hexdigest(), "check": "unchecked"})
+        data, prof = _write_map(name, m)
+        index.append(_entry(name, r, m, data, prof))
     # the select bundle: first N by a hash rule that does not look at content (same idea as harness/pool_split.json)
     order = sorted(index, key=lambda e: hashlib.sha256(("florent-bank-split-v1:" + e["name"]).encode()).hexdigest())
     sel = {e["name"] for e in order[:N_SELECT_GROUP]}
     for e in index:
         e["group"] = "select" if e["name"] in sel else "fresh"
     index.sort(key=lambda e: e["name"])
-    doc = {"generator": "tools/mapgen/gen_bank.py", "gen_seed": GEN_SEED,
-           "split_rule": "sorted by sha256('florent-bank-split-v1:'+name); first %d are the select group, the rest are fresh" % N_SELECT_GROUP,
-           "maps": index}
-    with open(os.path.join(BANK_DIR, "index.json"), "w") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    _write_index(index, BASE_SPLIT_RULE)
     print(len(index), "maps written to", BANK_DIR)
+    return index
+
+
+XL_SIZES = [(32, 32), (34, 22), (36, 24), (38, 24), (40, 30), (44, 28), (32, 24), (48, 32), (36, 36), (31, 31), (33, 33), (31, 25),
+            (40, 40), (42, 26), (35, 27), (46, 30)]
+XL_PIT_SIZES = [(32, 24), (34, 22), (36, 24), (38, 24), (40, 30), (44, 28), (32, 32), (36, 36)]      # stored, even in the pit axis
+LARGE_EXT = SIZES_LARGE + [(22, 18), (26, 20), (28, 24), (24, 18), (30, 24), (26, 24), (30, 28), (23, 23), (25, 25), (27, 27)]
+SYM_W = (("rot", 50), ("mx", 30), ("my", 20))
+WALL_W_WHOLE = (("none", 6), ("sparse", 30), ("medium", 24), ("dense", 20), ("heavy", 20))
+WALL_W_PIT = (("none", 40), ("sparse", 30), ("medium", 20), ("dense", 10))
+N_XL_WHOLE, N_XL_ECO, N_PIT_ECO, N_PIT_STD = 38, 10, 32, 10
+
+
+def _wchoice(rng, pairs):
+    return rng.choices([a for a, _ in pairs], [b for _, b in pairs])[0]
+
+
+def ext_recipes(rng, n):
+    """n recipes of the extension, order shuffled. See the module docstring for the shares."""
+    rec = []
+    n_pit = N_XL_ECO + N_PIT_ECO + N_PIT_STD
+    n_whole = n - N_XL_WHOLE - n_pit
+    for i in range(N_XL_WHOLE):
+        rec.append(dict(size=rng.choice(XL_SIZES), sym=_wchoice(rng, SYM_W), pit=None, economy=False,
+                        wall=_wchoice(rng, WALL_W_WHOLE), ore_frac=rng.choice([0.035, 0.045, 0.055, 0.07]), blocks=rng.random() < 0.2))
+    for i in range(N_XL_ECO + N_PIT_ECO + N_PIT_STD):
+        xl, eco = i < N_XL_ECO, i < N_XL_ECO + N_PIT_ECO
+        sym = _wchoice(rng, SYM_W)
+        axis = "y" if sym == "my" else "x"
+        pool = XL_PIT_SIZES if xl else [s for s in SIZES_MID + LARGE_EXT]
+        size = rng.choice([s for s in pool if (s[1] if axis == "y" else s[0]) % 2 == 0 and max(s) <= (48 if xl else 30)])
+        width = rng.choice([4, 4, 6, 6, 3, 5]) if eco else rng.choice([1, 2, 4, 6])
+        rec.append(dict(size=size, sym=sym, pit=dict(width=width, axis=axis), economy=eco, wall=_wchoice(rng, WALL_W_PIT),
+                        ore_frac=rng.choice([0.05, 0.06, 0.08, 0.11]) if eco else rng.choice([0.04, 0.055, 0.07]), blocks=rng.random() < 0.3))
+    n_small, n_mid = round(n_whole * 0.08), round(n_whole * 0.22)
+    for i in range(n_whole):
+        pool = SIZES_SMALL if i < n_small else (SIZES_MID if i < n_small + n_mid else LARGE_EXT)
+        rec.append(dict(size=rng.choice(pool), sym=_wchoice(rng, SYM_W), pit=None, economy=False, wall=_wchoice(rng, WALL_W_WHOLE),
+                        ore_frac=rng.choice([0.035, 0.04, 0.05, 0.06]), blocks=rng.random() < 0.2))
+    rng.shuffle(rec)
+    return rec
+
+
+def select_kinds():
+    """Five kinds that mimic the pool's: a heavy-wall xl board (dovre, lofoten), an xl economy island (inari), a large mx board with
+    walls (tjorn), a large open rot board (hallands, samso), a large mx economy island (oresund). Each: (label, predicate)."""
+    return [("xl_heavy", lambda e: e["size_class"] == "xl" and not e["pit"] and e["wall_style"] == "heavy"),
+            ("xl_eco_island", lambda e: e["size_class"] == "xl" and e["pit"] and e["economy"]),
+            ("large_mx_walls", lambda e: e["size_class"] == "large" and not e["pit"] and e["sym"] == "mx" and e["wall_style"] in ("medium", "dense")),
+            ("large_rot_open", lambda e: e["size_class"] == "large" and not e["pit"] and e["sym"] == "rot" and e["wall_style"] in ("none", "sparse")),
+            ("large_mx_eco_island", lambda e: e["size_class"] == "large" and e["pit"] and e["economy"] and e["sym"] == "mx")]
+
+
+def extend(index):
+    rng = random.Random(GEN_SEED_EXT)
+    recs = ext_recipes(rng, N_TOTAL - len(index))
+    new, names = [], {e["name"] for e in index}
+    for j, r in enumerate(recs):
+        k = len(index) + j
+        m = None
+        for wall in (r["wall"], "dense", "medium"):       # a recipe that cannot be drawn (walls cut the ore off) gets lighter walls
+            r["wall"] = wall
+            for _ in range(500):
+                m = make(rng, r)
+                if m:
+                    break
+            if m:
+                break
+        if not m:
+            raise SystemExit("could not make extension recipe %d %r" % (k, r))
+        w, h = r["size"]
+        eff = max(w + (r["pit"]["width"] if r["pit"] and r["pit"]["axis"] == "x" else 0), h + (r["pit"]["width"] if r["pit"] and r["pit"]["axis"] == "y" else 0))
+        assert eff < 64, (k, r)
+        name = "b%03d_%s_%dx%d%s" % (k, r["sym"], w, h, "_isl" if r["pit"] else "")
+        assert name not in names
+        names.add(name)
+        data, prof = _write_map(name, m)
+        e = _entry(name, r, m, data, prof)
+        e["group"] = "fresh"
+        new.append(e)
+    key = lambda e: hashlib.sha256(("florent-bank-split-v2:" + e["name"]).encode()).hexdigest()   # noqa: E731
+    for label, pred in select_kinds():
+        cands = sorted((e for e in new if pred(e)), key=key)
+        if not cands:
+            raise SystemExit("no map of kind %s" % label)
+        cands[0]["group"] = "select"
+    index = index + new
+    _write_index(index, EXT_SPLIT_RULE)
+    print(len(new), "maps added;", len(index), "in the bank")
+    return index
+
+
+def main():
+    idx_path = os.path.join(BANK_DIR, "index.json")
+    if os.path.exists(idx_path):
+        index = json.load(open(idx_path, encoding="utf-8"))["maps"]
+    else:
+        index = build_base()
+    if len(index) >= N_TOTAL:
+        print("bank has %d maps; nothing to do" % len(index))
+        return
+    if len(index) != N_MAPS:
+        raise SystemExit("index has %d maps; expected %d (to extend) or >= %d" % (len(index), N_MAPS, N_TOTAL))
+    os.makedirs(ASCII_DIR, exist_ok=True)
+    extend(index)
 
 
 if __name__ == "__main__":

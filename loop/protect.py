@@ -18,7 +18,7 @@ if __package__ in (None, ""):
 from loop import common  # noqa: E402
 
 PROTECTED_GLOBS = ["loop/referee.py", "loop/run_iteration.py", "loop/common.py", "loop/backends.py", "loop/protect.py",
-                   "loop/bank.py", "loop/backend.json", "loop/config.json", "loop/smoke.json", "loop/PROTOCOL.md", "harness/core/*.py", "harness/core/backends/*.py",
+                   "loop/bank.py", "loop/release_eval.py", "loop/backend.json", "loop/config.json", "loop/smoke.json", "loop/PROTOCOL.md", "harness/core/*.py", "harness/core/backends/*.py",
                    "harness/pool_split.json", "maps/bank/index.json", "tools/mapgen/mapcodec.py"]
 TEXT_EXT = (".py", ".json", ".md", ".txt", ".toml", ".cfg", ".yaml", ".yml", ".jsonl", ".sh")
 
@@ -114,7 +114,8 @@ def score_names(paths):
 
 
 def scan_score_names(paths, extra_files=()):
-    """Names of the sealed score maps in loop/runs/, loop/declarations/, loop/proposals/, bots/ (text files) and `extra_files`.
+    """Names of the sealed score maps in loop/runs/, loop/declarations/, loop/proposals/, bots/, the text files directly in loop/
+(release_eval.py excepted: it is the one script that reads the sealed maps) and `extra_files`.
     The report never prints a name: it says which file and which number in the list."""
     names = score_names(paths)
     pat = [re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(n), re.I) for n in names]
@@ -126,6 +127,12 @@ def scan_score_names(paths, extra_files=()):
             for fn in fns:
                 if fn.endswith(TEXT_EXT):
                     targets.append(os.path.join(dp, fn))
+    # the loop's own top-level files; release_eval.py is the one script that may use the sealed maps, so it is left out
+    ldir = os.path.join(paths.root, "loop")
+    if os.path.isdir(ldir):
+        for fn in sorted(os.listdir(ldir)):
+            if fn.endswith(TEXT_EXT) and fn != "release_eval.py" and os.path.isfile(os.path.join(ldir, fn)):
+                targets.append(os.path.join(ldir, fn))
     targets += [os.path.join(paths.root, f) for f in extra_files]
     probs = []
     for fp in targets:

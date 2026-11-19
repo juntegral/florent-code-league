@@ -9,11 +9,19 @@ Stages, in order (a stage that fails ends the iteration unless `continue_on_fail
   (ra) confirmation     -- on N_new bank maps never used before: cluster mean > 2 SE. On the pool's confirm maps: mean >= 0.
   (ma) gauntlet         -- per opponent, on the same maps: candidate's result minus champion's result, mean over maps;
                            below -2 SE => reject
+Health check: a game flagged only for turns over 10 ms is played once more, alone (the health stage runs one process at a time),
+and rejects only if the time cut shows again (a loaded machine is not a defect); the second run is written to the ledger.
+Off-switch check (docs/loop-v0.md 1.1, lesson 8): when the proposal has an `off_candidate: <path>` line, the configuration with the
+switch off and the champion each play the champion (seat A, three select maps, one seed); winner and titanium collected must be
+equal, else the iteration is void. The opponent is the champion because the start bot draws unseeded random numbers (the same game
+gives other results, docs/design-v0.md 18) while the champion against itself repeats exactly (measured: 3 runs each on 3 maps). No line: the ledger says "끈 스위치 점검 없음".
 Verdicts: pass / reject / undecidable (too few valid pairs or fewer than 2 map clusters); every stage prints the smallest
 difference it could detect (2.8 x SE). Games go through harness/core race.score with --cluster-stats semantics, so the unit of
 independence is the map. Standard library only."""
+import hashlib
 import json
 import os
+import re
 
 from loop import common, bank, protect
 from harness.core import race, stats
@@ -57,6 +65,31 @@ def stage_seeds(cfg, stage, n, spm):
     return [lo, lo + spm - 1]
 
 
+OFF_RE = re.compile(r"^[ \t]*off_candidate:[ \t]*(\S+)[ \t]*$", re.M)
+
+
+def off_candidate_line(paths, decl_id):
+    """The path in the proposal's `off_candidate:` line, or None (no proposal, or no such line)."""
+    p = os.path.join(paths.proposals, "%s.md" % decl_id)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        m = OFF_RE.search(f.read())
+    return m.group(1) if m else None
+
+
+def off_switch_plan(paths, cfg, ov, sel, champion, decl_id, c2, n):
+    path = ov.get("off_candidate") if "off_candidate" in ov else off_candidate_line(paths, decl_id)
+    if not path:
+        return None
+    k = int(ov.get("offswitch_maps", cfg["offswitch_maps"]))
+    maps = list(ov.get("offswitch_map_list") or sorted(sel, key=lambda m: hashlib.sha256(("florent-offswitch-v1:" + m).encode()).hexdigest())[:k])
+    full = os.path.join(paths.root, path)
+    return {"candidate": path, "candidate_sha256": common.sha_tree(full) if os.path.exists(full) else None, "maps": maps,
+            "seed": stage_seeds(c2, "offswitch", n, 1)[0], "opponent": champion,
+            "rule": "void if winner or titanium collected differs between the off-switch configuration and the champion"}
+
+
 def build_declaration(paths, cfg, state, opponents, n, candidate, axis, kind="iteration", overrides=None, decl_id=None):
     ov = overrides or {}
     sel = list(ov.get("select_maps") or bank.select_maps(paths, state, cfg))
@@ -70,6 +103,7 @@ def build_declaration(paths, cfg, state, opponents, n, candidate, axis, kind="it
 
     def sd(stage, spm_key, nn=n):
         return stage_seeds(c2, stage, nn, int(ov.get(spm_key, cfg[spm_key])))
+    off = off_switch_plan(paths, cfg, ov, sel, state["champion"], decl_id or "%03d" % n, c2, n)
     decl = {
         "schema": 1, "id": decl_id or "%03d" % n, "n": n, "kind": kind, "era": state["era"], "axis": axis,
         "candidate": candidate, "champion": state["champion"],
@@ -79,6 +113,7 @@ def build_declaration(paths, cfg, state, opponents, n, candidate, axis, kind="it
         "budget": cfg["budget"],
         "bank_fresh_unused_before": len(bank.fresh_unused(paths, state)),
         "min_detectable": "%.1f x SE per stage" % MDE_FACTOR,
+        "off_switch": off,
         "stages": {
             "health": {"maps": sel, "seats": ["A", "B"], "seed": sd("health", "seeds_select")[0], "opponent": state["champion"],
                        "tle_over10_max": cfg["tle_over10_max"], "rule": "reject if ti collected 0, buildings < 3, exception or time cut"},
@@ -123,6 +158,14 @@ def protection(paths, decl, state, smoke=False, changed="auto"):
         probs.append("declaration era differs from the state's era")
     if not smoke and not os.path.exists(os.path.join(paths.proposals, "%s.md" % decl["id"])):
         probs.append("loop/proposals/%s.md is missing" % decl["id"])
+    off = decl.get("off_switch")
+    if off:
+        if not off["candidate"].startswith("bots/") or ".." in off["candidate"].split("/"):
+            probs.append("off_candidate %s is not under bots/" % off["candidate"])
+        elif off["candidate_sha256"] is None:
+            probs.append("off_candidate %s does not exist" % off["candidate"])
+        elif os.path.normpath(off["candidate"]) == os.path.normpath(state["champion"]):
+            probs.append("off_candidate is the champion itself (it would prove nothing)")
     prev = None
     for e in common.ledger_entries(paths):
         if e.get("event") == "result" and "opponents" in e:
@@ -181,33 +224,83 @@ def per_map(rows):
     return {k: sum(v) / len(v) for k, v in g.items()}
 
 
+def _health_flags(h, st):
+    why = []
+    if not h["ran"] and h.get("detail") != "timeout":
+        why.append("exc" if h["exceptions"] else "no_result")
+    if h["ran"] and (h["ti"] is None or h["ti"] == 0):
+        why.append("ti=0")
+    if h["ran"] and (h["buildings"] is None or h["buildings"] < 3):
+        why.append("bld<3")
+    if h["exceptions"] and "exc" not in why:
+        why.append("exc")
+    if h["tle"] > st["tle_over10_max"]:
+        why.append("tle")
+    return why
+
+
 def stage_health(kit, decl, cfg, outdir):
     st = decl["stages"]["health"]
-    rows, flagged = [], []
+    rows, flagged, rechecks = [], [], []
     for mp in st["maps"]:
         for seat in st["seats"]:
             h = kit.health(decl["candidate"], st["opponent"], mp, st["seed"], seat)
-            why = []
-            if not h["ran"] and h.get("detail") != "timeout":
-                why.append("exc" if h["exceptions"] else "no_result")
-            if h["ran"] and (h["ti"] is None or h["ti"] == 0):
-                why.append("ti=0")
-            if h["ran"] and (h["buildings"] is None or h["buildings"] < 3):
-                why.append("bld<3")
-            if h["exceptions"] and "exc" not in why:
-                why.append("exc")
-            if h["tle"] > st["tle_over10_max"]:
-                why.append("tle")
-            rows.append({"map": mp, "seat": seat, "result": h, "flags": why})
+            why = _health_flags(h, st)
+            row = {"map": mp, "seat": seat, "result": h, "flags": why}
+            if why == ["tle"] and h["ran"]:
+                # only turns over 10 ms: play this game again alone; reject only if it shows again (a loaded machine is no defect)
+                h2 = kit.health(decl["candidate"], st["opponent"], mp, st["seed"], seat)
+                why2 = _health_flags(h2, st)
+                row["recheck"] = {"result": h2, "flags": why2}
+                rechecks.append({"map": mp, "seat": seat, "first_tle": h["tle"], "second_tle": h2["tle"], "second_flags": why2,
+                                 "outcome": "kept" if why2 else "cleared"})
+                why = why2
+                row["flags"] = why
+            rows.append(row)
             if why:
                 flagged.append("%s seat %s: %s" % (mp, seat, ",".join(why)))
     os.makedirs(os.path.join(outdir, "health"), exist_ok=True)
     with open(os.path.join(outdir, "health", "games.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    nruns = len(rows) + len(rechecks)
     s = {"stage": "health", "verdict": "reject" if flagged else "pass", "why": "; ".join(flagged[:6]) + (" ..." if len(flagged) > 6 else ""),
-         "games": len(rows), "flagged": len(flagged), "runs": len(rows), "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None}
+         "games": len(rows), "flagged": len(flagged), "runs": nruns, "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None,
+         "rechecks": rechecks}
     return s, rows
+
+
+def stage_offswitch(kit, decl, cfg, outdir):
+    """Off-switch configuration vs champion on the same games. -> stage summary, or None when the proposal gave no off_candidate."""
+    off = decl.get("off_switch")
+    if not off:
+        return None
+    diffs, games = [], []
+    for mp in off["maps"]:
+        ga = kit.game(off["candidate"], off["opponent"], mp, off["seed"])
+        gb = kit.game(decl["champion"], off["opponent"], mp, off["seed"])
+        key = lambda g: (g["ran"], g["winner"], g["a_ti"], g["b_ti"])      # noqa: E731
+        row = {"map": mp, "off": ga, "champion": gb, "equal": key(ga) == key(gb) and ga["ran"]}
+        if not row["equal"]:
+            gc = kit.game(decl["champion"], off["opponent"], mp, off["seed"])      # does the champion reproduce itself?
+            row["champion_again"] = gc
+            row["champion_reproducible"] = key(gc) == key(gb)
+            diffs.append(mp)
+        games.append(row)
+    os.makedirs(os.path.join(outdir, "offswitch"), exist_ok=True)
+    with open(os.path.join(outdir, "offswitch", "games.jsonl"), "w", encoding="utf-8") as f:
+        for r in games:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    runs = sum(2 + (1 if "champion_again" in r else 0) for r in games)
+    if diffs:
+        nr = sum(1 for r in games if r.get("champion_reproducible") is False)
+        why = "off-switch configuration differs from the champion on %d of %d maps (%s)%s" % (
+            len(diffs), len(games), ", ".join(diffs), "; the champion itself did not reproduce on %d of them" % nr if nr else "")
+        verdict = "void"
+    else:
+        why, verdict = "off-switch configuration equals the champion on %d of %d maps" % (len(games), len(games)), "pass"
+    return {"stage": "offswitch", "verdict": verdict, "why": why, "games": len(games), "differing": len(diffs), "runs": runs,
+            "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None}
 
 
 def stage_select(kit, decl, cfg, outdir, workers):
@@ -289,11 +382,22 @@ def judge(paths, decl, kit, cfg, outdir, workers=1, continue_on_fail=False):
             ("confirm_new", lambda: stage_confirm_new(kit, decl, cfg, outdir, workers)),
             ("confirm_pool", lambda: stage_confirm_pool(kit, decl, cfg, outdir, workers)),
             ("gauntlet", lambda: stage_gauntlet(kit, decl, cfg, outdir, workers))]
+    off_note = {"verdict": "skipped", "why": "끈 스위치 점검 없음"}
     for name, fn in plan:
         s, rows = fn()
         if name == "confirm_new":
             new_ran = True
         stages.append(s)
+        if name == "health" and s["verdict"] == "pass":
+            so = stage_offswitch(kit, decl, cfg, outdir)
+            if so is not None:
+                off_note = {"verdict": so["verdict"], "why": so["why"]}
+                stages.append(so)
+                runs += so["runs"]
+                if so["verdict"] != "pass":
+                    first_bad = first_bad or so
+                    if not continue_on_fail:
+                        break
         runs += s.get("runs", 0)
         failed += s.get("failed_pairs", 0)
         if s["verdict"] != "pass" and first_bad is None:
@@ -302,12 +406,15 @@ def judge(paths, decl, kit, cfg, outdir, workers=1, continue_on_fail=False):
             break
     if first_bad is None:
         verdict = PASS
+    elif any(s["verdict"] == "void" for s in stages):
+        verdict = VOID
     elif any(s["verdict"] == "reject" for s in stages):
         verdict = REJECT
     else:
         verdict = UNDEC
     res = {"verdict": verdict, "stage_of_verdict": (first_bad or {}).get("stage"), "stages": stages, "runs": runs, "failed_pairs": failed,
-           "new_maps_ran": decl["stages"]["confirm_new"]["maps"] if new_ran else []}
+           "new_maps_ran": decl["stages"]["confirm_new"]["maps"] if new_ran else [], "offswitch": off_note,
+           "health_rechecks": [dict(r, stage="health") for st_ in stages if st_["stage"] == "health" for r in st_.get("rechecks", [])]}
     common.write_json(os.path.join(outdir, "record.json"), {"declaration_n": decl["n"], "result": res})
     return res
 
@@ -345,7 +452,8 @@ def conclude(paths, cfg, state, opponents, decl, res, protection_note=None, smok
         os.path.join(paths.declarations, "%s.json" % decl["id"])) if os.path.exists(os.path.join(paths.declarations, "%s.json" % decl["id"])) else None,
         "candidate": decl["candidate"], "champion": decl["champion"], "axis": axis, "verdict": verdict,
         "stage_of_verdict": res.get("stage_of_verdict"), "stages": res.get("stages", []), "protection_problems": protection_problems or [],
-        "protection_note": protection_note, "new_maps_used": res.get("new_maps_ran", []), "runs": res.get("runs", 0),
+        "protection_note": protection_note, "offswitch": res.get("offswitch"), "health_rechecks": res.get("health_rechecks", []),
+        "new_maps_used": res.get("new_maps_ran", []), "runs": res.get("runs", 0),
         "failed_pairs": res.get("failed_pairs", 0), "champion_after": st["champion"] if not smoke else state["champion"],
         "opponents": opponents["opponents"] if smoke or verdict != PASS else ops["opponents"]}
     common.ledger_append(paths, entry)

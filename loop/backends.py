@@ -94,12 +94,11 @@ class CommandKit:
             return bot.rstrip("/") + "/c_report.py"
         return bot
 
-    def health(self, cand, opp, mp, seed, seat):
-        """One game, the candidate in `seat` ('A' or 'B') against `opp`; reads the bot's own summary lines on stderr."""
+    def _play(self, a, b, mp, seed):
+        """One game through the run template. -> (res, js, stderr): res has detail / exceptions / tle set when the run failed
+        (then js is None), js is the result line parsed."""
         c = self.cfg
-        ce = self._entry(cand, True)
-        a, b = (ce, opp) if seat == "A" else (opp, ce)
-        res = {"ran": False, "ti": None, "buildings": None, "exceptions": 0, "tle": 0, "detail": ""}
+        res = {"detail": "", "exceptions": 0, "tle": 0}
         with tempfile.TemporaryDirectory() as td:
             out = os.path.join(td, "out.replay26")
             fm = dict(a=a, b=b, map=mp, seed=seed, out=out, budget="")
@@ -118,16 +117,27 @@ class CommandKit:
                 p.communicate()
                 res["detail"] = "timeout"
                 res["tle"] = 1
-                return res
+                return res, None, ""
         if p.returncode != 0:
             res["detail"] = "exit %d" % p.returncode
             res["exceptions"] = 1
-            return res
+            return res, None, ""
         try:
             js = json.loads(so.strip().splitlines()[-1])
         except (ValueError, IndexError):
             res["detail"] = "unreadable result"
             res["exceptions"] = 1
+            return res, None, ""
+        return res, js, se
+
+    def health(self, cand, opp, mp, seed, seat):
+        """One game, the candidate in `seat` ('A' or 'B') against `opp`; reads the bot's own summary lines on stderr."""
+        ce = self._entry(cand, True)
+        a, b = (ce, opp) if seat == "A" else (opp, ce)
+        res = {"ran": False, "ti": None, "buildings": None, "exceptions": 0, "tle": 0, "detail": ""}
+        r, js, se = self._play(a, b, mp, seed)
+        if js is None:
+            res.update(detail=r["detail"], exceptions=r["exceptions"], tle=r["tle"])
             return res
         me = seat.lower()
         res["ran"] = True
@@ -137,6 +147,14 @@ class CommandKit:
         res["exceptions"] = v["errors"] + se.count("Traceback (most recent call last)")
         res["tle"] = v["over10"] + v["interrupted"]
         return res
+
+    def game(self, bot, opp, mp, seed):
+        """One game with `bot` in seat A against `opp` (plain entries, no report wrapper). -> dict(ran, winner, a_ti, b_ti, detail)."""
+        r, js, _ = self._play(bot, opp, mp, seed)
+        if js is None:
+            return {"ran": False, "winner": None, "a_ti": None, "b_ti": None, "detail": r["detail"]}
+        return {"ran": True, "winner": js.get("winner"), "a_ti": js.get("a_titanium_collected"), "b_ti": js.get("b_titanium_collected"),
+                "detail": ""}
 
     def version(self):
         toks = shlex.split(self.cfg.get("version_cmd", ".venv/bin/fcode --version"))
@@ -185,6 +203,7 @@ class FakeKit:
 
     def __init__(self, fake):
         self.fake = fake
+        self._calls = {}
 
     def score_backend(self, maps, seed_lo, seed_hi):
         conf = {"run": "true", "result": {"kind": "json", "path": ["w"], "table": {"a": "a"}}, "maps": list(maps),
@@ -194,6 +213,10 @@ class FakeKit:
 
     def health(self, cand, opp, mp, seed, seat):
         d = self.fake.get("defects", {}).get(cand, {}).get(seat)
+        key = (cand, mp, seat)
+        self._calls[key] = self._calls.get(key, 0) + 1
+        if d == "tle_once":                      # a time cut that shows on the first run only (a loaded machine)
+            d = "tle" if self._calls[key] == 1 else None
         ok = {"ran": True, "ti": 4000 + int(_u(cand, mp, seat) * 1000), "buildings": 20, "exceptions": 0, "tle": 0, "detail": ""}
         if d == "ti0":
             ok.update(ti=0, buildings=1)
@@ -202,6 +225,18 @@ class FakeKit:
         elif d == "tle":
             ok.update(tle=3)
         return ok
+
+    def game(self, bot, opp, mp, seed):
+        """Result of a game as a function of (the bot's canonical name, opponent, map, seed). `fake["aliases"]` maps a spec to the
+        spec it behaves exactly like (an off-switch configuration of the champion); unaliased specs differ at random."""
+        al = self.fake.get("aliases", {})
+        b0 = al.get(bot, bot)
+        n = self._calls.get(("game", bot, mp, seed), 0) + 1
+        self._calls[("game", bot, mp, seed)] = n
+        tag = (b0, opp, mp, seed) if bot not in self.fake.get("unstable", []) else (b0, opp, mp, seed, n)
+        a_ti = 1000 + int(_u(*tag, "a") * 4000) // 10 * 10
+        b_ti = 1000 + int(_u(*tag, "b") * 4000) // 10 * 10
+        return {"ran": True, "winner": "A" if a_ti > b_ti else "B", "a_ti": a_ti, "b_ti": b_ti, "detail": ""}
 
     def version(self):
         return self.fake.get("version", "fake 1")
