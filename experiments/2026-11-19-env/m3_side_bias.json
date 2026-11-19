@@ -1,0 +1,77 @@
+{
+ "failed_commands": 0,
+ "maps": {
+  "ALL": {
+   "A_rate": 0.7777777777777778,
+   "A_wins": 56,
+   "B_wins": 16,
+   "collected_mean": 3282.9166666666665,
+   "collected_sd": 2241.2824562315013,
+   "diff_mean": 1859.7222222222222,
+   "diff_sd": 2446.3833692833537,
+   "n": 72,
+   "wilson95": [
+    0.6690882726433144,
+    0.8583267607947987
+   ],
+   "win_conditions": {
+    "core_destroyed": 1,
+    "harvesters": 2,
+    "titanium_collected": 69
+   }
+  },
+  "dev_big20": {
+   "A_rate": 0.7916666666666666,
+   "A_wins": 19,
+   "B_wins": 5,
+   "collected_mean": 1928.125,
+   "collected_sd": 1600.738965095496,
+   "diff_mean": 1287.9166666666667,
+   "diff_sd": 1684.1292981999795,
+   "n": 24,
+   "wilson95": [
+    0.5952915551476452,
+    0.9075531089521192
+   ],
+   "win_conditions": {
+    "harvesters": 2,
+    "titanium_collected": 22
+   }
+  },
+  "dev_open12": {
+   "A_rate": 0.7916666666666666,
+   "A_wins": 19,
+   "B_wins": 5,
+   "collected_mean": 4452.291666666667,
+   "collected_sd": 1926.1427772270386,
+   "diff_mean": 2367.0833333333335,
+   "diff_sd": 2501.78349577301,
+   "n": 24,
+   "wilson95": [
+    0.5952915551476452,
+    0.9075531089521192
+   ],
+   "win_conditions": {
+    "core_destroyed": 1,
+    "titanium_collected": 23
+   }
+  },
+  "dev_walls16": {
+   "A_rate": 0.75,
+   "A_wins": 18,
+   "B_wins": 6,
+   "collected_mean": 3468.3333333333335,
+   "collected_sd": 2358.044151881432,
+   "diff_mean": 1924.1666666666667,
+   "diff_sd": 2875.8707618543795,
+   "n": 24,
+   "wilson95": [
+    0.5510017468789357,
+    0.8800079652065766
+   ],
+   "win_conditions": {
+    "titanium_collected": 24
+   }
+  }
+ }
+}
