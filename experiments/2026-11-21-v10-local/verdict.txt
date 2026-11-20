@@ -1,0 +1,62 @@
+entries: bots/v10/c_report.py, bots/v10/c_report_all.py, bots/v10/c_report_duel.py, bots/v10/c_report_flow.py, bots/v10/c_report_ring.py, bots/v4d/c_report.py
+
+== home.sense (행동: 코어 시야 안의 첫 타격 뒤 2라운드 안에 cls != INTACT, 알림 칸이 실림)
+  bots/v10/c_report.py           games with such hits 13; first six: hits 11, cls<=2r 10, alert carried <=3r 9 (any delay 9); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+  bots/v10/c_report_all.py       games with such hits 13; first six: hits 16, cls<=2r 16, alert carried <=3r 12 (any delay 14); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+  bots/v10/c_report_duel.py      games with such hits 7; first six: hits 9, cls<=2r 9, alert carried <=3r 8 (any delay 8); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+  bots/v10/c_report_flow.py      games with such hits 7; first six: hits 9, cls<=2r 9, alert carried <=3r 8 (any delay 8); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+  bots/v10/c_report_ring.py      games with such hits 7; first six: hits 16, cls<=2r 16, alert carried <=3r 11 (any delay 14); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+  bots/v4d/c_report.py           games with such hits 13; first six: hits 22, cls<=2r 0, alert carried <=3r 0 (any delay 0); alerts in a game with no enemy hit, kill, ring building or duel: 0 game(s) []
+
+== line.heal (행동: 닿을 수 있고 보인 k=1 타격 절반 이상을 치료한 판, 첫 여섯 판: 4 이상 적중, 1 이하 빗나감)
+  bots/v10/c_report.py           games 12, first six with >= half healed: 6 -> 적중; all such episodes 21, healed 17, held among healed 15; unreachable episodes 3 (healed 0, held 0); k>=3 episodes 0
+     healed but lost: entrance_blocker.py hallands seat B tile (28,27) r0 72 first heal 72 heals 71 hits 80 killed 152 (experiments/2026-11-21-v10-local/replays/bots__probe_entrance_blocker.py__bots_v10_c_report.py__hallands__s1.replay26)
+     healed but lost: entrance_blocker.py hallands seat B tile (28,27) r0 156 first heal 156 heals 1 hits 10 killed 166 (experiments/2026-11-21-v10-local/replays/bots__probe_entrance_blocker.py__bots_v10_c_report.py__hallands__s1.replay26)
+  bots/v10/c_report_all.py       games 13, first six with >= half healed: 5 -> 적중; all such episodes 34, healed 16, held among healed 15; unreachable episodes 3 (healed 0, held 0); k>=3 episodes 0
+     healed but lost: entrance_blocker.py heimaey seat A tile (4,4) r0 87 first heal 88 heals 1 hits 10 killed 97 (experiments/2026-11-21-v10-local/replays/bots_v10_c_report_all.py__bots__probe_entrance_blocker.py__heimaey__s1.replay26)
+  bots/v10/c_report_duel.py      games 6, first six with >= half healed: 6 -> 적중; all such episodes 9, healed 7, held among healed 7; unreachable episodes 2 (healed 0, held 0); k>=3 episodes 0
+  bots/v10/c_report_flow.py      games 6, first six with >= half healed: 6 -> 적중; all such episodes 9, healed 7, held among healed 7; unreachable episodes 2 (healed 0, held 0); k>=3 episodes 0
+  bots/v10/c_report_ring.py      games 7, first six with >= half healed: 5 -> 적중; all such episodes 19, healed 9, held among healed 8; unreachable episodes 2 (healed 0, held 0); k>=3 episodes 0
+     healed but lost: entrance_blocker.py heimaey seat A tile (4,4) r0 87 first heal 88 heals 1 hits 10 killed 97 (experiments/2026-11-21-v10-local/replays/bots_v10_c_report_ring.py__bots__probe_entrance_blocker.py__heimaey__s1.replay26)
+  bots/v4d/c_report.py           games 12, first six with >= half healed: 0 -> (switch off: baseline); all such episodes 32, healed 1, held among healed 0; unreachable episodes 12 (healed 1, held 0); k>=3 episodes 0
+     healed but lost: entrance_blocker.py dovre seat B tile (27,26) r0 90 first heal 93 heals 1 hits 11 killed 101 (experiments/2026-11-21-v10-local/replays/bots__probe_entrance_blocker.py__bots_v4d_c_report.py__dovre__s1.replay26)
+
+== line.rebuild (행동: 끊는 손실이 난 첫 여섯 판에서 다시 열림; 결과는 여섯 판으로 못 가름)
+  bots/v10/c_report.py           games with a hit-kill 6; first six: with R_REOPEN sent 2, with a board CLOSED->OPEN 3; logged rebuilds (bot) 5
+  bots/v10/c_report_all.py       games with a hit-kill 6; first six: with R_REOPEN sent 4, with a board CLOSED->OPEN 4; logged rebuilds (bot) 5
+  bots/v10/c_report_duel.py      games with a hit-kill 3; first six: with R_REOPEN sent 2, with a board CLOSED->OPEN 3; logged rebuilds (bot) 2
+  bots/v10/c_report_flow.py      games with a hit-kill 3; first six: with R_REOPEN sent 2, with a board CLOSED->OPEN 3; logged rebuilds (bot) 2
+  bots/v10/c_report_ring.py      games with a hit-kill 3; first six: with R_REOPEN sent 3, with a board CLOSED->OPEN 3; logged rebuilds (bot) 2
+  bots/v4d/c_report.py           games with a hit-kill 13; first six: with R_REOPEN sent 0, with a board CLOSED->OPEN 5; logged rebuilds (bot) 0
+
+== gate.reserve (행동: cls != INTACT 출발에서 알림 받은 빌더가 출격조에 없다)
+  bots/v10/c_report.py           departures 97, under cls != INTACT 27, responder in squad then 0; INTACT departures that took the builder carried as responder 0
+  bots/v10/c_report_all.py       departures 101, under cls != INTACT 18, responder in squad then 0; INTACT departures that took the builder carried as responder 4
+  bots/v10/c_report_duel.py      departures 29, under cls != INTACT 7, responder in squad then 0; INTACT departures that took the builder carried as responder 0
+  bots/v10/c_report_flow.py      departures 25, under cls != INTACT 11, responder in squad then 0; INTACT departures that took the builder carried as responder 0
+  bots/v10/c_report_ring.py      departures 26, under cls != INTACT 12, responder in squad then 0; INTACT departures that took the builder carried as responder 0
+  bots/v4d/c_report.py           departures 75, under cls != INTACT 0, responder in squad then 0; INTACT departures that took the builder carried as responder 0
+
+== line.duel (행동·결과: 맞댄 적 가시가 16라운드 안에 없어짐; 첫 네 번 가운데 절반 이상이 살아 있으면 빗나감. 카드 예측: 그 옆 손실은 줄지 않음, 기준 717칸 / 191개 = 3.75)
+  bots/v10/c_report.py           duel spikes 6 (bot 0); first four still standing after 16r: 1 -> (switch off or < 4); gone <=16r 4 / 6, median rounds to gone 13; our line lost beside the dueled spike per duel: mean 2.00
+  bots/v10/c_report_all.py       duel spikes 119 (bot 105); first four still standing after 16r: 2 -> 빗나감; gone <=16r 89 / 119, median rounds to gone 13; our line lost beside the dueled spike per duel: mean 0.90
+  bots/v10/c_report_duel.py      duel spikes 61 (bot 46); first four still standing after 16r: 0 -> 적중; gone <=16r 39 / 61, median rounds to gone 13; our line lost beside the dueled spike per duel: mean 0.74
+  bots/v10/c_report_flow.py      duel spikes 0 (bot 0); first four still standing after 16r: 0 -> (switch off or < 4); gone <=16r 0 / 0, median rounds to gone None; our line lost beside the dueled spike per duel: mean 0.00
+  bots/v10/c_report_ring.py      duel spikes 0 (bot 0); first four still standing after 16r: 0 -> (switch off or < 4); gone <=16r 0 / 0, median rounds to gone None; our line lost beside the dueled spike per duel: mean 0.00
+  bots/v4d/c_report.py           duel spikes 5 (bot 0); first four still standing after 16r: 2 -> (switch off or < 4); gone <=16r 2 / 5, median rounds to gone 13; our line lost beside the dueled spike per duel: mean 0.60
+
+== ring.hold (행동: 고리 장벽 또는 입구 손실 뒤 빈 입구에 코어를 향한 컨베이어; 결과: 적이 잡은 입구 최댓값, entrance_blocker 판 첫 네 판)
+  bots/v10/c_report.py           entrance_blocker games 16; bot ring conveyors 0 over all games; first four: max entrances held by the enemy [0, 0, 0, 0] (<=3: 4, >=6: 0); all entrance_blocker games [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0], wins 15/16
+  bots/v10/c_report_all.py       entrance_blocker games 16; bot ring conveyors 168 over all games; first four: max entrances held by the enemy [0, 0, 0, 0] (<=3: 4, >=6: 0) -> 적중; all entrance_blocker games [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2], wins 16/16
+  bots/v10/c_report_duel.py      entrance_blocker games 8; bot ring conveyors 0 over all games; first four: max entrances held by the enemy [0, 0, 6, 0] (<=3: 3, >=6: 1); all entrance_blocker games [0, 0, 6, 0, 0, 0, 0, 0], wins 7/8
+  bots/v10/c_report_flow.py      entrance_blocker games 8; bot ring conveyors 0 over all games; first four: max entrances held by the enemy [0, 0, 6, 0] (<=3: 3, >=6: 1); all entrance_blocker games [0, 0, 6, 0, 0, 0, 0, 0], wins 7/8
+  bots/v10/c_report_ring.py      entrance_blocker games 8; bot ring conveyors 49 over all games; first four: max entrances held by the enemy [0, 0, 0, 0] (<=3: 4, >=6: 0) -> 적중; all entrance_blocker games [0, 0, 0, 0, 0, 0, 0, 0], wins 8/8
+  bots/v4d/c_report.py           entrance_blocker games 16; bot ring conveyors 0 over all games; first four: max entrances held by the enemy [0, 0, 7, 4] (<=3: 2, >=6: 1); all entrance_blocker games [0, 0, 7, 4, 6, 4, 6, 6, 8, 0, 8, 8, 6, 6, 8, 8], wins 4/16
+
+== gate.flow (행동: cls != INTACT, 볼티움 유입 0, 재고 60-139이면 출발 없음; 반증: 붙잡힌 첫 네 판 가운데 둘 이상이 끝까지 출발 없이 끝남)
+  bots/v10/c_report.py           games with a hold 0; first four ending with no departure: 0; detail []
+  bots/v10/c_report_all.py       games with a hold 9; first four ending with no departure: 1 -> 반증 없음; detail [('spike_raider.py', 'fano', 'B', 17, 1, True), ('spike_mine.py', 'fano', 'B', 1, 1, True), ('siege_drain.py', 'fano', 'A', 31, 0, False), ('siege_drain.py', 'tjorn', 'A', 53, 1, True), ('entrance_blocker.py', 'heimaey', 'B', 2, 1, True), ('spike_raider.py', 'heimaey', 'B', 2, 1, True), ('entrance_blocker.py', 'samso', 'B', 233, 1, True), ('spike_raider.py', 'samso', 'B', 15, 1, True)]
+  bots/v10/c_report_duel.py      games with a hold 0; first four ending with no departure: 0; detail []
+  bots/v10/c_report_flow.py      games with a hold 0; first four ending with no departure: 0; detail []
+  bots/v10/c_report_ring.py      games with a hold 0; first four ending with no departure: 0; detail []
+  bots/v4d/c_report.py           games with a hold 0; first four ending with no departure: 0; detail []

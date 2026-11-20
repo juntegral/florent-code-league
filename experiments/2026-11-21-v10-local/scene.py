@@ -204,6 +204,12 @@ def analyze(path, us):
         k = max(1, e["k0"])
         e["reachable"] = best is not None and best + 2 <= e["hp0"] / (2.0 * k)
         e["held"] = e["killed"] is None
+    # duel: our line buildings killed within the 8 neighbours of the dueled enemy spike while it stood (from our duel
+    # spike's placement to the enemy spike's removal or the game's end): the card predicts this does not fall
+    for d in duel:
+        end = d["r"] + d["gone"] if d["gone"] is not None else nrounds
+        d["line_lost_beside"] = sum(1 for kl in kills if d["r"] <= kl["r"] <= end and abs(kl["x"] - d["enemy"][0]) <= 1
+                                    and abs(kl["y"] - d["enemy"][1]) <= 1)
     # rebuilds
     reb = []
     for kl in kills:

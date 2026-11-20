@@ -1,0 +1,31 @@
+{
+ "what": "v10 = v4d + the home-cut answer of docs/selection-argument-homecut.md (registered at 10d9788): seven switches home.sense, line.heal, line.rebuild, line.duel, ring.hold, gate.reserve, gate.flow (bots/v10/homestate.py core side, bots/v10/linedef.py builder side, strike.py and core_unit.py hooks). Local checks only; no server action.",
+ "base": "bots/v10 was started from bots/v4d by the interrupted build (f5de18e: every file equal to v4d except comms.py and config.py additions; no chainguard.py). Kept so; v9 with its chain switches off plays v4d (bots/v9/config.py:1-2), so the design's starting point is the same behaviour. chainguard.flow is not used: the core orders alerts by the planned chains through the entrance (homestate.weight).",
+ "commands": [
+  "sh experiments/2026-11-21-v10-local/checks.sh a   (identity; 96 games, 2 workers)",
+  "sh experiments/2026-11-21-v10-local/checks.sh b   (scene, add-on, baseline and economy-map games; 2 workers; replays kept in replays/, not committed)",
+  "sh experiments/2026-11-21-v10-local/checks.sh s   (scene.py -> scene.jsonl, scene.txt)",
+  "sh experiments/2026-11-21-v10-local/checks.sh c   (cpu_solo.py -> c_cpu_solo.txt; tools/upload_lint.py -> c_lint.txt)",
+  "python3 -I experiments/2026-11-21-v10-local/summarize.py b_scene.jsonl b_addon.jsonl b_base.jsonl b_eco.jsonl > summary.txt",
+  "python3 -I experiments/2026-11-21-v10-local/verdict.py scene.jsonl > verdict.txt",
+  "python3 -I experiments/2026-11-21-v10-local/rebuild_check.py > rebuild_check.txt",
+  "python3 -I tools/replay/render.py <replay> --rounds ... --window ... --out frames/*.png"
+ ],
+ "code_at": "44f1e97 (all results here are from that code; run_log.txt)",
+ "entries": {
+  "main.py / c_report.py": "first candidate: home.sense + line.heal + line.rebuild + gate.reserve (same settings; c_report adds report lines)",
+  "main_off.py / c_report_off.py": "every switch off (= v4d)",
+  "c_report_sense.py": "home.sense only",
+  "c_report_duel.py / c_report_ring.py / c_report_flow.py": "first candidate + one add-on",
+  "c_report_all.py": "all seven",
+  "c_log.py / c_log_all.py": "first candidate / all seven, with event log (development)"
+ },
+ "identity": "a_identity.txt: off, main_off and sense-only equal v4d's result JSON on 8 combat maps x 2 seats against v4d (16/16 each); main.py and c_report.py also 16/16. An earlier run at 6b541cc showed one c_report.py difference (senja seat A, two games in parallel) that did not repeat when run alone (3 of 3 equal to main.py and v4d), see report.md 2.",
+ "safety": "all v10 seats in b_*: 0 caught errors, 0 timed-out turns, 0 tracebacks, 0 non-zero exits (summary.txt). Alone (c_cpu_solo.txt, 18 games incl. inari 44x24, hallands and dovre 31x31): max unit turn of a v10 seat 2597 us (c_report, hallands seat B, round 137), 0 turns >= 5 ms, 0 timed out. upload_lint 0 problems.",
+ "scenes": "verdict.txt, rebuild_check.txt, frames/; per switch in report.md 4",
+ "not_done": [
+  "design 11 item 1 probes (R-BLD-04 pair, R-VIS-03 building scan, ring.spike set) were not run",
+  "design 11 item 3 replays of the 28 recorded moments were not run (local probes only)",
+  "check 2 (planner reuse after reopen, joining pre-empted entrance conveyors) is not settled: see report.md 5"
+ ]
+}
