@@ -1366,8 +1366,11 @@ class Builder:
             self.report_turrets()
         if before is not None:
             self.c3_turn(ct, r, before)
-        if self.mem.blocked_on and r - self.mem.blocked_r >= 10 and self.mem.eturrets:
-            self.mem.danger_dirty = True        # C3: reach of spikes not seen for a while ages out
+        if self.mem.blocked_on and r - self.mem.blocked_r >= 10 and self.mem.blocked:
+            old = self.mem.blocked
+            self.mem.rebuild_blocked(r)         # C3: reach of spikes not seen for a while ages out
+            if self.mem.blocked != old:
+                self.path = None
         if self.mem.danger_dirty:
             dc = self.cfg["defense"]
             self.mem.rebuild_danger(ct, dc["spike_cost"], dc["turret_line_cost"])
