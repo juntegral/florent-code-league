@@ -17,6 +17,7 @@
 - **맵.** `maps/dev/`는 공식 맵 편집기로 직접 만든 개발용 맵이다(`tools/mapgen/`). 대회 맵 풀은 `fcode maps sync`로 `maps/`에 받는다(로그인 필요). 봇을 고르는 결정은 맵 풀에서 하고(맵 은행은 루프의 확인에, 풀의 채점용 다섯은 출시 평가에만), 개발용 맵은 도구의 연기 시험에만 쓴다.
 - **개선 루프(`loop/`).** 설계 `docs/loop-v0.md`, 제안자용 계약 `loop/PROTOCOL.md`. 한 반복은 `loop/run_iteration.py`(심판 `loop/referee.py`, 판정은 원장 `loop/ledger.jsonl`), 낼 봇의 평가는 오케스트레이터만 `loop/release_eval.py`로 한다(채점용 맵을 읽는 유일한 스크립트). 보호 파일을 고친 뒤에는 커밋하고 `python3 -I loop/protect.py init`을 돌린다.
 - **제출.** `fcode submit`은 바깥에 보이는 행동이다. 사용자가 맡긴 범위 안에서만 하고, 한 것은 `experiments/`에 적는다.
+- **커밋 작성자(2026-11-20 사용자 지시: "앞으로 모든 커밋은 내 이름으로 된거로 해줘").** 모든 커밋은 작성자·커미터를 `juntegral <jun0829park@gmail.com>`로 하고, 공동 작성자·세션 꼬리말(`Co-Authored-By`, `Claude-Session`)은 달지 않는다.
 - 문서는 한국어, 식별자·명령·커밋 메시지는 영어. 의미 있는 산출물은 바로 커밋·푸시한다.
 
 ## 구조
