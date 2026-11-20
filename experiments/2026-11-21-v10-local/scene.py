@@ -23,8 +23,11 @@ What is read (all from the replay):
   duel spike  our spike placed with a live enemy spike among its 8 neighbours; "gone" = that enemy spike removed, and
               the rounds from our placement.
   ring        the 12 tiles around the 2x2 core; entrances = the 8 of comms.entrance_tiles.
-  reserve     at each departure (phase 0 -> 1): the responders carried in the 4 rounds before, and whether one of
-              them is in the squad mask (a violation of gate.reserve's predicted scene).
+  reserve     at each departure (phase 0 -> 1): the responders carried in the 4 rounds before (shown), and whether the
+              responder carried in the departure round itself (assigned in that round: homestate.update runs before
+              strike.step, core_unit.turn) is in the squad mask written that round (a violation of gate.reserve's scene).
+  reopen      board entries (store slots 4-10, comms.unpack_entry) whose state goes CLOSED -> OPEN (the core reopened an
+              ore: v4d does it on a Voltium retry or an enemy building removed; v10 also on R_REOPEN, line.rebuild).
   flow        PREP rounds with stock (ammo // 2 + voltium) in [60, 140) and cls != INTACT."""
 import json
 import os
@@ -34,6 +37,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
 import decode  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "bots", "v10"))
+import comms as v10comms  # noqa: E402   (layout only: pure functions, no game import)
 
 LINE = ("conveyor", "harvester", "splitter")
 SEALED = {"sognefjord", "aland", "andoya", "gotland", "varanger"}
@@ -229,9 +234,30 @@ def analyze(path, us):
                 if n != 7 and (st[q][11] >> 31) & 1:
                     resp.add(n)
             mask = st[r][11] & 127
-            deps.append({"r": r, "cls": cls(r - 1), "responders": sorted(resp),
+            now = (st[r][0] >> 29) & 7 if (st[r][11] >> 31) & 1 else 7
+            took = [now] if now != 7 and (mask >> now) & 1 else []
+            deps.append({"r": r, "cls": cls(r), "responders": sorted(resp),
                          "squad": [n for n in range(7) if (mask >> n) & 1],
-                         "violation": sorted(n for n in resp if (mask >> n) & 1)})
+                         "violation": took if cls(r) != 0 else [], "intact_took_responder": took if cls(r) == 0 else []})
+    # board reopen transitions
+    W, Hh = D["header"]["width"], D["header"]["height"]
+    per = v10comms.board_per_slot(W, Hh)
+    prev_state = {}
+    reopen = []
+    for r in range(nrounds):
+        cur = {}
+        for sl in range(v10comms.S_BOARD, v10comms.S_BOARD + v10comms.N_BOARD_SLOTS):
+            v = st[r][sl]
+            for half in range(per):
+                e = (v >> ((32 // per) * half)) & ((1 << (32 // per)) - 1)
+                if e:
+                    x, y, kind, state, asg = v10comms.unpack_entry(e, W, Hh)
+                    if state:
+                        cur[(x, y)] = state
+        for xy, stt in cur.items():
+            if stt == v10comms.ST_OPEN and prev_state.get(xy) == v10comms.ST_CLOSED:
+                reopen.append([r, xy[0], xy[1]])
+        prev_state = cur
     flow_rounds = 0
     for r in range(nrounds):
         row = D["rounds"][r][us]
@@ -243,7 +269,7 @@ def analyze(path, us):
     return {"cls_rounds": cls_rounds, "alert_rounds": alert_rounds, "hits": sorted(hits.values(), key=lambda e: e["r0"]),
             "line_heals": len(heals), "kills": kills, "rebuilds": reb, "rebuild_in_spike": reb_in_spike, "duel": duel,
             "ring_barrier_first": ring_barrier_first, "ring_conv_after": ring_conv_after, "max_entr_enemy": max_entr_enemy,
-            "departures": deps, "flow_rounds": flow_rounds, "turns": nrounds}
+            "departures": deps, "flow_rounds": flow_rounds, "turns": nrounds, "reopen": reopen}
 
 
 def main():
@@ -278,10 +304,11 @@ def main():
                 print("  heal: line heals %d; reachable k=1 episodes %d, healed %d, held %d; healed episodes held %d/%d" % (
                     s["line_heals"], len(rk1), sum(1 for e in rk1 if e["heals"]), sum(1 for e in rk1 if e["held"]),
                     sum(1 for e in H if e["heals"] and e["held"]), sum(1 for e in H if e["heals"])))
-                print("  rebuild: kills %d (after hits %d, in spike reach %d), rebuilt within 10r %d, rebuild in live spike reach %d,"
-                      " bot reopen reports %s" % (len(s["kills"]), sum(1 for k in s["kills"] if k["hit"]),
-                                                  sum(1 for k in s["kills"] if k["spike"]), len(s["rebuilds"]),
-                                                  s["rebuild_in_spike"], s["bot_stats"].get("ld_reopen")))
+                print("  rebuild: kills %d (after hits %d, in spike reach %d), any rebuild within 10r %d (in live spike reach %d),"
+                      " bot ld_rebuilds %s, bot reopen reports %s, board CLOSED->OPEN %d" % (
+                          len(s["kills"]), sum(1 for k in s["kills"] if k["hit"]), sum(1 for k in s["kills"] if k["spike"]),
+                          len(s["rebuilds"]), s["rebuild_in_spike"], s["bot_stats"].get("ld_rebuilds"),
+                          s["bot_stats"].get("ld_reopen"), len(s["reopen"])))
                 print("  reserve: departures %s" % [(d["r"], d["cls"], d["responders"], d["squad"], d["violation"]) for d in s["departures"]])
                 print("  duel: %s" % [(d["r"], d["at"], d["enemy"], d["gone"]) for d in s["duel"]])
                 print("  ring: first enemy barrier on ring %s, our entrance conveyors after it %d, max entrances held by enemy %d" % (
@@ -292,7 +319,9 @@ def main():
                 T = tot.setdefault(ent, {"games": 0, "wins": 0, "hits": 0, "hv": 0, "hv_cls2": 0, "hv_alert3": 0, "rk1": 0,
                                          "rk1_healed": 0, "rk1_held": 0, "line_heals": 0, "kills": 0, "rebuilds": 0,
                                          "reb_in_spike": 0, "deps": 0, "deps_pressed": 0, "viol": 0, "duel": 0,
-                                         "duel_gone16": 0, "ring_trig": 0, "ring_conv": 0, "flow_rounds": 0})
+                                         "duel_gone16": 0, "ring_trig": 0, "ring_conv": 0, "flow_rounds": 0, "reopen": 0,
+                                         "ld_rebuilds": 0, "ld_reopen": 0, "ld_heals": 0, "ld_ring_conv": 0,
+                                         "ld_duel_spikes": 0, "flow_hold": 0})
                 T["games"] += 1
                 T["wins"] += 1 if s["winner"] == us else 0
                 T["hits"] += len(H)
@@ -308,12 +337,16 @@ def main():
                 T["reb_in_spike"] += s["rebuild_in_spike"]
                 T["deps"] += len(s["departures"])
                 T["deps_pressed"] += sum(1 for d in s["departures"] if d["cls"])
+                T["intact_took"] = T.get("intact_took", 0) + sum(len(d["intact_took_responder"]) for d in s["departures"])
                 T["viol"] += sum(len(d["violation"]) for d in s["departures"])
                 T["duel"] += len(s["duel"])
                 T["duel_gone16"] += sum(1 for d in s["duel"] if d["gone"] is not None and d["gone"] <= 16)
                 T["ring_trig"] += 1 if s["ring_barrier_first"] is not None else 0
                 T["ring_conv"] += len(s["ring_conv_after"])
                 T["flow_rounds"] += s["flow_rounds"]
+                T["reopen"] += len(s["reopen"])
+                for k in ("ld_rebuilds", "ld_reopen", "ld_heals", "ld_ring_conv", "ld_duel_spikes", "flow_hold"):
+                    T[k] += s["bot_stats"].get(k, 0) or 0
     print()
     print("TOTAL per entry")
     for ent, T in sorted(tot.items()):

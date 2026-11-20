@@ -218,7 +218,10 @@ class HomeState:
             k = max(kadj, -(-d // HIT_DMG)) if d > 0 else kadj
             spike = any(cheb1(xy, s) for s in espikes_all)
             hp = info["hp"]
-            active = d > 0 or hp <= info["max"] - HEAL_HP or (hp < info["max"] and kadj > 0)
+            # the cause lasts while an enemy builder stands orthogonally beside a tile it has hurt (no timer): a tile
+            # healed back to full every round by my responder is still being cut (seen: hallands, entrance_blocker,
+            # experiments/2026-11-21-v10-local/report.md) and must not read INTACT at the departure gate
+            active = d > 0 or hp <= info["max"] - HEAL_HP or kadj > 0
             if not active:
                 info["dropped"] = False      # healed as far as a heal goes without waste, nobody hitting it
                 continue
