@@ -30,6 +30,14 @@ STACK = 10.0              # a stack is 10 units (doc:1219, "10 Ti every 4 rounds
 LINE = (EntityType.CONVEYOR, EntityType.HARVESTER, EntityType.SPLITTER)
 
 
+def switches(cfg):
+    """The seven switches of docs/selection-argument-homecut.md section 7 by their names there (home.sense, line.heal,
+    line.rebuild, line.duel, ring.hold, gate.reserve, gate.flow) as one flat view."""
+    return {"sense": cfg["home"]["sense"], "heal": cfg["line"]["heal"], "rebuild": cfg["line"]["rebuild"],
+            "duel": cfg["line"]["duel"], "ring": cfg["ring"]["hold"], "reserve": cfg["gate"]["reserve"],
+            "flow": cfg["gate"]["flow"]}
+
+
 def g_of(k):
     """Healers needed against k attackers: ceil(k * HIT_DMG / HEAL_HP)."""
     return -(-k * HIT_DMG // HEAL_HP) if k > 0 else 0
@@ -63,7 +71,7 @@ def cheb1(a, b):
 
 class HomeState:
     def __init__(self, core, cfg):
-        hc = cfg["home"]
+        hc = switches(cfg)
         self.on = bool(hc["sense"]) and not core.eco
         self.duel = bool(hc["duel"])
         self.ring_on = bool(hc["ring"])

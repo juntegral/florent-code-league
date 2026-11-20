@@ -428,8 +428,8 @@ class CoreUnit:
         a = self.strike.away()
         if a:
             keep = self.cfg["strike"]["home_keep"]
-            if self.hs.on and self.cfg["home"]["reserve"]:
-                keep = max(keep, self.hs.g_need)    # home.reserve: the healers the hit tiles need (homestate.g_of)
+            if self.hs.on and self.cfg["gate"]["reserve"]:
+                keep = max(keep, self.hs.g_need)    # gate.reserve: the healers the hit tiles need (homestate.g_of)
             return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
         return self.n_open
 

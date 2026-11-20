@@ -5,6 +5,7 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 (turret.py); turrets damage our own buildings (R-TUR-01); attack lines reach 5 tiles straight and 4 diagonally
 (R-TUR-02); the core converts ammo at most once per turn, 2 ammo per Voltium (R-AMMO-01, doc:1713)."""
 import comms
+import homestate
 
 
 def need_ti(ct, guns):
@@ -71,11 +72,11 @@ class StrikeCtl:
             if stock < sc["depart_volt"]:
                 return
             hs = core.hs
-            hc = self.cfg["home"]
+            hc = homestate.switches(self.cfg)
             pressed = hs.on and hs.cls != comms.HC_INTACT
             rate = core.rate
             if pressed and hc["flow"]:
-                # home.flow (I6 H5): under pressure the forecast uses the inflow of the last harvester period, and with
+                # gate.flow (I6 H5): under pressure the forecast uses the inflow of the last harvester period, and with
                 # no Voltium coming in a stock below the fire gate waits for the Voltium line (rebuilt meanwhile)
                 rate = min(rate, hs.rate_now)
                 if stock < sc["fire_volt"] and hs.volt_now <= 0:
@@ -87,17 +88,19 @@ class StrikeCtl:
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
             reserve = pressed and hc["reserve"]
-            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull
-                            and not (reserve and n in hs.alerted)),
+            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
                            key=lambda n: (1 if n in claimed else 0, n))
             if reserve:
-                # home.reserve: the builders answering alerts are not candidates; max(1, min(g_need, home_keep)) more
-                # stay; with too few the squad leaves next round (no lockout)
+                # gate.reserve (5.4 items 1-2): max(1, min(g_need, home_keep)) builders stay home, and the builders
+                # answering alerts are among those who stay (never in the squad). One hit tile with k <= 2 keeps the
+                # squad size of v4d; only who stays changes. With too few the squad leaves next round (no lockout)
                 stay = max(1, min(hs.g_need, sc["home_keep"]))
-                if len(cands) - stay < 1:
+                free = [n for n in cands if n not in hs.alerted]
+                k = min(sc["squad"], len(cands) - stay, len(free))
+                if k < 1:
                     hs.stats["reserve_wait"] = hs.stats.get("reserve_wait", 0) + 1
                     return
-                k = min(sc["squad"], len(cands) - stay)
+                cands = free
                 hs.stats["reserve_departs"] = hs.stats.get("reserve_departs", 0) + 1
             else:
                 if len(cands) < 2:

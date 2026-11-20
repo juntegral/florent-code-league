@@ -1,9 +1,10 @@
 from botcore import make_player
 from config import merged
+from entries import *  # noqa: F401,F403
 
-# candidate entry: one item of the spike axis only (loop/queue.md 11-13); main_off.py has none of them (= v3 + v4b ECO)
-_Base = make_player(merged({"c3": {"narrow": False}, "spike": {"home_clear": False, "forward": False}}))
+# every home-cut switch off = v4d (bots/v4d/main.py)
+_Base = make_player(merged(plus(V4D)))
 
 
 class Player(_Base):
-    """Same skeleton as main.py, as a literal `class Player`."""
+    """The upload check wants a literal top-level `class Player` in main.py."""

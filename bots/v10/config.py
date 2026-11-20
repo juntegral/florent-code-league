@@ -1,4 +1,4 @@
-"""v10 = v4d + the home-cut answer (section "home", every switch off = v4d): docs/selection-argument-homecut.md
+"""v10 = v4d + the home-cut answer (sections home, line, ring, gate; every switch off = v4d): docs/selection-argument-homecut.md
 sections 5 and 7, homestate.py (core) and linedef.py (builders). Numbers of the new code come from engine-confirmed rules
 (linedef.py and homestate.py docstrings), not from game results.
 
@@ -61,12 +61,14 @@ DEFAULT = {
     "cpu": {"soft_us": 5000},
     "rng": {"ties": True},
     "debug": {"report": False, "log": False},
-    # v10 home-cut answer, one switch per method (docs/selection-argument-homecut.md section 7). All off = v4d.
-    # sense: HomeState and the alerts (no action); heal / rebuild / duel / ring: builder answers (linedef.py);
-    # reserve: who and how many stay home on departure; flow: the inflow forecast in the departure gate.
-    # Every switch but sense needs sense (they read HomeState); without it they do nothing.
-    "home": {"sense": False, "heal": False, "rebuild": False, "reserve": False, "duel": False, "ring": False,
-             "flow": False},
+    # v10 home-cut answer, one switch per method, named as in docs/selection-argument-homecut.md section 7. All off = v4d.
+    # home.sense: HomeState and the alerts (no action); line.heal / line.rebuild / line.duel / ring.hold: builder answers
+    # (linedef.py); gate.reserve: who and how many stay home on departure; gate.flow: the inflow forecast in the
+    # departure gate. Every switch but home.sense reads HomeState; without home.sense it does nothing.
+    "home": {"sense": False},
+    "line": {"heal": False, "rebuild": False, "duel": False},
+    "ring": {"hold": False},
+    "gate": {"reserve": False, "flow": False},
 }
 
 

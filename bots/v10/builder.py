@@ -8,6 +8,7 @@ import comms
 import defend
 import eco_sched
 import eco_script
+import homestate
 import linedef
 import mines
 import spikes
@@ -79,10 +80,13 @@ class Builder:
         self.hc = None            # spike.home_clear state
         self.mine_forget = {}     # mine tile -> round after which a spike of mine has removed it
         self.stats = {"home_spikes": 0, "forward_spikes": 0}
-        hc = cfg["home"]
+        hc = homestate.switches(cfg)
         # v10 home-cut answer (linedef.py): needs home.sense (the core's alerts) and one of the builder methods
         self.ld_on = bool(hc["sense"] and (hc["heal"] or hc["rebuild"] or hc["duel"] or hc["ring"]))
         self.ld = None            # the alert this builder answers (linedef.py)
+        self.ld_rel = None        # (tile, round) of the alert last released (linedef.observe)
+        self.ld_hp = {}           # building id -> hp last seen (linedef.self_sense)
+        self.ld_deliv = set()     # harvesters that delivered at the last output-period check (linedef.reopen_check)
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []

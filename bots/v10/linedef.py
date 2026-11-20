@@ -4,21 +4,21 @@ healing (emergency) and before pulse and tasks; squad builders and economy maps 
 A builder answers one alert at a time: the tile the core named it for (head bits 29-31 = my number, the tile in S_SQUAD
 bits 19-31: homestate.py), or a hit line tile of mine it sees outside the core's vision (it reports it with R_THREAT so
 the core counts it). What to do is read on the spot from the tile, not from the message:
-  heal (home.heal)       my conveyor / harvester / splitter on the tile: stand on an orthogonal neighbour (heal reaches
+  heal (line.heal)       my conveyor / harvester / splitter on the tile: stand on an orthogonal neighbour (heal reaches
                          orthogonal tiles only, R-HEAL-01) and heal when hp <= max - HEAL_HP (a heal adds HEAL_HP: no heal
                          is wasted). With k >= 3 attackers nobody stays alone (g = ceil(k/2) healers hold it). Released
                          when hp > max - HEAL_HP and no enemy builder is in my vision.
-  rebuild (home.rebuild) (a) the tile I answered dies: a conveyor (same direction) or harvester goes back on it at once,
+  rebuild (line.rebuild) (a) the tile I answered dies: a conveyor (same direction) or harvester goes back on it at once,
                          never within the 8 tiles of a live enemy spike (R-SPK-01); a conveyor may go under an enemy
                          builder (R-BLD-02). (b) one of my harvesters that delivered at the last output-period check
                          (FLOW_WINDOW = 4 rounds, doc:1219) no longer reaches the core after a conveyor of mine was lost:
                          R_REOPEN once for its ore (the core reopens a closed ore on it: core_unit.process_reports).
-  duel (home.duel)       an enemy spike touching my line or ring: my spike on a free tile beside it, the builder on a tile
+  duel (line.duel)       an enemy spike touching my line or ring: my spike on a free tile beside it, the builder on a tile
                          out of the enemy spike's reach beside mine, healing it, until the enemy spike is gone (spike vs
                          spike: 12 every 4 rounds each, R-SPK-01, and my +HEAL_HP a round, R-HEAL-01). Paid only when the
                          salvo's titanium stays covered once the stock has reached the departure gate (strike.need_ti,
                          the rule spike.forward already uses: spikes.py).
-  ring (home.ring)       after the first enemy barrier on my ring or the first entrance conveyor lost: conveyors pointing
+  ring (ring.hold)       after the first enemy barrier on my ring or the first entrance conveyor lost: conveyors pointing
                          into the core on the free entrance tiles (no building goes on an occupied tile, R-BLD-04;
                          conveyors do not block movement, doc:1366-1376). Paid by the same rule as the duel spike.
 The rest of the numbers are rules: hit damage 2 (R-SCALE-03), one action or one move a round (R-ACT-01), store writes
@@ -124,13 +124,13 @@ def release(b, r, why=""):
 
 def observe(b, ct, r):
     """Every turn of a home builder: learn the core's alert, see hits outside the core's vision, report lost flow."""
-    hc = b.cfg["home"]
+    hc = homestate.switches(b.cfg)
     W = b.W
     cls, num = comms.unpack_home_head(b.head_raw)
     ax, ay, valid = comms.unpack_home_alert(b.sq_raw)
     if valid and b.num is not None and num == b.num and 0 <= ax < W and 0 <= ay < b.H:
         T = ay * W + ax
-        rel = getattr(b, "ld_rel", None)
+        rel = b.ld_rel
         if (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
             take(b, T, r, "core")
     if hc["heal"] and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
@@ -145,9 +145,7 @@ def self_sense(b, ct, r):
     no alert latency) and that has fewer than g healers beside it: I answer it and tell the core (R_THREAT, hit)."""
     mem = b.mem
     W = b.W
-    last = getattr(b, "ld_hp", None)
-    if last is None:
-        last = b.ld_hp = {}
+    last = b.ld_hp
     pos = ct.get_position()
     me_i = pos.y * W + pos.x
     eb = None
@@ -191,9 +189,7 @@ def self_sense(b, ct, r):
 
 def reopen_check(b, ct, r):
     mem = b.mem
-    dl = getattr(b, "ld_deliv", None)
-    if dl is None:
-        dl = b.ld_deliv = set()
+    dl = b.ld_deliv
     if r % homestate.FLOW_WINDOW == 0 and mem.harv:
         for h in mem.harv:
             if b.delivered(h, r):
@@ -240,7 +236,7 @@ def respond(b, ct, r):
     ld = b.ld
     if ld is None:
         return False
-    hc = b.cfg["home"]
+    hc = homestate.switches(b.cfg)
     mem = b.mem
     W = b.W
     T = ld["T"]

@@ -1,9 +1,10 @@
 from botcore import make_player
 from config import merged
+from entries import *  # noqa: F401,F403
 
-# development only: main_off.py plus the per-unit CPU/error summary lines on stderr
-_Base = make_player(merged({"c3": {"narrow": False}, "spike": {"home_clear": False, "forward": False}, "debug": {"report": True}}))
+# main_off.py plus the report lines (= v4d with report lines)
+_Base = make_player(merged(plus(V4D, REPORT)))
 
 
 class Player(_Base):
-    """Same behaviour as main_off.py, as a literal `class Player`."""
+    """The upload check wants a literal top-level `class Player` in main.py."""
