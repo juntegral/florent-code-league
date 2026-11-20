@@ -539,3 +539,14 @@
     - (b) 열린 격차와 설계 후보 셋을 원리 카드에 대조한다.
   - 후보는 대조를 거친 뒤에 고른다.
 - 트리 쪽: 자료조사 순서를 M-006(영역 I 문헌) 먼저로 바꿨다(채널 M-012). I5(반응하는 상대 앞의 투자 시점)와 I4를 1단계에서 끌어올리는 것이 다음 트리 작업이다.
+
+## 2026-11-20 15:43 UTC: 대회 접수 사실 — FCL 2026 시즌은 이미 끝났고, 지금은 시즌 사이의 열린 래더다
+
+자료조사 R-023(판단 노드 트리 `research/florent-schedule/`, 인용 24개를 메인 세션에서 다시 대조해 24/24 exact). 공식 홈과 약관의 문장이다.
+
+- **시즌 상태.** "FCL 2026 ran online through August 2026 and ended with live finals in Stockholm"(`fcl-q007`). 2027 시즌의 날짜·형식·상금은 미발표다(`fcl-q018`). 그래서 **지금 Florent에는 우승할 대회가 없다.** 남은 측정은 열린 래더의 레이팅뿐이다.
+- **시즌 사이.** "Test sprints with prizes for each new mechanic"(`fcl-q010`). 새 기제는 그것을 시험하는 스프린트보다 적어도 2주 앞서 엔진·SDK·문서와 함께 나온다(`fcl-q019`). 스프린트 날짜는 공개 페이지에 없고 Discord에 올라온다고 한다(`fcl-q018`). Discord는 열지 않았다.
+- **2026의 형식(참고).** 온라인 3주(2026년 8월) 뒤 32팀이 Stockholm 결승에 갔다(`fcl-q013`, `fcl-q014`). 2027은 다를 수 있다고 적혀 있다(`fcl-q015`).
+- **등급.** "Ranks from Bronze to Ascendant unlock after 100 matches"(`fcl-q006`). 우리 표시 "Unranked"는 68묶음이라 그런 것으로 읽는다(추정. 정의 문장은 없다).
+- **어긋남.** 홈은 "Matches are best of five"(`fcl-q012`)라고 적는다. 규칙 문서는 best-of-seven이다(`docs/florent-docs.md:157`). 우리 래더 묶음 68개는 모두 7판이다(`ops/results.jsonl`). 홈의 문장이 낡았다고 읽고, 관측을 따른다.
+- **뜻.** 이것은 처음에 했어야 할 대회 접수다. 사용자 지시(MIT용 준비 먼저, Florent는 천천히 시험대)와 맞는다. 서두를 마감이 없다. Florent의 "가장 높은 점수"는 레이팅으로 잰다. 스프린트 일정과 새 기제 공지는 사용자만 볼 수 있는 Discord에 있어 `USER-TODO.md`에 적는다.
