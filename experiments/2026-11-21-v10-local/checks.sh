@@ -18,7 +18,12 @@ if [ $part = b ] || [ $part = all ]; then
   # safety and scene games: every v10 entry against the six threat probes and v4d on the combat maps, replays kept
   RG_KEEP=$E/replays python3 -I $E/rungames.py $E/b_scene.jsonl --grid bots/v10/c_report.py,bots/v10/c_report_all.py $PROBES,bots/v4d/c_report.py $COMBAT 1 --swap > $E/b_scene.txt
   RG_KEEP=$E/replays python3 -I $E/rungames.py $E/b_addon.jsonl --grid bots/v10/c_report_duel.py,bots/v10/c_report_ring.py,bots/v10/c_report_flow.py bots/_probe/spike_mine.py,bots/_probe/spike_raider.py,bots/_probe/entrance_blocker.py,bots/v4d/c_report.py $COMBAT 1 > $E/b_addon.txt
+  # baseline for the scene counts: v4d in the same seats against the same probes (behaviour scenes are 0 by code there)
+  RG_KEEP=$E/replays python3 -I $E/rungames.py $E/b_base.jsonl --grid bots/v4d/c_report.py $PROBES $COMBAT 1 --swap > $E/b_base.txt
   python3 -I $E/rungames.py $E/b_eco.jsonl --grid bots/v10/c_report.py,bots/v10/c_report_all.py bots/v4d/c_report.py oresund,inari 1 --swap > $E/b_eco.txt
+fi
+if [ $part = s ] || [ $part = all ]; then
+  python3 -I $E/scene.py $E/scene.jsonl $E/b_scene.jsonl $E/b_addon.jsonl $E/b_base.jsonl > $E/scene.txt
 fi
 if [ $part = c ] || [ $part = all ]; then
   python3 -I $E/cpu_solo.py > $E/c_cpu_solo.txt

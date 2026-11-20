@@ -87,6 +87,7 @@ class Builder:
         self.ld_rel = None        # (tile, round) of the alert last released (linedef.observe)
         self.ld_hp = {}           # building id -> hp last seen (linedef.self_sense)
         self.ld_deliv = set()     # harvesters that delivered at the last output-period check (linedef.reopen_check)
+        self.ld_refused = set()   # alert tiles I told the core I cannot answer (linedef.release)
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []

@@ -96,6 +96,7 @@ class HomeState:
         self.asg = {}            # (x, y) -> [worker numbers]
         self.pairs = []          # [((x, y), num)] carried one a round
         self.alerted = set()     # worker numbers answering an alert (gate.reserve keeps them home)
+        self.refused = {}        # (x, y) -> worker numbers that said they cannot answer it (kept while the alert lasts)
         self.g_need = 0
         self.carry = None        # ((x, y), num) written this round
         self.ring = set(ring_tiles(self.cx, self.cy))
@@ -112,6 +113,9 @@ class HomeState:
     # ---- reports (core.process_reports)
     def remote_report(self, x, y, sender, status):
         if not self.on:
+            return
+        if status == comms.R_THREAT_REFUSE:
+            self.refused.setdefault((x, y), set()).add(sender)
             return
         if status & 1:
             if (x, y) not in self.remote:
@@ -130,6 +134,7 @@ class HomeState:
         mine_at = {}             # (x, y) -> info of my line building there
         enemy_at = {}            # (x, y) -> EntityType of an enemy building there
         nti = nv = 0
+        adj_ti = adj_v = 0       # my harvesters on entrance tiles feed the core directly (one output period: 2.5 a round)
         drops = {}
         for b in ids:
             info = self.known.get(b)
@@ -153,6 +158,16 @@ class HomeState:
                         info["dropped"] = True
                     info["hp"] = hp
                     mine_at[xy] = info
+                    if xy in self.eset and info["et"] == EntityType.HARVESTER:
+                        if "ore" not in info:
+                            try:
+                                info["ore"] = ct.get_tile_env(Position(xy[0], xy[1]))
+                            except Exception:
+                                info["ore"] = None
+                        if info["ore"] == Environment.ORE_VOLTIUM:
+                            adj_v += 1
+                        else:
+                            adj_ti += 1
                     if xy in self.eset and info["et"] == EntityType.CONVEYOR and \
                             info["dir"] == into_core_dir(xy[0], xy[1], self.cx, self.cy):
                         try:
@@ -185,8 +200,8 @@ class HomeState:
         if len(self.hist) > FLOW_WINDOW:
             self.hist.pop(0)
         n = float(len(self.hist))
-        self.rate_now = STACK * sum(h[0] for h in self.hist) / n + 2.5 * core.adj_harv
-        self.volt_now = STACK * sum(h[1] for h in self.hist) / n
+        self.rate_now = STACK * sum(h[0] for h in self.hist) / n + 2.5 * adj_ti
+        self.volt_now = STACK * sum(h[1] for h in self.hist) / n + 2.5 * adj_v
         # enemy builders beside my hurt tiles (a builder hit reaches orthogonal tiles only, doc:1016)
         hurt = [xy for xy, info in mine_at.items() if info["dropped"]]
         eb = []
@@ -233,7 +248,8 @@ class HomeState:
         if self.ring_trig:
             for xy in self.etiles:
                 x, y = xy
-                if 0 <= x < self.W and 0 <= y < self.H and xy not in mine_at and xy not in enemy_at:
+                if 0 <= x < self.W and 0 <= y < self.H and xy not in mine_at and xy not in enemy_at and \
+                        not any(cheb1(xy, s) for s in espikes_all):
                     P = Position(x, y)
                     try:
                         if ct.is_in_vision(P) and ct.get_tile_env(P) == Environment.EMPTY and \
@@ -290,6 +306,9 @@ class HomeState:
             al.append((-100.0, self.free_entr[0], "ring", 1))
         al.sort()
         self.alerts = [(xy, kind, need) for w, xy, kind, need in al]
+        live = set(xy for xy, kind, need in self.alerts)
+        for xy in [xy for xy in self.refused if xy not in live]:
+            del self.refused[xy]
         self.g_need = sum(need for xy, kind, need in self.alerts if kind in ("heal", "remote"))
         # responders: keep those already given, fill from free builders nearest the tile (last heartbeat position)
         away = core.strike.squad if core.strike.phase >= comms.PH_GO else set()
@@ -299,13 +318,14 @@ class HomeState:
         used = set()
         lat = 1 + len(self.alerts)
         for xy, kind, need in self.alerts:
-            keep = [n for n in old.get(xy, []) if n in core.workers and n not in bad and n not in used]
+            no = self.refused.get(xy, ())
+            keep = [n for n in old.get(xy, []) if n in core.workers and n not in bad and n not in used and n not in no]
             if kind == "remote":
                 s = self.remote.get(xy)
                 keep = [s] if s is not None and s in core.workers and s not in bad else []
             cands = []
             for n, w in core.workers.items():
-                if n in used or n in bad or n in keep:
+                if n in used or n in bad or n in keep or n in no:
                     continue
                 pos = w.get("pos")
                 if pos is None:

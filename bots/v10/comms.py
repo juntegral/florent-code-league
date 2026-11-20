@@ -156,6 +156,7 @@ HC_INTACT = 0
 HC_PRESSED = 1
 HC_CUT = 2
 R_THREAT_HIT = 1      # R_THREAT stamp low bits: 1 = a line tile of mine is being hit and I answer it, 0 = released
+R_THREAT_REFUSE = 2   # ... 2 = I cannot answer the alert the core named me for (the core names another builder)
 
 
 def pack_home_head(cls, responder):

@@ -108,13 +108,19 @@ def take(b, T, r, src):
     b.ev("ld take %s (%d,%d) was=%s" % (src, T % b.W, T // b.W, was))
 
 
-def release(b, r, why=""):
+def release(b, r, why="", refuse=False):
+    """Done with the alert. refuse: this builder cannot answer it (no path, no spot, the switch for that kind is off, the
+    tile is not what the core saw); for a core-named alert the core is told (R_THREAT, status R_THREAT_REFUSE) and names
+    another builder or nobody, and I do not take that tile again while the core still carries it to me."""
     ld = b.ld
     if ld is None:
         return
     T = ld["T"]
     if ld["src"] == "self":
         b.queue.append({"typ": comms.R_THREAT, "x": T % b.W, "y": T // b.W, "sent": 0, "k": 0})
+    elif refuse:
+        b.queue.append({"typ": comms.R_THREAT, "x": T % b.W, "y": T // b.W, "sent": 0, "k": comms.R_THREAT_REFUSE})
+        b.ld_refused.add(T)
     b.ld_rel = (T, r)
     b.ld = None
     b.path = None
@@ -128,11 +134,16 @@ def observe(b, ct, r):
     W = b.W
     cls, num = comms.unpack_home_head(b.head_raw)
     ax, ay, valid = comms.unpack_home_alert(b.sq_raw)
-    if valid and b.num is not None and num == b.num and 0 <= ax < W and 0 <= ay < b.H:
+    if cls == comms.HC_INTACT:
+        b.ld_refused.clear()
+    if valid and b.num is not None and 0 <= ax < W and 0 <= ay < b.H:
         T = ay * W + ax
-        rel = b.ld_rel
-        if (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
-            take(b, T, r, "core")
+        if num != b.num:
+            b.ld_refused.discard(T)          # the core names someone else for it: my refusal has been read
+        elif T not in b.ld_refused:
+            rel = b.ld_rel
+            if (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
+                take(b, T, r, "core")
     if hc["heal"] and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
             and b.num not in b.ctrl["cull"]:
         self_sense(b, ct, r)
@@ -222,11 +233,11 @@ def _stand(b, t):
 def _walk(b, ct, r, t, key):
     st = _stand(b, t)
     if not st:
-        release(b, r, "nostand")
+        release(b, r, "nostand", refuse=True)
         return False
     res = b.go(ct, set(st), key)
     if res == "nopath":
-        release(b, r, "nopath")
+        release(b, r, "nopath", refuse=True)
         return False
     return True
 
@@ -246,6 +257,11 @@ def respond(b, ct, r):
     here = pos.y * W + pos.x
     adj = mem.dir_between(here, T) >= 0
     tur = mem.eturrets.get(T)
+    if not ct.is_in_vision(P) and ld.get("g") is None and (tur is None or tur[0] != EntityType.SPIKE) \
+            and not (mem.bteam[T] == 1 and mem.bkind[T] in LINEK):
+        # a tile the core named that my map does not show as mine or as an enemy spike: walk until I see it, then read
+        # it on the spot (dropping it here would make the core name me again every STORE_LAG rounds)
+        return _walk(b, ct, r, T, ("ld", T))
     if tur is not None and tur[0] == EntityType.SPIKE:
         return duel(b, ct, r) if hc["duel"] else _drop(b, r, "duel off")
     if ld.get("g") is not None:
@@ -289,7 +305,7 @@ def respond(b, ct, r):
 
 
 def _drop(b, r, why):
-    release(b, r, why)
+    release(b, r, why, refuse=True)
     return False
 
 
@@ -304,6 +320,8 @@ def rebuild(b, ct, r, adj):
     if not adj:
         return _walk(b, ct, r, T, ("ldr", T))
     kind, dr = ld["was"]
+    if not ct.can_act():
+        return True
     if kind == K_HARV:
         cost = ct.get_harvester_cost()
         if ct.get_global_resources() < cost:
@@ -335,14 +353,16 @@ def ring(b, ct, r, adj, entr):
     W = b.W
     c = b.core_xy()
     pos = ct.get_position()
+    sp = spikes.enemy_spikes(mem)      # never inside a live enemy spike's reach (its strike costs the enemy nothing: P7)
     free = []
     for x, y in entr:
         if 0 <= x < W and 0 <= y < b.H:
             i = y * W + x
-            if mem.env[i] == 1 and mem.bkind[i] == 0 and i not in mem.mines:
+            if mem.env[i] == 1 and mem.bkind[i] == 0 and i not in mem.mines and not spikes.in_reach(W, i, sp):
                 free.append((abs(x - pos.x) + abs(y - pos.y), i))
     if not free:
-        return _drop(b, r, "ring full")
+        release(b, r, "ring full")
+        return False
     free.sort()
     t = free[0][1]
     if t != b.ld["T"]:
@@ -353,7 +373,10 @@ def ring(b, ct, r, adj, entr):
     if not adj:
         return _walk(b, ct, r, t, ("ldg", t))
     if not _pay_ok(b, ct, ct.get_conveyor_cost()):
-        return _drop(b, r, "ring unpaid")
+        release(b, r, "ring unpaid")       # not a refusal: the core names a builder again once it is paid for
+        return False
+    if not ct.can_act():
+        return True
     if ct.can_build_conveyor(P, d):
         ct.build_conveyor(P, d)
         mem.set_building(t, -1, K_CONV, 1, DIRS.index(d) + 1)
@@ -371,11 +394,13 @@ def duel(b, ct, r):
     T = ld["T"]
     sp = spikes.enemy_spikes(mem)
     if T not in sp:
-        return _drop(b, r, "enemy spike gone")
+        release(b, r, "enemy spike gone")
+        return False
     g = ld.get("g")
     if g is not None:
         if g not in mem.myturrets:
-            return _drop(b, r, "my spike gone")
+            release(b, r, "my spike gone")    # the core names a builder again while the enemy spike stands
+            return False
         pos = ct.get_position()
         here = pos.y * W + pos.x
         if mem.dir_between(here, g) >= 0 and not spikes.in_reach(W, here, sp):
@@ -402,7 +427,7 @@ def duel(b, ct, r):
             gy = T // W + dy
             if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
                 gi = gy * W + gx
-                if spikes.spot_ok(b, gi, en):
+                if gi not in ld.get("bad", ()) and spikes.spot_ok(b, gi, en):
                     sd = spikes.stands(b, gi, sp)
                     if sd:
                         d = min(abs(v % W - pos.x) + abs(v // W - pos.y) for v in sd)
@@ -414,12 +439,23 @@ def duel(b, ct, r):
     pos_i = pos.y * W + pos.x
     if pos_i in sd and not _pay_ok(b, ct, ct.get_spike_cost()):
         return True           # beside the spot, waiting for the titanium (the salvo's share is never touched)
-    res = spikes.build_at(b, ct, gi, sd, ("ldd", gi))
-    if res == "built":
+    res = b.go(ct, set(sd), ("ldd", gi))
+    if res == "nopath":
+        ld.setdefault("bad", set()).add(gi)
+        return True                        # another spot next round; none left: "no duel spot"
+    if res != "here":
+        return True
+    if not ct.can_act() or ct.get_global_resources() < ct.get_spike_cost():
+        return True
+    P = Position(gi % W, gi // W)
+    if ct.can_build_spike(P):
+        ct.build_spike(P)
+        mem.set_building(gi, -1, 6, 1, 0)
+        mem.myturrets[gi] = EntityType.SPIKE
+        b.did = True
         ld["g"] = gi
         _st(b)["ld_duel_spikes"] += 1
         b.ev("ld duel spike (%d,%d) on (%d,%d)" % (gi % W, gi // W, T % W, T // W))
         return True
-    if res == "fail":
-        return _drop(b, r, "duel build fail")
+    ld.setdefault("bad", set()).add(gi)    # something stands there that my map does not show
     return True
