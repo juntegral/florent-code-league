@@ -1,0 +1,39 @@
+D1 f0ee82b7-106d-40bb-8eff-ec0aa0b92d16_1 vs The Flotte Experience, map senja, our seat B, our core (18, 21), enemy core (18, 3), result LOSS by core_destroyed at r100
+milestones: {'v_conn': 8, 'stock60': 28, 'go': 34, 'stock140': 44, 'place': 95, 'fire': None, 'enemy_core_hit': None, 'end': 100}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  1(1)  1    0  278    0 0 0 4 500 |  2  3 4 500 {}
+  20 |  4(2)  4   20  157   40 0 0 4 500 |  3  4 4 500 {}
+  30 |  5(2)  5   70  196  140 0 0 4 500 |  5  5 4 500 {}
+  40 |  6(2)  6  130  129  240 1 0 5 500 |  6  7 4 500 {}
+  50 |  6(2)  6  170  224  340 1 0 5 500 |  6  7 4 500 {}
+  60 |  7(2)  7  220  238  420 1 0 5 500 |  7  7 4 500 {}
+  70 |  9(2)  9  270  226  540 1 0 5 500 |  7  7 4 500 {}
+  80 | 10(2) 10  330  299  640 1 1 5 500 |  7  7 4 500 {'spike': 1}
+  90 |  9(2)  9  352  349  704 1 1 6 482 |  7  7 4 500 {'sentinel': 2, 'spike': 1}
+ 100 |  0(0)  9  382  494  764 2 1 6   0 |  7  7 4 500 {'sentinel': 8}
+
+timeline
+r34   STORE phase 0 -> 1 squad [0, 1, 2]
+r77   THEM places spike at (22,9) core+4,-12 d12 beside ours
+r78   THEM e3 at (22,10) hits harvester(ours) at (23,10) core+5,-11 d11 | THEM spike shots on our harvester x1
+r79   REPORT #3 R_THREAT (23,10) status 1
+r80   STORE cls 0 -> 1 | STORE alert (23,10) responder #3
+r82   THEM spike shots on our harvester x1
+r84   THEM e1 at (24,14) hits harvester(ours) at (24,15) core+6,-6 d6
+r85   REPORT #3 R_THREAT (23,10) status 0
+r86   US u5(#4) heals harvester at (24,15) | US loses harvester at (23,10) core+5,-11 d11 by ['spike'] | THEM spike shots on our harvester x1 | STORE cls 1 -> 0 | REPORT #4 R_THREAT (24,15) status 1
+r87   STORE cls 0 -> 1 | STORE alert (24,15) responder #4
+r88   THEM places sentinel at (14,18) core+-4,-3 d4 beside ours
+r90   THEM places sentinel at (15,18) core+-3,-3 d3 beside ours
+r91   REPORT #3 R_THREAT (24,15) status 1
+r92   THEM builder e3 dies at (22,11) (damaged)
+r93   THEM places sentinel at (19,16) core+1,-5 d5 | THEM places sentinel at (16,21) core+-2,0 d2 beside ours
+r95   THEM places sentinel at (18,16) core+0,-5 d5 | THEM places sentinel at (17,19) core+-1,-2 d2 beside ours | STORE phase 1 -> 2 squad [0, 1, 2]
+r96   THEM places sentinel at (17,21) core+-1,0 d1 beside ours
+r97   THEM places sentinel at (21,20) core+3,-1 d2 beside ours
+r98   THEM e4 at (16,20) hits harvester(ours) at (15,20) core+-3,-1 d3
+r100  THEM e1 at (22,18) hits harvester(ours) at (23,18) core+5,-3 d4 | US places gunner at (21,14) core+3,-7 | THEM sentinel shots on our conveyor x1
+
+attack runs (attacker, tile, rounds, hits, target): [('e1', (23, 18), '100-100', 1, 'harvester(ours)'), ('e3', (23, 10), '78-78', 1, 'harvester(ours)'), ('e1', (24, 15), '84-84', 1, 'harvester(ours)'), ('e4', (15, 20), '98-100', 3, 'harvester(ours)')]

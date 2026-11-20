@@ -1,0 +1,95 @@
+{
+ "what": "Server verdict of v10 (server submission version 9, bots/v10 main.py = home.sense + line.heal + line.rebuild + gate.reserve) by its pre-registered scenes (docs/selection-argument-homecut.md sections 7-8, commit 10d9788), read from the 44 candidate games of ops/deep_queue.jsonl; baseline = the version-5 band games against the same opponent submissions (selection games, baseline only). Verdict text: verdict.md.",
+ "server_actions": "none",
+ "local_games": "none",
+ "holdout": "every replay through rr.open_game (tools/replay/holdout.py Holdout.why + graphfeat.refuse_holdout): 254 games, refused 0; sealed maps never opened",
+ "commands": [
+  [
+   "python3 -I experiments/2026-11-21-v10-server/scene_server.py experiments/2026-11-21-v10-server/scene_server.jsonl",
+   "scene_server_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/go_home_v10.py experiments/2026-11-21-v10-server/go_home_v10.jsonl",
+   "go_home_v10_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/exchange_v10.py experiments/2026-11-21-v10-server/episodes_v10.jsonl",
+   "exchange_v10_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/verdict_server.py scene_server.jsonl go_home_v10.jsonl",
+   "verdict_tables.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/calc_v10.py",
+   "calc_v10.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/diag_server.py scene_server.jsonl",
+   "diag_server.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/expect_deep.py",
+   "deep_expect.md, deep_selection.json (committed 491da55 before the deep reads)",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/deepread.py D1..D5",
+   "deep/D1.txt .. deep/D5.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/stand_check.py",
+   "stand_check.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/heal_phase.py",
+   "heal_phase.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/followup_v10.py",
+   "followup_v10.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/stoprule.py",
+   "stoprule.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/borderline.py",
+   "borderline.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v10-server/notes.py",
+   "notes_run.txt + experiments/deep-reads/2026-11-21/*.md (44)",
+   0
+  ],
+  [
+   "python3 -I ops/deep_queue.py close MATCH N --note PATH --result TEXT  (x44, from notes_run.txt)",
+   "ops/deep_queue.jsonl: 44 closed",
+   0
+  ]
+ ],
+ "verdicts": {
+  "home.sense": "scene present, no falsification (first six: 18/19 cls<=2r, 12/19 alert<=3r, 15/19 before the kill; quiet games 10, alerts 0)",
+  "line.heal behaviour": "undecidable (first six games with >= half healed: 3; threshold hit >= 4, miss <= 1)",
+  "line.heal outcome": "held (0 rule contradictions; 10 killed while attached = 8 turret shots + 2 k=2 with heals missing)",
+  "line.heal card-only": "case (material): unreachable 72 episodes, healed and held 0; k>=3 none (undecidable)",
+  "line.rebuild behaviour": "no falsification, weak scene (first six: reopen after a hit-kill 2 games, R_REOPEN-attributed 1; rebuild in live spike reach 0)",
+  "line.rebuild outcome": "direction not up (cut undone 4/16 = 0.250 vs 0.364)",
+  "gate.reserve behaviour": "falsification met under the strict reading, once (Big O heimaey r42, borderline.txt); 0/12 under the design's definition",
+  "gate.reserve outcome": "direction favourable, undecidable (3/8 vs 0.543; 5/10 vs 0.595)",
+  "stop rules": "none (tle 0, errors 0; dd -0.005 SE 0.059, no clearly worse opponent; 5m+Leviathan 12/14; oresund 6/6)"
+ },
+ "recommendation": "do not revert to v4d; keep v10 as the base; withdraw gate.reserve at the next upload (pre-registered consequence), re-register a fixed version; no other switch withdrawn"
+}

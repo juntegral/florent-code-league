@@ -1,0 +1,16 @@
+(a) followup_spike.py's detector on v10 (version 9) server games
+5m_lev_won  healed      HIT episodes   1: enemy spike within 2 in the next 20 rounds   0, enemy barrier   0
+5m_lev_won  not healed  HIT episodes   5: enemy spike within 2 in the next 20 rounds   3, enemy barrier   0
+other       healed      HIT episodes   1: enemy spike within 2 in the next 20 rounds   0, enemy barrier   0
+other       not healed  HIT episodes   3: enemy spike within 2 in the next 20 rounds   0, enemy barrier   3
+weak4_lost  healed      HIT episodes  58: enemy spike within 2 in the next 20 rounds   3, enemy barrier   4
+weak4_lost  not healed  HIT episodes 106: enemy spike within 2 in the next 20 rounds   8, enemy barrier  65
+weak4_won   healed      HIT episodes  14: enemy spike within 2 in the next 20 rounds   0, enemy barrier   0
+weak4_won   not healed  HIT episodes  10: enemy spike within 2 in the next 20 rounds   0, enemy barrier   5
+5m_lev_won  killed tiles   4: an enemy barrier on the killed tile within 10 rounds   0, spike 2; of the 1 cutting kills: barrier 0
+other       killed tiles   3: an enemy barrier on the killed tile within 10 rounds   3, spike 0; of the 3 cutting kills: barrier 3
+weak4_lost  killed tiles  85: an enemy barrier on the killed tile within 10 rounds  55, spike 1; of the 28 cutting kills: barrier 20
+weak4_won   killed tiles   7: an enemy barrier on the killed tile within 10 rounds   4, spike 0; of the 6 cutting kills: barrier 4
+
+(b) v10 rebuilds within 2 rounds of a kill (scene_server.jsonl rebuild2)
+rebuilt within 2 rounds 106; lost again on the same tile within 20 rounds 100

@@ -1,0 +1,46 @@
+D5 35ae0100-c714-4615-adab-b0142bf908a3_5 vs 5m, map tjorn, our seat B, our core (17, 13), enemy core (3, 13), result WIN by core_destroyed at r136
+milestones: {'v_conn': 12, 'stock60': 37, 'go': 40, 'stock140': 53, 'place': 104, 'fire': 113, 'enemy_core_hit': 114, 'end': 136}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  340    0 0 0 4 500 |  0  1 4 500 {}
+  20 |  1(1)  1   10  323   20 0 0 4 500 |  1  2 4 500 {}
+  30 |  2(2)  2   40  289   80 0 0 4 500 |  1  4 5 500 {}
+  40 |  3(2)  3   70  228  140 1 0 5 500 |  1  6 5 500 {}
+  50 |  3(2)  3  120  250  240 1 0 5 500 |  1  7 5 500 {}
+  60 |  3(2)  3  170  270  340 1 0 5 500 |  1  7 5 500 {}
+  70 |  3(2)  3  230  286  440 1 0 5 500 |  1  7 5 500 {}
+  80 |  4(2)  4  270  285  540 1 0 5 500 |  1  7 5 500 {}
+  90 |  5(2)  5  330  272  640 1 0 5 500 |  1  7 5 500 {}
+ 100 |  5(2)  5  370  362  720 1 1 5 500 |  1  7 5 500 {}
+ 110 |  5(2)  5  420  277  840 2 1 5 500 |  1  7 5 500 {}
+ 120 |  5(2)  5  430  422  860 3 0 5 500 |  1  7 5 356 {}
+ 130 |  5(2)  5  425  372  830 3 0 5 500 |  1  7 5 174 {}
+ 136 |  5(2)  5  370  258  720 3 0 5 500 |  0  7 5   0 {'spike': 1}
+
+timeline
+r40   STORE phase 0 -> 1 squad [0, 1, 2]
+r95   THEM places conveyor at (19,2) core+2,-11 d11 beside ours
+r97   THEM e2 at (19,2) hits conveyor(ours) at (20,2) core+3,-11 d11
+r98   REPORT #4 R_THREAT (20,2) status 1
+r99   STORE cls 0 -> 1 | STORE alert (20,2) responder #4
+r102  US u5(#4) heals conveyor at (20,2)
+r103  US u5(#4) heals conveyor at (20,2)
+r104  US u5(#4) heals conveyor at (20,2) | STORE phase 1 -> 2 squad [0, 1, 2]
+r105  US u5(#4) heals conveyor at (20,2)
+r106  US u5(#4) heals conveyor at (20,2)
+r107  US u5(#4) heals conveyor at (20,2)
+r108  US u5(#4) heals conveyor at (20,2)
+r109  US u5(#4) heals conveyor at (20,2)
+r110  US u5(#4) heals conveyor at (20,2)
+r111  US u5(#4) heals conveyor at (20,2)
+r112  US u5(#4) heals conveyor at (20,2)
+r113  US u5(#4) heals conveyor at (20,2) | STORE phase 2 -> 3 squad [0, 1, 2]
+r114  US u5(#4) heals conveyor at (20,2)
+r115  US u5(#4) heals conveyor at (20,2)
+r119  REPORT #4 R_THREAT (20,2) status 0
+r120  STORE cls 1 -> 0
+r135  THEM places spike at (6,12) core+-11,-1 d11 beside ours
+r136  THEM spike shots on our sentinel x1
+
+attack runs (attacker, tile, rounds, hits, target): [('e2', (20, 2), '97-115', 19, 'conveyor(ours)')]
