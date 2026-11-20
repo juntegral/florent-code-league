@@ -1,0 +1,202 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/protect-income/summ.py
+games 180
+
+== S1 funnel per opponent (rounds: min/median/max)
+Pantheon               n 30 won  1 | volt harvester placed 27  connected 20  stock60 14  GO 12  PLACE  3
+   first volt harvester 8/15/224 (n 27) | first connected 8/13.5/192 (n 20) | stock60 24/45/292 (n 14) | GO 36/48.5/344 (n 12)
+   enemy builder within 6 of our core 0/24/39 (n 30) | first enemy turret in our half 8/29/87 (n 30) | our core first hit 30/256/731 (n 17)
+Big O                  n 30 won 12 | volt harvester placed 29  connected 23  stock60 22  GO 20  PLACE 13
+   first volt harvester 8/14/344 (n 29) | first connected 8/13/297 (n 23) | stock60 24/42/174 (n 22) | GO 33/52/259 (n 20)
+   enemy builder within 6 of our core 9/35/257 (n 30) | first enemy turret in our half 49/96.5/190 (n 26) | our core first hit 188/316/524 (n 15)
+The Flotte Experience  n 30 won  3 | volt harvester placed 30  connected 28  stock60 17  GO 15  PLACE  5
+   first volt harvester 8/15/115 (n 30) | first connected 8/15/115 (n 28) | stock60 24/44/126 (n 17) | GO 33/43/127 (n 15)
+   enemy builder within 6 of our core 4/47/98 (n 30) | first enemy turret in our half 10/79/146 (n 30) | our core first hit 23/90/180 (n 30)
+Lorem Ipsum            n 30 won  7 | volt harvester placed 29  connected 21  stock60 18  GO 13  PLACE  9
+   first volt harvester 8/14/172 (n 29) | first connected 8/14/100 (n 21) | stock60 27/35.5/139 (n 18) | GO 35/84/525 (n 13)
+   enemy builder within 6 of our core 2/6/173 (n 30) | first enemy turret in our half 3/5/302 (n 29) | our core first hit 80/246/533 (n 12)
+5m                     n 30 won 24 | volt harvester placed 29  connected 29  stock60 28  GO 28  PLACE 27
+   first volt harvester 8/14/140 (n 29) | first connected 8/14/140 (n 29) | stock60 24/38/150 (n 28) | GO 38/58/151 (n 28)
+   enemy builder within 6 of our core 0/115/330 (n 17) | first enemy turret in our half 55/141.5/382 (n 14) | our core first hit 167/311.5/516 (n 6)
+Leviathan              n 30 won 24 | volt harvester placed 30  connected 30  stock60 29  GO 29  PLACE 25
+   first volt harvester 8/15/358 (n 30) | first connected 8/15/358 (n 30) | stock60 24/48/413 (n 29) | GO 35/64/414 (n 29)
+   enemy builder within 6 of our core 2/30.5/45 (n 30) | first enemy turret in our half 15/51.5/68 (n 30) | our core first hit 100/163.5/223 (n 4)
+
+== S2 why stock 60 was never reached (games without stock60), per opponent and per map
+Pantheon               {'reached60': 14, 'b_never_connected': 7, 'c_connected_then_blackout': 7, 'a_no_volt_harvester': 2}
+Big O                  {'reached60': 22, 'b_never_connected': 6, 'a_no_volt_harvester': 1, 'c_connected_then_blackout': 1}
+The Flotte Experience  {'reached60': 17, 'c_connected_then_blackout': 11, 'b_never_connected': 2}
+Lorem Ipsum            {'reached60': 18, 'b_never_connected': 8, 'c_connected_then_blackout': 3, 'a_no_volt_harvester': 1}
+5m                     {'reached60': 28, 'c_connected_then_blackout': 1, 'a_no_volt_harvester': 1}
+Leviathan              {'reached60': 29, 'c_connected_then_blackout': 1}
+  weak4 dovre     n 20 {'b_never_connected': 13, 'reached60': 4, 'c_connected_then_blackout': 2, 'a_no_volt_harvester': 1} | core distance [35.4] | nearest volt ore dcore [11]
+  weak4 fano      n 20 {'reached60': 12, 'c_connected_then_blackout': 5, 'b_never_connected': 2, 'a_no_volt_harvester': 1} | core distance [11.3] | nearest volt ore dcore [3]
+  weak4 hallands  n 20 {'b_never_connected': 8, 'reached60': 7, 'c_connected_then_blackout': 3, 'a_no_volt_harvester': 2} | core distance [38.2] | nearest volt ore dcore [12]
+  weak4 heimaey   n 20 {'reached60': 16, 'c_connected_then_blackout': 4} | core distance [19.7] | nearest volt ore dcore [5]
+  weak4 senja     n 20 {'reached60': 20} | core distance [18.0] | nearest volt ore dcore [3]
+  weak4 tjorn     n 20 {'reached60': 12, 'c_connected_then_blackout': 8} | core distance [14.0] | nearest volt ore dcore [5]
+
+== S2b games that reached stock60: GO or not, and the round gap; GO without PLACE
+Pantheon               reached60 14 GO 12 (GO-stock60 1/8.5/52 (n 12)) noGO  2 | of GO: PLACE  3
+Big O                  reached60 22 GO 20 (GO-stock60 1/4.5/215 (n 20)) noGO  2 | of GO: PLACE 13
+The Flotte Experience  reached60 17 GO 15 (GO-stock60 1/1/49 (n 15)) noGO  2 | of GO: PLACE  5
+Lorem Ipsum            reached60 18 GO 13 (GO-stock60 1/35/497 (n 13)) noGO  5 | of GO: PLACE  9
+5m                     reached60 28 GO 28 (GO-stock60 1/11/59 (n 28)) noGO  0 | of GO: PLACE 27
+Leviathan              reached60 29 GO 29 (GO-stock60 1/1/50 (n 29)) noGO  0 | of GO: PLACE 25
+
+== S3 voltium disconnect events before stock60 (or game end), weak four: who cut what, where, when
+Pantheon               events  12 | cause {'spike': 9, 'builder': 3}
+   enemy-caused 12: removed kind {'conveyor': 11, 'harvester': 1} | round 17/30/221 (n 12) | tile dcore 2/4/12 (n 12) | chain len 4/6/26 (n 12)
+   enemy builders within 2 of the tile: >=1 in 10 | enemy spike adjacent in 9 | own builder within 3 in 7
+   tile afterwards (30 rounds): {'them barrier': 5, 'nothing': 5, 'them conveyor': 2}
+   reconnected later 0/12, rounds to reconnect -
+Big O                  events   3 | cause {'builder': 3}
+   enemy-caused 3: removed kind {'conveyor': 3} | round 20/43/336 (n 3) | tile dcore 2/4/13 (n 3) | chain len 4/10/36 (n 3)
+   enemy builders within 2 of the tile: >=1 in 3 | enemy spike adjacent in 0 | own builder within 3 in 2
+   tile afterwards (30 rounds): {'them barrier': 3}
+   reconnected later 1/3, rounds to reconnect 25/25/25 (n 1)
+The Flotte Experience  events  18 | cause {'spike': 16, 'builder': 2}
+   enemy-caused 18: removed kind {'harvester': 10, 'conveyor': 8} | round 15/73.5/138 (n 18) | tile dcore 2/5/11 (n 18) | chain len 4/6.5/32 (n 18)
+   enemy builders within 2 of the tile: >=1 in 17 | enemy spike adjacent in 16 | own builder within 3 in 12
+   tile afterwards (30 rounds): {'nothing': 17, 'them spike': 1}
+   reconnected later 0/18, rounds to reconnect -
+Lorem Ipsum            events   6 | cause {'builder': 6}
+   enemy-caused 6: removed kind {'conveyor': 6} | round 19/28.5/60 (n 6) | tile dcore 1/1/1 (n 6) | chain len 3/5/13 (n 6)
+   enemy builders within 2 of the tile: >=1 in 6 | enemy spike adjacent in 0 | own builder within 3 in 5
+   tile afterwards (30 rounds): {'them barrier': 6}
+   reconnected later 2/6, rounds to reconnect 10/11/12 (n 2)
+5m                     events   5 | cause {'spike': 4, 'builder': 1}
+   enemy-caused 5: removed kind {'conveyor': 5} | round 120/141/157 (n 5) | tile dcore 2/8/14 (n 5) | chain len 23/25/44 (n 5)
+   enemy builders within 2 of the tile: >=1 in 5 | enemy spike adjacent in 4 | own builder within 3 in 1
+   tile afterwards (30 rounds): {'nothing': 4, 'them conveyor': 1}
+   reconnected later 0/5, rounds to reconnect -
+Leviathan              events   2 | cause {'turret': 2}
+   enemy-caused 2: removed kind {'conveyor': 2} | round 68/68/68 (n 2) | tile dcore 1/1/1 (n 2) | chain len 4/5/6 (n 2)
+   enemy builders within 2 of the tile: >=1 in 2 | enemy spike adjacent in 0 | own builder within 3 in 2
+   tile afterwards (30 rounds): {'them barrier': 2}
+   reconnected later 0/2, rounds to reconnect -
+
+== S4 titanium disconnect events before r200
+Pantheon               events  77 in 30 games | cause {'spike': 45, 'turret': 19, 'builder': 13} | enemy-caused round 15/63/178 (n 77) dcore 1/3/10 (n 77) | reconnected 3/77 in 37/90/118 (n 3)
+   tile afterwards: {'them barrier': 45, 'nothing': 29, 'them conveyor': 2, 'us conveyor': 1}
+Big O                  events  48 in 30 games | cause {'builder': 42, 'turret': 6} | enemy-caused round 22/88/197 (n 48) dcore 1/4/12 (n 48) | reconnected 5/48 in 15/101/108 (n 5)
+   tile afterwards: {'them barrier': 26, 'nothing': 9, 'them conveyor': 9, 'them harvester': 2, 'them gunner': 1, 'us gunner': 1}
+The Flotte Experience  events  56 in 30 games | cause {'spike': 36, 'builder': 19, 'turret': 1} | enemy-caused round 14/105.5/171 (n 56) dcore 1/4.5/12 (n 56) | reconnected 0/56 in -
+   tile afterwards: {'nothing': 47, 'them harvester': 4, 'us conveyor': 2, 'them sentinel': 2, 'us spike': 1}
+Lorem Ipsum            events  81 in 30 games | cause {'builder': 79, 'turret': 2} | enemy-caused round 19/56/177 (n 81) dcore 1/1/11 (n 81) | reconnected 3/81 in 34/70/72 (n 3)
+   tile afterwards: {'them barrier': 73, 'nothing': 7, 'them conveyor': 1}
+5m                     events  43 in 30 games | cause {'spike': 34, 'builder': 9} | enemy-caused round 60/152/190 (n 43) dcore 1/4/15 (n 43) | reconnected 0/43 in -
+   tile afterwards: {'nothing': 28, 'them conveyor': 7, 'them harvester': 4, 'them spike': 4}
+Leviathan              events  16 in 30 games | cause {'turret': 16} | enemy-caused round 58/120/189 (n 16) dcore 1/1/1 (n 16) | reconnected 0/16 in -
+   tile afterwards: {'them barrier': 16}
+
+== S5 connected harvesters (volt, ti) and stock at checkpoints: median per opponent
+Pantheon               r50  n 30 | conn volt 0 ti 0.5 | alive volt 0 ti 2 | Ti collected us 60 them 145 | Ti stock 222.5 | volt collected 15 | builders 4 | enemy turrets in our half 2 barriers 1
+Pantheon               r100 n 30 | conn volt 0 ti 0 | alive volt 1 ti 3 | Ti collected us 130 them 420 | Ti stock 252 | volt collected 20 | builders 4 | enemy turrets in our half 4.5 barriers 7
+Pantheon               r200 n 28 | conn volt 0 ti 0 | alive volt 0 ti 2 | Ti collected us 130 them 925 | Ti stock 60.5 | volt collected 25 | builders 4 | enemy turrets in our half 8 barriers 14.5
+Big O                  r50  n 30 | conn volt 1 ti 2 | alive volt 1 ti 3 | Ti collected us 115 them 225 | Ti stock 235 | volt collected 55 | builders 4 | enemy turrets in our half 0 barriers 1
+Big O                  r100 n 30 | conn volt 1 ti 2 | alive volt 1.5 ti 4 | Ti collected us 335 them 720 | Ti stock 285.5 | volt collected 125 | builders 4.5 | enemy turrets in our half 0 barriers 5
+Big O                  r200 n 21 | conn volt 0 ti 1 | alive volt 1 ti 4 | Ti collected us 680 them 1900 | Ti stock 317 | volt collected 90 | builders 4 | enemy turrets in our half 2 barriers 13
+The Flotte Experience  r50  n 30 | conn volt 0 ti 2 | alive volt 0 ti 2 | Ti collected us 90 them 180 | Ti stock 196 | volt collected 35 | builders 5 | enemy turrets in our half 0 barriers 0
+The Flotte Experience  r100 n 27 | conn volt 0 ti 2 | alive volt 0 ti 3 | Ti collected us 400 them 640 | Ti stock 261 | volt collected 30 | builders 6 | enemy turrets in our half 2 barriers 0
+The Flotte Experience  r200 n  5 | conn volt 0 ti 0 | alive volt 0 ti 2 | Ti collected us 540 them 1490 | Ti stock 101 | volt collected 40 | builders 6 | enemy turrets in our half 1 barriers 0
+Lorem Ipsum            r50  n 30 | conn volt 0 ti 1 | alive volt 2 ti 2 | Ti collected us 110 them 105 | Ti stock 200.5 | volt collected 80 | builders 4 | enemy turrets in our half 0 barriers 6
+Lorem Ipsum            r100 n 30 | conn volt 0 ti 0 | alive volt 2 ti 4 | Ti collected us 195 them 465 | Ti stock 243.5 | volt collected 90 | builders 4 | enemy turrets in our half 0 barriers 11
+Lorem Ipsum            r200 n 20 | conn volt 0 ti 0 | alive volt 2 ti 4 | Ti collected us 185 them 1885 | Ti stock 259.5 | volt collected 45 | builders 4 | enemy turrets in our half 1 barriers 14
+5m                     r50  n 30 | conn volt 2 ti 3 | alive volt 2 ti 3 | Ti collected us 130 them 250 | Ti stock 225 | volt collected 115 | builders 4 | enemy turrets in our half 0 barriers 0
+5m                     r100 n 26 | conn volt 2 ti 5 | alive volt 2 ti 5 | Ti collected us 490 them 890 | Ti stock 391 | volt collected 355 | builders 5 | enemy turrets in our half 0 barriers 0
+5m                     r200 n  9 | conn volt 0 ti 0 | alive volt 2 ti 4 | Ti collected us 1380 them 2680 | Ti stock 1315 | volt collected 210 | builders 5 | enemy turrets in our half 4 barriers 0
+Leviathan              r50  n 30 | conn volt 2 ti 3 | alive volt 2 ti 3 | Ti collected us 130 them 120 | Ti stock 243.5 | volt collected 70 | builders 4 | enemy turrets in our half 0 barriers 0
+Leviathan              r100 n 29 | conn volt 2 ti 4 | alive volt 2 ti 4 | Ti collected us 480 them 590 | Ti stock 373 | volt collected 130 | builders 5 | enemy turrets in our half 1 barriers 0
+Leviathan              r200 n 18 | conn volt 2 ti 4.5 | alive volt 2 ti 6 | Ti collected us 1560 them 1490 | Ti stock 1300.5 | volt collected 245 | builders 5 | enemy turrets in our half 1 barriers 0
+
+== S6 first enemy turrets in our half (first 3 per game): kind, round, distance from our core
+Pantheon               {'spike': 78, 'gunner': 8, 'sentinel': 4} | round 8/41/146 (n 90) | dcore 2/3.5/13 (n 90)
+Big O                  {'gunner': 58, 'sentinel': 17} | round 49/115/431 (n 75) | dcore 1/7/16 (n 75)
+The Flotte Experience  {'sentinel': 59, 'spike': 31} | round 10/83/179 (n 90) | dcore 1/4/13 (n 90)
+Lorem Ipsum            {'launcher': 40, 'gunner': 25, 'sentinel': 18} | round 3/30/350 (n 83) | dcore 2/6/21 (n 83)
+5m                     {'spike': 40, 'sentinel': 1} | round 55/149/572 (n 41) | dcore 2/3/15 (n 41)
+Leviathan              {'sentinel': 85} | round 15/59/184 (n 85) | dcore 1/2/8 (n 85)
+
+== S7 our harvesters by position on the core-to-core axis (fwd: 0 our core, 1 enemy core), weak four, built before r150: built / cut by the enemy before r200 (own death or a disconnect with an enemy cause)
+  volt fwd [-9.00,  0.00)  built   0  cut   0  
+  volt fwd [ 0.00,  0.15)  built  40  cut  23  58%
+  volt fwd [ 0.15,  0.30)  built  37  cut  28  76%
+  volt fwd [ 0.30,  0.50)  built 101  cut  78  77%
+  volt fwd [ 0.50,  9.00)  built  11  cut   8  73%
+  ti   fwd [-9.00,  0.00)  built  73  cut  44  60%
+  ti   fwd [ 0.00,  0.15)  built 116  cut  65  56%
+  ti   fwd [ 0.15,  0.30)  built 175  cut  95  54%
+  ti   fwd [ 0.30,  0.50)  built 101  cut  64  63%
+  ti   fwd [ 0.50,  9.00)  built  48  cut  29  60%
+
+== S8 was a voltium ore further from the enemy available? (weak four, games with a voltium harvester)
+  map dovre     seat A first volt harvester dcore 11 fwd  0.44 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 6
+  map dovre     seat A first volt harvester dcore 11 fwd  0.46 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 1
+  map dovre     seat A first volt harvester dcore 13 fwd  0.48 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 1
+  map dovre     seat B first volt harvester dcore 11 fwd  0.44 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 4
+  map dovre     seat B first volt harvester dcore 11 fwd  0.46 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 1
+  map dovre     seat B first volt harvester dcore 13 fwd  0.48 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 4
+  map dovre     seat B first volt harvester dcore 14 fwd  0.56 | ores with fwd lower by > 0.05 within +4 tiles: 4 | games 1
+  map fano      seat A first volt harvester dcore  3 fwd  0.38 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 6
+  map fano      seat A first volt harvester dcore  3 fwd  0.44 | ores with fwd lower by > 0.05 within +4 tiles: 1 | games 1
+  map fano      seat A first volt harvester dcore  5 fwd  0.50 | ores with fwd lower by > 0.05 within +4 tiles: 2 | games 1
+  map fano      seat B first volt harvester dcore  3 fwd  0.38 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 11
+  map hallands  seat A first volt harvester dcore 12 fwd  0.46 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 1
+  map hallands  seat A first volt harvester dcore 13 fwd  0.46 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 7
+  map hallands  seat B first volt harvester dcore 13 fwd  0.46 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 9
+  map hallands  seat B first volt harvester dcore 14 fwd  0.52 | ores with fwd lower by > 0.05 within +4 tiles: 3 | games 1
+  map heimaey   seat A first volt harvester dcore  5 fwd  0.18 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 8
+  map heimaey   seat B first volt harvester dcore  5 fwd  0.18 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 12
+  map senja     seat A first volt harvester dcore  3 fwd  0.08 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 8
+  map senja     seat B first volt harvester dcore  3 fwd  0.08 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 12
+  map tjorn     seat A first volt harvester dcore  5 fwd  0.39 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 8
+  map tjorn     seat B first volt harvester dcore  5 fwd  0.39 | ores with fwd lower by > 0.05 within +4 tiles: 0 | games 12
+
+== S9 builders lost by r150, by cause (sum over games)
+Pantheon               n 30 {'spike': 40, 'self_removed': 1, 'turret': 3}
+Big O                  n 30 {'turret': 22}
+The Flotte Experience  n 30 {'spike': 5, 'self_removed': 3, 'mine': 15}
+Lorem Ipsum            n 30 {'self_removed': 1}
+5m                     n 30 {'mine': 1}
+Leviathan              n 30 {'turret': 1}
+
+== S10 our own turrets (first per game): kind, round
+Pantheon               games with a turret of ours 24/30 | first: {'gunner': 15, 'spike': 8, 'sentinel': 1} round 19/40/672 (n 24)
+Big O                  games with a turret of ours 27/30 | first: {'gunner': 13, 'sentinel': 9, 'spike': 5} round 45/109/627 (n 27)
+The Flotte Experience  games with a turret of ours 29/30 | first: {'gunner': 19, 'spike': 8, 'sentinel': 2} round 23/85/170 (n 29)
+Lorem Ipsum            games with a turret of ours 27/30 | first: {'gunner': 15, 'spike': 9, 'sentinel': 3} round 4/108/628 (n 27)
+5m                     games with a turret of ours 30/30 | first: {'sentinel': 27, 'spike': 2, 'gunner': 1} round 57/120/620 (n 30)
+Leviathan              games with a turret of ours 30/30 | first: {'gunner': 17, 'spike': 12, 'sentinel': 1} round 16/55.5/177 (n 30)
+
+== S11 voltium income once connected: rounds from first connection to stock60 (games that reached it)
+Pantheon               16/30/279 (n 13)
+Big O                  16/27/55 (n 22)
+The Flotte Experience  16/29/42 (n 17)
+Lorem Ipsum            16/21.5/39 (n 18)
+5m                     16/23.5/49 (n 28)
+Leviathan              16/33/55 (n 29)
+
+== S12 class c (connected, then voltium blackout before stock60): the blackout round and the cut that started it
+  The Flotte Experience  fano      B conn 11 blackout r16 until None | harvester (9, 8) dcore 3 by spike | vc_final 10 | enemy near6 r4
+  Pantheon               hallands  A conn 192 blackout r221 until None | conveyor (14, 4) dcore 12 by builder | vc_final 50 | enemy near6 r39
+  Pantheon               tjorn     A conn 12 blackout r23 until None | conveyor (8, 15) dcore 4 by spike | vc_final 30 | enemy near6 r9
+  Lorem Ipsum            tjorn     B conn 14 blackout r41 until None | conveyor (17, 15) dcore 1 by builder | vc_final 40 | enemy near6 r6
+  The Flotte Experience  dovre     A conn 115 blackout r138 until None | harvester (14, 14) dcore 11 by builder | vc_final 40 | enemy near6 r70
+  The Flotte Experience  tjorn     A conn 14 blackout r28 until None | harvester (9, 15) dcore 5 by spike | vc_final 40 | enemy near6 r15
+  Lorem Ipsum            tjorn     A conn 14 blackout r34 until None | conveyor (4, 15) dcore 1 by builder | vc_final 40 | enemy near6 r4
+  Lorem Ipsum            heimaey   A conn 15 blackout r19 until 58 | conveyor (5, 5) dcore 1 by builder | vc_final 0 | enemy near6 r4
+  The Flotte Experience  fano      A conn 10 blackout r15 until 60 | harvester (6, 7) dcore 3 by spike | vc_final 20 | enemy near6 r4
+  The Flotte Experience  tjorn     A conn 12 blackout r28 until None | harvester (9, 15) dcore 5 by spike | vc_final 40 | enemy near6 r15
+  Pantheon               fano      B conn 11 blackout r17 until None | conveyor (9, 9) dcore 2 by spike | vc_final 10 | enemy near6 r0
+  Pantheon               heimaey   B conn 15 blackout r30 until None | conveyor (16, 16) dcore 5 by spike | vc_final 30 | enemy near6 r12
+  The Flotte Experience  fano      A conn 64 blackout r70 until None | conveyor (5, 7) dcore 3 by spike | vc_final 10 | enemy near6 r4
+  The Flotte Experience  hallands  A conn 95 blackout r104 until None | conveyor (7, 10) dcore 8 by spike | vc_final 0 | enemy near6 r88
+  The Flotte Experience  tjorn     A conn 12 blackout r28 until None | harvester (9, 15) dcore 5 by spike | vc_final 40 | enemy near6 r15
+  Pantheon               tjorn     A conn 13 blackout r19 until None | conveyor (8, 15) dcore 4 by spike | vc_final 20 | enemy near6 r9
+  Pantheon               heimaey   A conn 15 blackout r36 until None | conveyor (7, 2) dcore 3 by spike | vc_final 40 | enemy near6 r12
+  Big O                  hallands  B conn 297 blackout r336 until None | conveyor (15, 25) dcore 13 by builder | vc_final 50 | enemy near6 r107
+  The Flotte Experience  fano      B conn 10 blackout r16 until 36 | conveyor (9, 9) dcore 2 by spike | vc_final 30 | enemy near6 r4
+  The Flotte Experience  dovre     B conn 102 blackout r112 until None | conveyor (27, 24) dcore 3 by spike | vc_final 0 | enemy near6 r47
+  The Flotte Experience  tjorn     B conn 13 blackout r77 until None | harvester (12, 15) dcore 5 by builder | vc_final 90 | enemy near6 r22
+  Pantheon               heimaey   B conn 15 blackout r30 until None | conveyor (17, 17) dcore 4 by spike | vc_final 40 | enemy near6 r12
+exit 0

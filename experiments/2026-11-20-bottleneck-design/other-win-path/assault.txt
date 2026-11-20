@@ -1,0 +1,60 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/assault.py
+games 180
+
+[a] THEIR core as a builder target. per opponent and round: games alive | median tiles open (not wall) / free (no blocking building) / safe (free and out of their spikes' reach) | games with safe >= 4 | games with safe == 0 | median their spikes within 2 of their core, sentinels, gunners
+  5m                     r100  n 26 | open 8 free 8 safe 8 | safe>=4: 26  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 0
+  5m                     r200  n  9 | open 8 free 8 safe 8 | safe>=4:  9  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 0
+  5m                     r400  n  4 | open 8 free 8 safe 8 | safe>=4:  4  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 0
+  5m                     r700  n  2 | open 8 free 8 safe 8 | safe>=4:  2  safe==0:  0 | spikes near core 1, sentinels 0, gunners 6, barriers 0
+  Big O                  r100  n 30 | open 8 free 8 safe 8 | safe>=4: 30  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 6
+  Big O                  r200  n 21 | open 8 free 8 safe 8 | safe>=4: 21  safe==0:  0 | spikes near core 0, sentinels 0, gunners 3, barriers 14
+  Big O                  r400  n 18 | open 8 free 8 safe 8 | safe>=4: 18  safe==0:  0 | spikes near core 0, sentinels 0, gunners 3, barriers 23
+  Big O                  r700  n 15 | open 8 free 8 safe 8 | safe>=4: 15  safe==0:  0 | spikes near core 0, sentinels 1, gunners 3, barriers 24
+  Leviathan              r100  n 29 | open 8 free 8 safe 8 | safe>=4: 29  safe==0:  0 | spikes near core 0, sentinels 1, gunners 0, barriers 0
+  Leviathan              r200  n 18 | open 8 free 8 safe 8 | safe>=4: 18  safe==0:  0 | spikes near core 0, sentinels 2, gunners 0, barriers 0
+  Leviathan              r400  n  8 | open 8 free 8 safe 8 | safe>=4:  8  safe==0:  0 | spikes near core 0, sentinels 2, gunners 0, barriers 0
+  Leviathan              r700  n  7 | open 8 free 8 safe 8 | safe>=4:  7  safe==0:  0 | spikes near core 0, sentinels 1, gunners 0, barriers 0
+  Lorem Ipsum            r100  n 30 | open 8 free 8 safe 8 | safe>=4: 30  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 11
+  Lorem Ipsum            r200  n 20 | open 8 free 8 safe 8 | safe>=4: 20  safe==0:  0 | spikes near core 0, sentinels 0, gunners 1, barriers 15
+  Lorem Ipsum            r400  n 17 | open 8 free 8 safe 8 | safe>=4: 17  safe==0:  0 | spikes near core 0, sentinels 1, gunners 2, barriers 15
+  Lorem Ipsum            r700  n 13 | open 8 free 8 safe 8 | safe>=4: 13  safe==0:  0 | spikes near core 0, sentinels 2, gunners 1, barriers 15
+  Pantheon               r100  n 30 | open 8 free 8 safe 2 | safe>=4:  4  safe==0:  7 | spikes near core 3, sentinels 0, gunners 0, barriers 7
+  Pantheon               r200  n 28 | open 8 free 8 safe 0 | safe>=4:  1  safe==0: 16 | spikes near core 4, sentinels 0, gunners 0, barriers 15
+  Pantheon               r400  n 20 | open 8 free 8 safe 0 | safe>=4:  1  safe==0: 15 | spikes near core 4, sentinels 0, gunners 0, barriers 19
+  Pantheon               r700  n 15 | open 8 free 8 safe 0 | safe>=4:  1  safe==0: 11 | spikes near core 4, sentinels 0, gunners 0, barriers 16
+  The Flotte Experience  r100  n 27 | open 8 free 8 safe 8 | safe>=4: 27  safe==0:  0 | spikes near core 0, sentinels 1, gunners 0, barriers 0
+  The Flotte Experience  r200  n  5 | open 8 free 8 safe 8 | safe>=4:  5  safe==0:  0 | spikes near core 0, sentinels 1, gunners 0, barriers 0
+  The Flotte Experience  r400  n  1 | open 8 free 8 safe 8 | safe>=4:  1  safe==0:  0 | spikes near core 0, sentinels 0, gunners 0, barriers 0
+
+[a2] their heals on their own core: games with any, by opponent; and in games where we shot their core
+  5m                     games 30 with their core heal 21 | games we shot their core 27: they healed in 21, median heals 16; we won 24 of those
+  Big O                  games 30 with their core heal  6 | games we shot their core 13: they healed in  6, median heals 0; we won 12 of those
+  Leviathan              games 30 with their core heal 23 | games we shot their core 23: they healed in 23, median heals 44; we won 22 of those
+  Lorem Ipsum            games 30 with their core heal  4 | games we shot their core  9: they healed in  4, median heals 0; we won 7 of those
+  Pantheon               games 30 with their core heal  1 | games we shot their core  2: they healed in  1, median heals 107; we won 1 of those
+  The Flotte Experience  games 30 with their core heal  0 | games we shot their core  4: they healed in  0, median heals 0; we won 3 of those
+  our builder attacks on their core, all games: 0
+
+[b] OUR core as their target: games where their builders hit our core
+  5m                     none
+  Big O                  games 15
+     dovre     L end r999  titanium_collected attacks 1759 (r234-r999, 2.3/round) turret shots {} our heals 908 core min 448
+     dovre     L end r764  core_destroyed     attacks  948 (r406-r764, 2.6/round) turret shots {} our heals 349 core min 0
+     dovre     L end r741  core_destroyed     attacks  594 (r378-r741, 1.6/round) turret shots {} our heals 189 core min 0
+     tjorn     L end r999  titanium_collected attacks  490 (r223-r527, 1.6/round) turret shots {'gunner': 63} our heals 377 core min 333
+     fano      L end r861  core_destroyed     attacks  384 (r321-r861, 0.7/round) turret shots {'sentinel': 45} our heals 295 core min 0
+     heimaey   L end r521  core_destroyed     attacks  377 (r316-r521, 1.8/round) turret shots {} our heals 66 core min 0
+     dovre     L end r999  titanium_collected attacks  268 (r524-r999, 0.6/round) turret shots {} our heals 188 core min 494
+     fano      L end r999  titanium_collected attacks  257 (r191-r606, 0.6/round) turret shots {} our heals 138 core min 286
+     heimaey   L end r420  core_destroyed     attacks  235 (r208-r420, 1.1/round) turret shots {'gunner': 28} our heals 53 core min 0
+     hallands  L end r999  titanium_collected attacks  173 (r370-r575, 0.8/round) turret shots {} our heals 95 core min 306
+     fano      L end r999  titanium_collected attacks  171 (r333-r492, 1.1/round) turret shots {'gunner': 2, 'sentinel': 15} our heals 165 core min 22
+     tjorn     L end r401  core_destroyed     attacks  164 (r271-r401, 1.3/round) turret shots {'sentinel': 37} our heals 130 core min 0
+     heimaey   W end r380  core_destroyed     attacks   83 (r277-r359, 1.0/round) turret shots {} our heals 48 core min 492
+     fano      L end r999  titanium_collected attacks   10 (r205-r214, 1.0/round) turret shots {} our heals 5 core min 480
+     tjorn     L end r999  titanium_collected attacks    9 (r346-r810, 0.0/round) turret shots {'sentinel': 8} our heals 42 core min 428
+  Leviathan              none
+  Lorem Ipsum            none
+  Pantheon               none
+  The Flotte Experience  none
+exit 0

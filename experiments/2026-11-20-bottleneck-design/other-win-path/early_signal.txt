@@ -1,0 +1,24 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/early_signal.py
+games 180
+per opponent x result: n | B6 by r40 / by r80 / never | T6 by r60 / by r100 | median B6, T6 | first T6 kinds
+  5m                     W n 24 | B6<=40:  5  B6<=80:  5  never: 13 | T6<=60:  5  T6<=100:  5 | med B6 84 T6 105 | {'harvester': 2, 'mine': 3}
+  5m                     L n  6 | B6<=40:  0  B6<=80:  0  never:  0 | T6<=60:  0  T6<=100:  0 | med B6 120 T6 147 | {}
+  Big O                  W n 12 | B6<=40:  6  B6<=80: 11  never:  0 | T6<=60:  5  T6<=100:  9 | med B6 62 T6 70 | {'barrier': 3, 'harvester': 5, 'sentinel': 1}
+  Big O                  L n 18 | B6<=40: 10  B6<=80: 13  never:  0 | T6<=60:  9  T6<=100: 13 | med B6 30 T6 66 | {'barrier': 10, 'harvester': 3}
+  Leviathan              W n 24 | B6<=40: 13  B6<=80: 24  never:  0 | T6<=60: 22  T6<=100: 24 | med B6 39 T6 51 | {'sentinel': 18, 'launcher': 4, 'harvester': 1, 'barrier': 1}
+  Leviathan              L n  6 | B6<=40:  6  B6<=80:  6  never:  0 | T6<=60:  6  T6<=100:  6 | med B6 21 T6 24 | {'harvester': 4, 'sentinel': 1, 'launcher': 1}
+  Lorem Ipsum            W n  7 | B6<=40:  6  B6<=80:  6  never:  0 | T6<=60:  6  T6<=100:  6 | med B6 6 T6 5 | {'launcher': 5, 'barrier': 1}
+  Lorem Ipsum            L n 23 | B6<=40: 23  B6<=80: 23  never:  0 | T6<=60: 23  T6<=100: 23 | med B6 6 T6 8 | {'barrier': 4, 'launcher': 19}
+  Pantheon               W n  1 | B6<=40:  1  B6<=80:  1  never:  0 | T6<=60:  1  T6<=100:  1 | med B6 34 T6 53 | {'barrier': 1}
+  Pantheon               L n 29 | B6<=40: 29  B6<=80: 29  never:  0 | T6<=60: 28  T6<=100: 29 | med B6 21 T6 23 | {'barrier': 11, 'spike': 17, 'sentinel': 1}
+  The Flotte Experience  W n  3 | B6<=40:  0  B6<=80:  0  never:  0 | T6<=60:  0  T6<=100:  1 | med B6 88 T6 141 | {'sentinel': 1}
+  The Flotte Experience  L n 27 | B6<=40: 14  B6<=80: 23  never:  0 | T6<=60: 14  T6<=100: 24 | med B6 22 T6 40 | {'spike': 11, 'sentinel': 9, 'harvester': 4}
+
+rule candidates over all 180 games: fires in losses / fires in wins
+  B6<=40                         losses  82/109  wins 31/71  [('5m:W', 5), ('Big O:L', 10), ('Big O:W', 6), ('Leviathan:L', 6), ('Leviathan:W', 13), ('Lorem Ipsum:L', 23), ('Lorem Ipsum:W', 6), ('Pantheon:L', 29), ('Pantheon:W', 1), ('The Flotte Experience:L', 14)]
+  B6<=40 and nB40>=2             losses  41/109  wins 15/71  [('5m:W', 5), ('Big O:L', 7), ('Big O:W', 2), ('Leviathan:L', 3), ('Leviathan:W', 5), ('Lorem Ipsum:L', 6), ('Lorem Ipsum:W', 3), ('Pantheon:L', 11), ('The Flotte Experience:L', 14)]
+  T6<=60                         losses  80/109  wins 39/71  [('5m:W', 5), ('Big O:L', 9), ('Big O:W', 5), ('Leviathan:L', 6), ('Leviathan:W', 22), ('Lorem Ipsum:L', 23), ('Lorem Ipsum:W', 6), ('Pantheon:L', 28), ('Pantheon:W', 1), ('The Flotte Experience:L', 14)]
+  T6<=100                        losses  95/109  wins 46/71  [('5m:W', 5), ('Big O:L', 13), ('Big O:W', 9), ('Leviathan:L', 6), ('Leviathan:W', 24), ('Lorem Ipsum:L', 23), ('Lorem Ipsum:W', 6), ('Pantheon:L', 29), ('Pantheon:W', 1), ('The Flotte Experience:L', 24), ('The Flotte Experience:W', 1)]
+  T6<=100 and no GO before T6    losses  89/109  wins 36/71  [('5m:W', 5), ('Big O:L', 12), ('Big O:W', 5), ('Leviathan:L', 6), ('Leviathan:W', 19), ('Lorem Ipsum:L', 23), ('Lorem Ipsum:W', 6), ('Pantheon:L', 29), ('Pantheon:W', 1), ('The Flotte Experience:L', 19)]
+  T6<=150 and no GO before T6    losses  97/109  wins 36/71  [('5m:L', 4), ('5m:W', 5), ('Big O:L', 14), ('Big O:W', 5), ('Leviathan:L', 6), ('Leviathan:W', 19), ('Lorem Ipsum:L', 23), ('Lorem Ipsum:W', 6), ('Pantheon:L', 29), ('Pantheon:W', 1), ('The Flotte Experience:L', 21)]
+exit 0

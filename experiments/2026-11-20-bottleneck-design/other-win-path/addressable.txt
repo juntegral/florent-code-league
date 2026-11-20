@@ -1,0 +1,86 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/addressable.py
+model check: kill_round(start 200, dist 30, bank 0, k 4) = 400 ; bank 300 -> 293 ; bank 300, k 7 -> 280 ; opening all-in start 6 dist 30 bank 230 k 6 -> 114
+
+per opponent: games | STARVED trigger fires at r200 (losses / wins) | of the losses it fires in: enemy core safe>=4 at r200 and r400 | modelled kill >= 20 rounds before the real end (reachable) by ending
+  5m                     games 30 (alive at r200:  9) | trigger in losses  2, in wins  0 | safe  2 | reachable: tc-losses  1, cd-losses  1
+  Big O                  games 30 (alive at r200: 21) | trigger in losses  9, in wins  0 | safe  9 | reachable: tc-losses  6, cd-losses  3
+  Leviathan              games 30 (alive at r200: 18) | trigger in losses  2, in wins  1 | safe  2 | reachable: tc-losses  1, cd-losses  0
+  Lorem Ipsum            games 30 (alive at r200: 20) | trigger in losses 16, in wins  0 | safe 16 | reachable: tc-losses  9, cd-losses  6
+  Pantheon               games 30 (alive at r200: 27) | trigger in losses 20, in wins  0 | safe  0 | reachable: tc-losses  0, cd-losses  0
+  The Flotte Experience  games 30 (alive at r200:  5) | trigger in losses  3, in wins  0 | safe  3 | reachable: tc-losses  0, cd-losses  0
+  ALL: trigger in losses 52, in wins 1 | safe 32 | reachable tc 17, cd 10
+
+games the trigger fires in: opponent map result GO end modelled-kill verdict
+   5m                     dovre     L:tc  go=-     end r999  kill 334   reach
+   5m                     hallands  L:cd  go=-     end r545  kill 317   reach
+   Big O                  dovre     L:cd  go=-     end r741  kill 334   reach
+   Big O                  dovre     L:cd  go=-     end r764  kill 334   reach
+   Big O                  dovre     L:tc  go=-     end r999  kill 334   reach
+   Big O                  dovre     L:tc  go=-     end r999  kill 334   reach
+   Big O                  dovre     L:tc  go=-     end r999  kill 334   reach
+   Big O                  hallands  L:tc  go=-     end r999  kill 338   reach
+   Big O                  hallands  L:tc  go=-     end r999  kill 338   reach
+   Big O                  hallands  L:tc  go=-     end r999  kill 338   reach
+   Big O                  heimaey   L:cd  go=-     end r521  kill 368   reach
+   Leviathan              dovre     L:tc  go=238   end r999  kill 334   reach
+   Leviathan              dovre     W     go=414   end r500  kill -     -
+   Leviathan              fano      L:cd  go=-     end r263  kill 373   late
+   Lorem Ipsum            dovre     L:cd  go=-     end r316  kill 334   late
+   Lorem Ipsum            dovre     L:cd  go=-     end r647  kill 334   reach
+   Lorem Ipsum            dovre     L:tc  go=-     end r999  kill 334   reach
+   Lorem Ipsum            dovre     L:tc  go=-     end r999  kill 334   reach
+   Lorem Ipsum            dovre     L:tc  go=-     end r999  kill 300   reach
+   Lorem Ipsum            fano      L:cd  go=-     end r498  kill 352   reach
+   Lorem Ipsum            fano      L:cd  go=525   end r763  kill 296   reach
+   Lorem Ipsum            hallands  L:cd  go=-     end r378  kill 338   reach
+   Lorem Ipsum            hallands  L:cd  go=-     end r423  kill 393   reach
+   Lorem Ipsum            hallands  L:tc  go=-     end r999  kill 338   reach
+   Lorem Ipsum            hallands  L:tc  go=-     end r999  kill 338   reach
+   Lorem Ipsum            heimaey   L:cd  go=-     end r360  kill 332   reach
+   Lorem Ipsum            heimaey   L:tc  go=-     end r999  kill 376   reach
+   Lorem Ipsum            heimaey   L:tc  go=-     end r999  kill 310   reach
+   Lorem Ipsum            heimaey   L:tc  go=-     end r999  kill 314   reach
+   Lorem Ipsum            heimaey   L:tc  go=-     end r999  kill 352   reach
+   Pantheon               dovre     L:tc  go=-     end r999  kill 334   guarded
+   Pantheon               dovre     L:tc  go=-     end r999  kill 334   guarded
+   Pantheon               fano      L:cd  go=-     end r286  kill 356   guarded
+   Pantheon               fano      L:cd  go=-     end r334  kill -     guarded
+   Pantheon               fano      L:cd  go=-     end r437  kill 466   guarded
+   Pantheon               fano      L:cd  go=344   end r646  kill 289   guarded
+   Pantheon               fano      L:tc  go=-     end r999  kill 396   guarded
+   Pantheon               hallands  L:tc  go=-     end r999  kill 379   guarded
+   Pantheon               hallands  L:tc  go=-     end r999  kill 380   guarded
+   Pantheon               hallands  L:tc  go=-     end r999  kill 398   guarded
+   Pantheon               hallands  L:tc  go=-     end r999  kill 385   guarded
+   Pantheon               hallands  L:tc  go=-     end r999  kill 364   guarded
+   Pantheon               heimaey   L:cd  go=-     end r265  kill 400   guarded
+   Pantheon               heimaey   L:cd  go=-     end r301  kill -     guarded
+   Pantheon               heimaey   L:cd  go=-     end r415  kill 380   guarded
+   Pantheon               heimaey   L:cd  go=-     end r621  kill 390   guarded
+   Pantheon               heimaey   L:cd  go=-     end r785  kill 476   guarded
+   Pantheon               tjorn     L:tc  go=-     end r999  kill 464   guarded
+   Pantheon               tjorn     L:tc  go=252   end r999  kill 464   guarded
+   Pantheon               tjorn     L:tc  go=-     end r999  kill 298   guarded
+   The Flotte Experience  dovre     L:cd  go=-     end r222  kill 354   late
+   The Flotte Experience  dovre     L:cd  go=-     end r241  kill 360   late
+   The Flotte Experience  tjorn     L:cd  go=-     end r201  kill 398   late
+
+losses that ended before r200 (no checkpoint; an r200 trigger is too late), per opponent:
+  5m                     0
+  Big O                  0
+  Leviathan              0
+  Lorem Ipsum            3
+  Pantheon               2
+  The Flotte Experience  23
+
+GO without PLACE (the squad is already at the enemy core): per opponent losses / wins, and enemy core safe>=4 at r200
+  5m                     n  1  lost  1  | safe>=4 at r100:  1
+  Big O                  n  7  lost  7  | safe>=4 at r100:  7
+  Leviathan              n  4  lost  3  | safe>=4 at r100:  4
+  Lorem Ipsum            n  4  lost  4  | safe>=4 at r100:  4
+  Pantheon               n  9  lost  9  | safe>=4 at r100:  1
+  The Flotte Experience  n 10  lost 10  | safe>=4 at r100:  7
+
+tiebreak conversion: tc-losses where our stored titanium at the end, turned into collected at 10 per 40 stored [model: harvester at scale 2.5 costs 50, the stack returns 10], would have passed their total
+   Leviathan              dovre     us 11550 + stored 12757 vs them 11770
+exit 0

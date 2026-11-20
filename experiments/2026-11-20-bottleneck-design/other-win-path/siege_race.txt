@@ -1,0 +1,73 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/siege_race.py
+5m                     cd-losses  4 | enemy turret within 8 of our core in  4 (S median 281, min 166) | modelled race from S won by >= 10 rounds:  1 | opening all-in won by >= 10 rounds:  4
+    dovre     dist 50 end r383  S 340   ti@S 1702  bots@S 5   kill from S 453   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r266  S 221   ti@S 1319  bots@S 5   kill from S 338   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r342  S 281   ti@S 127   bots@S 4   kill from S 431   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r545  S 166   ti@S 1057  bots@S 4   kill from S 304   opening kill 114   their core safe tiles r100 8
+Big O                  cd-losses  6 | enemy turret within 8 of our core in  6 (S median 132, min 50) | modelled race from S won by >= 10 rounds:  6 | opening all-in won by >= 10 rounds:  6
+    dovre     dist 50 end r741  S 618   ti@S 3899  bots@S 6   kill from S 718   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r764  S 182   ti@S 1235  bots@S 4   kill from S 316   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r861  S 50    ti@S 246   bots@S 4   kill from S 152   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r420  S 132   ti@S 306   bots@S 5   kill from S 221   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r521  S 105   ti@S 49    bots@S 4   kill from S 286   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r401  S 62    ti@S 257   bots@S 5   kill from S 160   opening kill 114   their core safe tiles r100 8
+Leviathan              cd-losses  2 | enemy turret within 8 of our core in  2 (S median 59, min 25) | modelled race from S won by >= 10 rounds:  2 | opening all-in won by >= 10 rounds:  2
+    fano      dist 16 end r263  S 25    ti@S 169   bots@S 4   kill from S 158   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r233  S 59    ti@S 340   bots@S 5   kill from S 136   opening kill 114   their core safe tiles r100 8
+Lorem Ipsum            cd-losses 11 | enemy turret within 8 of our core in 11 (S median 91, min 21) | modelled race from S won by >= 10 rounds:  5 | opening all-in won by >= 10 rounds: 11
+    dovre     dist 50 end r316  S 91    ti@S 476   bots@S 4   kill from S 225   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r647  S 532   ti@S 988   bots@S 4   kill from S 666   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r411  S 21    ti@S 98    bots@S 4   kill from S 182   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r498  S 56    ti@S 180   bots@S 4   kill from S 184   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r763  S 28    ti@S 109   bots@S 4   kill from S 185   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r378  S 321   ti@S 589   bots@S 4   kill from S 459   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r423  S 385   ti@S 127   bots@S 4   kill from S 535   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r360  S 236   ti@S 116   bots@S 4   kill from S 390   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r142  S 57    ti@S 264   bots@S 4   kill from S 155   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r152  S 123   ti@S 200   bots@S 4   kill from S 243   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r168  S 21    ti@S 328   bots@S 4   kill from S 119   opening kill 114   their core safe tiles r100 8
+Pantheon               cd-losses 15 | enemy turret within 8 of our core in 15 (S median 200, min 18) | modelled race from S won by >= 10 rounds:  3 | opening all-in won by >= 10 rounds: 15
+    dovre     dist 50 end r659  S 525   ti@S 1252  bots@S 4   kill from S 659   opening kill 114   their core safe tiles r100 2
+    fano      dist 16 end r286  S 253   ti@S 50    bots@S 3   kill from S 433   opening kill 114   their core safe tiles r100 2
+    fano      dist 16 end r334  S 267   ti@S 35    bots@S 0   kill from S None  opening kill 114   their core safe tiles r100 6
+    fano      dist 16 end r437  S 376   ti@S 11    bots@S 1   kill from S None  opening kill 114   their core safe tiles r100 2
+    fano      dist 16 end r646  S 18    ti@S 214   bots@S 4   kill from S 133   opening kill 114   their core safe tiles r100 2
+    heimaey   dist 26 end r265  S 200   ti@S 0     bots@S 3   kill from S 400   opening kill 114   their core safe tiles r100 2
+    heimaey   dist 26 end r301  S 190   ti@S 5     bots@S 1   kill from S None  opening kill 114   their core safe tiles r100 2
+    heimaey   dist 26 end r415  S 259   ti@S 67    bots@S 2   kill from S 535   opening kill 114   their core safe tiles r100 2
+    heimaey   dist 26 end r621  S 590   ti@S 443   bots@S 4   kill from S 700   opening kill 114   their core safe tiles r100 0
+    heimaey   dist 26 end r785  S 730   ti@S 10    bots@S 2   kill from S None  opening kill 114   their core safe tiles r100 0
+    senja     dist 18 end r188  S 67    ti@S 164   bots@S 5   kill from S 202   opening kill 114   their core safe tiles r100 2
+    senja     dist 18 end r200  S 40    ti@S 101   bots@S 5   kill from S 200   opening kill 114   their core safe tiles r100 2
+    senja     dist 18 end r216  S 100   ti@S 401   bots@S 5   kill from S 181   opening kill 114   their core safe tiles r100 2
+    senja     dist 18 end r218  S 173   ti@S 374   bots@S 5   kill from S 254   opening kill 114   their core safe tiles r100 2
+    senja     dist 18 end r361  S 34    ti@S 176   bots@S 4   kill from S 164   opening kill 114   their core safe tiles r100 2
+The Flotte Experience  cd-losses 27 | enemy turret within 8 of our core in 27 (S median 88, min 22) | modelled race from S won by >= 10 rounds:  4 | opening all-in won by >= 10 rounds: 19
+    dovre     dist 50 end r110  S 90    ti@S 347   bots@S 4   kill from S 224   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r147  S 92    ti@S 295   bots@S 4   kill from S 226   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r157  S 92    ti@S 433   bots@S 4   kill from S 226   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r222  S 101   ti@S 624   bots@S 4   kill from S 235   opening kill 114   their core safe tiles r100 8
+    dovre     dist 50 end r241  S 98    ti@S 577   bots@S 4   kill from S 232   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r111  S 29    ti@S 191   bots@S 4   kill from S 153   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r175  S 96    ti@S 557   bots@S 3   kill from S 237   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r177  S 123   ti@S 479   bots@S 2   kill from S 389   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r192  S 116   ti@S 505   bots@S 4   kill from S 216   opening kill 114   their core safe tiles r100 8
+    fano      dist 16 end r246  S 136   ti@S 312   bots@S 4   kill from S 236   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r165  S 152   ti@S 3     bots@S 5   kill from S 351   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r167  S 147   ti@S 527   bots@S 4   kill from S 285   opening kill 114   their core safe tiles r100 8
+    hallands  dist 54 end r194  S 179   ti@S 168   bots@S 5   kill from S 312   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r109  S 40    ti@S 275   bots@S 4   kill from S 150   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r127  S 40    ti@S 275   bots@S 4   kill from S 150   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r131  S 65    ti@S 226   bots@S 5   kill from S 175   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r140  S 40    ti@S 269   bots@S 4   kill from S 150   opening kill 114   their core safe tiles r100 8
+    heimaey   dist 26 end r141  S 63    ti@S 194   bots@S 5   kill from S 186   opening kill 114   their core safe tiles r100 8
+    senja     dist 18 end r91   S 81    ti@S 371   bots@S 5   kill from S 162   opening kill 114   their core safe tiles r100 None
+    senja     dist 18 end r92   S 81    ti@S 299   bots@S 5   kill from S 162   opening kill 114   their core safe tiles r100 None
+    senja     dist 18 end r92   S 81    ti@S 291   bots@S 5   kill from S 165   opening kill 114   their core safe tiles r100 None
+    senja     dist 18 end r102  S 88    ti@S 432   bots@S 5   kill from S 169   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r109  S 95    ti@S 307   bots@S 5   kill from S 173   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r125  S 23    ti@S 333   bots@S 4   kill from S 121   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r134  S 23    ti@S 333   bots@S 4   kill from S 121   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r194  S 31    ti@S 288   bots@S 4   kill from S 129   opening kill 114   their core safe tiles r100 8
+    tjorn     dist 14 end r201  S 22    ti@S 318   bots@S 4   kill from S 120   opening kill 114   their core safe tiles r100 8
+exit 0
