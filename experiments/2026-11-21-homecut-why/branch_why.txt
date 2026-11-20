@@ -1,0 +1,133 @@
+$ python3 -I experiments/2026-11-21-homecut-why/branch_why.py run
+====================================================================================================
+SPIKE-Experience-1 02428f79 The Flotte Experience fano R=10 tile=[8, 9]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=2 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=2 conn_end=3 conn_min=1 ti_end=132 stock_end=10 phase_end=0 | wealth_end 434 ti_coll 110
+  home_clear    diverged r11     puppet 0.036 | turret_alive=False heals_target=9 our_hits_turret=0 our_losses_beside=3 our_heals=12 our_attacks=0 our_spikes=4 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=2 conn_end=2 conn_min=1 ti_end=99 stock_end=10 phase_end=0 | wealth_end 381 ti_coll 50
+  local_guard   diverged r11     puppet 0.054 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=4 our_heals=0 our_attacks=0 our_spikes=2 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=2 conn_end=3 conn_min=1 ti_end=171 stock_end=10 phase_end=0 | wealth_end 422 ti_coll 80
+====================================================================================================
+SPIKE-Experience-2 02428f79 The Flotte Experience heimaey R=126 tile=[18, 14]
+  none          reproduced True  puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=5 our_heals=20 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=0 conn_min=0 ti_end=366 stock_end=118 phase_end=1 | wealth_end 748 ti_coll 80
+  home_clear    diverged r127    puppet 0.208 | turret_alive=False heals_target=2 our_hits_turret=0 our_losses_beside=3 our_heals=41 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=3 conn_min=3 ti_end=416 stock_end=154 phase_end=1 | wealth_end 838 ti_coll 130
+  local_guard   diverged r127    puppet 0.361 | turret_alive=False heals_target=6 our_hits_turret=0 our_losses_beside=2 our_heals=8 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=0 conn_min=0 ti_end=339 stock_end=122 phase_end=1 | wealth_end 764 ti_coll 60
+====================================================================================================
+HIT2-O-1 931dcfa9 Big O fano R=15 tile=[11, 7]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=23 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=30 enemy_spikes_near=0 conn_end=4 conn_min=3 ti_end=152 stock_end=80 phase_end=0 | wealth_end 467 ti_coll 110
+  local_guard   diverged r18     puppet 0.042 | target_alive=True target_lost_r=None heals_target=6 enemy_hits_target=8 our_heals=11 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=28 enemy_spikes_near=0 conn_end=4 conn_min=4 ti_end=215 stock_end=80 phase_end=1 | wealth_end 519 ti_coll 150
+====================================================================================================
+HIT1-O-1 931dcfa9 Big O fano R=54 tile=[11, 10]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=64 heals_target=0 enemy_hits_target=10 our_heals=2 our_attacks=2 our_spikes=0 our_builders_lost=1 enemy_attacks=33 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=159 stock_end=112 phase_end=1 | wealth_end 486 ti_coll 80
+  local_guard   diverged r60     puppet 0.043 | target_alive=False target_lost_r=64 heals_target=0 enemy_hits_target=10 our_heals=5 our_attacks=2 our_spikes=0 our_builders_lost=0 enemy_attacks=32 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=266 stock_end=122 phase_end=1 | wealth_end 576 ti_coll 80
+====================================================================================================
+BARRIER-O-1 931dcfa9 Big O fano R=66 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=2 our_hits_ring=0 ring_barriers_removed=0 our_heals=2 our_attacks=2 our_spikes=0 our_builders_lost=3 enemy_attacks=30 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=208 stock_end=92 phase_end=1 | wealth_end 469 ti_coll 60
+  audit_noidle  diverged r70     puppet 0.067 | entrance_enemy_end=0 our_hits_ring=15 ring_barriers_removed=1 our_heals=6 our_attacks=31 our_spikes=0 our_builders_lost=3 enemy_attacks=30 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=146 stock_end=92 phase_end=1 | wealth_end 410 ti_coll 60
+  home_clear    diverged rNone   puppet 0.000 | entrance_enemy_end=2 our_hits_ring=0 ring_barriers_removed=0 our_heals=2 our_attacks=2 our_spikes=0 our_builders_lost=3 enemy_attacks=30 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=208 stock_end=92 phase_end=1 | wealth_end 469 ti_coll 60
+  local_guard   diverged r74     puppet 0.006 | entrance_enemy_end=2 our_hits_ring=0 ring_barriers_removed=0 our_heals=9 our_attacks=2 our_spikes=0 our_builders_lost=3 enemy_attacks=30 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=201 stock_end=92 phase_end=1 | wealth_end 465 ti_coll 60
+====================================================================================================
+SENTINEL-O-1 931dcfa9 Big O fano R=146 tile=[5, 6]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=0 our_attacks=11 our_spikes=1 our_builders_lost=1 enemy_attacks=3 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=153 stock_end=0 phase_end=0 | wealth_end 454 ti_coll 70
+  local_guard   diverged r147    puppet 0.217 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=2 our_heals=12 our_attacks=9 our_spikes=2 our_builders_lost=0 enemy_attacks=3 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=94 stock_end=0 phase_end=0 | wealth_end 448 ti_coll 70
+====================================================================================================
+HIT1-O-2 931dcfa9 Big O dovre R=79 tile=[18, 18]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=89 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=30 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=612 stock_end=0 phase_end=0 | wealth_end 989 ti_coll 190
+  local_guard   diverged r82     puppet 0.024 | target_alive=True target_lost_r=None heals_target=5 enemy_hits_target=10 our_heals=10 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=29 enemy_spikes_near=0 conn_end=3 conn_min=3 ti_end=630 stock_end=0 phase_end=0 | wealth_end 1001 ti_coll 190
+====================================================================================================
+HIT2-O-2 931dcfa9 Big O dovre R=593 tile=[25, 29]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=606 heals_target=0 enemy_hits_target=15 our_heals=22 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=95 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=3899 stock_end=0 phase_end=0 | wealth_end 4202 ti_coll 90
+  local_guard   diverged r595    puppet 0.019 | target_alive=False target_lost_r=606 heals_target=0 enemy_hits_target=15 our_heals=20 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=94 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=3901 stock_end=0 phase_end=0 | wealth_end 4204 ti_coll 90
+====================================================================================================
+BARRIER-O-2 931dcfa9 Big O tjorn R=127 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=0 our_heals=2 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=33 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=540 stock_end=74 phase_end=1 | wealth_end 733 ti_coll 0
+  audit_noidle  diverged r128    puppet 0.081 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=24 our_spikes=0 our_builders_lost=0 enemy_attacks=22 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=500 stock_end=74 phase_end=1 | wealth_end 693 ti_coll 0
+  home_clear    diverged rNone   puppet 0.000 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=0 our_heals=2 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=33 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=540 stock_end=74 phase_end=1 | wealth_end 733 ti_coll 0
+  local_guard   diverged r128    puppet 0.013 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=0 our_heals=21 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=33 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=527 stock_end=74 phase_end=1 | wealth_end 723 ti_coll 0
+====================================================================================================
+SENTINEL-O-2 931dcfa9 Big O tjorn R=158 tile=[21, 5]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=5 our_attacks=0 our_spikes=0 our_builders_lost=1 enemy_attacks=33 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=496 stock_end=74 phase_end=1 | wealth_end 703 ti_coll 0
+  local_guard   diverged r159    puppet 0.059 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=2 our_heals=8 our_attacks=0 our_spikes=0 our_builders_lost=1 enemy_attacks=27 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=589 stock_end=74 phase_end=1 | wealth_end 752 ti_coll 0
+====================================================================================================
+SPIKE-Pantheon-1 1b38d886 Pantheon dovre R=50 tile=[7, 4]
+  none          reproduced True  puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=2 conn_min=1 ti_end=406 stock_end=0 phase_end=0 | wealth_end 723 ti_coll 100
+  home_clear    diverged r57     puppet 0.015 | turret_alive=False heals_target=10 our_hits_turret=0 our_losses_beside=3 our_heals=10 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=2 conn_min=1 ti_end=418 stock_end=0 phase_end=0 | wealth_end 723 ti_coll 100
+  local_guard   diverged r53     puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=0 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=2 conn_min=1 ti_end=400 stock_end=0 phase_end=0 | wealth_end 697 ti_coll 100
+====================================================================================================
+HIT1-Pantheon-1 1b38d886 Pantheon dovre R=83 tile=[3, 5]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=93 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=412 stock_end=0 phase_end=0 | wealth_end 806 ti_coll 90
+  local_guard   diverged r91     puppet 0.162 | target_alive=False target_lost_r=93 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=2 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=359 stock_end=0 phase_end=0 | wealth_end 773 ti_coll 90
+====================================================================================================
+SPIKE-Pantheon-2 1b38d886 Pantheon hallands R=41 tile=[6, 6]
+  none          reproduced True  puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=0 conn_min=0 ti_end=211 stock_end=0 phase_end=0 | wealth_end 471 ti_coll 40
+  home_clear    diverged r42     puppet 0.105 | turret_alive=False heals_target=9 our_hits_turret=0 our_losses_beside=4 our_heals=18 our_attacks=0 our_spikes=4 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=3 conn_end=2 conn_min=2 ti_end=147 stock_end=0 phase_end=0 | wealth_end 453 ti_coll 110
+  local_guard   diverged r42     puppet 0.163 | turret_alive=False heals_target=12 our_hits_turret=0 our_losses_beside=2 our_heals=16 our_attacks=0 our_spikes=2 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=1 conn_end=0 conn_min=0 ti_end=196 stock_end=0 phase_end=0 | wealth_end 473 ti_coll 50
+====================================================================================================
+BARRIER-Pantheon-1 1b38d886 Pantheon hallands R=54 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=4 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=221 stock_end=0 phase_end=0 | wealth_end 481 ti_coll 0
+  audit_noidle  diverged r56     puppet 0.122 | entrance_enemy_end=2 our_hits_ring=22 ring_barriers_removed=1 our_heals=0 our_attacks=22 our_spikes=0 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=225 stock_end=0 phase_end=0 | wealth_end 479 ti_coll 0
+  home_clear    diverged r55     puppet 0.085 | entrance_enemy_end=1 our_hits_ring=0 ring_barriers_removed=2 our_heals=30 our_attacks=0 our_spikes=4 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=48 stock_end=0 phase_end=0 | wealth_end 385 ti_coll 0
+  local_guard   diverged r55     puppet 0.061 | entrance_enemy_end=3 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=208 stock_end=0 phase_end=0 | wealth_end 488 ti_coll 0
+====================================================================================================
+HIT1-Pantheon-2 1b38d886 Pantheon hallands R=207 tile=[14, 4]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=221 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=18 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=189 stock_end=40 phase_end=0 | wealth_end 665 ti_coll 140
+  local_guard   diverged r218    puppet 0.000 | target_alive=False target_lost_r=221 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=18 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=189 stock_end=40 phase_end=0 | wealth_end 665 ti_coll 140
+====================================================================================================
+BARRIER-Pantheon-2 1b38d886 Pantheon heimaey R=24 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=2 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=120 stock_end=88 phase_end=0 | wealth_end 411 ti_coll 10
+  audit_noidle  diverged r25     puppet 0.031 | entrance_enemy_end=0 our_hits_ring=15 ring_barriers_removed=1 our_heals=1 our_attacks=15 our_spikes=0 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=130 stock_end=100 phase_end=0 | wealth_end 406 ti_coll 10
+  home_clear    diverged r25     puppet 0.031 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=1 our_heals=11 our_attacks=0 our_spikes=2 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=64 stock_end=92 phase_end=0 | wealth_end 372 ti_coll 10
+  local_guard   diverged r25     puppet 0.020 | entrance_enemy_end=0 our_hits_ring=0 ring_barriers_removed=1 our_heals=10 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=2 conn_min=1 ti_end=222 stock_end=100 phase_end=0 | wealth_end 444 ti_coll 0
+====================================================================================================
+SENTINEL-Pantheon-1 1b38d886 Pantheon heimaey R=314 tile=[10, 4]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=4 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=1 enemy_attacks=9 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=37 stock_end=2 phase_end=0 | wealth_end 205 ti_coll 0
+  local_guard   diverged rNone   puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=4 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=1 enemy_attacks=9 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=37 stock_end=2 phase_end=0 | wealth_end 205 ti_coll 0
+====================================================================================================
+BARRIER-Ipsum-1 af1f6922 Lorem Ipsum fano R=7 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=1 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=9 enemy_spikes_near=0 conn_end=6 conn_min=0 ti_end=159 stock_end=70 phase_end=0 | wealth_end 474 ti_coll 120
+  audit_noidle  diverged r8      puppet 0.000 | entrance_enemy_end=0 our_hits_ring=15 ring_barriers_removed=1 our_heals=0 our_attacks=15 our_spikes=0 our_builders_lost=0 enemy_attacks=9 enemy_spikes_near=0 conn_end=5 conn_min=0 ti_end=70 stock_end=26 phase_end=0 | wealth_end 379 ti_coll 50
+  home_clear    diverged rNone   puppet 0.000 | entrance_enemy_end=1 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=9 enemy_spikes_near=0 conn_end=6 conn_min=0 ti_end=159 stock_end=70 phase_end=0 | wealth_end 474 ti_coll 120
+  local_guard   diverged r10     puppet 0.000 | entrance_enemy_end=1 our_hits_ring=0 ring_barriers_removed=0 our_heals=5 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=9 enemy_spikes_near=0 conn_end=5 conn_min=0 ti_end=95 stock_end=50 phase_end=0 | wealth_end 404 ti_coll 50
+====================================================================================================
+SENTINEL-Ipsum-1 af1f6922 Lorem Ipsum fano R=36 tile=[9, 6]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=2 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=3 conn_min=3 ti_end=259 stock_end=68 phase_end=0 | wealth_end 625 ti_coll 160
+  local_guard   diverged r37     puppet 0.100 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=1 our_heals=13 our_attacks=0 our_spikes=2 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=5 conn_min=5 ti_end=190 stock_end=158 phase_end=0 | wealth_end 579 ti_coll 160
+====================================================================================================
+HIT1-Ipsum-1 af1f6922 Lorem Ipsum fano R=75 tile=[11, 10]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=85 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=51 our_spikes=0 our_builders_lost=0 enemy_attacks=35 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=443 stock_end=0 phase_end=0 | wealth_end 800 ti_coll 140
+  local_guard   diverged r76     puppet 0.352 | target_alive=False target_lost_r=85 heals_target=0 enemy_hits_target=10 our_heals=7 our_attacks=2 our_spikes=0 our_builders_lost=0 enemy_attacks=35 enemy_spikes_near=0 conn_end=2 conn_min=2 ti_end=534 stock_end=0 phase_end=0 | wealth_end 891 ti_coll 140
+====================================================================================================
+BARRIER-Ipsum-2 af1f6922 Lorem Ipsum dovre R=19 tile=None
+  none          reproduced True  puppet 0.000 | entrance_enemy_end=4 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=10 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=511 stock_end=0 phase_end=0 | wealth_end 704 ti_coll 120
+  audit_noidle  diverged r20     puppet 0.050 | entrance_enemy_end=2 our_hits_ring=26 ring_barriers_removed=1 our_heals=0 our_attacks=26 our_spikes=0 our_builders_lost=0 enemy_attacks=10 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=501 stock_end=0 phase_end=0 | wealth_end 670 ti_coll 120
+  home_clear    diverged rNone   puppet 0.000 | entrance_enemy_end=4 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=10 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=511 stock_end=0 phase_end=0 | wealth_end 704 ti_coll 120
+  local_guard   diverged r35     puppet 0.010 | entrance_enemy_end=4 our_hits_ring=0 ring_barriers_removed=0 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=10 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=528 stock_end=0 phase_end=0 | wealth_end 712 ti_coll 120
+====================================================================================================
+HIT1-Ipsum-2 af1f6922 Lorem Ipsum dovre R=32 tile=[26, 28]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=42 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=22 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=517 stock_end=0 phase_end=0 | wealth_end 734 ti_coll 80
+  local_guard   diverged r35     puppet 0.050 | target_alive=False target_lost_r=42 heals_target=0 enemy_hits_target=10 our_heals=2 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=19 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=530 stock_end=0 phase_end=0 | wealth_end 743 ti_coll 80
+====================================================================================================
+HIT1-Experience-1 6f6b7407 The Flotte Experience dovre R=95 tile=[11, 11]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=110 heals_target=0 enemy_hits_target=15 our_heals=48 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=40 enemy_spikes_near=1 conn_end=5 conn_min=3 ti_end=123 stock_end=0 phase_end=0 | wealth_end 697 ti_coll 230
+  local_guard   diverged r96     puppet 0.246 | target_alive=False target_lost_r=110 heals_target=0 enemy_hits_target=15 our_heals=31 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=37 enemy_spikes_near=1 conn_end=3 conn_min=3 ti_end=368 stock_end=0 phase_end=0 | wealth_end 876 ti_coll 230
+====================================================================================================
+SENTINEL-Pantheon-2 97632a10 Pantheon senja R=126 tile=[19, 1]
+  none          reproduced True  puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=1 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=139 stock_end=378 phase_end=1 | wealth_end 560 ti_coll 0
+  local_guard   diverged r128    puppet 0.000 | turret_alive=False heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=2 our_attacks=0 our_spikes=1 our_builders_lost=1 enemy_attacks=0 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=152 stock_end=390 phase_end=1 | wealth_end 570 ti_coll 0
+====================================================================================================
+HIT2-Ipsum-1 a24c7065 Lorem Ipsum tjorn R=57 tile=[4, 12]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=68 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=32 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=15 stock_end=0 phase_end=0 | wealth_end 374 ti_coll 10
+  local_guard   diverged r63     puppet 0.009 | target_alive=False target_lost_r=68 heals_target=0 enemy_hits_target=10 our_heals=6 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=32 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=9 stock_end=0 phase_end=0 | wealth_end 371 ti_coll 10
+====================================================================================================
+HIT1-Experience-2 d9f6d6d8 The Flotte Experience fano R=111 tile=[1, 8]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=119 heals_target=0 enemy_hits_target=8 our_heals=24 our_attacks=6 our_spikes=0 our_builders_lost=2 enemy_attacks=12 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=263 stock_end=0 phase_end=0 | wealth_end 496 ti_coll 100
+  local_guard   diverged r112    puppet 0.076 | target_alive=False target_lost_r=119 heals_target=0 enemy_hits_target=8 our_heals=38 our_attacks=6 our_spikes=0 our_builders_lost=0 enemy_attacks=12 enemy_spikes_near=0 conn_end=1 conn_min=1 ti_end=231 stock_end=0 phase_end=0 | wealth_end 524 ti_coll 100
+====================================================================================================
+HIT2-Ipsum-2 cf982a2c Lorem Ipsum fano R=84 tile=[10, 10]
+  none          reproduced True  puppet 0.000 | target_alive=False target_lost_r=93 heals_target=0 enemy_hits_target=10 our_heals=0 our_attacks=9 our_spikes=0 our_builders_lost=0 enemy_attacks=37 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=354 stock_end=250 phase_end=0 | wealth_end 758 ti_coll 40
+  local_guard   diverged r85     puppet 0.000 | target_alive=False target_lost_r=93 heals_target=0 enemy_hits_target=10 our_heals=3 our_attacks=0 our_spikes=3 our_builders_lost=0 enemy_attacks=37 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=173 stock_end=250 phase_end=0 | wealth_end 640 ti_coll 40
+====================================================================================================
+SENTINEL-Ipsum-2 3ccb682f Lorem Ipsum fano R=386 tile=[7, 8]
+  none          reproduced True  puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=2 our_attacks=0 our_spikes=0 our_builders_lost=0 enemy_attacks=2 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=314 stock_end=0 phase_end=0 | wealth_end 725 ti_coll 0
+  local_guard   diverged r387    puppet 0.000 | turret_alive=True heals_target=0 our_hits_turret=0 our_losses_beside=3 our_heals=4 our_attacks=0 our_spikes=1 our_builders_lost=0 enemy_attacks=2 enemy_spikes_near=0 conn_end=0 conn_min=0 ti_end=252 stock_end=0 phase_end=0 | wealth_end 683 ti_coll 0
+
+real	3m4.991s
+user	3m7.796s
+sys	0m12.687s

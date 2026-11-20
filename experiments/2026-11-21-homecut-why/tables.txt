@@ -1,0 +1,72 @@
+==============================================================================================================
+weak4_lost: 97 games
+-- HIT: 660 episodes in 91 games
+   killed 490/660; target kinds killed {'conveyor': 451, 'splitter': 0, 'harvester': 39}; distance of the tile to our core block median 4.0
+   enemy per killed tile: hits median 10.0, Ti median 20.0 (sum 9048), attackers 1: 448, 2+: 42; most hits in one round 1: 454, 2+: 36
+   our loss per killed tile: base value sum 2133; harvesters cut at the kill > 0 in 167 (sum 237); restore never (before FIRE/end) 134; restore rounds median 15; rebuilt on the tile 27, rounds median 101; income model sum 2365 (rows with a restore)
+   answer room at the first hit (killed tiles): attacker seen 381; builder of ours could stand beside the tile before the kill (walk <= rounds to kill) 330; walk median 5, rounds to kill median 9.0; our Ti >= 1 488; our Ti >= 100 417
+   our answer: heals on the tile > 0 in 42 of 660 episodes (killed 10); our spike within 2 21
+   phase at the first hit of a cutting kill: PREP 149, GO+ 18; before stock60 115
+-- SPIKE: 191 episodes in 51 games
+   with a loss 186/191; tiles lost sum 717, base value sum 3834; enemy cost (scaled 모형) median 52.6; line tiles touched median 3
+   losses that cut harvesters 242 (sum 336), never restored 188; rounds to the first loss median 5.0
+   answer room at placement: seen 178; our builder could stand beside it (walk) median 3, <= 4 in 115; our ammo >= 24 (defend.py gunner gate) 56; our Ti >= 60 174
+   our answer: heals on a touched line tile 15; builder attacks on the spike 0; our spike beside it 8; our gunner/sentinel lined up 39; spike removed before our FIRE 77
+-- BARRIER: 61 episodes in 61 games
+   barriers on our ring per game median 8 (sum 453), on entrance tiles sum 371; enemy Ti (scaled 모형) median 66.2 sum 3831; most entrance tiles held at once: median 7, >= 6 in 41
+   first barrier round median 33; our builder beside a ring barrier then (walk 0) 28; seen 61
+   our answer: builder attacks on ring barriers > 0 in 0 games (sum 0 hits = 0 Ti); ring barriers removed 32; our spike touching one 14
+   rule cost to clear them by builder hits (30 HP / 2 per hit = 15 hits = 30 Ti each, doc:1259, doc:1016): sum 13590 Ti vs their 3831 Ti
+-- SENTINEL: 235 episodes in 62 games
+   shots at home median 6 (ammo sum 28800); with a loss 49/235, base value lost sum 727, cutting losses 9; enemy cost median 94.8
+   our answer: builder attacks on it 0; our turret within 3 135; removed 99; walk median 4; our ammo >= 24 121
+==============================================================================================================
+weak4_won: 23 games
+-- HIT: 126 episodes in 23 games
+   killed 77/126; target kinds killed {'conveyor': 71, 'splitter': 0, 'harvester': 6}; distance of the tile to our core block median 5
+   enemy per killed tile: hits median 10, Ti median 20 (sum 1520), attackers 1: 67, 2+: 10; most hits in one round 1: 69, 2+: 8
+   our loss per killed tile: base value sum 333; harvesters cut at the kill > 0 in 33 (sum 44); restore never (before FIRE/end) 24; restore rounds median 15; rebuilt on the tile 3, rounds median 58; income model sum 750 (rows with a restore)
+   answer room at the first hit (killed tiles): attacker seen 59; builder of ours could stand beside the tile before the kill (walk <= rounds to kill) 60; walk median 5, rounds to kill median 9; our Ti >= 1 77; our Ti >= 100 74
+   our answer: heals on the tile > 0 in 3 of 126 episodes (killed 0); our spike within 2 0
+   phase at the first hit of a cutting kill: PREP 20, GO+ 13; before stock60 15
+-- SPIKE: 1 episodes in 1 games
+   with a loss 1/1; tiles lost sum 2, base value sum 6; enemy cost (scaled 모형) median 64.8; line tiles touched median 2
+   losses that cut harvesters 0 (sum 0), never restored 0; rounds to the first loss median 5
+   answer room at placement: seen 1; our builder could stand beside it (walk) median 0, <= 4 in 1; our ammo >= 24 (defend.py gunner gate) 1; our Ti >= 60 1
+   our answer: heals on a touched line tile 0; builder attacks on the spike 0; our spike beside it 0; our gunner/sentinel lined up 0; spike removed before our FIRE 0
+-- BARRIER: 8 episodes in 8 games
+   barriers on our ring per game median 6.5 (sum 50), on entrance tiles sum 38; enemy Ti (scaled 모형) median 39.75 sum 342; most entrance tiles held at once: median 5.5, >= 6 in 4
+   first barrier round median 9.0; our builder beside a ring barrier then (walk 0) 6; seen 8
+   our answer: builder attacks on ring barriers > 0 in 0 games (sum 0 hits = 0 Ti); ring barriers removed 0; our spike touching one 0
+   rule cost to clear them by builder hits (30 HP / 2 per hit = 15 hits = 30 Ti each, doc:1259, doc:1016): sum 1500 Ti vs their 342 Ti
+-- SENTINEL: 9 episodes in 4 games
+   shots at home median 2 (ammo sum 360); with a loss 1/9, base value lost sum 3, cutting losses 0; enemy cost median 92.7
+   our answer: builder attacks on it 0; our turret within 3 5; removed 8; walk median 4; our ammo >= 24 9
+==============================================================================================================
+5m_lev_won: 48 games
+-- HIT: 46 episodes in 14 games
+   killed 28/46; target kinds killed {'conveyor': 28, 'splitter': 0, 'harvester': 0}; distance of the tile to our core block median 7.0
+   enemy per killed tile: hits median 10.0, Ti median 20.0 (sum 538), attackers 1: 26, 2+: 2; most hits in one round 1: 26, 2+: 2
+   our loss per killed tile: base value sum 84; harvesters cut at the kill > 0 in 10 (sum 14); restore never (before FIRE/end) 9; restore rounds median 13; rebuilt on the tile 0, rounds median None; income model sum 32 (rows with a restore)
+   answer room at the first hit (killed tiles): attacker seen 22; builder of ours could stand beside the tile before the kill (walk <= rounds to kill) 22; walk median 2.5, rounds to kill median 9.0; our Ti >= 1 28; our Ti >= 100 28
+   our answer: heals on the tile > 0 in 7 of 46 episodes (killed 1); our spike within 2 0
+   phase at the first hit of a cutting kill: PREP 2, GO+ 8; before stock60 2
+-- SPIKE: 21 episodes in 7 games
+   with a loss 18/21; tiles lost sum 77, base value sum 571; enemy cost (scaled 모형) median 56.6; line tiles touched median 5
+   losses that cut harvesters 61 (sum 100), never restored 61; rounds to the first loss median 5.0
+   answer room at placement: seen 17; our builder could stand beside it (walk) median 6, <= 4 in 4; our ammo >= 24 (defend.py gunner gate) 21; our Ti >= 60 20
+   our answer: heals on a touched line tile 1; builder attacks on the spike 0; our spike beside it 0; our gunner/sentinel lined up 2; spike removed before our FIRE 1
+-- BARRIER: 5 episodes in 5 games
+   barriers on our ring per game median 1 (sum 8), on entrance tiles sum 8; enemy Ti (scaled 모형) median 6.8 sum 54; most entrance tiles held at once: median 1, >= 6 in 0
+   first barrier round median 12; our builder beside a ring barrier then (walk 0) 1; seen 5
+   our answer: builder attacks on ring barriers > 0 in 0 games (sum 0 hits = 0 Ti); ring barriers removed 2; our spike touching one 1
+   rule cost to clear them by builder hits (30 HP / 2 per hit = 15 hits = 30 Ti each, doc:1259, doc:1016): sum 240 Ti vs their 54 Ti
+-- SENTINEL: 5 episodes in 3 games
+   shots at home median 1 (ammo sum 50); with a loss 4/5, base value lost sum 29, cutting losses 2; enemy cost median 72.6
+   our answer: builder attacks on it 0; our turret within 3 5; removed 3; walk median 3; our ammo >= 24 5
+==============================================================================================================
+weak4 lost, games with each pressure type (before our FIRE), by opponent
+  Pantheon               29 games: HIT 25, SPIKE 28, BARRIER 27, SENTINEL 17  (HIT = a line tile killed by builder hits; SPIKE = a spike that killed a tile)
+  The Flotte Experience  27 games: HIT 17, SPIKE 22, BARRIER 0, SENTINEL 26  (HIT = a line tile killed by builder hits; SPIKE = a spike that killed a tile)
+  Lorem Ipsum            23 games: HIT 23, SPIKE 0, BARRIER 23, SENTINEL 11  (HIT = a line tile killed by builder hits; SPIKE = a spike that killed a tile)
+  Big O                  18 games: HIT 18, SPIKE 0, BARRIER 11, SENTINEL 8  (HIT = a line tile killed by builder hits; SPIKE = a spike that killed a tile)
