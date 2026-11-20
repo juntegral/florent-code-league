@@ -1,0 +1,35 @@
+$ python3 -I experiments/2026-11-20-graph-features/challenge/baserate.py experiments/2026-11-20-graph-features
+top5 games 185 {'SS': 112, 'oL': 55, 'W': 18}
+base P(loss|top5) 0.903  P(SS|top5) 0.605
+top3_spike       fires 110/185 (0.59) | P(L|ev) 0.973 P(L|no ev) 0.800 | P(SS|ev) 0.864 | SS 95 oL 12 W 3
+any_cut_spike    fires 140/185 (0.76) | P(L|ev) 0.964 P(L|no ev) 0.711 | P(SS|ev) 0.793 | SS 111 oL 24 W 5
+spike_touch      fires 148/185 (0.80) | P(L|ev) 0.953 P(L|no ev) 0.703 | P(SS|ev) 0.757 | SS 112 oL 29 W 7
+spike_cheb4      fires 140/185 (0.76) | P(L|ev) 0.971 P(L|no ev) 0.689 | P(SS|ev) 0.793 | SS 111 oL 25 W 4
+spike_any        fires 150/185 (0.81) | P(L|ev) 0.947 P(L|no ev) 0.714 | P(SS|ev) 0.747 | SS 112 oL 30 W 8
+share_below_0.4  fires 134/185 (0.72) | P(L|ev) 0.970 P(L|no ev) 0.725 | P(SS|ev) 0.799 | SS 107 oL 23 W 4
+conn_drop2       fires 125/185 (0.68) | P(L|ev) 0.960 P(L|no ev) 0.783 | P(SS|ev) 0.776 | SS 97 oL 23 W 5
+conditional on spike_touch by r200 (top5):
+  any_cut_spike  on {'SS': 111, 'oL': 24, 'W': 5} off {'SS': 1, 'oL': 5, 'W': 2}
+  top3_spike     on {'SS': 95, 'oL': 12, 'W': 3} off {'SS': 17, 'oL': 17, 'W': 4}
+any_cut_spike earlier than spike_touch or without it: 0
+any_cut_spike == spike_touch round: 91 of 144
+SS: first spike kill - spike_touch: [(5, 97), (3, 7), (9, 3), (4, 3), (7, 2)]
+SS: spike_touch - spike_any: [(0, 91), (11, 5), (29, 4), (10, 3), (16, 1), (12, 1)] median 0.0
+SS: tag round - first spike kill: [(0, 68), (4, 19), (2, 10), (1, 3), (8, 3), (5, 2)]
+SS lead any_cut_spike: >=10: 5  1-9: 86  <=0: 20
+SS opponents: Counter({'Merch Trader': 28, 'Cookie SE': 26, 'AlphaDuck': 26, 'we eat rocks': 18, 'O(1)': 14})
+top5 wins by opponent: Counter({'O(1)': 8, 'AlphaDuck': 5, 'we eat rocks': 3, 'Merch Trader': 2})
+top5 wins by map: Counter({'oresund': 10, 'senja': 5, 'tjorn': 2, 'dovre': 1})
+$ python3 -I experiments/2026-11-20-graph-features/challenge/nonoresund.py experiments/2026-11-20-graph-features
+top5 non-oresund 150 Counter({'SS': 112, 'loss': 30, 'win': 8})
+any_cut_spike  fires 140/150  SS 111 oL 24 W 5 | wins total 8
+top3_spike     fires 110/150  SS 95 oL 12 W 3 | wins total 8
+spike_touch    fires 148/150  SS 112 oL 29 W 7 | wins total 8
+spike_any      fires 150/150  SS 112 oL 30 W 8 | wins total 8
+oresund top5: Counter({'loss': 25, 'win': 10}) any_cut fires 0
+SS by map: Counter({'hallands': 25, 'heimaey': 24, 'fano': 21, 'tjorn': 16, 'senja': 15, 'dovre': 11})
+non-top5 games with spike_any by r200: 1 of 270
+SS rows<=200 4432 with cut_cov_spike>0 218
+W top5 rows<=200 701 with cut_cov_spike>0 12
+$ python3 -I experiments/2026-11-20-graph-features/challenge/ties.py
+SS games at any_cut_spike round: 111  3rd==4th weight tie: 93  top3 fires: 63  tie-aware top3 fires: 93
