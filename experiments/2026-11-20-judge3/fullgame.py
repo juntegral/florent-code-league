@@ -5,7 +5,7 @@
   python3 -I experiments/2026-11-20-judge3/fullgame.py select   -> selected.json (top 3 (cell, alternative) by the rule)
   python3 -I experiments/2026-11-20-judge3/fullgame.py run      -> games.jsonl (baseline and alternative games)
   python3 -I experiments/2026-11-20-judge3/fullgame.py report   -> prints the paired outcome tables
-  python3 -I experiments/2026-11-20-judge3/fullgame.py run-ext | report-all   (prereg.md "추가 등록 1")
+  python3 -I experiments/2026-11-20-judge3/fullgame.py run-ext | report-ext | report-all   (prereg.md "추가 등록 1")
 
 Baseline game: bots/_judge/main_branch.py with JUDGE_ALT=none (= v4d, no resign) against each opponent, on the select and
 confirm maps of harness/pool_split.json, seeds 1001 and 1002, both seats. Trigger R* of a (cell, alternative) in that
@@ -213,6 +213,8 @@ def main():
         report()
     elif cmd == "run-ext":           # prereg.md "추가 등록 1"
         run(seeds=EXT_SEEDS, maps=EXT_MAPS, out="games_ext.jsonl")
+    elif cmd == "report-ext":        # prereg.md "추가 등록 1": the primary reading (new seeds only)
+        report(files=("games_ext.jsonl",), out="fullgame_summary_ext.json")
     elif cmd == "report-all":        # prereg.md "추가 등록 1": first run and extension together
         report(files=("games.jsonl", "games_ext.jsonl"), out="fullgame_summary_all.json")
     else:
