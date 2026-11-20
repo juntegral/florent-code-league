@@ -1,0 +1,80 @@
+$ python3 -I experiments/2026-11-21-homecut-selection/calc.py
+== A. rule arithmetic for the new numbers
+  k=1 attackers: healers needed g = ceil(k*2/4) = 1; rounds to kill an unhealed conveyor 10, harvester 15
+  k=2 attackers: healers needed g = ceil(k*2/4) = 1; rounds to kill an unhealed conveyor 5, harvester 7
+  k=3 attackers: healers needed g = ceil(k*2/4) = 2; rounds to kill an unhealed conveyor 3, harvester 5
+  k=4 attackers: healers needed g = ceil(k*2/4) = 2; rounds to kill an unhealed conveyor 2, harvester 3
+  a healer that arrives after w rounds of k=1 hits finds a conveyor at [20, 18, 16, 14, 12, 10, 8, 6, 4, 2] (w = 0..9)
+  scale 1.0: rebuild one conveyor 3.0 Ti vs their kill 20 Ti (ratio 6.7); entrance stub 3.0 Ti vs their kill-and-seal 20 + 3*s' Ti
+  scale 2.0: rebuild one conveyor 6.0 Ti vs their kill 20 Ti (ratio 3.3); entrance stub 6.0 Ti vs their kill-and-seal 20 + 3*s' Ti
+  scale 2.5: rebuild one conveyor 7.5 Ti vs their kill 20 Ti (ratio 2.7); entrance stub 7.5 Ti vs their kill-and-seal 20 + 3*s' Ti
+  scale 3.0: rebuild one conveyor 9.0 Ti vs their kill 20 Ti (ratio 2.2); entrance stub 9.0 Ti vs their kill-and-seal 20 + 3*s' Ti
+  rebuild is cheaper than their kill while scale < 6.67
+  need_ti: scale 2.0 303.6; +1 spike (+10%) 316.8 (+13.2); +8 conveyors (+8%) 312.4 (+8.8)
+  spike strikes to kill: {'conveyor': 2, 'harvester': 3, 'barrier': 3, 'spike': 4, 'builder': 4} -> rounds after the first strike: {'conveyor': 4, 'harvester': 8, 'barrier': 8, 'spike': 12, 'builder': 12}
+  spike duel: per 4 rounds theirs deals 12 to ours; one healer adds 16 -> net +4 (ours holds); ours kills theirs at strike 4 = 12 rounds after the first
+  bot standing on a line tile in spike reach (R-SPK-03) with one healer beside it: bot +4 per 4 rounds, building untouched; cost 2 builders per shielded tile
+  a barrier is placed in 1 action (1 round, R-ACT-01): rounds between first sight on the tile and the block = 0
+
+== B. episodes.jsonl: 1431 episodes in 148 games; go_home.jsonl: 180 games
+  games with a known opponent (an episode or a departure): weak four 120, 5m + Leviathan 60  [games with neither are not in this count; the why-report has 120 and 60]
+  -- HIT, weak four: 786 episodes in 114 games (per game median 4.0)
+     most attackers in one round: [(1, 741), (2, 44), (3, 1)]
+     k=1 episodes 741: reachable by rule (walk+1 <= hp/2) 592; of the reachable: healed 42, killed 401; walk median 3.0
+     games with >= 1 reachable k=1 episode 108; games with a heal on a hit tile 21; games where a reachable k=1 tile was killed 96
+     sensing at the first hit: core sees the tile 520, a builder sees it 470, either 637, of 786
+     reachable k=1 episodes by sensing: core or builder sees 523 of 592
+     our scale at the first hit: median 2.54, p90 3.15, max 4.39; share below 6.67: 786 of 786
+     distance of the hit tile to our core block: median 4.0, <= 6 (core vision r2 36) 568 of 786
+  -- SPIKE, weak four: 192 in 52 games; walk <= 4 116; rounds to the first loss median 5; our Ti >= 2 spikes at our scale (20*s + 20*(s+0.1)) 176
+  -- BARRIER, weak four: 69 games; first barrier round median 25 (p25 10); entrance tiles held at most: median 6; first barrier before our stock60 54
+  -- HIT, 5m + Leviathan: 59 episodes in 19 games (per game median 3)
+     most attackers in one round: [(1, 56), (2, 3)]
+     k=1 episodes 56: reachable by rule (walk+1 <= hp/2) 41; of the reachable: healed 7, killed 28; walk median 3
+     games with >= 1 reachable k=1 episode 16; games with a heal on a hit tile 3; games where a reachable k=1 tile was killed 15
+     sensing at the first hit: core sees the tile 23, a builder sees it 38, either 47, of 59
+     reachable k=1 episodes by sensing: core or builder sees 39 of 41
+     our scale at the first hit: median 2.76, p90 3.22, max 3.39; share below 6.67: 59 of 59
+     distance of the hit tile to our core block: median 7, <= 6 (core vision r2 36) 29 of 59
+  -- SPIKE, 5m + Leviathan: 39 in 12 games; walk <= 4 6; rounds to the first loss median 5; our Ti >= 2 spikes at our scale (20*s + 20*(s+0.1)) 37
+  -- BARRIER, 5m + Leviathan: 10 games; first barrier round median 28.0 (p25 12); entrance tiles held at most: median 2.0; first barrier before our stock60 9
+
+== C. departures (go_home.jsonl, first departure of a game)
+  INTACT   weak four       n 25 | stock >= 140 at departure: n  2, PLACE  2, won  2 | stock < 140: n 23, PLACE 14, won 10 | enemy builder within 4 of our core  9
+  INTACT   5m + Leviathan  n 50 | stock >= 140 at departure: n  9, PLACE  9, won  9 | stock < 140: n 41, PLACE 37, won 33 | enemy builder within 4 of our core 23
+  PRESSED  weak four       n 16 | stock >= 140 at departure: n  3, PLACE  2, won  1 | stock < 140: n 13, PLACE  7, won  6 | enemy builder within 4 of our core 10
+  PRESSED  5m + Leviathan  n  2 | stock >= 140 at departure: n  1, PLACE  1, won  1 | stock < 140: n  1, PLACE  1, won  1 | enemy builder within 4 of our core  2
+  CUT      weak four       n 19 | stock >= 140 at departure: n  3, PLACE  1, won  1 | stock < 140: n 16, PLACE  4, won  3 | enemy builder within 4 of our core 12
+  CUT      5m + Leviathan  n  5 | stock >= 140 at departure: n  1, PLACE  1, won  1 | stock < 140: n  4, PLACE  3, won  3 | enemy builder within 4 of our core  4
+  income-estimate lag (bots/v4d/core_unit.py:266, EMA 0.05): share left after k rounds: {5: 0.77, 10: 0.6, 20: 0.36, 30: 0.21}
+
+== D. can the scene be seen in a few games (binomial, per game; baseline shares from B)
+  share of weak-four games with a reachable k=1 HIT episode: 0.900; with a heal on a hit tile today: 0.175
+  n=4 weak-four games: P(>= 3 games offer the scene) = 0.948; P(>= 3 games show a heal | today's share) = 0.0186
+  n=6 weak-four games: P(>= 3 games offer the scene) = 0.999; P(>= 3 games show a heal | today's share) = 0.0706
+  n=8 weak-four games: P(>= 3 games offer the scene) = 1.000; P(>= 3 games show a heal | today's share) = 0.1509
+  weak-four games with a reachable, sensed k=1 episode: 104 of 120 (0.867), such episodes per game median 3.0
+  of those games today: >= half of such episodes healed 3 (0.029); >= half of such tiles alive at the episode end 41 (0.394)
+  n=6 such games: P(>= 4 games 'half healed' | today) = 0.00001, P(<= 1 | today) = 0.988; P(>= 4 games 'half alive' | today) = 0.1713, P(<= 1 | today) = 0.242
+     if the true per-game share were 0.6: P(>= 4 of 6) = 0.544, P(<= 1) = 0.041
+     if the true per-game share were 0.8: P(>= 4 of 6) = 0.901, P(<= 1) = 0.002
+  spike beside our line: Pantheon + Flotte games 52 of 60 -> P(>= 2 of 4 games) = 0.991
+  barrier on our ring: Pantheon + Lorem + Big O games 69 of 90 -> P(>= 2 of 4 games) = 0.958
+  first departure with the home PRESSED or CUT: weak-four games 35 of 120 -> P(>= 2 of 8 games) = 0.728
+
+== E. checks for the refutation rounds (weak-four HIT episodes)
+  alert latency 0 rounds (store writes show one round later, R-STORE-03): reachable 615 of 786 episodes; of the killed 423 of 567
+  alert latency 1 rounds (store writes show one round later, R-STORE-03): reachable 578 of 786 episodes; of the killed 397 of 567
+  alert latency 2 rounds (store writes show one round later, R-STORE-03): reachable 550 of 786 episodes; of the killed 373 of 567
+  alert latency 3 rounds (store writes show one round later, R-STORE-03): reachable 505 of 786 episodes; of the killed 337 of 567
+  episodes that overlap another HIT episode of the same game in time: 289 of 786; most tiles under attack at once per game (4 = 4+): [(1, 55), (2, 37), (3, 13), (4, 9)]
+  our strike phase at the first hit (0 PREP, 1 GO, 2 PLACE, 3 FIRE): [(0, 622), (1, 151), (2, 13)]
+  our builders alive at the first hit: [(1, 2), (2, 11), (3, 29), (4, 462), (5, 136), (6, 146)]
+
+== F. baselines for the other scenes (weak four)
+  games with a cutting HIT kill: 88; with >= 1 of those cuts undone before FIRE/end: 32 (0.364); P(>= 4 of 6 | today) = 0.133, P(<= 1 of 6 | today) = 0.294
+  ring games (Pantheon, Lorem, Big O) 69: most entrance tiles held at once [(1, 4), (2, 5), (3, 6), (4, 4), (5, 5), (6, 11), (7, 11), (8, 23)]; share <= 3: 0.217, >= 6: 0.652; P(>= 3 of 4 games <= 3 | today) = 0.034; P(>= 2 of 4 games >= 6 | today) = 0.876
+  first departures with the home PRESSED or CUT, weak four: 35; conn lower 30 rounds later 19 (0.543); line kill in the next 30 rounds 28; P(<= 1 of 4 lower | today) = 0.251; P(>= 3 of 4 lower | today) = 0.379
+  first departures with the home PRESSED or CUT, all six: 42; conn lower 30 rounds later 25 (0.595); line kill in the next 30 rounds 35; P(<= 1 of 4 lower | today) = 0.185; P(>= 3 of 4 lower | today) = 0.467
+  of those (weak four) with stock < 140 at departure: 29, PLACE 11, won 9
+  enemy spikes beside our line 192: removed before FIRE/end 77; rounds from placement to removal median 20; removed within 20 rounds 39
