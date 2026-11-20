@@ -1,0 +1,62 @@
+== A. server war-mode games (map != economy map), strike outcome against win
+   games 90 (v3 both runs 60, v6 30); maps ['dovre', 'fano', 'hallands', 'heimaey', 'senja', 'tjorn']
+   version 3: games 60, wins 7 | fired 9 -> wins 7 | not fired 51 -> wins 0 | departed, never fired 5 -> wins 0
+   version 6: games 30, wins 5 | fired 5 -> wins 5 | not fired 25 -> wins 0 | departed, never fired 4 -> wins 0
+   version all: games 90, wins 12 | fired 14 -> wins 12 | not fired 76 -> wins 0 | departed, never fired 9 -> wins 0
+   wins by win_condition (war mode): {"3": {"core_destroyed": 7, "titanium_collected": 0}, "6": {"core_destroyed": 5, "titanium_collected": 0}}
+   losses by win_condition (war mode): {"3": {"core_destroyed": 34, "titanium_collected": 19}, "6": {"core_destroyed": 13, "titanium_collected": 12}}
+   fired games that were lost:
+     v3.2 Cookie SE     tjorn    go 80 fire 145 end 562 core_destroyed our_core_first_hit 117
+     v3.2 Cookie SE     heimaey  go 141 fire 211 end 368 core_destroyed our_core_first_hit 123
+   departed and never fired:
+     v3.1 Merch Trader  tjorn    go 136 end 999 titanium_collected won 0 our spikes 0 heals_on_own_spike 0 ti100/200 110/110 our_core_first_hit None
+     v3.1 Cookie SE     senja    go 29 end 215 core_destroyed won 0 our spikes 0 heals_on_own_spike 0 ti100/200 80/160 our_core_first_hit 149
+     v3.1 Cookie SE     dovre    go 102 end 999 titanium_collected won 0 our spikes 0 heals_on_own_spike 0 ti100/200 540/830 our_core_first_hit None
+     v3.1 Cookie SE     heimaey  go 256 end 398 core_destroyed won 0 our spikes 3 heals_on_own_spike 0 ti100/200 290/960 our_core_first_hit 112
+     v3.2 O(1)          tjorn    go 49 end 321 core_destroyed won 0 our spikes 0 heals_on_own_spike 0 ti100/200 30/970 our_core_first_hit 120
+     v6.1 we eat rocks  senja    go 34 end 141 core_destroyed won 0 our spikes 4 heals_on_own_spike 9 ti100/200 230/230 our_core_first_hit 124
+     v6.1 Merch Trader  senja    go 38 end 371 core_destroyed won 0 our spikes 3 heals_on_own_spike 18 ti100/200 560/560 our_core_first_hit 343
+     v6.1 Merch Trader  tjorn    go 44 end 999 titanium_collected won 0 our spikes 3 heals_on_own_spike 29 ti100/200 0/0 our_core_first_hit None
+     v6.1 Cookie SE     senja    go 44 end 670 core_destroyed won 0 our spikes 8 heals_on_own_spike 66 ti100/200 380/380 our_core_first_hit 251
+== B. senja (server), every game: version, opponent, go, fire, won, our spikes, our heals on own spikes
+   AlphaDuck     v3.1 go None fire None won 0 end 307 core_destroyed spikes 0 heals_spk 0 ti100 140
+   AlphaDuck     v3.2 go None fire None won 0 end 151 core_destroyed spikes 0 heals_spk 0 ti100 270
+   AlphaDuck     v6.1 go None fire None won 0 end 185 core_destroyed spikes 2 heals_spk 15 ti100 90
+   Cookie SE     v3.1 go 29 fire None won 0 end 215 core_destroyed spikes 0 heals_spk 0 ti100 80
+   Cookie SE     v3.2 go None fire None won 0 end 286 core_destroyed spikes 0 heals_spk 0 ti100 300
+   Cookie SE     v6.1 go 44 fire None won 0 end 670 core_destroyed spikes 8 heals_spk 66 ti100 380
+   Merch Trader  v3.1 go 43 fire 113 won 1 end 141 core_destroyed spikes 0 heals_spk 0 ti100 520
+   Merch Trader  v3.2 go 37 fire 107 won 1 end 147 core_destroyed spikes 0 heals_spk 0 ti100 730
+   Merch Trader  v6.1 go 38 fire None won 0 end 371 core_destroyed spikes 3 heals_spk 18 ti100 560
+   O(1)          v3.1 go 38 fire 108 won 1 end 237 core_destroyed spikes 0 heals_spk 0 ti100 850
+   O(1)          v3.2 go 34 fire 104 won 1 end 393 core_destroyed spikes 0 heals_spk 0 ti100 860
+   O(1)          v6.1 go 40 fire 110 won 1 end 201 core_destroyed spikes 0 heals_spk 0 ti100 880
+   we eat rocks  v3.1 go None fire None won 0 end 236 core_destroyed spikes 0 heals_spk 0 ti100 110
+   we eat rocks  v3.2 go 36 fire 117 won 1 end 211 core_destroyed spikes 0 heals_spk 0 ti100 530
+   we eat rocks  v6.1 go 34 fire None won 0 end 141 core_destroyed spikes 4 heals_spk 9 ti100 230
+== C. departure and first-fire rounds (war mode), median over games where it happened
+   server v3  games 60: departed 14 (median round 48.5), fired 9 (median round 117), median fire - go 70
+   server v6  games 30: departed 9 (median round 44), fired 5 (median round 137), median fire - go 41
+   local v3   games 24: departed 9 (median round 39), fired 6 (median round 112.5), median fire - go 70.0
+   local v6   games 24: departed 17 (median round 184), fired 15 (median round 253), median fire - go 70
+== D. builders spawned per game (war mode), us / them
+   server v3  us 12.88 them 8.62
+   server v6  us 9.13 them 10.33
+   local v3   us 17.75 them 5.0
+   local v6   us 5.54 them 5.0
+== E. connected harvesters us / them (war mode, games still running at that round)
+   server v3  r25 1.92/1.43 (n 60); r50 2.13/2.63 (n 60); r75 1.93/3.55 (n 60); r100 1.53/4.08 (n 60); r150 1.38/5.12 (n 58); r200 1.09/5.98 (n 53)
+   server v6  r25 1.77/1.4 (n 30); r50 2.0/2.67 (n 30); r75 2.0/3.5 (n 30); r100 1.77/4.27 (n 30); r150 1.48/5.55 (n 29); r200 0.76/6.32 (n 25)
+   local v6   r25 2.21/0.42 (n 24); r50 2.54/0.42 (n 24); r75 2.75/0.58 (n 24); r100 2.38/0.62 (n 24); r150 1.9/0.62 (n 21); r200 1.85/0.75 (n 20)
+   server v6 war games by peak of our connected harvesters up to r100: {"1": 2, "2": 11, "3": 3, "4": 6, "5": 5, "7": 1, "9": 1, "10": 1}
+   server v6 war games: round of the first connected_drop2 (graphfeat), games with one 27 of 30, median 77
+== F. v6 war-mode losses on the server per opponent: win_condition, our core first hit
+   AlphaDuck     losses 6: core_destroyed 4 (end rounds [185, 242, 286, 297]; first hit by ['gunner', 'sentinel', 'sentinel', 'sentinel']), titanium_collected 2
+   Cookie SE     losses 4: core_destroyed 3 (end rounds [229, 271, 670]; first hit by ['sentinel', 'sentinel', 'sentinel']), titanium_collected 1
+   Merch Trader  losses 6: core_destroyed 1 (end rounds [371]; first hit by ['sentinel']), titanium_collected 5
+   O(1)          losses 4: core_destroyed 2 (end rounds [299, 431]; first hit by ['gunner', 'sentinel']), titanium_collected 2
+   we eat rocks  losses 5: core_destroyed 3 (end rounds [141, 175, 287]; first hit by ['sentinel', 'sentinel', 'sentinel']), titanium_collected 2
+== G. read_events.txt: lifetimes (died - born) of our spikes on tiles where we built more than one
+   O(1) dovre             tiles [(4, 5), (5, 7)]: spikes 19, died 18, lifetimes [39, 40, 51, 52, 52, 52, 52, 52, 52, 53, 53, 53, 53, 53, 53, 53, 60, 60]; in 50-54 rounds 14, median 52.5
+   Merch Trader hallands  tiles [(3, 2), (5, 3), (6, 2)]: spikes 10, died 8, lifetimes [9, 52, 52, 52, 52, 53, 53, 53]; in 50-54 rounds 7, median 52.0
+   Cookie SE dovre        tiles []: spikes 0, died 0, lifetimes []; in 50-54 rounds 0, median None

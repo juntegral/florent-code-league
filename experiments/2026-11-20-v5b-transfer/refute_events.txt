@@ -1,0 +1,298 @@
+== A. same (opponent, map): v3 run1, v3 run2, v6. Columns per round: TiC us, TiC them, Ti stored us,
+   builders alive us / them, harvesters us, connected us (graphfeat), territory share us
+-- O(1) dovre v3 run1 (we A, 7dc0ee77) titanium_collected winner B turns 1000
+   final TiC us 2160 them 9560
+   built us {'core': 1, 'builder_bot': 22, 'conveyor': 81, 'harvester': 15, 'gunner': 2, 'spike': 23} | lost us {'conveyor': 49, 'harvester': 9, 'builder_bot': 19, 'gunner': 2, 'spike': 23}
+   firsts us {'share_below_0.4': {'round': 25, 'share': 0.3755}, 'connected_drop2': {'round': 432, 'peak': 3, 'connected': 0}, 'spike_on_top3_cut': None}
+   r50   TiC   220   220  stored   437  bld 4/5  harv  2 conn 2  share 0.4704
+   r75   TiC   350   340  stored   385  bld 4/5  harv  5 conn 3  share 0.6091
+   r100  TiC   510   470  stored   322  bld 4/5  harv  7 conn 3  share 0.5774
+   r125  TiC   630   600  stored   502  bld 4/5  harv  5 conn 2  share 0.5709
+   r150  TiC   760   840  stored   645  bld 4/5  harv  6 conn 2  share 0.6412
+   r200  TiC  1010  1210  stored   783  bld 4/5  harv  7 conn 2  share 0.6181
+   r300  TiC  1510  1960  stored  1280  bld 4/8  harv  9 conn 2  share 0.5019
+   r400  TiC  2010  2720  stored  1829  bld 4/8  harv  7 conn 2  share 0.5492
+   r600  TiC  2160  4680  stored  1135  bld 2/8  harv  7 conn 0  share 0.5185
+   r998  TiC  2160  9550  stored    57  bld 3/8  harv  6 conn 0  share 0.3963
+   our harvester places [(5, 5, 1), (6, 1, 5), (56, 11, 1), (66, 13, 14), (74, 7, 15), (76, 14, 14), (84, 19, 19), (94, 15, 23), (141, 23, 15), (151, 14, 14), (179, 15, 7), (245, 1, 25), (266, 13, 14), (285, 29, 5), (336, 13, 16)]
+   our harvester removes [(93, 14, 14), (101, 5, 1), (101, 13, 14), (155, 14, 14), (271, 13, 14), (345, 13, 16), (346, 19, 19), (376, 23, 15), (656, 15, 23)]
+   our builder spawns [0, 1, 2, 3, 98, 185, 191, 216, 439, 440, 467, 528, 529, 550, 569, 607, 612, 620, 623, 632, 645, 646]
+   rounds with territory share < 0.4: 24/1000
+-- O(1) dovre v3 run2 (we B, dfac6d2a) titanium_collected winner A turns 1000
+   final TiC us 3160 them 9490
+   built us {'core': 1, 'builder_bot': 9, 'conveyor': 64, 'harvester': 63, 'spike': 2} | lost us {'conveyor': 36, 'harvester': 59, 'spike': 1, 'builder_bot': 5}
+   firsts us {'share_below_0.4': {'round': 34, 'share': 0.3985}, 'spike_on_top3_cut': {'round': 108, 'tiles': [[26, 28, 1], [26, 29, 1], [28, 25, 1]]}, 'connected_drop2': {'round': 111, 'peak': 3, 'connected': 1}}
+   r50   TiC   220   220  stored   497  bld 4/5  harv  2 conn 2  share 0.3662
+   r75   TiC   350   340  stored   625  bld 4/5  harv  2 conn 2  share 0.5683
+   r100  TiC   480   500  stored   644  bld 4/5  harv  4 conn 3  share 0.3405
+   r125  TiC   580   710  stored   672  bld 4/5  harv  4 conn 1  share 0.4422
+   r150  TiC   640   900  stored   777  bld 4/5  harv  4 conn 1  share 0.5377
+   r200  TiC   770  1270  stored   877  bld 4/8  harv  7 conn 1  share 0.5244
+   r300  TiC  1020  2050  stored  1264  bld 4/8  harv  9 conn 1  share 0.5556
+   r400  TiC  1270  2810  stored  1762  bld 4/8  harv  8 conn 1  share 0.5336
+   r600  TiC  1770  4570  stored  2551  bld 4/8  harv  6 conn 1  share 0.4244
+   r998  TiC  3160  9480  stored  1972  bld 4/8  harv  4 conn 1  share 0.204
+   our harvester places [(5, 29, 25), (6, 25, 29), (82, 17, 16), (82, 29, 5), (90, 23, 15), (162, 19, 29), (188, 11, 11), (189, 7, 15), (205, 1, 25), (219, 11, 1), (944, 25, 29), (945, 25, 29), (946, 25, 29), (947, 25, 29), (948, 25, 29), (949, 25, 29)]
+   our harvester removes [(90, 17, 16), (341, 11, 11), (407, 19, 29), (529, 7, 15), (650, 11, 1), (650, 29, 25), (944, 25, 29), (945, 25, 29), (946, 25, 29), (947, 25, 29), (948, 25, 29), (949, 25, 29)]
+   our builder spawns [0, 1, 2, 3, 468, 550, 633, 855, 856]
+   rounds with territory share < 0.4: 512/1000
+-- O(1) dovre v6 run1 (we A, 318f2e6b) titanium_collected winner B turns 1000
+   final TiC us 2950 them 9550
+   built us {'core': 1, 'builder_bot': 9, 'conveyor': 71, 'harvester': 11, 'spike': 25} | lost us {'conveyor': 32, 'spike': 23, 'harvester': 5, 'builder_bot': 5}
+   firsts us {'share_below_0.4': {'round': 27, 'share': 0.3971}, 'spike_on_top3_cut': {'round': 131, 'tiles': [[2, 4, 1], [2, 5, 1], [4, 1, 1]]}, 'connected_drop2': {'round': 136, 'peak': 3, 'connected': 1}}
+   r50   TiC   220   220  stored   455  bld 4/5  harv  2 conn 2  share 0.5135
+   r75   TiC   350   340  stored   483  bld 4/6  harv  5 conn 3  share 0.6495
+   r100  TiC   540   470  stored   719  bld 4/7  harv  5 conn 3  share 0.6461
+   r125  TiC   730   600  stored   842  bld 4/7  harv  6 conn 3  share 0.489
+   r150  TiC   830   720  stored   833  bld 4/7  harv  8 conn 1  share 0.5849
+   r200  TiC   950  1160  stored  1001  bld 4/7  harv  9 conn 1  share 0.5733
+   r300  TiC  1210  1940  stored   927  bld 4/8  harv 10 conn 1  share 0.5068
+   r400  TiC  1450  2870  stored   986  bld 4/8  harv  8 conn 1  share 0.5183
+   r600  TiC  1950  5090  stored   949  bld 4/8  harv  8 conn 1  share 0.5783
+   r998  TiC  2950  9550  stored  1702  bld 4/7  harv  6 conn 1  share 0.4072
+   our harvester places [(5, 5, 1), (6, 1, 5), (52, 15, 7), (60, 7, 15), (62, 11, 1), (107, 15, 23), (138, 23, 15), (142, 19, 19), (189, 1, 25), (233, 29, 5), (277, 14, 14)]
+   our harvester removes [(258, 19, 19), (342, 15, 23), (387, 14, 14), (773, 15, 7), (974, 23, 15)]
+   our builder spawns [0, 1, 2, 3, 471, 512, 698, 777, 990]
+   rounds with territory share < 0.4: 76/1000
+-- Merch Trader hallands v3 run1 (we B, 62c8f982) core_destroyed winner A turns 302
+   final TiC us 50 them 3280
+   built us {'core': 1, 'builder_bot': 8, 'conveyor': 68, 'harvester': 9} | lost us {'conveyor': 26, 'harvester': 1, 'builder_bot': 5, 'core': 1}
+   firsts us {'share_below_0.4': {'round': 5, 'share': 0.3749}, 'spike_on_top3_cut': {'round': 49, 'tiles': [[26, 27, 2], [27, 27, 2], [28, 27, 2]]}, 'connected_drop2': {'round': 54, 'peak': 3, 'connected': 0}}
+   r50   TiC    30    80  stored   287  bld 4/5  harv  2 conn 2  share 0.5313
+   r75   TiC    50   260  stored   224  bld 4/5  harv  5 conn 0  share 0.5561
+   r100  TiC    50   490  stored   106  bld 4/5  harv  6 conn 2  share 0.5193
+   r125  TiC    50   800  stored     3  bld 4/5  harv  7 conn 0  share 0.6121
+   r150  TiC    50  1100  stored    42  bld 4/7  harv  7 conn 0  share 0.5389
+   r200  TiC    50  1760  stored    54  bld 3/7  harv  8 conn 0  share 0.5208
+   r300  TiC    50  3260  stored    10  bld 3/7  harv  8 conn 0  share 0.4577
+   our harvester places [(31, 25, 21), (42, 21, 25), (53, 25, 17), (58, 21, 21), (74, 17, 9), (99, 17, 25), (118, 13, 21), (156, 15, 17), (180, 16, 16)]
+   our harvester removes [(162, 21, 25)]
+   our builder spawns [0, 1, 2, 3, 216, 248, 276, 300]
+   rounds with territory share < 0.4: 18/302
+-- Merch Trader hallands v3 run2 (we A, 1464daf9) titanium_collected winner B turns 1000
+   final TiC us 180 them 16760
+   built us {'core': 1, 'builder_bot': 26, 'conveyor': 118, 'harvester': 9} | lost us {'conveyor': 40, 'harvester': 1, 'builder_bot': 22}
+   firsts us {'share_below_0.4': {'round': 2, 'share': 0.3839}, 'spike_on_top3_cut': {'round': 59, 'tiles': [[2, 3, 4], [3, 3, 3], [4, 3, 2]]}, 'connected_drop2': {'round': 64, 'peak': 4, 'connected': 1}}
+   r50   TiC     0    40  stored   159  bld 4/5  harv  3 conn 3  share 0.4669
+   r75   TiC    90   210  stored   163  bld 4/5  harv  4 conn 1  share 0.5296
+   r100  TiC   120   440  stored    11  bld 4/5  harv  6 conn 1  share 0.5438
+   r125  TiC   160   710  stored     4  bld 4/5  harv  6 conn 1  share 0.4821
+   r150  TiC   180  1050  stored     6  bld 4/5  harv  6 conn 0  share 0.4611
+   r200  TiC   180  1890  stored    34  bld 4/5  harv  7 conn 0  share 0.5006
+   r300  TiC   180  3630  stored    38  bld 2/5  harv  7 conn 0  share 0.5591
+   r400  TiC   180  5390  stored    19  bld 2/5  harv  8 conn 0  share 0.4908
+   r600  TiC   180  8880  stored    10  bld 2/5  harv  8 conn 0  share 0.5309
+   r998  TiC   180 16730  stored    27  bld 4/5  harv  8 conn 0  share 0.4892
+   our harvester places [(42, 5, 9), (44, 9, 5), (49, 13, 5), (51, 9, 9), (83, 15, 13), (86, 5, 13), (184, 21, 5), (212, 14, 14), (308, 17, 9)]
+   our harvester removes [(212, 5, 9)]
+   our builder spawns [0, 1, 2, 3, 340, 368, 400, 432, 464, 492, 520, 544, 572, 600, 632, 660, 692, 724, 760, 796, 828, 860, 892, 924, 956, 992]
+   rounds with territory share < 0.4: 39/1000
+-- Merch Trader hallands v6 run1 (we A, 0319d596) titanium_collected winner B turns 1000
+   final TiC us 450 them 16620
+   built us {'core': 1, 'builder_bot': 8, 'conveyor': 108, 'harvester': 8, 'spike': 16, 'gunner': 1} | lost us {'conveyor': 30, 'spike': 9, 'builder_bot': 4}
+   firsts us {'share_below_0.4': {'round': 2, 'share': 0.3839}, 'spike_on_top3_cut': {'round': 107, 'tiles': [[3, 2, 5], [4, 2, 5], [5, 2, 5]]}, 'connected_drop2': {'round': 112, 'peak': 5, 'connected': 0}}
+   r50   TiC    10    40  stored   135  bld 4/5  harv  4 conn 4  share 0.4783
+   r75   TiC   190   210  stored   256  bld 4/5  harv  4 conn 3  share 0.5186
+   r100  TiC   370   430  stored   235  bld 4/5  harv  6 conn 5  share 0.4305
+   r125  TiC   450   720  stored    76  bld 4/5  harv  7 conn 0  share 0.5424
+   r150  TiC   450  1060  stored     6  bld 4/5  harv  8 conn 0  share 0.4976
+   r200  TiC   450  1870  stored     8  bld 3/5  harv  8 conn 0  share 0.5365
+   r300  TiC   450  3610  stored    55  bld 3/5  harv  8 conn 0  share 0.5129
+   r400  TiC   450  5370  stored   111  bld 4/5  harv  8 conn 0  share 0.5022
+   r600  TiC   450  8870  stored    67  bld 4/5  harv  8 conn 0  share 0.4961
+   r998  TiC   450 16600  stored   252  bld 4/5  harv  8 conn 0  share 0.5028
+   our harvester places [(41, 9, 5), (45, 9, 9), (46, 13, 5), (46, 5, 9), (80, 15, 13), (85, 14, 14), (115, 5, 13), (131, 21, 5)]
+   our harvester removes []
+   our builder spawns [0, 1, 2, 3, 248, 284, 324, 393]
+   rounds with territory share < 0.4: 41/1000
+-- Cookie SE dovre v3 run1 (we A, 1871ec1f) titanium_collected winner B turns 1000
+   final TiC us 2100 them 12940
+   built us {'core': 1, 'builder_bot': 5, 'conveyor': 50, 'harvester': 8} | lost us {'conveyor': 47, 'harvester': 7}
+   firsts us {'share_below_0.4': {'round': 11, 'share': 0.3982}, 'spike_on_top3_cut': {'round': 104, 'tiles': [[2, 4, 4], [2, 5, 4], [3, 5, 3]]}, 'connected_drop2': {'round': 109, 'peak': 6, 'connected': 1}}
+   r50   TiC   220   200  stored   443  bld 4/7  harv  2 conn 2  share 0.4398
+   r75   TiC   350   380  stored   358  bld 4/7  harv  6 conn 5  share 0.4556
+   r100  TiC   540   620  stored   521  bld 4/7  harv  7 conn 5  share 0.4907
+   r125  TiC   640   870  stored   548  bld 5/7  harv  8 conn 1  share 0.4163
+   r150  TiC   700  1120  stored   668  bld 5/7  harv  8 conn 1  share 0.4426
+   r200  TiC   830  1780  stored   928  bld 5/8  harv  7 conn 1  share 0.3376
+   r300  TiC  1080  3160  stored  1428  bld 5/11  harv  4 conn 1  share 0.2283
+   r400  TiC  1330  4530  stored  1928  bld 5/16  harv  3 conn 1  share 0.125
+   r600  TiC  1830  7320  stored  2928  bld 5/25  harv  3 conn 1  share 0.125
+   r998  TiC  2100 12910  stored  4188  bld 5/26  harv  1 conn 0  share 0.039
+   our harvester places [(5, 5, 1), (6, 1, 5), (56, 11, 11), (65, 13, 14), (69, 11, 1), (72, 14, 14), (87, 7, 15), (122, 15, 7)]
+   our harvester removes [(197, 13, 14), (206, 11, 11), (212, 14, 14), (245, 15, 7), (388, 11, 1), (707, 5, 1), (728, 1, 5)]
+   our builder spawns [0, 1, 2, 3, 102]
+   rounds with territory share < 0.4: 850/1000
+-- Cookie SE dovre v3 run2 (we B, 1c03fab3) core_destroyed winner A turns 281
+   final TiC us 570 them 3120
+   built us {'core': 1, 'builder_bot': 6, 'conveyor': 76, 'harvester': 10} | lost us {'conveyor': 44, 'harvester': 7, 'core': 1}
+   firsts us {'share_below_0.4': {'round': 24, 'share': 0.3912}, 'spike_on_top3_cut': {'round': 97, 'tiles': [[26, 29, 1], [27, 29, 1], [28, 26, 1]]}, 'connected_drop2': {'round': 102, 'peak': 3, 'connected': 1}}
+   r50   TiC   220   210  stored   533  bld 4/6  harv  2 conn 2  share 0.3175
+   r75   TiC   350   390  stored   600  bld 4/6  harv  3 conn 3  share 0.2587
+   r100  TiC   520   660  stored   758  bld 4/6  harv  3 conn 2  share 0.3532
+   r125  TiC   570   970  stored   602  bld 4/6  harv  5 conn 0  share 0.476
+   r150  TiC   570  1310  stored   613  bld 4/6  harv  6 conn 0  share 0.4302
+   r200  TiC   570  2000  stored   608  bld 4/8  harv  7 conn 0  share 0.456
+   our harvester places [(5, 29, 25), (6, 25, 29), (61, 23, 15), (113, 29, 5), (117, 19, 29), (118, 17, 16), (123, 19, 19), (126, 16, 16), (152, 1, 25), (196, 17, 14)]
+   our harvester removes [(106, 25, 29), (120, 29, 25), (160, 23, 15), (201, 17, 14), (205, 16, 16), (205, 17, 16), (237, 19, 19)]
+   our builder spawns [0, 1, 2, 3, 227, 228]
+   rounds with territory share < 0.4: 147/281
+-- Cookie SE dovre v6 run1 (we A, 8be19ba9) titanium_collected winner B turns 1000
+   final TiC us 1190 them 8980
+   built us {'core': 1, 'builder_bot': 5, 'conveyor': 35, 'harvester': 7, 'spike': 13} | lost us {'conveyor': 18, 'harvester': 6, 'spike': 5, 'builder_bot': 1}
+   firsts us {'share_below_0.4': {'round': 11, 'share': 0.3982}, 'spike_on_top3_cut': {'round': 414, 'tiles': [[2, 4, 1], [2, 5, 1]]}, 'connected_drop2': {'round': 419, 'peak': 2, 'connected': 0}}
+   r50   TiC   220   200  stored   409  bld 4/6  harv  2 conn 2  share 0.5404
+   r75   TiC   320   340  stored   399  bld 4/7  harv  2 conn 1  share 0.5265
+   r100  TiC   390   460  stored   417  bld 4/6  harv  2 conn 1  share 0.3067
+   r125  TiC   450   580  stored   512  bld 4/6  harv  2 conn 1  share 0.3127
+   r150  TiC   510   750  stored   632  bld 4/6  harv  2 conn 1  share 0.2798
+   r200  TiC   640  1320  stored   829  bld 4/6  harv  2 conn 1  share 0.2839
+   r300  TiC   890  2650  stored  1214  bld 4/11  harv  1 conn 1  share 0.2462
+   r400  TiC  1140  3990  stored  1714  bld 4/15  harv  1 conn 1  share 0.1486
+   r600  TiC  1180  6680  stored  2011  bld 4/25  harv  1 conn 0  share 0.2136
+   r998  TiC  1190  8960  stored  2556  bld 4/26  harv  1 conn 1  share 0.2143
+   our harvester places [(5, 5, 1), (6, 1, 5), (70, 11, 11), (98, 15, 7), (236, 11, 1), (520, 1, 25), (995, 5, 1)]
+   our harvester removes [(65, 5, 1), (79, 11, 11), (217, 15, 7), (254, 11, 1), (423, 1, 5), (660, 1, 25)]
+   our builder spawns [0, 1, 2, 3, 951]
+   rounds with territory share < 0.4: 926/1000
+
+== B. graphfeat --round: connected chains and unconnected harvesters
+   O(1) dovre v3 run1 (we A, 7dc0ee77) r75: harv 5 conn 3 chains [[[1, 5], [7, 15]], [[5, 1]]] unconnected [[11, 1], [13, 14]] ore_ti {'us': 5, 'them': 8} share 0.6091
+   O(1) dovre v3 run1 (we A, 7dc0ee77) r100: harv 7 conn 3 chains [[[1, 5], [7, 15]], [[5, 1]]] unconnected [[11, 1], [13, 14], [15, 23], [19, 19]] ore_ti {'us': 7, 'them': 7} share 0.5774
+   O(1) dovre v3 run1 (we A, 7dc0ee77) r200: harv 7 conn 2 chains [[[1, 5], [7, 15]]] unconnected [[11, 1], [15, 7], [15, 23], [19, 19], [23, 15]] ore_ti {'us': 9, 'them': 4} share 0.6181
+   O(1) dovre v3 run1 (we A, 7dc0ee77) r300: harv 9 conn 2 chains [[[1, 5], [7, 15]]] unconnected [[1, 25], [11, 1], [15, 7], [15, 23], [19, 19], [23, 15], [29, 5]] ore_ti {'us': 9, 'them': 4} share 0.5019
+   O(1) dovre v3 run1 (we A, 7dc0ee77) r400: harv 7 conn 2 chains [[[1, 5], [7, 15]]] unconnected [[1, 25], [11, 1], [15, 7], [15, 23], [29, 5]] ore_ti {'us': 7, 'them': 6} share 0.5492
+   O(1) dovre v6 run1 (we A, 318f2e6b) r75: harv 5 conn 3 chains [[[1, 5], [7, 15]], [[5, 1]]] unconnected [[11, 1], [15, 7]] ore_ti {'us': 7, 'them': 7} share 0.6495
+   O(1) dovre v6 run1 (we A, 318f2e6b) r100: harv 5 conn 3 chains [[[1, 5], [7, 15]], [[5, 1]]] unconnected [[11, 1], [15, 7]] ore_ti {'us': 8, 'them': 6} share 0.6461
+   O(1) dovre v6 run1 (we A, 318f2e6b) r124: harv 6 conn 3 chains [[[1, 5], [7, 15]], [[5, 1]]] unconnected [[11, 1], [15, 7], [15, 23]] ore_ti {'us': 7, 'them': 7} share 0.4783
+   O(1) dovre v6 run1 (we A, 318f2e6b) r135: harv 6 conn 2 chains [[[5, 1]], [[1, 5]]] unconnected [[7, 15], [11, 1], [15, 7], [15, 23]] ore_ti {'us': 9, 'them': 5} share 0.6593
+   O(1) dovre v6 run1 (we A, 318f2e6b) r300: harv 10 conn 1 chains [[[5, 1]]] unconnected [[1, 5], [1, 25], [7, 15], [11, 1], [14, 14], [15, 7], [15, 23], [23, 15], [29, 5]] ore_ti {'us': 9, 'them': 5} share 0.5068
+   O(1) dovre v6 run1 (we A, 318f2e6b) r600: harv 8 conn 1 chains [[[5, 1]]] unconnected [[1, 5], [1, 25], [7, 15], [11, 1], [15, 7], [23, 15], [29, 5]] ore_ti {'us': 8, 'them': 6} share 0.5783
+   Cookie SE dovre v3 run1 (we A, 1871ec1f) r60: harv 3 conn 3 chains [[[1, 5], [11, 11]], [[5, 1]]] unconnected [] ore_ti {'us': 7, 'them': 7} share 0.4991
+   Cookie SE dovre v3 run1 (we A, 1871ec1f) r100: harv 7 conn 5 chains [[[1, 5], [11, 11], [13, 14], [14, 14]], [[5, 1]]] unconnected [[7, 15], [11, 1]] ore_ti {'us': 7, 'them': 7} share 0.4907
+   Cookie SE dovre v3 run1 (we A, 1871ec1f) r150: harv 8 conn 1 chains [[[5, 1]]] unconnected [[1, 5], [7, 15], [11, 1], [11, 11], [13, 14], [14, 14], [15, 7]] ore_ti {'us': 7, 'them': 7} share 0.4426
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r60: harv 2 conn 2 chains [[[1, 5]], [[5, 1]]] unconnected [] ore_ti {'us': 7, 'them': 7} share 0.4265
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r72: harv 2 conn 1 chains [[[1, 5]]] unconnected [[11, 11]] ore_ti {'us': 4, 'them': 7} share 0.3379
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r78: harv 2 conn 1 chains [[[1, 5]]] unconnected [[11, 11]] ore_ti {'us': 6, 'them': 7} share 0.4715
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r100: harv 2 conn 1 chains [[[1, 5]]] unconnected [[15, 7]] ore_ti {'us': 4, 'them': 9} share 0.3067
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r150: harv 2 conn 1 chains [[[1, 5]]] unconnected [[15, 7]] ore_ti {'us': 5, 'them': 9} share 0.2798
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) r250: harv 2 conn 1 chains [[[1, 5]]] unconnected [[11, 1]] ore_ti {'us': 4, 'them': 10} share 0.2473
+
+== C. first enemy damage on our side (v6 games) and the enemy's first spikes
+   O(1) dovre v6 run1 (we A, 318f2e6b) first damage r112: [(112, 'conveyor', 8, 9), (112, 'conveyor', 9, 9), (116, 'conveyor', 8, 9), (116, 'conveyor', 9, 9), (117, 'conveyor', 6, 9)]
+     enemy spikes placed [(111, 9, 8), (116, 7, 10), (125, 4, 7), (131, 3, 6), (132, 3, 8), (263, 13, 12)]
+   Merch Trader hallands v6 run1 (we A, 0319d596) first damage r60: [(60, 'conveyor', 3, 3), (60, 'conveyor', 4, 3), (60, 'conveyor', 5, 3), (60, 'conveyor', 5, 4), (60, 'conveyor', 5, 5)]
+     enemy spikes placed [(59, 4, 4), (107, 5, 3), (116, 4, 2), (124, 2, 4), (149, 0, 5), (185, 6, 2)]
+   Cookie SE dovre v6 run1 (we A, 8be19ba9) first damage r39: [(39, 'conveyor', 10, 7), (39, 'conveyor', 10, 7), (39, 'conveyor', 11, 7), (40, 'conveyor', 10, 7), (43, 'conveyor', 10, 7)]
+     enemy spikes placed [(38, 11, 6), (43, 8, 7), (56, 6, 1), (66, 5, 4), (70, 12, 12), (208, 15, 8)]
+
+== D. Merch hallands: the 8 tiles orthogonally next to our core, and our placements within 6 of it
+-- Merch Trader hallands v3 run1 (we B, 62c8f982) core (28, 28) entry tiles [(27, 28), (27, 29), (28, 27), (28, 30), (29, 27), (29, 30), (30, 28), (30, 29)]
+   r100 {'27,28': ['B:conveyor'], '27,29': [], '28,27': [], '28,30': [], '29,27': [], '29,30': [], '30,28': [], '30,29': []}
+   r112 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': [], '28,30': [], '29,27': [], '29,30': [], '30,28': [], '30,29': []}
+   r130 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': [], '30,29': []}
+   r136 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': ['A:barrier'], '30,29': []}
+   r150 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': ['A:barrier'], '30,29': []}
+   r175 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': ['A:barrier'], '30,29': []}
+   r200 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': ['A:barrier'], '30,29': []}
+   r400 {'27,28': ['A:barrier'], '27,29': ['A:barrier'], '28,27': ['A:barrier'], '28,30': ['A:barrier'], '29,27': ['A:barrier'], '29,30': [], '30,28': ['A:barrier'], '30,29': []}
+   enemy spikes/barriers within 6 of our core [(49, 'spike', 27, 26), (56, 'spike', 26, 25), (98, 'spike', 26, 27), (106, 'spike', 25, 26), (109, 'barrier', 27, 28), (111, 'barrier', 27, 29), (111, 'spike', 25, 29), (114, 'barrier', 28, 30), (127, 'barrier', 28, 27), (129, 'barrier', 29, 27), (131, 'spike', 29, 26), (133, 'barrier', 30, 28), (176, 'spike', 22, 27)]
+   our placements within 6 of our core r50-160 [(50, 'conveyor', 24, 22), (52, 'conveyor', 23, 22), (54, 'conveyor', 22, 22), (77, 'conveyor', 27, 28), (79, 'conveyor', 26, 28), (81, 'conveyor', 25, 28), (83, 'conveyor', 24, 28), (85, 'conveyor', 23, 28), (85, 'conveyor', 22, 28)]
+-- Merch Trader hallands v3 run2 (we A, 1464daf9) core (1, 1) entry tiles [(0, 1), (0, 2), (1, 0), (1, 3), (2, 0), (2, 3), (3, 1), (3, 2)]
+   r100 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': ['A:conveyor'], '3,1': [], '3,2': []}
+   r112 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': ['A:conveyor'], '3,1': [], '3,2': []}
+   r130 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': ['A:conveyor'], '3,1': [], '3,2': []}
+   r136 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': [], '2,3': ['B:barrier'], '3,1': [], '3,2': ['B:barrier']}
+   r150 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': [], '2,3': ['B:barrier'], '3,1': [], '3,2': ['B:barrier']}
+   r175 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   r200 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   r400 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   enemy spikes/barriers within 6 of our core [(59, 'spike', 4, 2), (74, 'spike', 0, 4), (122, 'spike', 4, 5), (127, 'spike', 1, 4), (131, 'barrier', 1, 3), (133, 'barrier', 2, 3), (134, 'barrier', 3, 2), (137, 'spike', 1, 5), (151, 'spike', 5, 2), (152, 'barrier', 2, 0), (153, 'barrier', 3, 1), (208, 'spike', 5, 1)]
+   our placements within 6 of our core r50-160 [(58, 'conveyor', 1, 3), (60, 'conveyor', 1, 4), (62, 'conveyor', 1, 5), (64, 'conveyor', 1, 6), (66, 'conveyor', 1, 7), (86, 'conveyor', 3, 1), (88, 'conveyor', 4, 1), (90, 'conveyor', 5, 1), (91, 'conveyor', 6, 1), (93, 'conveyor', 7, 1), (93, 'conveyor', 5, 2), (97, 'conveyor', 5, 3), (99, 'conveyor', 5, 4), (104, 'conveyor', 5, 5), (112, 'conveyor', 6, 5), (120, 'conveyor', 7, 5)]
+-- Merch Trader hallands v6 run1 (we A, 0319d596) core (1, 1) entry tiles [(0, 1), (0, 2), (1, 0), (1, 3), (2, 0), (2, 3), (3, 1), (3, 2)]
+   r100 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': ['A:conveyor'], '3,1': ['A:conveyor'], '3,2': ['A:conveyor']}
+   r112 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': ['A:conveyor'], '3,1': ['A:conveyor'], '3,2': ['A:conveyor']}
+   r130 {'0,1': [], '0,2': [], '1,0': [], '1,3': [], '2,0': [], '2,3': [], '3,1': [], '3,2': []}
+   r136 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['A:conveyor'], '2,0': [], '2,3': ['B:barrier'], '3,1': ['A:conveyor'], '3,2': []}
+   r150 {'0,1': [], '0,2': [], '1,0': [], '1,3': ['B:barrier'], '2,0': [], '2,3': ['B:barrier'], '3,1': [], '3,2': []}
+   r175 {'0,1': [], '0,2': ['B:barrier'], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   r200 {'0,1': [], '0,2': ['B:barrier'], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   r400 {'0,1': [], '0,2': ['B:barrier'], '1,0': [], '1,3': ['B:barrier'], '2,0': ['B:barrier'], '2,3': ['B:barrier'], '3,1': ['B:barrier'], '3,2': ['B:barrier']}
+   enemy spikes/barriers within 6 of our core [(59, 'spike', 4, 4), (107, 'spike', 5, 3), (116, 'spike', 4, 2), (124, 'spike', 2, 4), (136, 'barrier', 2, 3), (147, 'barrier', 1, 3), (149, 'spike', 0, 5), (151, 'barrier', 0, 2), (159, 'barrier', 3, 2), (171, 'barrier', 3, 1), (174, 'barrier', 2, 0), (185, 'spike', 6, 2), (188, 'spike', 5, 1), (543, 'spike', 4, 1), (635, 'barrier', 3, 1)]
+   our placements within 6 of our core r100-200 [(125, 'gunner', 2, 6), (133, 'conveyor', 1, 3), (136, 'conveyor', 1, 4), (136, 'conveyor', 3, 1), (144, 'conveyor', 1, 5), (148, 'conveyor', 1, 6), (152, 'conveyor', 1, 7), (156, 'conveyor', 2, 7), (160, 'conveyor', 4, 1), (176, 'conveyor', 5, 1)]
+   v6 r130-152, our conveyors next to the core and what removed them:
+     [133, 'fire', 'B', 'spike', 2, 4, 1, 3]
+     [136, 'place', 199080940, 'B', 'barrier', 2, 3, 30]
+     [136, 'fire', 'B', 'spike', 4, 2, 3, 1]
+     [137, 'fire', 'B', 'spike', 2, 4, 1, 3]
+     [137, 'remove', 15059420, 'A', 'conveyor', 1, 3]
+     [137, 'fire', 'B', 'spike', 2, 4, 1, 4]
+     [140, 'fire', 'B', 'spike', 4, 2, 3, 1]
+     [140, 'remove', 178595951, 'A', 'conveyor', 3, 1]
+     [141, 'fire', 'B', 'spike', 2, 4, 1, 4]
+     [141, 'remove', 913383536, 'A', 'conveyor', 1, 4]
+     [145, 'fire', 'B', 'spike', 2, 4, 1, 5]
+     [147, 'place', 695985813, 'B', 'barrier', 1, 3, 30]
+     [149, 'fire', 'B', 'spike', 2, 4, 1, 5]
+     [149, 'remove', 695856838, 'A', 'conveyor', 1, 5]
+     [150, 'fire', 'B', 'spike', 0, 5, 1, 6]
+     [151, 'place', 91432934, 'B', 'barrier', 0, 2, 30]
+
+== E. Cookie dovre v6: ore tiles, who stood next to them, what our builders did
+-- Cookie SE dovre v3 run1 (we A, 1871ec1f)
+   r0-40: placed {'builder_bot': 4, 'conveyor': 16, 'harvester': 2} heals 0 build_actions 18 stored Ti at r0 470
+   r40-70: placed {'conveyor': 25, 'harvester': 3} heals 0 build_actions 28 stored Ti at r40 461
+   r70-100: placed {'conveyor': 9, 'harvester': 2} heals 0 build_actions 11 stored Ti at r70 378
+   r100-150: placed {'builder_bot': 1, 'harvester': 1} heals 0 build_actions 1 stored Ti at r100 521
+   r150-250: placed {} heals 0 build_actions 0 stored Ti at r150 668
+   r250-400: placed {} heals 0 build_actions 0 stored Ti at r250 1168
+   r400-700: placed {} heals 0 build_actions 0 stored Ti at r400 1928
+   r700-1000: placed {} heals 0 build_actions 0 stored Ti at r700 3428
+-- Cookie SE dovre v3 run2 (we B, 1c03fab3)
+   r0-40: placed {'builder_bot': 4, 'conveyor': 10, 'harvester': 2} heals 0 build_actions 12 stored Ti at r0 470
+   r40-70: placed {'conveyor': 17, 'harvester': 1} heals 0 build_actions 18 stored Ti at r40 503
+   r70-100: placed {'conveyor': 14} heals 0 build_actions 14 stored Ti at r70 562
+   r100-150: placed {'conveyor': 13, 'harvester': 5} heals 0 build_actions 18 stored Ti at r100 758
+   r150-250: placed {'harvester': 2, 'conveyor': 7, 'builder_bot': 2} heals 16 build_actions 9 stored Ti at r150 613
+   r250-400: placed {'conveyor': 15} heals 23 build_actions 15 stored Ti at r250 548
+-- Cookie SE dovre v6 run1 (we A, 8be19ba9)
+   r0-40: placed {'builder_bot': 4, 'conveyor': 20, 'harvester': 2} heals 0 build_actions 22 stored Ti at r0 470
+   r40-70: placed {'conveyor': 4, 'spike': 4} heals 21 build_actions 8 stored Ti at r40 443
+   r70-100: placed {'harvester': 2} heals 18 build_actions 2 stored Ti at r70 372
+   r100-150: placed {'spike': 1, 'conveyor': 2} heals 11 build_actions 3 stored Ti at r100 417
+   r150-250: placed {'conveyor': 9, 'harvester': 1} heals 2 build_actions 10 stored Ti at r150 632
+   r250-400: placed {'spike': 1} heals 10 build_actions 1 stored Ti at r250 1015
+   r400-700: placed {'spike': 5, 'harvester': 1} heals 44 build_actions 6 stored Ti at r400 1714
+   r700-1000: placed {'spike': 2, 'builder_bot': 1, 'harvester': 1} heals 22 build_actions 3 stored Ti at r700 2077
+   ore (5, 1): occupants [('A', 'harvester', 5, 65), ('A', 'harvester', 995, None)]; enemy spikes/turrets adjacent [((6, 1), 'spike', 56, 113)]
+   ore (1, 5): occupants [('A', 'harvester', 6, 423)]; enemy spikes/turrets adjacent [((1, 6), 'spike', 414, 646)]
+   ore (7, 15): occupants []; enemy spikes/turrets adjacent []
+   ore (11, 1): occupants [('A', 'harvester', 236, 254)]; enemy spikes/turrets adjacent [((12, 1), 'spike', 245, 710)]
+   ore (15, 7): occupants [('A', 'harvester', 98, 217)]; enemy spikes/turrets adjacent [((15, 8), 'spike', 208, 278)]
+   ore (11, 11): occupants [('A', 'harvester', 70, 79)]; enemy spikes/turrets adjacent [((12, 12), 'spike', 70, None)]
+   r100 our first four builders at [(5, 3), (15, 9), (12, 5), (13, 7)]
+   r150 our first four builders at [(4, 5), (17, 23), (5, 5), (3, 5)]
+   r200 our first four builders at [(17, 9), (15, 10), (14, 13), (13, 21)]
+   r250 our first four builders at [(17, 22), (17, 8), (14, 29), (15, 25)]
+   r300 our first four builders at [(9, 21), (25, 18), (23, 28), (22, 19)]
+   r400 our first four builders at [(6, 9), (25, 26), (11, 5), (27, 24)]
+
+== F. measure.md checks (server_games.jsonl; v6 = version 6)
+   v6 our spikes lost 148, enemy spikes killed by ours 134, ratio 0.91
+   1. O(1) dovre: lost 23 killed 7 built 25; cumulative share of losses 0.16
+   2. O(1) tjorn: lost 17 killed 15 built 28; cumulative share of losses 0.27
+   3. Merch Trader heimaey: lost 13 killed 5 built 15; cumulative share of losses 0.36
+   4. AlphaDuck fano: lost 11 killed 6 built 12; cumulative share of losses 0.43
+   5. O(1) fano: lost 10 killed 6 built 11; cumulative share of losses 0.50
+   ratio without the top 1 game(s): 127/125 = 1.02
+   ratio without the top 3 game(s): 107/95 = 1.13
+   v3: builders spawned per game 11.61 (4 at the start), games 70
+   v6: builders spawned per game 8.40 (4 at the start), games 35
+   conn200 all: local +1.13 (SE 0.47) - server -0.14 (SE 0.14) = +1.27, SE 0.49, z 2.59
+   ti200 all: local +105.36 (SE 42.81) - server +29.86 (SE 54.54) = +75.50, SE 69.33, z 1.09
+   conn200 war: local +1.37 (SE 0.55) - server -0.17 (SE 0.16) = +1.54, SE 0.57, z 2.69
+   ti200 war: local +106.25 (SE 50.1) - server +18.17 (SE 63.52) = +88.08, SE 80.90, z 1.09
+   server v6 conn r200 1.97 + local gain 1.13 = 3.10 vs top five 6.60; Ti r200 930.57 + 105.36 = 1036 vs top five 1806.57
+
+== G. O(1) dovre v6: model upper bound if the three connected harvesters had stayed (rate r50-110 all game)
+   TiC r125 730 + 6.50/round x 874 rounds = 6411 vs O(1) final 9550

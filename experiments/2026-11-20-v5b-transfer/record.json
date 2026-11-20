@@ -9,7 +9,9 @@
     "python3 -I experiments/2026-11-20-v5b-transfer/measure.py server <scratch>/florent/replays experiments/2026-11-20-v5b-transfer/server_games.jsonl",
     "python3 -I experiments/2026-11-20-v5b-transfer/measure.py local experiments/2026-11-20-v5b-transfer/local_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl",
     "python3 -I experiments/2026-11-20-v5b-transfer/summarize.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl > experiments/2026-11-20-v5b-transfer/summary.txt",
-    "python3 -I experiments/2026-11-20-v5b-transfer/extra.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl > experiments/2026-11-20-v5b-transfer/extra.txt"
+    "python3 -I experiments/2026-11-20-v5b-transfer/extra.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl > experiments/2026-11-20-v5b-transfer/extra.txt",
+    "python3 -I experiments/2026-11-20-v5b-transfer/plan_counts.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl experiments/2026-11-20-v5b-transfer/read_events.txt > experiments/2026-11-20-v5b-transfer/plan_counts.txt",
+    "python3 -I experiments/2026-11-20-v5b-transfer/plan_gates.py experiments/2026-11-20-v5b-transfer/server_games.jsonl > experiments/2026-11-20-v5b-transfer/plan_gates.txt"
   ],
   "results": {
     "home_clear_on_server": "v6 hc_like spikes 4.74/game (28/35 games) vs local 4.61 (22/28); enemy spikes killed by ours 3.83 vs 4.07",
@@ -20,5 +22,17 @@
     "wins": "server v3 5/35, 6/35 -> v6 10/35 (better pairs 6, worse 2; 3 of the 6 on oresund, no spikes there, eco path); local 14/28 -> 24/28",
     "opponents": "top five: Ti r200 1780, connected harvesters 5.67, 8.65 builders, turrets (sentinel 1.88, gunner 2.08, launcher 0.70); spike_raider: Ti r200 280, 0.95, 5 builders, no turrets, mines 22.9 vs 11.6; same spike count 13.39"
   },
-  "exit_failures": 0
+  "exit_failures": 0,
+  "plan": {
+    "file": "experiments/2026-11-20-v5b-transfer/plan.md",
+    "strike_vs_win_war_maps": "server war-mode games 90 (v3 60, v6 30): fired 14 -> 12 wins, not fired 76 -> 0 wins; all 12 wins core_destroyed (plan_counts.txt A)",
+    "v6_departed_never_fired": "4 games (Cookie senja, Merch senja, Merch tjorn, WER senja): squad ready and stock >= 140 for 566/193/929/39 rounds, titanium never reached 420 (max 275/249/366/309) (plan_gates.txt)",
+    "v6_never_departed": "21 games: stock never >= 60 in 15 (voltium collected 0 in 8), stock >= 60 in some round in 6 (plan_gates.txt)",
+    "ranked_changes": [
+      "strike.budget",
+      "c4.chain_repair",
+      "econ.audit",
+      "spike.bound"
+    ]
+  }
 }

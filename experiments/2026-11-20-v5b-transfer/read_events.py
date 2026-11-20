@@ -142,6 +142,9 @@ def main():
             for (lo, hi, xy) in [(55, 65, (5, 1)), (70, 79, (11, 11)), (205, 217, (15, 7)), (236, 254, (11, 1)), (410, 423, (1, 5))]:
                 print(f"   -- harvester {xy} r{lo}-{hi}")
                 events(d, lo, hi, {xy}, kinds=("place", "damage", "remove", "fire"))
+            hv = [(55, 65, (5, 1)), (70, 79, (11, 11)), (205, 217, (15, 7)), (236, 254, (11, 1)), (410, 423, (1, 5))]
+            print("   -- A heals on those harvesters in those windows:",
+                  [e for e in d["events"] if e[1] == "heal" and e[3] == "A" and any(lo <= e[0] <= hi and (e[6], e[7]) == xy for lo, hi, xy in hv)])
             print("   -- B spikes that killed them, and our spikes near")
             lifetimes(d, ("spike",), (0, 0, 16, 13))
             print("   -- A builders placed:", [(e[0], e[5], e[6]) for e in d["events"] if e[1] == "place" and e[4] == "builder_bot" and e[3] == "A"])

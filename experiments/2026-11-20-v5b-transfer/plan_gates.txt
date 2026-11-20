@@ -1,0 +1,102 @@
+== strike gates between departure and first FIRE (or the end); stock = ammo // 2 + voltium
+   ver   opponent      map      won   go fire  end | at go: stock    ti | go..stop: rounds stk_max stk140  ti420  ti200   both ti_med | units go/min/stop, sentinels max
+   v3.2  Cookie SE     heimaey    0  141  211  368 |           88   143 |              71     170     34     42     65     34    520 | 8/8/11, 0
+   v3.2  Cookie SE     tjorn      0   80  145  562 |          270   257 |              66     552     66      2     62      2    319 | 5/5/11, 3
+   v3.1  Merch Trader  senja      1   43  113  141 |          130    88 |              71     210     70     31     58     31    386 | 5/5/5, 0
+   v3.2  Merch Trader  senja      1   37  107  147 |           90   129 |              71     290     62     17     46     17    251 | 5/5/5, 0
+   v3.1  O(1)          senja      1   38  108  237 |          100   117 |              71     450     62     18     40     18    234 | 5/5/8, 3
+   v3.2  O(1)          senja      1   34  104  393 |          100   143 |              71     438     63     22     64     22    338 | 5/5/7, 2
+   v3.2  we eat rocks  senja      1   36  117  211 |          100   138 |              82     190     75      0     63      0    260 | 5/4/5, 0
+   v3.1  we eat rocks  tjorn      1   48  124  162 |          120   222 |              77     390     74      7     30      7    171 | 5/4/4, 0
+   v3.2  we eat rocks  tjorn      1  128  153  172 |          576   372 |              26     688     26     14     26     14    428 | 6/6/10, 2
+   v3.1  Cookie SE     dovre      0  102 None  999 |           60   453 |             898     100      0    898    898      0   2678 | 5/5/5, 0
+   v3.1  Cookie SE     heimaey    0  256 None  398 |           80   256 |             143      80      0      0     32      0     73 | 8/6/6, 0
+   v3.1  Cookie SE     senja      0   29 None  215 |           70   161 |             187     704    167      0      0      0     25 | 5/5/7, 0
+   v3.1  Merch Trader  tjorn      0  136 None  999 |          290   254 |             864     290    112    255    484      0    251 | 5/3/5, 0
+   v3.2  O(1)          tjorn      0   49 None  321 |          110   221 |             273     120      0    131    201      0    390 | 5/5/8, 0
+   v6.1  Cookie SE     hallands   1  142  191  240 |           60   222 |              50     170     19     32     50     19    485 | 7/7/9, 2
+   v6.1  Cookie SE     tjorn      1  104  137  158 |          146   267 |              34     226     34      6     34      6    343 | 8/8/11, 3
+   v6.1  O(1)          senja      1   40  110  201 |          120   150 |              71     460     65     22     56     22    259 | 5/5/6, 1
+   v6.1  O(1)          tjorn      1  588  629  642 |           60  1398 |              42     160     11     42     42     11   1428 | 17/15/18, 3
+   v6.1  we eat rocks  tjorn      1  100  132  163 |          440   271 |              33     598     33      3     33      3    315 | 5/5/10, 3
+   v6.1  Cookie SE     senja      0   44 None  670 |          130   155 |             627     438    625      0    102      0     20 | 6/6/12, 0
+   v6.1  Merch Trader  senja      0   38 None  371 |          100   115 |             334     280    326      0     75      0     86 | 5/5/8, 0
+   v6.1  Merch Trader  tjorn      0   44 None  999 |           70   217 |             956     240    929      0    108      0     58 | 6/4/6, 0
+   v6.1  we eat rocks  senja      0   34 None  141 |           90   134 |             108     140     97      0     47      0    189 | 5/5/11, 0
+== our paid actions between departure and first FIRE (or the end): placements by kind, heals (1 Ti each), builder attacks (2 Ti each)
+   v3.2  Cookie SE     heimaey  fire 211  rounds   71 | attack 6, builder_bot 2, gunner 4, harvester 1, heal 31
+   v3.2  Cookie SE     tjorn    fire 145  rounds   66 | builder_bot 2, conveyor 13, gunner 2, heal 36, sentinel 3
+   v3.1  Merch Trader  senja    fire 113  rounds   71 | attack 10, builder_bot 1, conveyor 6, harvester 3
+   v3.2  Merch Trader  senja    fire 107  rounds   71 | attack 4, builder_bot 1, conveyor 21, harvester 4
+   v3.1  O(1)          senja    fire 108  rounds   71 | builder_bot 1, conveyor 29, harvester 5, sentinel 4
+   v3.2  O(1)          senja    fire 104  rounds   71 | attack 2, builder_bot 1, conveyor 14, gunner 1, harvester 3, heal 1, sentinel 3
+   v3.2  we eat rocks  senja    fire 117  rounds   82 | attack 21, builder_bot 3, conveyor 18, gunner 1, harvester 2, heal 10
+   v3.1  we eat rocks  tjorn    fire 124  rounds   77 | builder_bot 2, conveyor 20, harvester 4
+   v3.2  we eat rocks  tjorn    fire 153  rounds   26 | builder_bot 1, gunner 1, heal 42, sentinel 2
+   v3.1  Cookie SE     dovre    fire None rounds  898 | builder_bot 1, harvester 1
+   v3.1  Cookie SE     heimaey  fire None rounds  143 | builder_bot 4, heal 181, spike 3
+   v3.1  Cookie SE     senja    fire None rounds  187 | builder_bot 1, conveyor 51, gunner 3, harvester 2, heal 57
+   v3.1  Merch Trader  tjorn    fire None rounds  864 | attack 6, builder_bot 10, conveyor 9, gunner 2, harvester 1, heal 960
+   v3.2  O(1)          tjorn    fire None rounds  273 | attack 31, builder_bot 5, conveyor 20, gunner 10, harvester 6, heal 93
+   v6.1  Cookie SE     hallands fire 191  rounds   50 | attack 17, builder_bot 1, conveyor 12, harvester 1, sentinel 2
+   v6.1  Cookie SE     tjorn    fire 137  rounds   34 | attack 4, builder_bot 1, conveyor 3, sentinel 3
+   v6.1  O(1)          senja    fire 110  rounds   71 | builder_bot 1, conveyor 29, harvester 4, sentinel 1
+   v6.1  O(1)          tjorn    fire 629  rounds   42 | attack 3, builder_bot 1, sentinel 3
+   v6.1  we eat rocks  tjorn    fire 132  rounds   33 | builder_bot 2, gunner 1, heal 32, sentinel 3
+   v6.1  Cookie SE     senja    fire None rounds  627 | builder_bot 2, conveyor 16, gunner 4, harvester 2, heal 1040, spike 7
+   v6.1  Merch Trader  senja    fire None rounds  334 | attack 11, builder_bot 3, conveyor 40, gunner 3, harvester 4, heal 148, spike 3
+   v6.1  Merch Trader  tjorn    fire None rounds  956 | attack 7, builder_bot 14, conveyor 59, harvester 4, heal 524, spike 2
+   v6.1  we eat rocks  senja    fire None rounds  108 | attack 17, builder_bot 2, gunner 1, heal 9, spike 4
+== squad arrival (store slot 11) between departure and first FIRE (or the end). ready = every squad member arrived, or one arrived and more than arrive_wait 60 rounds passed (bots/v5b/strike.py:96-97)
+   columns: squad size at go, max arrived, rounds with arrived >= 1, rounds ready, rounds ready and stock >= 140, highest titanium in those rounds, rounds with an empty squad
+   v3.2  Cookie SE     heimaey  fire 211  rounds   71 | squad 3, max arrived 2, arrived>=1 63, ready 10, ready+stock 10, max ti then 795, empty squad 0
+   v3.2  Cookie SE     tjorn    fire 145  rounds   66 | squad 3, max arrived 3, arrived>=1 63, ready 25, ready+stock 25, max ti then 427, empty squad 0
+   v3.1  Merch Trader  senja    fire 113  rounds   71 | squad 3, max arrived 1, arrived>=1 37, ready 10, ready+stock 10, max ti then 485, empty squad 0
+   v3.2  Merch Trader  senja    fire 107  rounds   71 | squad 3, max arrived 1, arrived>=1 26, ready 10, ready+stock 10, max ti then 499, empty squad 0
+   v3.1  O(1)          senja    fire 108  rounds   71 | squad 3, max arrived 1, arrived>=1 53, ready 10, ready+stock 10, max ti then 569, empty squad 0
+   v3.2  O(1)          senja    fire 104  rounds   71 | squad 3, max arrived 2, arrived>=1 52, ready 10, ready+stock 10, max ti then 628, empty squad 0
+   v3.2  we eat rocks  senja    fire 117  rounds   82 | squad 3, max arrived 1, arrived>=1 62, ready 21, ready+stock 21, max ti then 385, empty squad 0
+   v3.1  we eat rocks  tjorn    fire 124  rounds   77 | squad 3, max arrived 3, arrived>=1 75, ready 55, ready+stock 55, max ti then 510, empty squad 0
+   v3.2  we eat rocks  tjorn    fire 153  rounds   26 | squad 3, max arrived 3, arrived>=1 24, ready 10, ready+stock 10, max ti then 495, empty squad 0
+   v3.1  Cookie SE     dovre    fire None rounds  898 | squad 3, max arrived 2, arrived>=1 885, ready 837, ready+stock 0, max ti then None, empty squad 0
+   v3.1  Cookie SE     heimaey  fire None rounds  143 | squad 3, max arrived 2, arrived>=1 134, ready 82, ready+stock 0, max ti then None, empty squad 0
+   v3.1  Cookie SE     senja    fire None rounds  187 | squad 3, max arrived 3, arrived>=1 166, ready 126, ready+stock 126, max ti then 67, empty squad 0
+   v3.1  Merch Trader  tjorn    fire None rounds  864 | squad 3, max arrived 3, arrived>=1 860, ready 838, ready+stock 86, max ti then 171, empty squad 0
+   v3.2  O(1)          tjorn    fire None rounds  273 | squad 3, max arrived 3, arrived>=1 260, ready 212, ready+stock 0, max ti then None, empty squad 0
+   v6.1  Cookie SE     hallands fire 191  rounds   50 | squad 3, max arrived 3, arrived>=1 47, ready 10, ready+stock 10, max ti then 643, empty squad 0
+   v6.1  Cookie SE     tjorn    fire 137  rounds   34 | squad 3, max arrived 3, arrived>=1 32, ready 29, ready+stock 29, max ti then 447, empty squad 0
+   v6.1  O(1)          senja    fire 110  rounds   71 | squad 3, max arrived 1, arrived>=1 17, ready 10, ready+stock 10, max ti then 749, empty squad 0
+   v6.1  O(1)          tjorn    fire 629  rounds   42 | squad 3, max arrived 2, arrived>=1 40, ready 13, ready+stock 11, max ti then 1478, empty squad 0
+   v6.1  we eat rocks  tjorn    fire 132  rounds   33 | squad 3, max arrived 3, arrived>=1 30, ready 24, ready+stock 24, max ti then 463, empty squad 0
+   v6.1  Cookie SE     senja    fire None rounds  627 | squad 3, max arrived 3, arrived>=1 615, ready 566, ready+stock 566, max ti then 275, empty squad 0
+   v6.1  Merch Trader  senja    fire None rounds  334 | squad 3, max arrived 1, arrived>=1 209, ready 193, ready+stock 193, max ti then 249, empty squad 58
+   v6.1  Merch Trader  tjorn    fire None rounds  956 | squad 3, max arrived 3, arrived>=1 944, ready 930, ready+stock 929, max ti then 366, empty squad 0
+   v6.1  we eat rocks  senja    fire None rounds  108 | squad 3, max arrived 1, arrived>=1 39, ready 39, ready+stock 39, max ti then 309, empty squad 0
+== departed and never fired, by the gate that was never met
+   v3 never fired: {"games": 5, "stock_never_140": 3, "stock_140_ti_never_420": 2, "both_some_round": 0}
+   v6 never fired: {"games": 4, "stock_never_140": 0, "stock_140_ti_never_420": 4, "both_some_round": 0}
+== war-mode games with no departure: Voltium stock against depart_volt 60
+   columns: voltium collected at the end, max stock, rounds with stock >= 60 (our titanium and unit count in those rounds), our core first hit, end
+   v6.1  AlphaDuck     dovre    won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 248, end 999 titanium_collected
+   v6.1  AlphaDuck     fano     won 0 | volt collected   10, max stock   10, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 198, end 297 core_destroyed
+   v6.1  AlphaDuck     hallands won 0 | volt collected  190, max stock  190, rounds stock>=60  764 (titanium then: max 107, median 64.0; units then: min 4), core first hit None, end 999 titanium_collected
+   v6.1  AlphaDuck     heimaey  won 0 | volt collected   90, max stock   62, rounds stock>=60   25 (titanium then: max 98, median 52; units then: min 6), core first hit 177, end 242 core_destroyed
+   v6.1  AlphaDuck     senja    won 0 | volt collected  300, max stock  288, rounds stock>=60  150 (titanium then: max 134, median 27.0; units then: min 3), core first hit 89, end 185 core_destroyed
+   v6.1  AlphaDuck     tjorn    won 0 | volt collected   40, max stock   40, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 235, end 286 core_destroyed
+   v6.1  Cookie SE     dovre    won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  Cookie SE     fano     won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 105, end 271 core_destroyed
+   v6.1  Cookie SE     heimaey  won 0 | volt collected  310, max stock  294, rounds stock>=60  186 (titanium then: max 199, median 35.0; units then: min 5), core first hit 141, end 229 core_destroyed
+   v6.1  Merch Trader  dovre    won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  Merch Trader  fano     won 0 | volt collected   20, max stock   20, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  Merch Trader  hallands won 0 | volt collected   30, max stock   30, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  Merch Trader  heimaey  won 0 | volt collected   20, max stock   20, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  O(1)          dovre    won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  O(1)          fano     won 0 | volt collected   20, max stock   20, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 102, end 299 core_destroyed
+   v6.1  O(1)          hallands won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 397, end 999 titanium_collected
+   v6.1  O(1)          heimaey  won 0 | volt collected  200, max stock  168, rounds stock>=60  290 (titanium then: max 205, median 21.0; units then: min 1), core first hit 293, end 431 core_destroyed
+   v6.1  we eat rocks  dovre    won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 264, end 287 core_destroyed
+   v6.1  we eat rocks  fano     won 0 | volt collected  150, max stock   92, rounds stock>=60  765 (titanium then: max 260, median 91; units then: min 11), core first hit None, end 999 titanium_collected
+   v6.1  we eat rocks  hallands won 0 | volt collected    0, max stock    0, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit None, end 999 titanium_collected
+   v6.1  we eat rocks  heimaey  won 0 | volt collected   30, max stock   28, rounds stock>=60    0 (titanium then: max None, median None; units then: min None), core first hit 159, end 175 core_destroyed
+   v3 (per-game rows shown for v6 only): {"games": 46, "voltium_collected_0": 17, "stock_never_60": 38, "stock_60_some_round": 8}
+   v6 (per-game rows shown for v6 only): {"games": 21, "voltium_collected_0": 8, "stock_never_60": 15, "stock_60_some_round": 6}
