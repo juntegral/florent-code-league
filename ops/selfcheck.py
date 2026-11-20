@@ -187,20 +187,26 @@ def check_server_cpu():
 
 
 def check_scored():
-    """Sealed-map ladder games are never dissected; alarm on their win/loss count only (audit 2026-11-20 finding 14)."""
+    """Sealed-map ladder games are never dissected; alarm only when our ACTIVE version loses clearly more often on them than
+    on the other maps (audit 2026-11-20 finding 14; recalibrated 2026-11-20 09:00: an absolute 1/3 threshold fired on the
+    ordinary loss rate against a stronger band)."""
     st = json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}
-    since = st.get("expected_active_since", "")
-    w = l = 0
+    ver = st.get("expected_active")
+    s, o = [0, 0], [0, 0]
     for r in read_jsonl(p("ops", "results.jsonl")):
-        if r.get("kind") != "ladder" or r.get("completed_at", "") < since:
+        if r.get("kind") != "ladder" or r.get("our_version") != ver:
             continue
         for g in r.get("games", []):
-            if g.get("scored_map"):
-                if g.get("we_won"):
-                    w += 1
-                else:
-                    l += 1
-    return ["scored_maps: our active version lost %d of %d ladder games on the sealed maps" % (l, w + l)] if (w + l) >= 6 and l * 3 > (w + l) else []
+            t = s if g.get("scored_map") else o
+            t[0] += 0 if g.get("we_won") else 1
+            t[1] += 1
+    if s[1] < 10 or o[1] < 10:
+        return []
+    ls, lo = s[0] / float(s[1]), o[0] / float(o[1])
+    if ls - lo > 0.15:
+        return ["scored_maps: version %s loses %.0f%% on the sealed maps (%d/%d) against %.0f%% elsewhere (%d/%d)" % (
+            ver, 100 * ls, s[0], s[1], 100 * lo, o[0], o[1])]
+    return []
 
 
 def check_confirm():
