@@ -1,0 +1,30 @@
+== (a) health: every v8 game (no tracebacks, no caught exceptions, no timed-out turns)
+  games checked 124, bad 0; largest turn time 2455 us (b_eco_v8 inari B s2; 4 games in parallel)
+== (b) identity
+  main_off vs v4d (opponent v4d): identical 16, different 0
+  starter games: v4d's own numbers equal in two runs 0 of 16 (unstable: [('starter', 'dovre', 'A', 1), ('starter', 'dovre', 'B', 1), ('starter', 'fano', 'A', 1), ('starter', 'fano', 'B', 1), ('starter', 'hallands', 'A', 1), ('starter', 'hallands', 'B', 1), ('starter', 'heimaey', 'A', 1), ('starter', 'heimaey', 'B', 1), ('starter', 'lofoten', 'A', 1), ('starter', 'lofoten', 'B', 1), ('starter', 'samso', 'A', 1), ('starter', 'samso', 'B', 1), ('starter', 'senja', 'A', 1), ('starter', 'senja', 'B', 1), ('starter', 'tjorn', 'A', 1), ('starter', 'tjorn', 'B', 1)]); main_off equal to v4d in 0 of those 0
+  main.py vs c_report.py (opponent v4d): same (win, Ti collected, turns) in 16 of 16
+  economy maps v8 vs v4d (v3, v2 opponents): identical 12 of 12
+== (c) timetable against starter, seed 1 (go / place / fire / first sentinel); v4d run 1 | run 2 | v8
+  dovre     A |  103/ 155/ 164/ 158 |  106/ 140/ 149/ 143 |  106/ 130/ 139/ 134  (starter unstable)
+  dovre     B |  122/ 183/ 192/ 186 |  132/ 193/ 202/ 196 |  122/ 151/ 160/ 156  (starter unstable)
+  fano      A |   49/  66/  75/  70 |   68/  84/  93/  85 |   63/ 127/ 134/ 129  (starter unstable)
+  fano      B |   50/  68/  77/  69 |   48/  62/  70/  63 |   45/  52/  61/  55  (starter unstable)
+  hallands  A |  143/ 165/ 174/ 169 |  144/ 163/ 172/ 166 |  147/ 173/ 181/ 175  (starter unstable)
+  hallands  B | None/None/None/None |  145/ 182/ 191/ 186 |  151/ 188/ 197/ 192  (starter unstable)
+  heimaey   A |   38/ 103/ 112/ 105 |   38/ 102/ 111/ 104 |   38/  57/  66/  59  (starter unstable)
+  heimaey   B |   76/ 137/ 146/ 145 |   72/ 133/ 142/ 135 |   80/  93/ 102/  99  (starter unstable)
+  lofoten   A |  147/ 208/ 217/ 213 |  127/ 169/ 178/ 171 |  144/ 168/ 177/ 175  (starter unstable)
+  lofoten   B |  242/ 370/ 379/ 374 |  172/ 233/ 242/ 246 |  194/ 242/ 250/ 244  (starter unstable)
+  samso     A |   57/  85/  94/  92 |   62/  90/  99/  92 |   57/  85/  94/  90  (starter unstable)
+  samso     B |   45/ 106/ 115/ 109 |   44/ 105/ 114/ 111 |   48/  64/  73/  75  (starter unstable)
+  senja     A |   39/ 100/ 109/ 105 |   39/ 100/ 109/ 105 |   39/  79/  88/  87  (starter unstable)
+  senja     B |   44/  97/ 106/ 101 |   43/ 104/ 113/ 105 |   42/  59/  68/  60  (starter unstable)
+  tjorn     A |   88/ 110/ 119/ 114 |   92/ 104/ 113/ 110 |   92/  94/ 103/  99  (starter unstable)
+  tjorn     B |   98/ 159/ 168/ 165 |   97/ 158/ 167/ 164 |  100/ 104/ 113/ 110  (starter unstable)
+== prediction scores (L1-L5)
+  L1 health bad 0 (above); CPU alone: cpu_solo.txt -> holds so far
+  L2 off = v4d (opponent v4d): 16/16; starter stable games 0/0; main = c_report 16/16 -> holds
+  L3 economy maps identical 12/12 -> holds
+  L4 v4d games with PLACE-GO = 61: 6; violations [('fire later', 'fano', 'A'), ('fire later', 'hallands', 'A')] -> FALSIFIED
+  L5 median first sentinel v8 104.5 < v4d 114 -> holds
