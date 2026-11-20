@@ -1,0 +1,88 @@
+{
+ "games": [
+  {
+   "createdAt": "2026-11-20T01:12:24.121Z",
+   "gameNumber": 1,
+   "id": "7ff02fe6-bf0a-4515-8995-ce4a7afe189a",
+   "mapName": "oresund",
+   "mapSeed": 1483842981,
+   "matchId": "2dbb0adb-4dd2-45b0-ba8f-9943b74af697",
+   "replayS3Key": "2dbb0adb-4dd2-45b0-ba8f-9943b74af697_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {},
+   "turretsB": {},
+   "winCondition": "titanium_collected",
+   "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "winnerSide": "a"
+  },
+  {
+   "createdAt": "2026-11-20T01:12:29.049Z",
+   "gameNumber": 2,
+   "id": "448f1c79-781e-40c0-bc88-a2867dd4c9da",
+   "mapName": "inari",
+   "mapSeed": 1152198960,
+   "matchId": "2dbb0adb-4dd2-45b0-ba8f-9943b74af697",
+   "replayS3Key": "2dbb0adb-4dd2-45b0-ba8f-9943b74af697_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {},
+   "turretsB": {
+    "gunner": 1
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "winnerSide": "a"
+  }
+ ],
+ "match": {
+  "completedAt": "2026-11-20T01:12:29.058Z",
+  "createdAt": "2026-11-20T01:10:40.227Z",
+  "eloDeltaA": null,
+  "eloDeltaB": null,
+  "errorMessage": null,
+  "id": "2dbb0adb-4dd2-45b0-ba8f-9943b74af697",
+  "mapConfig": [
+   {
+    "mapName": "oresund",
+    "mapSeed": 1483842981,
+    "s3Key": "maps/11841c4c7c40ed82504d243d77e34d45159b2edd1e8be5caa6a7149dbb051035.map26"
+   },
+   {
+    "mapName": "inari",
+    "mapSeed": 1152198960,
+    "s3Key": "maps/64869e5322224c0308ca1b5ccc3684f7e4b45e98e3eada2082207bf924b00298.map26"
+   }
+  ],
+  "rated": false,
+  "ratingABefore": 1865.3987866675204,
+  "ratingBBefore": 1448.630945759788,
+  "scoreA": 2,
+  "scoreB": 0,
+  "sourceMatchAId": null,
+  "sourceMatchBId": "d151b350-af4e-44cc-b3fd-9a68b0a06c58",
+  "stage": null,
+  "startedAt": "2026-11-20T01:12:19.496Z",
+  "status": "complete",
+  "submissionAS3Key": null,
+  "submissionBS3Key": null,
+  "teamAId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+  "teamAMatchesPlayed": 28,
+  "teamAName": "meowsaurus",
+  "teamANameStyle": null,
+  "teamARating": 1868.75743714351,
+  "teamAVersion": 3,
+  "teamBId": "2d27ece9-7dfa-464d-9dde-26a81665a542",
+  "teamBMatchesPlayed": 8044,
+  "teamBName": "Tim Tam",
+  "teamBNameStyle": null,
+  "teamBRating": 1458.5307833593777,
+  "teamBVersion": null,
+  "testBotAName": null,
+  "testBotAS3Key": null,
+  "testBotBName": null,
+  "testBotBS3Key": null,
+  "triggeredBy": "unrated",
+  "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb"
+ }
+}
