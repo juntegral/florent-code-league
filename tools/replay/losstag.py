@@ -37,7 +37,8 @@ Tags (a loss can carry several; every tag names the round and the metric that tr
                   (turns >= 1000), and not ECONOMY_RACE                                  round: end
   SPIKE_STRANGLE  >= 3 of our builders, harvesters or conveyors killed by enemy spikes by r200, and our titanium
                   collected by r200 < 0.5 x theirs                                        round: the 3rd spike kill
-  NO_STRIKE       (our layout has a strike) the strike never left (no round with phase >= GO), or it left and never
+  NO_STRIKE       (our layout has a strike and our head says combat map; on an economy map the strike is off by
+                  design) the strike never left (no round with phase >= GO), or it left and never
                   reached FIRE                                                            round: end / departure
   STRIKE_FAILED   we reached FIRE or hit the enemy core, and the enemy core survived      round: first FIRE or hit
 Thresholds (250, 1000, 200, 3, 0.5) are choices of this tool, not game rules; they are in RULES below.
@@ -101,9 +102,12 @@ def strike_series(comm, layout):
     changes = []
     last = None
     mx = 0
+    modes = {}
     for r, v in enumerate(comm):
         if v is None or not (v >> 24) & 1:
             continue
+        md = (v >> 14) & 7
+        modes[md] = modes.get(md, 0) + 1
         ph = (v >> 18) & 7
         if ph != last:
             changes.append([r, ph])
@@ -112,7 +116,10 @@ def strike_series(comm, layout):
         for k in (1, 2, 3):
             if ph >= k and first[k] is None:
                 first[k] = r
-    return {"go": first[1], "place": first[2], "fire": first[3], "max_phase": mx, "changes": changes[:60]}
+    mode = max(modes, key=modes.get) if modes else None
+    # head mode bits 14-16: 0 combat map (the strike runs), 1 economy map (bots/v3 strike.py: no strike there)
+    return {"go": first[1], "place": first[2], "fire": first[3], "max_phase": mx, "changes": changes[:60],
+            "mode": {0: "war", 1: "eco"}.get(mode, mode)}
 
 
 def analyze(path, us, comms="auto"):
@@ -287,7 +294,7 @@ def tags(m):
                     "value": [len(early), t200u, t200t],
                     "rule": ">= %d and us < %.1f x them" % (RULES["spike_kills"], RULES["ti_ratio"])})
     st = m["strike"]
-    if st is not None:
+    if st is not None and st.get("mode") != "eco":
         if st["go"] is None:
             out.append({"tag": "NO_STRIKE", "round": end, "metric": "strike.max_phase", "value": st["max_phase"],
                         "rule": "no round with phase >= GO"})
