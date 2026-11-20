@@ -1,0 +1,219 @@
+== 1. server set top5, per pair (opponent, map): v3 run 1 / v3 run 2 / v6 (version 6 = bots/v5b)
+   spk = our spikes built (hc = home_clear-like, fw = forward-like, oth = other); kill = enemy buildings killed by
+   our spikes (kill_espk = of them enemy spikes); eheal4/8 = enemy heals on their spikes within 4/8 of our core;
+   uheal_spk = our heals on our spikes; uspk_lost = our spikes destroyed; blost_spk = our builders lost to spikes;
+   conn = our connected harvesters (graphfeat); ti = our titanium collected; go/fire = strike departure / first FIRE;
+   ehit / ohit = first round the enemy / our core was hit
+   opponent      map      ver       W    end    spk     hc     fw    oth   kill kill_e eheal4 eheal8 uheal_ uspk_l blost_ conn10 conn20  ti100  ti200     go   fire   ehit   ohit
+   we eat rocks  senja    v3.1      0    236      0      0      0      0      0      0      0      0      0      0      1      2      4    110    190      -      -      -    214
+   we eat rocks  senja    v3.2      1    211      0      0      0      0      0      0      0      0      0      0      2      2      3    530    840     36    117    141      -
+   we eat rocks  senja    v6.1      0    141      4      4      0      0      4      3      0      0      9      0      0      0      -    230    230     34      -      -    124
+   we eat rocks  oresund  v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   we eat rocks  oresund  v3.2      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   we eat rocks  oresund  v6.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1570   3570      -      -      -      -
+   we eat rocks  fano     v3.1      0    999      5      4      0      1     23      1     28     36      2      3      1      0      0    290    290      -      -      -    193
+   we eat rocks  fano     v3.2      0    223      2      2      0      0      2      1      7      7      0      1      3      0      0    190    190      -      -      -    156
+   we eat rocks  fano     v6.1      0    999     12     10      0      2     16      7      2     20    108      5      0      2      0    460    490      -      -      -      -
+   we eat rocks  dovre    v3.1      0    398      0      0      0      0      0      0      0      0      0      0      2      1      0    360    570      -      -      -    349
+   we eat rocks  dovre    v3.2      0    263      2      0      0      2      2      0      0      0      0      0      0      2      0    480    630      -      -      -    226
+   we eat rocks  dovre    v6.1      0    287      6      2      0      4      8      5      0      0     42      0      0      1      0    360    520      -      -      -    264
+   we eat rocks  hallands v3.1      0    999      0      0      0      0      0      0      0      0      0      0     31      0      2      0     70      -      -      -      -
+   we eat rocks  hallands v3.2      0    999      0      0      0      0      0      0      0      0      0      0     23      0      0     60     60      -      -      -      -
+   we eat rocks  hallands v6.1      0    999      3      3      0      0      3      3      0      0     32      1     22      1      0     40    450      -      -      -      -
+   we eat rocks  tjorn    v3.1      1    162      0      0      0      0      0      0      0      0      0      0      2      5      -    250    900     48    124    128      -
+   we eat rocks  tjorn    v3.2      1    172      0      0      0      0      0      0      0      0      0      0      1      8      -    260   1150    128    153    154    111
+   we eat rocks  tjorn    v6.1      1    163      0      0      0      0      0      0      0      0      0      0      0      7      -    350   1140    100    132    133    107
+   we eat rocks  heimaey  v3.1      0    200      0      0      0      0      0      0      0      0      0      0      0      0      0     90    150      -      -      -    183
+   we eat rocks  heimaey  v3.2      0    219      0      0      0      0      0      0      0      0      0      0      0      0      0    130    130      -      -      -    205
+   we eat rocks  heimaey  v6.1      0    175      4      4      0      0      2      2      0      0     17      1      1      2      -    160    610      -      -      -    159
+   Merch Trader  senja    v3.1      1    141      0      0      0      0      0      0      0      0      0      0      0      0      -    520    520     43    113    116      -
+   Merch Trader  senja    v3.2      1    147      0      0      0      0      0      0     11     11      0      0      2      0      -    730    730     37    107    123      -
+   Merch Trader  senja    v6.1      0    371      3      3      0      0     13      2      6      6     18      1      3      0      0    560    560     38      -      -    343
+   Merch Trader  oresund  v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   Merch Trader  oresund  v3.2      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   Merch Trader  oresund  v6.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1570   3570      -      -      -      -
+   Merch Trader  fano     v3.1      0    999      0      0      0      0      0      0      7      7      0      0     60      0      0    130    130      -      -      -      -
+   Merch Trader  fano     v3.2      0    999      0      0      0      0      0      0      0      0      0      0     75      0      0     90     90      -      -      -      -
+   Merch Trader  fano     v6.1      0    999      5      5      0      0      3      2     32     32     20      3     34      0      0     10     10      -      -      -      -
+   Merch Trader  dovre    v3.1      0    999      0      0      0      0      0      0      0      0      0      0     50      0      0    290    290      -      -      -      -
+   Merch Trader  dovre    v3.2      0    999      0      0      0      0      0      0      0      0      0      0     14      0      0    310    310      -      -      -      -
+   Merch Trader  dovre    v6.1      0    999     12     10      0      2      9      9     72     72    120      5     26      0      0    270    270      -      -      -      -
+   Merch Trader  hallands v3.1      0    301      0      0      0      0      0      0      0      0      0      0      4      2      0     50     50      -      -      -    273
+   Merch Trader  hallands v3.2      0    999      0      0      0      0      0      0      0      0      0      0     16      1      0    120    180      -      -      -      -
+   Merch Trader  hallands v6.1      0    999     16     16      0      0     11      6    324    324    296      9      0      5      0    370    450      -      -      -      -
+   Merch Trader  tjorn    v3.1      0    999      0      0      0      0      0      0    232    232      0      0      8      0      0    110    110    136      -      -      -
+   Merch Trader  tjorn    v3.2      0    999      0      0      0      0      0      0      7      7      0      0     15      3      0    130    320      -      -      -    245
+   Merch Trader  tjorn    v6.1      0    999      3      2      0      1      2      2     16     16     29      2     10      1      0      0      0     44      -      -      -
+   Merch Trader  heimaey  v3.1      0    999      0      0      0      0      0      0      0      0      0      0     16      3      0    430    540      -      -      -      -
+   Merch Trader  heimaey  v3.2      0    999      0      0      0      0      0      0      6      6      0      0     22      0      0     40     40      -      -      -      -
+   Merch Trader  heimaey  v6.1      0    999     15     15      0      0      6      5    265    265    215     13      1      2      0    100    180      -      -      -      -
+   Cookie SE     senja    v3.1      0    215      0      0      0      0      0      0     14     14      0      0      0      2      0     80    160     29      -      -    149
+   Cookie SE     senja    v3.2      0    286      0      0      0      0      0      0      0     14      0      0      0      2      0    300    300      -      -      -    121
+   Cookie SE     senja    v6.1      0    670      8      8      0      0     11     10     22     25     66      4      0      2      0    380    380     44      -      -    251
+   Cookie SE     oresund  v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   Cookie SE     oresund  v3.2      0    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   Cookie SE     oresund  v6.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1570   3570      -      -      -      -
+   Cookie SE     fano     v3.1      0    218      2      2      0      0      4      2     16     23      0      2      1      0      0    230    230      -      -      -    110
+   Cookie SE     fano     v3.2      0    279      0      0      0      0      0      0      0      0      0      0      9      2      0    390    490      -      -      -    217
+   Cookie SE     fano     v6.1      0    271      4      4      0      0      3      3     32     32     19      4      1      0      0    110    110      -      -      -    105
+   Cookie SE     dovre    v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      5      1    540    830    102      -      -      -
+   Cookie SE     dovre    v3.2      0    280      0      0      0      0      0      0      0      0      0      0      0      2      0    520    570      -      -      -    226
+   Cookie SE     dovre    v6.1      0    999     13      4      3      6     18      9      9      9    112      5      1      1      1    390    640      -      -      -      -
+   Cookie SE     hallands v3.1      0    423      3      2      0      1      3      1      0      0      0      1      1      0      0     50     50      -      -      -    253
+   Cookie SE     hallands v3.2      0    288      0      0      0      0      0      0      0      0      0      0      1      1      4    240    890      -      -      -    234
+   Cookie SE     hallands v6.1      1    240      2      2      0      0      1      1      0      7     15      0      0      5      3    230   1220    142    191    192      -
+   Cookie SE     tjorn    v3.1      0    230      1      1      0      0      7      1      0      0      0      0      5      0      0      0      0      -      -      -    182
+   Cookie SE     tjorn    v3.2      0    562      0      0      0      0      0      0      0      0      0      0      6      5      7    300    950     80    145    146    117
+   Cookie SE     tjorn    v6.1      1    158      3      3      0      0      2      2      0      0     13      0      0      3      -    240    530    104    137    138      -
+   Cookie SE     heimaey  v3.1      0    398      3      3      0      0      4      1      2      2      0      2      4      4      3    290    960    256      -      -    112
+   Cookie SE     heimaey  v3.2      0    368      0      0      0      0      0      0     15     15      0      0      1      5      1    430   1800    141    211    218    123
+   Cookie SE     heimaey  v6.1      0    229      2      1      0      1      1      1      4      4      9      0      0      0      0    210    210      -      -      -    141
+   AlphaDuck     senja    v3.1      0    307      0      0      0      0      0      0      2      2      0      0      0      0      1    140    140      -      -      -     85
+   AlphaDuck     senja    v3.2      0    151      0      0      0      0      0      0     11     11      0      0      0      0      -    270    270      -      -      -    120
+   AlphaDuck     senja    v6.1      0    185      2      2      0      0      3      3      4      4     15      1      0      0      -     90     90      -      -      -     89
+   AlphaDuck     oresund  v3.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   AlphaDuck     oresund  v3.2      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   AlphaDuck     oresund  v6.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1570   3570      -      -      -      -
+   AlphaDuck     fano     v3.1      0    255      1      0      0      1      0      0      0      0      2      1      0      0      0     40     40      -      -      -    240
+   AlphaDuck     fano     v3.2      0    195      3      0      0      3      7      2      0      8      0      3      0      0      -    160    160      -      -      -    129
+   AlphaDuck     fano     v6.1      0    297     12      5      0      7     15      6     40     64     50     11      2      0      0     90     90      -      -      -    198
+   AlphaDuck     dovre    v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      2      1    480    850      -      -      -      -
+   AlphaDuck     dovre    v3.2      0    355      0      0      0      0      0      0      0      0      0      0      0      1      0    450    470      -      -      -    262
+   AlphaDuck     dovre    v6.1      0    999      4      2      1      1      6      4      0      0     29      4      0      1      0    450    460      -      -      -    248
+   AlphaDuck     hallands v3.1      0    999      0      0      0      0      0      0      0      0      0      0      0      0      1     50    230      -      -      -      -
+   AlphaDuck     hallands v3.2      0    822      1      0      0      1      0      0      0      0      0      1      1      0      0     20     20      -      -      -    405
+   AlphaDuck     hallands v6.1      0    999      6      3      0      3      9      5     25     31     42      6      0      0      1     30    130      -      -      -      -
+   AlphaDuck     tjorn    v3.1      0    999     12      0      0     12     25      2     54     54     10     11      2      0      0     10     10      -      -      -    299
+   AlphaDuck     tjorn    v3.2      0    530     10      0      3      7     17      1     17     23     12     10      3      0      0     70     70      -      -      -    210
+   AlphaDuck     tjorn    v6.1      0    286      8      3      0      5      7      5      6      6      9      6      0      0      0    100    100      -      -      -    235
+   AlphaDuck     heimaey  v3.1      0    150      0      0      0      0      0      0      0      0      0      0      0      0      -     70     70      -      -      -    108
+   AlphaDuck     heimaey  v3.2      0    335      9      2      1      6     11      0      4      4      0      9      1      1      3    210    550      -      -      -     65
+   AlphaDuck     heimaey  v6.1      0    242      7      3      0      4      6      3      8      8     12      7      0      1      1    210    460      -      -      -    177
+   O(1)          senja    v3.1      1    237      0      0      0      0      0      0      0      0      0      0      0      9      9    850   2770     38    108    109      -
+   O(1)          senja    v3.2      1    393      0      0      0      0      0      0      0      0      0      0      2      8     10    860   2550     34    104    105      -
+   O(1)          senja    v6.1      1    201      0      0      0      0      0      0      0      0      0      0      0     10      8    880   2520     40    110    111      -
+   O(1)          oresund  v3.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   O(1)          oresund  v3.2      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1470   3470      -      -      -      -
+   O(1)          oresund  v6.1      1    999      0      0      0      0      0      0      0      0      0      0      0      8      8   1570   3570      -      -      -      -
+   O(1)          fano     v3.1      0    390      5      4      0      1      7      1     20     20      3      5     15      2      0    470    600      -      -      -    242
+   O(1)          fano     v3.2      0    309     10      3      2      5     14      0     12     30      0     10      4      1      0    440    480      -      -      -    147
+   O(1)          fano     v6.1      0    299     11      8      0      3     15      6     79     79    144     10      1      0      0    250    250      -      -      -    102
+   O(1)          dovre    v3.1      0    999     23     23      0      0     13      0    192    192     58     23     13      3      2    510   1010      -      -      -    438
+   O(1)          dovre    v3.2      0    999      2      0      0      2      1      0      0      0      0      1      3      3      1    480    770      -      -      -    854
+   O(1)          dovre    v6.1      0    999     25     22      0      3      9      7    672    677    622     23      4      3      1    540    950      -      -      -      -
+   O(1)          hallands v3.1      0    397      0      0      0      0      0      0      0      0      0      0     18      0      0    220    220      -      -      -    339
+   O(1)          hallands v3.2      0    999      0      0      0      0      0      0      0      0      0      0     41      0      0    170    170      -      -      -      -
+   O(1)          hallands v6.1      0    999     12      5      0      7     14      7      7      7     69      8      2      2      0    220    270      -      -      -    397
+   O(1)          tjorn    v3.1      0    281      2      2      0      0      2      1      0      0      0      2      6      0      0     20     20      -      -      -    209
+   O(1)          tjorn    v3.2      0    321      0      0      0      0      0      0      0      0      0      0      1      4      5     30    970     49      -      -    120
+   O(1)          tjorn    v6.1      1    642     28     15      7      6     50     15     28     58    106     17      2      4      4    260   1260    588    629    630    379
+   O(1)          heimaey  v3.1      0    223      0      0      0      0      0      0      0      0      0      0      6      0      0     40     40      -      -      -     74
+   O(1)          heimaey  v3.2      0    284      0      0      0      0      0      0      2      2      0      0      3      1      0    130    160      -      -      -     85
+   O(1)          heimaey  v6.1      0    431      2      2      0      0      1      1      0      0     10      2     11      0      0    140    140      -      -      -    293
+
+   our spikes destroyed, by cause (v6 server games with >= 1):
+     we eat rocks  fano     {'spike': 5}
+     we eat rocks  hallands {'spike': 1}
+     we eat rocks  heimaey  {'spike': 1}
+     Merch Trader  senja    {'spike': 1}
+     Merch Trader  fano     {'spike': 3}
+     Merch Trader  dovre    {'spike': 5}
+     Merch Trader  hallands {'spike': 9}
+     Merch Trader  tjorn    {'spike': 2}
+     Merch Trader  heimaey  {'spike': 13}
+     Cookie SE     senja    {'spike': 4}
+     Cookie SE     fano     {'spike': 4}
+     Cookie SE     dovre    {'spike': 5}
+     AlphaDuck     senja    {'turret:sentinel': 1}
+     AlphaDuck     fano     {'builder': 2, 'spike': 8, 'turret:gunner': 1}
+     AlphaDuck     dovre    {'spike': 4}
+     AlphaDuck     hallands {'spike': 6}
+     AlphaDuck     tjorn    {'spike': 4, 'turret:gunner': 2}
+     AlphaDuck     heimaey  {'spike': 3, 'turret:gunner': 3, 'turret:sentinel': 1}
+     O(1)          fano     {'spike': 5, 'turret:gunner': 5}
+     O(1)          dovre    {'spike': 22, 'turret:gunner': 1}
+     O(1)          hallands {'spike': 3, 'turret:gunner': 5}
+     O(1)          tjorn    {'spike': 14, 'turret:gunner': 3}
+     O(1)          heimaey  {'spike': 2}
+
+== 2. group means per game (sums / games; strike columns over war-mode games)
+   server v3 run1
+     games=35, wins=5, spk=1.63, hc=1.17, fw=0.0, oth=0.46, games_with_spikes=10, games_with_hc=8, games_with_fw=0, kill=2.51, kill_espk=0.29, kill_bld=0.09, uheal_spk=2.14, eheal4=16.2, eheal8=16.63, eheal_all=16.71, uspk_lost=1.43, uspk_lost_by_total={'spike': 35, 'turret:gunner': 11, 'turret:sentinel': 4}, blost_spk=7.03, blost_all=8.29, conn100=2.29, conn200=1.83, tconn200=5.69, ti100=402.0, ti200=839.71, tti200=1706.0, war_games=30, go_n=7/30, go_med=48, fire_n=3/30, fire_med=113, ehit_n=3/35, ehit_med=116, ohit_n=19/35, ohit_med=209
+   server v3 run2
+     games=35, wins=6, spk=1.11, hc=0.2, fw=0.17, oth=0.74, games_with_spikes=8, games_with_hc=3, games_with_fw=3, kill=1.54, kill_espk=0.11, kill_bld=0.09, uheal_spk=0.34, eheal4=2.63, eheal8=3.94, eheal_all=4.69, uspk_lost=1.0, uspk_lost_by_total={'spike': 17, 'turret:gunner': 16, 'turret:sentinel': 2}, blost_spk=7.11, blost_all=9.0, conn100=2.63, conn200=2.11, tconn200=5.66, ti100=454.0, ti200=961.71, tti200=1826.86, war_games=30, go_n=7/30, go_med=49, fire_n=6/30, fire_med=131.0, ehit_n=6/35, ehit_med=143.5, ohit_n=21/35, ohit_med=156
+   server v6
+     games=35, wins=10, spk=6.63, hc=4.74, fw=0.31, oth=1.57, games_with_spikes=28, games_with_hc=28, games_with_fw=3, kill=7.09, kill_espk=3.83, kill_bld=0.8, uheal_spk=64.23, eheal4=47.23, eheal8=49.89, eheal_all=55.97, uspk_lost=4.23, uspk_lost_by_total={'spike': 124, 'turret:sentinel': 2, 'builder': 2, 'turret:gunner': 20}, blost_spk=3.46, blost_all=5.2, conn100=2.66, conn200=1.69, tconn200=5.66, ti100=445.14, ti200=930.57, tti200=1806.57, war_games=30, go_n=9/30, go_med=44, fire_n=5/30, fire_med=137, ehit_n=5/35, ehit_med=138, ohit_n=17/35, ohit_med=198
+   local v3 vs spike_raider
+     games=28, wins=14, spk=0.0, hc=0.0, fw=0.0, oth=0.0, games_with_spikes=0, games_with_hc=0, games_with_fw=0, kill=0.0, kill_espk=0.0, kill_bld=0.0, uheal_spk=0.0, eheal4=6.25, eheal8=8.18, eheal_all=8.64, uspk_lost=0.0, uspk_lost_by_total={}, blost_spk=12.46, blost_all=12.89, conn100=2.93, conn200=1.36, tconn200=0.86, ti100=531.43, ti200=960.36, tti200=265.0, war_games=24, go_n=9/24, go_med=39, fire_n=6/24, fire_med=112.5, ehit_n=6/28, ehit_med=113.5, ohit_n=0/28, ohit_med=None
+   local v6 vs spike_raider
+     games=28, wins=24, spk=6.64, hc=4.61, fw=0.61, oth=1.43, games_with_spikes=23, games_with_hc=22, games_with_fw=7, kill=7.18, kill_espk=4.07, kill_bld=1.86, uheal_spk=71.68, eheal4=45.07, eheal8=50.0, eheal_all=55.11, uspk_lost=1.71, uspk_lost_by_total={'spike': 48}, blost_spk=0.89, blost_all=1.32, conn100=3.18, conn200=2.46, tconn200=1.04, ti100=523.57, ti200=1065.71, tti200=295.71, war_games=24, go_n=17/24, go_med=184, fire_n=15/24, fire_med=253, ehit_n=14/28, ehit_med=244.0, ohit_n=0/28, ohit_med=None
+
+== 3. opponent profile per game (their side): top five on the server (v3 and v6 games pooled) vs spike_raider (local)
+   top5 all (server, v3+v6)     t_spk=13.39, t_first_med=23.0, t_near4=6.24, t_near8=9.55, t_touch=10.72, t_fw=9.3, t_mines=11.61, t_turrets_per_game={'gunner': 2.08, 'launcher': 0.7, 'sentinel': 1.88, 'spike': 13.39}, t_builders=8.65, eheal_all=25.79, eheal4=22.02, eheal8=23.49, t_heal_total=78.76, t_heal_core=15.26, t_kill=45.43, t_kill_bld=5.87, t_spk_lost=4.93, t_spk_lost_by_total={'turret:gunner': 97, 'spike': 148, 'self_removed': 273}, tti200=1779.81, tconn200=5.67
+   spike_raider (local, v3+v6)  t_spk=13.39, t_first_med=41.0, t_near4=5.39, t_near8=8.59, t_touch=9.48, t_fw=7.7, t_mines=22.86, t_turrets_per_game={'spike': 13.39}, t_builders=5.0, eheal_all=31.88, eheal4=25.66, eheal8=29.09, t_heal_total=31.88, t_heal_core=0.0, t_kill=39.02, t_kill_bld=6.68, t_spk_lost=3.07, t_spk_lost_by_total={'spike': 114, 'turret:gunner': 58}, tti200=280.36, tconn200=0.95
+   top5 we eat rocks            t_spk=13.19, t_first_med=2.0, t_near4=3.71, t_near8=7.05, t_touch=8.86, t_fw=8.48, t_mines=10.62, t_turrets_per_game={'launcher': 1.95, 'sentinel': 2.19, 'spike': 13.19}, t_builders=8.62, eheal_all=5.0, eheal4=1.76, eheal8=3.0, t_heal_total=30.76, t_heal_core=6.19, t_kill=64.76, t_kill_bld=4.24, t_spk_lost=1.9, t_spk_lost_by_total={'turret:gunner': 14, 'spike': 22, 'self_removed': 4}, tti200=1485.71, tconn200=4.71
+   top5 Merch Trader            t_spk=10.52, t_first_med=40.5, t_near4=8.1, t_near8=9.95, t_touch=8.71, t_fw=7.62, t_mines=19.05, t_turrets_per_game={'launcher': 1.52, 'sentinel': 0.33, 'spike': 10.52}, t_builders=5.86, eheal_all=46.57, eheal4=46.57, eheal8=46.57, t_heal_total=48.38, t_heal_core=1.81, t_kill=40.48, t_kill_bld=16.95, t_spk_lost=1.76, t_spk_lost_by_total={'turret:gunner': 11, 'spike': 26}, tti200=1920.95, tconn200=5.76
+   top5 Cookie SE               t_spk=14.33, t_first_med=23.0, t_near4=5.48, t_near8=10.29, t_touch=12.71, t_fw=11.05, t_mines=16.24, t_turrets_per_game={'gunner': 1.0, 'sentinel': 2.05, 'spike': 14.33}, t_builders=12.0, eheal_all=9.38, eheal4=5.43, eheal8=6.9, t_heal_total=54.29, t_heal_core=29.95, t_kill=46.71, t_kill_bld=1.43, t_spk_lost=3.29, t_spk_lost_by_total={'turret:gunner': 38, 'spike': 31}, tti200=2186.19, tconn200=7.48
+   top5 AlphaDuck               t_spk=14.05, t_first_med=26.5, t_near4=6.71, t_near8=9.57, t_touch=10.9, t_fw=9.48, t_mines=1.9, t_turrets_per_game={'gunner': 2.05, 'sentinel': 2.19, 'spike': 14.05}, t_builders=9.14, eheal_all=11.67, eheal4=8.14, eheal8=10.24, t_heal_total=114.81, t_heal_core=0.0, t_kill=37.33, t_kill_bld=0.43, t_spk_lost=13.29, t_spk_lost_by_total={'self_removed': 235, 'turret:gunner': 13, 'spike': 31}, tti200=1683.81, tconn200=5.24
+   top5 O(1)                    t_spk=14.86, t_first_med=46.0, t_near4=7.19, t_near8=10.9, t_touch=12.43, t_fw=9.86, t_mines=10.24, t_turrets_per_game={'gunner': 7.33, 'sentinel': 2.62, 'spike': 14.86}, t_builders=7.62, eheal_all=56.33, eheal4=48.19, eheal8=50.71, t_heal_total=145.57, t_heal_core=38.33, t_kill=37.86, t_kill_bld=6.29, t_spk_lost=4.43, t_spk_lost_by_total={'self_removed': 34, 'spike': 38, 'turret:gunner': 21}, tti200=1622.38, tconn200=5.14
+
+== 4. per opponent, v3 (both runs) vs v6 on the server
+   server v3 both runs / we eat rocks   games=14, wins=3, spk=0.64, hc=0.43, fw=0.0, kill=1.93, eheal4=2.5, uspk_lost=0.29, blost_spk=4.71, conn200=1.79, ti200=865.0, go_n=3/12, fire_n=3/12, ehit_n=3/14
+   server v6 / we eat rocks             games=7, wins=2, spk=4.14, hc=3.29, fw=0.0, kill=4.71, eheal4=0.29, uspk_lost=1.0, blost_spk=3.29, conn200=1.14, ti200=1001.43, go_n=2/6, fire_n=1/6, ehit_n=1/7
+   server v3 both runs / Merch Trader   games=14, wins=2, spk=0.0, hc=0.0, fw=0.0, kill=0.0, eheal4=18.79, uspk_lost=0.0, blost_spk=20.14, conn200=1.14, ti200=732.14, go_n=3/12, fire_n=2/12, ehit_n=2/14
+   server v6 / Merch Trader             games=7, wins=1, spk=7.71, hc=7.29, fw=0.0, kill=6.29, eheal4=102.14, uspk_lost=4.71, blost_spk=10.57, conn200=1.14, ti200=720.0, go_n=2/6, fire_n=0/6, ehit_n=0/7
+   server v3 both runs / Cookie SE      games=14, wins=0, spk=0.64, hc=0.57, fw=0.0, kill=1.29, eheal4=3.36, uspk_lost=0.36, blost_spk=2.0, conn200=2.29, ti200=1012.14, go_n=5/12, fire_n=2/12, ehit_n=2/14
+   server v6 / Cookie SE                games=7, wins=3, spk=4.57, hc=3.14, fw=0.43, kill=5.14, eheal4=9.57, uspk_lost=1.86, blost_spk=0.29, conn200=1.71, ti200=951.43, go_n=3/6, fire_n=2/6, ehit_n=2/7
+   server v3 both runs / AlphaDuck      games=14, wins=2, spk=2.57, hc=0.14, fw=0.29, kill=4.29, eheal4=6.29, uspk_lost=2.5, blost_spk=0.5, conn200=1.57, ti200=701.43, go_n=0/12, fire_n=0/12, ehit_n=0/14
+   server v6 / AlphaDuck                games=7, wins=1, spk=5.57, hc=2.57, fw=0.14, kill=6.57, eheal4=11.86, uspk_lost=5.0, blost_spk=0.29, conn200=1.43, ti200=700.0, go_n=0/6, fire_n=0/6, ehit_n=0/7
+   server v3 both runs / O(1)           games=14, wins=4, spk=3.0, hc=2.29, fw=0.14, kill=2.64, eheal4=16.14, uspk_lost=2.93, blost_spk=8.0, conn200=3.07, ti200=1192.86, go_n=3/12, fire_n=2/12, ehit_n=2/14
+   server v6 / O(1)                     games=7, wins=3, spk=11.14, hc=7.43, fw=1.0, kill=12.71, eheal4=112.29, uspk_lost=8.57, blost_spk=2.86, conn200=3.0, ti200=1280.0, go_n=2/6, fire_n=2/6, ehit_n=2/7
+
+== 5. paired differences v6 - mean(v3 runs), server (35 pairs) and local (28 pairs: same map, seed, seat)
+   server: W +0.13 (SE 0.07, n 35); spk +5.26 (SE 1.04, n 35); kill +5.06 (SE 1.62, n 35); blost_spk -3.61 (SE 1.34, n 35); conn100 +0.20 (SE 0.27, n 35); conn200 -0.14 (SE 0.14, n 29); ti100 +17.14 (SE 20.49, n 35); ti200 +29.86 (SE 54.54, n 35); win pairs: {'v6_better': 6, 'v6_worse': 2}
+   server war maps: W +0.05 (SE 0.07, n 30); spk +6.13 (SE 1.14, n 30); kill +5.90 (SE 1.85, n 30); blost_spk -4.22 (SE 1.53, n 30); conn100 +0.23 (SE 0.31, n 30); conn200 -0.17 (SE 0.16, n 24); ti100 +3.33 (SE 22.98, n 30); ti200 +18.17 (SE 63.52, n 30); win pairs: {'v6_better': 3, 'v6_worse': 2}
+   local: W +0.36 (SE 0.11, n 28); spk +6.64 (SE 1.21, n 28); kill +7.18 (SE 1.47, n 28); blost_spk -11.57 (SE 2.94, n 28); conn100 +0.25 (SE 0.12, n 28); conn200 +1.13 (SE 0.47, n 23); ti100 -7.86 (SE 11.53, n 28); ti200 +105.36 (SE 42.81, n 28); win pairs: {'v6_better': 11, 'v6_worse': 1}
+   local war maps: W +0.42 (SE 0.12, n 24); spk +7.75 (SE 1.28, n 24); kill +8.38 (SE 1.58, n 24); blost_spk -13.50 (SE 3.27, n 24); conn100 +0.29 (SE 0.14, n 24); conn200 +1.37 (SE 0.55, n 19); ti100 -25.83 (SE 9.15, n 24); ti200 +106.25 (SE 50.10, n 24); win pairs: {'v6_better': 11, 'v6_worse': 1}
+
+== 6. local per game (v3 | v6), spike_raider
+   dovre    s1 A | W=1/0 spk=0/14 hc=0/9 kill=0/10 kill_espk=0/10 blost_spk=1/1 conn200=2/0 ti200=980/800 go=535/- fire=605/- t_spk=10/18 t_near4=3/5
+   dovre    s1 B | W=1/1 spk=0/13 hc=0/11 kill=0/7 kill_espk=0/7 blost_spk=19/0 conn200=0/0 ti200=500/340 go=-/- fire=-/- t_spk=15/11 t_near4=7/6
+   dovre    s2 A | W=0/1 spk=0/4 hc=0/1 kill=0/3 kill_espk=0/3 blost_spk=7/0 conn200=0/3 ti200=640/1380 go=-/171 fire=-/196 t_spk=20/17 t_near4=10/0
+   dovre    s2 B | W=1/1 spk=0/10 hc=0/8 kill=0/13 kill_espk=0/9 blost_spk=12/1 conn200=0/0 ti200=390/390 go=-/- fire=-/- t_spk=16/12 t_near4=8/6
+   fano     s1 A | W=0/1 spk=0/6 hc=0/6 kill=0/7 kill_espk=0/6 blost_spk=56/0 conn200=0/2 ti200=340/450 go=-/244 fire=-/284 t_spk=22/11 t_near4=13/6
+   fano     s1 B | W=0/1 spk=0/13 hc=0/7 kill=0/18 kill_espk=0/5 blost_spk=44/0 conn200=0/2 ti200=490/840 go=-/372 fire=-/413 t_spk=27/12 t_near4=16/7
+   fano     s2 A | W=0/1 spk=0/7 hc=0/6 kill=0/6 kill_espk=0/4 blost_spk=3/1 conn200=0/5 ti200=340/900 go=-/184 fire=-/207 t_spk=23/7 t_near4=12/3
+   fano     s2 B | W=0/1 spk=0/29 hc=0/18 kill=0/33 kill_espk=0/13 blost_spk=10/0 conn200=2/2 ti200=1040/1030 go=-/950 fire=-/- t_spk=24/15 t_near4=16/5
+   hallands s1 A | W=0/1 spk=0/5 hc=0/2 kill=0/10 kill_espk=0/1 blost_spk=1/1 conn200=0/5 ti200=430/870 go=-/349 fire=-/397 t_spk=20/7 t_near4=6/1
+   hallands s1 B | W=0/1 spk=0/11 hc=0/9 kill=0/9 kill_espk=0/9 blost_spk=31/5 conn200=0/0 ti200=210/180 go=-/- fire=-/- t_spk=24/16 t_near4=12/6
+   hallands s2 A | W=0/0 spk=0/10 hc=0/7 kill=0/20 kill_espk=0/7 blost_spk=5/0 conn200=0/0 ti200=480/500 go=-/- fire=-/- t_spk=18/22 t_near4=8/7
+   hallands s2 B | W=1/1 spk=0/11 hc=0/4 kill=0/15 kill_espk=0/6 blost_spk=27/0 conn200=0/0 ti200=120/120 go=-/445 fire=-/493 t_spk=24/12 t_near4=9/2
+   heimaey  s1 A | W=0/1 spk=0/6 hc=0/4 kill=0/12 kill_espk=0/3 blost_spk=43/0 conn200=0/1 ti200=80/70 go=-/393 fire=-/463 t_spk=28/10 t_near4=13/3
+   heimaey  s1 B | W=1/1 spk=0/4 hc=0/4 kill=0/2 kill_espk=0/2 blost_spk=0/0 conn200=-/5 ti200=850/940 go=137/224 fire=177/253 t_spk=8/11 t_near4=5/3
+   heimaey  s2 A | W=0/0 spk=0/4 hc=0/4 kill=0/4 kill_espk=0/4 blost_spk=20/15 conn200=0/0 ti200=220/220 go=-/- fire=-/- t_spk=21/20 t_near4=8/8
+   heimaey  s2 B | W=0/1 spk=0/2 hc=0/2 kill=0/2 kill_espk=0/2 blost_spk=19/0 conn200=0/8 ti200=180/520 go=43/43 fire=-/233 t_spk=17/8 t_near4=9/2
+   oresund  s1 A | W=1/1 spk=0/0 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=8/8 ti200=3470/3570 go=-/- fire=-/- t_spk=4/4 t_near4=0/0
+   oresund  s1 B | W=1/1 spk=0/0 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=8/8 ti200=3470/3570 go=-/- fire=-/- t_spk=6/6 t_near4=0/0
+   oresund  s2 A | W=1/1 spk=0/0 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=8/8 ti200=3470/3570 go=-/- fire=-/- t_spk=4/4 t_near4=0/0
+   oresund  s2 B | W=1/1 spk=0/0 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=8/8 ti200=3470/3570 go=-/- fire=-/- t_spk=6/6 t_near4=0/0
+   senja    s1 A | W=1/1 spk=0/0 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=-/- ti200=1240/1240 go=37/37 fire=107/107 t_spk=5/5 t_near4=1/1
+   senja    s1 B | W=1/1 spk=0/1 hc=0/1 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=-/- ti200=1010/980 go=36/36 fire=106/106 t_spk=9/9 t_near4=5/6
+   senja    s2 A | W=1/1 spk=0/2 hc=0/0 kill=0/0 kill_espk=0/0 blost_spk=0/0 conn200=-/- ti200=1250/1560 go=37/37 fire=118/163 t_spk=4/4 t_near4=0/0
+   senja    s2 B | W=1/1 spk=0/1 hc=0/1 kill=0/1 kill_espk=0/1 blost_spk=0/0 conn200=-/- ti200=1030/1030 go=36/36 fire=106/106 t_spk=8/8 t_near4=2/1
+   tjorn    s1 A | W=1/1 spk=0/7 hc=0/5 kill=0/4 kill_espk=0/4 blost_spk=1/0 conn200=2/2 ti200=650/440 go=-/283 fire=-/353 t_spk=8/16 t_near4=3/3
+   tjorn    s1 B | W=0/0 spk=0/3 hc=0/3 kill=0/3 kill_espk=0/3 blost_spk=19/0 conn200=0/0 ti200=80/50 go=39/39 fire=-/- t_spk=18/11 t_near4=15/6
+   tjorn    s2 A | W=0/1 spk=0/13 hc=0/9 kill=0/11 kill_espk=0/5 blost_spk=9/1 conn200=0/2 ti200=290/650 go=-/- fire=-/- t_spk=16/13 t_near4=4/3
+   tjorn    s2 B | W=0/1 spk=0/10 hc=0/8 kill=0/11 kill_espk=0/10 blost_spk=22/0 conn200=0/0 ti200=170/60 go=64/92 fire=-/757 t_spk=30/20 t_near4=20/7
+
+== 7. time series (graphfeat every 5 rounds): mean our / their connected harvesters among games still running;
+   our spike placements by Chebyshev distance to our core (bins), loss win conditions
+   server v3 run1             conn us/them: r25 2.40/2.00 (n 35); r50 2.77/3.29 (n 35); r75 2.66/4.11 (n 35); r100 2.29/4.49 (n 35); r150 2.15/5.41 (n 34); r200 2.00/6.22 (n 32); r250 1.80/6.44 (n 25); r300 1.91/6.70 (n 23)
+                              our spikes by distance to our core: {'3-4': 11, '<=2': 46}; losses by: {'core_destroyed': 16, 'titanium_collected': 14}
+   server v3 run2             conn us/them: r25 2.49/2.06 (n 35); r50 3.17/3.29 (n 35); r75 2.94/4.20 (n 35); r100 2.63/4.80 (n 35); r150 2.56/5.68 (n 34); r200 2.39/6.39 (n 31); r250 2.18/6.68 (n 28); r300 2.50/6.82 (n 22)
+                              our spikes by distance to our core: {'<=2': 16, '5-8': 7, '3-4': 14, '>8': 2}; losses by: {'titanium_collected': 11, 'core_destroyed': 18}
+   server v6                  conn us/them: r25 2.51/2.00 (n 35); r50 2.86/3.31 (n 35); r75 2.86/4.11 (n 35); r100 2.66/4.80 (n 35); r150 2.44/5.91 (n 34); r200 1.97/6.60 (n 30); r250 1.81/6.50 (n 26); r300 2.19/6.90 (n 21)
+                              our spikes by distance to our core: {'3-4': 95, '<=2': 76, '5-8': 26, '>8': 35}; losses by: {'core_destroyed': 13, 'titanium_collected': 12}
+   local v3 vs spike_raider   conn us/them: r25 2.75/0.43 (n 28); r50 3.54/0.43 (n 28); r75 3.68/0.54 (n 28); r100 2.93/0.68 (n 28); r150 1.83/0.71 (n 24); r200 1.65/1.04 (n 23); r250 1.65/1.22 (n 23); r300 1.57/1.39 (n 23)
+                              our spikes by distance to our core: {}; losses by: {'titanium_collected': 14}
+   local v6 vs spike_raider   conn us/them: r25 2.89/0.43 (n 28); r50 3.32/0.43 (n 28); r75 3.50/0.57 (n 28); r100 3.18/0.75 (n 28); r150 2.88/0.84 (n 25); r200 2.88/1.21 (n 24); r250 2.96/1.48 (n 23); r300 2.70/1.45 (n 20)
+                              our spikes by distance to our core: {'3-4': 48, '>8': 44, '<=2': 59, '5-8': 35}; losses by: {'titanium_collected': 4}

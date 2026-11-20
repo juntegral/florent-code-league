@@ -1,0 +1,24 @@
+{
+  "what": "why v5b's (version 6) local gain over v3 (version 3) against spike_raider did not transfer to the server top five",
+  "inputs": {
+    "server": "ops/challenges.jsonl set top5, our_version_at_send 3 (2 runs) and 6 (1 run), 5 teams x 7 maps (senja oresund fano dovre hallands tjorn heimaey) = 105 games; replays in the scratchpad (not committed); top5_holdout never read",
+    "local": "bots/v5b and bots/v3 vs bots/_probe/spike_raider.py, same 7 maps, both seats, seeds 1-2, --tle 10 = 56 games (local_run.py)"
+  },
+  "commands": [
+    "FLORENT_SCRATCH=<scratch>/florent/local_v5b_transfer python3 -I experiments/2026-11-20-v5b-transfer/local_run.py experiments/2026-11-20-v5b-transfer/local_games.jsonl",
+    "python3 -I experiments/2026-11-20-v5b-transfer/measure.py server <scratch>/florent/replays experiments/2026-11-20-v5b-transfer/server_games.jsonl",
+    "python3 -I experiments/2026-11-20-v5b-transfer/measure.py local experiments/2026-11-20-v5b-transfer/local_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl",
+    "python3 -I experiments/2026-11-20-v5b-transfer/summarize.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl > experiments/2026-11-20-v5b-transfer/summary.txt",
+    "python3 -I experiments/2026-11-20-v5b-transfer/extra.py experiments/2026-11-20-v5b-transfer/server_games.jsonl experiments/2026-11-20-v5b-transfer/local_measured.jsonl > experiments/2026-11-20-v5b-transfer/extra.txt"
+  ],
+  "results": {
+    "home_clear_on_server": "v6 hc_like spikes 4.74/game (28/35 games) vs local 4.61 (22/28); enemy spikes killed by ours 3.83 vs 4.07",
+    "builders_lost_to_spikes": "server v3 7.07 -> v6 3.46 (paired -3.61, SE 1.34); local 12.46 -> 0.89 (-11.57, SE 2.94)",
+    "spike_trade_ratio": "enemy spikes killed / our spikes lost: server 0.91 (3.83/4.23), local 2.38 (4.07/1.71)",
+    "connected_harvesters_r200_paired": "server -0.14 (SE 0.14), local +1.13 (SE 0.47)",
+    "titanium_r200_paired": "server +30 (SE 55), local +105 (SE 43)",
+    "wins": "server v3 5/35, 6/35 -> v6 10/35 (better pairs 6, worse 2; 3 of the 6 on oresund, no spikes there, eco path); local 14/28 -> 24/28",
+    "opponents": "top five: Ti r200 1780, connected harvesters 5.67, 8.65 builders, turrets (sentinel 1.88, gunner 2.08, launcher 0.70); spike_raider: Ti r200 280, 0.95, 5 builders, no turrets, mines 22.9 vs 11.6; same spike count 13.39"
+  },
+  "exit_failures": 0
+}

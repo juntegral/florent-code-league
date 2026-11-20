@@ -1,0 +1,326 @@
+== 1. selection (v6 losses)
+   opponent      map       built heal kill_spk  gap  end  match g
+   we eat rocks  senja         4    9        3   10  141  cfdd0dc6 1
+   we eat rocks  fano         12  108        7  113  999  cfdd0dc6 3
+   we eat rocks  dovre         6   42        5   43  287  cfdd0dc6 4
+   we eat rocks  hallands      3   32        3   32  999  cfdd0dc6 5
+   we eat rocks  heimaey       4   17        2   19  175  cfdd0dc6 7
+   Merch Trader  senja         3   18        2   19  371  0319d596 1
+   Merch Trader  fano          5   20        2   23  999  0319d596 3
+   Merch Trader  dovre        12  120        9  123  999  0319d596 4
+   Merch Trader  hallands     16  296        6  306  999  0319d596 5
+   Merch Trader  tjorn         3   29        2   30  999  0319d596 6
+   Merch Trader  heimaey      15  215        5  225  999  0319d596 7
+   Cookie SE     senja         8   66       10   64  670  8be19ba9 1
+   Cookie SE     fano          4   19        3   20  271  8be19ba9 3
+   Cookie SE     dovre        13  112        9  116  999  8be19ba9 4
+   Cookie SE     heimaey       2    9        1   10  229  8be19ba9 7
+   AlphaDuck     senja         2   15        3   14  185  5aadeebd 1
+   AlphaDuck     fano         12   50        6   56  297  5aadeebd 3
+   AlphaDuck     dovre         4   29        4   29  999  5aadeebd 4
+   AlphaDuck     hallands      6   42        5   43  999  5aadeebd 5
+   AlphaDuck     tjorn         8    9        5   12  286  5aadeebd 6
+   AlphaDuck     heimaey       7   12        3   16  242  5aadeebd 7
+   O(1)          fano         11  144        6  149  299  318f2e6b 3
+   O(1)          dovre        25  622        7  640  999  318f2e6b 4
+   O(1)          hallands     12   69        7   74  999  318f2e6b 5
+   O(1)          heimaey       2   10        1   11  431  318f2e6b 7
+   picked: [('O(1)', 'dovre', 640), ('Merch Trader', 'hallands', 306), ('Cookie SE', 'dovre', 116)]
+
+== O(1) dovre 318f2e6b-d5e5-4e4f-8236-379d513695c5 game 4 (we are A)
+   A Ti collected final 2950 (first reached r995); B final 9550
+   A Ti/round 50-110 6.5, 140-400 2.46, 400-999 2.5
+   Ti collected A/B by 50 to r200: [(0, 0, 0), (50, 220, 220), (100, 540, 470), (150, 830, 720), (200, 950, 1160)]
+   A stored Ti by 100: [(0, 470), (100, 719), (200, 1001), (300, 927), (400, 986), (500, 986), (600, 949), (700, 1023), (800, 1107), (900, 1450)]
+   A builders by 100: [(0, 1), (100, 4), (200, 4), (300, 4), (400, 4), (500, 3), (600, 4), (700, 4), (800, 4), (900, 4)]
+   graphfeat firsts: {'share_below_0.4': {'round': 27, 'share': 0.3971}, 'spike_on_top3_cut': {'round': 131, 'tiles': [[2, 4, 1], [2, 5, 1], [4, 1, 1]]}, 'connected_drop2': {'round': 136, 'peak': 3, 'connected': 1}}
+   conn (r, connected, harvesters) by 50: [(0, 0, 0), (50, 2, 2), (100, 3, 5), (150, 1, 8), (200, 1, 9), (250, 1, 10), (300, 1, 10), (350, 1, 9), (400, 1, 8), (450, 1, 8), (500, 1, 8), (550, 1, 8), (600, 1, 8), (650, 1, 8), (700, 1, 8), (750, 1, 8), (800, 1, 7), (850, 1, 7), (900, 1, 7), (950, 1, 7)]
+   max conn after r300: 1
+   A heal targets (tile, n): [((5, 7), 299), ((4, 5), 247), ((14, 15), 30), ((8, 7), 12), ((16, 12), 10), ((17, 10), 10)]
+   B heal targets (tile, n): [((4, 7), 364), ((3, 6), 308), ((22, 25), 271), ((26, 25), 40), ((13, 15), 39), ((23, 25), 12)]
+   -- trunk cut r110-137
+    [111, 'build_action', 463820425, 'A', 8, 9, 9, 9]
+    [111, 'place', 87748229, 'A', 'conveyor', 9, 9, 20]
+    [111, 'build_action', 922230449, 'B', 9, 9, 9, 8]
+    [111, 'place', 437554792, 'B', 'spike', 9, 8, 40]
+    [112, 'fire', 'B', 'spike', 9, 8, 8, 9]
+    [112, 'damage', 379464597, 'A', 'conveyor', 8, 9, -12, 8]
+    [112, 'fire', 'B', 'spike', 9, 8, 9, 9]
+    [112, 'damage', 87748229, 'A', 'conveyor', 9, 9, -12, 8]
+    [116, 'build_action', 922230449, 'B', 7, 9, 7, 10]
+    [116, 'place', 168508724, 'B', 'spike', 7, 10, 40]
+    [116, 'fire', 'B', 'spike', 9, 8, 8, 9]
+    [116, 'damage', 379464597, 'A', 'conveyor', 8, 9, -12, -4]
+    [116, 'remove', 379464597, 'A', 'conveyor', 8, 9]
+    [116, 'fire', 'B', 'spike', 9, 8, 9, 9]
+    [116, 'damage', 87748229, 'A', 'conveyor', 9, 9, -12, -4]
+    [116, 'remove', 87748229, 'A', 'conveyor', 9, 9]
+    [117, 'fire', 'B', 'spike', 7, 10, 6, 9]
+    [117, 'damage', 944797257, 'A', 'conveyor', 6, 9, -12, 8]
+    [117, 'fire', 'B', 'spike', 7, 10, 7, 9]
+    [117, 'damage', 965133723, 'A', 'conveyor', 7, 9, -12, 8]
+    [121, 'fire', 'B', 'spike', 7, 10, 6, 9]
+    [121, 'damage', 944797257, 'A', 'conveyor', 6, 9, -12, -4]
+    [121, 'remove', 944797257, 'A', 'conveyor', 6, 9]
+    [121, 'fire', 'B', 'spike', 7, 10, 7, 9]
+    [121, 'damage', 965133723, 'A', 'conveyor', 7, 9, -12, -4]
+    [121, 'remove', 965133723, 'A', 'conveyor', 7, 9]
+    [123, 'fire', 'B', 'spike', 9, 8, 8, 7]
+    [124, 'fire', 'A', 'spike', 8, 7, 9, 8]
+    [124, 'damage', 437554792, 'B', 'spike', 9, 8, -12, 28]
+    [125, 'build_action', 922230449, 'B', 3, 7, 4, 7]
+    [125, 'place', 397827895, 'B', 'spike', 4, 7, 40]
+    [126, 'fire', 'B', 'spike', 4, 7, 3, 6]
+    [126, 'damage', 87191487, 'A', 'conveyor', 3, 6, -12, 8]
+    [126, 'fire', 'B', 'spike', 4, 7, 3, 7]
+    [126, 'damage', 388120970, 'A', 'conveyor', 3, 7, -12, 8]
+    [126, 'fire', 'B', 'spike', 4, 7, 3, 8]
+    [126, 'damage', 420916177, 'A', 'conveyor', 3, 8, -12, 8]
+    [127, 'fire', 'B', 'spike', 9, 8, 8, 7]
+    [128, 'fire', 'A', 'spike', 8, 7, 9, 8]
+    [128, 'damage', 437554792, 'B', 'spike', 9, 8, -12, 16]
+    [130, 'fire', 'B', 'spike', 4, 7, 3, 6]
+    [130, 'damage', 87191487, 'A', 'conveyor', 3, 6, -12, -4]
+    [130, 'remove', 87191487, 'A', 'conveyor', 3, 6]
+    [130, 'fire', 'B', 'spike', 4, 7, 3, 7]
+    [130, 'damage', 388120970, 'A', 'conveyor', 3, 7, -12, -4]
+    [130, 'remove', 388120970, 'A', 'conveyor', 3, 7]
+    [130, 'fire', 'B', 'spike', 4, 7, 3, 8]
+    [130, 'damage', 420916177, 'A', 'conveyor', 3, 8, -12, -4]
+    [130, 'remove', 420916177, 'A', 'conveyor', 3, 8]
+    [131, 'build_action', 922230449, 'B', 3, 7, 3, 6]
+    [131, 'place', 492371350, 'B', 'spike', 3, 6, 40]
+    [131, 'fire', 'B', 'spike', 9, 8, 8, 7]
+    [132, 'build_action', 922230449, 'B', 3, 7, 3, 8]
+    [132, 'place', 450856890, 'B', 'spike', 3, 8, 40]
+    [132, 'fire', 'A', 'spike', 8, 7, 9, 8]
+    [132, 'damage', 437554792, 'B', 'spike', 9, 8, -12, 4]
+    [132, 'fire', 'B', 'spike', 3, 6, 2, 5]
+    [132, 'damage', 990039781, 'A', 'conveyor', 2, 5, -12, 8]
+    [132, 'fire', 'B', 'spike', 3, 6, 3, 5]
+    [132, 'damage', 563081028, 'A', 'conveyor', 3, 5, -12, 8]
+    [132, 'fire', 'B', 'spike', 3, 6, 4, 5]
+    [132, 'damage', 548222940, 'A', 'conveyor', 4, 5, -12, 8]
+    [133, 'fire', 'B', 'spike', 3, 8, 3, 9]
+    [133, 'fire', 'B', 'spike', 3, 8, 4, 9]
+    [135, 'fire', 'B', 'spike', 9, 8, 8, 7]
+    [136, 'fire', 'A', 'spike', 8, 7, 9, 8]
+    [136, 'damage', 437554792, 'B', 'spike', 9, 8, -12, -8]
+    [136, 'remove', 437554792, 'B', 'spike', 9, 8]
+    [136, 'fire', 'B', 'spike', 3, 6, 2, 5]
+    [136, 'damage', 990039781, 'A', 'conveyor', 2, 5, -12, -4]
+    [136, 'remove', 990039781, 'A', 'conveyor', 2, 5]
+    [136, 'fire', 'B', 'spike', 3, 6, 3, 5]
+    [136, 'damage', 563081028, 'A', 'conveyor', 3, 5, -12, -4]
+    [136, 'remove', 563081028, 'A', 'conveyor', 3, 5]
+    [136, 'fire', 'B', 'spike', 3, 6, 4, 5]
+    [136, 'damage', 548222940, 'A', 'conveyor', 4, 5, -12, -4]
+    [136, 'remove', 548222940, 'A', 'conveyor', 4, 5]
+    [137, 'fire', 'B', 'spike', 3, 8, 3, 9]
+    [137, 'fire', 'B', 'spike', 3, 8, 4, 9]
+   -- spikes x<=9, y<=10
+    B spike    (9,8) born 111 died 136
+    B spike    (7,10) born 116 died None
+    A spike    (8,7) born 123 died 300
+    B spike    (4,7) born 125 died 490
+    B spike    (3,6) born 131 died 553
+    B spike    (3,8) born 132 died None
+    A spike    (5,7) born 139 died 199
+    A spike    (5,7) born 203 died 263
+    A spike    (5,7) born 267 died 319
+    B spike    (9,8) born 287 died None
+    B spike    (6,9) born 294 died None
+    A spike    (4,5) born 317 died 369
+    A spike    (5,7) born 367 died 419
+    A spike    (4,5) born 417 died 469
+    A spike    (5,7) born 461 died 500
+    A spike    (4,5) born 472 died 525
+    B spike    (4,7) born 491 died 553
+    A spike    (5,7) born 524 died 564
+    A spike    (4,5) born 532 died 583
+    B spike    (3,6) born 554 died None
+    B spike    (4,7) born 555 died None
+    A spike    (5,7) born 582 died 634
+    A spike    (4,5) born 632 died 684
+    A spike    (4,5) born 699 died 752
+    A spike    (5,7) born 751 died 804
+    A spike    (4,5) born 778 died 831
+    A spike    (5,7) born 830 died 883
+    A spike    (4,5) born 880 died 933
+    A spike    (5,7) born 930 died 983
+    A spike    (4,5) born 991 died None
+   duel r203-263: {'dmg_taken A (5, 7)': 192, 'dmg_taken B (4, 7)': 180, 'heals A (5, 7)': 38, 'heals B (4, 7)': 45}
+
+== Merch Trader hallands 0319d596-cd41-4a17-9c99-6a7868a5dcdc game 5 (we are A)
+   A Ti collected final 450 (first reached r112); B final 16620
+   A Ti/round 50-110 7.0, 140-400 0.0, 400-999 0.0
+   Ti collected A/B by 50 to r200: [(0, 0, 0), (50, 10, 40), (100, 370, 430), (150, 450, 1060), (200, 450, 1870)]
+   A stored Ti by 100: [(0, 470), (100, 235), (200, 8), (300, 55), (400, 111), (500, 65), (600, 67), (700, 118), (800, 165), (900, 213)]
+   A builders by 100: [(0, 1), (100, 4), (200, 3), (300, 3), (400, 4), (500, 4), (600, 4), (700, 4), (800, 4), (900, 4)]
+   graphfeat firsts: {'share_below_0.4': {'round': 2, 'share': 0.3839}, 'spike_on_top3_cut': {'round': 107, 'tiles': [[3, 2, 5], [4, 2, 5], [5, 2, 5]]}, 'connected_drop2': {'round': 112, 'peak': 5, 'connected': 0}}
+   conn (r, connected, harvesters) by 50: [(0, 0, 0), (50, 4, 4), (100, 5, 6), (150, 0, 8), (200, 0, 8), (250, 0, 8), (300, 0, 8), (350, 0, 8), (400, 0, 8), (450, 0, 8), (500, 0, 8), (550, 0, 8), (600, 0, 8), (650, 0, 8), (700, 0, 8), (750, 0, 8), (800, 0, 8), (850, 0, 8), (900, 0, 8), (950, 0, 8)]
+   max conn after r300: 0
+   A heal targets (tile, n): [((3, 2), 121), ((6, 2), 90), ((4, 5), 29), ((5, 3), 12), ((6, 4), 11), ((1, 4), 10)]
+   B heal targets (tile, n): [((4, 1), 154), ((5, 1), 115), ((4, 4), 38), ((2, 4), 13), ((4, 2), 4)]
+   -- trunk cut r104-113
+    [104, 'fire', 'B', 'spike', 4, 4, 4, 5]
+    [104, 'damage', 252372958, 'A', 'spike', 4, 5, -12, 24]
+    [107, 'build_action', 181422456, 'B', 4, 3, 5, 3]
+    [107, 'place', 84108967, 'B', 'spike', 5, 3, 40]
+    [107, 'fire', 'A', 'spike', 4, 5, 4, 4]
+    [107, 'damage', 146060126, 'B', 'spike', 4, 4, -12, 20]
+    [108, 'fire', 'B', 'spike', 4, 4, 4, 5]
+    [108, 'damage', 252372958, 'A', 'spike', 4, 5, -12, 12]
+    [108, 'fire', 'B', 'spike', 5, 3, 4, 2]
+    [108, 'damage', 538983916, 'A', 'conveyor', 4, 2, -12, 8]
+    [108, 'fire', 'B', 'spike', 5, 3, 5, 2]
+    [108, 'damage', 280643486, 'A', 'conveyor', 5, 2, -12, 8]
+    [108, 'fire', 'B', 'spike', 5, 3, 6, 2]
+    [108, 'damage', 348417284, 'A', 'conveyor', 6, 2, -12, 8]
+    [111, 'fire', 'A', 'spike', 4, 5, 4, 4]
+    [111, 'damage', 146060126, 'B', 'spike', 4, 4, -12, 20]
+    [112, 'fire', 'B', 'spike', 4, 4, 4, 5]
+    [112, 'damage', 252372958, 'A', 'spike', 4, 5, -12, 0]
+    [112, 'remove', 252372958, 'A', 'spike', 4, 5]
+    [112, 'fire', 'B', 'spike', 5, 3, 4, 2]
+    [112, 'damage', 538983916, 'A', 'conveyor', 4, 2, -12, -4]
+    [112, 'remove', 538983916, 'A', 'conveyor', 4, 2]
+    [112, 'fire', 'B', 'spike', 5, 3, 5, 2]
+    [112, 'damage', 280643486, 'A', 'conveyor', 5, 2, -12, -4]
+    [112, 'remove', 280643486, 'A', 'conveyor', 5, 2]
+    [112, 'fire', 'B', 'spike', 5, 3, 6, 2]
+    [112, 'damage', 348417284, 'A', 'conveyor', 6, 2, -12, -4]
+    [112, 'remove', 348417284, 'A', 'conveyor', 6, 2]
+   -- B placements near our core r113-190
+    [116, 'place', 381678055, 'B', 'spike', 4, 2, 40]
+    [124, 'place', 66087808, 'B', 'spike', 2, 4, 40]
+    [136, 'place', 199080940, 'B', 'barrier', 2, 3, 30]
+    [147, 'place', 695985813, 'B', 'barrier', 1, 3, 30]
+    [149, 'place', 996539320, 'B', 'spike', 0, 5, 40]
+    [151, 'place', 91432934, 'B', 'barrier', 0, 2, 30]
+    [159, 'place', 741017414, 'B', 'barrier', 3, 2, 30]
+    [171, 'place', 441974674, 'B', 'barrier', 3, 1, 30]
+    [174, 'place', 906183360, 'B', 'barrier', 2, 0, 30]
+    [185, 'place', 634689693, 'B', 'spike', 6, 2, 40]
+    [188, 'place', 904411139, 'B', 'spike', 5, 1, 40]
+   -- turrets/barriers within x,y<=8
+    B spike    (4,4) born 59 died 446
+    A spike    (4,5) born 62 died 112
+    B spike    (5,3) born 107 died 434
+    B spike    (4,2) born 116 died 508
+    B spike    (2,4) born 124 died 523
+    A gunner   (2,6) born 125 died None
+    B barrier  (2,3) born 136 died 590
+    B barrier  (1,3) born 147 died 633
+    B spike    (0,5) born 149 died 637
+    B barrier  (0,2) born 151 died None
+    B barrier  (3,2) born 159 died 508
+    B barrier  (3,1) born 171 died 590
+    B barrier  (2,0) born 174 died None
+    B spike    (6,2) born 185 died 571
+    B spike    (5,1) born 188 died None
+    A spike    (6,4) born 421 died None
+    A spike    (5,5) born 437 died None
+    A spike    (5,3) born 459 died 468
+    A spike    (4,3) born 499 died None
+    A spike    (3,5) born 514 died None
+    B spike    (4,1) born 543 died None
+    A spike    (5,3) born 566 died None
+    A spike    (3,2) born 581 died 633
+    A spike    (1,4) born 624 died None
+    B barrier  (3,1) born 635 died 677
+    A spike    (3,2) born 668 died 720
+    A spike    (6,2) born 724 died 777
+    A spike    (3,2) born 778 died 830
+    A spike    (6,2) born 834 died 887
+    A spike    (3,2) born 888 died 940
+    A spike    (6,2) born 944 died 997
+    A spike    (3,2) born 998 died None
+   duel r62-112: {'dmg_taken A (4, 5)': 156, 'dmg_taken B (4, 4)': 156, 'heals A (4, 5)': 29, 'heals B (4, 4)': 34}
+   -- A heals r104-113: []
+   -- A conveyors placed r104-113: [(105, 12, 1), (105, 4, 9), (105, 13, 11), (107, 13, 1), (107, 4, 10), (107, 13, 12), (109, 14, 1), (109, 4, 11), (109, 13, 13), (111, 14, 2), (111, 4, 12), (113, 14, 3), (113, 4, 13)]
+   duel r581-633: {'dmg_taken A (3, 2)': 168, 'dmg_taken B (4, 1)': 156, 'heals A (3, 2)': 30, 'heals B (4, 1)': 37}
+
+== Cookie SE dovre 8be19ba9-9f1a-4280-ba1b-772e1b29ae8d game 4 (we are A)
+   A Ti collected final 1190 (first reached r997); B final 8980
+   A Ti/round 50-110 3.17, 140-400 2.5, 400-999 0.08
+   Ti collected A/B by 50 to r200: [(0, 0, 0), (50, 220, 200), (100, 390, 460), (150, 510, 750), (200, 640, 1320)]
+   A stored Ti by 100: [(0, 470), (100, 417), (200, 829), (300, 1214), (400, 1714), (500, 1910), (600, 2011), (700, 2077), (800, 2316), (900, 2502)]
+   A builders by 100: [(0, 1), (100, 4), (200, 4), (300, 4), (400, 4), (500, 4), (600, 4), (700, 4), (800, 4), (900, 4)]
+   graphfeat firsts: {'share_below_0.4': {'round': 11, 'share': 0.3982}, 'spike_on_top3_cut': {'round': 414, 'tiles': [[2, 4, 1], [2, 5, 1]]}, 'connected_drop2': {'round': 419, 'peak': 2, 'connected': 0}}
+   conn (r, connected, harvesters) by 50: [(0, 0, 0), (50, 2, 2), (100, 1, 2), (150, 1, 2), (200, 1, 2), (250, 1, 2), (300, 1, 1), (350, 1, 1), (400, 1, 1), (450, 0, 0), (500, 0, 0), (550, 0, 1), (600, 0, 1), (650, 0, 1), (700, 0, 0), (750, 0, 0), (800, 0, 0), (850, 0, 0), (900, 0, 0), (950, 0, 0)]
+   max conn after r300: 1
+   A heal targets (tile, n): [((4, 4), 18), ((10, 3), 12), ((12, 7), 11), ((5, 2), 11), ((15, 9), 10), ((5, 11), 10)]
+   B heal targets (tile, n): [((27, 24), 21), ((29, 28), 12), ((5, 4), 9), ((13, 8), 9), ((27, 25), 9), ((30, 28), 9)]
+   -- A harvesters
+    [(5, 5, 1), (6, 1, 5), (70, 11, 11), (98, 15, 7), (236, 11, 1), (520, 1, 25), (995, 5, 1)]
+    [(65, 'remove', 5, 1), (79, 'remove', 11, 11), (217, 'remove', 15, 7), (254, 'remove', 11, 1), (423, 'remove', 1, 5), (660, 'remove', 1, 25)]
+   -- harvester (5, 1) r55-65
+    [57, 'fire', 'B', 'spike', 6, 1, 5, 1]
+    [57, 'damage', 2716459, 'A', 'harvester', 5, 1, -12, 18]
+    [61, 'fire', 'B', 'spike', 6, 1, 5, 1]
+    [61, 'damage', 2716459, 'A', 'harvester', 5, 1, -12, 6]
+    [65, 'fire', 'B', 'spike', 6, 1, 5, 1]
+    [65, 'damage', 2716459, 'A', 'harvester', 5, 1, -12, -6]
+    [65, 'remove', 2716459, 'A', 'harvester', 5, 1]
+   -- harvester (11, 11) r70-79
+    [70, 'place', 578043369, 'A', 'harvester', 11, 11, 30]
+    [71, 'fire', 'B', 'spike', 12, 12, 11, 11]
+    [71, 'damage', 578043369, 'A', 'harvester', 11, 11, -12, 18]
+    [75, 'fire', 'B', 'spike', 12, 12, 11, 11]
+    [75, 'damage', 578043369, 'A', 'harvester', 11, 11, -12, 6]
+    [79, 'fire', 'B', 'spike', 12, 12, 11, 11]
+    [79, 'damage', 578043369, 'A', 'harvester', 11, 11, -12, -6]
+    [79, 'remove', 578043369, 'A', 'harvester', 11, 11]
+   -- harvester (15, 7) r205-217
+    [209, 'fire', 'B', 'spike', 15, 8, 15, 7]
+    [209, 'damage', 253374972, 'A', 'harvester', 15, 7, -12, 18]
+    [213, 'fire', 'B', 'spike', 15, 8, 15, 7]
+    [213, 'damage', 253374972, 'A', 'harvester', 15, 7, -12, 6]
+    [217, 'fire', 'B', 'spike', 15, 8, 15, 7]
+    [217, 'damage', 253374972, 'A', 'harvester', 15, 7, -12, -6]
+    [217, 'remove', 253374972, 'A', 'harvester', 15, 7]
+   -- harvester (11, 1) r236-254
+    [236, 'place', 470591857, 'A', 'harvester', 11, 1, 30]
+    [246, 'fire', 'B', 'spike', 12, 1, 11, 1]
+    [246, 'damage', 470591857, 'A', 'harvester', 11, 1, -12, 18]
+    [250, 'fire', 'B', 'spike', 12, 1, 11, 1]
+    [250, 'damage', 470591857, 'A', 'harvester', 11, 1, -12, 6]
+    [254, 'fire', 'B', 'spike', 12, 1, 11, 1]
+    [254, 'damage', 470591857, 'A', 'harvester', 11, 1, -12, -6]
+    [254, 'remove', 470591857, 'A', 'harvester', 11, 1]
+   -- harvester (1, 5) r410-423
+    [415, 'fire', 'B', 'spike', 1, 6, 1, 5]
+    [415, 'damage', 964907012, 'A', 'harvester', 1, 5, -12, 18]
+    [419, 'fire', 'B', 'spike', 1, 6, 1, 5]
+    [419, 'damage', 964907012, 'A', 'harvester', 1, 5, -12, 6]
+    [423, 'fire', 'B', 'spike', 1, 6, 1, 5]
+    [423, 'damage', 964907012, 'A', 'harvester', 1, 5, -12, -6]
+    [423, 'remove', 964907012, 'A', 'harvester', 1, 5]
+   -- B spikes that killed them, and our spikes near
+    B spike    (11,6) born 38 died 61
+    B spike    (8,7) born 43 died 56
+    A spike    (12,7) born 48 died 593
+    A spike    (9,8) born 48 died None
+    A spike    (7,7) born 51 died None
+    B spike    (6,1) born 56 died 113
+    B spike    (5,4) born 66 died 94
+    A spike    (4,4) born 69 died None
+    B spike    (12,12) born 70 died None
+    A spike    (5,2) born 100 died None
+    B spike    (15,8) born 208 died 278
+    B spike    (12,1) born 245 died 710
+    B spike    (9,2) born 258 died 416
+    A spike    (15,9) born 265 died 292
+    B spike    (15,10) born 283 died None
+    B spike    (5,10) born 312 died 516
+    B spike    (12,9) born 322 died None
+    B spike    (7,10) born 399 died None
+    A spike    (10,3) born 403 died None
+    B spike    (1,6) born 414 died 646
+    A spike    (5,11) born 503 died None
+    B spike    (13,8) born 584 died None
+    A spike    (2,5) born 633 died None
+    A spike    (13,2) born 697 died None
+   -- A builders placed: [(0, 4, 1), (1, 1, 4), (2, 1, 1), (3, 1, 2), (951, 1, 1)]
+   -- B builders placed: 38

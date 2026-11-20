@@ -202,6 +202,14 @@ class Processor:
     def active_version(self):
         if self.active is not None:
             return self.active
+        # the operator's expected_active (ops/state.json, checked against the platform by ops/selfcheck.py) comes first: the newest
+        # result can be a short diagnostic activation of another version (2026-11-20 04:23-04:42)
+        try:
+            ea = json.load(open(p("ops", "state.json"))).get("expected_active")
+        except (OSError, ValueError):
+            ea = None
+        if ea is not None:
+            return ea
         rs = read_jsonl(p("ops", "results.jsonl"))
         rs = [r for r in rs if r.get("our_version") is not None]
         if not rs:
