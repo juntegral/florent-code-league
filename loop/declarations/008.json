@@ -1,0 +1,202 @@
+{
+ "schema": 2,
+ "scores": "d = win/loss, m = margin (harness core_spec 10)",
+ "id": "008",
+ "n": 8,
+ "kind": "iteration",
+ "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
+ "axis": "econ.audit",
+ "candidate": "bots/v7a",
+ "champion": "bots/v4d",
+ "candidate_sha256": "029515de3226a3d7061a6fff58c58927b061e3aab1fcebc9af3489febfefff21",
+ "champion_sha256": "8315e173daac706312413ef846ff8879ca76fef8ea55fbe440d24780e526d44d",
+ "opponents": [
+  {
+   "name": "starter",
+   "path": "bots/starter"
+  },
+  {
+   "name": "rush",
+   "path": "bots/_probe/rush.py"
+  },
+  {
+   "name": "rush6",
+   "path": "bots/_probe/rush6.py"
+  },
+  {
+   "name": "prev_v1",
+   "path": "bots/v1"
+  },
+  {
+   "name": "early_sentinel",
+   "path": "bots/_probe/early_sentinel.py"
+  },
+  {
+   "name": "spike_mine",
+   "path": "bots/_probe/spike_mine.py"
+  },
+  {
+   "name": "prev_v2",
+   "path": "bots/v2"
+  },
+  {
+   "name": "spike_raider",
+   "path": "bots/_probe/spike_raider.py"
+  },
+  {
+   "name": "prev_v3",
+   "path": "bots/v3"
+  },
+  {
+   "name": "entrance_blocker",
+   "path": "bots/_probe/entrance_blocker.py"
+  }
+ ],
+ "budget": "tle10",
+ "bank_fresh_unused_before": 262,
+ "min_detectable": "2.8 x SE per stage (m basis; d next to it)",
+ "off_switch": null,
+ "stages": {
+  "health": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b079_mx_44x28_isl",
+    "bank/b093_rot_26x20",
+    "bank/b147_rot_16x16",
+    "bank/b15_mx_26x18",
+    "bank/b184_rot_26x24_isl",
+    "bank/b19_rot_28x22",
+    "bank/b216_rot_26x20_isl",
+    "bank/b266_rot_22x18_isl",
+    "bank/b282_my_24x18_isl",
+    "bank/b38_my_24x24"
+   ],
+   "seats": [
+    "A",
+    "B"
+   ],
+   "seed": 514,
+   "opponent": "bots/v4d",
+   "tle_over10_max": 0,
+   "rule": "reject if the upload check fails, ti collected 0, buildings < 3, exception or time cut"
+  },
+  "select": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b079_mx_44x28_isl",
+    "bank/b093_rot_26x20",
+    "bank/b147_rot_16x16",
+    "bank/b15_mx_26x18",
+    "bank/b184_rot_26x24_isl",
+    "bank/b19_rot_28x22",
+    "bank/b216_rot_26x20_isl",
+    "bank/b266_rot_22x18_isl",
+    "bank/b282_my_24x18_isl",
+    "bank/b38_my_24x24"
+   ],
+   "seeds": [
+    1014,
+    1015
+   ],
+   "rule": "target mode: reject if cluster mean of delta m <= 0 (delta = m(candidate vs target) - m(champion vs target), same units)"
+  },
+  "confirm_new": {
+   "maps": [
+    "bank/b40_my_14x14",
+    "bank/b201_mx_23x23",
+    "bank/b129_rot_31x31",
+    "bank/b174_my_20x30",
+    "bank/b39_mx_22x22",
+    "bank/b209_rot_22x22",
+    "bank/b195_rot_30x28",
+    "bank/b126_my_14x14_isl",
+    "bank/b37_mx_28x28_isl",
+    "bank/b267_rot_20x20",
+    "bank/b21_my_12x8",
+    "bank/b111_rot_23x23"
+   ],
+   "seeds": [
+    2014,
+    2015
+   ],
+   "rule": "target mode: pass if cluster mean of delta m > 2 SE and cluster mean of delta d >= 0"
+  },
+  "confirm_pool": {
+   "maps": [
+    "tjorn",
+    "heimaey",
+    "lofoten",
+    "samso",
+    "inari"
+   ],
+   "seeds": [
+    2314,
+    2315
+   ],
+   "rule": "target mode: reject if cluster mean of delta d < 0 (delta m written next to it)"
+  },
+  "gauntlet": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b079_mx_44x28_isl",
+    "bank/b093_rot_26x20",
+    "bank/b147_rot_16x16",
+    "bank/b15_mx_26x18",
+    "bank/b184_rot_26x24_isl",
+    "bank/b19_rot_28x22",
+    "bank/b216_rot_26x20_isl",
+    "bank/b266_rot_22x18_isl",
+    "bank/b282_my_24x18_isl",
+    "bank/b38_my_24x24"
+   ],
+   "seeds": [
+    2607,
+    2607
+   ],
+   "rule": "per opponent: reject if mean over maps of (candidate d - champion d) < -2 SE"
+  },
+  "champion_guard": {
+   "maps": [
+    "senja",
+    "oresund",
+    "fano",
+    "dovre",
+    "hallands",
+    "bank/b079_mx_44x28_isl",
+    "bank/b093_rot_26x20",
+    "bank/b147_rot_16x16",
+    "bank/b15_mx_26x18",
+    "bank/b184_rot_26x24_isl",
+    "bank/b19_rot_28x22",
+    "bank/b216_rot_26x20_isl",
+    "bank/b266_rot_22x18_isl",
+    "bank/b282_my_24x18_isl",
+    "bank/b38_my_24x24"
+   ],
+   "seeds": [
+    2814,
+    2815
+   ],
+   "rule": "candidate vs champion: reject if cluster mean of d < -2 SE"
+  }
+ },
+ "target": {
+  "requested": "bots/_probe/entrance_blocker.py",
+  "path": "bots/_probe/entrance_blocker.py",
+  "name": "entrance_blocker",
+  "in_pool": true,
+  "local_target": true
+ }
+}
