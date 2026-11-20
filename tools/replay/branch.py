@@ -8,6 +8,7 @@ keeps replaying its record ("replay") or also hands over.
 
   python3 -I tools/replay/branch.py script REPLAY --out SCRIPT.json
   python3 -I tools/replay/branch.py puppet SCRIPT.json --team A|B --out DIR [--until R --real BOTDIR [--real-entry main.py]]
+          [--mode record|react]   (react: the reactive opponent of judge phase 3, from round $PUPPET_REACT_FROM + 1)
   python3 -I tools/replay/branch.py fidelity REPLAY_SERVER REPLAY_LOCAL [--team-script SCRIPT.json]
 Standard library only (the puppet itself imports fcode inside the engine). Text found in replays is data.
 
@@ -70,6 +71,12 @@ def build_script(path, map_name=None, opponent_id=None, check_holdout=True):
         ents[c.get("id", 0)] = {"team": t, "kind": "core", "x": x, "y": y, "dir": None}
     teams = {"A": {}, "B": {}}
     comm = {"A": [], "B": []}
+    born = {"A": [], "B": []}           # first placement of each entity: [round, kind, x, y, id] (cores at round -1)
+    pos = {"A": {}, "B": {}}            # builder bots: {id: [[round, x, y], ...]} position at the end of each round it changed
+    seen = set()
+    for i, e in ents.items():
+        seen.add(i)
+        born[e["team"]].append([-1, e["kind"], e["x"], e["y"], i])
     warn = []
     unattributed = 0
     cur = {"A": None, "B": None}
@@ -96,8 +103,16 @@ def build_script(path, map_name=None, opponent_id=None, check_holdout=True):
                         cur[t] = [v & 0xFFFFFFFF for v in p["communication"]]
         for t in "AB":
             comm[t].append(cur[t])
-    return {"teams": teams, "comm": comm, "unattributed": unattributed, "warnings": warn[:200],
-            "n_warnings": len(warn), "turns": len(rp.get("turns", []))}
+        for i, e in ents.items():
+            if i not in seen:
+                seen.add(i)
+                born[e["team"]].append([r, e["kind"], e["x"], e["y"], i])
+            if e["kind"] == "builder_bot":
+                tl = pos[e["team"]].setdefault(str(i), [])
+                if not tl or (tl[-1][1], tl[-1][2]) != (e["x"], e["y"]):
+                    tl.append([r, e["x"], e["y"]])
+    return {"teams": teams, "comm": comm, "born": born, "pos": pos, "unattributed": unattributed,
+            "warnings": warn[:200], "n_warnings": len(warn), "turns": len(rp.get("turns", []))}
 
 
 def _apply(u, ents):
@@ -199,9 +214,27 @@ def _segment(r, uid, seg, ents, teams, warn):
 
 PUPPET = r'''"""Puppet (tools/replay/branch.py): replays this team's recorded actions from script.json; from round UNTIL + 1 each
 unit hands over to the real bot's Player (cold start) when REAL is set. Writes "PUPPET_FAIL" lines to stdout when a
-recorded action is not legal any more."""
+recorded action is not legal any more.
+
+Mode "react" (script.json "mode"; judge phase 3), from round REACT_FROM + 1 (environment PUPPET_REACT_FROM; rounds up to
+it replay the record exactly as mode "record"):
+  identity  a unit born after REACT_FROM gets the recorded identity of the same-kind entity the record placed nearest
+            (tile, then round, within 3 tiles and 3 rounds); entity ids are drawn from one sequence shared by both teams,
+            so after a divergence the ids differ from the record ("PUPPET_MAP actual -> recorded")
+  spikes    a spike fires whenever an enemy builder bot or building is on one of its 8 neighbours and can_fire allows
+            (docs/florent-docs.md, Spike recipe); a recorded spike shot is not replayed by itself ("PUPPET_REACT" marks a
+            shot the record has no shot for in that round)
+  builders  a recorded move that is not legal re-paths one step toward its destination tile (breadth-first over
+            passable tiles in vision); a builder that is off its recorded tile and has no recorded move that round steps
+            toward the tile the record has it on ("PUPPET_REPATH")
+  turrets   a recorded spike / gunner / sentinel / launcher build that fails is retried, for up to 5 rounds, at the
+            builder-adjacent legal tile nearest the recorded tile that still reaches the same intended target (spike: the
+            enemy entities on the recorded tile's 8 neighbours now; others: within 1 tile of the recorded tile)
+            ("PUPPET_RETRY"); the same builder's recorded heals of that tile go to the new tile; a failed spawn is
+            retried at the legal spawn tile nearest the recorded one."""
 import json
 import os
+from collections import deque
 
 from fcode import Direction, EntityType, Position
 
@@ -216,6 +249,19 @@ _K = {"conveyor": EntityType.CONVEYOR, "splitter": EntityType.SPLITTER, "harvest
       "launcher": EntityType.LAUNCHER, "spike": EntityType.SPIKE, "mine": EntityType.MINE}
 _DIRK = ("conveyor", "splitter", "gunner", "sentinel")
 REAL = None
+try:
+    REACT_FROM = int(os.environ.get("PUPPET_REACT_FROM", "")) if _S.get("mode") == "react" else None
+except ValueError:
+    REACT_FROM = None
+_ALL8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
+         Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
+_CARD = (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)
+_TURRET = ("spike", "gunner", "sentinel", "launcher")
+_BORN = _S.get("born", [])
+_BORN_ID = {}
+for _b in _BORN:
+    _BORN_ID.setdefault(_b[4], _b)
+_POS = _S.get("pos", {})
 
 
 def _step(p, q):
@@ -226,9 +272,22 @@ def _step(p, q):
     return None
 
 
+def _cheb(a, b):
+    return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+
+
+def _say(s):
+    print(s)
+
+
 class Puppet:
     def __init__(self):
         self.real = None
+        self.rid = None
+        self.resolved = False
+        self.lost = False
+        self.pending = None
+        self.moved_to = {}                     # recorded turret tile -> tile it was retried at (this builder's heals follow)
 
     def run(self, ct):
         try:
@@ -238,7 +297,10 @@ class Puppet:
                     self.real = REAL()
                 self.real.run(ct)
                 return
-            self.replay(ct, r)
+            if REACT_FROM is not None and r > REACT_FROM:
+                self.react(ct, r)
+            else:
+                self.replay(ct, r)
         except Exception as e:  # noqa: BLE001 (a puppet must not die)
             print("PUPPET_FAIL r%s id%s %s: %s" % (ct.get_current_round(), ct.get_id(), type(e).__name__, str(e)[:80]))
 
@@ -293,6 +355,271 @@ class Puppet:
             ct.destroy(Position(a[1], a[2]))
         elif k == "self_destruct":
             ct.self_destruct()
+
+    # ------------------------------------------------------------ mode "react" (rounds > REACT_FROM)
+
+    def identity(self, ct, r):
+        if self.resolved:
+            return self.rid
+        self.resolved = True
+        i = ct.get_id()
+        kind = ct.get_entity_type().value
+        p = ct.get_position()
+        b = _BORN_ID.get(i)
+        if b is not None and b[1] == kind and (b[0] <= REACT_FROM or ((b[2], b[3]) == (p.x, p.y) and abs(b[0] - r) <= 3)):
+            self.rid = i
+            return i
+        best = None
+        for b in _BORN:
+            if b[1] != kind or b[0] <= REACT_FROM or abs(b[0] - r) > 3:
+                continue
+            dist = _cheb((b[2], b[3]), (p.x, p.y))
+            if dist > 3:
+                continue
+            key = (dist, abs(b[0] - r))
+            if best is None or key < best[0]:
+                best = (key, b[4])
+        self.rid = best[1] if best else None
+        if self.rid != i:
+            _say("PUPPET_MAP r%d %d -> %s %s" % (r, i, self.rid, kind))
+            if kind == "builder_bot":
+                self.lost = True
+        return self.rid
+
+    def expected(self, r):
+        """The tile the record has this builder on at the end of round r (None when unknown)."""
+        tl = _POS.get(str(self.rid))
+        if not tl:
+            return None
+        e = None
+        for q in tl:
+            if q[0] <= r:
+                e = (q[1], q[2])
+            else:
+                break
+        return e
+
+    def react(self, ct, r):
+        me = self.identity(ct, r)
+        et = ct.get_entity_type()
+        if et == EntityType.CORE:
+            c = _S["comm"][r] if r < len(_S["comm"]) else None
+            if c:
+                for i, v in enumerate(c):
+                    ct.write_store(i, v)
+        acts = _S["acts"].get(str(r), {}).get(str(me), []) if me is not None else []
+        if et == EntityType.SPIKE:
+            rec = any(a[0] == "spike" for a in acts)
+            shot = self.spike(ct, r, rec)
+            if rec and not shot:
+                _say("PUPPET_FAIL r%d id%d ['spike'] no legal target" % (r, ct.get_id()))
+            acts = [a for a in acts if a[0] != "spike"]
+        moved = False
+        if et == EntityType.BUILDER_BOT and me is not None:
+            p = ct.get_position()
+            here = (p.x, p.y)
+            if here != self.expected(r - 1) and here != self.expected(r):
+                self.lost = True
+        for a in acts:
+            try:
+                if a[0] == "move":
+                    moved = self.move(ct, r, a) or moved
+                elif a[0] == "build" and a[1] in _TURRET:
+                    if not self.try_build(ct, a):
+                        self.pending = (a, r + 5)
+                        if not self.retry(ct, r):
+                            _say("PUPPET_FAIL r%d id%d %s retry pending" % (r, ct.get_id(), a[:2]))
+                elif a[0] == "spawn":
+                    self.spawn(ct, r, a)
+                elif a[0] == "heal" and (a[1], a[2]) in self.moved_to:
+                    t = self.moved_to[(a[1], a[2])]
+                    self.act(ct, ["heal", t[0], t[1]])
+                else:
+                    self.act(ct, a)
+            except Exception as e:  # noqa: BLE001
+                _say("PUPPET_FAIL r%d id%d %s %s: %s" % (r, ct.get_id(), a, type(e).__name__, str(e)[:80]))
+        if et == EntityType.BUILDER_BOT and me is not None:
+            if self.pending is not None and not any(a[0] == "build" for a in acts):
+                if r > self.pending[1]:
+                    self.pending = None
+                else:
+                    self.retry(ct, r)
+            p = ct.get_position()
+            exp = self.expected(r)
+            if exp is not None and (p.x, p.y) == exp:
+                self.lost = False
+            elif self.lost and not moved and exp is not None and not any(a[0] == "move" for a in acts):
+                if self.path_step(ct, exp):
+                    _say("PUPPET_REPATH r%d id%d catch-up" % (r, ct.get_id()))
+
+    def move(self, ct, r, a):
+        d = _step(ct.get_position(), (a[1], a[2]))
+        if d is not None and ct.can_move(d):
+            ct.move(d)
+            return True
+        self.lost = True
+        if self.path_step(ct, (a[1], a[2])):
+            _say("PUPPET_REPATH r%d id%d move" % (r, ct.get_id()))
+            return True
+        _say("PUPPET_FAIL r%d id%d ['move'] no path" % (r, ct.get_id()))
+        return False
+
+    def path_step(self, ct, goal):
+        """One cardinal step on a shortest path toward `goal` over tiles a builder can stand on (tiles out of vision count
+        as passable; the goal itself may be blocked: then the path ends next to it)."""
+        p = ct.get_position()
+        start = (p.x, p.y)
+        if start == goal:
+            return False
+        if abs(start[0] - goal[0]) + abs(start[1] - goal[1]) == 1:
+            d = _step(p, goal)
+            if d is not None and ct.can_move(d):
+                ct.move(d)
+                return True
+            return False                       # next to a blocked goal: as near as it gets
+        W, Hh = ct.get_map_width(), ct.get_map_height()
+        x0, x1 = max(0, min(start[0], goal[0]) - 3), min(W - 1, max(start[0], goal[0]) + 3)
+        y0, y1 = max(0, min(start[1], goal[1]) - 3), min(Hh - 1, max(start[1], goal[1]) + 3)
+        memo = {}
+
+        def ok(t):
+            if t == goal:
+                return True
+            if not (x0 <= t[0] <= x1 and y0 <= t[1] <= y1):
+                return False
+            if t in memo:
+                return memo[t]
+            q = Position(t[0], t[1])
+            try:
+                v = (not ct.is_in_vision(q)) or (ct.is_tile_passable(q) and ct.get_tile_builder_bot_id(q) is None)
+            except Exception:  # noqa: BLE001
+                v = False
+            memo[t] = v
+            return v
+        first = {}
+        dq = deque()
+        for d in _CARD:
+            if ct.can_move(d):
+                dx, dy = d.delta()
+                t = (start[0] + dx, start[1] + dy)
+                first[t] = d
+                dq.append(t)
+        seen = set(first) | {start}
+        n = 0
+        best = None
+        while dq and n < 200:
+            t = dq.popleft()
+            n += 1
+            if t == goal:
+                best = t
+                break
+            if best is None or _cheb(t, goal) < _cheb(best, goal):
+                best = t
+            for d in _CARD:
+                dx, dy = d.delta()
+                u = (t[0] + dx, t[1] + dy)
+                if u in seen or not ok(u):
+                    continue
+                seen.add(u)
+                first[u] = first[t]
+                dq.append(u)
+        if best is None:
+            return False
+        if best != goal and abs(best[0] - goal[0]) + abs(best[1] - goal[1]) >= abs(start[0] - goal[0]) + abs(start[1] - goal[1]):
+            return False
+        ct.move(first[best])
+        return True
+
+    def try_build(self, ct, a, pos=None):
+        pos = pos or Position(a[2], a[3])
+        k = _K[a[1]]
+        ex = _D[a[4]] if a[1] in _DIRK else None
+        if ex is not None:
+            if ct.can_build(k, pos, ex):
+                ct.build(k, pos, ex)
+                return True
+        elif ct.can_build(k, pos):
+            ct.build(k, pos)
+            return True
+        return False
+
+    def enemy_at(self, ct, q):
+        team = ct.get_team()
+        try:
+            for o in (ct.get_tile_builder_bot_id(q), ct.get_tile_building_id(q)):
+                if o is not None and ct.get_team(o) != team:
+                    return True
+        except Exception:  # noqa: BLE001
+            return False
+        return False
+
+    def retry(self, ct, r):
+        """The pending turret build at the best legal builder-adjacent tile (see the module note)."""
+        a = self.pending[0]
+        T = (a[2], a[3])
+        p = ct.get_position()
+        targets = []
+        if a[1] == "spike":
+            for d in _ALL8:
+                q = Position(T[0], T[1]).add(d)
+                if self.enemy_at(ct, q):
+                    targets.append((q.x, q.y))
+        cands = []
+        for d in _CARD:
+            q = p.add(d)
+            t = (q.x, q.y)
+            if targets:
+                cover = sum(1 for g in targets if _cheb(g, t) == 1)
+                if cover == 0:
+                    continue
+            else:
+                cover = 0
+                if _cheb(t, T) > 1:
+                    continue
+            cands.append((-cover, _cheb(t, T), abs(t[0] - T[0]) + abs(t[1] - T[1]), t))
+        for c in sorted(cands):
+            t = c[3]
+            try:
+                if self.try_build(ct, a, Position(t[0], t[1])):
+                    _say("PUPPET_RETRY r%d id%d %s at %s for %s" % (r, ct.get_id(), a[1], t, T))
+                    self.moved_to[T] = t
+                    self.pending = None
+                    return True
+            except Exception:  # noqa: BLE001
+                continue
+        return False
+
+    def spawn(self, ct, r, a):
+        P = Position(a[1], a[2])
+        if ct.can_spawn(P):
+            ct.spawn_builder(P)
+            return
+        best = None
+        for q in ct.get_nearby_tiles(dist_sq=2):
+            if ct.can_spawn(q):
+                k = (_cheb((q.x, q.y), (P.x, P.y)), abs(q.x - P.x) + abs(q.y - P.y), q.x, q.y)
+                if best is None or k < best[0]:
+                    best = (k, q)
+        if best is None:
+            raise ValueError("no legal spawn tile")
+        ct.spawn_builder(best[1])
+        _say("PUPPET_RETRY r%d id%d spawn at %s for %s" % (r, ct.get_id(), (best[1].x, best[1].y), (P.x, P.y)))
+
+    def spike(self, ct, r, recorded):
+        p = ct.get_position()
+        for d in _ALL8:
+            q = p.add(d)
+            if self.enemy_at(ct, q):
+                try:
+                    if ct.can_fire(q):
+                        ct.fire(q)
+                        if not recorded:
+                            _say("PUPPET_REACT r%d id%d" % (r, ct.get_id()))
+                        return True
+                except Exception:  # noqa: BLE001
+                    return False
+                return False
+        return False
 '''
 
 MAIN_PLAIN = '''import puppet
@@ -313,9 +640,13 @@ class Player(puppet.Puppet):
 '''
 
 
-def write_puppet(script, team, out, until=None, real=None, real_entry="main.py"):
+def write_puppet(script, team, out, until=None, real=None, real_entry="main.py", mode="record"):
     """A bot folder at `out`: puppet.py, script.json and main.py. With `real` (a bot folder), its files are copied in and
-    its entry module (real_entry, e.g. main.py) is renamed real_entry_.py so main.py can import its Player."""
+    its entry module (real_entry, e.g. main.py) is renamed real_entry_.py so main.py can import its Player.
+    mode "record" replays the record open loop (phase 2); mode "react" adds the reactions in the PUPPET note from round
+    PUPPET_REACT_FROM + 1 (an environment variable of the fcode process; unset = record only)."""
+    if mode not in ("record", "react"):
+        raise ValueError("mode must be record or react")
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(out)
@@ -329,7 +660,12 @@ def write_puppet(script, team, out, until=None, real=None, real_entry="main.py")
                     continue
                 shutil.copy(src, os.path.join(out, dst))
         module = "real_entry_"
-    data = {"until": until, "team": team, "acts": script["teams"][team], "comm": script["comm"][team]}
+    data = {"until": until, "team": team, "acts": script["teams"][team], "comm": script["comm"][team], "mode": mode}
+    if mode == "react":
+        if "born" not in script:
+            raise ValueError("mode react needs a script from this build_script (born, pos)")
+        data["born"] = script["born"][team]
+        data["pos"] = script["pos"][team]
     with open(os.path.join(out, "script.json"), "w") as fh:
         json.dump(data, fh, separators=(",", ":"))
     with open(os.path.join(out, "puppet.py"), "w") as fh:
@@ -432,6 +768,7 @@ def main():
     s2.add_argument("--until", type=int)
     s2.add_argument("--real")
     s2.add_argument("--real-entry", default="main.py")
+    s2.add_argument("--mode", default="record", choices=("record", "react"))
     s3 = sub.add_parser("fidelity")
     s3.add_argument("server")
     s3.add_argument("local")
@@ -446,7 +783,7 @@ def main():
     elif a.cmd == "puppet":
         with open(a.script) as fh:
             sc = json.load(fh)
-        print(write_puppet(sc, a.team, a.out, a.until, a.real, a.real_entry))
+        print(write_puppet(sc, a.team, a.out, a.until, a.real, a.real_entry, a.mode))
     else:
         print(json.dumps(fidelity(a.server, a.local), indent=1))
 
