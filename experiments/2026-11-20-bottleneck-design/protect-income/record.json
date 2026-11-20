@@ -1,0 +1,47 @@
+{
+ "date": "2026-11-20",
+ "question": "How is v4d's voltium/titanium income cut before GO in the band games against Pantheon, Big O, The Flotte Experience and Lorem Ipsum, and what opening keeps enough of it to pass GO and PLACE?",
+ "server_actions": 0,
+ "local_games_run": 0,
+ "sealed_maps_touched": 0,
+ "held_out_games_decoded": 0,
+ "inputs": "server replays of submission 5, challenge set band (five passes, 180 combat games), already downloaded in the scratch folder; every row checked by tools/replay/holdout.py in links.py and again in income.py",
+ "commands": [
+  {
+   "cmd": "python3 -I experiments/2026-11-20-v8-local/links.py --set band --version 5 --out <here>/rows.jsonl",
+   "out": "rows.txt, rows.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I <here>/income.py --workers 2",
+   "out": "income.txt, games.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I <here>/summ.py",
+   "out": "summ.txt",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I <here>/keep.py",
+   "out": "keep.jsonl (the table code stopped on a key-type bug in this run; fixed)",
+   "exit": 1
+  },
+  {
+   "cmd": "python3 -I <here>/keep.py --tables",
+   "out": "keep.txt",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I <here>/baseline.py",
+   "out": "baseline.txt",
+   "exit": 0
+  }
+ ],
+ "limits": [
+  "connection is a model: conveyor directions only, no stacks, jams or enemy receivers",
+  "cause of a removal follows tools/replay/losstag.py (damage in that round or the one before plus a matching enemy action)",
+  "no game was run: every effect of the design is a hypothesis; the [model] lines in baseline.txt are counts under stated assumptions",
+  "rules used but not in the register as probed are marked unprobed in the design"
+ ]
+}

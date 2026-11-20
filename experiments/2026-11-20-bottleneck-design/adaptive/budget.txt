@@ -1,0 +1,47 @@
+[B1] state at the first round of each signal and our response in the next 60 rounds (medians over games with the signal by r150)
+  opponent               signal   n      ti    ammo    bots    harv    ti60 attacks r_heals r_spike _gunner entinel barrier ur_mine removed removed removed removed
+  5m                     BASH    17     278     600       5       6     134       0       1       0       0       0       0       0       0       0       0       0
+  5m                     NEAR    13     603      40       4       6     511       0       2       0       0       0       0       0       0       0       0       0
+  5m                     SPIKE    7     275     360       5       5      70       0       2       0       0       0       0       0       0       0       0       0
+  Big O                  BASH    30     296      30       4     2.5     313       0       0       0       0       0       0       0       0       0       0       0
+  Big O                  NEAR    22     297      70       4     2.5   350.5       0       0       0       0       0       0       0       0       0       0       0
+  Big O                  WALL2    7     265     228       4       5     252       4       4       0       2       0       0       0       1       0       0       0
+  Leviathan              HIT      2   281.5       0       4     4.5      81      52       5       1       0       0       0       0     0.5       0     0.5       0
+  Leviathan              NEAR    28     311       0       4       2     362       0       0       0       1       0       0       0       0       0     2.5       0
+  Leviathan              WALL2    5     355     108       5       5     281       0       1       0       1       0       0       0       0       0       2       0
+  Lorem Ipsum            BASH    30   265.5       0       4       2     231       0       0       0       0       0       0       0       0       0       0       0
+  Lorem Ipsum            HIT      4     198      36       4       6     139       0     4.5     0.5       1       0       0       0       0       0       0       0
+  Lorem Ipsum            NEAR    29     345       0       4       0     218       0       0       0       0       0       0       0       0       0       0       0
+  Lorem Ipsum            WALL2   29     345       0       4       0     217       0       0       0       0       0       0       0       0       0       0       0
+  Pantheon               BASH    26     239       0       4       3   261.5       0       3       0       0       0       0       0       0       0       0       0
+  Pantheon               HIT      5     209     452       5       4     117       0      36       0       3       0       0       0       0       0       1       0
+  Pantheon               NEAR    30   277.5       0       4       2   232.5       0       1       0       0       0       0       0       0       0       0       0
+  Pantheon               SPIKE   29     264       0       4       2     245       0       1       0       0       0       0       0       0       0       0       0
+  Pantheon               WALL2   29     265      12       4       3     255       0       2       0       0       0       0       0       0       0       0       0
+  The Flotte Experience  BASH    29     292      20       4       3     286       0      20       0       0       0       0       0       0       0       0       0
+  The Flotte Experience  HIT     27     328      56       4       4     211       0     100       0       1       0       0       0       0       1       1       0
+  The Flotte Experience  NEAR    30     320       0       4       2   240.5       0    13.5       0       1       0       0       0       0       0       0       0
+  The Flotte Experience  SPIKE   22     312      10       4       4     247       0    21.5       0       0       0       0       0       0       1       0       0
+  sums over those games:
+  5m                     BASH    17    6837    8240      79     104    8047      19      98       1       2       0       0       0       2       3       0       0
+  5m                     NEAR    13    6751    2620      55      73    6796      11      44       1       2       0       0       0       2       1       0       0
+  5m                     SPIKE    7    2861    2120      34      38    1850      13      21       0       1       0       0       0       2       3       0       0
+  Big O                  BASH    30   10161    4680     130     102   11595      55      39       0      15       0       0       0       0       0       4       1
+  Big O                  NEAR    22    6989    3960      94      81    7758      52      22       1      11       0       0       0       0       0       3       1
+  Big O                  WALL2    7    2151    1998      31      31    2002      82      43       1      14       0       0       0       5       0       2       1
+  Leviathan              HIT      2     563       0       8       9     162     104      10       2       0       0       0       0       1       0       1       0
+  Leviathan              NEAR    28    8572    1560     116      60   10822      32       1      15      22       0       0       0      10       0      83       4
+  Leviathan              WALL2    5    1554     756      23      17    1315      43      22       1       5       0       0       0       4       0      12       5
+  Lorem Ipsum            BASH    30    8234     684     120      68    6941      47       4       0       8       0       0       0       6       0       3       4
+  Lorem Ipsum            HIT      4    1003     252      17      25     751      11     111       2       7       0       0       0       1       0       0       0
+  Lorem Ipsum            NEAR    29   10196       0     111      10    6499      15       2       2       6       0       0       0       3       0       2       2
+  Lorem Ipsum            WALL2   29    9425    1080     117      38    6646     104       2       1       8       0       0       0       5       0       3       4
+  Pantheon               BASH    26    6495    1716     108      89    5880       0     204       3      20       0       0       0       0      12       3       3
+  Pantheon               HIT      5    1059    2184      23      23     642       0     229       1      14       0       0       0       0       0       3       1
+  Pantheon               NEAR    30    8834    2200     126      61    6221       0     204       1      33       0       0       0       0      17       4       5
+  Pantheon               SPIKE   29    8373     880     116      76    6263       0      97       2      25       0       0       0       0      19       0       4
+  Pantheon               WALL2   29    7394    3308     126      89    5759       0     244       2      30       0       0       0       0      14       5       7
+  The Flotte Experience  BASH    29    8150    4180     133     116    8612      55    1356      20      25       0       0       0       2      34      37       0
+  The Flotte Experience  HIT     27   10346    5532     115     122    7348      28    2147      26      33       0       0       0       3      21      55       0
+  The Flotte Experience  NEAR    30    9737    4200     126     110    8133      19    1136      14      37       0       0       0       2      32      35       0
+  The Flotte Experience  SPIKE   22    6602    3444     105      87    5102      22    1005      13      16       0       0       0       2      36      14       0

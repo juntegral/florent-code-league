@@ -1,0 +1,53 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/defense_near.py
+(1) their sentinels+gunners within 5 of THEIR core: per opponent, games alive at r200 with none / r400 with none; median count
+  5m                     r200 n  9  none in  6  median 0  max 5
+  5m                     r400 n  4  none in  3  median 0  max 6
+  Big O                  r200 n 21  none in 13  median 0  max 3
+  Big O                  r400 n 18  none in 13  median 0  max 3
+  Leviathan              r200 n 18  none in 17  median 0  max 1
+  Leviathan              r400 n  8  none in  8  median 0  max 0
+  Lorem Ipsum            r200 n 20  none in 17  median 0  max 2
+  Lorem Ipsum            r400 n 17  none in 13  median 0  max 3
+  Pantheon               r200 n 28  none in 27  median 0  max 1
+  Pantheon               r400 n 20  none in 18  median 0  max 1
+  The Flotte Experience  r200 n  5  none in  5  median 0  max 0
+  The Flotte Experience  r400 n  1  none in  1  median 0  max 0
+
+(2) GO without PLACE: opponent map result GO end dist safe100 safe200 Ti@GO modelled-kill(k=3) verdict
+   5m                     hallands  L go=149  end r266  dist 54 safe 8/8 ti 1055  kill 287   -
+   Big O                  fano      L go=61   end r999  dist 16 safe 7/8 ti 227   kill 171   reach
+   Big O                  fano      L go=66   end r861  dist 16 safe 8/8 ti 288   kill 166   reach
+   Big O                  fano      L go=69   end r999  dist 16 safe 8/8 ti 225   kill 179   reach
+   Big O                  fano      L go=99   end r999  dist 16 safe 8/8 ti 240   kill 203   reach
+   Big O                  heimaey   L go=76   end r420  dist 26 safe 8/8 ti 166   kill 210   reach
+   Big O                  tjorn     L go=52   end r999  dist 14 safe 8/8 ti 354   kill 150   reach
+   Big O                  tjorn     L go=54   end r999  dist 14 safe 8/8 ti 290   kill 152   reach
+   Leviathan              senja     W go=39   end r999  dist 18 safe 8/8 ti 126   kill 189   -
+   Leviathan              tjorn     L go=44   end r999  dist 14 safe 8/8 ti 253   kill 143   reach
+   Leviathan              tjorn     L go=46   end r999  dist 14 safe 8/8 ti 345   kill 144   reach
+   Leviathan              tjorn     L go=47   end r233  dist 14 safe 8/8 ti 290   kill 145   reach
+   Lorem Ipsum            fano      L go=525  end r763  dist 16 safe 8/8 ti 361   kill 625   reach
+   Lorem Ipsum            senja     L go=36   end r999  dist 18 safe 8/8 ti 116   kill 190   reach
+   Lorem Ipsum            tjorn     L go=72   end r142  dist 14 safe 8/None ti 242   kill 176   -
+   Lorem Ipsum            tjorn     L go=92   end r999  dist 14 safe 8/8 ti 260   kill 190   reach
+   Pantheon               dovre     L go=113  end r659  dist 50 safe 2/2 ti 382   kill 247   -
+   Pantheon               fano      L go=344  end r646  dist 16 safe 2/0 ti 251   kill 444   -
+   Pantheon               senja     L go=36   end r361  dist 18 safe 2/2 ti 152   kill 176   -
+   Pantheon               senja     L go=37   end r200  dist 18 safe 2/2 ti 122   kill 189   -
+   Pantheon               senja     L go=41   end r188  dist 18 safe 2/None ti 105   kill 199   -
+   Pantheon               senja     L go=43   end r216  dist 18 safe 2/2 ti 154   kill 182   -
+   Pantheon               senja     L go=45   end r218  dist 18 safe 2/2 ti 137   kill 191   -
+   Pantheon               tjorn     L go=40   end r999  dist 14 safe 4/0 ti 233   kill 147   -
+   Pantheon               tjorn     L go=52   end r999  dist 14 safe 0/0 ti 258   kill 150   -
+   The Flotte Experience  dovre     L go=114  end r147  dist 50 safe 8/None ti 367   kill 248   -
+   The Flotte Experience  fano      L go=82   end r246  dist 16 safe 8/8 ti 280   kill 182   reach
+   The Flotte Experience  hallands  L go=107  end r165  dist 54 safe 8/None ti 144   kill 250   -
+   The Flotte Experience  heimaey   L go=43   end r141  dist 26 safe 8/None ti 191   kill 167   -
+   The Flotte Experience  heimaey   L go=43   end r131  dist 26 safe 8/None ti 184   kill 170   -
+   The Flotte Experience  heimaey   L go=93   end r109  dist 26 safe 8/None ti 274   kill 203   -
+   The Flotte Experience  senja     L go=38   end r92   dist 18 safe None/None ti 106   kill 196   -
+   The Flotte Experience  senja     L go=38   end r91   dist 18 safe None/None ti 116   kill 192   -
+   The Flotte Experience  senja     L go=39   end r92   dist 18 safe None/None ti 129   kill 188   -
+   The Flotte Experience  tjorn     L go=40   end r109  dist 14 safe 8/None ti 204   kill 159   -
+   reachable per opponent: [('Big O', 7), ('Leviathan', 3), ('Lorem Ipsum', 3), ('The Flotte Experience', 1)]  total 14 of 35
+exit 0

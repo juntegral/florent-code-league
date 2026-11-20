@@ -1,0 +1,46 @@
+{
+ "date": "2026-11-20",
+ "purpose": "design input: a win path that needs no voltium (builders hit the enemy core), counted on the 180 non-held-out band combat games of submission 5",
+ "server_actions": "none (links.py run without --download; replays read from the local scratch folder)",
+ "held_out": "links.py applies tools/replay/holdout.py; 0 rows held out in set band; every script here skips held_out rows and re-checks Holdout.why before decoding",
+ "sealed_maps": "none opened",
+ "commands": [
+  {
+   "cmd": "python3 -I experiments/2026-11-20-v8-local/links.py --set band --version 5 --out experiments/2026-11-20-bottleneck-design/other-win-path/links_rows.jsonl",
+   "out": "links_rows.txt",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/endings.py",
+   "out": "endings.txt, endings.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/assault.py",
+   "out": "assault.txt, assault.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/addressable.py",
+   "out": "addressable.txt",
+   "exit": 0,
+   "note": "a first run stopped on a sort of None (EXIT 1) after printing the counts; fixed and rerun"
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/siege_race.py",
+   "out": "siege_race.txt, siege_race.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/early_signal.py",
+   "out": "early_signal.txt, early_signal.jsonl",
+   "exit": 0
+  },
+  {
+   "cmd": "python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/defense_near.py",
+   "out": "defense_near.txt",
+   "exit": 0
+  }
+ ],
+ "local_games_run": 0
+}

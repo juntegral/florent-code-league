@@ -1,0 +1,63 @@
+combat games 180 won 71 GO 117 PLACE 82 damage rows unmatched 1
+
+[T1] damage to us by cause, rounds <= 100: games with any / median points among those games
+  5m                     games 30 won 24 GO 28 PLACE 27
+     builder  | bld:  7 games, med   50 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  5 games, med 2, sum 13
+     spike    | bld:  5 games, med  408 | bot:  1 games, med   12 | core:  0 games, med    0 | our buildings lost:  5 games, med 14, sum 70
+     gunner   | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     sentinel | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     entrance-tile buildings lost by r100: 3 games, sum 3
+  Big O                  games 30 won 12 GO 20 PLACE 13
+     builder  | bld: 28 games, med  131 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost: 28 games, med 5.5, sum 165
+     spike    | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     gunner   | bld: 10 games, med 101.5 | bot:  8 games, med   49 | core:  0 games, med    0 | our buildings lost: 10 games, med 3, sum 40
+     sentinel | bld:  4 games, med   36 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  2 games, med 1.5, sum 3
+     entrance-tile buildings lost by r100: 5 games, sum 7
+  Leviathan              games 30 won 24 GO 29 PLACE 25
+     builder  | bld:  3 games, med    4 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  3 games, med 2, sum 6
+     spike    | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     gunner   | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     sentinel | bld:  6 games, med   54 | bot:  3 games, med   54 | core:  1 games, med   18 | our buildings lost:  5 games, med 1, sum 8
+     entrance-tile buildings lost by r100: 4 games, sum 7
+  Lorem Ipsum            games 30 won 7 GO 13 PLACE 9
+     builder  | bld: 29 games, med  108 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost: 29 games, med 5, sum 131
+     spike    | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     gunner   | bld:  3 games, med   56 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  1 games, med 5, sum 5
+     sentinel | bld:  1 games, med   36 | bot:  0 games, med    0 | core:  1 games, med  198 | our buildings lost:  1 games, med 1, sum 1
+     entrance-tile buildings lost by r100: 27 games, sum 48
+  Pantheon               games 30 won 1 GO 12 PLACE 3
+     builder  | bld: 26 games, med   22 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost: 22 games, med 1.5, sum 45
+     spike    | bld: 28 games, med  378 | bot: 21 games, med   48 | core:  0 games, med    0 | our buildings lost: 28 games, med 13.5, sum 406
+     gunner   | bld:  4 games, med   77 | bot:  2 games, med   21 | core:  0 games, med    0 | our buildings lost:  4 games, med 3, sum 12
+     sentinel | bld:  4 games, med   45 | bot:  2 games, med   81 | core:  4 games, med   81 | our buildings lost:  4 games, med 1, sum 6
+     entrance-tile buildings lost by r100: 18 games, sum 38
+  The Flotte Experience  games 30 won 3 GO 15 PLACE 5
+     builder  | bld: 25 games, med   26 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost: 12 games, med 2, sum 26
+     spike    | bld: 15 games, med  192 | bot:  8 games, med   36 | core:  0 games, med    0 | our buildings lost: 13 games, med 7, sum 124
+     gunner   | bld:  0 games, med    0 | bot:  0 games, med    0 | core:  0 games, med    0 | our buildings lost:  0 games, med 0, sum 0
+     sentinel | bld:  0 games, med    0 | bot:  1 games, med   36 | core: 21 games, med  360 | our buildings lost:  0 games, med 0, sum 0
+     entrance-tile buildings lost by r100: 7 games, sum 10
+
+[T2] our voltium: round of first / >=60 / >=140 collected (min/med/max n) and games never reaching 60
+  5m                     first   11/   19/ 135 n28 | v60   24/   38/ 150 n28 | v140   40/   54/ 174 n27 | never60  2 | GO   38/   58/ 151 n28
+  Big O                  first   11/   18/ 333 n23 | v60   24/   42/ 174 n22 | v140   40/   66/ 220 n19 | never60  8 | GO   33/   52/ 259 n20
+  Leviathan              first   11/ 20.5/ 379 n30 | v60   24/   43/ 413 n30 | v140   40/   63/ 477 n27 | never60  0 | GO   35/   64/ 414 n29
+  Lorem Ipsum            first   11/   17/ 127 n20 | v60   27/ 35.5/ 139 n18 | v140   43/ 46.5/ 471 n12 | never60 12 | GO   35/   84/ 525 n13
+  Pantheon               first   11/   19/ 218 n21 | v60   24/   40/ 284 n14 | v140   40/   49/ 316 n 9 | never60 16 | GO   36/ 48.5/ 344 n12
+  The Flotte Experience  first   11/ 20.5/ 147 n26 | v60   24/   44/ 126 n18 | v140   40/   61/ 150 n14 | never60 12 | GO   33/   43/ 127 n15
+
+[T2b] by map: never reached voltium 60 / games, per opponent
+                             dovre      fano  hallands   heimaey     senja     tjorn
+  5m                           1/5       0/5       1/5       0/5       0/5       0/5
+  Big O                        5/5       0/5       3/5       0/5       0/5       0/5
+  Leviathan                    0/5       0/5       0/5       0/5       0/5       0/5
+  Lorem Ipsum                  5/5       0/5       4/5       1/5       0/5       2/5
+  Pantheon                     2/5       4/5       5/5       3/5       0/5       2/5
+  The Flotte Experience        4/5       4/5       1/5       0/5       0/5       3/5
+  won / games
+  5m                           2/5       5/5       2/5       5/5       5/5       5/5
+  Big O                        0/5       0/5       2/5       3/5       5/5       2/5
+  Leviathan                    4/5       4/5       5/5       5/5       5/5       1/5
+  Lorem Ipsum                  0/5       2/5       1/5       0/5       3/5       1/5
+  Pantheon                     1/5       0/5       0/5       0/5       0/5       0/5
+  The Flotte Experience        0/5       0/5       2/5       0/5       1/5       0/5
