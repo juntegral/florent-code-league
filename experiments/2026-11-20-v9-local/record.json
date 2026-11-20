@@ -1,0 +1,33 @@
+{
+ "what": "v9 = v4d + chain.cut_aware (graph arm) and chain.local_guard (graph-free arm), bots/v9/chainguard.py; predictions.md written before any game",
+ "commands": [
+  "sh experiments/2026-11-20-v9-local/checks.sh   (a, b, c; 4 games in parallel; 9 min)",
+  "python3 -I experiments/2026-11-20-v9-local/s3cond.py > s3cond.txt",
+  "python3 -I experiments/2026-11-20-v9-local/port_check.py > port_check.txt",
+  "python3 -I experiments/2026-11-20-v9-local/summarize.py > checks.txt",
+  "python3 -I experiments/2026-11-20-v9-local/cpu_solo.py > cpu_solo.txt"
+ ],
+ "entries": {
+  "main.py": "graph arm",
+  "main_graph.py": "graph arm",
+  "c_report.py": "graph arm + report",
+  "main_local.py": "graph-free arm",
+  "c_report_local.py": "graph-free arm + report",
+  "main_off.py": "neither (= v4d)",
+  "c_report_off.py": "neither + report",
+  "c_log.py": "graph + report + log"
+ },
+ "port": "chainguard.flow cut weights identical to tools/replay/graphfeat.py on 667/667 states of the off arm's replays (port_check.txt)",
+ "scores": {
+  "L1": "holds: 492 v9 seats, 0 exceptions / timed-out turns; alone, max turn 4293 us (graph arm, hallands vs spike_mine_repair; v4d 1478 us in the same game) < 5 ms",
+  "L2": "holds: off = v4d 16/16 against v4d; main.py = c_report.py 16/16",
+  "S3-1": "not supported (FALSIFIED as written): both-class pairs 11, Ti@300 graph-local +89 (8 better, 2 worse), sign-flip p 0.61; wins 11 vs 11. Underpowered (n 11)",
+  "S3-2": "holds: neither-class pairs 34, +26, p 0.78 (wins 26 vs 31, p 0.13)",
+  "S3-3": "holds: one-class pairs 79, +73, p 0.35"
+ },
+ "S3_conditions": "off arm, 128 games: (a) uneven weights 87, (b) reaction > contact-to-kill 14; both 11 (hallands 4, senja 6, samso 1), neither 34, one 79, no contact 4 (s3cond.jsonl)",
+ "observations": [
+  "graph arm acted rarely as protection: 0 guard spikes and 68 heals over 128 games vs local 325 spikes and 6626 heals; its guards mostly stood beside a weight>=2 cut tile next to our core when an enemy builder came within 3 (debug run, scratch); enemy spikes mostly touched weight-1 tiles, which only the local arm answers",
+  "against spike_raider the local arm won more (one+neither: local 24, graph 14 of 28); against v4d the graph arm won more in the one class (12 vs 8 of 28) — not a gate, not tested"
+ ]
+}
