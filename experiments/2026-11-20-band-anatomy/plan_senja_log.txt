@@ -1,0 +1,29 @@
+$ .venv/bin/fcode run bots/v4d/c_log.py bots/starter maps/senja.map26 --seed 1 --tle 10 --mark 0 --json   (stderr; c_log.py = main.py + debug log; core lines r=0..120 cut to the strike fields, builder state lines r=50,100, sentinel lines)
+V3CORE nv=2 va=[(14, 5), (15, 5)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=0 T=500 workers=[]
+V3CORE nv=2 va=[(14, 5), (15, 5)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=10 T=315 workers=[0, 1, 2, 3]
+V3CORE nv=2 va=[(14, 5), (15, 5)] ph=0 sq=[] arr=[] built=0 ammo=40 volt=0 r=20 T=192 workers=[0, 1, 2, 3]
+V3CORE nv=2 va=[(14, 5), (15, 5)] ph=0 sq=[] arr=[] built=0 ammo=140 volt=0 r=30 T=111 workers=[0, 1, 2, 3]
+V3CORE nv=3 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[] built=0 ammo=220 volt=0 r=40 T=116 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[] built=0 ammo=340 volt=0 r=50 T=138 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[] built=0 ammo=420 volt=0 r=60 T=151 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[] built=0 ammo=540 volt=0 r=70 T=241 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[0] built=0 ammo=620 volt=0 r=80 T=266 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=1 sq=[0, 1, 2] arr=[0] built=0 ammo=700 volt=0 r=90 T=426 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=2 sq=[0, 1, 2] arr=[0] built=0 ammo=820 volt=0 r=100 T=646 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=3 sq=[0, 1, 2] arr=[0] built=2 ammo=920 volt=0 r=110 T=682 workers=[0, 1, 2, 3, 4]
+V3CORE nv=6 va=[(14, 5), (15, 5)] ph=3 sq=[0, 1, 2] arr=[0] built=4 ammo=830 volt=0 r=120 T=704 workers=[0, 1, 2, 3, 4]
+V3LOG r=50 id=906681840 num=0 pos=(15,11) state idle_n=0 task=True expl=366
+V3LOG r=50 id=370780532 num=1 pos=(11,7) state idle_n=0 task=False expl=162
+V3LOG r=50 id=35615129 num=2 pos=(15,10) state idle_n=0 task=False expl=166
+V3LOG r=50 id=889640730 num=3 pos=(21,11) state idle_n=0 task=False expl=274
+V3LOG r=50 id=800112708 num=4 pos=(14,6) state idle_n=0 task=True expl=None
+V3LOG r=100 id=906681840 num=0 pos=(25,14) state idle_n=0 task=True expl=366
+V3LOG r=100 id=370780532 num=1 pos=(22,3) state idle_n=0 task=False expl=162
+V3LOG r=100 id=35615129 num=2 pos=(25,13) state idle_n=0 task=False expl=166
+V3LOG r=100 id=889640730 num=3 pos=(18,6) state idle_n=0 task=True expl=274
+V3LOG r=100 id=800112708 num=4 pos=(11,11) state idle_n=0 task=True expl=578
+V3LOG r=105 id=906681840 num=0 pos=(23,16) sentinel at (23,17) facing Direction.SOUTHWEST
+V3LOG r=107 id=906681840 num=0 pos=(22,16) sentinel at (22,17) facing Direction.SOUTHWEST
+V3LOG r=110 id=35615129 num=2 pos=(19,15) sentinel at (19,16) facing Direction.SOUTH
+V3LOG r=112 id=35615129 num=2 pos=(18,15) sentinel at (18,16) facing Direction.SOUTH
+V3LOG r=120 id=370780532 num=1 pos=(24,18) sentinel at (23,18) facing Direction.SOUTHWEST

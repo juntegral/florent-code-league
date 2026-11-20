@@ -111,6 +111,13 @@ class Processor:
                         if e.get("team_id"))
         self.holdout_matches = set(c.get("match_id") for c in read_jsonl(p("ops", "challenges.jsonl"))
                                    if c.get("set") == "top5_holdout" and c.get("match_id"))
+        try:
+            import holdout as _ho  # tools/replay
+            self.ho = _ho.Holdout(ROOT)
+        except SystemExit:
+            raise
+        except Exception:  # noqa: BLE001
+            self.ho = None
         self.counts = {"ok": 0, "skipped_holdout": 0, "refused_scoring_map": 0, "decode_mismatch": 0, "download_failed": 0, "error": 0}
 
     def log(self, msg):
@@ -150,6 +157,10 @@ class Processor:
             return "a: match of challenge set top5_holdout"
         if row.get("map") in self.holdout_maps and (row.get("opponent") or {}).get("team_id") in self.top5:
             return "b: held-out map against a top-five team"
+        # every held-out set (band_holdout, band_b, ...), one rule shared with the replay tools (tools/replay/holdout.py)
+        w = self.ho.why(row.get("match_id"), row.get("map"), (row.get("opponent") or {}).get("team_id")) if self.ho else None
+        if w and not w.startswith("c:"):
+            return w
         return None
 
     def layout(self, version):

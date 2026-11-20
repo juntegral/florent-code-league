@@ -1,0 +1,14 @@
+{
+ "what": "evidence scripts for plan.md (band plan after v4d); no server games sent, no commit",
+ "date": "2026-11-20",
+ "commands": [
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_counts.py", "out": "plan_counts.txt", "reads": "the four team folders' games.json"},
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_strike_gaps.py", "out": "plan_strike_gaps.txt", "reads": "losstag outputs already in the team folders"},
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_place_gate.py", "out": "plan_place_gate.txt", "reads": "replays listed in the four games.json (v4d games, no sealed map)"},
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_volt_dist.py", "out": "plan_volt_dist.txt", "reads": "maps/*.map26 of the pool's select and confirm maps only"},
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_volt_local.py", "out": "plan_volt_local.txt", "reads": "16 local games bots/v4d vs bots/starter, seed 1, --tle 10 (behaviour timetable, not an effect screen)"},
+  {"cmd": ".venv/bin/fcode run bots/v4d/c_log.py bots/starter maps/senja.map26 --seed 1 --tle 10 --mark 0 --json", "out": "plan_senja_log.txt", "reads": "one local game with the debug log"},
+  {"cmd": "python3 -I experiments/2026-11-20-band-anatomy/plan_cost.py", "out": "plan_cost.txt", "reads": "plan_place_gate.txt"}
+ ],
+ "failed_commands": 0
+}

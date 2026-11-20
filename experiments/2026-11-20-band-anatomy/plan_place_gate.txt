@@ -1,0 +1,33 @@
+$ python3 -I experiments/2026-11-20-band-anatomy/plan_place_gate.py
+team game W/L go place | rounds in GO | never-ready/never-volt/never-ti420 | first round all three hold with ti>=150 | binding
+pantheon               1b38d886_1_senja           L go=45 place=None | GO rounds 174 squad 3 arrived_max 3 | ready 100 volt 164 ti420 0 ti150 152 | lean_first=119 | ti420_never
+pantheon               97632a10_1_senja           L go=43 place=None | GO rounds 174 squad 3 arrived_max 3 | ready 89 volt 167 ti420 13 ti150 107 | lean_first=128 | each_held_sometime
+pantheon               97632a10_2_fano            L go=344 place=None | GO rounds 303 squad 3 arrived_max 3 | ready 280 volt 303 ti420 0 ti150 212 | lean_first=360 | ti420_never
+pantheon               97632a10_5_tjorn           L go=252 place=317 | GO rounds 65 squad 3 arrived_max 1 | ready 4 volt 64 ti420 0 ti150 65 | lean_first=274 | ti420_never
+the-flotte-experience  02428f79_1_senja           W go=33 place=94 | GO rounds 61 squad 3 arrived_max 1 | ready 0 volt 54 ti420 11 ti150 60 | lean_first=53 | ready_never
+the-flotte-experience  02428f79_4_hallands        L go=107 place=None | GO rounds 59 squad 3 arrived_max 2 | ready 0 volt 0 ti420 0 ti150 9 | lean_first=None | ready_never,volt_never,ti420_never
+the-flotte-experience  02428f79_5_tjorn           L go=40 place=None | GO rounds 70 squad 3 arrived_max 2 | ready 9 volt 57 ti420 0 ti150 67 | lean_first=62 | ti420_never
+the-flotte-experience  02428f79_6_heimaey         L go=43 place=None | GO rounds 99 squad 3 arrived_max 2 | ready 38 volt 0 ti420 0 ti150 93 | lean_first=None | volt_never,ti420_never
+the-flotte-experience  6f6b7407_1_senja           L go=38 place=None | GO rounds 55 squad 3 arrived_max 1 | ready 0 volt 47 ti420 0 ti150 44 | lean_first=67 | ready_never,ti420_never
+the-flotte-experience  6f6b7407_2_fano            L go=82 place=None | GO rounds 111 squad 3 arrived_max 3 | ready 89 volt 0 ti420 0 ti150 99 | lean_first=None | volt_never,ti420_never
+the-flotte-experience  6f6b7407_4_hallands        W go=127 place=144 | GO rounds 17 squad 3 arrived_max 3 | ready 2 volt 1 ti420 17 ti150 17 | lean_first=143 | each_held_sometime
+the-flotte-experience  6f6b7407_6_heimaey         L go=93 place=None | GO rounds 17 squad 3 arrived_max 1 | ready 0 volt 17 ti420 0 ti150 17 | lean_first=106 | ready_never,ti420_never
+the-flotte-experience  416dc61d_7_hallands        L go=140 place=None | GO rounds 69 squad 3 arrived_max 3 | ready 54 volt 0 ti420 55 ti150 69 | lean_first=None | volt_never
+lorem-ipsum            af1f6922_1_senja           W go=35 place=96 | GO rounds 61 squad 3 arrived_max 1 | ready 0 volt 51 ti420 13 ti150 57 | lean_first=53 | ready_never
+lorem-ipsum            af1f6922_2_fano            L go=525 place=None | GO rounds 239 squad 3 arrived_max 3 | ready 235 volt 0 ti420 0 ti150 198 | lean_first=None | volt_never,ti420_never
+lorem-ipsum            a24c7065_1_senja           L go=36 place=None | GO rounds 964 squad 3 arrived_max 3 | ready 896 volt 148 ti420 609 ti150 740 | lean_first=None | each_held_sometime
+lorem-ipsum            a24c7065_2_fano            W go=136 place=147 | GO rounds 11 squad 3 arrived_max 3 | ready 5 volt 11 ti420 1 ti150 11 | lean_first=139 | each_held_sometime
+lorem-ipsum            a24c7065_4_hallands        W go=140 place=164 | GO rounds 24 squad 3 arrived_max 2 | ready 0 volt 4 ti420 20 ti150 24 | lean_first=160 | ready_never
+lorem-ipsum            fbafca68_3_senja           W go=40 place=220 | GO rounds 180 squad 3 arrived_max 2 | ready 119 volt 174 ti420 1 ti150 154 | lean_first=103 | each_held_sometime
+big-o                  931dcfa9_1_senja           W go=33 place=94 | GO rounds 61 squad 3 arrived_max 2 | ready 0 volt 54 ti420 24 ti150 60 | lean_first=59 | ready_never
+big-o                  931dcfa9_2_fano            L go=69 place=None | GO rounds 54 squad 3 arrived_max 2 | ready 21 volt 0 ti420 0 ti150 43 | lean_first=None | volt_never,ti420_never
+big-o                  931dcfa9_5_tjorn           L go=52 place=None | GO rounds 150 squad 3 arrived_max 3 | ready 88 volt 0 ti420 133 ti150 150 | lean_first=None | volt_never
+big-o                  931dcfa9_6_heimaey         W go=44 place=113 | GO rounds 69 squad 3 arrived_max 2 | ready 8 volt 48 ti420 0 ti150 69 | lean_first=65 | ti420_never
+big-o                  f45a4717_1_senja           W go=41 place=102 | GO rounds 61 squad 3 arrived_max 1 | ready 0 volt 55 ti420 23 ti150 58 | lean_first=62 | ready_never
+big-o                  f45a4717_2_fano            L go=99 place=None | GO rounds 49 squad 3 arrived_max 3 | ready 29 volt 0 ti420 0 ti150 49 | lean_first=None | volt_never,ti420_never
+big-o                  f45a4717_5_tjorn           W go=52 place=124 | GO rounds 72 squad 3 arrived_max 3 | ready 36 volt 1 ti420 28 ti150 72 | lean_first=123 | each_held_sometime
+big-o                  5f410d70_5_heimaey         L go=212 place=None | GO rounds 477 squad 3 arrived_max 3 | ready 465 volt 0 ti420 435 ti150 477 | lean_first=None | volt_never
+big-o                  5f410d70_6_samso           W go=65 place=112 | GO rounds 47 squad 3 arrived_max 3 | ready 20 volt 30 ti420 1 ti150 40 | lean_first=82 | each_held_sometime
+
+games that reached GO: 28, placed 12, never placed 16
+never placed, by condition that never held (a game can count in several): {"each_held_sometime": 2, "lean_possible": 6, "ready_never": 3, "ti420_never": 11, "volt_never": 9}

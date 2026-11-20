@@ -1,0 +1,34 @@
+$ python3 -I experiments/2026-11-20-band-anatomy/plan_volt_local.py
+$ .venv/bin/fcode run bots/v4d bots/starter maps/senja.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_senja_s1.replay26
+  map=senja us=A rounds=124 first_voltium_collected=r13 voltium_collected>=140=r44 strike go=39 place=100 fire=109
+$ .venv/bin/fcode run bots/starter bots/v4d maps/senja.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_senja_s1.replay26
+  map=senja us=B rounds=136 first_voltium_collected=r14 voltium_collected>=140=r46 strike go=42 place=103 fire=112
+$ .venv/bin/fcode run bots/v4d bots/starter maps/fano.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_fano_s1.replay26
+  map=fano us=A rounds=117 first_voltium_collected=r18 voltium_collected>=140=r98 strike go=51 place=99 fire=106
+$ .venv/bin/fcode run bots/starter bots/v4d maps/fano.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_fano_s1.replay26
+  map=fano us=B rounds=82 first_voltium_collected=r15 voltium_collected>=140=r44 strike go=48 place=62 fire=70
+$ .venv/bin/fcode run bots/v4d bots/starter maps/tjorn.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_tjorn_s1.replay26
+  map=tjorn us=A rounds=196 first_voltium_collected=r18 voltium_collected>=140=r55 strike go=88 place=149 fire=158
+$ .venv/bin/fcode run bots/starter bots/v4d maps/tjorn.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_tjorn_s1.replay26
+  map=tjorn us=B rounds=189 first_voltium_collected=r19 voltium_collected>=140=r53 strike go=98 place=159 fire=168
+$ .venv/bin/fcode run bots/v4d bots/starter maps/heimaey.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_heimaey_s1.replay26
+  map=heimaey us=A rounds=133 first_voltium_collected=r22 voltium_collected>=140=r53 strike go=38 place=113 fire=119
+$ .venv/bin/fcode run bots/starter bots/v4d maps/heimaey.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_heimaey_s1.replay26
+  map=heimaey us=B rounds=162 first_voltium_collected=r22 voltium_collected>=140=r64 strike go=80 place=141 fire=150
+$ .venv/bin/fcode run bots/v4d bots/starter maps/samso.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_samso_s1.replay26
+  map=samso us=A rounds=114 first_voltium_collected=r41 voltium_collected>=140=r89 strike go=62 place=90 fire=99
+$ .venv/bin/fcode run bots/starter bots/v4d maps/samso.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_samso_s1.replay26
+  map=samso us=B rounds=123 first_voltium_collected=r28 voltium_collected>=140=r59 strike go=44 place=105 fire=114
+$ .venv/bin/fcode run bots/v4d bots/starter maps/dovre.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_dovre_s1.replay26
+  map=dovre us=A rounds=241 first_voltium_collected=r86 voltium_collected>=140=r126 strike go=103 place=164 fire=173
+$ .venv/bin/fcode run bots/starter bots/v4d maps/dovre.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_dovre_s1.replay26
+  map=dovre us=B rounds=224 first_voltium_collected=r121 voltium_collected>=140=r153 strike go=138 place=187 fire=196
+$ .venv/bin/fcode run bots/v4d bots/starter maps/hallands.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_hallands_s1.replay26
+  map=hallands us=A rounds=190 first_voltium_collected=r133 voltium_collected>=140=r170 strike go=153 place=171 fire=180
+$ .venv/bin/fcode run bots/starter bots/v4d maps/hallands.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_hallands_s1.replay26
+  map=hallands us=B rounds=1000 first_voltium_collected=rNone voltium_collected>=140=rNone strike go=None place=None fire=None
+$ .venv/bin/fcode run bots/v4d bots/starter maps/lofoten.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/v4d_vs_starter_lofoten_s1.replay26
+  map=lofoten us=A rounds=204 first_voltium_collected=r129 voltium_collected>=140=r171 strike go=148 place=175 fire=184
+$ .venv/bin/fcode run bots/starter bots/v4d maps/lofoten.map26 --seed 1 --tle 10 --mark 0 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/plan-local/starter_vs_v4d_lofoten_s1.replay26
+  map=lofoten us=B rounds=270 first_voltium_collected=r153 voltium_collected>=140=r243 strike go=194 place=244 fire=253
+failed commands: 0

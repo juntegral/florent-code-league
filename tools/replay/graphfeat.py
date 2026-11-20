@@ -586,6 +586,19 @@ def refuse_holdout(path, map_name=None, opponent_id=None):
         raise SystemExit("graphfeat: cannot read ops/challenges.jsonl; refusing")
     if mid in hold:
         raise SystemExit("graphfeat: refused, %s is a held-out (top5_holdout) match" % mid[:8])
+    # every held-out set (tools/replay/holdout.py): band_holdout, band_b, ...
+    import holdout as _h
+    H = _h.Holdout(ROOT)
+    if H.why(mid, map_name, opponent_id) or mid in H.matches:
+        raise SystemExit("graphfeat: refused, %s" % (H.why(mid, map_name, opponent_id) or "a: match of a held-out challenge set"))
+    _info = _load(os.path.join(ROOT, "ops", "cache", "match_info", mid + ".json")) if os.path.isfile(os.path.join(ROOT, "ops", "cache", "match_info", mid + ".json")) else None
+    if _info:
+        _n = int(base.split("_game_")[1].split(".")[0])
+        _g = [x for x in _info.get("games", []) if x.get("gameNumber") == _n]
+        _mp = _g[0].get("mapName") if _g else map_name
+        for _tid in (_info["match"].get("teamAId"), _info["match"].get("teamBId")):
+            if H.why(mid, _mp, _tid):
+                raise SystemExit("graphfeat: refused, " + H.why(mid, _mp, _tid))
     if map_name is None and not os.path.isfile(os.path.join(ROOT, "ops", "cache", "match_info", mid + ".json")):
         raise SystemExit("graphfeat: refused, cannot tell the map of server match %s (no match_info cache)" % mid[:8])
     info_p = os.path.join(ROOT, "ops", "cache", "match_info", mid + ".json")

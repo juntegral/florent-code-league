@@ -1,0 +1,15 @@
+$ python3 -I experiments/2026-11-20-band-anatomy/plan_cost.py
+baseline v4d: holdout x2, band_b x2, band x1  26 challenges   104 min   1.7 h
+one candidate S1 (band x1)                     6 challenges    24 min   0.4 h
+one candidate S1+S2 (band x2)                 12 challenges    48 min   0.8 h
+three candidates through S2                   36 challenges   144 min   2.4 h
+stack verdict S3 (band x3, holdout x2, band_b x2)  38 challenges   152 min   2.5 h
+extension to 10 band passes, both sides (+7 +7)  84 challenges   336 min   5.6 h
+total without extension: 100 challenges, 6.7 h; with: 184, 12.3 h; daily cap 360
+
+passes per side  2: dd SE 0.054 [model], 2 SE 0.108 = 9.1 wins of 84, 2.8 SE 0.151
+passes per side  3: dd SE 0.044 [model], 2 SE 0.088 = 7.4 wins of 84, 2.8 SE 0.123
+passes per side  5: dd SE 0.034 [model], 2 SE 0.068 = 5.7 wins of 84, 2.8 SE 0.096
+passes per side 10: dd SE 0.024 [model], 2 SE 0.048 = 4.1 wins of 84, 2.8 SE 0.068
+
+band games of the four teams that reached GO: 24, placed 10, never placed 14 (lean condition held in 6); go->place gaps [11, 17, 24, 61, 61, 61, 61, 65, 69, 72]

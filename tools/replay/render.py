@@ -527,6 +527,16 @@ def _refuse_holdout(path):
         m = d.get("match", {})
         if g and g[0].get("mapName") in ("lofoten", "samso", "inari") and (m.get("teamAId") in top or m.get("teamBId") in top):
             raise SystemExit("render: refused, held-out map against a top-five team")
+        # every held-out set (tools/replay/holdout.py): band_holdout, band_b, ...
+        import sys as _s
+        _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+        import holdout as _h
+        H = _h.Holdout(root)
+        mp = g[0].get("mapName") if g else None
+        for tid in (m.get("teamAId"), m.get("teamBId")):
+            w = H.why(mid, mp, tid)
+            if w:
+                raise SystemExit("render: refused, " + w)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
