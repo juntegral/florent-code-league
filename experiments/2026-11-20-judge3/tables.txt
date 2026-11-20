@@ -1,0 +1,136 @@
+$ python3 -I experiments/2026-11-20-judge3/tables.py
+== games and baseline reproduction
+refused games 0: []
+baseline branches 532, reproduced through R+25: 532, not reproduced: 0
+distinct games with >= 1 reproduced baseline: 144
+
+== puppet counts over (R, R+25], summed over the reproduced (game, R) of each alternative
+alt           branch  script   fail   drop   rate repath  retry react  fail by action
+none             532   52103      0      0  0.000      0      0     0  {}
+local_guard      532   52103    892    131  0.020    393     29   150  {"build": 113, "fire": 157, "heal": 236, "launch": 11, "move": 309, "spike": 66}
+home_clear       532   52103    255     94  0.007    198     15   217  {"build": 48, "convert": 2, "destroy": 2, "fire": 13, "heal": 46, "launch": 1, "move": 105, "spike": 38}
+narrow           532   52103    224     26  0.005    135      2    25  {"build": 17, "fire": 11, "heal": 26, "move": 115, "spike": 55}
+audit_noidle     532   52103    637     46  0.013    261     11   123  {"build": 68, "convert": 7, "fire": 125, "heal": 194, "launch": 5, "move": 169, "spike": 69}
+lean             532   52103    107     86  0.004    117      1     2  {"build": 10, "fire": 4, "heal": 7, "launch": 3, "move": 81, "spike": 2}
+
+== spike cell only (phase 2 record puppet: local_guard fail 237/2075 = 11.4%, dropped 144; home_clear 216, 158; none 0, 19)
+  none         games 23 {"dropped": 0, "fail": 0, "react": 0, "repath": 0, "retry": 0, "script": 2075}
+  local_guard  games 23 {"dropped": 38, "fail": 164, "react": 59, "repath": 126, "retry": 12, "script": 2075}
+  home_clear   games 23 {"dropped": 58, "fail": 121, "react": 67, "repath": 119, "retry": 9, "script": 2075}
+
+== verdicts (cell x alternative)
+{"no difference": 156, "undetermined": 49}
+phase 2 -> phase 3: {"mistake -> undetermined": 2, "no difference -> no difference": 146, "no difference -> undetermined": 11, "undetermined -> no difference": 10, "undetermined -> undetermined": 36}
+pairs per group: min 4, max 22; groups with >= 16 pairs: 5
+puppet-limited groups (> 0.10): 1
+
+-- decided or flagged groups (not 'no difference'):
+undetermined   open|c0|thr-none|en-far|sq0|core-full :: expand  audit_noidle n=15 puppet 0.007 | ti_coll -6.00[-13.65,+1.65] conn_end -0.27[-0.63,+0.10] wealth_end -2.27[-5.90,+1.37]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 110 paired games (now 15) for 'no difference' at the observed spread; about 189 paired games to resolve ti_coll's observed difference after Holm
+undetermined   open|c0|thr-none|en-near|sq0|core-full :: counte audit_noidle n=10 puppet 0.042 | ti_coll -11.00[-25.58,+3.58] conn_end -0.40[-1.47,+0.67] wealth_end +12.70[-14.33,+39.73] d_core +0.40[-0.33,+1.13]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 126 paired games to resolve ti_coll's observed difference after Holm
+undetermined   open|c0|thr-none|en-near|sq0|core-full :: counte home_clear   n=10 puppet 0.024 | ti_coll -4.00[-15.66,+7.66] conn_end +0.00[-0.27,+0.27]~ wealth_end -18.10[-35.40,-0.80] d_core -0.80[-2.27,+0.67]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 1525 paired games (now 10) for 'no difference' at the observed spread; about 66 paired games to resolve wealth_end's observed difference after Holm
+undetermined   open|c0|thr-none|en-near|sq0|core-full :: counte local_guard  n=10 puppet 0.053 | ti_coll -17.00[-29.54,-4.46] conn_end -0.90[-1.48,-0.32] wealth_end +22.40[+4.83,+39.97] d_core +4.60[-3.83,+13.03] d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 30 paired games to resolve conn_end's observed difference after Holm
+undetermined   open|c1-2|thr-none|en-far|sq0|core-full :: expan local_guard  n=15 puppet 0.006 | ti_coll +4.00[-3.05,+11.05] conn_end +0.13[-0.10,+0.37]~ wealth_end +1.07[-1.89,+4.03]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 42 paired games (now 15) for 'no difference' at the observed spread; about 361 paired games to resolve conn_end's observed difference after Holm
+undetermined   open|c1-2|thr-none|en-near|sq0|core-full :: coun audit_noidle n=14 puppet 0.068 | ti_coll -19.29[-34.08,-4.50] conn_end -0.43[-0.98,+0.12] wealth_end -7.00[-26.83,+12.83] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 64 paired games to resolve ti_coll's observed difference after Holm
+undetermined   open|c1-2|thr-none|en-near|sq0|core-full :: coun local_guard  n=14 puppet 0.074 | ti_coll -15.00[-28.35,-1.65] conn_end -0.64[-1.00,-0.29] wealth_end +17.29[+3.28,+31.29] d_core +1.00[-0.77,+2.77]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 33 paired games to resolve conn_end's observed difference after Holm
+undetermined   open|c1-2|thr-none|en-near|sq0|core-full :: expa audit_noidle n=13 puppet 0.021 | ti_coll -33.85[-58.61,-9.09] conn_end -1.15[-2.08,-0.23] wealth_end -31.31[-47.31,-15.30] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 26 paired games to resolve wealth_end's observed difference after Holm
+undetermined   open|c1-2|thr-none|en-near|sq0|core-full :: expa local_guard  n=13 puppet 0.013 | ti_coll -6.92[-20.06,+6.22] conn_end -0.15[-0.55,+0.24] wealth_end +19.23[-6.24,+44.70] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 27733 paired games (now 13) for 'no difference' at the observed spread; about 173 paired games to resolve wealth_end's observed difference after Holm
+undetermined   open|c3-5|thr-none|en-near|sq0|core-full :: stri audit_noidle n=10 puppet 0.032 | ti_coll -13.00[-30.72,+4.72] conn_end -0.60[-1.22,+0.02] wealth_end -16.40[-39.69,+6.89] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 78 paired games to resolve conn_end's observed difference after Holm
+undetermined   open|c3-5|thr-none|en-near|sq0|core-full :: stri lean         n=10 puppet 0.001 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -33.80[-66.41,-1.19] d_core +0.00[+0.00,+0.00]~ d_enemy_core +5.40[-4.50,+15.30]
+               why: no metric beyond noise and not all inside the margins; next: about 67 paired games to resolve wealth_end's observed difference after Holm
+undetermined   open|c3-5|thr-none|en-near|sq0|core-full :: stri local_guard  n=10 puppet 0.056 | ti_coll +5.00[-14.75,+24.75] conn_end +0.50[-0.24,+1.24] wealth_end +9.60[-7.49,+26.69] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 155 paired games to resolve conn_end's observed difference after Holm
+undetermined   open|c3-5|thr-none|en-none|sq0|core-full :: stri lean         n=15 puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -31.13[-56.07,-6.20] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 75 paired games to resolve wealth_end's observed difference after Holm
+undetermined   open|c6+|thr-none|en-none|sq0|core-full :: strik lean         n=14 puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -15.71[-37.66,+6.23] d_core +0.00[+0.00,+0.00]~ d_enemy_core +7.71[-5.95,+21.38]
+               why: no metric beyond noise and not all inside the margins; next: about 986 paired games (now 14) for 'no difference' at the observed spread; about 210 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r100|c0|thr-near|en-near|sq0|core-full :: counte audit_noidle n=10 puppet 0.091 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -28.70[-56.24,-1.16] d_core +0.70[-0.58,+1.98]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 66 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r100|c0|thr-near|en-near|sq0|core-full :: counte home_clear   n=10 puppet 0.043 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -12.40[-28.64,+3.84] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 84 paired games (now 10) for 'no difference' at the observed spread; about 123 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r100|c0|thr-near|en-near|sq0|core-full :: counte local_guard  n=10 puppet 0.107 LIMITED | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +12.90[-10.27,+36.07] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 196 paired games (now 10) for 'no difference' at the observed spread; about 231 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r100|c6+|thr-none|en-far|sq1|core-full :: strike lean         n=9  puppet 0.042 | ti_coll -1.11[-3.18,+0.96]~ conn_end -0.11[-0.32,+0.10]~ wealth_end -74.56[-158.49,+9.38] d_core +0.00[+0.00,+0.00]~ d_enemy_core +107.56[-0.49,+215.60]
+               why: no metric beyond noise and not all inside the margins; next: about 64 paired games to resolve d_enemy_core's observed difference after Holm
+undetermined   r100|c6+|thr-none|en-near|sq3|core-full :: strik audit_noidle n=4  puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +0.00[+0.00,+0.00]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: only 4 pairs (fewer than 5); next: more version-5 server games of this cell
+undetermined   r100|c6+|thr-none|en-near|sq3|core-full :: strik home_clear   n=4  puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +0.00[+0.00,+0.00]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: only 4 pairs (fewer than 5); next: more version-5 server games of this cell
+undetermined   r100|c6+|thr-none|en-near|sq3|core-full :: strik lean         n=4  puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +0.00[+0.00,+0.00]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: only 4 pairs (fewer than 5); next: more version-5 server games of this cell
+undetermined   r100|c6+|thr-none|en-near|sq3|core-full :: strik local_guard  n=4  puppet 0.002 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +0.00[+0.00,+0.00]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: only 4 pairs (fewer than 5); next: more version-5 server games of this cell
+undetermined   r100|c6+|thr-none|en-near|sq3|core-full :: strik narrow       n=4  puppet 0.000 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +0.00[+0.00,+0.00]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: only 4 pairs (fewer than 5); next: more version-5 server games of this cell
+undetermined   r100|c6+|thr-none|en-none|sq1|core-full :: strik lean         n=6  puppet 0.069 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -23.00[-66.20,+20.20] d_core +0.00[+0.00,+0.00]~ d_enemy_core +152.33[+6.85,+297.82]
+               why: no metric beyond noise and not all inside the margins; next: about 33 paired games to resolve d_enemy_core's observed difference after Holm
+undetermined   r100|c6+|thr-none|en-none|sq2|core-full :: strik narrow       n=9  puppet 0.002 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -11.89[-32.42,+8.64] d_core +0.00[+0.00,+0.00]~ d_enemy_core -2.00[-5.72,+1.72]~
+               why: no metric beyond noise and not all inside the margins; next: about 104 paired games (now 9) for 'no difference' at the observed spread; about 187 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-near|en-near|sq0|core-full :: counte audit_noidle n=14 puppet 0.053 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -20.21[-43.81,+3.38] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 147 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-near|en-near|sq0|core-full :: counte local_guard  n=14 puppet 0.055 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +12.79[-8.25,+33.82] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 235 paired games (now 14) for 'no difference' at the observed spread; about 291 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-near|en-near|sq0|core-full :: heal   audit_noidle n=10 puppet 0.017 | ti_coll +0.00[+0.00,+0.00]~ conn_end -0.10[-0.28,+0.08]~ wealth_end -30.60[-66.65,+5.45] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 100 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-near|en-near|sq0|core-full :: heal   home_clear   n=10 puppet 0.014 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -22.90[-43.52,-2.28] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 59 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-near|en-near|sq0|core-full :: heal   local_guard  n=10 puppet 0.017 | ti_coll +0.00[+0.00,+0.00]~ conn_end -0.10[-0.28,+0.08]~ wealth_end +10.90[-7.74,+29.54] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 78 paired games (now 10) for 'no difference' at the observed spread; about 210 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-none|en-near|sq0|core-full :: counte audit_noidle n=11 puppet 0.028 | ti_coll +0.91[-0.74,+2.56]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -32.00[-56.14,-7.86] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 46 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r200|c0|thr-none|en-near|sq0|core-full :: counte local_guard  n=11 puppet 0.033 | ti_coll +0.91[-0.74,+2.56]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +13.64[-0.73,+28.00] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 106 paired games (now 11) for 'no difference' at the observed spread; about 90 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: counte audit_noidle n=10 puppet 0.045 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -18.10[-46.06,+9.86] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 3984 paired games (now 10) for 'no difference' at the observed spread; about 171 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: counte home_clear   n=10 puppet 0.018 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -10.40[-33.88,+13.08] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 111 paired games (now 10) for 'no difference' at the observed spread; about 365 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: counte narrow       n=10 puppet 0.023 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +12.20[-0.28,+24.68] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 48 paired games (now 10) for 'no difference' at the observed spread; about 75 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: idle   audit_noidle n=11 puppet 0.013 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -56.18[-81.29,-31.07] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 17 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: idle   home_clear   n=11 puppet 0.010 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -18.36[-51.29,+14.56] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 8383 paired games (now 11) for 'no difference' at the observed spread; about 259 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r400|c0|thr-near|en-near|sq0|core-full :: idle   narrow       n=11 puppet 0.014 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end +11.91[-4.97,+28.79] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 91 paired games (now 11) for 'no difference' at the observed spread; about 162 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c1-2|thr-none|en-far|sq0|core-full :: expand local_guard  n=15 puppet 0.008 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.13[-0.25,+0.51] wealth_end +12.00[+2.92,+21.08] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 39 paired games (now 15) for 'no difference' at the observed spread; about 67 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c1-2|thr-none|en-near|sq0|core-full :: expan audit_noidle n=13 puppet 0.034 | ti_coll +4.62[-0.95,+10.18] conn_end +0.08[-0.06,+0.21]~ wealth_end +2.38[-9.71,+14.48]~ d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 28 paired games (now 13) for 'no difference' at the observed spread; about 144 paired games to resolve ti_coll's observed difference after Holm
+undetermined   r50|c1-2|thr-none|en-near|sq0|core-full :: expan local_guard  n=13 puppet 0.029 | ti_coll +1.54[-0.32,+3.39]~ conn_end +0.08[-0.06,+0.21]~ wealth_end +17.85[-1.28,+36.97] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 1996 paired games (now 13) for 'no difference' at the observed spread; about 114 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c3-5|thr-cut|en-near|sq0|core-full :: counte lean         n=11 puppet 0.007 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -13.91[-39.12,+11.30] d_core +0.00[+0.00,+0.00]~ d_enemy_core +29.45[-23.93,+82.84]
+               why: no metric beyond noise and not all inside the margins; next: about 265 paired games to resolve d_enemy_core's observed difference after Holm
+undetermined   r50|c3-5|thr-cut|en-near|sq0|core-full :: counte local_guard  n=11 puppet 0.093 | ti_coll +1.82[-1.48,+5.11]~ conn_end -0.09[-0.26,+0.07]~ wealth_end +28.82[-8.20,+65.84] d_core -12.18[-29.54,+5.17] d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 133 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c6+|thr-none|en-none|sq0|core-full :: expand local_guard  n=14 puppet 0.001 | ti_coll +0.00[+0.00,+0.00]~ conn_end -0.14[-0.40,+0.11]~ wealth_end +8.43[-4.03,+20.89] d_core +0.00[+0.00,+0.00]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 32 paired games (now 14) for 'no difference' at the observed spread; about 235 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c6+|thr-none|en-none|sq1|core-full :: expand lean         n=11 puppet 0.022 | ti_coll +0.00[+0.00,+0.00]~ conn_end -0.18[-0.40,+0.04]~ wealth_end -90.36[-143.37,-37.36] d_core +0.00[+0.00,+0.00]~ d_enemy_core +130.91[+43.47,+218.35]
+               why: no metric beyond noise and not all inside the margins; next: about 28 paired games to resolve wealth_end's observed difference after Holm
+undetermined   r50|c6+|thr-none|en-none|sq1|core-full :: strike lean         n=9  puppet 0.024 | ti_coll +0.00[+0.00,+0.00]~ conn_end +0.00[+0.00,+0.00]~ wealth_end -94.89[-176.07,-13.71] d_core +0.00[+0.00,+0.00]~ d_enemy_core +211.56[+90.46,+332.65]
+               why: no metric beyond noise and not all inside the margins; next: about 21 paired games to resolve d_enemy_core's observed difference after Holm
+undetermined   spike_chain_core<r80                             audit_noidle n=22 puppet 0.041 | ti_coll -5.45[-16.00,+5.09] conn_end -0.05[-0.43,+0.34]~ wealth_end +16.23[-1.30,+33.75] d_core -0.82[-2.23,+0.59]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 992 paired games (now 22) for 'no difference' at the observed spread; about 209 paired games to resolve wealth_end's observed difference after Holm
+undetermined   spike_chain_core<r80                             home_clear   n=22 puppet 0.086 | ti_coll -2.73[-12.41,+6.96] conn_end +0.05[-0.13,+0.22]~ wealth_end -31.64[-50.37,-12.91] d_core +3.73[-1.01,+8.47]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 63 paired games to resolve wealth_end's observed difference after Holm
+undetermined   spike_chain_core<r80                             local_guard  n=22 puppet 0.097 | ti_coll -5.00[-14.79,+4.79] conn_end +0.00[-0.36,+0.36]~ wealth_end +6.27[-9.75,+22.30] d_core -1.36[-3.69,+0.96]~ d_enemy_core +0.00[+0.00,+0.00]~
+               why: no metric beyond noise and not all inside the margins; next: about 177 paired games (now 22) for 'no difference' at the observed spread; about 520 paired games to resolve d_core's observed difference after Holm
+
+(per metric: mean [90% t interval], * Holm p < 0.05, ~ equivalent within the margin)
+
+== per alternative over all its pairs (judged and reported metrics, sign: + better for us)
+local_guard   pairs  508 (changed 165): ti_coll -0.94[-1.90,+0.01]; conn_end -0.03[-0.07,+0.02]; wealth_end +5.20[+3.11,+7.29]; d_core -0.20[-0.68,+0.27]; d_enemy_core +0.00[+0.00,+0.00]; ti_share -0.01; d_conn -0.03; losses +0.24; lost_value +0.83; placed_value -4.81; value_standing -3.74; stock_end +8.94; ents_end -0.89; harv_end -0.12
+home_clear    pairs  508 (changed 62): ti_coll -0.20[-0.72,+0.33]; conn_end +0.00[-0.01,+0.01]; wealth_end -3.51[-5.16,-1.86]; d_core +0.16[-0.08,+0.40]; d_enemy_core +0.00[+0.00,+0.00]; ti_share -0.00; d_conn +0.00; losses +0.06; lost_value +0.14; placed_value +2.14; value_standing +2.40; stock_end -5.91; ents_end +0.02; harv_end -0.03
+narrow        pairs  508 (changed 48): ti_coll +0.00[+0.00,+0.00]; conn_end -0.00[-0.01,+0.00]; wealth_end +0.13[-0.67,+0.93]; d_core +0.00[+0.00,+0.00]; d_enemy_core -0.04[-0.10,+0.03]; ti_share +0.00; d_conn -0.00; losses +0.00; lost_value +0.22; placed_value -0.08; value_standing +0.15; stock_end -0.02; ents_end -0.02; harv_end +0.00
+audit_noidle  pairs  508 (changed 106): ti_coll -2.13[-3.36,-0.89]; conn_end -0.07[-0.12,-0.02]; wealth_end -4.37[-6.70,-2.04]; d_core -0.01[-0.09,+0.06]; d_enemy_core +0.00[+0.00,+0.00]; ti_share -0.01; d_conn -0.07; losses +0.10; lost_value +0.54; placed_value -7.32; value_standing -6.55; stock_end +2.18; ents_end -0.94; harv_end -0.13
+lean          pairs  500 (changed 35): ti_coll -0.02[-0.06,+0.02]; conn_end -0.01[-0.01,+0.00]; wealth_end -7.91[-11.30,-4.52]; d_core +0.00[+0.00,+0.00]; d_enemy_core +11.42[+6.07,+16.77]; ti_share +0.00; d_conn -0.01; losses +0.00; lost_value +0.00; placed_value +3.71; value_standing +3.71; stock_end -11.62; ents_end +0.12; harv_end -0.01
+
+RECORD {"baseline": {"branches": 532, "refused_games": 0, "reproduced": 532}, "puppet": {"audit_noidle": {"branches": 532, "dropped": 46, "fail": 637, "fail_kinds": {"build": 68, "convert": 7, "fire": 125, "heal": 194, "launch": 5, "move": 169, "spike": 69}, "map": 112, "rate": 0.0131, "react": 123, "repath": 261, "retry": 11, "script": 52103}, "home_clear": {"branches": 532, "dropped": 94, "fail": 255, "fail_kinds": {"build": 48, "convert": 2, "destroy": 2, "fire": 13, "heal": 46, "launch": 1, "move": 105, "spike": 38}, "map": 83, "rate": 0.0067, "react": 217, "repath": 198, "retry": 15, "script": 52103}, "lean": {"branches": 532, "dropped": 86, "fail": 107, "fail_kinds": {"build": 10, "fire": 4, "heal": 7, "launch": 3, "move": 81, "spike": 2}, "map": 19, "rate": 0.0037, "react": 2, "repath": 117, "retry": 1, "script": 52103}, "local_guard": {"branches": 532, "dropped": 131, "fail": 892, "fail_kinds": {"build": 113, "fire": 157, "heal": 236, "launch": 11, "move": 309, "spike": 66}, "map": 149, "rate": 0.0196, "react": 150, "repath": 393, "retry": 29, "script": 52103}, "narrow": {"branches": 532, "dropped": 26, "fail": 224, "fail_kinds": {"build": 17, "fire": 11, "heal": 26, "move": 115, "spike": 55}, "map": 29, "rate": 0.0048, "react": 25, "repath": 135, "retry": 2, "script": 52103}, "none": {"branches": 532, "dropped": 0, "fail": 0, "fail_kinds": {}, "map": 0, "rate": 0.0, "react": 0, "repath": 0, "retry": 0, "script": 52103}}, "transitions": {"mistake -> undetermined": 2, "no difference -> no difference": 146, "no difference -> undetermined": 11, "undetermined -> no difference": 10, "undetermined -> undetermined": 36}, "verdicts": {"no difference": 156, "undetermined": 49}}

@@ -118,7 +118,7 @@ def main():
                 k, ms[k]["mean"], ms[k]["lo90"], ms[k]["hi90"], "*" if ms[k]["p_holm"] < 0.05 else "",
                 "~" if ms[k]["equiv"] else "") for k in judge.JUDGED)))
         print("%14s why: %s; next: %s" % ("", v["why"], v.get("next_test", "-")))
-    print("\n(per metric: mean [90%% t interval], * Holm p < 0.05, ~ equivalent within the margin)")
+    print("\n(per metric: mean [90% t interval], * Holm p < 0.05, ~ equivalent within the margin)")
 
     print("\n== per alternative over all its pairs (judged and reported metrics, sign: + better for us)")
     for alt in judge.ALTS:

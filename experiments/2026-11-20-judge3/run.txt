@@ -1,1 +1,4 @@
 $ python3 -I tools/replay/judge.py run --cells-from experiments/2026-11-20-judge/cells_chosen.json --workers 4 --puppet react --out experiments/2026-11-20-judge3
+puppet react; cells 41, games 144 (refused 0), baseline branches 532 (reproduced through R+25: 532), alternative branches 2660, failed 0; wall 1850 s, mean 1.8 s per branch
+pairs 2532; dropped {"alt_missing": 0, "alt_short": 8, "base_not_reproduced": 0, "base_short": 24}
+verdicts (cell x alternative) 205: {"no difference": 156, "undetermined": 49}
