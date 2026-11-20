@@ -2,7 +2,7 @@
  "schema": 1,
  "champion": "bots/v3",
  "era": "52d3ce018a041ae4062805c9e9f862c0bb7663c7c09852effc159bd153d69a75",
- "iteration": 4,
+ "iteration": 5,
  "bank_used": {
   "bank/b04_rot_22x22": 2,
   "bank/b08_rot_22x22": 2,
@@ -27,17 +27,30 @@
   "bank/b312_rot_20x30": 3,
   "bank/b229_mx_30x28_isl": 3,
   "bank/b20_mx_18x24_isl": 3,
-  "bank/b271_rot_16x16": 3
+  "bank/b271_rot_16x16": 3,
+  "bank/b287_mx_28x24": 5,
+  "bank/b084_rot_27x27": 5,
+  "bank/b088_mx_28x28": 5,
+  "bank/b172_mx_36x36_isl": 5,
+  "bank/b207_rot_30x30": 5,
+  "bank/b313_mx_20x30_isl": 5,
+  "bank/b144_mx_20x14_isl": 5,
+  "bank/b298_rot_48x32": 5,
+  "bank/b309_rot_36x24": 5,
+  "bank/b175_my_30x30": 5,
+  "bank/b123_rot_30x24_isl": 5,
+  "bank/b241_rot_10x10": 5
  },
  "score_uses": 1,
  "passes": 2,
  "axis_fails": {
-  "late.mode": 1
+  "late.mode": 1,
+  "spike.home_clear": 1
  },
  "closed_axes": [],
  "consecutive_invalid": 0,
- "last_success": "2026-11-20T01:15:35Z",
- "runs_total": 1122,
+ "last_success": "2026-11-20T02:12:14Z",
+ "runs_total": 1260,
  "runs_failed": 0,
  "releases": [
   {

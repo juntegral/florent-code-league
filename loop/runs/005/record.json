@@ -1,0 +1,93 @@
+{
+ "declaration_n": 5,
+ "result": {
+  "verdict": "기각",
+  "stage_of_verdict": "confirm_new",
+  "stages": [
+   {
+    "stage": "health",
+    "verdict": "pass",
+    "why": "",
+    "games": 30,
+    "flagged": 0,
+    "runs": 30,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null,
+    "rechecks": []
+   },
+   {
+    "stage": "select",
+    "verdict": "pass",
+    "why": "cluster mean of m 0.0075 > 0 (d 0.200)",
+    "metric": "m",
+    "n_registered": 30,
+    "valid": 30,
+    "clusters": 15,
+    "mean": 0.0075132086282450085,
+    "se": 0.006969799311957151,
+    "d_mean": 0.2,
+    "d_se": 0.0951189731211342,
+    "m_mean": 0.0075132086282450085,
+    "m_se": 0.006969799311957151,
+    "m_valid": 30,
+    "min_detectable": 0.01951543807348002,
+    "min_detectable_d": 0.26633312473917575,
+    "harness_verdict": "T",
+    "d_verdict": "W",
+    "m_verdict": "T",
+    "pos_clusters": 4,
+    "neg_clusters": 2,
+    "runs": 60,
+    "failed_pairs": 0
+   },
+   {
+    "stage": "confirm_new",
+    "verdict": "reject",
+    "why": "cluster mean of m -0.0038 within or below 2 SE (SE 0.0035); d -0.125",
+    "metric": "m",
+    "n_registered": 24,
+    "valid": 24,
+    "clusters": 12,
+    "mean": -0.0038075396635887243,
+    "se": 0.0035012794784477974,
+    "d_mean": -0.125,
+    "d_se": 0.08971757032065918,
+    "m_mean": -0.0038075396635887243,
+    "m_se": 0.0035012794784477974,
+    "m_valid": 24,
+    "min_detectable": 0.009803582539653832,
+    "min_detectable_d": 0.25120919689784565,
+    "harness_verdict": "T",
+    "d_verdict": "T",
+    "m_verdict": "T",
+    "pos_clusters": 1,
+    "neg_clusters": 2,
+    "runs": 48,
+    "failed_pairs": 0
+   }
+  ],
+  "runs": 138,
+  "failed_pairs": 0,
+  "new_maps_ran": [
+   "bank/b287_mx_28x24",
+   "bank/b084_rot_27x27",
+   "bank/b088_mx_28x28",
+   "bank/b172_mx_36x36_isl",
+   "bank/b207_rot_30x30",
+   "bank/b313_mx_20x30_isl",
+   "bank/b144_mx_20x14_isl",
+   "bank/b298_rot_48x32",
+   "bank/b309_rot_36x24",
+   "bank/b175_my_30x30",
+   "bank/b123_rot_30x24_isl",
+   "bank/b241_rot_10x10"
+  ],
+  "offswitch": {
+   "verdict": "skipped",
+   "why": "끈 스위치 점검 없음"
+  },
+  "health_rechecks": []
+ }
+}
