@@ -1,0 +1,12 @@
+{
+  "name": "homecut-selection",
+  "date": "2026-11-21",
+  "purpose": "Numbers for docs/selection-argument-homecut.md (selection argument and structural design of bots/v10), registered before any v10 game.",
+  "commands": [
+    "python3 -I experiments/2026-11-21-homecut-selection/calc.py   (output: calc.txt)",
+    "python3 -I -c \"import re,collections; ...\" over experiments/2026-11-20-v9-local/a_health.txt: max per-turn microseconds of the v9 arms, 20 rows each -> c_report.py (graph arm) max 3790 median 1841; c_report_local.py max 2770 median 1456; c_report_off.py max 1900 median 1331"
+  ],
+  "inputs": ["experiments/2026-11-21-homecut-why/episodes.jsonl", "experiments/2026-11-21-homecut-why/go_home.jsonl", "experiments/2026-11-20-v9-local/a_health.txt"],
+  "constraints_kept": {"server_actions": 0, "games_run": 0, "replays_opened": 0, "sealed_maps_touched": 0, "holdout_games_decoded": 0, "existing_bots_or_tools_modified": 0},
+  "limits": ["vision fields of episodes.jsonl are a model (R-VIS-03 unprobed)", "all game-level shares are observations of one policy (version 5)", "binomial thresholds treat games as independent"]
+}
