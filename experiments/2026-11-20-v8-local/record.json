@@ -1,43 +1,44 @@
 {
- "what": "v8 = v4d + strike.lean (plan.md C1: PLACE gate arrive_min 1 / need_ti(2 guns), measured travel, squad symmetry fill during GO); predictions.md written before any check; no win-rate gate",
- "entries": {
-  "main.py": "lean on",
-  "c_report.py": "lean on + report (plays as main.py)",
-  "main_off.py": "lean off (= v4d)",
-  "c_report_off.py": "lean off + report",
-  "c_log.py": "lean on + report + log"
- },
- "commands": [
-  "sh experiments/2026-11-20-v8-local/checks.sh   (a, b, c; 4 games in parallel)",
-  "python3 -I experiments/2026-11-20-v8-local/summarize.py > checks.txt",
-  "sh experiments/2026-11-20-v8-local/repeat.sh   (post-hoc, after L4 was scored)",
-  "python3 -I experiments/2026-11-20-v8-local/repeat_summary.py > repeat_summary.txt",
-  "python3 -I experiments/2026-11-20-v8-local/mirror_timetable.py > mirror_timetable.txt",
-  "python3 -I experiments/2026-11-20-v8-local/cpu_solo.py > cpu_solo.txt",
-  "python3 -I experiments/2026-11-20-v8-local/links.py --set band > links_band_baseline.txt"
- ],
- "scores": {
-  "L1": "holds: 124 v8 games, 0 tracebacks / caught errors / timed-out turns (checks.txt); alone, v8 max turn 2098 us < 5 ms (cpu_solo.txt)",
-  "L2": "holds for the part that can be scored: off = v4d 16/16 against v4d; main.py = c_report.py 16/16. Starter part unscorable: v4d's own numbers differed between its two runs in 16/16 starter games (unseeded starter), so no stable game was left (checks.txt)",
-  "L3": "holds: economy maps 12/12 identical",
-  "L4": "FALSIFIED as written: of 6 games with v4d PLACE-GO = 61 all 6 placed earlier, but FIRE was later than v4d run 1 in fano A (134 vs 75) and hallands A (181 vs 174). Post-hoc repeats (repeat_summary.txt): starter luck dominates these two; medians over runs still later in fano A (104 vs 79), hallands A/B, lofoten B",
-  "L5": "holds: median first sentinel 104.5 (v8) < 114 (v4d), checks.txt; over all runs GO->first sentinel median 24 vs 60 (repeat_summary.txt, post-hoc)",
-  "S1-S4": "deferred to the server screening; baseline from links.py on band (v5 = v4d): GO->PLACE 28/44, PLACE->FIRE 28/28, median GO->first sentinel 59.5 (n 26)"
- },
- "observations": {
-  "pre_go_identity": "against the deterministic v4d, v8's GO round equals v4d's in 16/16 seats (mirror_timetable.txt); the missing GO in some hallands/lofoten starter games is therefore not the switch (inference from that identity)",
-  "mirror": "v8 won 9/16 against v4d; lost heimaey A (placed r57, lost r176) and dovre A, lofoten A where v4d won: early two-gun placement can lose (not a gate; plan.md C1 risk)"
- },
- "B5": {
-  "senja_B": {
-   "replay": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_senja_B.replay26",
-   "strip": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_senja_B.png",
-   "seen": "r58 one squad builder at the north gap (22,9), others south of the wall; r60 first sentinel (22,8), r62 second; fire from r68; enemy core 326 hp at r76"
+  "what": "v8 = v4d + strike.lean (plan.md C1: PLACE gate arrive_min 1 / need_ti(2 guns), measured travel, squad symmetry fill during GO); predictions.md written before any check; no win-rate gate",
+  "entries": {
+    "main.py": "lean on",
+    "c_report.py": "lean on + report (plays as main.py)",
+    "main_off.py": "lean off (= v4d)",
+    "c_report_off.py": "lean off + report",
+    "c_log.py": "lean on + report + log"
   },
-  "heimaey_A": {
-   "replay": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_heimaey_A.replay26",
-   "strip": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_heimaey_A.png",
-   "seen": "r59 first sentinel (17,10) with Ti 60 left and the other squad builders far off; r65 second; fire r66; enemy core 32 hp at r92"
-  }
- }
+  "commands": [
+    "sh experiments/2026-11-20-v8-local/checks.sh   (a, b, c; 4 games in parallel)",
+    "python3 -I experiments/2026-11-20-v8-local/summarize.py > checks.txt",
+    "sh experiments/2026-11-20-v8-local/repeat.sh   (post-hoc, after L4 was scored)",
+    "python3 -I experiments/2026-11-20-v8-local/repeat_summary.py > repeat_summary.txt",
+    "python3 -I experiments/2026-11-20-v8-local/mirror_timetable.py > mirror_timetable.txt",
+    "python3 -I experiments/2026-11-20-v8-local/cpu_solo.py > cpu_solo.txt",
+    "python3 -I experiments/2026-11-20-v8-local/links.py --set band > links_band_baseline.txt"
+  ],
+  "scores": {
+    "L1": "holds: 124 v8 games, 0 tracebacks / caught errors / timed-out turns (checks.txt); alone, v8 max turn 2098 us < 5 ms (cpu_solo.txt)",
+    "L2": "holds for the part that can be scored: off = v4d 16/16 against v4d; main.py = c_report.py 16/16. Starter part unscorable: v4d's own numbers differed between its two runs in 16/16 starter games (unseeded starter), so no stable game was left (checks.txt)",
+    "L3": "holds: economy maps 12/12 identical",
+    "L4": "FALSIFIED as written: of 6 games with v4d PLACE-GO = 61 all 6 placed earlier, but FIRE was later than v4d run 1 in fano A (134 vs 75) and hallands A (181 vs 174). Post-hoc repeats (repeat_summary.txt): starter luck dominates these two; medians over runs still later in fano A (104 vs 79), hallands A/B, lofoten B",
+    "L5": "holds: median first sentinel 104.5 (v8) < 114 (v4d), checks.txt; over all runs GO->first sentinel median 24 vs 60 (repeat_summary.txt, post-hoc)",
+    "S1-S4": "deferred to the server screening; baseline from links.py on band (v5 = v4d): GO->PLACE 28/44, PLACE->FIRE 28/28, median GO->first sentinel 59.5 (n 26)"
+  },
+  "observations": {
+    "pre_go_identity": "against the deterministic v4d, v8's GO round equals v4d's in 16/16 seats (mirror_timetable.txt); the missing GO in some hallands/lofoten starter games is therefore not the switch (inference from that identity)",
+    "mirror": "v8 won 9/16 against v4d; lost heimaey A (placed r57, lost r176) and dovre A, lofoten A where v4d won: early two-gun placement can lose (not a gate; plan.md C1 risk)"
+  },
+  "B5": {
+    "senja_B": {
+      "replay": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_senja_B.replay26",
+      "strip": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_senja_B.png",
+      "seen": "r58 one squad builder at the north gap (22,9), others south of the wall; r60 first sentinel (22,8), r62 second; fire from r68; enemy core 326 hp at r76"
+    },
+    "heimaey_A": {
+      "replay": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_heimaey_A.replay26",
+      "strip": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/v8/b5_heimaey_A.png",
+      "seen": "r59 first sentinel (17,10) with Ti 60 left and the other squad builders far off; r65 second; fire r66; enemy core 32 hp at r92"
+    }
+  },
+  "S1_server": "fail: clearly worse on Big O (dd -0.143 SE 0.067), 5m+Leviathan 9/14; mechanism hit (GO->PLACE 9/11, med first sentinel 20); reverted to version 5 (s1_compare.txt, s1_links.txt)"
 }
