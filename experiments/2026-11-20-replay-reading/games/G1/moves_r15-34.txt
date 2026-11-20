@@ -1,0 +1,71 @@
+G1 Pantheon senja seat A: moves r15..r34 (turning round 65, flags ['staged'])
+ROSTER of enemy builders alive before r15 (alias: born round at tile -> now):
+  e1 born r0 at (17, 20) -> now (9, 14) (core-9,+11, d_core 10, d_line 9, d_harv 9); sees: nothing of ours
+  e2 born r1 at (19, 20) -> now (22, 18) (core+4,+15, d_core 14, d_line 11, d_harv 13); sees: nothing of ours
+  e3 born r2 at (20, 21) -> now (24, 19) (core+6,+16, d_core 15, d_line 12, d_harv 14); sees: nothing of ours
+  e4 born r3 at (19, 23) -> now (17, 21) (core-1,+18, d_core 17, d_line 14, d_harv 16); sees: nothing of ours
+OUR builders: u1 at (16, 4) (core-2,+1); u2 at (21, 1) (core+3,-2); u3 at (23, 6) (core+5,+3); u4 at (15, 7) (core-3,+4)
+OUR line before r15: 13 belts leading to the core, 2 harvesters (2 connected); cut tiles [((16, 5), 1), ((17, 5), 1), ((18, 5), 1), ((19, 1), 1), ((19, 2), 1), ((20, 1), 1)]
+OUR core top-left (18, 3); ENEMY core top-left (18, 21)
+r15
+  US   builds harvester at (23, 7) (core+5,+4)
+  -> our connected harvesters 2 -> 3
+r16
+  US   builds conveyor at (16, 6) (core-2,+3)
+       (by e4 standing at (17, 20) (core-1,+17, d_core 16, d_line 13, d_harv 13); sees: nothing of ours)
+  THEM builds conveyor at (18, 20) (core+0,+17, d_core 16, d_line 13, d_harv 13)
+r19
+  US   builds conveyor at (21, 0) (core+3,-3)
+r21
+  US   builds conveyor at (22, 0) (core+4,-3)
+  US   builds conveyor at (20, 4) (core+2,+1)
+  US   builds conveyor at (19, 5) (core+1,+2)
+r23
+  US   builds conveyor at (15, 6) (core-3,+3)
+  US   builds conveyor at (23, 0) (core+5,-3)
+       (by e2 standing at (25, 15) (core+7,+12, d_core 11, d_line 8, d_harv 8); sees: nothing of ours)
+  THEM builds harvester at (24, 15) (core+6,+12, d_core 11, d_line 8, d_harv 8)
+  US   builds conveyor at (21, 4) (core+3,+1)
+  US   builds conveyor at (20, 5) (core+2,+2)
+r25
+  US   builds conveyor at (14, 6) (core-4,+3)
+  US   builds harvester at (23, 1) (core+5,-2)
+       (by e2 standing at (25, 14) (core+7,+11, d_core 10, d_line 7, d_harv 7); sees: nothing of ours)
+  THEM builds conveyor at (25, 15) (core+7,+12, d_core 11, d_line 8, d_harv 8)
+  US   builds conveyor at (21, 5) (core+3,+2)
+  -> our connected harvesters 3 -> 4
+r26
+       (by e4 standing at (21, 23) (core+3,+20, d_core 19, d_line 16, d_harv 16); sees: nothing of ours)
+  THEM builds spike at (20, 23) (core+2,+20, d_core 19, d_line 16, d_harv 16)
+r27
+  US   builds harvester at (14, 5) (core-4,+2)
+       (by e2 standing at (25, 15) (core+7,+12, d_core 11, d_line 8, d_harv 8); sees: nothing of ours)
+  THEM builds conveyor at (25, 16) (core+7,+13, d_core 12, d_line 9, d_harv 9)
+  US   builds conveyor at (22, 5) (core+4,+2)
+  -> our connected harvesters 4 -> 5
+r29
+       (by e2 standing at (25, 16) (core+7,+13, d_core 12, d_line 9, d_harv 9); sees: nothing of ours)
+  THEM builds conveyor at (25, 17) (core+7,+14, d_core 13, d_line 10, d_harv 10)
+  US   builds conveyor at (23, 5) (core+5,+2)
+       (by e3 standing at (22, 9) (core+4,+6, d_core 5, d_line 2, d_harv 2); sees: builder_bot 2, conveyor 8, harvester 1)
+  THEM builds barrier at (22, 8) (core+4,+5, d_core 4, d_line 1, d_harv 1)
+  US   builds conveyor at (22, 6) (core+4,+3)
+r30
+       (by e1 standing at (17, 19) (core-1,+16, d_core 15, d_line 12, d_harv 12); sees: nothing of ours)
+  THEM builds spike at (17, 20) (core-1,+17, d_core 16, d_line 13, d_harv 13)
+r31
+       (by e2 standing at (25, 17) (core+7,+14, d_core 13, d_line 10, d_harv 10); sees: nothing of ours)
+  THEM builds conveyor at (25, 18) (core+7,+15, d_core 14, d_line 11, d_harv 11)
+       (by e3 standing at (23, 9) (core+5,+6, d_core 5, d_line 2, d_harv 2); sees: builder_bot 2, conveyor 8, harvester 1)
+  THEM builds spike at (23, 8) (core+5,+5, d_core 4, d_line 1, d_harv 1) | in its reach: conveyor(22, 7) cut w1, harvester(23, 7)
+r32
+       (by e4 standing at (18, 23) (core+0,+20, d_core 19, d_line 16, d_harv 16); sees: nothing of ours)
+  THEM builds spike at (17, 23) (core-1,+20, d_core 19, d_line 16, d_harv 16)
+  THEM spike at (23, 8) (core+5,+5, d_core 4, d_line 1, d_harv 1) fires: (22, 7) conveyor; (23, 7) harvester
+r33
+       (by e2 standing at (25, 18) (core+7,+15, d_core 14, d_line 11, d_harv 11); sees: nothing of ours)
+  THEM builds conveyor at (25, 19) (core+7,+16, d_core 15, d_line 12, d_harv 12)
+  US   builds gunner at (25, 6) (core+7,+3)
+r34
+  US   builds conveyor at (23, 6) (core+5,+3)
+  US   gunner at (25, 6) fires: (23, 8) spike

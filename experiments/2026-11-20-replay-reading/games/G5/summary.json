@@ -1,0 +1,89 @@
+{
+ "bounds": {
+  "enemy_core_hit": 134,
+  "fire": 133,
+  "go": 96,
+  "place": 124,
+  "stock140": 115,
+  "stock60": 51,
+  "v_conn": 14
+ },
+ "departures": [
+  [
+   41,
+   "volt_cut",
+   "volt_cut"
+  ],
+  [
+   52,
+   "late:stock60",
+   "stock60 not reached by r51 (bound of plan wins); reached never"
+  ],
+  [
+   97,
+   "late:go",
+   "go not reached by r96 (bound of plan wins); reached never"
+  ],
+  [
+   116,
+   "late:stock140",
+   "stock140 not reached by r115 (bound of plan wins); reached never"
+  ],
+  [
+   125,
+   "late:place",
+   "place not reached by r124 (bound of plan wins); reached never"
+  ],
+  [
+   129,
+   "core_hit_early",
+   "core_hit_early"
+  ],
+  [
+   134,
+   "late:fire",
+   "fire not reached by r133 (bound of plan wins); reached never"
+  ],
+  [
+   135,
+   "late:enemy_core_hit",
+   "enemy_core_hit not reached by r134 (bound of plan wins); reached never"
+  ]
+ ],
+ "events_not_counted": [],
+ "first_departure": [
+  41,
+  "volt_cut",
+  "volt_cut"
+ ],
+ "flags": [
+  "staged"
+ ],
+ "gid": "af1f6922-7449-4f80-a92a-16f6611d7f22_5",
+ "label": "G5",
+ "map": "tjorn",
+ "milestones": {
+  "end": 152,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": null,
+  "place": null,
+  "stock140": null,
+  "stock60": null,
+  "v_conn": 14
+ },
+ "n_ref": 9,
+ "opponent": "Lorem Ipsum",
+ "turning": 44,
+ "turning_per_indicator": {
+  "conn": 44,
+  "core": 129,
+  "rate": 47,
+  "ticum": 47,
+  "value": 21
+ },
+ "turns": 153,
+ "us": "B",
+ "win_condition": "core_destroyed",
+ "won": false
+}

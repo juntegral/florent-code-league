@@ -1,0 +1,141 @@
+G6 Big O heimaey seat B: moves r100..r124 (turning round 5, flags ['opening', 'staged'])
+ROSTER of enemy builders alive before r100 (alias: born round at tile -> now):
+  e1 born r0 at (2, 5) -> now (22, 0) (core+1,-13, d_core 13, d_line 8, d_harv 2); sees: conveyor 2, harvester 2
+  e2 born r1 at (2, 7) -> now (8, 9) (core-13,-4, d_core 13, d_line 9, d_harv 8); sees: builder_bot 1
+  e3 born r2 at (2, 5) -> now (20, 13) (core-1,+0, d_core 1, d_line 1, d_harv 4); sees: conveyor 22, core 1
+  e4 born r3 at (2, 7) -> now (24, 3) (core+3,-10, d_core 10, d_line 6, d_harv 2); sees: conveyor 4, harvester 2
+  e5 born r4 at (2, 5) -> now (16, 16) (core-5,+3, d_core 5, d_line 1, d_harv 1); sees: builder_bot 1, conveyor 20, harvester 5
+  e6 born r5 at (2, 7) -> now (19, 9) (core-2,-4, d_core 4, d_line 1, d_harv 6); sees: builder_bot 1, conveyor 15, core 1
+OUR builders: u1 at (13, 6) (core-8,-7); u2 at (17, 8) (core-4,-5); u3 at (14, 16) (core-7,+3); u4 at (8, 6) (core-13,-7)
+OUR line before r100: 36 belts leading to the core, 8 harvesters (4 connected); cut tiles [((15, 19), 2), ((16, 19), 2), ((17, 19), 2), ((18, 19), 2), ((19, 19), 2), ((20, 19), 2)]
+OUR core top-left (21, 13); ENEMY core top-left (3, 5)
+r100
+       (by e2 standing at (8, 9) (core-13,-4, d_core 13, d_line 9, d_harv 8); sees: builder_bot 1)
+  THEM builds conveyor at (8, 8) (core-13,-5, d_core 13, d_line 9, d_harv 9)
+  US   builds conveyor at (16, 8) (core-5,-5)
+  THEM e4 at (24, 3) attacks (24, 2) (core+3,-11, d_core 11, d_line 6, d_harv 1): conveyor
+  THEM e5 at (16, 16) attacks (16, 17) (core-5,+4, d_core 5, d_line 1, d_harv 0): harvester
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r101
+       (by e1 standing at (22, 1) (core+1,-12, d_core 12, d_line 7, d_harv 1); sees: conveyor 2, harvester 2)
+  THEM builds conveyor at (22, 0) (core+1,-13, d_core 13, d_line 8, d_harv 2)
+  THEM e4 at (24, 3) attacks (24, 2) (core+3,-11, d_core 11, d_line 6, d_harv 1): conveyor
+  US   loses harvester  at (16, 17) (core-5,+4)
+  THEM e5 at (16, 16) attacks (16, 17) (core-5,+4, d_core 5, d_line 1, d_harv 0): harvester
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+  -> our connected harvesters 4 -> 3
+r102
+       (by e2 standing at (8, 8) (core-13,-5, d_core 13, d_line 8, d_harv 9); sees: builder_bot 2)
+  THEM builds conveyor at (8, 7) (core-13,-6, d_core 13, d_line 8, d_harv 10)
+  US   builds conveyor at (16, 7) (core-5,-6)
+  US   loses conveyor  at (24, 2) (core+3,-11)
+  THEM e4 at (24, 3) attacks (24, 2) (core+3,-11, d_core 11, d_line 6, d_harv 1): conveyor
+       (by e5 standing at (16, 16) (core-5,+3, d_core 5, d_line 1, d_harv 1); sees: builder_bot 1, conveyor 20, harvester 4)
+  THEM builds conveyor at (16, 17) (core-5,+4, d_core 5, d_line 1, d_harv 1)
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r103
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r104
+       (by e2 standing at (8, 7) (core-13,-6, d_core 13, d_line 8, d_harv 10); sees: builder_bot 2)
+  THEM builds conveyor at (8, 6) (core-13,-7, d_core 13, d_line 8, d_harv 11)
+  US   builds conveyor at (16, 6) (core-5,-7)
+       (by e4 standing at (24, 3) (core+3,-10, d_core 10, d_line 6, d_harv 2); sees: conveyor 3, harvester 2)
+  THEM builds barrier at (24, 2) (core+3,-11, d_core 11, d_line 6, d_harv 1)
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r105
+       (by e3 standing at (22, 15) (core+1,+2, d_core 1, d_line 0, d_harv 6); sees: conveyor 21, core 1)
+  THEM builds gunner at (23, 15) (core+2,+2, d_core 1, d_line 1, d_harv 6) | facing west
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r106
+  US   builds conveyor at (16, 5) (core-5,-8)
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r107
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  US   loses conveyor  at (18, 9) (core-3,-4)
+  THEM e6 at (19, 9) attacks (18, 9) (core-3,-4, d_core 4, d_line 0, d_harv 7): conveyor
+r108
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+r109
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+       (by e6 standing at (19, 9) (core-2,-4, d_core 4, d_line 1, d_harv 6); sees: builder_bot 1, conveyor 17, core 1)
+  THEM builds barrier at (18, 9) (core-3,-4, d_core 4, d_line 1, d_harv 7)
+r110
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+r111
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+r112
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor+builder u2
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 1, d_harv 6) fires: (22, 15) conveyor
+r113
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor+builder u2
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 1, d_harv 6) fires: (22, 15) conveyor
+r114
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  US   loses conveyor  at (22, 15) (core+1,+2)
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 1, d_harv 6) fires: (22, 15) conveyor
+  -> our connected harvesters 3 -> 1
+r115
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 2, d_harv 6) fires: (21, 15) conveyor
+r116
+       (by e1 standing at (15, 3) (core-6,-10, d_core 10, d_line 7, d_harv 7); sees: conveyor 3)
+  THEM builds gunner at (14, 3) (core-7,-10, d_core 10, d_line 7, d_harv 8) | facing southeast
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 2, d_harv 6) fires: (21, 15) conveyor
+r117
+  US   loses conveyor  at (23, 6) (core+2,-7)
+  THEM e4 at (24, 6) attacks (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3): conveyor
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 2, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  US   loses conveyor  at (21, 15) (core+0,+2)
+  THEM gunner at (23, 15) (core+2,+2, d_core 1, d_line 2, d_harv 6) fires: (21, 15) conveyor
+  -> our connected harvesters 1 -> 0
+r118
+  US   loses harvester  at (15, 17) (core-6,+4)
+  THEM e5 at (16, 17) attacks (15, 17) (core-6,+4, d_core 6, d_line 5, d_harv 0): harvester
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  THEM gunner at (14, 3) (core-7,-10, d_core 10, d_line 7, d_harv 8) fires: (16, 5) conveyor
+r119
+       (by e4 standing at (24, 6) (core+3,-7, d_core 7, d_line 5, d_harv 3); sees: conveyor 6, harvester 2)
+  THEM builds barrier at (23, 6) (core+2,-7, d_core 7, d_line 5, d_harv 3)
+       (by e5 standing at (16, 17) (core-5,+4, d_core 5, d_line 5, d_harv 1); sees: builder_bot 1, conveyor 20, harvester 3)
+  THEM builds conveyor at (15, 17) (core-6,+4, d_core 6, d_line 5, d_harv 1)
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  THEM gunner at (14, 3) (core-7,-10, d_core 10, d_line 7, d_harv 8) fires: (16, 5) conveyor
+r120
+  US   loses conveyor  at (18, 8) (core-3,-5)
+  THEM e6 at (19, 8) attacks (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6): conveyor
+  US   loses conveyor  at (16, 5) (core-5,-8)
+  THEM gunner at (14, 3) (core-7,-10, d_core 10, d_line 7, d_harv 8) fires: (16, 5) conveyor
+r121
+  THEM e4 at (24, 7) attacks (23, 7) (core+2,-6, d_core 6, d_line 4, d_harv 2): conveyor
+r122
+  THEM e4 at (24, 7) attacks (23, 7) (core+2,-6, d_core 6, d_line 4, d_harv 2): conveyor
+       (by e6 standing at (19, 8) (core-2,-5, d_core 5, d_line 2, d_harv 6); sees: builder_bot 1, conveyor 15)
+  THEM builds barrier at (18, 8) (core-3,-5, d_core 5, d_line 2, d_harv 6)
+r123
+  US   builds gunner at (23, 12) (core+2,-1)
+       (by e3 standing at (14, 18) (core-7,+5, d_core 7, d_line 6, d_harv 1); sees: conveyor 14, harvester 3)
+  THEM builds conveyor at (13, 18) (core-8,+5, d_core 8, d_line 6, d_harv 1)
+  THEM e4 at (24, 7) attacks (23, 7) (core+2,-6, d_core 6, d_line 4, d_harv 2): conveyor
+r124
+  THEM e4 at (24, 7) attacks (23, 7) (core+2,-6, d_core 6, d_line 4, d_harv 2): conveyor
+  US   gunner at (23, 12) fires: (23, 15) gunner

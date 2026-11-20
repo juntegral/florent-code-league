@@ -1,0 +1,91 @@
+$ python3 -I experiments/2026-11-20-replay-reading/detect.py
+games 180 (refused 0)
+A. weak-four LOSSES, all: 97 games
+   HOME_CUT 90 (93%): by spike 43, by builder 50, by turret 3, means not found 2; killed tile replaced by an enemy building within 10 rounds 36
+      cut round median 40.5 (min 14, max 259); distance of the killed tile to our core block: median 3.0, <= 4 in 68, <= 8 in 83
+      cut before stock60 (or stock60 never) 69, before GO (or GO never) 79; NO_ANSWER 67 of 90; with an answer: attacks in 1, turrets in 17, heals in 8
+   STARVED 63 (65%); HOME_CUT and STARVED 63; ENTRANCE_BLOCKED (>= 2) 59, RING_CLOSED (>= 6) 41; TI_STALL (>= 50 rounds) 25
+   plan ended at: GO, no PLACE 30, PLACE/FIRE 7, no stock60 49, stock60, no GO 11
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 92; none of the three: 5
+A'. weak-four LOSSES not among the 6 read games (the detector was written from those 6): 91 games
+   HOME_CUT 84 (92%): by spike 40, by builder 45, by turret 3, means not found 2; killed tile replaced by an enemy building within 10 rounds 34
+      cut round median 40.5 (min 14, max 259); distance of the killed tile to our core block: median 3.0, <= 4 in 62, <= 8 in 77
+      cut before stock60 (or stock60 never) 65, before GO (or GO never) 73; NO_ANSWER 63 of 84; with an answer: attacks in 1, turrets in 16, heals in 7
+   STARVED 59 (65%); HOME_CUT and STARVED 59; ENTRANCE_BLOCKED (>= 2) 56, RING_CLOSED (>= 6) 38; TI_STALL (>= 50 rounds) 23
+   plan ended at: GO, no PLACE 28, PLACE/FIRE 7, no stock60 46, stock60, no GO 10
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 86; none of the three: 5
+   Pantheon losses: 29 games
+   HOME_CUT 28 (97%): by spike 27, by builder 4, by turret 1, means not found 0; killed tile replaced by an enemy building within 10 rounds 4
+      cut round median 36.0 (min 15, max 84); distance of the killed tile to our core block: median 3.0, <= 4 in 24, <= 8 in 28
+      cut before stock60 (or stock60 never) 22, before GO (or GO never) 25; NO_ANSWER 19 of 28; with an answer: attacks in 0, turrets in 6, heals in 3
+   STARVED 24 (83%); HOME_CUT and STARVED 24; ENTRANCE_BLOCKED (>= 2) 27, RING_CLOSED (>= 6) 21; TI_STALL (>= 50 rounds) 7
+   plan ended at: GO, no PLACE 9, PLACE/FIRE 2, no stock60 16, stock60, no GO 2
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 29; none of the three: 0
+   The Flotte Experience losses: 27 games
+   HOME_CUT 21 (78%): by spike 16, by builder 9, by turret 0, means not found 0; killed tile replaced by an enemy building within 10 rounds 0
+      cut round median 77 (min 14, max 110); distance of the killed tile to our core block: median 4, <= 4 in 12, <= 8 in 20
+      cut before stock60 (or stock60 never) 15, before GO (or GO never) 18; NO_ANSWER 11 of 21; with an answer: attacks in 1, turrets in 8, heals in 3
+   STARVED 5 (19%); HOME_CUT and STARVED 5; ENTRANCE_BLOCKED (>= 2) 1, RING_CLOSED (>= 6) 0; TI_STALL (>= 50 rounds) 2
+   plan ended at: GO, no PLACE 10, PLACE/FIRE 2, no stock60 13, stock60, no GO 2
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 22; none of the three: 5
+   Lorem Ipsum losses: 23 games
+   HOME_CUT 23 (100%): by spike 0, by builder 21, by turret 0, means not found 2; killed tile replaced by an enemy building within 10 rounds 21
+      cut round median 35 (min 19, max 77); distance of the killed tile to our core block: median 1, <= 4 in 23, <= 8 in 23
+      cut before stock60 (or stock60 never) 19, before GO (or GO never) 22; NO_ANSWER 21 of 23; with an answer: attacks in 0, turrets in 2, heals in 0
+   STARVED 22 (96%); HOME_CUT and STARVED 22; ENTRANCE_BLOCKED (>= 2) 23, RING_CLOSED (>= 6) 20; TI_STALL (>= 50 rounds) 10
+   plan ended at: GO, no PLACE 4, PLACE/FIRE 2, no stock60 12, stock60, no GO 5
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 23; none of the three: 0
+   Big O losses: 18 games
+   HOME_CUT 18 (100%): by spike 0, by builder 16, by turret 2, means not found 0; killed tile replaced by an enemy building within 10 rounds 11
+      cut round median 63.0 (min 22, max 259); distance of the killed tile to our core block: median 5.5, <= 4 in 9, <= 8 in 12
+      cut before stock60 (or stock60 never) 13, before GO (or GO never) 14; NO_ANSWER 16 of 18; with an answer: attacks in 0, turrets in 1, heals in 2
+   STARVED 12 (67%); HOME_CUT and STARVED 12; ENTRANCE_BLOCKED (>= 2) 8, RING_CLOSED (>= 6) 0; TI_STALL (>= 50 rounds) 6
+   plan ended at: GO, no PLACE 7, PLACE/FIRE 1, no stock60 8, stock60, no GO 2
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 18; none of the three: 0
+B. weak-four WINS: 23 games
+   HOME_CUT 18 (78%): by spike 0, by builder 18, by turret 0, means not found 0; killed tile replaced by an enemy building within 10 rounds 15
+      cut round median 74.0 (min 25, max 139); distance of the killed tile to our core block: median 4.5, <= 4 in 9, <= 8 in 15
+      cut before stock60 (or stock60 never) 7, before GO (or GO never) 10; NO_ANSWER 13 of 18; with an answer: attacks in 0, turrets in 3, heals in 2
+   STARVED 4 (17%); HOME_CUT and STARVED 3; ENTRANCE_BLOCKED (>= 2) 8, RING_CLOSED (>= 6) 4; TI_STALL (>= 50 rounds) 5
+   plan ended at: PLACE/FIRE 23
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 19; none of the three: 4
+C. 5m + Leviathan WINS: 48 games
+   HOME_CUT 12 (25%): by spike 3, by builder 7, by turret 2, means not found 0; killed tile replaced by an enemy building within 10 rounds 8
+      cut round median 65.5 (min 54, max 146); distance of the killed tile to our core block: median 2.0, <= 4 in 7, <= 8 in 8
+      cut before stock60 (or stock60 never) 1, before GO (or GO never) 2; NO_ANSWER 5 of 12; with an answer: attacks in 1, turrets in 5, heals in 2
+   STARVED 0 (0%); HOME_CUT and STARVED 0; ENTRANCE_BLOCKED (>= 2) 9, RING_CLOSED (>= 6) 0; TI_STALL (>= 50 rounds) 10
+   plan ended at: GO, no PLACE 1, PLACE/FIRE 47
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 22; none of the three: 26
+C'. 5m + Leviathan LOSSES: 12 games
+   HOME_CUT 8 (67%): by spike 5, by builder 0, by turret 3, means not found 0; killed tile replaced by an enemy building within 10 rounds 3
+      cut round median 146.5 (min 68, max 176); distance of the killed tile to our core block: median 1.0, <= 4 in 5, <= 8 in 8
+      cut before stock60 (or stock60 never) 4, before GO (or GO never) 4; NO_ANSWER 5 of 8; with an answer: attacks in 1, turrets in 3, heals in 0
+   STARVED 10 (83%); HOME_CUT and STARVED 8; ENTRANCE_BLOCKED (>= 2) 10, RING_CLOSED (>= 6) 4; TI_STALL (>= 50 rounds) 1
+   plan ended at: GO, no PLACE 4, PLACE/FIRE 5, no stock60 3
+   any of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL: 11; none of the three: 1
+D. the six loss tags on the weak-four losses, and the detectors inside each tag (a loss can carry several tags)
+   NO_STRIKE        91 losses: HOME_CUT  85 (spike 42, builder 47), NO_ANSWER  62, STARVED  59, ENTRANCE_BLOCKED  56, TI_STALL  22
+   LATE_TITANIUM    38 losses: HOME_CUT  37 (spike 13, builder 25), NO_ANSWER  33, STARVED  30, ENTRANCE_BLOCKED  30, TI_STALL  10
+   SPIKE_STRANGLE   35 losses: HOME_CUT  35 (spike 33, builder 9), NO_ANSWER  20, STARVED  27, ENTRANCE_BLOCKED  24, TI_STALL   7
+   CORE_RUSHED      34 losses: HOME_CUT  28 (spike 20, builder 12), NO_ANSWER  13, STARVED  11, ENTRANCE_BLOCKED   8, TI_STALL   6
+   STRIKE_FAILED     6 losses: HOME_CUT   5 (spike 1, builder 3), NO_ANSWER   5, STARVED   4, ENTRANCE_BLOCKED   3, TI_STALL   3
+   tag sets:
+      LATE_TITANIUM + NO_STRIKE                      24 losses, HOME_CUT  24, STARVED  18
+      CORE_RUSHED + NO_STRIKE                        20 losses, HOME_CUT  14, STARVED   4
+      CORE_RUSHED + NO_STRIKE + SPIKE_STRANGLE       13 losses, HOME_CUT  13, STARVED   7
+      NO_STRIKE                                      13 losses, HOME_CUT  13, STARVED  11
+      LATE_TITANIUM + NO_STRIKE + SPIKE_STRANGLE     11 losses, HOME_CUT  11, STARVED  10
+      NO_STRIKE + SPIKE_STRANGLE                     10 losses, HOME_CUT  10, STARVED   9
+      LATE_TITANIUM + STRIKE_FAILED                   2 losses, HOME_CUT   1, STARVED   1
+      STRIKE_FAILED                                   2 losses, HOME_CUT   2, STARVED   2
+      LATE_TITANIUM + SPIKE_STRANGLE + STRIKE_FAILED   1 losses, HOME_CUT   1, STARVED   1
+      CORE_RUSHED + STRIKE_FAILED                     1 losses, HOME_CUT   1, STARVED   0
+E. the 8 read games
+   G1 Pantheon               senja    L | tags CORE_RUSHED,SPIKE_STRANGLE,NO_STRIKE | HOME_CUT r36 (22, 7) d_core 3 by spike conn 5->4 replaced None | first_touch 29 | answers {'attacks': 0, 'turrets': 1, 'heals': 0, 'from': 29} | entrance max 7 | starved from None | stall_ti 111 | plan GO, no PLACE
+   G2 Pantheon               fano     L | tags LATE_TITANIUM,SPIKE_STRANGLE,NO_STRIKE | HOME_CUT r34 (6, 1) d_core 2 by builder+spike conn 3->2 replaced None | first_touch 10 | answers {'attacks': 0, 'turrets': 0, 'heals': 1, 'from': 10} | entrance max 8 | starved from 42 | stall_ti 0 | plan no stock60
+   G3 The Flotte Experience  dovre    L | tags CORE_RUSHED,SPIKE_STRANGLE,NO_STRIKE | HOME_CUT r71 (25, 29) d_core 2 by builder conn 3->2 replaced None | first_touch 57 | answers {'attacks': 0, 'turrets': 0, 'heals': 0, 'from': 57} | entrance max 1 | starved from 104 | stall_ti 0 | plan no stock60
+   G4 The Flotte Experience  hallands L | tags CORE_RUSHED,SPIKE_STRANGLE,NO_STRIKE | HOME_CUT r106 (26, 28) d_core 2 by builder+spike conn 6->3 replaced None | first_touch 102 | answers {'attacks': 0, 'turrets': 0, 'heals': 0, 'from': 102} | entrance max 0 | starved from None | stall_ti 1 | plan GO, no PLACE
+   G5 Lorem Ipsum            tjorn    L | tags CORE_RUSHED,NO_STRIKE | HOME_CUT r41 (17, 15) d_core 1 by builder conn 2->0 replaced barrier | first_touch 8 | answers {'attacks': 0, 'turrets': 0, 'heals': 0, 'from': 8} | entrance max 8 | starved from 41 | stall_ti 0 | plan no stock60
+   G6 Big O                  heimaey  L | tags NO_STRIKE | HOME_CUT r38 (22, 9) d_core 4 by builder conn 2->1 replaced barrier | first_touch 29 | answers {'attacks': 0, 'turrets': 0, 'heals': 0, 'from': 29} | entrance max 0 | starved from 117 | stall_ti 480 | plan stock60, no GO
+   G7 5m                     senja    W | tags - | HOME_CUT no | first_touch 105 | answers None | entrance max 0 | starved from None | stall_ti 14 | plan PLACE/FIRE
+   G8 Big O                  heimaey  W | tags - | HOME_CUT r114 (23, 9) d_core 4 by builder conn 5->4 replaced barrier | first_touch 39 | answers {'attacks': 0, 'turrets': 0, 'heals': 1, 'from': 39} | entrance max 0 | starved from None | stall_ti 9 | plan PLACE/FIRE

@@ -1,0 +1,84 @@
+{
+ "bounds": {
+  "enemy_core_hit": 186,
+  "fire": 151,
+  "go": 41,
+  "place": 143,
+  "stock140": 47,
+  "stock60": 30,
+  "v_conn": 10
+ },
+ "departures": [
+  [
+   31,
+   "late:stock60",
+   "stock60 not reached by r30 (bound of plan wins); reached r33"
+  ],
+  [
+   42,
+   "late:go",
+   "go not reached by r41 (bound of plan wins); reached r45"
+  ],
+  [
+   48,
+   "late:stock140",
+   "stock140 not reached by r47 (bound of plan wins); reached r55"
+  ],
+  [
+   144,
+   "late:place",
+   "place not reached by r143 (bound of plan wins); reached never"
+  ],
+  [
+   152,
+   "late:fire",
+   "fire not reached by r151 (bound of plan wins); reached never"
+  ],
+  [
+   182,
+   "core_hit_early",
+   "core_hit_early"
+  ],
+  [
+   187,
+   "late:enemy_core_hit",
+   "enemy_core_hit not reached by r186 (bound of plan wins); reached never"
+  ]
+ ],
+ "events_not_counted": [],
+ "first_departure": [
+  31,
+  "late:stock60",
+  "stock60 not reached by r30 (bound of plan wins); reached r33"
+ ],
+ "flags": [
+  "staged"
+ ],
+ "gid": "1b38d886-ba5f-4b20-9718-51530a378288_1",
+ "label": "G1",
+ "map": "senja",
+ "milestones": {
+  "end": 218,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": 45,
+  "place": null,
+  "stock140": 55,
+  "stock60": 33,
+  "v_conn": 10
+ },
+ "n_ref": 17,
+ "opponent": "Pantheon",
+ "turning": 65,
+ "turning_per_indicator": {
+  "conn": 106,
+  "core": 182,
+  "rate": 116,
+  "ticum": 47,
+  "value": 32
+ },
+ "turns": 219,
+ "us": "A",
+ "win_condition": "core_destroyed",
+ "won": false
+}

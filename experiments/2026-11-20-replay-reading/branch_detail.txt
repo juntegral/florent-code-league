@@ -1,0 +1,17 @@
+$ python3 -I experiments/2026-11-20-replay-reading/branch_detail.py
+G5 R=30 none          GO round None | conn r30..r55: 22222222222000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 0 attacks 0 turrets 0
+G5 R=30 audit_noidle  GO round None | conn r30..r55: 22222222222000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 3 attacks 54 turrets 0
+G5 R=30 local_guard   GO round None | conn r30..r55: 22222222222000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 6 attacks 0 turrets 0
+G5 R=30 home_clear    GO round None | conn r30..r55: 22222222222000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 0 attacks 0 turrets 0
+G4 R=98 none          GO round 107  | conn r98..r123: 66666666333333311111110000 | conn_ti at the end 0, conn_v 0 | our heals 0 attacks 0 turrets 1
+G4 R=98 local_guard   GO round 107  | conn r98..r123: 66666666333333311111110000 | conn_ti at the end 0, conn_v 0 | our heals 5 attacks 0 turrets 0
+G4 R=98 home_clear    GO round 107  | conn r98..r123: 66666666333333311111111111 | conn_ti at the end 1, conn_v 0 | our heals 3 attacks 0 turrets 2
+G4 R=98 audit_noidle  GO round 107  | conn r98..r123: 66666666333333311111110000 | conn_ti at the end 0, conn_v 0 | our heals 0 attacks 0 turrets 1
+G6 R=27 none          GO round None | conn r27..r52: 22222222222111122222222222 | conn_ti at the end 0, conn_v 2 | our heals 0 attacks 0 turrets 0
+G6 R=27 local_guard   GO round 43   | conn r27..r52: 22222222222222233333333334 | conn_ti at the end 2, conn_v 2 | our heals 9 attacks 0 turrets 0
+G6 R=27 audit_noidle  GO round None | conn r27..r52: 22222222222111122222222222 | conn_ti at the end 0, conn_v 2 | our heals 0 attacks 0 turrets 0
+G6 R=27 home_clear    GO round None | conn r27..r52: 22222222222111122222222222 | conn_ti at the end 0, conn_v 2 | our heals 0 attacks 0 turrets 0
+G2 R=5 none          GO round None | conn r5..r30: 00000000000000001233333333 | conn_ti at the end 3, conn_v 0 | our heals 1 attacks 0 turrets 0
+G2 R=5 home_clear    GO round None | conn r5..r30: 00000000000000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 11 attacks 0 turrets 2
+G2 R=5 local_guard   GO round None | conn r5..r30: 00000000000000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 50 attacks 0 turrets 3
+G2 R=5 audit_noidle  GO round None | conn r5..r30: 00000000000000000000000000 | conn_ti at the end 0, conn_v 0 | our heals 2 attacks 24 turrets 0

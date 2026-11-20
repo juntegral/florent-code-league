@@ -1,0 +1,137 @@
+$ python3 -I experiments/2026-11-20-replay-reading/branch_check.py G5:30:audit_noidle,local_guard,home_clear G4:98:local_guard,home_clear,audit_noidle G6:27:local_guard,audit_noidle,home_clear G2:5:home_clear,local_guard,audit_noidle
+====================================================================================================
+G5 Lorem Ipsum tjorn: branch at R = 30, window (R, 55]; server game: turning round 44, per indicator {'conn': 44, 'core': 129, 'rate': 47, 'ticum': 47, 'value': 21}
+  none          baseline reproduced through R+25: True (first divergence 56) behind_from 44    (conn 44) | entrance tiles with an enemy building at r55: 8 | puppet fail+dropped 0.000 of 102
+      r30   S  1 conn 2 (volt 1) stock  20 phase 0 Ti 300 core 500 | their conn 0
+      r35   S  1 conn 2 (volt 1) stock  30 phase 0 Ti 330 core 500 | their conn 0
+      r40   S  1 conn 2 (volt 1) stock  40 phase 0 Ti 350 core 500 | their conn 0
+      r45   S -1 conn 0 (volt 0) stock  40 phase 0 Ti 355 core 500 | their conn 2
+      r50   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 303 core 500 | their conn 2
+      r55   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 270 core 500 | their conn 2
+      judge.window: ti_coll 20 conn_end 0 wealth_end 509 d_core 0 losses 2 lost_value 6 placed_value 61
+  audit_noidle  diverged from the baseline at r31 behind_from 44    (conn 44) | entrance tiles with an enemy building at r55: 5 | puppet fail+dropped 0.000 of 102
+      r30   S  1 conn 2 (volt 1) stock  20 phase 0 Ti 300 core 500 | their conn 0
+      r35   S  1 conn 2 (volt 1) stock  30 phase 0 Ti 320 core 500 | their conn 0
+      r40   S  1 conn 2 (volt 1) stock  40 phase 0 Ti 314 core 500 | their conn 0
+      r45   S -1 conn 0 (volt 0) stock  40 phase 0 Ti 294 core 500 | their conn 2
+      r50   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 242 core 500 | their conn 2
+      r55   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 240 core 500 | their conn 2
+      judge.window: ti_coll 20 conn_end 0 wealth_end 438 d_core 0 losses 2 lost_value 6 placed_value 20
+  local_guard   diverged from the baseline at r35 behind_from 44    (conn 44) | entrance tiles with an enemy building at r55: 8 | puppet fail+dropped 0.029 of 102
+      r30   S  1 conn 2 (volt 1) stock  20 phase 0 Ti 300 core 500 | their conn 0
+      r35   S  1 conn 2 (volt 1) stock  30 phase 0 Ti 330 core 500 | their conn 0
+      r40   S  1 conn 2 (volt 1) stock  40 phase 0 Ti 350 core 500 | their conn 0
+      r45   S -1 conn 0 (volt 0) stock  40 phase 0 Ti 360 core 500 | their conn 2
+      r50   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 326 core 500 | their conn 2
+      r55   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 294 core 500 | their conn 2
+      judge.window: ti_coll 20 conn_end 0 wealth_end 518 d_core 0 losses 2 lost_value 6 placed_value 46
+  home_clear    diverged from the baseline at rNone behind_from 44    (conn 44) | entrance tiles with an enemy building at r55: 8 | puppet fail+dropped 0.000 of 102
+      r30   S  1 conn 2 (volt 1) stock  20 phase 0 Ti 300 core 500 | their conn 0
+      r35   S  1 conn 2 (volt 1) stock  30 phase 0 Ti 330 core 500 | their conn 0
+      r40   S  1 conn 2 (volt 1) stock  40 phase 0 Ti 350 core 500 | their conn 0
+      r45   S -1 conn 0 (volt 0) stock  40 phase 0 Ti 355 core 500 | their conn 2
+      r50   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 303 core 500 | their conn 2
+      r55   S -3 conn 0 (volt 0) stock  40 phase 0 Ti 270 core 500 | their conn 2
+      judge.window: ti_coll 20 conn_end 0 wealth_end 509 d_core 0 losses 2 lost_value 6 placed_value 61
+====================================================================================================
+G4 The Flotte Experience hallands: branch at R = 98, window (R, 123]; server game: turning round 106, per indicator {'conn': 106, 'core': 153, 'rate': 26, 'ticum': 26, 'value': 152}
+  none          baseline reproduced through R+25: True (first divergence 124) behind_from 106   (conn 106) | entrance tiles with an enemy building at r123: 0 | puppet fail+dropped 0.000 of 106
+      r98   S  1 conn 6 (volt 2) stock  20 phase 0 Ti 204 core 500 | their conn 5
+      r103  S  1 conn 6 (volt 2) stock  40 phase 0 Ti 234 core 500 | their conn 5
+      r108  S -1 conn 3 (volt 0) stock  60 phase 1 Ti  84 core 500 | their conn 5
+      r113  S -1 conn 1 (volt 0) stock  50 phase 1 Ti 114 core 500 | their conn 5
+      r118  S -1 conn 1 (volt 0) stock  46 phase 1 Ti 164 core 500 | their conn 5
+      r123  S -2 conn 0 (volt 0) stock  46 phase 1 Ti 195 core 500 | their conn 5
+      judge.window: ti_coll 150 conn_end 0 wealth_end 660 d_core 0 losses 19 lost_value 74 placed_value 80
+  local_guard   diverged from the baseline at r107 behind_from 106   (conn 106) | entrance tiles with an enemy building at r123: 0 | puppet fail+dropped 0.000 of 106
+      r98   S  1 conn 6 (volt 2) stock  20 phase 0 Ti 204 core 500 | their conn 5
+      r103  S  1 conn 6 (volt 2) stock  40 phase 0 Ti 234 core 500 | their conn 5
+      r108  S -1 conn 3 (volt 0) stock  60 phase 1 Ti 144 core 500 | their conn 5
+      r113  S -1 conn 1 (volt 0) stock  60 phase 1 Ti 174 core 500 | their conn 5
+      r118  S -2 conn 1 (volt 0) stock  60 phase 1 Ti 224 core 500 | their conn 5
+      r123  S -3 conn 0 (volt 0) stock  60 phase 1 Ti 259 core 500 | their conn 5
+      judge.window: ti_coll 150 conn_end 0 wealth_end 701 d_core 0 losses 19 lost_value 74 placed_value 57
+  home_clear    diverged from the baseline at r108 behind_from 106   (conn 106) | entrance tiles with an enemy building at r123: 0 | puppet fail+dropped 0.038 of 106
+      r98   S  1 conn 6 (volt 2) stock  20 phase 0 Ti 204 core 500 | their conn 5
+      r103  S  1 conn 6 (volt 2) stock  40 phase 0 Ti 234 core 500 | their conn 5
+      r108  S -1 conn 3 (volt 0) stock  60 phase 1 Ti  20 core 500 | their conn 5
+      r113  S -1 conn 1 (volt 0) stock  50 phase 1 Ti  48 core 500 | their conn 5
+      r118  S -1 conn 1 (volt 0) stock  50 phase 1 Ti  97 core 500 | their conn 5
+      r123  S -1 conn 1 (volt 0) stock  50 phase 1 Ti 119 core 500 | their conn 5
+      judge.window: ti_coll 150 conn_end 1 wealth_end 625 d_core 0 losses 13 lost_value 56 placed_value 103
+  audit_noidle  diverged from the baseline at rNone behind_from 106   (conn 106) | entrance tiles with an enemy building at r123: 0 | puppet fail+dropped 0.000 of 106
+      r98   S  1 conn 6 (volt 2) stock  20 phase 0 Ti 204 core 500 | their conn 5
+      r103  S  1 conn 6 (volt 2) stock  40 phase 0 Ti 234 core 500 | their conn 5
+      r108  S -1 conn 3 (volt 0) stock  60 phase 1 Ti  84 core 500 | their conn 5
+      r113  S -1 conn 1 (volt 0) stock  50 phase 1 Ti 114 core 500 | their conn 5
+      r118  S -1 conn 1 (volt 0) stock  46 phase 1 Ti 164 core 500 | their conn 5
+      r123  S -2 conn 0 (volt 0) stock  46 phase 1 Ti 195 core 500 | their conn 5
+      judge.window: ti_coll 150 conn_end 0 wealth_end 660 d_core 0 losses 19 lost_value 74 placed_value 80
+====================================================================================================
+G6 Big O heimaey: branch at R = 27, window (R, 52]; server game: turning round 5, per indicator {'conn': 31, 'core': 398, 'rate': 18, 'ticum': 18, 'value': 75}
+  none          baseline reproduced through R+25: True (first divergence 53) behind_from 5     (conn 31) | entrance tiles with an enemy building at r52: 0 | puppet fail+dropped 0.000 of 144
+      r27   S -1 conn 2 (volt 1) stock  20 phase 0 Ti 294 core 500 | their conn 2
+      r32   S -3 conn 2 (volt 1) stock  30 phase 0 Ti 312 core 500 | their conn 3
+      r37   S -3 conn 2 (volt 1) stock  40 phase 0 Ti 296 core 500 | their conn 3
+      r42   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 243 core 500 | their conn 4
+      r47   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 207 core 500 | their conn 4
+      r52   S -3 conn 2 (volt 2) stock  90 phase 0 Ti 211 core 500 | their conn 4
+      judge.window: ti_coll 40 conn_end 2 wealth_end 489 d_core 0 losses 3 lost_value 9 placed_value 88
+  local_guard   diverged from the baseline at r30 behind_from 5     (conn 31) | entrance tiles with an enemy building at r52: 0 | puppet fail+dropped 0.097 of 144
+      r27   S -1 conn 2 (volt 1) stock  20 phase 0 Ti 294 core 500 | their conn 2
+      r32   S -3 conn 2 (volt 1) stock  30 phase 0 Ti 317 core 500 | their conn 3
+      r37   S -3 conn 2 (volt 1) stock  40 phase 0 Ti 314 core 500 | their conn 3
+      r42   S -3 conn 3 (volt 2) stock  60 phase 0 Ti 266 core 500 | their conn 4
+      r47   S -3 conn 3 (volt 2) stock  60 phase 1 Ti 231 core 500 | their conn 4
+      r52   S -2 conn 4 (volt 2) stock  90 phase 1 Ti 207 core 500 | their conn 4
+      judge.window: ti_coll 70 conn_end 4 wealth_end 503 d_core 0 losses 0 lost_value 0 placed_value 97
+  audit_noidle  diverged from the baseline at rNone behind_from 5     (conn 31) | entrance tiles with an enemy building at r52: 0 | puppet fail+dropped 0.000 of 144
+      r27   S -1 conn 2 (volt 1) stock  20 phase 0 Ti 294 core 500 | their conn 2
+      r32   S -3 conn 2 (volt 1) stock  30 phase 0 Ti 312 core 500 | their conn 3
+      r37   S -3 conn 2 (volt 1) stock  40 phase 0 Ti 296 core 500 | their conn 3
+      r42   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 243 core 500 | their conn 4
+      r47   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 207 core 500 | their conn 4
+      r52   S -3 conn 2 (volt 2) stock  90 phase 0 Ti 211 core 500 | their conn 4
+      judge.window: ti_coll 40 conn_end 2 wealth_end 489 d_core 0 losses 3 lost_value 9 placed_value 88
+  home_clear    diverged from the baseline at rNone behind_from 5     (conn 31) | entrance tiles with an enemy building at r52: 0 | puppet fail+dropped 0.000 of 144
+      r27   S -1 conn 2 (volt 1) stock  20 phase 0 Ti 294 core 500 | their conn 2
+      r32   S -3 conn 2 (volt 1) stock  30 phase 0 Ti 312 core 500 | their conn 3
+      r37   S -3 conn 2 (volt 1) stock  40 phase 0 Ti 296 core 500 | their conn 3
+      r42   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 243 core 500 | their conn 4
+      r47   S -3 conn 2 (volt 2) stock  60 phase 0 Ti 207 core 500 | their conn 4
+      r52   S -3 conn 2 (volt 2) stock  90 phase 0 Ti 211 core 500 | their conn 4
+      judge.window: ti_coll 40 conn_end 2 wealth_end 489 d_core 0 losses 3 lost_value 9 placed_value 88
+====================================================================================================
+G2 Pantheon fano: branch at R = 5, window (R, 30]; server game: turning round 10, per indicator {'conn': 42, 'core': None, 'rate': 16, 'ticum': 16, 'value': 10}
+  none          baseline reproduced through R+25: True (first divergence 31) behind_from 10    (conn 11) | entrance tiles with an enemy building at r30: 3 | puppet fail+dropped 0.000 of 96
+      r5    S  0 conn 0 (volt 0) stock   0 phase 0 Ti 345 core 500 | their conn 0
+      r10   S -1 conn 0 (volt 0) stock   0 phase 0 Ti 330 core 500 | their conn 0
+      r15   S -2 conn 0 (volt 0) stock   0 phase 0 Ti 287 core 500 | their conn 2
+      r20   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 262 core 500 | their conn 2
+      r25   S -1 conn 3 (volt 0) stock   0 phase 0 Ti 134 core 500 | their conn 2
+      r30   S -1 conn 3 (volt 0) stock   0 phase 0 Ti 174 core 500 | their conn 2
+      judge.window: ti_coll 30 conn_end 3 wealth_end 413 d_core 0 losses 9 lost_value 27 placed_value 140
+  home_clear    diverged from the baseline at r12 behind_from 10    (conn 11) | entrance tiles with an enemy building at r30: 2 | puppet fail+dropped 0.062 of 96
+      r5    S  0 conn 0 (volt 0) stock   0 phase 0 Ti 345 core 500 | their conn 0
+      r10   S -1 conn 0 (volt 0) stock   0 phase 0 Ti 330 core 500 | their conn 0
+      r15   S -2 conn 0 (volt 0) stock   0 phase 0 Ti 348 core 500 | their conn 2
+      r20   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 358 core 500 | their conn 2
+      r25   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 291 core 500 | their conn 2
+      r30   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 289 core 500 | their conn 2
+      judge.window: ti_coll 0 conn_end 0 wealth_end 452 d_core 0 losses 7 lost_value 21 placed_value 58
+  local_guard   diverged from the baseline at r10 behind_from 10    (conn 11) | entrance tiles with an enemy building at r30: 0 | puppet fail+dropped 0.115 of 96
+      r5    S  0 conn 0 (volt 0) stock   0 phase 0 Ti 345 core 500 | their conn 0
+      r10   S -1 conn 0 (volt 0) stock   0 phase 0 Ti 330 core 500 | their conn 0
+      r15   S -2 conn 0 (volt 0) stock   0 phase 0 Ti 300 core 500 | their conn 2
+      r20   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 257 core 500 | their conn 2
+      r25   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 252 core 500 | their conn 2
+      r30   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 215 core 500 | their conn 2
+      judge.window: ti_coll 0 conn_end 0 wealth_end 390 d_core 0 losses 3 lost_value 26 placed_value 75
+  audit_noidle  diverged from the baseline at r15 behind_from 10    (conn 11) | entrance tiles with an enemy building at r30: 2 | puppet fail+dropped 0.031 of 96
+      r5    S  0 conn 0 (volt 0) stock   0 phase 0 Ti 345 core 500 | their conn 0
+      r10   S -1 conn 0 (volt 0) stock   0 phase 0 Ti 330 core 500 | their conn 0
+      r15   S -2 conn 0 (volt 0) stock   0 phase 0 Ti 291 core 500 | their conn 2
+      r20   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 297 core 500 | their conn 2
+      r25   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 285 core 500 | their conn 2
+      r30   S -3 conn 0 (volt 0) stock   0 phase 0 Ti 223 core 500 | their conn 2
+      judge.window: ti_coll 0 conn_end 0 wealth_end 375 d_core 0 losses 8 lost_value 51 placed_value 77

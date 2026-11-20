@@ -1,0 +1,87 @@
+{
+ "bounds": {
+  "enemy_core_hit": 202,
+  "fire": 200,
+  "go": 151,
+  "place": 191,
+  "stock140": 174,
+  "stock60": 150,
+  "v_conn": 113
+ },
+ "departures": [
+  [
+   102,
+   "core_hit_early",
+   "core_hit_early"
+  ],
+  [
+   114,
+   "late:v_conn",
+   "v_conn not reached by r113 (bound of plan wins); reached never"
+  ],
+  [
+   151,
+   "late:stock60",
+   "stock60 not reached by r150 (bound of plan wins); reached never"
+  ],
+  [
+   152,
+   "late:go",
+   "go not reached by r151 (bound of plan wins); reached never"
+  ],
+  [
+   175,
+   "late:stock140",
+   "stock140 not reached by r174 (bound of plan wins); reached never"
+  ],
+  [
+   192,
+   "late:place",
+   "place not reached by r191 (bound of plan wins); reached never"
+  ],
+  [
+   201,
+   "late:fire",
+   "fire not reached by r200 (bound of plan wins); reached never"
+  ],
+  [
+   203,
+   "late:enemy_core_hit",
+   "enemy_core_hit not reached by r202 (bound of plan wins); reached never"
+  ]
+ ],
+ "events_not_counted": [],
+ "first_departure": [
+  102,
+  "core_hit_early",
+  "core_hit_early"
+ ],
+ "flags": [],
+ "gid": "02428f79-aeba-46d9-b7fa-62709de9c00e_3",
+ "label": "G3",
+ "map": "dovre",
+ "milestones": {
+  "end": 222,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": null,
+  "place": null,
+  "stock140": null,
+  "stock60": null,
+  "v_conn": null
+ },
+ "n_ref": 6,
+ "opponent": "The Flotte Experience",
+ "turning": 51,
+ "turning_per_indicator": {
+  "conn": 71,
+  "core": 102,
+  "rate": 54,
+  "ticum": 5,
+  "value": 65
+ },
+ "turns": 223,
+ "us": "B",
+ "win_condition": "core_destroyed",
+ "won": false
+}

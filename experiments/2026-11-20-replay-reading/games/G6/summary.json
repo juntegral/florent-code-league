@@ -1,0 +1,75 @@
+{
+ "bounds": {
+  "enemy_core_hit": 148,
+  "fire": 147,
+  "go": 85,
+  "place": 138,
+  "stock140": 75,
+  "stock60": 51,
+  "v_conn": 15
+ },
+ "departures": [
+  [
+   86,
+   "late:go",
+   "go not reached by r85 (bound of plan wins); reached never"
+  ],
+  [
+   139,
+   "late:place",
+   "place not reached by r138 (bound of plan wins); reached never"
+  ],
+  [
+   148,
+   "late:fire",
+   "fire not reached by r147 (bound of plan wins); reached never"
+  ],
+  [
+   149,
+   "late:enemy_core_hit",
+   "enemy_core_hit not reached by r148 (bound of plan wins); reached never"
+  ],
+  [
+   316,
+   "core_hit_early",
+   "core_hit_early"
+  ]
+ ],
+ "events_not_counted": [],
+ "first_departure": [
+  86,
+  "late:go",
+  "go not reached by r85 (bound of plan wins); reached never"
+ ],
+ "flags": [
+  "opening",
+  "staged"
+ ],
+ "gid": "f45a4717-f985-4b39-8ad2-269cc2aee0fc_6",
+ "label": "G6",
+ "map": "heimaey",
+ "milestones": {
+  "end": 521,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": null,
+  "place": null,
+  "stock140": 64,
+  "stock60": 42,
+  "v_conn": 15
+ },
+ "n_ref": 11,
+ "opponent": "Big O",
+ "turning": 5,
+ "turning_per_indicator": {
+  "conn": 31,
+  "core": 398,
+  "rate": 18,
+  "ticum": 18,
+  "value": 75
+ },
+ "turns": 522,
+ "us": "B",
+ "win_condition": "core_destroyed",
+ "won": false
+}

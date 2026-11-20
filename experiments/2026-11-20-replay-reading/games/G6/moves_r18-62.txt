@@ -1,0 +1,313 @@
+G6 Big O heimaey seat B: moves r18..r62 (turning round 5, flags ['opening', 'staged'])
+ROSTER of enemy builders alive before r18 (alias: born round at tile -> now):
+  e1 born r0 at (2, 5) -> now (10, 2) (core-11,-11, d_core 11, d_line 12, d_harv 15); sees: nothing of ours
+  e2 born r1 at (2, 7) -> now (3, 8) (core-18,-5, d_core 18, d_line 14, d_harv 13); sees: nothing of ours
+  e3 born r2 at (2, 5) -> now (4, 7) (core-17,-6, d_core 17, d_line 13, d_harv 12); sees: nothing of ours
+  e4 born r3 at (2, 7) -> now (12, 4) (core-9,-9, d_core 9, d_line 10, d_harv 13); sees: nothing of ours
+  e5 born r4 at (2, 5) -> now (9, 2) (core-12,-11, d_core 12, d_line 13, d_harv 15); sees: nothing of ours
+  e6 born r5 at (2, 7) -> now (13, 6) (core-8,-7, d_core 8, d_line 9, d_harv 11); sees: nothing of ours
+OUR builders: u1 at (17, 16) (core-4,+3); u2 at (24, 7) (core+3,-6); u3 at (14, 12) (core-7,-1); u4 at (14, 14) (core-7,+1)
+OUR line before r18: 13 belts leading to the core, 2 harvesters (2 connected); cut tiles [((17, 17), 1), ((18, 17), 1), ((19, 17), 1), ((20, 17), 1), ((21, 15), 1), ((21, 16), 1)]
+OUR core top-left (21, 13); ENEMY core top-left (3, 5)
+r18
+  THEM e6 moves (13, 6) -> (14, 6) (core-7,-7, d_core 7, d_line 8, d_harv 11)
+       (by e5 standing at (9, 2) (core-12,-11, d_core 12, d_line 13, d_harv 15); sees: nothing of ours)
+  THEM builds conveyor at (9, 3) (core-12,-10, d_core 12, d_line 12, d_harv 14)
+r19
+  THEM e4 moves (13, 4) -> (14, 4) (core-7,-9, d_core 9, d_line 8, d_harv 11)
+  THEM e6 moves (14, 6) -> (15, 6) (core-6,-7, d_core 7, d_line 7, d_harv 10)
+r20
+  THEM e4 moves (14, 4) -> (15, 4) (core-6,-9, d_core 9, d_line 7, d_harv 10)
+  THEM e6 moves (15, 6) -> (16, 6) (core-5,-7, d_core 7, d_line 6, d_harv 9)
+       (by e1 standing at (10, 4) (core-11,-9, d_core 11, d_line 11, d_harv 13); sees: nothing of ours)
+  THEM builds conveyor at (9, 4) (core-12,-9, d_core 12, d_line 12, d_harv 13)
+r21
+  THEM e4 moves (15, 4) -> (15, 3) (core-6,-10, d_core 10, d_line 7, d_harv 10)
+  THEM e6 moves (16, 6) -> (16, 7) (core-5,-6, d_core 6, d_line 6, d_harv 9)
+       (by e5 standing at (9, 4) (core-12,-9, d_core 12, d_line 12, d_harv 13); sees: nothing of ours)
+  THEM builds conveyor at (9, 5) (core-12,-8, d_core 12, d_line 12, d_harv 12)
+r22
+  THEM e4 moves (15, 3) -> (16, 3) (core-5,-10, d_core 10, d_line 6, d_harv 9)
+  THEM e6 moves (16, 7) -> (16, 8) (core-5,-5, d_core 5, d_line 6, d_harv 9)
+r23
+  THEM e4 moves (16, 3) -> (17, 3) (core-4,-10, d_core 10, d_line 6, d_harv 8)
+  THEM e6 moves (16, 8) -> (17, 8) (core-4,-5, d_core 5, d_line 5, d_harv 8)
+       (by e1 standing at (9, 5) (core-12,-8, d_core 12, d_line 12, d_harv 12); sees: nothing of ours)
+  THEM builds conveyor at (8, 5) (core-13,-8, d_core 13, d_line 12, d_harv 12)
+r24
+  THEM e4 moves (17, 3) -> (17, 2) (core-4,-11, d_core 11, d_line 7, d_harv 8)
+  THEM e6 moves (17, 8) -> (18, 8) (core-3,-5, d_core 5, d_line 4, d_harv 7)
+       (by e2 standing at (7, 6) (core-14,-7, d_core 14, d_line 11, d_harv 11); sees: nothing of ours)
+  THEM builds conveyor at (7, 5) (core-14,-8, d_core 14, d_line 12, d_harv 12)
+r25
+  THEM e4 moves (17, 2) -> (18, 2) (core-3,-11, d_core 11, d_line 7, d_harv 7)
+  THEM e6 moves (18, 8) -> (19, 8) (core-2,-5, d_core 5, d_line 3, d_harv 6)
+       (by e3 standing at (6, 6) (core-15,-7, d_core 15, d_line 11, d_harv 11); sees: nothing of ours)
+  THEM builds conveyor at (6, 5) (core-15,-8, d_core 15, d_line 12, d_harv 12)
+r26
+  THEM e6 moves (19, 8) -> (20, 8) (core-1,-5, d_core 5, d_line 2, d_harv 5)
+       (by e4 standing at (18, 2) (core-3,-11, d_core 11, d_line 7, d_harv 7); sees: nothing of ours)
+  THEM builds barrier at (19, 2) (core-2,-11, d_core 11, d_line 7, d_harv 7)
+       (by e5 standing at (6, 5) (core-15,-8, d_core 15, d_line 12, d_harv 12); sees: nothing of ours)
+  THEM builds conveyor at (5, 5) (core-16,-8, d_core 16, d_line 12, d_harv 12)
+  -> their connected harvesters 1 -> 2
+r27
+  THEM e4 moves (18, 2) -> (18, 1) (core-3,-12, d_core 12, d_line 8, d_harv 8)
+  THEM e6 moves (20, 8) -> (21, 8) (core+0,-5, d_core 5, d_line 1, d_harv 4)
+r28
+  THEM e4 moves (18, 1) -> (19, 1) (core-2,-12, d_core 12, d_line 8, d_harv 8)
+  THEM e6 moves (21, 8) -> (22, 8) (core+1,-5, d_core 5, d_line 1, d_harv 3)
+r29
+  THEM e4 moves (19, 1) -> (20, 1) (core-1,-12, d_core 12, d_line 8, d_harv 8)
+  US   builds conveyor at (23, 8) (core+2,-5)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r30
+  THEM e2 moves (8, 8) -> (8, 9) (core-13,-4, d_core 13, d_line 9, d_harv 8)
+       (by e4 standing at (20, 1) (core-1,-12, d_core 12, d_line 7, d_harv 8); sees: nothing of ours)
+  THEM builds barrier at (20, 2) (core-1,-11, d_core 11, d_line 6, d_harv 7)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r31
+  THEM e2 moves (8, 9) -> (8, 10) (core-13,-3, d_core 13, d_line 9, d_harv 8)
+  THEM e4 moves (20, 1) -> (21, 1) (core+0,-12, d_core 12, d_line 7, d_harv 8)
+       (by e1 standing at (9, 2) (core-12,-11, d_core 12, d_line 13, d_harv 15); sees: nothing of ours)
+  THEM builds conveyor at (10, 2) (core-11,-11, d_core 11, d_line 12, d_harv 15)
+  US   builds conveyor at (23, 7) (core+2,-6)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+  -> their connected harvesters 2 -> 3
+r32
+  THEM e2 moves (8, 10) -> (8, 11) (core-13,-2, d_core 13, d_line 9, d_harv 8)
+       (by e4 standing at (21, 1) (core+0,-12, d_core 12, d_line 6, d_harv 8); sees: nothing of ours)
+  THEM builds barrier at (21, 2) (core+0,-11, d_core 11, d_line 5, d_harv 7)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+  [our builders: u1 (18, 13) d_ecore 14; u2 (24, 6) d_ecore 20; u3 (20, 13) d_ecore 16; u4 (8, 15) d_ecore 9]
+r33
+  THEM e2 moves (8, 11) -> (9, 11) (core-12,-2, d_core 12, d_line 8, d_harv 7)
+  THEM e4 moves (21, 1) -> (22, 1) (core+1,-12, d_core 12, d_line 6, d_harv 8)
+  US   builds conveyor at (23, 6) (core+2,-7)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r34
+  THEM e2 moves (9, 11) -> (9, 12) (core-12,-1, d_core 12, d_line 8, d_harv 7)
+  THEM e3 moves (7, 11) -> (8, 11) (core-13,-2, d_core 13, d_line 9, d_harv 8)
+       (by e4 standing at (22, 1) (core+1,-12, d_core 12, d_line 5, d_harv 8); sees: nothing of ours)
+  THEM builds barrier at (23, 1) (core+2,-12, d_core 12, d_line 5, d_harv 8)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r35
+  THEM e2 moves (9, 12) -> (10, 12) (core-11,-1, d_core 11, d_line 7, d_harv 6)
+  THEM e3 moves (8, 11) -> (9, 11) (core-12,-2, d_core 12, d_line 8, d_harv 7)
+  THEM e4 moves (22, 1) -> (22, 2) (core+1,-11, d_core 11, d_line 4, d_harv 7)
+  US   builds conveyor at (23, 5) (core+2,-8)
+  US   builds conveyor at (20, 16) (core-1,+3)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r36
+  THEM e2 moves (10, 12) -> (10, 13) (core-11,+0, d_core 11, d_line 7, d_harv 6)
+  THEM e3 moves (9, 11) -> (9, 12) (core-12,-1, d_core 12, d_line 8, d_harv 7)
+  THEM e4 moves (22, 2) -> (23, 2) (core+2,-11, d_core 11, d_line 3, d_harv 7)
+  THEM e5 moves (12, 7) -> (13, 7) (core-8,-6, d_core 8, d_line 8, d_harv 10)
+       (by e1 standing at (11, 0) (core-10,-13, d_core 13, d_line 11, d_harv 14); sees: nothing of ours)
+  THEM builds harvester at (12, 0) (core-9,-13, d_core 13, d_line 10, d_harv 13)
+  US   builds conveyor at (17, 16) (core-4,+3)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r37
+  THEM e2 moves (10, 13) -> (11, 13) (core-10,+0, d_core 10, d_line 6, d_harv 5)
+  THEM e3 moves (9, 12) -> (9, 11) (core-12,-2, d_core 12, d_line 8, d_harv 7)
+  THEM e4 moves (23, 2) -> (23, 3) (core+2,-10, d_core 10, d_line 2, d_harv 6)
+  THEM e5 moves (13, 7) -> (13, 6) (core-8,-7, d_core 8, d_line 9, d_harv 11)
+  US   builds conveyor at (23, 4) (core+2,-9)
+  US   builds conveyor at (19, 16) (core-2,+3)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+r38
+  THEM e2 moves (11, 13) -> (11, 14) (core-10,+1, d_core 10, d_line 6, d_harv 5)
+  THEM e3 moves (9, 11) -> (9, 12) (core-12,-1, d_core 12, d_line 8, d_harv 7)
+  THEM e4 moves (23, 3) -> (23, 4) (core+2,-9, d_core 9, d_line 0, d_harv 5)
+  THEM e5 moves (13, 6) -> (14, 6) (core-7,-7, d_core 7, d_line 8, d_harv 11)
+       (by e1 standing at (11, 1) (core-10,-12, d_core 12, d_line 11, d_harv 14); sees: nothing of ours)
+  THEM builds conveyor at (12, 1) (core-9,-12, d_core 12, d_line 10, d_harv 13)
+  US   builds conveyor at (16, 16) (core-5,+3)
+  US   loses conveyor  at (22, 9) (core+1,-4)
+  THEM e6 at (22, 8) attacks (22, 9) (core+1,-4, d_core 4, d_line 0, d_harv 3): conveyor
+  -> our connected harvesters 2 -> 1
+r39
+  THEM e3 moves (9, 12) -> (9, 13) (core-12,+0, d_core 12, d_line 7, d_harv 7)
+  THEM e5 moves (14, 6) -> (15, 6) (core-6,-7, d_core 7, d_line 7, d_harv 10)
+  US   builds conveyor at (23, 3) (core+2,-10)
+  US   builds conveyor at (18, 16) (core-3,+3)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 4): conveyor
+r40
+  THEM e2 moves (11, 14) -> (11, 13) (core-10,+0, d_core 10, d_line 5, d_harv 5)
+  THEM e3 moves (9, 13) -> (9, 12) (core-12,-1, d_core 12, d_line 7, d_harv 7)
+  THEM e5 moves (15, 6) -> (16, 6) (core-5,-7, d_core 7, d_line 6, d_harv 9)
+       (by e1 standing at (12, 1) (core-9,-12, d_core 12, d_line 10, d_harv 13); sees: nothing of ours)
+  THEM builds conveyor at (12, 2) (core-9,-11, d_core 11, d_line 10, d_harv 13)
+  US   builds conveyor at (15, 16) (core-6,+3)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 4): conveyor
+       (by e6 standing at (22, 8) (core+1,-5, d_core 5, d_line 2, d_harv 3); sees: conveyor 10, harvester 1)
+  THEM builds barrier at (22, 9) (core+1,-4, d_core 4, d_line 1, d_harv 3)
+r41
+  THEM e2 moves (11, 13) -> (12, 13) (core-9,+0, d_core 9, d_line 3, d_harv 4)
+  THEM e3 moves (9, 12) -> (9, 11) (core-12,-2, d_core 12, d_line 6, d_harv 7)
+  THEM e5 moves (16, 6) -> (16, 7) (core-5,-6, d_core 6, d_line 6, d_harv 9)
+  US   builds conveyor at (22, 3) (core+1,-10)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 4): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r42
+  THEM e2 moves (12, 13) -> (12, 12) (core-9,-1, d_core 9, d_line 4, d_harv 5)
+  THEM e3 moves (9, 11) -> (8, 11) (core-13,-2, d_core 13, d_line 7, d_harv 8)
+  THEM e5 moves (16, 7) -> (16, 8) (core-5,-5, d_core 5, d_line 6, d_harv 9)
+       (by e1 standing at (12, 2) (core-9,-11, d_core 11, d_line 10, d_harv 13); sees: nothing of ours)
+  THEM builds conveyor at (11, 2) (core-10,-11, d_core 11, d_line 11, d_harv 14)
+  US   builds harvester at (15, 17) (core-6,+4)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 4): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+  -> our connected harvesters 1 -> 2
+  -> their connected harvesters 3 -> 4
+r43
+  THEM e2 moves (12, 12) -> (13, 12) (core-8,-1, d_core 8, d_line 4, d_harv 5)
+  THEM e3 moves (8, 11) -> (8, 10) (core-13,-3, d_core 13, d_line 7, d_harv 7)
+  THEM e5 moves (16, 8) -> (17, 8) (core-4,-5, d_core 5, d_line 5, d_harv 8)
+  US   builds harvester at (22, 2) (core+1,-11)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 4): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r44
+  THEM e1 moves (13, 2) -> (14, 2) (core-7,-11, d_core 11, d_line 8, d_harv 8)
+  THEM e2 moves (13, 12) -> (13, 11) (core-8,-2, d_core 8, d_line 5, d_harv 6)
+  THEM e3 moves (8, 10) -> (7, 10) (core-14,-3, d_core 14, d_line 8, d_harv 8)
+  THEM e5 moves (17, 8) -> (17, 9) (core-4,-4, d_core 4, d_line 5, d_harv 7)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r45
+  THEM e1 moves (14, 2) -> (15, 2) (core-6,-11, d_core 11, d_line 8, d_harv 7)
+  THEM e2 moves (13, 11) -> (14, 11) (core-7,-2, d_core 7, d_line 5, d_harv 6)
+  THEM e3 moves (7, 10) -> (6, 10) (core-15,-3, d_core 15, d_line 9, d_harv 9)
+  THEM e5 moves (17, 9) -> (17, 10) (core-4,-3, d_core 4, d_line 5, d_harv 7)
+  US   builds conveyor at (14, 16) (core-7,+3)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r46
+  THEM e1 moves (15, 2) -> (15, 3) (core-6,-10, d_core 10, d_line 7, d_harv 7)
+  THEM e2 moves (14, 11) -> (14, 10) (core-7,-3, d_core 7, d_line 6, d_harv 7)
+  THEM e3 moves (6, 10) -> (5, 10) (core-16,-3, d_core 16, d_line 9, d_harv 10)
+  THEM e5 moves (17, 10) -> (17, 11) (core-4,-2, d_core 4, d_line 4, d_harv 6)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r47
+  THEM e1 moves (15, 3) -> (16, 3) (core-5,-10, d_core 10, d_line 7, d_harv 6)
+  THEM e2 moves (14, 10) -> (15, 10) (core-6,-3, d_core 6, d_line 6, d_harv 7)
+  THEM e5 moves (17, 11) -> (17, 12) (core-4,-1, d_core 4, d_line 4, d_harv 5)
+  US   builds conveyor at (14, 17) (core-7,+4)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r48
+  THEM e1 moves (16, 3) -> (17, 3) (core-4,-10, d_core 10, d_line 7, d_harv 5)
+  THEM e2 moves (15, 10) -> (16, 10) (core-5,-3, d_core 5, d_line 5, d_harv 7)
+  THEM e5 moves (17, 12) -> (16, 12) (core-5,-1, d_core 5, d_line 4, d_harv 5)
+  US   loses conveyor  at (23, 5) (core+2,-8)
+  THEM e4 at (23, 4) attacks (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3): conveyor
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+  [our builders: u1 (17, 13) d_ecore 13; u2 (24, 0) d_ecore 20; u3 (14, 17) d_ecore 11; u4 (15, 10) d_ecore 11]
+r49
+  THEM e1 moves (17, 3) -> (17, 2) (core-4,-11, d_core 11, d_line 8, d_harv 5)
+  THEM e2 moves (16, 10) -> (17, 10) (core-4,-3, d_core 4, d_line 5, d_harv 7)
+  THEM e5 moves (16, 12) -> (16, 13) (core-5,+0, d_core 5, d_line 3, d_harv 4)
+  US   builds conveyor at (13, 17) (core-8,+4)
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r50
+  THEM e1 moves (17, 2) -> (18, 2) (core-3,-11, d_core 11, d_line 8, d_harv 4)
+  THEM e2 moves (17, 10) -> (18, 10) (core-3,-3, d_core 3, d_line 4, d_harv 7)
+  THEM e5 moves (16, 13) -> (16, 14) (core-5,+1, d_core 5, d_line 2, d_harv 3)
+       (by e4 standing at (23, 4) (core+2,-9, d_core 9, d_line 6, d_harv 2); sees: builder_bot 1, conveyor 6, harvester 1)
+  THEM builds barrier at (23, 5) (core+2,-8, d_core 8, d_line 5, d_harv 3)
+  US   loses conveyor  at (23, 8) (core+2,-5)
+  THEM e6 at (22, 8) attacks (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2): conveyor
+r51
+  THEM e1 moves (18, 2) -> (18, 1) (core-3,-12, d_core 12, d_line 9, d_harv 4)
+  THEM e2 moves (18, 10) -> (18, 11) (core-3,-2, d_core 3, d_line 4, d_harv 6)
+  THEM e5 moves (16, 14) -> (16, 15) (core-5,+2, d_core 5, d_line 1, d_harv 2)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+r52
+  THEM e1 moves (18, 1) -> (19, 1) (core-2,-12, d_core 12, d_line 9, d_harv 3)
+  THEM e2 moves (18, 11) -> (18, 12) (core-3,-1, d_core 3, d_line 3, d_harv 5)
+  THEM e5 moves (16, 15) -> (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+       (by e6 standing at (22, 8) (core+1,-5, d_core 5, d_line 2, d_harv 3); sees: conveyor 8, harvester 1)
+  THEM builds barrier at (23, 8) (core+2,-5, d_core 5, d_line 2, d_harv 2)
+r53
+  THEM e1 moves (19, 1) -> (20, 1) (core-1,-12, d_core 12, d_line 9, d_harv 2)
+  THEM e2 moves (18, 12) -> (18, 13) (core-3,+0, d_core 3, d_line 3, d_harv 4)
+  THEM e5 moves (16, 16) -> (17, 16) (core-4,+3, d_core 4, d_line 0, d_harv 1)
+  THEM e6 moves (22, 8) -> (21, 8) (core+0,-5, d_core 5, d_line 2, d_harv 4)
+  US   builds conveyor at (17, 18) (core-4,+5)
+  US   builds conveyor at (23, 2) (core+2,-11)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+r54
+  THEM e1 moves (20, 1) -> (21, 1) (core+0,-12, d_core 12, d_line 9, d_harv 1)
+  THEM e2 moves (18, 13) -> (18, 14) (core-3,+1, d_core 3, d_line 2, d_harv 3)
+  THEM e5 moves (17, 16) -> (17, 17) (core-4,+4, d_core 4, d_line 0, d_harv 1)
+  THEM e6 moves (21, 8) -> (21, 9) (core+0,-4, d_core 4, d_line 1, d_harv 4)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+r55
+  THEM e2 moves (18, 14) -> (18, 15) (core-3,+2, d_core 3, d_line 1, d_harv 2)
+  THEM e5 moves (17, 17) -> (17, 16) (core-4,+3, d_core 4, d_line 0, d_harv 1)
+  THEM e6 moves (21, 9) -> (21, 10) (core+0,-3, d_core 3, d_line 1, d_harv 4)
+       (by e1 standing at (21, 1) (core+0,-12, d_core 12, d_line 9, d_harv 1); sees: builder_bot 1, conveyor 4, harvester 1)
+  THEM builds conveyor at (22, 1) (core+1,-12, d_core 12, d_line 9, d_harv 1)
+  US   builds harvester at (16, 18) (core-5,+5)
+  US   builds conveyor at (24, 2) (core+3,-11)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  -> our connected harvesters 2 -> 3
+r56
+  THEM e1 moves (21, 1) -> (22, 1) (core+1,-12, d_core 12, d_line 9, d_harv 1)
+  THEM e2 moves (18, 15) -> (18, 16) (core-3,+3, d_core 3, d_line 0, d_harv 2)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r57
+  THEM e2 moves (18, 16) -> (18, 17) (core-3,+4, d_core 3, d_line 0, d_harv 2)
+       (by e1 standing at (22, 1) (core+1,-12, d_core 12, d_line 9, d_harv 1); sees: builder_bot 1, conveyor 5, harvester 1)
+  THEM builds conveyor at (21, 1) (core+0,-12, d_core 12, d_line 9, d_harv 1)
+  US   builds harvester at (24, 1) (core+3,-12)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  US   builds conveyor at (22, 8) (core+1,-5)
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r58
+  THEM e1 moves (22, 1) -> (21, 1) (core+0,-12, d_core 12, d_line 9, d_harv 1)
+  THEM e2 moves (18, 17) -> (18, 16) (core-3,+3, d_core 3, d_line 0, d_harv 2)
+  THEM e3 moves (5, 8) -> (6, 8) (core-15,-5, d_core 15, d_line 8, d_harv 9)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r59
+  THEM e2 moves (18, 16) -> (18, 15) (core-3,+2, d_core 3, d_line 1, d_harv 2)
+  THEM e3 moves (6, 8) -> (7, 8) (core-14,-5, d_core 14, d_line 8, d_harv 9)
+       (by e1 standing at (21, 1) (core+0,-12, d_core 12, d_line 9, d_harv 1); sees: builder_bot 1, conveyor 5, harvester 2)
+  THEM builds conveyor at (20, 1) (core-1,-12, d_core 12, d_line 9, d_harv 2)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  US   builds conveyor at (21, 8) (core+0,-5)
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r60
+  THEM e1 moves (21, 1) -> (20, 1) (core-1,-12, d_core 12, d_line 9, d_harv 2)
+  THEM e2 moves (18, 15) -> (17, 15) (core-4,+2, d_core 4, d_line 1, d_harv 2)
+  THEM e3 moves (7, 8) -> (8, 8) (core-13,-5, d_core 13, d_line 8, d_harv 9)
+  US   builds conveyor at (22, 15) (core+1,+2)
+  US   loses conveyor  at (23, 3) (core+2,-10)
+  THEM e4 at (23, 4) attacks (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1): conveyor
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r61
+  THEM e2 moves (17, 15) -> (16, 15) (core-5,+2, d_core 5, d_line 1, d_harv 2)
+  THEM e3 moves (8, 8) -> (9, 8) (core-12,-5, d_core 12, d_line 8, d_harv 9)
+       (by e1 standing at (20, 1) (core-1,-12, d_core 12, d_line 9, d_harv 2); sees: conveyor 4, harvester 2)
+  THEM builds conveyor at (19, 1) (core-2,-12, d_core 12, d_line 9, d_harv 3)
+  US   builds conveyor at (20, 8) (core-1,-5)
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor
+r62
+  THEM e1 moves (20, 1) -> (19, 1) (core-2,-12, d_core 12, d_line 9, d_harv 3)
+  THEM e3 moves (9, 8) -> (10, 8) (core-11,-5, d_core 11, d_line 8, d_harv 9)
+  THEM e2 at (16, 15) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  US   builds conveyor at (22, 16) (core+1,+3)
+       (by e4 standing at (23, 4) (core+2,-9, d_core 9, d_line 6, d_harv 2); sees: builder_bot 2, conveyor 8, harvester 2)
+  THEM builds barrier at (23, 3) (core+2,-10, d_core 10, d_line 7, d_harv 1)
+  THEM e5 at (17, 16) attacks (16, 16) (core-5,+3, d_core 5, d_line 0, d_harv 1): conveyor
+  THEM e6 at (21, 10) attacks (22, 10) (core+1,-3, d_core 3, d_line 0, d_harv 3): conveyor

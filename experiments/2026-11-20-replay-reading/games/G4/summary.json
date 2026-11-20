@@ -1,0 +1,59 @@
+{
+ "bounds": {
+  "enemy_core_hit": 232,
+  "fire": 231,
+  "go": 161,
+  "place": 222,
+  "stock140": 180,
+  "stock60": 160,
+  "v_conn": 115
+ },
+ "departures": [
+  [
+   153,
+   "core_hit_early",
+   "core_hit_early"
+  ]
+ ],
+ "events_not_counted": [
+  [
+   106,
+   "volt_cut"
+  ]
+ ],
+ "first_departure": [
+  153,
+  "core_hit_early",
+  "core_hit_early"
+ ],
+ "flags": [
+  "staged"
+ ],
+ "gid": "02428f79-aeba-46d9-b7fa-62709de9c00e_4",
+ "label": "G4",
+ "map": "hallands",
+ "milestones": {
+  "end": 165,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": 107,
+  "place": null,
+  "stock140": null,
+  "stock60": 106,
+  "v_conn": 70
+ },
+ "n_ref": 12,
+ "opponent": "The Flotte Experience",
+ "turning": 106,
+ "turning_per_indicator": {
+  "conn": 106,
+  "core": 153,
+  "rate": 26,
+  "ticum": 26,
+  "value": 152
+ },
+ "turns": 166,
+ "us": "B",
+ "win_condition": "core_destroyed",
+ "won": false
+}

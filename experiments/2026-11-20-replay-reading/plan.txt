@@ -1,0 +1,39 @@
+$ python3 -I experiments/2026-11-20-replay-reading/plan.py
+G1 Pantheon senja: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-32 volt<60      [phase 0 stock 50 Ti 151 need_ti 343 (gate 343) scale 2.32 squad 0 arrived 0 built 0 alarm 0]
+   r35-44 ti/cands     [phase 0 stock 88 Ti 201 need_ti 365 (gate 365) scale 2.47 squad 0 arrived 0 built 0 alarm 0]
+   r45-118 no-arrival   [phase 1 stock 452 Ti 251 need_ti 378 (gate 378) scale 2.58 squad 3 arrived 0 built 0 alarm 0]
+   r119-218 ti<gate      [phase 1 stock 802 Ti 295 need_ti 431 (gate 420) scale 2.99 squad 3 arrived 3 built 0 alarm 1]
+   alarm on: 45 rounds in 1 spans, first r174
+G2 Pantheon fano: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-999 volt<60      [phase 0 stock 0 Ti 1612 need_ti 290 (gate 290) scale 1.92 squad 0 arrived 0 built 0 alarm 1]
+   alarm on: 744 rounds in 1 spans, first r256
+G3 The Flotte Experience dovre: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-222 volt<60      [phase 0 stock 0 Ti 24 need_ti 431 (gate 420) scale 2.97 squad 0 arrived 0 built 0 alarm 1]
+   alarm on: 121 rounds in 1 spans, first r102
+G4 The Flotte Experience hallands: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-105 volt<60      [phase 0 stock 50 Ti 228 need_ti 422 (gate 420) scale 2.90 squad 0 arrived 0 built 0 alarm 0]
+   r107-126 no-arrival   [phase 1 stock 46 Ti 120 need_ti 449 (gate 420) scale 3.11 squad 3 arrived 0 built 0 alarm 0]
+   r127-165 wait-arrival [phase 1 stock 26 Ti 43 need_ti 431 (gate 420) scale 2.98 squad 3 arrived 2 built 0 alarm 1]
+   alarm on: 12 rounds in 1 spans, first r154
+G5 Lorem Ipsum tjorn: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-152 volt<60      [phase 0 stock 4 Ti 41 need_ti 370 (gate 370) scale 2.53 squad 0 arrived 0 built 0 alarm 1]
+   alarm on: 29 rounds in 1 spans, first r124
+G6 Big O heimaey: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-41 volt<60      [phase 0 stock 50 Ti 286 need_ti 321 (gate 321) scale 2.15 squad 0 arrived 0 built 0 alarm 0]
+   r42-521 ti/cands     [phase 0 stock 158 Ti 202 need_ti 405 (gate 405) scale 2.79 squad 0 arrived 0 built 0 alarm 1]
+   alarm on: 286 rounds in 3 spans, first r106
+G7 5m senja: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-23 volt<60      [phase 0 stock 50 Ti 93 need_ti 339 (gate 339) scale 2.28 squad 0 arrived 0 built 0 alarm 0]
+   r24-37 ti/cands     [phase 0 stock 120 Ti 187 need_ti 348 (gate 348) scale 2.34 squad 0 arrived 0 built 0 alarm 0]
+   r38-87 no-arrival   [phase 1 stock 360 Ti 497 need_ti 422 (gate 420) scale 2.92 squad 3 arrived 0 built 0 alarm 0]
+   r88-98 wait-arrival [phase 1 stock 420 Ti 649 need_ti 431 (gate 420) scale 2.98 squad 3 arrived 1 built 0 alarm 0]
+   r99-131 -            [phase 3 stock 385 Ti 134 need_ti 581 (gate 420) scale 4.13 squad 3 arrived 2 built 7 alarm 0]
+   alarm on: 0 rounds in 0 spans, first rNone
+G8 Big O heimaey: blocking reason by span (r_from-r_to reason [phase, stock, Ti, need_ti, squad/arrived at the span's end])
+   r0-41 volt<60      [phase 0 stock 50 Ti 286 need_ti 321 (gate 321) scale 2.16 squad 0 arrived 0 built 0 alarm 0]
+   r44-51 no-arrival   [phase 1 stock 80 Ti 220 need_ti 356 (gate 356) scale 2.40 squad 3 arrived 0 built 0 alarm 0]
+   r52-104 wait-arrival [phase 1 stock 340 Ti 318 need_ti 387 (gate 387) scale 2.65 squad 3 arrived 2 built 0 alarm 0]
+   r105-111 ti<gate      [phase 1 stock 370 Ti 378 need_ti 387 (gate 387) scale 2.65 squad 3 arrived 2 built 0 alarm 0]
+   r113-135 -            [phase 3 stock 340 Ti 30 need_ti 541 (gate 420) scale 3.82 squad 3 arrived 2 built 5 alarm 1]
+   alarm on: 14 rounds in 1 spans, first r122

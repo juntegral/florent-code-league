@@ -1,0 +1,25 @@
+$ python3 -I experiments/2026-11-20-replay-reading/detect_tables.py
+weak four, losses                  HOME_CUT  90/97  ( 93%) | cut before stock60  69/97  ( 71%) | cut before GO  79/97  ( 81%) | STARVED  63/97  ( 65%) | RING_CLOSED  41/97  ( 42%) | TI_STALL  25/97  ( 26%) | NO_ANSWER  67/97  ( 69%)
+weak four, losses, not read (91)   HOME_CUT  84/91  ( 92%) | cut before stock60  65/91  ( 71%) | cut before GO  73/91  ( 80%) | STARVED  59/91  ( 65%) | RING_CLOSED  38/91  ( 42%) | TI_STALL  23/91  ( 25%) | NO_ANSWER  63/91  ( 69%)
+weak four, wins                    HOME_CUT  18/23  ( 78%) | cut before stock60   7/23  ( 30%) | cut before GO  10/23  ( 43%) | STARVED   4/23  ( 17%) | RING_CLOSED   4/23  ( 17%) | TI_STALL   5/23  ( 22%) | NO_ANSWER  13/23  ( 57%)
+5m + Leviathan, losses             HOME_CUT   8/12  ( 67%) | cut before stock60   4/12  ( 33%) | cut before GO   4/12  ( 33%) | STARVED  10/12  ( 83%) | RING_CLOSED   4/12  ( 33%) | TI_STALL   1/12  (  8%) | NO_ANSWER   5/12  ( 42%)
+5m + Leviathan, wins               HOME_CUT  12/48  ( 25%) | cut before stock60   1/48  (  2%) | cut before GO   2/48  (  4%) | STARVED   0/48  (  0%) | RING_CLOSED   0/48  (  0%) | TI_STALL  10/48  ( 21%) | NO_ANSWER   5/48  ( 10%)
+
+win rate by where the first cut falls (all 180 combat games of version 5, band):
+  no HOME_CUT before FIRE                    games  52 won  41 ( 79%) | weak four only: games  12 won   5
+  HOME_CUT at or after GO                    games  33 won  18 ( 55%) | weak four only: games  19 won   8
+  HOME_CUT before GO, at or after stock60    games  14 won   4 ( 29%) | weak four only: games  13 won   3
+  HOME_CUT before stock60                    games  81 won   8 ( 10%) | weak four only: games  76 won   7
+
+plan end by cut timing, weak-four losses:
+  no stock60       49 losses: HOME_CUT 49, cut before stock60 49, STARVED 33, TI_STALL  0, median stall_ti 0
+  stock60, no GO   11 losses: HOME_CUT 10, cut before stock60  9, STARVED  9, TI_STALL  9, median stall_ti 97
+  GO, no PLACE     30 losses: HOME_CUT 26, cut before stock60  8, STARVED 17, TI_STALL 13, median stall_ti 41
+  PLACE/FIRE        7 losses: HOME_CUT  5, cut before stock60  3, STARVED  4, TI_STALL  3, median stall_ti 33
+
+the weak-four losses with none of HOME_CUT / ENTRANCE_BLOCKED / TI_STALL:
+  02428f79 The Flotte Experience tjorn core_destroyed rounds 110 tags CORE_RUSHED,NO_STRIKE first_touch 82 plan GO, no PLACE
+  02428f79 The Flotte Experience heimaey core_destroyed rounds 142 tags CORE_RUSHED,NO_STRIKE first_touch 33 plan GO, no PLACE
+  6f6b7407 The Flotte Experience senja core_destroyed rounds 93 tags CORE_RUSHED,NO_STRIKE first_touch 76 plan GO, no PLACE
+  82ae578a The Flotte Experience senja core_destroyed rounds 103 tags CORE_RUSHED,NO_STRIKE first_touch 77 plan PLACE/FIRE
+  82ae578a The Flotte Experience heimaey core_destroyed rounds 132 tags CORE_RUSHED,NO_STRIKE first_touch 33 plan GO, no PLACE

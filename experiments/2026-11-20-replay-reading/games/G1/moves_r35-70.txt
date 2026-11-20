@@ -1,0 +1,201 @@
+G1 Pantheon senja seat A: moves r35..r70 (turning round 65, flags ['staged'])
+ROSTER of enemy builders alive before r35 (alias: born round at tile -> now):
+  e1 born r0 at (17, 20) -> now (20, 18) (core+2,+15, d_core 14, d_line 11, d_harv 11); sees: nothing of ours
+  e2 born r1 at (19, 20) -> now (24, 18) (core+6,+15, d_core 14, d_line 11, d_harv 11); sees: nothing of ours
+  e3 born r2 at (20, 21) -> now (25, 10) (core+7,+7, d_core 6, d_line 3, d_harv 3); sees: builder_bot 1, conveyor 2, gunner 1, harvester 1
+  e4 born r3 at (19, 23) -> now (19, 23) (core+1,+20, d_core 19, d_line 16, d_harv 16); sees: nothing of ours
+  enemy turrets standing: spike (20, 23) (core+2,+20, d_core 19, d_line 16, d_harv 16); spike (17, 20) (core-1,+17, d_core 16, d_line 13, d_harv 13); spike (23, 8) (core+5,+5, d_core 4, d_line 1, d_harv 1); spike (17, 23) (core-1,+20, d_core 19, d_line 16, d_harv 16)
+OUR builders: u1 at (10, 2) (core-8,-1); u2 at (17, 2) (core-1,-1); u3 at (22, 5) (core+4,+2); u4 at (24, 6) (core+6,+3)
+OUR line before r35: 28 belts leading to the core, 5 harvesters (5 connected); cut tiles [((18, 5), 3), ((16, 5), 2), ((17, 5), 2), ((19, 1), 2), ((19, 2), 2), ((20, 1), 2)]
+OUR core top-left (18, 3); ENEMY core top-left (18, 21)
+r35
+  THEM e3 moves (25, 10) -> (25, 9) (core+7,+6, d_core 6, d_line 3, d_harv 2)
+       (by e2 standing at (24, 18) (core+6,+15, d_core 14, d_line 11, d_harv 11); sees: nothing of ours)
+  THEM builds conveyor at (24, 19) (core+6,+16, d_core 15, d_line 12, d_harv 12)
+  US   gunner at (25, 6) fires: (23, 8) spike
+  -> their connected harvesters 2 -> 3
+r36
+  THEM e3 moves (25, 9) -> (25, 8) (core+7,+5, d_core 6, d_line 2, d_harv 2)
+  US   builds conveyor at (24, 6) (core+6,+3)
+  US   loses conveyor  at (22, 7) (core+4,+4)
+  THEM spike at (23, 8) (core+5,+5, d_core 4, d_line 1, d_harv 1) fires: (22, 7) conveyor; (23, 7) harvester
+  US   gunner at (25, 6) fires: (23, 8) spike
+  -> our connected harvesters 5 -> 4
+r37
+  THEM e3 moves (25, 8) -> (25, 7) (core+7,+4, d_core 6, d_line 2, d_harv 2)
+  US   gunner at (25, 6) fires: (23, 8) spike
+r38
+       (by e3 standing at (25, 7) (core+7,+4, d_core 6, d_line 2, d_harv 2); sees: builder_bot 1, conveyor 7, gunner 1, harvester 1)
+  THEM builds spike at (24, 7) (core+6,+4, d_core 5, d_line 2, d_harv 1) | in its reach: harvester(23, 7)
+  US   gunner at (25, 6) fires: (24, 7) nothing of that side
+r39
+  THEM e2 moves (25, 16) -> (25, 15) (core+7,+12, d_core 11, d_line 8, d_harv 8)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   loses harvester  at (23, 7) (core+5,+4)
+  US   gunner at (25, 6) fires: (24, 7) spike
+  THEM spike at (24, 7) (core+6,+4, d_core 5, d_line 2, d_harv 1) fires: (23, 6) conveyor; (24, 6) conveyor+builder u4; (25, 6) gunner; (23, 7) harvester
+r40
+  THEM e2 moves (25, 15) -> (25, 14) (core+7,+11, d_core 10, d_line 7, d_harv 10)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r41
+  THEM e2 moves (25, 14) -> (24, 14) (core+6,+11, d_core 10, d_line 7, d_harv 9)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r42
+  THEM e2 moves (24, 14) -> (23, 14) (core+5,+11, d_core 10, d_line 7, d_harv 9)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r43
+  THEM e2 moves (23, 14) -> (22, 14) (core+4,+11, d_core 10, d_line 7, d_harv 9)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   loses conveyor  at (24, 6) (core+6,+3)
+  US   gunner at (25, 6) fires: (24, 7) spike
+  THEM spike at (24, 7) (core+6,+4, d_core 5, d_line 2, d_harv 6) fires: (23, 6) conveyor; (24, 6) conveyor; (25, 6) gunner
+r44
+  THEM e1 moves (25, 16) -> (25, 15) (core+7,+12, d_core 11, d_line 8, d_harv 10)
+  THEM e2 moves (22, 14) -> (22, 13) (core+4,+10, d_core 9, d_line 6, d_harv 8)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r45
+  THEM e1 moves (25, 15) -> (25, 14) (core+7,+11, d_core 10, d_line 7, d_harv 10)
+  THEM e2 moves (22, 13) -> (22, 12) (core+4,+9, d_core 8, d_line 5, d_harv 7)
+  US   core spawns builder u5 at (20, 5)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r46
+  THEM e1 moves (25, 14) -> (25, 13) (core+7,+10, d_core 9, d_line 6, d_harv 10)
+  THEM e2 moves (22, 12) -> (22, 11) (core+4,+8, d_core 7, d_line 4, d_harv 7)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   gunner at (25, 6) fires: (24, 7) spike
+r47
+  THEM e1 moves (25, 13) -> (25, 12) (core+7,+9, d_core 8, d_line 5, d_harv 10)
+  THEM e2 moves (22, 11) -> (22, 10) (core+4,+7, d_core 6, d_line 3, d_harv 7)
+  THEM e3 at (25, 7) heals (24, 7): spike
+  US   loses conveyor  at (23, 6) (core+5,+3)
+  US   loses gunner  at (25, 6) (core+7,+3)
+  US   gunner at (25, 6) fires: (24, 7) spike
+  THEM spike at (24, 7) (core+6,+4, d_core 5, d_line 2, d_harv 6) fires: (23, 6) conveyor; (25, 6) gunner
+r48
+  THEM e1 moves (25, 12) -> (25, 11) (core+7,+8, d_core 7, d_line 4, d_harv 10)
+  THEM e2 moves (22, 10) -> (22, 9) (core+4,+6, d_core 5, d_line 2, d_harv 7)
+  THEM e3 moves (25, 7) -> (25, 6) (core+7,+3, d_core 6, d_line 2, d_harv 5)
+  US   builds conveyor at (17, 3) (core-1,+0)
+r49
+  THEM e1 moves (25, 11) -> (25, 10) (core+7,+7, d_core 6, d_line 4, d_harv 9)
+  THEM e2 moves (22, 9) -> (23, 9) (core+5,+6, d_core 5, d_line 2, d_harv 8)
+  THEM e3 moves (25, 6) -> (24, 6) (core+6,+3, d_core 5, d_line 1, d_harv 5)
+r50
+  THEM e1 moves (25, 10) -> (25, 9) (core+7,+6, d_core 6, d_line 4, d_harv 8)
+  THEM e2 at (23, 9) heals (23, 8): spike
+       (by e3 standing at (24, 6) (core+6,+3, d_core 5, d_line 1, d_harv 5); sees: conveyor 9)
+  THEM builds spike at (23, 6) (core+5,+3, d_core 4, d_line 1, d_harv 5) | in its reach: conveyor(22, 5), conveyor(23, 5)
+  US   builds conveyor at (16, 3) (core-2,+0)
+r51
+  THEM e1 moves (25, 9) -> (25, 8) (core+7,+5, d_core 6, d_line 3, d_harv 7)
+  THEM e3 moves (24, 6) -> (25, 6) (core+7,+3, d_core 6, d_line 2, d_harv 5)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  THEM spike at (23, 6) (core+5,+3, d_core 4, d_line 1, d_harv 5) fires: (22, 5) conveyor; (23, 5) conveyor; (22, 6) conveyor
+r52
+  THEM e1 moves (25, 8) -> (25, 7) (core+7,+4, d_core 6, d_line 2, d_harv 6)
+  THEM e3 moves (25, 6) -> (25, 5) (core+7,+2, d_core 6, d_line 2, d_harv 4)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  US   builds conveyor at (15, 3) (core-3,+0)
+r53
+  THEM e1 moves (25, 7) -> (25, 6) (core+7,+3, d_core 6, d_line 2, d_harv 5)
+  THEM e3 moves (25, 5) -> (25, 4) (core+7,+1, d_core 6, d_line 2, d_harv 3)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  US   builds conveyor at (13, 6) (core-5,+3)
+r54
+  THEM e1 moves (25, 6) -> (25, 5) (core+7,+2, d_core 6, d_line 2, d_harv 4)
+  THEM e3 moves (25, 4) -> (25, 3) (core+7,+0, d_core 6, d_line 2, d_harv 2)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  US   builds conveyor at (14, 3) (core-4,+0)
+r55
+  THEM e1 moves (25, 5) -> (25, 4) (core+7,+1, d_core 6, d_line 2, d_harv 3)
+  THEM e3 moves (25, 3) -> (24, 3) (core+6,+0, d_core 5, d_line 2, d_harv 2)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  US   builds conveyor at (12, 6) (core-6,+3)
+  US   loses conveyor  at (22, 5) (core+4,+2)
+  US   loses conveyor  at (23, 5) (core+5,+2)
+  US   loses conveyor  at (22, 6) (core+4,+3)
+  THEM spike at (23, 6) (core+5,+3, d_core 4, d_line 1, d_harv 5) fires: (22, 5) conveyor; (23, 5) conveyor; (22, 6) conveyor
+r56
+  THEM e1 moves (25, 4) -> (25, 3) (core+7,+0, d_core 6, d_line 3, d_harv 2)
+  THEM e3 moves (24, 3) -> (23, 3) (core+5,+0, d_core 4, d_line 2, d_harv 2)
+  THEM e2 at (23, 9) heals (23, 8): spike
+  US   builds conveyor at (13, 3) (core-5,+0)
+r57
+  THEM e1 moves (25, 3) -> (24, 3) (core+6,+0, d_core 5, d_line 3, d_harv 2)
+  THEM e3 moves (23, 3) -> (22, 3) (core+4,+0, d_core 3, d_line 1, d_harv 2)
+  US   builds conveyor at (11, 6) (core-7,+3)
+r58
+  THEM e1 moves (24, 3) -> (24, 2) (core+6,-1, d_core 5, d_line 2, d_harv 1)
+  THEM e3 moves (22, 3) -> (21, 3) (core+3,+0, d_core 2, d_line 1, d_harv 2)
+  US   builds conveyor at (12, 3) (core-6,+0)
+r59
+  THEM e1 moves (24, 2) -> (23, 2) (core+5,-1, d_core 4, d_line 2, d_harv 1)
+       (by e3 standing at (21, 3) (core+3,+0, d_core 2, d_line 1, d_harv 2); sees: conveyor 19, core 1, harvester 2)
+  THEM builds barrier at (20, 3) (core+2,+0, d_core 1, d_line 1, d_harv 2)
+  US   builds conveyor at (10, 6) (core-8,+3)
+r60
+  THEM e3 moves (21, 3) -> (21, 2) (core+3,-1, d_core 2, d_line 1, d_harv 1)
+       (by e1 standing at (23, 2) (core+5,-1, d_core 4, d_line 2, d_harv 1); sees: conveyor 11, core 1, harvester 2)
+  THEM builds spike at (22, 2) (core+4,-1, d_core 3, d_line 1, d_harv 1) | in its reach: conveyor(21, 1) cut w2, harvester(22, 1), harvester(23, 1)
+  US   builds conveyor at (11, 3) (core-7,+0)
+r61
+  THEM e2 moves (23, 9) -> (23, 10) (core+5,+7, d_core 6, d_line 3, d_harv 8)
+  THEM e1 at (23, 2) attacks (23, 1) (core+5,-2, d_core 4, d_line 1, d_harv 0): harvester
+  US   builds conveyor at (9, 6) (core-9,+3)
+  THEM spike at (22, 2) (core+4,-1, d_core 3, d_line 1, d_harv 1) fires: (21, 1) conveyor; (22, 1) harvester; (23, 1) harvester
+r62
+  THEM e1 moves (23, 2) -> (23, 3) (core+5,+0, d_core 4, d_line 2, d_harv 2)
+  THEM e2 moves (23, 10) -> (24, 10) (core+6,+7, d_core 6, d_line 3, d_harv 9)
+  THEM e3 at (21, 2) attacks (21, 1) (core+3,-2, d_core 2, d_line 0, d_harv 1): conveyor
+  US   builds conveyor at (10, 3) (core-8,+0)
+r63
+  THEM e1 moves (23, 3) -> (22, 3) (core+4,+0, d_core 3, d_line 1, d_harv 2)
+  THEM e2 moves (24, 10) -> (25, 10) (core+7,+7, d_core 6, d_line 4, d_harv 9)
+  THEM e3 at (21, 2) attacks (21, 1) (core+3,-2, d_core 2, d_line 0, d_harv 1): conveyor
+  US   builds conveyor at (8, 6) (core-10,+3)
+r64
+  THEM e2 moves (25, 10) -> (25, 9) (core+7,+6, d_core 6, d_line 4, d_harv 8)
+       (by e1 standing at (22, 3) (core+4,+0, d_core 3, d_line 1, d_harv 2); sees: conveyor 15, core 1, harvester 2)
+  THEM builds spike at (21, 3) (core+3,+0, d_core 2, d_line 1, d_harv 2) | in its reach: conveyor(20, 4), conveyor(21, 4)
+  THEM e3 at (21, 2) attacks (21, 1) (core+3,-2, d_core 2, d_line 0, d_harv 1): conveyor
+r65
+  THEM e1 moves (22, 3) -> (23, 3) (core+5,+0, d_core 4, d_line 2, d_harv 2)
+  THEM e2 moves (25, 9) -> (25, 8) (core+7,+5, d_core 6, d_line 4, d_harv 7)
+  US   loses conveyor  at (21, 1) (core+3,-2)
+  THEM e3 at (21, 2) attacks (21, 1) (core+3,-2, d_core 2, d_line 0, d_harv 1): conveyor
+  US   builds conveyor at (7, 6) (core-11,+3)
+  THEM spike at (22, 2) (core+4,-1, d_core 3, d_line 1, d_harv 1) fires: (22, 1) harvester; (23, 1) harvester
+  THEM spike at (21, 3) (core+3,+0, d_core 2, d_line 1, d_harv 2) fires: (20, 4) conveyor; (21, 4) conveyor
+  -> our connected harvesters 4 -> 2
+r66
+  THEM e1 moves (23, 3) -> (23, 2) (core+5,-1, d_core 4, d_line 2, d_harv 1)
+  THEM e2 moves (25, 8) -> (25, 7) (core+7,+4, d_core 6, d_line 4, d_harv 6)
+       (by e3 standing at (21, 2) (core+3,-1, d_core 2, d_line 1, d_harv 1); sees: conveyor 13, core 1, harvester 2)
+  THEM builds barrier at (21, 1) (core+3,-2, d_core 2, d_line 1, d_harv 1)
+r67
+  THEM e1 at (23, 2) attacks (23, 1) (core+5,-2, d_core 4, d_line 3, d_harv 0): harvester
+  THEM e2 at (25, 7) heals (24, 7): spike
+  US   builds conveyor at (6, 6) (core-12,+3)
+r68
+  US   loses harvester  at (23, 1) (core+5,-2)
+  THEM e1 at (23, 2) attacks (23, 1) (core+5,-2, d_core 4, d_line 3, d_harv 0): harvester
+  THEM e2 at (25, 7) heals (24, 7): spike
+r69
+       (by e1 standing at (23, 2) (core+5,-1, d_core 4, d_line 2, d_harv 1); sees: conveyor 10, core 1, harvester 1)
+  THEM builds spike at (23, 1) (core+5,-2, d_core 4, d_line 3, d_harv 1) | in its reach: harvester(22, 1)
+  THEM e2 at (25, 7) heals (24, 7): spike
+  US   builds conveyor at (5, 6) (core-13,+3)
+  US   loses harvester  at (22, 1) (core+4,-2)
+  US   loses conveyor  at (20, 4) (core+2,+1)
+  US   loses conveyor  at (21, 4) (core+3,+1)
+  THEM spike at (22, 2) (core+4,-1, d_core 3, d_line 2, d_harv 1) fires: (22, 1) harvester
+  THEM spike at (21, 3) (core+3,+0, d_core 2, d_line 1, d_harv 2) fires: (20, 4) conveyor; (21, 4) conveyor
+r70
+  THEM e1 moves (23, 2) -> (24, 2) (core+6,-1, d_core 5, d_line 4, d_harv 9)
+  THEM e2 at (25, 7) heals (24, 7): spike
+  THEM spike at (23, 1) (core+5,-2, d_core 4, d_line 3, d_harv 8) fires: (22, 0) conveyor; (23, 0) conveyor

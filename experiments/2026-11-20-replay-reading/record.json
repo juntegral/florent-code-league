@@ -1,0 +1,25 @@
+{
+ "experiment": "2026-11-20-replay-reading",
+ "question": "Trial of reading replays as expectation -> first departure -> turning point -> opponent's move -> replay check -> count, on 8 games of server version 5 (bots/v4d), set band.",
+ "constraints_kept": ["no server action", "no sealed map, no held-out game opened (every game through rr.open_game: Holdout.why, then graphfeat.refuse_holdout)", "bots/ and existing tools not modified", "local games only in branch_check.py: 16 games, --tle 10, 2 workers", "no replay file in this folder"],
+ "order": [
+  {"step": 1, "cmd": "python3 -I experiments/2026-11-20-replay-reading/select_games.py", "out": ["selection.txt", "selection.json"]},
+  {"step": "2a", "cmd": "python3 -I experiments/2026-11-20-replay-reading/build_series.py --reference", "out": ["build_series_reference.txt"], "note": "172 non-selected games; series cache outside the repo (rr.CACHE)"},
+  {"step": "2b", "cmd": "python3 -I experiments/2026-11-20-replay-reading/expect.py", "out": ["expect_run.txt", "expect/G1..G8.md", "expect/G1..G8.json"], "note": "written 2026-11-20 17:23 UTC, before any selected game was decoded; rule.py existed"},
+  {"step": "3a", "cmd": "python3 -I experiments/2026-11-20-replay-reading/build_series.py --selected", "out": ["build_series_selected.txt"]},
+  {"step": "3b", "cmd": "python3 -I experiments/2026-11-20-replay-reading/read_game.py", "out": ["read_game.txt", "games/G*/series.tsv", "games/G*/summary.json"]},
+  {"step": "3c", "cmd": "python3 -I experiments/2026-11-20-replay-reading/plan.py", "out": ["plan.txt"], "note": "added after reading G1 (after the fact)"},
+  {"step": 4, "cmd": "python3 -I experiments/2026-11-20-replay-reading/moves.py Gn [--from A --to B] [--quiet-moves] [--ours-every N]; python3 -I tools/replay/render.py REPLAY --rounds ... --out games/Gn/frames_*.png", "out": ["games/G*/moves_r*.txt (12 files)", "games/G*/frames_*.png (9 strips, 40 frames)"]},
+  {"step": 5, "cmd": "python3 -I experiments/2026-11-20-replay-reading/branch_check.py G5:30:audit_noidle,local_guard,home_clear G4:98:local_guard,home_clear,audit_noidle G6:27:local_guard,audit_noidle,home_clear G2:5:home_clear,local_guard,audit_noidle; python3 -I experiments/2026-11-20-replay-reading/branch_detail.py", "out": ["branch_check.txt", "branch_check.jsonl", "branch_detail.txt"]},
+  {"step": 6, "cmd": "python3 -I experiments/2026-11-20-replay-reading/detect.py; python3 -I experiments/2026-11-20-replay-reading/detect_tables.py", "out": ["detect.txt", "detect.jsonl", "detect_tables.txt"]}
+ ],
+ "games": {"G1": "1b38d886 game 1 Pantheon senja loss", "G2": "1b38d886 game 2 Pantheon fano loss", "G3": "02428f79 game 3 The Flotte Experience dovre loss", "G4": "02428f79 game 4 The Flotte Experience hallands loss", "G5": "af1f6922 game 5 Lorem Ipsum tjorn loss", "G6": "f45a4717 game 6 Big O heimaey loss", "G7": "4ecce1d6 game 1 5m senja win", "G8": "931dcfa9 game 6 Big O heimaey win"},
+ "turning_rounds": {"G1": [65, ["staged"]], "G2": [10, ["opening"]], "G3": [51, []], "G4": [106, ["staged"]], "G5": [44, ["staged"]], "G6": [5, ["opening", "staged"]], "G7": [null, ["none"]], "G8": [null, ["none"]]},
+ "first_departures": {"G1": [31, "late:stock60"], "G2": [13, "late:v_conn"], "G3": [102, "core_hit_early"], "G4": [153, "core_hit_early"], "G5": [41, "volt_cut"], "G6": [86, "late:go"], "G7": null, "G8": null},
+ "counts": {"weak_four_losses": 97, "HOME_CUT": 90, "HOME_CUT_unread_91": 84, "HOME_CUT_weak_four_wins_23": 18, "cut_before_stock60": 69, "cut_before_GO": 79, "STARVED": 63, "RING_CLOSED": 41, "TI_STALL": 25, "NO_ANSWER": 67,
+            "tags": {"NO_STRIKE": 91, "LATE_TITANIUM": 38, "SPIKE_STRANGLE": 35, "CORE_RUSHED": 34, "STRIKE_FAILED": 6},
+            "win_rate_by_first_cut_180_games": {"no cut before FIRE": "41/52", "cut at or after GO": "18/33", "cut between stock60 and GO": "4/14", "cut before stock60": "8/81"}},
+ "after_the_fact": ["plan.py", "G6 read before T_conn because the rule flagged opening+staged", "detector definitions (detect.py) written after reading the 6 losses", "G3 window r54-86 read after the detector's first_touch"],
+ "not_written": "report.md (per-game record): the harness refused report files from the agent; the text is in the agent's hand-back",
+ "document": "docs/replay-reading-draft.md"
+}

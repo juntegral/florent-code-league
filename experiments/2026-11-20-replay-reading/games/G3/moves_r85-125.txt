@@ -1,0 +1,355 @@
+G3 The Flotte Experience dovre seat B: moves r85..r125 (turning round 51, flags [])
+ROSTER of enemy builders alive before r85 (alias: born round at tile -> now):
+  e1 born r0 at (2, 1) -> now (11, 13) (core-16,-14, d_core 16, d_line 6, d_harv 6); sees: nothing of ours
+  e2 born r1 at (2, 4) -> now (25, 28) (core-2,+1, d_core 2, d_line 1, d_harv 4); sees: builder_bot 1, conveyor 6, core 1
+  e3 born r2 at (4, 2) -> now (15, 8) (core-12,-19, d_core 19, d_line 8, d_harv 1); sees: builder_bot 1, harvester 1
+  e4 born r3 at (1, 2) -> now (13, 11) (core-14,-16, d_core 16, d_line 7, d_harv 4); sees: builder_bot 1, harvester 1
+OUR builders: u1 at (22, 25) (core-5,-2); u2 at (17, 12) (core-10,-15); u3 at (23, 19) (core-4,-8); u4 at (8, 9) (core-19,-18)
+OUR line before r85: 43 belts leading to the core, 4 harvesters (3 connected); cut tiles [((25, 21), 2), ((26, 21), 2), ((27, 21), 2), ((27, 22), 2), ((27, 23), 2), ((27, 24), 2)]
+OUR core top-left (27, 27); ENEMY core top-left (2, 2)
+r85
+  THEM e4 moves (13, 11) -> (14, 11) (core-13,-16, d_core 16, d_line 7, d_harv 4)
+       (by e1 standing at (11, 13) (core-16,-14, d_core 16, d_line 6, d_harv 6); sees: nothing of ours)
+  THEM builds conveyor at (11, 12) (core-16,-15, d_core 16, d_line 6, d_harv 5)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+  THEM e3 at (15, 8) attacks (15, 7) (core-12,-20, d_core 20, d_line 9, d_harv 0): harvester
+r86
+  THEM e1 moves (11, 13) -> (12, 13) (core-15,-14, d_core 15, d_line 5, d_harv 6)
+  THEM e3 moves (15, 8) -> (15, 9) (core-12,-18, d_core 18, d_line 8, d_harv 2)
+  THEM e4 moves (14, 11) -> (15, 11) (core-12,-16, d_core 16, d_line 7, d_harv 4)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+r87
+  THEM e1 moves (12, 13) -> (12, 14) (core-15,-13, d_core 15, d_line 5, d_harv 7)
+  THEM e3 moves (15, 9) -> (15, 10) (core-12,-17, d_core 17, d_line 8, d_harv 3)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+  US   builds conveyor at (21, 18) (core-6,-9)
+       (by e4 standing at (15, 11) (core-12,-16, d_core 16, d_line 7, d_harv 4); sees: builder_bot 1, harvester 1)
+  THEM builds conveyor at (16, 11) (core-11,-16, d_core 16, d_line 7, d_harv 4)
+r88
+  THEM e1 moves (12, 14) -> (12, 15) (core-15,-12, d_core 15, d_line 5, d_harv 7)
+  THEM e3 moves (15, 10) -> (15, 9) (core-12,-18, d_core 18, d_line 8, d_harv 2)
+  THEM e4 moves (15, 11) -> (16, 11) (core-11,-16, d_core 16, d_line 7, d_harv 4)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+r89
+  THEM e1 moves (12, 15) -> (13, 15) (core-14,-12, d_core 14, d_line 4, d_harv 6)
+  THEM e3 moves (15, 9) -> (15, 10) (core-12,-17, d_core 17, d_line 8, d_harv 3)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+  US   builds conveyor at (21, 17) (core-6,-10)
+       (by e4 standing at (16, 11) (core-11,-16, d_core 16, d_line 7, d_harv 4); sees: builder_bot 1, harvester 1)
+  THEM builds conveyor at (16, 12) (core-11,-15, d_core 15, d_line 6, d_harv 5)
+r90
+  THEM e1 moves (13, 15) -> (14, 15) (core-13,-12, d_core 13, d_line 3, d_harv 5)
+  THEM e3 moves (15, 10) -> (15, 11) (core-12,-16, d_core 16, d_line 6, d_harv 4)
+  THEM e4 moves (16, 11) -> (16, 12) (core-11,-15, d_core 15, d_line 5, d_harv 5)
+  US   builds conveyor at (25, 28) (core-2,+1)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+r91
+  THEM e3 moves (15, 11) -> (16, 11) (core-11,-16, d_core 16, d_line 6, d_harv 4)
+       (by e1 standing at (14, 15) (core-13,-12, d_core 13, d_line 3, d_harv 5); sees: builder_bot 1, conveyor 1)
+  THEM builds conveyor at (14, 16) (core-13,-11, d_core 13, d_line 3, d_harv 5)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+       (by e4 standing at (16, 12) (core-11,-15, d_core 15, d_line 5, d_harv 5); sees: builder_bot 1)
+  THEM builds conveyor at (16, 13) (core-11,-14, d_core 14, d_line 5, d_harv 6)
+r92
+  THEM e1 moves (14, 15) -> (15, 15) (core-12,-12, d_core 12, d_line 3, d_harv 4)
+  THEM e3 moves (16, 11) -> (17, 11) (core-10,-16, d_core 16, d_line 6, d_harv 4)
+  THEM e4 moves (16, 12) -> (16, 13) (core-11,-14, d_core 14, d_line 5, d_harv 6)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+r93
+  THEM e3 moves (17, 11) -> (16, 11) (core-11,-16, d_core 16, d_line 6, d_harv 4)
+       (by e1 standing at (15, 15) (core-12,-12, d_core 12, d_line 3, d_harv 4); sees: builder_bot 1, conveyor 3)
+  THEM builds conveyor at (15, 14) (core-12,-13, d_core 13, d_line 4, d_harv 5)
+  US   loses conveyor  at (26, 28) (core-1,+1)
+  THEM e2 at (25, 28) attacks (26, 28) (core-1,+1, d_core 1, d_line 0, d_harv 3): conveyor
+       (by e4 standing at (16, 13) (core-11,-14, d_core 14, d_line 5, d_harv 6); sees: builder_bot 1)
+  THEM builds conveyor at (16, 14) (core-11,-13, d_core 13, d_line 4, d_harv 5)
+r94
+  THEM e2 moves (25, 28) -> (25, 27) (core-2,+0, d_core 2, d_line 2, d_harv 4)
+  THEM e3 moves (16, 11) -> (16, 12) (core-11,-15, d_core 15, d_line 5, d_harv 5)
+  THEM e4 moves (16, 13) -> (17, 13) (core-10,-14, d_core 14, d_line 4, d_harv 6)
+       (by e1 standing at (15, 15) (core-12,-12, d_core 12, d_line 3, d_harv 4); sees: builder_bot 1, conveyor 3)
+  THEM builds conveyor at (15, 16) (core-12,-11, d_core 12, d_line 2, d_harv 4)
+r95
+  THEM e1 moves (15, 15) -> (15, 14) (core-12,-13, d_core 13, d_line 4, d_harv 5)
+  THEM e2 moves (25, 27) -> (25, 26) (core-2,-1, d_core 2, d_line 2, d_harv 4)
+  THEM e3 moves (16, 12) -> (16, 13) (core-11,-14, d_core 14, d_line 5, d_harv 6)
+       (by e4 standing at (17, 13) (core-10,-14, d_core 14, d_line 4, d_harv 6); sees: builder_bot 1)
+  THEM builds harvester at (17, 14) (core-10,-13, d_core 13, d_line 4, d_harv 5)
+  -> their connected harvesters 4 -> 5
+r96
+  THEM e1 moves (15, 14) -> (15, 15) (core-12,-12, d_core 12, d_line 3, d_harv 4)
+  THEM e2 moves (25, 26) -> (26, 26) (core-1,-1, d_core 1, d_line 1, d_harv 3)
+       (by e3 standing at (16, 13) (core-11,-14, d_core 14, d_line 5, d_harv 6); sees: builder_bot 1)
+  THEM builds conveyor at (17, 13) (core-10,-14, d_core 14, d_line 4, d_harv 6)
+       (by e4 standing at (17, 13) (core-10,-14, d_core 14, d_line 4, d_harv 6); sees: builder_bot 1)
+  THEM builds conveyor at (17, 12) (core-10,-15, d_core 15, d_line 5, d_harv 5)
+r97
+  THEM e1 moves (15, 15) -> (14, 15) (core-13,-12, d_core 13, d_line 3, d_harv 5)
+  THEM e2 moves (26, 26) -> (27, 26) (core+0,-1, d_core 1, d_line 0, d_harv 2)
+  THEM e3 moves (16, 13) -> (16, 12) (core-11,-15, d_core 15, d_line 5, d_harv 5)
+       (by e4 standing at (17, 13) (core-10,-14, d_core 14, d_line 4, d_harv 6); sees: builder_bot 1)
+  THEM builds conveyor at (18, 13) (core-9,-14, d_core 14, d_line 4, d_harv 5)
+r98
+  THEM e1 moves (14, 15) -> (14, 16) (core-13,-11, d_core 13, d_line 3, d_harv 5)
+  THEM e2 moves (27, 26) -> (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1)
+  THEM e3 moves (16, 12) -> (17, 12) (core-10,-15, d_core 15, d_line 5, d_harv 5)
+  THEM e4 moves (17, 13) -> (18, 13) (core-9,-14, d_core 14, d_line 4, d_harv 5)
+r99
+  THEM e1 moves (14, 16) -> (14, 17) (core-13,-10, d_core 13, d_line 3, d_harv 5)
+       (by e2 standing at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1); sees: conveyor 8, core 1, harvester 1)
+  THEM builds spike at (28, 25) (core+1,-2, d_core 2, d_line 1, d_harv 1) | in its reach: conveyor(27, 24) cut w2, conveyor(27, 25) cut w2, conveyor(27, 26) cut w2, harvester(29, 25), conveyor(29, 26) cut w1
+       (by e3 standing at (17, 12) (core-10,-15, d_core 15, d_line 5, d_harv 5); sees: builder_bot 2)
+  THEM builds conveyor at (17, 11) (core-10,-16, d_core 16, d_line 6, d_harv 4)
+       (by e4 standing at (18, 13) (core-9,-14, d_core 14, d_line 4, d_harv 5); sees: builder_bot 1)
+  THEM builds conveyor at (18, 14) (core-9,-13, d_core 13, d_line 3, d_harv 5)
+r100
+  THEM e2 moves (28, 26) -> (27, 26) (core+0,-1, d_core 1, d_line 0, d_harv 2)
+  THEM e3 moves (17, 12) -> (17, 11) (core-10,-16, d_core 16, d_line 6, d_harv 4)
+  THEM e4 moves (18, 13) -> (18, 14) (core-9,-13, d_core 13, d_line 3, d_harv 5)
+       (by e1 standing at (14, 17) (core-13,-10, d_core 13, d_line 3, d_harv 5); sees: conveyor 4)
+  THEM builds conveyor at (13, 17) (core-14,-10, d_core 14, d_line 4, d_harv 6)
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 1, d_harv 1) fires: (27, 24) conveyor; (27, 25) conveyor; (29, 25) harvester; (27, 26) conveyor; (29, 26) conveyor
+  [our builders: u1 (21, 22) d_ecore 19; u2 (16, 11) d_ecore 13; u3 (18, 21) d_ecore 18; u4 (15, 11) d_ecore 12]
+r101
+  THEM e1 moves (14, 17) -> (13, 17) (core-14,-10, d_core 14, d_line 4, d_harv 6)
+       (by e2 standing at (27, 26) (core+0,-1, d_core 1, d_line 0, d_harv 2); sees: conveyor 8, core 1, harvester 1)
+  THEM builds sentinel at (26, 26) (core-1,-1, d_core 1, d_line 1, d_harv 3) | facing southeast
+       (by e3 standing at (17, 11) (core-10,-16, d_core 16, d_line 6, d_harv 4); sees: builder_bot 2, harvester 1)
+  THEM builds conveyor at (17, 10) (core-10,-17, d_core 17, d_line 6, d_harv 3)
+       (by e4 standing at (18, 14) (core-9,-13, d_core 13, d_line 3, d_harv 5); sees: builder_bot 2, conveyor 4)
+  THEM builds conveyor at (18, 15) (core-9,-12, d_core 12, d_line 3, d_harv 4)
+r102
+  THEM e3 moves (17, 11) -> (17, 10) (core-10,-17, d_core 17, d_line 6, d_harv 3)
+  THEM e4 moves (18, 14) -> (18, 15) (core-9,-12, d_core 12, d_line 3, d_harv 4)
+       (by e1 standing at (13, 17) (core-14,-10, d_core 14, d_line 4, d_harv 6); sees: conveyor 2)
+  THEM builds conveyor at (13, 18) (core-14,-9, d_core 14, d_line 4, d_harv 6)
+       (by e2 standing at (27, 26) (core+0,-1, d_core 1, d_line 0, d_harv 2); sees: conveyor 8, core 1, harvester 1)
+  THEM builds sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1) | facing southwest
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 1, d_harv 3) fires: (27, 27) core
+  OUR core takes 18 (hp 482)
+r103
+  THEM e1 moves (13, 17) -> (13, 18) (core-14,-9, d_core 14, d_line 4, d_harv 6)
+  US   core spawns builder u5 at (26, 27)
+  THEM e2 at (27, 26) attacks (27, 25) (core+0,-2, d_core 2, d_line 0, d_harv 2): conveyor
+       (by e3 standing at (17, 10) (core-10,-17, d_core 17, d_line 6, d_harv 3); sees: builder_bot 2, harvester 1)
+  THEM builds conveyor at (17, 9) (core-10,-18, d_core 18, d_line 7, d_harv 2)
+       (by e4 standing at (18, 15) (core-9,-12, d_core 12, d_line 3, d_harv 4); sees: builder_bot 2, conveyor 6, harvester 1)
+  THEM builds conveyor at (18, 16) (core-9,-11, d_core 11, d_line 2, d_harv 3)
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1) fires: (27, 27) core
+  OUR core takes 18 (hp 464)
+r104
+  THEM e3 moves (17, 10) -> (17, 9) (core-10,-18, d_core 18, d_line 7, d_harv 2)
+  THEM e4 moves (18, 15) -> (18, 16) (core-9,-11, d_core 11, d_line 2, d_harv 3)
+  US   core spawns builder u6 at (26, 28)
+       (by e1 standing at (13, 18) (core-14,-9, d_core 14, d_line 4, d_harv 6); sees: builder_bot 1, conveyor 3)
+  THEM builds conveyor at (13, 19) (core-14,-8, d_core 14, d_line 4, d_harv 6)
+  THEM e2 at (27, 26) attacks (27, 25) (core+0,-2, d_core 2, d_line 0, d_harv 2): conveyor
+  US   loses conveyor  at (27, 24) (core+0,-3)
+  US   loses conveyor  at (27, 25) (core+0,-2)
+  US   loses conveyor  at (27, 26) (core+0,-1)
+  US   loses conveyor  at (29, 26) (core+2,-1)
+  US   builds spike at (25, 27) (core-2,+0)
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 1, d_harv 1) fires: (27, 24) conveyor; (27, 25) conveyor; (29, 25) harvester; (27, 26) conveyor; (29, 26) conveyor
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 1, d_harv 3) fires: (27, 27) core
+  OUR core takes 18 (hp 446)
+  -> our connected harvesters 3 -> 0
+r105
+  THEM e2 moves (27, 26) -> (27, 25) (core+0,-2, d_core 2, d_line 2, d_harv 2)
+  THEM e4 moves (18, 16) -> (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 3)
+       (by e1 standing at (13, 18) (core-14,-9, d_core 14, d_line 16, d_harv 6); sees: builder_bot 1, conveyor 3)
+  THEM builds conveyor at (12, 18) (core-15,-9, d_core 15, d_line 17, d_harv 7)
+       (by e3 standing at (17, 9) (core-10,-18, d_core 18, d_line 18, d_harv 2); sees: builder_bot 2, harvester 1)
+  THEM builds conveyor at (17, 8) (core-10,-19, d_core 19, d_line 19, d_harv 2)
+  US   builds conveyor at (17, 17) (core-10,-10)
+  US   u5 at (26, 27) heals (27, 27): core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1) fires: (27, 27) core
+  US   spike at (25, 27) fires: (26, 26) sentinel
+  OUR core takes 18 (hp 428)
+r106
+  THEM e1 moves (13, 18) -> (14, 18) (core-13,-9, d_core 13, d_line 15, d_harv 5)
+  THEM e2 moves (27, 25) -> (26, 25) (core-1,-2, d_core 2, d_line 3, d_harv 3)
+  THEM e3 moves (17, 9) -> (17, 8) (core-10,-19, d_core 19, d_line 19, d_harv 2)
+       (by e4 standing at (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 3); sees: builder_bot 3, conveyor 8, harvester 1)
+  THEM builds conveyor at (17, 15) (core-10,-12, d_core 12, d_line 12, d_harv 4)
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 3) fires: (27, 27) core
+  OUR core takes 18 (hp 414)
+r107
+  THEM e4 moves (17, 16) -> (16, 16) (core-11,-11, d_core 11, d_line 13, d_harv 3)
+       (by e1 standing at (14, 18) (core-13,-9, d_core 13, d_line 15, d_harv 5); sees: builder_bot 3, conveyor 6)
+  THEM builds conveyor at (14, 17) (core-13,-10, d_core 13, d_line 15, d_harv 5)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+       (by e3 standing at (17, 8) (core-10,-19, d_core 19, d_line 19, d_harv 2); sees: harvester 1)
+  THEM builds conveyor at (17, 7) (core-10,-20, d_core 20, d_line 20, d_harv 2)
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 1) fires: (27, 27) core
+  OUR core takes 18 (hp 396)
+r108
+  THEM e1 moves (14, 18) -> (13, 18) (core-14,-9, d_core 14, d_line 16, d_harv 6)
+  THEM e3 moves (17, 8) -> (17, 7) (core-10,-20, d_core 20, d_line 20, d_harv 2)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+  US   builds harvester at (17, 16) (core-10,-11)
+       (by e4 standing at (16, 16) (core-11,-11, d_core 11, d_line 13, d_harv 3); sees: builder_bot 3, conveyor 6, harvester 1)
+  THEM builds conveyor at (16, 15) (core-11,-12, d_core 12, d_line 13, d_harv 4)
+  US   loses harvester  at (29, 25) (core+2,-2)
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 2, d_harv 1) fires: (29, 25) harvester
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 3) fires: (27, 27) core
+  OUR core takes 18 (hp 378)
+r109
+  THEM e1 moves (13, 18) -> (12, 18) (core-15,-9, d_core 15, d_line 17, d_harv 5)
+  THEM e4 moves (16, 16) -> (15, 16) (core-12,-11, d_core 12, d_line 14, d_harv 2)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+       (by e3 standing at (17, 7) (core-10,-20, d_core 20, d_line 20, d_harv 2); sees: harvester 1)
+  THEM builds conveyor at (17, 6) (core-10,-21, d_core 21, d_line 21, d_harv 2)
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  US   spike at (25, 27) fires: (26, 26) sentinel
+  OUR core takes 18 (hp 360)
+r110
+  THEM e3 moves (17, 7) -> (17, 6) (core-10,-21, d_core 21, d_line 21, d_harv 2)
+       (by e1 standing at (12, 18) (core-15,-9, d_core 15, d_line 17, d_harv 5); sees: builder_bot 1)
+  THEM builds conveyor at (12, 17) (core-15,-10, d_core 15, d_line 17, d_harv 5)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+       (by e4 standing at (15, 16) (core-12,-11, d_core 12, d_line 14, d_harv 2); sees: builder_bot 3, conveyor 6, harvester 1)
+  THEM builds conveyor at (15, 15) (core-12,-12, d_core 12, d_line 14, d_harv 2)
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  OUR core takes 18 (hp 342)
+r111
+  THEM e1 moves (12, 18) -> (13, 18) (core-14,-9, d_core 14, d_line 16, d_harv 4)
+  THEM e3 moves (17, 6) -> (17, 7) (core-10,-20, d_core 20, d_line 20, d_harv 2)
+  THEM e4 moves (15, 16) -> (16, 16) (core-11,-11, d_core 11, d_line 13, d_harv 1)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+  US   builds spike at (29, 26) (core+2,-1)
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  OUR core takes 18 (hp 324)
+r112
+  THEM e1 moves (13, 18) -> (13, 19) (core-14,-8, d_core 14, d_line 16, d_harv 4)
+  THEM e3 moves (17, 7) -> (17, 8) (core-10,-19, d_core 19, d_line 19, d_harv 2)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+  US   builds conveyor at (16, 17) (core-11,-10)
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 2, d_harv 9) fires: (29, 26) spike
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  US   spike at (29, 26) fires: (28, 25) spike; (28, 26) sentinel
+  OUR core takes 18 (hp 306)
+r113
+  THEM e1 moves (13, 19) -> (14, 19) (core-13,-8, d_core 13, d_line 15, d_harv 3)
+  THEM e2 moves (26, 25) -> (27, 25) (core+0,-2, d_core 2, d_line 2, d_harv 8)
+  THEM e3 moves (17, 8) -> (17, 9) (core-10,-18, d_core 18, d_line 18, d_harv 2)
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  US   spike at (25, 27) fires: (26, 26) sentinel
+  OUR core takes 18 (hp 296)
+r114
+  THEM e1 moves (14, 19) -> (15, 19) (core-12,-8, d_core 12, d_line 14, d_harv 3)
+  THEM e2 moves (27, 25) -> (26, 25) (core-1,-2, d_core 2, d_line 3, d_harv 7)
+  THEM e3 moves (17, 9) -> (18, 9) (core-9,-18, d_core 18, d_line 18, d_harv 3)
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+r115
+  THEM e1 moves (15, 19) -> (16, 19) (core-11,-8, d_core 11, d_line 13, d_harv 3)
+  THEM e3 moves (18, 9) -> (19, 9) (core-8,-18, d_core 18, d_line 18, d_harv 4)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+r116
+  THEM e1 moves (16, 19) -> (16, 18) (core-11,-9, d_core 11, d_line 13, d_harv 2)
+  THEM e3 moves (19, 9) -> (19, 8) (core-8,-19, d_core 19, d_line 19, d_harv 4)
+  THEM e2 at (26, 25) heals (26, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 2, d_harv 9) fires: (29, 26) spike
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  US   spike at (29, 26) fires: (28, 25) spike; (28, 26) sentinel
+  OUR core takes 18 (hp 302)
+  OUR core takes 18 (hp 284)
+r117
+  THEM e1 moves (16, 18) -> (17, 18) (core-10,-9, d_core 10, d_line 12, d_harv 2)
+  THEM e2 moves (26, 25) -> (27, 25) (core+0,-2, d_core 2, d_line 2, d_harv 8)
+  THEM e3 moves (19, 8) -> (19, 7) (core-8,-20, d_core 20, d_line 20, d_harv 4)
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  US   spike at (25, 27) fires: (26, 26) sentinel
+r118
+  THEM e1 moves (17, 18) -> (18, 18) (core-9,-9, d_core 9, d_line 11, d_harv 1)
+  THEM e2 moves (27, 25) -> (27, 26) (core+0,-1, d_core 1, d_line 2, d_harv 8)
+  THEM e3 moves (19, 7) -> (20, 7) (core-7,-20, d_core 20, d_line 20, d_harv 5)
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+r119
+  THEM e1 moves (18, 18) -> (19, 18) (core-8,-9, d_core 9, d_line 10, d_harv 1)
+  THEM e3 moves (20, 7) -> (21, 7) (core-6,-20, d_core 20, d_line 20, d_harv 6)
+  THEM e2 at (27, 26) heals (28, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+r120
+  THEM e3 moves (21, 7) -> (22, 7) (core-5,-20, d_core 20, d_line 20, d_harv 7)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (28, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 2, d_harv 9) fires: (29, 26) spike
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  US   spike at (29, 26) fires: (28, 25) spike; (28, 26) sentinel
+  OUR core takes 18 (hp 298)
+  OUR core takes 18 (hp 280)
+  [our builders: u1 (23, 26) d_ecore 23; u2 (10, 15) d_ecore 12; u3 (16, 17) d_ecore 14; u4 (18, 23) d_ecore 20; u5 (29, 28) d_ecore 26; u6 (29, 27) d_ecore 26]
+r121
+  THEM e3 moves (22, 7) -> (23, 7) (core-4,-20, d_core 20, d_line 20, d_harv 8)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (28, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  US   spike at (25, 27) fires: (26, 26) sentinel
+r122
+  THEM e3 moves (23, 7) -> (24, 7) (core-3,-20, d_core 20, d_line 20, d_harv 8)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (26, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  OUR core takes 18 (hp 278)
+  OUR core takes 18 (hp 260)
+r123
+  THEM e3 moves (24, 7) -> (25, 7) (core-2,-20, d_core 20, d_line 20, d_harv 8)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (26, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+r124
+  THEM e3 moves (25, 7) -> (25, 8) (core-2,-19, d_core 19, d_line 19, d_harv 7)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (28, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   loses spike  at (29, 26) (core+2,-1)
+  US   u5 at (29, 28) heals (28, 28): core
+  US   builds spike at (29, 26) (core+2,-1)
+  THEM spike at (28, 25) (core+1,-2, d_core 2, d_line 2, d_harv 9) fires: (29, 26) spike
+  THEM sentinel at (26, 26) (core-1,-1, d_core 1, d_line 3, d_harv 7) fires: (27, 27) core
+  THEM sentinel at (28, 26) (core+1,-1, d_core 1, d_line 1, d_harv 9) fires: (27, 27) core
+  OUR core takes 18 (hp 258)
+  OUR core takes 18 (hp 240)
+r125
+  THEM e3 moves (25, 8) -> (25, 9) (core-2,-18, d_core 18, d_line 18, d_harv 6)
+  THEM e1 at (19, 18) attacks (19, 19) (core-8,-8, d_core 8, d_line 10, d_harv 0): harvester
+  THEM e2 at (27, 26) heals (26, 26): sentinel
+  THEM e4 at (16, 16) attacks (17, 16) (core-10,-11, d_core 11, d_line 12, d_harv 0): harvester
+  US   u5 at (29, 28) heals (28, 28): core
+  US   u6 at (29, 27) heals (28, 27): core
+  THEM loses spike  at (28, 25) (core+1,-2)
+  US   spike at (25, 27) fires: (26, 26) sentinel
+  US   spike at (29, 26) fires: (28, 25) spike; (28, 26) sentinel

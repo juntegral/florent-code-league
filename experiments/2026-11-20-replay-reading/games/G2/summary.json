@@ -1,0 +1,84 @@
+{
+ "bounds": {
+  "enemy_core_hit": 96,
+  "fire": 95,
+  "go": 64,
+  "place": 86,
+  "stock140": 65,
+  "stock60": 33,
+  "v_conn": 12
+ },
+ "departures": [
+  [
+   13,
+   "late:v_conn",
+   "v_conn not reached by r12 (bound of plan wins); reached never"
+  ],
+  [
+   34,
+   "late:stock60",
+   "stock60 not reached by r33 (bound of plan wins); reached never"
+  ],
+  [
+   65,
+   "late:go",
+   "go not reached by r64 (bound of plan wins); reached never"
+  ],
+  [
+   66,
+   "late:stock140",
+   "stock140 not reached by r65 (bound of plan wins); reached never"
+  ],
+  [
+   87,
+   "late:place",
+   "place not reached by r86 (bound of plan wins); reached never"
+  ],
+  [
+   96,
+   "late:fire",
+   "fire not reached by r95 (bound of plan wins); reached never"
+  ],
+  [
+   97,
+   "late:enemy_core_hit",
+   "enemy_core_hit not reached by r96 (bound of plan wins); reached never"
+  ]
+ ],
+ "events_not_counted": [],
+ "first_departure": [
+  13,
+  "late:v_conn",
+  "v_conn not reached by r12 (bound of plan wins); reached never"
+ ],
+ "flags": [
+  "opening"
+ ],
+ "gid": "1b38d886-ba5f-4b20-9718-51530a378288_2",
+ "label": "G2",
+ "map": "fano",
+ "milestones": {
+  "end": 999,
+  "enemy_core_hit": null,
+  "fire": null,
+  "go": null,
+  "place": null,
+  "stock140": null,
+  "stock60": null,
+  "v_conn": null
+ },
+ "n_ref": 11,
+ "opponent": "Pantheon",
+ "turning": 10,
+ "turning_per_indicator": {
+  "conn": 42,
+  "core": null,
+  "rate": 16,
+  "ticum": 16,
+  "value": 10
+ },
+ "turns": 1000,
+ "us": "A",
+ "win_condition": "titanium_collected",
+ "won": false
+}
