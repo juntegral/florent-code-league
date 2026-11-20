@@ -1,0 +1,23 @@
+{
+ "experiment": "2026-11-21-homecut-why",
+ "question": "The why layer of the home supply-line cut, per pressure type (builder hits on a line tile, barrier ring, spike beside the line, sentinel siege): rules, exchange accounting, branch test of hypothesis (1), departure vs home state for hypothesis (2). docs/decisions.md 2026-11-20 19:11 UTC entry.",
+ "constraints_kept": ["no server action", "every game through rr.open_game (tools/replay/holdout.py Holdout.why + graphfeat.refuse_holdout); 0 refused; set band only; no sealed map opened", "bots/ and existing tools not modified; new files only in this folder", "local games only inside branch_why.py (judge.run_branch: .venv/bin/fcode run ... --tle 10), 2 worker processes", "no replay file in this folder (branch replays in the scratch dir homecut-why/branch)"],
+ "games": "180 band combat games of our version 5 (bots/v4d), oresund excluded",
+ "order": [
+  {"step": 1, "cmd": "python3 -I experiments/2026-11-21-homecut-why/rule_arith.py", "out": ["rule_arith.txt"]},
+  {"step": 2, "cmd": "python3 -I experiments/2026-11-21-homecut-why/exchange.py", "out": ["exchange_run.txt", "episodes.jsonl"]},
+  {"step": 3, "cmd": "python3 -I experiments/2026-11-21-homecut-why/tables.py", "out": ["tables.txt"]},
+  {"step": 4, "cmd": "python3 -I experiments/2026-11-21-homecut-why/go_home.py; python3 -I experiments/2026-11-21-homecut-why/go_by_opp.py", "out": ["go_home.txt", "go_home.jsonl", "go_by_opp.txt"]},
+  {"step": 5, "cmd": "python3 -I experiments/2026-11-21-homecut-why/branch_why.py select", "out": ["moments.json", "moments.txt"], "note": "fixed selection rule in branch_why.py before any branch ran"},
+  {"step": 6, "cmd": "python3 -I experiments/2026-11-21-homecut-why/branch_why.py run", "out": ["branch_why.txt", "branch_why.jsonl"]},
+  {"step": 7, "cmd": "python3 -I experiments/2026-11-21-homecut-why/followup.py", "out": ["followup.txt"]},
+  {"step": 8, "cmd": "python3 -I experiments/2026-11-21-homecut-why/branch_why.py run2", "out": ["branch_why2.txt", "branch_why2.jsonl"]},
+  {"step": 9, "cmd": "python3 -I experiments/2026-11-21-homecut-why/branch_tables.py", "out": ["branch_tables.txt"]},
+  {"step": 10, "cmd": "python3 -I experiments/2026-11-21-homecut-why/diag_guard.py", "out": ["diag_guard.txt"]},
+  {"step": 11, "cmd": "python3 -I experiments/2026-11-21-homecut-why/exchange.py (rerun with the sensing fields); python3 -I experiments/2026-11-21-homecut-why/tables.py", "out": ["episodes.jsonl", "exchange_run.txt", "tables.txt"], "note": "old fields identical to the first run (changed fields 0, compared in the session); moments.json not regenerated"},
+  {"step": 12, "cmd": "python3 -I experiments/2026-11-21-homecut-why/followup_spike.py", "out": ["followup_spike.txt"]}
+ ],
+ "after_the_fact": ["run2 (audit_noidle on the HIT moments) added after run 1 was read", "HIT sensing fields (builder_sees_first, builder_sees_before_kill, core_sees) added after the branch runs", "diag_guard.py after the branch runs", "followup.py and followup_spike.py (follow-up spikes, barrier on the killed tile) after the tables were read"],
+ "not_written": "report.md: the harness refused report files from the agent; the text is in the agent's hand-back (structured result)",
+ "exit_nonzero": 0
+}

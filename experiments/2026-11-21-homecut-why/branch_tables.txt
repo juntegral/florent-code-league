@@ -1,0 +1,87 @@
+baselines 28, all reproduced through R+25: True
+====================================================================================================
+HIT1 x local_guard: 8 moments (5 within the puppet limit 0.10)
+  HIT1-O-1               target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 2 -> 2 (min 2 -> 2) | Ti end 159 -> 266 | builders lost 1 -> 0 | enemy spikes near 0 -> 0 | wealth_end 486 -> 576
+  HIT1-O-2               target alive False -> True, heals on it 0 -> 5, enemy hits on it 10 -> 10 | conn end 2 -> 3 (min 2 -> 3) | Ti end 612 -> 630 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 989 -> 1001
+  HIT1-Pantheon-1        target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 412 -> 359 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 806 -> 773  [puppet 0.16 > limit]
+  HIT1-Pantheon-2        target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 189 -> 189 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 665 -> 665
+  HIT1-Ipsum-1           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 2 -> 2 (min 2 -> 2) | Ti end 443 -> 534 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 800 -> 891  [puppet 0.35 > limit]
+  HIT1-Ipsum-2           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 517 -> 530 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 734 -> 743
+  HIT1-Experience-1      target alive False -> False, heals on it 0 -> 0, enemy hits on it 15 -> 15 | conn end 5 -> 3 (min 3 -> 3) | Ti end 123 -> 368 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 697 -> 876  [puppet 0.25 > limit]
+  HIT1-Experience-2      target alive False -> False, heals on it 0 -> 0, enemy hits on it 8 -> 8 | conn end 1 -> 1 (min 1 -> 1) | Ti end 263 -> 231 | builders lost 2 -> 0 | enemy spikes near 0 -> 0 | wealth_end 496 -> 524
+  within the limit: target saved (dead in baseline, alive in branch) 1 of 5; conn_end higher 1, lower 0
+====================================================================================================
+HIT1 x audit_noidle: 8 moments (6 within the puppet limit 0.10)
+  HIT1-O-1               target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 2 -> 2 (min 2 -> 2) | Ti end 159 -> 139 | builders lost 1 -> 1 | enemy spikes near 0 -> 0 | wealth_end 486 -> 466
+  HIT1-O-2               target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 2 -> 2 (min 2 -> 2) | Ti end 612 -> 612 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 989 -> 989
+  HIT1-Pantheon-1        target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 412 -> 412 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 806 -> 806
+  HIT1-Pantheon-2        target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 189 -> 70 | builders lost 0 -> 1 | enemy spikes near 0 -> 0 | wealth_end 665 -> 546
+  HIT1-Ipsum-1           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 2 -> 2 (min 2 -> 2) | Ti end 443 -> 433 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 800 -> 790  [puppet 0.28 > limit]
+  HIT1-Ipsum-2           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 1 -> 1 (min 1 -> 1) | Ti end 517 -> 537 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 734 -> 706  [puppet 0.12 > limit]
+  HIT1-Experience-1      target alive False -> False, heals on it 0 -> 0, enemy hits on it 15 -> 15 | conn end 5 -> 5 (min 3 -> 3) | Ti end 123 -> 123 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 697 -> 697
+  HIT1-Experience-2      target alive False -> False, heals on it 0 -> 0, enemy hits on it 8 -> 8 | conn end 1 -> 1 (min 1 -> 1) | Ti end 263 -> 225 | builders lost 2 -> 0 | enemy spikes near 0 -> 0 | wealth_end 496 -> 518
+  within the limit: target saved (dead in baseline, alive in branch) 0 of 6; conn_end higher 0, lower 0
+====================================================================================================
+HIT2 x local_guard: 4 moments (4 within the puppet limit 0.10)
+  HIT2-O-1               target alive False -> True, heals on it 0 -> 6, enemy hits on it 10 -> 8 | conn end 4 -> 4 (min 3 -> 4) | Ti end 152 -> 215 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 467 -> 519
+  HIT2-O-2               target alive False -> False, heals on it 0 -> 0, enemy hits on it 15 -> 15 | conn end 1 -> 1 (min 1 -> 1) | Ti end 3899 -> 3901 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 4202 -> 4204
+  HIT2-Ipsum-1           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 0 -> 0 (min 0 -> 0) | Ti end 15 -> 9 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 374 -> 371
+  HIT2-Ipsum-2           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 0 -> 0 (min 0 -> 0) | Ti end 354 -> 173 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 758 -> 640
+  within the limit: target saved (dead in baseline, alive in branch) 1 of 4; conn_end higher 0, lower 0
+====================================================================================================
+HIT2 x audit_noidle: 4 moments (4 within the puppet limit 0.10)
+  HIT2-O-1               target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 4 -> 4 (min 3 -> 3) | Ti end 152 -> 152 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 467 -> 467
+  HIT2-O-2               target alive False -> False, heals on it 0 -> 0, enemy hits on it 15 -> 15 | conn end 1 -> 1 (min 1 -> 1) | Ti end 3899 -> 3899 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 4202 -> 4202
+  HIT2-Ipsum-1           target alive False -> True, heals on it 0 -> 4, enemy hits on it 10 -> 8 | conn end 0 -> 2 (min 0 -> 1) | Ti end 15 -> 117 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 374 -> 424
+  HIT2-Ipsum-2           target alive False -> False, heals on it 0 -> 0, enemy hits on it 10 -> 10 | conn end 0 -> 0 (min 0 -> 0) | Ti end 354 -> 272 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 758 -> 676
+  within the limit: target saved (dead in baseline, alive in branch) 1 of 4; conn_end higher 1, lower 0
+====================================================================================================
+SPIKE x home_clear: 4 moments (2 within the puppet limit 0.10)
+  SPIKE-Experience-1     turret alive False -> False, our losses beside 3 -> 3, heals beside 0 -> 9, our spikes 1 -> 4 | conn end 3 -> 2 (min 1 -> 1) | Ti end 132 -> 99 | builders lost 0 -> 0 | enemy spikes near 2 -> 2 | wealth_end 434 -> 381
+  SPIKE-Experience-2     turret alive True -> False, our losses beside 5 -> 3, heals beside 0 -> 2, our spikes 0 -> 1 | conn end 0 -> 3 (min 0 -> 3) | Ti end 366 -> 416 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 748 -> 838  [puppet 0.21 > limit]
+  SPIKE-Pantheon-1       turret alive True -> False, our losses beside 3 -> 3, heals beside 0 -> 10, our spikes 0 -> 1 | conn end 2 -> 2 (min 1 -> 1) | Ti end 406 -> 418 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 723 -> 723
+  SPIKE-Pantheon-2       turret alive True -> False, our losses beside 3 -> 4, heals beside 0 -> 9, our spikes 0 -> 4 | conn end 0 -> 2 (min 0 -> 2) | Ti end 211 -> 147 | builders lost 0 -> 0 | enemy spikes near 1 -> 3 | wealth_end 471 -> 453  [puppet 0.10 > limit]
+  within the limit: turret killed (alive in baseline, dead in branch) 1 of 1; fewer losses beside 0, more 0; conn_end higher 0, lower 1
+====================================================================================================
+SPIKE x local_guard: 4 moments (2 within the puppet limit 0.10)
+  SPIKE-Experience-1     turret alive False -> False, our losses beside 3 -> 4, heals beside 0 -> 0, our spikes 1 -> 2 | conn end 3 -> 3 (min 1 -> 1) | Ti end 132 -> 171 | builders lost 0 -> 0 | enemy spikes near 2 -> 2 | wealth_end 434 -> 422
+  SPIKE-Experience-2     turret alive True -> False, our losses beside 5 -> 2, heals beside 0 -> 6, our spikes 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 366 -> 339 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 748 -> 764  [puppet 0.36 > limit]
+  SPIKE-Pantheon-1       turret alive True -> True, our losses beside 3 -> 3, heals beside 0 -> 0, our spikes 0 -> 1 | conn end 2 -> 2 (min 1 -> 1) | Ti end 406 -> 400 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 723 -> 697
+  SPIKE-Pantheon-2       turret alive True -> False, our losses beside 3 -> 2, heals beside 0 -> 12, our spikes 0 -> 2 | conn end 0 -> 0 (min 0 -> 0) | Ti end 211 -> 196 | builders lost 0 -> 0 | enemy spikes near 1 -> 1 | wealth_end 471 -> 473  [puppet 0.16 > limit]
+  within the limit: turret killed (alive in baseline, dead in branch) 0 of 1; fewer losses beside 0, more 1; conn_end higher 0, lower 0
+====================================================================================================
+BARRIER x audit_noidle: 6 moments (5 within the puppet limit 0.10)
+  BARRIER-O-1            entrance tiles held by the enemy at end 2 -> 0, our hits on the ring 0 -> 15, ring barriers removed 0 -> 1 | conn end 2 -> 2 (min 2 -> 2) | Ti end 208 -> 146 | builders lost 3 -> 3 | enemy spikes near 0 -> 0 | wealth_end 469 -> 410
+  BARRIER-O-2            entrance tiles held by the enemy at end 0 -> 0, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 540 -> 500 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 733 -> 693
+  BARRIER-Pantheon-1     entrance tiles held by the enemy at end 4 -> 2, our hits on the ring 0 -> 22, ring barriers removed 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 221 -> 225 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 481 -> 479  [puppet 0.12 > limit]
+  BARRIER-Pantheon-2     entrance tiles held by the enemy at end 2 -> 0, our hits on the ring 0 -> 15, ring barriers removed 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 120 -> 130 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 411 -> 406
+  BARRIER-Ipsum-1        entrance tiles held by the enemy at end 1 -> 0, our hits on the ring 0 -> 15, ring barriers removed 0 -> 1 | conn end 6 -> 5 (min 0 -> 0) | Ti end 159 -> 70 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 474 -> 379
+  BARRIER-Ipsum-2        entrance tiles held by the enemy at end 4 -> 2, our hits on the ring 0 -> 26, ring barriers removed 0 -> 1 | conn end 1 -> 1 (min 1 -> 1) | Ti end 511 -> 501 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 704 -> 670
+  within the limit: fewer entrance tiles held at end 4, more 0, same 1; conn_end higher 0, lower 1
+====================================================================================================
+BARRIER x home_clear: 6 moments (6 within the puppet limit 0.10)
+  BARRIER-O-1            entrance tiles held by the enemy at end 2 -> 2, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 2 -> 2 (min 2 -> 2) | Ti end 208 -> 208 | builders lost 3 -> 3 | enemy spikes near 0 -> 0 | wealth_end 469 -> 469
+  BARRIER-O-2            entrance tiles held by the enemy at end 0 -> 0, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 540 -> 540 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 733 -> 733
+  BARRIER-Pantheon-1     entrance tiles held by the enemy at end 4 -> 1, our hits on the ring 0 -> 0, ring barriers removed 0 -> 2 | conn end 0 -> 0 (min 0 -> 0) | Ti end 221 -> 48 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 481 -> 385
+  BARRIER-Pantheon-2     entrance tiles held by the enemy at end 2 -> 0, our hits on the ring 0 -> 0, ring barriers removed 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 120 -> 64 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 411 -> 372
+  BARRIER-Ipsum-1        entrance tiles held by the enemy at end 1 -> 1, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 6 -> 6 (min 0 -> 0) | Ti end 159 -> 159 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 474 -> 474
+  BARRIER-Ipsum-2        entrance tiles held by the enemy at end 4 -> 4, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 1 -> 1 (min 1 -> 1) | Ti end 511 -> 511 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 704 -> 704
+  within the limit: fewer entrance tiles held at end 2, more 0, same 4; conn_end higher 0, lower 0
+====================================================================================================
+BARRIER x local_guard: 6 moments (6 within the puppet limit 0.10)
+  BARRIER-O-1            entrance tiles held by the enemy at end 2 -> 2, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 2 -> 2 (min 2 -> 2) | Ti end 208 -> 201 | builders lost 3 -> 3 | enemy spikes near 0 -> 0 | wealth_end 469 -> 465
+  BARRIER-O-2            entrance tiles held by the enemy at end 0 -> 0, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 540 -> 527 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 733 -> 723
+  BARRIER-Pantheon-1     entrance tiles held by the enemy at end 4 -> 3, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 221 -> 208 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 481 -> 488
+  BARRIER-Pantheon-2     entrance tiles held by the enemy at end 2 -> 0, our hits on the ring 0 -> 0, ring barriers removed 0 -> 1 | conn end 0 -> 2 (min 0 -> 1) | Ti end 120 -> 222 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 411 -> 444
+  BARRIER-Ipsum-1        entrance tiles held by the enemy at end 1 -> 1, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 6 -> 5 (min 0 -> 0) | Ti end 159 -> 95 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 474 -> 404
+  BARRIER-Ipsum-2        entrance tiles held by the enemy at end 4 -> 4, our hits on the ring 0 -> 0, ring barriers removed 0 -> 0 | conn end 1 -> 1 (min 1 -> 1) | Ti end 511 -> 528 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 704 -> 712
+  within the limit: fewer entrance tiles held at end 2, more 0, same 4; conn_end higher 1, lower 1
+====================================================================================================
+SENTINEL x local_guard: 6 moments (5 within the puppet limit 0.10)
+  SENTINEL-O-1           turret alive False -> True, our losses beside 3 -> 2, heals beside 0 -> 0, our spikes 1 -> 2 | conn end 1 -> 1 (min 1 -> 1) | Ti end 153 -> 94 | builders lost 1 -> 0 | enemy spikes near 0 -> 0 | wealth_end 454 -> 448  [puppet 0.22 > limit]
+  SENTINEL-O-2           turret alive False -> False, our losses beside 3 -> 2, heals beside 0 -> 0, our spikes 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 496 -> 589 | builders lost 1 -> 1 | enemy spikes near 0 -> 0 | wealth_end 703 -> 752
+  SENTINEL-Pantheon-1    turret alive False -> False, our losses beside 4 -> 4, heals beside 0 -> 0, our spikes 0 -> 0 | conn end 0 -> 0 (min 0 -> 0) | Ti end 37 -> 37 | builders lost 1 -> 1 | enemy spikes near 0 -> 0 | wealth_end 205 -> 205
+  SENTINEL-Ipsum-1       turret alive False -> False, our losses beside 2 -> 1, heals beside 0 -> 0, our spikes 0 -> 2 | conn end 3 -> 5 (min 3 -> 5) | Ti end 259 -> 190 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 625 -> 579
+  SENTINEL-Pantheon-2    turret alive False -> False, our losses beside 3 -> 3, heals beside 0 -> 0, our spikes 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 139 -> 152 | builders lost 1 -> 1 | enemy spikes near 0 -> 0 | wealth_end 560 -> 570
+  SENTINEL-Ipsum-2       turret alive True -> True, our losses beside 3 -> 3, heals beside 0 -> 0, our spikes 0 -> 1 | conn end 0 -> 0 (min 0 -> 0) | Ti end 314 -> 252 | builders lost 0 -> 0 | enemy spikes near 0 -> 0 | wealth_end 725 -> 683
+  within the limit: turret killed (alive in baseline, dead in branch) 0 of 1; fewer losses beside 2, more 0; conn_end higher 1, lower 0

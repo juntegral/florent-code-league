@@ -33,6 +33,8 @@ Per episode:
                (HIT: heal the line tile, orthogonally adjacent, R-HEAL-01; SPIKE: attack the spike, orthogonally
                adjacent; BARRIER: attack a ring barrier); our Ti and ammo then; time available = kill round - first
                round (HIT) or rounds until the first loss (SPIKE / SENTINEL).
+  sensing      (HIT, added after the branch runs) a builder of ours sees the hit tile (r2 20) at the first hit / in any
+               round up to the kill; the core sees it (r2 36).
   our answer   inside the episode (first round .. kill/loss round, or + 20 rounds when nothing is lost): our heals on
                the target (HIT) or on any line tile next to the spike (SPIKE); our attacks on the spike / barriers /
                sentinel; our spike or gunner placed beside / on a line to it; our rebuild of the killed tile (a
@@ -263,6 +265,15 @@ def one(g):
                       "killed": kill is not None})
             end = kill[0] if kill else min(ep["last"] + 20, last_r)
             o["seen"] = seen_by(prev, us, ep.get("att_pos", t))
+            # who can see the damage on the tile itself (added after the branch runs: local_guard acts only on damage a
+            # builder senses, bots/_judge/chainguard.py _damaged): a builder of ours with the tile within r2 20 (doc:958)
+            # in the first round, or in any round up to the kill; the core (r2 36 from its footprint, doc:897)
+            near_b = lambda S: any((t[0] - b["x"]) ** 2 + (t[1] - b["y"]) ** 2 <= 20 for b in S.bots[us])  # noqa: E731
+            o["builder_sees_first"] = near_b(prev)
+            o["builder_sees_before_kill"] = any(near_b(states[x]) for x in range(ep["first"], end + 1) if x in states)
+            c0 = prev.core[us]
+            o["core_sees"] = bool(c0) and any((t[0] - c0["x"] - dx) ** 2 + (t[1] - c0["y"] - dy) ** 2 <= 36
+                                              for dx in (0, 1) for dy in (0, 1))
             o["walk"] = walk_to(prev, us, stand_n4(prev, t))
             o["time_avail"] = (kill[0] - ep["first"]) if kill else None
             o["heals"] = sum(1 for (hr, x, y) in our_heal if ep["first"] <= hr <= end and (x, y) == t)

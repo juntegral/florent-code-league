@@ -1,0 +1,11 @@
+builder hits to remove (2 per hit): conveyor 10 (= 20 Ti), harvester 15 (= 30 Ti), barrier 15 (= 30 Ti), spike 20 (= 40 Ti), sentinel 20 (= 40 Ti), builder 20 (= 40 Ti)
+one healer (+4 per round, 1 Ti) against k attackers (2 each per round): net HP per round k=1: +2 (Ti per round ours 1, theirs 2), k=2: +0 (Ti per round ours 1, theirs 4), k=3: -2 (Ti per round ours 1, theirs 6)
+one attacker on a conveyor with the healer healing only when hurt: heals needed per round 2/4 = 0.50 (Ti per round 0.50 vs their 2)
+spike on a building with no bot of ours on it: conveyor dies at strike 2 (round 4 after the first strike), harvester at strike 3
+spike vs one tile kept alive by heals: loss 12 per 4 rounds = 3 per round; heals needed per 4 rounds 3 (Ti 3); a spike touching n line tiles needs n=1: 3, n=2: 6, n=3: 9, n=5: 15 heals per 4 rounds
+a builder attacking a spike stands in its reach: the spike needs 20 hits (20 rounds, 40 Ti); the builder dies at strike 4 (by round 12 after the first strike)
+a gunner on a spike from outside its reach: 6 shots = 24 ammo = 12 Voltium, 20 Ti base
+own spike beside an enemy barrier ring: each barrier dies at strike 3 (round 8 after the first), all barriers it touches at once
+barrier exchange: their 3 Ti base vs our 30 Ti by builder hits = 10x
+sentinel on one line tile: 18 per 2 rounds = 9 per round; healers needed to hold it 3 (4 each); a conveyor dies at shot 2
+core income estimate after every entrance empties: share of the old estimate left after k rounds: k=5 0.77, k=10 0.60, k=14 0.49, k=20 0.36, k=30 0.21
