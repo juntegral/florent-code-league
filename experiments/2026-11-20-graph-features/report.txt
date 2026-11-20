@@ -1,77 +1,127 @@
 $ python3 -I experiments/2026-11-20-graph-features/report.py
-selected {'loss': 214, 'win': 241} computed {'loss': 12, 'win': 10}
+selected {'loss': 214, 'win': 241} computed {'loss': 214, 'win': 241}
 SPIKE_STRANGLE trigger round recomputed == stored: True mismatches 0
-SS losses 6 other losses 6 wins 10
+SS losses 112 other losses 102 wins 241
 
 (a) lead = reference round - event round (positive: the event came first)
-top3_spike             happens   5/6  <=r200   5  before tag   2  lead_tag {"n": 5, "min": -113, "q1": -72.0, "median": -26.0, "q3": 4.0, "max": 9}
-                         bins_tag {"<0 (after)": 3, "0": 0, "1-9": 2, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 4, "q1": 4.0, "median": 4.0, "q3": 4.0, "max": 4} bins {"<0 (after)": 0, "0": 0, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-any_cut_spike          happens   6/6  <=r200   6  before tag   5  lead_tag {"n": 6, "min": -72, "q1": 1.8, "median": 4.5, "q3": 8.0, "max": 9}
-                         bins_tag {"<0 (after)": 1, "0": 0, "1-9": 5, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 4, "q1": 4.0, "median": 4.0, "q3": 4.0, "max": 4} bins {"<0 (after)": 0, "0": 0, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-half_cut_weight_spike  happens   4/6  <=r200   4  before tag   2  lead_tag {"n": 4, "min": -113, "q1": -47.8, "median": -11.0, "q3": 4.2, "max": 5}
-                         bins_tag {"<0 (after)": 2, "0": 0, "1-9": 2, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 0, "0": 1, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-ring_spike             happens   5/6  <=r200   5  before tag   3  lead_tag {"n": 5, "min": -101, "q1": -1.0, "median": 1.0, "q3": 5.0, "max": 5}
-                         bins_tag {"<0 (after)": 2, "0": 0, "1-9": 3, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 0, "0": 1, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-cut_turret             happens   0/6  <=r200   0  before tag   0  lead_tag null
-                         bins_tag {"<0 (after)": 0, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 0, lead_diss null bins {"<0 (after)": 0, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-conn_drop2             happens   6/6  <=r200   6  before tag   0  lead_tag {"n": 6, "min": -77, "q1": -62.5, "median": -40.0, "q3": -19.0, "max": 0}
-                         bins_tag {"<0 (after)": 5, "0": 1, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": -20, "q1": -20.0, "median": -20.0, "q3": -20.0, "max": -20} bins {"<0 (after)": 1, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-share_below_0.4        happens   6/6  <=r200   6  before tag   1  lead_tag {"n": 6, "min": -98, "q1": -55.8, "median": -34.0, "q3": -6.2, "max": 14}
-                         bins_tag {"<0 (after)": 5, "0": 0, "1-9": 0, "10-19": 1, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": -6, "q1": -6.0, "median": -6.0, "q3": -6.0, "max": -6} bins {"<0 (after)": 1, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_touch            happens   6/6  <=r200   6  before tag   6  lead_tag {"n": 6, "min": 3, "q1": 5.0, "median": 7.0, "q3": 9.0, "max": 11}
-                         bins_tag {"<0 (after)": 0, "0": 0, "1-9": 5, "10-19": 1, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 4, "q1": 4.0, "median": 4.0, "q3": 4.0, "max": 4} bins {"<0 (after)": 0, "0": 0, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_cheb2            happens   5/6  <=r200   5  before tag   3  lead_tag {"n": 5, "min": -101, "q1": -1.0, "median": 1.0, "q3": 5.0, "max": 5}
-                         bins_tag {"<0 (after)": 2, "0": 0, "1-9": 3, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 0, "0": 1, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_cheb4            happens   6/6  <=r200   6  before tag   5  lead_tag {"n": 6, "min": -9, "q1": 3.5, "median": 7.0, "q3": 9.0, "max": 11}
-                         bins_tag {"<0 (after)": 1, "0": 0, "1-9": 4, "10-19": 1, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 4, "q1": 4.0, "median": 4.0, "q3": 4.0, "max": 4} bins {"<0 (after)": 0, "0": 0, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_any              happens   6/6  <=r200   6  before tag   6  lead_tag {"n": 6, "min": 3, "q1": 9.0, "median": 10.0, "q3": 14.8, "max": 21}
-                         bins_tag {"<0 (after)": 0, "0": 0, "1-9": 3, "10-19": 2, "20-49": 1, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": 4, "q1": 4.0, "median": 4.0, "q3": 4.0, "max": 4} bins {"<0 (after)": 0, "0": 0, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_kill1            happens   6/6  <=r200   6  before tag   3  lead_tag {"n": 6, "min": 0, "q1": 0.0, "median": 2.0, "q3": 4.0, "max": 6}
-                         bins_tag {"<0 (after)": 0, "0": 3, "1-9": 3, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": -1, "q1": -1.0, "median": -1.0, "q3": -1.0, "max": -1} bins {"<0 (after)": 1, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-spike_kill3            happens   6/6  <=r200   6  before tag   0  lead_tag {"n": 6, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 0}
-                         bins_tag {"<0 (after)": 0, "0": 6, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
-                         dissection games 1, happens 1, lead_diss {"n": 1, "min": -5, "q1": -5.0, "median": -5.0, "q3": -5.0, "max": -5} bins {"<0 (after)": 1, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+top3_spike             happens  96/112  <=r200  95  before tag  49  lead_tag {"n": 96, "min": -167, "q1": -21.5, "median": 1.5, "q3": 5.0, "max": 25}
+                         bins_tag {"<0 (after)": 44, "0": 3, "1-9": 47, "10-19": 1, "20-49": 1, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 19, lead_diss {"n": 19, "min": -172, "q1": -13.0, "median": -1.0, "q3": 0.0, "max": 4} bins {"<0 (after)": 11, "0": 6, "1-9": 2, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+any_cut_spike          happens 111/112  <=r200 111  before tag  91  lead_tag {"n": 111, "min": -122, "q1": 4.0, "median": 5.0, "q3": 5.0, "max": 59}
+                         bins_tag {"<0 (after)": 20, "0": 0, "1-9": 86, "10-19": 3, "20-49": 1, "50-99": 1, ">=100": 0}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": -2, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 11} bins {"<0 (after)": 3, "0": 16, "1-9": 3, "10-19": 1, "20-49": 0, "50-99": 0, ">=100": 0}
+half_cut_weight_spike  happens  54/112  <=r200  53  before tag  26  lead_tag {"n": 54, "min": -134, "q1": -14.8, "median": -0.5, "q3": 5.0, "max": 9}
+                         bins_tag {"<0 (after)": 27, "0": 1, "1-9": 26, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 12, lead_diss {"n": 12, "min": -24, "q1": -3.2, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 5, "0": 7, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+ring_spike             happens 100/112  <=r200  97  before tag  59  lead_tag {"n": 100, "min": -622, "q1": -20.2, "median": 3.5, "q3": 5.0, "max": 21}
+                         bins_tag {"<0 (after)": 41, "0": 0, "1-9": 56, "10-19": 2, "20-49": 1, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 22, lead_diss {"n": 22, "min": -627, "q1": -12.5, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 10, "0": 12, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+cut_turret             happens   9/112  <=r200   7  before tag   0  lead_tag {"n": 9, "min": -225, "q1": -77.0, "median": -57.0, "q3": -21.0, "max": -5}
+                         bins_tag {"<0 (after)": 9, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 2, lead_diss {"n": 2, "min": -230, "q1": -220.5, "median": -211.0, "q3": -201.5, "max": -192} bins {"<0 (after)": 2, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+conn_drop2             happens  99/112  <=r200  97  before tag   2  lead_tag {"n": 99, "min": -182, "q1": -46.0, "median": -14.0, "q3": 0.0, "max": 50}
+                         bins_tag {"<0 (after)": 71, "0": 26, "1-9": 1, "10-19": 0, "20-49": 0, "50-99": 1, ">=100": 0}
+                         dissection games 23, happens 21, lead_diss {"n": 21, "min": -191, "q1": -48.0, "median": -19.0, "q3": -5.0, "max": -1} bins {"<0 (after)": 21, "0": 0, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+share_below_0.4        happens 109/112  <=r200 107  before tag  62  lead_tag {"n": 109, "min": -192, "q1": -44.0, "median": 14.0, "q3": 39.0, "max": 104}
+                         bins_tag {"<0 (after)": 46, "0": 1, "1-9": 4, "10-19": 12, "20-49": 32, "50-99": 13, ">=100": 1}
+                         dissection games 23, happens 21, lead_diss {"n": 21, "min": -139, "q1": -53.0, "median": -6.0, "q3": 27.0, "max": 81} bins {"<0 (after)": 11, "0": 0, "1-9": 1, "10-19": 2, "20-49": 5, "50-99": 2, ">=100": 0}
+spike_touch            happens 112/112  <=r200 112  before tag 112  lead_tag {"n": 112, "min": 3, "q1": 5.0, "median": 5.0, "q3": 9.0, "max": 59}
+                         bins_tag {"<0 (after)": 0, "0": 0, "1-9": 100, "10-19": 9, "20-49": 2, "50-99": 1, ">=100": 0}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 12} bins {"<0 (after)": 0, "0": 19, "1-9": 3, "10-19": 1, "20-49": 0, "50-99": 0, ">=100": 0}
+spike_cheb2            happens 100/112  <=r200  97  before tag  59  lead_tag {"n": 100, "min": -622, "q1": -20.2, "median": 3.5, "q3": 5.0, "max": 21}
+                         bins_tag {"<0 (after)": 41, "0": 0, "1-9": 56, "10-19": 2, "20-49": 1, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 22, lead_diss {"n": 22, "min": -627, "q1": -12.5, "median": 0.0, "q3": 0.0, "max": 0} bins {"<0 (after)": 10, "0": 12, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+spike_cheb4            happens 111/112  <=r200 111  before tag  95  lead_tag {"n": 111, "min": -122, "q1": 5.0, "median": 5.0, "q3": 5.0, "max": 59}
+                         bins_tag {"<0 (after)": 16, "0": 0, "1-9": 86, "10-19": 5, "20-49": 3, "50-99": 1, ">=100": 0}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": -14, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 6} bins {"<0 (after)": 2, "0": 19, "1-9": 2, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+spike_any              happens 112/112  <=r200 112  before tag 112  lead_tag {"n": 112, "min": 3, "q1": 5.0, "median": 5.0, "q3": 11.0, "max": 104}
+                         bins_tag {"<0 (after)": 0, "0": 0, "1-9": 81, "10-19": 16, "20-49": 12, "50-99": 2, ">=100": 1}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": 0, "q1": 0.0, "median": 0.0, "q3": 9.5, "max": 42} bins {"<0 (after)": 0, "0": 14, "1-9": 3, "10-19": 3, "20-49": 3, "50-99": 0, ">=100": 0}
+spike_kill1            happens 112/112  <=r200 112  before tag  44  lead_tag {"n": 112, "min": 0, "q1": 0.0, "median": 0.0, "q3": 4.0, "max": 50}
+                         bins_tag {"<0 (after)": 0, "0": 68, "1-9": 40, "10-19": 1, "20-49": 2, "50-99": 1, ">=100": 0}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": -5, "q1": -5.0, "median": -5.0, "q3": -4.0, "max": 7} bins {"<0 (after)": 20, "0": 0, "1-9": 3, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+spike_kill3            happens 112/112  <=r200 112  before tag   0  lead_tag {"n": 112, "min": 0, "q1": 0.0, "median": 0.0, "q3": 0.0, "max": 0}
+                         bins_tag {"<0 (after)": 0, "0": 112, "1-9": 0, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
+                         dissection games 23, happens 23, lead_diss {"n": 23, "min": -25, "q1": -5.0, "median": -5.0, "q3": -5.0, "max": 5} bins {"<0 (after)": 21, "0": 0, "1-9": 2, "10-19": 0, "20-49": 0, "50-99": 0, ">=100": 0}
 
 (b) event by r200: SS losses / other losses / wins (all, top-five opponents, others)
-top3_spike             SS   5/6 (before tag   2) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 5/6 W 0/2 | rest: SS 0/0 W 0/8
-any_cut_spike          SS   6/6 (before tag   5) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-half_cut_weight_spike  SS   4/6 (before tag   2) other-L   1/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 4/6 W 0/2 | rest: SS 0/0 W 0/8
-ring_spike             SS   5/6 (before tag   3) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 5/6 W 0/2 | rest: SS 0/0 W 0/8
-cut_turret             SS   0/6 (before tag   0) other-L   1/6  W   1/10 (ever   1) | P(SS|ev,vs W) 0.0  P(L|ev) 0.5 | top5: SS 0/6 W 0/2 | rest: SS 0/0 W 1/8
-conn_drop2             SS   6/6 (before tag   0) other-L   3/6  W   0/10 (ever   1) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-share_below_0.4        SS   6/6 (before tag   1) other-L   4/6  W   2/10 (ever   2) | P(SS|ev,vs W) 0.75  P(L|ev) 0.833 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 2/8
-spike_touch            SS   6/6 (before tag   6) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-spike_cheb2            SS   5/6 (before tag   3) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 5/6 W 0/2 | rest: SS 0/0 W 0/8
-spike_cheb4            SS   6/6 (before tag   5) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-spike_any              SS   6/6 (before tag   6) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-spike_kill1            SS   6/6 (before tag   3) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
-spike_kill3            SS   6/6 (before tag   0) other-L   2/6  W   0/10 (ever   0) | P(SS|ev,vs W) 1.0  P(L|ev) 1.0 | top5: SS 6/6 W 0/2 | rest: SS 0/0 W 0/8
+top3_spike             SS  95/112 (before tag  49) other-L  12/102  W   3/241 (ever   3) | P(SS|ev,vs W) 0.969  P(L|ev) 0.973 | top5: SS 95/112 W 3/18 | rest: SS 0/0 W 0/223
+any_cut_spike          SS 111/112 (before tag  91) other-L  24/102  W   5/241 (ever   7) | P(SS|ev,vs W) 0.957  P(L|ev) 0.964 | top5: SS 111/112 W 5/18 | rest: SS 0/0 W 0/223
+half_cut_weight_spike  SS  53/112 (before tag  26) other-L   4/102  W   1/241 (ever   1) | P(SS|ev,vs W) 0.981  P(L|ev) 0.983 | top5: SS 53/112 W 1/18 | rest: SS 0/0 W 0/223
+ring_spike             SS  97/112 (before tag  59) other-L  18/102  W   4/241 (ever   4) | P(SS|ev,vs W) 0.96  P(L|ev) 0.966 | top5: SS 97/112 W 4/18 | rest: SS 0/0 W 0/223
+cut_turret             SS   7/112 (before tag   0) other-L  15/102  W  30/241 (ever  33) | P(SS|ev,vs W) 0.189  P(L|ev) 0.423 | top5: SS 7/112 W 1/18 | rest: SS 0/0 W 29/223
+conn_drop2             SS  97/112 (before tag   2) other-L  49/102  W  19/241 (ever  31) | P(SS|ev,vs W) 0.836  P(L|ev) 0.885 | top5: SS 97/112 W 5/18 | rest: SS 0/0 W 14/223
+share_below_0.4        SS 107/112 (before tag  62) other-L  50/102  W  72/241 (ever  75) | P(SS|ev,vs W) 0.598  P(L|ev) 0.686 | top5: SS 107/112 W 4/18 | rest: SS 0/0 W 68/223
+spike_touch            SS 112/112 (before tag 112) other-L  29/102  W   7/241 (ever   7) | P(SS|ev,vs W) 0.941  P(L|ev) 0.953 | top5: SS 112/112 W 7/18 | rest: SS 0/0 W 0/223
+spike_cheb2            SS  97/112 (before tag  59) other-L  18/102  W   4/241 (ever   4) | P(SS|ev,vs W) 0.96  P(L|ev) 0.966 | top5: SS 97/112 W 4/18 | rest: SS 0/0 W 0/223
+spike_cheb4            SS 111/112 (before tag  95) other-L  25/102  W   4/241 (ever   4) | P(SS|ev,vs W) 0.965  P(L|ev) 0.971 | top5: SS 111/112 W 4/18 | rest: SS 0/0 W 0/223
+spike_any              SS 112/112 (before tag 112) other-L  30/102  W   9/241 (ever   9) | P(SS|ev,vs W) 0.926  P(L|ev) 0.94 | top5: SS 112/112 W 8/18 | rest: SS 0/0 W 1/223
+spike_kill1            SS 112/112 (before tag  44) other-L  29/102  W   8/241 (ever   8) | P(SS|ev,vs W) 0.933  P(L|ev) 0.946 | top5: SS 112/112 W 8/18 | rest: SS 0/0 W 0/223
+spike_kill3            SS 112/112 (before tag   0) other-L  29/102  W   6/241 (ever   6) | P(SS|ev,vs W) 0.949  P(L|ev) 0.959 | top5: SS 112/112 W 6/18 | rest: SS 0/0 W 0/223
 
 (c) dissection losses (v3 vs top five): dissection first-spike round vs graph view
+Cookie dovre    diss r92   top3 r104  anycut r92   touch r92   kill1 r97   first_drop (97, 'spike') drop2 (109, ['spike']) share<.4 r11 themlead2 r109 | share<0.4 r11 before dissection r92
+Cookie fano     diss r16   top3 r16   anycut r16   touch r16   kill1 r21   first_drop (21, 'spike') drop2 (21, ['spike']) share<.4 r69 themlead2 r33 | -
+Cookie hallands diss r46   top3 r60   anycut r46   touch r46   kill1 r51   first_drop (51, 'spike') drop2 (65, ['spike']) share<.4 r19 themlead2 r29 | share<0.4 r19 before dissection r46
+Cookie heimaey  diss r26   top3 r198  anycut r26   touch r26   kill1 r31   first_drop (31, 'spike') drop2 (147, ['spike']) share<.4 r165 themlead2 r37 | -
+Cookie oresund  diss rNone top3 rNone anycut rNone touch rNone kill1 rNone first_drop None drop2 None share<.4 rNone themlead2 r12 | economy map: graph them_conn_lead2 r12
+Cookie senja    diss r23   top3 rNone anycut r23   touch r23   kill1 r28   first_drop (28, 'spike') drop2 (36, ['spike']) share<.4 r140 themlead2 r44 | -
+Cookie tjorn    diss r14   top3 rNone anycut r14   touch r14   kill1 r19   first_drop (19, 'spike') drop2 None share<.4 r31 themlead2 r54 | -
+Merch  dovre    diss r38   top3 r38   anycut r38   touch r38   kill1 r43   first_drop (43, 'spike') drop2 (86, ['spike']) share<.4 r2 themlead2 r61 | share<0.4 r2 before dissection r38
+Merch  fano     diss r14   top3 r14   anycut r14   touch r14   kill1 r19   first_drop (19, 'spike') drop2 (19, ['spike']) share<.4 r100 themlead2 r19 | -
+Merch  hallands diss r49   top3 r49   anycut r49   touch r49   kill1 r54   first_drop (54, 'spike') drop2 (54, ['spike']) share<.4 r5 themlead2 r30 | share<0.4 r5 before dissection r49
+Merch  heimaey  diss r19   top3 r21   anycut r19   touch r19   kill1 r22   first_drop (22, 'spike') drop2 (107, ['spike']) share<.4 r32 themlead2 r107 | -
 Merch  oresund  diss rNone top3 rNone anycut rNone touch rNone kill1 rNone first_drop None drop2 None share<.4 rNone themlead2 r12 | economy map: graph them_conn_lead2 r12
+Merch  tjorn    diss r62   top3 r81   anycut r62   touch r62   kill1 r67   first_drop (67, 'spike') drop2 (86, ['spike']) share<.4 r2 themlead2 r86 | share<0.4 r2 before dissection r62
+AD     dovre    diss r46   top3 rNone anycut rNone touch r46   kill1 r51   first_drop (148, 'builder') drop2 (491, ['builder', 'turret']) share<.4 r16 themlead2 r148 | first drop r148 cause builder; conn_drop2 r491 with no spike-covered loss (['builder', 'turret']); share<0.4 r16 before dissection r46; no cut tile ever under spike cover
+AD     fano     diss r11   top3 r12   anycut r12   touch r11   kill1 r16   first_drop (16, 'spike') drop2 (36, ['spike']) share<.4 r30 themlead2 r36 | -
+AD     hallands diss r49   top3 r48   anycut r43   touch r43   kill1 r48   first_drop (48, 'spike') drop2 (50, ['spike']) share<.4 r72 themlead2 r50 | first drop r48 before dissection r49
 AD     heimaey  diss r25   top3 r21   anycut r21   touch r21   kill1 r26   first_drop (26, 'spike') drop2 (45, ['spike']) share<.4 r31 themlead2 r45 | -
+AD     senja    diss r31   top3 r55   anycut r31   touch r31   kill1 r36   first_drop (36, 'spike') drop2 (36, ['spike']) share<.4 r102 themlead2 r38 | -
+AD     tjorn    diss r28   top3 r28   anycut r28   touch r28   kill1 r33   first_drop (33, 'spike') drop2 None share<.4 r10 themlead2 r267 | share<0.4 r10 before dissection r28
+O(1)   dovre    diss r92   top3 rNone anycut r66   touch r66   kill1 r71   first_drop (71, 'spike') drop2 (432, ['spike', 'turret']) share<.4 r25 themlead2 r421 | first drop r71 before dissection r92; share<0.4 r25 before dissection r92
+O(1)   fano     diss r12   top3 r113  anycut r24   touch r12   kill1 r17   first_drop (17, 'spike') drop2 (71, ['spike', 'turret']) share<.4 r140 themlead2 r17 | -
+O(1)   hallands diss r67   top3 r83   anycut r56   touch r55   kill1 r60   first_drop (60, 'spike') drop2 (69, ['spike']) share<.4 r22 themlead2 r34 | first drop r60 before dissection r67; share<0.4 r22 before dissection r67
+O(1)   heimaey  diss r30   top3 r40   anycut r30   touch r30   kill1 r33   first_drop (33, 'spike') drop2 (45, ['spike']) share<.4 r100 themlead2 r45 | -
+O(1)   tjorn    diss r27   top3 rNone anycut r24   touch r18   kill1 r25   first_drop (25, 'spike') drop2 (80, ['spike']) share<.4 rNone themlead2 r11 | first drop r25 before dissection r27
+WER    dovre    diss r46   top3 r46   anycut r46   touch r46   kill1 r51   first_drop (51, 'spike') drop2 (169, ['spike']) share<.4 r2 themlead2 r186 | share<0.4 r2 before dissection r46
+WER    fano     diss r12   top3 r12   anycut r12   touch r12   kill1 r17   first_drop (17, 'spike') drop2 (37, ['spike']) share<.4 r2 themlead2 r51 | share<0.4 r2 before dissection r12
+WER    hallands diss r31   top3 r33   anycut r33   touch r31   kill1 r36   first_drop (36, 'spike') drop2 (222, ['spike']) share<.4 r4 themlead2 r26 | share<0.4 r4 before dissection r31
+WER    heimaey  diss r13   top3 r14   anycut r14   touch r13   kill1 r18   first_drop (18, 'spike') drop2 (85, ['spike']) share<.4 r4 themlead2 r85 | share<0.4 r4 before dissection r13
+WER    oresund  diss rNone top3 rNone anycut rNone touch rNone kill1 rNone first_drop None drop2 None share<.4 rNone themlead2 r12 | economy map: graph them_conn_lead2 r12
+WER    senja    diss r32   top3 rNone anycut r32   touch r32   kill1 r37   first_drop (37, 'spike') drop2 (37, ['spike']) share<.4 rNone themlead2 r187 | -
 
 first drop of connected harvesters with a removed tile, by r200: cause counts
-SS 6 {"spike": 6}
-other_loss 6 {"builder": 1, "none_by_r200": 3, "spike": 2}
-win 10 {"none_by_r200": 10}
+SS 112 {"spike": 111, "turret": 1}
+other_loss 102 {"builder": 25, "none_by_r200": 47, "spike": 25, "turret": 5}
+win 241 {"builder": 23, "none_by_r200": 208, "spike": 5, "turret": 5}
 
 (d) cases
-spike touches our economy by r200 but no cut tile under spike by r200: {'loss': 0, 'win': 0}
-losses without SPIKE_STRANGLE that have a cut under spike and a spike-covered chain loss by r200: 2
+spike touches our economy by r200 but no cut tile under spike by r200: {'loss': 6, 'win': 2}
+losses without SPIKE_STRANGLE that have a cut under spike and a spike-covered chain loss by r200: 24
    {"key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_4", "map": "dovre", "opp": "we eat rocks", "v": 1, "tags": ["CORE_RUSHED"], "any_cut_spike": 119, "first_spike_drop": 124, "spike_kills_200": 13, "ti200": [860, 1150]}
    {"key": "4ca7e090-bb4b-443a-8255-9e94ac14fe71_4", "map": "dovre", "opp": "we eat rocks", "v": 3, "tags": ["NO_STRIKE"], "any_cut_spike": 55, "first_spike_drop": 57, "spike_kills_200": 19, "ti200": [630, 1000]}
-SS losses: first spike kill round - any_cut_spike round: {'n': 6, 'min': -78, 'q1': 1.8, 'median': 4.5, 'q3': 5.0, 'max': 5} {'<0 (after)': 1, '0': 0, '1-9': 5, '10-19': 0, '20-49': 0, '50-99': 0, '>=100': 0}
-any_cut_spike by r200, and a spike-covered chain loss by r200: {'SS': {'any_cut_spike_r200': 6, 'and_spike_covered_drop_r200': 6}, 'win': {'any_cut_spike_r200': 0, 'and_spike_covered_drop_r200': 0}}
+   {"key": "a4344bf9-100e-4095-bbd1-4a2ce9591f85_4", "map": "dovre", "opp": "O(1)", "v": 1, "tags": ["LATE_TITANIUM"], "any_cut_spike": 103, "first_spike_drop": 108, "spike_kills_200": 26, "ti200": [1630, 1210]}
+   {"key": "d5d77b9f-4e1f-4abf-a517-a39b20b2614c_4", "map": "dovre", "opp": "AlphaDuck", "v": 2, "tags": ["LATE_TITANIUM"], "any_cut_spike": 55, "first_spike_drop": 60, "spike_kills_200": 17, "ti200": [660, 1320]}
+   {"key": "1c03fab3-7f7a-4ccf-b422-29f8a043ca1b_7", "map": "heimaey", "opp": "Cookie SE", "v": 3, "tags": ["STRIKE_FAILED"], "any_cut_spike": 23, "first_spike_drop": 28, "spike_kills_200": 36, "ti200": [1800, 1870]}
+   {"key": "cf4dd266-b04a-4446-af6c-fea34f3349df_4", "map": "dovre", "opp": "O(1)", "v": 2, "tags": ["LATE_TITANIUM"], "any_cut_spike": 111, "first_spike_drop": 116, "spike_kills_200": 5, "ti200": [1110, 1230]}
+   {"key": "76106338-ca74-4326-bcc1-c0d758403cd0_1", "map": "senja", "opp": "we eat rocks", "v": 1, "tags": [], "any_cut_spike": 90, "first_spike_drop": 95, "spike_kills_200": 24, "ti200": [1330, 1400]}
+   {"key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_4", "map": "dovre", "opp": "we eat rocks", "v": 3, "tags": ["NO_STRIKE"], "any_cut_spike": 46, "first_spike_drop": 51, "spike_kills_200": 24, "ti200": [570, 930]}
+   {"key": "cf4dd266-b04a-4446-af6c-fea34f3349df_1", "map": "senja", "opp": "O(1)", "v": 2, "tags": [], "any_cut_spike": 160, "first_spike_drop": 165, "spike_kills_200": 10, "ti200": [2200, 2170]}
+   {"key": "dfac6d2a-9338-4ddb-a046-b93d5f3d9107_6", "map": "tjorn", "opp": "O(1)", "v": 3, "tags": ["NO_STRIKE"], "any_cut_spike": 42, "first_spike_drop": 43, "spike_kills_200": 4, "ti200": [970, 1320]}
+   {"key": "c6afcd29-daf0-4d03-be53-97c6629b0873_1", "map": "senja", "opp": "O(1)", "v": 1, "tags": ["CORE_RUSHED"], "any_cut_spike": 141, "first_spike_drop": 146, "spike_kills_200": 19, "ti200": [1850, 2220]}
+   {"key": "2af27d56-12ea-439a-8ada-5957af5ac2d4_4", "map": "dovre", "opp": "AlphaDuck", "v": 1, "tags": ["LATE_TITANIUM"], "any_cut_spike": 74, "first_spike_drop": 79, "spike_kills_200": 35, "ti200": [690, 1370]}
+   {"key": "1c03fab3-7f7a-4ccf-b422-29f8a043ca1b_3", "map": "fano", "opp": "Cookie SE", "v": 3, "tags": ["NO_STRIKE"], "any_cut_spike": 15, "first_spike_drop": 20, "spike_kills_200": 50, "ti200": [490, 820]}
+   {"key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_4", "map": "dovre", "opp": "O(1)", "v": 3, "tags": ["LATE_TITANIUM", "NO_STRIKE"], "any_cut_spike": 66, "first_spike_drop": 71, "spike_kills_200": 40, "ti200": [1010, 1210]}
+   {"key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_6", "map": "tjorn", "opp": "we eat rocks", "v": 1, "tags": ["CORE_RUSHED"], "any_cut_spike": 20, "first_spike_drop": 25, "spike_kills_200": 3, "ti200": [680, 180]}
+   {"key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_1", "map": "senja", "opp": "we eat rocks", "v": 1, "tags": ["CORE_RUSHED"], "any_cut_spike": 81, "first_spike_drop": 86, "spike_kills_200": 17, "ti200": [810, 1220]}
+   {"key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_3", "map": "fano", "opp": "O(1)", "v": 3, "tags": ["NO_STRIKE"], "any_cut_spike": 24, "first_spike_drop": 17, "spike_kills_200": 30, "ti200": [600, 910]}
+   {"key": "c6afcd29-daf0-4d03-be53-97c6629b0873_3", "map": "fano", "opp": "O(1)", "v": 1, "tags": ["CORE_RUSHED"], "any_cut_spike": 14, "first_spike_drop": 17, "spike_kills_200": 19, "ti200": [460, 670]}
+   {"key": "cf4dd266-b04a-4446-af6c-fea34f3349df_6", "map": "tjorn", "opp": "O(1)", "v": 2, "tags": [], "any_cut_spike": 102, "first_spike_drop": 81, "spike_kills_200": 23, "ti200": [740, 460]}
+   {"key": "a4344bf9-100e-4095-bbd1-4a2ce9591f85_1", "map": "senja", "opp": "O(1)", "v": 1, "tags": [], "any_cut_spike": 55, "first_spike_drop": 59, "spike_kills_200": 25, "ti200": [2370, 1800]}
+   {"key": "2dbe6a8f-4d4e-4fad-8418-926d41243307_3", "map": "fano", "opp": "we eat rocks", "v": 2, "tags": ["LATE_TITANIUM"], "any_cut_spike": 36, "first_spike_drop": 41, "spike_kills_200": 30, "ti200": [470, 930]}
+   {"key": "dfac6d2a-9338-4ddb-a046-b93d5f3d9107_4", "map": "dovre", "opp": "O(1)", "v": 3, "tags": ["LATE_TITANIUM", "NO_STRIKE"], "any_cut_spike": 102, "first_spike_drop": 106, "spike_kills_200": 27, "ti200": [770, 1270]}
+   {"key": "b7a6c920-35d9-47f9-81ed-9700f617a2ad_4", "map": "dovre", "opp": "Cookie SE", "v": 1, "tags": [], "any_cut_spike": 140, "first_spike_drop": 145, "spike_kills_200": 18, "ti200": [1350, 1920]}
+   {"key": "2dbe6a8f-4d4e-4fad-8418-926d41243307_4", "map": "dovre", "opp": "we eat rocks", "v": 2, "tags": [], "any_cut_spike": 67, "first_spike_drop": 72, "spike_kills_200": 22, "ti200": [690, 1040]}
+SS losses: first spike kill round - any_cut_spike round: {'n': 111, 'min': -123, 'q1': 2.0, 'median': 5.0, 'q3': 5.0, 'max': 9} {'<0 (after)': 20, '0': 2, '1-9': 89, '10-19': 0, '20-49': 0, '50-99': 0, '>=100': 0}
+any_cut_spike by r200, and a spike-covered chain loss by r200: {'SS': {'any_cut_spike_r200': 111, 'and_spike_covered_drop_r200': 111}, 'win': {'any_cut_spike_r200': 5, 'and_spike_covered_drop_r200': 5}}

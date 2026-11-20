@@ -5,47 +5,47 @@
   "win": 241
  },
  "n_computed": {
-  "loss": 12,
-  "win": 10
+  "loss": 214,
+  "win": 241
  },
  "ss_round_mismatch": [],
  "a": {
   "top3_spike": {
-   "happens": 5,
-   "of": 6,
-   "by_r200": 5,
-   "before_tag": 2,
+   "happens": 96,
+   "of": 112,
+   "by_r200": 95,
+   "before_tag": 49,
    "lead_tag": {
-    "n": 5,
-    "min": -113,
-    "q1": -72.0,
-    "median": -26.0,
-    "q3": 4.0,
-    "max": 9
+    "n": 96,
+    "min": -167,
+    "q1": -21.5,
+    "median": 1.5,
+    "q3": 5.0,
+    "max": 25
    },
    "lead_tag_bins": {
-    "<0 (after)": 3,
-    "0": 0,
-    "1-9": 2,
-    "10-19": 0,
-    "20-49": 0,
+    "<0 (after)": 44,
+    "0": 3,
+    "1-9": 47,
+    "10-19": 1,
+    "20-49": 1,
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 19,
    "lead_diss": {
-    "n": 1,
-    "min": 4,
-    "q1": 4.0,
-    "median": 4.0,
-    "q3": 4.0,
+    "n": 19,
+    "min": -172,
+    "q1": -13.0,
+    "median": -1.0,
+    "q3": 0.0,
     "max": 4
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 0,
-    "1-9": 1,
+    "<0 (after)": 11,
+    "0": 6,
+    "1-9": 2,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
@@ -53,82 +53,82 @@
    }
   },
   "any_cut_spike": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 5,
+   "happens": 111,
+   "of": 112,
+   "by_r200": 111,
+   "before_tag": 91,
    "lead_tag": {
-    "n": 6,
-    "min": -72,
-    "q1": 1.8,
-    "median": 4.5,
-    "q3": 8.0,
-    "max": 9
+    "n": 111,
+    "min": -122,
+    "q1": 4.0,
+    "median": 5.0,
+    "q3": 5.0,
+    "max": 59
    },
    "lead_tag_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 20,
     "0": 0,
-    "1-9": 5,
-    "10-19": 0,
-    "20-49": 0,
-    "50-99": 0,
+    "1-9": 86,
+    "10-19": 3,
+    "20-49": 1,
+    "50-99": 1,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": 4,
-    "q1": 4.0,
-    "median": 4.0,
-    "q3": 4.0,
-    "max": 4
+    "n": 23,
+    "min": -2,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 11
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 0,
-    "1-9": 1,
-    "10-19": 0,
+    "<0 (after)": 3,
+    "0": 16,
+    "1-9": 3,
+    "10-19": 1,
     "20-49": 0,
     "50-99": 0,
     ">=100": 0
    }
   },
   "half_cut_weight_spike": {
-   "happens": 4,
-   "of": 6,
-   "by_r200": 4,
-   "before_tag": 2,
+   "happens": 54,
+   "of": 112,
+   "by_r200": 53,
+   "before_tag": 26,
    "lead_tag": {
-    "n": 4,
-    "min": -113,
-    "q1": -47.8,
-    "median": -11.0,
-    "q3": 4.2,
-    "max": 5
+    "n": 54,
+    "min": -134,
+    "q1": -14.8,
+    "median": -0.5,
+    "q3": 5.0,
+    "max": 9
    },
    "lead_tag_bins": {
-    "<0 (after)": 2,
-    "0": 0,
-    "1-9": 2,
+    "<0 (after)": 27,
+    "0": 1,
+    "1-9": 26,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 12,
    "lead_diss": {
-    "n": 1,
-    "min": 0,
-    "q1": 0.0,
+    "n": 12,
+    "min": -24,
+    "q1": -3.2,
     "median": 0.0,
     "q3": 0.0,
     "max": 0
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 1,
+    "<0 (after)": 5,
+    "0": 7,
     "1-9": 0,
     "10-19": 0,
     "20-49": 0,
@@ -137,40 +137,40 @@
    }
   },
   "ring_spike": {
-   "happens": 5,
-   "of": 6,
-   "by_r200": 5,
-   "before_tag": 3,
+   "happens": 100,
+   "of": 112,
+   "by_r200": 97,
+   "before_tag": 59,
    "lead_tag": {
-    "n": 5,
-    "min": -101,
-    "q1": -1.0,
-    "median": 1.0,
+    "n": 100,
+    "min": -622,
+    "q1": -20.2,
+    "median": 3.5,
     "q3": 5.0,
-    "max": 5
+    "max": 21
    },
    "lead_tag_bins": {
-    "<0 (after)": 2,
+    "<0 (after)": 41,
     "0": 0,
-    "1-9": 3,
-    "10-19": 0,
-    "20-49": 0,
+    "1-9": 56,
+    "10-19": 2,
+    "20-49": 1,
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 22,
    "lead_diss": {
-    "n": 1,
-    "min": 0,
-    "q1": 0.0,
+    "n": 22,
+    "min": -627,
+    "q1": -12.5,
     "median": 0.0,
     "q3": 0.0,
     "max": 0
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 1,
+    "<0 (after)": 10,
+    "0": 12,
     "1-9": 0,
     "10-19": 0,
     "20-49": 0,
@@ -179,13 +179,20 @@
    }
   },
   "cut_turret": {
-   "happens": 0,
-   "of": 6,
-   "by_r200": 0,
+   "happens": 9,
+   "of": 112,
+   "by_r200": 7,
    "before_tag": 0,
-   "lead_tag": null,
+   "lead_tag": {
+    "n": 9,
+    "min": -225,
+    "q1": -77.0,
+    "median": -57.0,
+    "q3": -21.0,
+    "max": -5
+   },
    "lead_tag_bins": {
-    "<0 (after)": 0,
+    "<0 (after)": 9,
     "0": 0,
     "1-9": 0,
     "10-19": 0,
@@ -193,11 +200,18 @@
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 0,
-   "lead_diss": null,
+   "diss_games": 23,
+   "diss_happens": 2,
+   "lead_diss": {
+    "n": 2,
+    "min": -230,
+    "q1": -220.5,
+    "median": -211.0,
+    "q3": -201.5,
+    "max": -192
+   },
    "lead_diss_bins": {
-    "<0 (after)": 0,
+    "<0 (after)": 2,
     "0": 0,
     "1-9": 0,
     "10-19": 0,
@@ -207,39 +221,39 @@
    }
   },
   "conn_drop2": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 0,
+   "happens": 99,
+   "of": 112,
+   "by_r200": 97,
+   "before_tag": 2,
    "lead_tag": {
-    "n": 6,
-    "min": -77,
-    "q1": -62.5,
-    "median": -40.0,
-    "q3": -19.0,
-    "max": 0
+    "n": 99,
+    "min": -182,
+    "q1": -46.0,
+    "median": -14.0,
+    "q3": 0.0,
+    "max": 50
    },
    "lead_tag_bins": {
-    "<0 (after)": 5,
-    "0": 1,
-    "1-9": 0,
+    "<0 (after)": 71,
+    "0": 26,
+    "1-9": 1,
     "10-19": 0,
     "20-49": 0,
-    "50-99": 0,
+    "50-99": 1,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 21,
    "lead_diss": {
-    "n": 1,
-    "min": -20,
-    "q1": -20.0,
-    "median": -20.0,
-    "q3": -20.0,
-    "max": -20
+    "n": 21,
+    "min": -191,
+    "q1": -48.0,
+    "median": -19.0,
+    "q3": -5.0,
+    "max": -1
    },
    "lead_diss_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 21,
     "0": 0,
     "1-9": 0,
     "10-19": 0,
@@ -249,124 +263,124 @@
    }
   },
   "share_below_0.4": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 1,
+   "happens": 109,
+   "of": 112,
+   "by_r200": 107,
+   "before_tag": 62,
    "lead_tag": {
-    "n": 6,
-    "min": -98,
-    "q1": -55.8,
-    "median": -34.0,
-    "q3": -6.2,
-    "max": 14
+    "n": 109,
+    "min": -192,
+    "q1": -44.0,
+    "median": 14.0,
+    "q3": 39.0,
+    "max": 104
    },
    "lead_tag_bins": {
-    "<0 (after)": 5,
-    "0": 0,
-    "1-9": 0,
-    "10-19": 1,
-    "20-49": 0,
-    "50-99": 0,
-    ">=100": 0
+    "<0 (after)": 46,
+    "0": 1,
+    "1-9": 4,
+    "10-19": 12,
+    "20-49": 32,
+    "50-99": 13,
+    ">=100": 1
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 21,
    "lead_diss": {
-    "n": 1,
-    "min": -6,
-    "q1": -6.0,
+    "n": 21,
+    "min": -139,
+    "q1": -53.0,
     "median": -6.0,
-    "q3": -6.0,
-    "max": -6
+    "q3": 27.0,
+    "max": 81
    },
    "lead_diss_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 11,
     "0": 0,
-    "1-9": 0,
-    "10-19": 0,
-    "20-49": 0,
-    "50-99": 0,
+    "1-9": 1,
+    "10-19": 2,
+    "20-49": 5,
+    "50-99": 2,
     ">=100": 0
    }
   },
   "spike_touch": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 6,
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
+   "before_tag": 112,
    "lead_tag": {
-    "n": 6,
+    "n": 112,
     "min": 3,
     "q1": 5.0,
-    "median": 7.0,
+    "median": 5.0,
     "q3": 9.0,
-    "max": 11
+    "max": 59
    },
    "lead_tag_bins": {
     "<0 (after)": 0,
     "0": 0,
-    "1-9": 5,
-    "10-19": 1,
-    "20-49": 0,
-    "50-99": 0,
+    "1-9": 100,
+    "10-19": 9,
+    "20-49": 2,
+    "50-99": 1,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": 4,
-    "q1": 4.0,
-    "median": 4.0,
-    "q3": 4.0,
-    "max": 4
+    "n": 23,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 12
    },
    "lead_diss_bins": {
     "<0 (after)": 0,
-    "0": 0,
-    "1-9": 1,
-    "10-19": 0,
+    "0": 19,
+    "1-9": 3,
+    "10-19": 1,
     "20-49": 0,
     "50-99": 0,
     ">=100": 0
    }
   },
   "spike_cheb2": {
-   "happens": 5,
-   "of": 6,
-   "by_r200": 5,
-   "before_tag": 3,
+   "happens": 100,
+   "of": 112,
+   "by_r200": 97,
+   "before_tag": 59,
    "lead_tag": {
-    "n": 5,
-    "min": -101,
-    "q1": -1.0,
-    "median": 1.0,
+    "n": 100,
+    "min": -622,
+    "q1": -20.2,
+    "median": 3.5,
     "q3": 5.0,
-    "max": 5
+    "max": 21
    },
    "lead_tag_bins": {
-    "<0 (after)": 2,
+    "<0 (after)": 41,
     "0": 0,
-    "1-9": 3,
-    "10-19": 0,
-    "20-49": 0,
+    "1-9": 56,
+    "10-19": 2,
+    "20-49": 1,
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 22,
    "lead_diss": {
-    "n": 1,
-    "min": 0,
-    "q1": 0.0,
+    "n": 22,
+    "min": -627,
+    "q1": -12.5,
     "median": 0.0,
     "q3": 0.0,
     "max": 0
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 1,
+    "<0 (after)": 10,
+    "0": 12,
     "1-9": 0,
     "10-19": 0,
     "20-49": 0,
@@ -375,41 +389,41 @@
    }
   },
   "spike_cheb4": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 5,
+   "happens": 111,
+   "of": 112,
+   "by_r200": 111,
+   "before_tag": 95,
    "lead_tag": {
-    "n": 6,
-    "min": -9,
-    "q1": 3.5,
-    "median": 7.0,
-    "q3": 9.0,
-    "max": 11
+    "n": 111,
+    "min": -122,
+    "q1": 5.0,
+    "median": 5.0,
+    "q3": 5.0,
+    "max": 59
    },
    "lead_tag_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 16,
     "0": 0,
-    "1-9": 4,
-    "10-19": 1,
-    "20-49": 0,
-    "50-99": 0,
+    "1-9": 86,
+    "10-19": 5,
+    "20-49": 3,
+    "50-99": 1,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": 4,
-    "q1": 4.0,
-    "median": 4.0,
-    "q3": 4.0,
-    "max": 4
+    "n": 23,
+    "min": -14,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 6
    },
    "lead_diss_bins": {
-    "<0 (after)": 0,
-    "0": 0,
-    "1-9": 1,
+    "<0 (after)": 2,
+    "0": 19,
+    "1-9": 2,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
@@ -417,83 +431,83 @@
    }
   },
   "spike_any": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 6,
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
+   "before_tag": 112,
    "lead_tag": {
-    "n": 6,
+    "n": 112,
     "min": 3,
-    "q1": 9.0,
-    "median": 10.0,
-    "q3": 14.8,
-    "max": 21
+    "q1": 5.0,
+    "median": 5.0,
+    "q3": 11.0,
+    "max": 104
    },
    "lead_tag_bins": {
     "<0 (after)": 0,
     "0": 0,
-    "1-9": 3,
-    "10-19": 2,
-    "20-49": 1,
-    "50-99": 0,
-    ">=100": 0
+    "1-9": 81,
+    "10-19": 16,
+    "20-49": 12,
+    "50-99": 2,
+    ">=100": 1
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": 4,
-    "q1": 4.0,
-    "median": 4.0,
-    "q3": 4.0,
-    "max": 4
+    "n": 23,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 9.5,
+    "max": 42
    },
    "lead_diss_bins": {
     "<0 (after)": 0,
-    "0": 0,
-    "1-9": 1,
-    "10-19": 0,
-    "20-49": 0,
+    "0": 14,
+    "1-9": 3,
+    "10-19": 3,
+    "20-49": 3,
     "50-99": 0,
     ">=100": 0
    }
   },
   "spike_kill1": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
-   "before_tag": 3,
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
+   "before_tag": 44,
    "lead_tag": {
-    "n": 6,
+    "n": 112,
     "min": 0,
     "q1": 0.0,
-    "median": 2.0,
+    "median": 0.0,
     "q3": 4.0,
-    "max": 6
+    "max": 50
    },
    "lead_tag_bins": {
     "<0 (after)": 0,
-    "0": 3,
-    "1-9": 3,
-    "10-19": 0,
-    "20-49": 0,
-    "50-99": 0,
+    "0": 68,
+    "1-9": 40,
+    "10-19": 1,
+    "20-49": 2,
+    "50-99": 1,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": -1,
-    "q1": -1.0,
-    "median": -1.0,
-    "q3": -1.0,
-    "max": -1
+    "n": 23,
+    "min": -5,
+    "q1": -5.0,
+    "median": -5.0,
+    "q3": -4.0,
+    "max": 7
    },
    "lead_diss_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 20,
     "0": 0,
-    "1-9": 0,
+    "1-9": 3,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
@@ -501,12 +515,12 @@
    }
   },
   "spike_kill3": {
-   "happens": 6,
-   "of": 6,
-   "by_r200": 6,
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
    "before_tag": 0,
    "lead_tag": {
-    "n": 6,
+    "n": 112,
     "min": 0,
     "q1": 0.0,
     "median": 0.0,
@@ -515,27 +529,27 @@
    },
    "lead_tag_bins": {
     "<0 (after)": 0,
-    "0": 6,
+    "0": 112,
     "1-9": 0,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
     ">=100": 0
    },
-   "diss_games": 1,
-   "diss_happens": 1,
+   "diss_games": 23,
+   "diss_happens": 23,
    "lead_diss": {
-    "n": 1,
-    "min": -5,
+    "n": 23,
+    "min": -25,
     "q1": -5.0,
     "median": -5.0,
     "q3": -5.0,
-    "max": -5
+    "max": 5
    },
    "lead_diss_bins": {
-    "<0 (after)": 1,
+    "<0 (after)": 21,
     "0": 0,
-    "1-9": 0,
+    "1-9": 2,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
@@ -547,45 +561,45 @@
   "top3_spike": {
    "all": {
     "ss": [
-     5,
-     6
+     95,
+     112
     ],
-    "ss_before_tag": 2,
+    "ss_before_tag": 49,
     "other_loss": [
-     2,
-     6
+     12,
+     102
     ],
     "win": [
-     0,
-     10
+     3,
+     241
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.333,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 3,
+    "recall": 0.848,
+    "recall_before_tag": 0.438,
+    "precision_ss_vs_win": 0.969,
+    "precision_loss_vs_win": 0.973,
+    "win_rate_of_event": 0.012
    },
    "top5": {
     "ss": [
-     5,
-     6
+     95,
+     112
     ],
-    "ss_before_tag": 2,
+    "ss_before_tag": 49,
     "other_loss": [
-     2,
-     4
+     12,
+     55
     ],
     "win": [
-     0,
-     2
+     3,
+     18
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.333,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 3,
+    "recall": 0.848,
+    "recall_before_tag": 0.438,
+    "precision_ss_vs_win": 0.969,
+    "precision_loss_vs_win": 0.973,
+    "win_rate_of_event": 0.167
    },
    "not_top5": {
     "ss": [
@@ -595,11 +609,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -612,45 +626,45 @@
   "any_cut_spike": {
    "all": {
     "ss": [
-     6,
-     6
+     111,
+     112
     ],
-    "ss_before_tag": 5,
+    "ss_before_tag": 91,
     "other_loss": [
-     2,
-     6
+     24,
+     102
     ],
     "win": [
-     0,
-     10
+     5,
+     241
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.833,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 7,
+    "recall": 0.991,
+    "recall_before_tag": 0.812,
+    "precision_ss_vs_win": 0.957,
+    "precision_loss_vs_win": 0.964,
+    "win_rate_of_event": 0.021
    },
    "top5": {
     "ss": [
-     6,
-     6
+     111,
+     112
     ],
-    "ss_before_tag": 5,
+    "ss_before_tag": 91,
     "other_loss": [
-     2,
-     4
+     24,
+     55
     ],
     "win": [
-     0,
-     2
+     5,
+     18
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.833,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 7,
+    "recall": 0.991,
+    "recall_before_tag": 0.812,
+    "precision_ss_vs_win": 0.957,
+    "precision_loss_vs_win": 0.964,
+    "win_rate_of_event": 0.278
    },
    "not_top5": {
     "ss": [
@@ -660,11 +674,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -677,45 +691,45 @@
   "half_cut_weight_spike": {
    "all": {
     "ss": [
-     4,
-     6
+     53,
+     112
     ],
-    "ss_before_tag": 2,
+    "ss_before_tag": 26,
     "other_loss": [
-     1,
-     6
+     4,
+     102
     ],
     "win": [
-     0,
-     10
+     1,
+     241
     ],
-    "win_ever": 0,
-    "recall": 0.667,
-    "recall_before_tag": 0.333,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 1,
+    "recall": 0.473,
+    "recall_before_tag": 0.232,
+    "precision_ss_vs_win": 0.981,
+    "precision_loss_vs_win": 0.983,
+    "win_rate_of_event": 0.004
    },
    "top5": {
     "ss": [
-     4,
-     6
+     53,
+     112
     ],
-    "ss_before_tag": 2,
+    "ss_before_tag": 26,
     "other_loss": [
-     1,
-     4
+     4,
+     55
     ],
     "win": [
-     0,
-     2
+     1,
+     18
     ],
-    "win_ever": 0,
-    "recall": 0.667,
-    "recall_before_tag": 0.333,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 1,
+    "recall": 0.473,
+    "recall_before_tag": 0.232,
+    "precision_ss_vs_win": 0.981,
+    "precision_loss_vs_win": 0.983,
+    "win_rate_of_event": 0.056
    },
    "not_top5": {
     "ss": [
@@ -725,11 +739,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -742,45 +756,45 @@
   "ring_spike": {
    "all": {
     "ss": [
-     5,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 59,
     "other_loss": [
-     2,
-     6
+     18,
+     102
     ],
     "win": [
-     0,
-     10
+     4,
+     241
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.866,
+    "recall_before_tag": 0.527,
+    "precision_ss_vs_win": 0.96,
+    "precision_loss_vs_win": 0.966,
+    "win_rate_of_event": 0.017
    },
    "top5": {
     "ss": [
-     5,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 59,
     "other_loss": [
-     2,
-     4
+     18,
+     55
     ],
     "win": [
-     0,
-     2
+     4,
+     18
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.866,
+    "recall_before_tag": 0.527,
+    "precision_ss_vs_win": 0.96,
+    "precision_loss_vs_win": 0.966,
+    "win_rate_of_event": 0.222
    },
    "not_top5": {
     "ss": [
@@ -790,11 +804,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -807,45 +821,45 @@
   "cut_turret": {
    "all": {
     "ss": [
-     0,
-     6
+     7,
+     112
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     1,
-     6
+     15,
+     102
     ],
     "win": [
-     1,
-     10
+     30,
+     241
     ],
-    "win_ever": 1,
-    "recall": 0.0,
+    "win_ever": 33,
+    "recall": 0.062,
     "recall_before_tag": 0.0,
-    "precision_ss_vs_win": 0.0,
-    "precision_loss_vs_win": 0.5,
-    "win_rate_of_event": 0.1
+    "precision_ss_vs_win": 0.189,
+    "precision_loss_vs_win": 0.423,
+    "win_rate_of_event": 0.124
    },
    "top5": {
     "ss": [
-     0,
-     6
+     7,
+     112
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     0,
-     4
+     3,
+     55
     ],
     "win": [
-     0,
-     2
+     1,
+     18
     ],
-    "win_ever": 0,
-    "recall": 0.0,
+    "win_ever": 1,
+    "recall": 0.062,
     "recall_before_tag": 0.0,
-    "precision_ss_vs_win": null,
-    "precision_loss_vs_win": null,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.875,
+    "precision_loss_vs_win": 0.909,
+    "win_rate_of_event": 0.056
    },
    "not_top5": {
     "ss": [
@@ -854,63 +868,63 @@
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     1,
-     2
+     12,
+     47
     ],
     "win": [
-     1,
-     8
+     29,
+     223
     ],
-    "win_ever": 1,
+    "win_ever": 32,
     "recall": null,
     "recall_before_tag": null,
     "precision_ss_vs_win": 0.0,
-    "precision_loss_vs_win": 0.5,
-    "win_rate_of_event": 0.125
+    "precision_loss_vs_win": 0.293,
+    "win_rate_of_event": 0.13
    }
   },
   "conn_drop2": {
    "all": {
     "ss": [
-     6,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 0,
+    "ss_before_tag": 2,
     "other_loss": [
-     3,
-     6
+     49,
+     102
     ],
     "win": [
-     0,
-     10
+     19,
+     241
     ],
-    "win_ever": 1,
-    "recall": 1.0,
-    "recall_before_tag": 0.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 31,
+    "recall": 0.866,
+    "recall_before_tag": 0.018,
+    "precision_ss_vs_win": 0.836,
+    "precision_loss_vs_win": 0.885,
+    "win_rate_of_event": 0.079
    },
    "top5": {
     "ss": [
-     6,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 0,
+    "ss_before_tag": 2,
     "other_loss": [
-     2,
-     4
+     23,
+     55
     ],
     "win": [
-     0,
-     2
+     5,
+     18
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 6,
+    "recall": 0.866,
+    "recall_before_tag": 0.018,
+    "precision_ss_vs_win": 0.951,
+    "precision_loss_vs_win": 0.96,
+    "win_rate_of_event": 0.278
    },
    "not_top5": {
     "ss": [
@@ -919,63 +933,63 @@
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     1,
-     2
+     26,
+     47
     ],
     "win": [
-     0,
-     8
+     14,
+     223
     ],
-    "win_ever": 1,
+    "win_ever": 25,
     "recall": null,
     "recall_before_tag": null,
-    "precision_ss_vs_win": null,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.65,
+    "win_rate_of_event": 0.063
    }
   },
   "share_below_0.4": {
    "all": {
     "ss": [
-     6,
-     6
+     107,
+     112
     ],
-    "ss_before_tag": 1,
+    "ss_before_tag": 62,
     "other_loss": [
-     4,
-     6
+     50,
+     102
     ],
     "win": [
-     2,
-     10
+     72,
+     241
     ],
-    "win_ever": 2,
-    "recall": 1.0,
-    "recall_before_tag": 0.167,
-    "precision_ss_vs_win": 0.75,
-    "precision_loss_vs_win": 0.833,
-    "win_rate_of_event": 0.2
+    "win_ever": 75,
+    "recall": 0.955,
+    "recall_before_tag": 0.554,
+    "precision_ss_vs_win": 0.598,
+    "precision_loss_vs_win": 0.686,
+    "win_rate_of_event": 0.299
    },
    "top5": {
     "ss": [
-     6,
-     6
+     107,
+     112
     ],
-    "ss_before_tag": 1,
+    "ss_before_tag": 62,
     "other_loss": [
-     2,
-     4
+     23,
+     55
     ],
     "win": [
-     0,
-     2
+     4,
+     18
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.167,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.955,
+    "recall_before_tag": 0.554,
+    "precision_ss_vs_win": 0.964,
+    "precision_loss_vs_win": 0.97,
+    "win_rate_of_event": 0.222
    },
    "not_top5": {
     "ss": [
@@ -984,63 +998,63 @@
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     2,
-     2
+     27,
+     47
     ],
     "win": [
-     2,
-     8
+     68,
+     223
     ],
-    "win_ever": 2,
+    "win_ever": 71,
     "recall": null,
     "recall_before_tag": null,
     "precision_ss_vs_win": 0.0,
-    "precision_loss_vs_win": 0.5,
-    "win_rate_of_event": 0.25
+    "precision_loss_vs_win": 0.284,
+    "win_rate_of_event": 0.305
    }
   },
   "spike_touch": {
    "all": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 6,
+    "ss_before_tag": 112,
     "other_loss": [
-     2,
-     6
+     29,
+     102
     ],
     "win": [
-     0,
-     10
+     7,
+     241
     ],
-    "win_ever": 0,
+    "win_ever": 7,
     "recall": 1.0,
     "recall_before_tag": 1.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.941,
+    "precision_loss_vs_win": 0.953,
+    "win_rate_of_event": 0.029
    },
    "top5": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 6,
+    "ss_before_tag": 112,
     "other_loss": [
-     2,
-     4
+     29,
+     55
     ],
     "win": [
-     0,
-     2
+     7,
+     18
     ],
-    "win_ever": 0,
+    "win_ever": 7,
     "recall": 1.0,
     "recall_before_tag": 1.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.941,
+    "precision_loss_vs_win": 0.953,
+    "win_rate_of_event": 0.389
    },
    "not_top5": {
     "ss": [
@@ -1050,11 +1064,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -1067,45 +1081,45 @@
   "spike_cheb2": {
    "all": {
     "ss": [
-     5,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 59,
     "other_loss": [
-     2,
-     6
+     18,
+     102
     ],
     "win": [
-     0,
-     10
+     4,
+     241
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.866,
+    "recall_before_tag": 0.527,
+    "precision_ss_vs_win": 0.96,
+    "precision_loss_vs_win": 0.966,
+    "win_rate_of_event": 0.017
    },
    "top5": {
     "ss": [
-     5,
-     6
+     97,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 59,
     "other_loss": [
-     2,
-     4
+     18,
+     55
     ],
     "win": [
-     0,
-     2
+     4,
+     18
     ],
-    "win_ever": 0,
-    "recall": 0.833,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.866,
+    "recall_before_tag": 0.527,
+    "precision_ss_vs_win": 0.96,
+    "precision_loss_vs_win": 0.966,
+    "win_rate_of_event": 0.222
    },
    "not_top5": {
     "ss": [
@@ -1115,11 +1129,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -1132,45 +1146,45 @@
   "spike_cheb4": {
    "all": {
     "ss": [
-     6,
-     6
+     111,
+     112
     ],
-    "ss_before_tag": 5,
+    "ss_before_tag": 95,
     "other_loss": [
-     2,
-     6
+     25,
+     102
     ],
     "win": [
-     0,
-     10
+     4,
+     241
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.833,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.991,
+    "recall_before_tag": 0.848,
+    "precision_ss_vs_win": 0.965,
+    "precision_loss_vs_win": 0.971,
+    "win_rate_of_event": 0.017
    },
    "top5": {
     "ss": [
-     6,
-     6
+     111,
+     112
     ],
-    "ss_before_tag": 5,
+    "ss_before_tag": 95,
     "other_loss": [
-     2,
-     4
+     25,
+     55
     ],
     "win": [
-     0,
-     2
+     4,
+     18
     ],
-    "win_ever": 0,
-    "recall": 1.0,
-    "recall_before_tag": 0.833,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "win_ever": 4,
+    "recall": 0.991,
+    "recall_before_tag": 0.848,
+    "precision_ss_vs_win": 0.965,
+    "precision_loss_vs_win": 0.971,
+    "win_rate_of_event": 0.222
    },
    "not_top5": {
     "ss": [
@@ -1180,11 +1194,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -1197,45 +1211,45 @@
   "spike_any": {
    "all": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 6,
+    "ss_before_tag": 112,
     "other_loss": [
-     2,
-     6
+     30,
+     102
     ],
     "win": [
-     0,
-     10
+     9,
+     241
     ],
-    "win_ever": 0,
+    "win_ever": 9,
     "recall": 1.0,
     "recall_before_tag": 1.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.926,
+    "precision_loss_vs_win": 0.94,
+    "win_rate_of_event": 0.037
    },
    "top5": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 6,
+    "ss_before_tag": 112,
     "other_loss": [
-     2,
-     4
+     30,
+     55
     ],
     "win": [
-     0,
-     2
+     8,
+     18
     ],
-    "win_ever": 0,
+    "win_ever": 8,
     "recall": 1.0,
     "recall_before_tag": 1.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.933,
+    "precision_loss_vs_win": 0.947,
+    "win_rate_of_event": 0.444
    },
    "not_top5": {
     "ss": [
@@ -1245,62 +1259,62 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
-     0,
-     8
+     1,
+     223
     ],
-    "win_ever": 0,
+    "win_ever": 1,
     "recall": null,
     "recall_before_tag": null,
-    "precision_ss_vs_win": null,
-    "precision_loss_vs_win": null,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.0,
+    "win_rate_of_event": 0.004
    }
   },
   "spike_kill1": {
    "all": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 44,
     "other_loss": [
-     2,
-     6
+     29,
+     102
     ],
     "win": [
-     0,
-     10
+     8,
+     241
     ],
-    "win_ever": 0,
+    "win_ever": 8,
     "recall": 1.0,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "recall_before_tag": 0.393,
+    "precision_ss_vs_win": 0.933,
+    "precision_loss_vs_win": 0.946,
+    "win_rate_of_event": 0.033
    },
    "top5": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
-    "ss_before_tag": 3,
+    "ss_before_tag": 44,
     "other_loss": [
-     2,
-     4
+     29,
+     55
     ],
     "win": [
-     0,
-     2
+     8,
+     18
     ],
-    "win_ever": 0,
+    "win_ever": 8,
     "recall": 1.0,
-    "recall_before_tag": 0.5,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "recall_before_tag": 0.393,
+    "precision_ss_vs_win": 0.933,
+    "precision_loss_vs_win": 0.946,
+    "win_rate_of_event": 0.444
    },
    "not_top5": {
     "ss": [
@@ -1310,11 +1324,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -1327,45 +1341,45 @@
   "spike_kill3": {
    "all": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     2,
-     6
+     29,
+     102
     ],
     "win": [
-     0,
-     10
+     6,
+     241
     ],
-    "win_ever": 0,
+    "win_ever": 6,
     "recall": 1.0,
     "recall_before_tag": 0.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.949,
+    "precision_loss_vs_win": 0.959,
+    "win_rate_of_event": 0.025
    },
    "top5": {
     "ss": [
-     6,
-     6
+     112,
+     112
     ],
     "ss_before_tag": 0,
     "other_loss": [
-     2,
-     4
+     29,
+     55
     ],
     "win": [
-     0,
-     2
+     6,
+     18
     ],
-    "win_ever": 0,
+    "win_ever": 6,
     "recall": 1.0,
     "recall_before_tag": 0.0,
-    "precision_ss_vs_win": 1.0,
-    "precision_loss_vs_win": 1.0,
-    "win_rate_of_event": 0.0
+    "precision_ss_vs_win": 0.949,
+    "precision_loss_vs_win": 0.959,
+    "win_rate_of_event": 0.333
    },
    "not_top5": {
     "ss": [
@@ -1375,11 +1389,11 @@
     "ss_before_tag": 0,
     "other_loss": [
      0,
-     2
+     47
     ],
     "win": [
      0,
-     8
+     223
     ],
     "win_ever": 0,
     "recall": null,
@@ -1391,6 +1405,656 @@
   }
  },
  "c": [
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_4",
+   "team": "Cookie",
+   "map": "dovre",
+   "diss_round": 92,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 97,
+   "top3_spike": 104,
+   "any_cut_spike": 92,
+   "spike_touch": 92,
+   "spike_kill1": 97,
+   "first_drop": {
+    "round": 97,
+    "cause": "spike",
+    "from": 6,
+    "to": 5,
+    "gone": [
+     {
+      "x": 3,
+      "y": 6,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 3,
+      "y": 7,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 3,
+      "y": 8,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 109,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 11,
+   "them_conn_lead2": 109,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r11 before dissection r92"
+   ]
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_3",
+   "team": "Cookie",
+   "map": "fano",
+   "diss_round": 16,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 21,
+   "top3_spike": 16,
+   "any_cut_spike": 16,
+   "spike_touch": 16,
+   "spike_kill1": 21,
+   "first_drop": {
+    "round": 21,
+    "cause": "spike",
+    "from": 3,
+    "to": 1,
+    "gone": [
+     {
+      "x": 4,
+      "y": 5,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 4,
+      "y": 6,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 4,
+      "y": 7,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 6,
+      "y": 5,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 21,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 69,
+   "them_conn_lead2": 33,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_5",
+   "team": "Cookie",
+   "map": "hallands",
+   "diss_round": 46,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 51,
+   "top3_spike": 60,
+   "any_cut_spike": 46,
+   "spike_touch": 46,
+   "spike_kill1": 51,
+   "first_drop": {
+    "round": 51,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 7,
+      "y": 2,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 7,
+      "y": 4,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 8,
+      "y": 2,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 8,
+      "y": 4,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 65,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 19,
+   "them_conn_lead2": 29,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r19 before dissection r46"
+   ]
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_7",
+   "team": "Cookie",
+   "map": "heimaey",
+   "diss_round": 26,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 31,
+   "top3_spike": 198,
+   "any_cut_spike": 26,
+   "spike_touch": 26,
+   "spike_kill1": 31,
+   "first_drop": {
+    "round": 31,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 7,
+      "y": 5,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 8,
+      "y": 5,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 9,
+      "y": 3,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 9,
+      "y": 4,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 147,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 165,
+   "them_conn_lead2": 37,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_2",
+   "team": "Cookie",
+   "map": "oresund",
+   "diss_round": null,
+   "tags": [
+    "ECONOMY_RACE"
+   ],
+   "ss_round": null,
+   "top3_spike": null,
+   "any_cut_spike": null,
+   "spike_touch": null,
+   "spike_kill1": null,
+   "first_drop": null,
+   "conn_drop2": null,
+   "share_below_0.4": null,
+   "them_conn_lead2": 12,
+   "cut_turret": null,
+   "differs": [
+    "economy map: graph them_conn_lead2 r12"
+   ]
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_1",
+   "team": "Cookie",
+   "map": "senja",
+   "diss_round": 23,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 28,
+   "top3_spike": null,
+   "any_cut_spike": 23,
+   "spike_touch": 23,
+   "spike_kill1": 28,
+   "first_drop": {
+    "round": 28,
+    "cause": "spike",
+    "from": 4,
+    "to": 3,
+    "gone": [
+     {
+      "x": 22,
+      "y": 5,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 22,
+      "y": 6,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 22,
+      "y": 7,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 36,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 140,
+   "them_conn_lead2": 44,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "1871ec1f-a660-4d4d-9e06-f4f824424d88_6",
+   "team": "Cookie",
+   "map": "tjorn",
+   "diss_round": 14,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 23,
+   "top3_spike": null,
+   "any_cut_spike": 14,
+   "spike_touch": 14,
+   "spike_kill1": 19,
+   "first_drop": {
+    "round": 19,
+    "cause": "spike",
+    "from": 1,
+    "to": 0,
+    "gone": [
+     {
+      "x": 7,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 8,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": null,
+   "share_below_0.4": 31,
+   "them_conn_lead2": 54,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_4",
+   "team": "Merch",
+   "map": "dovre",
+   "diss_round": 38,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 46,
+   "top3_spike": 38,
+   "any_cut_spike": 38,
+   "spike_touch": 38,
+   "spike_kill1": 43,
+   "first_drop": {
+    "round": 43,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 26,
+      "y": 28,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 26,
+      "y": 29,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 86,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 2,
+   "them_conn_lead2": 61,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r2 before dissection r38"
+   ]
+  },
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_3",
+   "team": "Merch",
+   "map": "fano",
+   "diss_round": 14,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 19,
+   "top3_spike": 14,
+   "any_cut_spike": 14,
+   "spike_touch": 14,
+   "spike_kill1": 19,
+   "first_drop": {
+    "round": 19,
+    "cause": "spike",
+    "from": 4,
+    "to": 1,
+    "gone": [
+     {
+      "x": 9,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 9,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 10,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 11,
+      "y": 8,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 19,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 100,
+   "them_conn_lead2": 19,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_5",
+   "team": "Merch",
+   "map": "hallands",
+   "diss_round": 49,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 54,
+   "top3_spike": 49,
+   "any_cut_spike": 49,
+   "spike_touch": 49,
+   "spike_kill1": 54,
+   "first_drop": {
+    "round": 54,
+    "cause": "spike",
+    "from": 3,
+    "to": 0,
+    "gone": [
+     {
+      "x": 26,
+      "y": 25,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 26,
+      "y": 26,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 26,
+      "y": 27,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 27,
+      "y": 27,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 54,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 5,
+   "them_conn_lead2": 30,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r5 before dissection r49"
+   ]
+  },
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_7",
+   "team": "Merch",
+   "map": "heimaey",
+   "diss_round": 19,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 24,
+   "top3_spike": 21,
+   "any_cut_spike": 19,
+   "spike_touch": 19,
+   "spike_kill1": 22,
+   "first_drop": {
+    "round": 22,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 20,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 20,
+      "y": 16,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 107,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 32,
+   "them_conn_lead2": 107,
+   "cut_turret": null,
+   "differs": []
+  },
   {
    "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_2",
    "team": "Merch",
@@ -1411,6 +2075,265 @@
    "cut_turret": null,
    "differs": [
     "economy map: graph them_conn_lead2 r12"
+   ]
+  },
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_6",
+   "team": "Merch",
+   "map": "tjorn",
+   "diss_round": 62,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 67,
+   "top3_spike": 81,
+   "any_cut_spike": 62,
+   "spike_touch": 62,
+   "spike_kill1": 67,
+   "first_drop": {
+    "round": 67,
+    "cause": "spike",
+    "from": 4,
+    "to": 3,
+    "gone": [
+     {
+      "x": 17,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 17,
+      "y": 11,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 17,
+      "y": 12,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 19,
+      "y": 11,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 86,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 2,
+   "them_conn_lead2": 86,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r2 before dissection r62"
+   ]
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_4",
+   "team": "AD",
+   "map": "dovre",
+   "diss_round": 46,
+   "tags": [
+    "LATE_TITANIUM",
+    "NO_STRIKE"
+   ],
+   "ss_round": null,
+   "top3_spike": null,
+   "any_cut_spike": null,
+   "spike_touch": 46,
+   "spike_kill1": 51,
+   "first_drop": {
+    "round": 148,
+    "cause": "builder",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 25,
+      "y": 29,
+      "kind": "harvester",
+      "cover": [],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 491,
+    "causes_up_to": [
+     "builder",
+     "turret"
+    ]
+   },
+   "share_below_0.4": 16,
+   "them_conn_lead2": 148,
+   "cut_turret": 488,
+   "differs": [
+    "first drop r148 cause builder",
+    "conn_drop2 r491 with no spike-covered loss (['builder', 'turret'])",
+    "share<0.4 r16 before dissection r46",
+    "no cut tile ever under spike cover"
+   ]
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_3",
+   "team": "AD",
+   "map": "fano",
+   "diss_round": 11,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 16,
+   "top3_spike": 12,
+   "any_cut_spike": 12,
+   "spike_touch": 11,
+   "spike_kill1": 16,
+   "first_drop": {
+    "round": 16,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 10,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 11,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 12,
+      "y": 8,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 12,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 36,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 30,
+   "them_conn_lead2": 36,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_5",
+   "team": "AD",
+   "map": "hallands",
+   "diss_round": 49,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 48,
+   "top3_spike": 48,
+   "any_cut_spike": 43,
+   "spike_touch": 43,
+   "spike_kill1": 48,
+   "first_drop": {
+    "round": 48,
+    "cause": "spike",
+    "from": 3,
+    "to": 2,
+    "gone": [
+     {
+      "x": 23,
+      "y": 26,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 24,
+      "y": 26,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 25,
+      "y": 24,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 25,
+      "y": 25,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 50,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 72,
+   "them_conn_lead2": 50,
+   "cut_turret": null,
+   "differs": [
+    "first drop r48 before dissection r49"
    ]
   },
   {
@@ -1464,25 +2387,728 @@
    "them_conn_lead2": 45,
    "cut_turret": null,
    "differs": []
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_1",
+   "team": "AD",
+   "map": "senja",
+   "diss_round": 31,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 36,
+   "top3_spike": 55,
+   "any_cut_spike": 31,
+   "spike_touch": 31,
+   "spike_kill1": 36,
+   "first_drop": {
+    "round": 36,
+    "cause": "spike",
+    "from": 6,
+    "to": 4,
+    "gone": [
+     {
+      "x": 19,
+      "y": 18,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 19,
+      "y": 19,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 19,
+      "y": 20,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 20,
+      "y": 18,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 36,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 102,
+   "them_conn_lead2": 38,
+   "cut_turret": 261,
+   "differs": []
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_6",
+   "team": "AD",
+   "map": "tjorn",
+   "diss_round": 28,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 33,
+   "top3_spike": 28,
+   "any_cut_spike": 28,
+   "spike_touch": 28,
+   "spike_kill1": 33,
+   "first_drop": {
+    "round": 33,
+    "cause": "spike",
+    "from": 1,
+    "to": 0,
+    "gone": [
+     {
+      "x": 14,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 14,
+      "y": 16,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 15,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 16,
+      "y": 15,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": null,
+   "share_below_0.4": 10,
+   "them_conn_lead2": 267,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r10 before dissection r28"
+   ]
+  },
+  {
+   "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_4",
+   "team": "O(1)",
+   "map": "dovre",
+   "diss_round": 92,
+   "tags": [
+    "LATE_TITANIUM",
+    "NO_STRIKE"
+   ],
+   "ss_round": null,
+   "top3_spike": null,
+   "any_cut_spike": 66,
+   "spike_touch": 66,
+   "spike_kill1": 71,
+   "first_drop": {
+    "round": 71,
+    "cause": "spike",
+    "from": 3,
+    "to": 2,
+    "gone": [
+     {
+      "x": 13,
+      "y": 11,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 13,
+      "y": 12,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 432,
+    "causes_up_to": [
+     "spike",
+     "turret"
+    ]
+   },
+   "share_below_0.4": 25,
+   "them_conn_lead2": 421,
+   "cut_turret": 429,
+   "differs": [
+    "first drop r71 before dissection r92",
+    "share<0.4 r25 before dissection r92"
+   ]
+  },
+  {
+   "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_3",
+   "team": "O(1)",
+   "map": "fano",
+   "diss_round": 12,
+   "tags": [
+    "NO_STRIKE"
+   ],
+   "ss_round": null,
+   "top3_spike": 113,
+   "any_cut_spike": 24,
+   "spike_touch": 12,
+   "spike_kill1": 17,
+   "first_drop": {
+    "round": 17,
+    "cause": "spike",
+    "from": 1,
+    "to": 0,
+    "gone": [
+     {
+      "x": 4,
+      "y": 7,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 4,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 6,
+      "y": 7,
+      "kind": "harvester",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 71,
+    "causes_up_to": [
+     "spike",
+     "turret"
+    ]
+   },
+   "share_below_0.4": 140,
+   "them_conn_lead2": 17,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_5",
+   "team": "O(1)",
+   "map": "hallands",
+   "diss_round": 67,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 62,
+   "top3_spike": 83,
+   "any_cut_spike": 56,
+   "spike_touch": 55,
+   "spike_kill1": 60,
+   "first_drop": {
+    "round": 60,
+    "cause": "spike",
+    "from": 4,
+    "to": 3,
+    "gone": [
+     {
+      "x": 6,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 6,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 69,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 22,
+   "them_conn_lead2": 34,
+   "cut_turret": null,
+   "differs": [
+    "first drop r60 before dissection r67",
+    "share<0.4 r22 before dissection r67"
+   ]
+  },
+  {
+   "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_7",
+   "team": "O(1)",
+   "map": "heimaey",
+   "diss_round": 30,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 35,
+   "top3_spike": 40,
+   "any_cut_spike": 30,
+   "spike_touch": 30,
+   "spike_kill1": 33,
+   "first_drop": {
+    "round": 33,
+    "cause": "spike",
+    "from": 3,
+    "to": 2,
+    "gone": [
+     {
+      "x": 3,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 3,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 45,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 100,
+   "them_conn_lead2": 45,
+   "cut_turret": null,
+   "differs": []
+  },
+  {
+   "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_6",
+   "team": "O(1)",
+   "map": "tjorn",
+   "diss_round": 27,
+   "tags": [
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 29,
+   "top3_spike": null,
+   "any_cut_spike": 24,
+   "spike_touch": 18,
+   "spike_kill1": 25,
+   "first_drop": {
+    "round": 25,
+    "cause": "spike",
+    "from": 1,
+    "to": 0,
+    "gone": [
+     {
+      "x": 9,
+      "y": 15,
+      "kind": "harvester",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 80,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": null,
+   "them_conn_lead2": 11,
+   "cut_turret": null,
+   "differs": [
+    "first drop r25 before dissection r27"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_4",
+   "team": "WER",
+   "map": "dovre",
+   "diss_round": 46,
+   "tags": [
+    "NO_STRIKE"
+   ],
+   "ss_round": null,
+   "top3_spike": 46,
+   "any_cut_spike": 46,
+   "spike_touch": 46,
+   "spike_kill1": 51,
+   "first_drop": {
+    "round": 51,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 28,
+      "y": 25,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 169,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 2,
+   "them_conn_lead2": 186,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r2 before dissection r46"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_3",
+   "team": "WER",
+   "map": "fano",
+   "diss_round": 12,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 37,
+   "top3_spike": 12,
+   "any_cut_spike": 12,
+   "spike_touch": 12,
+   "spike_kill1": 17,
+   "first_drop": {
+    "round": 17,
+    "cause": "spike",
+    "from": 3,
+    "to": 2,
+    "gone": [
+     {
+      "x": 9,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 37,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 2,
+   "them_conn_lead2": 51,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r2 before dissection r12"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_5",
+   "team": "WER",
+   "map": "hallands",
+   "diss_round": 31,
+   "tags": [
+    "LATE_TITANIUM",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 40,
+   "top3_spike": 33,
+   "any_cut_spike": 33,
+   "spike_touch": 31,
+   "spike_kill1": 36,
+   "first_drop": {
+    "round": 36,
+    "cause": "spike",
+    "from": 1,
+    "to": 0,
+    "gone": [
+     {
+      "x": 27,
+      "y": 22,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 28,
+      "y": 22,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 222,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 4,
+   "them_conn_lead2": 26,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r4 before dissection r31"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_7",
+   "team": "WER",
+   "map": "heimaey",
+   "diss_round": 13,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 18,
+   "top3_spike": 14,
+   "any_cut_spike": 14,
+   "spike_touch": 13,
+   "spike_kill1": 18,
+   "first_drop": {
+    "round": 18,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 22,
+      "y": 9,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 22,
+      "y": 10,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     },
+     {
+      "x": 22,
+      "y": 11,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": true
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 85,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 4,
+   "them_conn_lead2": 85,
+   "cut_turret": null,
+   "differs": [
+    "share<0.4 r4 before dissection r13"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_2",
+   "team": "WER",
+   "map": "oresund",
+   "diss_round": null,
+   "tags": [
+    "ECONOMY_RACE"
+   ],
+   "ss_round": null,
+   "top3_spike": null,
+   "any_cut_spike": null,
+   "spike_touch": null,
+   "spike_kill1": null,
+   "first_drop": null,
+   "conn_drop2": null,
+   "share_below_0.4": null,
+   "them_conn_lead2": 12,
+   "cut_turret": null,
+   "differs": [
+    "economy map: graph them_conn_lead2 r12"
+   ]
+  },
+  {
+   "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_1",
+   "team": "WER",
+   "map": "senja",
+   "diss_round": 32,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 37,
+   "top3_spike": null,
+   "any_cut_spike": 32,
+   "spike_touch": 32,
+   "spike_kill1": 37,
+   "first_drop": {
+    "round": 37,
+    "cause": "spike",
+    "from": 6,
+    "to": 2,
+    "gone": [
+     {
+      "x": 20,
+      "y": 20,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 20,
+      "y": 21,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 20,
+      "y": 22,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 21,
+      "y": 22,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 37,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": null,
+   "them_conn_lead2": 187,
+   "cut_turret": 224,
+   "differs": []
   }
  ],
  "first_drop_cause": {
   "SS": {
-   "spike": 6
+   "spike": 111,
+   "turret": 1
   },
   "other_loss": {
-   "none_by_r200": 3,
-   "builder": 1,
-   "spike": 2
+   "none_by_r200": 47,
+   "builder": 25,
+   "spike": 25,
+   "turret": 5
   },
   "win": {
-   "none_by_r200": 10
+   "none_by_r200": 208,
+   "turret": 5,
+   "builder": 23,
+   "spike": 5
   }
  },
  "d": {
   "spike_touch_but_no_cut_covered_by_r200": {
-   "loss": 0,
-   "win": 0
+   "loss": 6,
+   "win": 2
   },
   "non_ss_losses_with_spike_cut_drop": [
    {
@@ -1516,21 +3142,363 @@
      630,
      1000
     ]
+   },
+   {
+    "key": "a4344bf9-100e-4095-bbd1-4a2ce9591f85_4",
+    "map": "dovre",
+    "opp": "O(1)",
+    "v": 1,
+    "tags": [
+     "LATE_TITANIUM"
+    ],
+    "any_cut_spike": 103,
+    "first_spike_drop": 108,
+    "spike_kills_200": 26,
+    "ti200": [
+     1630,
+     1210
+    ]
+   },
+   {
+    "key": "d5d77b9f-4e1f-4abf-a517-a39b20b2614c_4",
+    "map": "dovre",
+    "opp": "AlphaDuck",
+    "v": 2,
+    "tags": [
+     "LATE_TITANIUM"
+    ],
+    "any_cut_spike": 55,
+    "first_spike_drop": 60,
+    "spike_kills_200": 17,
+    "ti200": [
+     660,
+     1320
+    ]
+   },
+   {
+    "key": "1c03fab3-7f7a-4ccf-b422-29f8a043ca1b_7",
+    "map": "heimaey",
+    "opp": "Cookie SE",
+    "v": 3,
+    "tags": [
+     "STRIKE_FAILED"
+    ],
+    "any_cut_spike": 23,
+    "first_spike_drop": 28,
+    "spike_kills_200": 36,
+    "ti200": [
+     1800,
+     1870
+    ]
+   },
+   {
+    "key": "cf4dd266-b04a-4446-af6c-fea34f3349df_4",
+    "map": "dovre",
+    "opp": "O(1)",
+    "v": 2,
+    "tags": [
+     "LATE_TITANIUM"
+    ],
+    "any_cut_spike": 111,
+    "first_spike_drop": 116,
+    "spike_kills_200": 5,
+    "ti200": [
+     1110,
+     1230
+    ]
+   },
+   {
+    "key": "76106338-ca74-4326-bcc1-c0d758403cd0_1",
+    "map": "senja",
+    "opp": "we eat rocks",
+    "v": 1,
+    "tags": [],
+    "any_cut_spike": 90,
+    "first_spike_drop": 95,
+    "spike_kills_200": 24,
+    "ti200": [
+     1330,
+     1400
+    ]
+   },
+   {
+    "key": "f01739e7-b4c2-4c3e-8b52-317b1e404e0f_4",
+    "map": "dovre",
+    "opp": "we eat rocks",
+    "v": 3,
+    "tags": [
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 46,
+    "first_spike_drop": 51,
+    "spike_kills_200": 24,
+    "ti200": [
+     570,
+     930
+    ]
+   },
+   {
+    "key": "cf4dd266-b04a-4446-af6c-fea34f3349df_1",
+    "map": "senja",
+    "opp": "O(1)",
+    "v": 2,
+    "tags": [],
+    "any_cut_spike": 160,
+    "first_spike_drop": 165,
+    "spike_kills_200": 10,
+    "ti200": [
+     2200,
+     2170
+    ]
+   },
+   {
+    "key": "dfac6d2a-9338-4ddb-a046-b93d5f3d9107_6",
+    "map": "tjorn",
+    "opp": "O(1)",
+    "v": 3,
+    "tags": [
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 42,
+    "first_spike_drop": 43,
+    "spike_kills_200": 4,
+    "ti200": [
+     970,
+     1320
+    ]
+   },
+   {
+    "key": "c6afcd29-daf0-4d03-be53-97c6629b0873_1",
+    "map": "senja",
+    "opp": "O(1)",
+    "v": 1,
+    "tags": [
+     "CORE_RUSHED"
+    ],
+    "any_cut_spike": 141,
+    "first_spike_drop": 146,
+    "spike_kills_200": 19,
+    "ti200": [
+     1850,
+     2220
+    ]
+   },
+   {
+    "key": "2af27d56-12ea-439a-8ada-5957af5ac2d4_4",
+    "map": "dovre",
+    "opp": "AlphaDuck",
+    "v": 1,
+    "tags": [
+     "LATE_TITANIUM"
+    ],
+    "any_cut_spike": 74,
+    "first_spike_drop": 79,
+    "spike_kills_200": 35,
+    "ti200": [
+     690,
+     1370
+    ]
+   },
+   {
+    "key": "1c03fab3-7f7a-4ccf-b422-29f8a043ca1b_3",
+    "map": "fano",
+    "opp": "Cookie SE",
+    "v": 3,
+    "tags": [
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 15,
+    "first_spike_drop": 20,
+    "spike_kills_200": 50,
+    "ti200": [
+     490,
+     820
+    ]
+   },
+   {
+    "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_4",
+    "map": "dovre",
+    "opp": "O(1)",
+    "v": 3,
+    "tags": [
+     "LATE_TITANIUM",
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 66,
+    "first_spike_drop": 71,
+    "spike_kills_200": 40,
+    "ti200": [
+     1010,
+     1210
+    ]
+   },
+   {
+    "key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_6",
+    "map": "tjorn",
+    "opp": "we eat rocks",
+    "v": 1,
+    "tags": [
+     "CORE_RUSHED"
+    ],
+    "any_cut_spike": 20,
+    "first_spike_drop": 25,
+    "spike_kills_200": 3,
+    "ti200": [
+     680,
+     180
+    ]
+   },
+   {
+    "key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_1",
+    "map": "senja",
+    "opp": "we eat rocks",
+    "v": 1,
+    "tags": [
+     "CORE_RUSHED"
+    ],
+    "any_cut_spike": 81,
+    "first_spike_drop": 86,
+    "spike_kills_200": 17,
+    "ti200": [
+     810,
+     1220
+    ]
+   },
+   {
+    "key": "7dc0ee77-d84f-43d3-bf96-9bd8435708fa_3",
+    "map": "fano",
+    "opp": "O(1)",
+    "v": 3,
+    "tags": [
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 24,
+    "first_spike_drop": 17,
+    "spike_kills_200": 30,
+    "ti200": [
+     600,
+     910
+    ]
+   },
+   {
+    "key": "c6afcd29-daf0-4d03-be53-97c6629b0873_3",
+    "map": "fano",
+    "opp": "O(1)",
+    "v": 1,
+    "tags": [
+     "CORE_RUSHED"
+    ],
+    "any_cut_spike": 14,
+    "first_spike_drop": 17,
+    "spike_kills_200": 19,
+    "ti200": [
+     460,
+     670
+    ]
+   },
+   {
+    "key": "cf4dd266-b04a-4446-af6c-fea34f3349df_6",
+    "map": "tjorn",
+    "opp": "O(1)",
+    "v": 2,
+    "tags": [],
+    "any_cut_spike": 102,
+    "first_spike_drop": 81,
+    "spike_kills_200": 23,
+    "ti200": [
+     740,
+     460
+    ]
+   },
+   {
+    "key": "a4344bf9-100e-4095-bbd1-4a2ce9591f85_1",
+    "map": "senja",
+    "opp": "O(1)",
+    "v": 1,
+    "tags": [],
+    "any_cut_spike": 55,
+    "first_spike_drop": 59,
+    "spike_kills_200": 25,
+    "ti200": [
+     2370,
+     1800
+    ]
+   },
+   {
+    "key": "2dbe6a8f-4d4e-4fad-8418-926d41243307_3",
+    "map": "fano",
+    "opp": "we eat rocks",
+    "v": 2,
+    "tags": [
+     "LATE_TITANIUM"
+    ],
+    "any_cut_spike": 36,
+    "first_spike_drop": 41,
+    "spike_kills_200": 30,
+    "ti200": [
+     470,
+     930
+    ]
+   },
+   {
+    "key": "dfac6d2a-9338-4ddb-a046-b93d5f3d9107_4",
+    "map": "dovre",
+    "opp": "O(1)",
+    "v": 3,
+    "tags": [
+     "LATE_TITANIUM",
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 102,
+    "first_spike_drop": 106,
+    "spike_kills_200": 27,
+    "ti200": [
+     770,
+     1270
+    ]
+   },
+   {
+    "key": "b7a6c920-35d9-47f9-81ed-9700f617a2ad_4",
+    "map": "dovre",
+    "opp": "Cookie SE",
+    "v": 1,
+    "tags": [],
+    "any_cut_spike": 140,
+    "first_spike_drop": 145,
+    "spike_kills_200": 18,
+    "ti200": [
+     1350,
+     1920
+    ]
+   },
+   {
+    "key": "2dbe6a8f-4d4e-4fad-8418-926d41243307_4",
+    "map": "dovre",
+    "opp": "we eat rocks",
+    "v": 2,
+    "tags": [],
+    "any_cut_spike": 67,
+    "first_spike_drop": 72,
+    "spike_kills_200": 22,
+    "ti200": [
+     690,
+     1040
+    ]
    }
   ],
   "any_cut_spike_lead_over_first_spike_kill_SS": {
    "q": {
-    "n": 6,
-    "min": -78,
-    "q1": 1.8,
-    "median": 4.5,
+    "n": 111,
+    "min": -123,
+    "q1": 2.0,
+    "median": 5.0,
     "q3": 5.0,
-    "max": 5
+    "max": 9
    },
    "bins": {
-    "<0 (after)": 1,
-    "0": 0,
-    "1-9": 5,
+    "<0 (after)": 20,
+    "0": 2,
+    "1-9": 89,
     "10-19": 0,
     "20-49": 0,
     "50-99": 0,
@@ -1539,12 +3507,12 @@
   },
   "cover_then_spike_drop": {
    "SS": {
-    "any_cut_spike_r200": 6,
-    "and_spike_covered_drop_r200": 6
+    "any_cut_spike_r200": 111,
+    "and_spike_covered_drop_r200": 111
    },
    "win": {
-    "any_cut_spike_r200": 0,
-    "and_spike_covered_drop_r200": 0
+    "any_cut_spike_r200": 5,
+    "and_spike_covered_drop_r200": 5
    }
   }
  }

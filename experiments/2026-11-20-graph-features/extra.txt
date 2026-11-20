@@ -1,0 +1,33 @@
+$ python3 -I experiments/2026-11-20-graph-features/extra.py
+wins with a spike touching our economy by r200 (top3 / any_cut / touch / first spike-covered drop / end):
+  7dc0ee77-d senja v3 O(1) top3=None anycut=157 touch=157 spike_drop=[162] core_destroyed r237
+  1464daf9-f senja v3 Merch Trader top3=80 anycut=71 touch=71 spike_drop=[76] core_destroyed r147
+  c6afcd29-d dovre v1 O(1) top3=None anycut=769 touch=90 spike_drop=[774] titanium_collected r999
+  4ca7e090-b senja v3 we eat rocks top3=49 anycut=49 touch=49 spike_drop=[54] core_destroyed r211
+  62c8f982-f senja v3 Merch Trader top3=62 anycut=53 touch=53 spike_drop=[58] core_destroyed r141
+  dfac6d2a-9 senja v3 O(1) top3=None anycut=341 touch=66 spike_drop=[346] core_destroyed r393
+  f01739e7-b tjorn v3 we eat rocks top3=None anycut=90 touch=90 spike_drop=[95] core_destroyed r162
+top-five stratum: other losses with event by r200
+  top3_spike 12/55
+  any_cut_spike 24/55
+  spike_touch 29/55
+  spike_kill3 29/55
+SS losses where top3_spike never fires, any_cut_spike round:
+   [('5eb2752e_3', 'fano', 18), ('f01739e7_1', 'senja', 32), ('1bb0e79b_6', 'tjorn', 64), ('76106338_5', 'hallands', 33), ('d5d77b9f_6', 'tjorn', 25), ('1871ec1f_6', 'tjorn', 14), ('4a8da3e3_6', 'tjorn', 21), ('2dbe6a8f_6', 'tjorn', 12), ('16d8aac3_6', 'tjorn', None), ('e9163580_7', 'heimaey', 21), ('1871ec1f_1', 'senja', 23), ('b7a6c920_5', 'hallands', 44), ('e9163580_3', 'fano', 45), ('7dc0ee77_6', 'tjorn', 24), ('dfac6d2a_5', 'hallands', 59), ('b7a6c920_1', 'senja', 19)]
+AD dovre 675ed986-e783-4331-80db-4a368e51c8e8_4 drops:
+   {"round": 148, "from": 2, "to": 1, "cause": "builder", "gone": [{"x": 25, "y": 29, "kind": "harvester", "cover": [], "enemy_builder_adjacent": true}], "n_gone": 1}
+   {"round": 491, "from": 1, "to": 0, "cause": "turret", "gone": [{"x": 29, "y": 27, "kind": "conveyor", "cover": ["sentinel"], "enemy_builder_adjacent": false}], "n_gone": 1}
+   {'r': 45, 'harv': 2, 'conn': 2, 'cuts': 4, 'cut_cov_spike': 0, 'harv_cov': 0}
+   {'r': 50, 'harv': 2, 'conn': 2, 'cuts': 4, 'cut_cov_spike': 0, 'harv_cov': 0}
+   {'r': 100, 'harv': 5, 'conn': 2, 'cuts': 4, 'cut_cov_spike': 0, 'harv_cov': 0}
+   {'r': 150, 'harv': 8, 'conn': 1, 'cuts': 2, 'cut_cov_spike': 0, 'harv_cov': 0}
+   {'r': 200, 'harv': 9, 'conn': 1, 'cuts': 2, 'cut_cov_spike': 0, 'harv_cov': 0}
+event round (n, min, median, max): SS losses vs wins against the top five
+  top3_spike     SS (96, 11, 46.5, 236)  top5 wins (3, 49, 62, 80)
+  any_cut_spike  SS (111, 11, 31, 176)  top5 wins (7, 49, 90, 769)
+  spike_touch    SS (112, 9, 28.0, 97)  top5 wins (7, 49, 71, 157)
+unconnected harvesters (harv - conn) at r200, games still running at r200: (n, min, median, max)
+  SS         (91, 0, 3, 11)  share>=3: 49
+  other loss (92, 0, 0.0, 13)  share>=3: 36
+  win top5   (14, 0, 0.0, 3)  share>=3: 1
+  win rest   (167, 0, 0, 12)  share>=3: 25

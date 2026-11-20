@@ -1,0 +1,713 @@
+{
+ "experiment": "2026-11-20-graph-features",
+ "tool": "tools/replay/graphfeat.py",
+ "rule": "(fixed, no sampling): every eligible game, ordered by sha256(key).\n  losses: every line of ops/loss_tags.jsonl whose text has no \"skipped\", our_version in {1,2,3};\n  wins:   every game in ops/cache/match_info/*.json where our team (ops/config.json our_team_id) is a side,\n          our version (teamAVersion/teamBVersion) in {1,2,3}, winnerSide == our side.\n  Both: map not in the sealed scoring split (harness/pool_split.json \"score\"), match not in ops/challenges.jsonl\n  set top5_holdout, not (map in lofoten/samso/inari and opponent in the top five), replay file exists, and\n  graphfeat.refuse_holdout passes. Sealed-map games are dropped from match_info metadata before any replay is opened.",
+ "n": {
+  "loss": 214,
+  "win": 241
+ },
+ "ss_round_mismatch": 0,
+ "a": {
+  "top3_spike": {
+   "happens": 96,
+   "of": 112,
+   "by_r200": 95,
+   "before_tag": 49,
+   "lead_tag": {
+    "n": 96,
+    "min": -167,
+    "q1": -21.5,
+    "median": 1.5,
+    "q3": 5.0,
+    "max": 25
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 44,
+    "0": 3,
+    "1-9": 47,
+    "10-19": 1,
+    "20-49": 1,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 23,
+   "diss_happens": 19,
+   "lead_diss": {
+    "n": 19,
+    "min": -172,
+    "q1": -13.0,
+    "median": -1.0,
+    "q3": 0.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 11,
+    "0": 6,
+    "1-9": 2,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "any_cut_spike": {
+   "happens": 111,
+   "of": 112,
+   "by_r200": 111,
+   "before_tag": 91,
+   "lead_tag": {
+    "n": 111,
+    "min": -122,
+    "q1": 4.0,
+    "median": 5.0,
+    "q3": 5.0,
+    "max": 59
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 20,
+    "0": 0,
+    "1-9": 86,
+    "10-19": 3,
+    "20-49": 1,
+    "50-99": 1,
+    ">=100": 0
+   },
+   "diss_games": 23,
+   "diss_happens": 23,
+   "lead_diss": {
+    "n": 23,
+    "min": -2,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 11
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 3,
+    "0": 16,
+    "1-9": 3,
+    "10-19": 1,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_touch": {
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
+   "before_tag": 112,
+   "lead_tag": {
+    "n": 112,
+    "min": 3,
+    "q1": 5.0,
+    "median": 5.0,
+    "q3": 9.0,
+    "max": 59
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 100,
+    "10-19": 9,
+    "20-49": 2,
+    "50-99": 1,
+    ">=100": 0
+   },
+   "diss_games": 23,
+   "diss_happens": 23,
+   "lead_diss": {
+    "n": 23,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 12
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 19,
+    "1-9": 3,
+    "10-19": 1,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_kill1": {
+   "happens": 112,
+   "of": 112,
+   "by_r200": 112,
+   "before_tag": 44,
+   "lead_tag": {
+    "n": 112,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 4.0,
+    "max": 50
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 68,
+    "1-9": 40,
+    "10-19": 1,
+    "20-49": 2,
+    "50-99": 1,
+    ">=100": 0
+   },
+   "diss_games": 23,
+   "diss_happens": 23,
+   "lead_diss": {
+    "n": 23,
+    "min": -5,
+    "q1": -5.0,
+    "median": -5.0,
+    "q3": -4.0,
+    "max": 7
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 20,
+    "0": 0,
+    "1-9": 3,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "conn_drop2": {
+   "happens": 99,
+   "of": 112,
+   "by_r200": 97,
+   "before_tag": 2,
+   "lead_tag": {
+    "n": 99,
+    "min": -182,
+    "q1": -46.0,
+    "median": -14.0,
+    "q3": 0.0,
+    "max": 50
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 71,
+    "0": 26,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 1,
+    ">=100": 0
+   },
+   "diss_games": 23,
+   "diss_happens": 21,
+   "lead_diss": {
+    "n": 21,
+    "min": -191,
+    "q1": -48.0,
+    "median": -19.0,
+    "q3": -5.0,
+    "max": -1
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 21,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  }
+ },
+ "b": {
+  "top3_spike": {
+   "all": {
+    "ss": [
+     95,
+     112
+    ],
+    "ss_before_tag": 49,
+    "other_loss": [
+     12,
+     102
+    ],
+    "win": [
+     3,
+     241
+    ],
+    "win_ever": 3,
+    "recall": 0.848,
+    "recall_before_tag": 0.438,
+    "precision_ss_vs_win": 0.969,
+    "precision_loss_vs_win": 0.973,
+    "win_rate_of_event": 0.012
+   },
+   "top5": {
+    "ss": [
+     95,
+     112
+    ],
+    "ss_before_tag": 49,
+    "other_loss": [
+     12,
+     55
+    ],
+    "win": [
+     3,
+     18
+    ],
+    "win_ever": 3,
+    "recall": 0.848,
+    "recall_before_tag": 0.438,
+    "precision_ss_vs_win": 0.969,
+    "precision_loss_vs_win": 0.973,
+    "win_rate_of_event": 0.167
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     47
+    ],
+    "win": [
+     0,
+     223
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "any_cut_spike": {
+   "all": {
+    "ss": [
+     111,
+     112
+    ],
+    "ss_before_tag": 91,
+    "other_loss": [
+     24,
+     102
+    ],
+    "win": [
+     5,
+     241
+    ],
+    "win_ever": 7,
+    "recall": 0.991,
+    "recall_before_tag": 0.812,
+    "precision_ss_vs_win": 0.957,
+    "precision_loss_vs_win": 0.964,
+    "win_rate_of_event": 0.021
+   },
+   "top5": {
+    "ss": [
+     111,
+     112
+    ],
+    "ss_before_tag": 91,
+    "other_loss": [
+     24,
+     55
+    ],
+    "win": [
+     5,
+     18
+    ],
+    "win_ever": 7,
+    "recall": 0.991,
+    "recall_before_tag": 0.812,
+    "precision_ss_vs_win": 0.957,
+    "precision_loss_vs_win": 0.964,
+    "win_rate_of_event": 0.278
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     47
+    ],
+    "win": [
+     0,
+     223
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_touch": {
+   "all": {
+    "ss": [
+     112,
+     112
+    ],
+    "ss_before_tag": 112,
+    "other_loss": [
+     29,
+     102
+    ],
+    "win": [
+     7,
+     241
+    ],
+    "win_ever": 7,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 0.941,
+    "precision_loss_vs_win": 0.953,
+    "win_rate_of_event": 0.029
+   },
+   "top5": {
+    "ss": [
+     112,
+     112
+    ],
+    "ss_before_tag": 112,
+    "other_loss": [
+     29,
+     55
+    ],
+    "win": [
+     7,
+     18
+    ],
+    "win_ever": 7,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 0.941,
+    "precision_loss_vs_win": 0.953,
+    "win_rate_of_event": 0.389
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     47
+    ],
+    "win": [
+     0,
+     223
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_kill3": {
+   "all": {
+    "ss": [
+     112,
+     112
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     29,
+     102
+    ],
+    "win": [
+     6,
+     241
+    ],
+    "win_ever": 6,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 0.949,
+    "precision_loss_vs_win": 0.959,
+    "win_rate_of_event": 0.025
+   },
+   "top5": {
+    "ss": [
+     112,
+     112
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     29,
+     55
+    ],
+    "win": [
+     6,
+     18
+    ],
+    "win_ever": 6,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 0.949,
+    "precision_loss_vs_win": 0.959,
+    "win_rate_of_event": 0.333
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     47
+    ],
+    "win": [
+     0,
+     223
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "conn_drop2": {
+   "all": {
+    "ss": [
+     97,
+     112
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     49,
+     102
+    ],
+    "win": [
+     19,
+     241
+    ],
+    "win_ever": 31,
+    "recall": 0.866,
+    "recall_before_tag": 0.018,
+    "precision_ss_vs_win": 0.836,
+    "precision_loss_vs_win": 0.885,
+    "win_rate_of_event": 0.079
+   },
+   "top5": {
+    "ss": [
+     97,
+     112
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     23,
+     55
+    ],
+    "win": [
+     5,
+     18
+    ],
+    "win_ever": 6,
+    "recall": 0.866,
+    "recall_before_tag": 0.018,
+    "precision_ss_vs_win": 0.951,
+    "precision_loss_vs_win": 0.96,
+    "win_rate_of_event": 0.278
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     26,
+     47
+    ],
+    "win": [
+     14,
+     223
+    ],
+    "win_ever": 25,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.65,
+    "win_rate_of_event": 0.063
+   }
+  },
+  "share_below_0.4": {
+   "all": {
+    "ss": [
+     107,
+     112
+    ],
+    "ss_before_tag": 62,
+    "other_loss": [
+     50,
+     102
+    ],
+    "win": [
+     72,
+     241
+    ],
+    "win_ever": 75,
+    "recall": 0.955,
+    "recall_before_tag": 0.554,
+    "precision_ss_vs_win": 0.598,
+    "precision_loss_vs_win": 0.686,
+    "win_rate_of_event": 0.299
+   },
+   "top5": {
+    "ss": [
+     107,
+     112
+    ],
+    "ss_before_tag": 62,
+    "other_loss": [
+     23,
+     55
+    ],
+    "win": [
+     4,
+     18
+    ],
+    "win_ever": 4,
+    "recall": 0.955,
+    "recall_before_tag": 0.554,
+    "precision_ss_vs_win": 0.964,
+    "precision_loss_vs_win": 0.97,
+    "win_rate_of_event": 0.222
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     27,
+     47
+    ],
+    "win": [
+     68,
+     223
+    ],
+    "win_ever": 71,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.284,
+    "win_rate_of_event": 0.305
+   }
+  },
+  "cut_turret": {
+   "all": {
+    "ss": [
+     7,
+     112
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     15,
+     102
+    ],
+    "win": [
+     30,
+     241
+    ],
+    "win_ever": 33,
+    "recall": 0.062,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 0.189,
+    "precision_loss_vs_win": 0.423,
+    "win_rate_of_event": 0.124
+   },
+   "top5": {
+    "ss": [
+     7,
+     112
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     3,
+     55
+    ],
+    "win": [
+     1,
+     18
+    ],
+    "win_ever": 1,
+    "recall": 0.062,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 0.875,
+    "precision_loss_vs_win": 0.909,
+    "win_rate_of_event": 0.056
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     12,
+     47
+    ],
+    "win": [
+     29,
+     223
+    ],
+    "win_ever": 32,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.293,
+    "win_rate_of_event": 0.13
+   }
+  }
+ },
+ "first_drop_cause": {
+  "SS": {
+   "spike": 111,
+   "turret": 1
+  },
+  "other_loss": {
+   "none_by_r200": 47,
+   "builder": 25,
+   "spike": 25,
+   "turret": 5
+  },
+  "win": {
+   "none_by_r200": 208,
+   "turret": 5,
+   "builder": 23,
+   "spike": 5
+  }
+ },
+ "commands": [
+  "python3 -I experiments/2026-11-20-graph-features/graphval.py select",
+  "python3 -I experiments/2026-11-20-graph-features/graphval.py run",
+  "python3 -I experiments/2026-11-20-graph-features/report.py",
+  "python3 -I experiments/2026-11-20-graph-features/extra.py"
+ ],
+ "outputs": [
+  "select.txt",
+  "run.txt",
+  "games.json",
+  "per_game/",
+  "report.txt",
+  "report.json",
+  "extra.txt",
+  "report.md"
+ ]
+}
