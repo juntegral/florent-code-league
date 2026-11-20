@@ -144,3 +144,26 @@ class TestUnparsedTargetLine(unittest.TestCase):
         open(os.path.join(d, "007.md"), "w").write("- target: bots/_probe/x.py  (why)\n")
         plan = referee.target_plan(P, {}, [{"name": "x", "path": "bots/_probe/x.py"}], 7)
         self.assertFalse(plan["in_pool"])
+
+
+class TestHealthChampionSameFlags(unittest.TestCase):
+    """Iteration 006: a map on which the champion itself collects 0 Ti in a seat must not reject the candidate."""
+
+    def run_stage(self, champ_ti):
+        import tempfile
+        from loop import referee
+
+        class Kit:
+            def health(self, bot, opp, mp, seed, seat):
+                ti = champ_ti if bot == "bots/champ" else 0
+                return {"ran": True, "ti": ti, "buildings": 7, "exceptions": 0, "tle": 0, "detail": "", "won_decisive": False}
+        decl = {"candidate": "bots/cand", "champion": "bots/champ",
+                "stages": {"health": {"maps": ["m1"], "seats": ["B"], "opponent": "bots/champ", "seed": 1, "tle_over10_max": 0}}}
+        res, rows = referee.stage_health(Kit(), decl, {}, tempfile.mkdtemp())
+        return res
+
+    def test_cleared_when_champion_same(self):
+        self.assertEqual(self.run_stage(0)["verdict"], "pass")
+
+    def test_kept_when_champion_collects(self):
+        self.assertEqual(self.run_stage(500)["verdict"], "reject")

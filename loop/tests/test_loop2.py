@@ -38,7 +38,8 @@ class TestHealthRecheck(Base):
         kit = H.kit_with(dict(STRENGTHS, **{"bots/cand_001": 0.9}), defects={"bots/cand_001": {"A": "ti0"}})
         r, _ = H.run(self.paths, kit, 1)
         self.assertEqual(r["verdict"], referee.REJECT)
-        self.assertEqual(r["result"]["health_rechecks"], [])
+        # since iteration 006 an idle flag is compared with the champion in the same set-up; the champion collects here, so kept
+        self.assertTrue(all(x.get("kind") == "champion_same_flags" and x["outcome"] == "kept" for x in r["result"]["health_rechecks"]))
 
 
 class TestOffSwitch(Base):

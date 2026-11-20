@@ -345,6 +345,18 @@ def stage_health(kit, decl, cfg, outdir, root=None):
                                  "outcome": "kept" if why2 else "cleared"})
                 why = why2
                 row["flags"] = why
+            if why and h["ran"] and set(why) <= {"ti=0", "bld<3"} and decl.get("champion"):
+                # idle flags only: if the champion shows the same flags in the same game set-up, the map makes this seat lose before
+                # it can build (iteration 006, b144 seat B: v3 itself 0 Ti); that is no new defect of the candidate
+                hc = kit.health(decl["champion"], st["opponent"], mp, st["seed"], seat)
+                whyc = _health_flags(hc, st)
+                same = bool(whyc) and set(why) <= set(whyc)
+                row["champion_check"] = {"result": hc, "flags": whyc, "outcome": "cleared" if same else "kept"}
+                rechecks.append({"map": mp, "seat": seat, "kind": "champion_same_flags", "candidate_flags": why, "champion_flags": whyc,
+                                 "outcome": "cleared" if same else "kept"})
+                if same:
+                    why = []
+                    row["flags"] = why
             rows.append(row)
             if why:
                 flagged.append("%s seat %s: %s" % (mp, seat, ",".join(why)))
