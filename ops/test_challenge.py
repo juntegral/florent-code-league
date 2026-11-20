@@ -265,9 +265,6 @@ class TestPure(unittest.TestCase):
         self.assertTrue(mod.k10_verdict(rows)[0].startswith("not judged"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TestSeatShare(Base):
     """The titanium share is read from our seat: the same replay seen from the other seat gives the other share."""
@@ -280,3 +277,7 @@ class TestSeatShare(Base):
         r = tc.make([list("LLLLLLL")] * 2, [list("LLLLLLL")] * 2, ["titanium_collected"] * 7, cand_seat="A")
         # sample replay: seat A collected 0, seat B 1310 -> version 1 (seat B) share 1, version 2 (seat A) share 0
         self.assertIn("dm mean -1.0000", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
