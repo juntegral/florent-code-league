@@ -112,10 +112,10 @@ def run(workers=2, seeds=SEEDS, maps=MAPS, out="games.jsonl"):
     base_jobs = [{"kind": "base", "opp": o, "map": m, "seed": s, "seat": seat, "alt": "none"}
                  for o in OPPS for m in maps for s in seeds for seat in "AB"]
     t0 = time.time()
-    out = []
+    res = []
     with mp.Pool(max(1, min(2, workers))) as pool:
         base = list(pool.imap_unordered(play, base_jobs))
-        out += base
+        res += base
         ok = [b for b in base if b["exit"] == 0]
         cells = [{"cell": s["cell"]} for s in sel]
         trig = dict(pool.map(trig_job, [(i, b["replay"], b["seat"], b["map"], cells) for i, b in enumerate(ok)]))
@@ -128,12 +128,12 @@ def run(workers=2, seeds=SEEDS, maps=MAPS, out="games.jsonl"):
                     continue
                 alt_jobs.append({"kind": "alt", "opp": b["opp"], "map": b["map"], "seed": b["seed"], "seat": b["seat"],
                                  "alt": s["alt"], "cell": s["cell"], "from": R, "base_replay": b["replay"]})
-        out += list(pool.imap_unordered(play, alt_jobs))
+        res += list(pool.imap_unordered(play, alt_jobs))
     with open(os.path.join(HERE, out), "w") as fh:
-        for o in sorted(out, key=lambda o: (o["kind"], o.get("cell", ""), o["alt"], o["opp"], o["map"], o["seed"],
+        for o in sorted(res, key=lambda o: (o["kind"], o.get("cell", ""), o["alt"], o["opp"], o["map"], o["seed"],
                                             o["seat"])):
             fh.write(json.dumps(o, sort_keys=True) + "\n")
-    bad = [o for o in out if o["exit"] != 0]
+    bad = [o for o in res if o["exit"] != 0]
     for o in bad:
         print("EXIT %d %s" % (o["exit"], o["cmd"]))
     print("baseline games %d, alternative games %d, failed %d, wall %.0f s, 2 workers" % (

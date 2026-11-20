@@ -1,0 +1,13 @@
+$ python3 -I experiments/2026-11-20-judge3/fullgame.py run-ext
+Traceback (most recent call last):
+  File "/home/user/florent-code-league/experiments/2026-11-20-judge3/fullgame.py", line 223, in <module>
+  File "/home/user/florent-code-league/experiments/2026-11-20-judge3/fullgame.py", line 215, in main
+    run(seeds=EXT_SEEDS, maps=EXT_MAPS, out="games_ext.jsonl")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/florent-code-league/experiments/2026-11-20-judge3/fullgame.py", line 132, in run
+    with open(os.path.join(HERE, out), "w") as fh:
+              ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<frozen posixpath>", line 90, in join
+  File "<frozen genericpath>", line 188, in _check_arg_types
+TypeError: join() argument must be str, bytes, or os.PathLike object, not 'list'
+EXIT 1
