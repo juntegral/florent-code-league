@@ -7,10 +7,11 @@ Run: python3 -I tools/replay/test_decode.py      (or: python3 -I -m unittest dis
      at most 4 processes, --tle 10, replays in the scratch folder (FLORENT_SCRATCH). For each game the decoder's final state
      must equal the numbers of `fcode run --json`: winner, win_condition, a/b_titanium_collected, a/b_titanium,
      a/b_units, a/b_buildings (and the number of rounds). At least one game must end by core_destroyed.
-The game list and each game's comparison go to experiments/2026-11-19-replay/decode_check.txt (env DECODE_CHECK_OUT overrides).
+The game list and each game's comparison go to a temporary file (env DECODE_CHECK_OUT=experiments/2026-11-19-replay/decode_check.txt to refresh the record on purpose).
 The scoring maps of the pool split are never read or run."""
 import json
 import os
+import tempfile
 import subprocess
 import sys
 import unittest
@@ -21,7 +22,8 @@ import decode  # noqa: E402
 import matchrun  # noqa: E402
 
 ROOT = matchrun.ROOT
-OUT = os.environ.get("DECODE_CHECK_OUT") or os.path.join(ROOT, "experiments", "2026-11-19-replay", "decode_check.txt")
+# default to a temporary file: re-running the test must not overwrite the recorded experiment (loop/mistakes.md row 6)
+OUT = os.environ.get("DECODE_CHECK_OUT") or os.path.join(tempfile.gettempdir(), "florent_decode_check.txt")
 KEYS = ["winner", "win_condition", "a_titanium_collected", "b_titanium_collected", "a_titanium", "b_titanium",
         "a_units", "b_units", "a_buildings", "b_buildings", "turns"]
 V1, ST, RUSH = "bots/v1", "bots/starter", "bots/_probe/rush.py"

@@ -98,15 +98,20 @@ def check_git():
         if s:
             out.append("git: %s has %d uncommitted or untracked path(s), e.g. %s" % (
                 os.path.basename(repo), len(s.splitlines()), s.splitlines()[0][3:]))
-        rc, s = sh(["git", "log", "--oneline", "@{u}..HEAD"], repo)
-        if rc == 0 and s:
-            out.append("git: %s has %d unpushed commit(s)" % (os.path.basename(repo), len(s.splitlines())))
+        rc, remote = sh(["git", "ls-remote", "origin", "refs/heads/main"], repo)
+        rc2, head = sh(["git", "rev-parse", "HEAD"], repo)
+        if rc != 0 or not remote:
+            out.append("git: %s: cannot read origin main (%s)" % (os.path.basename(repo), remote[:80]))
+        elif remote.split()[0] != head.strip():
+            rc3, _ = sh(["git", "merge-base", "--is-ancestor", "HEAD", remote.split()[0]], repo)
+            if rc3 != 0:
+                out.append("git: %s: HEAD %s is not on origin main %s (unpushed commits)" % (os.path.basename(repo), head.strip()[:7], remote.split()[0][:7]))
     return out
 
 
 def check_active(platform):
     if not platform:
-        return []
+        return ["SKIP"]
     want = (json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}).get("expected_active")
     rc, s = sh([p(".venv", "bin", "fcode"), "submission", "list", "--json"], ROOT)
     if rc != 0:
@@ -159,6 +164,45 @@ def check_ladder():
         len(miss), miss[0]["match_id"][:8], miss[0]["opponent"]["team_name"])] if miss else []
 
 
+def check_server_cpu():
+    """Our time-outs on the server, from the decoded feature files of games played by our active version."""
+    st = json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}
+    since = st.get("expected_active_since", "")
+    bad, n = [], 0
+    import glob
+    for f in glob.glob(p("ops", "features", "*.json")):
+        try:
+            d = json.load(open(f))
+        except ValueError:
+            continue
+        if d.get("completed_at", "") < since:
+            continue
+        for side, t in (d.get("teams") or {}).items():
+            if (t.get("team_name") or "") == "meowsaurus":
+                n += 1
+                tle = ((d.get("features") or {}).get(side) or {}).get("tle_turns") or 0
+                if tle:
+                    bad.append(os.path.basename(f))
+    return ["server_cpu: %d of %d decoded games of our active version had time-outs, e.g. %s" % (len(bad), n, bad[0])] if bad else []
+
+
+def check_scored():
+    """Sealed-map ladder games are never dissected; alarm on their win/loss count only (audit 2026-11-20 finding 14)."""
+    st = json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}
+    since = st.get("expected_active_since", "")
+    w = l = 0
+    for r in read_jsonl(p("ops", "results.jsonl")):
+        if r.get("kind") != "ladder" or r.get("completed_at", "") < since:
+            continue
+        for g in r.get("games", []):
+            if g.get("scored_map"):
+                if g.get("we_won"):
+                    w += 1
+                else:
+                    l += 1
+    return ["scored_maps: our active version lost %d of %d ladder games on the sealed maps" % (l, w + l)] if (w + l) >= 6 and l * 3 > (w + l) else []
+
+
 def check_confirm():
     s = open(p("docs", "decisions.md")).read() if os.path.isfile(p("docs", "decisions.md")) else ""
     waits = re.findall(r"확인 대기\s*\[([^\]]+)\]", s)
@@ -172,13 +216,16 @@ def main():
     a = ap.parse_args()
     checks = [("queue", check_queue), ("gaps", check_gaps), ("git", check_git), ("active", lambda: check_active(not a.no_platform)),
               ("epoch", check_epoch), ("protect", check_protect), ("loop", check_loop), ("channel", check_channel),
-              ("ladder", check_ladder), ("confirm", check_confirm)]
+              ("ladder", check_ladder), ("confirm", check_confirm), ("server_cpu", check_server_cpu), ("scored", check_scored)]
     bad = []
     for name, fn in checks:
         try:
             r = fn()
         except Exception as e:  # noqa: BLE001  (one broken check must not hide the others)
             r = ["%s: check failed: %s" % (name, e)]
+        if r == ["SKIP"]:
+            print("SKIP    %s" % name)
+            continue
         print(("ANOMALY " + "\nANOMALY ".join(r)) if r else "OK      %s" % name)
         bad += r
     print("selfcheck: %d anomal%s at %s" % (len(bad), "y" if len(bad) == 1 else "ies", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
