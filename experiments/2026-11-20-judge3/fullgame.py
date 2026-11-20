@@ -5,6 +5,7 @@
   python3 -I experiments/2026-11-20-judge3/fullgame.py select   -> selected.json (top 3 (cell, alternative) by the rule)
   python3 -I experiments/2026-11-20-judge3/fullgame.py run      -> games.jsonl (baseline and alternative games)
   python3 -I experiments/2026-11-20-judge3/fullgame.py report   -> prints the paired outcome tables
+  python3 -I experiments/2026-11-20-judge3/fullgame.py run-ext | report-all   (prereg.md "추가 등록 1")
 
 Baseline game: bots/_judge/main_branch.py with JUDGE_ALT=none (= v4d, no resign) against each opponent, on the select and
 confirm maps of harness/pool_split.json, seeds 1001 and 1002, both seats. Trigger R* of a (cell, alternative) in that
@@ -35,6 +36,8 @@ OPPS = {"v4d": "bots/v4d/main.py", "early_sentinel": "bots/_probe/early_sentinel
         "spike_mine": "bots/_probe/spike_mine.py", "spike_raider": "bots/_probe/spike_raider.py",
         "entrance_blocker": "bots/_probe/entrance_blocker.py"}
 OURS = "bots/_judge/main_branch.py"
+EXT_SEEDS = tuple(range(1003, 1023))                      # prereg.md "추가 등록 1"
+EXT_MAPS = ("senja", "heimaey", "tjorn", "hallands")       # the maps where a trigger occurred in the first run
 TOP = 3
 
 
@@ -101,11 +104,13 @@ def trig_job(x):
     return x[0], trigger(*x[1:])
 
 
-def run(workers=2):
+def run(workers=2, seeds=SEEDS, maps=MAPS, out="games.jsonl"):
     os.makedirs(WORK, exist_ok=True)
     sel = json.load(open(os.path.join(HERE, "selected.json")))
+    if any(m in SEALED for m in maps):
+        raise SystemExit("refused: sealed map")
     base_jobs = [{"kind": "base", "opp": o, "map": m, "seed": s, "seat": seat, "alt": "none"}
-                 for o in OPPS for m in MAPS for s in SEEDS for seat in "AB"]
+                 for o in OPPS for m in maps for s in seeds for seat in "AB"]
     t0 = time.time()
     out = []
     with mp.Pool(max(1, min(2, workers))) as pool:
@@ -124,7 +129,7 @@ def run(workers=2):
                 alt_jobs.append({"kind": "alt", "opp": b["opp"], "map": b["map"], "seed": b["seed"], "seat": b["seat"],
                                  "alt": s["alt"], "cell": s["cell"], "from": R, "base_replay": b["replay"]})
         out += list(pool.imap_unordered(play, alt_jobs))
-    with open(os.path.join(HERE, "games.jsonl"), "w") as fh:
+    with open(os.path.join(HERE, out), "w") as fh:
         for o in sorted(out, key=lambda o: (o["kind"], o.get("cell", ""), o["alt"], o["opp"], o["map"], o["seed"],
                                             o["seat"])):
             fh.write(json.dumps(o, sort_keys=True) + "\n")
@@ -135,9 +140,9 @@ def run(workers=2):
         len(base), len(alt_jobs), len(bad), time.time() - t0))
 
 
-def report():
+def report(files=("games.jsonl",), out="fullgame_summary.json"):
     sel = json.load(open(os.path.join(HERE, "selected.json")))
-    rows = [json.loads(l) for l in open(os.path.join(HERE, "games.jsonl"))]
+    rows = [json.loads(l) for f in files for l in open(os.path.join(HERE, f))]
     base = {(o["opp"], o["map"], o["seed"], o["seat"]): o for o in rows if o["kind"] == "base" and o["exit"] == 0}
     print("baseline games %d (won %d)" % (len(base), sum(o["won"] for o in base.values())))
     tests = []
@@ -188,7 +193,7 @@ def report():
         else:
             g["reading"] = "full games cannot tell them apart"
         print(json.dumps(g, sort_keys=True))
-    with open(os.path.join(HERE, "fullgame_summary.json"), "w") as fh:
+    with open(os.path.join(HERE, out), "w") as fh:
         json.dump(groups, fh, indent=1, sort_keys=True)
 
 
@@ -206,6 +211,10 @@ def main():
         run()
     elif cmd == "report":
         report()
+    elif cmd == "run-ext":           # prereg.md "추가 등록 1"
+        run(seeds=EXT_SEEDS, maps=EXT_MAPS, out="games_ext.jsonl")
+    elif cmd == "report-all":        # prereg.md "추가 등록 1": first run and extension together
+        report(files=("games.jsonl", "games_ext.jsonl"), out="fullgame_summary_all.json")
     else:
         raise SystemExit(__doc__)
 

@@ -1,0 +1,173 @@
+[
+ {
+  "alt": "lean",
+  "by_opp": {
+   "early_sentinel": {
+    "alt_won": 3,
+    "base_won": 3,
+    "mean_d_ti_margin": -240.0,
+    "pairs": 3
+   },
+   "v4d": {
+    "alt_won": 1,
+    "base_won": 0,
+    "mean_d_ti_margin": 0.0,
+    "pairs": 1
+   }
+  },
+  "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: strike",
+  "changed": 4,
+  "drop": {
+   "failed": 0,
+   "prefix_differs": 0
+  },
+  "not_triggered": 196,
+  "pairs": 4,
+  "reading": "full games cannot tell them apart",
+  "res": {
+   "ti_margin": {
+    "alt_mean": 590.0,
+    "base_mean": 770.0,
+    "dz": -1.297,
+    "hi": 40.8688,
+    "hi90": -16.6714,
+    "lo": -400.8688,
+    "lo90": -343.3286,
+    "mean": -180.0,
+    "n": 4,
+    "p": 0.25,
+    "p_holm": 1.0,
+    "sd": 138.8044
+   },
+   "won": {
+    "alt_mean": 1.0,
+    "base_mean": 0.75,
+    "dz": 0.5,
+    "hi": 1.0456,
+    "hi90": 0.8383,
+    "lo": -0.5456,
+    "lo90": -0.3383,
+    "mean": 0.25,
+    "n": 4,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "sd": 0.5
+   }
+  },
+  "triggered": 4
+ },
+ {
+  "alt": "lean",
+  "by_opp": {
+   "early_sentinel": {
+    "alt_won": 2,
+    "base_won": 2,
+    "mean_d_ti_margin": -75.0,
+    "pairs": 2
+   }
+  },
+  "cell": "r100|c6+|thr-none|en-none|sq1|core-full :: strike",
+  "changed": 1,
+  "drop": {
+   "failed": 0,
+   "prefix_differs": 0
+  },
+  "not_triggered": 198,
+  "pairs": 2,
+  "reading": "full games cannot tell them apart",
+  "res": {
+   "ti_margin": {
+    "alt_mean": 1395.0,
+    "base_mean": 1470.0,
+    "dz": -0.707,
+    "hi": 877.9654,
+    "hi90": 398.5314,
+    "lo": -1027.9654,
+    "lo90": -548.5314,
+    "mean": -75.0,
+    "n": 2,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "sd": 106.066
+   },
+   "won": {
+    "alt_mean": 1.0,
+    "base_mean": 1.0,
+    "dz": 0.0,
+    "hi": 0.0,
+    "hi90": 0.0,
+    "lo": 0.0,
+    "lo90": 0.0,
+    "mean": 0.0,
+    "n": 2,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "sd": 0.0
+   }
+  },
+  "triggered": 2
+ },
+ {
+  "alt": "lean",
+  "by_opp": {
+   "early_sentinel": {
+    "alt_won": 1,
+    "base_won": 1,
+    "mean_d_ti_margin": -400.0,
+    "pairs": 1
+   },
+   "entrance_blocker": {
+    "alt_won": 1,
+    "base_won": 1,
+    "mean_d_ti_margin": -30.0,
+    "pairs": 1
+   },
+   "v4d": {
+    "alt_won": 4,
+    "base_won": 2,
+    "mean_d_ti_margin": 78.0,
+    "pairs": 5
+   }
+  },
+  "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: expand",
+  "changed": 7,
+  "drop": {
+   "failed": 0,
+   "prefix_differs": 0
+  },
+  "not_triggered": 193,
+  "pairs": 7,
+  "reading": "full games cannot tell them apart",
+  "res": {
+   "ti_margin": {
+    "alt_mean": 135.7143,
+    "base_mean": 141.4286,
+    "dz": -0.028,
+    "hi": 180.3198,
+    "hi90": 142.022,
+    "lo": -191.7483,
+    "lo90": -153.4506,
+    "mean": -5.7143,
+    "n": 7,
+    "p": 0.96875,
+    "p_holm": 1.0,
+    "sd": 201.1514
+   },
+   "won": {
+    "alt_mean": 0.8571,
+    "base_mean": 0.5714,
+    "dz": 0.586,
+    "hi": 0.737,
+    "hi90": 0.6441,
+    "lo": -0.1656,
+    "lo90": -0.0727,
+    "mean": 0.2857,
+    "n": 7,
+    "p": 0.5,
+    "p_holm": 1.0,
+    "sd": 0.488
+   }
+  },
+  "triggered": 7
+ }
+]
