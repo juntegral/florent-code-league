@@ -1,0 +1,22 @@
+==============================================================================================================
+v10 (version 9, server)
+  [weak four] line.heal: games with a reachable, sensed k=1 HIT episode 24; >= half healed 10 (0.417); >= half alive 14 (0.583)
+     first six (completion order): [('The Flott', 'senja', '1/4 healed, 4 alive'), ('The Flott', 'fano', '4/7 healed, 7 alive'), ('The Flott', 'dovre', '2/3 healed, 2 alive'), ('The Flott', 'hallands', '1/2 healed, 2 alive'), ('The Flott', 'tjorn', '2/7 healed, 4 alive'), ('The Flott', 'heimaey', '0/3 healed, 3 alive')] -> >= half healed in 3 -> 판정 불가
+  [weak four] line.rebuild 결과: games with a cutting HIT kill 16; with >= 1 cut undone before FIRE/end 4 (0.250)
+     first six: [('The Flott', 'dovre', False), ('Pantheon', 'senja', False), ('Pantheon', 'fano', False), ('Pantheon', 'dovre', False), ('Pantheon', 'hallands', False), ('Pantheon', 'heimaey', True)] -> undone in 1
+  [weak four] gate.reserve 결과: first departures PRESSED/CUT 8; conn lower 30 rounds later 3 (0.375); line kill in the next 30 rounds 4; PLACE 3, won 3
+     first four: [('The Flott', 'hallands', 'PRESSED', 0), ('Big O', 'fano', 'PRESSED', 0), ('Big O', 'tjorn', 'PRESSED', 0), ('Big O', 'heimaey', 'PRESSED', -2)] -> lower in 1
+  [all six] line.heal: games with a reachable, sensed k=1 HIT episode 26; >= half healed 11 (0.423); >= half alive 15 (0.577)
+     first six (completion order): [('The Flott', 'senja', '1/4 healed, 4 alive'), ('The Flott', 'fano', '4/7 healed, 7 alive'), ('The Flott', 'dovre', '2/3 healed, 2 alive'), ('The Flott', 'hallands', '1/2 healed, 2 alive'), ('The Flott', 'tjorn', '2/7 healed, 4 alive'), ('The Flott', 'heimaey', '0/3 healed, 3 alive')] -> >= half healed in 3 -> 판정 불가
+  [all six] line.rebuild 결과: games with a cutting HIT kill 18; with >= 1 cut undone before FIRE/end 5 (0.278)
+     first six: [('The Flott', 'dovre', False), ('5m', 'dovre', False), ('Pantheon', 'senja', False), ('Pantheon', 'fano', False), ('Pantheon', 'dovre', False), ('Pantheon', 'hallands', False)] -> undone in 0
+  [all six] gate.reserve 결과: first departures PRESSED/CUT 10; conn lower 30 rounds later 5 (0.500); line kill in the next 30 rounds 6; PLACE 4, won 4
+     first four: [('The Flott', 'hallands', 'PRESSED', 0), ('5m', 'fano', 'PRESSED', -5), ('5m', 'hallands', 'PRESSED', -7), ('Big O', 'fano', 'PRESSED', 0)] -> lower in 2
+==============================================================================================================
+v4d (version 5, selection games: baseline only)
+  [weak four] line.heal: games with a reachable, sensed k=1 HIT episode 104; >= half healed 3 (0.029); >= half alive 41 (0.394)
+  [weak four] line.rebuild 결과: games with a cutting HIT kill 88; with >= 1 cut undone before FIRE/end 32 (0.364)
+  [weak four] gate.reserve 결과: first departures PRESSED/CUT 35; conn lower 30 rounds later 19 (0.543); line kill in the next 30 rounds 28; PLACE 14, won 11
+  [all six] line.heal: games with a reachable, sensed k=1 HIT episode 120; >= half healed 4 (0.033); >= half alive 44 (0.367)
+  [all six] line.rebuild 결과: games with a cutting HIT kill 99; with >= 1 cut undone before FIRE/end 34 (0.343)
+  [all six] gate.reserve 결과: first departures PRESSED/CUT 42; conn lower 30 rounds later 25 (0.595); line kill in the next 30 rounds 35; PLACE 20, won 17
