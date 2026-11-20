@@ -1,0 +1,22 @@
+intel: new_matches=9 downloaded=40 decoded=56 skipped_scored_games=104 failures=0 new_losses=28 replay_cap_hit calls=61 secs=177
+deep_queue: +44 deep (dissect 0, candidate 44; 5 held-out or sealed left out), open deep 44 (oldest 0.0 h); target candidates 21 teams (lower_rated 6, new_version 19)
+  The Flotte Exp senja      0.20  0.00  -0.200  AB/B
+  The Flotte Exp tjorn      0.00  0.00  +0.000  AB/B
+  dm mean -0.0082 SE 0.0579 (detectable ~0.1622) | dd mean -0.0048 SE 0.0588 | d pairs better 7 worse 10, sign test p=0.8338
+  opponent 5m             blocks 7  dd mean +0.029 SE 0.202
+  opponent Big O          blocks 7  dd mean -0.057 SE 0.143
+  opponent Leviathan      blocks 7  dd mean +0.029 SE 0.177
+  opponent Lorem Ipsum    blocks 7  dd mean +0.086 SE 0.204
+  opponent Pantheon       blocks 7  dd mean -0.029 SE 0.029
+  opponent The Flotte Exp blocks 7  dd mean -0.086 SE 0.059
+verdict: fail (mean dd -0.005 < 0)
+  all combat                               games  36 won  14 | GO  25  GO->PLACE  16/25   PLACE->FIRE  15/16  | GO->PLACE med  61.0 | GO->1st sentinel med  66.5 (n 14) | won with FIRE 14, without 0
+  v9 5m                                    games   6 won   5 | GO   6  GO->PLACE   5/6    PLACE->FIRE   5/5   | GO->PLACE med    61 | GO->1st sentinel med    66 (n 5) | won with FIRE 5, without 0
+  v9 Big O                                 games   6 won   2 | GO   4  GO->PLACE   2/4    PLACE->FIRE   2/2   | GO->PLACE med  38.0 | GO->1st sentinel med  44.0 (n 2) | won with FIRE 2, without 0
+  v9 Leviathan                             games   6 won   5 | GO   6  GO->PLACE   5/6    PLACE->FIRE   5/5   | GO->PLACE med    61 | GO->1st sentinel med  49.0 (n 4) | won with FIRE 5, without 0
+  v9 Lorem Ipsum                           games   6 won   2 | GO   5  GO->PLACE   3/5    PLACE->FIRE   3/3   | GO->PLACE med   102 | GO->1st sentinel med   106 (n 3) | won with FIRE 2, without 0
+  v9 Pantheon                              games   6 won   0 | GO   1  GO->PLACE   0/1    PLACE->FIRE   0/0   | GO->PLACE med     - | GO->1st sentinel med     - (n 0) | won with FIRE 0, without 0
+  v9 The Flotte Experience                 games   6 won   0 | GO   3  GO->PLACE   1/3    PLACE->FIRE   0/1   | GO->PLACE med    61 | GO->1st sentinel med     - (n 0) | won with FIRE 0, without 0
+  v9 all                                   games  36 won  14 | GO  25  GO->PLACE  16/25   PLACE->FIRE  15/16  | GO->PLACE med  61.0 | GO->1st sentinel med  66.5 (n 14) | won with FIRE 14, without 0
+
+[exited with code 0]
