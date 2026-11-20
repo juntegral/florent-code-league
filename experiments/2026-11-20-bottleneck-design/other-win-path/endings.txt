@@ -1,0 +1,92 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/other-win-path/endings.py
+combat games 180, won 71
+
+[1] endings per opponent: W/L by win condition (cd = core_destroyed, tc = titanium_collected, other)
+  5m                       n  30  L:cd 4  L:tc 2  W:cd 24
+  Big O                    n  30  L:cd 6  L:tc 12  W:cd 12
+  Leviathan                n  30  L:cd 2  L:tc 4  W:cd 21  W:tc 3
+  Lorem Ipsum              n  30  L:cd 11  L:tc 12  W:cd 7
+  Pantheon                 n  30  L:cd 15  L:tc 14  W:cd 1
+  The Flotte Experience    n  30  L:cd 27  W:cd 3
+  ALL                      n 180  L:cd 65  L:tc 44  W:cd 68  W:tc 3
+
+[2] losses on titanium_collected at r1000: our collected / theirs at the end, ratio; and at r200, r400, r700
+  5m                       n 2
+     dovre     A go=135  us/th end   3320/13650  (0.24)  r200  1730/2310  r400  3320/5150  r700  3320/9400   harv end 1/12 bots end 6/4  our core min 176  stored end 2441/2996
+     dovre     A go=None us/th end   1330/13990  (0.10)  r200  1330/2320  r400  1330/5200  r700  1330/9600   harv end 3/13 bots end 4/10  our core min 480  stored end 2106/10514
+  Big O                    n 12
+     dovre     B go=None us/th end   3260/17330  (0.19)  r200  1100/2080  r400  1760/5310  r700  2510/11340  harv end 2/9 bots end 4/19  our core min 500  stored end 4928/6783
+     dovre     B go=None us/th end   4330/13970  (0.31)  r200  1300/2130  r400  2140/5070  r700  3530/9480   harv end 0/10 bots end 6/19  our core min 448  stored end 4470/2174
+     dovre     A go=None us/th end   4340/14210  (0.31)  r200  1220/2220  r400  2220/5220  r700  3580/9720   harv end 3/8 bots end 6/19  our core min 494  stored end 5693/8308
+     fano      B go=69   us/th end   2630/8380   (0.31)  r200   540/1950  r400  1110/3980  r700  1890/6260   harv end 1/5 bots end 4/1  our core min 500  stored end 1541/265
+     fano      B go=99   us/th end   1100/11370  (0.10)  r200   680/1900  r400   700/4540  r700   700/8760   harv end 1/3 bots end 4/4  our core min 286  stored end 1080/568
+     fano      B go=None us/th end    420/9480   (0.04)  r200   420/2030  r400   420/4440  r700   420/7240   harv end 0/3 bots end 4/5  our core min 22  stored end 684/371
+     fano      B go=61   us/th end    340/11180  (0.03)  r200   340/2190  r400   340/4750  r700   340/8130   harv end 2/4 bots end 4/4  our core min 480  stored end 47/163
+     hallands  B go=None us/th end   1730/9400   (0.18)  r200  1010/1490  r400  1570/3460  r700  1730/6420   harv end 0/9 bots end 4/5  our core min 500  stored end 68/1173
+     hallands  B go=None us/th end   6690/9550   (0.70)  r200  1220/1650  r400  3210/3630  r700  5990/6600   harv end 1/14 bots end 4/10  our core min 306  stored end 6562/1234
+     hallands  B go=None us/th end   5660/9540   (0.59)  r200  1280/1650  r400  3920/3610  r700  5610/6580   harv end 1/12 bots end 4/10  our core min 500  stored end 5349/1293
+     tjorn     B go=52   us/th end    130/10670  (0.01)  r200   130/1630  r400   130/3680  r700   130/7260   harv end 0/4 bots end 4/11  our core min 428  stored end 566/998
+     tjorn     B go=54   us/th end     80/13190  (0.01)  r200    80/1860  r400    80/4860  r700    80/9010   harv end 1/5 bots end 4/7  our core min 333  stored end 826/779
+  Leviathan                n 4
+     dovre     B go=238  us/th end  11550/11770  (0.98)  r200  1600/1780  r400  4070/4280  r700  7820/8030   harv end 9/4 bots end 5/5  our core min 500  stored end 12757/11437
+     tjorn     A go=44   us/th end     90/9610   (0.01)  r200    90/1610  r400    90/3610  r700    90/6610   harv end 9/4 bots end 5/5  our core min 500  stored end 1986/11376
+     tjorn     B go=46   us/th end    110/4720   (0.02)  r200   110/720   r400   110/1720  r700   110/3220   harv end 10/3 bots end 6/5  our core min 482  stored end 1717/6536
+     tjorn     A go=51   us/th end    880/11170  (0.08)  r200   880/1260  r400   880/3680  r700   880/7420   harv end 6/5 bots end 6/13  our core min 482  stored end 1469/11474
+  Lorem Ipsum              n 12
+     dovre     A go=None us/th end    300/13540  (0.02)  r200   300/1960  r400   300/4780  r700   300/9160   harv end 3/12 bots end 4/41  our core min 500  stored end 386/276
+     dovre     B go=None us/th end    180/12590  (0.01)  r200   180/1120  r400   180/3930  r700   180/8270   harv end 4/11 bots end 4/37  our core min 500  stored end 41/546
+     dovre     B go=None us/th end   2030/14480  (0.14)  r200   610/1660  r400  1110/4560  r700  1660/9530   harv end 8/8 bots end 6/34  our core min 94  stored end 1225/550
+     hallands  B go=None us/th end      0/19430  (0.00)  r200     0/2150  r400     0/6320  r700     0/12890  harv end 1/13 bots end 4/20  our core min 500  stored end 68/444
+     hallands  B go=None us/th end     20/13910  (0.00)  r200    20/1930  r400    20/4920  r700    20/9420   harv end 1/13 bots end 4/16  our core min 500  stored end 39/117
+     heimaey   B go=None us/th end     20/19000  (0.00)  r200    20/2220  r400    20/5990  r700    20/12230  harv end 5/11 bots end 4/8  our core min 500  stored end 1658/232
+     heimaey   A go=None us/th end     80/19820  (0.00)  r200    80/1970  r400    80/6340  r700    80/13090  harv end 5/13 bots end 4/22  our core min 500  stored end 29/101
+     heimaey   B go=None us/th end     20/27410  (0.00)  r200    20/1710  r400    20/7440  r700    20/17420  harv end 5/14 bots end 4/31  our core min 500  stored end 29/235
+     heimaey   B go=None us/th end     20/21570  (0.00)  r200    20/1630  r400    20/6460  r700    20/13960  harv end 5/12 bots end 4/24  our core min 500  stored end 1323/275
+     senja     A go=36   us/th end    190/20070  (0.01)  r200   190/2130  r400   190/6600  r700   190/13340  harv end 4/13 bots end 5/45  our core min 500  stored end 1887/5854
+     senja     B go=45   us/th end    450/19290  (0.02)  r200   450/2260  r400   450/6190  r700   450/12560  harv end 4/15 bots end 5/32  our core min 500  stored end 89/1804
+     tjorn     B go=92   us/th end     20/11040  (0.00)  r200    20/1190  r400    20/3690  r700    20/7440   harv end 3/5 bots end 5/32  our core min 500  stored end 832/378
+  Pantheon                 n 14
+     dovre     A go=None us/th end   2660/9080   (0.29)  r200   670/1330  r400  1170/3110  r700  1920/6110   harv end 4/6 bots end 6/7  our core min 467  stored end 2646/8883
+     dovre     A go=None us/th end   2640/7320   (0.36)  r200   650/1330  r400  1150/2830  r700  1900/5080   harv end 6/5 bots end 4/7  our core min 500  stored end 4506/7045
+     dovre     B go=188  us/th end   5940/7320   (0.81)  r200   980/1320  r400  1980/2820  r700  3480/5070   harv end 2/7 bots end 4/7  our core min 500  stored end 179/5483
+     fano      A go=None us/th end    120/10210  (0.01)  r200   120/990   r400   120/3010  r700   120/6470   harv end 0/7 bots end 4/7  our core min 500  stored end 1612/9643
+     hallands  A go=None us/th end    460/9260   (0.05)  r200   200/1380  r400   460/3330  r700   460/6300   harv end 5/10 bots end 4/7  our core min 500  stored end 785/2947
+     hallands  A go=None us/th end    300/9510   (0.03)  r200   300/1520  r400   300/3520  r700   300/6520   harv end 0/4 bots end 0/4  our core min 500  stored end 36/7034
+     hallands  B go=None us/th end     60/11410  (0.01)  r200    60/1310  r400    60/3320  r700    60/7120   harv end 0/10 bots end 2/4  our core min 500  stored end 49/7451
+     hallands  A go=None us/th end     20/8940   (0.00)  r200    20/1140  r400    20/2640  r700    20/5170   harv end 1/8 bots end 4/4  our core min 500  stored end 24/4962
+     hallands  B go=None us/th end     40/12990  (0.00)  r200    40/860   r400    40/1990  r700    40/6210   harv end 0/15 bots end 1/7  our core min 500  stored end 25/5331
+     tjorn     A go=None us/th end      0/2460   (0.00)  r200     0/460   r400     0/960   r700     0/1710   harv end 3/2 bots end 1/7  our core min 500  stored end 61/2783
+     tjorn     A go=252  us/th end    160/3920   (0.04)  r200   160/460   r400   160/960   r700   160/2430   harv end 4/4 bots end 2/7  our core min 500  stored end 34/449
+     tjorn     B go=40   us/th end      0/3120   (0.00)  r200     0/460   r400     0/960   r700     0/1710   harv end 2/3 bots end 4/10  our core min 446  stored end 239/1036
+     tjorn     A go=None us/th end      0/9020   (0.00)  r200     0/460   r400     0/1110  r700     0/4540   harv end 0/8 bots end 2/7  our core min 500  stored end 31/7827
+     tjorn     B go=52   us/th end      0/2460   (0.00)  r200     0/460   r400     0/960   r700     0/1710   harv end 1/2 bots end 4/8  our core min 500  stored end 2284/3441
+
+[3] losses by core_destroyed: end round, and who led on titanium collected when it ended
+  5m                       n  4  end round median 383 (min 266 max 545)  we led on collected at the end in 0
+  Big O                    n  6  end round median 741 (min 401 max 861)  we led on collected at the end in 0
+  Leviathan                n  2  end round median 263 (min 233 max 263)  we led on collected at the end in 0
+  Lorem Ipsum              n 11  end round median 378 (min 142 max 763)  we led on collected at the end in 0
+  Pantheon                 n 15  end round median 334 (min 188 max 785)  we led on collected at the end in 0
+  The Flotte Experience    n 27  end round median 141 (min 91 max 246)  we led on collected at the end in 0
+
+[4] titanium collected at r200: us / them, medians per opponent (all combat games that reached r200)
+  5m                       n  9  us  1380  them  2680  | games where we led at r200: 0 | our harvesters r200 med 6, theirs 11
+  Big O                    n 21  us   680  them  1900  | games where we led at r200: 0 | our harvesters r200 med 4, theirs 6
+  Leviathan                n 18  us  1600  them  1610  | games where we led at r200: 7 | our harvesters r200 med 8, theirs 5
+  Lorem Ipsum              n 20  us   190  them  1910  | games where we led at r200: 0 | our harvesters r200 med 5, theirs 7
+  Pantheon                 n 27  us   120  them   920  | games where we led at r200: 0 | our harvesters r200 med 3, theirs 3
+  The Flotte Experience    n  5  us   540  them  1490  | games where we led at r200: 1 | our harvesters r200 med 2, theirs 8
+
+[5] games that went to r1000: W/L, and in the losses the share of the gap = (them - us) / them at the end
+  5m                       r1000 games  2 won  0 | loss gaps [0.76, 0.9]
+  Big O                    r1000 games 12 won  0 | loss gaps [0.3, 0.41, 0.69, 0.69, 0.69, 0.81, 0.82, 0.9, 0.96, 0.97, 0.99, 0.99]
+  Leviathan                r1000 games  7 won  3 | loss gaps [0.02, 0.92, 0.98, 0.99]
+  Lorem Ipsum              r1000 games 12 won  0 | loss gaps [0.86, 0.98, 0.98, 0.99, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  Pantheon                 r1000 games 14 won  0 | loss gaps [0.19, 0.64, 0.71, 0.95, 0.96, 0.97, 0.99, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  The Flotte Experience    r1000 games  0 won  0 | loss gaps []
+
+[6] wins by titanium_collected (the path already works here)
+     Leviathan              senja     go=39 fire=None us/th end 14300/12220
+     Leviathan              heimaey   go=64 fire=132 us/th end 18150/14230
+     Leviathan              dovre     go=164 fire=234 us/th end 9390/7360
+exit 0

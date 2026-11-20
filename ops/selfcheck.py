@@ -165,7 +165,7 @@ def check_heartbeat(channel_text, now=None):
         return []
     path = os.path.join(JNT, "research", "SESSION-STATUS.md")
     s = open(path).read() if os.path.isfile(path) else ""
-    m = re.search(r"살아 있음:\s*(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?Z)", s)
+    m = re.search(r"살아 있음:\s*(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z)", s)
     if not m:
         return ["channel: %d open M item(s) (%s) and no research heartbeat in research/SESSION-STATUS.md" % (len(open_m), ", ".join(open_m))]
     age = ((now or datetime.now(timezone.utc)) - parse_t(m.group(1))).total_seconds() / 3600.0
