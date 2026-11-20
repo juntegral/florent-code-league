@@ -1,0 +1,24 @@
+compare: our version 6 (B) against 3 (A) on set top5_holdout; 15 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  AlphaDuck      inari      1.00  1.00  -0.001  AB/A
+  AlphaDuck      lofoten    0.00  0.00  +0.004  A/A
+  AlphaDuck      samso      0.00  0.00  +0.000  A/A
+  Cookie SE      inari      0.00  0.00  +0.001  AB/AB
+  Cookie SE      lofoten    0.00  0.00  +0.179  AB/AB
+  Cookie SE      samso      0.00  0.50  +0.500  AB/AB
+  Merch Trader   inari      0.00  0.00  +0.001  B/B
+  Merch Trader   lofoten    0.00  0.00  -0.000  B/B
+  Merch Trader   samso      0.00  0.00  -0.002  B/B
+  O(1)           inari      1.00  1.00  -0.007  AB/AB
+  O(1)           lofoten    0.00  0.00  -0.026  AB/AB
+  O(1)           samso      0.00  0.00  +0.000  AB/AB
+  we eat rocks   inari      0.00  0.00  +0.001  AB/A
+  we eat rocks   lofoten    0.00  0.00  -0.006  A/A
+  we eat rocks   samso      0.00  0.00  +0.000  A/A
+  dm mean +0.0428 SE 0.0349 (detectable ~0.0976) | dd mean +0.0333 SE 0.0333 | d pairs better 1 worse 0, sign test p=0.5000
+  opponent AlphaDuck      blocks 3  dd mean +0.000 SE 0.000
+  opponent Cookie SE      blocks 3  dd mean +0.167 SE 0.167
+  opponent Merch Trader   blocks 3  dd mean +0.000 SE 0.000
+  opponent O(1)           blocks 3  dd mean +0.000 SE 0.000
+  opponent we eat rocks   blocks 3  dd mean +0.000 SE 0.000
+verdict: fail (mean dm +0.0428 not above 2 SE = 0.0697)

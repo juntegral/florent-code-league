@@ -1,0 +1,36 @@
+compare: our version 6 (B) against 3 (A) on set mid4; 28 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  Innovex        dovre      1.00  1.00  +0.000  A/B
+  Innovex        fano       1.00  1.00  +0.000  A/B
+  Innovex        hallands   1.00  1.00  +0.000  A/B
+  Innovex        heimaey    1.00  1.00  +0.000  A/B
+  Innovex        oresund    1.00  1.00  -0.034  AB/B
+  Innovex        senja      1.00  1.00  +0.000  A/B
+  Innovex        tjorn      0.00  1.00  +1.000  A/B
+  PromptNPray    dovre      1.00  1.00  +0.000  A/A
+  PromptNPray    fano       1.00  1.00  +0.000  A/A
+  PromptNPray    hallands   1.00  1.00  +0.000  A/A
+  PromptNPray    heimaey    1.00  1.00  +0.000  A/A
+  PromptNPray    oresund    1.00  1.00  +0.002  AB/A
+  PromptNPray    senja      1.00  1.00  +0.000  A/A
+  PromptNPray    tjorn      1.00  1.00  +0.000  A/A
+  Tim Tam        dovre      1.00  1.00  +0.000  A/AB
+  Tim Tam        fano       1.00  1.00  +0.000  A/AB
+  Tim Tam        hallands   1.00  1.00  +0.148  A/AB
+  Tim Tam        heimaey    1.00  1.00  +0.000  A/AB
+  Tim Tam        oresund    1.00  1.00  -0.053  AB/AB
+  Tim Tam        senja      1.00  1.00  -0.020  A/AB
+  Tim Tam        tjorn      1.00  1.00  +0.000  A/AB
+  diverge        dovre      1.00  1.00  +0.000  B/A
+  diverge        fano       1.00  1.00  +0.000  B/A
+  diverge        hallands   1.00  1.00  +0.000  B/A
+  diverge        heimaey    1.00  1.00  +0.000  B/A
+  diverge        oresund    1.00  1.00  +0.106  AB/A
+  diverge        senja      1.00  1.00  +0.000  B/A
+  diverge        tjorn      1.00  1.00  +0.000  B/A
+  dm mean +0.0411 SE 0.0362 (detectable ~0.1013) | dd mean +0.0357 SE 0.0357 | d pairs better 1 worse 0, sign test p=0.5000
+  opponent Innovex        blocks 7  dd mean +0.143 SE 0.143
+  opponent PromptNPray    blocks 7  dd mean +0.000 SE 0.000
+  opponent Tim Tam        blocks 7  dd mean +0.000 SE 0.000
+  opponent diverge        blocks 7  dd mean +0.000 SE 0.000
+verdict: fail (mean dm +0.0411 not above 2 SE = 0.0724)
