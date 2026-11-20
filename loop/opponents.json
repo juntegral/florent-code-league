@@ -31,14 +31,14 @@
    "path": "bots/_probe/early_sentinel.py",
    "kind": "threat_probe",
    "added_iteration": 3,
-   "why": "threat shape of the top teams' early sentinels near our core by round 60-70 (docs/strategy-v2.md (\ub9c8)); not a team copy"
+   "why": "threat shape of the top teams' early sentinels near our core by round 60-70 (docs/strategy-v2.md (마)); not a team copy"
   },
   {
    "name": "spike_mine",
    "path": "bots/_probe/spike_mine.py",
    "kind": "threat_probe",
    "added_iteration": 3,
-   "why": "threat shape of home spikes + mines on the approach + forward spikes next to our conveyors (docs/strategy-v2.md (\ub9c8)); not a team copy"
+   "why": "threat shape of home spikes + mines on the approach + forward spikes next to our conveyors (docs/strategy-v2.md (마)); not a team copy"
   },
   {
    "name": "prev_v2",
@@ -65,6 +65,12 @@
    "kind": "threat_probe",
    "added_iteration": 8,
    "why": "threat shape of the Lorem Ipsum lofoten loss: a builder kills our core-entrance conveyors and walls the entrances with barriers (experiments/2026-11-20-v7-diag/diagnosis.md); v4d wins 8/32"
+  },
+  {
+   "name": "prev_v4d",
+   "path": "bots/v4d",
+   "kind": "former_champion",
+   "added_iteration": 8
   }
  ]
 }
