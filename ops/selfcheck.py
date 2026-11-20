@@ -14,6 +14,7 @@ Checks (each prints OK or ANOMALY with the evidence):
   channel    the newest R entry of judgment-node-tree RESEARCH-CHANNEL.md is acknowledged by a later main-session entry
   ladder     every ladder series we lost since our active version went up has a line in ops/loss_tags.jsonl
   confirm    every decision line marked "확인 대기" in docs/decisions.md has a matching "확인 끝" line
+  deep       no item of ops/deep_queue.jsonl (ops/deep_queue.py) has been open for more than DEEP_AGE_H hours
 Standard library only."""
 import argparse
 import json
@@ -29,6 +30,7 @@ ROOT = os.environ.get("OPS_ROOT") or os.path.dirname(HERE)
 JNT = os.environ.get("JNT_ROOT") or os.path.join(os.path.dirname(ROOT), "judgment-node-tree")
 QUEUE_MAX = 40            # design value: more pending losses than this is a backlog
 QUEUE_AGE_H = 2.0         # design value: a pending loss older than this (hours) is a backlog
+DEEP_AGE_H = 6.0          # design value: a deep-reading item open longer than this (hours) is late (task spec 2026-11-20)
 
 
 def p(*a):
@@ -230,6 +232,25 @@ def check_scored():
     return []
 
 
+def check_deep(now=None):
+    now = now or datetime.now(timezone.utc)
+    late = []
+    for r in read_jsonl(p("ops", "deep_queue.jsonl")):
+        if r.get("status") != "open" or not r.get("created"):
+            continue
+        try:
+            age = (now - parse_t(r["created"])).total_seconds() / 3600.0
+        except ValueError:
+            continue
+        if age > DEEP_AGE_H:
+            late.append((age, r))
+    if not late:
+        return []
+    age, r = max(late, key=lambda x: x[0])
+    return ["deep: %d deep-reading item(s) open more than %.0f h (oldest %.1f h: %s game %s); read and close with "
+            "python3 -I ops/deep_queue.py close" % (len(late), DEEP_AGE_H, age, (r.get("match_id") or "?")[:8], r.get("game"))]
+
+
 def check_confirm():
     s = open(p("docs", "decisions.md")).read() if os.path.isfile(p("docs", "decisions.md")) else ""
     waits = re.findall(r"확인 대기\s*\[([^\]]+)\]", s)
@@ -243,7 +264,7 @@ def main():
     a = ap.parse_args()
     checks = [("queue", check_queue), ("gaps", check_gaps), ("git", check_git), ("active", lambda: check_active(not a.no_platform)),
               ("epoch", check_epoch), ("protect", check_protect), ("loop", check_loop), ("channel", check_channel),
-              ("ladder", check_ladder), ("confirm", check_confirm), ("server_cpu", check_server_cpu), ("scored", check_scored)]
+              ("ladder", check_ladder), ("confirm", check_confirm), ("server_cpu", check_server_cpu), ("scored", check_scored), ("deep", check_deep)]
     bad = []
     for name, fn in checks:
         try:
