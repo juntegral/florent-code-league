@@ -1,0 +1,168 @@
+$ python3 -I experiments/2026-11-21-ticket-method/power/power.py
+
+== A. inventory
+challenge rows 195, first 2026-11-19T17:07:05.454Z, last 2026-11-20T12:37:01.656Z
+rows by set: {'top5': 30, 'mid4': 39, 'top5_holdout': 20, 'eco_top5': 20, 'eco_mid4': 18, 'band': 48, 'band_holdout': 12, 'band_b': 8}
+held-out rows (counts only, not used below): 40
+held-out rows by (set, version at send): {('band_b', 5): 8, ('band_holdout', 5): 12, ('top5_holdout', 3): 10, ('top5_holdout', 6): 10}
+held-out sets touched by distinct versions: 3
+non-holdout games with a result (sealed maps dropped): 895; with titanium share: 895
+tickets per hour so far 10.0 (limit 15/h = 5 per 20 min); limit per day 360
+
+== B. repeat noise: same version, same pinned opponent submission, same map (fresh mapSeed each game)
+blocks with >=2 games: 289 (games in them 730)
+game pairs within a block: 732, winner differs 86 (11.7%)
+within-block variance of d (win 0/1): 0.0458 (SD 0.214); of titanium share: 0.03857 (SD 0.196)
+total variance of d over all non-holdout games: 0.2469 (mean d 0.555); of share: 0.18276
+share of variance that is block (opponent x map x version) structure: d 0.81, share 0.79
+  -> pairing on (opponent submission, map) removes that part; the rest (19% of d variance) is server noise
+
+== C. paired comparisons in the log (blocks = pinned opponent submission x map, both versions present)
+pair   blocks  games      dd   SD_dd   SE_dd  MDE80_d       dm    SE_dm MDE80_m
+v1-v2     63    189  +0.056   0.299   0.038    0.106  +0.0160   0.0198  0.0554
+v1-v3     63    270  +0.127   0.336   0.042    0.118  +0.1446   0.0354  0.0991
+v1-v5     28    120  +0.143   0.267   0.051    0.142  +0.2031   0.0409  0.1147
+v1-v6     63    217  +0.214   0.399   0.050    0.141  +0.1877   0.0374  0.1047
+v1-v7     21     63  +0.143   0.280   0.061    0.171  +0.2037   0.0471  0.1318
+v2-v3     63    207  +0.071   0.309   0.039    0.109  +0.1285   0.0376  0.1052
+v2-v5     28     92  +0.071   0.262   0.050    0.139  +0.1902   0.0444  0.1244
+v2-v6     63    154  +0.159   0.368   0.046    0.130  +0.1717   0.0385  0.1080
+v2-v7     21     42  +0.048   0.218   0.048    0.133  +0.2019   0.0563  0.1578
+v3-v4     14     66  +0.214   0.426   0.114    0.319  +0.0081   0.0077  0.0215
+v3-v5     32    144  +0.031   0.177   0.031    0.088  +0.0146   0.0356  0.0997
+v3-v6     63    235  +0.087   0.354   0.045    0.125  +0.0432   0.0364  0.1020
+v3-v7     21     69  +0.000   0.000   0.000    0.000  -0.0116   0.0219  0.0614
+v5-v6     28    120  +0.000   0.000   0.000    0.000  +0.0223   0.0172  0.0481
+v5-v7     63    363  -0.035   0.247   0.031    0.087  -0.0398   0.0319  0.0894
+v5-v8     42    252  -0.076   0.367   0.057    0.159  -0.0696   0.0570  0.1596
+v6-v7     21     63  +0.000   0.000   0.000    0.000  -0.0203   0.0193  0.0540
+v7-v8     42    126  -0.024   0.427   0.066    0.185  -0.0155   0.0637  0.1784
+pooled SD of block dd: 0.314; median SD of block dm: 0.2441
+observed |mean dd| over these 18 pairs: median 0.071, max 0.214
+pairs with |mean dd| < 0.10: 12 of 18
+
+== D. blocks and tickets a verdict needs (80% power, 5% two-sided, normal approx, pooled SD above)
+per-block dd SD with r games per arm, from within-noise 0.214 and block-effect variance tau^2:
+  mean games per arm per block in history 1.87 -> tau^2 = 0.0494 (block-to-block spread of the true effect)
+  r=1: SD_dd = 0.375
+  r=2: SD_dd = 0.308
+  r=3: SD_dd = 0.283
+delta_d  blocks r=1 blocks r=2 candidate tickets r=1 (7/t) candidate games r=2 / tickets
+0.05     443        299        64                         598 / 86                  
+0.10     111        75         16                         150 / 22                  
+0.15     50         34         8                          68 / 10                   
+0.20     28         19         4                          38 / 6                    
+0.30     13         9          2                          18 / 3                    
+note: champion's pinned games are reused, so a verdict costs the candidate arm only; if the champion arm also needs
+      fresh games (new pin, new maps) double the tickets. Distinct blocks available = pinned subs x non-sealed maps (<=7).
+same cost C games per arm: Var(mean dd) = (tau^2*r + 2*sigma_w^2)/C, so r=1 over more blocks beats repeats when tau^2 > 0;
+repeats only help once the block pool is exhausted.
+
+== D2. titanium share (dm) as the verdict statistic
+delta_share 0.01 -> 4678 blocks (669 tickets)
+delta_share 0.02 -> 1170 blocks (168 tickets)
+delta_share 0.03 -> 520 blocks (75 tickets)
+delta_share 0.05 -> 188 blocks (27 tickets)
+caveat: share is only defined for non-decisive games (decisive -> share = d); it measures economy, not who wins.
+
+== E. paired blocks vs fresh unpinned opponents (ladder-like)
+ladder games (non-scored maps) 379, win rate 0.617, per-game var 0.2362
+variance of a difference: unpaired 2p(1-p) = 0.472, paired one-game blocks = 0.141 -> pairing saves 70% of games
+but unpaired fresh opponents also carry opponent-pool drift (opponents update), which the variance above does not show
+
+== F. stopping early: group-sequential looks every 2 tickets (14 blocks) up to 8 tickets (56 blocks), bootstrap of observed dd
+rule           delta  P(pass)  mean blocks   
+fixed56        0.00   0.013    56.0          
+fixed56        0.05   0.200    56.0          
+fixed56        0.10   0.717    56.0          
+fixed56        0.20   1.000    56.0          
+naive2SE       0.00   0.026    55.5          
+naive2SE       0.05   0.242    51.5          
+naive2SE       0.10   0.774    37.4          
+naive2SE       0.20   1.000    17.9          
+obf+futility   0.00   0.011    40.1          
+obf+futility   0.05   0.178    48.9          
+obf+futility   0.10   0.706    48.0          
+obf+futility   0.20   0.999    29.1          
+(fixed56 = one look at 56 blocks; naive2SE = pass at any look when z > 2 -> type I inflates; obf = O'Brien-Fleming
+ boundaries 4.05, 2.86, 2.34, 2.02 with futility stop when z < 0 from the 2nd look)
+
+== G. selection on the same set (G3 winner's curse) and held-out reuse
+best of K=2 null candidates judged on the same 42 blocks: expected optimism 0.56 SE = 0.027 in dd
+best of K=4 null candidates judged on the same 42 blocks: expected optimism 1.02 SE = 0.050 in dd
+best of K=8 null candidates judged on the same 42 blocks: expected optimism 1.43 SE = 0.069 in dd
+versions judged so far (distinct our_version in log): 8; held-out sets were looked at by 3 versions (section A)
+
+== H. what precision matters: best-of-7 single elimination (first to 4)
+p_game P(match) dP/dp     
+0.20   0.033    0.57      
+0.30   0.126    1.30      
+0.40   0.290    1.94      
+0.45   0.392    2.12      
+0.50   0.500    2.19      
+0.55   0.608    2.12      
+0.60   0.710    1.94      
+0.70   0.874    1.30      
+0.80   0.967    0.57      
+a per-game gain of 0.05 near p=0.5 is worth 0.108 in match probability; near p=0.2 it is worth 0.037
+
+== I. per-opponent verdicts ('crush a few top teams')
+one opponent, 7 maps, r=1 games per arm per map: candidate games 7 (1 tickets), SE of mean dd over maps 0.142, MDE80 0.398
+one opponent, 7 maps, r=2 games per arm per map: candidate games 14 (2 tickets), SE of mean dd over maps 0.117, MDE80 0.327
+one opponent, 7 maps, r=3 games per arm per map: candidate games 21 (3 tickets), SE of mean dd over maps 0.107, MDE80 0.299
+one opponent, 7 maps, r=4 games per arm per map: candidate games 28 (4 tickets), SE of mean dd over maps 0.102, MDE80 0.285
+per-opponent effect needs a big swing (>~0.3 in win rate) to be seen from that opponent alone; and a pin is a snapshot
+-- an opponent update after the pin can erase it (docs: opponents update; not measured here).
+
+== J. floor and ceiling: champion v5 blocks where every game has the same result carry no win-count signal
+set        blocks  all-loss all-win  mixed  
+band       42      13       14       15      (blocks with >=2 games only in the last three)
+eco_mid4   8       0        8        0       (blocks with >=2 games only in the last three)
+mid4       28      0        28       0       (blocks with >=2 games only in the last three)
+v5 win rate by opponent (non-holdout challenge games):
+  Pantheon                   6.0/35  = 0.17
+  The Flotte Experience      8.0/35  = 0.23
+  Lorem Ipsum               12.0/35  = 0.34
+  Big O                     17.0/35  = 0.49
+  5m                        29.0/35  = 0.83
+  Leviathan                 29.0/35  = 0.83
+  PromptNPray               18.0/18  = 1.00
+  diverge                   18.0/18  = 1.00
+  Tim Tam                   18.0/18  = 1.00
+  Innovex                   18.0/18  = 1.00
+version pairs whose every block dd is 0 (floor or identical play): v3-v7, v5-v6, v6-v7
+pooled SD of block dd without those pairs: 0.329 (with: 0.314)
+
+== K. a fixed block pool caps precision: MDE80 of mean dd when blocks are limited
+blocks  42 (=  6 opponents x 7 maps): r=1 0.162; r=2 0.133; r=4 0.116; r=inf 0.096
+blocks  84 (= 12 opponents x 7 maps): r=1 0.115; r=2 0.094; r=4 0.082; r=inf 0.068
+blocks 126 (= 18 opponents x 7 maps): r=1 0.094; r=2 0.077; r=4 0.067; r=inf 0.056
+with a fixed 42-block set, even infinite repeats cannot reach MDE 0.10: more opponents/maps, not more repeats
+
+== L. K10 'clearly worse against one opponent' rule: false alarm under no effect (sign-flip of real block dd)
+v1-v2 (63 blocks, 9 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.986
+v1-v3 (63 blocks, 9 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.975
+v1-v5 (28 blocks, 4 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.971
+v1-v6 (63 blocks, 9 opponents): P(flag some opponent | null) 0.171, P(not pass | null) 0.977
+v2-v3 (63 blocks, 9 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.972
+v2-v5 (28 blocks, 4 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.977
+v2-v6 (63 blocks, 9 opponents): P(flag some opponent | null) 0.127, P(not pass | null) 0.973
+v3-v4 (14 blocks, 7 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 1.000
+v3-v5 (32 blocks, 4 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 1.000
+v3-v6 (63 blocks, 9 opponents): P(flag some opponent | null) 0.135, P(not pass | null) 0.975
+v5-v7 (63 blocks, 9 opponents): P(flag some opponent | null) 0.167, P(not pass | null) 0.974
+v5-v8 (42 blocks, 6 opponents): P(flag some opponent | null) 0.171, P(not pass | null) 0.974
+v7-v8 (42 blocks, 6 opponents): P(flag some opponent | null) 0.000, P(not pass | null) 0.979
+
+== M. BO7 match probability at the champion's observed game rates (v5, non-holdout challenge games)
+  Pantheon                 p_game 0.17 -> P(BO7) 0.019; +0.10 per game -> 0.092
+  The Flotte Experience    p_game 0.23 -> P(BO7) 0.052; +0.10 per game -> 0.166
+  Lorem Ipsum              p_game 0.34 -> P(BO7) 0.188; +0.10 per game -> 0.377
+  Big O                    p_game 0.49 -> P(BO7) 0.469; +0.10 per game -> 0.682
+  5m                       p_game 0.83 -> P(BO7) 0.981; +0.10 per game -> 0.999
+  Leviathan                p_game 0.83 -> P(BO7) 0.981; +0.10 per game -> 0.999
+
+== N. other stop rules and wall time
+v8 S1 rule '5m + Leviathan <= 9 of 14 -> stop' at the champion's own rate 0.83: P(stop | no change) = 0.074
+challenge wall time created->completed (min): median 1.3, p90 2.9, n 195
+EXIT 0

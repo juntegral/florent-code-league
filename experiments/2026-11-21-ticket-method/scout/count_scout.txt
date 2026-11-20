@@ -1,0 +1,40 @@
+== dossiers
+teams 46 games_by(kind,vs_us) {('ladder', True): 372, ('unrated', True): 1016, ('unrated', False): 526, ('ladder', False): 46}
+-- 5m versions 1 decoded_games 74 by(kind,vs_us) {('ladder', True): 19, ('unrated', True): 55} maps_seen 10 matches_vs_us 14
+    v3 games=74 first=2026-11-20T02:39:54.057Z last=2026-11-20T16:59:49.175Z matches_vs_us=14
+-- Big_O versions 1 decoded_games 64 by(kind,vs_us) {('unrated', True): 55, ('ladder', True): 9} maps_seen 10 matches_vs_us 12
+    v25 games=64 first=2026-11-20T03:21:38.284Z last=2026-11-20T12:17:42.853Z matches_vs_us=12
+-- Leviathan versions 1 decoded_games 75 by(kind,vs_us) {('unrated', True): 62, ('ladder', True): 13} maps_seen 10 matches_vs_us 13
+    v136 games=75 first=2026-11-20T02:59:36.096Z last=2026-11-20T18:39:54.161Z matches_vs_us=13
+-- Pantheon versions 3 decoded_games 116 by(kind,vs_us) {('unrated', False): 57, ('unrated', True): 55, ('ladder', True): 4} maps_seen 10 matches_vs_us 11
+    v4 games=59 first=2026-11-20T03:40:20.544Z last=2026-11-20T12:17:54.179Z matches_vs_us=11
+    v22 games=3 first=2026-11-20T04:53:33.188Z last=2026-11-20T04:53:33.188Z matches_vs_us=0
+    v23 games=54 first=2026-11-20T15:49:16.933Z last=2026-11-20T19:43:57.755Z matches_vs_us=0
+== challenges
+n 195 outcome {'sent': 195}
+by_set {'top5': 30, 'mid4': 39, 'top5_holdout': 20, 'eco_top5': 20, 'eco_mid4': 18, 'band': 48, 'band_holdout': 12, 'band_b': 8}
+pinned 190 unpinned 5
+by_team {'PromptNPray': 15, 'diverge': 15, 'we eat rocks': 14, 'Merch Trader': 14, 'Cookie SE': 14, 'AlphaDuck': 14, 'O(1)': 14, 'Tim Tam': 14, 'Innovex': 13, 'The Flotte Experience': 10, 'Lorem Ipsum': 10, 'Pantheon': 10, '5m': 10, 'Big O': 10, 'Leviathan': 10, 'potionarcher': 2, 'team lazy': 2, 'Focalground': 2, 'SoloHaHa': 2}
+map_games_requested {'senja': 125, 'oresund': 163, 'fano': 125, 'dovre': 125, 'hallands': 125, 'tjorn': 125, 'heimaey': 125, 'lofoten': 32, 'samso': 32, 'inari': 70}
+score_maps_requested 0
+pool_maps_never_requested ['aland', 'andoya', 'gotland', 'sognefjord', 'varanger']
+first 2026-11-19T17:07:05.454Z last 2026-11-20T12:37:01.656Z
+== held-out leakage check: decoded vs-us games in dossiers whose match is a held-out challenge
+decoded games from held-out challenge matches: 152
+decoded vs-us games on held-out maps, by team: {'5m': 12, 'AlphaDuck': 16, 'ArjunWorks': 2, 'Askar_City': 2, 'Bean_counters': 5, 'Big_O': 9, 'ChickenDinner': 3, 'Cookie_SE': 16, 'Coreflood': 1, 'Deploy_Then_Understand': 4, 'Drachenlord': 1, 'Focalground': 1, 'Gemini_4_Braincells': 1, 'Git_Glam': 3, 'Innovex': 6, 'Juusto': 3, 'Kleos': 6, 'Leviathan': 9, 'Lorem_Ipsum': 11, 'Merch_Trader': 18, 'Mimercraft': 1, 'O_1': 17, 'OpenSverige_-_Plan_C': 2, 'Oresund_Overflow': 6, 'Pantheon': 7, 'Part-timers': 1, 'Pivot': 5, 'Powerpuff_Girls': 2, 'PromptNPray': 7, 'SoloHaHa': 8, 'StinkyBinky': 4, 'Team_imeto': 2, 'The_Flotte_Experience': 8, 'Tim_Tam': 4, 'Torsko': 3, 'Trolha': 4, 'Well_have_a_look': 2, 'diverge': 6, 'kladde_chatte_tville_och_oss': 1, 'lingling_40h': 2, 'potionarcher': 3, 'team_lazy': 2, 'we_eat_rocks': 16}
+feature files from held-out challenge matches: 152
+== intel runs
+intel_runs 27 replay_cap_hit 27
+== pinned vs latest seen version (top5 + band)
+top5 we eat rocks pinned ['392'] latest_seen 479 public_games_of_latest 5 STALE
+top5 Merch Trader pinned ['148'] latest_seen 168 public_games_of_latest 1 STALE
+top5 Cookie SE pinned ['28'] latest_seen 28 public_games_of_latest 45 
+top5 AlphaDuck pinned ['208'] latest_seen 208 public_games_of_latest 26 
+top5 O(1) pinned ['75'] latest_seen 76 public_games_of_latest 25 STALE
+band The Flotte Experience pinned ['76'] latest_seen 76 public_games_of_latest 32 
+band Lorem Ipsum pinned ['74'] latest_seen 74 public_games_of_latest 0 
+band Pantheon pinned ['4'] latest_seen 23 public_games_of_latest 54 STALE
+band 5m pinned ['3'] latest_seen 3 public_games_of_latest 0 
+band Big O pinned ['25'] latest_seen 25 public_games_of_latest 0 
+band Leviathan pinned ['136'] latest_seen 136 public_games_of_latest 0 
+stale_pins 4 of 11 (version label = what fcode match info reports; whether it is per-team is unverified)

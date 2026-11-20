@@ -1,0 +1,6 @@
+{"lens": "target", "date": "2026-11-20", "server_actions": 0,
+ "commands": ["python3 -I experiments/2026-11-21-ticket-method/target/analyze.py > experiments/2026-11-21-ticket-method/target/analyze.txt",
+              "python3 -c \"...scored_map counter...\" (notes.md last line) -> analyze_maps.txt"],
+ "inputs": ["ops/results.jsonl", "ops/challenges.jsonl", "ops/opponents/*.json", "ops/loss_tags.jsonl", "ops/gauntlets.json"],
+ "holdout_policy": "top5_holdout, band_holdout, band_b counted only (40), excluded from per-opponent and tag tables",
+ "outputs": ["analyze.txt", "analyze_maps.txt", "notes.md"]}
