@@ -1,0 +1,14 @@
+{
+ "what": "situation corpus: tools/replay/situations.py (decision points, signature keys, our action, downstream) over every server game of ours we may read; verdicts per (situation key2, action) cell are associations, not causes",
+ "commands": [
+  "python3 -I tools/replay/test_situations.py   (23 tests, OK)",
+  "python3 -I experiments/2026-11-20-situations/build_corpus.py > build_corpus.txt   (4 workers, wall 309 s)",
+  "python3 -I experiments/2026-11-20-situations/report.py > report.txt   (writes cells.jsonl, spike_check.jsonl)",
+  "python3 -I tools/replay/render.py <scratch>/florent/replays/5aadeebd-3741-42c7-aba9-6b9bc27721fc_game_1.replay26 --rounds 20,21,30,41 --out <scratch>/situations/spike_ex.png --cols 2   (picture check of one spike_chain_core trigger: enemy spike r21 next to our belt, 3 tiles from our core; we built a gunner and a spike)"
+ ],
+ "corpus": "<scratch>/situations/corpus.jsonl (55514 points; regenerable, not in the repo)",
+ "games": "1215: decoded 859, held out 308 (sealed 138, held-out challenge sets 117, held-out (opponent, map) pairs 53), missing replay 48; 0 decoded games on sealed maps or on lofoten/samso/inari against the top five (checked)",
+ "verdict_rule": "paired within game: mean ti_share_next after the action minus after the other actions in the same key2 situation; sign-flip permutation (exact n<=14; Monte Carlo seeded, 200000 draws when the normal approximation gives p<0.001); Holm over all 526 tested (cell, metric) pairs; guard d_core; >= 5 paired games",
+ "verdicts": "2272 cells: good 2, mistake 2, undetermined 2268 (each with a named settling experiment in cells.jsonl). good/mistake: open|c0 expand > chain, r200|c6+ expand > idle (Holm p 0.0026-0.0052, at the Monte Carlo floor). Caveat: harvesters raise titanium income by construction, so these two partly restate the metric",
+ "spike_check": "enemy spike within Chebyshev 1 of our belt/harvester and Chebyshev 4 of our core before r80: 183 of 859 decoded games, 11 of 41 opponents (Merch Trader 36, AlphaDuck 35, Pantheon 26, we eat rocks 26, Cookie SE 24, O(1) 19, Flotte 8, ...), we won 8. Across versions the response moved from heal/expand (v1) to counter (v3, v5, v6, v7). Downstream: connected harvesters fell by about 1 over 50 rounds whatever we did; countered vs not: ti_share_next 0.256 vs 0.286, p 0.33. Within (opponent, map) strata the spike is not associated with losing more: with 3/40, without 4/34 won; the opponent-only comparison (7/178 vs 57/134) was confounded by map (economy maps)"
+}
