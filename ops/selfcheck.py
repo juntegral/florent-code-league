@@ -146,7 +146,7 @@ def check_channel():
         return []
     s = open(path).read()
     rs = [m.start() for m in re.finditer(r"^### R-\d+", s, re.M)]
-    acks = [m.start() for m in re.finditer(r"^### M-\d+ 받음|^### M-\d+ .*\(메인 세션", s, re.M)]
+    acks = [m.start() for m in re.finditer(r"^### M-\d+(?:·M-\d+)* 받음|^### M-\d+(?:·M-\d+)* .*\(메인 세션", s, re.M)]  # one heading may acknowledge several M items ("M-006·M-009 받음")
     if rs and (not acks or max(acks) < max(rs)):
         last = re.findall(r"^### (R-\d+)", s, re.M)[-1]
         return ["channel: %s has no later main-session acknowledgement" % last]
