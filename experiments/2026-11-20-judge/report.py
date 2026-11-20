@@ -74,6 +74,13 @@ def main():
     closed = sorted(set(v["cell"] for v in V if all(x["verdict"] != "undetermined" for x in V if x["cell"] == v["cell"])))
     some = sorted(set(v["cell"] for v in V if v["verdict"] != "undetermined"))
     w("- 다섯 대안 모두 닫힌 칸: %d / %d. 하나 이상 닫힌 칸: %d." % (len(closed), len(set(v["cell"] for v in V)), len(some)))
+    nd = [v for v in V if v["verdict"] == "no difference"]
+    w("- \"차이 없음\" %d개 가운데 %d개는 그 스위치가 25라운드 안에 어느 판에서도 아무것도 바꾸지 않은 경우다(그 칸에서 그 스위치는 "
+      "잠자코 있다). 이것은 \"그 상황에서 v4d의 응답이 최선\"이라는 뜻이 아니라 \"이 대안으로는 바뀌는 것이 없다\"는 뜻이다. "
+      "나머지 %d개는 바뀐 판이 있었지만 차이가 여유 폭 안이었다." % (len(nd), sum(1 for v in nd if v["changed"] == 0),
+                                                       sum(1 for v in nd if v["changed"] > 0)))
+    w("- 미결 %d개는 모두 \"잡음보다 크지 않고 여유 폭 안도 아님\"이다(한쪽은 낫고 다른 쪽은 나쁜 \"섞임\"은 0개). 다음 시험은 짝 판 수와 "
+      "그 값이다(아래)." % sum(1 for v in V if v["verdict"] == "undetermined"))
     w("")
     w("## 칸마다")
     w("")
@@ -122,6 +129,19 @@ def main():
         w("")
         for v in sv:
             w("- %s: %s%s" % (v["alt"], v["why"], ("; 다음 시험: " + v["next_test"]) if v.get("next_test") else ""))
+        good = [v for v in sv if v["verdict"] == "mistake"]
+        if good:
+            best = max(good, key=lambda v: v["metrics"]["losses"]["mean"])
+            w("")
+            w("**답(25라운드, 고정된 상대 아래).** v4d가 실제로 한 응답은 %s에 견주어 범실이다. 둘 다 우리 손실(피해로 없어진 개체)을 "
+              "줄였다. 손실을 가장 많이 줄인 것은 **%s**다(판당 %.2f개 적음, 95%% 구간 [%.2f, %.2f]). home_clear는 이어진 하베스터도 "
+              "구간이 0 위에 있다(+%.2f [%.2f, %.2f]). 티타늄 몫의 차이는 둘 다 잡음 안이다. 상대가 기록대로만 움직이므로, 상대가 우리 "
+              "가시에 맞대응하는 경우(예: 자기 가시를 고침)는 이 근거에 들어 있지 않다." % (
+                  " · ".join(v["alt"] for v in good), best["alt"], best["metrics"]["losses"]["mean"],
+                  best["metrics"]["losses"]["lo"], best["metrics"]["losses"]["hi"],
+                  [v for v in sv if v["alt"] == "home_clear"][0]["metrics"]["d_conn"]["mean"],
+                  [v for v in sv if v["alt"] == "home_clear"][0]["metrics"]["d_conn"]["lo"],
+                  [v for v in sv if v["alt"] == "home_clear"][0]["metrics"]["d_conn"]["hi"]))
     w("")
     w("## 서버 거르기 후보")
     w("")
@@ -135,6 +155,9 @@ def main():
             worse.setdefault(v["alt"], []).append(v["cell"])
     if not cand:
         w("어느 대안도 한 칸에서도 확실히 낫지 않았다. 후보 없음.")
+    if cand and all(len(c) < 2 for c in cand.values()):
+        w("여러 칸에서 \"잘함\"(대안이 나음)을 받은 스위치는 없다. 그래서 규칙대로의 후보 목록은 비어 있다. 다만 가시 칸 하나에서 두 스위치가 "
+          "확실히 나았고 어느 칸에서도 나쁘지 않았으므로, 그 칸을 겨눈 서버 거르기의 첫 후보로 적는다(아래 둘).")
     for a in sorted(cand, key=lambda a: -len(cand[a])):
         w("- **%s**: 나은 칸 %d개, 나쁜 칸 %d개. %s" % (a, len(cand[a]), len(worse.get(a, [])),
                                                     "여러 칸에서 나음 → 서버 거르기 후보." if len(cand[a]) >= 2 else
@@ -160,6 +183,7 @@ def main():
       "빠진 만큼 대안이 좋아 보일 수 있다(특히 적 코어를 치는 lean).")
     w("- 갈래는 판 안의 개입이라 상관이 아니라 그 지평의 인과 효과다. 다만 상대가 고정된 조건의 인과다.")
     w("- 칸은 상황 말뭉치의 거친 열쇠(key2)이고, 결정 라운드는 그 칸이 판에 처음 나온 라운드 하나다.")
+    w("- 미결의 \"짝 판 N개\"는 판 5의 판이 그만큼 더 있어야 한다는 뜻이다. 지금 쓸 수 있는 판 5의 판보다 많으면, 판 5와 똑같이 재현되는 다른 판(예: 서버의 v4d 판이 더 쌓이거나, 다른 판의 봇 폴더가 서버 판을 재현함을 먼저 확인)으로 늘려야 한다. 값은 갈래 하나의 잰 시간(평균 1.8초)으로 셌다.")
     with open(os.path.join(HERE, "report.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
     print("wrote report.md (%d lines)" % len(L))

@@ -1,0 +1,14 @@
+{
+ "what": "judgment engine phase 2: undetermined (situation, action) cells settled by warm branches on our version-5 server games (tools/replay/judge.py, bots/_judge = v4d + switches)",
+ "commands": [
+  "python3 -I tools/replay/test_judge.py (10 tests OK)",
+  "python3 -I tools/replay/judge.py run --cells 40 --games-per-cell 15 > run.txt   (31 min, 4 workers)",
+  "python3 -I experiments/2026-11-20-judge/report.py   (report.md)"
+ ],
+ "bots_judge": "bots/_judge = bots/v7 (v4d + audit/repair/rush) + v8 strike.lean + v9 chainguard, every switch off by default; main_branch.py turns one on after JUDGE_FROM and resigns after JUDGE_STOP; off reproduced a server v5 game exactly (senja 0ac0f720 g2)",
+ "run": "41 cells (40 + spike cell), 144 games, 532 baseline branches all reproduced the server through R+25, 2660 alternative branches, 0 errors, mean 1.8 s per branch",
+ "verdicts": "205 (cell x alternative): mistake 2, good 0, no difference 157 (136 of them: the switch changed nothing in any game), undetermined 46 (all 'not beyond noise', each with paired games needed)",
+ "spike_cell": "23 v5 games; recorded v4d response = mistake vs local_guard (losses -4.22/game [2.82, 5.61], Holm p 0.005) and vs home_clear (losses -2.74 [1.55, 3.93], Holm p 0.015; connected +0.35 [0.04, 0.65]); titanium share differences within noise",
+ "candidates": "no switch is 'better' in two or more cells; local_guard and home_clear each in the spike cell only, worse nowhere -> first server-screening candidates for that situation",
+ "limits": "opponent is the recorded puppet (open loop), horizon 25 rounds; a branch is a causal effect under a fixed opponent"
+}
