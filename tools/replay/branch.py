@@ -20,8 +20,9 @@ followed by one `bot_output` row carrying that unit's id; so the updates between
   place_entity(same id as the unit)   -> rotate(direction)            (a gunner re-placed with a new facing)
   builder_heal(unit, t)               -> heal(t)
   builder_attack(unit, t)             -> fire(t)                      (builder attack is fire() in the API)
-  fire_turret(from, to) by a gunner / sentinel -> fire(to); by a spike -> fire(any neighbour) (a spike hits all 8
-                                         neighbours whatever the target, and its replay row has to == from)
+  fire_turret(from, to) by a gunner / sentinel -> fire(to); by a spike -> one fire(any legal neighbour) per
+                                         segment (a spike shot hits every enemy around it and leaves one fire_turret
+                                         row per tile hit)
   move_builder_bot / bot_fell_into_pit of another bot in a launcher's segment -> launch(bot position, to)
   core_convert_ammo(amount)           -> convert_ammo(amount)
   remove_entity of an id not damaged / not a mine victim in the segment: the unit itself -> self_destruct(); a building
@@ -170,7 +171,8 @@ def _segment(r, uid, seg, ents, teams, warn):
             acts.append(["fire"] + list(_xy(v.get("target"))))
         elif k == "fire_turret":
             if kind == "spike":
-                acts.append(["spike"])
+                if ["spike"] not in acts:          # one spike shot hits every enemy around: one row per hit tile
+                    acts.append(["spike"])
             elif kind in ("gunner", "sentinel"):
                 acts.append(["fire"] + list(_xy(v.get("to"))))
         elif k == "core_convert_ammo":
