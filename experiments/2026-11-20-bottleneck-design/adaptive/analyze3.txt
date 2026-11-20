@@ -1,0 +1,49 @@
+[T8] truth labels per opponent (games of 30; a game can carry several; NONE = no label)
+  5m                     T_WALL  0  T_SPIKE  5  T_BASH  5  T_SIEGE  1  none 24 | won 24 GO 28
+  Big O                  T_WALL  2  T_SPIKE  0  T_BASH 26  T_SIEGE  0  none  4 | won 12 GO 20
+  Leviathan              T_WALL  4  T_SPIKE  0  T_BASH  2  T_SIEGE  0  none 26 | won 24 GO 29
+  Lorem Ipsum            T_WALL 29  T_SPIKE  0  T_BASH 26  T_SIEGE  5  none  1 | won  7 GO 13
+  Pantheon               T_WALL 24  T_SPIKE 28  T_BASH 11  T_SIEGE  6  none  1 | won  1 GO 12
+  The Flotte Experience  T_WALL  0  T_SPIKE 13  T_BASH  8  T_SIEGE 30  none  0 | won  3 GO 15
+  outcome by number of labels:
+    labels 0: games  56 won  47 GO  54 PLACE  51 never-voltium-60   2
+    labels 1: games  47 won  15 GO  31 PLACE  19 never-voltium-60  13
+    labels 2: games  55 won   9 GO  25 PLACE  12 never-voltium-60  23
+    labels 3: games  20 won   0 GO   5 PLACE   0 never-voltium-60  12
+    labels 4: games   2 won   0 GO   2 PLACE   0 never-voltium-60   0
+    T_WALL  : games  59 won   7 GO  26 PLACE  10 never-voltium-60  25
+    T_SPIKE : games  46 won   5 GO  19 PLACE   7 never-voltium-60  24
+    T_BASH  : games  78 won  18 GO  36 PLACE  21 never-voltium-60  30
+    T_SIEGE : games  42 won   3 GO  23 PLACE   5 never-voltium-60  16
+
+[T9] recall (signal true by R among games with the label) and precision (label among games with the signal by R)
+  label    signal       n | R<=25  rec  prec  | R<=40  rec  prec  | R<=60  rec  prec  | R<=100 rec  prec 
+  T_WALL   WALL1       59 |     39/59   39/42  |     42/59   42/46  |     54/59   54/63  |     59/59   59/73  | 
+  T_WALL   WALL2       59 |     27/59   27/27  |     37/59   37/38  |     47/59   47/50  |     59/59   59/65  | 
+  T_SPIKE  SPIKE       46 |     21/46   21/21  |     27/46   27/27  |     38/46   38/38  |     45/46   45/47  | 
+  T_BASH   BASH        78 |     23/78   23/28  |     49/78   49/58  |     66/78   66/81  |     76/78   76/114 | 
+  T_BASH   COREVIS     78 |     58/78   58/87  |     63/78   63/98  |     66/78   66/123 |     69/78   69/145 | 
+  T_SIEGE  SIEGE       42 |      4/42    4/7   |      9/42    9/14  |     10/42   10/25  |     26/42   26/44  | 
+  T_SIEGE  HIT         42 |      3/42    3/3   |      6/42    6/6   |     10/42   10/10  |     26/42   26/27  | 
+  T_SIEGE  SENT7       42 |      4/42    4/11  |     11/42   11/23  |     11/42   11/42  |     27/42   27/65  | 
+
+[T10] lead time in rounds = (first damage of that cause) - (signal first true); positive = warned before damage
+  T_SPIKE  SPIKE     -15/    1/   1 n 45 | p10 1 p25 1 med 1 p75 1 | warned (lead > 0): 43
+  T_SIEGE  SIEGE       1/    1/  12 n 42 | p10 1 p25 1 med 1 p75 1 | warned (lead > 0): 42
+  T_SIEGE  SENT7       1/    1/ 140 n 42 | p10 1 p25 1 med 1 p75 1 | warned (lead > 0): 42
+  T_SIEGE  NEAR      -12/   37/ 168 n 42 | p10 2 p25 7 med 37 p75 80 | warned (lead > 0): 41
+  T_BASH   COREVIS  -323/   12/  61 n 77 | p10 -50 p25 5 med 12 p75 27 | warned (lead > 0): 67
+  T_BASH   NEAR     -338/   11/  61 n 76 | p10 -63 p25 2 med 11 p75 26 | warned (lead > 0): 63
+  T_BASH   ANYBOT      1/   17/  70 n 78 | p10 7 p25 12 med 17 p75 29 | warned: 78
+  T_WALL   WALL1       3/    7/  89 n 59 | p10 3 p25 5 med 7 p75 29   (first barrier seen -> third barrier seen)
+  T_WALL   COREVIS     2/    8/  55 n 59 | p10 2 p25 3 med 8 p75 16   (enemy builder in core vision -> first barrier seen)
+
+[T11] the signal comes before our voltium_collected reaches 60 (or it never does): games with the label
+  T_WALL   WALL2  before v60 or never:  46 of  59 (never reached 60: 25)
+  T_SPIKE  SPIKE  before v60 or never:  34 of  45 (never reached 60: 24)
+  T_BASH   BASH   before v60 or never:  61 of  76 (never reached 60: 30)
+  T_SIEGE  HIT    before v60 or never:  22 of  42 (never reached 60: 16)
+
+[T12] protected matchups (5m, Leviathan): first round ANY of WALL2 / SPIKE / (SIEGE and HIT) / BASH is true, against our GO round
+  5m         any signal ever (<=400): 23/30 | by r60:  5 | by r100:  7 | before our GO (or no GO):  7 (of those won 4)
+  Leviathan  any signal ever (<=400):  7/30 | by r60:  3 | by r100:  5 | before our GO (or no GO):  2 (of those won 1)

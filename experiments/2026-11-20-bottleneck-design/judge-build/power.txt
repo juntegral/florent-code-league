@@ -1,0 +1,8 @@
+KEEP 140-by-r80 near weak n=16 p0=0.475: P(pred met|baseline)=0.073 P(falsified|baseline)=0.674 | if true p1=0.70: P(pred met)=0.660 P(falsified)=0.074
+KEEP GO weak four n=24 p0=0.500: P(pred met|baseline)=0.154 P(falsified|baseline)=0.581 | if true p1=0.65: P(pred met)=0.687 P(falsified)=0.094
+KEEP PLACE weak four n=24 p0=0.250: P(pred met|baseline)=0.234 P(falsified|baseline)=0.607 | if true p1=0.40: P(pred met)=0.808 P(falsified)=0.096
+KEEP early cut<=16r near weak (lower is better) n=16 p0=0.212: P(X>=3|p0)=0.692 P(X<=1|p0)=0.116
+BREAK wins Lorem+BigO n=12 p0=0.317: P(pred met|baseline)=0.146 P(falsified|baseline)=0.679 | if true p1=0.55: P(pred met)=0.739 P(falsified)=0.112
+PSW weak-four wins n=24 p0=0.192: P(pred met|baseline)=0.073 P(falsified|baseline)=0.694 | if true p1=0.35: P(pred met)=0.642 P(falsified)=0.104
+PSW GO touched weak (~18) n=18 p0=0.378: P(pred met|baseline)=0.096 P(falsified|baseline)=0.639 | if true p1=0.58: P(pred met)=0.676 P(falsified)=0.081
+NONREG 5m+Lev wins (stop if <=7) n=12 p0=0.800: P(pred met|baseline)=0.795 P(falsified|baseline)=0.073

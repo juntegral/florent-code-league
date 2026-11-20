@@ -1,0 +1,68 @@
+$ sed -n 64,72p bots/v4d/comms.py  (head bits used 0-26)
+def pack_head(cx, cy, sym, mode, alarm, phase, nslots, hurt=0, valid=1, script=0):
+    return (cx | (cy << 6) | (sym << 12) | (mode << 14) | (alarm << 17) | (phase << 18) | (min(nslots, 7) << 21)
+            | (valid << 24) | (hurt << 25) | (script << 26)) & M32
+
+
+def unpack_head(v):
+    """(cx, cy, valid, sym, nslots, alarm, phase, mode, hurt, script)"""
+    return (v & 63, (v >> 6) & 63, (v >> 24) & 1, (v >> 12) & 3, (v >> 21) & 7, (v >> 17) & 1, (v >> 18) & 7,
+            (v >> 14) & 7, (v >> 25) & 1, (v >> 26) & 1)
+$ sed -n 106,118p tools/replay/losstag.py  (phase>=k marks go/place/fire)
+    for r, v in enumerate(comm):
+        if v is None or not (v >> 24) & 1:
+            continue
+        md = (v >> 14) & 7
+        modes[md] = modes.get(md, 0) + 1
+        ph = (v >> 18) & 7
+        if ph != last:
+            changes.append([r, ph])
+            last = ph
+        mx = max(mx, ph)
+        for k in (1, 2, 3):
+            if ph >= k and first[k] is None:
+                first[k] = r
+$ grep R-STORE-01 rules/register.jsonl
+{"id": "R-STORE-01", "element": "S_STORE", "statement": "Store slots hold unsigned 32-bit values: 2**32 - 1 is accepted, 2**32 and -1 raise OverflowError (not GameError).", "doc": ["docs/florent-docs.
+$ sed -n 111,122p bots/v4d/squad.py (non-GO phases fall through to sentinel placing)
+        if phase == comms.PH_GO:
+            goals = self.rally_goals(e)
+            if me in goals or cheb_block(pos.x, pos.y, e[0], e[1]) <= b.cfg["strike"]["rally_dist"]:
+                if not self.arrived_sent:
+                    self.arrived_sent = True
+                    b.queue.append({"typ": comms.R_SQUAD, "x": 1, "y": 0, "sent": 0})
+                return True
+            if not goals:
+                return False
+            res = b.go(ct, goals, ("rally", e))
+            return res != "nopath"
+        # placing and firing: build my share of sentinels, then more if the salvo is short and titanium allows
+$ sed -n 1122,1126p bots/v4d/builder.py (builder attack call)
+        if res == "here":
+            P = Position(t % W, t // W)
+            if ct.can_fire(P):
+                ct.fire(P)
+                self.did = True
+$ sed -n 104,113p bots/v4d/comms.py (ctrl word bits 0-25 used)
+def pack_ctrl(pulse_on, pulsers, cull, late, tiebreak):
+    """pulsers: list of up to 3 worker numbers that pulse; cull: set of numbers told to self-destruct."""
+    v = (pulse_on & 1) | (min(len(pulsers), 3) << 1)
+    for k, n in enumerate(pulsers[:3]):
+        v |= (n & 7) << (3 + 3 * k)
+    for n in cull:
+        v |= 1 << (18 + (n & 7))
+    v |= (late & 1) << 16
+    v |= (tiebreak & 1) << 17
+    return v & M32
+$ sed -n 143,145p bots/v4d/comms.py (squad word bits 0-18 used)
+def pack_squad(mask, fire, guns, built, arrived):
+    return ((mask & 127) | ((fire & 1) << 7) | ((guns & 15) << 8) | ((min(built, 15) & 15) << 12)
+            | ((min(arrived, 7) & 7) << 16)) & M32
+$ sed -n 42,48p bots/v4d/mapmem.py (own building kind/team/dir in memory)
+        self.bkind = [0] * n
+        self.bteam = [0] * n      # 0 none, 1 mine, 2 enemy
+        self.bdir = [0] * n       # 0 none, 1..4 = DIRS index + 1 (conveyor, splitter)
+        self.pre = bytearray(n)   # 1 = terrain preset from the pit (not used for symmetry checks)
+        self.nb = [None] * n
+        self.reg = {}             # building id -> (tiles, kind, team, dir)
+        self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)

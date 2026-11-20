@@ -1,0 +1,8 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/judge-evidence/go_place_delay.py experiments/2026-11-20-bottleneck-design/other-win-path/links_rows.jsonl
+combat rows 180
+5m                       wins with GO&PLACE  24 | delay median 47 | >40 rounds: 12 | >60: 8
+Big O                    wins with GO&PLACE  12 | delay median 61 | >40 rounds: 12 | >60: 11
+Leviathan                wins with GO&PLACE  23 | delay median 59 | >40 rounds: 14 | >60: 11
+Lorem Ipsum              wins with GO&PLACE   7 | delay median 59 | >40 rounds: 4 | >60: 3
+Pantheon                 wins with GO&PLACE   1 | delay median 20 | >40 rounds: 0 | >60: 0
+The Flotte Experience    wins with GO&PLACE   3 | delay median 46 | >40 rounds: 2 | >60: 1

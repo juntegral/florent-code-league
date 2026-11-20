@@ -1,0 +1,17 @@
+{"what": "adaptive (recognise pressure type, switch plan): observability measurement on server band games of v4d (version 5); no game run, no server action",
+ "games": "ops/results.jsonl matches of challenge set band, our_version 5: 210 games (180 combat, 30 economy), 0 held out, filter tools/replay/holdout.py + graphfeat.refuse_holdout",
+ "commands": [
+  "python3 -I experiments/2026-11-20-bottleneck-design/adaptive/observe.py --out experiments/2026-11-20-bottleneck-design/adaptive/observe.jsonl --jobs 2   -> observe.txt",
+  "python3 -I experiments/2026-11-20-bottleneck-design/adaptive/damage.py --out experiments/2026-11-20-bottleneck-design/adaptive/damage.jsonl   -> damage.txt",
+  "python3 -I explore.py observe.jsonl   (first look, not saved)",
+  "python3 -I analyze1.py | tee analyze1.txt",
+  "python3 -I analyze2.py | tee analyze2.txt",
+  "python3 -I analyze3.py | sed -n '/\\[T8\\]/,$p' | tee analyze3.txt",
+  "python3 -I budget.py | sed -n '/\\[B1\\]/,$p' | tee budget.txt",
+  "python3 -I endstate.py | tee endstate.txt",
+  "python3 -I voltfate.py | sed -n '/\\[T13\\]/,$p' | tee voltfate.txt",
+  "python3 -I cells.py | sed -n '/\\[T14\\]/,$p' | tee cells.txt",
+  "python3 -I exposure.py | sed -n '/\\[T16\\]/,$p' | tee exposure.txt",
+  "python3 -I baselines.py | sed -n '/\\[T17\\]/,$p' | tee baselines.txt"],
+ "exit": "all 0",
+ "approximations": ["visibility evaluated on the end-of-round board", "BASH signal uses enemy builder_attack events (truth), not an in-bot proxy", "R-VIS-03 (get_nearby_entities never beyond vision) is unprobed"]}

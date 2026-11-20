@@ -1,0 +1,52 @@
+[T14] v4d outcome by cell: games / GO / PLACE / won / voltium ever >= 60
+  class at R = 40
+    near NONE          games  57 GO  56 PLACE  43 won  41 v60  57 | opponents: 5m 19 Big O 10 Leviat 19 Panthe 1 The Fl 8
+    near WALL          games  29 GO  13 PLACE   8 won   6 v60  20 | opponents: Leviat 1 Lorem  19 Panthe 9
+    near SPIKE         games  18 GO   8 PLACE   1 won   0 v60   8 | opponents: Panthe 10 The Fl 8
+    near SIEGE         games   1 GO   0 PLACE   0 won   0 v60   1 | opponents: The Fl 1
+    near BASH          games  15 GO  11 PLACE   5 won   5 v60  15 | opponents: 5m 1 Big O 10 Lorem  1 The Fl 3
+    near any non-NONE  games  63 GO  32 PLACE  14 won  11 v60  44 | opponents: 5m 1 Big O 10 Leviat 1 Lorem  20 Panthe 19 The Fl 12
+    far  NONE          games  51 GO  29 PLACE  25 won  19 v60  29 | opponents: 5m 10 Big O 10 Leviat 10 Lorem  1 Panthe 10 The Fl 10
+    far  WALL          games   9 GO   0 PLACE   0 won   0 v60   0 | opponents: Lorem  9
+    far  any non-NONE  games   9 GO   0 PLACE   0 won   0 v60   0 | opponents: Lorem  9
+  class at R = 60
+    near NONE          games  50 GO  49 PLACE  38 won  36 v60  50 | opponents: 5m 15 Big O 10 Leviat 17 The Fl 8
+    near WALL          games  37 GO  19 PLACE  10 won   7 v60  26 | opponents: Big O 1 Leviat 3 Lorem  19 Panthe 14
+    near SPIKE         games  17 GO   9 PLACE   4 won   4 v60   9 | opponents: 5m 4 Panthe 5 The Fl 8
+    near SIEGE         games   5 GO   2 PLACE   0 won   0 v60   5 | opponents: Panthe 1 The Fl 4
+    near BASH          games  11 GO   9 PLACE   5 won   5 v60  11 | opponents: 5m 1 Big O 9 Lorem  1
+    near any non-NONE  games  70 GO  39 PLACE  19 won  16 v60  51 | opponents: 5m 5 Big O 10 Leviat 3 Lorem  20 Panthe 20 The Fl 12
+    far  NONE          games  31 GO  25 PLACE  21 won  16 v60  25 | opponents: 5m 10 Leviat 10 Lorem  1 Panthe 2 The Fl 8
+    far  WALL          games  13 GO   1 PLACE   1 won   1 v60   1 | opponents: Lorem  9 Panthe 4
+    far  SPIKE         games   4 GO   1 PLACE   1 won   0 v60   1 | opponents: Panthe 4
+    far  BASH          games  12 GO   2 PLACE   2 won   2 v60   2 | opponents: Big O 10 The Fl 2
+    far  any non-NONE  games  29 GO   4 PLACE   4 won   3 v60   4 | opponents: Big O 10 Lorem  9 Panthe 8 The Fl 2
+  class at R = 80
+    near NONE          games  36 GO  36 PLACE  32 won  32 v60  36 | opponents: 5m 15 Big O 3 Leviat 15 The Fl 3
+    near WALL          games  42 GO  23 PLACE  10 won   7 v60  31 | opponents: Big O 2 Leviat 5 Lorem  19 Panthe 16
+    near SPIKE         games  19 GO  11 PLACE   5 won   5 v60  11 | opponents: 5m 5 Panthe 4 The Fl 10
+    near SIEGE         games   6 GO   3 PLACE   0 won   0 v60   6 | opponents: The Fl 6
+    near BASH          games  17 GO  15 PLACE  10 won   8 v60  17 | opponents: Big O 15 Lorem  1 The Fl 1
+    near any non-NONE  games  84 GO  52 PLACE  25 won  20 v60  65 | opponents: 5m 5 Big O 17 Leviat 5 Lorem  20 Panthe 20 The Fl 17
+    far  NONE          games  27 GO  23 PLACE  21 won  16 v60  23 | opponents: 5m 10 Leviat 10 Lorem  1 The Fl 6
+    far  WALL          games  17 GO   3 PLACE   2 won   1 v60   3 | opponents: Lorem  9 Panthe 8
+    far  SPIKE         games   2 GO   0 PLACE   0 won   0 v60   0 | opponents: Panthe 2
+    far  BASH          games  14 GO   3 PLACE   2 won   2 v60   3 | opponents: Big O 10 The Fl 4
+    far  any non-NONE  games  33 GO   6 PLACE   4 won   3 v60   6 | opponents: Big O 10 Lorem  9 Panthe 10 The Fl 4
+
+[T15] the same with the extra condition 'our voltium_collected is still 0 at round R' (the core can read its own voltium and ammo)
+  R = 40
+    near NONE      voltium 0 at R: games   0 GO   0 PLACE   0 won   0 | wins by opponent: 
+    near pressured voltium 0 at R: games   6 GO   1 PLACE   0 won   0 | wins by opponent: Lorem  0/1 Panthe 0/3 The Fl 0/2
+    far  NONE      voltium 0 at R: games  51 GO  29 PLACE  25 won  19 | wins by opponent: 5m 4/10 Big O 2/10 Leviat 9/10 Lorem  1/1 Panthe 1/10 The Fl 2/10
+    far  pressured voltium 0 at R: games   9 GO   0 PLACE   0 won   0 | wins by opponent: Lorem  0/9
+  R = 60
+    near NONE      voltium 0 at R: games   0 GO   0 PLACE   0 won   0 | wins by opponent: 
+    near pressured voltium 0 at R: games   6 GO   1 PLACE   0 won   0 | wins by opponent: Lorem  0/1 Panthe 0/3 The Fl 0/2
+    far  NONE      voltium 0 at R: games  31 GO  25 PLACE  21 won  16 | wins by opponent: 5m 4/10 Leviat 9/10 Lorem  1/1 Panthe 0/2 The Fl 2/8
+    far  pressured voltium 0 at R: games  29 GO   4 PLACE   4 won   3 | wins by opponent: Big O 2/10 Lorem  0/9 Panthe 1/8 The Fl 0/2
+  R = 80
+    near NONE      voltium 0 at R: games   0 GO   0 PLACE   0 won   0 | wins by opponent: 
+    near pressured voltium 0 at R: games   4 GO   0 PLACE   0 won   0 | wins by opponent: Lorem  0/1 Panthe 0/3
+    far  NONE      voltium 0 at R: games  27 GO  23 PLACE  21 won  16 | wins by opponent: 5m 4/10 Leviat 9/10 Lorem  1/1 The Fl 2/6
+    far  pressured voltium 0 at R: games  33 GO   6 PLACE   4 won   3 | wins by opponent: Big O 2/10 Lorem  0/9 Panthe 1/10 The Fl 0/4

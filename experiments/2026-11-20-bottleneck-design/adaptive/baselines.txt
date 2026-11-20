@@ -1,0 +1,12 @@
+[T17] baselines
+  5m                     enemy barriers standing on our core ring (Chebyshev 1) at r100: median 0, games with >= 6: 0 of 26
+  Big O                  enemy barriers standing on our core ring (Chebyshev 1) at r100: median 0, games with >= 6: 0 of 30
+  Leviathan              enemy barriers standing on our core ring (Chebyshev 1) at r100: median 0, games with >= 6: 2 of 29
+  Lorem Ipsum            enemy barriers standing on our core ring (Chebyshev 1) at r100: median 9.5, games with >= 6: 24 of 30
+  Pantheon               enemy barriers standing on our core ring (Chebyshev 1) at r100: median 4, games with >= 6: 11 of 30
+  The Flotte Experience  enemy barriers standing on our core ring (Chebyshev 1) at r100: median 0, games with >= 6: 0 of 27
+  weak four, touched (TMAX 60): games 90, voltium>=60 46, voltium>=140 33, GO 34, PLACE 16, won 12
+  dead-plan cell (class != NONE at r60 and voltium_collected 0 at r60): games 35, voltium>=60 ever 5, GO 5, PLACE 4, won 3; per opponent 5m 0 Big O 10 Leviat 0 Lorem  10 Panthe 11 The Fl 4
+  weak four all: games 120 won 23 GO 60 PLACE 30 | protected two: games 60 won 48 GO 57 PLACE 52, touched 4 (won 4)
+  weak four, titanium in hand at a typed signal: median 278 (n 231 signal-games), p25 220; 60 rounds later median 253, p25 102
+  [model] need_ti for 4 sentinels (bots/v4d/strike.py:10-20) at scale 2.0: 304, 2.4: 356

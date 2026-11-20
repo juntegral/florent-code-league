@@ -1,0 +1,14 @@
+$ python3 -I experiments/2026-11-20-bottleneck-design/judge-evidence/recount_keep.py experiments/2026-11-20-bottleneck-design/protect-income/keep.jsonl
+per opponent: n | banked140 ever | banked140 & PLACE | banked140 & won | not140 & won | won total
+5m                       n  30 | b140  27 | b140&PLACE  27 | b140&won  24 | not140&won   0 | won  24
+Big O                    n  30 | b140  19 | b140&PLACE  13 | b140&won  12 | not140&won   0 | won  12
+Leviathan                n  30 | b140  27 | b140&PLACE  25 | b140&won  24 | not140&won   0 | won  24
+Lorem Ipsum              n  30 | b140  12 | b140&PLACE   9 | b140&won   7 | not140&won   0 | won   7
+Pantheon                 n  30 | b140   9 | b140&PLACE   3 | b140&won   1 | not140&won   0 | won   1
+The Flotte Experience    n  30 | b140  14 | b140&PLACE   5 | b140&won   3 | not140&won   0 | won   3
+
+weak four, near maps, banked140 by r80 vs not; and cut-free-but-banked games outcome
+Big O                    near n 20 | no cut & b140 9 PLACE 8 won 8
+Lorem Ipsum              near n 20 | no cut & b140 8 PLACE 6 won 5
+Pantheon                 near n 20 | no cut & b140 5 PLACE 0 won 0
+The Flotte Experience    near n 20 | no cut & b140 11 PLACE 2 won 1
