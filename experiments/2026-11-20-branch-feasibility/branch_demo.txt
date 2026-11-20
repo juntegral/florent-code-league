@@ -1,1 +1,127 @@
 $ python3 -I experiments/2026-11-20-branch-feasibility/branch_demo.py   (27 games)
+dovre     02428f79-a us B vs The Flotte Experience    server: winner A at 223
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 223 | 2.8s
+   cold@50   first divergence    51 | opponent puppet fails  261 (first r81, within 50 rounds after divergence 8) | local winner B titanium_collected at 1000 | 4.8s
+   cold@100  first divergence   101 | opponent puppet fails  238 (first r101, within 50 rounds after divergence 91) | local winner B titanium_collected at 1000 | 3.9s
+dovre     0ac0f720-e us A vs 5m                       server: winner B at 561
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 561 | 5.2s
+   cold@50   first divergence    51 | opponent puppet fails  385 (first r100, within 50 rounds after divergence 2) | local winner A core_destroyed at 232 | 2.2s
+   cold@100  first divergence   101 | opponent puppet fails  301 (first r116, within 50 rounds after divergence 82) | local winner A core_destroyed at 228 | 2.4s
+   lean@120  first divergence   150 | opponent puppet fails   44 (first r162, within 50 rounds after divergence 44) | local winner A core_destroyed at 186 | 2.5s
+dovre     19430421-b us A vs Leviathan                server: winner A at 501
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 501 | 4.3s
+   cold@50   first divergence    51 | opponent puppet fails    3 (first r74, within 50 rounds after divergence 3) | local winner A core_destroyed at 273 | 3.7s
+   cold@100  first divergence   101 | opponent puppet fails    2 (first r258, within 50 rounds after divergence 0) | local winner A core_destroyed at 282 | 3.7s
+   lean@414  first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 501 | 4.2s
+fano      02428f79-a us B vs The Flotte Experience    server: winner A at 112
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 112 | 2.3s
+   cold@50   first divergence    51 | opponent puppet fails    5 (first r109, within 50 rounds after divergence 0) | local winner B core_destroyed at 218 | 3.7s
+   cold@100  first divergence   101 | opponent puppet fails   19 (first r101, within 50 rounds after divergence 19) | local winner B core_destroyed at 221 | 3.1s
+fano      0ac0f720-e us A vs 5m                       server: winner B at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 6.4s
+   cold@50   first divergence    51 | opponent puppet fails  259 (first r51, within 50 rounds after divergence 110) | local winner A core_destroyed at 247 | 2.4s
+   cold@100  first divergence   101 | opponent puppet fails  627 (first r103, within 50 rounds after divergence 11) | local winner A core_destroyed at 494 | 4.1s
+   lean@43   first divergence    46 | opponent puppet fails    2 (first r59, within 50 rounds after divergence 2) | local winner A core_destroyed at 74 | 1.8s
+fano      19430421-b us A vs Leviathan                server: winner A at 107
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 107 | 2.6s
+   cold@50   first divergence    51 | opponent puppet fails   73 (first r54, within 50 rounds after divergence 63) | local winner A core_destroyed at 144 | 2.3s
+   lean@53   first divergence    55 | opponent puppet fails    3 (first r68, within 50 rounds after divergence 3) | local winner A core_destroyed at 82 | 1.9s
+fano      1b38d886-b us A vs Pantheon                 server: winner B at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 6.5s
+   cold@50   first divergence    51 | opponent puppet fails  525 (first r53, within 50 rounds after divergence 55) | local winner B titanium_collected at 1000 | 5.9s
+   cold@100  first divergence   101 | opponent puppet fails  692 (first r121, within 50 rounds after divergence 41) | local winner B titanium_collected at 1000 | 5.1s
+hallands  02428f79-a us B vs The Flotte Experience    server: winner A at 166
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 166 | 1.9s
+   cold@50   first divergence    51 | opponent puppet fails   47 (first r100, within 50 rounds after divergence 2) | local winner B core_destroyed at 416 | 3.0s
+   cold@100  first divergence   101 | opponent puppet fails   52 (first r115, within 50 rounds after divergence 36) | local winner B titanium_collected at 1000 | 5.1s
+   lean@107  first divergence   123 | opponent puppet fails    9 (first r159, within 50 rounds after divergence 9) | local winner A core_destroyed at 166 | 2.1s
+hallands  19430421-b us A vs Leviathan                server: winner A at 206
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 206 | 3.4s
+   cold@50   first divergence    51 | opponent puppet fails   46 (first r160, within 50 rounds after divergence 0) | local winner A core_destroyed at 201 | 2.9s
+   cold@100  first divergence   101 | opponent puppet fails  123 (first r141, within 50 rounds after divergence 10) | local winner A core_destroyed at 225 | 4.2s
+   lean@142  first divergence   155 | opponent puppet fails    1 (first r180, within 50 rounds after divergence 1) | local winner A core_destroyed at 182 | 2.4s
+hallands  1b38d886-b us A vs Pantheon                 server: winner B at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 8.7s
+   cold@50   first divergence    51 | opponent puppet fails  338 (first r77, within 50 rounds after divergence 4) | local winner A core_destroyed at 361 | 4.5s
+   cold@100  first divergence   101 | opponent puppet fails  340 (first r185, within 50 rounds after divergence 0) | local winner A core_destroyed at 378 | 3.9s
+hallands  236b5b28-d us A vs 5m                       server: winner A at 157
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 157 | 2.2s
+   cold@50   first divergence    51 | opponent puppet fails  151 (first r96, within 50 rounds after divergence 7) | local winner A core_destroyed at 177 | 2.3s
+   cold@100  first divergence   101 | opponent puppet fails   17 (first r136, within 50 rounds after divergence 12) | local winner A core_destroyed at 206 | 2.5s
+   lean@122  first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 157 | 2.0s
+heimaey   02428f79-a us B vs The Flotte Experience    server: winner A at 142
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 142 | 2.3s
+   cold@50   first divergence    51 | opponent puppet fails  135 (first r75, within 50 rounds after divergence 53) | local winner B core_destroyed at 216 | 2.8s
+   cold@100  first divergence   101 | opponent puppet fails   19 (first r115, within 50 rounds after divergence 19) | local winner B core_destroyed at 327 | 3.2s
+   lean@43   first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 142 | 2.4s
+heimaey   0ac0f720-e us A vs 5m                       server: winner A at 125
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 125 | 1.9s
+   cold@50   first divergence    51 | opponent puppet fails   53 (first r108, within 50 rounds after divergence 0) | local winner A core_destroyed at 250 | 2.4s
+   cold@100  first divergence   101 | opponent puppet fails   39 (first r108, within 50 rounds after divergence 39) | local winner A core_destroyed at 184 | 2.2s
+   lean@42   first divergence    60 | opponent puppet fails   15 (first r73, within 50 rounds after divergence 15) | local winner A core_destroyed at 89 | 1.6s
+heimaey   19430421-b us A vs Leviathan                server: winner A at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A titanium_collected at 1000 | 13.6s
+   cold@50   first divergence    51 | opponent puppet fails   12 (first r162, within 50 rounds after divergence 0) | local winner A core_destroyed at 252 | 5.1s
+   cold@100  first divergence   101 | opponent puppet fails   89 (first r135, within 50 rounds after divergence 17) | local winner A core_destroyed at 221 | 4.8s
+   lean@64   first divergence    68 | opponent puppet fails   20 (first r84, within 50 rounds after divergence 20) | local winner A core_destroyed at 105 | 2.4s
+heimaey   1b38d886-b us A vs Pantheon                 server: winner B at 416
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 416 | 5.2s
+   cold@50   first divergence    51 | opponent puppet fails  335 (first r57, within 50 rounds after divergence 33) | local winner B titanium_collected at 1000 | 6.7s
+   cold@100  first divergence   101 | opponent puppet fails  179 (first r112, within 50 rounds after divergence 19) | local winner A core_destroyed at 585 | 5.0s
+lofoten   394bb04f-2 us B vs SoloHaHa                 server: winner B at 257
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 257 | 2.7s
+   cold@50   first divergence    51 | opponent puppet fails   37 (first r218, within 50 rounds after divergence 0) | local winner B core_destroyed at 250 | 2.8s
+   cold@100  first divergence   101 | opponent puppet fails  280 (first r190, within 50 rounds after divergence 0) | local winner B core_destroyed at 293 | 2.5s
+   lean@163  first divergence   193 | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 257 | 2.5s
+samso     2aac2825-2 us B vs Deploy Then Understand   server: winner B at 381
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 381 | 3.0s
+   cold@50   first divergence    51 | opponent puppet fails  377 (first r60, within 50 rounds after divergence 80) | local winner B core_destroyed at 339 | 3.4s
+   cold@100  first divergence   101 | opponent puppet fails   76 (first r102, within 50 rounds after divergence 7) | local winner B core_destroyed at 302 | 3.2s
+   lean@288  first divergence   308 | opponent puppet fails   19 (first r331, within 50 rounds after divergence 19) | local winner B core_destroyed at 350 | 2.9s
+samso     394bb04f-2 us B vs SoloHaHa                 server: winner B at 104
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 104 | 1.9s
+   cold@50   first divergence    51 | opponent puppet fails   26 (first r94, within 50 rounds after divergence 20) | local winner B core_destroyed at 159 | 2.4s
+   lean@53   first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 104 | 2.1s
+senja     02428f79-a us B vs The Flotte Experience    server: winner B at 491
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 491 | 4.4s
+   cold@50   first divergence    51 | opponent puppet fails   77 (first r89, within 50 rounds after divergence 6) | local winner B core_destroyed at 151 | 2.2s
+   cold@100  first divergence   101 | opponent puppet fails    5 (first r191, within 50 rounds after divergence 0) | local winner B core_destroyed at 240 | 3.7s
+   lean@33   first divergence    53 | opponent puppet fails   27 (first r70, within 50 rounds after divergence 27) | local winner B core_destroyed at 84 | 1.3s
+senja     0ac0f720-e us A vs 5m                       server: winner A at 130
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 130 | 1.8s
+   cold@50   first divergence    51 | opponent puppet fails   66 (first r109, within 50 rounds after divergence 0) | local winner A core_destroyed at 187 | 2.5s
+   cold@100  first divergence   101 | opponent puppet fails   66 (first r109, within 50 rounds after divergence 66) | local winner A core_destroyed at 218 | 2.5s
+   lean@34   first divergence    53 | opponent puppet fails    5 (first r79, within 50 rounds after divergence 5) | local winner A core_destroyed at 84 | 1.6s
+senja     19430421-b us A vs Leviathan                server: winner A at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A titanium_collected at 1000 | 15.3s
+   cold@50   first divergence    51 | opponent puppet fails  187 (first r70, within 50 rounds after divergence 1) | local winner A titanium_collected at 1000 | 6.4s
+   cold@100  first divergence   101 | opponent puppet fails   41 (first r104, within 50 rounds after divergence 2) | local winner A titanium_collected at 1000 | 16.6s
+   lean@39   first divergence    50 | opponent puppet fails  134 (first r389, within 50 rounds after divergence 0) | local winner A titanium_collected at 1000 | 13.9s
+senja     1b38d886-b us A vs Pantheon                 server: winner B at 219
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B core_destroyed at 219 | 3.0s
+   cold@50   first divergence    51 | opponent puppet fails  158 (first r66, within 50 rounds after divergence 3) | local winner A core_destroyed at 279 | 3.7s
+   cold@100  first divergence   101 | opponent puppet fails   40 (first r156, within 50 rounds after divergence 0) | local winner A core_destroyed at 366 | 3.9s
+   lean@45   first divergence    56 | opponent puppet fails    2 (first r124, within 50 rounds after divergence 0) | local winner A core_destroyed at 158 | 2.3s
+senja     236b5b28-d us A vs 5m                       server: winner A at 166
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 166 | 1.7s
+   cold@50   first divergence    51 | opponent puppet fails  183 (first r108, within 50 rounds after divergence 0) | local winner A core_destroyed at 177 | 2.4s
+   cold@100  first divergence   101 | opponent puppet fails  189 (first r102, within 50 rounds after divergence 133) | local winner A core_destroyed at 215 | 2.2s
+   lean@39   first divergence    50 | opponent puppet fails   46 (first r92, within 50 rounds after divergence 12) | local winner A core_destroyed at 142 | 1.7s
+tjorn     02428f79-a us B vs The Flotte Experience    server: winner A at 110
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 110 | 1.9s
+   cold@50   first divergence    51 | opponent puppet fails   34 (first r82, within 50 rounds after divergence 19) | local winner A titanium_collected at 1000 | 4.6s
+   lean@40   first divergence    55 | opponent puppet fails   65 (first r65, within 50 rounds after divergence 57) | local winner B core_destroyed at 110 | 1.4s
+tjorn     19430421-b us A vs Leviathan                server: winner B at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 3.3s
+   cold@50   first divergence    51 | opponent puppet fails  173 (first r53, within 50 rounds after divergence 16) | local winner A core_destroyed at 221 | 2.7s
+   cold@100  first divergence   101 | opponent puppet fails  706 (first r116, within 50 rounds after divergence 22) | local winner B titanium_collected at 1000 | 4.7s
+   lean@44   first divergence    55 | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 3.6s
+tjorn     1b38d886-b us A vs Pantheon                 server: winner B at 1000
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner B titanium_collected at 1000 | 8.1s
+   cold@50   first divergence    51 | opponent puppet fails 2483 (first r82, within 50 rounds after divergence 8) | local winner A titanium_collected at 1000 | 5.5s
+   cold@100  first divergence   101 | opponent puppet fails 1200 (first r148, within 50 rounds after divergence 4) | local winner B titanium_collected at 1000 | 5.5s
+tjorn     236b5b28-d us A vs 5m                       server: winner A at 143
+   warm      first divergence  None | opponent puppet fails    0 (first rNone, within 50 rounds after divergence 0) | local winner A core_destroyed at 143 | 1.6s
+   cold@50   first divergence    51 | opponent puppet fails   76 (first r98, within 50 rounds after divergence 4) | local winner A core_destroyed at 227 | 2.0s
+   cold@100  first divergence   101 | opponent puppet fails   14 (first r132, within 50 rounds after divergence 14) | local winner A core_destroyed at 261 | 2.3s
+   lean@96   first divergence   100 | opponent puppet fails    7 (first r124, within 50 rounds after divergence 7) | local winner A core_destroyed at 131 | 1.6s

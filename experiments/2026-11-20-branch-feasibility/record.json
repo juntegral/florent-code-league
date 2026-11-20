@@ -1,0 +1,16 @@
+{
+ "what": "feasibility of re-creating a mid-game state locally (counterfactual branches); method A = puppets replaying both sides' recorded actions under the server seed",
+ "commands": [
+  "python3 -I experiments/2026-11-20-branch-feasibility/fidelity.py --per-map 5 > fidelity.txt",
+  "python3 -I experiments/2026-11-20-branch-feasibility/branch_demo.py > branch_demo.txt",
+  "python3 -I tools/replay/test_branch.py (5 tests OK)"
+ ],
+ "A_fidelity": "50/50 band and ladder games (10 maps, our versions 1, 3, 5, 6, 7, 16 opponents): local puppet-vs-puppet replay identical to the server replay in every round (team numbers, every entity's id/kind/tile/hp/facing, the store); 0 puppet failures after collapsing a spike's per-tile fire rows (fidelity.txt). Entity ids match too: the server seed drives the engine's id draws",
+ "warm": "27/27 version-5 games: bots/v4d/main.py from round 0 against the opponent's puppet reproduces the server game exactly (--tle 10)",
+ "cold": "puppet to R then a fresh bots/v4d Player per unit: diverges at R+1 in 51/51 runs; winner differs from the server in 19/51 -> cold start is an artifact, not a usable branch",
+ "lean": "warm switch flip at our server GO round (bots/v8 copy, lean on after R): 21 runs, 17 diverge from the server (median 13 rounds after R); 4 never diverge (lean changed nothing)",
+ "opponent_open_loop": "after divergence the opponent puppet's recorded actions start failing a median 24.5 rounds later (n 66); counts up to thousands over a game",
+ "cost": "script 0.0-1.0 s; one branch game 1.3-16.6 s (median 2.8 s) on one core, --tle 10; 4 in parallel",
+ "B": "no: the .map26 / replay Map message has width, height, rows, cores, symmetry, game mode, pit only (tools/mapgen/mapcodec.py docstring, tools/replay/schema.md)",
+ "C": "no: the engine exports only run_game(player_a, player_b, engine_root, map, replay, seed, tle, mark) (.venv/lib/python3.13/site-packages/fcode/commands/run.py:173); no state loading"
+}
