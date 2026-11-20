@@ -32,3 +32,8 @@ $ .venv/bin/fcode bots/_probe/spike_mine.py bots/v3/c_report.py maps/fano.map26 
   max_exec_us {'A': 1647, 'B': 623} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
 == repeats of the largest v4c turn above (dovre s2 against spike_mine_block, v4c seat B), run alone
 $ .venv/bin/fcode run bots/_probe/spike_mine_block.py bots/v4c/c_report.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (repeat 1)
+  max_exec_us {'A': 1579, 'B': 2095} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode run bots/_probe/spike_mine_block.py bots/v4c/c_report.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (repeat 2)
+  max_exec_us {'A': 2874, 'B': 1791} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode run bots/_probe/spike_mine_block.py bots/v4c/c_report.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (repeat 3)
+  max_exec_us {'A': 2887, 'B': 1757} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}

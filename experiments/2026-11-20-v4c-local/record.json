@@ -1,0 +1,75 @@
+{
+ "what": "v4c = v4b + C6 (caps on futile targets) + C3 (spike/launcher reach avoidance, ore closing, respawn guard), steps 2-3 of docs/strategy-v4.md section 3; WAR path only",
+ "bot": "bots/v4c (main.py both on; main_c6only.py, main_c3only.py: one change each via config c6.on / c3.on; c_report*.py / c_log*.py: same with stderr reports, dev only)",
+ "rules_used": {
+  "R-SPK-01": "reach = 8 neighbours, 12 to a bot: no standing, spawning there",
+  "R-SPK-02": "no enemy spike on my 4x4 core block: ring tiles reached only from Chebyshev 2 (respawn hold test)",
+  "R-SPK-03": "a building in reach is hit when no bot of mine stands on it: no conveyor/harvester/turret of mine there; ores in reach closed",
+  "R-LAU-02": "launcher picks up bots on its 8 neighbours: same blocked set (design C3 e)",
+  "R-MIN-02": "3 hits remove a mine: 4 hits and still there = repaired",
+  "R-GUN-01": "gunner line stops at the target: a skipped target leaves the gunner idle",
+  "R-SCALE-02": "need_ti for the sweep gate (C6 a)"
+ },
+ "commands": [
+  "sh experiments/2026-11-20-v4c-local/gates.sh b",
+  "sh experiments/2026-11-20-v4c-local/gates.sh b1",
+  "sh experiments/2026-11-20-v4c-local/gates.sh a",
+  "sh experiments/2026-11-20-v4c-local/gates.sh c",
+  "python3 -I experiments/2026-11-20-v4c-local/cpu_solo.py > experiments/2026-11-20-v4c-local/cpu_solo.txt (plus 3 repeats appended)",
+  "python3 -I experiments/2026-11-20-v4c-local/summarize.py > experiments/2026-11-20-v4c-local/gates.txt",
+  "python3 -I tools/upload_lint.py bots/v4c",
+  "python3 -I -B rules/lint_citations.py bots/v4c/*.py"
+ ],
+ "results": {
+  "b_threat_and_v3": {
+   "games_per_bot": 160,
+   "wins_v4c": 143,
+   "wins_v3": 143,
+   "paired_flips": "0 either way",
+   "spike_deaths_v4c": 32,
+   "spike_deaths_v3": 157,
+   "spawned_in_spike_reach_v4c": 0,
+   "spawned_in_spike_reach_v3": 92,
+   "ti200_median_v4c": 1070,
+   "ti200_median_v3": 1060,
+   "ti200_paired": "v4c higher 23, lower 31, equal 106",
+   "depart_median_v4c": 100,
+   "depart_median_v3": 106,
+   "depart_paired": "earlier 30, later 15, same 102, only v4c 4, only v3 1",
+   "per_opponent_and_map": "gates.txt"
+  },
+  "one_at_a_time": {
+   "c6only": "143/160, spike deaths 155, ti200 equal to v3 in 158/160",
+   "c3only": "143/160, spike deaths 32, ti200 higher 23 lower 30"
+  },
+  "ore_cost_c3_per_map": {
+   "dovre": "0.05 ores/game (0%)",
+   "fano": "1.10 (10%)",
+   "hallands": "0.50 (2%)",
+   "heimaey": "0.50 (2%)",
+   "lofoten": "1.50 (6%)",
+   "samso": "0.75 (3%)",
+   "senja": "0.30 (1%)",
+   "tjorn": "1.70 (9%)",
+   "note": "ores closed by spike reach + ores whose chain only the blocked tiles kept out of the length limit, once per game; share of the board's ores. ti200 median fano 525 vs v3 810, tjorn 640 vs 760"
+  },
+  "c6_effect": "no sweep target or mine was left as repaired in these 160 games (threat bots repair spikes, not conveyors or mines); gunner targets left 2; sweep turns held below need_ti 2504; builder attacks 1222 vs 1379 (v3), max hits on one tile 3 vs 6 (threat bots)",
+  "a_health": "20/20 pool games against the starter won; 536 v4c games: 0 tracebacks, 0 caught exceptions, 0 timed-out turns",
+  "c_eco": "24/24 games against v3 and v2 on oresund and inari, both seats, seeds 1-3: result JSON identical to v4b; oresund 25080 in all 12 seat/seed/opponent cells incl. starter",
+  "d_cpu_solo": "largest v4c turn alone 4335 us once (dovre s2 vs spike_mine_block), 1757-2095 us in 3 repeats; all other solo games <= 2801 us; no turn >= 5 ms for v4c alone"
+ },
+ "fixed_during_work": [
+  "C6 gunner/sweep cap compared HP across a destroyed and rebuilt target on the same tile (false 'repaired'): now keyed by entity id",
+  "C3 rebuilt the danger map and dropped paths every 10 rounds whenever any enemy turret was known, perturbing games with no spike: now only the blocked set ages, paths dropped only when it changes",
+  "a builder waited on an ore whose spike existed only in its stale memory: waits only while the spike is in its vision; reach of spikes unseen for 60 rounds ages out"
+ ],
+ "interpretations": [
+  "[추론] C6 a 'chain cut': an enemy conveyor is swept only when the harvester of mine beside it delivers to the core (target-local reading)",
+  "[추론] C3 d slow gap: one spawn per 25 rounds while >= 2 spike deaths of builders <= 20 rounds old fell in the last 100 rounds (the design gives no end)",
+  "C3 d detection: deaths seen by the core (builder in reach with HP <= 12 vanishes within r2 24 of the core) start the 20-round hold; deaths far away count only through a builder's 'hit by spike' report and its later heartbeat loss",
+  "C3 e: launcher neighbours are in the same blocked set as spike reach, chain tiles included (design text 'same set')",
+  "spike knowledge: core drops a reported spike after 200 rounds without a report or when it sees the tile; builders re-report every 100 rounds"
+ ],
+ "not_identity": "starter games: the starter is unseeded and on inari moves our numbers (v4b differs from its own earlier run); listed, not compared",
+ "limits_kept": "no maps/bank, no sealed maps, nothing committed, nothing sent to the server"
+}
