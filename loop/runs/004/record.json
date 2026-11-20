@@ -1,0 +1,55 @@
+{
+ "declaration_n": 4,
+ "result": {
+  "verdict": "기각",
+  "stage_of_verdict": "select",
+  "stages": [
+   {
+    "stage": "health",
+    "verdict": "pass",
+    "why": "",
+    "games": 30,
+    "flagged": 0,
+    "runs": 30,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null,
+    "rechecks": []
+   },
+   {
+    "stage": "select",
+    "verdict": "reject",
+    "why": "cluster mean of m -0.0141 <= 0 (d 0.133)",
+    "metric": "m",
+    "n_registered": 30,
+    "valid": 30,
+    "clusters": 15,
+    "mean": -0.014141620690183598,
+    "se": 0.01692378772919781,
+    "d_mean": 0.13333333333333333,
+    "d_se": 0.10312575156051294,
+    "m_mean": -0.014141620690183598,
+    "m_se": 0.01692378772919781,
+    "m_valid": 30,
+    "min_detectable": 0.047386605641753864,
+    "min_detectable_d": 0.2887521043694362,
+    "harness_verdict": "T",
+    "d_verdict": "T",
+    "m_verdict": "T",
+    "pos_clusters": 4,
+    "neg_clusters": 2,
+    "runs": 60,
+    "failed_pairs": 0
+   }
+  ],
+  "runs": 90,
+  "failed_pairs": 0,
+  "new_maps_ran": [],
+  "offswitch": {
+   "verdict": "skipped",
+   "why": "끈 스위치 점검 없음"
+  },
+  "health_rechecks": []
+ }
+}

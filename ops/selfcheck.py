@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""ops/selfcheck.py - mechanical self-check of the operation (ops/AUDIT.md). No language model, a few seconds.
+
+Usage:  python3 -I ops/selfcheck.py [--no-platform]      exit 0 = no anomaly, 1 = anomalies (printed one per line)
+
+Checks (each prints OK or ANOMALY with the evidence):
+  queue      ops/losses_pending.jsonl is drained by ops/process_losses.py (backlog size and age)
+  gaps       ops/gaps.jsonl and ops/loss_tags.jsonl were updated since the last loss was queued
+  git        both repos have no uncommitted or untracked paths, and nothing unpushed
+  active     the platform's active submission equals ops/state.json "expected_active" (set when the operator activates)
+  epoch      rules/epoch.py reports no change of fcode or the rulebook
+  protect    loop/protect.py check has no violation
+  loop       loop/STATUS.md is not halted
+  channel    the newest R entry of judgment-node-tree RESEARCH-CHANNEL.md is acknowledged by a later main-session entry
+  ladder     every ladder series we lost since our active version went up has a line in ops/loss_tags.jsonl
+  confirm    every decision line marked "확인 대기" in docs/decisions.md has a matching "확인 끝" line
+Standard library only."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("OPS_ROOT") or os.path.dirname(HERE)
+JNT = os.environ.get("JNT_ROOT") or os.path.join(os.path.dirname(ROOT), "judgment-node-tree")
+QUEUE_MAX = 40            # design value: more pending losses than this is a backlog
+QUEUE_AGE_H = 2.0         # design value: a pending loss older than this (hours) is a backlog
+
+
+def p(*a):
+    return os.path.join(ROOT, *a)
+
+
+def read_jsonl(path):
+    out = []
+    if os.path.isfile(path):
+        for line in open(path):
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+    return out
+
+
+def mtime(path):
+    return os.path.getmtime(path) if os.path.exists(path) else 0.0
+
+
+def sh(cmd, cwd):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=120)
+    return r.returncode, (r.stdout + r.stderr).rstrip()
+
+
+def parse_t(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def check_queue():
+    rows = read_jsonl(p("ops", "losses_pending.jsonl"))
+    done = {(r.get("match_id"), r.get("game")) for r in read_jsonl(p("ops", "loss_tags.jsonl"))}
+    open_rows = [r for r in rows if (r.get("match_id"), r.get("game")) not in done]
+    if not open_rows:
+        return []
+    ages = []
+    for r in open_rows:
+        t = r.get("completed_at") or r.get("queued_at")
+        if t:
+            try:
+                ages.append((datetime.now(timezone.utc) - parse_t(t)).total_seconds() / 3600.0)
+            except ValueError:
+                pass
+    oldest = max(ages) if ages else None
+    if len(open_rows) > QUEUE_MAX or (oldest is not None and oldest > QUEUE_AGE_H):
+        return ["queue: %d lost games not tagged (oldest %.1f h); run python3 -I ops/process_losses.py" % (
+            len(open_rows), oldest if oldest is not None else -1)]
+    return []
+
+
+def check_gaps():
+    q, tags, gaps = mtime(p("ops", "losses_pending.jsonl")), mtime(p("ops", "loss_tags.jsonl")), mtime(p("ops", "gaps.jsonl"))
+    if q and q > max(tags, gaps) + 2 * 3600:
+        return ["gaps: losses were queued %.1f h after the last tag or gap update" % ((q - max(tags, gaps)) / 3600.0)]
+    return []
+
+
+def check_git():
+    out = []
+    for repo in (ROOT, JNT):
+        if not os.path.isdir(os.path.join(repo, ".git")):
+            continue
+        rc, s = sh(["git", "status", "--porcelain"], repo)
+        if s:
+            out.append("git: %s has %d uncommitted or untracked path(s), e.g. %s" % (
+                os.path.basename(repo), len(s.splitlines()), s.splitlines()[0][3:]))
+        rc, s = sh(["git", "log", "--oneline", "@{u}..HEAD"], repo)
+        if rc == 0 and s:
+            out.append("git: %s has %d unpushed commit(s)" % (os.path.basename(repo), len(s.splitlines())))
+    return out
+
+
+def check_active(platform):
+    if not platform:
+        return []
+    want = (json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}).get("expected_active")
+    rc, s = sh([p(".venv", "bin", "fcode"), "submission", "list", "--json"], ROOT)
+    if rc != 0:
+        return ["active: cannot read the submission list (%s)" % s[:120]]
+    act = [x.get("version") for x in json.loads(s) if x.get("isActive")]
+    if want is None:
+        return ["active: ops/state.json has no expected_active (platform active is %s)" % act]
+    if act != [want]:
+        return ["active: platform active %s but expected_active is %s" % (act, want)]
+    return []
+
+
+def check_epoch():
+    rc, s = sh([sys.executable, "-I", p("rules", "epoch.py")], ROOT)
+    return [] if "unchanged" in s else ["epoch: %s" % s.splitlines()[-1] if s else "epoch: no output"]
+
+
+def check_protect():
+    rc, s = sh([sys.executable, "-I", p("loop", "protect.py"), "check"], ROOT)
+    return [] if rc == 0 else ["protect: %s" % s.splitlines()[-1]]
+
+
+def check_loop():
+    s = open(p("loop", "STATUS.md")).read() if os.path.isfile(p("loop", "STATUS.md")) else ""
+    m = re.search(r"멈춤:\s*(.+)", s)
+    return [] if (m and m.group(1).strip().startswith("없음")) else ["loop: STATUS.md says halted: %s" % (m.group(1) if m else "?")]
+
+
+def check_channel():
+    path = os.path.join(JNT, "RESEARCH-CHANNEL.md")
+    if not os.path.isfile(path):
+        return []
+    s = open(path).read()
+    rs = [m.start() for m in re.finditer(r"^### R-\d+", s, re.M)]
+    acks = [m.start() for m in re.finditer(r"^### M-\d+ 받음|^### M-\d+ .*\(메인 세션", s, re.M)]
+    if rs and (not acks or max(acks) < max(rs)):
+        last = re.findall(r"^### (R-\d+)", s, re.M)[-1]
+        return ["channel: %s has no later main-session acknowledgement" % last]
+    return []
+
+
+def check_ladder():
+    st = json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}
+    since = st.get("expected_active_since")
+    tagged = {r.get("match_id") for r in read_jsonl(p("ops", "loss_tags.jsonl"))}
+    miss = [r for r in read_jsonl(p("ops", "results.jsonl"))
+            if r.get("kind") == "ladder" and not r.get("won") and (since is None or r.get("completed_at", "") >= since)
+            and r.get("match_id") not in tagged]
+    return ["ladder: %d lost ladder series without loss tags, e.g. %s vs %s" % (
+        len(miss), miss[0]["match_id"][:8], miss[0]["opponent"]["team_name"])] if miss else []
+
+
+def check_confirm():
+    s = open(p("docs", "decisions.md")).read() if os.path.isfile(p("docs", "decisions.md")) else ""
+    waits = re.findall(r"확인 대기\s*\[([^\]]+)\]", s)
+    ends = set(re.findall(r"확인 끝\s*\[([^\]]+)\]", s))
+    return ["confirm: pending confirmation [%s] has no '확인 끝 [%s]' line" % (w, w) for w in waits if w not in ends]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--no-platform", action="store_true")
+    a = ap.parse_args()
+    checks = [("queue", check_queue), ("gaps", check_gaps), ("git", check_git), ("active", lambda: check_active(not a.no_platform)),
+              ("epoch", check_epoch), ("protect", check_protect), ("loop", check_loop), ("channel", check_channel),
+              ("ladder", check_ladder), ("confirm", check_confirm)]
+    bad = []
+    for name, fn in checks:
+        try:
+            r = fn()
+        except Exception as e:  # noqa: BLE001  (one broken check must not hide the others)
+            r = ["%s: check failed: %s" % (name, e)]
+        print(("ANOMALY " + "\nANOMALY ".join(r)) if r else "OK      %s" % name)
+        bad += r
+    print("selfcheck: %d anomal%s at %s" % (len(bad), "y" if len(bad) == 1 else "ies", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

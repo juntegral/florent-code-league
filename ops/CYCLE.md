@@ -3,6 +3,7 @@
 예약 작업이 깨우면 이것을 위에서부터 한다. 할 일이 없으면 4로 건너뛰고 짧게 끝낸다.
 
 1. **동기화.** 두 레포 `git pull`. `python3 -I rules/epoch.py`: fcode 판이나 규칙 문서가 바뀌었으면 `python3 -I rules/run_probes.py`를 돌리고(실패가 있으면 그 규칙에 기대는 결정을 멈춘다), `doc:N` 인용을 `python3 -I rules/lint_citations.py`로 다시 본다. `OPERATOR.md`의 허가 수준과 새 의견을 읽고 `OPERATOR-LOG.md`에 답한다. `juntegral/judgment-node-tree`의 `RESEARCH-CHANNEL.md`에서 새 R 항목을 본다.
+1½. **기계 점검.** `python3 -I ops/selfcheck.py`. 이상이 있으면 `ops/AUDIT.md`대로 감사 에이전트를 띄우고, 이상부터 처리한다.
 2. **정보.** `python3 -I ops/intel.py` (래더 표, 우리 경기, 상위 팀 경기, 리플레이 받기·해독·특징, 상대 서류). 채점용 맵의 판은 받지 않는다.
 3. **카드.** `docs/operations-v1.md` 6절의 고르는 규칙대로 둘까지:
    - 진 판이 새로 있으면 해부(`tools/replay/dissect.py`)하고 격차 장부(`ops/gaps.jsonl`)를 고친다.
