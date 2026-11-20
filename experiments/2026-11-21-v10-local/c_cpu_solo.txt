@@ -1,0 +1,28 @@
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v10/c_report.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 28x28
+  A bots/_probe/spike_raider.py  max_us  4756 at (702, 'builder_bot') | without first turns  4756 at (702, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v10/c_report.py         max_us  1106 at (149, 'builder_bot') | without first turns  1106 at (149, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/_probe/siege_drain.py bots/v10/c_report_all.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 16x16
+  A bots/_probe/siege_drain.py   max_us   679 at (71, 'builder_bot') | without first turns   679 at (71, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v10/c_report_all.py     max_us   662 at (44, 'builder_bot') | without first turns   588 at (63, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/_probe/spike_mine.py bots/v10/c_report.py maps/heimaey.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 26x20
+  A bots/_probe/spike_mine.py    max_us   886 at (84, 'builder_bot') | without first turns   886 at (84, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v10/c_report.py         max_us  1097 at (205, 'builder_bot') | without first turns   764 at (250, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/v10/c_report_flow.py bots/_probe/spike_raider.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 16x16
+  A bots/v10/c_report_flow.py    max_us  1083 at (757, 'builder_bot') | without first turns   685 at (616, 'core') | turns >= 5 ms 0 | tle 0
+  B bots/_probe/spike_raider.py  max_us   730 at (712, 'builder_bot') | without first turns   730 at (712, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/_probe/spike_mine.py bots/v10/c_report.py maps/tjorn.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 22x18
+  A bots/_probe/spike_mine.py    max_us   899 at (208, 'builder_bot') | without first turns   899 at (208, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v10/c_report.py         max_us   825 at (126, 'builder_bot') | without first turns   791 at (152, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/_probe/entrance_blocker.py bots/v10/c_report.py maps/tjorn.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 22x18
+  A bots/_probe/entrance_blocker.py max_us   642 at (34, 'builder_bot') | without first turns   642 at (34, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v10/c_report.py         max_us   871 at (40, 'builder_bot') | without first turns   725 at (99, 'builder_bot') | turns >= 5 ms 0 | tle 0
+$ .venv/bin/fcode bots/v10/c_report_all.py bots/v4d/c_report.py maps/inari.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  map 44x24
+  A bots/v10/c_report_all.py     max_us  1785 at (33, 'builder_bot') | without first turns  1785 at (33, 'builder_bot') | turns >= 5 ms 0 | tle 0
+  B bots/v4d/c_report.py         max_us  1060 at (250, 'builder_bot') | without first turns   452 at (89, 'builder_bot') | turns >= 5 ms 0 | tle 0
