@@ -34,8 +34,8 @@ for mp in ("lofoten", "fano"):
 with tempfile.TemporaryDirectory() as tmp:
     for a, b, mp, seed in pick:
         for who in ("v6", "v4d"):
-            aa = a.replace("bots/v6/", "bots/v4d/") if who == "v4d" else a
-            bb = b.replace("bots/v6/", "bots/v4d/") if who == "v4d" else b
+            aa = a.replace("bots/v6/c_report.py", "bots/v4d/c_report_off.py") if who == "v4d" else a
+            bb = b.replace("bots/v6/c_report.py", "bots/v4d/c_report_off.py") if who == "v4d" else b
             rp = os.path.join(tmp, "r.replay26")
             cmd = [os.path.join(ROOT, ".venv", "bin", "fcode"), "run", aa, bb, "maps/%s.map26" % mp, "--seed", str(seed),
                    "--tle", "10", "--json", "--mark", "0", "--replay", rp]
