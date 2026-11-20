@@ -1,0 +1,389 @@
+{
+ "declaration_n": 7,
+ "result": {
+  "verdict": "통과",
+  "stage_of_verdict": null,
+  "stages": [
+   {
+    "stage": "health",
+    "verdict": "pass",
+    "why": "",
+    "games": 30,
+    "flagged": 0,
+    "runs": 30,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null,
+    "rechecks": []
+   },
+   {
+    "stage": "select",
+    "mode": "target",
+    "target": "bots/_probe/spike_raider.py",
+    "metric": "delta_m",
+    "n_registered": 30,
+    "valid": 30,
+    "clusters": 15,
+    "mean": 0.24118709140062275,
+    "se": 0.0749929272985707,
+    "d_mean": 0.5333333333333333,
+    "d_se": 0.1790628159710778,
+    "m_mean": 0.24118709140062275,
+    "m_se": 0.0749929272985707,
+    "min_detectable": 0.20998019643599794,
+    "min_detectable_d": 0.5013758847190177,
+    "cand_vs_target": {
+     "d_mean": 0.7,
+     "m_mean": 0.33724867401092157
+    },
+    "champ_vs_target": {
+     "d_mean": 0.16666666666666666,
+     "m_mean": 0.09606158261029879
+    },
+    "per_map_delta": {
+     "bank/b084_rot_27x27": {
+      "dm": 0.010162477062270192,
+      "dd": -0.5
+     },
+     "bank/b088_mx_28x28": {
+      "dm": 0.5190452453987731,
+      "dd": 1.0
+     },
+     "bank/b123_rot_30x24_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b144_mx_20x14_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b172_mx_36x36_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b175_my_30x30": {
+      "dm": 0.24249764336200502,
+      "dd": 0.5
+     },
+     "bank/b207_rot_30x30": {
+      "dm": 0.4812083928541339,
+      "dd": 1.0
+     },
+     "bank/b241_rot_10x10": {
+      "dm": 0.6291587189632941,
+      "dd": 1.5
+     },
+     "bank/b287_mx_28x24": {
+      "dm": 0.3976069273863391,
+      "dd": 1.0
+     },
+     "bank/b298_rot_48x32": {
+      "dm": 0.21691744001373547,
+      "dd": 1.0
+     },
+     "dovre": {
+      "dm": 0.0013818087359536713,
+      "dd": 0.0
+     },
+     "fano": {
+      "dm": 0.924729552238355,
+      "dd": 2.0
+     },
+     "hallands": {
+      "dm": 0.19391844972050976,
+      "dd": 0.5
+     },
+     "oresund": {
+      "dm": 0.0011797152739720929,
+      "dd": 0.0
+     },
+     "senja": {
+      "dm": 0.0,
+      "dd": 0.0
+     }
+    },
+    "runs": 120,
+    "failed_pairs": 0,
+    "verdict": "pass",
+    "why": "cluster mean of delta m 0.2412 > 0 vs target (delta d 0.533)"
+   },
+   {
+    "stage": "champion_guard",
+    "verdict": "pass",
+    "why": "cluster mean of d 0.133 not below -2 SE (SE 0.077) against the champion",
+    "metric": "d",
+    "n_registered": 30,
+    "valid": 30,
+    "clusters": 15,
+    "mean": 0.13333333333333333,
+    "se": 0.07663560447348135,
+    "d_mean": 0.13333333333333333,
+    "d_se": 0.07663560447348135,
+    "m_mean": 0.02791734740044336,
+    "m_se": 0.019369544907822618,
+    "m_valid": 30,
+    "min_detectable": 0.05423472574190333,
+    "min_detectable_d": 0.21457969252574777,
+    "harness_verdict": "T",
+    "d_verdict": "T",
+    "m_verdict": "T",
+    "pos_clusters": 3,
+    "neg_clusters": 0,
+    "runs": 60,
+    "failed_pairs": 0
+   },
+   {
+    "stage": "confirm_new",
+    "mode": "target",
+    "target": "bots/_probe/spike_raider.py",
+    "metric": "delta_m",
+    "n_registered": 24,
+    "valid": 24,
+    "clusters": 12,
+    "mean": 0.2713972372342068,
+    "se": 0.09054027829741493,
+    "d_mean": 0.5833333333333334,
+    "d_se": 0.19299604852813634,
+    "m_mean": 0.2713972372342068,
+    "m_se": 0.09054027829741493,
+    "min_detectable": 0.2535127792327618,
+    "min_detectable_d": 0.5403889358787817,
+    "cand_vs_target": {
+     "d_mean": 0.75,
+     "m_mean": 0.28378780235952544
+    },
+    "champ_vs_target": {
+     "d_mean": 0.16666666666666666,
+     "m_mean": 0.012390565125318706
+    },
+    "per_map_delta": {
+     "bank/b079_mx_44x28_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b093_rot_26x20": {
+      "dm": 0.3313935968899379,
+      "dd": 0.5
+     },
+     "bank/b147_rot_16x16": {
+      "dm": 0.6378744376694159,
+      "dd": 1.5
+     },
+     "bank/b15_mx_26x18": {
+      "dm": 0.49372475393980764,
+      "dd": 1.0
+     },
+     "bank/b184_rot_26x24_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b19_rot_28x22": {
+      "dm": 0.3005154067992047,
+      "dd": 1.0
+     },
+     "bank/b216_rot_26x20_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b266_rot_22x18_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b282_my_24x18_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     },
+     "bank/b38_my_24x24": {
+      "dm": 0.7581012685944735,
+      "dd": 1.5
+     },
+     "bank/b47_mx_14x14": {
+      "dm": 0.7351573829176414,
+      "dd": 1.5
+     },
+     "bank/b57_my_28x28_isl": {
+      "dm": 0.0,
+      "dd": 0.0
+     }
+    },
+    "runs": 96,
+    "failed_pairs": 0,
+    "verdict": "pass",
+    "why": "cluster mean of delta m 0.2714 > 2 SE (SE 0.0905) and delta d 0.583 >= 0 vs target"
+   },
+   {
+    "stage": "confirm_pool",
+    "mode": "target",
+    "target": "bots/_probe/spike_raider.py",
+    "metric": "delta_d",
+    "n_registered": 10,
+    "valid": 10,
+    "clusters": 5,
+    "mean": 0.2809579192828583,
+    "se": 0.12367217847033708,
+    "d_mean": 0.6,
+    "d_se": 0.24494897427831783,
+    "m_mean": 0.2809579192828583,
+    "m_se": 0.12367217847033708,
+    "min_detectable": 0.3462820997169438,
+    "min_detectable_d": 0.6858571279792899,
+    "cand_vs_target": {
+     "d_mean": 0.8,
+     "m_mean": 0.3854452835183343
+    },
+    "champ_vs_target": {
+     "d_mean": 0.2,
+     "m_mean": 0.10448736423547603
+    },
+    "per_map_delta": {
+     "heimaey": {
+      "dm": 0.5040202238836831,
+      "dd": 1.0
+     },
+     "inari": {
+      "dm": 0.00042483381839458767,
+      "dd": 0.0
+     },
+     "lofoten": {
+      "dm": 0.46057937181663844,
+      "dd": 1.0
+     },
+     "samso": {
+      "dm": -0.04252577319587625,
+      "dd": 0.0
+     },
+     "tjorn": {
+      "dm": 0.4822909400914516,
+      "dd": 1.0
+     }
+    },
+    "runs": 40,
+    "failed_pairs": 0,
+    "verdict": "pass",
+    "why": "cluster mean of delta d 0.600 >= 0 vs target (delta m 0.2810)"
+   },
+   {
+    "stage": "gauntlet",
+    "verdict": "pass",
+    "why": "starter: pass diff mean 0.000, SE 0.000 over 15 maps; rush: pass diff mean 0.000, SE 0.000 over 15 maps; rush6: pass diff mean 0.000, SE 0.000 over 15 maps; prev_v1: pass diff mean 0.000, SE 0.000 over 15 maps; early_sentinel: pass diff mean 0.067, SE 0.067 over 15 maps; spike_mine: pass diff mean 0.000, SE 0.000 over 15 maps; prev_v2: pass diff mean 0.067, SE 0.067 over 15 maps; spike_raider: pass diff mean 0.533, SE 0.236 over 15 maps",
+    "per_opponent": [
+     {
+      "opponent": "starter",
+      "verdict": "pass",
+      "why": "diff mean 0.000, SE 0.000 over 15 maps",
+      "diff_mean": 0.0,
+      "se": 0.0,
+      "maps": 15,
+      "min_detectable": 0.0,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     },
+     {
+      "opponent": "rush",
+      "verdict": "pass",
+      "why": "diff mean 0.000, SE 0.000 over 15 maps",
+      "diff_mean": 0.0,
+      "se": 0.0,
+      "maps": 15,
+      "min_detectable": 0.0,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     },
+     {
+      "opponent": "rush6",
+      "verdict": "pass",
+      "why": "diff mean 0.000, SE 0.000 over 15 maps",
+      "diff_mean": 0.0,
+      "se": 0.0,
+      "maps": 15,
+      "min_detectable": 0.0,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     },
+     {
+      "opponent": "prev_v1",
+      "verdict": "pass",
+      "why": "diff mean 0.000, SE 0.000 over 15 maps",
+      "diff_mean": 0.0,
+      "se": 0.0,
+      "maps": 15,
+      "min_detectable": 0.0,
+      "cand_mean": 0.9333333333333333,
+      "champ_mean": 0.9333333333333333
+     },
+     {
+      "opponent": "early_sentinel",
+      "verdict": "pass",
+      "why": "diff mean 0.067, SE 0.067 over 15 maps",
+      "diff_mean": 0.06666666666666667,
+      "se": 0.06666666666666665,
+      "maps": 15,
+      "min_detectable": 0.18666666666666662,
+      "cand_mean": 0.9333333333333333,
+      "champ_mean": 0.8666666666666667
+     },
+     {
+      "opponent": "spike_mine",
+      "verdict": "pass",
+      "why": "diff mean 0.000, SE 0.000 over 15 maps",
+      "diff_mean": 0.0,
+      "se": 0.0,
+      "maps": 15,
+      "min_detectable": 0.0,
+      "cand_mean": 1.0,
+      "champ_mean": 1.0
+     },
+     {
+      "opponent": "prev_v2",
+      "verdict": "pass",
+      "why": "diff mean 0.067, SE 0.067 over 15 maps",
+      "diff_mean": 0.06666666666666667,
+      "se": 0.06666666666666665,
+      "maps": 15,
+      "min_detectable": 0.18666666666666662,
+      "cand_mean": 0.8,
+      "champ_mean": 0.7333333333333333
+     },
+     {
+      "opponent": "spike_raider",
+      "verdict": "pass",
+      "why": "diff mean 0.533, SE 0.236 over 15 maps",
+      "diff_mean": 0.5333333333333333,
+      "se": 0.23637473611411153,
+      "maps": 15,
+      "min_detectable": 0.6618492611195123,
+      "cand_mean": 0.6,
+      "champ_mean": 0.06666666666666667
+     }
+    ],
+    "runs": 480,
+    "failed_pairs": 0,
+    "mean": null,
+    "se": null,
+    "min_detectable": null
+   }
+  ],
+  "runs": 826,
+  "failed_pairs": 0,
+  "new_maps_ran": [
+   "bank/b093_rot_26x20",
+   "bank/b184_rot_26x24_isl",
+   "bank/b079_mx_44x28_isl",
+   "bank/b19_rot_28x22",
+   "bank/b216_rot_26x20_isl",
+   "bank/b15_mx_26x18",
+   "bank/b38_my_24x24",
+   "bank/b266_rot_22x18_isl",
+   "bank/b282_my_24x18_isl",
+   "bank/b57_my_28x28_isl",
+   "bank/b47_mx_14x14",
+   "bank/b147_rot_16x16"
+  ],
+  "offswitch": {
+   "verdict": "skipped",
+   "why": "끈 스위치 점검 없음"
+  },
+  "health_rechecks": []
+ }
+}

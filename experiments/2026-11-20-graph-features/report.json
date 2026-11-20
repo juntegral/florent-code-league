@@ -1,0 +1,1551 @@
+{
+ "rule": "(fixed, no sampling): every eligible game, ordered by sha256(key).\n  losses: every line of ops/loss_tags.jsonl whose text has no \"skipped\", our_version in {1,2,3};\n  wins:   every game in ops/cache/match_info/*.json where our team (ops/config.json our_team_id) is a side,\n          our version (teamAVersion/teamBVersion) in {1,2,3}, winnerSide == our side.\n  Both: map not in the sealed scoring split (harness/pool_split.json \"score\"), match not in ops/challenges.jsonl\n  set top5_holdout, not (map in lofoten/samso/inari and opponent in the top five), replay file exists, and\n  graphfeat.refuse_holdout passes. Sealed-map games are dropped from match_info metadata before any replay is opened.",
+ "n_selected": {
+  "loss": 214,
+  "win": 241
+ },
+ "n_computed": {
+  "loss": 12,
+  "win": 10
+ },
+ "ss_round_mismatch": [],
+ "a": {
+  "top3_spike": {
+   "happens": 5,
+   "of": 6,
+   "by_r200": 5,
+   "before_tag": 2,
+   "lead_tag": {
+    "n": 5,
+    "min": -113,
+    "q1": -72.0,
+    "median": -26.0,
+    "q3": 4.0,
+    "max": 9
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 3,
+    "0": 0,
+    "1-9": 2,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 4,
+    "q1": 4.0,
+    "median": 4.0,
+    "q3": 4.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "any_cut_spike": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 5,
+   "lead_tag": {
+    "n": 6,
+    "min": -72,
+    "q1": 1.8,
+    "median": 4.5,
+    "q3": 8.0,
+    "max": 9
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 5,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 4,
+    "q1": 4.0,
+    "median": 4.0,
+    "q3": 4.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "half_cut_weight_spike": {
+   "happens": 4,
+   "of": 6,
+   "by_r200": 4,
+   "before_tag": 2,
+   "lead_tag": {
+    "n": 4,
+    "min": -113,
+    "q1": -47.8,
+    "median": -11.0,
+    "q3": 4.2,
+    "max": 5
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 2,
+    "0": 0,
+    "1-9": 2,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 1,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "ring_spike": {
+   "happens": 5,
+   "of": 6,
+   "by_r200": 5,
+   "before_tag": 3,
+   "lead_tag": {
+    "n": 5,
+    "min": -101,
+    "q1": -1.0,
+    "median": 1.0,
+    "q3": 5.0,
+    "max": 5
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 2,
+    "0": 0,
+    "1-9": 3,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 1,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "cut_turret": {
+   "happens": 0,
+   "of": 6,
+   "by_r200": 0,
+   "before_tag": 0,
+   "lead_tag": null,
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 0,
+   "lead_diss": null,
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "conn_drop2": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 0,
+   "lead_tag": {
+    "n": 6,
+    "min": -77,
+    "q1": -62.5,
+    "median": -40.0,
+    "q3": -19.0,
+    "max": 0
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 5,
+    "0": 1,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": -20,
+    "q1": -20.0,
+    "median": -20.0,
+    "q3": -20.0,
+    "max": -20
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "share_below_0.4": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 1,
+   "lead_tag": {
+    "n": 6,
+    "min": -98,
+    "q1": -55.8,
+    "median": -34.0,
+    "q3": -6.2,
+    "max": 14
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 5,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 1,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": -6,
+    "q1": -6.0,
+    "median": -6.0,
+    "q3": -6.0,
+    "max": -6
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_touch": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 6,
+   "lead_tag": {
+    "n": 6,
+    "min": 3,
+    "q1": 5.0,
+    "median": 7.0,
+    "q3": 9.0,
+    "max": 11
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 5,
+    "10-19": 1,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 4,
+    "q1": 4.0,
+    "median": 4.0,
+    "q3": 4.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_cheb2": {
+   "happens": 5,
+   "of": 6,
+   "by_r200": 5,
+   "before_tag": 3,
+   "lead_tag": {
+    "n": 5,
+    "min": -101,
+    "q1": -1.0,
+    "median": 1.0,
+    "q3": 5.0,
+    "max": 5
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 2,
+    "0": 0,
+    "1-9": 3,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 1,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_cheb4": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 5,
+   "lead_tag": {
+    "n": 6,
+    "min": -9,
+    "q1": 3.5,
+    "median": 7.0,
+    "q3": 9.0,
+    "max": 11
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 4,
+    "10-19": 1,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 4,
+    "q1": 4.0,
+    "median": 4.0,
+    "q3": 4.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_any": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 6,
+   "lead_tag": {
+    "n": 6,
+    "min": 3,
+    "q1": 9.0,
+    "median": 10.0,
+    "q3": 14.8,
+    "max": 21
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 3,
+    "10-19": 2,
+    "20-49": 1,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": 4,
+    "q1": 4.0,
+    "median": 4.0,
+    "q3": 4.0,
+    "max": 4
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 0,
+    "0": 0,
+    "1-9": 1,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_kill1": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 3,
+   "lead_tag": {
+    "n": 6,
+    "min": 0,
+    "q1": 0.0,
+    "median": 2.0,
+    "q3": 4.0,
+    "max": 6
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 3,
+    "1-9": 3,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": -1,
+    "q1": -1.0,
+    "median": -1.0,
+    "q3": -1.0,
+    "max": -1
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "spike_kill3": {
+   "happens": 6,
+   "of": 6,
+   "by_r200": 6,
+   "before_tag": 0,
+   "lead_tag": {
+    "n": 6,
+    "min": 0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0
+   },
+   "lead_tag_bins": {
+    "<0 (after)": 0,
+    "0": 6,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   },
+   "diss_games": 1,
+   "diss_happens": 1,
+   "lead_diss": {
+    "n": 1,
+    "min": -5,
+    "q1": -5.0,
+    "median": -5.0,
+    "q3": -5.0,
+    "max": -5
+   },
+   "lead_diss_bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 0,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  }
+ },
+ "b": {
+  "top3_spike": {
+   "all": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.333,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.333,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "any_cut_spike": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 5,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.833,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 5,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.833,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "half_cut_weight_spike": {
+   "all": {
+    "ss": [
+     4,
+     6
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     1,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 0.667,
+    "recall_before_tag": 0.333,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     4,
+     6
+    ],
+    "ss_before_tag": 2,
+    "other_loss": [
+     1,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 0.667,
+    "recall_before_tag": 0.333,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "ring_spike": {
+   "all": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "cut_turret": {
+   "all": {
+    "ss": [
+     0,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     1,
+     6
+    ],
+    "win": [
+     1,
+     10
+    ],
+    "win_ever": 1,
+    "recall": 0.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.5,
+    "win_rate_of_event": 0.1
+   },
+   "top5": {
+    "ss": [
+     0,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 0.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     1,
+     2
+    ],
+    "win": [
+     1,
+     8
+    ],
+    "win_ever": 1,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.5,
+    "win_rate_of_event": 0.125
+   }
+  },
+  "conn_drop2": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     3,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 1,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     1,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 1,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "share_below_0.4": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 1,
+    "other_loss": [
+     4,
+     6
+    ],
+    "win": [
+     2,
+     10
+    ],
+    "win_ever": 2,
+    "recall": 1.0,
+    "recall_before_tag": 0.167,
+    "precision_ss_vs_win": 0.75,
+    "precision_loss_vs_win": 0.833,
+    "win_rate_of_event": 0.2
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 1,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.167,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     2,
+     2
+    ],
+    "win": [
+     2,
+     8
+    ],
+    "win_ever": 2,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": 0.0,
+    "precision_loss_vs_win": 0.5,
+    "win_rate_of_event": 0.25
+   }
+  },
+  "spike_touch": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 6,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 6,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_cheb2": {
+   "all": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     5,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 0.833,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_cheb4": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 5,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.833,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 5,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.833,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_any": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 6,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 6,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 1.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_kill1": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 3,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.5,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  },
+  "spike_kill3": {
+   "all": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     2,
+     6
+    ],
+    "win": [
+     0,
+     10
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "top5": {
+    "ss": [
+     6,
+     6
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     2,
+     4
+    ],
+    "win": [
+     0,
+     2
+    ],
+    "win_ever": 0,
+    "recall": 1.0,
+    "recall_before_tag": 0.0,
+    "precision_ss_vs_win": 1.0,
+    "precision_loss_vs_win": 1.0,
+    "win_rate_of_event": 0.0
+   },
+   "not_top5": {
+    "ss": [
+     0,
+     0
+    ],
+    "ss_before_tag": 0,
+    "other_loss": [
+     0,
+     2
+    ],
+    "win": [
+     0,
+     8
+    ],
+    "win_ever": 0,
+    "recall": null,
+    "recall_before_tag": null,
+    "precision_ss_vs_win": null,
+    "precision_loss_vs_win": null,
+    "win_rate_of_event": 0.0
+   }
+  }
+ },
+ "c": [
+  {
+   "key": "62c8f982-fb60-4ade-b958-3c0edc2562a1_2",
+   "team": "Merch",
+   "map": "oresund",
+   "diss_round": null,
+   "tags": [
+    "ECONOMY_RACE"
+   ],
+   "ss_round": null,
+   "top3_spike": null,
+   "any_cut_spike": null,
+   "spike_touch": null,
+   "spike_kill1": null,
+   "first_drop": null,
+   "conn_drop2": null,
+   "share_below_0.4": null,
+   "them_conn_lead2": 12,
+   "cut_turret": null,
+   "differs": [
+    "economy map: graph them_conn_lead2 r12"
+   ]
+  },
+  {
+   "key": "675ed986-e783-4331-80db-4a368e51c8e8_7",
+   "team": "AD",
+   "map": "heimaey",
+   "diss_round": 25,
+   "tags": [
+    "CORE_RUSHED",
+    "SPIKE_STRANGLE",
+    "NO_STRIKE"
+   ],
+   "ss_round": 30,
+   "top3_spike": 21,
+   "any_cut_spike": 21,
+   "spike_touch": 21,
+   "spike_kill1": 26,
+   "first_drop": {
+    "round": 26,
+    "cause": "spike",
+    "from": 2,
+    "to": 1,
+    "gone": [
+     {
+      "x": 17,
+      "y": 17,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     },
+     {
+      "x": 18,
+      "y": 17,
+      "kind": "conveyor",
+      "cover": [
+       "spike"
+      ],
+      "enemy_builder_adjacent": false
+     }
+    ]
+   },
+   "conn_drop2": {
+    "round": 45,
+    "causes_up_to": [
+     "spike"
+    ]
+   },
+   "share_below_0.4": 31,
+   "them_conn_lead2": 45,
+   "cut_turret": null,
+   "differs": []
+  }
+ ],
+ "first_drop_cause": {
+  "SS": {
+   "spike": 6
+  },
+  "other_loss": {
+   "none_by_r200": 3,
+   "builder": 1,
+   "spike": 2
+  },
+  "win": {
+   "none_by_r200": 10
+  }
+ },
+ "d": {
+  "spike_touch_but_no_cut_covered_by_r200": {
+   "loss": 0,
+   "win": 0
+  },
+  "non_ss_losses_with_spike_cut_drop": [
+   {
+    "key": "5eb2752e-6cf7-4912-8d24-e1287f4edd23_4",
+    "map": "dovre",
+    "opp": "we eat rocks",
+    "v": 1,
+    "tags": [
+     "CORE_RUSHED"
+    ],
+    "any_cut_spike": 119,
+    "first_spike_drop": 124,
+    "spike_kills_200": 13,
+    "ti200": [
+     860,
+     1150
+    ]
+   },
+   {
+    "key": "4ca7e090-bb4b-443a-8255-9e94ac14fe71_4",
+    "map": "dovre",
+    "opp": "we eat rocks",
+    "v": 3,
+    "tags": [
+     "NO_STRIKE"
+    ],
+    "any_cut_spike": 55,
+    "first_spike_drop": 57,
+    "spike_kills_200": 19,
+    "ti200": [
+     630,
+     1000
+    ]
+   }
+  ],
+  "any_cut_spike_lead_over_first_spike_kill_SS": {
+   "q": {
+    "n": 6,
+    "min": -78,
+    "q1": 1.8,
+    "median": 4.5,
+    "q3": 5.0,
+    "max": 5
+   },
+   "bins": {
+    "<0 (after)": 1,
+    "0": 0,
+    "1-9": 5,
+    "10-19": 0,
+    "20-49": 0,
+    "50-99": 0,
+    ">=100": 0
+   }
+  },
+  "cover_then_spike_drop": {
+   "SS": {
+    "any_cut_spike_r200": 6,
+    "and_spike_covered_drop_r200": 6
+   },
+   "win": {
+    "any_cut_spike_r200": 0,
+    "and_spike_covered_drop_r200": 0
+   }
+  }
+ }
+}
