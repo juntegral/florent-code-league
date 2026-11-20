@@ -7,6 +7,10 @@ Usage:  python3 -I ops/process_losses.py [--limit N]
 For each pending loss (rows written by ops/intel.py):
   - a game on a scoring map (harness/pool_split.json "score", and the five names in SEALED) is never downloaded or read;
     its row is dropped with status "refused_scoring_map";
+  - a held-out game is never downloaded, read or tagged: (a) every game of a match logged in ops/challenges.jsonl with
+    set "top5_holdout", (b) every game on a held-out map (the maps of ops/gauntlets.json set "top5_holdout", else
+    HOLDOUT_MAPS) against a team of the top five (team ids of the sets "top5" and "top5_holdout"), whatever the match
+    kind. Its line keeps only the result and the win condition, with "skipped": "holdout";
   - the replay is the row's replay_path, else <scratch>/<match>_game_<n>.replay26, else it is downloaded there with the
     read-only `fcode match replay` (any other subcommand is refused in code); a failed download keeps the row pending;
   - the decoded result must match the row (winner side, win condition, rounds), as in ops/intel.py (K2 rule), else the
@@ -37,6 +41,7 @@ import losstag  # noqa: E402
 DEFAULT_SCRATCH = "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/"
 SEALED = {"sognefjord", "aland", "andoya", "gotland", "varanger"}
 GAP_MIN = 3
+HOLDOUT_MAPS = {"lofoten", "samso", "inari"}       # ops/gauntlets.json "top5_holdout" (docs/strategy-v4.md 4-8)
 
 
 def p(*a):
@@ -98,7 +103,15 @@ class Processor:
         vers = read_json(p("ops", "our_versions.json"), {}) or {}
         self.versions = vers.get("versions", {})
         self.active = vers.get("active")
-        self.counts = {"ok": 0, "refused_scoring_map": 0, "decode_mismatch": 0, "download_failed": 0, "error": 0}
+        g = read_json(p("ops", "gauntlets.json"), {}) or {}
+        sets = g.get("sets", {})
+        hm = set(m for e in sets.get("top5_holdout", {}).get("entries", []) for m in e.get("maps", []))
+        self.holdout_maps = hm or set(HOLDOUT_MAPS)
+        self.top5 = set(e.get("team_id") for k in ("top5", "top5_holdout") for e in sets.get(k, {}).get("entries", [])
+                        if e.get("team_id"))
+        self.holdout_matches = set(c.get("match_id") for c in read_jsonl(p("ops", "challenges.jsonl"))
+                                   if c.get("set") == "top5_holdout" and c.get("match_id"))
+        self.counts = {"ok": 0, "skipped_holdout": 0, "refused_scoring_map": 0, "decode_mismatch": 0, "download_failed": 0, "error": 0}
 
     def log(self, msg):
         with open(p("ops", "intel_log.txt"), "a") as f:
@@ -132,6 +145,13 @@ class Processor:
             return None
         return path
 
+    def holdout(self, row):
+        if row.get("match_id") in self.holdout_matches:
+            return "a: match of challenge set top5_holdout"
+        if row.get("map") in self.holdout_maps and (row.get("opponent") or {}).get("team_id") in self.top5:
+            return "b: held-out map against a top-five team"
+        return None
+
     def layout(self, version):
         v = self.versions.get(str(version))
         return v.get("comms", "auto") if v else "auto"
@@ -144,6 +164,15 @@ class Processor:
         if row.get("map") in self.scored:
             base["status"] = "refused_scoring_map"
             return base, False
+        why = self.holdout(row)
+        if why:
+            # held out: only the result and the win condition are kept (no replay is downloaded or read)
+            line = {k: row.get(k) for k in ("key", "match_id", "game", "map", "opponent", "our_version", "our_seat", "kind",
+                                            "completed_at", "winner_side", "win_condition")}
+            line.update({"we_won": row.get("winner_side") == row.get("our_seat") if row.get("winner_side") else None,
+                         "skipped": "holdout", "holdout_rule": why, "status": "skipped_holdout",
+                         "processed_at": base["processed_at"]})
+            return line, False
         path = self.replay(row)
         if path is None:
             self.counts["download_failed"] += 1

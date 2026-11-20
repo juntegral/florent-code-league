@@ -198,6 +198,38 @@ class ProcessTest(unittest.TestCase):
         self.assertIn("ok=1", s)
         self.assertIn("gaps_opened=1", s)
 
+    def test_holdout_games_are_not_read(self):
+        TOP = {"team_id": "top-id", "team_name": "Top", "version": 2}
+        json.dump({"sets": {"top5": {"entries": [{"team_id": "top-id", "maps": ["mapx"]}]},
+                            "top5_holdout": {"entries": [{"team_id": "top-id", "maps": ["lofoten", "samso", "inari"]}]}}},
+                  open(os.path.join(self.root, "ops", "gauntlets.json"), "w"))
+        with open(os.path.join(self.root, "ops", "challenges.jsonl"), "w") as f:
+            f.write(json.dumps({"match_id": "h1", "set": "top5_holdout"}) + "\n")
+            f.write(json.dumps({"match_id": "c1", "set": "top5"}) + "\n")
+        self.pending([row("h1", 1, mp="mapx"),                 # (a) a holdout challenge, any map, any opponent
+                      row("l1", 1, mp="lofoten", opp=TOP),      # (b) held-out map against a top-five team, a ladder game
+                      row("l2", 1, mp="inari", opp=TOP),
+                      row("l3", 1, mp="lofoten"),               # held-out map, not a top-five team: tagged
+                      row("c1", 1, mp="mapx", opp=TOP)])        # a top-five team on another map: tagged
+        s = self.run_it()
+        self.assertIn("skipped_holdout=3", s)
+        self.assertIn("ok=2", s)
+        tags = {t["key"]: t for t in self.jl("loss_tags.jsonl")}
+        for k in ("h1_1", "l1_1", "l2_1"):
+            self.assertEqual(tags[k]["skipped"], "holdout")
+            self.assertEqual(tags[k]["we_won"], False)
+            self.assertEqual(tags[k]["win_condition"], "core_destroyed")
+            self.assertNotIn("metrics", tags[k])
+            self.assertNotIn("tags", tags[k])
+        self.assertTrue(tags["h1_1"]["holdout_rule"].startswith("a"))
+        self.assertTrue(tags["l1_1"]["holdout_rule"].startswith("b"))
+        self.assertEqual(tags["l3_1"]["status"], "ok")
+        self.assertEqual(tags["c1_1"]["status"], "ok")
+        got = [c.split()[2] for c in self.calls() if c.startswith("match replay")]
+        self.assertEqual(sorted(got), ["c1", "l3"])              # held-out games are never downloaded
+        for mid in ("h1", "l1", "l2"):
+            self.assertFalse(os.path.exists(os.path.join(self.scratch, "%s_game_1.replay26" % mid)))
+
     def test_refuses_other_commands(self):
         sys.path.insert(0, HERE)
         os.environ["OPS_ROOT"] = self.root
