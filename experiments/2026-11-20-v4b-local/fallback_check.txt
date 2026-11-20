@@ -1,0 +1,9 @@
+# fallback check: a copy of bots/v4b in scratch (/tmp/claude-0/s/c1b/v4b_broken) whose table has builder 2's round-9 conveyor moved onto the wall tile (0,0)
+$ fcode run <copy or starter> ... maps/oresund.map26 --seed 1 --tle 10 --json  (seat A)
+harv rounds [10, 21, 23, 25, 28, 29, 34, 40] builders<=1 at 64 placements 735 first pulse 263 skipped after first pulse 10 [977, 978, 979, 980, 993, 994, 995, 996, 997, 998] collected 24800 harv at end 9 
+V3LOG r=9 id=439589518 num=2 pos=(6,10) schedule dropped at r=9; state idle_n=0 
+0
+$ fcode run <copy or starter> ... maps/oresund.map26 --seed 1 --tle 10 --json  (seat B)
+harv rounds [10, 21, 23, 25, 26, 29, 34, 40] builders<=1 at 64 placements 734 first pulse 269 skipped after first pulse 5 [995, 996, 997, 998, 999] collected 24810 harv at end 8 
+V3LOG r=9 id=35615129 num=2 pos=(23,10) schedule dropped at r=9; state idle_n=0 
+0

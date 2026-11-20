@@ -1,0 +1,13 @@
+== economy maps: titanium collected (and harvesters at the end) by the bot under test
+  oresund  v4b    vs bots/starter         s1A=25080 s1B=25080 s2A=25080 s2B=25080 s3A=25080 s3B=25080
+  oresund  v4b    vs bots/v3/c_report.py  s1A=25080 s1B=25080 s2A=25080 s2B=25080 s3A=25080 s3B=25080
+  oresund  v3     vs bots/starter         s1A=24940 s1B=24920 s2A=24940 s2B=24920 s3A=24940 s3B=24920
+  inari    v4b    vs bots/starter         s1A=71770 s1B=71660 s2A=71580 s2B=71620 s3A=71620 s3B=71680
+  inari    v4b    vs bots/v3/c_report.py  s1A=71630 s1B=71660 s2A=71560 s2B=71670 s3A=71580 s3B=71630
+  inari    v3     vs bots/starter         s1A=71180 s1B=71470 s2A=71130 s2B=71470 s3A=71130 s3B=71470
+== identity on the 8 combat maps (seed 1, both seats): v4b vs X compared with v3 vs X
+  identical 32, different 0
+== health: every v4b game (no tracebacks, no caught exceptions, no timed-out turns)
+  games 72, failing 0
+== CPU: max exec time of one v4b unit turn (replay exec_time_us), turns >= 5 ms, timed out
+  max 7180 us at ('inari', 3, 'A', 'bots/starter'), turns >= 5 ms: 3

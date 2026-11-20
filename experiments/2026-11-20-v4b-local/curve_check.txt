@@ -1,0 +1,6 @@
+Coreflood 581c6773 g1 seat B: collected 25080, harvesters 8, stored Ti 64
+WER f01739e7 g2 seat A: collected 25070, harvesters 10, stored Ti 133
+$ fcode bots/v4b/c_report.py bots/starter maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  v4b seat A: collected 25080, harvesters 10, stored Ti 61; rounds whose collected differs from Coreflood's: 0 []
+$ fcode bots/starter bots/v4b/c_report.py maps/oresund.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+  v4b seat B: collected 25080, harvesters 10, stored Ti 61; rounds whose collected differs from Coreflood's: 0 []

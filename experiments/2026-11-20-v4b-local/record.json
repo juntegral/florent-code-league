@@ -1,0 +1,16 @@
+{
+  "experiment": "2026-11-20-v4b-local",
+  "what": "C1b: the observed oresund build order (Coreflood, 25,080) played by bots/v4b (= bots/v4a + eco_sched.py and eco_sched_data.py on the ECO path), with our end game (pulse to round 996, two harvesters on Voltium in 997 and 999)",
+  "sources": "server replays in scratch: /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/ (581c6773..._game_1 and be628cd7..._game_6 Coreflood seat B 25,080; f01739e7/5eb2752e/76106338 _game_2 WER seat A 25,070; ab1cd613_game_2 seat A 25,070 with stored 103)",
+  "engine": "fcode 2.6.0 local, every game --tle 10 --json (rungames.py adds --mark 0 --replay <tmp>)",
+  "maps": "development pool maps only; sealed scoring maps and maps/bank not used",
+  "files": {
+    "extract.py, compare.py, compare2.py, variant.py, replaybot.py, runv.sh, extract_and_variants.txt": "extraction of per-builder schedules, comparison across games and teams, end-game variants played by a scratch replay bot (schedule JSONs in scratch /tmp/claude-0/s/c1b/)",
+    "make_sched.py": "writes bots/v4b/eco_sched_data.py from the chosen schedule (v996)",
+    "curve_check.py/.txt": "v4b against starter, both seats: round-by-round titanium collected against Coreflood's curve",
+    "fallback_check.txt": "a broken table copy (scratch) falls back to the v4a plan logic without errors",
+    "gates.sh, summarize.py -> gates.txt": "oresund and inari (seeds 1-3, both seats, against starter and v3), identity on the 8 combat maps (against v2 and v3), health, CPU",
+    "eco_stats.py": "C1 metrics"
+  },
+  "results_file": "gates.txt"
+}

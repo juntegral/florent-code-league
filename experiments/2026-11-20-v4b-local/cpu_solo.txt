@@ -1,0 +1,4 @@
+$ .venv/bin/fcode run bots/v4b/c_report.py bots/starter maps/inari.map26 --seed 3 --tle 10 --json --mark 0 --replay <tmp>  (run alone; max exec time per unit turn from the replay)
+max_exec_us {'A': 1593, 'B': 467} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode run bots/v4b/c_report.py bots/starter maps/inari.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone; max exec time per unit turn from the replay)
+max_exec_us {'A': 2082, 'B': 3513} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}

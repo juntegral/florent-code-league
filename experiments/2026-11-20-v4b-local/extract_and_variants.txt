@@ -1,0 +1,49 @@
+# 1. extraction (extract.py REPLAY TEAM OUT.json; outputs kept in scratch /tmp/claude-0/s/c1b/)
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/581c6773-b245-4c93-96f8-bd4c9695198c_game_1.replay26 B cf1.json
+builders 4 spawns [(0, 26, 8), (1, 26, 11), (2, 24, 11), (3, 24, 9)] deaths [22, None, 22, 16] actions {0: 21, 1: 1514, 2: 19, 3: 12}
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/be628cd7-04c8-462b-9752-8439fa6aded4_game_6.replay26 B cf2.json
+builders 4 spawns [(0, 26, 8), (1, 26, 11), (2, 24, 11), (3, 24, 9)] deaths [22, None, 22, 16] actions {0: 21, 1: 1514, 2: 19, 3: 12}
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/f01739e7-b4c2-4c3e-8b52-317b1e404e0f_game_2.replay26 A wer1.json
+builders 4 spawns [(0, 3, 11), (1, 3, 8), (2, 5, 8), (3, 5, 10)] deaths [21, None, 21, 15] actions {0: 21, 1: 1509, 2: 19, 3: 12}
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/5eb2752e-6cf7-4912-8d24-e1287f4edd23_game_2.replay26 A wer2.json
+builders 4 spawns [(0, 3, 11), (1, 3, 8), (2, 5, 8), (3, 5, 10)] deaths [21, None, 21, 15] actions {0: 21, 1: 1509, 2: 19, 3: 12}
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/76106338-ca74-4326-bcc1-c0d758403cd0_game_2.replay26 A wer3.json
+builders 4 spawns [(0, 3, 11), (1, 3, 8), (2, 5, 8), (3, 5, 10)] deaths [21, None, 21, 15] actions {0: 21, 1: 1509, 2: 19, 3: 12}
+$ python3 -I experiments/2026-11-20-v4b-local/extract.py <replays>/ab1cd613-4efa-44bf-b071-1c677ba1c987_game_2.replay26 A x103.json
+builders 4 spawns [(0, 3, 11), (1, 3, 8), (2, 5, 8), (3, 5, 10)] deaths [23, 22, None, 27] actions {0: 23, 1: 21, 2: 1505, 3: 24}
+# 2. schedules compared (compare.py: x mirror only; compare2.py: Coreflood x- and y-mirrored against WER)
+$ python3 experiments/2026-11-20-v4b-local/compare.py cf1 cf2 wer1 x103 | head -3
+cf2 final {'collected': 25080, 'titanium': 64, 'harvesters': 8} identical schedule to cf1 True spawns [[0, 26, 8], [1, 26, 11], [2, 24, 11], [3, 24, 9]] deaths [22, None, 22, 16]
+wer1 final {'collected': 25070, 'titanium': 133, 'harvesters': 10} identical schedule to cf1 False spawns [[0, 3, 11], [1, 3, 8], [2, 5, 8], [3, 5, 10]] deaths [21, None, 21, 15]
+x103 final {'collected': 25070, 'titanium': 103, 'harvesters': 10} identical schedule to cf1 False spawns [[0, 3, 11], [1, 3, 8], [2, 5, 8], [3, 5, 10]] deaths [23, 22, None, 27]
+$ python3 experiments/2026-11-20-v4b-local/compare2.py
+builder 0 cf-only 0 [] 
+          wer-only 0 [] 
+          wer-only tail [] 
+          cf-only tail []
+builder 1 cf-only 1489 [(250, 'm', 6, 4), (251, 'm', 6, 5), (252, 'm', 6, 6), (253, 'm', 6, 7), (254, 'm', 6, 8), (255, 'm', 6, 9), (256, 'm', 6, 10), (257, 'm', 7, 10)] 
+          wer-only 1484 [(28, 'm', 7, 3), (29, 'm', 7, 4), (30, 'm', 7, 5), (31, 'm', 8, 5), (32, 'm', 9, 5), (33, 'm', 9, 6), (34, 'm', 9, 7), (35, 'm', 9, 8)] 
+          wer-only tail [(992, 'd', 9, 9), (992, 'b', 'harvester', 9, 9, None), (993, 'd', 9, 9), (993, 'b', 'harvester', 9, 9, None), (994, 'd', 9, 9), (994, 'b', 'harvester', 9, 9, None), (995, 'd', 9, 9), (995, 'b', 'harvester', 9, 9, None), (996, 'm', 10, 8), (997, 'm', 11, 8), (998, 'b', 'harvester', 12, 8, None), (999, 'b', 'harvester', 11, 9, None)] 
+          cf-only tail [(993, 'd', 9, 10), (993, 'b', 'harvester', 9, 10, None), (994, 'd', 9, 10), (994, 'b', 'harvester', 9, 10, None), (995, 'd', 9, 10), (995, 'b', 'harvester', 9, 10, None), (996, 'd', 9, 10), (996, 'b', 'harvester', 9, 10, None), (997, 'd', 9, 10), (997, 'b', 'harvester', 9, 10, None), (999, 'd', 9, 10), (999, 'b', 'harvester', 9, 10, None)]
+builder 2 cf-only 1 [(7, 'm', 5, 9)] 
+          wer-only 1 [(7, 'm', 6, 8)] 
+          wer-only tail [] 
+          cf-only tail []
+builder 3 cf-only 0 [] 
+          wer-only 0 [] 
+          wer-only tail [] 
+          cf-only tail []
+# 3. variants on Coreflood's schedule (variant.py; replaybot.py plays a schedule; runv.sh plays seat B as recorded and seat A mirrored)
+$ python3 experiments/2026-11-20-v4b-local/variant.py vcf 999 248 '[[23,15],[23,14],[23,13],[23,12],[23,11],[22,11],[21,11],[20,11],[19,11],[19,10],[19,9]]' '[]'   (stand on (19,9), keep every pulse)
+vcf arrive 258 pulses 740
+$ python3 experiments/2026-11-20-v4b-local/variant.py v996 996 248 '[[23,15],[23,14],[23,13],[23,12],[23,11],[22,11],[21,11],[20,11],[19,11],[19,10],[19,9]]' '[[997,"b","harvester",18,9,null],[998,"m",19,10],[999,"b","harvester",18,10,null]]'
+v996 arrive 258 pulses 740
+$ python3 experiments/2026-11-20-v4b-local/variant.py v996e 996 247 ... (one more pulse at 258)
+v996e arrive 257 pulses 741
+$ sh experiments/2026-11-20-v4b-local/runv.sh vcf v996 v996e
+vcf B collected 25080 stored 64 harvesters 8 fails 0
+vcf A collected 25080 stored 64 harvesters 8 fails 0
+v996 B collected 25080 stored 61 harvesters 10 fails 0
+v996 A collected 25080 stored 61 harvesters 10 fails 0
+v996e B collected 25070 stored 51 harvesters 10 fails 2
+v996e A collected 25070 stored 51 harvesters 10 fails 2

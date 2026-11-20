@@ -5,6 +5,7 @@ import sys
 from fcode import EntityType, Position, ResourceType
 
 import comms
+import eco_sched
 import eco_script
 import strike
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
@@ -75,6 +76,8 @@ class CoreUnit:
         self.ammo_spent = 0
         self.last_ammo = 0
         self.script = None
+        self.sched = None
+        self.sched_on = False
         if self.eco and cfg["eco_mode"]["script"]:
             self.script = eco_script.match(self.W, self.H, (self.cx, self.cy), ct.get_pit())
             if self.script is not None and not self.check_script(ct):
@@ -88,6 +91,9 @@ class CoreUnit:
                 self.ores[o] = {"x": o[0], "y": o[1], "kind": 0, "state": comms.ST_OPEN, "asg": comms.ASG_NONE,
                                 "since": 0, "order": 1000 + k, "extra": True}
             self.script_set = set(self.ores)
+            # an observed build order for this map, if there is one (eco_sched.py); dropped on the first failure
+            self.sched = eco_sched.match(self.script["name"], self.W, self.H, (self.cx, self.cy))
+            self.sched_on = self.sched is not None
             if self.cfg["eco_mode"]["pulse"] and self.script["order"]:
                 # the plan's first chain has its own entrance (eco_plan.py --exclusive-first): the pulse line
                 self.reserved = self.script["chains"][self.script["order"][0]]["entr"]
@@ -289,6 +295,8 @@ class CoreUnit:
                     self.ore_entr.pop((x, y), None)
                     if (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                         self.volt_blocked.add((x, y))
+            elif typ == comms.R_REOPEN and x == 63 and y == 63:
+                self.sched_on = False       # a builder could not make a scheduled action: back to the plan logic
             elif typ == comms.R_REOPEN:
                 e = self.ores.get((x, y))
                 if e is not None and e["state"] == comms.ST_CLOSED:
@@ -572,7 +580,8 @@ class CoreUnit:
             ct.write_store(comms.S_BOARD + s, vals[s] & comms.M32)
         tb = 1 if r >= self.cfg["late"]["tiebreak_harvesters_at"] else 0
         late = 1 if (not self.eco and r >= self.cfg["late"]["pulse_from"]) else 0
-        ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb))
+        ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb)
+                       | ((1 << 26) if self.sched_on else 0))
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
 
@@ -600,9 +609,34 @@ class CoreUnit:
         if v > 0 and ct.can_convert_ammo(v):
             ct.convert_ammo(v)
 
+    def sched_spawn(self, ct, r):
+        for k, (sr, x, y) in enumerate(self.sched["spawns"]):
+            if sr != r:
+                continue
+            p = Position(x, y)
+            if k in self.workers or not ct.can_spawn(p):
+                self.sched_on = False
+                return
+            new_id = ct.spawn_builder(p)
+            ct.write_store(comms.S_NEWID, new_id & comms.M32)
+            ct.write_store(comms.S_NEWNUM, k & 63)
+            self.workers[k] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
+            self.n_spawned += 1
+            self.last_spawn = r
+
     def turn(self, ct):
         r = ct.get_current_round()
         self.r = r
+        if self.sched_on:
+            self.process_reports(ct, r)
+            if self.sched_on:
+                self.sched_spawn(ct, r)
+            if self.sched_on:
+                for n in [n for n, w in self.workers.items() if self.sched["deaths"][n] is not None
+                          and r > self.sched["deaths"][n]]:
+                    del self.workers[n]     # scheduled self-destruct
+                self.write_all(ct, r)
+                return
         self.sense(ct, r)
         self.measure_rate(ct)
         self.process_reports(ct, r)

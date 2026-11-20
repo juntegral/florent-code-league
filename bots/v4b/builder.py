@@ -6,6 +6,7 @@ from fcode import EntityType, Position
 
 import comms
 import defend
+import eco_sched
 import eco_script
 import mines
 from squad import Squad
@@ -29,6 +30,9 @@ class Builder:
         self.sq = comms.unpack_squad(0)
         self.core_seen = {}
         self.eco_off = False
+        self.sched = None
+        self.sched_ok = True
+        self.sched_core = 0
         self.planning_volt = False
         self.yield_n = 0
         self.squadc = Squad(self)
@@ -115,7 +119,9 @@ class Builder:
     def read_comms(self, ct):
         self.head = comms.unpack_head(ct.read_store(comms.S_HEAD))
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
-        self.ctrl = comms.unpack_ctrl(ct.read_store(comms.S_CTRL))
+        raw = ct.read_store(comms.S_CTRL)
+        self.ctrl = comms.unpack_ctrl(raw)
+        self.sched_core = (raw >> 26) & 1
         self.sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
         en = self.enemy
         r0 = ct.get_current_round()
@@ -144,6 +150,8 @@ class Builder:
             if self.head[9] and not self.script_tried:
                 self.script_tried = True
                 self.script = eco_script.match(self.W, self.H, (self.head[0], self.head[1]), ct.get_pit())
+                if self.script is not None:
+                    self.sched = eco_sched.match(self.script["name"], self.W, self.H, (self.head[0], self.head[1]))
         if self.head[2] and self.mem.my_core is None:
             self.mem.my_core = (self.head[0], self.head[1])
         if self.head[3] in (1, 2, 3) and self.mem.cands != [self.head[3]]:
@@ -1087,10 +1095,67 @@ class Builder:
                 self.queue_report(comms.R_ESPIKE, x, y)
 
     # ------------------------------------------------------------ turn
+    def sched_turn(self, ct, r):
+        """Play this round of the observed build order (eco_sched.py). False: an action failed, use the plan logic."""
+        k = self.num
+        dr = self.sched["deaths"][k] if k < len(self.sched["deaths"]) else None
+        if dr is not None and r == dr:
+            ct.self_destruct()
+            return True
+        W = self.W
+        for a in self.sched["acts"].get(k, {}).get(r, []):
+            op = a[0]
+            if op == "m":
+                pos = ct.get_position()
+                if (pos.x, pos.y) == (a[1], a[2]):
+                    continue
+                d = pos.cardinal_direction_to(Position(a[1], a[2]))
+                if abs(pos.x - a[1]) + abs(pos.y - a[2]) != 1 or not ct.can_move(d):
+                    return False
+                ct.move(d)
+            elif op == "b":
+                P = Position(a[2], a[3])
+                if a[1] == "conveyor":
+                    if not ct.can_build_conveyor(P, a[4]):
+                        return False
+                    ct.build_conveyor(P, a[4])
+                    self.mem.set_building(a[3] * W + a[2], -1, K_CONV, 1, DIRS.index(a[4]) + 1)
+                elif a[1] == "harvester":
+                    if not ct.can_build_harvester(P):
+                        return False
+                    ct.build_harvester(P)
+                    self.mem.set_building(a[3] * W + a[2], -1, K_HARV, 1, 0)
+                else:
+                    return False
+            elif op == "d":
+                P = Position(a[1], a[2])
+                if not ct.can_destroy(P):
+                    return False
+                ct.destroy(P)
+                self.mem.clear_building(a[2] * W + a[1])
+            elif op == "p":
+                P = Position(a[1], a[2])
+                if ct.get_tile_building_id(P) is not None:
+                    if not ct.can_destroy(P) or ct.get_global_resources() < ct.get_harvester_cost() - 2:
+                        return False
+                    ct.destroy(P)
+                if not ct.can_build_harvester(P):
+                    return False
+                ct.build_harvester(P)
+        return True
+
     def turn(self, ct):
         r = ct.get_current_round()
         self.did = False
         self.read_comms(ct)
+        if self.sched is not None and self.sched_ok and self.sched_core and self.num is not None:
+            if self.sched_turn(ct, r):
+                self.send_report(ct, r)
+                return
+            # the order broke: tell the core (R_REOPEN at 63,63) and play this and later rounds by the plan logic
+            self.sched_ok = False
+            self.queue.insert(0, {"typ": comms.R_REOPEN, "x": 63, "y": 63, "sent": 0})
+            self.ev("schedule dropped at r=%d" % r)
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
         if self.mem.new_eturrets:
