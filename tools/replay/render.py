@@ -488,6 +488,46 @@ def check_round(g, r):
         sys.exit("round %d is out of range: this replay has rounds 0..%d" % (r, g.turns - 1))
 
 
+
+def _refuse_holdout(path):
+    """Never render sealed-map games or held-out games (docs/reasoning-depth.md 6-12, ops/process_losses.py rules)."""
+    import json as _j, os as _o
+    root = _o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))
+    base = _o.path.basename(path)
+    mid = base.split("_game_")[0] if "_game_" in base else None
+    try:
+        sealed = set(_j.load(open(_o.path.join(root, "harness", "pool_split.json")))["split"]["score"])
+    except (OSError, ValueError, KeyError):
+        raise SystemExit("render: cannot read the sealed map list; refusing")
+    if not mid:
+        return
+    info_p = _o.path.join(root, "ops", "cache", "match_info", mid + ".json")
+    hold = set()
+    try:
+        for line in open(_o.path.join(root, "ops", "challenges.jsonl")):
+            r = _j.loads(line)
+            if r.get("set") == "top5_holdout" and r.get("match_id"):
+                hold.add(r["match_id"])
+    except OSError:
+        pass
+    if mid in hold:
+        raise SystemExit("render: refused, %s is a held-out (top5_holdout) match" % mid[:8])
+    if _o.path.isfile(info_p):
+        d = _j.load(open(info_p))
+        n = int(base.split("_game_")[1].split(".")[0])
+        g = [x for x in d.get("games", []) if x.get("gameNumber") == n]
+        if g and g[0].get("mapName") in sealed:
+            raise SystemExit("render: refused, sealed scoring map")
+        top = set()
+        try:
+            for e in _j.load(open(_o.path.join(root, "ops", "gauntlets.json")))["sets"]["top5"]["entries"]:
+                top.add(e["team_id"])
+        except (OSError, ValueError, KeyError):
+            pass
+        m = d.get("match", {})
+        if g and g[0].get("mapName") in ("lofoten", "samso", "inari") and (m.get("teamAId") in top or m.get("teamBId") in top):
+            raise SystemExit("render: refused, held-out map against a top-five team")
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("replay")
@@ -498,6 +538,7 @@ def main():
     ap.add_argument("--cell", type=int)
     ap.add_argument("--cols", type=int)
     a = ap.parse_args()
+    _refuse_holdout(a.replay if hasattr(a, 'replay') else a.REPLAY)
     if a.round is None and not a.rounds:
         ap.error("give --round R or --rounds R1,R2,...")
     if a.window < 1:
