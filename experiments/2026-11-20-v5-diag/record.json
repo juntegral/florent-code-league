@@ -1,0 +1,24 @@
+{
+ "what": "diagnosis of loop iteration 005 (confirm_new reject) by docs/reasoning-depth.md 5-1 A3-A5, and the fix v5b with predictions written first (5-2 B1-B2)",
+ "finding_0": "005 did not run in target mode: the proposal line '- target: … (comment)' does not match loop/referee.py:104 TARGET_RE, so the declaration has no target and confirm_new measured v5 vs v3, not vs spike_raider (loop/declarations/005.json, backend_config.json a=v5 b=v3)",
+ "diagnosis": "diagnosis.md: first cause = v4a's generic economy-map changes (conv_first, stand mainly) on economy maps without a plan; at r400 on b172 s2008 A 13/29 harvesters feed vs 16/29 for v3 (chains_b172_2008_A.txt), Ti 31010 vs 40410; spike switches never act on these maps (main_off gives the same games)",
+ "zero_maps": "zero_maps_summary.txt: 9 of 12 maps are combat maps where v5 plays exactly v3's game against v3 (v3 built 1 spike in 24 games; forward placed 0 spikes on all 12 maps); against spike_raider v5 equals or beats v3 on every one of them",
+ "fix": "bots/v5b = v5 with eco.v4_script_only (v4a's economy-map changes only where eco_script matched: oresund, inari)",
+ "predictions": "v5b_predictions.md (written before v5b_gates.sh ran)",
+ "scores": "v5b_score.txt: P1 12/12, P2 24/24 (oresund 25080), P3 192/192, P5 32/32, P4 all 24 units m = 0: all hold",
+ "health_v5b": {
+  "games": 276,
+  "bad": 0,
+  "max_exec_us_under_load": 2897
+ },
+ "commands": [
+  "experiments/2026-11-20-v5-diag/rungames.py (a3, a3_vs_v3, a3_v3mirror, a5_ablate, a5_eco, a5_ecoparts, zero_maps; RG_KEEP=1 RG_TMP=<scratch> keeps replays)",
+  "python3 -I experiments/2026-11-20-v5-diag/eventdiff.py X Y A > eventdiff_b172_2008_A.txt",
+  "python3 -I experiments/2026-11-20-v5-diag/chains.py R A 400 > chains_b172_2008_A.txt",
+  "python3 -I tools/replay/render.py R --rounds 60,120,200,400 --out <scratch>/strip_b172_{v5,v3}.png --cols 2 (pictures in scratch, not kept)",
+  "sh experiments/2026-11-20-v5-diag/v5b_gates.sh",
+  "python3 -I experiments/2026-11-20-v5-diag/score_v5b.py > v5b_score.txt"
+ ],
+ "note": "v5b against v3 gives m = 0 on all of 005's confirm_new units: in plain mode it cannot pass 'm > 2 SE'. The spike axis only shows against an opponent that builds spikes; a re-run must use a target line the referee parses (a bare 'target: bots/_probe/spike_raider.py' line)",
+ "bank_maps": "only the 12 confirm_new maps of 005 (already used) were run; no fresh bank map, no sealed map, nothing committed, no server"
+}

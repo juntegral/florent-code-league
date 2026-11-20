@@ -1,4 +1,5 @@
-"""Settings of the v5 bot = v3 (combat path) + v4b's economy-map path + the spike axis (loop/queue.md items 11-13), each
+"""Settings of the v5b bot = v5 with v4a's economy-map changes kept to the maps with a plan (oresund, inari; eco section,
+experiments/2026-11-20-v5-diag). v5 = v3 (combat path) + v4b's economy-map path + the spike axis (loop/queue.md items 11-13), each
 item behind its own switch: c3.narrow, spike.home_clear, spike.forward (main_narrow.py, main_homeclear.py,
 main_forward.py run one each; main.py runs all three). Every knob is a value; a candidate is one entry file that calls
 merged({...}). Stage B: voltium first, the sentinel salvo (da-6), anti-turret gunners (da-4)."""

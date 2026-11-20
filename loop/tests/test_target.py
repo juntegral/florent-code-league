@@ -122,3 +122,25 @@ class TestHealthDecisiveWin(unittest.TestCase):
         self.assertEqual(referee._health_flags(dict(base, won_decisive=True), st), [])
         # exceptions and time-outs are still flagged on a win
         self.assertEqual(referee._health_flags(dict(base, won_decisive=True, exceptions=1), st), ["exc"])
+
+
+class TestUnparsedTargetLine(unittest.TestCase):
+    """docs/decisions.md 2026-11-20: '- target: path  (comment)' was read as 'no target'; it must void instead."""
+
+    def test_loose_line_is_not_silently_ignored(self):
+        import tempfile
+        from loop import referee
+        d = tempfile.mkdtemp()
+
+        class P:
+            proposals = d
+        for text, want in (("target: bots/_probe/x.py\n", "bots/_probe/x.py"),
+                           ("- target: bots/_probe/x.py  (why)\n", "<unparsed target line>"),
+                           ("no target here\n", None)):
+            open(os.path.join(d, "007.md"), "w").write(text)
+            self.assertEqual(referee.target_line(P, 7), want)
+        plan = referee.target_plan(P, {}, [{"name": "x", "path": "bots/_probe/x.py"}], 7)
+        self.assertIsNone(plan)
+        open(os.path.join(d, "007.md"), "w").write("- target: bots/_probe/x.py  (why)\n")
+        plan = referee.target_plan(P, {}, [{"name": "x", "path": "bots/_probe/x.py"}], 7)
+        self.assertFalse(plan["in_pool"])

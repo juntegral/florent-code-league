@@ -102,6 +102,7 @@ def off_candidate_line(paths, n):
 
 
 TARGET_RE = re.compile(r"^[ \t]*target:[ \t]*(\S+)[ \t]*$", re.M)
+TARGET_LOOSE_RE = re.compile(r"^[ \t>*+-]*`?target`?[ \t]*:", re.M | re.I)
 
 
 def target_line(paths, n):
@@ -110,8 +111,15 @@ def target_line(paths, n):
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as f:
-        m = TARGET_RE.search(f.read())
-    return m.group(1) if m else None
+        text = f.read()
+    m = TARGET_RE.search(text)
+    if m:
+        return m.group(1)
+    # a line that mentions a target but does not parse (e.g. "- target: path  (comment)") must not silently mean "no target"
+    # (iteration 005, docs/decisions.md 2026-11-20): return a path that is never in the pool, so protection voids the iteration
+    if TARGET_LOOSE_RE.search(text):
+        return "<unparsed target line>"
+    return None
 
 
 def target_plan(paths, ov, opponents, n):

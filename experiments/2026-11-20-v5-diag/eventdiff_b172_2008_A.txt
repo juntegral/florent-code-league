@@ -1,0 +1,19 @@
+first differing action of team A: index 1
+  X (1, 'place', 'conveyor', 10, 27)         | Y (1, 'place', 'conveyor', 10, 27)
+  X (2, 'move', 681, 11, 28)                 | Y (2, 'move', 681, 10, 27)
+  X (2, 'place', 'conveyor', 7, 27)          | Y (2, 'place', 'conveyor', 7, 27)
+  X (3, 'place', 'conveyor', 7, 29)          | Y (3, 'move', 111, 7, 27)
+  X (3, 'place', 'conveyor', 8, 25)          | Y (3, 'place', 'conveyor', 8, 25)
+  X (3, 'place', 'conveyor', 11, 27)         | Y (3, 'place', 'conveyor', 11, 27)
+  X (4, 'move', 111, 7, 29)                  | Y (4, 'move', 445, 11, 25)
+titanium collected first differs at r15
+  |X - Y| >= 500 first at r148 (X 2810, Y 3310)
+  |X - Y| >= 2000 first at r311 (X 7630, Y 9630)
+  |X - Y| >= 5000 first at r558 (X 15030, Y 20050)
+  r50: X harvesters 8 conveyors 48 builders 4, Ti collected 480 | Y harvesters 8 conveyors 41 builders 4, Ti collected 430
+  r100: X harvesters 13 conveyors 93 builders 4, Ti collected 1570 | Y harvesters 16 conveyors 79 builders 5, Ti collected 1600
+  r200: X harvesters 27 conveyors 113 builders 4, Ti collected 4290 | Y harvesters 22 conveyors 95 builders 5, Ti collected 5340
+  r400: X harvesters 29 conveyors 113 builders 1, Ti collected 10290 | Y harvesters 29 conveyors 95 builders 2, Ti collected 13080
+  r999: X harvesters 29 conveyors 113 builders 1, Ti collected 31010 | Y harvesters 29 conveyors 95 builders 1, Ti collected 40410
+  harvester placements X: [(9, 12, 29), (10, 7, 32), (13, 6, 21), (13, 14, 24), (20, 5, 32), (26, 5, 33), (29, 3, 20), (39, 14, 31), (58, 15, 25), (70, 6, 15), (76, 2, 32), (85, 16, 20), (95, 2, 19), (110, 17, 21)]
+  harvester placements Y: [(9, 12, 29), (12, 7, 32), (14, 14, 24), (15, 6, 21), (24, 5, 32), (34, 5, 33), (44, 14, 31), (50, 3, 20), (68, 17, 24), (68, 0, 24), (69, 15, 25), (82, 2, 32), (85, 16, 20), (91, 17, 21)]
