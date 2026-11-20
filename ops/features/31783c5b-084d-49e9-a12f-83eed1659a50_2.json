@@ -1,0 +1,731 @@
+{
+ "completed_at": "2026-11-20T05:50:57.809Z",
+ "features": {
+  "A": {
+   "ammo_max": 0,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     100,
+     5
+    ],
+    [
+     150,
+     5
+    ],
+    [
+     200,
+     6
+    ],
+    [
+     250,
+     7
+    ],
+    [
+     300,
+     9
+    ],
+    [
+     350,
+     9
+    ],
+    [
+     400,
+     10
+    ],
+    [
+     450,
+     16
+    ],
+    [
+     500,
+     20
+    ],
+    [
+     550,
+     20
+    ],
+    [
+     600,
+     24
+    ],
+    [
+     650,
+     23
+    ],
+    [
+     700,
+     23
+    ],
+    [
+     750,
+     23
+    ],
+    [
+     800,
+     23
+    ],
+    [
+     850,
+     23
+    ],
+    [
+     900,
+     23
+    ],
+    [
+     950,
+     23
+    ],
+    [
+     999,
+     23
+    ]
+   ],
+   "builders_max": 24,
+   "built": {
+    "barrier": 27,
+    "builder_bot": 25,
+    "conveyor": 59,
+    "core": 1,
+    "harvester": 20,
+    "launcher": 4,
+    "mine": 9,
+    "spike": 36
+   },
+   "collected_at_250": 1580,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     170
+    ],
+    [
+     100,
+     430
+    ],
+    [
+     150,
+     780
+    ],
+    [
+     200,
+     1160
+    ],
+    [
+     250,
+     1580
+    ],
+    [
+     300,
+     2150
+    ],
+    [
+     350,
+     2770
+    ],
+    [
+     400,
+     3400
+    ],
+    [
+     450,
+     4020
+    ],
+    [
+     500,
+     4620
+    ],
+    [
+     550,
+     5130
+    ],
+    [
+     600,
+     5760
+    ],
+    [
+     650,
+     6380
+    ],
+    [
+     700,
+     7070
+    ],
+    [
+     750,
+     7730
+    ],
+    [
+     800,
+     8490
+    ],
+    [
+     850,
+     9230
+    ],
+    [
+     900,
+     9990
+    ],
+    [
+     950,
+     10730
+    ],
+    [
+     999,
+     11550
+    ]
+   ],
+   "collected_final": 11550,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "builder_bot": 23,
+    "conveyor": 47,
+    "core": 1,
+    "harvester": 6,
+    "launcher": 2,
+    "mine": 8,
+    "spike": 14
+   },
+   "first_attack_round": 105,
+   "first_build_round": 1,
+   "first_builder_attack_round": 643,
+   "first_builds": [
+    [
+     1,
+     "launcher"
+    ],
+    [
+     2,
+     "spike"
+    ],
+    [
+     3,
+     "launcher"
+    ],
+    [
+     3,
+     "spike"
+    ],
+    [
+     4,
+     "spike"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     6,
+     "spike"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     11,
+     "launcher"
+    ],
+    [
+     12,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 16,
+   "first_fire_round": 8,
+   "first_harvester_round": 14,
+   "first_turret_dist_own_core": 3.2,
+   "first_turret_kind": "launcher",
+   "first_turret_round": 1,
+   "harvesters_at_100": 3,
+   "harvesters_at_250": 5,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     100,
+     3
+    ],
+    [
+     150,
+     3
+    ],
+    [
+     200,
+     3
+    ],
+    [
+     250,
+     5
+    ],
+    [
+     300,
+     5
+    ],
+    [
+     350,
+     5
+    ],
+    [
+     400,
+     5
+    ],
+    [
+     450,
+     5
+    ],
+    [
+     500,
+     4
+    ],
+    [
+     550,
+     5
+    ],
+    [
+     600,
+     5
+    ],
+    [
+     650,
+     5
+    ],
+    [
+     700,
+     6
+    ],
+    [
+     750,
+     6
+    ],
+    [
+     800,
+     6
+    ],
+    [
+     850,
+     6
+    ],
+    [
+     900,
+     6
+    ],
+    [
+     950,
+     6
+    ],
+    [
+     999,
+     6
+    ]
+   ],
+   "harvesters_max": 6,
+   "launchers_built": 4,
+   "mines_built": 9,
+   "mines_triggered_total": 2,
+   "rounds": 1000,
+   "spikes_built": 36,
+   "tle_turns": 0,
+   "turrets_built": 40,
+   "voltium_collected": 0
+  },
+  "B": {
+   "ammo_max": 0,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     5
+    ],
+    [
+     100,
+     7
+    ],
+    [
+     150,
+     8
+    ],
+    [
+     200,
+     8
+    ],
+    [
+     250,
+     7
+    ],
+    [
+     300,
+     6
+    ],
+    [
+     350,
+     6
+    ],
+    [
+     400,
+     6
+    ],
+    [
+     450,
+     6
+    ],
+    [
+     500,
+     6
+    ],
+    [
+     550,
+     5
+    ],
+    [
+     600,
+     7
+    ],
+    [
+     650,
+     7
+    ],
+    [
+     700,
+     6
+    ],
+    [
+     750,
+     7
+    ],
+    [
+     800,
+     7
+    ],
+    [
+     850,
+     7
+    ],
+    [
+     900,
+     6
+    ],
+    [
+     950,
+     7
+    ],
+    [
+     999,
+     7
+    ]
+   ],
+   "builders_max": 8,
+   "built": {
+    "barrier": 1,
+    "builder_bot": 15,
+    "conveyor": 63,
+    "core": 1,
+    "harvester": 8,
+    "mine": 8,
+    "spike": 30
+   },
+   "collected_at_250": 750,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     220
+    ],
+    [
+     100,
+     470
+    ],
+    [
+     150,
+     650
+    ],
+    [
+     200,
+     750
+    ],
+    [
+     250,
+     750
+    ],
+    [
+     300,
+     750
+    ],
+    [
+     350,
+     750
+    ],
+    [
+     400,
+     750
+    ],
+    [
+     450,
+     750
+    ],
+    [
+     500,
+     750
+    ],
+    [
+     550,
+     800
+    ],
+    [
+     600,
+     850
+    ],
+    [
+     650,
+     1030
+    ],
+    [
+     700,
+     1150
+    ],
+    [
+     750,
+     1280
+    ],
+    [
+     800,
+     1450
+    ],
+    [
+     850,
+     1580
+    ],
+    [
+     900,
+     1700
+    ],
+    [
+     950,
+     1830
+    ],
+    [
+     999,
+     1950
+    ]
+   ],
+   "collected_final": 1950,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "builder_bot": 7,
+    "conveyor": 25,
+    "core": 1,
+    "harvester": 3,
+    "mine": 6,
+    "spike": 7
+   },
+   "first_attack_round": 53,
+   "first_build_round": 2,
+   "first_builder_attack_round": 53,
+   "first_builds": [
+    [
+     2,
+     "conveyor"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     5,
+     "harvester"
+    ],
+    [
+     5,
+     "harvester"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     48,
+     "barrier"
+    ],
+    [
+     110,
+     "spike"
+    ],
+    [
+     111,
+     "conveyor"
+    ],
+    [
+     112,
+     "conveyor"
+    ],
+    [
+     112,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 8,
+   "first_fire_round": 111,
+   "first_harvester_round": 5,
+   "first_turret_dist_own_core": 2.2,
+   "first_turret_kind": "spike",
+   "first_turret_round": 110,
+   "harvesters_at_100": 2,
+   "harvesters_at_250": 1,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     100,
+     2
+    ],
+    [
+     150,
+     2
+    ],
+    [
+     200,
+     1
+    ],
+    [
+     250,
+     1
+    ],
+    [
+     300,
+     1
+    ],
+    [
+     350,
+     1
+    ],
+    [
+     400,
+     1
+    ],
+    [
+     450,
+     1
+    ],
+    [
+     500,
+     1
+    ],
+    [
+     550,
+     1
+    ],
+    [
+     600,
+     2
+    ],
+    [
+     650,
+     2
+    ],
+    [
+     700,
+     2
+    ],
+    [
+     750,
+     1
+    ],
+    [
+     800,
+     1
+    ],
+    [
+     850,
+     2
+    ],
+    [
+     900,
+     2
+    ],
+    [
+     950,
+     3
+    ],
+    [
+     999,
+     3
+    ]
+   ],
+   "harvesters_max": 3,
+   "launchers_built": 0,
+   "mines_built": 8,
+   "mines_triggered_total": 2,
+   "rounds": 1000,
+   "spikes_built": 30,
+   "tle_turns": 0,
+   "turrets_built": 30,
+   "voltium_collected": 0
+  }
+ },
+ "game": 2,
+ "kind": "unrated",
+ "map": "dovre",
+ "match_id": "31783c5b-084d-49e9-a12f-83eed1659a50",
+ "rounds": 1000,
+ "seed": 1962788328,
+ "teams": {
+  "A": {
+   "team_id": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+   "team_name": "we eat rocks",
+   "version": 420
+  },
+  "B": {
+   "team_id": "7419695b-3b8f-4a50-8cce-e545b086c670",
+   "team_name": "O(1)",
+   "version": 76
+  }
+ },
+ "win_condition": "titanium_collected",
+ "winner_side": "A"
+}
