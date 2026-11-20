@@ -1,0 +1,22 @@
+== L1 health: every v9 game (no tracebacks, no caught exceptions, no timed-out turns)
+  v9 seats checked 492, bad 0; largest turn time 4359 us (c_graph bots/v9/c_report.py dovre B s1; 4 games in parallel)
+== L2 identity
+  main_off (= c_report_off) vs v4d against v4d: identical 16, different 0
+  main.py vs c_report.py against v4d: identical result JSON in 16 of 16
+== behaviour: graph arm vs graph-free arm, paired, split by the S3 class (s3cond.jsonl, off arm)
+  both     pairs  11 | Ti@300 graph-local mean   +89.1 (graph better 8, worse 2, equal 1) p 0.613 | win graph-local mean +0.000 p 1 | wins graph 11.0 local 11.0 off 10.0
+  one      pairs  79 | Ti@300 graph-local mean   +72.9 (graph better 40, worse 37, equal 2) p 0.345 | win graph-local mean +0.000 p 1 | wins graph 56.0 local 56.0 off 53.0
+  neither  pairs  34 | Ti@300 graph-local mean   +25.6 (graph better 18, worse 16, equal 0) p 0.775 | win graph-local mean -0.147 p 0.13 | wins graph 26.0 local 31.0 off 27.0
+  none     pairs   4 | Ti@300 graph-local mean  -367.5 (graph better 1, worse 3, equal 0) p 0.375 | win graph-local mean -0.250 p 1 | wins graph 3.0 local 4.0 off 4.0
+  all      pairs 128 | Ti@300 graph-local mean   +48.0 (graph better 67, worse 58, equal 3) p 0.395 | win graph-local mean -0.047 p 0.302 | wins graph 96.0 local 102.0 off 94.0
+  by opponent and class (pairs: Ti@300 mean graph-local; wins graph/local/off):
+    spike_mine.py              both 4: +290; 4.0/4.0/4.0 | one 19: -135; 19.0/19.0/19.0 | neither 8: +236; 8.0/8.0/8.0 | none 1: -740; 1.0/1.0/1.0
+    spike_mine_repair.py       both 3: -257; 3.0/3.0/3.0 | one 18: +53; 18.0/18.0/18.0 | neither 10: -48; 10.0/10.0/10.0 | none 1: -840; 1.0/1.0/1.0
+    spike_raider.py            both 4: +148; 4.0/4.0/3.0 | one 14: +167; 7.0/11.0/4.0 | neither 14: -4; 7.0/13.0/7.0
+    c_report.py                one 28: +179; 12.0/8.0/12.0 | neither 2: -240; 1.0/0.0/2.0 | none 2: +55; 1.0/2.0/2.0
+== prediction scores
+  L1 -> holds so far (CPU alone: cpu_solo.txt)
+  L2 -> holds
+  S3-1 (both: graph beats local) -> FALSIFIED (mean +89.1, p 0.613, n 11)
+  S3-2 (neither: equal) -> holds
+  S3-3 (one: graph not clearly better) -> holds
