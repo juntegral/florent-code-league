@@ -1,0 +1,54 @@
+{
+ "what": "v5 = v3 combat path + v4b economy-map path (bots/v4b, which is v3 plus ECO-only changes) + the spike axis, loop/queue.md items 11-13, each behind its own switch",
+ "bot": {
+  "main.py": "all three",
+  "main_narrow.py": "c3.narrow only",
+  "main_homeclear.py": "spike.home_clear only",
+  "main_forward.py": "spike.forward only",
+  "main_off.py": "none (= v3 combat + v4b ECO; 192/192 results identical to v3)",
+  "c_report_*.py": "same with stderr reports (dev)"
+ },
+ "items": {
+  "c3.narrow": "builders leave out tiles in reach of a known enemy spike (8 neighbours, R-SPK-01) from walks and goal/stand tiles while another way exists; spawn tiles in reach skipped (R-SPK-02: such a spike stands at Chebyshev 2); reach unseen 60 rounds lapses; never closes ore, never refuses a chain tile (bots/v5/builder.py narrow, nav.py walk_bfs, core_unit.py spawn)",
+  "spike.home_clear": "a spike beside an enemy spike or found mine within 4 of the core or touching our chains, on a tile not on the enemy core 4x4 (R-SPK-02), built and guarded from a tile out of enemy spike reach, healing it (R-HEAL-01); our spikes strike every reload even with no visible target, to clear hidden mines (R-MIN-03, R-MIN-04, doc:1119 no ammo) (bots/v5/spikes.py home_clear, turret.py spike_turn)",
+  "spike.forward": "idle builders numbered >= 2 put a spike on the empty tile touching the most enemy chain tiles (Voltium harvesters and chains within 5 of the enemy core weigh more; >= 2 tiles), at most 3 per builder, 10 rounds apart, only while titanium >= strike need_ti + spike cost (bots/v5/spikes.py forward)"
+ },
+ "threat_bot": "bots/_probe/spike_raider.py (200 lines): economy chain, approach mines, corner + ring-4 spikes from r40, three raiders spiking Voltium harvesters and the entrance ring with heals; no launcher. Against v3 alone it won 8/16 (seed 1, both seats) before the gates; in (b) v3 won 14/32 against it",
+ "commands": [
+  "sh experiments/2026-11-20-v5-local/gates.sh all",
+  "python3 -I experiments/2026-11-20-v5-local/summarize.py > experiments/2026-11-20-v5-local/gates.txt",
+  "python3 -I experiments/2026-11-20-v5-local/cpu_solo.py > experiments/2026-11-20-v5-local/cpu_solo.txt",
+  "python3 -I tools/upload_lint.py bots/v5",
+  "python3 -I -B rules/lint_citations.py bots/v5/*.py bots/_probe/spike_raider.py"
+ ],
+ "results": {
+  "b_all": {
+   "v5": "170/192 wins, Ti share 0.86, 53 builders lost to spikes, 664 spikes built, 802 enemy buildings killed by our spikes, strike departed 175 (median r124), fired 165",
+   "v3": "157/192, 0.83, 667, 20, 100, departed 159 (median r105), fired 148",
+   "paired": "v5 won where v3 lost 14, the reverse 1"
+  },
+  "b_spike_raider": {
+   "v5": "26/32, share 0.68, 34 lost to spikes, departed 22, fired 20",
+   "v3": "14/32, 0.48, 510, departed 11, fired 7"
+  },
+  "b_v3_opponent": {
+   "v5": "17/32",
+   "v3_mirror": "16/32"
+  },
+  "c_alone": {
+   "narrow": "159/192 (spike deaths 273), +3/-1 paired",
+   "homeclear": "169/192 (121), +12/-0",
+   "forward": "161/192 (669; 70 spikes, 286 kills), +4/-0",
+   "off": "157/192, identical to v3 in 192/192"
+  },
+  "a_health": "20/20 pool games against the starter won; 1004 v5 games: 0 tracebacks, 0 caught errors, 0 timeouts",
+  "d_eco": "24/24 identical to v4b against v3 and v2 on oresund and inari, both seats, seeds 1-3; oresund 25080",
+  "e_cpu_solo": "largest v5 turn alone 4335 us (dovre s2 vs spike_mine_block), others <= 3104 us; no v5 turn >= 5 ms"
+ },
+ "notes": [
+  "strike departs later in v5 (median r124 vs r105): forward/home spikes spend titanium; forward waits for need_ti, home_clear does not",
+  "the only paired loss is in gates.txt (b) losses lists; all games are local threat bots or v3, no server game was dissected; no holdout server games touched",
+  "v3 under load is not fully deterministic (cpu soft limits); identity checks are against games run in the same session"
+ ],
+ "limits_kept": "no maps/bank, no sealed maps, nothing committed, nothing sent to the server"
+}

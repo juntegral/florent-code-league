@@ -1,0 +1,32 @@
+$ .venv/bin/fcode bots/_probe/spike_mine_block.py bots/v5/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1727, 'B': 1855} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_mine_block.py bots/v3/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 3290, 'B': 1361} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v5/c_report.py bots/_probe/spike_raider.py maps/hallands.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 2678, 'B': 1794} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v3/c_report.py bots/_probe/spike_raider.py maps/hallands.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 2616, 'B': 2222} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v5/c_report.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 2441, 'B': 3104} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v3/c_report.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1351, 'B': 2443} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_mine.py bots/v5/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1467, 'B': 1775} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_mine.py bots/v3/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1366, 'B': 1075} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_mine_repair.py bots/v5/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1396, 'B': 1841} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_mine_repair.py bots/v3/c_report.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1492, 'B': 1135} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v5/c_report.py maps/senja.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1277, 'B': 1301} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v3/c_report.py maps/senja.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 985, 'B': 1855} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v5/c_report.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1870, 'B': 1077} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v3/c_report.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1973, 'B': 1094} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v5/c_report.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 780, 'B': 758} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/spike_raider.py bots/v3/c_report.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1043, 'B': 787} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}

@@ -1,0 +1,75 @@
+== (b) spike_raider, the four threat bots and v3; 8 combat maps, both seats, seeds 1-2 (192 / 192 games)
+  wins; Tish = mean titanium share; lost = builders lost to spikes; spk = our spikes built; kill = enemy buildings
+  killed by our spikes; dep = strike departure round (median), n = games it departed; fired = FIRE reached or
+  enemy core hit. Same games (opponent, map, seat, seed) on both sides.
+  opponent           | v5  wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  early_sentinel     |     31/32 0.97    0   20  106   116 31/30      |     31/32 0.97    0   15   93   116 31/30     
+  spike_mine         |     32/32 1.00   11  156  157   148 29/28      |     32/32 1.00   80    0    0 128.5 28/28     
+  spike_mine_block   |     32/32 1.00    1  105  103 132.0 32/32      |     32/32 1.00   59    0    0 107.0 28/28     
+  spike_mine_repair  |     32/32 1.00    7  107   94   131 31/31      |     32/32 1.00   18    0    0   120 31/31     
+  spike_raider       |     26/32 0.68   34  256  270 204.0 22/20      |     14/32 0.48  510    0    0    43 11/7      
+  v3                 |     17/32 0.51    0   20   72  67.5 30/24      |     16/32 0.50    0    5    7  67.5 30/24     
+  map                | v5  wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  dovre              |     22/24 0.89    3   77  116   124 21/21      |     21/24 0.87   39    3    8   124 21/21     
+  fano               |     22/24 0.86    3  111  109 100.5 24/22      |     18/24 0.78  118    0    0  87.0 20/19     
+  hallands           |     21/24 0.88   10  110  202   182 21/19      |     19/24 0.82   72    5   75 149.5 18/16     
+  heimaey            |     21/24 0.84   21   90   98   244 23/22      |     19/24 0.80   93    2    4   185 21/19     
+  lofoten            |     22/24 0.86    2  111  116 185.0 18/17      |     20/24 0.83  237    8   13 187.5 14/14     
+  samso              |     20/24 0.84   10   95   91    63 21/19      |     20/24 0.84   49    1    0    61 19/16     
+  senja              |     22/24 0.89    0   15   11  37.0 24/24      |     22/24 0.89    3    0    0  37.0 24/24     
+  tjorn              |     20/24 0.82    4   55   59    99 23/21      |     18/24 0.77   56    1    0  97.5 22/19     
+  all                | v5  wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  all                |     170/192 0.86   53  664  802   124 175/165  |     157/192 0.83  667   20  100   105 159/148 
+  paired: v5 won where v3 lost 14, v3 won where v5 lost 1
+  v5 losses: ['early_sentinel/tjorn/B/s2', 'spike_raider/dovre/A/s1', 'spike_raider/hallands/A/s2', 'spike_raider/heimaey/A/s2', 'spike_raider/samso/B/s1', 'spike_raider/samso/B/s2', 'spike_raider/tjorn/B/s1', 'v3/dovre/B/s1', 'v3/fano/A/s2', 'v3/fano/B/s1', 'v3/hallands/B/s1', 'v3/hallands/B/s2', 'v3/heimaey/A/s2', 'v3/heimaey/B/s1', 'v3/lofoten/B/s1', 'v3/lofoten/B/s2', 'v3/samso/B/s1', 'v3/samso/B/s2', 'v3/senja/A/s1', 'v3/senja/A/s2', 'v3/tjorn/B/s1', 'v3/tjorn/B/s2']
+  v3 losses: ['early_sentinel/tjorn/B/s2', 'spike_raider/dovre/A/s2', 'spike_raider/fano/A/s1', 'spike_raider/fano/A/s2', 'spike_raider/fano/B/s1', 'spike_raider/fano/B/s2', 'spike_raider/hallands/A/s1', 'spike_raider/hallands/A/s2', 'spike_raider/hallands/B/s1', 'spike_raider/heimaey/A/s1', 'spike_raider/heimaey/A/s2', 'spike_raider/heimaey/B/s2', 'spike_raider/lofoten/B/s1', 'spike_raider/lofoten/B/s2', 'spike_raider/samso/B/s1', 'spike_raider/samso/B/s2', 'spike_raider/tjorn/A/s2', 'spike_raider/tjorn/B/s1', 'spike_raider/tjorn/B/s2', 'v3/dovre/B/s1', 'v3/dovre/B/s2', 'v3/fano/A/s2', 'v3/fano/B/s1', 'v3/hallands/B/s1', 'v3/hallands/B/s2', 'v3/heimaey/A/s2', 'v3/heimaey/B/s1', 'v3/lofoten/B/s1', 'v3/lofoten/B/s2', 'v3/samso/B/s1', 'v3/samso/B/s2', 'v3/senja/A/s1', 'v3/senja/A/s2', 'v3/tjorn/B/s1', 'v3/tjorn/B/s2']
+  v5 counters (V3 report lines): {'home_spikes': 549, 'forward_spikes': 39}
+== (c) one switch: narrow (192 games) against v3 in the same games
+  opponent           | nar wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  early_sentinel     |     31/32 0.97    0   15   93   116 31/30      |     31/32 0.97    0   15   93   116 31/30     
+  spike_mine         |     32/32 1.00   12    0    0 107.0 28/28      |     32/32 1.00   80    0    0 128.5 28/28     
+  spike_mine_block   |     32/32 1.00   28    0    0 105.0 28/28      |     32/32 1.00   59    0    0 107.0 28/28     
+  spike_mine_repair  |     32/32 1.00   20    0    0   120 29/29      |     32/32 1.00   18    0    0   120 31/31     
+  spike_raider       |     16/32 0.55  213    0    0  41.0 10/7       |     14/32 0.48  510    0    0    43 11/7      
+  v3                 |     16/32 0.50    0    5    7  67.5 30/24      |     16/32 0.50    0    5    7  67.5 30/24     
+  all                | nar wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  all                |     159/192 0.84  273   20  100 101.0 156/146  |     157/192 0.83  667   20  100   105 159/148 
+  paired: narrow won where v3 lost 3, v3 won where narrow lost 1; result JSON identical to v3 in 106 of 192
+== (c) one switch: homeclear (192 games) against v3 in the same games
+  opponent           | hom wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  early_sentinel     |     31/32 0.97    0   15   93   116 31/30      |     31/32 0.97    0   15   93   116 31/30     
+  spike_mine         |     32/32 1.00   17  148  147   152 31/30      |     32/32 1.00   80    0    0 128.5 28/28     
+  spike_mine_block   |     32/32 1.00    6  117  112   136 31/30      |     32/32 1.00   59    0    0 107.0 28/28     
+  spike_mine_repair  |     32/32 1.00   10  116   99 137.5 32/32      |     32/32 1.00   18    0    0   120 31/31     
+  spike_raider       |     26/32 0.64   88  213  168   184 21/19      |     14/32 0.48  510    0    0    43 11/7      
+  v3                 |     16/32 0.50    0    5    7  67.5 30/24      |     16/32 0.50    0    5    7  67.5 30/24     
+  all                | hom wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  all                |     169/192 0.85  121  614  626 124.5 176/165  |     157/192 0.83  667   20  100   105 159/148 
+  paired: homeclear won where v3 lost 12, v3 won where homeclear lost 0; result JSON identical to v3 in 74 of 192
+== (c) one switch: forward (192 games) against v3 in the same games
+  opponent           | for wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  early_sentinel     |     31/32 0.97    0   20  106   116 31/30      |     31/32 0.97    0   15   93   116 31/30     
+  spike_mine         |     32/32 1.00   80    0    0 128.5 28/28      |     32/32 1.00   80    0    0 128.5 28/28     
+  spike_mine_block   |     32/32 1.00   59    0    0 107.0 28/28      |     32/32 1.00   59    0    0 107.0 28/28     
+  spike_mine_repair  |     32/32 1.00   18    0    0   120 31/31      |     32/32 1.00   18    0    0   120 31/31     
+  spike_raider       |     17/32 0.54  512   30  108    43 11/7       |     14/32 0.48  510    0    0    43 11/7      
+  v3                 |     17/32 0.51    0   20   72  67.5 30/24      |     16/32 0.50    0    5    7  67.5 30/24     
+  all                | for wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  all                |     161/192 0.84  669   70  286   105 159/148  |     157/192 0.83  667   20  100   105 159/148 
+  paired: forward won where v3 lost 4, v3 won where forward lost 0; result JSON identical to v3 in 178 of 192
+== (c) one switch: off (192 games) against v3 in the same games
+  opponent           | off wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  early_sentinel     |     31/32 0.97    0   15   93   116 31/30      |     31/32 0.97    0   15   93   116 31/30     
+  spike_mine         |     32/32 1.00   80    0    0 128.5 28/28      |     32/32 1.00   80    0    0 128.5 28/28     
+  spike_mine_block   |     32/32 1.00   59    0    0 107.0 28/28      |     32/32 1.00   59    0    0 107.0 28/28     
+  spike_mine_repair  |     32/32 1.00   18    0    0   120 31/31      |     32/32 1.00   18    0    0   120 31/31     
+  spike_raider       |     14/32 0.48  510    0    0    43 11/7       |     14/32 0.48  510    0    0    43 11/7      
+  v3                 |     16/32 0.50    0    5    7  67.5 30/24      |     16/32 0.50    0    5    7  67.5 30/24     
+  all                | off wins  Tish lost spk  kill  dep(med),n fired | v3  wins  Tish lost spk  kill  dep(med),n fired
+  all                |     157/192 0.83  667   20  100   105 159/148  |     157/192 0.83  667   20  100   105 159/148 
+  paired: off won where v3 lost 0, v3 won where off lost 0; result JSON identical to v3 in 192 of 192
+== (a) health: every v5 game (no tracebacks, no caught exceptions, no timed-out turns)
+  games checked 1004, bad 0; largest turn time 6147 us (c_off lofoten A s2; 4 games in parallel)
+  pool maps against the starter: senjaA=W senjaB=W fanoA=W fanoB=W dovreA=W dovreB=W hallandsA=W hallandsB=W tjornA=W tjornB=W heimaeyA=W heimaeyB=W lofotenA=W lofotenB=W samsoA=W samsoB=W oresundA=W oresundB=W inariA=W inariB=W
+== (d) economy maps: v5 against v4b (same opponent, seat, seed; full result JSON)
+  identical 24, different 0; oresund titanium: [25080]
