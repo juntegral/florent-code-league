@@ -214,9 +214,12 @@ def analyze(path, us, comms="auto"):
     tle = [e[0] for e in ev if e[1] == "tle" and e[3] == us]
     serr = [e[0] for e in ev if e[1] == "stdout_error" and e[3] == us]
     comm = read_comm(path, us)
+    detected = detect_layout(comm, cores.get(us))
     layout = comms
-    if layout == "auto":
-        layout = detect_layout(comm, cores.get(us))
+    if layout == "auto" or detected == "none" or (layout in HEAD_LAYOUTS and (detected == "v1") != (layout == "v1")):
+        # a layout the store does not show (e.g. the version table names v3 but slot 0 has the v1 head, or slot 0 does
+        # not hold our core position at all) is not trusted; v2 and v3 look the same, so the version decides between them
+        layout = detected
     strike = strike_series(comm, layout)
     res = D["result"]
     side = {}
@@ -233,7 +236,7 @@ def analyze(path, us, comms="auto"):
             "core_hp_min": min(rw[t]["core_hp"] for rw in rows) if N else None,
         }
     m = {
-        "us": us, "comms_layout": layout, "end_round": N - 1, "turns": res["turns"], "winner": res["winner"],
+        "us": us, "comms_layout": layout, "comms_given": comms, "comms_detected": detected, "end_round": N - 1, "turns": res["turns"], "winner": res["winner"],
         "win_condition": res["win_condition"], "ended_before": [r for r in CHECKPOINTS if r > N - 1],
         "sides": side,
         "core_heals": {"count": len(heals), "first": heals[0] if heals else None},
