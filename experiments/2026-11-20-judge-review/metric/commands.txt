@@ -1,0 +1,6 @@
+# commands run (cwd /home/user/florent-code-league); every one exited 0; no server action, no game run
+python3 -I experiments/2026-11-20-judge-review/metric/outcome_assoc.py --versions 5 --workers 2 > .../outcome_assoc_v5.txt   (8m58s; writes outcome_rows_v5.jsonl)
+python3 -I experiments/2026-11-20-judge-review/metric/branch_tradeoffs.py > .../branch_tradeoffs.txt   (reads the judge's saved branch replays; writes branch_tradeoffs.jsonl)
+python3 -I experiments/2026-11-20-judge-review/metric/v9_local_vs_off.py > .../v9_local_vs_off.txt
+python3 -I experiments/2026-11-20-judge-review/metric/scale_check.py > .../scale_check.txt
+# check of seat handling: judge.window(server replay 1b38d886..._game_2, 'A', 10) = {'d_conn': 2, 'ti_share': 0.4118, 'losses': 12, ...} = the judge's baseline row for that game

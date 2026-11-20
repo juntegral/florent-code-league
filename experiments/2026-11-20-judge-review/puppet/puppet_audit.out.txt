@@ -1,0 +1,10 @@
+$ python3 -I puppet_audit.py
+branches scanned 138 (games 23 x alts 6); losses recomputed != judge rows: 0
+prefix PUPPET_FAIL lines (rounds <= R) summed over all branches: 0
+none         games 23 | script acts 2075, ran 2056, dropped 19 (0.9%), failed 0 (0.0%), kindswap 0 | failed by kind {} | dmg events on us 551 (hp 5682) | our losses 183 {'conveyor': 153, 'gunner': 4, 'harvester': 24, 'spike': 2} | opp removed 36 (spikes 24)
+local_guard  games 23 | script acts 2075, ran 1931, dropped 144 (6.9%), failed 237 (11.4%), kindswap 0 | failed by kind {'build': 38, 'fire': 11, 'heal': 33, 'launch': 5, 'move': 150} | dmg events on us 398 (hp 3950) | our losses 86 {'conveyor': 75, 'harvester': 10, 'spike': 1} | opp removed 41 (spikes 24)
+home_clear   games 23 | script acts 2075, ran 1917, dropped 158 (7.6%), failed 216 (10.4%), kindswap 0 | failed by kind {'build': 46, 'convert': 1, 'fire': 3, 'heal': 22, 'launch': 1, 'move': 143} | dmg events on us 419 (hp 4122) | our losses 120 {'conveyor': 99, 'harvester': 20, 'spike': 1} | opp removed 53 (spikes 33)
+narrow       games 23 | script acts 2075, ran 2043, dropped 32 (1.5%), failed 24 (1.2%), kindswap 0 | failed by kind {'build': 3, 'move': 21} | dmg events on us 520 (hp 5310) | our losses 167 {'conveyor': 138, 'gunner': 4, 'harvester': 23, 'spike': 2} | opp removed 31 (spikes 21)
+audit_noidle games 23 | script acts 2075, ran 2012, dropped 63 (3.0%), failed 127 (6.1%), kindswap 0 | failed by kind {'build': 24, 'convert': 4, 'fire': 21, 'move': 78} | dmg events on us 449 (hp 4682) | our losses 143 {'conveyor': 119, 'gunner': 2, 'harvester': 20, 'spike': 2} | opp removed 29 (spikes 16)
+lean         games 23 | script acts 2075, ran 2041, dropped 34 (1.6%), failed 13 (0.6%), kindswap 0 | failed by kind {'build': 1, 'launch': 1, 'move': 11} | dmg events on us 525 (hp 5370) | our losses 176 {'conveyor': 147, 'gunner': 4, 'harvester': 23, 'spike': 2} | opp removed 35 (spikes 23)
+exit 0

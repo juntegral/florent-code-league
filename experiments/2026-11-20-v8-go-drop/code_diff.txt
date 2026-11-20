@@ -1,0 +1,139 @@
+$ for f in bots/v4d/*.py; do b=$(basename $f); [ -f bots/v8/$b ] && ! cmp -s $f bots/v8/$b && echo "DIFF $b"; done; ls bots/v8/*.py | (only-in-v8 check); diff bots/v4d/{strike,squad,mapmem,core_unit,config,main}.py bots/v8/...
+DIFF c_log.py
+DIFF c_report.py
+DIFF c_report_off.py
+DIFF config.py
+DIFF core_unit.py
+DIFF main.py
+DIFF main_off.py
+DIFF mapmem.py
+DIFF squad.py
+DIFF strike.py
+=== diff bots/v4d/strike.py bots/v8/strike.py
+35a36,39
+>         self.lc = cfg["lean"]
+>         self.r_now = 0
+>         self.walk = None            # strike.lean: rounds the first squad took from GO to its first arrival
+>         self.stats = {"lean_place": 0}
+43a48,49
+>             if not self.arrived and self.walk is None and self.phase == comms.PH_GO:
+>                 self.walk = self.r_now - self.t_phase      # strike.lean: the walk as measured
+52a59,60
+>         if self.lc["on"] and self.walk is not None:
+>             return max(5, self.walk)        # strike.lean: the first squad's measured walk, not the Manhattan model
+59a68
+>         self.r_now = r
+100,102c109,118
+<             ready = len(self.arrived & self.squad) >= len(self.squad) or \
+<                 (self.arrived and r - self.t_phase > sc["arrive_wait"])
+<             if ready and stock >= sc["fire_volt"] and ct.get_global_resources() >= min(sc["fire_ti"], self.need_ti(ct)):
+---
+>             lc = self.lc
+>             if lc["on"]:
+>                 # strike.lean (plan.md C1): place as soon as one has arrived, the stock is there and two sentinels are paid
+>                 ready = len(self.arrived & self.squad) >= min(lc["arrive_min"], len(self.squad))
+>                 ti_ok = ct.get_global_resources() >= need_ti(ct, lc["place_guns_min"])
+>             else:
+>                 ready = len(self.arrived & self.squad) >= len(self.squad) or \
+>                     (self.arrived and r - self.t_phase > sc["arrive_wait"])
+>                 ti_ok = ct.get_global_resources() >= min(sc["fire_ti"], self.need_ti(ct))
+>             if ready and stock >= sc["fire_volt"] and ti_ok:
+104a121,122
+>                 if lc["on"]:
+>                     self.stats["lean_place"] += 1
+=== diff bots/v4d/squad.py bots/v8/squad.py
+111a112,118
+>             lc = b.cfg["lean"]
+>             if lc["on"] and lc["sym_fill"] and r >= getattr(self, "fill_next", 0):
+>                 # strike.lean: walls on my side stand on theirs too (the squad otherwise plans through unknown walls,
+>                 # experiments/2026-11-20-v8-local/squad_diag.md)
+>                 self.fill_next = r + lc["fill_every"]
+>                 if mem.fill_sym():
+>                     b.path = None
+118a126,127
+>                 if b.logon:
+>                     b.ev("squad GO: no rally goals")
+120a130,132
+>             if b.logon and r % 5 == 0:
+>                 b.ev("squad GO: pos (%d,%d) cheb %d goals %d res %s" % (pos.x, pos.y, cheb_block(pos.x, pos.y, e[0], e[1]),
+>                                                                     len(goals), res))
+=== diff bots/v4d/mapmem.py bots/v8/mapmem.py
+303a304,325
+>     # ---- strike.lean: unknown terrain from the map's symmetry
+>     def fill_sym(self):
+>         """When the symmetry is known (one candidate left), give every tile still unknown the terrain of its partner if
+>         the partner is known: the map is symmetric (the enemy core sits at the partner of mine), so a wall seen on my
+>         side stands on theirs. Pit tiles (preset) are left as they are. Returns the number of tiles filled."""
+>         code = self.sym_code()
+>         if code == 0:
+>             return 0
+>         W = self.W
+>         env = self.env
+>         n = 0
+>         for i in range(self.N):
+>             if env[i] != 0:
+>                 continue
+>             px, py = self.partner_xy(code, i % W, i // W)
+>             if 0 <= px < W and 0 <= py < self.H:
+>                 e = env[py * W + px]
+>                 if e != 0 and not self.pre[py * W + px]:
+>                     env[i] = e
+>                     n += 1
+>         return n
+> 
+=== diff bots/v4d/core_unit.py bots/v8/core_unit.py
+70a71
+>         self.stats = self.strike.stats
+=== diff bots/v4d/config.py bots/v8/config.py
+1c1,4
+< """Settings of the v5b bot = v5 with v4a's economy-map changes kept to the maps with a plan (oresund, inari; eco section,
+---
+> """Settings of the v8 bot = v4d (v3 combat + the oresund/inari plan path, spike axis off) + strike.lean
+> (experiments/2026-11-20-band-anatomy/plan.md C1) behind the switch lean.on. main.py and c_report.py play the same (lean
+> on); main_off.py and c_report_off.py have it off (= v4d).
+> Earlier text: settings of the v5b bot = v5 with v4a's economy-map changes kept to the maps with a plan (oresund, inari; eco section,
+55a59,62
+>     # strike.lean (experiments/2026-11-20-band-anatomy/plan.md C1): PLACE once arrive_min squad builders have arrived,
+>     # the stock is >= fire_volt and the titanium covers place_guns_min sentinels (reinforce adds the rest); travel is the
+>     # first squad's measured walk; squad builders fill unknown tiles from the map's symmetry while walking (sym_fill)
+>     "lean": {"on": False, "arrive_min": 1, "place_guns_min": 2, "sym_fill": True, "fill_every": 10},
+=== diff bots/v4d/main.py bots/v8/main.py
+4,5c4,6
+< # candidate entry: one item of the spike axis only (loop/queue.md 11-13); main_off.py has none of them (= v3 + v4b ECO)
+< _Base = make_player(merged({"c3": {"narrow": False}, "spike": {"home_clear": False, "forward": False}}))
+---
+> # v8 entry (main): strike.lean (experiments/2026-11-20-band-anatomy/plan.md C1); main.py and c_report.py play the same
+> # (lean on, c_report adds the stderr summary lines); main_off.py and c_report_off.py have lean off (= v4d)
+> _Base = make_player(merged({"lean": {"on": True}}))
+9c10
+<     """Same skeleton as main.py, as a literal `class Player`."""
+---
+>     """The upload check wants a literal top-level `class Player` in main.py."""
+=== diff bots/v4d/main_off.py bots/v8/main_off.py
+4,5c4,6
+< # candidate entry: one item of the spike axis only (loop/queue.md 11-13); main_off.py has none of them (= v3 + v4b ECO)
+< _Base = make_player(merged({"c3": {"narrow": False}, "spike": {"home_clear": False, "forward": False}}))
+---
+> # v8 entry (off): strike.lean (experiments/2026-11-20-band-anatomy/plan.md C1); main.py and c_report.py play the same
+> # (lean on, c_report adds the stderr summary lines); main_off.py and c_report_off.py have lean off (= v4d)
+> _Base = make_player(merged({"lean": {"on": False}}))
+9c10
+<     """Same skeleton as main.py, as a literal `class Player`."""
+---
+>     """The upload check wants a literal top-level `class Player` in main.py."""
+=== grep -n lean|fill_sym|walk bots/v8/*.py
+bots/v8/c_log.py:6:_Base = make_player(merged({"lean": {"on": True}, "debug": {"report": True, "log": True}}))
+bots/v8/c_report.py:6:_Base = make_player(merged({"lean": {"on": True}, "debug": {"report": True}}))
+bots/v8/c_report_off.py:6:_Base = make_player(merged({"lean": {"on": False}, "debug": {"report": True}}))
+bots/v8/config.py:62:    "lean": {"on": False, "arrive_min": 1, "place_guns_min": 2, "sym_fill": True, "fill_every": 10},
+bots/v8/main.py:6:_Base = make_player(merged({"lean": {"on": True}}))
+bots/v8/main_off.py:6:_Base = make_player(merged({"lean": {"on": False}}))
+bots/v8/mapmem.py:305:    def fill_sym(self):
+bots/v8/squad.py:112:            lc = b.cfg["lean"]
+bots/v8/squad.py:117:                if mem.fill_sym():
+bots/v8/strike.py:36:        self.lc = cfg["lean"]
+bots/v8/strike.py:38:        self.walk = None            # strike.lean: rounds the first squad took from GO to its first arrival
+bots/v8/strike.py:48:            if not self.arrived and self.walk is None and self.phase == comms.PH_GO:
+bots/v8/strike.py:49:                self.walk = self.r_now - self.t_phase      # strike.lean: the walk as measured
+bots/v8/strike.py:59:        if self.lc["on"] and self.walk is not None:
+bots/v8/strike.py:60:            return max(5, self.walk)        # strike.lean: the first squad's measured walk, not the Manhattan model

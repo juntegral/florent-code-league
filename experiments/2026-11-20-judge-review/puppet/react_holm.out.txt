@@ -1,0 +1,9 @@
+$ python3 -I react_holm.py
+rows 2660, replaced 46; tests 1025
+judge puppet (recomputed)  home_clear  verdict mistake       | losses mean +2.739 [+1.551, +3.928] p 0.000015 Holm p 0.0154 | why: the alternative is better on losses (Holm p < 0.05), worse on none
+judge puppet (recomputed)  local_guard verdict mistake       | losses mean +4.217 [+2.823, +5.612] p 0.000005 Holm p 0.0051 | why: the alternative is better on losses (Holm p < 0.05), worse on none
+judge puppet (recomputed)  verdict counts {'mistake': 2, 'no difference': 157, 'undetermined': 46}
+spike-reactive             home_clear  verdict undetermined  | losses mean +1.522 [+0.336, +2.708] p 0.014899 Holm p 1.0000 | why: no metric beyond noise and not inside the margins
+spike-reactive             local_guard verdict undetermined  | losses mean +2.435 [+1.041, +3.829] p 0.000500 Holm p 0.5124 | why: no metric beyond noise and not inside the margins
+spike-reactive             verdict counts {'no difference': 157, 'undetermined': 48}
+exit 0

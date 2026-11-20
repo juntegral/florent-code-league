@@ -1,0 +1,18 @@
+$ python3 -I silent.py
+none         opp spike turns 1974 | with our entity adjacent 456: fired 158, SILENT 298 (65.4%) | fired with nothing adjacent 0 | opp spikes built in window 70 | silent turns by adjacent kind {'builder_bot': 22, 'conveyor': 215, 'gunner': 18, 'harvester': 125, 'spike': 17}
+local_guard  opp spike turns 1758 | with our entity adjacent 620: fired 87, SILENT 533 (86.0%) | fired with nothing adjacent 3 | opp spikes built in window 55 | silent turns by adjacent kind {'builder_bot': 30, 'conveyor': 402, 'harvester': 223, 'spike': 290}
+home_clear   opp spike turns 1636 | with our entity adjacent 622: fired 98, SILENT 524 (84.2%) | fired with nothing adjacent 2 | opp spikes built in window 54 | silent turns by adjacent kind {'builder_bot': 22, 'conveyor': 270, 'gunner': 31, 'harvester': 132, 'spike': 283}
+narrow       opp spike turns 1986 | with our entity adjacent 560: fired 145, SILENT 415 (74.1%) | fired with nothing adjacent 0 | opp spikes built in window 70 | silent turns by adjacent kind {'builder_bot': 16, 'conveyor': 314, 'gunner': 18, 'harvester': 172, 'spike': 17}
+audit_noidle opp spike turns 1995 | with our entity adjacent 626: fired 121, SILENT 505 (80.7%) | fired with nothing adjacent 2 | opp spikes built in window 66 | silent turns by adjacent kind {'builder_bot': 91, 'conveyor': 393, 'gunner': 12, 'harvester': 126, 'spike': 17}
+lean         opp spike turns 1971 | with our entity adjacent 452: fired 150, SILENT 302 (66.8%) | fired with nothing adjacent 2 | opp spikes built in window 70 | silent turns by adjacent kind {'builder_bot': 15, 'conveyor': 218, 'gunner': 18, 'harvester': 136, 'spike': 17}
+
+local_guard: extra silent adjacent spike turns per game (alt - base) [33, 9, -2, -6, 0, 1, 0, 6, 0, 6, -1, 17, 8, -1, 10, 38, 44, 6, 6, 19, 21, 23, -2]
+  games with no extra silent turns: 8, their gains [7, 11, 0, 0, 2, 9, 3, 2] (mean 4.25, sign-flip p 0.0312)
+  games with extra silent turns: 15, mean gain 4.20; total gain 63 of 97
+  total extra silent adjacent spike turns 235 vs total loss gain 97
+
+home_clear: extra silent adjacent spike turns per game (alt - base) [24, 1, -1, 1, 14, 4, 0, 1, 0, 6, -1, 9, 0, 15, 10, 10, 62, 6, 1, 17, 0, 18, 29]
+  games with no extra silent turns: 6, their gains [7, 0, 0, 7, 0, 0] (mean 2.33, sign-flip p 0.5000)
+  games with extra silent turns: 17, mean gain 2.88; total gain 49 of 63
+  total extra silent adjacent spike turns 226 vs total loss gain 63
+exit 0

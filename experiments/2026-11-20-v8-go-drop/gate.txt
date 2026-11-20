@@ -1,0 +1,54 @@
+$ python3 -I experiments/2026-11-20-v8-go-drop/gate.py
+v5 combat 104 GO 69 no-GO 35
+   no-GO  stock and titanium ok (other: travel/candidates/timing) 7
+   no-GO  stock<60 all game (max 0)                               17
+   no-GO  stock<60 all game (max >0)                              11
+   voltium_collected: GO games median 350, no-GO games median 10; no-GO with voltium_collected==0: 17
+   GO games with voltium_collected==0: 0
+   no-GO turns median 786; GO round median 69
+v8 combat 36 GO 19 no-GO 17
+   no-GO  stock and titanium ok (other: travel/candidates/timing) 5
+   no-GO  stock<60 all game (max 0)                               4
+   no-GO  stock<60 all game (max >0)                              8
+   voltium_collected: GO games median 280, no-GO games median 30; no-GO with voltium_collected==0: 4
+   GO games with voltium_collected==0: 0
+   no-GO turns median 1000; GO round median 47
+
+per game (opponent, map): v5 passes [seat GO/noGO turns voltium_collected won] | v8 pass
+5m                     dovre     | A:GO135 t1000 V1030 L  A:GO111 t384 V290 L  B:GO125 t224 V280 W             | B:GO129 t1000 V290 L
+5m                     fano      | A:GO42 t84 V260 W  B:GO42 t77 V210 W                                        | B:GO40 t304 V210 L
+5m                     hallands  | A:GO125 t343 V150 L  A:GO122 t157 V220 W  B:GO135 t190 V190 W               | B:GO111 t173 V260 W
+5m                     heimaey   | A:GO52 t130 V510 W  B:GO77 t161 V620 W                                      | B:GO76 t113 V380 W
+5m                     senja     | A:GO39 t166 V740 W  B:GO42 t131 V560 W                                      | B:GO39 t90 V370 W
+5m                     tjorn     | A:GO96 t143 V580 W  B:GO42 t126 V500 W                                      | B:GO41 t83 V280 W
+Big O                  dovre     | B:-- t742 V0 L  B:-- t1000 V0 L  B:-- t1000 V0 L                            | A:-- t1000 V0 L
+Big O                  fano      | B:GO69 t1000 V130 L  B:GO99 t1000 V240 L  B:-- t1000 V230 L                 | A:-- t1000 V20 L
+Big O                  hallands  | B:-- t1000 V0 L  B:-- t1000 V0 L  B:GO175 t261 V240 W                       | A:-- t1000 V20 L
+Big O                  heimaey   | B:GO44 t136 V490 W  B:-- t522 V220 L  B:GO76 t421 V310 L                    | A:GO45 t1000 V100 L
+Big O                  senja     | B:GO33 t118 V430 W  B:GO41 t139 V530 W  B:GO42 t133 V480 W                  | A:GO35 t126 V390 W
+Big O                  tjorn     | B:GO52 t1000 V90 L  B:GO52 t163 V190 W  B:GO54 t1000 V70 L                  | A:GO55 t1000 V220 L
+Leviathan              dovre     | A:GO414 t501 V160 W  B:GO164 t1000 V4240 W  B:GO238 t1000 V2880 L           | B:-- t411 V30 L
+Leviathan              fano      | A:GO53 t107 V260 W  B:GO64 t109 V270 W  B:GO42 t86 V170 W                   | B:GO47 t474 V150 L
+Leviathan              hallands  | A:GO142 t206 V380 W  B:GO171 t252 V430 W  B:GO146 t221 V400 W               | B:GO126 t181 V260 W
+Leviathan              heimaey   | A:GO64 t1000 V4840 W  B:GO85 t163 V620 W  B:GO101 t147 V560 W               | B:GO93 t145 V540 W
+Leviathan              senja     | A:GO39 t1000 V4910 W  B:GO37 t158 V720 W  B:GO35 t128 V570 W                | B:GO47 t109 V470 W
+Leviathan              tjorn     | A:GO44 t1000 V100 L  B:GO37 t260 V1170 W  B:GO46 t1000 V100 L               | B:GO52 t1000 V180 L
+Lorem Ipsum            dovre     | B:-- t317 V0 L  A:-- t1000 V0 L  B:-- t1000 V0 L                            | B:-- t1000 V0 L
+Lorem Ipsum            fano      | B:GO525 t764 V240 L  A:GO136 t170 V660 W  B:GO92 t151 V210 W                | B:-- t156 V260 L
+Lorem Ipsum            hallands  | B:-- t379 V0 L  A:GO140 t185 V160 W  B:-- t1000 V0 L                        | B:-- t1000 V0 L
+Lorem Ipsum            heimaey   | B:-- t1000 V100 L  A:-- t1000 V0 L  B:-- t361 V90 L                         | B:-- t627 V90 L
+Lorem Ipsum            senja     | B:GO35 t131 V430 W  A:GO36 t1000 V290 L  B:GO84 t167 V650 W                 | B:GO40 t91 V370 W
+Lorem Ipsum            tjorn     | B:-- t153 V40 L  A:-- t169 V40 L  B:GO72 t143 V90 L                         | B:-- t1000 V100 L
+Pantheon               dovre     | A:-- t1000 V0 L  A:-- t1000 V0 L  B:GO110 t169 V180 W                       | A:-- t1000 V30 L
+Pantheon               fano      | A:-- t1000 V0 L  A:GO344 t647 V800 L  B:-- t438 V10 L                       | A:-- t259 V20 L
+Pantheon               hallands  | A:-- t1000 V50 L  A:-- t1000 V0 L  B:-- t1000 V0 L                          | A:-- t1000 V0 L
+Pantheon               heimaey   | A:-- t416 V100 L  A:-- t302 V100 L  B:-- t786 V30 L                         | A:-- t1000 V220 L
+Pantheon               senja     | A:GO45 t219 V830 L  A:GO43 t217 V460 L  B:GO37 t201 V350 L                  | A:GO35 t310 V1120 W
+Pantheon               tjorn     | A:-- t1000 V30 L  A:GO252 t1000 V2000 L  B:GO40 t1000 V60 L                 | A:-- t1000 V10 L
+The Flotte Experience  dovre     | B:-- t223 V0 L  A:-- t158 V40 L  A:GO114 t148 V90 L                         | A:GO112 t113 V60 L
+The Flotte Experience  fano      | B:-- t112 V10 L  A:GO82 t247 V110 L  A:-- t178 V20 L                        | A:GO83 t205 V100 L
+The Flotte Experience  hallands  | B:GO107 t166 V60 L  A:GO127 t163 V240 W  A:GO122 t186 V210 W                | A:-- t193 V80 L
+The Flotte Experience  heimaey   | B:GO43 t142 V300 L  A:GO93 t110 V320 L  A:-- t141 V370 L                    | A:-- t204 V330 L
+The Flotte Experience  senja     | B:GO33 t491 V2380 W  A:GO38 t93 V370 L  A:GO38 t92 V380 L                   | A:GO38 t115 V480 W
+The Flotte Experience  tjorn     | B:GO40 t110 V410 L  A:-- t135 V40 L  A:-- t126 V40 L                        | A:-- t1000 V40 L
+EXIT 0

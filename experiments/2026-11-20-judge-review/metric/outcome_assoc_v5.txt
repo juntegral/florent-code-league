@@ -1,0 +1,79 @@
+games per version (decoded, Holdout.why None): {5: 171} re-check skipped: {}
+rows 171, errors 0 []
+
+== version 5 (v4d): 171 games, won 111
+anchor            n  won | metric      AUC  perm p | AUCopp  perm p pairs |  rho_m
+spike            28    1 | losses    0.778  0.538 |  1.000  0.665     2 |  0.414
+spike            28    1 | ti_share  0.926  0.211 |  1.000  0.665     2 |  0.100
+spike            28    1 | d_conn    0.611  0.827 |  1.000  0.665     2 |  0.313
+spike            28    1 | d_core    0.556  1.000 |  0.500  1.000     2 | -0.308
+spike<80         22    1 | losses    0.714  0.677 |  1.000  0.674     2 |  0.437
+spike<80         22    1 | ti_share  0.905  0.273 |  1.000  0.674     2 |  0.233
+spike<80         22    1 | d_conn    0.500  1.000 |  1.000  0.674     2 |  0.437
+spike<80         22    1 | d_core    0.548  1.000 |  0.500  1.000     2 | -0.225
+chain_cut        77   21 | losses    0.739  0.002 |  0.559  0.609   102 |  0.229
+chain_cut        77   21 | ti_share  0.814  0.000 |  0.676  0.106   102 |  0.438
+chain_cut        77   21 | d_conn    0.535  0.640 |  0.407  0.359   102 |  0.167
+chain_cut        77   21 | d_core    0.495  0.928 |  0.510  1.000   102 | -0.195
+core_hit         39    5 | losses    0.874  0.005 |  0.900  0.461    10 |  0.370
+core_hit         39    5 | ti_share  0.979  0.000 |  1.000  0.181    10 |  0.560
+core_hit         39    5 | d_conn    0.656  0.167 |  0.600  1.000    10 |  0.080
+core_hit         39    5 | d_core    0.791  0.037 |  0.400  0.907    10 |  0.000
+enemy_in_half   119   59 | losses    0.681  0.000 |  0.615  0.056   169 |  0.385
+enemy_in_half   119   59 | ti_share  0.624  0.020 |  0.595  0.285   169 |  0.172
+enemy_in_half   119   59 | d_conn    0.573  0.155 |  0.580  0.348   169 |  0.095
+enemy_in_half   119   59 | d_core    0.509  0.690 |  0.488  1.000   169 | -0.138
+r100            154   99 | losses    0.846  0.000 |  0.783  0.000   260 |  0.673
+r100            154   99 | ti_share  0.962  0.000 |  0.854  0.000   260 |  0.806
+r100            154   99 | d_conn    0.673  0.000 |  0.513  0.827   260 |  0.362
+r100            154   99 | d_core    0.544  0.021 |  0.537  0.199   260 |  0.058
+r200            105   62 | losses    0.925  0.000 |  0.866  0.000   116 |  0.724
+r200            105   62 | ti_share  0.971  0.000 |  0.927  0.000   116 |  0.816
+r200            105   62 | d_conn    0.583  0.004 |  0.534  0.230   116 |  0.351
+r200            105   62 | d_core    0.512  0.456 |  0.513  0.546   116 |  0.001
+r25             171  111 | losses    0.745  0.000 |  0.697  0.001   307 |  0.526
+r25             171  111 | ti_share  0.796  0.000 |  0.757  0.000   307 |  0.570
+r25             171  111 | d_conn    0.819  0.000 |  0.787  0.000   307 |  0.491
+r25             171  111 | d_core    0.504  0.769 |  0.507  0.959   307 | -0.007
+r50             171  111 | losses    0.755  0.000 |  0.708  0.000   307 |  0.600
+r50             171  111 | ti_share  0.917  0.000 |  0.844  0.000   307 |  0.760
+r50             171  111 | d_conn    0.606  0.014 |  0.510  0.901   307 |  0.236
+r50             171  111 | d_core    0.525  0.127 |  0.520  0.531   307 |  0.028
+threat_near      96   38 | losses    0.854  0.000 |  0.619  0.259    97 |  0.605
+threat_near      96   38 | ti_share  0.835  0.000 |  0.706  0.060    97 |  0.561
+threat_near      96   38 | d_conn    0.752  0.000 |  0.613  0.293    97 |  0.438
+threat_near      96   38 | d_core    0.555  0.072 |  0.474  0.663    97 | -0.146
+  spike        losses mean: won 5.00 (n 1), lost 9.48 (n 27), lost - won +4.48
+  spike<80     losses mean: won 5.00 (n 1), lost 8.05 (n 21), lost - won +3.05
+  threat_near  losses mean: won 0.61 (n 38), lost 5.66 (n 58), lost - won +5.05
+  chain_cut    losses mean: won 1.57 (n 21), lost 4.84 (n 56), lost - won +3.27
+  r50          losses mean: won 0.27 (n 111), lost 2.12 (n 60), lost - won +1.85
+  r100         losses mean: won 0.36 (n 99), lost 3.87 (n 55), lost - won +3.51
+
+== spike<80 cell games (v5): 22, won 1
+  bb55ce13-4 kladde chatte tville ( samso    won=False titanium_collected margin -24310 last  999 | R  67 losses  8 ti_share 0.510 d_conn -2 d_core +0
+  ac7d32a6-2 potionarcher           lofoten  won=False titanium_collected margin -20140 last  999 | R  36 losses  9 ti_share 0.286 d_conn -3 d_core +0
+  0ac0f720-e 5m                     fano     won=False titanium_collected margin -14120 last  999 | R  62 losses 14 ti_share 0.097 d_conn -4 d_core +0
+  bb55ce13-4 kladde chatte tville ( fano     won=False titanium_collected margin -10930 last  999 | R  19 losses  9 ti_share 0.500 d_conn -3 d_core +0
+  1b38d886-b Pantheon               fano     won=False titanium_collected margin -10090 last  999 | R  10 losses 12 ti_share 0.412 d_conn +2 d_core +0
+  97632a10-c Pantheon               hallands won=False titanium_collected margin  -9210 last  999 | R  79 losses 15 ti_share 0.194 d_conn -5 d_core +0
+  1b38d886-b Pantheon               hallands won=False titanium_collected margin  -8800 last  999 | R  42 losses 11 ti_share 0.210 d_conn -2 d_core +0
+  1b38d886-b Pantheon               dovre    won=False titanium_collected margin  -6420 last  999 | R  51 losses  4 ti_share 0.435 d_conn +0 d_core +0
+  97632a10-c Pantheon               dovre    won=False titanium_collected margin  -4680 last  999 | R  60 losses 11 ti_share 0.381 d_conn -1 d_core +0
+  97632a10-c Pantheon               tjorn    won=False titanium_collected margin  -3760 last  999 | R  16 losses  7 ti_share 0.000 d_conn -1 d_core +0
+  97632a10-c Pantheon               fano     won=False core_destroyed     margin  -3040 last  646 | R  17 losses  5 ti_share 0.556 d_conn +1 d_core -26
+  1b38d886-b Pantheon               tjorn    won=False titanium_collected margin  -2460 last  999 | R  24 losses  4 ti_share 0.000 d_conn +0 d_core +0
+  1b38d886-b Pantheon               heimaey  won=False core_destroyed     margin  -1880 last  415 | R  21 losses  4 ti_share 0.100 d_conn +1 d_core +0
+  1b38d886-b Pantheon               senja    won=False core_destroyed     margin  -1870 last  218 | R  31 losses  8 ti_share 0.455 d_conn -1 d_core +0
+  97632a10-c Pantheon               senja    won=False core_destroyed     margin  -1450 last  216 | R  31 losses  3 ti_share 0.455 d_conn -1 d_core +0
+  97632a10-c Pantheon               heimaey  won=False core_destroyed     margin  -1360 last  301 | R  21 losses  5 ti_share 0.100 d_conn -2 d_core +0
+  bb55ce13-4 kladde chatte tville ( senja    won=True  core_destroyed     margin  -1360 last  243 | R  17 losses  5 ti_share 0.600 d_conn -1 d_core +0
+  416dc61d-b The Flotte Experience  fano     won=False core_destroyed     margin  -1200 last  210 | R  12 losses 15 ti_share 1.000 d_conn -1 d_core +0
+  6f6b7407-f The Flotte Experience  fano     won=False core_destroyed     margin  -1130 last  246 | R  10 losses 10 ti_share 1.000 d_conn +2 d_core +0
+  6f6b7407-f The Flotte Experience  tjorn    won=False core_destroyed     margin   -550 last  134 | R  28 losses  6 ti_share 0.111 d_conn +0 d_core +26
+  416dc61d-b The Flotte Experience  dovre    won=False core_destroyed     margin   -470 last  120 | R  75 losses  6 ti_share 0.314 d_conn -3 d_core -180
+  02428f79-a The Flotte Experience  fano     won=False core_destroyed     margin    -40 last  111 | R  11 losses  3 ti_share 0.545 d_conn +2 d_core -56
+
+real	8m57.729s
+user	16m36.311s
+sys	0m3.111s

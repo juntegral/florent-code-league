@@ -1,0 +1,77 @@
+games 23; losses equal to judge rows.jsonl except 0
+
+baseline (= server game) means over the window:
+  losses 7.96, lost_conveyor 6.65, lost_harvester 1.04, lost_builder_bot 0.00, lost_spike 0.09, lost_other 0.17, ti_coll 73.91, d_stock -59.17, outflow 133.09, value -20.78, harv 3.09, bots 4.48, conv 21.83, spike 0.04, ents 30.26, placed 11.22, placed_harvester 1.57, placed_conveyor 8.43, placed_spike 0.09, placed_builder_bot 0.26, heals 4.22, enemy_lost 1.52
+
+== local_guard - baseline, paired over 23 games: mean [95% t interval] sign-flip p; counts of games with diff >0, <0, =0
+  losses                -4.22 [   -5.54,    -2.89]  p 0.0000  (+ 0, - 21, 0 2)
+  lost_conveyor         -3.39 [   -4.67,    -2.11]  p 0.0000  (+ 0, - 18, 0 5)
+  lost_harvester        -0.61 [   -0.85,    -0.37]  p 0.0002  (+ 0, - 13, 0 10)
+  lost_builder_bot      +0.00 [   +0.00,    +0.00]  p 1.0000  (+ 0, - 0, 0 23)
+  lost_spike            -0.04 [   -0.13,    +0.04]  p 1.0000  (+ 0, - 1, 0 22)
+  lost_other            -0.17 [   -0.33,    -0.02]  p 0.1302  (+ 0, - 4, 0 19)
+  ti_coll               +3.48 [  -11.89,   +18.85]  p 0.7046  (+ 5, - 5, 0 13)
+  d_stock              +43.52 [   +7.59,   +79.45]  p 0.0262  (+ 16, - 7, 0 0)
+  outflow              -40.04 [  -79.01,    -1.08]  p 0.0572  (+ 7, - 16, 0 0)
+  value                +48.13 [  +23.79,   +72.47]  p 0.0009  (+ 19, - 4, 0 0)
+  harv                  -0.22 [   -0.72,    +0.29]  p 0.5194  (+ 6, - 7, 0 10)
+  bots                  -0.04 [   -0.19,    +0.11]  p 1.0000  (+ 1, - 2, 0 20)
+  conv                  -0.78 [   -2.55,    +0.99]  p 0.4142  (+ 10, - 9, 0 4)
+  spike                 +1.04 [   +0.76,    +1.33]  p 0.0000  (+ 18, - 0, 0 5)
+  ents                  -0.48 [   -2.57,    +1.61]  p 0.6749  (+ 12, - 9, 0 2)
+  placed                -4.70 [   -6.70,    -2.69]  p 0.0001  (+ 4, - 17, 0 2)
+  placed_harvester      -0.83 [   -1.31,    -0.34]  p 0.0028  (+ 0, - 10, 0 13)
+  placed_conveyor       -4.17 [   -5.98,    -2.37]  p 0.0001  (+ 3, - 15, 0 5)
+  placed_spike          +1.00 [   +0.70,    +1.30]  p 0.0000  (+ 17, - 0, 0 6)
+  placed_builder_bot    -0.04 [   -0.19,    +0.11]  p 1.0000  (+ 1, - 2, 0 20)
+  heals                 +9.74 [   +6.03,   +13.45]  p 0.0001  (+ 18, - 2, 0 3)
+  enemy_lost            +0.22 [   -0.36,    +0.79]  p 0.5635  (+ 9, - 7, 0 7)
+
+== home_clear - baseline, paired over 23 games: mean [95% t interval] sign-flip p; counts of games with diff >0, <0, =0
+  losses                -2.74 [   -3.87,    -1.61]  p 0.0000  (+ 0, - 17, 0 6)
+  lost_conveyor         -2.35 [   -3.41,    -1.29]  p 0.0003  (+ 0, - 14, 0 9)
+  lost_harvester        -0.17 [   -0.37,    +0.03]  p 0.2161  (+ 1, - 5, 0 17)
+  lost_builder_bot      +0.00 [   +0.00,    +0.00]  p 1.0000  (+ 0, - 0, 0 23)
+  lost_spike            -0.04 [   -0.13,    +0.04]  p 1.0000  (+ 0, - 1, 0 22)
+  lost_other            -0.17 [   -0.33,    -0.02]  p 0.1302  (+ 0, - 4, 0 19)
+  ti_coll               +0.87 [  -11.81,   +13.55]  p 0.9326  (+ 5, - 4, 0 14)
+  d_stock              -29.87 [  -59.29,    -0.45]  p 0.0553  (+ 7, - 13, 0 3)
+  outflow              +30.74 [   +4.32,   +57.16]  p 0.0336  (+ 14, - 6, 0 3)
+  value                 -4.74 [  -24.33,   +14.85]  p 0.6380  (+ 8, - 12, 0 3)
+  harv                  -0.17 [   -0.41,    +0.06]  p 0.2892  (+ 2, - 6, 0 15)
+  bots                  -0.09 [   -0.20,    +0.03]  p 0.5044  (+ 0, - 2, 0 21)
+  conv                  +1.13 [   -1.04,    +3.30]  p 0.3340  (+ 11, - 7, 0 5)
+  spike                 +1.39 [   +0.99,    +1.80]  p 0.0000  (+ 19, - 0, 0 4)
+  ents                  +2.26 [   -0.08,    +4.61]  p 0.0794  (+ 14, - 6, 0 3)
+  placed                -0.48 [   -2.59,    +1.63]  p 0.6933  (+ 12, - 8, 0 3)
+  placed_harvester      -0.35 [   -0.55,    -0.15]  p 0.0081  (+ 0, - 8, 0 15)
+  placed_conveyor       -1.22 [   -3.36,    +0.93]  p 0.2951  (+ 8, - 8, 0 7)
+  placed_spike          +1.35 [   +0.93,    +1.77]  p 0.0000  (+ 18, - 0, 0 5)
+  placed_builder_bot    -0.09 [   -0.20,    +0.03]  p 0.5044  (+ 0, - 2, 0 21)
+  heals                 +2.61 [   +0.15,    +5.07]  p 0.0516  (+ 12, - 3, 0 8)
+  enemy_lost            +0.74 [   +0.02,    +1.46]  p 0.0745  (+ 11, - 3, 0 9)
+
+per game (local_guard - baseline): gid R | dlosses dti_coll doutflow dplaced dharv@R+25 dbots@R+25 dheals dvalue
+  02428f79-a R11  The Flotte Experienc |  -1   -50   -72  -8 +0 -1   -4    +8
+  0ac0f720-e R62  5m                   |  -4    +0  +189  +2 +1 +0   +8   -90
+  1b38d886-b R31  Pantheon             |  -7    +0   -30  -5 +1 +0   +7   +70
+  1b38d886-b R10  Pantheon             | -11   -70   -42  -6 -1 +0  +18   -13
+  1b38d886-b R51  Pantheon             |  +0    +0    -1  +0 +0 +0   +0    +1
+  1b38d886-b R42  Pantheon             |  -8   +60   +59  +2 +0 +0   +3   +48
+  1b38d886-b R24  Pantheon             |  +0    +0    +5  +1 +0 +0   +0    -2
+  1b38d886-b R21  Pantheon             |  -2    +0   -66  -6 -1 +0  +14   +37
+  236b5b28-d R63  5m                   |  -2    +0   -36  -1 +1 +0  +29   +39
+  416dc61d-b R75  The Flotte Experienc |  -1    +0   +13  +0 +1 +0  +13    +7
+  416dc61d-b R12  The Flotte Experienc |  -9   -30   -67  -8 -2 +0  +10   +40
+  6f6b7407-f R10  The Flotte Experienc |  -9   -30  -164 -17 -3 +0  +21   +93
+  6f6b7407-f R28  The Flotte Experienc |  -1    +0   -90  -8 +0 +0  +14   +52
+  97632a10-c R31  Pantheon             |  -3   +30   +33  +2 +1 +0  +18   +46
+  97632a10-c R17  Pantheon             |  -3   -40  -223  -6 +0 -1   -7  +147
+  97632a10-c R60  Pantheon             |  -6   +40   -53  -9 +0 +0   +8  +101
+  97632a10-c R79  Pantheon             |  -5    +0   +17  -4 +0 +0   +1    +3
+  97632a10-c R16  Pantheon             |  -3    +0    -4 -11 +0 +0  +20    -3
+  97632a10-c R21  Pantheon             |  -3    +0   -65  -6 -1 +0  +15   +39
+  ac7d32a6-2 R36  potionarcher         |  -7   +80   +81  -2 +2 +0  +20   +82
+  bb55ce13-4 R19  kladde chatte tville |  -8   +90   -44  -5 -1 +1   +9  +153
+  bb55ce13-4 R17  kladde chatte tville |  -2    +0  -260 -11 -3 +0   +7  +165
+  bb55ce13-4 R67  kladde chatte tville |  -2    +0  -101  -2 +0 +0   +0   +84

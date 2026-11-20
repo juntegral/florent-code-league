@@ -1,0 +1,67 @@
+$ python3 -I attrib.py
+none         damage events on us by attacker {'opp:builder_bot': 106, 'opp:gunner': 4, 'opp:sentinel': 25, 'opp:spike': 416}
+none         our losses by attacker of last hit {'opp:builder_bot': 8, 'opp:gunner': 1, 'opp:sentinel': 1, 'opp:spike': 173}
+local_guard  damage events on us by attacker {'opp:builder_bot': 91, 'opp:sentinel': 14, 'opp:spike': 293}
+local_guard  our losses by attacker of last hit {'opp:builder_bot': 5, 'opp:spike': 81}
+home_clear   damage events on us by attacker {'opp:builder_bot': 99, 'opp:sentinel': 14, 'opp:spike': 306}
+home_clear   our losses by attacker of last hit {'opp:builder_bot': 6, 'opp:spike': 114}
+
+== local_guard vs none, per game (gain = base losses - alt losses; extra_broken = alt broken - base broken; broken = PUPPET_FAIL + dropped script actions in window)
+  02428f79-aeba R11  gain  +1  extra_broken   +9  gain from opp-builder kills  +0, from opp-spike kills  +1
+  0ac0f720-ec97 R62  gain  +4  extra_broken  +19  gain from opp-builder kills  +0, from opp-spike kills  +4
+  1b38d886-ba5f R31  gain  +7  extra_broken  +29  gain from opp-builder kills  +0, from opp-spike kills  +7
+  1b38d886-ba5f R10  gain +11  extra_broken  +31  gain from opp-builder kills  +1, from opp-spike kills +10
+  1b38d886-ba5f R51  gain  +0  extra_broken   +0  gain from opp-builder kills  +0, from opp-spike kills  +0
+  1b38d886-ba5f R42  gain  +8  extra_broken  +30  gain from opp-builder kills  +0, from opp-spike kills  +8
+  1b38d886-ba5f R24  gain  +0  extra_broken   +4  gain from opp-builder kills  +0, from opp-spike kills  +0
+  1b38d886-ba5f R21  gain  +2  extra_broken  +11  gain from opp-builder kills  +0, from opp-spike kills  +2
+  236b5b28-d026 R63  gain  +2  extra_broken  +33  gain from opp-builder kills  +0, from opp-spike kills  +2
+  416dc61d-ba70 R75  gain  +1  extra_broken   +6  gain from opp-builder kills  +0, from opp-spike kills  +1
+  416dc61d-ba70 R12  gain  +9  extra_broken  +54  gain from opp-builder kills  +0, from opp-spike kills  +9
+  6f6b7407-f233 R10  gain  +9  extra_broken  +29  gain from opp-builder kills  +0, from opp-spike kills  +9
+  6f6b7407-f233 R28  gain  +1  extra_broken   +5  gain from opp-builder kills  +0, from opp-spike kills  +1
+  97632a10-c7da R31  gain  +3  extra_broken  +21  gain from opp-builder kills  +0, from opp-spike kills  +3
+  97632a10-c7da R17  gain  +3  extra_broken  +19  gain from opp-builder kills  +0, from opp-spike kills  +1
+  97632a10-c7da R60  gain  +6  extra_broken  +10  gain from opp-builder kills  +1, from opp-spike kills  +5
+  97632a10-c7da R79  gain  +5  extra_broken   +5  gain from opp-builder kills  +0, from opp-spike kills  +5
+  97632a10-c7da R16  gain  +3  extra_broken  +19  gain from opp-builder kills  +0, from opp-spike kills  +3
+  97632a10-c7da R21  gain  +3  extra_broken   +3  gain from opp-builder kills  +1, from opp-spike kills  +2
+  ac7d32a6-271d R36  gain  +7  extra_broken   +2  gain from opp-builder kills  +0, from opp-spike kills  +7
+  bb55ce13-4f3c R19  gain  +8  extra_broken  +12  gain from opp-builder kills  +0, from opp-spike kills  +8
+  bb55ce13-4f3c R17  gain  +2  extra_broken   +5  gain from opp-builder kills  +0, from opp-spike kills  +2
+  bb55ce13-4f3c R67  gain  +2  extra_broken   +6  gain from opp-builder kills  +0, from opp-spike kills  +2
+  Pearson r(gain, extra_broken) 0.614, Spearman 0.584
+  games with extra_broken <= 0: 1, mean gain 0.00, gains [0]
+  games with extra_broken > 0: 22, mean gain 4.41
+  total gain 97: from opp builder kills 3, from opp spike kills 92, other 2
+
+== home_clear vs none, per game (gain = base losses - alt losses; extra_broken = alt broken - base broken; broken = PUPPET_FAIL + dropped script actions in window)
+  02428f79-aeba R11  gain  +1  extra_broken  +15  gain from opp-builder kills  +0, from opp-spike kills  +1
+  0ac0f720-ec97 R62  gain  +3  extra_broken  +15  gain from opp-builder kills  +0, from opp-spike kills  +3
+  1b38d886-ba5f R31  gain  +7  extra_broken  +35  gain from opp-builder kills  +0, from opp-spike kills  +7
+  1b38d886-ba5f R10  gain  +8  extra_broken  +35  gain from opp-builder kills  +1, from opp-spike kills  +7
+  1b38d886-ba5f R51  gain  +0  extra_broken   +7  gain from opp-builder kills  +0, from opp-spike kills  +0
+  1b38d886-ba5f R42  gain  +8  extra_broken  +30  gain from opp-builder kills  +0, from opp-spike kills  +8
+  1b38d886-ba5f R24  gain  +0  extra_broken   +0  gain from opp-builder kills  +0, from opp-spike kills  +0
+  1b38d886-ba5f R21  gain  +1  extra_broken  +12  gain from opp-builder kills  +0, from opp-spike kills  +1
+  236b5b28-d026 R63  gain  +0  extra_broken   +0  gain from opp-builder kills  +0, from opp-spike kills  +0
+  416dc61d-ba70 R75  gain  +0  extra_broken   +0  gain from opp-builder kills  +0, from opp-spike kills  +0
+  416dc61d-ba70 R12  gain  +7  extra_broken  +74  gain from opp-builder kills  +0, from opp-spike kills  +7
+  6f6b7407-f233 R10  gain  +5  extra_broken  +48  gain from opp-builder kills  +0, from opp-spike kills  +5
+  6f6b7407-f233 R28  gain  +0  extra_broken   +0  gain from opp-builder kills  +0, from opp-spike kills  +0
+  97632a10-c7da R31  gain  +1  extra_broken  +11  gain from opp-builder kills  +0, from opp-spike kills  +1
+  97632a10-c7da R17  gain  +2  extra_broken  +24  gain from opp-builder kills  +0, from opp-spike kills  +0
+  97632a10-c7da R60  gain  +3  extra_broken   +3  gain from opp-builder kills  +1, from opp-spike kills  +2
+  97632a10-c7da R79  gain  +5  extra_broken   +6  gain from opp-builder kills  +0, from opp-spike kills  +5
+  97632a10-c7da R16  gain  +3  extra_broken  +19  gain from opp-builder kills  +0, from opp-spike kills  +3
+  97632a10-c7da R21  gain  +1  extra_broken   +4  gain from opp-builder kills  +0, from opp-spike kills  +1
+  ac7d32a6-271d R36  gain  +5  extra_broken   +2  gain from opp-builder kills  +0, from opp-spike kills  +5
+  bb55ce13-4f3c R19  gain  +0  extra_broken   +7  gain from opp-builder kills  +0, from opp-spike kills  +0
+  bb55ce13-4f3c R17  gain  +1  extra_broken   +4  gain from opp-builder kills  +0, from opp-spike kills  +1
+  bb55ce13-4f3c R67  gain  +2  extra_broken   +4  gain from opp-builder kills  +0, from opp-spike kills  +2
+  Pearson r(gain, extra_broken) 0.715, Spearman 0.685
+  games with extra_broken <= 0: 4, mean gain 0.00, gains [0, 0, 0, 0]
+  games with extra_broken > 0: 19, mean gain 3.32
+  sign-flip p of gain in extra_broken<=0 games: 1.0000
+  total gain 63: from opp builder kills 2, from opp spike kills 59, other 2
+exit 0

@@ -1,0 +1,8 @@
+$ python3 -I residual.py
+local_guard  judge-puppet fails in window {'spike_build': 14, 'other_build': 24, 'move': 150, 'other': 49} | spike-reactive fails {'spike_build': 14, 'other_build': 21, 'move': 160, 'other': 49}
+  spike-reactive gain in games WITH a failed opp spike build: n 10, mean 4.80, sum 48
+  spike-reactive gain in games WITHOUT: n 13, mean 0.62, sum 8, gains [0, 0, 0, 0, 2, 1, 1, 2, 0, 0, 2, 2, -2], sign-flip p 0.1406
+home_clear   judge-puppet fails in window {'spike_build': 15, 'other_build': 31, 'move': 143, 'other': 27} | spike-reactive fails {'spike_build': 14, 'other_build': 29, 'move': 143, 'other': 30}
+  spike-reactive gain in games WITH a failed opp spike build: n 7, mean 4.71, sum 33
+  spike-reactive gain in games WITHOUT: n 16, mean 0.12, sum 2, gains [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 3, 0, 0, -1, -2], sign-flip p 0.8759
+exit 0

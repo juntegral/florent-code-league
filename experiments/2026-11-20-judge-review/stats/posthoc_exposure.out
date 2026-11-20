@@ -1,0 +1,18 @@
+== local_guard n 23
+  chain placed (conveyor+harvester)        mean diff -5.000 sd 5.214  (+3 / 0:5 / -15)  exact sign-flip p 9.16e-05
+  harvesters placed                        mean diff -0.826 sd 1.193  (+0 / 0:13 / -10)  exact sign-flip p 0.00195
+  chain killed (conveyor+harvester)        mean diff -4.000 sd 3.330  (+0 / 0:2 / -21)  exact sign-flip p 9.54e-07
+  net chain stock (placed - killed)        mean diff -1.000 sd 4.852  (+11 / 0:2 / -10)  exact sign-flip p 0.355
+  net harvester stock (placed - killed)    mean diff -0.217 sd 1.242  (+6 / 0:10 / -7)  exact sign-flip p 0.514
+  spikes placed                            mean diff +1.000 sd 0.739  (+17 / 0:6 / -0)  exact sign-flip p 1.53e-05
+  losses (all kinds)                       mean diff -4.217 sd 3.247  (+0 / 0:2 / -21)  exact sign-flip p 9.54e-07
+  losses reduction total 97; of it in games where the alternative placed fewer chain pieces: 77; Pearson r(loss reduction, placement reduction) 0.392
+== home_clear n 23
+  chain placed (conveyor+harvester)        mean diff -1.565 sd 5.341  (+6 / 0:9 / -8)  exact sign-flip p 0.19
+  harvesters placed                        mean diff -0.348 sd 0.487  (+0 / 0:15 / -8)  exact sign-flip p 0.00781
+  chain killed (conveyor+harvester)        mean diff -2.522 sd 2.810  (+0 / 0:8 / -15)  exact sign-flip p 6.1e-05
+  net chain stock (placed - killed)        mean diff +0.957 sd 5.456  (+11 / 0:5 / -7)  exact sign-flip p 0.43
+  net harvester stock (placed - killed)    mean diff -0.174 sd 0.576  (+2 / 0:15 / -6)  exact sign-flip p 0.289
+  spikes placed                            mean diff +1.348 sd 1.027  (+18 / 0:5 / -0)  exact sign-flip p 7.63e-06
+  losses (all kinds)                       mean diff -2.739 sd 2.767  (+0 / 0:6 / -17)  exact sign-flip p 1.53e-05
+  losses reduction total 63; of it in games where the alternative placed fewer chain pieces: 25; Pearson r(loss reduction, placement reduction) 0.155

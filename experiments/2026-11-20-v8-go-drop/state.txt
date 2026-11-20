@@ -1,0 +1,87 @@
+$ python3 -I experiments/2026-11-20-v8-go-drop/state.py
+== Big O dovre (v5 GO 0/3)
+   v8 A --     t1000 L V100 0    V200 0    T200 1260  oppT200 2370  harv1 5    lost {} spikedByThem {'builder_bot': 2} corehit 458/builder tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t742  L V100 0    V200 0    T200 1280  oppT200 1960  harv1 5    lost {} spikedByThem {'other': 1} corehit 378/builder tags NO_STRIKE
+   v5 B --     t1000 L V100 0    V200 0    T200 1100  oppT200 2080  harv1 5    lost {} spikedByThem {'other': 2, 'builder_bot': 3} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t1000 L V100 0    V200 0    T200 1300  oppT200 2130  harv1 5    lost {'turret': 2} spikedByThem {} corehit 234/builder tags LATE_TITANIUM,NO_STRIKE
+== Big O fano (v5 GO 2/3)
+   v8 A --     t1000 L V100 20   V200 20   T200 340   oppT200 1750  harv1 10   lost {'turret': 17} spikedByThem {'conveyor': 132, 'other': 2, 'builder_bot': 28} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B GO69   t1000 L V100 130  V200 130  T200 540   oppT200 1950  harv1 11   lost {'turret': 22} spikedByThem {'harvester': 11, 'conveyor': 55, 'other': 13, 'builder_bot': 41} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B GO99   t1000 L V100 140  V200 170  T200 680   oppT200 1900  harv1 10   lost {'turret': 5} spikedByThem {'conveyor': 22, 'other': 25, 'builder_bot': 33} corehit 191/builder tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t1000 L V100 180  V200 230  T200 420   oppT200 2030  harv1 10   lost {'turret': 9} spikedByThem {'other': 12, 'builder_bot': 53} corehit 327/gunner tags LATE_TITANIUM,NO_STRIKE
+== Big O hallands (v5 GO 1/3)
+   v8 A --     t1000 L V100 0    V200 20   T200 480   oppT200 2410  harv1 38   lost {'turret': 4} spikedByThem {'other': 10, 'builder_bot': 5} corehit 287/builder tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t1000 L V100 0    V200 0    T200 1010  oppT200 1490  harv1 31   lost {} spikedByThem {'harvester': 2, 'conveyor': 30, 'other': 8, 'builder_bot': 12} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t1000 L V100 0    V200 0    T200 1220  oppT200 1650  harv1 32   lost {'turret': 1} spikedByThem {'other': 1, 'builder_bot': 5} corehit 370/builder tags LATE_TITANIUM,NO_STRIKE
+   v5 B GO175  t261  W V100 0    V200 90   T200 830   oppT200 1600  harv1 30   lost {} spikedByThem {} corehit None/None tags 
+== Leviathan dovre (v5 GO 3/3)
+   v8 B --     t411  L V100 0    V200 0    T200 980   oppT200 1370  harv1 5    lost {} spikedByThem {'other': 26} corehit 386/sentinel tags NO_STRIKE
+   v5 A GO414  t501  W V100 0    V200 0    T200 1400  oppT200 0     harv1 5    lost {} spikedByThem {'other': 23} corehit None/None tags 
+   v5 B GO164  t1000 W V100 0    V200 240  T200 1410  oppT200 1370  harv1 5    lost {} spikedByThem {'other': 23, 'builder_bot': 5} corehit None/None tags 
+   v5 B GO238  t1000 L V100 0    V200 0    T200 1600  oppT200 1780  harv1 5    lost {} spikedByThem {'other': 24, 'builder_bot': 4} corehit None/None tags LATE_TITANIUM,STRIKE_FAILED
+== Lorem Ipsum dovre (v5 GO 0/3)
+   v8 B --     t1000 L V100 0    V200 0    T200 160   oppT200 1580  harv1 5    lost {} spikedByThem {'other': 2, 'builder_bot': 1} corehit 301/sentinel tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t317  L V100 0    V200 0    T200 350   oppT200 1860  harv1 5    lost {} spikedByThem {'other': 7, 'builder_bot': 2} corehit 204/sentinel tags NO_STRIKE
+   v5 A --     t1000 L V100 0    V200 0    T200 300   oppT200 1960  harv1 5    lost {} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t1000 L V100 0    V200 0    T200 180   oppT200 1120  harv1 5    lost {} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+== Lorem Ipsum fano (v5 GO 3/3)
+   v8 B --     t156  L V100 260  V200 260  T200 230   oppT200 1140  harv1 10   lost {} spikedByThem {} corehit 102/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 B GO525  t764  L V100 120  V200 120  T200 640   oppT200 1350  harv1 10   lost {'other': 1} spikedByThem {'harvester': 13, 'conveyor': 123, 'other': 22, 'builder_bot': 29} corehit 168/sentinel tags NO_STRIKE
+   v5 A GO136  t170  W V100 320  V200 660  T200 890   oppT200 570   harv1 11   lost {} spikedByThem {'conveyor': 4, 'other': 1} corehit None/None tags 
+   v5 B GO92   t151  W V100 210  V200 210  T200 300   oppT200 300   harv1 10   lost {} spikedByThem {'conveyor': 6, 'other': 1, 'builder_bot': 1} corehit None/None tags 
+== Lorem Ipsum hallands (v5 GO 1/3)
+   v8 B --     t1000 L V100 0    V200 0    T200 60    oppT200 1720  harv1 36   lost {} spikedByThem {'conveyor': 12, 'other': 38, 'builder_bot': 30} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t379  L V100 0    V200 0    T200 40    oppT200 1910  harv1 34   lost {} spikedByThem {} corehit 322/sentinel tags NO_STRIKE
+   v5 A GO140  t185  W V100 0    V200 160  T200 1640  oppT200 1320  harv1 37   lost {} spikedByThem {} corehit None/None tags 
+   v5 B --     t1000 L V100 0    V200 0    T200 0     oppT200 2150  harv1 36   lost {} spikedByThem {'other': 35, 'builder_bot': 14} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+== Lorem Ipsum heimaey (v5 GO 0/3)
+   v8 B --     t627  L V100 90   V200 90   T200 20    oppT200 1640  harv1 14   lost {} spikedByThem {'harvester': 1, 'conveyor': 3, 'other': 30, 'builder_bot': 17} corehit 309/sentinel tags NO_STRIKE
+   v5 B --     t1000 L V100 100  V200 100  T200 20    oppT200 2220  harv1 14   lost {} spikedByThem {'harvester': 1, 'conveyor': 84, 'other': 75, 'builder_bot': 35} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 A --     t1000 L V100 0    V200 0    T200 80    oppT200 1970  harv1 14   lost {} spikedByThem {'conveyor': 95, 'other': 24, 'builder_bot': 39} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t361  L V100 90   V200 90   T200 20    oppT200 1730  harv1 14   lost {} spikedByThem {'other': 1, 'builder_bot': 4} corehit 288/sentinel tags NO_STRIKE
+== Lorem Ipsum tjorn (v5 GO 1/3)
+   v8 B --     t1000 L V100 100  V200 100  T200 20    oppT200 850   harv1 14   lost {} spikedByThem {'other': 2, 'builder_bot': 1} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 B --     t153  L V100 40   V200 40   T200 20    oppT200 1220  harv1 14   lost {} spikedByThem {} corehit 129/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 A --     t169  L V100 40   V200 40   T200 10    oppT200 1090  harv1 14   lost {} spikedByThem {} corehit 130/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 B GO72   t143  L V100 90   V200 90   T200 10    oppT200 550   harv1 14   lost {} spikedByThem {} corehit 80/sentinel tags CORE_RUSHED,NO_STRIKE
+== Pantheon dovre (v5 GO 1/3)
+   v8 A --     t1000 L V100 20   V200 30   T200 1280  oppT200 1330  harv1 5    lost {} spikedByThem {'other': 1} corehit None/None tags LATE_TITANIUM,NO_STRIKE
+   v5 A --     t1000 L V100 0    V200 0    T200 670   oppT200 1330  harv1 5    lost {} spikedByThem {} corehit 331/gunner tags LATE_TITANIUM,NO_STRIKE
+   v5 A --     t1000 L V100 0    V200 0    T200 650   oppT200 1330  harv1 5    lost {} spikedByThem {'other': 2} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 B GO110  t169  W V100 20   V200 180  T200 930   oppT200 1090  harv1 5    lost {'spike': 2} spikedByThem {} corehit None/None tags 
+== Pantheon fano (v5 GO 1/3)
+   v8 A --     t259  L V100 20   V200 20   T200 90    oppT200 960   harv1 14   lost {'spike': 17, 'turret': 1} spikedByThem {} corehit 213/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t1000 L V100 0    V200 0    T200 120   oppT200 990   harv1 15   lost {'spike': 18} spikedByThem {'other': 6} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A GO344  t647  L V100 20   V200 20   T200 260   oppT200 870   harv1 13   lost {'turret': 1, 'spike': 5} spikedByThem {'other': 21} corehit 30/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+   v5 B --     t438  L V100 10   V200 10   T200 110   oppT200 920   harv1 11   lost {'spike': 27} spikedByThem {} corehit 377/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+== Pantheon hallands (v5 GO 0/3)
+   v8 A --     t1000 L V100 0    V200 0    T200 60    oppT200 1250  harv1 39   lost {'spike': 6} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t1000 L V100 0    V200 0    T200 200   oppT200 1380  harv1 37   lost {'spike': 7} spikedByThem {'other': 4} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t1000 L V100 0    V200 0    T200 300   oppT200 1520  harv1 38   lost {'spike': 50} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 B --     t1000 L V100 0    V200 0    T200 60    oppT200 1310  harv1 30   lost {'spike': 40} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+== Pantheon heimaey (v5 GO 0/3)
+   v8 A --     t1000 L V100 220  V200 220  T200 150   oppT200 890   harv1 14   lost {'spike': 40} spikedByThem {} corehit 485/sentinel tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t416  L V100 100  V200 100  T200 80    oppT200 880   harv1 14   lost {'spike': 11, 'turret': 1} spikedByThem {'other': 1} corehit 361/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t302  L V100 100  V200 100  T200 30    oppT200 880   harv1 14   lost {'spike': 3, 'turret': 3} spikedByThem {'conveyor': 1} corehit 256/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+   v5 B --     t786  L V100 30   V200 30   T200 20    oppT200 880   harv1 14   lost {'spike': 37} spikedByThem {} corehit 731/sentinel tags NO_STRIKE,SPIKE_STRANGLE
+== Pantheon tjorn (v5 GO 2/3)
+   v8 A --     t1000 L V100 10   V200 10   T200 20    oppT200 460   harv1 13   lost {'spike': 27} spikedByThem {'other': 23, 'builder_bot': 1} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t1000 L V100 30   V200 30   T200 0     oppT200 460   harv1 12   lost {'spike': 42} spikedByThem {} corehit None/None tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 A GO252  t1000 L V100 10   V200 10   T200 160   oppT200 460   harv1 13   lost {'spike': 34} spikedByThem {'conveyor': 4, 'other': 8} corehit None/None tags LATE_TITANIUM,SPIKE_STRANGLE,STRIKE_FAILED
+   v5 B GO40   t1000 L V100 60   V200 60   T200 0     oppT200 460   harv1 14   lost {'spike': 18, 'turret': 1} spikedByThem {'other': 18, 'builder_bot': 2} corehit 397/sentinel tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+== The Flotte Experience hallands (v5 GO 3/3)
+   v8 A --     t193  L V100 0    V200 80   T200 1550  oppT200 2200  harv1 41   lost {'spike': 1} spikedByThem {} corehit 146/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 B GO107  t166  L V100 20   V200 60   T200 530   oppT200 1590  harv1 34   lost {} spikedByThem {} corehit 153/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+   v5 A GO127  t163  W V100 0    V200 240  T200 1330  oppT200 1640  harv1 40   lost {} spikedByThem {} corehit 147/sentinel tags 
+   v5 A GO122  t186  W V100 0    V200 210  T200 1430  oppT200 2030  harv1 46   lost {} spikedByThem {} corehit 142/sentinel tags 
+== The Flotte Experience heimaey (v5 GO 2/3)
+   v8 A --     t204  L V100 330  V200 330  T200 380   oppT200 1860  harv1 14   lost {} spikedByThem {} corehit 41/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+   v5 B GO43   t142  L V100 200  V200 300  T200 530   oppT200 970   harv1 14   lost {} spikedByThem {} corehit 64/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 A GO93   t110  L V100 320  V200 320  T200 350   oppT200 810   harv1 14   lost {} spikedByThem {} corehit 41/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t141  L V100 330  V200 370  T200 390   oppT200 1250  harv1 14   lost {} spikedByThem {'other': 2} corehit 41/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+== The Flotte Experience tjorn (v5 GO 1/3)
+   v8 A --     t1000 L V100 40   V200 40   T200 0     oppT200 480   harv1 13   lost {} spikedByThem {'conveyor': 1, 'other': 1} corehit 26/sentinel tags LATE_TITANIUM,NO_STRIKE,SPIKE_STRANGLE
+   v5 B GO40   t110  L V100 370  V200 410  T200 180   oppT200 620   harv1 14   lost {} spikedByThem {} corehit 96/sentinel tags CORE_RUSHED,NO_STRIKE
+   v5 A --     t135  L V100 40   V200 40   T200 200   oppT200 750   harv1 14   lost {} spikedByThem {'other': 1} corehit 24/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+   v5 A --     t126  L V100 40   V200 40   T200 90    oppT200 660   harv1 12   lost {} spikedByThem {} corehit 24/sentinel tags CORE_RUSHED,NO_STRIKE,SPIKE_STRANGLE
+EXIT 0

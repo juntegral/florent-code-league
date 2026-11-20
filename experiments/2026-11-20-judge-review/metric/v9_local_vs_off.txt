@@ -1,0 +1,16 @@
+paired keys: 128
+  bots/_probe/spike_mine.py          win      n  32  local-off mean    +0.00  (+ 0, - 0, 0 32)  p 1.0000  | sum local 32.0 off 32.0
+  bots/_probe/spike_mine.py          ti300    n  32  local-off mean   +32.19  (+ 11, - 12, 0 9)  p 0.7042  | sum local 42190.0 off 41160.0
+  bots/_probe/spike_mine.py          ti_final n  32  local-off mean   -72.50  (+ 12, - 12, 0 8)  p 0.9173  | sum local 70220.0 off 72540.0
+  bots/_probe/spike_mine_repair.py   win      n  32  local-off mean    +0.00  (+ 0, - 0, 0 32)  p 1.0000  | sum local 32.0 off 32.0
+  bots/_probe/spike_mine_repair.py   ti300    n  32  local-off mean   -87.81  (+ 10, - 15, 0 7)  p 0.4961  | sum local 42810.0 off 45620.0
+  bots/_probe/spike_mine_repair.py   ti_final n  32  local-off mean  -366.88  (+ 10, - 15, 0 7)  p 0.7355  | sum local 55150.0 off 66890.0
+  bots/_probe/spike_raider.py        win      n  32  local-off mean    +0.44  (+ 14, - 0, 0 18)  p 0.0002  | sum local 28.0 off 14.0
+  bots/_probe/spike_raider.py        ti300    n  32  local-off mean   +31.25  (+ 7, - 15, 0 10)  p 0.6646  | sum local 18620.0 off 17620.0
+  bots/_probe/spike_raider.py        ti_final n  32  local-off mean  +521.25  (+ 12, - 13, 0 7)  p 0.2203  | sum local 40090.0 off 23410.0
+  bots/v4d/c_report.py               win      n  32  local-off mean    -0.19  (+ 0, - 6, 0 26)  p 0.0327  | sum local 10.0 off 16.0
+  bots/v4d/c_report.py               ti300    n  32  local-off mean   -98.44  (+ 0, - 14, 0 18)  p 0.0002  | sum local 40910.0 off 44060.0
+  bots/v4d/c_report.py               ti_final n  32  local-off mean  -630.94  (+ 0, - 14, 0 18)  p 0.0002  | sum local 40910.0 off 61100.0
+  ALL                                win      n 128  local-off mean    +0.06  (+ 14, - 6, 0 108)  p 0.1153  | sum local 102.0 off 94.0
+  ALL                                ti300    n 128  local-off mean   -30.70  (+ 28, - 56, 0 44)  p 0.4672  | sum local 144530.0 off 148460.0
+  ALL                                ti_final n 128  local-off mean  -137.27  (+ 34, - 54, 0 40)  p 0.6301  | sum local 206370.0 off 223940.0

@@ -1,0 +1,19 @@
+$ git log --format="%h %ad %s" --date=iso -- experiments/2026-11-20-judge tools/replay/judge.py
+1f542bc 2026-11-20 11:20:54 +0000 Judge engine phase 2: branch verdicts on 41 cells x 5 alternatives (2 mistakes in spike cell)
+ae02a11 2026-11-20 11:02:22 +0000 WIP snapshot: judge.py phase 2 in progress (branch bot, cells, run log)
+$ git show ae02a11:experiments/2026-11-20-judge/run.txt | wc -c
+0
+$ git diff ae02a11 1f542bc --stat -- tools/replay/judge.py experiments/2026-11-20-judge/cells_chosen.json bots/_judge
+(empty = unchanged)
+$ git show ae02a11:tools/replay/judge.py | grep -n SPIKE_CELL
+57:SPIKE_CELL = "spike_chain_core<r80"
+106:        out.append({"cell": SPIKE_CELL, "key2": None, "act": None, "games": sorted(sp)})
+305:        if c["cell"] != SPIKE_CELL:          # the spike cell keeps every game (the concrete check)
+$ git show ae02a11:experiments/2026-11-20-judge/cells_chosen.json | grep -c spike_chain_core
+1
+$ git show 3deb4de --format=%s -s
+2026-11-20 10:43:57 +0000 Branching from real games works (50/50 exact replays; warm branches diverge as intended; ~25-round fidelity after divergence); v9 graph arm did not beat the graph-free local arm; local_guard queued for server screening
+$ grep -n "local_guard.*후보" docs/decisions.md
+400:  - 기준 팔(`chain.local_guard`)을 다음 서버 거르기 후보로 올린다. 단, 로컬 위협 봇 승률은 관문이 아니다(transfer.md). 서버 S1부터 본다.
+cells 41, games 144, baseline branches 532 (reproduced through R+25: 532), alternative branches 2660, errors 0; wall 1864 s, mean 1.8 s per branch
+verdicts (cell x alternative) 205: {'undetermined': 46, 'no difference': 157, 'mistake': 2}

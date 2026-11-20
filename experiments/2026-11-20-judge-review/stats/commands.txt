@@ -1,0 +1,8 @@
+Commands run (cwd /home/user/florent-code-league); each output saved next to its script. All exited 0.
+python3 -I experiments/2026-11-20-judge-review/stats/recompute.py        > recompute.out        (exact sign-flip, Holm 1025, verdict rules, power)
+python3 -I experiments/2026-11-20-judge-review/stats/spike_losses.py     > spike_losses.out     (Holdout.why filter, losses by kind from local branch replays; writes spike_losses.json)
+python3 -I experiments/2026-11-20-judge-review/stats/posthoc_exposure.py > posthoc_exposure.out (POST-HOC placements / net stock)
+python3 -I experiments/2026-11-20-judge-review/stats/checks.py           > checks.out
+python3 -I experiments/2026-11-20-judge-review/stats/unequal_h.py        > unequal_h.out
+git log / git show / git diff commands and their output                  > git_history.out
+No game was run; no server action; no sealed map opened; 0 held-out games among the 23 decoded (spike_losses.out).
