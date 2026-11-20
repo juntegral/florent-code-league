@@ -6,7 +6,8 @@ titanium our salvo needs with the three shapes spike_raider lacks (measure.md:82
      harvester and ammo conversion (R-AMMO-01) - they draw core heals and gunner buys;
   3. two builders that heal its own core when it is hit, and an economy of its own (harvester + conveyor chains).
 Roles by spawn order: 0-1 economy (titanium, then one Voltium chain), 2 spikes + healer, 3 turrets, 4-5 core healers.
-Class attributes SPIKES / TURRETS switch shapes 1 / 2 off (siege_drain_clean.py, scene test (나))."""
+Class attributes SPIKES / TURRETS switch shapes 1 / 2 off (siege_drain_clean.py, scene test (나)); TURRET_* and
+VOLT_FIRST let variants change when and how many turrets come (core_rusher.py); the defaults are this bot."""
 from collections import deque
 
 from fcode import Direction, EntityType, Environment, Position
@@ -24,6 +25,11 @@ def cheb_core(x, y, c):
 class Player:
     SPIKES = True
     TURRETS = True
+    TURRET_ROLES = (3,)
+    TURRET_FROM = 120
+    TURRET_TO = 200
+    TURRET_KINDS = (EntityType.SENTINEL, EntityType.GUNNER)
+    VOLT_FIRST = False
 
     def __init__(self):
         self.home, self.n, self.plan, self.spikes, self.turrets = None, 0, None, [], []
@@ -122,7 +128,7 @@ class Player:
             self.economy(ct)
         elif self.role == 2 and self.SPIKES and r >= 40:
             self.siege(ct)
-        elif self.role == 3 and self.TURRETS and r >= 120:
+        elif self.role in self.TURRET_ROLES and self.TURRETS and r >= self.TURRET_FROM:
             self.guns(ct)
         elif self.role >= 4:
             self.heal_core(ct)
@@ -171,9 +177,9 @@ class Player:
     def guns(self, ct):
         """A sentinel 3-5 out and a gunner 2-3 out from the enemy core, each facing a core tile on its line."""
         e = self.guesses[0]
-        if len(self.turrets) >= 2 or ct.get_current_round() > 200:
+        if len(self.turrets) >= len(self.TURRET_KINDS) or ct.get_current_round() > self.TURRET_TO:
             return self.heal_core(ct)
-        kind = EntityType.SENTINEL if not self.turrets else EntityType.GUNNER
+        kind = self.TURRET_KINDS[len(self.turrets)]
         lo, hi, reach = (3, 5, (5, 4)) if kind == EntityType.SENTINEL else (2, 3, (3, 2))
         core = set((e.x + a, e.y + b) for a in (0, 1) for b in (0, 1))
         pos = ct.get_position()
@@ -233,7 +239,7 @@ class Player:
         tiles to a tile beside my core (<= 16): conveyors from the core end, then the harvester."""
         h = self.home
         core = set((h.x + a, h.y + b) for a in (0, 1) for b in (0, 1))
-        pool = self.vores if (self.role == 0 and self.harv >= 2 and self.vores - self.done) else self.ores
+        pool = self.vores if (self.role == 0 and (self.harv >= 2 or self.VOLT_FIRST) and self.vores - self.done) else self.ores
         for o in sorted(pool - self.done, key=lambda o: abs(o[0] - h.x) + abs(o[1] - h.y))[:3]:
             self.done.add(o)
             starts = [(o[0] + dx, o[1] + dy) for dx, dy in D4]

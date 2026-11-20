@@ -38,15 +38,15 @@ DEFAULT = {
     "late": {"pulse_from": 700, "pulse_keep_ti": 150, "pulsers": 2, "tiebreak_harvesters_at": 990},
     # item 11 (c3.narrow): builders do not walk or stand in reach of a known enemy spike (8 neighbours, R-SPK-01) when
     # another way exists; no ore is ever closed and no chain tile is refused for it. Reach not seen for age rounds lapses.
-    "c3": {"narrow": True, "age": 60},
+    "c3": {"narrow": False, "age": 60},
     # items 12-13: our own spikes (no ammo, doc:1119; a strike hits every enemy bot, and every enemy building with no
     # enemy bot on its tile, on the 8 tiles around it, R-SPK-01, R-SPK-03, and removes the mines there, R-MIN-03)
-    "spike": {"home_clear": True,      # a spike beside an enemy spike or found mine near my core or touching my chains
+    "spike": {"home_clear": False,      # a spike beside an enemy spike or found mine near my core or touching my chains
               "home_r": 4,             # "near my core": Chebyshev distance from the core block
               "reach": 12,             # builders this far (Manhattan) from a target go for it
               "reserve": 20,           # titanium kept after paying for a spike
               "guard_rounds": 40,      # the builder stays beside its spike, healing it (R-HEAL-01), this long at most
-              "forward": True,         # spikes beside enemy chains (the top teams' move)
+              "forward": False,         # spikes beside enemy chains (the top teams' move)
               "forward_min": 2,        # enemy chain tiles a forward spike must touch
               "forward_per_builder": 3, "forward_gap": 10, "forward_nums": 2},  # builders numbered >= forward_nums go
     # v5b: v4a's economy-map changes, each by name; with v4_script_only they act only on a map whose plan matched

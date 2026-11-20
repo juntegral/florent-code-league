@@ -167,3 +167,38 @@ class TestHealthChampionSameFlags(unittest.TestCase):
 
     def test_kept_when_champion_collects(self):
         self.assertEqual(self.run_stage(500)["verdict"], "reject")
+
+
+class TestEntryConsistency(unittest.TestCase):
+    """2026-11-20: the loop plays c_report.py, the platform main.py; a folder whose two entries differ must be rejected."""
+
+    def run_stage(self, same):
+        import tempfile
+        from loop import referee
+        root = tempfile.mkdtemp()
+        for b in ("bots/cand", "bots/champ"):
+            os.makedirs(os.path.join(root, b))
+            open(os.path.join(root, b, "main.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+            open(os.path.join(root, b, "c_report.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+
+        class Kit:
+            def game(self, bot, opp, mp, seed):
+                ti = 100 if (same or not bot.endswith("c_report.py") or "champ" in bot) else 50
+                return {"ran": True, "winner": "A", "a_ti": ti, "b_ti": 10, "detail": ""}
+
+            def health(self, bot, opp, mp, seed, seat):
+                return {"ran": True, "ti": 100, "buildings": 9, "exceptions": 0, "tle": 0, "detail": "", "won_decisive": False}
+        decl = {"candidate": "bots/cand", "champion": "bots/champ",
+                "stages": {"health": {"maps": ["m1"], "seats": ["A"], "opponent": "bots/champ", "seed": 1, "tle_over10_max": 0}}}
+        import unittest.mock as um
+        with um.patch.object(referee.upload_lint, "lint", return_value=[]):
+            res, _ = referee.stage_health(Kit(), decl, {}, tempfile.mkdtemp(), root=root)
+        return res
+
+    def test_same_passes(self):
+        self.assertEqual(self.run_stage(True)["verdict"], "pass")
+
+    def test_mismatch_rejects(self):
+        r = self.run_stage(False)
+        self.assertEqual(r["verdict"], "reject")
+        self.assertIn("entry mismatch", r["why"])

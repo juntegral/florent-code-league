@@ -1,0 +1,32 @@
+$ .venv/bin/fcode bots/v7/c_report.py bots/_probe/core_rusher.py maps/dovre.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 3384, 'B': 2007} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v4d/c_report_off.py bots/_probe/core_rusher.py maps/dovre.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1415, 'B': 1438} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v7/c_report.py bots/_probe/spike_raider.py maps/lofoten.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1539, 'B': 1450} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v4d/c_report_off.py bots/_probe/spike_raider.py maps/lofoten.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1203, 'B': 1640} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v7/c_report.py bots/_probe/core_rusher.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 927, 'B': 1149} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v4d/c_report_off.py bots/_probe/core_rusher.py maps/samso.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 976, 'B': 1006} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v7/c_report.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1586, 'B': 3708} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/v4d/c_report_off.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1512, 'B': 1945} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/siege_drain.py bots/v7/c_report.py maps/lofoten.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1567, 'B': 1336} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/siege_drain.py bots/v4d/c_report_off.py maps/lofoten.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1189, 'B': 1313} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v7/c_report.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1490, 'B': 2087} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v4d/c_report_off.py maps/dovre.map26 --seed 2 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 1747, 'B': 1561} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v7/c_report.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 984, 'B': 1013} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v4d/c_report_off.py maps/lofoten.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 978, 'B': 1095} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v7/c_report.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 560, 'B': 678} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}
+$ .venv/bin/fcode bots/_probe/core_rusher.py bots/v4d/c_report_off.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>  (run alone)
+  max_exec_us {'A': 583, 'B': 616} turns >= 5 ms {'A': 0, 'B': 0} tle {'A': 0, 'B': 0}

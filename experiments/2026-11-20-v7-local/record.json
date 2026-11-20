@@ -1,0 +1,40 @@
+{
+ "what": "v7 = v4d + econ.audit + c4.chain_repair + core.rush_defense (each a switch), from experiments/2026-11-20-v7-diag/diagnosis.md; predictions.md written before any scene test or gate",
+ "baseline": "v4d = bots/v4d/c_report_off.py (bots/v4d/c_report.py runs the spike axis on, = v5b; see experiments/2026-11-20-v6-local/NOTE.md)",
+ "threat_bots": {
+  "entrance_blocker": "bots/_probe/entrance_blocker.py (Lorem shape)",
+  "core_rusher": "bots/_probe/core_rusher.py (Flotte shape)",
+  "siege_drain_change": "class attributes TURRET_ROLES/FROM/TO/KINDS, VOLT_FIRST added with defaults equal to the old code; siege_drain (A) vs v4d (B) senja s1 gave the same result as experiments/2026-11-20-v6-local/scene_ga (winner B r123, 740 vs 1190)"
+ },
+ "commands": [
+  "sh experiments/2026-11-20-v7-local/gates.sh scene",
+  "sh experiments/2026-11-20-v7-local/gates.sh b",
+  "sh experiments/2026-11-20-v7-local/gates.sh a",
+  "sh experiments/2026-11-20-v7-local/gates.sh c",
+  "python3 -I experiments/2026-11-20-v7-local/summarize.py > gates.txt",
+  "python3 -I experiments/2026-11-20-v7-local/cpu_solo.py > cpu_solo.txt",
+  "p1_recheck.txt (the one off/v4d difference under load, rerun alone 2x2: identical)",
+  "x_noidle.jsonl: exploratory, AFTER the predictions: econ.audit without its 'more builders' part (bots/v7/c_report_audit_noidle.py)"
+ ],
+ "scores": {
+  "P1": "223/224 under load + 24/24 economy maps; the differing game is identical alone (p1_recheck.txt) -> holds as determinism, falsified as written",
+  "P2": "holds 6/8 (entrance_blocker reproduces the Lorem loss: v4d Ti200 310 vs 1340)",
+  "P3": "holds 7/8 (audit Ti200 1210; wins 7/8 vs 2/8)",
+  "P4": "falsified: v4d lost no core to core_rusher (not reproduced; senja A core HP fell to 138 and 50)",
+  "P5": "falsified: rush lost 2 cores (v4d 0); the heal-first branch takes the turn defend.py would use",
+  "P6": "falsified: early_sentinel 27 vs 31, core_rusher 30 vs 32, spike_raider 12 vs 14, v7 vs v4d 8/32",
+  "P7": "holds 1060 vs 985",
+  "P8": "holds as equal (266 = 266: repair changed no game)",
+  "P9": "holds: 0 bad in 1188 games, solo max 3708 us"
+ },
+ "gate_b_wins": {
+  "v7": "167/224",
+  "v4d": "159/224",
+  "audit": "168/224",
+  "repair": "159/224 (= v4d)",
+  "rush": "147/224",
+  "off": "159/224"
+ },
+ "exploratory_after_predictions": "audit without idle builders: vs v4d 16/32 (v4d mirror 16), entrance_blocker 27/32 (v4d 8), core_rusher 32/32, early_sentinel 31/32: the losses of audit vs v4d/core_rusher come from its 'more builders when Ti idle' part (+20% cost scale each, R-SCALE-01) [inference from the ablation; not pre-registered]",
+ "limits_kept": "no maps/bank, no sealed maps, no holdout/top-five games dissected, nothing committed, no server"
+}

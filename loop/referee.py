@@ -331,6 +331,23 @@ def stage_health(kit, decl, cfg, outdir, root=None):
             return {"stage": "health", "verdict": "reject", "why": "upload check failed: " + "; ".join(lint[:4]) + (" ..." if len(lint) > 4 else ""),
                     "games": 0, "flagged": 0, "runs": 0, "failed_pairs": 0, "mean": None, "se": None, "min_detectable": None,
                     "rechecks": [], "upload_lint": lint}, []
+    # the loop plays a folder through its c_report.py, the platform through its main.py: they must behave the same
+    # (2026-11-20: bots/v4d/c_report.py ran the folder defaults with the spike axis on, main.py turned it off)
+    if root is not None:
+        for bot in (decl["candidate"], decl.get("champion")):
+            if bot and os.path.isdir(os.path.join(root, bot)) and os.path.exists(os.path.join(root, bot, "c_report.py")):
+                mp0 = st["maps"][0]
+                g1 = kit.game(bot, st["opponent"], mp0, st["seed"])
+                g2 = kit.game(bot.rstrip("/") + "/c_report.py", st["opponent"], mp0, st["seed"])
+                k1 = (g1.get("ran"), g1.get("winner"), g1.get("a_ti"), g1.get("b_ti"))
+                k2 = (g2.get("ran"), g2.get("winner"), g2.get("a_ti"), g2.get("b_ti"))
+                rechecks.append({"kind": "entry_consistency", "bot": bot, "map": mp0, "main": list(k1), "report": list(k2),
+                                 "outcome": "same" if k1 == k2 else "different"})
+                if k1 != k2:
+                    os.makedirs(os.path.join(outdir, "health"), exist_ok=True)
+                    return {"stage": "health", "verdict": "reject", "games": 0, "flagged": 1, "runs": 2, "failed_pairs": 0,
+                            "why": "entry mismatch: %s main.py %s vs c_report.py %s on %s" % (bot, k1, k2, mp0),
+                            "mean": None, "se": None, "min_detectable": None, "rechecks": rechecks}, []
     for mp in st["maps"]:
         for seat in st["seats"]:
             h = kit.health(decl["candidate"], st["opponent"], mp, st["seed"], seat)
