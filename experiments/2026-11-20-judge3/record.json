@@ -1,0 +1,2268 @@
+{
+ "baseline": {
+  "branches": 532,
+  "refused_games": 0,
+  "reproduced": 532
+ },
+ "cells": 41,
+ "experiment": "2026-11-20-judge3",
+ "fullgame_summary": [
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 4,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 40.8688,
+    "lo": -400.8688,
+    "mean": -180.0,
+    "p": 0.25,
+    "p_holm": 1.0
+   },
+   "triggered": 4,
+   "won": {
+    "alt_mean": 1.0,
+    "base_mean": 0.75,
+    "hi": 1.0456,
+    "lo": -0.5456,
+    "mean": 0.25,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 2,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 877.9654,
+    "lo": -1027.9654,
+    "mean": -75.0,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "triggered": 2,
+   "won": {
+    "alt_mean": 1.0,
+    "base_mean": 1.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: expand",
+   "pairs": 7,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 180.3198,
+    "lo": -191.7483,
+    "mean": -5.7143,
+    "p": 0.96875,
+    "p_holm": 1.0
+   },
+   "triggered": 7,
+   "won": {
+    "alt_mean": 0.8571,
+    "base_mean": 0.5714,
+    "hi": 0.737,
+    "lo": -0.1656,
+    "mean": 0.2857,
+    "p": 0.5,
+    "p_holm": 1.0
+   }
+  }
+ ],
+ "fullgame_summary_all": [
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 31,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": -42.7409,
+    "lo": -115.3236,
+    "mean": -79.0323,
+    "p": 9.999950000249999e-05,
+    "p_holm": 0.0005999970000149999
+   },
+   "triggered": 31,
+   "won": {
+    "alt_mean": 0.9677,
+    "base_mean": 0.9355,
+    "hi": 0.0981,
+    "lo": -0.0336,
+    "mean": 0.0323,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 14,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": -8.1875,
+    "lo": -137.5267,
+    "mean": -72.8571,
+    "p": 0.02734375,
+    "p_holm": 0.13671875
+   },
+   "triggered": 14,
+   "won": {
+    "alt_mean": 0.8571,
+    "base_mean": 1.0,
+    "hi": 0.0668,
+    "lo": -0.3525,
+    "mean": -0.1429,
+    "p": 0.5,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: expand",
+   "pairs": 67,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 329.6479,
+    "lo": -164.8718,
+    "mean": 82.3881,
+    "p": 0.6844315568443156,
+    "p_holm": 1.0
+   },
+   "triggered": 67,
+   "won": {
+    "alt_mean": 0.8507,
+    "base_mean": 0.8657,
+    "hi": 0.0846,
+    "lo": -0.1144,
+    "mean": -0.0149,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  }
+ ],
+ "fullgame_summary_ext": [
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 27,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": -30.3418,
+    "lo": -97.8063,
+    "mean": -64.0741,
+    "p": 0.0011998800119988001,
+    "p_holm": 0.007199280071992801
+   },
+   "triggered": 27,
+   "won": {
+    "alt_mean": 0.963,
+    "base_mean": 0.963,
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "pairs": 12,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 2.1452,
+    "lo": -147.1452,
+    "mean": -72.5,
+    "p": 0.0546875,
+    "p_holm": 0.2734375
+   },
+   "triggered": 12,
+   "won": {
+    "alt_mean": 0.8333,
+    "base_mean": 1.0,
+    "hi": 0.0807,
+    "lo": -0.414,
+    "mean": -0.1667,
+    "p": 0.5,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: expand",
+   "pairs": 60,
+   "reading": "full games cannot tell them apart",
+   "ti_margin": {
+    "hi": 369.0108,
+    "lo": -183.6775,
+    "mean": 92.6667,
+    "p": 0.6728327167283271,
+    "p_holm": 1.0
+   },
+   "triggered": 60,
+   "won": {
+    "alt_mean": 0.85,
+    "base_mean": 0.9,
+    "hi": 0.05,
+    "lo": -0.15,
+    "mean": -0.05,
+    "p": 0.49875012498750126,
+    "p_holm": 1.0
+   }
+  }
+ ],
+ "game_R_pairs": 532,
+ "groups": [
+  {
+   "alt": "audit_noidle",
+   "cell": "open|c0|thr-none|en-far|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0966,
+     "lo90": -0.6299,
+     "mean": -0.2667,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 1.6485,
+     "lo90": -13.6485,
+     "mean": -6.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 1.3652,
+     "lo90": -5.8986,
+     "mean": -2.2667,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 15,
+   "puppet_rate": 0.007,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "open|c0|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.6654,
+     "lo90": -1.4654,
+     "mean": -0.4,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 1.1332,
+     "lo90": -0.3332,
+     "mean": 0.4,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 3.5755,
+     "lo90": -25.5755,
+     "mean": -11.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 39.7284,
+     "lo90": -14.3284,
+     "mean": 12.7,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.042,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "open|c0|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.2733,
+     "lo90": -0.2733,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.6665,
+     "lo90": -2.2665,
+     "mean": -0.8,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 7.6579,
+     "lo90": -15.6579,
+     "mean": -4.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -0.8033,
+     "lo90": -35.3967,
+     "mean": -18.1,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.024,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "open|c0|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": -0.3235,
+     "lo90": -1.4765,
+     "mean": -0.9,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 13.0323,
+     "lo90": -3.8323,
+     "mean": 4.6,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": -4.4626,
+     "lo90": -29.5374,
+     "mean": -17.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 39.9724,
+     "lo90": 4.8276,
+     "mean": 22.4,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.053,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "open|c1-2|thr-none|en-far|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.3682,
+     "lo90": -0.1015,
+     "mean": 0.1333,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 11.0452,
+     "lo90": -3.0452,
+     "mean": 4.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 4.0262,
+     "lo90": -1.8929,
+     "mean": 1.0667,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 15,
+   "puppet_rate": 0.006,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "open|c1-2|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.1194,
+     "lo90": -0.9766,
+     "mean": -0.4286,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": -4.4965,
+     "lo90": -34.075,
+     "mean": -19.2857,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 12.8283,
+     "lo90": -26.8283,
+     "mean": -7.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.068,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "open|c1-2|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": -0.2903,
+     "lo90": -0.9954,
+     "mean": -0.6429,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 2.7709,
+     "lo90": -0.7709,
+     "mean": 1.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": -1.6452,
+     "lo90": -28.3548,
+     "mean": -15.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 31.2898,
+     "lo90": 3.2817,
+     "mean": 17.2857,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.074,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "open|c1-2|thr-none|en-near|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": -0.2325,
+     "lo90": -2.0752,
+     "mean": -1.1538,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": -9.086,
+     "lo90": -58.6064,
+     "mean": -33.8462,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -15.3022,
+     "lo90": -47.3132,
+     "mean": -31.3077,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 13,
+   "puppet_rate": 0.021,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "open|c1-2|thr-none|en-near|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.2419,
+     "lo90": -0.5496,
+     "mean": -0.1538,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 6.2151,
+     "lo90": -20.0612,
+     "mean": -6.9231,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 44.6966,
+     "lo90": -6.2351,
+     "mean": 19.2308,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 13,
+   "puppet_rate": 0.013,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "open|c3-5|thr-none|en-near|sq0|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0231,
+     "lo90": -1.2231,
+     "mean": -0.6,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 4.7201,
+     "lo90": -30.7201,
+     "mean": -13.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 6.8904,
+     "lo90": -39.6904,
+     "mean": -16.4,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.032,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "open|c3-5|thr-none|en-near|sq0|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 15.2988,
+     "lo90": -4.4988,
+     "mean": 5.4,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -1.1878,
+     "lo90": -66.4122,
+     "mean": -33.8,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.001,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "open|c3-5|thr-none|en-near|sq0|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 1.2358,
+     "lo90": -0.2358,
+     "mean": 0.5,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 24.7527,
+     "lo90": -14.7527,
+     "mean": 5.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 26.6855,
+     "lo90": -7.4855,
+     "mean": 9.6,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.056,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "open|c3-5|thr-none|en-none|sq0|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -6.1981,
+     "lo90": -56.0686,
+     "mean": -31.1333,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 15,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "open|c6+|thr-none|en-none|sq0|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 21.3758,
+     "lo90": -5.9472,
+     "mean": 7.7143,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 6.229,
+     "lo90": -37.6576,
+     "mean": -15.7143,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r100|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 1.9832,
+     "lo90": -0.5832,
+     "mean": 0.7,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -1.1558,
+     "lo90": -56.2442,
+     "mean": -28.7,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.091,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "r100|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 3.8361,
+     "lo90": -28.6361,
+     "mean": -12.4,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.043,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r100|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 36.0686,
+     "lo90": -10.2686,
+     "mean": 12.9,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.107,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-far|sq1|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0955,
+     "lo90": -0.3177,
+     "mean": -0.1111,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 215.6047,
+     "lo90": -0.4936,
+     "mean": 107.5556,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.9551,
+     "lo90": -3.1773,
+     "mean": -1.1111,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 9.3803,
+     "lo90": -158.4914,
+     "mean": -74.5556,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 9,
+   "puppet_rate": 0.042,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r100|c6+|thr-none|en-near|sq3|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 4,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "r100|c6+|thr-none|en-near|sq3|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 4,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-near|sq3|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 4,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r100|c6+|thr-none|en-near|sq3|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 4,
+   "puppet_rate": 0.002,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "narrow",
+   "cell": "r100|c6+|thr-none|en-near|sq3|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 4,
+   "puppet_rate": 0.0,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r100|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 297.8171,
+     "lo90": 6.8496,
+     "mean": 152.3333,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 20.2023,
+     "lo90": -66.2023,
+     "mean": -23.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 6,
+   "puppet_rate": 0.069,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "narrow",
+   "cell": "r100|c6+|thr-none|en-none|sq2|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 1.7191,
+     "lo90": -5.7191,
+     "mean": -2.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 8.6422,
+     "lo90": -32.42,
+     "mean": -11.8889,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 9,
+   "puppet_rate": 0.002,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r200|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 3.3787,
+     "lo90": -43.8073,
+     "mean": -20.2143,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.053,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r200|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 33.817,
+     "lo90": -8.2456,
+     "mean": 12.7857,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.055,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r200|c0|thr-near|en-near|sq0|core-full :: heal",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0833,
+     "lo90": -0.2833,
+     "mean": -0.1,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 5.4535,
+     "lo90": -66.6535,
+     "mean": -30.6,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.017,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "r200|c0|thr-near|en-near|sq0|core-full :: heal",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -2.279,
+     "lo90": -43.521,
+     "mean": -22.9,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.014,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r200|c0|thr-near|en-near|sq0|core-full :: heal",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0833,
+     "lo90": -0.2833,
+     "mean": -0.1,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 29.537,
+     "lo90": -7.737,
+     "mean": 10.9,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.017,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r200|c0|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 2.5568,
+     "lo90": -0.7386,
+     "mean": 0.9091,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -7.8595,
+     "lo90": -56.1405,
+     "mean": -32.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.028,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r200|c0|thr-none|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 2.5568,
+     "lo90": -0.7386,
+     "mean": 0.9091,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 28.0021,
+     "lo90": -0.7294,
+     "mean": 13.6364,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.033,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 9.8578,
+     "lo90": -46.0578,
+     "mean": -18.1,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.045,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 13.0788,
+     "lo90": -33.8788,
+     "mean": -10.4,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.018,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "narrow",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 24.6831,
+     "lo90": -0.2831,
+     "mean": 12.2,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 10,
+   "puppet_rate": 0.023,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: idle",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -31.0726,
+     "lo90": -81.291,
+     "mean": -56.1818,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.013,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: idle",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 14.5634,
+     "lo90": -51.2907,
+     "mean": -18.3636,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.01,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "narrow",
+   "cell": "r400|c0|thr-near|en-near|sq0|core-full :: idle",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 28.7889,
+     "lo90": -4.9707,
+     "mean": 11.9091,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.014,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r50|c1-2|thr-none|en-far|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.5125,
+     "lo90": -0.2459,
+     "mean": 0.1333,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 21.0759,
+     "lo90": 2.9241,
+     "mean": 12.0,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 15,
+   "puppet_rate": 0.008,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "r50|c1-2|thr-none|en-near|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.214,
+     "lo90": -0.0602,
+     "mean": 0.0769,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 10.1844,
+     "lo90": -0.9536,
+     "mean": 4.6154,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 14.4837,
+     "lo90": -9.7145,
+     "mean": 2.3846,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 13,
+   "puppet_rate": 0.034,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r50|c1-2|thr-none|en-near|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.214,
+     "lo90": -0.0602,
+     "mean": 0.0769,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 3.3948,
+     "lo90": -0.3179,
+     "mean": 1.5385,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 36.9727,
+     "lo90": -1.2804,
+     "mean": 17.8462,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 13,
+   "puppet_rate": 0.029,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c3-5|thr-cut|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 82.8398,
+     "lo90": -23.9307,
+     "mean": 29.4545,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 11.3006,
+     "lo90": -39.1188,
+     "mean": -13.9091,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.007,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r50|c3-5|thr-cut|en-near|sq0|core-full :: counter",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0739,
+     "lo90": -0.2557,
+     "mean": -0.0909,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 5.1714,
+     "lo90": -29.5351,
+     "mean": -12.1818,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 5.1136,
+     "lo90": -1.4772,
+     "mean": 1.8182,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 65.8392,
+     "lo90": -8.2029,
+     "mean": 28.8182,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.093,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "r50|c6+|thr-none|en-none|sq0|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.1101,
+     "lo90": -0.3958,
+     "mean": -0.1429,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 20.8885,
+     "lo90": -4.0313,
+     "mean": 8.4286,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 14,
+   "puppet_rate": 0.001,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: expand",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0392,
+     "lo90": -0.4029,
+     "mean": -0.1818,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 218.3487,
+     "lo90": 43.4694,
+     "mean": 130.9091,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -37.3585,
+     "lo90": -143.3687,
+     "mean": -90.3636,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 11,
+   "puppet_rate": 0.022,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "lean",
+   "cell": "r50|c6+|thr-none|en-none|sq1|core-full :: strike",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 332.6513,
+     "lo90": 90.4598,
+     "mean": 211.5556,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -13.7055,
+     "lo90": -176.0723,
+     "mean": -94.8889,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 9,
+   "puppet_rate": 0.024,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "audit_noidle",
+   "cell": "spike_chain_core<r80",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.3381,
+     "lo90": -0.429,
+     "mean": -0.0455,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.5897,
+     "lo90": -2.2261,
+     "mean": -0.8182,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 5.089,
+     "lo90": -15.9981,
+     "mean": -5.4545,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 33.7532,
+     "lo90": -1.2986,
+     "mean": 16.2273,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 22,
+   "puppet_rate": 0.041,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "home_clear",
+   "cell": "spike_chain_core<r80",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.2237,
+     "lo90": -0.1327,
+     "mean": 0.0455,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 8.4678,
+     "lo90": -1.0132,
+     "mean": 3.7273,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 6.958,
+     "lo90": -12.4125,
+     "mean": -2.7273,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": -12.9061,
+     "lo90": -50.3666,
+     "mean": -31.6364,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 22,
+   "puppet_rate": 0.086,
+   "verdict": "undetermined"
+  },
+  {
+   "alt": "local_guard",
+   "cell": "spike_chain_core<r80",
+   "judged": {
+    "conn_end": {
+     "hi90": 0.358,
+     "lo90": -0.358,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "d_core": {
+     "hi90": 0.9609,
+     "lo90": -3.6882,
+     "mean": -1.3636,
+     "p_holm": 1.0
+    },
+    "d_enemy_core": {
+     "hi90": 0.0,
+     "lo90": 0.0,
+     "mean": 0.0,
+     "p_holm": 1.0
+    },
+    "ti_coll": {
+     "hi90": 4.7885,
+     "lo90": -14.7885,
+     "mean": -5.0,
+     "p_holm": 1.0
+    },
+    "wealth_end": {
+     "hi90": 22.2968,
+     "lo90": -9.7514,
+     "mean": 6.2727,
+     "p_holm": 1.0
+    }
+   },
+   "pairs": 22,
+   "puppet_rate": 0.097,
+   "verdict": "undetermined"
+  }
+ ],
+ "prereg": "prereg.md",
+ "puppet": "react (tools/replay/branch.py PUPPET mode react)",
+ "puppet_counts": {
+  "audit_noidle": {
+   "branches": 532,
+   "dropped": 46,
+   "fail": 637,
+   "fail_kinds": {
+    "build": 68,
+    "convert": 7,
+    "fire": 125,
+    "heal": 194,
+    "launch": 5,
+    "move": 169,
+    "spike": 69
+   },
+   "map": 112,
+   "rate": 0.0131,
+   "react": 123,
+   "repath": 261,
+   "retry": 11,
+   "script": 52103
+  },
+  "home_clear": {
+   "branches": 532,
+   "dropped": 94,
+   "fail": 255,
+   "fail_kinds": {
+    "build": 48,
+    "convert": 2,
+    "destroy": 2,
+    "fire": 13,
+    "heal": 46,
+    "launch": 1,
+    "move": 105,
+    "spike": 38
+   },
+   "map": 83,
+   "rate": 0.0067,
+   "react": 217,
+   "repath": 198,
+   "retry": 15,
+   "script": 52103
+  },
+  "lean": {
+   "branches": 532,
+   "dropped": 86,
+   "fail": 107,
+   "fail_kinds": {
+    "build": 10,
+    "fire": 4,
+    "heal": 7,
+    "launch": 3,
+    "move": 81,
+    "spike": 2
+   },
+   "map": 19,
+   "rate": 0.0037,
+   "react": 2,
+   "repath": 117,
+   "retry": 1,
+   "script": 52103
+  },
+  "local_guard": {
+   "branches": 532,
+   "dropped": 131,
+   "fail": 892,
+   "fail_kinds": {
+    "build": 113,
+    "fire": 157,
+    "heal": 236,
+    "launch": 11,
+    "move": 309,
+    "spike": 66
+   },
+   "map": 149,
+   "rate": 0.0196,
+   "react": 150,
+   "repath": 393,
+   "retry": 29,
+   "script": 52103
+  },
+  "narrow": {
+   "branches": 532,
+   "dropped": 26,
+   "fail": 224,
+   "fail_kinds": {
+    "build": 17,
+    "fire": 11,
+    "heal": 26,
+    "move": 115,
+    "spike": 55
+   },
+   "map": 29,
+   "rate": 0.0048,
+   "react": 25,
+   "repath": 135,
+   "retry": 2,
+   "script": 52103
+  },
+  "none": {
+   "branches": 532,
+   "dropped": 0,
+   "fail": 0,
+   "fail_kinds": {},
+   "map": 0,
+   "rate": 0.0,
+   "react": 0,
+   "repath": 0,
+   "retry": 0,
+   "script": 52103
+  }
+ },
+ "puppet_limited_groups": [
+  [
+   "r100|c0|thr-near|en-near|sq0|core-full :: counter",
+   "local_guard",
+   0.107
+  ]
+ ],
+ "tool": "tools/replay/judge.py (phase 3)",
+ "transitions_from_phase2": {
+  "mistake -> undetermined": 2,
+  "no difference -> no difference": 146,
+  "no difference -> undetermined": 11,
+  "undetermined -> no difference": 10,
+  "undetermined -> undetermined": 36
+ },
+ "verdicts": {
+  "no difference": 156,
+  "undetermined": 49
+ }
+}

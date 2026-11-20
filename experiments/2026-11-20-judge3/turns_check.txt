@@ -1,0 +1,9 @@
+$ python3 -I experiments/2026-11-20-judge3/turns_check.py
+== games_ext.jsonl
+r100|c6+|thr-none|en-none|sq1|core-full :: strike    pairs 12: turns alt - base mean +0.5 [-10.0, +11.0] sign-flip p 0.9375; both won by core kill 10: turns diff mean -5.8; ti margin diff where turns equal: [0, 0, 0]
+r50|c6+|thr-none|en-none|sq1|core-full :: expand     pairs 60: turns alt - base mean -59.8 [-110.1, -9.5] sign-flip p 0.0001; both won by core kill 47: turns diff mean -19.4; ti margin diff where turns equal: []
+r50|c6+|thr-none|en-none|sq1|core-full :: strike     pairs 27: turns alt - base mean -4.5 [-8.1, -0.8] sign-flip p 0.0176; both won by core kill 26: turns diff mean -4.7; ti margin diff where turns equal: [0]
+== games.jsonl
+r100|c6+|thr-none|en-none|sq1|core-full :: strike    pairs 2: turns alt - base mean -6.0 [-82.2, +70.2] sign-flip p 1.0000; both won by core kill 2: turns diff mean -6.0; ti margin diff where turns equal: [0]
+r50|c6+|thr-none|en-none|sq1|core-full :: expand     pairs 7: turns alt - base mean +1.1 [-15.4, +17.7] sign-flip p 0.8750; both won by core kill 4: turns diff mean -8.8; ti margin diff where turns equal: []
+r50|c6+|thr-none|en-none|sq1|core-full :: strike     pairs 4: turns alt - base mean -11.2 [-29.3, +6.8] sign-flip p 0.2500; both won by core kill 3: turns diff mean -16.7; ti margin diff where turns equal: []
