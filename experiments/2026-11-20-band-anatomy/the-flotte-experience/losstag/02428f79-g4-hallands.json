@@ -1,0 +1,164 @@
+{
+ "metrics": {
+  "combat_damage": 154,
+  "comms_detected": "v3",
+  "comms_given": "auto",
+  "comms_layout": "v3",
+  "core_heals": {
+   "count": 0,
+   "first": null
+  },
+  "end_round": 165,
+  "ended_before": [
+   200
+  ],
+  "enemy_core_first_hit": null,
+  "execution": {
+   "stdout_error_first": null,
+   "stdout_errors": 0,
+   "tle_first": null,
+   "tle_turns": 0
+  },
+  "sides": {
+   "them": {
+    "builders_lost": {},
+    "core_first_hit": null,
+    "core_hp_min": 500,
+    "first_harvester": 11,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 0
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 780,
+     "200": 1590,
+     "50": 180
+    },
+    "ti_collected_final": 1590,
+    "volt_collected": {
+     "100": 0,
+     "200": 160,
+     "50": 0
+    }
+   },
+   "us": {
+    "builders_lost": {},
+    "core_first_hit": {
+     "by": "sentinel",
+     "round": 153
+    },
+    "core_hp_min": 0,
+    "first_harvester": 34,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 20,
+     "harvester": 2,
+     "other": 2
+    },
+    "spike_kill_rounds": [
+     107,
+     107,
+     107,
+     107,
+     107,
+     107,
+     107,
+     113,
+     113,
+     113,
+     113,
+     113,
+     120,
+     120,
+     120,
+     120,
+     120,
+     120,
+     129,
+     145,
+     145,
+     145
+    ],
+    "ti_collected": {
+     "100": 390,
+     "200": 530,
+     "50": 30
+    },
+    "ti_collected_final": 530,
+    "volt_collected": {
+     "100": 20,
+     "200": 60,
+     "50": 0
+    }
+   }
+  },
+  "strike": {
+   "changes": [
+    [
+     0,
+     0
+    ],
+    [
+     107,
+     1
+    ]
+   ],
+   "fire": null,
+   "go": 107,
+   "max_phase": 1,
+   "mode": "war",
+   "place": null
+  },
+  "turns": 166,
+  "us": "B",
+  "win_condition": "core_destroyed",
+  "winner": "A"
+ },
+ "rules": "losstag-1",
+ "tags": [
+  {
+   "metric": "end_round, core_first_hit",
+   "round": 153,
+   "rule": "core_destroyed and end_round < 250",
+   "tag": "CORE_RUSHED",
+   "value": [
+    165,
+    {
+     "by": "sentinel",
+     "round": 153
+    }
+   ]
+  },
+  {
+   "metric": "spike kills of our builders/harvesters/conveyors by r200, ti_collected r200 us/them",
+   "round": 107,
+   "rule": ">= 3 and us < 0.5 x them",
+   "tag": "SPIKE_STRANGLE",
+   "value": [
+    22,
+    530,
+    1590
+   ]
+  },
+  {
+   "metric": "strike.go, strike.max_phase",
+   "round": 107,
+   "rule": "left, never reached FIRE",
+   "tag": "NO_STRIKE",
+   "value": [
+    107,
+    1
+   ]
+  }
+ ],
+ "thresholds": {
+  "early_round": 200,
+  "full_turns": 1000,
+  "rush_round": 250,
+  "spike_kills": 3,
+  "ti_ratio": 0.5
+ }
+}

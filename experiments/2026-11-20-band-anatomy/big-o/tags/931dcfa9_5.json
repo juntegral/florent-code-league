@@ -1,0 +1,185 @@
+{
+ "metrics": {
+  "combat_damage": 1104,
+  "comms_detected": "v3",
+  "comms_given": "auto",
+  "comms_layout": "v3",
+  "core_heals": {
+   "count": 42,
+   "first": 340
+  },
+  "end_round": 999,
+  "ended_before": [],
+  "enemy_core_first_hit": null,
+  "execution": {
+   "stdout_error_first": null,
+   "stdout_errors": 0,
+   "tle_first": null,
+   "tle_turns": 0
+  },
+  "sides": {
+   "them": {
+    "builders_lost": {
+     "other": 1,
+     "spike": 20,
+     "turret": 2
+    },
+    "core_first_hit": null,
+    "core_hp_min": 500,
+    "first_harvester": 5,
+    "killed_by_spike": {
+     "builder_bot": 20,
+     "conveyor": 0,
+     "harvester": 28,
+     "other": 29
+    },
+    "spike_kill_rounds": [
+     353,
+     406,
+     478,
+     486,
+     494,
+     502,
+     562,
+     564,
+     581,
+     599,
+     607,
+     623,
+     628,
+     635,
+     637,
+     640,
+     651,
+     659,
+     664,
+     671,
+     671,
+     679,
+     684,
+     691,
+     699,
+     703,
+     733,
+     740,
+     744,
+     749,
+     752,
+     757,
+     771,
+     786,
+     819,
+     827,
+     837,
+     839,
+     845,
+     879,
+     899,
+     906,
+     914,
+     922,
+     936,
+     938,
+     988,
+     993
+    ],
+    "ti_collected": {
+     "100": 420,
+     "200": 1630,
+     "50": 100
+    },
+    "ti_collected_final": 10670,
+    "volt_collected": {
+     "100": 100,
+     "200": 350,
+     "50": 20
+    }
+   },
+   "us": {
+    "builders_lost": {
+     "self_removed": 3,
+     "turret": 11
+    },
+    "core_first_hit": {
+     "by": "sentinel",
+     "round": 338
+    },
+    "core_hp_min": 428,
+    "first_harvester": 14,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 0
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 110,
+     "200": 130,
+     "50": 40
+    },
+    "ti_collected_final": 130,
+    "volt_collected": {
+     "100": 90,
+     "200": 90,
+     "50": 50
+    }
+   }
+  },
+  "strike": {
+   "changes": [
+    [
+     0,
+     0
+    ],
+    [
+     52,
+     1
+    ],
+    [
+     202,
+     0
+    ]
+   ],
+   "fire": null,
+   "go": 52,
+   "max_phase": 1,
+   "mode": "war",
+   "place": null
+  },
+  "turns": 1000,
+  "us": "B",
+  "win_condition": "titanium_collected",
+  "winner": "A"
+ },
+ "rules": "losstag-1",
+ "tags": [
+  {
+   "metric": "ti_collected_final us/them",
+   "round": 999,
+   "rule": "not core_destroyed, turns >= 1000, combat",
+   "tag": "LATE_TITANIUM",
+   "value": [
+    130,
+    10670
+   ]
+  },
+  {
+   "metric": "strike.go, strike.max_phase",
+   "round": 52,
+   "rule": "left, never reached FIRE",
+   "tag": "NO_STRIKE",
+   "value": [
+    52,
+    1
+   ]
+  }
+ ],
+ "thresholds": {
+  "early_round": 200,
+  "full_turns": 1000,
+  "rush_round": 250,
+  "spike_kills": 3,
+  "ti_ratio": 0.5
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "metrics": {
+  "combat_damage": 225,
+  "comms_detected": "v3",
+  "comms_given": "auto",
+  "comms_layout": "v3",
+  "core_heals": {
+   "count": 153,
+   "first": 96
+  },
+  "end_round": 157,
+  "ended_before": [
+   200
+  ],
+  "enemy_core_first_hit": null,
+  "execution": {
+   "stdout_error_first": null,
+   "stdout_errors": 0,
+   "tle_first": null,
+   "tle_turns": 0
+  },
+  "sides": {
+   "them": {
+    "builders_lost": {},
+    "core_first_hit": null,
+    "core_hp_min": 500,
+    "first_harvester": 3,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 3
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 770,
+     "200": 1490,
+     "50": 270
+    },
+    "ti_collected_final": 1490,
+    "volt_collected": {
+     "100": 130,
+     "200": 410,
+     "50": 0
+    }
+   },
+   "us": {
+    "builders_lost": {},
+    "core_first_hit": {
+     "by": "sentinel",
+     "round": 93
+    },
+    "core_hp_min": 0,
+    "first_harvester": 5,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 3,
+     "harvester": 1,
+     "other": 0
+    },
+    "spike_kill_rounds": [
+     118,
+     122,
+     122,
+     122
+    ],
+    "ti_collected": {
+     "100": 520,
+     "200": 950,
+     "50": 220
+    },
+    "ti_collected_final": 950,
+    "volt_collected": {
+     "100": 0,
+     "200": 40,
+     "50": 0
+    }
+   }
+  },
+  "strike": {
+   "changes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "fire": null,
+   "go": null,
+   "max_phase": 0,
+   "mode": "war",
+   "place": null
+  },
+  "turns": 158,
+  "us": "A",
+  "win_condition": "core_destroyed",
+  "winner": "B"
+ },
+ "rules": "losstag-1",
+ "tags": [
+  {
+   "metric": "end_round, core_first_hit",
+   "round": 93,
+   "rule": "core_destroyed and end_round < 250",
+   "tag": "CORE_RUSHED",
+   "value": [
+    157,
+    {
+     "by": "sentinel",
+     "round": 93
+    }
+   ]
+  },
+  {
+   "metric": "strike.max_phase",
+   "round": 157,
+   "rule": "no round with phase >= GO",
+   "tag": "NO_STRIKE",
+   "value": 0
+  }
+ ],
+ "thresholds": {
+  "early_round": 200,
+  "full_turns": 1000,
+  "rush_round": 250,
+  "spike_kills": 3,
+  "ti_ratio": 0.5
+ }
+}

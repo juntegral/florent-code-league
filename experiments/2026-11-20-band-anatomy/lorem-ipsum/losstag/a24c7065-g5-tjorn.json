@@ -1,0 +1,123 @@
+{
+ "metrics": {
+  "combat_damage": 187,
+  "comms_detected": "v3",
+  "comms_given": "auto",
+  "comms_layout": "v3",
+  "core_heals": {
+   "count": 0,
+   "first": null
+  },
+  "end_round": 168,
+  "ended_before": [
+   200
+  ],
+  "enemy_core_first_hit": null,
+  "execution": {
+   "stdout_error_first": null,
+   "stdout_errors": 0,
+   "tle_first": null,
+   "tle_turns": 0
+  },
+  "sides": {
+   "them": {
+    "builders_lost": {},
+    "core_first_hit": null,
+    "core_hp_min": 500,
+    "first_harvester": 21,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 0
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 340,
+     "200": 1090,
+     "50": 50
+    },
+    "ti_collected_final": 1090,
+    "volt_collected": {
+     "100": 0,
+     "200": 140,
+     "50": 0
+    }
+   },
+   "us": {
+    "builders_lost": {},
+    "core_first_hit": {
+     "by": "sentinel",
+     "round": 130
+    },
+    "core_hp_min": 0,
+    "first_harvester": 14,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 0
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 10,
+     "200": 10,
+     "50": 0
+    },
+    "ti_collected_final": 10,
+    "volt_collected": {
+     "100": 40,
+     "200": 40,
+     "50": 40
+    }
+   }
+  },
+  "strike": {
+   "changes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "fire": null,
+   "go": null,
+   "max_phase": 0,
+   "mode": "war",
+   "place": null
+  },
+  "turns": 169,
+  "us": "A",
+  "win_condition": "core_destroyed",
+  "winner": "B"
+ },
+ "rules": "losstag-1",
+ "tags": [
+  {
+   "metric": "end_round, core_first_hit",
+   "round": 130,
+   "rule": "core_destroyed and end_round < 250",
+   "tag": "CORE_RUSHED",
+   "value": [
+    168,
+    {
+     "by": "sentinel",
+     "round": 130
+    }
+   ]
+  },
+  {
+   "metric": "strike.max_phase",
+   "round": 168,
+   "rule": "no round with phase >= GO",
+   "tag": "NO_STRIKE",
+   "value": 0
+  }
+ ],
+ "thresholds": {
+  "early_round": 200,
+  "full_turns": 1000,
+  "rush_round": 250,
+  "spike_kills": 3,
+  "ti_ratio": 0.5
+ }
+}

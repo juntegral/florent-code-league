@@ -1,0 +1,27 @@
+{
+ "what": "v4d (our_version 5) vs Lorem Ipsum: band set (2 runs x 7 maps: af1f6922, a24c7065) + v4d ladder match fbafca68 (sealed gotland, aland excluded)",
+ "date": "2026-11-20",
+ "commands": [
+  "python3 -I games.py games.json > games.txt",
+  "bash run_tools.sh > run_tools.txt  (losstag + graphfeat --series --every 5 per game)",
+  "python3 -I summary.py games.json summary.json > summary.txt",
+  "python3 -I anatomy.py games.json anatomy.json > anatomy.txt",
+  "python3 -I anatomy2.py games.json anatomy2.json > anatomy2.txt",
+  "python3 -I ring.py games.json ring.json > ring.txt",
+  "python3 -I swap.py games.json swap.json > swap.txt",
+  "python3 -I pins.py games.json swap.json pins.txt",
+  "python3 -I siege.py games.json anatomy2.json siege.json > siege.txt",
+  "python3 -I idle.py games.json idle.json > idle.txt",
+  "python3 -I volt.py games.json volt.json > volt.txt",
+  "python3 -I steal.py games.json steal.json > steal.txt",
+  "python3 -I steal2.py games.json steal2.json > steal2.txt",
+  "python3 -I tools/replay/render.py <replay> --rounds ... --cols 3 --out png/<id>.png (render.txt; heimaey a24c r10-100 rendered separately)"
+ ],
+ "failed_commands": 0,
+ "games": 19,
+ "record": "6W-13L",
+ "excluded": ["fbafca68 g1 gotland (sealed)", "fbafca68 g4 aland (sealed)", "band runs 59114607, 3ffa8615 (our_version 7)", "ladder 0049d7eb (our_version 3)"],
+ "replays": "all 19 already in scratchpad/florent/replays (no download needed)",
+ "caveats": ["ammo, voltium, voltium_collected and distribute_resources moves are JS-status decoder fields (tools/replay/schema.md)", "launcher throws produce no decoded fire events; launcher effect unmeasured"],
+ "note": "Patterns are hypotheses (operations-v1 K3). Not committed (task instruction)."
+}

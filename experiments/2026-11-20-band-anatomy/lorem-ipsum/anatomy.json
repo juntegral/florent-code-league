@@ -1,0 +1,8929 @@
+[
+ {
+  "id": "af1f6922-g1-senja",
+  "W": true,
+  "T": 131,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 90,
+  "ti_us_at_last_increase": 620,
+  "ti_us_final": 620,
+  "ti_them_last_increase": 129,
+  "ti_them_final": 1150,
+  "our_harv_built": 8,
+  "our_harv_alive": {
+   "25": 6,
+   "50": 7,
+   "75": 8,
+   "100": 8
+  },
+  "their_harv_built": 6,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 3,
+   "75": 6,
+   "100": 6
+  },
+  "removed": {
+   "conveyor": {
+    "n": 6,
+    "by_cause": {
+     "enemy_builder_attack": 6
+    },
+    "first5": [
+     [
+      70,
+      "enemy_builder_attack",
+      20,
+      22
+     ],
+     [
+      91,
+      "enemy_builder_attack",
+      19,
+      20
+     ],
+     [
+      99,
+      "enemy_builder_attack",
+      22,
+      15
+     ],
+     [
+      105,
+      "enemy_builder_attack",
+      18,
+      20
+     ],
+     [
+      119,
+      "enemy_builder_attack",
+      17,
+      20
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 132,
+     "first": 30
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 10,
+     "first": 109
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 17,
+    "y": 4,
+    "d_ourcore": 17,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 14,
+    "y": 9,
+    "d_ourcore": 12,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 13,
+    "y": 15,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 65,
+    "x": 25,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 73,
+    "x": 22,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 82,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 9,
+    "d_theircore": 8,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 86,
+    "x": 23,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 94,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 7,
+    "d_theircore": 10,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 101,
+    "x": 22,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 114,
+    "x": 24,
+    "y": 15,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 121,
+    "x": 23,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 74,
+    "x": 22,
+    "y": 11,
+    "d_ourcore": 10,
+    "d_theircore": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 90,
+    "x": 21,
+    "y": 11,
+    "d_ourcore": 10,
+    "d_theircore": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 99,
+    "x": 18,
+    "y": 9,
+    "d_ourcore": 12,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 103,
+    "x": 19,
+    "y": 9,
+    "d_ourcore": 12,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 125,
+    "x": 23,
+    "y": 8,
+    "d_ourcore": 13,
+    "d_theircore": 4
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "gunner": 51,
+   "sentinel": 29
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 6,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 5,
+   "100": 5
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 3
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 4,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {
+   "sentinel": [
+    28,
+    106,
+    130
+   ]
+  },
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 0,
+  "our_voltium_collected": {
+   "50": 160,
+   "100": 410
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0
+  },
+  "our_ammo": {
+   "50": 300,
+   "100": 668
+  }
+ },
+ {
+  "id": "af1f6922-g2-fano",
+  "W": false,
+  "T": 764,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 561,
+  "ti_us_at_last_increase": 870,
+  "ti_us_final": 870,
+  "ti_them_last_increase": 762,
+  "ti_them_final": 5580,
+  "our_harv_built": 9,
+  "our_harv_alive": {
+   "25": 6,
+   "50": 6,
+   "75": 6,
+   "100": 6,
+   "150": 5,
+   "200": 2,
+   "300": 0,
+   "500": 3
+  },
+  "their_harv_built": 16,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 2,
+   "100": 2,
+   "150": 2,
+   "200": 4,
+   "300": 4,
+   "500": 3
+  },
+  "removed": {
+   "conveyor": {
+    "n": 17,
+    "by_cause": {
+     "enemy_builder_attack": 7,
+     "fire_gunner": 6,
+     "fire_sentinel": 4
+    },
+    "first5": [
+     [
+      33,
+      "enemy_builder_attack",
+      13,
+      10
+     ],
+     [
+      42,
+      "fire_sentinel",
+      9,
+      9
+     ],
+     [
+      47,
+      "enemy_builder_attack",
+      13,
+      11
+     ],
+     [
+      84,
+      "enemy_builder_attack",
+      12,
+      5
+     ],
+     [
+      85,
+      "enemy_builder_attack",
+      11,
+      10
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 1,
+     "fire_gunner": 1,
+     "fire_sentinel": 2
+    },
+    "first5": [
+     [
+      115,
+      "enemy_builder_attack",
+      9,
+      4
+     ],
+     [
+      115,
+      "fire_sentinel",
+      9,
+      7
+     ],
+     [
+      119,
+      "fire_sentinel",
+      4,
+      8
+     ],
+     [
+      527,
+      "fire_gunner",
+      7,
+      6
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 8,
+    "by_cause": {
+     "fire_gunner": 6,
+     "fire_sentinel": 2
+    },
+    "first5": [
+     [
+      123,
+      "fire_sentinel",
+      9,
+      8
+     ],
+     [
+      154,
+      "fire_sentinel",
+      4,
+      10
+     ],
+     [
+      178,
+      "fire_gunner",
+      7,
+      14
+     ],
+     [
+      185,
+      "fire_gunner",
+      11,
+      5
+     ],
+     [
+      230,
+      "fire_gunner",
+      8,
+      8
+     ]
+    ]
+   },
+   "builder_bot": {
+    "n": 5,
+    "by_cause": {
+     "damage_other": 1,
+     "no_damage": 4
+    },
+    "first5": [
+     [
+      444,
+      "no_damage",
+      9,
+      13
+     ],
+     [
+      463,
+      "no_damage",
+      10,
+      9
+     ],
+     [
+      495,
+      "no_damage",
+      10,
+      9
+     ],
+     [
+      515,
+      "no_damage",
+      9,
+      13
+     ],
+     [
+      522,
+      "damage_other",
+      6,
+      7
+     ]
+    ]
+   },
+   "spike": {
+    "n": 1,
+    "by_cause": {
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      533,
+      "fire_gunner",
+      7,
+      8
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 154,
+     "first": 10
+    },
+    "fire_sentinel": {
+     "hp": 144,
+     "first": 37
+    },
+    "fire_gunner": {
+     "hp": 140,
+     "first": 125
+    }
+   },
+   "gunner": {
+    "fire_gunner": {
+     "hp": 77,
+     "first": 37
+    },
+    "fire_sentinel": {
+     "hp": 54,
+     "first": 113
+    },
+    "enemy_builder_attack": {
+     "hp": 18,
+     "first": 114
+    }
+   },
+   "harvester": {
+    "fire_gunner": {
+     "hp": 210,
+     "first": 48
+    },
+    "fire_sentinel": {
+     "hp": 72,
+     "first": 121
+    }
+   },
+   "builder_bot": {
+    "other": {
+     "hp": 77,
+     "first": 517
+    }
+   },
+   "spike": {
+    "fire_gunner": {
+     "hp": 42,
+     "first": 528
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 4,
+    "y": 5,
+    "d_ourcore": 7,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 28,
+    "x": 9,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 5,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 32,
+    "x": 3,
+    "y": 9,
+    "d_ourcore": 8,
+    "d_theircore": 5,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 47,
+    "x": 10,
+    "y": 4,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 112,
+    "x": 9,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 5,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 118,
+    "x": 4,
+    "y": 6,
+    "d_ourcore": 7,
+    "d_theircore": 2,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 124,
+    "x": 3,
+    "y": 11,
+    "d_ourcore": 8,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 167,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 173,
+    "x": 6,
+    "y": 14,
+    "d_ourcore": 5,
+    "d_theircore": 10,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 183,
+    "x": 10,
+    "y": 4,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 225,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 241,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 267,
+    "x": 13,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 282,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 299,
+    "x": 7,
+    "y": 15,
+    "d_ourcore": 4,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 315,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 328,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 393,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 419,
+    "x": 7,
+    "y": 15,
+    "d_ourcore": 4,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 442,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 6
+   },
+   {
+    "kind": "sentinel",
+    "r": 464,
+    "x": 3,
+    "y": 9,
+    "d_ourcore": 8,
+    "d_theircore": 5,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 483,
+    "x": 12,
+    "y": 4,
+    "d_ourcore": 7,
+    "d_theircore": 8,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 491,
+    "x": 5,
+    "y": 8,
+    "d_ourcore": 6,
+    "d_theircore": 4,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 508,
+    "x": 7,
+    "y": 5,
+    "d_ourcore": 6,
+    "d_theircore": 3,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 536,
+    "x": 7,
+    "y": 15,
+    "d_ourcore": 4,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 540,
+    "x": 6,
+    "y": 15,
+    "d_ourcore": 5,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 574,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 588,
+    "x": 11,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 589,
+    "x": 12,
+    "y": 5,
+    "d_ourcore": 6,
+    "d_theircore": 8,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 605,
+    "x": 11,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 654,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 677,
+    "x": 11,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 730,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 752,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 5,
+    "d_theircore": 7,
+    "d_ourharv": 2
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 35,
+    "x": 4,
+    "y": 8,
+    "d_ourcore": 7,
+    "d_theircore": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 36,
+    "x": 9,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 5
+   },
+   {
+    "kind": "gunner",
+    "r": 48,
+    "x": 9,
+    "y": 4,
+    "d_ourcore": 7,
+    "d_theircore": 5
+   },
+   {
+    "kind": "spike",
+    "r": 117,
+    "x": 9,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 5
+   },
+   {
+    "kind": "spike",
+    "r": 171,
+    "x": 7,
+    "y": 11,
+    "d_ourcore": 4,
+    "d_theircore": 7
+   },
+   {
+    "kind": "spike",
+    "r": 175,
+    "x": 5,
+    "y": 13,
+    "d_ourcore": 6,
+    "d_theircore": 9
+   },
+   {
+    "kind": "spike",
+    "r": 183,
+    "x": 11,
+    "y": 4,
+    "d_ourcore": 7,
+    "d_theircore": 7
+   },
+   {
+    "kind": "spike",
+    "r": 227,
+    "x": 7,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 4
+   },
+   {
+    "kind": "spike",
+    "r": 275,
+    "x": 12,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 8
+   },
+   {
+    "kind": "spike",
+    "r": 302,
+    "x": 8,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 10
+   },
+   {
+    "kind": "gunner",
+    "r": 500,
+    "x": 7,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 548,
+    "x": 4,
+    "y": 15,
+    "d_ourcore": 7,
+    "d_theircore": 11
+   },
+   {
+    "kind": "gunner",
+    "r": 553,
+    "x": 9,
+    "y": 15,
+    "d_ourcore": 3,
+    "d_theircore": 11
+   },
+   {
+    "kind": "gunner",
+    "r": 576,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 5
+   }
+  ],
+  "enemy_fire_counts": {
+   "sentinel": 133,
+   "gunner": 67
+  },
+  "enemy_fire_first": {
+   "sentinel": 37,
+   "gunner": 37
+  },
+  "our_fire_counts": {
+   "gunner": 120,
+   "spike": 617
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 2,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 6,
+   "500": 5
+  },
+  "their_builders_alive": {
+   "25": 5,
+   "50": 5,
+   "100": 5,
+   "200": 6,
+   "500": 5
+  },
+  "our_builders_total": 11,
+  "their_builders_total": 33,
+  "shot_our_core": {
+   "sentinel": [
+    118,
+    168,
+    763
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 6,
+    "y": 11,
+    "first_shot": 168,
+    "d": 5,
+    "born": 167
+   },
+   {
+    "kind": "sentinel",
+    "x": 7,
+    "y": 7,
+    "first_shot": 242,
+    "d": 4,
+    "born": 241
+   },
+   {
+    "kind": "sentinel",
+    "x": 7,
+    "y": 15,
+    "first_shot": 300,
+    "d": 4,
+    "born": 299
+   },
+   {
+    "kind": "sentinel",
+    "x": 11,
+    "y": 6,
+    "first_shot": 589,
+    "d": 5,
+    "born": 588
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 120,
+   "100": 120,
+   "200": 120,
+   "300": 120
+  },
+  "their_voltium_collected": {
+   "50": 30,
+   "100": 140,
+   "200": 370,
+   "300": 430
+  },
+  "our_ammo": {
+   "50": 180,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "af1f6922-g3-dovre",
+  "W": false,
+  "T": 317,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 107,
+  "ti_us_at_last_increase": 350,
+  "ti_us_final": 350,
+  "ti_them_last_increase": 316,
+  "ti_them_final": 3480,
+  "our_harv_built": 9,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 5,
+   "100": 8,
+   "150": 7,
+   "200": 5,
+   "300": 5
+  },
+  "their_harv_built": 9,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 3,
+   "75": 3,
+   "100": 5,
+   "150": 5,
+   "200": 7,
+   "300": 8
+  },
+  "removed": {
+   "conveyor": {
+    "n": 9,
+    "by_cause": {
+     "enemy_builder_attack": 9
+    },
+    "first5": [
+     [
+      42,
+      "enemy_builder_attack",
+      26,
+      28
+     ],
+     [
+      54,
+      "enemy_builder_attack",
+      25,
+      28
+     ],
+     [
+      65,
+      "enemy_builder_attack",
+      25,
+      26
+     ],
+     [
+      78,
+      "enemy_builder_attack",
+      24,
+      25
+     ],
+     [
+      90,
+      "enemy_builder_attack",
+      25,
+      25
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 2,
+     "fire_gunner": 2
+    },
+    "first5": [
+     [
+      108,
+      "enemy_builder_attack",
+      29,
+      25
+     ],
+     [
+      173,
+      "fire_gunner",
+      19,
+      19
+     ],
+     [
+      185,
+      "enemy_builder_attack",
+      25,
+      29
+     ],
+     [
+      223,
+      "fire_gunner",
+      15,
+      23
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 180,
+     "first": 33
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 60,
+     "first": 94
+    },
+    "fire_gunner": {
+     "hp": 67,
+     "first": 170
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 3,
+    "y": 4,
+    "d_ourcore": 24,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 8,
+    "y": 7,
+    "d_ourcore": 20,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 6,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 15,
+    "d_theircore": 9,
+    "d_ourharv": 17
+   },
+   {
+    "kind": "launcher",
+    "r": 8,
+    "x": 16,
+    "y": 16,
+    "d_ourcore": 11,
+    "d_theircore": 13,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "launcher",
+    "r": 11,
+    "x": 18,
+    "y": 18,
+    "d_ourcore": 9,
+    "d_theircore": 15,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "launcher",
+    "r": 16,
+    "x": 22,
+    "y": 21,
+    "d_ourcore": 6,
+    "d_theircore": 19,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 91,
+    "x": 25,
+    "y": 25,
+    "d_ourcore": 2,
+    "d_theircore": 22,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 97,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 15,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 115,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 14,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 169,
+    "x": 18,
+    "y": 18,
+    "d_ourcore": 9,
+    "d_theircore": 15,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 203,
+    "x": 23,
+    "y": 27,
+    "d_ourcore": 4,
+    "d_theircore": 24,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 218,
+    "x": 15,
+    "y": 22,
+    "d_ourcore": 12,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 299,
+    "x": 27,
+    "y": 22,
+    "d_ourcore": 5,
+    "d_theircore": 24,
+    "d_ourharv": 7
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "spike",
+    "r": 109,
+    "x": 26,
+    "y": 25,
+    "d_ourcore": 2,
+    "d_theircore": 23
+   },
+   {
+    "kind": "spike",
+    "r": 228,
+    "x": 23,
+    "y": 28,
+    "d_ourcore": 4,
+    "d_theircore": 25
+   },
+   {
+    "kind": "spike",
+    "r": 301,
+    "x": 26,
+    "y": 21,
+    "d_ourcore": 6,
+    "d_theircore": 23
+   }
+  ],
+  "enemy_fire_counts": {
+   "gunner": 9,
+   "sentinel": 28
+  },
+  "enemy_fire_first": {
+   "gunner": 170,
+   "sentinel": 204
+  },
+  "our_fire_counts": {
+   "spike": 35
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 12,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 5,
+   "200": 11
+  },
+  "our_builders_total": 6,
+  "their_builders_total": 14,
+  "shot_our_core": {
+   "sentinel": [
+    28,
+    204,
+    316
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 23,
+    "y": 27,
+    "first_shot": 204,
+    "d": 4,
+    "born": 203
+   },
+   {
+    "kind": "sentinel",
+    "x": 27,
+    "y": 22,
+    "first_shot": 300,
+    "d": 5,
+    "born": 299
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 80,
+   "300": 190
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "af1f6922-g4-hallands",
+  "W": false,
+  "T": 379,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 55,
+  "ti_us_at_last_increase": 40,
+  "ti_us_final": 40,
+  "ti_them_last_increase": 378,
+  "ti_them_final": 5950,
+  "our_harv_built": 5,
+  "our_harv_alive": {
+   "25": 0,
+   "50": 3,
+   "75": 5,
+   "100": 4,
+   "150": 4,
+   "200": 4,
+   "300": 4
+  },
+  "their_harv_built": 12,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 4,
+   "100": 7,
+   "150": 7,
+   "200": 7,
+   "300": 10
+  },
+  "removed": {
+   "conveyor": {
+    "n": 22,
+    "by_cause": {
+     "enemy_builder_attack": 22
+    },
+    "first5": [
+     [
+      55,
+      "enemy_builder_attack",
+      27,
+      27
+     ],
+     [
+      67,
+      "enemy_builder_attack",
+      27,
+      28
+     ],
+     [
+      79,
+      "enemy_builder_attack",
+      26,
+      28
+     ],
+     [
+      90,
+      "enemy_builder_attack",
+      26,
+      26
+     ],
+     [
+      102,
+      "enemy_builder_attack",
+      26,
+      27
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 2,
+    "by_cause": {
+     "enemy_builder_attack": 2
+    },
+    "first5": [
+     [
+      77,
+      "enemy_builder_attack",
+      17,
+      9
+     ],
+     [
+      337,
+      "enemy_builder_attack",
+      25,
+      21
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 444,
+     "first": 27
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 60,
+     "first": 63
+    },
+    "fire_gunner": {
+     "hp": 7,
+     "first": 277
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 2,
+    "y": 3,
+    "d_ourcore": 26,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 7,
+    "y": 6,
+    "d_ourcore": 22,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 11,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 9,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 14,
+    "y": 14,
+    "d_ourcore": 14,
+    "d_theircore": 12,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 9,
+    "x": 18,
+    "y": 18,
+    "d_ourcore": 10,
+    "d_theircore": 16,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 11,
+    "x": 22,
+    "y": 22,
+    "d_ourcore": 6,
+    "d_theircore": 20,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 58,
+    "x": 18,
+    "y": 8,
+    "d_ourcore": 20,
+    "d_theircore": 16,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 276,
+    "x": 26,
+    "y": 16,
+    "d_ourcore": 12,
+    "d_theircore": 24,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 321,
+    "x": 24,
+    "y": 24,
+    "d_ourcore": 4,
+    "d_theircore": 22,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 335,
+    "x": 25,
+    "y": 25,
+    "d_ourcore": 3,
+    "d_theircore": 23,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 374,
+    "x": 28,
+    "y": 23,
+    "d_ourcore": 5,
+    "d_theircore": 26,
+    "d_ourharv": 6
+   }
+  ],
+  "our_turrets": [],
+  "enemy_fire_counts": {
+   "gunner": 1,
+   "sentinel": 52
+  },
+  "enemy_fire_first": {
+   "gunner": 277,
+   "sentinel": 322
+  },
+  "our_fire_counts": {},
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 12,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 12
+  },
+  "our_builders_total": 6,
+  "their_builders_total": 19,
+  "shot_our_core": {
+   "sentinel": [
+    52,
+    322,
+    378
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 24,
+    "y": 24,
+    "first_shot": 322,
+    "d": 4,
+    "born": 321
+   },
+   {
+    "kind": "sentinel",
+    "x": 25,
+    "y": 25,
+    "first_shot": 336,
+    "d": 3,
+    "born": 335
+   },
+   {
+    "kind": "sentinel",
+    "x": 28,
+    "y": 23,
+    "first_shot": 375,
+    "d": 5,
+    "born": 374
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 250
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "af1f6922-g5-tjorn",
+  "W": false,
+  "T": 153,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 38,
+  "ti_us_at_last_increase": 20,
+  "ti_us_final": 20,
+  "ti_them_last_increase": 152,
+  "ti_them_final": 1220,
+  "our_harv_built": 7,
+  "our_harv_alive": {
+   "25": 1,
+   "50": 3,
+   "75": 4,
+   "100": 5,
+   "150": 6
+  },
+  "their_harv_built": 5,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 2,
+   "75": 2,
+   "100": 5,
+   "150": 5
+  },
+  "removed": {
+   "conveyor": {
+    "n": 10,
+    "by_cause": {
+     "enemy_builder_attack": 10
+    },
+    "first5": [
+     [
+      41,
+      "enemy_builder_attack",
+      17,
+      15
+     ],
+     [
+      47,
+      "enemy_builder_attack",
+      16,
+      15
+     ],
+     [
+      56,
+      "enemy_builder_attack",
+      15,
+      15
+     ],
+     [
+      61,
+      "enemy_builder_attack",
+      14,
+      16
+     ],
+     [
+      72,
+      "enemy_builder_attack",
+      13,
+      15
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 1,
+    "by_cause": {
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      68,
+      "fire_gunner",
+      5,
+      1
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 3,
+    "by_cause": {
+     "fire_gunner": 1,
+     "fire_sentinel": 2
+    },
+    "first5": [
+     [
+      126,
+      "fire_sentinel",
+      17,
+      16
+     ],
+     [
+      130,
+      "fire_sentinel",
+      17,
+      16
+     ],
+     [
+      138,
+      "fire_gunner",
+      18,
+      16
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 236,
+     "first": 35
+    }
+   },
+   "harvester": {
+    "fire_gunner": {
+     "hp": 60,
+     "first": 58
+    }
+   },
+   "gunner": {
+    "fire_sentinel": {
+     "hp": 72,
+     "first": 124
+    },
+    "fire_gunner": {
+     "hp": 63,
+     "first": 135
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 4,
+    "y": 15,
+    "d_ourcore": 13,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 6,
+    "y": 12,
+    "d_ourcore": 11,
+    "d_theircore": 2,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 11,
+    "y": 9,
+    "d_ourcore": 6,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 57,
+    "x": 1,
+    "y": 1,
+    "d_ourcore": 16,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 64,
+    "x": 4,
+    "y": 0,
+    "d_ourcore": 13,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 123,
+    "x": 17,
+    "y": 17,
+    "d_ourcore": 3,
+    "d_theircore": 13,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 128,
+    "x": 15,
+    "y": 17,
+    "d_ourcore": 3,
+    "d_theircore": 11,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 134,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 13,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 143,
+    "x": 15,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 11,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 151,
+    "x": 15,
+    "y": 1,
+    "d_ourcore": 12,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 124,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 13
+   },
+   {
+    "kind": "gunner",
+    "r": 128,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 13
+   },
+   {
+    "kind": "gunner",
+    "r": 131,
+    "x": 18,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 14
+   },
+   {
+    "kind": "gunner",
+    "r": 142,
+    "x": 20,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 16
+   }
+  ],
+  "enemy_fire_counts": {
+   "gunner": 17,
+   "sentinel": 32
+  },
+  "enemy_fire_first": {
+   "gunner": 58,
+   "sentinel": 124
+  },
+  "our_fire_counts": {
+   "gunner": 18
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 6,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 7,
+  "shot_our_core": {
+   "sentinel": [
+    28,
+    129,
+    152
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 15,
+    "y": 17,
+    "first_shot": 129,
+    "d": 3,
+    "born": 128
+   },
+   {
+    "kind": "sentinel",
+    "x": 17,
+    "y": 17,
+    "first_shot": 132,
+    "d": 3,
+    "born": 123
+   },
+   {
+    "kind": "sentinel",
+    "x": 15,
+    "y": 16,
+    "first_shot": 144,
+    "d": 2,
+    "born": 143
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 40,
+   "100": 40
+  },
+  "their_voltium_collected": {
+   "50": 30,
+   "100": 130
+  },
+  "our_ammo": {
+   "50": 80,
+   "100": 80
+  }
+ },
+ {
+  "id": "af1f6922-g6-heimaey",
+  "W": false,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 24,
+  "ti_us_at_last_increase": 20,
+  "ti_us_final": 20,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 19000,
+  "our_harv_built": 6,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 4,
+   "75": 5,
+   "100": 5,
+   "150": 6,
+   "200": 6,
+   "300": 6,
+   "500": 6,
+   "999": 5
+  },
+  "their_harv_built": 12,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 5,
+   "75": 5,
+   "100": 5,
+   "150": 5,
+   "200": 7,
+   "300": 8,
+   "500": 10,
+   "999": 11
+  },
+  "removed": {
+   "conveyor": {
+    "n": 12,
+    "by_cause": {
+     "enemy_builder_attack": 12
+    },
+    "first5": [
+     [
+      26,
+      "enemy_builder_attack",
+      22,
+      12
+     ],
+     [
+      54,
+      "enemy_builder_attack",
+      20,
+      15
+     ],
+     [
+      66,
+      "enemy_builder_attack",
+      20,
+      14
+     ],
+     [
+      73,
+      "enemy_builder_attack",
+      23,
+      2
+     ],
+     [
+      79,
+      "enemy_builder_attack",
+      20,
+      16
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 2,
+    "by_cause": {
+     "enemy_builder_attack": 2
+    },
+    "first5": [
+     [
+      415,
+      "enemy_builder_attack",
+      17,
+      12
+     ],
+     [
+      570,
+      "enemy_builder_attack",
+      13,
+      13
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 1,
+    "by_cause": {
+     "enemy_builder_attack": 1
+    },
+    "first5": [
+     [
+      693,
+      "enemy_builder_attack",
+      22,
+      2
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 304,
+     "first": 17
+    }
+   },
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 52,
+     "first": 133
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 54,
+     "first": 393
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 17,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 10,
+    "y": 8,
+    "d_ourcore": 11,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 15,
+    "y": 11,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 50,
+    "x": 20,
+    "y": 0,
+    "d_ourcore": 13,
+    "d_theircore": 16,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 63,
+    "x": 24,
+    "y": 2,
+    "d_ourcore": 11,
+    "d_theircore": 20,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 72,
+    "x": 22,
+    "y": 3,
+    "d_ourcore": 10,
+    "d_theircore": 18,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 106,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 115,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 127,
+    "x": 17,
+    "y": 13,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 133,
+    "x": 19,
+    "y": 12,
+    "d_ourcore": 2,
+    "d_theircore": 15,
+    "d_ourharv": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 147,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 153,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 162,
+    "x": 15,
+    "y": 13,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 178,
+    "x": 12,
+    "y": 13,
+    "d_ourcore": 9,
+    "d_theircore": 8,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 186,
+    "x": 13,
+    "y": 12,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 5
+   },
+   {
+    "kind": "gunner",
+    "r": 217,
+    "x": 11,
+    "y": 17,
+    "d_ourcore": 10,
+    "d_theircore": 11,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 223,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 228,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 237,
+    "x": 14,
+    "y": 16,
+    "d_ourcore": 7,
+    "d_theircore": 10,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 245,
+    "x": 13,
+    "y": 18,
+    "d_ourcore": 8,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 287,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 292,
+    "x": 17,
+    "y": 11,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 6
+   },
+   {
+    "kind": "gunner",
+    "r": 297,
+    "x": 16,
+    "y": 19,
+    "d_ourcore": 5,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 308,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 382,
+    "x": 21,
+    "y": 1,
+    "d_ourcore": 12,
+    "d_theircore": 17,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 400,
+    "x": 16,
+    "y": 19,
+    "d_ourcore": 5,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 414,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 438,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 447,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 457,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 466,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 476,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 479,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 485,
+    "x": 17,
+    "y": 13,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 520,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 538,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 548,
+    "x": 21,
+    "y": 1,
+    "d_ourcore": 12,
+    "d_theircore": 17,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 554,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 574,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 586,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 590,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 599,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 602,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 653,
+    "x": 21,
+    "y": 1,
+    "d_ourcore": 12,
+    "d_theircore": 17,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 682,
+    "x": 21,
+    "y": 1,
+    "d_ourcore": 12,
+    "d_theircore": 17,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 692,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 717,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 8
+   },
+   {
+    "kind": "gunner",
+    "r": 720,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 730,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 743,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 746,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 777,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 784,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 802,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 809,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 819,
+    "x": 16,
+    "y": 19,
+    "d_ourcore": 5,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 828,
+    "x": 14,
+    "y": 19,
+    "d_ourcore": 7,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 838,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 853,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 871,
+    "x": 14,
+    "y": 17,
+    "d_ourcore": 7,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 884,
+    "x": 16,
+    "y": 13,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 887,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 900,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 905,
+    "x": 17,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 941,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 8
+   },
+   {
+    "kind": "sentinel",
+    "r": 959,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 979,
+    "x": 17,
+    "y": 9,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 8
+   },
+   {
+    "kind": "sentinel",
+    "r": 994,
+    "x": 18,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 3
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 108,
+    "x": 17,
+    "y": 12,
+    "d_ourcore": 4,
+    "d_theircore": 13
+   },
+   {
+    "kind": "gunner",
+    "r": 168,
+    "x": 13,
+    "y": 13,
+    "d_ourcore": 8,
+    "d_theircore": 9
+   },
+   {
+    "kind": "spike",
+    "r": 191,
+    "x": 18,
+    "y": 15,
+    "d_ourcore": 3,
+    "d_theircore": 14
+   },
+   {
+    "kind": "spike",
+    "r": 212,
+    "x": 25,
+    "y": 3,
+    "d_ourcore": 10,
+    "d_theircore": 21
+   },
+   {
+    "kind": "spike",
+    "r": 236,
+    "x": 21,
+    "y": 2,
+    "d_ourcore": 11,
+    "d_theircore": 17
+   },
+   {
+    "kind": "spike",
+    "r": 273,
+    "x": 15,
+    "y": 18,
+    "d_ourcore": 6,
+    "d_theircore": 12
+   },
+   {
+    "kind": "spike",
+    "r": 416,
+    "x": 19,
+    "y": 11,
+    "d_ourcore": 2,
+    "d_theircore": 15
+   },
+   {
+    "kind": "spike",
+    "r": 419,
+    "x": 17,
+    "y": 10,
+    "d_ourcore": 4,
+    "d_theircore": 13
+   },
+   {
+    "kind": "spike",
+    "r": 441,
+    "x": 17,
+    "y": 12,
+    "d_ourcore": 4,
+    "d_theircore": 13
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "gunner": 50,
+   "spike": 807
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 6,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4,
+   "500": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 5,
+   "500": 4
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 44,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 80,
+   "100": 100,
+   "200": 100,
+   "300": 100
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 140,
+   "100": 200,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "af1f6922-g7-oresund",
+  "W": true,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 999,
+  "ti_us_at_last_increase": 25080,
+  "ti_us_final": 25080,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 18740,
+  "our_harv_built": 748,
+  "our_harv_alive": {
+   "25": 8,
+   "50": 8,
+   "75": 8,
+   "100": 8,
+   "150": 8,
+   "200": 8,
+   "300": 8,
+   "500": 8,
+   "999": 10
+  },
+  "their_harv_built": 8,
+  "their_harv_alive": {
+   "25": 3,
+   "50": 5,
+   "75": 6,
+   "100": 7,
+   "150": 8,
+   "200": 8,
+   "300": 8,
+   "500": 8,
+   "999": 8
+  },
+  "removed": {
+   "builder_bot": {
+    "n": 3,
+    "by_cause": {
+     "no_damage": 3
+    },
+    "first5": [
+     [
+      16,
+      "no_damage",
+      22,
+      10
+     ],
+     [
+      22,
+      "no_damage",
+      22,
+      4
+     ],
+     [
+      22,
+      "no_damage",
+      22,
+      3
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 738,
+    "by_cause": {
+     "no_damage": 738
+    },
+    "first5": [
+     [
+      259,
+      "no_damage",
+      20,
+      9
+     ],
+     [
+      260,
+      "no_damage",
+      20,
+      9
+     ],
+     [
+      261,
+      "no_damage",
+      20,
+      9
+     ],
+     [
+      262,
+      "no_damage",
+      20,
+      9
+     ],
+     [
+      263,
+      "no_damage",
+      20,
+      9
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {},
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 4,
+    "y": 11,
+    "d_ourcore": 21,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 10,
+    "y": 10,
+    "d_ourcore": 15,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 12,
+    "y": 9,
+    "d_ourcore": 13,
+    "d_theircore": 8,
+    "d_ourharv": null
+   }
+  ],
+  "our_turrets": [],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {},
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": null,
+  "our_builders_alive": {
+   "25": 1,
+   "50": 1,
+   "100": 1,
+   "200": 1,
+   "500": 1
+  },
+  "their_builders_alive": {
+   "25": 3,
+   "50": 3,
+   "100": 6,
+   "200": 19,
+   "500": 45
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 50,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "a24c7065-g1-senja",
+  "W": false,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 46,
+  "ti_us_at_last_increase": 190,
+  "ti_us_final": 190,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 20070,
+  "our_harv_built": 8,
+  "our_harv_alive": {
+   "25": 5,
+   "50": 6,
+   "75": 7,
+   "100": 7,
+   "150": 7,
+   "200": 7,
+   "300": 7,
+   "500": 6,
+   "999": 4
+  },
+  "their_harv_built": 13,
+  "their_harv_alive": {
+   "25": 0,
+   "50": 3,
+   "75": 3,
+   "100": 4,
+   "150": 6,
+   "200": 8,
+   "300": 8,
+   "500": 12,
+   "999": 13
+  },
+  "removed": {
+   "conveyor": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 4
+    },
+    "first5": [
+     [
+      37,
+      "enemy_builder_attack",
+      20,
+      4
+     ],
+     [
+      50,
+      "enemy_builder_attack",
+      19,
+      2
+     ],
+     [
+      76,
+      "enemy_builder_attack",
+      18,
+      5
+     ],
+     [
+      737,
+      "enemy_builder_attack",
+      17,
+      5
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 4
+    },
+    "first5": [
+     [
+      406,
+      "enemy_builder_attack",
+      3,
+      6
+     ],
+     [
+      753,
+      "enemy_builder_attack",
+      15,
+      5
+     ],
+     [
+      765,
+      "enemy_builder_attack",
+      14,
+      5
+     ],
+     [
+      820,
+      "enemy_builder_attack",
+      23,
+      7
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 2,
+    "by_cause": {
+     "enemy_builder_attack": 2
+    },
+    "first5": [
+     [
+      451,
+      "enemy_builder_attack",
+      24,
+      10
+     ],
+     [
+      833,
+      "enemy_builder_attack",
+      18,
+      0
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 90,
+     "first": 18
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 120,
+     "first": 399
+    }
+   },
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 52,
+     "first": 411
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 20,
+    "y": 20,
+    "d_ourcore": 16,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 17,
+    "y": 15,
+    "d_ourcore": 11,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 14,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 53,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 104,
+    "x": 21,
+    "y": 0,
+    "d_ourcore": 3,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 126,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 134,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 141,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 148,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 155,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 162,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 169,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 176,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 183,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 190,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 197,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 204,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 211,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 218,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 225,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 232,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 239,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 246,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 253,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 260,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 267,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 274,
+    "x": 23,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 396,
+    "x": 2,
+    "y": 5,
+    "d_ourcore": 16,
+    "d_theircore": 16,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 427,
+    "x": 25,
+    "y": 1,
+    "d_ourcore": 6,
+    "d_theircore": 20,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 430,
+    "x": 24,
+    "y": 2,
+    "d_ourcore": 5,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 436,
+    "x": 24,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 14,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 466,
+    "x": 11,
+    "y": 5,
+    "d_ourcore": 7,
+    "d_theircore": 16,
+    "d_ourharv": 3
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 80,
+    "x": 24,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 11
+   },
+   {
+    "kind": "gunner",
+    "r": 105,
+    "x": 18,
+    "y": 0,
+    "d_ourcore": 3,
+    "d_theircore": 21
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "gunner": 145
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 6,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 5,
+   "100": 5,
+   "200": 5,
+   "500": 5
+  },
+  "their_builders_alive": {
+   "25": 5,
+   "50": 5,
+   "100": 5,
+   "200": 7,
+   "500": 28
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 46,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 160,
+   "100": 290,
+   "200": 290,
+   "300": 290
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 320,
+   "100": 564,
+   "200": 256,
+   "300": 0
+  }
+ },
+ {
+  "id": "a24c7065-g2-fano",
+  "W": true,
+  "T": 170,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 168,
+  "ti_us_at_last_increase": 890,
+  "ti_us_final": 890,
+  "ti_them_last_increase": 168,
+  "ti_them_final": 570,
+  "our_harv_built": 6,
+  "our_harv_alive": {
+   "25": 3,
+   "50": 4,
+   "75": 4,
+   "100": 6,
+   "150": 6
+  },
+  "their_harv_built": 2,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 2,
+   "75": 2,
+   "100": 2,
+   "150": 2
+  },
+  "removed": {
+   "conveyor": {
+    "n": 1,
+    "by_cause": {
+     "enemy_builder_attack": 1
+    },
+    "first5": [
+     [
+      56,
+      "enemy_builder_attack",
+      5,
+      2
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 18,
+     "first": 28
+    }
+   },
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 56,
+     "first": 44
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 10,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 14,
+    "x": 7,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 4,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 20,
+    "x": 5,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 42,
+    "x": 6,
+    "y": 0,
+    "d_ourcore": 3,
+    "d_theircore": 11,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 42,
+    "x": 3,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 8,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 49,
+    "x": 7,
+    "y": 2,
+    "d_ourcore": 3,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 79,
+    "x": 8,
+    "y": 0,
+    "d_ourcore": 4,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 96,
+    "x": 7,
+    "y": 2,
+    "d_ourcore": 3,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 111,
+    "x": 5,
+    "y": 13,
+    "d_ourcore": 9,
+    "d_theircore": 6,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 121,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 5,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 129,
+    "x": 4,
+    "y": 13,
+    "d_ourcore": 9,
+    "d_theircore": 7,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 146,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 5,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 159,
+    "x": 3,
+    "y": 13,
+    "d_ourcore": 9,
+    "d_theircore": 8,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 168,
+    "x": 4,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "spike",
+    "r": 4,
+    "x": 5,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 6
+   },
+   {
+    "kind": "spike",
+    "r": 16,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 23,
+    "x": 8,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 23,
+    "x": 3,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 8
+   },
+   {
+    "kind": "gunner",
+    "r": 66,
+    "x": 7,
+    "y": 4,
+    "d_ourcore": 3,
+    "d_theircore": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 83,
+    "x": 5,
+    "y": 0,
+    "d_ourcore": 3,
+    "d_theircore": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 150,
+    "x": 8,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 151,
+    "x": 11,
+    "y": 6,
+    "d_ourcore": 7,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 153,
+    "x": 11,
+    "y": 7,
+    "d_ourcore": 7,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 158,
+    "x": 7,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 164,
+    "x": 6,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 5
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "spike": 24,
+   "gunner": 148,
+   "sentinel": 30
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 2,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 2
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 4,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {
+   "sentinel": [
+    28,
+    157,
+    169
+   ]
+  },
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 0,
+  "our_voltium_collected": {
+   "50": 100,
+   "100": 320
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0
+  },
+  "our_ammo": {
+   "50": 144,
+   "100": 360
+  }
+ },
+ {
+  "id": "a24c7065-g3-dovre",
+  "W": false,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 103,
+  "ti_us_at_last_increase": 300,
+  "ti_us_final": 300,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 13540,
+  "our_harv_built": 9,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 4,
+   "100": 4,
+   "150": 7,
+   "200": 6,
+   "300": 5,
+   "500": 2,
+   "999": 3
+  },
+  "their_harv_built": 16,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 5,
+   "100": 6,
+   "150": 6,
+   "200": 6,
+   "300": 9,
+   "500": 11,
+   "999": 12
+  },
+  "removed": {
+   "conveyor": {
+    "n": 29,
+    "by_cause": {
+     "enemy_builder_attack": 24,
+     "fire_gunner": 5
+    },
+    "first5": [
+     [
+      28,
+      "enemy_builder_attack",
+      4,
+      1
+     ],
+     [
+      39,
+      "enemy_builder_attack",
+      3,
+      1
+     ],
+     [
+      63,
+      "enemy_builder_attack",
+      1,
+      4
+     ],
+     [
+      92,
+      "enemy_builder_attack",
+      2,
+      4
+     ],
+     [
+      104,
+      "enemy_builder_attack",
+      3,
+      4
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 6,
+    "by_cause": {
+     "enemy_builder_attack": 5,
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      80,
+      "enemy_builder_attack",
+      1,
+      5
+     ],
+     [
+      200,
+      "enemy_builder_attack",
+      13,
+      14
+     ],
+     [
+      252,
+      "enemy_builder_attack",
+      11,
+      11
+     ],
+     [
+      320,
+      "enemy_builder_attack",
+      11,
+      1
+     ],
+     [
+      405,
+      "fire_gunner",
+      5,
+      1
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 480,
+     "first": 19
+    },
+    "fire_gunner": {
+     "hp": 105,
+     "first": 201
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 150,
+     "first": 66
+    },
+    "fire_gunner": {
+     "hp": 35,
+     "first": 401
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 26,
+    "y": 26,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 21,
+    "y": 23,
+    "d_ourcore": 20,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 17,
+    "y": 19,
+    "d_ourcore": 16,
+    "d_theircore": 10,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 15,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 13,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "launcher",
+    "r": 10,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 9,
+    "d_theircore": 15,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "launcher",
+    "r": 16,
+    "x": 5,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 22,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 143,
+    "x": 13,
+    "y": 16,
+    "d_ourcore": 13,
+    "d_theircore": 14,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 400,
+    "x": 6,
+    "y": 1,
+    "d_ourcore": 3,
+    "d_theircore": 26,
+    "d_ourharv": 1
+   }
+  ],
+  "our_turrets": [],
+  "enemy_fire_counts": {
+   "gunner": 20
+  },
+  "enemy_fire_first": {
+   "gunner": 201
+  },
+  "our_fire_counts": {},
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 11,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4,
+   "500": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 5,
+   "200": 14,
+   "500": 22
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 41,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 20,
+   "300": 140
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "a24c7065-g4-hallands",
+  "W": true,
+  "T": 185,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 184,
+  "ti_us_at_last_increase": 1640,
+  "ti_us_final": 1640,
+  "ti_them_last_increase": 183,
+  "ti_them_final": 1320,
+  "our_harv_built": 9,
+  "our_harv_alive": {
+   "25": 0,
+   "50": 3,
+   "75": 4,
+   "100": 6,
+   "150": 9
+  },
+  "their_harv_built": 7,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 4,
+   "100": 6,
+   "150": 7
+  },
+  "removed": {
+   "conveyor": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 4
+    },
+    "first5": [
+     [
+      139,
+      "enemy_builder_attack",
+      9,
+      13
+     ],
+     [
+      147,
+      "enemy_builder_attack",
+      9,
+      24
+     ],
+     [
+      149,
+      "enemy_builder_attack",
+      10,
+      13
+     ],
+     [
+      177,
+      "enemy_builder_attack",
+      8,
+      12
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 126,
+     "first": 123
+    }
+   },
+   "sentinel": {
+    "enemy_builder_attack": {
+     "hp": 6,
+     "first": 182
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 27,
+    "y": 27,
+    "d_ourcore": 25,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 24,
+    "y": 22,
+    "d_ourcore": 22,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 20,
+    "y": 18,
+    "d_ourcore": 18,
+    "d_theircore": 10,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 15,
+    "y": 15,
+    "d_ourcore": 13,
+    "d_theircore": 13,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 9,
+    "x": 10,
+    "y": 18,
+    "d_ourcore": 16,
+    "d_theircore": 18,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 11,
+    "x": 6,
+    "y": 22,
+    "d_ourcore": 20,
+    "d_theircore": 22,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 18,
+    "x": 7,
+    "y": 28,
+    "d_ourcore": 26,
+    "d_theircore": 21,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 53,
+    "x": 2,
+    "y": 23,
+    "d_ourcore": 21,
+    "d_theircore": 26,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 82,
+    "x": 2,
+    "y": 24,
+    "d_ourcore": 22,
+    "d_theircore": 26,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 89,
+    "x": 6,
+    "y": 24,
+    "d_ourcore": 22,
+    "d_theircore": 22,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 101,
+    "x": 2,
+    "y": 23,
+    "d_ourcore": 21,
+    "d_theircore": 26,
+    "d_ourharv": 10
+   },
+   {
+    "kind": "gunner",
+    "r": 117,
+    "x": 12,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 16,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 125,
+    "x": 11,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 17,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 136,
+    "x": 10,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 18,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 144,
+    "x": 10,
+    "y": 23,
+    "d_ourcore": 21,
+    "d_theircore": 18,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 154,
+    "x": 9,
+    "y": 11,
+    "d_ourcore": 9,
+    "d_theircore": 19,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 163,
+    "x": 9,
+    "y": 12,
+    "d_ourcore": 10,
+    "d_theircore": 19,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 168,
+    "x": 9,
+    "y": 10,
+    "d_ourcore": 8,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 175,
+    "x": 6,
+    "y": 15,
+    "d_ourcore": 13,
+    "d_theircore": 22,
+    "d_ourharv": 2
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "sentinel",
+    "r": 169,
+    "x": 24,
+    "y": 24,
+    "d_ourcore": 22,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 171,
+    "x": 25,
+    "y": 24,
+    "d_ourcore": 23,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 175,
+    "x": 23,
+    "y": 28,
+    "d_ourcore": 26,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 177,
+    "x": 28,
+    "y": 23,
+    "d_ourcore": 26,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 177,
+    "x": 23,
+    "y": 29,
+    "d_ourcore": 27,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 179,
+    "x": 28,
+    "y": 24,
+    "d_ourcore": 26,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 181,
+    "x": 24,
+    "y": 29,
+    "d_ourcore": 27,
+    "d_theircore": 4
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "sentinel": 29
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 173,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 4,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {
+   "sentinel": [
+    28,
+    174,
+    184
+   ]
+  },
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 0,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0
+  }
+ },
+ {
+  "id": "a24c7065-g5-tjorn",
+  "W": false,
+  "T": 169,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 66,
+  "ti_us_at_last_increase": 10,
+  "ti_us_final": 10,
+  "ti_them_last_increase": 168,
+  "ti_them_final": 1090,
+  "our_harv_built": 6,
+  "our_harv_alive": {
+   "25": 1,
+   "50": 2,
+   "75": 5,
+   "100": 6,
+   "150": 6
+  },
+  "their_harv_built": 6,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 2,
+   "100": 2,
+   "150": 6
+  },
+  "removed": {
+   "conveyor": {
+    "n": 11,
+    "by_cause": {
+     "enemy_builder_attack": 11
+    },
+    "first5": [
+     [
+      34,
+      "enemy_builder_attack",
+      4,
+      15
+     ],
+     [
+      49,
+      "enemy_builder_attack",
+      5,
+      15
+     ],
+     [
+      68,
+      "enemy_builder_attack",
+      4,
+      12
+     ],
+     [
+      80,
+      "enemy_builder_attack",
+      4,
+      10
+     ],
+     [
+      85,
+      "enemy_builder_attack",
+      4,
+      11
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 1,
+    "by_cause": {
+     "enemy_builder_attack": 1
+    },
+    "first5": [
+     [
+      95,
+      "enemy_builder_attack",
+      9,
+      16
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 248,
+     "first": 23
+    }
+   },
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 26,
+     "first": 49
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 16,
+    "y": 12,
+    "d_ourcore": 12,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 11,
+    "y": 9,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 7,
+    "y": 10,
+    "d_ourcore": 3,
+    "d_theircore": 10,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 21,
+    "x": 10,
+    "y": 16,
+    "d_ourcore": 6,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 80,
+    "x": 10,
+    "y": 16,
+    "d_ourcore": 6,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 129,
+    "x": 8,
+    "y": 14,
+    "d_ourcore": 4,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 150,
+    "x": 7,
+    "y": 13,
+    "d_ourcore": 3,
+    "d_theircore": 10,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 161,
+    "x": 3,
+    "y": 17,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 5
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 24,
+    "x": 9,
+    "y": 16,
+    "d_ourcore": 5,
+    "d_theircore": 8
+   },
+   {
+    "kind": "spike",
+    "r": 165,
+    "x": 7,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 10
+   }
+  ],
+  "enemy_fire_counts": {
+   "sentinel": 28
+  },
+  "enemy_fire_first": {
+   "sentinel": 130
+  },
+  "our_fire_counts": {
+   "gunner": 20,
+   "spike": 2
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 4,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4
+  },
+  "their_builders_alive": {
+   "25": 5,
+   "50": 5,
+   "100": 5
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 5,
+  "shot_our_core": {
+   "sentinel": [
+    28,
+    130,
+    168
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 8,
+    "y": 14,
+    "first_shot": 130,
+    "d": 4,
+    "born": 129
+   },
+   {
+    "kind": "sentinel",
+    "x": 7,
+    "y": 13,
+    "first_shot": 151,
+    "d": 3,
+    "born": 150
+   },
+   {
+    "kind": "sentinel",
+    "x": 3,
+    "y": 17,
+    "first_shot": 162,
+    "d": 3,
+    "born": 161
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 40,
+   "100": 40
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0
+  }
+ },
+ {
+  "id": "a24c7065-g6-heimaey",
+  "W": false,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 48,
+  "ti_us_at_last_increase": 80,
+  "ti_us_final": 80,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 19820,
+  "our_harv_built": 8,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 3,
+   "75": 6,
+   "100": 6,
+   "150": 7,
+   "200": 5,
+   "300": 4,
+   "500": 4,
+   "999": 5
+  },
+  "their_harv_built": 13,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 3,
+   "75": 5,
+   "100": 5,
+   "150": 9,
+   "200": 10,
+   "300": 12,
+   "500": 13,
+   "999": 13
+  },
+  "removed": {
+   "conveyor": {
+    "n": 16,
+    "by_cause": {
+     "enemy_builder_attack": 16
+    },
+    "first5": [
+     [
+      19,
+      "enemy_builder_attack",
+      5,
+      5
+     ],
+     [
+      50,
+      "enemy_builder_attack",
+      3,
+      7
+     ],
+     [
+      60,
+      "enemy_builder_attack",
+      5,
+      7
+     ],
+     [
+      73,
+      "enemy_builder_attack",
+      4,
+      7
+     ],
+     [
+      90,
+      "enemy_builder_attack",
+      5,
+      4
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 3,
+    "by_cause": {
+     "enemy_builder_attack": 3
+    },
+    "first5": [
+     [
+      170,
+      "enemy_builder_attack",
+      9,
+      1
+     ],
+     [
+      189,
+      "enemy_builder_attack",
+      10,
+      2
+     ],
+     [
+      297,
+      "enemy_builder_attack",
+      10,
+      1
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 364,
+     "first": 7
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 124,
+     "first": 144
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 20,
+    "y": 12,
+    "d_ourcore": 16,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 14,
+    "y": 11,
+    "d_ourcore": 10,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 9,
+    "y": 8,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 142,
+    "x": 12,
+    "y": 1,
+    "d_ourcore": 8,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 153,
+    "x": 8,
+    "y": 0,
+    "d_ourcore": 5,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 157,
+    "x": 2,
+    "y": 16,
+    "d_ourcore": 10,
+    "d_theircore": 19,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 203,
+    "x": 3,
+    "y": 0,
+    "d_ourcore": 5,
+    "d_theircore": 18,
+    "d_ourharv": 6
+   },
+   {
+    "kind": "sentinel",
+    "r": 219,
+    "x": 4,
+    "y": 0,
+    "d_ourcore": 5,
+    "d_theircore": 17,
+    "d_ourharv": 5
+   },
+   {
+    "kind": "gunner",
+    "r": 225,
+    "x": 3,
+    "y": 18,
+    "d_ourcore": 12,
+    "d_theircore": 18,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 230,
+    "x": 2,
+    "y": 19,
+    "d_ourcore": 13,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 276,
+    "x": 8,
+    "y": 5,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 280,
+    "x": 10,
+    "y": 2,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 292,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 378,
+    "x": 8,
+    "y": 5,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 388,
+    "x": 9,
+    "y": 6,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 476,
+    "x": 6,
+    "y": 3,
+    "d_ourcore": 2,
+    "d_theircore": 15,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 561,
+    "x": 8,
+    "y": 2,
+    "d_ourcore": 4,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 601,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 687,
+    "x": 3,
+    "y": 0,
+    "d_ourcore": 5,
+    "d_theircore": 18,
+    "d_ourharv": 6
+   },
+   {
+    "kind": "sentinel",
+    "r": 722,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 857,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 873,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 949,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   },
+   {
+    "kind": "sentinel",
+    "r": 997,
+    "x": 7,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 14,
+    "d_ourharv": 7
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "spike",
+    "r": 204,
+    "x": 2,
+    "y": 1,
+    "d_ourcore": 4,
+    "d_theircore": 19
+   },
+   {
+    "kind": "spike",
+    "r": 211,
+    "x": 7,
+    "y": 0,
+    "d_ourcore": 5,
+    "d_theircore": 14
+   },
+   {
+    "kind": "spike",
+    "r": 223,
+    "x": 3,
+    "y": 1,
+    "d_ourcore": 4,
+    "d_theircore": 18
+   },
+   {
+    "kind": "spike",
+    "r": 241,
+    "x": 2,
+    "y": 15,
+    "d_ourcore": 9,
+    "d_theircore": 19
+   },
+   {
+    "kind": "spike",
+    "r": 293,
+    "x": 6,
+    "y": 9,
+    "d_ourcore": 3,
+    "d_theircore": 15
+   },
+   {
+    "kind": "spike",
+    "r": 296,
+    "x": 7,
+    "y": 6,
+    "d_ourcore": 3,
+    "d_theircore": 14
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "spike": 791
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 4,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4,
+   "500": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 5,
+   "200": 7,
+   "500": 18
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 61,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "a24c7065-g7-oresund",
+  "W": true,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 999,
+  "ti_us_at_last_increase": 25080,
+  "ti_us_final": 25080,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 18310,
+  "our_harv_built": 748,
+  "our_harv_alive": {
+   "25": 8,
+   "50": 8,
+   "75": 8,
+   "100": 8,
+   "150": 8,
+   "200": 8,
+   "300": 8,
+   "500": 8,
+   "999": 10
+  },
+  "their_harv_built": 8,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 3,
+   "75": 4,
+   "100": 5,
+   "150": 7,
+   "200": 8,
+   "300": 8,
+   "500": 8,
+   "999": 8
+  },
+  "removed": {
+   "builder_bot": {
+    "n": 3,
+    "by_cause": {
+     "no_damage": 3
+    },
+    "first5": [
+     [
+      16,
+      "no_damage",
+      7,
+      10
+     ],
+     [
+      22,
+      "no_damage",
+      7,
+      4
+     ],
+     [
+      22,
+      "no_damage",
+      7,
+      3
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 738,
+    "by_cause": {
+     "no_damage": 738
+    },
+    "first5": [
+     [
+      259,
+      "no_damage",
+      9,
+      9
+     ],
+     [
+      260,
+      "no_damage",
+      9,
+      9
+     ],
+     [
+      261,
+      "no_damage",
+      9,
+      9
+     ],
+     [
+      262,
+      "no_damage",
+      9,
+      9
+     ],
+     [
+      263,
+      "no_damage",
+      9,
+      9
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {},
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 24,
+    "y": 8,
+    "d_ourcore": 20,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 18,
+    "y": 9,
+    "d_ourcore": 14,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 18,
+    "y": 10,
+    "d_ourcore": 14,
+    "d_theircore": 7,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 14,
+    "x": 22,
+    "y": 13,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 18,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 25,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 45,
+    "x": 20,
+    "y": 10,
+    "d_ourcore": 16,
+    "d_theircore": 5,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 58,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 68,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 79,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 84,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 94,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 111,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 118,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 129,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 137,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 146,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 156,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 171,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 177,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 180,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 187,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 197,
+    "x": 24,
+    "y": 10,
+    "d_ourcore": 20,
+    "d_theircore": 1,
+    "d_ourharv": 15
+   },
+   {
+    "kind": "sentinel",
+    "r": 204,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 206,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 213,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 219,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 231,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 236,
+    "x": 27,
+    "y": 8,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "sentinel",
+    "r": 244,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 249,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 261,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 269,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 273,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 279,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 285,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 292,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 296,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 302,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 311,
+    "x": 27,
+    "y": 8,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "sentinel",
+    "r": 319,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 325,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 332,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 336,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 342,
+    "x": 24,
+    "y": 10,
+    "d_ourcore": 20,
+    "d_theircore": 1,
+    "d_ourharv": 15
+   },
+   {
+    "kind": "sentinel",
+    "r": 351,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 354,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 360,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 368,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 374,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 383,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 385,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 397,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 400,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 407,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 415,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 426,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 431,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 439,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 444,
+    "x": 23,
+    "y": 8,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 453,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 457,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 466,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 471,
+    "x": 27,
+    "y": 8,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "sentinel",
+    "r": 476,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 485,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 491,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 496,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 502,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 512,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 518,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 526,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 532,
+    "x": 25,
+    "y": 15,
+    "d_ourcore": 21,
+    "d_theircore": 5,
+    "d_ourharv": 16
+   },
+   {
+    "kind": "sentinel",
+    "r": 539,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 542,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 550,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 556,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 566,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 572,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 575,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 590,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 596,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 604,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 611,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 617,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 625,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 630,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 636,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 652,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 661,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 662,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 672,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 683,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 692,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 704,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 712,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 719,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 728,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 735,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 740,
+    "x": 22,
+    "y": 7,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 750,
+    "x": 23,
+    "y": 8,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 756,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 763,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 775,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 781,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 786,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 793,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 812,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 818,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 825,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 833,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 839,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 846,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 854,
+    "x": 29,
+    "y": 14,
+    "d_ourcore": 25,
+    "d_theircore": 4,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 863,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 872,
+    "x": 29,
+    "y": 6,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 876,
+    "x": 27,
+    "y": 8,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "sentinel",
+    "r": 885,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 894,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 904,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 909,
+    "x": 29,
+    "y": 10,
+    "d_ourcore": 25,
+    "d_theircore": 3,
+    "d_ourharv": 20
+   },
+   {
+    "kind": "sentinel",
+    "r": 915,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 922,
+    "x": 23,
+    "y": 8,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 932,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 938,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 948,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "sentinel",
+    "r": 960,
+    "x": 23,
+    "y": 10,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 961,
+    "x": 21,
+    "y": 6,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 969,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 19,
+    "d_theircore": 2,
+    "d_ourharv": 14
+   },
+   {
+    "kind": "sentinel",
+    "r": 979,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 986,
+    "x": 21,
+    "y": 14,
+    "d_ourcore": 17,
+    "d_theircore": 4,
+    "d_ourharv": 12
+   },
+   {
+    "kind": "sentinel",
+    "r": 995,
+    "x": 22,
+    "y": 10,
+    "d_ourcore": 18,
+    "d_theircore": 3,
+    "d_ourharv": 13
+   }
+  ],
+  "our_turrets": [],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {},
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": null,
+  "our_builders_alive": {
+   "25": 1,
+   "50": 1,
+   "100": 1,
+   "200": 1,
+   "500": 1
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 7,
+   "500": 10
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 15,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "fbafca68-g2-tjorn",
+  "W": false,
+  "T": 209,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": null,
+  "ti_us_at_last_increase": 0,
+  "ti_us_final": 0,
+  "ti_them_last_increase": 208,
+  "ti_them_final": 1350,
+  "our_harv_built": 5,
+  "our_harv_alive": {
+   "25": 1,
+   "50": 1,
+   "75": 1,
+   "100": 3,
+   "150": 2,
+   "200": 2
+  },
+  "their_harv_built": 9,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 2,
+   "100": 3,
+   "150": 6,
+   "200": 6
+  },
+  "removed": {
+   "conveyor": {
+    "n": 9,
+    "by_cause": {
+     "enemy_builder_attack": 5,
+     "fire_gunner": 4
+    },
+    "first5": [
+     [
+      53,
+      "enemy_builder_attack",
+      5,
+      14
+     ],
+     [
+      62,
+      "enemy_builder_attack",
+      8,
+      15
+     ],
+     [
+      77,
+      "enemy_builder_attack",
+      7,
+      16
+     ],
+     [
+      93,
+      "enemy_builder_attack",
+      7,
+      17
+     ],
+     [
+      97,
+      "fire_gunner",
+      8,
+      14
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 3,
+    "by_cause": {
+     "enemy_builder_attack": 2,
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      78,
+      "enemy_builder_attack",
+      8,
+      16
+     ],
+     [
+      109,
+      "fire_gunner",
+      0,
+      15
+     ],
+     [
+      132,
+      "enemy_builder_attack",
+      1,
+      15
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 3,
+    "by_cause": {
+     "enemy_builder_attack": 1,
+     "fire_gunner": 2
+    },
+    "first5": [
+     [
+      118,
+      "fire_gunner",
+      6,
+      1
+     ],
+     [
+      134,
+      "enemy_builder_attack",
+      5,
+      0
+     ],
+     [
+      167,
+      "fire_gunner",
+      5,
+      1
+     ]
+    ]
+   },
+   "spike": {
+    "n": 1,
+    "by_cause": {
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      127,
+      "fire_gunner",
+      7,
+      14
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "builder_bot": {
+    "other": {
+     "hp": 21,
+     "first": 35
+    },
+    "fire_gunner": {
+     "hp": 7,
+     "first": 104
+    }
+   },
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 108,
+     "first": 39
+    },
+    "fire_gunner": {
+     "hp": 92,
+     "first": 95
+    }
+   },
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 44,
+     "first": 63
+    },
+    "fire_gunner": {
+     "hp": 56,
+     "first": 106
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 54,
+     "first": 107
+    },
+    "fire_gunner": {
+     "hp": 46,
+     "first": 117
+    }
+   },
+   "spike": {
+    "fire_gunner": {
+     "hp": 42,
+     "first": 122
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 16,
+    "y": 12,
+    "d_ourcore": 12,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 11,
+    "y": 9,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 7,
+    "y": 10,
+    "d_ourcore": 3,
+    "d_theircore": 10,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 21,
+    "x": 10,
+    "y": 16,
+    "d_ourcore": 6,
+    "d_theircore": 7,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 73,
+    "x": 8,
+    "y": 15,
+    "d_ourcore": 4,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 101,
+    "x": 1,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 16,
+    "d_ourharv": 8
+   },
+   {
+    "kind": "gunner",
+    "r": 116,
+    "x": 7,
+    "y": 0,
+    "d_ourcore": 13,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 153,
+    "x": 7,
+    "y": 17,
+    "d_ourcore": 3,
+    "d_theircore": 10,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 164,
+    "x": 5,
+    "y": 2,
+    "d_ourcore": 11,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 24,
+    "x": 8,
+    "y": 16,
+    "d_ourcore": 4,
+    "d_theircore": 9
+   },
+   {
+    "kind": "gunner",
+    "r": 102,
+    "x": 0,
+    "y": 15,
+    "d_ourcore": 3,
+    "d_theircore": 17
+   },
+   {
+    "kind": "gunner",
+    "r": 109,
+    "x": 1,
+    "y": 15,
+    "d_ourcore": 2,
+    "d_theircore": 16
+   },
+   {
+    "kind": "spike",
+    "r": 122,
+    "x": 7,
+    "y": 14,
+    "d_ourcore": 3,
+    "d_theircore": 10
+   },
+   {
+    "kind": "spike",
+    "r": 127,
+    "x": 7,
+    "y": 15,
+    "d_ourcore": 3,
+    "d_theircore": 10
+   },
+   {
+    "kind": "spike",
+    "r": 136,
+    "x": 0,
+    "y": 15,
+    "d_ourcore": 3,
+    "d_theircore": 17
+   },
+   {
+    "kind": "spike",
+    "r": 175,
+    "x": 6,
+    "y": 16,
+    "d_ourcore": 2,
+    "d_theircore": 11
+   }
+  ],
+  "enemy_fire_counts": {
+   "gunner": 34,
+   "sentinel": 28
+  },
+  "enemy_fire_first": {
+   "gunner": 95,
+   "sentinel": 154
+  },
+  "our_fire_counts": {
+   "gunner": 40,
+   "spike": 50
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 4,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 6
+  },
+  "their_builders_alive": {
+   "25": 5,
+   "50": 5,
+   "100": 5,
+   "200": 5
+  },
+  "our_builders_total": 6,
+  "their_builders_total": 6,
+  "shot_our_core": {
+   "gunner": [
+    1,
+    103,
+    103
+   ],
+   "sentinel": [
+    28,
+    154,
+    208
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "gunner",
+    "x": 1,
+    "y": 16,
+    "first_shot": 103,
+    "d": 2,
+    "born": 101
+   },
+   {
+    "kind": "sentinel",
+    "x": 7,
+    "y": 17,
+    "first_shot": 154,
+    "d": 3,
+    "born": 153
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 70,
+   "100": 80,
+   "200": 80
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 30,
+   "200": 270
+  },
+  "our_ammo": {
+   "50": 60,
+   "100": 80,
+   "200": 0
+  }
+ },
+ {
+  "id": "fbafca68-g3-senja",
+  "W": true,
+  "T": 255,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 121,
+  "ti_us_at_last_increase": 440,
+  "ti_us_final": 440,
+  "ti_them_last_increase": 253,
+  "ti_them_final": 2800,
+  "our_harv_built": 9,
+  "our_harv_alive": {
+   "25": 5,
+   "50": 7,
+   "75": 8,
+   "100": 9,
+   "150": 8,
+   "200": 8
+  },
+  "their_harv_built": 9,
+  "their_harv_alive": {
+   "25": 1,
+   "50": 2,
+   "75": 4,
+   "100": 5,
+   "150": 8,
+   "200": 9
+  },
+  "removed": {
+   "conveyor": {
+    "n": 11,
+    "by_cause": {
+     "enemy_builder_attack": 11
+    },
+    "first5": [
+     [
+      60,
+      "enemy_builder_attack",
+      20,
+      2
+     ],
+     [
+      70,
+      "enemy_builder_attack",
+      20,
+      4
+     ],
+     [
+      87,
+      "enemy_builder_attack",
+      20,
+      3
+     ],
+     [
+      100,
+      "enemy_builder_attack",
+      20,
+      5
+     ],
+     [
+      124,
+      "enemy_builder_attack",
+      18,
+      5
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 3,
+    "by_cause": {
+     "enemy_builder_attack": 3
+    },
+    "first5": [
+     [
+      117,
+      "enemy_builder_attack",
+      23,
+      10
+     ],
+     [
+      202,
+      "enemy_builder_attack",
+      15,
+      5
+     ],
+     [
+      220,
+      "enemy_builder_attack",
+      14,
+      5
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 258,
+     "first": 13
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 94,
+     "first": 93
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 20,
+    "y": 20,
+    "d_ourcore": 16,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 17,
+    "y": 15,
+    "d_ourcore": 11,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 14,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 11,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 75,
+    "x": 23,
+    "y": 12,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 89,
+    "x": 22,
+    "y": 12,
+    "d_ourcore": 8,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 98,
+    "x": 21,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 12,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 222,
+    "x": 13,
+    "y": 3,
+    "d_ourcore": 5,
+    "d_theircore": 18,
+    "d_ourharv": 9
+   },
+   {
+    "kind": "gunner",
+    "r": 239,
+    "x": 25,
+    "y": 21,
+    "d_ourcore": 17,
+    "d_theircore": 6,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "gunner",
+    "r": 251,
+    "x": 22,
+    "y": 14,
+    "d_ourcore": 10,
+    "d_theircore": 7,
+    "d_ourharv": 6
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 76,
+    "x": 22,
+    "y": 13,
+    "d_ourcore": 9,
+    "d_theircore": 8
+   },
+   {
+    "kind": "gunner",
+    "r": 141,
+    "x": 21,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 225,
+    "x": 23,
+    "y": 17,
+    "d_ourcore": 13,
+    "d_theircore": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 231,
+    "x": 19,
+    "y": 16,
+    "d_ourcore": 12,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 233,
+    "x": 18,
+    "y": 16,
+    "d_ourcore": 12,
+    "d_theircore": 5
+   },
+   {
+    "kind": "sentinel",
+    "r": 237,
+    "x": 24,
+    "y": 22,
+    "d_ourcore": 18,
+    "d_theircore": 5
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "gunner": 133,
+   "sentinel": 45
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 6,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 5,
+   "100": 5,
+   "200": 5
+  },
+  "their_builders_alive": {
+   "25": 5,
+   "50": 5,
+   "100": 5,
+   "200": 11
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 13,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {
+   "sentinel": [
+    45,
+    230,
+    254
+   ]
+  },
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 0,
+  "our_voltium_collected": {
+   "50": 160,
+   "100": 410,
+   "200": 530
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0
+  },
+  "our_ammo": {
+   "50": 320,
+   "100": 792,
+   "200": 728
+  }
+ },
+ {
+  "id": "fbafca68-g5-lofoten",
+  "W": false,
+  "T": 1000,
+  "wc": "titanium_collected",
+  "ti_us_last_increase": 20,
+  "ti_us_at_last_increase": 10,
+  "ti_us_final": 10,
+  "ti_them_last_increase": 999,
+  "ti_them_final": 19200,
+  "our_harv_built": 5,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 4,
+   "100": 4,
+   "150": 4,
+   "200": 4,
+   "300": 3,
+   "500": 2,
+   "999": 3
+  },
+  "their_harv_built": 15,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 3,
+   "75": 3,
+   "100": 4,
+   "150": 8,
+   "200": 9,
+   "300": 13,
+   "500": 15,
+   "999": 15
+  },
+  "removed": {
+   "conveyor": {
+    "n": 11,
+    "by_cause": {
+     "enemy_builder_attack": 11
+    },
+    "first5": [
+     [
+      24,
+      "enemy_builder_attack",
+      3,
+      2
+     ],
+     [
+      58,
+      "enemy_builder_attack",
+      1,
+      3
+     ],
+     [
+      76,
+      "enemy_builder_attack",
+      1,
+      4
+     ],
+     [
+      93,
+      "enemy_builder_attack",
+      0,
+      3
+     ],
+     [
+      102,
+      "enemy_builder_attack",
+      0,
+      4
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 2,
+    "by_cause": {
+     "enemy_builder_attack": 2
+    },
+    "first5": [
+     [
+      284,
+      "enemy_builder_attack",
+      5,
+      5
+     ],
+     [
+      310,
+      "enemy_builder_attack",
+      11,
+      15
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 240,
+     "first": 14
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 76,
+     "first": 195
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 24,
+    "y": 24,
+    "d_ourcore": 22,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 20,
+    "y": 20,
+    "d_ourcore": 18,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 16,
+    "y": 16,
+    "d_ourcore": 14,
+    "d_theircore": 9,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 10,
+    "d_theircore": 13,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 9,
+    "x": 8,
+    "y": 8,
+    "d_ourcore": 6,
+    "d_theircore": 17,
+    "d_ourharv": null
+   },
+   {
+    "kind": "sentinel",
+    "r": 85,
+    "x": 11,
+    "y": 17,
+    "d_ourcore": 15,
+    "d_theircore": 14,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 88,
+    "x": 11,
+    "y": 16,
+    "d_ourcore": 14,
+    "d_theircore": 14,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 166,
+    "x": 4,
+    "y": 5,
+    "d_ourcore": 3,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 177,
+    "x": 20,
+    "y": 22,
+    "d_ourcore": 20,
+    "d_theircore": 5,
+    "d_ourharv": 9
+   },
+   {
+    "kind": "sentinel",
+    "r": 186,
+    "x": 2,
+    "y": 5,
+    "d_ourcore": 3,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 192,
+    "x": 2,
+    "y": 4,
+    "d_ourcore": 2,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 205,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 223,
+    "x": 10,
+    "y": 5,
+    "d_ourcore": 8,
+    "d_theircore": 20,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 277,
+    "x": 12,
+    "y": 11,
+    "d_ourcore": 10,
+    "d_theircore": 14,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 286,
+    "x": 10,
+    "y": 13,
+    "d_ourcore": 11,
+    "d_theircore": 15,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 292,
+    "x": 12,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 13,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 386,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 388,
+    "x": 3,
+    "y": 4,
+    "d_ourcore": 2,
+    "d_theircore": 22,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 392,
+    "x": 5,
+    "y": 5,
+    "d_ourcore": 3,
+    "d_theircore": 20,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 414,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 426,
+    "x": 7,
+    "y": 1,
+    "d_ourcore": 5,
+    "d_theircore": 24,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 438,
+    "x": 6,
+    "y": 2,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 442,
+    "x": 6,
+    "y": 1,
+    "d_ourcore": 4,
+    "d_theircore": 24,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 462,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 472,
+    "x": 6,
+    "y": 2,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 526,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 558,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 586,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 612,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 645,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 676,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 693,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 724,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 732,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 19,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 746,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 777,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 811,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 813,
+    "x": 3,
+    "y": 4,
+    "d_ourcore": 2,
+    "d_theircore": 22,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "sentinel",
+    "r": 840,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 893,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 913,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 23,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 939,
+    "x": 4,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 21,
+    "d_ourharv": 1
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "spike",
+    "r": 214,
+    "x": 6,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 19
+   },
+   {
+    "kind": "spike",
+    "r": 263,
+    "x": 4,
+    "y": 4,
+    "d_ourcore": 2,
+    "d_theircore": 21
+   },
+   {
+    "kind": "spike",
+    "r": 295,
+    "x": 3,
+    "y": 5,
+    "d_ourcore": 3,
+    "d_theircore": 22
+   },
+   {
+    "kind": "spike",
+    "r": 434,
+    "x": 7,
+    "y": 2,
+    "d_ourcore": 5,
+    "d_theircore": 23
+   },
+   {
+    "kind": "spike",
+    "r": 563,
+    "x": 3,
+    "y": 6,
+    "d_ourcore": 4,
+    "d_theircore": 22
+   }
+  ],
+  "enemy_fire_counts": {},
+  "enemy_fire_first": {},
+  "our_fire_counts": {
+   "spike": 328
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 10,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4,
+   "500": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 5,
+   "200": 5,
+   "500": 10
+  },
+  "our_builders_total": 4,
+  "their_builders_total": 48,
+  "shot_our_core": {},
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [],
+  "our_core_hp_end": 500,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "fbafca68-g6-dovre",
+  "W": false,
+  "T": 356,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 184,
+  "ti_us_at_last_increase": 620,
+  "ti_us_final": 620,
+  "ti_them_last_increase": 355,
+  "ti_them_final": 4140,
+  "our_harv_built": 7,
+  "our_harv_alive": {
+   "25": 2,
+   "50": 2,
+   "75": 2,
+   "100": 7,
+   "150": 7,
+   "200": 3,
+   "300": 1
+  },
+  "their_harv_built": 13,
+  "their_harv_alive": {
+   "25": 3,
+   "50": 4,
+   "75": 4,
+   "100": 5,
+   "150": 6,
+   "200": 7,
+   "300": 11
+  },
+  "removed": {
+   "conveyor": {
+    "n": 18,
+    "by_cause": {
+     "enemy_builder_attack": 16,
+     "fire_gunner": 2
+    },
+    "first5": [
+     [
+      51,
+      "enemy_builder_attack",
+      3,
+      4
+     ],
+     [
+      73,
+      "enemy_builder_attack",
+      4,
+      2
+     ],
+     [
+      86,
+      "enemy_builder_attack",
+      4,
+      4
+     ],
+     [
+      97,
+      "enemy_builder_attack",
+      5,
+      5
+     ],
+     [
+      108,
+      "enemy_builder_attack",
+      5,
+      4
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 6,
+    "by_cause": {
+     "enemy_builder_attack": 2,
+     "fire_gunner": 3,
+     "fire_sentinel": 1
+    },
+    "first5": [
+     [
+      177,
+      "fire_sentinel",
+      15,
+      7
+     ],
+     [
+      184,
+      "enemy_builder_attack",
+      1,
+      5
+     ],
+     [
+      185,
+      "fire_gunner",
+      11,
+      1
+     ],
+     [
+      196,
+      "fire_gunner",
+      11,
+      11
+     ],
+     [
+      219,
+      "fire_gunner",
+      7,
+      15
+     ]
+    ]
+   },
+   "builder_bot": {
+    "n": 1,
+    "by_cause": {
+     "no_damage": 1
+    },
+    "first5": [
+     [
+      315,
+      "no_damage",
+      25,
+      30
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 320,
+     "first": 42
+    },
+    "fire_sentinel": {
+     "hp": 18,
+     "first": 161
+    },
+    "fire_gunner": {
+     "hp": 42,
+     "first": 161
+    }
+   },
+   "harvester": {
+    "fire_sentinel": {
+     "hp": 36,
+     "first": 169
+    },
+    "enemy_builder_attack": {
+     "hp": 60,
+     "first": 170
+    },
+    "fire_gunner": {
+     "hp": 105,
+     "first": 173
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 26,
+    "y": 26,
+    "d_ourcore": 23,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 21,
+    "y": 23,
+    "d_ourcore": 20,
+    "d_theircore": 6,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 5,
+    "x": 17,
+    "y": 19,
+    "d_ourcore": 16,
+    "d_theircore": 10,
+    "d_ourharv": 18
+   },
+   {
+    "kind": "launcher",
+    "r": 7,
+    "x": 15,
+    "y": 14,
+    "d_ourcore": 12,
+    "d_theircore": 13,
+    "d_ourharv": 13
+   },
+   {
+    "kind": "launcher",
+    "r": 10,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 9,
+    "d_theircore": 15,
+    "d_ourharv": 11
+   },
+   {
+    "kind": "sentinel",
+    "r": 14,
+    "x": 7,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 20,
+    "d_ourharv": 6
+   },
+   {
+    "kind": "sentinel",
+    "r": 88,
+    "x": 15,
+    "y": 11,
+    "d_ourcore": 12,
+    "d_theircore": 16,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 90,
+    "x": 16,
+    "y": 11,
+    "d_ourcore": 13,
+    "d_theircore": 16,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 152,
+    "x": 15,
+    "y": 3,
+    "d_ourcore": 12,
+    "d_theircore": 24,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 158,
+    "x": 15,
+    "y": 5,
+    "d_ourcore": 12,
+    "d_theircore": 22,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 172,
+    "x": 12,
+    "y": 1,
+    "d_ourcore": 9,
+    "d_theircore": 26,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 191,
+    "x": 12,
+    "y": 12,
+    "d_ourcore": 9,
+    "d_theircore": 15,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 214,
+    "x": 7,
+    "y": 14,
+    "d_ourcore": 11,
+    "d_theircore": 20,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 268,
+    "x": 3,
+    "y": 7,
+    "d_ourcore": 4,
+    "d_theircore": 24,
+    "d_ourharv": 10
+   },
+   {
+    "kind": "sentinel",
+    "r": 332,
+    "x": 3,
+    "y": 5,
+    "d_ourcore": 2,
+    "d_theircore": 24,
+    "d_ourharv": 10
+   },
+   {
+    "kind": "sentinel",
+    "r": 344,
+    "x": 5,
+    "y": 5,
+    "d_ourcore": 2,
+    "d_theircore": 22,
+    "d_ourharv": 9
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "spike",
+    "r": 19,
+    "x": 8,
+    "y": 7,
+    "d_ourcore": 5,
+    "d_theircore": 20
+   },
+   {
+    "kind": "spike",
+    "r": 275,
+    "x": 3,
+    "y": 6,
+    "d_ourcore": 3,
+    "d_theircore": 24
+   }
+  ],
+  "enemy_fire_counts": {
+   "sentinel": 31,
+   "gunner": 21
+  },
+  "enemy_fire_first": {
+   "sentinel": 161,
+   "gunner": 161
+  },
+  "our_fire_counts": {
+   "spike": 22
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 11,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 7,
+   "200": 10
+  },
+  "our_builders_total": 7,
+  "their_builders_total": 11,
+  "shot_our_core": {
+   "sentinel": [
+    28,
+    269,
+    355
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 3,
+    "y": 7,
+    "first_shot": 269,
+    "d": 4,
+    "born": 268
+   },
+   {
+    "kind": "sentinel",
+    "x": 3,
+    "y": 5,
+    "first_shot": 333,
+    "d": 2,
+    "born": 332
+   },
+   {
+    "kind": "sentinel",
+    "x": 5,
+    "y": 5,
+    "first_shot": 345,
+    "d": 2,
+    "born": 344
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 60,
+   "300": 170
+  },
+  "our_ammo": {
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ },
+ {
+  "id": "fbafca68-g7-fano",
+  "W": false,
+  "T": 380,
+  "wc": "core_destroyed",
+  "ti_us_last_increase": 59,
+  "ti_us_at_last_increase": 200,
+  "ti_us_final": 200,
+  "ti_them_last_increase": 379,
+  "ti_them_final": 2530,
+  "our_harv_built": 5,
+  "our_harv_alive": {
+   "25": 4,
+   "50": 5,
+   "75": 5,
+   "100": 5,
+   "150": 5,
+   "200": 5,
+   "300": 2
+  },
+  "their_harv_built": 10,
+  "their_harv_alive": {
+   "25": 2,
+   "50": 3,
+   "75": 3,
+   "100": 3,
+   "150": 3,
+   "200": 3,
+   "300": 4
+  },
+  "removed": {
+   "conveyor": {
+    "n": 9,
+    "by_cause": {
+     "enemy_builder_attack": 4,
+     "fire_gunner": 5
+    },
+    "first5": [
+     [
+      45,
+      "enemy_builder_attack",
+      4,
+      5
+     ],
+     [
+      49,
+      "enemy_builder_attack",
+      5,
+      4
+     ],
+     [
+      62,
+      "enemy_builder_attack",
+      3,
+      5
+     ],
+     [
+      77,
+      "enemy_builder_attack",
+      3,
+      6
+     ],
+     [
+      123,
+      "fire_gunner",
+      10,
+      4
+     ]
+    ]
+   },
+   "gunner": {
+    "n": 4,
+    "by_cause": {
+     "enemy_builder_attack": 3,
+     "fire_gunner": 1
+    },
+    "first5": [
+     [
+      119,
+      "enemy_builder_attack",
+      2,
+      7
+     ],
+     [
+      186,
+      "enemy_builder_attack",
+      8,
+      11
+     ],
+     [
+      256,
+      "fire_gunner",
+      11,
+      3
+     ],
+     [
+      311,
+      "enemy_builder_attack",
+      12,
+      4
+     ]
+    ]
+   },
+   "harvester": {
+    "n": 3,
+    "by_cause": {
+     "fire_gunner": 2,
+     "fire_sentinel": 1
+    },
+    "first5": [
+     [
+      210,
+      "fire_gunner",
+      1,
+      8
+     ],
+     [
+      267,
+      "fire_sentinel",
+      6,
+      7
+     ],
+     [
+      283,
+      "fire_gunner",
+      8,
+      1
+     ]
+    ]
+   },
+   "builder_bot": {
+    "n": 1,
+    "by_cause": {
+     "no_damage": 1
+    },
+    "first5": [
+     [
+      301,
+      "no_damage",
+      0,
+      4
+     ]
+    ]
+   }
+  },
+  "our_bldg_damage": {
+   "conveyor": {
+    "enemy_builder_attack": {
+     "hp": 94,
+     "first": 33
+    },
+    "fire_gunner": {
+     "hp": 119,
+     "first": 121
+    }
+   },
+   "gunner": {
+    "enemy_builder_attack": {
+     "hp": 102,
+     "first": 85
+    },
+    "fire_gunner": {
+     "hp": 7,
+     "first": 256
+    }
+   },
+   "harvester": {
+    "enemy_builder_attack": {
+     "hp": 14,
+     "first": 108
+    },
+    "fire_gunner": {
+     "hp": 63,
+     "first": 121
+    },
+    "fire_sentinel": {
+     "hp": 54,
+     "first": 256
+    }
+   },
+   "builder_bot": {
+    "fire_gunner": {
+     "hp": 7,
+     "first": 211
+    }
+   }
+  },
+  "enemy_turrets": [
+   {
+    "kind": "launcher",
+    "r": 1,
+    "x": 10,
+    "y": 10,
+    "d_ourcore": 6,
+    "d_theircore": 1,
+    "d_ourharv": null
+   },
+   {
+    "kind": "launcher",
+    "r": 3,
+    "x": 6,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 5,
+    "d_ourharv": null
+   },
+   {
+    "kind": "gunner",
+    "r": 15,
+    "x": 5,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 30,
+    "x": 12,
+    "y": 4,
+    "d_ourcore": 8,
+    "d_theircore": 7,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 36,
+    "x": 12,
+    "y": 5,
+    "d_ourcore": 8,
+    "d_theircore": 6,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 46,
+    "x": 12,
+    "y": 5,
+    "d_ourcore": 8,
+    "d_theircore": 6,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "gunner",
+    "r": 58,
+    "x": 2,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 9,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 99,
+    "x": 9,
+    "y": 3,
+    "d_ourcore": 5,
+    "d_theircore": 8,
+    "d_ourharv": 2
+   },
+   {
+    "kind": "gunner",
+    "r": 106,
+    "x": 0,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 128,
+    "x": 8,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 3,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 141,
+    "x": 2,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 9,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 151,
+    "x": 5,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 179,
+    "x": 5,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 6,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 201,
+    "x": 0,
+    "y": 9,
+    "d_ourcore": 5,
+    "d_theircore": 11,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "gunner",
+    "r": 220,
+    "x": 9,
+    "y": 1,
+    "d_ourcore": 5,
+    "d_theircore": 10,
+    "d_ourharv": 1
+   },
+   {
+    "kind": "sentinel",
+    "r": 243,
+    "x": 2,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 9,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 261,
+    "x": 2,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 9,
+    "d_ourharv": 3
+   },
+   {
+    "kind": "sentinel",
+    "r": 297,
+    "x": 8,
+    "y": 3,
+    "d_ourcore": 4,
+    "d_theircore": 8,
+    "d_ourharv": 4
+   },
+   {
+    "kind": "sentinel",
+    "r": 368,
+    "x": 8,
+    "y": 3,
+    "d_ourcore": 4,
+    "d_theircore": 8,
+    "d_ourharv": 4
+   }
+  ],
+  "our_turrets": [
+   {
+    "kind": "gunner",
+    "r": 23,
+    "x": 8,
+    "y": 11,
+    "d_ourcore": 7,
+    "d_theircore": 3
+   },
+   {
+    "kind": "gunner",
+    "r": 31,
+    "x": 11,
+    "y": 3,
+    "d_ourcore": 7,
+    "d_theircore": 8
+   },
+   {
+    "kind": "gunner",
+    "r": 41,
+    "x": 12,
+    "y": 4,
+    "d_ourcore": 8,
+    "d_theircore": 7
+   },
+   {
+    "kind": "gunner",
+    "r": 68,
+    "x": 2,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 9
+   },
+   {
+    "kind": "spike",
+    "r": 127,
+    "x": 0,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 11
+   },
+   {
+    "kind": "spike",
+    "r": 156,
+    "x": 1,
+    "y": 6,
+    "d_ourcore": 2,
+    "d_theircore": 10
+   },
+   {
+    "kind": "spike",
+    "r": 158,
+    "x": 5,
+    "y": 7,
+    "d_ourcore": 3,
+    "d_theircore": 6
+   },
+   {
+    "kind": "spike",
+    "r": 187,
+    "x": 7,
+    "y": 8,
+    "d_ourcore": 4,
+    "d_theircore": 4
+   },
+   {
+    "kind": "spike",
+    "r": 315,
+    "x": 7,
+    "y": 2,
+    "d_ourcore": 3,
+    "d_theircore": 9
+   }
+  ],
+  "enemy_fire_counts": {
+   "gunner": 28,
+   "sentinel": 31
+  },
+  "enemy_fire_first": {
+   "gunner": 121,
+   "sentinel": 256
+  },
+  "our_fire_counts": {
+   "gunner": 80,
+   "spike": 160
+  },
+  "enemy_launch_n": 0,
+  "enemy_launch_first": [],
+  "thrown_ours": [],
+  "n_thrown_ours": 0,
+  "thrown_theirs_n": 0,
+  "thrown_theirs_near_ourcore": [],
+  "our_launch_n": 0,
+  "first_enemy_builder_near_our_core": 2,
+  "our_builders_alive": {
+   "25": 4,
+   "50": 4,
+   "100": 4,
+   "200": 4
+  },
+  "their_builders_alive": {
+   "25": 4,
+   "50": 3,
+   "100": 3,
+   "200": 4
+  },
+  "our_builders_total": 5,
+  "their_builders_total": 13,
+  "shot_our_core": {
+   "sentinel": [
+    28,
+    298,
+    379
+   ]
+  },
+  "enemy_builder_attacks_our_core": [
+   0,
+   []
+  ],
+  "shot_their_core": {},
+  "our_builder_attacks_their_core": [
+   0,
+   []
+  ],
+  "siege": [
+   {
+    "kind": "sentinel",
+    "x": 8,
+    "y": 3,
+    "first_shot": 298,
+    "d": 4,
+    "born": 297
+   }
+  ],
+  "our_core_hp_end": 0,
+  "their_core_hp_end": 500,
+  "our_voltium_collected": {
+   "50": 160,
+   "100": 160,
+   "200": 160,
+   "300": 160
+  },
+  "their_voltium_collected": {
+   "50": 0,
+   "100": 0,
+   "200": 20,
+   "300": 120
+  },
+  "our_ammo": {
+   "50": 156,
+   "100": 0,
+   "200": 0,
+   "300": 0
+  }
+ }
+]

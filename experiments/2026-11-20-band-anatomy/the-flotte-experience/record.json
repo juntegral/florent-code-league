@@ -1,0 +1,33 @@
+{
+ "what": "v4d (our_version 5) vs The Flotte Experience: band set (2 runs x 7 maps) + v4d ladder games (sealed maps excluded)",
+ "date": "2026-11-20",
+ "commands": [
+  "python3 -I experiments/2026-11-20-band-anatomy/the-flotte-experience/games.py experiments/2026-11-20-band-anatomy/the-flotte-experience/games.json  > games.txt",
+  ".venv/bin/fcode match replay 02428f79-aeba-46d9-b7fa-62709de9c00e --game 1 --output <scratchpad>/florent/replays/02428f79-aeba-46d9-b7fa-62709de9c00e_game_1.replay26",
+  "bash experiments/2026-11-20-band-anatomy/the-flotte-experience/run_tools.sh > run_tools.txt  (losstag + graphfeat --series on each game)",
+  "python3 -I .../anatomy.py games.json anatomy.json > anatomy.txt",
+  "python3 -I .../siege_detail.py games.json anatomy.json siege_detail.json > siege_detail.txt",
+  "python3 -I spikes.py games.json anatomy.json > spikes.txt",
+  "python3 -I graphsum.py games.json anatomy.json > graphsum.txt",
+  "python3 -I summary.py > summary.txt",
+  "python3 -I tools/replay/render.py ... --rounds ... (render.txt, png/)"
+ ],
+ "failed_commands": 0,
+ "games": 19,
+ "record": "4W-15L",
+ "excluded": [
+  "416dc61d g3 gotland (sealed)",
+  "416dc61d g5 varanger (sealed)",
+  "band runs ae79255c, c35417ee (our_version 7)"
+ ],
+ "outputs": [
+  "games.json",
+  "losstag/",
+  "graphfeat/",
+  "anatomy.json",
+  "siege_detail.json",
+  "summary.json",
+  "png/"
+ ],
+ "note": "Patterns are hypotheses (operations-v1 K3). Not committed (task instruction)."
+}

@@ -1,0 +1,102 @@
+== 1. loop: confirm_new (and the target's win shares) per iteration that passed or was rejected
+   id   cand  champ  mode    target            m (SE)            d (SE)          win share: cand / champ vs target
+   002 v2     v1     plain  -                +0.0815 (0.0191)  +0.792 (0.114)  [confirm_new, 통과] head-to-head cand 0.896
+   003 v3     v2     plain  -                +0.3172 (0.0699)  +0.625 (0.139)  [confirm_new, 통과] head-to-head cand 0.812
+   004 v4c    v3     plain  -                -0.0141 (0.0169)  +0.133 (0.103)  [select, 기각] head-to-head cand 0.567
+   005 v5     v3     plain  -                -0.0038 (0.0035)  -0.125 (0.090)  [confirm_new, 기각] head-to-head cand 0.438
+   007 v5b    v3     target spike_raider.py  +0.2714 (0.0905)  +0.583 (0.193)  [confirm_new, 통과] 0.875 / 0.583
+   008 v7a    v4d    target entrance_blocker.py +0.4695 (0.1143)  +1.000 (0.246)  [confirm_new, 통과] 0.958 / 0.458
+
+== 2. loop gauntlet per opponent (cand_mean / champ_mean = win share; passed iterations)
+   002: starter 1.00/0.93; rush 1.00/1.00; rush6 0.87/0.93
+   003: starter 1.00/1.00; rush 1.00/0.93; rush6 0.93/0.87; prev_v1 1.00/0.67; early_sentinel 1.00/1.00; spike_mine 1.00/1.00
+   007: starter 1.00/1.00; rush 1.00/1.00; rush6 1.00/1.00; prev_v1 0.93/0.93; early_sentinel 0.93/0.87; spike_mine 1.00/1.00; prev_v2 0.80/0.73; spike_raider 0.60/0.07
+   008: starter 1.00/1.00; rush 1.00/1.00; rush6 0.87/0.87; prev_v1 1.00/1.00; early_sentinel 1.00/1.00; spike_mine 1.00/1.00; prev_v2 0.73/0.73; spike_raider 0.40/0.33; prev_v3 0.07/0.07; entrance_blocker 0.93/0.27
+   007 champion_guard d +0.133 (SE 0.077) -> head-to-head cand win share 0.567
+   008 champion_guard d -0.067 (SE 0.067) -> head-to-head cand win share 0.467
+
+== 3. server compare outputs (judged sets)
+   v2                 dm +0.0031 (SE 0.0213)  dd +0.0476 (SE 0.0353)  better 4 worse 1  | fail (mean dm +0.0031 not above 2 SE = 0.0426)
+      AlphaDuck +0.143(0.143); Cookie SE +0.000(0.000); Innovex +0.000(0.000); Merch Trader +0.000(0.000); O(1) +0.143(0.143); PromptNPray +0.286(0.184); Tim Tam -0.143(0.143); diverge +0.000(0.000); we eat rocks +0.000(0.000)
+   v2/top5            dm +0.0238 (SE 0.0095)  dd +0.0571 (SE 0.0398)  better 2 worse 0  | pass
+      AlphaDuck +0.143(0.143); Cookie SE +0.000(0.000); Merch Trader +0.000(0.000); O(1) +0.143(0.143); we eat rocks +0.000(0.000)
+   v2/mid4            dm -0.0229 (SE 0.0464)  dd +0.0357 (SE 0.0626)  better 2 worse 1  | fail (mean dm -0.0229 not above 2 SE = 0.0929)
+      Innovex +0.000(0.000); PromptNPray +0.286(0.184); Tim Tam -0.143(0.143); diverge +0.000(0.000)
+   v3 (run 1)/top5    dm +0.1028 (SE 0.0481)  dd +0.1286 (SE 0.0627)  better 5 worse 1  | pass
+      AlphaDuck +0.143(0.143); Cookie SE +0.000(0.000); Merch Trader +0.143(0.143); O(1) +0.214(0.214); we eat rocks +0.143(0.143)
+   v3 (run 1)/mid4    dm +0.1774 (SE 0.0511)  dd +0.1071 (SE 0.0537)  better 6 worse 1  | pass
+      Innovex +0.000(0.109); PromptNPray +0.214(0.149); Tim Tam +0.071(0.071); diverge +0.143(0.092)
+   v3 (2 runs)        dm +0.1441 (SE 0.0354)  dd +0.1270 (SE 0.0423)  better 12 worse 2  | pass
+      AlphaDuck +0.143(0.143); Cookie SE +0.000(0.000); Innovex +0.000(0.109); Merch Trader +0.143(0.143); O(1) +0.214(0.214); PromptNPray +0.214(0.149); Tim Tam +0.071(0.071); diverge +0.143(0.092); we eat rocks +0.214(0.149)
+   v5b/top5_holdout   dm +0.0428 (SE 0.0349)  dd +0.0333 (SE 0.0333)  better 1 worse 0  | fail (mean dm +0.0428 not above 2 SE = 0.0697)
+      AlphaDuck +0.000(0.000); Cookie SE +0.167(0.167); Merch Trader +0.000(0.000); O(1) +0.000(0.000); we eat rocks +0.000(0.000)
+   v5b/mid4           dm +0.0411 (SE 0.0362)  dd +0.0357 (SE 0.0357)  better 1 worse 0  | fail (mean dm +0.0411 not above 2 SE = 0.0724)
+      Innovex +0.143(0.143); PromptNPray +0.000(0.000); Tim Tam +0.000(0.000); diverge +0.000(0.000)
+   v7a/band           dm -0.0545 (SE 0.0543)  dd -0.0595 (SE 0.0544)  better 4 worse 8  | fail (clearly worse on d against: Lorem Ipsum)
+      5m +0.000(0.218); Big O +0.000(0.109); Leviathan -0.214(0.149); Lorem Ipsum -0.214(0.101); Pantheon +0.000(0.000); The Flotte Exp +0.071(0.130)
+
+== 4. local effect vs server effect on one scale (local d/2 = change of win share; m = share)
+   v2   local d/2 +0.396  server dd +0.048  ratio +0.12 | local m +0.082  server dm +0.003  ratio +0.04  (v2)
+   v3   local d/2 +0.312  server dd +0.127  ratio +0.41 | local m +0.317  server dm +0.144  ratio +0.45  (v3 (2 runs))
+   v5b  local d/2 +0.292  server dd +0.033  ratio +0.11 | local m +0.271  server dm +0.043  ratio +0.16  (v5b/top5_holdout)
+   v7a  local d/2 +0.500  server dd -0.059  ratio -0.12 | local m +0.470  server dm -0.054  ratio -0.12  (v7a/band)
+   Spearman (n=4): d -0.40, m -0.20
+   note: v2 and v3 local numbers are head-to-head (v2 vs v1, v3 vs v2); v3's server number is v3 vs v1.
+
+== 5. eco path (v4b/v4d, not through the loop): local titanium on oresund vs the observed target
+   local (experiments/2026-11-20-v4b-local/gates.txt): v4b 25080 in 12/12 games, v3 24920-24940; observed top-team
+   oresund figure 25070 (experiments/2026-11-19-v2a-local/gates.txt gate (c)). Server (docs/decisions.md 02:58):
+   oresund wins 4/10 -> 10/10, inari 4/10 -> 4/10: eco_top5 dd over 10 blocks +0.30 (oresund blocks +0.60)
+   local titanium gain +0.56% of v3's
+
+== 6. threat bots in local games: our wins, their titanium by r200 (median), our core lost
+   experiments/2026-11-20-v7-local/b_v4d.jsonl (ours = bots/v4d)
+      core_rusher.py           wins 32/32  their Ti200 median 940  our core lost 0
+      early_sentinel.py        wins 31/32  their Ti200 median 0  our core lost 1
+      entrance_blocker.py      wins  8/32  their Ti200 median 1255  our core lost 0
+      siege_drain.py           wins 26/32  their Ti200 median 975  our core lost 1
+      spike_mine_repair.py     wins 32/32  their Ti200 median 0  our core lost 0
+      spike_raider.py          wins 14/32  their Ti200 median 5  our core lost 0
+   experiments/2026-11-20-v7-local/x_noidle.jsonl (ours = bots/v7/c_report_audit_noidle)
+      c_report_off.py          wins 16/32  their Ti200 median 1205  our core lost 15
+      core_rusher.py           wins 32/32  their Ti200 median 950  our core lost 0
+      early_sentinel.py        wins 31/32  their Ti200 median 0  our core lost 1
+      entrance_blocker.py      wins 27/32  their Ti200 median 1120  our core lost 0
+   experiments/2026-11-20-v5-local/b_v3.jsonl (ours = bots/v3)
+      early_sentinel.py        wins 31/32  their Ti200 median 0  our core lost 0
+      spike_mine.py            wins 32/32  their Ti200 median 0  our core lost 0
+      spike_mine_block.py      wins 32/32  their Ti200 median 0  our core lost 0
+      spike_mine_repair.py     wins 32/32  their Ti200 median 0  our core lost 0
+      spike_raider.py          wins 14/32  their Ti200 median 5  our core lost 0
+   experiments/2026-11-20-v5-local/b_v5.jsonl (ours = bots/v5)
+      c_report.py              wins 17/32  their Ti200 median 1205  our core lost 0
+      early_sentinel.py        wins 31/32  their Ti200 median 0  our core lost 0
+      spike_mine.py            wins 32/32  their Ti200 median 0  our core lost 0
+      spike_mine_block.py      wins 32/32  their Ti200 median 0  our core lost 0
+      spike_mine_repair.py     wins 32/32  their Ti200 median 0  our core lost 0
+      spike_raider.py          wins 26/32  their Ti200 median 5  our core lost 0
+
+== 7. band opponents' titanium by r200 against v4d (anatomy summaries; median, n)
+   Lorem Ipsum  median 1860  n 19  range 570-2760
+   Big O        median 1900  n 19  range 1240-4250
+   Pantheon     median 1330  n 14  range 460-2570
+   top five (experiments/2026-11-20-v5b-transfer/measure.md 4): 1780 per game; spike_raider 280
+
+== 8. Lorem Ipsum entrance walling across games (lorem-ipsum/pins.txt)
+   games with an entrance conveyor replaced by an enemy barrier: 15 of 19 anatomised v4d games
+   v4d's losses to Lorem Ipsum by end condition: {'core_destroyed': 8, 'titanium_collected': 5}
+
+== 9. how much of each server effect came from oresund (the economy-script map)
+   v2           blocks 63: dm sum +0.192 of which oresund +0.732; without oresund dm mean -0.0100, dd mean +0.0000 (54 blocks)
+   v2/top5      blocks 35: dm sum +0.834 of which oresund +0.656; without oresund dm mean +0.0059, dd mean +0.0000 (30 blocks)
+   v3 (2 runs)  blocks 63: dm sum +9.079 of which oresund +0.594; without oresund dm mean +0.1571, dd mean +0.0926 (54 blocks)
+   v7a/band     blocks 42: dm sum -2.294 of which oresund -0.031; without oresund dm mean -0.0629, dd mean -0.0694 (36 blocks)
+
+== 10. server-first screening cost (rate limit 5 challenges / 20 min, one challenge = 7 games, docs/florent-docs.md:497)
+   band x1 run            6 challenges =   42 games =   1.2 windows =   24 min of quota
+   band x2 runs          12 challenges =   84 games =   2.4 windows =   48 min of quota
+   band x2 + mid4 x2     20 challenges =  140 games =   4.0 windows =   80 min of quota
+   band dd SE with 2+2 runs (v7a): 0.0544 -> 2.8 SE detectable 0.152
+   detect dd 0.10: x2.3 the games -> 5 candidate runs (+ as many champion runs) = 28 challenges each side, 3.7 h of quota for both
+   detect dd 0.05: x9.3 the games -> 19 candidate runs (+ as many champion runs) = 111 challenges each side, 14.8 h of quota for both
+   quota per day: 360 challenges = 2520 games

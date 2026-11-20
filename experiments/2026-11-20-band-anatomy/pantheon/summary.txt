@@ -1,0 +1,224 @@
+== 1b38d886_1 senja loss core_destroyed r219  turrets us {'gunner': 1} them {'sentinel': 3, 'spike': 13}
+  tags: [('CORE_RUSHED', 182), ('SPIKE_STRANGLE', 43), ('NO_STRIKE', 45)]
+  ti us {'100': 300, '200': 560, '50': 180} final 560 | them {'100': 580, '200': 2070, '50': 200} final 2430
+  volt us {'100': 390, '200': 830, '50': 150} | them {'100': 0, '200': 170, '50': 0}
+  first_harv us 10 them 13 | builders_lost us {'turret': 1} them {}
+  killed_by_spike us {'builder_bot': 0, 'conveyor': 14, 'harvester': 2, 'other': 1} first3 [36, 39, 43] n 16 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us {'by': 'sentinel', 'round': 182} hpmin 0 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': 45, 'place': None, 'fire': None, 'max_phase': 1} heals {'count': 8, 'first': 185} exec 0 0 dmg 109
+  gf firsts {'connected_drop2': {'round': 65, 'peak': 5, 'connected': 2}, 'share_below_0.4': {'round': 216, 'share': 0.3907}, 'spike_on_top3_cut': None}
+   r  50 harv  4 conn  4 them_conn  3 cuts 13 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.453 ore_ti us/them 5/15 min_steps 9 min_atk 8
+   r 100 harv  3 conn  3 them_conn  3 cuts 16 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.454 ore_ti us/them 6/14 min_steps 7 min_atk 6
+   r 150 harv  4 conn  4 them_conn  6 cuts 16 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.568 ore_ti us/them 6/14 min_steps 4 min_atk 3
+   r 200 harv  5 conn  0 them_conn 10 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  6 share 0.538 ore_ti us/them 6/14 min_steps None min_atk None
+   r 218 harv  5 conn  0 them_conn 10 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.386 ore_ti us/them 3/17 min_steps None min_atk None
+   r 218 harv  5 conn  0 them_conn 10 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.386 ore_ti us/them 3/17 min_steps None min_atk None
+   r 218 harv  5 conn  0 them_conn 10 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.386 ore_ti us/them 3/17 min_steps None min_atk None
+== 1b38d886_2 fano loss titanium_collected r1000  turrets us {'spike': 1} them {'gunner': 2, 'sentinel': 2, 'spike': 19}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 14), ('NO_STRIKE', 999)]
+  ti us {'100': 120, '200': 120, '50': 120} final 120 | them {'100': 430, '200': 990, '50': 170} final 10210
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 15 them 11 | builders_lost us {'spike': 18} them {}
+  killed_by_spike us {'builder_bot': 18, 'conveyor': 26, 'harvester': 4, 'other': 0} first3 [14, 14, 14] n 48 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 6}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 235
+  gf firsts {'share_below_0.4': {'round': 38, 'share': 0.342}, 'connected_drop2': {'round': 42, 'peak': 3, 'connected': 0}, 'spike_on_top3_cut': None}
+   r  50 harv  2 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.374 ore_ti us/them 3/2 min_steps None min_atk None
+   r 100 harv  1 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.204 ore_ti us/them 1/3 min_steps None min_atk None
+   r 150 harv  0 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.062 ore_ti us/them 0/5 min_steps None min_atk None
+   r 200 harv  0 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.050 ore_ti us/them 0/6 min_steps None min_atk None
+   r 300 harv  0 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  4 share 0.042 ore_ti us/them 0/5 min_steps None min_atk None
+   r 500 harv  0 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  4 share 0.054 ore_ti us/them 0/6 min_steps None min_atk None
+   r 995 harv  0 conn  0 them_conn  5 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  4 share 0.066 ore_ti us/them 0/6 min_steps None min_atk None
+== 1b38d886_3 dovre loss titanium_collected r1000  turrets us {'spike': 1} them {'gunner': 4, 'sentinel': 1, 'spike': 9}
+  tags: [('LATE_TITANIUM', 999), ('NO_STRIKE', 999)]
+  ti us {'100': 420, '200': 670, '50': 220} final 2660 | them {'100': 480, '200': 1330, '50': 220} final 9080
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 5 them 5 | builders_lost us {'self_removed': 5} them {}
+  killed_by_spike us {'builder_bot': 0, 'conveyor': 5, 'harvester': 2, 'other': 0} first3 [56, 56, 56] n 7 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us {'by': 'gunner', 'round': 331} hpmin 467 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 1196, 'first': 333} exec 0 0 dmg 858
+  gf firsts {'share_below_0.4': {'round': 7, 'share': 0.3971}, 'spike_on_top3_cut': None, 'connected_drop2': None}
+   r  50 harv  2 conn  2 them_conn  2 cuts  4 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.378 ore_ti us/them 7/7 min_steps 7 min_atk 6
+   r 100 harv  8 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.585 ore_ti us/them 9/5 min_steps None min_atk None
+   r 150 harv  9 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  2 ring_cov  3 share 0.665 ore_ti us/them 9/5 min_steps None min_atk None
+   r 200 harv  7 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  3 share 0.642 ore_ti us/them 8/6 min_steps None min_atk None
+   r 300 harv  7 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.523 ore_ti us/them 7/7 min_steps None min_atk None
+   r 500 harv  4 conn  1 them_conn  6 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.427 ore_ti us/them 4/9 min_steps None min_atk None
+   r 995 harv  4 conn  1 them_conn  6 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.426 ore_ti us/them 4/9 min_steps None min_atk None
+== 1b38d886_4 hallands loss titanium_collected r1000  turrets us {'gunner': 3, 'spike': 2} them {'gunner': 8, 'sentinel': 1, 'spike': 44}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 47), ('NO_STRIKE', 999)]
+  ti us {'100': 40, '200': 200, '50': 30} final 460 | them {'100': 430, '200': 1380, '50': 80} final 9260
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 0, '200': 20, '50': 0}
+  first_harv us 37 them 12 | builders_lost us {'spike': 7} them {}
+  killed_by_spike us {'builder_bot': 7, 'conveyor': 76, 'harvester': 4, 'other': 2} first3 [47, 47, 47] n 50 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 4}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 658
+  gf firsts {'share_below_0.4': {'round': 14, 'share': 0.3958}, 'spike_on_top3_cut': {'round': 46, 'tiles': [[3, 2, 3], [4, 2, 3], [5, 2, 3]]}, 'connected_drop2': {'round': 50, 'peak': 3, 'connected': 0}}
+   r  50 harv  3 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  2 share 0.567 ore_ti us/them 7/7 min_steps None min_atk None
+   r 100 harv  4 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.372 ore_ti us/them 7/7 min_steps None min_atk None
+   r 150 harv  4 conn  1 them_conn  8 cuts 18 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.357 ore_ti us/them 6/8 min_steps 12 min_atk 11
+   r 200 harv  7 conn  3 them_conn  9 cuts 36 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.382 ore_ti us/them 6/8 min_steps 0 min_atk 0
+   r 300 harv  6 conn  0 them_conn  9 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.355 ore_ti us/them 5/9 min_steps None min_atk None
+   r 500 harv  4 conn  0 them_conn  8 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.151 ore_ti us/them 3/11 min_steps None min_atk None
+   r 995 harv  3 conn  0 them_conn  8 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.145 ore_ti us/them 3/11 min_steps None min_atk None
+== 1b38d886_5 tjorn loss titanium_collected r1000  turrets us {'gunner': 2} them {'gunner': 2, 'sentinel': 1, 'spike': 21}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 29), ('NO_STRIKE', 999)]
+  ti us {'100': 0, '200': 0, '50': 0} final 0 | them {'100': 210, '200': 460, '50': 90} final 2460
+  volt us {'100': 30, '200': 30, '50': 30} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 12 them 13 | builders_lost us {'spike': 42} them {}
+  killed_by_spike us {'builder_bot': 42, 'conveyor': 24, 'harvester': 1, 'other': 0} first3 [23, 27, 29] n 50 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 282
+  gf firsts {'connected_drop2': {'round': 90, 'peak': 2, 'connected': 0}, 'spike_on_top3_cut': None, 'share_below_0.4': None}
+   r  50 harv  0 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.540 ore_ti us/them 6/8 min_steps None min_atk None
+   r 100 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.621 ore_ti us/them 12/2 min_steps None min_atk None
+   r 150 harv  5 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.638 ore_ti us/them 12/2 min_steps None min_atk None
+   r 200 harv  4 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  2 ring_cov  1 share 0.622 ore_ti us/them 9/5 min_steps None min_atk None
+   r 300 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  1 share 0.604 ore_ti us/them 8/6 min_steps None min_atk None
+   r 500 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  1 share 0.602 ore_ti us/them 8/6 min_steps None min_atk None
+   r 995 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  3 share 0.523 ore_ti us/them 8/6 min_steps None min_atk None
+== 1b38d886_6 heimaey loss core_destroyed r416  turrets us {'gunner': 4, 'spike': 2} them {'gunner': 4, 'sentinel': 2, 'spike': 25}
+  tags: [('SPIKE_STRANGLE', 26), ('NO_STRIKE', 415)]
+  ti us {'100': 60, '200': 80, '50': 30} final 80 | them {'100': 380, '200': 880, '50': 130} final 1960
+  volt us {'100': 100, '200': 100, '50': 100} | them {'100': 0, '200': 60, '50': 0}
+  first_harv us 14 them 13 | builders_lost us {'spike': 11, 'turret': 1} them {}
+  killed_by_spike us {'builder_bot': 11, 'conveyor': 24, 'harvester': 1, 'other': 3} first3 [24, 24, 26] n 36 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 1}
+  core_first_hit us {'by': 'sentinel', 'round': 361} hpmin 0 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 293
+  gf firsts {'spike_on_top3_cut': {'round': 23, 'tiles': [[1, 10, 1], [2, 10, 1], [3, 7, 1]]}, 'share_below_0.4': {'round': 26, 'share': 0.3761}, 'connected_drop2': {'round': 47, 'peak': 3, 'connected': 0}}
+   r  50 harv  5 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.428 ore_ti us/them 10/8 min_steps None min_atk None
+   r 100 harv  4 conn  1 them_conn  2 cuts 11 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  4 share 0.338 ore_ti us/them 8/10 min_steps 1 min_atk 0
+   r 150 harv  4 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  6 share 0.276 ore_ti us/them 10/9 min_steps None min_atk None
+   r 200 harv  5 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  6 share 0.309 ore_ti us/them 8/11 min_steps None min_atk None
+   r 300 harv  5 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  6 share 0.209 ore_ti us/them 7/12 min_steps None min_atk None
+   r 415 harv  2 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.174 ore_ti us/them 5/15 min_steps None min_atk None
+   r 415 harv  2 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.174 ore_ti us/them 5/15 min_steps None min_atk None
+== 1b38d886_7 oresund WIN titanium_collected r1000  turrets us {} them {'spike': 4}
+  tags: []
+  ti us {'100': 1570, '200': 3570, '50': 560} final 25080 | them {'100': 780, '200': 2490, '50': 250} final 17140
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 280, '200': 570, '50': 40}
+  first_harv us 10 them 12 | builders_lost us {'self_removed': 3} them {}
+  killed_by_spike us {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0} first3 [] n 0 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'eco', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 0
+  gf firsts {'spike_on_top3_cut': None, 'connected_drop2': None, 'share_below_0.4': None}
+   r  50 harv  8 conn  8 them_conn  5 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 100 harv  8 conn  8 them_conn  8 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 150 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 200 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 300 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 500 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 995 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+== 97632a10_1 senja loss core_destroyed r217  turrets us {'gunner': 10} them {'gunner': 5, 'sentinel': 2, 'spike': 11}
+  tags: [('CORE_RUSHED', 148), ('SPIKE_STRANGLE', 59), ('NO_STRIKE', 43)]
+  ti us {'100': 480, '200': 550, '50': 190} final 550 | them {'100': 640, '200': 1800, '50': 200} final 2000
+  volt us {'100': 410, '200': 460, '50': 170} | them {'100': 10, '200': 470, '50': 0}
+  first_harv us 10 them 13 | builders_lost us {'spike': 2, 'turret': 1} them {}
+  killed_by_spike us {'builder_bot': 2, 'conveyor': 10, 'harvester': 1, 'other': 1} first3 [36, 40, 59] n 13 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us {'by': 'gunner', 'round': 148} hpmin 0 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': 43, 'place': None, 'fire': None, 'max_phase': 1} heals {'count': 36, 'first': 159} exec 0 0 dmg 223
+  gf firsts {'connected_drop2': {'round': 106, 'peak': 6, 'connected': 4}, 'spike_on_top3_cut': None, 'share_below_0.4': None}
+   r  50 harv  4 conn  4 them_conn  3 cuts 13 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.473 ore_ti us/them 5/13 min_steps 11 min_atk 10
+   r 100 harv  6 conn  6 them_conn  5 cuts 23 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.439 ore_ti us/them 5/15 min_steps 3 min_atk 2
+   r 150 harv  6 conn  0 them_conn  7 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.584 ore_ti us/them 8/12 min_steps None min_atk None
+   r 200 harv  6 conn  0 them_conn  7 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  2 share 0.553 ore_ti us/them 8/12 min_steps None min_atk None
+   r 216 harv  6 conn  0 them_conn  7 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.451 ore_ti us/them 5/15 min_steps None min_atk None
+   r 216 harv  6 conn  0 them_conn  7 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.451 ore_ti us/them 5/15 min_steps None min_atk None
+   r 216 harv  6 conn  0 them_conn  7 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.451 ore_ti us/them 5/15 min_steps None min_atk None
+== 97632a10_2 fano loss core_destroyed r647  turrets us {'gunner': 12, 'spike': 6} them {'gunner': 25, 'sentinel': 5, 'spike': 15}
+  tags: [('SPIKE_STRANGLE', 26), ('NO_STRIKE', 344)]
+  ti us {'100': 260, '200': 260, '50': 210} final 260 | them {'100': 380, '200': 870, '50': 180} final 3300
+  volt us {'100': 20, '200': 20, '50': 20} | them {'100': 370, '200': 870, '50': 120}
+  first_harv us 13 them 11 | builders_lost us {'self_removed': 3, 'spike': 5, 'turret': 1} them {'turret': 1}
+  killed_by_spike us {'builder_bot': 5, 'conveyor': 2, 'harvester': 1, 'other': 3} first3 [22, 22, 26] n 8 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 21}
+  core_first_hit us {'by': 'sentinel', 'round': 30} hpmin 0 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': 344, 'place': None, 'fire': None, 'max_phase': 1} heals {'count': 28, 'first': 32} exec 0 0 dmg 529
+  gf firsts {'share_below_0.4': {'round': 6, 'share': 0.3962}, 'connected_drop2': {'round': 57, 'peak': 3, 'connected': 1}, 'spike_on_top3_cut': None}
+   r  50 harv  3 conn  2 them_conn  4 cuts 10 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.469 ore_ti us/them 3/3 min_steps 0 min_atk 0
+   r 100 harv  3 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.463 ore_ti us/them 3/3 min_steps None min_atk None
+   r 150 harv  2 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  2 share 0.360 ore_ti us/them 2/4 min_steps None min_atk None
+   r 200 harv  2 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.363 ore_ti us/them 2/4 min_steps None min_atk None
+   r 300 harv  3 conn  1 them_conn  4 cuts  4 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.419 ore_ti us/them 2/4 min_steps 2 min_atk 1
+   r 500 harv  2 conn  1 them_conn  4 cuts  6 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.344 ore_ti us/them 1/5 min_steps 15 min_atk 14
+   r 646 harv  1 conn  0 them_conn  5 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.159 ore_ti us/them 0/6 min_steps None min_atk None
+== 97632a10_3 dovre loss titanium_collected r1000  turrets us {'spike': 1} them {'gunner': 5, 'sentinel': 1, 'spike': 17}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 65), ('NO_STRIKE', 999)]
+  ti us {'100': 400, '200': 650, '50': 220} final 2640 | them {'100': 580, '200': 1330, '50': 220} final 7320
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 5 them 5 | builders_lost us {} them {}
+  killed_by_spike us {'builder_bot': 0, 'conveyor': 26, 'harvester': 1, 'other': 0} first3 [65, 65, 65] n 27 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 2}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 130
+  gf firsts {'share_below_0.4': {'round': 7, 'share': 0.3936}, 'spike_on_top3_cut': {'round': 65, 'tiles': [[1, 3, 1], [1, 4, 1], [4, 1, 1]]}, 'connected_drop2': None}
+   r  50 harv  2 conn  2 them_conn  2 cuts  4 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.312 ore_ti us/them 5/8 min_steps 3 min_atk 2
+   r 100 harv  6 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.395 ore_ti us/them 7/7 min_steps None min_atk None
+   r 150 harv  5 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.388 ore_ti us/them 5/9 min_steps None min_atk None
+   r 200 harv  4 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  7 share 0.440 ore_ti us/them 4/10 min_steps None min_atk None
+   r 300 harv  5 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  7 share 0.402 ore_ti us/them 5/9 min_steps None min_atk None
+   r 500 harv  6 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  7 share 0.314 ore_ti us/them 4/10 min_steps None min_atk None
+   r 995 harv  6 conn  1 them_conn  3 cuts  2 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  7 share 0.321 ore_ti us/them 4/10 min_steps None min_atk None
+== 97632a10_4 hallands loss titanium_collected r1000  turrets us {} them {'spike': 45}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 82), ('NO_STRIKE', 999)]
+  ti us {'100': 300, '200': 300, '50': 10} final 300 | them {'100': 520, '200': 1520, '50': 100} final 9510
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 38 them 12 | builders_lost us {'spike': 50} them {}
+  killed_by_spike us {'builder_bot': 50, 'conveyor': 118, 'harvester': 5, 'other': 0} first3 [78, 79, 82] n 50 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 505
+  gf firsts {'share_below_0.4': {'round': 14, 'share': 0.3913}, 'spike_on_top3_cut': {'round': 80, 'tiles': [[2, 3, 3], [2, 4, 3], [2, 5, 3]]}, 'connected_drop2': {'round': 84, 'peak': 5, 'connected': 3}}
+   r  50 harv  3 conn  3 them_conn  2 cuts 20 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.522 ore_ti us/them 7/7 min_steps 1 min_atk 0
+   r 100 harv  5 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.507 ore_ti us/them 4/10 min_steps None min_atk None
+   r 150 harv  2 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.426 ore_ti us/them 3/11 min_steps None min_atk None
+   r 200 harv  2 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.470 ore_ti us/them 4/10 min_steps None min_atk None
+   r 300 harv  0 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.435 ore_ti us/them 2/12 min_steps None min_atk None
+   r 500 harv  0 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.190 ore_ti us/them 1/13 min_steps None min_atk None
+   r 995 harv  0 conn  0 them_conn  4 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.190 ore_ti us/them 1/13 min_steps None min_atk None
+== 97632a10_5 tjorn loss titanium_collected r1000  turrets us {'gunner': 1, 'spike': 2} them {'gunner': 7, 'sentinel': 1, 'spike': 27}
+  tags: [('LATE_TITANIUM', 999), ('SPIKE_STRANGLE', 21), ('STRIKE_FAILED', 326)]
+  ti us {'100': 140, '200': 160, '50': 0} final 160 | them {'100': 210, '200': 460, '50': 90} final 3920
+  volt us {'100': 10, '200': 10, '50': 10} | them {'100': 0, '200': 0, '50': 0}
+  first_harv us 13 them 13 | builders_lost us {'spike': 34} them {}
+  killed_by_spike us {'builder_bot': 34, 'conveyor': 26, 'harvester': 1, 'other': 0} first3 [21, 21, 21] n 50 | them {'builder_bot': 0, 'conveyor': 4, 'harvester': 0, 'other': 8}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': 252, 'place': 317, 'fire': 326, 'max_phase': 3} heals {'count': 0, 'first': None} exec 0 0 dmg 257
+  gf firsts {'spike_on_top3_cut': {'round': 16, 'tiles': [[5, 14, 1], [6, 14, 1], [7, 14, 1]]}, 'connected_drop2': {'round': 97, 'peak': 2, 'connected': 0}, 'share_below_0.4': {'round': 411, 'share': 0.3918}}
+   r  50 harv  1 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  1 ring_cov  0 share 0.592 ore_ti us/them 8/6 min_steps None min_atk None
+   r 100 harv  2 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.651 ore_ti us/them 12/2 min_steps None min_atk None
+   r 150 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.658 ore_ti us/them 12/2 min_steps None min_atk None
+   r 200 harv  3 conn  0 them_conn  1 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  1 share 0.504 ore_ti us/them 7/7 min_steps None min_atk None
+   r 300 harv  3 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.542 ore_ti us/them 7/7 min_steps None min_atk None
+   r 500 harv  3 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.424 ore_ti us/them 6/8 min_steps None min_atk None
+   r 995 harv  4 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.312 ore_ti us/them 6/8 min_steps None min_atk None
+== 97632a10_6 heimaey loss core_destroyed r302  turrets us {'gunner': 5, 'spike': 1} them {'gunner': 5, 'sentinel': 3, 'spike': 18}
+  tags: [('SPIKE_STRANGLE', 26), ('NO_STRIKE', 301)]
+  ti us {'100': 30, '200': 30, '50': 30} final 30 | them {'100': 390, '200': 880, '50': 130} final 1390
+  volt us {'100': 100, '200': 100, '50': 100} | them {'100': 0, '200': 80, '50': 0}
+  first_harv us 14 them 13 | builders_lost us {'spike': 3, 'turret': 3} them {'turret': 1}
+  killed_by_spike us {'builder_bot': 3, 'conveyor': 20, 'harvester': 1, 'other': 0} first3 [24, 24, 26] n 24 | them {'builder_bot': 0, 'conveyor': 1, 'harvester': 0, 'other': 0}
+  core_first_hit us {'by': 'sentinel', 'round': 256} hpmin 0 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'war', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 19, 'first': 263} exec 0 0 dmg 253
+  gf firsts {'spike_on_top3_cut': {'round': 23, 'tiles': [[1, 10, 1], [2, 10, 1], [3, 7, 1]]}, 'share_below_0.4': {'round': 26, 'share': 0.3796}, 'connected_drop2': {'round': 46, 'peak': 3, 'connected': 0}}
+   r  50 harv  5 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.500 ore_ti us/them 10/8 min_steps None min_atk None
+   r 100 harv  3 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  3 share 0.408 ore_ti us/them 4/15 min_steps None min_atk None
+   r 150 harv  3 conn  0 them_conn  2 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.349 ore_ti us/them 8/12 min_steps None min_atk None
+   r 200 harv  3 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  5 share 0.390 ore_ti us/them 7/13 min_steps None min_atk None
+   r 300 harv  3 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  8 share 0.341 ore_ti us/them 7/13 min_steps None min_atk None
+   r 301 harv  3 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.330 ore_ti us/them 7/13 min_steps None min_atk None
+   r 301 harv  3 conn  0 them_conn  3 cuts  0 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.330 ore_ti us/them 7/13 min_steps None min_atk None
+== 97632a10_7 oresund WIN titanium_collected r1000  turrets us {} them {'spike': 4}
+  tags: []
+  ti us {'100': 1570, '200': 3570, '50': 560} final 25080 | them {'100': 890, '200': 2570, '50': 290} final 17560
+  volt us {'100': 0, '200': 0, '50': 0} | them {'100': 170, '200': 490, '50': 0}
+  first_harv us 10 them 12 | builders_lost us {'self_removed': 3} them {}
+  killed_by_spike us {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0} first3 [] n 0 | them {'builder_bot': 0, 'conveyor': 0, 'harvester': 0, 'other': 0}
+  core_first_hit us None hpmin 500 | enemy_core_first_hit None them hpmin 500
+  strike {'mode': 'eco', 'go': None, 'place': None, 'fire': None, 'max_phase': 0} heals {'count': 0, 'first': None} exec 0 0 dmg 0
+  gf firsts {'spike_on_top3_cut': None, 'connected_drop2': None, 'share_below_0.4': None}
+   r  50 harv  8 conn  8 them_conn  4 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 100 harv  8 conn  8 them_conn  8 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 150 harv  8 conn  8 them_conn  9 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 200 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 300 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 500 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None
+   r 995 harv  8 conn  8 them_conn 10 cuts 30 cut_cov  0 cov_spike  0 harv_cov  0 ring_cov  0 share 0.500 ore_ti us/them 8/8 min_steps None min_atk None

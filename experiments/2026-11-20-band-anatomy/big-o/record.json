@@ -1,0 +1,9 @@
+{
+ "what": "v4d (our_version 5) vs Big O (f3362833) anatomy: band set 931dcfa9, f45a4717 (7 maps x 2) + ladder 5f410d70 (our_version 5; sognefjord, aland sealed -> excluded; inari, samso allowed since Big O is not top five). Ladder 744e51d2 is our_version 6 -> excluded.",
+ "record": "9-10 over 19 games (band 6-8, ladder 3-2 on unsealed maps)",
+ "games": 19,
+ "downloaded": ["931dcfa9 game 1", "931dcfa9 game 6"],
+ "commands": ["python3 -I games.py", "./run_tools.sh", "python3 -I summarize.py", "python3 -I anatomy.py", "python3 -I anatomy2.py", "python3 -I volt_denial.py", "see strips/render.txt"],
+ "outputs": ["games.txt", "run_tools.txt", "summary.txt", "anatomy.txt", "anatomy.json", "anatomy2.txt", "counts.json", "volt_denial.txt", "volt_denial.json", "strips/*.png", "tags/*.json", "gf/*.json"],
+ "note": "counts in counts.json; patterns are hypotheses (K3), not ledger entries"
+}

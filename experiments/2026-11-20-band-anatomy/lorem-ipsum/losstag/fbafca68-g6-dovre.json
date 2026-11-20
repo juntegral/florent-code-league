@@ -1,0 +1,114 @@
+{
+ "metrics": {
+  "combat_damage": 264,
+  "comms_detected": "v3",
+  "comms_given": "auto",
+  "comms_layout": "v3",
+  "core_heals": {
+   "count": 0,
+   "first": null
+  },
+  "end_round": 355,
+  "ended_before": [],
+  "enemy_core_first_hit": null,
+  "execution": {
+   "stdout_error_first": null,
+   "stdout_errors": 0,
+   "tle_first": null,
+   "tle_turns": 0
+  },
+  "sides": {
+   "them": {
+    "builders_lost": {
+     "spike": 1
+    },
+    "core_first_hit": null,
+    "core_hp_min": 500,
+    "first_harvester": 7,
+    "killed_by_spike": {
+     "builder_bot": 1,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 2
+    },
+    "spike_kill_rounds": [
+     350
+    ],
+    "ti_collected": {
+     "100": 680,
+     "200": 1960,
+     "50": 170
+    },
+    "ti_collected_final": 4140,
+    "volt_collected": {
+     "100": 0,
+     "200": 60,
+     "50": 0
+    }
+   },
+   "us": {
+    "builders_lost": {
+     "self_removed": 1
+    },
+    "core_first_hit": {
+     "by": "sentinel",
+     "round": 269
+    },
+    "core_hp_min": 0,
+    "first_harvester": 5,
+    "killed_by_spike": {
+     "builder_bot": 0,
+     "conveyor": 0,
+     "harvester": 0,
+     "other": 0
+    },
+    "spike_kill_rounds": [],
+    "ti_collected": {
+     "100": 410,
+     "200": 620,
+     "50": 220
+    },
+    "ti_collected_final": 620,
+    "volt_collected": {
+     "100": 0,
+     "200": 0,
+     "50": 0
+    }
+   }
+  },
+  "strike": {
+   "changes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "fire": null,
+   "go": null,
+   "max_phase": 0,
+   "mode": "war",
+   "place": null
+  },
+  "turns": 356,
+  "us": "A",
+  "win_condition": "core_destroyed",
+  "winner": "B"
+ },
+ "rules": "losstag-1",
+ "tags": [
+  {
+   "metric": "strike.max_phase",
+   "round": 355,
+   "rule": "no round with phase >= GO",
+   "tag": "NO_STRIKE",
+   "value": 0
+  }
+ ],
+ "thresholds": {
+  "early_round": 200,
+  "full_turns": 1000,
+  "rush_round": 250,
+  "spike_kills": 3,
+  "ti_ratio": 0.5
+ }
+}
