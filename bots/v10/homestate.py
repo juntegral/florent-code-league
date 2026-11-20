@@ -1,0 +1,344 @@
+"""HomeState (v10, switch home.sense): the core's one view of its home line, read by the strike gates, the spawn target,
+squad selection, responder assignment and the builders' answers (docs/selection-argument-homecut.md 5.1).
+
+Every number here comes from an engine-confirmed rule (rules/register.jsonl), not from game results:
+  HEAL_HP 4      a heal gives +4 HP to my entities on one orthogonal tile for 1 Ti (R-HEAL-01, doc:1028)
+  HIT_DMG 2      a builder hit does 2 damage for 2 Ti (R-SCALE-03, R-ATK-02, doc:1016)
+  g = ceil(k * HIT_DMG / HEAL_HP)  healers that hold a tile hit by k builders (net change per round >= 0)
+  reach          a healer d steps (Manhattan) from the tile stands beside it after d - 1 moves and heals one round later
+                 (moving and acting are not in the same round, R-ACT-01); the alert is seen one round after it is written
+                 (R-STORE-03) plus its place in the rotation; the tile lives hp / (HIT_DMG * k) more rounds. So a healer
+                 is sent only when (d - 1) + 1 + latency <= hp / (HIT_DMG * k).
+  FLOW_WINDOW 4  a harvester outputs every 4 rounds (doc:1219): inflow now is the mean over one output period
+  spike reach    an enemy spike strikes its 8 neighbours (R-SPK-01): a line tile there is "spike-touched"
+  ring           the 12 tiles around the 2x2 core (8 entrances + 4 corners): the core spawns there (doc:897-905)
+Classes (cls): CUT = a line tile of mine was lost to the enemy and the inflow has not come back; PRESSED = a line tile of
+mine was hurt by the enemy and is not yet healed, or an enemy building stands on my ring, or an enemy spike touches my line
+or ring; INTACT otherwise. An enemy builder nearby alone is not PRESSED. Alerts fire only on a real HP drop, a real loss
+or an enemy building seen (E4: an alert that cannot change an action has no value). No timers: a cause lasts while it is
+seen."""
+from fcode import Direction, EntityType, Environment, Position, ResourceType
+
+import comms
+
+HEAL_HP = 4
+HIT_DMG = 2
+FLOW_WINDOW = 4
+CORE_VIS_R2 = 36          # core vision radius^2 (doc:897)
+STACK = 10.0              # a stack is 10 units (doc:1219, "10 Ti every 4 rounds"); one stack a round on a conveyor
+
+LINE = (EntityType.CONVEYOR, EntityType.HARVESTER, EntityType.SPLITTER)
+
+
+def g_of(k):
+    """Healers needed against k attackers: ceil(k * HIT_DMG / HEAL_HP)."""
+    return -(-k * HIT_DMG // HEAL_HP) if k > 0 else 0
+
+
+def reach_ok(d, latency, hp, k):
+    """(d - 1) moves + 1 heal round + latency <= rounds the tile still lives (hp / (HIT_DMG * k))."""
+    if k <= 0:
+        return True
+    return d + latency <= hp / float(HIT_DMG * k)
+
+
+def ring_tiles(cx, cy):
+    return [(cx + dx, cy + dy) for dx in range(-1, 3) for dy in range(-1, 3) if not (0 <= dx <= 1 and 0 <= dy <= 1)]
+
+
+def into_core_dir(x, y, cx, cy):
+    """Direction from entrance tile (x, y) into the 2x2 core at (cx, cy)."""
+    if y == cy - 1:
+        return Direction.SOUTH
+    if y == cy + 2:
+        return Direction.NORTH
+    if x == cx + 2:
+        return Direction.WEST
+    return Direction.EAST
+
+
+def cheb1(a, b):
+    return abs(a[0] - b[0]) <= 1 and abs(a[1] - b[1]) <= 1
+
+
+class HomeState:
+    def __init__(self, core, cfg):
+        hc = cfg["home"]
+        self.on = bool(hc["sense"]) and not core.eco
+        self.duel = bool(hc["duel"])
+        self.ring_on = bool(hc["ring"])
+        self.cx = core.cx
+        self.cy = core.cy
+        self.W = core.W
+        self.H = core.H
+        self.cls = comms.HC_INTACT
+        self.known = {}          # building id -> info dict
+        self.prev_ids = set()
+        self.lost = {}           # (x, y) -> {"r", "before", "kind"}: line tiles lost to the enemy, flow not back yet
+        self.remote = {}         # (x, y) -> sender: hit tiles outside core vision, reported by the builder answering
+        self.hits = {}           # (x, y) -> {"k", "hp", "max", "spike"}: hit tiles of mine that are not healed yet
+        self.espikes = []        # enemy spikes touching my line or ring: (x, y)
+        self.ering = []          # enemy buildings on my ring: (x, y, EntityType)
+        self.ring_trig = False   # ring.hold: an enemy barrier on my ring, or an entrance conveyor lost to the enemy
+        self.free_entr = []      # free entrance tiles (ring.hold targets)
+        self.hist = []           # (titanium stacks, voltium stacks) on entrance conveyors per round, last FLOW_WINDOW
+        self.rate_now = 0.0
+        self.volt_now = 0.0
+        self.alerts = []         # [((x, y), kind, need)] in order of the flow a loss would cut
+        self.asg = {}            # (x, y) -> [worker numbers]
+        self.pairs = []          # [((x, y), num)] carried one a round
+        self.alerted = set()     # worker numbers answering an alert (gate.reserve keeps them home)
+        self.g_need = 0
+        self.carry = None        # ((x, y), num) written this round
+        self.ring = set(ring_tiles(self.cx, self.cy))
+        self.etiles = comms.entrance_tiles(self.cx, self.cy)
+        self.eset = set(self.etiles)
+        self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
+        self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
+                      "remote": 0, "max_us": 0}
+
+    # ---- geometry
+    def in_core_vision(self, x, y):
+        return min((x - a) ** 2 + (y - b) ** 2 for a, b in self.fp) <= CORE_VIS_R2
+
+    # ---- reports (core.process_reports)
+    def remote_report(self, x, y, sender, status):
+        if not self.on:
+            return
+        if status & 1:
+            if (x, y) not in self.remote:
+                self.stats["remote"] += 1
+            self.remote[(x, y)] = sender
+        elif self.remote.get((x, y)) == sender:
+            del self.remote[(x, y)]
+
+    # ---- per round
+    def update(self, core, ct, r):
+        if not self.on:
+            return
+        me = ct.get_team()
+        ids = ct.get_nearby_buildings()
+        seen = set()
+        mine_at = {}             # (x, y) -> info of my line building there
+        enemy_at = {}            # (x, y) -> EntityType of an enemy building there
+        nti = nv = 0
+        drops = {}
+        for b in ids:
+            info = self.known.get(b)
+            if info is None:
+                p = ct.get_position(b)
+                et = ct.get_entity_type(b)
+                team = 1 if ct.get_team(b) == me else 2
+                info = {"x": p.x, "y": p.y, "et": et, "team": team, "dropped": False}
+                if team == 1 and et in LINE:
+                    info["max"] = ct.get_max_hp(b)
+                    info["hp"] = ct.get_hp(b)
+                    info["dir"] = ct.get_direction(b) if et != EntityType.HARVESTER else None
+                self.known[b] = info
+            seen.add(b)
+            xy = (info["x"], info["y"])
+            if info["team"] == 1:
+                if info["et"] in LINE:
+                    hp = ct.get_hp(b)
+                    if hp < info["hp"]:
+                        drops[xy] = info["hp"] - hp
+                        info["dropped"] = True
+                    info["hp"] = hp
+                    mine_at[xy] = info
+                    if xy in self.eset and info["et"] == EntityType.CONVEYOR and \
+                            info["dir"] == into_core_dir(xy[0], xy[1], self.cx, self.cy):
+                        try:
+                            res = ct.get_stored_resource(b)
+                        except Exception:
+                            res = None
+                        if res == ResourceType.TITANIUM:
+                            nti += 1
+                        elif res is not None:
+                            nv += 1
+            else:
+                enemy_at[xy] = info["et"]
+        espikes_all = [xy for xy, et in enemy_at.items() if et == EntityType.SPIKE]
+        # losses: my line building gone from a tile I can see, after a hit by the enemy or beside an enemy spike
+        for b in self.prev_ids - seen:
+            info = self.known.pop(b, None)
+            if info is None or info["team"] != 1 or info["et"] not in LINE:
+                continue
+            xy = (info["x"], info["y"])
+            if not ct.is_in_vision(Position(xy[0], xy[1])):
+                continue
+            if info["dropped"] or any(cheb1(xy, s) for s in espikes_all):
+                self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
+                self.stats["losses"] += 1
+                if xy in self.eset:
+                    self.ring_trig = True
+        self.prev_ids = seen
+        # inflow over one harvester output period
+        self.hist.append((nti, nv))
+        if len(self.hist) > FLOW_WINDOW:
+            self.hist.pop(0)
+        n = float(len(self.hist))
+        self.rate_now = STACK * sum(h[0] for h in self.hist) / n + 2.5 * core.adj_harv
+        self.volt_now = STACK * sum(h[1] for h in self.hist) / n
+        # enemy builders beside my hurt tiles (a builder hit reaches orthogonal tiles only, doc:1016)
+        hurt = [xy for xy, info in mine_at.items() if info["dropped"]]
+        eb = []
+        if hurt:
+            for u in ct.get_nearby_units():
+                if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                    p = ct.get_position(u)
+                    eb.append((p.x, p.y))
+        hits = {}
+        for xy in hurt:
+            info = mine_at[xy]
+            kadj = sum(1 for e in eb if abs(e[0] - xy[0]) + abs(e[1] - xy[1]) == 1)
+            d = drops.get(xy, 0)
+            k = max(kadj, -(-d // HIT_DMG)) if d > 0 else kadj
+            spike = any(cheb1(xy, s) for s in espikes_all)
+            hp = info["hp"]
+            active = d > 0 or hp <= info["max"] - HEAL_HP or (hp < info["max"] and kadj > 0)
+            if not active:
+                info["dropped"] = False      # healed as far as a heal goes without waste, nobody hitting it
+                continue
+            if xy not in self.hits:
+                self.stats["hits_seen"] += 1
+            prev = self.hits.get(xy)
+            hits[xy] = {"k": max(1, k), "hp": hp, "max": info["max"], "spike": spike,
+                        "k_seen": max(k, prev["k_seen"] if prev else 0)}
+        self.hits = hits
+        # flow back: my building on the lost tile again, or the inflow at least what it was before the loss
+        for xy in list(self.lost):
+            L = self.lost[xy]
+            if xy in mine_at or (self.rate_now + self.volt_now >= L["before"] and r > L["r"] + FLOW_WINDOW):
+                del self.lost[xy]
+        # remote tiles: only while the reporter lives
+        for xy in [xy for xy, s in self.remote.items() if s not in core.workers]:
+            del self.remote[xy]
+        for xy in [xy for xy in self.remote if xy in mine_at and not mine_at[xy]["dropped"]]:
+            del self.remote[xy]
+        # ring and spikes
+        self.ering = [(xy[0], xy[1], et) for xy, et in enemy_at.items() if xy in self.ring]
+        if any(et == EntityType.BARRIER for x, y, et in self.ering):
+            self.ring_trig = True
+        line_xy = set(mine_at)
+        self.espikes = [s for s in espikes_all if any(cheb1(s, t) for t in line_xy) or any(cheb1(s, t) for t in self.ring)]
+        self.free_entr = []
+        if self.ring_trig:
+            for xy in self.etiles:
+                x, y = xy
+                if 0 <= x < self.W and 0 <= y < self.H and xy not in mine_at and xy not in enemy_at:
+                    P = Position(x, y)
+                    try:
+                        if ct.is_in_vision(P) and ct.get_tile_env(P) == Environment.EMPTY and \
+                                ct.get_tile_building_id(P) is None:
+                            self.free_entr.append(xy)
+                    except Exception:
+                        pass
+        # class
+        if self.lost:
+            self.cls = comms.HC_CUT
+        elif self.hits or self.remote or self.ering or self.espikes:
+            self.cls = comms.HC_PRESSED
+        else:
+            self.cls = comms.HC_INTACT
+        if self.cls == comms.HC_CUT:
+            self.stats["cut_rounds"] += 1
+        elif self.cls == comms.HC_PRESSED:
+            self.stats["pressed_rounds"] += 1
+        self.make_alerts(core, ct, r, mine_at)
+
+    def weight(self, core, xy, mine_at):
+        """Flow a loss of tile xy would cut: follow my conveyors from xy to an entrance; the core's count of the chains
+        planned through that entrance (ore_entr) plus one. 1 when no entrance is found within the tiles I see."""
+        seen = set()
+        cur = xy
+        for _ in range(64):
+            if cur in seen:
+                break
+            seen.add(cur)
+            if cur in self.eset:
+                return 1.0 + core.eload[self.etiles.index(cur)]
+            info = mine_at.get(cur)
+            if info is None or info["dir"] is None:
+                break
+            d = info["dir"]
+            cur = (cur[0] + (1 if d == Direction.EAST else -1 if d == Direction.WEST else 0),
+                   cur[1] + (1 if d == Direction.SOUTH else -1 if d == Direction.NORTH else 0))
+        return 1.0
+
+    def make_alerts(self, core, ct, r, mine_at):
+        al = []
+        for xy, h in self.hits.items():
+            if h["spike"]:
+                continue                          # a spike-touched tile dies before an answer arrives (duel instead)
+            al.append((-self.weight(core, xy, mine_at), xy, "heal", g_of(h["k"])))
+        for xy, s in self.remote.items():
+            if xy not in self.hits:
+                al.append((-1.0, xy, "remote", 1))
+        if self.duel:
+            for s in self.espikes:
+                w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
+                al.append((-w, s, "duel", 1))
+        if self.ring_on and self.ring_trig and self.free_entr:
+            al.append((-100.0, self.free_entr[0], "ring", 1))
+        al.sort()
+        self.alerts = [(xy, kind, need) for w, xy, kind, need in al]
+        self.g_need = sum(need for xy, kind, need in self.alerts if kind in ("heal", "remote"))
+        # responders: keep those already given, fill from free builders nearest the tile (last heartbeat position)
+        away = core.strike.squad if core.strike.phase >= comms.PH_GO else set()
+        bad = set(away) | set(core.pulsers) | set(core.cull)
+        old = self.asg
+        asg = {}
+        used = set()
+        lat = 1 + len(self.alerts)
+        for xy, kind, need in self.alerts:
+            keep = [n for n in old.get(xy, []) if n in core.workers and n not in bad and n not in used]
+            if kind == "remote":
+                s = self.remote.get(xy)
+                keep = [s] if s is not None and s in core.workers and s not in bad else []
+            cands = []
+            for n, w in core.workers.items():
+                if n in used or n in bad or n in keep:
+                    continue
+                pos = w.get("pos")
+                if pos is None:
+                    continue
+                d = abs(pos[0] - xy[0]) + abs(pos[1] - xy[1])
+                if kind == "heal":
+                    h = self.hits[xy]
+                    if not reach_ok(d, lat, h["hp"], h["k"]):
+                        continue
+                cands.append((d, n))
+            cands.sort()
+            got = list(keep)
+            for d, n in cands:
+                if len(got) >= need:
+                    break
+                got.append(n)
+            if kind == "heal" and need >= 2 and len(got) < need:
+                got = []                          # k >= 3: nobody goes alone (the tile is left to the rebuild)
+            if got:
+                asg[xy] = got
+                used.update(got)
+                if xy not in old:
+                    self.stats["alerts_new"] += 1
+        self.asg = asg
+        self.alerted = used
+        self.pairs = [(xy, n) for xy, kind, need in self.alerts for n in asg.get(xy, [])]
+        if self.pairs:
+            self.carry = self.pairs[r % len(self.pairs)]
+        elif self.alerts:
+            self.carry = (self.alerts[r % len(self.alerts)][0], comms.ASG_NONE)
+        else:
+            self.carry = None
+
+    # ---- store (core.write_all)
+    def head_bits(self):
+        if not self.on:
+            return 0
+        num = self.carry[1] if self.carry is not None else comms.ASG_NONE
+        return comms.pack_home_head(self.cls, num)
+
+    def squad_bits(self):
+        if not self.on or self.carry is None:
+            return 0
+        return comms.pack_home_alert(self.carry[0][0], self.carry[0][1])

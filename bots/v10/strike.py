@@ -70,16 +70,39 @@ class StrikeCtl:
                 return
             if stock < sc["depart_volt"]:
                 return
+            hs = core.hs
+            hc = self.cfg["home"]
+            pressed = hs.on and hs.cls != comms.HC_INTACT
+            rate = core.rate
+            if pressed and hc["flow"]:
+                # home.flow (I6 H5): under pressure the forecast uses the inflow of the last harvester period, and with
+                # no Voltium coming in a stock below the fire gate waits for the Voltium line (rebuilt meanwhile)
+                rate = min(rate, hs.rate_now)
+                if stock < sc["fire_volt"] and hs.volt_now <= 0:
+                    hs.stats["flow_hold"] = hs.stats.get("flow_hold", 0) + 1
+                    return
             # leave when the titanium for the salvo will be there on arrival (income: passive + measured entrances)
-            if ct.get_global_resources() + (2.5 + core.rate) * self.travel(core) < self.need_ti(ct):
+            if ct.get_global_resources() + (2.5 + rate) * self.travel(core) < self.need_ti(ct):
                 return
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
-            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
+            reserve = pressed and hc["reserve"]
+            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull
+                            and not (reserve and n in hs.alerted)),
                            key=lambda n: (1 if n in claimed else 0, n))
-            if len(cands) < 2:
-                return
-            k = min(sc["squad"], len(cands) - 1)       # keep at least one builder home
+            if reserve:
+                # home.reserve: the builders answering alerts are not candidates; max(1, min(g_need, home_keep)) more
+                # stay; with too few the squad leaves next round (no lockout)
+                stay = max(1, min(hs.g_need, sc["home_keep"]))
+                if len(cands) - stay < 1:
+                    hs.stats["reserve_wait"] = hs.stats.get("reserve_wait", 0) + 1
+                    return
+                k = min(sc["squad"], len(cands) - stay)
+                hs.stats["reserve_departs"] = hs.stats.get("reserve_departs", 0) + 1
+            else:
+                if len(cands) < 2:
+                    return
+                k = min(sc["squad"], len(cands) - 1)       # keep at least one builder home
             self.squad = set(cands[:k])
             for n in self.squad:
                 core.release(n)

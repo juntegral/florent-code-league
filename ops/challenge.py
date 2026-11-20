@@ -6,8 +6,11 @@ platform's rate limit, and the paired comparison of two of our submission versio
 
 Usage:
   python3 -I ops/challenge.py plan SET                 what `run SET` would send now (reads the platform, sends nothing)
-  python3 -I ops/challenge.py run SET [--max N] [--repeat K]  send the set's challenges our active version has played fewer than K times (default 1),
-                                                       at most the free slots of the current rate window
+  python3 -I ops/challenge.py run SET [--max N] [--repeat K] [--purpose P] [--expect PATH]
+                                                       send the set's challenges our active version has played fewer than K times (default 1)
+                                                       for purpose P (default verdict), at most the free slots of the current rate window
+  python3 -I ops/challenge.py dissect --team-id ID [--team NAME] [--match PIN] --maps M1,M2,... --expect PATH
+                                                       one dissect ticket: an opponent (optionally a pinned submission), 1..7 maps
   python3 -I ops/challenge.py collect                  fetch results of logged challenges; titanium of undecided games from replays
   python3 -I ops/challenge.py compare A B [--set SET]  paired table, our version B against version A; prints the K10 verdict
 
@@ -19,6 +22,12 @@ activating and remote test runs are separate decisions made and logged by the op
 sealed scoring maps (harness/pool_split.json "score") are refused as challenge maps and their replays are never downloaded.
 Rate limit: 5 per 20 minutes per account, shared by unrated challenges and `match test` (docs/florent-docs.md:479, :497); the
 window count is the union, by match id, of this log and the platform's own list of our recent unrated and test matches.
+Purposes (docs/ticket-method.md section 1, docs/decisions.md 2026-11-20 20:55): every logged row carries "purpose", one of
+PURPOSES; rows written before purposes existed count as "verdict". A set entry counts as played only by rows of the same
+purpose. Purpose "dissect" is sent only with --expect PATH, a file inside the repo that is tracked by git, has no uncommitted
+change and was first committed before now (the expectation is written before the game is seen); otherwise nothing is sent and
+the exit is non-zero. The row records expect_path and expect_commit (the last commit that touched the file). A dissect ticket
+never uses a held-out set, nor a map that forms a held-out (opponent, map) pair (tools/replay/holdout.py).
 Standard library only.
 
 Environment (tests): OPS_ROOT (repo root), FCODE_BIN (fcode executable), FLORENT_SCRATCH (replay dir), OPS_NOW (ISO time).
@@ -45,6 +54,39 @@ ALLOWED = {("match", "unrated"), ("match", "info"), ("match", "replay"), ("match
 DECISIVE = ("core_destroyed", "resigned")
 MIN_BLOCKS = 10          # fewer (opponent submission, map) blocks than this -> not judged (design value, docs/operations-v1.md K10)
 RATE_WORDS = ("rate limit", "rate-limit", "too many", "429")
+PURPOSES = ("verdict", "dissect", "scout", "safety", "rehearsal", "pool", "confirm")
+HELD = lambda name: name.endswith("_holdout") or name == "band_b"  # noqa: E731  (same rule as tools/replay/holdout.py)
+
+
+def git(args):
+    r = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True, timeout=60)
+    return r.returncode, r.stdout.strip()
+
+
+def check_expectation(path, now):
+    """(rel path, last commit hash, first commit time) of a committed expectation file; SystemExit with the reason otherwise."""
+    if not path:
+        raise SystemExit("refused: purpose dissect needs --expect PATH (an expectation committed before the ticket is sent)")
+    root = os.path.realpath(ROOT)
+    full = os.path.realpath(path if os.path.isabs(path) else os.path.join(ROOT, path))
+    if not full.startswith(root + os.sep) or not os.path.isfile(full):
+        raise SystemExit("refused: expectation %s is not a file inside the repo" % path)
+    rel = os.path.relpath(full, root)
+    rc, _ = git(["ls-files", "--error-unmatch", "--", rel])
+    if rc != 0:
+        raise SystemExit("refused: expectation %s is not tracked by git" % rel)
+    rc, out = git(["status", "--porcelain", "--", rel])
+    if rc != 0 or out:
+        raise SystemExit("refused: expectation %s has uncommitted changes" % rel)
+    rc, out = git(["log", "--format=%H %ct", "--", rel])
+    lines = out.splitlines() if rc == 0 else []
+    if not lines:
+        raise SystemExit("refused: expectation %s has no commit" % rel)
+    last_hash = lines[0].split()[0]
+    first_t = datetime.fromtimestamp(int(lines[-1].split()[1]), timezone.utc)
+    if not first_t < now:
+        raise SystemExit("refused: expectation %s was first committed at %s, not before now %s" % (rel, iso(first_t), iso(now)))
+    return rel, last_hash, first_t
 
 
 def p(*a):
@@ -158,19 +200,52 @@ class Ops:
         entries = sets[name].get("entries", [])
         probs = []
         for i, e in enumerate(entries):
-            maps = e.get("maps") or []
-            if not e.get("team_id"):
-                probs.append("entry %d has no team_id" % i)
-            if not maps or len(maps) > MAX_MAPS:
-                probs.append("entry %d: 1..%d maps required (random maps are not allowed: they may be sealed)" % (i, MAX_MAPS))
-            for m in maps:
-                if m in self.sealed:
-                    probs.append("entry %d: map #%d is a sealed scoring map" % (i, maps.index(m) + 1))
-                elif m not in self.pool:
-                    probs.append("entry %d: map %r is not in the pool (maps/*.map26)" % (i, m))
+            probs += self.entry_problems(e, "entry %d" % i)
         if probs:
             raise SystemExit("set %s refused: %s" % (name, "; ".join(probs)))
         return entries
+
+    def entry_problems(self, e, label):
+        probs = []
+        maps = e.get("maps") or []
+        if not e.get("team_id"):
+            probs.append("%s has no team_id" % label)
+        if not maps or len(maps) > MAX_MAPS:
+            probs.append("%s: 1..%d maps required (random maps are not allowed: they may be sealed)" % (label, MAX_MAPS))
+        for j, m in enumerate(maps):
+            if m in self.sealed:
+                probs.append("%s: map #%d is a sealed scoring map" % (label, j + 1))
+            elif m not in self.pool:
+                probs.append("%s: map %r is not in the pool (maps/*.map26)" % (label, m))
+        return probs
+
+    def held_pairs(self):
+        """(team id, map) pairs of the held-out sets: a dissect ticket never touches them."""
+        out = set()
+        for name, s in self.sets().items():
+            if HELD(name):
+                for e in s.get("entries", []):
+                    for m in e.get("maps", []):
+                        out.add((e.get("team_id"), m))
+        return out
+
+    def purpose_gate(self, purpose, expect, entries, set_name=None):
+        """Checks before any platform call. Returns the extra row fields for this purpose."""
+        if purpose not in PURPOSES:
+            raise SystemExit("unknown purpose %r (have: %s)" % (purpose, ", ".join(PURPOSES)))
+        if purpose != "dissect":
+            if expect:
+                raise SystemExit("refused: --expect is for purpose dissect only")
+            return {}
+        if set_name is not None and HELD(set_name):
+            raise SystemExit("refused: set %s is held out; dissect tickets never use it" % set_name)
+        held = self.held_pairs()
+        bad = ["%s map #%d" % (e.get("team") or e.get("team_id"), j + 1) for e in entries
+               for j, m in enumerate(e.get("maps") or []) if (e.get("team_id"), m) in held]
+        if bad:
+            raise SystemExit("refused: held-out (opponent, map) pairs: %s" % ", ".join(bad))
+        rel, h, _ = check_expectation(expect, now_utc())
+        return {"expect_path": rel, "expect_commit": h}
 
     # ------------------------------------------------------------ platform reads
     def active_version(self):
@@ -208,12 +283,14 @@ class Ops:
         return len(used)
 
     # ------------------------------------------------------------ plan / run
-    def pending(self, name, entries, version, repeat=1):
-        """Entries our `version` has played fewer than `repeat` times (a replicate run uses --repeat 2, 3, ...)."""
+    def pending(self, name, entries, version, repeat=1, purpose="verdict"):
+        """Entries our `version` has played fewer than `repeat` times for `purpose` (a replicate run uses --repeat 2, 3, ...).
+        Rows without a purpose were written before purposes existed and count as verdict."""
         # the opponent submission a logged challenge played: its pin, or (unpinned) the submission of that very match
         done = {}
         for r in read_jsonl(self.log_path):
-            if r.get("outcome") == "sent" and r.get("our_version_at_send") == version:
+            if (r.get("outcome") == "sent" and r.get("our_version_at_send") == version
+                    and (r.get("purpose") or "verdict") == purpose):
                 k = (r.get("team_id"), r.get("pin_match") or r.get("match_id"), tuple(r.get("maps", [])))
                 done[k] = done.get(k, 0) + 1
         return [e for e in entries if done.get((e["team_id"], e.get("pin_match"), tuple(e["maps"])), 0) < repeat]
@@ -238,19 +315,35 @@ class Ops:
             print("  fcode " + " ".join(self.command(e)) + "   # " + e.get("team", ""))
         return todo
 
-    def run(self, name, max_n=None, repeat=1):
+    def run(self, name, max_n=None, repeat=1, purpose="verdict", expect=None):
         entries = self.get_set(name)
+        extra = self.purpose_gate(purpose, expect, entries, name)
         version = self.active_version()
+        todo = self.pending(name, entries, version, repeat, purpose)
+        return self.send(name, todo, version, max_n, purpose, extra)
+
+    def dissect(self, team_id, maps, team=None, pin=None, expect=None, max_n=None):
+        e = {"team": team, "team_id": team_id, "pin_match": pin, "maps": list(maps)}
+        probs = self.entry_problems(e, "dissect ticket")
+        if probs:
+            raise SystemExit("refused: %s" % "; ".join(probs))
+        extra = self.purpose_gate("dissect", expect, [e])
+        version = self.active_version()
+        return self.send(None, [e], version, max_n, "dissect", extra)
+
+    def send(self, name, todo, version, max_n, purpose, extra):
         now = now_utc()
         free = WINDOW_N - self.window_used(now, self.server_recent())
-        todo = self.pending(name, entries, version, repeat)
         n = min(len(todo), max(0, free), max_n if max_n is not None else WINDOW_N)
-        print("set %s: %d to play for our version %s, %d free slots, sending %d" % (name, len(todo), version, max(0, free), n))
+        print("%s: %d to play for our version %s (purpose %s), %d free slots, sending %d" % (
+            ("set " + name) if name else "dissect", len(todo), version, purpose, max(0, free), n))
         sent = 0
         for e in todo[:n]:
             args = self.command(e)
             row = {"t": iso(now_utc()), "kind": "unrated", "set": name, "team": e.get("team"), "team_id": e["team_id"],
-                   "pin_match": e.get("pin_match"), "maps": e["maps"], "our_version_at_send": version, "cmd": "fcode " + " ".join(args)}
+                   "pin_match": e.get("pin_match"), "maps": e["maps"], "our_version_at_send": version, "cmd": "fcode " + " ".join(args),
+                   "purpose": purpose}
+            row.update(extra)
             ok, out = self.fc.run(args + ["--json"])
             mid = None
             if ok:
@@ -459,6 +552,14 @@ def main(argv=None):
     a.add_argument("set")
     a.add_argument("--max", type=int, default=None)
     a.add_argument("--repeat", type=int, default=1, help="play each entry until our version has played it this many times")
+    a.add_argument("--purpose", choices=PURPOSES, default="verdict")
+    a.add_argument("--expect", default=None, help="purpose dissect: the committed expectation file")
+    a = sub.add_parser("dissect")
+    a.add_argument("--team-id", required=True)
+    a.add_argument("--team", default=None)
+    a.add_argument("--match", default=None, help="pin this opponent submission (a match id)")
+    a.add_argument("--maps", required=True, help="comma-separated, 1..%d maps" % MAX_MAPS)
+    a.add_argument("--expect", required=True)
     sub.add_parser("collect")
     a = sub.add_parser("compare")
     a.add_argument("a", type=int)
@@ -469,7 +570,9 @@ def main(argv=None):
     if args.cmd == "plan":
         ops.plan(args.set, args.repeat)
     elif args.cmd == "run":
-        ops.run(args.set, args.max, args.repeat)
+        ops.run(args.set, args.max, args.repeat, args.purpose, args.expect)
+    elif args.cmd == "dissect":
+        ops.dissect(args.team_id, [m for m in args.maps.split(",") if m], args.team, args.match, args.expect)
     elif args.cmd == "collect":
         ops.collect()
     else:

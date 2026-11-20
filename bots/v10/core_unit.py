@@ -7,6 +7,7 @@ from fcode import EntityType, Position, ResourceType
 import comms
 import eco_sched
 import eco_script
+import homestate
 import strike
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
@@ -68,6 +69,8 @@ class CoreUnit:
         self.dead_after = 4 * P + 6
         self.r = 0
         self.strike = strike.StrikeCtl(cfg, self.eco)
+        self.hs = homestate.HomeState(self, cfg)      # v10 home.sense (off: inert, = v4d)
+        self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.volt_done = set()
         self.volt_blocked = set()
         self.volt_last = 0
@@ -281,6 +284,8 @@ class CoreUnit:
                         w["idle"] = r
                 elif typ == comms.R_HB:
                     w["idle"] = -1
+                if self.hs.on and (typ == comms.R_IDLE or typ == comms.R_HB):
+                    w["pos"] = (x, y)           # a heartbeat carries the sender's position (builder.send_report)
             if typ == comms.R_TI:
                 self.add_ore(ct, x, y, 0)
             elif typ == comms.R_VOLT:
@@ -319,6 +324,8 @@ class CoreUnit:
                 if typ == comms.R_JOINF and self.reserved < 0 and self.eco and self.cfg["eco_mode"]["pulse"] \
                         and self.script is None:
                     self.reserved = k
+            elif typ == comms.R_THREAT and self.hs.on:
+                self.hs.remote_report(x, y, sender, stamp & 7)
             elif typ == comms.R_ETURRET:
                 if (x - self.cx) ** 2 + (y - self.cy) ** 2 <= dc["alarm_r2"]:
                     self.alarm_until = r + dc["alarm_hold"]
@@ -420,7 +427,10 @@ class CoreUnit:
             return t
         a = self.strike.away()
         if a:
-            return min(self.n_max, max(self.n_open, a + self.cfg["strike"]["home_keep"]))   # da-5: two stay home
+            keep = self.cfg["strike"]["home_keep"]
+            if self.hs.on and self.cfg["home"]["reserve"]:
+                keep = max(keep, self.hs.g_need)    # home.reserve: the healers the hit tiles need (homestate.g_of)
+            return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
         return self.n_open
 
     def spawn(self, ct, r):
@@ -577,10 +587,11 @@ class CoreUnit:
 
     def write_all(self, ct, r):
         hurt = 1 if ct.get_hp() < ct.get_max_hp() else 0
-        ct.write_store(comms.S_SQUAD, self.strike.pack())
+        ct.write_store(comms.S_SQUAD, self.strike.pack() | self.hs.squad_bits())
         ct.write_store(comms.S_HEAD, comms.pack_head(self.cx, self.cy, self.mem.sym_code(), self.mode, self.alarm,
                                                      self.strike.phase,
-                                                     self.n_max, hurt, 1, 1 if self.script is not None else 0))
+                                                     self.n_max, hurt, 1, 1 if self.script is not None else 0)
+                       | self.hs.head_bits())
         ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, self.tx, self.ty, self.tvalid,
                                                        self.tkind))
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
@@ -661,6 +672,12 @@ class CoreUnit:
             el[k] += 1.0
         self.eload = el
         self.liveness(ct, r)
+        if self.hs.on:
+            t0 = ct.get_cpu_time_elapsed()
+            self.hs.update(self, ct, r)
+            us = ct.get_cpu_time_elapsed() - t0
+            if us > self.hs.stats["max_us"]:
+                self.hs.stats["max_us"] = us
         a = ct.get_global_ammo()
         if a < self.last_ammo:
             self.ammo_spent += self.last_ammo - a

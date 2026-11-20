@@ -8,6 +8,7 @@ import comms
 import defend
 import eco_sched
 import eco_script
+import linedef
 import mines
 import spikes
 from squad import Squad
@@ -78,6 +79,13 @@ class Builder:
         self.hc = None            # spike.home_clear state
         self.mine_forget = {}     # mine tile -> round after which a spike of mine has removed it
         self.stats = {"home_spikes": 0, "forward_spikes": 0}
+        hc = cfg["home"]
+        # v10 home-cut answer (linedef.py): needs home.sense (the core's alerts) and one of the builder methods
+        self.ld_on = bool(hc["sense"] and (hc["heal"] or hc["rebuild"] or hc["duel"] or hc["ring"]))
+        self.ld = None            # the alert this builder answers (linedef.py)
+        self.head_raw = 0
+        self.sq_raw = 0
+        self.lost_now = []
 
     def ev(self, msg):
         if self.logon:
@@ -121,12 +129,14 @@ class Builder:
         return dx + dy
 
     def read_comms(self, ct):
-        self.head = comms.unpack_head(ct.read_store(comms.S_HEAD))
+        self.head_raw = ct.read_store(comms.S_HEAD)
+        self.head = comms.unpack_head(self.head_raw)
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
         self.sched_core = (raw >> 26) & 1
-        self.sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
+        self.sq_raw = ct.read_store(comms.S_SQUAD)
+        self.sq = comms.unpack_squad(self.sq_raw)
         en = self.enemy
         r0 = ct.get_current_round()
         if en[5] and en[6] == 1:
@@ -1222,6 +1232,7 @@ class Builder:
             dc = self.cfg["defense"]
             self.mem.rebuild_danger(ct, dc["spike_cost"], dc["turret_line_cost"])
             self.path = None
+        self.lost_now = self.mem.lost
         if self.mem.lost:
             if self.logon:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
@@ -1236,13 +1247,19 @@ class Builder:
         busy = True
         phase = self.head[6]
         in_squad = self.num is not None and (self.sq["mask"] >> self.num) & 1 and phase >= comms.PH_GO
+        if self.ld_on and not in_squad and not self.eco:
+            linedef.observe(self, ct, r)
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
         elif not in_squad and defend.defend(self, ct, r):
             pass        # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif not in_squad and spikes.home_clear(self, ct, r):
             pass        # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
-        elif not self.emergency(ct):
+        elif self.emergency(ct):
+            pass
+        elif self.ld_on and not in_squad and not self.eco and linedef.respond(self, ct, r):
+            pass        # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+        else:
             used = False
             if self.num is not None and self.num in ctl["pulsers"]:
                 used = self.pulse(ct, r, ctl["pulsers"].index(self.num), ctl["pulse_on"])
