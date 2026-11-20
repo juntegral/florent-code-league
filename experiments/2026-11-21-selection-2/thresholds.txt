@@ -1,0 +1,33 @@
+== T1 ready -> PLACE/end >= 10 rounds. baseline v4d 71/92 = 0.772, v10 19/21 = 0.905
+   first six ready games, at most 2 with >= 10 rounds, if the rate stays 0.772: 0.0273
+   first six ready games, at most 2 with >= 10 rounds, if the rate stays 0.905: 0.0011
+   at least 5 of six with >= 10 rounds if the true rate is 0.2: 0.0016
+   at least 5 of six with >= 10 rounds if the true rate is 0.3: 0.0109
+   at least 5 of six with >= 10 rounds if the true rate is 0.4: 0.0410
+== T2 titanium-only wait >= 10 rounds among games where only titanium was left. baseline v4d 34/57 = 0.596, v10 10/14 = 0.714
+   first six such games, at most 1 with >= 10, if the rate stays 0.596: 0.0426
+   first six such games, at most 1 with >= 10, if the rate stays 0.714: 0.0087
+   at least 4 of six with >= 10 if the true rate is 0.1: 0.0013
+   at least 4 of six with >= 10 if the true rate is 0.2: 0.0170
+== T3 senja first-arrival excess <= 10 rounds. baseline v4d 4/30 = 0.133 (never arrived counted as > 10), v10 0/6
+   first four senja games with a GO, at least 3 with excess <= 10, if the rate stays 0.133: 0.0085
+   at most 1 of four if the true rate is 0.6: 0.1792
+   at most 1 of four if the true rate is 0.8: 0.0272
+== T4 pinned games ending with no departure and titanium >= 1000. baseline (Big O never-departed losses) v4d 7/10, v10 2/2
+   first four pinned games, at least 3 so, if the rate stays 0.7: 0.6517 ; at most 1 if it stays 0.7: 0.0837
+== T5 siege games (>= 4 enemy sentinels within 10 rounds): our phase >= PLACE at the first. baseline 1/8
+   two of the first three such games, if the rate stays 0.125: 0.0430
+
+== rule arithmetic (doc: docs/florent-docs.md)
+   shots to destroy a core of 500 at 18 a shot: 28 = 280 ammo = 140 voltium (2 ammo per voltium)
+   3 sentinels: 27.0 damage a round, 18.7 rounds for 28 shots; with g healers (+4 each a round): g=3 -> 33.3 rounds, g=5 -> 71.4 rounds
+   4 sentinels: 36.0 damage a round, 14.0 rounds for 28 shots; with g healers (+4 each a round): g=3 -> 20.8 rounds, g=5 -> 31.2 rounds
+   6 sentinels: 54.0 damage a round, 9.3 rounds for 28 shots; with g healers (+4 each a round): g=3 -> 11.9 rounds, g=5 -> 14.7 rounds
+   8 sentinels: 72.0 damage a round, 7.0 rounds for 28 shots; with g healers (+4 each a round): g=3 -> 8.3 rounds, g=5 -> 9.6 rounds
+   healers that cancel one sentinel: 2.25 (9 damage a round / 4 a heal)
+   to remove one sentinel (40 hp): gunner 7 a round -> 6 shots = 24 ammo; builder 2 a hit -> 20 hits; spike 12 every 4 rounds -> 4 strikes
+   lone builder placing min(guns, 4) = 4 sentinels: one build or one move a round (doc:990, R-ACT-01) -> at least 2 rounds a gun = 8 rounds; three builders in parallel: 4 guns in ceil(4/3) * 2 = 4 rounds; the most that waiting for the others can save: 4 rounds
+   spike on a builder: 12 every 4 rounds, builder hp 40 -> dies on strike 4, at most 16 rounds after the spawn
+   one more builder: scale +0.20 -> need_ti + 1.1 * 4 * int-step of 30 * 0.2 = about 26.4
+   unhealed kill time by one attacking builder (2 a hit): conveyor 20 hp -> 10 rounds, harvester 30 hp -> 15 rounds
+   passive income 2.5 a round: the longest wait for the PLACE gate with no entrance income and no spending: fire_ti 420 / 2.5 = 168 rounds

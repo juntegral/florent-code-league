@@ -1,0 +1,36 @@
+==== v10 games with a GO 26
+  5m           ready->PLACE/end rounds by reason [('gate-open?', 3), ('ti<gate', 44), ('volt<140', 104), ('wait-arrival', 207)] | games where only titanium was left at some round: 4, rounds from then to PLACE/end median 5, >=10 in 1 (won 0, PLACE 0), >=30 in 1
+  Big O        ready->PLACE/end rounds by reason [('gate-open?', 1)] | games where only titanium was left at some round: 1, rounds from then to PLACE/end median 1, >=10 in 0 (won 0, PLACE 0), >=30 in 0
+  Leviathan    ready->PLACE/end rounds by reason [('gate-open?', 2), ('ti<gate', 54), ('wait-arrival', 102)] | games where only titanium was left at some round: 2, rounds from then to PLACE/end median 43, >=10 in 2 (won 2, PLACE 2), >=30 in 1
+  Lorem Ipsum  ready->PLACE/end rounds by reason [('gate-open?', 3), ('ti<gate', 368), ('volt<140', 220), ('wait-arrival', 66)] | games where only titanium was left at some round: 4, rounds from then to PLACE/end median 238, >=10 in 4 (won 2, PLACE 3), >=30 in 4
+  Pantheon     ready->PLACE/end rounds by reason [('ti<gate', 128), ('wait-arrival', 35)] | games where only titanium was left at some round: 1, rounds from then to PLACE/end median 128, >=10 in 1 (won 0, PLACE 0), >=30 in 1
+  The Flotte E ready->PLACE/end rounds by reason [('ti<gate', 30), ('volt<140', 28), ('wait-arrival', 39)] | games where only titanium was left at some round: 2, rounds from then to PLACE/end median 42, >=10 in 2 (won 0, PLACE 0), >=30 in 1
+  ALL          ready->PLACE/end rounds by reason [('gate-open?', 9), ('ti<gate', 624), ('volt<140', 352), ('wait-arrival', 449)] | games where only titanium was left at some round: 14, rounds from then to PLACE/end median 42, >=10 in 10 (won 4, PLACE 5), >=30 in 8
+==== v4d games with a GO 117
+  5m           ready->PLACE/end rounds by reason [('gate-open?', 14), ('ti<gate', 218), ('wait-arrival', 382)] | games where only titanium was left at some round: 14, rounds from then to PLACE/end median 16, >=10 in 8 (won 8, PLACE 8), >=30 in 3
+  Big O        ready->PLACE/end rounds by reason [('gate-open?', 7), ('ti<gate', 416), ('volt<140', 2), ('wait-arrival', 243)] | games where only titanium was left at some round: 10, rounds from then to PLACE/end median 60, >=10 in 5 (won 2, PLACE 2), >=30 in 5
+  Leviathan    ready->PLACE/end rounds by reason [('gate-open?', 15), ('ti<gate', 319), ('wait-arrival', 374)] | games where only titanium was left at some round: 15, rounds from then to PLACE/end median 14, >=10 in 10 (won 9, PLACE 10), >=30 in 6
+  Lorem Ipsum  ready->PLACE/end rounds by reason [('gate-open?', 4), ('ti<gate', 348), ('volt<140', 806), ('wait-arrival', 245)] | games where only titanium was left at some round: 5, rounds from then to PLACE/end median 25, >=10 in 3 (won 1, PLACE 2), >=30 in 2
+  Pantheon     ready->PLACE/end rounds by reason [('gate-open?', 1), ('ti<gate', 927), ('wait-arrival', 187)] | games where only titanium was left at some round: 7, rounds from then to PLACE/end median 100, >=10 in 6 (won 0, PLACE 0), >=30 in 6
+  The Flotte E ready->PLACE/end rounds by reason [('gate-open?', 4), ('ti<gate', 59), ('volt<140', 28), ('wait-arrival', 115)] | games where only titanium was left at some round: 6, rounds from then to PLACE/end median 9, >=10 in 2 (won 0, PLACE 1), >=30 in 2
+  ALL          ready->PLACE/end rounds by reason [('gate-open?', 45), ('ti<gate', 2287), ('volt<140', 836), ('wait-arrival', 1546)] | games where only titanium was left at some round: 57, rounds from then to PLACE/end median 16, >=10 in 34 (won 20, PLACE 23), >=30 in 24
+v10 Flotte senja L go 34 place 95 end 100
+    r0-27 volt<60      stock 50 Ti 178 need_ti 330 squad 0 arrived 0
+    r28-33 ti/cands     stock 90 Ti 198 need_ti 339 squad 0 arrived 0
+    r34-84 no-arrival   stock 334 Ti 321 need_ti 449 squad 3 arrived 0
+    r85-94 wait-arrival stock 364 Ti 439 need_ti 466 squad 3 arrived 1
+    r95-100 -            stock 382 Ti 494 need_ti 493 squad 3 arrived 1
+v10 Flotte hallands L go 123 place None end 199
+    r0-121 volt<60      stock 58 Ti 370 need_ti 405 squad 0 arrived 0
+    r123-154 no-arrival   stock 204 Ti 242 need_ti 488 squad 2 arrived 0
+    r155-183 wait-arrival stock 224 Ti 287 need_ti 475 squad 2 arrived 1
+    r184-199 ti<gate      stock 184 Ti 250 need_ti 444 squad 2 arrived 1
+v10 Flotte heimaey L go 43 place None end 131
+    r0-41 volt<60      stock 50 Ti 292 need_ti 321 squad 0 arrived 0
+    r43-57 no-arrival   stock 90 Ti 201 need_ti 370 squad 3 arrived 0
+    r58-67 wait-arrival stock 118 Ti 195 need_ti 400 squad 3 arrived 2
+    r68-89 volt<140     stock 132 Ti 232 need_ti 427 squad 3 arrived 3
+    r91-94 volt<140     stock 132 Ti 261 need_ti 427 squad 3 arrived 3
+    r98-100 ti<gate      stock 140 Ti 310 need_ti 427 squad 3 arrived 3
+    r106-109 ti<gate      stock 140 Ti 294 need_ti 453 squad 3 arrived 3
+    r115-131 volt<140     stock 114 Ti 410 need_ti 453 squad 3 arrived 3

@@ -1,0 +1,22 @@
+{
+  "name": "selection-2",
+  "date": "2026-11-21",
+  "purpose": "Counts and thresholds for docs/selection-argument-2.md (second selection argument and the design of bots/v11), registered before any v11 code or game.",
+  "commands": [
+    "python3 -I experiments/2026-11-21-selection-2/calc.py > experiments/2026-11-21-selection-2/calc.txt",
+    "python3 -I experiments/2026-11-21-selection-2/gate_detail.py > experiments/2026-11-21-selection-2/gate_detail.txt",
+    "python3 -I experiments/2026-11-21-selection-2/siege_detail.py > experiments/2026-11-21-selection-2/siege_detail.txt",
+    "python3 -I experiments/2026-11-21-selection-2/walk_excess.py > experiments/2026-11-21-selection-2/walk_excess.txt",
+    "python3 -I experiments/2026-11-21-selection-2/squad_walk.py > experiments/2026-11-21-selection-2/squad_walk.txt",
+    "python3 -I experiments/2026-11-21-selection-2/thresholds.py > experiments/2026-11-21-selection-2/thresholds.txt"
+  ],
+  "exit_codes": "all 0",
+  "inputs": ["ops/deep_queue.jsonl", "ops/results.jsonl", "ops/challenges.jsonl", "replays of the 44 v10 candidate games and the 210 v4d band baseline games (the game list of experiments/2026-11-21-v10-server/scene_server.py games())"],
+  "detectors_reused": ["experiments/2026-11-20-replay-reading/plan.py (plan_rows, spans, store)", "experiments/2026-11-20-replay-reading/rr.py (open_game)", "tools/replay/decode.py"],
+  "constraints_kept": {"server_actions": 0, "games_run": 0, "replays_read": 254, "replays_refused": 0, "sealed_maps_touched": 0, "holdout_games_decoded": 0, "bots_modified": 0, "tools_modified": 0},
+  "notes": [
+    "need_ti and the scale in calc.py / gate_detail.py are plan.py's model (standing entities), not the bot's own value.",
+    "walk_excess.py uses the true terrain of the replay header (walls and void), ignores buildings, and maps squad numbers to ids through store slots 2/3.",
+    "The 254 games were read once for the v10 server verdict; here they are selection material and baselines only, never the evaluation of v11."
+  ]
+}

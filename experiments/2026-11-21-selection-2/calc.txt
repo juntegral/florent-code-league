@@ -1,0 +1,85 @@
+games read 254 of 254 (v10 44, v4d 210)
+
+==== v10 combat games 37
+== A gate: GO -> PLACE
+  5m           games   7 won   6 | GO   7 PLACE   6 | GO-phase rounds by reason [('gate-open?', 3), ('no-arrival', 66), ('ti<gate', 44), ('volt<140', 112), ('wait-arrival', 228)]
+                 ready (stock>=140, someone arrived) in GO: 7 games; rounds from ready to PLACE/end: median 45, >=10 in 6 (of those: won 5, PLACE reached 5); in those: titanium at ready median 256, need_ti median 431.2 -> at end 440.0, scale 2.97 -> 3.06, our placements between median 11
+  Big O        games   6 won   2 | GO   4 PLACE   2 | GO-phase rounds by reason [('gate-open?', 1), ('no-arrival', 80), ('volt<140', 276), ('wait-arrival', 9)]
+                 ready (stock>=140, someone arrived) in GO: 1 games; rounds from ready to PLACE/end: median 1, >=10 in 0 (of those: won 0, PLACE reached 0); in those: titanium at ready median None, need_ti median None -> at end None, scale None -> None, our placements between median None
+  Leviathan    games   6 won   5 | GO   6 PLACE   5 | GO-phase rounds by reason [('gate-open?', 2), ('no-arrival', 34), ('ti<gate', 54), ('volt<140', 252), ('wait-arrival', 159)]
+                 ready (stock>=140, someone arrived) in GO: 5 games; rounds from ready to PLACE/end: median 38, >=10 in 5 (of those: won 5, PLACE reached 5); in those: titanium at ready median 291, need_ti median 466.4 -> at end 488.4, scale 3.24 -> 3.41, our placements between median 4
+  Lorem Ipsum  games   6 won   2 | GO   5 PLACE   3 | GO-phase rounds by reason [('gate-open?', 3), ('no-arrival', 33), ('ti<gate', 368), ('volt<140', 605), ('wait-arrival', 106)]
+                 ready (stock>=140, someone arrived) in GO: 4 games; rounds from ready to PLACE/end: median 255, >=10 in 4 (of those: won 2, PLACE reached 3); in those: titanium at ready median 263, need_ti median 378.4 -> at end 457.6, scale 2.57 -> 3.19, our placements between median 9
+  Pantheon     games   6 won   0 | GO   1 PLACE   0 | GO-phase rounds by reason [('no-arrival', 26), ('ti<gate', 128), ('wait-arrival', 35)]
+                 ready (stock>=140, someone arrived) in GO: 1 games; rounds from ready to PLACE/end: median 163, >=10 in 1 (of those: won 0, PLACE reached 0); in those: titanium at ready median 100, need_ti median 396.0 -> at end 338.8, scale 2.72 -> 2.28, our placements between median 18
+  The Flotte E games   6 won   0 | GO   3 PLACE   1 | GO-phase rounds by reason [('no-arrival', 98), ('ti<gate', 30), ('volt<140', 50), ('wait-arrival', 49)]
+                 ready (stock>=140, someone arrived) in GO: 3 games; rounds from ready to PLACE/end: median 42, >=10 in 3 (of those: won 0, PLACE reached 1); in those: titanium at ready median 259, need_ti median 448.8 -> at end 453.2, scale 3.11 -> 3.15, our placements between median 1
+  ALL          games  37 won  15 | GO  26 PLACE  17 | GO-phase rounds by reason [('gate-open?', 9), ('no-arrival', 337), ('ti<gate', 624), ('volt<140', 1295), ('wait-arrival', 586)]
+                 ready (stock>=140, someone arrived) in GO: 21 games; rounds from ready to PLACE/end: median 45, >=10 in 19 (of those: won 12, PLACE reached 14); in those: titanium at ready median 256, need_ti median 418.0 -> at end 444.4, scale 2.87 -> 3.08, our placements between median 9
+== B siege: enemy sentinels within r^2 32 of our core
+  5m           games   7 | with a siege sentinel   1 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Big O        games   6 | with a siege sentinel   2 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Leviathan    games   6 | with a siege sentinel   6 (won 5) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Lorem Ipsum  games   6 | with a siege sentinel   5 (won 1) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Pantheon     games   6 | with a siege sentinel   4 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  The Flotte E games   6 | with a siege sentinel   6 (won 0) | >=4 within 10 rounds   1 (won 0): first round median 88, our core dead in 1 (median rounds after first 12), our phase then [(1, 1)], our stock>=140 then 1, heals on core median 0, gunners after median 1, their titanium the round before median 786
+  ALL          games  37 | with a siege sentinel  24 (won 6) | >=4 within 10 rounds   1 (won 0): first round median 88, our core dead in 1 (median rounds after first 12), our phase then [(1, 1)], our stock>=140 then 1, heals on core median 0, gunners after median 1, their titanium the round before median 786
+      The Flotte senja L end 100 go 34 place 95 {'r0': 88, 'n': 8, 'n10': 8, 'phase': 1, 'dead': 100, 'heals': 0, 'gunners': 1, 'stock': 356, 'ti': 390, 'arrived': 1, 'them_ti_before': 786}
+== C builders of ours that died without ever leaving the birth tile
+  5m           games   7 | games with one   1 | builders    2, of which with a live enemy spike within 1 at birth    0 | max in a game 2
+  Big O        games   6 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  Leviathan    games   6 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  Lorem Ipsum  games   6 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  Pantheon     games   6 | games with one   2 | builders   56, of which with a live enemy spike within 1 at birth   56 | max in a game 51
+  The Flotte E games   6 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  ALL          games  37 | games with one   3 | builders   58, of which with a live enemy spike within 1 at birth   56 | max in a game 51
+== D idle titanium: lost games that reached r999 or never departed
+  5m           lost   1 | never departed   0: titanium at the end median None, >= 1000 in 0; builders at r200 (ours, theirs) median (None, None)
+  Big O        lost   4 | never departed   2: titanium at the end median 3234, >= 1000 in 2; builders at r200 (ours, theirs) median (4, 9)
+  Leviathan    lost   1 | never departed   0: titanium at the end median None, >= 1000 in 0; builders at r200 (ours, theirs) median (None, None)
+  Lorem Ipsum  lost   4 | never departed   1: titanium at the end median 1014, >= 1000 in 1; builders at r200 (ours, theirs) median (4, 10)
+  Pantheon     lost   6 | never departed   5: titanium at the end median 77, >= 1000 in 2; builders at r200 (ours, theirs) median (4, 4)
+  The Flotte E lost   6 | never departed   3: titanium at the end median 273, >= 1000 in 1; builders at r200 (ours, theirs) median (6, 4)
+  ALL          lost  22 | never departed  11: titanium at the end median 1014, >= 1000 in 6; builders at r200 (ours, theirs) median (4, 4)
+
+==== v4d combat games 180
+== A gate: GO -> PLACE
+  5m           games  30 won  24 | GO  28 PLACE  27 | GO-phase rounds by reason [('gate-open?', 14), ('no-arrival', 872), ('ti<gate', 218), ('volt<140', 123), ('wait-arrival', 486)]
+                 ready (stock>=140, someone arrived) in GO: 26 games; rounds from ready to PLACE/end: median 18, >=10 in 21 (of those: won 20, PLACE reached 21); in those: titanium at ready median 271, need_ti median 391.6 -> at end 404.8, scale 2.68 -> 2.79, our placements between median 0
+  Big O        games  30 won  12 | GO  20 PLACE  13 | GO-phase rounds by reason [('gate-open?', 7), ('no-arrival', 253), ('ti<gate', 416), ('volt<140', 1188), ('wait-arrival', 530)]
+                 ready (stock>=140, someone arrived) in GO: 16 games; rounds from ready to PLACE/end: median 40, >=10 in 11 (of those: won 8, PLACE reached 8); in those: titanium at ready median 271, need_ti median 391.6 -> at end 404.8, scale 2.68 -> 2.78, our placements between median 14
+  Leviathan    games  30 won  24 | GO  29 PLACE  25 | GO-phase rounds by reason [('gate-open?', 15), ('no-arrival', 1498), ('ti<gate', 319), ('volt<140', 2110), ('wait-arrival', 596)]
+                 ready (stock>=140, someone arrived) in GO: 23 games; rounds from ready to PLACE/end: median 31, >=10 in 19 (of those: won 17, PLACE reached 19); in those: titanium at ready median 332, need_ti median 409.2 -> at end 462.0, scale 2.83 -> 3.2, our placements between median 3
+  Lorem Ipsum  games  30 won   7 | GO  13 PLACE   9 | GO-phase rounds by reason [('gate-open?', 4), ('no-arrival', 211), ('ti<gate', 348), ('volt<140', 1941), ('wait-arrival', 349)]
+                 ready (stock>=140, someone arrived) in GO: 9 games; rounds from ready to PLACE/end: median 43, >=10 in 7 (of those: won 4, PLACE reached 6); in those: titanium at ready median 228, need_ti median 391.6 -> at end 448.8, scale 2.69 -> 3.1, our placements between median 7
+  Pantheon     games  30 won   1 | GO  12 PLACE   3 | GO-phase rounds by reason [('gate-open?', 1), ('no-arrival', 351), ('ti<gate', 927), ('volt<140', 2370), ('wait-arrival', 241)]
+                 ready (stock>=140, someone arrived) in GO: 9 games; rounds from ready to PLACE/end: median 100, >=10 in 8 (of those: won 0, PLACE reached 2); in those: titanium at ready median 261, need_ti median 391.6 -> at end 387.2, scale 2.68 -> 2.65, our placements between median 20
+  The Flotte E games  30 won   3 | GO  15 PLACE   5 | GO-phase rounds by reason [('gate-open?', 4), ('no-arrival', 339), ('ti<gate', 59), ('volt<140', 216), ('wait-arrival', 271)]
+                 ready (stock>=140, someone arrived) in GO: 9 games; rounds from ready to PLACE/end: median 26, >=10 in 5 (of those: won 1, PLACE reached 2); in those: titanium at ready median 232, need_ti median 418.0 -> at end 470.8, scale 2.88 -> 3.28, our placements between median 13
+  ALL          games 180 won  71 | GO 117 PLACE  82 | GO-phase rounds by reason [('gate-open?', 45), ('no-arrival', 3524), ('ti<gate', 2287), ('volt<140', 7948), ('wait-arrival', 2473)]
+                 ready (stock>=140, someone arrived) in GO: 92 games; rounds from ready to PLACE/end: median 35, >=10 in 71 (of those: won 50, PLACE reached 58); in those: titanium at ready median 271, need_ti median 391.6 -> at end 426.8, scale 2.69 -> 2.94, our placements between median 6
+== B siege: enemy sentinels within r^2 32 of our core
+  5m           games  30 | with a siege sentinel   6 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Big O        games  30 | with a siege sentinel   8 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Leviathan    games  30 | with a siege sentinel  30 (won 24) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Lorem Ipsum  games  30 | with a siege sentinel  22 (won 2) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  Pantheon     games  30 | with a siege sentinel  20 (won 0) | >=4 within 10 rounds   0 (won 0): first round median None, our core dead in 0 (median rounds after first None), our phase then [], our stock>=140 then 0, heals on core median None, gunners after median None, their titanium the round before median None
+  The Flotte E games  30 | with a siege sentinel  30 (won 3) | >=4 within 10 rounds   7 (won 0): first round median 88, our core dead in 7 (median rounds after first 13), our phase then [(1, 6), (3, 1)], our stock>=140 then 6, heals on core median 0, gunners after median 2, their titanium the round before median 772
+  ALL          games 180 | with a siege sentinel 116 (won 29) | >=4 within 10 rounds   7 (won 0): first round median 88, our core dead in 7 (median rounds after first 13), our phase then [(1, 6), (3, 1)], our stock>=140 then 6, heals on core median 0, gunners after median 2, their titanium the round before median 772
+== C builders of ours that died without ever leaving the birth tile
+  5m           games  30 | games with one   7 | builders   16, of which with a live enemy spike within 1 at birth    9 | max in a game 5
+  Big O        games  30 | games with one   3 | builders    3, of which with a live enemy spike within 1 at birth    0 | max in a game 1
+  Leviathan    games  30 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  Lorem Ipsum  games  30 | games with one   0 | builders    0, of which with a live enemy spike within 1 at birth    0 | max in a game 0
+  Pantheon     games  30 | games with one   7 | builders   91, of which with a live enemy spike within 1 at birth   90 | max in a game 46
+  The Flotte E games  30 | games with one   2 | builders    4, of which with a live enemy spike within 1 at birth    1 | max in a game 3
+  ALL          games 180 | games with one  19 | builders  114, of which with a live enemy spike within 1 at birth  100 | max in a game 46
+== D idle titanium: lost games that reached r999 or never departed
+  5m           lost   6 | never departed   2: titanium at the end median 2106, >= 1000 in 1; builders at r200 (ours, theirs) median (5, 9)
+  Big O        lost  18 | never departed  10: titanium at the end median 4845, >= 1000 in 7; builders at r200 (ours, theirs) median (4, 7)
+  Leviathan    lost   6 | never departed   1: titanium at the end median 69, >= 1000 in 0; builders at r200 (ours, theirs) median (4, 6)
+  Lorem Ipsum  lost  23 | never departed  17: titanium at the end median 187, >= 1000 in 3; builders at r200 (ours, theirs) median (4, 8)
+  Pantheon     lost  29 | never departed  18: titanium at the end median 50, >= 1000 in 3; builders at r200 (ours, theirs) median (4, 4)
+  The Flotte E lost  27 | never departed  15: titanium at the end median 109, >= 1000 in 0; builders at r200 (ours, theirs) median (6, 4)
+  ALL          lost 109 | never departed  63: titanium at the end median 109, >= 1000 in 14; builders at r200 (ours, theirs) median (4, 4)
+
