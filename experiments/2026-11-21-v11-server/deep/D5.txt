@@ -1,0 +1,472 @@
+D5 971e3f39-0834-450e-b75f-3aad5087c11d_2 vs Big O, map tjorn, our seat A, our core (3, 13), enemy core (17, 13), result LOSS by titanium_collected at r999
+milestones: {'v_conn': 12, 'stock60': 278, 'go': 468, 'stock140': None, 'place': None, 'fire': None, 'enemy_core_hit': None, 'end': 999}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  340    0 0 0 4 500 |  0  1 6 500 {}
+  20 |  1(1)  1   10  333   20 0 0 4 500 |  1  1 6 500 {}
+  30 |  1(1)  1   30  294   60 0 0 4 500 |  2  2 6 500 {'gunner': 1}
+  40 |  1(1)  1   20  292   40 0 0 4 500 |  2  2 6 500 {'gunner': 2}
+  50 |  0(0)  1   10  278   20 0 2 4 500 |  2  2 6 500 {'gunner': 2}
+  60 |  0(0)  1    0  258    0 0 2 4 500 |  2  2 6 500 {'gunner': 3}
+  70 |  0(0)  1    0  277    0 0 2 4 500 |  2  3 6 500 {'gunner': 3}
+  80 |  0(0)  0    0  223    0 0 2 4 500 |  2  3 6 500 {'gunner': 3}
+  90 |  0(0)  0    0  242    0 0 2 4 500 |  2  3 6 500 {'gunner': 1}
+ 100 |  0(0)  0    0  269    0 0 2 4 500 |  3  3 6 500 {'gunner': 1}
+ 110 |  0(0)  0    0  191    0 0 2 4 500 |  3  3 5 500 {'gunner': 3}
+ 120 |  0(0)  0    0  204    0 0 2 3 500 |  3  3 5 500 {'gunner': 1}
+ 130 |  0(0)  0    0  204    0 0 2 3 500 |  3  4 5 500 {'gunner': 1}
+ 140 |  0(0)  0    0  158    0 0 2 4 500 |  5  5 5 500 {'gunner': 1}
+ 150 |  0(0)  0    0  157    0 0 2 4 500 |  5  6 5 500 {'gunner': 1}
+ 160 |  0(0)  0    0  185    0 0 2 4 500 |  6  7 5 500 {'gunner': 1}
+ 170 |  0(0)  0    0  204    0 0 2 4 500 |  7  7 5 500 {'gunner': 1}
+ 180 |  0(0)  0    0  208    0 0 2 4 500 |  8  8 5 500 {'gunner': 1}
+ 190 |  0(0)  0    0  202    0 0 2 4 500 |  7  7 6 500 {'gunner': 1}
+ 200 |  0(0)  0    0  212    0 0 2 4 500 |  8  8 7 500 {'gunner': 1, 'sentinel': 1}
+ 210 |  0(0)  0    0  191    0 0 2 4 498 |  8  9 6 500 {'gunner': 2}
+ 220 |  0(0)  0    0   86    0 0 2 5 500 |  7  8 6 500 {'gunner': 2}
+ 230 |  0(0)  0    0  105    0 0 2 4 500 |  8  8 6 500 {'gunner': 1}
+ 240 |  1(1)  1   10   73   20 0 2 4 500 |  8  8 6 500 {'gunner': 1, 'sentinel': 1}
+ 250 |  1(1)  1   20   79   40 0 2 4 500 |  8  8 5 500 {'gunner': 2, 'sentinel': 1}
+ 260 |  1(1)  1   30  104   60 0 2 4 500 |  8  8 6 500 {'gunner': 1, 'sentinel': 1}
+ 270 |  1(1)  1   50  114   80 0 2 4 500 |  8  8 7 500 {'gunner': 1, 'sentinel': 1}
+ 280 |  1(1)  1   60  134  120 0 2 4 500 |  8  8 7 500 {'gunner': 1, 'sentinel': 1}
+ 290 |  0(0)  0   70   94  140 0 2 4 500 |  8  8 8 500 {'gunner': 1, 'sentinel': 1}
+ 300 |  0(0)  0   70  118  140 0 2 4 500 |  8  8 7 500 {'gunner': 2, 'sentinel': 1}
+ 310 |  0(0)  0   62   35  124 0 2 4 500 |  9  9 8 500 {'gunner': 1}
+ 320 |  0(0)  0   62   73  124 0 2 4 500 |  9  9 9 500 {'gunner': 1}
+ 330 |  0(0)  0   62  113  124 0 2 4 500 |  9  9 9 500 {'gunner': 2}
+ 340 |  0(0)  0   62  146  124 0 2 4 500 |  9  9 9 500 {'gunner': 2, 'sentinel': 1}
+ 350 |  0(0)  0   62  179  124 0 2 4 500 |  8  8 9 500 {'gunner': 1, 'sentinel': 1}
+ 360 |  0(0)  0   62  201  124 0 2 4 500 |  8  8 10 500 {'gunner': 1}
+ 370 |  0(0)  0   62  135  124 0 2 5 500 |  9  9 9 500 {'gunner': 1}
+ 380 |  0(0)  0   62  164  124 0 2 4 500 |  9  9 10 500 {'gunner': 1}
+ 390 |  0(0)  0   62  174  124 0 2 4 500 |  9  9 10 500 {'gunner': 2}
+ 400 |  0(0)  0   62  194  124 0 2 4 500 |  9  9 10 500 {'gunner': 2, 'sentinel': 1}
+ 410 |  0(0)  0   62  220  124 0 2 4 500 |  9  9 9 500 {'gunner': 3, 'sentinel': 1}
+ 420 |  0(0)  0   62  260  124 0 2 4 500 |  9  9 8 500 {'gunner': 3, 'sentinel': 1}
+ 430 |  0(0)  0   62  284  124 0 2 4 500 |  9 11 8 500 {'gunner': 5, 'sentinel': 1}
+ 440 |  0(0)  0   62  304  124 0 2 4 500 | 11 11 7 500 {'gunner': 3, 'sentinel': 1}
+ 450 |  0(0)  0   62  321  124 0 2 4 500 | 10 10 7 500 {'gunner': 2, 'sentinel': 1}
+ 460 |  0(0)  0   62  348  124 0 2 4 500 | 10 10 7 500 {'gunner': 2, 'sentinel': 1}
+ 470 |  0(0)  0   62  286  124 1 2 5 500 | 10 10 7 500 {'gunner': 2, 'sentinel': 2}
+ 480 |  1(0)  1   62  261  124 1 2 5 500 | 10 10 7 500 {'gunner': 2, 'sentinel': 1}
+ 490 |  1(0)  1   62  277  124 1 2 5 500 | 10 10 7 500 {'gunner': 3, 'sentinel': 1}
+ 500 |  1(0)  1   62  337  124 1 2 5 500 | 10 10 7 500 {'gunner': 3, 'sentinel': 2}
+ 510 |  1(0)  1   62  377  124 1 2 5 500 | 10 10 7 500 {'gunner': 3, 'sentinel': 3}
+ 520 |  1(0)  1   62  437  124 1 2 5 500 | 10 10 7 500 {'gunner': 3, 'sentinel': 3}
+ 530 |  1(0)  1   62  477  124 1 2 5 500 | 10 10 7 500 {'gunner': 3, 'sentinel': 3}
+ 540 |  1(0)  1   62  537  124 1 2 5 500 | 10 10 8 500 {'gunner': 3, 'sentinel': 3}
+ 550 |  1(0)  1   62  577  124 1 2 5 500 | 10 10 9 500 {'gunner': 3, 'sentinel': 4}
+ 560 |  1(0)  1   62  637  124 1 2 5 500 | 10 10 9 500 {'gunner': 3, 'sentinel': 4}
+ 570 |  1(0)  1   62  677  124 1 2 5 500 | 10 10 9 500 {'gunner': 3, 'sentinel': 5}
+ 580 |  1(0)  1   62  737  124 1 2 5 500 | 10 10 9 500 {'gunner': 3, 'sentinel': 5}
+ 590 |  1(0)  1   62  777  124 1 2 5 500 | 10 10 9 500 {'gunner': 3, 'sentinel': 5}
+ 600 |  1(0)  1   62  837  124 1 2 5 500 | 10 10 10 500 {'gunner': 3, 'sentinel': 5}
+ 610 |  1(0)  1   62  877  124 1 2 5 500 | 10 10 10 500 {'gunner': 3, 'sentinel': 5}
+ 620 |  1(0)  1   62  937  124 1 2 5 500 | 10 10 11 500 {'gunner': 3, 'sentinel': 5}
+ 630 |  1(0)  1   62  977  124 1 2 5 500 | 10 10 11 500 {'gunner': 3, 'sentinel': 5}
+ 640 |  1(0)  1   62 1037  124 1 2 5 500 | 10 10 12 500 {'gunner': 3, 'sentinel': 5}
+ 650 |  1(0)  1   62 1077  124 1 2 5 500 | 10 10 12 500 {'gunner': 3, 'sentinel': 5}
+ 660 |  1(0)  1   62 1137  124 1 2 5 500 | 10 10 13 500 {'gunner': 3, 'sentinel': 5}
+ 670 |  1(0)  1   62 1177  124 1 2 5 500 | 10 10 13 500 {'gunner': 3, 'sentinel': 5}
+ 680 |  1(0)  1   62 1237  124 1 2 5 500 | 10 10 14 500 {'gunner': 3, 'sentinel': 5}
+ 690 |  1(0)  1   62 1277  124 1 2 5 500 | 10 10 14 500 {'gunner': 3, 'sentinel': 5}
+ 700 |  1(0)  1   62 1337  124 1 2 5 500 | 10 10 15 500 {'gunner': 3, 'sentinel': 5}
+ 710 |  1(0)  1   62 1377  124 1 2 5 500 | 10 10 15 500 {'gunner': 3, 'sentinel': 5}
+ 720 |  1(0)  1   62 1437  124 1 2 5 500 | 10 10 16 500 {'gunner': 3, 'sentinel': 5}
+ 730 |  1(0)  1   62 1477  124 1 2 5 500 | 10 10 16 500 {'gunner': 3, 'sentinel': 5}
+ 740 |  1(0)  1   62 1537  124 1 2 5 500 | 10 10 17 500 {'gunner': 3, 'sentinel': 5}
+ 750 |  1(0)  1   62 1577  124 1 2 5 500 | 10 10 17 500 {'gunner': 3, 'sentinel': 5}
+ 760 |  1(0)  1   62 1637  124 1 2 5 500 | 10 10 18 500 {'gunner': 3, 'sentinel': 5}
+ 770 |  1(0)  1   62 1677  124 1 2 5 500 | 10 10 18 500 {'gunner': 3, 'sentinel': 5}
+ 780 |  1(0)  1   62 1737  124 1 2 5 500 | 10 10 18 500 {'gunner': 3, 'sentinel': 5}
+ 790 |  1(0)  1   62 1777  124 1 2 5 500 | 10 10 19 500 {'gunner': 3, 'sentinel': 5}
+ 800 |  1(0)  1   62 1837  124 1 2 5 500 | 10 10 19 500 {'gunner': 3, 'sentinel': 5}
+ 810 |  1(0)  1   62 1877  124 1 2 5 500 | 10 10 20 500 {'gunner': 3, 'sentinel': 5}
+ 820 |  1(0)  1   62 1937  124 1 2 5 500 | 10 10 20 500 {'gunner': 3, 'sentinel': 5}
+ 830 |  1(0)  1   62 1977  124 1 2 5 500 | 10 10 20 500 {'gunner': 3, 'sentinel': 5}
+ 840 |  1(0)  1   62 2037  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 5}
+ 850 |  1(0)  1   62 2077  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 860 |  1(0)  1   62 2137  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 870 |  1(0)  1   62 2177  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 880 |  1(0)  1   62 2237  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 890 |  1(0)  1   62 2277  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 900 |  1(0)  1   62 2337  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 910 |  1(0)  1   62 2377  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 920 |  1(0)  1   62 2437  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 6}
+ 930 |  1(0)  1   62 2477  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 940 |  1(0)  1   62 2537  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 950 |  1(0)  1   62 2577  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 960 |  1(0)  1   62 2637  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 970 |  1(0)  1   62 2677  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 980 |  1(0)  1   62 2737  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 7}
+ 990 |  1(0)  1   62 2777  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 8}
+ 999 |  1(0)  1   62 2827  124 1 2 5 500 | 10 10 21 500 {'gunner': 3, 'sentinel': 8}
+
+timeline
+r17   THEM places conveyor at (9,16) core+6,3 d5 beside ours | THEM places conveyor at (10,16) core+7,3 d6 beside ours
+r18   THEM places conveyor at (11,16) core+8,3 d7 | THEM places conveyor at (12,16) core+9,3 d8 | THEM places conveyor at (12,15) core+9,2 d8
+r23   THEM places harvester at (8,16) core+5,3 d4 beside ours
+r28   THEM places gunner at (6,16) core+3,3 d2 beside ours
+r30   US places gunner at (6,15) core+3,2
+r31   US gunner shots on their gunner x1
+r32   THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r33   THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r34   THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r35   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r36   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r37   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r38   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | THEM places gunner at (11,17) core+8,4 d7 | US gunner shots on their gunner x1
+r39   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r40   THEM e1 heals their gunner at (6,16) | THEM e3 heals their gunner at (6,16) | US gunner shots on their gunner x1 | THEM gunner shots on our conveyor x2
+r41   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1 | THEM gunner shots on our conveyor x2 | STORE cls 0 -> 1 | STORE alert (8,17) responder #7
+r42   THEM e1 heals their gunner at (6,16) | US loses conveyor at (7,15) core+4,2 d3 by ['gunner'] | US loses conveyor at (8,17) core+5,4 d4 by ['gunner'] | US gunner shots on their gunner x1 | STORE alert (7,15) responder #7
+r43   THEM e1 heals their gunner at (6,16) | US gunner shots on their gunner x1 | THEM gunner shots on our conveyor x1 | STORE cls 1 -> 2
+r44   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1 | THEM gunner shots on our conveyor x1 | STORE alert (8,14) responder #7
+r45   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US loses conveyor at (8,14) core+5,1 d4 by ['gunner'] | US gunner shots on their gunner x1
+r46   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r47   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1 | THEM gunner shots on our gunner x1
+r48   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1 | REPORT #0 R_REOPEN (9,15) status 0
+r49   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1 | REPORT #2 R_REOPEN (9,15) status 0
+r50   THEM e1 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r51   THEM e1 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r52   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r53   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r54   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r55   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | US gunner shots on their gunner x1
+r56   THEM e1 heals their gunner at (6,16) | THEM e2 heals their gunner at (6,16) | THEM gunner shots on our gunner x1
+r57   THEM gunner shots on our gunner x1
+r58   THEM e1 at (7,15) hits gunner(ours) at (6,15) core+3,2 d2 | US loses gunner at (6,15) core+3,2 d2 by ['builder', 'gunner'] | THEM gunner shots on our conveyor x1
+r59   THEM gunner shots on our conveyor x1 | STORE alert (6,14) responder #7
+r60   THEM places gunner at (7,13) core+4,0 d3 beside ours | THEM e2 at (5,14) hits conveyor(ours) at (6,14) core+3,1 d2 | US loses conveyor at (6,14) core+3,1 d2 by ['builder', 'gunner']
+r61   THEM e4 at (1,2) hits conveyor(ours) at (0,2) core+-3,-11 d11 | THEM gunner shots on our conveyor x1
+r62   US u2(#1) heals conveyor at (0,2) | THEM gunner shots on our conveyor x1 | STORE alert (7,14) responder #7
+r63   US loses conveyor at (7,14) core+4,1 d3 by ['gunner'] | REPORT #1 R_THREAT (0,2) status 1
+r64   THEM gunner shots on our conveyor x1 | STORE alert (0,2) responder #1 | REPORT #3 R_THREAT (0,2) status 1
+r66   THEM gunner shots on our harvester x1 | REPORT #0 R_THREAT (0,2) status 1
+r67   THEM e6 at (0,1) hits conveyor(ours) at (0,2) core+-3,-11 d11
+r69   US loses conveyor at (0,2) core+-3,-11 d11 by ['builder'] | THEM gunner shots on our harvester x1
+r70   THEM places barrier at (0,2) core+-3,-11 d11 beside ours | THEM gunner shots on our harvester x1
+r71   THEM gunner shots on our harvester x1
+r72   US loses harvester at (9,15) core+6,2 d5 by ['gunner']
+r74   US places spike at (6,12) core+3,-1
+r75   US spike shots on their gunner x1
+r77   US places spike at (5,15) core+2,2
+r78   US spike shots on their gunner x1
+r79   US spike shots on their gunner x1
+r82   THEM loses gunner at (6,16) | US spike shots on their gunner x1
+r83   THEM loses gunner at (7,13) | US spike shots on their gunner x1
+r84   REPORT #1 R_THREAT (0,2) status 0
+r88   US u1(#0) heals conveyor at (2,7)
+r90   REPORT #0 R_THREAT (0,2) status 0
+r91   US u1(#0) heals conveyor at (2,7) | REPORT #3 R_THREAT (0,2) status 0
+r92   STORE alert (7,16) responder #7
+r96   REPORT #0 R_THREAT (0,2) status 2
+r98   US u2(#1) heals conveyor at (7,16)
+r99   US u2(#1) heals conveyor at (7,16)
+r102  THEM places gunner at (9,15) core+6,2 d5 beside ours
+r103  US places spike at (8,14) core+5,1 | THEM gunner shots on our conveyor x1
+r104  THEM places gunner at (8,17) core+5,4 d4 beside ours | US u4(#3) heals conveyor at (8,15) | US spike shots on their gunner x1 | THEM gunner shots on our conveyor x1
+r105  US u4(#3) heals conveyor at (8,15) | THEM builder e1 dies at (5,13) (damaged) | THEM gunner shots on our conveyor x2
+r106  THEM e2 heals their gunner at (9,15) | US u4(#3) heals conveyor at (8,15) | THEM gunner shots on our conveyor x2
+r107  THEM e2 heals their gunner at (9,15) | US u4(#3) heals conveyor at (8,15) | US loses conveyor at (7,16) core+4,3 d3 by ['gunner'] | THEM gunner shots on our conveyor x1
+r108  US places spike at (7,16) core+4,3 | US spike shots on their gunner x1 | THEM gunner shots on our conveyor x1
+r109  US u4(#3) heals conveyor at (8,15) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | THEM gunner shots on our conveyor x1
+r110  THEM e2 heals their gunner at (9,15) | US u4(#3) heals conveyor at (8,15) | THEM gunner shots on our conveyor x1
+r111  THEM e2 heals their gunner at (9,15) | US u4(#3) heals conveyor at (8,15) | THEM gunner shots on our conveyor x1
+r112  US builder u2(#1) dies at (8,15) (damaged) | US spike shots on their gunner x1 | THEM gunner shots on our conveyor x1
+r113  US u3(#2) hits their conveyor at (9,16) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | THEM gunner shots on our conveyor x1
+r114  US u3(#2) hits their conveyor at (9,16) | THEM gunner shots on our conveyor x1 | STORE alert (8,15) responder #7
+r115  THEM e2 heals their gunner at (8,17) | US u3(#2) hits their conveyor at (9,16) | US loses conveyor at (8,15) core+5,2 d4 by ['gunner']
+r116  THEM e2 heals their gunner at (8,17) | US u3(#2) hits their conveyor at (9,16) | THEM loses gunner at (9,15) | US spike shots on their gunner x1
+r117  US u3(#2) hits their conveyor at (9,16) | THEM loses harvester at (8,16) | THEM loses gunner at (8,17) | US spike shots on their gunner x1 | US spike shots on their harvester x1
+r118  THEM places harvester at (8,16) core+5,3 d4 beside ours | US u3(#2) hits their conveyor at (9,16)
+r119  US u3(#2) hits their conveyor at (9,16)
+r120  US u3(#2) hits their conveyor at (9,16)
+r121  US u3(#2) hits their conveyor at (9,16) | US spike shots on their harvester x1
+r122  US u3(#2) hits their conveyor at (9,16)
+r123  US u3(#2) hits their conveyor at (9,16)
+r124  US u3(#2) hits their conveyor at (9,16)
+r125  US u3(#2) hits their conveyor at (9,16) | US spike shots on their harvester x1
+r126  US u3(#2) hits their conveyor at (9,16)
+r127  US u3(#2) hits their conveyor at (9,16)
+r128  US u3(#2) hits their conveyor at (9,16)
+r129  US u3(#2) hits their conveyor at (9,16) | US spike shots on their harvester x1
+r130  THEM loses conveyor at (9,16)
+r133  US spike shots on their harvester x1
+r134  THEM places conveyor at (9,16) core+6,3 d5
+r135  US u3(#2) hits their harvester at (8,16)
+r136  US u3(#2) hits their harvester at (8,16)
+r137  US u1(#0) hits their harvester at (8,16) | US u3(#2) hits their harvester at (8,16) | THEM loses harvester at (8,16) | US spike shots on their harvester x1
+r138  REPORT #0 R_REOPEN (8,16) status 0
+r139  REPORT #2 R_REOPEN (8,16) status 0
+r142  THEM places harvester at (8,16) core+5,3 d4 beside ours | US spike shots on their harvester x1
+r143  US u3(#2) hits their harvester at (8,16)
+r144  US u3(#2) hits their harvester at (8,16)
+r145  US u3(#2) hits their harvester at (8,16)
+r146  US u3(#2) hits their harvester at (8,16) | US spike shots on their harvester x1
+r147  US u3(#2) hits their harvester at (8,16)
+r148  US u3(#2) hits their harvester at (8,16)
+r149  US u3(#2) hits their harvester at (8,16)
+r150  US u1(#0) hits their harvester at (8,16) | US u3(#2) hits their harvester at (8,16) | THEM loses harvester at (8,16) | US spike shots on their harvester x1
+r151  REPORT #3 R_REOPEN (8,16) status 0
+r174  THEM places harvester at (8,16) core+5,3 d4 beside ours | US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r175  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r176  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r177  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r178  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r179  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r180  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r181  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r182  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16) | THEM loses harvester at (8,16) | US spike shots on their harvester x1
+r183  THEM places harvester at (8,16) core+5,3 d4 beside ours | US u4(#3) hits their harvester at (8,16)
+r184  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r185  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r186  US u1(#0) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r187  US u1(#0) hits their harvester at (8,16) | THEM loses harvester at (8,16)
+r191  THEM places harvester at (8,16) core+5,3 d4 beside ours | US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r192  US u4(#3) hits their harvester at (8,16)
+r193  US u4(#3) hits their harvester at (8,16)
+r194  US u4(#3) hits their harvester at (8,16)
+r195  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r196  US u4(#3) hits their harvester at (8,16)
+r197  US u4(#3) hits their harvester at (8,16)
+r198  US u4(#3) hits their harvester at (8,16)
+r199  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r200  US u4(#3) hits their harvester at (8,16) | THEM places sentinel at (6,16) core+3,3 d2 beside ours
+r201  US u4(#3) hits their harvester at (8,16) | US spike shots on their sentinel x1
+r202  US u4(#3) hits their harvester at (8,16)
+r203  US u4(#3) hits their harvester at (8,16) | THEM loses harvester at (8,16) | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r204  THEM places harvester at (8,16) core+5,3 d4 beside ours | US u4(#3) hits their harvester at (8,16)
+r205  US u4(#3) hits their harvester at (8,16) | US spike shots on their sentinel x1
+r206  US u4(#3) hits their harvester at (8,16)
+r207  US u4(#3) hits their harvester at (8,16) | THEM loses sentinel at (6,16) | THEM builder e2 dies at (7,17) (damaged) | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r208  US u4(#3) hits their harvester at (8,16)
+r209  US u4(#3) hits their harvester at (8,16) | THEM places gunner at (2,12) core+-1,-1 d1 beside ours
+r210  US u4(#3) hits their harvester at (8,16)
+r211  THEM loses harvester at (8,16) | US spike shots on their harvester x1
+r216  US places spike at (3,12) core+0,-1
+r217  US spike shots on their gunner x1
+r221  THEM builder e7 dies at (2,13) (damaged) | US spike shots on their gunner x1
+r225  THEM loses gunner at (2,12) | US spike shots on their gunner x1
+r228  US builder u1(#0) dies at (7,13)
+r236  THEM e4 at (8,16) hits conveyor(ours) at (8,15) core+5,2 d4
+r237  STORE alert (8,15) responder #1
+r238  US u5(#1) heals conveyor at (8,15)
+r239  US u5(#1) heals conveyor at (8,15) | THEM e9 at (8,17) hits conveyor(ours) at (7,17) core+4,4 d3
+r240  US u5(#1) heals conveyor at (8,15)
+r241  US u5(#1) heals conveyor at (8,15) | STORE alert (7,17) responder #3
+r242  US u5(#1) heals conveyor at (8,15)
+r243  US u5(#1) heals conveyor at (8,15)
+r244  US u4(#3) heals conveyor at (7,17) | US u5(#1) heals conveyor at (8,15)
+r245  US u4(#3) heals conveyor at (7,17) | US u5(#1) heals conveyor at (8,15)
+r246  US u4(#3) heals conveyor at (7,17) | US u5(#1) heals conveyor at (8,15)
+r247  US u4(#3) heals conveyor at (7,17) | THEM builder e4 dies at (8,16) (damaged) | US u5(#1) heals conveyor at (8,15) | THEM places gunner at (8,16) core+5,3 d4 beside ours
+r248  US u4(#3) heals conveyor at (7,17) | THEM e8 at (9,16) hits harvester(ours) at (9,15) core+6,2 d5
+r249  US u4(#3) heals conveyor at (7,17) | STORE alert (9,15) responder #2
+r250  US u4(#3) heals conveyor at (7,17)
+r251  US u4(#3) heals conveyor at (7,17) | THEM builder e9 dies at (8,17) (damaged) | US spike shots on their gunner x1
+r252  REPORT #1 R_THREAT (7,17) status 2
+r255  US spike shots on their gunner x1
+r257  US u3(#2) heals harvester at (9,15)
+r258  US u3(#2) heals harvester at (9,15)
+r259  US u3(#2) heals harvester at (9,15) | THEM loses gunner at (8,16) | US spike shots on their gunner x1
+r260  US u3(#2) heals harvester at (9,15)
+r261  US u3(#2) heals harvester at (9,15)
+r262  US u3(#2) heals harvester at (9,15)
+r263  US u3(#2) heals harvester at (9,15)
+r264  US u3(#2) heals harvester at (9,15)
+r265  US u3(#2) heals harvester at (9,15)
+r266  US u3(#2) heals harvester at (9,15)
+r267  US u3(#2) heals harvester at (9,15)
+r268  US u3(#2) heals harvester at (9,15)
+r269  US u3(#2) heals harvester at (9,15)
+r270  US u3(#2) heals harvester at (9,15)
+r271  US u3(#2) heals harvester at (9,15)
+r272  US u3(#2) heals harvester at (9,15)
+r273  US u3(#2) heals harvester at (9,15)
+r274  US u3(#2) heals harvester at (9,15)
+r275  US u3(#2) heals harvester at (9,15)
+r276  US u3(#2) heals harvester at (9,15)
+r277  US u3(#2) heals harvester at (9,15)
+r278  US u3(#2) heals harvester at (9,15)
+r279  US u3(#2) heals harvester at (9,15)
+r280  US u3(#2) heals harvester at (9,15)
+r281  US u3(#2) heals harvester at (9,15) | THEM sentinel shots on our harvester x1
+r282  US u3(#2) heals harvester at (9,15)
+r283  US u3(#2) heals harvester at (9,15) | US loses harvester at (9,15) core+6,2 d5 by ['builder', 'sentinel'] | THEM sentinel shots on our harvester x1
+r284  US rebuilds harvester at (9,15) 1 rounds after its loss by ['u3(#2)'] | THEM e12 at (8,16) hits conveyor(ours) at (8,15) core+5,2 d4
+r285  US u3(#2) heals harvester at (9,15) | THEM sentinel shots on our harvester x1 | STORE alert (8,15) responder #2
+r287  US u3(#2) heals conveyor at (8,15) | US loses harvester at (9,15) core+6,2 d5 by ['builder', 'sentinel'] | THEM sentinel shots on our harvester x1
+r288  US u3(#2) heals conveyor at (8,15)
+r289  US u3(#2) heals conveyor at (8,15)
+r290  US u3(#2) heals conveyor at (8,15)
+r291  US u3(#2) heals conveyor at (8,15)
+r292  US u3(#2) heals conveyor at (8,15)
+r293  US u3(#2) heals conveyor at (8,15)
+r294  US u3(#2) heals conveyor at (8,15)
+r295  US u3(#2) heals conveyor at (8,15) | THEM builder e12 dies at (8,16) (damaged) | THEM places gunner at (9,17) core+6,4 d5
+r296  THEM gunner shots on our conveyor x1
+r297  THEM gunner shots on our conveyor x1
+r298  THEM gunner shots on our conveyor x1
+r299  US u5(#1) heals conveyor at (7,15) | THEM gunner shots on our conveyor x1
+r300  THEM gunner shots on our conveyor x1
+r301  THEM places gunner at (9,15) core+6,2 d5 beside ours | THEM gunner shots on our harvester x1
+r302  THEM e13 at (9,16) hits harvester(ours) at (8,16) core+5,3 d4 | US spike shots on their gunner x1 | THEM gunner shots on our harvester x2
+r303  US places gunner at (8,17) core+5,4 | US loses harvester at (8,16) core+5,3 d4 by ['builder', 'gunner'] | THEM gunner shots on our conveyor x1 | STORE alert (8,16) responder #7
+r304  THEM places harvester at (8,16) core+5,3 d4 beside ours | US gunner shots on their gunner x1
+r305  THEM e13 heals their gunner at (9,15) | US gunner shots on their gunner x1 | US spike shots on their harvester x1 | THEM gunner shots on our gunner x1
+r306  US u5(#1) heals conveyor at (7,15) | THEM e13 heals their gunner at (9,15) | US gunner shots on their gunner x1 | US spike shots on their gunner x1 | THEM gunner shots on our gunner x1
+r307  US u5(#1) heals conveyor at (7,15) | THEM e13 heals their gunner at (9,15) | THEM loses gunner at (9,17) | THEM gunner shots on our gunner x1
+r308  US loses gunner at (8,17) core+5,4 d4 by ['gunner'] | US u5(#1) heals conveyor at (7,15) | THEM e13 heals their gunner at (9,15)
+r309  US u5(#1) heals conveyor at (7,15) | THEM loses gunner at (9,15) | US spike shots on their harvester x1
+r310  US u5(#1) heals conveyor at (7,15)
+r313  US u4(#3) heals conveyor at (7,15) | US spike shots on their harvester x1
+r314  US u4(#3) heals conveyor at (7,15)
+r317  US spike shots on their harvester x1
+r321  THEM places gunner at (8,17) core+5,4 d4 beside ours | US spike shots on their harvester x1
+r322  THEM gunner shots on our conveyor x1
+r323  THEM gunner shots on our conveyor x1 | STORE alert (7,17) responder #7
+r324  US loses conveyor at (7,17) core+4,4 d3 by ['gunner']
+r325  US spike shots on their gunner x1 | US spike shots on their harvester x1
+r329  US spike shots on their gunner x1 | US spike shots on their harvester x1
+r330  THEM e13 heals their gunner at (8,17)
+r331  THEM e13 heals their gunner at (8,17)
+r332  THEM places sentinel at (9,15) core+6,2 d5 beside ours | THEM e13 heals their gunner at (8,17)
+r333  THEM e13 heals their gunner at (8,17) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r334  THEM e13 heals their gunner at (8,17)
+r335  THEM e13 heals their gunner at (8,17)
+r336  THEM e13 heals their gunner at (8,17)
+r337  THEM loses harvester at (8,16) | THEM places harvester at (8,16) core+5,3 d4 beside ours | THEM e13 heals their gunner at (8,17) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r338  THEM e13 heals their gunner at (8,17)
+r339  THEM e13 heals their gunner at (8,17) | REPORT #1 R_REOPEN (8,16) status 0
+r340  THEM e11 heals their sentinel at (9,15) | THEM e13 heals their gunner at (8,17)
+r341  THEM e11 heals their sentinel at (9,15) | THEM e13 heals their gunner at (8,17) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r342  THEM e11 heals their sentinel at (9,15) | THEM e13 heals their gunner at (8,17)
+r343  THEM e11 heals their sentinel at (9,15) | THEM e13 heals their gunner at (8,17)
+r345  THEM e13 heals their sentinel at (9,15) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r346  THEM e13 heals their sentinel at (9,15)
+r347  THEM e13 heals their sentinel at (9,15)
+r348  THEM e13 heals their sentinel at (9,15)
+r349  THEM loses harvester at (8,16) | THEM loses gunner at (8,17) | THEM e13 heals their sentinel at (9,15) | US spike shots on their gunner x1 | US spike shots on their harvester x1 | US spike shots on their sentinel x1
+r350  REPORT #4 R_REOPEN (8,16) status 0
+r352  THEM e6 at (8,16) hits conveyor(ours) at (8,15) core+5,2 d4
+r353  US u3(#2) heals conveyor at (8,15) | US spike shots on their sentinel x1 | STORE alert (8,15) responder #2
+r354  US u3(#2) heals conveyor at (8,15)
+r355  US u3(#2) heals conveyor at (8,15)
+r356  US u3(#2) heals conveyor at (8,15)
+r357  US u3(#2) heals conveyor at (8,15) | THEM loses sentinel at (9,15) | US spike shots on their sentinel x1
+r358  US u3(#2) heals conveyor at (8,15)
+r359  US u3(#2) heals conveyor at (8,15)
+r360  US u3(#2) heals conveyor at (8,15)
+r361  US u3(#2) heals conveyor at (8,15)
+r362  US u3(#2) heals conveyor at (8,15)
+r363  US u3(#2) heals conveyor at (8,15)
+r364  US u3(#2) heals conveyor at (8,15)
+r365  US u3(#2) heals conveyor at (8,15) | THEM builder e6 dies at (8,16) (damaged) | THEM places harvester at (8,16) core+5,3 d4 beside ours
+r366  US u3(#2) heals conveyor at (8,15)
+r367  THEM e13 at (9,15) hits conveyor(ours) at (8,15) core+5,2 d4
+r368  US u3(#2) heals conveyor at (8,15) | THEM builder e11 dies at (4,15) (damaged)
+r369  US spike shots on their harvester x1
+r373  US spike shots on their harvester x1
+r375  US u4(#3) hits their harvester at (8,16)
+r376  US u3(#2) heals conveyor at (8,15) | US u4(#3) hits their harvester at (8,16)
+r377  US u3(#2) heals conveyor at (8,15) | THEM loses harvester at (8,16)
+r378  US u3(#2) heals conveyor at (8,15) | US builder u6(#4) dies at (3,11)
+r379  US u3(#2) heals conveyor at (8,15)
+r380  US u3(#2) heals conveyor at (8,15) | THEM places harvester at (8,16) core+5,3 d4 beside ours
+r381  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r382  US u4(#3) hits their harvester at (8,16)
+r383  US u4(#3) hits their harvester at (8,16)
+r384  US u4(#3) hits their harvester at (8,16)
+r385  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r386  US u4(#3) hits their harvester at (8,16)
+r387  US u4(#3) hits their harvester at (8,16)
+r388  US u4(#3) hits their harvester at (8,16) | THEM places gunner at (10,17) core+7,4 d6
+r389  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r390  US u4(#3) hits their harvester at (8,16)
+r391  US u4(#3) hits their harvester at (8,16)
+r392  US u4(#3) hits their harvester at (8,16)
+r393  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r394  US u4(#3) hits their harvester at (8,16)
+r395  US u4(#3) hits their harvester at (8,16) | THEM places sentinel at (12,17) core+9,4 d8
+r396  US u4(#3) hits their harvester at (8,16)
+r397  US u4(#3) hits their harvester at (8,16) | THEM loses harvester at (8,16) | THEM places harvester at (8,16) core+5,3 d4 beside ours | US spike shots on their harvester x1
+r398  US u4(#3) hits their harvester at (8,16)
+r399  US u4(#3) hits their harvester at (8,16)
+r400  US u4(#3) hits their harvester at (8,16)
+r401  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r402  US u3(#2) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r403  US u3(#2) hits their harvester at (8,16) | US u4(#3) hits their harvester at (8,16)
+r404  THEM loses harvester at (8,16)
+r406  THEM builder e13 dies at (9,15) (damaged)
+r407  US u3(#2) heals conveyor at (7,15)
+r408  US u3(#2) heals conveyor at (7,15) | THEM places harvester at (8,16) core+5,3 d4 beside ours
+r409  THEM places gunner at (9,15) core+6,2 d5 beside ours
+r410  US spike shots on their gunner x1
+r411  THEM e5 heals their gunner at (9,15) | THEM e14 heals their gunner at (9,15)
+r412  US spike shots on their harvester x1
+r414  THEM builder e5 dies at (7,15) (damaged) | THEM e14 heals their gunner at (9,15) | US spike shots on their gunner x1
+r415  THEM e14 heals their gunner at (9,15)
+r416  US spike shots on their harvester x1
+r418  THEM e14 heals their gunner at (9,15) | US spike shots on their gunner x1
+r419  THEM e14 heals their gunner at (9,15)
+r420  US spike shots on their harvester x1
+r422  THEM e14 heals their gunner at (9,15) | US spike shots on their gunner x1
+r423  US u4(#3) hits their harvester at (8,16)
+r424  US u4(#3) hits their harvester at (8,16) | US spike shots on their harvester x1
+r425  THEM loses harvester at (8,16)
+r426  THEM loses gunner at (9,15) | THEM places gunner at (9,15) core+6,2 d5 beside ours | US spike shots on their gunner x1
+r428  THEM places gunner at (9,17) core+6,4 d5 | THEM places gunner at (7,17) core+4,4 d3 beside ours
+r430  THEM places harvester at (8,16) core+5,3 d4 beside ours | US spike shots on their gunner x1
+r431  THEM e14 heals their gunner at (9,15) | US u7(#0) hits their harvester at (8,16)
+r432  THEM e14 heals their gunner at (9,15) | THEM e16 heals their gunner at (7,17) | US u7(#0) hits their harvester at (8,16) | US spike shots on their gunner x1 | US spike shots on their harvester x1
+r433  THEM e16 heals their gunner at (7,17) | US u7(#0) hits their harvester at (8,16)
+r434  US u7(#0) hits their harvester at (8,16) | US spike shots on their gunner x1
+r435  THEM loses gunner at (9,17) | US u7(#0) hits their harvester at (8,16)
+r436  US u7(#0) hits their harvester at (8,16) | US spike shots on their gunner x1 | US spike shots on their harvester x1
+r437  US u7(#0) hits their harvester at (8,16)
+r438  THEM loses gunner at (9,15) | THEM e16 heals their gunner at (7,17) | US u7(#0) hits their harvester at (8,16) | US spike shots on their gunner x1
+r439  THEM e16 heals their gunner at (7,17) | US u7(#0) hits their harvester at (8,16)
+r440  THEM builder e16 dies at (8,17) (damaged) | THEM e14 at (9,15) hits conveyor(ours) at (8,15) core+5,2 d4 | US u7(#0) hits their harvester at (8,16) | US spike shots on their gunner x1 | US spike shots on their harvester x1
+r441  US u4(#3) heals conveyor at (8,15) | US u7(#0) hits their harvester at (8,16) | STORE alert (8,15) responder #0
+r442  US u4(#3) heals conveyor at (8,15)
+r443  US u4(#3) heals conveyor at (8,15)
+r444  US u4(#3) heals conveyor at (8,15) | THEM loses harvester at (8,16) | THEM loses gunner at (7,17) | US spike shots on their gunner x1 | US spike shots on their harvester x1
+r445  US u4(#3) heals conveyor at (8,15) | US u7(#0) heals conveyor at (8,15)
+r446  US u7(#0) heals conveyor at (8,15)
+r447  US u7(#0) heals conveyor at (8,15)
+r448  US u7(#0) heals conveyor at (8,15)
+r449  US u7(#0) heals conveyor at (8,15)
+r450  US u7(#0) heals conveyor at (8,15)
+r451  US u7(#0) heals conveyor at (8,15)
+r452  US u7(#0) heals conveyor at (8,15)
+r453  US u7(#0) heals conveyor at (8,15)
+r454  THEM builder e14 dies at (9,15) (damaged)
+r456  REPORT #0 R_REOPEN (8,16) status 0
+r462  THEM e15 at (9,15) hits conveyor(ours) at (8,15) core+5,2 d4
+r467  US u7(#0) heals conveyor at (8,15)
+r468  US u7(#0) heals conveyor at (8,15) | STORE phase 0 -> 1 squad [1, 2, 3]
+r469  THEM places sentinel at (6,16) core+3,3 d2 beside ours | THEM builder e3 dies at (6,17) (damaged) | US u7(#0) heals conveyor at (8,15) | US spike shots on their sentinel x2
+r470  US u7(#0) heals conveyor at (8,15)
+r471  US u7(#0) heals conveyor at (8,15)
+r472  US u7(#0) heals conveyor at (8,15)
+r473  THEM loses sentinel at (6,16) | US u7(#0) heals conveyor at (8,15) | US spike shots on their sentinel x2
+r474  THEM builder e15 dies at (9,15) (damaged)
+r478  US u7(#0) hits their conveyor at (9,16)
+r479  US u7(#0) hits their conveyor at (9,16)
+r480  US u7(#0) hits their conveyor at (9,16)
+r481  US u7(#0) hits their conveyor at (9,16)
+r482  US u7(#0) hits their conveyor at (9,16)
+r483  US u7(#0) hits their conveyor at (9,16)
+r484  US u7(#0) hits their conveyor at (9,16)
+r485  US u7(#0) hits their conveyor at (9,16)
+r486  THEM places gunner at (1,2) core+-2,-11 d11 beside ours | US u7(#0) hits their conveyor at (9,16)
+r487  THEM loses conveyor at (9,16)
+r562  THEM places sentinel at (9,10) core+6,-3 d5
+r846  THEM places sentinel at (9,11) core+6,-2 d5
+r930  THEM places sentinel at (12,11) core+9,-2 d8
+r989  THEM places sentinel at (11,10) core+8,-3 d7
+
+attack runs (attacker, tile, rounds, hits, target): [('e4', (8, 15), '236-247', 12, 'conveyor(ours)'), ('e9', (7, 17), '239-250', 12, 'conveyor(ours)'), ('e8', (9, 15), '248-287', 40, 'harvester(ours)'), ('e12', (8, 15), '284-294', 11, 'conveyor(ours)'), ('e13', (8, 16), '302-303', 2, 'harvester(ours)'), ('e6', (8, 15), '352-365', 14, 'conveyor(ours)'), ('e13', (8, 15), '367-377', 11, 'conveyor(ours)'), ('e14', (8, 15), '440-453', 14, 'conveyor(ours)'), ('e15', (8, 15), '462-473', 12, 'conveyor(ours)'), ('e1', (6, 15), '58-58', 1, 'gunner(ours)'), ('e2', (6, 14), '60-60', 1, 'conveyor(ours)'), ('e4', (0, 2), '61-68', 8, 'conveyor(ours)'), ('e6', (0, 2), '67-68', 2, 'conveyor(ours)')]

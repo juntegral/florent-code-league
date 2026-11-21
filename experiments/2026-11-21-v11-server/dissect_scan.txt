@@ -1,0 +1,110 @@
+games 6, refused/errors 0 []
+
+==== D1 b343145a-7d6d-4b8d-8ff2-197e6479a1fd_1 hallands seat B W core_destroyed r322 opp_version 25
+  milestones {'v_conn': 243, 'stock60': 282, 'go': 283, 'stock140': 299, 'place': 304, 'fire': 313, 'enemy_core_hit': 314, 'end': 322}
+  end: our core 500, their core 0, Ti collected us 2110 them 2760
+  builders us {50: 4, 100: 4, 150: 4, 200: 4}, them {50: 6, 100: 6, 150: 6, 200: 6} (max 6)
+  E1 first hit r62 (hit episodes 8, healed 3)
+  E2 r0-300 builder-rounds 1194, healing 350 (share 0.293), rounds >=2 healers one tile 0, rounds >=2 holders 233
+     heal rounds per builder (r0-300, before stock60, first, last): [(153, 142, 134, 299), (101, 101, 99, 199), (96, 78, 69, 299)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) [[282, 282]]
+     departure r283 cls 1 squad [0, 3] builders 4 rule 3 holders [1, 2] violation []
+  E6 {"first_enemy_gunner": null, "enemy_gunners_near_core": 0, "our_gunners_total": 0, "our_gunner_shots": 0, "our_shots_on_enemy_turret": 0, "enemy_heals_on_turret": 2, "enemy_turret_deaths": [[220, "gunner", 18, 25, 37], [220, "gunner", 20, 25, 20]]}
+  -> E1 miss (r62 outside r46-r53)
+  -> E2 hit
+  -> E3 hit
+  -> E4 hit
+  -> E5 hit
+  -> E6 undecidable (no enemy gunner within 3 of our core before PLACE)
+
+==== D2 b343145a-7d6d-4b8d-8ff2-197e6479a1fd_2 tjorn seat B L titanium_collected r999 opp_version 25
+  milestones {'v_conn': 12, 'stock60': None, 'go': None, 'stock140': None, 'place': None, 'fire': None, 'enemy_core_hit': None, 'end': 999}
+  end: our core 500, their core 500, Ti collected us 730 them 11330
+  builders us {50: 4, 100: 3, 150: 4, 200: 5}, them {50: 6, 100: 6, 150: 6, 200: 5} (max 11)
+  E1 first hit r26 (hit episodes 39, healed 14)
+  E2 r0-300 builder-rounds 1216, healing 321 (share 0.264), rounds >=2 healers one tile 0, rounds >=2 holders 0
+     heal rounds per builder (r0-300, before stock60, first, last): [(135, 135, 76, 232), (83, 83, 217, 299), (61, 61, 120, 299), (28, 28, 36, 71), (9, 9, 186, 194), (4, 4, 200, 203), (1, 1, 202, 202)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) []
+  E6 {"first_enemy_gunner": [29, 173579042, 14, 16, "gunner"], "enemy_gunners_near_core": 4, "our_gunners_placed": 1, "lost_to_turret": 1, "ammo_at_first": 40, "ammo_min": 0, "ammo_below40": 36, "our_gunners": [[30, 15, 15, 67, ["gunner"]]], "our_gunners_total": 1, "our_gunner_shots": 15, "our_shots_on_enemy_turret": 15, "enemy_heals_on_turret": 31, "enemy_turret_deaths": [[90, "gunner", 14, 16, 61], [90, "gunner", 15, 16, 10], [193, "sentinel", 14, 16, 12], [197, "gunner", 16, 15, 9], [202, "gunner", 21, 0, 17], [241, "gunner", 18, 2, 15], [242, "gunner", 19, 1, 6], [340, "gunner", 0, 5, 33], [417, "sentinel", 1, 11, 6], [419, "gunner", 2, 11, 12], [539, "gunner", 3, 12, 20], [541, "gunner", 3, 11, 20]]}
+  -> E1 hit
+  -> E2 no line on tjorn
+  -> E3 undecidable (E2 has no line on tjorn; literal: share 0.26, first hit 26, stock60 None)
+  -> E4 hit
+  -> E5 hit (no pressure round, no pressed departure)
+  -> E6 miss
+
+==== D3 b343145a-7d6d-4b8d-8ff2-197e6479a1fd_3 heimaey seat B W core_destroyed r133 opp_version 25
+  milestones {'v_conn': 15, 'stock60': 42, 'go': 43, 'stock140': 65, 'place': 109, 'fire': 118, 'enemy_core_hit': 119, 'end': 133}
+  end: our core 500, their core 0, Ti collected us 600 them 1520
+  builders us {50: 5, 100: 5}, them {50: 6, 100: 6} (max 7)
+  E1 first hit r29 (hit episodes 2, healed 2)
+  E2 r0-300 builder-rounds 621, healing 101 (share 0.163), rounds >=2 healers one tile 0, rounds >=2 holders 0
+     heal rounds per builder (r0-300, before stock60, first, last): [(100, 8, 34, 133), (1, 0, 131, 131)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) []
+     departure r43 cls 1 squad [0, 2, 3] builders 5 rule 3 holders [1] violation []
+  E6 {"first_enemy_gunner": null, "enemy_gunners_near_core": 0, "our_gunners_total": 1, "our_gunner_shots": 8, "our_shots_on_enemy_turret": 6, "enemy_heals_on_turret": 0, "enemy_turret_deaths": [[114, "gunner", 21, 8, 4], [118, "gunner", 21, 8, 3]]}
+  -> E1 hit
+  -> E2 hit
+  -> E3 miss (stock60 r42 <= r51)
+  -> E4 hit
+  -> E5 hit
+  -> E6 undecidable (no enemy gunner within 3 of our core before PLACE)
+
+==== D4 971e3f39-0834-450e-b75f-3aad5087c11d_1 hallands seat A W core_destroyed r309 opp_version 25
+  milestones {'v_conn': 164, 'stock60': 213, 'go': 214, 'stock140': 288, 'place': 289, 'fire': 298, 'enemy_core_hit': 299, 'end': 309}
+  end: our core 500, their core 0, Ti collected us 1850 them 2730
+  builders us {50: 4, 100: 4, 150: 4, 200: 4}, them {50: 6, 100: 6, 150: 6, 200: 6} (max 6)
+  E1 first hit r61 (hit episodes 8, healed 6)
+  E2 r0-300 builder-rounds 1194, healing 424 (share 0.355), rounds >=2 healers one tile 0, rounds >=2 holders 0
+     heal rounds per builder (r0-300, before stock60, first, last): [(212, 125, 64, 299), (116, 30, 183, 299), (96, 96, 67, 210)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) [[213, 213]]
+     departure r214 cls 1 squad [2, 3] builders 4 rule 3 holders [0, 1] violation []
+  E6 {"first_enemy_gunner": [129, 446574964, 1, 3, "gunner"], "enemy_gunners_near_core": 1, "our_gunners_placed": 1, "lost_to_turret": 0, "ammo_at_first": 0, "ammo_min": 0, "ammo_below40": 129, "our_gunners": [[256, 9, 4, null, null]], "our_gunners_total": 1, "our_gunner_shots": 4, "our_shots_on_enemy_turret": 3, "enemy_heals_on_turret": 0, "enemy_turret_deaths": [[146, "gunner", 1, 3, 17], [260, "gunner", 8, 3, 5]]}
+  -> E1 miss (r61 outside r46-r53)
+  -> E2 hit
+  -> E3 hit
+  -> E4 hit
+  -> E5 hit
+  -> E6 miss (not tjorn: scene only)
+
+==== D5 971e3f39-0834-450e-b75f-3aad5087c11d_2 tjorn seat A L titanium_collected r999 opp_version 25
+  milestones {'v_conn': 12, 'stock60': 278, 'go': 468, 'stock140': None, 'place': None, 'fire': None, 'enemy_core_hit': None, 'end': 999}
+  end: our core 500, their core 500, Ti collected us 1490 them 11610
+  builders us {50: 4, 100: 4, 150: 4, 200: 4}, them {50: 6, 100: 6, 150: 5, 200: 7} (max 21)
+  E1 first hit r60 (hit episodes 7, healed 5)
+  E2 r0-300 builder-rounds 1192, healing 81 (share 0.068), rounds >=2 healers one tile 0, rounds >=2 holders 26
+     heal rounds per builder (r0-300, before stock60, first, last): [(37, 21, 257, 295), (17, 16, 150, 299), (15, 15, 104, 251), (6, 6, 88, 220), (3, 3, 219, 221), (3, 3, 62, 99)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) []
+     departure r468 cls 2 squad [1, 2, 3] builders 5 rule 3 holders [0] violation []
+  E6 {"first_enemy_gunner": [28, 620918478, 6, 16, "gunner"], "enemy_gunners_near_core": 6, "our_gunners_placed": 2, "lost_to_turret": 2, "ammo_at_first": 40, "ammo_min": 0, "ammo_below40": 36, "our_gunners": [[30, 6, 15, 58, ["builder", "gunner"]], [303, 8, 17, 308, ["gunner"]]], "our_gunners_total": 2, "our_gunner_shots": 29, "our_shots_on_enemy_turret": 28, "enemy_heals_on_turret": 89, "enemy_turret_deaths": [[82, "gunner", 6, 16, 54], [83, "gunner", 7, 13, 23], [116, "gunner", 9, 15, 14], [117, "gunner", 8, 17, 13], [207, "sentinel", 6, 16, 7], [225, "gunner", 2, 12, 16], [259, "gunner", 8, 16, 12], [301, "sentinel", 14, 15, 66], [307, "gunner", 9, 17, 12], [309, "gunner", 9, 15, 8], [349, "gunner", 8, 17, 28], [357, "sentinel", 9, 15, 25]]}
+  -> E1 hit
+  -> E2 no line on tjorn
+  -> E3 undecidable (E2 has no line on tjorn; literal: share 0.07, first hit 60, stock60 278)
+  -> E4 hit
+  -> E5 hit
+  -> E6 miss
+
+==== D6 971e3f39-0834-450e-b75f-3aad5087c11d_3 heimaey seat A L titanium_collected r999 opp_version 25
+  milestones {'v_conn': 15, 'stock60': 41, 'go': 42, 'stock140': None, 'place': None, 'fire': None, 'enemy_core_hit': None, 'end': 999}
+  end: our core 498, their core 500, Ti collected us 760 them 27640
+  builders us {50: 5, 100: 5, 150: 5, 200: 6}, them {50: 6, 100: 6, 150: 6, 200: 6} (max 14)
+  E1 first hit r31 (hit episodes 46, healed 21)
+  E2 r0-300 builder-rounds 1594, healing 284 (share 0.178), rounds >=2 healers one tile 0, rounds >=2 holders 0
+     heal rounds per builder (r0-300, before stock60, first, last): [(182, 0, 67, 299), (76, 0, 63, 299), (26, 0, 165, 298)]
+  E4 ring-spike rounds 0, spawn deaths []
+  E5 pressure runs (PREP, cls!=0, stock>=60, Ti>=need) []
+     departure r42 cls 1 squad [0, 2, 3] builders 5 rule 3 holders [] violation []
+  E6 {"first_enemy_gunner": [457, 25333443, 6, 8, "sentinel"], "enemy_gunners_near_core": 7, "our_gunners_placed": 0, "lost_to_turret": 0, "ammo_at_first": 0, "ammo_min": 0, "ammo_below40": 457, "our_gunners": [], "our_gunners_total": 3, "our_gunner_shots": 50, "our_shots_on_enemy_turret": 12, "enemy_heals_on_turret": 45, "enemy_turret_deaths": [[160, "gunner", 12, 1, 8], [162, "sentinel", 7, 1, 11], [278, "gunner", 6, 10, 6], [343, "gunner", 13, 6, 18], [355, "gunner", 14, 16, 138], [365, "gunner", 9, 7, 12], [371, "gunner", 14, 5, 127], [425, "gunner", 15, 14, 191], [427, "sentinel", 8, 5, 14], [457, "gunner", 7, 0, 53], [462, "gunner", 5, 10, 9], [483, "sentinel", 6, 8, 26]]}
+  -> E1 hit
+  -> E2 hit
+  -> E3 miss (stock60 r41 <= r51)
+  -> E4 hit
+  -> E5 hit
+  -> E6 miss (not tjorn: scene only)
+
+==== reference B2 7f7483dd-2361-4e6e-8a7f-1162531b246a_5 tjorn seat A L: E6 {"first_enemy_gunner": [59, 661150349, 1, 13, "gunner"], "enemy_gunners_near_core": 16, "our_gunners_placed": 6, "lost_to_turret": 6, "ammo_at_first": 120, "ammo_min": 0, "ammo_below40": 106, "our_gunners": [[60, 1, 15, 64, ["gunner"]], [68, 1, 15, 71, ["gunner"]], [75, 1, 15, 78, ["gunner"]], [80, 1, 15, 83, ["gunner"]], [87, 1, 15, 90, ["gunner"]], [91, 0, 13, 116, ["gunner"]]], "our_gunners_total": 6, "our_gunner_shots": 35, "our_shots_on_enemy_turret": 35, "enemy_heals_on_turret": 167, "enemy_turret_deaths": [[130, "gunner", 1, 13, 71], [170, "gunner", 14, 4, 28], [183, "gunner", 6, 12, 47], [204, "sentinel", 18, 2, 3], [205, "sentinel", 5, 13, 17], [214, "sentinel", 14, 15, 8], [225, "gunner", 12, 17, 14], [275, "gunner", 12, 2, 5], [278, "gunner", 1, 2, 20], [336, "gunner", 9, 15, 9], [340, "sentinel", 5, 4, 5], [343, "gunner", 1, 2, 9]]}

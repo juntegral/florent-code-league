@@ -1,0 +1,300 @@
+D1 b343145a-7d6d-4b8d-8ff2-197e6479a1fd_1 vs Big O, map hallands, our seat B, our core (28, 28), enemy core (1, 1), result WIN by core_destroyed at r322
+milestones: {'v_conn': 243, 'stock60': 282, 'go': 283, 'stock140': 299, 'place': 304, 'fire': 313, 'enemy_core_hit': 314, 'end': 322}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  364    0 0 0 4 500 |  0  1 6 500 {}
+  20 |  0(0)  0    0  369    0 0 0 4 500 |  0  1 6 500 {}
+  30 |  0(0)  0    0  339    0 0 0 4 500 |  1  1 6 500 {}
+  40 |  2(0)  2    0  276    0 0 0 4 500 |  2  4 6 500 {}
+  50 |  2(0)  2    0  296    0 0 0 4 500 |  4  4 6 500 {}
+  60 |  4(0)  4    0  259    0 0 0 4 500 |  4  6 6 500 {}
+  70 |  4(0)  4    0  337    0 0 1 4 500 |  5  7 6 500 {}
+  80 |  4(0)  4    0  447    0 0 1 4 500 |  6  7 6 500 {}
+  90 |  3(0)  4    0  551    0 0 1 4 500 |  6  7 6 500 {}
+ 100 |  3(0)  4    0  663    0 0 1 4 500 |  8  8 6 500 {}
+ 110 |  3(0)  4    0  722    0 0 1 4 500 |  8  8 6 500 {}
+ 120 |  3(0)  4    0  767    0 0 1 4 500 |  8  8 6 500 {}
+ 130 |  3(0)  4    0  792    0 0 1 4 500 |  8  8 6 500 {}
+ 140 |  3(0)  4    0  852    0 0 1 4 500 |  8  8 6 500 {}
+ 150 |  3(0)  4    0  922    0 0 1 4 500 |  8  8 6 500 {}
+ 160 |  3(0)  4    0  982    0 0 1 4 500 |  8  8 6 500 {}
+ 170 |  3(0)  4    0 1042    0 0 1 4 500 |  8  8 6 500 {}
+ 180 |  3(0)  4    0 1082    0 0 1 4 500 |  8  9 6 500 {}
+ 190 |  3(0)  4    0 1132    0 0 1 4 500 |  9  9 6 500 {'gunner': 1}
+ 200 |  3(0)  4    0 1203    0 0 1 4 500 |  9  9 6 500 {'gunner': 3}
+ 210 |  3(0)  4    0 1283    0 0 1 4 500 |  9  9 6 500 {'gunner': 3}
+ 220 |  3(0)  4    0 1308    0 0 1 4 500 |  9  9 6 500 {'gunner': 2}
+ 230 |  3(0)  4    0 1394    0 0 1 4 500 |  9  9 5 500 {'gunner': 3}
+ 240 |  3(0)  4    0 1459    0 0 2 4 500 |  8  9 4 500 {'gunner': 3}
+ 250 |  4(1)  5    0 1510    0 0 1 4 500 |  9  9 3 500 {'gunner': 3}
+ 260 |  5(2)  6    0 1550    0 0 1 4 500 |  9  9 3 500 {'gunner': 3}
+ 270 |  5(2)  6   10 1650   20 0 1 4 500 |  8  9 2 500 {'gunner': 3}
+ 280 |  5(2)  6   50 1753   80 0 1 4 500 |  8  9 3 500 {'gunner': 3}
+ 290 |  5(2)  6   90 1857  180 1 1 4 500 |  8  9 3 500 {'gunner': 3}
+ 300 |  5(2)  6  150 1951  280 1 1 4 500 |  8  9 4 500 {'gunner': 3}
+ 310 |  5(2)  6  190 1804  380 2 1 4 500 |  8  9 4 500 {'gunner': 4}
+ 320 |  5(2)  6  135 1486  250 3 1 4 500 |  8  9 4  86 {'gunner': 6, 'sentinel': 1}
+ 322 |  5(2)  6  110 1514  220 3 1 4 500 |  0  9 4   0 {'gunner': 6, 'sentinel': 1}
+
+timeline
+r62   THEM e4 at (26,18) hits conveyor(ours) at (25,18) core+-3,-10 d10
+r63   REPORT #1 R_THREAT (25,18) status 1
+r64   STORE cls 0 -> 1 | STORE alert (25,18) responder #1
+r67   REPORT #2 R_THREAT (25,18) status 1
+r69   US u3(#2) heals conveyor at (25,18)
+r70   US u3(#2) heals conveyor at (25,18)
+r71   US u3(#2) heals conveyor at (25,18)
+r72   US u3(#2) heals conveyor at (25,18)
+r73   US u3(#2) heals conveyor at (25,18)
+r74   US u3(#2) heals conveyor at (25,18)
+r75   US u3(#2) heals conveyor at (25,18)
+r76   US u3(#2) heals conveyor at (25,18)
+r77   US u3(#2) heals conveyor at (25,18)
+r78   US u3(#2) heals conveyor at (25,18)
+r79   US u3(#2) heals conveyor at (25,18) | THEM e6 at (20,22) hits conveyor(ours) at (21,22) core+-7,-6 d7
+r80   US u3(#2) heals conveyor at (25,18)
+r81   US u3(#2) heals conveyor at (25,18)
+r82   US u3(#2) heals conveyor at (25,18)
+r83   US u3(#2) heals conveyor at (25,18)
+r84   US u3(#2) heals conveyor at (25,18)
+r85   US u3(#2) heals conveyor at (25,18)
+r86   US u3(#2) heals conveyor at (25,18)
+r87   US u3(#2) heals conveyor at (25,18)
+r88   US u3(#2) heals conveyor at (25,18) | US loses conveyor at (21,22) core+-7,-6 d7 by ['builder']
+r89   US u3(#2) heals conveyor at (25,18)
+r90   US u3(#2) heals conveyor at (25,18) | THEM places barrier at (21,22) core+-7,-6 d7 beside ours
+r91   US u3(#2) heals conveyor at (25,18)
+r92   US u3(#2) heals conveyor at (25,18)
+r93   US u3(#2) heals conveyor at (25,18)
+r94   US u3(#2) heals conveyor at (25,18) | THEM e6 at (22,23) hits conveyor(ours) at (22,22) core+-6,-6 d6
+r95   US u3(#2) heals conveyor at (25,18)
+r96   US u3(#2) heals conveyor at (25,18)
+r97   US u3(#2) heals conveyor at (25,18) | REPORT #3 R_THREAT (22,22) status 1
+r98   US u3(#2) heals conveyor at (25,18)
+r99   US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22) | STORE alert (22,22) responder #3
+r100  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r101  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r102  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r103  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r104  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r105  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r106  THEM places conveyor at (25,16) core+-3,-12 d12 beside ours | US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r107  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r108  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r109  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r110  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r111  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r112  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r113  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r114  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r115  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r116  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r117  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r118  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r119  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r120  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r121  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r122  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r123  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r124  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r125  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r126  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r127  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r128  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r129  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r130  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r131  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r132  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r133  US u3(#2) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r134  THEM places conveyor at (24,21) core+-4,-7 d7 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r135  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r136  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r137  THEM places conveyor at (22,21) core+-6,-7 d7 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r138  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r139  THEM places conveyor at (24,20) core+-4,-8 d8 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r140  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r141  THEM places conveyor at (24,19) core+-4,-9 d9 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r142  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r143  THEM places conveyor at (24,18) core+-4,-10 d10 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r144  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r145  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r146  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r147  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r148  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r149  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r150  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r151  THEM places conveyor at (24,17) core+-4,-11 d11 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r152  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r153  THEM places conveyor at (24,16) core+-4,-12 d12 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r154  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r155  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r156  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r157  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r158  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r159  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r160  THEM places conveyor at (23,21) core+-5,-7 d7 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r161  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r162  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r163  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r164  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r165  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r166  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r167  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r168  THEM places conveyor at (21,24) core+-7,-4 d7 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r169  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r170  THEM places conveyor at (21,20) core+-7,-8 d8 beside ours | THEM places conveyor at (21,23) core+-7,-5 d7 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r171  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r172  THEM places conveyor at (22,20) core+-6,-8 d8 beside ours | THEM places conveyor at (20,23) core+-8,-5 d8 | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r173  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22) | THEM places conveyor at (20,22) core+-8,-6 d8 beside ours
+r174  THEM places conveyor at (20,21) core+-8,-7 d8 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22) | THEM places conveyor at (20,20) core+-8,-8 d8 beside ours
+r175  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r176  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r177  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r178  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r179  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r180  THEM places harvester at (17,25) core+-11,-3 d11 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r181  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r182  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r183  THEM places gunner at (18,25) core+-10,-3 d10 beside ours | US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r184  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22) | THEM places conveyor at (20,24) core+-8,-4 d8 beside ours
+r185  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r186  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r187  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r188  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r189  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r190  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r191  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r192  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r193  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22) | THEM places gunner at (17,27) core+-11,-1 d11 beside ours
+r194  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r195  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r196  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r197  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r198  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r199  US u2(#1) heals conveyor at (25,18) | US u4(#3) heals conveyor at (22,22)
+r200  THEM places gunner at (20,25) core+-8,-3 d8 beside ours | US u2(#1) heals conveyor at (25,18)
+r201  US u2(#1) heals conveyor at (25,18)
+r202  US u2(#1) heals conveyor at (25,18)
+r203  US u2(#1) heals conveyor at (25,18)
+r204  US u2(#1) heals conveyor at (25,18)
+r205  US u2(#1) heals conveyor at (25,18)
+r206  US u2(#1) heals conveyor at (25,18)
+r207  US u2(#1) heals conveyor at (25,18)
+r208  US u2(#1) heals conveyor at (25,18) | US loses conveyor at (22,22) core+-6,-6 d6 by ['builder']
+r209  US u2(#1) heals conveyor at (25,18)
+r210  US u2(#1) heals conveyor at (25,18) | THEM places barrier at (22,22) core+-6,-6 d6 beside ours
+r211  US u2(#1) heals conveyor at (25,18)
+r212  US u2(#1) heals conveyor at (25,18) | THEM places gunner at (15,25) core+-13,-3 d13 beside ours | US spike shots on their conveyor x3 | US spike shots on their gunner x2
+r213  US u2(#1) heals conveyor at (25,18)
+r214  US u2(#1) heals conveyor at (25,18) | THEM e6 at (22,24) hits conveyor(ours) at (22,25) core+-6,-3 d6
+r215  US u2(#1) heals conveyor at (25,18)
+r216  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3 | US spike shots on their gunner x2
+r217  US u2(#1) heals conveyor at (25,18) | THEM places conveyor at (18,24) core+-10,-4 d10 beside ours
+r218  US u2(#1) heals conveyor at (25,18)
+r219  THEM e1 heals their gunner at (20,25) | US u2(#1) heals conveyor at (25,18)
+r220  US u2(#1) heals conveyor at (25,18) | THEM loses gunner at (20,25) | US spike shots on their conveyor x3 | US spike shots on their gunner x2 | REPORT #3 R_THREAT (22,22) status 0
+r221  US u2(#1) heals conveyor at (25,18)
+r222  US u2(#1) heals conveyor at (25,18)
+r223  US u2(#1) heals conveyor at (25,18) | US loses conveyor at (22,25) core+-6,-3 d6 by ['builder']
+r224  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3
+r225  US u2(#1) heals conveyor at (25,18) | THEM places barrier at (22,25) core+-6,-3 d6 beside ours
+r226  US u2(#1) heals conveyor at (25,18)
+r227  US u2(#1) heals conveyor at (25,18) | THEM e6 at (23,24) hits conveyor(ours) at (23,25) core+-5,-3 d5
+r228  US u2(#1) heals conveyor at (25,18) | THEM loses conveyor at (20,24) | THEM builder e3 dies at (18,25) (damaged) | US spike shots on their conveyor x3
+r229  THEM places conveyor at (20,24) core+-8,-4 d8 beside ours | US u2(#1) heals conveyor at (25,18)
+r230  US u2(#1) heals conveyor at (25,18)
+r231  US u2(#1) heals conveyor at (25,18)
+r232  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3
+r233  US u2(#1) heals conveyor at (25,18)
+r234  US u2(#1) heals conveyor at (25,18)
+r235  US u2(#1) heals conveyor at (25,18)
+r236  US u2(#1) heals conveyor at (25,18) | US loses conveyor at (23,25) core+-5,-3 d5 by ['builder'] | THEM builder e2 dies at (18,24) (damaged) | THEM loses conveyor at (20,24) | US spike shots on their conveyor x3
+r237  US u2(#1) heals conveyor at (25,18) | STORE cls 1 -> 2
+r238  THEM places conveyor at (19,24) core+-9,-4 d9 beside ours | US u2(#1) heals conveyor at (25,18) | THEM places barrier at (23,25) core+-5,-3 d5 beside ours
+r239  US u2(#1) heals conveyor at (25,18)
+r240  THEM places conveyor at (20,24) core+-8,-4 d8 beside ours | US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3
+r241  THEM places conveyor at (18,24) core+-10,-4 d10 beside ours | US u2(#1) heals conveyor at (25,18)
+r242  US u2(#1) heals conveyor at (25,18) | THEM e6 at (24,22) hits conveyor(ours) at (23,22) core+-5,-6 d6
+r243  US u2(#1) heals conveyor at (25,18)
+r244  US u2(#1) heals conveyor at (25,18) | THEM builder e1 dies at (19,24) (damaged) | US spike shots on their conveyor x3
+r245  US u2(#1) heals conveyor at (25,18)
+r246  US u2(#1) heals conveyor at (25,18)
+r247  US u2(#1) heals conveyor at (25,18)
+r248  US u2(#1) heals conveyor at (25,18) | THEM loses conveyor at (20,24) | US spike shots on their conveyor x3 | STORE cls 2 -> 1
+r249  US u2(#1) heals conveyor at (25,18) | THEM places conveyor at (20,24) core+-8,-4 d8 beside ours
+r250  US u2(#1) heals conveyor at (25,18) | THEM places conveyor at (18,24) core+-10,-4 d10 beside ours
+r251  US u2(#1) heals conveyor at (25,18) | US loses conveyor at (23,22) core+-5,-6 d6 by ['builder']
+r252  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3
+r253  US u2(#1) heals conveyor at (25,18) | THEM places barrier at (23,22) core+-5,-6 d6 beside ours
+r254  US u2(#1) heals conveyor at (25,18) | THEM e6 at (24,22) hits conveyor(ours) at (25,22) core+-3,-6 d6
+r255  US u2(#1) heals conveyor at (25,18)
+r256  US u2(#1) heals conveyor at (25,18) | THEM loses conveyor at (20,24) | US spike shots on their conveyor x3
+r257  US u2(#1) heals conveyor at (25,18) | THEM places conveyor at (20,24) core+-8,-4 d8 beside ours
+r258  US u2(#1) heals conveyor at (25,18) | THEM places conveyor at (18,24) core+-10,-4 d10 beside ours
+r259  US u2(#1) heals conveyor at (25,18)
+r260  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x3
+r261  US u2(#1) heals conveyor at (25,18)
+r262  US u2(#1) heals conveyor at (25,18)
+r263  US u2(#1) heals conveyor at (25,18) | US loses conveyor at (25,22) core+-3,-6 d6 by ['builder']
+r264  US u2(#1) heals conveyor at (25,18) | THEM builder e5 dies at (19,24) (damaged) | THEM loses conveyor at (20,24) | US spike shots on their conveyor x3
+r265  US u2(#1) heals conveyor at (25,18) | THEM places barrier at (25,22) core+-3,-6 d6 beside ours
+r266  US u2(#1) heals conveyor at (25,18)
+r267  US u2(#1) heals conveyor at (25,18) | THEM e6 at (24,23) hits conveyor(ours) at (25,23) core+-3,-5 d5
+r268  US u2(#1) heals conveyor at (25,18) | US spike shots on their conveyor x2 | STORE alert (25,23) responder #1
+r269  US u3(#2) heals conveyor at (25,18)
+r270  US u3(#2) heals conveyor at (25,18)
+r271  US u3(#2) heals conveyor at (25,18)
+r272  US u3(#2) heals conveyor at (25,18)
+r273  US u3(#2) heals conveyor at (25,18)
+r274  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r275  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r276  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r277  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r278  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r279  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r280  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r281  US u3(#2) heals conveyor at (25,18)
+r282  US u3(#2) heals conveyor at (25,18)
+r283  US u3(#2) heals conveyor at (25,18) | STORE phase 0 -> 1 squad [0, 3]
+r284  US u3(#2) heals conveyor at (25,18)
+r285  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r286  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r287  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r288  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r289  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r290  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r291  US u3(#2) heals conveyor at (25,18)
+r292  US u3(#2) heals conveyor at (25,18)
+r293  US u3(#2) heals conveyor at (25,18)
+r294  US u3(#2) heals conveyor at (25,18)
+r295  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r296  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r297  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r298  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r299  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r300  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r301  US u3(#2) heals conveyor at (25,18) | THEM places conveyor at (16,15) core+-12,-13 d13 beside ours
+r302  US u3(#2) heals conveyor at (25,18)
+r303  US u3(#2) heals conveyor at (25,18) | THEM places conveyor at (15,15) core+-13,-13 d13 beside ours
+r304  US u3(#2) heals conveyor at (25,18) | STORE phase 1 -> 2 squad [0, 3]
+r305  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r306  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18) | THEM places conveyor at (15,16) core+-13,-12 d13 beside ours
+r307  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r308  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r309  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r310  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r311  US u3(#2) heals conveyor at (25,18)
+r312  US u3(#2) heals conveyor at (25,18)
+r313  US u3(#2) heals conveyor at (25,18) | STORE phase 2 -> 3 squad [0, 3]
+r314  US u3(#2) heals conveyor at (25,18)
+r315  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r316  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18) | THEM places gunner at (8,2) core+-20,-26 d26 beside ours
+r317  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r318  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r319  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18)
+r320  US u2(#1) heals conveyor at (25,23) | US u3(#2) heals conveyor at (25,18) | THEM places conveyor at (18,24) core+-10,-4 d10 beside ours
+r321  US u3(#2) heals conveyor at (25,18) | US spike shots on their conveyor x1
+r322  US u3(#2) heals conveyor at (25,18) | THEM places conveyor at (19,24) core+-9,-4 d9 beside ours
+
+attack runs (attacker, tile, rounds, hits, target): [('e6', (22, 25), '214-222', 9, 'conveyor(ours)'), ('e6', (23, 25), '227-235', 9, 'conveyor(ours)'), ('e6', (23, 22), '242-250', 9, 'conveyor(ours)'), ('e6', (25, 22), '254-262', 9, 'conveyor(ours)'), ('e6', (25, 23), '267-322', 56, 'conveyor(ours)'), ('e4', (25, 18), '62-322', 261, 'conveyor(ours)'), ('e6', (21, 22), '79-87', 9, 'conveyor(ours)'), ('e6', (22, 22), '94-207', 114, 'conveyor(ours)')]

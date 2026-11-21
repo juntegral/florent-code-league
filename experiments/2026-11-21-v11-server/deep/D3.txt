@@ -1,0 +1,125 @@
+D3 b343145a-7d6d-4b8d-8ff2-197e6479a1fd_3 vs Big O, map heimaey, our seat B, our core (21, 13), enemy core (3, 5), result WIN by core_destroyed at r133
+milestones: {'v_conn': 15, 'stock60': 42, 'go': 43, 'stock140': 65, 'place': 109, 'fire': 118, 'enemy_core_hit': 119, 'end': 133}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  316    0 0 0 4 500 |  0  1 6 500 {}
+  20 |  2(1)  2    0  264    0 0 0 4 500 |  1  2 6 500 {}
+  30 |  2(1)  2   30  298   40 0 1 4 500 |  2  3 6 500 {}
+  40 |  2(1)  2   50  315  100 0 1 4 500 |  3  5 6 500 {}
+  50 |  3(2)  3   80  232  140 1 1 5 500 |  5  5 6 500 {}
+  60 |  4(2)  4  120  245  240 1 1 5 500 |  7  7 6 500 {}
+  70 |  4(2)  4  170  260  340 1 1 5 500 |  7  9 6 500 {}
+  80 |  4(2)  4  210  305  420 1 1 5 500 |  7  9 6 500 {}
+  90 |  5(2)  5  270  281  520 1 1 5 500 |  8  9 6 500 {}
+ 100 |  6(2)  6  330  320  640 1 1 5 500 |  8  9 6 500 {}
+ 110 |  6(2)  6  370  341  740 2 1 5 500 |  8  9 7 500 {'gunner': 1}
+ 120 |  6(2)  6  389   46  758 3 1 5 500 |  8  9 7 446 {'sentinel': 1}
+ 130 |  6(2)  6  334   15  648 3 1 5 500 |  8  9 7  92 {'gunner': 2, 'sentinel': 1}
+ 133 |  6(2)  6  314   61  628 3 1 5 500 |  0  9 7   0 {'gunner': 2, 'sentinel': 1}
+
+timeline
+r29   THEM e6 at (22,8) hits conveyor(ours) at (22,9) core+1,-4 d4
+r30   STORE cls 0 -> 1 | STORE alert (22,9) responder #1
+r34   US u2(#1) heals conveyor at (22,9)
+r35   US u2(#1) heals conveyor at (22,9)
+r36   US u2(#1) heals conveyor at (22,9)
+r37   US u2(#1) heals conveyor at (22,9)
+r38   US u2(#1) heals conveyor at (22,9)
+r39   US u2(#1) heals conveyor at (22,9)
+r40   US u2(#1) heals conveyor at (22,9)
+r41   US u2(#1) heals conveyor at (22,9)
+r42   US u2(#1) heals conveyor at (22,9)
+r43   US u2(#1) heals conveyor at (22,9) | STORE phase 0 -> 1 squad [0, 2, 3]
+r44   US u2(#1) heals conveyor at (22,9)
+r45   US u2(#1) heals conveyor at (22,9)
+r46   US u2(#1) heals conveyor at (22,9)
+r47   US u2(#1) heals conveyor at (22,9)
+r48   US u2(#1) heals conveyor at (22,9)
+r49   US u2(#1) heals conveyor at (22,9)
+r50   US u2(#1) heals conveyor at (22,9)
+r51   US u2(#1) heals conveyor at (22,9)
+r52   US u2(#1) heals conveyor at (22,9)
+r53   US u2(#1) heals conveyor at (22,9)
+r54   US u2(#1) heals conveyor at (22,9)
+r55   US u2(#1) heals conveyor at (22,9)
+r56   US u2(#1) heals conveyor at (22,9)
+r57   US u2(#1) heals conveyor at (22,9)
+r58   US u2(#1) heals conveyor at (22,9) | THEM e4 at (24,8) hits conveyor(ours) at (23,8) core+2,-5 d5
+r59   US u2(#1) heals conveyor at (23,8)
+r60   US u2(#1) heals conveyor at (22,9)
+r61   US u2(#1) heals conveyor at (23,8)
+r62   US u2(#1) heals conveyor at (22,9)
+r63   US u2(#1) heals conveyor at (23,8)
+r64   US u2(#1) heals conveyor at (22,9)
+r65   US u2(#1) heals conveyor at (23,8)
+r66   US u2(#1) heals conveyor at (22,9)
+r67   US u2(#1) heals conveyor at (23,8)
+r68   US u2(#1) heals conveyor at (22,9)
+r69   US u2(#1) heals conveyor at (23,8)
+r70   US u2(#1) heals conveyor at (22,9)
+r71   US u2(#1) heals conveyor at (23,8)
+r72   US u2(#1) heals conveyor at (22,9)
+r73   US u2(#1) heals conveyor at (23,8)
+r74   US u2(#1) heals conveyor at (22,9)
+r75   US u2(#1) heals conveyor at (23,8)
+r76   US u2(#1) heals conveyor at (22,9)
+r77   US u2(#1) heals conveyor at (23,8)
+r78   US u2(#1) heals conveyor at (22,9)
+r79   US u2(#1) heals conveyor at (23,8) | THEM places conveyor at (25,8) core+4,-5 d5 beside ours
+r80   US u2(#1) heals conveyor at (22,9)
+r81   US u2(#1) heals conveyor at (23,8) | THEM places conveyor at (25,7) core+4,-6 d6
+r82   US u2(#1) heals conveyor at (22,9)
+r83   US u2(#1) heals conveyor at (23,8) | THEM places conveyor at (25,6) core+4,-7 d7
+r84   US u2(#1) heals conveyor at (22,9)
+r85   US u2(#1) heals conveyor at (23,8) | THEM places conveyor at (24,6) core+3,-7 d7
+r86   US u2(#1) heals conveyor at (22,9) | THEM places conveyor at (23,6) core+2,-7 d7
+r87   US u2(#1) heals conveyor at (23,8)
+r88   US u2(#1) heals conveyor at (22,9) | THEM places conveyor at (22,6) core+1,-7 d7
+r89   US u2(#1) heals conveyor at (23,8)
+r90   US u2(#1) heals conveyor at (22,9) | THEM places conveyor at (21,6) core+0,-7 d7
+r91   THEM places conveyor at (20,6) core+-1,-7 d7 | US u2(#1) heals conveyor at (23,8)
+r92   US u2(#1) heals conveyor at (22,9)
+r93   THEM places conveyor at (20,7) core+-1,-6 d6 | US u2(#1) heals conveyor at (23,8)
+r94   US u2(#1) heals conveyor at (22,9)
+r95   THEM places conveyor at (20,8) core+-1,-5 d5 | US u2(#1) heals conveyor at (23,8)
+r96   US u2(#1) heals conveyor at (22,9)
+r97   THEM places conveyor at (19,8) core+-2,-5 d5 | US u2(#1) heals conveyor at (23,8)
+r98   US u2(#1) heals conveyor at (22,9)
+r99   THEM places conveyor at (18,8) core+-3,-5 d5 | US u2(#1) heals conveyor at (23,8)
+r100  US u2(#1) heals conveyor at (22,9)
+r101  THEM places conveyor at (17,8) core+-4,-5 d5 | US u2(#1) heals conveyor at (23,8)
+r102  US u2(#1) heals conveyor at (22,9)
+r103  THEM places conveyor at (16,8) core+-5,-5 d5 | US u2(#1) heals conveyor at (23,8)
+r104  US u2(#1) heals conveyor at (22,9)
+r105  THEM places conveyor at (16,7) core+-5,-6 d6 | US u2(#1) heals conveyor at (23,8)
+r106  US u2(#1) heals conveyor at (22,9)
+r107  THEM places conveyor at (16,6) core+-5,-7 d7 | US u2(#1) heals conveyor at (23,8)
+r108  US u2(#1) heals conveyor at (22,9)
+r109  THEM places conveyor at (16,5) core+-5,-8 d8 | US u2(#1) heals conveyor at (23,8) | STORE phase 1 -> 2 squad [0, 2, 3]
+r110  US u2(#1) heals conveyor at (22,9) | THEM places gunner at (21,8) core+0,-5 d5 beside ours | US places gunner at (20,9) core+-1,-4
+r111  THEM places conveyor at (15,5) core+-6,-8 d8 | US u2(#1) heals conveyor at (23,8) | US gunner shots on their gunner x1
+r112  US u2(#1) heals conveyor at (22,9) | US gunner shots on their gunner x1
+r113  THEM places conveyor at (14,5) core+-7,-8 d8 | US u2(#1) heals conveyor at (23,8) | US gunner shots on their gunner x1
+r114  US u2(#1) heals conveyor at (22,9) | THEM loses gunner at (21,8)
+r115  US u2(#1) heals conveyor at (23,8) | THEM places gunner at (21,8) core+0,-5 d5 beside ours | US gunner shots on their gunner x1
+r116  US u2(#1) heals conveyor at (22,9) | US gunner shots on their gunner x1
+r117  US u2(#1) heals conveyor at (23,8) | US gunner shots on their gunner x1
+r118  US u2(#1) heals conveyor at (22,9) | THEM loses gunner at (21,8) | STORE phase 2 -> 3 squad [0, 2, 3]
+r119  US u2(#1) heals conveyor at (23,8)
+r120  US u2(#1) heals conveyor at (22,9)
+r121  US u2(#1) heals conveyor at (23,8) | THEM e7 at (8,8) hits sentinel(ours) at (8,9) core+-13,-4 d13
+r122  THEM places gunner at (5,9) core+-16,-4 d16 beside ours | US u2(#1) heals conveyor at (22,9)
+r123  US u2(#1) heals conveyor at (23,8)
+r124  US u2(#1) heals conveyor at (22,9)
+r125  US u2(#1) heals conveyor at (23,8)
+r126  US u2(#1) heals conveyor at (22,9)
+r127  US u2(#1) heals conveyor at (23,8)
+r128  US u2(#1) heals conveyor at (22,9)
+r129  US u2(#1) heals conveyor at (23,8)
+r130  US u2(#1) heals conveyor at (22,9)
+r131  US u2(#1) heals conveyor at (23,8)
+r132  US u2(#1) heals conveyor at (22,9)
+r133  US u2(#1) heals conveyor at (23,8) | US sentinel shots on their gunner x1
+
+attack runs (attacker, tile, rounds, hits, target): [('e7', (8, 9), '121-121', 1, 'sentinel(ours)'), ('e6', (22, 9), '29-133', 105, 'conveyor(ours)'), ('e4', (23, 8), '58-133', 76, 'conveyor(ours)')]

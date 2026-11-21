@@ -113,6 +113,61 @@
    "python3 -I ops/deep_queue.py close MATCH N --note PATH --result TEXT (x42, from notes_run.txt)",
    "close_run.txt",
    0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_games.py",
+   "(stdout)",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_scan.py experiments/2026-11-21-v11-server/dissect_scan.jsonl",
+   "dissect_scan.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D1",
+   "deep/D1.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D2",
+   "deep/D2.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D3",
+   "deep/D3.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D4",
+   "deep/D4.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D5",
+   "deep/D5.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_read.py D6",
+   "deep/D6.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_heal.py",
+   "dissect_heal.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_ore.py",
+   "dissect_ore.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/dissect_volt.py",
+   "dissect_volt.txt",
+   0
   ]
  ],
  "verdicts": {
@@ -125,5 +180,19 @@
   "bigo": "no cause in the new switches; within block-level noise (P(<=1 win | v4d rates) 0.144)",
   "S1": "Big O flag literally raised; pre-registered one-time re-measure planned, not sent; other conditions clear",
   "recommendation": "keep v11; withdraw no switch; do not go back to v10"
+ },
+ "dissect": {
+  "what": "Big O dissect tickets b343145a, 971e3f39 (6 games, our version 10, Big O 25) read against bigo_expectation.md section 4 (E1-E6); text bigo_dissect.md, per-game notes experiments/deep-reads/2026-11-21/<match>_<n>.md",
+  "server_actions": "none",
+  "local_games": "none",
+  "holdout": "6 dissect games + Big O band games through rr.open_game, refused 0; sealed maps never opened",
+  "E": {
+   "E1": "hit 4 (tjorn, heimaey), miss 2 (hallands r61-r62)",
+   "E2": "hit 4/4",
+   "E3": "hit 2 (hallands, distance confound), miss 2 (heimaey), undecidable 2 (tjorn)",
+   "E4": "hit 6/6",
+   "E5": "hit 6/6",
+   "E6": "miss 2/2 (tjorn)"
+  }
  }
 }
