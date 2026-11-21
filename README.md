@@ -1,90 +1,88 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="florent-code-league: 상대 기보를 읽고, 지는 조각을 고치고, 이긴 것만 내는 Florent Code League 봇 개선 운영">
-</p>
-
-Florent Code League(파이썬 봇, 격자 맵, 유닛마다 시야 제한, 유닛당 라운드마다 CPU 10 ms, 래더는 7판 묶음)에서 **우승**하려는 레포다. 봇을 사람이 다듬는 대신, 운영이 한 시간마다 스스로 돈다. 래더와 상대 기보를 읽고, 우리가 지는 조각을 찾아 한 가지씩 고친 다음, 진짜 상대를 이기는 것만 챔피언으로 올린다.
-
-## 지금 상태 (2026-11-20 11:56 UTC)
-
-| 무엇 | 값 | 근거 |
-|---|---|---|
-| 래더 | 2157점, 141팀 가운데 19위, 59묶음, 최근 10묶음 4승 6패(플랫폼 표시) | `fcode status` |
-| 활성 제출본 | **v4d**(판 5): v3 전투 + 경제 맵(oresund·inari) 수순, 가시 축은 끔 | `bots/v4d/`, `docs/decisions.md` 02:31 |
-| 서버에서 떨어진 후보 | v2a, v5b(가시 축), v7a(경제 감사), v8(사격 놓기 당김). v8은 GO 전까지 v4d와 같은 봇이라 효과가 0과 갈리지 않는다 | `docs/decisions.md`, `experiments/2026-11-20-v8-go-drop/` |
-| 서버 판정 방식 | 서버 먼저 거르기: band(여섯 팀 × 일곱 맵) S1 → S2 → 묶음 판정(band ×3, band_holdout ×2, band_b ×2). 로컬은 안전·동일성만 본다 | `experiments/2026-11-20-band-anatomy/plan.md` 3-3 |
-| 갈래(중간 상태에서 다시 두기) | 서버 판을 50/50 그대로 재현하고, 라운드 R에서 스위치를 켠다. 상대가 기록만 따르면 대안이 부풀어 보인다(반박 회로 1회차) | `tools/replay/branch.py`, `experiments/2026-11-20-judge-review/` |
-| 판단 엔진 | 2단계: (상황 × 대안) 205개 판정. 가시 칸의 "범실" 2개는 반박에서 거둠. 3단계(반응하는 인형, 결과 지표, 비열등 검정)를 만드는 중 | `tools/replay/judge.py`, `experiments/2026-11-20-judge/` |
-| 규칙 근거 | 규칙 장부 82개, 엔진 회귀 탐침 31판, 인용 검사 | `rules/` |
-| 스스로 점검 | 기계 점검 13가지(자료조사 세션 심장 박동 포함)와 사건별 감사 | `ops/selfcheck.py`, `ops/AUDIT.md` |
-
-> 지금 하는 일: 판단 엔진 3단계, v4d band 판 두 번 더 모으기(갈래 재료와 기준선), 판단 노드 트리 영역 K(경험에서 판단 엔진 만들기)와 그 문헌(M-010, M-011).
-
-## 어떻게 도나
+[한국어 문서 (Korean, full version)](README.ko.md)
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="한 주기의 흐름: 정보 고리, 격차 장부, 원리 대조와 자료조사, 안쪽 고리(로컬), 바깥 고리(서버), 기록">
+  <img src="./assets/readme/header.svg" width="100%" alt="Florent Code League: judgment-agent bot, server-tested, a testbed for MIT Battlecode">
 </p>
 
-예약 작업이 매시 55분(UTC)에 운영을 깨우고, 한 주기는 `ops/CYCLE.md`의 순서대로 간다.
+# Florent Code League
 
-1. **정보 고리(읽기만).** `ops/intel.py`가 래더 표, 우리 경기, 상위 팀과 최근 상대의 경기를 모은다. 리플레이를 받아 해독하고(`tools/replay/decode.py`) 판마다 특징을 뽑아 상대 서류(`ops/opponents/`)에 쌓는다.
-2. **무엇을 고칠까.** 진 판을 여덟 조각(경제 시작, 광석 차지, 운반 손실, 군사 시작, 교전, 코어 위협, 동률 규칙, 실행)으로 해부해 "처음 벌어진 곳"을 찾는다(`tools/replay/dissect.py`). 같은 상대에게 같은 조각이 되풀이되면 **격차 장부**(`ops/gaps.jsonl`)에 연다. 장부의 가설은 판단 노드 트리의 원리에 대 보고, 원리로 설명이 안 되면 자료조사 채널에 요청한다.
-3. **안쪽 고리(로컬, 많이 싸게).** 후보 봇을 하나 만든다. 한 번에 한 가지만 바꾸고, 기본으로 꺼진 스위치 뒤에 둔다. 그 조각을 정말 바꾸는지 장면 시험으로 보고, 심판(`loop/referee.py`)에 넘긴다. 심판은 표적 상대에게 나아졌는지, 챔피언과 상대 풀에게 나빠지지 않았는지를 맵 단위로 잰다.
-4. **바깥 고리(서버, 20분에 5번).** 로컬을 통과한 후보를 진짜 상대와 붙인다(`ops/challenge.py`). 상대의 봇 판은 경기 id로 고정하고, 같은 맵 일곱에서 챔피언과 후보를 짝지어 견준다. 봉한 맵 다섯의 출시 평가까지 통과하면 활성화해 새 챔피언으로 삼는다.
-5. **기록.** 원장(`loop/ledger.jsonl`), 격차 장부, 상대 서류, 하루 요약(`ops/digest/`)을 커밋한다. 다음 주기는 이 파일들에서 이어진다.
+## What this is
 
-## 엄격함: 무엇이 결정을 내리나
+The competition repo for Florent Code League: Python bots on grid maps, with a CPU limit of 10 ms per unit per round
+([`docs/florent-docs.md`](docs/florent-docs.md), "CPU time limit") and best-of-7 series (same file, constants table).
+It holds the bot code, the strategy for this game, match experiments and observed numbers ([`CLAUDE.md`](CLAUDE.md)).
 
-- **결정은 측정이 내린다.** 에이전트의 해석은 가설일 뿐이다. 통과와 기각은 미리 적어 둔 규칙과 스크립트가 낸다. 판정이 서지 않으면 챔피언을 그대로 둔다.
-- **고르는 데 쓴 자료로 확인하지 않는다.** 확인은 맵 은행의 새 맵(`maps/bank/`, 320개)으로 한다. 풀의 채점용 다섯은 출시 평가에만 쓰고, 그 맵의 서버 경기는 해부하지 않는다.
-- **독립인 단위는 맵이다.** 결정적인 봇끼리는 seed를 바꿔도 결과가 거의 같다. 그래서 평균과 표준오차를 맵 단위로 낸다. 점수는 승패(d)와 모은 티타늄의 몫(m) 둘이고, m으로 고르되 d가 나빠지면 통과시키지 않는다.
-- **진짜 상대가 마지막 판정이다.** 자가 대전과 흉내 봇은 싸게 거르는 체다. 그 체가 실제 결과와 맞는지를 늘 잰다.
-- **실수는 종류로 남긴다.** `loop/mistakes.md`에 적고 검출기를 만든다. 예: 문서의 맵 크기(30×30)를 믿다가 44×24 맵에서 좌표가 넘친 일, 로컬 엔진은 받는데 업로드 검사는 거절한 `main.py`.
+Florent is the practice ground for MIT Battlecode: what counts is whether the decision machinery here carries over
+([`CLAUDE.md`](CLAUDE.md), 2026-11-20). Game-independent principles live in
+[`juntegral/judgment-node-tree`](https://github.com/juntegral/judgment-node-tree); this repo keeps a copy of its harness core in
+[`harness/core/`](harness/core/).
 
-## 사람의 자리
+Ladder snapshot of 2026-11-21 23:33 UTC: rank 13, rating 2336
+(`loop/ladder/20261121T233325Z-ladder.json`, quoted in [`docs/scout-method.md`](docs/scout-method.md); our team id is in
+[`ops/config.json`](ops/config.json)).
 
-- 결정은 운영(에이전트)이 내리고, 목표는 우승 하나다(`OPERATOR.md`, 허가 수준 3: 연습 대전, 후보 활성화, 챔피언 교체를 운영이 한다).
-- 의견은 `OPERATOR.md`에 아무 때나 적으면 된다. 운영이 주기마다 읽고, `OPERATOR-LOG.md`에 받음·처리·반박을 근거와 함께 단다.
+## How it works
 
-## 시작하기
+<p align="center">
+  <img src="./assets/readme/loop.svg" width="100%" alt="Loop: diagnose, card and argument, implement, server test, verdict, back to the card">
+</p>
+
+1. **Diagnose.** Decode replays and read lost games for the reason, not only the numbers
+   ([`tools/replay/`](tools/replay/), [`docs/replay-reading-draft.md`](docs/replay-reading-draft.md),
+   [`docs/scout-method.md`](docs/scout-method.md) for other teams' games).
+2. **Card & argument.** Choose a card (a family of methods with its purpose and background) from the judgment node tree and
+   argue the choice in writing before any result, including the cards not chosen
+   ([`docs/selection-argument-3.md`](docs/selection-argument-3.md) and its siblings).
+3. **Implement.** One new bot version under [`bots/`](bots/) that applies the argument (latest folder: `bots/v12/`).
+4. **Server test.** Play real opponents with unrated challenges ([`ops/challenge.py`](ops/challenge.py)).
+5. **Verdict.** A rule written before the result decides; verdicts go to [`docs/decisions.md`](docs/decisions.md), and the
+   outcome goes back to the card as hit, miss, or out of conditions.
+
+A scheduled cycle runs the operations steps in [`ops/CYCLE.md`](ops/CYCLE.md) (sync, self-check, intel, cards, record).
+
+## How to use
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install fcode
+.venv/bin/fcode run bots/v1 bots/starter maps/fano.map26 --seed 1 --tle 10 --json   # one local match
+python3 -I -m unittest discover -s loop/tests -t .                                  # loop tests
+python3 -I -B rules/run_probes.py                                                   # rule probes on the local engine
+python3 -I ops/selfcheck.py --no-platform                                           # machine checks of the ops state
 ```
 
-```bash
-.venv/bin/fcode run bots/v1 bots/starter maps/fano.map26 --seed 1 --tle 10 --json
-```
+`ops/intel.py` and `ops/challenge.py` talk to the platform and need an `fcode` login. The local loop is
+`loop/run_iteration.py` (contract: [`loop/PROTOCOL.md`](loop/PROTOCOL.md)). Always run local matches with `--tle 10`.
 
-```bash
-python3 -I -m unittest discover -s loop/tests -t .
-```
+## Repo map
 
-```bash
-python3 -I ops/intel.py
-```
-
-한 반복은 제안이 끝난 뒤 `python3 -I loop/run_iteration.py --propose-done N --workers 4`로 돈다. 계약은 `loop/PROTOCOL.md`에 있다.
-
-## 레포 지도
-
-| 경로 | 내용 |
+| Path | What |
 |---|---|
-| `bots/` | 활성 `v3`, 후보 `v4a`–`v4c`, 지난 판 `v1`·`v2`, 시작 봇, 시험·위협 봇(`_probe/`, 내지 않음) |
-| `loop/` | 개선 루프: 심판, 원장, 상대 풀, 상태, 출시 평가, 시험 |
-| `ops/` | 운영: 정보 갱신, 상대 서류, 판 특징, 격차 장부, 주기 순서, 하루 요약 |
-| `tools/replay/` | 리플레이 해독기와 판 해부 |
-| `harness/` | 경주·채점 도구(판단 노드 트리의 하네스 핵심 사본)와 이 게임용 설정 |
-| `maps/` | 대회 맵 풀 15개, 개발용 맵(`dev/`), 맵 은행(`bank/`) |
-| `docs/` | 규칙 문서, 설계(`operations-v1`, `loop-v0`, `design-v0`), 판정 기록(`decisions.md`) |
-| `experiments/` | 대전 실험의 명령과 출력 |
+| [`bots/`](bots/) | Bot versions, the starter bot, probe and judge bots (`_probe/`, `_judge/`) |
+| [`loop/`](loop/) | Improvement loop: referee, ledger, opponent pool, ladder snapshots, release evaluation, tests |
+| [`ops/`](ops/) | Operations: intel, opponent files, gap ledger, challenges, cycle order, daily digest |
+| [`tools/`](tools/) | Replay decoder and dissection (`replay/`), map generation (`mapgen/`), README assets (`readme/`) |
+| [`rules/`](rules/) | Rule register, engine probes, citation lint ([`rules/README.md`](rules/README.md)) |
+| [`harness/`](harness/) | Copy of the harness core and this game's config |
+| [`maps/`](maps/) | Contest map pool, dev maps (`dev/`), map bank (`bank/`) |
+| [`docs/`](docs/) | Rules document, designs, selection arguments, decision log |
+| [`experiments/`](experiments/) | Commands and outputs of match experiments |
+| [`image/`](image/) | Game sprite set (used in the header) |
+| [`assets/readme/`](assets/readme/) | README images, built by `tools/readme/build_header.py` |
 
-## 한계
+## Limits
 
-- 상위 다섯에게는 아직 대부분 진다(v3 5승 30패). 연습 대전은 판마다 seed가 달라 한 번의 결과에 잡음이 크다.
-- 맵 은행은 대회 맵 풀을 닮게 만들었을 뿐, 같지는 않다. 로컬 기계도 서버 기계가 아니다.
-- 연습 대전은 20분에 5번까지라 서버 판정에 시간이 걸린다. 판정이 서지 않으면 운영은 기다린다.
+- The local machine is not the server machine; local timing needs a margin ([`CLAUDE.md`](CLAUDE.md)).
+- Server tests are capped at 5 per 20 minutes per account ([`docs/florent-docs.md`](docs/florent-docs.md), line 479), so
+  verdicts take time.
+- The cards used for current decisions are stage-1 drafts; what they predict is a hypothesis
+  ([`docs/selection-argument-3.md`](docs/selection-argument-3.md), header).
+- The map bank is generated to resemble the contest pool, not to match it ([`README.ko.md`](README.ko.md), limits).
+- The top of the ladder is well above us: rank 1 at 3205 against our 2336 in the same snapshot
+  ([`docs/scout-method.md`](docs/scout-method.md)).
 
-## 관련
+## Related
 
-- [`juntegral/judgment-node-tree`](https://github.com/juntegral/judgment-node-tree): 게임과 무관한 원리(판단 노드 트리)와 하네스 핵심의 원본. 격차 장부의 원리 대조가 여기를 본다.
+- [`juntegral/judgment-node-tree`](https://github.com/juntegral/judgment-node-tree): game-independent principles (the cards) and
+  the original harness core.
+- [`juntegral/battlecode-comparative-analysis`](https://github.com/juntegral/battlecode-comparative-analysis): UNSW Battlecode
+  2026 comparison and the playbook for the next contest.
