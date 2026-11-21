@@ -21,6 +21,10 @@ over the senja members that walked at least 10 rounds more than D, detour is the
 kind of round not moved, and the distance left) and at least one stale-wall event (env 2 or 5) happened on those walks. walk.mirror is built only if
 that holds AND mir > 0 on at least half of those members (the walls were knowable by the mirror at the time). Otherwise no
 switch; the cause is reported.
+Added after the first run (the rule above is unchanged): the walk split by its target. Each "go res=" event names the
+enemy core the squad walks to (squad.enemy(): the seen core, else mapmem.enemy_guess under the first symmetry candidate).
+wrong = rounds walked toward a core that is not the true one (header cores); detour_wrong = moves made then less the true
+distance they gained; the rest of the detour is detour_right.
   python3 -I experiments/2026-11-21-v11-local/diag1.py > experiments/2026-11-21-v11-local/diag1.txt"""
 import concurrent.futures as cf
 import json
@@ -136,6 +140,7 @@ def analyze(g):
             stale_wall = stale_bld = yld = bump = mine = 0
             unk1 = None
             mir = 0
+            wrong = mv_w = gain_w = 0
             for r in range(r0, end):
                 es = evs.get(r, [])
                 got = None
@@ -169,10 +174,22 @@ def analyze(g):
                         mine += 1
                 if arr is not None:
                     break
+                tgt = None
+                for e in es:
+                    mm = re.search(r"e=\((\d+),(\d+)\)", e) if e.startswith("go ") else None
+                    if mm:
+                        tgt = (int(mm.group(1)), int(mm.group(2)))
+                bad = tgt is not None and tgt != tuple(ec)
+                if bad:
+                    wrong += 1
                 if got == "moved":
                     a = dist.get(pos_at(bid, r))
                     b = dist.get(pos_at(bid, r + 1))
                     cnt["progress" if (a is not None and b is not None and b < a) else "waste"] += 1
+                    if bad:
+                        mv_w += 1
+                        if a is not None and b is not None:
+                            gain_w += a - b
                 elif got in cnt:
                     cnt[got] += 1
                 else:
@@ -181,7 +198,7 @@ def analyze(g):
             dl = dist.get(pos_at(bid, last))
             moves = cnt["progress"] + cnt["waste"]
             detour = None if (d0 is None or dl is None) else moves - (d0 - dl)
-            out.append({"detour": detour, "left": dl, "go": r0, "end": end, "num": num, "id": bid, "D": d0, "arrive": arr, "rounds": last - r0,
+            out.append({"detour": detour, "left": dl, "wrong": wrong, "detour_wrong": mv_w - gain_w, "go": r0, "end": end, "num": num, "id": bid, "D": d0, "arrive": arr, "rounds": last - r0,
                         "excess": None if d0 is None else (last - r0) - d0, "cnt": cnt, "why": why, "stale_wall": stale_wall,
                         "stale_bld": stale_bld, "yield": yld, "bump": bump, "mine": mine, "unk_first": unk1, "mir": mir})
     return out
@@ -202,10 +219,10 @@ def main():
         for m in ms:
             m["map"] = g["map"]
             print("  GO r%d (phase end r%d) #%d D=%s arrive=%s rounds=%d excess=%s detour=%s left=%s | %s | paths %s | stale wall %d bld %d | "
-                  "yield %d bump %d mine %d | unk first path %s, mir max %d" % (
+                  "yield %d bump %d mine %d | unk first path %s, mir max %d | wrong target %d rounds, detour then %d" % (
                       m["go"], m["end"], m["num"], m["D"], m["arrive"], m["rounds"], m["excess"], m["detour"], m["left"],
                       " ".join("%s %d" % kv for kv in m["cnt"].items() if kv[1]), m["why"], m["stale_wall"], m["stale_bld"],
-                      m["yield"], m["bump"], m["mine"], m["unk_first"], m["mir"]))
+                      m["yield"], m["bump"], m["mine"], m["unk_first"], m["mir"], m["wrong"], m["detour_wrong"]))
         allm += ms
     print()
     S = [m for m in allm if m["map"] == "senja" and m["excess"] is not None and m["excess"] >= 10]
@@ -221,6 +238,8 @@ def main():
     print("  stale-wall events %d, stale-building %d, yield %d, bump %d, mine %d; members with mir > 0: %d" % (
         sum(m["stale_wall"] for m in S), sum(m["stale_bld"] for m in S), sum(m["yield"] for m in S),
         sum(m["bump"] for m in S), sum(m["mine"] for m in S), sum(1 for m in S if m["mir"] > 0)))
+    print("  (added) rounds walked toward a wrong core %d; detour then %d of %d" % (
+        sum(m["wrong"] for m in S), sum(m["detour_wrong"] for m in S), tot["detour"]))
     top = max(tot, key=tot.get) if S else None
     opt = bool(S) and top == "detour" and sum(m["stale_wall"] for m in S) >= 1
     mirror = opt and sum(1 for m in S if m["mir"] > 0) * 2 >= len(S)
