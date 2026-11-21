@@ -3,7 +3,7 @@
 docs/decisions.md:678): (1) timed-out turns or errors of ours in the server games (tools/replay/losstag.py execution:
 tle events and stdout errors of our side), (2) compare 5 10 --set band (compare_5_10.txt: dd <= -2 SE overall or a clearly
 worse opponent, ops/challenge.py k10_verdict), (3) 5m + Leviathan band wins out of 14 (stop at 9 or fewer), plus the
-economy map (oresund) results of v10 and of v4d on the same blocks, v10 (version 9) band games on the same blocks.
+economy map (oresund) results of v11, of v4d and of v10 (version 9 band games) on the same blocks; per-opponent combat wins.
   python3 -I experiments/2026-11-21-v11-server/stoprule_v11.py > stoprule.txt"""
 import json
 import os
