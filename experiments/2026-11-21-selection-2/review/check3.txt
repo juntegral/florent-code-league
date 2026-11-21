@@ -1,0 +1,11 @@
+$ python3 -I experiments/2026-11-21-selection-2/review/check3.py
+  v10 won  PLACE games  15 | lost a sentinel between PLACE and FIRE:   0 (0.000) | PLACE->FIRE median 9 | standing at FIRE median 2 | PLACE with all arrived 7; of those lost a sentinel 0; of the others 0
+  v10 lost PLACE games   2 | lost a sentinel between PLACE and FIRE:   0 (0.000) | PLACE->FIRE median 9 | standing at FIRE median 1 | PLACE with all arrived 0; of those lost a sentinel 0; of the others 0
+  v10 all  PLACE games  17 | lost a sentinel between PLACE and FIRE:   0 (0.000) | PLACE->FIRE median 9 | standing at FIRE median 2 | PLACE with all arrived 7; of those lost a sentinel 0; of the others 0
+  v4d won  PLACE games  70 | lost a sentinel between PLACE and FIRE:   1 (0.014) | PLACE->FIRE median 9 | standing at FIRE median 3 | PLACE with all arrived 33; of those lost a sentinel 1; of the others 0
+  v4d lost PLACE games  12 | lost a sentinel between PLACE and FIRE:   0 (0.000) | PLACE->FIRE median 9 | standing at FIRE median 0 | PLACE with all arrived 5; of those lost a sentinel 0; of the others 0
+  v4d all  PLACE games  82 | lost a sentinel between PLACE and FIRE:   1 (0.012) | PLACE->FIRE median 9 | standing at FIRE median 2 | PLACE with all arrived 38; of those lost a sentinel 1; of the others 0
+  standing at FIRE by arrival at PLACE (all versions, combat PLACE games):
+    all arrived  games  45 | standing at FIRE median 4, distribution {0: 3, 1: 5, 2: 4, 3: 4, 4: 21, 5: 8} | won 40 | PLACE->FIRE <= 8 (built >= 4 before the cap) in 13
+    not all      games  54 | standing at FIRE median 1, distribution {0: 16, 1: 14, 2: 15, 3: 7, 4: 1, 5: 1} | won 45 | PLACE->FIRE <= 8 (built >= 4 before the cap) in 3
+  pooled rate 0.010 -> P(at least 3 of six) if nothing changes: 0.000

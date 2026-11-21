@@ -1,0 +1,63 @@
+$ python3 -I experiments/2026-11-21-selection-2/review/check2.py
+combat games read 217 (v10 37, v4d 180)
+
+== G  ready -> PLACE: actual vs the static upper bound of salvo.first + salvo.reserve (no Ti spent from ready on)
+  v10 won  ready games  14 | actual >= 10:  12 (0.857) | bound >= 10:   9 (0.643), bound found 14 | bound median 14
+  v10 lost ready games   7 | actual >= 10:   7 (1.000) | bound >= 10:   5 (0.714), bound found 5 | bound median 35
+  v10 all  ready games  21 | actual >= 10:  19 (0.905) | bound >= 10:  14 (0.667), bound found 19 | bound median 14
+     5m             ready  7 | actual >= 10:  6 | bound >= 10:  5 | won 6
+     Big O          ready  1 | actual >= 10:  0 | bound >= 10:  0 | won 1
+     Leviathan      ready  5 | actual >= 10:  5 | bound >= 10:  3 | won 5
+     Lorem Ipsum    ready  4 | actual >= 10:  4 | bound >= 10:  3 | won 2
+     Pantheon       ready  1 | actual >= 10:  1 | bound >= 10:  1 | won 0
+     The Flotte Exp ready  3 | actual >= 10:  3 | bound >= 10:  2 | won 0
+  v4d won  ready games  66 | actual >= 10:  50 (0.758) | bound >= 10:  29 (0.439), bound found 62 | bound median 8
+  v4d lost ready games  26 | actual >= 10:  21 (0.808) | bound >= 10:  17 (0.654), bound found 22 | bound median 25
+  v4d all  ready games  92 | actual >= 10:  71 (0.772) | bound >= 10:  46 (0.500), bound found 84 | bound median 10
+     5m             ready 26 | actual >= 10: 21 | bound >= 10: 12 | won 23
+     Big O          ready 16 | actual >= 10: 11 | bound >= 10:  7 | won 12
+     Leviathan      ready 23 | actual >= 10: 19 | bound >= 10:  9 | won 21
+     Lorem Ipsum    ready  9 | actual >= 10:  7 | bound >= 10:  7 | won 6
+     Pantheon       ready  9 | actual >= 10:  8 | bound >= 10:  7 | won 1
+     The Flotte Exp ready  9 | actual >= 10:  5 | bound >= 10:  4 | won 3
+
+== G2 the same bound with the freeze from the first funded PREP round before the GO (ready games, >= 10 rounds)
+  v10 won  games  14 | actual >= 10:  12 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:   2 (0.143) | G3b (+conveyors) >= 10:   0 (0.000)
+  v10 lost games   7 | actual >= 10:   7 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:   2 (0.286) | G3b (+conveyors) >= 10:   0 (0.000)
+  v10 all  games  21 | actual >= 10:  19 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:   4 (0.190) | G3b (+conveyors) >= 10:   0 (0.000)
+  v4d won  games  66 | actual >= 10:  50 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:   8 (0.121) | G3b (+conveyors) >= 10:   0 (0.000)
+  v4d lost games  26 | actual >= 10:  21 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:   4 (0.154) | G3b (+conveyors) >= 10:   1 (0.038)
+  v4d all  games  92 | actual >= 10:  71 | bound2 (freeze all) >= 10:   0 (0.000) | G3a (harvesters+spawns put back) >= 10:  12 (0.130) | G3b (+conveyors) >= 10:   1 (0.011)
+
+== K  our wins with a FIRE: rounds FIRE -> end, ammo dry-outs after FIRE (a dry-out means a re-burst was needed)
+  v10 wins with FIRE 15 | FIRE -> end median 18 | games with >= 1 dry-out 0
+  v4d wins with FIRE 70 | FIRE -> end median 15 | games with >= 1 dry-out 4
+
+== H  the 5.2 value rule on the Ti harvesters placed while funded [model]
+  v10 won  games  15 | Ti harvesters placed while funded  30 | allowed by the rule   3 (Ti - C >= need: 3) | blocked  27
+  v10 lost games  22 | Ti harvesters placed while funded  15 | allowed by the rule   4 (Ti - C >= need: 1) | blocked  11
+  v4d won  games  71 | Ti harvesters placed while funded 131 | allowed by the rule   9 (Ti - C >= need: 6) | blocked 122
+  v4d lost games 109 | Ti harvesters placed while funded  68 | allowed by the rule  10 (Ti - C >= need: 2) | blocked  58
+
+== I  win condition of our combat-map wins
+  v10 5m             wins  6 [('core_destroyed', 6)]
+  v10 Big O          wins  2 [('core_destroyed', 2)]
+  v10 Leviathan      wins  5 [('core_destroyed', 4), ('titanium_collected', 1)]
+  v10 Lorem Ipsum    wins  2 [('core_destroyed', 2)]
+  v10 Pantheon       wins  0 []
+  v10 The Flotte Exp wins  0 []
+  v4d 5m             wins 24 [('core_destroyed', 24)]
+  v4d Big O          wins 12 [('core_destroyed', 12)]
+  v4d Leviathan      wins 24 [('core_destroyed', 21), ('titanium_collected', 3)]
+  v4d Lorem Ipsum    wins  7 [('core_destroyed', 7)]
+  v4d Pantheon       wins  1 [('core_destroyed', 1)]
+  v4d The Flotte Exp wins  3 [('core_destroyed', 3)]
+
+== J  S1 stop rule power: P(at most 9 wins of 14) for a true win rate p
+  p 0.85: 0.047
+  p 0.80: 0.130
+  p 0.75: 0.258
+  p 0.70: 0.416
+  p 0.65: 0.577
+  p 0.60: 0.721
+  p 0.50: 0.910
