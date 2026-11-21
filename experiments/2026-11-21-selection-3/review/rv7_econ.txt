@@ -1,0 +1,25 @@
+v11  core lost games  11 (won  0) | at the first core shot: our/enemy resources collected median 0.54, below 0.5 in 4 | our conn median 1, enemy 6 | stock 140 reached before it 3, ever 4 | end conditions {('core_destroyed', False): 11}
+v11  core kept games   4 (won  0) | at the first core shot: our/enemy resources collected median 0.22, below 0.5 in 3 | our conn median 0.0, enemy 10.5 | stock 140 reached before it 0, ever 0 | end conditions {('titanium_collected', False): 4}
+v10  core lost games  13 (won  0) | at the first core shot: our/enemy resources collected median 0.53, below 0.5 in 5 | our conn median 0, enemy 5 | stock 140 reached before it 5, ever 6 | end conditions {('core_destroyed', False): 13}
+v10  core kept games   5 (won  1) | at the first core shot: our/enemy resources collected median 0.11, below 0.5 in 4 | our conn median 0, enemy 6 | stock 140 reached before it 1, ever 1 | end conditions {('titanium_collected', False): 4, ('core_destroyed', True): 1}
+v4d  core lost games  61 (won  0) | at the first core shot: our/enemy resources collected median 0.50, below 0.5 in 30 | our conn median 1, enemy 5 | stock 140 reached before it 17, ever 22 | end conditions {('core_destroyed', False): 61}
+v4d  core kept games  11 (won  3) | at the first core shot: our/enemy resources collected median 0.47, below 0.5 in 6 | our conn median 0, enemy 5 | stock 140 reached before it 5, ever 6 | end conditions {('core_destroyed', True): 3, ('titanium_collected', False): 8}
+ALL  core lost games  85 (won  0) | at the first core shot: our/enemy resources collected median 0.53, below 0.5 in 39 | our conn median 1, enemy 5 | stock 140 reached before it 25, ever 32 | end conditions {('core_destroyed', False): 85}
+ALL  core kept games  22 (won  4) | at the first core shot: our/enemy resources collected median 0.25, below 0.5 in 15 | our conn median 0.0, enemy 7.5 | stock 140 reached before it 6, ever 7 | end conditions {('titanium_collected', False): 18, ('core_destroyed', True): 4}
+
+v11 core-siege games:
+  5m        hallands L lost_core False first r269  res us  1260 them  2420 conn us  0 them 13 | stock140 ever False
+  Big O     fano     L lost_core False first r700  res us   780 them  8870 conn us  0 them  5 | stock140 ever False
+  Big O     heimaey  L lost_core True  first r317  res us  1030 them  5600 conn us  0 them 19 | stock140 ever False
+  Big O     tjorn    L lost_core False first r494  res us   140 them  6780 conn us  0 them 13 | stock140 ever False
+  Lorem Ips dovre    L lost_core False first r598  res us  2770 them  7840 conn us  2 them  8 | stock140 ever False
+  Lorem Ips fano     L lost_core True  first r174  res us   670 them  1250 conn us  1 them  3 | stock140 ever True
+  Pantheon  fano     L lost_core True  first r227  res us    90 them  1130 conn us  0 them  4 | stock140 ever False
+  Pantheon  heimaey  L lost_core True  first r373  res us    60 them  1800 conn us  0 them  4 | stock140 ever False
+  Pantheon  senja    L lost_core True  first r84   res us   770 them   740 conn us  0 them  6 | stock140 ever True
+  The Flott dovre    L lost_core True  first r94   res us   440 them   810 conn us  5 them  7 | stock140 ever False
+  The Flott fano     L lost_core True  first r163  res us   700 them  1520 conn us  2 them  6 | stock140 ever False
+  The Flott hallands L lost_core True  first r154  res us  1110 them  1600 conn us  6 them  9 | stock140 ever False
+  The Flott heimaey  L lost_core True  first r41   res us   110 them   190 conn us  3 them  5 | stock140 ever True
+  The Flott senja    L lost_core True  first r83   res us   930 them  1020 conn us  8 them  7 | stock140 ever True
+  The Flott tjorn    L lost_core True  first r31   res us    50 them    90 conn us  1 them  3 | stock140 ever False

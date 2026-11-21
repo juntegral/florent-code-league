@@ -19,6 +19,7 @@ or an enemy building seen (E4: an alert that cannot change an action has no valu
 seen."""
 from fcode import Direction, EntityType, Environment, Position, ResourceType
 
+import answer
 import comms
 
 HEAL_HP = 4
@@ -122,6 +123,11 @@ class HomeState:
         self.ring_sent = set()
         self.ring_placed = set()
         self.ring_lost = set()
+        # v12 line.duel2 (5.4 item 3): enemy spikes taken out of the duel alerts for the game: a spike of mine seen beside
+        # it for more than the spike clock (14), or seen beside it and then gone while it stands
+        self.duel2 = bool(hc["duel2"])
+        self.duel_seen = {}
+        self.duel_done = set()
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -245,6 +251,17 @@ class HomeState:
             else:
                 enemy_at[xy] = info["et"]
         espikes_all = [xy for xy, et in enemy_at.items() if et == EntityType.SPIKE]
+        if self.duel2:
+            mysp = [(info["x"], info["y"]) for b, info in self.known.items() if b in seen and info["team"] == 1 and
+                    info["et"] == EntityType.SPIKE]
+            for s in espikes_all:
+                near = any(cheb1(s, m) and s != m for m in mysp)
+                if near and s not in self.duel_seen:
+                    self.duel_seen[s] = r
+                if s in self.duel_seen and s not in self.duel_done and \
+                        (not near or r - self.duel_seen[s] > answer.spike_clock(EntityType.SPIKE)):
+                    self.duel_done.add(s)
+                    self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
         # losses: my line building gone from a tile I can see, after a hit by the enemy or beside an enemy spike
         for b in self.prev_ids - seen:
             info = self.known.pop(b, None)
@@ -384,6 +401,8 @@ class HomeState:
                 al.append((-1.0, xy, "remote", 1))
         if self.duel:
             for s in self.espikes:
+                if s in self.duel_done:
+                    continue
                 w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
                 al.append((-w, s, "duel", 1))
         if self.ring_on and self.ring_trig and self.free_entr:

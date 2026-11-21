@@ -1,0 +1,24 @@
+Review check 8 of docs/selection-argument-3.md (independent reviewer): section 8's verdict lines use baselines pooled over
+v11, v11d (the six dissect games), v10 and v4d (S3/thresholds3.txt:51-67). v12 is v11 SHIP plus switches (5, 11), so the
+null for "the switch changed nothing" is v11's own rate. Counts are copied from the author's outputs (file:line below);
+this script only recomputes the binomial tails at the v11 rate.
+
+B1 answered (hit >= 5 of 6, miss <= 2)
+  baseline pooled     30/82  = 0.366 | P(hit verdict | no change) 0.027 | P(miss verdict | no change) 0.615 | P(neither) 0.358
+  baseline v11         8/13  = 0.615 | P(hit verdict | no change) 0.258 | P(miss verdict | no change) 0.159 | P(neither) 0.583
+  baseline v10         5/12  = 0.417 | P(hit verdict | no change) 0.049 | P(miss verdict | no change) 0.510 | P(neither) 0.441
+  baseline v4d        17/57  = 0.298 | P(hit verdict | no change) 0.011 | P(miss verdict | no change) 0.748 | P(neither) 0.242
+
+B2 core kept (hit >= 4 of 6, miss <= 1)
+  baseline pooled     22/107 = 0.206 | P(hit verdict | no change) 0.019 | P(miss verdict | no change) 0.642 | P(neither) 0.340
+  baseline v11         4/15  = 0.267 | P(hit verdict | no change) 0.047 | P(miss verdict | no change) 0.495 | P(neither) 0.458
+  baseline v11+v11d    6/17  = 0.353 | P(hit verdict | no change) 0.121 | P(miss verdict | no change) 0.314 | P(neither) 0.566
+  baseline v10         5/18  = 0.278 | P(hit verdict | no change) 0.054 | P(miss verdict | no change) 0.469 | P(neither) 0.476
+  baseline v4d        11/72  = 0.153 | P(hit verdict | no change) 0.006 | P(miss verdict | no change) 0.770 | P(neither) 0.224
+
+B6 ring closed (hit <= 1 of 6, miss >= 4)
+  baseline pooled     67/118 = 0.568 | P(hit verdict | no change) 0.058 | P(miss verdict | no change) 0.478 | P(neither) 0.464
+  baseline v11         7/18  = 0.389 | P(hit verdict | no change) 0.251 | P(miss verdict | no change) 0.164 | P(neither) 0.585
+  baseline v11+v11d    7/20  = 0.350 | P(hit verdict | no change) 0.319 | P(miss verdict | no change) 0.117 | P(neither) 0.563
+  baseline v10        10/18  = 0.556 | P(hit verdict | no change) 0.066 | P(miss verdict | no change) 0.453 | P(neither) 0.482
+  baseline v4d        50/80  = 0.625 | P(hit verdict | no change) 0.031 | P(miss verdict | no change) 0.596 | P(neither) 0.373

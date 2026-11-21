@@ -26,6 +26,7 @@ seen one round later (R-STORE-03: an alert I just released is not taken again fr
 round and the read round)."""
 from fcode import EntityType, Position
 
+import answer
 import comms
 import homestate
 import spikes
@@ -411,11 +412,18 @@ def duel(b, ct, r):
     if T not in sp:
         release(b, r, "enemy spike gone")
         return False
+    duel2 = homestate.switches(b.cfg)["duel2"]
     g = ld.get("g")
     if g is not None:
         if g not in mem.myturrets:
             release(b, r, "my spike gone")    # the core names a builder again while the enemy spike stands
             return False
+        if duel2 and r - ld["gr"] >= answer.spike_clock(EntityType.SPIKE):
+            # v12 line.duel2 (docs/selection-argument-3.md 5.4 item 3): the spike clock (14) has run since my spike went
+            # up and the enemy spike still stands: it is being healed or out-hit (P18); let it go, my spike stays (the
+            # core takes the target out of its duel alerts for the game: HomeState.duel_done)
+            _st(b)["ld_duel2_stop"] = _st(b).get("ld_duel2_stop", 0) + 1
+            return _drop(b, r, "duel2 clock")
         pos = ct.get_position()
         here = pos.y * W + pos.x
         if mem.dir_between(here, g) >= 0 and not spikes.in_reach(W, here, sp):
@@ -436,12 +444,17 @@ def duel(b, ct, r):
     en = mem.enemy_guess(b.core_xy())
     pos = ct.get_position()
     best = None
+    others = [s2 for s2 in sp if s2 != T]
+    if duel2 and spikes.my_spike_near(mem, T) is not None:
+        return _drop(b, r, "duel2 dueled")    # one spike of mine per enemy spike and game (5.4 item 3)
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             gx = T % W + dx
             gy = T // W + dy
             if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
                 gi = gy * W + gx
+                if duel2 and spikes.in_reach(W, gi, others):
+                    continue            # line.duel2 (5.4 item 1): n_e = 1 only; with n_e >= 2 one healer loses (P18)
                 if gi not in ld.get("bad", ()) and spikes.spot_ok(b, gi, en):
                     sd = spikes.stands(b, gi, sp)
                     if sd:
@@ -469,6 +482,7 @@ def duel(b, ct, r):
         mem.myturrets[gi] = EntityType.SPIKE
         b.did = True
         ld["g"] = gi
+        ld["gr"] = r
         _st(b)["ld_duel_spikes"] += 1
         b.ev("ld duel spike (%d,%d) on (%d,%d)" % (gi % W, gi // W, T % W, T // W))
         return True

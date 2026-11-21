@@ -1,0 +1,50 @@
+SLACK (titanium taken off the model spike/gunner cost) = 10
+scale model check: rounds where our only spend was one spike/gunner placement 618; model cost == spend in 473; |diff| <= 2 in 477
+   examples (kind, model cost, spend): [('gunner', 57, 57), ('gunner', 64, 64), ('gunner', 68, 68), ('spike', 70, 70), ('gunner', 40, 30), ('spike', 44, 34), ('spike', 46, 46), ('spike', 66, 56), ('gunner', 55, 55), ('gunner', 55, 55), ('spike', 62, 62), ('spike', 62, 62)]
+
+== v11 bare rounds 926 (S3/refute3b.txt counts 926 / 354 / 3404 with Chebyshev 14 and no gate model)
+   open_gate          653 (71%)
+   gunner_path         62 (7%)
+   unpaid             142 (15%)
+   nospot              10 (1%)
+   tie                 24 (3%)
+   other_first         34 (4%)
+   no_home_builder      1 (0%)
+   nearer threat kinds: [('gunner', 5), ('launcher', 2), ('sentinel', 25), ('spike', 2)]
+   concentration: largest single shooter 415 of 926 bare rounds (45%); top 3 599
+     Pantheon  heimaey  f0 r373  bare 415 {'open_gate': 330, 'unpaid': 85}
+     5m        hallands f0 r460  bare 128 {'other_first': 11, 'tie': 5, 'open_gate': 112}
+     The Flott dovre    f0 r94   bare  56 {'nospot': 10, 'gunner_path': 46}
+     Pantheon  fano     f0 r388  bare  55 {'unpaid': 34, 'open_gate': 21}
+     Lorem Ips fano     f0 r174  bare  48 {'gunner_path': 5, 'open_gate': 38, 'unpaid': 5}
+     Lorem Ips dovre    f0 r598  bare  33 {'no_home_builder': 1, 'open_gate': 28, 'other_first': 4}
+     5m        hallands f0 r460  bare  30 {'open_gate': 30}
+     Pantheon  senja    f0 r84   bare  28 {'gunner_path': 9, 'open_gate': 1, 'unpaid': 18}
+     The Flott tjorn    f0 r53   bare  25 {'tie': 8, 'open_gate': 17}
+     5m        hallands f0 r805  bare  21 {'other_first': 9, 'open_gate': 9, 'tie': 3}
+     The Flott fano     f0 r190  bare  20 {'open_gate': 20}
+     5m        hallands f0 r269  bare  20 {'open_gate': 18, 'other_first': 2}
+     The Flott tjorn    f0 r31   bare  10 {'gunner_path': 2, 'tie': 8}
+     5m        hallands f0 r806  bare  10 {'open_gate': 4, 'other_first': 6}
+
+== v10 bare rounds 354 (S3/refute3b.txt counts 926 / 354 / 3404 with Chebyshev 14 and no gate model)
+   open_gate          278 (79%)
+   gunner_path         31 (9%)
+   unpaid               2 (1%)
+   nospot               0 (0%)
+   tie                  3 (1%)
+   other_first          7 (2%)
+   no_home_builder     33 (9%)
+   nearer threat kinds: [('gunner', 4), ('sentinel', 3)]
+   concentration: largest single shooter 138 of 354 bare rounds (39%); top 3 234
+
+== v4d bare rounds 3404 (S3/refute3b.txt counts 926 / 354 / 3404 with Chebyshev 14 and no gate model)
+   open_gate          946 (28%)
+   gunner_path        473 (14%)
+   unpaid             562 (17%)
+   nospot              66 (2%)
+   tie                467 (14%)
+   other_first        655 (19%)
+   no_home_builder    235 (7%)
+   nearer threat kinds: [('gunner', 152), ('launcher', 2), ('sentinel', 453), ('spike', 48)]
+   concentration: largest single shooter 865 of 3404 bare rounds (25%); top 3 1106

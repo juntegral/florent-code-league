@@ -1,0 +1,51 @@
+siege games 107 (reviewer recount; S3/calc3c.txt:1 says 107)
+
+== v11: core-lost 11 (span <= 20: 1, span > 20 'slow': 10)
+  slow: damage on our core after the first sentinel shot: sentinel 11970 (98%), gunner 0, builder 186, other-kind hits 0 | our core heals x4 = 7172
+        span median 75.5 | peak simultaneous shooters (4-round window) median 2.0 | onset of the peak -> end median 32.0, <= 20 in 4 of 10 | core HP <= 250 -> end median 21.0, <= 20 in 5 of 10
+        shooters per game median 3.0, shooters that began after the first one: 27 of 37
+  fast: damage on our core after the first sentinel shot: sentinel 522 (100%), gunner 0, builder 0, other-kind hits 0 | our core heals x4 = 8
+        span median 10 | peak simultaneous shooters (4-round window) median 8 | onset of the peak -> end median 3, <= 20 in 1 of 1 | core HP <= 250 -> end median 4, <= 20 in 1 of 1
+        shooters per game median 8, shooters that began after the first one: 7 of 8
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core lost 14 of 27 (0.52)
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core kept 6 of 14 (0.43)
+   Big O     heimaey  span  32 peak 2 onset->end  19 hp250->end 10 sentinel dmg  450 gunner   0 builder 186 heals   37 | shooter starts [317, 330]
+   Lorem Ips fano     span 252 peak 2 onset->end  91 hp250->end 200 sentinel dmg 1476 gunner   0 builder   0 heals  242 | shooter starts [174, 312, 329, 335]
+   Pantheon  fano     span 215 peak 1 onset->end 215 hp250->end 28 sentinel dmg  576 gunner   0 builder   0 heals   25 | shooter starts [227, 388]
+   Pantheon  heimaey  span 414 peak 2 onset->end 386 hp250->end 361 sentinel dmg 3582 gunner   0 builder   0 heals  771 | shooter starts [373, 401]
+   Pantheon  senja    span  56 peak 1 onset->end  56 hp250->end 30 sentinel dmg  504 gunner   0 builder   0 heals    0 | shooter starts [84]
+   The Flott dovre    span  55 peak 4 onset->end   9 hp250->end 9 sentinel dmg  954 gunner   0 builder   0 heals  112 | shooter starts [94, 96, 137, 139, 140]
+   The Flott fano     span  91 peak 4 onset->end   2 hp250->end 8 sentinel dmg 1260 gunner   0 builder   0 heals  190 | shooter starts [163, 181, 190, 230, 242, 252]
+   The Flott hallands span  30 peak 3 onset->end  26 hp250->end 20 sentinel dmg  648 gunner   0 builder   0 heals   36 | shooter starts [154, 156, 158, 175, 177, 178]
+   The Flott heimaey  span  92 peak 4 onset->end   8 hp250->end 14 sentinel dmg 1602 gunner   0 builder   0 heals  275 | shooter starts [41, 42, 66, 71, 77, 114, 125]
+   The Flott tjorn    span  60 peak 2 onset->end  38 hp250->end 22 sentinel dmg  918 gunner   0 builder   0 heals  105 | shooter starts [31, 53]
+
+== v10: core-lost 13 (span <= 20: 2, span > 20 'slow': 11)
+  slow: damage on our core after the first sentinel shot: sentinel 8766 (99%), gunner 70, builder 0, other-kind hits 0 | our core heals x4 = 3416
+        span median 65 | peak simultaneous shooters (4-round window) median 2 | onset of the peak -> end median 19, <= 20 in 6 of 11 | core HP <= 250 -> end median 20, <= 20 in 6 of 11
+        shooters per game median 3, shooters that began after the first one: 34 of 45
+  fast: damage on our core after the first sentinel shot: sentinel 1008 (100%), gunner 0, builder 0, other-kind hits 0 | our core heals x4 = 0
+        span median 10.5 | peak simultaneous shooters (4-round window) median 7.0 | onset of the peak -> end median 2.5, <= 20 in 2 of 2 | core HP <= 250 -> end median 3.5, <= 20 in 2 of 2
+        shooters per game median 7.0, shooters that began after the first one: 12 of 14
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core lost 23 of 31 (0.74)
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core kept 10 of 11 (0.91)
+
+== v4d: core-lost 61 (span <= 20: 10, span > 20 'slow': 51)
+  slow: damage on our core after the first sentinel shot: sentinel 45270 (98%), gunner 364, builder 642, other-kind hits 0 | our core heals x4 = 21048
+        span median 72 | peak simultaneous shooters (4-round window) median 2 | onset of the peak -> end median 20, <= 20 in 26 of 51 | core HP <= 250 -> end median 22, <= 20 in 24 of 51
+        shooters per game median 3, shooters that began after the first one: 141 of 192
+  fast: damage on our core after the first sentinel shot: sentinel 5076 (100%), gunner 0, builder 0, other-kind hits 0 | our core heals x4 = 28
+        span median 12.5 | peak simultaneous shooters (4-round window) median 6.0 | onset of the peak -> end median 3.0, <= 20 in 10 of 10 | core HP <= 250 -> end median 5.0, <= 20 in 10 of 10
+        shooters per game median 6.0, shooters that began after the first one: 53 of 63
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core lost 72 of 136 (0.53)
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core kept 49 of 56 (0.88)
+
+== ALL: core-lost 85 (span <= 20: 13, span > 20 'slow': 72)
+  slow: damage on our core after the first sentinel shot: sentinel 66006 (98%), gunner 434, builder 828, other-kind hits 0 | our core heals x4 = 31636
+        span median 72.0 | peak simultaneous shooters (4-round window) median 2.0 | onset of the peak -> end median 20.5, <= 20 in 36 of 72 | core HP <= 250 -> end median 21.5, <= 20 in 35 of 72
+        shooters per game median 3.0, shooters that began after the first one: 202 of 274
+  fast: damage on our core after the first sentinel shot: sentinel 6606 (100%), gunner 0, builder 0, other-kind hits 0 | our core heals x4 = 36
+        span median 11 | peak simultaneous shooters (4-round window) median 6 | onset of the peak -> end median 3, <= 20 in 13 of 13 | core HP <= 250 -> end median 4, <= 20 in 13 of 13
+        shooters per game median 6, shooters that began after the first one: 72 of 85
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core lost 109 of 194 (0.56)
+  matched removal (removed within 30 rounds of its own first core shot, shooters with >= 30 rounds left): core kept 67 of 83 (0.81)

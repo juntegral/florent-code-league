@@ -1,0 +1,30 @@
+Review check 3 of docs/selection-argument-3.md (independent reviewer): the answer clock of turret.verify (5.1 items 1-2,
+section 11 'b.ans = {.. "hp": last seen HP}') run on the rule arithmetic alone. Rules: spike 12 to each neighbour every 4
+rounds, first strike the round after the build (R-SPK-01, probe D1-01); gunner 7 a round (doc:1080); heal +4 for each
+healer a round, capped at max HP (R-HEAL-01, doc:1028); sentinel HP 40 (doc:1370). Turn order inside a round is not known
+to the reviewer, so two observation points are run: the builder reads HP after the round's damage and heals ("end"), or
+between our damage and the enemy heals ("mid").
+spike  h=0 obs=end rule=last  | target gone r13 | next rung opens rNone | HP seen [28, 28, 28, 28, 16, 16, 16, 16, 4, 4, 4, 4]
+spike  h=0 obs=end rule=start | target gone r13 | next rung opens rNone | HP seen [28, 28, 28, 28, 16, 16, 16, 16, 4, 4, 4, 4]
+spike  h=0 obs=mid rule=last  | target gone r13 | next rung opens rNone | HP seen [28, 28, 28, 28, 16, 16, 16, 16, 4, 4, 4, 4]
+spike  h=0 obs=mid rule=start | target gone r13 | next rung opens rNone | HP seen [28, 28, 28, 28, 16, 16, 16, 16, 4, 4, 4, 4]
+spike  h=1 obs=end rule=last  | target gone rNone | next rung opens rNone | HP seen [32, 36, 40, 40, 32, 36, 40, 40, 32, 36, 40, 40]
+spike  h=1 obs=end rule=start | target gone rNone | next rung opens r15 | HP seen [32, 36, 40, 40, 32, 36, 40, 40, 32, 36, 40, 40]
+spike  h=1 obs=mid rule=last  | target gone rNone | next rung opens rNone | HP seen [28, 32, 36, 40, 28, 32, 36, 40, 28, 32, 36, 40]
+spike  h=1 obs=mid rule=start | target gone rNone | next rung opens r15 | HP seen [28, 32, 36, 40, 28, 32, 36, 40, 28, 32, 36, 40]
+spike  h=2 obs=end rule=last  | target gone rNone | next rung opens rNone | HP seen [36, 40, 40, 40, 36, 40, 40, 40, 36, 40, 40, 40]
+spike  h=2 obs=end rule=start | target gone rNone | next rung opens r15 | HP seen [36, 40, 40, 40, 36, 40, 40, 40, 36, 40, 40, 40]
+spike  h=2 obs=mid rule=last  | target gone rNone | next rung opens rNone | HP seen [28, 36, 40, 40, 28, 36, 40, 40, 28, 36, 40, 40]
+spike  h=2 obs=mid rule=start | target gone rNone | next rung opens r15 | HP seen [28, 36, 40, 40, 28, 36, 40, 40, 28, 36, 40, 40]
+gunner h=0 obs=end rule=last  | target gone r6 | next rung opens rNone | HP seen [33, 26, 19, 12, 5]
+gunner h=0 obs=end rule=start | target gone r6 | next rung opens rNone | HP seen [33, 26, 19, 12, 5]
+gunner h=0 obs=mid rule=last  | target gone r6 | next rung opens rNone | HP seen [33, 26, 19, 12, 5]
+gunner h=0 obs=mid rule=start | target gone r6 | next rung opens rNone | HP seen [33, 26, 19, 12, 5]
+gunner h=1 obs=end rule=last  | target gone r12 | next rung opens rNone | HP seen [37, 34, 31, 28, 25, 22, 19, 16, 13, 10, 7]
+gunner h=1 obs=end rule=start | target gone r12 | next rung opens rNone | HP seen [37, 34, 31, 28, 25, 22, 19, 16, 13, 10, 7]
+gunner h=1 obs=mid rule=last  | target gone r12 | next rung opens rNone | HP seen [33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3]
+gunner h=1 obs=mid rule=start | target gone r12 | next rung opens rNone | HP seen [33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3]
+gunner h=2 obs=end rule=last  | target gone rNone | next rung opens r8 | HP seen [40, 40, 40, 40, 40, 40, 40, 40]
+gunner h=2 obs=end rule=start | target gone rNone | next rung opens r8 | HP seen [40, 40, 40, 40, 40, 40, 40, 40]
+gunner h=2 obs=mid rule=last  | target gone rNone | next rung opens r8 | HP seen [33, 33, 33, 33, 33, 33, 33, 33]
+gunner h=2 obs=mid rule=start | target gone rNone | next rung opens r8 | HP seen [33, 33, 33, 33, 33, 33, 33, 33]

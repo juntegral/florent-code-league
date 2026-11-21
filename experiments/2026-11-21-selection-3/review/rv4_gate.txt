@@ -1,0 +1,18 @@
+v11  won  games  13 | departures  13, would be held by the PREP condition   1 in  1 games (wait until inflow or stock 140: median 1) | games where gate.recall would fire (a starve run > 2D)  0, of them games that reached FIRE  0
+v11  lost games  23 | departures  11, would be held by the PREP condition   0 in  0 games (wait until inflow or stock 140: median None) | games where gate.recall would fire (a starve run > 2D)  4, of them games that reached FIRE  0
+     aliasing: rounds with a voltium harvester connected 4344, of them dry4 453 (10.4%)
+v10  won  games  14 | departures  14, would be held by the PREP condition   0 in  0 games (wait until inflow or stock 140: median None) | games where gate.recall would fire (a starve run > 2D)  0, of them games that reached FIRE  0
+v10  lost games  22 | departures  12, would be held by the PREP condition   0 in  0 games (wait until inflow or stock 140: median None) | games where gate.recall would fire (a starve run > 2D)  5, of them games that reached FIRE  0
+     aliasing: rounds with a voltium harvester connected 3586, of them dry4 524 (14.6%)
+v4d  won  games  71 | departures  71, would be held by the PREP condition   3 in  3 games (wait until inflow or stock 140: median 1) | games where gate.recall would fire (a starve run > 2D)  0, of them games that reached FIRE  0
+v4d  lost games 109 | departures  48, would be held by the PREP condition   5 in  5 games (wait until inflow or stock 140: median 9999) | games where gate.recall would fire (a starve run > 2D) 15, of them games that reached FIRE  0
+     aliasing: rounds with a voltium harvester connected 17806, of them dry4 2485 (14.0%)
+ALL  won  games 101 | departures 101, would be held by the PREP condition   4 in  4 games (wait until inflow or stock 140: median 1) | games where gate.recall would fire (a starve run > 2D)  0, of them games that reached FIRE  0
+ALL  lost games 157 | departures  73, would be held by the PREP condition   6 in  6 games (wait until inflow or stock 140: median 9999) | games where gate.recall would fire (a starve run > 2D) 26, of them games that reached FIRE  0
+     aliasing: rounds with a voltium harvester connected 26230, of them dry4 3644 (13.9%)
+
+won games with a held departure or a recall-firing starve run:
+  v11  Leviathan tjorn    D  7 | held departures [(43, 70, 1)] | starve runs > 2D [] | FIRE r113
+  v4d  5m        fano     D  9 | held departures [(42, 120, 1)] | starve runs > 2D [] | FIRE r70
+  v4d  Leviathan fano     D  9 | held departures [(64, 120, 1)] | starve runs > 2D [] | FIRE r94
+  v4d  Leviathan fano     D  9 | held departures [(48, 98, 1)] | starve runs > 2D [] | FIRE r85
