@@ -158,8 +158,6 @@ def analyze(row, us):
     # lock168
     for thr, name in ((140, "lock168"), (60, "lock168_60")):
         out[name] = lock168(rows, phase, n, thr)
-        if ok and run0 is None:
-            run0 = r
     # siege
     near = sorted((r, x, y) for r, x, y in esent if r2core(x, y) <= 32)
     sg = None
