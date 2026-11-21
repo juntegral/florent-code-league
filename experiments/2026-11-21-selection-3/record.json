@@ -1,0 +1,46 @@
+{
+ "name": "selection-3",
+ "date": "2026-11-21",
+ "purpose": "Counts, rule arithmetic, baselines and thresholds for docs/selection-argument-3.md (third selection argument and the design of bots/v12), registered before any v12 code or game.",
+ "commands": [
+  "python3 -I experiments/2026-11-21-selection-3/calc3.py > experiments/2026-11-21-selection-3/calc3.txt",
+  "python3 -I experiments/2026-11-21-selection-3/calc3b.py > experiments/2026-11-21-selection-3/calc3b.txt",
+  "python3 -I experiments/2026-11-21-selection-3/calc3c.py > experiments/2026-11-21-selection-3/calc3c.txt",
+  "python3 -I experiments/2026-11-21-selection-3/calc3d.py > experiments/2026-11-21-selection-3/calc3d.txt",
+  "python3 -I experiments/2026-11-21-selection-3/calc3e.py > experiments/2026-11-21-selection-3/calc3e.txt",
+  "python3 -I experiments/2026-11-21-selection-3/thresholds3.py > experiments/2026-11-21-selection-3/thresholds3.txt",
+  "python3 -I experiments/2026-11-21-selection-3/refute3.py > experiments/2026-11-21-selection-3/refute3.txt",
+  "python3 -I experiments/2026-11-21-selection-3/refute3b.py > experiments/2026-11-21-selection-3/refute3b.txt",
+  "python3 -I experiments/2026-11-21-selection-3/refute3c.py > experiments/2026-11-21-selection-3/refute3c.txt",
+  "python3 -I -B rules/run_probes.py D1-01 P30",
+  "python3 -I -B rules/run_probes_d1.py",
+  "python3 -I -B rules/lint_citations.py docs/selection-argument-3.md"
+ ],
+ "exit_codes": "all 0 in the final runs (calc3d.py failed once with a SyntaxError before its first output, EXIT 1; fixed and rerun)",
+ "inputs": [
+  "ops/deep_queue.jsonl",
+  "ops/results.jsonl",
+  "ops/challenges.jsonl",
+  "replays of the game lists of experiments/2026-11-21-v11-server/games_v11.py (v11 42, v10 42, v4d 210) and dissect_games.py (6)"
+ ],
+ "detectors_reused": [
+  "experiments/2026-11-20-replay-reading/rr.py (open_game, cached_series, milestones)",
+  "tools/replay/decode.py"
+ ],
+ "constraints_kept": {
+  "server_actions": 0,
+  "games_run": "2 local rule-probe games only",
+  "replays_read": 300,
+  "replays_refused": 0,
+  "sealed_maps_touched": 0,
+  "holdout_games_decoded": 0,
+  "bots_modified": 0
+ },
+ "notes": [
+  "All 300 games were read for earlier verdicts; here they are selection material and baselines, never the evaluation of v12.",
+  "All counts come from the six band combat maps; whether the base rates hold on other maps is unknown (docs/selection-argument-3.md P24).",
+  "calc3e.py E1 counts enemy builders on a target's orthogonal neighbours from builder paths; adjacency is not healing (P12).",
+  "refute3c.py titanium bands are raw titanium, not the bot's scaled spike cost.",
+  "Rule register: R-SPK-04, R-BAR-01, R-SPAWN-01 merged from rules/probes/d1_register_proposed.jsonl (removed); probe D1-01 added to rules/probes/probes.json and its check c_d1 to rules/run_probes.py."
+ ]
+}

@@ -31,7 +31,7 @@ python3 -I -B rules/test_lint.py          # 린트의 단위 시험
 - `doc_status`: `stated` 문서에 있다, `silent` 문서에 없다(`doc`는 빈 목록), `ambiguous` 모호하거나 문서끼리 어긋난다, `contradicts_engine` 문서가 엔진(또는 맵 풀)과 다르다.
 - `engine_status`: `confirmed`, `refuted`, `partly`, `unprobed`. `R-CLM-*`는 원문의 주장을 그대로 적은 줄이다(기대지 말 것). 사실은 notes가 가리키는 id에 있다.
 - 탐침은 로컬 fcode 2.6.0의 동작이다. 서버 엔진과 같은지는 보지 않았다(`docs/rules-audit.md` M5).
-- 수: 문서 상태 stated 33, silent 21, ambiguous 16, contradicts_engine 8. 엔진 상태 confirmed 70, partly 3, refuted 2, unprobed 3(R-SPK-02, R-VIS-03, R-UNIT-03).
+- 수(2026-11-21, 85줄): 문서 상태 stated 39, silent 22, ambiguous 14, contradicts_engine 10. 엔진 상태 confirmed 74, partly 5, refuted 2, unprobed 4. 결정 1의 탐침 사실 셋(R-SPK-04, R-BAR-01, R-SPAWN-01; 탐침 D1-01, `run_probes_d1.py`로 따로도 돈다)은 `docs/selection-argument-3.md`를 쓰며 합쳤다.
 
 ## 출처
 
