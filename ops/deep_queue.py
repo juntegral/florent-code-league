@@ -147,7 +147,9 @@ def build_deep(st, results, challenges, ho):
         c = challenges.get(mid) or {}
         if c.get("purpose") == "dissect":
             reasons.append("dissect")
-        if candidate is not None and r.get("our_version") == candidate:
+        # verdict games are the candidate's games from OUR tickets only; its ladder games are not read (user decision
+        # 2026-11-20 20:58: analyse only games from the unrated tickets we planned)
+        if candidate is not None and r.get("our_version") == candidate and r.get("kind") != "ladder" and mid in challenges:
             reasons.append("candidate")
         if not reasons:
             continue
