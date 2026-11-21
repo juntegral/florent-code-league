@@ -443,3 +443,5 @@ v12는 `bots/v11`의 사본에서 시작한다. v4d, v10, v11, `_judge`는 고�
 ### 13.3 멈춘 까닭
 
 남은 것은 구현 세부(G4의 로컬 비교에 쓸 판 수, G6 스크립트의 꼴)다. 결정을 바꿀 반박은 더 없다. 다만 G8이 v12를 올리기 전에 결론을 바꿀 수 있다. 그래서 그 결과를 본 뒤 이 절에 한 줄을 더한다.
+
+**13.3 덧붙임(G8의 길, 보내기 전에 적음).** 로컬 인형 대신 서버의 `band_holdout`(band 팀, 같은 고정 판, 고르는 데 쓰지 않은 맵 lofoten·samso·inari, 결과만 봄)을 쓴다. v4d(서버 판 5)가 이미 두 바퀴(12경기)를 뒀다. v11(판 10)도 같은 두 바퀴를 둔다(`challenge.py run band_holdout --repeat 2 --purpose verdict`). 판정은 `challenge.py compare 5 10 --set band_holdout`의 짝 블록이다. 읽는 법: band에서의 v11−v4d와 band_holdout에서의 v11−v4d를 견준다. holdout의 dm이 band의 dm보다 1 SE 넘게 낮고 0 아래면, "집 답이 고르는 맵의 꼴에 기댄다"는 가설이 선다. 그러면 v12를 올리기 전에 다시 논증하고, `release_eval`을 앞당긴다. 블록이 10에 못 미치면 판정하지 않고 그렇게 적는다. 그 판들은 해독하지 않는다.
