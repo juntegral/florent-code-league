@@ -1,6 +1,6 @@
-"""Entry settings of v12 (docs/selection-argument-3.md section 11, pre-registered at 5dd2a13). SHIP is v11's upload entry
-unchanged (bots/v11/entries.py SHIP); FIRST = SHIP + turret.verify + turret.hold; the add-ons go one at a time on FIRST
-(RECALL = gate.recall, HOLD2 = ring.hold2, DUEL2 = line.duel2). Every new switch off = SHIP (main_base.py,
+"""Entry settings of v12 (docs/selection-argument-3.md section 11, pre-registered at 5dd2a13, amended in 13.2 at 56b4998).
+SHIP is v11's upload entry unchanged (bots/v11/entries.py SHIP); FIRST = SHIP + turret.verify + turret.hold + line.duel2
+(13.2 G7); the add-ons go one at a time on FIRST (RECALL = gate.recall, HOLD2 = ring.hold2). Every new switch off = SHIP (main_base.py,
 c_report_base.py). main.py and c_report.py run FIRST (loop/mistakes.md row 10).
 
 v11's docstring follows (the names below it are kept so that SHIP is built exactly as in v11).
@@ -45,8 +45,10 @@ RESERVE2 = {"gate": {"reserve2": True}}
 # expansion; salvo.first4 and home.replace stay add-ons.
 SHIP = plus(BASE, {"spawn": {"safe": True}}, RESERVE2)
 
-# v12 (docs/selection-argument-3.md 11): the first candidate and its add-ons
-FIRST = plus(SHIP, {"turret": {"verify": True, "hold": True}})
+# v12 (docs/selection-argument-3.md 11, amended in 13.2 G7): the first candidate is SHIP + turret.verify + turret.hold +
+# line.duel2 (each its own switch: diagnosis 2's registered rule said build line.duel2, experiments/2026-11-21-v12-local/
+# diag2.txt); gate.recall and ring.hold2 are add-ons on it
+DUEL2 = {"line": {"duel2": True}}
+FIRST = plus(SHIP, {"turret": {"verify": True, "hold": True}}, DUEL2)
 RECALL = {"gate": {"recall": True}}
 HOLD2 = {"ring": {"hold2": True}}
-DUEL2 = {"line": {"duel2": True}}

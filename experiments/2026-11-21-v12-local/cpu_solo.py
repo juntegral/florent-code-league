@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """CPU with one game at a time (check 2 of docs/selection-argument-2.md 11: max CPU per unit-turn under 5 ms solo on the
-heaviest allowed map). v11 copy of experiments/2026-11-21-v10-local/cpu_solo.py.
+heaviest allowed map). v12 copy of experiments/2026-11-21-v11-local/cpu_solo.py: the v12 report entries (c_log_* games of
+the scene grid are rerun with the matching c_report_* entry), the largest allowed maps inari 44x24, hallands and dovre
+31x31 and the bank's b076 32x24 against v4d, and siege_drain on dovre and b26 (the defend-heavy games of diagnosis 1).
+v11 copy of experiments/2026-11-21-v10-local/cpu_solo.py.
 Games: the six v11 games with the largest turn time in a_grid / a_eco (run two at a time), plus the first candidate
 (c_report) and each add-on against v4d on the largest allowed maps by area (inari 44x24, then hallands and dovre: the
 map sizes printed below), both seats. Each is rerun alone; from the replay
@@ -62,15 +65,19 @@ def per_turn(path):
 
 def main():
     rows = []
-    for n in ("a_grid", "a_eco"):
+    for n in ("a_ident", "a_ident2", "a_main", "a_eco", "s_games", "s_addon", "s_addon_bank"):
         p = os.path.join(HERE, n + ".jsonl")
         if os.path.exists(p):
             rows += [json.loads(l) for l in open(p)]
+    ren = {"bots/v12/c_log_s.py": "bots/v12/c_report.py", "bots/v12/c_log_sbase.py": "bots/v12/c_report_base.py",
+           "bots/v12/c_log_recall.py": "bots/v12/c_report_recall.py", "bots/v12/c_log_hold2.py": "bots/v12/c_report_hold2.py",
+           "bots/v12/c_log.py": "bots/v12/c_report.py"}
     cand = []
     for d in rows:
         for t, me in (("A", d["a"]), ("B", d["b"])):
-            if me.startswith("bots/v11/") and d.get("replay"):
-                cand.append((d["replay"]["max_exec_us"][t], d["a"], d["b"], d["map"], d["seed"]))
+            if me.startswith("bots/v12/") and d.get("replay"):
+                cand.append((d["replay"]["max_exec_us"][t], ren.get(d["a"], d["a"]), ren.get(d["b"], d["b"]), d["map"],
+                             d["seed"]))
     cand.sort(reverse=True)
     pick = []
     for x in cand:
@@ -78,11 +85,12 @@ def main():
             break
         if x[1:] not in pick:
             pick.append(x[1:])
-    # largest allowed maps by area: from the replay headers is not kept in rows; read the map files' size via one game each
-    for mp in ("inari", "hallands", "dovre"):
-        for a in ("bots/v11/c_report.py", "bots/v11/c_report_first4.py", "bots/v11/c_report_replace.py",
-                  "bots/v11/c_report_reserve2.py"):
-            for spec in ((a, "bots/v4d/c_report.py", mp, 1), ("bots/v4d/c_report.py", a, mp, 1)):
+    ents = ("bots/v12/c_report.py", "bots/v12/c_report_recall.py", "bots/v12/c_report_hold2.py")
+    for mp, opp in (("inari", "bots/v4d/c_report.py"), ("hallands", "bots/v4d/c_report.py"),
+                    ("dovre", "bots/v4d/c_report.py"), ("bank/b076_rot_32x24", "bots/v4d/c_report.py"),
+                    ("dovre", "bots/_probe/siege_drain.py"), ("bank/b26_my_22x22", "bots/_probe/siege_drain.py")):
+        for a in ents:
+            for spec in ((a, opp, mp, 1), (opp, a, mp, 1)):
                 if spec not in pick:
                     pick.append(spec)
     with tempfile.TemporaryDirectory() as tmp:

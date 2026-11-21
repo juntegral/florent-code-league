@@ -6,7 +6,7 @@ read(path) walks the turns once (decode.py's convention: the state of round r is
   W, H, cores {team: (x, y)} (top-left of the 2x2 core), ents {id: {kind, team, x, y, born, died, max_hp}} (x, y: where
   it was placed; builders move), hp {id: [(r, delta, hp_after)]} (every update_hp, heals included), fires
   [(r, team, shooter_kind, fx, fy, tx, ty)], heals [(r, bot_id, team, tx, ty)], attacks [(r, bot_id, team, tx, ty)],
-  pos {bot_id: [(r, x, y)]} (placement and every move), play [{A: {ammo, voltium, titanium}, B: ...}] per round,
+  pos {bot_id: [(r, x, y)]} (placement and every move), play [{A: {ammo, voltium, titanium, voltium_collected}, B: ...}] per round,
   turns (number of rounds).
 alive(e, r): born <= r and (died is None or r < died)."""
 import os
@@ -31,6 +31,7 @@ def read(path):
     pit = mp.get("pit")
     if pit and pit.get("axis", 0) == 0:
         W += pit.get("width", 0)          # the engine widens a pit map (schema.md Map.1/.2); axis 0 = east-west
+    env = [list(r.get("tiles", [])) for r in mp.get("rows", [])]     # env[y][x]: 0 empty, 1 wall, 2 Ti, 4 V, 5 void
     cores = {}
     ents = {}
     for c in mp.get("cores", []):
@@ -45,7 +46,8 @@ def read(path):
     attacks = []
     pos = {}
     play = []
-    players = {"A": {"ammo": 0, "voltium": 0, "titanium": 500}, "B": {"ammo": 0, "voltium": 0, "titanium": 500}}
+    players = {"A": {"ammo": 0, "voltium": 0, "titanium": 500, "voltium_collected": 0},
+               "B": {"ammo": 0, "voltium": 0, "titanium": 500, "voltium_collected": 0}}
     live_xy = {}
     turns = rp.get("turns", [])
     for r, turn in enumerate(turns):
@@ -91,7 +93,8 @@ def read(path):
                     if key in pl:
                         p = pl[key]
                         players[tm] = {"ammo": p.get("ammo", 0), "voltium": p.get("voltium", 0),
-                                       "titanium": p.get("titanium", 0)}
+                                       "titanium": p.get("titanium", 0),
+                                       "voltium_collected": p.get("voltium_collected", 0)}
             elif "fire_turret" in u:
                 ft = u["fire_turret"]
                 fx, fy = decode._pos(ft.get("from"))
@@ -112,7 +115,7 @@ def read(path):
                 if i in ents:
                     attacks.append((r, i, ents[i]["team"], tx, ty))
         play.append({"A": dict(players["A"]), "B": dict(players["B"])})
-    return {"W": W, "H": H, "cores": cores, "ents": ents, "hp": hp, "fires": fires, "heals": heals, "attacks": attacks,
+    return {"W": W, "H": H, "env": env, "cores": cores, "ents": ents, "hp": hp, "fires": fires, "heals": heals, "attacks": attacks,
             "pos": pos, "play": play, "turns": len(turns), "winner": decode.team_name(rp["winner"]) if "winner" in rp else None,
             "win_condition": rp.get("win_condition")}
 

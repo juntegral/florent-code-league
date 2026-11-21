@@ -24,6 +24,8 @@ an event "defx <why> (x,y)" naming the target it was about):
 from fcode import EntityType, Position
 
 import answer
+import comms
+import linedef
 from mapmem import K_CONV, K_CORE, K_HARV
 from squad import D8
 
@@ -307,40 +309,40 @@ def _healers(b, ct, t):
 
 
 def answer_state(b, ct, t, et, r, ammo):
-    """turret.verify's cover (5.1 item 2): updates this builder's clocks for target t and says whether t counts as
-    covered. b.ans[t] = {"gun": round I first saw a gunner of mine lined up on t, "spk": round I first saw one spike of mine
-    beside it, "hp": its HP when I last saw it, "gun_failed": the gun clock ran out on it once}."""
+    """turret.verify's cover (5.1 item 2 as amended by 13.2 G1): updates this builder's clocks for target t and says whether
+    t counts as covered. b.ans[t] = {"gun": round the gun clock started (I first saw a gunner of mine lined up on t),
+    "gun_hp": the target's HP when it started (the first HP I read after that), "spk"/"spk_hp": the same for one spike of
+    mine beside it, "gun_failed": the gun clock ran out on it once}. A clock starts again only when the target's HP is
+    below the HP recorded when that clock started, and that HP becomes the new reference (G1: wear healed back is no
+    progress; the clock is the time to remove it unhealed)."""
     mem = b.mem
     st = b.ans.get(t)
     if st is None:
-        st = b.ans[t] = {"gun": None, "spk": None, "hp": None, "gun_failed": False}
+        st = b.ans[t] = {"gun": None, "gun_hp": None, "spk": None, "spk_hp": None, "gun_failed": False}
     nspk = len(_spikes_beside(mem, t))
     gl = any(e == EntityType.GUNNER and covered_by(mem, g, t) for g, e in mem.myturrets.items())
+    hp = None
     P = Position(t % b.W, t // b.W)
     try:
         if ct.is_in_vision(P):
             bid = ct.get_tile_building_id(P)
             if bid is not None and ct.get_team(bid) != ct.get_team():
                 hp = ct.get_hp(bid)
-                if st["hp"] is not None and hp < st["hp"]:
-                    # falling: the answer is wearing it; count its clock again from now (5.1 item 2, last point)
-                    if st["gun"] is not None:
-                        st["gun"] = r
-                    if st["spk"] is not None:
-                        st["spk"] = r
-                st["hp"] = hp
     except Exception:
-        pass
-    if nspk >= 1:
-        if st["spk"] is None:
-            st["spk"] = r
-    else:
-        st["spk"] = None
-    if gl:
-        if st["gun"] is None:
-            st["gun"] = r
-    else:
-        st["gun"] = None
+        hp = None
+    for on, k in ((nspk >= 1, "spk"), (gl, "gun")):
+        if not on:
+            st[k] = None
+            st[k + "_hp"] = None
+        elif st[k] is None:
+            st[k] = r
+            st[k + "_hp"] = hp
+        elif hp is not None:
+            if st[k + "_hp"] is None:
+                st[k + "_hp"] = hp
+            elif hp < st[k + "_hp"]:
+                st[k] = r
+                st[k + "_hp"] = hp
     if nspk >= answer.MAX_SPIKES:
         return True
     if nspk == 1:
@@ -434,7 +436,12 @@ def defend_v(b, ct, r, dc, mode, pos):
         gspots = [(g, dr, "g") for g, dr in gunner_spots(b, t, et) if g not in bad] if use_gunner else []
         sspots = []
         beside = _spikes_beside(mem, t)
-        if et != EntityType.SPIKE and spike_paid and len(beside) < answer.MAX_SPIKES:
+        # 13.2 G3: a spike only turret.verify opens (a second spike, or a target v11's cover would count as answered)
+        # also passes linedef's pay rule (bots/v11/linedef.py:87-96: once the stock has reached the departure gate the
+        # salvo's titanium stays); a target v11 itself would answer keeps v11's rule (Ti >= spike cost + 20)
+        vopen = bool(beside) or covered(mem, t)
+        if et != EntityType.SPIKE and spike_paid and len(beside) < answer.MAX_SPIKES and \
+                (not vopen or linedef._pay_ok(b, ct, ct.get_spike_cost())):
             for dx in (-1, 0, 1):
                 for dy in (-1, 0, 1):
                     gx = t % W + dx
@@ -465,7 +472,7 @@ def defend_v(b, ct, r, dc, mode, pos):
                 first_why = ("unreach" if anystand else "nostand", t)
             elif et == EntityType.SPIKE:
                 first_why = ("spiketgt", t)
-            elif not spike_paid:
+            elif not spike_paid or (vopen and len(beside) < answer.MAX_SPIKES):
                 first_why = ("unpaid", t)
             else:
                 first_why = ("nospot", t)
@@ -520,14 +527,23 @@ def defend_v(b, ct, r, dc, mode, pos):
             _why(b, "covered", None, open_)   # someone else's spike went up meanwhile: covered after all
             b.def_v = None
             return False
+        vopen = live_n >= 1 or bool(_spikes_beside(mem, t)) or covered(mem, t)
+        if vopen and not linedef._pay_ok(b, ct, ct.get_spike_cost()):
+            _why(b, "unpaid", t, open_)          # 13.2 G3, checked again at the build
+            return False
         if ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P):
             ct.build_spike(P)
             mem.set_building(g, -1, 6, 1, 0)
             mem.myturrets[g] = EntityType.SPIKE
             b.did = True
             b.def_vfails = 0
-            b.ev("spike at (%d,%d) on (%d,%d)" % (P.x, P.y, t % W, t // W))
+            b.ev("spike at (%d,%d) on (%d,%d)%s" % (P.x, P.y, t % W, t // W, " vopen" if vopen else ""))
             _why(b, "built", t)
+            if vopen:
+                # 13.2 G3: spikes only turret.verify opened, and those before FIRE (report lines only)
+                b.stats["ver_open_spikes"] = b.stats.get("ver_open_spikes", 0) + 1
+                if b.head[6] < comms.PH_FIRE:
+                    b.stats["ver_open_spikes_prefire"] = b.stats.get("ver_open_spikes_prefire", 0) + 1
         else:
             _why(b, "cannot", t)
     return True
