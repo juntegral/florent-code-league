@@ -71,6 +71,7 @@ class CoreUnit:
         self.strike = strike.StrikeCtl(cfg, self.eco)
         self.hs = homestate.HomeState(self, cfg)      # v10 home.sense (off: inert, = v4d)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
+        self.rep_streak = 0
         self.rep_born = {}        # home.replace: worker number -> round of a spawn only home.replace asked for
         self.volt_done = set()
         self.volt_blocked = set()
@@ -745,6 +746,25 @@ class CoreUnit:
         self.strike.step(self, ct, r)
         self.control(ct, r)
         self.assign(r, ct)
+        dem = False
+        if self.cfg["home"]["replace"] and self.hs.pin_now > 0:
+            n = self.n_alive(ct)
+            dem = self.target_builders(ct, r, pin=False) <= n < self.target_builders(ct, r)
+            held0 = self.stats.get("rsv_spawn_held", 0)
         if self.spawn(ct, r):
             self.assign(r, ct)
+            self.rep_streak = 0
+        elif dem:
+            # report lines only (home.replace's behaviour scene, 7): rounds home.replace asked for a builder and none came,
+            # held by the titanium rules (the value rule of 5.2 or the plain cost) or by anything else (gap, cull, ring)
+            if ct.get_global_resources() < ct.get_builder_bot_cost() + self.cfg["bots"]["reserve_ti"] or \
+                    self.stats.get("rsv_spawn_held", 0) > held0:
+                self.stats["rep_held_value"] = self.stats.get("rep_held_value", 0) + 1
+                self.rep_streak = 0
+            else:
+                self.rep_streak += 1
+                self.stats["rep_held_other"] = self.stats.get("rep_held_other", 0) + 1
+                self.stats["rep_other_max"] = max(self.stats.get("rep_other_max", 0), self.rep_streak)
+        if dem:
+            self.stats["rep_demand"] = self.stats.get("rep_demand", 0) + 1
         self.write_all(ct, r)
