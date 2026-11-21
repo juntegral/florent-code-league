@@ -1,0 +1,156 @@
+==== bots/v4d/c_report.py: 240 seats (126 won), GO 179
+  salvo.first4 PLACE behaviour (gate 420): cond met 104; PLACE lag <= 2: 44, > 2: 60 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 26', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 26', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 0, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 142; lag <= 2: 82, > 2: 60 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 28', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 28', 'senja entrance_blocker.py s1 A lag 13'], no PLACE > 3 rounds: 0
+  PLACE games 150 (solo 62); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 1 (first four solo with a FIRE: [1, 0, 2, 2]), full 4; first_place (stat) 0 of places 0
+  ready games 157: ready->PLACE/end >= 10 in 124 (first six: 5 of 6); median 30; need rise median 8.800000000000068; placed while waiting median 1
+  titanium-only games 66: ->PLACE/end >= 10 in 40 (first six: 4 of 6); median 14
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 0, allowed 0, held spawns 0 (stats)
+  siege games 78: our phase at the first siege sentinel ['senja c_report.py A ph3', 'senja v10_base_report.py A ph3', 'senja main_base.py A ph3', 'senja c_report_base.py A ph3', 'senja main.py A ph3', 'senja c_report.py A ph3', 'senja c_report_first4.py A ph1', 'senja c_report_replace.py A ph3', 'senja c_report_reserve2.py A ph3', 'fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'fano v10_base_report.py B ph2', 'fano v10_base_report.py A ph2', 'fano main_base.py B ph2', 'fano main_base.py A ph2', 'fano c_report_base.py B ph2', 'fano c_report_base.py A ph2', 'fano main.py B ph2', 'fano main.py A ph2', 'fano c_report.py B ph2', 'fano c_report.py A ph2', 'fano c_report_first4.py B ph2', 'fano c_report_first4.py A ph2', 'fano c_report_replace.py B ph2', 'fano c_report_replace.py A ph2', 'fano c_report_reserve2.py B ph2', 'fano c_report_reserve2.py A ph2', 'hallands c_report.py B ph1', 'hallands v10_base_report.py B ph1', 'hallands main_base.py B ph1', 'hallands c_report_base.py B ph1', 'hallands main.py B ph1', 'hallands c_report.py B ph1', 'hallands c_report_first4.py B ph1', 'hallands c_report_replace.py B ph1', 'hallands c_report_reserve2.py B ph1', 'tjorn c_report.py A ph3', 'tjorn early_sentinel.py B ph1', 'tjorn v10_base_report.py A ph3', 'tjorn main_base.py A ph3', 'tjorn c_report_base.py A ph3', 'tjorn main.py A ph3', 'tjorn c_report.py A ph3', 'tjorn c_report_first4.py A ph0', 'tjorn c_report_replace.py A ph3', 'tjorn c_report_reserve2.py A ph3', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'heimaey v10_base_report.py B ph1', 'heimaey main_base.py B ph1', 'heimaey c_report_base.py B ph1', 'heimaey main.py B ph1', 'heimaey c_report.py B ph1', 'heimaey c_report_first4.py B ph1', 'heimaey c_report_first4.py A ph1', 'heimaey c_report_replace.py B ph1', 'heimaey c_report_reserve2.py B ph1', 'lofoten c_report.py B ph0', 'lofoten v10_base_report.py B ph0', 'lofoten main_base.py B ph0', 'lofoten c_report_base.py B ph0', 'lofoten main.py B ph0', 'lofoten c_report.py B ph0', 'lofoten c_report_replace.py B ph0', 'lofoten c_report_reserve2.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0', 'samso v10_base_report.py B ph1', 'samso main_base.py B ph1', 'samso c_report_base.py B ph1', 'samso main.py B ph1', 'samso c_report.py B ph1', 'samso c_report_first4.py B ph1', 'samso c_report_first4.py A ph3', 'samso c_report_replace.py B ph1', 'samso c_report_reserve2.py B ph1'] (won 23)
+  spawn deaths in spike reach 13 (games 2); born in reach 259; safe_held 0, safe_moved 0 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 0 (games 0): responder carried that round in the squad 0; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): none
+  expansion before FIRE in won games 126: line buildings placed median 14, harvesters at FIRE median 8, Ti collected at FIRE median 1140, at end median 1450
+
+==== experiments/2026-11-21-v11-local/v10_base_report.py: 84 seats (64 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 52; PLACE lag <= 2: 24, > 2: 28 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 26', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 26', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 0, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 60; lag <= 2: 32, > 2: 28 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 28', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 28', 'senja entrance_blocker.py s1 A lag 13'], no PLACE > 3 rounds: 0
+  PLACE games 61 (solo 28); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [1, 0, 2, 2]), full 4; first_place (stat) 0 of places 0
+  ready games 61: ready->PLACE/end >= 10 in 48 (first six: 5 of 6); median 30; need rise median 4.399999999999977; placed while waiting median 2
+  titanium-only games 23: ->PLACE/end >= 10 in 16 (first six: 3 of 6); median 19
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 0, allowed 0, held spawns 0 (stats)
+  siege games 13: our phase at the first siege sentinel ['senja c_report.py A ph3', 'fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 23 (games 3); born in reach 233; safe_held 0, safe_moved 0 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): none
+  expansion before FIRE in won games 64: line buildings placed median 18, harvesters at FIRE median 9, Ti collected at FIRE median 1140, at end median 1370
+
+==== bots/v11/main_base.py: 84 seats (64 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 52; PLACE lag <= 2: 24, > 2: 28 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 26', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 26', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 0, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 60; lag <= 2: 32, > 2: 28 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 28', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 28', 'senja entrance_blocker.py s1 A lag 13'], no PLACE > 3 rounds: 0
+  PLACE games 61 (solo 28); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [1, 0, 2, 2]), full 4; first_place (stat) 0 of places 0
+  ready games 61: ready->PLACE/end >= 10 in 48 (first six: 5 of 6); median 30; need rise median 4.399999999999977; placed while waiting median 2
+  titanium-only games 23: ->PLACE/end >= 10 in 16 (first six: 3 of 6); median 19
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 0, allowed 0, held spawns 0 (stats)
+  siege games 13: our phase at the first siege sentinel ['senja c_report.py A ph3', 'fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 23 (games 3); born in reach 233; safe_held 0, safe_moved 0 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): none
+  expansion before FIRE in won games 64: line buildings placed median 18, harvesters at FIRE median 9, Ti collected at FIRE median 1140, at end median 1370
+
+==== bots/v11/c_report_base.py: 84 seats (64 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 52; PLACE lag <= 2: 24, > 2: 28 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 26', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 26', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 0, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 60; lag <= 2: 32, > 2: 28 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 12', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 17', 'senja spike_mine.py s1 B lag 28', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 28', 'senja entrance_blocker.py s1 A lag 13'], no PLACE > 3 rounds: 0
+  PLACE games 61 (solo 28); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [1, 0, 2, 2]), full 4; first_place (stat) 0 of places 24
+  ready games 61: ready->PLACE/end >= 10 in 48 (first six: 5 of 6); median 30; need rise median 4.399999999999977; placed while waiting median 2
+  titanium-only games 23: ->PLACE/end >= 10 in 16 (first six: 3 of 6); median 19
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 0, allowed 0, held spawns 0 (stats)
+  siege games 13: our phase at the first siege sentinel ['senja c_report.py A ph3', 'fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 23 (games 3); born in reach 233; safe_held 0, safe_moved 0 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): [('al_none_reach', 256), ('al_none_alone', 43), ('ld_refuse_spike_reach', 6), ('al_none_nobody', 2)]
+  expansion before FIRE in won games 64: line buildings placed median 18, harvesters at FIRE median 9, Ti collected at FIRE median 1140, at end median 1370
+
+==== bots/v11/main.py: 84 seats (65 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 49; PLACE lag <= 2: 19, > 2: 29 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 21', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 1, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 60; lag <= 2: 30, > 2: 29 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 29', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 29', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 29', 'senja entrance_blocker.py s1 A lag 16'], no PLACE > 3 rounds: 1
+  PLACE games 61 (solo 29); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [3, 0, 2, 4]), full 4; first_place (stat) 0 of places 0
+  ready games 60: ready->PLACE/end >= 10 in 50 (first six: 5 of 6); median 30; need rise median 4.399999999999977; placed while waiting median 1
+  titanium-only games 23: ->PLACE/end >= 10 in 18 (first six: 4 of 6); median 14
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 0, allowed 0, held spawns 0 (stats)
+  siege games 13: our phase at the first siege sentinel ['fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn c_report.py B ph2', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 0 (games 0); born in reach 0; safe_held 0, safe_moved 0 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): none
+  expansion before FIRE in won games 65: line buildings placed median 15, harvesters at FIRE median 8, Ti collected at FIRE median 990, at end median 1230
+
+==== bots/v11/c_report.py: 84 seats (65 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 49; PLACE lag <= 2: 19, > 2: 29 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 21', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 1, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 60; lag <= 2: 30, > 2: 29 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 29', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 29', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 29', 'senja entrance_blocker.py s1 A lag 16'], no PLACE > 3 rounds: 1
+  PLACE games 61 (solo 29); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [3, 0, 2, 4]), full 4; first_place (stat) 0 of places 24
+  ready games 60: ready->PLACE/end >= 10 in 50 (first six: 5 of 6); median 30; need rise median 4.399999999999977; placed while waiting median 1
+  titanium-only games 23: ->PLACE/end >= 10 in 18 (first six: 4 of 6); median 14
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 6895, allowed 46, held spawns 133 (stats)
+  siege games 13: our phase at the first siege sentinel ['fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn c_report.py B ph2', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 0 (games 0); born in reach 0; safe_held 892, safe_moved 167 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): [('al_none_reach', 223), ('al_none_alone', 43), ('al_none_nobody', 8), ('ld_refuse_spike_reach', 6)]
+  expansion before FIRE in won games 65: line buildings placed median 15, harvesters at FIRE median 8, Ti collected at FIRE median 990, at end median 1230
+
+==== bots/v11/c_report_first4.py: 84 seats (66 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 35; PLACE lag <= 2: 35, > 2: 0 ([]), no PLACE > 3 rounds: 0, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 53; lag <= 2: 53, > 2: 0 [], no PLACE > 3 rounds: 0
+  PLACE games 62 (solo 34); sentinel lost between PLACE and FIRE in 3; sentinels at FIRE median: solo 4 (first four solo with a FIRE: [4, 4, 5, 4]), full 4; first_place (stat) 21 of places 28
+  ready games 53: ready->PLACE/end >= 10 in 34 (first six: 6 of 6); median 16; need rise median 0.0; placed while waiting median 0
+  titanium-only games 37: ->PLACE/end >= 10 in 34 (first six: 6 of 6); median 18
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 7839, allowed 37, held spawns 133 (stats)
+  siege games 11: our phase at the first siege sentinel ['fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn early_sentinel.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph2', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 0 (games 0); born in reach 0; safe_held 892, safe_moved 167 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 6; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): [('al_none_reach', 211), ('al_none_alone', 43), ('al_none_nobody', 8), ('ld_refuse_spike_reach', 6), ('ld_refuse_nopath', 2), ('ld_refuse_empty', 1)]
+  expansion before FIRE in won games 66: line buildings placed median 15, harvesters at FIRE median 7, Ti collected at FIRE median 910, at end median 1040
+
+==== bots/v11/c_report_replace.py: 84 seats (66 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 50; PLACE lag <= 2: 21, > 2: 28 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 21', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 1, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 62; lag <= 2: 33, > 2: 28 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 29', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 29', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 29', 'senja entrance_blocker.py s1 A lag 16'], no PLACE > 3 rounds: 1
+  PLACE games 63 (solo 28); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [3, 0, 2, 4]), full 4; first_place (stat) 0 of places 27
+  ready games 62: ready->PLACE/end >= 10 in 49 (first six: 5 of 6); median 22; need rise median 4.399999999999977; placed while waiting median 1
+  titanium-only games 26: ->PLACE/end >= 10 in 17 (first six: 4 of 6); median 12
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 6739, allowed 51, held spawns 178 (stats)
+  siege games 13: our phase at the first siege sentinel ['fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn c_report.py B ph2', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 0 (games 0); born in reach 0; safe_held 892, safe_moved 167 (stats)
+  home.replace (stats): games pinned 9, pin rounds 1606, demand rounds 66, held by value 54, held other 0 (longest 0), replace spawns 12, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 4; r2_departs 0, r2_held 0, reserve_wait 0 (stats)
+  diagnosis 2 (stats): [('al_none_reach', 184), ('al_none_alone', 43), ('al_none_nobody', 8), ('ld_refuse_spike_reach', 6)]
+  expansion before FIRE in won games 66: line buildings placed median 15, harvesters at FIRE median 8, Ti collected at FIRE median 990, at end median 1210
+
+==== bots/v11/c_report_reserve2.py: 84 seats (67 won), GO 66
+  salvo.first4 PLACE behaviour (gate 420): cond met 51; PLACE lag <= 2: 20, > 2: 30 (['senja c_report.py s1 B lag 30', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 28', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 21', 'senja spike_raider.py s1 A lag 4']), no PLACE > 3 rounds: 1, unclear (game ended): 0
+  (gate as read, model need_ti) cond met 63; lag <= 2: 32, > 2: 30 ['senja c_report.py s1 B lag 33', 'senja early_sentinel.py s1 A lag 16', 'senja early_sentinel.py s1 B lag 29', 'senja spike_mine.py s1 A lag 16', 'senja spike_mine.py s1 B lag 29', 'senja spike_raider.py s1 A lag 4', 'senja spike_raider.py s1 B lag 29', 'senja entrance_blocker.py s1 A lag 16'], no PLACE > 3 rounds: 1
+  PLACE games 64 (solo 31); sentinel lost between PLACE and FIRE in 0; sentinels at FIRE median: solo 2 (first four solo with a FIRE: [3, 0, 2, 4]), full 4; first_place (stat) 0 of places 26
+  ready games 63: ready->PLACE/end >= 10 in 53 (first six: 5 of 6); median 24; need rise median 0.0; placed while waiting median 1
+  titanium-only games 25: ->PLACE/end >= 10 in 19 (first six: 4 of 6); median 14
+  lock168 games 0 (from stock 60: 0); salvo.reserve held ore claims 7544, allowed 50, held spawns 133 (stats)
+  siege games 13: our phase at the first siege sentinel ['fano c_report.py A ph2', 'fano c_report.py B ph2', 'fano early_sentinel.py A ph0', 'hallands c_report.py B ph1', 'tjorn c_report.py A ph3', 'tjorn c_report.py B ph2', 'tjorn early_sentinel.py B ph1', 'heimaey c_report.py B ph1', 'heimaey early_sentinel.py A ph1', 'lofoten c_report.py B ph0', 'samso c_report.py B ph1', 'samso early_sentinel.py A ph0', 'samso early_sentinel.py B ph0'] (won 7)
+  spawn deaths in spike reach 0 (games 0); born in reach 0; safe_held 892, safe_moved 167 (stats)
+  home.replace (stats): games pinned 0, pin rounds 0, demand rounds 0, held by value 0, held other 0 (longest 0), replace spawns 0, culled within 20 0 (games with >= 2: 0)
+  pressed departures 18 (games 18): responder carried that round in the squad 0; r2_departs 12, r2_held 8, reserve_wait 0 (stats)
+  diagnosis 2 (stats): [('al_none_reach', 175), ('al_none_alone', 43), ('al_none_nobody', 8), ('ld_refuse_spike_reach', 6)]
+  expansion before FIRE in won games 67: line buildings placed median 15, harvesters at FIRE median 8, Ti collected at FIRE median 990, at end median 1210
+
+==== paired bots/v11/c_report.py vs bots/v11/c_report_base.py (same map, opponent, seat, seed)
+  opponent bots/v4d/c_report.py: games 20; won first 11, base 10; both won 10, first only 1, base only 0
+    both won: turns median first 174 base 174; FIRE round median first 117 base 119
+    r100 (games alive in both 18): harvesters median first 8 base 8, first < base in 6, > in 1; line buildings median 61 / 61; Ti collected median 580 / 580
+    r150 (games alive in both 10): harvesters median first 9 base 9, first < base in 0, > in 0; line buildings median 95 / 95; Ti collected median 1250 / 1250
+    r200 (games alive in both 8): harvesters median first 10 base 10, first < base in 0, > in 0; line buildings median 109 / 109; Ti collected median 3570 / 3570
+    differs: senja c_report.py seat A: first won (turns 149, place 121, fire 130), base lost (turns 137, place 106, fire 115)
+  opponent all: games 84; won first 65, base 64; both won 64, first only 1, base only 0
+    both won: turns median first 185 base 200; FIRE round median first 151 base 169
+    r100 (games alive in both 80): harvesters median first 6 base 6, first < base in 16, > in 5; line buildings median 48 / 50; Ti collected median 480 / 480
+    r150 (games alive in both 57): harvesters median first 7 base 7, first < base in 3, > in 1; line buildings median 60 / 61; Ti collected median 730 / 800
+    r200 (games alive in both 43): harvesters median first 8 base 8, first < base in 2, > in 1; line buildings median 67 / 67; Ti collected median 980 / 1010
+    differs: senja c_report.py seat A: first won (turns 149, place 121, fire 130), base lost (turns 137, place 106, fire 115)
+==== paired bots/v11/c_report_first4.py vs bots/v11/c_report.py (same map, opponent, seat, seed)
+  opponent bots/v4d/c_report.py: games 20; won first 12, base 11; both won 10, first only 2, base only 1
+    both won: turns median first 174 base 174; FIRE round median first 117 base 117
+    r100 (games alive in both 18): harvesters median first 7 base 8, first < base in 1, > in 0; line buildings median 61 / 61; Ti collected median 580 / 580
+    r150 (games alive in both 10): harvesters median first 9 base 9, first < base in 0, > in 0; line buildings median 95 / 95; Ti collected median 1250 / 1250
+    r200 (games alive in both 8): harvesters median first 10 base 10, first < base in 0, > in 0; line buildings median 109 / 109; Ti collected median 3570 / 3570
+    differs: senja c_report.py seat A: first lost (turns 159, place 121, fire 148), base won (turns 149, place 121, fire 130)
+    differs: tjorn c_report.py seat B: first won (turns 123, place 89, fire 106), base lost (turns 139, place 114, fire 123)
+    differs: heimaey c_report.py seat B: first won (turns 126, place 100, fire 112), base lost (turns 128, place None, fire None)
+  opponent all: games 84; won first 66, base 65; both won 64, first only 2, base only 1
+    both won: turns median first 180 base 185; FIRE round median first 151 base 151
+    r100 (games alive in both 78): harvesters median first 5 base 5, first < base in 2, > in 0; line buildings median 48 / 48; Ti collected median 480 / 480
+    r150 (games alive in both 55): harvesters median first 7 base 7, first < base in 1, > in 0; line buildings median 60 / 60; Ti collected median 710 / 710
+    r200 (games alive in both 40): harvesters median first 8 base 8, first < base in 0, > in 0; line buildings median 67 / 67; Ti collected median 970 / 970
+    differs: senja c_report.py seat A: first lost (turns 159, place 121, fire 148), base won (turns 149, place 121, fire 130)
+    differs: tjorn c_report.py seat B: first won (turns 123, place 89, fire 106), base lost (turns 139, place 114, fire 123)
+    differs: heimaey c_report.py seat B: first won (turns 126, place 100, fire 112), base lost (turns 128, place None, fire None)
