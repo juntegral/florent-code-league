@@ -1,0 +1,11 @@
+v11 Big O combat: {'dovre': [False], 'fano': [False], 'hallands': [False], 'heimaey': [False], 'senja': [True], 'tjorn': [False]} -> 1 wins of 6
+v10 Big O combat: {'dovre': [False], 'fano': [False], 'hallands': [False], 'heimaey': [False], 'senja': [True], 'tjorn': [True]} -> 2 wins of 6
+null = v4d (5 per block): per-block rates {'dovre': '0/5', 'fano': '0/5', 'hallands': '2/5', 'heimaey': '3/5', 'senja': '5/5', 'tjorn': '2/5'}; expected wins 2.40
+   P(v11 wins <= 1 | null) = 0.144
+   P(v10 wins <= 2 | null) = 0.552
+null = v4d + v10 pooled: per-block rates {'dovre': '0/6', 'fano': '0/6', 'hallands': '2/6', 'heimaey': '3/6', 'senja': '6/6', 'tjorn': '3/6'}; expected wins 2.33
+   P(v11 wins <= 1 | null) = 0.167
+v11 vs v4d: Big O block dd [0.0, 0.0, -0.4, -0.6, 0.0, 0.0, -0.4], mean -0.200; exact sign-flip one-sided P(mean <= observed) = 1/8 = 0.125
+v11 vs v10: Big O block dd [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0], mean -0.143; exact sign-flip one-sided P(mean <= observed) = 1/2 = 0.500
+reference: repeat flip rate 0.117 per game pair (power.txt B); K10 false alarm 0.13-0.17 (power.txt L); per-opponent MDE80 0.398 with one ticket (power.txt I)
+v10 + v11 together: 3 wins of 12; P(<= 3 | v4d rates, two games a block) = 0.138; expected 4.80

@@ -1,0 +1,529 @@
+B2 7f7483dd-2361-4e6e-8a7f-1162531b246a_5 vs Big O, map tjorn, our seat A, our core (3, 13), enemy core (17, 13), result LOSS by titanium_collected at r999
+milestones: {'v_conn': 12, 'stock60': 53, 'go': 54, 'stock140': None, 'place': None, 'fire': None, 'enemy_core_hit': None, 'end': 999}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  340    0 0 0 4 500 |  0  1 6 500 {}
+  20 |  1(1)  1   10  333   20 0 0 4 500 |  1  1 6 500 {}
+  30 |  1(1)  1   30  349   60 0 1 4 500 |  2  3 6 500 {}
+  40 |  1(1)  1   40  369   80 0 1 4 500 |  2  3 6 500 {}
+  50 |  1(1)  1   50  374  100 0 1 4 500 |  2  3 6 500 {}
+  60 |  1(1)  1   60  301  120 1 1 5 500 |  3  3 6 500 {'gunner': 1}
+  70 |  0(0)  1   60  286  120 1 2 5 500 |  3  4 6 500 {'gunner': 1}
+  80 |  0(0)  1   56  229  112 1 2 5 500 |  4  6 6 500 {'gunner': 1}
+  90 |  0(0)  1   48  206   96 1 2 5 500 |  6  6 6 500 {'gunner': 1}
+ 100 |  0(0)  1   30  186   60 1 2 5 500 |  7  7 6 500 {'gunner': 1}
+ 110 |  0(0)  1   10  198   20 1 2 5 500 |  8  8 6 500 {'gunner': 1}
+ 120 |  0(0)  1    0  218    0 1 2 5 500 |  8 10 6 500 {'gunner': 1}
+ 130 |  0(0)  1    0  188    0 1 2 5 500 |  9 10 6 500 {}
+ 140 |  0(0)  1    0  167    0 1 2 5 500 | 10 10 6 500 {'gunner': 1}
+ 150 |  0(0)  1    0  177    0 1 2 4 500 | 11 11 6 500 {'gunner': 2}
+ 160 |  0(0)  1    0  197    0 1 2 4 500 | 11 12 6 500 {'gunner': 2}
+ 170 |  0(0)  1    0  207    0 1 2 4 500 | 12 14 6 500 {'gunner': 1}
+ 180 |  0(0)  1    0  227    0 1 2 4 500 | 14 14 5 500 {'gunner': 1}
+ 190 |  0(0)  1    0  242    0 1 2 4 500 | 14 14 4 500 {'sentinel': 1}
+ 200 |  0(0)  1    0  225    0 1 2 3 500 | 14 14 5 500 {'sentinel': 1}
+ 210 |  0(0)  0    0  245    0 1 2 3 500 | 14 14 4 500 {'sentinel': 1}
+ 220 |  0(0)  0    0  218    0 1 2 3 500 | 14 14 4 500 {'gunner': 1}
+ 230 |  0(0)  0    0  233    0 1 2 3 500 | 14 14 5 500 {}
+ 240 |  0(0)  0    0  184    0 1 2 4 500 | 14 14 6 500 {}
+ 250 |  0(0)  0    0  174    0 1 2 4 500 | 14 14 7 500 {}
+ 260 |  0(0)  0    0  156    0 0 2 4 500 | 14 14 8 500 {'gunner': 1}
+ 270 |  0(0)  0    0  119    0 0 2 3 500 | 14 14 8 500 {'gunner': 2}
+ 280 |  0(0)  0    0   68    0 0 2 4 500 | 13 13 9 500 {}
+ 290 |  0(0)  0    0   87    0 0 2 4 500 | 14 14 10 500 {}
+ 300 |  0(0)  0    0  117    0 0 2 4 500 | 14 14 10 500 {}
+ 310 |  0(0)  0    0  137    0 0 2 4 500 | 12 13 11 500 {}
+ 320 |  0(0)  0    0  154    0 0 2 4 500 | 12 13 12 500 {}
+ 330 |  0(0)  0    0  158    0 0 2 4 500 | 12 13 12 500 {'gunner': 2, 'sentinel': 1}
+ 340 |  0(0)  0    0  188    0 0 2 4 500 | 12 14 12 500 {'gunner': 2, 'sentinel': 1}
+ 350 |  0(0)  0    0  161    0 0 2 4 500 | 14 14 12 500 {'gunner': 1}
+ 360 |  0(0)  0    0  177    0 0 2 4 500 | 13 13 11 500 {'gunner': 2}
+ 370 |  0(0)  0    0  174    0 0 2 3 500 | 12 13 11 500 {'gunner': 1}
+ 380 |  0(0)  0    0  196    0 0 2 3 500 | 12 13 11 500 {'gunner': 2}
+ 390 |  0(0)  0    0  147    0 0 2 3 500 | 12 13 11 500 {'gunner': 1}
+ 400 |  0(0)  0    0  108    0 0 2 4 498 | 13 13 11 500 {'gunner': 2, 'sentinel': 1}
+ 410 |  0(0)  0    0  120    0 0 2 4 500 | 14 14 11 500 {'gunner': 1}
+ 420 |  0(0)  0    0  143    0 0 2 4 498 | 14 14 11 500 {'gunner': 1}
+ 430 |  0(0)  0    0  158    0 0 2 4 492 | 14 14 11 500 {'gunner': 1}
+ 440 |  0(0)  0    0  180    0 0 2 4 496 | 14 14 11 500 {'gunner': 1}
+ 450 |  0(0)  0    0  121    0 0 2 5 498 | 14 14 11 500 {'gunner': 1}
+ 460 |  0(0)  0    0  144    0 0 2 5 500 | 12 13 12 500 {'gunner': 1}
+ 470 |  0(0)  0    0  160    0 0 2 5 492 | 12 13 12 500 {'gunner': 1}
+ 480 |  0(0)  0    0  182    0 0 2 5 496 | 12 13 13 500 {'gunner': 1}
+ 490 |  0(0)  0    0  116    0 0 2 6 500 | 13 13 13 500 {'gunner': 1}
+ 500 |  0(0)  0    0   81    0 0 2 6 480 | 13 13 13 500 {'gunner': 2, 'sentinel': 1}
+ 510 |  0(0)  0    0   38    0 0 2 5 416 | 12 13 11 500 {'gunner': 2, 'sentinel': 1}
+ 520 |  0(0)  0    0   44    0 0 2 4 370 | 12 13 9 500 {'gunner': 2, 'sentinel': 1}
+ 530 |  0(0)  0    0   43    0 0 2 4 286 | 13 13 9 500 {'gunner': 2, 'sentinel': 1}
+ 540 |  0(0)  0    0   53    0 0 2 4 310 | 14 14 9 500 {'gunner': 2}
+ 550 |  0(0)  0    0   53    0 0 2 4 316 | 14 14 9 500 {'gunner': 2, 'sentinel': 1}
+ 560 |  0(0)  0    0   63    0 0 2 4 390 | 13 13 9 500 {'gunner': 2}
+ 570 |  0(0)  0    0   63    0 0 2 4 470 | 12 13 8 500 {'gunner': 2}
+ 580 |  0(0)  0    0   33    0 0 2 4 500 | 13 13 8 500 {'gunner': 3}
+ 590 |  0(0)  0    0   53    0 0 2 4 500 | 14 14 8 500 {'gunner': 1}
+ 600 |  0(0)  0    0   83    0 0 2 4 500 | 14 14 8 500 {'gunner': 1}
+ 610 |  0(0)  0    0   89    0 0 2 4 500 | 14 14 8 500 {'gunner': 1}
+ 620 |  0(0)  0    0  107    0 0 2 4 500 | 11 12 9 500 {'gunner': 1}
+ 630 |  0(0)  0    0  127    0 0 2 4 500 | 11 12 10 500 {'gunner': 2, 'sentinel': 1}
+ 640 |  0(0)  0    0  157    0 0 2 4 500 | 11 12 10 500 {'gunner': 1}
+ 650 |  0(0)  0    0  177    0 0 2 4 500 | 12 13 10 500 {'gunner': 1}
+ 660 |  0(0)  0    0  189    0 0 2 4 500 | 14 14 8 500 {'gunner': 1}
+ 670 |  0(0)  0    0  193    0 0 2 4 500 | 11 12 7 500 {'gunner': 3}
+ 680 |  0(0)  0    0  205    0 0 2 4 500 | 13 13 5 500 {'gunner': 4}
+ 690 |  0(0)  0    0  209    0 0 2 4 500 | 11 11 4 500 {'gunner': 3}
+ 700 |  0(0)  0    0  197    0 0 2 4 500 | 10 11 5 500 {'gunner': 3}
+ 710 |  0(0)  0    0  173    0 0 2 4 500 |  8  8 5 500 {'gunner': 3}
+ 720 |  0(0)  0    0  203    0 0 2 4 500 |  8  8 6 500 {'gunner': 3}
+ 730 |  0(0)  0    0  223    0 0 2 4 500 |  8  8 4 500 {'gunner': 3, 'sentinel': 1}
+ 740 |  0(0)  0    0  253    0 0 2 4 500 |  8  8 4 500 {'gunner': 3}
+ 750 |  0(0)  0    0  273    0 0 2 4 500 |  8  8 3 500 {'gunner': 3, 'sentinel': 1}
+ 760 |  0(0)  0    0  303    0 0 2 4 500 |  8  8 4 500 {'gunner': 3}
+ 770 |  0(0)  0    0  303    0 0 2 4 500 |  8  8 5 500 {'gunner': 3}
+ 780 |  0(0)  0    0  323    0 0 2 4 500 |  7  7 5 500 {'gunner': 4, 'sentinel': 1}
+ 790 |  0(0)  0    0  343    0 0 2 4 500 |  7  7 5 500 {'gunner': 4, 'sentinel': 1}
+ 800 |  0(0)  0    0  373    0 0 2 4 500 |  7  7 5 500 {'gunner': 4, 'sentinel': 1}
+ 810 |  0(0)  0    0  393    0 0 2 4 500 |  7  7 6 500 {'gunner': 4, 'sentinel': 1}
+ 820 |  0(0)  0    0  423    0 0 2 4 500 |  7  7 5 500 {'gunner': 5, 'sentinel': 3}
+ 830 |  0(0)  0    0  443    0 0 2 4 500 |  7  7 5 500 {'gunner': 5, 'sentinel': 3}
+ 840 |  0(0)  0    0  473    0 0 2 4 500 |  7  7 5 500 {'gunner': 5, 'sentinel': 3}
+ 850 |  0(0)  0    0  493    0 0 2 4 500 |  7  7 5 500 {'gunner': 4, 'sentinel': 4}
+ 860 |  0(0)  0    0  523    0 0 2 4 500 |  7  7 6 500 {'gunner': 3, 'sentinel': 2}
+ 870 |  0(0)  0    0  543    0 0 2 4 500 |  7  7 7 500 {'gunner': 3, 'sentinel': 2}
+ 880 |  0(0)  0    0  573    0 0 2 4 500 |  7  7 8 500 {'gunner': 3, 'sentinel': 2}
+ 890 |  0(0)  0    0  593    0 0 2 4 500 |  7  7 8 500 {'gunner': 3, 'sentinel': 2}
+ 900 |  0(0)  0    0  623    0 0 2 4 500 |  7  7 9 500 {'gunner': 3, 'sentinel': 2}
+ 910 |  0(0)  0    0  643    0 0 2 4 500 |  7  7 9 500 {'gunner': 3, 'sentinel': 2}
+ 920 |  0(0)  0    0  673    0 0 2 4 500 |  8  8 10 500 {'gunner': 3, 'sentinel': 2}
+ 930 |  0(0)  0    0  693    0 0 2 4 500 |  8  8 10 500 {'gunner': 4, 'sentinel': 2}
+ 940 |  0(0)  0    0  723    0 0 2 4 500 |  8  8 10 500 {'gunner': 4, 'sentinel': 2}
+ 950 |  0(0)  0    0  743    0 0 2 4 500 |  8  8 10 500 {'gunner': 4, 'sentinel': 2}
+ 960 |  0(0)  0    0  771    0 0 2 4 500 |  7  7 10 500 {'gunner': 4, 'sentinel': 2}
+ 970 |  0(0)  0    0  791    0 0 2 4 500 |  8  8 10 500 {'gunner': 4, 'sentinel': 2}
+ 980 |  0(0)  0    0  821    0 0 2 4 500 |  8  8 9 500 {'gunner': 5, 'sentinel': 2}
+ 990 |  0(0)  0    0  841    0 0 2 4 500 |  8  8 9 500 {'gunner': 5, 'sentinel': 3}
+ 999 |  0(0)  0    0  871    0 0 2 4 500 |  8  8 9 500 {'gunner': 5, 'sentinel': 3}
+
+timeline
+r19   THEM places conveyor at (9,16) core+6,3 d5 beside ours
+r21   THEM places harvester at (8,16) core+5,3 d4 beside ours | THEM e4 at (5,15) hits conveyor(ours) at (4,15) core+1,2 d1
+r22   THEM places conveyor at (10,16) core+7,3 d6 beside ours | STORE cls 0 -> 1 | STORE alert (4,15) responder #1
+r24   THEM places conveyor at (11,16) core+8,3 d7
+r26   THEM places conveyor at (12,16) core+9,3 d8
+r27   US u2(#1) heals conveyor at (4,15)
+r28   US u2(#1) heals conveyor at (4,15) | THEM places conveyor at (12,15) core+9,2 d8
+r29   US u2(#1) heals conveyor at (4,15)
+r30   US u2(#1) heals conveyor at (4,15)
+r31   US u2(#1) heals conveyor at (4,15)
+r32   US u2(#1) heals conveyor at (4,15)
+r33   US u2(#1) heals conveyor at (4,15)
+r34   US u2(#1) heals conveyor at (4,15)
+r35   US u2(#1) heals conveyor at (4,15)
+r36   US u2(#1) heals conveyor at (4,15)
+r37   US u2(#1) heals conveyor at (4,15)
+r38   US u2(#1) heals conveyor at (4,15)
+r39   US u2(#1) heals conveyor at (4,15)
+r40   US u2(#1) heals conveyor at (4,15)
+r41   US u2(#1) heals conveyor at (4,15)
+r42   US u2(#1) heals conveyor at (4,15)
+r43   US u2(#1) heals conveyor at (4,15)
+r44   US u2(#1) heals conveyor at (4,15)
+r45   US u2(#1) heals conveyor at (4,15)
+r46   US u2(#1) heals conveyor at (4,15)
+r47   US u2(#1) heals conveyor at (4,15)
+r48   US u2(#1) heals conveyor at (4,15)
+r49   US u2(#1) heals conveyor at (4,15)
+r50   US u2(#1) heals conveyor at (4,15)
+r51   US u2(#1) heals conveyor at (4,15)
+r52   US u2(#1) heals conveyor at (4,15)
+r53   US u2(#1) heals conveyor at (4,15)
+r54   US u2(#1) heals conveyor at (4,15) | STORE phase 0 -> 1 squad [0, 2, 3]
+r55   US u2(#1) heals conveyor at (4,15)
+r56   US u2(#1) heals conveyor at (4,15)
+r57   US u2(#1) heals conveyor at (4,15)
+r58   US u2(#1) heals conveyor at (4,15)
+r59   THEM places gunner at (1,13) core+-2,0 d2
+r60   US places gunner at (1,15) core+-2,2
+r61   THEM gunner shots on our gunner x1
+r62   THEM gunner shots on our gunner x1
+r63   THEM gunner shots on our gunner x1
+r64   US u2(#1) heals conveyor at (4,15) | US loses gunner at (1,15) core+-2,2 d2 by ['gunner']
+r67   THEM e6 at (2,6) hits conveyor(ours) at (3,6) core+0,-7 d7
+r68   US places gunner at (1,15) core+-2,2 | THEM gunner shots on our gunner x1
+r69   US loses conveyor at (4,15) core+1,2 d1 by ['builder'] | THEM gunner shots on our gunner x1
+r70   THEM gunner shots on our gunner x1 | STORE cls 1 -> 2
+r71   THEM places barrier at (4,15) core+1,2 d1 beside ours | US loses gunner at (1,15) core+-2,2 d2 by ['gunner']
+r72   THEM e4 at (5,15) hits conveyor(ours) at (6,15) core+3,2 d2 | REPORT #1 R_REOPEN (9,15) status 0
+r73   STORE alert (6,15) responder #4
+r75   US places gunner at (1,15) core+-2,2 | THEM gunner shots on our gunner x1
+r76   THEM gunner shots on our gunner x1
+r77   US loses conveyor at (3,6) core+0,-7 d7 by ['builder'] | THEM gunner shots on our gunner x1
+r78   US loses gunner at (1,15) core+-2,2 d2 by ['gunner'] | REPORT #1 R_THREAT (4,15) status 2
+r80   US places gunner at (1,15) core+-2,2 | THEM e6 at (3,6) hits conveyor(ours) at (3,7) core+0,-6 d6 | THEM gunner shots on our gunner x1
+r81   THEM gunner shots on our gunner x1
+r82   US loses conveyor at (6,15) core+3,2 d2 by ['builder'] | THEM gunner shots on our gunner x1
+r83   US loses gunner at (1,15) core+-2,2 d2 by ['gunner'] | STORE alert (3,7) responder #7
+r85   THEM e4 at (6,15) hits conveyor(ours) at (7,15) core+4,2 d3
+r86   STORE alert (7,15) responder #4
+r87   US places gunner at (1,15) core+-2,2 | THEM gunner shots on our gunner x1
+r88   THEM gunner shots on our gunner x1
+r89   US loses conveyor at (3,7) core+0,-6 d6 by ['builder'] | THEM gunner shots on our gunner x1
+r90   US loses gunner at (1,15) core+-2,2 d2 by ['gunner']
+r91   US places gunner at (0,13) core+-3,0
+r92   THEM e6 at (3,7) hits conveyor(ours) at (4,7) core+1,-6 d6
+r94   US loses conveyor at (7,15) core+4,2 d3 by ['builder']
+r95   STORE alert (4,7) responder #7
+r96   THEM e4 at (6,15) hits conveyor(ours) at (5,15) core+2,2 d1 | THEM e6 at (3,7) hits conveyor(ours) at (4,7) core+1,-6 d6
+r97   STORE alert (5,15) responder #1
+r103  US u2(#1) heals conveyor at (5,15) | US loses conveyor at (4,7) core+1,-6 d6 by ['builder']
+r104  US u2(#1) heals conveyor at (5,15)
+r105  US u2(#1) heals conveyor at (5,15)
+r106  US u2(#1) heals conveyor at (5,15) | THEM e6 at (4,7) hits conveyor(ours) at (4,8) core+1,-5 d5
+r107  US u2(#1) heals conveyor at (5,15)
+r108  US u2(#1) heals conveyor at (5,15)
+r109  US u2(#1) heals conveyor at (5,15)
+r110  US u2(#1) heals conveyor at (5,15)
+r111  US u2(#1) heals conveyor at (5,15)
+r112  US u2(#1) heals conveyor at (5,15)
+r113  US u2(#1) heals conveyor at (5,15) | THEM gunner shots on our gunner x1
+r114  US u2(#1) heals conveyor at (5,15) | THEM gunner shots on our gunner x1
+r115  US u2(#1) heals conveyor at (5,15) | US loses conveyor at (4,8) core+1,-5 d5 by ['builder'] | THEM gunner shots on our gunner x1
+r116  US u2(#1) heals conveyor at (5,15) | US loses gunner at (0,13) core+-3,0 d3 by ['gunner']
+r117  US u2(#1) heals conveyor at (5,15)
+r118  US u2(#1) heals conveyor at (5,15)
+r119  US u2(#1) heals conveyor at (5,15) | THEM e6 at (4,8) hits conveyor(ours) at (4,9) core+1,-4 d4
+r120  US u2(#1) heals conveyor at (5,15) | STORE alert (4,9) responder #1
+r125  US places spike at (2,12) core+-1,-1
+r128  US loses conveyor at (4,9) core+1,-4 d4 by ['builder']
+r129  US rebuilds conveyor at (4,9) 1 rounds after its loss by ['u2(#1)'] | US loses conveyor at (5,15) core+2,2 d1 by ['builder']
+r130  US u2(#1) heals conveyor at (4,9) | THEM loses gunner at (1,13)
+r131  US u2(#1) heals conveyor at (4,9) | THEM places barrier at (5,15) core+2,2 d1
+r132  US u2(#1) heals conveyor at (4,9)
+r133  US u2(#1) heals conveyor at (4,9) | THEM e4 at (7,15) hits conveyor(ours) at (7,16) core+4,3 d3
+r134  US u2(#1) heals conveyor at (4,9) | STORE alert (7,16) responder #4
+r135  US u2(#1) heals conveyor at (4,9)
+r136  US u2(#1) heals conveyor at (4,9) | THEM places gunner at (6,12) core+3,-1 d2
+r137  THEM gunner shots on our conveyor x1
+r138  US places spike at (5,11) core+2,-2 | THEM gunner shots on our conveyor x1
+r139  US loses conveyor at (4,12) core+1,-1 d1 by ['gunner']
+r140  US u2(#1) heals conveyor at (4,9)
+r141  US u2(#1) heals conveyor at (4,9)
+r142  US u2(#1) heals conveyor at (4,9) | US loses conveyor at (7,16) core+4,3 d3 by ['builder']
+r143  US u2(#1) heals conveyor at (4,9)
+r144  US u2(#1) heals conveyor at (4,9) | THEM places barrier at (7,16) core+4,3 d3 beside ours
+r145  US u2(#1) heals conveyor at (4,9) | THEM e4 at (7,15) hits conveyor(ours) at (8,15) core+5,2 d4
+r146  US u2(#1) heals conveyor at (4,9)
+r147  US u2(#1) heals conveyor at (4,9) | STORE alert (8,15) responder #4
+r148  US u2(#1) heals conveyor at (4,9) | US builder u3(#2) dies at (12,6) (damaged)
+r149  US u2(#1) heals conveyor at (4,9)
+r150  US u2(#1) heals conveyor at (4,9)
+r151  US u2(#1) heals conveyor at (4,9)
+r152  US u2(#1) heals conveyor at (4,9)
+r153  US u2(#1) heals conveyor at (4,9)
+r154  US u2(#1) heals conveyor at (4,9) | US loses conveyor at (8,15) core+5,2 d4 by ['builder']
+r155  US u2(#1) heals conveyor at (4,9)
+r156  US u2(#1) heals conveyor at (4,9) | THEM places barrier at (8,15) core+5,2 d4 beside ours
+r157  US u2(#1) heals conveyor at (4,9)
+r158  US u2(#1) heals conveyor at (4,9)
+r159  US u2(#1) heals conveyor at (4,9)
+r160  US u2(#1) heals conveyor at (4,9) | THEM e4 at (6,17) hits conveyor(ours) at (7,17) core+4,4 d3
+r161  US u2(#1) heals conveyor at (4,9)
+r162  US u2(#1) heals conveyor at (4,9)
+r163  US u2(#1) heals conveyor at (4,9)
+r164  US u2(#1) heals conveyor at (4,9)
+r165  US u2(#1) heals conveyor at (4,9)
+r166  US u2(#1) heals conveyor at (4,9)
+r167  US u2(#1) heals conveyor at (4,9)
+r168  US u2(#1) heals conveyor at (4,9)
+r169  US u2(#1) heals conveyor at (4,9) | US loses conveyor at (7,17) core+4,4 d3 by ['builder']
+r170  US u2(#1) heals conveyor at (4,9)
+r171  US u2(#1) heals conveyor at (4,9) | THEM places barrier at (7,17) core+4,4 d3 beside ours
+r172  US u2(#1) heals conveyor at (4,9)
+r173  US u2(#1) heals conveyor at (4,9)
+r174  US u2(#1) heals conveyor at (4,9)
+r175  US u2(#1) heals conveyor at (4,9)
+r176  US u2(#1) heals conveyor at (4,9)
+r177  US u2(#1) heals conveyor at (4,9)
+r178  US u2(#1) heals conveyor at (4,9)
+r179  US u2(#1) heals conveyor at (4,9) | THEM builder e1 dies at (4,12) (damaged)
+r180  US u2(#1) heals conveyor at (4,9)
+r181  US u2(#1) heals conveyor at (4,9)
+r182  US u2(#1) heals conveyor at (4,9)
+r183  US u2(#1) heals conveyor at (4,9) | THEM e4 at (2,14) hits conveyor(ours) at (2,13) core+-1,0 d1 | THEM loses gunner at (6,12)
+r184  US u2(#1) heals conveyor at (4,9) | STORE alert (2,13) responder #1
+r188  THEM places sentinel at (5,13) core+2,0 d1
+r189  THEM builder e2 dies at (6,12) (damaged)
+r192  US places spike at (4,12) core+1,-1 | US loses conveyor at (2,13) core+-1,0 d1 by ['builder']
+r193  US loses conveyor at (4,9) core+1,-4 d4 by ['builder']
+r194  THEM places barrier at (2,13) core+-1,0 d1 beside ours
+r195  THEM places barrier at (4,9) core+1,-4 d4 beside ours | US builder u4(#3) dies at (9,17) (damaged) | REPORT #1 R_THREAT (2,13) status 2
+r197  REPORT #4 R_THREAT (8,15) status 2
+r202  THEM loses barrier at (2,13)
+r203  THEM e4 at (3,11) hits conveyor(ours) at (4,11) core+1,-2 d2
+r204  STORE alert (4,11) responder #1
+r205  THEM loses sentinel at (5,13)
+r206  THEM builder e4 dies at (3,11) (damaged)
+r207  THEM sentinel shots on our harvester x1
+r209  THEM e6 at (3,11) hits conveyor(ours) at (4,11) core+1,-2 d2 | US loses harvester at (9,15) core+6,2 d5 by ['sentinel'] | THEM sentinel shots on our harvester x1
+r211  THEM places gunner at (12,17) core+9,4 d8
+r213  THEM builder e6 dies at (3,11) (damaged) | REPORT #1 R_THREAT (4,11) status 2
+r217  US builder u1(#0) dies at (10,17) (damaged)
+r225  THEM loses gunner at (12,17)
+r234  US u6(#2) heals conveyor at (4,11)
+r235  US u6(#2) heals conveyor at (4,11)
+r236  US u6(#2) heals conveyor at (4,11)
+r237  US u6(#2) heals conveyor at (4,11)
+r238  US u6(#2) heals conveyor at (4,11) | THEM e9 at (9,17) hits conveyor(ours) at (8,17) core+5,4 d4
+r239  STORE alert (8,17) responder #7
+r247  US loses conveyor at (8,17) core+5,4 d4 by ['builder']
+r249  THEM places barrier at (8,17) core+5,4 d4
+r252  STORE phase 1 -> 0 squad []
+r255  US u5(#4) hits their harvester at (0,1)
+r256  US u5(#4) hits their harvester at (0,1)
+r257  US u5(#4) hits their harvester at (0,1)
+r258  US u5(#4) hits their harvester at (0,1)
+r259  US u5(#4) hits their harvester at (0,1)
+r260  US u5(#4) hits their harvester at (0,1)
+r261  US u5(#4) hits their harvester at (0,1)
+r262  US u5(#4) hits their harvester at (0,1) | US builder u5(#4) dies at (0,2) (damaged)
+r272  THEM gunner shots on our conveyor x1
+r273  THEM gunner shots on our conveyor x1
+r274  THEM gunner shots on our conveyor x1
+r275  THEM gunner shots on our conveyor x1
+r276  THEM gunner shots on our conveyor x1
+r277  THEM gunner shots on our conveyor x1
+r278  US u6(#2) heals conveyor at (0,3) | THEM gunner shots on our conveyor x1
+r279  US u6(#2) heals conveyor at (0,3)
+r280  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours | US u6(#2) heals conveyor at (0,3) | REPORT #2 R_THREAT (0,3) status 1
+r281  US u6(#2) heals conveyor at (0,3) | STORE alert (0,3) responder #2
+r282  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r298  THEM builder e7 dies at (1,1) (damaged)
+r301  REPORT #2 R_THREAT (0,3) status 0
+r316  US u8(#3) heals conveyor at (0,4)
+r317  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r318  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r319  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r320  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r321  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r322  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r323  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r324  US u2(#1) hits their conveyor at (9,16) | US u8(#3) heals conveyor at (0,4)
+r325  US u2(#1) hits their conveyor at (9,16)
+r326  THEM loses conveyor at (9,16)
+r327  THEM places gunner at (9,15) core+6,2 d5 | THEM places gunner at (11,17) core+8,4 d7
+r328  THEM places conveyor at (9,16) core+6,3 d5
+r329  THEM places sentinel at (7,7) core+4,-6 d6
+r330  THEM sentinel shots on our conveyor x1
+r332  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours | US loses conveyor at (2,7) core+-1,-6 d6 by ['sentinel'] | THEM sentinel shots on our conveyor x1
+r334  THEM places gunner at (1,2) core+-2,-11 d11 beside ours | THEM sentinel shots on our conveyor x1
+r335  THEM gunner shots on our conveyor x1 | STORE alert (3,7) responder #7
+r336  THEM loses gunner at (9,15) | US loses conveyor at (3,7) core+0,-6 d6 by ['sentinel'] | THEM gunner shots on our conveyor x1 | THEM sentinel shots on our conveyor x2
+r337  THEM places harvester at (0,1) core+-3,-12 d12 beside ours | US loses conveyor at (0,3) core+-3,-10 d10 by ['gunner'] | STORE alert (5,8) responder #7
+r338  US loses conveyor at (5,8) core+2,-5 d5 by ['sentinel'] | THEM sentinel shots on our conveyor x2
+r339  STORE alert (4,7) responder #7
+r340  US loses conveyor at (4,7) core+1,-6 d6 by ['sentinel'] | THEM sentinel shots on our conveyor x1
+r341  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours | US places spike at (8,14) core+5,1
+r344  THEM loses sentinel at (7,7)
+r350  THEM loses barrier at (8,15)
+r354  US u7(#0) hits their harvester at (8,16)
+r355  US u7(#0) hits their harvester at (8,16)
+r356  US u7(#0) hits their harvester at (8,16) | THEM builder e8 dies at (1,1) (damaged)
+r357  US u7(#0) hits their harvester at (8,16)
+r358  US u7(#0) hits their harvester at (8,16)
+r359  US u7(#0) hits their harvester at (8,16)
+r360  US u7(#0) hits their harvester at (8,16) | THEM places gunner at (9,15) core+6,2 d5 beside ours
+r361  US u7(#0) hits their harvester at (8,16)
+r362  US u7(#0) hits their harvester at (8,16)
+r363  US u7(#0) hits their harvester at (8,16)
+r364  US u7(#0) hits their harvester at (8,16)
+r365  US u7(#0) hits their harvester at (8,16)
+r366  US u7(#0) hits their harvester at (8,16)
+r367  US u7(#0) hits their harvester at (8,16) | US builder u7(#0) dies at (8,15) (damaged)
+r368  THEM loses gunner at (9,15)
+r377  US u8(#3) hits their harvester at (8,16)
+r378  THEM places barrier at (0,1) core+-3,-12 d12 beside ours | US u8(#3) hits their harvester at (8,16) | THEM places gunner at (9,15) core+6,2 d5 beside ours
+r379  US u8(#3) hits their harvester at (8,16)
+r380  US u8(#3) hits their harvester at (8,16)
+r381  US u8(#3) hits their harvester at (8,16)
+r382  US u8(#3) hits their harvester at (8,16) | THEM sentinel shots on our conveyor x1
+r383  US u8(#3) hits their harvester at (8,16)
+r384  US u8(#3) hits their harvester at (8,16) | US builder u8(#3) dies at (8,15) (damaged) | US loses conveyor at (0,4) core+-3,-9 d9 by ['sentinel'] | THEM sentinel shots on our conveyor x2
+r385  STORE alert (4,8) responder #7
+r386  US loses conveyor at (4,8) core+1,-5 d5 by ['sentinel'] | THEM sentinel shots on our conveyor x1
+r389  THEM loses gunner at (9,15)
+r392  THEM places barrier at (0,1) core+-3,-12 d12 beside ours
+r393  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r396  THEM places gunner at (1,2) core+-2,-11 d11 beside ours
+r397  THEM gunner shots on our conveyor x1
+r398  THEM gunner shots on our conveyor x1
+r399  US loses conveyor at (0,3) core+-3,-10 d10 by ['gunner']
+r400  THEM sentinel shots on our conveyor x1
+r402  US loses conveyor at (0,5) core+-3,-8 d8 by ['sentinel'] | THEM sentinel shots on our conveyor x1
+r407  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r409  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r421  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r429  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r433  THEM builder e16 dies at (1,1) (damaged)
+r449  THEM builder e13 dies at (1,1) (damaged)
+r467  THEM places barrier at (0,1) core+-3,-12 d12 beside ours
+r479  THEM places barrier at (0,1) core+-3,-12 d12 beside ours
+r482  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r493  THEM places sentinel at (7,13) core+4,0 d3 beside ours
+r494  THEM builder e11 dies at (1,1) (damaged)
+r499  THEM places gunner at (4,16) core+1,3 d2
+r500  US places spike at (3,16) core+0,3
+r502  US builder u9(#0) dies at (5,13) (damaged)
+r505  THEM places sentinel at (6,16) core+3,3 d2 | THEM builder e19 dies at (2,17) (damaged)
+r506  THEM loses sentinel at (7,13)
+r507  THEM places gunner at (6,13) core+3,0 d2
+r508  THEM gunner shots on our conveyor x1
+r509  THEM builder e12 dies at (1,1) (damaged) | THEM loses barrier at (4,15) | THEM loses gunner at (4,16) | THEM gunner shots on our conveyor x1 | STORE alert (4,11) responder #7
+r510  US places spike at (5,17) core+2,4 | US loses conveyor at (4,11) core+1,-2 d2 by ['gunner']
+r512  THEM builder e18 dies at (3,11) (damaged)
+r515  THEM e21 at (1,11) hits conveyor(ours) at (2,11) core+-1,-2 d2
+r516  THEM builder e21 dies at (1,11) (damaged) | STORE alert (2,11) responder #5
+r518  US builder u2(#1) dies at (19,6)
+r521  THEM places sentinel at (7,13) core+4,0 d3 beside ours
+r524  THEM builder e22 dies at (7,15) (damaged)
+r527  THEM loses sentinel at (6,16)
+r530  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r532  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r536  THEM loses sentinel at (7,13)
+r537  THEM builder e20 dies at (5,16) (damaged)
+r543  THEM places sentinel at (7,13) core+4,0 d3 beside ours
+r554  THEM builder e5 dies at (1,1) (damaged)
+r556  THEM loses sentinel at (7,13)
+r562  THEM builder e23 dies at (5,16) (damaged)
+r564  THEM builder e17 dies at (7,15) (damaged)
+r575  THEM builder e3 dies at (6,16) (damaged)
+r577  THEM places gunner at (5,14) core+2,1 d1
+r580  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours | US places spike at (6,14) core+3,1
+r581  THEM places gunner at (7,14) core+4,1 d3 beside ours
+r582  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r585  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours | THEM builder e25 dies at (7,15) (damaged)
+r586  THEM loses gunner at (7,14)
+r589  THEM loses gunner at (6,13) | THEM loses gunner at (5,14) | THEM loses barrier at (5,15)
+r595  THEM builder e24 dies at (7,15) (damaged)
+r604  US u6(#2) hits their harvester at (8,16) | THEM builder e10 dies at (1,1) (damaged)
+r605  US u6(#2) hits their harvester at (8,16)
+r606  US u6(#2) hits their harvester at (8,16)
+r607  US u6(#2) hits their harvester at (8,16)
+r608  US u6(#2) hits their harvester at (8,16)
+r609  US u6(#2) hits their harvester at (8,16)
+r610  US u6(#2) hits their harvester at (8,16)
+r611  US u6(#2) hits their harvester at (8,16)
+r612  US u6(#2) hits their harvester at (8,16)
+r613  US u6(#2) hits their harvester at (8,16)
+r614  US u6(#2) hits their harvester at (8,16)
+r615  US u6(#2) hits their harvester at (8,16)
+r616  THEM loses harvester at (8,16)
+r619  REPORT #2 R_REOPEN (8,16) status 0
+r633  THEM places barrier at (0,1) core+-3,-12 d12 beside ours
+r644  THEM places harvester at (8,16) core+5,3 d4
+r652  US u11(#3) hits their harvester at (5,1) | THEM builder e26 dies at (4,16) (damaged) | THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r653  US u11(#3) hits their harvester at (5,1)
+r654  US u11(#3) hits their harvester at (5,1) | THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r655  US u11(#3) hits their harvester at (5,1)
+r656  US u11(#3) hits their harvester at (5,1)
+r657  US u11(#3) hits their harvester at (5,1) | THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r658  US u11(#3) hits their harvester at (5,1) | THEM builder e28 dies at (5,15) (damaged)
+r659  US u11(#3) hits their harvester at (5,1)
+r660  US u11(#3) hits their harvester at (5,1)
+r661  US u11(#3) hits their harvester at (5,1)
+r662  US u11(#3) hits their harvester at (5,1)
+r663  US u11(#3) hits their harvester at (5,1)
+r664  THEM builder e15 dies at (9,15) (damaged) | US u11(#3) hits their harvester at (5,1)
+r665  US u11(#3) hits their harvester at (5,1)
+r666  US u11(#3) hits their harvester at (5,1)
+r667  US u11(#3) hits their harvester at (5,1)
+r669  THEM places gunner at (2,13) core+-1,0 d1 beside ours
+r670  REPORT #3 R_REOPEN (5,1) status 0
+r671  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r672  US u11(#3) hits their harvester at (5,0) | THEM places gunner at (1,12) core+-2,-1 d2 beside ours
+r673  US u11(#3) hits their harvester at (5,0)
+r674  THEM builder e31 dies at (1,13) (damaged) | US u11(#3) hits their harvester at (5,0)
+r675  US u11(#3) hits their harvester at (5,0)
+r676  US u11(#3) hits their harvester at (5,0) | THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r677  US u11(#3) hits their harvester at (5,0)
+r678  THEM loses gunner at (2,13) | US u11(#3) hits their harvester at (5,0)
+r679  US u11(#3) hits their harvester at (5,0)
+r680  US u11(#3) hits their harvester at (5,0) | THEM builder e32 dies at (4,15) (damaged)
+r681  US u11(#3) hits their harvester at (5,0)
+r682  THEM loses gunner at (1,12) | US u11(#3) hits their harvester at (5,0)
+r683  US u11(#3) hits their harvester at (5,0)
+r684  US u11(#3) hits their harvester at (5,0) | THEM e27 at (1,11) hits conveyor(ours) at (2,11) core+-1,-2 d2
+r685  THEM builder e29 dies at (1,1) (damaged) | US u11(#3) hits their harvester at (5,0) | STORE alert (2,11) responder #7
+r686  THEM builder e27 dies at (1,11) (damaged) | REPORT #5 R_REOPEN (5,0) status 0
+r688  REPORT #3 R_REOPEN (5,0) status 0
+r689  US u11(#3) hits their harvester at (6,0)
+r690  US u11(#3) hits their harvester at (6,0)
+r691  US u11(#3) hits their harvester at (6,0)
+r692  US u11(#3) hits their harvester at (6,0)
+r693  US u11(#3) hits their harvester at (6,0)
+r694  US u11(#3) hits their harvester at (6,0)
+r695  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0)
+r696  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r697  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r698  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r699  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r700  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r701  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r702  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,0) | US u12(#5) hits their harvester at (6,1)
+r703  US u6(#2) hits their harvester at (0,0) | US u12(#5) hits their harvester at (6,1)
+r704  US u6(#2) hits their harvester at (0,0) | US u12(#5) hits their harvester at (6,1)
+r705  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,1) | US u12(#5) hits their harvester at (6,1)
+r706  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,1) | US u12(#5) hits their harvester at (6,1) | REPORT #3 R_REOPEN (6,0) status 0
+r707  US u6(#2) hits their harvester at (0,0) | US u11(#3) hits their harvester at (6,1) | THEM builder e33 dies at (6,15) (damaged)
+r708  US u6(#2) hits their harvester at (0,0)
+r710  REPORT #4 R_REOPEN (0,0) status 0 | REPORT #5 R_REOPEN (6,1) status 0
+r712  REPORT #2 R_REOPEN (0,0) status 0 | REPORT #3 R_REOPEN (6,1) status 0
+r713  REPORT #4 R_REOPEN (6,1) status 0 | REPORT #5 R_REOPEN (0,0) status 0
+r715  REPORT #2 R_REOPEN (6,1) status 0
+r721  THEM places sentinel at (7,13) core+4,0 d3 beside ours
+r723  THEM builder e14 dies at (7,15) (damaged) | THEM places sentinel at (5,15) core+2,2 d1 beside ours
+r724  REPORT #3 R_REOPEN (0,1) status 0
+r727  THEM builder e35 dies at (4,16) (damaged) | THEM loses sentinel at (7,13) | REPORT #3 R_REOPEN (0,0) status 0
+r737  THEM e9 at (1,11) hits conveyor(ours) at (2,11) core+-1,-2 d2
+r738  THEM builder e9 dies at (1,11) (damaged) | THEM builder e36 dies at (2,13) (damaged)
+r739  THEM loses sentinel at (5,15)
+r745  THEM places sentinel at (7,13) core+4,0 d3 beside ours
+r748  THEM builder e34 dies at (6,15) (damaged)
+r752  THEM loses sentinel at (7,13)
+r756  THEM builder e37 dies at (5,15) (damaged)
+r761  US u12(#5) hits their harvester at (8,16)
+r762  US u12(#5) hits their harvester at (8,16)
+r763  US u12(#5) hits their harvester at (8,16)
+r764  US u12(#5) hits their harvester at (8,16)
+r765  US u12(#5) hits their harvester at (8,16)
+r766  US u12(#5) hits their harvester at (8,16)
+r767  US u12(#5) hits their harvester at (8,16)
+r768  US u12(#5) hits their harvester at (8,16)
+r769  US u12(#5) hits their harvester at (8,16)
+r770  US u12(#5) hits their harvester at (8,16)
+r771  US u12(#5) hits their harvester at (8,16)
+r772  US u12(#5) hits their harvester at (8,16)
+r773  US u12(#5) hits their harvester at (8,16)
+r774  US u12(#5) hits their harvester at (8,16)
+r775  THEM loses harvester at (8,16)
+r776  REPORT #4 R_REOPEN (8,16) status 0 | REPORT #5 R_REOPEN (8,16) status 0
+r779  THEM places barrier at (8,16) core+5,3 d4 | THEM places sentinel at (10,17) core+7,4 d6
+r793  THEM builder e39 dies at (8,15) (damaged)
+r805  THEM builder e30 dies at (9,15) (damaged)
+r811  REPORT #3 R_REOPEN (8,16) status 0
+r818  THEM builder e40 dies at (8,15) (damaged)
+r838  THEM places barrier at (0,1) core+-3,-12 d12 beside ours
+r840  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r918  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r920  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r923  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r926  THEM places gunner at (9,15) core+6,2 d5 beside ours
+r931  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r951  THEM builder e46 dies at (1,1) (damaged)
+r960  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r962  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r979  THEM builder e44 dies at (1,1) (damaged)
+r987  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+r991  THEM places conveyor at (1,1) core+-2,-12 d12 beside ours
+r999  THEM places harvester at (0,1) core+-3,-12 d12 beside ours
+
+attack runs (attacker, tile, rounds, hits, target): [('e6', (4, 8), '106-114', 9, 'conveyor(ours)'), ('e6', (4, 9), '119-192', 73, 'conveyor(ours)'), ('e4', (7, 16), '133-141', 9, 'conveyor(ours)'), ('e4', (8, 15), '145-153', 9, 'conveyor(ours)'), ('e4', (7, 17), '160-168', 9, 'conveyor(ours)'), ('e4', (2, 13), '183-191', 9, 'conveyor(ours)'), ('e4', (4, 11), '203-206', 4, 'conveyor(ours)'), ('e6', (4, 11), '209-213', 5, 'conveyor(ours)'), ('e4', (4, 15), '21-68', 48, 'conveyor(ours)'), ('e9', (8, 17), '238-246', 9, 'conveyor(ours)'), ('e21', (2, 11), '515-515', 1, 'conveyor(ours)'), ('e6', (3, 6), '67-76', 9, 'conveyor(ours)'), ('e27', (2, 11), '684-685', 2, 'conveyor(ours)'), ('e4', (6, 15), '72-81', 9, 'conveyor(ours)'), ('e9', (2, 11), '737-737', 1, 'conveyor(ours)'), ('e6', (3, 7), '80-88', 9, 'conveyor(ours)'), ('e4', (7, 15), '85-93', 9, 'conveyor(ours)'), ('e6', (4, 7), '96-102', 7, 'conveyor(ours)'), ('e4', (5, 15), '96-128', 32, 'conveyor(ours)')]

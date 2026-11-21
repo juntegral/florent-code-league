@@ -1,0 +1,161 @@
+B2 04c00b6d-3f2c-4bb9-a657-5a2cb68c031c_5 vs Big O, map tjorn, our seat A, our core (3, 13), enemy core (17, 13), result WIN by core_destroyed at r153
+milestones: {'v_conn': 13, 'stock60': 54, 'go': 104, 'stock140': 118, 'place': 119, 'fire': 128, 'enemy_core_hit': 129, 'end': 153}
+
+round | us: conn(v) harv stock ti ammo phase cls builders core | them: conn harv builders core turrets
+   0 |  0(0)  0    0  470    0 0 0 1 500 |  0  0 1 500 {}
+  10 |  0(0)  0    0  345    0 0 0 4 500 |  0  1 6 500 {}
+  20 |  1(1)  1   10  332   20 0 1 4 500 |  1  1 6 500 {}
+  30 |  1(1)  1   30  320   40 0 1 4 500 |  1  2 6 500 {}
+  40 |  1(1)  1   40  305   80 0 1 4 500 |  1  2 6 500 {}
+  50 |  1(1)  1   50  264  100 0 1 4 500 |  2  2 6 500 {}
+  60 |  2(1)  2   60  215  120 0 1 4 500 |  2  2 6 500 {}
+  70 |  3(1)  3   80  175  140 0 1 4 500 |  2  2 6 500 {}
+  80 |  5(1)  5   90  120  180 0 1 4 500 |  2  2 6 500 {}
+  90 |  5(1)  5  100  160  200 0 1 4 500 |  2  2 6 500 {}
+ 100 |  5(1)  5  110  260  220 0 1 4 500 |  2  2 6 500 {}
+ 110 |  5(1)  5  130  360  240 1 1 4 500 |  2  2 6 500 {}
+ 120 |  5(1)  5  140  470  280 2 1 4 500 |  3  3 6 500 {}
+ 130 |  5(1)  5  145  501  290 3 1 4 500 |  4  5 6 482 {}
+ 140 |  5(1)  5  125  536  250 3 1 4 500 |  5  6 6 374 {}
+ 150 |  5(1)  5   75  468  130 3 1 4 500 |  6  6 6 122 {}
+ 153 |  5(1)  5   40  502   80 3 1 4 500 |  0  6 6   0 {'sentinel': 1}
+
+timeline
+r17   THEM e6 at (8,16) hits conveyor(ours) at (8,15) core+5,2 d4
+r18   STORE cls 0 -> 1 | STORE alert (8,15) responder #0
+r19   THEM places conveyor at (9,16) core+6,3 d5 beside ours | THEM e4 at (6,14) hits conveyor(ours) at (5,14) core+2,1 d1
+r20   US u1(#0) heals conveyor at (8,15) | THEM places conveyor at (10,16) core+7,3 d6 beside ours | THEM places conveyor at (11,16) core+8,3 d7 | STORE alert (5,14) responder #0
+r21   THEM places conveyor at (12,16) core+9,3 d8
+r23   THEM places conveyor at (12,15) core+9,2 d8
+r24   US u4(#3) heals conveyor at (8,15)
+r25   US u4(#3) heals conveyor at (8,15)
+r26   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r27   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r28   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r29   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r30   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r31   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r32   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r33   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r34   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r35   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r36   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r37   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r38   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r39   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r40   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r41   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r42   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r43   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r44   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r45   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r46   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r47   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r48   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r49   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r50   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r51   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r52   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r53   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r54   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r55   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r56   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r57   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r58   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r59   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r60   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r61   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r62   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r63   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r64   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r65   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r66   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r67   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r68   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r69   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r70   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r71   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r72   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r73   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r74   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r75   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r76   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r77   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r78   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r79   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r80   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r81   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r82   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r83   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r84   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r85   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r86   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r87   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r88   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r89   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r90   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r91   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r92   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r93   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r94   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r95   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r96   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r97   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r98   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r99   US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r100  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r101  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r102  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r103  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r104  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15) | STORE phase 0 -> 1 squad [1, 2]
+r105  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r106  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r107  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r108  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r109  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r110  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r111  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r112  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r113  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r114  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r115  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r116  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r117  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r118  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r119  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15) | STORE phase 1 -> 2 squad [1, 2]
+r120  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r121  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r122  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r123  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r124  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r125  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r126  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r127  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r128  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15) | STORE phase 2 -> 3 squad [1, 2]
+r129  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r130  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r131  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r132  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r133  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r134  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r135  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r136  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r137  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r138  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r139  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r140  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r141  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r142  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r143  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r144  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r145  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r146  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r147  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r148  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r149  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r150  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r151  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r152  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+r153  US u1(#0) heals conveyor at (5,14) | US u4(#3) heals conveyor at (8,15)
+
+attack runs (attacker, tile, rounds, hits, target): [('e6', (8, 15), '17-153', 137, 'conveyor(ours)'), ('e4', (5, 14), '19-153', 135, 'conveyor(ours)')]
