@@ -1,0 +1,34 @@
+(a) Pantheon fano
+  v11 L r442: core hits [(('gunner', 200), 4), (('sentinel', 200), 4), (('sentinel', 350), 6), (('sentinel', 400), 22)]
+     (round, builders, titanium, core hp): [(0, 1, 470, 500), (50, 4, 219, 500), (100, 4, 329, 500), (150, 4, 407, 500), (200, 4, 500, 500), (250, 5, 183, 412), (300, 4, 137, 500), (350, 4, 67, 500), (400, 4, 15, 374)]
+  v10 L r999: core hits []
+     (round, builders, titanium, core hp): [(0, 1, 470, 500), (50, 4, 163, 500), (100, 3, 59, 500), (150, 1, 37, 500), (200, 1, 53, 500), (250, 2, 47, 500), (300, 2, 45, 500), (350, 3, 33, 500), (400, 3, 31, 500), (450, 3, 19, 500), (500, 3, 17, 500), (550, 2, 49, 500), (600, 2, 47, 500), (650, 3, 35, 500), (700, 3, 33, 500), (750, 3, 21, 500), (800, 3, 19, 500), (850, 2, 51, 500), (900, 2, 49, 500), (950, 3, 37, 500)]
+(b) unreachable, healed and held (v11)
+  Lorem Ipsum fano tile (2,8): first hit r73, hits 6, first heal r336, d_near 9, hp0 18
+  Lorem Ipsum hallands tile (10,7): first hit r167, hits 2, first heal r340, d_near 23, hp0 18
+  Lorem Ipsum hallands tile (10,6): first hit r170, hits 1, first heal r566, d_near 21, hp0 18
+(c) rebuilds inside a live enemy spike's reach (v11)
+  The Flotte Experience fano (6,4): kill r30 (spike kill [True], hit [False]), place r30, alerts on tile [], R_REOPEN [], by the tile's healer False
+  Pantheon fano (11,9): kill r15 (spike kill [True], hit [False]), place r23, alerts on tile [], R_REOPEN [], by the tile's healer False
+  Pantheon fano (13,9): kill r18 (spike kill [True], hit [False]), place r28, alerts on tile [], R_REOPEN [], by the tile's healer False
+  Pantheon fano (13,10): kill r20 (spike kill [True], hit [False]), place r26, alerts on tile [], R_REOPEN [], by the tile's healer False
+  Pantheon fano (13,9): kill r28 (spike kill [True], hit [False]), place r28, alerts on tile [], R_REOPEN [], by the tile's healer False
+  Pantheon hallands (26,30): kill r286 (spike kill [True], hit [False]), place r296, alerts on tile [], R_REOPEN [], by the tile's healer False
+(d) Big O heimaey v11: builders r20-r35, damage on (9,5)
+  r20 ours #2@(8, 9) #3@(16, 6) #1@(3, 7) #0@(13, 1) | enemy builders orthogonal to (9,5): 
+  r21 ours #2@(8, 8) #3@(16, 7) #1@(4, 7) #0@(14, 1) | enemy builders orthogonal to (9,5): 
+  r22 ours #2@(9, 8) #3@(16, 8) #1@(5, 7) #0@(14, 2) | enemy builders orthogonal to (9,5): 
+  r23 ours #2@(10, 8) #3@(17, 8) #1@(5, 6) #0@(14, 3) | enemy builders orthogonal to (9,5): e@(10, 5)
+  r24 ours #2@(11, 8) #3@(17, 9) #1@(5, 5) #0@(13, 3) | enemy builders orthogonal to (9,5): e@(10, 5)
+  r25 ours #2@(12, 8) #3@(17, 10) #1@(5, 4) #0@(12, 3) | enemy builders orthogonal to (9,5): e@(10, 5)
+  r26 ours #2@(12, 7) #3@(17, 11) #1@(6, 4) #0@(11, 3) | enemy builders orthogonal to (9,5): e@(10, 5)
+  r27 ours #2@(12, 6) #3@(17, 11) #1@(6, 4) #0@(11, 3) | enemy builders orthogonal to (9,5): e@(10, 5)
+  r28 ours #2@(12, 5) #3@(17, 11) #1@(6, 3) #0@(11, 2) | enemy builders orthogonal to (9,5): e@(10, 5) e@(9, 4)
+  r29 ours #2@(11, 5) #3@(17, 10) #1@(6, 3) #0@(11, 2) | enemy builders orthogonal to (9,5): e@(10, 5) e@(9, 4)
+  r30 ours #2@(11, 5) #3@(18, 10) #1@(6, 2) #0@(11, 2) | enemy builders orthogonal to (9,5): e@(10, 5) e@(9, 4)
+  r31 ours #2@(11, 4) #3@(18, 11) #1@(6, 2) #0@(11, 3) | enemy builders orthogonal to (9,5): e@(10, 5) e@(9, 4)
+  r32 ours #2@(10, 4) #3@(17, 11) #1@(6, 1) #0@(10, 3) | enemy builders orthogonal to (9,5): e@(10, 5) e@(9, 4)
+  r33 ours #2@(10, 4) #3@(17, 11) #1@(6, 1) #0@(9, 3) | enemy builders orthogonal to (9,5): e@(9, 4)
+  r34 ours #2@(11, 4) #3@(16, 11) #1@(6, 0) #0@(8, 3) | enemy builders orthogonal to (9,5): e@(9, 6) e@(9, 4)
+  r35 ours #2@(12, 4) #3@(15, 11) #1@(6, 0) #0@(8, 3) | enemy builders orthogonal to (9,5): e@(9, 4)
+  damage on (9,5): [(24, 18), (25, 16), (26, 14), (27, 12), (28, 10), (29, 8), (29, 6), (30, 4), (30, 2), (31, 0)]

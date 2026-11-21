@@ -1,0 +1,124 @@
+{
+ "what": "Server verdict of v11 (server submission version 10, bots/v11 main.py = SHIP = home.sense + line.heal + line.rebuild + spawn.safe + gate.reserve2) by its pre-registered scenes (docs/selection-argument-2.md sections 7, 8, 13; docs/selection-argument-homecut.md sections 7-8 for the base), read from the 42 candidate games of ops/deep_queue.jsonl; baselines = v10 (version 9) and v4d (version 5) band games against the same opponent submissions (selection games, baseline only); the Big O flag of compare_5_10.txt read in depth. Verdict text: verdict.md. Re-measure plan (not sent): bigo_expectation.md.",
+ "server_actions": "none",
+ "local_games": "none",
+ "holdout": "every replay through rr.open_game (tools/replay/holdout.py Holdout.why + graphfeat.refuse_holdout): 294 games, refused 0; sealed maps never opened",
+ "commands": [
+  [
+   "python3 -I experiments/2026-11-21-v11-server/games_v11.py",
+   "(stdout)",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/scene_v11.py experiments/2026-11-21-v11-server/scene_v11.jsonl",
+   "scene_v11_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/go_home_v11.py experiments/2026-11-21-v11-server/go_home_v11.jsonl",
+   "go_home_v11_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/exchange_v11.py experiments/2026-11-21-v11-server/episodes_v11.jsonl",
+   "exchange_v11_run.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/verdict_v11.py experiments/2026-11-21-v11-server/scene_v11.jsonl experiments/2026-11-21-v11-server/go_home_v11.jsonl",
+   "verdict_tables.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/calc_v11.py",
+   "calc_v11.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/diag_v11.py experiments/2026-11-21-v11-server/scene_v11.jsonl",
+   "diag_v11.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/switch_scenes.py experiments/2026-11-21-v11-server/switch_scenes.jsonl",
+   "switch_scenes.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/borderline_v11.py",
+   "borderline_v11.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/stoprule_v11.py",
+   "stoprule.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/bigo_blocks.py",
+   "bigo_blocks.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/bigo_prep.py",
+   "bigo_prep.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/tied.py",
+   "tied.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/core_kill.py",
+   "core_kill.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/diverge.py",
+   "diverge.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/bigo_noise.py",
+   "bigo_noise.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/senja_walk.py",
+   "senja_walk.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/extra_counts.py",
+   "extra_counts.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/expect_bigo.py",
+   "bigo_deep_expect.md, bigo_deep_selection.json (committed 99fb324 before the deep reads)",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/deepread_v11.py B1|B2|B3 [--ref]",
+   "deep/B1.txt ... deep/B3_ref.txt",
+   0
+  ],
+  [
+   "python3 -I experiments/2026-11-21-v11-server/notes_v11.py",
+   "notes_run.txt + experiments/deep-reads/2026-11-21/<match>_<n>.md (42)",
+   0
+  ]
+ ],
+ "verdicts": {
+  "spawn.safe": "hit",
+  "gate.reserve2": "hit",
+  "home.sense": "no refutation",
+  "line.heal behaviour": "undecidable (3 of first six)",
+  "line.heal result": "held",
+  "line.rebuild behaviour": "no refutation",
+  "bigo": "no cause in the new switches; within block-level noise (P(<=1 win | v4d rates) 0.144)",
+  "S1": "Big O flag literally raised; pre-registered one-time re-measure planned, not sent; other conditions clear",
+  "recommendation": "keep v11; withdraw no switch; do not go back to v10"
+ }
+}
