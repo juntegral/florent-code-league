@@ -9,6 +9,7 @@ Pairs compared (each printed per game, then totalled):
   home       the same two and the v10 comparison entry against bots/v4d/c_report.py (the v4d mirror: v4d against v4d), on
              the games against v4d (where the home stays intact, the home-cut answer changes nothing)
   main       bots/v11/main.py against bots/v11/c_report.py (the same settings: loop/mistakes.md row 10)
+  eco        every v11 entry against the v10 comparison entry on the economy maps (oresund, inari: section 13 / O14)
   addon      each add-on entry against bots/v11/c_report.py (the first candidate): equal where the switch's condition never
              arose; a difference is not a failure, it says the switch acted in that game"""
 import json
@@ -19,7 +20,9 @@ V4D = "bots/v4d/c_report.py"
 PAIRS = [("required", "bots/v11/main_base.py", V10B), ("required", "bots/v11/c_report_base.py", V10B),
          ("home", "bots/v11/main_base.py", V4D), ("home", "bots/v11/c_report_base.py", V4D), ("home", V10B, V4D),
          ("main", "bots/v11/main.py", "bots/v11/c_report.py")] + \
-        [("addon", "bots/v11/c_report_%s.py" % n, "bots/v11/c_report.py") for n in ("safe", "replace", "reserve2")]
+        [("eco", "bots/v11/%s.py" % n, V10B) for n in ("main_base", "c_report_base", "main", "c_report", "c_report_first4", "c_report_replace",
+                                                       "c_report_reserve2")] + \
+        [("addon", "bots/v11/c_report_%s.py" % n, "bots/v11/c_report.py") for n in ("first4", "replace", "reserve2")]
 rows = [json.loads(l) for f in sys.argv[1:] for l in open(f)]
 
 
@@ -39,6 +42,8 @@ for kind, x, ref in PAIRS:
         if ent != x:
             continue
         if kind == "home" and opp != V4D:
+            continue
+        if (kind == "eco") != (mp in ("oresund", "inari")):
             continue
         rk = (ref, seat, opp, mp, seed)
         if ref == V4D and kind == "home":

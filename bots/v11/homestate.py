@@ -166,8 +166,9 @@ class HomeState:
 
     def pinned(self, core):
         """home.replace (5.3): responders named for a hit tile that an enemy builder stands orthogonally beside, the cause
-        lasting longer than the tile's max HP / 2 rounds (HIT_DMG 2 a round: R-SCALE-03), i.e. longer than the tile would
-        have lived unhealed (conveyor 10, harvester 15 rounds): only the healing holds it. A count of builders."""
+        lasting longer than the tile's max HP / 2 rounds (HIT_DMG 2 a round), i.e. longer than the tile would
+        have lived unhealed (conveyor 10, harvester 15 rounds): only the healing holds it. A count of builders.
+        Damage 2 a hit: doc:1016, R-ATK-02 (section 13 / review O9; R-SCALE-03 is the 2 Ti cost of a hit)."""
         if not self.on:
             return 0
         n = 0

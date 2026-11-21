@@ -70,15 +70,15 @@ DEFAULT = {
     "line": {"heal": False, "rebuild": False, "duel": False},
     "ring": {"hold": False},
     "gate": {"reserve": False, "flow": False, "reserve2": False},
-    # v11 (docs/selection-argument-2.md sections 5 and 11), one switch per method; all off = the v11 base (v10's first
-    # candidate less gate.reserve, entries.BASE). salvo.first: PLACE as soon as one squad builder arrived (5.1);
-    # salvo.reserve: while the salvo is funded and not fired, new titanium ore claims and builder spawns pass the
-    # payback rule (5.2); spawn.safe: no spawn in reach of a live enemy spike (5.4); home.replace: the spawn target adds
-    # the responders pinned by an attacker (5.3); gate.reserve2: every builder holding a live alert stays home (5.4);
-    # walk.mirror: terrain mirrored across a settled symmetry (5.5, built only if diagnosis 1 finds the cause).
-    "salvo": {"first": False, "reserve": False},
+    # v11 (docs/selection-argument-2.md sections 5, 11 and the amendments of 13), one switch per method; all off = the v11
+    # base (v10's first candidate less gate.reserve, entries.BASE). salvo.reserve: from stock 140 until FIRE, new titanium
+    # ore claims and builder spawns pass the value rule (5.2 / 13); salvo.first4: PLACE as soon as one squad builder
+    # arrived, FIRE held until min(guns, 4) sentinels (13); spawn.safe: no spawn in reach of a live enemy spike (5.4);
+    # home.replace: the spawn target adds the responders pinned by an attacker (5.3); gate.reserve2: every builder
+    # holding a live alert stays home (5.4). walk.mirror is not built: diagnosis 1 (experiments/2026-11-21-v11-local/
+    # diag1.txt) found the walls on the senja route not knowable from their mirror tiles.
+    "salvo": {"first4": False, "reserve": False},
     "spawn": {"safe": False},
-    "walk": {"mirror": False},
 }
 
 

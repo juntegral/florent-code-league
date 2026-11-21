@@ -353,17 +353,16 @@ class CoreUnit:
         return min(abs(x - ex) + abs(y - ey) for ex, ey in self.etiles)
 
     def ore_ok(self, ct, e, spent):
-        """salvo.reserve (5.2): may this OPEN ore be claimed while the salvo is funded? Returns (ok, cost). A titanium ore
-        passes the value rule with payback; a Voltium ore is not filtered while the stock is below fire_volt (the other
-        half of the salvo), and above it passes only without payback (its harvester returns no titanium: doc:1219)."""
-        stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
-        if e["kind"] == 1 and stock < self.cfg["strike"]["fire_volt"]:
+        """salvo.reserve (5.2 as amended in section 13): may this OPEN ore be claimed while the salvo is funded? Returns
+        (ok, cost). A titanium ore passes the value rule with payback. A Voltium ore is never held (section 13 / review
+        O8: its harvester returns no titanium, so the payback rule means nothing for it)."""
+        if e["kind"] != 0:
             return True, 0
         m = self.entr_dist(e["x"], e["y"])
-        # C = harvester + m conveyors at today's prices, plus what their scale rise adds to need_ti:
-        # 132 (0.05 + 0.01 m), 132 = 1.1 * 4 * 30 (strike.need_ti), +5% a harvester, +1% a conveyor (doc:1334)
-        c = ct.get_harvester_cost() + m * ct.get_conveyor_cost() + 132.0 * (0.05 + 0.01 * m)
-        return strike.pay_ok(self, ct, c, m, e["kind"] == 0, spent), c
+        # C = harvester + m conveyors at today's prices; their scale rise adds 132 (0.05 + 0.01 m) to need_ti,
+        # 132 = 1.1 * 4 * 30 (strike.need_ti), +5% a harvester, +1% a conveyor (doc:1334)
+        c = ct.get_harvester_cost() + m * ct.get_conveyor_cost()
+        return strike.pay_ok(self, ct, c, 132.0 * (0.05 + 0.01 * m), m, True, spent), c
 
     def assign(self, r, ct=None):
         if self.script is not None and self.script.get("owners"):
@@ -480,10 +479,11 @@ class CoreUnit:
         if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
             return False
         if self.cfg["salvo"]["reserve"] and strike.funded(self, ct) and \
-                self.n_alive(ct) - self.strike.away() >= 1:
-            # salvo.reserve (5.2): a builder pays nothing back in titanium, so while the salvo is funded it is spawned
-            # only when the salvo's titanium stays covered after it, need_ti raised by its own scale rise (26.4)
-            if ct.get_global_resources() - ct.get_builder_bot_cost() < self.strike.need_ti(ct) + strike.BUILDER_SCALE_TI:
+                self.n_alive(ct) - self.strike.away() >= self.cfg["strike"]["home_keep"]:
+            # salvo.reserve (5.2 as amended in section 13): a builder pays nothing back in titanium, so while the salvo is
+            # funded it is spawned only when the PLACE gate stays covered after it, need_ti raised by its own scale rise
+            # (26.4). Not held while fewer than home_keep builders are home (review O5: da-5 keeps two home)
+            if ct.get_global_resources() - ct.get_builder_bot_cost() < strike.gate_ti(self, ct, strike.BUILDER_SCALE_TI):
                 self.stats["rsv_spawn_held"] = self.stats.get("rsv_spawn_held", 0) + 1
                 return False
         free = [n for n in range(self.n_max) if n not in self.workers]

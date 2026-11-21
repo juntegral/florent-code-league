@@ -80,7 +80,7 @@ def main():
             pick.append(x[1:])
     # largest allowed maps by area: from the replay headers is not kept in rows; read the map files' size via one game each
     for mp in ("inari", "hallands", "dovre"):
-        for a in ("bots/v11/c_report.py", "bots/v11/c_report_safe.py", "bots/v11/c_report_replace.py",
+        for a in ("bots/v11/c_report.py", "bots/v11/c_report_first4.py", "bots/v11/c_report_replace.py",
                   "bots/v11/c_report_reserve2.py"):
             for spec in ((a, "bots/v4d/c_report.py", mp, 1), ("bots/v4d/c_report.py", a, mp, 1)):
                 if spec not in pick:

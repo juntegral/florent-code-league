@@ -2,8 +2,8 @@ from botcore import make_player
 from config import merged
 from entries import *  # noqa: F401,F403
 
-# add-on 1: the first candidate + spawn.safe
-_Base = make_player(merged(plus(FIRST, SAFE)))
+# add-on: the first candidate + salvo.first4 (section 13)
+_Base = make_player(merged(plus(FIRST, FIRST4)))
 
 
 class Player(_Base):

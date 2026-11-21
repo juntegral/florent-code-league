@@ -27,29 +27,39 @@ HARV_OUT = 2.5                         # a harvester outputs 10 every 4 rounds (
 
 
 def funded(core, ct):
-    """salvo.reserve (docs/selection-argument-2.md 5.2): a combat map (StrikeCtl.on), the stock (ammo // 2 + voltium) at the
-    departure gate (depart_volt, the condition linedef._pay_ok and spikes.forward already use) and the salvo not fired."""
+    """salvo.reserve as amended (docs/selection-argument-2.md section 13, review O3): a combat map (StrikeCtl.on), the
+    stock (ammo // 2 + voltium) at fire_volt 140 ("ready": the ammo that ends the core, P5) and the salvo not fired.
+    Below 140 Voltium, not titanium, is what binds (review O3), so nothing is held there."""
     sk = core.strike
     if not sk.on or sk.phase >= comms.PH_FIRE:
         return False
-    return ct.get_global_ammo() // 2 + ct.get_global_voltium() >= sk.sc["depart_volt"]
+    return ct.get_global_ammo() // 2 + ct.get_global_voltium() >= sk.sc["fire_volt"]
 
 
-def pay_ok(core, ct, cost, m, payback, spent=0):
-    """The value rule of salvo.reserve (5.2, I7 H4's shape). cost: titanium of the new spending including what its scale
-    rise adds to need_ti; m: its conveyors (build rounds m + 1, one action a round, R-ACT-01). Allowed when the salvo's
-    titanium stays covered after paying (Ti - C >= need_ti); otherwise, if payback (a titanium line), when the line pays
-    for itself before the gate opens: C / 2.5 + (m + 1) < W, W = (need_ti - Ti) / (2.5 + rate) the rounds still to wait
-    (the forecast term of the departure gate, strike.py PREP). No haul delay is counted (lenient: [model]).
-    spent: titanium already allowed this round (claims are not paid at once; counted so two claims do not share it)."""
+def gate_ti(core, ct, rise=0.0):
+    """The titanium the PLACE gate asks for, min(fire_ti, need_ti) (strike.py GO branch), after a scale rise that adds
+    `rise` to need_ti (section 13 / review O7: the value rule aims at the gate it waits for; a rise above 420 moves
+    nothing)."""
+    return min(core.strike.sc["fire_ti"], core.strike.need_ti(ct) + rise)
+
+
+def pay_ok(core, ct, cost, rise, m, payback, spent=0):
+    """The value rule of salvo.reserve (5.2 as amended in 13; a calculation [model] on rule counts, review O13).
+    cost: titanium of the new spending at today's prices; rise: what its scale rise adds to need_ti; m: its conveyors
+    (build rounds m + 1, one action a round, R-ACT-01). Allowed when the gate stays covered after paying
+    (Ti - C >= gate after the rise); otherwise, if payback (a titanium line), when it pays for itself before the gate
+    opens: (C + d) / 2.5 + (m + 1) < W, d = the rise of the gate, W = (gate - Ti) / (2.5 + rate) the rounds still to wait
+    (the forecast term of the departure gate, strike.py PREP; 2.5 = a harvester's output and the passive income).
+    No haul delay is counted (lenient). spent: titanium already allowed this round (claims are not paid at once)."""
     ti = ct.get_global_resources() - spent
-    need = core.strike.need_ti(ct)
-    if ti - cost >= need:
+    g0 = gate_ti(core, ct)
+    g1 = gate_ti(core, ct, rise)
+    if ti - cost >= g1:
         return True
     if not payback:
         return False
-    w = (need - ti) / (HARV_OUT + max(0.0, core.rate))
-    return cost / HARV_OUT + (m + 1) < w
+    w = (g0 - ti) / (HARV_OUT + max(0.0, core.rate))
+    return (cost + (g1 - g0)) / HARV_OUT + (m + 1) < w
 
 
 class StrikeCtl:
@@ -65,6 +75,7 @@ class StrikeCtl:
         self.next_try = 0
         self.fire = 0
         self.no_squad_since = -1
+        self.all_in = -1            # salvo.first4: round every living squad builder had arrived (-1: not yet)
 
     def total_built(self):
         return sum(self.built.values())
@@ -163,23 +174,34 @@ class StrikeCtl:
         self.no_squad_since = -1
         if self.phase == comms.PH_GO:
             arr = len(self.arrived & self.squad)
-            if self.cfg["salvo"]["first"]:
-                # salvo.first (docs/selection-argument-2.md 5.1, I7 H3): place as soon as one living squad builder has
-                # arrived. Waiting for the rest saves at most the difference in building time (alone 8 rounds, three 4:
-                # S2/thresholds.txt:29), and the late ones still walk to their spots and build after PLACE
-                # (squad.py, PLACE branch) while sentinels hold fire until FIRE. arrive_wait is not read. No new number.
+            if self.cfg["salvo"]["first4"]:
+                # salvo.first4 (docs/selection-argument-2.md section 13, review O4): place as soon as one living squad
+                # builder has arrived; the late ones still walk to their spots and build after PLACE (squad.py, PLACE
+                # branch). FIRE then waits for min(guns, 4) sentinels (PLACE branch below), so a lone start does not
+                # fire with one (the review's count: median 1 at FIRE when not all had arrived). arrive_wait is not read.
                 ready = arr >= 1
             else:
                 ready = arr >= len(self.squad) or (self.arrived and r - self.t_phase > sc["arrive_wait"])
             if ready and stock >= sc["fire_volt"] and ct.get_global_resources() >= min(sc["fire_ti"], self.need_ti(ct)):
                 self.phase = comms.PH_PLACE
                 self.t_phase = r
-                if self.cfg["salvo"]["first"] and arr < len(self.squad):
+                self.all_in = r if arr >= len(self.squad) else -1
+                if self.cfg["salvo"]["first4"] and arr < len(self.squad):
                     core.stats["first_place"] = core.stats.get("first_place", 0) + 1
                 core.stats["places"] = core.stats.get("places", 0) + 1
             return
         if self.phase == comms.PH_PLACE:
-            if self.total_built() >= min(sc["guns"], 4) or r - self.t_phase > sc["hold_max"] or not sc["hold_fire"]:
+            if self.cfg["salvo"]["first4"]:
+                # salvo.first4: hold_max counts from the round every living squad builder has arrived (when the base
+                # would have placed), not from a lone PLACE; until then only min(guns, 4) built releases the salvo.
+                # Not a new number: the same hold_max, started where the base starts it (implementation choice: without
+                # it a squad that cannot build four would hold fire for ever).
+                if self.all_in < 0 and len(self.arrived & self.squad) >= len(self.squad):
+                    self.all_in = r
+                timeout = self.all_in >= 0 and r - max(self.t_phase, self.all_in) > sc["hold_max"]
+            else:
+                timeout = r - self.t_phase > sc["hold_max"]
+            if self.total_built() >= min(sc["guns"], 4) or timeout or not sc["hold_fire"]:
                 self.phase = comms.PH_FIRE
                 self.fire = 1
                 self.t_phase = r

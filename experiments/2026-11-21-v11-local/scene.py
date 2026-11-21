@@ -9,17 +9,19 @@ the units' last stats).
 Per GO episode, the first only (store phase 0 -> 1):
   ready      first GO round with stock (ammo // 2 + voltium) >= 140 and arrived >= 1 (store squad word bits 16-18)
   cond       first GO round with arrived >= 1, stock >= 140 and titanium >= 420 (then the gate min(420, need_ti) is open
-             whatever the scale): salvo.first's behaviour scene wants PLACE within 2 rounds of it; none for 3 rounds while
-             still in GO is its refutation (an implementation error)
+             whatever the scale): salvo.first4's PLACE behaviour wants PLACE within 2 rounds of it; none for 3 rounds while
+             still in GO is an implementation error
+  solo       PLACE with fewer squad builders arrived than in the squad (store bits at the PLACE round)
+  sent_fire  our sentinels standing at FIRE: salvo.first4's scene (section 13); its refutation: in 2 of the first 4 solo
+             PLACE games fewer than the full-arrival baseline's median 4
   ti_only    first GO round whose blocking reason is "ti<gate" (localplan.py: arrival done or, under salvo.first, anyone
              arrived; stock >= 140; titanium < min(420, need_ti)); then the rounds to PLACE or the end (salvo.reserve's
              result count: >= 10 is a "long" game)
   ready_len  rounds from ready to PLACE or the end (the joint result count of salvo.*: >= 10 is "long")
   need rise  need_ti (model: plan.py scale) at PLACE (or the end) less at ready; placed = our entities placed in between
-  lost_pre   our sentinels removed between PLACE and FIRE (or the end): salvo.first's second refutation counts GO games with
-             any; sentinels_fire = ours standing at FIRE
-  lock168    a run of >= 168 rounds with stock >= 60 and phase < FIRE and no PLACE, over which our line buildings
-             (conveyor, harvester, splitter) did not grow: salvo.reserve's refutation
+  lost_pre   our sentinels removed between PLACE and FIRE (or the end)
+  lock168    a run of >= 168 rounds with stock >= 140 (funded, section 13) and no PLACE, over which our line buildings
+             (conveyor, harvester, splitter) did not grow: salvo.reserve's refutation (lock168_60: the same from stock 60)
   condm      as cond with the gate as the bot reads it, titanium >= min(420, need_ti) (need_ti: plan.py's scale model);
              place_lagm its lag (420 alone misses the games that place below 420 on a low scale)
 Siege (P6): >= 4 enemy sentinels placed within 10 rounds at r^2 <= 32 of a tile of our core; our phase at the first of them.
@@ -43,13 +45,29 @@ import localplan  # noqa: E402
 SEALED = {"sognefjord", "aland", "andoya", "gotland", "varanger"}
 V10B = "experiments/2026-11-21-v11-local/v10_base_report.py"
 V4D = "bots/v4d/c_report.py"
-FIRSTS = ("bots/v11/main.py", "bots/v11/c_report.py", "bots/v11/c_report_safe.py", "bots/v11/c_report_replace.py",
-          "bots/v11/c_report_reserve2.py")
+FIRSTS = ("bots/v11/c_report_first4.py",)     # the entries with salvo.first4: no "wait-arrival" reason (localplan.py)
 LINE = ("conveyor", "harvester", "splitter")
 
 
 def ours(ent):
     return ent.startswith("bots/v11/") or ent in (V10B, V4D)
+
+
+def lock168(rows, phase, n, thr):
+    lock = 0
+    run0 = None
+    for r in range(n + 1):
+        ok = r < n and rows[r]["stock"] >= thr and phase[r] < 2
+        if ok and run0 is None:
+            run0 = r
+        if not ok and run0 is not None:
+            if r - run0 >= 168:
+                l0 = sum(rows[run0]["kinds"].get(k, 0) for k in LINE)
+                lm = max(sum(rows[q]["kinds"].get(k, 0) for k in LINE) for q in range(run0, r))
+                if lm <= l0:
+                    lock += 1
+            run0 = None
+    return lock
 
 
 def analyze(row, us):
@@ -121,6 +139,7 @@ def analyze(row, us):
         if tio is not None:
             out["ti_only_len"] = end - tio
         if pl is not None:
+            out["solo"] = rows[pl]["arrived"] < rows[pl]["squad"]
             fe = fi if fi is not None else n - 1
             out["lost_pre"] = sum(1 for r in sent_rm if pl <= r < fe)
             if fi is not None:
@@ -137,20 +156,10 @@ def analyze(row, us):
                 deps.append({"r": r, "cls": cls, "resp": num, "in_squad": num != 7 and bool((mask >> num) & 1)})
     out["deps_pressed"] = deps
     # lock168
-    lock = 0
-    run0 = None
-    for r in range(n + 1):
-        ok = r < n and rows[r]["stock"] >= 60 and phase[r] < 2
+    for thr, name in ((140, "lock168"), (60, "lock168_60")):
+        out[name] = lock168(rows, phase, n, thr)
         if ok and run0 is None:
             run0 = r
-        if not ok and run0 is not None:
-            if r - run0 >= 168:
-                l0 = sum(rows[run0]["kinds"].get(k, 0) for k in LINE)
-                lm = max(sum(rows[q]["kinds"].get(k, 0) for k in LINE) for q in range(run0, r))
-                if lm <= l0:
-                    lock += 1
-            run0 = None
-    out["lock168"] = lock
     # siege
     near = sorted((r, x, y) for r, x, y in esent if r2core(x, y) <= 32)
     sg = None
@@ -226,10 +235,10 @@ def main():
         R = [o for o in res if o["ent"] == e]
         G = [o for o in R if o["go"] is not None]
         print("==== %s: %d seats (%d won), GO %d" % (e, len(R), sum(o["won"] for o in R), len(G)))
-        # salvo.first behaviour
+        # salvo.first4 PLACE behaviour
         C = [o for o in G if o.get("cond") is not None]
         lag = [o["place_lag"] for o in C if "place_lag" in o]
-        print("  salvo.first behaviour: cond met %d; PLACE lag <= 2: %d, > 2: %d (%s), no PLACE > 3 rounds: %d, unclear "
+        print("  salvo.first4 PLACE behaviour (gate 420): cond met %d; PLACE lag <= 2: %d, > 2: %d (%s), no PLACE > 3 rounds: %d, unclear "
               "(game ended): %d" % (len(C), sum(1 for x in lag if x != "none>3" and x <= 2),
                                     sum(1 for x in lag if x != "none>3" and x > 2),
                                     ["%s %s s%d %s lag %d" % (o["map"], o["opp"].split("/")[-1], o["seed"], o["seat"], o["place_lag"])
@@ -243,10 +252,14 @@ def main():
              for o in Cm if "place_lagm" in o and o["place_lagm"] != "none>3" and o["place_lagm"] > 2][:8],
             sum(1 for x in lagm if x == "none>3")))
         P = [o for o in G if o.get("place") is not None]
-        print("  PLACE games %d; with a sentinel of ours lost between PLACE and FIRE %d; first six GO games with a loss %d; "
-              "sentinels standing at FIRE median %s; first_place (stat) %d of places %d" % (
-                  len(P), sum(1 for o in P if o.get("lost_pre")), sum(1 for o in G[:6] if o.get("lost_pre")),
-                  med([o.get("sentinels_fire") for o in P]), sum(o["stats"].get("first_place", 0) for o in R),
+        SO = [o for o in P if o.get("solo")]
+        FU = [o for o in P if not o.get("solo")]
+        print("  PLACE games %d (solo %d); sentinel lost between PLACE and FIRE in %d; sentinels at FIRE median: solo %s "
+              "(first four solo with a FIRE: %s), full %s; first_place (stat) %d of places %d" % (
+                  len(P), len(SO), sum(1 for o in P if o.get("lost_pre")),
+                  med([o.get("sentinels_fire") for o in SO]),
+                  [o.get("sentinels_fire") for o in SO if o.get("fire") is not None][:4],
+                  med([o.get("sentinels_fire") for o in FU]), sum(o["stats"].get("first_place", 0) for o in R),
                   sum(o["stats"].get("places", 0) for o in R)))
         Rd = [o for o in G if o.get("ready") is not None]
         print("  ready games %d: ready->PLACE/end >= 10 in %d (first six: %d of %d); median %s; need rise median %s; placed "
@@ -258,8 +271,9 @@ def main():
         print("  titanium-only games %d: ->PLACE/end >= 10 in %d (first six: %d of %d); median %s" % (
             len(T), sum(1 for o in T if o["ti_only_len"] >= 10), sum(1 for o in T[:6] if o["ti_only_len"] >= 10),
             len(T[:6]), med([o["ti_only_len"] for o in T])))
-        print("  lock168 games %d; salvo.reserve held ore claims %d, allowed %d, held spawns %d (stats)" % (
-            sum(1 for o in R if o["lock168"]), sum(o["stats"].get("rsv_ore_held", 0) for o in R),
+        print("  lock168 games %d (from stock 60: %d); salvo.reserve held ore claims %d, allowed %d, held spawns %d (stats)" % (
+            sum(1 for o in R if o["lock168"]), sum(1 for o in R if o["lock168_60"]),
+            sum(o["stats"].get("rsv_ore_held", 0) for o in R),
             sum(o["stats"].get("rsv_ore_ok", 0) for o in R), sum(o["stats"].get("rsv_spawn_held", 0) for o in R)))
         S = [o for o in R if o["siege"] is not None]
         print("  siege games %d: our phase at the first siege sentinel %s (won %d)" % (
@@ -301,7 +315,8 @@ def paired(res):
     key = {}
     for o in res:
         key[(o["ent"], o["map"], o["opp"], o["seat"], o["seed"])] = o
-    for a, b in (("bots/v11/c_report.py", "bots/v11/c_report_base.py"),):
+    for a, b in (("bots/v11/c_report.py", "bots/v11/c_report_base.py"),
+                 ("bots/v11/c_report_first4.py", "bots/v11/c_report.py")):
         print("==== paired %s vs %s (same map, opponent, seat, seed)" % (a, b))
         for oppf in (V4D, None):
             P = [(o, key.get((b, o["map"], o["opp"], o["seat"], o["seed"]))) for o in res if o["ent"] == a
