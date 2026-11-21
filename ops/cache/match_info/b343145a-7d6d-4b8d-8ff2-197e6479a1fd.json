@@ -1,7 +1,74 @@
 {
- "games": [],
+ "games": [
+  {
+   "createdAt": "2026-11-21T02:03:19.330Z",
+   "gameNumber": 1,
+   "id": "1f60baa3-2a72-4761-8742-7e2b8000d4b0",
+   "mapName": "hallands",
+   "mapSeed": 789306910,
+   "matchId": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd",
+   "replayS3Key": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 323,
+   "turretsA": {
+    "gunner": 8,
+    "sentinel": 1
+   },
+   "turretsB": {
+    "sentinel": 7,
+    "spike": 1
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-11-21T02:03:32.528Z",
+   "gameNumber": 2,
+   "id": "74b1f8c2-dee9-4414-83ed-388bb9183500",
+   "mapName": "tjorn",
+   "mapSeed": 26624266,
+   "matchId": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd",
+   "replayS3Key": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "gunner": 21,
+    "sentinel": 2
+   },
+   "turretsB": {
+    "gunner": 1,
+    "spike": 1
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
+   "winnerSide": "a"
+  },
+  {
+   "createdAt": "2026-11-21T02:03:36.666Z",
+   "gameNumber": 3,
+   "id": "03635eb5-433d-43d6-a68e-4769542c6296",
+   "mapName": "heimaey",
+   "mapSeed": 1229010127,
+   "matchId": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd",
+   "replayS3Key": "b343145a-7d6d-4b8d-8ff2-197e6479a1fd_game_3.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 134,
+   "turretsA": {
+    "gunner": 4,
+    "sentinel": 1
+   },
+   "turretsB": {
+    "gunner": 1,
+    "sentinel": 5
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "winnerSide": "b"
+  }
+ ],
  "match": {
-  "completedAt": null,
+  "completedAt": "2026-11-21T02:03:36.674Z",
   "createdAt": "2026-11-21T02:03:04.091Z",
   "eloDeltaA": null,
   "eloDeltaB": null,
@@ -25,22 +92,22 @@
    }
   ],
   "rated": false,
-  "ratingABefore": null,
-  "ratingBBefore": null,
-  "scoreA": 0,
-  "scoreB": 0,
+  "ratingABefore": 2144.102933625953,
+  "ratingBBefore": 2220.0069858385937,
+  "scoreA": 1,
+  "scoreB": 2,
   "sourceMatchAId": "5f410d70-4391-49c4-8f1e-658aba37b506",
   "sourceMatchBId": null,
-  "stage": "downloading_bots",
+  "stage": null,
   "startedAt": "2026-11-21T02:03:12.457Z",
-  "status": "running",
+  "status": "complete",
   "submissionAS3Key": null,
   "submissionBS3Key": null,
   "teamAId": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
-  "teamAMatchesPlayed": 8192,
+  "teamAMatchesPlayed": 8193,
   "teamAName": "Big O",
   "teamANameStyle": null,
-  "teamARating": 2144.102933625953,
+  "teamARating": 2145.4275011895393,
   "teamAVersion": null,
   "teamBId": "58d68446-8985-42f0-bf52-362e697f0fbb",
   "teamBMatchesPlayed": 102,
@@ -53,6 +120,6 @@
   "testBotBName": null,
   "testBotBS3Key": null,
   "triggeredBy": "unrated",
-  "winnerId": null
+  "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb"
  }
 }
