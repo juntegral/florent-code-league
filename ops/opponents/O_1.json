@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-20T23:58:31Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "7419695b-3b8f-4a50-8cce-e545b086c670",
  "team_name": "O(1)",
  "versions": {
@@ -4232,14 +4232,18 @@
     }
    },
    "match_ids": [
+    "0c546d73-9d3f-45e0-921c-2f9d5a36a860",
     "31783c5b-084d-49e9-a12f-83eed1659a50",
     "45e1c963-dedd-479a-8e59-4e406526bd14",
     "61254a52-3c6c-4d93-8368-4bbd8c44c6d4",
     "65bf530f-3ae4-4e31-a6bf-765fcb9c66f1",
     "75143c1b-abc1-4260-b8fc-10c3396f9b49",
     "79356e46-66d8-4d8b-b92c-bbd27df1a437",
+    "83513bc0-25f9-4ab7-ab1d-43b478799d92",
     "87ad9e97-19ca-4863-9c1a-d6da410790ac",
-    "aa63a7d1-df3e-4f19-a026-e9e2edd8125b"
+    "aa63a7d1-df3e-4f19-a026-e9e2edd8125b",
+    "ed2f9c9e-d2f7-4e64-83fc-0e08c0299abb",
+    "fc5c2ee1-ebc6-4af0-85db-d8f042898d22"
    ],
    "summary": {
     "ammo_max": {
@@ -4374,6 +4378,20 @@
    },
    "vs_us": {
     "matches": {
+     "0c546d73-9d3f-45e0-921c-2f9d5a36a860": {
+      "completed_at": "2026-11-21T08:20:10.853Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "hallands",
+       "lofoten",
+       "aland",
+       "dovre"
+      ],
+      "our_version": 10,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "65bf530f-3ae4-4e31-a6bf-765fcb9c66f1": {
       "completed_at": "2026-11-20T13:18:49.913Z",
       "kind": "ladder",
@@ -4388,10 +4406,54 @@
       "score_opp": 5,
       "score_us": 2,
       "we_won": false
+     },
+     "83513bc0-25f9-4ab7-ab1d-43b478799d92": {
+      "completed_at": "2026-11-21T11:40:29.396Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "tjorn",
+       "fano",
+       "gotland",
+       "sognefjord",
+       "andoya"
+      ],
+      "our_version": 10,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
+     "ed2f9c9e-d2f7-4e64-83fc-0e08c0299abb": {
+      "completed_at": "2026-11-21T19:19:46.554Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "hallands",
+       "aland",
+       "heimaey",
+       "fano",
+       "dovre"
+      ],
+      "our_version": 10,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
+     "fc5c2ee1-ebc6-4af0-85db-d8f042898d22": {
+      "completed_at": "2026-11-21T05:21:08.596Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "aland",
+       "fano",
+       "varanger",
+       "heimaey"
+      ],
+      "our_version": 10,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
      }
     },
-    "n_matches": 1,
-    "we_lost": 1,
+    "n_matches": 5,
+    "we_lost": 5,
     "we_won": 0
    }
   }

@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-21T00:59:09Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "47803c19-e264-4492-bd62-fbdd58cfd7e6",
  "team_name": "Bean counters",
  "versions": {
@@ -875,7 +875,10 @@
     "4a9847e7-bf8f-4f7e-8fe8-dd7f2a84a8bd",
     "4b37583f-9d85-46b8-9249-95045565c9e7",
     "8fe1c3c1-a363-432f-8cd4-4a8cb310252b",
-    "ba1cf690-3a0b-4bb3-8fa4-1e4dec68294e"
+    "95dc5d75-32f3-438f-90c7-c45294532da7",
+    "9bb876ef-d688-4aa8-87d2-6f6b51e2ce0c",
+    "ba1cf690-3a0b-4bb3-8fa4-1e4dec68294e",
+    "cb3a062a-0661-4e11-9a7e-af81ee7acd55"
    ],
    "summary": {
     "ammo_max": {
@@ -1062,6 +1065,31 @@
       "score_us": 3,
       "we_won": false
      },
+     "95dc5d75-32f3-438f-90c7-c45294532da7": {
+      "completed_at": "2026-11-21T05:39:58.756Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "senja",
+       "samso"
+      ],
+      "our_version": 10,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
+     "9bb876ef-d688-4aa8-87d2-6f6b51e2ce0c": {
+      "completed_at": "2026-11-21T16:40:28.946Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "fano",
+       "heimaey",
+       "senja"
+      ],
+      "our_version": 10,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "ba1cf690-3a0b-4bb3-8fa4-1e4dec68294e": {
       "completed_at": "2026-11-20T21:21:46.802Z",
       "kind": "ladder",
@@ -1074,11 +1102,22 @@
       "score_opp": 3,
       "score_us": 4,
       "we_won": true
+     },
+     "cb3a062a-0661-4e11-9a7e-af81ee7acd55": {
+      "completed_at": "2026-11-21T14:21:48.651Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "samso"
+      ],
+      "our_version": 10,
+      "score_opp": 1,
+      "score_us": 6,
+      "we_won": true
      }
     },
-    "n_matches": 5,
+    "n_matches": 8,
     "we_lost": 1,
-    "we_won": 4
+    "we_won": 7
    }
   }
  }

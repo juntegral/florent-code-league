@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-21T02:07:28Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
  "team_name": "Big O",
  "versions": {
@@ -3356,7 +3356,9 @@
    },
    "match_ids": [
     "04c00b6d-3f2c-4bb9-a657-5a2cb68c031c",
+    "1d6639c9-601e-4213-89da-0548b2eb2b3e",
     "22c03dd7-4c16-442d-9c07-34610bfdc9c8",
+    "293d2451-a6ea-4858-a2aa-f03761174df9",
     "2bb02738-0821-4631-9d3b-91741d220bf4",
     "2ee59d51-d0cd-4071-9fac-d04ea4e43bda",
     "4711b168-0897-47d7-bb3a-ea60005b0f8e",
@@ -3372,6 +3374,7 @@
     "bbfc2e9f-de59-45f2-9dfd-908db46e70e6",
     "bdc433c2-26e5-4c66-853a-e704f7a35e34",
     "c6afc912-c1cc-47c2-838d-393e04c62533",
+    "d7fe4428-4005-41bd-a24c-a87090490bbb",
     "f45a4717-f985-4b39-8ad2-269cc2aee0fc"
    ],
    "summary": {
@@ -3521,6 +3524,18 @@
       "score_us": 3,
       "we_won": false
      },
+     "1d6639c9-601e-4213-89da-0548b2eb2b3e": {
+      "completed_at": "2026-11-21T17:59:26.160Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "varanger"
+      ],
+      "our_version": 10,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "22c03dd7-4c16-442d-9c07-34610bfdc9c8": {
       "completed_at": "2026-11-20T10:22:10.644Z",
       "kind": "unrated",
@@ -3534,6 +3549,18 @@
       "score_opp": 4,
       "score_us": 3,
       "we_won": false
+     },
+     "293d2451-a6ea-4858-a2aa-f03761174df9": {
+      "completed_at": "2026-11-21T06:01:52.969Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "aland"
+      ],
+      "our_version": 10,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
      },
      "2bb02738-0821-4631-9d3b-91741d220bf4": {
       "completed_at": "2026-11-20T23:00:47.112Z",
@@ -3728,6 +3755,19 @@
       "score_us": 3,
       "we_won": false
      },
+     "d7fe4428-4005-41bd-a24c-a87090490bbb": {
+      "completed_at": "2026-11-21T03:21:47.630Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "tjorn",
+       "fano",
+       "gotland"
+      ],
+      "our_version": 10,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "f45a4717-f985-4b39-8ad2-269cc2aee0fc": {
       "completed_at": "2026-11-20T06:52:32.916Z",
       "kind": "unrated",
@@ -3743,9 +3783,9 @@
       "we_won": false
      }
     },
-    "n_matches": 18,
+    "n_matches": 21,
     "we_lost": 10,
-    "we_won": 8
+    "we_won": 11
    }
   }
  }

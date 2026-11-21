@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-21T02:58:42Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "0bf8b248-8275-47c7-a4c3-4dd62ce8e93e",
  "team_name": "Pantheon",
  "versions": {
@@ -5089,6 +5089,7 @@
     "9dd86c2c-7326-4dbe-8479-c7c0efaa7d86",
     "9e233b0c-a39f-4dd0-b3c2-ae33966efdec",
     "ab9966b8-d311-43c0-82d2-2cbc3f23d8ab",
+    "b7071f6f-0a9a-4eb6-a0a8-3ee6a56ed1f6",
     "b8ea1058-04ea-4850-b317-51458cfa639d",
     "bc34e95b-869e-44b1-8bbe-873d752c391b",
     "bea7069e-0a9f-4479-b7ea-a32705e107a0",
@@ -5233,9 +5234,25 @@
     }
    },
    "vs_us": {
-    "matches": {},
-    "n_matches": 0,
-    "we_lost": 0,
+    "matches": {
+     "b7071f6f-0a9a-4eb6-a0a8-3ee6a56ed1f6": {
+      "completed_at": "2026-11-21T19:00:55.445Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "gotland",
+       "varanger",
+       "dovre",
+       "andoya",
+       "lofoten"
+      ],
+      "our_version": 10,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
     "we_won": 0
    }
   },

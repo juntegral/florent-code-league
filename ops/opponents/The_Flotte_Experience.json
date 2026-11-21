@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-21T01:33:56Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "78b72cb2-22c7-4e17-bd36-2883eb5a8524",
  "team_name": "The Flotte Experience",
  "versions": {
@@ -4004,6 +4004,7 @@
    },
    "match_ids": [
     "02428f79-aeba-46d9-b7fa-62709de9c00e",
+    "18786f6a-55a1-415b-8cde-394df9dfb4d7",
     "2882562e-26d7-467f-88e1-4d896a444ea3",
     "3940ffbf-cba2-4fe2-bac1-8446a33ea471",
     "416dc61d-ba70-4291-8529-c2ff97b78000",
@@ -4018,7 +4019,9 @@
     "9c0ddc62-9d1c-43a5-a70f-fc38b8c47448",
     "a84fb78b-a2c9-4991-b72a-ccc784d9ad8b",
     "ae79255c-eed3-469c-b7a3-a89a3d520b03",
+    "afab078c-6309-48fa-a041-b1ea74bf6312",
     "b168635c-ace9-4603-967b-9133dd3cd5fb",
+    "c2e654f2-6fdc-4771-a9fd-bef81e9e7220",
     "c35417ee-6ee9-4cc4-b75b-e7f6bcc4cf39",
     "d206ab90-8109-48d1-9e68-9a676cc59f76",
     "d9f6d6d8-d631-40f5-bfcb-f04bf9604135",
@@ -4175,6 +4178,18 @@
       "score_us": 2,
       "we_won": false
      },
+     "18786f6a-55a1-415b-8cde-394df9dfb4d7": {
+      "completed_at": "2026-11-21T11:19:52.613Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "fano",
+       "aland"
+      ],
+      "our_version": 10,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "2882562e-26d7-467f-88e1-4d896a444ea3": {
       "completed_at": "2026-11-20T09:18:46.877Z",
       "kind": "unrated",
@@ -4292,6 +4307,35 @@
       "score_us": 3,
       "we_won": false
      },
+     "afab078c-6309-48fa-a041-b1ea74bf6312": {
+      "completed_at": "2026-11-21T07:59:48.965Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "tjorn",
+       "hallands",
+       "gotland",
+       "samso",
+       "dovre"
+      ],
+      "our_version": 10,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
+     "c2e654f2-6fdc-4771-a9fd-bef81e9e7220": {
+      "completed_at": "2026-11-21T03:38:53.344Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "senja",
+       "dovre",
+       "gotland",
+       "andoya"
+      ],
+      "our_version": 10,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "c35417ee-6ee9-4cc4-b75b-e7f6bcc4cf39": {
       "completed_at": "2026-11-20T07:24:56.953Z",
       "kind": "unrated",
@@ -4354,9 +4398,9 @@
       "we_won": false
      }
     },
-    "n_matches": 13,
-    "we_lost": 12,
-    "we_won": 1
+    "n_matches": 16,
+    "we_lost": 14,
+    "we_won": 2
    }
   }
  }

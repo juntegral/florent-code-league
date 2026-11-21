@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-20T19:58:46Z",
+ "last_updated": "2026-11-21T23:38:12Z",
  "team_id": "32087804-2dde-4265-acb2-b6ec9039fbee",
  "team_name": "Juusto",
  "versions": {
@@ -332,6 +332,8 @@
    },
    "match_ids": [
     "6bf0f2f4-c785-4c38-92e6-bf1a17d3d3f8",
+    "6f376beb-b233-4a25-9d03-f0be6a901a7b",
+    "a6b9d39b-d564-43b6-807d-6a6d218c9c08",
     "ecfa8541-9bff-4425-8f92-332d61046501"
    ],
    "summary": {
@@ -477,6 +479,32 @@
       "score_us": 4,
       "we_won": true
      },
+     "6f376beb-b233-4a25-9d03-f0be6a901a7b": {
+      "completed_at": "2026-11-21T08:41:57.711Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "senja",
+       "lofoten",
+       "aland"
+      ],
+      "our_version": 10,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
+     "a6b9d39b-d564-43b6-807d-6a6d218c9c08": {
+      "completed_at": "2026-11-21T06:41:35.888Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "aland",
+       "heimaey"
+      ],
+      "our_version": 10,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "ecfa8541-9bff-4425-8f92-332d61046501": {
       "completed_at": "2026-11-20T11:41:13.695Z",
       "kind": "ladder",
@@ -492,9 +520,9 @@
       "we_won": false
      }
     },
-    "n_matches": 2,
+    "n_matches": 4,
     "we_lost": 1,
-    "we_won": 1
+    "we_won": 3
    }
   }
  }
