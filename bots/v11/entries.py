@@ -32,3 +32,8 @@ LOG = {"debug": {"report": True, "log": True}}
 FIRST4 = {"salvo": {"first4": True}}
 REPLACE = {"home": {"replace": True}}
 RESERVE2 = {"gate": {"reserve2": True}}
+
+# the upload entry chosen by the main session (docs/decisions.md 2026-11-21, after the local checks): BASE + spawn.safe +
+# gate.reserve2. salvo.reserve stays out: its behaviour scene did not appear (need_ti still rose 30/60 vs 32/61) and it cost
+# expansion; salvo.first4 and home.replace stay add-ons.
+SHIP = plus(BASE, {"spawn": {"safe": True}}, RESERVE2)

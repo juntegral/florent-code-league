@@ -3,7 +3,7 @@ from config import merged
 from entries import *  # noqa: F401,F403
 
 # same settings as main.py, plus the per-unit CPU/error summary lines on stderr
-_Base = make_player(merged(plus(FIRST, REPORT)))
+_Base = make_player(merged(plus(SHIP, REPORT)))
 
 
 class Player(_Base):
