@@ -1,0 +1,66 @@
+combat games 258, core siege games (an enemy sentinel shot our core) 107 {'v11': 15, 'v10': 18, 'v4d': 72, 'v11d': 2}
+
+== v11: core siege games 15 (W 0) | core lost 11: fast (<= 20 rounds) 1, slow 10 | core kept 4 (W 0)
+  fast games  1 by opponent [('The Flott', 1)]
+       first core shot r median 83, rounds to the end median 10 | shooters/game median 8, firing together at most median 8 -> healers to offset median 18 | shooter distance median 4.0, heals received total 6 (shooters ever healed 2 of 8)
+       shooters removed 2 of 8 by {'gunner': 2} | our answer after the first core shot: gunner shots on shooters 12, spikes beside a shooter 1, gunners placed at home 2, heals on our core 2 (median 2 a game)
+       at the first core shot: our Ti median 252, ammo median 656, builders median 5, phase {1: 1}
+  slow games 10 by opponent [('Big O', 1), ('Lorem Ips', 1), ('Pantheon', 3), ('The Flott', 5)]
+       first core shot r median 158.5, rounds to the end median 75.5 | shooters/game median 3.0, firing together at most median 2.0 -> healers to offset median 5.0 | shooter distance median 3, heals received total 205 (shooters ever healed 15 of 37)
+       shooters removed 16 of 37 by {'spike': 12, 'gunner+spike': 1, 'gunner': 3} | our answer after the first core shot: gunner shots on shooters 35, spikes beside a shooter 19, gunners placed at home 6, heals on our core 1793 (median 108.5 a game)
+       at the first core shot: our Ti median 379.5, ammo median 18.0, builders median 4.0, phase {0: 8, 1: 2}
+  kept games  4 by opponent [('5m', 1), ('Big O', 2), ('Lorem Ips', 1)]
+       first core shot r median 546.0, rounds to the end median 453.0 | shooters/game median 3.5, firing together at most median 2.0 -> healers to offset median 5.0 | shooter distance median 3.0, heals received total 242 (shooters ever healed 8 of 14)
+       shooters removed 13 of 14 by {'spike': 13} | our answer after the first core shot: gunner shots on shooters 0, spikes beside a shooter 16, gunners placed at home 0, heals on our core 448 (median 112.5 a game)
+       at the first core shot: our Ti median 638.0, ammo median 0.0, builders median 4.5, phase {1: 1, 0: 3}
+   The Flott senja    L core_lost True first r83   span 10   shooters  8 together 8 need 18 | removed {'gunner': 2} | our gshots  12 spikes 1 gunners 2 coreheals    2 | Ti  252 ammo 656 builders 5 phase 1 | shooter d [1, 2, 2, 4, 4, 4, 5, 5] heals [0, 0, 0, 0, 0, 0, 2, 4]
+   The Flott fano     L core_lost True first r163  span 91   shooters  6 together 4 need 9 | removed {'spike': 3} | our gshots   0 spikes 5 gunners 0 coreheals  190 | Ti  538 ammo  16 builders 4 phase 0 | shooter d [1, 3, 3, 3, 4, 4] heals [0, 0, 0, 4, 15, 32]
+   The Flott dovre    L core_lost True first r94   span 55   shooters  5 together 4 need 9 | removed {'spike': 1} | our gshots   0 spikes 0 gunners 0 coreheals  112 | Ti  467 ammo   0 builders 4 phase 0 | shooter d [1, 2, 2, 2, 2] heals [0, 0, 0, 0, 2]
+   The Flott hallands L core_lost True first r154  span 30   shooters  6 together 3 need 7 | removed {'gunner+spike': 1, 'spike': 2} | our gshots   4 spikes 3 gunners 1 coreheals   36 | Ti  891 ammo  20 builders 4 phase 0 | shooter d [3, 3, 3, 3, 4, 4] heals [0, 0, 0, 1, 1, 4]
+   The Flott tjorn    L core_lost True first r31   span 60   shooters  2 together 2 need 5 | removed {} | our gshots  12 spikes 3 gunners 1 coreheals  105 | Ti  291 ammo  80 builders 4 phase 0 | shooter d [3, 3] heals [11, 38]
+   The Flott heimaey  L core_lost True first r41   span 92   shooters  7 together 4 need 9 | removed {'gunner': 3} | our gshots  19 spikes 0 gunners 1 coreheals  275 | Ti  251 ammo 100 builders 4 phase 0 | shooter d [3, 3, 3, 4, 4, 5, 5] heals [0, 0, 0, 4, 4, 6, 13]
+   5m        hallands L core_lost False first r269  span 730  shooters  6 together 2 need 5 | removed {'spike': 5} | our gshots   0 spikes 13 gunners 0 coreheals   87 | Ti 1152 ammo   0 builders 5 phase 1 | shooter d [3, 3, 3, 4, 4, 5] heals [0, 9, 9, 54, 54, 99]
+   Pantheon  senja    L core_lost True first r84   span 56   shooters  1 together 1 need 3 | removed {} | our gshots   0 spikes 0 gunners 3 coreheals    0 | Ti  323 ammo 568 builders 5 phase 1 | shooter d [4] heals [0]
+   Pantheon  fano     L core_lost True first r227  span 215  shooters  2 together 1 need 3 | removed {'spike': 1} | our gshots   0 spikes 1 gunners 0 coreheals   25 | Ti  348 ammo   0 builders 5 phase 0 | shooter d [1, 3] heals [0, 0]
+   Pantheon  heimaey  L core_lost True first r373  span 414  shooters  2 together 2 need 5 | removed {'spike': 1} | our gshots   0 spikes 2 gunners 0 coreheals  771 | Ti  411 ammo   0 builders 4 phase 0 | shooter d [1, 2] heals [0, 0]
+   Big O     fano     L core_lost False first r700  span 299  shooters  1 together 1 need 3 | removed {'spike': 1} | our gshots   0 spikes 1 gunners 0 coreheals   71 | Ti   52 ammo  52 builders 2 phase 0 | shooter d [3] heals [0]
+   Big O     tjorn    L core_lost False first r494  span 505  shooters  4 together 2 need 5 | removed {'spike': 4} | our gshots   0 spikes 1 gunners 0 coreheals  138 | Ti  124 ammo   0 builders 6 phase 0 | shooter d [2, 3, 3, 3] heals [0, 0, 1, 4]
+   Big O     heimaey  L core_lost True first r317  span 32   shooters  2 together 2 need 5 | removed {'spike': 1} | our gshots   0 spikes 2 gunners 0 coreheals   37 | Ti  931 ammo  12 builders 6 phase 0 | shooter d [1, 4] heals [0, 0]
+   Lorem Ips fano     L core_lost True first r174  span 252  shooters  4 together 2 need 5 | removed {'spike': 3} | our gshots   0 spikes 3 gunners 0 coreheals  242 | Ti   65 ammo  36 builders 5 phase 1 | shooter d [3, 3, 3, 4] heals [0, 0, 7, 63]
+   Lorem Ips dovre    L core_lost False first r598  span 401  shooters  3 together 2 need 5 | removed {'spike': 3} | our gshots   0 spikes 1 gunners 0 coreheals  152 | Ti 3518 ammo   0 builders 4 phase 0 | shooter d [2, 2, 2] heals [0, 0, 12]
+
+== v11d: core siege games 2 (W 0) | core lost 0: fast (<= 20 rounds) 0, slow 0 | core kept 2 (W 0)
+  kept games  2 by opponent [('Big O', 2)]
+       first core shot r median 298.5, rounds to the end median 700.5 | shooters/game median 1.0, firing together at most median 1.0 -> healers to offset median 3.0 | shooter distance median 3.5, heals received total 0 (shooters ever healed 0 of 2)
+       shooters removed 2 of 2 by {'spike': 2} | our answer after the first core shot: gunner shots on shooters 0, spikes beside a shooter 0, gunners placed at home 0, heals on our core 262 (median 131.0 a game)
+       at the first core shot: our Ti median 436.5, ammo median 0.0, builders median 5.0, phase {0: 2}
+   Big O     tjorn    L core_lost False first r183  span 816  shooters  1 together 1 need 3 | removed {'spike': 1} | our gshots   0 spikes 0 gunners 0 coreheals   27 | Ti  205 ammo   0 builders 4 phase 0 | shooter d [3] heals [0]
+   Big O     heimaey  L core_lost False first r414  span 585  shooters  1 together 1 need 3 | removed {'spike': 1} | our gshots   0 spikes 0 gunners 0 coreheals  235 | Ti  668 ammo   0 builders 6 phase 0 | shooter d [4] heals [0]
+
+== v10: core siege games 18 (W 1) | core lost 13: fast (<= 20 rounds) 2, slow 11 | core kept 5 (W 1)
+  fast games  2 by opponent [('Leviathan', 1), ('The Flott', 1)]
+       first core shot r median 191.0, rounds to the end median 10.5 | shooters/game median 7.0, firing together at most median 7.0 -> healers to offset median 16.0 | shooter distance median 2.0, heals received total 8 (shooters ever healed 1 of 14)
+       shooters removed 0 of 14 by {} | our answer after the first core shot: gunner shots on shooters 0, spikes beside a shooter 0, gunners placed at home 1, heals on our core 0 (median 0.0 a game)
+       at the first core shot: our Ti median 475.5, ammo median 354.0, builders median 5.0, phase {1: 2}
+  slow games 11 by opponent [('5m', 1), ('Lorem Ips', 3), ('Pantheon', 2), ('The Flott', 5)]
+       first core shot r median 147, rounds to the end median 65 | shooters/game median 3, firing together at most median 2 -> healers to offset median 5 | shooter distance median 4, heals received total 304 (shooters ever healed 26 of 45)
+       shooters removed 23 of 45 by {'gunner': 16, 'spike': 7} | our answer after the first core shot: gunner shots on shooters 154, spikes beside a shooter 12, gunners placed at home 5, heals on our core 854 (median 36 a game)
+       at the first core shot: our Ti median 252, ammo median 80, builders median 4, phase {0: 5, 1: 6}
+  kept games  5 by opponent [('Big O', 2), ('Lorem Ips', 1), ('Pantheon', 2)]
+       first core shot r median 440, rounds to the end median 368 | shooters/game median 1, firing together at most median 1 -> healers to offset median 3 | shooter distance median 4, heals received total 14 (shooters ever healed 3 of 13)
+       shooters removed 11 of 13 by {'spike': 11} | our answer after the first core shot: gunner shots on shooters 0, spikes beside a shooter 7, gunners placed at home 0, heals on our core 1236 (median 174 a game)
+       at the first core shot: our Ti median 178, ammo median 4, builders median 4, phase {0: 4, 3: 1}
+
+== v4d: core siege games 72 (W 3) | core lost 61: fast (<= 20 rounds) 10, slow 51 | core kept 11 (W 3)
+  fast games 10 by opponent [('Leviathan', 1), ('The Flott', 9)]
+       first core shot r median 93.5, rounds to the end median 12.5 | shooters/game median 6.0, firing together at most median 5.5 -> healers to offset median 13.0 | shooter distance median 4, heals received total 17 (shooters ever healed 7 of 63)
+       shooters removed 4 of 63 by {'gunner': 3, 'spike': 1} | our answer after the first core shot: gunner shots on shooters 35, spikes beside a shooter 6, gunners placed at home 11, heals on our core 7 (median 0.0 a game)
+       at the first core shot: our Ti median 339.0, ammo median 450.0, builders median 5.0, phase {1: 7, 0: 2, 3: 1}
+  slow games 51 by opponent [('5m', 4), ('Big O', 2), ('Leviathan', 1), ('Lorem Ips', 11), ('Pantheon', 15), ('The Flott', 18)]
+       first core shot r median 167, rounds to the end median 72 | shooters/game median 3, firing together at most median 2 -> healers to offset median 5 | shooter distance median 4.0, heals received total 1449 (shooters ever healed 86 of 192)
+       shooters removed 82 of 192 by {'spike': 40, 'gunner': 42} | our answer after the first core shot: gunner shots on shooters 603, spikes beside a shooter 45, gunners placed at home 76, heals on our core 5262 (median 70 a game)
+       at the first core shot: our Ti median 269, ammo median 20, builders median 4, phase {0: 37, 1: 11, 3: 3}
+  kept games 11 by opponent [('5m', 2), ('Big O', 2), ('Leviathan', 2), ('Lorem Ips', 1), ('Pantheon', 1), ('The Flott', 3)]
+       first core shot r median 204, rounds to the end median 602 | shooters/game median 2, firing together at most median 1 -> healers to offset median 3 | shooter distance median 3, heals received total 783 (shooters ever healed 22 of 59)
+       shooters removed 53 of 59 by {'gunner': 44, 'spike': 8, 'none seen': 1} | our answer after the first core shot: gunner shots on shooters 247, spikes beside a shooter 6, gunners placed at home 7, heals on our core 2328 (median 23 a game)
+       at the first core shot: our Ti median 494, ammo median 6, builders median 4, phase {1: 4, 3: 2, 0: 4, 2: 1}

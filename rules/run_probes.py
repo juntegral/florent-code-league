@@ -507,6 +507,30 @@ def c_heal(c):
     c.has(r"^HP r=\d+ heal can=True hp_before=16", "R-ATK-01: two own-builder attacks took the own conveyor 20 -> 16")
 
 
+def c_d1(c):
+    """D1-01 (rules/probes/bots/d1; merged from rules/run_probes_d1.py for docs/selection-argument-3.md): a spike strike on
+    enemy barriers (R-SPK-04), an enemy barrier's HP and a builder hit on it (R-BAR-01), spawning with the ring blocked
+    (R-SPAWN-01)."""
+    # enemy barrier HP as the other team reads it (doc:1376, doc:1704 say 30)
+    c.has(r"^D1 r=\d+ A enemy barriers \(8,2\)=barrier B 30/30", "barrier HP: an enemy barrier reads 30/30 to the other team")
+    # one spike strike hits every enemy barrier on its 8 surrounding tiles with no enemy bot on them, 12 each (R-SPK-03)
+    c.has(r"^D1 r=21 A spike fired at \(8,2\)", "the spike strikes at r21 (built r20)")
+    c.has(r"^D1 r=21 B own barriers hp \(8,2\)=30/30 \(8,3\)=30/30", "both barriers full before the strike")
+    c.has(r"^D1 r=22 B own barriers hp \(8,2\)=18/30 \(8,3\)=18/30",
+          "spike vs barrier: one strike takes 12 off the targeted barrier and off the other adjacent one (diagonal)")
+    # builder attack on an enemy barrier: 2 a hit (doc:1016, R-ATK-02)
+    c.has(r"^D1 r=33 B own barriers hp \(8,2\)=18/30 \(8,3\)=16/30", "builder hit 1: 18 -> 16")
+    c.has(r"^D1 r=35 B own barriers hp \(8,2\)=18/30 \(8,3\)=12/30", "builder hits 2-3: 16 -> 12")
+    # spawning with the ring blocked
+    c.has(r"^D1 r=38 A ring can_spawn n=1 \[\(4, 2\)\] \| .*\(4,2\)=conveyor/B", "ring full: can_spawn only on the enemy conveyor tile")
+    c.ok(all("barrier/B" in ln.split("|")[1] for ln in c.g.lines(r"^D1 r=38 A ring can_spawn")),
+         "the other 11 ring tiles hold enemy barriers")
+    c.has(r"^D1 r=38 A spawn_builder \(1,1\) holding barrier/B -> GameError Cannot spawn",
+          "spawn on an enemy barrier ring tile raises GameError")
+    c.has(r"^D1 r=38 A spawn_builder \(4,2\) holding conveyor/B -> spawned id \d+", "spawn on an enemy conveyor ring tile works")
+    c.has(r"^D1 r=39 A ring can_spawn n=0 \[\]", "with the new bot standing on the conveyor tile no ring tile is free")
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:

@@ -1,0 +1,165 @@
+games 300 {'v11': 42, 'v10': 42, 'v4d': 210, 'v11d': 6}, refused 0 (rr.open_game raised nothing)
+
+== T1 plan steps and the voltium cut before stock 140 (combat maps)
+opponent               ver   n  W | v_conn s60  GO  s140 PLACE | cut: n W | no cut: n W
+5m                     v11   6  5 |     6   6   6    5     5 |      1 0 |         5 5
+5m                     v10   6  5 |     6   6   6    6     5 |      1 1 |         5 4
+5m                     v4d  30 24 |    29  28  28   27    27 |      3 1 |        27 23
+Big O                  v11   6  1 |     5   3   3    1     1 |      4 0 |         2 1
+Big O                  v11d  6  3 |     6   5   5    3     3 |      3 0 |         3 3
+Big O                  v10   6  2 |     4   4   4    2     2 |      2 0 |         4 2
+Big O                  v4d  30 12 |    23  22  20   19    13 |      6 0 |        24 12
+Leviathan              v11   6  5 |     6   6   6    6     6 |      0 0 |         6 5
+Leviathan              v10   6  5 |     6   6   6    5     5 |      1 0 |         5 5
+Leviathan              v4d  30 24 |    30  29  29   26    25 |      3 0 |        27 24
+Lorem Ipsum            v11   6  2 |     5   5   4    5     3 |      1 0 |         5 2
+Lorem Ipsum            v10   6  2 |     5   5   5    4     3 |      1 0 |         5 2
+Lorem Ipsum            v4d  30  7 |    21  18  13   11     9 |     11 1 |        19 6
+Pantheon               v11   6  0 |     3   2   2    2     1 |      1 0 |         5 0
+Pantheon               v10   6  0 |     4   2   1    1     0 |      3 0 |         3 0
+Pantheon               v4d  30  1 |    20  14  12    9     3 |     15 1 |        15 0
+The Flotte Experience  v11   6  0 |     6   3   2    2     0 |      4 0 |         2 0
+The Flotte Experience  v10   6  0 |     5   4   3    3     1 |      2 0 |         4 0
+The Flotte Experience  v4d  30  3 |    28  17  15   13     5 |     15 1 |        15 2
+ALL v11  n  36 W  13 | cut  11 W  0 | no cut  25 W  13 | never a voltium harvester connected   5 W 0 | cut round median 98
+ALL v11d n   6 W   3 | cut   3 W  0 | no cut   3 W   3 | never a voltium harvester connected   0 W 0 | cut round median 45
+ALL v10  n  36 W  14 | cut  10 W  1 | no cut  26 W  13 | never a voltium harvester connected   6 W 0 | cut round median 58.0
+ALL v4d  n 180 W  71 | cut  53 W  4 | no cut 127 W  67 | never a voltium harvester connected  29 W 0 | cut round median 54
+
+== T2 GO without PLACE (decision 3)
+5m                     v11  GO games  6 | GO-no-PLACE  1 W 0, GO rounds median 848 max 848 | starved GO  1 (stock at starve [60]), builders lost in GO [7]
+5m                     v10  GO games  6 | GO-no-PLACE  1 W 0, GO rounds median 149 max 149 | starved GO  1 (stock at starve [138]), builders lost in GO [6]
+5m                     v4d  GO games 28 | GO-no-PLACE  1 W 0, GO rounds median 118 max 118 | starved GO  1 (stock at starve [60]), builders lost in GO [4]
+Big O                  v11  GO games  3 | GO-no-PLACE  2 W 0, GO rounds median 145.0 max 198 | starved GO  2 (stock at starve [62, 104]), builders lost in GO [3, 3]
+Big O                  v11d GO games  5 | GO-no-PLACE  2 W 0, GO rounds median 430.0 max 532 | starved GO  2 (stock at starve [62, 90]), builders lost in GO [0, 3]
+Big O                  v10  GO games  4 | GO-no-PLACE  2 W 0, GO rounds median 145.0 max 187 | starved GO  2 (stock at starve [40, 60]), builders lost in GO [2, 5]
+Big O                  v4d  GO games 20 | GO-no-PLACE  7 W 0, GO rounds median 137 max 946 | starved GO  4 (stock at starve [70, 80, 98, 122]), builders lost in GO [2, 3, 3, 4, 4, 5, 6]
+Leviathan              v10  GO games  6 | GO-no-PLACE  1 W 0, GO rounds median 256 max 256 | starved GO  1 (stock at starve [120]), builders lost in GO [1]
+Leviathan              v4d  GO games 29 | GO-no-PLACE  4 W 1, GO rounds median 955.0 max 961 | starved GO  2 (stock at starve [20, 56]), builders lost in GO [0, 0, 0, 0]
+Lorem Ipsum            v11  GO games  4 | GO-no-PLACE  1 W 0, GO rounds median 367 max 367 | starved GO  1 (stock at starve [136]), builders lost in GO [1]
+Lorem Ipsum            v10  GO games  5 | GO-no-PLACE  2 W 0, GO rounds median 342.0 max 425 | starved GO  2 (stock at starve [62, 136]), builders lost in GO [0, 2]
+Lorem Ipsum            v4d  GO games 13 | GO-no-PLACE  4 W 0, GO rounds median 573.5 max 964 | starved GO  4 (stock at starve [70, 72, 90, 138]), builders lost in GO [0, 0, 0, 1]
+Pantheon               v11  GO games  2 | GO-no-PLACE  1 W 0, GO rounds median 107 max 107 | starved GO  0 (stock at starve []), builders lost in GO [0]
+Pantheon               v10  GO games  1 | GO-no-PLACE  1 W 0, GO rounds median 189 max 189 | starved GO  0 (stock at starve []), builders lost in GO [1]
+Pantheon               v4d  GO games 12 | GO-no-PLACE  9 W 0, GO rounds median 303 max 960 | starved GO  3 (stock at starve [60, 60, 100]), builders lost in GO [1, 1, 3, 3, 3, 4, 4, 9, 20]
+The Flotte Experience  v11  GO games  2 | GO-no-PLACE  2 W 0, GO rounds median 45.0 max 55 | starved GO  1 (stock at starve [60]), builders lost in GO [0, 0]
+The Flotte Experience  v10  GO games  3 | GO-no-PLACE  2 W 0, GO rounds median 83.0 max 89 | starved GO  0 (stock at starve []), builders lost in GO [0, 1]
+The Flotte Experience  v4d  GO games 15 | GO-no-PLACE 10 W 0, GO rounds median 57.0 max 111 | starved GO  3 (stock at starve [60, 70, 100]), builders lost in GO [0, 0, 0, 0, 0, 0, 0, 0, 0, 7]
+ALL v11  GO  23 | GO-no-PLACE   7 W 0 (GO rounds median 107) | of them starved   5 W 0, GO rounds median 198 | PLACE games  16 W  13, of them with a starved stretch in GO 1 W 0
+ALL v11d GO   5 | GO-no-PLACE   2 W 0 (GO rounds median 430.0) | of them starved   2 W 0, GO rounds median 430.0 | PLACE games   3 W   3, of them with a starved stretch in GO 0 W 0
+ALL v10  GO  25 | GO-no-PLACE   9 W 0 (GO rounds median 187) | of them starved   6 W 0, GO rounds median 221.5 | PLACE games  16 W  14, of them with a starved stretch in GO 1 W 1
+ALL v4d  GO 117 | GO-no-PLACE  35 W 1 (GO rounds median 148) | of them starved  17 W 0, GO rounds median 239 | PLACE games  82 W  70, of them with a starved stretch in GO 7 W 4
+
+== T3 what cut the voltium line (losses of our line tiles in [cut-8, cut], volt-cut games)
+5m                     v11  cut games  1, cut round median 151 | line losses in the window   7 by {'spike': 6, 'builder': 1}, tile taken by an enemy building within 10 rounds 2 | games with no loss in the window 0
+5m                     v10  cut games  1, cut round median 165 | line losses in the window   8 by {'spike': 7, 'builder': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+5m                     v4d  cut games  3, cut round median 141 | line losses in the window  21 by {'builder': 2, 'spike': 19}, tile taken by an enemy building within 10 rounds 3 | games with no loss in the window 0
+Big O                  v11  cut games  4, cut round median 87.0 | line losses in the window   5 by {'turret': 1, 'builder': 4}, tile taken by an enemy building within 10 rounds 4 | games with no loss in the window 0
+Big O                  v11d cut games  3, cut round median 45 | line losses in the window   6 by {'builder': 3, 'turret': 3}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Big O                  v10  cut games  2, cut round median 71.5 | line losses in the window   2 by {'turret': 1, 'builder': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Big O                  v4d  cut games  6, cut round median 64.5 | line losses in the window   9 by {'turret': 5, 'builder': 5}, tile taken by an enemy building within 10 rounds 4 | games with no loss in the window 0
+Leviathan              v10  cut games  1, cut round median 54 | line losses in the window   1 by {'builder': 1, 'turret': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Leviathan              v4d  cut games  3, cut round median 78 | line losses in the window   3 by {'builder': 2, 'turret': 3}, tile taken by an enemy building within 10 rounds 3 | games with no loss in the window 0
+Lorem Ipsum            v11  cut games  1, cut round median 131 | line losses in the window   1 by {'builder': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Lorem Ipsum            v10  cut games  1, cut round median 183 | line losses in the window   1 by {'builder': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Lorem Ipsum            v4d  cut games 11, cut round median 47 | line losses in the window  11 by {'turret': 1, 'builder': 10}, tile taken by an enemy building within 10 rounds 9 | games with no loss in the window 0
+Pantheon               v11  cut games  1, cut round median 30 | line losses in the window   5 by {'builder': 1, 'spike': 4}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+Pantheon               v10  cut games  3, cut round median 62 | line losses in the window   6 by {'builder': 2, 'spike': 5}, tile taken by an enemy building within 10 rounds 2 | games with no loss in the window 0
+Pantheon               v4d  cut games 15, cut round median 36 | line losses in the window  44 by {'builder': 9, 'turret': 1, 'spike': 35}, tile taken by an enemy building within 10 rounds 12 | games with no loss in the window 0
+The Flotte Experience  v11  cut games  4, cut round median 65.0 | line losses in the window  12 by {'spike': 11, 'builder': 3}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+The Flotte Experience  v10  cut games  2, cut round median 26.0 | line losses in the window   6 by {'spike': 5, 'builder': 1}, tile taken by an enemy building within 10 rounds 1 | games with no loss in the window 0
+The Flotte Experience  v4d  cut games 15, cut round median 77 | line losses in the window  43 by {'spike': 37, 'builder': 9}, tile taken by an enemy building within 10 rounds 0 | games with no loss in the window 0
+
+== T4 home spikes and the ring (decision 1)
+5m                     v11  n  6 W  5 | home-spike games  2 first r median 93.5, spikes/game median 7.5, touching ring total 2 | ring-barrier games  0 first r median None | our line losses by {'spike': 84, 'builder': 5} | enemy home spikes removed {'gunner': 1, 'spike': 2}, enemy heals on them 45 | our home spikes 14 removed 9 | builders r100 median 5 r200 median 5.0, Ti r200 median 1206.5
+5m                     v10  n  6 W  5 | home-spike games  2 first r median 98.0, spikes/game median 5.5, touching ring total 4 | ring-barrier games  0 first r median None | our line losses by {'spike': 52, 'builder': 8} | enemy home spikes removed {'gunner': 5}, enemy heals on them 0 | our home spikes 0 removed 0 | builders r100 median 4.5 r200 median 5, Ti r200 median 1077
+5m                     v4d  n 30 W 24 | home-spike games 14 first r median 147.0, spikes/game median 4.5, touching ring total 20 | ring-barrier games  0 first r median None | our line losses by {'builder': 94, 'spike': 388} | enemy home spikes removed {'gunner': 4, 'spike': 2}, enemy heals on them 1 | our home spikes 15 removed 8 | builders r100 median 5.0 r200 median 5, Ti r200 median 1315
+Big O                  v11  n  6 W  1 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  3 first r median 153 | our line losses by {'builder': 172, 'turret': 53} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 18 removed 0 | builders r100 median 4.0 r200 median 4.0, Ti r200 median 1013.0
+Big O                  v11d n  6 W  3 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  2 first r median 176.5 | our line losses by {'builder': 96, 'turret': 39} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 13 removed 0 | builders r100 median 4.0 r200 median 4, Ti r200 median 615
+Big O                  v10  n  6 W  2 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  4 first r median 265.0 | our line losses by {'builder': 213, 'turret': 104} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 16 removed 0 | builders r100 median 4.0 r200 median 4.0, Ti r200 median 882.0
+Big O                  v4d  n 30 W 12 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games 13 first r median 176 | our line losses by {'builder': 1276, 'turret': 205} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 39 removed 0 | builders r100 median 4.5 r200 median 4, Ti r200 median 317
+Leviathan              v11  n  6 W  5 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  3 first r median 49 | our line losses by {'turret': 5, 'builder': 2} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 2 removed 0 | builders r100 median 5.0 r200 median 5.0, Ti r200 median 691.5
+Leviathan              v10  n  6 W  5 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  2 first r median 28.0 | our line losses by {'builder': 4, 'turret': 3} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 5 removed 0 | builders r100 median 4.5 r200 median 5, Ti r200 median 656
+Leviathan              v4d  n 30 W 24 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games 10 first r median 28.0 | our line losses by {'builder': 10, 'turret': 16} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 25 removed 0 | builders r100 median 5 r200 median 5.0, Ti r200 median 1300.5
+Lorem Ipsum            v11  n  6 W  2 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  6 first r median 11.5 | our line losses by {'builder': 77, 'turret': 45} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 14 removed 0 | builders r100 median 4.5 r200 median 4.5, Ti r200 median 528.0
+Lorem Ipsum            v10  n  6 W  2 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games  6 first r median 9.0 | our line losses by {'builder': 53, 'turret': 88} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 20 removed 3 | builders r100 median 5.0 r200 median 5, Ti r200 median 243
+Lorem Ipsum            v4d  n 30 W  7 | home-spike games  0 first r median None, spikes/game median None, touching ring total 0 | ring-barrier games 29 first r median 9 | our line losses by {'builder': 423, 'turret': 80} | enemy home spikes removed {}, enemy heals on them 0 | our home spikes 68 removed 2 | builders r100 median 4.0 r200 median 4.0, Ti r200 median 259.5
+Pantheon               v11  n  6 W  0 | home-spike games  4 first r median 32.0, spikes/game median 14.0, touching ring total 13 | ring-barrier games  6 first r median 56.0 | our line losses by {'turret': 17, 'spike': 270, 'builder': 11} | enemy home spikes removed {'spike': 3, 'gunner': 7}, enemy heals on them 25 | our home spikes 10 removed 9 | builders r100 median 4.0 r200 median 4, Ti r200 median 41
+Pantheon               v10  n  6 W  0 | home-spike games  6 first r median 29.0, spikes/game median 12.0, touching ring total 15 | ring-barrier games  6 first r median 44.0 | our line losses by {'spike': 235, 'builder': 30, 'turret': 23} | enemy home spikes removed {'gunner': 7, 'spike': 1}, enemy heals on them 64 | our home spikes 20 removed 19 | builders r100 median 4.0 r200 median 4.0, Ti r200 median 69.0
+Pantheon               v4d  n 30 W  1 | home-spike games 29 first r median 27, spikes/game median 10, touching ring total 66 | ring-barrier games 28 first r median 55.0 | our line losses by {'spike': 1203, 'builder': 112, 'turret': 107} | enemy home spikes removed {'spike': 5, 'gunner': 27, 'none seen': 1}, enemy heals on them 219 | our home spikes 38 removed 31 | builders r100 median 4.0 r200 median 4.0, Ti r200 median 60.5
+The Flotte Experience  v11  n  6 W  0 | home-spike games  5 first r median 72, spikes/game median 2, touching ring total 9 | ring-barrier games  0 first r median None | our line losses by {'spike': 70, 'turret': 1, 'builder': 11} | enemy home spikes removed {'gunner': 2, 'none seen': 18, 'spike': 4}, enemy heals on them 64 | our home spikes 17 removed 8 | builders r100 median 5.0 r200 median 6, Ti r200 median 396
+The Flotte Experience  v10  n  6 W  0 | home-spike games  3 first r median 27, spikes/game median 3, touching ring total 1 | ring-barrier games  0 first r median None | our line losses by {'spike': 22, 'builder': 11} | enemy home spikes removed {'none seen': 6, 'spike': 3, 'gunner': 1}, enemy heals on them 20 | our home spikes 8 removed 6 | builders r100 median 6.0 r200 median None, Ti r200 median None
+The Flotte Experience  v4d  n 30 W  3 | home-spike games 24 first r median 85.0, spikes/game median 1.0, touching ring total 15 | ring-barrier games  0 first r median None | our line losses by {'spike': 236, 'builder': 117, 'turret': 3} | enemy home spikes removed {'none seen': 60, 'spike': 9, 'gunner': 8}, enemy heals on them 159 | our home spikes 45 removed 13 | builders r100 median 6 r200 median 6, Ti r200 median 101
+  per game, v11 (Pantheon, Flotte, 5m):
+   The Flott senja    L end r93   core_destroyed     | home spikes  2 first r72 ring  0, ring barriers 0 first rNone | losses {'spike': 14, 'turret': 1} | v_conn 10 s60 30 GO 39 s140 46 PLACE None | builders r100 None r200 None Ti r200 None | our home spikes 1
+   The Flott fano     L end r254  core_destroyed     | home spikes 21 first r10 ring  6, ring barriers 0 first rNone | losses {'spike': 41, 'builder': 1} | v_conn 10 s60 None GO None s140 None PLACE None | builders r100 4 r200 6 Ti r200 396 | our home spikes 8
+   The Flott dovre    L end r149  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 0 first rNone | losses {'builder': 4, 'spike': 1} | v_conn 79 s60 114 GO 115 s140 None PLACE None | builders r100 6 r200 None Ti r200 None | our home spikes 1
+   The Flott hallands L end r184  core_destroyed     | home spikes  1 first r163 ring  1, ring barriers 0 first rNone | losses {'builder': 2, 'spike': 8} | v_conn 100 s60 None GO None s140 None PLACE None | builders r100 4 r200 None Ti r200 None | our home spikes 3
+   The Flott tjorn    L end r91   core_destroyed     | home spikes  3 first r23 ring  1, ring barriers 0 first rNone | losses {'spike': 6, 'builder': 1} | v_conn 13 s60 None GO None s140 None PLACE None | builders r100 None r200 None Ti r200 None | our home spikes 3
+   The Flott heimaey  L end r133  core_destroyed     | home spikes  1 first r132 ring  1, ring barriers 0 first rNone | losses {'builder': 3} | v_conn 15 s60 50 GO None s140 68 PLACE None | builders r100 6 r200 None Ti r200 None | our home spikes 1
+   5m        senja    W end r131  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 0 first rNone | losses {} | v_conn 8 s60 24 GO 32 s140 40 PLACE 93 | builders r100 5 r200 None Ti r200 None | our home spikes 0
+   5m        fano     W end r81   core_destroyed     | home spikes  7 first r46 ring  1, ring barriers 0 first rNone | losses {'spike': 25} | v_conn 11 s60 29 GO 41 s140 45 PLACE 60 | builders r100 None r200 None Ti r200 None | our home spikes 0
+   5m        dovre    W end r242  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 0 first rNone | losses {} | v_conn 84 s60 121 GO 122 s140 140 PLACE 183 | builders r100 4 r200 5 Ti r200 1290 | our home spikes 0
+   5m        hallands L end r999  titanium_collected | home spikes  8 first r141 ring  1, ring barriers 0 first rNone | losses {'spike': 59, 'builder': 5} | v_conn 108 s60 151 GO 152 s140 None PLACE None | builders r100 4 r200 5 Ti r200 1123 | our home spikes 14
+   5m        tjorn    W end r139  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 0 first rNone | losses {} | v_conn 14 s60 36 GO 40 s140 53 PLACE 119 | builders r100 5 r200 None Ti r200 None | our home spikes 0
+   5m        heimaey  W end r153  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 0 first rNone | losses {} | v_conn 15 s60 42 GO 72 s140 59 PLACE 133 | builders r100 5 r200 None Ti r200 None | our home spikes 0
+   Pantheon  senja    L end r140  core_destroyed     | home spikes  0 first rNone ring  0, ring barriers 8 first r67 | losses {'turret': 14} | v_conn 8 s60 28 GO 34 s140 44 PLACE None | builders r100 6 r200 None Ti r200 None | our home spikes 1
+   Pantheon  fano     L end r442  core_destroyed     | home spikes 17 first r10 ring  4, ring barriers 10 first r27 | losses {'spike': 42, 'turret': 1, 'builder': 1} | v_conn None s60 None GO None s140 None PLACE None | builders r100 4 r200 4 Ti r200 500 | our home spikes 7
+   Pantheon  dovre    L end r999  titanium_collected | home spikes  0 first rNone ring  0, ring barriers 1 first r51 | losses {'builder': 1, 'spike': 2} | v_conn None s60 None GO None s140 None PLACE None | builders r100 4 r200 4 Ti r200 1835 | our home spikes 0
+   Pantheon  hallands L end r999  titanium_collected | home spikes 11 first r43 ring  2, ring barriers 4 first r61 | losses {'spike': 128, 'builder': 2} | v_conn None s60 None GO None s140 None PLACE None | builders r100 4 r200 2 Ti r200 21 | our home spikes 0
+   Pantheon  tjorn    L end r999  titanium_collected | home spikes 10 first r52 ring  2, ring barriers 5 first r62 | losses {'spike': 35, 'builder': 3} | v_conn 14 s60 36 GO 52 s140 52 PLACE 446 | builders r100 4 r200 3 Ti r200 41 | our home spikes 0
+   Pantheon  heimaey  L end r787  core_destroyed     | home spikes 18 first r21 ring  5, ring barriers 8 first r37 | losses {'builder': 4, 'spike': 63, 'turret': 2} | v_conn 15 s60 None GO None s140 None PLACE None | builders r100 4 r200 4 Ti r200 38 | our home spikes 2
+
+== T5 enemy turrets at home and our gunner shots (decision 4)
+5m                     v11  n  6 | games with an enemy gunner/sentinel/launcher at home  1 W 0 (first r median 268, placed 9) | our gunner shots on them    0, of them on a target healed that round or the one before    0 | enemy heals on them  291 | removed {'spike': 8} | our gunner shots on enemy home spikes 16
+5m                     v10  n  6 | games with an enemy gunner/sentinel/launcher at home  1 W 0 (first r median 123, placed 3) | our gunner shots on them    5, of them on a target healed that round or the one before    0 | enemy heals on them    0 | removed {'gunner': 1} | our gunner shots on enemy home spikes 25
+5m                     v4d  n 30 | games with an enemy gunner/sentinel/launcher at home  8 W 2 (first r median 251.0, placed 45) | our gunner shots on them  206, of them on a target healed that round or the one before  159 | enemy heals on them  192 | removed {'gunner': 21, 'spike': 8} | our gunner shots on enemy home spikes 24
+Big O                  v11  n  6 | games with an enemy gunner/sentinel/launcher at home  5 W 1 (first r median 105, placed 84) | our gunner shots on them  127, of them on a target healed that round or the one before   51 | enemy heals on them  444 | removed {'gunner': 19, 'none seen': 11, 'spike': 43} | our gunner shots on enemy home spikes 0
+Big O                  v11d n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 3 (first r median 119.5, placed 58) | our gunner shots on them   64, of them on a target healed that round or the one before   39 | enemy heals on them  166 | removed {'spike': 40, 'gunner': 7, 'none seen': 1} | our gunner shots on enemy home spikes 0
+Big O                  v10  n  6 | games with an enemy gunner/sentinel/launcher at home  5 W 1 (first r median 173, placed 104) | our gunner shots on them   91, of them on a target healed that round or the one before   58 | enemy heals on them  362 | removed {'gunner': 10, 'spike': 71, 'none seen': 8, 'gunner+spike': 3} | our gunner shots on enemy home spikes 0
+Big O                  v4d  n 30 | games with an enemy gunner/sentinel/launcher at home 23 W 7 (first r median 81, placed 254) | our gunner shots on them  394, of them on a target healed that round or the one before  163 | enemy heals on them 1244 | removed {'gunner': 64, 'gunner+spike': 1, 'none seen': 70, 'spike': 81} | our gunner shots on enemy home spikes 0
+Leviathan              v11  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 5 (first r median 53.5, placed 125) | our gunner shots on them  524, of them on a target healed that round or the one before    7 | enemy heals on them    7 | removed {'gunner': 103, 'none seen': 2, 'spike': 10} | our gunner shots on enemy home spikes 0
+Leviathan              v10  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 5 (first r median 39.5, placed 61) | our gunner shots on them  114, of them on a target healed that round or the one before   10 | enemy heals on them  142 | removed {'gunner': 20, 'spike': 17, 'none seen': 1} | our gunner shots on enemy home spikes 0
+Leviathan              v4d  n 30 | games with an enemy gunner/sentinel/launcher at home 30 W 24 (first r median 51.5, placed 608) | our gunner shots on them 2363, of them on a target healed that round or the one before  220 | enemy heals on them  477 | removed {'gunner': 439, 'spike': 118, 'none seen': 1} | our gunner shots on enemy home spikes 0
+Lorem Ipsum            v11  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 2 (first r median 5.0, placed 56) | our gunner shots on them  151, of them on a target healed that round or the one before  110 | enemy heals on them  512 | removed {'none seen': 10, 'gunner': 9, 'spike': 21} | our gunner shots on enemy home spikes 0
+Lorem Ipsum            v10  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 2 (first r median 5.0, placed 76) | our gunner shots on them   67, of them on a target healed that round or the one before   28 | enemy heals on them  285 | removed {'none seen': 11, 'gunner': 9, 'spike': 30} | our gunner shots on enemy home spikes 0
+Lorem Ipsum            v4d  n 30 | games with an enemy gunner/sentinel/launcher at home 30 W 7 (first r median 5.0, placed 413) | our gunner shots on them  424, of them on a target healed that round or the one before  226 | enemy heals on them 4723 | removed {'none seen': 56, 'gunner': 67, 'spike': 208} | our gunner shots on enemy home spikes 0
+Pantheon               v11  n  6 | games with an enemy gunner/sentinel/launcher at home  3 W 0 (first r median 214, placed 21) | our gunner shots on them   38, of them on a target healed that round or the one before   14 | enemy heals on them   19 | removed {'gunner': 8, 'gunner+spike': 1, 'spike': 6, 'none seen': 2} | our gunner shots on enemy home spikes 45
+Pantheon               v10  n  6 | games with an enemy gunner/sentinel/launcher at home  5 W 0 (first r median 460, placed 31) | our gunner shots on them   14, of them on a target healed that round or the one before    7 | enemy heals on them   51 | removed {'gunner': 3, 'spike': 15, 'none seen': 6} | our gunner shots on enemy home spikes 66
+Pantheon               v4d  n 30 | games with an enemy gunner/sentinel/launcher at home 23 W 0 (first r median 201, placed 137) | our gunner shots on them  186, of them on a target healed that round or the one before   68 | enemy heals on them  238 | removed {'none seen': 20, 'spike': 44, 'gunner': 33} | our gunner shots on enemy home spikes 225
+The Flotte Experience  v11  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 0 (first r median 87.5, placed 35) | our gunner shots on them   50, of them on a target healed that round or the one before   23 | enemy heals on them  143 | removed {'gunner': 5, 'spike': 6, 'gunner+spike': 1} | our gunner shots on enemy home spikes 23
+The Flotte Experience  v10  n  6 | games with an enemy gunner/sentinel/launcher at home  6 W 0 (first r median 76.5, placed 36) | our gunner shots on them  181, of them on a target healed that round or the one before  131 | enemy heals on them  247 | removed {'gunner': 15, 'spike': 1} | our gunner shots on enemy home spikes 5
+The Flotte Experience  v4d  n 30 | games with an enemy gunner/sentinel/launcher at home 30 W 3 (first r median 83.5, placed 201) | our gunner shots on them  700, of them on a target healed that round or the one before  454 | enemy heals on them 1086 | removed {'gunner': 57, 'spike': 23} | our gunner shots on enemy home spikes 77
+ALL v11  games with enemy home turrets  27 W   8 | of them with enemy heals on those turrets  18 W   2 | our gunner shots   890, on a healed target   205
+ALL v11d games with enemy home turrets   6 W   3 | of them with enemy heals on those turrets   4 W   1 | our gunner shots    64, on a healed target    39
+ALL v10  games with enemy home turrets  29 W   8 | of them with enemy heals on those turrets  16 W   2 | our gunner shots   472, on a healed target   234
+ALL v4d  games with enemy home turrets 144 W  43 | of them with enemy heals on those turrets  83 W  14 | our gunner shots  4273, on a healed target  1290
+
+== T6 sentinel siege (decision 5): >= 4 enemy sentinels within r^2 32 of our core in 10 rounds
+5m                     v11  n  6 | siege games  1 W 0 | first sentinel r [268] | our phase then [1] | stock then [0] | rounds first->end [731]
+Leviathan              v11  n  6 | siege games  1 W 1 | first sentinel r [54] | our phase then [0] | stock then [0] | rounds first->end [176]
+Leviathan              v10  n  6 | siege games  1 W 0 | first sentinel r [15] | our phase then [0] | stock then [10] | rounds first->end [288]
+Leviathan              v4d  n 30 | siege games  2 W 1 | first sentinel r [55, 59] | our phase then [0, 1] | stock then [0, 70] | rounds first->end [185, 174]
+The Flotte Experience  v11  n  6 | siege games  1 W 0 | first sentinel r [82] | our phase then [1] | stock then [328] | rounds first->end [11]
+The Flotte Experience  v10  n  6 | siege games  2 W 0 | first sentinel r [88, 146] | our phase then [1, 1] | stock then [356, 188] | rounds first->end [12, 53]
+The Flotte Experience  v4d  n 30 | siege games 10 W 1 | first sentinel r [86, 101, 152, 95, 81, 81, 81, 90, 88, 179] | our phase then [1, 0, 1, 1, 1, 1, 1, 0, 1, 3] | stock then [360, 0, 26, 340, 310, 330, 310, 0, 370, 145] | rounds first->end [404, 121, 13, 14, 11, 10, 11, 20, 14, 15]
+
+== T7 enemy buildings placed before r40 on ore tiles at our home (decision 6)
+5m                     v11  n  6 | games  1 W 1 (maps [('fano', 1)]) | kinds {'harvester': 1}
+5m                     v10  n  6 | games  1 W 0 (maps [('fano', 1)]) | kinds {'harvester': 1}
+5m                     v4d  n 30 | games  5 W 5 (maps [('fano', 5)]) | kinds {'harvester': 7}
+Big O                  v11  n  6 | games  2 W 0 (maps [('fano', 1), ('tjorn', 1)]) | kinds {'conveyor': 5, 'harvester': 2}
+Big O                  v11d n  6 | games  2 W 0 (maps [('tjorn', 2)]) | kinds {'conveyor': 6, 'harvester': 1}
+Big O                  v10  n  6 | games  3 W 2 (maps [('fano', 1), ('senja', 1), ('tjorn', 1)]) | kinds {'harvester': 2, 'conveyor': 5}
+Big O                  v4d  n 30 | games 13 W 4 (maps [('dovre', 1), ('fano', 5), ('heimaey', 1), ('senja', 1), ('tjorn', 5)]) | kinds {'conveyor': 22, 'harvester': 10, 'barrier': 1}
+Leviathan              v11  n  6 | games  1 W 1 (maps [('fano', 1)]) | kinds {'harvester': 1, 'conveyor': 1}
+Leviathan              v10  n  6 | games  2 W 1 (maps [('fano', 1), ('tjorn', 1)]) | kinds {'harvester': 2, 'conveyor': 1}
+Leviathan              v4d  n 30 | games 10 W 5 (maps [('fano', 5), ('tjorn', 5)]) | kinds {'harvester': 10, 'conveyor': 17}
+Lorem Ipsum            v11  n  6 | games  2 W 0 (maps [('fano', 1), ('tjorn', 1)]) | kinds {'harvester': 1, 'conveyor': 1}
+Lorem Ipsum            v4d  n 30 | games  4 W 1 (maps [('fano', 3), ('tjorn', 1)]) | kinds {'conveyor': 5, 'sentinel': 1, 'gunner': 1, 'harvester': 2}
+Pantheon               v11  n  6 | games  1 W 0 (maps [('fano', 1)]) | kinds {'barrier': 2}
+Pantheon               v10  n  6 | games  2 W 0 (maps [('fano', 1), ('tjorn', 1)]) | kinds {'barrier': 4}
+Pantheon               v4d  n 30 | games 14 W 0 (maps [('fano', 5), ('senja', 4), ('tjorn', 5)]) | kinds {'barrier': 14, 'spike': 8, 'harvester': 7, 'sentinel': 1}
+The Flotte Experience  v11  n  6 | games  2 W 0 (maps [('fano', 1), ('tjorn', 1)]) | kinds {'harvester': 5, 'conveyor': 1}
+The Flotte Experience  v10  n  6 | games  3 W 0 (maps [('fano', 1), ('heimaey', 1), ('tjorn', 1)]) | kinds {'harvester': 6, 'sentinel': 1}
+The Flotte Experience  v4d  n 30 | games 12 W 0 (maps [('fano', 5), ('heimaey', 2), ('tjorn', 5)]) | kinds {'harvester': 23, 'sentinel': 1, 'spike': 1, 'conveyor': 1}

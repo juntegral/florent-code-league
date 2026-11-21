@@ -5,8 +5,9 @@ rules/run_probes.py, kept apart so the 31 probes, rules/probes/probes.json and r
 
 Reuses rules/run_probes.py's Game, Checks and run_one (imported read-only). Bot rules/probes/bots/d1 (its docstring says
 what each unit does), map rules/probes/maps/dev_open12.map26. Expected values are what fcode 2.6.0 printed when this file
-was written (experiments/2026-11-21-v11-local/probes_d1.txt). The facts are proposed for the register in
-rules/probes/d1_register_proposed.jsonl (not merged: the register is checked by lint_citations against probes.json)."""
+was written (experiments/2026-11-21-v11-local/probes_d1.txt). The facts were merged into rules/register.jsonl on 2026-11-21 as
+R-SPK-04, R-BAR-01 and R-SPAWN-01, and the probe into rules/probes/probes.json as D1-01 (run_probes.py runs it too; this file
+is kept as the stand-alone runner)."""
 import importlib.util
 import json
 import os

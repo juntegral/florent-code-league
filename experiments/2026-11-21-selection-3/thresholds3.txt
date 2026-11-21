@@ -1,0 +1,107 @@
+== A1 gunner against a target healed by h builders: net damage a round 7 - 4h; shots (= rounds) to kill; voltium
+   gunner    HP 25 | h=0: 4 shots, 8 voltium | h=1: 9 shots, 18 voltium | h=2: never (net -1)
+   launcher  HP 30 | h=0: 5 shots, 10 voltium | h=1: 10 shots, 20 voltium | h=2: never (net -1)
+   sentinel  HP 40 | h=0: 6 shots, 12 voltium | h=1: 14 shots, 28 voltium | h=2: never (net -1)
+   spike     HP 40 | h=0: 6 shots, 12 voltium | h=1: 14 shots, 28 voltium | h=2: never (net -1)
+   gunner clock (rounds after a gunner of ours is lined up, by which an unhealed target is gone): ceil(HP / 7) -> gunner 4, launcher 5, sentinel 6, spike 6
+
+== A2 spike strikes to remove an unhealed target, and the round of the last strike after the build round (reload 4, first strike 1 round after the build)
+   conveyor  HP 20: 2 strikes, gone in round +5
+   gunner    HP 25: 3 strikes, gone in round +9
+   launcher  HP 30: 3 strikes, gone in round +9
+   barrier   HP 30: 3 strikes, gone in round +9
+   harvester HP 30: 3 strikes, gone in round +9
+   sentinel  HP 40: 4 strikes, gone in round +13
+   spike     HP 40: 4 strikes, gone in round +13
+   builder   HP 40: 4 strikes, gone in round +13
+   one spike on a healed target: 12 every 4 rounds = 3 a round against 4h a round of healing -> with h >= 1 the target is not removed while the healer stays
+   two spikes: 6 a round against 4h -> h = 1 loses 2 a round (sentinel gone in 20 rounds); every orthogonal stand of the target is then a spike tile or in a spike's reach when the two spikes sit on opposite orthogonal neighbours (the two side stands are Chebyshev 1 from both), so each healer takes 12 or 24 every 4 rounds and is gone after 4 or 2 strikes (round +13 or +5)
+
+== A3 the duel: our spike beside ne unhealed enemy spikes with g healers (worst phase): alive after our 4th strike?
+   ne=1 | g=0: dies in round 13 (with its 4th strike) | g=1: alive, HP 32 | g=2: alive, HP 36 | g=3: alive, HP 40 | g=4: alive, HP 40 | smallest g that keeps it: 1 (ceil(3 ne / 4) = 1)
+   ne=2 | g=0: dies in round 5 | g=1: dies in round 9 | g=2: alive, HP 24 | g=3: alive, HP 28 | g=4: alive, HP 32 | smallest g that keeps it: 2 (ceil(3 ne / 4) = 2)
+   ne=3 | g=0: dies in round 5 | g=1: dies in round 5 | g=2: dies in round 5 | g=3: alive, HP 16 | g=4: alive, HP 20 | smallest g that keeps it: 3 (ceil(3 ne / 4) = 3)
+   ne=4 | g=0: dies in round 1 | g=1: dies in round 1 | g=2: dies in round 1 | g=3: dies in round 1 | g=4: dies in round 1 | smallest g that keeps it: None (ceil(3 ne / 4) = 3)
+
+== A4 the core under sentinels: 9 a round each (18 every 2 rounds); healers that offset n shooters: ceil(9 n / 4); rounds the core lasts with n shooters and g healers
+   n=1: healers to offset 3 | core 500 lasts 56, 500, for ever rounds with g = 0, 2, 4 healers
+   n=2: healers to offset 5 | core 500 lasts 28, 50, 250 rounds with g = 0, 2, 4 healers
+   n=3: healers to offset 7 | core 500 lasts 19, 26, 45 rounds with g = 0, 2, 4 healers
+   n=4: healers to offset 9 | core 500 lasts 14, 18, 25 rounds with g = 0, 2, 4 healers
+   n=8: healers to offset 18 | core 500 lasts 7, 8, 9 rounds with g = 0, 2, 4 healers
+
+== A5 occupancy exchange on a ring tile (actions; a build is one action, R-ACT-01)
+   our conveyor (20 HP) costs 1 action; a builder removes it in 10 hits; a spike in 2 strikes for nothing
+   their barrier (30 HP) costs 1 action; our builder removes it in 15 hits; our spike in 3 strikes (round +9), every barrier on its 8 neighbours at once
+   scale: a conveyor +1%, a spike +10% (doc:1334) -> need_ti (1.1 x 4 x 30 = 132 a unit of scale) rises 1.32 a conveyor, 13.2 a spike
+
+== A6 recall after waiting w with no voltium inflow, outage length L unknown, D = one-way travel: cost of 'wait w then recall' = L if L <= w else w + 2D; best in hindsight min(L, 2D)
+   w = D   worst ratio to the hindsight best 2.97
+   w = 2D  worst ratio to the hindsight best 2.00
+   w = 4D  worst ratio to the hindsight best 3.00
+
+== A7 travel model D (bots/v11/strike.py travel) and the recall clock 2D by band map
+   dovre     D [43] -> 2D [86]
+   fano      D [9] -> 2D [18]
+   hallands  D [47] -> 2D [94]
+   heimaey   D [19] -> 2D [38]
+   senja     D [11] -> 2D [22]
+   tjorn     D [7] -> 2D [14]
+
+== B1 turret.verify: core-siege games with an eligible shooter (an enemy sentinel that stood >= 20 rounds after its first core shot: gunner clock 6 + 1 build round, then the spike's 13); 'answered' = every eligible shooter of the game was removed or had a spike of ours beside it at some time
+   v11  siege games  15 | with an eligible shooter  13 | answered   8 | eligible shooters  25, removed or spike-covered  19
+   v11d siege games   2 | with an eligible shooter   0 | answered   0 | eligible shooters   0, removed or spike-covered   0
+   v10  siege games  18 | with an eligible shooter  12 | answered   5 | eligible shooters  18, removed or spike-covered   9
+   v4d  siege games  72 | with an eligible shooter  57 | answered  17 | eligible shooters 100, removed or spike-covered  50
+   pooled answered rate 30/82 = 0.366
+
+== B2 result: core kept in a core-siege game: pooled 22/107 = 0.206 (v11 4/15)
+
+== B4 squad.recall: starved GO (calc3.py T2) baselines
+   starved-GO games 39 (W 5) | still in GO more than 2D + 6 rounds after the starve began 27 of the 30 games that lasted that long | voltium connected again later in the game 3 of 39 (rounds after the starve: [70, 77, 275])
+
+== B5 line.duel2: pairs (our spike, adjacent live enemy spike), enemy spike not healed in the 14 rounds: enemy gone within 14 rounds AND our spike still standing 14 rounds after its build
+   pooled pairs 38 | enemy gone within 14: 22 (0.579) | and our spike stands: 10 (0.263)
+
+== B6 ring.hold2: games with an enemy barrier on our ring; 'closed' = the enemy held >= 6 of our 8 entrances at once
+   pooled ring-barrier games 118, closed 67 (0.568), wins 9 of the closed and 12 of the 51 not closed | opponents with no home spikes (Lorem, Big O, Leviathan: calc3.txt T4) 78, closed 39 (0.500)
+
+== C binomial tails (n games or pairs; baseline p0 from part B; alternatives named in the line)
+   B1 answered siege games (hit = many): n = 6, baseline p0 = 0.366, upper P(X >= k) tail
+      k=0  at p0 1.0000 | at 0.80: P(X <= k) = 0.0001  at 0.90: P(X <= k) = 0.0000
+      k=1  at p0 0.9350 | at 0.80: P(X <= k) = 0.0016  at 0.90: P(X <= k) = 0.0001
+      k=2  at p0 0.7099 | at 0.80: P(X <= k) = 0.0170  at 0.90: P(X <= k) = 0.0013
+      k=3  at p0 0.3852 | at 0.80: P(X <= k) = 0.0989  at 0.90: P(X <= k) = 0.0158
+      k=4  at p0 0.1354 | at 0.80: P(X <= k) = 0.3446  at 0.90: P(X <= k) = 0.1143
+      k=5  at p0 0.0273 | at 0.80: P(X <= k) = 0.7379  at 0.90: P(X <= k) = 0.4686
+      k=6  at p0 0.0024 | at 0.80: P(X <= k) = 1.0000  at 0.90: P(X <= k) = 1.0000
+   B2 core kept in siege games (hit = many): n = 6, baseline p0 = 0.206, upper P(X >= k) tail
+      k=0  at p0 1.0000 | at 0.50: P(X <= k) = 0.0156  at 0.60: P(X <= k) = 0.0041
+      k=1  at p0 0.7487 | at 0.50: P(X <= k) = 0.1094  at 0.60: P(X <= k) = 0.0410
+      k=2  at p0 0.3584 | at 0.50: P(X <= k) = 0.3438  at 0.60: P(X <= k) = 0.1792
+      k=3  at p0 0.1059 | at 0.50: P(X <= k) = 0.6562  at 0.60: P(X <= k) = 0.4557
+      k=4  at p0 0.0187 | at 0.50: P(X <= k) = 0.8906  at 0.60: P(X <= k) = 0.7667
+      k=5  at p0 0.0018 | at 0.50: P(X <= k) = 0.9844  at 0.60: P(X <= k) = 0.9533
+      k=6  at p0 0.0001 | at 0.50: P(X <= k) = 1.0000  at 0.60: P(X <= k) = 1.0000
+   B4 voltium back after a starved GO (hit = many): n = 4, baseline p0 = 0.077, upper P(X >= k) tail
+      k=0  at p0 1.0000 | at 0.50: P(X <= k) = 0.0625  at 0.60: P(X <= k) = 0.0256
+      k=1  at p0 0.2740 | at 0.50: P(X <= k) = 0.3125  at 0.60: P(X <= k) = 0.1792
+      k=2  at p0 0.0320 | at 0.50: P(X <= k) = 0.6875  at 0.60: P(X <= k) = 0.5248
+      k=3  at p0 0.0017 | at 0.50: P(X <= k) = 0.9375  at 0.60: P(X <= k) = 0.8704
+      k=4  at p0 0.0000 | at 0.50: P(X <= k) = 1.0000  at 0.60: P(X <= k) = 1.0000
+   B5 duel pairs won (hit = many): n = 6, baseline p0 = 0.263, upper P(X >= k) tail
+      k=0  at p0 1.0000 | at 0.80: P(X <= k) = 0.0001  at 0.90: P(X <= k) = 0.0000
+      k=1  at p0 0.8400 | at 0.80: P(X <= k) = 0.0016  at 0.90: P(X <= k) = 0.0001
+      k=2  at p0 0.4970 | at 0.80: P(X <= k) = 0.0170  at 0.90: P(X <= k) = 0.0013
+      k=3  at p0 0.1908 | at 0.80: P(X <= k) = 0.0989  at 0.90: P(X <= k) = 0.0158
+      k=4  at p0 0.0450 | at 0.80: P(X <= k) = 0.3446  at 0.90: P(X <= k) = 0.1143
+      k=5  at p0 0.0059 | at 0.80: P(X <= k) = 0.7379  at 0.90: P(X <= k) = 0.4686
+      k=6  at p0 0.0003 | at 0.80: P(X <= k) = 1.0000  at 0.90: P(X <= k) = 1.0000
+   B6 ring closed among ring-barrier games (hit = few): n = 6, baseline p0 = 0.568, lower P(X <= k) tail
+      k=0  at p0 0.0065 | at 0.20: P(X >= k) = 1.0000  at 0.30: P(X >= k) = 1.0000
+      k=1  at p0 0.0579 | at 0.20: P(X >= k) = 0.7379  at 0.30: P(X >= k) = 0.8824
+      k=2  at p0 0.2266 | at 0.20: P(X >= k) = 0.3446  at 0.30: P(X >= k) = 0.5798
+      k=3  at p0 0.5222 | at 0.20: P(X >= k) = 0.0989  at 0.30: P(X >= k) = 0.2557
+      k=4  at p0 0.8135 | at 0.20: P(X >= k) = 0.0170  at 0.30: P(X >= k) = 0.0705
+      k=5  at p0 0.9665 | at 0.20: P(X >= k) = 0.0016  at 0.30: P(X >= k) = 0.0109
+      k=6  at p0 1.0000 | at 0.20: P(X >= k) = 0.0001  at 0.30: P(X >= k) = 0.0007

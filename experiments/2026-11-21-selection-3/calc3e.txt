@@ -1,0 +1,67 @@
+combat games 258
+
+== E1 our gunner shots on enemy turrets by h (enemy builders on the target's orthogonal neighbours that round)
+ALL v11  shots   905: h=0   292, h=1  490, h>=2  123 | voltium on h>=1: 1226, on h>=2: 246 | games with a shot at h>=1: 17 (W 6), at h>=2: 4 (W 0)
+   Big O                  shots   132: h=0    68, h=1   41, h>=2   23
+   Leviathan              shots   524: h=0   146, h=1  378, h>=2    0
+   Lorem Ipsum            shots   161: h=0    38, h=1   32, h>=2   91
+   Pantheon               shots    38: h=0    18, h=1   20, h>=2    0
+   The Flotte Experience  shots    50: h=0    22, h=1   19, h>=2    9
+ALL v11d shots    64: h=0    12, h=1   19, h>=2   33 | voltium on h>=1: 104, on h>=2: 66 | games with a shot at h>=1: 4 (W 1), at h>=2: 3 (W 1)
+   Big O                  shots    64: h=0    12, h=1   19, h>=2   33
+ALL v10  shots   598: h=0   118, h=1  286, h>=2  194 | voltium on h>=1: 960, on h>=2: 388 | games with a shot at h>=1: 15 (W 4), at h>=2: 6 (W 0)
+   5m                     shots     5: h=0     4, h=1    1, h>=2    0
+   Big O                  shots    91: h=0    16, h=1   40, h>=2   35
+   Leviathan              shots   114: h=0    38, h=1   76, h>=2    0
+   Lorem Ipsum            shots   193: h=0    36, h=1   50, h>=2  107
+   Pantheon               shots    14: h=0     5, h=1    9, h>=2    0
+   The Flotte Experience  shots   181: h=0    19, h=1  110, h>=2   52
+ALL v4d  shots  4396: h=0   789, h=1 3189, h>=2  418 | voltium on h>=1: 7214, on h>=2: 836 | games with a shot at h>=1: 74 (W 25), at h>=2: 21 (W 3)
+   5m                     shots   206: h=0    28, h=1  178, h>=2    0
+   Big O                  shots   411: h=0   176, h=1  153, h>=2   82
+   Leviathan              shots  2363: h=0   182, h=1 2080, h>=2  101
+   Lorem Ipsum            shots   519: h=0   151, h=1  307, h>=2   61
+   Pantheon               shots   197: h=0    97, h=1  100, h>=2    0
+   The Flotte Experience  shots   700: h=0   155, h=1  371, h>=2  174
+
+== E2 phantom cover (a gunner of ours 'covers' an enemy sentinel/gunner, no spike of ours beside it, ammo < 4)
+ALL v11  games  36 | phantom-cover games   6 (W 1, core lost 2), rounds total   523 median 17.5 | by opponent [('Big O', 2), ('Leviathan', 1), ('Lorem Ips', 2), ('The Flott', 1)] | idle-cover (ammo >= 4, no shot on it that round) games  19 rounds  1405
+   The Flott tjorn    L core_lost True phantom rounds 13 idle rounds 1
+   Big O     fano     L core_lost False phantom rounds 422 idle rounds 121
+   Big O     tjorn    L core_lost False phantom rounds 1 idle rounds 6
+   Lorem Ips fano     L core_lost True phantom rounds 64 idle rounds 525
+   Lorem Ips tjorn    L core_lost False phantom rounds 22 idle rounds 354
+   Leviathan fano     W core_lost False phantom rounds 1 idle rounds 5
+ALL v11d games   6 | phantom-cover games   3 (W 0, core lost 0), rounds total    29 median 4 | by opponent [('Big O', 3)] | idle-cover (ammo >= 4, no shot on it that round) games   5 rounds     7
+   Big O     tjorn    L core_lost False phantom rounds 22 idle rounds 1
+   Big O     tjorn    L core_lost False phantom rounds 3 idle rounds 2
+   Big O     heimaey  L core_lost False phantom rounds 4 idle rounds 2
+ALL v10  games  36 | phantom-cover games   4 (W 0, core lost 3), rounds total   495 median 85.5 | by opponent [('Big O', 1), ('Leviathan', 1), ('Lorem Ips', 1), ('The Flott', 1)] | idle-cover (ammo >= 4, no shot on it that round) games  18 rounds  2001
+ALL v4d  games 180 | phantom-cover games  26 (W 0, core lost 14), rounds total  5636 median 45.5 | by opponent [('5m', 1), ('Big O', 5), ('Leviathan', 3), ('Lorem Ips', 11), ('The Flott', 6)] | idle-cover (ammo >= 4, no shot on it that round) games  81 rounds  3188
+
+== E3 our spikes placed beside a live enemy spike (not on purpose in these versions)
+ALL v11  pairs (our spike, adjacent enemy spike)  21, enemy spike not healed  12: enemy spike gone within 14 rounds  10 | of them our spike healed by us 2 | n_e at placement [(1, 10), (2, 2)] | our spike's lifetime median 10.0
+ALL v11  pairs (our spike, adjacent enemy spike)  21, enemy spike healed       9: enemy spike gone within 14 rounds   2 | of them our spike healed by us 3 | n_e at placement [(1, 9)] | our spike's lifetime median 13
+ALL v10  pairs (our spike, adjacent enemy spike)   7, enemy spike not healed   5: enemy spike gone within 14 rounds   3 | of them our spike healed by us 0 | n_e at placement [(1, 5)] | our spike's lifetime median 11.0
+ALL v10  pairs (our spike, adjacent enemy spike)   7, enemy spike healed       2: enemy spike gone within 14 rounds   0 | of them our spike healed by us 0 | n_e at placement [(1, 2)] | our spike's lifetime median 8
+ALL v4d  pairs (our spike, adjacent enemy spike)  26, enemy spike not healed  21: enemy spike gone within 14 rounds   9 | of them our spike healed by us 4 | n_e at placement [(1, 16), (2, 5)] | our spike's lifetime median 12.5
+ALL v4d  pairs (our spike, adjacent enemy spike)  26, enemy spike healed       5: enemy spike gone within 14 rounds   1 | of them our spike healed by us 1 | n_e at placement [(1, 4), (2, 1)] | our spike's lifetime median 9
+
+== E4 the ring: games with an enemy barrier on our ring
+v11  Big O                  games  3 of  6 (W 0) | first barrier r [71, 153, 273] | max entrances held by the enemy [3, 3, 1] (at r [194, 447, 273]) | ring conveyors of ours that died to a spike 0
+v11  Leviathan              games  3 of  6 (W 3) | first barrier r [44, 49, 90] | max entrances held by the enemy [5, 2, 2] (at r [62, 95, 227]) | ring conveyors of ours that died to a spike 0
+v11  Lorem Ipsum            games  6 of  6 (W 2) | first barrier r [6, 8, 9, 14, 39, 397] | max entrances held by the enemy [7, 8, 8, 8, 4, 5] (at r [76, 122, 117, 124, 72, 461]) | ring conveyors of ours that died to a spike 0
+v11  Pantheon               games  6 of  6 (W 0) | first barrier r [27, 37, 51, 61, 62, 67] | max entrances held by the enemy [7, 7, 1, 4, 5, 8] (at r [74, 209, 51, 100, 80, 94]) | ring conveyors of ours that died to a spike 16
+v11d Big O                  games  2 of  6 (W 0) | first barrier r [77, 276] | max entrances held by the enemy [2, 3] (at r [85, 599]) | ring conveyors of ours that died to a spike 0
+v10  Big O                  games  4 of  6 (W 0) | first barrier r [46, 247, 283, 835] | max entrances held by the enemy [2, 2, 4, 1] (at r [624, 263, 774, 835]) | ring conveyors of ours that died to a spike 0
+v10  Leviathan              games  2 of  6 (W 1) | first barrier r [12, 44] | max entrances held by the enemy [7, 1] (at r [137, 44]) | ring conveyors of ours that died to a spike 0
+v10  Lorem Ipsum            games  6 of  6 (W 2) | first barrier r [7, 8, 9, 9, 16, 20] | max entrances held by the enemy [6, 8, 8, 7, 5, 8] (at r [34, 90, 101, 41, 45, 98]) | ring conveyors of ours that died to a spike 0
+v10  Pantheon               games  6 of  6 (W 0) | first barrier r [16, 31, 36, 52, 56, 69] | max entrances held by the enemy [8, 8, 8, 4, 5, 7] (at r [93, 249, 76, 747, 122, 171]) | ring conveyors of ours that died to a spike 15
+v4d  Big O                  games 13 of 30 (W 1) | first barrier r [42, 48, 67, 104, 107, 128, 176, 184, 203, 268, 363, 696, 816] | max entrances held by the enemy [5, 3, 4, 3, 3, 3, 2, 3, 2, 1, 1, 1, 2] (at r [517, 836, 444, 367, 141, 298, 203, 325, 223, 282, 102, 708, 836]) | ring conveyors of ours that died to a spike 0
+v4d  Leviathan              games 10 of 30 (W 5) | first barrier r [12, 12, 12, 13, 15, 41, 44, 47, 49, 51] | max entrances held by the enemy [1, 7, 2, 1, 8, 8, 8, 7, 2, 1] (at r [12, 85, 34, 13, 98, 148, 121, 221, 183, 51]) | ring conveyors of ours that died to a spike 0
+v4d  Lorem Ipsum            games 29 of 30 (W 6) | first barrier r [5, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 14, 16, 16, 17, 18, 18, 20, 20, 20, 20, 24] | max entrances held by the enemy [5, 8, 7, 8, 8, 8, 8, 8, 8, 8, 8, 6, 8, 8, 2, 8, 8, 8, 8, 6, 6, 6, 8, 6, 7, 4, 6, 4, 4] (at r [17, 143, 86, 41, 48, 70, 53, 47, 106, 67, 91, 43, 67, 102, 96, 67, 87, 305, 74, 68, 54, 88, 105, 58, 157, 53, 89, 55, 57]) | ring conveyors of ours that died to a spike 0
+v4d  Pantheon               games 28 of 30 (W 1) | first barrier r [16, 24, 24, 25, 25, 25, 29, 33, 42, 42, 51, 53, 54, 55, 55, 56, 58, 59, 62, 65, 70, 72, 77, 79, 84, 97, 97, 113] | max entrances held by the enemy [8, 7, 7, 8, 8, 7, 8, 7, 8, 8, 8, 2, 8, 8, 5, 3, 6, 7, 3, 6, 5, 6, 5, 2, 7, 6, 6, 7] (at r [85, 92, 89, 118, 290, 76, 128, 152, 108, 167, 92, 111, 138, 306, 88, 82, 258, 201, 232, 180, 165, 131, 129, 96, 130, 212, 247, 171]) | ring conveyors of ours that died to a spike 72
+ALL v11  ring-barrier games  18 W   5 | of them the enemy held >= 6 of our 8 entrances at once:   7 W 2 | no ring barrier:  18 W   8
+ALL v11d ring-barrier games   2 W   0 | of them the enemy held >= 6 of our 8 entrances at once:   0 W 0 | no ring barrier:   4 W   3
+ALL v10  ring-barrier games  18 W   3 | of them the enemy held >= 6 of our 8 entrances at once:  10 W 2 | no ring barrier:  18 W  11
+ALL v4d  ring-barrier games  80 W  13 | of them the enemy held >= 6 of our 8 entrances at once:  50 W 5 | no ring barrier: 100 W  58

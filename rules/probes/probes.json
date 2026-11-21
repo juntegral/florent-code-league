@@ -29,5 +29,6 @@
   {"id": "P28", "a": "val_bare", "b": "val_bare", "map": "dev_open12", "seed": 1, "check": "c_val", "expect_reject": "bare `except:` is not allowed", "covers": ["R-CPU-02"]},
   {"id": "P29", "a": "val_sibling", "b": "val_sibling", "map": "dev_open12", "seed": 1, "check": "c_val", "expect_reject": "unused_sibling.py:5: `finally` blocks are not allowed", "covers": ["R-CPU-02"]},
   {"id": "P30", "a": "spk", "b": "spk", "map": "dev_open12", "seed": 1, "check": "c_spk", "covers": ["R-SPK-02", "R-SPK-03", "R-ATK-01"]},
-  {"id": "P31", "a": "v3_heal", "b": "v3_heal", "map": "dev_open12", "seed": 1, "check": "c_heal", "covers": ["R-HEAL-01", "R-ATK-01"]}
+  {"id": "P31", "a": "v3_heal", "b": "v3_heal", "map": "dev_open12", "seed": 1, "check": "c_heal", "covers": ["R-HEAL-01", "R-ATK-01"]},
+  {"id": "D1-01", "a": "d1", "b": "d1", "map": "dev_open12", "seed": 1, "check": "c_d1", "covers": ["R-SPK-04", "R-BAR-01", "R-SPAWN-01", "R-SPK-01", "R-SPK-03", "R-ATK-02"]}
 ]

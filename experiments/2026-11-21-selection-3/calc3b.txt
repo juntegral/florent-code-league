@@ -1,0 +1,86 @@
+combat games 258 {'v11': 36, 'v10': 36, 'v4d': 180, 'v11d': 6}
+
+== U1 losses by core_destroyed: damage our core took by source
+5m                     v10  core losses  1 | damage by {'sentinel': 558} | first core damage r median 124, to the end median 72 rounds | our phase then {1: 1} | stock then median 88
+5m                     v4d  core losses  4 | damage by {'sentinel': 3204} | first core damage r median 252.0, to the end median 52.0 rounds | our phase then {0: 2, 3: 1, 1: 1} | stock then median 25.0
+Big O                  v11  core losses  2 | damage by {'builder': 2218, 'sentinel': 450} | first core damage r median 241.0, to the end median 257.0 rounds | our phase then {0: 2} | stock then median 30.0
+Big O                  v4d  core losses  6 | damage by {'builder': 5404, 'gunner': 196, 'sentinel': 1476} | first core damage r median 318.5, to the end median 285.0 rounds | our phase then {0: 4, 1: 1, 3: 1} | stock then median 117.0
+Leviathan              v10  core losses  1 | damage by {'sentinel': 504} | first core damage r median 293, to the end median 10 rounds | our phase then {1: 1} | stock then median 0
+Leviathan              v4d  core losses  2 | damage by {'sentinel': 1008} | first core damage r median 161.5, to the end median 86.5 rounds | our phase then {0: 1, 1: 1} | stock then median 39.0
+Lorem Ipsum            v11  core losses  1 | damage by {'sentinel': 1476} | first core damage r median 174, to the end median 252 rounds | our phase then {1: 1} | stock then median 18
+Lorem Ipsum            v10  core losses  3 | damage by {'sentinel': 1818, 'gunner': 56} | first core damage r median 345, to the end median 145 rounds | our phase then {0: 1, 1: 2} | stock then median 0
+Lorem Ipsum            v4d  core losses 11 | damage by {'sentinel': 8010, 'gunner': 357} | first core damage r median 288, to the end median 72 rounds | our phase then {0: 9, 1: 1, 3: 1} | stock then median 0
+Pantheon               v11  core losses  3 | damage by {'sentinel': 4662, 'gunner': 28} | first core damage r median 215, to the end median 227 rounds | our phase then {1: 1, 0: 2} | stock then median 0
+Pantheon               v10  core losses  2 | damage by {'gunner': 147, 'sentinel': 864} | first core damage r median 334.5, to the end median 74.0 rounds | our phase then {1: 1, 0: 1} | stock then median 273.0
+Pantheon               v4d  core losses 15 | damage by {'sentinel': 9090, 'gunner': 371} | first core damage r median 254, to the end median 64 rounds | our phase then {1: 6, 0: 9} | stock then median 10
+The Flotte Experience  v11  core losses  6 | damage by {'sentinel': 5904} | first core damage r median 88.5, to the end median 57.5 rounds | our phase then {1: 1, 0: 5} | stock then median 25.0
+The Flotte Experience  v10  core losses  6 | damage by {'sentinel': 6030} | first core damage r median 77.5, to the end median 59.5 rounds | our phase then {1: 3, 0: 3} | stock then median 80.0
+The Flotte Experience  v4d  core losses 27 | damage by {'sentinel': 27558} | first core damage r median 89, to the end median 68 rounds | our phase then {0: 17, 1: 9, 3: 1} | stock then median 20
+   v11  The Flott senja    end r93   first core damage r83 by {'sentinel': 522} | phase 1 stock 328 | s60 30 GO 39 s140 46 PLACE None
+   v11  The Flott fano     end r254  first core damage r163 by {'sentinel': 1260} | phase 0 stock 8 | s60 None GO None s140 None PLACE None
+   v11  The Flott dovre    end r149  first core damage r94 by {'sentinel': 954} | phase 0 stock 0 | s60 114 GO 115 s140 None PLACE None
+   v11  The Flott hallands end r184  first core damage r154 by {'sentinel': 648} | phase 0 stock 10 | s60 None GO None s140 None PLACE None
+   v11  The Flott tjorn    end r91   first core damage r31 by {'sentinel': 918} | phase 0 stock 40 | s60 None GO None s140 None PLACE None
+   v11  The Flott heimaey  end r133  first core damage r41 by {'sentinel': 1602} | phase 0 stock 50 | s60 50 GO None s140 68 PLACE None
+   v11  Pantheon  senja    end r140  first core damage r84 by {'sentinel': 504} | phase 1 stock 284 | s60 28 GO 34 s140 44 PLACE None
+   v11  Pantheon  fano     end r442  first core damage r215 by {'gunner': 28, 'sentinel': 576} | phase 0 stock 0 | s60 None GO None s140 None PLACE None
+   v11  Pantheon  heimaey  end r787  first core damage r373 by {'sentinel': 3582} | phase 0 stock 0 | s60 None GO None s140 None PLACE None
+   v11  Big O     hallands end r647  first core damage r285 by {'builder': 1676} | phase 0 stock 50 | s60 None GO None s140 None PLACE None
+   v11  Big O     heimaey  end r349  first core damage r197 by {'builder': 542, 'sentinel': 450} | phase 0 stock 10 | s60 None GO None s140 None PLACE None
+   v11  Lorem Ips fano     end r426  first core damage r174 by {'sentinel': 1476} | phase 1 stock 18 | s60 29 GO 60 s140 48 PLACE None
+
+== U2 our line buildings placed inside a live enemy spike's reach
+5m                     v11  n  6 | line placements   396, in reach    2 (games  1), died to a spike    2, base Ti of those     6 | per game in reach max 2
+5m                     v10  n  6 | line placements   400, in reach    1 (games  1), died to a spike    1, base Ti of those     3 | per game in reach max 1
+5m                     v4d  n 30 | line placements  1912, in reach   12 (games  2), died to a spike   12, base Ti of those    36 | per game in reach max 9
+Pantheon               v11  n  6 | line placements   433, in reach   60 (games  4), died to a spike   57, base Ti of those   171 | per game in reach max 19
+Pantheon               v10  n  6 | line placements   363, in reach   35 (games  6), died to a spike   35, base Ti of those   105 | per game in reach max 20
+Pantheon               v4d  n 30 | line placements  2275, in reach  181 (games 19), died to a spike  176, base Ti of those   579 | per game in reach max 27
+The Flotte Experience  v11  n  6 | line placements   295, in reach    9 (games  1), died to a spike    9, base Ti of those    27 | per game in reach max 9
+The Flotte Experience  v4d  n 30 | line placements  1654, in reach   11 (games  4), died to a spike   11, base Ti of those    50 | per game in reach max 6
+ALL v11  line placements  2284, in reach   71 (games   6 of  36), died to a spike   68, base Ti   204
+ALL v11d line placements   328, in reach    0 (games   0 of   6), died to a spike    0, base Ti     0
+ALL v10  line placements  2281, in reach   36 (games   7 of  36), died to a spike   36, base Ti   108
+ALL v4d  line placements 12024, in reach  204 (games  25 of 180), died to a spike  199, base Ti   665
+
+== U3 enemy home spikes: attended or not, lifetime; our spikes beside a live enemy spike
+5m                     v11  enemy home spikes  15 | ever healed   3 | removed   3 | lifetime median 42 (healed 80, never healed 34.5) | our spikes placed beside a live enemy spike  8, removed  7, their lifetime median 12
+5m                     v10  enemy home spikes  11 | ever healed   0 | removed   5 | lifetime median 36 (healed None, never healed 36) | our spikes placed beside a live enemy spike  0, removed  0, their lifetime median None
+5m                     v4d  enemy home spikes  65 | ever healed   1 | removed   6 | lifetime median 79 (healed 17, never healed 86.5) | our spikes placed beside a live enemy spike  7, removed  6, their lifetime median 3.0
+Pantheon               v11  enemy home spikes  56 | ever healed   5 | removed  10 | lifetime median 577.0 (healed 13, never healed 586) | our spikes placed beside a live enemy spike  5, removed  5, their lifetime median 12
+Pantheon               v10  enemy home spikes  64 | ever healed   7 | removed   8 | lifetime median 690.0 (healed 56, never healed 808) | our spikes placed beside a live enemy spike  2, removed  2, their lifetime median 13.5
+Pantheon               v4d  enemy home spikes 298 | ever healed  26 | removed  33 | lifetime median 484.0 (healed 153.5, never healed 533.5) | our spikes placed beside a live enemy spike  7, removed  7, their lifetime median 13
+The Flotte Experience  v11  enemy home spikes  28 | ever healed   7 | removed  24 | lifetime median 19.5 (healed 25, never healed 17) | our spikes placed beside a live enemy spike  7, removed  4, their lifetime median 21.0
+The Flotte Experience  v10  enemy home spikes  13 | ever healed   5 | removed  10 | lifetime median 18 (healed 24, never healed 17.5) | our spikes placed beside a live enemy spike  5, removed  3, their lifetime median 10
+The Flotte Experience  v4d  enemy home spikes  86 | ever healed  18 | removed  77 | lifetime median 20.5 (healed 22.5, never healed 18.0) | our spikes placed beside a live enemy spike  9, removed  5, their lifetime median 12
+
+== U4 gunner ammo spent before the salvo stock (voltium = 2 a shot)
+5m                     v11  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 70 | never stock 140:  1 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  0, of them peak(stock + spend) >= 60:  0
+5m                     v10  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 12 | never stock 140:  0 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  0, of them peak(stock + spend) >= 60:  0
+5m                     v4d  n 30 | voltium spent on gunner shots before stock 140: median 0.0 max 60 | never stock 140:  3 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  2, of them peak(stock + spend) >= 60:  0
+Big O                  v11  n  6 | voltium spent on gunner shots before stock 140: median 55.0 max 280 | never stock 140:  5 (W 0), of them peak(stock + spend) >= 140:  1 | never stock 60:  3, of them peak(stock + spend) >= 60:  1
+Big O                  v11d n  6 | voltium spent on gunner shots before stock 140: median 19.0 max 100 | never stock 140:  3 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  1, of them peak(stock + spend) >= 60:  0
+Big O                  v10  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 248 | never stock 140:  4 (W 0), of them peak(stock + spend) >= 140:  1 | never stock 60:  2, of them peak(stock + spend) >= 60:  0
+Big O                  v4d  n 30 | voltium spent on gunner shots before stock 140: median 0.0 max 130 | never stock 140: 11 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  8, of them peak(stock + spend) >= 60:  0
+Leviathan              v11  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 68 | never stock 140:  0 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  0, of them peak(stock + spend) >= 60:  0
+Leviathan              v10  n  6 | voltium spent on gunner shots before stock 140: median 25.0 max 120 | never stock 140:  1 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  0, of them peak(stock + spend) >= 60:  0
+Leviathan              v4d  n 30 | voltium spent on gunner shots before stock 140: median 6.0 max 238 | never stock 140:  4 (W 0), of them peak(stock + spend) >= 140:  1 | never stock 60:  1, of them peak(stock + spend) >= 60:  1
+Lorem Ipsum            v11  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 18 | never stock 140:  1 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  1, of them peak(stock + spend) >= 60:  0
+Lorem Ipsum            v10  n  6 | voltium spent on gunner shots before stock 140: median 19.0 max 124 | never stock 140:  2 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  1, of them peak(stock + spend) >= 60:  0
+Lorem Ipsum            v4d  n 30 | voltium spent on gunner shots before stock 140: median 0.0 max 240 | never stock 140: 19 (W 0), of them peak(stock + spend) >= 140:  1 | never stock 60: 12, of them peak(stock + spend) >= 60:  0
+Pantheon               v11  n  6 | voltium spent on gunner shots before stock 140: median 0.0 max 40 | never stock 140:  4 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  4, of them peak(stock + spend) >= 60:  0
+Pantheon               v10  n  6 | voltium spent on gunner shots before stock 140: median 7.0 max 74 | never stock 140:  5 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  4, of them peak(stock + spend) >= 60:  0
+Pantheon               v4d  n 30 | voltium spent on gunner shots before stock 140: median 14.0 max 98 | never stock 140: 21 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60: 16, of them peak(stock + spend) >= 60:  0
+The Flotte Experience  v11  n  6 | voltium spent on gunner shots before stock 140: median 15.0 max 50 | never stock 140:  4 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  3, of them peak(stock + spend) >= 60:  0
+The Flotte Experience  v10  n  6 | voltium spent on gunner shots before stock 140: median 6.0 max 70 | never stock 140:  3 (W 0), of them peak(stock + spend) >= 140:  0 | never stock 60:  2, of them peak(stock + spend) >= 60:  0
+The Flotte Experience  v4d  n 30 | voltium spent on gunner shots before stock 140: median 0.0 max 182 | never stock 140: 17 (W 0), of them peak(stock + spend) >= 140:  1 | never stock 60: 13, of them peak(stock + spend) >= 60:  1
+ALL v11  n  36 | never stock 140:  15 (W 0), of them peak(stock + spend) >= 140:  1 [('Big O', 1)] | never stock 60:  11, of them peak >= 60:  1
+ALL v11d n   6 | never stock 140:   3 (W 0), of them peak(stock + spend) >= 140:  0 [] | never stock 60:   1, of them peak >= 60:  0
+ALL v10  n  36 | never stock 140:  15 (W 0), of them peak(stock + spend) >= 140:  1 [('Big O', 1)] | never stock 60:   9, of them peak >= 60:  0
+ALL v4d  n 180 | never stock 140:  75 (W 0), of them peak(stock + spend) >= 140:  3 [('Leviathan', 1), ('Lorem Ips', 1), ('The Flott', 1)] | never stock 60:  52, of them peak >= 60:  2
+
+== U5 the starved GO: how long, did voltium come back, did PLACE follow
+ALL v11  starved-GO games  6 W 0 | starve round median 115.0 | rounds starved in GO median 114.0 max 848 | voltium connected again while in GO  0 | PLACE after the starve  1 (W 0)
+ALL v11d starved-GO games  2 W 0 | starve round median 261.5 | rounds starved in GO median 423.5 max 532 | voltium connected again while in GO  0 | PLACE after the starve  0 (W 0)
+ALL v10  starved-GO games  7 W 1 | starve round median 99 | rounds starved in GO median 185 max 425 | voltium connected again while in GO  0 | PLACE after the starve  1 (W 1)
+ALL v4d  starved-GO games 24 W 4 | starve round median 110.0 | rounds starved in GO median 83.5 max 960 | voltium connected again while in GO  0 | PLACE after the starve  7 (W 4)
