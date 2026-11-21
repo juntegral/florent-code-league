@@ -1,7 +1,7 @@
 [English](README.md) · 한국어
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="florent-code-league: 상대 기보를 읽고, 지는 조각을 고치고, 이긴 것만 내는 Florent Code League 봇 개선 운영">
+  <img src="./assets/readme/header.svg" width="100%" alt="Florent Code League">
 </p>
 
 Florent Code League(파이썬 봇, 격자 맵, 유닛마다 시야 제한, 유닛당 라운드마다 CPU 10 ms, 래더는 7판 묶음)에서 **우승**하려는 레포다. 봇을 사람이 다듬는 대신, 운영이 한 시간마다 스스로 돈다. 래더와 상대 기보를 읽고, 우리가 지는 조각을 찾아 한 가지씩 고친 다음, 진짜 상대를 이기는 것만 챔피언으로 올린다.
@@ -24,7 +24,7 @@ Florent Code League(파이썬 봇, 격자 맵, 유닛마다 시야 제한, 유�
 ## 어떻게 도나
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="한 주기의 흐름: 정보 고리, 격차 장부, 원리 대조와 자료조사, 안쪽 고리(로컬), 바깥 고리(서버), 기록">
+  <img src="./assets/readme/loop.svg" width="100%" alt="한 바퀴: 진단, 카드와 논증, 구현, 서버 시험, 판정, 카드로 되돌림">
 </p>
 
 예약 작업이 매시 55분(UTC)에 운영을 깨우고, 한 주기는 `ops/CYCLE.md`의 순서대로 간다.
