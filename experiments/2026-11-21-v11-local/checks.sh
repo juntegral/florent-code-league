@@ -30,4 +30,10 @@ if [ $part = c ] || [ $part = all ]; then
 fi
 if [ $part = s ] || [ $part = all ]; then
   python3 -I $E/scene.py $E/a_grid.jsonl $E/a_eco.jsonl > $E/scene.txt
+  python3 -I $E/rise_detail.py $E/a_grid.jsonl > $E/rise_detail.txt
+fi
+if [ $part = p ] || [ $part = all ]; then
+  # decision 1's engine probes (section 13 / review O11): spike vs barrier, spawn with the ring blocked, enemy barrier HP
+  python3 -I -B rules/run_probes_d1.py > $E/probes_d1.txt
+  python3 -I -B rules/run_probes.py -j 2 > $E/probes_all.txt
 fi
