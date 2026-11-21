@@ -108,6 +108,11 @@
    "python3 -I experiments/2026-11-21-v11-server/notes_v11.py",
    "notes_run.txt + experiments/deep-reads/2026-11-21/<match>_<n>.md (42)",
    0
+  ],
+  [
+   "python3 -I ops/deep_queue.py close MATCH N --note PATH --result TEXT (x42, from notes_run.txt)",
+   "close_run.txt",
+   0
   ]
  ],
  "verdicts": {
