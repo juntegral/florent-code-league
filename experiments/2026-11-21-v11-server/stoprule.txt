@@ -1,0 +1,16 @@
+(1) v11 server games 42: our timed-out turns 0, stdout errors 0 []
+    execution metric keys (one game): ['stdout_error_first', 'stdout_errors', 'tle_first', 'tle_turns']
+(3) band 5m: 6/7 won [('senja', True), ('fano', True), ('dovre', True), ('hallands', False), ('tjorn', True), ('heimaey', True), ('oresund', True)]
+(3) band Leviathan: 6/7 won [('senja', True), ('fano', True), ('dovre', False), ('hallands', True), ('tjorn', True), ('heimaey', True), ('oresund', True)]
+(3) 5m + Leviathan: 12/14 -> no stop (stop at 9 or fewer of 14)
+    economy map oresund, v11: 6/6 won [('The Flott', True, 'titanium_collected'), ('5m', True, 'titanium_collected'), ('Pantheon', True, 'titanium_collected'), ('Big O', True, 'titanium_collected'), ('Lorem Ips', True, 'titanium_collected'), ('Leviathan', True, 'titanium_collected')]
+    economy map oresund, v4d same opponents: 30/30 won
+    combat maps 5m                     v4d 24/30 (0.80)  v10 5/6  v11 5/6
+    combat maps Big O                  v4d 12/30 (0.40)  v10 2/6  v11 1/6
+    combat maps Leviathan              v4d 24/30 (0.80)  v10 5/6  v11 5/6
+    combat maps Lorem Ipsum            v4d  7/30 (0.23)  v10 2/6  v11 2/6
+    combat maps Pantheon               v4d  1/30 (0.03)  v10 0/6  v11 0/6
+    combat maps The Flotte Experience  v4d  3/30 (0.10)  v10 0/6  v11 0/6
+    economy map oresund, v10 same blocks: 6/6 won
+    (reference) v10 band 5m: 6/7 [('senja', True), ('fano', False), ('dovre', True), ('hallands', True), ('tjorn', True), ('heimaey', True), ('oresund', True)]
+    (reference) v10 band Leviathan: 6/7 [('senja', True), ('fano', False), ('dovre', True), ('hallands', True), ('tjorn', True), ('heimaey', True), ('oresund', True)]
