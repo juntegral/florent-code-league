@@ -1,0 +1,125 @@
+{
+ "games": [
+  {
+   "createdAt": "2026-11-22T01:55:56.769Z",
+   "gameNumber": 1,
+   "id": "433c31a1-2943-4f83-a8a9-467f7fc20627",
+   "mapName": "hallands",
+   "mapSeed": 1485650742,
+   "matchId": "746d1c50-0f4d-4d6b-b87f-655a71ce0941",
+   "replayS3Key": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 255,
+   "turretsA": {
+    "spike": 1
+   },
+   "turretsB": {
+    "launcher": 2,
+    "sentinel": 3,
+    "spike": 19
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-11-22T01:56:01.655Z",
+   "gameNumber": 2,
+   "id": "921afd04-b4de-4414-85ac-3728a0228221",
+   "mapName": "heimaey",
+   "mapSeed": 471212305,
+   "matchId": "746d1c50-0f4d-4d6b-b87f-655a71ce0941",
+   "replayS3Key": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 220,
+   "turretsA": {
+    "gunner": 2
+   },
+   "turretsB": {
+    "launcher": 3,
+    "sentinel": 4,
+    "spike": 14
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-11-22T01:56:05.207Z",
+   "gameNumber": 3,
+   "id": "2fbe9a55-ce14-43d7-81bd-4f6d5bfc68e1",
+   "mapName": "senja",
+   "mapSeed": 345842335,
+   "matchId": "746d1c50-0f4d-4d6b-b87f-655a71ce0941",
+   "replayS3Key": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_game_3.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 106,
+   "turretsA": {
+    "gunner": 1,
+    "spike": 2
+   },
+   "turretsB": {
+    "launcher": 2,
+    "sentinel": 7
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+   "winnerSide": "b"
+  }
+ ],
+ "match": {
+  "completedAt": "2026-11-22T01:56:05.217Z",
+  "createdAt": "2026-11-22T01:55:40.307Z",
+  "eloDeltaA": null,
+  "eloDeltaB": null,
+  "errorMessage": null,
+  "id": "746d1c50-0f4d-4d6b-b87f-655a71ce0941",
+  "mapConfig": [
+   {
+    "mapName": "hallands",
+    "mapSeed": 1485650742,
+    "s3Key": "maps/2d10f952d8e7ebd1269e2c3d029f65c6e91959ca7f1a37f086aadeefeeb9d088.map26"
+   },
+   {
+    "mapName": "heimaey",
+    "mapSeed": 471212305,
+    "s3Key": "maps/f628ee7bf13047c9ab7d8007f9801fe562abfd0db900bb49151d9d30a2afd100.map26"
+   },
+   {
+    "mapName": "senja",
+    "mapSeed": 345842335,
+    "s3Key": "maps/1d6c49bce0c56803f72623318a44103e99732f8332bd6ae3cfa3c131905e5a83.map26"
+   }
+  ],
+  "rated": false,
+  "ratingABefore": 2302.2743326775644,
+  "ratingBBefore": 3159.375979581779,
+  "scoreA": 0,
+  "scoreB": 3,
+  "sourceMatchAId": null,
+  "sourceMatchBId": null,
+  "stage": null,
+  "startedAt": "2026-11-22T01:55:48.815Z",
+  "status": "complete",
+  "submissionAS3Key": null,
+  "submissionBS3Key": null,
+  "teamAId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+  "teamAMatchesPlayed": 173,
+  "teamAName": "meowsaurus",
+  "teamANameStyle": null,
+  "teamARating": 2302.2743326775644,
+  "teamAVersion": 10,
+  "teamBId": "8b5932b1-007f-483e-94e8-a2692f4b8207",
+  "teamBMatchesPlayed": 580,
+  "teamBName": "EMPEROR Tung",
+  "teamBNameStyle": null,
+  "teamBRating": 3159.375979581779,
+  "teamBVersion": null,
+  "testBotAName": null,
+  "testBotAS3Key": null,
+  "testBotBName": null,
+  "testBotBS3Key": null,
+  "triggeredBy": "unrated",
+  "winnerId": "8b5932b1-007f-483e-94e8-a2692f4b8207"
+ }
+}
