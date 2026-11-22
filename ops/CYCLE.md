@@ -4,6 +4,7 @@
 
 1. **동기화.** 두 레포 `git pull`. `python3 -I rules/epoch.py`: fcode 판이나 규칙 문서가 바뀌었으면 `python3 -I rules/run_probes.py`를 돌리고(실패가 있으면 그 규칙에 기대는 결정을 멈춘다), `doc:N` 인용을 `python3 -I rules/lint_citations.py`로 다시 본다. `OPERATOR.md`의 허가 수준과 새 의견을 읽고 `OPERATOR-LOG.md`에 답한다. `juntegral/judgment-node-tree`의 `RESEARCH-CHANNEL.md`에서 새 R 항목을 본다.
 1¼. **자료조사 감시(2026-11-20 v3: 이슈와 PR).** 판단 노드 트리 원격에 `research/issue-*` 브랜치가 생기거나 그 브랜치에 새 커밋이 오는 것을 기다리는 백그라운드 셸이 살아 있는지 본다. 없으면 다시 띄운다(한 번에 최대 2시간). PR이 오면 메인 세션이 다음 순서로 처리한다: 인용을 `tools/verify_quotes.py`로 다시 대조한다 → 단위 폴더 밖을 건드리지 않았는지 본다 → 판정을 PR 댓글로 남긴다 → main에 합치고 이슈를 닫는다. 새 요청은 이슈(레이블 `research`)로 연다. 작동 방식은 판단 노드 트리의 `RESEARCH-SESSION-PROMPT.md` v3에 있다.
+1¼′. **방향 점검(하루 한 번, 00:00 UTC 뒤 첫 주기).** `ops/DIRECTION-CHECK.md`대로 숫자를 뽑고 점검 에이전트 하나를 띄운다. "바꿀 것"은 근거와 함께 사용자에게 올리고, 혼자 정하지 않는다.
 1½. **기계 점검.** `python3 -I ops/selfcheck.py`. 이상이 있으면 `ops/AUDIT.md`대로 감사 에이전트를 띄우고, 이상부터 처리한다.
 2. **정보.** `python3 -I ops/intel.py` (래더 표, 우리 경기, 상위 팀 경기, 리플레이 받기·해독·특징, 상대 서류). 채점용 맵의 판은 받지 않는다.
 2b. **진 판 꼬리표.** `python3 -I ops/process_losses.py`: `ops/losses_pending.jsonl`을 비운다. 판마다 `tools/replay/losstag.py`의 지표와 꼬리표(ECONOMY_RACE, SPIKE_STRANGLE, NO_STRIKE, STRIKE_FAILED, CORE_RUSHED, LATE_TITANIUM, EXECUTION; 규칙은 그 파일 머리말)를 `ops/loss_tags.jsonl`에 한 줄씩 쓰고, 지금 활성 판에서 같은 (상대, 꼬리표)가 3판 이상이면 `ops/gaps.jsonl`의 `auto:` 항목을 열거나 고친다. 채점용 맵 다섯과 따로 둔 판(`top5_holdout` 연습 대전, 상위 다섯 팀과의 lofoten·samso·inari)은 받지도 읽지도 않고 결과만 적는다. 새 판을 올리면 `ops/our_versions.json`에 그 판의 봇과 통신 배치를 한 줄 더한다.
