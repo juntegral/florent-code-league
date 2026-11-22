@@ -4,16 +4,19 @@ scene grid rows (rungames.py with RG_KEEP / RG_LOG: replay_path, and <replay>.er
 the v14 seat) and prints, per v14 entry. Read-only; mechanism checks, not results.
   python3 -I scene14.py SCRATCH_DIR ROWS.jsonl...
 
-claim.first   every harvester of ours placed on a combat map is matched to the last builder plan for its ore (V3LOG "plan
-              ore=(x,y) mode=M jobs=[...]", at or before the placement round). A claim_first plan is violated when one of
-              its conveyor tiles was placed by us after the plan round and before the harvester (the harvester must come
-              first). Counted: harvesters under a claim_first plan / out plan / no logged plan (direct ores: one job,
-              no conveyor), violations, first_leak (an enemy conveyor beside the ore kept "out").
+claim.first   per builder plan (V3LOG "plan ore=(x,y) mode=M jobs=[...]" of builder id b at round p), the window is p up
+              to b's next plan. In it, b's build actions (replay "build_action", matched to a "place" of ours on the
+              target tile in that round) are read: the plan counts as "harvester first" when b placed the harvester on
+              the ore before any conveyor of the plan's jobs, "conveyor first" when b placed one of the plan's conveyors
+              first, and "no harvester" when b placed no harvester on that ore in the window (task dropped, replanned,
+              or the ore had one). A violation is a claim_first plan read "conveyor first". Direct ores (harvester only)
+              and harvester-only tasks log no such plan.
 claim.contest from V3CLOG: "contest named", "contest claimed", "contest reopen"; from the replay: the round our harvester
               stood on the claimed ore, the round of our first Voltium harvester, and whether the ore was finished again
               (V3LOG "finish typ=3" after the reopen: its chain delivered). Violations: more than one claimed ore in a game,
-              reopen before our harvester stood, harvester of the contested ore after the first Voltium harvester when the
-              claim came before it.
+              reopen before our harvester stood, the contested task planned (V3LOG "contest plan") after the first plan of
+              a Voltium ore (the key puts it before Voltium, 5.3; with parallel builders a nearer Voltium harvester may
+              still stand first: its placement round is printed, not judged).
 posture       arm C: the round-0 class (V3CLOG "posture class=...") per map and seat; first titanium vs first Voltium
               harvester placement; first round with Voltium collected; gunners of ours placed while our ammo (the round
               before) was below 24 (the defend.py gate, ammo_reserve); gate.ahead counters from the last core report line."""
@@ -48,7 +51,9 @@ def game(row, scratch):
     plans = collections.defaultdict(list)    # ore -> [(round, mode, conveyor tiles)]
     fins = collections.defaultdict(list)     # ore -> [round]
     clog = []
+    cplans = []
     core_stats = {}
+    bstats = {}
     for ln in open(err):
         m = LOGL.match(ln.rstrip("\n"))
         if m:
@@ -60,10 +65,13 @@ def game(row, scratch):
                 if pm:
                     o = (int(pm.group(1)), int(pm.group(2)))
                     jobs = ast.literal_eval(pm.group(4))
-                    plans[o].append((r, pm.group(3), [(j[1], j[2]) for j in jobs if j[0] == "c"]))
+                    plans[o].append((r, pm.group(3), [(j[1], j[2]) for j in jobs if j[0] == "c"], uid))
                 fm = FIN.search(ev)
                 if fm:
                     fins[(int(fm.group(1)), int(fm.group(2)))].append(r)
+                cm = re.match(r"contest plan ore=\((\d+),(\d+)\)", ev)
+                if cm:
+                    cplans.append(r)
             continue
         m = CLOG.match(ln.rstrip("\n"))
         if m:
@@ -76,28 +84,52 @@ def game(row, scratch):
                 continue
             if d.get("team") == us and d.get("type") == "core":
                 core_stats = d.get("stats", {})
+            elif d.get("team") == us:
+                bstats[d.get("id")] = d.get("stats", {})
     place = collections.defaultdict(list)    # (kind, x, y) -> [round] of our placements
     for ev in D["events"]:
         if ev[1] == "place" and ev[3] == us:
             place[(ev[4], ev[5], ev[6])].append(ev[0])
-    out = {"us": us, "plans": plans, "clog": clog, "stats": core_stats}
-    # claim.first
+    bsum = collections.Counter()
+    for st in bstats.values():
+        for k, v in st.items():
+            if isinstance(v, (int, float)):
+                bsum[k] += v
+    out = {"us": us, "plans": plans, "clog": clog, "stats": core_stats, "bstats": bsum}
+    # claim.first, per builder plan window
+    placed_at = collections.defaultdict(set)      # (round, x, y) -> kinds of ours placed there that round
+    for (k, x, y), rs in place.items():
+        for r in rs:
+            placed_at[(r, x, y)].add(k)
+    acts = collections.defaultdict(list)          # builder id -> [(round, (tx, ty), kinds placed)]
+    for ev in D["events"]:
+        if ev[1] == "build_action" and ev[3] == us and len(ev) >= 8:
+            acts[ev[2]].append((ev[0], (ev[6], ev[7]), placed_at.get((ev[0], ev[6], ev[7]), set())))
+    bplans = collections.defaultdict(list)        # builder id -> [(round, ore, mode, conveyor tiles)]
+    for o, ps in plans.items():
+        for p in ps:
+            bplans[p[3]].append((p[0], o, p[1], p[2]))
     cf = collections.Counter()
     viol = []
-    for (k, x, y), rs in place.items():
-        if k != "harvester":
-            continue
-        for rh in rs:
-            ps = [p for p in plans.get((x, y), []) if p[0] <= rh]
-            if not ps:
-                cf["no_plan"] += 1
-                continue
-            pr, mode, conv = ps[-1]
-            cf[mode] += 1
-            if mode == "claim_first":
-                early = [(cx, cy, r) for cx, cy in conv for r in place.get(("conveyor", cx, cy), []) if pr <= r < rh]
-                if early:
-                    viol.append(((x, y), rh, pr, early[:3]))
+    for b, ps in bplans.items():
+        ps.sort()
+        for i, (pr, o, mode, conv) in enumerate(ps):
+            end = ps[i + 1][0] if i + 1 < len(ps) else 10 ** 6
+            cset = set(conv)
+            first = None
+            for r, t, kinds in acts.get(b, []):
+                if r < pr or r >= end:
+                    continue
+                if t == o and "harvester" in kinds:
+                    first = ("harvester first", r)
+                    break
+                if t in cset and "conveyor" in kinds:
+                    first = ("conveyor first", r)
+                    break
+            res = first[0] if first else "no harvester"
+            cf[(mode, res)] += 1
+            if mode == "claim_first" and res == "conveyor first":
+                viol.append((o, first[1], pr, b))
     out["cf"] = cf
     out["cf_viol"] = viol
     # first Ti / V harvester, voltium collected, gunners before ammo
@@ -126,6 +158,9 @@ def game(row, scratch):
         ct["reopen_r"] = reopen[0][0] if reopen else None
         ct["refin"] = [r for r in fins.get((x, y), []) if ct["reopen_r"] is not None and r > ct["reopen_r"]]
         ct["first_v_h"] = out["first_v_h"]
+        vp = [p[0] for o, ps in plans.items() if rows[o[1]][o[0]] == VO for p in ps]
+        ct["first_v_plan"] = min(vp) if vp else None
+        ct["contest_plan"] = cplans[0] if cplans else None
     out["ct"] = ct
     pc = [t for r, t in clog if t.startswith("posture class")]
     out["posture"] = pc[0] if pc else None
@@ -155,12 +190,13 @@ def main():
         for opp, mp, s, g in G:
             tot.update(g["cf"])
             nv += len(g["cf_viol"])
-        leak = sum(g["stats"].get("first_leak", 0) for o, m, s, g in G)
-        print("claim.first: harvesters by the mode of their last plan %s; violations (a conveyor of a claim_first plan "
-              "before its harvester) %d" % (dict(tot), nv))
+        leak = sum(g["bstats"].get("first_leak", 0) for o, m, s, g in G)
+        print("claim.first: plans by (mode, what the planning builder placed first) %s; violations (claim_first plan, "
+              "conveyor first) %d; first_leak (enemy conveyor beside the ore, kept out) %d" % (
+                  dict(sorted(tot.items())), nv, leak))
         for opp, mp, s, g in G:
             for v in g["cf_viol"][:2]:
-                print("   VIOL %s %s s%d seat %s ore %s harvester r%d plan r%d early conveyors %s" % (
+                print("   VIOL %s %s s%d seat %s ore %s conveyor r%d plan r%d builder %d" % (
                     opp, mp, s, g["us"], v[0], v[1], v[2], v[3]))
         # contest
         cg = [(o, m, s, g) for o, m, s, g in G if g["ct"]["named"] or g["ct"]["claimed"]]
@@ -174,15 +210,20 @@ def main():
                 flags.append("MORE_THAN_ONE_CLAIMED")
             if c.get("reopen_r") is not None and (c.get("harv_r") is None or c["reopen_r"] < c["harv_r"]):
                 flags.append("REOPEN_BEFORE_HARVESTER")
-            if c.get("harv_r") is not None and c.get("first_v_h") is not None and c["claimed_r"] <= c["first_v_h"] \
-                    and c["harv_r"] > c["first_v_h"]:
-                flags.append("HARV_AFTER_FIRST_VOLT")
+            if c.get("contest_plan") is not None and c.get("first_v_plan") is not None and \
+                    c["contest_plan"] > c["first_v_plan"] and c["claimed_r"] <= c["first_v_plan"]:
+                flags.append("CONTEST_PLANNED_AFTER_VOLT_PLAN")
             for f in flags:
                 bad[f] += 1
-            print("   %-20s %-20s s%d seat %s named %s claimed %s ore %s at r%s | harvester r%s | first V harvester r%s | "
-                  "reopen r%s | finished again (chain delivered) r%s %s" % (
-                      opp, mp, s, g["us"], c["named"], c["claimed"], c.get("ore"), c.get("claimed_r"), c.get("harv_r"),
-                      c.get("first_v_h"), c.get("reopen_r"), (c.get("refin") or [None])[0], " ".join(flags)))
+            print("   %-20s %-20s s%d seat %s named %s claimed %s ore %s at r%s | contest plan r%s, first V plan r%s | "
+                  "harvester r%s | first V harvester r%s | reopen r%s | finished again (chain delivered) r%s %s" % (
+                      opp, mp, s, g["us"], c["named"], c["claimed"], c.get("ore"), c.get("claimed_r"),
+                      c.get("contest_plan"), c.get("first_v_plan"), c.get("harv_r"), c.get("first_v_h"),
+                      c.get("reopen_r"), (c.get("refin") or [None])[0], " ".join(flags)))
+        nre = sum(1 for o, m, s, g in cg if g["ct"].get("reopen_r") is not None)
+        nfin = sum(1 for o, m, s, g in cg if g["ct"].get("refin"))
+        print("claim.contest: claimed games %d, reopened %d, chain delivered after the reopen %d" % (
+            sum(1 for o, m, s, g in cg if g["ct"]["claimed"]), nre, nfin))
         print("claim.contest violations: %s" % (dict(bad) or "none"))
         # posture / timing
         cls = collections.defaultdict(set)
