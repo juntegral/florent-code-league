@@ -1,0 +1,82 @@
+$ python3 -I experiments/2026-11-22-v12-server/scenes_server.py --version 10
+games 42 (deep queue, candidate, our_version 10); read 42; refused {}
+by opponent: [('5m', 7), ('Big O', 7), ('Leviathan', 7), ('Lorem Ipsum', 7), ('Pantheon', 7), ('The Flotte Experience', 7)]
+
+== H1 turret.hold third shots (replay approximation; scene.py h1)
+   triples 523, third shots with no HP fall 101, games with one 3
+   5f537fab-a7fa-42a8-a785-6e026df859d8_5 The Flotte Exp tjorn     seat A: 5 -> [(39, (5, 16), (6, 17), 'sentinel', 5, 7), (40, (5, 16), (6, 17), 'sentinel', 6, 8), (41, (5, 16), (6, 17), 'sentinel', 7, 9), (42, (5, 16), (6, 17), 'sentinel', 8, 10), (43, (5, 16), (6, 17), 'sentinel', 9, 11)]
+   7f7483dd-2361-4e6e-8a7f-1162531b246a_5 Big O          tjorn     seat A: 13 -> [(92, (0, 13), (1, 13), 'gunner', 12, 14), (93, (0, 13), (1, 13), 'gunner', 13, 15), (97, (0, 13), (1, 13), 'gunner', 9, 11), (98, (0, 13), (1, 13), 'gunner', 10, 12), (99, (0, 13), (1, 13), 'gunner', 11, 13), (100, (0, 13), (1, 13), 'gunner', 12, 14), (101, (0, 13), (1, 13), 'gunner', 13, 15), (102, (0, 13), (1, 13), 'gunner', 14, 16)]
+   b12ac9a4-79e7-4da3-a7ef-4904eceb7c12_2 Lorem Ipsum    fano      seat A: 83 -> [(78, (8, 5), (7, 5), 'gunner', 9, 11), (79, (8, 5), (7, 5), 'gunner', 10, 12), (80, (8, 5), (7, 5), 'gunner', 11, 13), (81, (8, 5), (7, 5), 'gunner', 12, 14), (82, (8, 5), (7, 5), 'gunner', 13, 15), (83, (8, 5), (7, 5), 'gunner', 14, 16), (84, (8, 5), (7, 5), 'gunner', 15, 17), (85, (8, 5), (7, 5), 'gunner', 16, 18)]
+
+== H2 turret.hold server direction: our gunner shots at enemy gunner/sentinel/launcher by h
+   shots 905: h=0 292, h=1 490, h>=2 123 | games with a shot at h>=2: 4 (W 0)
+   5m                     shots    0: h=0    0, h=1    0, h>=2    0
+   Big O                  shots  132: h=0   68, h=1   41, h>=2   23
+   Leviathan              shots  524: h=0  146, h=1  378, h>=2    0
+   Lorem Ipsum            shots  161: h=0   38, h=1   32, h>=2   91
+   Pantheon               shots   38: h=0   18, h=1   20, h>=2    0
+   The Flotte Experience  shots   50: h=0   22, h=1   19, h>=2    9
+
+== L1 gunner kills of enemy turrets (material; 13.2 G3 dropped the Leviathan line)
+   5m                     games 7 won 6 gunner kills 1
+   Big O                  games 7 won 2 gunner kills 20
+   Leviathan              games 7 won 6 gunner kills 103
+   Lorem Ipsum            games 7 won 3 gunner kills 11
+   Pantheon               games 7 won 1 gunner kills 16
+   The Flotte Experience  games 7 won 1 gunner kills 8
+
+== V2 siege games (an enemy sentinel shot our core) and core kept (material only)
+   siege games 15, core lived 4; first six: [('5f537fab', 'senja', False), ('5f537fab', 'fano', False), ('5f537fab', 'dovre', False), ('5f537fab', 'hallands', False), ('5f537fab', 'tjorn', False), ('5f537fab', 'heimaey', False)] -> kept 0
+
+== D1 line.duel2: duel-shaped spikes of ours (replay form)
+   duel-shaped spikes 20, pairs 21 | spikes with n_e >= 2: 1 | pairs 'again': 12 | spikes with an enemy spike placed the same round: 0 | pairs alerted: 0
+   spikes healed >= 3 times by us in 13 rounds: 1 of 20
+   5f537fab-a7fa-42a8-a785-6e026df859d8_2 The Flotte Exp fano      A r180  ours (5, 5) enemy (6, 5) n_e 1 same 0 d_core 1 heals ours(13) 0 enemy(14) 5 gone 27 ours_stand14 False life 14 alerted False
+   5f537fab-a7fa-42a8-a785-6e026df859d8_2 The Flotte Exp fano      A r198  ours (5, 5) enemy (6, 5) n_e 1 same 0 d_core 1 heals ours(13) 5 enemy(14) 1 gone 9 ours_stand14 True life 40 alerted False AGAIN
+   5f537fab-a7fa-42a8-a785-6e026df859d8_2 The Flotte Exp fano      A r218  ours (6, 4) enemy (7, 5) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 0 gone 5 ours_stand14 True life 28 alerted False
+   5f537fab-a7fa-42a8-a785-6e026df859d8_2 The Flotte Exp fano      A r249  ours (6, 4) enemy (6, 5) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 6 gone None ours_stand14 True life None alerted False
+   5f537fab-a7fa-42a8-a785-6e026df859d8_5 The Flotte Exp tjorn     A r58   ours (5, 16) enemy (6, 15) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 1 gone 23 ours_stand14 False life 13 alerted False
+   5f537fab-a7fa-42a8-a785-6e026df859d8_5 The Flotte Exp tjorn     A r76   ours (5, 16) enemy (6, 15) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 1 gone 5 ours_stand14 True life None alerted False AGAIN
+   5f537fab-a7fa-42a8-a785-6e026df859d8_5 The Flotte Exp tjorn     A r80   ours (7, 15) enemy (6, 15) n_e 1 same 0 d_core 3 heals ours(13) 1 enemy(14) 0 gone 1 ours_stand14 True life None alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r272  ours (25, 25) enemy (25, 24) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 13 ours_stand14 False life 3 alerted False
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r278  ours (25, 25) enemy (25, 24) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 7 ours_stand14 False life 3 alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r284  ours (25, 25) enemy (25, 24) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 1 ours_stand14 False life 8 alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r468  ours (25, 27) enemy (26, 27) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 9 gone 359 ours_stand14 False life 13 alerted False
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r500  ours (25, 27) enemy (26, 27) n_e 1 same 0 d_core 3 heals ours(13) 1 enemy(14) 9 gone 327 ours_stand14 False life 12 alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r515  ours (26, 28) enemy (26, 27) n_e 1 same 0 d_core 2 heals ours(13) 1 enemy(14) 9 gone 312 ours_stand14 False life 13 alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r807  ours (25, 27) enemy (26, 27) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 20 ours_stand14 False life 13 alerted False AGAIN
+   c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4 5m             hallands  B r826  ours (27, 26) enemy (26, 27) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 0 gone 1 ours_stand14 True life None alerted False AGAIN
+   369006ef-5a28-4f43-af5e-d7e921821386_2 Pantheon       fano      B r220  ours (9, 15) enemy (8, 15) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 20 ours_stand14 False life 12 alerted False
+   369006ef-5a28-4f43-af5e-d7e921821386_2 Pantheon       fano      B r235  ours (9, 13) enemy (8, 13) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 0 gone 9 ours_stand14 False life 12 alerted False
+   369006ef-5a28-4f43-af5e-d7e921821386_2 Pantheon       fano      B r239  ours (8, 14) enemy (8, 15) n_e 2 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 1 ours_stand14 False life 3 alerted False N_E>=2 AGAIN
+   369006ef-5a28-4f43-af5e-d7e921821386_2 Pantheon       fano      B r239  ours (8, 14) enemy (8, 13) n_e 2 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 5 ours_stand14 False life 3 alerted False N_E>=2 AGAIN
+   369006ef-5a28-4f43-af5e-d7e921821386_6 Pantheon       heimaey   B r407  ours (24, 12) enemy (23, 11) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 9 gone 27 ours_stand14 False life 13 alerted False
+   369006ef-5a28-4f43-af5e-d7e921821386_6 Pantheon       heimaey   B r421  ours (24, 12) enemy (23, 11) n_e 1 same 0 d_core 2 heals ours(13) 0 enemy(14) 0 gone 13 ours_stand14 True life 16 alerted False AGAIN
+   result: unhealed pairs 12, enemy gone <= 14 and ours stands 4 | healed pairs (out of conditions) 9
+   first six unhealed pairs: [('5f537fab', 'fano', 218), ('5f537fab', 'tjorn', 80), ('c09bf777', 'hallands', 272), ('c09bf777', 'hallands', 278), ('c09bf777', 'hallands', 284), ('c09bf777', 'hallands', 807)] -> 2
+
+== S safety: games won 19 of 42
+
+== B baselines from version 10 only (13.2 G6) and binomial tails
+   D1 result p0 = 0.3333333333333333 (4/12 unhealed pairs)
+   V2 core kept p0 = 0.26666666666666666 (4/15 siege games)
+   D1 duel pairs won (hit = many): n = 6, p0 = 0.333
+      k=0  P(X >= k | p0) 1.0000 | P(X <= k | 0.80) 0.0001
+      k=1  P(X >= k | p0) 0.9122 | P(X <= k | 0.80) 0.0016
+      k=2  P(X >= k | p0) 0.6488 | P(X <= k | 0.80) 0.0170
+      k=3  P(X >= k | p0) 0.3196 | P(X <= k | 0.80) 0.0989
+      k=4  P(X >= k | p0) 0.1001 | P(X <= k | 0.80) 0.3446
+      k=5  P(X >= k | p0) 0.0178 | P(X <= k | 0.80) 0.7379
+      k=6  P(X >= k | p0) 0.0014 | P(X <= k | 0.80) 1.0000
+      -> hit k >= 5, miss k <= 2, undecidable between (cut 0.05 on both sides)
+   V2 core kept in siege games (hit = many): n = 6, p0 = 0.267
+      k=0  P(X >= k | p0) 1.0000 | P(X <= k | 0.60) 0.0041
+      k=1  P(X >= k | p0) 0.8445 | P(X <= k | 0.60) 0.0410
+      k=2  P(X >= k | p0) 0.5051 | P(X <= k | 0.60) 0.1792
+      k=3  P(X >= k | p0) 0.1967 | P(X <= k | 0.60) 0.4557
+      k=4  P(X >= k | p0) 0.0471 | P(X <= k | 0.60) 0.7667
+      k=5  P(X >= k | p0) 0.0063 | P(X <= k | 0.60) 0.9533
+      k=6  P(X >= k | p0) 0.0004 | P(X <= k | 0.60) 1.0000
+      -> hit k >= 4, miss k <= 1, undecidable between (cut 0.05 on both sides)
+rows written to scenes_v10.jsonl
+EXIT lines: none
