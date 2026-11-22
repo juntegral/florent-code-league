@@ -1,0 +1,6363 @@
+[
+ {
+  "game": 1,
+  "map": "hallands",
+  "F": "A",
+  "O": "B",
+  "teams": {
+   "A": [
+    "meowsaurus",
+    10
+   ],
+   "B": [
+    "EMPEROR Tung",
+    606
+   ]
+  },
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "rounds": 255,
+  "size": [
+   31,
+   31
+  ],
+  "cores": {
+   "A": [
+    1,
+    1
+   ],
+   "B": [
+    28,
+    28
+   ]
+  },
+  "cuts": {
+   "A": [
+    {
+     "r": 111,
+     "tile": [
+      7,
+      8
+     ],
+     "d_core": 6,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        8,
+        9
+       ],
+       "d_victim_core": 7,
+       "born": 106,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 6,
+     "conn_after": 3
+    },
+    {
+     "r": 111,
+     "tile": [
+      8,
+      8
+     ],
+     "d_core": 6,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        8,
+        9
+       ],
+       "d_victim_core": 7,
+       "born": 106,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 6,
+     "conn_after": 3
+    },
+    {
+     "r": 111,
+     "tile": [
+      9,
+      8
+     ],
+     "d_core": 7,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        8,
+        9
+       ],
+       "d_victim_core": 7,
+       "born": 106,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 6,
+     "conn_after": 3
+    },
+    {
+     "r": 122,
+     "tile": [
+      6,
+      9
+     ],
+     "d_core": 7,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 3,
+     "conn_after": 2
+    },
+    {
+     "r": 122,
+     "tile": [
+      6,
+      10
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 3,
+     "conn_after": 2
+    },
+    {
+     "r": 122,
+     "tile": [
+      5,
+      11
+     ],
+     "d_core": 9,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 3,
+     "conn_after": 2
+    },
+    {
+     "r": 122,
+     "tile": [
+      6,
+      11
+     ],
+     "d_core": 9,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 3,
+     "conn_after": 2
+    },
+    {
+     "r": 126,
+     "tile": [
+      5,
+      9
+     ],
+     "d_core": 7,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "harvester",
+     "conn_before": 2,
+     "conn_after": 1
+    },
+    {
+     "r": 131,
+     "tile": [
+      10,
+      3
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        9,
+        4
+       ],
+       "d_victim_core": 7,
+       "born": 126,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 131,
+     "tile": [
+      10,
+      4
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        9,
+        4
+       ],
+       "d_victim_core": 7,
+       "born": 126,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 131,
+     "tile": [
+      10,
+      5
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        9,
+        4
+       ],
+       "d_victim_core": 7,
+       "born": 126,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 200,
+     "tile": [
+      13,
+      5
+     ],
+     "d_core": 11,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        13,
+        6
+       ],
+       "d_victim_core": 11,
+       "born": 88,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "harvester",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 200,
+     "tile": [
+      4,
+      9
+     ],
+     "d_core": 7,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 200,
+     "tile": [
+      4,
+      10
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        10
+       ],
+       "d_victim_core": 8,
+       "born": 117,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    }
+   ],
+   "B": []
+  },
+  "near": {
+   "8": 29,
+   "4": 121,
+   "2": 229
+  },
+  "approach": [
+   {
+    "id": 564423481,
+    "born": 52,
+    "died": null,
+    "r8": 96,
+    "r4": 121,
+    "path": [
+     [
+      55,
+      28,
+      24,
+      26
+     ],
+     [
+      60,
+      28,
+      19,
+      26
+     ],
+     [
+      65,
+      28,
+      14,
+      26
+     ],
+     [
+      70,
+      28,
+      9,
+      26
+     ],
+     [
+      75,
+      26,
+      6,
+      24
+     ],
+     [
+      80,
+      21,
+      6,
+      19
+     ],
+     [
+      85,
+      16,
+      6,
+      14
+     ],
+     [
+      90,
+      14,
+      4,
+      12
+     ],
+     [
+      95,
+      11,
+      6,
+      9
+     ],
+     [
+      100,
+      8,
+      4,
+      6
+     ],
+     [
+      105,
+      8,
+      8,
+      6
+     ],
+     [
+      110,
+      7,
+      9,
+      7
+     ],
+     [
+      115,
+      6,
+      10,
+      8
+     ]
+    ]
+   },
+   {
+    "id": 464628498,
+    "born": 151,
+    "died": null,
+    "r8": 218,
+    "r4": 225,
+    "path": []
+   }
+  ],
+  "spikes": [
+   {
+    "r": 2,
+    "id": 955927177,
+    "team": "B",
+    "tile": [
+     27,
+     27
+    ],
+    "d_own": 1,
+    "d_enemy": 25,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 3,
+    "id": 273744438,
+    "team": "B",
+    "tile": [
+     30,
+     27
+    ],
+    "d_own": 1,
+    "d_enemy": 28,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 4,
+    "id": 133173571,
+    "team": "B",
+    "tile": [
+     27,
+     30
+    ],
+    "d_own": 1,
+    "d_enemy": 28,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 88,
+    "id": 773378236,
+    "team": "B",
+    "tile": [
+     13,
+     6
+    ],
+    "d_own": 22,
+    "d_enemy": 11,
+    "enemy_line_nb": 4,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 101,
+    "id": 351210399,
+    "team": "B",
+    "tile": [
+     8,
+     3
+    ],
+    "d_own": 25,
+    "d_enemy": 6,
+    "enemy_line_nb": 7,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 106,
+    "id": 697735679,
+    "team": "B",
+    "tile": [
+     8,
+     9
+    ],
+    "d_own": 20,
+    "d_enemy": 7,
+    "enemy_line_nb": 4,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 117,
+    "id": 734165916,
+    "team": "B",
+    "tile": [
+     5,
+     10
+    ],
+    "d_own": 23,
+    "d_enemy": 8,
+    "enemy_line_nb": 5,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 126,
+    "id": 164189140,
+    "team": "B",
+    "tile": [
+     9,
+     4
+    ],
+    "d_own": 24,
+    "d_enemy": 7,
+    "enemy_line_nb": 4,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 134,
+    "id": 360889262,
+    "team": "B",
+    "tile": [
+     11,
+     9
+    ],
+    "d_own": 19,
+    "d_enemy": 9,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 151,
+    "id": 29673057,
+    "team": "B",
+    "tile": [
+     14,
+     15
+    ],
+    "d_own": 14,
+    "d_enemy": 13,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 158,
+    "id": 729894216,
+    "team": "B",
+    "tile": [
+     16,
+     10
+    ],
+    "d_own": 18,
+    "d_enemy": 14,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 165,
+    "id": 726317846,
+    "team": "B",
+    "tile": [
+     11,
+     13
+    ],
+    "d_own": 17,
+    "d_enemy": 11,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 173,
+    "id": 64140665,
+    "team": "B",
+    "tile": [
+     6,
+     13
+    ],
+    "d_own": 22,
+    "d_enemy": 11,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 184,
+    "id": 845836434,
+    "team": "B",
+    "tile": [
+     17,
+     7
+    ],
+    "d_own": 21,
+    "d_enemy": 15,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 189,
+    "id": 864381145,
+    "team": "B",
+    "tile": [
+     15,
+     9
+    ],
+    "d_own": 19,
+    "d_enemy": 13,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 197,
+    "id": 235569199,
+    "team": "B",
+    "tile": [
+     14,
+     3
+    ],
+    "d_own": 25,
+    "d_enemy": 12,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 209,
+    "id": 669363785,
+    "team": "B",
+    "tile": [
+     23,
+     26
+    ],
+    "d_own": 5,
+    "d_enemy": 24,
+    "enemy_line_nb": 0,
+    "own_line_nb": 5,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 210,
+    "id": 975639661,
+    "team": "B",
+    "tile": [
+     11,
+     1
+    ],
+    "d_own": 27,
+    "d_enemy": 9,
+    "enemy_line_nb": 4,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 214,
+    "id": 706200405,
+    "team": "B",
+    "tile": [
+     12,
+     5
+    ],
+    "d_own": 23,
+    "d_enemy": 10,
+    "enemy_line_nb": 2,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 241,
+    "id": 34354189,
+    "team": "A",
+    "tile": [
+     2,
+     6
+    ],
+    "d_own": 4,
+    "d_enemy": 26,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   }
+  ],
+  "corners": {
+   "O": [
+    [
+     2,
+     [
+      27,
+      27
+     ],
+     null,
+     0
+    ],
+    [
+     3,
+     [
+      30,
+      27
+     ],
+     null,
+     0
+    ],
+    [
+     4,
+     [
+      27,
+      30
+     ],
+     null,
+     0
+    ]
+   ],
+   "F": []
+  },
+  "deaths": {
+   "A": {
+    "spike": 2
+   },
+   "B": {}
+  },
+  "death_rows": [
+   [
+    208,
+    "A",
+    "spike",
+    12,
+    7,
+    10,
+    21
+   ],
+   [
+    243,
+    "A",
+    "spike",
+    7,
+    8,
+    6,
+    21
+   ]
+  ],
+  "acts": {
+   "20": {
+    "build_action": 11
+   },
+   "30": {
+    "build_action": 14
+   },
+   "40": {
+    "build_action": 7
+   },
+   "50": {
+    "build_action": 8
+   },
+   "60": {
+    "build_action": 10
+   },
+   "70": {
+    "build_action": 10
+   },
+   "80": {
+    "build_action": 8,
+    "attack": 5
+   },
+   "90": {
+    "attack": 2,
+    "build_action": 9
+   },
+   "100": {
+    "attack": 5,
+    "build_action": 1
+   },
+   "110": {
+    "attack": 3,
+    "build_action": 2
+   },
+   "120": {
+    "build_action": 5
+   },
+   "130": {
+    "build_action": 2
+   },
+   "140": {
+    "build_action": 2
+   }
+  },
+  "rebuilds": [
+   [
+    114,
+    "conveyor",
+    12,
+    6,
+    93
+   ],
+   [
+    120,
+    "conveyor",
+    12,
+    7,
+    97
+   ],
+   [
+    147,
+    "conveyor",
+    12,
+    6,
+    120
+   ],
+   [
+    149,
+    "conveyor",
+    12,
+    7,
+    124
+   ],
+   [
+    151,
+    "conveyor",
+    13,
+    7,
+    128
+   ],
+   [
+    153,
+    "conveyor",
+    14,
+    7,
+    128
+   ],
+   [
+    175,
+    "conveyor",
+    10,
+    3,
+    131
+   ],
+   [
+    181,
+    "conveyor",
+    10,
+    4,
+    131
+   ],
+   [
+    183,
+    "conveyor",
+    10,
+    5,
+    131
+   ],
+   [
+    184,
+    "conveyor",
+    12,
+    5,
+    93
+   ],
+   [
+    189,
+    "harvester",
+    13,
+    5,
+    97
+   ],
+   [
+    194,
+    "conveyor",
+    4,
+    9,
+    165
+   ],
+   [
+    196,
+    "conveyor",
+    4,
+    10,
+    169
+   ],
+   [
+    200,
+    "conveyor",
+    12,
+    5,
+    188
+   ],
+   [
+    202,
+    "conveyor",
+    4,
+    11,
+    173
+   ],
+   [
+    204,
+    "conveyor",
+    5,
+    11,
+    122
+   ],
+   [
+    204,
+    "conveyor",
+    12,
+    6,
+    151
+   ],
+   [
+    206,
+    "conveyor",
+    12,
+    7,
+    159
+   ],
+   [
+    206,
+    "conveyor",
+    10,
+    4,
+    188
+   ],
+   [
+    207,
+    "conveyor",
+    6,
+    11,
+    122
+   ],
+   [
+    208,
+    "conveyor",
+    12,
+    8,
+    139
+   ],
+   [
+    208,
+    "conveyor",
+    10,
+    5,
+    188
+   ],
+   [
+    209,
+    "conveyor",
+    6,
+    10,
+    122
+   ],
+   [
+    212,
+    "harvester",
+    9,
+    5,
+    135
+   ],
+   [
+    214,
+    "conveyor",
+    7,
+    2,
+    106
+   ],
+   [
+    217,
+    "harvester",
+    9,
+    9,
+    115
+   ],
+   [
+    218,
+    "conveyor",
+    8,
+    2,
+    106
+   ],
+   [
+    220,
+    "conveyor",
+    9,
+    2,
+    106
+   ],
+   [
+    222,
+    "conveyor",
+    10,
+    2,
+    215
+   ],
+   [
+    224,
+    "conveyor",
+    4,
+    10,
+    200
+   ],
+   [
+    224,
+    "conveyor",
+    11,
+    2,
+    215
+   ],
+   [
+    226,
+    "conveyor",
+    12,
+    2,
+    215
+   ],
+   [
+    228,
+    "conveyor",
+    13,
+    2,
+    202
+   ],
+   [
+    230,
+    "conveyor",
+    4,
+    11,
+    208
+   ],
+   [
+    232,
+    "conveyor",
+    5,
+    11,
+    208
+   ],
+   [
+    234,
+    "conveyor",
+    6,
+    11,
+    216
+   ],
+   [
+    236,
+    "conveyor",
+    6,
+    10,
+    216
+   ],
+   [
+    238,
+    "conveyor",
+    6,
+    9,
+    122
+   ],
+   [
+    242,
+    "conveyor",
+    7,
+    8,
+    111
+   ]
+  ],
+  "turrets": [
+   [
+    1,
+    "B",
+    "launcher",
+    28,
+    26,
+    26
+   ],
+   [
+    3,
+    "B",
+    "launcher",
+    24,
+    22,
+    22
+   ],
+   [
+    225,
+    "B",
+    "sentinel",
+    6,
+    6,
+    4
+   ],
+   [
+    237,
+    "B",
+    "sentinel",
+    2,
+    5,
+    3
+   ],
+   [
+    246,
+    "B",
+    "sentinel",
+    1,
+    4,
+    2
+   ]
+  ],
+  "first_fire": {
+   "A": null,
+   "B": 226
+  },
+  "stock60": {
+   "A": null,
+   "B": 183
+  },
+  "stock140": {
+   "A": null,
+   "B": 215
+  },
+  "first_core_dmg": {
+   "A": 226,
+   "B": null
+  },
+  "conn": {
+   "first_pos": 38,
+   "last_pos": 199,
+   "zero_from": 200,
+   "max_r150": 6,
+   "per_round_r0_150": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "places": {
+   "A": {
+    "builder_bot": 5,
+    "conveyor": 152,
+    "harvester": 12,
+    "spike": 1
+   },
+   "B": {
+    "builder_bot": 7,
+    "launcher": 2,
+    "spike": 19,
+    "conveyor": 57,
+    "harvester": 9,
+    "mine": 25,
+    "sentinel": 3,
+    "barrier": 2
+   }
+  },
+  "places_r100": {
+   "A": {
+    "builder_bot": 4,
+    "conveyor": 70,
+    "harvester": 7,
+    "spike": 0
+   },
+   "B": {
+    "builder_bot": 5,
+    "launcher": 2,
+    "spike": 4,
+    "conveyor": 44,
+    "harvester": 6,
+    "mine": 9,
+    "sentinel": 0,
+    "barrier": 0
+   }
+  },
+  "series": [
+   {
+    "r": 0,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 5,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 354,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 218,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 10,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 364,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 208,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 15,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 384,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 218,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 20,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 394,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 160,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 25,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 384,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 110,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 30,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 354,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 10,
+     "ti": 106,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 35,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 339,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 20,
+     "ti": 86,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 40,
+    "F": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 245,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 40,
+     "ti": 116,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 45,
+    "F": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 225,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 70,
+     "ti": 144,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 50,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 20,
+     "ti": 206,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 100,
+     "ti": 166,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 55,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 50,
+     "ti": 226,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 150,
+     "ti": 138,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 1,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 60,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 80,
+     "ti": 242,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 180,
+     "ti": 68,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 4,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 65,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 110,
+     "ti": 248,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 220,
+     "ti": 88,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 6,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 70,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 150,
+     "ti": 270,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 270,
+     "ti": 125,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 75,
+    "F": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 190,
+     "ti": 247,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 310,
+     "ti": 121,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 8,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 80,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 220,
+     "ti": 215,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 360,
+     "ti": 118,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 8,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 85,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 250,
+     "ti": 221,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 420,
+     "ti": 188,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 3,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 90,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 310,
+     "ti": 256,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 6,
+     "ti_col": 460,
+     "ti": 108,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 4,
+     "mine": 6,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 95,
+    "F": {
+     "conn": 5,
+     "harv": 6,
+     "ti_col": 370,
+     "ti": 250,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 530,
+     "ti": 173,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 4,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 100,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 430,
+     "ti": 238,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 590,
+     "ti": 128,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 4,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 105,
+    "F": {
+     "conn": 6,
+     "harv": 7,
+     "ti_col": 500,
+     "ti": 257,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 640,
+     "ti": 124,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 5,
+     "mine": 6,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 110,
+    "F": {
+     "conn": 6,
+     "harv": 7,
+     "ti_col": 540,
+     "ti": 305,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 720,
+     "ti": 149,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 6,
+     "mine": 5,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 115,
+    "F": {
+     "conn": 3,
+     "harv": 6,
+     "ti_col": 590,
+     "ti": 353,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 780,
+     "ti": 91,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 6,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 120,
+    "F": {
+     "conn": 3,
+     "harv": 6,
+     "ti_col": 630,
+     "ti": 395,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 860,
+     "ti": 112,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 7,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 125,
+    "F": {
+     "conn": 2,
+     "harv": 6,
+     "ti_col": 670,
+     "ti": 430,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 940,
+     "ti": 202,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 7,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 130,
+    "F": {
+     "conn": 1,
+     "harv": 5,
+     "ti_col": 710,
+     "ti": 459,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 1000,
+     "ti": 201,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 8,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 135,
+    "F": {
+     "conn": 0,
+     "harv": 4,
+     "ti_col": 740,
+     "ti": 502,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 8,
+     "ti_col": 1100,
+     "ti": 152,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 9,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 140,
+    "F": {
+     "conn": 0,
+     "harv": 4,
+     "ti_col": 750,
+     "ti": 522,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 9,
+     "ti_col": 1170,
+     "ti": 101,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 9,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 145,
+    "F": {
+     "conn": 0,
+     "harv": 4,
+     "ti_col": 750,
+     "ti": 532,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 7,
+     "harv": 9,
+     "ti_col": 1260,
+     "ti": 157,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 9,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 150,
+    "F": {
+     "conn": 0,
+     "harv": 4,
+     "ti_col": 750,
+     "ti": 528,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 9,
+     "harv": 9,
+     "ti_col": 1350,
+     "ti": 246,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 5,
+     "spk": 9,
+     "mine": 7,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 200,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 750,
+     "ti": 371,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 9,
+     "harv": 9,
+     "ti_col": 2210,
+     "ti": 148,
+     "volt": 0,
+     "ammo": 200,
+     "stock": 100,
+     "bld": 7,
+     "spk": 16,
+     "mine": 12,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 250,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 760,
+     "ti": 37,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 3,
+     "spk": 1,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 104
+    },
+    "O": {
+     "conn": 9,
+     "harv": 9,
+     "ti_col": 3090,
+     "ti": 101,
+     "volt": 0,
+     "ammo": 220,
+     "stock": 110,
+     "bld": 7,
+     "spk": 19,
+     "mine": 13,
+     "bar": 2,
+     "gun": 0,
+     "sen": 3,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 254,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 760,
+     "ti": 4,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 3,
+     "spk": 1,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 0
+    },
+    "O": {
+     "conn": 9,
+     "harv": 9,
+     "ti_col": 3160,
+     "ti": 180,
+     "volt": 0,
+     "ammo": 180,
+     "stock": 90,
+     "bld": 7,
+     "spk": 19,
+     "mine": 13,
+     "bar": 2,
+     "gun": 0,
+     "sen": 3,
+     "core_hp": 500
+    }
+   }
+  ]
+ },
+ {
+  "game": 2,
+  "map": "heimaey",
+  "F": "A",
+  "O": "B",
+  "teams": {
+   "A": [
+    "meowsaurus",
+    10
+   ],
+   "B": [
+    "EMPEROR Tung",
+    606
+   ]
+  },
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "rounds": 220,
+  "size": [
+   26,
+   20
+  ],
+  "cores": {
+   "A": [
+    3,
+    5
+   ],
+   "B": [
+    21,
+    13
+   ]
+  },
+  "cuts": {
+   "A": [
+    {
+     "r": 19,
+     "tile": [
+      3,
+      7
+     ],
+     "d_core": 1,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        4,
+        8
+       ],
+       "d_victim_core": 2,
+       "born": 14,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 2,
+     "conn_after": 1
+    },
+    {
+     "r": 19,
+     "tile": [
+      3,
+      8
+     ],
+     "d_core": 2,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        4,
+        8
+       ],
+       "d_victim_core": 2,
+       "born": 14,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 2,
+     "conn_after": 1
+    },
+    {
+     "r": 19,
+     "tile": [
+      3,
+      9
+     ],
+     "d_core": 3,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        4,
+        8
+       ],
+       "d_victim_core": 2,
+       "born": 14,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 2,
+     "conn_after": 1
+    },
+    {
+     "r": 24,
+     "tile": [
+      4,
+      2
+     ],
+     "d_core": 3,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        3
+       ],
+       "d_victim_core": 2,
+       "born": 19,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 24,
+     "tile": [
+      5,
+      2
+     ],
+     "d_core": 3,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        3
+       ],
+       "d_victim_core": 2,
+       "born": 19,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 24,
+     "tile": [
+      6,
+      2
+     ],
+     "d_core": 3,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        3
+       ],
+       "d_victim_core": 2,
+       "born": 19,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 24,
+     "tile": [
+      4,
+      3
+     ],
+     "d_core": 2,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        3
+       ],
+       "d_victim_core": 2,
+       "born": 19,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 24,
+     "tile": [
+      4,
+      4
+     ],
+     "d_core": 1,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        5,
+        3
+       ],
+       "d_victim_core": 2,
+       "born": 19,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 83,
+     "tile": [
+      11,
+      2
+     ],
+     "d_core": 7,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        11,
+        1
+       ],
+       "d_victim_core": 7,
+       "born": 78,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 83,
+     "tile": [
+      12,
+      2
+     ],
+     "d_core": 8,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        11,
+        1
+       ],
+       "d_victim_core": 7,
+       "born": 78,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 127,
+     "tile": [
+      3,
+      7
+     ],
+     "d_core": 1,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        4,
+        8
+       ],
+       "d_victim_core": 2,
+       "born": 14,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    },
+    {
+     "r": 127,
+     "tile": [
+      3,
+      8
+     ],
+     "d_core": 2,
+     "means": [
+      "spike"
+     ],
+     "spikes": [
+      {
+       "tile": [
+        4,
+        8
+       ],
+       "d_victim_core": 2,
+       "born": 14,
+       "team": "B"
+      }
+     ],
+     "builders_at": [],
+     "kind": "conveyor",
+     "conn_before": 1,
+     "conn_after": 0
+    }
+   ],
+   "B": []
+  },
+  "near": {
+   "8": 4,
+   "4": 8,
+   "2": 12
+  },
+  "approach": [
+   {
+    "id": 165935999,
+    "born": 0,
+    "died": null,
+    "r8": 4,
+    "r4": 8,
+    "path": [
+     [
+      0,
+      21,
+      12,
+      17
+     ],
+     [
+      5,
+      10,
+      7,
+      6
+     ],
+     [
+      10,
+      8,
+      8,
+      4
+     ],
+     [
+      15,
+      5,
+      7,
+      1
+     ],
+     [
+      20,
+      6,
+      4,
+      2
+     ]
+    ]
+   }
+  ],
+  "spikes": [
+   {
+    "r": 2,
+    "id": 592276638,
+    "team": "B",
+    "tile": [
+     20,
+     12
+    ],
+    "d_own": 1,
+    "d_enemy": 16,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 4,
+    "id": 953704096,
+    "team": "B",
+    "tile": [
+     20,
+     15
+    ],
+    "d_own": 1,
+    "d_enemy": 16,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 14,
+    "id": 26373562,
+    "team": "B",
+    "tile": [
+     4,
+     8
+    ],
+    "d_own": 17,
+    "d_enemy": 2,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 19,
+    "id": 993648312,
+    "team": "B",
+    "tile": [
+     5,
+     3
+    ],
+    "d_own": 16,
+    "d_enemy": 2,
+    "enemy_line_nb": 5,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 23,
+    "id": 633729345,
+    "team": "B",
+    "tile": [
+     8,
+     3
+    ],
+    "d_own": 13,
+    "d_enemy": 4,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 56,
+    "id": 477492216,
+    "team": "B",
+    "tile": [
+     23,
+     12
+    ],
+    "d_own": 1,
+    "d_enemy": 19,
+    "enemy_line_nb": 0,
+    "own_line_nb": 3,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 78,
+    "id": 771569888,
+    "team": "B",
+    "tile": [
+     11,
+     1
+    ],
+    "d_own": 12,
+    "d_enemy": 7,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": 93,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 42,
+    "dmg_rounds": [
+     88,
+     89,
+     90,
+     91,
+     92,
+     93
+    ]
+   },
+   {
+    "r": 84,
+    "id": 201144995,
+    "team": "B",
+    "tile": [
+     9,
+     4
+    ],
+    "d_own": 12,
+    "d_enemy": 5,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": 100,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 42,
+    "dmg_rounds": [
+     95,
+     96,
+     97,
+     98,
+     99,
+     100
+    ]
+   },
+   {
+    "r": 92,
+    "id": 7331164,
+    "team": "B",
+    "tile": [
+     6,
+     4
+    ],
+    "d_own": 15,
+    "d_enemy": 2,
+    "enemy_line_nb": 3,
+    "own_line_nb": 0,
+    "cls": "attack",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 98,
+    "id": 472589082,
+    "team": "B",
+    "tile": [
+     6,
+     1
+    ],
+    "d_own": 15,
+    "d_enemy": 4,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 105,
+    "id": 661161047,
+    "team": "B",
+    "tile": [
+     12,
+     1
+    ],
+    "d_own": 12,
+    "d_enemy": 8,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 112,
+    "id": 107426297,
+    "team": "B",
+    "tile": [
+     12,
+     4
+    ],
+    "d_own": 9,
+    "d_enemy": 8,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 123,
+    "id": 85953754,
+    "team": "B",
+    "tile": [
+     23,
+     15
+    ],
+    "d_own": 1,
+    "d_enemy": 19,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 132,
+    "id": 302450575,
+    "team": "B",
+    "tile": [
+     6,
+     5
+    ],
+    "d_own": 15,
+    "d_enemy": 2,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "field",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   }
+  ],
+  "corners": {
+   "O": [
+    [
+     2,
+     [
+      20,
+      12
+     ],
+     null,
+     0
+    ],
+    [
+     4,
+     [
+      20,
+      15
+     ],
+     null,
+     0
+    ],
+    [
+     56,
+     [
+      23,
+      12
+     ],
+     null,
+     0
+    ],
+    [
+     123,
+     [
+      23,
+      15
+     ],
+     null,
+     0
+    ]
+   ],
+   "F": []
+  },
+  "deaths": {
+   "A": {
+    "mine": 2,
+    "spike": 1
+   },
+   "B": {}
+  },
+  "death_rows": [
+   [
+    99,
+    "A",
+    "mine",
+    20,
+    9,
+    16,
+    4
+   ],
+   [
+    118,
+    "A",
+    "mine",
+    20,
+    11,
+    16,
+    2
+   ],
+   [
+    198,
+    "A",
+    "spike",
+    4,
+    7,
+    1,
+    17
+   ]
+  ],
+  "acts": {
+   "0": {
+    "build_action": 9
+   },
+   "10": {
+    "build_action": 6
+   },
+   "30": {
+    "attack": 2,
+    "build_action": 4
+   },
+   "40": {
+    "build_action": 10
+   },
+   "50": {
+    "heal": 1,
+    "build_action": 2
+   },
+   "60": {
+    "build_action": 7,
+    "attack": 8,
+    "heal": 1
+   },
+   "70": {
+    "build_action": 5,
+    "heal": 1
+   },
+   "80": {
+    "attack": 3,
+    "build_action": 3
+   },
+   "90": {
+    "build_action": 1,
+    "heal": 1
+   },
+   "100": {
+    "build_action": 1
+   },
+   "110": {
+    "build_action": 5
+   },
+   "120": {
+    "build_action": 11
+   },
+   "130": {
+    "build_action": 9,
+    "heal": 3
+   },
+   "140": {
+    "build_action": 5,
+    "heal": 2
+   }
+  },
+  "rebuilds": [
+   [
+    118,
+    "conveyor",
+    3,
+    7,
+    19
+   ],
+   [
+    120,
+    "conveyor",
+    3,
+    8,
+    19
+   ],
+   [
+    122,
+    "conveyor",
+    3,
+    9,
+    19
+   ],
+   [
+    132,
+    "conveyor",
+    5,
+    7,
+    115
+   ],
+   [
+    156,
+    "conveyor",
+    4,
+    7,
+    135
+   ],
+   [
+    160,
+    "conveyor",
+    5,
+    7,
+    143
+   ],
+   [
+    176,
+    "conveyor",
+    5,
+    5,
+    97
+   ],
+   [
+    181,
+    "conveyor",
+    5,
+    6,
+    137
+   ]
+  ],
+  "turrets": [
+   [
+    1,
+    "B",
+    "launcher",
+    21,
+    11,
+    17
+   ],
+   [
+    3,
+    "B",
+    "launcher",
+    16,
+    8,
+    12
+   ],
+   [
+    72,
+    "B",
+    "launcher",
+    18,
+    11,
+    14
+   ],
+   [
+    87,
+    "A",
+    "gunner",
+    13,
+    3,
+    10
+   ],
+   [
+    94,
+    "A",
+    "gunner",
+    9,
+    1,
+    12
+   ],
+   [
+    190,
+    "B",
+    "sentinel",
+    7,
+    3,
+    3
+   ],
+   [
+    198,
+    "B",
+    "sentinel",
+    7,
+    5,
+    3
+   ],
+   [
+    208,
+    "B",
+    "sentinel",
+    8,
+    5,
+    4
+   ],
+   [
+    216,
+    "B",
+    "sentinel",
+    9,
+    5,
+    5
+   ]
+  ],
+  "first_fire": {
+   "A": 88,
+   "B": 191
+  },
+  "stock60": {
+   "A": null,
+   "B": 164
+  },
+  "stock140": {
+   "A": null,
+   "B": 181
+  },
+  "first_core_dmg": {
+   "A": 191,
+   "B": null
+  },
+  "conn": {
+   "first_pos": 14,
+   "last_pos": 126,
+   "zero_from": 127,
+   "max_r150": 2,
+   "per_round_r0_150": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "places": {
+   "A": {
+    "builder_bot": 5,
+    "conveyor": 94,
+    "harvester": 4,
+    "gunner": 2
+   },
+   "B": {
+    "builder_bot": 3,
+    "launcher": 3,
+    "spike": 14,
+    "conveyor": 39,
+    "mine": 16,
+    "harvester": 7,
+    "barrier": 3,
+    "sentinel": 4
+   }
+  },
+  "places_r100": {
+   "A": {
+    "builder_bot": 4,
+    "conveyor": 41,
+    "harvester": 4,
+    "gunner": 2
+   },
+   "B": {
+    "builder_bot": 3,
+    "launcher": 3,
+    "spike": 10,
+    "conveyor": 17,
+    "mine": 11,
+    "harvester": 3,
+    "barrier": 3,
+    "sentinel": 0
+   }
+  },
+  "series": [
+   {
+    "r": 0,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 5,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 331,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 252,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 10,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 316,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 230,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 2,
+     "mine": 2,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 15,
+    "F": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 244,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 185,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 3,
+     "mine": 3,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 20,
+    "F": {
+     "conn": 1,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 254,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 83,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 4,
+     "mine": 5,
+     "bar": 1,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 25,
+    "F": {
+     "conn": 0,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 264,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 10,
+     "ti": 35,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 5,
+     "bar": 2,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 30,
+    "F": {
+     "conn": 0,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 274,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 35,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 5,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 35,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 285,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 40,
+     "ti": 61,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 5,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 40,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 270,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 50,
+     "ti": 20,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 45,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 260,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 60,
+     "ti": 12,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 8,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 50,
+    "F": {
+     "conn": 0,
+     "harv": 2,
+     "ti_col": 0,
+     "ti": 210,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 80,
+     "ti": 14,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 10,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 55,
+    "F": {
+     "conn": 0,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 190,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 110,
+     "ti": 64,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 5,
+     "mine": 10,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 60,
+    "F": {
+     "conn": 0,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 194,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 140,
+     "ti": 55,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 6,
+     "mine": 10,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 65,
+    "F": {
+     "conn": 0,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 169,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 160,
+     "ti": 27,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 6,
+     "mine": 8,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 70,
+    "F": {
+     "conn": 0,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 161,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 180,
+     "ti": 57,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 6,
+     "mine": 7,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 75,
+    "F": {
+     "conn": 1,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 162,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 220,
+     "ti": 65,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 6,
+     "mine": 7,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 80,
+    "F": {
+     "conn": 1,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 158,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 260,
+     "ti": 61,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 7,
+     "mine": 7,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 85,
+    "F": {
+     "conn": 0,
+     "harv": 3,
+     "ti_col": 0,
+     "ti": 152,
+     "volt": 10,
+     "ammo": 20,
+     "stock": 20,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 300,
+     "ti": 55,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 8,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 90,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 119,
+     "volt": 0,
+     "ammo": 48,
+     "stock": 24,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 330,
+     "ti": 87,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 8,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 95,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 95,
+     "volt": 0,
+     "ammo": 32,
+     "stock": 16,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 370,
+     "ti": 71,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 8,
+     "mine": 7,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 100,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 104,
+     "volt": 0,
+     "ammo": 12,
+     "stock": 6,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 410,
+     "ti": 63,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 8,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 105,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 114,
+     "volt": 0,
+     "ammo": 12,
+     "stock": 6,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 450,
+     "ti": 55,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 9,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 110,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 118,
+     "volt": 0,
+     "ammo": 8,
+     "stock": 4,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 480,
+     "ti": 77,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 9,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 115,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 126,
+     "volt": 0,
+     "ammo": 8,
+     "stock": 4,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 520,
+     "ti": 77,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 10,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 120,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 54,
+     "volt": 0,
+     "ammo": 8,
+     "stock": 4,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 2,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 560,
+     "ti": 127,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 10,
+     "mine": 5,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 125,
+    "F": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 10,
+     "ti": 43,
+     "volt": 0,
+     "ammo": 4,
+     "stock": 2,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 600,
+     "ti": 96,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 11,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 130,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 27,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 630,
+     "ti": 127,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 11,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 135,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 14,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 4,
+     "ti_col": 670,
+     "ti": 46,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 12,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 140,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 0,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 3,
+     "harv": 4,
+     "ti_col": 710,
+     "ti": 66,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 12,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 145,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 4,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 750,
+     "ti": 86,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 12,
+     "mine": 6,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 150,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 0,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 780,
+     "ti": 106,
+     "volt": 0,
+     "ammo": 40,
+     "stock": 20,
+     "bld": 3,
+     "spk": 12,
+     "mine": 7,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 200,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 6,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 2,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 416
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 1220,
+     "ti": 44,
+     "volt": 10,
+     "ammo": 400,
+     "stock": 210,
+     "bld": 3,
+     "spk": 12,
+     "mine": 10,
+     "bar": 3,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 219,
+    "F": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 20,
+     "ti": 13,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 2,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 0
+    },
+    "O": {
+     "conn": 7,
+     "harv": 7,
+     "ti_col": 1460,
+     "ti": 78,
+     "volt": 0,
+     "ammo": 320,
+     "stock": 160,
+     "bld": 3,
+     "spk": 12,
+     "mine": 10,
+     "bar": 3,
+     "gun": 0,
+     "sen": 4,
+     "core_hp": 500
+    }
+   }
+  ]
+ },
+ {
+  "game": 3,
+  "map": "senja",
+  "F": "A",
+  "O": "B",
+  "teams": {
+   "A": [
+    "meowsaurus",
+    10
+   ],
+   "B": [
+    "EMPEROR Tung",
+    606
+   ]
+  },
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "rounds": 106,
+  "size": [
+   26,
+   26
+  ],
+  "cores": {
+   "A": [
+    18,
+    3
+   ],
+   "B": [
+    18,
+    21
+   ]
+  },
+  "cuts": {
+   "A": [],
+   "B": []
+  },
+  "near": {
+   "8": 5,
+   "4": 28,
+   "2": null
+  },
+  "approach": [
+   {
+    "id": 342248931,
+    "born": 0,
+    "died": 34,
+    "r8": 5,
+    "r4": 28,
+    "path": [
+     [
+      0,
+      17,
+      21,
+      17
+     ],
+     [
+      5,
+      22,
+      12,
+      8
+     ],
+     [
+      10,
+      23,
+      9,
+      5
+     ],
+     [
+      15,
+      23,
+      10,
+      6
+     ],
+     [
+      20,
+      25,
+      7,
+      6
+     ],
+     [
+      25,
+      25,
+      3,
+      6
+     ],
+     [
+      30,
+      23,
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": 30357752,
+    "born": 2,
+    "died": null,
+    "r8": 72,
+    "r4": 102,
+    "path": [
+     [
+      5,
+      20,
+      23,
+      19
+     ],
+     [
+      10,
+      19,
+      24,
+      20
+     ],
+     [
+      15,
+      21,
+      24,
+      20
+     ],
+     [
+      20,
+      22,
+      23,
+      19
+     ],
+     [
+      25,
+      21,
+      22,
+      18
+     ],
+     [
+      30,
+      18,
+      20,
+      16
+     ],
+     [
+      35,
+      16,
+      20,
+      16
+     ],
+     [
+      40,
+      16,
+      21,
+      17
+     ],
+     [
+      45,
+      14,
+      22,
+      18
+     ],
+     [
+      50,
+      15,
+      23,
+      19
+     ],
+     [
+      55,
+      19,
+      24,
+      20
+     ],
+     [
+      60,
+      21,
+      23,
+      19
+     ],
+     [
+      65,
+      22,
+      19,
+      15
+     ],
+     [
+      70,
+      22,
+      14,
+      10
+     ],
+     [
+      75,
+      22,
+      11,
+      7
+     ],
+     [
+      80,
+      19,
+      10,
+      6
+     ],
+     [
+      85,
+      21,
+      10,
+      6
+     ],
+     [
+      90,
+      25,
+      11,
+      7
+     ],
+     [
+      95,
+      25,
+      6,
+      6
+     ],
+     [
+      100,
+      25,
+      2,
+      6
+     ],
+     [
+      105,
+      23,
+      2,
+      4
+     ]
+    ]
+   }
+  ],
+  "spikes": [
+   {
+    "r": 10,
+    "id": 155402919,
+    "team": "A",
+    "tile": [
+     21,
+     7
+    ],
+    "d_own": 3,
+    "d_enemy": 14,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   },
+   {
+    "r": 14,
+    "id": 391827826,
+    "team": "A",
+    "tile": [
+     22,
+     7
+    ],
+    "d_own": 3,
+    "d_enemy": 14,
+    "enemy_line_nb": 0,
+    "own_line_nb": 0,
+    "cls": "home",
+    "died": null,
+    "heals": 0,
+    "heal_rounds": [],
+    "dmg": 0,
+    "dmg_rounds": []
+   }
+  ],
+  "corners": {
+   "O": [],
+   "F": []
+  },
+  "deaths": {
+   "A": {},
+   "B": {
+    "turret": 1
+   }
+  },
+  "death_rows": [
+   [
+    34,
+    "B",
+    "turret",
+    22,
+    3,
+    18,
+    3
+   ]
+  ],
+  "acts": {
+   "0": {
+    "build_action": 9
+   },
+   "10": {
+    "build_action": 6
+   },
+   "20": {
+    "build_action": 9
+   },
+   "30": {
+    "build_action": 8
+   },
+   "40": {
+    "build_action": 9
+   },
+   "50": {
+    "build_action": 8
+   },
+   "60": {
+    "build_action": 5
+   },
+   "70": {
+    "build_action": 5
+   },
+   "80": {
+    "build_action": 2
+   },
+   "100": {
+    "build_action": 3
+   }
+  },
+  "rebuilds": [],
+  "turrets": [
+   [
+    1,
+    "B",
+    "launcher",
+    17,
+    22,
+    18
+   ],
+   [
+    3,
+    "B",
+    "launcher",
+    21,
+    18,
+    14
+   ],
+   [
+    9,
+    "B",
+    "sentinel",
+    22,
+    8,
+    4
+   ],
+   [
+    11,
+    "B",
+    "sentinel",
+    23,
+    8,
+    4
+   ],
+   [
+    25,
+    "B",
+    "sentinel",
+    24,
+    3,
+    5
+   ],
+   [
+    26,
+    "A",
+    "gunner",
+    21,
+    3,
+    18
+   ],
+   [
+    80,
+    "B",
+    "sentinel",
+    19,
+    9,
+    5
+   ],
+   [
+    82,
+    "B",
+    "sentinel",
+    18,
+    9,
+    5
+   ],
+   [
+    99,
+    "B",
+    "sentinel",
+    24,
+    3,
+    5
+   ],
+   [
+    104,
+    "B",
+    "sentinel",
+    22,
+    3,
+    3
+   ]
+  ],
+  "first_fire": {
+   "A": 27,
+   "B": 81
+  },
+  "stock60": {
+   "A": 46,
+   "B": 54
+  },
+  "stock140": {
+   "A": 62,
+   "B": 70
+  },
+  "first_core_dmg": {
+   "A": 81,
+   "B": null
+  },
+  "conn": {
+   "first_pos": 9,
+   "last_pos": 104,
+   "zero_from": 105,
+   "max_r150": 6,
+   "per_round_r0_150": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    0
+   ]
+  },
+  "places": {
+   "A": {
+    "builder_bot": 6,
+    "conveyor": 55,
+    "harvester": 6,
+    "spike": 2,
+    "gunner": 1
+   },
+   "B": {
+    "builder_bot": 4,
+    "launcher": 2,
+    "conveyor": 20,
+    "barrier": 3,
+    "sentinel": 7,
+    "harvester": 5,
+    "mine": 2
+   }
+  },
+  "places_r100": {
+   "A": {
+    "builder_bot": 6,
+    "conveyor": 53,
+    "harvester": 6,
+    "spike": 2,
+    "gunner": 1
+   },
+   "B": {
+    "builder_bot": 4,
+    "launcher": 2,
+    "conveyor": 20,
+    "barrier": 3,
+    "sentinel": 6,
+    "harvester": 5,
+    "mine": 2
+   }
+  },
+  "series": [
+   {
+    "r": 0,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 470,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 1,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 5,
+    "F": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 335,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 0,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 324,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 1,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 10,
+    "F": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 250,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 4,
+     "spk": 1,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 0,
+     "ti_col": 0,
+     "ti": 278,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 1,
+     "gun": 0,
+     "sen": 1,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 15,
+    "F": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 224,
+     "volt": 0,
+     "ammo": 20,
+     "stock": 10,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 0,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 184,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 1,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 20,
+    "F": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 0,
+     "ti": 210,
+     "volt": 10,
+     "ammo": 40,
+     "stock": 30,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 1,
+     "harv": 1,
+     "ti_col": 10,
+     "ti": 186,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 0,
+     "bar": 1,
+     "gun": 0,
+     "sen": 1,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 25,
+    "F": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 10,
+     "ti": 169,
+     "volt": 0,
+     "ammo": 80,
+     "stock": 40,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 2,
+     "ti_col": 20,
+     "ti": 90,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 1,
+     "bar": 1,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 30,
+    "F": {
+     "conn": 3,
+     "harv": 3,
+     "ti_col": 20,
+     "ti": 74,
+     "volt": 10,
+     "ammo": 64,
+     "stock": 42,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 3,
+     "ti_col": 50,
+     "ti": 81,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 3,
+     "spk": 0,
+     "mine": 1,
+     "bar": 1,
+     "gun": 0,
+     "sen": 1,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 35,
+    "F": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 30,
+     "ti": 32,
+     "volt": 0,
+     "ammo": 84,
+     "stock": 42,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 2,
+     "harv": 4,
+     "ti_col": 80,
+     "ti": 81,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 2,
+     "spk": 0,
+     "mine": 1,
+     "bar": 1,
+     "gun": 0,
+     "sen": 1,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 40,
+    "F": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 70,
+     "ti": 54,
+     "volt": 0,
+     "ammo": 88,
+     "stock": 44,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 4,
+     "ti_col": 100,
+     "ti": 81,
+     "volt": 0,
+     "ammo": 0,
+     "stock": 0,
+     "bld": 2,
+     "spk": 0,
+     "mine": 1,
+     "bar": 1,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 45,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 110,
+     "ti": 27,
+     "volt": 0,
+     "ammo": 108,
+     "stock": 54,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 4,
+     "harv": 5,
+     "ti_col": 140,
+     "ti": 78,
+     "volt": 10,
+     "ammo": 20,
+     "stock": 20,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 1,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 50,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 140,
+     "ti": 27,
+     "volt": 0,
+     "ammo": 168,
+     "stock": 84,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 190,
+     "ti": 128,
+     "volt": 10,
+     "ammo": 60,
+     "stock": 40,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 2,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 55,
+    "F": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 180,
+     "ti": 63,
+     "volt": 10,
+     "ammo": 208,
+     "stock": 114,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 230,
+     "ti": 178,
+     "volt": 0,
+     "ammo": 120,
+     "stock": 60,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 60,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 220,
+     "ti": 24,
+     "volt": 0,
+     "ammo": 268,
+     "stock": 134,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 260,
+     "ti": 218,
+     "volt": 0,
+     "ammo": 160,
+     "stock": 80,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 65,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 260,
+     "ti": 50,
+     "volt": 0,
+     "ammo": 308,
+     "stock": 154,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 300,
+     "ti": 263,
+     "volt": 10,
+     "ammo": 200,
+     "stock": 110,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 70,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 290,
+     "ti": 74,
+     "volt": 10,
+     "ammo": 348,
+     "stock": 184,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 340,
+     "ti": 313,
+     "volt": 10,
+     "ammo": 260,
+     "stock": 140,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 75,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 330,
+     "ti": 118,
+     "volt": 10,
+     "ammo": 408,
+     "stock": 214,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 380,
+     "ti": 373,
+     "volt": 0,
+     "ammo": 320,
+     "stock": 160,
+     "bld": 2,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 0,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 80,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 370,
+     "ti": 143,
+     "volt": 10,
+     "ammo": 448,
+     "stock": 234,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 500
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 410,
+     "ti": 287,
+     "volt": 0,
+     "ammo": 360,
+     "stock": 180,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 1,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 85,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 430,
+     "ti": 204,
+     "volt": 0,
+     "ammo": 508,
+     "stock": 254,
+     "bld": 4,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 410
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 450,
+     "ti": 265,
+     "volt": 10,
+     "ammo": 350,
+     "stock": 185,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 90,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 470,
+     "ti": 164,
+     "volt": 10,
+     "ammo": 548,
+     "stock": 284,
+     "bld": 5,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 338
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 490,
+     "ti": 315,
+     "volt": 10,
+     "ammo": 370,
+     "stock": 195,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 95,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 530,
+     "ti": 244,
+     "volt": 0,
+     "ammo": 608,
+     "stock": 304,
+     "bld": 5,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 230
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 530,
+     "ti": 375,
+     "volt": 0,
+     "ammo": 370,
+     "stock": 185,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 2,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 100,
+    "F": {
+     "conn": 6,
+     "harv": 6,
+     "ti_col": 570,
+     "ti": 188,
+     "volt": 10,
+     "ammo": 640,
+     "stock": 330,
+     "bld": 6,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 140
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 560,
+     "ti": 337,
+     "volt": 0,
+     "ammo": 360,
+     "stock": 180,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 3,
+     "core_hp": 500
+    }
+   },
+   {
+    "r": 105,
+    "F": {
+     "conn": 0,
+     "harv": 6,
+     "ti_col": 610,
+     "ti": 218,
+     "volt": 0,
+     "ammo": 680,
+     "stock": 340,
+     "bld": 6,
+     "spk": 2,
+     "mine": 0,
+     "bar": 0,
+     "gun": 1,
+     "sen": 0,
+     "core_hp": 0
+    },
+    "O": {
+     "conn": 5,
+     "harv": 5,
+     "ti_col": 600,
+     "ti": 303,
+     "volt": 10,
+     "ammo": 320,
+     "stock": 170,
+     "bld": 3,
+     "spk": 0,
+     "mine": 2,
+     "bar": 3,
+     "gun": 0,
+     "sen": 4,
+     "core_hp": 500
+    }
+   }
+  ]
+ }
+]

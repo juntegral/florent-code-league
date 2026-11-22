@@ -1,0 +1,90 @@
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/store.py 3
+game 3 senja
+r0 {"alarm": 0, "phase": 0, "hurt": 0, "home_cls": 0, "resp": 7, "sq_mask": 0, "arrived": 0, "built": 0, "fire": 0, "alert": null, "eturret": null}
+r10 {"alarm": 1, "eturret": [22, 8, 1]}
+r11 {"eturret": null}
+r12 {"eturret": [22, 8, 1]}
+r13 {"eturret": null}
+r14 {"eturret": [23, 8, 1]}
+r15 {"eturret": null}
+r16 {"eturret": [22, 8, 1]}
+r17 {"eturret": null}
+r18 {"eturret": [23, 8, 1]}
+r19 {"eturret": null}
+r20 {"eturret": [23, 8, 1]}
+r21 {"eturret": null}
+r22 {"eturret": [23, 8, 1]}
+r23 {"eturret": null}
+r24 {"eturret": [23, 8, 1]}
+r25 {"eturret": null}
+r26 {"eturret": [24, 3, 1]}
+r27 {"eturret": null}
+r28 {"eturret": [24, 3, 1]}
+r29 {"eturret": null}
+r30 {"eturret": [24, 3, 1]}
+r31 {"eturret": null}
+r32 {"eturret": [24, 3, 1]}
+r33 {"eturret": null}
+r34 {"eturret": [24, 3, 1]}
+r35 {"eturret": null}
+r36 {"eturret": [24, 3, 1]}
+r37 {"eturret": null}
+r38 {"eturret": [24, 3, 1]}
+r39 {"eturret": null}
+r58 {"alarm": 0}
+r82 {"alarm": 1, "hurt": 1, "eturret": [19, 9, 1]}
+r84 {"eturret": [18, 9, 1]}
+r86 {"phase": 1, "sq_mask": 7, "eturret": [19, 9, 1]}
+r88 {"eturret": [18, 9, 1]}
+r90 {"eturret": [19, 9, 1]}
+r92 {"eturret": [18, 9, 1]}
+r94 {"eturret": [19, 9, 1]}
+r96 {"eturret": [18, 9, 1]}
+r98 {"arrived": 1, "eturret": [19, 9, 1]}
+r100 {"eturret": [24, 3, 1]}
+r102 {"eturret": [18, 9, 1]}
+r104 {"eturret": [19, 9, 1]}
+r105 {"eturret": [18, 9, 1]}
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/store.py 2
+game 2 heimaey
+r0 {"alarm": 0, "phase": 0, "hurt": 0, "home_cls": 0, "resp": 7, "sq_mask": 0, "arrived": 0, "built": 0, "fire": 0, "alert": null, "eturret": null}
+r15 {"home_cls": 1}
+r20 {"home_cls": 2}
+r85 {"home_cls": 1}
+r90 {"home_cls": 2}
+r191 {"alarm": 1}
+r192 {"hurt": 1, "eturret": [7, 3, 1]}
+r199 {"eturret": [7, 5, 1]}
+r200 {"eturret": [7, 3, 1]}
+r202 {"eturret": [7, 5, 1]}
+r204 {"eturret": [7, 3, 1]}
+r206 {"eturret": [7, 5, 1]}
+r208 {"eturret": [7, 3, 1]}
+r209 {"eturret": [8, 5, 1]}
+r210 {"eturret": [7, 3, 1]}
+r212 {"eturret": [7, 5, 1]}
+r214 {"eturret": [8, 5, 1]}
+r216 {"eturret": [7, 3, 1]}
+r218 {"eturret": [7, 5, 1]}
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/store.py 1
+game 1 hallands
+r0 {"alarm": 0, "phase": 0, "hurt": 0, "home_cls": 0, "resp": 7, "sq_mask": 0, "arrived": 0, "built": 0, "fire": 0, "alert": null, "eturret": null}
+r103 {"home_cls": 1, "alert": [7, 4]}
+r104 {"alert": [8, 2]}
+r105 {"alert": [7, 2]}
+r106 {"alert": [7, 4]}
+r107 {"home_cls": 2, "alert": null}
+r216 {"alert": [7, 2]}
+r220 {"alert": [8, 2]}
+r224 {"alert": null}
+r226 {"alarm": 1, "eturret": [6, 6, 1]}
+r227 {"hurt": 1}
+r240 {"eturret": [2, 5, 1]}
+r242 {"eturret": [6, 6, 1]}
+r244 {"eturret": [2, 5, 1]}
+r246 {"eturret": [6, 6, 1]}
+r247 {"eturret": [1, 4, 1]}
+r248 {"eturret": [2, 5, 1]}
+r250 {"eturret": [6, 6, 1]}
+r252 {"eturret": [1, 4, 1]}
+r254 {"eturret": [2, 5, 1]}

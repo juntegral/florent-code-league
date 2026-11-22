@@ -1,0 +1,483 @@
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 3 0 35
+game 3 senja cores {'A': (18, 3), 'B': (18, 21)}
+r0 A ti470 am0 vo0 | B ti470 am0 vo0 :: spawn A (17,5); spawn B (17,21)
+   bots A [(17, 5, 1, 16)]
+   bots B [(17, 21, 17, 1)]
+r1 A ti430 am0 vo0 | B ti406 am0 vo0 :: spawn A (17,4); spawn B (18,20); build_action A (17,5)->(18,5); place A conveyor (18,5) dA1 dB16; build_action B (17,21)->(17,22); place B launcher (17,22) dA18 dB1
+r2 A ti388 am0 vo0 | B ti356 am0 vo0 :: spawn A (18,5); spawn B (18,23); build_action B (18,20)->(19,20); place B conveyor (19,20) dA16 dB1; remove B launcher (17,22) dA18 dB1
+r3 A ti345 am0 vo0 | B ti329 am0 vo0 :: spawn A (17,4); build_action B (20,18)->(21,18); place B launcher (21,18) dA14 dB3; build_action B (18,20)->(17,20); place B barrier (17,20) dA16 dB1; build_action A (18,5)->(19,5); place A conveyor (19,5) dA1 dB16
+r4 A ti345 am0 vo0 | B ti329 am0 vo0 :: 
+r5 A ti335 am0 vo0 | B ti324 am0 vo0 :: build_action A (17,6)->(17,5); place A conveyor (17,5) dA1 dB16; build_action A (19,5)->(19,6); place A conveyor (19,6) dA2 dB15; build_action B (20,23)->(20,22); place B conveyor (20,22) dA18 dB1
+   bots A [(17, 2, 1, 19), (17, 6, 2, 15), (19, 2, 1, 19), (19, 5, 1, 16)]
+   bots B [(17, 19, 15, 2), (20, 23, 19, 1), (22, 12, 8, 9)]
+r6 A ti335 am0 vo0 | B ti324 am0 vo0 :: 
+r7 A ti330 am0 vo0 | B ti334 am0 vo0 :: build_action A (17,5)->(16,5); place A conveyor (16,5) dA2 dB16; build_action A (20,2)->(20,3); place A conveyor (20,3) dA1 dB18; build_action A (19,6)->(19,7); place A conveyor (19,7) dA3 dB14
+r8 A ti330 am0 vo0 | B ti334 am0 vo0 :: 
+r9 A ti288 am0 vo0 | B ti278 am0 vo0 :: build_action A (16,5)->(15,5); place A harvester (15,5) dA3 dB16; build_action B (22,9)->(22,8); place B sentinel (22,8) dA4 dB13; build_action A (20,1)->(20,2); place A conveyor (20,2) dA1 dB19; build_action B (19,23)->(18,23); place B conveyor (18,23) dA19 dB1
+r10 A ti250 am0 vo0 | B ti278 am0 vo0 :: build_action A (20,7)->(21,7); place A spike (21,7) dA3 dB14
+   bots A [(16, 5, 2, 16), (17, 5, 1, 16), (20, 0, 3, 21), (20, 7, 3, 14)]
+   bots B [(19, 24, 20, 2), (20, 19, 15, 2), (23, 9, 5, 12)]
+r11 A ti260 am0 vo0 | B ti230 am0 vo0 :: build_action B (23,9)->(23,8); place B sentinel (23,8) dA4 dB13; fire A spike@(21,7)
+r12 A ti260 am0 vo10 | B ti224 am0 vo0 :: build_action B (20,24)->(21,24); place B conveyor (21,24) dA20 dB2
+r13 A ti260 am20 vo0 | B ti223 am0 vo0 :: heal B (22,9)->(22,8)
+r14 A ti214 am20 vo0 | B ti180 am0 vo0 :: build_action A (17,6)->(16,6); place A conveyor (16,6) dA2 dB15; build_action A (22,6)->(22,7); place A spike (22,7) dA3 dB14; build_action B (21,24)->(22,24); place B harvester (22,24) dA20 dB3
+r15 A ti224 am20 vo0 | B ti184 am0 vo0 :: build_action B (21,24)->(21,23); place B conveyor (21,23) dA19 dB2; fire A spike@(21,7); fire A spike@(22,7)
+   bots A [(16, 6, 2, 15), (18, 6, 2, 15), (20, 3, 1, 18), (21, 6, 2, 15)]
+   bots B [(21, 24, 20, 2), (23, 10, 6, 11), (25, 19, 15, 6)]
+r16 A ti224 am20 vo10 | B ti184 am0 vo0 :: 
+r17 A ti212 am40 vo0 | B ti178 am0 vo0 :: build_action A (20,2)->(20,1); place A conveyor (20,1) dA2 dB20; build_action A (20,6)->(20,7); place A conveyor (20,7) dA3 dB14; build_action B (21,23)->(21,22); place B conveyor (21,22) dA18 dB2
+r18 A ti212 am40 vo0 | B ti172 am0 vo0 :: build_action B (21,23)->(22,23); place B conveyor (22,23) dA19 dB3
+r19 A ti216 am40 vo0 | B ti192 am0 vo0 :: build_action A (21,2)->(21,1); place A conveyor (21,1) dA2 dB20; fire A spike@(21,7); remove B sentinel (22,8) dA4 dB13; fire A spike@(22,7)
+r20 A ti210 am40 vo10 | B ti186 am0 vo0 :: build_action A (19,6)->(20,6); place A conveyor (20,6) dA2 dB15; build_action B (22,23)->(23,23); place B conveyor (23,23) dA19 dB4
+   bots A [(16, 4, 2, 17), (18, 6, 2, 15), (19, 6, 2, 15), (22, 2, 3, 19)]
+   bots B [(22, 23, 19, 3), (25, 7, 6, 14), (25, 14, 10, 7)]
+r21 A ti167 am60 vo0 | B ti174 am0 vo0 :: build_action A (22,2)->(22,1); place A harvester (22,1) dA3 dB20; build_action B (25,14)->(25,13); place B mine (25,13) dA9 dB8
+r22 A ti161 am60 vo0 | B ti143 am0 vo0 :: build_action A (20,6)->(21,6); place A conveyor (21,6) dA2 dB15; build_action B (23,23)->(23,24); place B harvester (23,24) dA20 dB4
+r23 A ti171 am60 vo0 | B ti153 am0 vo0 :: fire A spike@(22,7)
+r24 A ti165 am60 vo10 | B ti153 am0 vo0 :: build_action A (21,6)->(22,6); place A conveyor (22,6) dA3 dB15
+r25 A ti169 am80 vo0 | B ti90 am0 vo0 :: build_action A (14,6)->(15,6); place A conveyor (15,6) dA3 dB15; build_action B (25,3)->(24,3); place B sentinel (24,3) dA5 dB18
+   bots A [(14, 6, 4, 15), (21, 2, 2, 19), (21, 4, 2, 17), (21, 6, 2, 15)]
+   bots B [(21, 22, 18, 2), (25, 3, 6, 18), (25, 18, 14, 6)]
+r26 A ti124 am80 vo0 | B ti100 am0 vo0 :: build_action A (21,2)->(21,3); place A gunner (21,3) dA2 dB18
+r27 A ti127 am76 vo0 | B ti120 am0 vo0 :: build_action A (22,6)->(23,6); place A conveyor (23,6) dA4 dB15; fire A spike@(22,7); remove B sentinel (23,8) dA4 dB13; fire A gunner (21,3)->(24,3)
+r28 A ti120 am72 vo0 | B ti114 am0 vo0 :: build_action A (20,2)->(21,2); place A conveyor (21,2) dA2 dB19; build_action B (24,19)->(23,19); place B conveyor (23,19) dA15 dB4; fire A gunner (21,3)->(24,3)
+r29 A ti81 am68 vo0 | B ti114 am0 vo0 :: build_action A (23,6)->(23,7); place A harvester (23,7) dA4 dB14; fire A gunner (21,3)->(23,3)
+r30 A ti74 am64 vo10 | B ti81 am0 vo0 :: heal B (23,3)->(24,3); build_action A (21,2)->(22,2); place A conveyor (22,2) dA3 dB19; build_action B (24,18)->(23,18); place B harvester (23,18) dA14 dB4; fire A gunner (21,3)->(23,3)
+   bots A [(17, 6, 2, 15), (20, 3, 1, 18), (21, 2, 2, 19), (23, 6, 4, 15)]
+   bots B [(18, 20, 16, 1), (23, 3, 4, 18), (24, 18, 14, 5)]
+r31 A ti84 am80 vo0 | B ti101 am0 vo0 :: fire A gunner (21,3)->(22,3)
+r32 A ti77 am76 vo10 | B ti101 am0 vo0 :: build_action A (22,2)->(23,2); place A conveyor (23,2) dA4 dB19; fire A gunner (21,3)->(22,3)
+r33 A ti87 am92 vo0 | B ti95 am0 vo0 :: build_action B (23,19)->(23,20); place B conveyor (23,20) dA16 dB4; fire A gunner (21,3)->(23,3)
+r34 A ti36 am88 vo0 | B ti105 am0 vo0 :: build_action A (23,2)->(23,1); place A harvester (23,1) dA4 dB20; remove B builder_bot (22,3) dA3 dB18; fire A gunner (21,3)->(22,3)
+r35 A ti32 am84 vo0 | B ti81 am0 vo0 :: build_action A (15,6)->(14,6); place A conveyor (14,6) dA4 dB15; build_action B (23,20)->(22,20); place B conveyor (22,20) dA16 dB3; build_action A (23,6)->(24,6); place A conveyor (24,6) dA5 dB15; build_action B (16,20)->(15,20); place B harvester (15,20) dA16 dB3; fire A gunner (21,3)->(24,3)
+   bots A [(15, 6, 3, 15), (22, 2, 3, 19), (23, 2, 4, 19), (23, 6, 4, 15)]
+   bots B [(16, 20, 16, 2), (23, 20, 16, 4)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 3 60 105
+game 3 senja cores {'A': (18, 3), 'B': (18, 21)}
+r60 A ti24 am268 vo0 | B ti218 am160 vo0 :: build_action A (23,8)->(22,8); place A harvester (22,8) dA4 dB13
+   bots A [(1, 6, 17, 17), (15, 3, 3, 18), (17, 3, 1, 18), (23, 8, 4, 13)]
+   bots B [(17, 23, 19, 1), (21, 23, 19, 2)]
+r61 A ti26 am268 vo0 | B ti223 am160 vo10 :: build_action A (15,3)->(14,3); place A conveyor (14,3) dA4 dB18; build_action B (17,23)->(17,22); place B conveyor (17,22) dA18 dB1
+r62 A ti26 am268 vo10 | B ti233 am180 vo10 :: 
+r63 A ti38 am288 vo10 | B ti253 am200 vo0 :: build_action A (14,3)->(13,3); place A conveyor (13,3) dA5 dB18
+r64 A ti48 am308 vo0 | B ti253 am200 vo0 :: 
+r65 A ti50 am308 vo0 | B ti263 am200 vo10 :: build_action A (13,3)->(12,3); place A conveyor (12,3) dA6 dB18
+   bots A [(5, 7, 13, 14), (13, 3, 5, 18), (14, 3, 4, 18), (21, 10, 6, 11)]
+   bots B [(20, 24, 20, 2), (22, 19, 15, 3)]
+r66 A ti50 am308 vo10 | B ti273 am220 vo10 :: 
+r67 A ti62 am328 vo10 | B ti293 am240 vo0 :: build_action A (12,3)->(11,3); place A conveyor (11,3) dA7 dB18
+r68 A ti72 am348 vo0 | B ti293 am240 vo0 :: 
+r69 A ti82 am348 vo0 | B ti303 am240 vo10 :: 
+r70 A ti74 am348 vo10 | B ti313 am260 vo10 :: build_action A (11,3)->(10,3); place A conveyor (10,3) dA8 dB18
+   bots A [(9, 6, 9, 15), (11, 3, 7, 18), (12, 3, 6, 18), (18, 10, 6, 11)]
+   bots B [(21, 24, 20, 2), (22, 14, 10, 7)]
+r71 A ti94 am368 vo10 | B ti333 am280 vo0 :: 
+r72 A ti96 am388 vo0 | B ti333 am280 vo0 :: build_action A (10,3)->(9,3); place A conveyor (9,3) dA9 dB18
+r73 A ti106 am388 vo0 | B ti343 am280 vo10 :: 
+r74 A ti98 am388 vo10 | B ti353 am300 vo10 :: build_action A (9,3)->(8,3); place A conveyor (8,3) dA10 dB18
+r75 A ti118 am408 vo10 | B ti373 am320 vo0 :: 
+   bots A [(8, 3, 10, 18), (9, 3, 9, 18), (14, 6, 4, 15), (23, 10, 6, 11)]
+   bots B [(22, 11, 7, 10), (22, 20, 16, 3)]
+r76 A ti120 am428 vo0 | B ti313 am320 vo0 :: spawn B (17,21); build_action A (8,3)->(7,3); place A conveyor (7,3) dA11 dB18
+r77 A ti130 am428 vo0 | B ti323 am320 vo10 :: 
+r78 A ti122 am428 vo10 | B ti333 am340 vo10 :: build_action A (7,3)->(7,4); place A conveyor (7,4) dA11 dB17
+r79 A ti152 am448 vo0 | B ti353 am360 vo0 :: 
+r80 A ti143 am448 vo10 | B ti287 am360 vo0 :: build_action A (7,4)->(7,5); place A conveyor (7,5) dA11 dB16; build_action B (19,10)->(19,9); place B sentinel (19,9) dA5 dB12
+   bots A [(7, 3, 11, 18), (7, 4, 11, 17), (9, 6, 9, 15), (25, 7, 6, 14)]
+   bots B [(18, 23, 19, 1), (19, 10, 6, 11), (21, 22, 18, 2)]
+r81 A ti163 am468 vo0 | B ti297 am350 vo10 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp482
+r82 A ti154 am468 vo10 | B ti235 am370 vo10 :: build_action A (8,6)->(7,6); place A conveyor (7,6) dA11 dB15; build_action B (18,10)->(18,9); place B sentinel (18,9) dA5 dB12
+r83 A ti184 am488 vo0 | B ti255 am370 vo0 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp464; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp446
+r84 A ti184 am488 vo10 | B ti255 am370 vo0 :: 
+r85 A ti204 am508 vo0 | B ti265 am350 vo10 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp428; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp410
+   bots A [(9, 6, 9, 15), (10, 6, 8, 15), (10, 7, 8, 14), (25, 8, 6, 13)]
+   bots B [(18, 23, 19, 1), (21, 10, 6, 11), (22, 18, 14, 3)]
+r86 A ti114 am508 vo10 | B ti275 am370 vo10 :: spawn A (17,5)
+r87 A ti144 am528 vo0 | B ti295 am370 vo0 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp392; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp374
+r88 A ti144 am528 vo10 | B ti295 am370 vo0 :: 
+r89 A ti164 am548 vo0 | B ti305 am350 vo10 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp356; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp338
+r90 A ti164 am548 vo10 | B ti315 am370 vo10 :: 
+   bots A [(10, 10, 8, 11), (11, 10, 7, 11), (12, 10, 6, 11), (15, 7, 3, 14), (23, 11, 7, 10)]
+   bots B [(18, 23, 19, 1), (22, 15, 11, 6), (25, 11, 7, 10)]
+r91 A ti194 am568 vo0 | B ti335 am370 vo0 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp320; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp302
+r92 A ti194 am568 vo10 | B ti335 am370 vo0 :: 
+r93 A ti214 am588 vo0 | B ti345 am350 vo10 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp284; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp266
+r94 A ti214 am588 vo10 | B ti355 am370 vo10 :: 
+r95 A ti244 am608 vo0 | B ti375 am370 vo0 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp248; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp230
+   bots A [(10, 11, 8, 10), (11, 8, 7, 13), (11, 10, 7, 11), (14, 10, 6, 11), (22, 14, 10, 7)]
+   bots B [(18, 23, 19, 1), (22, 15, 11, 6), (25, 6, 6, 15)]
+r96 A ti148 am608 vo10 | B ti375 am370 vo0 :: spawn A (17,5)
+r97 A ti168 am628 vo0 | B ti385 am350 vo10 :: fire B sentinel (19,9)->(19,4); core_dmg A -18 hp212; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp194
+r98 A ti168 am628 vo10 | B ti395 am370 vo10 :: 
+r99 A ti198 am644 vo0 | B ti337 am370 vo0 :: build_action B (25,3)->(24,3); place B sentinel (24,3) dA5 dB18; fire A gunner (21,3)->(24,3); fire B sentinel (19,9)->(19,4); core_dmg A -18 hp176; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp158
+r100 A ti188 am640 vo10 | B ti337 am360 vo0 :: build_action A (8,7)->(8,6); place A conveyor (8,6) dA10 dB15; fire A gunner (21,3)->(24,3); fire B sentinel (24,3)->(19,3); core_dmg A -18 hp140
+   bots A [(6, 10, 12, 12), (8, 7, 10, 14), (10, 11, 8, 10), (13, 11, 7, 10), (15, 7, 3, 14), (22, 14, 10, 7)]
+   bots B [(18, 23, 19, 1), (22, 15, 11, 6), (25, 2, 6, 19)]
+r101 A ti208 am656 vo0 | B ti347 am340 vo10 :: fire A gunner (21,3)->(24,3); fire B sentinel (19,9)->(19,4); core_dmg A -18 hp122; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp104
+r102 A ti198 am652 vo10 | B ti357 am350 vo10 :: build_action A (9,7)->(9,6); place A conveyor (9,6) dA9 dB15; fire A gunner (21,3)->(24,3); fire B sentinel (24,3)->(19,3); core_dmg A -18 hp86
+r103 A ti228 am668 vo0 | B ti377 am350 vo0 :: fire A gunner (21,3)->(23,3); fire B sentinel (19,9)->(19,4); core_dmg A -18 hp68; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp50
+r104 A ti218 am664 vo10 | B ti293 am340 vo0 :: build_action B (23,3)->(22,3); place B sentinel (22,3) dA3 dB18; build_action A (10,7)->(10,6); place A conveyor (10,6) dA8 dB15; fire A gunner (21,3)->(22,3); fire B sentinel (24,3)->(19,3); core_dmg A -18 hp32
+r105 A ti218 am680 vo0 | B ti303 am320 vo10 :: fire A gunner (21,3)->(22,3); fire B sentinel (19,9)->(19,4); core_dmg A -18 hp14; fire B sentinel (18,9)->(18,4); core_dmg A -18 hp-4; remove A core (18,3) dA0 dB18
+   bots A [(7, 11, 11, 11), (10, 9, 8, 12), (10, 10, 8, 11), (11, 7, 7, 14), (15, 11, 7, 10), (22, 14, 10, 7)]
+   bots B [(18, 23, 19, 1), (22, 15, 11, 6), (23, 2, 4, 19)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 2 0 30
+game 2 heimaey cores {'A': (3, 5), 'B': (21, 13)}
+r0 A ti470 am0 vo0 | B ti470 am0 vo0 :: spawn A (5,4); spawn B (21,12)
+   bots A [(5, 4, 1, 16)]
+   bots B [(21, 12, 17, 1)]
+r1 A ti430 am0 vo0 | B ti406 am0 vo0 :: spawn A (2,7); spawn B (20,13); build_action A (5,4)->(4,4); place A conveyor (4,4) dA1 dB17; build_action B (21,12)->(21,11); place B launcher (21,11) dA17 dB2
+r2 A ti384 am0 vo0 | B ti327 am0 vo0 :: spawn A (2,4); spawn B (23,13); build_action A (2,7)->(3,7); place A conveyor (3,7) dA1 dB18; build_action B (20,13)->(20,12); place B spike (20,12) dA16 dB1; remove B launcher (21,11) dA17 dB2
+r3 A ti341 am0 vo0 | B ti303 am0 vo0 :: spawn A (2,5); build_action A (5,3)->(4,3); place A conveyor (4,3) dA2 dB17; build_action B (17,8)->(16,8); place B launcher (16,8) dA12 dB5
+r4 A ti336 am0 vo0 | B ti262 am0 vo0 :: build_action A (3,7)->(3,8); place A conveyor (3,8) dA2 dB18; build_action B (20,14)->(20,15); place B spike (20,15) dA16 dB1; build_action B (23,12)->(23,13); place B conveyor (23,13) dA19 dB1; remove B launcher (16,8) dA12 dB5
+r5 A ti331 am0 vo0 | B ti252 am0 vo0 :: build_action A (5,2)->(4,2); place A conveyor (4,2) dA3 dB17; build_action B (20,14)->(20,13); place B conveyor (20,13) dA16 dB1; build_action B (23,12)->(22,12); place B conveyor (22,12) dA18 dB1
+   bots A [(1, 5, 2, 20), (2, 4, 1, 19), (3, 8, 2, 18), (5, 2, 3, 16)]
+   bots B [(10, 7, 6, 11), (20, 14, 16, 1), (23, 12, 19, 1)]
+r6 A ti326 am0 vo0 | B ti252 am0 vo0 :: build_action A (3,8)->(3,9); place A conveyor (3,9) dA3 dB18
+r7 A ti331 am0 vo0 | B ti257 am0 vo0 :: build_action A (5,1)->(5,2); place A conveyor (5,2) dA3 dB16; build_action B (23,11)->(22,11); place B conveyor (22,11) dA18 dB2
+r8 A ti326 am0 vo0 | B ti257 am0 vo0 :: build_action A (3,9)->(3,10); place A conveyor (3,10) dA4 dB18
+r9 A ti321 am0 vo0 | B ti241 am0 vo0 :: build_action A (6,1)->(6,2); place A conveyor (6,2) dA3 dB15; build_action B (8,8)->(7,8); place B mine (7,8) dA3 dB14; build_action B (22,11)->(22,10); place B conveyor (22,10) dA18 dB3
+r10 A ti316 am0 vo0 | B ti230 am0 vo0 :: build_action B (8,8)->(8,9); place B mine (8,9) dA4 dB13; build_action A (3,10)->(2,10); place A conveyor (2,10) dA4 dB19
+   bots A [(2, 8, 2, 19), (3, 2, 3, 18), (3, 10, 4, 18), (7, 1, 4, 14)]
+   bots B [(8, 8, 4, 13), (19, 10, 15, 3), (22, 10, 18, 3)]
+r11 A ti321 am0 vo0 | B ti235 am0 vo0 :: build_action A (7,1)->(7,2); place A conveyor (7,2) dA3 dB14; build_action B (22,10)->(22,9); place B conveyor (22,9) dA18 dB4
+r12 A ti316 am0 vo0 | B ti235 am0 vo0 :: build_action A (2,10)->(1,10); place A conveyor (1,10) dA4 dB20
+r13 A ti311 am0 vo0 | B ti219 am0 vo0 :: build_action A (8,1)->(8,2); place A conveyor (8,2) dA4 dB13; build_action B (19,8)->(18,8); place B mine (18,8) dA14 dB5; build_action B (22,9)->(23,9); place B conveyor (23,9) dA19 dB4
+r14 A ti273 am0 vo0 | B ti181 am0 vo0 :: build_action B (5,8)->(4,8); place B spike (4,8) dA2 dB17; build_action A (1,10)->(0,10); place A harvester (0,10) dA4 dB21
+r15 A ti244 am0 vo0 | B ti185 am0 vo0 :: build_action A (9,1)->(9,2); place A harvester (9,2) dA5 dB12; build_action B (23,9)->(24,9); place B conveyor (24,9) dA20 dB4; fire B spike@(4,8)
+   bots A [(1, 10, 4, 20), (5, 10, 4, 16), (8, 2, 4, 13), (9, 1, 5, 12)]
+   bots B [(5, 7, 1, 16), (21, 8, 17, 5), (23, 9, 19, 4)]
+r16 A ti244 am0 vo0 | B ti185 am0 vo0 :: fire B spike@(20,15)
+r17 A ti244 am0 vo0 | B ti145 am0 vo0 :: build_action B (24,9)->(25,9); place B harvester (25,9) dA21 dB4
+r18 A ti244 am0 vo0 | B ti127 am0 vo0 :: build_action B (21,10)->(21,11); place B barrier (21,11) dA17 dB2; build_action B (24,9)->(24,8); place B mine (24,8) dA20 dB5; fire B spike@(20,12)
+r19 A ti254 am0 vo0 | B ti96 am0 vo0 :: build_action B (5,4)->(5,3); place B spike (5,3) dA2 dB16; fire B spike@(4,8); remove A conveyor (3,7) dA1 dB18; remove A conveyor (3,8) dA2 dB18; remove A conveyor (3,9) dA3 dB18
+r20 A ti254 am0 vo0 | B ti83 am0 vo0 :: build_action B (24,8)->(25,8); place B mine (25,8) dA21 dB5; fire B spike@(5,3)
+   bots A [(6, 6, 2, 15), (6, 10, 4, 15), (11, 3, 7, 10), (13, 1, 9, 12)]
+   bots B [(6, 4, 2, 15), (22, 11, 18, 2), (24, 8, 20, 5)]
+r21 A ti254 am0 vo0 | B ti77 am0 vo0 :: build_action B (24,8)->(23,8); place B conveyor (23,8) dA19 dB5
+r22 A ti254 am0 vo10 | B ti77 am0 vo0 :: 
+r23 A ti264 am20 vo0 | B ti47 am0 vo0 :: build_action B (7,3)->(8,3); place B spike (8,3) dA4 dB13; build_action B (24,7)->(23,7); place B conveyor (23,7) dA19 dB6
+r24 A ti264 am20 vo0 | B ti41 am0 vo0 :: build_action B (24,12)->(24,13); place B barrier (24,13) dA20 dB2; fire B spike@(5,3); remove A conveyor (4,2) dA3 dB17; remove A conveyor (5,2) dA3 dB16; remove A conveyor (6,2) dA3 dB15; remove A conveyor (4,3) dA2 dB17; remove A conveyor (4,4) dA1 dB17; fire B spike@(8,3)
+r25 A ti264 am20 vo0 | B ti35 am0 vo0 :: build_action B (24,6)->(23,6); place B conveyor (23,6) dA19 dB7
+   bots A [(8, 7, 4, 13), (10, 5, 6, 11), (10, 7, 6, 11), (12, 3, 8, 10)]
+   bots B [(7, 5, 3, 14), (24, 6, 20, 7), (24, 11, 20, 2)]
+r26 A ti264 am20 vo0 | B ti29 am0 vo0 :: build_action B (24,11)->(23,11); place B barrier (23,11) dA19 dB2
+r27 A ti274 am20 vo0 | B ti42 am0 vo0 :: build_action B (24,5)->(23,5); place B conveyor (23,5) dA19 dB8
+r28 A ti274 am20 vo0 | B ti42 am0 vo0 :: fire B spike@(20,15); fire B spike@(8,3); remove A conveyor (7,2) dA3 dB14; remove A conveyor (8,2) dA4 dB13
+r29 A ti274 am20 vo0 | B ti35 am0 vo0 :: build_action B (24,4)->(23,4); place B conveyor (23,4) dA19 dB9
+r30 A ti274 am20 vo0 | B ti35 am0 vo0 :: fire B spike@(20,12)
+   bots A [(9, 1, 5, 12), (9, 9, 5, 12), (10, 4, 6, 11), (10, 5, 6, 11)]
+   bots B [(7, 8, 3, 14), (22, 11, 18, 2), (24, 3, 20, 10)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 2 75 130
+game 2 heimaey cores {'A': (3, 5), 'B': (21, 13)}
+r75 A ti162 am20 vo0 | B ti65 am0 vo0 :: build_action A (11,3)->(11,2); place A conveyor (11,2) dA7 dB11
+   bots A [(2, 15, 9, 19), (11, 3, 7, 10), (12, 4, 8, 9), (20, 7, 16, 6)]
+   bots B [(10, 1, 6, 12), (20, 13, 16, 1), (24, 7, 20, 6)]
+r76 A ti162 am20 vo0 | B ti75 am0 vo0 :: fire B spike@(20,15)
+r77 A ti156 am20 vo0 | B ti85 am0 vo0 :: build_action A (12,3)->(12,2); place A conveyor (12,2) dA8 dB11
+r78 A ti156 am20 vo0 | B ti31 am0 vo0 :: build_action B (10,1)->(11,1); place B spike (11,1) dA7 dB12; fire B spike@(20,12)
+r79 A ti160 am20 vo0 | B ti51 am0 vo0 :: build_action A (13,3)->(13,2); place A conveyor (13,2) dA9 dB11; fire B spike@(11,1)
+r80 A ti158 am20 vo0 | B ti61 am0 vo0 :: attack A (19,8)->(18,8)
+   bots A [(5, 17, 11, 16), (9, 5, 5, 12), (13, 2, 9, 11), (19, 8, 15, 5)]
+   bots B [(9, 2, 5, 12), (20, 14, 16, 1), (24, 8, 20, 5)]
+r81 A ti150 am20 vo0 | B ti71 am0 vo0 :: build_action A (13,2)->(13,1); place A conveyor (13,1) dA9 dB12; attack A (19,8)->(18,8); fire B spike@(8,3)
+r82 A ti148 am20 vo0 | B ti71 am0 vo0 :: remove B mine (18,8) dA14 dB5; attack A (19,8)->(18,8); fire B spike@(4,8)
+r83 A ti152 am20 vo0 | B ti91 am0 vo0 :: build_action A (13,1)->(13,0); place A conveyor (13,0) dA9 dB13; fire B spike@(11,1); remove A conveyor (10,0) dA6 dB13; remove A conveyor (11,0) dA7 dB13; remove A conveyor (11,2) dA7 dB11; remove A conveyor (12,2) dA8 dB11
+r84 A ti152 am20 vo0 | B ti45 am0 vo0 :: build_action B (9,3)->(9,4); place B spike (9,4) dA5 dB12; fire B spike@(5,3); fire B spike@(23,12)
+r85 A ti152 am20 vo10 | B ti55 am0 vo0 :: fire B spike@(9,4)
+   bots A [(9, 16, 10, 12), (12, 7, 8, 9), (13, 1, 9, 12), (16, 8, 12, 5)]
+   bots B [(9, 3, 5, 12), (20, 14, 16, 1), (22, 11, 18, 2)]
+r86 A ti152 am40 vo0 | B ti55 am0 vo0 :: 
+r87 A ti119 am40 vo0 | B ti67 am0 vo0 :: build_action B (20,13)->(20,14); place B conveyor (20,14) dA16 dB1; build_action A (13,2)->(13,3); place A gunner (13,3) dA9 dB10; fire B spike@(11,1); remove A harvester (12,0) dA8 dB13; remove A harvester (10,2) dA6 dB11
+r88 A ti119 am36 vo0 | B ti77 am0 vo0 :: fire B spike@(20,15); fire A gunner (13,3)->(11,1)
+r89 A ti119 am32 vo10 | B ti87 am0 vo0 :: fire B spike@(9,4); remove A conveyor (10,3) dA6 dB11; remove A conveyor (10,4) dA6 dB11; remove A conveyor (8,5) dA4 dB13; remove A conveyor (9,5) dA5 dB12; remove A conveyor (10,5) dA6 dB11; fire A gunner (13,3)->(11,1)
+r90 A ti119 am48 vo0 | B ti87 am0 vo0 :: fire B spike@(20,12); fire A gunner (13,3)->(11,1)
+   bots A [(7, 7, 3, 14), (12, 0, 8, 13), (13, 6, 9, 8), (14, 16, 10, 7)]
+   bots B [(7, 4, 3, 14), (19, 11, 15, 2), (22, 10, 18, 3)]
+r91 A ti129 am44 vo0 | B ti107 am0 vo0 :: fire B spike@(11,1); fire A gunner (13,3)->(11,1)
+r92 A ti129 am40 vo0 | B ti59 am0 vo0 :: build_action B (7,4)->(6,4); place B spike (6,4) dA2 dB15; fire A gunner (13,3)->(11,1)
+r93 A ti129 am36 vo0 | B ti51 am0 vo0 :: build_action B (20,10)->(20,9); place B mine (20,9) dA16 dB4; fire B spike@(8,3); remove B spike (11,1) dA7 dB12; fire A gunner (13,3)->(11,1); fire B spike@(6,4)
+r94 A ti85 am36 vo0 | B ti51 am0 vo0 :: build_action A (9,0)->(9,1); place A gunner (9,1) dA5 dB12; fire B spike@(4,8)
+r95 A ti95 am32 vo0 | B ti71 am0 vo0 :: fire B spike@(9,4); fire A gunner (9,1)->(9,4)
+   bots A [(5, 10, 4, 16), (10, 0, 6, 13), (10, 6, 6, 11), (15, 12, 11, 6)]
+   bots B [(7, 1, 4, 14), (19, 10, 15, 3), (20, 11, 16, 2)]
+r96 A ti95 am28 vo0 | B ti81 am0 vo0 :: fire B spike@(5,3); fire B spike@(23,12); fire A gunner (9,1)->(9,4)
+r97 A ti95 am24 vo0 | B ti91 am0 vo0 :: fire B spike@(6,4); remove A conveyor (5,5) dA1 dB16; remove A conveyor (6,5) dA2 dB15; remove A conveyor (7,5) dA3 dB14; fire A gunner (9,1)->(9,4)
+r98 A ti95 am20 vo0 | B ti33 am0 vo0 :: build_action B (7,1)->(6,1); place B spike (6,1) dA4 dB15; fire A gunner (9,1)->(9,4)
+r99 A ti104 am16 vo0 | B ti53 am0 vo0 :: heal A (11,4)->(11,3); mine id353438230 victim146415008 (20,9); remove B mine (20,9) dA16 dB4; remove A builder_bot (20,9) dA16 dB4; fire A gunner (9,1)->(9,4); fire B spike@(6,1)
+r100 A ti104 am12 vo0 | B ti63 am0 vo0 :: fire B spike@(20,15); remove B spike (9,4) dA5 dB12; fire A gunner (9,1)->(9,4)
+   bots A [(4, 10, 4, 17), (11, 3, 7, 10), (12, 4, 8, 9)]
+   bots B [(8, 0, 5, 13), (18, 12, 14, 3), (19, 11, 15, 2)]
+r101 A ti104 am12 vo0 | B ti73 am0 vo0 :: 
+r102 A ti104 am12 vo0 | B ti73 am0 vo0 :: fire B spike@(20,12)
+r103 A ti114 am12 vo0 | B ti93 am0 vo0 :: fire B spike@(6,1); remove A conveyor (5,0) dA5 dB16; remove A conveyor (6,0) dA5 dB15; remove A conveyor (7,0) dA5 dB14; remove A conveyor (5,1) dA4 dB16
+r104 A ti114 am12 vo0 | B ti103 am0 vo0 :: 
+r105 A ti114 am12 vo0 | B ti55 am0 vo0 :: build_action B (12,0)->(12,1); place B spike (12,1) dA8 dB12; fire B spike@(8,3)
+   bots A [(8, 5, 4, 13), (8, 11, 5, 13), (10, 1, 6, 12)]
+   bots B [(12, 0, 8, 13), (19, 14, 15, 2), (22, 11, 18, 2)]
+r106 A ti114 am12 vo0 | B ti55 am0 vo0 :: fire B spike@(4,8); fire B spike@(12,1)
+r107 A ti124 am12 vo0 | B ti66 am0 vo0 :: build_action B (22,12)->(21,12); place B conveyor (21,12) dA17 dB1
+r108 A ti124 am12 vo0 | B ti76 am0 vo0 :: fire B spike@(5,3); fire B spike@(23,12)
+r109 A ti118 am8 vo0 | B ti86 am0 vo0 :: build_action A (6,6)->(5,6); place A conveyor (5,6) dA1 dB16; fire A gunner (13,3)->(12,2)
+r110 A ti118 am8 vo0 | B ti77 am0 vo0 :: build_action B (21,16)->(21,15); place B conveyor (21,15) dA17 dB1; fire B spike@(12,1); remove A conveyor (13,0) dA9 dB13; remove A conveyor (13,1) dA9 dB12; remove A conveyor (13,2) dA9 dB11
+   bots A [(5, 6, 1, 16), (9, 5, 5, 12), (11, 13, 7, 10)]
+   bots B [(12, 3, 8, 10), (21, 10, 17, 3), (21, 16, 17, 2)]
+r111 A ti122 am8 vo0 | B ti97 am0 vo0 :: build_action A (5,6)->(5,7); place A conveyor (5,7) dA1 dB16; fire B spike@(4,8)
+r112 A ti122 am8 vo0 | B ti47 am0 vo0 :: build_action B (12,3)->(12,4); place B spike (12,4) dA8 dB9; fire B spike@(20,15); fire B spike@(6,4)
+r113 A ti122 am8 vo0 | B ti57 am0 vo0 :: fire B spike@(12,4)
+r114 A ti122 am8 vo0 | B ti57 am0 vo0 :: fire B spike@(20,12); fire B spike@(6,1)
+r115 A ti126 am8 vo0 | B ti77 am0 vo0 :: build_action A (6,8)->(5,8); place A conveyor (5,8) dA2 dB16; fire B spike@(4,8); remove A conveyor (5,7) dA1 dB16
+   bots A [(5, 6, 1, 16), (6, 8, 2, 15), (16, 13, 12, 5)]
+   bots B [(10, 4, 6, 11), (18, 14, 14, 3), (19, 13, 15, 2)]
+r116 A ti126 am8 vo0 | B ti87 am0 vo0 :: 
+r117 A ti120 am8 vo0 | B ti97 am0 vo0 :: build_action A (6,9)->(5,9); place A conveyor (5,9) dA3 dB16; fire B spike@(8,3); fire B spike@(12,4); remove A conveyor (11,3) dA7 dB10; remove A conveyor (11,4) dA7 dB10; remove A conveyor (11,5) dA7 dB10
+r118 A ti114 am8 vo0 | B ti97 am0 vo0 :: build_action A (4,7)->(3,7); place A conveyor (3,7) dA1 dB18; mine id509397794 victim982450826 (20,11); remove B mine (20,11) dA16 dB2; remove A builder_bot (20,11) dA16 dB2
+r119 A ti60 am8 vo0 | B ti117 am0 vo0 :: spawn A (3,4); build_action A (6,10)->(5,10); place A conveyor (5,10) dA4 dB16; fire B spike@(4,8); remove A conveyor (5,8) dA2 dB16; fire B spike@(12,1)
+r120 A ti54 am8 vo0 | B ti127 am0 vo0 :: build_action A (3,7)->(3,8); place A conveyor (3,8) dA2 dB18; fire B spike@(5,3); fire B spike@(23,12)
+   bots A [(2, 4, 1, 19), (3, 7, 1, 18), (5, 10, 4, 16)]
+   bots B [(10, 3, 6, 11), (19, 10, 15, 3), (21, 16, 17, 2)]
+r121 A ti48 am8 vo0 | B ti137 am0 vo0 :: build_action A (5,10)->(5,11); place A conveyor (5,11) dA5 dB16; fire B spike@(12,4); remove A gunner (13,3) dA9 dB10
+r122 A ti43 am8 vo0 | B ti137 am0 vo0 :: build_action A (3,8)->(3,9); place A conveyor (3,9) dA3 dB18
+r123 A ti48 am8 vo0 | B ti76 am0 vo0 :: build_action B (22,15)->(23,15); place B spike (23,15) dA19 dB1; build_action A (5,11)->(5,12); place A conveyor (5,12) dA6 dB16; build_action B (19,8)->(20,8); place B mine (20,8) dA16 dB5; fire B spike@(4,8); remove A conveyor (5,9) dA3 dB16
+r124 A ti38 am8 vo0 | B ti86 am0 vo0 :: build_action A (3,9)->(4,9); place A conveyor (4,9) dA3 dB17; fire B spike@(20,15); fire B spike@(6,4); build_action A (2,7)->(2,8); place A conveyor (2,8) dA2 dB19
+r125 A ti43 am4 vo0 | B ti96 am0 vo0 :: build_action A (5,12)->(5,13); place A conveyor (5,13) dA7 dB16; fire A gunner (9,1)->(9,3); fire B spike@(12,4)
+   bots A [(1, 7, 2, 20), (3, 10, 4, 18), (5, 12, 6, 16)]
+   bots B [(9, 3, 5, 12), (19, 10, 15, 3), (23, 16, 19, 2)]
+r126 A ti41 am0 vo0 | B ti96 am0 vo0 :: fire B spike@(20,12); build_action A (3,10)->(4,10); place A conveyor (4,10) dA4 dB17; fire A gunner (9,1)->(9,2); fire B spike@(6,1); build_action A (1,7)->(1,8); place A conveyor (1,8) dA2 dB20
+r127 A ti45 am0 vo0 | B ti116 am0 vo0 :: build_action A (5,13)->(5,14); place A conveyor (5,14) dA8 dB16; fire B spike@(4,8); remove A conveyor (3,7) dA1 dB18; remove A conveyor (3,8) dA2 dB18
+r128 A ti39 am0 vo0 | B ti126 am0 vo0 :: build_action A (3,11)->(4,11); place A conveyor (4,11) dA5 dB17
+r129 A ti39 am0 vo0 | B ti127 am0 vo0 :: build_action B (24,14)->(23,14); place B conveyor (23,14) dA19 dB1; fire B spike@(8,3)
+r130 A ti27 am0 vo0 | B ti127 am0 vo0 :: build_action A (3,12)->(4,12); place A conveyor (4,12) dA6 dB17; build_action A (3,7)->(4,7); place A conveyor (4,7) dA1 dB17; fire B spike@(23,15)
+   bots A [(3, 7, 1, 18), (3, 12, 6, 18), (3, 13, 7, 18)]
+   bots B [(7, 4, 3, 14), (19, 15, 15, 2), (24, 15, 20, 2)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 1 80 135
+game 1 hallands cores {'A': (1, 1), 'B': (28, 28)}
+r80 A ti215 am0 vo0 | B ti118 am0 vo0 :: 
+   bots A [(10, 11, 9, 18), (10, 12, 10, 18), (13, 4, 11, 24), (24, 19, 22, 9)]
+   bots B [(16, 22, 20, 12), (18, 24, 22, 10), (21, 6, 19, 22), (21, 24, 22, 7)]
+r81 A ti218 am0 vo0 | B ti128 am0 vo0 :: build_action A (10,11)->(10,12); place A conveyor (10,12) dA10 dB18
+r82 A ti226 am0 vo0 | B ti138 am0 vo0 :: attack A (24,20)->(24,21)
+r83 A ti237 am0 vo0 | B ti158 am0 vo0 :: attack A (24,20)->(24,21); build_action A (10,12)->(10,13); place A conveyor (10,13) dA11 dB18
+r84 A ti235 am0 vo0 | B ti178 am0 vo0 :: remove B mine (24,21) dA22 dB7; attack A (24,20)->(24,21)
+r85 A ti221 am0 vo0 | B ti188 am0 vo0 :: build_action A (12,5)->(12,6); place A conveyor (12,6) dA10 dB22; fire B spike@(27,27); build_action A (10,13)->(10,14); place A conveyor (10,14) dA12 dB18
+   bots A [(10, 13, 11, 18), (12, 5, 10, 23), (12, 10, 10, 18), (24, 21, 22, 7)]
+   bots B [(14, 23, 21, 14), (16, 6, 14, 22), (19, 20, 18, 9), (21, 23, 21, 7)]
+r86 A ti231 am0 vo0 | B ti190 am0 vo0 :: build_action B (14,23)->(13,23); place B conveyor (13,23) dA21 dB15
+r87 A ti247 am0 vo0 | B ti210 am0 vo0 :: build_action A (12,6)->(12,7); place A conveyor (12,7) dA10 dB21; build_action A (11,13)->(11,14); place A conveyor (11,14) dA12 dB17
+r88 A ti255 am0 vo0 | B ti146 am0 vo0 :: build_action B (14,22)->(13,22); place B conveyor (13,22) dA20 dB15; attack A (24,22)->(25,22); build_action B (14,6)->(13,6); place B spike (13,6) dA11 dB22
+r89 A ti248 am0 vo0 | B ti156 am0 vo0 :: build_action A (12,7)->(12,8); place A conveyor (12,8) dA10 dB20; attack A (24,22)->(25,22); build_action A (12,13)->(12,14); place A conveyor (12,14) dA12 dB16; fire B spike@(13,6)
+r90 A ti256 am0 vo0 | B ti108 am0 vo0 :: build_action B (14,21)->(13,21); place B harvester (13,21) dA19 dB15; remove B mine (25,22) dA23 dB6; attack A (24,22)->(25,22); fire B spike@(30,27)
+   bots A [(12, 8, 10, 20), (12, 14, 12, 16), (15, 10, 13, 18), (24, 22, 22, 6)]
+   bots B [(14, 4, 12, 24), (14, 21, 19, 14), (23, 21, 21, 7), (24, 20, 22, 8)]
+r91 A ti260 am0 vo0 | B ti128 am0 vo0 :: build_action A (12,8)->(12,9); place A conveyor (12,9) dA10 dB19; build_action A (12,14)->(12,15); place A conveyor (12,15) dA13 dB16; fire B spike@(27,30)
+r92 A ti270 am0 vo0 | B ti148 am0 vo0 :: 
+r93 A ti218 am0 vo0 | B ti158 am0 vo0 :: build_action A (12,9)->(13,9); place A conveyor (13,9) dA11 dB19; build_action A (13,14)->(13,15); place A harvester (13,15) dA13 dB15; fire B spike@(13,6); remove A conveyor (12,5) dA10 dB23; remove A conveyor (12,6) dA10 dB22
+r94 A ti228 am0 vo0 | B ti153 am0 vo0 :: build_action B (14,24)->(13,24); place B conveyor (13,24) dA22 dB15; build_action B (24,22)->(25,22); place B mine (25,22) dA23 dB6
+r95 A ti250 am0 vo0 | B ti173 am0 vo0 :: build_action A (13,9)->(14,9); place A conveyor (14,9) dA12 dB19
+   bots A [(13, 9, 11, 19), (14, 14, 12, 14), (19, 10, 17, 18), (26, 25, 24, 3)]
+   bots B [(11, 6, 9, 22), (13, 24, 22, 15), (23, 22, 21, 6), (25, 22, 23, 6)]
+r96 A ti252 am0 vo0 | B ti165 am0 vo0 :: build_action B (13,24)->(12,24); place B conveyor (12,24) dA22 dB16; build_action A (14,14)->(13,14); place A conveyor (13,14) dA12 dB15
+r97 A ti264 am0 vo0 | B ti175 am0 vo0 :: build_action A (14,9)->(15,9); place A conveyor (15,9) dA13 dB19; fire B spike@(27,27); fire B spike@(13,6); remove A harvester (13,5) dA11 dB23; remove A conveyor (12,7) dA10 dB21
+r98 A ti220 am0 vo0 | B ti177 am0 vo0 :: build_action B (12,24)->(11,24); place B conveyor (11,24) dA22 dB17; build_action A (14,13)->(14,14); place A harvester (14,14) dA12 dB14
+r99 A ti230 am0 vo0 | B ti207 am0 vo0 :: build_action A (15,9)->(16,9); place A conveyor (16,9) dA14 dB19; attack A (25,25)->(25,24)
+r100 A ti238 am0 vo0 | B ti128 am0 vo0 :: spawn B (28,27); build_action B (11,24)->(10,24); place B conveyor (10,24) dA22 dB18; attack A (25,25)->(25,24)
+   bots A [(15, 13, 13, 15), (16, 9, 14, 19), (24, 10, 22, 18), (25, 25, 23, 3)]
+   bots B [(8, 4, 6, 24), (11, 24, 22, 17), (20, 24, 22, 8), (28, 27, 26, 1), (29, 23, 27, 5)]
+r101 A ti191 am0 vo0 | B ti74 am0 vo0 :: build_action A (16,9)->(17,9); place A harvester (17,9) dA15 dB19; remove B mine (25,24) dA23 dB4; attack A (25,25)->(25,24); build_action B (8,4)->(8,3); place B spike (8,3) dA6 dB25
+r102 A ti201 am0 vo0 | B ti94 am0 vo0 :: fire B spike@(30,27); fire B spike@(8,3)
+r103 A ti231 am0 vo0 | B ti114 am0 vo0 :: fire B spike@(27,30)
+r104 A ti239 am0 vo0 | B ti114 am0 vo0 :: attack A (25,23)->(25,22)
+r105 A ti257 am0 vo0 | B ti124 am0 vo0 :: attack A (25,23)->(25,22)
+   bots A [(13, 9, 11, 19), (19, 14, 17, 14), (25, 23, 23, 5), (28, 11, 26, 17)]
+   bots B [(8, 8, 6, 20), (14, 24, 22, 14), (15, 24, 22, 13), (28, 24, 26, 4), (29, 26, 27, 2)]
+r106 A ti265 am0 vo0 | B ti69 am0 vo0 :: remove B mine (25,22) dA23 dB6; attack A (25,23)->(25,22); build_action B (8,8)->(8,9); place B spike (8,9) dA7 dB20; fire B spike@(8,3); remove A conveyor (7,2) dA5 dB26; remove A conveyor (8,2) dA6 dB26; remove A conveyor (9,2) dA7 dB26; remove A conveyor (9,3) dA7 dB25; remove A conveyor (7,4) dA5 dB24; remove A conveyor (8,4) dA6 dB24; remove A conveyor (9,4) dA7 dB24
+r107 A ti285 am0 vo0 | B ti99 am0 vo0 :: fire B spike@(8,9)
+r108 A ti295 am0 vo0 | B ti119 am0 vo0 :: 
+r109 A ti295 am0 vo0 | B ti129 am0 vo0 :: fire B spike@(27,27)
+r110 A ti305 am0 vo0 | B ti149 am0 vo0 :: 
+   bots A [(10, 7, 8, 21), (22, 16, 20, 12), (22, 22, 20, 6), (28, 16, 26, 12)]
+   bots B [(7, 9, 7, 21), (10, 24, 22, 18), (17, 24, 22, 11), (27, 25, 25, 3), (30, 23, 28, 5)]
+r111 A ti333 am0 vo0 | B ti159 am0 vo0 :: attack A (22,22)->(22,21); build_action B (10,24)->(9,24); place B conveyor (9,24) dA22 dB19; fire B spike@(8,3); fire B spike@(8,9); remove A conveyor (7,8) dA6 dB21; remove A conveyor (8,8) dA6 dB20; remove A conveyor (9,8) dA7 dB20
+r112 A ti323 am0 vo0 | B ti139 am0 vo0 :: build_action A (10,6)->(11,6); place A conveyor (11,6) dA9 dB22; build_action B (26,25)->(25,25); place B mine (25,25) dA23 dB3; attack A (22,22)->(22,21); fire B spike@(13,6)
+r113 A ti331 am0 vo0 | B ti91 am0 vo0 :: remove B mine (22,21) dA20 dB7; attack A (22,22)->(22,21); build_action B (10,25)->(9,25); place B harvester (9,25) dA23 dB19
+r114 A ti333 am0 vo0 | B ti81 am0 vo0 :: build_action A (11,6)->(12,6); place A conveyor (12,6) dA10 dB22; build_action B (26,26)->(25,26); place B mine (25,26) dA24 dB3; fire B spike@(30,27)
+r115 A ti353 am0 vo0 | B ti91 am0 vo0 :: build_action B (26,26)->(26,25); place B mine (26,25) dA24 dB3; fire B spike@(27,30); fire B spike@(8,9); remove A harvester (9,9) dA7 dB19
+   bots A [(10, 6, 8, 22), (22, 15, 20, 13), (22, 20, 20, 8), (28, 21, 26, 7)]
+   bots B [(6, 10, 8, 22), (10, 23, 21, 18), (20, 22, 20, 8), (26, 26, 24, 2), (30, 18, 28, 10)]
+r116 A ti363 am0 vo0 | B ti111 am0 vo0 :: fire B spike@(13,6)
+r117 A ti363 am0 vo10 | B ti62 am0 vo0 :: build_action B (6,10)->(5,10); place B spike (5,10) dA8 dB23
+r118 A ti373 am20 vo0 | B ti82 am0 vo0 :: fire B spike@(5,10)
+r119 A ti393 am20 vo0 | B ti112 am0 vo0 :: fire B spike@(8,9)
+r120 A ti395 am20 vo0 | B ti112 am0 vo0 :: build_action A (12,8)->(12,7); place A conveyor (12,7) dA10 dB21; fire B spike@(13,6); remove A conveyor (12,6) dA10 dB22
+   bots A [(12, 8, 10, 20), (20, 18, 18, 10), (22, 10, 20, 18), (24, 20, 22, 8)]
+   bots B [(6, 7, 5, 22), (10, 18, 16, 18), (20, 17, 18, 11), (27, 16, 25, 12), (27, 29, 27, 1)]
+r121 A ti405 am20 vo0 | B ti122 am0 vo0 :: fire B spike@(27,27)
+r122 A ti407 am20 vo0 | B ti132 am0 vo0 :: build_action A (13,8)->(13,7); place A conveyor (13,7) dA11 dB21; fire B spike@(5,10); remove A conveyor (6,9) dA7 dB22; remove A conveyor (6,10) dA8 dB22; remove A conveyor (5,11) dA9 dB23; remove A conveyor (6,11) dA9 dB22
+r123 A ti437 am20 vo0 | B ti162 am0 vo0 :: fire B spike@(8,3)
+r124 A ti430 am20 vo0 | B ti182 am0 vo0 :: build_action A (14,8)->(14,7); place A conveyor (14,7) dA12 dB21; fire B spike@(13,6); remove A conveyor (12,7) dA10 dB21
+r125 A ti430 am20 vo0 | B ti202 am0 vo0 :: 
+   bots A [(13, 8, 11, 20), (17, 16, 15, 12), (19, 20, 18, 9), (22, 5, 20, 23)]
+   bots B [(8, 4, 6, 24), (12, 15, 13, 16), (22, 16, 20, 12), (22, 20, 20, 8), (27, 29, 27, 1)]
+r126 A ti433 am20 vo0 | B ti151 am0 vo0 :: build_action A (13,8)->(14,8); place A conveyor (14,8) dA12 dB20; fire B spike@(30,27); build_action B (8,4)->(9,4); place B spike (9,4) dA7 dB24; fire B spike@(5,10); remove A harvester (5,9) dA7 dB23
+r127 A ti453 am20 vo0 | B ti181 am0 vo0 :: fire B spike@(27,30); fire B spike@(9,4)
+r128 A ti446 am20 vo0 | B ti181 am0 vo0 :: build_action A (14,8)->(15,8); place A conveyor (15,8) dA13 dB20; fire B spike@(13,6); remove A conveyor (13,7) dA11 dB21; remove A conveyor (14,7) dA12 dB21
+r129 A ti456 am20 vo0 | B ti191 am0 vo0 :: 
+r130 A ti459 am20 vo0 | B ti201 am0 vo0 :: build_action A (15,8)->(16,8); place A conveyor (16,8) dA14 dB20
+   bots A [(15, 8, 13, 20), (15, 13, 13, 15), (16, 18, 16, 12), (22, 8, 20, 20)]
+   bots B [(9, 7, 7, 21), (14, 12, 12, 16), (18, 15, 16, 13), (21, 24, 22, 7), (27, 29, 27, 1)]
+r131 A ti489 am20 vo0 | B ti158 am0 vo0 :: build_action B (18,15)->(17,15); place B harvester (17,15) dA15 dB13; fire B spike@(8,9); fire B spike@(9,4); remove A conveyor (10,3) dA8 dB25; remove A conveyor (10,4) dA8 dB24; remove A conveyor (10,5) dA8 dB23
+r132 A ti482 am20 vo0 | B ti167 am0 vo0 :: build_action A (16,8)->(17,8); place A conveyor (17,8) dA15 dB20; build_action B (18,15)->(18,16); place B conveyor (18,16) dA16 dB12; fire B spike@(5,10)
+r133 A ti482 am20 vo0 | B ti187 am0 vo0 :: fire B spike@(27,27)
+r134 A ti482 am20 vo0 | B ti122 am0 vo0 :: build_action B (11,8)->(11,9); place B spike (11,9) dA9 dB19; build_action B (18,14)->(18,15); place B conveyor (18,15) dA16 dB13
+r135 A ti502 am20 vo0 | B ti152 am0 vo0 :: fire B spike@(8,3); fire B spike@(9,4); remove A harvester (9,5) dA7 dB23; fire B spike@(11,9)
+   bots A [(12, 17, 15, 16), (13, 10, 11, 18), (16, 8, 14, 20), (22, 13, 20, 15)]
+   bots B [(10, 8, 8, 20), (16, 15, 14, 13), (16, 24, 22, 12), (18, 15, 16, 13), (27, 29, 27, 1)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 1 190 210
+game 1 hallands cores {'A': (1, 1), 'B': (28, 28)}
+r190 A ti409 am20 vo0 | B ti108 am140 vo0 :: remove B mine (22,26) dA24 dB6; attack A (21,26)->(22,26); fire B spike@(15,9)
+   bots A [(2, 11, 9, 26), (11, 2, 9, 26), (13, 4, 11, 24), (21, 26, 24, 7)]
+   bots B [(6, 12, 10, 22), (13, 23, 21, 15), (13, 24, 22, 15), (16, 8, 14, 20), (26, 17, 24, 11), (26, 22, 24, 6), (27, 26, 25, 2)]
+r191 A ti413 am20 vo0 | B ti128 am140 vo10 :: build_action A (11,2)->(12,2); place A conveyor (12,2) dA10 dB26; fire B spike@(8,9)
+r192 A ti407 am20 vo0 | B ti148 am160 vo0 :: build_action A (13,3)->(13,2); place A conveyor (13,2) dA11 dB26; fire B spike@(13,6); fire B spike@(5,10); fire B spike@(16,10)
+r193 A ti401 am20 vo0 | B ti168 am160 vo0 :: build_action A (12,2)->(12,3); place A conveyor (12,3) dA10 dB25; fire B spike@(27,27)
+r194 A ti387 am20 vo0 | B ti188 am160 vo0 :: build_action A (3,9)->(4,9); place A conveyor (4,9) dA7 dB24; build_action A (12,3)->(13,3); place A conveyor (13,3) dA11 dB25; fire B spike@(11,9); fire B spike@(11,13); fire B spike@(15,9); remove A conveyor (14,8) dA12 dB20; remove A conveyor (15,8) dA13 dB20; remove A conveyor (14,9) dA12 dB19
+r195 A ti397 am20 vo0 | B ti208 am160 vo10 :: fire B spike@(8,3)
+   bots A [(3, 10, 8, 25), (12, 4, 10, 24), (13, 2, 11, 26), (24, 26, 24, 4)]
+   bots B [(6, 12, 10, 22), (13, 23, 21, 15), (13, 24, 22, 15), (14, 5, 12, 23), (25, 25, 23, 3), (26, 22, 24, 6), (28, 22, 26, 6)]
+r196 A ti384 am20 vo0 | B ti228 am180 vo0 :: build_action A (3,10)->(4,10); place A conveyor (4,10) dA8 dB24; build_action A (12,4)->(13,4); place A conveyor (13,4) dA11 dB24; fire B spike@(13,6); fire B spike@(5,10); fire B spike@(9,4)
+r197 A ti381 am20 vo0 | B ti148 am180 vo0 :: heal A (12,4)->(13,4); attack A (24,25)->(25,25); build_action B (14,4)->(14,3); place B spike (14,3) dA12 dB25; fire B spike@(6,13)
+r198 A ti372 am20 vo0 | B ti168 am180 vo0 :: build_action A (13,4)->(12,4); place A conveyor (12,4) dA10 dB24; attack A (24,25)->(25,25); fire B spike@(30,27); fire B spike@(17,7); fire B spike@(14,3)
+r199 A ti380 am20 vo0 | B ti128 am180 vo10 :: remove B mine (25,25) dA23 dB3; attack A (24,25)->(25,25); fire B spike@(27,30); build_action B (26,25)->(25,25); place B mine (25,25) dA23 dB3; build_action B (23,26)->(22,26); place B mine (22,26) dA24 dB6
+r200 A ti371 am20 vo0 | B ti148 am200 vo0 :: build_action A (12,4)->(12,5); place A conveyor (12,5) dA10 dB23; attack A (24,25)->(25,25); fire B spike@(13,6); remove A harvester (13,5) dA11 dB23; fire B spike@(5,10); remove A conveyor (4,9) dA7 dB24; remove A conveyor (4,10) dA8 dB24
+   bots A [(3, 12, 10, 25), (12, 1, 10, 27), (12, 4, 10, 24), (24, 25, 23, 4)]
+   bots B [(6, 12, 10, 22), (13, 5, 11, 23), (13, 23, 21, 15), (13, 24, 22, 15), (24, 26, 24, 4), (26, 24, 24, 4), (30, 25, 28, 3)]
+r201 A ti369 am20 vo0 | B ti168 am200 vo0 :: attack A (24,25)->(25,25); fire B spike@(14,15)
+r202 A ti361 am20 vo0 | B ti158 am200 vo0 :: build_action A (4,12)->(4,11); place A conveyor (4,11) dA9 dB24; remove B mine (25,25) dA23 dB3; attack A (24,25)->(25,25); build_action B (25,24)->(25,25); place B mine (25,25) dA23 dB3; fire B spike@(14,3); remove A conveyor (13,2) dA11 dB26; remove A conveyor (13,3) dA11 dB25
+r203 A ti369 am20 vo0 | B ti178 am200 vo10 :: attack A (24,25)->(25,25); fire B spike@(8,9); fire B spike@(6,13)
+r204 A ti349 am20 vo0 | B ti198 am220 vo0 :: build_action A (5,12)->(5,11); place A conveyor (5,11) dA9 dB23; build_action A (11,6)->(12,6); place A conveyor (12,6) dA10 dB22; build_action A (12,4)->(11,4); place A conveyor (11,4) dA9 dB24; attack A (24,25)->(25,25); fire B spike@(13,6); remove A conveyor (12,5) dA10 dB23; fire B spike@(5,10); fire B spike@(16,10)
+r205 A ti346 am20 vo0 | B ti218 am220 vo0 :: heal A (5,12)->(5,11); fire B spike@(27,27); remove B mine (25,25) dA23 dB3; attack A (24,25)->(25,25); fire B spike@(15,9)
+   bots A [(5, 12, 10, 23), (11, 4, 9, 24), (12, 6, 10, 22), (24, 25, 23, 4)]
+   bots B [(6, 12, 10, 22), (13, 2, 11, 26), (13, 23, 21, 15), (13, 24, 22, 15), (24, 24, 22, 4), (26, 27, 25, 2), (28, 26, 26, 2)]
+r206 A ti334 am20 vo0 | B ti238 am220 vo0 :: build_action A (12,6)->(12,7); place A conveyor (12,7) dA10 dB21; build_action A (11,4)->(10,4); place A conveyor (10,4) dA8 dB24; fire B spike@(9,4); fire B spike@(11,9); fire B spike@(11,13); fire B spike@(14,3); remove A conveyor (13,4) dA11 dB24
+r207 A ti336 am20 vo0 | B ti258 am220 vo10 :: build_action A (5,11)->(6,11); place A conveyor (6,11) dA9 dB22; attack A (25,25)->(26,25); fire B spike@(8,3)
+r208 A ti321 am20 vo0 | B ti278 am240 vo0 :: build_action A (12,7)->(12,8); place A conveyor (12,8) dA10 dB20; build_action A (11,5)->(10,5); place A conveyor (10,5) dA8 dB23; attack A (25,25)->(26,25); fire B spike@(13,6); remove A conveyor (12,6) dA10 dB22; remove A builder_bot (12,7) dA10 dB21; fire B spike@(5,10); remove A conveyor (4,11) dA9 dB24; remove A conveyor (5,11) dA9 dB23
+r209 A ti250 am20 vo0 | B ti196 am240 vo0 :: spawn A (3,3); build_action A (6,11)->(6,10); place A conveyor (6,10) dA8 dB22; remove B mine (26,25) dA24 dB3; attack A (25,25)->(26,25); build_action B (24,26)->(23,26); place B spike (23,26) dA24 dB5; fire B spike@(6,13)
+r210 A ti258 am20 vo0 | B ti112 am240 vo0 :: attack A (25,25)->(25,24); fire B spike@(30,27); fire B spike@(9,4); remove A conveyor (10,4) dA8 dB24; fire B spike@(11,9); build_action B (12,1)->(11,1); place B spike (11,1) dA9 dB27; fire B spike@(17,7)
+   bots A [(3, 2, 1, 26), (6, 10, 8, 22), (10, 6, 8, 22), (25, 25, 23, 3)]
+   bots B [(6, 12, 10, 22), (12, 1, 10, 27), (13, 24, 22, 15), (14, 19, 17, 14), (24, 26, 24, 4), (25, 28, 26, 3), (26, 28, 26, 2)]
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/window.py 1 0 80
+game 1 hallands cores {'A': (1, 1), 'B': (28, 28)}
+r0 A ti470 am0 vo0 | B ti470 am0 vo0 :: spawn A (0,0); spawn B (28,27)
+   bots A [(0, 0, 1, 28)]
+   bots B [(28, 27, 26, 1)]
+r1 A ti434 am0 vo0 | B ti406 am0 vo0 :: spawn A (0,1); spawn B (27,28); build_action B (28,27)->(28,26); place B launcher (28,26) dA26 dB2
+r2 A ti392 am0 vo0 | B ti327 am0 vo0 :: spawn A (0,0); spawn B (29,27); build_action B (27,28)->(27,27); place B spike (27,27) dA25 dB1; remove B launcher (28,26) dA26 dB2
+r3 A ti354 am0 vo0 | B ti267 am0 vo0 :: spawn A (0,2); build_action B (24,23)->(24,22); place B launcher (24,22) dA22 dB6; build_action B (29,27)->(30,27); place B spike (30,27) dA28 dB1
+r4 A ti354 am0 vo0 | B ti223 am0 vo0 :: build_action B (27,29)->(27,30); place B spike (27,30) dA28 dB1; build_action B (29,27)->(28,27); place B conveyor (28,27) dA26 dB1; remove B launcher (24,22) dA22 dB6
+r5 A ti354 am0 vo0 | B ti218 am0 vo0 :: build_action B (27,29)->(27,28); place B conveyor (27,28) dA26 dB1
+   bots A [(0, 1, 1, 28), (0, 2, 1, 28), (1, 3, 1, 27), (5, 0, 3, 28)]
+   bots B [(20, 18, 18, 10), (27, 29, 27, 1), (29, 26, 27, 2)]
+r6 A ti354 am0 vo0 | B ti213 am0 vo0 :: build_action B (29,26)->(29,27); place B conveyor (29,27) dA27 dB1
+r7 A ti364 am0 vo0 | B ti218 am0 vo0 :: build_action B (27,28)->(27,29); place B conveyor (27,29) dA27 dB1
+r8 A ti364 am0 vo0 | B ti213 am0 vo0 :: build_action B (28,26)->(28,25); place B conveyor (28,25) dA26 dB3
+r9 A ti364 am0 vo0 | B ti213 am0 vo0 :: 
+r10 A ti364 am0 vo0 | B ti208 am0 vo0 :: build_action B (28,25)->(28,26); place B conveyor (28,26) dA26 dB2
+   bots A [(3, 3, 1, 25), (4, 3, 2, 25), (5, 2, 3, 26), (10, 0, 8, 28)]
+   bots B [(20, 13, 18, 15), (26, 26, 24, 2), (28, 25, 26, 3)]
+r11 A ti374 am0 vo0 | B ti218 am0 vo0 :: 
+r12 A ti374 am0 vo0 | B ti218 am0 vo0 :: 
+r13 A ti374 am0 vo0 | B ti213 am0 vo0 :: build_action B (28,23)->(28,22); place B conveyor (28,22) dA26 dB6; fire B spike@(27,27)
+r14 A ti374 am0 vo0 | B ti208 am0 vo0 :: build_action B (28,23)->(28,24); place B conveyor (28,24) dA26 dB4
+r15 A ti384 am0 vo0 | B ti218 am0 vo0 :: 
+   bots A [(5, 2, 3, 26), (6, 4, 4, 24), (6, 5, 4, 23), (9, 2, 7, 26)]
+   bots B [(20, 8, 18, 20), (26, 21, 24, 7), (28, 22, 26, 6)]
+r16 A ti384 am0 vo0 | B ti208 am0 vo0 :: build_action B (26,21)->(27,21); place B conveyor (27,21) dA25 dB7; build_action B (28,22)->(28,23); place B conveyor (28,23) dA26 dB5
+r17 A ti384 am0 vo0 | B ti162 am0 vo0 :: build_action B (26,21)->(25,21); place B harvester (25,21) dA23 dB7; build_action B (28,22)->(28,21); place B conveyor (28,21) dA26 dB7
+r18 A ti384 am0 vo0 | B ti162 am0 vo0 :: fire B spike@(30,27)
+r19 A ti394 am0 vo0 | B ti172 am0 vo0 :: fire B spike@(27,30)
+r20 A ti394 am0 vo0 | B ti160 am0 vo0 :: build_action B (26,19)->(26,18); place B conveyor (26,18) dA24 dB10; build_action B (27,21)->(26,21); place B conveyor (26,21) dA24 dB7
+   bots A [(4, 2, 2, 26), (4, 6, 4, 24), (5, 6, 4, 23), (6, 6, 4, 22)]
+   bots B [(17, 6, 15, 22), (26, 19, 24, 9), (27, 21, 25, 7)]
+r21 A ti389 am0 vo0 | B ti160 am0 vo0 :: build_action A (4,2)->(3,2); place A conveyor (3,2) dA1 dB26
+r22 A ti389 am0 vo0 | B ti148 am0 vo0 :: build_action B (26,18)->(26,17); place B conveyor (26,17) dA24 dB11; build_action B (27,20)->(26,20); place B conveyor (26,20) dA24 dB8
+r23 A ti394 am0 vo0 | B ti158 am0 vo0 :: build_action A (4,1)->(4,2); place A conveyor (4,2) dA2 dB26
+r24 A ti394 am0 vo0 | B ti110 am0 vo0 :: build_action B (25,18)->(25,17); place B harvester (25,17) dA23 dB11; build_action B (26,20)->(26,19); place B conveyor (26,19) dA24 dB9
+r25 A ti384 am0 vo0 | B ti110 am0 vo0 :: build_action A (5,1)->(5,2); place A conveyor (5,2) dA3 dB26; build_action A (3,3)->(2,3); place A conveyor (2,3) dA1 dB26; fire B spike@(27,27)
+   bots A [(3, 3, 1, 25), (5, 1, 3, 27), (5, 5, 3, 23), (6, 3, 4, 25)]
+   bots B [(13, 7, 11, 21), (24, 18, 22, 10), (25, 20, 23, 8)]
+r26 A ti379 am0 vo0 | B ti104 am0 vo0 :: build_action A (6,3)->(5,3); place A conveyor (5,3) dA3 dB25; build_action B (25,20)->(24,20); place B conveyor (24,20) dA22 dB8
+r27 A ti379 am0 vo0 | B ti114 am0 vo0 :: build_action A (6,1)->(6,2); place A conveyor (6,2) dA4 dB26; build_action A (3,4)->(2,4); place A conveyor (2,4) dA2 dB26
+r28 A ti374 am0 vo0 | B ti108 am0 vo0 :: build_action A (6,4)->(5,4); place A conveyor (5,4) dA3 dB24; build_action B (24,20)->(25,20); place B conveyor (25,20) dA23 dB8
+r29 A ti359 am0 vo0 | B ti112 am0 vo0 :: build_action A (7,1)->(7,2); place A conveyor (7,2) dA5 dB26; build_action A (3,3)->(3,4); place A conveyor (3,4) dA2 dB25; build_action B (24,20)->(23,20); place B conveyor (23,20) dA21 dB8; build_action A (4,3)->(3,3); place A conveyor (3,3) dA1 dB25
+r30 A ti354 am0 vo0 | B ti106 am0 vo0 :: build_action B (21,19)->(21,20); place B conveyor (21,20) dA19 dB8; build_action A (6,5)->(5,5); place A conveyor (5,5) dA3 dB23; fire B spike@(30,27)
+   bots A [(3, 3, 1, 25), (4, 2, 2, 26), (6, 5, 4, 23), (8, 1, 6, 27)]
+   bots B [(9, 8, 7, 20), (21, 19, 19, 9), (23, 20, 21, 8)]
+r31 A ti354 am0 vo0 | B ti110 am0 vo0 :: build_action A (8,1)->(8,2); place A conveyor (8,2) dA6 dB26; build_action B (23,20)->(22,20); place B conveyor (22,20) dA20 dB8; build_action A (4,2)->(4,3); place A conveyor (4,3) dA2 dB25; fire B spike@(27,30)
+r32 A ti344 am0 vo0 | B ti66 am0 vo0 :: build_action A (3,4)->(4,4); place A conveyor (4,4) dA2 dB24; build_action B (21,20)->(21,21); place B harvester (21,21) dA19 dB7; build_action A (6,6)->(5,6); place A conveyor (5,6) dA4 dB23
+r33 A ti339 am0 vo0 | B ti76 am0 vo0 :: build_action A (9,1)->(9,2); place A conveyor (9,2) dA7 dB26
+r34 A ti334 am0 vo0 | B ti76 am0 vo0 :: build_action A (6,7)->(5,7); place A conveyor (5,7) dA5 dB23
+r35 A ti339 am0 vo0 | B ti86 am0 vo0 :: build_action A (9,2)->(9,3); place A conveyor (9,3) dA7 dB25
+   bots A [(5, 4, 3, 24), (6, 3, 4, 25), (6, 8, 6, 22), (9, 2, 7, 26)]
+   bots B [(10, 12, 10, 18), (24, 20, 22, 8), (26, 21, 24, 7)]
+r36 A ti328 am0 vo0 | B ti86 am0 vo0 :: build_action A (5,4)->(6,4); place A conveyor (6,4) dA4 dB24; build_action A (6,8)->(5,8); place A conveyor (5,8) dA6 dB23
+r37 A ti322 am0 vo0 | B ti96 am0 vo0 :: build_action A (9,3)->(9,4); place A conveyor (9,4) dA7 dB24; fire B spike@(27,27)
+r38 A ti282 am0 vo0 | B ti96 am0 vo0 :: build_action A (6,9)->(5,9); place A harvester (5,9) dA7 dB23
+r39 A ti245 am0 vo0 | B ti116 am0 vo0 :: build_action A (9,4)->(9,5); place A harvester (9,5) dA7 dB23; build_action A (6,6)->(6,7); place A conveyor (6,7) dA5 dB22
+r40 A ti245 am0 vo0 | B ti116 am0 vo0 :: 
+   bots A [(6, 7, 5, 22), (6, 10, 8, 22), (7, 5, 5, 23), (9, 4, 7, 24)]
+   bots B [(15, 12, 13, 16), (26, 26, 24, 2), (28, 21, 26, 7)]
+r41 A ti233 am0 vo0 | B ti126 am0 vo0 :: build_action A (7,5)->(7,4); place A conveyor (7,4) dA5 dB24; build_action A (6,7)->(6,8); place A conveyor (6,8) dA6 dB22
+r42 A ti233 am0 vo0 | B ti130 am0 vo0 :: build_action B (26,27)->(26,28); place B conveyor (26,28) dA26 dB2; fire B spike@(30,27)
+r43 A ti231 am0 vo0 | B ti140 am0 vo0 :: build_action A (7,4)->(8,4); place A conveyor (8,4) dA6 dB24; build_action A (6,8)->(7,8); place A conveyor (7,8) dA6 dB21; fire B spike@(27,30)
+r44 A ti231 am0 vo0 | B ti134 am0 vo0 :: build_action B (26,28)->(25,28); place B conveyor (25,28) dA26 dB3
+r45 A ti225 am0 vo0 | B ti144 am0 vo0 :: build_action A (7,8)->(8,8); place A conveyor (8,8) dA6 dB20
+   bots A [(6, 4, 4, 24), (6, 15, 13, 22), (7, 8, 6, 21), (10, 4, 8, 24)]
+   bots B [(20, 12, 18, 16), (25, 28, 26, 3), (27, 21, 25, 7)]
+r46 A ti225 am0 vo0 | B ti148 am0 vo0 :: build_action B (25,28)->(24,28); place B conveyor (24,28) dA26 dB4
+r47 A ti239 am0 vo0 | B ti168 am0 vo0 :: build_action A (8,8)->(9,8); place A conveyor (9,8) dA7 dB20
+r48 A ti249 am0 vo0 | B ti162 am0 vo0 :: build_action B (25,27)->(24,27); place B conveyor (24,27) dA25 dB4
+r49 A ti206 am0 vo0 | B ti172 am0 vo0 :: fire B spike@(27,27); build_action A (9,8)->(9,9); place A harvester (9,9) dA7 dB19
+r50 A ti206 am0 vo0 | B ti166 am0 vo0 :: build_action B (25,26)->(24,26); place B conveyor (24,26) dA24 dB4
+   bots A [(4, 1, 2, 27), (6, 5, 4, 23), (6, 20, 18, 22), (9, 8, 7, 20)]
+   bots B [(22, 15, 20, 13), (24, 21, 22, 7), (25, 26, 24, 3)]
+r51 A ti220 am0 vo0 | B ti186 am0 vo0 :: build_action A (4,1)->(3,1); place A conveyor (3,1) dA1 dB27
+r52 A ti224 am0 vo0 | B ti112 am0 vo0 :: spawn B (28,27); build_action A (5,5)->(4,5); place A conveyor (4,5) dA3 dB24; build_action B (23,21)->(22,21); place B mine (22,21) dA20 dB7
+r53 A ti218 am0 vo0 | B ti115 am0 vo0 :: build_action A (4,0)->(4,1); place A conveyor (4,1) dA2 dB27; build_action B (25,25)->(24,25); place B conveyor (24,25) dA23 dB4
+r54 A ti212 am0 vo0 | B ti125 am0 vo0 :: build_action A (5,6)->(4,6); place A conveyor (4,6) dA4 dB24; fire B spike@(30,27)
+r55 A ti226 am0 vo0 | B ti138 am0 vo0 :: build_action A (5,0)->(5,1); place A conveyor (5,1) dA3 dB27; build_action B (24,25)->(23,25); place B conveyor (23,25) dA23 dB5; fire B spike@(27,30)
+   bots A [(5, 0, 3, 28), (5, 7, 5, 23), (8, 12, 10, 20), (9, 18, 16, 19)]
+   bots B [(22, 20, 20, 8), (24, 25, 23, 4), (25, 22, 23, 6), (28, 24, 26, 4)]
+r56 A ti230 am0 vo0 | B ti138 am0 vo0 :: build_action A (5,7)->(4,7); place A conveyor (4,7) dA5 dB24
+r57 A ti224 am0 vo0 | B ti126 am0 vo0 :: build_action A (6,0)->(6,1); place A conveyor (6,1) dA4 dB27; build_action B (25,23)->(25,24); place B mine (25,24) dA23 dB4; build_action B (23,25)->(22,25); place B conveyor (22,25) dA23 dB6
+r58 A ti224 am0 vo0 | B ti111 am0 vo0 :: build_action B (25,23)->(25,22); place B mine (25,22) dA23 dB6
+r59 A ti238 am0 vo0 | B ti73 am0 vo0 :: build_action B (22,23)->(22,24); place B conveyor (22,24) dA22 dB6; build_action A (7,0)->(7,1); place A conveyor (7,1) dA5 dB27; build_action B (22,25)->(21,25); place B harvester (21,25) dA23 dB7
+r60 A ti242 am0 vo0 | B ti68 am0 vo0 :: build_action A (6,8)->(6,9); place A conveyor (6,9) dA7 dB22; build_action B (25,24)->(24,24); place B mine (24,24) dA22 dB4
+   bots A [(6, 8, 6, 22), (6, 13, 11, 22), (8, 0, 6, 28), (10, 14, 12, 18)]
+   bots B [(22, 24, 22, 6), (22, 25, 23, 6), (25, 24, 23, 4), (28, 19, 26, 9)]
+r61 A ti236 am0 vo0 | B ti78 am0 vo0 :: build_action A (8,0)->(8,1); place A conveyor (8,1) dA6 dB27; fire B spike@(27,27)
+r62 A ti239 am0 vo0 | B ti73 am0 vo0 :: build_action A (6,9)->(6,10); place A conveyor (6,10) dA8 dB22; build_action B (24,24)->(23,24); place B mine (23,24) dA22 dB5
+r63 A ti252 am0 vo0 | B ti93 am0 vo0 :: build_action A (9,0)->(9,1); place A conveyor (9,1) dA7 dB27
+r64 A ti255 am0 vo0 | B ti93 am0 vo0 :: build_action A (6,10)->(6,11); place A conveyor (6,11) dA9 dB22
+r65 A ti248 am0 vo0 | B ti88 am0 vo0 :: build_action A (10,0)->(10,1); place A conveyor (10,1) dA8 dB27; build_action B (24,22)->(24,21); place B mine (24,21) dA22 dB7
+   bots A [(6, 10, 8, 22), (6, 11, 9, 22), (10, 0, 8, 28), (14, 14, 12, 14)]
+   bots B [(20, 24, 22, 8), (22, 24, 22, 6), (24, 22, 22, 6), (28, 14, 26, 14)]
+r66 A ti258 am0 vo0 | B ti88 am0 vo0 :: fire B spike@(30,27)
+r67 A ti264 am0 vo0 | B ti93 am0 vo0 :: build_action A (5,10)->(5,11); place A conveyor (5,11) dA9 dB23; build_action A (10,1)->(10,2); place A conveyor (10,2) dA8 dB26; build_action B (24,21)->(23,21); place B mine (23,21) dA21 dB7; fire B spike@(27,30)
+r68 A ti274 am0 vo0 | B ti113 am0 vo0 :: 
+r69 A ti260 am0 vo0 | B ti115 am0 vo0 :: build_action A (5,11)->(5,12); place A conveyor (5,12) dA10 dB23; build_action B (22,24)->(21,24); place B conveyor (21,24) dA22 dB7; build_action A (10,2)->(10,3); place A conveyor (10,3) dA8 dB25
+r70 A ti270 am0 vo0 | B ti125 am0 vo0 :: 
+   bots A [(5, 12, 10, 23), (8, 8, 6, 20), (10, 3, 8, 25), (19, 14, 17, 14)]
+   bots B [(17, 24, 22, 11), (21, 24, 22, 7), (24, 24, 22, 4), (28, 9, 26, 19)]
+r71 A ti225 am0 vo0 | B ti129 am0 vo0 :: build_action A (5,12)->(5,13); place A harvester (5,13) dA11 dB23; build_action B (21,24)->(20,24); place B conveyor (20,24) dA22 dB8; build_action A (10,3)->(10,4); place A conveyor (10,4) dA8 dB24; build_action B (17,24)->(16,24); place B conveyor (16,24) dA22 dB12
+r72 A ti228 am0 vo0 | B ti139 am0 vo0 :: build_action A (9,8)->(10,8); place A conveyor (10,8) dA8 dB20
+r73 A ti231 am0 vo0 | B ti133 am0 vo0 :: build_action B (20,24)->(19,24); place B conveyor (19,24) dA22 dB9; build_action A (10,4)->(10,5); place A conveyor (10,5) dA8 dB23; build_action B (16,24)->(15,24); place B conveyor (15,24) dA22 dB13; fire B spike@(27,27)
+r74 A ti234 am0 vo0 | B ti117 am0 vo0 :: build_action B (23,26)->(22,26); place B mine (22,26) dA24 dB6; build_action A (10,8)->(10,9); place A conveyor (10,9) dA8 dB19
+r75 A ti247 am0 vo0 | B ti121 am0 vo0 :: build_action B (19,24)->(18,24); place B conveyor (18,24) dA22 dB10; build_action A (11,4)->(11,5); place A conveyor (11,5) dA9 dB23; build_action B (15,24)->(14,24); place B conveyor (14,24) dA22 dB14
+   bots A [(8, 12, 10, 20), (10, 9, 8, 19), (11, 4, 9, 24), (24, 14, 22, 14)]
+   bots B [(15, 24, 22, 13), (19, 24, 22, 9), (23, 25, 23, 5), (26, 6, 24, 22)]
+r76 A ti250 am0 vo0 | B ti141 am0 vo0 :: build_action A (10,9)->(10,10); place A conveyor (10,10) dA8 dB18
+r77 A ti243 am0 vo0 | B ti143 am0 vo0 :: build_action B (18,24)->(17,24); place B conveyor (17,24) dA22 dB11; build_action A (12,4)->(12,5); place A conveyor (12,5) dA10 dB23
+r78 A ti246 am0 vo0 | B ti153 am0 vo0 :: build_action A (10,10)->(10,11); place A conveyor (10,11) dA9 dB18; fire B spike@(30,27)
+r79 A ti205 am0 vo0 | B ti118 am0 vo0 :: build_action B (18,25)->(17,25); place B harvester (17,25) dA23 dB11; build_action A (13,4)->(13,5); place A harvester (13,5) dA11 dB23; fire B spike@(27,30)
+r80 A ti215 am0 vo0 | B ti118 am0 vo0 :: 
+   bots A [(10, 11, 9, 18), (10, 12, 10, 18), (13, 4, 11, 24), (24, 19, 22, 9)]
+   bots B [(16, 22, 20, 12), (18, 24, 22, 10), (21, 6, 19, 22), (21, 24, 22, 7)]

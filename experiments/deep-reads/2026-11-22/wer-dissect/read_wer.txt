@@ -1,0 +1,230 @@
+$ python3 -I experiments/deep-reads/2026-11-22/wer-dissect/read_wer.py > experiments/deep-reads/2026-11-22/wer-dissect/read_wer.txt
+==============================================================================================================
+game 1 map hallands 31x31  F=A ['meowsaurus', 10]  O=B ['EMPEROR Tung', 606]  winner B core_destroyed rounds 255
+cores {'A': [1, 1], 'B': [28, 28]}
+conn F: first>0 r38, last>0 r199, zero from r200, max(r<=150) 6
+conn F r0-150: 0000000000000000000000000000000000000012222222222333333333333333333333344444444555555555555555555566666666666663333333333322221111100000000000000000000
+O builder first within d8/d4/d2 of F core block: {8: 29, 4: 121, 2: 229}
+cuts suffered by F (14):
+   r111 tile [7, 8] kind conveyor d_core 6 means spike conn 6->3 spikes [{"tile": [8, 9], "d_victim_core": 7, "born": 106, "team": "B"}] builders_at []
+   r111 tile [8, 8] kind conveyor d_core 6 means spike conn 6->3 spikes [{"tile": [8, 9], "d_victim_core": 7, "born": 106, "team": "B"}] builders_at []
+   r111 tile [9, 8] kind conveyor d_core 7 means spike conn 6->3 spikes [{"tile": [8, 9], "d_victim_core": 7, "born": 106, "team": "B"}] builders_at []
+   r122 tile [6, 9] kind conveyor d_core 7 means spike conn 3->2 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r122 tile [6, 10] kind conveyor d_core 8 means spike conn 3->2 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r122 tile [5, 11] kind conveyor d_core 9 means spike conn 3->2 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r122 tile [6, 11] kind conveyor d_core 9 means spike conn 3->2 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r126 tile [5, 9] kind harvester d_core 7 means spike conn 2->1 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r131 tile [10, 3] kind conveyor d_core 8 means spike conn 1->0 spikes [{"tile": [9, 4], "d_victim_core": 7, "born": 126, "team": "B"}] builders_at []
+   r131 tile [10, 4] kind conveyor d_core 8 means spike conn 1->0 spikes [{"tile": [9, 4], "d_victim_core": 7, "born": 126, "team": "B"}] builders_at []
+   r131 tile [10, 5] kind conveyor d_core 8 means spike conn 1->0 spikes [{"tile": [9, 4], "d_victim_core": 7, "born": 126, "team": "B"}] builders_at []
+   r200 tile [13, 5] kind harvester d_core 11 means spike conn 1->0 spikes [{"tile": [13, 6], "d_victim_core": 11, "born": 88, "team": "B"}] builders_at []
+   r200 tile [4, 9] kind conveyor d_core 7 means spike conn 1->0 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+   r200 tile [4, 10] kind conveyor d_core 8 means spike conn 1->0 spikes [{"tile": [5, 10], "d_victim_core": 8, "born": 117, "team": "B"}] builders_at []
+cuts suffered by O (0):
+O builders that came within d4 of F core block (born, died, r8, r4, path every 5 rounds to first cut+5 [r,x,y,d]):
+   id 564423481 born 52 died None r8 96 r4 121 path [(55, 28, 24, 26), (60, 28, 19, 26), (65, 28, 14, 26), (70, 28, 9, 26), (75, 26, 6, 24), (80, 21, 6, 19), (85, 16, 6, 14), (90, 14, 4, 12), (95, 11, 6, 9), (100, 8, 4, 6), (105, 8, 8, 6), (110, 7, 9, 7), (115, 6, 10, 8)]
+   id 464628498 born 151 died None r8 218 r4 225 path []
+spikes placed [r, team, tile, d_own, d_enemy, enemy_line_nb, own_line_nb, cls, died, heals, dmg, heal_rounds]:
+    [2, 'B', [27, 27], 1, 25, 0, 0, 'home', None, 0, 0, []]
+    [3, 'B', [30, 27], 1, 28, 0, 0, 'home', None, 0, 0, []]
+    [4, 'B', [27, 30], 1, 28, 0, 0, 'home', None, 0, 0, []]
+    [88, 'B', [13, 6], 22, 11, 4, 0, 'attack', None, 0, 0, []]
+    [101, 'B', [8, 3], 25, 6, 7, 0, 'attack', None, 0, 0, []]
+    [106, 'B', [8, 9], 20, 7, 4, 0, 'attack', None, 0, 0, []]
+    [117, 'B', [5, 10], 23, 8, 5, 0, 'attack', None, 0, 0, []]
+    [126, 'B', [9, 4], 24, 7, 4, 0, 'attack', None, 0, 0, []]
+    [134, 'B', [11, 9], 19, 9, 0, 0, 'field', None, 0, 0, []]
+    [151, 'B', [14, 15], 14, 13, 0, 0, 'field', None, 0, 0, []]
+    [158, 'B', [16, 10], 18, 14, 0, 0, 'field', None, 0, 0, []]
+    [165, 'B', [11, 13], 17, 11, 0, 0, 'field', None, 0, 0, []]
+    [173, 'B', [6, 13], 22, 11, 0, 0, 'field', None, 0, 0, []]
+    [184, 'B', [17, 7], 21, 15, 0, 0, 'field', None, 0, 0, []]
+    [189, 'B', [15, 9], 19, 13, 0, 0, 'field', None, 0, 0, []]
+    [197, 'B', [14, 3], 25, 12, 3, 0, 'attack', None, 0, 0, []]
+    [209, 'B', [23, 26], 5, 24, 0, 5, 'home', None, 0, 0, []]
+    [210, 'B', [11, 1], 27, 9, 4, 0, 'attack', None, 0, 0, []]
+    [214, 'B', [12, 5], 23, 10, 2, 0, 'attack', None, 0, 0, []]
+    [241, 'A', [2, 6], 4, 26, 0, 0, 'field', None, 0, 0, []]
+spikes total by team: {'A': 1, 'B': 19}
+corner spikes [r, tile, died, heals]: O [(2, [27, 27], None, 0), (3, [30, 27], None, 0), (4, [27, 30], None, 0)]  F []
+builder deaths by cause {"A": {"spike": 2}, "B": {}}
+builder deaths [r, team, cause, x, y, d_own_core, d_enemy_core]:
+    [208, 'A', 'spike', 12, 7, 10, 21]
+    [243, 'A', 'spike', 7, 8, 6, 21]
+F actions per 10-round window r<=150: {"20": {"build_action": 11}, "30": {"build_action": 14}, "40": {"build_action": 7}, "50": {"build_action": 8}, "60": {"build_action": 10}, "70": {"build_action": 10}, "80": {"build_action": 8, "attack": 5}, "90": {"attack": 2, "build_action": 9}, "100": {"attack": 5, "build_action": 1}, "110": {"attack": 3, "build_action": 2}, "120": {"build_action": 5}, "130": {"build_action": 2}, "140": {"build_action": 2}}
+F rebuilds [r, kind, x, y, died r] (first 30): [[114, 'conveyor', 12, 6, 93], [120, 'conveyor', 12, 7, 97], [147, 'conveyor', 12, 6, 120], [149, 'conveyor', 12, 7, 124], [151, 'conveyor', 13, 7, 128], [153, 'conveyor', 14, 7, 128], [175, 'conveyor', 10, 3, 131], [181, 'conveyor', 10, 4, 131], [183, 'conveyor', 10, 5, 131], [184, 'conveyor', 12, 5, 93], [189, 'harvester', 13, 5, 97], [194, 'conveyor', 4, 9, 165], [196, 'conveyor', 4, 10, 169], [200, 'conveyor', 12, 5, 188], [202, 'conveyor', 4, 11, 173], [204, 'conveyor', 5, 11, 122], [204, 'conveyor', 12, 6, 151], [206, 'conveyor', 12, 7, 159], [206, 'conveyor', 10, 4, 188], [207, 'conveyor', 6, 11, 122], [208, 'conveyor', 12, 8, 139], [208, 'conveyor', 10, 5, 188], [209, 'conveyor', 6, 10, 122], [212, 'harvester', 9, 5, 135], [214, 'conveyor', 7, 2, 106], [217, 'harvester', 9, 9, 115], [218, 'conveyor', 8, 2, 106], [220, 'conveyor', 9, 2, 106], [222, 'conveyor', 10, 2, 215], [224, 'conveyor', 4, 10, 200]] total 39
+turrets placed [r, team, kind, x, y, d_enemy_core] (first 30): [[1, 'B', 'launcher', 28, 26, 26], [3, 'B', 'launcher', 24, 22, 22], [225, 'B', 'sentinel', 6, 6, 4], [237, 'B', 'sentinel', 2, 5, 3], [246, 'B', 'sentinel', 1, 4, 2]]
+first non-spike fire: {'A': None, 'B': 226}  stock>=60: {'A': None, 'B': 183}  stock>=140: {'A': None, 'B': 215}  first core damage taken: {'A': 226, 'B': None}
+placed by kind (all): {"A": {"builder_bot": 5, "conveyor": 152, "harvester": 12, "spike": 1}, "B": {"barrier": 2, "builder_bot": 7, "conveyor": 57, "harvester": 9, "launcher": 2, "mine": 25, "sentinel": 3, "spike": 19}}
+placed by kind (r<=100): {"A": {"builder_bot": 4, "conveyor": 70, "harvester": 7, "spike": 0}, "B": {"barrier": 0, "builder_bot": 5, "conveyor": 44, "harvester": 6, "launcher": 2, "mine": 9, "sentinel": 0, "spike": 4}}
+series (F | O): r conn harv ti_col ti volt ammo stock bld spk mine bar gun sen core_hp
+  r   0 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500
+  r   5 |  0  0     0   354    0    0    0  4  0  0  0  0  0 500 |  0  0     0   218    0    0    0  3  3  0  0  0  0 500
+  r  10 |  0  0     0   364    0    0    0  4  0  0  0  0  0 500 |  0  0     0   208    0    0    0  3  3  0  0  0  0 500
+  r  15 |  0  0     0   384    0    0    0  4  0  0  0  0  0 500 |  0  0     0   218    0    0    0  3  3  0  0  0  0 500
+  r  20 |  0  0     0   394    0    0    0  4  0  0  0  0  0 500 |  1  1     0   160    0    0    0  3  3  0  0  0  0 500
+  r  25 |  0  0     0   384    0    0    0  4  0  0  0  0  0 500 |  2  2     0   110    0    0    0  3  3  0  0  0  0 500
+  r  30 |  0  0     0   354    0    0    0  4  0  0  0  0  0 500 |  2  2    10   106    0    0    0  3  3  0  0  0  0 500
+  r  35 |  0  0     0   339    0    0    0  4  0  0  0  0  0 500 |  3  3    20    86    0    0    0  3  3  0  0  0  0 500
+  r  40 |  2  2     0   245    0    0    0  4  0  0  0  0  0 500 |  3  3    40   116    0    0    0  3  3  0  0  0  0 500
+  r  45 |  2  2     0   225    0    0    0  4  0  0  0  0  0 500 |  3  3    70   144    0    0    0  3  3  0  0  0  0 500
+  r  50 |  3  3    20   206    0    0    0  4  0  0  0  0  0 500 |  3  3   100   166    0    0    0  3  3  0  0  0  0 500
+  r  55 |  3  3    50   226    0    0    0  4  0  0  0  0  0 500 |  3  3   150   138    0    0    0  4  3  1  0  0  0 500
+  r  60 |  3  3    80   242    0    0    0  4  0  0  0  0  0 500 |  4  4   180    68    0    0    0  4  3  4  0  0  0 500
+  r  65 |  3  3   110   248    0    0    0  4  0  0  0  0  0 500 |  4  4   220    88    0    0    0  4  3  6  0  0  0 500
+  r  70 |  3  3   150   270    0    0    0  4  0  0  0  0  0 500 |  4  4   270   125    0    0    0  4  3  7  0  0  0 500
+  r  75 |  4  4   190   247    0    0    0  4  0  0  0  0  0 500 |  4  4   310   121    0    0    0  4  3  8  0  0  0 500
+  r  80 |  5  5   220   215    0    0    0  4  0  0  0  0  0 500 |  5  5   360   118    0    0    0  4  3  8  0  0  0 500
+  r  85 |  5  5   250   221    0    0    0  4  0  0  0  0  0 500 |  5  5   420   188    0    0    0  4  3  7  0  0  0 500
+  r  90 |  5  5   310   256    0    0    0  4  0  0  0  0  0 500 |  5  6   460   108    0    0    0  4  4  6  0  0  0 500
+  r  95 |  5  6   370   250    0    0    0  4  0  0  0  0  0 500 |  6  6   530   173    0    0    0  4  4  7  0  0  0 500
+  r 100 |  6  6   430   238    0    0    0  4  0  0  0  0  0 500 |  6  6   590   128    0    0    0  5  4  7  0  0  0 500
+  r 105 |  6  7   500   257    0    0    0  4  0  0  0  0  0 500 |  6  6   640   124    0    0    0  5  5  6  0  0  0 500
+  r 110 |  6  7   540   305    0    0    0  4  0  0  0  0  0 500 |  6  6   720   149    0    0    0  5  6  5  0  0  0 500
+  r 115 |  3  6   590   353    0    0    0  4  0  0  0  0  0 500 |  7  7   780    91    0    0    0  5  6  7  0  0  0 500
+  r 120 |  3  6   630   395    0   20   10  4  0  0  0  0  0 500 |  7  7   860   112    0    0    0  5  7  7  0  0  0 500
+  r 125 |  2  6   670   430    0   20   10  4  0  0  0  0  0 500 |  7  7   940   202    0    0    0  5  7  7  0  0  0 500
+  r 130 |  1  5   710   459    0   20   10  4  0  0  0  0  0 500 |  7  7  1000   201    0    0    0  5  8  7  0  0  0 500
+  r 135 |  0  4   740   502    0   20   10  4  0  0  0  0  0 500 |  7  8  1100   152    0    0    0  5  9  7  0  0  0 500
+  r 140 |  0  4   750   522    0   20   10  4  0  0  0  0  0 500 |  7  9  1170   101    0    0    0  5  9  7  0  0  0 500
+  r 145 |  0  4   750   532    0   20   10  4  0  0  0  0  0 500 |  7  9  1260   157    0    0    0  5  9  7  0  0  0 500
+  r 150 |  0  4   750   528    0   20   10  4  0  0  0  0  0 500 |  9  9  1350   246    0    0    0  5  9  7  0  0  0 500
+  r 200 |  0  0   750   371    0   20   10  4  0  0  0  0  0 500 |  9  9  2210   148    0  200  100  7 16 12  0  0  0 500
+  r 250 |  0  0   760    37    0   20   10  3  1  0  0  0  0 104 |  9  9  3090   101    0  220  110  7 19 13  2  0  3 500
+  r 254 |  0  1   760     4    0   20   10  3  1  0  0  0  0   0 |  9  9  3160   180    0  180   90  7 19 13  2  0  3 500
+==============================================================================================================
+game 2 map heimaey 26x20  F=A ['meowsaurus', 10]  O=B ['EMPEROR Tung', 606]  winner B core_destroyed rounds 220
+cores {'A': [3, 5], 'B': [21, 13]}
+conn F: first>0 r14, last>0 r126, zero from r127, max(r<=150) 2
+conn F r0-150: 0000000000000012222111110000000000000000000000000000000000000000000000000001111111100000000000000000000000000000000000000011111000000000000000000000000
+O builder first within d8/d4/d2 of F core block: {8: 4, 4: 8, 2: 12}
+cuts suffered by F (12):
+   r19 tile [3, 7] kind conveyor d_core 1 means spike conn 2->1 spikes [{"tile": [4, 8], "d_victim_core": 2, "born": 14, "team": "B"}] builders_at []
+   r19 tile [3, 8] kind conveyor d_core 2 means spike conn 2->1 spikes [{"tile": [4, 8], "d_victim_core": 2, "born": 14, "team": "B"}] builders_at []
+   r19 tile [3, 9] kind conveyor d_core 3 means spike conn 2->1 spikes [{"tile": [4, 8], "d_victim_core": 2, "born": 14, "team": "B"}] builders_at []
+   r24 tile [4, 2] kind conveyor d_core 3 means spike conn 1->0 spikes [{"tile": [5, 3], "d_victim_core": 2, "born": 19, "team": "B"}] builders_at []
+   r24 tile [5, 2] kind conveyor d_core 3 means spike conn 1->0 spikes [{"tile": [5, 3], "d_victim_core": 2, "born": 19, "team": "B"}] builders_at []
+   r24 tile [6, 2] kind conveyor d_core 3 means spike conn 1->0 spikes [{"tile": [5, 3], "d_victim_core": 2, "born": 19, "team": "B"}] builders_at []
+   r24 tile [4, 3] kind conveyor d_core 2 means spike conn 1->0 spikes [{"tile": [5, 3], "d_victim_core": 2, "born": 19, "team": "B"}] builders_at []
+   r24 tile [4, 4] kind conveyor d_core 1 means spike conn 1->0 spikes [{"tile": [5, 3], "d_victim_core": 2, "born": 19, "team": "B"}] builders_at []
+   r83 tile [11, 2] kind conveyor d_core 7 means spike conn 1->0 spikes [{"tile": [11, 1], "d_victim_core": 7, "born": 78, "team": "B"}] builders_at []
+   r83 tile [12, 2] kind conveyor d_core 8 means spike conn 1->0 spikes [{"tile": [11, 1], "d_victim_core": 7, "born": 78, "team": "B"}] builders_at []
+   r127 tile [3, 7] kind conveyor d_core 1 means spike conn 1->0 spikes [{"tile": [4, 8], "d_victim_core": 2, "born": 14, "team": "B"}] builders_at []
+   r127 tile [3, 8] kind conveyor d_core 2 means spike conn 1->0 spikes [{"tile": [4, 8], "d_victim_core": 2, "born": 14, "team": "B"}] builders_at []
+cuts suffered by O (0):
+O builders that came within d4 of F core block (born, died, r8, r4, path every 5 rounds to first cut+5 [r,x,y,d]):
+   id 165935999 born 0 died None r8 4 r4 8 path [(0, 21, 12, 17), (5, 10, 7, 6), (10, 8, 8, 4), (15, 5, 7, 1), (20, 6, 4, 2)]
+spikes placed [r, team, tile, d_own, d_enemy, enemy_line_nb, own_line_nb, cls, died, heals, dmg, heal_rounds]:
+    [2, 'B', [20, 12], 1, 16, 0, 0, 'home', None, 0, 0, []]
+    [4, 'B', [20, 15], 1, 16, 0, 0, 'home', None, 0, 0, []]
+    [14, 'B', [4, 8], 17, 2, 3, 0, 'attack', None, 0, 0, []]
+    [19, 'B', [5, 3], 16, 2, 5, 0, 'attack', None, 0, 0, []]
+    [23, 'B', [8, 3], 13, 4, 3, 0, 'attack', None, 0, 0, []]
+    [56, 'B', [23, 12], 1, 19, 0, 3, 'home', None, 0, 0, []]
+    [78, 'B', [11, 1], 12, 7, 3, 0, 'attack', 93, 0, 42, []]
+    [84, 'B', [9, 4], 12, 5, 3, 0, 'attack', 100, 0, 42, []]
+    [92, 'B', [6, 4], 15, 2, 3, 0, 'attack', None, 0, 0, []]
+    [98, 'B', [6, 1], 15, 4, 0, 0, 'field', None, 0, 0, []]
+    [105, 'B', [12, 1], 12, 8, 0, 0, 'field', None, 0, 0, []]
+    [112, 'B', [12, 4], 9, 8, 0, 0, 'field', None, 0, 0, []]
+    [123, 'B', [23, 15], 1, 19, 0, 0, 'home', None, 0, 0, []]
+    [132, 'B', [6, 5], 15, 2, 0, 0, 'field', None, 0, 0, []]
+spikes total by team: {'A': 0, 'B': 14}
+corner spikes [r, tile, died, heals]: O [(2, [20, 12], None, 0), (4, [20, 15], None, 0), (56, [23, 12], None, 0), (123, [23, 15], None, 0)]  F []
+builder deaths by cause {"A": {"mine": 2, "spike": 1}, "B": {}}
+builder deaths [r, team, cause, x, y, d_own_core, d_enemy_core]:
+    [99, 'A', 'mine', 20, 9, 16, 4]
+    [118, 'A', 'mine', 20, 11, 16, 2]
+    [198, 'A', 'spike', 4, 7, 1, 17]
+F actions per 10-round window r<=150: {"0": {"build_action": 9}, "10": {"build_action": 6}, "30": {"attack": 2, "build_action": 4}, "40": {"build_action": 10}, "50": {"heal": 1, "build_action": 2}, "60": {"build_action": 7, "attack": 8, "heal": 1}, "70": {"build_action": 5, "heal": 1}, "80": {"attack": 3, "build_action": 3}, "90": {"build_action": 1, "heal": 1}, "100": {"build_action": 1}, "110": {"build_action": 5}, "120": {"build_action": 11}, "130": {"build_action": 9, "heal": 3}, "140": {"build_action": 5, "heal": 2}}
+F rebuilds [r, kind, x, y, died r] (first 30): [[118, 'conveyor', 3, 7, 19], [120, 'conveyor', 3, 8, 19], [122, 'conveyor', 3, 9, 19], [132, 'conveyor', 5, 7, 115], [156, 'conveyor', 4, 7, 135], [160, 'conveyor', 5, 7, 143], [176, 'conveyor', 5, 5, 97], [181, 'conveyor', 5, 6, 137]] total 8
+turrets placed [r, team, kind, x, y, d_enemy_core] (first 30): [[1, 'B', 'launcher', 21, 11, 17], [3, 'B', 'launcher', 16, 8, 12], [72, 'B', 'launcher', 18, 11, 14], [87, 'A', 'gunner', 13, 3, 10], [94, 'A', 'gunner', 9, 1, 12], [190, 'B', 'sentinel', 7, 3, 3], [198, 'B', 'sentinel', 7, 5, 3], [208, 'B', 'sentinel', 8, 5, 4], [216, 'B', 'sentinel', 9, 5, 5]]
+first non-spike fire: {'A': 88, 'B': 191}  stock>=60: {'A': None, 'B': 164}  stock>=140: {'A': None, 'B': 181}  first core damage taken: {'A': 191, 'B': None}
+placed by kind (all): {"A": {"builder_bot": 5, "conveyor": 94, "gunner": 2, "harvester": 4}, "B": {"barrier": 3, "builder_bot": 3, "conveyor": 39, "harvester": 7, "launcher": 3, "mine": 16, "sentinel": 4, "spike": 14}}
+placed by kind (r<=100): {"A": {"builder_bot": 4, "conveyor": 41, "gunner": 2, "harvester": 4}, "B": {"barrier": 3, "builder_bot": 3, "conveyor": 17, "harvester": 3, "launcher": 3, "mine": 11, "sentinel": 0, "spike": 10}}
+series (F | O): r conn harv ti_col ti volt ammo stock bld spk mine bar gun sen core_hp
+  r   0 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500
+  r   5 |  0  0     0   331    0    0    0  4  0  0  0  0  0 500 |  0  0     0   252    0    0    0  3  2  0  0  0  0 500
+  r  10 |  0  0     0   316    0    0    0  4  0  0  0  0  0 500 |  0  0     0   230    0    0    0  3  2  2  0  0  0 500
+  r  15 |  2  2     0   244    0    0    0  4  0  0  0  0  0 500 |  0  0     0   185    0    0    0  3  3  3  0  0  0 500
+  r  20 |  1  2     0   254    0    0    0  4  0  0  0  0  0 500 |  1  1     0    83    0    0    0  3  4  5  1  0  0 500
+  r  25 |  0  2     0   264    0   20   10  4  0  0  0  0  0 500 |  1  1    10    35    0    0    0  3  5  5  2  0  0 500
+  r  30 |  0  2     0   274    0   20   10  4  0  0  0  0  0 500 |  1  1    20    35    0    0    0  3  5  5  3  0  0 500
+  r  35 |  0  1     0   285    0   20   10  4  0  0  0  0  0 500 |  1  1    40    61    0    0    0  3  5  5  3  0  0 500
+  r  40 |  0  1     0   270    0   20   10  4  0  0  0  0  0 500 |  2  2    50    20    0    0    0  3  5  6  3  0  0 500
+  r  45 |  0  1     0   260    0   20   10  4  0  0  0  0  0 500 |  2  2    60    12    0    0    0  3  5  8  3  0  0 500
+  r  50 |  0  2     0   210    0   20   10  4  0  0  0  0  0 500 |  2  2    80    14    0    0    0  3  5 10  3  0  0 500
+  r  55 |  0  3     0   190    0   20   10  4  0  0  0  0  0 500 |  2  2   110    64    0    0    0  3  5 10  3  0  0 500
+  r  60 |  0  3     0   194    0   20   10  4  0  0  0  0  0 500 |  2  2   140    55    0    0    0  3  6 10  3  0  0 500
+  r  65 |  0  3     0   169    0   20   10  4  0  0  0  0  0 500 |  3  3   160    27    0    0    0  3  6  8  3  0  0 500
+  r  70 |  0  3     0   161    0   20   10  4  0  0  0  0  0 500 |  3  3   180    57    0    0    0  3  6  7  3  0  0 500
+  r  75 |  1  3     0   162    0   20   10  4  0  0  0  0  0 500 |  3  3   220    65    0    0    0  3  6  7  3  0  0 500
+  r  80 |  1  3     0   158    0   20   10  4  0  0  0  0  0 500 |  3  3   260    61    0    0    0  3  7  7  3  0  0 500
+  r  85 |  0  3     0   152   10   20   20  4  0  0  0  0  0 500 |  3  3   300    55    0    0    0  3  8  6  3  0  0 500
+  r  90 |  0  1     0   119    0   48   24  4  0  0  0  1  0 500 |  3  3   330    87    0    0    0  3  8  6  3  0  0 500
+  r  95 |  0  1     0    95    0   32   16  4  0  0  0  2  0 500 |  3  3   370    71    0    0    0  3  8  7  3  0  0 500
+  r 100 |  0  1     0   104    0   12    6  3  0  0  0  2  0 500 |  3  3   410    63    0    0    0  3  8  6  3  0  0 500
+  r 105 |  0  1     0   114    0   12    6  3  0  0  0  2  0 500 |  3  3   450    55    0    0    0  3  9  6  3  0  0 500
+  r 110 |  0  1     0   118    0    8    4  3  0  0  0  2  0 500 |  3  3   480    77    0    0    0  3  9  6  3  0  0 500
+  r 115 |  0  1     0   126    0    8    4  3  0  0  0  2  0 500 |  3  3   520    77    0    0    0  3 10  6  3  0  0 500
+  r 120 |  0  1     0    54    0    8    4  3  0  0  0  2  0 500 |  3  3   560   127    0    0    0  3 10  5  3  0  0 500
+  r 125 |  1  1    10    43    0    4    2  3  0  0  0  1  0 500 |  3  3   600    96    0    0    0  3 11  6  3  0  0 500
+  r 130 |  0  1    20    27    0    0    0  3  0  0  0  1  0 500 |  3  3   630   127    0    0    0  3 11  6  3  0  0 500
+  r 135 |  0  1    20    14    0    0    0  3  0  0  0  1  0 500 |  3  4   670    46    0    0    0  3 12  6  3  0  0 500
+  r 140 |  0  1    20     0    0    0    0  3  0  0  0  1  0 500 |  3  4   710    66    0    0    0  3 12  6  3  0  0 500
+  r 145 |  0  1    20     4    0    0    0  3  0  0  0  1  0 500 |  4  4   750    86    0    0    0  3 12  6  3  0  0 500
+  r 150 |  0  1    20     0    0    0    0  3  0  0  0  1  0 500 |  4  4   780   106    0   40   20  3 12  7  3  0  0 500
+  r 200 |  0  1    20     6    0    0    0  2  0  0  0  1  0 416 |  7  7  1220    44   10  400  210  3 12 10  3  0  2 500
+  r 219 |  0  1    20    13    0    0    0  2  0  0  0  1  0   0 |  7  7  1460    78    0  320  160  3 12 10  3  0  4 500
+==============================================================================================================
+game 3 map senja 26x26  F=A ['meowsaurus', 10]  O=B ['EMPEROR Tung', 606]  winner B core_destroyed rounds 106
+cores {'A': [18, 3], 'B': [18, 21]}
+conn F: first>0 r9, last>0 r104, zero from r105, max(r<=150) 6
+conn F r0-150: 0000000001111111111112222222233333444444455555555555555555556666666666666666666666666666666666666666666660
+O builder first within d8/d4/d2 of F core block: {8: 5, 4: 28, 2: None}
+cuts suffered by F (0):
+cuts suffered by O (0):
+O builders that came within d4 of F core block (born, died, r8, r4, path every 5 rounds to first cut+5 [r,x,y,d]):
+   id 342248931 born 0 died 34 r8 5 r4 28 path [(0, 17, 21, 17), (5, 22, 12, 8), (10, 23, 9, 5), (15, 23, 10, 6), (20, 25, 7, 6), (25, 25, 3, 6), (30, 23, 3, 4)]
+   id 30357752 born 2 died None r8 72 r4 102 path [(5, 20, 23, 19), (10, 19, 24, 20), (15, 21, 24, 20), (20, 22, 23, 19), (25, 21, 22, 18), (30, 18, 20, 16), (35, 16, 20, 16), (40, 16, 21, 17), (45, 14, 22, 18), (50, 15, 23, 19), (55, 19, 24, 20), (60, 21, 23, 19), (65, 22, 19, 15), (70, 22, 14, 10), (75, 22, 11, 7), (80, 19, 10, 6), (85, 21, 10, 6), (90, 25, 11, 7), (95, 25, 6, 6), (100, 25, 2, 6), (105, 23, 2, 4)]
+spikes placed [r, team, tile, d_own, d_enemy, enemy_line_nb, own_line_nb, cls, died, heals, dmg, heal_rounds]:
+    [10, 'A', [21, 7], 3, 14, 0, 0, 'home', None, 0, 0, []]
+    [14, 'A', [22, 7], 3, 14, 0, 0, 'home', None, 0, 0, []]
+spikes total by team: {'A': 2, 'B': 0}
+corner spikes [r, tile, died, heals]: O []  F []
+builder deaths by cause {"A": {}, "B": {"turret": 1}}
+builder deaths [r, team, cause, x, y, d_own_core, d_enemy_core]:
+    [34, 'B', 'turret', 22, 3, 18, 3]
+F actions per 10-round window r<=150: {"0": {"build_action": 9}, "10": {"build_action": 6}, "20": {"build_action": 9}, "30": {"build_action": 8}, "40": {"build_action": 9}, "50": {"build_action": 8}, "60": {"build_action": 5}, "70": {"build_action": 5}, "80": {"build_action": 2}, "100": {"build_action": 3}}
+F rebuilds [r, kind, x, y, died r] (first 30): [] total 0
+turrets placed [r, team, kind, x, y, d_enemy_core] (first 30): [[1, 'B', 'launcher', 17, 22, 18], [3, 'B', 'launcher', 21, 18, 14], [9, 'B', 'sentinel', 22, 8, 4], [11, 'B', 'sentinel', 23, 8, 4], [25, 'B', 'sentinel', 24, 3, 5], [26, 'A', 'gunner', 21, 3, 18], [80, 'B', 'sentinel', 19, 9, 5], [82, 'B', 'sentinel', 18, 9, 5], [99, 'B', 'sentinel', 24, 3, 5], [104, 'B', 'sentinel', 22, 3, 3]]
+first non-spike fire: {'A': 27, 'B': 81}  stock>=60: {'A': 46, 'B': 54}  stock>=140: {'A': 62, 'B': 70}  first core damage taken: {'A': 81, 'B': None}
+placed by kind (all): {"A": {"builder_bot": 6, "conveyor": 55, "gunner": 1, "harvester": 6, "spike": 2}, "B": {"barrier": 3, "builder_bot": 4, "conveyor": 20, "harvester": 5, "launcher": 2, "mine": 2, "sentinel": 7}}
+placed by kind (r<=100): {"A": {"builder_bot": 6, "conveyor": 53, "gunner": 1, "harvester": 6, "spike": 2}, "B": {"barrier": 3, "builder_bot": 4, "conveyor": 20, "harvester": 5, "launcher": 2, "mine": 2, "sentinel": 6}}
+series (F | O): r conn harv ti_col ti volt ammo stock bld spk mine bar gun sen core_hp
+  r   0 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500 |  0  0     0   470    0    0    0  1  0  0  0  0  0 500
+  r   5 |  0  0     0   335    0    0    0  4  0  0  0  0  0 500 |  0  0     0   324    0    0    0  3  0  0  1  0  0 500
+  r  10 |  1  1     0   250    0    0    0  4  1  0  0  0  0 500 |  0  0     0   278    0    0    0  3  0  0  1  0  1 500
+  r  15 |  1  1     0   224    0   20   10  4  2  0  0  0  0 500 |  0  1     0   184    0    0    0  3  0  0  1  0  2 500
+  r  20 |  1  1     0   210   10   40   30  4  2  0  0  0  0 500 |  1  1    10   186    0    0    0  3  0  0  1  0  1 500
+  r  25 |  2  2    10   169    0   80   40  4  2  0  0  0  0 500 |  2  2    20    90    0    0    0  3  0  1  1  0  2 500
+  r  30 |  3  3    20    74   10   64   42  4  2  0  0  1  0 500 |  2  3    50    81    0    0    0  3  0  1  1  0  1 500
+  r  35 |  4  4    30    32    0   84   42  4  2  0  0  1  0 500 |  2  4    80    81    0    0    0  2  0  1  1  0  1 500
+  r  40 |  4  4    70    54    0   88   44  4  2  0  0  1  0 500 |  4  4   100    81    0    0    0  2  0  1  1  0  0 500
+  r  45 |  5  5   110    27    0  108   54  4  2  0  0  1  0 500 |  4  5   140    78   10   20   20  2  0  2  1  0  0 500
+  r  50 |  5  5   140    27    0  168   84  4  2  0  0  1  0 500 |  5  5   190   128   10   60   40  2  0  2  2  0  0 500
+  r  55 |  5  5   180    63   10  208  114  4  2  0  0  1  0 500 |  5  5   230   178    0  120   60  2  0  2  3  0  0 500
+  r  60 |  6  6   220    24    0  268  134  4  2  0  0  1  0 500 |  5  5   260   218    0  160   80  2  0  2  3  0  0 500
+  r  65 |  6  6   260    50    0  308  154  4  2  0  0  1  0 500 |  5  5   300   263   10  200  110  2  0  2  3  0  0 500
+  r  70 |  6  6   290    74   10  348  184  4  2  0  0  1  0 500 |  5  5   340   313   10  260  140  2  0  2  3  0  0 500
+  r  75 |  6  6   330   118   10  408  214  4  2  0  0  1  0 500 |  5  5   380   373    0  320  160  2  0  2  3  0  0 500
+  r  80 |  6  6   370   143   10  448  234  4  2  0  0  1  0 500 |  5  5   410   287    0  360  180  3  0  2  3  0  1 500
+  r  85 |  6  6   430   204    0  508  254  4  2  0  0  1  0 410 |  5  5   450   265   10  350  185  3  0  2  3  0  2 500
+  r  90 |  6  6   470   164   10  548  284  5  2  0  0  1  0 338 |  5  5   490   315   10  370  195  3  0  2  3  0  2 500
+  r  95 |  6  6   530   244    0  608  304  5  2  0  0  1  0 230 |  5  5   530   375    0  370  185  3  0  2  3  0  2 500
+  r 100 |  6  6   570   188   10  640  330  6  2  0  0  1  0 140 |  5  5   560   337    0  360  180  3  0  2  3  0  3 500
+  r 105 |  0  6   610   218    0  680  340  6  2  0  0  1  0   0 |  5  5   600   303   10  320  170  3  0  2  3  0  4 500
+
+real	0m0.709s
+user	0m0.685s
+sys	0m0.016s
