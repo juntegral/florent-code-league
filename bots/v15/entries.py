@@ -36,4 +36,9 @@ RAID = {"raid.dry": True}
 KEEP = {"raid.keep": True}
 VERIFY = {"turret.verify": True}
 SALVO_RESERVE = {"salvo.reserve": True}
-NODUEL2 = {"line.duel2": False}    # the diagnosis "duel2 off" arm (bots/v13/c_log_noduel2.py): architecture 1.3, 12 F8
+# the diagnosis "duel2 off" arm (bots/v13/c_log_noduel2.py), by its v14 name: params.as_cfg lays it on as
+# in_vision = v10, out_vision = clocked, guard = on (architecture 1.3 as corrected in 12 F8; the placebo check's "off")
+NODUEL2 = {"line.duel2": False}
+# diagnosis only, never the default (architecture 12 F8): the clean "no duel in the core's vision": no in-vision duel, no
+# guard step, the out-of-vision duel as in SHIP3
+DUEL_CLEAN_OFF = {"line.duel.in_vision": "off", "line.duel.guard": False, "line.duel.out_vision": "clocked"}

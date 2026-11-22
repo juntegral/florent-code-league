@@ -58,7 +58,7 @@ CFG_LAYOUT = (
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark")),
     ("home", ("sense", "replace")),
-    ("line", ("heal", "rebuild", "duel", "duel2", "duel3")),
+    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard")),
     ("ring", ("hold", "hold2", "corners")),
     ("gate", ("reserve", "flow", "reserve2", "recall", "clock", "ahead")),
     ("salvo", ("first4", "reserve")),
@@ -410,25 +410,28 @@ _p("line.heal", True, DEFAULT)
 #   왜: I6 H6 (가설: the cheapest revival). 출처: docs/selection-argument-homecut.md 5.3, 7; docs/decisions.md
 #   2026-11-20 23:31 (no refutation, weak scene). 상태: default.
 _p("line.rebuild", True, DEFAULT)
-# line.duel — the v10 duel rule: a spike of mine beside an enemy spike touching my line, no n_e limit, no clock,
-#   renamed when my spike dies. Never uploaded alone; it runs for in-vision targets when line.duel2 is off and
-#   line.duel3 is on (architecture 1.3, 12 F8: that mix also keeps duel2's guard step and has no game-long stop).
-#   왜: I6 "끊는 유닛을 침", H7 (가설); spike vs spike count P8. 출처: docs/selection-argument-homecut.md 5.2, 7;
-#   bots/v10/entries.py:27. v15 name (step 3): line.duel.in_vision = v10. 상태: switch (off).
-_p("line.duel", False, SWITCH)
-# line.duel2 — the duel on n_e = 1 tiles with the 14-round stop, once per enemy spike; for in-vision targets this is the
-#   rule (linedef.py:561-567).
-#   왜: I6 H7 (가설); rule count P18 (a healed spike outlasts one spike). 출처: docs/selection-argument-3.md 5.4, 7;
-#   server verdict docs/decisions.md 2026-11-22 05:xx (SHIP default); placebo check 16:5x ("효과는 음으로 기움",
-#   가설) as corrected 17:3x. v15 name (step 3): line.duel.in_vision = clocked.
-#   상태: switch (on in SHIP3; the v14 argument decides off / v10 / clocked).
-_p("line.duel2", True, SWITCH)
-# line.duel3 — an enemy spike out of the core's vision touching a delivering line of mine is reported; the core names a
-#   duel on it (line.duel2's rules, once per spike and game).
-#   왜: I6 H7 (가설); the counter-spike count of argument 3 P18. 출처: docs/selection-argument-5.md 5.2, 7, 13.2 O1-O2;
-#   local verdict docs/decisions.md 2026-11-22 07:xx (uploaded); 16:5x (kept). v15 name: line.duel.out_vision = clocked.
-#   상태: default.
-_p("line.duel3", True, DEFAULT)
+# line.duel.in_vision — the duel rule for enemy spikes in the core's vision that touch my line or ring (dec_line).
+#   off: no duel there (diagnosis only) / v10: homecut 5.2's rule (no n_e limit, no clock, renamed when my spike dies,
+#   a refusal does not end the target) / clocked: line.duel2's rules (n_e = 1, the 14-round spike clock, once per enemy
+#   spike, a refusal ends it for the game).
+#   왜: I6 "끊는 유닛을 침", H7 (가설); rule count P18 (a healed spike outlasts one spike), P8 (spike vs spike).
+#   출처: v14 line.duel (v10, docs/selection-argument-homecut.md 5.2, 7; bots/v10/entries.py:27, never uploaded alone) and
+#   line.duel2 (docs/selection-argument-3.md 5.4, 7; server verdict docs/decisions.md 2026-11-22 05:xx, SHIP default;
+#   placebo check 16:5x, "효과는 음으로 기움", 가설, as corrected 17:3x: its "off" arm was v10 + guard, architecture
+#   12 F8). Old names: as_cfg maps line.duel / line.duel2 / line.duel3 / ring.corners onto the three duel keys (ALIAS).
+#   상태: switch (clocked in SHIP3; the v14 argument decides off / v10 / clocked).
+_p("line.duel.in_vision", "clocked", SWITCH)
+# line.duel.out_vision — enemy spikes out of the core's vision touching a delivering line of mine are reported; the core
+#   names a duel on them (always the clocked rules). off / clocked.
+#   왜: I6 H7 (가설); the counter-spike count of argument 3 P18. 출처: v14 line.duel3 (docs/selection-argument-5.md 5.2,
+#   7, 13.2 O1-O2; local verdict docs/decisions.md 2026-11-22 07:xx, uploaded; 16:5x, kept). 상태: default.
+_p("line.duel.out_vision", "clocked", DEFAULT)
+# line.duel.guard — the builder that placed a duel spike keeps that duel when the core names it for another alert.
+#   왜: the scene "AGAIN" (experiments/2026-11-21-v12-local/scene.txt): taking another alert dropped the duel silently and
+#   a second builder re-dueled the same enemy spike. 출처: v12 line.duel2 5.4 items 2-3 (docs/selection-argument-3.md); in
+#   v14 on whenever line.duel2 or line.duel3 was on (linedef.py:165; architecture 12 F8 made it its own step).
+#   상태: switch (on in SHIP3; never judged apart).
+_p("line.duel.guard", True, SWITCH)
 # ring.hold — on an enemy barrier on my ring (or lost ring tiles) fill a free entrance with a conveyor facing the core.
 #   왜: I6 H7 (가설), R-BLD-04. 출처: docs/selection-argument-homecut.md 7. 상태: switch (off).
 _p("ring.hold", False, SWITCH)
@@ -832,13 +835,49 @@ PRIO = _c("PRIO", {EntityType.CORE: 0, EntityType.SENTINEL: 1, EntityType.GUNNER
 _G[0] = None
 
 
+# The v14 duel switch names (line.duel, line.duel2, line.duel3) are not settings any more; a named set may still use them
+# (with ring.corners), and as_cfg lays them on the three v15 duel keys by the v14 code (linedef.py:165-166, :560-567,
+# homestate.py:32-38, :174, :286-296, :490-498; architecture 1.3 as corrected in 12 F8):
+#   in_vision  = clocked if line.duel2, else v10 if any of line.duel / line.duel3 / ring.corners, else off
+#   out_vision = clocked if line.duel3, else off
+#   guard      = line.duel2 or line.duel3
+# They start at SHIP3's v14 values. They are recomputed after every set that names one of them, or names ring.corners
+# once one of them has been named; a later set that names a v15 duel key wins over them.
+ALIAS = {"line.duel": False, "line.duel2": True, "line.duel3": True}
+DUEL_KEYS = ("line.duel.in_vision", "line.duel.out_vision", "line.duel.guard")
+VALUES = {"line.duel.in_vision": ("off", "v10", "clocked"), "line.duel.out_vision": ("off", "clocked"),
+          "line.duel.guard": (True, False)}
+
+
+def duel_from_v14(duel, duel2, duel3, corners):
+    """The v15 duel keys of a v14 setting of line.duel, line.duel2, line.duel3, ring.corners."""
+    return {"line.duel.in_vision": "clocked" if duel2 else ("v10" if (duel or duel3 or corners) else "off"),
+            "line.duel.out_vision": "clocked" if duel3 else "off",
+            "line.duel.guard": bool(duel2 or duel3)}
+
+
 def as_cfg(*sets):
     """The nested setting dict of the old code (bots/v14 config.merged): SHIP3's values with each named set laid on in
-    order (later sets win). A set is a flat dict {"<section>.<key>": value}; an unknown key raises KeyError."""
+    order (later sets win). A set is a flat dict {"<section>.<key>": value}; an unknown key raises KeyError, a value a
+    v15 duel key does not take raises ValueError. The v14 duel names are laid on as ALIAS says."""
     flat = dict(P)
+    old = dict(ALIAS)
+    named = False
     for s in sets:
+        redo = False
         for k, v in s.items():
+            if k in old:
+                old[k] = v
+                named = redo = True
+                continue
             if k not in P:
                 raise KeyError(k)
             flat[k] = v
+            if k == "ring.corners" and named:
+                redo = True
+        if redo and not any(k in s for k in DUEL_KEYS):
+            flat.update(duel_from_v14(old["line.duel"], old["line.duel2"], old["line.duel3"], flat["ring.corners"]))
+    for k, vals in VALUES.items():
+        if flat[k] not in vals:
+            raise ValueError(k)
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}

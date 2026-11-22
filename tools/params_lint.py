@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""For each key of a v15 params.py, the bot modules that read it (docs/architecture-v15.md 5, 12 F1). Report only for
-now; in step 3 it becomes the owner-rule check (a key read outside its owner module is a failure).
+"""For each key of a v15 params.py, the bot modules that read it (docs/architecture-v15.md 5, 12 F1), and the owner rule
+(12 F1: a setting is read only by its owner module, the `_g(...)` group it sits in).
 
-  python3 -I tools/params_lint.py [BOT_DIR] [--json OUT]     (default bots/v15; exit 0 unless the files do not parse)
+  python3 -I tools/params_lint.py [BOT_DIR] [--json OUT] [--owners MOD,MOD...]
+      (default bots/v15). Exit 0, unless the files do not parse, or --owners names modules and a setting one of them
+      owns is read by any other module (exit 1: the owner-rule check of the modules moved so far, v15 step 3).
 
 Static (ast), nothing of the bot is imported or run. What counts as a read of setting "<section>.<key>":
   - X["<section>"]["<key>"] anywhere (X is cfg, self.cfg, b.cfg, ...);
@@ -220,6 +222,11 @@ def main(argv):
     if "--json" in argv:
         js = argv[argv.index("--json") + 1]
         argv = [a for a in argv if a not in ("--json", js)]
+    owners = []
+    if "--owners" in argv:
+        ov = argv[argv.index("--owners") + 1]
+        owners = [o for o in ov.split(",") if o]
+        argv = [a for a in argv if a not in ("--owners", ov)]
     bot = os.path.abspath(argv[0]) if argv else os.path.join(ROOT, "bots", "v15")
     sets, consts = params_table(os.path.join(bot, "params.py"))
     sections = set(k.split(".", 1)[0] for k in sets)
@@ -260,11 +267,26 @@ def main(argv):
     print("keys read that params does not define: %s" % (", ".join(unknown) or "none"))
     print("accessor functions (a setting read by a parameter): %s" % (
         ", ".join("%s -> %s[arg %d]" % (f, s_, i) for f, (s_, i) in sorted(acc.items())) or "none"))
+    outside = {r["key"]: sorted(m for m in r["readers"] if m != r["owner"]) for r in rows
+               if r["kind"] == "setting" and any(m != r["owner"] for m in r["readers"])}
+    print("owner rule: settings read outside their owner module: %d" % len(outside))
+    for k, ms in outside.items():
+        print("  %-32s owner %-18s also read by %s" % (k, sets[k][1], ",".join(ms)))
+    bad = {k: ms for k, ms in outside.items() if sets[k][1] in owners}
+    if owners:
+        mods_set = set(m[:-3] for m in mods)
+        missing = [o for o in owners if o not in mods_set]
+        print("owner-rule check for %s: %s" % (",".join(owners), "%d setting(s) read outside the owner" % len(bad)
+                                                if bad else "0 settings read outside the owner"))
+        for k, ms in bad.items():
+            print("  FAIL %s (owner %s) read by %s" % (k, sets[k][1], ",".join(ms)))
+        for o in missing:
+            print("  FAIL no module file %s.py" % o)
     if js:
         with open(js, "w") as f:
-            json.dump({"rows": rows, "multi": multi, "none": none, "whole_sections": whole, "unknown": unknown}, f,
-                      indent=1)
-    return 0
+            json.dump({"rows": rows, "multi": multi, "none": none, "whole_sections": whole, "unknown": unknown,
+                       "outside_owner": outside, "owners_checked": owners, "owner_fail": bad}, f, indent=1)
+    return 1 if owners and (bad or missing) else 0
 
 
 if __name__ == "__main__":

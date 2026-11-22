@@ -8,20 +8,8 @@ import sys
 
 import comms
 from run_dlog import dl
-import homestate
-
-
-def need_ti(ct, guns):
-    """Titanium for the first min(guns, 4) sentinels at the current scale (+20% each, doc "Cost scaling"),
-    with 10% to spare. get_scale_percent() is a percentage (R-SCALE-02). Also read by builders (spike.forward)."""
-    try:
-        s = float(ct.get_scale_percent())
-        if s > 10:
-            s = s / 100.0
-    except Exception:
-        s = 2.0
-    n = min(guns, 4)
-    return 1.1 * sum(int(30 * (s + 0.2 * k)) for k in range(n))
+import world_home
+from world_econ import need_ti  # noqa: F401 (moved to world_econ in v15 step 3; strike.need_ti is still read)
 
 
 from params import BUILDER_SCALE_TI, HARV_OUT  # noqa: E402 (params.py world_rules)
@@ -136,10 +124,9 @@ class StrikeCtl:
                 # coming in (one harvester period, homestate.FLOW_WINDOW) cannot become the salvo on the way: do not leave
                 core.stats["recall_hold"] = core.stats.get("recall_hold", 0) + 1
                 return
-            hc = homestate.switches(self.cfg)
             pressed = hs.on and hs.cls != comms.HC_INTACT
             rate = core.rate
-            if pressed and hc["flow"]:
+            if pressed and self.cfg["gate"]["flow"]:
                 # gate.flow (I6 H5): under pressure the forecast uses the inflow of the last harvester period, and with
                 # no Voltium coming in a stock below the fire gate waits for the Voltium line (rebuilt meanwhile)
                 rate = min(rate, hs.rate_now)
@@ -172,7 +159,7 @@ class StrikeCtl:
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
             r2 = pressed and self.cfg["gate"]["reserve2"]
-            reserve = pressed and (hc["reserve"] or r2)
+            reserve = pressed and (self.cfg["gate"]["reserve"] or r2)
             cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
                            key=lambda n: (1 if n in claimed else 0, n))
             if reserve:
@@ -186,7 +173,7 @@ class StrikeCtl:
                 stay0 = stay
                 if rho > 0:
                     stay = sc["home_keep"]      # gate.clock (5.3 item 3): the core is being hit: home_keep stay
-                hold = hs.holders(core) if r2 else hs.alerted
+                hold = world_home.holders(hs, core) if r2 else hs.alerted
                 free = [n for n in cands if n not in hold]
                 k = min(sc["squad"], len(cands) - stay, len(free))
                 if rho > 0:

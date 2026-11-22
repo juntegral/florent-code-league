@@ -8,8 +8,8 @@ import comms
 import defend
 import eco_sched
 import eco_script
-import homestate
-import linedef
+import dec_line
+import world_home
 from run_dlog import dl
 import mines
 import spikes
@@ -81,14 +81,14 @@ class Builder:
         self.hc = None            # spike.home_clear state
         self.mine_forget = {}     # mine tile -> round after which a spike of mine has removed it
         self.stats = {"home_spikes": 0, "forward_spikes": 0}
-        hc = homestate.switches(cfg)
-        # v10 home-cut answer (linedef.py): needs home.sense (the core's alerts) and one of the builder methods
-        self.ld_on = bool(hc["sense"] and (hc["heal"] or hc["rebuild"] or hc["duel"] or hc["ring"]))
-        self.ld = None            # the alert this builder answers (linedef.py)
-        self.ld_rel = None        # (tile, round) of the alert last released (linedef.observe)
-        self.ld_hp = {}           # building id -> hp last seen (linedef.self_sense)
-        self.ld_deliv = set()     # harvesters that delivered at the last output-period check (linedef.reopen_check)
-        self.ld_refused = set()   # alert tiles I told the core I cannot answer (linedef.release)
+        # v10 home-cut answer (dec_line.py): needs home.sense (the core's alerts) and one of the builder methods
+        self.lp = dec_line.bind(cfg)
+        self.ld_on = bool(world_home.sense_on(cfg) and dec_line.builder_on(self.lp))
+        self.ld = None            # the alert this builder answers (dec_line.py)
+        self.ld_rel = None        # (tile, round) of the alert last released (dec_line.builder_observe)
+        self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
+        self.ld_deliv = set()     # harvesters that delivered at the last output-period check (world_home.track_delivered)
+        self.ld_refused = set()   # alert tiles I told the core I cannot answer (dec_line.release)
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []
@@ -1488,7 +1488,7 @@ class Builder:
         phase = self.head[6]
         in_squad = self.num is not None and (self.sq["mask"] >> self.num) & 1 and phase >= comms.PH_GO
         if self.ld_on and not in_squad and not self.eco:
-            linedef.observe(self, ct, r)
+            dec_line.builder_observe(self, ct, r)
         if in_squad and self.mem.eturrets:
             self.stats["def_squad"] = self.stats.get("def_squad", 0) + 1     # v12 diagnosis 1: defend not consulted
             if self.cfg["debug"]["defx"]:
@@ -1505,7 +1505,7 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
-        elif self.ld_on and not in_squad and not self.eco and linedef.respond(self, ct, r):
+        elif self.ld_on and not in_squad and not self.eco and dec_line.builder_respond(self, ct, r):
             pass        # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
         else:
             used = False

@@ -7,8 +7,9 @@ from fcode import EntityType, Position, ResourceType
 import comms
 import eco_sched
 import eco_script
-import homestate
+import dec_line
 import strike
+import world_home
 from run_dlog import dl
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
@@ -70,7 +71,8 @@ class CoreUnit:
         self.dead_after = 4 * P + 6
         self.r = 0
         self.strike = strike.StrikeCtl(cfg, self.eco)
-        self.hs = homestate.HomeState(self, cfg)      # v10 home.sense (off: inert, = v4d)
+        self.hs = world_home.HomeState(self, cfg)     # v10 home.sense (off: inert, = v4d): the facts
+        self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.rep_streak = 0
         self.rep_born = {}        # home.replace: worker number -> round of a spawn only home.replace asked for
@@ -588,7 +590,7 @@ class CoreUnit:
             self.raid_num = None
             return
         if self.raid_num is None and not self.raid_block:
-            hold = hs.holders(self)
+            hold = world_home.holders(hs, self)
             idle = sorted(n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers and
                           n not in self.cull and n not in self.strike.squad and n not in hold)
             if idle:
@@ -800,7 +802,7 @@ class CoreUnit:
         if a:
             keep = self.cfg["strike"]["home_keep"]
             if self.hs.on and self.cfg["gate"]["reserve"]:
-                keep = max(keep, self.hs.g_need)    # gate.reserve: the healers the hit tiles need (homestate.g_of)
+                keep = max(keep, self.hs.g_need)    # gate.reserve: the healers the hit tiles need (world_home.g_of)
             return min(self.n_max, max(self.n_open, a + keep) + p)   # da-5: two stay home
         return min(self.n_max, self.n_open + p)
 
@@ -1098,6 +1100,7 @@ class CoreUnit:
         if self.hs.on:
             t0 = ct.get_cpu_time_elapsed()
             self.hs.update(self, ct, r)
+            dec_line.core_turn(self.line, self, ct, r)
             us = ct.get_cpu_time_elapsed() - t0
             if us > self.hs.stats["max_us"]:
                 self.hs.stats["max_us"] = us

@@ -1,5 +1,11 @@
-"""HomeState (v10, switch home.sense): the core's one view of its home line, read by the strike gates, the spawn target,
-squad selection, responder assignment and the builders' answers (docs/selection-argument-homecut.md 5.1).
+"""world_home: the home line as facts, both sides (docs/architecture-v15.md 3.3, 12 F2). It writes facts and events
+only and calls no decision: the alerts, their responders and the duel ledger are dec_line's (dec_line.core_turn
+writes its published outputs, `alerts`, `asg`, `alerted`, `pairs`, `carry`, `g_need`, into the HomeState record that
+the strike gates, the spawn target and the store read).
+
+Core side: HomeState (v10, switch home.sense), the core's one view of its home line (docs/selection-argument-homecut.md
+5.1). Builder side: the query functions the line answer reads (home_alert, core_vision, deliv_tiles, track_delivered,
+hp_drops). Query functions other modules ask: holders (gate.reserve2), sense_on.
 
 Every number here comes from an engine-confirmed rule (rules/register.jsonl), not from game results:
   HEAL_HP 4      a heal gives +4 HP to my entities on one orthogonal tile for 1 Ti (R-HEAL-01, doc:1028)
@@ -14,29 +20,22 @@ Every number here comes from an engine-confirmed rule (rules/register.jsonl), no
   ring           the 12 tiles around the 2x2 core (8 entrances + 4 corners): the core spawns there (doc:897-905)
 Classes (cls): CUT = a line tile of mine was lost to the enemy and the inflow has not come back; PRESSED = a line tile of
 mine was hurt by the enemy and is not yet healed, or an enemy building stands on my ring, or an enemy spike touches my line
-or ring; INTACT otherwise. An enemy builder nearby alone is not PRESSED. Alerts fire only on a real HP drop, a real loss
-or an enemy building seen (E4: an alert that cannot change an action has no value). No timers: a cause lasts while it is
-seen."""
+or ring; INTACT otherwise. An enemy builder nearby alone is not PRESSED. No timers: a cause lasts while it is seen.
+
+Events (F2): a report that a decision reads (R_THREAT status R_THREAT_DUEL3, R_THREAT_REFUSE) is queued in
+HomeState.events in arrival order; dec_line.core_turn reads them first, in that order, the same round (before it reads
+anything else), so its ledger sees them as the v14 HomeState.remote_report did."""
 from fcode import Direction, EntityType, Environment, Position, ResourceType
 
-import answer
 import comms
+from mapmem import K_CONV
 
-from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, STACK  # noqa: F401 (params.py world_rules)
+from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, LINEK, STACK  # noqa: F401 (params.py world_rules)
 
 
-def switches(cfg):
-    """The seven switches of docs/selection-argument-homecut.md section 7 by their names there (home.sense, line.heal,
-    line.rebuild, line.duel, ring.hold, gate.reserve, gate.flow) as one flat view."""
-    return {"sense": cfg["home"]["sense"], "heal": cfg["line"]["heal"], "rebuild": cfg["line"]["rebuild"],
-            "duel": cfg["line"]["duel"] or cfg["line"]["duel2"] or cfg["line"]["duel3"] or cfg["ring"]["corners"],
-            "ring": cfg["ring"]["hold"] or cfg["ring"]["hold2"],
-            "reserve": cfg["gate"]["reserve"], "flow": cfg["gate"]["flow"],
-            # v12 (docs/selection-argument-3.md 5.4, 11): ring.hold2 and line.duel2 run the v10 paths ("ring", "duel")
-            # with their own trigger and stop rules
-            "ring2": cfg["ring"]["hold2"], "duel2": cfg["line"]["duel2"],
-            # v13 (docs/selection-argument-5.md 5.2, 13.2 O1-O2; docs/selection-argument-4.md 5.3 with 5.4 of argument 5)
-            "duel3": cfg["line"]["duel3"], "corners": cfg["ring"]["corners"]}
+def sense_on(cfg):
+    """home.sense: HomeState and its alerts exist (the owner of the key; builders ask it for their answer)."""
+    return bool(cfg["home"]["sense"])
 
 
 def g_of(k):
@@ -70,12 +69,25 @@ def cheb1(a, b):
     return abs(a[0] - b[0]) <= 1 and abs(a[1] - b[1]) <= 1
 
 
+def holders(hs, core):
+    """gate.reserve2 (5.4): the builders holding a live alert: the responders the core named this round and every
+    reporter of a remote tile that has not let go (remote_all; a tile in it is a live alert: dec_line.make_alerts)."""
+    out = set(hs.alerted)
+    for xy, d in hs.remote_all.items():
+        out.update(n for n in d if n in core.workers)
+    return out
+
+
+def my_spikes(hs):
+    """My spikes the core sees this round, (x, y) in the order HomeState.known holds them."""
+    seen = hs.prev_ids
+    return [(info["x"], info["y"]) for b, info in hs.known.items() if b in seen and info["team"] == 1 and
+            info["et"] == EntityType.SPIKE]
+
+
 class HomeState:
     def __init__(self, core, cfg):
-        hc = switches(cfg)
-        self.on = bool(hc["sense"]) and not core.eco
-        self.duel = bool(hc["duel"])
-        self.ring_on = bool(hc["ring"])
+        self.on = sense_on(cfg) and not core.eco
         self.cx = core.cx
         self.cy = core.cy
         self.W = core.W
@@ -87,19 +99,23 @@ class HomeState:
         self.remote = {}         # (x, y) -> sender: hit tiles outside core vision, reported by the builder answering
         self.hits = {}           # (x, y) -> {"k", "hp", "max", "spike"}: hit tiles of mine that are not healed yet
         self.espikes = []        # enemy spikes touching my line or ring: (x, y)
+        self.espikes_all = []    # every enemy spike the core sees this round: (x, y)
         self.ering = []          # enemy buildings on my ring: (x, y, EntityType)
-        self.ring_trig = False   # ring.hold: an enemy barrier on my ring, or an entrance conveyor lost to the enemy
-        self.free_entr = []      # free entrance tiles (ring.hold targets)
+        self.entr_lost = False   # an entrance line tile of mine was lost to the enemy (ever; ring.hold's trigger reads it)
+        self.mine_at = {}        # this round: (x, y) -> info of my line building there
+        self.enemy_at = {}       # this round: (x, y) -> EntityType of an enemy building there
         self.hist = []           # (titanium stacks, voltium stacks) on entrance conveyors per round, last FLOW_WINDOW
         self.rate_now = 0.0
         self.volt_now = 0.0
+        self.events = []         # [(kind, x, y, sender)] reports a decision reads (dec_line.core_turn empties it)
+        # published by dec_line.core_turn (the decision's outputs other modules read)
         self.alerts = []         # [((x, y), kind, need)] in order of the flow a loss would cut
         self.asg = {}            # (x, y) -> [worker numbers]
         self.pairs = []          # [((x, y), num)] carried one a round
         self.alerted = set()     # worker numbers answering an alert (gate.reserve keeps them home)
-        self.refused = {}        # (x, y) -> worker numbers that said they cannot answer it (kept while the alert lasts)
         self.g_need = 0
         self.carry = None        # ((x, y), num) written this round
+        self.refused = {}        # (x, y) -> worker numbers that said they cannot answer it (kept while the alert lasts)
         self.ring = set(ring_tiles(self.cx, self.cy))
         self.etiles = comms.entrance_tiles(self.cx, self.cy)
         self.eset = set(self.etiles)
@@ -113,34 +129,7 @@ class HomeState:
         self.r = 0
         self.pin_now = 0         # home.replace: pinned responders this round (core_unit.turn)
         self.dbg = bool(cfg["debug"]["report"] or cfg["debug"]["log"])
-        # v12 ring.hold2 (docs/selection-argument-3.md 5.4): the trigger is an enemy barrier on my ring only; an
-        # entrance tile the "ring" alert named (ring_sent) on which my conveyor then stood (ring_placed) and was lost
-        # (ring_lost) is never named again this game
-        self.ring2 = bool(hc["ring2"])
-        self.ring_sent = set()
-        self.ring_placed = set()
-        self.ring_lost = set()
-        # v12 line.duel2 (5.4 item 3): enemy spikes taken out of the duel alerts for the game: a spike of mine seen beside
-        # it for more than the spike clock (14), or seen beside it and then gone while it stands
-        self.duel2 = bool(hc["duel2"])
-        self.duel_seen = {}
-        self.duel_done = set()
-        self.duel_alerted = set()    # every tile ever named in a duel alert (a refusal may come when it no longer is one)
-        # v13 line.duel3 (5.2 as amended in 13.2 O2): enemy spikes out of my vision that a builder saw touching a line of
-        # mine that was delivering (R_THREAT status R_THREAT_DUEL3): (x, y) -> reporter. Named as duel alerts (the
-        # reporter first) until a refusal ends them for the game (duel_done), the line.duel2 bookkeeping. They do not
-        # change cls (the class stays the state of the line the core sees).
-        self.d3on = bool(hc["duel3"])
-        self.d3 = {}
         self.spike_loss = False      # raid.dry (argument 6, 5.1 item 1 (a)): a line tile of mine lost beside an enemy spike
-        # v13 ring.corners (docs/selection-argument-4.md 5.3; trigger of docs/selection-argument-5.md 5.4): a duel on an
-        # enemy spike at d2 is named on a free corner tile of my ring beside it (the spot), once per corner and game; a
-        # refusal of a corner alert (every end of that duel) ends the corner and its enemy spike for the game
-        self.corners_on = bool(hc["corners"])
-        self.corner_tiles = [(self.cx - 1, self.cy - 1), (self.cx + 2, self.cy - 1), (self.cx - 1, self.cy + 2),
-                             (self.cx + 2, self.cy + 2)]
-        self.corner_done = set()
-        self.corner_for = {}         # corner (x, y) named -> the enemy spike (x, y) its duel is on
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -151,26 +140,11 @@ class HomeState:
         if not self.on:
             return
         if status == comms.R_THREAT_DUEL3:
-            if self.d3on and (x, y) not in self.duel_done and not self.in_core_vision(x, y):
-                if (x, y) not in self.d3:
-                    self.stats["d3_reports"] = self.stats.get("d3_reports", 0) + 1
-                self.d3.setdefault((x, y), sender)
+            self.events.append(("duel3", x, y, sender))
             return
         if status == comms.R_THREAT_REFUSE:
             self.refused.setdefault((x, y), set()).add(sender)
-            if self.corners_on and (x, y) in self.corner_for:
-                self.corner_done.add((x, y))
-                e = self.corner_for.pop((x, y))
-                if e not in self.duel_done:
-                    self.duel_done.add(e)
-                    self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
-                self.stats["corner_done"] = self.stats.get("corner_done", 0) + 1
-            if (self.duel2 or self.d3on) and (x, y) in self.duel_alerted and (x, y) not in self.duel_done:
-                # line.duel2 (5.4 item 3, "one duel per enemy spike and game"): any refusal of a duel alert ends that
-                # target for the game. Added after the scene games: a second builder re-dueled an enemy spike whose first
-                # duel spike was lost out of the core's sight (experiments/2026-11-21-v12-local/scene.txt, "AGAIN")
-                self.duel_done.add((x, y))
-                self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
+            self.events.append(("refuse", x, y, sender))
             if self.r2:
                 self._let_go((x, y), sender)
             return
@@ -204,14 +178,6 @@ class HomeState:
             del self.remote_all[xy]
             self.remote.pop(xy, None)
 
-    def holders(self, core):
-        """gate.reserve2 (5.4): the builders holding a live alert: the responders the core named this round and every
-        reporter of a remote tile that has not let go (remote_all; a tile in it is a live alert: make_alerts)."""
-        out = set(self.alerted)
-        for xy, d in self.remote_all.items():
-            out.update(n for n in d if n in core.workers)
-        return out
-
     def pinned(self, core):
         """home.replace (5.3): responders named for a hit tile that an enemy builder stands orthogonally beside, the cause
         lasting longer than the tile's max HP / 2 rounds (HIT_DMG 2 a round), i.e. longer than the tile would
@@ -225,7 +191,7 @@ class HomeState:
                 n += len(self.asg.get(xy, ()))
         return n
 
-    # ---- per round
+    # ---- per round (facts only; dec_line.core_turn follows it in core_unit.turn)
     def update(self, core, ct, r):
         if not self.on:
             return
@@ -283,17 +249,6 @@ class HomeState:
             else:
                 enemy_at[xy] = info["et"]
         espikes_all = [xy for xy, et in enemy_at.items() if et == EntityType.SPIKE]
-        if self.duel2:
-            mysp = [(info["x"], info["y"]) for b, info in self.known.items() if b in seen and info["team"] == 1 and
-                    info["et"] == EntityType.SPIKE]
-            for s in espikes_all:
-                near = any(cheb1(s, m) and s != m for m in mysp)
-                if near and s not in self.duel_seen:
-                    self.duel_seen[s] = r
-                if s in self.duel_seen and s not in self.duel_done and \
-                        (not near or r - self.duel_seen[s] > answer.spike_clock(EntityType.SPIKE)):
-                    self.duel_done.add(s)
-                    self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
         # losses: my line building gone from a tile I can see, after a hit by the enemy or beside an enemy spike
         for b in self.prev_ids - seen:
             info = self.known.pop(b, None)
@@ -307,8 +262,8 @@ class HomeState:
                     self.spike_loss = True
                 self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
                 self.stats["losses"] += 1
-                if xy in self.eset and not self.ring2:
-                    self.ring_trig = True
+                if xy in self.eset:
+                    self.entr_lost = True
         self.prev_ids = seen
         # inflow over one harvester output period
         self.hist.append((nti, nv))
@@ -366,32 +321,11 @@ class HomeState:
             del self.remote[xy]
         # ring and spikes
         self.ering = [(xy[0], xy[1], et) for xy, et in enemy_at.items() if xy in self.ring]
-        if any(et == EntityType.BARRIER for x, y, et in self.ering):
-            self.ring_trig = True
         line_xy = set(mine_at)
         self.espikes = [s for s in espikes_all if any(cheb1(s, t) for t in line_xy) or any(cheb1(s, t) for t in self.ring)]
-        if self.ring2:
-            for xy in self.ring_sent:
-                if xy in mine_at:
-                    self.ring_placed.add(xy)
-            for xy in [xy for xy in self.ring_placed if xy not in mine_at]:
-                if ct.is_in_vision(Position(xy[0], xy[1])):
-                    self.ring_placed.discard(xy)
-                    self.ring_lost.add(xy)
-                    self.stats["ring2_lost"] = self.stats.get("ring2_lost", 0) + 1
-        self.free_entr = []
-        if self.ring_trig:
-            for xy in self.etiles:
-                x, y = xy
-                if 0 <= x < self.W and 0 <= y < self.H and xy not in mine_at and xy not in enemy_at and \
-                        not any(cheb1(xy, s) for s in espikes_all) and xy not in self.ring_lost:
-                    P = Position(x, y)
-                    try:
-                        if ct.is_in_vision(P) and ct.get_tile_env(P) == Environment.EMPTY and \
-                                ct.get_tile_building_id(P) is None:
-                            self.free_entr.append(xy)
-                    except Exception:
-                        pass
+        self.espikes_all = espikes_all
+        self.mine_at = mine_at
+        self.enemy_at = enemy_at
         # class
         if self.lost:
             self.cls = comms.HC_CUT
@@ -403,7 +337,6 @@ class HomeState:
             self.stats["cut_rounds"] += 1
         elif self.cls == comms.HC_PRESSED:
             self.stats["pressed_rounds"] += 1
-        self.make_alerts(core, ct, r, mine_at)
 
     def weight(self, core, xy, mine_at):
         """Flow a loss of tile xy would cut: follow my conveyors from xy to an entrance; the core's count of the chains
@@ -424,157 +357,6 @@ class HomeState:
                    cur[1] + (1 if d == Direction.SOUTH else -1 if d == Direction.NORTH else 0))
         return 1.0
 
-    def corner_spots(self, ct, mine_at):
-        """ring.corners: enemy spike at d2 (Chebyshev 2 from my 2x2 block, R-CORE-01) -> the free corner tile of my ring
-        beside it, not used before this game (corner_done), with no other live enemy spike in reach of it (n_e = 1, the
-        rule of line.duel2: argument 3 P18). A corner already named for a spike stays its spot. No corner: the spike
-        gets a plain duel alert (as without the switch)."""
-        es = [s for s in self.espikes]
-        allsp = set(es)
-        out = {}
-        for c, s in self.corner_for.items():
-            if s in allsp and s not in self.duel_done:
-                out[s] = c
-        used = set(out.values())
-        for s in es:
-            if s in out or s in self.duel_done:
-                continue
-            d = max(max(self.cx - s[0], 0, s[0] - (self.cx + 1)), max(self.cy - s[1], 0, s[1] - (self.cy + 1)))
-            if d != 2:
-                continue
-            for c in self.corner_tiles:
-                if c in self.corner_done or c in used or not cheb1(c, s):
-                    continue
-                x, y = c
-                if not (0 <= x < self.W and 0 <= y < self.H) or c in mine_at:
-                    continue
-                if any(cheb1(c, o) for o in allsp if o != s):
-                    continue            # n_e >= 2
-                P = Position(x, y)
-                try:
-                    if not (ct.is_in_vision(P) and ct.get_tile_env(P) == Environment.EMPTY and
-                            ct.get_tile_building_id(P) is None):
-                        continue
-                except Exception:
-                    continue
-                out[s] = c
-                used.add(c)
-                break
-        return out
-
-    def make_alerts(self, core, ct, r, mine_at):
-        al = []
-        for xy, h in self.hits.items():
-            if h["spike"]:
-                continue                          # a spike-touched tile dies before an answer arrives (duel instead)
-            al.append((-self.weight(core, xy, mine_at), xy, "heal", g_of(h["k"])))
-        for xy, s in self.remote.items():
-            if xy not in self.hits:
-                al.append((-1.0, xy, "remote", 1))
-        if self.duel:
-            cfor = {}
-            if self.corners_on:
-                cfor = self.corner_spots(ct, mine_at)
-            for s in self.espikes:
-                if s in self.duel_done:
-                    continue
-                w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
-                c = cfor.get(s)
-                if c is not None:
-                    # ring.corners: the alert names the corner tile (the builder reads the enemy spike beside it)
-                    if c not in self.corner_for:
-                        self.stats["corner_alerts"] = self.stats.get("corner_alerts", 0) + 1
-                    self.corner_for[c] = s
-                    al.append((-w, c, "corner", 1))
-                    continue
-                if self.duel2:
-                    self.duel_alerted.add(s)
-                al.append((-w, s, "duel", 1))
-            if self.d3on:
-                for s in [s for s in self.d3 if s in self.duel_done]:
-                    del self.d3[s]
-                for s in sorted(self.d3):
-                    self.duel_alerted.add(s)
-                    al.append((-1.0, s, "duel3", 1))      # the core does not see that line: weight 1
-        if self.ring_on and self.ring_trig and self.free_entr:
-            al.append((-100.0, self.free_entr[0], "ring", 1))
-            if self.ring2:
-                self.ring_sent.add(self.free_entr[0])
-        al.sort()
-        self.alerts = [(xy, kind, need) for w, xy, kind, need in al]
-        live = set(xy for xy, kind, need in self.alerts)
-        for xy in [xy for xy in self.refused if xy not in live]:
-            del self.refused[xy]
-        self.g_need = sum(need for xy, kind, need in self.alerts if kind in ("heal", "remote"))
-        # responders: keep those already given, fill from free builders nearest the tile (last heartbeat position)
-        away = core.strike.squad if core.strike.phase >= comms.PH_GO else set()
-        bad = set(away) | set(core.pulsers) | set(core.cull)
-        old = self.asg
-        asg = {}
-        used = set()
-        lat = 1 + len(self.alerts)
-        for xy, kind, need in self.alerts:
-            no = self.refused.get(xy, ())
-            keep = [n for n in old.get(xy, []) if n in core.workers and n not in bad and n not in used and n not in no]
-            if kind == "duel3" and not keep:
-                s = self.d3.get(xy)
-                keep = [s] if s is not None and s in core.workers and s not in bad and s not in used and s not in no else []
-            if kind == "remote":
-                s = self.remote.get(xy)
-                keep = [s] if s is not None and s in core.workers and s not in bad else []
-                if self.r2:
-                    # gate.reserve2: every live reporter of the tile keeps answering it
-                    keep = sorted(n for n in self.remote_all.get(xy, ()) if n in core.workers and n not in bad
-                                  and n not in used)
-            cands = []
-            for n, w in core.workers.items():
-                if n in used or n in bad or n in keep or n in no:
-                    continue
-                pos = w.get("pos")
-                if pos is None:
-                    continue
-                d = abs(pos[0] - xy[0]) + abs(pos[1] - xy[1])
-                if kind == "heal":
-                    h = self.hits[xy]
-                    if not reach_ok(d, lat, h["hp"], h["k"]):
-                        continue
-                cands.append((d, n))
-            cands.sort()
-            got = list(keep)
-            for d, n in cands:
-                if len(got) >= need:
-                    break
-                got.append(n)
-            alone = kind == "heal" and need >= 2 and len(got) < need
-            if alone:
-                got = []                          # k >= 3: nobody goes alone (the tile is left to the rebuild)
-            if not got and self.dbg:
-                # diagnosis 2 (docs/selection-argument-2.md 5.5, report lines only): why this alert got nobody this round
-                if alone:
-                    why = "alone"
-                elif no and any(n in no for n in core.workers):
-                    why = "refused"
-                elif kind == "heal" and any(w.get("pos") is not None and n not in bad and n not in used
-                                            for n, w in core.workers.items()):
-                    why = "reach"
-                else:
-                    why = "nobody"
-                self.stats["al_none_" + why] = self.stats.get("al_none_" + why, 0) + 1
-            if got:
-                asg[xy] = got
-                used.update(got)
-                if xy not in old:
-                    self.stats["alerts_new"] += 1
-        self.asg = asg
-        self.alerted = used
-        self.pairs = [(xy, n) for xy, kind, need in self.alerts for n in asg.get(xy, [])]
-        if self.pairs:
-            self.carry = self.pairs[r % len(self.pairs)]
-        elif self.alerts:
-            self.carry = (self.alerts[r % len(self.alerts)][0], comms.ASG_NONE)
-        else:
-            self.carry = None
-
     # ---- store (core.write_all)
     def head_bits(self):
         if not self.on:
@@ -586,3 +368,81 @@ class HomeState:
         if not self.on or self.carry is None:
             return 0
         return comms.pack_home_alert(self.carry[0][0], self.carry[0][1])
+
+
+# ---- builder side (facts the line answer reads; dec_line.builder_observe calls them)
+def home_alert(b):
+    """The core's home head and alert as this builder last read them: (cls, the named worker number, alert tile or
+    None)."""
+    cls, num = comms.unpack_home_head(b.head_raw)
+    ax, ay, valid = comms.unpack_home_alert(b.sq_raw)
+    T = ay * b.W + ax if valid and 0 <= ax < b.W and 0 <= ay < b.H else None
+    return cls, num, T
+
+
+def core_vision(b, x, y):
+    """(x, y) is in my core's vision (the builder's copy of HomeState.in_core_vision)."""
+    c = b.core_xy()
+    if c is None:
+        return False
+    return min((x - c[0] - dx) ** 2 + (y - c[1] - dy) ** 2 for dx in (0, 1) for dy in (0, 1)) <= CORE_VIS_R2
+
+
+def deliv_tiles(b, r):
+    """The tiles of my lines that deliver now: every harvester of mine that delivered (Builder.delivered) and the
+    conveyors from it to the core (my map)."""
+    mem = b.mem
+    conn = b.connected(r)
+    out = set()
+    for h in mem.harv:
+        if not b.delivered(h, r):
+            continue
+        out.add(h)
+        for v, d in mem.nbrs(h):
+            if v not in conn:
+                continue
+            j = v
+            for _ in range(64):
+                if j in out and j != v:
+                    break
+                out.add(j)
+                dd = mem.bdir[j] - 1
+                if dd < 0:
+                    break
+                nx = mem.step(j, dd)
+                if nx < 0 or not (mem.bkind[nx] == K_CONV and mem.bteam[nx] == 1):
+                    break
+                j = nx
+    return out
+
+
+def track_delivered(b, r):
+    """At each output-period check (FLOW_WINDOW rounds, doc:1219) add the harvesters of mine that delivered to b.ld_deliv."""
+    mem = b.mem
+    if r % FLOW_WINDOW == 0 and mem.harv:
+        for h in mem.harv:
+            if b.delivered(h, r):
+                b.ld_deliv.add(h)
+
+
+def hp_drops(b, ct):
+    """My line buildings in vision whose HP fell since this builder last read them: [(tile, previous hp, hp)] in the
+    order of ct.get_nearby_buildings(); b.ld_hp keeps the last HP read of each."""
+    mem = b.mem
+    last = b.ld_hp
+    out = []
+    for bid in ct.get_nearby_buildings():
+        info = mem.reg.get(bid)
+        if info is None or info[2] != 1 or info[1] not in LINEK:
+            continue
+        t = info[0][0]
+        try:
+            hp = ct.get_hp(bid)
+        except Exception:
+            continue
+        prev = last.get(bid)
+        last[bid] = hp
+        if prev is None or hp >= prev:
+            continue
+        out.append((t, prev, hp))
+    return out
