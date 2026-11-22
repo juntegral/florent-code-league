@@ -1,0 +1,41 @@
+S1 window W = 97 (nearest-rank p90 of 90 first-cut rounds of our weak-four losses)
+== S1
+  1 we eat rocks   stable-version scene games: won 68, lost 42; pairs 2250
+  2 Merch Trader   stable-version scene games: won 12, lost 22; pairs 210
+  3 Pantheon       stable-version scene games: won 10, lost 22; pairs 162
+  4 TF             stable-version scene games: won 6, lost 2; pairs 10
+  5 Cookie SE      stable-version scene games: won 4, lost 19; pairs 56
+  6 Coreflood      stable-version scene games: won 5, lost 8; pairs 35
+  7 O(1)           stable-version scene games: won 6, lost 14; pairs 70
+  8 AlphaDuck      stable-version scene games: won 4, lost 10; pairs 32
+  proposed:
+  main    1 we eat rocks   won  v502  d2c6731b-b856-4750-a9b3-ecafe3249bf8 game 2  map fano      vs Pantheon                 (rank  3) core_destroyed rounds 416 | HOME_CUT r61 d_core 3 by spike conn 1->0 rec20 True rec50 True
+  main    1 we eat rocks   lost v502  9e233b0c-a39f-4dd0-b3c2-ae33966efdec game 4  map heimaey   vs Pantheon                 (rank  3) core_destroyed rounds 440 | HOME_CUT r40 d_core 2 by spike conn 1->0 rec20 False rec50 False
+  main    2 Merch Trader   won  v148  bfdb1de7-3336-49fd-99af-519b08658faf game 5  map senja     vs Erebus                   (rank  9) titanium_collected rounds 1000 | HOME_CUT r86 d_core 7 by spike conn 6->5 rec20 False rec50 False
+  main    2 Merch Trader   lost v148  4ef95880-cbe2-4c57-9c21-3615a706d8f1 game 3  map hallands  vs we eat rocks             (rank  1) titanium_collected rounds 1000 | HOME_CUT r42 d_core 4 by spike conn 2->0 rec20 False rec50 False
+  reserve (overlaps main maps where no other pair existed):
+  reserve 3 Pantheon       won  v23   9e233b0c-a39f-4dd0-b3c2-ae33966efdec game 1  map tjorn     vs we eat rocks             (rank  1) core_destroyed rounds 782 | HOME_CUT r16 d_core 4 by spike conn 1->0 rec20 False rec50 False
+  reserve 3 Pantheon       lost v23   100fa4d0-ad53-411e-a3d2-31ee2b0f6467 game 3  map hallands  vs we eat rocks             (rank  1) titanium_collected rounds 1000 | HOME_CUT r74 d_core 7 by spike conn 1->0 rec20 False rec50 False
+  reserve 5 Cookie SE      won  v28   ef2d27c4-ee64-4478-aa02-fb1f914f24a7 game 4  map senja     vs we eat rocks             (rank  1) core_destroyed rounds 282 | HOME_CUT r43 d_core 3 by spike conn 3->1 rec20 True rec50 True
+  reserve 5 Cookie SE      lost v28   eed7212c-8724-4de6-8250-6269ead2120a game 2  map fano      vs we eat rocks             (rank  1) titanium_collected rounds 1000 | HOME_CUT r79 d_core 3 by spike conn 4->3 rec20 False rec50 False
+
+== S2
+  1 we eat rocks   stable-version scene games: won 142, lost 74; pairs 8244; S2 conditions won=core_destroyed lost=core_destroyed
+  2 Merch Trader   stable-version scene games: won 25, lost 19; pairs 403; S2 conditions won=titanium_collected lost=core_destroyed
+  3 Pantheon       stable-version scene games: won 22, lost 34; pairs 607; S2 conditions won=core_destroyed lost=core_destroyed
+  4 TF             stable-version scene games: won 8, lost 6; pairs 36; S2 conditions won=core_destroyed lost=core_destroyed
+  5 Cookie SE      stable-version scene games: won 8, lost 20; pairs 128; S2 conditions won=core_destroyed lost=core_destroyed
+  6 Coreflood      stable-version scene games: won 19, lost 16; pairs 286; S2 conditions won=core_destroyed lost=core_destroyed
+  7 O(1)           stable-version scene games: won 10, lost 11; pairs 95; S2 conditions won=core_destroyed lost=core_destroyed
+  8 AlphaDuck      stable-version scene games: won 5, lost 12; pairs 47; S2 conditions won=core_destroyed lost=core_destroyed
+  proposed:
+  main    1 we eat rocks   won  v413  0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4 game 7  map tjorn     vs Merch Trader             (rank  2) core_destroyed rounds 213
+  main    1 we eat rocks   lost v413  0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4 game 2  map fano      vs Merch Trader             (rank  2) core_destroyed rounds 506 | HOME_CUT r37 d_core 4 by spike conn 2->1 rec20 True rec50 True
+  main    2 Merch Trader   won  v174  c6e57173-31cb-453e-896d-8a982d336a2d game 3  map dovre     vs we eat rocks             (rank  1) titanium_collected rounds 1000 | HOME_CUT r174 d_core 9 by spike conn 6->5 rec20 True rec50 True
+  main    2 Merch Trader   lost v174  2ecff1f3-20af-4acc-9f26-148da2bc2c1c game 4  map heimaey   vs we eat rocks             (rank  1) core_destroyed rounds 300 | HOME_CUT r42 d_core 4 by spike conn 2->1 rec20 False rec50 True
+  reserve (overlaps main maps where no other pair existed):
+  reserve 3 Pantheon       won  v23   f7d45ad3-7894-441d-a657-f21f26dbb02f game 5  map senja     vs we eat rocks             (rank  1) core_destroyed rounds 449 | HOME_CUT r75 d_core 4 by spike conn 6->5 rec20 False rec50 False
+  reserve 3 Pantheon       lost v23   59235f4e-1505-4e63-9068-0dc17a472b65 game 5  map hallands  vs we eat rocks             (rank  1) core_destroyed rounds 433 | HOME_CUT r171 d_core 7 by spike conn 1->0 rec20 False rec50 True
+  reserve 4 TF             won  v16   23b133db-cd06-4bc2-97dc-4ebd6cea9260 game 6  map fano      vs we eat rocks             (rank  1) core_destroyed rounds 195 | HOME_CUT r22 d_core 3 by spike conn 2->1 rec20 True rec50 True
+  reserve 4 TF             lost v16   23b133db-cd06-4bc2-97dc-4ebd6cea9260 game 3  map tjorn     vs we eat rocks             (rank  1) core_destroyed rounds 613 | HOME_CUT r360 d_core 5 by spike conn 3->2 rec20 False rec50 False
+

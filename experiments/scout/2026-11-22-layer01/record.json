@@ -1,0 +1,14 @@
+{
+ "experiment": "scout/2026-11-22-layer01",
+ "question": "Scouting layers 0 and 1 (docs/scout-method.md) for S1 (home line cut) and S2 (how top teams win), and the layer-2 game selection, fixed before any game is read.",
+ "constraints_kept": ["no server request (no fcode call)", "no sealed scoring map game opened; held-out games refused for either team id (holdout.Holdout.why + graphfeat.refuse_holdout) and only counted", "2 worker processes", "no game deep-read, no expectation written", "no replay file in this folder"],
+ "order": [
+  {"step": 1, "cmd": "python3 -I experiments/scout/2026-11-22-layer01/scene_table.py > experiments/scout/2026-11-22-layer01/scene_table.txt", "out": ["scene_games.jsonl", "scene_table.txt"], "note": "first run decodes 1107 games with 2 workers; later runs reuse scene_games.jsonl (--recompute to redo)"},
+  {"step": 2, "cmd": "python3 -I experiments/scout/2026-11-22-layer01/stability.py > experiments/scout/2026-11-22-layer01/stability.txt", "out": ["stability.txt"]},
+  {"step": 3, "cmd": "python3 -I experiments/scout/2026-11-22-layer01/select.py > experiments/scout/2026-11-22-layer01/selection.txt", "out": ["selection.txt", "selection.json"]},
+  {"step": 4, "doc": "selection.md (rule as applied, proposed games, surprises)"}
+ ],
+ "rule_changes_before_reading": ["S1 scene first filtered by 'cut before the team's stock60'; replaced by 'cut round <= 97' (p90 of our weak-four losing cuts) because stock60 is our bot's gate and let a round-601 cut through", "R6 added: S2 skips S1's games so each game is read for one question"],
+ "not_written": "report.md: the harness refused report files from the agent; the text is in the agent's hand-back",
+ "inputs": ["ops/features/*.json", "loop/ladder/20261121T233325Z-ladder.json", "experiments/2026-11-20-replay-reading/detect.jsonl", "replays under the scratch directory (ops/intel.py DEFAULT_SCRATCH)"]
+}

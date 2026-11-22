@@ -1,0 +1,153 @@
+layer 0: feature files 2110; without us 493; with us 1617
+  refused (never opened) 402: b: held-out (opponent, map) pair 184; a: match of a held-out challenge set 152; graphfeat: refused, b: held-out (opponent, map) pair 66
+  opened for the tables 1107 (decoder result = server result in all but 0)
+  top 8: 1 we eat rocks 3205, 2 Merch Trader 3031, 3 Pantheon 2949, 4 TF 2887, 5 Cookie SE 2751, 6 Coreflood 2677, 7 O(1) 2667, 8 AlphaDuck 2620
+
+refused games of the top 8 without us vs top-half opponents (counted from the feature file's top-level result only):
+  we eat rocks           120 games: L coinflip 1, L core_destroyed 19, L titanium_collected 23, W coinflip 1, W core_destroyed 40, W titanium_collected 36
+  Merch Trader            35 games: L coinflip 1, L core_destroyed 11, L titanium_collected 6, L titanium_stored 2, W coinflip 1, W core_destroyed 2, W titanium_collected 12
+  Pantheon                38 games: L core_destroyed 5, L titanium_collected 7, W core_destroyed 13, W titanium_collected 12, W titanium_stored 1
+  TF                       8 games: L titanium_collected 2, W core_destroyed 4, W titanium_collected 2
+  Cookie SE               15 games: L core_destroyed 5, L titanium_collected 6, W core_destroyed 1, W titanium_collected 3
+  Coreflood                8 games: L core_destroyed 4, L titanium_collected 3, W titanium_stored 1
+  O(1)                    12 games: L core_destroyed 2, L titanium_collected 6, W core_destroyed 2, W titanium_collected 2
+  AlphaDuck               14 games: L core_destroyed 7, L titanium_collected 4, W core_destroyed 1, W titanium_collected 2
+
+S1. home delivery line cut (HOME_CUT per seat), games vs top-half opponents
+team                   games  wins | cut games       cut_r -1conn <stock60  <v_conn  <ownhit d_core | rec20         rec50         ended_in_w20  | won|cut    won|rec20  won|norec20 won|nocut 
+we eat rocks             319   212 | 200/319 (63%)      84     55      160      143      179      3 | 20/200 (10%)  58/200 (29%)  6/200 (3%)    | 124/200    17/20      104/174    88/119    
+Merch Trader              75    34 | 57/75 (76%)        71     47       55       54       56      4 | 12/57 (21%)   26/57 (46%)   0/57 (0%)     | 20/57      6/12       14/45      14/18     
+Pantheon                  99    32 | 66/99 (67%)       101     83       56       52       66      4 | 8/66 (12%)    15/66 (23%)   0/66 (0%)     | 18/66      3/8        15/58      14/33     
+TF                        21    12 | 19/21 (90%)       138     46       11        6       15      5 | 3/19 (16%)    4/19 (21%)    0/19 (0%)     | 11/19      3/3        8/16       1/2       
+Cookie SE                 44    16 | 40/44 (91%)        90   59.5       21       10       34      4 | 7/40 (18%)    15/40 (38%)   0/40 (0%)     | 13/40      2/7        11/33      3/4       
+Coreflood                 45    24 | 27/45 (60%)        84     69        9        6       16      6 | 8/27 (30%)    11/27 (41%)   0/27 (0%)     | 8/27       3/8        5/19       16/18     
+O(1)                      29    10 | 24/29 (83%)        42     32       14        5       22      3 | 10/24 (42%)   15/24 (62%)   0/24 (0%)     | 8/24       5/10       3/14       2/5       
+AlphaDuck                 30    10 | 20/30 (67%)      81.5   53.5       14       14       20    2.5 | 3/20 (15%)    6/20 (30%)    0/20 (0%)     | 6/20       1/3        5/17       4/10      
+meowsaurus               751   250 | 541/751 (72%)      54     34      387      215      525      3 | 114/541 (21%) 164/541 (30%) 17/541 (3%)   | 91/541     18/114     63/410     159/210   
+meowsaurus v10            79    32 | 53/79 (67%)        77     62       36       13       50      3 | 9/53 (17%)    14/53 (26%)   4/53 (8%)     | 11/53      2/9        6/40       21/26     
+meowsaurus vs top8       329    58 | 255/329 (78%)      40     20      217      144      251      3 | 55/255 (22%)  83/255 (33%)  1/255 (0%)    | 19/255     3/55       16/199     39/74     
+  columns: cut_r = median round of HOME_CUT; -1conn = median (cut round - first_conn); <stock60 / <v_conn / <ownhit = cuts before the team's stock60 (or never) / first voltium connection (or never) / its first damage to the enemy core (or never); d_core = median Chebyshev distance of the killed tile to the team's core block; rec20/rec50 = recovered within 20/50 rounds; ended_in_w20 = game ended inside the 20-round window without recovery; won|X = wins among games with X (norec20 excludes ended_in_w20)
+
+S1c. early cut = HOME_CUT at round <= 97 (nearest-rank p90 of the first-cut rounds of our 90 weak-four losses with a cut)
+team                   games | early cut      won|early      won|no early   | rec20|early rec50|early
+we eat rocks             319 | 111/319 (35%)  68/111 (61%)   144/208 (69%)  | 11/111     35/111    
+Merch Trader              75 | 34/75 (45%)    12/34 (35%)    22/41 (54%)    | 9/34       19/34     
+Pantheon                  99 | 32/99 (32%)    10/32 (31%)    22/67 (33%)    | 5/32       7/32      
+TF                        21 | 8/21 (38%)     6/8 (75%)      6/13 (46%)     | 2/8        3/8       
+Cookie SE                 44 | 23/44 (52%)    4/23 (17%)     12/21 (57%)    | 5/23       8/23      
+Coreflood                 45 | 14/45 (31%)    6/14 (43%)     18/31 (58%)    | 4/14       7/14      
+O(1)                      29 | 20/29 (69%)    6/20 (30%)     4/9 (44%)      | 8/20       13/20     
+AlphaDuck                 30 | 14/30 (47%)    4/14 (29%)     6/16 (38%)     | 3/14       6/14      
+meowsaurus               751 | 423/751 (56%)  49/423 (12%)   201/328 (61%)  | 102/423    149/423   
+meowsaurus v10            79 | 33/79 (42%)    6/33 (18%)     26/46 (57%)    | 8/33       11/33     
+meowsaurus vs top8       329 | 221/329 (67%)  11/221 (5%)    47/108 (44%)   | 54/221     82/221    
+
+S1b. means, replaced tile, number of cut events, cuts inflicted on the opponent
+team                     cuts   spike builder turret  unknown |  replaced kind=harv |  n_cuts med   inflicted | inflicted med (wins / losses)
+we eat rocks              200     147      43     20        1 |        52        29 |           2   250 games | 4 / 2
+Merch Trader               57      51       3      3        0 |         7         8 |           5    51 games | 3 / 3
+Pantheon                   66      66       0      0        0 |         4        18 |           1    86 games | 4 / 6
+TF                         19      18       1      0        0 |         4         0 |           3    15 games | 5 / 5
+Cookie SE                  40      40       0      0        0 |         2        13 |           5    24 games | 7 / 0
+Coreflood                  27      27       0      0        0 |         4         7 |           3     7 games | 0 / 0
+O(1)                       24      24       0      0        0 |         1         5 |           5    22 games | 2 / 2
+AlphaDuck                  20      20       0      0        0 |         0         1 |         2.5    23 games | 5 / 3
+meowsaurus                541     335     206     35        2 |       181        80 |           3   119 games | 0 / 0
+meowsaurus v10             53      24      28      5        0 |        17        11 |           2    23 games | 0 / 0
+meowsaurus vs top8        255     239      25     10        0 |        47        36 |           5    17 games | 0 / 0
+
+S2. how the games end, games vs top-half opponents
+team                   games  wins | win conditions of WINS                   | win conditions of LOSSES                
+we eat rocks             319   212 | core_destroyed 145, titanium_collected 65, coinflip 2 | core_destroyed 78, titanium_collected 28, coinflip 1
+Merch Trader              75    34 | titanium_collected 26, core_destroyed 6, coinflip 2 | titanium_collected 20, core_destroyed 19, coinflip 2
+Pantheon                  99    32 | core_destroyed 24, titanium_collected 8  | core_destroyed 35, titanium_collected 31, coinflip 1
+TF                        21    12 | core_destroyed 8, titanium_collected 4   | core_destroyed 6, titanium_collected 3  
+Cookie SE                 44    16 | core_destroyed 9, titanium_collected 7   | core_destroyed 20, titanium_collected 8 
+Coreflood                 45    24 | core_destroyed 21, titanium_collected 3  | core_destroyed 16, titanium_collected 5 
+O(1)                      29    10 | core_destroyed 10                        | core_destroyed 11, titanium_collected 8 
+AlphaDuck                 30    10 | core_destroyed 5, titanium_collected 5   | core_destroyed 12, titanium_collected 8 
+meowsaurus               751   250 | core_destroyed 138, titanium_collected 111, harvesters 1 | core_destroyed 269, titanium_collected 232
+meowsaurus v10            79    32 | core_destroyed 20, titanium_collected 12 | titanium_collected 29, core_destroyed 18
+meowsaurus vs top8       329    58 | titanium_collected 39, core_destroyed 18, harvesters 1 | core_destroyed 154, titanium_collected 117
+
+S2b. timing (medians; W = wins, L = losses; '-' = none)
+team                   | rounds W/L  | 1st atk W/L | 1st fire W/L | core hit W/L | core hit share W/L | rounds of core_destroyed wins
+we eat rocks           | 329.5/440   |    19/23    |     9/9     |   190/214   | 153/212 27/107 | n 145, median 236, min 136, max 888
+Merch Trader           |  1000/1000  |  20.5/33.5  |  21.5/34    |   553/592.5 | 10/34 2/41     | n 6, median 507, min 327, max 760
+Pantheon               |   589/796   |    23/16    |    23/16    |   199/117   | 25/32 2/67     | n 24, median 472.5, min 250, max 888
+TF                     |   536/601   |  17.5/17    |    21/17    |   159/172   | 9/12 3/9       | n 8, median 325, min 112, max 664
+Cookie SE              |   662/236.5 |    29/38    |    29/38    |   170/106   | 15/16 7/28     | n 9, median 360, min 188, max 767
+Coreflood              |  70.5/243   |    16/55    |    16/47    |    16/24    | 22/24 7/21     | n 21, median 69, min 61, max 204
+O(1)                   | 375.5/458   |    13/53    |    13/54    | 149.5/166.5 | 10/10 4/19     | n 10, median 375.5, min 191, max 634
+AlphaDuck              | 809.5/257.5 |  23.5/36    |    24/36    |   296/-     | 6/10 0/20      | n 5, median 413, min 288, max 619
+meowsaurus             |   317/648   |   111/64.5  |   114/69    |   129/153   | 138/250 30/501 | n 138, median 158, min 77, max 834
+meowsaurus v10         |   297/1000  | 121.5/89.5  | 121.5/98    |   136/126.5 | 20/32 4/47     | n 20, median 158, min 78, max 412
+meowsaurus vs top8     |  1000/513   |    38/35    |   100/34    | 135.5/182   | 18/58 4/271    | n 18, median 206, min 142, max 643
+
+S2c. end state (medians, W/L): titanium collected, titanium stock, voltium, ammo, voltium collected, builders
+team                   | ti_coll       | ti          | volt        | ammo        | volt_coll   | builders
+we eat rocks           | 1880/370      | 132.5/50    | 0/0         | 180/0       | 260/0       | 6/3
+Merch Trader           | 8770/1760     | 171.5/133   | 0/0         | 0/0         | 0/0         | 5.5/5
+Pantheon               | 4895/390      | 310.5/36    | 0/0         | 1250/0      | 1025/0      | 8.5/3
+TF                     | 2750/120      | 120/36      | 0/0         | 305/160     | 320/90      | 7.5/4
+Cookie SE              | 7195/1265     | 491/114.5   | 0/0         | 2435/108    | 1435/130    | 12.5/3
+Coreflood              | 350/640       | 75/51       | 0/410       | 100/300     | 260/570     | 3/3
+O(1)                   | 1235/1220     | 130.5/51    | 0/0         | 573/476     | 545/460     | 5/5
+AlphaDuck              | 4910/780      | 418.5/98    | 0/0         | 759/0       | 625/0       | 14/2.5
+meowsaurus             | 2180/420      | 64/225      | 0/0         | 65/0        | 195/10      | 4/4
+meowsaurus v10         | 1980/920      | 61/770      | 0/0         | 100/0       | 250/50      | 5/4
+meowsaurus vs top8     | 25010/310     | 61/143      | 0/0         | 0/0         | 0/0         | 1/3
+
+S2d. harvester curve (medians, W/L): connected harvesters at r100, r250, r500, end; max; first round of max; harvesters at end
+team                   | c100      | c250      | c500      | c_end     | c_max     | c_max_round | harv_end
+we eat rocks           | 2.5/1     | 3/0       | 4/1       | 6/0       | 6/2       | 179/49      | 6/2
+Merch Trader           | 3/2       | 4.5/2     | 5/1.5     | 5/0       | 7/5       | 175/122     | 6/4
+Pantheon               | 1.5/1     | 4/0       | 6/0       | 7/0       | 7/1       | 402.5/13    | 9/0
+TF                     | 1.5/1     | 4/1       | 5/0       | 4/0       | 5.5/3     | 186/112     | 5.5/0
+Cookie SE              | 5/3       | 8/1       | 8/0       | 8/0       | 9/5       | 242.5/79    | 9/5
+Coreflood              | 5/4       | 8/4       | 8/0       | 5/0       | 5/6       | 40/81       | 5/4
+O(1)                   | 2.5/2     | 2.5/1     | 2.5/0     | 4/0       | 4/3       | 113.5/33    | 4/3
+AlphaDuck              | 3/1.5     | 8/0       | 10/0      | 10/0      | 11/3.5    | 337.5/61    | 11/2.5
+meowsaurus             | 8/1       | 8/0       | 8/0       | 8/0       | 8/4       | 43/41       | 8.5/2
+meowsaurus v10         | 7.5/2     | 8/0.5     | 8/0       | 7.5/0     | 7.5/4     | 55.5/40     | 7.5/1
+meowsaurus vs top8     | 8/0       | 8/0       | 8/0       | 8/0       | 8/3       | 26/36       | 10/2
+  (c100/c250/c500 only over games longer than that round)
+
+S2e. spending: entities built over the game, per kind (medians, W/L)
+team                   | builder_b | harvester | conveyor  | splitter  | barrier   | mine      | gunner    | sentinel  | spike     | launcher 
+we eat rocks           | 7/7       | 8/4       | 46/30     | 0/0       | 0/0       | 13/10     | 0/0       | 3/0       | 13/15     | 2/2      
+Merch Trader           | 10/11     | 94.5/8    | 54.5/70   | 0/0       | 3/0       | 24.5/16   | 0/0       | 0/0       | 19/11     | 1/2      
+Pantheon               | 11/7      | 9.5/2     | 76.5/19   | 0/0       | 16/10     | 23.5/22   | 9.5/0     | 8.5/0     | 12.5/22   | 2/2      
+TF                     | 12/9      | 10/4      | 30.5/22   | 0/0       | 3.5/1     | 0/0       | 0/0       | 2.5/0     | 12.5/20   | 0/0      
+Cookie SE              | 24/12.5   | 10.5/8    | 60.5/61.5 | 0/0       | 2/0       | 11.5/14   | 0/0.5     | 2/0       | 15/5      | 0/0      
+Coreflood              | 3/7       | 5/10      | 22/39     | 0/0       | 0/0       | 0/4       | 0/0       | 3/0       | 5/6       | 1/1      
+O(1)                   | 7/9       | 4.5/8     | 31/36     | 0/0       | 4.5/1     | 7.5/8     | 8/4       | 0.5/1     | 10.5/11   | 0/0      
+AlphaDuck              | 26.5/8    | 12.5/6.5  | 87.5/58.5 | 0/0       | 13/3.5    | 3/3       | 1/0       | 4/0       | 33/10.5   | 0/0      
+meowsaurus             | 5/6       | 10/7      | 33/55     | 0/0       | 0/0       | 0/0       | 0/0       | 3/0       | 0/0       | 0/0      
+meowsaurus v10         | 5/8       | 9/7       | 35/55     | 0/0       | 0/0       | 0/0       | 0/1       | 3.5/0     | 0/1       | 0/0      
+meowsaurus vs top8     | 4/6       | 744/7     | 30/60     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+
+opponents (top-half) per team: games by opponent rank band 1-8 / 9-16 / 17-25
+  we eat rocks           281 / 38 / 0
+  Merch Trader           67 / 8 / 0
+  Pantheon               99 / 0 / 0
+  TF                     21 / 0 / 0
+  Cookie SE              40 / 4 / 0
+  Coreflood              45 / 0 / 0
+  O(1)                   29 / 0 / 0
+  AlphaDuck              30 / 0 / 0
+  meowsaurus             329 / 111 / 311
+  meowsaurus v10         10 / 24 / 45
+  meowsaurus vs top8     329 / 0 / 0
+maps per team (games): 
+  we eat rocks           dovre 35, fano 60, hallands 27, heimaey 71, oresund 4, senja 64, tjorn 58
+  Merch Trader           dovre 7, fano 10, hallands 8, heimaey 12, oresund 9, senja 17, tjorn 12
+  Pantheon               dovre 14, fano 18, hallands 8, heimaey 23, oresund 2, senja 13, tjorn 21
+  TF                     dovre 3, fano 5, hallands 3, heimaey 4, senja 1, tjorn 5
+  Cookie SE              dovre 4, fano 9, hallands 5, heimaey 12, oresund 2, senja 7, tjorn 5
+  Coreflood              dovre 4, fano 9, hallands 3, heimaey 9, oresund 2, senja 14, tjorn 4
+  O(1)                   dovre 3, fano 6, hallands 2, heimaey 7, senja 6, tjorn 5
+  AlphaDuck              dovre 3, fano 3, hallands 3, heimaey 5, oresund 1, senja 8, tjorn 7
+  meowsaurus             dovre 104, fano 95, hallands 97, heimaey 100, inari 14, lofoten 14, oresund 127, samso 10, senja 95, tjorn 95
+  meowsaurus v10         dovre 12, fano 8, hallands 11, heimaey 11, inari 4, lofoten 3, oresund 11, samso 1, senja 8, tjorn 10
+  meowsaurus vs top8     dovre 44, fano 44, hallands 44, heimaey 42, inari 3, lofoten 1, oresund 66, senja 42, tjorn 43

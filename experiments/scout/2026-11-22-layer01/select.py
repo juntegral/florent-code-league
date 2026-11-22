@@ -6,7 +6,13 @@ Rule (as applied; written and committed before anyone reads the chosen games)
   R1 team: ladder snapshot loop/ladder/20261121T233325Z-ladder.json ranks 1-8, taken in rank (rating) order.
   R2 game: without us, opponent of the top half (ranks 1-25 of the snapshot), not refused (scene_table.pool()).
   R3 version stable: the team's version in that game has >= 3 games on disk (stability.py, "all").
-  R4 scene present: S1 = the team's seat has a HOME_CUT (scene_table.py definition). S2 = every R2 game has the scene
+  R4 scene present: S1 = the team's seat has a HOME_CUT (scene_table.py definition) in the window of our own losing
+     cuts: cut round <= W, W = the nearest-rank 90th percentile of the first-cut rounds of our weak-four losses
+     (experiments/2026-11-20-replay-reading/detect.jsonl, the 90 losses with a cut; computed below). The S1 problem
+     is the early cut (our cut before stock60 won 8 of 81, experiments/2026-11-20-replay-reading/record.json); a cut of
+     one harvester out of six at round 600 is not it. (A first try used "before the team's stock60"; stock60 =
+     ammo//2 + voltium >= 60 is our bot's gate, and teams that turn voltium into ammo and fire never reach it, so it let
+     a round-601 cut through. Replaced before any game was read.) S2 = every R2 game has the scene
      (a result between strong teams); the won game must end with the team's most frequent win condition among its R2-R3
      wins, the lost game with the most frequent win condition among its R2-R3 losses.
   R5 one won + one lost game per team; the four games of a question (two teams) on four different maps.
@@ -16,6 +22,8 @@ Rule (as applied; written and committed before anyone reads the chosen games)
      T3 stronger opponent first (lower opponent rank), summed over the pair;
      T4 later completed_at first (closer to the version the team runs now); T5 gid.
   A team with no pair that satisfies R2-R5 given the maps already taken is skipped; the next team is tried.
+  R6 the two questions do not share a game: S2 is chosen after S1 and skips every S1 game (main and reserve), so each
+     game is read for one question only.
   Reserves: the same procedure continued over the remaining teams for two more pairs, on maps not used by the main four
   and not by each other; if no such pair exists, overlap with the main maps is allowed and flagged.
 Usage: python3 -I experiments/scout/2026-11-22-layer01/select.py   (prints; writes selection.json)"""
@@ -55,18 +63,22 @@ def main():
     for e in ent:
         e["team"] = gmap[e["gid"]]["teams"][e["side"]]["team_name"]
     top8 = sorted(v for v in L.values() if v[0] <= S.TOP8)
-    out = {}
+    W_, n_ = S.early_window()
+    print("S1 window W = %d (nearest-rank p90 of %d first-cut rounds of our weak-four losses)" % (W_, n_))
+    out = {"S1_window": W_}
+    taken = set()
     for q in ("S1", "S2"):
         print("== %s" % q)
         cands = {}
         for rk, nm, rt in top8:
             es = [e for e in ent if e["team"] == nm and vcount[(nm, e["version"])] >= 3]
             if q == "S1":
-                es = [e for e in es if e["cut"]]
+                es = [e for e in es if e["cut"] and e["cut"]["r"] <= W_]
                 W = [e for e in es if e["won"]]
                 Lo = [e for e in es if not e["won"]]
                 wc = (None, None)
             else:
+                es = [e for e in es if e["gid"] not in taken]
                 wcw = modal([e["win_condition"] for e in es if e["won"]])
                 wcl = modal([e["win_condition"] for e in es if not e["won"]])
                 W = [e for e in es if e["won"] and e["win_condition"] == wcw]
@@ -132,6 +144,7 @@ def main():
         print("  reserve%s:" % (" (overlaps main maps where no other pair existed)" if flag else ""))
         b = show("reserve", res_)
         out[q] = {"main": a, "reserve": b, "reserve_overlaps_main_maps": flag}
+        taken |= {x["gid"] for x in a + b}
         print()
     with open(os.path.join(HERE, "selection.json"), "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)

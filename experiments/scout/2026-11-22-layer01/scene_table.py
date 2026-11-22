@@ -41,10 +41,14 @@ Per seat (team t, opponent o; rounds are replay rounds, decode.py convention: st
                 ammo // 2 + voltium >= 60 / 140; this is the quantity our bot gates on, bots/v4d/strike.py:67, used here
                 only as a neutral resource level), conn_peak_before_cut (max conn in rounds < c).
   S2 timing     first_attack = first round an o entity took damage (= ops/intel.py feature first_attack_round);
-                first_fire = first round a turret of t fired; first_core_hit = first round o's core HP is below its
+                first_fire = first round a turret of t fired (decode.py "fire" = fire_turret updates of gunner, sentinel,
+                spike AND launcher, so a launcher throw counts); first_core_hit = first round o's core HP is below its
                 round-0 HP; rounds = game length.
   S2 end state  t's titanium_collected, titanium stock, voltium, ammo, voltium_collected in the last round; conn and
                 harvesters at rounds 100, 250, 500 and the last round, conn max and its first round.
+  S2 spending   per kind, entities t built over the game (ops/features <file>.features.<side>.built, decode.py result).
+  reference     "meowsaurus vs top8": our games against ranks 1-8 only (the top-8 rows are mostly against ranks 1-8, see
+                the opponents block at the end).
 Usage: python3 -I experiments/scout/2026-11-22-layer01/scene_table.py [--recompute]
 Writes scene_games.jsonl (one row per opened game, both seats) next to this file; prints the tables."""
 import json
@@ -66,6 +70,15 @@ TOP8, HALF = 8, 25
 NS = (20, 50)
 BELTS = ("conveyor", "splitter")
 OUT = os.path.join(HERE, "scene_games.jsonl")
+
+
+def early_window():
+    """W = nearest-rank 90th percentile of the first-cut rounds of our weak-four losses (detect.jsonl of
+    experiments/2026-11-20-replay-reading): the window in which our own losing cuts happen."""
+    weak4 = ("Pantheon", "The Flotte Experience", "Lorem Ipsum", "Big O")
+    xs = sorted(x["cut"]["r"] for x in map(json.loads, open(os.path.join(ROOT, "experiments", "2026-11-20-replay-reading", "detect.jsonl")))
+                if x["opponent"] in weak4 and not x["won"] and x["cut"])
+    return xs[-(-9 * len(xs) // 10) - 1], len(xs)
 
 
 def ladder():
@@ -108,7 +121,8 @@ def pool():
             why = "missing replay"
         games.append({"gid": "%s_%s" % (mid, n), "match_id": mid, "n": n, "map": mp_, "kind": d.get("kind"),
                       "completed_at": d.get("completed_at"), "winner": d["winner_side"], "win_condition": d["win_condition"],
-                      "rounds": d["rounds"], "teams": d["teams"], "path": path, "refused": why})
+                      "rounds": d["rounds"], "teams": d["teams"], "path": path, "refused": why,
+                      "built": {s: d["features"][s]["built"] for s in "AB"}})
     return games
 
 
@@ -253,7 +267,7 @@ def entries(games, res, L):
             if r_op > HALF:
                 continue
             if me["team_name"] == US:
-                lab = [US] + ([US + " v10"] if me["version"] == 10 else [])
+                lab = [US] + ([US + " v10"] if me["version"] == 10 else []) + ([US + " vs top8"] if r_op <= TOP8 else [])
             elif US in names or r_me > TOP8:
                 continue
             else:
@@ -261,7 +275,8 @@ def entries(games, res, L):
             e = dict(x["seats"][s])
             e.update({"gid": g["gid"], "match_id": g["match_id"], "n": g["n"], "map": g["map"], "side": s,
                       "version": me["version"], "opp": op["team_name"], "opp_rank": r_op, "won": x["winner"] == s,
-                      "win_condition": x["win_condition"], "rounds": x["rounds"], "completed_at": g["completed_at"]})
+                      "win_condition": x["win_condition"], "rounds": x["rounds"], "completed_at": g["completed_at"],
+                      "built": g["built"][s]})
             for lb in lab:
                 out.append((lb, e))
     return out
@@ -295,6 +310,16 @@ def s1_table(rows_by):
           " (or never); d_core = median Chebyshev distance of the killed tile to the team's core block; rec20/rec50 = recovered"
           " within 20/50 rounds; ended_in_w20 = game ended inside the 20-round window without recovery; won|X = wins among games"
           " with X (norec20 excludes ended_in_w20)")
+    print()
+    W_, n_ = early_window()
+    print("S1c. early cut = HOME_CUT at round <= %d (nearest-rank p90 of the first-cut rounds of our %d weak-four losses with a cut)" % (W_, n_))
+    print("%-22s %5s | %-14s %-14s %-14s | %-10s %-10s" % ("team", "games", "early cut", "won|early", "won|no early", "rec20|early", "rec50|early"))
+    for lab, es in rows_by:
+        ec = [e for e in es if e["cut"] and e["cut"]["r"] <= W_]
+        ne = [e for e in es if not (e["cut"] and e["cut"]["r"] <= W_)]
+        print("%-22s %5d | %-14s %-14s %-14s | %-10s %-10s" % (
+            lab, len(es), pct(len(ec), len(es)), pct(sum(1 for e in ec if e["won"]), len(ec)), pct(sum(1 for e in ne if e["won"]), len(ne)),
+            "%d/%d" % (sum(1 for e in ec if e["cut"]["rec20"]), len(ec)), "%d/%d" % (sum(1 for e in ec if e["cut"]["rec50"]), len(ec))))
     print()
     print("S1b. means, replaced tile, number of cut events, cuts inflicted on the opponent")
     print("%-22s %6s %7s %7s %6s %8s | %9s %9s | %11s %11s | %s" % (
@@ -354,15 +379,21 @@ def s2_table(rows_by):
     for lab, es in rows_by:
         W = [e for e in es if e["won"]]
         Lo = [e for e in es if not e["won"]]
-
-        def f2(get, src):
-            return med([get(e) for e in src if e["rounds"] > (int(get.__name__[1:]) if get.__name__.startswith("r") else -1)])
         c = lambda r: "%s/%s" % (med([e["conn_at"][r] for e in W if e["rounds"] > int(r)]),  # noqa: E731
                                  med([e["conn_at"][r] for e in Lo if e["rounds"] > int(r)]))
         g2 = lambda k: "%s/%s" % (med([e[k] for e in W]), med([e[k] for e in Lo]))  # noqa: E731
         print("%-22s | %-9s | %-9s | %-9s | %-9s | %-9s | %-11s | %s" % (
             lab, c("100"), c("250"), c("500"), g2("conn_end"), g2("conn_max"), g2("conn_max_round"), g2("harv_end")))
     print("  (c100/c250/c500 only over games longer than that round)")
+    print()
+    kinds = ("builder_bot", "harvester", "conveyor", "splitter", "barrier", "mine", "gunner", "sentinel", "spike", "launcher")
+    print("S2e. spending: entities built over the game, per kind (medians, W/L)")
+    print("%-22s | %s" % ("team", " | ".join("%-9s" % k[:9] for k in kinds)))
+    for lab, es in rows_by:
+        W = [e for e in es if e["won"]]
+        Lo = [e for e in es if not e["won"]]
+        print("%-22s | %s" % (lab, " | ".join("%-9s" % ("%s/%s" % (med([e["built"].get(k, 0) for e in W]), med([e["built"].get(k, 0) for e in Lo])))
+                                              for k in kinds)))
     print()
 
 
@@ -402,7 +433,7 @@ def main():
     ref = [g for g in games if g["refused"]]
     rc = {}
     for g in ref:
-        k = g["refused"].split(",")[0][:60]
+        k = g["refused"][:70]
         rc[k] = rc.get(k, 0) + 1
     print("  refused (never opened) %d: %s" % (len(ref), "; ".join("%s %d" % kv for kv in sorted(rc.items(), key=lambda kv: -kv[1]))))
     print("  opened for the tables %d (decoder result = server result in all but %d)" % (len(todo), len(bad)))
@@ -425,7 +456,7 @@ def main():
         print("  %-22s %3d games: %s" % (nm, len(xs), ", ".join("%s %d" % kv for kv in sorted(wcs.items()))))
     print()
     ent = entries(games, res, L)
-    order = [v[1] for v in top8] + [US, US + " v10"]
+    order = [v[1] for v in top8] + [US, US + " v10", US + " vs top8"]
     rows_by = [(lab, [e for (lb, e) in ent if lb == lab]) for lab in order]
     s1_table(rows_by)
     s2_table(rows_by)
