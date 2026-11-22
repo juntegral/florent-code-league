@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Counts quoted in record.json (report only): per v14 scene entry, the pairings of the scene grid that entry won and the
 base (c_log_base = v13 SHIP3) lost and the other way, with the base's win condition in the base-only ones; the max
-unit-turn time of a v14 seat in cpu_solo.txt and cpu_rerun.txt (solo runs) and in the parallel grids.
+unit-turn time of a v14 seat in cpu_solo.txt and cpu_rerun.txt (solo runs) and in the parallel grids; the scene rows
+with a problem in a v14 seat.
   python3 -I summary14.py > summary.txt"""
 import collections
 import glob
@@ -63,3 +64,16 @@ for fn in ("cpu_solo.txt", "cpu_rerun.txt"):
     vals.sort()
     print("%s: v14 seats %d, max %s, second %s, turns >= 5 ms %d, timed-out turns %d" % (
         fn, len(vals), vals[-1] if vals else None, vals[-2] if len(vals) > 1 else None, slow, tle))
+bad = 0
+tle = []
+for r in rows:
+    rp = r.get("replay") or {}
+    for t, e in (("A", r["a"]), ("B", r["b"])):
+        if not e.startswith("bots/v14"):
+            continue
+        if r["exit"] or r.get("stderr_tb") or rp.get("stdout_errors") or r["report"][t]["caught_errors"] or not rp:
+            bad += 1
+        if (rp.get("tle_turns") or {}).get(t):
+            tle.append((r["a"], r["b"], r["map"], t, rp["max_exec_us"][t]))
+print("scene grid: v14 seats with an exit code, traceback, stdout error, caught error or no replay: %d; with a timed-out "
+      "turn: %d %s" % (bad, len(tle), tle))

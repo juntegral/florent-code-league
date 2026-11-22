@@ -1,0 +1,68 @@
+{
+ "what": "v14 = v13 SHIP3 (v12 SHIP2 + line.duel3, bots/v13/entries.py SHIP3) + the switches of docs/selection-argument-7.md (5.2-5.3, 11) as amended by 13.2 O3, O11 and 13.3: claim.first, claim.contest (O3 form), and the posture bundle tidef2 (posture.py) = volt.first off + claim.* on near maps only (posture.split) + gate.ahead. Arm A = SHIP3 + claim.first + claim.contest (main.py = c_report.py = main_armA.py = c_report_armA.py); arm C = SHIP3 + tidef2 (main_armC.py, c_report_armC.py). Local checks only: nothing uploaded or activated. Sealed maps never used; the verdict maps lofoten and samso never run; inari only in the identity grid.",
+ "code_at": "677a8e2 (bots/v14 of every game in this folder: the identity grid i_*, the scene grid s_grid_r1..r3, cpu_solo, cpu_rerun; git diff 677a8e2 -- bots/v14 is empty). Earlier commits 60c05e6 (first build) and the fix of the reopen path are superseded; their partial grid rows were deleted before the rerun.",
+ "workers": "2 worker processes (RG_JOBS=2, rungames.py caps it at 2); cpu_solo.py and cpu_rerun.py one game at a time with nothing else running",
+ "commands": [
+  "sh experiments/2026-11-22-v14-local/checks.sh i   (identity: i_ident, i_main, i_eco -> identity14.py -> i_identity.txt)",
+  "sh experiments/2026-11-22-v14-local/checks.sh s   (scene grid s_grid_r*.jsonl -> scene14.py -> scene.txt; compare14.py -> compare.txt)",
+  "sh experiments/2026-11-22-v14-local/checks.sh c   (cpu_solo.py -> cpu_solo.txt; tools/upload_lint.py bots/v14 -> lint.txt)",
+  "the first s run reused 85 stale rows of the pre-fix code (a WIP snapshot had kept s_grid_r1.jsonl); they were deleted and resume.py ran the 85 games again on 677a8e2 (s_grid_r3.jsonl, s_grid.log lines 4-5); scene14.py and compare14.py were then rerun on s_grid_r1..r3",
+  "python3 -I experiments/2026-11-22-v14-local/cpu_rerun.py > cpu_rerun.txt   (solo reruns of the two v14 seats over 5 ms)",
+  "python3 -I experiments/2026-11-22-v14-local/summary14.py > summary.txt"
+ ],
+ "entries": {
+  "main.py / c_report.py / main_armA.py / c_report_armA.py / c_log.py": "arm A = SHIP3 + claim.first + claim.contest (the entry meant to ship if it passes)",
+  "main_armC.py / c_report_armC.py / c_log_armC.py": "arm C = SHIP3 + tidef2 (posture.py)",
+  "main_base.py / c_report_base.py / c_log_base.py": "SHIP3 (every new switch off)",
+  "c_report_first.py / c_log_first.py": "SHIP3 + claim.first alone (local scenes only)"
+ },
+ "design_choices": [
+  "claim.first acts on every ore the generic chain planner builds, Voltium included (5.2 'all ores'; 13.2 O12 asked to say so); not on economy maps (pit not crossable: the eco path reorders jobs with conv_first and no enemy reaches the ores) and not on scripted chains (5.2). It uses the existing builder.plan job order 'claim_first' (harvester, then the conveyors from the ore back to the receiver). Exception of 5.2: an enemy conveyor on one of the ore's four neighbours keeps 'out' (R-HAR-04).",
+  "claim.contest timing (13.2 O3 (가), 'timed with claim.first on'): my harvester stands at start + d_u + 1, start from a list-scheduling model of my n_open builders (free from rounds 1..n_open) over the board in the v14 order without the switch (key0), an ore within 2 of an earlier one waiting for that builder (assign's rule), task length d_u + 1 next to the core else 3 d_u + 1 (13.2 O12 item 2's model), no start before the ore was known; the enemy blocks at d_e + 2 (out at round 1, one tile a round, one build action). Contested = own-half titanium ore (Manhattan d_u < d_e, strict) with d_e + 2 <= my time (ties go to the enemy). All Manhattan to the core blocks; walls and launcher throws are not modelled (modelling them would widen the set; conservative).",
+  "claim.contest window clause (not in 13.2; added as the conservative reading of I8 H3 and O3's 'the enemy reaches before us'): an ore counts only while a builder leaving this round still stands there by d_e + 1 (r + d_u + 1 <= d_e + 1); so nothing is named after round W + H. Reason: in the first build's scene a far ore (d_u 13) was named at r47 on tjorn when the enemy core first became known, a naming that can change no race.",
+  "claim.contest enemy position: the seen enemy core, else every position the symmetry candidates still allow, and an ore must pass for each (with one candidate this is 5.3's mem.enemy_guess; with several, the stricter reading instead of enemy_guess's cands[0]).",
+  "claim.contest choice and cap: of the contested open ores the one nearest to me (smallest d_u; ties smaller d_e, then y, then x); at most one per game: once the named ore is claimed no other is named; before that the naming may move as the board grows (133 named vs 131 claimed games in arm A's scene grid).",
+  "claim.contest in the core: the named ore sorts before Voltium (key -1), is exempt from the adjacent-ore wait, and its builder gets a harvester-only task (claim_only); the core tells the builder through the board position of that entry in S_CTRL bits 27-31 (comms.pack_contest; free bits). Reopen path (13.2 O3 (다)): the claimer's R_DONE reopens the ore once (entry 'contest' 2: ordinary key, wait rule again); a later R_DONE closes it only when sent by the builder now holding it (the first claimer resends R_DONE until it sees the ore closed, builder.effect: found in the first scene run, where the resend closed the reopened ore); the first claimer, if given the ore again, drops its old R_DONE and builds the chain as an ordinary task.",
+  "posture.split class rule (13.2 O11; information at game start): the core fixes the class in its round-0 turn from its own core position and the symmetry candidates its round-0 sight leaves (MapMem.sense): near when the Manhattan gap between the two 4x4 core rings (max(0,|dx|-3) + max(0,|dy|-3)) is <= 20 for every candidate enemy core; with the candidates disagreeing, or none, far (the class that changes fewer parts). 20 = the near/far cut of the counts the posture rests on (experiments/2026-11-22-selection-7/count7.py header line 16: D = walk between the core rings, near D <= 20); the Manhattan gap is its start-time proxy (walls unknown; it is a lower bound of the walk). No map names. Launcher range not used (the bot cannot know at round 0 whether the enemy throws).",
+  "arm C defence 'by spikes and heals, gunners only once ammo exists' = the existing defend.py gate: anti_turret 'gunner' builds a gunner only at ammo >= ammo_reserve 24 and a spike otherwise; heal on. No new defence switch; the later Voltium line moves the same gate. (5.6's TIDEF with anti_turret 'spike' and 3 builders is withdrawn by 13.2 O11 and has no entry.)",
+  "arm C titanium first = volt.first off (TIDEF's knob): titanium ores sort before Voltium in assignment; the allowed Voltium ores stay on the board, so a second builder can still take one in parallel (scene: 19/182 arm C games had a Voltium harvester in the same round or one round before the first titanium one). No stricter rule added.",
+  "arm C builder count unchanged on every map (13.2 O10: worker count waits for diagnosis D1).",
+  "gate.ahead (own key gate.ahead, inside tidef2, on near and far maps): the salvo leaves PREP only while my titanium inflow measured at the core entrances (CoreUnit.rate) is above 2.5 per enemy harvester known (R-HAR-02: one stack of 10 every 4 rounds); 'known' = the larger of the core's own sight and the largest count any builder carries in its heartbeat (comms.pack_hb_stamp: round low 6 bits + count in bits 6-8, only with gate.ahead; MapMem.eharv). Departure gate only (placing and firing unchanged). With no enemy harvester known the gate asks only rate > 0.",
+  "assign.walk, turns.bind and diagnosis D1 of 5.4-5.5 are not built (not in this build's instructions); their config keys of 11 item 2 are not added (they would be unused).",
+  "the v13 add-on entries (avoid, clock, corners, raid, raidkeep, first, duel3) are not copied into bots/v14; v13 FIRST stays a name in entries.py only"
+ ],
+ "identity": {
+  "file": "i_identity.txt (last 15 lines)",
+  "required": "main_base.py and c_report_base.py vs bots/v13/main.py (SHIP3): same 72/72 each (6 opponents x 6 combat maps x 2 seats)",
+  "main": "arm A: c_report.py, c_log.py, main_armA.py, c_report_armA.py vs main.py: same 12/12 each; arm C: c_report_armC.py, c_log_armC.py vs main_armC.py: same 12/12 each (vs v4d, combat maps, both seats)",
+  "eco": "main_base.py, main.py (arm A), main_armC.py, c_report_first.py vs bots/v13/main.py on oresund and inari: same 4/4 each"
+ },
+ "safety": {
+  "errors": "332 identity games and 728 scene games: no exit code, traceback, stdout error or caught error in a v14 seat (i_identity.txt last line; summary.txt last line)",
+  "tle": "one timed-out turn in a v14 seat in the parallel grids: spike_mine vs c_log_armC.py, dovre, seat B, 20806 us (s_grid_r1.jsonl), with two games at a time. Rerun alone: c_report_armC.py 3 times max 2205-2300 us, c_log_armC.py 2 times max 2286-2858 us, base 2 times 1691-2507 us, no turn >= 5 ms (cpu_rerun.txt). Read as machine noise (the replay is deterministic: the same decisions ran at under 3 ms alone).",
+  "cpu_solo": "28 v14 seats alone (the 8 heaviest of the grids + arm A / arm C vs v4d on hallands, dovre, b076 and vs siege_drain, spike_raider on dovre): max 6807 us (arm A core at r470, siege_drain on dovre; the opponent had a 13200 us timed-out turn in the same run), all others <= 3256 us, 0 timed-out turns (cpu_solo.txt, summary.txt). Rerun alone 3 times: max 1720-1957 us, core top turn <= 1447 us; base 1689-1842 us (cpu_rerun.txt).",
+  "inari": "one turn of 6665 us in c_report_first.py vs v4d on inari seat A (i_eco_r1.jsonl), two games at a time; its result equals SHIP3's; not rerun (inari is used only for identity).",
+  "upload_lint": "tools/upload_lint.py bots/v14: 0 problems (lint.txt)"
+ },
+ "scenes": {
+  "file": "scene.txt (scene14.py; 182 games per entry: 7 opponents x 13 maps x 2 seats, seed 1)",
+  "claim.first": "arm A: 1485 claim_first plans where the planning builder placed the harvester first, 0 where it placed a plan conveyor first with no harvester of ours on the ore since the plan (27 where another builder's harvester already stood, 618 plans with no harvester job, 397 with no harvester placed in the window); 'out' plans 18 (the enemy-conveyor exception; first_leak 11 in the last report lines). claim.first alone: 1556 harvester-first, 0 violations. Arm C: 750 harvester-first, 0 violations (claim.first only on near maps). Base: no claim_first plan.",
+  "claim.contest": "arm A: a named ore in 133/182 games, claimed in 131 (never more than one), reopened after our harvester stood in 131/131 (0 reopen before the harvester), chain delivered after the reopen (a second R_DONE) in 108/131; 0 cases of the contested task planned after the first Voltium plan. Arm C (near maps only): claimed 42/182, reopened 42, chain delivered 40, 0 violations. Base and claim.first alone: none named.",
+  "posture class per map (round 0, both seats agree on every map)": "near: fano (gap 10), heimaey (15/20), tjorn (11/18), b12 (6), b250 (18), b26 (5), b283 (12); far: dovre (22/44), hallands (24/48), senja (9/15/24, candidates disagree), b076 (13/22, disagree), b10 (23), b17 (7/15/22, disagree) (scene.txt:206-219). Against the counts' walk class (count7 T3, tables7.txt:68-74): heimaey is far there (D 21) and near here; senja is near there (D 19) and far here (symmetry unresolved at round 0).",
+  "arm C titanium before Voltium (placement of the first harvester of each kind)": "titanium first 163, same round 14 (all heimaey, r7), Voltium first 5 (all b076 seat A, V r10 / Ti r11) of 182; base 105 / 2 / 75; first round with Voltium collected: median r31 arm C, r18 base, r21 arm A (scene.txt:140-141, 220-221, 244-245)",
+  "arm C gunner before ammo": "gunners placed while the ammo the builder could see (last round's ammo + 2 per Voltium converted and collected) was below 24: 0 in every entry; games with a gunner 96 (arm C), first gunner median r72 (base r65)",
+  "gate.ahead": "arm C: the departure gate held in 31/182 games, 5891 held rounds, 1232 passes (last core report line of each game; scene.txt:223)"
+ },
+ "wins_report_only": {
+  "file": "compare.txt, summary.txt",
+  "arm A (c_log.py) vs base": "182 pairings: 143 wins vs base 146; base-only 23 (22 where the base won by core destruction, 1 by harvesters), arm-only 20",
+  "arm C (c_log_armC.py) vs base": "182 pairings: 139 vs 146; base-only 21 (17 core destruction, 3 titanium collected, 1 harvesters), arm-only 14",
+  "claim.first alone vs base": "182 pairings: 138 vs 146; base-only 26 (23 core destruction), arm-only 18",
+  "note": "local wins and threat bots are not a gate (CLAUDE.md '봇을 바꾸는 결정은 측정으로 한다'); argument 7 section 8 judges on the server's paired blocks. The 'protect the salvo' line of section 8 (base won by core destruction, candidate lost) has 22 local pairings for arm A: they would have to be read before any upload (section 8 table, row '지킬 것: 사격조')."
+ },
+ "not_done": [
+  "diagnosis D1, assign.walk / turns.bind (5.4-5.5): not in this build",
+  "no server action: nothing uploaded or activated",
+  "the base-only pairings of compare.txt were not read (report only, as instructed)"
+ ]
+}
