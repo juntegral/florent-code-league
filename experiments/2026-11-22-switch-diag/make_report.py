@@ -39,7 +39,7 @@ n0 = sum(1 for d in fid if d["fidelity"]["first_divergence"] is None)
 w("## 재현도\n")
 w("- 표본 %d판 중 %d판이 서버 리플레이와 처음부터 끝까지 같다(`fidelity.first_divergence` 없음). 갈린 판: %s\n" % (
     len(fid), n0, ", ".join("%s g%d(r%s)" % (d["gid"][:8], d["sel"]["n"], d["fidelity"]["first_divergence"]) for d in fid if d["fidelity"]["first_divergence"] is not None) or "없음"))
-w("- 발동 수(켠 가지): 첫 표본 16판과 확장 판을 합친 표는 아래 '판별 표'.\n")
+w("- LOG가 행동을 바꾸는가: `log_equiv.txt` (같은 가지 판에서 main.py, 보고 입구, 로그 입구가 1000라운드 모두 같음).\n- 짝 비교는 첫 표본 16판에서만 했다(확장 판은 짝을 만들지 않음).\n- 발동 수(켠 가지): 첫 표본 16판과 확장 판을 합친 표는 아래 '판별 표'.\n")
 
 w("## 판별 표 (스위치가 발동한 판)\n")
 w("| 판 | 서버 | 맵 | 상대 | 재현 갈림 | 스위치 | 발동 라운드(수) | 켠 결과 | 끈 결과 | 갈림(켠/끈) | 켠: 발동·+25·+50·+100·끝 | 끈: 같은 지점 | 건물 손실 켠/끈 | 끈 가지의 같은 종류 발동 수 | 틀 |")
@@ -60,7 +60,7 @@ for d in R:
         pngs = ", ".join("`%s`(r%s)" % (v["png"].split("/")[-1], ",".join(map(str, v["rounds"]))) for v in fi.values()) if fi else "-"
         w("| %s g%d%s | %d | %s | %s v%d | %s | %s | %s (%d) | %s | %s | %s | %s | %s | %d/%d | %s | %s |" % (
             d["gid"][:8], s["n"], "" if d["gid"] in PRIMARY else " (ext)", s["server_version"], s["map"], s["opp"][:14], s["opp_version"],
-            d["fidelity"]["first_divergence"], sw, ",".join(map(str, fr[:6])) + ("..." if len(fr) > 6 else ""), len(fr),
+            (d["fidelity"]["first_divergence"] if d["fidelity"]["first_divergence"] is not None else "-"), sw, ",".join(map(str, fr[:6])) + ("..." if len(fr) > 6 else ""), len(fr),
             res(b["on"], us), res(b["off"], us), b["diverge_on_off"],
             " | ".join(num(b["on"]["cp"], k) for k in ("fire", "+25", "+50", "+100", "end")).replace(" | ", " / "),
             " / ".join(num(b["off"]["cp"], k) for k in ("fire", "+25", "+50", "+100", "end")),
@@ -86,7 +86,7 @@ for sw in SW:
     dbl = [b["on"]["cp"]["+50"]["builders"] - b["off"]["cp"]["+50"]["builders"] for d, b in div]
     med = lambda x: ("%.1f" % statistics.median(x)) if x else "-"
     w("| %s | %d | %d | %d | %s | %s (n=%d) | %s | %s |" % (sw, nfire, len(div), len(flips), "; ".join(flips) or "-", med(dti), len(dti), med(dhp), med(dbl)))
-w("\n'+50'은 첫 발동 라운드 + 50(게임이 먼저 끝나면 끝 라운드). 승패는 우리 쪽 기준.\n")
+w("\n주의(사실): 끈 가지의 상대는 반응하는 인형이다. 실제 상대 봇이 우리 스위치에 어떻게 답하는지는 이 표에 없고, 아래 짝 비교(서버 판 둘)로만 본다. 승패 바뀜 칸은 찾는 용도이며 같은 판 한 번씩의 결과다(반복·seed 변화 없음).\n\n'+50'은 첫 발동 라운드 + 50(게임이 먼저 끝나면 끝 라운드). 승패는 우리 쪽 기준.\n")
 w("발동이 없는 판(%d판)과 전체 발동 수는 `run_diag.txt`, `run_diag2.txt`와 `results/*.json`의 `fire_n`에 있다.\n" % len(nofire))
 
 pp = os.path.join(HERE, "pairs_result.jsonl")

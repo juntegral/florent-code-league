@@ -1,0 +1,85 @@
+V3LOG r=109 id=677380006 num=2 pos=(19,25) lost [(6, 2, 21, 23)]; ld duel3 report (22,27) via deliv (21,26)
+V3LOG r=112 id=677380006 num=2 pos=(18,26) ld take core (23,28) was=None
+V3LOG r=114 id=856489542 num=3 pos=(15,20) ld take core (22,27) was=None
+V3LOG r=118 id=677380006 num=2 pos=(19,29) ld release (23,28) no duel spot
+V3LOG r=127 id=856489542 num=3 pos=(22,25) ld duel spike (22,26) on (22,27) d3 ne=1
+V3LOG r=150 id=856489542 num=3 pos=(25,30) ld take core (23,29) was=None; state idle_n=0 task=True expl=324 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=151 id=856489542 num=3 pos=(25,30) ld duel spike (24,30) on (23,29) ne=1
+V3LOG r=181 id=677380006 num=2 pos=(11,18) ld duel3 report (14,16) via deliv (15,17)
+V3LOG r=183 id=677380006 num=2 pos=(13,18) lost [(4, 1, 16, 16), (2, 1, 16, 17)]; ld take core (14,16) was=None; ld duel3 report (15,15) via deliv (16,16)
+V3LOG r=185 id=856489542 num=3 pos=(24,20) ld duel3 report (20,19) via deliv (21,20); defend go (21, 18) to (21,16) kind=g res=moved
+V3LOG r=186 id=856489542 num=3 pos=(23,20) ld take core (15,15) was=None
+V3LOG r=189 id=315595090 num=1 pos=(24,23) ld take core (20,19) was=None
+V3LOG r=190 id=315595090 num=1 pos=(24,22) lost [(2, 1, 21, 20)]; ld duel3 report (22,19) via deliv (21,20); defend go (22, 19) to (20,21) kind=g res=moved
+V3LOG r=192 id=856489542 num=3 pos=(22,21) lost [(2, 1, 24, 18)]; ld duel3 report (24,17) via deliv (25,17)
+V3LOG r=193 id=856489542 num=3 pos=(22,22) ld duel3 report (24,19) via deliv (25,20)
+V3LOG r=194 id=856489542 num=3 pos=(21,22) lost [(2, 1, 22, 20), (2, 1, 23, 20)]; ld take core (14,16) was=None
+V3LOG r=200 id=343081328 num=4 pos=(24,28) ld take core (15,15) was=None; state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=205 id=856489542 num=3 pos=(15,18) ld duel spike (15,17) on (14,16) d3 ne=1
+V3LOG r=205 id=343081328 num=4 pos=(24,23) ld duel3 report (25,20) via deliv (25,21); defend go (25, 20) to (23,20) kind=g res=moved
+V3LOG r=222 id=856489542 num=3 pos=(13,19) ld take core (20,19) was=None
+V3LOG r=227 id=343081328 num=4 pos=(15,20) ld take core (25,23) was=None
+V3LOG r=228 id=856489542 num=3 pos=(16,20) ld take core (15,15) was=None
+V3LOG r=233 id=343081328 num=4 pos=(19,21) ld take core (23,25) was=None
+V3LOG r=234 id=856489542 num=3 pos=(14,18) ld take core (24,24) was=(2, 3)
+V3LOG r=235 id=343081328 num=4 pos=(20,22) lost [(2, 1, 24, 22), (2, 1, 24, 23), (2, 1, 23, 24)]; ld duel3 report (24,21) via deliv (23,21)
+V3LOG r=236 id=343081328 num=4 pos=(19,22) lost [(2, 1, 22, 25)]; ld take core (15,15) was=None
+V3LOG r=237 id=856489542 num=3 pos=(15,20) ld take core (24,25) was=(2, 3)
+V3LOG r=240 id=856489542 num=3 pos=(17,21) ld take core (20,19) was=None
+V3LOG r=244 id=856489542 num=3 pos=(20,21) lost [(2, 1, 24, 20), (2, 1, 24, 22), (2, 1, 24, 23), (2, 1, 23, 24), (2, 1, 22, 25)]; ld duel3 report (24,21) via deliv (25,20); ld duel spike (20,20) on (20,19) d3 ne=1
+V3LOG r=247 id=343081328 num=4 pos=(14,17) ld duel spike (14,16) on (15,15) d3 ne=1
+V3LOG r=262 id=856489542 num=3 pos=(21,23) ld take core (22,19) was=None
+V3LOG r=263 id=856489542 num=3 pos=(20,23) ld take core (26,27) was=(2, 2)
+V3LOG r=266 id=343081328 num=4 pos=(15,22) ld take core (22,19) was=None
+V3LOG r=268 id=856489542 num=3 pos=(17,23) ld take core (24,17) was=None
+V3LOG r=271 id=856489542 num=3 pos=(16,23) ld take core (26,28) was=(2, 2)
+V3LOG r=276 id=856489542 num=3 pos=(19,25) ld take core (24,17) was=None
+V3LOG r=276 id=343081328 num=4 pos=(22,21) ld duel spike (22,20) on (22,19) d3 ne=1
+V3LOG r=292 id=343081328 num=4 pos=(20,22) lost [(2, 1, 18, 25), (2, 1, 19, 26)]; ld take core (24,19) was=None
+V3LOG r=296 id=343081328 num=4 pos=(18,22) ld release (24,19) no duel spot
+V3LOG r=302 id=343081328 num=4 pos=(16,20) ld take core (24,21) was=None
+V3LOG r=306 id=343081328 num=4 pos=(18,20) ld release (24,21) no duel spot
+V3LOG r=314 id=343081328 num=4 pos=(13,22) ld take core (25,20) was=None
+V3LOG r=331 id=856489542 num=3 pos=(26,17) ld duel spike (25,17) on (24,17) d3 ne=1
+V3LOG r=348 id=856489542 num=3 pos=(26,18) ld take core (26,27) was=None; ld duel3 report (23,17) via task (24,18)
+V3LOG r=350 id=856489542 num=3 pos=(25,18) ld release (26,27) no duel spot; state idle_n=0 task=True expl=324 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=372 id=732286013 num=4 pos=(29,30) ld take core (25,20) was=None
+V3LOG r=423 id=732286013 num=4 pos=(21,14) ld take core (28,24) was=None
+V3LOG r=426 id=732286013 num=4 pos=(24,14) ld take core (25,20) was=None
+V3LOG r=431 id=226404114 num=3 pos=(30,28) ld take core (28,24) was=None
+V3LOG r=435 id=732286013 num=4 pos=(26,18) ld duel spike (26,19) on (25,20) d3 ne=1
+V3LOG r=436 id=226404114 num=3 pos=(29,26) ld take core (27,26) was=None
+V3LOG r=438 id=226404114 num=3 pos=(29,27) ld duel spike (28,27) on (27,26) ne=1
+V3LOG r=455 id=226404114 num=3 pos=(30,27) ld take core (28,24) was=None; defend go (28, 24) to (28,21) kind=g res=moved
+V3LOG r=462 id=226404114 num=3 pos=(30,25) ld duel spike (29,25) on (28,24) ne=1
+V3LOG r=481 id=226404114 num=3 pos=(30,27) ld take core (27,25) was=None
+V3LOG r=488 id=226404114 num=3 pos=(29,26) ld duel spike (28,26) on (27,25) ne=1
+V3LOG r=525 id=226404114 num=3 pos=(26,27) ld take core (23,25) was=None; defend go (23, 25) to (26,25) kind=g res=moved
+V3LOG r=531 id=226404114 num=3 pos=(24,26) lost [(2, 1, 24, 27)]; ld duel3 report (22,26) via task (23,26); replan #3 ore=(15,17) tile k=6 e=1 job=c
+V3LOG r=537 id=226404114 num=3 pos=(26,26) ld take core (22,29) was=None
+V3LOG r=537 id=485211283 num=2 pos=(24,29) ld duel3 report (22,30) via task (23,29); replan #1 ore=(21,25) tile k=6 e=1 job=c
+V3LOG r=541 id=226404114 num=3 pos=(25,27) ld release (22,29) no duel spot
+V3LOG r=542 id=226404114 num=3 pos=(26,27) lost [(2, 1, 28, 24)]; ld take core (29,23) was=None
+V3LOG r=545 id=591945855 num=1 pos=(28,22) ld duel3 report (27,21) via task (28,22)
+V3LOG r=546 id=226404114 num=3 pos=(27,26) ld take core (22,26) was=None
+V3LOG r=588 id=412552940 num=0 pos=(26,24) lost [(2, 1, 27, 24)]; ld duel3 report (26,22) via task (26,23); replan #1 ore=(15,17) tile k=6 e=1 job=c
+V3LOG r=607 id=412552940 num=0 pos=(23,26) lost [(2, 1, 24, 27)]; ld duel3 report (22,26) via task (23,26)
+V3LOG r=614 id=412552940 num=0 pos=(22,24) ld take core (26,22) was=None; ld release (26,22) no duel spot
+V3LOG r=615 id=412552940 num=0 pos=(22,23) lost [(2, 1, 22, 25), (2, 1, 24, 26)]; ld duel3 report (23,22) via task (22,23)
+V3LOG r=617 id=412552940 num=0 pos=(21,23) ld duel3 report (21,21) via task (22,22)
+V3LOG r=642 id=220462555 num=0 pos=(27,29) ld take core (26,22) was=None
+V3LOG r=677 id=220462555 num=0 pos=(21,14) ld take core (25,27) was=None
+V3LOG r=679 id=220462555 num=0 pos=(22,14) ld take core (22,26) was=None
+V3LOG r=681 id=78877545 num=1 pos=(23,26) lost [(2, 1, 25, 26)]; ld duel3 report (22,26) via task (23,26)
+V3LOG r=723 id=220462555 num=0 pos=(17,28) ld take core (25,27) was=None
+V3LOG r=728 id=220462555 num=0 pos=(19,29) ld take core (22,26) was=None
+V3LOG r=730 id=296037769 num=1 pos=(23,26) lost [(2, 1, 25, 26)]; ld duel3 report (22,26) via task (23,26)
+V3LOG r=752 id=220462555 num=0 pos=(20,25) ld duel spike (21,25) on (22,26) d3 ne=1
+V3LOG r=770 id=220462555 num=0 pos=(22,26) ld take core (26,22) was=None
+V3LOG r=772 id=220462555 num=0 pos=(22,26) ld release (26,22) no duel spot
+V3LOG r=826 id=173768519 num=0 pos=(27,29) ld take core (26,22) was=None
+V3LOG r=855 id=91763829 num=1 pos=(26,13) ld take core (25,27) was=None
+V3LOG r=862 id=91763829 num=1 pos=(29,17) ld take core (24,24) was=None
+V3LOG r=869 id=91763829 num=1 pos=(27,14) ld take core (25,23) was=None; ld release (25,23) no duel spot
+V3LOG r=869 id=67890954 num=2 pos=(26,24) ld duel3 report (26,22) via task (26,23); replan #1 ore=(25,17) tile k=6 e=1 job=c
+V3LOG r=872 id=91763829 num=1 pos=(28,16) ld take core (26,22) was=None; ld release (26,22) no duel spot
