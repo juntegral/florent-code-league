@@ -36,5 +36,8 @@
   {"id": "P34", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "sen"}, "check": "c_ls_sen", "covers": ["R-SEN-03", "R-SEN-01", "R-VIS-01"]},
   {"id": "P35", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "gun"}, "check": "c_ls_gun", "covers": ["R-GUN-02", "R-GUN-01"]},
   {"id": "P36", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "scale"}, "check": "c_ls_scale", "covers": ["R-SCALE-04", "R-DES-01", "R-SCALE-02"]},
-  {"id": "P37", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "vision"}, "check": "c_ls_vision", "covers": ["R-CORE-12", "R-VIS-03", "R-VIS-02"]}
+  {"id": "P37", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "vision"}, "check": "c_ls_vision", "covers": ["R-CORE-12", "R-VIS-03", "R-VIS-02"]},
+  {"id": "P38", "a": "bots/_probe/spike_conv_scale.py", "b": "bots/_probe/spike_conv_scale.py", "map": "dev_open12", "seed": 1, "env": {"SC_PART": "first"}, "check": "c_sc_first", "covers": ["R-SPK-05", "R-SPK-01"]},
+  {"id": "P39", "a": "bots/_probe/spike_conv_scale.py", "b": "bots/_probe/spike_conv_scale.py", "map": "dev_open12", "seed": 1, "env": {"SC_PART": "conv"}, "check": "c_sc_conv", "covers": ["R-MOV-02", "R-BLD-05", "R-BLD-06", "R-SPK-06", "R-SPK-03"]},
+  {"id": "P40", "a": "bots/_probe/spike_conv_scale.py", "b": "bots/_probe/spike_conv_scale.py", "map": "dev_open12", "seed": 1, "env": {"SC_PART": "scale"}, "check": "c_sc_scale", "covers": ["R-SCALE-05", "R-DES-01", "R-ATK-02"]}
 ]

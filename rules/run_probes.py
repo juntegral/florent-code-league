@@ -7,7 +7,7 @@ Usage (from anywhere):
   python3 -I -B rules/run_probes.py --list     # probe ids, games and register ids
 
 The probes are listed in rules/probes/probes.json (id, bots, map, seed, env, check function, register ids). Each is
-one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (38 runs in all, 3 of them are validator
+one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (41 runs in all, 3 of them are validator
 rejections that end before round 0). Replays are written to a temporary directory that is deleted at
 the end; nothing is written into the repo. The checks read the bots' stderr lines, the result JSON and the decoded
 replay (tools/replay/decode.py, imported read-only).
@@ -15,7 +15,7 @@ replay (tools/replay/decode.py, imported read-only).
 Prints `PASS <probe> [register ids]` or `FAIL <probe> ...` with the failed expectations, and exits 1 on any FAIL.
 Bots and maps: rules/probes/bots/, rules/probes/maps/ (copied from experiments/2026-11-19-rules-audit/ and
 experiments/2026-11-19-rules-replication/; provenance in rules/README.md). A bot named `bots/_probe/<file>.py` in
-probes.json is that repo file (P32-P37)."""
+probes.json is that repo file (P32-P40)."""
 import argparse
 import importlib.util
 import json
@@ -724,6 +724,101 @@ def c_ls_vision(c):
         for d in (37, 400):
             c.has(r"^LS r=0 A core %s\(%d\) -> GameError\(dist_sq exceeds vision radius\)$" % (f, d),
                   "R-VIS-03: %s(%d) raises GameError" % (f, d))
+
+
+# P38-P40: bots/_probe/spike_conv_scale.py (SC_PART) on rules/probes/maps/dev_open12.map26 (docs/selection-argument-6.md
+# 5.5, P-S6-1..3). Run order in a round: A core, B core, A1, B1, B2, then the spikes in the order they were built.
+
+def _sc_common(c):
+    c.hasnot(r"^SC .* uncaught ", "no probe unit raised")
+    c.res(winner="B", win_condition="resigned")
+
+
+def c_sc_first(c):
+    """P38 (SC_PART=first): in which round a newly built Spike first strikes an adjacent enemy bot."""
+    _sc_common(c)
+    c.has(r"^SC r=4 A A1 built spike S1 id \d+ at \(5,5\) \(B1 on its diagonal \(6,6\)\)", "S1 built in r4 with B1 already on (6,6)")
+    c.hasnot(r"^SC r=4 A spike", "R-SPK-05: a spike does not run in the round it is built")
+    c.has(r"^SC r=5 A spike\(5,5\) first run id \d+ cooldown=0 can_act=True ", "R-SPK-05: first run the next round, cooldown 0, can_act True")
+    c.has(r"^SC r=5 A spike\(5,5\) fire \(6,6\) -> ok None strike 1; after \(6,6\)=bld\[-\] bot\[B hp28\] cooldown=4$",
+          "R-SPK-05: first strike in r5 (the round after build_spike), 40 -> 28, cooldown 4 after it")
+    for r, cd in ((6, 3), (7, 2), (8, 1)):
+        c.has(r"^SC r=%d A spike\(5,5\) cooldown=%d can_act=False can_fire\(6,6\)=False enemy_bot_there=True" % (r, cd),
+              "R-SPK-01: r%d cooldown %d, can_fire False with the enemy still there" % (r, cd))
+    c.has(r"^SC r=9 A spike\(5,5\) fire \(6,6\) -> ok None strike 2; after \(6,6\)=bld\[-\] bot\[B hp16\]", "R-SPK-01: second strike 4 rounds later (r9), 28 -> 16")
+    c.has(r"^SC r=5 B B1 pos=\(6,6\) hp=40 ", "B1 runs before S1 in r5: still 40")
+    c.has(r"^SC r=6 B B1 pos=\(6,6\) hp=28 ", "B1 reads 28 in r6")
+    c.has(r"^SC r=10 A A1 built spike S2 id \d+ at \(5,8\) \(no enemy near", "S2 built in r10 with no enemy near")
+    c.has(r"^SC r=11 A spike\(5,8\) first run id \d+ cooldown=0 can_act=True ", "R-SPK-05: S2 first run r11")
+    idle = c.g.lines(r"^SC r=1[1-6] A spike\(5,8\) cooldown=")
+    c.ok(len(idle) == 6 and all("cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False" in ln for ln in idle),
+         "R-SPK-05: idle S2 r11..r16: cooldown 0, can_act True, can_fire True on the empty tile (got %d lines)" % len(idle))
+    c.has(r"^SC r=16 B B2 pos=\(5,10\) ", "B2 one tile away in r16")
+    c.has(r"^SC r=17 B B2 pos=\(5,9\) hp=40 on_target=True", "B2 steps next to S2 in r17")
+    c.has(r"^SC r=17 A spike\(5,8\) fire \(5,9\) -> ok None strike 1; after \(5,9\)=bld\[-\] bot\[B hp28\]",
+          "R-SPK-05: S2, idle since r11, strikes in the round the enemy arrives (r17)")
+    places = [(e[0], e[4], e[5], e[6]) for e in c.g.events("place") if e[4] == "spike"]
+    c.ok(places == [(4, "spike", 5, 5), (10, "spike", 5, 8)], "replay: spikes placed r4 (5,5), r10 (5,8) (got %r)" % places)
+    c.ok(sorted(_hits(c, "fire")) == [(5, 6, 6), (9, 6, 6), (17, 5, 9)], "replay: strikes r5, r9 (S1) and r17 (S2) (got %r)" % _hits(c, "fire"))
+    dmg = sorted((e[0], e[5], e[6], e[7]) for e in c.g.events("damage"))
+    c.ok(dmg == [(5, 6, 6, -12), (9, 6, 6, -12), (17, 5, 9, -12)], "replay: damage -12 in r5, r9, r17 (got %r)" % dmg)
+
+
+def c_sc_conv(c):
+    """P39 (SC_PART=conv): a builder next to / on an enemy conveyor tile; our spike's strike on the enemy conveyor under our bot."""
+    _sc_common(c)
+    c.has(r"^SC r=8 A A1 on enemy conveyor \(6,4\) from \(5,4\): can_build_conveyor=False can_build_splitter=False "
+          r"can_build_barrier=False can_build_mine=False can_build_spike=False can_build_launcher=False can_build_gunner=False "
+          r"can_build_sentinel=False can_destroy=False \| \(6,4\)=bld\[conveyor B hp20\] bot\[-\]",
+          "R-BLD-06: every can_build_* is False on an enemy conveyor tile, and can_destroy too")
+    c.has(r"^SC r=8 A A1 build_spike\(\(6,4\)\) -> GameError\(Cannot build spike\); build_conveyor\(\(6,4\),N\) -> "
+          r"GameError\(Cannot build conveyor\); Ti (\d+)->\1 \| \(6,4\)=bld\[conveyor B hp20\]",
+          "R-BLD-06: build_spike / build_conveyor there raise GameError, no Ti spent, the conveyor stays")
+    c.has(r"^SC r=10 A A1 at \(5,5\): is_tile_passable\(\(6,5\)\)=True can_move\(EAST\)=True \| \(6,5\)=bld\[conveyor B hp20\] bot\[-\]",
+          "R-MOV-02: an enemy conveyor tile is passable, can_move True")
+    c.has(r"^SC r=10 A A1 move\(EAST\) -> ok None; pos=\(6,5\) \| \(6,5\)=bld\[conveyor B hp20\] bot\[A hp40\]",
+          "R-MOV-02: the builder stands on the enemy conveyor, which stays (hp 20)")
+    c.has(r"^SC r=11 A A1 standing on \(6,5\) \| \(6,5\)=bld\[conveyor B hp20\] bot\[A hp40\] \| \(6,4\):spike=False,barrier=False "
+          r"\(7,5\):spike=True,barrier=True \(6,6\):spike=True,barrier=True \(5,5\):spike=True,barrier=True \(6,5\):spike=False,barrier=False$",
+          "R-BLD-05: on the enemy conveyor, can_build True on the empty neighbours, False on the enemy conveyor next to it and on its own tile")
+    c.has(r"^SC r=11 A A1 built spike S id \d+ at \(7,5\) while standing on the enemy conveyor \(6,5\): scale 120\.0->130\.0",
+          "R-BLD-05: a spike is built from the enemy conveyor tile")
+    c.has(r"^SC r=12 A spike\(7,5\) fire \(6,4\) -> ok None strike 1; after \(6,4\)=bld\[conveyor B hp8\] bot\[-\] "
+          r"\(6,5\)=bld\[conveyor B hp8\] bot\[A hp40\]",
+          "R-SPK-06: the strike takes 12 off the enemy conveyor under our own builder; the builder takes nothing")
+    hits = _hits(c)
+    c.ok(hits == {(6, 4): [-12], (6, 5): [-12]}, "R-SPK-06: replay damage only on the two enemy conveyors, -12 each (got %r)" % hits)
+    c.ok(not [e for e in c.g.events("damage") if e[4] == "builder_bot"], "R-SPK-06: no builder takes damage")
+    c.has(r"^SC r=13 A A1 still at \(6,5\) hp=40 ", "A1 still on the enemy conveyor at full HP")
+
+
+def _sc_scale(c, team):
+    """{round: (scale, spike cost, units)} from the SC core lines of team."""
+    out = {}
+    for ln in c.g.lines(r"^SC r=\d+ %s core scale=" % team):
+        m = re.match(r"^SC r=(\d+) %s core scale=([\d.]+) spike_cost=(\d+) units=(\d+)" % team, ln)
+        out[int(m.group(1))] = (float(m.group(2)), int(m.group(3)), int(m.group(4)))
+    return out
+
+
+def c_sc_scale(c):
+    """P40 (SC_PART=scale): A's cost scale when B's builder destroys A's Spike, against A's own destroy() of a Spike."""
+    _sc_common(c)
+    a, b = _sc_scale(c, "A"), _sc_scale(c, "B")
+    c.has(r"^SC r=3 A A1 built spike id \d+ at \(5,5\): scale 120\.0->130\.0 spike_cost=26$", "SA: +10 (120 -> 130), spike cost 26")
+    c.has(r"^SC r=4 A A1 built spike id \d+ at \(6,4\): scale 130\.0->140\.0 spike_cost=28$", "SB: +10 (130 -> 140)")
+    c.has(r"^SC r=5 A A1 destroyed own spike \(6,4\): scale 140\.0->130\.0 spike_cost=26$", "R-DES-01 control: own destroy of a spike takes 10 off at once")
+    att = c.g.lines(r"^SC r=\d+ B B1 attack \(5,5\) spike hp ")
+    c.ok(len(att) == 20 and all(re.search(r"Ti (\d+)->(\d+)", ln) and int(re.search(r"Ti (\d+)->(\d+)", ln).group(1)) - int(re.search(r"Ti (\d+)->(\d+)", ln).group(2)) == 2 for ln in att),
+         "R-ATK-02: 20 builder hits of 2 Ti each kill the 40 HP spike (got %d)" % len(att))
+    c.has(r"^SC r=34 B B1 attack \(5,5\) spike hp 2->GameError\(Entity out of vision range\) tile_building=None ", "B's builder kills SA in r34")
+    removes = [(e[0], e[4], e[5], e[6]) for e in c.g.events("remove") if e[3] == "A" and e[4] != "core"]
+    c.ok(removes == [(5, "spike", 6, 4), (34, "spike", 5, 5)], "A loses SB (r5, own destroy) and SA (r34, B builder) (got %r)" % removes)
+    c.ok(a.get(34) == (130.0, 26, 3) and a.get(35) == (120.0, 24, 2),
+         "R-SCALE-05: enemy kill of A's spike in r34: A scale 130 -> 120, spike cost 26 -> 24, units 3 -> 2 (got %r -> %r)" % (a.get(34), a.get(35)))
+    c.ok(set(v[0] for r, v in b.items() if r >= 1) == {120.0}, "R-SCALE-05: B's scale stays 120.0 (got %r)" % sorted(set(v[0] for v in b.values())))
+    c.has(r"^SC r=35 A A1 watch \(5,5\)=None scale=120\.0 spike_cost=24$", "A1 (runs before B1) reads 120.0 the round after the kill")
+    c.ok(a.get(max(a)) == (120.0, 24, 2), "A ends at 120.0 (only its builder left)")
 
 
 def load_probes():

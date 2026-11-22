@@ -1,0 +1,295 @@
+# P38-P40 (rules/probes/probes.json): bots/_probe/spike_conv_scale.py vs itself on rules/probes/maps/dev_open12.map26, seed 1, SC_PART=first/conv/scale. 2026-11-22, local fcode. Asked by docs/selection-argument-6.md 5.5 (P-S6-1..3).
+# 1) the register check
+$ python3 -I -B rules/run_probes.py -j 2 P38 P39 P40
+fcode: fcode, version 2.6.0
+PASS P38 [R-SPK-05 R-SPK-01]  (22 expectations)
+PASS P39 [R-MOV-02 R-BLD-05 R-BLD-06 R-SPK-06 R-SPK-03]  (13 expectations)
+PASS P40 [R-SCALE-05 R-DES-01 R-ATK-02]  (13 expectations)
+games: 3  pass: 3  fail: 0
+
+# 2) the game's SC lines (stderr) and the replay's place/remove/fire/damage events, SC_PART=first
+$ SC_PART=first .venv/bin/fcode run bots/_probe/spike_conv_scale.py bots/_probe/spike_conv_scale.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "first.replay26", "winner": "B", "turns": 22, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 470, "a_titanium_collected": 0, "b_titanium": 484, "b_titanium_collected": 0, "a_units": 3, "a_buildings": 0, "b_units": 2, "b_buildings": 1}
+SC r=0 A core spawned id 906681840 at (4,3) scale=120.0
+SC r=0 B core spawned id 185254775 at (7,8) scale=120.0
+SC r=1 B core spawned id 370780532 at (7,9) scale=140.0
+SC r=1 A A1 first run id 906681840 at (4,3) hp=40
+SC r=1 B B1 first run id 185254775 at (7,8) hp=40
+SC r=1 B B1 pos=(7,7) hp=40 on_target=False
+SC r=2 B B1 pos=(7,6) hp=40 on_target=False
+SC r=2 B B2 first run id 370780532 at (7,9) hp=40
+SC r=3 B B1 pos=(6,6) hp=40 on_target=True
+SC r=4 A A1 before build: B1 on (6,6) (6,6)=bld[-] bot[B hp40]
+SC r=4 A A1 built spike S1 id 82106500 at (5,5) (B1 on its diagonal (6,6))
+SC r=4 B B1 pos=(6,6) hp=40 on_target=True
+SC r=5 B B1 pos=(6,6) hp=40 on_target=True
+SC r=5 A spike(5,5) first run id 82106500 cooldown=0 can_act=True attackable [(4, 4), (4, 5), (4, 6), (5, 4), (5, 6), (6, 4), (6, 5), (6, 6)]
+SC r=5 A spike(5,5) cooldown=0 can_act=True can_fire(6,6)=True enemy_bot_there=True | (6,6)=bld[-] bot[B hp40]
+SC r=5 A spike(5,5) fire (6,6) -> ok None strike 1; after (6,6)=bld[-] bot[B hp28] cooldown=4
+SC r=6 B B1 pos=(6,6) hp=28 on_target=True
+SC r=6 A spike(5,5) cooldown=3 can_act=False can_fire(6,6)=False enemy_bot_there=True | (6,6)=bld[-] bot[B hp28]
+SC r=7 B B1 pos=(6,6) hp=28 on_target=True
+SC r=7 A spike(5,5) cooldown=2 can_act=False can_fire(6,6)=False enemy_bot_there=True | (6,6)=bld[-] bot[B hp28]
+SC r=8 B B1 pos=(6,6) hp=28 on_target=True
+SC r=8 A spike(5,5) cooldown=1 can_act=False can_fire(6,6)=False enemy_bot_there=True | (6,6)=bld[-] bot[B hp28]
+SC r=9 B B1 pos=(6,6) hp=28 on_target=True
+SC r=9 A spike(5,5) cooldown=0 can_act=True can_fire(6,6)=True enemy_bot_there=True | (6,6)=bld[-] bot[B hp28]
+SC r=9 A spike(5,5) fire (6,6) -> ok None strike 2; after (6,6)=bld[-] bot[B hp16] cooldown=4
+SC r=10 A A1 built spike S2 id 153334590 at (5,8) (no enemy near: (5,9)=bld[-] bot[-])
+SC r=10 B B1 pos=(6,6) hp=16 on_target=True
+SC r=10 B B2 sees A spike on (5,8) at r10; waits 6 rounds
+SC r=10 A spike(5,5) next round (6,4)=bld[-] bot[-] (6,5)=bld[-] bot[-] (6,6)=bld[-] bot[B hp16] (5,9)=novis
+SC r=11 B B1 pos=(6,6) hp=16 on_target=True
+SC r=11 A spike(5,8) first run id 153334590 cooldown=0 can_act=True attackable [(4, 7), (4, 8), (4, 9), (5, 7), (5, 9), (6, 7), (6, 8), (6, 9)]
+SC r=11 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=12 B B1 pos=(6,6) hp=16 on_target=True
+SC r=12 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=13 B B1 pos=(6,6) hp=16 on_target=True
+SC r=13 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=14 B B1 pos=(6,6) hp=16 on_target=True
+SC r=14 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=15 B B1 pos=(6,6) hp=16 on_target=True
+SC r=15 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=16 B B1 pos=(6,6) hp=16 on_target=True
+SC r=16 B B2 pos=(5,10) hp=40 on_target=False
+SC r=16 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=False | (5,9)=bld[-] bot[-]
+SC r=17 B B1 pos=(6,6) hp=16 on_target=True
+SC r=17 B B2 pos=(5,9) hp=40 on_target=True
+SC r=17 A spike(5,8) cooldown=0 can_act=True can_fire(5,9)=True enemy_bot_there=True | (5,9)=bld[-] bot[B hp40]
+SC r=17 A spike(5,8) fire (5,9) -> ok None strike 1; after (5,9)=bld[-] bot[B hp28] cooldown=4
+SC r=18 B B1 pos=(6,6) hp=16 on_target=True
+SC r=18 B B2 pos=(5,9) hp=28 on_target=True
+SC r=18 A spike(5,8) next round (6,4)=novis (6,5)=novis (6,6)=bld[-] bot[B hp16] (5,9)=bld[-] bot[B hp28]
+SC r=19 B B1 pos=(6,6) hp=16 on_target=True
+SC r=19 B B2 pos=(5,9) hp=28 on_target=True
+SC r=20 B B1 pos=(6,6) hp=16 on_target=True
+SC r=20 B B2 pos=(5,9) hp=28 on_target=True
+SC r=21 A core resign at r21
+SC r=21 B B1 pos=(6,6) hp=16 on_target=True
+SC r=21 B B2 pos=(5,9) hp=28 on_target=True
+$ python3 -I tools/replay/decode.py <tmp>/first.replay26 --out <tmp>/first.json  (events of kind place, remove, fire, damage)
+[0, "place", 906681840, "A", "builder_bot", 4, 3, 40]
+[0, "place", 185254775, "B", "builder_bot", 7, 8, 40]
+[1, "place", 370780532, "B", "builder_bot", 7, 9, 40]
+[4, "place", 82106500, "A", "spike", 5, 5, 40]
+[5, "fire", "A", "spike", 5, 5, 6, 6]
+[5, "damage", 185254775, "B", "builder_bot", 6, 6, -12, 28]
+[9, "fire", "A", "spike", 5, 5, 6, 6]
+[9, "damage", 185254775, "B", "builder_bot", 6, 6, -12, 16]
+[10, "place", 153334590, "A", "spike", 5, 8, 40]
+[17, "fire", "A", "spike", 5, 8, 5, 9]
+[17, "damage", 370780532, "B", "builder_bot", 5, 9, -12, 28]
+[21, "remove", 1, "A", "core", 2, 2]
+
+# 2) the game's SC lines (stderr) and the replay's place/remove/fire/damage events, SC_PART=conv
+$ SC_PART=conv .venv/bin/fcode run bots/_probe/spike_conv_scale.py bots/_probe/spike_conv_scale.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "conv.replay26", "winner": "B", "turns": 17, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 486, "a_titanium_collected": 0, "b_titanium": 504, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 0, "b_units": 1, "b_buildings": 3}
+SC r=0 A core spawned id 906681840 at (4,3) scale=120.0
+SC r=0 B core spawned id 185254775 at (7,8) scale=120.0
+SC r=1 A A1 first run id 906681840 at (4,3) hp=40
+SC r=1 B B1 first run id 185254775 at (7,8) hp=40
+SC r=5 B B1 built conveyor id 370780532 at (6,4) facing north
+SC r=7 B B1 built conveyor id 82106500 at (6,5) facing north
+SC r=8 A A1 on enemy conveyor (6,4) from (5,4): can_build_conveyor=False can_build_splitter=False can_build_barrier=False can_build_mine=False can_build_spike=False can_build_launcher=False can_build_gunner=False can_build_sentinel=False can_destroy=False | (6,4)=bld[conveyor B hp20] bot[-]
+SC r=8 A A1 build_spike((6,4)) -> GameError(Cannot build spike); build_conveyor((6,4),N) -> GameError(Cannot build conveyor); Ti 490->490 | (6,4)=bld[conveyor B hp20] bot[-]
+SC r=10 A A1 at (5,5): is_tile_passable((6,5))=True can_move(EAST)=True | (6,5)=bld[conveyor B hp20] bot[-]
+SC r=10 A A1 move(EAST) -> ok None; pos=(6,5) | (6,5)=bld[conveyor B hp20] bot[A hp40]
+SC r=11 A A1 standing on (6,5) | (6,5)=bld[conveyor B hp20] bot[A hp40] | (6,4):spike=False,barrier=False (7,5):spike=True,barrier=True (6,6):spike=True,barrier=True (5,5):spike=True,barrier=True (6,5):spike=False,barrier=False
+SC r=11 A A1 built spike S id 153334590 at (7,5) while standing on the enemy conveyor (6,5): scale 120.0->130.0
+SC r=12 A A1 still at (6,5) hp=40 | (6,4)=bld[conveyor B hp20] bot[-] (6,5)=bld[conveyor B hp20] bot[A hp40]
+SC r=12 A spike(7,5) first run id 153334590 cooldown=0 can_act=True attackable [(6, 4), (6, 5), (6, 6), (7, 4), (7, 6), (8, 4), (8, 5), (8, 6)]
+SC r=12 A spike(7,5) cooldown=0 can_act=True can_fire(6,4)=True enemy_bot_there=False | (6,4)=bld[conveyor B hp20] bot[-] (6,5)=bld[conveyor B hp20] bot[A hp40] (6,6)=bld[-] bot[-]
+SC r=12 A spike(7,5) fire (6,4) -> ok None strike 1; after (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40] (6,6)=bld[-] bot[-] cooldown=4
+SC r=13 A A1 still at (6,5) hp=40 | (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40]
+SC r=13 A spike(7,5) next round (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40] (6,6)=bld[-] bot[-] (5,9)=novis
+SC r=14 A A1 still at (6,5) hp=40 | (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40]
+SC r=15 A A1 still at (6,5) hp=40 | (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40]
+SC r=16 A core resign at r16
+SC r=16 A A1 still at (6,5) hp=40 | (6,4)=bld[conveyor B hp8] bot[-] (6,5)=bld[conveyor B hp8] bot[A hp40]
+$ python3 -I tools/replay/decode.py <tmp>/conv.replay26 --out <tmp>/conv.json  (events of kind place, remove, fire, damage)
+[0, "place", 906681840, "A", "builder_bot", 4, 3, 40]
+[0, "place", 185254775, "B", "builder_bot", 7, 8, 40]
+[5, "place", 370780532, "B", "conveyor", 6, 4, 20]
+[7, "place", 82106500, "B", "conveyor", 6, 5, 20]
+[11, "place", 153334590, "A", "spike", 7, 5, 40]
+[12, "fire", "A", "spike", 7, 5, 6, 4]
+[12, "damage", 370780532, "B", "conveyor", 6, 4, -12, 8]
+[12, "fire", "A", "spike", 7, 5, 6, 5]
+[12, "damage", 82106500, "B", "conveyor", 6, 5, -12, 8]
+[16, "remove", 1, "A", "core", 2, 2]
+
+# 2) the game's SC lines (stderr) and the replay's place/remove/fire/damage events, SC_PART=scale
+$ SC_PART=scale .venv/bin/fcode run bots/_probe/spike_conv_scale.py bots/_probe/spike_conv_scale.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "scale.replay26", "winner": "B", "turns": 40, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 520, "a_titanium_collected": 0, "b_titanium": 530, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 0, "b_units": 1, "b_buildings": 1}
+SC r=0 A core scale=100.0 spike_cost=20 units=1
+SC r=0 A core spawned id 906681840 at (4,3) scale=120.0
+SC r=0 B core scale=100.0 spike_cost=20 units=1
+SC r=0 B core spawned id 185254775 at (7,8) scale=120.0
+SC r=1 A core scale=120.0 spike_cost=24 units=2
+SC r=1 B core scale=120.0 spike_cost=24 units=2
+SC r=1 A A1 first run id 906681840 at (4,3) hp=40
+SC r=1 B B1 first run id 185254775 at (7,8) hp=40
+SC r=2 A core scale=120.0 spike_cost=24 units=2
+SC r=2 B core scale=120.0 spike_cost=24 units=2
+SC r=3 A core scale=120.0 spike_cost=24 units=2
+SC r=3 B core scale=120.0 spike_cost=24 units=2
+SC r=3 A A1 built spike id 370780532 at (5,5): scale 120.0->130.0 spike_cost=26
+SC r=4 A core scale=130.0 spike_cost=26 units=3
+SC r=4 B core scale=120.0 spike_cost=24 units=2
+SC r=4 A A1 built spike id 82106500 at (6,4): scale 130.0->140.0 spike_cost=28
+SC r=4 A spike(5,5) first run id 370780532 cooldown=0 can_act=True attackable [(4, 4), (4, 5), (4, 6), (5, 4), (5, 6), (6, 4), (6, 5), (6, 6)]
+SC r=5 A core scale=140.0 spike_cost=28 units=4
+SC r=5 B core scale=120.0 spike_cost=24 units=2
+SC r=5 A A1 destroyed own spike (6,4): scale 140.0->130.0 spike_cost=26
+SC r=6 A core scale=130.0 spike_cost=26 units=3
+SC r=6 B core scale=120.0 spike_cost=24 units=2
+SC r=6 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=7 A core scale=130.0 spike_cost=26 units=3
+SC r=7 B core scale=120.0 spike_cost=24 units=2
+SC r=7 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=8 A core scale=130.0 spike_cost=26 units=3
+SC r=8 B core scale=120.0 spike_cost=24 units=2
+SC r=8 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=9 A core scale=130.0 spike_cost=26 units=3
+SC r=9 B core scale=120.0 spike_cost=24 units=2
+SC r=9 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=10 A core scale=130.0 spike_cost=26 units=3
+SC r=10 B core scale=120.0 spike_cost=24 units=2
+SC r=10 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=11 A core scale=130.0 spike_cost=26 units=3
+SC r=11 B core scale=120.0 spike_cost=24 units=2
+SC r=11 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=12 A core scale=130.0 spike_cost=26 units=3
+SC r=12 B core scale=120.0 spike_cost=24 units=2
+SC r=12 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=13 A core scale=130.0 spike_cost=26 units=3
+SC r=13 B core scale=120.0 spike_cost=24 units=2
+SC r=13 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=14 A core scale=130.0 spike_cost=26 units=3
+SC r=14 B core scale=120.0 spike_cost=24 units=2
+SC r=14 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=15 A core scale=130.0 spike_cost=26 units=3
+SC r=15 B core scale=120.0 spike_cost=24 units=2
+SC r=15 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=15 B B1 starts attacking SA (5,5); (6,4)=None own_scale=120.0
+SC r=15 B B1 attack (5,5) spike hp 40->38 tile_building=370780532 Ti 500->498 own_scale=120.0
+SC r=16 A core scale=130.0 spike_cost=26 units=3
+SC r=16 B core scale=120.0 spike_cost=24 units=2
+SC r=16 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=16 B B1 attack (5,5) spike hp 38->36 tile_building=370780532 Ti 508->506 own_scale=120.0
+SC r=17 A core scale=130.0 spike_cost=26 units=3
+SC r=17 B core scale=120.0 spike_cost=24 units=2
+SC r=17 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=17 B B1 attack (5,5) spike hp 36->34 tile_building=370780532 Ti 506->504 own_scale=120.0
+SC r=18 A core scale=130.0 spike_cost=26 units=3
+SC r=18 B core scale=120.0 spike_cost=24 units=2
+SC r=18 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=18 B B1 attack (5,5) spike hp 34->32 tile_building=370780532 Ti 504->502 own_scale=120.0
+SC r=19 A core scale=130.0 spike_cost=26 units=3
+SC r=19 B core scale=120.0 spike_cost=24 units=2
+SC r=19 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=19 B B1 attack (5,5) spike hp 32->30 tile_building=370780532 Ti 502->500 own_scale=120.0
+SC r=20 A core scale=130.0 spike_cost=26 units=3
+SC r=20 B core scale=120.0 spike_cost=24 units=2
+SC r=20 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=20 B B1 attack (5,5) spike hp 30->28 tile_building=370780532 Ti 510->508 own_scale=120.0
+SC r=21 A core scale=130.0 spike_cost=26 units=3
+SC r=21 B core scale=120.0 spike_cost=24 units=2
+SC r=21 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=21 B B1 attack (5,5) spike hp 28->26 tile_building=370780532 Ti 508->506 own_scale=120.0
+SC r=22 A core scale=130.0 spike_cost=26 units=3
+SC r=22 B core scale=120.0 spike_cost=24 units=2
+SC r=22 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=22 B B1 attack (5,5) spike hp 26->24 tile_building=370780532 Ti 506->504 own_scale=120.0
+SC r=23 A core scale=130.0 spike_cost=26 units=3
+SC r=23 B core scale=120.0 spike_cost=24 units=2
+SC r=23 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=23 B B1 attack (5,5) spike hp 24->22 tile_building=370780532 Ti 504->502 own_scale=120.0
+SC r=24 A core scale=130.0 spike_cost=26 units=3
+SC r=24 B core scale=120.0 spike_cost=24 units=2
+SC r=24 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=24 B B1 attack (5,5) spike hp 22->20 tile_building=370780532 Ti 512->510 own_scale=120.0
+SC r=25 A core scale=130.0 spike_cost=26 units=3
+SC r=25 B core scale=120.0 spike_cost=24 units=2
+SC r=25 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=25 B B1 attack (5,5) spike hp 20->18 tile_building=370780532 Ti 510->508 own_scale=120.0
+SC r=26 A core scale=130.0 spike_cost=26 units=3
+SC r=26 B core scale=120.0 spike_cost=24 units=2
+SC r=26 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=26 B B1 attack (5,5) spike hp 18->16 tile_building=370780532 Ti 508->506 own_scale=120.0
+SC r=27 A core scale=130.0 spike_cost=26 units=3
+SC r=27 B core scale=120.0 spike_cost=24 units=2
+SC r=27 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=27 B B1 attack (5,5) spike hp 16->14 tile_building=370780532 Ti 506->504 own_scale=120.0
+SC r=28 A core scale=130.0 spike_cost=26 units=3
+SC r=28 B core scale=120.0 spike_cost=24 units=2
+SC r=28 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=28 B B1 attack (5,5) spike hp 14->12 tile_building=370780532 Ti 514->512 own_scale=120.0
+SC r=29 A core scale=130.0 spike_cost=26 units=3
+SC r=29 B core scale=120.0 spike_cost=24 units=2
+SC r=29 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=29 B B1 attack (5,5) spike hp 12->10 tile_building=370780532 Ti 512->510 own_scale=120.0
+SC r=30 A core scale=130.0 spike_cost=26 units=3
+SC r=30 B core scale=120.0 spike_cost=24 units=2
+SC r=30 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=30 B B1 attack (5,5) spike hp 10->8 tile_building=370780532 Ti 510->508 own_scale=120.0
+SC r=31 A core scale=130.0 spike_cost=26 units=3
+SC r=31 B core scale=120.0 spike_cost=24 units=2
+SC r=31 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=31 B B1 attack (5,5) spike hp 8->6 tile_building=370780532 Ti 508->506 own_scale=120.0
+SC r=32 A core scale=130.0 spike_cost=26 units=3
+SC r=32 B core scale=120.0 spike_cost=24 units=2
+SC r=32 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=32 B B1 attack (5,5) spike hp 6->4 tile_building=370780532 Ti 516->514 own_scale=120.0
+SC r=33 A core scale=130.0 spike_cost=26 units=3
+SC r=33 B core scale=120.0 spike_cost=24 units=2
+SC r=33 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=33 B B1 attack (5,5) spike hp 4->2 tile_building=370780532 Ti 514->512 own_scale=120.0
+SC r=34 A core scale=130.0 spike_cost=26 units=3
+SC r=34 B core scale=120.0 spike_cost=24 units=2
+SC r=34 A A1 watch (5,5)=spike scale=130.0 spike_cost=26
+SC r=34 B B1 attack (5,5) spike hp 2->GameError(Entity out of vision range) tile_building=None Ti 512->510 own_scale=120.0
+SC r=35 A core scale=120.0 spike_cost=24 units=2
+SC r=35 B core scale=120.0 spike_cost=24 units=2
+SC r=35 A A1 watch (5,5)=None scale=120.0 spike_cost=24
+SC r=35 B B1 target (5,5) gone; own scale=120.0
+SC r=36 A core scale=120.0 spike_cost=24 units=2
+SC r=36 B core scale=120.0 spike_cost=24 units=2
+SC r=36 A A1 watch (5,5)=None scale=120.0 spike_cost=24
+SC r=37 A core scale=120.0 spike_cost=24 units=2
+SC r=37 B core scale=120.0 spike_cost=24 units=2
+SC r=37 A A1 watch (5,5)=None scale=120.0 spike_cost=24
+SC r=38 A core scale=120.0 spike_cost=24 units=2
+SC r=38 B core scale=120.0 spike_cost=24 units=2
+SC r=38 A A1 watch (5,5)=None scale=120.0 spike_cost=24
+SC r=39 A core resign at r39
+SC r=39 B core scale=120.0 spike_cost=24 units=2
+SC r=39 A A1 watch (5,5)=None scale=120.0 spike_cost=24
+$ python3 -I tools/replay/decode.py <tmp>/scale.replay26 --out <tmp>/scale.json  (events of kind place, remove, fire, damage)
+[0, "place", 906681840, "A", "builder_bot", 4, 3, 40]
+[0, "place", 185254775, "B", "builder_bot", 7, 8, 40]
+[3, "place", 370780532, "A", "spike", 5, 5, 40]
+[4, "place", 82106500, "A", "spike", 6, 4, 40]
+[5, "remove", 82106500, "A", "spike", 6, 4]
+[15, "damage", 370780532, "A", "spike", 5, 5, -2, 38]
+[16, "damage", 370780532, "A", "spike", 5, 5, -2, 36]
+[17, "damage", 370780532, "A", "spike", 5, 5, -2, 34]
+[18, "damage", 370780532, "A", "spike", 5, 5, -2, 32]
+[19, "damage", 370780532, "A", "spike", 5, 5, -2, 30]
+[20, "damage", 370780532, "A", "spike", 5, 5, -2, 28]
+[21, "damage", 370780532, "A", "spike", 5, 5, -2, 26]
+[22, "damage", 370780532, "A", "spike", 5, 5, -2, 24]
+[23, "damage", 370780532, "A", "spike", 5, 5, -2, 22]
+[24, "damage", 370780532, "A", "spike", 5, 5, -2, 20]
+[25, "damage", 370780532, "A", "spike", 5, 5, -2, 18]
+[26, "damage", 370780532, "A", "spike", 5, 5, -2, 16]
+[27, "damage", 370780532, "A", "spike", 5, 5, -2, 14]
+[28, "damage", 370780532, "A", "spike", 5, 5, -2, 12]
+[29, "damage", 370780532, "A", "spike", 5, 5, -2, 10]
+[30, "damage", 370780532, "A", "spike", 5, 5, -2, 8]
+[31, "damage", 370780532, "A", "spike", 5, 5, -2, 6]
+[32, "damage", 370780532, "A", "spike", 5, 5, -2, 4]
+[33, "damage", 370780532, "A", "spike", 5, 5, -2, 2]
+[34, "damage", 370780532, "A", "spike", 5, 5, -2, 0]
+[34, "remove", 370780532, "A", "spike", 5, 5]
+[39, "remove", 1, "A", "core", 2, 2]
