@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cost of one change by stage (docs/change-process.md stages 1-8), from ops/token_log.jsonl.
+"""Cost of one change by stage (docs/change-process.md stages 1-6; rows before 2026-11-22 evening use the old 1-8), from ops/token_log.jsonl.
 
   python3 -I ops/stage_costs.py [LOOP or CHANGE]   (rows are grouped by "loop", else by "change")
 
