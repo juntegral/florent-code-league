@@ -258,12 +258,31 @@ def check_confirm():
     return ["confirm: pending confirmation [%s] has no '확인 끝 [%s]' line" % (w, w) for w in waits if w not in ends]
 
 
+def check_research():
+    """research/issue-* branch heads the main session has not reviewed (judgment-node-tree tools/research_pr_check.py
+    keeps research/REVIEWED.jsonl). Replaces the v2 channel check (RESEARCH-SESSION-PROMPT.md v4, 2026-11-22)."""
+    out = subprocess.run(["git", "-C", JNT, "ls-remote", "origin", "refs/heads/research/issue-*"],
+                         capture_output=True, text=True, timeout=60).stdout
+    log = os.path.join(JNT, "research", "REVIEWED.jsonl")
+    seen = set()
+    if os.path.isfile(log):
+        seen = {(json.loads(x)["branch"], json.loads(x)["sha"]) for x in open(log) if x.strip()}
+    new = []
+    for line in out.splitlines():
+        sha, ref = line.split("\t")
+        br = ref[len("refs/heads/"):]
+        if (br, sha) not in seen:
+            new.append(br)
+    return ["research: %d branch head(s) not reviewed (%s); run judgment-node-tree tools/research_pr_check.py" % (
+        len(new), ", ".join(new))] if new else []
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--no-platform", action="store_true")
     a = ap.parse_args()
     checks = [("queue", check_queue), ("gaps", check_gaps), ("git", check_git), ("active", lambda: check_active(not a.no_platform)),
-              ("epoch", check_epoch), ("protect", check_protect), ("loop", check_loop), ("channel", check_channel),
+              ("epoch", check_epoch), ("protect", check_protect), ("loop", check_loop), ("research", check_research),
               ("ladder", check_ladder), ("confirm", check_confirm), ("server_cpu", check_server_cpu), ("scored", check_scored), ("deep", check_deep)]
     bad = []
     for name, fn in checks:
