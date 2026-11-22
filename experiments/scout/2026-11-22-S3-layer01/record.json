@@ -1,0 +1,16 @@
+{
+ "experiment": "scout/2026-11-22-S3-layer01",
+ "question": "S3: in games decided on titanium (win condition titanium_collected), what separates the winner from the loser, and when is it decided? Layers 0-1 (counts) and the layer-2 game selection, fixed before any game is read.",
+ "constraints_kept": ["no server request (no fcode call)", "no sealed scoring map game opened; held-out games refused for either team id (scene_table.pool(): holdout.Holdout.why + graphfeat.refuse_holdout) and only counted from the feature file's top-level result", "ops/cache/match_info not read", "2 worker processes", "no game deep-read, no expectation written", "no replay file in this folder"],
+ "order": [
+  {"step": 0, "note": "before the script: one replay decoded in the scratch directory to check the row phase of passive income (rows with (r+1) % 4 == 0 carry +10 with nothing built) and the cost model (builders 30/36/42); not kept"},
+  {"step": 1, "cmd": "python3 -I experiments/scout/2026-11-22-S3-layer01/ti_table.py --recompute > experiments/scout/2026-11-22-S3-layer01/ti_table.txt", "out": ["ti_games.jsonl", "ti_table.txt"], "note": "decodes 411 titanium_collected games with 2 workers (about 4 minutes); later runs reuse ti_games.jsonl"},
+  {"step": 2, "cmd": "python3 -I experiments/scout/2026-11-22-S3-layer01/ti_table.py > experiments/scout/2026-11-22-S3-layer01/ti_table.txt", "note": "rerun from the cache after adding the refused-games-by-map line"},
+  {"step": 3, "cmd": "python3 -I experiments/scout/2026-11-22-S3-layer01/select_s3.py > experiments/scout/2026-11-22-S3-layer01/selection.txt", "out": ["selection.txt", "selection.json"], "note": "rerun after step 2: identical output"},
+  {"step": 4, "doc": "selection.md (rule as applied, chosen games, limits)"}
+ ],
+ "table_changes_before_selection": ["first table run mixed oresund with the other maps; on oresund most seats rebuild a harvester about every round (>= 700 builds) and dominated every median, so the tables were split by map (oresund / not oresund) and a half-margin round added; both before select_s3.py was written"],
+ "not_written": "report.md: the harness refused report files from the agent; the text is in the agent's hand-back",
+ "inputs": ["ops/features/*.json", "loop/ladder/20261121T233325Z-ladder.json", "ops/gauntlets.json (set band)", "experiments/scout/2026-11-22-layer01/scene_table.py (pool, ladder)", "experiments/scout/2026-11-22-layer01/selection.json (games excluded as read before)", "replays under the scratch directory (scene_table.REPLAYS)"],
+ "exit_lines": "none"
+}

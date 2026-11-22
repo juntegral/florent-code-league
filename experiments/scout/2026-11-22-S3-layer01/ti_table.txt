@@ -1,0 +1,539 @@
+layer 0: feature files 2151; in the three groups 1337
+counts by group and win condition (refused = counted from the feature file's top-level result only):
+  top8_top8  coinflip             open        4
+  top8_top8  coinflip             refused     2
+  top8_top8  core_destroyed       open      193
+  top8_top8  core_destroyed       refused    53
+  top8_top8  titanium_collected   open      109
+  top8_top8  titanium_collected   refused    56
+  top8_top8  titanium_stored      refused     2
+  us_band    core_destroyed       open      257
+  us_band    core_destroyed       refused    35
+  us_band    titanium_collected   open      141
+  us_band    titanium_collected   refused    40
+  us_top8    core_destroyed       open      179
+  us_top8    core_destroyed       refused    24
+  us_top8    harvesters           open        1
+  us_top8    titanium_collected   open      161
+  us_top8    titanium_collected   refused    80
+refused titanium_collected games by reason:
+  top8_top8  b: held-out (opponent, map) pair                               54
+  top8_top8  graphfeat: refused, b: held-out (opponent, map) pair            2
+  us_band    a: match of a held-out challenge set                           21
+  us_band    b: held-out (opponent, map) pair                                9
+  us_band    graphfeat: refused, b: held-out (opponent, map) pair           10
+  us_top8    a: match of a held-out challenge set                           48
+  us_top8    b: held-out (opponent, map) pair                               19
+  us_top8    graphfeat: refused, b: held-out (opponent, map) pair           13
+  refused us_top8 titanium_collected: 80 games, our wins 20 (feature-file result)
+    by map (our wins/losses): inari 20/28, lofoten 0/24, samso 0/8
+  refused us_band titanium_collected: 40 games, our wins 29 (feature-file result)
+    by map (our wins/losses): inari 27/0, lofoten 2/10, samso 0/1
+decoded titanium_collected games: 411 (decoder result = feature-file result in all but 0)
+  games of 1000 rounds: 411; winner's final titanium_collected > loser's: 411
+  cost-model check over 822 seats: accounted spend median 8075.5; residual (accounted - model) median 0, |residual| p50 0 p90 0 max 2120; seats with |residual| <= 1% of accounted: 788
+  harvester builds per seat (bins of 25): 0: 536, 25: 27, 50: 22, 75: 16, 100: 9, 125: 10, 150: 12, 175: 8, 200: 1, 225: 3, 250: 1, 300: 11, 375: 6, 400: 3, 725: 156, 800: 1
+  decoded games per group and map: top8_top8 dovre 25, top8_top8 fano 24, top8_top8 hallands 20, top8_top8 heimaey 9, top8_top8 oresund 4, top8_top8 senja 12, top8_top8 tjorn 15, us_band dovre 24, us_band fano 11, us_band hallands 11, us_band heimaey 11, us_band oresund 58, us_band senja 8, us_band tjorn 18, us_top8 dovre 29, us_top8 fano 13, us_top8 hallands 23, us_top8 heimaey 8, us_top8 inari 4, us_top8 lofoten 2, us_top8 oresund 66, us_top8 tjorn 16
+  seats with >= 700 harvester builds per group and map: top8_top8 oresund 7, us_band oresund 58, us_top8 inari 1, us_top8 oresund 91
+
+== (a1) our titanium_collected games vs the top 8 (focus = us)
+   cells: median focus seat / median opponent seat
+row                             n | tc r100     tc r250     tc r500     tc r750     tc r1000    | margin r1000  | decided round: median; bins <=100 101-250 251-500 501-750 751-1000; L never led
+not-oresund won all             1 | 510/460     2320/1580   5450/4290   8570/7100   10620/10020 | 600           |    88;   1   0   0   0   0; 1
+not-oresund won v4d             0
+not-oresund won v11             0
+not-oresund won other           1 | 510/460     2320/1580   5450/4290   8570/7100   10620/10020 | 600           |    88;   1   0   0   0   0; 1
+not-oresund lost all           94 | 200/460     280/1795    290/4650    290/7825    290/11485   | -8970         |    39;  80  12   2   0   0; 43
+not-oresund lost v4d           19 | 300/460     340/1690    340/4090    340/7040    340/10220   | -5010         |    30;  18   1   0   0   0; 12
+not-oresund lost v11            8 | 290/470     585/1590    665/3470    665/6255    665/9390    | -7415         |    21;   6   1   1   0   0; 6
+not-oresund lost other         67 | 170/460     240/1910    270/5050    270/8330    270/12380   | -10840        |    49;  56  10   1   0   0; 25
+oresund won all                38 | 1550/1460   4530/4450   11330/9715  18190/15120 25080/20555 | 4525          |    33;  22   0   5   1  10; 18
+oresund won v4d                 8 | 1550/1010   4530/3945   11330/8840  18190/13670 25080/18525 | 6555          |    21;   6   0   0   1   1; 5
+oresund won v11                 1 | 1550/810    4530/3270   11330/7860  18190/12440 25080/17020 | 8060          |    15;   1   0   0   0   0; 1
+oresund won other              29 | 1550/1460   4530/4450   11330/9760  18190/15210 25080/20680 | 4260          |    36;  15   0   5   0   9; 12
+oresund lost all               28 | 1450/1550   4450/4530   11200/11320 18080/18180 24920/25070 | -150          |    19;  24   0   1   0   3; 23
+oresund lost v4d                1 | 1550/1570   4530/4550   11330/11350 18190/18210 25080/25090 | -10           |   998;   0   0   0   0   1; 1
+oresund lost v11                2 | 1550/1570   4530/4550   11330/11350 18190/18210 25080/25100 | -20           |   998;   0   0   0   0   2; 2
+oresund lost other             25 | 1450/1550   4450/4530   11200/11320 18080/18180 24920/25070 | -150          |    19;  24   0   1   0   0; 20
+row                             n | half-margin rnd | harvester builds med   | seats with >= 700 harvester builds (focus/opp)
+not-oresund won all             1 | 143             | 8/121                  | 0/0
+not-oresund won other           1 | 143             | 8/121                  | 0/0
+not-oresund lost all           94 | 580.5           | 7/51.5                 | 0/1
+not-oresund lost v4d           19 | 574             | 7/15                   | 0/1
+not-oresund lost v11            8 | 607.5           | 7/30                   | 0/0
+not-oresund lost other         67 | 582             | 7/76                   | 0/0
+oresund won all                38 | 590.5           | 748/316.5              | 38/11
+oresund won v4d                 8 | 572.5           | 748/10.5               | 8/2
+oresund won v11                 1 | 561             | 748/10                 | 1/0
+oresund won other              29 | 616             | 748/318                | 29/9
+oresund lost all               28 | 32              | 739/746                | 18/24
+oresund lost v4d                1 | 16              | 748/748                | 1/1
+oresund lost v11                2 | 16              | 748/747                | 2/2
+oresund lost other             25 | 32              | 739/746                | 15/21
+row                             n | conn r100   conn r250   conn r500   conn r750   conn r1000  | harv r100   harv r250   harv r500   harv r750   harv r1000 
+not-oresund won all             1 | 5/2         5/3         5/9         5/9         3/9         | 6/3         8/7         7/9         7/9         6/9        
+not-oresund won other           1 | 5/2         5/3         5/9         5/9         3/9         | 6/3         8/7         7/9         7/9         6/9        
+not-oresund lost all           94 | 0/3         0/4.5       0/6         0/6         0/6         | 4/3.5       4/6         2/7         1/7         2/7        
+not-oresund lost v4d           19 | 0/3         0/4         0/6         0/6         0/6         | 5/5         3/5         1/6         1/8         2/8        
+not-oresund lost v11            8 | 2.5/3       0/3         0/3         0/5         0.5/6       | 4/3         2.5/3       0.5/3       0.5/6       1/7.5      
+not-oresund lost other         67 | 0/3         0/5         0/6         0/6         0/6         | 4/3         4/6         2/7         2/7         2/7        
+oresund won all                38 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8.5     
+oresund won v4d                 8 | 8/8         8/8.5       8/8.5       8/8.5       8/8.5       | 8/8         8/8.5       8/8.5       8/8.5       10/9.5     
+oresund won v11                 1 | 8/8         8/10        8/10        8/10        8/10        | 8/8         8/10        8/10        8/10        10/10      
+oresund won other              29 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+oresund lost all               28 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         8/10       
+oresund lost v4d                1 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+oresund lost v11                2 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/10      
+oresund lost other             25 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         8/10       
+row                             n | spend p1: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             1 | spend p1: 714/244     0/0         0/53        0/0         216/345     0/6         0/0         | 930/648     | 930/648     | 23/0
+not-oresund won other           1 | spend p1: 714/244     0/0         0/53        0/0         216/345     0/6         0/0         | 930/648     | 930/648     | 23/0
+not-oresund lost all           94 | spend p1: 511.5/398.5 0/14        0/260.5     0/29        156/210     0/6         2.5/1       | 735.5/1078  | 735.5/1078  | 134/0
+not-oresund lost v4d           19 | spend p1: 520/431     0/0         0/292       0/0         156/156     0/16        0/10        | 735/1105    | 735/1105    | 122/0
+not-oresund lost v11            8 | spend p1: 543/261.5   0/53        0/340.5     0/38        156/157.5   0/10        4.5/1       | 734/1091.5  | 734/1091.5  | 125.5/0
+not-oresund lost other         67 | spend p1: 500/394     0/28        0/246       0/45        156/210     0/6         4/0         | 736/1068    | 736/1068    | 140/0
+oresund won all                38 | spend p1: 480/614     0/0         0/0         0/0         156/246     0/0         0/0         | 636/1039    | 636/1039    | 0/0
+oresund won v4d                 8 | spend p1: 480/614     0/0         0/92        0/0         156/200     0/0         0/0         | 636/1034.5  | 636/1034.5  | 0/0
+oresund won v11                 1 | spend p1: 480/600     0/0         0/194       0/0         156/243     0/0         0/0         | 636/1037    | 636/1037    | 0/0
+oresund won other              29 | spend p1: 480/661     0/0         0/0         0/0         156/399     0/0         0/0         | 636/1045    | 636/1045    | 0/0
+oresund lost all               28 | spend p1: 514/479.5   0/0         0/0         0/0         156/156     0/0         0/0         | 670/635.5   | 670/635.5   | 0/0
+oresund lost v4d                1 | spend p1: 480/491     0/0         0/0         0/0         156/156     0/0         0/0         | 636/647     | 636/647     | 0/0
+oresund lost v11                2 | spend p1: 480/487     0/0         0/0         0/0         156/156     0/0         0/0         | 636/643     | 636/643     | 0/0
+oresund lost other             25 | spend p1: 514/472     0/0         0/0         0/0         156/156     0/0         0/0         | 670/628     | 670/628     | 0/0
+row                             n | spend p2: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             1 | spend p2: 303/648     0/0         0/536       0/83        0/108       0/0         9/50        | 312/1425    | 312/1425    | 416/0
+not-oresund won other           1 | spend p2: 303/648     0/0         0/536       0/83        0/108       0/0         9/50        | 312/1425    | 312/1425    | 416/0
+not-oresund lost all           94 | spend p2: 238.5/252   0/0         0/486.5     0/47        50.5/0      0/44        12/8        | 427/1295.5  | 427/1295.5  | 348/0
+not-oresund lost v4d           19 | spend p2: 270/116     0/0         0/693       0/0         150/0       0/36        7/8         | 566/1534    | 566/1534    | 404/0
+not-oresund lost v11            8 | spend p2: 267/97.5    0/0         0/423       0/23.5      108.5/0     0/19        13.5/2      | 510/1054.5  | 510/1054.5  | 472/0
+not-oresund lost other         67 | spend p2: 218/317     0/0         0/469       0/70        0/0         0/52        15/8        | 417/1270    | 417/1270    | 338/0
+oresund won all                38 | spend p2: 0/74        0/0         0/0         0/0         0/0         0/0         0/0         | 0/367.5     | 0/367.5     | 0/0
+oresund won v4d                 8 | spend p2: 0/73        0/0         0/0         0/0         0/97        0/0         0/0         | 0/367.5     | 0/367.5     | 0/0
+oresund won v11                 1 | spend p2: 0/205       0/0         0/0         0/0         0/194       0/0         0/0         | 0/399       | 0/399       | 0/0
+oresund won other              29 | spend p2: 0/74        0/0         0/0         0/0         0/0         0/0         0/0         | 0/359       | 0/359       | 0/0
+oresund lost all               28 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund lost v4d                1 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund lost v11                2 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund lost other             25 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+row                             n | spend p3: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             1 | spend p3: 0/2938      0/0         0/0         0/0         0/0         0/0         0/8         | 0/2946      | 0/2946      | 57/0
+not-oresund won other           1 | spend p3: 0/2938      0/0         0/0         0/0         0/0         0/0         0/8         | 0/2946      | 0/2946      | 57/0
+not-oresund lost all           94 | spend p3: 0/27        0/0         0/257.5     0/0         77.5/0      0/0         21.5/0.5    | 571.5/1523.5 | 571.5/1523.5 | 287/0
+not-oresund lost v4d           19 | spend p3: 28/548      0/0         0/472       0/0         180/121     0/13        6/0         | 631/2390    | 631/2390    | 481/0
+not-oresund lost v11            8 | spend p3: 139/0       0/0         0/416       0/0         0/93        0/0         2.5/0       | 264.5/1383.5 | 264.5/1383.5 | 200/0
+not-oresund lost other         67 | spend p3: 0/15        0/0         0/225       0/27        71/0        0/0         38/4        | 549/1378    | 549/1378    | 267/0
+oresund won all                38 | spend p3: 8917/5984   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/5984   | 8917/5984   | 0/0
+oresund won v4d                 8 | spend p3: 8917/118    0/0         0/0         0/0         0/0         0/0         0/0         | 8917/118    | 8917/118    | 0/0
+oresund won v11                 1 | spend p3: 8917/0      0/0         0/0         0/0         0/0         0/0         0/0         | 8917/0      | 8917/0      | 0/0
+oresund won other              29 | spend p3: 8917/6072   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/6072   | 8917/6072   | 0/0
+oresund lost all               28 | spend p3: 8769/8880   0/0         0/0         0/0         0/0         0/0         0/0         | 8769/8880   | 8769/8880   | 0/0
+oresund lost v4d                1 | spend p3: 8917/8954   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/8954   | 8917/8954   | 0/0
+oresund lost v11                2 | spend p3: 8917/8917   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/8917   | 8917/8917   | 0/0
+oresund lost other             25 | spend p3: 8769/8880   0/0         0/0         0/0         0/0         0/0         0/0         | 8769/8880   | 8769/8880   | 0/0
+row                             n | spend p4: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             1 | spend p4: 0/3304      0/0         0/0         0/24        0/0         0/0         0/20        | 0/3348      | 0/3348      | 7/0
+not-oresund won other           1 | spend p4: 0/3304      0/0         0/0         0/24        0/0         0/0         0/20        | 0/3348      | 0/3348      | 7/0
+not-oresund lost all           94 | spend p4: 0/0         0/0         0/0         0/0         0/0         0/0         3.5/0       | 549/270.5   | 549/270.5   | 135/0
+not-oresund lost v4d           19 | spend p4: 0/665       0/0         0/0         0/0         164/0       0/0         0/0         | 612/1155    | 612/1155    | 178/0
+not-oresund lost v11            8 | spend p4: 0/59.5      0/0         0/0         0/0         0/0         0/0         1.5/0       | 1.5/405     | 1.5/405     | 0/0
+not-oresund lost other         67 | spend p4: 0/0         0/0         0/0         0/0         0/0         0/0         8/0         | 572/112     | 572/112     | 146/0
+oresund won all                38 | spend p4: 9250/6003   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/6003   | 9250/6003   | 0/0
+oresund won v4d                 8 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+oresund won v11                 1 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+oresund won other              29 | spend p4: 9250/6003   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/6003   | 9250/6003   | 0/0
+oresund lost all               28 | spend p4: 9250/9250   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/9250   | 9250/9250   | 0/0
+oresund lost v4d                1 | spend p4: 9250/9250   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/9250   | 9250/9250   | 0/0
+oresund lost v11                2 | spend p4: 9250/9250   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/9250   | 9250/9250   | 0/0
+oresund lost other             25 | spend p4: 9250/9250   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/9250   | 9250/9250   | 0/0
+row                             n | spend p5: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             1 | spend p5: 0/3165      0/84        0/252       0/0         0/0         0/12        0/0         | 0/3513      | 0/3513      | 86/0
+not-oresund won other           1 | spend p5: 0/3165      0/84        0/252       0/0         0/0         0/12        0/0         | 0/3513      | 0/3513      | 86/0
+not-oresund lost all           94 | spend p5: 0/3386.5    0/0         0/0         0/0         0/0         0/0         0/0         | 512.5/3831.5 | 512.5/3850.5 | 9.5/0
+not-oresund lost v4d           19 | spend p5: 0/0         0/0         0/0         0/0         80/0        0/0         0/0         | 612/1106    | 612/1106    | 140/0
+not-oresund lost v11            8 | spend p5: 0/719.5     0/0         0/0         0/0         0/0         0/0         0/0         | 25/872      | 25/872      | 0/0
+not-oresund lost other         67 | spend p5: 0/3723      0/0         0/0         0/0         0/0         0/0         1/0         | 507/4313    | 507/4313    | 45/0
+oresund won all                38 | spend p5: 9216/6052   0/0         0/0         0/0         0/0         0/0         0/0         | 9216/6052   | 9216/6052   | 0/0
+oresund won v4d                 8 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+oresund won v11                 1 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+oresund won other              29 | spend p5: 9216/6072   0/0         0/0         0/0         0/0         0/0         0/0         | 9216/6072   | 9216/6072   | 0/0
+oresund lost all               28 | spend p5: 8917/9179   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/9179   | 8917/9179   | 0/0
+oresund lost v4d                1 | spend p5: 9216/9176   0/0         0/0         0/0         0/0         0/0         0/0         | 9216/9176   | 9216/9176   | 0/0
+oresund lost v11                2 | spend p5: 9216/9179   0/0         0/0         0/0         0/0         0/0         0/0         | 9216/9179   | 9216/9179   | 0/0
+oresund lost other             25 | spend p5: 8917/9179   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/9179   | 8917/9179   | 0/0
+row                             n | stock end   volt coll   turret_ti   lost total  | stock60 (n)     stock140 (n)    strike_place(n) core hit (n)    | turret_ti > opp margin (focus lost)
+not-oresund won all             1 | 12378/1140  0/2800      0/84        589/0       | -/281 (0/1)     -/300 (0/1)     -/- (0/0)       -/- (0/0)       | 0/0
+not-oresund won other           1 | 12378/1140  0/2800      0/84        589/0       | -/281 (0/1)     -/300 (0/1)     -/- (0/0)       -/- (0/0)       | 0/0
+not-oresund lost all           94 | 1145/1117   0/0         0/0         999/46.5    | 56/275 (14/32)  72/295 (9/30)   392/367.5 (1/20) 393/300 (1/15)  | 0/94
+not-oresund lost v4d           19 | 239/4962    0/0         0/0         1626/42     | 120/283 (4/6)   232.5/314.5 (2/6) 392/190 (1/5)   393/219.5 (1/2) | 0/19
+not-oresund lost v11            8 | 2137.5/3318 5/0         0/0         965.5/32    | 37/440.5 (1/2)  53/516 (1/2)    -/- (0/0)       -/137 (0/1)     | 0/8
+not-oresund lost other         67 | 859/1066    0/0         0/0         982/63      | 59/275 (9/24)   71.5/291 (6/22) -/397 (0/15)    -/349 (0/12)    | 0/67
+oresund won all                38 | 61/1129     0/0         0/0         0/0         | -/56 (0/9)      -/72 (0/9)      -/- (0/0)       -/- (0/0)       | 0/0
+oresund won v4d                 8 | 61/16970    0/745       0/0         0/0         | -/62.5 (0/4)    -/78 (0/4)      -/- (0/0)       -/- (0/0)       | 0/0
+oresund won v11                 1 | 61/18584    0/1760      0/0         0/0         | -/56 (0/1)      -/72 (0/1)      -/- (0/0)       -/- (0/0)       | 0/0
+oresund won other              29 | 61/1086     0/0         0/0         0/0         | -/55 (0/4)      -/71 (0/4)      -/- (0/0)       -/- (0/0)       | 0/0
+oresund lost all               28 | 204/133     0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/28
+oresund lost v4d                1 | 61/63       0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/1
+oresund lost v11                2 | 61/111      0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/2
+oresund lost other             25 | 204/133     0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/25
+
+   versions (server version: games won/lost): 1: 1/23, 2: 2/13, 3: 8/31, 4: 10/0, 5: 8/20, 6: 5/13, 7: 2/3, 8: 1/4, 9: 1/5, 10: 1/10
+   by opponent (won/lost): AlphaDuck 9/10, Cookie SE 3/11, Coreflood 0/5, Gemini 4 Braincells 1/2, Merch Trader 4/40, O(1) 10/10, Pantheon 9/25, TF 0/4, we eat rocks 3/15
+
+== (a2) our titanium_collected games vs the band (focus = us)
+   cells: median focus seat / median opponent seat
+row                             n | tc r100     tc r250     tc r500     tc r750     tc r1000    | margin r1000  | decided round: median; bins <=100 101-250 251-500 501-750 751-1000; L never led
+not-oresund won all             8 | 545/675     2605/2295   6555/4790   10620/7285  14965/9790  | 5720          |   186;   0   7   1   0   0; 0
+not-oresund won v4d             5 | 840/970     3140/2840   8150/5970   13150/9090  18150/12220 | 3920          |   169;   0   5   0   0   0; 0
+not-oresund won v11             0
+not-oresund won other           3 | 490/610     1880/1730   6130/3610   10500/5480  14880/7360  | 7520          |   210;   0   2   1   0   0; 0
+not-oresund lost all           75 | 250/610     440/2720    440/6290    480/10040   480/13790   | -11570        |    33;  71   1   2   1   0; 46
+not-oresund lost v4d           30 | 245/530     340/2680    340/6270    340/10020   340/13725   | -12430        |    44;  29   0   0   1   0; 16
+not-oresund lost v11           11 | 410/540     600/2430    760/5500    870/8520    1190/11960  | -10120        |    28;   9   0   2   0   0; 7
+not-oresund lost other         34 | 245/680     450/2915    460/6610    460/10495   460/14300   | -12385        |  23.5;  33   1   0   0   0; 23
+oresund won all                58 | 1550/1270   4530/4275   11330/9270  18190/14275 25080/19270 | 5810          |    27;  58   0   0   0   0; 23
+oresund won v4d                30 | 1550/1245   4530/4250   11330/9245  18190/14245 25080/19245 | 5835          |    27;  30   0   0   0   0; 11
+oresund won v11                 6 | 1550/1360   4530/4370   11330/9395  18190/14395 25080/19400 | 5680          |    27;   6   0   0   0   0; 2
+oresund won other              22 | 1550/1285   4530/4305   11330/9285  18190/14305 25080/19295 | 5785          |    27;  22   0   0   0   0; 10
+oresund lost all                0
+oresund lost v4d                0
+oresund lost v11                0
+oresund lost other              0
+row                             n | half-margin rnd | harvester builds med   | seats with >= 700 harvester builds (focus/opp)
+not-oresund won all             8 | 608.5           | 11.5/5                 | 0/0
+not-oresund won v4d             5 | 607             | 12/5                   | 0/0
+not-oresund won other           3 | 624             | 11/4                   | 0/0
+not-oresund lost all           75 | 563             | 7/13                   | 0/0
+not-oresund lost v4d           30 | 557             | 8/12.5                 | 0/0
+not-oresund lost v11           11 | 552             | 7/14                   | 0/0
+not-oresund lost other         34 | 566             | 5/12.5                 | 0/0
+oresund won all                58 | 614             | 748/8                  | 58/0
+oresund won v4d                30 | 612             | 748/8                  | 30/0
+oresund won v11                 6 | 622             | 748/8                  | 6/0
+oresund won other              22 | 616             | 748/8                  | 22/0
+row                             n | conn r100   conn r250   conn r500   conn r750   conn r1000  | harv r100   harv r250   harv r500   harv r750   harv r1000 
+not-oresund won all             8 | 5/4         8/4         9/4         9/4         9/4         | 6.5/5       9.5/5       11/5        11/5        11.5/5     
+not-oresund won v4d             5 | 8/5         9/5         9/5         9/5         9/5         | 8/5         11/5        11/5        11/5        12/5       
+not-oresund won other           3 | 3/3         8/3         9/3         9/3         9/3         | 5/4         9/4         11/4        11/4        11/4       
+not-oresund lost all           75 | 2/4         0/6         0/8         0/8         0/8         | 4/5         3/7         2/9         2/10        2/9        
+not-oresund lost v4d           30 | 2/4         0/6         0/7.5       0/8         0/7.5       | 4/5         5/7         4/9         2/9.5       3/8.5      
+not-oresund lost v11           11 | 2/4         1/6         0/7         0/8         0/8         | 3/5         3/7         1/9         1/9         1/10       
+not-oresund lost other         34 | 1/5         0/7         0/8         0/8.5       0/9         | 4/5.5       3/8         1/9.5       1/10        1.5/9.5    
+oresund won all                58 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+oresund won v4d                30 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+oresund won v11                 6 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+oresund won other              22 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/8       
+row                             n | spend p1: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             8 | spend p1: 604/393.5   21/436      0/0         0/0         191/156     0/0         0/0         | 824.5/1082.5 | 824.5/1082.5 | 0/313
+not-oresund won v4d             5 | spend p1: 660/337     115/682     0/0         0/0         226/156     0/0         0/0         | 1023/1175   | 1023/1175   | 0/480
+not-oresund won other           3 | spend p1: 535/401     0/183       42/0        0/0         156/156     0/0         0/0         | 722/740     | 722/740     | 0/73
+not-oresund lost all           75 | spend p1: 407/535     0/159       0/0         0/0         156/270     0/38        1/100       | 663/1149    | 663/1149    | 24/0
+not-oresund lost v4d           30 | spend p1: 459/486.5   0/175       0/0         0/0         156/237.5   0/48.5      0/98        | 672/1072.5  | 672/1072.5  | 24.5/0
+not-oresund lost v11           11 | spend p1: 330/471     0/156       0/0         0/0         156/270     0/8         8/123       | 602/1170    | 602/1177    | 24/57
+not-oresund lost other         34 | spend p1: 381.5/591.5 0/155.5     0/0         0/0         156/270     0/36.5      41.5/103.5  | 671/1205.5  | 671/1205.5  | 17/0
+oresund won all                58 | spend p1: 480/613     0/0         0/0         0/0         156/231     0/0         0/0         | 636/860     | 636/860     | 0/0
+oresund won v4d                30 | spend p1: 480/611     0/0         0/0         0/0         156/231     0/0         0/0         | 636/828     | 636/828     | 0/0
+oresund won v11                 6 | spend p1: 480/612     0/0         0/0         0/0         156/218     0/0         0/0         | 636/860.5   | 636/860.5   | 0/0
+oresund won other              22 | spend p1: 480/619.5   0/0         0/0         0/0         156/237     0/0         0/0         | 636/893     | 636/893     | 0/0
+row                             n | spend p2: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             8 | spend p2: 663/0       80.5/779.5  0/0         0/0         0/251       0/0         0/105       | 778/1880    | 778/1880    | 0/495.5
+not-oresund won v4d             5 | spend p2: 562/0       96/695      0/0         0/0         0/314       0/0         0/228       | 658/2360    | 658/2360    | 0/504
+not-oresund won other           3 | spend p2: 811/0       0/864       54/0        0/0         87/188      0/0         0/1         | 898/1309    | 898/1309    | 0/190
+not-oresund lost all           75 | spend p2: 106/617     0/586       0/0         0/0         0/331       0/70        66/326      | 493/2015    | 493/2035    | 160/168
+not-oresund lost v4d           30 | spend p2: 221.5/488   0/662       0/0         0/0         0/390       0/68.5      6/254       | 435/1903.5  | 435/2012.5  | 146/169
+not-oresund lost v11           11 | spend p2: 178/506     0/504       0/0         0/0         93/279      0/69        81/353      | 523/1955    | 523/2006    | 188/297
+not-oresund lost other         34 | spend p2: 24/712.5    0/617.5     0/0         0/0         0/335       0/79        148.5/358.5 | 490/2287    | 490/2312    | 141/61.5
+oresund won all                58 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund won v4d                30 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund won v11                 6 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund won other              22 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+row                             n | spend p3: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             8 | spend p3: 85.5/0      0/1800      0/0         0/0         0/321       0/0         0/346       | 204.5/3200  | 204.5/3200  | 0/1891.5
+not-oresund won v4d             5 | spend p3: 63/0        0/2383      0/0         0/0         0/88        0/0         0/613       | 63/3378     | 63/3378     | 0/2746
+not-oresund won other           3 | spend p3: 241/0       0/422       0/0         0/0         0/565       0/0         0/160       | 273/1477    | 273/1477    | 0/288
+not-oresund lost all           75 | spend p3: 0/525       0/760       0/0         0/0         0/1316      0/43        306/374     | 582/3672    | 582/3690    | 158/368
+not-oresund lost v4d           30 | spend p3: 0/651.5     0/580.5     0/0         0/0         0/1379      0/47.5      172/439.5   | 540.5/3692  | 540.5/3757  | 174/401.5
+not-oresund lost v11           11 | spend p3: 104/525     0/1223      88/0        0/0         0/1207      0/20        214/359     | 586/3243    | 586/3293    | 215/1015
+not-oresund lost other         34 | spend p3: 0/497.5     0/930.5     0/0         0/0         0/1313.5    0/58        344/356.5   | 620/3681    | 620/3695    | 109/174.5
+oresund won all                58 | spend p3: 8917/0      0/0         0/0         0/0         0/0         0/0         0/0         | 8917/1260   | 8917/1260   | 0/0
+oresund won v4d                30 | spend p3: 8917/0      0/0         0/0         0/0         0/0         0/0         0/0         | 8917/630    | 8917/630    | 0/0
+oresund won v11                 6 | spend p3: 8917/0      0/0         0/0         0/0         0/0         0/0         0/0         | 8917/636    | 8917/636    | 0/0
+oresund won other              22 | spend p3: 8917/0      0/0         0/0         0/0         0/0         0/0         0/0         | 8917/1266   | 8917/1266   | 0/0
+row                             n | spend p4: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             8 | spend p4: 0/0         0/1044      0/0         0/0         0/181       0/0         0/317.5     | 0/2394      | 0/2394      | 0/2073.5
+not-oresund won v4d             5 | spend p4: 0/0         0/2048      0/0         0/0         0/258       0/0         0/625       | 0/3758      | 0/3758      | 0/2923
+not-oresund won other           3 | spend p4: 0/0         0/0         0/0         0/0         0/104       0/0         0/10        | 0/973       | 0/973       | 0/550
+not-oresund lost all           75 | spend p4: 0/316       0/734       0/0         0/0         0/1661      0/27        323/308     | 560/3640    | 560/3640    | 42/466
+not-oresund lost v4d           30 | spend p4: 0/491       0/267.5     0/0         0/0         0/1590      0/24        201/261.5   | 464/3678    | 464/3741.5  | 41/484
+not-oresund lost v11           11 | spend p4: 0/179       0/576       0/0         0/0         0/1756      0/0         243/236     | 361/3547    | 361/3547    | 30/1197
+not-oresund lost other         34 | spend p4: 0/295.5     0/808       0/0         0/0         0/1551      0/82        426/363     | 611.5/3694  | 611.5/3694  | 58.5/243.5
+oresund won all                58 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+oresund won v4d                30 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+oresund won v11                 6 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+oresund won other              22 | spend p4: 9250/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9250/0      | 9250/0      | 0/0
+row                             n | spend p5: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+not-oresund won all             8 | spend p5: 0/0         0/715       0/0         0/0         0/0         0/0         0/330.5     | 0/2217.5    | 0/2217.5    | 0/1576
+not-oresund won v4d             5 | spend p5: 0/0         0/1875      0/0         0/0         0/0         0/0         0/625       | 0/3549      | 0/3549      | 0/2381
+not-oresund won other           3 | spend p5: 0/0         0/0         0/0         0/0         0/0         0/0         0/36        | 0/625       | 0/625       | 0/0
+not-oresund lost all           75 | spend p5: 0/162       0/479       0/0         0/0         0/950       0/0         250/300     | 500/2823    | 500/2823    | 0/562
+not-oresund lost v4d           30 | spend p5: 53/177.5    0/390       0/0         0/0         0/1228.5    0/0         157.5/298.5 | 436.5/2576  | 436.5/2664  | 0/483
+not-oresund lost v11           11 | spend p5: 0/131       0/723       0/0         0/0         0/1457      0/0         32/144      | 103/3320    | 103/3430    | 0/1255
+not-oresund lost other         34 | spend p5: 0/154.5     0/471       0/0         0/0         0/813.5     0/0         345.5/373   | 588.5/2743  | 588.5/2823  | 0/462
+oresund won all                58 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+oresund won v4d                30 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+oresund won v11                 6 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+oresund won other              22 | spend p5: 9216/0      0/0         0/0         0/0         0/0         0/0         0/0         | 9216/0      | 9216/0      | 0/0
+row                             n | stock end   volt coll   turret_ti   lost total  | stock60 (n)     stock140 (n)    strike_place(n) core hit (n)    | turret_ti > opp margin (focus lost)
+not-oresund won all             8 | 16081/1512.5 4540/0      192/4370    0/5245.5    | 49/- (7/0)      67/- (7/0)      123.5/57 (4/7)  123/- (4/0)     | 0/0
+not-oresund won v4d             5 | 18980/909   4900/0      204/7641    0/9017      | 31/- (5/0)      47/- (5/0)      121/62 (3/5)    112/- (3/0)     | 0/0
+not-oresund won other           3 | 15713/3499  3200/0      158/1223    0/3254      | 152.5/- (2/0)   176/- (2/0)     247/54.5 (1/2)  248/- (1/0)     | 0/0
+not-oresund lost all           75 | 871/1804    70/190      86/2847     446/1770    | 45.5/96.5 (40/36) 85/157 (17/27)  149.5/185.5 (8/56) 155/274 (8/41)  | 0/75
+not-oresund lost v4d           30 | 1160.5/1006.5 90/145      67.5/2472   439/1837.5  | 43/86.5 (16/14) 67/161 (9/11)   148.5/199 (4/20) 155/206 (4/15)  | 0/30
+not-oresund lost v11           11 | 1540/1217   100/180     152/3121    622/3254    | 100/100 (8/5)   175/201 (3/4)   185/180.5 (1/10) 186/217 (1/7)   | 0/11
+not-oresund lost other         34 | 510/3231    60/225      45.5/3173.5 429.5/982.5 | 48.5/115 (16/17) 116/152 (5/12)  149/223.5 (3/26) 155/326 (3/19)  | 0/34
+oresund won all                58 | 61/17543.5  0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/0
+oresund won v4d                30 | 61/17502.5  0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/0
+oresund won v11                 6 | 61/19434.5  0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/0
+oresund won other              22 | 61/17553.5  0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/0
+
+   versions (server version: games won/lost): 3: 0/1, 5: 35/30, 6: 1/1, 7: 11/15, 8: 5/11, 9: 8/6, 10: 6/11
+   by opponent (won/lost): 5m 15/4, Big O 13/34, Leviathan 19/10, Lorem Ipsum 10/26, The Flotte Experience 9/1
+
+== (b) top-8 vs top-8 titanium_collected games (focus = winner seat, then loser seat)
+   cells: median focus seat / median opponent seat
+row                             n | tc r100     tc r250     tc r500     tc r750     tc r1000    | margin r1000  | decided round: median; bins <=100 101-250 251-500 501-750 751-1000; L never led
+winner seats                  109 | 380/230     1410/580    3810/870    6450/1150   9230/1350   | 5920          |    98;  55  23  12  11   8; 32
+loser seats                   109 | 230/380     580/1410    870/3810    1150/6450   1350/9230   | -5920         |    98;  55  23  12  11   8; 32
+not-oresund winner seats      105 | 360/210     1380/560    3790/790    6300/1120   8960/1330   | 6640          |    94;  54  23  11  11   6; 30
+not-oresund loser seats       105 | 210/360     560/1380    790/3790    1120/6300   1330/8960   | -6640         |    94;  54  23  11  11   6; 30
+oresund winner seats            4 | 1560/1550   4540/4530   11340/11320 18200/18180 25090/25070 | 20            |   631;   1   0   1   0   2; 2
+oresund loser seats             4 | 1550/1560   4530/4540   11320/11340 18180/18200 25070/25090 | -20           |   631;   1   0   1   0   2; 2
+row                             n | half-margin rnd | harvester builds med   | seats with >= 700 harvester builds (focus/opp)
+winner seats                  109 | 601             | 15/6                   | 4/3
+loser seats                   109 | 601             | 6/15                   | 3/4
+not-oresund winner seats      105 | 602             | 14/6                   | 0/0
+not-oresund loser seats       105 | 602             | 6/14                   | 0/0
+oresund winner seats            4 | 149             | 747.5/746              | 4/3
+oresund loser seats             4 | 149             | 746/747.5              | 3/4
+row                             n | conn r100   conn r250   conn r500   conn r750   conn r1000  | harv r100   harv r250   harv r500   harv r750   harv r1000 
+winner seats                  109 | 2/1         3/1         4/0         5/0         5/0         | 3/2         5/2         5/1         6/1         6/2        
+loser seats                   109 | 1/2         1/3         0/4         0/5         0/5         | 2/3         2/5         1/5         1/6         2/6        
+not-oresund winner seats      105 | 2/1         3/0         4/0         5/0         4/0         | 3/2         5/2         5/1         6/1         6/2        
+not-oresund loser seats       105 | 1/2         0/3         0/4         0/5         0/4         | 2/3         2/5         1/5         1/6         2/6        
+oresund winner seats            4 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         9/10       
+oresund loser seats             4 | 8/8         8/8         8/8         8/8         8/8         | 8/8         8/8         8/8         8/8         10/9       
+row                             n | spend p1: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+winner seats                  109 | spend p1: 282/254     52/28       248/214     112/101     193/189     0/0         14/18       | 966/870     | 966/870     | 103/141
+loser seats                   109 | spend p1: 254/282     28/52       214/248     101/112     189/193     0/0         18/14       | 870/966     | 870/966     | 141/103
+not-oresund winner seats      105 | spend p1: 276/250     62/39       248/219     112/107     193/191     0/0         14/18       | 967/870     | 967/870     | 110/149
+not-oresund loser seats       105 | spend p1: 250/276     39/62       219/248     107/112     191/193     0/0         18/14       | 870/967     | 870/967     | 149/110
+oresund winner seats            4 | spend p1: 483.5/495.5 0/0         0/0         0/0         156/156     0/0         0/0         | 639.5/773   | 639.5/773   | 0/0
+oresund loser seats             4 | spend p1: 495.5/483.5 0/0         0/0         0/0         156/156     0/0         0/0         | 773/639.5   | 773/639.5   | 0/0
+row                             n | spend p2: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+winner seats                  109 | spend p2: 336/99      0/0         364/224     78/21       202/51      0/0         46/52       | 1222/605    | 1222/605    | 268/313
+loser seats                   109 | spend p2: 99/336      0/0         224/364     21/78       51/202      0/0         52/46       | 605/1222    | 605/1222    | 313/268
+not-oresund winner seats      105 | spend p2: 368/121     0/0         370/229     88/32       206/56      0/0         48/55       | 1239/615    | 1239/615    | 274/330
+not-oresund loser seats       105 | spend p2: 121/368     0/0         229/370     32/88       56/206      0/0         55/48       | 615/1239    | 615/1239    | 330/274
+oresund winner seats            4 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+oresund loser seats             4 | spend p2: 0/0         0/0         0/0         0/0         0/0         0/0         0/0         | 0/0         | 0/0         | 0/0
+row                             n | spend p3: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+winner seats                  109 | spend p3: 272/80      0/0         536/376     26/21       821/97      0/0         87/77       | 2444/716    | 2444/716    | 623/471
+loser seats                   109 | spend p3: 80/272      0/0         376/536     21/26       97/821      0/0         77/87       | 716/2444    | 716/2444    | 471/623
+not-oresund winner seats      105 | spend p3: 256/76      0/0         566/380     31/24       895/105     0/0         93/79       | 2399/715    | 2399/715    | 634/486
+not-oresund loser seats       105 | spend p3: 76/256      0/0         380/566     24/31       105/895     0/0         79/93       | 715/2399    | 715/2399    | 486/634
+oresund winner seats            4 | spend p3: 8917/7955   0/0         0/0         0/0         0/0         0/0         0/0         | 8917/7955   | 8917/7955   | 0/0
+oresund loser seats             4 | spend p3: 7955/8917   0/0         0/0         0/0         0/0         0/0         0/0         | 7955/8917   | 7955/8917   | 0/0
+row                             n | spend p4: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+winner seats                  109 | spend p4: 129/41      0/0         501/305     0/8         949/117     0/0         83/61       | 2262/732    | 2262/732    | 576/407
+loser seats                   109 | spend p4: 41/129      0/0         305/501     8/0         117/949     0/0         61/83       | 732/2262    | 732/2262    | 407/576
+not-oresund winner seats      105 | spend p4: 115/40      0/0         524/310     0/11        1047/127    0/0         88/68       | 2236/692    | 2236/692    | 594/413
+not-oresund loser seats       105 | spend p4: 40/115      0/0         310/524     11/0        127/1047    0/0         68/88       | 692/2236    | 692/2236    | 413/594
+oresund winner seats            4 | spend p4: 9250/8140   0/0         0/0         0/0         0/0         0/0         0/0         | 9250/8140   | 9250/8140   | 0/0
+oresund loser seats             4 | spend p4: 8140/9250   0/0         0/0         0/0         0/0         0/0         0/0         | 8140/9250   | 8140/9250   | 0/0
+row                             n | spend p5: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+winner seats                  109 | spend p5: 684/62      0/0         346/297     0/0         253/91      0/0         51/51       | 2909/705    | 2909/711    | 687/338
+loser seats                   109 | spend p5: 62/684      0/0         297/346     0/0         91/253      0/0         51/51       | 705/2909    | 711/2909    | 338/687
+not-oresund winner seats      105 | spend p5: 554/61      0/0         356/302     0/7         264/104     0/0         59/52       | 2669/702    | 2669/705    | 706/349
+not-oresund loser seats       105 | spend p5: 61/554      0/0         302/356     7/0         104/264     0/0         52/59       | 702/2669    | 705/2669    | 349/706
+oresund winner seats            4 | spend p5: 9196/8143   0/0         0/0         0/0         0/0         0/0         0/0         | 9196/8143   | 9196/8143   | 0/0
+oresund loser seats             4 | spend p5: 8143/9196   0/0         0/0         0/0         0/0         0/0         0/0         | 8143/9196   | 8143/9196   | 0/0
+row                             n | stock end   volt coll   turret_ti   lost total  | stock60 (n)     stock140 (n)    strike_place(n) core hit (n)    | turret_ti > opp margin (focus lost)
+winner seats                  109 | 683/112     0/0         0/0         2364/1829   | 230.5/88 (36/26) 241/112 (31/23) 254.5/125 (24/16) 216/224 (22/19) | 0/0
+loser seats                   109 | 112/683     0/0         0/0         1829/2364   | 88/230.5 (26/36) 112/241 (23/31) 125/254.5 (16/24) 224/216 (19/22) | 2/109
+not-oresund winner seats      105 | 874/111     0/0         0/0         2389/1864   | 230.5/88 (36/26) 241/112 (31/23) 254.5/125 (24/16) 216/224 (22/19) | 0/0
+not-oresund loser seats       105 | 111/874     0/0         0/0         1864/2389   | 88/230.5 (26/36) 112/241 (23/31) 125/254.5 (16/24) 224/216 (19/22) | 2/105
+oresund winner seats            4 | 87.5/133    0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/0
+oresund loser seats             4 | 133/87.5    0/0         0/0         0/0         | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/4
+
+== (b2) top-8 vs top-8 titanium_collected games by team, maps other than oresund (focus = that team)
+   cells: median focus seat / median opponent seat
+row                             n | tc r100     tc r250     tc r500     tc r750     tc r1000    | margin r1000  | decided round: median; bins <=100 101-250 251-500 501-750 751-1000; L never led
+1 we eat rocks won             63 | 340/210     1270/570    3410/980    6040/1150   8790/1350   | 6640          |   139;  24  18   8   9   4; 12
+1 we eat rocks lost            28 | 195/350     405/1600    750/4550    1095/7495   1325/9695   | -8145         |    45;  23   3   1   0   1; 15
+2 Merch Trader won             18 | 370/280     1620/560    4085/580    6270/1115   8615/1115   | 7480          |  59.5;  12   4   1   0   1; 5
+2 Merch Trader lost            18 | 300/395     1005/1280   1795/3755   2000/7715   2235/11295  | -3845         | 676.5;   6   0   1   8   3; 5
+3 Pantheon won                  8 | 270/250     1060/530    2475/675    3965/675    6660/765    | 4670          |  59.5;   5   1   2   0   0; 4
+3 Pantheon lost                30 | 315/195     600/1265    1000/3145   1270/5410   1270/7795   | -5635         |   154;   9  12   6   2   1; 2
+4 TF won                        4 | 520/315     2420/700    5570/1325   8435/2095   11720/3035  | 8685          |  15.5;   4   0   0   0   0; 3
+4 TF lost                       3 | 80/170      80/810      80/4210     90/8590     90/12980    | -12890        |    51;   2   0   0   0   1; 0
+5 Cookie SE won                 6 | 310/115     2230/1015   5480/2405   9135/2985   12570/3120  | 7065          |  58.5;   5   0   0   1   0; 3
+5 Cookie SE lost                6 | 330/350     470/1905    470/5055    735/8400    935/11740   | -10995        |    84;   3   2   0   1   0; 2
+6 Coreflood won                 1 | 240/0       2110/10     5440/520    8880/2100   12320/3660  | 8660          |    41;   1   0   0   0   0; 1
+6 Coreflood lost                5 | 390/410     1110/1170   1150/3440   1150/5940   1150/8480   | -7740         |   229;   1   2   2   0   0; 1
+7 O(1) won                      0
+7 O(1) lost                     8 | 105/405     315/1595    445/4740    705/7980    950/11945   | -8575         |    45;   5   2   1   0   0; 3
+8 AlphaDuck won                 5 | 440/180     1910/180    6030/180    11820/180   18520/1410  | 4840          |    58;   3   0   0   1   1; 2
+8 AlphaDuck lost                7 | 140/390     140/1450    150/4010    320/6670    320/8720    | -7860         |    52;   5   2   0   0   0; 2
+row                             n | half-margin rnd | harvester builds med   | seats with >= 700 harvester builds (focus/opp)
+1 we eat rocks won             63 | 614             | 11/6                   | 0/0
+1 we eat rocks lost            28 | 549             | 6.5/19                 | 0/0
+2 Merch Trader won             18 | 579.5           | 84/7.5                 | 0/0
+2 Merch Trader lost            18 | 812             | 15/14                  | 0/0
+3 Pantheon won                  8 | 687.5           | 9/6                    | 0/0
+3 Pantheon lost                30 | 614             | 2/12                   | 0/0
+4 TF won                        4 | 528             | 78.5/6                 | 0/0
+4 TF lost                       3 | 633             | 5/10                   | 0/0
+5 Cookie SE won                 6 | 482.5           | 10.5/9                 | 0/0
+5 Cookie SE lost                6 | 579             | 8/11                   | 0/0
+6 Coreflood won                 1 | 427             | 190/5                  | 0/0
+6 Coreflood lost                5 | 627             | 14/8                   | 0/0
+7 O(1) lost                     8 | 581             | 8.5/15                 | 0/0
+8 AlphaDuck won                 5 | 806             | 12/5                   | 0/0
+8 AlphaDuck lost                7 | 573             | 6/25                   | 0/0
+row                             n | conn r100   conn r250   conn r500   conn r750   conn r1000  | harv r100   harv r250   harv r500   harv r750   harv r1000 
+1 we eat rocks won             63 | 2/1         3/1         4/0         4/0         4/0         | 3/2         4/1         4/1         5/1         6/0        
+1 we eat rocks lost            28 | 1/3         0.5/6       1/6.5       1.5/5.5     1.5/4       | 2/3         2/6         2/6.5       2/6.5       3/6        
+2 Merch Trader won             18 | 3/0.5       3/0         4.5/0       4.5/0       4/0         | 3/2         5/4         5/5         5.5/4.5     5.5/4.5    
+2 Merch Trader lost            18 | 2/2         1.5/2       1/7         0.5/7       0/7.5       | 3.5/2.5     3/6.5       2/7         2.5/8       2.5/8      
+3 Pantheon won                  8 | 1.5/1       2/0.5       2/0.5       6/0         6/0.5       | 2/3         2/2.5       2.5/1.5     7/1.5       7.5/2      
+3 Pantheon lost                30 | 1/2         1/3         0/3.5       0/4         0/3.5       | 1.5/3       1/3.5       0/4         0/4         0/4.5      
+4 TF won                        4 | 3.5/1.5     6.5/1.5     5.5/2       6.5/2       3/2         | 5/3         6.5/3       6.5/3.5     6.5/3.5     6.5/4      
+4 TF lost                       3 | 0/0         0/3         0/7         0/7         0/7         | 0/2         0/4         0/7         0/7         0/7        
+5 Cookie SE won                 6 | 5.5/3       8.5/3.5     7.5/2.5     6/1.5       5/1.5       | 6/3         9/3.5       9/2.5       7.5/1.5     6.5/3      
+5 Cookie SE lost                6 | 0.5/3       0/5         0/5.5       0/4.5       0/5.5       | 3/3         0/6.5       0.5/6       1/6         1/6        
+6 Coreflood won                 1 | 5/0         9/0         9/3         9/3         8/3         | 6/0         9/0         9/3         9/3         9/3        
+6 Coreflood lost                5 | 5/2         4/3         0/4         0/4         0/4         | 5/2         6/4         4/4         4/4         4/5        
+7 O(1) lost                     8 | 1/2         0.5/4       0/5         0.5/4.5     0.5/6       | 2/2.5       1.5/5       0.5/5       1/6         1.5/6      
+8 AlphaDuck won                 5 | 4/0         2/0         10/0        10/0        9/0         | 5/1         9/0         10/1        10/2        10/3       
+8 AlphaDuck lost                7 | 0/3         0/2         0/4         0/3         0/4         | 1/3         1/5         1/5         1/5         1/5        
+row                             n | spend p1: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+1 we eat rocks won             63 | spend p1: 257/238     62/0        315/193     85/120      180/210     0/0         12/19       | 965/863     | 965/863     | 110/179
+1 we eat rocks lost            28 | spend p1: 223/373     62/0        248/187     90/130.5    111/219     0/0         11/21.5     | 865/987     | 865/987     | 104/94.5
+2 Merch Trader won             18 | spend p1: 413.5/253.5 28/62       186/238     143.5/63    219/179     0/0         26/17       | 1023.5/915.5 | 1023.5/915.5 | 79/147.5
+2 Merch Trader lost            18 | spend p1: 415.5/240   70/62       100/331     109/88.5    219/193     0/3         25/16.5     | 954/959     | 954/959     | 175/129.5
+3 Pantheon won                  8 | spend p1: 123/273.5   0/84.5      207/225     189.5/119.5 156/151     33.5/0      15/8.5      | 838/926     | 838/926     | 116/104
+3 Pantheon lost                30 | spend p1: 126.5/263.5 0/62        277/284.5   182/75.5    156/178.5   17.5/0      13/12       | 870/886     | 870/886     | 173.5/110
+4 TF won                        4 | spend p1: 545.5/285   52/103.5    158.5/285   108.5/97    322.5/188   8/0         11/12       | 1174/960.5  | 1174/960.5  | 93/54.5
+4 TF lost                       3 | spend p1: 254/250     0/62        189/448     145/0       211/111     0/0         0/27        | 799/898     | 799/898     | 268/118
+5 Cookie SE won                 6 | spend p1: 515.5/258.5 0/62        57.5/209    129.5/133.5 230/111     0/0         9.5/4       | 992/810.5   | 992/810.5   | 63/57
+5 Cookie SE lost                6 | spend p1: 329/337     0/62        127/289.5   152.5/135.5 189/185     0/0         23.5/19     | 968/988     | 968/988     | 167/122.5
+6 Coreflood won                 1 | spend p1: 505/83      187/62      111/178     10/0        111/363     0/0         23/22       | 947/708     | 947/708     | 55/114
+6 Coreflood lost                5 | spend p1: 579/189     115/62      160/248     24/112      174/279     0/0         0/47        | 1074/1036   | 1074/1036   | 146/32
+7 O(1) lost                     8 | spend p1: 216/288     0/62        219/299.5   0/107.5     210/160.5   3/0         48/10       | 762/1038.5  | 762/1038.5  | 52.5/187.5
+8 AlphaDuck won                 5 | spend p1: 380/225     0/71        346/229     22/84       211/219     23/0        21/39       | 1021/815    | 1021/815    | 306/220
+8 AlphaDuck lost                7 | spend p1: 227/324     0/70        269/303     34/126      217/186     0/0         28/26       | 858/1006    | 858/1006    | 345/65
+row                             n | spend p2: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+1 we eat rocks won             63 | spend p2: 336/80      0/0         375/271     80/32       218/0       0/7         52/50       | 1222/636    | 1222/636    | 275/331
+1 we eat rocks lost            28 | spend p2: 126/395.5   0/66.5      173/296     26/124.5    104/88      0/11.5      72/42       | 594.5/1342.5 | 594.5/1342.5 | 329/280.5
+2 Merch Trader won             18 | spend p2: 349.5/165   0/0         346.5/158.5 224/0       0/73.5      21.5/0      61.5/42.5   | 1178.5/535  | 1178.5/535  | 150/308.5
+2 Merch Trader lost            18 | spend p2: 185.5/378.5 0/0         172/402.5   41/38       0/197.5     0/8.5       56/45.5     | 606/1039.5  | 606/1039.5  | 225/174.5
+3 Pantheon won                  8 | spend p2: 47/132.5    68/0        157/188.5   62/39       76.5/172    36/0        11.5/78.5   | 939.5/594.5 | 939.5/594.5 | 85.5/147.5
+3 Pantheon lost                30 | spend p2: 12/291.5    30.5/0      351.5/363   27.5/103.5  0/297.5     19/0        54/72       | 730/1236    | 730/1236    | 360/336.5
+4 TF won                        4 | spend p2: 340/262.5   115/0       684.5/203   212/10      262.5/141.5 16.5/0      41.5/68     | 1876.5/730.5 | 1876.5/730.5 | 308/478.5
+4 TF lost                       3 | spend p2: 174/362     0/0         184/374     0/172       0/100       7/0         12/17       | 374/920     | 374/920     | 400/172
+5 Cookie SE won                 6 | spend p2: 699/242.5   142/104     152/199     0/157.5     1134.5/268  6/0         55/96.5     | 2264/1029.5 | 2264/1029.5 | 691.5/296
+5 Cookie SE lost                6 | spend p2: 139/572.5   0/0         151.5/499   30/66.5     115.5/330.5 0/0         43.5/50     | 460/1481    | 460/1481    | 535.5/190
+6 Coreflood won                 1 | spend p2: 1730/32     108/0       275/158     0/32        74/0        0/0         0/151       | 2187/373    | 2187/373    | 321/8
+6 Coreflood lost                5 | spend p2: 367/400     0/0         204/320     0/114       165/95      0/0         15/65       | 922/1178    | 922/1178    | 544/110
+7 O(1) lost                     8 | spend p2: 213/463     19/0        182/607.5   50/53       38/96       0/0         90/39       | 610.5/1557.5 | 615.5/1557.5 | 269/363
+8 AlphaDuck won                 5 | spend p2: 411/236     0/0         780/229     14/43       264/0       36/0        44/23       | 1935/456    | 1935/456    | 719/351
+8 AlphaDuck lost                7 | spend p2: 80/272      0/0         114/370     0/112       47/165      21/0        62/79       | 372/1018    | 372/1018    | 250/89
+row                             n | spend p3: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+1 we eat rocks won             63 | spend p3: 256/64      0/0         566/436     26/19       1034/84     0/4         94/82       | 2382/690    | 2382/690    | 670/497
+1 we eat rocks lost            28 | spend p3: 170/340.5   0/91.5      405.5/916   43.5/67.5   161/790.5   0/35        98.5/113.5  | 920/3092.5  | 920/3092.5  | 592.5/718
+2 Merch Trader won             18 | spend p3: 207/85      0/0         327/377.5   99.5/0      574/128.5   0/0         76.5/86.5   | 1410.5/654.5 | 1410.5/654.5 | 390/335.5
+2 Merch Trader lost            18 | spend p3: 152.5/185.5 0/0         349.5/466   95.5/0      309/1299    0/0         55.5/38.5   | 1165.5/2422.5 | 1165.5/2422.5 | 389.5/571
+3 Pantheon won                  8 | spend p3: 309.5/107.5 63.5/0      774.5/415   35/48.5     188.5/208   68.5/0      79/122.5    | 2228/815.5  | 2228/815.5  | 844/892
+3 Pantheon lost                30 | spend p3: 0/327.5     36/0        461.5/581   19/56       44.5/807    36/0        88.5/147    | 864.5/2223  | 864.5/2223  | 514/822
+4 TF won                        4 | spend p3: 929/202.5   193.5/0     1165/395    364.5/47    1110.5/229.5 96/0        167.5/89.5  | 4047/1106.5 | 4047/1106.5 | 876/526
+4 TF lost                       3 | spend p3: 21/442      0/0         501/101     0/0         0/1981      52/0        75/71       | 616/2699    | 616/2699    | 284/279
+5 Cookie SE won                 6 | spend p3: 161.5/200   208/47      961/391.5   0/151       1850/300    0/0         102/73.5    | 3581/1301   | 3581/1301   | 1606.5/629
+5 Cookie SE lost                6 | spend p3: 75/105.5    0/0         173.5/573   0/0         330/1102    0/0         53/31.5     | 632.5/2157.5 | 632.5/2157.5 | 399.5/502.5
+6 Coreflood won                 1 | spend p3: 2924/409    140/0       526/358     0/80        201/97      0/0         59/52       | 3850/996    | 3850/996    | 442/308
+6 Coreflood lost                5 | spend p3: 89/246      0/0         102/297     0/0         0/652       0/0         0/18        | 565/2069    | 565/2069    | 226/62
+7 O(1) lost                     8 | spend p3: 97/51       0/0         271/560.5   0/36.5      63.5/860    0/0         164/54      | 629.5/2281  | 651/2281    | 282.5/468
+8 AlphaDuck won                 5 | spend p3: 222/90      0/0         468/239     0/109       1415/78     15/0        59/25       | 2261/664    | 2261/664    | 689/324
+8 AlphaDuck lost                7 | spend p3: 12/88       0/0         217/257     0/104       216/1137    7/0         11/75       | 686/2279    | 686/2279    | 527/221
+row                             n | spend p4: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+1 we eat rocks won             63 | spend p4: 171/12      0/0         544/305     0/0         1223/89     0/0         108/68      | 2554/660    | 2554/660    | 576/433
+1 we eat rocks lost            28 | spend p4: 104.5/196.5 0/87.5      394.5/529   39/0        288/742     0/0         95.5/116.5  | 1125/2043.5 | 1125/2043.5 | 455.5/916.5
+2 Merch Trader won             18 | spend p4: 0/27        0/0         176.5/222.5 0/0         405/160     0/0         38.5/41     | 822/679     | 822/679     | 217.5/248.5
+2 Merch Trader lost            18 | spend p4: 105.5/10.5  0/0         183/404.5   0/0         245/1157.5  0/0         65.5/22     | 748.5/2175.5 | 748.5/2175.5 | 237/252.5
+3 Pantheon won                  8 | spend p4: 257.5/74.5  301/0       478.5/431.5 29.5/37     482/135.5   57.5/0      87.5/143    | 2354.5/794.5 | 2354.5/794.5 | 827/752
+3 Pantheon lost                30 | spend p4: 0/250.5     0/0         475.5/555   18.5/34     68/1147.5   10.5/0      58.5/152.5  | 657/2418    | 657/2418    | 525/819
+4 TF won                        4 | spend p4: 1861.5/155.5 218.5/21.5  704.5/268   18.5/100    947.5/524.5 53.5/0      215/95.5    | 3748.5/1425 | 3748.5/1425 | 1308.5/384
+4 TF lost                       3 | spend p4: 157/0       96/0        285/400     0/0         0/2085      36/0        108/141     | 650/2554    | 650/2554    | 272/370
+5 Cookie SE won                 6 | spend p4: 0/209       138.5/30    685/441.5   0/60        1239/306.5  0/0         56/65       | 2041/1515.5 | 2041/1515.5 | 1649.5/984
+5 Cookie SE lost                6 | spend p4: 117/35.5    0/0         190.5/556   0/59        117/1410    0/0         42.5/34.5   | 669.5/2482.5 | 669.5/2482.5 | 455/582.5
+6 Coreflood won                 1 | spend p4: 3687/32     0/0         132/394     0/0         191/1290    0/0         57/7        | 4067/1723   | 4067/1723   | 267/394
+6 Coreflood lost                5 | spend p4: 60/0        0/0         158/0       0/0         49/1845     0/0         0/3         | 613/1867    | 613/1867    | 287/0
+7 O(1) lost                     8 | spend p4: 154.5/51.5  0/0         285.5/919.5 0/0         153/631     0/0         80/37       | 701.5/2182  | 716.5/2182  | 318.5/628
+8 AlphaDuck won                 5 | spend p4: 48/20       0/0         605/277     0/111       214/0       0/0         10/25       | 903/577     | 903/577     | 548/391
+8 AlphaDuck lost                7 | spend p4: 0/0         0/0         148/342     0/65        315/1558    0/0         44/83       | 576/2906    | 576/2906    | 526/30
+row                             n | spend p5: eco         turret      spike       mine        builder     barrier     action      | model sum   | accounted   | lost to opponent
+1 we eat rocks won             63 | spend p5: 383/47      0/0         428/299     0/7         231/94      0/0         80/54       | 2257/684    | 2257/684    | 723/349
+1 we eat rocks lost            28 | spend p5: 98/1148     0/0         328.5/373   33.5/0      144.5/403.5 0/0         57.5/77     | 1052.5/3674.5 | 1052.5/3674.5 | 527/755
+2 Merch Trader won             18 | spend p5: 7849.5/45   0/0         89.5/304    0/0         138/0       0/0         11/19.5     | 8160/624    | 8160/624    | 151.5/217
+2 Merch Trader lost            18 | spend p5: 341/966.5   0/0         93/174      0/0         181.5/791   0/0         80/3.5      | 1555.5/3136 | 1555.5/3136 | 200/650
+3 Pantheon won                  8 | spend p5: 210/120.5   36/0        596/304     8.5/25.5    1125/90.5   33.5/0      75.5/126.5  | 3674.5/689  | 3674.5/689  | 1250.5/520.5
+3 Pantheon lost                30 | spend p5: 0/374.5     0/0         395/485     21/0        92.5/472    16.5/0      44/119.5    | 683.5/2124.5 | 683.5/2124.5 | 450.5/859.5
+4 TF won                        4 | spend p5: 2904/214    174.5/66.5  687/553     15/97.5     142/188.5   27/0        158/45.5    | 4187.5/1368 | 4187.5/1368 | 1169.5/603
+4 TF lost                       3 | spend p5: 133/352     0/0         176/534     0/0         0/0         13/0        150/133     | 645/1437    | 645/1437    | 187/702
+5 Cookie SE won                 6 | spend p5: 16.5/92     0/0         0/175       0/104.5     614/349     0/0         1/42        | 917/895.5   | 917/895.5   | 840.5/69
+5 Cookie SE lost                6 | spend p5: 53/645.5    0/0         202.5/393.5 0/0         338/0       0/0         27.5/74.5   | 695.5/2150.5 | 695.5/2150.5 | 279/178
+6 Coreflood won                 1 | spend p5: 3883/19     0/0         0/478       0/0         190/870     0/0         33/1        | 4106/1368   | 4106/1368   | 274/478
+6 Coreflood lost                5 | spend p5: 0/213       0/0         0/0         0/0         0/0         0/0         0/0         | 0/223       | 0/223       | 0/0
+7 O(1) lost                     8 | spend p5: 224/1160.5  0/0         206/796.5   6/0         55/0        0/0         91/45.5     | 670/2777    | 675.5/2777  | 250/708.5
+8 AlphaDuck won                 5 | spend p5: 410/433     0/0         585/496     0/35        1160/243    96/0        3/59        | 3466/1885   | 3466/1885   | 760/487
+8 AlphaDuck lost                7 | spend p5: 0/2618      0/0         52/93       0/83        340/231     0/0         0/30        | 601/3689    | 601/3689    | 589/0
+row                             n | stock end   volt coll   turret_ti   lost total  | stock60 (n)     stock140 (n)    strike_place(n) core hit (n)    | turret_ti > opp margin (focus lost)
+1 we eat rocks won             63 | 1879/81     0/0         0/0         2439/1879   | 256/78.5 (13/12) 286/103 (10/10) 364.5/105 (8/6) 365.5/118 (8/8) | 0/0
+1 we eat rocks lost            28 | 143/216.5   0/425       0/181       2024.5/2890.5 | 137/111 (9/15)  174.5/148.5 (8/14) 241/208 (8/14)  242/192.5 (8/12) | 0/28
+2 Merch Trader won             18 | 169.5/486   0/0         0/0         1229.5/1677.5 | 484/113 (8/7)   420/146 (6/6)   660/272.5 (3/4) 655.5/273.5 (4/4) | 0/0
+2 Merch Trader lost            18 | 171.5/1660  0/430       0/41        1407.5/1893.5 | 212/225 (5/10)  237/266.5 (5/10) 944/364.5 (1/8) 593.5/324 (2/7) | 0/18
+3 Pantheon won                  8 | 539/125     85/0        718/0       2890.5/2078 | 306/- (3/0)     326/- (3/0)     387/- (3/0)     120/- (1/0)     | 0/0
+3 Pantheon lost                30 | 48.5/1265.5 0/0         0/0         2078.5/2774 | 70/264.5 (2/6)  91/264.5 (2/4)  113/456 (2/2)   118/319 (2/2)   | 1/30
+4 TF won                        4 | 105/156.5   0/5         0/0         3777.5/2323.5 | 46/75 (1/1)     138/107 (1/1)   77/223 (1/1)    78/224 (1/1)    | 0/0
+4 TF lost                       3 | 34/4625     0/0         0/0         1312/1735   | -/- (0/0)       -/- (0/0)       -/- (0/0)       -/- (0/0)       | 0/3
+5 Cookie SE won                 6 | 5522/332    2115/780    664/489.5   5395/2171.5 | 98/97.5 (6/4)   147/117 (6/4)   170.5/164 (6/4) 171.5/165 (6/4) | 0/0
+5 Cookie SE lost                6 | 96.5/3014.5 15/0        0/0         2375/1948   | 78/164 (2/1)    -/- (0/0)       117/- (2/0)     118/- (2/0)     | 0/6
+6 Coreflood won                 1 | 163/1492    4790/0      127/0       1359/1302   | 59/- (1/0)      77/- (1/0)      8/- (1/0)       43/- (1/0)      | 0/0
+6 Coreflood lost                5 | 735/2129    1990/0      55/0        950/244     | 63/455 (5/1)    78/489 (5/1)    16/- (3/0)      22/- (3/0)      | 0/5
+7 O(1) lost                     8 | 80.5/1538   15/0        37/0        1465.5/2825.5 | 46/168 (3/1)    94/184 (3/1)    -/- (0/0)       300.5/196 (2/1) | 1/8
+8 AlphaDuck won                 5 | 440/111     610/0       82/0        2315/2088   | 129/157.5 (4/2) 159/173.5 (4/2) 570.5/944 (2/1) 299/593.5 (1/2) | 0/0
+8 AlphaDuck lost                7 | 101/193     0/0         0/0         2270/642    | -/652.5 (0/2)   -/349 (0/1)     -/- (0/0)       -/- (0/0)       | 0/7
+
+== decided round (first round from which the winner's collected-titanium lead never reversed or tied)
+  not-oresund us_top8 we won         n   1 | p10 88 p25 88 p50 88 p75 88 p90 88 | bins <=100 101-250 251-500 501-750 751-1000:   1   0   0   0   0 | decided <= 250: 1 | loser never led: 1
+  not-oresund us_top8 we lost        n  94 | p10 19 p25 28 p50 39 p75 70 p90 116 | bins <=100 101-250 251-500 501-750 751-1000:  80  12   2   0   0 | decided <= 250: 92 | loser never led: 43
+  not-oresund us_band we won         n   8 | p10 162 p25 169 p50 189 p75 219 p90 493 | bins <=100 101-250 251-500 501-750 751-1000:   0   7   1   0   0 | decided <= 250: 7 | loser never led: 0
+  not-oresund us_band we lost        n  75 | p10 14 p25 16 p50 33 p75 58 p90 85 | bins <=100 101-250 251-500 501-750 751-1000:  71   1   2   1   0 | decided <= 250: 72 | loser never led: 46
+  not-oresund top8_top8              n 105 | p10 24 p25 32 p50 94 p75 300 p90 701 | bins <=100 101-250 251-500 501-750 751-1000:  54  23  11  11   6 | decided <= 250: 77 | loser never led: 30
+  oresund us_top8 we won             n  38 | p10 15 p25 19 p50 33 p75 1000 p90 1000 | bins <=100 101-250 251-500 501-750 751-1000:  22   0   5   1  10 | decided <= 250: 22 | loser never led: 18
+  oresund us_top8 we lost            n  28 | p10 19 p25 19 p50 19 p75 20 p90 998 | bins <=100 101-250 251-500 501-750 751-1000:  24   0   1   0   3 | decided <= 250: 24 | loser never led: 23
+  oresund us_band we won             n  58 | p10 15 p25 15 p50 27 p75 29 p90 35 | bins <=100 101-250 251-500 501-750 751-1000:  58   0   0   0   0 | decided <= 250: 58 | loser never led: 23
+  oresund us_band we lost            n   0 | p10 - p25 - p50 - p75 - p90 - | bins <=100 101-250 251-500 501-750 751-1000:   0   0   0   0   0 | decided <= 250: 0 | loser never led: 0
+  oresund top8_top8                  n   4 | p10 30 p25 262 p50 1000 p75 1000 p90 1000 | bins <=100 101-250 251-500 501-750 751-1000:   1   0   1   0   2 | decided <= 250: 1 | loser never led: 2
+
+== lead at r250 and r500 (winner's view): games where the winner already led; median share of the final margin present
+  not-oresund us_top8 we won         r250 led 1/1, share 1.23 | r500 led 1/1, share 1.93
+  not-oresund us_top8 we lost        r250 led 92/94, share 0.15 | r500 led 94/94, share 0.41
+  not-oresund us_band we won         r250 led 7/8, share 0.05 | r500 led 8/8, share 0.36
+  not-oresund us_band we lost        r250 led 74/75, share 0.15 | r500 led 74/75, share 0.43
+  not-oresund top8_top8              r250 led 79/105, share 0.08 | r500 led 89/105, share 0.38
+  oresund us_top8 we won             r250 led 22/38, share 0.01 | r500 led 34/38, share 0.34
+  oresund us_top8 we lost            r250 led 27/28, share 0.53 | r500 led 28/28, share 0.67
+  oresund us_band we won             r250 led 58/58, share 0.04 | r500 led 58/58, share 0.36
+  oresund us_band we lost            r250 led 0/0, share - | r500 led 0/0, share -
+  oresund top8_top8                  r250 led 2/4, share 0.01 | r500 led 3/4, share 0.67
+
+EXIT lines: none
