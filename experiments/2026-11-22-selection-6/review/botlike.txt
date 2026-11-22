@@ -1,0 +1,44 @@
+$ python3 -I experiments/2026-11-22-selection-6/review/botlike.py
+rows 508, read 288, skipped {"no cached series": 220}
+maps read: ["dovre", "fano", "hallands", "heimaey", "senja", "tjorn"]
+
+== band/all: 252 games (W 98), layout v3 252
+  A:  37 games (W 0 L 37) | by opp {"5m": 2, "Pantheon": 26, "The Flotte": 9}
+  B:  38 games (W 0 L 38) | by opp {"5m": 4, "Pantheon": 26, "The Flotte": 8}
+  C:  36 games (W 0 L 36) | by opp {"5m": 4, "Pantheon": 25, "The Flotte": 7}
+     builders at the trigger round: {"3": 2, "4": 27, "5": 2, "6": 5} (> 4: 7 of 36) | a squad had left before (phase >= 1 earlier): 2 | a delivery comes back later in 10 (rounds after: 6/33/50)
+  D:  79 games (W 0 L 79) | by opp {"5m": 4, "Big O": 20, "Leviathan": 1, "Lorem Ipsu": 22, "Pantheon": 25, "The Flotte": 7}
+     builders at the trigger round: {"3": 5, "4": 60, "5": 4, "6": 10} (> 4: 14 of 79) | a squad had left before (phase >= 1 earlier): 13 | a delivery comes back later in 18 (rounds after: 11/35/92)
+  C but not A: 4 (W 0); A but not C: 5 (W 0)
+  C round - A round where both: 3/6/8 (n 32)
+
+== band/now: 216 games (W 84), layout v3 216
+  A:  32 games (W 0 L 32) | by opp {"5m": 2, "Pantheon": 22, "The Flotte": 8}
+  B:  34 games (W 0 L 34) | by opp {"5m": 4, "Pantheon": 22, "The Flotte": 8}
+  C:  32 games (W 0 L 32) | by opp {"5m": 4, "Pantheon": 21, "The Flotte": 7}
+     builders at the trigger round: {"3": 2, "4": 23, "5": 2, "6": 5} (> 4: 7 of 32) | a squad had left before (phase >= 1 earlier): 2 | a delivery comes back later in 10 (rounds after: 6/33/50)
+  D:  70 games (W 0 L 70) | by opp {"5m": 4, "Big O": 16, "Leviathan": 1, "Lorem Ipsu": 21, "Pantheon": 21, "The Flotte": 7}
+     builders at the trigger round: {"3": 5, "4": 51, "5": 4, "6": 10} (> 4: 14 of 70) | a squad had left before (phase >= 1 earlier): 11 | a delivery comes back later in 17 (rounds after: 20/35/92)
+  C but not A: 4 (W 0); A but not C: 4 (W 0)
+  C round - A round where both: 2/6/8 (n 28)
+
+== top8/all: 36 games (W 1), layout v3 36
+  A:  22 games (W 0 L 22) | by opp {"Pantheon": 22}
+  B:  22 games (W 0 L 22) | by opp {"Pantheon": 22}
+  C:  21 games (W 0 L 21) | by opp {"Pantheon": 21}
+     builders at the trigger round: {"4": 20, "5": 1} (> 4: 1 of 21) | a squad had left before (phase >= 1 earlier): 0 | a delivery comes back later in 3 (rounds after: 33/33/196)
+  D:  21 games (W 0 L 21) | by opp {"Pantheon": 21}
+     builders at the trigger round: {"4": 20, "5": 1} (> 4: 1 of 21) | a squad had left before (phase >= 1 earlier): 0 | a delivery comes back later in 2 (rounds after: 33/196/196)
+  C but not A: 0 (W 0); A but not C: 1 (W 0)
+  C round - A round where both: 2/5/6 (n 21)
+
+== top8/now: 30 games (W 1), layout v3 30
+  A:  18 games (W 0 L 18) | by opp {"Pantheon": 18}
+  B:  18 games (W 0 L 18) | by opp {"Pantheon": 18}
+  C:  17 games (W 0 L 17) | by opp {"Pantheon": 17}
+     builders at the trigger round: {"4": 16, "5": 1} (> 4: 1 of 17) | a squad had left before (phase >= 1 earlier): 0 | a delivery comes back later in 3 (rounds after: 33/33/196)
+  D:  17 games (W 0 L 17) | by opp {"Pantheon": 17}
+     builders at the trigger round: {"4": 16, "5": 1} (> 4: 1 of 17) | a squad had left before (phase >= 1 earlier): 0 | a delivery comes back later in 2 (rounds after: 33/196/196)
+  C but not A: 0 (W 0); A but not C: 1 (W 0)
+  C round - A round where both: 2/6/7 (n 17)
+EXIT lines: none

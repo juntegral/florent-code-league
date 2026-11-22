@@ -1,0 +1,23 @@
+$ python3 -I experiments/2026-11-22-selection-6/review/recount.py
+top5_holdout: ['we eat rocks', 'Merch Trader', 'Cookie SE', 'AlphaDuck', 'O(1)']
+band/all: games 252, lost 154, D12PRE among lost 37 (24%), D12PRE wins 0
+band/now: games 216, lost 132, D12PRE among lost 32 (24%), D12PRE wins 0
+band/old: games 36, lost 22, D12PRE among lost 5 (23%), D12PRE wins 0
+top8/all: games 256, lost 237, D12PRE among lost 189 (80%), D12PRE wins 2
+top8/now: games 47, lost 43, D12PRE among lost 26 (60%), D12PRE wins 0
+top8/old: games 209, lost 194, D12PRE among lost 163 (84%), D12PRE wins 2
+top8/now vs top5_holdout teams: games 12 ({"we eat rocks": 4, "Merch Trader": 4, "Cookie SE": 0, "AlphaDuck": 1, "O(1)": 3}), lost 10, D12PRE 5 ({"we eat rocks": 0, "Merch Trader": 4, "Cookie SE": 0, "AlphaDuck": 1, "O(1)": 0})
+top8/now D12PRE by opponent: {"AlphaDuck": 1, "Coreflood": 1, "Merch Trader": 4, "O(1)": 0, "Pantheon": 18, "TF": 2, "we eat rocks": 0}
+
+(2) our stock (ammo//2 + voltium) at d12 in D12PRE games
+  band/all n 37: stock 0/0/10 | >= 60 (depart_volt): 5 | >= 140 (fire_volt): 1 | Ti 128/213/299
+  band/now n 32: stock 0/0/10 | >= 60 (depart_volt): 4 | >= 140 (fire_volt): 1 | Ti 128/253/299
+  top8/all n 191: stock 0/0/10 | >= 60 (depart_volt): 16 | >= 140 (fire_volt): 10 | Ti 128/253/337
+  top8/now n 26: stock 0/0/10 | >= 60 (depart_volt): 2 | >= 140 (fire_volt): 0 | Ti 158/256/304
+
+(3)-(4) the value rule with no cap, D12PRE games [model]
+  band/all n 37: rule tiles at d12 10/20/31 (0 in 1) | spikes payable at once 1/3/5 | over the rest of the game on passive income 9/22/32 (scale +0.1 each)
+  band/now n 32: rule tiles at d12 11/21/31 (0 in 0) | spikes payable at once 1/3/5 | over the rest of the game on passive income 9/22/32 (scale +0.1 each)
+  top8/all n 191: rule tiles at d12 14/22/33 (0 in 23) | spikes payable at once 1/3/6 | over the rest of the game on passive income 11/17/31 (scale +0.1 each)
+  top8/now n 26: rule tiles at d12 14/20/24 (0 in 1) | spikes payable at once 2/4/5 | over the rest of the game on passive income 18/25/32 (scale +0.1 each)
+EXIT lines: none

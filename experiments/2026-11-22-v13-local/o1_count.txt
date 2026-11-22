@@ -1,0 +1,27 @@
+$ python3 -I experiments/2026-11-22-v13-local/o1_count.py
+REACH list: 15 games (experiments/2026-11-22-selection-5/layer3_lists.json)
+decoded 14, not decoded 1 {"not in the selection-5 game list": 1}
+
+game                                       map       opp                      until  out_s  pairs     seen   seen_u first_seen
+369006ef-5a28-4f43-af5e-d7e921821386_4     hallands  Pantheon                    75     37     86       53       53        77
+369006ef-5a28-4f43-af5e-d7e921821386_5     tjorn     Pantheon                   162     20     28       22       22       166
+369006ef-5a28-4f43-af5e-d7e921821386_6     heimaey   Pantheon                    56     12     14        6        6        58
+02428f79-aeba-46d9-b7fa-62709de9c00e_4     hallands  The Flotte Experience      106      2      9        1        1       125
+1b38d886-ba5f-4b20-9718-51530a378288_2     fano      Pantheon                    52      8      3        3        3        54
+290091af-7bd3-4b50-9c81-5592adf584a9_1     hallands  TF                          66     25    111       65       65       109
+4ecce1d6-6996-4b66-893a-4e78f87041a4_3     dovre     5m                         329     10     32       10       10       477
+5b3a9386-3d33-4559-8997-fdf9d32ef5da_6     heimaey   we eat rocks               106      7     19       11       11       108
+5b3a9386-3d33-4559-8997-fdf9d32ef5da_7     hallands  we eat rocks                94     19     50       20       20        98
+65bf530f-3ae4-4e31-a6bf-765fcb9c66f1_3     dovre     O(1)                        85     13     43       32       32        87
+65bf530f-3ae4-4e31-a6bf-765fcb9c66f1_6     hallands  O(1)                        53     18     59       33       33        55
+82ae578a-7e08-4f90-a7d8-859569898723_2     fano      The Flotte Experience       20      4      5        4        4        22
+e8ee59f0-378e-483d-beaf-0edbf734202c_3     dovre     Coreflood                  106      3      9        9        0       108
+fdea334e-bf8d-4517-9c38-0a776a9da426_4     hallands  5m                         147      9     59       24       24       196
+
+touch pairs (out spike x our line building): 527, with a builder seeing the spike in the window 293
+  of them the building died under the spike: 525, seen before it died 291
+  spikes born at or after the branch round: pairs 518, seen 284
+games with an opportunity (whole game): 14 / 14
+games with an opportunity (spikes from the branch round): 13 / 14
+rule 13.2 O1: build line.duel3 iff games with an opportunity >= half of the list's games (7.0): BUILD
+EXIT lines: none

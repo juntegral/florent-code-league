@@ -1,0 +1,176 @@
+"""Searches on the flat tile lists of MapMem: walking (plain, or with danger costs) and conveyor chains."""
+from collections import deque
+
+from mapmem import K_CONV, K_SPLIT
+
+
+def walk_bfs(mem, start, goals, tmpb):
+    """Shortest walk from start to any tile in goals. Returns the list of tiles after start
+    (empty when start is a goal) or None. Unknown tiles count as passable. Found mines are blocked.
+    With danger costs known (enemy turrets) the walk is the cheapest one (Dial's buckets, costs 1 + danger).
+    c3.narrow: tiles in reach of a known enemy spike (mem.blocked) are left out while another walk exists; the start and
+    the goals themselves are never left out."""
+    if mem.blocked:
+        bl = (mem.blocked - set(goals)) - {start}
+        if bl:
+            path = _walk(mem, start, goals, set(tmpb) | bl)
+            if path is not None:
+                return path
+    return _walk(mem, start, goals, tmpb)
+
+
+def _walk(mem, start, goals, tmpb):
+    if mem.mines:
+        tmpb = set(tmpb) | mem.mines
+    if mem.danger is not None:
+        return walk_cost(mem, start, goals, tmpb)
+    env = mem.env
+    bk = mem.bkind
+    nbrs = mem.nbrs
+    prev = [-2] * mem.N
+    prev[start] = -1
+    dq = deque([start])
+    while dq:
+        u = dq.popleft()
+        if u in goals:
+            path = []
+            while u != start:
+                path.append(u)
+                u = prev[u]
+            path.reverse()
+            return path
+        for v, d in nbrs(u):
+            if prev[v] == -2:
+                e = env[v]
+                if e == 2 or e == 5:
+                    continue
+                k = bk[v]
+                if k and k != K_CONV and k != K_SPLIT:
+                    continue
+                if v in tmpb:
+                    continue
+                prev[v] = u
+                dq.append(v)
+    return None
+
+
+def chain_bfs(mem, sources, goals, rng, ties, avoid=None):
+    """Multi-source search for a conveyor path.
+    sources: list of (tile, dir index the conveyor on that tile must face).
+    goals: set of tiles at which the search may end (tiles next to the ore).
+    Returns [(tile, outdir), ...] from the goal end (p0) to the receiver end (pm), or None.
+    Among shortest paths the one with fewer unknown tiles wins, then random order.
+    avoid (v13 chain.avoid): tiles the path may not use (start, pass or end); None = v12."""
+    env = mem.env
+    bk = mem.bkind
+    nbrs = mem.nbrs
+    N = mem.N
+    mines = mem.mines
+    if mines:
+        goals = set(g for g in goals if g not in mines)
+    if avoid:
+        goals = set(g for g in goals if g not in avoid)
+        mines = set(mines) | avoid if mines else avoid
+    dist = [-1] * N
+    par = [-1] * N
+    unk = [0] * N
+    outd = [0] * N
+    dq = deque()
+    rot = 0
+    if ties:
+        sources = list(sources)
+        rng.shuffle(sources)
+        rot = rng.randrange(4)
+    for s, dr in sources:
+        if dist[s] < 0 and env[s] in (0, 1) and bk[s] == 0 and s not in mines:
+            dist[s] = 0
+            unk[s] = 1 if env[s] == 0 else 0
+            outd[s] = dr
+            dq.append(s)
+    best = None
+    best_d = -1
+    while dq:
+        u = dq.popleft()
+        if best is not None and dist[u] > best_d:
+            break
+        if u in goals:
+            if best is None:
+                best = u
+                best_d = dist[u]
+            elif unk[u] < unk[best]:
+                best = u
+        nb = nbrs(u)
+        if rot:
+            k = rot % len(nb)
+            nb = nb[k:] + nb[:k]
+        for v, d in nb:
+            e = env[v]
+            if (e == 0 or e == 1) and bk[v] == 0 and v not in mines:
+                nu = unk[u] + (1 if e == 0 else 0)
+                if dist[v] < 0:
+                    dist[v] = dist[u] + 1
+                    par[v] = u
+                    unk[v] = nu
+                    outd[v] = (d + 2) % 4
+                    dq.append(v)
+                elif dist[v] == dist[u] + 1 and nu < unk[v]:
+                    par[v] = u
+                    unk[v] = nu
+                    outd[v] = (d + 2) % 4
+    if best is None:
+        return None
+    path = []
+    u = best
+    while u != -1:
+        path.append((u, outd[u]))
+        u = par[u]
+    return path
+
+
+def walk_cost(mem, start, goals, tmpb):
+    env = mem.env
+    bk = mem.bkind
+    nbrs = mem.nbrs
+    dg = mem.danger
+    N = mem.N
+    dist = [-1] * N
+    prev = [-2] * N
+    done = bytearray(N)
+    dist[start] = 0
+    prev[start] = -1
+    buckets = [[start]]
+    c = 0
+    while c < len(buckets):
+        bucket = buckets[c]
+        while bucket:
+            u = bucket.pop()
+            if done[u] or dist[u] != c:
+                continue
+            done[u] = 1
+            if u in goals:
+                path = []
+                while u != start:
+                    path.append(u)
+                    u = prev[u]
+                path.reverse()
+                return path
+            for v, d in nbrs(u):
+                if done[v]:
+                    continue
+                e = env[v]
+                if e == 2 or e == 5:
+                    continue
+                k = bk[v]
+                if k and k != K_CONV and k != K_SPLIT:
+                    continue
+                if v in tmpb:
+                    continue
+                nd = c + 1 + dg[v]
+                if dist[v] < 0 or nd < dist[v]:
+                    dist[v] = nd
+                    prev[v] = u
+                    while len(buckets) <= nd:
+                        buckets.append([])
+                    buckets[nd].append(v)
+        c += 1
+    return None
