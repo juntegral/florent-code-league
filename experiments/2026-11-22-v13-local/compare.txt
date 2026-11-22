@@ -1,0 +1,91 @@
+c_log.py vs c_log_base: {'pairs': 182, 'wins': 142, 'base_wins': 146}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (26, 26, 26), _probe/entrance_blocker.py (26, 25, 25), _probe/siege_drain.py (26, 20, 23), _probe/spike_mine.py (26, 26, 26), _probe/spike_raider.py (26, 19, 20), v12/c_report.py (26, 13, 13), v4d/c_report.py (26, 13, 13)
+  only base _probe/siege_drain.py bank/b10_rot_30x20 seat B
+  only base _probe/siege_drain.py bank/b12_rot_12x16 seat B
+  only base _probe/siege_drain.py fano seat A
+  only c_log.py _probe/spike_raider.py bank/b10_rot_30x20 seat A
+  only base _probe/spike_raider.py bank/b10_rot_30x20 seat B
+  only base _probe/spike_raider.py bank/b17_mx_28x28 seat A
+  only base _probe/spike_raider.py bank/b250_mx_27x27 seat A
+  only c_log.py _probe/spike_raider.py bank/b250_mx_27x27 seat B
+  only base _probe/spike_raider.py bank/b283_rot_25x25 seat A
+  only c_log.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 7
+    ('_probe/spike_raider.py', 'bank/b10_rot_30x20', 'B', (False, 670, 1000, 'titanium_collected'), (True, 7450, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b12_rot_12x16', 'B', (False, 60, 1000, 'titanium_collected'), (False, 170, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b250_mx_27x27', 'A', (False, 240, 1000, 'titanium_collected'), (True, 2840, 523, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'bank/b26_my_22x22', 'B', (True, 270, 1000, 'titanium_collected'), (True, 2070, 515, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'fano', 'A', (False, 200, 1000, 'titanium_collected'), (False, 2540, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (True, 190, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'tjorn', 'A', (True, 640, 1000, 'titanium_collected'), (True, 1500, 372, 'core_destroyed'))
+c_log_avoid.py vs c_log_base: {'pairs': 84, 'wins': 67, 'base_wins': 68}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 10, 11), _probe/spike_mine.py (12, 12, 12), _probe/spike_raider.py (12, 10, 10), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/siege_drain.py fano seat A
+  titanium under half the base's over a game at least as long: 3
+    ('_probe/spike_raider.py', 'fano', 'A', (False, 200, 1000, 'titanium_collected'), (False, 2540, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (True, 360, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'tjorn', 'A', (True, 630, 1000, 'titanium_collected'), (True, 1500, 372, 'core_destroyed'))
+c_log_clock.py vs c_log_base: {'pairs': 84, 'wins': 68, 'base_wins': 68}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 10, 11), _probe/spike_mine.py (12, 12, 12), _probe/spike_raider.py (12, 11, 10), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/siege_drain.py fano seat A
+  only c_log_clock.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 3
+    ('_probe/spike_raider.py', 'fano', 'A', (False, 200, 1000, 'titanium_collected'), (False, 2540, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (True, 190, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'tjorn', 'A', (True, 640, 1000, 'titanium_collected'), (True, 1500, 372, 'core_destroyed'))
+c_log_corners.py vs c_log_base: {'pairs': 84, 'wins': 64, 'base_wins': 68}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 9, 11), _probe/spike_mine.py (12, 12, 12), _probe/spike_raider.py (12, 8, 10), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/siege_drain.py fano seat A
+  only base _probe/siege_drain.py hallands seat A
+  only c_log_corners.py _probe/spike_raider.py fano seat A
+  only base _probe/spike_raider.py hallands seat A
+  only base _probe/spike_raider.py hallands seat B
+  only base _probe/spike_raider.py heimaey seat A
+  only base _probe/spike_raider.py tjorn seat A
+  only c_log_corners.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 3
+    ('_probe/spike_raider.py', 'hallands', 'A', (False, 450, 1000, 'titanium_collected'), (True, 1520, 958, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (False, 190, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'heimaey', 'A', (False, 80, 1000, 'titanium_collected'), (True, 620, 511, 'core_destroyed'))
+c_log_duel3.py vs c_log_base: {'pairs': 84, 'wins': 68, 'base_wins': 68}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 11, 11), _probe/spike_mine.py (12, 12, 12), _probe/spike_raider.py (12, 10, 10), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/spike_raider.py dovre seat A
+  only c_log_duel3.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 1
+    ('_probe/spike_raider.py', 'dovre', 'A', (False, 680, 1000, 'titanium_collected'), (True, 2570, 519, 'core_destroyed'))
+c_log_raid.py vs c_log_base: {'pairs': 112, 'wins': 90, 'base_wins': 92}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 10, 11), _probe/spike_mine.py (26, 26, 26), _probe/spike_raider.py (26, 19, 20), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/siege_drain.py fano seat A
+  only c_log_raid.py _probe/spike_raider.py bank/b10_rot_30x20 seat A
+  only base _probe/spike_raider.py bank/b10_rot_30x20 seat B
+  only base _probe/spike_raider.py bank/b17_mx_28x28 seat A
+  only base _probe/spike_raider.py bank/b250_mx_27x27 seat A
+  only c_log_raid.py _probe/spike_raider.py bank/b250_mx_27x27 seat B
+  only base _probe/spike_raider.py dovre seat B
+  only c_log_raid.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 7
+    ('_probe/spike_raider.py', 'bank/b10_rot_30x20', 'B', (False, 670, 1000, 'titanium_collected'), (True, 7450, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b12_rot_12x16', 'B', (False, 60, 1000, 'titanium_collected'), (False, 170, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b250_mx_27x27', 'A', (False, 240, 1000, 'titanium_collected'), (True, 2840, 523, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'bank/b26_my_22x22', 'B', (True, 270, 1000, 'titanium_collected'), (True, 2070, 515, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'fano', 'A', (False, 200, 1000, 'titanium_collected'), (False, 2540, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (True, 190, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'tjorn', 'A', (True, 640, 698, 'core_destroyed'), (True, 1500, 372, 'core_destroyed'))
+c_log_raidkeep.py vs c_log_base: {'pairs': 112, 'wins': 90, 'base_wins': 92}
+  by opponent (pairs, wins, base wins): _probe/early_sentinel.py (12, 12, 12), _probe/entrance_blocker.py (12, 11, 11), _probe/siege_drain.py (12, 10, 11), _probe/spike_mine.py (26, 26, 26), _probe/spike_raider.py (26, 19, 20), v12/c_report.py (12, 6, 6), v4d/c_report.py (12, 6, 6)
+  only base _probe/siege_drain.py fano seat A
+  only c_log_raidkeep.py _probe/spike_raider.py bank/b10_rot_30x20 seat A
+  only base _probe/spike_raider.py bank/b10_rot_30x20 seat B
+  only base _probe/spike_raider.py bank/b17_mx_28x28 seat A
+  only base _probe/spike_raider.py bank/b250_mx_27x27 seat A
+  only c_log_raidkeep.py _probe/spike_raider.py bank/b250_mx_27x27 seat B
+  only base _probe/spike_raider.py dovre seat B
+  only c_log_raidkeep.py _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 7
+    ('_probe/spike_raider.py', 'bank/b10_rot_30x20', 'B', (False, 670, 1000, 'titanium_collected'), (True, 7450, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b12_rot_12x16', 'B', (False, 60, 1000, 'titanium_collected'), (False, 170, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'bank/b250_mx_27x27', 'A', (False, 240, 1000, 'titanium_collected'), (True, 2840, 523, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'bank/b26_my_22x22', 'B', (True, 270, 1000, 'titanium_collected'), (True, 2070, 515, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'fano', 'A', (False, 200, 1000, 'titanium_collected'), (False, 2540, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'hallands', 'B', (True, 190, 1000, 'titanium_collected'), (True, 1470, 441, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'tjorn', 'A', (True, 640, 702, 'core_destroyed'), (True, 1500, 372, 'core_destroyed'))
