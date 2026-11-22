@@ -1,0 +1,76 @@
+$ python3 -I experiments/2026-11-22-selection-5/thresholds5.py
+
+== A. clocks
+A1 spike strikes to remove an unhealed conveyor  (20 HP): 2; rounds from the first strike: 4; from placement at worst (first strike <= 4 rounds after): 8
+A1 spike strikes to remove an unhealed harvester (30 HP): 3; rounds from the first strike: 8; from placement at worst (first strike <= 4 rounds after): 12
+A1 spike strikes to remove an unhealed builder   (40 HP): 4; rounds from the first strike: 12; from placement at worst (first strike <= 4 rounds after): 16
+A1 spike strikes to remove an unhealed spike     (40 HP): 4; rounds from the first strike: 12; from placement at worst (first strike <= 4 rounds after): 16
+A2 a chain tile placed in reach of a live enemy spike lives at most 8 rounds (2 strikes, the first within 4 rounds); a harvester 12
+A3 a stack moves one tile a round and a harvester gives one stack every 4 rounds: a chain of L new tiles rebuilt one tile every 2 rounds
+   (walk 1 + build 1, R-ACT-01) needs 2L rounds; with every tile in reach none is older than 8 rounds only if L <= 4
+A4 gunner shots to remove an unhealed spike or sentinel (40 HP, 7 a shot): 6; ammo 24 = the ammo_reserve gate (bots/v12/config.py:39); voltium 12
+   in harvester stacks of 10 (doc:1219): 2 stacks; the gate opens with the 2nd voltium stack delivered
+A5 spike vs spike with one healer out of reach: 12 lost per 4 rounds against +16 healed (R-SPK-01, R-HEAL-01); the enemy spike (unhealed) is gone
+   at my 4th strike: at most 4 + 12 = 16 rounds after mine stands; answer.spike_clock = 14 (bots/v12/answer.py)
+A6 healer-rounds: a duel pins one builder for at most 14 rounds (the duel2 stop) + the walk
+
+== B. gate.clock: our clock lower bound = D + T(4, 0), T(4, 0) = 500 / 36 = 13.9 rounds; enemy clock = hp / rho
+   rho = core HP lost over the alarm window / window rounds (measured, 20 rounds: bots/v12/config.py:36)
+case                            hp    rho  enemy T        D   leave?
+1 sentinel, D 11               482    9.0     53.6       11      yes
+2 sentinels, D 11 (senja-lik   410   18.0     22.8       11       no
+2 sentinels, D 30              410   18.0     22.8       30       no
+3 sentinels, D 11              446   27.0     16.5       11       no
+1 builder hitting (2/round),   480    2.0    240.0       30      yes
+1 sentinel, D 40               482    9.0     53.6       40       no
+1 sentinel healed by 2 (9-8)   490    1.0    490.0       40      yes
+B2 at HP 500 and the least travel D = 5 (bots/v12/strike.py:100) a departure is blocked only by rho > 500 / (5 + 13.9) = 26.5 a round: three sentinels (27)
+B3 one builder hitting the core (2 a round, R-ATK-03) gives an enemy clock of 250 rounds at HP 500: it blocks only if D + 13.9 >= 250, i.e. never on a map of this pool
+
+== C. cost at scale s (floor(base x s)); scale steps: spike +0.10, conveyor +0.01
+    s    spike   conveyor  4 corner sp need_ti rise/4sp
+  1.0       20          3           92           50.6
+  1.5       30          4          132           52.8
+  2.0       40          6          172           52.8
+  2.5       50          7          212           52.8
+  3.0       60          9          252           52.8
+
+== D. layer-3 lists (rules; rows of scan5_games.jsonl)
+REACH: 15 games
+   {"gid": "369006ef-5a28-4f43-af5e-d7e921821386_4", "map": "hallands", "opp": "Pantheon", "placed_out": 18, "placed_vis": 19, "tag": "v11", "until": 75}
+   {"gid": "369006ef-5a28-4f43-af5e-d7e921821386_5", "map": "tjorn", "opp": "Pantheon", "placed_out": 2, "placed_vis": 2, "tag": "v11", "until": 162}
+   {"gid": "369006ef-5a28-4f43-af5e-d7e921821386_6", "map": "heimaey", "opp": "Pantheon", "placed_out": 2, "placed_vis": 16, "tag": "v11", "until": 56}
+   {"gid": "02428f79-aeba-46d9-b7fa-62709de9c00e_4", "map": "hallands", "opp": "The Flotte Experience", "placed_out": 1, "placed_vis": 0, "tag": "v4d", "until": 106}
+   {"gid": "1b38d886-ba5f-4b20-9718-51530a378288_2", "map": "fano", "opp": "Pantheon", "placed_out": 1, "placed_vis": 7, "tag": "v4d", "until": 52}
+   {"gid": "290091af-7bd3-4b50-9c81-5592adf584a9_1", "map": "hallands", "opp": "TF", "placed_out": 7, "placed_vis": 10, "tag": "v4d", "until": 66}
+   {"gid": "4ecce1d6-6996-4b66-893a-4e78f87041a4_3", "map": "dovre", "opp": "5m", "placed_out": 1, "placed_vis": 0, "tag": "v4d", "until": 329}
+   {"gid": "5b3a9386-3d33-4559-8997-fdf9d32ef5da_6", "map": "heimaey", "opp": "we eat rocks", "placed_out": 2, "placed_vis": 13, "tag": "v4d", "until": 106}
+   {"gid": "5b3a9386-3d33-4559-8997-fdf9d32ef5da_7", "map": "hallands", "opp": "we eat rocks", "placed_out": 2, "placed_vis": 0, "tag": "v4d", "until": 94}
+   {"gid": "65bf530f-3ae4-4e31-a6bf-765fcb9c66f1_3", "map": "dovre", "opp": "O(1)", "placed_out": 12, "placed_vis": 0, "tag": "v4d", "until": 85}
+   {"gid": "65bf530f-3ae4-4e31-a6bf-765fcb9c66f1_6", "map": "hallands", "opp": "O(1)", "placed_out": 14, "placed_vis": 1, "tag": "v4d", "until": 53}
+   {"gid": "82ae578a-7e08-4f90-a7d8-859569898723_2", "map": "fano", "opp": "The Flotte Experience", "placed_out": 1, "placed_vis": 0, "tag": "v4d", "until": 20}
+   {"gid": "e8ee59f0-378e-483d-beaf-0edbf734202c_3", "map": "dovre", "opp": "Coreflood", "placed_out": 9, "placed_vis": 0, "tag": "v4d", "until": 106}
+   {"gid": "fdea334e-bf8d-4517-9c38-0a776a9da426_4", "map": "hallands", "opp": "5m", "placed_out": 17, "placed_vis": 0, "tag": "v4d", "until": 147}
+   {"gid": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_1", "map": "hallands", "note": "dissect game 1", "opp": "we eat rocks", "until": 86}
+CLOCK: 6 games
+   {"gid": "5b3a9386-3d33-4559-8997-fdf9d32ef5da_2", "go": 124, "hp": 500, "map": "tjorn", "opp": "we eat rocks", "tag": "v4d", "until": 104, "won": true}
+   {"gid": "4ecce1d6-6996-4b66-893a-4e78f87041a4_3", "go": 829, "hp": 472, "map": "dovre", "opp": "5m", "tag": "v4d", "until": 809, "won": false}
+   {"gid": "5f537fab-a7fa-42a8-a785-6e026df859d8_3", "go": 115, "hp": 352, "map": "dovre", "opp": "The Flotte Experience", "tag": "v11", "until": 95, "won": false}
+   {"gid": "6f6b7407-f233-4e2b-9349-335a62d9cee8_6", "go": 93, "hp": 110, "map": "heimaey", "opp": "The Flotte Experience", "tag": "v4d", "until": 73, "won": false}
+   {"gid": "d9f6d6d8-d631-40f5-bfcb-f04bf9604135_3", "go": 114, "hp": 290, "map": "dovre", "opp": "The Flotte Experience", "tag": "v4d", "until": 94, "won": false}
+   {"gid": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_3", "go": 86, "hp": 410, "map": "senja", "note": "dissect game 3; diagnosis branch at 79 with LOG first", "opp": "we eat rocks", "tag": "v11", "until": 66, "won": false}
+D2: 12 games
+   {"d2_first": 15, "gid": "369006ef-5a28-4f43-af5e-d7e921821386_2", "map": "fano", "opp": "Pantheon", "until": 13}
+   {"d2_first": 49, "gid": "369006ef-5a28-4f43-af5e-d7e921821386_4", "map": "hallands", "opp": "Pantheon", "until": 47}
+   {"d2_first": 60, "gid": "369006ef-5a28-4f43-af5e-d7e921821386_5", "map": "tjorn", "opp": "Pantheon", "until": 58}
+   {"d2_first": 30, "gid": "369006ef-5a28-4f43-af5e-d7e921821386_6", "map": "heimaey", "opp": "Pantheon", "until": 28}
+   {"d2_first": 13, "gid": "d8c70f9d-6da2-4ba6-ad78-da5c629aa274_4", "map": "fano", "opp": "Merch Trader", "until": 11}
+   {"d2_first": 21, "gid": "d8c70f9d-6da2-4ba6-ad78-da5c629aa274_7", "map": "tjorn", "opp": "Merch Trader", "until": 19}
+   {"d2_first": 10, "gid": "5f537fab-a7fa-42a8-a785-6e026df859d8_2", "map": "fano", "opp": "The Flotte Experience", "until": 8}
+   {"d2_first": 163, "gid": "5f537fab-a7fa-42a8-a785-6e026df859d8_4", "map": "hallands", "opp": "The Flotte Experience", "until": 161}
+   {"d2_first": 46, "gid": "5f537fab-a7fa-42a8-a785-6e026df859d8_5", "map": "tjorn", "opp": "The Flotte Experience", "until": 44}
+   {"d2_first": 132, "gid": "5f537fab-a7fa-42a8-a785-6e026df859d8_6", "map": "heimaey", "opp": "The Flotte Experience", "until": 130}
+   {"d2_first": 281, "gid": "c09bf777-45d9-4d91-80e4-8576fc9d5cb3_4", "map": "hallands", "opp": "5m", "until": 279}
+   {"gid": "746d1c50-0f4d-4d6b-b87f-655a71ce0941_2", "map": "heimaey", "note": "dissect game 2", "opp": "we eat rocks", "until": 13}
+
+EXIT lines: none

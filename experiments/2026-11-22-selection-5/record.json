@@ -1,0 +1,16 @@
+{
+ "what": "counts and rule arithmetic for docs/selection-argument-5.md (pre-registered before v13 is built)",
+ "commands": [
+  "python3 -I experiments/2026-11-22-selection-5/scan5.py > experiments/2026-11-22-selection-5/scan5.txt 2> experiments/2026-11-22-selection-5/scan5.err",
+  "python3 -I experiments/2026-11-22-selection-5/tables5.py > experiments/2026-11-22-selection-5/tables5.txt",
+  "python3 -I experiments/2026-11-22-selection-5/thresholds5.py > experiments/2026-11-22-selection-5/thresholds5.txt",
+  "python3 -I -B rules/lint_citations.py docs/selection-argument-5.md > experiments/2026-11-22-selection-5/lint5.txt"
+ ],
+ "outputs": ["scan5.txt", "scan5_games.jsonl", "tables5.txt", "thresholds5.txt", "layer3_lists.json", "lint5.txt"],
+ "replays": "508 decoded (252 band rows of games_v11.games() without oresund, 256 top-8 rows of the ring-reach count without oresund); every one through Holdout.why and graphfeat.refuse_holdout; 3 rows on the verdict-only maps lofoten/samso/inari listed and not decoded; no sealed map, no held-out game, ops/cache/match_info not read",
+ "processes": 1,
+ "server_calls": 0,
+ "failed_commands": 0,
+ "note": "scan5.py was first run once with the 3 verdict-only-map rows included (511 rows); that output was replaced by the 508-row run and is not used anywhere",
+ "lint": "(a) 0, (b) 0, (r) 0; (c) reports only"
+}
