@@ -1,0 +1,22 @@
+V3LOG r=56 id=474825815 num=1 pos=(24,21) ld take core (26,25) was=None
+V3LOG r=58 id=484387646 num=0 pos=(24,17) ld take core (25,27) was=None
+V3LOG r=100 id=474825815 num=1 pos=(18,14) ld duel3 report (16,19) via deliv (17,18); state idle_n=0 task=False expl=460 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=107 id=474825815 num=1 pos=(17,11) ld take core (16,19) was=None
+V3LOG r=114 id=474825815 num=1 pos=(17,17) ld duel spike (17,18) on (16,19) d3 ne=1
+V3LOG r=120 id=67195015 num=3 pos=(25,18) ld take core (26,23) was=None
+V3LOG r=126 id=67195015 num=3 pos=(27,21) ld duel spike (27,22) on (26,23) ne=1
+V3LOG r=183 id=67195015 num=3 pos=(13,9) ld take self (15,7) was=(4, 0)
+V3LOG r=186 id=463343605 num=2 pos=(11,7) ld take self (15,7) was=(4, 0)
+V3LOG r=189 id=67195015 num=3 pos=(14,9) ld take self (15,7) was=(4, 0)
+V3LOG r=207 id=474825815 num=1 pos=(16,18) ld duel3 report (17,17) via task (16,18)
+V3LOG r=209 id=474825815 num=1 pos=(16,19) ld take core (17,17) was=None
+V3LOG r=211 id=474825815 num=1 pos=(17,19) lost [(2, 1, 16, 18)]; ld duel spike (17,18) on (17,17) d3 ne=1
+V3LOG r=246 id=474825815 num=1 pos=(20,21) ld take self (19,19) was=(4, 0); ld release (19,19) nopath
+V3LOG r=247 id=474825815 num=1 pos=(21,21) ld take self (19,19) was=(4, 0); ld release (19,19) nopath
+V3LOG r=248 id=474825815 num=1 pos=(21,21) ld take self (19,19) was=(4, 0); ld release (19,19) nopath; finish typ=4 ore=(13,14)
+V3LOG r=249 id=474825815 num=1 pos=(22,21) ld take self (19,19) was=(4, 0); ld release (19,19) nopath
+V3LOG r=252 id=474825815 num=1 pos=(25,21) ld take core (19,19) was=(4, 0); ld release (19,19) nopath
+V3LOG r=301 id=67195015 num=3 pos=(25,25) ld take self (26,21) was=(2, 2)
+V3LOG r=972 id=525473823 num=4 pos=(30,26) lost [(4, 1, 29, 25)]; ld take core (29,25) was=None; ld release (29,25) empty
+V3LOG r=976 id=525473823 num=4 pos=(30,26) lost [(2, 1, 29, 26)]; ld take core (29,26) was=None; ld release (29,26) empty
+V3LOG r=994 id=525473823 num=4 pos=(30,26) ld take core (29,24) was=None; ld release (29,24) duel2 dueled

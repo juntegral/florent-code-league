@@ -19,7 +19,8 @@ claim.contest from V3CLOG: "contest named", "contest claimed", "contest reopen";
               still stand first: its placement round is printed, not judged).
 posture       arm C: the round-0 class (V3CLOG "posture class=...") per map and seat; first titanium vs first Voltium
               harvester placement; first round with Voltium collected; gunners of ours placed while our ammo (the round
-              before) was below 24 (the defend.py gate, ammo_reserve); gate.ahead counters from the last core report line."""
+              before, plus 2 per Voltium the core converts first and per Voltium collected that round) was below 24 (the
+              defend.py gate, ammo_reserve); gate.ahead counters from the last core report line."""
 import ast
 import collections
 import json
@@ -65,7 +66,8 @@ def game(row, scratch):
                 if pm:
                     o = (int(pm.group(1)), int(pm.group(2)))
                     jobs = ast.literal_eval(pm.group(4))
-                    plans[o].append((r, pm.group(3), [(j[1], j[2]) for j in jobs if j[0] == "c"], uid))
+                    plans[o].append((r, pm.group(3), [(j[1], j[2]) for j in jobs if j[0] == "c"], uid,
+                                     any(j[0] == "h" for j in jobs)))
                 fm = FIN.search(ev)
                 if fm:
                     fins[(int(fm.group(1)), int(fm.group(2)))].append(r)
@@ -83,9 +85,9 @@ def game(row, scratch):
             except ValueError:
                 continue
             if d.get("team") == us and d.get("type") == "core":
-                core_stats = d.get("stats", {})
+                core_stats = d.get("stats") or {}
             elif d.get("team") == us:
-                bstats[d.get("id")] = d.get("stats", {})
+                bstats[d.get("id")] = d.get("stats") or {}
     place = collections.defaultdict(list)    # (kind, x, y) -> [round] of our placements
     for ev in D["events"]:
         if ev[1] == "place" and ev[3] == us:
@@ -105,16 +107,27 @@ def game(row, scratch):
     for ev in D["events"]:
         if ev[1] == "build_action" and ev[3] == us and len(ev) >= 8:
             acts[ev[2]].append((ev[0], (ev[6], ev[7]), placed_at.get((ev[0], ev[6], ev[7]), set())))
-    bplans = collections.defaultdict(list)        # builder id -> [(round, ore, mode, conveyor tiles)]
+    hlife = collections.defaultdict(list)         # ore tile -> [(born, died)] of our harvesters there
+    for lf in D["lifetimes"]:
+        if lf["team"] == us and lf["kind"] == "harvester":
+            hlife[(lf["x"], lf["y"])].append((lf["born"], lf["died"]))
+
+    def h_alive(o, r0, r1):
+        return [1 for b0, d0 in hlife.get(o, []) if b0 <= r1 and (d0 is None or d0 >= r0)]
+
+    bplans = collections.defaultdict(list)        # builder id -> [(round, ore, mode, conveyor tiles, h job)]
     for o, ps in plans.items():
         for p in ps:
-            bplans[p[3]].append((p[0], o, p[1], p[2]))
+            bplans[p[3]].append((p[0], o, p[1], p[2], p[4]))
     cf = collections.Counter()
     viol = []
     for b, ps in bplans.items():
         ps.sort()
-        for i, (pr, o, mode, conv) in enumerate(ps):
+        for i, (pr, o, mode, conv, hjob) in enumerate(ps):
             end = ps[i + 1][0] if i + 1 < len(ps) else 10 ** 6
+            if not hjob:
+                cf[(mode, "harvester already stood (no h job)")] += 1
+                continue
             cset = set(conv)
             first = None
             for r, t, kinds in acts.get(b, []):
@@ -127,6 +140,10 @@ def game(row, scratch):
                     first = ("conveyor first", r)
                     break
             res = first[0] if first else "no harvester"
+            if res == "conveyor first" and any(h_alive(o, pr, first[1])):
+                # a harvester of ours (another builder's) stood on the ore between the plan and that conveyor: the job
+                # list popped the harvester as done (builder.do_task), so the order held; not a violation
+                res = "conveyor first, a harvester of ours stood since the plan"
             cf[(mode, res)] += 1
             if mode == "claim_first" and res == "conveyor first":
                 viol.append((o, first[1], pr, b))
@@ -141,7 +158,10 @@ def game(row, scratch):
     gun = sorted(r for (k, x, y), rs in place.items() if k == "gunner" for r in rs)
     out["gunners"] = len(gun)
     out["first_gunner"] = gun[0] if gun else None
-    out["gun_low_ammo"] = [r for r in gun if r >= 1 and R[r - 1][us]["ammo"] < 24]
+    # ammo the builder could see at its turn: last round's ammo + 2 per Voltium the core converts first (R-AMMO-01) +
+    # 2 per Voltium collected this round (an upper bound: some of it may arrive after the builder's turn)
+    out["gun_low_ammo"] = [r for r in gun if r >= 1 and R[r - 1][us]["ammo"] + 2 * R[r - 1][us]["voltium"] +
+                           2 * (R[r][us]["voltium_collected"] - R[r - 1][us]["voltium_collected"]) < 24]
     # contest
     named = [(r, t) for r, t in clog if t.startswith("contest named")]
     claimed = [(r, t) for r, t in clog if t.startswith("contest claimed")]

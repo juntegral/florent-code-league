@@ -1,0 +1,93 @@
+{
+ "gid": "2c3ca62f-0c30-4d74-aed1-ba2024b53c6c_game_7",
+ "sel": {
+  "match_id": "2c3ca62f-0c30-4d74-aed1-ba2024b53c6c",
+  "n": 7,
+  "server_version": 12,
+  "opp": "Lorem Ipsum",
+  "opp_version": 74,
+  "opp_team_id": "017419af-711a-40b0-9826-60cc754bd840",
+  "map": "hallands",
+  "we_won": false,
+  "rounds": 369,
+  "win_condition": "core_destroyed",
+  "seed": 1353622501,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 369
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 369
+  }
+ },
+ "sec_on": 4.1,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 349,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 12
+   },
+   "+50": {
+    "r": 50,
+    "ti": 293,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 19
+   },
+   "+100": {
+    "r": 100,
+    "ti": 241,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 34
+   },
+   "end": {
+    "r": 368,
+    "ti": 63,
+    "core_hp": 0,
+    "builders": 6,
+    "buildings": 31
+   }
+  },
+  "lost": {
+   "conveyor": 10,
+   "harvester": 1
+  },
+  "buildings_lost": 11,
+  "builders_lost": 0,
+  "turns": 369,
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 0
+ },
+ "branches": {}
+}

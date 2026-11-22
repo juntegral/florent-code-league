@@ -1,0 +1,285 @@
+====================================================================================================
+c_log.py: 182 games
+claim.first: plans by (mode, what the planning builder placed first) {('claim_first', 'conveyor first, a harvester of ours stood since the plan'): 27, ('claim_first', 'harvester already stood (no h job)'): 618, ('claim_first', 'harvester first'): 1485, ('claim_first', 'no harvester'): 397, ('out', 'conveyor first'): 10, ('out', 'harvester already stood (no h job)'): 6, ('out', 'no harvester'): 2}; violations (claim_first plan, conveyor first) 0; first_leak (enemy conveyor beside the ore, kept out) 11
+claim.contest: games with a named ore 133, with a claimed ore 131 (of 182)
+   c_report.py          tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   c_report.py          tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r35 
+   early_sentinel.py    tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r30 | reopen r13 | finished again (chain delivered) r62 
+   early_sentinel.py    tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r35 
+   siege_drain.py       tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   siege_drain.py       tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r41 
+   spike_mine.py        tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   spike_mine.py        tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r35 
+   spike_raider.py      tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   spike_raider.py      tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r43 
+   entrance_blocker.py  tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   entrance_blocker.py  tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r43 
+   main.py              tjorn                s1 seat A named 1 claimed 1 ore (8, 16) at r0 | contest plan r1, first V plan r14 | harvester r4 | first V harvester r21 | reopen r13 | finished again (chain delivered) rNone 
+   main.py              tjorn                s1 seat B named 1 claimed 1 ore (13, 16) at r0 | contest plan r1, first V plan r8 | harvester r4 | first V harvester r10 | reopen r7 | finished again (chain delivered) r35 
+   c_report.py          heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r19 | first V harvester r6 | reopen r23 | finished again (chain delivered) r57 
+   c_report.py          heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   early_sentinel.py    heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) rNone 
+   early_sentinel.py    heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   siege_drain.py       heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r46 
+   siege_drain.py       heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   spike_mine.py        heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r268 
+   spike_mine.py        heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   spike_raider.py      heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r19 | first V harvester r6 | reopen r23 | finished again (chain delivered) rNone 
+   spike_raider.py      heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   entrance_blocker.py  heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) rNone 
+   entrance_blocker.py  heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   main.py              heimaey              s1 seat A named 1 claimed 1 ore (9, 1) at r7 | contest plan r8, first V plan r1 | harvester r19 | first V harvester r6 | reopen r23 | finished again (chain delivered) r57 
+   main.py              heimaey              s1 seat B named 1 claimed 1 ore (16, 18) at r7 | contest plan r8, first V plan r1 | harvester r20 | first V harvester r6 | reopen r23 | finished again (chain delivered) r41 
+   early_sentinel.py    bank/b10_rot_30x20   s1 seat B named 1 claimed 1 ore (27, 0) at r20 | contest plan r21, first V plan r35 | harvester r32 | first V harvester r63 | reopen r35 | finished again (chain delivered) r170 
+   siege_drain.py       bank/b10_rot_30x20   s1 seat A named 1 claimed 0 ore None at rNone | contest plan rNone, first V plan rNone | harvester rNone | first V harvester rNone | reopen rNone | finished again (chain delivered) rNone 
+   siege_drain.py       bank/b10_rot_30x20   s1 seat B named 1 claimed 1 ore (27, 0) at r20 | contest plan r21, first V plan r35 | harvester r32 | first V harvester r50 | reopen r35 | finished again (chain delivered) rNone 
+   spike_mine.py        bank/b10_rot_30x20   s1 seat B named 1 claimed 1 ore (27, 0) at r20 | contest plan r21, first V plan r83 | harvester r32 | first V harvester r103 | reopen r35 | finished again (chain delivered) rNone 
+   spike_raider.py      bank/b10_rot_30x20   s1 seat B named 1 claimed 1 ore (27, 0) at r20 | contest plan r21, first V plan r35 | harvester r32 | first V harvester r125 | reopen r35 | finished again (chain delivered) rNone 
+   entrance_blocker.py  bank/b10_rot_30x20   s1 seat A named 1 claimed 0 ore None at rNone | contest plan rNone, first V plan rNone | harvester rNone | first V harvester rNone | reopen rNone | finished again (chain delivered) rNone 
+   entrance_blocker.py  bank/b10_rot_30x20   s1 seat B named 1 claimed 1 ore (27, 0) at r20 | contest plan r21, first V plan r35 | harvester r32 | first V harvester r65 | reopen r35 | finished again (chain delivered) r103 
+   c_report.py          bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r37 
+   c_report.py          bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   early_sentinel.py    bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   early_sentinel.py    bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   siege_drain.py       bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r37 
+   siege_drain.py       bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   spike_mine.py        bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   spike_mine.py        bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r321 
+   spike_raider.py      bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   spike_raider.py      bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r485 
+   entrance_blocker.py  bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r63 
+   entrance_blocker.py  bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   main.py              bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r37 
+   main.py              bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r3 | reopen r4 | finished again (chain delivered) r21 
+   c_report.py          bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r14 | reopen r10 | finished again (chain delivered) r38 
+   c_report.py          bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r44 
+   early_sentinel.py    bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r16 | reopen r10 | finished again (chain delivered) r38 
+   early_sentinel.py    bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r35 
+   siege_drain.py       bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r14 | reopen r10 | finished again (chain delivered) r38 
+   siege_drain.py       bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r35 
+   spike_mine.py        bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r25 | reopen r10 | finished again (chain delivered) rNone 
+   spike_mine.py        bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r167 
+   spike_raider.py      bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r18 | reopen r10 | finished again (chain delivered) rNone 
+   spike_raider.py      bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r213 
+   entrance_blocker.py  bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r14 | reopen r10 | finished again (chain delivered) r38 
+   entrance_blocker.py  bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r35 
+   main.py              bank/b17_mx_28x28    s1 seat A named 1 claimed 1 ore (12, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r14 | reopen r10 | finished again (chain delivered) r38 
+   main.py              bank/b17_mx_28x28    s1 seat B named 1 claimed 1 ore (15, 1) at r0 | contest plan r1, first V plan r2 | harvester r4 | first V harvester r9 | reopen r10 | finished again (chain delivered) r44 
+   c_report.py          bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   c_report.py          bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r8 
+   early_sentinel.py    bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r9 
+   early_sentinel.py    bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r16 | reopen r4 | finished again (chain delivered) r17 
+   siege_drain.py       bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   siege_drain.py       bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   spike_mine.py        bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r9 
+   spike_mine.py        bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   spike_raider.py      bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r71 
+   spike_raider.py      bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r42 
+   entrance_blocker.py  bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   entrance_blocker.py  bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   main.py              bank/b26_my_22x22    s1 seat A named 1 claimed 1 ore (6, 9) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r17 
+   main.py              bank/b26_my_22x22    s1 seat B named 1 claimed 1 ore (6, 12) at r0 | contest plan r1, first V plan r2 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r8 
+   c_report.py          bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   c_report.py          bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r77 
+   early_sentinel.py    bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   early_sentinel.py    bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   siege_drain.py       bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r43 
+   siege_drain.py       bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r84 
+   spike_mine.py        bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   spike_mine.py        bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r65 
+   spike_raider.py      bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   spike_raider.py      bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   entrance_blocker.py  bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r43 
+   entrance_blocker.py  bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r111 
+   main.py              bank/b076_rot_32x24  s1 seat A named 1 claimed 1 ore (11, 14) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) rNone 
+   main.py              bank/b076_rot_32x24  s1 seat B named 1 claimed 1 ore (20, 9) at r0 | contest plan r1, first V plan r2 | harvester r6 | first V harvester r3 | reopen r10 | finished again (chain delivered) r77 
+   c_report.py          bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   early_sentinel.py    bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) rNone 
+   siege_drain.py       bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   spike_mine.py        bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r46 
+   spike_raider.py      bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r18 | first V harvester r20 | reopen r23 | finished again (chain delivered) r345 
+   entrance_blocker.py  bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) rNone 
+   main.py              bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   c_report.py          bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r28 
+   c_report.py          bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   early_sentinel.py    bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r28 
+   early_sentinel.py    bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   siege_drain.py       bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r28 
+   siege_drain.py       bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   spike_mine.py        bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r267 
+   spike_mine.py        bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   spike_raider.py      bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r46 
+   spike_raider.py      bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r48 
+   entrance_blocker.py  bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r28 
+   entrance_blocker.py  bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   main.py              bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r28 
+   main.py              bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r2 | harvester r2 | first V harvester r5 | reopen r4 | finished again (chain delivered) r29 
+   c_report.py          senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r55 
+   c_report.py          senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   early_sentinel.py    senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r51 
+   early_sentinel.py    senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   siege_drain.py       senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r51 
+   siege_drain.py       senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   spike_mine.py        senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r51 
+   spike_mine.py        senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   spike_raider.py      senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r51 
+   spike_raider.py      senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   entrance_blocker.py  senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r51 
+   entrance_blocker.py  senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   main.py              senja                s1 seat A named 1 claimed 1 ore (22, 8) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r13 | finished again (chain delivered) r55 
+   main.py              senja                s1 seat B named 1 claimed 1 ore (23, 18) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r3 | reopen r10 | finished again (chain delivered) r32 
+   c_report.py          fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+   early_sentinel.py    fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+   siege_drain.py       fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+   spike_mine.py        fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+   spike_raider.py      fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r38 
+   entrance_blocker.py  fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+   main.py              fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r2 | harvester r5 | first V harvester r4 | reopen r7 | finished again (chain delivered) r18 
+claim.contest: claimed games 131, reopened 131, chain delivered after the reopen 108
+claim.contest violations: none
+first harvester kind (placement): {'ti_first': 126, 'v_first': 56}
+first round with Voltium collected: median 21 (n 170), games with none 12
+gunners: games with any 100, first gunner median r67; gunners placed while ammo < 24 the round before: 0 []
+gate.ahead (last core report line of each game): {'ahead_hold': 0, 'ahead_pass': 0}
+by map: first Ti harvester / first V harvester / first V collected (median over games)
+   bank/b076_rot_32x24    n 14  Ti r6  V r3  Vcoll r8
+   bank/b10_rot_30x20     n 14  Ti r1  V r63  Vcoll r99
+   bank/b12_rot_12x16     n 14  Ti r1  V r3  Vcoll r8
+   bank/b17_mx_28x28      n 14  Ti r4  V r14  Vcoll r33
+   bank/b250_mx_27x27     n 14  Ti r5  V r35  Vcoll r53
+   bank/b26_my_22x22      n 14  Ti r1  V r7  Vcoll r30
+   bank/b283_rot_25x25    n 14  Ti r2  V r5  Vcoll r14
+   dovre                  n 14  Ti r1  V r55  Vcoll r96
+   fano                   n 14  Ti r10  V r4  Vcoll r14
+   hallands               n 14  Ti r17  V r84  Vcoll r122
+   heimaey                n 14  Ti r8  V r6  Vcoll r21
+   senja                  n 14  Ti r5  V r3  Vcoll r10
+   tjorn                  n 14  Ti r4  V r21  Vcoll r21
+====================================================================================================
+c_log_armC.py: 182 games
+claim.first: plans by (mode, what the planning builder placed first) {('claim_first', 'conveyor first, a harvester of ours stood since the plan'): 6, ('claim_first', 'harvester already stood (no h job)'): 274, ('claim_first', 'harvester first'): 750, ('claim_first', 'no harvester'): 425, ('out', 'conveyor first'): 1097, ('out', 'conveyor first, a harvester of ours stood since the plan'): 28, ('out', 'harvester already stood (no h job)'): 77, ('out', 'harvester first'): 16, ('out', 'no harvester'): 298}; violations (claim_first plan, conveyor first) 0; first_leak (enemy conveyor beside the ore, kept out) 14
+claim.contest: games with a named ore 42, with a claimed ore 42 (of 182)
+   early_sentinel.py    fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r32 | reopen r7 | finished again (chain delivered) r17 
+   siege_drain.py       fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r29 | reopen r7 | finished again (chain delivered) r17 
+   spike_mine.py        fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r27 | reopen r7 | finished again (chain delivered) r17 
+   spike_raider.py      fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r90 | harvester r5 | first V harvester r152 | reopen r7 | finished again (chain delivered) r101 
+   entrance_blocker.py  fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r29 | reopen r7 | finished again (chain delivered) r17 
+   main.py              fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r25 | reopen r7 | finished again (chain delivered) r18 
+   c_report.py          bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r26 
+   c_report.py          bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r21 
+   early_sentinel.py    bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r26 
+   early_sentinel.py    bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r21 
+   siege_drain.py       bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r21 
+   siege_drain.py       bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r21 
+   spike_mine.py        bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r28 
+   spike_mine.py        bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) rNone 
+   spike_raider.py      bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r22 
+   spike_raider.py      bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r686 
+   entrance_blocker.py  bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r21 
+   entrance_blocker.py  bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r21 
+   main.py              bank/b12_rot_12x16   s1 seat A named 1 claimed 1 ore (1, 13) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r7 | reopen r4 | finished again (chain delivered) r26 
+   main.py              bank/b12_rot_12x16   s1 seat B named 1 claimed 1 ore (10, 2) at r0 | contest plan r1, first V plan r3 | harvester r1 | first V harvester r6 | reopen r4 | finished again (chain delivered) r21 
+   c_report.py          bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   early_sentinel.py    bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r98 
+   siege_drain.py       bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   spike_mine.py        bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r49 
+   spike_raider.py      bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r18 | first V harvester r20 | reopen r23 | finished again (chain delivered) r57 
+   entrance_blocker.py  bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) rNone 
+   main.py              bank/b250_mx_27x27   s1 seat A named 1 claimed 1 ore (5, 5) at r10 | contest plan r11, first V plan r15 | harvester r16 | first V harvester r20 | reopen r20 | finished again (chain delivered) r45 
+   c_report.py          bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r71 | harvester r2 | first V harvester r81 | reopen r4 | finished again (chain delivered) r33 
+   c_report.py          bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r54 | harvester r2 | first V harvester r74 | reopen r4 | finished again (chain delivered) r34 
+   early_sentinel.py    bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r54 | harvester r2 | first V harvester r96 | reopen r4 | finished again (chain delivered) r33 
+   early_sentinel.py    bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r178 | harvester r2 | first V harvester r194 | reopen r4 | finished again (chain delivered) r34 
+   siege_drain.py       bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r60 | harvester r2 | first V harvester r79 | reopen r4 | finished again (chain delivered) r33 
+   siege_drain.py       bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r51 | harvester r2 | first V harvester r71 | reopen r4 | finished again (chain delivered) r34 
+   spike_mine.py        bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r86 | harvester r2 | first V harvester r111 | reopen r4 | finished again (chain delivered) r55 
+   spike_mine.py        bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r48 | harvester r2 | first V harvester r50 | reopen r4 | finished again (chain delivered) r34 
+   spike_raider.py      bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r72 | harvester r2 | first V harvester r96 | reopen r4 | finished again (chain delivered) r33 
+   spike_raider.py      bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r74 | harvester r2 | first V harvester r110 | reopen r4 | finished again (chain delivered) r34 
+   entrance_blocker.py  bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r66 | harvester r2 | first V harvester r85 | reopen r4 | finished again (chain delivered) r33 
+   entrance_blocker.py  bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r57 | harvester r2 | first V harvester r76 | reopen r4 | finished again (chain delivered) r34 
+   main.py              bank/b283_rot_25x25  s1 seat A named 1 claimed 1 ore (6, 4) at r0 | contest plan r1, first V plan r71 | harvester r2 | first V harvester r81 | reopen r4 | finished again (chain delivered) r33 
+   main.py              bank/b283_rot_25x25  s1 seat B named 1 claimed 1 ore (18, 20) at r0 | contest plan r1, first V plan r54 | harvester r2 | first V harvester r74 | reopen r4 | finished again (chain delivered) r34 
+   c_report.py          fano                 s1 seat A named 1 claimed 1 ore (4, 10) at r0 | contest plan r1, first V plan r21 | harvester r5 | first V harvester r25 | reopen r7 | finished again (chain delivered) r18 
+claim.contest: claimed games 42, reopened 42, chain delivered after the reopen 40
+claim.contest violations: none
+posture class per map (seat, class, ring gaps over the symmetry candidates):
+   bank/b076_rot_32x24    [('A', 'posture class=far', '[13, 22]'), ('B', 'posture class=far', '[13, 22]')]
+   bank/b10_rot_30x20     [('A', 'posture class=far', '[23]'), ('B', 'posture class=far', '[23]')]
+   bank/b12_rot_12x16     [('A', 'posture class=near', '[6]'), ('B', 'posture class=near', '[6]')]
+   bank/b17_mx_28x28      [('A', 'posture class=far', '[7, 15, 22]'), ('B', 'posture class=far', '[7, 15, 22]')]
+   bank/b250_mx_27x27     [('A', 'posture class=near', '[18]'), ('B', 'posture class=near', '[18]')]
+   bank/b26_my_22x22      [('A', 'posture class=near', '[5]'), ('B', 'posture class=near', '[5]')]
+   bank/b283_rot_25x25    [('A', 'posture class=near', '[12]'), ('B', 'posture class=near', '[12]')]
+   dovre                  [('A', 'posture class=far', '[22, 44]'), ('B', 'posture class=far', '[22, 44]')]
+   fano                   [('A', 'posture class=near', '[10]'), ('B', 'posture class=near', '[10]')]
+   hallands               [('A', 'posture class=far', '[24, 48]'), ('B', 'posture class=far', '[24, 48]')]
+   heimaey                [('A', 'posture class=near', '[15, 20]'), ('B', 'posture class=near', '[15, 20]')]
+   senja                  [('A', 'posture class=far', '[9, 15, 24]'), ('B', 'posture class=far', '[9, 15, 24]')]
+   tjorn                  [('A', 'posture class=near', '[11, 18]'), ('B', 'posture class=near', '[11, 18]')]
+first harvester kind (placement): {'ti_first': 163, 'same_round': 14, 'v_first': 5}
+first round with Voltium collected: median 31 (n 169), games with none 13
+gunners: games with any 96, first gunner median r72; gunners placed while ammo < 24 the round before: 0 []
+gate.ahead (last core report line of each game): {'ahead_hold': 5891, 'ahead_pass': 1232, 'games_held': 31}
+by map: first Ti harvester / first V harvester / first V collected (median over games)
+   bank/b076_rot_32x24    n 14  Ti r7  V r10  Vcoll r12
+   bank/b10_rot_30x20     n 14  Ti r4  V r89  Vcoll r143
+   bank/b12_rot_12x16     n 14  Ti r1  V r7  Vcoll r12
+   bank/b17_mx_28x28      n 14  Ti r5  V r19  Vcoll r27
+   bank/b250_mx_27x27     n 14  Ti r5  V r29  Vcoll r49
+   bank/b26_my_22x22      n 14  Ti r1  V r23  Vcoll r35
+   bank/b283_rot_25x25    n 14  Ti r2  V r81  Vcoll r105
+   dovre                  n 14  Ti r5  V r88  Vcoll r109
+   fano                   n 14  Ti r5  V r28  Vcoll r35
+   hallands               n 14  Ti r37  V r97  Vcoll r129
+   heimaey                n 14  Ti r7  V r7  Vcoll r23
+   senja                  n 14  Ti r10  V r15  Vcoll r18
+   tjorn                  n 14  Ti r4  V r25  Vcoll r31
+====================================================================================================
+c_log_base.py: 182 games
+claim.first: plans by (mode, what the planning builder placed first) {('out', 'conveyor first'): 2083, ('out', 'conveyor first, a harvester of ours stood since the plan'): 53, ('out', 'harvester already stood (no h job)'): 153, ('out', 'harvester first'): 18, ('out', 'no harvester'): 696}; violations (claim_first plan, conveyor first) 0; first_leak (enemy conveyor beside the ore, kept out) 0
+claim.contest: games with a named ore 0, with a claimed ore 0 (of 182)
+claim.contest: claimed games 0, reopened 0, chain delivered after the reopen 0
+claim.contest violations: none
+first harvester kind (placement): {'ti_first': 105, 'v_first': 75, 'same_round': 2}
+first round with Voltium collected: median 18 (n 174), games with none 8
+gunners: games with any 97, first gunner median r65; gunners placed while ammo < 24 the round before: 0 []
+gate.ahead (last core report line of each game): {'ahead_hold': 0, 'ahead_pass': 0}
+by map: first Ti harvester / first V harvester / first V collected (median over games)
+   bank/b076_rot_32x24    n 14  Ti r11  V r9  Vcoll r11
+   bank/b10_rot_30x20     n 14  Ti r4  V r89  Vcoll r131
+   bank/b12_rot_12x16     n 14  Ti r7  V r9  Vcoll r11
+   bank/b17_mx_28x28      n 14  Ti r7  V r15  Vcoll r22
+   bank/b250_mx_27x27     n 14  Ti r14  V r31  Vcoll r44
+   bank/b26_my_22x22      n 14  Ti r21  V r12  Vcoll r16
+   bank/b283_rot_25x25    n 14  Ti r17  V r13  Vcoll r17
+   dovre                  n 14  Ti r5  V r88  Vcoll r109
+   fano                   n 14  Ti r14  V r12  Vcoll r16
+   hallands               n 14  Ti r37  V r97  Vcoll r129
+   heimaey                n 14  Ti r14  V r15  Vcoll r22
+   senja                  n 14  Ti r15  V r10  Vcoll r13
+   tjorn                  n 14  Ti r35  V r13  Vcoll r18
+====================================================================================================
+c_log_first.py: 182 games
+claim.first: plans by (mode, what the planning builder placed first) {('claim_first', 'conveyor first, a harvester of ours stood since the plan'): 20, ('claim_first', 'harvester already stood (no h job)'): 449, ('claim_first', 'harvester first'): 1556, ('claim_first', 'no harvester'): 499, ('out', 'conveyor first'): 15, ('out', 'harvester already stood (no h job)'): 4, ('out', 'no harvester'): 2}; violations (claim_first plan, conveyor first) 0; first_leak (enemy conveyor beside the ore, kept out) 14
+claim.contest: games with a named ore 0, with a claimed ore 0 (of 182)
+claim.contest: claimed games 0, reopened 0, chain delivered after the reopen 0
+claim.contest violations: none
+first harvester kind (placement): {'v_first': 112, 'ti_first': 70}
+first round with Voltium collected: median 17 (n 173), games with none 9
+gunners: games with any 95, first gunner median r56; gunners placed while ammo < 24 the round before: 0 []
+gate.ahead (last core report line of each game): {'ahead_hold': 0, 'ahead_pass': 0}
+by map: first Ti harvester / first V harvester / first V collected (median over games)
+   bank/b076_rot_32x24    n 14  Ti r9  V r2  Vcoll r7
+   bank/b10_rot_30x20     n 14  Ti r1  V r63  Vcoll r143
+   bank/b12_rot_12x16     n 14  Ti r3  V r2  Vcoll r7
+   bank/b17_mx_28x28      n 14  Ti r3  V r6  Vcoll r21
+   bank/b250_mx_27x27     n 14  Ti r5  V r35  Vcoll r52
+   bank/b26_my_22x22      n 14  Ti r11  V r3  Vcoll r14
+   bank/b283_rot_25x25    n 14  Ti r9  V r4  Vcoll r13
+   dovre                  n 14  Ti r1  V r55  Vcoll r96
+   fano                   n 14  Ti r10  V r3  Vcoll r14
+   hallands               n 14  Ti r17  V r84  Vcoll r122
+   heimaey                n 14  Ti r8  V r6  Vcoll r21
+   senja                  n 14  Ti r9  V r2  Vcoll r9
+   tjorn                  n 14  Ti r23  V r4  Vcoll r17

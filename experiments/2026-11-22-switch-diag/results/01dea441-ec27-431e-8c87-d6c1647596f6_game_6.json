@@ -1,0 +1,92 @@
+{
+ "gid": "01dea441-ec27-431e-8c87-d6c1647596f6_game_6",
+ "sel": {
+  "match_id": "01dea441-ec27-431e-8c87-d6c1647596f6",
+  "n": 6,
+  "server_version": 12,
+  "opp": "Juusto",
+  "opp_version": 61,
+  "opp_team_id": "32087804-2dde-4265-acb2-b6ec9039fbee",
+  "map": "dovre",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 1976652390,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  }
+ },
+ "sec_on": 8.2,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 403,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 9
+   },
+   "+50": {
+    "r": 50,
+    "ti": 468,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 22
+   },
+   "+100": {
+    "r": 100,
+    "ti": 579,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 30
+   },
+   "end": {
+    "r": 999,
+    "ti": 4513,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 38
+   }
+  },
+  "lost": {
+   "conveyor": 1
+  },
+  "buildings_lost": 1,
+  "builders_lost": 0,
+  "turns": 1000,
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "ti_collected_end": 2620
+ },
+ "branches": {}
+}

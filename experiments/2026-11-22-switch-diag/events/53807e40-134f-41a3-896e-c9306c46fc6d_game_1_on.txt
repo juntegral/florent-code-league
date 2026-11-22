@@ -1,0 +1,17 @@
+V3LOG r=150 id=437701428 num=2 pos=(12,7) ld take core (6,5) was=None; state idle_n=0 task=True expl=456 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=162 id=437701428 num=2 pos=(8,4) lost [(2, 1, 5, 7)]; ld duel spike (7,4) on (6,5) ne=1
+V3LOG r=177 id=437701428 num=2 pos=(8,4) ld take core (5,4) was=None
+V3LOG r=180 id=437701428 num=2 pos=(7,5) lost [(4, 1, 5, 9)]; ld duel spike (6,5) on (5,4) ne=1
+V3LOG r=192 id=506480052 num=3 pos=(13,12) ld take core (4,3) was=(2, 4)
+V3LOG r=195 id=437701428 num=2 pos=(7,5) ld take core (5,2) was=None
+V3LOG r=202 id=437701428 num=2 pos=(6,4) ld duel spike (6,3) on (5,2) ne=1
+V3LOG r=217 id=506480052 num=3 pos=(2,4) lost [(2, 1, 6, 2)]; ld duel spike (3,4) on (4,3) ne=1
+V3LOG r=245 id=540954395 num=1 pos=(18,7) ld take self (17,4) was=(2, 4)
+V3LOG r=253 id=540954395 num=1 pos=(18,9) ld take core (17,4) was=None; ld release (17,4) empty
+V3LOG r=337 id=589555907 num=5 pos=(10,0) ld take core (8,1) was=None; ld duel spike (9,0) on (8,1) ne=1
+V3LOG r=351 id=589555907 num=5 pos=(11,0) ld release (8,1) duel2 clock
+V3LOG r=425 id=299237017 num=4 pos=(7,6) ld take core (5,6) was=(2, 1)
+V3LOG r=428 id=299237017 num=4 pos=(7,6) ld take core (6,6) was=(2, 4)
+V3LOG r=431 id=589555907 num=5 pos=(5,1) ld take core (4,4) was=None; ld release (4,4) duel2 dueled
+V3LOG r=442 id=589555907 num=5 pos=(8,3) ld take core (8,2) was=(2, 4)
+V3LOG r=473 id=322324263 num=2 pos=(2,3) ld take core (4,0) was=None

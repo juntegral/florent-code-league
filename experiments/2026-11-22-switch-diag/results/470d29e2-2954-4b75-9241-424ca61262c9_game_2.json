@@ -1,0 +1,91 @@
+{
+ "gid": "470d29e2-2954-4b75-9241-424ca61262c9_game_2",
+ "sel": {
+  "match_id": "470d29e2-2954-4b75-9241-424ca61262c9",
+  "n": 2,
+  "server_version": 11,
+  "opp": "Torsko",
+  "opp_version": 288,
+  "opp_team_id": "bd5df261-fb0e-476e-920a-96ef88f7d441",
+  "map": "oresund",
+  "we_won": true,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 640814791,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship2",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  }
+ },
+ "sec_on": 3.0,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 19,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 38
+   },
+   "+50": {
+    "r": 50,
+    "ti": 544,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 39
+   },
+   "+100": {
+    "r": 100,
+    "ti": 1684,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 39
+   },
+   "end": {
+    "r": 999,
+    "ti": 61,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 41
+   }
+  },
+  "lost": {
+   "builder_bot": 3,
+   "harvester": 738
+  },
+  "buildings_lost": 738,
+  "builders_lost": 3,
+  "turns": 1000,
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "ti_collected_end": 25080
+ },
+ "branches": {}
+}

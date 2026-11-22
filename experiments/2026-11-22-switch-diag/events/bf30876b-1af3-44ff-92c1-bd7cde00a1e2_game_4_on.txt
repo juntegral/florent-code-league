@@ -1,0 +1,24 @@
+V3LOG r=15 id=531618658 num=2 pos=(13,7) ld take core (13,9) was=None; ld duel spike (13,8) on (13,9) ne=1
+V3LOG r=21 id=680140644 num=1 pos=(12,6) ld take core (12,9) was=None; ld release (12,9) duel2 dueled
+V3LOG r=27 id=640296248 num=0 pos=(8,11) ld take core (13,9) was=None; ld release (13,9) duel2 dueled
+V3LOG r=28 id=680140644 num=1 pos=(12,6) ld take core (11,9) was=None; ld release (11,9) no duel spot
+V3LOG r=31 id=640296248 num=0 pos=(7,12) ld take core (10,9) was=None; ld release (10,9) no duel spot
+V3LOG r=46 id=680140644 num=1 pos=(8,12) lost [(6, 2, 12, 9)]; ld take core (10,9) was=None
+V3LOG r=47 id=640296248 num=0 pos=(4,8) ld take core (9,9) was=None
+V3LOG r=49 id=640296248 num=0 pos=(5,7) lost [(4, 1, 9, 8)]; ld release (9,9) no duel spot
+V3LOG r=49 id=680140644 num=1 pos=(9,12) ld release (10,9) no duel spot
+V3LOG r=50 id=531618658 num=2 pos=(14,11) ld take core (9,10) was=None; state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=57 id=531618658 num=2 pos=(13,13) ld release (9,10) no duel spot
+V3LOG r=98 id=842786518 num=3 pos=(6,7) ld take core (6,12) was=(2, 2)
+V3LOG r=101 id=680140644 num=1 pos=(8,12) lost [(2, 1, 4, 11)]; ld take core (6,11) was=None; gunner at (9,12) on (6,12)
+V3LOG r=102 id=842786518 num=3 pos=(3,8) lost [(2, 1, 7, 11)]; ld release (6,12) no duel spot
+V3LOG r=114 id=680140644 num=1 pos=(7,13) ld duel spike (7,12) on (6,11) ne=1
+V3LOG r=117 id=640296248 num=0 pos=(14,10) ld take core (11,8) was=None; ld release (11,8) no duel spot
+V3LOG r=321 id=640296248 num=0 pos=(11,14) ld take core (14,12) was=None
+V3LOG r=324 id=640296248 num=0 pos=(13,14) ld duel spike (13,13) on (14,12) ne=1
+V3LOG r=326 id=680140644 num=1 pos=(8,13) ld take core (14,12) was=None
+V3LOG r=329 id=680140644 num=1 pos=(10,14) lost [(2, 1, 14, 11), (4, 2, 7, 14)]; ld release (14,12) duel2 dueled
+V3LOG r=339 id=640296248 num=0 pos=(14,14) ld take core (14,10) was=None
+V3LOG r=343 id=640296248 num=0 pos=(13,12) ld duel spike (13,11) on (14,10) ne=1
+V3LOG r=465 id=640296248 num=0 pos=(9,14) ld take core (15,11) was=None
+V3LOG r=472 id=640296248 num=0 pos=(14,13) lost [(6, 2, 10, 11)]; ld duel spike (14,12) on (15,11) ne=1

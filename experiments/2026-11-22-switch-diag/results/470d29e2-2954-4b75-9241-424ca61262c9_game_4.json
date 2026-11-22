@@ -1,0 +1,92 @@
+{
+ "gid": "470d29e2-2954-4b75-9241-424ca61262c9_game_4",
+ "sel": {
+  "match_id": "470d29e2-2954-4b75-9241-424ca61262c9",
+  "n": 4,
+  "server_version": 11,
+  "opp": "Torsko",
+  "opp_version": 288,
+  "opp_team_id": "bd5df261-fb0e-476e-920a-96ef88f7d441",
+  "map": "fano",
+  "we_won": true,
+  "rounds": 76,
+  "win_condition": "core_destroyed",
+  "seed": 687887640,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship2",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 76
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 76
+  }
+ },
+ "sec_on": 2.2,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 151,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 27
+   },
+   "+50": {
+    "r": 50,
+    "ti": 300,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 34
+   },
+   "+100": {
+    "r": 75,
+    "ti": 104,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 28
+   },
+   "end": {
+    "r": 75,
+    "ti": 104,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 28
+   }
+  },
+  "lost": {
+   "conveyor": 5,
+   "harvester": 1,
+   "sentinel": 1
+  },
+  "buildings_lost": 7,
+  "builders_lost": 0,
+  "turns": 76,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 420
+ },
+ "branches": {}
+}

@@ -1,0 +1,4 @@
+V3HOLD r=3 id=5 at=(3,4) tile=42 et=conveyor stop
+V3HOLD r=4 id=5 at=(3,4) tile=42 et=conveyor keep
+V3HOLD r=5 id=5 at=(3,4) tile=42 et=conveyor keep
+results [True, True, False, False, False] wrapped is original: False
