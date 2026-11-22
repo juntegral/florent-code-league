@@ -395,7 +395,8 @@ def defend_v(b, ct, r, dc, mode, pos):
         jam count (builder.py go: "after 4 blocked or pathless turns in a row");
       - a spot where the build failed more than 4 times is marked bad (v11 only forgot it and could pick it again);
       - gunner spots with no reachable stand fall back to spike spots (5.5: "설 자리 없음 -> 다음 칸").
-    Value rules are v11's (gunner: ammo >= ammo_reserve, max_gunners, its cost; spike: Ti >= spike cost + 20)."""
+    Value rules are v11's (gunner: ammo >= ammo_reserve, max_gunners, its cost; spike: Ti >= spike cost + 20), and for a
+    spike only turret.verify opens also linedef._pay_ok (13.2 G3)."""
     mem = b.mem
     W = b.W
     if not hasattr(b, "ans"):
@@ -430,12 +431,14 @@ def defend_v(b, ct, r, dc, mode, pos):
     for t, et in open_:
         st = b.ans[t]
         bad = b.def_bad.get(t, ())
-        use_gunner = gun_ok and not st["gun_failed"]
+        beside = _spikes_beside(mem, t)
+        # the ladder (5.1): gunner -> spike -> the second spike; once a spike of mine stands beside it (its clock ran
+        # out, or it would not be open) the next rung is the second spike, not a gunner
+        use_gunner = gun_ok and not st["gun_failed"] and not beside
         if use_gunner and _healers(b, ct, t) >= answer.HEALERS_NO_GUN:
             use_gunner = False             # 7 - 4 x 2 < 0: a gunner can never remove it (5.1 item 3)
         gspots = [(g, dr, "g") for g, dr in gunner_spots(b, t, et) if g not in bad] if use_gunner else []
         sspots = []
-        beside = _spikes_beside(mem, t)
         # 13.2 G3: a spike only turret.verify opens (a second spike, or a target v11's cover would count as answered)
         # also passes linedef's pay rule (bots/v11/linedef.py:87-96: once the stock has reached the departure gate the
         # salvo's titanium stays); a target v11 itself would answer keeps v11's rule (Ti >= spike cost + 20)

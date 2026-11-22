@@ -46,8 +46,8 @@ if [ $part = s ] || [ $part = all ]; then
 fi
 if [ $part = g4 ] || [ $part = all ]; then
   # 13.2 G4: games where ring.hold2 placed a conveyor, against v11 SHIP in the same pairing: connected harvesters to 0
-  RG_KEEP=$S/g4 python3 -I $E/rungames.py $E/g4_v11.jsonl $(python3 -I $E/g4.py specs $E/s_addon.jsonl $E/s_addon_bank.jsonl) > $E/g4_v11.txt
-  python3 -I $E/g4.py compare $E/s_addon.jsonl $E/s_addon_bank.jsonl $E/g4_v11.jsonl > $E/g4.txt
+  RG_KEEP=$S/g4 python3 -I $E/rungames.py $E/g4_v11.jsonl $(python3 -I $E/g4.py specs $E/s_addon*.jsonl) > $E/g4_v11.txt
+  python3 -I $E/g4.py compare $E/s_addon*.jsonl $E/g4_v11.jsonl > $E/g4.txt
 fi
 if [ $part = c ] || [ $part = all ]; then
   python3 -I $E/cpu_solo.py > $E/c_cpu_solo.txt
@@ -61,6 +61,18 @@ if [ $part = d1v ] || [ $part = all ]; then
 fi
 if [ $part = a2 ]; then
   # the economy grid stopped after 18 of its 28 games without an error line (run of 2026-11-21 23:56); the rest
-  python3 -I $E/rungames.py $E/a_eco2.jsonl $(python3 -I $E/missing.py $E/a_eco.jsonl bots/v11/main.py,bots/v12/main_base.py,bots/v12/c_report_base.py,bots/v12/main.py,bots/v12/c_report.py,bots/v12/c_report_recall.py,bots/v12/c_report_hold2.py bots/v4d/c_report.py oresund,inari 1) > $E/a_eco2.txt
-  python3 -I $E/identity.py $E/a_ident.jsonl $E/a_ident2.jsonl $E/a_main.jsonl $E/a_eco.jsonl $E/a_eco2.jsonl > $E/a_identity.txt
+  python3 -I $E/resume.py $E/a_main.jsonl bots/v12/main.py,bots/v12/c_report.py,bots/v12/c_log_s.py,bots/v12/c_log_sbase.py bots/v4d/c_report.py $COMBAT 1
+  python3 -I $E/resume.py $E/a_eco.jsonl bots/v11/main.py,bots/v12/main_base.py,bots/v12/c_report_base.py,bots/v12/main.py,bots/v12/c_report.py,bots/v12/c_report_recall.py,bots/v12/c_report_hold2.py bots/v4d/c_report.py oresund,inari 1
+  python3 -I $E/identity.py $E/a_ident.jsonl $E/a_ident2.jsonl $E/a_main*.jsonl $E/a_eco*.jsonl > $E/a_identity.txt
+fi
+if [ $part = sr ]; then
+  # finish the scene grids stopped from outside (resume.py), then the scene reading over every row file
+  RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_games.jsonl bots/v12/c_log_s.py,bots/v12/c_log_sbase.py $OPP,bots/v11/c_report.py $COMBAT,$BANK 1
+  RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_addon.jsonl bots/v12/c_log_recall.py,bots/v12/c_log_hold2.py $OPP,bots/v11/c_report.py $COMBAT 1
+  RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_addon_bank.jsonl bots/v12/c_log_recall.py,bots/v12/c_log_hold2.py bots/v4d/c_report.py,bots/_probe/spike_raider.py,bots/_probe/entrance_blocker.py $BANK 1
+  python3 -I $E/scene.py $E/s_games*.jsonl $E/s_addon*.jsonl > $E/scene.txt
+fi
+if [ $part = d1vr ]; then
+  RG_KEEP=$S/d1v RG_LOG=$S/d1v python3 -I $E/resume.py $E/d1v_games.jsonl bots/v12/c_log.py $SIEGE $COMBAT,$BANK 1
+  python3 -I $E/diag1.py $E/d1v_games*.jsonl > $E/diag1v.txt
 fi
