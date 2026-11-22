@@ -2,8 +2,8 @@ from botcore import make_player
 from config import merged
 from entries import *  # noqa: F401,F403
 
-# v13 first candidate: FIRST = v12 SHIP2 + chain.avoid (+ chain.duel_pay) + line.duel3; c_report.py runs the same
-_Base = make_player(merged(plus(FIRST)))
+# v13 upload entry: SHIP3 = v12 SHIP2 + line.duel3 (docs/decisions.md 2026-11-22 07:xx)
+_Base = make_player(merged(plus(SHIP3)))
 
 
 class Player(_Base):

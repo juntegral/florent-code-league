@@ -78,3 +78,7 @@ CORNERS = {"ring": {"corners": True}}
 # raid.keep on top of that (main_raidkeep.py); not in main.py
 RAID = {"raid": {"dry": True}}
 KEEP = {"raid": {"keep": True}}
+
+# upload entry chosen by the main session (docs/decisions.md 2026-11-22 07:xx): v12 SHIP2 + line.duel3 only;
+# chain.avoid withdrawn (local economy starvation against healed spike rings), raid.dry fails its own build-up rule
+SHIP3 = plus(SHIP, DUEL3)
