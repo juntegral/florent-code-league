@@ -7,7 +7,7 @@ Usage (from anywhere):
   python3 -I -B rules/run_probes.py --list     # probe ids, games and register ids
 
 The probes are listed in rules/probes/probes.json (id, bots, map, seed, env, check function, register ids). Each is
-one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (34 runs in all, 3 of them are validator
+one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (38 runs in all, 3 of them are validator
 rejections that end before round 0). Replays are written to a temporary directory that is deleted at
 the end; nothing is written into the repo. The checks read the bots' stderr lines, the result JSON and the decoded
 replay (tools/replay/decode.py, imported read-only).
@@ -15,7 +15,7 @@ replay (tools/replay/decode.py, imported read-only).
 Prints `PASS <probe> [register ids]` or `FAIL <probe> ...` with the failed expectations, and exits 1 on any FAIL.
 Bots and maps: rules/probes/bots/, rules/probes/maps/ (copied from experiments/2026-11-19-rules-audit/ and
 experiments/2026-11-19-rules-replication/; provenance in rules/README.md). A bot named `bots/_probe/<file>.py` in
-probes.json is that repo file (P32, P33)."""
+probes.json is that repo file (P32-P37)."""
 import argparse
 import importlib.util
 import json
@@ -593,6 +593,137 @@ def c_ec_heal(c):
     c.has(r"^EC r=34 A S_near pos=\(4,10\) ecore_hp=500/500", "R-CORE-11: the sentinel never sees the hit of r34")
     c.has(r"^EC r=35 B core own_hp=500/500", "R-CORE-11: nor does B core in r35")
     c.res(winner="B", turns=41, win_condition="resigned")
+
+
+# P34-P37: bots/_probe/los_scale_vision.py (LS_PART) on rules/probes/maps/los16x12.map26 (rules/probes/src/mk_los16.py).
+
+def _ls_common(c):
+    c.hasnot(r"^LS .* uncaught ", "no probe unit raised")
+    c.res(winner="B", win_condition="resigned")
+
+
+def _hits(c, kind="damage"):
+    """{(x, y): [hp deltas]} of the replay's damage events, or [(round, x, y)] of its fire events."""
+    if kind == "fire":
+        return [(e[0], e[6], e[7]) for e in c.g.events("fire")]
+    out = {}
+    for e in c.g.events("damage"):
+        out.setdefault((e[5], e[6]), []).append(e[7])
+    return out
+
+
+def c_ls_sen(c):
+    """P34 (LS_PART=sen): a Sentinel's shot past a wall tile, past two wall tiles, past own and enemy conveyors."""
+    _ls_common(c)
+    c.has(r"^LS r=\d+ A sentinel\(1,6\) ammo=\d+ can_act=True can_fire \(2,6\):True \(3,6\):True \(4,6\):True \(5,6\):True \(6,6\):True "
+          r"line \(2,6\)=empty \| \(3,6\)=wall \| \(4,6\)=empty bld\[barrier B hp30\]",
+          "R-SEN-03: can_fire True on every line tile, the wall tile and the barrier behind it included")
+    c.has(r"^LS r=\d+ A sentinel\(1,6\) fire \(4,6\) -> ok ammo (\d+)->\d+; after line \(2,6\)=empty \| \(3,6\)=wall \| \(4,6\)=empty bld\[barrier B hp12\]",
+          "R-SEN-03: the shot past the wall hits the barrier for 18 (30 -> 12)")
+    c.has(r"^LS r=\d+ A sentinel\(1,11\) ammo=\d+ can_act=True can_fire \(2,11\):True \(3,11\):True \(4,11\):True .* "
+          r"line \(2,11\)=wall \| \(3,11\)=wall \| \(4,11\)=empty bld\[barrier B hp30\]",
+          "R-SEN-03: two walls in a row, the first next to the sentinel: can_fire True behind them")
+    c.has(r"^LS r=\d+ A sentinel\(1,11\) fire \(4,11\) -> ok .*\(4,11\)=empty bld\[barrier B hp12\]",
+          "R-SEN-03: the shot past two walls hits the barrier for 18")
+    c.has(r"^LS r=\d+ A sentinel\(1,8\) ammo=\d+ can_act=True can_fire \(2,8\):True \(3,8\):True \(4,8\):True .* "
+          r"line \(2,8\)=empty bld\[conveyor A hp20\] \| \(3,8\)=empty bld\[conveyor B hp20\] \| \(4,8\)=empty bld\[barrier B hp30\]",
+          "R-SEN-03: own and enemy conveyor in front: can_fire True on the barrier behind")
+    c.has(r"^LS r=\d+ A sentinel\(1,8\) fire \(4,8\) -> ok .*after line \(2,8\)=empty bld\[conveyor A hp20\] \| "
+          r"\(3,8\)=empty bld\[conveyor B hp20\] \| \(4,8\)=empty bld\[barrier B hp12\]",
+          "R-SEN-03/R-SEN-01: the barrier behind the conveyors takes 18, the conveyors nothing")
+    wall = c.g.lines(r"^LS r=\d+ A sentinel\(1,6\) fire \(3,6\) -> ok ammo (\d+)->(\d+); after line \(2,6\)=empty \| \(3,6\)=wall \| \(4,6\)=empty bld\[barrier B hp12\]")
+    m = re.search(r"ammo (\d+)->(\d+)", wall[0]) if wall else None
+    c.ok(m is not None and int(m.group(1)) - int(m.group(2)) == 10, "R-SEN-03: a shot at the wall tile is accepted and spends 10 ammo (got %r)" % wall[:1])
+    hits = _hits(c)
+    c.ok(hits == {(4, 6): [-18], (4, 8): [-18], (4, 11): [-18]},
+         "R-SEN-03: replay damage only on the three targets, -18 each (got %r)" % hits)
+    c.ok(sorted((x, y) for _, x, y in _hits(c, "fire")) == [(3, 6), (4, 6), (4, 8), (4, 11)], "four sentinel shots in the replay")
+
+
+def c_ls_gun(c):
+    """P35 (LS_PART=gun): a Gunner's line at a wall tile and at an enemy building."""
+    _ls_common(c)
+    c.has(r"^LS r=\d+ A gunner\(1,10\) ammo=\d+ can_act=True can_fire \(2,10\):False \(3,10\):False \(4,10\):False gunner_target=None "
+          r"line \(2,10\)=empty \| \(3,10\)=wall \| \(4,10\)=empty bld\[barrier B hp30\]",
+          "R-GUN-02: wall on the line: get_gunner_target None, can_fire False on the empty tile before, the wall and the barrier behind")
+    c.has(r"^LS r=\d+ A gunner\(1,10\) fire \(4,10\) -> GameError\(Cannot fire\) ammo (\d+)->\1; after line .*\(4,10\)=empty bld\[barrier B hp30\]",
+          "R-GUN-02: fire at the barrier behind the wall raises GameError, no ammo spent, no damage")
+    c.has(r"^LS r=\d+ A gunner\(1,4\) ammo=\d+ can_act=True can_fire \(2,4\):True \(3,4\):False \(4,4\):False gunner_target=\(2,4\) "
+          r"line \(2,4\)=empty bld\[conveyor B hp20\] \| \(3,4\)=empty bld\[barrier B hp30\] \| \(4,4\)=empty$",
+          "R-GUN-01/R-GUN-02: an enemy conveyor in front is the target; can_fire False on the barrier behind")
+    c.has(r"^LS r=\d+ A gunner\(1,4\) fire \(3,4\) -> GameError\(Cannot fire\) ammo (\d+)->\1; after line .*\(3,4\)=empty bld\[barrier B hp30\]",
+          "R-GUN-01: fire past the enemy conveyor raises GameError, no ammo spent")
+    c.has(r"^LS r=\d+ A gunner\(1,4\) fire \(2,4\) -> ok ammo (\d+)->\d+; after line \(2,4\)=empty bld\[conveyor B hp13\] \| \(3,4\)=empty bld\[barrier B hp30\]",
+          "the gunner's own target takes 7")
+    hits = _hits(c)
+    c.ok(hits == {(2, 4): [-7]}, "R-GUN-02: replay damage only on (2,4), -7 (got %r)" % hits)
+    c.ok([(x, y) for _, x, y in _hits(c, "fire")] == [(2, 4)], "one gunner shot in the replay")
+
+
+def _ls_scale(c, team):
+    """{round: scale percent} from the LS core lines of team."""
+    out = {}
+    for ln in c.g.lines(r"^LS r=\d+ %s core scale=" % team):
+        m = re.match(r"^LS r=(\d+) %s core scale=([\d.]+) " % team, ln)
+        out[int(m.group(1))] = float(m.group(2))
+    return out
+
+
+def c_ls_scale(c):
+    """P36 (LS_PART=scale): A's cost scale when B destroys A's buildings (launcher by a sentinel, gunner and barrier by a
+    builder), against A's own destroy() of a gunner. Cores run first in a round, so a change in round r shows in r+1."""
+    _ls_common(c)
+    a, b = _ls_scale(c, "A"), _ls_scale(c, "B")
+    removes = [(e[0], e[4], e[5], e[6]) for e in c.g.events("remove") if e[3] == "A" and e[4] != "core"]
+    c.ok(sorted(removes) == [(17, "launcher", 7, 10), (22, "gunner", 5, 7), (31, "gunner", 7, 5), (50, "barrier", 7, 8)],
+         "A loses launcher (r17, B sentinel), own gunner (r22, destroy), gunner (r31) and barrier (r50, B builder) (got %r)" % removes)
+    c.has(r"^LS r=17 B sentinel\(10,10\) fire \(7,10\) launcher hp 12->GameError\(Entity out of vision range\)", "B's sentinel kills the launcher in r17")
+    c.has(r"^LS r=31 B builder attack \(7,5\) gunner hp 1->GameError\(Entity out of vision range\) tile_building=None", "B's builder kills the gunner in r31")
+    c.has(r"^LS r=50 B builder attack \(7,8\) barrier hp 2->GameError\(Entity out of vision range\) tile_building=None", "B's builder kills the barrier in r50")
+    c.has(r"^LS r=0 A core scale=100\.0 ", "R-SCALE-02: 100.0 before anything is built")
+    c.has(r"^LS r=22 A builder destroyed own \(5,7\): scale 161\.0->141\.0 ", "R-DES-01 control: own destroy of a gunner takes 20 off at once")
+    for r, kind, before, after in ((17, "launcher", 151.0, 141.0), (31, "gunner", 141.0, 121.0), (50, "barrier", 121.0, 120.0)):
+        c.ok(a.get(r) == before and a.get(r + 1) == after,
+             "R-SCALE-04: enemy kill of A's %s in r%d: A scale %r -> %r (got %r -> %r)" % (kind, r, before, after, a.get(r), a.get(r + 1)))
+        c.ok(b.get(r) == b.get(r + 1) == 145.0, "R-SCALE-04: B's scale unchanged by its kill of the %s (got %r -> %r)" % (kind, b.get(r), b.get(r + 1)))
+    c.has(r"^LS r=32 A core scale=121\.0 gunner_cost=24 barrier_cost=3 ", "R-SCALE-04: the costs follow (gunner 28 -> 24 after the gunner kill)")
+    c.ok(a.get(max(a)) == 120.0, "A ends at 120.0 (only its builder left)")
+
+
+def c_ls_vision(c):
+    """P37 (LS_PART=vision): the Core's vision radius is measured from its 2x2 footprint (any tile), not the anchor."""
+    _ls_common(c)
+    c.has(r"^LS r=0 A core vision_r2 36 nearby_tiles 65 ",
+          "R-CORE-12: get_nearby_tiles() has 65 tiles (footprint d2 <= 36; the anchor would give 48, the centre 56)")
+    want = "(5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted"
+    vis = c.g.lines(r"^LS r=\d+ A core vis ")
+    c.ok(vis and all((" vis %s |" % want) in ln for ln in vis),
+         "R-CORE-12: is_in_vision and get_nearby_tiles agree with the footprint on every round (%d lines)" % len(vis))
+    pos = {}
+    for ln in c.g.lines(r"^LS r=\d+ B builder end of turn at "):
+        m = re.match(r"^LS r=(\d+) B builder end of turn at \((\d+),(\d+)\)", ln)
+        pos[int(m.group(1))] = (int(m.group(2)), int(m.group(3)))
+    seen = {}
+    for ln in vis:
+        r = int(re.match(r"^LS r=(\d+) ", ln).group(1))
+        p = pos.get(r - 1)
+        if p is None:
+            continue
+        listed = ("builder_bot:B:(%d,%d)" % p) in ln
+        gerr = "GameError(Entity out of vision range)" in ln
+        seen.setdefault(p, []).append((listed, gerr))
+    c.ok(len(seen.get((8, 2), [])) >= 6 and all(l for l, _ in seen[(8, 2)]),
+         "R-CORE-12: the enemy builder on (8,2) (footprint d2 36, anchor 50) is in get_nearby_entities every round (got %r)" % seen.get((8, 2)))
+    c.ok(len(seen.get((9, 2), [])) >= 6 and not any(l for l, _ in seen[(9, 2)]),
+         "R-CORE-12: on (9,2) (footprint d2 49) it is not listed (got %r)" % seen.get((9, 2)))
+    c.ok(any(g for _, g in seen.get((9, 2), [])), "R-CORE-12: get_hp of its known id raises out of vision while it stands on (9,2)")
+    c.ok(seen.get((6, 5)) and all(l for l, _ in seen[(6, 5)]), "R-CORE-12: on (6,5) (footprint d2 25, anchor 41) it is listed")
+    c.has(r"^LS r=\d+ A core vis .* known id\d+ hp=40 pos=\(8,2\)$", "R-CORE-12: get_hp reads 40 while it stands on (8,2)")
+    for f, n in (("get_nearby_entities", 1), ("get_nearby_tiles", 65)):
+        c.has(r"^LS r=0 A core %s\(36\) -> %d ids/tiles$" % (f, n), "R-VIS-03: %s(36) (= vision r2) works" % f)
+        for d in (37, 400):
+            c.has(r"^LS r=0 A core %s\(%d\) -> GameError\(dist_sq exceeds vision radius\)$" % (f, d),
+                  "R-VIS-03: %s(%d) raises GameError" % (f, d))
 
 
 def load_probes():

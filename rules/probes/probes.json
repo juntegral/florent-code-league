@@ -32,5 +32,9 @@
   {"id": "P31", "a": "v3_heal", "b": "v3_heal", "map": "dev_open12", "seed": 1, "check": "c_heal", "covers": ["R-HEAL-01", "R-ATK-01"]},
   {"id": "D1-01", "a": "d1", "b": "d1", "map": "dev_open12", "seed": 1, "check": "c_d1", "covers": ["R-SPK-04", "R-BAR-01", "R-SPAWN-01", "R-SPK-01", "R-SPK-03", "R-ATK-02"]},
   {"id": "P32", "a": "bots/_probe/enemy_core_hp.py", "b": "bots/_probe/enemy_core_hp.py", "map": "dev_open12", "seed": 1, "env": {"ECH_PART": "read"}, "check": "c_ec_read", "covers": ["R-CORE-10", "R-CORE-11", "R-VIS-02", "R-CORE-07", "R-HEAL-03", "R-ATK-03"]},
-  {"id": "P33", "a": "bots/_probe/enemy_core_hp.py", "b": "bots/_probe/enemy_core_hp.py", "map": "dev_open12", "seed": 1, "env": {"ECH_PART": "heal"}, "check": "c_ec_heal", "covers": ["R-CORE-11", "R-HEAL-02", "R-CORE-07", "R-HEAL-01", "R-CORE-10", "R-HEAL-03"]}
+  {"id": "P33", "a": "bots/_probe/enemy_core_hp.py", "b": "bots/_probe/enemy_core_hp.py", "map": "dev_open12", "seed": 1, "env": {"ECH_PART": "heal"}, "check": "c_ec_heal", "covers": ["R-CORE-11", "R-HEAL-02", "R-CORE-07", "R-HEAL-01", "R-CORE-10", "R-HEAL-03"]},
+  {"id": "P34", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "sen"}, "check": "c_ls_sen", "covers": ["R-SEN-03", "R-SEN-01", "R-VIS-01"]},
+  {"id": "P35", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "gun"}, "check": "c_ls_gun", "covers": ["R-GUN-02", "R-GUN-01"]},
+  {"id": "P36", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "scale"}, "check": "c_ls_scale", "covers": ["R-SCALE-04", "R-DES-01", "R-SCALE-02"]},
+  {"id": "P37", "a": "bots/_probe/los_scale_vision.py", "b": "bots/_probe/los_scale_vision.py", "map": "los16x12", "seed": 1, "env": {"LS_PART": "vision"}, "check": "c_ls_vision", "covers": ["R-CORE-12", "R-VIS-03", "R-VIS-02"]}
 ]

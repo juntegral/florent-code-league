@@ -1,0 +1,516 @@
+# P34-P37 (rules/probes/probes.json): bots/_probe/los_scale_vision.py vs itself on rules/probes/maps/los16x12.map26, seed 1, LS_PART=sen/gun/scale/vision. 2026-11-22, local fcode.
+# map: rules/probes/src/mk_los16.py picture, converted by the official map editor (tools/mapgen/conv.js); sha256 021e22037e1827f17fe12a46ee0e4462b8d0d7c94e0935227862c7a412444c02
+# 1) the register check
+$ python3 -I -B rules/run_probes.py -j 2 P34 P35 P36 P37
+fcode: fcode, version 2.6.0
+PASS P34 [R-SEN-03 R-SEN-01 R-VIS-01]  (12 expectations)
+PASS P35 [R-GUN-02 R-GUN-01]  (10 expectations)
+PASS P36 [R-SCALE-04 R-DES-01 R-SCALE-02]  (17 expectations)
+PASS P37 [R-CORE-12 R-VIS-03 R-VIS-02]  (16 expectations)
+games: 4  pass: 4  fail: 0
+
+# 2) the game's LS lines (stderr), LS_PART=sen
+$ LS_PART=sen .venv/bin/fcode run bots/_probe/los_scale_vision.py bots/_probe/los_scale_vision.py rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "sen.replay26", "winner": "B", "turns": 29, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 351, "a_titanium_collected": 0, "b_titanium": 528, "b_titanium_collected": 0, "a_units": 4, "a_buildings": 3, "b_units": 1, "b_buildings": 5}
+LS r=0 A core spawned id 906681840 at (3,3) scale=120.0
+LS r=0 B core spawned id 185254775 at (12,3) scale=120.0
+LS r=1 A builder first run id 906681840 at (3,3)
+LS r=1 A builder built harvester id 370780532 at (3,2): scale 120.0->125.0
+LS r=1 B builder first run id 185254775 at (12,3)
+LS r=2 A core convert voltium 10 ammo 0->20
+LS r=5 A builder built harvester id 153334590 at (3,1): scale 125.0->130.0
+LS r=6 A core convert voltium 20 ammo 20->60
+LS r=10 A core convert voltium 20 ammo 60->100
+LS r=11 B builder built barrier id 889640730 at (4,6): scale 120.0->121.0
+LS r=13 A builder built sentinel id 973993395 at (1,6): scale 130.0->150.0
+LS r=14 A core convert voltium 20 ammo 100->140
+LS r=14 A sentinel(1,6) first run id 973993395 dir east vision_r2 32 attackable [(2, 6), (3, 6), (4, 6), (5, 6), (6, 6)]
+LS r=14 A sentinel(1,6) ammo=140 can_act=True can_fire (2,6):True (3,6):True (4,6):True (5,6):True (6,6):True line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp30] | (5,6)=empty | (6,6)=empty
+LS r=14 A sentinel(1,6) fire (4,6) -> ok ammo 140->130; after line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp12] | (5,6)=empty | (6,6)=empty
+LS r=15 B builder built conveyor id 553163684 at (3,8): scale 121.0->122.0
+LS r=15 A sentinel(1,6) ammo=130 can_act=False can_fire (2,6):False (3,6):False (4,6):False (5,6):False (6,6):False line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp12] | (5,6)=empty | (6,6)=empty
+LS r=16 A builder built sentinel id 545313927 at (1,8): scale 150.0->170.0
+LS r=16 A sentinel(1,6) ammo=130 can_act=True can_fire (2,6):True (3,6):True (4,6):True (5,6):True (6,6):True line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp12] | (5,6)=empty | (6,6)=empty
+LS r=16 A sentinel(1,6) fire (3,6) -> ok ammo 130->120; after line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp12] | (5,6)=empty | (6,6)=empty
+LS r=17 B builder built barrier id 813980798 at (4,8): scale 122.0->123.0
+LS r=17 A sentinel(1,6) next round line (2,6)=empty | (3,6)=wall | (4,6)=empty bld[barrier B hp12] | (5,6)=empty | (6,6)=empty
+LS r=17 A sentinel(1,8) first run id 545313927 dir east vision_r2 32 attackable [(2, 8), (3, 8), (4, 8), (5, 8), (6, 8)]
+LS r=18 A core convert voltium 20 ammo 120->160
+LS r=18 A builder built conveyor id 785207671 at (2,8): scale 170.0->171.0
+LS r=18 A sentinel(1,8) ammo=160 can_act=True can_fire (2,8):True (3,8):True (4,8):True (5,8):True (6,8):True line (2,8)=empty bld[conveyor A hp20] | (3,8)=empty bld[conveyor B hp20] | (4,8)=empty bld[barrier B hp30] | (5,8)=empty | (6,8)=empty
+LS r=18 A sentinel(1,8) fire (4,8) -> ok ammo 160->150; after line (2,8)=empty bld[conveyor A hp20] | (3,8)=empty bld[conveyor B hp20] | (4,8)=empty bld[barrier B hp12] | (5,8)=empty | (6,8)=empty
+LS r=19 A sentinel(1,8) next round line (2,8)=empty bld[conveyor A hp20] bot[A hp40] | (3,8)=empty bld[conveyor B hp20] | (4,8)=empty bld[barrier B hp12] | (5,8)=empty bot[B hp40] | (6,8)=empty
+LS r=22 A core convert voltium 20 ammo 150->190
+LS r=23 A builder built sentinel id 59008315 at (1,11): scale 171.0->191.0
+LS r=23 B builder built barrier id 475495688 at (4,11): scale 123.0->124.0
+LS r=24 A sentinel(1,11) first run id 59008315 dir east vision_r2 32 attackable [(2, 11), (3, 11), (4, 11), (5, 11), (6, 11)]
+LS r=24 A sentinel(1,11) ammo=190 can_act=True can_fire (2,11):True (3,11):True (4,11):True (5,11):True (6,11):True line (2,11)=wall | (3,11)=wall | (4,11)=empty bld[barrier B hp30] | (5,11)=empty | (6,11)=empty
+LS r=24 A sentinel(1,11) fire (4,11) -> ok ammo 190->180; after line (2,11)=wall | (3,11)=wall | (4,11)=empty bld[barrier B hp12] | (5,11)=empty | (6,11)=empty
+LS r=25 A sentinel(1,11) next round line (2,11)=wall | (3,11)=wall | (4,11)=empty bld[barrier B hp12] | (5,11)=empty | (6,11)=empty
+LS r=26 A core convert voltium 20 ammo 180->220
+LS r=28 A core resign at r28
+
+# 3) the game's LS lines (stderr), LS_PART=gun
+$ LS_PART=gun .venv/bin/fcode run bots/_probe/los_scale_vision.py bots/_probe/los_scale_vision.py rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "gun.replay26", "winner": "B", "turns": 33, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 445, "a_titanium_collected": 0, "b_titanium": 541, "b_titanium_collected": 0, "a_units": 3, "a_buildings": 2, "b_units": 1, "b_buildings": 4}
+LS r=0 A core spawned id 906681840 at (3,3) scale=120.0
+LS r=0 B core spawned id 185254775 at (12,3) scale=120.0
+LS r=1 A builder first run id 906681840 at (3,3)
+LS r=1 A builder built harvester id 370780532 at (3,2): scale 120.0->125.0
+LS r=1 B builder first run id 185254775 at (12,3)
+LS r=2 A core convert voltium 10 ammo 0->20
+LS r=5 A builder built harvester id 153334590 at (3,1): scale 125.0->130.0
+LS r=6 A core convert voltium 20 ammo 20->60
+LS r=10 A core convert voltium 20 ammo 60->100
+LS r=14 A core convert voltium 20 ammo 100->140
+LS r=15 B builder built barrier id 53080087 at (4,10): scale 120.0->121.0
+LS r=17 A builder built gunner id 393417386 at (1,10): scale 130.0->150.0
+LS r=18 A core convert voltium 20 ammo 140->180
+LS r=18 A gunner(1,10) first run id 393417386 dir east vision_r2 13 attackable [(2, 10), (3, 10), (4, 10)]
+LS r=18 A gunner(1,10) ammo=180 can_act=True can_fire (2,10):False (3,10):False (4,10):False gunner_target=None line (2,10)=empty | (3,10)=wall | (4,10)=empty bld[barrier B hp30]
+LS r=18 A gunner(1,10) fire (4,10) -> GameError(Cannot fire) ammo 180->180; after line (2,10)=empty | (3,10)=wall | (4,10)=empty bld[barrier B hp30]
+LS r=19 A gunner(1,10) next round line (2,10)=empty | (3,10)=wall | (4,10)=empty bld[barrier B hp30]
+LS r=22 A core convert voltium 20 ammo 180->220
+LS r=24 A builder built gunner id 180300737 at (1,4): scale 150.0->170.0
+LS r=24 B builder built conveyor id 785207671 at (2,4): scale 121.0->122.0
+LS r=25 A gunner(1,4) first run id 180300737 dir east vision_r2 13 attackable [(2, 4), (3, 4), (4, 4)]
+LS r=26 A core convert voltium 20 ammo 220->260
+LS r=26 B builder built barrier id 59008315 at (3,4): scale 122.0->123.0
+LS r=27 A gunner(1,4) ammo=260 can_act=True can_fire (2,4):True (3,4):False (4,4):False gunner_target=(2,4) line (2,4)=empty bld[conveyor B hp20] | (3,4)=empty bld[barrier B hp30] | (4,4)=empty
+LS r=27 A gunner(1,4) fire (3,4) -> GameError(Cannot fire) ammo 260->260; after line (2,4)=empty bld[conveyor B hp20] | (3,4)=empty bld[barrier B hp30] | (4,4)=empty
+LS r=28 A gunner(1,4) ammo=260 can_act=True can_fire (2,4):True (3,4):False (4,4):False gunner_target=(2,4) line (2,4)=empty bld[conveyor B hp20] | (3,4)=empty bld[barrier B hp30] | (4,4)=empty
+LS r=28 A gunner(1,4) fire (2,4) -> ok ammo 260->256; after line (2,4)=empty bld[conveyor B hp13] | (3,4)=empty bld[barrier B hp30] | (4,4)=empty
+LS r=29 A gunner(1,4) next round line (2,4)=empty bld[conveyor B hp13] | (3,4)=empty bld[barrier B hp30] | (4,4)=empty
+LS r=30 A core convert voltium 20 ammo 256->296
+LS r=32 A core resign at r32
+
+# 4) the game's LS lines (stderr), LS_PART=scale
+$ LS_PART=scale .venv/bin/fcode run bots/_probe/los_scale_vision.py bots/_probe/los_scale_vision.py rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "scale.replay26", "winner": "B", "turns": 56, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 526, "a_titanium_collected": 0, "b_titanium": 493, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 0, "b_units": 2, "b_buildings": 2}
+LS r=0 A core scale=100.0 gunner_cost=20 barrier_cost=3 units=1
+LS r=0 A core spawned id 906681840 at (3,3) scale=120.0
+LS r=0 B core scale=100.0 gunner_cost=20 barrier_cost=3 units=1
+LS r=0 B core spawned id 185254775 at (12,3) scale=120.0
+LS r=1 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=1 B core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=1 A builder first run id 906681840 at (3,3)
+LS r=1 B builder first run id 185254775 at (12,3)
+LS r=1 B builder built harvester id 370780532 at (12,2): scale 120.0->125.0
+LS r=2 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=2 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=2 B core convert voltium 10 ammo 0->20
+LS r=3 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=3 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=4 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=4 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=5 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=5 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=6 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=6 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=6 B core convert voltium 10 ammo 20->40
+LS r=6 A builder built gunner id 439589518 at (7,5): scale 120.0->140.0
+LS r=7 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=7 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=7 A gunner(7,5) first run id 439589518 dir north vision_r2 13 attackable [(7, 2), (7, 3), (7, 4)]
+LS r=8 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=8 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=9 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=9 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=10 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=10 B core scale=125.0 gunner_cost=25 barrier_cost=3 units=2
+LS r=10 B core convert voltium 10 ammo 40->60
+LS r=10 B builder built sentinel id 298345439 at (10,10): scale 125.0->145.0
+LS r=11 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=11 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=11 B sentinel(10,10) first run id 298345439 dir west vision_r2 32 attackable [(5, 10), (6, 10), (7, 10), (8, 10), (9, 10)]
+LS r=12 A core scale=140.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=12 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=12 A builder built barrier id 967916171 at (7,8): scale 140.0->141.0
+LS r=13 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=13 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=14 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=14 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=14 B core convert voltium 10 ammo 60->80
+LS r=15 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=15 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=15 A builder built launcher id 973993395 at (7,10): scale 141.0->151.0
+LS r=15 B sentinel(10,10) fire (7,10) launcher hp 30->12 -> ok ammo 80->70 own_scale=145.0
+LS r=16 A core scale=151.0 gunner_cost=30 barrier_cost=4 units=4
+LS r=16 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=17 A core scale=151.0 gunner_cost=30 barrier_cost=4 units=4
+LS r=17 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=17 B sentinel(10,10) fire (7,10) launcher hp 12->GameError(Entity out of vision range) -> ok ammo 70->60 own_scale=145.0
+LS r=18 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=18 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=18 B core convert voltium 10 ammo 60->80
+LS r=19 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=19 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=19 B builder attack (7,5) gunner hp 25->23 tile_building=439589518 Ti 449->447 own_scale=145.0
+LS r=20 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=20 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=20 B builder attack (7,5) gunner hp 23->21 tile_building=439589518 Ti 457->455 own_scale=145.0
+LS r=21 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=21 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=21 A builder built gunner id 393417386 at (5,7): scale 141.0->161.0
+LS r=21 B builder attack (7,5) gunner hp 21->19 tile_building=439589518 Ti 455->453 own_scale=145.0
+LS r=22 A core scale=161.0 gunner_cost=32 barrier_cost=4 units=4
+LS r=22 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=22 B core convert voltium 10 ammo 80->100
+LS r=22 A builder destroyed own (5,7): scale 161.0->141.0 gunner_cost=28
+LS r=22 B builder attack (7,5) gunner hp 19->17 tile_building=439589518 Ti 453->451 own_scale=145.0
+LS r=23 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=23 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=23 B builder attack (7,5) gunner hp 17->15 tile_building=439589518 Ti 451->449 own_scale=145.0
+LS r=24 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=24 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=24 B builder attack (7,5) gunner hp 15->13 tile_building=439589518 Ti 459->457 own_scale=145.0
+LS r=25 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=25 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=25 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=25 B builder attack (7,5) gunner hp 13->11 tile_building=439589518 Ti 457->455 own_scale=145.0
+LS r=26 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=26 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=26 B core convert voltium 10 ammo 100->120
+LS r=26 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=26 B builder attack (7,5) gunner hp 11->9 tile_building=439589518 Ti 455->453 own_scale=145.0
+LS r=27 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=27 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=27 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=27 B builder attack (7,5) gunner hp 9->7 tile_building=439589518 Ti 453->451 own_scale=145.0
+LS r=28 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=28 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=28 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=28 B builder attack (7,5) gunner hp 7->5 tile_building=439589518 Ti 461->459 own_scale=145.0
+LS r=29 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=29 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=29 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=29 B builder attack (7,5) gunner hp 5->3 tile_building=439589518 Ti 459->457 own_scale=145.0
+LS r=30 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=30 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=30 B core convert voltium 10 ammo 120->140
+LS r=30 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=30 B builder attack (7,5) gunner hp 3->1 tile_building=439589518 Ti 457->455 own_scale=145.0
+LS r=31 A core scale=141.0 gunner_cost=28 barrier_cost=4 units=3
+LS r=31 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=31 A builder watch (7,5)=gunner (7,8)=barrier (7,10)=None scale=141.0
+LS r=31 B builder attack (7,5) gunner hp 1->GameError(Entity out of vision range) tile_building=None Ti 455->453 own_scale=145.0
+LS r=32 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=32 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=32 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=32 B builder target (7,5) gone; scale=145.0
+LS r=33 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=33 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=33 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=34 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=34 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=34 B core convert voltium 10 ammo 140->160
+LS r=34 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=35 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=35 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=35 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=36 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=36 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=36 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=36 B builder attack (7,8) barrier hp 30->28 tile_building=967916171 Ti 473->471 own_scale=145.0
+LS r=37 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=37 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=37 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=37 B builder attack (7,8) barrier hp 28->26 tile_building=967916171 Ti 471->469 own_scale=145.0
+LS r=38 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=38 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=38 B core convert voltium 10 ammo 160->180
+LS r=38 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=38 B builder attack (7,8) barrier hp 26->24 tile_building=967916171 Ti 469->467 own_scale=145.0
+LS r=39 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=39 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=39 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=39 B builder attack (7,8) barrier hp 24->22 tile_building=967916171 Ti 467->465 own_scale=145.0
+LS r=40 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=40 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=40 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=40 B builder attack (7,8) barrier hp 22->20 tile_building=967916171 Ti 475->473 own_scale=145.0
+LS r=41 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=41 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=41 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=41 B builder attack (7,8) barrier hp 20->18 tile_building=967916171 Ti 473->471 own_scale=145.0
+LS r=42 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=42 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=42 B core convert voltium 10 ammo 180->200
+LS r=42 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=42 B builder attack (7,8) barrier hp 18->16 tile_building=967916171 Ti 471->469 own_scale=145.0
+LS r=43 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=43 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=43 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=43 B builder attack (7,8) barrier hp 16->14 tile_building=967916171 Ti 469->467 own_scale=145.0
+LS r=44 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=44 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=44 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=44 B builder attack (7,8) barrier hp 14->12 tile_building=967916171 Ti 477->475 own_scale=145.0
+LS r=45 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=45 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=45 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=45 B builder attack (7,8) barrier hp 12->10 tile_building=967916171 Ti 475->473 own_scale=145.0
+LS r=46 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=46 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=46 B core convert voltium 10 ammo 200->220
+LS r=46 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=46 B builder attack (7,8) barrier hp 10->8 tile_building=967916171 Ti 473->471 own_scale=145.0
+LS r=47 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=47 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=47 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=47 B builder attack (7,8) barrier hp 8->6 tile_building=967916171 Ti 471->469 own_scale=145.0
+LS r=48 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=48 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=48 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=48 B builder attack (7,8) barrier hp 6->4 tile_building=967916171 Ti 479->477 own_scale=145.0
+LS r=49 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=49 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=49 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=49 B builder attack (7,8) barrier hp 4->2 tile_building=967916171 Ti 477->475 own_scale=145.0
+LS r=50 A core scale=121.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=50 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=50 B core convert voltium 10 ammo 220->240
+LS r=50 A builder watch (7,5)=None (7,8)=barrier (7,10)=None scale=121.0
+LS r=50 B builder attack (7,8) barrier hp 2->GameError(Entity out of vision range) tile_building=None Ti 475->473 own_scale=145.0
+LS r=51 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=51 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=51 A builder watch (7,5)=None (7,8)=None (7,10)=None scale=120.0
+LS r=51 B builder target (7,8) gone; scale=145.0
+LS r=52 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=52 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=52 A builder watch (7,5)=None (7,8)=None (7,10)=None scale=120.0
+LS r=53 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=53 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=53 A builder watch (7,5)=None (7,8)=None (7,10)=None scale=120.0
+LS r=54 A core scale=120.0 gunner_cost=24 barrier_cost=3 units=2
+LS r=54 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=54 B core convert voltium 10 ammo 240->260
+LS r=54 A builder watch (7,5)=None (7,8)=None (7,10)=None scale=120.0
+LS r=55 A core resign at r55
+LS r=55 B core scale=145.0 gunner_cost=29 barrier_cost=4 units=3
+LS r=55 A builder watch (7,5)=None (7,8)=None (7,10)=None scale=120.0
+
+# 5) the game's LS lines (stderr), LS_PART=vision
+$ LS_PART=vision .venv/bin/fcode run bots/_probe/los_scale_vision.py bots/_probe/los_scale_vision.py rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "vision.replay26", "winner": "B", "turns": 71, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 670, "a_titanium_collected": 0, "b_titanium": 640, "b_titanium_collected": 0, "a_units": 0, "a_buildings": 0, "b_units": 1, "b_buildings": 1}
+LS r=0 A core vision_r2 36 nearby_tiles 65 first [(0, 0), (0, 1), (0, 2)] last [(7, 5), (8, 1), (8, 2)]
+LS r=0 A core get_nearby_entities(36) -> 1 ids/tiles
+LS r=0 A core get_nearby_entities(37) -> GameError(dist_sq exceeds vision radius)
+LS r=0 A core get_nearby_entities(400) -> GameError(dist_sq exceeds vision radius)
+LS r=0 A core get_nearby_tiles(36) -> 65 ids/tiles
+LS r=0 A core get_nearby_tiles(37) -> GameError(dist_sq exceeds vision radius)
+LS r=0 A core get_nearby_tiles(400) -> GameError(dist_sq exceeds vision radius)
+LS r=0 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=0 B core spawned id 906681840 at (12,3) scale=120.0
+LS r=1 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=1 B builder first run id 906681840 at (12,3)
+LS r=1 B builder at (12,3) step 0
+LS r=1 B builder end of turn at (12,2)
+LS r=2 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=2 B builder at (12,2) step 0
+LS r=2 B builder end of turn at (11,2)
+LS r=3 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=3 B builder at (11,2) step 0
+LS r=3 B builder end of turn at (10,2)
+LS r=4 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=4 B builder at (10,2) step 0
+LS r=4 B builder end of turn at (9,2)
+LS r=5 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=5 B builder at (9,2) step 0
+LS r=5 B builder end of turn at (9,2)
+LS r=6 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=6 B builder at (9,2) step 0
+LS r=6 B builder end of turn at (9,2)
+LS r=7 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=7 B builder at (9,2) step 0
+LS r=7 B builder end of turn at (9,2)
+LS r=8 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known -
+LS r=8 B builder at (9,2) step 1
+LS r=8 B builder end of turn at (8,2)
+LS r=9 A core learned enemy builder id 906681840
+LS r=9 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=9 B builder at (8,2) step 1
+LS r=9 B builder end of turn at (8,2)
+LS r=10 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=10 B builder at (8,2) step 1
+LS r=10 B builder end of turn at (8,2)
+LS r=11 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=11 B builder at (8,2) step 1
+LS r=11 B builder end of turn at (8,2)
+LS r=12 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=12 B builder at (8,2) step 2
+LS r=12 B builder end of turn at (7,2)
+LS r=13 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,2)] | known id906681840 hp=40 pos=(7,2)
+LS r=13 B builder at (7,2) step 2
+LS r=13 B builder end of turn at (7,2)
+LS r=14 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,2)] | known id906681840 hp=40 pos=(7,2)
+LS r=14 B builder at (7,2) step 2
+LS r=14 B builder end of turn at (7,2)
+LS r=15 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,2)] | known id906681840 hp=40 pos=(7,2)
+LS r=15 B builder at (7,2) step 2
+LS r=15 B builder end of turn at (7,2)
+LS r=16 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,2)] | known id906681840 hp=40 pos=(7,2)
+LS r=16 B builder at (7,2) step 3
+LS r=16 B builder end of turn at (6,2)
+LS r=17 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,2)] | known id906681840 hp=40 pos=(6,2)
+LS r=17 B builder at (6,2) step 3
+LS r=17 B builder end of turn at (5,2)
+LS r=18 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(5,2)] | known id906681840 hp=40 pos=(5,2)
+LS r=18 B builder at (5,2) step 3
+LS r=18 B builder end of turn at (5,2)
+LS r=19 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(5,2)] | known id906681840 hp=40 pos=(5,2)
+LS r=19 B builder at (5,2) step 3
+LS r=19 B builder end of turn at (5,2)
+LS r=20 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(5,2)] | known id906681840 hp=40 pos=(5,2)
+LS r=20 B builder at (5,2) step 3
+LS r=20 B builder end of turn at (5,2)
+LS r=21 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(5,2)] | known id906681840 hp=40 pos=(5,2)
+LS r=21 B builder at (5,2) step 4
+LS r=21 B builder end of turn at (6,2)
+LS r=22 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,2)] | known id906681840 hp=40 pos=(6,2)
+LS r=22 B builder at (6,2) step 4
+LS r=22 B builder end of turn at (7,2)
+LS r=23 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,2)] | known id906681840 hp=40 pos=(7,2)
+LS r=23 B builder at (7,2) step 4
+LS r=23 B builder end of turn at (8,2)
+LS r=24 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=24 B builder at (8,2) step 4
+LS r=24 B builder end of turn at (8,2)
+LS r=25 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=25 B builder at (8,2) step 4
+LS r=25 B builder end of turn at (8,2)
+LS r=26 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=26 B builder at (8,2) step 4
+LS r=26 B builder end of turn at (8,2)
+LS r=27 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(8,2)] | known id906681840 hp=40 pos=(8,2)
+LS r=27 B builder at (8,2) step 5
+LS r=27 B builder end of turn at (9,2)
+LS r=28 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=28 B builder at (9,2) step 5
+LS r=28 B builder end of turn at (9,2)
+LS r=29 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=29 B builder at (9,2) step 5
+LS r=29 B builder end of turn at (9,2)
+LS r=30 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=30 B builder at (9,2) step 5
+LS r=30 B builder end of turn at (9,2)
+LS r=31 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=31 B builder at (9,2) step 6
+LS r=31 B builder end of turn at (9,3)
+LS r=32 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=32 B builder at (9,3) step 6
+LS r=32 B builder end of turn at (9,4)
+LS r=33 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=33 B builder at (9,4) step 6
+LS r=33 B builder end of turn at (9,5)
+LS r=34 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=34 B builder at (9,5) step 6
+LS r=34 B builder end of turn at (8,5)
+LS r=35 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1)] | known id906681840 GameError(Entity out of vision range)
+LS r=35 B builder at (8,5) step 6
+LS r=35 B builder end of turn at (7,5)
+LS r=36 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(7,5)] | known id906681840 hp=40 pos=(7,5)
+LS r=36 B builder at (7,5) step 6
+LS r=36 B builder end of turn at (6,5)
+LS r=37 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=37 B builder at (6,5) step 6
+LS r=37 B builder end of turn at (6,5)
+LS r=38 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=38 B builder at (6,5) step 6
+LS r=38 B builder end of turn at (6,5)
+LS r=39 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=39 B builder at (6,5) step 6
+LS r=39 B builder end of turn at (6,5)
+LS r=40 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=40 B builder at (6,5) step 7
+LS r=40 B builder end of turn at (6,5)
+LS r=41 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=41 B builder at (6,5) step 7
+LS r=41 B builder end of turn at (6,5)
+LS r=42 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=42 B builder at (6,5) step 7
+LS r=42 B builder end of turn at (6,5)
+LS r=43 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=43 B builder at (6,5) step 7
+LS r=43 B builder end of turn at (6,5)
+LS r=44 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=44 B builder at (6,5) step 7
+LS r=44 B builder end of turn at (6,5)
+LS r=45 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=45 B builder at (6,5) step 7
+LS r=45 B builder end of turn at (6,5)
+LS r=46 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=46 B builder at (6,5) step 7
+LS r=46 B builder end of turn at (6,5)
+LS r=47 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=47 B builder at (6,5) step 7
+LS r=47 B builder end of turn at (6,5)
+LS r=48 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=48 B builder at (6,5) step 7
+LS r=48 B builder end of turn at (6,5)
+LS r=49 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=49 B builder at (6,5) step 7
+LS r=49 B builder end of turn at (6,5)
+LS r=50 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=50 B builder at (6,5) step 7
+LS r=50 B builder end of turn at (6,5)
+LS r=51 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=51 B builder at (6,5) step 7
+LS r=51 B builder end of turn at (6,5)
+LS r=52 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=52 B builder at (6,5) step 7
+LS r=52 B builder end of turn at (6,5)
+LS r=53 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=53 B builder at (6,5) step 7
+LS r=53 B builder end of turn at (6,5)
+LS r=54 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=54 B builder at (6,5) step 7
+LS r=54 B builder end of turn at (6,5)
+LS r=55 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=55 B builder at (6,5) step 7
+LS r=55 B builder end of turn at (6,5)
+LS r=56 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=56 B builder at (6,5) step 7
+LS r=56 B builder end of turn at (6,5)
+LS r=57 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=57 B builder at (6,5) step 7
+LS r=57 B builder end of turn at (6,5)
+LS r=58 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=58 B builder at (6,5) step 7
+LS r=58 B builder end of turn at (6,5)
+LS r=59 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=59 B builder at (6,5) step 7
+LS r=59 B builder end of turn at (6,5)
+LS r=60 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=60 B builder at (6,5) step 7
+LS r=60 B builder end of turn at (6,5)
+LS r=61 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=61 B builder at (6,5) step 7
+LS r=61 B builder end of turn at (6,5)
+LS r=62 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=62 B builder at (6,5) step 7
+LS r=62 B builder end of turn at (6,5)
+LS r=63 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=63 B builder at (6,5) step 7
+LS r=63 B builder end of turn at (6,5)
+LS r=64 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=64 B builder at (6,5) step 7
+LS r=64 B builder end of turn at (6,5)
+LS r=65 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=65 B builder at (6,5) step 7
+LS r=65 B builder end of turn at (6,5)
+LS r=66 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=66 B builder at (6,5) step 7
+LS r=66 B builder end of turn at (6,5)
+LS r=67 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=67 B builder at (6,5) step 7
+LS r=67 B builder end of turn at (6,5)
+LS r=68 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=68 B builder at (6,5) step 7
+LS r=68 B builder end of turn at (6,5)
+LS r=69 A core vis (5,2):in/listed (7,2):in/listed (8,2):in/listed (9,2):out/unlisted (6,5):in/listed (1,8):in/listed (0,8):out/unlisted | nearby_entities [core:A:(1,1) builder_bot:B:(6,5)] | known id906681840 hp=40 pos=(6,5)
+LS r=69 B builder at (6,5) step 7
+LS r=69 B builder end of turn at (6,5)
+LS r=70 A core resign at r70
+LS r=70 B builder at (6,5) step 7
+LS r=70 B builder end of turn at (6,5)
