@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cost of one change by stage (docs/change-process.md stages 1-8), from ops/token_log.jsonl.
 
-  python3 -I ops/stage_costs.py [CHANGE]
+  python3 -I ops/stage_costs.py [LOOP or CHANGE]   (rows are grouped by "loop", else by "change")
 
 Rows with a "change" and a "stage" field are summed per change and stage. Only agent tokens are logged (the main
 session's own tokens are not measurable from here); the stage of the main session's own work is noted in the
@@ -23,8 +23,9 @@ def main():
     rows = [json.loads(x) for x in open(os.path.join(ROOT, "ops", "token_log.jsonl")) if x.strip()]
     by = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in rows:
-        if r.get("change") and r.get("stage"):
-            by[r["change"]][int(r["stage"])].append(r)
+        key = r.get("loop") or r.get("change")
+        if key and r.get("stage"):
+            by[key][int(r["stage"])].append(r)
     for ch in sorted(by):
         if want and ch != want:
             continue
