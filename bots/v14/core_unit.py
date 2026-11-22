@@ -476,6 +476,12 @@ class CoreUnit:
                 if typ == comms.R_DONE and (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                     self.volt_done.add((x, y))
                 e = self.ores.get((x, y))
+                if self.contest_on and typ == comms.R_DONE and e is not None and e.get("contest") == 2 and \
+                        (e["state"] != comms.ST_CLAIMED or e["asg"] != sender):
+                    # claim.contest: a resend of the first claimer's R_DONE (builders resend until they see the ore
+                    # closed, builder.effect) after the reopen; only the builder now holding the chain task closes it
+                    self.stats["contest_stale_done"] = self.stats.get("contest_stale_done", 0) + 1
+                    continue
                 if self.contest_on and typ == comms.R_DONE and e is not None and e.get("contest") == 1:
                     # claim.contest (13.2 O3): my harvester stands on the contested ore; reopen it once for its chain,
                     # now an ordinary entry (key0 order, the adjacent-ore wait applies again); its next R_DONE closes it

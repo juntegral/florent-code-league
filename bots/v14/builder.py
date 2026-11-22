@@ -916,6 +916,8 @@ class Builder:
                     self.finished.discard(i)
                     self.co_fin.discard(i)
                     self.queued.discard((comms.R_DONE, x, y))
+                    self.queue = [it for it in self.queue if not (it["typ"] == comms.R_DONE and it["x"] == x
+                                                                   and it["y"] == y)]
                     self.stats["contest_rechain"] = self.stats.get("contest_rechain", 0) + 1
                 if i in self.finished and i in self.av_fin and (self.av_fin[i] or i == self.avoid_exempt):
                     # chain.avoid: an ore I closed, seen closed on the board, is claimed for me again: the core reopened
