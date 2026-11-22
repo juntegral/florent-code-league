@@ -4,6 +4,8 @@ Rule facts relied on (rules/register.jsonl): a Sentinel hits only the tile it ta
 an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot only tiles that hold an enemy entity
 (turret.py); turrets damage our own buildings (R-TUR-01); attack lines reach 5 tiles straight and 4 diagonally
 (R-TUR-02); the core converts ammo at most once per turn, 2 ammo per Voltium (R-AMMO-01, doc:1713)."""
+import sys
+
 import comms
 import homestate
 
@@ -134,6 +136,26 @@ class StrikeCtl:
             # leave when the titanium for the salvo will be there on arrival (income: passive + measured entrances)
             if ct.get_global_resources() + (2.5 + rate) * self.travel(core) < self.need_ti(ct):
                 return
+            ck = self.cfg["gate"]["clock"]
+            rho = core.clock_rho() if ck else 0.0
+            if rho > 0:
+                # v13 gate.clock (docs/selection-argument-5.md 5.3 as amended in 13.2 O8, I7 H1/H6): their clock is my
+                # core HP / rho (net loss a round over alarm_hold, heals included); mine is the walk D (travel, the
+                # model of this gate) plus the rounds my sentinels need on a 500 HP core: guns of them, 18 every 2 rounds
+                # each (doc:1706), 500 / (18 * guns / 2) (guns 6: 9.3). Not leaving when mine is not shorter
+                d = self.travel(core)
+                ours = d + 500.0 / (18.0 * self.sc["guns"] / 2.0)
+                theirs = ct.get_hp() / rho
+                core.stats["clock_rho_max"] = max(core.stats.get("clock_rho_max", 0), round(rho, 2))
+                if ours >= theirs:
+                    core.stats["clock_hold"] = core.stats.get("clock_hold", 0) + 1
+                    if self.cfg["debug"]["log"]:
+                        print("V3CLOG r=%d clock hold hp=%d rho=%.2f D=%d ours=%.1f theirs=%.1f" %
+                              (r, ct.get_hp(), rho, d, ours, theirs), file=sys.stderr)
+                    return
+                if self.cfg["debug"]["log"]:
+                    print("V3CLOG r=%d clock pass hp=%d rho=%.2f D=%d ours=%.1f theirs=%.1f" %
+                          (r, ct.get_hp(), rho, d, ours, theirs), file=sys.stderr)
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
             r2 = pressed and self.cfg["gate"]["reserve2"]
@@ -148,9 +170,20 @@ class StrikeCtl:
                 # (HomeState.holders: the named responders and every reporter that has not let go), not only the
                 # responders the core named this round; the count rule is the same
                 stay = max(1, min(hs.g_need, sc["home_keep"]))
+                stay0 = stay
+                if rho > 0:
+                    stay = sc["home_keep"]      # gate.clock (5.3 item 3): the core is being hit: home_keep stay
                 hold = hs.holders(core) if r2 else hs.alerted
                 free = [n for n in cands if n not in hold]
                 k = min(sc["squad"], len(cands) - stay, len(free))
+                if rho > 0:
+                    k0 = min(sc["squad"], len(cands) - stay0, len(free))
+                    if k < 1 and k0 >= 1:
+                        core.stats["clock_keep_wait"] = core.stats.get("clock_keep_wait", 0) + 1
+                    elif k >= 1:
+                        core.stats["clock_keep"] = core.stats.get("clock_keep", 0) + 1
+                        if k < k0:
+                            core.stats["clock_shrunk"] = core.stats.get("clock_shrunk", 0) + 1
                 if k < 1:
                     hs.stats["reserve_wait"] = hs.stats.get("reserve_wait", 0) + 1
                     return
@@ -159,11 +192,25 @@ class StrikeCtl:
                 if r2:
                     hs.stats["r2_departs"] = hs.stats.get("r2_departs", 0) + 1
                     hs.stats["r2_held"] = hs.stats.get("r2_held", 0) + sum(1 for n in hold if n in workers)
+            elif rho > 0:
+                # gate.clock (5.3 item 3, 13.2 O8): leaving while the core is being hit keeps home_keep builders home
+                # (the number of the PRESSED branch); with too few the squad waits as that branch does
+                k = min(sc["squad"], len(cands) - sc["home_keep"])
+                k0 = min(sc["squad"], len(cands) - 1) if len(cands) >= 2 else 0
+                if k < 1:
+                    core.stats["clock_keep_wait"] = core.stats.get("clock_keep_wait", 0) + 1
+                    return
+                core.stats["clock_keep"] = core.stats.get("clock_keep", 0) + 1
+                if k < k0:
+                    core.stats["clock_shrunk"] = core.stats.get("clock_shrunk", 0) + 1
             else:
                 if len(cands) < 2:
                     return
                 k = min(sc["squad"], len(cands) - 1)       # keep at least one builder home
             self.squad = set(cands[:k])
+            if ck and self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d depart hp=%d rho=%.2f squad=%d cands=%d pressed=%d" %
+                      (r, ct.get_hp(), rho, k, len(cands), 1 if pressed else 0), file=sys.stderr)
             for n in self.squad:
                 core.release(n)
             self.arrived = set()

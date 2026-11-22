@@ -35,11 +35,14 @@ def switches(cfg):
     """The seven switches of docs/selection-argument-homecut.md section 7 by their names there (home.sense, line.heal,
     line.rebuild, line.duel, ring.hold, gate.reserve, gate.flow) as one flat view."""
     return {"sense": cfg["home"]["sense"], "heal": cfg["line"]["heal"], "rebuild": cfg["line"]["rebuild"],
-            "duel": cfg["line"]["duel"] or cfg["line"]["duel2"], "ring": cfg["ring"]["hold"] or cfg["ring"]["hold2"],
+            "duel": cfg["line"]["duel"] or cfg["line"]["duel2"] or cfg["line"]["duel3"] or cfg["ring"]["corners"],
+            "ring": cfg["ring"]["hold"] or cfg["ring"]["hold2"],
             "reserve": cfg["gate"]["reserve"], "flow": cfg["gate"]["flow"],
             # v12 (docs/selection-argument-3.md 5.4, 11): ring.hold2 and line.duel2 run the v10 paths ("ring", "duel")
             # with their own trigger and stop rules
-            "ring2": cfg["ring"]["hold2"], "duel2": cfg["line"]["duel2"]}
+            "ring2": cfg["ring"]["hold2"], "duel2": cfg["line"]["duel2"],
+            # v13 (docs/selection-argument-5.md 5.2, 13.2 O1-O2; docs/selection-argument-4.md 5.3 with 5.4 of argument 5)
+            "duel3": cfg["line"]["duel3"], "corners": cfg["ring"]["corners"]}
 
 
 def g_of(k):
@@ -129,6 +132,20 @@ class HomeState:
         self.duel_seen = {}
         self.duel_done = set()
         self.duel_alerted = set()    # every tile ever named in a duel alert (a refusal may come when it no longer is one)
+        # v13 line.duel3 (5.2 as amended in 13.2 O2): enemy spikes out of my vision that a builder saw touching a line of
+        # mine that was delivering (R_THREAT status R_THREAT_DUEL3): (x, y) -> reporter. Named as duel alerts (the
+        # reporter first) until a refusal ends them for the game (duel_done), the line.duel2 bookkeeping. They do not
+        # change cls (the class stays the state of the line the core sees).
+        self.d3on = bool(hc["duel3"])
+        self.d3 = {}
+        # v13 ring.corners (docs/selection-argument-4.md 5.3; trigger of docs/selection-argument-5.md 5.4): a duel on an
+        # enemy spike at d2 is named on a free corner tile of my ring beside it (the spot), once per corner and game; a
+        # refusal of a corner alert (every end of that duel) ends the corner and its enemy spike for the game
+        self.corners_on = bool(hc["corners"])
+        self.corner_tiles = [(self.cx - 1, self.cy - 1), (self.cx + 2, self.cy - 1), (self.cx - 1, self.cy + 2),
+                             (self.cx + 2, self.cy + 2)]
+        self.corner_done = set()
+        self.corner_for = {}         # corner (x, y) named -> the enemy spike (x, y) its duel is on
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -138,9 +155,22 @@ class HomeState:
     def remote_report(self, x, y, sender, status, r=0):
         if not self.on:
             return
+        if status == comms.R_THREAT_DUEL3:
+            if self.d3on and (x, y) not in self.duel_done and not self.in_core_vision(x, y):
+                if (x, y) not in self.d3:
+                    self.stats["d3_reports"] = self.stats.get("d3_reports", 0) + 1
+                self.d3.setdefault((x, y), sender)
+            return
         if status == comms.R_THREAT_REFUSE:
             self.refused.setdefault((x, y), set()).add(sender)
-            if self.duel2 and (x, y) in self.duel_alerted and (x, y) not in self.duel_done:
+            if self.corners_on and (x, y) in self.corner_for:
+                self.corner_done.add((x, y))
+                e = self.corner_for.pop((x, y))
+                if e not in self.duel_done:
+                    self.duel_done.add(e)
+                    self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
+                self.stats["corner_done"] = self.stats.get("corner_done", 0) + 1
+            if (self.duel2 or self.d3on) and (x, y) in self.duel_alerted and (x, y) not in self.duel_done:
                 # line.duel2 (5.4 item 3, "one duel per enemy spike and game"): any refusal of a duel alert ends that
                 # target for the game. Added after the scene games: a second builder re-dueled an enemy spike whose first
                 # duel spike was lost out of the core's sight (experiments/2026-11-21-v12-local/scene.txt, "AGAIN")
@@ -397,6 +427,44 @@ class HomeState:
                    cur[1] + (1 if d == Direction.SOUTH else -1 if d == Direction.NORTH else 0))
         return 1.0
 
+    def corner_spots(self, ct, mine_at):
+        """ring.corners: enemy spike at d2 (Chebyshev 2 from my 2x2 block, R-CORE-01) -> the free corner tile of my ring
+        beside it, not used before this game (corner_done), with no other live enemy spike in reach of it (n_e = 1, the
+        rule of line.duel2: argument 3 P18). A corner already named for a spike stays its spot. No corner: the spike
+        gets a plain duel alert (as without the switch)."""
+        es = [s for s in self.espikes]
+        allsp = set(es)
+        out = {}
+        for c, s in self.corner_for.items():
+            if s in allsp and s not in self.duel_done:
+                out[s] = c
+        used = set(out.values())
+        for s in es:
+            if s in out or s in self.duel_done:
+                continue
+            d = max(max(self.cx - s[0], 0, s[0] - (self.cx + 1)), max(self.cy - s[1], 0, s[1] - (self.cy + 1)))
+            if d != 2:
+                continue
+            for c in self.corner_tiles:
+                if c in self.corner_done or c in used or not cheb1(c, s):
+                    continue
+                x, y = c
+                if not (0 <= x < self.W and 0 <= y < self.H) or c in mine_at:
+                    continue
+                if any(cheb1(c, o) for o in allsp if o != s):
+                    continue            # n_e >= 2
+                P = Position(x, y)
+                try:
+                    if not (ct.is_in_vision(P) and ct.get_tile_env(P) == Environment.EMPTY and
+                            ct.get_tile_building_id(P) is None):
+                        continue
+                except Exception:
+                    continue
+                out[s] = c
+                used.add(c)
+                break
+        return out
+
     def make_alerts(self, core, ct, r, mine_at):
         al = []
         for xy, h in self.hits.items():
@@ -407,13 +475,30 @@ class HomeState:
             if xy not in self.hits:
                 al.append((-1.0, xy, "remote", 1))
         if self.duel:
+            cfor = {}
+            if self.corners_on:
+                cfor = self.corner_spots(ct, mine_at)
             for s in self.espikes:
                 if s in self.duel_done:
                     continue
+                w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
+                c = cfor.get(s)
+                if c is not None:
+                    # ring.corners: the alert names the corner tile (the builder reads the enemy spike beside it)
+                    if c not in self.corner_for:
+                        self.stats["corner_alerts"] = self.stats.get("corner_alerts", 0) + 1
+                    self.corner_for[c] = s
+                    al.append((-w, c, "corner", 1))
+                    continue
                 if self.duel2:
                     self.duel_alerted.add(s)
-                w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
                 al.append((-w, s, "duel", 1))
+            if self.d3on:
+                for s in [s for s in self.d3 if s in self.duel_done]:
+                    del self.d3[s]
+                for s in sorted(self.d3):
+                    self.duel_alerted.add(s)
+                    al.append((-1.0, s, "duel3", 1))      # the core does not see that line: weight 1
         if self.ring_on and self.ring_trig and self.free_entr:
             al.append((-100.0, self.free_entr[0], "ring", 1))
             if self.ring2:
@@ -434,6 +519,9 @@ class HomeState:
         for xy, kind, need in self.alerts:
             no = self.refused.get(xy, ())
             keep = [n for n in old.get(xy, []) if n in core.workers and n not in bad and n not in used and n not in no]
+            if kind == "duel3" and not keep:
+                s = self.d3.get(xy)
+                keep = [s] if s is not None and s in core.workers and s not in bad and s not in used and s not in no else []
             if kind == "remote":
                 s = self.remote.get(xy)
                 keep = [s] if s is not None and s in core.workers and s not in bad else []

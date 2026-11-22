@@ -85,6 +85,21 @@ def _friends_beside(b, ct, t):
     return n
 
 
+def _duel_pay(b, ct):
+    """A duel spike's titanium (line.duel2 / line.duel3 / ring.corners). v13 chain.duel_pay (docs/selection-argument-5.md
+    13.2 O7, E3: early, the investment comes first): below the departure stock a duel spike does not take the titanium
+    of the next harvester either (Ti >= spike cost + harvester cost, both at the engine's current prices)."""
+    cost = ct.get_spike_cost()
+    if not _pay_ok(b, ct, cost):
+        return False
+    if b.cfg["chain"]["duel_pay"]:
+        stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
+        if stock < b.cfg["strike"]["depart_volt"] and ct.get_global_resources() < cost + ct.get_harvester_cost():
+            _st(b)["ld_duel_pay_wait"] = _st(b).get("ld_duel_pay_wait", 0) + 1
+            return False
+    return True
+
+
 def _pay_ok(b, ct, cost):
     """A spike or a pre-emption conveyor is paid only if the salvo's titanium stays covered once the stock has reached
     the departure gate (the rule of spikes.forward: strike.need_ti)."""
@@ -147,7 +162,7 @@ def observe(b, ct, r):
             b.ld_refused.discard(T)          # the core names someone else for it: my refusal has been read
         elif T not in b.ld_refused:
             rel = b.ld_rel
-            guard = hc["duel2"] and b.ld is not None and b.ld.get("g") is not None and b.ld["T"] != T
+            guard = (hc["duel2"] or hc["duel3"]) and b.ld is not None and b.ld.get("g") is not None and b.ld["T"] != T
             if guard:
                 # v12 line.duel2 (5.4 items 2-3): the builder that placed a duel spike heals it until one of the duel's
                 # own ends (the spike clock, its spike or the enemy spike gone), each of which refuses the alert so the
@@ -162,6 +177,80 @@ def observe(b, ct, r):
         self_sense(b, ct, r)
     if hc["rebuild"]:
         reopen_check(b, ct, r)
+    if hc["duel3"]:
+        duel3_sense(b, ct, r)
+
+
+def _deliv_tiles(b, r):
+    """line.duel3: the tiles of my lines that deliver now: every harvester of mine that delivered (Builder.delivered)
+    and the conveyors from it to the core (my map)."""
+    mem = b.mem
+    W = b.W
+    conn = b.connected(r)
+    out = set()
+    for h in mem.harv:
+        if not b.delivered(h, r):
+            continue
+        out.add(h)
+        for v, d in mem.nbrs(h):
+            if v not in conn:
+                continue
+            j = v
+            for _ in range(64):
+                if j in out and j != v:
+                    break
+                out.add(j)
+                dd = mem.bdir[j] - 1
+                if dd < 0:
+                    break
+                nx = mem.step(j, dd)
+                if nx < 0 or not (mem.bkind[nx] == K_CONV and mem.bteam[nx] == 1):
+                    break
+                j = nx
+    return out
+
+
+def duel3_sense(b, ct, r):
+    """v13 line.duel3 (docs/selection-argument-5.md 5.2 as amended in 13.2 O1-O2): an enemy spike in my vision, out of the
+    core's vision, on the 8 neighbours of a tile of a line of mine that was delivering (at the last output-period check,
+    FLOW_WINDOW = 4 rounds, doc:1219) or of a tile my task has placed: tell the core once (R_THREAT status
+    R_THREAT_DUEL3). The core names a duel on it (line.duel2's rules, once per spike and game: HomeState.d3). Spikes
+    with a spike of mine beside them are left (spikes.my_spike_near: a duel is on or was)."""
+    if r % homestate.FLOW_WINDOW == 0:
+        b.ld_dtiles = _deliv_tiles(b, r)
+    mem = b.mem
+    W = b.W
+    tk = b.task
+    placed = tk.get("placed", ()) if tk is not None else ()
+    for s, (et, dr) in list(mem.eturrets.items()):
+        if et != EntityType.SPIKE or s in b.d3_sent:
+            continue
+        x = s % W
+        y = s // W
+        if _core_vision(b, x, y):
+            continue
+        P = Position(x, y)
+        try:
+            if not ct.is_in_vision(P):
+                continue
+        except Exception:
+            continue
+        via = None
+        for t in b.ld_dtiles:
+            if _cheb1(W, s, t):
+                via = ("deliv", t)
+                break
+        if via is None:
+            for t in placed:
+                if _cheb1(W, s, t) and mem.bteam[t] == 1:
+                    via = ("task", t)
+                    break
+        if via is None or spikes.my_spike_near(mem, s) is not None:
+            continue
+        b.d3_sent.add(s)
+        b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_DUEL3})
+        _st(b)["ld_duel3_report"] = _st(b).get("ld_duel3_report", 0) + 1
+        b.ev("ld duel3 report (%d,%d) via %s (%d,%d)" % (x, y, via[0], via[1] % W, via[1] // W))
 
 
 def self_sense(b, ct, r):
@@ -279,6 +368,8 @@ def respond(b, ct, r):
         return duel(b, ct, r) if hc["duel"] else _drop(b, r, "duel off")
     if ld.get("g") is not None:
         return duel(b, ct, r)
+    if hc["corners"] and _is_corner(b, T):
+        return corner(b, ct, r)
     if mem.bteam[T] == 1 and mem.bkind[T] in LINEK:
         if ld["was"] is None:
             ld["was"] = (mem.bkind[T], mem.bdir[T])
@@ -315,6 +406,31 @@ def respond(b, ct, r):
             return ring(b, ct, r, adj, entr)
         return _drop(b, r, "empty")
     return _drop(b, r, "occupied")
+
+
+def _is_corner(b, T):
+    c = b.core_xy()
+    if c is None:
+        return False
+    return (T % b.W, T // b.W) in ((c[0] - 1, c[1] - 1), (c[0] + 2, c[1] - 1), (c[0] - 1, c[1] + 2), (c[0] + 2, c[1] + 2))
+
+
+def corner(b, ct, r):
+    """v13 ring.corners (docs/selection-argument-4.md 5.3, trigger of docs/selection-argument-5.md 5.4): the core named a
+    corner tile of my ring; the duel's enemy spike is the one at d2 beside it, the spot is the corner itself, the rest is
+    line.duel2's (n_e = 1, heal from outside reach, the 14-round clock). Every end is a refusal (once per corner)."""
+    ld = b.ld
+    T = ld["T"]
+    if "E" not in ld:
+        W = b.W
+        c = b.core_xy()
+        cand = [s for s in spikes.enemy_spikes(b.mem) if _cheb1(W, s, T) and
+                max(max(c[0] - s % W, 0, s % W - (c[0] + 1)), max(c[1] - s // W, 0, s // W - (c[1] + 1))) == 2]
+        if not cand:
+            return _drop(b, r, "corner no spike")
+        ld["E"] = min(cand)
+        ld["spot"] = T
+    return duel(b, ct, r)
 
 
 def _drop(b, r, why):
@@ -437,12 +553,17 @@ def duel(b, ct, r):
     mem = b.mem
     W = b.W
     ld = b.ld
-    T = ld["T"]
+    T = ld.get("E", ld["T"])       # ring.corners: the alert tile is the corner, the target the enemy spike beside it
+    cn = "spot" in ld
     sp = spikes.enemy_spikes(mem)
+    hc = homestate.switches(b.cfg)
+    d3 = hc["duel3"] and not cn and not _core_vision(b, T % W, T // W)
     if T not in sp:
-        release(b, r, "enemy spike gone")
+        # line.duel3: the core cannot see an out-of-vision target go, so the end is a refusal (it ends the target for the
+        # game, HomeState.duel_done); in the core's vision the core sees it itself (v12); ring.corners: a refusal too
+        release(b, r, "enemy spike gone", refuse=d3 or cn)
         return False
-    duel2 = homestate.switches(b.cfg)["duel2"]
+    duel2 = hc["duel2"] or d3 or cn      # line.duel3 and ring.corners run line.duel2's rules (5.2 item 2)
     g = ld.get("g")
     if g is not None:
         if g not in mem.myturrets:
@@ -483,10 +604,14 @@ def duel(b, ct, r):
         for dy in (-1, 0, 1):
             gx = T % W + dx
             gy = T // W + dy
+            if cn and gy * W + gx != ld["spot"]:
+                continue                # ring.corners: the corner is the only spot
             if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
                 gi = gy * W + gx
                 if duel2 and spikes.in_reach(W, gi, others):
                     continue            # line.duel2 (5.4 item 1): n_e = 1 only; with n_e >= 2 one healer loses (P18)
+                if d3 and _core_vision(b, gx, gy):
+                    continue            # line.duel3: its spikes stand out of the core's vision (in it: line.duel2's share)
                 if gi not in ld.get("bad", ()) and spikes.spot_ok(b, gi, en):
                     sd = spikes.stands(b, gi, sp)
                     if sd:
@@ -497,7 +622,7 @@ def duel(b, ct, r):
         return _drop(b, r, "no duel spot")
     gi, sd = best[1], best[2]
     pos_i = pos.y * W + pos.x
-    if pos_i in sd and not _pay_ok(b, ct, ct.get_spike_cost()):
+    if pos_i in sd and not _duel_pay(b, ct):
         return True           # beside the spot, waiting for the titanium (the salvo's share is never touched)
     res = b.go(ct, set(sd), ("ldd", gi))
     if res == "nopath":
@@ -506,6 +631,8 @@ def duel(b, ct, r):
     if res != "here":
         return True
     if not ct.can_act() or ct.get_global_resources() < ct.get_spike_cost():
+        return True
+    if b.cfg["chain"]["duel_pay"] and not _duel_pay(b, ct):
         return True
     P = Position(gi % W, gi // W)
     if duel2 and _live_enemy_spikes(b, ct, gi, T) > 0:
@@ -521,7 +648,14 @@ def duel(b, ct, r):
         ld["g"] = gi
         ld["gr"] = r
         _st(b)["ld_duel_spikes"] += 1
-        b.ev("ld duel spike (%d,%d) on (%d,%d)" % (gi % W, gi // W, T % W, T // W))
+        if d3:
+            _st(b)["ld_duel3_spikes"] = _st(b).get("ld_duel3_spikes", 0) + 1
+        if cn:
+            _st(b)["ld_corner_spikes"] = _st(b).get("ld_corner_spikes", 0) + 1
+        if b.logon:
+            b.ev("ld duel spike (%d,%d) on (%d,%d)%s ne=%d" % (gi % W, gi // W, T % W, T // W,
+                                                              " d3" if d3 else " corner" if cn else "",
+                                                              _live_enemy_spikes(b, ct, gi, T) + 1))
         return True
     ld.setdefault("bad", set()).add(gi)    # something stands there that my map does not show
     return True

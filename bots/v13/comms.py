@@ -175,3 +175,25 @@ def pack_home_alert(x, y):
 def unpack_home_alert(v):
     """(x, y, valid) of the alert tile carried in the squad word."""
     return (v >> 19) & 63, (v >> 25) & 63, (v >> 31) & 1
+
+
+# ---- v13 (docs/selection-argument-5.md 5.1-5.2 as amended in 13.2 O2, O5, O6). Status bits are the low 3 bits of a
+# report's stamp (builder.send_report); with chain.avoid on, R_BLOCKED, R_REOPEN and R_ESPIKE always carry them (0 = the
+# v12 meaning).
+AV_EXPO_MAX = 7       # R_BLOCKED status 1..7: chain.avoid closed ore (x, y): this many spike-reach tiles on its chain
+                      # (the would-be chain and the ore; capped by the 3 status bits, a width, not a tuned number)
+AV_LINK = 1           # R_ESPIKE status 1: the enemy spike at (x, y) blocks the ore of my last chain.avoid closure
+AV_GONE = 1           # R_REOPEN status 1: the enemy spike that stood at (x, y) is gone (seen empty)
+R_THREAT_DUEL3 = 4    # R_THREAT status 4 (line.duel3, O2): an enemy spike at (x, y) out of the core's vision touches a
+                      # line of mine that was delivering; the core names a duel on it once per game (HomeState)
+                      # (4, not 3: the core reads status & 1 as "hit")
+
+
+def pack_exempt(x, y, valid):
+    """chain.avoid (O6): the Voltium ore the core keeps open although spikes reach its chain, in the free bits 8-20 of
+    the S_NEWNUM slot (bits 0-5 carry the new worker number)."""
+    return (((x & 63) << 8) | ((y & 63) << 14) | ((valid & 1) << 20)) & M32
+
+
+def unpack_exempt(v):
+    return (v >> 8) & 63, (v >> 14) & 63, (v >> 20) & 1

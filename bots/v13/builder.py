@@ -99,6 +99,7 @@ class Builder:
         self.avoid_exempt = None
         self.ld_dtiles = set()    # line.duel3: tiles of my lines that delivered at the last output-period check
         self.d3_sent = set()      # line.duel3: enemy spike tiles I reported
+        self.av_fin = {}          # chain.avoid: ore tile I closed -> True once the board showed it closed
 
     def ev(self, msg):
         if self.logon:
@@ -203,11 +204,14 @@ class Builder:
         self.board = board
         self.board_pos = bpos
         self.board_closed = bclosed
+        for O in self.av_fin:
+            if (O % self.W, O // self.W) in bclosed:
+                self.av_fin[O] = True
         if self.num is None and ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32):
             self.num = ct.read_store(comms.S_NEWNUM) & 63
         if self.avoid_on:
-            ex, ey, ev = comms.unpack_exempt(ct.read_store(comms.S_NEWNUM))
-            self.avoid_exempt = ey * self.W + ex if ev and 0 <= ex < self.W and 0 <= ey < self.H else None
+            ex, ey, exv = comms.unpack_exempt(ct.read_store(comms.S_NEWNUM))
+            self.avoid_exempt = ey * self.W + ex if exv and 0 <= ex < self.W and 0 <= ey < self.H else None
 
     def queue_report(self, typ, x, y, sent=0):
         key = (typ, x, y)
@@ -650,6 +654,42 @@ class Builder:
         if t["replans"] > (15 if self.mem.env[t["O"]] == 4 else 5):
             self.finish(t, comms.R_BLOCKED)
 
+    def avoid_active(self, O, r):
+        """chain.avoid on for ore O this round: the switch, a known core, O not the Voltium ore the core keeps open (O6),
+        and at least one live enemy spike known (otherwise the plan is v12's)."""
+        if not self.avoid_on or not self.head[2] or O == self.avoid_exempt:
+            return False
+        if self.mem.reach_r != r:
+            self.mem.rebuild_reach(r, self.cfg["c3"]["age"])
+        return bool(self.mem.reach)
+
+    def avoid_close(self, t, O, path, r, why):
+        """chain.avoid (5.1 item 3, 13.2 O5-O6): no chain to ore O outside spike reach. The core closes O (R_BLOCKED with
+        the exposure in the status bits: reach tiles on the would-be chain and the ore) and links it to the spikes that
+        block it (R_ESPIKE status AV_LINK, one per spike); it reopens O only when each of them was seen gone."""
+        mem = self.mem
+        reach = mem.reach
+        tiles = set([O])
+        if path:
+            tiles.update(i for i, d in path)
+        hit = [i for i in tiles if i in reach]
+        W = self.W
+        links = sorted(set(s for s in mem.live_spikes(r, self.cfg["c3"]["age"]) for h in hit
+                           if abs(s % W - h % W) <= 1 and abs(s // W - h // W) <= 1 and s != h))
+        expo = max(1, min(len(hit), comms.AV_EXPO_MAX))
+        self.queue = [it for it in self.queue if not (it["typ"] == comms.R_BLOCKED and it["x"] == t["x"]
+                                                       and it["y"] == t["y"])]
+        self.queue.append({"typ": comms.R_BLOCKED, "x": t["x"], "y": t["y"], "sent": 0, "k": expo})
+        for sp in links:
+            self.queue.append({"typ": comms.R_ESPIKE, "x": sp % W, "y": sp // W, "sent": 0, "k": comms.AV_LINK})
+        self.finished.add(O)
+        self.av_fin[O] = False
+        self.task = None
+        self.path = None
+        self.stats["avoid_closed"] = self.stats.get("avoid_closed", 0) + 1
+        self.ev("avoid close ore=(%d,%d) %s expo=%d links=%s" % (t["x"], t["y"], why, expo,
+                                                                 [(sp % W, sp // W) for sp in links]))
+
     def plan(self, ct, t, r):
         mem = self.mem
         O = t["O"]
@@ -681,6 +721,11 @@ class Builder:
                 if qd >= 0 and mem.step(v, qd) != O and self.line_ok(v, r):
                     direct = True
             if direct:
+                if not has_h and self.avoid_active(O, r) and O in mem.reach:
+                    self.stats["avoid_refused"] = self.stats.get("avoid_refused", 0) + 1
+                    self.avoid_close(t, O, None, r, "ore in reach (direct)")
+                    return
+                t["avoidable"] = True
                 t["jobs"] = [] if has_h else [("h", O)]
                 if not has_h and v in conn:
                     self.report_join(v, r, False, O)
@@ -700,6 +745,31 @@ class Builder:
             oy = O // self.W
             if abs(ox - core[0]) + abs(oy - core[1]) > abs(ox - en[0]) + abs(oy - en[1]):
                 lim = ec["max_chain_far"]
+        if self.avoid_active(O, r):
+            # v13 chain.avoid (5.1 items 2-3): the chain may not touch the reach of a known live enemy spike (a conveyor
+            # there dies in 2 strikes, a harvester in 3: P9). When the v12 path touches it, look for one round it (other
+            # entrances included: the sources are every entrance and joinable line); none within the limit: close the ore
+            reach = mem.reach
+            hit = O in reach or (path is not None and any(i in reach for i, d in path))
+            if hit:
+                self.stats["avoid_refused"] = self.stats.get("avoid_refused", 0) + 1
+                p2 = None
+                if O not in reach:
+                    g2 = set(g for g in goals if g not in reach)
+                    s2 = [sd for sd in sources if sd[0] not in reach]
+                    if g2 and s2:
+                        p2 = chain_bfs(mem, s2, g2, self.rng, self.cfg["rng"]["ties"], avoid=reach)
+                if p2 is not None and len(p2) <= lim:
+                    self.stats["avoid_rerouted"] = self.stats.get("avoid_rerouted", 0) + 1
+                    self.ev("avoid reroute ore=(%d,%d) len %s -> %d" % (t["x"], t["y"], len(path) if path else None,
+                                                                         len(p2)))
+                    path = p2
+                elif O in reach or (path is not None and len(path) <= lim):
+                    self.avoid_close(t, O, path, r, "ore in reach" if O in reach else "no way round")
+                    return
+                # otherwise the v12 path is over the limit anyway: the v12 branch below (claim only or blocked); a
+                # claim-only harvester stands outside reach here (O not in reach)
+        t["avoidable"] = True
         if path is None or len(path) > lim:
             # a harvester without a chain only counts for the second tiebreak (R-TIE-02) and denies the ore; a
             # Voltium one gives no ammo, and titanium is short before the salvo, so only claim when rich
@@ -773,6 +843,11 @@ class Builder:
         for (x, y, kind, state, asg) in self.board:
             if state == comms.ST_CLAIMED and asg == self.num:
                 i = y * self.W + x
+                if i in self.finished and i in self.av_fin and (self.av_fin[i] or i == self.avoid_exempt):
+                    # chain.avoid: an ore I closed, seen closed on the board, is claimed for me again: the core reopened
+                    # it (its blocking spikes were seen gone, or it is the Voltium ore kept open)
+                    self.finished.discard(i)
+                    del self.av_fin[i]
                 if i in self.finished:
                     continue
                 t = self.task
@@ -826,6 +901,14 @@ class Builder:
                     break
         job = jobs[0]
         tile = job[1]
+        if t.get("avoidable") and self.avoid_active(O, r) and tile in mem.reach:
+            # chain.avoid (5.1 item 5): a spike went up beside the next tile of my chain: plan again (not counted as a
+            # failed replan; the new plan goes round it or closes the ore)
+            self.stats["avoid_replan"] = self.stats.get("avoid_replan", 0) + 1
+            self.ev("avoid replan ore=(%d,%d) tile=(%d,%d)" % (t["x"], t["y"], tile % self.W, tile // self.W))
+            t["jobs"] = None
+            self.path = None
+            return
         k = mem.bkind[tile]
         e = mem.env[tile]
         if e == 2 or e == 5 or k != 0 or (job[0] == "c" and e in (3, 4)) or (job[0] == "h" and e in (1, 2, 5)):
@@ -880,6 +963,7 @@ class Builder:
                 mem.set_building(tile, -1, K_HARV, 1, 0)
             self.did = True
             t["fails"] = 0
+            t.setdefault("placed", set()).add(tile)     # line.duel3 reads the tiles my task has placed
         else:
             t["fails"] += 1
             if t["fails"] >= 3:
@@ -1276,8 +1360,20 @@ class Builder:
             self.sched_ok = False
             self.queue.insert(0, {"typ": comms.R_REOPEN, "x": 63, "y": 63, "sent": 0})
             self.ev("schedule dropped at r=%d" % r)
+        if self.avoid_on and not self.mem.reach_on:
+            self.mem.reach_on = True
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
+        if self.mem.spikes_gone:
+            # chain.avoid (13.2 O5): anyone who sees a known enemy spike gone tells the core (it reopens the ores whose
+            # blocking spikes are all gone)
+            for sp in self.mem.spikes_gone:
+                it = {"typ": comms.R_REOPEN, "x": sp % self.W, "y": sp // self.W, "sent": 0, "k": comms.AV_GONE}
+                if not any(q["typ"] == it["typ"] and q["x"] == it["x"] and q["y"] == it["y"] and q.get("k") == it["k"]
+                           for q in self.queue):
+                    self.queue.append(it)
+                self.ev("avoid spike gone (%d,%d)" % (sp % self.W, sp // self.W))
+            self.mem.spikes_gone = []
         if self.mine_forget:
             for t in [t for t, rr in self.mine_forget.items() if r >= rr]:
                 del self.mine_forget[t]

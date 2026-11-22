@@ -80,6 +80,17 @@ class CoreUnit:
         self.volt_retries = 0
         self.ammo_spent = 0
         self.last_ammo = 0
+        # v13 chain.avoid (docs/selection-argument-5.md 5.1 as amended in 13.2 O5-O6): the core holds every closure a
+        # builder made for spike reach: ore (x, y) -> {"links": blocking spike tiles not yet seen gone, "expo": reach tiles
+        # on its chain, "seen": links seen gone}. Only a report that each blocking spike is gone reopens it; volt_retry,
+        # a plain R_REOPEN and the builders' memory lapse (c3.age) do not. The one Voltium ore kept open (O6) is av_exempt.
+        self.avoid = bool(cfg["chain"]["avoid"])
+        self.av_closed = {}
+        self.av_last = {}         # worker number -> the ore of its last chain.avoid closure (for its AV_LINK reports)
+        self.av_exempt = None
+        self.newnum = 0           # the worker-number bits of S_NEWNUM last written (chain.avoid rewrites the slot)
+        # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
+        self.hp_hist = []
         self.script = None
         self.sched = None
         self.sched_on = False
@@ -132,7 +143,8 @@ class CoreUnit:
 
     def volt_allowed(self):
         """Voltium ores that may be worked: the volt.harvesters nearest to my core, less those already done."""
-        vs = sorted((e for e in self.ores.values() if e["kind"] == 1 and (e["x"], e["y"]) not in self.volt_blocked),
+        vs = sorted((e for e in self.ores.values() if e["kind"] == 1 and (e["x"], e["y"]) not in self.volt_blocked
+                     and (e["x"], e["y"]) not in self.av_closed),
                     key=lambda e: self.dist_to_core(e["x"], e["y"]))
         n = self.cfg["volt"]["harvesters"]
         out = set()
@@ -183,9 +195,15 @@ class CoreUnit:
     # ---- per-round steps
     def sense(self, ct, r):
         if r == 0 or r % 10 == 0:
+            if self.avoid:
+                self.mem.reach_on = True
             ores, enemy = self.mem.sense(ct)
             for x, y, k in ores:
                 self.add_ore(ct, x, y, k)
+            if self.mem.spikes_gone:
+                for sp in self.mem.spikes_gone:      # chain.avoid: the core sees a blocking spike gone itself
+                    self.av_gone(sp % self.W, sp // self.W, r)
+                self.mem.spikes_gone = []
             if self.mem.enemy_core is not None and not self.eknown:
                 self.eknown = 1
                 self.ex, self.ey = self.mem.enemy_core
@@ -196,6 +214,10 @@ class CoreUnit:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
         self.last_hp = hp
+        if self.cfg["gate"]["clock"]:
+            self.hp_hist.append(hp)
+            if len(self.hp_hist) > dc["alarm_hold"] + 1:
+                self.hp_hist.pop(0)
         near = False
         tx = ty = 0
         tk = 0
@@ -294,7 +316,20 @@ class CoreUnit:
                 self.add_ore(ct, x, y, 1)
             elif typ == comms.R_SQUAD:
                 self.strike.report(sender, x, y)
+            elif self.avoid and typ == comms.R_BLOCKED and (stamp & 7) >= 1:
+                self.av_close(x, y, sender, stamp & 7, r)
+            elif self.avoid and typ == comms.R_ESPIKE:
+                if stamp & 7 == comms.AV_LINK:
+                    o = self.av_last.get(sender)
+                    if o in self.av_closed:
+                        self.av_closed[o]["links"].add((x, y))
+            elif self.avoid and typ == comms.R_REOPEN and (stamp & 7) == comms.AV_GONE and not (x == 63 and y == 63):
+                self.av_gone(x, y, r)
+            elif self.avoid and typ == comms.R_REOPEN and (x, y) in self.av_closed:
+                self.stats["av_reopen_ignored"] = self.stats.get("av_reopen_ignored", 0) + 1   # the spike still stands
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
+                if self.avoid and (x, y) in self.av_closed:
+                    del self.av_closed[(x, y)]
                 if typ == comms.R_DONE and (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                     self.volt_done.add((x, y))
                 self.close(x, y)
@@ -333,6 +368,81 @@ class CoreUnit:
                     self.alarm_until = r + dc["alarm_hold"]
                     self.alarm = 1
         self.expand_sym(ct)
+
+    def clock_rho(self):
+        """gate.clock (5.3 item 1 as amended in 13.2 O8): the net HP my core lost over the last alarm_hold rounds (heals
+        included), per round; 0 when it did not go down."""
+        h = self.hp_hist
+        if len(h) < 2:
+            return 0.0
+        net = h[0] - h[-1]
+        return net / float(len(h) - 1) if net > 0 else 0.0
+
+    # ---- v13 chain.avoid closures (core side)
+    def av_close(self, x, y, sender, expo, r):
+        """A builder found no chain to ore (x, y) outside spike reach (builder.avoid_close). Close it and hold the closure,
+        unless that leaves no Voltium ore open (O6): then the least exposed Voltium ore (fewest reach tiles on its
+        chain) stays open (or is opened again) and is named exempt, so the builders plan it as v12 does (ammo comes only
+        from Voltium, R-AMMO-01; the answer that is not a spike needs ammo, defend.py)."""
+        e = self.ores.get((x, y))
+        if e is None:
+            return
+        old = self.av_closed.get((x, y))
+        self.av_closed[(x, y)] = {"links": old["links"] if old else set(), "expo": expo, "seen": set(), "r": r}
+        self.av_last[sender] = (x, y)
+        self.stats["av_closed"] = self.stats.get("av_closed", 0) + 1
+        keep = None
+        if e["kind"] == 1:
+            avail = [v for v in self.ores.values() if v["kind"] == 1 and (v["x"], v["y"]) not in self.av_closed and
+                     (v["state"] != comms.ST_CLOSED or (v["x"], v["y"]) in self.volt_done)]
+            if not avail:
+                cands = [o for o in self.av_closed if self.ores.get(o) is not None and self.ores[o]["kind"] == 1]
+                keep = min(cands, key=lambda o: (self.av_closed[o]["expo"], self.dist_to_core(o[0], o[1]), o))
+        if keep is not None:
+            del self.av_closed[keep]
+            self.av_exempt = keep
+            k = self.ores[keep]
+            k["state"] = comms.ST_OPEN
+            k["asg"] = comms.ASG_NONE
+            self.volt_blocked.discard(keep)
+            self.stats["av_kept"] = self.stats.get("av_kept", 0) + 1
+            if keep == (x, y):
+                return
+        self.close(x, y)
+        self.ore_entr.pop((x, y), None)
+        if e["kind"] == 1:
+            self.volt_blocked.add((x, y))
+
+    def av_gone(self, x, y, r):
+        """Someone saw the enemy spike at (x, y) gone: every closure it blocked loses it; a closure whose blocking spikes
+        were all seen gone reopens."""
+        for o in list(self.av_closed):
+            c = self.av_closed[o]
+            if (x, y) in c["links"]:
+                c["links"].discard((x, y))
+                c["seen"].add((x, y))
+                if not c["links"]:
+                    del self.av_closed[o]
+                    e = self.ores.get(o)
+                    if e is not None and e["state"] == comms.ST_CLOSED:
+                        e["state"] = comms.ST_OPEN
+                        e["asg"] = comms.ASG_NONE
+                    self.volt_blocked.discard(o)
+                    self.stats["av_reopened"] = self.stats.get("av_reopened", 0) + 1
+                    if self.cfg["debug"]["log"]:
+                        print("V3CLOG r=%d avoid reopen ore=(%d,%d) gone=%s" % (r, o[0], o[1], sorted(c["seen"])),
+                              file=sys.stderr)
+
+    def av_exempt_check(self):
+        """The exemption lasts while no other Voltium ore is open (O6)."""
+        if self.av_exempt is None:
+            return
+        o = self.av_exempt
+        other = [v for v in self.ores.values() if v["kind"] == 1 and (v["x"], v["y"]) != o and
+                 (v["x"], v["y"]) not in self.av_closed and
+                 (v["state"] != comms.ST_CLOSED or (v["x"], v["y"]) in self.volt_done)]
+        if other or o not in self.ores:
+            self.av_exempt = None
 
     def liveness(self, ct, r):
         dead = [n for n, w in self.workers.items() if r - w["last"] > self.dead_after]
@@ -543,6 +653,7 @@ class CoreUnit:
         new_id = ct.spawn_builder(best)
         ct.write_store(comms.S_NEWID, new_id & comms.M32)
         ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6))
+        self.newnum = num & 63
         self.workers[num] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
         self.n_spawned += 1
         self.last_spawn = r
@@ -665,6 +776,16 @@ class CoreUnit:
                        | ((1 << 26) if self.sched_on else 0))
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
+        if self.avoid:
+            self.av_exempt_check()
+            ex = self.av_exempt
+            if ex is not None:
+                self.stats["av_exempt_rounds"] = self.stats.get("av_exempt_rounds", 0) + 1
+            if self.cfg["debug"]["log"] and ex != getattr(self, "_ex_logged", None):
+                self._ex_logged = ex
+                print("V3CLOG r=%d avoid exempt %s" % (r, "ore=(%d,%d)" % ex if ex else "none"), file=sys.stderr)
+            ct.write_store(comms.S_NEWNUM, self.newnum | comms.pack_exempt(ex[0] if ex else 0, ex[1] if ex else 0,
+                                                                            1 if ex else 0))
 
     def volt_retry(self, ct, r):
         """No ammo coming in although Voltium was worked: chains get cut and blocked ores stay closed. Every 60 rounds
@@ -681,6 +802,8 @@ class CoreUnit:
         self.volt_done = set()
         for e in self.ores.values():
             if e["kind"] == 1 and e["state"] == comms.ST_CLOSED:
+                if (e["x"], e["y"]) in self.av_closed:
+                    continue            # chain.avoid (13.2 O5): a closure for spike reach waits for the spike to go
                 e["state"] = comms.ST_OPEN
                 e["asg"] = comms.ASG_NONE
 
@@ -701,6 +824,7 @@ class CoreUnit:
             new_id = ct.spawn_builder(p)
             ct.write_store(comms.S_NEWID, new_id & comms.M32)
             ct.write_store(comms.S_NEWNUM, k & 63)
+            self.newnum = k & 63
             self.workers[k] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
             self.n_spawned += 1
             self.last_spawn = r
