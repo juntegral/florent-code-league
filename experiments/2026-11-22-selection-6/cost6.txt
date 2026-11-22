@@ -1,0 +1,57 @@
+$ python3 -I experiments/2026-11-22-selection-6/cost6.py
+
+== A. rule arithmetic
+A1 a spike costs floor(20 x s) Ti and adds 0.10 to the scale while it stands (doc:1708, doc:1334); the share leaves when the enemy removes it (R-SCALE-04)
+    s   spike   need_ti rise   builder (lost) harv-rounds = price
+  1.0      20           13.2               30                8.0
+  1.5      30           13.2               45               12.0
+  2.0      40           13.2               60               16.0
+  2.5      50           13.2               75               20.0
+  3.0      60           13.2               90               24.0
+  3.5      70           14.3              105               28.0
+   need_ti rise = strike.need_ti(s + 0.10) - need_ti(s): what one standing spike adds to the salvo's titanium gate (bots/v12/strike.py:11-21)
+   harv-rounds = spike price / 2.5: a harvester delivers 10 every 4 rounds (doc:1219), so a spike is paid back, in titanium the enemy does not
+   receive, once (harvesters cut) x (rounds cut) reaches that number
+A2 strikes to remove an unhealed conveyor  (20 HP, 12 a strike, reload 4: R-SPK-01): 2; at most 4 rounds after the first strike
+A2 strikes to remove an unhealed splitter  (20 HP, 12 a strike, reload 4: R-SPK-01): 2; at most 4 rounds after the first strike
+A2 strikes to remove an unhealed harvester (30 HP, 12 a strike, reload 4: R-SPK-01): 3; at most 8 rounds after the first strike
+A2 strikes to remove an unhealed builder   (40 HP, 12 a strike, reload 4: R-SPK-01): 4; at most 12 rounds after the first strike
+A2 strikes to remove an unhealed spike     (40 HP, 12 a strike, reload 4: R-SPK-01): 4; at most 12 rounds after the first strike
+A3 healers needed to hold n tiles in one spike's reach: a heal gives +4 to ONE tile a round (R-HEAL-01, R-ACT-01) = 16 per 4 rounds;
+   the spike takes 12 per 4 rounds off each tile: healers = ceil(12 n / 16)
+   n=1: 1  n=2: 2  n=3: 3  n=4: 3  n=5: 4  n=6: 5
+   so a spike that touches 2 or more delivering tiles is not held by one healer; with 1 tile one healer holds it (16 > 12). That is the
+   rule behind forward_min = 2 (bots/v12/config.py:57)
+A4 a spike of ours inside the reach of ONE enemy spike, unhealed: it is gone at their 4th strike, 12 to 16 rounds after it is placed;
+   in 12 rounds ours strikes 3 times if its first strike comes within 4 rounds [unprobed: the first-strike delay of a new spike]: 36 >= 20 (conveyor), >= 30 (harvester)
+   inside the reach of TWO enemy spikes: gone at their 2nd strikes, 4 to 8 rounds after it is placed; ours strikes 1 or 2 times: a conveyor may survive
+A5 their decisive blow needs ammo: core 500 HP / 18 a sentinel shot = 28 shots x 10 ammo = 280 ammo = 140 Voltium (R-AMMO-01) = 14 stacks = 56 rounds of ONE Voltium harvester
+   (no healing of the core counted; doc:1706, doc:1219). Each round their only Voltium line is cut moves that clock by one round
+A6 the other tool, a builder attack: 2 damage for 2 Ti a round, flat (R-ATK-02, R-SCALE-03): one conveyor = 10 rounds and 20 Ti; one healer
+   undoes it (+4 > 2 a round). A spike: at most 8 rounds, floor(20 s) Ti, every tile in reach, and it strikes the healer if he stands in reach (R-SPK-03)
+A7 the walk: one tile a round, the build in the next round (R-ACT-01, R-MOV-01); a builder lost costs floor(30 s) to replace (doc:1700)
+A8 the passive income is 10 Ti every 4 rounds (R-PASS-01) = 2.5 a round: with no delivering harvester a spike at scale s takes floor(20 s) / 2.5 rounds of it:
+   s=1.5: 12  s=2.0: 16  s=2.5: 20  s=3.0: 24  s=3.5: 28
+
+== B1. four corner spikes at the start: arithmetic
+    s   direct4        scale      need4 | delay in rounds of direct4 + need4 at income 2.5 x (1 + h), h = connected titanium harvesters
+  1.0        92        +0.40       50.6 | h=0: 57  h=1: 29  h=2: 19  h=3: 14  h=4: 11  h=6: 8
+  1.2       108        +0.40       52.8 | h=0: 64  h=1: 32  h=2: 21  h=3: 16  h=4: 13  h=6: 9
+  1.4       123        +0.40       51.7 | h=0: 70  h=1: 35  h=2: 23  h=3: 17  h=4: 14  h=6: 10
+  1.6       140        +0.40       52.8 | h=0: 77  h=1: 39  h=2: 26  h=3: 19  h=4: 15  h=6: 11
+  1.8       156        +0.40       52.8 | h=0: 84  h=1: 42  h=2: 28  h=3: 21  h=4: 17  h=6: 12
+  2.0       172        +0.40       52.8 | h=0: 90  h=1: 45  h=2: 30  h=3: 22  h=4: 18  h=6: 13
+   and every later build costs 0.40 x its base more: harvester +8, builder +12, sentinel +12, conveyor +1.2 (doc:1700-1709)
+
+== B2. the same in our won games with a departure (definitions in the docstring)
+skipped: {"sealed or verdict-only map (not decoded)": 3}
+band: won games 98, with a departure at round >= 26: 98
+   go round 40.0/56.0/122.0 | s6 1.8/1.9/1.9 | s_go 2.5/2.6/3.0 | income at go 7.5/9.5/10.5 Ti a round | Ti at go 135.0/225.0/302.0
+   four corner spikes: direct4 156.0/160.0/160.0 | extra4 76.0/87.6/134.4 | need4 52.8/52.8/52.8 | delay (direct + need) 19.9/22.0/28.4 rounds | delay (with extra) 28.8/33.0/41.1 rounds; >= 10 rounds in 98, >= 20 in 98 of 98
+   one raid spike before go: direct1 50.0/51.0/60.0 | need1 13.2/13.2/13.2 | delay 6.2/7.2/8.5 rounds; >= 10 rounds in 21 of 98
+top8: won games 19, with a departure at round >= 26: 18
+   go round 37.0/100.0/128.0 | s6 1.8/1.8/1.9 | s_go 2.5/2.8/3.2 | income at go 8.0/9.5/11.5 Ti a round | Ti at go 138.0/222.0/372.0
+   four corner spikes: direct4 156.0/156.0/160.0 | extra4 80.4/104.8/140.0 | need4 52.8/52.8/52.8 | delay (direct + need) 18.2/22.4/26.1 rounds | delay (with extra) 29.5/32.4/35.6 rounds; >= 10 rounds in 18, >= 20 in 18 of 18
+   one raid spike before go: direct1 50.0/55.0/63.0 | need1 13.2/13.2/13.2 | delay 6.2/7.0/7.8 rounds; >= 10 rounds in 3 of 18
+
+EXIT lines: none
