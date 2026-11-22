@@ -1,0 +1,47 @@
+games 252, refused 0, read 252
+
+T1 ready-unfunded rounds (stock >= 140, PREP or GO, titanium < gate4), per version x group
+  ver   group  games  wins | U>=1 (W) | U>=50 (W) | med U | placed later | r2 exists | r3 exists | med wait2 | med U2/U
+  v11   weak4     24     3 |   9 ( 3) |   5 ( 1)  |    66 |   4          |   7       |   7       |       121 | 0.69
+  v11   other     12    10 |   9 ( 9) |   2 ( 2)  |    37 |   9          |   9       |   9       |        48 | 0.94
+  v11   all       36    13 |  18 (12) |   7 ( 3)  |  42.0 |  13          |  16       |  16       |      59.0 | 0.84
+  v10   weak4     24     4 |   9 ( 3) |   6 ( 2)  |    52 |   5          |   8       |   7       |      61.0 | 0.96
+  v10   other     12    10 |   7 ( 6) |   3 ( 3)  |    49 |   6          |   7       |   7       |        51 | 0.59
+  v10   all       36    14 |  16 ( 9) |   9 ( 5)  |  50.0 |  11          |  15       |  14       |        51 | 0.95
+  v4d   weak4    120    23 |  43 (16) |  27 ( 5)  |    66 |  21          |  41       |  32       |        58 | 0.66
+  v4d   other     60    48 |  36 (35) |  14 (14)  |  39.5 |  35          |  36       |  35       |      53.0 | 0.99
+  v4d   all      180    71 |  79 (51) |  41 (19)  |    51 |  56          |  77       |  67       |        55 | 0.94
+  all   weak4    168    30 |  61 (22) |  38 ( 8)  |    66 |  30          |  56       |  46       |      62.0 | 0.84
+  all   other     84    68 |  52 (50) |  19 (19)  |  39.5 |  50          |  52       |  51       |      51.0 | 0.98
+  all   all      252    98 | 113 (72) |  57 (27)  |    50 |  80          | 108       |  97       |      54.0 | 0.92
+
+T2 the scene games by outcome (all versions): U>=1 games, lost ones, lost and never placed; of the lost: r2 exists
+  U>=1 113 | lost 41 | lost, no PLACE 32 | lost with r2 36 | lost, no PLACE, with r2 27 | lost with r3 26
+  by opponent (lost / lost with r2 / lost no PLACE with r2): 5m 1/1/1, Big O 6/5/5, Leviathan 1/1/0, Lorem Ipsum 8/6/3, Pantheon 10/9/7, The Flotte Experience 15/14/11
+  won 72: with r2 72, med wait2 53.5 (rounds the blow could have started earlier in won games)
+
+T3 at r2 (first ready-unfunded round with two sentinels affordable), all versions, games with r2
+  games 108 (lost 36) | phase at r2: GO 77, PREP 31 | n_aff at r2: {2: 86, 3: 22}
+  med titanium 208.5, med scale 2.57, med our ammunition A 280.0
+  enemy ammo at r2 (replay truth): < 4 (no gunner shot) 83, < 10 (no sentinel shot) 83, >= 10 25
+  enemy gunners + sentinels standing at r2: 0 in 81 games, >= 1 in 27
+  enemy builders at r2: 1: 1, 3: 4, 4: 56, 5: 17, 6: 29, 9: 1   (9 = nine or more)
+  ammunition feasible, no inflow, h = 0:                       n = 2: 108, n = n_aff: 108, n = 4 (if it were affordable): 108 of 108
+  ammunition feasible, no inflow, h = 2:                       n = 2: 5, n = n_aff: 5, n = 4 (if it were affordable): 16 of 108
+  ammunition feasible, no inflow, h = min(8, enemy builders):  n = 2: 1, n = n_aff: 1, n = 4 (if it were affordable): 6 of 108
+  by opponent (games with r2 / lost): 5m 28/1, Big O 16/5, Leviathan 24/1, Lorem Ipsum 16/6, Pantheon 9/9, The Flotte Experience 15/14
+  by map: fano 22, hallands 5, heimaey 25, senja 40, tjorn 16
+
+T4 baselines for section 8 (v11 only, then all): of the games with r2, PLACE reached; PLACE within 20 rounds of r2
+  v11  games with r2 16 | PLACE ever 13 | PLACE within 20 rounds of r2 2 | won 12
+  all  games with r2 108 | PLACE ever 80 | PLACE within 20 rounds of r2 11 | won 72
+
+T5 a blow that survives healing: first ready-unfunded round with n_aff >= 2 AND our ammunition >= the ammo n_aff sentinels need against h healers (no inflow)
+  all scene games  113 | n_aff >= 2 ever 108 | and feasible vs h = 1: 100, h = 2:  84, h = 4:  31 | peak ammunition in the scene median 624
+  lost              41 | n_aff >= 2 ever  36 | and feasible vs h = 1:  30, h = 2:  22, h = 4:   9 | peak ammunition in the scene median 592
+  lost, no PLACE    32 | n_aff >= 2 ever  27 | and feasible vs h = 1:  23, h = 2:  15, h = 4:   5 | peak ammunition in the scene median 580.0
+  won               72 | n_aff >= 2 ever  72 | and feasible vs h = 1:  70, h = 2:  62, h = 4:  22 | peak ammunition in the scene median 636.0
+  lost, no PLACE, feasible vs h = 2, by opponent: Big O 2, Lorem Ipsum 1, Pantheon 7, The Flotte Experience 5
+  ammo n sentinels need against h healers (10 x ceil(250 n / (9 n - 4 h))): n=2: h=0 280, h=1 360, h=2 500, h=3 840, h=4 2500, h=5 None, h=6 None, h=7 None, h=8 None; n=3: h=0 280, h=1 330, h=2 400, h=3 500, h=4 690, h=5 1080, h=6 2500, h=7 None, h=8 None; n=4: h=0 280, h=1 320, h=2 360, h=3 420, h=4 500, h=5 630, h=6 840, h=7 1250, h=8 2500; n=6: h=0 280, h=1 300, h=2 330, h=3 360, h=4 400, h=5 450, h=6 500, h=7 580, h=8 690
+
+EXIT lines: none

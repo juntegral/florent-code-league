@@ -1,0 +1,42 @@
+games 252, refused 0, read 252
+
+T1 blow games per version: games | blow | killed | won without a blow
+  v11    36 |  14 |  13 |   0
+  v10    36 |  14 |  13 |   1
+  v4d   180 |  78 |  68 |   2
+  all   252 | 106 |  94 |   3
+
+T2 killed: 94 games (won 94)
+  window W median 15.0 (min 7, max 79) | shooters median 5.0, in the first 4 rounds median 3.0 | shots median 30.5
+  enemy core heals: games with any 64 | h_eff median 0.69, >= 1 in 40, >= 2 in 25 | most in one round median 1.5, max 8
+  our ammunition at the first shot median 710.0 | inflow in the window median 100.0 | ammo spent (10 S) median 305.0
+  enemy ammo at the first shot: < 4 in 71, >= 4 in 23 | our sentinels removed in the window: games with any 15, median 0.0 | longest silence median 0.0
+  by opponent: 5m 34, Big O 15, Leviathan 30, Lorem Ipsum 11, Pantheon 1, The Flotte Experience 3
+  n_first distribution: {1: 13, 2: 20, 3: 16, 4: 23, 5: 18, 6: 2, 7: 1, 8: 1} | enemy core HP at the end median 0.0
+
+T2 not killed: 12 games (won 1)
+  window W median 633.0 (min 19, max 867) | shooters median 3.0, in the first 4 rounds median 2.0 | shots median 31.0
+  enemy core heals: games with any 11 | h_eff median 0.22, >= 1 in 1, >= 2 in 1 | most in one round median 3.0, max 8
+  our ammunition at the first shot median 327.0 | inflow in the window median 0.0 | ammo spent (10 S) median 310.0
+  enemy ammo at the first shot: < 4 in 7, >= 4 in 5 | our sentinels removed in the window: games with any 9, median 2.5 | longest silence median 377.0
+  by opponent: 5m 3, Big O 1, Leviathan 2, Lorem Ipsum 4, Pantheon 1, The Flotte Experience 1
+  n_first distribution: {1: 4, 2: 4, 3: 2, 5: 1, 7: 1} | enemy core HP at the end median 492.0
+
+T3 model check on kills: observed W next to 500 / (9 n - 4 h_eff), n = shooters
+  kills 94 | W - T(model): median 2.97, quartiles 0.52 / 8.36
+
+T4 kills with fewer than four shooters: 10 of 94 kills; with exactly 1: 0, 2: 2, 3: 8
+   blow games where the enemy healed its core at 2 a round or more: 26 (killed 25)
+
+T5 kill rate by our ammunition at the first core shot and by the first shooters
+  A0 < 400         blow games  32, killed  25 | weak4: 11 / 16 | enemy heals in the window <= 1: 17 (killed 16)
+  400 <= A0 < 600  blow games  15, killed  11 | weak4: 2 / 4 | enemy heals in the window <= 1: 2 (killed 2)
+  A0 >= 600        blow games  59, killed  58 | weak4: 17 / 17 | enemy heals in the window <= 1: 15 (killed 15)
+  first shooters 1: blow games  17, killed  13 | A0 median 650 | sentinels lost in the window: games 6
+  first shooters 2: blow games  24, killed  20 | A0 median 880.0 | sentinels lost in the window: games 7
+  first shooters 3: blow games  18, killed  16 | A0 median 781.0 | sentinels lost in the window: games 4
+  first shooters >= 4: blow games  47, killed  45 | A0 median 610 | sentinels lost in the window: games 7
+  blow games with at most one enemy core heal: 34 of 106 (weak4 18 of 37)
+  first core shot round median: killed 130.5, not killed 170.0
+
+EXIT lines: none
