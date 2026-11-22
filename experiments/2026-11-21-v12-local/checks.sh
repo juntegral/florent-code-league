@@ -76,3 +76,16 @@ if [ $part = d1vr ]; then
   RG_KEEP=$S/d1v RG_LOG=$S/d1v python3 -I $E/resume.py $E/d1v_games.jsonl bots/v12/c_log.py $SIEGE $COMBAT,$BANK 1
   python3 -I $E/diag1.py $E/d1v_games*.jsonl > $E/diag1v.txt
 fi
+if [ $part = b ]; then
+  # after the local verdict (docs/decisions.md af21cc0): SHIP2 = SHIP + turret.hold + line.duel2 is main.py / c_report.py;
+  # the re-duel fix is in line.duel2 only (linedef.observe). Identity: the base entries again (the code changed) against
+  # the v11 SHIP rows of a_ident*; SHIP2 main = c_report = c_log_s2; economy maps. Scenes: c_log_s2 on the 210 pairings of
+  # s_games (the base rows c_log_sbase are reused)
+  python3 -I $E/resume.py $E/b_ident.jsonl bots/v12/main_base.py,bots/v12/c_report_base.py $OPP $COMBAT 1
+  python3 -I $E/resume.py $E/b_main.jsonl bots/v12/main.py,bots/v12/c_report.py,bots/v12/c_log_s2.py bots/v4d/c_report.py $COMBAT 1
+  python3 -I $E/resume.py $E/b_eco.jsonl bots/v12/main_base.py,bots/v12/c_report_base.py,bots/v12/main.py,bots/v12/c_report.py bots/v4d/c_report.py oresund,inari 1
+  python3 -I $E/identity2.py $E/a_ident.jsonl $E/a_ident2.jsonl $E/a_eco*.jsonl $E/b_ident*.jsonl $E/b_main*.jsonl $E/b_eco*.jsonl > $E/b_identity.txt
+  RG_KEEP=$S/b RG_LOG=$S/b python3 -I $E/resume.py $E/b_scene.jsonl bots/v12/c_log_s2.py $OPP,bots/v11/c_report.py $COMBAT,$BANK 1
+  python3 -I $E/scene.py $E/b_scene*.jsonl $E/s_games*.jsonl > $E/b_scene.txt
+  python3 -I $E/compare2.py $E/b_scene*.jsonl $E/s_games*.jsonl > $E/b_compare.txt
+fi

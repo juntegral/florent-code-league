@@ -50,5 +50,9 @@ SHIP = plus(BASE, {"spawn": {"safe": True}}, RESERVE2)
 # diag2.txt); gate.recall and ring.hold2 are add-ons on it
 DUEL2 = {"line": {"duel2": True}}
 FIRST = plus(SHIP, {"turret": {"verify": True, "hold": True}}, DUEL2)
+# the upload candidate after the local verdict (docs/decisions.md 2026-11-22 04:1x, af21cc0): turret.verify withdrawn
+# (behaviour scene missed, economy-collapse loop), turret.hold and line.duel2 kept. main.py and c_report.py run SHIP2;
+# FIRST stays as a named entry (main_first.py, c_report_first.py) for the record
+SHIP2 = plus(SHIP, {"turret": {"hold": True}}, DUEL2)
 RECALL = {"gate": {"recall": True}}
 HOLD2 = {"ring": {"hold2": True}}

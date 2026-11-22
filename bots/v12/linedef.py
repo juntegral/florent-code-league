@@ -147,7 +147,15 @@ def observe(b, ct, r):
             b.ld_refused.discard(T)          # the core names someone else for it: my refusal has been read
         elif T not in b.ld_refused:
             rel = b.ld_rel
-            if (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
+            guard = hc["duel2"] and b.ld is not None and b.ld.get("g") is not None and b.ld["T"] != T
+            if guard:
+                # v12 line.duel2 (5.4 items 2-3): the builder that placed a duel spike heals it until one of the duel's
+                # own ends (the spike clock, its spike or the enemy spike gone), each of which refuses the alert so the
+                # core ends that target. Taking another alert here dropped the duel silently, and the core named a
+                # second builder that re-dueled the same enemy spike after the first spike was lost (scene.txt "AGAIN",
+                # b26 spike_mine A: builder 1 left (10,5) for (5,6) at r35, builder 3 re-dueled it at r63)
+                _st(b)["ld_duel2_keep"] = _st(b).get("ld_duel2_keep", 0) + 1
+            elif (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
                 take(b, T, r, "core")
     if hc["heal"] and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
             and b.num not in b.ctrl["cull"]:
