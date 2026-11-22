@@ -1,0 +1,247 @@
+$ python3 -I experiments/2026-11-22-selection-6/teams6.py --tables   (no replay opened: reads teams6_rows.jsonl and teams6_seats.jsonl)
+raid spikes 3873 in 625 seats (of 1340 seats)
+
+we eat rocks [top8] rank 1: seats 358, with a raid spike 215 (won 140 of those; won 107 of the 143 without); latest version 606 (3 seats)
+  all                                n 1534 | gone<=16  699/1521 stood to end  136 life med 16.5  | cause builder 12 other 239 tspike 1147 | kills>=1 1484 med 2.0  | theal>=1  696 | oheal>=1  447 | refeed>=1   80 | conn>0 before  994: cut  490, to 0  149
+  latest version                     n 0
+  raider = us                        n    2 | gone<=16    1/2    stood to end    0 life med 28.0  | cause tspike 2 | kills>=1    2 med 2.5  | theal>=1    1 | oheal>=1    1 | refeed>=1    0 | conn>0 before    2: cut    0, to 0    0
+  raider not us                      n 1532 | gone<=16  698/1519 stood to end  136 life med 16.5  | cause builder 12 other 239 tspike 1145 | kills>=1 1482 med 2.0  | theal>=1  695 | oheal>=1  446 | refeed>=1   80 | conn>0 before  992: cut  490, to 0  149
+  d2                                 n  597 | gone<=16  368/594  stood to end   63 life med 12.0  | cause builder 10 other 96 tspike 428 | kills>=1  582 med 2    | theal>=1  177 | oheal>=1  244 | refeed>=1   24 | conn>0 before  270: cut  115, to 0   65
+  d3-4                               n  302 | gone<=16  114/299  stood to end   27 life med 19    | cause builder 1 other 21 tspike 253 | kills>=1  290 med 2.0  | theal>=1  185 | oheal>=1   84 | refeed>=1   14 | conn>0 before  178: cut  122, to 0   31
+  d5-6                               n  152 | gone<=16   33/149  stood to end   18 life med 23.5  | cause other 23 tspike 111 | kills>=1  148 med 3.0  | theal>=1   66 | oheal>=1   24 | refeed>=1   10 | conn>0 before  103: cut   78, to 0   39
+  d7+                                n  483 | gone<=16  184/479  stood to end   28 life med 17    | cause builder 1 other 99 tspike 355 | kills>=1  464 med 2    | theal>=1  268 | oheal>=1   95 | refeed>=1   32 | conn>0 before  443: cut  175, to 0   14
+  under cover at birth               n  874 | gone<=16  582/866  stood to end   50 life med 13.0  | cause builder 11 other 107 tspike 706 | kills>=1  833 med 2.0  | theal>=1  418 | oheal>=1  350 | refeed>=1   39 | conn>0 before  523: cut  221, to 0   76
+  no cover at birth                  n  660 | gone<=16  117/655  stood to end   86 life med 25.0  | cause builder 1 other 132 tspike 441 | kills>=1  651 med 3.0  | theal>=1  278 | oheal>=1   97 | refeed>=1   41 | conn>0 before  471: cut  269, to 0   73
+  no cover, d3+                      n  603 | gone<=16  106/598  stood to end   61 life med 26.5  | cause builder 1 other 115 tspike 426 | kills>=1  594 med 3    | theal>=1  270 | oheal>=1   86 | refeed>=1   40 | conn>0 before  461: cut  263, to 0   68
+  no cover, d3+, not kept            n  517 | gone<=16   94/512  stood to end   55 life med 24.0  | cause builder 1 other 111 tspike 350 | kills>=1  508 med 3    | theal>=1  209 | oheal>=1    0 | refeed>=1   32 | conn>0 before  400: cut  229, to 0   59
+  no cover, d3+, raider kept (oheal) n   86 | gone<=16   12/86   stood to end    6 life med 41.5  | cause other 4 tspike 76 | kills>=1   86 med 3.0  | theal>=1   61 | oheal>=1   86 | refeed>=1    8 | conn>0 before   61: cut   34, to 0    9
+  no cover, d3+, touches >= 2        n  510 | gone<=16   82/506  stood to end   47 life med 25    | cause other 106 tspike 357 | kills>=1  509 med 3.0  | theal>=1  222 | oheal>=1   76 | refeed>=1   34 | conn>0 before  401: cut  238, to 0   67
+  no cover, d3+, touches 1           n   93 | gone<=16   24/92   stood to end   14 life med 27    | cause builder 1 other 9 tspike 69 | kills>=1   85 med 1    | theal>=1   48 | oheal>=1   10 | refeed>=1    6 | conn>0 before   60: cut   25, to 0    1
+
+Merch Trader [top8] rank 2: seats 115, with a raid spike 62 (won 25 of those; won 50 of the 53 without); latest version 203 (7 seats)
+  all                                n  575 | gone<=16  152/573  stood to end  162 life med 20    | cause builder 31 other 53 tspike 329 | kills>=1  562 med 3    | theal>=1  220 | oheal>=1   43 | refeed>=1   62 | conn>0 before  360: cut  207, to 0   40
+  latest version                     n 0
+  raider = us                        n 0
+  raider not us                      n  575 | gone<=16  152/573  stood to end  162 life med 20    | cause builder 31 other 53 tspike 329 | kills>=1  562 med 3    | theal>=1  220 | oheal>=1   43 | refeed>=1   62 | conn>0 before  360: cut  207, to 0   40
+  d2                                 n   88 | gone<=16   45/88   stood to end    7 life med 15    | cause builder 2 other 8 tspike 71 | kills>=1   86 med 3.0  | theal>=1   50 | oheal>=1    2 | refeed>=1    7 | conn>0 before   62: cut   36, to 0    6
+  d3-4                               n  182 | gone<=16   52/180  stood to end   30 life med 21.0  | cause builder 15 other 15 tspike 122 | kills>=1  180 med 3.0  | theal>=1   92 | oheal>=1   12 | refeed>=1   20 | conn>0 before  105: cut   82, to 0   25
+  d5-6                               n  100 | gone<=16   23/100  stood to end   28 life med 22.0  | cause builder 10 other 7 tspike 55 | kills>=1   95 med 4.0  | theal>=1   43 | oheal>=1   11 | refeed>=1   10 | conn>0 before   73: cut   52, to 0    6
+  d7+                                n  205 | gone<=16   32/205  stood to end   97 life med 21.0  | cause builder 4 other 23 tspike 81 | kills>=1  201 med 3    | theal>=1   35 | oheal>=1   18 | refeed>=1   25 | conn>0 before  120: cut   37, to 0    3
+  under cover at birth               n  156 | gone<=16   98/156  stood to end   18 life med 13.0  | cause builder 6 other 12 tspike 120 | kills>=1  145 med 3.0  | theal>=1   86 | oheal>=1   33 | refeed>=1   15 | conn>0 before  101: cut   49, to 0    9
+  no cover at birth                  n  419 | gone<=16   54/417  stood to end  144 life med 27    | cause builder 25 other 41 tspike 209 | kills>=1  417 med 3    | theal>=1  134 | oheal>=1   10 | refeed>=1   47 | conn>0 before  259: cut  158, to 0   31
+  no cover, d3+                      n  380 | gone<=16   46/378  stood to end  138 life med 27.0  | cause builder 24 other 38 tspike 180 | kills>=1  378 med 3.0  | theal>=1  116 | oheal>=1   10 | refeed>=1   46 | conn>0 before  229: cut  141, to 0   27
+  no cover, d3+, not kept            n  370 | gone<=16   42/368  stood to end  136 life med 27.0  | cause builder 24 other 38 tspike 172 | kills>=1  368 med 3.0  | theal>=1  109 | oheal>=1    0 | refeed>=1   44 | conn>0 before  222: cut  136, to 0   26
+  no cover, d3+, raider kept (oheal) n   10 | gone<=16    4/10   stood to end    2 life med 24.0  | cause tspike 8 | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1   10 | refeed>=1    2 | conn>0 before    7: cut    5, to 0    1
+  no cover, d3+, touches >= 2        n  367 | gone<=16   46/365  stood to end  133 life med 27.5  | cause builder 24 other 35 tspike 175 | kills>=1  365 med 3    | theal>=1  112 | oheal>=1   10 | refeed>=1   45 | conn>0 before  220: cut  137, to 0   27
+  no cover, d3+, touches 1           n   13 | gone<=16    0/13   stood to end    5 life med 19.5  | cause other 3 tspike 5 | kills>=1   13 med 1    | theal>=1    4 | oheal>=1    0 | refeed>=1    1 | conn>0 before    9: cut    4, to 0    0
+
+Pantheon [top8+band] rank 3: seats 165, with a raid spike 93 (won 30 of those; won 65 of the 72 without); latest version 23 (101 seats)
+  all                                n  470 | gone<=16  168/460  stood to end   53 life med 20    | cause other 5 tspike 361 turret 51 | kills>=1  398 med 2.0  | theal>=1  302 | oheal>=1   51 | refeed>=1   19 | conn>0 before  351: cut  151, to 0   59
+  latest version                     n  466 | gone<=16  166/456  stood to end   52 life med 20.0  | cause other 5 tspike 359 turret 50 | kills>=1  394 med 2.0  | theal>=1  300 | oheal>=1   51 | refeed>=1   19 | conn>0 before  347: cut  151, to 0   59
+  raider = us                        n    4 | gone<=16    2/4    stood to end    1 life med 15    | cause tspike 2 turret 1 | kills>=1    4 med 1.0  | theal>=1    2 | oheal>=1    0 | refeed>=1    0 | conn>0 before    4: cut    0, to 0    0
+  raider not us                      n  466 | gone<=16  166/456  stood to end   52 life med 20.0  | cause other 5 tspike 359 turret 50 | kills>=1  394 med 2.0  | theal>=1  300 | oheal>=1   51 | refeed>=1   19 | conn>0 before  347: cut  151, to 0   59
+  d2                                 n   39 | gone<=16   14/37   stood to end    3 life med 20.5  | cause tspike 35 turret 1 | kills>=1   34 med 2    | theal>=1   29 | oheal>=1    2 | refeed>=1    0 | conn>0 before   11: cut    1, to 0    0
+  d3-4                               n  174 | gone<=16   98/173  stood to end    8 life med 16.0  | cause tspike 162 turret 4 | kills>=1  131 med 2.0  | theal>=1  147 | oheal>=1   16 | refeed>=1   18 | conn>0 before  134: cut   79, to 0   36
+  d5-6                               n   60 | gone<=16   23/59   stood to end    4 life med 21.0  | cause other 1 tspike 54 turret 1 | kills>=1   49 med 2.5  | theal>=1   42 | oheal>=1    5 | refeed>=1    1 | conn>0 before   52: cut   32, to 0   19
+  d7+                                n  197 | gone<=16   33/191  stood to end   38 life med 38    | cause other 4 tspike 110 turret 45 | kills>=1  184 med 3    | theal>=1   84 | oheal>=1   28 | refeed>=1    0 | conn>0 before  154: cut   39, to 0    4
+  under cover at birth               n  157 | gone<=16  105/154  stood to end    8 life med 15    | cause tspike 146 turret 3 | kills>=1  105 med 1    | theal>=1  143 | oheal>=1   26 | refeed>=1   18 | conn>0 before  121: cut   55, to 0   29
+  no cover at birth                  n  313 | gone<=16   63/306  stood to end   45 life med 37.5  | cause other 5 tspike 215 turret 48 | kills>=1  293 med 3    | theal>=1  159 | oheal>=1   25 | refeed>=1    1 | conn>0 before  230: cut   96, to 0   30
+  no cover, d3+                      n  290 | gone<=16   60/284  stood to end   43 life med 34    | cause other 5 tspike 194 turret 48 | kills>=1  270 med 3.0  | theal>=1  144 | oheal>=1   23 | refeed>=1    1 | conn>0 before  227: cut   96, to 0   30
+  no cover, d3+, not kept            n  267 | gone<=16   59/261  stood to end   37 life med 31.5  | cause other 3 tspike 180 turret 47 | kills>=1  247 med 3    | theal>=1  133 | oheal>=1    0 | refeed>=1    1 | conn>0 before  214: cut   94, to 0   28
+  no cover, d3+, raider kept (oheal) n   23 | gone<=16    1/23   stood to end    6 life med 76    | cause other 2 tspike 14 turret 1 | kills>=1   23 med 3    | theal>=1   11 | oheal>=1   23 | refeed>=1    0 | conn>0 before   13: cut    2, to 0    2
+  no cover, d3+, touches >= 2        n  240 | gone<=16   37/235  stood to end   34 life med 40.5  | cause other 3 tspike 162 turret 41 | kills>=1  240 med 3.0  | theal>=1  106 | oheal>=1   20 | refeed>=1    1 | conn>0 before  191: cut   92, to 0   29
+  no cover, d3+, touches 1           n   50 | gone<=16   23/49   stood to end    9 life med 16    | cause other 2 tspike 32 turret 7 | kills>=1   30 med 1.0  | theal>=1   38 | oheal>=1    3 | refeed>=1    0 | conn>0 before   36: cut    4, to 0    1
+
+TF [top8] rank 4: seats 27, with a raid spike 20 (won 11 of those; won 7 of the 7 without); latest version 22 (1 seats)
+  all                                n  124 | gone<=16   19/123  stood to end   17 life med 39    | cause other 4 tspike 103 | kills>=1  122 med 3.0  | theal>=1   50 | oheal>=1   11 | refeed>=1    1 | conn>0 before   74: cut   50, to 0   12
+  latest version                     n 0
+  raider = us                        n 0
+  raider not us                      n  124 | gone<=16   19/123  stood to end   17 life med 39    | cause other 4 tspike 103 | kills>=1  122 med 3.0  | theal>=1   50 | oheal>=1   11 | refeed>=1    1 | conn>0 before   74: cut   50, to 0   12
+  d2                                 n   11 | gone<=16    5/11   stood to end    2 life med 14    | cause tspike 9 | kills>=1   10 med 2    | theal>=1    3 | oheal>=1    0 | refeed>=1    0 | conn>0 before    5: cut    5, to 0    1
+  d3-4                               n   36 | gone<=16    3/36   stood to end    3 life med 39    | cause other 1 tspike 32 | kills>=1   36 med 3.0  | theal>=1   17 | oheal>=1    5 | refeed>=1    0 | conn>0 before   17: cut   14, to 0    4
+  d5-6                               n   22 | gone<=16    3/22   stood to end    0 life med 68.0  | cause other 1 tspike 21 | kills>=1   21 med 3.0  | theal>=1    7 | oheal>=1    2 | refeed>=1    0 | conn>0 before   15: cut    9, to 0    5
+  d7+                                n   55 | gone<=16    8/54   stood to end   12 life med 30    | cause other 2 tspike 41 | kills>=1   55 med 3    | theal>=1   23 | oheal>=1    4 | refeed>=1    1 | conn>0 before   37: cut   22, to 0    2
+  under cover at birth               n   18 | gone<=16   12/18   stood to end    3 life med 13    | cause tspike 15 | kills>=1   17 med 2.0  | theal>=1    8 | oheal>=1    3 | refeed>=1    0 | conn>0 before    9: cut    6, to 0    0
+  no cover at birth                  n  106 | gone<=16    7/105  stood to end   14 life med 44.0  | cause other 4 tspike 88 | kills>=1  105 med 3.0  | theal>=1   42 | oheal>=1    8 | refeed>=1    1 | conn>0 before   65: cut   44, to 0   12
+  no cover, d3+                      n  103 | gone<=16    7/102  stood to end   13 life med 47.5  | cause other 4 tspike 86 | kills>=1  102 med 3    | theal>=1   40 | oheal>=1    8 | refeed>=1    1 | conn>0 before   63: cut   42, to 0   11
+  no cover, d3+, not kept            n   95 | gone<=16    7/94   stood to end   11 life med 42.0  | cause other 4 tspike 80 | kills>=1   94 med 3    | theal>=1   37 | oheal>=1    0 | refeed>=1    1 | conn>0 before   62: cut   41, to 0   11
+  no cover, d3+, raider kept (oheal) n    8 | gone<=16    0/8    stood to end    2 life med 100.0 | cause tspike 6 | kills>=1    8 med 3.0  | theal>=1    3 | oheal>=1    8 | refeed>=1    0 | conn>0 before    1: cut    1, to 0    0
+  no cover, d3+, touches >= 2        n   99 | gone<=16    5/98   stood to end   12 life med 53    | cause other 4 tspike 83 | kills>=1   99 med 3    | theal>=1   37 | oheal>=1    8 | refeed>=1    1 | conn>0 before   59: cut   41, to 0   11
+  no cover, d3+, touches 1           n    4 | gone<=16    2/4    stood to end    1 life med 16    | cause tspike 3 | kills>=1    3 med 1.0  | theal>=1    3 | oheal>=1    0 | refeed>=1    0 | conn>0 before    4: cut    1, to 0    0
+
+Cookie SE [top8] rank 5: seats 78, with a raid spike 44 (won 17 of those; won 32 of the 34 without); latest version 28 (78 seats)
+  all                                n  263 | gone<=16   54/259  stood to end   56 life med 23    | cause other 8 tspike 199 | kills>=1  258 med 3    | theal>=1  126 | oheal>=1   31 | refeed>=1   13 | conn>0 before  198: cut  129, to 0   36
+  latest version                     n  263 | gone<=16   54/259  stood to end   56 life med 23    | cause other 8 tspike 199 | kills>=1  258 med 3    | theal>=1  126 | oheal>=1   31 | refeed>=1   13 | conn>0 before  198: cut  129, to 0   36
+  raider = us                        n    5 | gone<=16    2/5    stood to end    1 life med 18.0  | cause tspike 4 | kills>=1    5 med 2    | theal>=1    5 | oheal>=1    2 | refeed>=1    1 | conn>0 before    5: cut    1, to 0    0
+  raider not us                      n  258 | gone<=16   52/254  stood to end   55 life med 23    | cause other 8 tspike 195 | kills>=1  253 med 3.0  | theal>=1  121 | oheal>=1   29 | refeed>=1   12 | conn>0 before  193: cut  128, to 0   36
+  d2                                 n   42 | gone<=16    8/40   stood to end   11 life med 19    | cause other 2 tspike 29 | kills>=1   42 med 3.0  | theal>=1   20 | oheal>=1    7 | refeed>=1    0 | conn>0 before   34: cut   12, to 0    6
+  d3-4                               n   79 | gone<=16   26/79   stood to end   14 life med 18    | cause other 1 tspike 64 | kills>=1   76 med 3    | theal>=1   43 | oheal>=1   10 | refeed>=1    3 | conn>0 before   56: cut   46, to 0   17
+  d5-6                               n   57 | gone<=16   10/56   stood to end   12 life med 26    | cause tspike 45 | kills>=1   56 med 3    | theal>=1   31 | oheal>=1    2 | refeed>=1    3 | conn>0 before   42: cut   34, to 0    5
+  d7+                                n   85 | gone<=16   10/84   stood to end   19 life med 29.5  | cause other 5 tspike 61 | kills>=1   84 med 3    | theal>=1   32 | oheal>=1   12 | refeed>=1    7 | conn>0 before   66: cut   37, to 0    8
+  under cover at birth               n   47 | gone<=16   22/47   stood to end    9 life med 13.0  | cause tspike 38 | kills>=1   42 med 2    | theal>=1   24 | oheal>=1   16 | refeed>=1    3 | conn>0 before   38: cut   22, to 0    5
+  no cover at birth                  n  216 | gone<=16   32/212  stood to end   47 life med 25    | cause other 8 tspike 161 | kills>=1  216 med 3.0  | theal>=1  102 | oheal>=1   15 | refeed>=1   10 | conn>0 before  160: cut  107, to 0   31
+  no cover, d3+                      n  178 | gone<=16   25/176  stood to end   36 life med 26.0  | cause other 6 tspike 136 | kills>=1  178 med 3.0  | theal>=1   83 | oheal>=1   10 | refeed>=1   10 | conn>0 before  129: cut   96, to 0   25
+  no cover, d3+, not kept            n  168 | gone<=16   25/166  stood to end   33 life med 26    | cause other 5 tspike 130 | kills>=1  168 med 3.0  | theal>=1   76 | oheal>=1    0 | refeed>=1    9 | conn>0 before  121: cut   89, to 0   24
+  no cover, d3+, raider kept (oheal) n   10 | gone<=16    0/10   stood to end    3 life med 134   | cause other 1 tspike 6 | kills>=1   10 med 2.5  | theal>=1    7 | oheal>=1   10 | refeed>=1    1 | conn>0 before    8: cut    7, to 0    1
+  no cover, d3+, touches >= 2        n  169 | gone<=16   25/167  stood to end   33 life med 26.0  | cause other 5 tspike 131 | kills>=1  169 med 3    | theal>=1   80 | oheal>=1    9 | refeed>=1   10 | conn>0 before  124: cut   94, to 0   25
+  no cover, d3+, touches 1           n    9 | gone<=16    0/9    stood to end    3 life med 54.0  | cause other 1 tspike 5 | kills>=1    9 med 1    | theal>=1    3 | oheal>=1    1 | refeed>=1    0 | conn>0 before    5: cut    2, to 0    0
+
+Coreflood [top8] rank 6: seats 49, with a raid spike 28 (won 8 of those; won 18 of the 21 without); latest version 168 (3 seats)
+  all                                n  154 | gone<=16   25/153  stood to end   99 life med 27    | cause builder 2 other 3 tspike 50 | kills>=1  154 med 4.0  | theal>=1   52 | oheal>=1   14 | refeed>=1   47 | conn>0 before  114: cut  100, to 0   23
+  latest version                     n 0
+  raider = us                        n 0
+  raider not us                      n  154 | gone<=16   25/153  stood to end   99 life med 27    | cause builder 2 other 3 tspike 50 | kills>=1  154 med 4.0  | theal>=1   52 | oheal>=1   14 | refeed>=1   47 | conn>0 before  114: cut  100, to 0   23
+  d2                                 n   12 | gone<=16    3/12   stood to end    9 life med 12    | cause other 1 tspike 2 | kills>=1   12 med 2.0  | theal>=1    1 | oheal>=1    0 | refeed>=1    3 | conn>0 before    8: cut    4, to 0    3
+  d3-4                               n   46 | gone<=16    5/45   stood to end   32 life med 35.5  | cause builder 2 other 1 tspike 11 | kills>=1   46 med 4.0  | theal>=1   18 | oheal>=1    5 | refeed>=1   16 | conn>0 before   26: cut   22, to 0    7
+  d5-6                               n   24 | gone<=16    3/24   stood to end   20 life med 14.0  | cause tspike 4 | kills>=1   24 med 4.0  | theal>=1    6 | oheal>=1    2 | refeed>=1    8 | conn>0 before   20: cut   19, to 0    5
+  d7+                                n   72 | gone<=16   14/72   stood to end   38 life med 29.5  | cause other 1 tspike 33 | kills>=1   72 med 4.0  | theal>=1   27 | oheal>=1    7 | refeed>=1   20 | conn>0 before   60: cut   55, to 0    8
+  under cover at birth               n   25 | gone<=16   20/25   stood to end    3 life med 12.0  | cause other 1 tspike 21 | kills>=1   25 med 3    | theal>=1    9 | oheal>=1    6 | refeed>=1    9 | conn>0 before   21: cut   19, to 0    4
+  no cover at birth                  n  129 | gone<=16    5/128  stood to end   96 life med 41    | cause builder 2 other 2 tspike 29 | kills>=1  129 med 4    | theal>=1   43 | oheal>=1    8 | refeed>=1   38 | conn>0 before   93: cut   81, to 0   19
+  no cover, d3+                      n  119 | gone<=16    4/118  stood to end   87 life med 41.0  | cause builder 2 other 1 tspike 29 | kills>=1  119 med 4    | theal>=1   43 | oheal>=1    8 | refeed>=1   35 | conn>0 before   86: cut   78, to 0   17
+  no cover, d3+, not kept            n  111 | gone<=16    3/110  stood to end   85 life med 40.5  | cause other 1 tspike 25 | kills>=1  111 med 4    | theal>=1   41 | oheal>=1    0 | refeed>=1   32 | conn>0 before   79: cut   71, to 0   16
+  no cover, d3+, raider kept (oheal) n    8 | gone<=16    1/8    stood to end    2 life med 49.0  | cause builder 2 tspike 4 | kills>=1    8 med 4.0  | theal>=1    2 | oheal>=1    8 | refeed>=1    3 | conn>0 before    7: cut    7, to 0    1
+  no cover, d3+, touches >= 2        n  116 | gone<=16    4/115  stood to end   84 life med 41.0  | cause builder 2 other 1 tspike 29 | kills>=1  116 med 4.0  | theal>=1   43 | oheal>=1    8 | refeed>=1   35 | conn>0 before   84: cut   78, to 0   17
+  no cover, d3+, touches 1           n    3 | gone<=16    0/3    stood to end    3 life med None  | cause - | kills>=1    3 med 1    | theal>=1    0 | oheal>=1    0 | refeed>=1    0 | conn>0 before    2: cut    0, to 0    0
+
+O(1) [top8] rank 7: seats 73, with a raid spike 31 (won 13 of those; won 34 of the 42 without); latest version 76 (34 seats)
+  all                                n  231 | gone<=16   89/231  stood to end   33 life med 19.5  | cause other 2 tspike 165 turret 31 | kills>=1  220 med 3    | theal>=1  142 | oheal>=1   30 | refeed>=1    9 | conn>0 before  141: cut   87, to 0   35
+  latest version                     n  191 | gone<=16   73/191  stood to end   20 life med 21    | cause other 2 tspike 142 turret 27 | kills>=1  181 med 3    | theal>=1  122 | oheal>=1   14 | refeed>=1    9 | conn>0 before  117: cut   73, to 0   29
+  raider = us                        n   17 | gone<=16   11/17   stood to end    0 life med 12    | cause tspike 13 turret 4 | kills>=1   14 med 3    | theal>=1   12 | oheal>=1    7 | refeed>=1    0 | conn>0 before   16: cut    6, to 0    2
+  raider not us                      n  214 | gone<=16   78/214  stood to end   33 life med 21    | cause other 2 tspike 152 turret 27 | kills>=1  206 med 3.0  | theal>=1  130 | oheal>=1   23 | refeed>=1    9 | conn>0 before  125: cut   81, to 0   33
+  d2                                 n   38 | gone<=16   18/38   stood to end   10 life med 10.0  | cause other 1 tspike 26 turret 1 | kills>=1   38 med 2.0  | theal>=1   25 | oheal>=1    8 | refeed>=1    1 | conn>0 before   25: cut   18, to 0    4
+  d3-4                               n   99 | gone<=16   36/99   stood to end    5 life med 21.5  | cause other 1 tspike 71 turret 22 | kills>=1   91 med 3    | theal>=1   66 | oheal>=1   11 | refeed>=1    7 | conn>0 before   61: cut   46, to 0   21
+  d5-6                               n   50 | gone<=16   27/50   stood to end    4 life med 13.0  | cause tspike 39 turret 7 | kills>=1   48 med 3.0  | theal>=1   31 | oheal>=1    5 | refeed>=1    1 | conn>0 before   22: cut   17, to 0    8
+  d7+                                n   44 | gone<=16    8/44   stood to end   14 life med 26.0  | cause tspike 29 turret 1 | kills>=1   43 med 3.0  | theal>=1   20 | oheal>=1    6 | refeed>=1    0 | conn>0 before   33: cut    6, to 0    2
+  under cover at birth               n   69 | gone<=16   55/69   stood to end    3 life med 10.0  | cause tspike 66 | kills>=1   60 med 2    | theal>=1   59 | oheal>=1   16 | refeed>=1    1 | conn>0 before   40: cut   27, to 0   12
+  no cover at birth                  n  162 | gone<=16   34/162  stood to end   30 life med 27.0  | cause other 2 tspike 99 turret 31 | kills>=1  160 med 3.0  | theal>=1   83 | oheal>=1   14 | refeed>=1    8 | conn>0 before  101: cut   60, to 0   23
+  no cover, d3+                      n  136 | gone<=16   26/136  stood to end   21 life med 28    | cause other 1 tspike 84 turret 30 | kills>=1  134 med 3.0  | theal>=1   69 | oheal>=1   10 | refeed>=1    7 | conn>0 before   87: cut   50, to 0   21
+  no cover, d3+, not kept            n  126 | gone<=16   24/126  stood to end   21 life med 28    | cause other 1 tspike 75 turret 29 | kills>=1  124 med 3.0  | theal>=1   63 | oheal>=1    0 | refeed>=1    7 | conn>0 before   81: cut   47, to 0   18
+  no cover, d3+, raider kept (oheal) n   10 | gone<=16    2/10   stood to end    0 life med 41.5  | cause tspike 9 turret 1 | kills>=1   10 med 2.5  | theal>=1    6 | oheal>=1   10 | refeed>=1    0 | conn>0 before    6: cut    3, to 0    3
+  no cover, d3+, touches >= 2        n  115 | gone<=16   20/115  stood to end   19 life med 29.0  | cause other 1 tspike 69 turret 26 | kills>=1  115 med 3    | theal>=1   59 | oheal>=1    7 | refeed>=1    7 | conn>0 before   70: cut   40, to 0   15
+  no cover, d3+, touches 1           n   21 | gone<=16    6/21   stood to end    2 life med 27    | cause tspike 15 turret 4 | kills>=1   19 med 1    | theal>=1   10 | oheal>=1    3 | refeed>=1    0 | conn>0 before   17: cut   10, to 0    6
+
+AlphaDuck [top8] rank 8: seats 73, with a raid spike 39 (won 20 of those; won 31 of the 34 without); latest version 208 (73 seats)
+  all                                n  226 | gone<=16   74/222  stood to end   39 life med 20    | cause builder 5 other 1 tspike 171 turret 10 | kills>=1  200 med 3.0  | theal>=1  121 | oheal>=1   54 | refeed>=1   15 | conn>0 before  153: cut   75, to 0   37
+  latest version                     n  226 | gone<=16   74/222  stood to end   39 life med 20    | cause builder 5 other 1 tspike 171 turret 10 | kills>=1  200 med 3.0  | theal>=1  121 | oheal>=1   54 | refeed>=1   15 | conn>0 before  153: cut   75, to 0   37
+  raider = us                        n   15 | gone<=16   10/15   stood to end    1 life med 16.0  | cause tspike 10 turret 4 | kills>=1   11 med 1    | theal>=1    8 | oheal>=1    4 | refeed>=1    0 | conn>0 before   15: cut    0, to 0    0
+  raider not us                      n  211 | gone<=16   64/207  stood to end   38 life med 20    | cause builder 5 other 1 tspike 161 turret 6 | kills>=1  189 med 3    | theal>=1  113 | oheal>=1   50 | refeed>=1   15 | conn>0 before  138: cut   75, to 0   37
+  d2                                 n   70 | gone<=16   13/67   stood to end   13 life med 39    | cause builder 1 tspike 53 turret 3 | kills>=1   67 med 3.0  | theal>=1   32 | oheal>=1   24 | refeed>=1    9 | conn>0 before   47: cut   37, to 0   26
+  d3-4                               n   50 | gone<=16   17/50   stood to end    9 life med 19    | cause builder 4 tspike 37 | kills>=1   38 med 1.5  | theal>=1   31 | oheal>=1   13 | refeed>=1    1 | conn>0 before   32: cut   14, to 0    7
+  d5-6                               n   27 | gone<=16   17/27   stood to end    4 life med 15    | cause tspike 23 | kills>=1   26 med 3    | theal>=1   19 | oheal>=1    1 | refeed>=1    3 | conn>0 before   16: cut   10, to 0    4
+  d7+                                n   79 | gone<=16   27/78   stood to end   13 life med 19.5  | cause other 1 tspike 58 turret 7 | kills>=1   69 med 3    | theal>=1   39 | oheal>=1   16 | refeed>=1    2 | conn>0 before   58: cut   14, to 0    0
+  under cover at birth               n   74 | gone<=16   37/72   stood to end    5 life med 16    | cause other 1 tspike 64 turret 4 | kills>=1   63 med 2.0  | theal>=1   49 | oheal>=1   16 | refeed>=1    7 | conn>0 before   59: cut   34, to 0   17
+  no cover at birth                  n  152 | gone<=16   37/150  stood to end   34 life med 24.0  | cause builder 5 tspike 107 turret 6 | kills>=1  137 med 3.0  | theal>=1   72 | oheal>=1   38 | refeed>=1    8 | conn>0 before   94: cut   41, to 0   20
+  no cover, d3+                      n  115 | gone<=16   35/115  stood to end   24 life med 20    | cause builder 4 tspike 81 turret 6 | kills>=1  102 med 3    | theal>=1   56 | oheal>=1   23 | refeed>=1    4 | conn>0 before   75: cut   26, to 0    9
+  no cover, d3+, not kept            n   92 | gone<=16   33/92   stood to end   23 life med 17    | cause builder 4 tspike 61 turret 4 | kills>=1   81 med 3.0  | theal>=1   44 | oheal>=1    0 | refeed>=1    3 | conn>0 before   62: cut   22, to 0    8
+  no cover, d3+, raider kept (oheal) n   23 | gone<=16    2/23   stood to end    1 life med 43.0  | cause tspike 20 turret 2 | kills>=1   21 med 1    | theal>=1   12 | oheal>=1   23 | refeed>=1    1 | conn>0 before   13: cut    4, to 0    1
+  no cover, d3+, touches >= 2        n   84 | gone<=16   27/84   stood to end   23 life med 18    | cause builder 4 tspike 53 turret 4 | kills>=1   80 med 3.0  | theal>=1   38 | oheal>=1   11 | refeed>=1    4 | conn>0 before   53: cut   19, to 0    4
+  no cover, d3+, touches 1           n   31 | gone<=16    8/31   stood to end    1 life med 29.5  | cause tspike 28 turret 2 | kills>=1   22 med 1    | theal>=1   18 | oheal>=1   12 | refeed>=1    0 | conn>0 before   22: cut    7, to 0    5
+
+The Flotte Experience [band] rank 10: seats 96, with a raid spike 35 (won 9 of those; won 55 of the 61 without); latest version 76 (96 seats)
+  all                                n  182 | gone<=16   36/178  stood to end  114 life med 16.0  | cause builder 1 other 2 tspike 65 | kills>=1  181 med 3.0  | theal>=1   54 | oheal>=1    2 | refeed>=1   17 | conn>0 before  151: cut  128, to 0   36
+  latest version                     n  182 | gone<=16   36/178  stood to end  114 life med 16.0  | cause builder 1 other 2 tspike 65 | kills>=1  181 med 3.0  | theal>=1   54 | oheal>=1    2 | refeed>=1   17 | conn>0 before  151: cut  128, to 0   36
+  raider = us                        n    7 | gone<=16    0/4    stood to end    4 life med 21    | cause tspike 3 | kills>=1    6 med 1    | theal>=1    6 | oheal>=1    2 | refeed>=1    1 | conn>0 before    6: cut    4, to 0    0
+  raider not us                      n  175 | gone<=16   36/174  stood to end  110 life med 16    | cause builder 1 other 2 tspike 62 | kills>=1  175 med 3    | theal>=1   48 | oheal>=1    0 | refeed>=1   16 | conn>0 before  145: cut  124, to 0   36
+  d2                                 n   10 | gone<=16    1/10   stood to end    0 life med 24.0  | cause tspike 10 | kills>=1   10 med 3.0  | theal>=1    9 | oheal>=1    0 | refeed>=1    0 | conn>0 before   10: cut   10, to 0    0
+  d3-4                               n   79 | gone<=16   16/79   stood to end   51 life med 14.0  | cause tspike 28 | kills>=1   79 med 3    | theal>=1   21 | oheal>=1    0 | refeed>=1   10 | conn>0 before   68: cut   54, to 0   15
+  d5-6                               n   53 | gone<=16   16/52   stood to end   30 life med 15    | cause builder 1 tspike 22 | kills>=1   53 med 4    | theal>=1   16 | oheal>=1    1 | refeed>=1    4 | conn>0 before   45: cut   42, to 0   17
+  d7+                                n   40 | gone<=16    3/37   stood to end   33 life med 18    | cause other 2 tspike 5 | kills>=1   39 med 3.0  | theal>=1    8 | oheal>=1    1 | refeed>=1    3 | conn>0 before   28: cut   22, to 0    4
+  under cover at birth               n   14 | gone<=16    8/13   stood to end    2 life med 15.0  | cause tspike 12 | kills>=1   14 med 2.0  | theal>=1   11 | oheal>=1    2 | refeed>=1    1 | conn>0 before    6: cut    5, to 0    2
+  no cover at birth                  n  168 | gone<=16   28/165  stood to end  112 life med 16.5  | cause builder 1 other 2 tspike 53 | kills>=1  167 med 3.0  | theal>=1   43 | oheal>=1    0 | refeed>=1   16 | conn>0 before  145: cut  123, to 0   34
+  no cover, d3+                      n  158 | gone<=16   27/155  stood to end  112 life med 16.0  | cause builder 1 other 2 tspike 43 | kills>=1  157 med 3.0  | theal>=1   34 | oheal>=1    0 | refeed>=1   16 | conn>0 before  135: cut  113, to 0   34
+  no cover, d3+, not kept            n  158 | gone<=16   27/155  stood to end  112 life med 16.0  | cause builder 1 other 2 tspike 43 | kills>=1  157 med 3.0  | theal>=1   34 | oheal>=1    0 | refeed>=1   16 | conn>0 before  135: cut  113, to 0   34
+  no cover, d3+, raider kept (oheal) n 0
+  no cover, d3+, touches >= 2        n  156 | gone<=16   27/155  stood to end  110 life med 16.0  | cause builder 1 other 2 tspike 43 | kills>=1  156 med 3.0  | theal>=1   34 | oheal>=1    0 | refeed>=1   16 | conn>0 before  133: cut  112, to 0   33
+  no cover, d3+, touches 1           n    2 | gone<=16    0/0    stood to end    2 life med None  | cause - | kills>=1    1 med 0.5  | theal>=1    0 | oheal>=1    0 | refeed>=1    0 | conn>0 before    2: cut    1, to 0    1
+
+Lorem Ipsum [band] rank 18: seats 71, with a raid spike 28 (won 25 of those; won 29 of the 43 without); latest version 74 (71 seats)
+  all                                n   58 | gone<=16    5/57   stood to end   51 life med 6     | cause turret 7 | kills>=1   56 med 4.0  | theal>=1   33 | oheal>=1    0 | refeed>=1   44 | conn>0 before   55: cut    4, to 0    0
+  latest version                     n   58 | gone<=16    5/57   stood to end   51 life med 6     | cause turret 7 | kills>=1   56 med 4.0  | theal>=1   33 | oheal>=1    0 | refeed>=1   44 | conn>0 before   55: cut    4, to 0    0
+  raider = us                        n   58 | gone<=16    5/57   stood to end   51 life med 6     | cause turret 7 | kills>=1   56 med 4.0  | theal>=1   33 | oheal>=1    0 | refeed>=1   44 | conn>0 before   55: cut    4, to 0    0
+  raider not us                      n 0
+  d2                                 n    1 | gone<=16    0/1    stood to end    1 life med None  | cause - | kills>=1    1 med 14   | theal>=1    1 | oheal>=1    0 | refeed>=1    1 | conn>0 before    1: cut    0, to 0    0
+  d3-4                               n    4 | gone<=16    0/4    stood to end    3 life med 306   | cause turret 1 | kills>=1    4 med 4.5  | theal>=1    2 | oheal>=1    0 | refeed>=1    4 | conn>0 before    4: cut    0, to 0    0
+  d5-6                               n    4 | gone<=16    0/4    stood to end    4 life med None  | cause - | kills>=1    4 med 15.0 | theal>=1    3 | oheal>=1    0 | refeed>=1    4 | conn>0 before    2: cut    1, to 0    0
+  d7+                                n   49 | gone<=16    5/48   stood to end   43 life med 5.5   | cause turret 6 | kills>=1   47 med 3    | theal>=1   27 | oheal>=1    0 | refeed>=1   35 | conn>0 before   48: cut    3, to 0    0
+  under cover at birth               n 0
+  no cover at birth                  n   58 | gone<=16    5/57   stood to end   51 life med 6     | cause turret 7 | kills>=1   56 med 4.0  | theal>=1   33 | oheal>=1    0 | refeed>=1   44 | conn>0 before   55: cut    4, to 0    0
+  no cover, d3+                      n   57 | gone<=16    5/56   stood to end   50 life med 6     | cause turret 7 | kills>=1   55 med 4    | theal>=1   32 | oheal>=1    0 | refeed>=1   43 | conn>0 before   54: cut    4, to 0    0
+  no cover, d3+, not kept            n   57 | gone<=16    5/56   stood to end   50 life med 6     | cause turret 7 | kills>=1   55 med 4    | theal>=1   32 | oheal>=1    0 | refeed>=1   43 | conn>0 before   54: cut    4, to 0    0
+  no cover, d3+, raider kept (oheal) n 0
+  no cover, d3+, touches >= 2        n   53 | gone<=16    5/52   stood to end   46 life med 6     | cause turret 7 | kills>=1   51 med 4    | theal>=1   29 | oheal>=1    0 | refeed>=1   41 | conn>0 before   50: cut    4, to 0    0
+  no cover, d3+, touches 1           n    4 | gone<=16    0/4    stood to end    4 life med None  | cause - | kills>=1    4 med 1.0  | theal>=1    3 | oheal>=1    0 | refeed>=1    2 | conn>0 before    4: cut    0, to 0    0
+
+5m [band] rank 19: seats 85, with a raid spike 2 (won 2 of those; won 18 of the 83 without); latest version 3 (85 seats)
+  all                                n    3 | gone<=16    0/2    stood to end    3 life med None  | cause - | kills>=1    2 med 1    | theal>=1    1 | oheal>=1    0 | refeed>=1    2 | conn>0 before    3: cut    1, to 0    0
+  latest version                     n    3 | gone<=16    0/2    stood to end    3 life med None  | cause - | kills>=1    2 med 1    | theal>=1    1 | oheal>=1    0 | refeed>=1    2 | conn>0 before    3: cut    1, to 0    0
+  raider = us                        n    3 | gone<=16    0/2    stood to end    3 life med None  | cause - | kills>=1    2 med 1    | theal>=1    1 | oheal>=1    0 | refeed>=1    2 | conn>0 before    3: cut    1, to 0    0
+  raider not us                      n 0
+  d2                                 n 0
+  d3-4                               n 0
+  d5-6                               n 0
+  d7+                                n    3 | gone<=16    0/2    stood to end    3 life med None  | cause - | kills>=1    2 med 1    | theal>=1    1 | oheal>=1    0 | refeed>=1    2 | conn>0 before    3: cut    1, to 0    0
+  under cover at birth               n    1 | gone<=16    0/0    stood to end    1 life med None  | cause - | kills>=1    0 med 0    | theal>=1    1 | oheal>=1    0 | refeed>=1    0 | conn>0 before    1: cut    0, to 0    0
+  no cover at birth                  n    2 | gone<=16    0/2    stood to end    2 life med None  | cause - | kills>=1    2 med 1.5  | theal>=1    0 | oheal>=1    0 | refeed>=1    2 | conn>0 before    2: cut    1, to 0    0
+  no cover, d3+                      n    2 | gone<=16    0/2    stood to end    2 life med None  | cause - | kills>=1    2 med 1.5  | theal>=1    0 | oheal>=1    0 | refeed>=1    2 | conn>0 before    2: cut    1, to 0    0
+  no cover, d3+, not kept            n    2 | gone<=16    0/2    stood to end    2 life med None  | cause - | kills>=1    2 med 1.5  | theal>=1    0 | oheal>=1    0 | refeed>=1    2 | conn>0 before    2: cut    1, to 0    0
+  no cover, d3+, raider kept (oheal) n 0
+  no cover, d3+, touches >= 2        n    1 | gone<=16    0/1    stood to end    1 life med None  | cause - | kills>=1    1 med 2    | theal>=1    0 | oheal>=1    0 | refeed>=1    1 | conn>0 before    1: cut    1, to 0    0
+  no cover, d3+, touches 1           n    1 | gone<=16    0/1    stood to end    1 life med None  | cause - | kills>=1    1 med 1    | theal>=1    0 | oheal>=1    0 | refeed>=1    1 | conn>0 before    1: cut    0, to 0    0
+
+Big O [band] rank 23: seats 79, with a raid spike 20 (won 18 of those; won 31 of the 59 without); latest version 25 (79 seats)
+  all                                n   43 | gone<=16    0/41   stood to end   43 life med None  | cause - | kills>=1   41 med 16   | theal>=1   23 | oheal>=1    0 | refeed>=1   34 | conn>0 before   43: cut   18, to 0    0
+  latest version                     n   43 | gone<=16    0/41   stood to end   43 life med None  | cause - | kills>=1   41 med 16   | theal>=1   23 | oheal>=1    0 | refeed>=1   34 | conn>0 before   43: cut   18, to 0    0
+  raider = us                        n   43 | gone<=16    0/41   stood to end   43 life med None  | cause - | kills>=1   41 med 16   | theal>=1   23 | oheal>=1    0 | refeed>=1   34 | conn>0 before   43: cut   18, to 0    0
+  raider not us                      n 0
+  d2                                 n    3 | gone<=16    0/3    stood to end    3 life med None  | cause - | kills>=1    3 med 17   | theal>=1    1 | oheal>=1    0 | refeed>=1    3 | conn>0 before    3: cut    2, to 0    0
+  d3-4                               n    5 | gone<=16    0/4    stood to end    5 life med None  | cause - | kills>=1    4 med 3    | theal>=1    2 | oheal>=1    0 | refeed>=1    2 | conn>0 before    5: cut    1, to 0    0
+  d5-6                               n    6 | gone<=16    0/6    stood to end    6 life med None  | cause - | kills>=1    6 med 16.5 | theal>=1    4 | oheal>=1    0 | refeed>=1    4 | conn>0 before    6: cut    0, to 0    0
+  d7+                                n   29 | gone<=16    0/28   stood to end   29 life med None  | cause - | kills>=1   28 med 16   | theal>=1   16 | oheal>=1    0 | refeed>=1   25 | conn>0 before   29: cut   15, to 0    0
+  under cover at birth               n 0
+  no cover at birth                  n   43 | gone<=16    0/41   stood to end   43 life med None  | cause - | kills>=1   41 med 16   | theal>=1   23 | oheal>=1    0 | refeed>=1   34 | conn>0 before   43: cut   18, to 0    0
+  no cover, d3+                      n   40 | gone<=16    0/38   stood to end   40 life med None  | cause - | kills>=1   38 med 15.0 | theal>=1   22 | oheal>=1    0 | refeed>=1   31 | conn>0 before   40: cut   16, to 0    0
+  no cover, d3+, not kept            n   40 | gone<=16    0/38   stood to end   40 life med None  | cause - | kills>=1   38 med 15.0 | theal>=1   22 | oheal>=1    0 | refeed>=1   31 | conn>0 before   40: cut   16, to 0    0
+  no cover, d3+, raider kept (oheal) n 0
+  no cover, d3+, touches >= 2        n   35 | gone<=16    0/33   stood to end   35 life med None  | cause - | kills>=1   33 med 21   | theal>=1   19 | oheal>=1    0 | refeed>=1   30 | conn>0 before   35: cut   16, to 0    0
+  no cover, d3+, touches 1           n    5 | gone<=16    0/5    stood to end    5 life med None  | cause - | kills>=1    5 med 1    | theal>=1    3 | oheal>=1    0 | refeed>=1    1 | conn>0 before    5: cut    0, to 0    0
+
+Leviathan [band] rank 31: seats 71, with a raid spike 8 (won 6 of those; won 14 of the 63 without); latest version 136 (71 seats)
+  all                                n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  latest version                     n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  raider = us                        n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  raider not us                      n 0
+  d2                                 n 0
+  d3-4                               n 0
+  d5-6                               n    4 | gone<=16    0/3    stood to end    4 life med None  | cause - | kills>=1    4 med 2.0  | theal>=1    4 | oheal>=1    0 | refeed>=1    3 | conn>0 before    4: cut    0, to 0    0
+  d7+                                n    6 | gone<=16    0/5    stood to end    6 life med None  | cause - | kills>=1    6 med 3.5  | theal>=1    3 | oheal>=1    0 | refeed>=1    3 | conn>0 before    6: cut    0, to 0    0
+  under cover at birth               n 0
+  no cover at birth                  n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  no cover, d3+                      n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  no cover, d3+, not kept            n   10 | gone<=16    0/8    stood to end   10 life med None  | cause - | kills>=1   10 med 3.0  | theal>=1    7 | oheal>=1    0 | refeed>=1    6 | conn>0 before   10: cut    0, to 0    0
+  no cover, d3+, raider kept (oheal) n 0
+  no cover, d3+, touches >= 2        n    8 | gone<=16    0/8    stood to end    8 life med None  | cause - | kills>=1    8 med 3.5  | theal>=1    6 | oheal>=1    0 | refeed>=1    6 | conn>0 before    8: cut    0, to 0    0
+  no cover, d3+, touches 1           n    2 | gone<=16    0/0    stood to end    2 life med None  | cause - | kills>=1    2 med 1.0  | theal>=1    1 | oheal>=1    0 | refeed>=1    0 | conn>0 before    2: cut    0, to 0    0
+
+== band teams together: seats 567, with a raid spike 186 (won 90 of those; won 212 of the 381 without)
+  all                                n  766 | gone<=16  209/746  stood to end  274 life med 19.0  | cause builder 1 other 7 tspike 426 turret 58 | kills>=1  688 med 3.0  | theal>=1  420 | oheal>=1   53 | refeed>=1  122 | conn>0 before  613: cut  302, to 0   95
+  no cover at birth                  n  594 | gone<=16   96/579  stood to end  263 life med 24    | cause builder 1 other 7 tspike 268 turret 55 | kills>=1  569 med 3.0  | theal>=1  265 | oheal>=1   25 | refeed>=1  103 | conn>0 before  485: cut  242, to 0   64
+  no cover, d3+                      n  557 | gone<=16   92/543  stood to end  257 life med 25.0  | cause builder 1 other 7 tspike 237 turret 55 | kills>=1  532 med 3    | theal>=1  239 | oheal>=1   23 | refeed>=1   99 | conn>0 before  468: cut  230, to 0   64
+  no cover, d3+, not kept            n  534 | gone<=16   91/520  stood to end  251 life med 23    | cause builder 1 other 5 tspike 223 turret 54 | kills>=1  509 med 3.0  | theal>=1  228 | oheal>=1    0 | refeed>=1   99 | conn>0 before  455: cut  228, to 0   62
+  no cover, d3+, raider kept (oheal) n   23 | gone<=16    1/23   stood to end    6 life med 76    | cause other 2 tspike 14 turret 1 | kills>=1   23 med 3    | theal>=1   11 | oheal>=1   23 | refeed>=1    0 | conn>0 before   13: cut    2, to 0    2
+  under cover at birth               n  172 | gone<=16  113/167  stood to end   11 life med 15    | cause tspike 158 turret 3 | kills>=1  119 med 1.0  | theal>=1  155 | oheal>=1   28 | refeed>=1   19 | conn>0 before  128: cut   60, to 0   31
+  under cover, raider kept (oheal)   n   28 | gone<=16    3/27   stood to end    6 life med 34.5  | cause tspike 21 turret 1 | kills>=1   17 med 1.0  | theal>=1   24 | oheal>=1   28 | refeed>=1    1 | conn>0 before   20: cut    6, to 0    2
+  raider not us                      n  641 | gone<=16  202/630  stood to end  162 life med 19    | cause builder 1 other 7 tspike 421 turret 50 | kills>=1  569 med 3    | theal>=1  348 | oheal>=1   51 | refeed>=1   35 | conn>0 before  492: cut  275, to 0   95
+  raider not us, no cover, d3+       n  442 | gone<=16   86/435  stood to end  152 life med 26.5  | cause builder 1 other 7 tspike 235 turret 47 | kills>=1  422 med 3.0  | theal>=1  175 | oheal>=1   23 | refeed>=1   17 | conn>0 before  356: cut  206, to 0   64
+
+== top8 teams together: seats 938, with a raid spike 532 (won 264 of those; won 344 of the 406 without)
+  all                                n 3577 | gone<=16 1280/3542 stood to end  595 life med 18.5  | cause builder 50 other 315 tspike 2525 turret 92 | kills>=1 3398 med 3    | theal>=1 1709 | oheal>=1  681 | refeed>=1  246 | conn>0 before 2385: cut 1289, to 0  391
+  no cover at birth                  n 2157 | gone<=16  349/2135 stood to end  496 life med 28    | cause builder 33 other 194 tspike 1349 turret 85 | kills>=1 2108 med 3    | theal>=1  913 | oheal>=1  215 | refeed>=1  154 | conn>0 before 1473: cut  856, to 0  239
+  no cover, d3+                      n 1924 | gone<=16  309/1907 stood to end  423 life med 28    | cause builder 31 other 170 tspike 1216 turret 84 | kills>=1 1877 med 3.0  | theal>=1  821 | oheal>=1  178 | refeed>=1  144 | conn>0 before 1357: cut  792, to 0  208
+  no cover, d3+, not kept            n 1746 | gone<=16  287/1729 stood to end  401 life med 26    | cause builder 29 other 163 tspike 1073 turret 80 | kills>=1 1701 med 3.0  | theal>=1  712 | oheal>=1    0 | refeed>=1  129 | conn>0 before 1241: cut  729, to 0  190
+  no cover, d3+, raider kept (oheal) n  178 | gone<=16   22/178  stood to end   22 life med 45.0  | cause builder 2 other 7 tspike 143 turret 4 | kills>=1  176 med 3.0  | theal>=1  109 | oheal>=1  178 | refeed>=1   15 | conn>0 before  116: cut   63, to 0   18
+  under cover at birth               n 1420 | gone<=16  931/1407 stood to end   99 life med 13    | cause builder 17 other 121 tspike 1176 turret 7 | kills>=1 1290 med 2.0  | theal>=1  796 | oheal>=1  466 | refeed>=1   92 | conn>0 before  912: cut  433, to 0  152
+  under cover, raider kept (oheal)   n  466 | gone<=16  146/464  stood to end   64 life med 21.0  | cause builder 6 other 81 tspike 313 turret 2 | kills>=1  442 med 2.0  | theal>=1  203 | oheal>=1  466 | refeed>=1   34 | conn>0 before  277: cut  110, to 0   38
+  raider not us                      n 3534 | gone<=16 1254/3499 stood to end  592 life med 19.0  | cause builder 50 other 315 tspike 2494 turret 83 | kills>=1 3362 med 3.0  | theal>=1 1681 | oheal>=1  667 | refeed>=1  245 | conn>0 before 2343: cut 1282, to 0  389
+  raider not us, no cover, d3+       n 1904 | gone<=16  296/1887 stood to end  421 life med 28    | cause builder 31 other 170 tspike 1206 turret 76 | kills>=1 1861 med 3.0  | theal>=1  811 | oheal>=1  172 | refeed>=1  144 | conn>0 before 1337: cut  790, to 0  206
+
+EXIT lines: none

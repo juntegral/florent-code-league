@@ -1,0 +1,23 @@
+{
+ "what": "counts and rule arithmetic for docs/selection-argument-6.md (D7, the counter-raid on enemy delivery lines; pre-registered before raid.dry is built)",
+ "commands": [
+  "python3 -I experiments/2026-11-22-selection-6/scan6.py > experiments/2026-11-22-selection-6/scan6.txt 2> experiments/2026-11-22-selection-6/scan6.err",
+  "python3 -I experiments/2026-11-22-selection-6/tables6.py > experiments/2026-11-22-selection-6/tables6.txt",
+  "python3 -I experiments/2026-11-22-selection-6/lists6.py > experiments/2026-11-22-selection-6/lists6.txt",
+  "python3 -I experiments/2026-11-22-selection-6/cost6.py > experiments/2026-11-22-selection-6/cost6.txt",
+  "python3 -I experiments/2026-11-22-selection-6/teams6.py > experiments/2026-11-22-selection-6/teams6.txt 2> experiments/2026-11-22-selection-6/teams6.err",
+  "python3 -I experiments/2026-11-22-selection-6/teams6.py --tables > experiments/2026-11-22-selection-6/teams6_tables.txt",
+  "python3 -I -B rules/lint_citations.py docs/selection-argument-6.md > experiments/2026-11-22-selection-6/lint6.txt"
+ ],
+ "outputs": ["scan6.txt", "scan6_games.jsonl", "tables6.txt", "lists6.txt", "layer3_lists.json", "cost6.txt", "teams6.txt", "teams6_rows.jsonl", "teams6_seats.jsonl", "teams6_tables.txt", "lint6.txt"],
+ "replays": "scan6: 508 decoded (the list of selection 5: 252 band rows, 256 top-8 rows), 3 rows on the verdict-only maps listed and not decoded. teams6: 1012 decoded of 1514 feature files with a listed team; dropped before any decode: 349 on the verdict-only maps lofoten/samso/inari, 149 on oresund, 4 held-out. cost6 part B decodes the won games of the scan6 list again. Every decoded replay went through Holdout.why and graphfeat.refuse_holdout for both team ids after the map-name filter; no sealed map, no held-out game, no game on a verdict-only map; ops/cache/match_info not read",
+ "processes": "at most 2 worker processes (scan6, teams6); the other scripts 1",
+ "server_calls": 0,
+ "failed_commands": 0,
+ "notes": [
+  "scan6.py and teams6.py were run several times while the measures were being written (a crash on the round a core falls, added samples and fields, a broken edit of teams6.py); every earlier output was overwritten, the files here come from the final versions of the scripts and nothing from an earlier run is used",
+  "the feature pool grew between runs of teams6.py (1474 listed games in the first run, 1514 in the last): the numbers in the argument are those of the last run",
+  "scale, spike cost and the safe-walk distances are models (docstrings); the tile rule of the design is applied to the replay truth (all enemy line tiles known), an upper bound on what the bot can know"
+ ],
+ "lint": "(a) 0, (b) 0, (r) 0; (c) reports only"
+}

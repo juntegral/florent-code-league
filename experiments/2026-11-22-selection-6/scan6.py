@@ -24,6 +24,9 @@ Definitions (us = our side, them = the other; line = conveyor, harvester, splitt
                  bot-passable tiles (graphfeat.State.bot_passable) that never enters enemy spike reach ("safe walk");
                  dist = that walk's length from our spawn ring (dc) or from our nearest live builder (db) [model: other
                  bots, hidden mines and turret fire ignored]
+  rule           the tile rule of the design applied to the replay truth: tiles touching >= 2 enemy line tiles of any kind
+                 (the bot cannot tell delivering tiles), uncovered, safe walk; nearest to their core first, then most tiles,
+                 then shortest walk; up to 3 spikes, none beside an earlier one; "left" = their conn after each
   greedy k       spikes on exposed candidates, most harvesters cut first, until the enemy conn is 0 (None if it cannot)
   scale          [model] 1 + sum of our live entities' shares (doc:1334; R-SCALE-01, R-SCALE-04); spike cost floor(20 x scale)
   samples        r30, r60, r100, r150, r250, t0, dry, and arr = 20 rounds after our first departure (PREP -> GO, rr.phases);
@@ -169,6 +172,44 @@ def expose(st, us, them, row, ec, oc, cu):
             cands.append({"g": g, "hit": hit, "cut": cut, "n": len(hit), "cov": covered, "dc": dcs, "db": dbs, "dca": dca,
                           "d": cheb_block(g[0], g[1], ec), "do": cheb_block(g[0], g[1], oc),
                           "tur": g in tur or (bool(stands) and all(s in tur for s in stands))})
+    # the bot's rule (docs/selection-argument-6.md 5.2): it does not know which tiles deliver, so it counts every enemy
+    # line tile it has seen. Rule tiles = legal empty tiles touching >= 2 enemy line tiles (any), not covered, safe walk;
+    # order: nearest to their core, then most tiles touched, then shortest walk; a later spike not beside an earlier one
+    eline = set(p for p, b in st.bld.items() if b["team"] == them and b["kind"] in LINE)
+    rule = []
+    seen2 = set()
+    for (x, y) in eline:
+        for dx, dy in N8:
+            g = (x + dx, y + dy)
+            if g in seen2:
+                continue
+            seen2.add(g)
+            if not st.walkable(*g) or g in st.bld or cheb_block(g[0], g[1], ec) < 2 or g in cov:
+                continue
+            hit_all = set((g[0] + ax, g[1] + ay) for ax, ay in N8) & eline
+            if len(hit_all) < 2:
+                continue
+            stands = [(g[0] + ax, g[1] + ay) for ax, ay in N4 if st.bot_passable(g[0] + ax, g[1] + ay) and (g[0] + ax, g[1] + ay) not in cov]
+            dcs = min((dc[s] for s in stands if s in dc), default=None)
+            if dcs is None:
+                continue
+            rule.append((cheb_block(g[0], g[1], ec), -len(hit_all), dcs, g, hit_all))
+    rule.sort(key=lambda t: t[:4])
+    out["rule_n"] = len(rule)
+    if rule:
+        placed = []
+        removed = set()
+        steps = []
+        for d_, n_, dcs, g, hit_all in rule:
+            if len(placed) >= 3:
+                break
+            if any(max(abs(g[0] - q[0]), abs(g[1] - q[1])) <= 1 for q in placed):
+                continue
+            placed.append(g)
+            removed |= hit_all
+            rs = reach_removed(gg, removed)
+            steps.append({"left": sum(1 for p in ch if p in rs), "d": d_, "n": -n_, "dc": dcs})
+        out["rule"] = steps
     cutting = [c for c in cands if c["cut"] >= 1]
     exp = [c for c in cutting if not c["cov"] and c["dc"] is not None]
     out["cand"] = len(cands)

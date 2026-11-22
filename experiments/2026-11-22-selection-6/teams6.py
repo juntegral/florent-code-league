@@ -4,7 +4,8 @@ as the only data on "would a counter-raid stand": we ourselves almost never did 
 Teams: the band set of ops/gauntlets.json and ranks 1-8 of loop/ladder/20261121T233325Z-ladder.json.
 Games: every feature file in which a listed team plays (the pool() of experiments/scout/2026-11-22-layer01/scene_table.py:
 Holdout.why + graphfeat.refuse_holdout for both team ids, sealed maps refused), and BEFORE any decode the verdict-only
-maps lofoten, samso, inari are dropped by name. ops/cache/match_info is not read. Two worker processes.
+maps lofoten, samso, inari are dropped by name; oresund (the scripted economy map) is left out as in scan6.
+ops/cache/match_info is not read. Two worker processes.
 
 Per seat of a listed team T (O = its opponent in that game):
   raid spike     a spike of O with a line tile of T (conveyor, harvester, splitter) alive on its 8 neighbours at some
@@ -179,11 +180,91 @@ def line(label, R):
 
 
 def tables(T, rows, seats):
-    # oresund (the scripted economy map, bots/v11/config.py) is left out of the tables: no raid spike stood there
-    n_or = sum(1 for s in seats if s["map"] == "oresund")
-    assert not any(x["map"] == "oresund" for x in rows)
-    seats = [s for s in seats if s["map"] != "oresund"]
-    print("tables without oresund: %d seats dropped (0 raid spikes there), %d seats left" % (n_or, len(seats)))
+    print("raid spikes %d in %d seats (of %d seats)" % (len(rows), sum(1 for s in seats if s["raids"]), len(seats)))
+    order = sorted(T.items(), key=lambda kv: (kv[1]["rank"] or 99))
+    for tid, d in order:
+        R = [x for x in rows if x["team_id"] == tid]
+        ss = [s for s in seats if s["team_id"] == tid]
+        latest = max([s["version"] for s in ss if s["version"] is not None], default=None)
+        print("\n%s [%s] rank %s: seats %d, with a raid spike %d (won %d of those; won %d of the %d without); latest version %s (%d seats)" % (
+            d["name"], "+".join(d["tags"]), d["rank"], len(ss), sum(1 for s in ss if s["raids"]),
+            sum(1 for s in ss if s["raids"] and s["won"]), sum(1 for s in ss if not s["raids"] and s["won"]),
+            sum(1 for s in ss if not s["raids"]), latest, sum(1 for s in ss if s["version"] == latest)))
+        line("all", R)
+        line("latest version", [x for x in R if x["version"] == latest])
+        line("raider = us", [x for x in R if x["raider"] == US])
+        line("raider not us", [x for x in R if x["raider"] != US])
+        for lab, f in (("d2", lambda x: x["d"] <= 2), ("d3-4", lambda x: 3 <= x["d"] <= 4), ("d5-6", lambda x: 5 <= x["d"] <= 6), ("d7+", lambda x: x["d"] >= 7)):
+            line(lab, [x for x in R if f(x)])
+        line("under cover at birth", [x for x in R if x["cover"]])
+        line("no cover at birth", [x for x in R if not x["cover"]])
+        line("no cover, d3+", [x for x in R if not x["cover"] and x["d"] >= 3])
+        line("no cover, d3+, not kept", [x for x in R if not x["cover"] and x["d"] >= 3 and x["oheal"] == 0])
+        line("no cover, d3+, raider kept (oheal)", [x for x in R if not x["cover"] and x["d"] >= 3 and x["oheal"] >= 1])
+        line("no cover, d3+, touches >= 2", [x for x in R if not x["cover"] and x["d"] >= 3 and x["near"] >= 2])
+        line("no cover, d3+, touches 1", [x for x in R if not x["cover"] and x["d"] >= 3 and x["near"] == 1])
+    for tag in ("band", "top8"):
+        ids = [tid for tid, d in T.items() if tag in d["tags"]]
+        R = [x for x in rows if x["team_id"] in ids]
+        ss = [s for s in seats if s["team_id"] in ids]
+        print("\n== %s teams together: seats %d, with a raid spike %d (won %d of those; won %d of the %d without)" % (
+            tag, len(ss), sum(1 for s in ss if s["raids"]), sum(1 for s in ss if s["raids"] and s["won"]),
+            sum(1 for s in ss if not s["raids"] and s["won"]), sum(1 for s in ss if not s["raids"])))
+        line("all", R)
+        line("no cover at birth", [x for x in R if not x["cover"]])
+        line("no cover, d3+", [x for x in R if not x["cover"] and x["d"] >= 3])
+        line("no cover, d3+, not kept", [x for x in R if not x["cover"] and x["d"] >= 3 and x["oheal"] == 0])
+        line("no cover, d3+, raider kept (oheal)", [x for x in R if not x["cover"] and x["d"] >= 3 and x["oheal"] >= 1])
+        line("under cover at birth", [x for x in R if x["cover"]])
+        line("under cover, raider kept (oheal)", [x for x in R if x["cover"] and x["oheal"] >= 1])
+        line("raider not us", [x for x in R if x["raider"] != US])
+        line("raider not us, no cover, d3+", [x for x in R if x["raider"] != US and not x["cover"] and x["d"] >= 3])
+    print("\nEXIT lines: none")
+
+
+def main():
+    T = teams_of_interest()
+    if "--tables" in sys.argv:
+        print("$ python3 -I experiments/2026-11-22-selection-6/teams6.py --tables   (no replay opened: reads teams6_rows.jsonl and teams6_seats.jsonl)")
+        rows = [json.loads(l) for l in open(os.path.join(HERE, "teams6_rows.jsonl"))]
+        seats = [json.loads(l) for l in open(os.path.join(HERE, "teams6_seats.jsonl"))]
+        tables(T, rows, seats)
+        return
+    print("$ python3 -I experiments/2026-11-22-selection-6/teams6.py")
+    allg = S.pool()
+    rel = [g for g in allg if any(g["teams"][s]["team_id"] in T for s in "AB")]
+    drop = {}
+    todo = []
+    for g in rel:
+        if g["map"] in SEALED:
+            drop["sealed map"] = drop.get("sealed map", 0) + 1
+        elif g["map"] in VERDICT_MAPS:
+            drop["verdict-only map"] = drop.get("verdict-only map", 0) + 1
+        elif g["map"] == "oresund":
+            drop["oresund (scripted economy map, left out as in scan6)"] = drop.get("oresund (scripted economy map, left out as in scan6)", 0) + 1
+        elif g["refused"]:
+            k = g["refused"][:50]
+            drop[k] = drop.get(k, 0) + 1
+        else:
+            todo.append(g)
+    assert not any(g["map"] in VERDICT_MAPS or g["map"] in SEALED for g in todo)
+    jobs = [(g, [s for s in "AB" if g["teams"][s]["team_id"] in T]) for g in todo]
+    rows, seats = [], []
+    with mp.Pool(2) as p:
+        for rs, ss in p.imap_unordered(one, jobs, chunksize=4):
+            rows += rs
+            seats += ss
+    rows.sort(key=lambda x: (x["gid"], x["team_id"], x["born"]))
+    seats.sort(key=lambda x: (x["gid"], x["team_id"]))
+    with open(os.path.join(HERE, "teams6_rows.jsonl"), "w") as fh:
+        for x in rows:
+            fh.write(json.dumps(x, sort_keys=True) + "\n")
+    with open(os.path.join(HERE, "teams6_seats.jsonl"), "w") as fh:
+        for x in seats:
+            fh.write(json.dumps(x, sort_keys=True) + "\n")
+    print("games on disk with a listed team %d; not decoded %d %s; decoded %d" % (len(rel), sum(drop.values()), json.dumps(drop, sort_keys=True), len(todo)))
+    print("maps decoded: %s" % json.dumps(sorted(set(g["map"] for g in todo))))
+    print("raid spikes %d in %d seats (of %d seats)" % (len(rows), sum(1 for s in seats if s["raids"]), len(seats)))
     print("rows written to teams6_rows.jsonl and teams6_seats.jsonl; tables: teams6.py --tables > teams6_tables.txt")
     print("EXIT lines: none")
 

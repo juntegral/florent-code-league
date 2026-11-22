@@ -10,6 +10,8 @@ Triggers (when a counter-raid would start; each is a rule, not a fitted number):
   D12      TOUCH and our connected harvesters have been 0 for 12 rounds in a row (d12 = the round this is known; 12 = the
            rounds a spike needs at most to remove a harvester in its reach, so a line that was only being built is not counted)
   D12PRE   D12 and no squad of ours had left yet (go is None or d12 < go)
+  UNB      D12, our stock at d12 below strike.fire_volt = 140 (bots/v12/config.py:28) and our salvo has not fired: our finishing
+           clock has no end in sight (a superset of D12PRE that adds the squads already out and stalled)
   D12U     D12 and our stock (ammo // 2 + voltium) at d12 is below strike.depart_volt = 60 (bots/v12/config.py:28): the salvo is not funded
 
   python3 -I experiments/2026-11-22-selection-6/tables6.py > experiments/2026-11-22-selection-6/tables6.txt"""
@@ -44,7 +46,7 @@ def trig(r, name):
         return False
     if name == "TOUCH":
         return True
-    if name in ("D12", "D12PRE", "D12U"):
+    if name in ("D12", "D12PRE", "D12U", "UNB"):
         if r["d12"] is None:
             return False
         if name == "D12":
@@ -52,6 +54,8 @@ def trig(r, name):
         if name == "D12PRE":
             return r["go"] is None or r["d12"] < r["go"]
         s = r["samples"].get("d12")
+        if name == "UNB":
+            return s is not None and s["stock"] < 140 and (r["fire"] is None or r["d12"] < r["fire"])
         return s is not None and s["stock"] < 60
     if r["dry"] is None:
         return False
@@ -79,8 +83,11 @@ def main():
     print("$ python3 -I experiments/2026-11-22-selection-6/tables6.py")
     print("rows %d: band %d, top8 %d (also in band %d)" % (len(R), sum(1 for r in R if r["pop"] == "band"), sum(1 for r in R if r["pop"] == "top8"),
                                                         sum(1 for r in R if r["also_band"])))
+    for pop, sel, rows in pops():
+        print("store layout (go and fire are read from our store, layout v3 only: rr.phases): %s/%s v3 %d of %d; with a departure %d, with a FIRE %d" % (
+            pop, sel, sum(1 for r in rows if r["layout"] == "v3"), len(rows), sum(1 for r in rows if r["go"] is not None), sum(1 for r in rows if r["fire"] is not None)))
     print("\n== T1. games under each trigger: games (W, L)")
-    TR = ("ALL", "TOUCH", "DRY", "DRYPRE", "D12", "D12PRE", "D12U")
+    TR = ("ALL", "TOUCH", "DRY", "DRYPRE", "D12", "D12PRE", "D12U", "UNB")
     print("%-5s %-4s %-22s | " % ("pop", "sel", "opponent") + " | ".join("%-17s" % t for t in TR))
     for pop, sel, rows in pops():
         opps = sorted(set(r["opp"] for r in rows))
@@ -91,7 +98,7 @@ def main():
     for pop, sel, rows in pops():
         if sel != "all":
             continue
-        for name in ("TOUCH", "DRY", "DRYPRE", "D12", "D12PRE", "D12U"):
+        for name in ("TOUCH", "DRY", "DRYPRE", "D12", "D12PRE", "D12U", "UNB"):
             ws = [r for r in rows if r["won"] and trig(r, name)]
             by = {}
             for r in ws:
@@ -110,7 +117,7 @@ def main():
         print("   %-5s %-22s %-9s %-4s t0 %-4s dry %-4s (was connected %s) d12 %-5s go %-5s fire %-5s end %-4d %-18s | Ti %-5s stock %-4s bots %-2s | conn %s | %s" % (
             r["pop"], r["opp"][:22], r["map"], r["tag"], r["t0"], r["dry"], r["dry_was"], r["d12"], r["go"], r["fire"], r["rounds"], r["wc"],
             s.get("ti", "-"), s.get("stock", "-"), s.get("ubots", "-"), s.get("conn", "-"),
-            " ".join(t for t in ("DRYPRE", "D12", "D12PRE", "D12U") if trig(r, t))))
+            " ".join(t for t in ("DRYPRE", "D12", "D12PRE", "D12U", "UNB") if trig(r, t))))
     print("-- won games under TOUCH but not DRY: %s" % json.dumps({pop: sum(1 for r in R if r["pop"] == pop and r["won"] and trig(r, "TOUCH") and not trig(r, "DRY")) for pop in ("band", "top8")}))
 
     def exposure(label, rows, key):
@@ -142,6 +149,16 @@ def main():
             "", sum(1 for s in ss if s["ecorner"] >= 1), sum(1 for s in ss if s["d2_tiles"] and s["d2_cov"] == s["d2_tiles"]),
             sum(1 for s in ss if s["espikes"] >= 1), sum(1 for s in live if s.get("d2_exp", 0) >= 1), sum(1 for s in live if s.get("d2_cutting", 0) >= 1),
             med([s["d2_best"] for s in live if s.get("d2_exp", 0) >= 1]), sum(1 for s in ss if s["eturrets"] >= 1), sum(1 for s in ex if s["exp_tur"] >= 1)))
+        ru = [s for s in live if s.get("rule")]
+        if live:
+            def left_after(s, k):
+                st_ = s["rule"]
+                return st_[min(k, len(st_)) - 1]["left"]
+            print("  %-30s        the design's tile rule [replay truth]: a rule tile in %d of %d | 1st spike cuts >= 1 harvester in %d, all in %d | after 2: all in %d | after 3: all in %d | harvesters left after 1/2/3 (med) %s/%s/%s of %s | 1st tile d %s, walk %s" % (
+                "", len(ru), len(live), sum(1 for s in ru if s["rule"][0]["left"] < s["conn"]), sum(1 for s in ru if s["rule"][0]["left"] == 0),
+                sum(1 for s in ru if left_after(s, 2) == 0), sum(1 for s in ru if left_after(s, 3) == 0),
+                med([left_after(s, 1) for s in ru]), med([left_after(s, 2) for s in ru]), med([left_after(s, 3) for s in ru]), med([s["conn"] for s in ru]),
+                q3([s["rule"][0]["d"] for s in ru]), q3([s["rule"][0]["dc"] for s in ru])))
         return ss
 
     print("\n== T3. the enemy's line when the trigger fires (t0 = TOUCH, dry = DRY), and at fixed rounds")
@@ -153,6 +170,7 @@ def main():
             exposure("%s lost games" % key, [r for r in rows if not r["won"]], key)
             exposure("%s won games" % key, [r for r in rows if r["won"]], key)
         exposure("d12 D12PRE games", [r for r in rows if trig(r, "D12PRE")], "d12")
+        exposure("d12 UNB not D12PRE games", [r for r in rows if trig(r, "UNB") and not trig(r, "D12PRE")], "d12")
         if sel == "all":
             for opp in sorted(set(r["opp"] for r in rows)):
                 exposure("d12 %s" % opp[:20], [r for r in rows if r["opp"] == opp], "d12")
@@ -226,7 +244,7 @@ def main():
                      ("vs top8", lambda r, f: r["pop"] == "top8"), ("vs band only", lambda r, f: r["pop"] == "band")):
         xs = [(r, f) for r, f in F if sel(r, f)]
         dead = [f for r, f in xs if f["died"] is not None]
-        print("  %-18s n %3d | removed %3d (life %s; <= 16 rounds %d) | killed >= 1 line tile %3d (tiles killed sum %d) | enemy healed beside it %3d | enemy builder hit it %3d | enemy turret fired at it %3d" % (
+        print("  %-18s n %3d | removed %3d (life %s; <= 16 rounds %d) | killed >= 1 line tile %3d (tiles killed sum %d) | enemy healed beside it %3d | enemy builder hit it %3d | an enemy spike or turret fired at it %3d" % (
             lab, len(xs), len(dead), q3([f["died"] - f["born"] for f in dead]), sum(1 for f in dead if f["died"] - f["born"] <= 16),
             sum(1 for r, f in xs if f["kills"] >= 1), sum(f["kills"] for r, f in xs), sum(1 for r, f in xs if f["eheals"] >= 1),
             sum(1 for r, f in xs if f["eatk"] >= 1), sum(1 for r, f in xs if f["efire"])))
@@ -234,9 +252,14 @@ def main():
     for opp in sorted(set(r["opp"] for r, f in F)):
         xs = [(r, f) for r, f in F if r["opp"] == opp]
         dead = [f for r, f in xs if f["died"] is not None]
-        print("  %-22s n %3d (tags %s) | nearer our core than theirs %3d | removed %3d (life %s) | tiles killed sum %4d | enemy healed beside it %3d | enemy turret fired at it %3d" % (
+        print("  %-22s n %3d (tags %s) | nearer our core than theirs %3d | removed %3d (life %s) | tiles killed sum %4d | enemy healed beside it %3d | an enemy spike or turret fired at it %3d" % (
             opp[:22], len(xs), ",".join(sorted(set(r["tag"] for r, f in xs))), sum(1 for r, f in xs if f["do"] < f["d"]), len(dead),
             q3([f["died"] - f["born"] for f in dead]), sum(f["kills"] for r, f in xs), sum(1 for r, f in xs if f["eheals"] >= 1), sum(1 for r, f in xs if f["efire"])))
+    fk = {}
+    for r, f in F:
+        for k, v in f["efire"].items():
+            fk[k] = fk.get(k, 0) + 1
+    print("  spikes of ours fired at, by the kind that fired (a spike can be counted under several): %s" % json.dumps(fk, sort_keys=True))
     print("\n== T8. what the enemy's builders heal (heal actions by the kind of building on the healed tile; all rounds)")
     for pop in ("band", "top8"):
         for opp in sorted(set(r["opp"] for r in R if r["pop"] == pop)):
@@ -262,6 +285,21 @@ def main():
                 med([s["best_exp"]["cut"] for s in ex]), med([s["conn"] for s in ex]), q3([s["ti"] for s in ss]),
                 q3([s["spike_cost"] for s in ss]), sum(1 for s in ss if s["ti"] >= s["spike_cost"]), q3([s["stock"] for s in ss])))
 
+    print("\n== T11. lost games by opponent: how they ended, and where the triggers leave them")
+    for pop in ("band", "top8"):
+        for opp in sorted(set(r["opp"] for r in R if r["pop"] == pop)):
+            ls = [r for r in R if r["pop"] == pop and r["opp"] == opp and not r["won"]]
+            if not ls:
+                continue
+            wc = {}
+            for r in ls:
+                wc[r["wc"]] = wc.get(r["wc"], 0) + 1
+            pre = [r for r in ls if trig(r, "D12PRE")]
+            print("   %-5s %-22s lost %3d: %s; rounds %s | no TOUCH %3d | TOUCH, never dry %3d | dry but not D12PRE %3d | D12PRE %3d (ended by core kill %d, rounds %s, d12 %s)" % (
+                pop, opp[:22], len(ls), json.dumps(wc, sort_keys=True), q3([r["rounds"] for r in ls]),
+                sum(1 for r in ls if r["t0"] is None), sum(1 for r in ls if r["t0"] is not None and r["dry"] is None),
+                sum(1 for r in ls if r["dry"] is not None and not trig(r, "D12PRE")), len(pre),
+                sum(1 for r in pre if r["wc"] == "core_destroyed"), q3([r["rounds"] for r in pre]), q3([r["d12"] for r in pre])))
     print("\n== T10. maps (each game once): games, TOUCH, DRY, DRY lost")
     seen = set()
     M = {}
