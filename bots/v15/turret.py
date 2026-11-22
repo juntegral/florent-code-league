@@ -1,0 +1,143 @@
+"""Turret turns. Rule facts (rules/register.jsonl): a Sentinel hits only the tile it targets (R-SEN-01) and its
+can_fire is True on an empty tile, where a shot still spends 10 ammo (R-SEN-02); turrets damage my own buildings
+(R-TUR-01); a Gunner's line stops at the first building or bot (R-GUN-01); can_fire on a Launcher raises GameError
+(R-LAU-01), so it is never called there. So every shot goes only at a tile that holds an enemy entity."""
+from fcode import EntityType, Position
+
+import answer
+import comms
+from mark import mark
+
+PRIO = {EntityType.CORE: 0, EntityType.SENTINEL: 1, EntityType.GUNNER: 1, EntityType.SPIKE: 2,
+        EntityType.LAUNCHER: 2, EntityType.BUILDER_BOT: 3}
+
+
+def enemy_at(ct, p, me):
+    """(priority, kind) of the enemy entity on tile p, or None. Bots first: a shot at a tile hits its bot."""
+    try:
+        bid = ct.get_tile_builder_bot_id(p)
+        if bid is not None and ct.get_team(bid) != me:
+            return (3, EntityType.BUILDER_BOT)
+        bid = ct.get_tile_building_id(p)
+        if bid is not None and ct.get_team(bid) != me:
+            et = ct.get_entity_type(bid)
+            return (PRIO.get(et, 4), et)
+    except Exception:
+        return None
+    return None
+
+
+class TurretState:
+    def __init__(self):
+        self.tiles = None
+        self.hold = None          # turret.hold (gunner): {"id", "et", "hps", "stop", "stop_hp"}
+
+
+def spike_turn(ct, st, cfg):
+    me = ct.get_team()
+    if st.tiles is None:
+        st.tiles = ct.get_attackable_tiles()
+    for p in st.tiles:
+        if enemy_at(ct, p, me) is not None and ct.can_fire(p):
+            ct.fire(p)
+            return
+    if cfg["spike"]["home_clear"]:
+        # a strike costs no ammo (doc:1119) and removes the enemy mines on all 8 tiles (R-MIN-03), which the spike
+        # cannot see (R-MIN-04, R-MIN-01): strike anyway, my own units are never hit
+        for p in st.tiles:
+            if ct.can_fire(p):
+                ct.fire(p)
+                return
+
+
+def gunner_turn(ct, st, cfg=None):
+    t = ct.get_gunner_target()
+    if t is None:
+        return
+    e = enemy_at(ct, t, ct.get_team())
+    if e is None:
+        return
+    if cfg is not None and cfg["turret"]["hold"] and e[1] != EntityType.BUILDER_BOT and not hold_ok(ct, st, t, e[1], cfg):
+        return
+    if ct.can_fire(t):
+        ct.fire(t)
+        if st.hold is not None and st.hold.get("pending") is not None:
+            st.hold["hps"].append(st.hold["pending"])
+            st.hold["pending"] = None
+
+
+def hold_ok(ct, st, t, et, cfg=None):
+    """turret.hold (docs/selection-argument-3.md 5.2): may this gunner shoot the building on tile t this round?
+    Two shots in a row (two consecutive rounds) at the same building (7 each, doc:1080) after which its HP is not below
+    what it was before the first of them mean the heals of those two rounds were >= 14, so >= 2 healers (+4 each, R-HEAL-01): a gunner's net is
+    then <= 7 - 8 < 0 and it can never remove it. Stop; shoot again when the target changes, when its HP falls below the
+    HP at the stop (something else is wearing it: a spike's 3 a round plus a gunner's 7 beat two healers' 8), or after the
+    gun clock (answer.gun_clock: 5-7 rounds), when two shots measure again. A bot on the tile takes the shot instead of
+    the building, so the rule is not used then (gunner_turn)."""
+    try:
+        bid = ct.get_tile_building_id(t)
+        hp = ct.get_hp(bid) if bid is not None else None
+    except Exception:
+        return True
+    if hp is None:
+        return True
+    r = ct.get_current_round()
+    h = st.hold
+    if h is None or h["id"] != bid:
+        h = st.hold = {"id": bid, "et": et, "hps": [], "stop": None, "stop_hp": None, "pending": None}
+    if not hasattr(st, "stats"):
+        st.stats = {"hold_stops": 0, "hold_resumes": 0, "hold_rounds": 0}
+    if h["stop"] is not None:
+        if hp < h["stop_hp"] or r - h["stop"] >= answer.gun_clock(et):
+            h["stop"] = None
+            h["stop_hp"] = None
+            h["hps"] = []
+            st.stats["hold_resumes"] += 1
+            mark(cfg, ct, "turret.hold", "hold_end")
+        else:
+            st.stats["hold_rounds"] += 1
+            return False
+    hs = h["hps"]
+    if len(hs) >= 2 and hs[-1][0] == r - 1 and hs[-2][0] == r - 2 and hp >= hs[-2][1]:
+        h["stop"] = r
+        h["stop_hp"] = hp
+        h["hps"] = []
+        st.stats["hold_stops"] += 1
+        st.stats["hold_rounds"] += 1
+        mark(cfg, ct, "turret.hold", "hold_start")
+        return False
+    h["pending"] = (r, hp)       # round and HP before this shot; kept in hps only if the shot is made
+    if len(hs) > 2:
+        del hs[0]
+    return True
+
+
+def sentinel_turn(ct, st, cfg):
+    sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
+    if cfg["strike"]["hold_fire"] and not sq["fire"]:
+        return
+    if ct.get_global_ammo() < 10:
+        return
+    me = ct.get_team()
+    if st.tiles is None:
+        st.tiles = ct.get_attackable_tiles()
+    best = None
+    for p in st.tiles:
+        e = enemy_at(ct, p, me)
+        if e is not None and (best is None or e[0] < best[0]):
+            best = (e[0], p)
+            if e[0] == 0:
+                break
+    if best is not None and ct.can_fire(best[1]):
+        ct.fire(best[1])
+
+
+def turret_turn(ct, st, cfg):
+    et = ct.get_entity_type()
+    if et == EntityType.SPIKE:
+        spike_turn(ct, st, cfg)
+    elif et == EntityType.GUNNER:
+        gunner_turn(ct, st, cfg)
+    elif et == EntityType.SENTINEL:
+        sentinel_turn(ct, st, cfg)
+    # Launcher: nothing (can_fire would raise, R-LAU-01)
