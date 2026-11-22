@@ -4,6 +4,7 @@
 > 결과 전 등록: `docs/selection-argument-3.md` 7·8절과 13.2(G5–G7), `docs/selection-argument-4.md` 13.2의 판정 규칙. 이 글은 그 규칙만 적용한다. 새 정의를 더하지 않았다. 애매한 곳은 3절에 따로 적었다.
 > 판: 깊은 읽기 대기열의 후보 42판(`ops/deep_queue.jsonl`, reason candidate, our_version 11). band 한 바퀴 = 여섯 상대 × 일곱 맵. 래더 판은 쓰지 않았다. 리플레이는 모두 `rr.open_game`(holdout.py + graphfeat.refuse_holdout)을 거쳤다. 42판, 거절 0(`scenes_v11.txt` 첫 줄). 봉인 맵과 held-out 판은 열지 않았다.
 > 서버 호출은 읽기뿐이다: `ops/challenge.py collect`(`collect.txt`)와 `ops/intel.py` 한 번. 뒤의 것은 Leviathan 판의 결과와 리플레이를 받으려고 돌렸다. 그 뒤 `ops/deep_queue.py`가 Leviathan 7판을 대기열에 더했다.
+> **알릴 것**: `ops/intel.py`는 우리 경기를 모두 받아 특징을 만든다. 그래서 따로 둔 세트 band_holdout의 Leviathan 경기 `984e1152…`(lofoten·samso·inari) 세 판도 해독해 `ops/features/984e1152-*_{1,2,3}.json`을 썼다(커밋 6517921). 도구가 전부터 하던 일이다(같은 세트의 `4af45cd5…` 특징은 8520e02에 들어 있다). 이 글은 그 파일을 읽지 않았다. held-out 판을 해독하지 않는다는 규칙과 intel.py가 어긋나는 곳이므로, `holdout.py`로 거르게 고쳐야 한다(이 글에서는 고치지 않았다).
 
 ## 0. 요약
 
