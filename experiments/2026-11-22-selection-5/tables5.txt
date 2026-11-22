@@ -1,0 +1,199 @@
+$ python3 -I experiments/2026-11-22-selection-5/tables5.py
+rows 511: {('band', 'v11'): 36, ('band', 'v10'): 36, ('band', 'v4d'): 180, ('top8', 'old'): 209, ('top8', 'v4d'): 42, ('top8', 'v11'): 8}
+top8 rows that are also band rows: 36
+
+== T1 games, wins, enemy spikes touching our line (touch), by core vision [model]
+group                              games   won |   touch g touch g W |  spikes     vis     out |    g out  g out W
+band all                             252    98 |        93        13 |     766     392     374 |       71        5
+band v11                              36    13 |        13         1 |     117      63      54 |       11        0
+band v10                              36    14 |        12         1 |     102      53      49 |       11        1
+band v4d                             180    71 |        68        11 |     547     276     271 |       49        4
+band v11+v4d                         216    84 |        81        12 |     664     339     325 |       60        4
+band | 5m                             42    34 |        18        10 |     126      61      65 |       11        4
+band | Big O                          42    15 |         0         0 |       0       0       0 |        0        0
+band | Leviathan                      42    34 |         0         0 |       0       0       0 |        0        0
+band | Lorem Ipsum                    42    11 |         0         0 |       0       0       0 |        0        0
+band | Pantheon                       42     1 |        40         1 |     529     260     269 |       33        0
+band | The Flotte Experience          42     3 |        35         2 |     111      71      40 |       27        1
+top8 all                             259    19 |       251        16 |    3212    1731    1481 |      210       12
+top8 v11                               8     0 |         7         0 |      98      59      39 |        6        0
+top8 v4d                              42     4 |        38         3 |     507     242     265 |       31        1
+top8 old                             209    15 |       206        13 |    2607    1430    1177 |      173       11
+top8 v11+v4d                          50     4 |        45         3 |     605     301     304 |       37        1
+top8 | AlphaDuck                      37     0 |        37         0 |     451     238     213 |       32        0
+top8 | Cookie SE                      36     2 |        36         2 |     563     244     319 |       36        2
+top8 | Coreflood                       4     1 |         2         0 |       5       2       3 |        2        0
+top8 | Merch Trader                   42     2 |        42         2 |     409     362      47 |       25        0
+top8 | O(1)                           39     6 |        39         6 |     628     323     305 |       36        6
+top8 | Pantheon                       57     3 |        55         3 |     706     338     368 |       48        2
+top8 | TF                              4     0 |         3         0 |      60      24      36 |        3        0
+top8 | we eat rocks                   40     5 |        37         3 |     390     200     190 |       28        2
+
+== T2 touch spikes by Chebyshev distance d to our core block (d2, d3-4, d5-6, d7+), and how many ever died
+group                                  d2   d3-4   d5-6    d7+ |   died vis   died out
+band all                              136    207    102    321 |    111/392     51/374
+band v11                               21     33     14     49 |      25/63       9/54
+band v10                               19     30     15     38 |      13/53      10/49
+band v4d                               96    144     73    234 |     73/276     32/271
+band v11+v4d                          117    177     87    283 |     98/339     41/325
+band | 5m                              26     31     10     59 |      11/61       4/65
+band | Big O                            0      0      0      0 |        0/0        0/0
+band | Leviathan                        0      0      0      0 |        0/0        0/0
+band | Lorem Ipsum                      0      0      0      0 |        0/0        0/0
+band | Pantheon                        90    133     73    233 |     38/260     10/269
+band | The Flotte Experience           20     43     19     29 |      62/71      37/40
+top8 all                              613    829    504   1266 |   474/1731   337/1481
+top8 v11                               22     31      9     36 |      12/59       1/39
+top8 v4d                               84    113     79    231 |     43/242     13/265
+top8 old                              507    685    416    999 |   419/1430   323/1177
+top8 v11+v4d                          106    144     88    267 |     55/301     14/304
+top8 | AlphaDuck                      101    106     55    189 |    227/238    205/213
+top8 | Cookie SE                       78    110     95    280 |     46/244     16/319
+top8 | Coreflood                        0      1      2      2 |        0/2        1/3
+top8 | Merch Trader                   172    155     57     25 |     40/362       2/47
+top8 | O(1)                            93    168    115    252 |     55/323     86/305
+top8 | Pantheon                       120    165     95    326 |     63/338     14/368
+top8 | TF                              10      7      9     34 |       0/24       0/36
+top8 | we eat rocks                    39    117     76    158 |     43/200     13/190
+
+== T3 (D3) line buildings of ours placed in reach of a live enemy spike: placed, died under, base Ti; games; won games
+group                              placed   died   surv baseTi |  pl vis  pl out died out |  games  g won pl in won  surv won
+band all                              380    370     10   1361 |     247     133     128 |     41      0         0         0
+band v11                               88     85      3    281 |      66      22      21 |      6      0         0         0
+band v10                               40     40      0    137 |      33       7       7 |      7      0         0         0
+band v4d                              252    245      7    943 |     148     104     100 |     28      0         0         0
+band v11+v4d                          340    330     10   1224 |     214     126     121 |     34      0         0         0
+band | 5m                              26     26      0     95 |       6      20      20 |      6      0         0         0
+band | Big O                            0      0      0      0 |       0       0       0 |      0      0         0         0
+band | Leviathan                        0      0      0      0 |       0       0       0 |      0      0         0         0
+band | Lorem Ipsum                      0      0      0      0 |       0       0       0 |      0      0         0         0
+band | Pantheon                       335    325     10   1192 |     224     111     106 |     30      0         0         0
+band | The Flotte Experience           19     19      0     74 |      17       2       2 |      5      0         0         0
+top8 all                             2107   2055     52   7392 |    1469     638     618 |    161      5        25         4
+top8 v11                               97     93      4    325 |      75      22      21 |      6      0         0         0
+top8 v4d                              334    323     11   1274 |     208     126     123 |     29      0         0         0
+top8 old                             1676   1639     37   5793 |    1186     490     474 |    126      5        25         4
+top8 v11+v4d                          431    416     15   1599 |     283     148     144 |     35      0         0         0
+top8 | AlphaDuck                       47     46      1    192 |      31      16      15 |     18      0         0         0
+top8 | Cookie SE                      205    196      9    819 |     115      90      82 |     24      0         0         0
+top8 | Coreflood                       18     17      1    105 |       9       9       9 |      2      0         0         0
+top8 | Merch Trader                   352    339     13   1192 |     349       3       0 |     28      1         6         1
+top8 | O(1)                           291    287      4   1094 |     154     137     135 |     28      2        15         1
+top8 | Pantheon                       368    359      9   1257 |     219     149     145 |     36      0         0         0
+top8 | TF                              40     40      0    154 |      33       7       7 |      3      0         0         0
+top8 | we eat rocks                   786    771     15   2579 |     559     227     225 |     22      2         4         2
+   per game with placements: median placed, by result
+   band  won=True  n=  0 median None max None
+   band  won=False n= 41 median 6 max 37
+   top8  won=True  n=  5 median 6 max 8
+   top8  won=False n=156 median 5.5 max 253
+
+== T4 (D4) touch spike standing while our ammo < 24: games, rounds before our FIRE; ammo at first touch; never reached 24
+group                               games    g na  g na W |  med rnds    ammo@t |  never24  n24 won | volt1 med
+band all                              252      57       0 |       240         0 |       48        0 |        19
+band v11                               36       9       0 |       433         0 |        5        0 |        19
+band v10                               36       7       0 |       879      20.0 |        8        0 |      18.0
+band v4d                              180      41       0 |       235       0.0 |       35        0 |      19.0
+band v11+v4d                          216      50       0 |     237.5         0 |       40        0 |        19
+band | 5m                              42       4       0 |     573.0     340.0 |        2        0 |      19.0
+band | Big O                           42       0       0 |      None      None |       10        0 |      18.0
+band | Leviathan                       42       0       0 |      None      None |        0        0 |      20.5
+band | Lorem Ipsum                     42       0       0 |      None      None |       12        0 |      19.0
+band | Pantheon                        42      32       0 |     757.5       0.0 |       16        0 |      19.0
+band | The Flotte Experience           42      21       0 |        30         0 |        8        0 |        19
+top8 all                              259     213       5 |       263         0 |      152        1 |        19
+top8 v11                                8       6       0 |     789.0         0 |        3        0 |        19
+top8 v4d                               42      30       0 |     376.5       0.0 |       17        0 |      19.0
+top8 old                              209     177       5 |       250       0.0 |      132        1 |      19.0
+top8 v11+v4d                           50      36       0 |     554.0         0 |       20        0 |        19
+top8 | AlphaDuck                       37      35       0 |       102         0 |       26        0 |        20
+top8 | Cookie SE                       36      31       2 |       197       0.0 |       23        0 |      18.5
+top8 | Coreflood                        4       2       0 |     615.5       0.0 |        3        0 |        23
+top8 | Merch Trader                    42      37       0 |       948       0.0 |       27        0 |        18
+top8 | O(1)                            39      32       2 |     329.0         0 |       24        1 |      17.0
+top8 | Pantheon                        57      42       1 |     665.0         0 |       22        0 |      19.0
+top8 | TF                               4       3       0 |       932         0 |        4        0 |        14
+top8 | we eat rocks                    40      31       0 |       212         0 |       23        0 |        19
+   first touch round vs first round with ammo >= 24 (games with a touch spike)
+   band  touch games  93 | first touch before ammo 24:  52 (won 0) | after:  41 (won 13) | median first touch r51
+   top8  touch games 251 | first touch before ammo 24: 204 (won 5) | after:  47 (won 11) | median first touch r31
+
+== T5 (D5) departures (PREP -> GO) with the core under fire in the 20 rounds before; core hit while the squad is away (layout v3 rows)
+group                               games   g go    gos |   uf gos     g uf   g uf W |   g hurt g hurt W |    g away  g away W
+band all                              252    165    169 |        4        4        0 |        4        0 |        45         5
+band v11                               36     23     24 |        1        1        0 |        1        0 |         6         1
+band v10                               36     25     26 |        0        0        0 |        0        0 |         8         0
+band v4d                              180    117    119 |        3        3        0 |        3        0 |        31         4
+band v11+v4d                          216    140    143 |        4        4        0 |        4        0 |        37         5
+band | 5m                              42     40     42 |        1        1        0 |        1        0 |         4         0
+band | Big O                           42     27     28 |        0        0        0 |        0        0 |         4         2
+band | Leviathan                       42     41     41 |        0        0        0 |        0        0 |         3         0
+band | Lorem Ipsum                     42     22     22 |        0        0        0 |        0        0 |         5         0
+band | Pantheon                        42     15     16 |        0        0        0 |        0        0 |        10         0
+band | The Flotte Experience           42     20     20 |        3        3        0 |        3        0 |        19         3
+top8 all                              199     49     54 |        4        4        2 |        4        1 |        26         4
+top8 v11                                8      2      3 |        0        0        0 |        0        0 |         1         0
+top8 v4d                               42     17     18 |        1        1        1 |        0        0 |        12         2
+top8 old                              149     30     33 |        3        3        1 |        4        1 |        13         2
+top8 v11+v4d                           50     19     21 |        1        1        1 |        0        0 |        13         2
+top8 | AlphaDuck                       25      0      0 |        0        0        0 |        0        0 |         0         0
+top8 | Cookie SE                       24      8      9 |        2        2        0 |        3        0 |         5         0
+top8 | Coreflood                        4      1      1 |        0        0        0 |        0        0 |         0         0
+top8 | Merch Trader                    30      5      5 |        0        0        0 |        0        0 |         0         0
+top8 | O(1)                            27      7      9 |        0        0        0 |        0        0 |         3         1
+top8 | Pantheon                        57     20     22 |        0        0        0 |        0        0 |        12         0
+top8 | TF                               4      0      0 |        0        0        0 |        0        0 |         0         0
+top8 | we eat rocks                    28      8      8 |        2        2        2 |        1        1 |         6         3
+   under-fire departures: core HP at the go round (all rows), by result
+   band  won=True  n=  0 median hp None min None
+   band  won=False n=  4 median hp 321.0 min 110
+   top8  won=True  n=  2 median hp 481.0 min 462
+   top8  won=False n=  2 median hp 443.0 min 404
+
+== T6 (D2) enemy spikes at d2 of our core: games, first round; first core hit; first touch
+group                               games   g d2  g d2 W |  d2 first touch 1st  core hit | g no enemy
+band all                              252     61       7 |        57        51     181.0 |     85/159
+band v11                               36     10       1 |      47.5        52       197 |      12/23
+band v10                               36      7       0 |        55      37.5       256 |      13/24
+band v4d                              180     44       6 |      60.0      55.5     177.0 |     60/112
+band v11+v4d                          216     54       7 |      59.0        55       180 |     72/135
+band | 5m                              42     14       6 |     150.5     138.5     275.5 |      24/24
+band | Big O                           42      0       0 |      None      None       285 |      15/42
+band | Leviathan                       42      0       0 |      None      None       204 |      34/42
+band | Lorem Ipsum                     42      0       0 |      None      None     301.5 |      11/42
+band | Pantheon                        42     34       1 |      50.5      29.0     262.0 |        0/2
+band | The Flotte Experience           42     13       0 |        42        81      89.0 |        1/7
+top8 all                              259    212      11 |      52.0        31     212.5 |        3/8
+top8 v11                                8      6       0 |      25.5        21     294.0 |        0/1
+top8 v4d                               42     31       3 |        60      32.5     229.0 |        1/4
+top8 old                              209    175       8 |        50      31.0     209.5 |        2/3
+top8 v11+v4d                           50     37       3 |        53        32     229.0 |        1/5
+top8 | AlphaDuck                       37     36       0 |      29.5        26       177 |        0/0
+top8 | Cookie SE                       36     30       1 |      65.5      24.5     128.5 |        0/0
+top8 | Coreflood                        4      0       0 |      None      57.0        40 |        1/2
+top8 | Merch Trader                    42     42       2 |      44.0      44.0       307 |        0/0
+top8 | O(1)                            39     31       2 |        83        50       242 |        0/0
+top8 | Pantheon                        57     44       3 |      49.5        31       247 |        0/2
+top8 | TF                               4      3       0 |        75        68       213 |        0/1
+top8 | we eat rocks                    40     26       3 |     102.5        31     207.5 |        2/3
+   d2 first round quartiles
+   band  n= 61 min 10 q1/med/q3 [26.0, 57.0, 105.5]
+   top8  n=212 min 9 q1/med/q3 [28.0, 52.0, 83.0]
+
+== T7 by map (band and top8, tags v11+v4d): games, won, touch games, in-reach games, under-fire departures
+   band  dovre     games  36 won   8 | touch  16 | in reach   3 | uf go   3 | d2  11
+   band  fano      games  36 won  13 | touch  18 | in reach  10 | uf go   0 | d2  14
+   band  hallands  games  36 won  13 | touch  16 | in reach  10 | uf go   0 | d2  11
+   band  heimaey   games  36 won  16 | touch  10 | in reach   5 | uf go   1 | d2   7
+   band  senja     games  36 won  23 | touch   9 | in reach   0 | uf go   0 | d2   1
+   band  tjorn     games  36 won  11 | touch  12 | in reach   6 | uf go   0 | d2  10
+   top8  dovre     games   7 won   1 | touch   7 | in reach   3 | uf go   0 | d2   5
+   top8  fano      games  10 won   1 | touch   9 | in reach   8 | uf go   0 | d2   8
+   top8  hallands  games   9 won   0 | touch   9 | in reach   9 | uf go   0 | d2   9
+   top8  heimaey   games   6 won   0 | touch   6 | in reach   6 | uf go   0 | d2   5
+   top8  inari     games   2 won   0 | touch   0 | in reach   0 | uf go   0 | d2   0
+   top8  lofoten   games   1 won   0 | touch   1 | in reach   1 | uf go   0 | d2   1
+   top8  senja     games   7 won   1 | touch   5 | in reach   1 | uf go   0 | d2   2
+   top8  tjorn     games   8 won   1 | touch   8 | in reach   7 | uf go   1 | d2   7
+
+EXIT lines: none

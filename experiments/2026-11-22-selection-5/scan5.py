@@ -38,6 +38,9 @@ import rr  # noqa: E402
 holdout = rr.holdout
 G = rr.G
 SEALED = {"sognefjord", "aland", "andoya", "gotland", "varanger"}
+# the maps of the verdict-only sets (ops/gauntlets.json band_holdout, top5_holdout): not read here, so that the maps this
+# argument chooses on and the maps v13 is judged on stay disjoint (docs/selection-argument-4.md 13.2)
+VERDICT_MAPS = {"lofoten", "samso", "inari"}
 LINE = ("conveyor", "harvester", "splitter")
 BASE = {"conveyor": 3, "harvester": 20, "splitter": 6}     # doc:1701-1703 base costs
 AMMO_RESERVE = 24
@@ -188,13 +191,16 @@ def main():
     out = []
     refused = {}
     for g in games:
+        if g["map"] in VERDICT_MAPS:
+            refused["verdict-only map (not decoded)"] = refused.get("verdict-only map (not decoded)", 0) + 1
+            continue
         why = refuse(H, g)
         if why:
             key = why.split(":")[0][:40]
             refused[key] = refused.get(key, 0) + 1
             continue
         out.append(one(g))
-    print("games listed %d, refused %d %s, decoded %d" % (len(games), sum(refused.values()), json.dumps(refused, sort_keys=True), len(out)))
+    print("games listed %d, not decoded %d %s, decoded %d" % (len(games), sum(refused.values()), json.dumps(refused, sort_keys=True), len(out)))
     with open(os.path.join(HERE, "scan5_games.jsonl"), "w") as fh:
         for o in out:
             fh.write(json.dumps(o, sort_keys=True) + "\n")
