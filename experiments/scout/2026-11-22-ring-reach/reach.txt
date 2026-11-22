@@ -1,1 +1,190 @@
 $ python3 -I experiments/scout/2026-11-22-ring-reach/reach.py
+our games on disk 1617; refused (never opened) 265: a: match of a held-out challenge set 152; b: held-out (opponent, map) pair 65; graphfeat: refused, b: held-out (opponent, map) pair 48
+opened 1352 (decoder result = feature-file result in all but 0); fire events with unknown shooter team: 0
+cross-check with scene_games.jsonl: 751 common games, HOME_CUT (round, tile) mismatches 0 []
+store layout and FIRE seen, by our version: v1 v1 fire=False 195; v2 v3 fire=False 66; v3 v3 fire=False 112; v3 v3 fire=True 83; v4 v3 fire=False 19; v4 v3 fire=True 11; v5 v3 fire=False 244; v5 v3 fire=True 185; v6 v3 fire=False 49; v6 v3 fire=True 58; v7 v3 fire=False 68; v7 v3 fire=True 48; v8 v3 fire=False 29; v8 v3 fire=True 15; v9 v3 fire=False 45; v9 v3 fire=True 27; v10 v3 fire=False 60; v10 v3 fire=True 38
+games where we had any spike on our own 4x4 corners: 49 of 1352
+
+A0. games and cut scenes per row (all = wins and losses; L = losses only)
+rows                                games   lost | HOME_CUT games  HOME_CUT in win HOME_CUT L      | window cuts     | window cuts per cut game (q1/med/q3)
+all / all                            1352    589 | 690/1352 (51%)  664/690 (96%)   522/589 (89%)   | 2976            | 1/3/6
+all / v5(v4d)                         429    181 | 229/429 (53%)   217/229 (95%)   165/181 (91%)   | 891             | 1/3/5
+all / v10(v11)                         98     49 | 58/98 (59%)     55/58 (95%)     43/49 (88%)     | 219             | 1/3/6
+all / v-other                         825    359 | 403/825 (49%)   392/403 (97%)   314/359 (87%)   | 1866            | 2/4/7
+weak4 / all                           289    201 | 230/289 (80%)   225/230 (98%)   188/201 (94%)   | 781             | 1/3/5
+weak4 / v5(v4d)                       132     90 | 107/132 (81%)   103/107 (96%)   85/90 (94%)     | 345             | 1/3/5
+weak4 / v10(v11)                       34     24 | 28/34 (82%)     28/28 (100%)    23/24 (96%)     | 85              | 1/3/4
+weak4 / v-other                       123     87 | 95/123 (77%)    94/95 (99%)     80/87 (92%)     | 351             | 2/3/5
+top8 / all                            263    217 | 200/263 (76%)   196/200 (98%)   184/217 (85%)   | 1322            | 3/6/9
+top8 / v5(v4d)                         28     20 | 17/28 (61%)     16/17 (94%)     14/20 (70%)     | 150             | 4/9/13
+top8 / v10(v11)                         3      3 | 2/3 (67%)       2/2 (100%)      2/3 (67%)       | 12              | 2/10/10
+top8 / v-other                        232    194 | 181/232 (78%)   178/181 (98%)   168/194 (87%)   | 1160            | 3/6/9
+top8 incl. Pantheon / all             329    271 | 255/329 (78%)   251/255 (98%)   236/271 (87%)   | 1577            | 3/5/9
+top8 incl. Pantheon / v5(v4d)          56     43 | 40/56 (71%)     39/40 (98%)     36/43 (84%)     | 248             | 3/5/9
+top8 incl. Pantheon / v10(v11)         10      9 | 8/10 (80%)      8/8 (100%)      8/9 (89%)       | 31              | 2/3/6
+top8 incl. Pantheon / v-other         263    219 | 207/263 (79%)   204/207 (99%)   192/219 (88%)   | 1298            | 3/6/9
+other / all                           800    171 | 260/800 (32%)   243/260 (93%)   150/171 (88%)   | 873             | 1/2/4
+other / v5(v4d)                       269     71 | 105/269 (39%)   98/105 (93%)    66/71 (93%)     | 396             | 1/2/5
+other / v10(v11)                       61     22 | 28/61 (46%)     25/28 (89%)     18/22 (82%)     | 122             | 1/4/8
+other / v-other                       470     78 | 127/470 (27%)   120/127 (94%)   66/78 (85%)     | 355             | 1/2/3
+  HOME_CUT in win = HOME_CUT round <= window end (before FIRE and at or before the first drop to 0)
+
+A1. HOME_CUT (our first cut of the game), all games with one
+rows                                cuts |  spike  build  sp+bd turret  other |  w/spk spk d2    d3+ d<=1 st_spike | M1 reach (d2)  | builder distance (cuts with a builder attack)
+all / all                            690 |    309    298     26     57      0 |    335    133    202    0      335 | 133/690 (19%)  | d1 71 d2 77 d3 31 d4+ 145
+all / v5(v4d)                        229 |     78    120      6     25      0 |     84     30     54    0       84 | 30/229 (13%)   | d1 36 d2 31 d3 7 d4+ 52
+all / v10(v11)                        58 |     20     28      4      6      0 |     24     11     13    0       24 | 11/58 (19%)    | d1 8 d2 5 d3 3 d4+ 16
+all / v-other                        403 |    211    150     16     26      0 |    227     92    135    0      227 | 92/403 (23%)   | d1 27 d2 41 d3 21 d4+ 77
+weak4 / all                          230 |     65    135     17     13      0 |     82     23     59    0       82 | 23/230 (10%)   | d1 23 d2 41 d3 16 d4+ 72
+weak4 / v5(v4d)                      107 |     31     66      6      4      0 |     37     10     27    0       37 | 10/107 (9%)    | d1 10 d2 22 d3 5 d4+ 35
+weak4 / v10(v11)                      28 |      6     16      2      4      0 |      8      2      6    0        8 | 2/28 (7%)      | d1 2 d2 3 d3 1 d4+ 12
+weak4 / v-other                       95 |     28     53      9      5      0 |     37     11     26    0       37 | 11/95 (12%)    | d1 11 d2 16 d3 10 d4+ 25
+top8 / all                           200 |    185      4      7      4      0 |    192     79    113    0      192 | 79/200 (40%)   | d1 0 d2 3 d3 4 d4+ 4
+top8 / v5(v4d)                        17 |     16      0      0      1      0 |     16      7      9    0       16 | 7/17 (41%)     | d1 0 d2 0 d3 0 d4+ 0
+top8 / v10(v11)                        2 |      2      0      0      0      0 |      2      1      1    0        2 | 1/2 (50%)      | d1 0 d2 0 d3 0 d4+ 0
+top8 / v-other                       181 |    167      4      7      3      0 |    174     71    103    0      174 | 71/181 (39%)   | d1 0 d2 3 d3 4 d4+ 4
+top8 incl. Pantheon / all            255 |    223      9     16      7      0 |    239     94    145    0      239 | 94/255 (37%)   | d1 1 d2 5 d3 7 d4+ 12
+top8 incl. Pantheon / v5(v4d)         40 |     34      1      3      2      0 |     37     14     23    0       37 | 14/40 (35%)    | d1 0 d2 0 d3 0 d4+ 4
+top8 incl. Pantheon / v10(v11)         8 |      5      1      1      1      0 |      6      2      4    0        6 | 2/8 (25%)      | d1 0 d2 0 d3 0 d4+ 2
+top8 incl. Pantheon / v-other        207 |    184      7     12      4      0 |    196     78    118    0      196 | 78/207 (38%)   | d1 1 d2 5 d3 7 d4+ 6
+other / all                          260 |     59    159      2     40      0 |     61     31     30    0       61 | 31/260 (12%)   | d1 48 d2 33 d3 11 d4+ 69
+other / v5(v4d)                      105 |     31     54      0     20      0 |     31     13     18    0       31 | 13/105 (12%)   | d1 26 d2 9 d3 2 d4+ 17
+other / v10(v11)                      28 |     12     12      2      2      0 |     14      8      6    0       14 | 8/28 (29%)     | d1 6 d2 2 d3 2 d4+ 4
+other / v-other                      127 |     16     93      0     18      0 |     16     10      6    0       16 | 10/127 (8%)    | d1 16 d2 22 d3 7 d4+ 48
+  spike/build/sp+bd/turret/other = class of the cut; w/spk = cuts with an attributed enemy spike (8-neighbour rule); spk d2 / d3+ / d<=1 = that spike's Chebyshev distance to our core block; st_spike = cuts the scene_table.py target-tile rule calls spike; M1 reach (d2) = cuts with an enemy spike at d2 / all cuts
+
+A2. HOME_CUT, lost games only
+rows                                cuts |  spike  build  sp+bd turret  other |  w/spk spk d2    d3+ d<=1 st_spike | M1 reach (d2)  | builder distance (cuts with a builder attack)
+all / all                            522 |    278    182     25     37      0 |    303    117    186    0      303 | 117/522 (22%)  | d1 57 d2 59 d3 20 d4+ 71
+all / v5(v4d)                        165 |     70     73      6     16      0 |     76     24     52    0       76 | 24/165 (15%)   | d1 28 d2 23 d3 4 d4+ 24
+all / v10(v11)                        43 |     17     16      4      6      0 |     21      8     13    0       21 | 8/43 (19%)     | d1 6 d2 2 d3 1 d4+ 11
+all / v-other                        314 |    191     93     15     15      0 |    206     85    121    0      206 | 85/314 (27%)   | d1 23 d2 34 d3 15 d4+ 36
+weak4 / all                          188 |     61     99     16     12      0 |     77     22     55    0       77 | 22/188 (12%)   | d1 17 d2 33 d3 14 d4+ 51
+weak4 / v5(v4d)                       85 |     31     45      6      3      0 |     37     10     27    0       37 | 10/85 (12%)    | d1 7 d2 18 d3 3 d4+ 23
+weak4 / v10(v11)                      23 |      6     11      2      4      0 |      8      2      6    0        8 | 2/23 (9%)      | d1 2 d2 1 d3 1 d4+ 9
+weak4 / v-other                       80 |     24     43      8      5      0 |     32     10     22    0       32 | 10/80 (12%)    | d1 8 d2 14 d3 10 d4+ 19
+top8 / all                           184 |    172      2      7      3      0 |    179     75    104    0      179 | 75/184 (41%)   | d1 0 d2 3 d3 4 d4+ 2
+top8 / v5(v4d)                        14 |     14      0      0      0      0 |     14      6      8    0       14 | 6/14 (43%)     | d1 0 d2 0 d3 0 d4+ 0
+top8 / v10(v11)                        2 |      2      0      0      0      0 |      2      1      1    0        2 | 1/2 (50%)      | d1 0 d2 0 d3 0 d4+ 0
+top8 / v-other                       168 |    156      2      7      3      0 |    163     68     95    0      163 | 68/168 (40%)   | d1 0 d2 3 d3 4 d4+ 2
+top8 incl. Pantheon / all            236 |    208      6     16      6      0 |    224     90    134    0      224 | 90/236 (38%)   | d1 1 d2 5 d3 7 d4+ 9
+top8 incl. Pantheon / v5(v4d)         36 |     32      0      3      1      0 |     35     13     22    0       35 | 13/36 (36%)    | d1 0 d2 0 d3 0 d4+ 3
+top8 incl. Pantheon / v10(v11)         8 |      5      1      1      1      0 |      6      2      4    0        6 | 2/8 (25%)      | d1 0 d2 0 d3 0 d4+ 2
+top8 incl. Pantheon / v-other        192 |    171      5     12      4      0 |    183     75    108    0      183 | 75/192 (39%)   | d1 1 d2 5 d3 7 d4+ 4
+other / all                          150 |     45     81      2     22      0 |     47     20     27    0       47 | 20/150 (13%)   | d1 40 d2 23 d3 2 d4+ 18
+other / v5(v4d)                       66 |     25     28      0     13      0 |     25      8     17    0       25 | 8/66 (12%)     | d1 21 d2 5 d3 1 d4+ 1
+other / v10(v11)                      18 |      9      5      2      2      0 |     11      5      6    0       11 | 5/18 (28%)     | d1 4 d2 1 d3 0 d4+ 2
+other / v-other                       66 |     11     48      0      7      0 |     11      7      4    0       11 | 7/66 (11%)     | d1 15 d2 17 d3 1 d4+ 15
+  spike/build/sp+bd/turret/other = class of the cut; w/spk = cuts with an attributed enemy spike (8-neighbour rule); spk d2 / d3+ / d<=1 = that spike's Chebyshev distance to our core block; st_spike = cuts the scene_table.py target-tile rule calls spike; M1 reach (d2) = cuts with an enemy spike at d2 / all cuts
+
+A3. every cut inside the window (before FIRE, up to the first drop to 0), all games
+rows                                cuts |  spike  build  sp+bd turret  other |  w/spk spk d2    d3+ d<=1 st_spike | M1 reach (d2)  | builder distance (cuts with a builder attack)
+all / all                           2976 |   1991    664    130    191      0 |   2121    874   1247    0     2120 | 874/2976 (29%) | d1 167 d2 182 d3 70 d4+ 375
+all / v5(v4d)                        891 |    529    263     20     79      0 |    549    202    347    0      549 | 202/891 (23%)  | d1 87 d2 69 d3 15 d4+ 112
+all / v10(v11)                       219 |    128     62     10     19      0 |    138     60     78    0      138 | 60/219 (27%)   | d1 14 d2 10 d3 6 d4+ 42
+all / v-other                       1866 |   1334    339    100     93      0 |   1434    612    822    0     1433 | 612/1866 (33%) | d1 66 d2 103 d3 49 d4+ 221
+weak4 / all                          781 |    316    330     56     79      0 |    372    114    258    0      372 | 114/781 (15%)  | d1 53 d2 91 d3 37 d4+ 205
+weak4 / v5(v4d)                      345 |    136    161     19     29      0 |    155     44    111    0      155 | 44/345 (13%)   | d1 29 d2 48 d3 11 d4+ 92
+weak4 / v10(v11)                      85 |     28     41      4     12      0 |     32     10     22    0       32 | 10/85 (12%)    | d1 3 d2 8 d3 4 d4+ 30
+weak4 / v-other                      351 |    152    128     33     38      0 |    185     60    125    0      185 | 60/351 (17%)   | d1 21 d2 35 d3 22 d4+ 83
+top8 / all                          1322 |   1220     12     68     22      0 |   1288    582    706    0     1287 | 582/1322 (44%) | d1 7 d2 34 d3 16 d4+ 23
+top8 / v5(v4d)                       150 |    144      4      1      1      0 |    145     70     75    0      145 | 70/150 (47%)   | d1 2 d2 0 d3 1 d4+ 2
+top8 / v10(v11)                       12 |     12      0      0      0      0 |     12     10      2    0       12 | 10/12 (83%)    | d1 0 d2 0 d3 0 d4+ 0
+top8 / v-other                      1160 |   1064      8     67     21      0 |   1131    502    629    0     1130 | 502/1160 (43%) | d1 5 d2 34 d3 15 d4+ 21
+top8 incl. Pantheon / all           1577 |   1404     25     98     50      0 |   1502    664    838    0     1501 | 664/1577 (42%) | d1 12 d2 42 d3 27 d4+ 42
+top8 incl. Pantheon / v5(v4d)        248 |    210     12     10     16      0 |    220     99    121    0      220 | 99/248 (40%)   | d1 5 d2 1 d3 5 d4+ 11
+top8 incl. Pantheon / v10(v11)        31 |     25      1      1      4      0 |     26     14     12    0       26 | 14/31 (45%)    | d1 0 d2 0 d3 0 d4+ 2
+top8 incl. Pantheon / v-other       1298 |   1169     12     87     30      0 |   1256    551    705    0     1255 | 551/1298 (42%) | d1 7 d2 41 d3 22 d4+ 29
+other / all                          873 |    455    322      6     90      0 |    461    178    283    0      461 | 178/873 (20%)  | d1 107 d2 57 d3 17 d4+ 147
+other / v5(v4d)                      396 |    249     98      0     49      0 |    249     88    161    0      249 | 88/396 (22%)   | d1 56 d2 21 d3 3 d4+ 18
+other / v10(v11)                     122 |     88     21      6      7      0 |     94     40     54    0       94 | 40/122 (33%)   | d1 11 d2 2 d3 2 d4+ 12
+other / v-other                      355 |    118    203      0     34      0 |    118     50     68    0      118 | 50/355 (14%)   | d1 40 d2 34 d3 12 d4+ 117
+  spike/build/sp+bd/turret/other = class of the cut; w/spk = cuts with an attributed enemy spike (8-neighbour rule); spk d2 / d3+ / d<=1 = that spike's Chebyshev distance to our core block; st_spike = cuts the scene_table.py target-tile rule calls spike; M1 reach (d2) = cuts with an enemy spike at d2 / all cuts
+
+A4. every cut inside the window, lost games only
+rows                                cuts |  spike  build  sp+bd turret  other |  w/spk spk d2    d3+ d<=1 st_spike | M1 reach (d2)  | builder distance (cuts with a builder attack)
+all / all                           2538 |   1802    458    126    152      0 |   1928    802   1126    0     1927 | 802/2538 (32%) | d1 148 d2 148 d3 56 d4+ 232
+all / v5(v4d)                        745 |    469    191     20     65      0 |    489    178    311    0      489 | 178/745 (24%)  | d1 75 d2 51 d3 12 d4+ 73
+all / v10(v11)                       187 |    116     42     10     19      0 |    126     50     76    0      126 | 50/187 (27%)   | d1 10 d2 4 d3 2 d4+ 36
+all / v-other                       1606 |   1217    225     96     68      0 |   1313    574    739    0     1312 | 574/1606 (36%) | d1 63 d2 93 d3 42 d4+ 123
+weak4 / all                          684 |    292    264     53     75      0 |    345    113    232    0      345 | 113/684 (17%)  | d1 48 d2 75 d3 33 d4+ 161
+weak4 / v5(v4d)                      310 |    136    126     19     29      0 |    155     44    111    0      155 | 44/310 (14%)   | d1 26 d2 40 d3 9 d4+ 70
+weak4 / v10(v11)                      73 |     28     29      4     12      0 |     32     10     22    0       32 | 10/73 (14%)    | d1 3 d2 3 d3 2 d4+ 25
+weak4 / v-other                      301 |    128    109     30     34      0 |    158     59     99    0      158 | 59/301 (20%)   | d1 19 d2 32 d3 22 d4+ 66
+top8 / all                          1266 |   1171      8     67     20      0 |   1238    553    685    0     1237 | 553/1266 (44%) | d1 7 d2 34 d3 16 d4+ 18
+top8 / v5(v4d)                       143 |    140      2      1      0      0 |    141     66     75    0      141 | 66/143 (46%)   | d1 2 d2 0 d3 1 d4+ 0
+top8 / v10(v11)                       12 |     12      0      0      0      0 |     12     10      2    0       12 | 10/12 (83%)    | d1 0 d2 0 d3 0 d4+ 0
+top8 / v-other                      1111 |   1019      6     66     20      0 |   1085    477    608    0     1084 | 477/1111 (43%) | d1 5 d2 34 d3 15 d4+ 18
+top8 incl. Pantheon / all           1509 |   1346     19     96     48      0 |   1442    635    807    0     1441 | 635/1509 (42%) | d1 12 d2 41 d3 27 d4+ 35
+top8 incl. Pantheon / v5(v4d)        239 |    206      8     10     15      0 |    216     95    121    0      216 | 95/239 (40%)   | d1 5 d2 0 d3 5 d4+ 8
+top8 incl. Pantheon / v10(v11)        31 |     25      1      1      4      0 |     26     14     12    0       26 | 14/31 (45%)    | d1 0 d2 0 d3 0 d4+ 2
+top8 incl. Pantheon / v-other       1239 |   1115     10     85     29      0 |   1200    526    674    0     1199 | 526/1239 (42%) | d1 7 d2 41 d3 22 d4+ 25
+other / all                          588 |    339    186      6     57      0 |    345    136    209    0      345 | 136/588 (23%)  | d1 93 d2 39 d3 7 d4+ 53
+other / v5(v4d)                      292 |    193     63      0     36      0 |    193     68    125    0      193 | 68/292 (23%)   | d1 47 d2 11 d3 2 d4+ 3
+other / v10(v11)                     102 |     76     13      6      7      0 |     82     30     52    0       82 | 30/102 (29%)   | d1 7 d2 1 d3 0 d4+ 11
+other / v-other                      194 |     70    110      0     14      0 |     70     38     32    0       70 | 38/194 (20%)   | d1 39 d2 27 d3 5 d4+ 39
+  spike/build/sp+bd/turret/other = class of the cut; w/spk = cuts with an attributed enemy spike (8-neighbour rule); spk d2 / d3+ / d<=1 = that spike's Chebyshev distance to our core block; st_spike = cuts the scene_table.py target-tile rule calls spike; M1 reach (d2) = cuts with an enemy spike at d2 / all cuts
+
+A5. enemy spikes standing on our d2 ring (Chebyshev 2 of our core block), whole game and born inside the window
+rows                                games | games with any   spikes life q1/m/q3 died<=16       alive end  | games any (win)  spikes life q1/m/q3
+all / all                            1352 | 298/1352 (22%)      994 8/15/30      165/324 (51%)  670        | 231/1352 (17%)      453 10/17/25    
+all / v5(v4d)                         429 | 74/429 (17%)        227 9/14/26      44/84 (52%)    143        | 57/429 (13%)        103 9/14/22     
+all / v10(v11)                         98 | 26/98 (27%)         106 10/34/157    8/26 (31%)     80         | 19/98 (19%)          44 12/19/165   
+all / v-other                         825 | 198/825 (24%)       661 6/14/25      113/214 (53%)  447        | 155/825 (19%)       306 10/17/25    
+weak4 / all                           289 | 65/289 (22%)        171 13/21/46     18/63 (29%)    108        | 49/289 (17%)         80 14/19/29    
+weak4 / v5(v4d)                       132 | 27/132 (20%)         72 18/22/46     5/25 (20%)     47         | 20/132 (15%)         32 18/19/23    
+weak4 / v10(v11)                       34 | 8/34 (24%)           22 10/21/34     3/9 (33%)      13         | 6/34 (18%)           10 10/17/29    
+weak4 / v-other                       123 | 30/123 (24%)         77 11/21/48     10/29 (34%)    48         | 23/123 (19%)         38 14/21/48    
+top8 / all                            263 | 171/263 (65%)       589 6/14/21      108/188 (57%)  401        | 137/263 (52%)       274 10/17/21    
+top8 / v5(v4d)                         28 | 15/28 (54%)          51 9/14/21      9/15 (60%)     36         | 13/28 (46%)          27 9/14/21     
+top8 / v10(v11)                         3 | 2/3 (67%)            15 18/18/18     0/1 (0%)       14         | 2/3 (67%)             4 18/18/18    
+top8 / v-other                        232 | 154/232 (66%)       523 6/14/23      99/172 (58%)   351        | 122/232 (53%)       243 10/17/23    
+top8 incl. Pantheon / all             329 | 215/329 (65%)       716 6/14/23      124/213 (58%)  503        | 171/329 (52%)       328 10/15/23    
+top8 incl. Pantheon / v5(v4d)          56 | 34/56 (61%)         104 12/13/19     14/21 (67%)    83         | 26/56 (46%)          48 12/14/19    
+top8 incl. Pantheon / v10(v11)         10 | 6/10 (60%)           28 10/18/260    2/4 (50%)      24         | 6/10 (60%)           11 9/10/18     
+top8 incl. Pantheon / v-other         263 | 175/263 (67%)       584 6/14/23      108/188 (57%)  396        | 139/263 (53%)       269 10/17/23    
+other / all                           800 | 62/800 (8%)         234 8/14/99      39/73 (53%)    161        | 45/800 (6%)          99 7/13/157    
+other / v5(v4d)                       269 | 32/269 (12%)        104 6/10/21      30/44 (68%)    60         | 24/269 (9%)          44 6/9/19      
+other / v10(v11)                       61 | 16/61 (26%)          69 12/99/208    5/16 (31%)     53         | 11/61 (18%)          30 19/165/231  
+other / v-other                       470 | 14/470 (3%)          61 13/66/179    4/13 (31%)     48         | 10/470 (2%)          25 13/66/194   
+  life = died - born over the spikes that died (alive at the end counted apart); died<=16 = within 4 strikes of a spike period of 4 rounds (R-SPK-01), the reference of summary.md M1 (4)
+
+A6. lifetime of the enemy d2 spikes that took part in a window cut (q1/median/q3, rounds; alive at end -> last round)
+  all / all                          n  896  18/179/814
+  weak4 / all                        n  115  21/232/425
+  top8 / all                         n  590  18/183/872
+  top8 incl. Pantheon / all          n  673  19/211/870
+  other / all                        n  191  19/132/761
+
+A7. kind of the killed line tile and its distance to our core block (HOME_CUT, all games)
+  all / all                          conveyor 572, harvester 118 | tile d1 204, d2 94, d3 95, d4+ 297
+  weak4 / all                        conveyor 187, harvester 43 | tile d1 69, d2 21, d3 25, d4+ 115
+  top8 / all                         conveyor 177, harvester 23 | tile d1 47, d2 30, d3 49, d4+ 74
+  top8 incl. Pantheon / all          conveyor 219, harvester 36 | tile d1 53, d2 37, d3 61, d4+ 104
+  other / all                        conveyor 208, harvester 52 | tile d1 88, d2 43, d3 21, d4+ 108
+
+A8. geometry (open board): the 4 corner spikes strike 28 tiles by distance [(1, 8), (2, 20)]; d1 ring 12 tiles (4 of them the corners themselves), d2 ring 20 tiles
+    so an enemy builder on any non-corner d1 tile or any d2 tile stands in their strike range. Cuts whose cutter stood there: spike at d2 OR attacking builder at d <= 2 (a builder on a corner tile would be on our spike's tile: impossible while it stands)
+rows                               | HOME_CUT all     HOME_CUT lost    | window all       window lost     
+all / all                          | 278/690 (40%)    230/522 (44%)    | 1188/2976 (40%)  1063/2538 (42%) 
+all / v5(v4d)                      | 97/229 (42%)     75/165 (45%)     | 356/891 (40%)    302/745 (41%)   
+all / v10(v11)                     | 23/58 (40%)      15/43 (35%)      | 82/219 (37%)     62/187 (33%)    
+all / v-other                      | 158/403 (39%)    140/314 (45%)    | 750/1866 (40%)   699/1606 (44%)  
+weak4 / all                        | 87/230 (38%)     72/188 (38%)     | 253/781 (32%)    231/684 (34%)   
+weak4 / v5(v4d)                    | 42/107 (39%)     35/85 (41%)      | 120/345 (35%)    109/310 (35%)   
+weak4 / v10(v11)                   | 7/28 (25%)       5/23 (22%)       | 21/85 (25%)      16/73 (22%)     
+weak4 / v-other                    | 38/95 (40%)      32/80 (40%)      | 112/351 (32%)    106/301 (35%)   
+top8 / all                         | 80/200 (40%)     76/184 (41%)     | 595/1322 (45%)   566/1266 (45%)  
+top8 / v5(v4d)                     | 7/17 (41%)       6/14 (43%)       | 71/150 (47%)     67/143 (47%)    
+top8 / v10(v11)                    | 1/2 (50%)        1/2 (50%)        | 10/12 (83%)      10/12 (83%)     
+top8 / v-other                     | 72/181 (40%)     69/168 (41%)     | 514/1160 (44%)   489/1111 (44%)  
+top8 incl. Pantheon / all          | 98/255 (38%)     94/236 (40%)     | 686/1577 (44%)   656/1509 (43%)  
+top8 incl. Pantheon / v5(v4d)      | 14/40 (35%)      13/36 (36%)      | 104/248 (42%)    99/239 (41%)    
+top8 incl. Pantheon / v10(v11)     | 2/8 (25%)        2/8 (25%)        | 14/31 (45%)      14/31 (45%)     
+top8 incl. Pantheon / v-other      | 82/207 (40%)     79/192 (41%)     | 568/1298 (44%)   543/1239 (44%)  
+other / all                        | 111/260 (43%)    82/150 (55%)     | 340/873 (39%)    266/588 (45%)   
+other / v5(v4d)                    | 48/105 (46%)     34/66 (52%)      | 165/396 (42%)    126/292 (43%)   
+other / v10(v11)                   | 15/28 (54%)      9/18 (50%)       | 51/122 (42%)     36/102 (35%)    
+other / v-other                    | 48/127 (38%)     39/66 (59%)      | 124/355 (35%)    104/194 (54%)   
+
+A9. games with any spike of ours on our own 4x4 corners, by our version: v3 4, v4 1, v5 16, v6 9, v7 5, v8 4, v9 3, v10 7

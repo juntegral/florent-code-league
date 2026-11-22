@@ -1,0 +1,12 @@
+{
+ "experiment": "scout/2026-11-22-ring-reach",
+ "question": "Layer-1 counts before M1/M2 (experiments/scout/2026-11-22-S1p/summary.md section 3) enter a selection argument: (ga) who cut our lines and from how far, (na) whether the teams we meet cover their own d2 ring with corner spikes early and how long spikes on their d2 live.",
+ "constraints_kept": ["no server request", "no sealed scoring map game and no held-out game opened (holdout.Holdout.why + graphfeat.refuse_holdout on both team ids, scene_table.py pool()); refused games only counted", "2 worker processes", "no deep reading, no expectation, no bot change", "no replay file in this folder"],
+ "order": [
+  {"step": 1, "cmd": "python3 -I experiments/scout/2026-11-22-ring-reach/reach.py > experiments/scout/2026-11-22-ring-reach/reach.txt", "out": ["reach_games.jsonl", "reach.txt"], "note": "first run decodes 1352 games with 2 workers; reruns reuse reach_games.jsonl (--recompute to redo); tables A8/A9 were added after the first run and reach.txt is the rerun from the cache"},
+  {"step": 2, "cmd": "python3 -I experiments/scout/2026-11-22-ring-reach/ring_teams.py > experiments/scout/2026-11-22-ring-reach/ring_teams.txt", "out": ["ring_teams_rows.jsonl", "ring_teams.txt"]}
+ ],
+ "failed_commands": 0,
+ "not_written": "report.md: the harness refused report files from the agent; the text is in the agent's hand-back",
+ "inputs": ["ops/features/*.json", "loop/ladder/20261121T233325Z-ladder.json", "ops/gauntlets.json (set band)", "experiments/scout/2026-11-22-layer01/scene_games.jsonl (cross-check)", "replays under the scratch directory"]
+}

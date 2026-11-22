@@ -355,6 +355,39 @@ def main():
             dd[b] = dd.get(b, 0) + 1
         print("  %-34s %s | tile %s" % (lab, ", ".join("%s %d" % kv for kv in sorted(kd.items())),
                                          ", ".join("%s %d" % (b, dd.get(b, 0)) for b in ("d1", "d2", "d3", "d4+"))))
+    print()
+    # geometry: the tiles the four corner spikes strike (their 8 neighbours) outside the core footprint, by distance
+    core = (10, 10)
+    cn = [(9, 9), (12, 9), (9, 12), (12, 12)]
+    struck = set((c[0] + dx, c[1] + dy) for c in cn for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
+    struck = set(p for p in struck if cheb_block(p, core) >= 1)
+    byd = {}
+    for p in struck:
+        byd[cheb_block(p, core)] = byd.get(cheb_block(p, core), 0) + 1
+    n1 = sum(1 for x in range(5, 17) for y in range(5, 17) if cheb_block((x, y), core) == 1)
+    n2 = sum(1 for x in range(5, 17) for y in range(5, 17) if cheb_block((x, y), core) == 2)
+    print("A8. geometry (open board): the 4 corner spikes strike %s tiles by distance %s; d1 ring %d tiles (4 of them the"
+          " corners themselves), d2 ring %d tiles" % (len(struck), sorted(byd.items()), n1, n2))
+    print("    so an enemy builder on any non-corner d1 tile or any d2 tile stands in their strike range. Cuts whose cutter"
+          " stood there: spike at d2 OR attacking builder at d <= 2 (a builder on a corner tile would be on our spike's tile:"
+          " impossible while it stands)")
+    print("%-34s | %-16s %-16s | %-16s %-16s" % ("rows", "HOME_CUT all", "HOME_CUT lost", "window all", "window lost"))
+    for lab, xs in sel:
+        def inr(c):
+            return c["spike_d"] == 2 or (c["builder_d"] is not None and c["builder_d"] <= 2)
+        h = [x["cuts"][0] for x in xs if x["cuts"]]
+        hl = [x["cuts"][0] for x in xs if x["cuts"] and not x["won"]]
+        w = [c for x in xs for c in x["cuts"] if c["r"] <= x["window_end"]]
+        wl = [c for x in xs if not x["won"] for c in x["cuts"] if c["r"] <= x["window_end"]]
+        print("%-34s | %-16s %-16s | %-16s %-16s" % (lab, pct(sum(map(inr, h)), len(h)), pct(sum(map(inr, hl)), len(hl)),
+                                                    pct(sum(map(inr, w)), len(w)), pct(sum(map(inr, wl)), len(wl))))
+    print()
+    oc = {}
+    for x in rows:
+        if x["own_corner_spikes"]:
+            oc[x["version"]] = oc.get(x["version"], 0) + 1
+    print("A9. games with any spike of ours on our own 4x4 corners, by our version: %s" % ", ".join(
+        "v%d %d" % kv for kv in sorted(oc.items())))
 
 
 if __name__ == "__main__":
