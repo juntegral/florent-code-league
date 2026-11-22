@@ -1,0 +1,393 @@
+{
+ "completed_at": "2026-11-21T19:19:46.554Z",
+ "features": {
+  "A": {
+   "ammo_max": 684,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     5
+    ],
+    [
+     100,
+     5
+    ],
+    [
+     150,
+     5
+    ],
+    [
+     200,
+     5
+    ],
+    [
+     250,
+     4
+    ],
+    [
+     286,
+     5
+    ]
+   ],
+   "builders_max": 5,
+   "built": {
+    "barrier": 8,
+    "builder_bot": 7,
+    "conveyor": 33,
+    "core": 1,
+    "gunner": 10,
+    "harvester": 4,
+    "mine": 3,
+    "sentinel": 4,
+    "spike": 12
+   },
+   "collected_at_250": 1620,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     120
+    ],
+    [
+     100,
+     500
+    ],
+    [
+     150,
+     870
+    ],
+    [
+     200,
+     1250
+    ],
+    [
+     250,
+     1620
+    ],
+    [
+     286,
+     1890
+    ]
+   ],
+   "collected_final": 1890,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "barrier": 3,
+    "builder_bot": 5,
+    "conveyor": 29,
+    "core": 1,
+    "gunner": 1,
+    "harvester": 4,
+    "mine": 2,
+    "sentinel": 4,
+    "spike": 9
+   },
+   "first_attack_round": 13,
+   "first_build_round": 2,
+   "first_builder_attack_round": 37,
+   "first_builds": [
+    [
+     2,
+     "conveyor"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     8,
+     "harvester"
+    ],
+    [
+     9,
+     "harvester"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     12,
+     "spike"
+    ],
+    [
+     13,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 33,
+   "first_fire_round": 13,
+   "first_harvester_round": 8,
+   "first_turret_dist_own_core": 7.1,
+   "first_turret_kind": "spike",
+   "first_turret_round": 12,
+   "harvesters_at_100": 4,
+   "harvesters_at_250": 4,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     150,
+     4
+    ],
+    [
+     200,
+     4
+    ],
+    [
+     250,
+     4
+    ],
+    [
+     286,
+     4
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 0,
+   "mines_built": 3,
+   "mines_triggered_total": 0,
+   "rounds": 287,
+   "spikes_built": 12,
+   "tle_turns": 0,
+   "turrets_built": 26,
+   "voltium_collected": 680
+  },
+  "B": {
+   "ammo_max": 60,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     100,
+     6
+    ],
+    [
+     150,
+     4
+    ],
+    [
+     200,
+     3
+    ],
+    [
+     250,
+     3
+    ],
+    [
+     286,
+     3
+    ]
+   ],
+   "builders_max": 6,
+   "built": {
+    "builder_bot": 8,
+    "conveyor": 33,
+    "core": 1,
+    "gunner": 2,
+    "harvester": 5,
+    "spike": 13
+   },
+   "collected_at_250": 550,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     230
+    ],
+    [
+     100,
+     450
+    ],
+    [
+     150,
+     550
+    ],
+    [
+     200,
+     550
+    ],
+    [
+     250,
+     550
+    ],
+    [
+     286,
+     550
+    ]
+   ],
+   "collected_final": 550,
+   "core_hp_min": 0,
+   "final_kinds": {
+    "builder_bot": 3,
+    "conveyor": 3
+   },
+   "first_attack_round": 32,
+   "first_build_round": 1,
+   "first_builder_attack_round": 78,
+   "first_builds": [
+    [
+     1,
+     "conveyor"
+    ],
+    [
+     3,
+     "conveyor"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     8,
+     "harvester"
+    ],
+    [
+     8,
+     "conveyor"
+    ],
+    [
+     8,
+     "conveyor"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 18,
+   "first_fire_round": 32,
+   "first_harvester_round": 8,
+   "first_turret_dist_own_core": 5.8,
+   "first_turret_kind": "gunner",
+   "first_turret_round": 31,
+   "harvesters_at_100": 2,
+   "harvesters_at_250": 0,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     100,
+     2
+    ],
+    [
+     150,
+     0
+    ],
+    [
+     200,
+     0
+    ],
+    [
+     250,
+     0
+    ],
+    [
+     286,
+     0
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 0,
+   "mines_built": 0,
+   "mines_triggered_total": 0,
+   "rounds": 287,
+   "spikes_built": 13,
+   "tle_turns": 0,
+   "turrets_built": 15,
+   "voltium_collected": 40
+  }
+ },
+ "game": 5,
+ "kind": "ladder",
+ "map": "fano",
+ "match_id": "ed2f9c9e-d2f7-4e64-83fc-0e08c0299abb",
+ "rounds": 287,
+ "seed": 1143677512,
+ "teams": {
+  "A": {
+   "team_id": "7419695b-3b8f-4a50-8cce-e545b086c670",
+   "team_name": "O(1)",
+   "version": 76
+  },
+  "B": {
+   "team_id": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "team_name": "meowsaurus",
+   "version": 10
+  }
+ },
+ "win_condition": "core_destroyed",
+ "winner_side": "A"
+}
