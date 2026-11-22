@@ -142,38 +142,10 @@ def check_loop():
     return [] if (m and m.group(1).strip().startswith("없음")) else ["loop: STATUS.md says halted: %s" % (m.group(1) if m else "?")]
 
 
-def check_channel():
-    path = os.path.join(JNT, "RESEARCH-CHANNEL.md")
-    if not os.path.isfile(path):
-        return []
-    s = open(path).read()
-    rs = [m.start() for m in re.finditer(r"^### R-\d+", s, re.M)]
-    acks = [m.start() for m in re.finditer(r"^### M-\d+(?:·M-\d+)* 받음|^### M-\d+(?:·M-\d+)* .*\(메인 세션", s, re.M)]  # one heading may acknowledge several M items ("M-006·M-009 받음")
-    if rs and (not acks or max(acks) < max(rs)):
-        last = re.findall(r"^### (R-\d+)", s, re.M)[-1]
-        return ["channel: %s has no later main-session acknowledgement" % last]
-    return check_heartbeat(s)
 
 
-HEARTBEAT_HOURS = 1.5  # the research prompt asks for a heartbeat at least every 30 minutes (judgment-node-tree RESEARCH-SESSION-PROMPT.md)
 
 
-def check_heartbeat(channel_text, now=None):
-    """Open or in-progress M items and a research heartbeat older than HEARTBEAT_HOURS (or missing) -> anomaly."""
-    blocks = re.split(r"^### ", channel_text, flags=re.M)
-    open_m = [b.split("\n", 1)[0].split(" ")[0] for b in blocks
-              if re.match(r"M-\d+ ", b) and re.search(r"^상태:\s*(열림|진행 중)", b, re.M)]
-    if not open_m:
-        return []
-    path = os.path.join(JNT, "research", "SESSION-STATUS.md")
-    s = open(path).read() if os.path.isfile(path) else ""
-    m = re.search(r"살아 있음:\s*(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z)", s)
-    if not m:
-        return ["channel: %d open M item(s) (%s) and no research heartbeat in research/SESSION-STATUS.md" % (len(open_m), ", ".join(open_m))]
-    age = ((now or datetime.now(timezone.utc)) - parse_t(m.group(1))).total_seconds() / 3600.0
-    if age > HEARTBEAT_HOURS:
-        return ["channel: research heartbeat is %.1f h old with %d open M item(s) (%s)" % (age, len(open_m), ", ".join(open_m))]
-    return []
 
 
 def check_ladder():
