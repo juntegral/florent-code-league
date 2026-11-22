@@ -33,6 +33,6 @@ for pop in ("band", "top8"):
             vis = [sum(1 for t in r["touch"] if t[3] and t[4] == t[0]) for r in X]
             out = [sum(1 for t in r["touch"] if not t[3] and t[4] == t[0]) for r in X]
             pre = [sum(1 for t in r["touch"] if t[4] == t[0] and (r["ammo24"] is None or t[0] < r["ammo24"])) for r in X]
-            print("%-30s %5d | %-18s %-18s %-18s | %d" % ("%s %s %s" % (pop, (opp or "all")[:16], "won" if won else "any"),
+            print("%-30s %5d | %-18s %-18s %-18s | %d" % ("%s cur %s %s" % (pop, (opp or "all")[:16], "won" if won else "any"),
                   len(X), q(vis), q(out), q(pre), sum(1 for k in pre if k >= 5)))
 print("EXIT lines: none")

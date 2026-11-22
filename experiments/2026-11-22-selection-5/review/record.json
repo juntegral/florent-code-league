@@ -1,0 +1,18 @@
+{
+  "what": "independent first-round review of docs/selection-argument-5.md (commits 22ad2a3, 6ff5a79)",
+  "commands": [
+    "cd /home/user/florent-code-league && .venv/bin/fcode run experiments/2026-11-22-selection-5/review/visprobe experiments/2026-11-22-selection-5/review/visprobe maps/dev/dev_big20.map26 --seed 1 --tle 0 --json --mark 0  (stderr -> review/visprobe_err.txt; local engine, no server)",
+    "python3 -I experiments/2026-11-22-selection-5/review/vis_compare.py > review/vis_compare.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/recount.py > review/recount.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/duel_load.py > review/duel_load.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/pop_check.py > review/pop_check.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/avoid_cover.py > review/avoid_cover.txt  (writes avoid_cover_games.jsonl; 1m35s, one process)",
+    "python3 -I experiments/2026-11-22-selection-5/review/avoid_tables.py > review/avoid_tables.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/reach_yield.py > review/reach_yield.txt",
+    "python3 -I experiments/2026-11-22-selection-5/review/clock_check.py > review/clock_check.txt"
+  ],
+  "decoded": "only through S5/scan5.py game_list + refuse (sealed by name, holdout.why and graphfeat.refuse_holdout for both team ids) with scan5.VERDICT_MAPS (lofoten, samso, inari) removed before decoding: 508 games (avoid_cover), 121 (clock_check), the v0 subset (reach_yield)",
+  "incident": "one command that would have decoded the first file of the replay cache without the filters was refused by the permission system and did not run",
+  "not_done": "no server calls; ops/cache/match_info not read; sealed maps and held-out games not opened; the argument, bots/ and other folders not edited",
+  "failed_commands": 0
+}
