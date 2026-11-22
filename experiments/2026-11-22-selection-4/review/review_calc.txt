@@ -56,3 +56,43 @@ R6 power of the section-8 rows (exact binomial, n = 6)
    weak4 games needed to collect 6 with r2 at the pooled rate 56/168: about 18
 
 EXIT lines: none
+
+R7 enemy armament at r2 (replay truth): the 27 target games (lost, no PLACE, r2) against the won r2 games
+   target 27     27 | enemy ammo >= 10: 20 | enemy gunners+sentinels standing >= 1: 12 | enemy builders median 4
+   won with r2   72 | enemy ammo >= 10:  3 | enemy gunners+sentinels standing >= 1: 13 | enemy builders median 5.0
+   target games against Flotte or Pantheon: 18 of 27
+
+EXIT lines: none (part 2)
+
+R8 enemy core heals in our blows, by opponent (calc4b rows): blow games, any heal, h_eff >= 1, h_max >= 4, killed
+   5m                      37 | heal  25 | h_eff>=1  13 | h_max>=4   7 | killed  34
+   Big O                   16 | heal   8 | h_eff>=1   1 | h_max>=4   0 | killed  15
+   Leviathan               32 | heal  31 | h_eff>=1  24 | h_max>=4  19 | killed  30
+   Lorem Ipsum             15 | heal  10 | h_eff>=1   3 | h_max>=4   6 | killed  11
+   Pantheon                 2 | heal   1 | h_eff>=1   0 | h_max>=4   0 | killed   1
+   The Flotte Experience    4 | heal   0 | h_eff>=1   0 | h_max>=4   0 | killed   3
+
+R9 result 2 (core destroyed in >= 5 of the first six weak4 r2 games) with NO switch effect, by who the six are
+   Lorem + Big O only       baseline 21/32 = 0.656 | P(hit >= 5) 0.331 | P(miss <= 1) 0.021
+   Pantheon + Flotte only   baseline 1/24 = 0.042 | P(hit >= 5) 0.000 | P(miss <= 1) 0.977
+   pooled                   baseline 22/56 = 0.393 | P(hit >= 5) 0.038 | P(miss <= 1) 0.245
+   (won = core destroyed by us here; calc4 'won' with r2 equals B5's count: 22 of 56 pooled)
+
+EXIT lines: none (part 3)
+
+R10 at-risk won games where the small start passes n_floor(b_true) at r2 (n_aff(r2) >= n_floor)
+   35 of 67 | actual blow saw heals 26 | A(r2) < ammo_need(n_aff, 1): 30 | opponents {'5m': 16, 'Big O': 10, 'Leviathan': 8, 'Lorem Ipsum': 1}
+   target games where it passes: 12 of 27 | opponents {'Pantheon': 2, 'The Flotte Experience': 10}
+
+EXIT lines: none (part 4)
+
+R11 layer-3 list A, games without r2: U (ready-unfunded rounds), r0 (round, n_aff, phase), PLACE, end
+   4ecce1d6-6996 5m           dovre    U   0 | r0 None | PLACE 151 | end 999
+   af1f6922-7449 Lorem Ipsum  fano     U   0 | r0 None | PLACE None | end 763
+   af1f6922-7449 Lorem Ipsum  heimaey  U   0 | r0 None | PLACE None | end 999
+   a24c7065-4b84 Lorem Ipsum  senja    U 148 | r0 (46, 1, 1) | PLACE None | end 999
+   f45a4717-f985 Big O        fano     U 137 | r0 (245, 0, 0) | PLACE None | end 999
+   3ccb682f-c928 Lorem Ipsum  tjorn    U   0 | r0 None | PLACE None | end 999
+   (U = 0: in PREP/GO no round had stock >= 140 with titanium below gate4; U > 0 without r2: n_aff < 2 in every such round)
+
+EXIT lines: none (part 5)

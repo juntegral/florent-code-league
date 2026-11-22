@@ -131,3 +131,89 @@ for p in (0.075, 0.3, 0.5, 0.7):
         p, binom_ge(6, 3, p), binom_le(6, 1, p)))
 print("   weak4 games needed to collect 6 with r2 at the pooled rate 56/168: about %.0f" % (6 / (56 / 168)))
 print("\nEXIT lines: none")
+
+
+def part2():
+    """Added after the first run (same rows): the enemy's armament at r2 in the target games against the rest."""
+    print("\nR7 enemy armament at r2 (replay truth): the 27 target games (lost, no PLACE, r2) against the won r2 games")
+    T = [r for r in a.values() if (not r["won"]) and r["place"] is None and r["r2"]]
+    W = [r for r in a.values() if r["won"] and r["r2"]]
+    for lab, X in (("target 27", T), ("won with r2", W)):
+        print("   %-12s %3d | enemy ammo >= 10: %2d | enemy gunners+sentinels standing >= 1: %2d | enemy builders median %s" % (
+            lab, len(X), sum(1 for r in X if r["r2"]["e_ammo"] >= 10), sum(1 for r in X if r["r2"]["e_gs"] >= 1),
+            med([r["r2"]["e_b"] for r in X])))
+    print("   target games against Flotte or Pantheon: %d of %d" % (
+        sum(1 for r in T if r["opp"] in ("The Flotte Experience", "Pantheon")), len(T)))
+
+
+part2()
+print("\nEXIT lines: none (part 2)")
+
+
+def part3():
+    """Added after part 2 (same rows): heal response by opponent in the historical blows; the section-8 result-2 row
+    under the opponent mix of the first six."""
+    print("\nR8 enemy core heals in our blows, by opponent (calc4b rows): blow games, any heal, h_eff >= 1, h_max >= 4, killed")
+    for o in sorted(set(x["opp"] for x in B)):
+        X = [x for x in B if x["opp"] == o]
+        print("   %-22s %3d | heal %3d | h_eff>=1 %3d | h_max>=4 %3d | killed %3d" % (
+            o, len(X), sum(1 for x in X if x["H"] > 0), sum(1 for x in X if x["h_eff"] >= 1),
+            sum(1 for x in X if x["h_max"] >= 4), sum(1 for x in X if x["killed"])))
+    print("\nR9 result 2 (core destroyed in >= 5 of the first six weak4 r2 games) with NO switch effect, by who the six are")
+    per = {o: (sum(1 for r in a.values() if r["opp"] == o and r["r2"] and r["won"]),
+               sum(1 for r in a.values() if r["opp"] == o and r["r2"])) for o in WEAK4}
+    for lab, opps in (("Lorem + Big O only", ("Lorem Ipsum", "Big O")), ("Pantheon + Flotte only", ("Pantheon", "The Flotte Experience")),
+                      ("pooled", WEAK4)):
+        w = sum(per[o][0] for o in opps)
+        n = sum(per[o][1] for o in opps)
+        p = w / n
+        print("   %-24s baseline %d/%d = %.3f | P(hit >= 5) %.3f | P(miss <= 1) %.3f" % (lab, w, n, p, binom_ge(6, 5, p), binom_le(6, 1, p)))
+    print("   (won = core destroyed by us here; calc4 'won' with r2 equals B5's count: 22 of 56 pooled)")
+
+
+part3()
+print("\nEXIT lines: none (part 3)")
+
+
+def part4():
+    """Added after review_b.py (its per-game b_true): the at-risk won games where n_floor(b_true) = 2 or n_aff(r2) >=
+    n_floor(b_true), i.e. the bot would start small even if its squad saw every builder near the heal tiles."""
+    p = os.path.join(HERE, "review_b_games.jsonl")
+    if not os.path.isfile(p):
+        return
+    bt = {json.loads(l)["gid"]: json.loads(l) for l in open(p)}
+
+    def nf(b):
+        m = min(8, b + 4)
+        return next(n for n in range(1, 9) if 9 * n > 4 * m)
+    print("\nR10 at-risk won games where the small start passes n_floor(b_true) at r2 (n_aff(r2) >= n_floor)")
+    R = [r for r in a.values() if r["gid"] in bt and bt[r["gid"]]["cls"] == "at-risk won" and r["r2"]["n"] >= nf(bt[r["gid"]]["b"])]
+    hb = [b[r["gid"]] for r in R if b.get(r["gid"], {}).get("blow")]
+    print("   %d of %d | actual blow saw heals %d | A(r2) < ammo_need(n_aff, 1): %d | opponents %s" % (
+        len(R), sum(1 for x in bt.values() if x["cls"] == "at-risk won"), sum(1 for x in hb if x["H"] > 0),
+        sum(1 for r in R if r["r2"]["A"] < ammo_need(r["r2"]["n"], 1)),
+        dict(sorted(collections.Counter(r["opp"] for r in R).items()))))
+    T = [r for r in a.values() if r["gid"] in bt and bt[r["gid"]]["cls"] == "target" and r["r2"]["n"] >= nf(bt[r["gid"]]["b"])]
+    print("   target games where it passes: %d of 27 | opponents %s" % (len(T), dict(sorted(collections.Counter(r["opp"] for r in T).items()))))
+
+
+part4()
+print("\nEXIT lines: none (part 4)")
+
+
+def part5():
+    """Added last (same rows): the six games of the layer-3 list A without r2 (S4/layer3_lists.json, thresholds4.txt:85-95)."""
+    L = json.load(open(os.path.join(S4, "layer3_lists.json")))["A"]
+    print("\nR11 layer-3 list A, games without r2: U (ready-unfunded rounds), r0 (round, n_aff, phase), PLACE, end")
+    for x in L:
+        g = x["gid"] if isinstance(x, dict) else x
+        r = a[g]
+        if r["r2"]:
+            continue
+        r0 = r["r0"] and (r["r0"]["r"], r["r0"]["n"], r["r0"]["phase"])
+        print("   %s %-12s %-8s U %3d | r0 %s | PLACE %s | end %s" % (g[:13], r["opp"][:12], r["map"], r["U"], r0, r["place"], r["end"]))
+    print("   (U = 0: in PREP/GO no round had stock >= 140 with titanium below gate4; U > 0 without r2: n_aff < 2 in every such round)")
+
+
+part5()
+print("\nEXIT lines: none (part 5)")

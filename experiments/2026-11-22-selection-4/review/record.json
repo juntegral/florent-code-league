@@ -1,0 +1,18 @@
+{
+ "purpose": "independent first-round review (outsider view) of docs/selection-argument-4.md, written without the author's explanations",
+ "date": "2026-11-22",
+ "commands": [
+  "python3 -I experiments/2026-11-22-selection-4/review/review_b.py > experiments/2026-11-22-selection-4/review/review_b.txt",
+  "python3 -I experiments/2026-11-22-selection-4/review/review_calc.py > experiments/2026-11-22-selection-4/review/review_calc.txt",
+  "python3 -I experiments/2026-11-22-selection-4/review/review_top8.py > experiments/2026-11-22-selection-4/review/review_top8.txt",
+  "python3 -I experiments/2026-11-22-selection-4/review/verify_sim.py > experiments/2026-11-22-selection-4/review/verify_sim.txt",
+  "python3 -I -B rules/lint_citations.py experiments/2026-11-22-selection-4/review/review.md"
+ ],
+ "outputs": ["review.md", "review_calc.txt", "review_b.txt", "review_b_games.jsonl", "review_top8.txt", "verify_sim.txt"],
+ "games": "review_b.py re-opened 94 band games that calc4.py had already read (rr.open_game: holdout.py + graphfeat.refuse_holdout; 0 refused); review_calc.py reads only the argument's per-game rows; review_top8.py reads only experiments/scout/2026-11-22-layer01/scene_games.jsonl and the feature files of those already-opened games, with Holdout.why applied again (0 dropped)",
+ "not_done": ["no server call", "no local match", "no sealed map, no held-out game", "ops/cache/match_info not read", "the argument, bots/ and other folders not edited"],
+ "processes": "at most 2 (multiprocessing.Pool(2) in review_b.py)",
+ "failed_commands": "none",
+ "later_additions": "review_calc.py parts 2-5 were added after the first run (enemy armament at r2, heals by opponent, result 2 by opponent mix, n_floor(b_true) join, the layer-3 rows); they recount the same rows",
+ "lint": "lint_citations: (a) 0, (b) 0, (r) 0; (c) reports only"
+}
