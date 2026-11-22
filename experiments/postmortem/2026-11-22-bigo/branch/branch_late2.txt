@@ -1,0 +1,12 @@
+# command: python3 -I experiments/postmortem/2026-11-22-bigo/branch/pm_branch.py 6:700:299:noheal,pulseall+noheal
+==============================================================================================================
+game 6 hallands: branch at R=700, window (R, R+299]
+  none             baseline reproduced through R+H: True (first divergence None) | puppet fail+dropped share 0.0
+      window Ti collected us 2240 / Big O 2990 | totals at r999 us 8470 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 821 | harvesters 1 / 13 (Big O on our half 6) | our stock 8394 | lost 2 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0
+  noheal           diverged from baseline at r701 | puppet fail+dropped share 0.648
+      window Ti collected us 2130 / Big O 2990 | totals at r999 us 8360 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 1 | harvesters 1 / 11 (Big O on our half 4) | our stock 8937 | lost 6 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0
+  pulseall+noheal  diverged from baseline at r701 | puppet fail+dropped share 0.636
+      window Ti collected us 2220 / Big O 2990 | totals at r999 us 8450 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 14 | harvesters 2 / 12 (Big O on our half 5) | our stock 8963 | lost 7 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0

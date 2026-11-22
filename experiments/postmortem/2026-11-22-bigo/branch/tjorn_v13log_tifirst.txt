@@ -1,0 +1,11 @@
+# Our bot's event log, tjorn game 2, alternative tifirst+claimfirst from r0 with the log (main_pm.py parts tifirst, claimfirst, log). Big O = reactive puppet from r0.
+# Command: PM_ALT=tifirst+claimfirst+log PM_FROM=0 PM_STOP=25 PUPPET_REACT_FROM=0 .venv/bin/fcode run <scratch>/bot/pm_main.py <scratch>/g2/opp/main.py maps/tjorn.map26 --seed <games.json> --tle 10 --mark 0
+# Filtered: plan / finish / replan / V3CORE lines (typ 3 = R_DONE, typ 4 = R_BLOCKED, bots/v13/comms.py:31-32).
+V3CORE nv=2 va=[(9, 15), (9, 16)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=0 k=0 kk=0 T=500 C=20 rate=0.0 left=3 pulsers=[] workers=[] eload=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=1 id=12500914 num=0 pos=(6,15) plan ore=(9,15) mode=claim_first jobs=[('h', 9, 15), ('c', 8, 15), ('c', 7, 15), ('c', 6, 15), ('c', 5, 15), ('c', 4, 15)]
+V3CORE nv=4 va=[(9, 15), (9, 16)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=10 k=0 kk=0 T=318 C=37 rate=0.0 left=5 pulsers=[] workers=[0, 1, 2, 3] eload=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0] res=-1
+V3LOG r=15 id=12500914 num=0 pos=(5,15) finish typ=3 ore=(9,15)
+V3LOG r=18 id=12500914 num=0 pos=(6,14) finish typ=4 ore=(8,16)
+V3CORE nv=4 va=[(9, 15), (9, 16)] ph=0 sq=[] arr=[] built=0 ammo=60 volt=0 r=20 k=0 kk=0 T=333 C=38 rate=0.0 left=5 pulsers=[] workers=[0, 1, 2, 3] eload=[0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0] res=-1
+V3LOG r=21 id=594948683 num=1 pos=(7,14) plan ore=(0,1) mode=claim_first jobs=[('h', 0, 1), ('c', 0, 2), ('c', 0, 3), ('c', 0, 4), ('c', 0, 5), ('c', 0, 6), ('c', 0, 7), ('c', 0, 8), ('c', 0, 9), ('c', 0, 10), ('c', 0, 11), ('c', 0, 12), ('c', 0, 13), ('c', 1, 13), ('c', 2, 13)]
+V3LOG r=24 id=436573733 num=2 pos=(2,2) plan ore=(13,16) mode=claim_first jobs=[('h', 13, 16), ('c', 12, 16), ('c', 11, 16), ('c', 10, 16), ('c', 10, 17), ('c', 9, 17), ('c', 8, 17), ('c', 7, 17), ('c', 6, 17), ('c', 5, 17), ('c', 4, 17), ('c', 4, 16), ('c', 4, 15)]

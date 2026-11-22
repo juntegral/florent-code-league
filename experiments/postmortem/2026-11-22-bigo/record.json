@@ -1,0 +1,34 @@
+{
+ "what": "first postmortem under docs/postmortem-method.md: ladder_check match 3b57d336-c513-47ed-97f9-efbf655a8048 against Big O (our server version 12 = bots/v13 SHIP3, seat A in all games)",
+ "date": "2026-11-22",
+ "replays": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/ (already downloaded by ops/challenge.py collect; no server call in this work; game 3 senja was never downloaded and not read)",
+ "decoded": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo/game_N.json (verify_maps.py output, not committed)",
+ "branch_work": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo/branch/ (scratch copy of bots/v13 + branch/main_pm.py as pm_main.py; opponent puppets; local replays; not committed)",
+ "commands": [
+  "python3 -I experiments/postmortem/2026-11-22-bigo/games.py > experiments/postmortem/2026-11-22-bigo/games.txt   (writes games.json: n, map, seat, result, seed)",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/verify_maps.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo | tee experiments/postmortem/2026-11-22-bigo/verify_maps.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/read_pm.py > experiments/postmortem/2026-11-22-bigo/read_pm.txt   (writes read_pm.json)",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/leak.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo > experiments/postmortem/2026-11-22-bigo/leak.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/turning.py > experiments/postmortem/2026-11-22-bigo/turning.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/tie.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo > experiments/postmortem/2026-11-22-bigo/tie.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/curves.py > experiments/postmortem/2026-11-22-bigo/curves.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/actions.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo > experiments/postmortem/2026-11-22-bigo/actions.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/window.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/pm-bigo 6 60 75 heal,attack,place,remove,damage   (read on screen for the hallands note; not saved)",
+  "python3 -I tools/replay/render.py <replay game 6> --rounds 40,150,300,700 --out experiments/postmortem/2026-11-22-bigo/frames/g6_hallands_40-700.png",
+  "python3 -I tools/replay/render.py <replay game 1> --rounds 20,60,165,330 --out experiments/postmortem/2026-11-22-bigo/frames/g1_fano_20-330.png",
+  "python3 -I tools/replay/render.py <replay game 5> --rounds 40,90,180,400 --out experiments/postmortem/2026-11-22-bigo/frames/g5_dovre_40-400.png",
+  "python3 -I tools/replay/render.py <replay game 2> --rounds 14,20,45,80 --out experiments/postmortem/2026-11-22-bigo/frames/g2_tjorn_14-80.png",
+  "python3 -I tools/replay/render.py <replay game 4> --rounds 22,31,45,130 --out experiments/postmortem/2026-11-22-bigo/frames/g4_heimaey_22-130.png",
+  "python3 -I tools/replay/render.py <replay game 7> --rounds 25,258,262 --out experiments/postmortem/2026-11-22-bigo/frames/g7_oresund_25-262.png",
+  "branch runs: the '# command:' first line of each experiments/postmortem/2026-11-22-bigo/branch/branch_*.txt (branch_a, branch_early, branch_late, branch_late2, branch_r0, branch_pair); every row also in branch/branch.jsonl with its fcode command",
+  "python3 -I tools/replay/render.py <branch g1 R0_H80 tifirst+claimfirst / none> --rounds 20,40 --out experiments/postmortem/2026-11-22-bigo/frames/branch_g1_R0_*_20-40.png",
+  "bot logs: the '# Command:' lines in experiments/postmortem/2026-11-22-bigo/branch/hallands_v13log.txt, hallands_v13log_noheal.txt, dovre_v13log.txt, tjorn_v13log_tifirst.txt",
+  "python3 -I experiments/postmortem/2026-11-22-bigo/branch/ore_owner.py > experiments/postmortem/2026-11-22-bigo/branch/ore_owner.txt"
+ ],
+ "failed_commands": 0,
+ "notes": [
+  "branch_a.txt: the fano baseline did not reproduce (first divergence r4) on that first run while the machine was loaded; rerun alone twice it reproduced through r37; from then every batch carries a 'ctl' run equal to the baseline and every ctl matched (our bot reads its CPU time, cpu.soft_us).",
+  "window.py output for the hallands r60-r75 attack/heal pairs was read on screen and summarized in the game 6 note (sec. 1); rerun with the command above.",
+  "summary.md: the harness refused this agent's write of the summary file; its full text went back to the main session in the report."
+ ]
+}

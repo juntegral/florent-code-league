@@ -1,0 +1,39 @@
+# Our bot's event log (bots/v13 SHIP3 + entries.LOG via main_pm.py part 'log' from r0), dovre game 5 under the server seed, Big O = reactive puppet from r0.
+# Reproduces the server game through r320 (branch.fidelity first divergence r321 = the resign). Command: PM_ALT=log PM_FROM=0 PM_STOP=320 PUPPET_REACT_FROM=0 .venv/bin/fcode run <scratch>/bot/pm_main.py <scratch>/g5/opp/main.py maps/dovre.map26 --seed <games.json> --tle 10 --mark 0
+# Filtered: V3CORE and V3LOG 'state' lines at r50, 100, 150, 200, 250, 300.
+V3CORE nv=1 va=[(13, 14)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=50 k=0 kk=0 T=491 C=42 rate=4.1 left=5 pulsers=[] workers=[0, 1, 2, 3] eload=[0.0, 0.0, 4.0, 0.0, 2.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=50 id=894729285 num=0 pos=(11,3) state idle_n=0 task=True expl=76 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=50 id=400844143 num=1 pos=(9,5) state idle_n=0 task=True expl=440 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=50 id=568183935 num=2 pos=(3,5) state idle_n=0 task=True expl=560 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=50 id=937365954 num=3 pos=(9,6) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3CORE nv=1 va=[(13, 14)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=100 k=0 kk=0 T=579 C=50 rate=6.0 left=3 pulsers=[] workers=[0, 1, 2, 3] eload=[0.0, 0.0, 3.0, 0.0, 3.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=100 id=894729285 num=0 pos=(13,8) state idle_n=0 task=False expl=444 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=100 id=400844143 num=1 pos=(13,9) state idle_n=0 task=True expl=440 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=100 id=568183935 num=2 pos=(8,19) state idle_n=0 task=True expl=560 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=100 id=937365954 num=3 pos=(10,9) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3CORE nv=2 va=[(13, 14), (17, 16)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=150 k=0 kk=0 T=998 C=52 rate=7.2 left=10 pulsers=[] workers=[0, 1, 2, 3] eload=[0.0, 0.0, 3.0, 0.0, 3.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=150 id=894729285 num=0 pos=(13,6) state idle_n=0 task=False expl=444 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=150 id=400844143 num=1 pos=(13,9) state idle_n=0 task=True expl=440 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=150 id=568183935 num=2 pos=(5,15) lost [(2, 1, 7, 14)]; ld reopen (7,15); state idle_n=0 task=True expl=560 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=150 id=937365954 num=3 pos=(11,7) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3CORE nv=2 va=[(13, 14), (17, 16)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=200 k=0 kk=0 T=1180 C=59 rate=5.9 left=9 pulsers=[] workers=[0, 1, 2, 3, 4, 5] eload=[0.0, 0.0, 2.0, 0.0, 3.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=200 id=894729285 num=0 pos=(13,7) state idle_n=0 task=True expl=444 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=200 id=400844143 num=1 pos=(12,7) state idle_n=0 task=False expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=200 id=568183935 num=2 pos=(9,11) ld take self (5,13) was=(2, 1); state idle_n=0 task=False expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=200 id=937365954 num=3 pos=(11,6) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=200 id=548216942 num=4 pos=(4,5) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=200 id=263690570 num=5 pos=(3,5) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3CORE nv=8 va=[(13, 14), (14, 14)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=250 k=0 kk=0 T=1425 C=58 rate=2.8 left=12 pulsers=[] workers=[0, 1, 2, 3, 4, 5] eload=[0.0, 0.0, 2.0, 0.0, 2.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=250 id=894729285 num=0 pos=(15,25) state idle_n=0 task=True expl=940 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=250 id=400844143 num=1 pos=(27,23) state idle_n=0 task=False expl=836 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=250 id=568183935 num=2 pos=(8,11) plan ore=(13,14) mode=out jobs=[('c', 7, 2), ('c', 7, 1), ('c', 8, 1), ('c', 9, 1), ('c', 9, 2), ('c', 10, 2), ('c', 11, 2), ('c', 12, 2), ('c', 12, 3), ('c', 12, 4), ('c', 12, 5), ('c', 12, 6), ('c', 12, 7), ('c', 13, 7), ('c', 13, 8), ('c', 13, 9), ('c', 13, 10), ('c', 14, 10), ('c', 14, 11), ('c', 14, 12), ('c', 14, 13), ('c', 13, 13), ('h', 13, 14)]; s
+V3LOG r=250 id=937365954 num=3 pos=(11,6) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=250 id=548216942 num=4 pos=(4,5) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=250 id=263690570 num=5 pos=(3,5) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3CORE nv=8 va=[(13, 14), (14, 14)] ph=0 sq=[] arr=[] built=0 ammo=0 volt=0 r=300 k=0 kk=0 T=1646 C=57 rate=2.7 left=9 pulsers=[] workers=[0, 1, 2, 3, 4, 5] eload=[0.0, 0.0, 2.0, 0.0, 2.0, 0.0, 0.0, 0.0] res=-1
+V3LOG r=300 id=894729285 num=0 pos=(19,24) state idle_n=0 task=False expl=588 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=300 id=400844143 num=1 pos=(9,23) state idle_n=0 task=False expl=560 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=300 id=568183935 num=2 pos=(9,11) ld release (9,9) nopath; state idle_n=1 task=False expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=300 id=937365954 num=3 pos=(11,6) state idle_n=0 task=True expl=692 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=300 id=548216942 num=4 pos=(4,4) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=300 id=263690570 num=5 pos=(3,5) state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}

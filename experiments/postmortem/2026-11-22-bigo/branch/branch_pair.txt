@@ -1,0 +1,9 @@
+# command: python3 -I experiments/postmortem/2026-11-22-bigo/branch/pm_branch.py 7:250:749:ctl,nopulse
+==============================================================================================================
+game 7 oresund: branch at R=250, window (R, R+749]
+  none             baseline reproduced through R+H: True (first divergence None) | puppet fail+dropped share 0.0
+      window Ti collected us 20520 / Big O 14990 | totals at r999 us 25080 / Big O 19280 | conn_end 8 | builders 1 / 30 | heals 0 | harvesters 10 / 8 (Big O on our half 0) | our stock 61 | lost 0 | d_core 0 | winner A
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 20520 / Big O 14990 | totals at r999 us 25080 / Big O 19280 | conn_end 8 | builders 1 / 30 | heals 0 | harvesters 10 / 8 (Big O on our half 0) | our stock 61 | lost 0 | d_core 0 | winner A
+  nopulse          diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 20520 / Big O 14990 | totals at r999 us 25080 / Big O 19280 | conn_end 8 | builders 1 / 30 | heals 0 | harvesters 10 / 8 (Big O on our half 0) | our stock 61 | lost 0 | d_core 0 | winner A

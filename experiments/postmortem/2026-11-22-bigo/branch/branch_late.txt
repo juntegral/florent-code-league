@@ -1,0 +1,23 @@
+# command: python3 -I experiments/postmortem/2026-11-22-bigo/branch/pm_branch.py 6:700:299:ctl,pulseall 5:700:299:ctl,pulseall
+==============================================================================================================
+game 6 hallands: branch at R=700, window (R, R+299]
+  none             baseline reproduced through R+H: True (first divergence None) | puppet fail+dropped share 0.0
+      window Ti collected us 2240 / Big O 2990 | totals at r999 us 8470 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 821 | harvesters 1 / 13 (Big O on our half 6) | our stock 8394 | lost 2 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 2240 / Big O 2990 | totals at r999 us 8470 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 821 | harvesters 1 / 13 (Big O on our half 6) | our stock 8394 | lost 2 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0
+  pulseall         diverged from baseline at r701 | puppet fail+dropped share 0.0
+      window Ti collected us 2240 / Big O 2990 | totals at r999 us 8470 / Big O 9550 | conn_end 0 | builders 6 / 8 | heals 821 | harvesters 1 / 13 (Big O on our half 6) | our stock 8394 | lost 2 | d_core 0 | winner B
+      our spikes placed [r,x,y] [[947, 11, 6]] | builders removed: Big O 2, us 0
+==============================================================================================================
+game 5 dovre: branch at R=700, window (R, R+299]
+  none             baseline reproduced through R+H: True (first divergence None) | puppet fail+dropped share 0.0
+      window Ti collected us 1490 / Big O 4480 | totals at r999 us 4640 / Big O 14230 | conn_end 1 | builders 4 / 18 | heals 598 | harvesters 1 / 12 (Big O on our half 5) | our stock 5259 | lost 0 | d_core 0 | winner B
+      our spikes placed [r,x,y] [] | builders removed: Big O 2, us 0
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 1490 / Big O 4480 | totals at r999 us 4640 / Big O 14230 | conn_end 1 | builders 4 / 18 | heals 598 | harvesters 1 / 12 (Big O on our half 5) | our stock 5259 | lost 0 | d_core 0 | winner B
+      our spikes placed [r,x,y] [] | builders removed: Big O 2, us 0
+  pulseall         diverged from baseline at r701 | puppet fail+dropped share 0.0
+      window Ti collected us 1490 / Big O 4480 | totals at r999 us 4640 / Big O 14230 | conn_end 1 | builders 4 / 18 | heals 598 | harvesters 1 / 12 (Big O on our half 5) | our stock 5259 | lost 0 | d_core 0 | winner B
+      our spikes placed [r,x,y] [] | builders removed: Big O 2, us 0

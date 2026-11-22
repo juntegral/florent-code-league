@@ -1,0 +1,27 @@
+# Same, part 'pulseall+noheal+log' (line.heal off and pulse on all stock after r700). V3LOG lines of builders 0 and 1 (the pulsers), r700-760.
+V3LOG r=700 id=645133439 num=0 pos=(15,9) state idle_n=0 task=True expl=456 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=700 id=452869814 num=1 pos=(14,6) state idle_n=0 task=True expl=452 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=701 id=645133439 num=0 pos=(14,9) ld release (16,9) heal off
+V3LOG r=701 id=452869814 num=1 pos=(14,6) ld release (14,7) heal off; replan #1 ore=(15,13) tile k=2 e=1 job=c
+V3LOG r=702 id=645133439 num=0 pos=(13,9) pulse target (5,9) score=2.50 len=9
+V3LOG r=704 id=645133439 num=0 pos=(11,9) lost [(5, 2, 8, 8), (2, 1, 8, 9), (6, 2, 8, 10)]
+V3LOG r=704 id=452869814 num=1 pos=(13,7) lost [(2, 1, 13, 4)]; ld reopen (13,5)
+V3LOG r=706 id=645133439 num=0 pos=(10,10) lost [(2, 1, 6, 9), (2, 1, 6, 10), (2, 1, 6, 11)]
+V3LOG r=708 id=645133439 num=0 pos=(8,10) pulse target (13,5) score=2.50 len=13
+V3LOG r=710 id=452869814 num=1 pos=(14,6) lost [(2, 1, 16, 9)]
+V3LOG r=715 id=645133439 num=0 pos=(9,10) defend go (16, 8) to (17,7) kind=s res=moved
+V3LOG r=719 id=452869814 num=1 pos=(12,6) lost [(4, 1, 13, 5)]
+V3LOG r=720 id=452869814 num=1 pos=(13,6) defend th=[(16, 8)] ngun=0 ammo=0 ti=6505 spots=4; defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=725 id=645133439 num=0 pos=(9,10) defend go (16, 8) to (17,7) kind=s res=moved
+V3LOG r=725 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=wait
+V3LOG r=730 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=735 id=645133439 num=0 pos=(9,10) defend go (16, 8) to (17,7) kind=s res=moved
+V3LOG r=735 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=740 id=452869814 num=1 pos=(12,5) defend th=[(16, 8)] ngun=0 ammo=0 ti=6695 spots=4; defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=745 id=645133439 num=0 pos=(9,10) defend go (16, 8) to (17,7) kind=s res=moved
+V3LOG r=745 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=750 id=645133439 num=0 pos=(8,10) state idle_n=0 task=False expl=456 pulse=168 ctl={'pulse_on': 1, 'pulsers': [0, 1], 'cull': set(), 'late': 1, 'tiebreak': 0}
+V3LOG r=750 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=moved; state idle_n=0 task=True expl=452 pulse=None ctl={'pulse_on': 1, 'pulsers': [0, 1], 'cull': set(), 'late': 1, 'tiebreak': 0}
+V3LOG r=755 id=645133439 num=0 pos=(9,10) defend go (16, 8) to (17,7) kind=s res=moved
+V3LOG r=755 id=452869814 num=1 pos=(12,5) defend go (16, 8) to (15,9) kind=s res=moved
+V3LOG r=760 id=452869814 num=1 pos=(12,5) defend th=[(16, 8)] ngun=0 ammo=0 ti=6895 spots=4; defend go (16, 8) to (15,9) kind=s res=moved

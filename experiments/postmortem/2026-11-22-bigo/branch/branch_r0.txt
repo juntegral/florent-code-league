@@ -1,0 +1,69 @@
+# command: python3 -I experiments/postmortem/2026-11-22-bigo/branch/pm_branch.py 2:0:40:ctl,tifirst,claimfirst,tifirst+claimfirst,nmax,nmax+tifirst+claimfirst 2:0:80:(same) 1:0:40:(same) 1:0:80:(same)
+==============================================================================================================
+game 2 tjorn: branch at R=0, window (R, R+40]
+  none             baseline reproduced through R+H: True (first divergence 41) | puppet fail+dropped share 0.0
+      window Ti collected us 40 / Big O 80 | totals at r40 us 40 / Big O 80 | conn_end 1 | builders 4 / 6 | heals 13 | harvesters 1 / 2 (Big O on our half 1) | our stock 281 | lost 0 | d_core 0
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 40 / Big O 80 | totals at r40 us 40 / Big O 80 | conn_end 1 | builders 4 / 6 | heals 13 | harvesters 1 / 2 (Big O on our half 1) | our stock 281 | lost 0 | d_core 0
+  tifirst          diverged from baseline at r1 | puppet fail+dropped share 0.0
+      window Ti collected us 30 / Big O 90 | totals at r40 us 30 / Big O 90 | conn_end 1 | builders 4 / 6 | heals 13 | harvesters 1 / 2 (Big O on our half 1) | our stock 270 | lost 0 | d_core 0
+  claimfirst       diverged from baseline at r1 | puppet fail+dropped share 0.083
+      window Ti collected us 40 / Big O 70 | totals at r40 us 40 / Big O 70 | conn_end 1 | builders 5 / 6 | heals 12 | harvesters 2 / 2 (Big O on our half 1) | our stock 242 | lost 0 | d_core 0
+  tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.057
+      window Ti collected us 40 / Big O 70 | totals at r40 us 40 / Big O 70 | conn_end 1 | builders 5 / 6 | heals 12 | harvesters 1 / 2 (Big O on our half 1) | our stock 310 | lost 0 | d_core 0
+  nmax             diverged from baseline at r4 | puppet fail+dropped share 0.0
+      window Ti collected us 40 / Big O 80 | totals at r40 us 40 / Big O 80 | conn_end 1 | builders 6 / 6 | heals 13 | harvesters 1 / 2 (Big O on our half 1) | our stock 127 | lost 0 | d_core 0
+  nmax+tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.048
+      window Ti collected us 30 / Big O 90 | totals at r40 us 30 / Big O 90 | conn_end 1 | builders 6 / 6 | heals 14 | harvesters 2 / 2 (Big O on our half 1) | our stock 154 | lost 0 | d_core 0
+==============================================================================================================
+game 2 tjorn: branch at R=0, window (R, R+80]
+  none             baseline reproduced through R+H: True (first divergence 81) | puppet fail+dropped share 0.0
+      window Ti collected us 80 / Big O 260 | totals at r80 us 80 / Big O 260 | conn_end 0 | builders 4 / 6 | heals 15 | harvesters 2 / 3 (Big O on our half 1) | our stock 172 | lost 7 | d_core 0
+      our spikes placed [r,x,y] [] | builders removed: Big O 0, us 1
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 80 / Big O 260 | totals at r80 us 80 / Big O 260 | conn_end 0 | builders 4 / 6 | heals 15 | harvesters 2 / 3 (Big O on our half 1) | our stock 172 | lost 7 | d_core 0
+      our spikes placed [r,x,y] [] | builders removed: Big O 0, us 1
+  tifirst          diverged from baseline at r1 | puppet fail+dropped share 0.042
+      window Ti collected us 70 / Big O 260 | totals at r80 us 70 / Big O 260 | conn_end 1 | builders 4 / 6 | heals 27 | harvesters 2 / 3 (Big O on our half 1) | our stock 191 | lost 4 | d_core 0
+      our spikes placed [r,x,y] [] | builders removed: Big O 0, us 1
+  claimfirst       diverged from baseline at r1 | puppet fail+dropped share 0.104
+      window Ti collected us 100 / Big O 170 | totals at r80 us 100 / Big O 170 | conn_end 0 | builders 5 / 6 | heals 24 | harvesters 2 / 3 (Big O on our half 1) | our stock 390 | lost 2 | d_core 0
+  tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.113
+      window Ti collected us 140 / Big O 210 | totals at r80 us 140 / Big O 210 | conn_end 1 | builders 5 / 6 | heals 37 | harvesters 1 / 3 (Big O on our half 1) | our stock 485 | lost 0 | d_core 0
+  nmax             diverged from baseline at r4 | puppet fail+dropped share 0.013
+      window Ti collected us 70 / Big O 260 | totals at r80 us 70 / Big O 260 | conn_end 1 | builders 6 / 6 | heals 21 | harvesters 2 / 3 (Big O on our half 1) | our stock 27 | lost 5 | d_core 0
+      our spikes placed [r,x,y] [] | builders removed: Big O 0, us 1
+  nmax+tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.125
+      window Ti collected us 60 / Big O 280 | totals at r80 us 60 / Big O 280 | conn_end 0 | builders 6 / 6 | heals 34 | harvesters 2 / 3 (Big O on our half 1) | our stock 181 | lost 1 | d_core 0
+==============================================================================================================
+game 1 fano: branch at R=0, window (R, R+40]
+  none             baseline reproduced through R+H: True (first divergence 41) | puppet fail+dropped share 0.0
+      window Ti collected us 90 / Big O 190 | totals at r40 us 90 / Big O 190 | conn_end 3 | builders 4 / 6 | heals 36 | harvesters 3 / 3 (Big O on our half 0) | our stock 227 | lost 0 | d_core 0
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 90 / Big O 190 | totals at r40 us 90 / Big O 190 | conn_end 3 | builders 4 / 6 | heals 36 | harvesters 3 / 3 (Big O on our half 0) | our stock 227 | lost 0 | d_core 0
+  tifirst          diverged from baseline at r1 | puppet fail+dropped share 0.096
+      window Ti collected us 160 / Big O 190 | totals at r40 us 160 / Big O 190 | conn_end 4 | builders 4 / 6 | heals 23 | harvesters 4 / 3 (Big O on our half 0) | our stock 269 | lost 0 | d_core 0
+  claimfirst       diverged from baseline at r1 | puppet fail+dropped share 0.113
+      window Ti collected us 180 / Big O 190 | totals at r40 us 180 / Big O 190 | conn_end 4 | builders 5 / 6 | heals 22 | harvesters 5 / 3 (Big O on our half 0) | our stock 232 | lost 0 | d_core 0
+  tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.1
+      window Ti collected us 200 / Big O 190 | totals at r40 us 200 / Big O 190 | conn_end 5 | builders 5 / 6 | heals 14 | harvesters 5 / 3 (Big O on our half 0) | our stock 242 | lost 1 | d_core 0
+  nmax             diverged from baseline at r4 | puppet fail+dropped share 0.035
+      window Ti collected us 90 / Big O 180 | totals at r40 us 90 / Big O 180 | conn_end 3 | builders 6 / 6 | heals 38 | harvesters 3 / 3 (Big O on our half 0) | our stock 77 | lost 0 | d_core 0
+  nmax+tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.126
+      window Ti collected us 210 / Big O 180 | totals at r40 us 210 / Big O 180 | conn_end 5 | builders 6 / 6 | heals 22 | harvesters 5 / 3 (Big O on our half 0) | our stock 145 | lost 0 | d_core 0
+==============================================================================================================
+game 1 fano: branch at R=0, window (R, R+80]
+  none             baseline reproduced through R+H: True (first divergence 81) | puppet fail+dropped share 0.0
+      window Ti collected us 240 / Big O 490 | totals at r80 us 240 / Big O 490 | conn_end 2 | builders 4 / 6 | heals 113 | harvesters 3 / 3 (Big O on our half 0) | our stock 350 | lost 1 | d_core 0
+  ctl              diverged from baseline at rNone | puppet fail+dropped share 0.0
+      window Ti collected us 240 / Big O 490 | totals at r80 us 240 / Big O 490 | conn_end 2 | builders 4 / 6 | heals 113 | harvesters 3 / 3 (Big O on our half 0) | our stock 350 | lost 1 | d_core 0
+  tifirst          diverged from baseline at r1 | puppet fail+dropped share 0.188
+      window Ti collected us 390 / Big O 540 | totals at r80 us 390 / Big O 540 | conn_end 4 | builders 5 / 6 | heals 64 | harvesters 4 / 3 (Big O on our half 0) | our stock 490 | lost 0 | d_core 0
+  claimfirst       diverged from baseline at r1 | puppet fail+dropped share 0.265
+      window Ti collected us 430 / Big O 540 | totals at r80 us 430 / Big O 540 | conn_end 4 | builders 5 / 6 | heals 58 | harvesters 5 / 3 (Big O on our half 0) | our stock 51 | lost 0 | d_core 0
+  tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.217
+      window Ti collected us 400 / Big O 530 | totals at r78 us 400 / Big O 530 | conn_end 5 | builders 5 / 6 | heals 51 | harvesters 5 / 3 (Big O on our half 0) | our stock 70 | lost 1 | d_core 0 | winner A
+  nmax             diverged from baseline at r4 | puppet fail+dropped share 0.088
+      window Ti collected us 270 / Big O 480 | totals at r80 us 270 / Big O 480 | conn_end 2 | builders 6 / 6 | heals 92 | harvesters 4 / 3 (Big O on our half 0) | our stock 231 | lost 3 | d_core 0
+  nmax+tifirst+claimfirst diverged from baseline at r1 | puppet fail+dropped share 0.223
+      window Ti collected us 470 / Big O 480 | totals at r80 us 470 / Big O 480 | conn_end 5 | builders 6 / 6 | heals 62 | harvesters 5 / 3 (Big O on our half 0) | our stock 368 | lost 0 | d_core 0
