@@ -1,0 +1,29 @@
+refused before decoding: {"holdout/other: a": 56, "holdout/other: b": 30, "holdout/other: graphfeat": 16, "verdict map": 537}
+games 790
+
+A. W1 builder-round use by where the builder stands (shares of all builder-rounds of the group)
+  band near W games 159  walk_other 0.42 (home 0.32, away 0.10)  walk_work 0.21 (away 0.01)  act 0.13  idle 0.25  share of walk_other that is away 0.23
+  band near L games  89  walk_other 0.37 (home 0.26, away 0.12)  walk_work 0.22 (away 0.02)  act 0.15  idle 0.25  share of walk_other that is away 0.32
+  band far  W games 127  walk_other 0.35 (home 0.30, away 0.06)  walk_work 0.32 (away 0.01)  act 0.16  idle 0.16  share of walk_other that is away 0.16
+  band far  L games 113  walk_other 0.39 (home 0.34, away 0.06)  walk_work 0.31 (away 0.01)  act 0.17  idle 0.14  share of walk_other that is away 0.15
+  top8 near W games  11  walk_other 0.42 (home 0.29, away 0.13)  walk_work 0.26 (away 0.02)  act 0.16  idle 0.16  share of walk_other that is away 0.31
+  top8 near L games  75  walk_other 0.35 (home 0.27, away 0.08)  walk_work 0.27 (away 0.03)  act 0.19  idle 0.18  share of walk_other that is away 0.24
+  top8 far  W games   5  walk_other 0.38 (home 0.36, away 0.02)  walk_work 0.34 (away 0.00)  act 0.18  idle 0.11  share of walk_other that is away 0.05
+  top8 far  L games  79  walk_other 0.36 (home 0.30, away 0.05)  walk_work 0.32 (away 0.01)  act 0.18  idle 0.14  share of walk_other that is away 0.14
+
+B. first round a builder of ours is within Chebyshev 7 of the enemy core block (W1 only; None = not in W1)
+  band near W games 159  reached in W1 156  median round 20
+  band near L games  89  reached in W1  86  median round 11
+  band far  W games 127  reached in W1  67  median round 21
+  band far  L games 113  reached in W1  41  median round 28
+  top8 near W games  11  reached in W1  10  median round 11
+  top8 near L games  75  reached in W1  70  median round 11
+  top8 far  W games   5  reached in W1   0  median round None
+  top8 far  L games  79  reached in W1  36  median round 28
+
+C. W1 TURN samples with >= 1 builder of ours in the enemy half
+  band near TURN samples  2274  with a builder away   844 (0.37)
+  band far  TURN samples  3703  with a builder away   866 (0.23)
+  top8 near TURN samples   785  with a builder away   220 (0.28)
+  top8 far  TURN samples  1292  with a builder away   287 (0.22)
+  by sample round (all non-pit): r10 0.00  r25 0.19  r50 0.35  r75 0.40  r100 0.62

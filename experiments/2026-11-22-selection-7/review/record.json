@@ -1,0 +1,10 @@
+{
+  "what": "Independent first-round review of selection argument 7 (docs/selection-argument-7.md at 864796b)",
+  "commands": [
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/review/rv1.py > experiments/2026-11-22-selection-7/review/rv1.txt", "note": "count7_games.jsonl only, no decoding", "exit": 0},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/review/rv2.py > experiments/2026-11-22-selection-7/review/rv2.txt 2> experiments/2026-11-22-selection-7/review/rv2.err", "note": "first state of one game a map, game list from count7.game_list() (sealed and verdict maps dropped by name, held-out refused before decoding)", "exit": 0},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/review/rv3.py > experiments/2026-11-22-selection-7/review/rv3.txt 2> experiments/2026-11-22-selection-7/review/rv3.err", "note": "790 games, rounds 1-100, same filters, two worker processes", "exit": 0},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/review/rv4.py > experiments/2026-11-22-selection-7/review/rv4.txt", "note": "count7_games.jsonl only, no decoding", "exit": 0}
+  ],
+  "guards": "sealed maps never opened or decoded; verdict maps and held-out games refused before decoding; ops/cache/match_info not printed; no server call; at most two worker processes; argument, bots/ and other folders not edited"
+}
