@@ -861,3 +861,7 @@
 
 - 올릴 후보는 SHIP + `turret.hold` + `line.duel2`다(verify를 뺀 FIRST). 다시 맞가시를 고친 뒤 로컬에서 네 가지를 확인하고 올린다: 같음, 안전, 장면, heimaey B 붕괴가 사라졌는지.
 - Leviathan 지킴(v4d 대역): 총포 처치가 FIRST 23 대 기준 31이고 승은 16 대 15다. verify를 빼면 이 차이가 줄어야 한다. 새 후보로 다시 센다.
+
+## 2026-11-22 04:4x UTC: 사고 기록 — 판정용 맵의 래더 판 셋을 해독함
+
+선택 논증 5를 쓰던 에이전트가 첫 훑기에서 판 목록을 맵으로 거르지 않았다. 그래서 inari 래더 판 둘과 lofoten 래더 판 하나를 해독해, 그 판들의 "닿은 가시" 수를 보았다. 그 뒤 빼고 다시 돌렸고, 문서의 수에는 쓰지 않았다(`docs/selection-argument-5.md` 머리말과 8절, `experiments/2026-11-22-selection-5/record.json`). 그래서 논증 5는 lofoten을 "오염됐을 수 있음"으로 적는다. 막는 법: 판정용 맵(lofoten, samso, inari)을 거르는 도우미를 `scene_table.pool()` 쪽에 넣는다. 그 전까지 지시문에 "그 세 맵을 빼라"를 넣는다(논증 5의 검토 지시문에 넣었다).
