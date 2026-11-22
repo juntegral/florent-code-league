@@ -14,7 +14,11 @@ launcher/spike 10%, builder/gunner/sentinel 20%); spike cost = floor(20 x scale)
     spike of ours beside it, a gunner of ours in line geometry (defend.covered_by), and our titanium >= spike cost + 20
     ("gun-only rounds"). Bound per target = its gun clock + the walking distance (BFS over tiles that are not wall, void or
     a standing building other than a conveyor, splitter or mine, in that round) from the nearest builder of ours to a
-    tile beside the target, at the first gun-only round, + 1. Scene holds when every target has <= bound such rounds. Also the rule-exact form: such rounds in which its HP did not fall in
+    tile beside the target, at the first gun-only round, + 1. Scene holds when every target has <= bound such rounds.
+    Added after 13.2 G3 (the pay rule now binds turret.verify's spikes; first look at the counts showed a senja target
+    held by it): "payable" rounds also pass linedef._pay_ok's model (stock < 60, or Ti - spike cost >= need_ti =
+    1.1 x sum(int(30 x (scale + 0.2k)), k < 4): bots/v12/strike.py need_ti). The implementation refuter is a target
+    with more payable rounds than its bound; the raw count is printed beside it. Also the rule-exact form: such rounds in which its HP did not fall in
     the last gun clock (answer.gun_clock) rounds ("stale gun-only"; turret.verify restarts the clock while it falls).
     Refuters: a target over 22 (printed with its stale count), three or more spikes of ours beside one enemy turret at once.
  V2 turret.* result (13.2 G5): games where an enemy sentinel shot our core ("siege games"); whether our core lived;
@@ -137,7 +141,7 @@ def v1(G, us, them, sc):
             continue
         hp = hp_series(G, i)
         end = e["died"] if e["died"] is not None else G["turns"]
-        n = stale = 0
+        n = stale = npay = 0
         bound = None
         for r in range(max(0, e["born"]), end):
             nsp = sum(1 for o in ours if o["kind"] == "spike" and lr.alive(o, r) and lr.cheb1((o["x"], o["y"]), t))
@@ -146,16 +150,21 @@ def v1(G, us, them, sc):
                 continue
             if not any(o["kind"] == "gunner" and lr.alive(o, r) and lr.lined((o["x"], o["y"]), t) for o in ours):
                 continue
-            if G["play"][r][us]["titanium"] < int(20 * sc[r]) + 20:
+            ti = G["play"][r][us]["titanium"]
+            if ti < int(20 * sc[r]) + 20:
                 continue
             n += 1
+            stock = G["play"][r][us]["ammo"] // 2 + G["play"][r][us]["voltium"]
+            need = 1.1 * sum(int(30 * (sc[r] + 0.2 * k)) for k in range(4))
+            if stock < 60 or ti - int(20 * sc[r]) >= need:
+                npay += 1
             if bound is None:
                 bound = gun_clock(e["kind"]) + walk_to(G, us, t, r) + 1
             k = gun_clock(e["kind"])
             if r - k >= e["born"] and hp.get(r - k, e["max_hp"]) <= hp[r]:
                 stale += 1
         if n:
-            out.append((e["kind"], t, n, stale, bound))
+            out.append((e["kind"], t, n, stale, bound, npay))
     return out, max_sp
 
 
@@ -412,7 +421,7 @@ def main():
         us = "A" if row["a"].startswith("bots/v12/") else "B"
         them = "B" if us == "A" else "A"
         ent = (row["a"] if us == "A" else row["b"]).split("/")[-1]
-        opp = (row["b"] if us == "A" else row["a"]).split("/")[-1]
+        opp = "/".join((row["b"] if us == "A" else row["a"]).split("/")[-2:])
         maxus = max(maxus, (rpd.get("max_exec_us") or {}).get(us, 0))
         rp = row.get("replay_path")
         if not rp or not os.path.exists(rp):
@@ -427,14 +436,15 @@ def main():
         sc = scale_series(G, us)
         tg, msp = v1(G, us, them, sc)
         X["v1_targets"] += len(tg)
-        X["v1_over_bound"] += sum(1 for k, t, n, s, bd in tg if n > bd)
-        X["v1_over_bound_stale"] += sum(1 for k, t, n, s, bd in tg if s > bd)
-        X["v1_over22(old bound)"] += sum(1 for k, t, n, s, bd in tg if n > 22)
+        X["v1_over_bound"] += sum(1 for k, t, n, s, bd, npy in tg if n > bd)
+        X["v1_over_bound_stale"] += sum(1 for k, t, n, s, bd, npy in tg if s > bd)
+        X["v1_over_bound_payable"] += sum(1 for k, t, n, s, bd, npy in tg if npy > bd)
+        X["v1_over22(old bound)"] += sum(1 for k, t, n, s, bd, npy in tg if n > 22)
         X["v1_max_spikes_beside"] = max(X["v1_max_spikes_beside"], msp)
         X["v1_spikes3"] += msp >= 3
-        for k, t, n, s, bd in tg:
+        for k, t, n, s, bd, npy in tg:
             if n > bd and ent != "c_log_sbase.py":
-                print("V1 over bound %s: %s %s gun-only %d, stale %d, bound %d" % (tag, k, t, n, s, bd))
+                print("V1 over bound %s: %s %s gun-only %d, stale %d, payable %d, bound %d" % (tag, k, t, n, s, npy, bd))
         if msp >= 3:
             print("V1 three spikes %s: %d" % (tag, msp))
         s2 = v2(G, us, them)
@@ -454,7 +464,7 @@ def main():
         X["h1_hold_rounds(bot)"] += st.get("hold_rounds", 0)
         if hv and ent != "c_log_sbase.py":
             print("H1 third shot %s: %s" % (tag, hv[:4]))
-        if opp == "c_report.py" and "v4d" in (row["b"] if us == "A" else row["a"]):
+        if opp == "v4d/c_report.py":
             lev[ent]["games"] += 1
             lev[ent]["gunner_kills"] += l1(G, us, them)
             lev[ent]["won"] += row["res"]["winner"] == us

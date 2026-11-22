@@ -59,3 +59,8 @@ if [ $part = d1v ] || [ $part = all ]; then
   RG_KEEP=$S/d1v RG_LOG=$S/d1v python3 -I $E/rungames.py $E/d1v_games.jsonl --grid bots/v12/c_log.py $SIEGE $COMBAT,$BANK 1 --swap > $E/d1v_games.txt
   python3 -I $E/diag1.py $E/d1v_games.jsonl > $E/diag1v.txt
 fi
+if [ $part = a2 ]; then
+  # the economy grid stopped after 18 of its 28 games without an error line (run of 2026-11-21 23:56); the rest
+  python3 -I $E/rungames.py $E/a_eco2.jsonl $(python3 -I $E/missing.py $E/a_eco.jsonl bots/v11/main.py,bots/v12/main_base.py,bots/v12/c_report_base.py,bots/v12/main.py,bots/v12/c_report.py,bots/v12/c_report_recall.py,bots/v12/c_report_hold2.py bots/v4d/c_report.py oresund,inari 1) > $E/a_eco2.txt
+  python3 -I $E/identity.py $E/a_ident.jsonl $E/a_ident2.jsonl $E/a_main.jsonl $E/a_eco.jsonl $E/a_eco2.jsonl > $E/a_identity.txt
+fi
