@@ -403,6 +403,28 @@ def ring(b, ct, r, adj, entr):
     return _drop(b, r, "ring cannot build")
 
 
+def _live_enemy_spikes(b, ct, gi, T):
+    """Enemy spikes other than T on the 8 neighbours of gi that this turn sees."""
+    W = b.W
+    me = ct.get_team()
+    n = 0
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            x = gi % W + dx
+            y = gi // W + dy
+            j = y * W + x
+            if (dx or dy) and 0 <= x < W and 0 <= y < b.H and j != T:
+                P = Position(x, y)
+                try:
+                    if ct.is_in_vision(P):
+                        bid = ct.get_tile_building_id(P)
+                        if bid is not None and ct.get_team(bid) != me and ct.get_entity_type(bid) == EntityType.SPIKE:
+                            n += 1
+                except Exception:
+                    pass
+    return n
+
+
 def duel(b, ct, r):
     mem = b.mem
     W = b.W
@@ -416,6 +438,8 @@ def duel(b, ct, r):
     g = ld.get("g")
     if g is not None:
         if g not in mem.myturrets:
+            if duel2:
+                return _drop(b, r, "duel2 my spike gone")   # a refusal: the core ends this target (HomeState.duel_done)
             release(b, r, "my spike gone")    # the core names a builder again while the enemy spike stands
             return False
         if duel2 and r - ld["gr"] >= answer.spike_clock(EntityType.SPIKE):
@@ -476,6 +500,11 @@ def duel(b, ct, r):
     if not ct.can_act() or ct.get_global_resources() < ct.get_spike_cost():
         return True
     P = Position(gi % W, gi // W)
+    if duel2 and _live_enemy_spikes(b, ct, gi, T) > 0:
+        # line.duel2 (5.4 item 1): n_e = 1 checked on what this turn sees, right before the build (my map may not hold
+        # an enemy spike placed since; added after the scene games found two placements with n_e = 2)
+        ld.setdefault("bad", set()).add(gi)
+        return True
     if ct.can_build_spike(P):
         ct.build_spike(P)
         mem.set_building(gi, -1, 6, 1, 0)

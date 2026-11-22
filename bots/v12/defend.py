@@ -292,6 +292,19 @@ def _live_spikes_beside(b, ct, t):
     return n
 
 
+def _enemy_bot_on(b, ct, i):
+    """An enemy builder this turn sees on tile i: no spike can go there (seen in the scene games: the enemy healers of a
+    target stand on the very tiles beside it, and the builders answered "cannot" round after round; lofoten v4d B)."""
+    P = Position(i % b.W, i // b.W)
+    try:
+        if ct.is_in_vision(P):
+            bot = ct.get_tile_builder_bot_id(P)
+            return bot is not None and ct.get_team(bot) != ct.get_team()
+    except Exception:
+        pass
+    return False
+
+
 def _healers(b, ct, t):
     """Enemy builders this turn sees on the orthogonal neighbours of t (the tiles a heal of t comes from, R-HEAL-01)."""
     me = ct.get_team()
@@ -394,7 +407,8 @@ def defend_v(b, ct, r, dc, mode, pos):
         spot is taken (diag1 "on_going_wait": a builder waiting behind a friend that never moves); 4 is Builder.go's own
         jam count (builder.py go: "after 4 blocked or pathless turns in a row");
       - a spot where the build failed more than 4 times is marked bad (v11 only forgot it and could pick it again);
-      - gunner spots with no reachable stand fall back to spike spots (5.5: "설 자리 없음 -> 다음 칸").
+      - gunner spots with no reachable stand fall back to spike spots (5.5: "설 자리 없음 -> 다음 칸");
+      - a spike spot holding a visible enemy builder is not a spot (added after the scene games, _enemy_bot_on).
     Value rules are v11's (gunner: ammo >= ammo_reserve, max_gunners, its cost; spike: Ti >= spike cost + 20), and for a
     spike only turret.verify opens also linedef._pay_ok (13.2 G3)."""
     mem = b.mem
@@ -451,7 +465,8 @@ def defend_v(b, ct, r, dc, mode, pos):
                     gy = t // W + dy
                     if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
                         gi = gy * W + gx
-                        if mem.env[gi] not in (2, 5) and mem.bkind[gi] == 0 and gi not in mem.mines and gi not in bad:
+                        if mem.env[gi] not in (2, 5) and mem.bkind[gi] == 0 and gi not in mem.mines and gi not in bad \
+                                and not _enemy_bot_on(b, ct, gi):
                             sspots.append((gi, None, "s"))
             if beside and sspots:
                 # the second spike (5.1 item 4): the spots that hold or reach most of the stand tiles the first does not

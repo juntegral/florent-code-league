@@ -139,6 +139,12 @@ class HomeState:
             return
         if status == comms.R_THREAT_REFUSE:
             self.refused.setdefault((x, y), set()).add(sender)
+            if self.duel2 and (x, y) in self.espikes and (x, y) not in self.duel_done:
+                # line.duel2 (5.4 item 3, "one duel per enemy spike and game"): any refusal of a duel alert ends that
+                # target for the game. Added after the scene games: a second builder re-dueled an enemy spike whose first
+                # duel spike was lost out of the core's sight (experiments/2026-11-21-v12-local/scene.txt, "AGAIN")
+                self.duel_done.add((x, y))
+                self.stats["duel2_done"] = self.stats.get("duel2_done", 0) + 1
             if self.r2:
                 self._let_go((x, y), sender)
             return
