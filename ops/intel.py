@@ -114,6 +114,14 @@ class Intel:
         self.failures = 0
         self.downloaded = 0
         self.skipped_scored = 0
+        self.skipped_holdout = 0
+        try:
+            import holdout as _ho  # tools/replay (on sys.path above)
+            self._ho = _ho.Holdout(ROOT)
+        except SystemExit:
+            raise
+        except Exception:  # noqa: BLE001  (fail closed below: no holdout table -> decode nothing of a challenge set)
+            self._ho = None
         self.new_matches = 0
         self.decoded = 0
         self.cap_hit = False
@@ -219,6 +227,15 @@ class Intel:
             return "A"
         if item.get("teamBId") == team_id:
             return "B"
+        return None
+
+    def holdout_why(self, item, game):
+        """reason a game must not be decoded (checked for both team ids, the conservative reading), or None."""
+        if self._ho is None:
+            return "holdout table unavailable"
+        for tid in (item.get("teamAId"), item.get("teamBId")):
+            if tid and self._ho.why(item["id"], game["map"], tid):
+                return self._ho.why(item["id"], game["map"], tid)
         return None
 
     def game_rows(self, item, inf):
@@ -379,6 +396,11 @@ class Intel:
         for game in self.game_rows(item, inf):
             if game["scored_map"]:
                 self.skipped_scored += 1
+                continue
+            # held-out games (challenge sets kept for verdicts, held-out (opponent, map) pairs) are never decoded:
+            # only their results are kept (2026-11-22: features of band_holdout games had been written, docs/decisions.md)
+            if self.holdout_why(item, game):
+                self.skipped_holdout += 1
                 continue
             fpath = p("ops", "features", "%s_%s.json" % (item["id"], game["n"]))
             if os.path.isfile(fpath):
@@ -566,8 +588,8 @@ class Intel:
         self.update_opponents(results)
         n_loss = self.losses(results, state)
         write_json(p("ops", "state.json"), state)
-        summary = ("intel: new_matches=%d downloaded=%d decoded=%d skipped_scored_games=%d failures=%d new_losses=%d%s calls=%d secs=%.0f"
-                   % (self.new_matches, self.downloaded, self.decoded, self.skipped_scored, self.failures, n_loss,
+        summary = ("intel: new_matches=%d downloaded=%d decoded=%d skipped_scored_games=%d skipped_holdout_games=%d failures=%d new_losses=%d%s calls=%d secs=%.0f"
+                   % (self.new_matches, self.downloaded, self.decoded, self.skipped_scored, self.skipped_holdout, self.failures, n_loss,
                       " replay_cap_hit" if self.cap_hit else "", self.n_calls, time.time() - t0))
         self.log(summary)
         print(summary)
