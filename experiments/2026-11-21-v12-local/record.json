@@ -33,5 +33,20 @@
   "stats in report lines are lower bounds (last V3 line every 100 rounds; dead units' lines lost): hold_stops read 0 although the replay shows a gunner pausing on a healed target (lofoten v4d B r218-221)",
   "the dolls never heal turrets, so 'healed target' scenes are seen only against v4d/v11",
   "no siege doll like Flotte; ring barriers appeared only against entrance_blocker (2 games)"
- ]
+ ],
+ "ship2": {
+  "what": "after the local verdict (docs/decisions.md af21cc0): SHIP2 = SHIP + turret.hold + line.duel2 (turret.verify off) is main.py = c_report.py; FIRST kept as main_first.py / c_report_first.py; scene entry c_log_s2.py",
+  "code_at": "b830bd9",
+  "reduel_fix": "b26 spike_mine A: builder 1 placed the duel spike on (10,5) at r34, took a new core alert (5,6) at r35 (linedef.observe -> take dropped its duel without a refusal), so the core named builder 3, which re-dueled (10,5) at r63 after the first spike was lost at r47. Fix inside line.duel2 only (linedef.observe): a builder guarding its duel spike does not take another alert; the duel ends only by its own rules (spike clock 14, my spike gone, enemy spike gone), each of which refuses so the core ends the target. Rule: 5.4 items 2-3. No new number. Rerun of that game with FIRST and SHIP2: re-duel 0.",
+  "commands": [
+   "sh experiments/2026-11-21-v12-local/checks.sh b   (b_ident* 192, b_main* 48, b_eco* 16, identity2.py -> b_identity.txt; b_scene* 210 -> scene.py -> b_scene.txt; compare2.py -> b_compare.txt)",
+   "solo reruns of the heaviest games -> b_cpu_solo.txt; tools/upload_lint.py bots/v12 -> b_lint.txt"
+  ],
+  "identity": "b_identity.txt: main_base and c_report_base = v11 SHIP 100/100 each (combat 8 x 2 seats x 6 opponents + oresund, inari); SHIP2 main.py = c_report.py 20/20; c_log_s2 = c_report 16/16; SHIP2 = v11 SHIP on oresund, inari 4/4; SHIP2 vs base against v4d: 19/20 the same game (lofoten B differs).",
+  "safety": "466 games of the b grids: 0 non-zero exits, 0 caught errors, 0 tracebacks; 1 timed-out turn, by the opponent (spike_raider in dovre, 11494 us; the v12 seat 1566 us). Solo reruns of the six heaviest: max 1422 us, 0 turns >= 5 ms, 0 timed-out. upload_lint 0.",
+  "scenes": "b_scene.txt (210 pairings, the same grid as s_games): turret.hold third non-dropping shot 0 in 1303 triples (base 18 in 1133); line.duel2 177 duel spikes, n_e >= 2 at placement 0 (2 enemy spikes placed in the same round counted apart), re-duel 0, >= 3 heals in 13 rounds 162, unhealed pairs 101 of which gone in 14 with ours standing 95.",
+  "heimaey_seat_B": "early_sentinel: SHIP2 win r220, 1370 Ti (= base; FIRST 90 Ti in 1000 rounds); spike_mine: SHIP2 win r447, 2290 Ti (base r277, 2190; FIRST r286, 790); spike_raider: SHIP2 win r843, 420 Ti (base r189, 850; FIRST r741, 390). The collapse against early_sentinel is gone; against spike_raider SHIP2 still wins later on less titanium.",
+  "leviathan_guard": "against bots/v4d, 30 games: gunner kills SHIP2 31, base 31 (FIRST 23); wins 15 vs 15.",
+  "wins_report_only": "b_compare.txt: SHIP2 168 vs base 157 of 210; SHIP2-only 14, base-only 3 (siege_drain b12 A, spike_raider b250 B, spike_raider tjorn B). Titanium under half of base over a game at least as long: 2 (spike_raider b26 A: 0 vs 60, both at 1000 rounds; spike_raider heimaey B)."
+ }
 }
