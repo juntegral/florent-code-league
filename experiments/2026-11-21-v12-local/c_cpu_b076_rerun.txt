@@ -1,0 +1,5 @@
+# solo reruns of the one timed-out cpu_solo game (bots/v4d/c_report.py vs bots/v12/c_report.py, bank/b076_rot_32x24, seed 1, seat B), machine otherwise idle (load 0.12); per_turn() of cpu_solo.py, seat B
+# $ .venv/bin/fcode run bots/v4d/c_report.py bots/v12/c_report.py maps/bank/b076_rot_32x24.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>/rr{1,2,3}.replay26
+1 {'max': 1296, 'at': (84, 'builder_bot'), 'max_late': 1225, 'at_late': (59, 'builder_bot'), 'slow5': 0, 'tle': 0}
+2 {'max': 1371, 'at': (84, 'builder_bot'), 'max_late': 1242, 'at_late': (66, 'builder_bot'), 'slow5': 0, 'tle': 0}
+3 {'max': 4001, 'at': (125, 'builder_bot'), 'max_late': 4001, 'at_late': (125, 'builder_bot'), 'slow5': 0, 'tle': 0}

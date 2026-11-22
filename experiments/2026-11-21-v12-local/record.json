@@ -1,0 +1,37 @@
+{
+ "what": "v12 = v11 SHIP + the switches of docs/selection-argument-3.md (5dd2a13) as amended in its 13.2 (56b4998): first candidate FIRST = SHIP + turret.verify + turret.hold + line.duel2 (13.2 G7); add-ons gate.recall, ring.hold2 on FIRST. Diagnoses 1 and 2 before building (5.5). Local checks only; no server action; sealed maps and held-out games never opened.",
+ "code_at": "fef9eb5 (bots/v12 of every game of a_main*, a_eco*, s_games*, s_addon*, d1v*, g4*, c_cpu_solo; d1_games ran the base at cd8b4b6, unchanged since on the base path; d2 ran bots/v10 unmodified)",
+ "workers": "d1, d2: 2 worker processes; every later part RG_JOBS=1 (13.2: the main session ran G8 at the same time). Other agents' jobs ran on the machine meanwhile and stopped several grid runs from outside without an error line (a_eco after 18/28, s_games after 161/420, s_addon round 2): resume.py finished each grid from its rows (files *_rN.jsonl)",
+ "commands": [
+  "sh experiments/2026-11-21-v12-local/checks.sh d1   (diagnosis 1: c_log_base vs early_sentinel, siege_drain, v4d; 8 combat + 7 bank select maps, both seats, 90 games -> d1_games.*, diag1.py -> diag1.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh d2   (diagnosis 2: bots/v10 c_report_duel 32 + c_report_all 112 games re-made -> d2_*.jsonl, diag2.py -> diag2.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh a ; ... a2   (identity: a_ident*, a_main*, a_eco* -> identity.py -> a_identity.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh sr   (scene grids via resume.py: s_games* 420, s_addon* 224, s_addon_bank* 84 -> scene.py -> scene.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh g4   (13.2 G4: g4.py -> g4_v11.*, g4.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh d1vr   (diagnosis 1 again with the first candidate: d1v_games_r1.*, diag1v.txt)",
+  "sh experiments/2026-11-21-v12-local/checks.sh c   (cpu_solo.py -> c_cpu_solo.txt; tools/upload_lint.py bots/v12 -> c_lint.txt)",
+  "three solo reruns of the one timed-out cpu_solo game -> c_cpu_b076_rerun.txt"
+ ],
+ "entries": {
+  "main.py / c_report.py": "FIRST = SHIP + turret.verify + turret.hold + line.duel2 (same settings; c_report adds report lines)",
+  "main_base.py / c_report_base.py": "SHIP: every new switch off (= bots/v11/main.py)",
+  "main_recall.py / c_report_recall.py": "FIRST + gate.recall",
+  "main_hold2.py / c_report_hold2.py": "FIRST + ring.hold2",
+  "c_log_s / c_log_sbase / c_log_recall / c_log_hold2": "the same four settings with the event log (scene games)",
+  "c_log.py / c_log_base.py": "FIRST / SHIP with the event log and the diagnosis-1 events (debug.defx)"
+ },
+ "diagnosis1": "diag1.txt: 20 bare-shooter scenes (>= 20 rounds with no spike beside and no gunner lined). Rounds by furthest-along builder: on_going_moved 1207, squad 671, on_going_wait 406, other+listed 313, far 274, on_going_blocked 258, on_unpaid 159. Named causes: target flipping between threats (nearest-first each turn), waiting forever behind a friend that never moves, nearest threat blocking farther ones, gunner spots without stand tiles, repeated build failures -> implementation defects fixed inside turret.verify (defend_v); far, squad, unpaid -> judgment, not fixed. After the fixes (diag1v.txt, same 90 games, FIRST): 11 scenes; rounds on_unpaid 1000 (948 of them one heimaey early_sentinel game), on_going_moved 173, far 164, other+listed 62, on_going_wait 22.",
+ "diagnosis2": "diag2.txt: re-made v10 games equal the stored rows 144/144. 180 duel pairs; gone within 16 rounds 128 (our spike only 109, gun/sentinel shots mixed 19); 52 left, all explained (n_e >= 2: 16, enemy spike healed: 40, our spike never healed: 1; overlaps). Rule of 5.5: build line.duel2 = True.",
+ "identity": "a_identity.txt: main_base and c_report_base equal v11 SHIP (bots/v11/main.py) 100/100 each (8 combat maps x 2 seats x 6 opponents + oresund, inari x 2 seats); main.py = c_report.py 20/20; c_log_s = c_report 16/16; c_log_sbase = c_report_base 16/16; every v12 entry equals v11 SHIP on oresund and inari 4/4.",
+ "safety": "Identity, d1v and g4 grids: 472 games, 0 non-zero exits, 0 caught errors, 0 tracebacks, 0 timed-out turns, max v12 unit-turn 5249 us (other agents' load). Scene grids: 728 games, 0/0/0, 1 timed-out turn (c_log_hold2 vs spike_raider lofoten seat A, 11778 us, the opponent 8941 us in the same game); rerun alone 1318 us, 0 timed-out. cpu_solo (44 v12 seats, inari 44x24, hallands, dovre 31x31, b076 32x24, siege games): one timed-out turn (c_report vs v4d b076 seat B r59 11566 us) under load; three solo reruns of that game on an idle machine: max 1296, 1371, 4001 us, 0 timed-out, 0 turns >= 5 ms; next largest solo turn 3129 us (c_report_hold2, hallands seat B). upload_lint 0.",
+ "scenes": "scene.txt. turret.verify: targets over the G2 bound in payable rounds FIRST 6/256 (base 13/263); three spikes beside one turret 0; max 2. turret.hold: third consecutive non-dropping shot 0 in 1059 triples (base 18 in 1133). line.duel2: n_e >= 2 at placement 0 (2 enemy spikes placed in the same round counted apart), re-duel 1 (b26 spike_mine A), 169 duel spikes, >= 3 heals in 13 rounds 144, unhealed pairs 89 of which gone in 14 with ours standing 79. gate.recall: 3 recalls, 0 with inflow, 0 starved runs past 2D+6 (FIRST 11, base 9), 7/7 starved >= 20 runs saw voltium again. ring.hold2: 5 placements in 2 barrier games, 0 refuters; ring closed 0; G4: 2 pairings, 0 worse (connected already 0 at the first placement in both).",
+ "leviathan_guard": "Against bots/v4d (30 games, all scene maps): gunner kills FIRST 23, base 31; wins 16 vs 15. Spikes turret.verify opened before FIRE: 0 against v4d and v11 (report lines, lower bound).",
+ "wins_report_only": "FIRST vs base, same pairings of the scene grid: 171 vs 157 of 210; FIRST-only 18, base-only 4 (siege_drain lofoten A, spike_raider b250 B, v11 tjorn A, v4d tjorn A).",
+ "not_done": [
+  "turret.verify behaviour scene not clean: 6 targets past the bound (lofoten v4d/v11 B, b12 v4d/v11 A, b12 siege_drain B, b076 early_sentinel B); traced causes are walking failures (crowding, blocked/nopath alternation) and enemy healers on the spots, not the clock",
+  "economy collapse under FIRST in heimaey early_sentinel seat B: 90 Ti collected in 1000 rounds (base: core win at r220 with 1370): every home builder goes to the opened sentinel, then def_unpaid + core heal 4731/4736 rounds",
+  "stats in report lines are lower bounds (last V3 line every 100 rounds; dead units' lines lost): hold_stops read 0 although the replay shows a gunner pausing on a healed target (lofoten v4d B r218-221)",
+  "the dolls never heal turrets, so 'healed target' scenes are seen only against v4d/v11",
+  "no siege doll like Flotte; ring barriers appeared only against entrance_blocker (2 games)"
+ ]
+}
