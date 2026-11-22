@@ -1,0 +1,472 @@
+games 790 Counter({('band', True): 385, ('band', False): 204, ('top8', False): 163, ('top8', True): 38})
+by version [(('v11', 'band'), 156), (('v11', 'top8'), 69), (('v12', 'band'), 42), (('v12', 'top8'), 18), (('v13', 'band'), 89), (('v13', 'top8'), 35), (('v4d', 'band'), 302), (('v4d', 'top8'), 79)]
+
+T1 W1 (r5-r100) binding label, population x outcome
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  band W                               385  208/385     140/385     2/385       35/385        0.52 0.31 0.01 0.16
+  band L                               204  138/204     45/204      4/204       17/204        0.59 0.23 0.05 0.13
+  top8 W                                38  12/38       24/38       0/38        2/38          0.40 0.51 0.01 0.08
+  top8 L                               163  107/163     33/163      18/163      5/163         0.59 0.19 0.11 0.11
+
+T1b W2 (r105-r250) binding label, population x outcome
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  band W                               355  58/355      182/355     17/355      98/355        0.18 0.49 0.05 0.27
+  band L                               204  24/204      137/204     16/204      27/204        0.13 0.65 0.08 0.14
+  top8 W                                38  2/38        31/38       1/38        4/38          0.06 0.79 0.03 0.12
+  top8 L                               152  19/152      73/152      40/152      20/152        0.12 0.47 0.25 0.15
+
+T1c W1, v12+v13 only
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  band W                                81  45/81       26/81       0/81        10/81         0.52 0.28 0.01 0.20
+  band L                                50  28/50       13/50       2/50        7/50          0.56 0.24 0.05 0.15
+  top8 W                                10  3/10        6/10        0/10        1/10          0.40 0.49 0.01 0.11
+  top8 L                                43  30/43       4/43        7/43        2/43          0.56 0.15 0.16 0.13
+
+T2 W1 label by map class x pressure x population
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  pit late band (won 99)               101  0/101       101/101     0/101       0/101         0.20 0.80 0.00 0.00
+  pit late top8 (won 22)                31  0/31        31/31       0/31        0/31          0.20 0.80 0.00 0.00
+  near early band (won 58)             124  38/124      70/124      4/124       12/124        0.35 0.48 0.04 0.13
+  near early top8 (won 7)               74  33/74       26/74       9/74        6/74          0.41 0.33 0.10 0.16
+  near mid band (won 60)                81  56/81       7/81        0/81        18/81         0.56 0.10 0.00 0.33
+  near mid top8 (won 4)                 12  12/12       0/12        0/12        0/12          0.78 0.02 0.03 0.17
+  near late band (won 41)               43  27/43       6/43        0/43        10/43         0.59 0.11 0.00 0.30
+  far early band (won 17)               67  59/67       1/67        2/67        5/67          0.64 0.11 0.09 0.16
+  far early top8 (won 1)                39  29/39       0/39        9/39        1/39          0.65 0.00 0.22 0.13
+  far mid band (won 49)                105  101/105     0/105       0/105       4/105         0.81 0.04 0.02 0.13
+  far mid top8 (won 4)                  45  45/45       0/45        0/45        0/45          0.87 0.04 0.03 0.06
+  far late band (won 61)                68  65/68       0/68        0/68        3/68          0.85 0.00 0.01 0.14
+
+T2b the same split by outcome
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  pit late band W                       99  0/99        99/99       0/99        0/99          0.20 0.80 0.00 0.00
+  pit late band L                        2  0/2         2/2         0/2         0/2           0.20 0.80 0.00 0.00
+  pit late top8 W                       22  0/22        22/22       0/22        0/22          0.20 0.80 0.00 0.00
+  pit late top8 L                        9  0/9         9/9         0/9         0/9           0.20 0.80 0.00 0.00
+  near early band W                     58  19/58       31/58       2/58        6/58          0.35 0.46 0.04 0.15
+  near early band L                     66  19/66       39/66       2/66        6/66          0.34 0.49 0.05 0.12
+  near early top8 W                      7  3/7         2/7         0/7         2/7           0.44 0.22 0.06 0.27
+  near early top8 L                     67  30/67       24/67       9/67        4/67          0.41 0.34 0.11 0.15
+  near mid band W                       60  43/60       4/60        0/60        13/60         0.58 0.08 0.00 0.34
+  near mid band L                       21  13/21       3/21        0/21        5/21          0.53 0.17 0.00 0.31
+  near mid top8 W                        4  4/4         0/4         0/4         0/4           0.82 0.06 0.01 0.10
+  near mid top8 L                        8  8/8         0/8         0/8         0/8           0.75 0.00 0.05 0.20
+  near late band W                      41  27/41       6/41        0/41        8/41          0.61 0.12 0.00 0.28
+  near late band L                       2  0/2         0/2         0/2         2/2           0.32 0.00 0.00 0.68
+  far early band W                      17  16/17       0/17        0/17        1/17          0.65 0.06 0.08 0.21
+  far early band L                      50  43/50       1/50        2/50        4/50          0.64 0.13 0.10 0.14
+  far early top8 W                       1  1/1         0/1         0/1         0/1           0.65 0.00 0.00 0.35
+  far early top8 L                      38  28/38       0/38        9/38        1/38          0.65 0.00 0.22 0.13
+  far mid band W                        49  45/49       0/49        0/49        4/49          0.77 0.02 0.01 0.20
+  far mid band L                        56  56/56       0/56        0/56        0/56          0.84 0.06 0.02 0.07
+  far mid top8 W                         4  4/4         0/4         0/4         0/4           0.93 0.00 0.00 0.07
+  far mid top8 L                        41  41/41       0/41        0/41        0/41          0.87 0.04 0.03 0.06
+  far late band W                       61  58/61       0/61        0/61        3/61          0.84 0.00 0.01 0.15
+  far late band L                        7  7/7         0/7         0/7         0/7           0.95 0.00 0.00 0.05
+
+T3 per map: class, D (walk between core blocks), nearest own-half Ti / V ore walk distance, own-half Ti / V ores (one value per map: first row)
+  dovre     far  D 44  tdist 1  vdist 19  own Ti 7  own V 4  games 111  won 35
+  fano      near D 10  tdist 4  vdist 3  own Ti 3  own V 2  games 116  won 46
+  hallands  far  D 48  tdist 8  vdist 22  own Ti 7  own V 4  games 108  won 46
+  heimaey   far  D 21  tdist 6  vdist 6  own Ti 10  own V 4  games 105  won 51
+  oresund   pit  D None  tdist 4  vdist 6  own Ti 8  own V 6  games 132  won 121
+  senja     near D 19  tdist 3  vdist 2  own Ti 10  own V 3  games 110  won 76
+  tjorn     near D 13  tdist 4  vdist 4  own Ti 7  own V 2  games 108  won 48
+
+T3b W1 label per map x population
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  dovre band                            84  83/84       1/84        0/84        0/84          0.87 0.02 0.02 0.09
+  dovre top8                            27  27/27       0/27        0/27        0/27          0.85 0.04 0.03 0.07
+  fano band                             84  4/84        80/84       0/84        0/84          0.18 0.77 0.02 0.02
+  fano top8                             32  6/32        24/32       1/32        1/32          0.23 0.65 0.03 0.08
+  hallands band                         78  77/78       0/78        0/78        1/78          0.83 0.08 0.03 0.06
+  hallands top8                         30  30/30       0/30        0/30        0/30          0.88 0.02 0.05 0.05
+  heimaey band                          78  65/78       0/78        2/78        11/78         0.61 0.05 0.07 0.27
+  heimaey top8                          27  17/27       0/27        9/27        1/27          0.56 0.00 0.27 0.17
+  oresund band                         101  0/101       101/101     0/101       0/101         0.20 0.80 0.00 0.00
+  oresund top8                          31  0/31        31/31       0/31        0/31          0.20 0.80 0.00 0.00
+  senja band                            85  71/85       0/85        4/85        10/85         0.64 0.02 0.04 0.30
+  senja top8                            25  22/25       0/25        1/25        2/25          0.68 0.01 0.06 0.25
+  tjorn band                            79  46/79       3/79        0/79        30/79         0.57 0.08 0.00 0.36
+  tjorn top8                            29  17/29       2/29        7/29        3/29          0.53 0.11 0.19 0.17
+
+T4 W1 builder-round use (share of all builder-rounds of the group)
+  band W     135113  move 0.60  build_econ 0.14  build_def 0.00  heal 0.01  attack 0.00  idle 0.24
+  band L      82483  move 0.65  build_econ 0.11  build_def 0.00  heal 0.03  attack 0.01  idle 0.19
+  top8 W       9838  move 0.54  build_econ 0.16  build_def 0.00  heal 0.03  attack 0.01  idle 0.26
+  top8 L      65193  move 0.65  build_econ 0.12  build_def 0.00  heal 0.06  attack 0.01  idle 0.16
+  pit late band (won 99)          15251  move 0.26  build_econ 0.25  build_def 0.00  heal 0.00  attack 0.00  idle 0.49
+  pit late top8 (won 22)           4681  move 0.26  build_econ 0.25  build_def 0.00  heal 0.00  attack 0.00  idle 0.49
+  near early band (won 58)        50537  move 0.58  build_econ 0.09  build_def 0.01  heal 0.05  attack 0.01  idle 0.26
+  near early top8 (won 7)         31387  move 0.62  build_econ 0.09  build_def 0.01  heal 0.09  attack 0.01  idle 0.18
+  near mid band (won 60)          36065  move 0.65  build_econ 0.10  build_def 0.00  heal 0.01  attack 0.00  idle 0.24
+  near mid top8 (won 4)            4973  move 0.73  build_econ 0.12  build_def 0.00  heal 0.01  attack 0.01  idle 0.13
+  near late band (won 41)         18787  move 0.66  build_econ 0.10  build_def 0.00  heal 0.00  attack 0.00  idle 0.23
+  far early band (won 17)         27508  move 0.65  build_econ 0.12  build_def 0.00  heal 0.04  attack 0.00  idle 0.19
+  far early top8 (won 1)          15954  move 0.63  build_econ 0.11  build_def 0.01  heal 0.07  attack 0.00  idle 0.18
+  far mid band (won 49)           42148  move 0.70  build_econ 0.15  build_def 0.00  heal 0.02  attack 0.00  idle 0.13
+  far mid top8 (won 4)            18036  move 0.73  build_econ 0.16  build_def 0.00  heal 0.01  attack 0.00  idle 0.10
+  far late band (won 61)          27300  move 0.71  build_econ 0.15  build_def 0.00  heal 0.00  attack 0.00  idle 0.13
+
+T5 overlays in W1 (games with >= 1 such sample / group), and the median W1 share of samples
+  band W             n 385  AMMO_SG 52/385  AMMO_SPK 5/385  PRESS 225/385  EHELD 84/385
+  band L             n 204  AMMO_SG 35/204  AMMO_SPK 33/204  PRESS 196/204  EHELD 95/204
+  top8 W             n  38  AMMO_SG 4/38  AMMO_SPK 3/38  PRESS 16/38  EHELD 7/38
+  top8 L             n 163  AMMO_SG 32/163  AMMO_SPK 106/163  PRESS 154/163  EHELD 62/163
+  v4d+v11 band W     n 304  AMMO_SG 46/304  AMMO_SPK 3/304  PRESS 172/304  EHELD 60/304
+  v4d+v11 band L     n 154  AMMO_SG 26/154  AMMO_SPK 23/154  PRESS 150/154  EHELD 70/154
+  v4d+v11 top8 W     n  28  AMMO_SG 3/28  AMMO_SPK 2/28  PRESS 11/28  EHELD 4/28
+  v4d+v11 top8 L     n 120  AMMO_SG 22/120  AMMO_SPK 74/120  PRESS 113/120  EHELD 49/120
+  v12+v13 band W     n  81  AMMO_SG 6/81  AMMO_SPK 2/81  PRESS 53/81  EHELD 24/81
+  v12+v13 band L     n  50  AMMO_SG 9/50  AMMO_SPK 10/50  PRESS 46/50  EHELD 25/50
+  v12+v13 top8 W     n  10  AMMO_SG 1/10  AMMO_SPK 1/10  PRESS 5/10  EHELD 3/10
+  v12+v13 top8 L     n  43  AMMO_SG 10/43  AMMO_SPK 32/43  PRESS 41/43  EHELD 13/43
+
+T6 sample details in W1: builders, titanium, free builders, free Ti ore, enemy-held own ore, by label
+  band W   TURN  samples  3978  builders 4.0  ti 278  c_min 52.0  free builders 0.0  free Ti ore 6.0  eheld>0 0.07  conn 3.0
+  band W   POS   samples  2288  builders 1.0  ti 435  c_min None  free builders 1.0  free Ti ore 0.0  eheld>0 0.08  conn 8.0
+  band W   TI    samples    95  builders 4.0  ti 30  c_min 78  free builders 1.0  free Ti ore 5.0  eheld>0 0.07  conn 2.0
+  band W   LOGIC samples  1250  builders 5.0  ti 306  c_min 57.0  free builders 2.0  free Ti ore 5.0  eheld>0 0.21  conn 5.0
+  band L   TURN  samples  2403  builders 4.0  ti 331  c_min 62  free builders 0.0  free Ti ore 5.0  eheld>0 0.20  conn 2.0
+  band L   POS   samples   948  builders 4.0  ti 239  c_min None  free builders 0.0  free Ti ore 0.0  eheld>0 0.25  conn 3.0
+  band L   TI    samples   189  builders 4.0  ti 30  c_min 105  free builders 0.0  free Ti ore 3.0  eheld>0 0.31  conn 1.0
+  band L   LOGIC samples   540  builders 4.0  ti 323  c_min 63.0  free builders 1.0  free Ti ore 6.0  eheld>0 0.48  conn 1.0
+  top8 W   TURN  samples   303  builders 4.0  ti 236  c_min 55  free builders 0.0  free Ti ore 5.0  eheld>0 0.17  conn 2.0
+  top8 W   POS   samples   388  builders 1.0  ti 784  c_min None  free builders 1.0  free Ti ore 0.0  eheld>0 0.01  conn 8.0
+  top8 W   TI    samples    10  builders 6.0  ti 46  c_min 110.0  free builders 0.0  free Ti ore 6.0  eheld>0 0.20  conn 3.0
+  top8 W   LOGIC samples    59  builders 4.0  ti 319  c_min 83  free builders 1.0  free Ti ore 6.0  eheld>0 0.47  conn 1.0
+  top8 L   TURN  samples  1898  builders 4.0  ti 291  c_min 62.5  free builders 0.0  free Ti ore 6.0  eheld>0 0.11  conn 2.0
+  top8 L   POS   samples   633  builders 4.0  ti 224  c_min None  free builders 0.0  free Ti ore 0.0  eheld>0 0.23  conn 2.0
+  top8 L   TI    samples   343  builders 4.0  ti 38  c_min 109  free builders 1.0  free Ti ore 6.0  eheld>0 0.35  conn 0.0
+  top8 L   LOGIC samples   370  builders 5.0  ti 220  c_min 67.5  free builders 1.0  free Ti ore 6.0  eheld>0 0.38  conn 2.0
+
+T7 W1 label, free-builder rule 'strict'
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  band W                               385  4/385       143/385     3/385       235/385       0.16 0.31 0.01 0.52
+  band L                               204  1/204       52/204      8/204       143/204       0.15 0.23 0.05 0.57
+  top8 W                                38  0/38        24/38       0/38        14/38         0.18 0.51 0.01 0.30
+  top8 L                               163  0/163       33/163      17/163      113/163       0.16 0.19 0.11 0.54
+
+T7 W1 label, free-builder rule 'loose'
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  band W                               385  225/385     140/385     2/385       18/385        0.56 0.31 0.01 0.12
+  band L                               204  151/204     45/204      3/204       5/204         0.64 0.23 0.05 0.08
+  top8 W                                38  13/38       24/38       0/38        1/38          0.42 0.51 0.01 0.05
+  top8 L                               163  113/163     32/163      15/163      3/163         0.64 0.19 0.11 0.06
+
+T7b W1 label by pressure with the early cut at 30 / 80
+  group                                  n  TURN        POS         TI          LOGIC         mean share TURN POS TI LOGIC
+  cut 30: early band (won 37)          109  57/109      37/109      4/109       11/109        0.45 0.34 0.07 0.15
+  cut 30: early top8 (won 5)            84  35/84       26/84       17/84       6/84          0.41 0.28 0.17 0.14
+  cut 30: mid band (won 147)           268  197/268     41/268      2/268       28/268        0.63 0.16 0.02 0.19
+  cut 30: mid top8 (won 11)             86  84/86       0/86        1/86        1/86          0.81 0.03 0.04 0.11
+  cut 30: late band (won 201)          212  92/212      107/212     0/212       13/212        0.49 0.40 0.00 0.10
+  cut 30: late top8 (won 22)            31  0/31        31/31       0/31        0/31          0.20 0.80 0.00 0.00
+  cut 80: early band (won 107)         269  165/269     77/269      6/269       21/269        0.53 0.28 0.05 0.15
+  cut 80: early top8 (won 13)          153  102/153     26/153      18/153      7/153         0.59 0.17 0.11 0.13
+  cut 80: mid band (won 77)            108  89/108      1/108       0/108       18/108        0.69 0.04 0.00 0.26
+  cut 80: mid top8 (won 3)              17  17/17       0/17        0/17        0/17          0.87 0.01 0.04 0.08
+  cut 80: late band (won 201)          212  92/212      107/212     0/212       13/212        0.49 0.40 0.00 0.10
+  cut 80: late top8 (won 22)            31  0/31        31/31       0/31        0/31          0.20 0.80 0.00 0.00
+
+T8 first connected Ti / V harvester and first ammo >= 24 (medians; v_first = V connected before Ti)
+  pit late band (won 99)         n 101  Ti conn 10 (101)  V conn None (0)  ammo24 None (0)  v_first 0/101
+  pit late top8 (won 22)         n  31  Ti conn 10 (31)  V conn None (0)  ammo24 None (0)  v_first 0/31
+  near early band (won 58)       n 124  Ti conn 14.0 (114)  V conn 11 (123)  ammo24 20 (121)  v_first 112/124
+  near early top8 (won 7)        n  74  Ti conn 15 (61)  V conn 12 (63)  ammo24 22.0 (54)  v_first 56/74
+  near mid band (won 60)         n  81  Ti conn 15.0 (78)  V conn 11 (81)  ammo24 19 (81)  v_first 77/81
+  near mid top8 (won 4)          n  12  Ti conn 15.0 (12)  V conn 10.0 (12)  ammo24 18.0 (12)  v_first 12/12
+  near late band (won 41)        n  43  Ti conn 15 (43)  V conn 10 (43)  ammo24 18 (43)  v_first 43/43
+  far early band (won 17)        n  67  Ti conn 14 (65)  V conn 15.0 (42)  ammo24 27 (43)  v_first 0/67
+  far early top8 (won 1)         n  39  Ti conn 14 (39)  V conn 15 (27)  ammo24 27 (29)  v_first 0/39
+  far mid band (won 49)          n 105  Ti conn 14 (105)  V conn 84 (75)  ammo24 115 (71)  v_first 0/105
+  far mid top8 (won 4)           n  45  Ti conn 14 (45)  V conn 83 (25)  ammo24 108.5 (20)  v_first 0/45
+  far late band (won 61)         n  68  Ti conn 14.0 (68)  V conn 86 (65)  ammo24 113.5 (66)  v_first 0/68
+  band W                         n 385  Ti conn 13.0 (380)  V conn 14.0 (278)  ammo24 24 (283)  v_first 153/385
+  band L                         n 204  Ti conn 14.0 (194)  V conn 14 (151)  ammo24 24.0 (142)  v_first 79/204
+  top8 W                         n  38  Ti conn 10.0 (38)  V conn 14.5 (16)  ammo24 26.5 (16)  v_first 9/38
+  top8 L                         n 163  Ti conn 14.0 (150)  V conn 14 (111)  ammo24 27 (99)  v_first 59/163
+
+T9 wins and what they used (whole game unless stated)
+  band pit  wins  99  core_destroyed   0  gunner shots < r100   0  salvo wins (our sentinels fired)   0 (first sentinel <= r250: 0)  W1 major TURN   0  AMMO_SG seen   0
+  band near wins 159  core_destroyed 155  gunner shots < r100  61  salvo wins (our sentinels fired) 155 (first sentinel <= r250: 149)  W1 major TURN  89  AMMO_SG seen  14
+      early salvo win  v4d senja     5m             0ac0f720  first sentinel r100  V conn r9  Ti conn r13  rounds 130
+      early salvo win  v4d senja     Kleos          0c993fa4  first sentinel r112  V conn r9  Ti conn r13  rounds 146
+      early salvo win  v4d senja     Leviathan      12b322f1  first sentinel r225  V conn r9  Ti conn r13  rounds 268
+      early salvo win  v4d fano      Leviathan      12b322f1  first sentinel r78  V conn r12  Ti conn r13  rounds 101
+      early salvo win  v4d fano      Leviathan      19430421  first sentinel r88  V conn r12  Ti conn r13  rounds 107
+      early salvo win  v11 fano      5m             1bd920b7  first sentinel r58  V conn r10  Ti conn r12  rounds 78
+      early salvo win  v11 tjorn     5m             1bd920b7  first sentinel r107  V conn r14  Ti conn r34  rounds 158
+      early salvo win  v11 senja     Big O          1d6639c9  first sentinel r103  V conn r11  Ti conn r17  rounds 135
+      early salvo win  v11 tjorn     Big O          1d6639c9  first sentinel r113  V conn r14  Ti conn r34  rounds 133
+      early salvo win  v12 senja     Lorem Ipsum    21bf6414  first sentinel r143  V conn r10  Ti conn r13  rounds 197
+      early salvo win  v12 fano      Lorem Ipsum    21bf6414  first sentinel r74  V conn r11  Ti conn r14  rounds 92
+      early salvo win  v4d senja     Big O          22c03dd7  first sentinel r115  V conn r8  Ti conn r15  rounds 133
+      early salvo win  v4d senja     5m             236b5b28  first sentinel r109  V conn r9  Ti conn r15  rounds 166
+      early salvo win  v4d fano      5m             236b5b28  first sentinel r63  V conn r10  Ti conn r13  rounds 84
+      early salvo win  v4d tjorn     5m             236b5b28  first sentinel r122  V conn r13  Ti conn r35  rounds 143
+      early salvo win  v11 senja     404NameNotFoun 298ccf26  first sentinel r113  V conn r10  Ti conn r13  rounds 139
+      early salvo win  v4d senja     Innovex        2a13129a  first sentinel r108  V conn r9  Ti conn r13  rounds 156
+      early salvo win  v4d fano      Innovex        2a13129a  first sentinel r122  V conn r12  Ti conn r17  rounds 142
+      early salvo win  v4d tjorn     Innovex        2a13129a  first sentinel r140  V conn r14  Ti conn r34  rounds 168
+      early salvo win  v4d fano      ChickenDinner  2e0caaad  first sentinel r62  V conn r11  Ti conn r13  rounds 85
+      early salvo win  v4d senja     diverge        2f761fbb  first sentinel r104  V conn r8  Ti conn r15  rounds 123
+      early salvo win  v4d fano      diverge        2f761fbb  first sentinel r69  V conn r10  Ti conn r13  rounds 86
+      early salvo win  v4d tjorn     diverge        2f761fbb  first sentinel r119  V conn r14  Ti conn r34  rounds 159
+      early salvo win  v4d senja     Leviathan      2f83f875  first sentinel r104  V conn r10  Ti conn r13  rounds 136
+      early salvo win  v11 senja     Leviathan      33b9bf0f  first sentinel r97  V conn r8  Ti conn r13  rounds 128
+      early salvo win  v11 fano      Leviathan      33b9bf0f  first sentinel r101  V conn r9  Ti conn r13  rounds 119
+      early salvo win  v11 tjorn     Leviathan      33b9bf0f  first sentinel r118  V conn r14  Ti conn r33  rounds 180
+      early salvo win  v12 senja     5m             350ba21f  first sentinel r110  V conn r10  Ti conn r15  rounds 150
+      early salvo win  v12 tjorn     5m             350ba21f  first sentinel r129  V conn r13  Ti conn r35  rounds 150
+      early salvo win  v4d senja     Lorem Ipsum    3521a662  first sentinel r146  V conn r9  Ti conn r15  rounds 167
+      early salvo win  v4d fano      Lorem Ipsum    3521a662  first sentinel r129  V conn r10  Ti conn r11  rounds 151
+      early salvo win  v4d senja     Tim Tam        35426449  first sentinel r99  V conn r11  Ti conn r15  rounds 128
+      early salvo win  v4d fano      Tim Tam        35426449  first sentinel r72  V conn r10  Ti conn r12  rounds 90
+      early salvo win  v4d tjorn     Tim Tam        35426449  first sentinel r120  V conn r14  Ti conn r29  rounds 155
+      early salvo win  v13 senja     Big O          3b57d336  first sentinel r113  V conn r9  Ti conn r13  rounds 138
+      early salvo win  v4d senja     Lorem Ipsum    3ccb682f  first sentinel r109  V conn r8  Ti conn r15  rounds 129
+      early salvo win  v4d senja     Lorem Ipsum    3cfcd2b1  first sentinel r105  V conn r10  Ti conn r13  rounds 138
+      early salvo win  v4d senja     diverge        414585a2  first sentinel r104  V conn r9  Ti conn r13  rounds 119
+      early salvo win  v4d fano      diverge        414585a2  first sentinel r82  V conn r12  Ti conn r16  rounds 102
+      early salvo win  v4d tjorn     diverge        414585a2  first sentinel r102  V conn r14  Ti conn r35  rounds 119
+      early salvo win  v12 fano      Torsko         470d29e2  first sentinel r59  V conn r10  Ti conn r12  rounds 76
+      early salvo win  v12 senja     Torsko         470d29e2  first sentinel r105  V conn r8  Ti conn r13  rounds 146
+      early salvo win  v4d senja     Big O          4711b168  first sentinel r101  V conn r11  Ti conn r15  rounds 131
+      early salvo win  v4d tjorn     Big O          4711b168  first sentinel r123  V conn r14  Ti conn rNone  rounds 171
+      early salvo win  v4d senja     PromptNPray    491d094d  first sentinel r109  V conn r9  Ti conn r13  rounds 131
+      early salvo win  v4d fano      PromptNPray    491d094d  first sentinel r65  V conn r13  Ti conn r14  rounds 82
+      early salvo win  v4d tjorn     PromptNPray    491d094d  first sentinel r119  V conn r14  Ti conn r35  rounds 610
+      early salvo win  v11 senja     Lorem Ipsum    4a4151c0  first sentinel r111  V conn r9  Ti conn r15  rounds 145
+      early salvo win  v12 tjorn     5m             503cd0b9  first sentinel r105  V conn r14  Ti conn r34  rounds 125
+      early salvo win  v13 fano      5m             547a546e  first sentinel r61  V conn r10  Ti conn r13  rounds 77
+      early salvo win  v13 tjorn     5m             547a546e  first sentinel r107  V conn r14  Ti conn r34  rounds 127
+      early salvo win  v13 senja     5m             547a546e  first sentinel r103  V conn r10  Ti conn r15  rounds 129
+      early salvo win  v4d fano      Leviathan      552ed251  first sentinel r106  V conn r10  Ti conn r16  rounds 128
+      early salvo win  v11 senja     Torsko         55e10da0  first sentinel r113  V conn r9  Ti conn r15  rounds 412
+      early salvo win  v12 senja     Big O          560827ec  first sentinel r218  V conn r10  Ti conn r13  rounds 252
+      early salvo win  v12 fano      Big O          560827ec  first sentinel r74  V conn r12  Ti conn r15  rounds 94
+      early salvo win  v4d senja     Innovex        5c3784c6  first sentinel r103  V conn r8  Ti conn r17  rounds 125
+      early salvo win  v4d fano      Innovex        5c3784c6  first sentinel r82  V conn r35  Ti conn r14  rounds 103
+      early salvo win  v4d tjorn     Innovex        5c3784c6  first sentinel r143  V conn r14  Ti conn r34  rounds 203
+      early salvo win  v13 senja     Big O          5c97d03b  first sentinel r129  V conn r9  Ti conn r15  rounds 157
+      early salvo win  v11 tjorn     5m             5f029224  first sentinel r114  V conn r13  Ti conn r35  rounds 136
+      early salvo win  v11 senja     5m             5f029224  first sentinel r102  V conn r10  Ti conn r15  rounds 132
+      early salvo win  v11 fano      5m             5f029224  first sentinel r57  V conn r13  Ti conn r13  rounds 76
+      early salvo win  v4d senja     Leviathan      62227a92  first sentinel r179  V conn r9  Ti conn r13  rounds 213
+      early salvo win  v4d senja     O(1)           65bf530f  first sentinel r109  V conn r9  Ti conn r13  rounds 357
+      early salvo win  v13 tjorn     kladde chatte  669c2e00  first sentinel r150  V conn r14  Ti conn r35  rounds 171
+      early salvo win  v13 senja     kladde chatte  669c2e00  first sentinel r155  V conn r10  Ti conn r15  rounds 177
+      early salvo win  v4d senja     Leviathan      6aa0fd1a  first sentinel r102  V conn r8  Ti conn r17  rounds 158
+      early salvo win  v4d fano      Leviathan      6aa0fd1a  first sentinel r93  V conn r10  Ti conn r13  rounds 109
+      early salvo win  v4d tjorn     Leviathan      6aa0fd1a  first sentinel r180  V conn r14  Ti conn r78  rounds 260
+      early salvo win  v4d tjorn     Juusto         6bf0f2f4  first sentinel r123  V conn r13  Ti conn r72  rounds 140
+      early salvo win  v11 senja     Oresund Overfl 6ee6496b  first sentinel r104  V conn r8  Ti conn r15  rounds 132
+      early salvo win  v4d fano      5m             6f4bf6ef  first sentinel r59  V conn r10  Ti conn r13  rounds 82
+      early salvo win  v4d senja     Big O          70069b9b  first sentinel r107  V conn r10  Ti conn r13  rounds 125
+      early salvo win  v4d senja     Tim Tam        7dbbfab7  first sentinel r115  V conn r10  Ti conn r15  rounds 137
+      early salvo win  v4d fano      Tim Tam        7dbbfab7  first sentinel r148  V conn r10  Ti conn r13  rounds 165
+      early salvo win  v4d tjorn     Tim Tam        7dbbfab7  first sentinel r112  V conn r14  Ti conn r34  rounds 154
+      early salvo win  v11 senja     O(1)           83513bc0  first sentinel r112  V conn r10  Ti conn r17  rounds 147
+      early salvo win  v11 tjorn     TRRR           84c354fa  first sentinel r107  V conn r17  Ti conn rNone  rounds 125
+      early salvo win  v4d senja     PromptNPray    8679f4fa  first sentinel r113  V conn r10  Ti conn r13  rounds 132
+      early salvo win  v4d fano      PromptNPray    8679f4fa  first sentinel r58  V conn r10  Ti conn r15  rounds 81
+      early salvo win  v4d tjorn     PromptNPray    8679f4fa  first sentinel r125  V conn r12  Ti conn r37  rounds 143
+      early salvo win  v11 tjorn     Lorem Ipsum    86e15dc6  first sentinel r132  V conn r14  Ti conn r32  rounds 156
+      early salvo win  v11 senja     Lorem Ipsum    86e15dc6  first sentinel r105  V conn r8  Ti conn r13  rounds 140
+      early salvo win  v11 fano      Lorem Ipsum    86e15dc6  first sentinel r113  V conn r10  Ti conn r11  rounds 133
+      early salvo win  v11 fano      Torsko         8a06fdca  first sentinel r72  V conn r10  Ti conn r13  rounds 93
+      early salvo win  v11 tjorn     Big O          8b3dec34  first sentinel r112  V conn r14  Ti conn r34  rounds 160
+      early salvo win  v12 tjorn     kladde chatte  94ac324a  first sentinel r162  V conn r13  Ti conn r36  rounds 202
+      early salvo win  v4d senja     Leviathan      950c7688  first sentinel r106  V conn r10  Ti conn r15  rounds 140
+      early salvo win  v11 senja     5m             95855cf2  first sentinel r100  V conn r8  Ti conn r13  rounds 132
+      early salvo win  v4d senja     5m             9a636306  first sentinel r106  V conn r10  Ti conn r13  rounds 134
+      early salvo win  v4d fano      5m             9a636306  first sentinel r73  V conn r13  Ti conn r14  rounds 95
+      early salvo win  v4d tjorn     5m             9a636306  first sentinel r120  V conn r12  Ti conn r34  rounds 149
+      early salvo win  v4d senja     Pivot          a09951ff  first sentinel r100  V conn r8  Ti conn r13  rounds 139
+      early salvo win  v11 fano      Leviathan      a0a63cd9  first sentinel r90  V conn r10  Ti conn r13  rounds 110
+      early salvo win  v11 senja     Leviathan      a0a63cd9  first sentinel r104  V conn r8  Ti conn r15  rounds 178
+      early salvo win  v4d fano      Lorem Ipsum    a24c7065  first sentinel r150  V conn r11  Ti conn r16  rounds 170
+      early salvo win  v11 tjorn     kladde chatte  a2914216  first sentinel r113  V conn r14  Ti conn r35  rounds 134
+      early salvo win  v4d senja     5m             aa997bda  first sentinel r108  V conn r11  Ti conn r17  rounds 131
+      early salvo win  v4d fano      5m             aa997bda  first sentinel r57  V conn r9  Ti conn r12  rounds 77
+      early salvo win  v4d tjorn     5m             aa997bda  first sentinel r106  V conn r14  Ti conn r34  rounds 126
+      early salvo win  v4d senja     Lorem Ipsum    af1f6922  first sentinel r99  V conn r9  Ti conn r15  rounds 131
+      early salvo win  v11 senja     Sheeesh---     af97a3ad  first sentinel r219  V conn r10  Ti conn r13  rounds 273
+      early salvo win  v11 senja     Lorem Ipsum    b12ac9a4  first sentinel r171  V conn r9  Ti conn r15  rounds 198
+      early salvo win  v13 senja     5m             b16a7503  first sentinel r108  V conn r10  Ti conn r15  rounds 141
+      early salvo win  v13 fano      5m             b16a7503  first sentinel r58  V conn r11  Ti conn r13  rounds 77
+      early salvo win  v13 tjorn     5m             b16a7503  first sentinel r96  V conn r14  Ti conn r36  rounds 118
+      early salvo win  v13 senja     Leviathan      b9100f39  first sentinel r106  V conn r10  Ti conn r15  rounds 141
+      early salvo win  v13 fano      Leviathan      b9100f39  first sentinel r179  V conn r13  Ti conn r13  rounds 208
+      early salvo win  v13 tjorn     Leviathan      b9100f39  first sentinel r164  V conn r13  Ti conn r108  rounds 188
+      early salvo win  v4d senja     kladde chatte  bb55ce13  first sentinel r227  V conn r9  Ti conn r15  rounds 244
+      early salvo win  v4d tjorn     5m             bb7a5505  first sentinel r106  V conn r14  Ti conn r34  rounds 124
+      early salvo win  v4d senja     5m             bb7a5505  first sentinel r139  V conn r11  Ti conn r15  rounds 169
+      early salvo win  v4d senja     Big O          bbfc2e9f  first sentinel r217  V conn r10  Ti conn r13  rounds 239
+      early salvo win  v11 senja     5m             c09bf777  first sentinel r99  V conn r8  Ti conn r13  rounds 132
+      early salvo win  v11 fano      5m             c09bf777  first sentinel r61  V conn r11  Ti conn r13  rounds 82
+      early salvo win  v11 tjorn     5m             c09bf777  first sentinel r122  V conn r14  Ti conn r34  rounds 140
+      early salvo win  v11 tjorn     5m             cab638d9  first sentinel r129  V conn r13  Ti conn r35  rounds 150
+      early salvo win  v11 fano      5m             cab638d9  first sentinel r90  V conn r12  Ti conn r14  rounds 111
+      early salvo win  v11 fano      Bean counters  cb3a062a  first sentinel r172  V conn r104  Ti conn r14  rounds 200
+      early salvo win  v4d tjorn     Lorem Ipsum    cf982a2c  first sentinel r106  V conn r14  Ti conn r29  rounds 131
+      early salvo win  v13 tjorn     5m             d12b07e9  first sentinel r107  V conn r14  Ti conn r34  rounds 149
+      early salvo win  v4d senja     Leviathan      d3012e47  first sentinel r101  V conn r8  Ti conn r15  rounds 128
+      early salvo win  v4d fano      Leviathan      d3012e47  first sentinel r66  V conn r10  Ti conn r11  rounds 86
+      early salvo win  v11 senja     Torsko         d710435a  first sentinel r101  V conn r11  Ti conn r13  rounds 143
+      early salvo win  v4d tjorn     5m             d9f6acbd  first sentinel r123  V conn r13  Ti conn r29  rounds 143
+      early salvo win  v11 fano      HTTP 418       dc8f0524  first sentinel r73  V conn r11  Ti conn r10  rounds 92
+      early salvo win  v13 fano      ChickenDinner  e4211f01  first sentinel r56  V conn r9  Ti conn r12  rounds 92
+      early salvo win  v13 tjorn     ChickenDinner  e4211f01  first sentinel r151  V conn r14  Ti conn r100  rounds 182
+      early salvo win  v11 senja     kladde chatte  e7bd8d1b  first sentinel r134  V conn r9  Ti conn r13  rounds 153
+      early salvo win  v11 senja     Clankers       e8c84346  first sentinel r98  V conn r8  Ti conn r13  rounds 119
+      early salvo win  v12 senja     Leviathan      e8e881ed  first sentinel r106  V conn r9  Ti conn r15  rounds 148
+      early salvo win  v12 fano      Leviathan      e8e881ed  first sentinel r86  V conn r10  Ti conn r11  rounds 104
+      early salvo win  v11 fano      HTTP 418       eab326a3  first sentinel r89  V conn r24  Ti conn r29  rounds 111
+      early salvo win  v4d senja     Juusto         ecfa8541  first sentinel r115  V conn r10  Ti conn r13  rounds 138
+      early salvo win  v11 senja     O(1)           ed2f9c9e  first sentinel r105  V conn r11  Ti conn r15  rounds 363
+      early salvo win  v13 senja     5m             f00b0325  first sentinel r122  V conn r8  Ti conn r13  rounds 165
+      early salvo win  v4d senja     Big O          f45a4717  first sentinel r119  V conn r10  Ti conn r17  rounds 139
+      early salvo win  v4d tjorn     Big O          f45a4717  first sentinel r128  V conn r14  Ti conn rNone  rounds 163
+      early salvo win  v13 senja     Askar City     f74c1799  first sentinel r117  V conn r8  Ti conn r13  rounds 141
+      early salvo win  v13 tjorn     Askar City     f74c1799  first sentinel r130  V conn r16  Ti conn r32  rounds 157
+      early salvo win  v11 senja     Sheeesh---     f9f0244a  first sentinel r104  V conn r8  Ti conn r13  rounds 152
+      early salvo win  v11 fano      Sheeesh---     f9f0244a  first sentinel r91  V conn r10  Ti conn r13  rounds 123
+      early salvo win  v4d senja     Lorem Ipsum    fbafca68  first sentinel r225  V conn r9  Ti conn r15  rounds 255
+      early salvo win  v4d fano      5m             fdea334e  first sentinel r60  V conn r10  Ti conn r10  rounds 78
+      early salvo win  v4d tjorn     5m             fdea334e  first sentinel r94  V conn r14  Ti conn r35  rounds 115
+      early salvo win  v13 fano      Torsko         fe6fb132  first sentinel r72  V conn r10  Ti conn r13  rounds 104
+      early salvo win  v13 tjorn     Torsko         fe6fb132  first sentinel r115  V conn r14  Ti conn rNone  rounds 139
+      early salvo win  v13 senja     Torsko         fe6fb132  first sentinel r105  V conn r11  Ti conn r17  rounds 136
+  band far  wins 127  core_destroyed 121  gunner shots < r100  15  salvo wins (our sentinels fired) 121 (first sentinel <= r250: 107)  W1 major TURN 119  AMMO_SG seen  38
+      early salvo win  v4d heimaey   Deploy Then Un 08b80e1d  first sentinel r103  V conn r15  Ti conn r14  rounds 122
+      early salvo win  v4d heimaey   5m             0ac0f720  first sentinel r101  V conn r15  Ti conn r14  rounds 125
+      early salvo win  v11 dovre     Sheeesh---     0e29a15e  first sentinel r224  V conn r113  Ti conn r5  rounds 284
+      early salvo win  v11 heimaey   Sheeesh---     0e29a15e  first sentinel r115  V conn r15  Ti conn r14  rounds 138
+      early salvo win  v4d dovre     Leviathan      12b322f1  first sentinel r177  V conn r72  Ti conn r5  rounds 209
+      early salvo win  v4d hallands  Leviathan      12b322f1  first sentinel r156  V conn r86  Ti conn r38  rounds 174
+      early salvo win  v4d heimaey   Leviathan      12b322f1  first sentinel r125  V conn r15  Ti conn r14  rounds 155
+      early salvo win  v4d hallands  Leviathan      19430421  first sentinel r186  V conn r97  Ti conn r39  rounds 206
+      early salvo win  v11 heimaey   5m             1bd920b7  first sentinel r147  V conn r15  Ti conn r14  rounds 166
+      early salvo win  v11 dovre     5m             1bd920b7  first sentinel r142  V conn r86  Ti conn r5  rounds 168
+      early salvo win  v11 heimaey   Big O          1d6639c9  first sentinel r142  V conn r15  Ti conn r14  rounds 162
+      early salvo win  v12 hallands  Lorem Ipsum    21bf6414  first sentinel r176  V conn r113  Ti conn r35  rounds 191
+      early salvo win  v4d hallands  Big O          22c03dd7  first sentinel r241  V conn r122  Ti conn r32  rounds 261
+      early salvo win  v4d hallands  5m             236b5b28  first sentinel r143  V conn r84  Ti conn r39  rounds 157
+      early salvo win  v4d heimaey   5m             236b5b28  first sentinel r110  V conn r15  Ti conn r14  rounds 130
+      early salvo win  v4d hallands  Innovex        2a13129a  first sentinel r209  V conn r100  Ti conn r28  rounds 225
+      early salvo win  v4d heimaey   Innovex        2a13129a  first sentinel r114  V conn r15  Ti conn r14  rounds 133
+      early salvo win  v4d heimaey   Deploy Then Un 2aac2825  first sentinel r121  V conn r15  Ti conn r14  rounds 140
+      early salvo win  v13 heimaey   Lorem Ipsum    2c3ca62f  first sentinel r122  V conn r15  Ti conn r14  rounds 149
+      early salvo win  v4d hallands  ChickenDinner  2e0caaad  first sentinel r182  V conn r107  Ti conn r31  rounds 199
+      early salvo win  v4d dovre     ChickenDinner  2e0caaad  first sentinel r203  V conn r94  Ti conn r5  rounds 273
+      early salvo win  v4d dovre     diverge        2f761fbb  first sentinel r208  V conn r107  Ti conn r5  rounds 229
+      early salvo win  v4d hallands  diverge        2f761fbb  first sentinel r196  V conn r79  Ti conn r30  rounds 215
+      early salvo win  v4d heimaey   diverge        2f761fbb  first sentinel r139  V conn r15  Ti conn r14  rounds 155
+      early salvo win  v4d hallands  Leviathan      2f83f875  first sentinel r229  V conn r123  Ti conn r38  rounds 246
+      early salvo win  v11 hallands  Leviathan      33b9bf0f  first sentinel r197  V conn r81  Ti conn r30  rounds 231
+      early salvo win  v11 heimaey   Leviathan      33b9bf0f  first sentinel r143  V conn r15  Ti conn r14  rounds 160
+      early salvo win  v12 dovre     5m             350ba21f  first sentinel r191  V conn r111  Ti conn r5  rounds 223
+      early salvo win  v12 heimaey   5m             350ba21f  first sentinel r102  V conn r15  Ti conn r14  rounds 119
+      early salvo win  v4d dovre     Tim Tam        35426449  first sentinel r177  V conn r75  Ti conn r5  rounds 215
+      early salvo win  v4d hallands  Tim Tam        35426449  first sentinel r165  V conn r73  Ti conn r30  rounds 181
+      early salvo win  v4d heimaey   Tim Tam        35426449  first sentinel r139  V conn r15  Ti conn r14  rounds 160
+      early salvo win  v4d heimaey   5m             3a62eaf6  first sentinel r120  V conn r15  Ti conn r14  rounds 139
+      early salvo win  v4d dovre     diverge        414585a2  first sentinel r219  V conn r140  Ti conn r5  rounds 273
+      early salvo win  v4d hallands  diverge        414585a2  first sentinel r154  V conn r79  Ti conn r39  rounds 174
+      early salvo win  v4d heimaey   diverge        414585a2  first sentinel r110  V conn r15  Ti conn r14  rounds 128
+      early salvo win  v11 hallands  Pivot          45e6fcea  first sentinel r208  V conn r107  Ti conn r41  rounds 224
+      early salvo win  v4d dovre     PromptNPray    491d094d  first sentinel r184  V conn r93  Ti conn r5  rounds 237
+      early salvo win  v4d hallands  PromptNPray    491d094d  first sentinel r177  V conn r102  Ti conn r41  rounds 192
+      early salvo win  v4d heimaey   PromptNPray    491d094d  first sentinel r115  V conn r15  Ti conn r14  rounds 141
+      early salvo win  v11 hallands  Lorem Ipsum    4a4151c0  first sentinel r167  V conn r110  Ti conn r38  rounds 183
+      early salvo win  v13 heimaey   5m             547a546e  first sentinel r139  V conn r15  Ti conn r14  rounds 156
+      early salvo win  v13 dovre     5m             547a546e  first sentinel r223  V conn r133  Ti conn r5  rounds 271
+      early salvo win  v13 hallands  5m             547a546e  first sentinel r176  V conn r75  Ti conn r30  rounds 195
+      early salvo win  v12 hallands  Big O          560827ec  first sentinel r187  V conn r99  Ti conn r39  rounds 207
+      early salvo win  v12 heimaey   Big O          560827ec  first sentinel r75  V conn r15  Ti conn r14  rounds 96
+      early salvo win  v4d hallands  Innovex        5c3784c6  first sentinel r195  V conn r111  Ti conn r36  rounds 214
+      early salvo win  v4d heimaey   Innovex        5c3784c6  first sentinel r114  V conn r15  Ti conn r14  rounds 133
+      early salvo win  v13 heimaey   Big O          5c97d03b  first sentinel r78  V conn r15  Ti conn r14  rounds 97
+      early salvo win  v4d hallands  Pivot          5f3a49d5  first sentinel r173  V conn r117  Ti conn r37  rounds 191
+      early salvo win  v4d dovre     Leviathan      62227a92  first sentinel r162  V conn r97  Ti conn r5  rounds 182
+      early salvo win  v4d hallands  Leviathan      62227a92  first sentinel r224  V conn r115  Ti conn r38  rounds 241
+      early salvo win  v4d heimaey   Leviathan      62227a92  first sentinel r147  V conn r15  Ti conn r14  rounds 175
+      early salvo win  v13 hallands  Lorem Ipsum    64b185f0  first sentinel r166  V conn r87  Ti conn r42  rounds 184
+      early salvo win  v13 heimaey   Lorem Ipsum    64b185f0  first sentinel r96  V conn r15  Ti conn r14  rounds 115
+      early salvo win  v13 heimaey   kladde chatte  669c2e00  first sentinel r94  V conn r15  Ti conn r14  rounds 113
+      early salvo win  v4d dovre     Well have a lo 68d936a2  first sentinel r198  V conn r98  Ti conn r5  rounds 225
+      early salvo win  v4d heimaey   Well have a lo 68d936a2  first sentinel r191  V conn r15  Ti conn r14  rounds 223
+      early salvo win  v4d hallands  Leviathan      6aa0fd1a  first sentinel r235  V conn r127  Ti conn r38  rounds 252
+      early salvo win  v4d heimaey   Leviathan      6aa0fd1a  first sentinel r140  V conn r15  Ti conn r14  rounds 163
+      early salvo win  v11 hallands  Oresund Overfl 6ee6496b  first sentinel r211  V conn r80  Ti conn r32  rounds 229
+      early salvo win  v4d hallands  5m             6f4bf6ef  first sentinel r169  V conn r78  Ti conn r32  rounds 188
+      early salvo win  v4d hallands  Big O          70069b9b  first sentinel r206  V conn r76  Ti conn r39  rounds 225
+      early salvo win  v4d heimaey   Big O          70069b9b  first sentinel r96  V conn r15  Ti conn r14  rounds 113
+      early salvo win  v4d hallands  Tim Tam        7dbbfab7  first sentinel r219  V conn r81  Ti conn r33  rounds 238
+      early salvo win  v4d heimaey   Tim Tam        7dbbfab7  first sentinel r141  V conn r15  Ti conn r14  rounds 158
+      early salvo win  v11 heimaey   TRRR           84c354fa  first sentinel r83  V conn r15  Ti conn r14  rounds 106
+      early salvo win  v4d dovre     PromptNPray    8679f4fa  first sentinel r169  V conn r67  Ti conn r5  rounds 238
+      early salvo win  v4d heimaey   PromptNPray    8679f4fa  first sentinel r115  V conn r15  Ti conn r14  rounds 141
+      early salvo win  v4d hallands  Bean counters  8fe1c3c1  first sentinel r169  V conn r80  Ti conn r39  rounds 186
+      early salvo win  v4d dovre     5m             9a636306  first sentinel r201  V conn r113  Ti conn r5  rounds 235
+      early salvo win  v4d heimaey   5m             9a636306  first sentinel r128  V conn r15  Ti conn r14  rounds 149
+      early salvo win  v11 heimaey   kladde chatte  9c443078  first sentinel r142  V conn r15  Ti conn r14  rounds 162
+      early salvo win  v4d dovre     Pivot          a09951ff  first sentinel r178  V conn r88  Ti conn r5  rounds 213
+      early salvo win  v4d hallands  Pivot          a09951ff  first sentinel r250  V conn r179  Ti conn r35  rounds 266
+      early salvo win  v11 heimaey   Leviathan      a0a63cd9  first sentinel r128  V conn r15  Ti conn r14  rounds 149
+      early salvo win  v4d hallands  Lorem Ipsum    a24c7065  first sentinel r169  V conn r100  Ti conn r37  rounds 185
+      early salvo win  v4d dovre     5m             aa997bda  first sentinel r188  V conn r86  Ti conn r5  rounds 224
+      early salvo win  v4d hallands  5m             aa997bda  first sentinel r176  V conn r85  Ti conn r36  rounds 190
+      early salvo win  v4d heimaey   5m             aa997bda  first sentinel r143  V conn r15  Ti conn r14  rounds 161
+      early salvo win  v4d hallands  Pivot          ad4e46c1  first sentinel r217  V conn r90  Ti conn r39  rounds 234
+      early salvo win  v11 heimaey   Lorem Ipsum    b12ac9a4  first sentinel r147  V conn r15  Ti conn r14  rounds 167
+      early salvo win  v13 dovre     5m             b16a7503  first sentinel r187  V conn r79  Ti conn r5  rounds 221
+      early salvo win  v13 heimaey   5m             b16a7503  first sentinel r102  V conn r15  Ti conn r14  rounds 125
+      early salvo win  v11 heimaey   Big O          b343145a  first sentinel r114  V conn r15  Ti conn r14  rounds 134
+      early salvo win  v13 dovre     Leviathan      b9100f39  first sentinel r174  V conn r104  Ti conn r5  rounds 246
+      early salvo win  v13 hallands  Leviathan      b9100f39  first sentinel r215  V conn r106  Ti conn r42  rounds 247
+      early salvo win  v13 heimaey   Leviathan      b9100f39  first sentinel r145  V conn r15  Ti conn r14  rounds 174
+      early salvo win  v11 dovre     5m             c09bf777  first sentinel r205  V conn r84  Ti conn r5  rounds 243
+      early salvo win  v11 heimaey   5m             c09bf777  first sentinel r138  V conn r15  Ti conn r14  rounds 154
+      early salvo win  v11 dovre     5m             cab638d9  first sentinel r156  V conn r85  Ti conn r5  rounds 218
+      early salvo win  v11 dovre     Bean counters  cb3a062a  first sentinel r231  V conn r142  Ti conn r5  rounds 272
+      early salvo win  v13 hallands  5m             d12b07e9  first sentinel r155  V conn r102  Ti conn r31  rounds 183
+      early salvo win  v4d hallands  Leviathan      d3012e47  first sentinel r197  V conn r96  Ti conn r33  rounds 221
+      early salvo win  v4d heimaey   Leviathan      d3012e47  first sentinel r126  V conn r15  Ti conn r14  rounds 147
+      early salvo win  v11 heimaey   Torsko         d710435a  first sentinel r185  V conn r15  Ti conn r14  rounds 207
+      early salvo win  v13 heimaey   ChickenDinner  e4211f01  first sentinel r138  V conn r15  Ti conn r14  rounds 155
+      early salvo win  v13 hallands  ChickenDinner  e4211f01  first sentinel r176  V conn r92  Ti conn r28  rounds 199
+      early salvo win  v13 dovre     ChickenDinner  e4211f01  first sentinel r209  V conn r111  Ti conn r5  rounds 245
+      early salvo win  v12 hallands  Leviathan      e8e881ed  first sentinel r235  V conn r81  Ti conn r31  rounds 256
+      early salvo win  v12 heimaey   Leviathan      e8e881ed  first sentinel r131  V conn r15  Ti conn r14  rounds 156
+      early salvo win  v11 dovre     5m             eece1530  first sentinel r141  V conn r59  Ti conn r5  rounds 171
+      early salvo win  v13 heimaey   Askar City     f74c1799  first sentinel r147  V conn r15  Ti conn r14  rounds 166
+      early salvo win  v13 hallands  Askar City     f74c1799  first sentinel r177  V conn r93  Ti conn r32  rounds 193
+      early salvo win  v11 heimaey   Sheeesh---     f9f0244a  first sentinel r136  V conn r15  Ti conn r14  rounds 154
+      early salvo win  v4d heimaey   5m             fdea334e  first sentinel r100  V conn r15  Ti conn r14  rounds 118
+      early salvo win  v13 heimaey   Torsko         fe6fb132  first sentinel r119  V conn r15  Ti conn r14  rounds 139
+  top8 pit  wins  22  core_destroyed   0  gunner shots < r100   0  salvo wins (our sentinels fired)   0 (first sentinel <= r250: 0)  W1 major TURN   0  AMMO_SG seen   0
+  top8 near wins  11  core_destroyed  10  gunner shots < r100   8  salvo wins (our sentinels fired)  10 (first sentinel <= r250: 8)  W1 major TURN   7  AMMO_SG seen   2
+      early salvo win  v11 tjorn     AlphaDuck      2fc27ef3  first sentinel r119  V conn r14  Ti conn r33  rounds 155
+      early salvo win  v4d tjorn     we eat rocks   5b3a9386  first sentinel r190  V conn r13  Ti conn r35  rounds 210
+      early salvo win  v11 tjorn     Coreflood      7e7c241b  first sentinel r163  V conn r15  Ti conn r53  rounds 184
+      early salvo win  v13 senja     Pantheon       9677b8cb  first sentinel r162  V conn r9  Ti conn r15  rounds 188
+      early salvo win  v11 tjorn     AlphaDuck      a6ff47af  first sentinel r157  V conn r14  Ti conn r35  rounds 218
+      early salvo win  v11 fano      Pantheon       b7071f6f  first sentinel r189  V conn r128  Ti conn r14  rounds 219
+      early salvo win  v13 fano      Merch Trader   e7cb3189  first sentinel r245  V conn r12  Ti conn r15  rounds 264
+      early salvo win  v4d fano      Coreflood      e8ee59f0  first sentinel r158  V conn r19  Ti conn r13  rounds 180
+  top8 far  wins   5  core_destroyed   5  gunner shots < r100   0  salvo wins (our sentinels fired)   5 (first sentinel <= r250: 4)  W1 major TURN   5  AMMO_SG seen   2
+      early salvo win  v11 hallands  The Flotte Exp 18786f6a  first sentinel r151  V conn r78  Ti conn r38  rounds 175
+      early salvo win  v4d hallands  The Flotte Exp 6f6b7407  first sentinel r146  V conn r84  Ti conn r40  rounds 163
+      early salvo win  v4d hallands  The Flotte Exp d9f6d6d8  first sentinel r170  V conn r83  Ti conn r46  rounds 186
+      early salvo win  v4d dovre     Pantheon       e97b520a  first sentinel r137  V conn r73  Ti conn r5  rounds 169
+
+T9b losses: how they ended
+  band pit  losses   2  by win condition {'coinflip': 2}  ended <= r250 0
+  band near losses  89  by win condition {'titanium_collected': 52, 'core_destroyed': 36, 'harvesters': 1}  ended <= r250 13
+  band far  losses 113  by win condition {'titanium_collected': 70, 'core_destroyed': 43}  ended <= r250 8
+  top8 pit  losses   9  by win condition {'titanium_collected': 9}  ended <= r250 0
+  top8 near losses  75  by win condition {'core_destroyed': 63, 'titanium_collected': 12}  ended <= r250 39
+  top8 far  losses  79  by win condition {'titanium_collected': 27, 'core_destroyed': 52}  ended <= r250 31

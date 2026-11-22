@@ -1,0 +1,84 @@
+A. builder k: cost at scale 1 + 0.2(k-1) (builders only), and what +0.20 adds to later buys at that scale
+  k=1  scale before 1.0  builder cost 30  cumulative 30  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 0}
+  k=2  scale before 1.2  builder cost 36  cumulative 66  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 1}
+  k=3  scale before 1.4  builder cost 42  cumulative 108  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 0}
+  k=4  scale before 1.6  builder cost 48  cumulative 156  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 1}
+  k=5  scale before 1.8  builder cost 54  cumulative 210  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 1}
+  k=6  scale before 2.0  builder cost 60  cumulative 270  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 0}
+  k=7  scale before 2.2  builder cost 66  cumulative 336  +0.20 adds: {'harvester': 4, 'spike': 4, 'sentinel': 6, 'gunner': 4, 'conveyor': 1}
+
+B. one titanium harvester with an L-conveyor chain: Ti cost, builder turns (walk W ~ L, then L + 1 actions), rounds to pay back its Ti at 2.5 a round
+  scale 1.6  L= 0  Ti  32  turns ~ 1  payback  12.8 rounds
+  scale 1.6  L= 2  Ti  40  turns ~ 5  payback  16.0 rounds
+  scale 1.6  L= 4  Ti  48  turns ~ 9  payback  19.2 rounds
+  scale 1.6  L= 8  Ti  64  turns ~17  payback  25.6 rounds
+  scale 1.6  L=12  Ti  80  turns ~25  payback  32.0 rounds
+  scale 2.0  L= 0  Ti  40  turns ~ 1  payback  16.0 rounds
+  scale 2.0  L= 2  Ti  52  turns ~ 5  payback  20.8 rounds
+  scale 2.0  L= 4  Ti  64  turns ~ 9  payback  25.6 rounds
+  scale 2.0  L= 8  Ti  88  turns ~17  payback  35.2 rounds
+  scale 2.0  L=12  Ti 112  turns ~25  payback  44.8 rounds
+  scale 2.5  L= 0  Ti  50  turns ~ 1  payback  20.0 rounds
+  scale 2.5  L= 2  Ti  64  turns ~ 5  payback  25.6 rounds
+  scale 2.5  L= 4  Ti  78  turns ~ 9  payback  31.2 rounds
+  scale 2.5  L= 8  Ti 106  turns ~17  payback  42.4 rounds
+  scale 2.5  L=12  Ti 134  turns ~25  payback  53.6 rounds
+
+C. a voltium line at walk distance v: Ti, builder turns (walk v, then ~v actions), first ammo >= 24
+   the first stack leaves on the build round (R-HAR-02) and walks one belt a round; 1 stack = 10 V = 20 ammo, so ammo >= 24 needs the second stack, 4 rounds later
+  scale 1.6  v= 5  Ti  48  turns ~10  ammo>=24 at (built round) + 4 + 4
+  scale 1.6  v= 8  Ti  60  turns ~16  ammo>=24 at (built round) + 7 + 4
+  scale 1.6  v=12  Ti  76  turns ~24  ammo>=24 at (built round) + 11 + 4
+  scale 1.6  v=16  Ti  92  turns ~32  ammo>=24 at (built round) + 15 + 4
+  scale 1.6  v=22  Ti 116  turns ~44  ammo>=24 at (built round) + 21 + 4
+  scale 2.0  v= 5  Ti  64  turns ~10  ammo>=24 at (built round) + 4 + 4
+  scale 2.0  v= 8  Ti  82  turns ~16  ammo>=24 at (built round) + 7 + 4
+  scale 2.0  v=12  Ti 106  turns ~24  ammo>=24 at (built round) + 11 + 4
+  scale 2.0  v=16  Ti 130  turns ~32  ammo>=24 at (built round) + 15 + 4
+  scale 2.0  v=22  Ti 166  turns ~44  ammo>=24 at (built round) + 21 + 4
+   ammo income of one connected V harvester: 10 V / 4 rounds = 5.0 ammo a round = 1.25 gunner shots or 0.50 sentinel shots a round
+
+D. answers: rounds to remove a target (spike: from its build; gunner: shots = rounds)
+  builder   HP 40  spike: h0 13, h1 None, h1 healer in reach 25   gunner: h0 6 shots (24 ammo, 12 V), h1 14, h2 None
+  spike     HP 40  spike: h0 13, h1 None, h1 healer in reach 25   gunner: h0 6 shots (24 ammo, 12 V), h1 14, h2 None
+  sentinel  HP 40  spike: h0 13, h1 None, h1 healer in reach 25   gunner: h0 6 shots (24 ammo, 12 V), h1 14, h2 None
+  gunner    HP 25  spike: h0 9, h1 None, h1 healer in reach 21   gunner: h0 4 shots (16 ammo, 8 V), h1 9, h2 None
+  harvester HP 30  spike: h0 9, h1 None, h1 healer in reach 21   gunner: h0 5 shots (20 ammo, 10 V), h1 10, h2 None
+  conveyor  HP 20  spike: h0 5, h1 None, h1 healer in reach 17   gunner: h0 3 shots (12 ammo, 6 V), h1 7, h2 None
+  core damage while one enemy sentinel stands: 18 every 2 rounds = 9 a round; while a spike removes it (13 rounds): 117; while a gunner removes it (6 rounds): 54
+  n sentinels end a full core in ceil(500 / 9n) rounds: {1: 56, 2: 28, 3: 19, 4: 14, 6: 10}
+
+E. what a defence costs at scale s: Ti, scale share it adds, and the volt line it needs
+  scale 1.6  spike 32 Ti (+0.10)   gunner 32 Ti (+0.20) + 4 ammo a shot (a volt line, C)   heal 1 Ti / +4
+  scale 2.0  spike 40 Ti (+0.10)   gunner 40 Ti (+0.20) + 4 ammo a shot (a volt line, C)   heal 1 Ti / +4
+  scale 2.5  spike 50 Ti (+0.10)   gunner 50 Ti (+0.20) + 4 ammo a shot (a volt line, C)   heal 1 Ti / +4
+
+F. claim first vs chain first for one ore with an L-conveyor chain (same builder)
+   actions: L + 1 either way; delivery starts when the last piece stands either way (R-HAR-03: a harvester with no receiver holds its first stack and gives it the round a receiver appears)
+   what the enemy needs to take the ore: empty ore -> 1 build action (R-BLD-01); our harvester on it -> 15 builder attacks (30 HP / 2, R-ATK-02) = 30 Ti flat (R-SCALE-03), or a spike's 3rd strike (9 rounds after its first)
+  scale 1.60  L= 2  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 1.60  L= 4  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 1.60  L= 8  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 1.60  L=12  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.00  L= 2  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.00  L= 4  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.00  L= 8  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.00  L=12  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.50  L= 2  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.50  L= 4  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.50  L= 8  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+  scale 2.50  L=12  Ti extra from building the harvester first (its +0.05 on the L conveyors): 0
+
+G. the scale a posture leaves for the force it buys later (sentinel 30 base, spike 20 base): builders only
+  3 builders: scale 1.6  spike 32  sentinel 48  harvester 32  -- 4 sentinels 228 Ti
+  4 builders: scale 1.8  spike 36  sentinel 54  harvester 36  -- 4 sentinels 252 Ti
+  5 builders: scale 2.0  spike 40  sentinel 60  harvester 40  -- 4 sentinels 276 Ti
+  6 builders: scale 2.2  spike 44  sentinel 66  harvester 44  -- 4 sentinels 300 Ti
+
+H. what one builder adds when builder turns bind: claims one more ore every (W + L + 1) turns; each claimed ore adds 2.5 Ti a round to the score (R-TIE-01) from its completion
+  W= 4 L= 3: one ore per  8 turns; over 100 rounds with free ore all along: 12 ores, +1440 Ti delivered (if free ore runs out after m ores, the gain stops at m)
+  W= 4 L= 3: one ore per  8 turns; over 250 rounds with free ore all along: 31 ores, +9455 Ti delivered (if free ore runs out after m ores, the gain stops at m)
+  W= 6 L= 5: one ore per 12 turns; over 100 rounds with free ore all along: 8 ores, +920 Ti delivered (if free ore runs out after m ores, the gain stops at m)
+  W= 6 L= 5: one ore per 12 turns; over 250 rounds with free ore all along: 20 ores, +6200 Ti delivered (if free ore runs out after m ores, the gain stops at m)
+  W=10 L= 9: one ore per 20 turns; over 100 rounds with free ore all along: 5 ores, +500 Ti delivered (if free ore runs out after m ores, the gain stops at m)
+  W=10 L= 9: one ore per 20 turns; over 250 rounds with free ore all along: 12 ores, +3600 Ti delivered (if free ore runs out after m ores, the gain stops at m)

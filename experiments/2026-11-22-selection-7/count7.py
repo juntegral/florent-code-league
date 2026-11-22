@@ -223,8 +223,8 @@ def one(g):
     t_conn1 = v_conn1 = contact = None
     for st in G.iter_states(g["path"]):
         r = st.r
-        if r > 250:
-            break
+        if r > 250 or st.core[us] is None or st.core[them] is None:
+            break          # (fix after the first run stopped on a game whose core fell before r250: no samples after a core is gone)
         if half is None:
             du = walk_bfs(st, ring(cu))
             de = walk_bfs(st, ring(ce))

@@ -1,0 +1,56 @@
+games 790 of 790
+
+W1 builder-round use, look-ahead 5 rounds
+  band W ALL       games 385  act 0.15  walk_work 0.20  walk_other 0.40  idle 0.24
+  band L ALL       games 204  act 0.16  walk_work 0.20  walk_other 0.45  idle 0.19
+  top8 W ALL       games  38  act 0.19  walk_work 0.22  walk_other 0.32  idle 0.26
+  top8 L ALL       games 163  act 0.19  walk_work 0.22  walk_other 0.42  idle 0.16
+
+W1 builder-round use, look-ahead 10 rounds
+  band W dovre     games  33  act 0.15  walk_work 0.31  walk_other 0.43  idle 0.11
+  band W fano      games  43  act 0.16  walk_work 0.22  walk_other 0.29  idle 0.34
+  band W hallands  games  43  act 0.18  walk_work 0.38  walk_other 0.36  idle 0.09
+  band W heimaey   games  51  act 0.16  walk_work 0.29  walk_other 0.30  idle 0.26
+  band W oresund   games  99  act 0.25  walk_work 0.26  walk_other 0.00  idle 0.49
+  band W senja     games  74  act 0.12  walk_work 0.22  walk_other 0.47  idle 0.18
+  band W tjorn     games  42  act 0.10  walk_work 0.16  walk_other 0.46  idle 0.28
+  band W ALL       games 385  act 0.15  walk_work 0.26  walk_other 0.35  idle 0.24
+  band L dovre     games  51  act 0.16  walk_work 0.29  walk_other 0.44  idle 0.11
+  band L fano      games  41  act 0.20  walk_work 0.24  walk_other 0.30  idle 0.26
+  band L hallands  games  35  act 0.19  walk_work 0.35  walk_other 0.36  idle 0.10
+  band L heimaey   games  27  act 0.15  walk_work 0.29  walk_other 0.35  idle 0.22
+  band L oresund   games   2  act 0.25  walk_work 0.26  walk_other 0.00  idle 0.49
+  band L senja     games  11  act 0.12  walk_work 0.25  walk_other 0.42  idle 0.20
+  band L tjorn     games  37  act 0.11  walk_work 0.19  walk_other 0.44  idle 0.26
+  band L ALL       games 204  act 0.16  walk_work 0.27  walk_other 0.38  idle 0.19
+  top8 W dovre     games   2  act 0.16  walk_work 0.28  walk_other 0.45  idle 0.10
+  top8 W fano      games   3  act 0.27  walk_work 0.36  walk_other 0.15  idle 0.22
+  top8 W hallands  games   3  act 0.19  walk_work 0.38  walk_other 0.32  idle 0.11
+  top8 W oresund   games  22  act 0.25  walk_work 0.26  walk_other 0.00  idle 0.49
+  top8 W senja     games   2  act 0.10  walk_work 0.27  walk_other 0.52  idle 0.11
+  top8 W tjorn     games   6  act 0.13  walk_work 0.22  walk_other 0.50  idle 0.16
+  top8 W ALL       games  38  act 0.19  walk_work 0.28  walk_other 0.27  idle 0.26
+  top8 L dovre     games  25  act 0.16  walk_work 0.31  walk_other 0.43  idle 0.09
+  top8 L fano      games  29  act 0.21  walk_work 0.32  walk_other 0.28  idle 0.19
+  top8 L hallands  games  27  act 0.18  walk_work 0.37  walk_other 0.36  idle 0.09
+  top8 L heimaey   games  27  act 0.20  walk_work 0.29  walk_other 0.28  idle 0.23
+  top8 L oresund   games   9  act 0.25  walk_work 0.26  walk_other 0.00  idle 0.49
+  top8 L senja     games  23  act 0.14  walk_work 0.27  walk_other 0.44  idle 0.15
+  top8 L tjorn     games  23  act 0.23  walk_work 0.23  walk_other 0.35  idle 0.20
+  top8 L ALL       games 163  act 0.19  walk_work 0.30  walk_other 0.35  idle 0.16
+
+W1 builder-round use, look-ahead 20 rounds
+  band W ALL       games 385  act 0.15  walk_work 0.32  walk_other 0.28  idle 0.24
+  band L ALL       games 204  act 0.16  walk_work 0.36  walk_other 0.29  idle 0.19
+  top8 W ALL       games  38  act 0.19  walk_work 0.34  walk_other 0.20  idle 0.26
+  top8 L ALL       games 163  act 0.19  walk_work 0.40  walk_other 0.25  idle 0.16
+
+harvesters built in the 20 rounds after a W1 sample, by label (median, mean, share with >= 1)
+  band W TURN  samples  3978  median 1.0  mean 1.78  >=1 0.70
+  band W LOGIC samples  1250  median 1.0  mean 0.81  >=1 0.51
+  band L TURN  samples  2403  median 1  mean 1.05  >=1 0.57
+  band L LOGIC samples   540  median 0.0  mean 0.56  >=1 0.35
+  top8 W TURN  samples   303  median 2  mean 2.30  >=1 0.73
+  top8 W LOGIC samples    59  median 0  mean 0.29  >=1 0.25
+  top8 L TURN  samples  1898  median 1.0  mean 0.99  >=1 0.55
+  top8 L LOGIC samples   370  median 0.0  mean 0.21  >=1 0.24
