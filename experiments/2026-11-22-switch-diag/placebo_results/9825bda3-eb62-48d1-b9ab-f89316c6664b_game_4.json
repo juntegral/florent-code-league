@@ -1,0 +1,106 @@
+{
+ "gid": "9825bda3-eb62-48d1-b9ab-f89316c6664b_game_4",
+ "sel": {
+  "match_id": "9825bda3-eb62-48d1-b9ab-f89316c6664b",
+  "n": 4,
+  "server_version": 12,
+  "opp": "TF",
+  "opp_version": 22,
+  "opp_team_id": "383aecea-aeb7-4b81-9296-40ffb22eecf6",
+  "map": "heimaey",
+  "we_won": false,
+  "rounds": 151,
+  "win_condition": "core_destroyed",
+  "seed": 1318511569,
+  "our_side": "B"
+ },
+ "tasks": {
+  "line.duel2": {
+   "group": "line.duel2",
+   "switch": "line.duel2",
+   "R": 36,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "core_destroyed",
+    "turns": 151,
+    "ti25": 6,
+    "hp25": 500,
+    "ti50": 2,
+    "hp50": 500,
+    "r25": 61,
+    "r50": 86
+   },
+   "flags_off": {
+    "PUPPET_REPATH": 21,
+    "PUPPET_RETRY": 1,
+    "PUPPET_REACT": 6,
+    "PUPPET_MAP": 6,
+    "total": 34
+   },
+   "off_rerun": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 423,
+    "ti25": 6,
+    "hp25": 500,
+    "ti50": 6,
+    "hp50": 500,
+    "r25": 61,
+    "r50": 86
+   },
+   "off_results": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 423,
+    "ti25": 6,
+    "hp25": 500,
+    "ti50": 6,
+    "hp50": 500,
+    "r25": 61,
+    "r50": 86
+   },
+   "on_results": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "core_destroyed",
+    "turns": 151,
+    "ti25": 6,
+    "hp25": 500,
+    "ti50": 2,
+    "hp50": 500,
+    "r25": 61,
+    "r50": 86
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 8,
+    "PUPPET_MAP": 4,
+    "total": 12
+   },
+   "diverge_round": 52,
+   "placebo": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "core_destroyed",
+    "turns": 149,
+    "ti25": 22,
+    "hp25": 500,
+    "ti50": 2,
+    "hp50": 500,
+    "r25": 61,
+    "r50": 86
+   }
+  }
+ }
+}

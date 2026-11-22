@@ -1,0 +1,63 @@
+{
+ "gid": "e4211f01-3631-4940-b695-407b9c0701a2_game_7",
+ "sel": {
+  "match_id": "e4211f01-3631-4940-b695-407b9c0701a2",
+  "n": 7,
+  "server_version": 12,
+  "opp": "ChickenDinner",
+  "opp_version": 5,
+  "opp_team_id": "f44fa973-15d7-44bc-a156-adbcca31dbcd",
+  "map": "dovre",
+  "we_won": true,
+  "rounds": 245,
+  "win_condition": "core_destroyed",
+  "seed": 100404162,
+  "our_side": "B"
+ },
+ "tasks": {
+  "nofire": {
+   "group": "nofire",
+   "switch": null,
+   "R": 100,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 245,
+    "ti25": 618,
+    "hp25": 500,
+    "ti50": 771,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "diverge_round": null,
+   "placebo": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 245,
+    "ti25": 618,
+    "hp25": 500,
+    "ti50": 771,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   }
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "gid": "e7cb3189-3267-4101-9998-0879e8040b87_game_2",
+ "sel": {
+  "match_id": "e7cb3189-3267-4101-9998-0879e8040b87",
+  "n": 2,
+  "server_version": 12,
+  "opp": "Merch Trader",
+  "opp_version": 207,
+  "opp_team_id": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+  "map": "fano",
+  "we_won": true,
+  "rounds": 264,
+  "win_condition": "core_destroyed",
+  "seed": 655536356,
+  "our_side": "A"
+ },
+ "tasks": {
+  "line.duel2": {
+   "group": "line.duel2",
+   "switch": "line.duel2",
+   "R": 18,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 264,
+    "ti25": 121,
+    "hp25": 500,
+    "ti50": 31,
+    "hp50": 500,
+    "r25": 43,
+    "r50": 68
+   },
+   "flags_off": {
+    "PUPPET_REPATH": 39,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 8,
+    "PUPPET_MAP": 7,
+    "total": 54
+   },
+   "off_rerun": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 187,
+    "ti25": 121,
+    "hp25": 500,
+    "ti50": 35,
+    "hp50": 500,
+    "r25": 43,
+    "r50": 68
+   },
+   "off_results": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 187,
+    "ti25": 121,
+    "hp25": 500,
+    "ti50": 35,
+    "hp50": 500,
+    "r25": 43,
+    "r50": 68
+   },
+   "on_results": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 264,
+    "ti25": 121,
+    "hp25": 500,
+    "ti50": 31,
+    "hp50": 500,
+    "r25": 43,
+    "r50": 68
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 60,
+    "PUPPET_RETRY": 3,
+    "PUPPET_REACT": 19,
+    "PUPPET_MAP": 8,
+    "total": 90
+   },
+   "diverge_round": 46,
+   "placebo": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 419,
+    "ti25": 121,
+    "hp25": 500,
+    "ti50": 24,
+    "hp50": 500,
+    "r25": 43,
+    "r50": 68
+   }
+  }
+ }
+}

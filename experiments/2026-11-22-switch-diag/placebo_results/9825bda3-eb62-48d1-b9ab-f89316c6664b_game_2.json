@@ -1,0 +1,193 @@
+{
+ "gid": "9825bda3-eb62-48d1-b9ab-f89316c6664b_game_2",
+ "sel": {
+  "match_id": "9825bda3-eb62-48d1-b9ab-f89316c6664b",
+  "n": 2,
+  "server_version": 12,
+  "opp": "TF",
+  "opp_version": 22,
+  "opp_team_id": "383aecea-aeb7-4b81-9296-40ffb22eecf6",
+  "map": "hallands",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 439723913,
+  "our_side": "B"
+ },
+ "tasks": {
+  "line.duel2": {
+   "group": "line.duel2",
+   "switch": "line.duel2",
+   "R": 133,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 2,
+    "hp25": 500,
+    "ti50": 28,
+    "hp50": 500,
+    "r25": 158,
+    "r50": 183
+   },
+   "flags_off": {
+    "PUPPET_REPATH": 99,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 43,
+    "PUPPET_MAP": 20,
+    "total": 162
+   },
+   "off_rerun": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 969,
+    "ti25": 2,
+    "hp25": 500,
+    "ti50": 28,
+    "hp50": 500,
+    "r25": 158,
+    "r50": 183
+   },
+   "off_results": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 969,
+    "ti25": 2,
+    "hp25": 500,
+    "ti50": 28,
+    "hp50": 500,
+    "r25": 158,
+    "r50": 183
+   },
+   "on_results": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 2,
+    "hp25": 500,
+    "ti50": 28,
+    "hp50": 500,
+    "r25": 158,
+    "r50": 183
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 109,
+    "PUPPET_RETRY": 3,
+    "PUPPET_REACT": 42,
+    "PUPPET_MAP": 21,
+    "total": 175
+   },
+   "diverge_round": 320,
+   "placebo": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 899,
+    "ti25": 2,
+    "hp25": 500,
+    "ti50": 28,
+    "hp50": 500,
+    "r25": 158,
+    "r50": 183
+   }
+  },
+  "line.duel3": {
+   "group": "line.duel3",
+   "switch": "line.duel3",
+   "R": 70,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 253,
+    "hp25": 500,
+    "ti50": 119,
+    "hp50": 500,
+    "r25": 95,
+    "r50": 120
+   },
+   "flags_off": {
+    "PUPPET_REPATH": 301,
+    "PUPPET_RETRY": 14,
+    "PUPPET_REACT": 187,
+    "PUPPET_MAP": 54,
+    "total": 556
+   },
+   "off_rerun": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 258,
+    "hp25": 500,
+    "ti50": 161,
+    "hp50": 500,
+    "r25": 95,
+    "r50": 120
+   },
+   "off_results": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 258,
+    "hp25": 500,
+    "ti50": 161,
+    "hp50": 500,
+    "r25": 95,
+    "r50": 120
+   },
+   "on_results": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 253,
+    "hp25": 500,
+    "ti50": 119,
+    "hp50": 500,
+    "r25": 95,
+    "r50": 120
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 143,
+    "PUPPET_RETRY": 6,
+    "PUPPET_REACT": 78,
+    "PUPPET_MAP": 47,
+    "total": 274
+   },
+   "diverge_round": 81,
+   "placebo": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 757,
+    "ti25": 253,
+    "hp25": 500,
+    "ti50": 119,
+    "hp50": 500,
+    "r25": 95,
+    "r50": 120
+   }
+  }
+ }
+}

@@ -10,6 +10,7 @@ R = the first fire round of the switch (duel2 group, duel3 group) or 100 (no-fir
   python3 -I experiments/2026-11-22-switch-diag/placebo.py run [--jobs 2] [--nofire 20]
   python3 -I experiments/2026-11-22-switch-diag/placebo.py check      (placebo_from = None equals the ship entry, 2 games)
   python3 -I experiments/2026-11-22-switch-diag/placebo.py report     (writes placebo_tables.md from placebo_results/)
+  python3 -I .../placebo.py flags      (recounts puppet flags from the replays; run before report)
 Writes placebo_results/<gid>.json. Replays and puppets stay in the scratch folder. Only failed commands print EXIT."""
 import json
 import multiprocessing as mp
@@ -202,6 +203,41 @@ def cmd_check():
         print("check v%d %s: placebo_from=%d vs ship: first_divergence=%s (must be None or >= %d)" % (v, gid[:8], R, f2["first_divergence"], R))
 
 
+def replay_flags(path):
+    """Puppet adaptation lines of a whole game: the puppet's print() output is not on the fcode process streams, it is in the
+    replay's bot_output stdout rows (same place tools/replay/judge.py puppet_counts reads)."""
+    rp = decode.read_replay(path)
+    out = {k: 0 for k in FLAGS}
+    for turn in rp.get("turns", []):
+        for u in turn.get("updates", []):
+            v = u.get("bot_output")
+            if not v:
+                continue
+            for ln in (v.get("stdout") or "").splitlines():
+                for k in FLAGS:
+                    if ln.strip().startswith(k):
+                        out[k] += 1
+    out["total"] = sum(out[k] for k in FLAGS)
+    return out
+
+
+def cmd_flags():
+    """Recount the puppet flags from the replays on disk (the first run counted fcode's stderr, where they are not)."""
+    print("$ python3 -I experiments/2026-11-22-switch-diag/placebo.py flags", flush=True)
+    import glob
+    for f in sorted(glob.glob(os.path.join(OUT, "*.json"))):
+        d = json.load(open(f))
+        work = os.path.join(WORK, d["gid"])
+        for g, t in d.get("tasks", {}).items():
+            sw = t["switch"]
+            t["flags_on"] = replay_flags(os.path.join(work, "on", "local.replay26"))
+            if sw:
+                t["flags_off"] = replay_flags(os.path.join(work, "off_" + sw.replace(".", "_"), "local.replay26"))
+            t["flags_placebo"] = replay_flags(os.path.join(work, "placebo_%s" % (sw or "nofire").replace(".", "_"), "local.replay26"))
+        json.dump(d, open(f, "w"), indent=1)
+    print("done")
+
+
 def med(x):
     x = sorted(x)
     if not x:
@@ -232,7 +268,7 @@ def cmd_report():
     P = L.append
     for g, rs in rows.items():
         P("### 게임별 표: %s (%d판)\n" % (g, len(rs)))
-        P("| 판 | 맵 | 상대 | v | R | 갈라짐 라운드 | ship 승자(조건) | 위약 승자(조건) | 위약 뒤집힘 | off 승자 | off 뒤집힘 | Ti/HP +25 ship / 위약 / off | Ti/HP +50 ship / 위약 / off | 꼭두각시 적응 표시 ship / off / 위약 |")
+        P("| 판 | 맵 | 상대 | v | R | 갈라짐 라운드 | ship 승자(조건) | 위약 승자(조건) | 위약 뒤집힘 | off 승자 | off 뒤집힘 | Ti/HP +25 (ship, 위약, off) | Ti/HP +50 (ship, 위약, off) | 꼭두각시 적응 표시 (ship, off, 위약) |")
         P("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for d, t in rs:
             s = d["sel"]
@@ -240,13 +276,15 @@ def cmd_report():
             off = t.get("off_results")
             fp = flip(on["res"], pl["res"])
             fo = flip(on["res"], off["res"]) if off else None
-            P("| %s_%d | %s | %s | %d | %d | %s | %s(%s) | %s(%s) | %s | %s | %s | %s/%s / %s/%s / %s | %s/%s / %s/%s / %s | %s / %s / %s |" % (
+            o25 = "%s/%s" % (off["ti25"], off["hp25"]) if off else "-"
+            o50 = "%s/%s" % (off["ti50"], off["hp50"]) if off else "-"
+            P("| %s_%d | %s | %s | v%d | %d | %s | %s(%s) | %s(%s) | %s | %s | %s | %s/%s, %s/%s, %s | %s/%s, %s/%s, %s | %s, %s, %s |" % (
                 d["gid"][:6], s["n"], s["map"], s["opp"][:10], s["server_version"], t["R"],
                 t["diverge_round"] if t["diverge_round"] is not None else "-",
                 on["winner"], on["win_condition"], pl["winner"], pl["win_condition"], fp or "-",
-                off["winner"] if off else "-", fo or "-" if off else "-",
-                on["ti25"], on["hp25"], pl["ti25"], pl["hp25"], "%s/%s" % (off["ti25"], off["hp25"]) if off else "-", "",
-                on["ti50"], on["hp50"], pl["ti50"], pl["hp50"], "%s/%s" % (off["ti50"], off["hp50"]) if off else "-", "",
+                off["winner"] if off else "-", (fo or "-") if off else "-",
+                on["ti25"], on["hp25"], pl["ti25"], pl["hp25"], o25,
+                on["ti50"], on["hp50"], pl["ti50"], pl["hp50"], o50,
                 t["flags_on"]["total"], t.get("flags_off", {}).get("total", "-"), t["flags_placebo"]["total"]))
         P("")
     P("### 요약\n")
@@ -268,4 +306,4 @@ def cmd_report():
 
 
 if __name__ == "__main__":
-    {"run": cmd_run, "check": cmd_check, "report": cmd_report}[sys.argv[1]]()
+    {"run": cmd_run, "check": cmd_check, "report": cmd_report, "flags": cmd_flags}[sys.argv[1]]()

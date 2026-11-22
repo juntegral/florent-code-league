@@ -1,0 +1,63 @@
+{
+ "gid": "01dea441-ec27-431e-8c87-d6c1647596f6_game_3",
+ "sel": {
+  "match_id": "01dea441-ec27-431e-8c87-d6c1647596f6",
+  "n": 3,
+  "server_version": 12,
+  "opp": "Juusto",
+  "opp_version": 61,
+  "opp_team_id": "32087804-2dde-4265-acb2-b6ec9039fbee",
+  "map": "tjorn",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 2105318289,
+  "our_side": "B"
+ },
+ "tasks": {
+  "nofire": {
+   "group": "nofire",
+   "switch": null,
+   "R": 100,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 464,
+    "hp25": 500,
+    "ti50": 548,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "diverge_round": null,
+   "placebo": {
+    "winner": "A",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 464,
+    "hp25": 500,
+    "ti50": 548,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   }
+  }
+ }
+}

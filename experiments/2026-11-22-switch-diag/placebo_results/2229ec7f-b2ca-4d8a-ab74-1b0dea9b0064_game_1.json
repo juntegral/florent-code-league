@@ -1,0 +1,63 @@
+{
+ "gid": "2229ec7f-b2ca-4d8a-ab74-1b0dea9b0064_game_1",
+ "sel": {
+  "match_id": "2229ec7f-b2ca-4d8a-ab74-1b0dea9b0064",
+  "n": 1,
+  "server_version": 11,
+  "opp": "Big O",
+  "opp_version": 25,
+  "opp_team_id": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
+  "map": "fano",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 1706980440,
+  "our_side": "A"
+ },
+ "tasks": {
+  "nofire": {
+   "group": "nofire",
+   "switch": null,
+   "R": 100,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 342,
+    "hp25": 500,
+    "ti50": 190,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 85,
+    "PUPPET_RETRY": 2,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 21,
+    "total": 108
+   },
+   "diverge_round": 146,
+   "placebo": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 375,
+    "ti25": 342,
+    "hp25": 500,
+    "ti50": 197,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   }
+  }
+ }
+}

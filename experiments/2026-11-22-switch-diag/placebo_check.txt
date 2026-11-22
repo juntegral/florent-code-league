@@ -1,0 +1,5 @@
+$ python3 -I experiments/2026-11-22-switch-diag/placebo.py check
+check v12 208ea800 fano: ship vs placebo(None): first_divergence=None result ship={'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 236} placebo={'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 236} rounds=236/236
+check v12 208ea800: placebo_from=14 vs ship: first_divergence=19 (must be None or >= 14)
+check v11 470d29e2 hallands: ship vs placebo(None): first_divergence=None result ship={'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000} placebo={'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000} rounds=1000/1000
+check v11 470d29e2: placebo_from=94 vs ship: first_divergence=106 (must be None or >= 94)

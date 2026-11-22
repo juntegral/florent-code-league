@@ -1,0 +1,106 @@
+{
+ "gid": "f66eb5d5-56ad-44ba-ab26-9067580f291e_game_3",
+ "sel": {
+  "match_id": "f66eb5d5-56ad-44ba-ab26-9067580f291e",
+  "n": 3,
+  "server_version": 12,
+  "opp": "StinkyBinky",
+  "opp_version": 3,
+  "opp_team_id": "d1898db4-121b-485d-8799-d0fa87252db1",
+  "map": "tjorn",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 1217720655,
+  "our_side": "A"
+ },
+ "tasks": {
+  "line.duel2": {
+   "group": "line.duel2",
+   "switch": "line.duel2",
+   "R": 19,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 143,
+    "hp25": 500,
+    "ti50": 46,
+    "hp50": 500,
+    "r25": 44,
+    "r50": 69
+   },
+   "flags_off": {
+    "PUPPET_REPATH": 261,
+    "PUPPET_RETRY": 1,
+    "PUPPET_REACT": 28,
+    "PUPPET_MAP": 16,
+    "total": 306
+   },
+   "off_rerun": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 644,
+    "ti25": 212,
+    "hp25": 500,
+    "ti50": 45,
+    "hp50": 500,
+    "r25": 44,
+    "r50": 69
+   },
+   "off_results": {
+    "winner": "A",
+    "res": "win",
+    "win_condition": "core_destroyed",
+    "turns": 644,
+    "ti25": 212,
+    "hp25": 500,
+    "ti50": 45,
+    "hp50": 500,
+    "r25": 44,
+    "r50": 69
+   },
+   "on_results": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 143,
+    "hp25": 500,
+    "ti50": 46,
+    "hp50": 500,
+    "r25": 44,
+    "r50": 69
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 383,
+    "PUPPET_RETRY": 3,
+    "PUPPET_REACT": 165,
+    "PUPPET_MAP": 30,
+    "total": 581
+   },
+   "diverge_round": 29,
+   "placebo": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 155,
+    "hp25": 500,
+    "ti50": 47,
+    "hp50": 500,
+    "r25": 44,
+    "r50": 69
+   }
+  }
+ }
+}

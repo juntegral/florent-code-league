@@ -1,0 +1,63 @@
+{
+ "gid": "84da814b-fb1b-47d9-8d35-2b1140fd3e70_game_4",
+ "sel": {
+  "match_id": "84da814b-fb1b-47d9-8d35-2b1140fd3e70",
+  "n": 4,
+  "server_version": 12,
+  "opp": "Bean counters",
+  "opp_version": 109,
+  "opp_team_id": "47803c19-e264-4492-bd62-fbdd58cfd7e6",
+  "map": "heimaey",
+  "we_won": false,
+  "rounds": 245,
+  "win_condition": "core_destroyed",
+  "seed": 741291006,
+  "our_side": "A"
+ },
+ "tasks": {
+  "nofire": {
+   "group": "nofire",
+   "switch": null,
+   "R": 100,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "core_destroyed",
+    "turns": 245,
+    "ti25": 176,
+    "hp25": 500,
+    "ti50": 18,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "diverge_round": null,
+   "placebo": {
+    "winner": "B",
+    "res": "loss",
+    "win_condition": "core_destroyed",
+    "turns": 245,
+    "ti25": 176,
+    "hp25": 500,
+    "ti50": 18,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   }
+  }
+ }
+}

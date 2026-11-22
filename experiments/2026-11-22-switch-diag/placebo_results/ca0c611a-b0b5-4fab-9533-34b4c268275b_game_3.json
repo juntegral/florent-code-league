@@ -1,0 +1,63 @@
+{
+ "gid": "ca0c611a-b0b5-4fab-9533-34b4c268275b_game_3",
+ "sel": {
+  "match_id": "ca0c611a-b0b5-4fab-9533-34b4c268275b",
+  "n": 3,
+  "server_version": 12,
+  "opp": "TRRR",
+  "opp_version": 74,
+  "opp_team_id": "5734f3eb-4098-49f5-bbf1-49531d0ce811",
+  "map": "oresund",
+  "we_won": true,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 1736740938,
+  "our_side": "B"
+ },
+ "tasks": {
+  "nofire": {
+   "group": "nofire",
+   "switch": null,
+   "R": 100,
+   "flags_on": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "on": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 2224,
+    "hp25": 500,
+    "ti50": 2794,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   },
+   "flags_placebo": {
+    "PUPPET_REPATH": 0,
+    "PUPPET_RETRY": 0,
+    "PUPPET_REACT": 0,
+    "PUPPET_MAP": 0,
+    "total": 0
+   },
+   "diverge_round": null,
+   "placebo": {
+    "winner": "B",
+    "res": "win",
+    "win_condition": "titanium_collected",
+    "turns": 1000,
+    "ti25": 2224,
+    "hp25": 500,
+    "ti50": 2794,
+    "hp50": 500,
+    "r25": 125,
+    "r50": 150
+   }
+  }
+ }
+}
