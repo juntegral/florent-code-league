@@ -1,0 +1,103 @@
+command: python3 -I experiments/focus-emperor/2026-11-22/layer0_extra.py
+== A. games that ran 1000 rounds: spend p3 / p4 (F/O medians) and F stored titanium r500 / end
+g1 392-429  dovre     n= 5 W  5 | p3 2399/1269 | p3 eco 279 spike 415 builder 1278 action 35 | p4 5210/2753 | p4 eco 93 spike 445 builder 2647 action 168 | F ti r500 956 end 2129 | F tc end 10260 vs O 5730
+g1 392-429  fano      n= 5 W  5 | p3 1801/630 | p3 eco 90 spike 103 builder 1091 action 44 | p4 5438/1277 | p4 eco 3080 spike 624 builder 1878 action 102 | F ti r500 1192 end 1066 | F tc end 7300 vs O 490
+g1 392-429  hallands  n= 9 W  9 | p3 2911/616 | p3 eco 0 spike 695 builder 1938 action 0 | p4 6992/1234 | p4 eco 6992 spike 316 builder 235 action 0 | F ti r500 2501 end 4879 | F tc end 15510 vs O 70
+g1 392-429  heimaey   n= 1 W  0 | p3 2818/3862 | p3 eco 364 spike 960 builder 690 action 122 | p4 5386/11904 | p4 eco 0 spike 0 builder 5373 action 13 | F ti r500 999 end 3113 | F tc end 10140 vs O 15030
+g1 392-429  oresund   n=13 W  9 | p3 8880/8880 | p3 eco 8880 spike 0 builder 0 action 0 | p4 18429/18315 | p4 eco 18429 spike 0 builder 0 action 0 | F ti r500 3562 end 133 | F tc end 25070 vs O 24940
+g1 392-429  senja     n= 4 W  1 | p3 2015.5/2852.5 | p3 eco 811 spike 332.5 builder 261.5 action 86.5 | p4 5006/5284 | p4 eco 497.5 spike 408.5 builder 2542.5 action 137.5 | F ti r500 164 end 355 | F tc end 8285 vs O 10970
+g1 392-429  tjorn     n= 2 W  1 | p3 1068/2561.5 | p3 eco 211 spike 309 builder 189.5 action 108 | p4 3698.5/5248.5 | p4 eco 770.5 spike 967.5 builder 1664.5 action 87.5 | F ti r500 186 end 847.5 | F tc end 3880 vs O 7305
+g2 466-490  dovre     n=10 W  9 | p3 2217.5/1723.5 | p3 eco 293 spike 765 builder 844 action 191 | p4 3880/2545.5 | p4 eco 516.5 spike 1082.5 builder 1833 action 193 | F ti r500 428.5 end 1712 | F tc end 8175 vs O 3220
+g2 466-490  fano      n=14 W 13 | p3 1939/655.5 | p3 eco 187.5 spike 489 builder 855 action 139 | p4 5205/1271.5 | p4 eco 674 spike 1432.5 builder 1879.5 action 270 | F ti r500 733 end 607.5 | F tc end 7850 vs O 420
+g2 466-490  hallands  n= 6 W  6 | p3 3371.5/632 | p3 eco 326.5 spike 720.5 builder 2194.5 action 73 | p4 7114/1222.5 | p4 eco 3421.5 spike 1156.5 builder 2175 action 130.5 | F ti r500 1258.5 end 4423.5 | F tc end 13975 vs O 255
+g2 466-490  heimaey   n= 5 W  2 | p3 672/3171 | p3 eco 110 spike 359 builder 0 action 47 | p4 1184/3129 | p4 eco 45 spike 364 builder 72 action 228 | F ti r500 33 end 99 | F tc end 230 vs O 12240
+g2 466-490  senja     n= 4 W  3 | p3 2769/2637.5 | p3 eco 773.5 spike 978 builder 1106.5 action 34.5 | p4 5433.5/6872.5 | p4 eco 449 spike 1199 builder 3866 action 39.5 | F ti r500 1144 end 3220.5 | F tc end 11585 vs O 11795
+g2 466-490  tjorn     n= 3 W  1 | p3 1449/2719 | p3 eco 238 spike 464 builder 258 action 72 | p4 1728/2785 | p4 eco 351 spike 445 builder 322 action 80 | F ti r500 46 end 182 | F tc end 1340 vs O 7160
+g3 493-508  dovre     n= 9 W  5 | p3 1961/1482 | p3 eco 391 spike 747 builder 390 action 123 | p4 3569/2764 | p4 eco 643 spike 1321 builder 1101 action 221 | F ti r500 180 end 667 | F tc end 5260 vs O 3830
+g3 493-508  fano      n= 7 W  4 | p3 1304/1075 | p3 eco 204 spike 379 builder 477 action 194 | p4 3597/1295 | p4 eco 372 spike 811 builder 1360 action 339 | F ti r500 128 end 193 | F tc end 5080 vs O 1050
+g3 493-508  hallands  n= 8 W  6 | p3 3604/613.5 | p3 eco 95 spike 621.5 builder 2225.5 action 62.5 | p4 6664/1292.5 | p4 eco 690.5 spike 1462.5 builder 956.5 action 209.5 | F ti r500 1285 end 1673.5 | F tc end 14405 vs O 155
+g3 493-508  heimaey   n= 1 W  0 | p3 628/5603 | p3 eco 50 spike 166 builder 51 action 214 | p4 1258/12994 | p4 eco 30 spike 840 builder 0 action 147 | F ti r500 49 end 41 | F tc end 180 vs O 19130
+g3 493-508  oresund   n= 1 W  1 | p3 8917/8917 | p3 eco 8917 spike 0 builder 0 action 0 | p4 18429/18466 | p4 eco 18429 spike 0 builder 0 action 0 | F ti r500 3540 end 111 | F tc end 25100 vs O 25080
+g3 493-508  tjorn     n= 7 W  2 | p3 716/1457 | p3 eco 40 spike 163 builder 240 action 75 | p4 1973/2537 | p4 eco 188 spike 404 builder 691 action 164 | F ti r500 122 end 295 | F tc end 1290 vs O 8510
+g4 606-642  dovre     n=14 W  9 | p3 2311/2213.5 | p3 eco 241 spike 632 builder 842 action 64.5 | p4 3059.5/2658 | p4 eco 162 spike 996 builder 1893.5 action 41 | F ti r500 349 end 1697 | F tc end 7060 vs O 6480
+g4 606-642  hallands  n= 4 W  4 | p3 3148/587 | p3 eco 0 spike 1372 builder 1619 action 46.5 | p4 10278.5/1237 | p4 eco 9054.5 spike 251 builder 772.5 action 107 | F ti r500 2534 end 2092 | F tc end 15955 vs O 80
+g4 606-642  heimaey   n= 5 W  3 | p3 2734/3582 | p3 eco 178 spike 632 builder 1107 action 52 | p4 4881/4074 | p4 eco 468 spike 1080 builder 2579 action 57 | F ti r500 121 end 1207 | F tc end 11720 vs O 8610
+g4 606-642  oresund   n= 2 W  2 | p3 8917/6779 | p3 eco 8917 spike 0 builder 0 action 0 | p4 18429/16704.5 | p4 eco 18429 spike 0 builder 0 action 0 | F ti r500 3540 end 111 | F tc end 25100 vs O 23425
+g4 606-642  senja     n= 1 W  0 | p3 587/3960 | p3 eco 32 spike 296 builder 0 action 123 | p4 1283/12133 | p4 eco 71 spike 695 builder 168 action 161 | F ti r500 107 end 74 | F tc end 790 vs O 17220
+g4 606-642  tjorn     n= 9 W  2 | p3 1180/2206 | p3 eco 98 spike 274 builder 395 action 73 | p4 1481/5353 | p4 eco 93 spike 397 builder 1085 action 114 | F ti r500 46 end 283 | F tc end 2080 vs O 11290
+
+== B. repeat check: same opponent team + opponent version + map + seat, different focus versions
+dovre     opp Pantheon               v23   seat A | games 8 focus versions [486, 495, 502, 638, 640] | distinct signatures 8 | v640W / v638L / v486W / v502W / v495W / v486W / v502W / v495W
+dovre     opp O(1)                   v76   seat B | games 3 focus versions [476, 637, 638] | distinct signatures 3 | v638W / v637W / v476W
+dovre     opp Pantheon               v23   seat B | games 8 focus versions [476, 481, 489, 498] | distinct signatures 8 | v498L / v476L / v481W / v498W / v476W / v489W / v481W / v489W
+dovre     opp Merch Trader           v152  seat A | games 2 focus versions [413, 420] | distinct signatures 2 | v413W / v420W
+dovre     opp O(1)                   v76   seat A | games 2 focus versions [420, 486] | distinct signatures 2 | v420W / v486W
+dovre     opp Coreflood              v168  seat B | games 2 focus versions [640, 642] | distinct signatures 2 | v640W / v642W
+dovre     opp The Flotte Experience  v76   seat B | games 3 focus versions [420, 640, 642] | distinct signatures 3 | v420W / v642W / v640W
+dovre     opp Cookie SE              v28   seat A | games 3 focus versions [486, 638, 642] | distinct signatures 3 | v642W / v638L / v486W
+dovre     opp The Flotte Experience  v76   seat A | games 2 focus versions [476, 639] | distinct signatures 2 | v639W / v476W
+dovre     opp AlphaDuck              v208  seat B | games 3 focus versions [481, 502, 638] | distinct signatures 3 | v638W / v502W / v481W
+dovre     opp TF                     v15   seat A | games 2 focus versions [490, 498] | distinct signatures 2 | v490W / v498L
+fano      opp Torsko                 v288  seat B | games 2 focus versions [413, 639] | distinct signatures 2 | v639W / v413W
+fano      opp Cookie SE              v28   seat B | games 5 focus versions [394, 466, 476, 478] | distinct signatures 5 | v476W / v394W / v394W / v466W / v478W
+fano      opp Pantheon               v23   seat B | games 8 focus versions [466, 476, 489, 498, 508] | distinct signatures 8 | v498W / v476L / v466W / v498W / v476W / v508L / v489W / v489W
+fano      opp Pantheon               v23   seat A | games 10 focus versions [466, 471, 478, 486, 502, 508] | distinct signatures 10 | v478W / v508W / v486W / v502W / v466W / v471W / v478W / v471W / v486W / v502W
+fano      opp AlphaDuck              v208  seat A | games 2 focus versions [471, 489] | distinct signatures 2 | v489W / v471W
+fano      opp O(1)                   v76   seat B | games 4 focus versions [466, 476, 478, 490] | distinct signatures 4 | v478L / v476L / v466L / v490L
+fano      opp TF                     v15   seat A | games 2 focus versions [490, 498] | distinct signatures 2 | v490L / v498W
+fano      opp The Flotte Experience  v76   seat A | games 2 focus versions [476, 478] | distinct signatures 2 | v476W / v478W
+fano      opp Cookie SE              v28   seat A | games 2 focus versions [486, 504] | distinct signatures 2 | v486W / v504W
+hallands  opp Pantheon               v23   seat B | games 5 focus versions [481, 498, 508] | distinct signatures 5 | v498W / v481W / v498W / v508L / v481W
+hallands  opp O(1)                   v76   seat A | games 2 focus versions [420, 486] | distinct signatures 2 | v420W / v486W
+hallands  opp Pantheon               v23   seat A | games 3 focus versions [486, 508] | distinct signatures 3 | v508W / v486W / v486W
+hallands  opp TF                     v15   seat A | games 2 focus versions [490, 498] | distinct signatures 2 | v490W / v498W
+hallands  opp Cookie SE              v28   seat A | games 2 focus versions [486, 504] | distinct signatures 2 | v486W / v504W
+heimaey   opp Cookie SE              v28   seat B | games 8 focus versions [393, 394, 420, 466, 476, 478] | distinct signatures 8 | v476L / v394W / v394W / v393W / v393L / v466W / v478W / v420W
+heimaey   opp Pantheon               v23   seat A | games 15 focus versions [466, 471, 478, 486, 495, 500, 502, 508, 638, 640] | distinct signatures 15 | v640L / v638L / v478W / v508W / v486W / v502L / v495W / v466W / v471W / v478W / v471L / v486W / v502W / v495W / v500W
+heimaey   opp O(1)                   v76   seat B | games 6 focus versions [466, 476, 478, 490, 637, 638] | distinct signatures 5 | v638W / v478L / v637W / v476W,v466W / v490W
+heimaey   opp Pantheon               v23   seat B | games 10 focus versions [466, 476, 481, 489, 498, 508] | distinct signatures 10 | v498L / v476L / v481L / v466L / v498L / v476L / v508L / v489L / v481W / v489W
+heimaey   opp Merch Trader           v152  seat A | games 2 focus versions [413, 420] | distinct signatures 2 | v413L / v420W
+heimaey   opp O(1)                   v76   seat A | games 2 focus versions [420, 486] | distinct signatures 2 | v420L / v486W
+heimaey   opp The Flotte Experience  v76   seat B | games 7 focus versions [394, 420, 486, 495, 640, 642] | distinct signatures 6 | v495L / v420W,v394W / v642W / v394W / v640W / v486L
+heimaey   opp Coreflood              v168  seat B | games 2 focus versions [640, 642] | distinct signatures 1 | v640W,v642W
+heimaey   opp AlphaDuck              v208  seat A | games 2 focus versions [471, 489] | distinct signatures 2 | v489L / v471W
+heimaey   opp The Flotte Experience  v76   seat A | games 3 focus versions [466, 476, 478] | distinct signatures 3 | v466W / v476W / v478W
+heimaey   opp Cookie SE              v28   seat A | games 4 focus versions [486, 504, 638, 642] | distinct signatures 4 | v642W / v638W / v486L / v504W
+heimaey   opp AlphaDuck              v208  seat B | games 3 focus versions [481, 502, 638] | distinct signatures 3 | v638W / v502L / v481W
+heimaey   opp Coreflood              v158  seat B | games 2 focus versions [420, 471] | distinct signatures 2 | v420W / v471W
+senja     opp Merch Trader           v152  seat A | games 3 focus versions [413, 417, 420] | distinct signatures 3 | v413W / v417W / v420W
+senja     opp O(1)                   v76   seat A | games 2 focus versions [417, 420] | distinct signatures 2 | v420W / v417W
+senja     opp The Flotte Experience  v76   seat B | games 8 focus versions [394, 412, 420, 495] | distinct signatures 6 | v495W,v420W,v412W / v394W / v394W / v394W / v412W / v412W
+senja     opp Pantheon               v23   seat A | games 8 focus versions [466, 471, 478, 495, 500] | distinct signatures 8 | v478L / v495L / v466L / v471L / v478L / v471L / v495L / v500L
+senja     opp Cookie SE              v28   seat B | games 7 focus versions [394, 417, 420, 466, 478] | distinct signatures 7 | v394W / v394L / v394W / v417W / v466W / v478L / v420L
+senja     opp AlphaDuck              v208  seat A | games 2 focus versions [471, 489] | distinct signatures 2 | v489L / v471W
+senja     opp The Flotte Experience  v76   seat A | games 2 focus versions [466, 478] | distinct signatures 2 | v466W / v478W
+senja     opp AlphaDuck              v208  seat B | games 4 focus versions [412, 417] | distinct signatures 4 | v412W / v412W / v412W / v417W
+senja     opp Pantheon               v23   seat B | games 3 focus versions [466, 489] | distinct signatures 3 | v466W / v489W / v489L
+senja     opp O(1)                   v76   seat B | games 3 focus versions [466, 478, 490] | distinct signatures 3 | v478W / v466W / v490W
+senja     opp Coreflood              v158  seat B | games 2 focus versions [420, 471] | distinct signatures 2 | v420L / v471L
+tjorn     opp Cookie SE              v28   seat B | games 4 focus versions [417, 420, 476, 478] | distinct signatures 4 | v476L / v417W / v478L / v420L
+tjorn     opp Pantheon               v23   seat A | games 13 focus versions [471, 478, 495, 500, 502, 508, 638, 640] | distinct signatures 13 | v640W / v500L / v638W / v478L / v508W / v502L / v495L / v471W / v478W / v471W / v502W / v495L / v500W
+tjorn     opp O(1)                   v76   seat B | games 5 focus versions [476, 478, 490, 637, 638] | distinct signatures 5 | v638L / v478L / v637L / v476W / v490W
+tjorn     opp Merch Trader           v152  seat A | games 4 focus versions [413, 417, 420] | distinct signatures 4 | v413W / v413W / v417W / v420W
+tjorn     opp Pantheon               v23   seat B | games 9 focus versions [476, 481, 489, 498, 508] | distinct signatures 9 | v498W / v476W / v481W / v498W / v476W / v508W / v489W / v481W / v489W
+tjorn     opp O(1)                   v76   seat A | games 2 focus versions [417, 420] | distinct signatures 2 | v420L / v417L
+tjorn     opp The Flotte Experience  v76   seat B | games 4 focus versions [420, 495, 640, 642] | distinct signatures 4 | v495L / v420L / v642L / v640L
+tjorn     opp Coreflood              v168  seat B | games 2 focus versions [640, 642] | distinct signatures 2 | v640W / v642W
+tjorn     opp The Flotte Experience  v76   seat A | games 4 focus versions [476, 478, 493, 639] | distinct signatures 4 | v493W / v639W / v476W / v478W
+tjorn     opp AlphaDuck              v208  seat A | games 2 focus versions [471, 489] | distinct signatures 2 | v489W / v471W
+tjorn     opp Cookie SE              v28   seat A | games 3 focus versions [504, 638, 642] | distinct signatures 3 | v642L / v638L / v504L
+tjorn     opp AlphaDuck              v208  seat B | games 4 focus versions [417, 481, 502, 638] | distinct signatures 4 | v417L / v638L / v502L / v481L
+tjorn     opp TF                     v15   seat A | games 2 focus versions [490, 498] | distinct signatures 2 | v490W / v498L
+tjorn     opp Coreflood              v158  seat B | games 2 focus versions [420, 471] | distinct signatures 2 | v420W / v471W
+groups with >= 2 focus versions: 63; with an identical signature across >= 2 focus versions: 4; none: 59
+(seeds: the feature file's seed differs per game; an identical signature with different seeds says the seed did not change these measures)
+
+== C. g4 by map: F builders alive r100 / r250, builders placed p2 / p3, harvesters built (medians)
+dovre     n=20 b100 4 b250 7 placed p2 3.5 p3 6 harvesters built 8 alive r250 5 r500 6
+fano      n= 2 b100 3 b250 6.5 placed p2 3.5 p3 0 harvesters built 5.5 alive r250 5 r500 5
+hallands  n= 7 b100 3 b250 8 placed p2 5 p3 8 harvesters built 57 alive r250 7 r500 7
+heimaey   n=21 b100 4 b250 4 placed p2 0 p3 0 harvesters built 9 alive r250 7 r500 8
+oresund   n= 2 b100 1 b250 1 placed p2 0 p3 0 harvesters built 747 alive r250 8 r500 8
+senja     n= 2 b100 3 b250 4 placed p2 2.5 p3 0 harvesters built 5.5 alive r250 3 r500 2.5
+tjorn     n=19 b100 4 b250 4 placed p2 1 p3 1 harvesters built 4 alive r250 2 r500 3

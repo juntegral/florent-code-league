@@ -1,0 +1,51 @@
+command: python3 -I experiments/focus-emperor/2026-11-22/posture.py
+== A. opening fixity: key = (first ti harvester round, its d_own, corner spikes r<=20, launchers r<=20, of them removed undamaged in 3 rounds, first spike round, builders r50)
+g1 392-429  dovre     games 13 opponents  6 distinct keys  2 | most common (15, 2, 4, 4, 2, 3, 3) in 12
+g1 392-429  fano      games 19 opponents  7 distinct keys  4 | most common (15, 4, 4, 1, 1, 3, 3) in 13
+g1 392-429  hallands  games 13 opponents  7 distinct keys  1 | most common (18, 7, 3, 2, 2, 3, 3) in 13
+g1 392-429  heimaey   games 23 opponents  6 distinct keys  3 | most common (27, 4, 4, 2, 2, 3, 3) in 15
+g1 392-429  oresund   games 13 opponents  2 distinct keys  1 | most common (11, 5, 0, 0, 0, None, 1) in 13
+g1 392-429  senja     games 42 opponents  8 distinct keys  4 | most common (12, 3, 4, 2, 1, 3, 3) in 20
+g1 392-429  tjorn     games 19 opponents  8 distinct keys  9 | most common (13, 4, 4, 2, 2, 3, 3) in 5
+g2 466-490  dovre     games 17 opponents  8 distinct keys  2 | most common (15, 2, 4, 4, 2, 3, 3) in 16
+g2 466-490  fano      games 31 opponents  8 distinct keys  4 | most common (15, 4, 4, 1, 1, 3, 3) in 24
+g2 466-490  hallands  games 11 opponents  7 distinct keys  1 | most common (18, 7, 3, 2, 2, 3, 3) in 11
+g2 466-490  heimaey   games 37 opponents  9 distinct keys 11 | most common (27, 4, 4, 2, 2, 3, 3) in 16
+g2 466-490  senja     games 24 opponents  9 distinct keys  4 | most common (13, 4, 4, 2, 1, 3, 4) in 9
+g2 466-490  tjorn     games 25 opponents  9 distinct keys 10 | most common (13, 4, 4, 2, 2, 3, 3) in 11
+g3 493-508  dovre     games 11 opponents  4 distinct keys  1 | most common (15, 2, 4, 4, 2, 3, 3) in 11
+g3 493-508  fano      games 16 opponents  7 distinct keys  3 | most common (15, 4, 4, 1, 1, 3, 3) in 13
+g3 493-508  hallands  games 10 opponents  5 distinct keys  2 | most common (18, 7, 3, 2, 2, 3, 3) in 9
+g3 493-508  heimaey   games 18 opponents  7 distinct keys  9 | most common (27, 4, 4, 2, 2, 3, 3) in 7
+g3 493-508  oresund   games  1 opponents  1 distinct keys  1 | most common (11, 5, 0, 0, 0, None, 1) in 1
+g3 493-508  senja     games  5 opponents  3 distinct keys  3 | most common (13, 4, 4, 2, 1, 3, 4) in 3
+g3 493-508  tjorn     games 21 opponents  7 distinct keys 13 | most common (13, 4, 4, 2, 2, 3, 3) in 8
+g4 606-642  dovre     games 20 opponents 10 distinct keys  2 | most common (15, 2, 4, 4, 2, 3, 3) in 19
+g4 606-642  fano      games  2 opponents  2 distinct keys  1 | most common (15, 4, 4, 1, 1, 3, 3) in 2
+g4 606-642  hallands  games  7 opponents  5 distinct keys  1 | most common (18, 7, 3, 2, 2, 3, 3) in 7
+g4 606-642  heimaey   games 21 opponents 10 distinct keys  3 | most common (18, 4, 2, 2, 2, 3, 3) in 14
+g4 606-642  oresund   games  2 opponents  2 distinct keys  1 | most common (11, 5, 0, 0, 0, None, 1) in 2
+g4 606-642  senja     games  2 opponents  2 distinct keys  2 | most common (15, 3, 0, 2, 1, None, 2) in 1
+g4 606-642  tjorn     games 19 opponents  8 distinct keys  9 | most common (13, 4, 4, 2, 2, 3, 3) in 5
+
+== B. within-map split, g4: volt = F built a voltium harvester; strike = F sentinel within d<=4 of O core
+dovre     volt   True  n=15 W 11 | opp Torsko(12),Merch Tr(2),Pantheon(3),Pantheon(3),Corefloo(7),TF(4),Cookie S(5),The Flot(6),The Flot(6),AlphaDuc(8),TF(4),The Flot(6),Erebus(10),Merch Tr(2),Merch Tr(2) | F/O c100 4/3 c250 3/3 | lead tc100 -70 tc250 10 | O->F d4<100 10/15 | F cut1<100 5/15 | O ammo_max 0 | F hvo 141 | F ti250 271
+dovre     volt   False n= 5 W  4 | opp O(1)(9),Corefloo(7),Corefloo(7),O(1)(9),Cookie S(5) | F/O c100 3/5 c250 3/3 | lead tc100 30 tc250 -400 | O->F d4<100 2/5 | F cut1<100 2/5 | O ammo_max 200 | F hvo - | F ti250 160
+dovre     strike True  n= 7 W  7 | opp Torsko(12),Cookie S(5),The Flot(6),The Flot(6),AlphaDuc(8),TF(4),The Flot(6) | F/O c100 4/3 c250 8/2 | lead tc100 -60 tc250 670 | O->F d4<100 3/7 | F cut1<100 0/7 | O ammo_max 0 | F hvo 138 | F ti250 785
+dovre     strike False n=13 W  8 | opp Merch Tr(2),Pantheon(3),O(1)(9),Corefloo(7),Pantheon(3),Corefloo(7),Corefloo(7),TF(4),O(1)(9),Cookie S(5),Erebus(10),Merch Tr(2),Merch Tr(2) | F/O c100 2/3 c250 2/4 | lead tc100 -70 tc250 -400 | O->F d4<100 9/13 | F cut1<100 7/13 | O ammo_max 0 | F hvo 141.5 | F ti250 173
+
+hallands  volt   True  n= 3 W  3 | opp Torsko(12),meowsaur(17),Merch Tr(2) | F/O c100 5/2 c250 9/0 | lead tc100 150 tc250 2310 | O->F d4<100 3/3 | F cut1<100 1/3 | O ammo_max 0 | F hvo 132 | F ti250 81
+hallands  volt   False n= 4 W  4 | opp The Flot(6),Merch Tr(2),Erebus(10),Merch Tr(2) | F/O c100 5/0 c250 7/0 | lead tc100 435 tc250 2640 | O->F d4<100 3/4 | F cut1<100 1/4 | O ammo_max 0 | F hvo - | F ti250 835
+hallands  strike True  n= 3 W  3 | opp Torsko(12),meowsaur(17),Merch Tr(2) | F/O c100 5/2 c250 9/0 | lead tc100 150 tc250 2310 | O->F d4<100 3/3 | F cut1<100 1/3 | O ammo_max 0 | F hvo 132 | F ti250 81
+hallands  strike False n= 4 W  4 | opp The Flot(6),Merch Tr(2),Erebus(10),Merch Tr(2) | F/O c100 5/0 c250 7/0 | lead tc100 435 tc250 2640 | O->F d4<100 3/4 | F cut1<100 1/4 | O ammo_max 0 | F hvo - | F ti250 835
+
+heimaey   volt   True  n=20 W 17 | opp Merch Tr(2),Torsko(12),Pantheon(3),O(1)(9),Corefloo(7),Pantheon(3),Corefloo(7),Corefloo(7),TF(4),Cookie S(5),meowsaur(17),The Flot(6),O(1)(9),AlphaDuc(8),Cookie S(5),Merch Tr(2),The Flot(6),Merch Tr(2),Merch Tr(2),Merch Tr(2) | F/O c100 4/1 c250 7.5/0 | lead tc100 320 tc250 930 | O->F d4<100 19/20 | F cut1<100 10/20 | O ammo_max 0 | F hvo 100.5 | F ti250 81
+heimaey   volt   False n= 1 W  1 | opp TF(4) | F/O c100 4/0 c250 1/0 | lead tc100 300 tc250 570 | O->F d4<100 1/1 | F cut1<100 1/1 | O ammo_max 0 | F hvo - | F ti250 55
+heimaey   strike True  n=19 W 17 | opp Merch Tr(2),Torsko(12),O(1)(9),Corefloo(7),Pantheon(3),Corefloo(7),Corefloo(7),TF(4),Cookie S(5),meowsaur(17),The Flot(6),O(1)(9),AlphaDuc(8),Cookie S(5),Merch Tr(2),The Flot(6),Merch Tr(2),Merch Tr(2),Merch Tr(2) | F/O c100 4/1 c250 8/0 | lead tc100 330 tc250 980 | O->F d4<100 18/19 | F cut1<100 9/19 | O ammo_max 0 | F hvo 105 | F ti250 81
+heimaey   strike False n= 2 W  1 | opp Pantheon(3),TF(4) | F/O c100 2.5/0.5 c250 0.5/0.5 | lead tc100 235 tc250 200 | O->F d4<100 2/2 | F cut1<100 2/2 | O ammo_max 0 | F hvo 93 | F ti250 52.5
+
+tjorn     volt   True  n=13 W  6 | opp Pantheon(3),O(1)(9),Corefloo(7),Corefloo(7),TF(4),The Flot(6),Cookie S(5),O(1)(9),The Flot(6),Cookie S(5),Merch Tr(2),TF(4),Merch Tr(2) | F/O c100 1/2 c250 2/2 | lead tc100 -30 tc250 -50 | O->F d4<100 12/13 | F cut1<100 10/13 | O ammo_max 180 | F hvo 52 | F ti250 83
+tjorn     volt   False n= 6 W  1 | opp Merch Tr(2),Corefloo(7),Pantheon(3),AlphaDuc(8),The Flot(6),Merch Tr(2) | F/O c100 0/3 c250 0/6 | lead tc100 -185 tc250 -1305 | O->F d4<100 6/6 | F cut1<100 6/6 | O ammo_max 50 | F hvo - | F ti250 66
+tjorn     strike True  n=10 W  6 | opp Pantheon(3),Corefloo(7),Corefloo(7),TF(4),Cookie S(5),O(1)(9),The Flot(6),Merch Tr(2),TF(4),Merch Tr(2) | F/O c100 1/1.5 c250 2/0.5 | lead tc100 -15 tc250 5 | O->F d4<100 10/10 | F cut1<100 7/10 | O ammo_max 140 | F hvo 70.5 | F ti250 92.5
+tjorn     strike False n= 9 W  1 | opp Merch Tr(2),O(1)(9),Corefloo(7),Pantheon(3),The Flot(6),AlphaDuc(8),Cookie S(5),The Flot(6),Merch Tr(2) | F/O c100 0/3 c250 0/6 | lead tc100 -140 tc250 -1110 | O->F d4<100 8/9 | F cut1<100 9/9 | O ammo_max 180 | F hvo 41 | F ti250 74
+

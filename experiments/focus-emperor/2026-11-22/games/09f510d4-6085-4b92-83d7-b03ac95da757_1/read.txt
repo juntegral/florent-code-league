@@ -1,0 +1,174 @@
+command: python3 -I experiments/focus-emperor/2026-11-22/deep.py 09f510d4-6085-4b92-83d7-b03ac95da757_1
+game 09f510d4-6085-4b92-83d7-b03ac95da757_1 map tjorn size 22x18  F=A (EMPEROR Tung v640) core (3, 13)  O=B (Pantheon, rank 3) core (17, 13)
+result: winner A (F) titanium_collected rounds 1000
+ores (kind tile dF dO): ti (8, 16) 4 9; ti (13, 16) 9 4; ti (0, 1) 12 17; ti (5, 1) 12 12; ti (6, 1) 12 12; ti (15, 1) 12 12; ti (16, 1) 12 12; ti (0, 0) 13 17; ti (5, 0) 13 13; ti (6, 0) 13 13; ti (15, 0) 13 13; ti (16, 0) 13 13; ti (21, 0) 17 13; ti (21, 1) 17 12; volt (9, 15) 5 8; volt (9, 16) 5 8; volt (12, 15) 8 5; volt (12, 16) 8 5
+
+== series (seat: builders conn harv tc ti volt_coll ammo spike sent launch mine barrier core_hp)
+r1    F  1  0  0     0   470    0    0  0  0 0  0  0 500 | O  1  0  0     0   470    0    0  0  0 0  0  0 500
+r11   F  3  0  0     0   190    0    0  4  0 0  0  0 500 | O  4  0  0     0   320    0    0  0  0 0  0  0 500
+r21   F  3  0  1     0    37    0    0  6  0 0  1  0 500 | O  4  0  0     0   169    0    0  4  0 0  0  0 500
+r31   F  2  0  0     0    47    0    0  5  0 0  1  0 500 | O  4  0  0     0   133    0    0  3  0 0  0  0 500
+r41   F  2  0  0     0    28    0    0  6  0 0  1  0 500 | O  4  1  1     0    63    0    0  1  0 0  3  0 500
+r51   F  2  0  0     0    35    0    0  6  0 0  1  0 500 | O  4  1  1    20    37    0    0  2  0 0  5  0 500
+r61   F  2  0  0     0    36    0    0  6  0 0  1  0 500 | O  4  1  1    50    42    0    0  2  0 0  5  2 500
+r71   F  2  0  0     0     7    0    0  6  0 0  1  0 500 | O  4  1  1    70    43    0    0  2  0 0  7  2 500
+r81   F  2  0  0     0    30    0    0  6  0 0  1  0 500 | O  4  1  1   100    93    0    0  2  0 0  7  2 500
+r91   F  2  0  0     0    43    0    0  6  0 0  1  0 500 | O  4  1  1   120    47    0    0  2  0 0 10  1 500
+r101  F  2  0  0     0    73    0    0  6  0 0  1  0 500 | O  4  1  1   150    62    0    0  2  0 0 10  1 500
+r111  F  3  0  0     0    27    0    0  6  0 0  1  0 500 | O  4  1  1   170    44    0    0  2  0 0 11  1 500
+r121  F  3  0  0     0    52    0    0  6  0 0  1  0 500 | O  4  1  1   200    46    0    0  2  0 0 12  1 500
+r131  F  3  1  1     0    23    0    0  5  0 0  1  0 500 | O  4  1  1   220     3    0    0  2  0 0 15  1 500
+r141  F  3  1  1    20    19    0    0  6  0 0  1  0 500 | O  4  1  1   250    47    0    0  2  0 0 16  1 500
+r151  F  3  1  1    50    57    0    0  6  0 0  1  0 500 | O  3  1  1   270    49    0    0  1  0 0 19  1 500
+r161  F  3  1  1    70    98    0    0  6  0 0  1  0 500 | O  3  1  1   300   109    0    0  1  0 0 19  1 500
+r171  F  3  1  1   100   132    0    0  6  0 0  1  0 500 | O  3  1  1   320   149    0    0  1  0 0 19  1 500
+r181  F  3  1  1   120   166    0    0  6  0 0  1  0 500 | O  3  1  2   350   162    0    0  1  0 0 19  1 500
+r191  F  3  1  2   150   141    0    0  6  0 0  1  0 500 | O  3  1  2   370   160    0    0  1  0 1 19  1 500
+r201  F  3  1  2   160   160    0    0  6  0 0  2  0 500 | O  4  1  2   400   154    0    0  1  0 1 19  1 500
+r211  F  3  1  3   190   125    0    0  6  0 0  3  0 500 | O  4  1  2   420   187    0    0  1  0 1 19  1 500
+r221  F  3  1  4   210   103    0    0  6  0 0  3  0 500 | O  4  1  2   450   247    0    0  1  0 1 19  1 500
+r231  F  3  1  4   240   114    0    0  6  0 0  3  0 500 | O  4  1  2   470   239    0    0  1  0 2 19  1 500
+r241  F  3  1  5   260    94    0    0  6  0 0  4  0 500 | O  4  1  2   500   299    0    0  1  0 2 19  1 500
+r251  F  3  1  6   290    56    0    0  6  0 0  5  0 500 | O  4  1  2   520   339    0    0  1  0 2 19  1 500
+r261  F  3  1  6   310    89    0    0  6  0 0  6  0 500 | O  4  1  2   550   399    0    0  1  0 2 19  1 500
+r271  F  3  1  6   340    88    0    0  6  0 0  9  0 500 | O  4  1  2   570   374    0    0  2  0 2 19  3 500
+r281  F  3  1  6   360   122    0    0  6  0 0  9  0 500 | O  4  1  2   600   365    0    0  3  0 2 19  5 500
+r291  F  3  1  3   390   172    0    0  6  0 0  9  0 500 | O  4  1  2   620   350    0    0  3  0 2 19  5 500
+r301  F  4  1  2   410   142    0    0  6  0 0  9  0 500 | O  4  1  2   650   339    0    0  3  0 2 19  7 500
+r351  F  6  1  2   540   129    0    0  6  0 0  9  0 500 | O  5  1  2   770   467    0    0  1  0 2 19  9 500
+r401  F  8  2  2   670   130  100  200  5  0 0  9  0 500 | O  7  1  3   900   482    0    0  1  0 2 19  8 500
+r451  F  9  3  3   800    41  230  360  5  0 0  9  0 500 | O  8  1  3  1020   515    0    0  2  0 2 18  7 500
+r501  F  8  3  4  1030   202  350  530  5  1 0  9  0 500 | O  8  1  3  1150   459    0    0  2  0 3 17  8 498
+r551  F  9  3  4  1280   196  480  350  5  1 0  9  0 500 | O  8  1  3  1270   167    0    0  5  1 3 16  8 322
+r601  F 12  3  4  1530   189  600  360  5  1 0  9  0 500 | O  8  1  3  1400   261    0    0  5  1 3 16  9 456
+r651  F 14  3  4  1770   259  730  370  5  1 0  9  0 500 | O  8  1  3  1520   294    0    0  6  1 3 16  9 494
+r701  F 15  3  3  2030   337  850  360  5  1 0  9  0 500 | O  8  1  3  1650   357    0    0  5  1 3 16  9 492
+r751  F 16  3  3  2280   550  980  350  5  1 0  9  0 500 | O  8  1  3  1770   484    0    0  5  1 2 16  9 494
+r801  F 16  3  3  2530   930 1100  360  5  1 0  9  0 500 | O  8  1  3  1900   632    0    0  5  1 2 16  9 492
+r851  F 16  3  3  2780  1300 1230  350  5  1 0  9  0 500 | O  8  1  3  2020   759    0    0  5  1 2 16  9 494
+r901  F 18  3  3  3030  1348 1350  360  5  1 0  9  0 500 | O  8  1  3  2150   907    0    0  5  1 2 16  9 492
+r951  F 21  3  3  3270  1165 1480  370  5  1 0  9  0 500 | O  8  1  3  2270  1034    0    0  5  1 2 16  9 494
+r1000 F 21  3  3  3520  1545 1600  360  5  1 0  9  0 500 | O  8  1  3  2400  1185    0    0  5  1 2 16  9 480
+
+== F builder positions (d_own, d_enemy)
+r1    1/13
+r11   2/16 4/9 12/1
+r21   2/15 3/10 11/2
+r31   2/11 2/12
+r41   2/11 4/9
+r51   2/12 4/9
+r61   2/11 3/10
+r71   2/11 3/10
+r81   2/11 3/10
+r91   2/11 3/10
+r101  2/11 3/10
+r111  2/11 2/11 4/9
+r121  2/11 2/12 3/14
+r131  1/14 2/12 4/9
+r141  1/14 2/16 3/13
+r151  1/14 2/15 2/16
+r161  2/14 4/17 10/17
+r171  1/15 2/16 6/13
+r181  1/14 2/11 4/9
+r191  1/14 3/10 6/14
+r201  1/14 3/12 12/17
+r251  1/14 8/17 11/14
+r301  1/14 2/11 4/9 4/9
+r351  1/14 2/11 2/16 3/10 5/13 7/15
+r401  1/14 2/11 2/11 2/12 3/10 3/10 7/15 7/17
+r451  1/14 2/16 3/10 4/9 4/13 6/13 11/17 12/15 17/9
+r501  1/14 4/9 5/13 5/15 8/16 9/17 10/17 16/11
+r551  1/14 2/12 2/13 3/10 3/13 4/9 5/13 9/17 11/7
+r601  1/14 2/11 2/11 2/11 3/10 3/10 3/12 4/9 5/13 5/14 9/17 17/11
+r651  1/14 3/10 3/13 4/9 5/16 6/13 6/14 6/17 8/15 8/17 9/16 10/8 10/17 11/17
+r701  1/12 1/14 2/11 2/14 3/10 4/9 5/13 5/16 6/13 7/14 7/17 8/15 8/16 8/17 9/17
+r751  1/14 1/14 2/11 2/12 2/13 2/16 3/10 3/10 3/10 4/9 4/13 5/13 6/14 7/14 8/15 11/17
+r801  1/14 2/11 2/13 2/15 2/16 3/10 3/10 3/11 4/9 4/9 4/13 4/17 7/15 8/15 10/17 11/16
+r851  1/14 2/11 2/11 2/12 2/13 2/14 2/16 3/12 3/13 4/9 5/13 5/16 8/15 8/16 9/17 11/17
+r901  1/12 1/14 2/11 2/11 2/11 2/15 3/10 3/10 3/12 3/15 4/9 5/13 7/15 8/16 9/16 9/17 10/17 11/17
+r951  1/12 1/14 2/11 2/11 2/11 2/12 2/13 2/13 2/14 2/16 3/10 3/10 3/10 3/11 3/12 3/13 4/9 5/13 6/13 8/16 10/17
+
+== F builds to r150 (round kind tile d_own d_other [ore])
+  r1 builder_bot (4,12) 1 13; r2 builder_bot (5,13) 1 12; r2 launcher (4,11) 2 13; r3 builder_bot (2,13) 1 15; r3 spike (5,12) 1 12; r4 launcher (8,15) 4 9
+  r4 spike (2,12) 1 15; r5 spike (5,15) 1 12; r5 conveyor (2,14) 1 15; r6 conveyor (5,13) 1 12; r7 spike (2,15) 1 15; r12 spike (15,13) 11 2
+  r13 harvester (8,16) 4 9 ti; r15 spike (17,11) 13 2; r16 mine (10,16) 6 7; r19 spike (7,15) 3 10; r25 conveyor (5,14) 1 12; r32 spike (7,16) 3 10
+  r45 conveyor (4,15) 1 13; r47 conveyor (3,15) 1 14; r52 conveyor (8,15) 4 9; r56 conveyor (8,14) 4 9; r58 conveyor (7,14) 3 10; r63 conveyor (6,14) 2 11
+  r69 spike (6,16) 2 11; r105 builder_bot (5,13) 1 12; r129 harvester (8,16) 4 9 ti; r137 spike (2,12) 1 15; r141 conveyor (4,12) 1 13
+  per 50 rounds: r1-50 buil3,conv5,harv1,laun2,mine1,spik8 | r51-100 conv4,spik1 | r101-150 buil1,conv1,harv1,spik1 | r151-200 conv10,harv1 | r201-250 conv13,harv4,mine3 | r251-300 buil1,conv2,mine5 | r301-350 buil2,conv10 | r351-400 buil2,conv2 | r401-450 buil1,conv1,harv1,sent1 | r451-500 conv1,harv1,sent1 | r501-550 buil1,sent2 | r551-600 buil3 | r601-650 buil2 | r651-700 buil2 | r701-750 buil1 | r851-900 buil1 | r901-950 buil4
+
+== O builds to r150 (round kind tile d_own d_other [ore])
+  r1 builder_bot (16,15) 1 12; r2 builder_bot (16,14) 1 12; r3 builder_bot (17,12) 1 13; r3 conveyor (15,14) 2 11; r4 builder_bot (16,12) 1 12; r4 conveyor (18,12) 1 14
+  r5 conveyor (16,14) 1 12; r5 conveyor (17,12) 1 13; r6 conveyor (16,13) 1 12; r7 conveyor (19,13) 1 15; r8 conveyor (14,14) 3 10; r9 conveyor (19,14) 1 15
+  r10 conveyor (13,14) 4 9; r12 spike (14,14) 3 10; r12 conveyor (17,15) 1 13; r15 spike (16,12) 1 12; r17 spike (8,17) 9 4; r19 spike (6,16) 11 2
+  r26 conveyor (16,13) 1 12; r29 spike (16,12) 1 12; r29 conveyor (18,15) 1 14; r33 conveyor (14,14) 3 10; r35 conveyor (15,14) 2 11; r37 conveyor (13,15) 4 9
+  r39 harvester (13,16) 4 9 ti; r39 mine (14,15) 3 10; r41 mine (15,15) 2 11; r41 mine (15,13) 2 11; r45 mine (12,17) 5 8; r49 mine (16,16) 2 12
+  r51 spike (8,16) 9 4; r54 barrier (9,15) 8 5; r57 barrier (8,16) 9 4; r58 spike (7,17) 10 3; r64 barrier (8,16) 9 4; r66 mine (18,12) 1 14
+  r69 mine (15,11) 2 11; r76 barrier (8,16) 9 4; r82 mine (15,12) 2 11; r84 mine (17,11) 2 13; r86 mine (16,11) 2 12; r90 spike (7,16) 10 3
+  r95 spike (3,16) 14 2; r102 mine (16,15) 1 12; r103 spike (4,16) 13 2; r112 mine (14,16) 3 10; r113 spike (1,13) 16 2; r124 mine (14,17) 3 10
+  r125 mine (18,11) 2 14; r126 mine (13,17) 4 9; r130 spike (1,11) 16 2; r141 mine (17,16) 2 13; r142 mine (19,12) 1 15; r144 mine (20,12) 2 16
+  r146 mine (20,13) 2 16
+  per 50 rounds: r1-50 buil4,conv15,harv1,mine5,spik5 | r51-100 barr4,mine5,spik4 | r101-150 mine9,spik3 | r151-200 buil1,conv1,harv1,laun1 | r201-250 conv1,laun1 | r251-300 barr6,spik4 | r301-350 barr2,buil1 | r351-400 buil2,conv1,harv1 | r401-450 buil1,spik1 | r451-500 barr1,conv11,laun1,spik1 | r501-550 barr1,conv1,sent1,spik3 | r551-600 barr1 | r601-650 spik1 | r651-700 spik1
+
+== line losses (round seat kind tile d_own; sources r-5..r: fire kind/team, attacks by team)
+  r17 O conveyor (16,13) d1 | spike/F9,spike/O3
+  r17 O conveyor (15,14) d2 | spike/F8,spike/O3
+  r24 O conveyor (18,12) d1 | spike/F4,spike/O2
+  r26 F harvester (8,16) d4 | spike/O3
+  r100 F conveyor (3,15) d1 | spike/F2,spike/O6
+  r100 F conveyor (4,15) d1 | spike/F3,spike/O4
+  r118 F conveyor (2,14) d1 | spike/F3,spike/O2
+  r276 F conveyor (1,0) d13 | spike/O6
+  r276 F conveyor (1,1) d12 | spike/O6
+  r276 F conveyor (2,1) d12 | spike/O8
+  r276 F conveyor (3,1) d12 | spike/O5
+  r280 F conveyor (4,1) d12 | spike/O5
+  r284 F harvester (6,0) d13 | spike/O6
+  r284 F harvester (5,1) d12 | spike/O7
+  r284 F harvester (6,1) d12 | spike/O6
+  r292 F conveyor (1,2) d11 | spike/O4
+  r292 F conveyor (2,2) d11 | spike/O4
+  r296 F harvester (0,0) d13 | spike/O2
+  r304 F conveyor (7,0) d13 | spike/O4
+  r304 F conveyor (7,1) d12 | spike/O8
+  r304 F conveyor (5,2) d11 | spike/O4
+  r304 F conveyor (6,2) d11 | spike/O8
+  r304 F conveyor (7,2) d11 | spike/O6
+  r310 F conveyor (4,2) d11 | builder/O6
+  r555 F conveyor (3,2) d11 | builder/O6
+  r682 F harvester (5,1) d12 | spike/O3
+
+== F spikes (round tile d_own d_enemy died heals)
+  r3 (5, 12) 1 12 died - heals_on_tile 0
+  r4 (2, 12) 1 15 died 131 heals_on_tile 12
+  r5 (5, 15) 1 12 died - heals_on_tile 15
+  r7 (2, 15) 1 15 died - heals_on_tile 9
+  r12 (15, 13) 11 2 died 20 heals_on_tile 0
+  r15 (17, 11) 13 2 died 30 heals_on_tile 0
+  r19 (7, 15) 3 10 died 365 heals_on_tile 9
+  r32 (7, 16) 3 10 died 63 heals_on_tile 8
+  r69 (6, 16) 2 11 died - heals_on_tile 18
+  r137 (2, 12) 1 15 died - heals_on_tile 12
+
+== sentinels (seat round tile d_other_core died)
+  F r431 (14, 10) d3 died 446
+  F r483 (13, 10) d4 died -
+  F r511 (20, 10) d3 died 531
+  F r528 (21, 14) d3 died 541
+  O r545 (0, 0) d13 died -
+
+== F builder deaths with damage (round tile d_own d_enemy; damage kinds r-1..r near)
+  r678 died (born r3)
+  r30 died (born r1)
+  r465 died (born r349)
+
+== F heals per 25 rounds (count by target kind)
+  r26-50 spike12
+  r51-75 conveyor1,spike15
+  r76-100 conveyor2,spike10
+  r101-125 ?2,spike7
+  r126-150 spike12
+  r151-175 spike9
+  r351-375 ?3,spike4
+  r376-400 ?1,conveyor5
+  r501-525 sentinel7
+  r601-625 spike2

@@ -1,0 +1,444 @@
+command: python3 -I experiments/focus-emperor/2026-11-22/layer0_tables.py
+pool: 579 focus games; refused 137 (never decoded; counted from feature-file top level only)
+  refused dovre     W    core_destroyed       1
+  refused hallands  W    core_destroyed       1
+  refused inari     L    coinflip             1
+  refused inari     W    coinflip             1
+  refused inari     W    titanium_collected   12
+  refused lofoten   L    titanium_collected   14
+  refused lofoten   W    titanium_collected   32
+  refused samso     L    core_destroyed       19
+  refused samso     L    titanium_collected   9
+  refused samso     W    core_destroyed       42
+  refused samso     W    titanium_collected   5
+decoded: 442; result checks failed: 0
+
+== games per version group: opponent class (top8 / rest / us), maps
+g1 392-429   n=142  top8  84 rest  12 us  46 | dovre 13 fano 19 hallands 13 heimaey 23 oresund 13 senja 42 tjorn 19
+g2 466-490   n=145  top8 122 rest  19 us   4 | dovre 17 fano 31 hallands 11 heimaey 37 oresund 0 senja 24 tjorn 25
+g3 493-508   n= 82  top8  79 rest   3 us   0 | dovre 11 fano 16 hallands 10 heimaey 18 oresund 1 senja 5 tjorn 21
+g4 606-642   n= 73  top8  57 rest  13 us   3 | dovre 20 fano 2 hallands 7 heimaey 21 oresund 2 senja 2 tjorn 19
+late versions: v606 n=3 first 2026-11-22T01:56 last 2026-11-22T01:56, v633 n=7 first 2026-11-22T10:50 last 2026-11-22T11:01, v637 n=9 first 2026-11-22T10:43 last 2026-11-22T10:44, v638 n=15 first 2026-11-22T11:04 last 2026-11-22T11:06, v639 n=15 first 2026-11-22T11:09 last 2026-11-22T11:39, v640 n=15 first 2026-11-22T11:25 last 2026-11-22T11:28, v642 n=9 first 2026-11-22T11:45 last 2026-11-22T11:46
+
+== END by version group
+   W = wins/games; Wcore/Wti/Lcore/Lti = win/loss by core destroyed / titanium; strike = F placed a sentinel within d<=4 of O core; ti/ammo = F stock then
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+g1 392-429                      142 | 108/142     78          28          25          8           220.5       93/142      188         100         300         3           310         116.5       0          
+g2 466-490                      145 | 100/145     66          34          37          8           243         82/145      201         86.5        340         2           320         93          0          
+g3 493-508                       82 | 46/82       28          18          21          15          301         38/82       212         61.5        360         0           290         116.5       0          
+g4 606-642                       73 | 52/73       32          20          6           15          255         43/73       226         97          340         2           300         232         0          
+
+== END by version group - newest versions one by one
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+v606                              3 | 3/3         3           0           0           0           220         3/3         191         49          320         3           370         180         0          
+v633                              7 | 5/7         2           3           0           2           327         3/7         134         24          300         0           280         219         0          
+v637                              9 | 5/9         2           3           1           3           167.5       5/9         191         37          500         1           390         305         0          
+v638                             15 | 8/15        6           2           3           4           359.5       7/15        348         178         300         0           300         355         0          
+v639                             15 | 12/15       6           6           0           3           270         10/15       229         207.5       300         3           300         232         0          
+v640                             15 | 12/15       7           5           1           2           288         8/15        262         62.5        345         1           300         107         0          
+v642                              9 | 7/9         6           1           1           1           258         7/9         213         383         480         2           380         155         0          
+
+== OPENING by version group (F only, medians; share = games where true / games)
+   b25..b250 builders alive; bp1 builders placed r1-100; h_ti/h_vo first ti/volt harvester round; vo<ti = volt harvester before ti; spk first spike; corner = own-block corner spikes r<=20; corner4 = >=3 corners; lad = >=1 launcher built r<=20 and removed undamaged within 3 rounds
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+g1 392-429                      142 | 3           3           4           4           4           15          121         11/142      3           4           129/142     129/142     188         -           65          10         
+g2 466-490                      145 | 3           3           3           5           3           15          114.5       9/145       3           4           145/145     145/145     201         -           150         10         
+g3 493-508                       82 | 3           3           3           4           3           15          121         10/82       3           4           80/82       81/82       212         -           139         15         
+g4 606-642                       73 | 3           3           3           5           4           15          132         1/73        3           4           47/73       71/73       226         -           36          20         
+
+== OPENING by version group (F only, medians; share = games where true / games) - newest versions one by one
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+v606                              3 | 3           3           3           3           4           18          132         0/3         3           2           1/3         3/3         191         -           19          22         
+v633                              7 | 3           3           4           4           4           15          141         0/7         3           3           4/7         6/7         120         -           27.5        57         
+v637                              9 | 3           3           4           4           4           15          85          0/9         3           4           6/9         9/9         191         -           71          29         
+v638                             15 | 3           3           3           4           4           15          138         0/15        3           4           9/15        15/15       348         -           19          29         
+v639                             15 | 3           3           3           6           3           15          129.5       0/15        3           3           11/15       14/15       229         -           82          29         
+v640                             15 | 3           3           4           4           4           15          139.5       0/15        3           4           10/15       15/15       262         -           33          19         
+v642                              9 | 3           3           4           5           4           15          133         1/9         3           4           6/9         9/9         213         -           31          19         
+
+== ECONOMY by version group (F/O medians)
+   c = connected harvesters, tc = titanium collected, ti = titanium stored, vo250 = voltium collected r250, hb = harvesters built in the game
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+g1 392-429                      142 | 2/2         3/3         5/0         6/0         430/350     1435/760    1735/785    112/79      102.5/88.5  124/104.5   195/15      8/9        
+g2 466-490                      145 | 2/2         2/2         3/1         3/0         170/240     1000/730    1540/1050   88/60       84/66       93/64       30/90       7/6        
+g3 493-508                       82 | 1/1         1/1         2/1         2/1         170/210     745/570     1295/1005   73/55       84/92       106/85      0/0         7/7        
+g4 606-642                       73 | 2/1         3/2         3/1         5/0         440/260     1320/760    2260/1210   94/59       127/53      153/63      80/0        8/7        
+
+== ECONOMY by version group (F/O medians) - newest versions one by one
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+v606                              3 | 3/3         5/6         7/0         7/0         560/420     1460/610    1460/610    207/198     81/43       180/13      310/30      7/6        
+v633                              7 | 3/2         4/2         5/2         7/2         490/320     1440/1500   3510/2850   108/56      211/62      219/174     0/0         9/57       
+v637                              9 | 2/2         2/3         3/4         4/3         420/200     1320/1310   1420/4030   86/30       90/141      154/64      300/0       6/33       
+v638                             15 | 2/1         3/1         2/1         4/1         420/210     1180/580    2520/1210   59/72       129/76      125/52      0/0         8/5        
+v639                             15 | 2/1         4/1         7/0         7/0         490/180     2310/450    3780/450    111/30      175/43      274/80      140/0       11/12      
+v640                             15 | 2/1         2/2         2/1         3/1         420/230     780/580     1760/1150   86/62       73/49       85/64       10/0        8/7        
+v642                              9 | 2/2         3/3         2/1         3/0         200/340     1280/1140   1690/1220   96/40       116/53      116/51      270/250     8/7        
+
+== CONTACT by version group
+   reach = first round a builder within d of the other core block; hurt = first damage to a non-bot entity; cut1 = first line building lost to damage; drop = conn below its 20-round max at r<=300; rec = rounds back
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+g1 392-429                      142 | 6           15          33          37          34          63          39          41/142      54.5        15/41       0           0.5        
+g2 466-490                      145 | 5           8           26          26          26          53          41          95/145      71          36/95       0           1          
+g3 493-508                       82 | 5           8           22          20          18          46          36          59/82       54          20/59       0           1          
+g4 606-642                       73 | 5           9           28          24          22.5        43          29.5        35/73       37.5        13/35       0           0          
+
+== CONTACT by version group - newest versions one by one
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+v606                              3 | 6           29          78.5        32          53          -           57          0/3         -           0/0         0           0          
+v633                              7 | 17          52          22          27.5        30.5        48.5        37.5        4/7         94          2/4         0           0          
+v637                              9 | 5           9           25          20          17          38          51.5        5/9         32          0/5         0           0          
+v638                             15 | 5           8           25          17          21          44          34          10/15       55          5/10        0           1          
+v639                             15 | 18          32          48          32          28          33          33          4/15        25          0/4         0           0          
+v640                             15 | 5           9           19          21          20          31.5        23.5        6/15        101         2/6         0           0          
+v642                              9 | 5           9           35          29          19          95          23.5        6/9         42.5        4/6         0           1          
+
+== SPEND p1 (modelled Ti, F/O medians) by version group
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+g1 392-429                      142 | 259/500.5   183/210     265.5/88.5  62/28       105/12      0/0         0/14       
+g2 466-490                      145 | 244/308     111/210     272/203     62/0        86/74       0/0         12/18      
+g3 493-508                       82 | 233/223     111/166.5   288.5/212   62/0        76/114.5    0/0         17/20      
+g4 606-642                       73 | 323/369     176/210     301/148     110/28      55/38       5/0         5/23       
+
+== SPEND p2 (modelled Ti, F/O medians) by version group
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+g1 392-429                      142 | 287.5/170   81/63.5     192/41      86/0        22/0        0/0         5/33       
+g2 466-490                      145 | 199/97      150/65      204/186     43/42       48/18       0/6         37/45      
+g3 493-508                       82 | 194/99      96.5/63.5   201/200.5   0/0         61/15       0/6.5       35.5/38.5  
+g4 606-642                       73 | 304/180     98/79       264/234     0/0         22/0        0/0         23/51      
+
+== SPEND p3 (modelled Ti, F/O medians) by version group
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+g1 392-429                      142 | 0/0         0/0         0/0         0/0         0/0         0/0         0/0        
+g2 466-490                      145 | 15/0        88/0        92/92       0/0         0/0         0/0         15/35      
+g3 493-508                       82 | 71/67.5     169.5/82.5  185.5/155   0/17        0/0         0/0         40/42      
+g4 606-642                       73 | 14/55       201/87      275/163     0/0         0/0         0/0         20/66      
+
+== SPEND p4 (modelled Ti, F/O medians) by version group
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+g1 392-429                      142 | 0/0         0/0         0/0         0/0         0/0         0/0         0/0        
+g2 466-490                      145 | 0/0         0/0         0/0         0/0         0/0         0/0         0/0        
+g3 493-508                       82 | 0/0         0/0         0/0         0/0         0/0         0/0         4/6        
+g4 606-642                       73 | 0/0         0/0         0/0         0/0         0/0         0/0         0/5        
+
+== END by map, g3 493-508
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+dovre                            11 | 7/11        2           5           0           4           276.5       2/11        215.5       253.5       390         0           0           667         1          
+fano                             16 | 10/16       6           4           3           3           249         6/16        198.5       45          300         0           195         119.5       0          
+hallands                         10 | 8/10        2           6           0           2           339.5       2/10        310.5       478.5       420         0           0           1102        0.5        
+heimaey                          18 | 9/18        9           0           8           1           300         10/18       260         119.5       320         2           355         52.5        0          
+oresund                           1 | 1/1         0           1           0           0           -           0/1         -           -           -           0           0           111         99         
+senja                             5 | 1/5         1           0           4           0           220         3/5         190         34          460         1           140         28          0          
+tjorn                            21 | 10/21       8           2           6           5           509.5       15/21       209         61          580         3           890         88          0          
+
+== OPENING by map, g3 493-508
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+dovre                            11 | 3           3           4           6           5           15          127         0/11        3           4           11/11       11/11       215.5       -           197.5       29         
+fano                             16 | 3           3           3           4           3           15          135         0/16        3           4           16/16       16/16       198.5       -           202.5       6          
+hallands                         10 | 3           3           3           6           3           18          218         0/10        3           3           10/10       10/10       310.5       -           226         43.5       
+heimaey                          18 | 3           3           3           3           3           27          225         0/18        3           4           18/18       18/18       260         -           -           10         
+oresund                           1 | 1           1           1           1           4           11          999         0/1         -           0           0/1         0/1         -           -           -           -          
+senja                             5 | 3           4           4           4           5           13          105         0/5         3           4           4/5         5/5         190         -           4           9          
+tjorn                            21 | 3           3           3           3           3           13          38          10/21       3           4           21/21       21/21       209         -           37          18         
+
+== ECONOMY by map, g3 493-508
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+dovre                            11 | 2/2         2/2         2/2         2/1         420/480     1260/1450   2510/2350   177/175     184/232     184/77      0/0         12/7       
+fano                             16 | 1/1         1.5/1       1/0.5       3/0         205/220     820/445     1195/450    65/53       92.5/56.5   77/69.5     30/0        5.5/4      
+hallands                         10 | 3/0.5       1/0         6.5/0       7/0         245/155     1580/165    4915/260    118/43      213/40.5    1002/76     0/0         11/6       
+heimaey                          18 | 0.5/1       0.5/1       3/1         0.5/1       95/150      680/470     1160/1215   44.5/44     74/99.5     52.5/85.5   0/95        7/9        
+oresund                           1 | 8/8         8/8         8/8         8/8         1570/1550   4550/4530   11350/11330 1677/1664   5027/5014   3540/3527   0/0         747/748    
+senja                             5 | 3/4         3/5         3/5         0/7         590/650     1720/1400   1830/3720   202/79      43/152      32/145      70/890      5/12       
+tjorn                            21 | 0/0         1/0         1/1         2/3         0/20        210/310     570/1000    52/41       62/115      122/186     180/0       4/7        
+
+== CONTACT by map, g3 493-508
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+dovre                            11 | 26          58          53          87          94          118.5       175         9/11        155.5       5/9         0           0          
+fano                             16 | 1           3           6.5         15          17          20          24.5        14/16       31          3/14        0           1          
+hallands                         10 | 29          66          45          49          39          53          48.5        9/10        36          2/9         0           1          
+heimaey                          18 | 5           8           22          20          17          29          21          14/18       58          5/14        0           1          
+oresund                           1 | -           -           -           -           -           -           -           0/1         -           0/0         0           0          
+senja                             5 | 6           31          123         53          49          114         76          3/5         83          2/3         1           0          
+tjorn                            21 | 5           5           15          17          16          50          24          10/21       82          3/10        1           1          
+
+== SPEND p1 by map, g3 493-508
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+dovre                            11 | 244/405     262/219     243/175     145/0       112/197     0/0         0/0        
+fano                             16 | 251/155.5   111/210     398.5/327.5 28/0        74/101      0/0         22/31      
+hallands                         10 | 262.5/252.5 111/156     323/197.5   62/0        117.5/143.5 0/3.5       20/9       
+heimaey                          18 | 212.5/176   111/160.5   275/218     106.5/28    86/101      0/3         15/19.5    
+oresund                           1 | 487/480     156/156     0/0         0/0         0/0         0/0         0/0        
+senja                             5 | 305/466     262/156     256/186     62/51       220/209     0/0         6/25       
+tjorn                            21 | 165/120     111/156     318/246     62/41       13/77       0/0         22/24      
+
+== SPEND p2 by map, g3 493-508
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+dovre                            11 | 471/149     296/156     314/706     0/52        0/48        0/38        55/63      
+fano                             16 | 124/0       118.5/21.5  281.5/270.5 0/50.5      108/5       0/8.5       61.5/57    
+hallands                         10 | 457/162     347/0       411.5/210   0/0         134.5/13    0/6.5       42.5/29.5  
+heimaey                          18 | 308/108.5   69.5/101.5  173.5/201.5 92/18       104/14      0/10.5      29.5/28    
+oresund                           1 | 0/0         0/0         0/0         0/0         0/0         0/0         0/0        
+senja                             5 | 265/326     124/261     327/41      0/665       81/22       0/8         27/27      
+tjorn                            21 | 80/94       58/47       81/143      75/0        0/33        0/0         24/37      
+
+== END by map, g4 606-642
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+dovre                            20 | 15/20       6           9           0           5           359         7/20        303         664         300         0           0           1177        0          
+fano                              2 | 2/2         2           0           0           0           270         2/2         224.5       67          330         3.5         330         85.5        0          
+hallands                          7 | 7/7         3           4           0           0           287         3/7         254         49          300         0           0           515         48         
+heimaey                          21 | 18/21       15          3           1           2           222         19/21       213         178         360         4           400         107         0          
+oresund                           2 | 2/2         0           2           0           0           -           0/2         -           -           -           0           0           111         99         
+senja                             2 | 1/2         1           0           0           1           106         2/2         10.5        277.5       0           3           810         188.5       0.5        
+tjorn                            19 | 7/19        5           2           5           7           198         10/19       210         32          530         1           300         74          0          
+
+== OPENING by map, g4 606-642
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+dovre                            20 | 3           3           4           7           4           15          141         0/20        3           4           20/20       20/20       303         -           98          29         
+fano                              2 | 3           3           3           6.5         3           15          149.5       0/2         3           4           2/2         2/2         224.5       -           254.5       6          
+hallands                          7 | 3           3           3           8           3           18          132         0/7         3           3           7/7         7/7         254         -           269         137        
+heimaey                          21 | 3           3           4           4           4           18          100.5       0/21        3           2           0/21        21/21       213         -           19          10         
+oresund                           2 | 1           1           1           1           4           11          999         0/2         -           0           0/2         0/2         -           -           -           -          
+senja                             2 | 3           2.5         3           4           4           15          36          0/2         34          0           0/2         2/2         10.5        -           4           77.5       
+tjorn                            19 | 4           3           4           4           4           13          52          1/19        3           4           18/19       19/19       210         -           36          46         
+
+== ECONOMY by map, g4 606-642
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+dovre                            20 | 2/2         3/3         3/3         4/2         490/505     1555/1745   3300/2765   134/248.5   179.5/181.5 498.5/205   0/0         8/10.5     
+fano                              2 | 1/0         2/0.5       5/0         5/0         335/195     1450/350    1655/350    95.5/28.5   135.5/124   85.5/20     230/0       5.5/3.5    
+hallands                          7 | 3/1         5/0         7/0         7/0         530/100     2860/100    6730/100    96/26       556/7       1799/45     0/0         57/5       
+heimaey                          21 | 3/0         4/1         7/0         8/0         490/180     1440/220    1690/220    86/31       81/39       89/33       300/0       9/6        
+oresund                           2 | 8/8         8/8         8/8         8/8         1570/1485   4550/4485   11350/10695 1677/1532.5 5027/4902.5 3540/4963.5 0/0         747/570    
+senja                             2 | 4.5/3.5     5/5.5       2.5/5       2.5/5.5     500/515     695/1745    695/4060    340/161.5   183.5/151   205/801     595/455     5.5/40     
+tjorn                            19 | 0/1         1/2         1/4         1/4         0/150       230/570     730/1150    51/59       75/141      56/64       0/90        4/5        
+
+== CONTACT by map, g4 606-642
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+dovre                            20 | 22          41.5        67          57.5        61          102         72          11/20       43          4/11        0           0          
+fano                              2 | 1           3           33          22          17.5        83          21.5        1/2         2           0/1         0           1.5        
+hallands                          7 | 28          62          62          34          31          72          38          2/7         94          0/2         0           0          
+heimaey                          21 | 5           9           19          18          16          26          20          11/21       32          5/11        0           1          
+oresund                           2 | -           -           -           -           -           -           -           0/2         -           0/0         0           0          
+senja                             2 | 6           109         22          14          35          38          414         1/2         -           1/1         1           0.5        
+tjorn                            19 | 5           5           18          14          13          33          18          9/19        50          3/9         1           1          
+
+== SPEND p1 by map, g4 606-642
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+dovre                            20 | 382/458     190.5/245   254/121.5   145/0       114/44.5    0/0         1/10       
+fano                              2 | 271/355.5   111/215     484.5/185   28/72       80/70       0/0         15/19      
+hallands                          7 | 506/324     111/216     439/149     62/0        0/20        0/0         2/79       
+heimaey                          21 | 336/325     178/162     391/180     114/28      96/28       17/0        3/40       
+oresund                           2 | 487/546.5   156/156     0/0         0/0         0/0         0/0         0/0        
+senja                             2 | 321/581     173/276     43/107      340/22.5    11.5/99     10/0        11.5/18    
+tjorn                            19 | 151/295     176/210     273/154     62/41       13/56       0/0         19/19      
+
+== SPEND p2 by map, g4 606-642
+group                             n | eco         builder     spike       turret      mine        barrier     action     
+dovre                            20 | 377/338     362/254     496.5/467.5 0/24.5      19.5/29.5   26/0        32/61      
+fano                              2 | 253.5/34    373/96      409/170     186/0       195.5/5     13/6        15/118.5   
+hallands                          7 | 368/247     600/0       650/45      0/0         343/0       0/0         4/51       
+heimaey                          21 | 413/44      0/58        244/155     522/0       45/0        0/0         18/66      
+oresund                           2 | 0/0         0/0         0/0         0/0         0/0         0/0         0/0        
+senja                             2 | 54.5/301.5  210.5/428   107.5/312.5 125/170     8/67.5      0/0         36/151     
+tjorn                            19 | 103/54      62/66       137/234     0/72        0/23        0/0         22/29      
+
+== END by opponent class, g3 493-508
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+top8                             79 | 43/79       26          17          21          15          308.5       36/79       212         57.5        360         0           280         116         0          
+rest                              3 | 3/3         2           1           0           0           241.5       2/3         213         585.5       390         3           300         218         0          
+
+== OPENING by opponent class, g3 493-508
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+top8                             79 | 3           3           3           4           3           15          117         10/79       3           4           78/79       79/79       212         -           139         15         
+rest                              3 | 3           2           3           6           4           15          139         0/3         3           3           2/3         2/3         213         -           -           23.5       
+
+== ECONOMY by opponent class, g3 493-508
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+top8                             79 | 1/1         1/1         2/1         2/1         160/210     630/560     1250/1000   66/55       79/89       94/86       0/0         7/7        
+rest                              3 | 3/1         3/4         8/3         8/0         410/340     2270/1290   3010/1590   163/186     878/105     736/46      220/160     11/11      
+
+== CONTACT by opponent class, g3 493-508
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+top8                             79 | 5           8           22          19.5        18          46          36          58/79       56          20/58       0           1          
+rest                              3 | 15.5        58.5        29          42.5        35.5        61          39.5        1/3         28          0/1         1           1          
+
+== END by opponent class, g4 606-642
+group                             n | W           Wcore       Wti         Lcore       Lti         Wcore rnd   strike      strike rnd  strike ti   strike ammo sent_near   ammo_max    ti_end      late_harv  
+top8                             57 | 38/57       24          14          4           15          285.5       33/57       227         97          350         2           300         255         0          
+rest                             13 | 11/13       5           6           2           0           255         7/13        254         178         300         1           300         147         0          
+us                                3 | 3/3         3           0           0           0           220         3/3         191         49          320         3           370         180         0          
+
+== OPENING by opponent class, g4 606-642
+group                             n | b25         b50         b100        b250        bp1         h_ti        h_vo        vo<ti       spk         corner      corner4     lad         sent        gun         bar         mine       
+top8                             57 | 3           3           4           4           4           15          132         1/57        3           4           37/57       56/57       227         -           33          20         
+rest                             13 | 3           3           3           7           4           15          129.5       0/13        3           4           9/13        12/13       254         -           53          23.5       
+us                                3 | 3           3           3           3           4           18          132         0/3         3           2           1/3         3/3         191         -           19          22         
+
+== ECONOMY by opponent class, g4 606-642
+group                             n | c50         c100        c250        c500        tc100       tc250       tc500       ti100       ti250       ti500       vo250       hb         
+top8                             57 | 2/1         3/3         2/2         4/1         420/260     1180/1140   1760/1320   90/52       104/76      148/80      10/0        8/8        
+rest                             13 | 2/1         3/1         7/1         7/0         480/200     2310/570    3480/980    112/59      147/43      274/43      140/0       9/5        
+us                                3 | 3/3         5/6         7/0         7/0         560/420     1460/610    1460/610    207/198     81/43       180/13      310/30      7/6        
+
+== CONTACT by opponent class, g4 606-642
+group                             n | F->O d8     F->O d4     O->F d4     F hurt      O hurt      F cut1      O cut1      F drop      F rec       F rec none  F lostbots p1 O lostbots p1
+top8                             57 | 5           9           21          21          22.5        38          28          30/57       37          12/30       0           0          
+rest                             13 | 13.5        20.5        70          38          22.5        112         41          5/13        59.5        1/5         0           0          
+us                                3 | 6           29          78.5        32          53          -           57          0/3         -           0/0         0           0          
+
+== FIRST THREE HARVESTERS, by version group: share of games where the first harvester is titanium, its d_own and rank (0 = nearest ore of that type), and the second/third
+g1 392-429   n=142 first: ti 131/142, d_own med 4, rank0 125/142, d_own<d_enemy 142/142 | 2nd ti 121/137 | 3rd ti 108/124
+g2 466-490   n=145 first: ti 136/145, d_own med 4, rank0 134/145, d_own<d_enemy 145/145 | 2nd ti 115/134 | 3rd ti 105/123
+g3 493-508   n= 82 first: ti 72/82, d_own med 4, rank0 79/82, d_own<d_enemy 82/82 | 2nd ti 68/82 | 3rd ti 65/78
+g4 606-642   n= 73 first: ti 72/73, d_own med 4, rank0 73/73, d_own<d_enemy 73/73 | 2nd ti 62/71 | 3rd ti 61/69
+
+== FIRST HARVESTER by map, g4: ore, d_own, rank, round (each game)
+dovre     Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Lti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Lti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Lti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Wti d2 r0 @15; Lti d2 r0 @15; Lti d2 r0 @15
+fano      Wti d4 r0 @15; Wti d4 r0 @15
+hallands  Wti d7 r0 @18; Wti d7 r0 @18; Wti d7 r0 @18; Wti d7 r0 @18; Wti d7 r0 @18; Wti d7 r0 @18; Wti d7 r0 @18
+heimaey   Wti d4 r0 @18; Wti d4 r0 @18; Lti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Lti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Wti d4 r0 @18; Lti d4 r0 @18
+oresund   Wti d5 r0 @11; Wti d5 r0 @11
+senja     Wti d3 r0 @15; Lti d3 r0 @15
+tjorn     Lti d4 r0 @13; Wti d4 r0 @13; Lti d4 r0 @13; Lti d4 r0 @36; Wti d4 r0 @19; Wti d4 r0 @13; Wti d4 r0 @13; Wti d4 r0 @14; Lti d4 r0 @13; Lvolt d5 r0 @89; Lti d4 r0 @13; Wti d4 r0 @13; Lti d4 r0 @13; Lti d4 r0 @13; Lti d4 r0 @13; Wti d4 r0 @13; Lti d4 r0 @13; Lti d4 r0 @13; Lti d4 r0 @13
+
+== OPENING SIGNATURE per game, g4 (newest): map | opp(rank) | W/L cond rnd | b50 | corner | ladder | first spike | first sentinel | first gunner | h_ti | h_vo | c100 | c250 | tc250 | strike rnd | O->F d4 | F cut1
+dovre     v633 Erebus(10)                 W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=141 c100=4 c250=5 tc250=2360 strike=None O->F4=41 cut1=160
+dovre     v637 O(1)(9)                    W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=None c100=3 c250=3 tc250=1500 strike=None O->F4=139 cut1=116
+dovre     v637 Coreflood(7)               W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=None c100=2 c250=3 tc250=1450 strike=None O->F4=48 cut1=187
+dovre     v637 Merch Trader(2)            L titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=305 c100=2 c250=1 tc250=790 strike=None O->F4=28 cut1=38
+dovre     v638 Cookie SE(5)               L titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=None c100=3 c250=2 tc250=1270 strike=None O->F4=137 cut1=83
+dovre     v638 TF(4)                      L titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=125 c100=2 c250=2 tc250=1190 strike=None O->F4=81 cut1=51
+dovre     v638 AlphaDuck(8)               W core_destroyed      418 b50=3 corner=4 lad=2/4 spk=3 sent=392 gun=None hti=15 hvo=138 c100=4 c250=3 tc250=1820 strike=392 O->F4=67 cut1=120
+dovre     v638 O(1)(9)                    W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=None c100=3 c250=4 tc250=1620 strike=None O->F4=131 cut1=112
+dovre     v638 Pantheon(3)                L titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=190 c100=4 c250=2 tc250=1470 strike=None O->F4=41 cut1=128
+dovre     v639 Torsko(12)                 W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=261 gun=None hti=15 hvo=127 c100=4 c250=8 tc250=2310 strike=261 O->F4=135 cut1=None
+dovre     v639 Merch Trader(2)            L titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=305 c100=2 c250=1 tc250=790 strike=None O->F4=28 cut1=38
+dovre     v639 The Flotte Experienc(6)    W core_destroyed      359 b50=3 corner=4 lad=2/4 spk=3 sent=277 gun=None hti=15 hvo=141 c100=4 c250=8 tc250=2380 strike=277 O->F4=86 cut1=None
+dovre     v640 The Flotte Experienc(6)    W core_destroyed      359 b50=3 corner=4 lad=2/4 spk=3 sent=334 gun=None hti=15 hvo=150 c100=4 c250=8 tc250=2360 strike=334 O->F4=None cut1=None
+dovre     v640 Coreflood(7)               W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=111 c100=2 c250=2 tc250=1170 strike=None O->F4=None cut1=61
+dovre     v640 TF(4)                      W core_destroyed      332 b50=3 corner=4 lad=2/4 spk=3 sent=303 gun=None hti=15 hvo=127 c100=4 c250=8 tc250=1910 strike=303 O->F4=53 cut1=102
+dovre     v640 Merch Trader(2)            W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=137 c100=3 c250=3 tc250=1610 strike=None O->F4=46 cut1=None
+dovre     v640 Pantheon(3)                W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=142 c100=2 c250=3 tc250=1390 strike=None O->F4=53 cut1=69
+dovre     v642 The Flotte Experienc(6)    W core_destroyed      657 b50=2 corner=4 lad=2/4 spk=3 sent=624 gun=None hti=15 hvo=125 c100=3 c250=3 tc250=1610 strike=624 O->F4=169 cut1=None
+dovre     v642 Cookie SE(5)               W core_destroyed      286 b50=3 corner=4 lad=2/4 spk=3 sent=259 gun=None hti=15 hvo=160 c100=4 c250=7 tc250=2350 strike=259 O->F4=None cut1=207
+dovre     v642 Coreflood(7)               W titanium_collected 1000 b50=3 corner=4 lad=2/4 spk=3 sent=None gun=None hti=15 hvo=None c100=2 c250=2 tc250=1280 strike=None O->F4=85 cut1=95
+fano      v639 Torsko(12)                 W core_destroyed      255 b50=3 corner=4 lad=1/1 spk=3 sent=190 gun=None hti=15 hvo=109 c100=2 c250=5 tc250=1430 strike=190 O->F4=59 cut1=140
+fano      v639 Merch Trader(2)            W core_destroyed      285 b50=3 corner=4 lad=1/1 spk=3 sent=259 gun=None hti=15 hvo=190 c100=2 c250=5 tc250=1470 strike=259 O->F4=7 cut1=26
+hallands  v606 meowsaurus(17)             W core_destroyed      255 b50=3 corner=3 lad=2/2 spk=3 sent=226 gun=None hti=18 hvo=132 c100=6 c250=9 tc250=3070 strike=226 O->F4=95 cut1=None
+hallands  v633 Merch Trader(2)            W core_destroyed      485 b50=3 corner=3 lad=2/2 spk=3 sent=418 gun=None hti=18 hvo=142 c100=3 c250=0 tc250=1050 strike=418 O->F4=48 cut1=59
+hallands  v633 Erebus(10)                 W titanium_collected 1000 b50=3 corner=3 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=None c100=3 c250=7 tc250=2360 strike=None O->F4=None cut1=72
+hallands  v639 Torsko(12)                 W core_destroyed      287 b50=3 corner=3 lad=2/2 spk=3 sent=254 gun=None hti=18 hvo=132 c100=5 c250=9 tc250=2890 strike=254 O->F4=76 cut1=None
+hallands  v639 Merch Trader(2)            W titanium_collected 1000 b50=3 corner=3 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=None c100=5 c250=7 tc250=2860 strike=None O->F4=48 cut1=None
+hallands  v639 Merch Trader(2)            W titanium_collected 1000 b50=3 corner=3 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=None c100=5 c250=7 tc250=2870 strike=None O->F4=48 cut1=None
+hallands  v639 The Flotte Experienc(6)    W titanium_collected 1000 b50=3 corner=3 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=None c100=5 c250=7 tc250=2810 strike=None O->F4=98 cut1=516
+heimaey   v606 meowsaurus(17)             W core_destroyed      220 b50=3 corner=2 lad=2/2 spk=3 sent=191 gun=None hti=18 hvo=136 c100=3 c250=7 tc250=1460 strike=191 O->F4=62 cut1=None
+heimaey   v633 Merch Trader(2)            W core_destroyed      169 b50=3 corner=2 lad=2/2 spk=3 sent=120 gun=None hti=18 hvo=72 c100=6 c250=8 tc250=1440 strike=134 O->F4=18 cut1=25
+heimaey   v637 O(1)(9)                    W core_destroyed      170 b50=2 corner=2 lad=2/2 spk=3 sent=145 gun=None hti=18 hvo=96 c100=4 c250=9 tc250=1420 strike=145 O->F4=25 cut1=None
+heimaey   v637 Coreflood(7)               W core_destroyed      165 b50=3 corner=2 lad=2/2 spk=3 sent=141 gun=None hti=18 hvo=86 c100=5 c250=9 tc250=1320 strike=141 O->F4=13 cut1=None
+heimaey   v637 Merch Trader(2)            W titanium_collected 1000 b50=2 corner=2 lad=2/2 spk=3 sent=227 gun=None hti=18 hvo=84 c100=4 c250=5 tc250=2070 strike=227 O->F4=19 cut1=26
+heimaey   v638 Cookie SE(5)               W core_destroyed      154 b50=3 corner=2 lad=2/2 spk=3 sent=128 gun=None hti=18 hvo=79 c100=5 c250=5 tc250=1180 strike=128 O->F4=31 cut1=138
+heimaey   v638 TF(4)                      W core_destroyed      251 b50=3 corner=2 lad=2/2 spk=3 sent=234 gun=None hti=18 hvo=90 c100=4 c250=9 tc250=2510 strike=234 O->F4=19 cut1=29
+heimaey   v638 AlphaDuck(8)               W core_destroyed      504 b50=3 corner=2 lad=2/2 spk=3 sent=487 gun=None hti=18 hvo=433 c100=4 c250=0 tc250=650 strike=487 O->F4=19 cut1=24
+heimaey   v638 O(1)(9)                    W core_destroyed      301 b50=4 corner=0 lad=2/2 spk=16 sent=282 gun=None hti=18 hvo=238 c100=3 c250=9 tc250=2550 strike=282 O->F4=25 cut1=None
+heimaey   v638 Pantheon(3)                L core_destroyed      862 b50=2 corner=2 lad=2/2 spk=3 sent=348 gun=None hti=18 hvo=105 c100=0 c250=0 tc250=400 strike=348 O->F4=21 cut1=26
+heimaey   v639 Torsko(12)                 W core_destroyed      228 b50=3 corner=2 lad=2/2 spk=3 sent=207 gun=None hti=18 hvo=155 c100=4 c250=11 tc250=2330 strike=207 O->F4=None cut1=None
+heimaey   v639 Merch Trader(2)            W titanium_collected 1000 b50=2 corner=2 lad=2/2 spk=3 sent=229 gun=None hti=18 hvo=84 c100=4 c250=5 tc250=2070 strike=229 O->F4=19 cut1=26
+heimaey   v639 Merch Trader(2)            L titanium_collected 1000 b50=2 corner=2 lad=2/2 spk=3 sent=229 gun=None hti=18 hvo=84 c100=4 c250=5 tc250=2070 strike=229 O->F4=19 cut1=26
+heimaey   v640 The Flotte Experienc(6)    W core_destroyed      222 b50=3 corner=2 lad=2/2 spk=3 sent=206 gun=None hti=18 hvo=144 c100=4 c250=11 tc250=2260 strike=206 O->F4=32 cut1=None
+heimaey   v640 Coreflood(7)               W core_destroyed      288 b50=3 corner=2 lad=2/2 spk=3 sent=221 gun=None hti=18 hvo=159 c100=1 c250=2 tc250=520 strike=221 O->F4=13 cut1=175
+heimaey   v640 TF(4)                      W titanium_collected 1000 b50=3 corner=2 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=None c100=4 c250=1 tc250=780 strike=None O->F4=19 cut1=30
+heimaey   v640 Merch Trader(2)            W core_destroyed      159 b50=3 corner=2 lad=2/2 spk=3 sent=121 gun=None hti=18 hvo=72 c100=6 c250=8 tc250=1310 strike=132 O->F4=18 cut1=25
+heimaey   v640 Pantheon(3)                L titanium_collected 1000 b50=2 corner=2 lad=2/2 spk=3 sent=None gun=None hti=18 hvo=93 c100=1 c250=0 tc250=410 strike=None O->F4=21 cut1=26
+heimaey   v642 The Flotte Experienc(6)    W core_destroyed      222 b50=3 corner=2 lad=2/2 spk=3 sent=206 gun=None hti=18 hvo=144 c100=4 c250=11 tc250=2260 strike=206 O->F4=32 cut1=None
+heimaey   v642 Cookie SE(5)               W core_destroyed      230 b50=3 corner=2 lad=2/2 spk=3 sent=213 gun=None hti=18 hvo=141 c100=4 c250=10 tc250=1690 strike=213 O->F4=29 cut1=51
+heimaey   v642 Coreflood(7)               W core_destroyed      288 b50=3 corner=2 lad=2/2 spk=3 sent=221 gun=None hti=18 hvo=159 c100=1 c250=2 tc250=520 strike=221 O->F4=13 cut1=175
+oresund   v633 Erebus(10)                 W titanium_collected 1000 b50=1 corner=0 lad=0/0 spk=None sent=None gun=None hti=11 hvo=999 c100=8 c250=8 tc250=4550 strike=None O->F4=None cut1=None
+oresund   v639 The Flotte Experienc(6)    W titanium_collected 1000 b50=1 corner=0 lad=0/0 spk=None sent=None gun=None hti=11 hvo=999 c100=8 c250=8 tc250=4550 strike=None O->F4=None cut1=None
+senja     v606 meowsaurus(17)             W core_destroyed      106 b50=2 corner=0 lad=1/2 spk=None sent=10 gun=None hti=15 hvo=36 c100=5 c250=5 tc250=600 strike=10 O->F4=None cut1=None
+senja     v633 Merch Trader(2)            L titanium_collected 1000 b50=3 corner=0 lad=1/2 spk=34 sent=11 gun=None hti=15 hvo=36 c100=5 c250=0 tc250=790 strike=11 O->F4=22 cut1=38
+tjorn     v633 Merch Trader(2)            L titanium_collected 1000 b50=4 corner=4 lad=2/2 spk=3 sent=None gun=None hti=13 hvo=None c100=0 c250=0 tc250=0 strike=None O->F4=18 cut1=33
+tjorn     v637 O(1)(9)                    L core_destroyed      414 b50=4 corner=4 lad=2/2 spk=3 sent=362 gun=None hti=13 hvo=41 c100=0 c250=2 tc250=440 strike=362 O->F4=64 cut1=64
+tjorn     v637 Coreflood(7)               L titanium_collected 1000 b50=3 corner=4 lad=2/2 spk=3 sent=None gun=None hti=36 hvo=None c100=0 c250=1 tc250=200 strike=None O->F4=5 cut1=24
+tjorn     v637 Merch Trader(2)            L titanium_collected 1000 b50=3 corner=4 lad=2/2 spk=3 sent=191 gun=None hti=13 hvo=52 c100=1 c250=3 tc250=290 strike=191 O->F4=18 cut1=33
+tjorn     v638 Cookie SE(5)               L titanium_collected 1000 b50=3 corner=4 lad=2/2 spk=3 sent=None gun=None hti=13 hvo=334 c100=1 c250=0 tc250=180 strike=None O->F4=18 cut1=26
+tjorn     v638 TF(4)                      W core_destroyed      433 b50=3 corner=4 lad=2/2 spk=3 sent=400 gun=None hti=14 hvo=356 c100=0 c250=1 tc250=230 strike=400 O->F4=12 cut1=21
+tjorn     v638 AlphaDuck(8)               L core_destroyed      266 b50=2 corner=4 lad=2/2 spk=3 sent=None gun=None hti=13 hvo=None c100=1 c250=0 tc250=170 strike=None O->F4=21 cut1=30
+tjorn     v638 O(1)(9)                    L core_destroyed      649 b50=4 corner=4 lad=2/2 spk=3 sent=None gun=None hti=13 hvo=41 c100=1 c250=1 tc250=660 strike=None O->F4=154 cut1=48
+tjorn     v638 Pantheon(3)                W titanium_collected 1000 b50=5 corner=0 lad=2/2 spk=14 sent=None gun=None hti=19 hvo=None c100=1 c250=1 tc250=460 strike=None O->F4=13 cut1=40
+tjorn     v639 Merch Trader(2)            L titanium_collected 1000 b50=3 corner=4 lad=2/2 spk=3 sent=218 gun=None hti=13 hvo=52 c100=1 c250=3 tc250=300 strike=218 O->F4=18 cut1=33
+tjorn     v639 The Flotte Experienc(6)    W core_destroyed      137 b50=3 corner=4 lad=2/2 spk=3 sent=98 gun=None hti=13 hvo=32 c100=2 c250=2 tc250=260 strike=98 O->F4=33 cut1=None
+tjorn     v640 The Flotte Experienc(6)    L core_destroyed       84 b50=3 corner=4 lad=1/2 spk=3 sent=None gun=None hti=13 hvo=None c100=0 c250=0 tc250=0 strike=None O->F4=26 cut1=33
+tjorn     v640 Coreflood(7)               W core_destroyed      198 b50=4 corner=4 lad=2/2 spk=3 sent=153 gun=None hti=13 hvo=89 c100=2 c250=3 tc250=370 strike=153 O->F4=11 cut1=182
+tjorn     v640 TF(4)                      W core_destroyed      790 b50=3 corner=4 lad=2/2 spk=3 sent=764 gun=None hti=13 hvo=701 c100=0 c250=1 tc250=200 strike=764 O->F4=14 cut1=22
+tjorn     v640 Merch Trader(2)            L titanium_collected 1000 b50=4 corner=4 lad=1/2 spk=3 sent=None gun=None hti=13 hvo=None c100=0 c250=0 tc250=0 strike=None O->F4=18 cut1=30
+tjorn     v640 Pantheon(3)                W titanium_collected 1000 b50=2 corner=4 lad=2/2 spk=3 sent=431 gun=None hti=13 hvo=183 c100=0 c250=1 tc250=290 strike=431 O->F4=15 cut1=26
+tjorn     v642 The Flotte Experienc(6)    L core_destroyed       73 b50=4 corner=4 lad=1/2 spk=3 sent=None gun=None hti=13 hvo=33 c100=0 c250=0 tc250=100 strike=None O->F4=38 cut1=54
+tjorn     v642 Cookie SE(5)               L titanium_collected 1000 b50=4 corner=4 lad=1/2 spk=3 sent=202 gun=None hti=157 hvo=89 c100=1 c250=2 tc250=230 strike=202 O->F4=19 cut1=43
+tjorn     v642 Coreflood(7)               W core_destroyed      182 b50=4 corner=4 lad=1/2 spk=3 sent=145 gun=None hti=13 hvo=49 c100=3 c250=2 tc250=380 strike=145 O->F4=38 cut1=178
+
+== map facts (from the decoded headers): size, core distance (Chebyshev, top-left tiles), ores ti/volt, F's nearest ti ore distances, nearest volt ore distances (one game per map)
+heimaey   size [26, 20] core_dist 18 ores {'ti': 20, 'volt': 8} near_ti(F) [4, 5, 6, 8] near_volt(F) [5, 6]
+dovre     size [31, 31] core_dist 25 ores {'ti': 14, 'volt': 8} near_ti(F) [2, 2, 8, 8] near_volt(F) [11, 11]
+tjorn     size [22, 18] core_dist 14 ores {'ti': 14, 'volt': 4} near_ti(F) [4, 9, 12, 12] near_volt(F) [5, 5]
+fano      size [16, 16] core_dist 8 ores {'ti': 6, 'volt': 8} near_ti(F) [4, 4, 6, 7] near_volt(F) [3, 3]
+hallands  size [31, 31] core_dist 27 ores {'ti': 14, 'volt': 8} near_ti(F) [7, 7, 7, 11] near_volt(F) [12, 13]
+oresund   size [30, 20] core_dist 22 ores {'ti': 16, 'volt': 12} near_ti(F) [5, 5, 5, 5] near_volt(F) [7, 7]
+senja     size [26, 26] core_dist 18 ores {'ti': 20, 'volt': 6} near_ti(F) [3, 4, 4, 4] near_volt(F) [3, 4]
+
+== LOSSES of g3 and g4, every game: map | ver | opp(rank) | cond rnd | F c100/c250 vs O | F tc250 vs O | F cut1 | O->F d4 | O strike
+heimaey   v495 The Flotte Experienc(6)    core_destroyed      296 c100 3/3 c250 5/9 tc250 1780/1690 cut1 196 O->F4 27 Ostrike 153
+senja     v495 Pantheon(3)                core_destroyed      509 c100 3/5 c250 3/9 tc250 1730/2930 cut1 114 O->F4 123 Ostrike 111
+senja     v495 Pantheon(3)                core_destroyed      345 c100 3/6 c250 3/10 tc250 1720/2800 cut1 114 O->F4 123 Ostrike 111
+tjorn     v495 The Flotte Experienc(6)    core_destroyed      145 c100 1/6 c250 0/7 tc250 130/920 cut1 85 O->F4 62 Ostrike 64
+tjorn     v495 Pantheon(3)                core_destroyed      701 c100 1/0 c250 0/1 tc250 400/310 cut1 50 O->F4 14 Ostrike 628
+tjorn     v495 Pantheon(3)                core_destroyed      873 c100 0/0 c250 0/0 tc250 10/20 cut1 50 O->F4 14 Ostrike 745
+fano      v496 Coreflood(7)               core_destroyed      140 c100 3/5 c250 0/3 tc250 340/300 cut1 103 O->F4 7 Ostrike 105
+senja     v496 Coreflood(7)               core_destroyed       81 c100 0/5 c250 0/5 tc250 0/390 cut1 None O->F4 None Ostrike 16
+dovre     v498 Pantheon(3)                titanium_collected 1000 c100 2/2 c250 2/2 tc250 1170/1210 cut1 51 O->F4 43 Ostrike None
+dovre     v498 TF(4)                      titanium_collected 1000 c100 2/3 c250 2/6 tc250 1190/2480 cut1 94 O->F4 53 Ostrike None
+heimaey   v498 Pantheon(3)                core_destroyed      442 c100 0/2 c250 0/6 tc250 150/1120 cut1 28 O->F4 17 Ostrike 150
+heimaey   v498 Pantheon(3)                core_destroyed      772 c100 0/1 c250 3/4 tc250 440/580 cut1 28 O->F4 17 Ostrike 444
+tjorn     v498 TF(4)                      titanium_collected 1000 c100 1/2 c250 1/7 tc250 0/1050 cut1 21 O->F4 12 Ostrike 77
+senja     v500 Pantheon(3)                core_destroyed      449 c100 2/4 c250 0/4 tc250 540/1400 cut1 72 O->F4 68 Ostrike 197
+tjorn     v500 Pantheon(3)                titanium_collected 1000 c100 0/0 c250 1/0 tc250 270/0 cut1 52 O->F4 14 Ostrike None
+dovre     v501 Merch Trader(2)            titanium_collected 1000 c100 2/5 c250 2/2 tc250 1060/2630 cut1 38 O->F4 28 Ostrike None
+dovre     v502 TF(4)                      titanium_collected 1000 c100 3/5 c250 2/4 tc250 1310/2360 cut1 136 O->F4 63 Ostrike None
+fano      v502 Merch Trader(2)            titanium_collected 1000 c100 0/3 c250 0/3 tc250 150/1410 cut1 20 O->F4 6 Ostrike 649
+heimaey   v502 TF(4)                      core_destroyed      570 c100 0/1 c250 0/1 tc250 10/560 cut1 36 O->F4 24 Ostrike 325
+heimaey   v502 AlphaDuck(8)               titanium_collected 1000 c100 0/4 c250 0/10 tc250 180/2270 cut1 71 O->F4 78 Ostrike 203
+heimaey   v502 Pantheon(3)                core_destroyed      440 c100 0/0 c250 0/1 tc250 30/60 cut1 29 O->F4 22 Ostrike 315
+tjorn     v502 Merch Trader(2)            titanium_collected 1000 c100 0/4 c250 0/6 tc250 0/1810 cut1 25 O->F4 17 Ostrike 925
+tjorn     v502 TF(4)                      core_destroyed      502 c100 1/3 c250 1/6 tc250 0/1000 cut1 21 O->F4 12 Ostrike 73
+tjorn     v502 AlphaDuck(8)               core_destroyed      439 c100 1/3 c250 0/6 tc250 270/1900 cut1 29 O->F4 21 Ostrike 376
+tjorn     v502 Pantheon(3)                core_destroyed      782 c100 1/0 c250 2/3 tc250 340/240 cut1 98 O->F4 14 Ostrike 495
+tjorn     v504 Cookie SE(5)               titanium_collected 1000 c100 0/3 c250 0/6 tc250 70/810 cut1 88 O->F4 55 Ostrike 217
+fano      v508 TF(4)                      core_destroyed      195 c100 0/1 c250 0/5 tc250 140/740 cut1 23 O->F4 11 Ostrike 159
+fano      v508 Merch Trader(2)            titanium_collected 1000 c100 3/2 c250 0/2 tc250 600/980 cut1 54 O->F4 7 Ostrike 660
+fano      v508 Pantheon(3)                titanium_collected 1000 c100 2/2 c250 0/2 tc250 790/1080 cut1 63 O->F4 5 Ostrike 605
+fano      v508 TF(4)                      core_destroyed      231 c100 0/1 c250 0/5 tc250 370/800 cut1 23 O->F4 11 Ostrike 199
+hallands  v508 TF(4)                      titanium_collected 1000 c100 0/4 c250 0/7 tc250 210/2570 cut1 62 O->F4 131 Ostrike None
+hallands  v508 Pantheon(3)                titanium_collected 1000 c100 0/1 c250 0/5 tc250 100/1040 cut1 52 O->F4 45 Ostrike None
+heimaey   v508 Merch Trader(2)            core_destroyed      327 c100 1/1 c250 5/10 tc250 770/1730 cut1 27 O->F4 20 Ostrike 290
+heimaey   v508 Pantheon(3)                core_destroyed      402 c100 1/1 c250 1/8 tc250 400/1300 cut1 28 O->F4 17 Ostrike 323
+heimaey   v508 TF(4)                      core_destroyed      336 c100 0/1 c250 0/2 tc250 0/60 cut1 29 O->F4 22 Ostrike 117
+tjorn     v508 Merch Trader(2)            titanium_collected 1000 c100 0/3 c250 0/7 tc250 0/1940 cut1 32 O->F4 17 Ostrike None
+senja     v633 Merch Trader(2)            titanium_collected 1000 c100 5/5 c250 0/10 tc250 790/2880 cut1 38 O->F4 22 Ostrike None
+tjorn     v633 Merch Trader(2)            titanium_collected 1000 c100 0/5 c250 0/6 tc250 0/1500 cut1 33 O->F4 18 Ostrike None
+dovre     v637 Merch Trader(2)            titanium_collected 1000 c100 2/3 c250 1/4 tc250 790/1800 cut1 38 O->F4 28 Ostrike None
+tjorn     v637 Coreflood(7)               titanium_collected 1000 c100 0/3 c250 1/6 tc250 200/1310 cut1 24 O->F4 5 Ostrike 8
+tjorn     v637 O(1)(9)                    core_destroyed      414 c100 0/2 c250 2/2 tc250 440/570 cut1 64 O->F4 64 Ostrike 67
+tjorn     v637 Merch Trader(2)            titanium_collected 1000 c100 1/5 c250 3/6 tc250 290/2170 cut1 33 O->F4 18 Ostrike None
+dovre     v638 Pantheon(3)                titanium_collected 1000 c100 4/3 c250 2/4 tc250 1470/1820 cut1 128 O->F4 41 Ostrike None
+dovre     v638 TF(4)                      titanium_collected 1000 c100 2/3 c250 2/3 tc250 1190/1690 cut1 51 O->F4 81 Ostrike None
+dovre     v638 Cookie SE(5)               titanium_collected 1000 c100 3/6 c250 2/8 tc250 1270/2270 cut1 83 O->F4 137 Ostrike None
+heimaey   v638 Pantheon(3)                core_destroyed      862 c100 0/1 c250 0/1 tc250 400/580 cut1 26 O->F4 21 Ostrike 750
+tjorn     v638 O(1)(9)                    core_destroyed      649 c100 1/2 c250 1/2 tc250 660/570 cut1 48 O->F4 154 Ostrike 152
+tjorn     v638 AlphaDuck(8)               core_destroyed      266 c100 1/3 c250 0/8 tc250 170/2160 cut1 30 O->F4 21 Ostrike 195
+tjorn     v638 Cookie SE(5)               titanium_collected 1000 c100 1/7 c250 0/8 tc250 180/2150 cut1 26 O->F4 18 Ostrike None
+dovre     v639 Merch Trader(2)            titanium_collected 1000 c100 2/3 c250 1/4 tc250 790/1800 cut1 38 O->F4 28 Ostrike None
+heimaey   v639 Merch Trader(2)            titanium_collected 1000 c100 4/4 c250 5/9 tc250 2070/2340 cut1 26 O->F4 19 Ostrike None
+tjorn     v639 Merch Trader(2)            titanium_collected 1000 c100 1/5 c250 3/6 tc250 300/2150 cut1 33 O->F4 18 Ostrike None
+heimaey   v640 Pantheon(3)                titanium_collected 1000 c100 1/1 c250 0/1 tc250 410/580 cut1 26 O->F4 21 Ostrike 421
+tjorn     v640 Merch Trader(2)            titanium_collected 1000 c100 0/2 c250 0/7 tc250 0/1580 cut1 30 O->F4 18 Ostrike None
+tjorn     v640 The Flotte Experienc(6)    core_destroyed       84 c100 0/4 c250 0/4 tc250 0/230 cut1 33 O->F4 26 Ostrike 29
+tjorn     v642 The Flotte Experienc(6)    core_destroyed       73 c100 0/4 c250 0/4 tc250 100/150 cut1 54 O->F4 38 Ostrike 41
+tjorn     v642 Cookie SE(5)               titanium_collected 1000 c100 1/2 c250 2/5 tc250 230/1400 cut1 43 O->F4 19 Ostrike None
+

@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-22",
+  "what": "Focus read of the #1 team EMPEROR Tung (team id 8b5932b1-007f-483e-94e8-a2692f4b8207): layer 0 over every non-refused game, pre-registered selection, six deep reads, dossier.",
+  "rules_kept": ["refusal (lofoten/samso/inari, sealed, holdout.Holdout.why, graphfeat.refuse_holdout) for both team ids before any decode", "ops/cache/match_info not read", "no server call", "at most 2 worker processes", "bots/ not edited", "replays not committed"],
+  "commands": [
+    "python3 -I experiments/focus-emperor/2026-11-22/layer0.py > experiments/focus-emperor/2026-11-22/layer0_run.txt",
+    "git commit a1e722a: selection.md + select.py (rule written before any game was read)",
+    "python3 -I experiments/focus-emperor/2026-11-22/select.py > experiments/focus-emperor/2026-11-22/selection.txt",
+    "python3 -I experiments/focus-emperor/2026-11-22/layer0_tables.py > experiments/focus-emperor/2026-11-22/layer0_tables.txt",
+    "python3 -I experiments/focus-emperor/2026-11-22/layer0_extra.py > experiments/focus-emperor/2026-11-22/layer0_extra.txt",
+    "python3 -I experiments/focus-emperor/2026-11-22/deep.py > experiments/focus-emperor/2026-11-22/deep_run.txt",
+    "python3 -I experiments/focus-emperor/2026-11-22/posture.py > experiments/focus-emperor/2026-11-22/posture.txt",
+    "tools/replay/render.py x7 (render.txt)",
+    "python3 -I experiments/focus-emperor/2026-11-22/checks.py > experiments/focus-emperor/2026-11-22/checks.txt"
+  ],
+  "failed_commands": 0,
+  "note": "One extra decode before layer0.py: a timing test on 746d1c50 game 1 (hallands, already read and refusal-checked in experiments/deep-reads/2026-11-22/wer-dissect/read_wer.txt); nothing from it is used."
+}
