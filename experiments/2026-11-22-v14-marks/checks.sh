@@ -20,6 +20,12 @@ if [ $part = k ] || [ $part = all ]; then
   RG_KEEP=$S/k python3 -I $L/rungames.py $E/k.jsonl $B/main.py,bots/_probe/spike_raider.py,hallands,1 $B/main_armC.py,bots/_probe/spike_raider.py,senja,1 $B/main_armC.py,bots/v4d/c_report.py,hallands,1 $B/main.py,bots/v4d/c_report.py,tjorn,1 > $E/k.txt
   python3 -I $E/capture.py $S/k > $E/capture.txt
 fi
+if [ $part = u ] || [ $part = all ]; then
+  # CPU alone (one game at a time): marked entry and its reference on the same games, max unit-turn time of the v14 seat
+  (for a in ref_A main ref_C main_armC; do for m in hallands dovre bank/b076_rot_32x24; do for opp in bots/v4d/c_report.py bots/_probe/spike_raider.py; do
+    RG_JOBS=1 python3 -I $L/rungames.py /tmp/cpu_$$.jsonl $B/$a.py,$opp,$m,1 $opp,$B/$a.py,$m,1
+  done; done; done) > $E/cpu_solo.txt
+fi
 if [ $part = c ] || [ $part = all ]; then
   python3 -I tools/upload_lint.py bots/v14 > $E/lint.txt
 fi
