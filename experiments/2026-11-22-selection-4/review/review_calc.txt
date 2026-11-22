@@ -1,0 +1,58 @@
+rows: calc4 252, calc4b 252, joined 252
+
+R1 (00) condition (na) at the first placement: A >= ammo_need(n, 0) = 280 for every n, and stock >= 140 means A >= 280
+   snapshots (r0, r2, r3) with A < 280 although stock >= 140: 0
+
+R2 won games with r2: how long the blow would have been pulled forward, what the actual blow met
+   won with r2 72 | wait2 >= 14: 67, >= 6: 72, < 6: 0 | phase at r2 GO 53 PREP 19
+   at-risk 67, of them with a blow row 66, killed 65
+   actual blow saw enemy core heals: 50 of 66 | h_eff >= 0.5: 39, >= 1: 30, >= 2: 20 | h_max >= 2: 36, >= 4: 20
+   A(r2) < ammo_need(n_aff, 1) (one healer stops it): 59 of 67 at-risk; and the actual blow saw heals: 44
+   A at r2 in at-risk games: median 280; A0 at the actual first core shot: median 850.0; n_first median 3.0
+   enemy ammo at r2 >= 10 (can fire a sentinel at once) in at-risk won games: 2 of 67
+   by opponent: 5m 25, Big O 11, Leviathan 20, Lorem Ipsum 10, The Flotte Experience 1
+   by version: v10 8, v11 12, v4d 47
+   5m + Leviathan at-risk won games 45; of all 5m + Leviathan wins 68
+
+R3 lost games, no PLACE, with r2 (P9's 27): phase at r2, rounds r2 -> end, enemy ammo, our A
+   27 | phase GO 16 PREP 11 | r2 -> end median 137 (min 24) | enemy ammo >= 10 at r2: 20 | A at r2 median 292 | n_aff at r2 {2: 24, 3: 3}
+   r2 -> end < 28 rounds (T(2,0) = 27.8 does not fit before the end): 4
+   by opponent: 5m 1, Big O 5, Lorem Ipsum 3, Pantheon 7, The Flotte Experience 11
+   by map: fano 7, hallands 1, heimaey 7, senja 10, tjorn 2
+   by version: v10 4, v11 3, v4d 20
+
+R4 the regime nstar creates (small n and small ammo) in the historical blows
+   n_first <= 2 and A0 < 400              blow games   9 killed   4 | weak4 8 killed 4
+   n_first <= 2 and A0 < 400 and H > 0    blow games   5 killed   1 | weak4 4 killed 1
+   max shooters n <= 2                    blow games   5 killed   2 | weak4 1 killed 0
+   max shooters n <= 2 and A0 < 400       blow games   1 killed   0 | weak4 1 killed 0
+   A0 < 400 and H > 0                     blow games  16 killed  10 | weak4 6 killed 2
+
+R5 map dependence of the section-8 baselines (weak4 games with r2; blow kill rate per map)
+   dovre     weak4 games  28, with r2  0 (0.00), r2 games won  0 | blow games  11 killed   8 | all games won 10/42
+   fano      weak4 games  28, with r2 10 (0.36), r2 games won  3 | blow games  15 killed  14 | all games won 14/42
+   hallands  weak4 games  28, with r2  4 (0.14), r2 games won  2 | blow games  18 killed  15 | all games won 15/42
+   heimaey   weak4 games  28, with r2 11 (0.39), r2 games won  4 | blow games  19 killed  18 | all games won 19/42
+   senja     weak4 games  28, with r2 26 (0.93), r2 games won 12 | blow games  27 killed  25 | all games won 26/42
+   tjorn     weak4 games  28, with r2  5 (0.18), r2 games won  1 | blow games  16 killed  14 | all games won 14/42
+   weak4 r2 games by opponent: Pantheon 9/0 won, The Flotte Experience 15/1 won, Lorem Ipsum 16/10 won, Big O 16/11 won
+   weak4 r2 games by version: v4d 41/16 won, v10 8/3 won, v11 7/3 won
+
+R6 power of the section-8 rows (exact binomial, n = 6)
+   result 2 (hit >= 5, miss <= 1) at true p 0.393: P(hit) 0.038 P(miss) 0.244 P(undecided) 0.718
+   result 2 (hit >= 5, miss <= 1) at true p 0.500: P(hit) 0.109 P(miss) 0.109 P(undecided) 0.781
+   result 2 (hit >= 5, miss <= 1) at true p 0.600: P(hit) 0.233 P(miss) 0.041 P(undecided) 0.726
+   result 2 (hit >= 5, miss <= 1) at true p 0.700: P(hit) 0.420 P(miss) 0.011 P(undecided) 0.569
+   result 2 (hit >= 5, miss <= 1) at true p 0.800: P(hit) 0.655 P(miss) 0.002 P(undecided) 0.343
+   guard (flag <= 3, weak flag 4) at true p 0.928: P(flag) 0.006 P(weak flag) 0.058 P(pass 5-6) 0.936
+   guard (flag <= 3, weak flag 4) at true p 0.850: P(flag) 0.047 P(weak flag) 0.176 P(pass 5-6) 0.776
+   guard (flag <= 3, weak flag 4) at true p 0.750: P(flag) 0.169 P(weak flag) 0.297 P(pass 5-6) 0.534
+   guard (flag <= 3, weak flag 4) at true p 0.600: P(flag) 0.456 P(weak flag) 0.311 P(pass 5-6) 0.233
+   guard as currently defined has P(flag) = 0.05 only when p <= 0.84
+   ring.corners (hit >= 3, miss <= 1, spikes as independent) at p 0.075: P(hit) 0.007 P(miss) 0.931
+   ring.corners (hit >= 3, miss <= 1, spikes as independent) at p 0.300: P(hit) 0.256 P(miss) 0.420
+   ring.corners (hit >= 3, miss <= 1, spikes as independent) at p 0.500: P(hit) 0.656 P(miss) 0.109
+   ring.corners (hit >= 3, miss <= 1, spikes as independent) at p 0.700: P(hit) 0.930 P(miss) 0.011
+   weak4 games needed to collect 6 with r2 at the pooled rate 56/168: about 18
+
+EXIT lines: none
