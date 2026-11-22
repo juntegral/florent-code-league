@@ -45,7 +45,9 @@ launcher/spike 10%, builder/gunner/sentinel 20%); spike cost = floor(20 x scale)
     tiles are printed apart (13.2 G4: allowed). Result (13.2 G5): the ring closed = at some round after the first barrier
     none of our 8 entrance tiles is empty or holds a conveyor/harvester/splitter of ours.
  D1 line.duel2 behaviour (7): the builders' events "ld duel spike (x, y) on (tx, ty)" (linedef.duel). n_e at placement
-    (live enemy spikes on our spike's 8 neighbours), heals of ours on our spike in the 13 rounds after, whether a second
+    (live enemy spikes on our spike's 8 neighbours placed before that round; an enemy spike placed in the same round is
+    counted apart: linedef checks the tiles it sees right before the build, so one placed later in the round cannot be
+    seen; added after the first scene reading found two such), heals of ours on our spike in the 13 rounds after, whether a second
     duel spike of ours went beside the same enemy spike. Refuters: n_e >= 2; a second duel spike on one target. Result:
     pairs with an enemy spike not healed in 14 rounds: gone within 14 rounds with our spike standing.
  S  safety over all rows: non-zero exits, caught errors (report lines), stdout tracebacks, timed-out turns, max exec."""
@@ -385,7 +387,8 @@ def d1(G, L, us, them):
         g = (n[0], n[1])
         t = (n[2], n[3])
         seen[t] += 1
-        n_e = sum(1 for s in esp if lr.alive(s, r) and lr.cheb1((s["x"], s["y"]), g))
+        n_e = sum(1 for s in esp if lr.alive(s, r) and s["born"] < r and lr.cheb1((s["x"], s["y"]), g))
+        same = sum(1 for s in esp if s["born"] == r and lr.cheb1((s["x"], s["y"]), g) and (s["x"], s["y"]) != t)
         oh = sum(1 for h in G["heals"] if h[2] == us and (h[3], h[4]) == g and r < h[0] <= r + 13)
         es = [s for s in esp if (s["x"], s["y"]) == t and lr.alive(s, r)]
         eh = gone = None
@@ -398,7 +401,7 @@ def d1(G, L, us, them):
                     and e["born"] == r]
             if mine:
                 ours_stand = mine[0]["died"] is None or mine[0]["died"] - r > 14
-        out.append({"r": r, "ours": g, "enemy": t, "n_e": n_e, "our_heals13": oh, "enemy_heals14": eh, "gone": gone,
+        out.append({"r": r, "ours": g, "enemy": t, "n_e": n_e, "same_round": same, "our_heals13": oh, "enemy_heals14": eh, "gone": gone,
                     "ours_stand14": ours_stand, "again": seen[t] > 1})
     return out
 
@@ -497,6 +500,7 @@ def main():
         dd = d1(G, L, us, them)
         X["d1_spikes"] += len(dd)
         X["d1_ne2"] += sum(1 for d in dd if d["n_e"] >= 2)
+        X["d1_enemy_spike_same_round"] += sum(1 for d in dd if d["same_round"])
         X["d1_again"] += sum(1 for d in dd if d["again"])
         X["d1_heals3"] += sum(1 for d in dd if d["our_heals13"] >= 3)
         un = [d for d in dd if d["enemy_heals14"] == 0]

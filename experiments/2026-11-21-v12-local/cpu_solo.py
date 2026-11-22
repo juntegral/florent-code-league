@@ -93,6 +93,11 @@ def main():
             for spec in ((a, opp, mp, 1), (opp, a, mp, 1)):
                 if spec not in pick:
                     pick.append(spec)
+    # the one timed-out turn of the scene grids (s_addon_r1.jsonl, both seats slow at once: 11778 / 8941 us) rerun alone
+    for spec in (("bots/v12/c_report_hold2.py", "bots/_probe/spike_raider.py", "lofoten", 1),
+                 ("bots/v12/c_report.py", "bots/_probe/spike_raider.py", "lofoten", 1)):
+        if spec not in pick:
+            pick.insert(0, spec)
     with tempfile.TemporaryDirectory() as tmp:
         for a, b, mp, seed in pick:
             if mp.split("/")[-1] in SEALED:

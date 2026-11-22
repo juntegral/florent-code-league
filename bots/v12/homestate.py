@@ -128,6 +128,7 @@ class HomeState:
         self.duel2 = bool(hc["duel2"])
         self.duel_seen = {}
         self.duel_done = set()
+        self.duel_alerted = set()    # every tile ever named in a duel alert (a refusal may come when it no longer is one)
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -139,7 +140,7 @@ class HomeState:
             return
         if status == comms.R_THREAT_REFUSE:
             self.refused.setdefault((x, y), set()).add(sender)
-            if self.duel2 and (x, y) in self.espikes and (x, y) not in self.duel_done:
+            if self.duel2 and (x, y) in self.duel_alerted and (x, y) not in self.duel_done:
                 # line.duel2 (5.4 item 3, "one duel per enemy spike and game"): any refusal of a duel alert ends that
                 # target for the game. Added after the scene games: a second builder re-dueled an enemy spike whose first
                 # duel spike was lost out of the core's sight (experiments/2026-11-21-v12-local/scene.txt, "AGAIN")
@@ -409,6 +410,8 @@ class HomeState:
             for s in self.espikes:
                 if s in self.duel_done:
                     continue
+                if self.duel2:
+                    self.duel_alerted.add(s)
                 w = max([self.weight(core, t, mine_at) for t in mine_at if cheb1(s, t)] or [1.0])
                 al.append((-w, s, "duel", 1))
         if self.ring_on and self.ring_trig and self.free_entr:
