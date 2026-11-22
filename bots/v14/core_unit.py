@@ -97,6 +97,14 @@ class CoreUnit:
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
         self.raid_block = False   # the raider died: no raider again until a closed ore reopens (13.2 O2)
         self.raid_block_at = 0
+        # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): claim.contest, posture.split, gate.ahead
+        self.contest_on = bool(cfg["claim"]["contest"])
+        self.contest = None       # (x, y) of the contested ore named now (entry "contest" 1), None: none
+        self.contest_lock = False # the named ore was claimed: no other ore is named this game (one a game, 6.1 / O3)
+        self.contest_key = None   # what contest_pick last ran on (it runs again only when this changes)
+        self.split = bool(cfg["posture"]["split"])
+        self.near = None          # posture.split: 1 near, 0 far, fixed at round 0 (posture_class)
+        self.ahead_on = bool(cfg["gate"]["ahead"])
         self.script = None
         self.sched = None
         self.sched_on = False
@@ -141,11 +149,132 @@ class CoreUnit:
         return True
 
     def key(self, e):
+        if e.get("contest") == 1:
+            return (-1, 0)          # claim.contest: the named contested ore goes before Voltium (5.3)
+        return self.key0(e)
+
+    def key0(self, e):
         if "order" in e:
             return (0, e["order"])
         if self.cfg["volt"]["first"]:
             return (0 if e["kind"] == 1 else 1, self.dist_to_core(e["x"], e["y"]))
         return (e["kind"], self.dist_to_core(e["x"], e["y"]))
+
+    # ---- v14 (docs/selection-argument-7.md 5.3, 13.2 O3, O11)
+    def ring_gap(self, ex, ey):
+        """Manhattan gap between the 4x4 rings round my core block and round the one at (ex, ey): the start-time proxy
+        (walls are not known yet) of D, the 4-neighbour walk between the two core rings of the argument 7 counts."""
+        return max(0, abs(ex - self.cx) - 3) + max(0, abs(ey - self.cy) - 3)
+
+    def posture_class(self, r):
+        """posture.split (13.2 O11): fixed once, in the core's first turn, from what it knows then: its own core, the map
+        size and the symmetry candidates its round-0 sight left (MapMem.sense). Near when every enemy core position still
+        possible lies within near_d of mine (ring gap); with none known, or the candidates disagreeing, far (the class
+        that changes fewer parts)."""
+        mem = self.mem
+        if mem.enemy_core is not None:
+            cs = [mem.enemy_core]
+        else:
+            cs = [mem.core_partner_xy(c, self.cx, self.cy) for c in mem.cands]
+        gaps = sorted(set(self.ring_gap(x, y) for x, y in cs))
+        nd = self.cfg["posture"]["near_d"]
+        self.near = 1 if gaps and max(gaps) <= nd else 0
+        self.stats["posture_near"] = self.near
+        self.stats["posture_gap"] = gaps[-1] if gaps else -1
+        if self.cfg["debug"]["log"]:
+            print("V3CLOG r=%d posture class=%s gaps=%s cands=%s core=(%d,%d) W=%d H=%d" % (
+                r, "near" if self.near else "far", gaps, list(mem.cands), self.cx, self.cy, self.W, self.H),
+                file=sys.stderr)
+
+    def contest_pick(self, r):
+        """claim.contest (5.3 as amended in 13.2 O3). The contested ores are the own-half titanium ores (Manhattan to my
+        core block < to theirs) the enemy reaches before my harvester stands there with claim.first on: the enemy's
+        builder, out at round 1, blocks the ore at 1 + d_e + 1 (walk to it, one action, R-BLD-01; one tile a round,
+        doc:1366); mine stands at start + d_u + 1, where start comes from my builders taking the board in its v14 order
+        without this switch (key0): n_open builders free from rounds 1..n_open (spawn_gap 1), an ore within 2 of one
+        already taken waits for that builder (assign's rule), and a task with claim.first lasts d_u + 1 rounds next to the
+        core or 3 d_u + 1 otherwise (harvester at m + 2, last conveyor at 3m + 4, m = d_u - 1: 13.2 O12 item 2, a model);
+        no task starts before its ore was known. Of the contested ores still open the one nearest to me is named (ties:
+        the smaller d_e, then y, then x); one a game: once it is claimed none other is named. Walls and launchers are not
+        modelled (Manhattan, 6.1). Off on economy maps, scripted maps, far maps with posture.split, and while the enemy
+        core is neither seen nor fixed by the symmetry."""
+        if self.contest_lock or self.eco or self.script is not None:
+            return
+        if self.split and self.near != 1:
+            return
+        mem = self.mem
+        en = mem.enemy_core
+        if en is None and len(mem.cands) == 1:
+            en = mem.core_partner_xy(mem.cands[0], self.cx, self.cy)
+        cur = self.ores.get(self.contest) if self.contest is not None else None
+        if cur is not None and (cur["state"] != comms.ST_OPEN or cur.get("contest") != 1):
+            if cur.get("contest") == 1:
+                cur["contest"] = 0
+            self.contest = None
+        nopen = sum(1 for e in self.ores.values() if e["state"] == comms.ST_OPEN)
+        ck = (len(self.ores), nopen, en)
+        if ck == self.contest_key:
+            return
+        self.contest_key = ck
+        if en is None:
+            return
+        ex, ey = en
+
+        def d_e(x, y):
+            return max(ex - x, 0, x - (ex + 1)) + max(ey - y, 0, y - (ey + 1))
+
+        va = self.volt_allowed()
+        seq = sorted((e for e in self.ores.values() if e["kind"] == 0 or (e["x"], e["y"]) in va), key=self.key0)
+        free = [k + 1 for k in range(max(1, self.n_open))]
+        done = {}
+        best = None
+        bk = None
+        for e in seq:
+            p = (e["x"], e["y"])
+            du = self.dist_to_core(p[0], p[1])
+            adj = [q for q in done if abs(q[0] - p[0]) + abs(q[1] - p[1]) <= 2]
+            if adj:
+                q = max(adj, key=lambda q: done[q][1])
+                w = done[q][0]
+                start = max(free[w], done[q][1])
+            else:
+                w = min(range(len(free)), key=lambda k: free[k])
+                start = free[w]
+            start = max(start, e.get("seen", 0))
+            fin = start + (du + 1 if du <= 1 else 3 * du + 1)
+            free[w] = fin
+            done[p] = (w, fin)
+            de = d_e(p[0], p[1])
+            if e["kind"] == 0 and e["state"] == comms.ST_OPEN and e.get("contest", 0) != 2 and du < de and \
+                    de + 2 <= start + du + 1:
+                k = (du, de, p[1], p[0])
+                if bk is None or k < bk:
+                    best = e
+                    bk = k
+        if best is None:
+            if self.contest is not None:
+                self.ores[self.contest]["contest"] = 0
+                self.contest = None
+            return
+        p = (best["x"], best["y"])
+        if p != self.contest:
+            if self.contest is not None and self.contest in self.ores:
+                self.ores[self.contest]["contest"] = 0
+            best["contest"] = 1
+            self.contest = p
+            self.stats["contest_named"] = self.stats.get("contest_named", 0) + 1
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d contest named ore=(%d,%d) du=%d de=%d enemy=(%d,%d)" % (
+                    r, p[0], p[1], bk[0], bk[1], ex, ey), file=sys.stderr)
+
+    def econ_ahead(self):
+        """gate.ahead (13.2 O11, I7 H6): my titanium inflow measured at the core's entrances (rate) is above 2.5 a round
+        (one harvester's output, R-HAR-02, doc:1219) for each enemy harvester known: the most any builder reported in its
+        heartbeat, or the core's own sight, whichever is larger (a lower bound of theirs)."""
+        n = len(self.mem.eharv)
+        for w in self.workers.values():
+            n = max(n, w.get("eh", 0))
+        return self.rate > 2.5 * n, n
 
     def volt_allowed(self):
         """Voltium ores that may be worked: the volt.harvesters nearest to my core, less those already done."""
@@ -175,6 +304,8 @@ class CoreUnit:
             self.skipped.add((x, y))
             return
         self.ores[(x, y)] = {"x": x, "y": y, "kind": kind, "state": comms.ST_OPEN, "asg": comms.ASG_NONE, "since": 0}
+        if self.contest_on:
+            self.ores[(x, y)]["seen"] = self.r      # claim.contest's timing model: no task on it before it was known
 
     def expand_sym(self, ct):
         if not self.cfg["econ"]["claim_enemy_side"] or self.eco:
@@ -314,6 +445,8 @@ class CoreUnit:
                         w["idle"] = r
                 elif typ == comms.R_HB:
                     w["idle"] = -1
+                if self.ahead_on and (typ == comms.R_IDLE or typ == comms.R_HB):
+                    w["eh"] = comms.unpack_hb_eharv(stamp)     # gate.ahead: enemy harvesters that builder knows
                 if self.hs.on and (typ == comms.R_IDLE or typ == comms.R_HB):
                     w["pos"] = (x, y)           # a heartbeat carries the sender's position (builder.send_report)
             if typ == comms.R_TI:
@@ -338,6 +471,18 @@ class CoreUnit:
                     del self.av_closed[(x, y)]
                 if typ == comms.R_DONE and (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                     self.volt_done.add((x, y))
+                e = self.ores.get((x, y))
+                if self.contest_on and typ == comms.R_DONE and e is not None and e.get("contest") == 1:
+                    # claim.contest (13.2 O3): my harvester stands on the contested ore; reopen it once for its chain,
+                    # now an ordinary entry (key0 order, the adjacent-ore wait applies again); its next R_DONE closes it
+                    e["contest"] = 2
+                    e["state"] = comms.ST_OPEN
+                    e["asg"] = comms.ASG_NONE
+                    self.contest = None
+                    self.stats["contest_reopened"] = self.stats.get("contest_reopened", 0) + 1
+                    if self.cfg["debug"]["log"]:
+                        print("V3CLOG r=%d contest reopen ore=(%d,%d)" % (r, x, y), file=sys.stderr)
+                    continue
                 self.close(x, y)
                 if typ == comms.R_BLOCKED:
                     self.ore_entr.pop((x, y), None)
@@ -573,7 +718,8 @@ class CoreUnit:
             if not free:
                 break
             # an ore next to one another worker is on waits: the same worker can chain both (no parallel lines)
-            if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed):
+            # (claim.contest: not the named contested ore, 5.3 / O3)
+            if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1:
                 continue
             if rsv:
                 ok, c = self.ore_ok(ct, e, spent)
@@ -594,6 +740,11 @@ class CoreUnit:
             e["state"] = comms.ST_CLAIMED
             e["asg"] = best
             e["since"] = r
+            if e.get("contest") == 1 and not self.contest_lock:
+                self.contest_lock = True
+                self.stats["contest_claimed"] = self.stats.get("contest_claimed", 0) + 1
+                if self.cfg["debug"]["log"]:
+                    print("V3CLOG r=%d contest claimed ore=(%d,%d) by=%d" % (r, e["x"], e["y"], best), file=sys.stderr)
             self.last_ore[best] = (e["x"], e["y"])
             claimed.append((e["x"], e["y"]))
             self.workers[best]["idle"] = -1
@@ -819,8 +970,9 @@ class CoreUnit:
                                                      self.strike.phase,
                                                      self.n_max, hurt, 1, 1 if self.script is not None else 0)
                        | self.hs.head_bits())
+        pv = comms.pack_posture(1, self.near) if (self.split and self.near is not None) else 0
         ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, self.tx, self.ty, self.tvalid,
-                                                       self.tkind))
+                                                       self.tkind) | pv)
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
         opens = sorted([e for e in self.ores.values() if e["state"] == comms.ST_OPEN], key=self.key)
         closed = [e for e in self.ores.values() if e["state"] == comms.ST_CLOSED]
@@ -834,8 +986,14 @@ class CoreUnit:
             ct.write_store(comms.S_BOARD + s, vals[s] & comms.M32)
         tb = 1 if r >= self.cfg["late"]["tiebreak_harvesters_at"] else 0
         late = 1 if (not self.eco and r >= self.cfg["late"]["pulse_from"]) else 0
+        cv = 0
+        if self.contest_on and self.contest is not None:
+            for k, e in enumerate(sel):
+                if (e["x"], e["y"]) == self.contest and e.get("contest") == 1:
+                    cv = comms.pack_contest(k, 1)       # claim.contest: the board position of the contested ore
+                    break
         ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb)
-                       | ((1 << 26) if self.sched_on else 0))
+                       | ((1 << 26) if self.sched_on else 0) | cv)
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         if self.avoid or self.raid_cfg:
@@ -910,8 +1068,12 @@ class CoreUnit:
                 self.write_all(ct, r)
                 return
         self.sense(ct, r)
+        if self.split and self.near is None:
+            self.posture_class(r)
         self.measure_rate(ct)
         self.process_reports(ct, r)
+        if self.contest_on:
+            self.contest_pick(r)
         el = [0.0] * 8
         for k in self.ore_entr.values():
             el[k] += 1.0

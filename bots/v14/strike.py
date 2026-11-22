@@ -117,6 +117,14 @@ class StrikeCtl:
                 return
             if stock < sc["depart_volt"]:
                 return
+            if self.cfg["gate"]["ahead"]:
+                # v14 gate.ahead (docs/selection-argument-7.md 13.2 O11, I7 H6): leave only while my economy is ahead
+                ok, ne = core.econ_ahead()
+                if not ok:
+                    core.stats["ahead_hold"] = core.stats.get("ahead_hold", 0) + 1
+                    return
+                core.stats["ahead_pass"] = core.stats.get("ahead_pass", 0) + 1
+                core.stats["ahead_eh_max"] = max(core.stats.get("ahead_eh_max", 0), ne)
             hs = core.hs
             if recall and stock < sc["fire_volt"] and hs.volt_now <= 0:
                 # gate.recall (docs/selection-argument-3.md 5.3, I6 H5): a stock below the fire gate with no Voltium
