@@ -1,0 +1,41 @@
+$ .venv/bin/python -I experiments/2026-11-22-v15-step3/params_eq3.py
+entry files v14 (c_diag_* left out: v14-only diagnosis of experiments/2026-11-22-rng-test): 15
+entry files v15: 17
+c_log.py             SAME  order=True  keys=128  v14 merged(plus(ARMA, LOG, MARK))  |  v15 as_cfg(ARMA, LOG, MARK)
+c_log_armC.py        SAME  order=True  keys=128  v14 merged(plus(ARMC, LOG, MARK))  |  v15 as_cfg(ARMC, LOG, MARK)
+c_log_base.py        SAME  order=True  keys=128  v14 merged(plus(SHIP, LOG))  |  v15 as_cfg(SHIP, LOG)
+c_log_duel_off.py    only in v15 (as_cfg(SHIP, DUEL_CLEAN_OFF, LOG))
+c_log_first.py       SAME  order=True  keys=128  v14 merged(plus(SHIP, FIRSTONLY, LOG))  |  v15 as_cfg(SHIP, FIRSTONLY, LOG)
+c_log_noduel2.py     only in v15 (as_cfg(SHIP, NODUEL2, LOG))
+c_report.py          SAME  order=True  keys=128  v14 merged(plus(ARMA, REPORT, MARK))  |  v15 as_cfg(ARMA, REPORT, MARK)
+c_report_armA.py     SAME  order=True  keys=128  v14 merged(plus(ARMA, REPORT, MARK))  |  v15 as_cfg(ARMA, REPORT, MARK)
+c_report_armC.py     SAME  order=True  keys=128  v14 merged(plus(ARMC, REPORT, MARK))  |  v15 as_cfg(ARMC, REPORT, MARK)
+c_report_base.py     SAME  order=True  keys=128  v14 merged(plus(SHIP, REPORT))  |  v15 as_cfg(SHIP, REPORT)
+c_report_first.py    SAME  order=True  keys=128  v14 merged(plus(SHIP, FIRSTONLY, REPORT))  |  v15 as_cfg(SHIP, FIRSTONLY, REPORT)
+main.py              SAME  order=True  keys=128  v14 merged(plus(ARMA, MARK))  |  v15 as_cfg(ARMA, MARK)
+main_armA.py         SAME  order=True  keys=128  v14 merged(plus(ARMA, MARK))  |  v15 as_cfg(ARMA, MARK)
+main_armC.py         SAME  order=True  keys=128  v14 merged(plus(ARMC, MARK))  |  v15 as_cfg(ARMC, MARK)
+main_base.py         SAME  order=True  keys=128  v14 merged(plus(SHIP))  |  v15 as_cfg(SHIP)
+ref_A.py             SAME  order=True  keys=128  v14 merged(plus(ARMA))  |  v15 as_cfg(ARMA)
+ref_C.py             SAME  order=True  keys=128  v14 merged(plus(ARMC))  |  v15 as_cfg(ARMC)
+defaults: v15 params.as_cfg() == v14 merged(plus(SHIP)): True | sections 28 keys 128 | params.P 128, params.CONST 24
+module constants (review F15) as the modules see them: 20, different: none
+extra duel=0 duel2=0 duel3=0 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'off', 'duel.out_vision': 'off', 'duel.guard': False}
+extra duel=0 duel2=0 duel3=0 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'off', 'duel.guard': False}
+extra duel=0 duel2=0 duel3=1 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=0 duel2=0 duel3=1 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=0 duel2=1 duel3=0 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'off', 'duel.guard': True}
+extra duel=0 duel2=1 duel3=0 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'off', 'duel.guard': True}
+extra duel=0 duel2=1 duel3=1 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=0 duel2=1 duel3=1 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=1 duel2=0 duel3=0 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'off', 'duel.guard': False}
+extra duel=1 duel2=0 duel3=0 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'off', 'duel.guard': False}
+extra duel=1 duel2=0 duel3=1 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=1 duel2=0 duel3=1 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=1 duel2=1 duel3=0 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'off', 'duel.guard': True}
+extra duel=1 duel2=1 duel3=0 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'off', 'duel.guard': True}
+extra duel=1 duel2=1 duel3=1 corners=0   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra duel=1 duel2=1 duel3=1 corners=1   SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'clocked', 'duel.out_vision': 'clocked', 'duel.guard': True}
+extra c_log_noduel2 (v13 file)           SAME  line={'heal': True, 'rebuild': True, 'duel.in_vision': 'v10', 'duel.out_vision': 'clocked', 'duel.guard': True}
+entry files in v15 only (new diagnosis entries, no v14 file; c_log_noduel2 is checked above as the v13 file's setting): ['c_log_duel_off.py', 'c_log_noduel2.py']
+params_eq: 0 problem(s)

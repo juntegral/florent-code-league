@@ -1,0 +1,34 @@
+$ python3 -I experiments/2026-11-22-v15-step3/remaining.py experiments/2026-11-22-v15-step3/params_lint_line.json
+== dec_claim (claim.first, claim.contest, chain.avoid, volt.first + core_unit.assign)
+  claim.first              owner(params) dec_chain_plan   builder:114
+  claim.contest            owner(params) dec_ore_contest  builder:115; core_unit:104
+  chain.avoid              owner(params) dec_chain_plan   builder:99; core_unit:90
+  volt.first               owner(params) dec_ore_order    core_unit:162,188
+  modules touched (read sites): builder 3, core_unit 4
+== dec_strike (gate.*, salvo.*, strike.* incl. posture's gate.ahead)
+  strike.mode              owner(params) dec_strike       strike:58
+  strike.squad             owner(params) dec_strike       strike:178,180,198,199,209
+  strike.guns              owner(params) dec_strike       spikes:176; squad:127,128; strike:82,147,274,304; world_econ:28
+  strike.depart_volt       owner(params) dec_strike       core_unit:569; dec_line:141; strike:105; world_econ:27
+  strike.fire_volt         owner(params) dec_strike       strike:25,122,133,236,255
+  strike.fire_ti           owner(params) dec_strike       strike:32,255
+  strike.reinforce         owner(params) dec_strike       squad:128
+  strike.arrive_wait       owner(params) dec_strike       strike:254
+  strike.hold_max          owner(params) dec_strike       strike:271,273
+  strike.retry_gap         owner(params) dec_strike       strike:293
+  strike.home_keep         owner(params) dec_strike       core_unit:803,822; strike:172,175,198
+  strike.reburst_shots     owner(params) dec_strike       strike:283
+  gate.reserve             owner(params) dec_strike       core_unit:804; strike:162
+  gate.flow                owner(params) dec_strike       strike:129
+  gate.reserve2            owner(params) dec_strike       strike:161; world_home:127
+  gate.recall              owner(params) dec_strike       strike:101
+  gate.clock               owner(params) dec_strike       core_unit:365; strike:139
+  gate.ahead               owner(params) dec_strike       builder:117; core_unit:110; strike:107
+  salvo.first4             owner(params) dec_strike       strike:247,259,264
+  salvo.reserve            owner(params) dec_strike       core_unit:732,821
+  strike.ring_min          owner(params) dec_squad        squad:70
+  strike.ring_max          owner(params) dec_squad        squad:71,193
+  strike.avoid_spike       owner(params) dec_squad        squad:82
+  strike.rally_dist        owner(params) dec_squad        squad:53,112; strike:89
+  strike.hold_fire         owner(params) dec_turret_fire  strike:274; turret:116
+  modules touched (read sites): builder 1, core_unit 8, dec_line 1, spikes 1, squad 9, strike 37, turret 1, world_econ 2, world_home 1

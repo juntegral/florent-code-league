@@ -1,0 +1,1 @@
+$ sh -c grep -nE '^\s*(finally\s*:|except\s*:|except\s+(\(.*)?BaseException)' bots/v15/*.py; test $? -eq 1

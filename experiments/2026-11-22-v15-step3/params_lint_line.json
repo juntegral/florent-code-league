@@ -1,0 +1,2410 @@
+{
+ "rows": [
+  {
+   "key": "cpu.soft_us",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "run",
+   "params_line": 106,
+   "readers": {
+    "builder": [
+     428,
+     955,
+     1197,
+     1288,
+     1317
+    ],
+    "spikes": [
+     185,
+     343
+    ],
+    "squad": [
+     132
+    ]
+   }
+  },
+  {
+   "key": "rng.ties",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "run",
+   "params_line": 111,
+   "readers": {
+    "builder": [
+     792,
+     816
+    ]
+   }
+  },
+  {
+   "key": "debug.report",
+   "kind": "setting",
+   "status": "default",
+   "owner": "run",
+   "params_line": 115,
+   "readers": {
+    "botcore": [
+     13
+    ],
+    "dec_line": [
+     172
+    ],
+    "world_home": [
+     131
+    ]
+   }
+  },
+  {
+   "key": "debug.log",
+   "kind": "setting",
+   "status": "default",
+   "owner": "run",
+   "params_line": 119,
+   "readers": {
+    "builder": [
+     79
+    ],
+    "core_unit": [
+     190,
+     277,
+     500,
+     577,
+     588,
+     600,
+     656,
+     763,
+     956,
+     1023
+    ],
+    "dec_line": [
+     172
+    ],
+    "strike": [
+     152,
+     156,
+     211
+    ],
+    "world_home": [
+     131
+    ]
+   }
+  },
+  {
+   "key": "debug.defx",
+   "kind": "setting",
+   "status": "default",
+   "owner": "run",
+   "params_line": 122,
+   "readers": {
+    "builder": [
+     1494,
+     1506
+    ],
+    "defend": [
+     134
+    ]
+   }
+  },
+  {
+   "key": "debug.mark",
+   "kind": "setting",
+   "status": "default",
+   "owner": "run",
+   "params_line": 130,
+   "readers": {
+    "run_dlog": [
+     32
+    ]
+   }
+  },
+  {
+   "key": "bots.n_open",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 168,
+   "readers": {
+    "core_unit": [
+     32
+    ]
+   }
+  },
+  {
+   "key": "bots.n_max",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 172,
+   "readers": {
+    "core_unit": [
+     33
+    ]
+   }
+  },
+  {
+   "key": "bots.respawn",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 175,
+   "readers": {
+    "core_unit": [
+     811
+    ]
+   }
+  },
+  {
+   "key": "bots.spawn_gap",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 179,
+   "readers": {
+    "core_unit": [
+     817
+    ]
+   }
+  },
+  {
+   "key": "bots.reserve_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 182,
+   "readers": {
+    "core_unit": [
+     819,
+     1133
+    ]
+   }
+  },
+  {
+   "key": "bots.eco_n_max",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 186,
+   "readers": {
+    "core_unit": [
+     33
+    ]
+   }
+  },
+  {
+   "key": "bots.eco_more_from",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 189,
+   "readers": {
+    "core_unit": [
+     796
+    ]
+   }
+  },
+  {
+   "key": "bots.eco_n_open",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spawn",
+   "params_line": 193,
+   "readers": {
+    "core_unit": [
+     32
+    ]
+   }
+  },
+  {
+   "key": "spawn.safe",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_spawn",
+   "params_line": 198,
+   "readers": {
+    "core_unit": [
+     844
+    ]
+   }
+  },
+  {
+   "key": "home.replace",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_spawn",
+   "params_line": 202,
+   "readers": {
+    "core_unit": [
+     800,
+     879,
+     1107,
+     1123
+    ]
+   }
+  },
+  {
+   "key": "open.launcher",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_spawn",
+   "params_line": 208,
+   "readers": {}
+  },
+  {
+   "key": "open.home_spikes",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_spawn",
+   "params_line": 213,
+   "readers": {}
+  },
+  {
+   "key": "bots.cull_idle",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 223,
+   "readers": {
+    "core_unit": [
+     963
+    ]
+   }
+  },
+  {
+   "key": "bots.idle_rounds",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 227,
+   "readers": {
+    "builder": [
+     288,
+     1481
+    ]
+   }
+  },
+  {
+   "key": "eco_mode.pulse",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 231,
+   "readers": {
+    "core_unit": [
+     130,
+     529,
+     899
+    ]
+   }
+  },
+  {
+   "key": "eco_mode.pulsers",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 234,
+   "readers": {
+    "core_unit": [
+     900
+    ]
+   }
+  },
+  {
+   "key": "eco_mode.keep_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 237,
+   "readers": {
+    "core_unit": [
+     901
+    ]
+   }
+  },
+  {
+   "key": "eco_mode.start_slack",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 240,
+   "readers": {
+    "core_unit": [
+     902
+    ]
+   }
+  },
+  {
+   "key": "late.pulse_from",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 243,
+   "readers": {
+    "core_unit": [
+     908,
+     1005
+    ]
+   }
+  },
+  {
+   "key": "late.pulse_keep_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 246,
+   "readers": {
+    "core_unit": [
+     910
+    ]
+   }
+  },
+  {
+   "key": "late.pulsers",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_pulse",
+   "params_line": 249,
+   "readers": {
+    "core_unit": [
+     909
+    ]
+   }
+  },
+  {
+   "key": "late.tiebreak_harvesters_at",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_tiebreak",
+   "params_line": 259,
+   "readers": {
+    "core_unit": [
+     1004
+    ]
+   }
+  },
+  {
+   "key": "volt.first",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_ore_order",
+   "params_line": 270,
+   "readers": {
+    "core_unit": [
+     162,
+     188
+    ]
+   }
+  },
+  {
+   "key": "volt.harvesters",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_order",
+   "params_line": 274,
+   "readers": {
+    "core_unit": [
+     295
+    ]
+   }
+  },
+  {
+   "key": "econ.voltium",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_order",
+   "params_line": 279,
+   "readers": {
+    "builder": [
+     293
+    ],
+    "core_unit": [
+     311
+    ]
+   }
+  },
+  {
+   "key": "econ.ti_harvesters_early",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 290,
+   "readers": {}
+  },
+  {
+   "key": "econ.ti_harvesters_max",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 295,
+   "readers": {}
+  },
+  {
+   "key": "econ.expand_after_strike",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 300,
+   "readers": {}
+  },
+  {
+   "key": "econ.claim_enemy_side",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 304,
+   "readers": {
+    "core_unit": [
+     322
+    ]
+   }
+  },
+  {
+   "key": "econ.far_ore",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 307,
+   "readers": {
+    "builder": [
+     831
+    ]
+   }
+  },
+  {
+   "key": "econ.claim_only_min_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 310,
+   "readers": {
+    "builder": [
+     831
+    ]
+   }
+  },
+  {
+   "key": "econ.assign_timeout",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_ore_assign",
+   "params_line": 313,
+   "readers": {
+    "core_unit": [
+     704
+    ]
+   }
+  },
+  {
+   "key": "econ.line_cap",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_ore_assign",
+   "params_line": 317,
+   "readers": {
+    "builder": [
+     634,
+     657,
+     1199,
+     1201
+    ]
+   }
+  },
+  {
+   "key": "claim.contest",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_ore_contest",
+   "params_line": 329,
+   "readers": {
+    "builder": [
+     115
+    ],
+    "core_unit": [
+     104
+    ]
+   }
+  },
+  {
+   "key": "posture.split",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_posture",
+   "params_line": 339,
+   "readers": {
+    "builder": [
+     116
+    ],
+    "core_unit": [
+     108
+    ]
+   }
+  },
+  {
+   "key": "posture.near_d",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_posture",
+   "params_line": 344,
+   "readers": {
+    "core_unit": [
+     183
+    ]
+   }
+  },
+  {
+   "key": "claim.first",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_chain_plan",
+   "params_line": 356,
+   "readers": {
+    "builder": [
+     114
+    ]
+   }
+  },
+  {
+   "key": "econ.build_order",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_chain_plan",
+   "params_line": 360,
+   "readers": {
+    "builder": [
+     844
+    ]
+   }
+  },
+  {
+   "key": "econ.max_chain",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_chain_plan",
+   "params_line": 364,
+   "readers": {
+    "builder": [
+     793
+    ]
+   }
+  },
+  {
+   "key": "econ.max_chain_far",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_chain_plan",
+   "params_line": 367,
+   "readers": {
+    "builder": [
+     802
+    ]
+   }
+  },
+  {
+   "key": "volt.max_chain",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_chain_plan",
+   "params_line": 371,
+   "readers": {
+    "builder": [
+     795
+    ]
+   }
+  },
+  {
+   "key": "chain.avoid",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_chain_plan",
+   "params_line": 377,
+   "readers": {
+    "builder": [
+     99
+    ],
+    "core_unit": [
+     90
+    ]
+   }
+  },
+  {
+   "key": "explore.grid",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_explore",
+   "params_line": 386,
+   "readers": {
+    "builder": [
+     1055
+    ]
+   }
+  },
+  {
+   "key": "home.sense",
+   "kind": "setting",
+   "status": "default",
+   "owner": "world_home",
+   "params_line": 397,
+   "readers": {
+    "world_home": [
+     38
+    ]
+   }
+  },
+  {
+   "key": "line.heal",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_line",
+   "params_line": 408,
+   "readers": {
+    "dec_line": [
+     70
+    ]
+   }
+  },
+  {
+   "key": "line.rebuild",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_line",
+   "params_line": 412,
+   "readers": {
+    "dec_line": [
+     71
+    ]
+   }
+  },
+  {
+   "key": "line.duel.in_vision",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 423,
+   "readers": {
+    "dec_line": [
+     72
+    ]
+   }
+  },
+  {
+   "key": "line.duel.out_vision",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_line",
+   "params_line": 428,
+   "readers": {
+    "dec_line": [
+     73
+    ]
+   }
+  },
+  {
+   "key": "line.duel.guard",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 434,
+   "readers": {
+    "dec_line": [
+     74
+    ]
+   }
+  },
+  {
+   "key": "ring.hold",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 437,
+   "readers": {
+    "dec_line": [
+     75
+    ]
+   }
+  },
+  {
+   "key": "ring.hold2",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 441,
+   "readers": {
+    "dec_line": [
+     76
+    ]
+   }
+  },
+  {
+   "key": "ring.corners",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 445,
+   "readers": {
+    "dec_line": [
+     77
+    ]
+   }
+  },
+  {
+   "key": "chain.duel_pay",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_line",
+   "params_line": 450,
+   "readers": {
+    "dec_line": [
+     78
+    ]
+   }
+  },
+  {
+   "key": "strike.mode",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_strike",
+   "params_line": 460,
+   "readers": {
+    "strike": [
+     58
+    ]
+   }
+  },
+  {
+   "key": "strike.squad",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 463,
+   "readers": {
+    "strike": [
+     178,
+     180,
+     198,
+     199,
+     209
+    ]
+   }
+  },
+  {
+   "key": "strike.guns",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 467,
+   "readers": {
+    "spikes": [
+     176
+    ],
+    "squad": [
+     127,
+     128
+    ],
+    "strike": [
+     82,
+     147,
+     274,
+     304
+    ],
+    "world_econ": [
+     28
+    ]
+   }
+  },
+  {
+   "key": "strike.depart_volt",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 471,
+   "readers": {
+    "core_unit": [
+     569
+    ],
+    "dec_line": [
+     141
+    ],
+    "strike": [
+     105
+    ],
+    "world_econ": [
+     27
+    ]
+   }
+  },
+  {
+   "key": "strike.fire_volt",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 474,
+   "readers": {
+    "strike": [
+     25,
+     122,
+     133,
+     236,
+     255
+    ]
+   }
+  },
+  {
+   "key": "strike.fire_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 477,
+   "readers": {
+    "strike": [
+     32,
+     255
+    ]
+   }
+  },
+  {
+   "key": "strike.reinforce",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 480,
+   "readers": {
+    "squad": [
+     128
+    ]
+   }
+  },
+  {
+   "key": "strike.arrive_wait",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 483,
+   "readers": {
+    "strike": [
+     254
+    ]
+   }
+  },
+  {
+   "key": "strike.hold_max",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 486,
+   "readers": {
+    "strike": [
+     271,
+     273
+    ]
+   }
+  },
+  {
+   "key": "strike.retry_gap",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 489,
+   "readers": {
+    "strike": [
+     293
+    ]
+   }
+  },
+  {
+   "key": "strike.home_keep",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 492,
+   "readers": {
+    "core_unit": [
+     803,
+     822
+    ],
+    "strike": [
+     172,
+     175,
+     198
+    ]
+   }
+  },
+  {
+   "key": "strike.reburst_shots",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_strike",
+   "params_line": 495,
+   "readers": {
+    "strike": [
+     283
+    ]
+   }
+  },
+  {
+   "key": "gate.reserve",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 499,
+   "readers": {
+    "core_unit": [
+     804
+    ],
+    "strike": [
+     162
+    ]
+   }
+  },
+  {
+   "key": "gate.flow",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 502,
+   "readers": {
+    "strike": [
+     129
+    ]
+   }
+  },
+  {
+   "key": "gate.reserve2",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_strike",
+   "params_line": 506,
+   "readers": {
+    "strike": [
+     161
+    ],
+    "world_home": [
+     127
+    ]
+   }
+  },
+  {
+   "key": "gate.recall",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 510,
+   "readers": {
+    "strike": [
+     101
+    ]
+   }
+  },
+  {
+   "key": "gate.clock",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 515,
+   "readers": {
+    "core_unit": [
+     365
+    ],
+    "strike": [
+     139
+    ]
+   }
+  },
+  {
+   "key": "gate.ahead",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 520,
+   "readers": {
+    "builder": [
+     117
+    ],
+    "core_unit": [
+     110
+    ],
+    "strike": [
+     107
+    ]
+   }
+  },
+  {
+   "key": "salvo.first4",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 524,
+   "readers": {
+    "strike": [
+     247,
+     259,
+     264
+    ]
+   }
+  },
+  {
+   "key": "salvo.reserve",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_strike",
+   "params_line": 528,
+   "readers": {
+    "core_unit": [
+     732,
+     821
+    ]
+   }
+  },
+  {
+   "key": "strike.ring_min",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_squad",
+   "params_line": 538,
+   "readers": {
+    "squad": [
+     70
+    ]
+   }
+  },
+  {
+   "key": "strike.ring_max",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_squad",
+   "params_line": 541,
+   "readers": {
+    "squad": [
+     71,
+     193
+    ]
+   }
+  },
+  {
+   "key": "strike.avoid_spike",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_squad",
+   "params_line": 544,
+   "readers": {
+    "squad": [
+     82
+    ]
+   }
+  },
+  {
+   "key": "strike.rally_dist",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_squad",
+   "params_line": 547,
+   "readers": {
+    "squad": [
+     53,
+     112
+    ],
+    "strike": [
+     89
+    ]
+   }
+  },
+  {
+   "key": "strike.hold_fire",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_turret_fire",
+   "params_line": 556,
+   "readers": {
+    "strike": [
+     274
+    ],
+    "turret": [
+     116
+    ]
+   }
+  },
+  {
+   "key": "turret.hold",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_turret_fire",
+   "params_line": 560,
+   "readers": {
+    "turret": [
+     59
+    ]
+   }
+  },
+  {
+   "key": "defense.threat_r2",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 569,
+   "readers": {
+    "core_unit": [
+     388
+    ]
+   }
+  },
+  {
+   "key": "defense.alarm_r2",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 572,
+   "readers": {
+    "core_unit": [
+     535
+    ]
+   }
+  },
+  {
+   "key": "defense.alarm_hold",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 575,
+   "readers": {
+    "core_unit": [
+     363,
+     367,
+     381,
+     536
+    ]
+   }
+  },
+  {
+   "key": "defense.anti_turret",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 579,
+   "readers": {
+    "defend": [
+     143
+    ]
+   }
+  },
+  {
+   "key": "defense.turret_r2",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 582,
+   "readers": {
+    "defend": [
+     44
+    ]
+   }
+  },
+  {
+   "key": "defense.ammo_reserve",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 585,
+   "readers": {
+    "defend": [
+     172
+    ]
+   }
+  },
+  {
+   "key": "defense.max_gunners",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 588,
+   "readers": {
+    "defend": [
+     172
+    ]
+   }
+  },
+  {
+   "key": "defense.retire_gunner",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_turret_answer",
+   "params_line": 593,
+   "readers": {}
+  },
+  {
+   "key": "turret.verify",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_turret_answer",
+   "params_line": 597,
+   "readers": {
+    "defend": [
+     155
+    ]
+   }
+  },
+  {
+   "key": "defense.heal",
+   "kind": "setting",
+   "status": "default",
+   "owner": "dec_core_heal",
+   "params_line": 606,
+   "readers": {
+    "builder": [
+     1135
+    ],
+    "core_unit": [
+     788
+    ]
+   }
+  },
+  {
+   "key": "defense.heal_radius",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_core_heal",
+   "params_line": 609,
+   "readers": {
+    "builder": [
+     1143
+    ],
+    "defend": [
+     152
+    ]
+   }
+  },
+  {
+   "key": "c3.narrow",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "act_move",
+   "params_line": 619,
+   "readers": {
+    "builder": [
+     1431
+    ],
+    "core_unit": [
+     844
+    ]
+   }
+  },
+  {
+   "key": "c3.age",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "act_move",
+   "params_line": 622,
+   "readers": {
+    "builder": [
+     705,
+     719,
+     1434
+    ]
+   }
+  },
+  {
+   "key": "defense.spike_cost",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "act_move",
+   "params_line": 626,
+   "readers": {
+    "builder": [
+     1473
+    ],
+    "defend": [
+     108
+    ]
+   }
+  },
+  {
+   "key": "defense.turret_line_cost",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "act_move",
+   "params_line": 629,
+   "readers": {
+    "builder": [
+     1473
+    ]
+   }
+  },
+  {
+   "key": "mines.detect",
+   "kind": "setting",
+   "status": "default",
+   "owner": "act_build",
+   "params_line": 638,
+   "readers": {
+    "builder": [
+     309,
+     1028
+    ]
+   }
+  },
+  {
+   "key": "mines.clear",
+   "kind": "setting",
+   "status": "default",
+   "owner": "act_build",
+   "params_line": 641,
+   "readers": {
+    "builder": [
+     325,
+     1033
+    ]
+   }
+  },
+  {
+   "key": "mines.lay_home",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "act_build",
+   "params_line": 647,
+   "readers": {}
+  },
+  {
+   "key": "mines.lay_lane",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "act_build",
+   "params_line": 652,
+   "readers": {}
+  },
+  {
+   "key": "spike.home_clear",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_spike_home",
+   "params_line": 662,
+   "readers": {
+    "spikes": [
+     82
+    ],
+    "turret": [
+     43
+    ]
+   }
+  },
+  {
+   "key": "spike.home_r",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_home",
+   "params_line": 665,
+   "readers": {
+    "spikes": [
+     124
+    ]
+   }
+  },
+  {
+   "key": "spike.reach",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_home",
+   "params_line": 668,
+   "readers": {
+    "spikes": [
+     122
+    ]
+   }
+  },
+  {
+   "key": "spike.reserve",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_home",
+   "params_line": 671,
+   "readers": {
+    "spikes": [
+     145,
+     176
+    ]
+   }
+  },
+  {
+   "key": "spike.guard_rounds",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_home",
+   "params_line": 674,
+   "readers": {
+    "spikes": [
+     94
+    ]
+   }
+  },
+  {
+   "key": "spike.forward",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_spike_forward",
+   "params_line": 684,
+   "readers": {
+    "spikes": [
+     171
+    ]
+   }
+  },
+  {
+   "key": "spike.forward_min",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_forward",
+   "params_line": 687,
+   "readers": {
+    "spikes": [
+     209,
+     214
+    ]
+   }
+  },
+  {
+   "key": "spike.forward_per_builder",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_forward",
+   "params_line": 690,
+   "readers": {
+    "spikes": [
+     173
+    ]
+   }
+  },
+  {
+   "key": "spike.forward_gap",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_forward",
+   "params_line": 693,
+   "readers": {
+    "spikes": [
+     231
+    ]
+   }
+  },
+  {
+   "key": "spike.forward_nums",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_spike_forward",
+   "params_line": 696,
+   "readers": {
+    "spikes": [
+     171
+    ]
+   }
+  },
+  {
+   "key": "raid.dry",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_raid",
+   "params_line": 707,
+   "readers": {
+    "builder": [
+     105
+    ],
+    "core_unit": [
+     98,
+     365
+    ]
+   }
+  },
+  {
+   "key": "raid.keep",
+   "kind": "setting",
+   "status": "switch",
+   "owner": "dec_raid",
+   "params_line": 710,
+   "readers": {
+    "spikes": [
+     309,
+     398
+    ]
+   }
+  },
+  {
+   "key": "sweep.on",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_sweep",
+   "params_line": 719,
+   "readers": {
+    "builder": [
+     1306
+    ]
+   }
+  },
+  {
+   "key": "sweep.min_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "dec_sweep",
+   "params_line": 722,
+   "readers": {
+    "builder": [
+     1306
+    ]
+   }
+  },
+  {
+   "key": "eco_mode.script",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 732,
+   "readers": {
+    "core_unit": [
+     114
+    ]
+   }
+  },
+  {
+   "key": "eco.v4_script_only",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 735,
+   "readers": {
+    "builder": [
+     518
+    ],
+    "core_unit": [
+     903
+    ]
+   }
+  },
+  {
+   "key": "eco.stale",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 738,
+   "readers": {
+    "builder": [
+     447
+    ]
+   }
+  },
+  {
+   "key": "eco.yield",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 741,
+   "readers": {
+    "builder": [
+     477
+    ]
+   }
+  },
+  {
+   "key": "eco.conv_first",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 744,
+   "readers": {
+    "builder": [
+     970
+    ]
+   }
+  },
+  {
+   "key": "eco.stand",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 747,
+   "readers": {
+    "builder": [
+     998
+    ]
+   }
+  },
+  {
+   "key": "eco.end_tb",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 750,
+   "readers": {
+    "builder": [
+     1224
+    ]
+   }
+  },
+  {
+   "key": "eco.step_off",
+   "kind": "setting",
+   "status": "default",
+   "owner": "book",
+   "params_line": 753,
+   "readers": {
+    "builder": [
+     1544
+    ]
+   }
+  },
+  {
+   "key": "eco.generic_keep_ti",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "book",
+   "params_line": 756,
+   "readers": {
+    "core_unit": [
+     904
+    ]
+   }
+  },
+  {
+   "key": "eco.generic_start_slack",
+   "kind": "setting",
+   "status": "undecided",
+   "owner": "book",
+   "params_line": 759,
+   "readers": {
+    "core_unit": [
+     905
+    ]
+   }
+  },
+  {
+   "key": "DL_CAP_METHOD",
+   "kind": "constant",
+   "status": "undecided",
+   "owner": "run",
+   "params_line": 134,
+   "readers": {
+    "run_dlog": [
+     37,
+     51
+    ]
+   }
+  },
+  {
+   "key": "DL_CAP_UNIT",
+   "kind": "constant",
+   "status": "undecided",
+   "owner": "run",
+   "params_line": 138,
+   "readers": {
+    "run_dlog": [
+     40,
+     48
+    ]
+   }
+  },
+  {
+   "key": "DL_CAP_IND",
+   "kind": "constant",
+   "status": "undecided",
+   "owner": "run",
+   "params_line": 142,
+   "readers": {
+    "run_dlog": [
+     57
+    ]
+   }
+  },
+  {
+   "key": "DL_COLOURS",
+   "kind": "constant",
+   "status": "default",
+   "owner": "run",
+   "params_line": 148,
+   "readers": {
+    "run_dlog": [
+     59
+    ]
+   }
+  },
+  {
+   "key": "MAX_HP",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 769,
+   "readers": {
+    "answer": [
+     26,
+     30
+    ]
+   }
+  },
+  {
+   "key": "GUN_DMG",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 773,
+   "readers": {
+    "answer": [
+     26
+    ]
+   }
+  },
+  {
+   "key": "SPIKE_DMG",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 776,
+   "readers": {
+    "answer": [
+     30
+    ]
+   }
+  },
+  {
+   "key": "SPIKE_RELOAD",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 779,
+   "readers": {
+    "answer": [
+     30
+    ]
+   }
+  },
+  {
+   "key": "MAX_SPIKES",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 784,
+   "readers": {
+    "defend": [
+     359,
+     460,
+     493,
+     544
+    ]
+   }
+  },
+  {
+   "key": "HEALERS_NO_GUN",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 787,
+   "readers": {
+    "defend": [
+     452
+    ]
+   }
+  },
+  {
+   "key": "D4",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 790,
+   "readers": {
+    "answer": [
+     41
+    ]
+   }
+  },
+  {
+   "key": "D8",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 793,
+   "readers": {
+    "squad": [
+     85
+    ]
+   }
+  },
+  {
+   "key": "HEAL_HP",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 798,
+   "readers": {
+    "dec_line": [
+     378,
+     383,
+     579
+    ],
+    "world_home": [
+     43,
+     294
+    ]
+   }
+  },
+  {
+   "key": "HIT_DMG",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 801,
+   "readers": {
+    "dec_line": [
+     276
+    ],
+    "world_home": [
+     43,
+     50,
+     190,
+     288
+    ]
+   }
+  },
+  {
+   "key": "FLOW_WINDOW",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 804,
+   "readers": {
+    "dec_line": [
+     222
+    ],
+    "world_home": [
+     270,
+     308,
+     422
+    ]
+   }
+  },
+  {
+   "key": "CORE_VIS_R2",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 807,
+   "readers": {
+    "world_home": [
+     136,
+     388
+    ]
+   }
+  },
+  {
+   "key": "STACK",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 810,
+   "readers": {
+    "world_home": [
+     273,
+     274
+    ]
+   }
+  },
+  {
+   "key": "LINE",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 813,
+   "readers": {
+    "world_home": [
+     214,
+     222,
+     255
+    ]
+   }
+  },
+  {
+   "key": "LINEK",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 816,
+   "readers": {
+    "dec_line": [
+     150,
+     351,
+     361
+    ],
+    "world_home": [
+     436
+    ]
+   }
+  },
+  {
+   "key": "CHAIN",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 819,
+   "readers": {
+    "spikes": [
+     193,
+     213,
+     252,
+     271
+    ]
+   }
+  },
+  {
+   "key": "STORE_LAG",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 822,
+   "readers": {
+    "dec_line": [
+     204
+    ]
+   }
+  },
+  {
+   "key": "BUILDER_SCALE_TI",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 825,
+   "readers": {
+    "core_unit": [
+     826
+    ]
+   }
+  },
+  {
+   "key": "HARV_OUT",
+   "kind": "constant",
+   "status": "default",
+   "owner": "world_rules",
+   "params_line": 828,
+   "readers": {
+    "strike": [
+     50,
+     51
+    ]
+   }
+  },
+  {
+   "key": "PRIO",
+   "kind": "constant",
+   "status": "undecided",
+   "owner": "world_rules",
+   "params_line": 832,
+   "readers": {
+    "turret": [
+     23
+    ]
+   }
+  }
+ ],
+ "multi": [
+  "cpu.soft_us",
+  "debug.report",
+  "debug.log",
+  "debug.defx",
+  "econ.voltium",
+  "claim.contest",
+  "posture.split",
+  "chain.avoid",
+  "strike.guns",
+  "strike.depart_volt",
+  "strike.home_keep",
+  "gate.reserve",
+  "gate.reserve2",
+  "gate.clock",
+  "gate.ahead",
+  "strike.rally_dist",
+  "strike.hold_fire",
+  "defense.heal",
+  "defense.heal_radius",
+  "c3.narrow",
+  "defense.spike_cost",
+  "spike.home_clear",
+  "raid.dry",
+  "eco.v4_script_only",
+  "HEAL_HP",
+  "HIT_DMG",
+  "FLOW_WINDOW",
+  "LINEK"
+ ],
+ "none": [
+  "open.launcher",
+  "open.home_spikes",
+  "econ.ti_harvesters_early",
+  "econ.ti_harvesters_max",
+  "econ.expand_after_strike",
+  "defense.retire_gunner",
+  "mines.lay_home",
+  "mines.lay_lane"
+ ],
+ "whole_sections": {},
+ "unknown": [],
+ "outside_owner": {
+  "cpu.soft_us": [
+   "builder",
+   "spikes",
+   "squad"
+  ],
+  "rng.ties": [
+   "builder"
+  ],
+  "debug.report": [
+   "botcore",
+   "dec_line",
+   "world_home"
+  ],
+  "debug.log": [
+   "builder",
+   "core_unit",
+   "dec_line",
+   "strike",
+   "world_home"
+  ],
+  "debug.defx": [
+   "builder",
+   "defend"
+  ],
+  "debug.mark": [
+   "run_dlog"
+  ],
+  "bots.n_open": [
+   "core_unit"
+  ],
+  "bots.n_max": [
+   "core_unit"
+  ],
+  "bots.respawn": [
+   "core_unit"
+  ],
+  "bots.spawn_gap": [
+   "core_unit"
+  ],
+  "bots.reserve_ti": [
+   "core_unit"
+  ],
+  "bots.eco_n_max": [
+   "core_unit"
+  ],
+  "bots.eco_more_from": [
+   "core_unit"
+  ],
+  "bots.eco_n_open": [
+   "core_unit"
+  ],
+  "spawn.safe": [
+   "core_unit"
+  ],
+  "home.replace": [
+   "core_unit"
+  ],
+  "bots.cull_idle": [
+   "core_unit"
+  ],
+  "bots.idle_rounds": [
+   "builder"
+  ],
+  "eco_mode.pulse": [
+   "core_unit"
+  ],
+  "eco_mode.pulsers": [
+   "core_unit"
+  ],
+  "eco_mode.keep_ti": [
+   "core_unit"
+  ],
+  "eco_mode.start_slack": [
+   "core_unit"
+  ],
+  "late.pulse_from": [
+   "core_unit"
+  ],
+  "late.pulse_keep_ti": [
+   "core_unit"
+  ],
+  "late.pulsers": [
+   "core_unit"
+  ],
+  "late.tiebreak_harvesters_at": [
+   "core_unit"
+  ],
+  "volt.first": [
+   "core_unit"
+  ],
+  "volt.harvesters": [
+   "core_unit"
+  ],
+  "econ.voltium": [
+   "builder",
+   "core_unit"
+  ],
+  "econ.claim_enemy_side": [
+   "core_unit"
+  ],
+  "econ.far_ore": [
+   "builder"
+  ],
+  "econ.claim_only_min_ti": [
+   "builder"
+  ],
+  "econ.assign_timeout": [
+   "core_unit"
+  ],
+  "econ.line_cap": [
+   "builder"
+  ],
+  "claim.contest": [
+   "builder",
+   "core_unit"
+  ],
+  "posture.split": [
+   "builder",
+   "core_unit"
+  ],
+  "posture.near_d": [
+   "core_unit"
+  ],
+  "claim.first": [
+   "builder"
+  ],
+  "econ.build_order": [
+   "builder"
+  ],
+  "econ.max_chain": [
+   "builder"
+  ],
+  "econ.max_chain_far": [
+   "builder"
+  ],
+  "volt.max_chain": [
+   "builder"
+  ],
+  "chain.avoid": [
+   "builder",
+   "core_unit"
+  ],
+  "explore.grid": [
+   "builder"
+  ],
+  "strike.mode": [
+   "strike"
+  ],
+  "strike.squad": [
+   "strike"
+  ],
+  "strike.guns": [
+   "spikes",
+   "squad",
+   "strike",
+   "world_econ"
+  ],
+  "strike.depart_volt": [
+   "core_unit",
+   "dec_line",
+   "strike",
+   "world_econ"
+  ],
+  "strike.fire_volt": [
+   "strike"
+  ],
+  "strike.fire_ti": [
+   "strike"
+  ],
+  "strike.reinforce": [
+   "squad"
+  ],
+  "strike.arrive_wait": [
+   "strike"
+  ],
+  "strike.hold_max": [
+   "strike"
+  ],
+  "strike.retry_gap": [
+   "strike"
+  ],
+  "strike.home_keep": [
+   "core_unit",
+   "strike"
+  ],
+  "strike.reburst_shots": [
+   "strike"
+  ],
+  "gate.reserve": [
+   "core_unit",
+   "strike"
+  ],
+  "gate.flow": [
+   "strike"
+  ],
+  "gate.reserve2": [
+   "strike",
+   "world_home"
+  ],
+  "gate.recall": [
+   "strike"
+  ],
+  "gate.clock": [
+   "core_unit",
+   "strike"
+  ],
+  "gate.ahead": [
+   "builder",
+   "core_unit",
+   "strike"
+  ],
+  "salvo.first4": [
+   "strike"
+  ],
+  "salvo.reserve": [
+   "core_unit"
+  ],
+  "strike.ring_min": [
+   "squad"
+  ],
+  "strike.ring_max": [
+   "squad"
+  ],
+  "strike.avoid_spike": [
+   "squad"
+  ],
+  "strike.rally_dist": [
+   "squad",
+   "strike"
+  ],
+  "strike.hold_fire": [
+   "strike",
+   "turret"
+  ],
+  "turret.hold": [
+   "turret"
+  ],
+  "defense.threat_r2": [
+   "core_unit"
+  ],
+  "defense.alarm_r2": [
+   "core_unit"
+  ],
+  "defense.alarm_hold": [
+   "core_unit"
+  ],
+  "defense.anti_turret": [
+   "defend"
+  ],
+  "defense.turret_r2": [
+   "defend"
+  ],
+  "defense.ammo_reserve": [
+   "defend"
+  ],
+  "defense.max_gunners": [
+   "defend"
+  ],
+  "turret.verify": [
+   "defend"
+  ],
+  "defense.heal": [
+   "builder",
+   "core_unit"
+  ],
+  "defense.heal_radius": [
+   "builder",
+   "defend"
+  ],
+  "c3.narrow": [
+   "builder",
+   "core_unit"
+  ],
+  "c3.age": [
+   "builder"
+  ],
+  "defense.spike_cost": [
+   "builder",
+   "defend"
+  ],
+  "defense.turret_line_cost": [
+   "builder"
+  ],
+  "mines.detect": [
+   "builder"
+  ],
+  "mines.clear": [
+   "builder"
+  ],
+  "spike.home_clear": [
+   "spikes",
+   "turret"
+  ],
+  "spike.home_r": [
+   "spikes"
+  ],
+  "spike.reach": [
+   "spikes"
+  ],
+  "spike.reserve": [
+   "spikes"
+  ],
+  "spike.guard_rounds": [
+   "spikes"
+  ],
+  "spike.forward": [
+   "spikes"
+  ],
+  "spike.forward_min": [
+   "spikes"
+  ],
+  "spike.forward_per_builder": [
+   "spikes"
+  ],
+  "spike.forward_gap": [
+   "spikes"
+  ],
+  "spike.forward_nums": [
+   "spikes"
+  ],
+  "raid.dry": [
+   "builder",
+   "core_unit"
+  ],
+  "raid.keep": [
+   "spikes"
+  ],
+  "sweep.on": [
+   "builder"
+  ],
+  "sweep.min_ti": [
+   "builder"
+  ],
+  "eco_mode.script": [
+   "core_unit"
+  ],
+  "eco.v4_script_only": [
+   "builder",
+   "core_unit"
+  ],
+  "eco.stale": [
+   "builder"
+  ],
+  "eco.yield": [
+   "builder"
+  ],
+  "eco.conv_first": [
+   "builder"
+  ],
+  "eco.stand": [
+   "builder"
+  ],
+  "eco.end_tb": [
+   "builder"
+  ],
+  "eco.step_off": [
+   "builder"
+  ],
+  "eco.generic_keep_ti": [
+   "core_unit"
+  ],
+  "eco.generic_start_slack": [
+   "core_unit"
+  ]
+ },
+ "owners_checked": [
+  "dec_line",
+  "world_home"
+ ],
+ "owner_fail": {}
+}
