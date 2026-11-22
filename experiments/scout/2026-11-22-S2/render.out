@@ -1,0 +1,20 @@
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4_game_7.replay26 --rounds 4,10,20,40,60,100,150,170,190,212 --window 4 --cols 5 --out games/G1/frames_r4-212.png
+wrote games/G1/frames_r4-212.png (4320x2057 px, cell 36 px, map 22x18)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4_game_7.replay26 --rounds 4,20,40,60,100 --window 4 --cols 3 --cell 26 --out games/G1/frames_a_r4-20-40-60-100.png
+wrote games/G1/frames_a_r4-20-40-60-100.png (1885x1511 px, cell 26 px, map 22x18)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4_game_7.replay26 --rounds 150,170,190,205,212 --window 4 --cols 3 --cell 26 --out games/G1/frames_b_r150-170-190-205-212.png
+wrote games/G1/frames_b_r150-170-190-205-212.png (1885x1511 px, cell 26 px, map 22x18)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4_game_2.replay26 --rounds 5,15,35,90,160,230 --window 4 --cols 3 --cell 26 --out games/G2/frames_a_r5-15-35-90-160-230.png
+wrote games/G2/frames_a_r5-15-35-90-160-230.png (1798x1407 px, cell 26 px, map 16x16)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/0d2e0eaa-4a1c-4c39-bf51-8318df2f03b4_game_2.replay26 --rounds 260,330,420,476,490,505 --window 4 --cols 3 --cell 26 --out games/G2/frames_b_r260-330-420-476-490-505.png
+wrote games/G2/frames_b_r260-330-420-476-490-505.png (1798x1407 px, cell 26 px, map 16x16)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/c6e57173-31cb-453e-896d-8a982d336a2d_game_3.replay26 --rounds 40,125,200 --window 4 --cols 3 --cell 20 --out games/G3/frames_a_r40-125-200.png
+wrote games/G3/frames_a_r40-125-200.png (2002x966 px, cell 20 px, map 31x31)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/c6e57173-31cb-453e-896d-8a982d336a2d_game_3.replay26 --rounds 250,300,600 --window 4 --cols 3 --cell 20 --out games/G3/frames_b_r250-300-600.png
+wrote games/G3/frames_b_r250-300-600.png (2002x966 px, cell 20 px, map 31x31)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/c6e57173-31cb-453e-896d-8a982d336a2d_game_3.replay26 --rounds 900,990,999 --window 4 --cols 3 --cell 20 --out games/G3/frames_c_r900-990-999.png
+wrote games/G3/frames_c_r900-990-999.png (2002x966 px, cell 20 px, map 31x31)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/2ecff1f3-20af-4acc-9f26-148da2bc2c1c_game_4.replay26 --rounds 5,40,75,125,160,200 --window 4 --cols 3 --cell 22 --out games/G4/frames_a_r5-40-75-125-160-200.png
+wrote games/G4/frames_a_r5-40-75-125-160-200.png (1867x1382 px, cell 22 px, map 26x20)
+$ python3 -I ../../../tools/replay/render.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/2ecff1f3-20af-4acc-9f26-148da2bc2c1c_game_4.replay26 --rounds 238,246,272,280,290,299 --window 4 --cols 3 --cell 22 --out games/G4/frames_b_r238-246-272-280-290-299.png
+wrote games/G4/frames_b_r238-246-272-280-290-299.png (1867x1382 px, cell 22 px, map 26x20)

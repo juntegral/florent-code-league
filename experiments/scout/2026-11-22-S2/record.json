@@ -1,0 +1,23 @@
+{
+ "experiment": "scout/2026-11-22-S2 layer 2",
+ "question": "S2: how do top teams win against strong opponents (docs/scout-method.md section 5); four main games of experiments/scout/2026-11-22-layer01/selection.md section 3",
+ "expectation": "expect.md, committed in 8dd6266 before any of the four games was decoded; not edited",
+ "games": {"G1": "0d2e0eaa game 7 tjorn, A we eat rocks (won, core_destroyed r212), B Merch Trader",
+           "G2": "0d2e0eaa game 2 fano, A we eat rocks, B Merch Trader (won, core_destroyed r505)",
+           "G3": "c6e57173 game 3 dovre, A we eat rocks, B Merch Trader (won, titanium_collected r1000)",
+           "G4": "2ecff1f3 game 4 heimaey, A Merch Trader, B we eat rocks (won, core_destroyed r299)"},
+ "reserves_opened": false,
+ "constraints_kept": ["every decode and render passes tools/replay/render.py _refuse_holdout first", "no server call", "one process at a time", "no replay file in this folder"],
+ "order": [
+  {"step": 1, "cmd": "python3 -I experiments/scout/2026-11-22-S2/read_s2.py G1 G2 G3 G4", "out": ["read_s2.out", "games/G*/read.txt", "games/G*/series.tsv"], "note": "first run before any output was read; sections 'sentinels', 'core duel', 'mine removals', 'builder throws' added after reading G1-G2; spike strike counting fixed (one strike = several fire rows) after reading G4; the committed outputs are from the last run"},
+  {"step": 2, "cmd": "python3 -I tools/replay/render.py REPLAY --rounds ... --window 4 --cols 3 --cell N --out games/Gn/frames_*.png", "out": ["render.out", "games/G*/frames_*.png"], "note": "render.out's first G1 line (cell 36) wrote a file that was deleted and redrawn at cell 26"},
+  {"step": 3, "cmd": "python3 -I experiments/scout/2026-11-22-S2/moves_s2.py Gn --from A --to B [--no-belts] [--kinds ...]", "out": ["games/G1/moves_r0-60.txt", "games/G1/moves_r60-212_struct.txt", "games/G1/moves_r150-212_attack_heal.txt", "games/G3/moves_r0-80.txt", "games/G4/moves_r0-300_struct.txt"]},
+  {"step": 4, "cmd": "python3 -I experiments/scout/2026-11-22-S2/tally_s2.py", "out": ["tally_s2.out"]},
+  {"step": 5, "cmd": "python3 -I experiments/scout/2026-11-22-S2/kill_s2.py", "out": ["kill_s2.out"]},
+  {"step": 6, "cmd": "python3 -I experiments/scout/2026-11-22-S2/sentinel_hits_s2.py", "out": ["sentinel_hits_s2.out"], "note": "spike strike counting deduplicated like read_s2.py"}
+ ],
+ "bets": {"F1 in both won games (G1, G3)": "miss", "F2 mines on own side": "hit (103/119 own side, 7 triggered)", "F3 MT titanium win by rebuilding": "miss (11 of 13 rebuilds are the r985-995 pump; gap 1570 already at r250)", "biggest difference = first contact timing and means": "miss (first contact r8-52 on both sides; the difference is the titanium gate of PLACE/departure and firing before 4 sentinels)"},
+ "notes": ["G1-tjorn.md", "G2-fano.md", "G3-dovre.md", "G4-heimaey.md"],
+ "summary": "summary.md was refused by the harness (agent report files); its text is in the agent's hand-back to the main session",
+ "metadata_exposure": "ops/cache/match_info rows of the three matches (map name, turret counts, win condition) were printed once, including rows of sealed-map games of the same matches; not used, no replay or feature file of those games opened"
+}

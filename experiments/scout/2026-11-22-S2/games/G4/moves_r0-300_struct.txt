@@ -1,0 +1,154 @@
+$ python3 -I moves_s2.py G4 --from 0 --to 300 --no-belts --kinds place,remove,mine
+G4 2ecff1f3 game 4 heimaey  A=MT core (3, 5)  B=WER core (21, 13)  (d = own/enemy Chebyshev)
+r   0 MT  place  builder_bot ( 4, 7) d 1/17
+r   0 WER place  builder_bot (21,12) d 1/17
+r   1 MT  place  builder_bot ( 5, 6) d 1/16
+r   1 WER place  builder_bot (20,13) d 1/16
+r   1 MT  place  launcher    ( 4, 8) d 2/17
+r   1 WER place  launcher    (21,11) d 2/17
+r   2 MT  place  builder_bot ( 3, 7) d 1/18
+r   2 WER place  builder_bot (23,13) d 1/19
+r   2 WER place  spike       (20,12) d 1/16
+r   2 WER remove launcher    (21,11) d 2/17
+r   3 MT  place  builder_bot ( 4, 7) d 1/17
+r   3 MT  place  mine        ( 8,10) d 4/13
+r   3 WER place  launcher    (16, 8) d 5/12
+r   3 WER place  spike       (23,12) d 1/19
+r   4 MT  place  builder_bot ( 3, 7) d 1/18
+r   4 WER place  spike       (20,15) d 1/16
+r   4 WER remove launcher    (16, 8) d 5/12
+r   6 WER place  spike       (23,15) d 1/19
+r   7 MT  place  mine        (10,13) d 7/11
+r   9 WER place  mine        ( 7, 8) d 14/3
+r   9 WER place  mine        (17,13) d 4/13
+r  10 WER place  mine        ( 8, 9) d 13/4
+r  11 WER place  mine        (18,13) d 3/14
+r  13 WER place  mine        (18,10) d 3/14
+r  15 WER place  mine        (20,11) d 2/16
+r  15 MT  remove launcher    ( 4, 8) d 2/17
+r  16 WER place  mine        (19,10) d 3/15
+r  18 MT  place  mine        (18,15) d 14/3
+r  23 MT  place  mine        (13, 6) d 9/8
+r  25 MT  place  mine        (13, 5) d 9/8
+r  26 WER place  harvester   (25, 9) d 4/21
+r  27 MT  place  mine        (13, 4) d 9/9
+r  28 MT  place  spike       ( 6, 2) d 3/15
+r  29 MT  place  mine        (13, 3) d 9/10
+r  31 MT  place  harvester   ( 0,10) d 4/21
+r  36 MT  place  harvester   ( 9, 1) d 5/12
+r  37 WER place  spike       ( 4, 2) d 17/3
+r  48 WER place  harvester   (23, 1) d 12/19
+r  50 MT  remove mine        (18,15) d 14/3
+r  51 MT  place  spike       ( 3, 3) d 2/18
+r  61 WER place  launcher    (20,10) d 3/16
+r  64 WER remove spike       ( 4, 2) d 17/3
+r  65 WER place  harvester   (22, 2) d 11/18
+r  68 MT  place  spike       (24, 8) d 20/5
+r  70 MT  place  mine        (10, 8) d 6/11
+r  75 WER place  spike       (24, 7) d 6/20
+r  77 WER remove harvester   (25, 9) d 4/21
+r  86 MT  place  spike       ( 6, 0) d 5/15
+r  88 MT  remove spike       (24, 8) d 20/5
+r  91 WER place  mine        (22, 7) d 6/18
+r  92 MT  place  spike       (19,12) d 15/2
+r  93 WER remove mine        (20,11) d 2/16
+r  93 WER remove mine        (18,13) d 3/14
+r 100 WER place  harvester   (25, 9) d 4/21
+r 110 MT  place  harvester   (10, 1) d 6/12
+r 116 MT  place  harvester   (12, 0) d 8/13
+r 120 WER place  spike       (11, 1) d 12/7
+r 124 WER place  spike       ( 8, 2) d 13/4
+r 128 WER place  launcher    (19,11) d 2/15
+r 129 WER remove spike       (20,12) d 1/16
+r 129 MT  remove builder_bot (11, 0) d 7/13
+r 129 MT  remove harvester   (12, 0) d 8/13
+r 129 MT  remove harvester   (10, 1) d 6/12
+r 133 MT  remove harvester   ( 9, 1) d 5/12
+r 137 WER place  spike       (20,11) d 2/16
+r 137 WER remove launcher    (19,11) d 2/15
+r 140 WER place  launcher    (17,12) d 4/13
+r 140 MT  place  harvester   ( 4,17) d 11/17
+r 141 MINE   mine 1843 at (18,10) victim MT builder_bot
+r 141 WER remove mine        (18,10) d 3/14
+r 141 MT  remove builder_bot (18,10) d 14/3
+r 147 WER place  spike       (20,12) d 1/16
+r 150 MT  remove spike       (19,12) d 15/2
+r 157 WER place  spike       ( 6, 6) d 15/2
+r 159 MT  place  spike       ( 5, 7) d 1/16
+r 160 MT  remove builder_bot (19,13) d 15/2
+r 167 WER place  spike       ( 6, 7) d 15/2
+r 170 MT  place  harvester   ( 5,17) d 11/16
+r 172 WER remove spike       ( 6, 6) d 15/2
+r 174 MT  place  mine        ( 5,16) d 10/16
+r 175 WER place  mine        (18,12) d 3/14
+r 176 WER place  harvester   (13,19) d 8/13
+r 176 MT  remove spike       ( 5, 7) d 1/16
+r 178 MT  place  launcher    ( 4, 9) d 3/17
+r 182 MT  place  spike       ( 5, 7) d 1/16
+r 183 WER remove spike       ( 6, 7) d 15/2
+r 184 WER place  harvester   (16,18) d 5/12
+r 186 MT  place  harvester   ( 1,18) d 12/20
+r 190 WER place  harvester   (15,18) d 6/12
+r 193 MT  place  spike       ( 3,12) d 6/18
+r 194 MINE   mine 3483 at ( 8,10) victim WER builder_bot
+r 194 MT  remove mine        ( 8,10) d 4/13
+r 194 WER remove builder_bot ( 8,10) d 13/4
+r 195 MT  place  spike       ( 7, 3) d 3/14
+r 196 WER place  mine        (22, 8) d 5/18
+r 198 MT  remove launcher    ( 4, 9) d 3/17
+r 201 MT  place  mine        ( 4, 9) d 3/17
+r 202 WER place  mine        (18, 9) d 4/14
+r 208 WER place  builder_bot (20,13) d 1/16
+r 208 WER place  mine        (18,13) d 3/14
+r 208 WER remove spike       ( 8, 2) d 13/4
+r 213 MT  place  builder_bot ( 4, 7) d 1/17
+r 213 MT  place  mine        ( 4, 2) d 3/17
+r 215 WER place  builder_bot (20,13) d 1/16
+r 215 WER place  mine        (16, 8) d 5/12
+r 215 MT  place  mine        ( 2, 3) d 2/19
+r 217 WER place  mine        (16, 7) d 6/12
+r 217 MT  place  mine        ( 1, 3) d 2/20
+r 218 WER place  mine        (17, 8) d 5/13
+r 218 MT  place  harvester   ( 9, 1) d 5/12
+r 219 MT  place  mine        ( 1, 4) d 2/20
+r 221 WER place  mine        (17,10) d 4/13
+r 221 MT  place  mine        ( 1, 5) d 2/20
+r 224 WER place  mine        (20, 8) d 5/16
+r 226 WER place  mine        (21, 8) d 5/17
+r 227 WER place  harvester   (16,17) d 5/12
+r 230 MT  place  mine        ( 2, 8) d 2/19
+r 232 MT  place  mine        ( 1, 8) d 2/20
+r 232 WER place  spike       ( 6, 6) d 15/2
+r 234 WER place  spike       ( 6, 7) d 15/2
+r 235 MT  place  builder_bot ( 4, 7) d 1/17
+r 235 WER place  harvester   (15,17) d 6/11
+r 237 MT  place  mine        ( 5, 8) d 2/16
+r 237 MT  remove spike       ( 5, 7) d 1/16
+r 239 MT  place  spike       ( 5, 7) d 1/16
+r 239 MT  remove mine        ( 5, 8) d 2/16
+r 240 WER place  spike       ( 4,10) d 17/4
+r 241 MT  remove mine        ( 4, 9) d 3/17
+r 244 WER remove spike       ( 6, 6) d 15/2
+r 246 MT  place  spike       ( 4, 9) d 3/17
+r 247 MT  place  mine        ( 5, 8) d 2/16
+r 247 MT  remove mine        ( 5, 8) d 2/16
+r 248 WER remove spike       ( 6, 7) d 15/2
+r 251 MT  place  spike       (11, 0) d 7/13
+r 254 WER place  harvester   ( 6,17) d 15/11
+r 259 MT  remove builder_bot (10, 0) d 6/13
+r 259 WER remove spike       ( 4,10) d 17/4
+r 261 MT  place  harvester   ( 3,17) d 11/18
+r 264 WER remove spike       (11, 1) d 12/7
+r 268 MT  place  mine        ( 5, 8) d 2/16
+r 271 MT  remove mine        ( 1, 5) d 2/20
+r 272 WER place  sentinel    ( 1, 5) d 20/2
+r 274 MT  place  mine        ( 6, 8) d 2/15
+r 277 MT  remove mine        ( 2, 8) d 2/19
+r 278 WER place  sentinel    ( 2, 8) d 19/2
+r 282 MT  place  spike       ( 2, 7) d 1/19
+r 284 WER place  sentinel    ( 0, 5) d 21/3
+r 295 WER remove sentinel    ( 2, 8) d 19/2
+r 299 MINE   mine 1258 at (10,13) victim WER builder_bot
+r 299 MT  remove mine        (10,13) d 7/11
+r 299 WER remove builder_bot (10,13) d 11/7
+r 299 MT  remove core        ( 3, 5) d 0/18

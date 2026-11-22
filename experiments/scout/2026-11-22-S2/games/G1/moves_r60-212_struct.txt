@@ -1,0 +1,73 @@
+$ python3 -I moves_s2.py G1 --from 60 --to 212 --no-belts --kinds place,remove,mine,fire
+G1 0d2e0eaa game 7 tjorn  A=WER core (3, 13)  B=MT core (17, 13)  (d = own/enemy Chebyshev)
+r  64 WER place  harvester   ( 9,16) d 5/8
+r  65 WER remove mine        (10,17) d 6/7
+r  73 MT  place  harvester   (21, 1) d 12/17
+r  74 WER remove mine        (10,16) d 6/7
+r  88 WER place  barrier     (16,12) d 12/1
+r  92 MT  place  harvester   (21, 0) d 13/17
+r 102 MT  place  harvester   (16, 0) d 13/13
+r 111 MT  place  mine        (10, 4) d 9/9
+r 116 WER place  harvester   ( 8,16) d 4/9
+r 116 MT  place  harvester   (16, 1) d 12/12
+r 118 MT  place  mine        (17, 1) d 12/13
+r 131 MT  place  launcher    (21,11) d 3/17
+r 135 MT  place  spike       (16,11) d 2/12
+r 136 WER place  builder_bot ( 5,13) d 1/12
+r 144 WER remove barrier     (16,12) d 12/1
+r 150 WER place  mine        ( 4, 8) d 5/13
+r 154 WER place  spike       (12,16) d 8/5
+r 162 WER place  mine        ( 4, 9) d 4/13
+r 163 MT  remove harvester   (13,16) d 4/9
+r 168 WER place  sentinel    (13,10) d 9/4
+r 169 MT  place  builder_bot (16,12) d 1/12
+r 169 WER fire   sentinel (13,10) -> (17,14)
+r 170 MT  place  builder_bot (16,13) d 1/12
+r 171 MT  place  builder_bot (16,12) d 1/12
+r 171 WER fire   sentinel (13,10) -> (17,14)
+r 173 WER fire   sentinel (13,10) -> (17,14)
+r 175 WER fire   sentinel (13,10) -> (17,14)
+r 176 MT  place  builder_bot (16,13) d 1/12
+r 177 WER fire   sentinel (13,10) -> (17,14)
+r 179 MT  place  builder_bot (16,13) d 1/12
+r 179 WER fire   sentinel (13,10) -> (17,14)
+r 180 MT  remove builder_bot ( 3,11) d 14/2
+r 181 WER fire   sentinel (13,10) -> (17,14)
+r 182 MT  place  builder_bot (16,13) d 1/12
+r 183 WER fire   sentinel (13,10) -> (17,14)
+r 184 MT  place  spike       ( 1,13) d 16/2
+r 185 WER fire   sentinel (13,10) -> (17,14)
+r 187 WER fire   sentinel (13,10) -> (17,14)
+r 189 WER place  sentinel    (13,17) d 9/4
+r 189 WER fire   sentinel (13,10) -> (17,14)
+r 190 WER fire   sentinel (13,17) -> (17,13)
+r 191 WER fire   sentinel (13,10) -> (17,14)
+r 192 WER fire   sentinel (13,17) -> (17,13)
+r 193 WER fire   sentinel (13,10) -> (17,14)
+r 194 WER fire   sentinel (13,17) -> (17,13)
+r 195 WER fire   sentinel (13,10) -> (17,14)
+r 196 WER fire   sentinel (13,17) -> (17,13)
+r 197 WER fire   sentinel (13,10) -> (17,14)
+r 198 MT  place  builder_bot (16,13) d 1/12
+r 198 WER fire   sentinel (13,17) -> (17,13)
+r 199 WER fire   sentinel (13,10) -> (17,14)
+r 200 WER fire   sentinel (13,17) -> (17,13)
+r 201 WER fire   sentinel (13,10) -> (17,14)
+r 202 WER fire   sentinel (13,17) -> (17,13)
+r 203 WER fire   sentinel (13,10) -> (17,14)
+r 204 WER fire   sentinel (13,17) -> (17,13)
+r 205 WER fire   sentinel (13,10) -> (17,14)
+r 206 WER fire   sentinel (13,17) -> (17,13)
+r 207 WER fire   sentinel (13,10) -> (17,14)
+r 208 WER fire   sentinel (13,17) -> (17,13)
+r 209 WER fire   sentinel (13,10) -> (17,14)
+r 209 WER remove spike       ( 2,12) d 1/15
+r 210 WER place  spike       ( 2,12) d 1/15
+r 210 WER fire   sentinel (13,17) -> (17,13)
+r 211 WER fire   sentinel (13,10) -> (17,14)
+r 211 MT  place  spike       (14,16) d 3/10
+r 212 MINE   mine 4866 at (13,14) victim WER builder_bot
+r 212 MT  remove mine        (13,14) d 4/9
+r 212 WER remove builder_bot (13,14) d 9/4
+r 212 WER fire   sentinel (13,17) -> (17,13)
+r 212 MT  remove core        (17,13) d 0/13

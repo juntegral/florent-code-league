@@ -1,0 +1,106 @@
+G1  0d2e0eaa game 7  map tjorn 22x18  A=WER core (3, 13)  B=MT core (17, 13)
+result: winner A (WER) by core_destroyed after 213 turns; final ti_collected A 230 B 1300
+built (whole game): A {"barrier": 4, "builder_bot": 4, "conveyor": 21, "core": 1, "harvester": 3, "launcher": 3, "mine": 4, "sentinel": 2, "spike": 8}
+                    B {"builder_bot": 12, "conveyor": 53, "core": 1, "harvester": 5, "launcher": 2, "mine": 8, "spike": 5}
+lost  (whole game): A {"barrier": 1, "builder_bot": 1, "conveyor": 4, "launcher": 3, "mine": 2, "spike": 1}
+                    B {"builder_bot": 2, "conveyor": 6, "core": 1, "harvester": 1, "mine": 4, "spike": 1}
+cores: A d_enemy of B core block = 14 (Chebyshev between blocks)
+
+== series every 25 rounds (per team: conn(volt) harv ti ti_coll(+d) volt ammo bots spk mine sen gun lau bar core_hp)
+r   0  WER: 0(0) h0 ti470 tc0(+0) v0 a0 b1 s0 m0 S0 G0 L0 B0 hp500  MT: 0(0) h0 ti470 tc0(+0) v0 a0 b1 s0 m0 S0 G0 L0 B0 hp500
+r  25  WER: 0(0) h1 ti107 tc0(+0) v0 a0 b3 s4 m2 S0 G0 L0 B0 hp500  MT: 0(0) h0 ti165 tc0(+0) v0 a0 b5 s1 m4 S0 G0 L1 B0 hp500
+r  50  WER: 1(1) h1 ti36 tc0(+0) v0 a100 b3 s6 m2 S0 G0 L0 B0 hp500  MT: 1(0) h1 ti7 tc20(+20) v0 a0 b5 s1 m2 S0 G0 L1 B0 hp500
+r  75  WER: 1(1) h2 ti11 tc0(+0) v10 a220 b3 s6 m0 S0 G0 L0 B3 hp500  MT: 2(0) h2 ti12 tc80(+60) v0 a0 b4 s1 m3 S0 G0 L1 B0 hp500
+r 100  WER: 2(2) h2 ti18 tc0(+0) v10 a360 b3 s6 m0 S0 G0 L0 B4 hp500  MT: 3(0) h3 ti61 tc190(+110) v0 a0 b4 s1 m3 S0 G0 L1 B0 hp500
+r 125  WER: 3(2) h3 ti41 tc20(+20) v0 a680 b3 s6 m0 S0 G0 L0 B4 hp500  MT: 5(0) h5 ti106 tc370(+180) v0 a0 b4 s1 m5 S0 G0 L1 B0 hp500
+r 150  WER: 3(2) h3 ti68 tc80(+60) v10 a920 b4 s6 m1 S0 G0 L0 B3 hp500  MT: 5(0) h5 ti332 tc650(+280) v0 a0 b4 s2 m5 S0 G0 L2 B0 hp500
+r 175  WER: 3(2) h3 ti40 tc140(+60) v10 a1140 b4 s7 m2 S1 G0 L0 B3 hp500  MT: 4(0) h4 ti413 tc940(+290) v0 a0 b7 s2 m5 S0 G0 L2 B0 hp428
+r 200  WER: 3(2) h3 ti58 tc200(+60) v10 a1220 b4 s7 m2 S2 G0 L0 B3 hp500  MT: 4(0) h4 ti152 tc1190(+250) v0 a0 b10 s3 m5 S0 G0 L2 B0 hp168
+r 212  WER: 3(2) h3 ti47 tc230(+30) v0 a1220 b3 s7 m2 S2 G0 L0 B3 hp500  MT: 0(0) h4 ti169 tc1300(+110) v0 a0 b10 s4 m4 S0 G0 L2 B0 hp0
+
+== spikes (placement round, team, tile, d_own, d_enemy, enemy line tiles adjacent [connected], own line adjacent, ore?, died, strikes (one per round), enemy builders killed, enemy building hits)
+  WER spikes: 8
+    r 210 WER ( 2,12) d_own  1 d_enemy 15  enemy_line 0 [conn 0]  own_line 1  ore False  died None  shots 1  kills 0  bhits 1
+    r   3 WER ( 2,12) d_own  1 d_enemy 15  enemy_line 0 [conn 0]  own_line 0  ore False  died 209  shots 25  kills 1  bhits 11
+    r   6 WER ( 2,15) d_own  1 d_enemy 15  enemy_line 0 [conn 0]  own_line 1  ore False  died None  shots 17  kills 0  bhits 0
+    r  38 WER ( 0,15) d_own  3 d_enemy 17  enemy_line 0 [conn 0]  own_line 0  ore False  died None  shots 15  kills 0  bhits 0
+    r   4 WER ( 5,15) d_own  1 d_enemy 12  enemy_line 0 [conn 0]  own_line 0  ore False  died None  shots 17  kills 0  bhits 0
+    r  39 WER ( 1,16) d_own  2 d_enemy 16  enemy_line 0 [conn 0]  own_line 0  ore False  died None  shots 18  kills 1  bhits 0
+    r 154 WER (12,16) d_own  8 d_enemy  5  enemy_line 6 [conn 6]  own_line 0  ore True  died None  shots 8  kills 0  bhits 13
+    r   2 WER ( 5,12) d_own  1 d_enemy 12  enemy_line 0 [conn 0]  own_line 0  ore False  died None  shots 17  kills 0  bhits 0
+  MT spikes: 5
+    r 184 MT ( 1,13) d_own 16 d_enemy  2  enemy_line 2 [conn 2]  own_line 0  ore False  died None  shots 7  kills 0  bhits 11
+    r   7 MT (16,16) d_own  2 d_enemy 12  enemy_line 0 [conn 0]  own_line 1  ore False  died None  shots 3  kills 0  bhits 3
+    r 135 MT (16,11) d_own  2 d_enemy 12  enemy_line 0 [conn 0]  own_line 3  ore False  died None  shots 3  kills 0  bhits 3
+    r 211 MT (14,16) d_own  3 d_enemy 10  enemy_line 0 [conn 0]  own_line 4  ore False  died None  shots 1  kills 0  bhits 1
+    r  34 MT ( 1,13) d_own 16 d_enemy  2  enemy_line 2 [conn 2]  own_line 0  ore False  died 46  shots 3  kills 0  bhits 7
+
+== mines (placement round, team, tile, d_own, d_enemy, own line adjacent (N4/N8), nearest own line tile (Cheb), enemy line adjacent N8, ore?, fate)
+  WER mines: 4, triggered 0
+    r  16 WER (10,17) d_own  6 d_enemy  7  own_line N4 0 N8 0  nearest_own_line 5  enemy_line 0  ore False  removed r65 (not by trigger)
+    r 162 WER ( 4, 9) d_own  4 d_enemy 13  own_line N4 0 N8 0  nearest_own_line 3  enemy_line 0  ore False  alive at end
+    r 150 WER ( 4, 8) d_own  5 d_enemy 13  own_line N4 0 N8 0  nearest_own_line 4  enemy_line 0  ore False  alive at end
+    r  14 WER (10,16) d_own  6 d_enemy  7  own_line N4 0 N8 0  nearest_own_line 5  enemy_line 0  ore False  removed r74 (not by trigger)
+  MT mines: 8, triggered 1
+    r  28 MT (13,14) d_own  4 d_enemy  9  own_line N4 0 N8 0  nearest_own_line 2  enemy_line 0  ore False  TRIGGERED r212 victim WER builder_bot
+    r  19 MT (12,17) d_own  5 d_enemy  8  own_line N4 0 N8 0  nearest_own_line 4  enemy_line 0  ore False  removed r38 (not by trigger)
+    r 118 MT (17, 1) d_own 12 d_enemy 13  own_line N4 3 N8 7  nearest_own_line 1  enemy_line 0  ore False  alive at end
+    r  56 MT (18, 8) d_own  5 d_enemy 14  own_line N4 0 N8 0  nearest_own_line 2  enemy_line 0  ore False  alive at end
+    r  21 MT (11,17) d_own  6 d_enemy  7  own_line N4 0 N8 0  nearest_own_line 5  enemy_line 0  ore False  removed r42 (not by trigger)
+    r 111 MT (10, 4) d_own  9 d_enemy  9  own_line N4 0 N8 0  nearest_own_line 6  enemy_line 0  ore False  alive at end
+    r   4 MT (10, 9) d_own  7 d_enemy  6  own_line N4 0 N8 0  nearest_own_line None  enemy_line 0  ore False  alive at end
+    r  23 MT (11,16) d_own  6 d_enemy  7  own_line N4 0 N8 0  nearest_own_line 5  enemy_line 0  ore False  removed r39 (not by trigger)
+
+== builder deaths (round, team, born, tile, d_own, d_enemy, cause, last actions)
+  r  52 MT born r0 at ( 0,17) d_own 17 d_enemy  3  cause spike     last: r1 build launcher/MT(15,13); r4 build mine/MT(10,9); r34 build spike/MT(1,13); r35 heal spike/MT(1,13)
+  r 212 WER born r2 at (13,14) d_own  9 d_enemy  4  cause mine      last: r199 heal sentinel/WER(13,17); r202 heal sentinel/WER(13,17); r203 heal sentinel/WER(13,17); r206 heal sentinel/WER(13,17); r207 heal sentinel/WER(13,17); r210 heal sentinel/WER(13,17)
+  r 180 MT born r2 at ( 3,11) d_own 14 d_enemy  2  cause spike     last: r106 build conveyor/MT(19,2); r108 build conveyor/MT(18,2); r110 build conveyor/MT(17,2); r112 build conveyor/MT(16,2); r116 build harvester/MT(16,1); r118 build mine/MT(17,1)
+  WER builder deaths by cause: {"mine": 1} (builders spawned 4)
+  MT builder deaths by cause: {"spike": 2} (builders spawned 12)
+
+== builder actions by team, kind of action x target kind x zone (zone: d_enemy<=6 'enemy', d_own<=6 'home', else 'mid'; zone of the target tile)
+  WER: build conveyor home 21, heal spike home 20, build spike home 7, heal sentinel enemy 7, build barrier enemy 4, build mine home 4, build harvester home 3, attack mine(enemy) enemy 3, build sentinel enemy 2, build launcher home 2, build spike enemy 1, build launcher enemy 1
+  MT: build conveyor home 35, heal core home 27, heal spike enemy 21, build conveyor mid 18, attack sentinel(enemy) home 18, build mine home 5, build harvester mid 4, build spike home 3, build launcher home 2, build spike enemy 2, build mine mid 2, build mine enemy 1, attack spike(enemy) home 1, build harvester home 1
+
+== first contact
+  WER: first damage dealt to MT r34 [('spike', (1, 13))]; first builder attack on an MT building (37, 'attack', 'mine', 'B', (11, 16)); first WER builder within Chebyshev 6 of MT core: (4, 218684564, (13, 14))
+    spikes on the enemy side of the board (d_enemy < d_own): 1 of 8; first at r154
+  MT: first damage dealt to WER r8 [('launcher', (15, 15))]; first builder attack on an WER building (191, 'attack', 'sentinel', 'A', (13, 17)); first MT builder within Chebyshev 6 of WER core: (3, 82072163, (10, 10))
+    spikes on the enemy side of the board (d_enemy < d_own): 2 of 5; first at r184
+
+== cuts suffered (line tile of t removed after damage, conn(r) < conn(r-1)); means = what hit the tile in r-5..r
+  WER: 0 cut events
+  MT: 1 cut events
+    r 163 harvester (13,16) d_own 4 means ['spike'] conn 5->4
+
+== harvesters: built, rebuilt on a tile that had held the same team's harvester before, lost
+  WER: built 3, distinct tiles 3, rebuilds 0 (rounds []), lost 0 (rounds [])
+  MT: built 5, distinct tiles 5, rebuilds 0 (rounds []), lost 1 (rounds [163])
+
+== last 100 rounds (r113..r212): built by kind, ti_collected gained, ti/volt/ammo change
+  WER: built {"builder_bot": 1, "harvester": 1, "mine": 2, "sentinel": 2, "spike": 2}; ti_collected +230; ti 41->47; volt 0->0; ammo 580->1220; volt_collected +490; builder attacks 0, heals 18
+  MT: built {"builder_bot": 7, "harvester": 1, "launcher": 1, "mine": 1, "spike": 3}; ti_collected +1040; ti 37->169; volt 0->0; ammo 0->0; volt_collected +0; builder attacks 19, heals 47
+
+== core damage by source (team whose core is hit: per source, total damage, first/last round)
+  WER core (hit by MT): ; heals on own core 0; core hp end 500
+  MT core (hit by WER): sentinel dmg 612 (34 events) r169-r212; heals on own core 27; core hp end 0
+
+== sentinels / gunners / launchers / barriers placed (round, team, tile, d_own, d_enemy)
+  WER: r168 sentinel (13,10) 9/4; r3 launcher (8,15) 4/9 died r4; r7 launcher (15,15) 11/2 died r16; r52 barrier (19,14) 15/1; r189 sentinel (13,17) 9/4; r88 barrier (16,12) 12/1 died r144; r58 barrier (19,12) 15/1; r1 launcher (4,11) 2/13 died r2; r54 barrier (19,15) 15/1
+  MT: r131 launcher (21,11) 3/17; r1 launcher (15,13) 2/11
+
+== sentinels: born, tile, d_own/d_enemy, died, shots fired, shots at the enemy core, what took its HP (enemy builder attacks x2, enemy turret fire), heals received
+  WER r168 (13,10) 9/4 died None: shots 22, at core 22; enemy builder hits 0, enemy turret shots 0; heals 0
+  WER r189 (13,17) 9/4 died None: shots 12, at core 12; enemy builder hits 18, enemy turret shots 0; heals 7
+
+== core duel by 25-round window: damage to the core, heals on it (+4 each, R-HEAL-01), own sentinels alive (max)
+  WER core: never hit, never healed
+  MT core: r150-174 dmg 54 heal 0 (+0) WER sentinels<=1; r175-199 dmg 324 heal 15 (+60) WER sentinels<=2; r200-212 dmg 234 heal 12 (+48) WER sentinels<=2
+
+== mine removals (not by trigger): what took its HP in its last 2 rounds (enemy spike strike next to it, enemy builder attack) or none (owner's destroy); what stood on the tile within 3 rounds after
+  WER: none -> empty: 1; none -> WER conveyor: 1
+  MT: none -> MT conveyor: 1; none -> empty: 1; enemy builder attack -> empty: 1
+
+== builder throws (a builder's position changes by more than 1 tile in one round: a launcher throw, R-LAU-02)
+  WER: 3 throws; r2 (4, 12)->(7, 15) d_enemy 13->10; r4 (7, 15)->(13, 14) d_enemy 10->4; r8 (14, 16)->(18, 11) d_enemy 3->2
+  MT: 1 throws; r2 (16, 13)->(11, 10) d_enemy 12->7

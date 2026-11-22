@@ -1,0 +1,77 @@
+$ python3 -I moves_s2.py G3 --from 0 --to 80 --no-belts
+G3 c6e57173 game 3 dovre  A=WER core (2, 2)  B=MT core (27, 27)  (d = own/enemy Chebyshev)
+r   0 WER place  builder_bot ( 4, 3) d 1/24
+r   0 MT  place  builder_bot (26,27) d 1/24
+r   1 WER place  builder_bot ( 3, 4) d 1/24
+r   1 MT  place  builder_bot (27,26) d 1/24
+r   1 WER place  launcher    ( 5, 3) d 2/24
+r   1 MT  place  launcher    (25,27) d 2/24
+r   2 WER place  builder_bot ( 3, 1) d 1/26
+r   2 MT  place  builder_bot (26,28) d 1/25
+r   2 WER place  spike       ( 4, 4) d 1/23
+r   2 WER remove launcher    ( 5, 3) d 2/24
+r   3 MT  place  builder_bot (26,27) d 1/24
+r   3 WER place  launcher    ( 9, 7) d 6/20
+r   3 WER place  spike       ( 4, 1) d 1/26
+r   4 MT  place  builder_bot (28,26) d 1/25
+r   4 MT  place  launcher    (20,23) d 7/20
+r   4 WER place  spike       ( 1, 4) d 1/26
+r   4 WER remove launcher    ( 9, 7) d 6/20
+r   6 WER place  spike       ( 1, 1) d 1/26
+r   8 MT  place  harvester   (29,25) d 2/26
+r  10 MT  place  harvester   (25,29) d 2/26
+r  11 WER place  launcher    ( 1, 6) d 3/26
+r  12 MT  place  mine        (29,19) d 8/26
+r  13 WER place  launcher    ( 6, 1) d 3/26
+r  14 WER place  harvester   ( 1, 5) d 2/26
+r  17 WER place  harvester   ( 5, 1) d 2/26
+r  24 MT  place  mine        (21,18) d 9/18
+r  28 WER place  mine        ( 5, 5) d 2/22
+r  32 MT  place  spike       ( 3, 6) d 24/3
+r  33 WER dmg    conveyor    ( 2, 5) -12 -> hp 8
+r  33 WER dmg    conveyor    ( 3, 5) -12 -> hp 8
+r  34 WER heal   bot7732 at ( 3, 4) -> ( 3, 5) WER conveyor
+r  35 WER heal   bot7732 at ( 3, 4) -> ( 3, 5) WER conveyor
+r  36 WER heal   bot7732 at ( 3, 4) -> ( 3, 5) WER conveyor
+r  37 WER dmg    conveyor    ( 2, 5) -12 -> hp -4
+r  37 WER dmg    conveyor    ( 3, 5) -12 -> hp 8
+r  41 WER place  barrier     (29,27) d 26/1
+r  41 WER place  spike       ( 4, 5) d 2/23
+r  41 WER dmg    builder_bot ( 3, 5) -12 -> hp 28
+r  41 WER dmg    spike       ( 4, 5) -12 -> hp 28
+r  42 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  42 MT  dmg    spike       ( 3, 6) -12 -> hp 28
+r  43 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  44 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  44 MT  place  harvester   (23,15) d 12/20
+r  45 WER place  barrier     (29,28) d 26/1
+r  45 WER dmg    builder_bot ( 3, 5) -12 -> hp 16
+r  45 WER dmg    spike       ( 4, 5) -12 -> hp 28
+r  46 MT  dmg    spike       ( 3, 6) -12 -> hp 16
+r  47 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  48 WER place  barrier     (28,29) d 26/1
+r  48 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  49 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  49 WER dmg    conveyor    ( 3, 5) -12 -> hp -4
+r  49 WER dmg    spike       ( 4, 5) -12 -> hp 28
+r  50 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  50 MT  dmg    spike       ( 3, 6) -12 -> hp 4
+r  52 WER place  barrier     (27,29) d 26/1
+r  53 WER dmg    spike       ( 4, 5) -12 -> hp 20
+r  54 WER place  barrier     (26,29) d 26/1
+r  54 MT  dmg    spike       ( 3, 6) -12 -> hp -8
+r  54 MT  remove spike       ( 3, 6) d 24/3
+r  58 WER place  barrier     (29,29) d 26/1
+r  59 WER place  mine        ( 4, 7) d 4/23
+r  64 WER place  barrier     (29,26) d 26/1
+r  65 WER place  mine        ( 5, 7) d 4/22
+r  66 WER heal   bot7732 at ( 5, 5) -> ( 4, 5) WER spike
+r  67 WER place  mine        ( 6, 7) d 4/21
+r  70 WER place  spike       ( 8, 7) d 5/20
+r  70 MT  place  harvester   (15,23) d 12/20
+r  71 WER place  mine        ( 9, 6) d 6/21
+r  71 MT  dmg    builder_bot ( 9, 8) -12 -> hp 28
+r  73 WER place  mine        ( 9, 7) d 6/20
+r  74 WER place  mine        ( 7, 7) d 4/20
+r  75 WER place  mine        (10, 7) d 7/20
+r  76 WER place  mine        ( 9, 8) d 6/19

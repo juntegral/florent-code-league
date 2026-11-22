@@ -1,0 +1,69 @@
+$ python3 -I moves_s2.py G1 --from 0 --to 60 --no-belts
+G1 0d2e0eaa game 7 tjorn  A=WER core (3, 13)  B=MT core (17, 13)  (d = own/enemy Chebyshev)
+r   0 WER place  builder_bot ( 4,12) d 1/13
+r   0 MT  place  builder_bot (16,13) d 1/12
+r   1 WER place  builder_bot ( 5,13) d 1/12
+r   1 MT  place  builder_bot (17,12) d 1/13
+r   1 WER place  launcher    ( 4,11) d 2/13
+r   1 MT  place  launcher    (15,13) d 2/11
+r   2 WER place  builder_bot ( 2,13) d 1/15
+r   2 MT  place  builder_bot (16,14) d 1/12
+r   2 WER place  spike       ( 5,12) d 1/12
+r   2 WER remove launcher    ( 4,11) d 2/13
+r   3 MT  place  builder_bot (16,13) d 1/12
+r   3 WER place  launcher    ( 8,15) d 4/9
+r   3 WER place  spike       ( 2,12) d 1/15
+r   4 MT  place  builder_bot (18,12) d 1/14
+r   4 MT  place  mine        (10, 9) d 7/6
+r   4 WER place  spike       ( 5,15) d 1/12
+r   4 WER remove launcher    ( 8,15) d 4/9
+r   6 WER place  spike       ( 2,15) d 1/15
+r   7 WER place  launcher    (15,15) d 11/2
+r   7 MT  place  spike       (16,16) d 2/12
+r   8 WER dmg    launcher    (15,15) -12 -> hp 18
+r  12 WER dmg    launcher    (15,15) -12 -> hp 6
+r  14 WER place  mine        (10,16) d 6/7
+r  16 WER place  mine        (10,17) d 6/7
+r  16 WER dmg    launcher    (15,15) -12 -> hp -6
+r  16 WER remove launcher    (15,15) d 11/2
+r  19 MT  place  mine        (12,17) d 5/8
+r  21 MT  place  mine        (11,17) d 6/7
+r  23 WER place  harvester   ( 9,15) d 5/8
+r  23 MT  place  mine        (11,16) d 6/7
+r  28 MT  place  mine        (13,14) d 4/9
+r  34 MT  place  spike       ( 1,13) d 16/2
+r  34 MT  dmg    spike       ( 1,13) -12 -> hp 28
+r  35 MT  heal   bot2163 at ( 0,13) -> ( 1,13) MT spike
+r  35 WER dmg    spike       ( 2,12) -12 -> hp 28
+r  35 WER dmg    conveyor    ( 2,13) -12 -> hp 8
+r  35 WER dmg    conveyor    ( 2,14) -12 -> hp 8
+r  37 MT  dmg    mine        (11,16) -2 -> hp 3
+r  37 WER attack bot9458 at (10,16) -> (11,16) MT mine
+r  38 WER place  spike       ( 0,15) d 3/17
+r  38 MT  dmg    mine        (11,16) -2 -> hp 1
+r  38 WER attack bot9458 at (10,16) -> (11,16) MT mine
+r  38 MT  remove mine        (12,17) d 5/8
+r  38 MT  dmg    spike       ( 1,13) -12 -> hp 20
+r  39 WER place  spike       ( 1,16) d 2/16
+r  39 MT  place  harvester   (13,16) d 4/9
+r  39 MT  dmg    mine        (11,16) -2 -> hp -1
+r  39 MT  remove mine        (11,16) d 6/7
+r  39 WER attack bot9458 at (10,16) -> (11,16) -
+r  39 WER dmg    spike       ( 2,12) -12 -> hp 16
+r  39 WER dmg    conveyor    ( 2,13) -12 -> hp -4
+r  39 WER dmg    conveyor    ( 2,14) -12 -> hp -4
+r  40 MT  dmg    builder_bot ( 0,17) -12 -> hp 28
+r  42 MT  remove mine        (11,17) d 6/7
+r  42 MT  dmg    spike       ( 1,13) -12 -> hp 8
+r  43 WER dmg    spike       ( 2,12) -12 -> hp 4
+r  43 WER dmg    builder_bot ( 1,14) -12 -> hp 28
+r  44 MT  dmg    builder_bot ( 0,17) -12 -> hp 16
+r  46 MT  dmg    spike       ( 1,13) -12 -> hp -4
+r  46 MT  remove spike       ( 1,13) d 16/2
+r  48 MT  dmg    builder_bot ( 0,17) -12 -> hp 4
+r  52 WER place  barrier     (19,14) d 15/1
+r  52 MT  dmg    builder_bot ( 0,17) -12 -> hp -8
+r  52 MT  remove builder_bot ( 0,17) d 17/3
+r  54 WER place  barrier     (19,15) d 15/1
+r  56 MT  place  mine        (18, 8) d 5/14
+r  58 WER place  barrier     (19,12) d 15/1
