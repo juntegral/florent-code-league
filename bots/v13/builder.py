@@ -1361,6 +1361,10 @@ class Builder:
 
     def turn(self, ct):
         r = ct.get_current_round()
+        pf = self.cfg["debug"]["placebo_from"]
+        if pf is not None and r >= pf and not getattr(self, "_placebo_done", False):
+            self._placebo_done = True   # diagnosis only: re-seed the tie-break rng once (experiments/2026-11-22-switch-diag/placebo.md)
+            self.rng = random.Random((ct.get_id() ^ 0x5bd1e995) + pf)
         self.did = False
         self.read_comms(ct)
         bo = bool(self.cfg["c3"]["narrow"] and self.head[2] and not self.eco)

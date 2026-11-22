@@ -898,6 +898,10 @@ class CoreUnit:
 
     def turn(self, ct):
         r = ct.get_current_round()
+        pf = self.cfg["debug"]["placebo_from"]
+        if pf is not None and r >= pf and not getattr(self, "_placebo_done", False):
+            self._placebo_done = True   # diagnosis only (see builder.py)
+            self.rng = random.Random((ct.get_id() ^ 0x5bd1e995) + pf)
         self.r = r
         if self.sched_on:
             self.process_reports(ct, r)

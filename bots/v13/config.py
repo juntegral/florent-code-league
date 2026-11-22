@@ -65,7 +65,7 @@ DEFAULT = {
     "explore": {"grid": 4},
     "cpu": {"soft_us": 5000},
     "rng": {"ties": True},
-    "debug": {"report": False, "log": False, "defx": False},   # defx: v12 diagnosis 1 events (with log only)
+    "debug": {"report": False, "log": False, "defx": False, "placebo_from": None},   # defx: v12 diagnosis 1 events (with log only)
     # v10 home-cut answer, one switch per method, named as in docs/selection-argument-homecut.md section 7. All off = v4d.
     # home.sense: HomeState and the alerts (no action); line.heal / line.rebuild / line.duel / ring.hold: builder answers
     # (linedef.py); gate.reserve: who and how many stay home on departure; gate.flow: the inflow forecast in the
