@@ -1,0 +1,15 @@
+$ python3 -I experiments/2026-11-22-v12-server/stoprule_v12.py
+(1) version-11 games 42: our timed-out turns 0, stdout errors 0 []
+(3) 5m: 5/7 won [('senja', True), ('fano', False), ('dovre', True), ('hallands', False), ('tjorn', True), ('heimaey', True), ('oresund', True)]
+(3) Leviathan: 5/7 won [('senja', True), ('fano', True), ('dovre', False), ('hallands', True), ('tjorn', False), ('heimaey', True), ('oresund', True)]
+(3) 5m + Leviathan: 10/14 -> no stop (stop at 9 or fewer of 14)
+    economy map oresund, version 11: 6/6 won [('5m', True, 'titanium_collected'), ('The Flott', True, 'titanium_collected'), ('Big O', True, 'titanium_collected'), ('Lorem Ips', True, 'titanium_collected'), ('Pantheon', True, 'titanium_collected'), ('Leviathan', True, 'titanium_collected')]
+    economy map oresund, version 10: 6/6 won [('The Flott', True, 'titanium_collected'), ('5m', True, 'titanium_collected'), ('Pantheon', True, 'titanium_collected'), ('Big O', True, 'titanium_collected'), ('Lorem Ips', True, 'titanium_collected'), ('Leviathan', True, 'titanium_collected')]
+    combat maps 5m                     version 10 5/6  version 11 4/6
+    combat maps Big O                  version 10 1/6  version 11 4/6
+    combat maps Leviathan              version 10 5/6  version 11 4/6
+    combat maps Lorem Ipsum            version 10 2/6  version 11 3/6
+    combat maps Pantheon               version 10 0/6  version 11 1/6
+    combat maps The Flotte Experience  version 10 0/6  version 11 0/6
+    all: version 10 19/42, version 11 22/42
+EXIT lines: none

@@ -1,0 +1,67 @@
+$ python3 -I experiments/2026-11-22-v12-server/scenes_server.py --version 11
+games 42 (deep queue, candidate, our_version 11); read 42; refused {}
+by opponent: [('5m', 7), ('Big O', 7), ('Leviathan', 7), ('Lorem Ipsum', 7), ('Pantheon', 7), ('The Flotte Experience', 7)]
+
+== H1 turret.hold third shots (replay approximation; scene.py h1)
+   triples 276, third shots with no HP fall 2, games with one 1
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_6 The Flotte Exp heimaey   seat A: 2 -> [(86, (6, 11), (4, 11), 'conveyor', 13, 13), (89, (5, 10), (4, 10), 'conveyor', 13, 13)]
+
+== H2 turret.hold server direction: our gunner shots at enemy gunner/sentinel/launcher by h
+   shots 342: h=0 71, h=1 257, h>=2 14 | games with a shot at h>=2: 5 (W 1)
+   5m                     shots   21: h=0    4, h=1   15, h>=2    2
+   Big O                  shots    0: h=0    0, h=1    0, h>=2    0
+   Leviathan              shots  208: h=0   34, h=1  171, h>=2    3
+   Lorem Ipsum            shots   27: h=0   11, h=1   10, h>=2    6
+   Pantheon               shots    0: h=0    0, h=1    0, h>=2    0
+   The Flotte Experience  shots   86: h=0   22, h=1   61, h>=2    3
+
+== L1 gunner kills of enemy turrets (material; 13.2 G3 dropped the Leviathan line)
+   5m                     games 7 won 5 gunner kills 8
+   Big O                  games 7 won 5 gunner kills 0
+   Leviathan              games 7 won 5 gunner kills 36
+   Lorem Ipsum            games 7 won 4 gunner kills 4
+   Pantheon               games 7 won 2 gunner kills 11
+   The Flotte Experience  games 7 won 1 gunner kills 11
+
+== V2 siege games (an enemy sentinel shot our core) and core kept (material only)
+   siege games 15, core lived 2; first six: [('350ba21f', 'fano', False), ('350ba21f', 'hallands', False), ('1d889d83', 'senja', False), ('1d889d83', 'fano', False), ('1d889d83', 'dovre', False), ('1d889d83', 'hallands', False)] -> kept 0
+
+== D1 line.duel2: duel-shaped spikes of ours (replay form)
+   duel-shaped spikes 30, pairs 30 | spikes with n_e >= 2: 0 | pairs 'again': 3 | spikes with an enemy spike placed the same round: 0 | pairs alerted: 25
+   spikes healed >= 3 times by us in 13 rounds: 23 of 30
+   350ba21f-a492-4ae2-973f-370f6eb4e2e8_2 5m             fano      A r120  ours (1, 5) enemy (2, 6) n_e 1 same 0 d_core 2 heals ours(13) 2 enemy(14) 8 gone None ours_stand14 False life 12 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r17   ours (4, 5) enemy (5, 6) n_e 1 same 0 d_core 1 heals ours(13) 9 enemy(14) 2 gone 13 ours_stand14 True life 73 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r37   ours (5, 11) enemy (4, 10) n_e 1 same 0 d_core 7 heals ours(13) 9 enemy(14) 6 gone 21 ours_stand14 True life 180 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r48   ours (7, 4) enemy (6, 5) n_e 1 same 0 d_core 3 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 42 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r190  ours (2, 6) enemy (2, 7) n_e 1 same 0 d_core 2 heals ours(13) 10 enemy(14) 7 gone 36 ours_stand14 True life 24 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r265  ours (5, 5) enemy (6, 5) n_e 1 same 0 d_core 1 heals ours(13) 0 enemy(14) 7 gone None ours_stand14 False life 8 alerted False
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_2 The Flotte Exp fano      A r276  ours (5, 5) enemy (6, 5) n_e 1 same 0 d_core 1 heals ours(13) 0 enemy(14) 11 gone None ours_stand14 False life 13 alerted False AGAIN
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_5 The Flotte Exp tjorn     A r48   ours (5, 17) enemy (5, 16) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 13 gone 41 ours_stand14 False life 13 alerted True
+   1d889d83-d39b-4630-84c8-ff1426d0e6e6_5 The Flotte Exp tjorn     A r65   ours (5, 17) enemy (5, 16) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 10 gone 24 ours_stand14 False life 12 alerted True AGAIN
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r144  ours (16, 21) enemy (16, 20) n_e 1 same 0 d_core 2 heals ours(13) 3 enemy(14) 2 gone 9 ours_stand14 True life 45 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r151  ours (15, 20) enemy (16, 20) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 2 gone 2 ours_stand14 True life 15 alerted True AGAIN
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r159  ours (16, 23) enemy (16, 24) n_e 1 same 0 d_core 2 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 32 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r180  ours (20, 19) enemy (21, 20) n_e 1 same 0 d_core 2 heals ours(13) 8 enemy(14) 0 gone 13 ours_stand14 True life 34 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r224  ours (13, 23) enemy (12, 22) n_e 1 same 0 d_core 5 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 138 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_1 Pantheon       senja     B r247  ours (14, 25) enemy (15, 24) n_e 1 same 0 d_core 4 heals ours(13) 8 enemy(14) 0 gone 13 ours_stand14 True life 24 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_2 Pantheon       fano      B r28   ours (13, 9) enemy (13, 8) n_e 1 same 0 d_core 2 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 25 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_2 Pantheon       fano      B r64   ours (7, 14) enemy (8, 15) n_e 1 same 0 d_core 4 heals ours(13) 9 enemy(14) 0 gone 13 ours_stand14 True life None alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_2 Pantheon       fano      B r190  ours (10, 15) enemy (11, 14) n_e 1 same 0 d_core 3 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life None alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_2 Pantheon       fano      B r269  ours (15, 10) enemy (14, 10) n_e 1 same 0 d_core 3 heals ours(13) 0 enemy(14) 0 gone 13 ours_stand14 True life None alerted False
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_3 Pantheon       dovre     B r52   ours (25, 23) enemy (26, 23) n_e 1 same 0 d_core 4 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life None alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_4 Pantheon       hallands  B r46   ours (23, 25) enemy (24, 25) n_e 1 same 0 d_core 5 heals ours(13) 9 enemy(14) 0 gone 13 ours_stand14 True life 42 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_4 Pantheon       hallands  B r71   ours (26, 23) enemy (27, 24) n_e 1 same 0 d_core 5 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 23 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_4 Pantheon       hallands  B r121  ours (28, 23) enemy (28, 24) n_e 1 same 0 d_core 5 heals ours(13) 9 enemy(14) 0 gone 13 ours_stand14 True life 34 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_5 Pantheon       tjorn     B r42   ours (16, 15) enemy (15, 16) n_e 1 same 0 d_core 1 heals ours(13) 8 enemy(14) 2 gone 13 ours_stand14 True life None alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r38   ours (18, 15) enemy (19, 16) n_e 1 same 0 d_core 3 heals ours(13) 6 enemy(14) 0 gone 9 ours_stand14 True life 51 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r84   ours (19, 10) enemy (18, 11) n_e 1 same 0 d_core 3 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 85 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r116  ours (17, 19) enemy (18, 18) n_e 1 same 0 d_core 5 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 99 alerted False
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r172  ours (16, 14) enemy (17, 15) n_e 1 same 0 d_core 5 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 23 alerted False
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r195  ours (18, 9) enemy (19, 9) n_e 1 same 0 d_core 4 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 57 alerted True
+   e6f7041b-f7ba-49cd-a9d2-ba3e17335638_6 Pantheon       heimaey   B r276  ours (21, 9) enemy (22, 10) n_e 1 same 0 d_core 4 heals ours(13) 10 enemy(14) 0 gone 13 ours_stand14 True life 61 alerted True
+   result: unhealed pairs 19, enemy gone <= 14 and ours stands 19 | healed pairs (out of conditions) 11
+   first six unhealed pairs: [('1d889d83', 'fano', 48), ('e6f7041b', 'senja', 159), ('e6f7041b', 'senja', 180), ('e6f7041b', 'senja', 224), ('e6f7041b', 'senja', 247), ('e6f7041b', 'fano', 28)] -> 6
+
+== S safety: games won 22 of 42
+rows written to scenes_v11.jsonl
+EXIT lines: none

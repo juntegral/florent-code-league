@@ -1,0 +1,53 @@
+$ python3 -I ops/challenge.py compare 10 11 --set band
+compare: our version 11 (B) against 10 (A) on set band; 42 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  5m             dovre      1.00  1.00  +0.000  B/A
+  5m             fano       1.00  0.00  -1.000  B/A
+  5m             hallands   0.00  0.00  -0.111  B/A
+  5m             heimaey    1.00  1.00  +0.000  B/A
+  5m             oresund    1.00  1.00  +0.000  B/A
+  5m             senja      1.00  1.00  +0.000  B/A
+  5m             tjorn      1.00  1.00  +0.000  B/A
+  Big O          dovre      0.00  0.00  +0.039  A/A
+  Big O          fano       0.00  1.00  +0.960  A/A
+  Big O          hallands   0.67  1.00  +0.333  AB/A
+  Big O          heimaey    0.33  1.00  +0.658  AB/A
+  Big O          oresund    1.00  1.00  +0.000  A/A
+  Big O          senja      1.00  1.00  +0.000  A/A
+  Big O          tjorn      0.00  0.00  -0.038  AB/A
+  Leviathan      dovre      0.00  0.00  +0.031  B/B
+  Leviathan      fano       1.00  1.00  +0.000  B/B
+  Leviathan      hallands   1.00  1.00  +0.000  B/B
+  Leviathan      heimaey    1.00  1.00  +0.000  B/B
+  Leviathan      oresund    1.00  1.00  +0.000  B/B
+  Leviathan      senja      1.00  1.00  +0.000  B/B
+  Leviathan      tjorn      1.00  0.00  -0.986  B/B
+  Lorem Ipsum    dovre      0.00  0.00  -0.082  A/A
+  Lorem Ipsum    fano       0.00  1.00  +1.000  A/A
+  Lorem Ipsum    hallands   0.00  1.00  +0.774  A/A
+  Lorem Ipsum    heimaey    1.00  0.00  -1.000  A/A
+  Lorem Ipsum    oresund    1.00  1.00  -0.004  A/A
+  Lorem Ipsum    senja      1.00  1.00  +0.000  A/A
+  Lorem Ipsum    tjorn      0.00  0.00  -0.018  A/A
+  Pantheon       dovre      0.00  0.00  +0.012  B/B
+  Pantheon       fano       0.00  0.00  +0.000  B/B
+  Pantheon       hallands   0.00  0.00  +0.002  B/B
+  Pantheon       heimaey    0.00  0.00  +0.000  B/B
+  Pantheon       oresund    1.00  1.00  -0.004  B/B
+  Pantheon       senja      0.00  0.00  +0.000  B/B
+  Pantheon       tjorn      0.00  1.00  +0.343  B/B
+  The Flotte Exp dovre      0.00  0.00  +0.000  A/A
+  The Flotte Exp fano       0.00  0.00  +0.000  A/A
+  The Flotte Exp hallands   0.00  0.00  +0.000  A/A
+  The Flotte Exp heimaey    0.00  0.00  +0.000  A/A
+  The Flotte Exp oresund    1.00  1.00  +0.000  A/A
+  The Flotte Exp senja      0.00  0.00  +0.000  A/A
+  The Flotte Exp tjorn      0.00  0.00  +0.000  A/A
+  dm mean +0.0217 SE 0.0598 (detectable ~0.1675) | dd mean +0.0476 SE 0.0658 | d pairs better 6 worse 3, sign test p=0.2539
+  opponent 5m             blocks 7  dd mean -0.143 SE 0.143
+  opponent Big O          blocks 7  dd mean +0.286 SE 0.153
+  opponent Leviathan      blocks 7  dd mean -0.143 SE 0.143
+  opponent Lorem Ipsum    blocks 7  dd mean +0.143 SE 0.261
+  opponent Pantheon       blocks 7  dd mean +0.143 SE 0.143
+  opponent The Flotte Exp blocks 7  dd mean +0.000 SE 0.000
+verdict: fail (mean dm +0.0217 not above 2 SE = 0.1196)
