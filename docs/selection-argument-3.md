@@ -446,4 +446,8 @@ v12는 `bots/v11`의 사본에서 시작한다. v4d, v10, v11, `_judge`는 고�
 
 **13.3 덧붙임(G8의 길, 보내기 전에 적음).** 로컬 인형 대신 서버의 `band_holdout`(band 팀, 같은 고정 판, 고르는 데 쓰지 않은 맵 lofoten·samso·inari, 결과만 봄)을 쓴다. v4d(서버 판 5)가 이미 두 바퀴(12경기)를 뒀다. v11(판 10)도 같은 두 바퀴를 둔다(`challenge.py run band_holdout --repeat 2 --purpose verdict`). 판정은 `challenge.py compare 5 10 --set band_holdout`의 짝 블록이다. 읽는 법: band에서의 v11−v4d와 band_holdout에서의 v11−v4d를 견준다. holdout의 dm이 band의 dm보다 1 SE 넘게 낮고 0 아래면, "집 답이 고르는 맵의 꼴에 기댄다"는 가설이 선다. 그러면 v12를 올리기 전에 다시 논증하고, `release_eval`을 앞당긴다. 블록이 10에 못 미치면 판정하지 않고 그렇게 적는다. 그 판들은 해독하지 않는다.
 
-**13.3 결과(G8, 2026-11-22 02:0x UTC, Leviathan 한 경기는 아직 돌아가는 중).** `challenge.py compare 5 10 --set band_holdout`의 짝 블록은 60개이고 평균 dm은 +0.0335다(2 SE 0.0745, `experiments/2026-11-21-selection-3/g8_band_holdout_compare.txt`). band에서는 −0.005다(`g8_band_compare.txt`). holdout의 dm이 band보다 낮지 않다. 그래서 미리 적은 규칙대로 "집 답이 고르는 맵의 꼴에 기댄다"는 가설은 이 세 맵에서 서지 않는다. v11이 v4d보다 낫다는 증거도 없다(둘 다 0과 가를 수 없음). 채점용 맵의 신호는 여기서 풀리지 않는다. 그것은 release_eval만 볼 수 있다.
+**13.3 결과(G8, 2026-11-22 02:1x UTC; 처음 적은 수는 도구 버그로 틀렸고 아래가 고친 것이다).** `challenge.py compare`가 `--set`을 상대로만 걸러, band_holdout에 band 맵이 섞였다(아래 고침, `ops/challenge.py` compare). 고친 뒤 결과는 이렇다.
+- band_holdout(lofoten·samso·inari만): 짝 블록 18, dm +0.029(SE 0.077, 가를 수 있는 크기 약 0.22), dd +0.056(SE 0.080)이다(`experiments/2026-11-21-selection-3/g8_band_holdout_compare.txt:21`).
+- band: 블록 42, dm +0.036(SE 0.042), dd −0.005(SE 0.047)다(`g8_band_compare.txt:45`).
+- 미리 적은 규칙("holdout의 dm이 band보다 1 SE 넘게 낮고 0 아래")은 서지 않는다. 그래서 "집 답이 고르는 맵의 꼴에 기댄다"는 가설은 이 세 맵에서 지지를 얻지 못한다.
+- 다만 검정력이 매우 낮다(블록 18). 그래서 "기대지 않는다"고도 말하지 못한다. v11이 v4d보다 낫다는 증거도 없다. 채점용 맵의 신호는 release_eval만 볼 수 있다.

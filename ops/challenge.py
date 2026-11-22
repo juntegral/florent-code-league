@@ -452,8 +452,10 @@ class Ops:
     def compare(self, va, vb, set_name=None):
         gs = self.games()
         if set_name:
-            ids = {e["team_id"] for e in self.get_set(set_name)}
-            gs = [g for g in gs if g["team_id"] in ids]
+            # (opponent, map) pairs of the set, not only its opponents: band and band_holdout share the same pinned
+            # teams, so filtering by team alone pooled the band maps into band_holdout (found 2026-11-22, G8).
+            pairs = {(e["team_id"], m) for e in self.get_set(set_name) for m in e.get("maps", [])}
+            gs = [g for g in gs if (g["team_id"], g["map"]) in pairs]
         warn = [g for g in gs if g["version_at_send"] is not None and g["version_at_send"] != g["version"]]
         blocks = {}
         for g in gs:

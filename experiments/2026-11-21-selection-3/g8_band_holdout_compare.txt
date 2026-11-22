@@ -1,70 +1,28 @@
-compare: our version 10 (B) against 5 (A) on set band_holdout; 60 paired blocks (opponent submission, map)
+compare: our version 10 (B) against 5 (A) on set band_holdout; 18 paired blocks (opponent submission, map)
   opponent       map         d_A   d_B      dm  seats A/B
-  5m             dovre      0.40  1.00  +0.544  AB/B
-  5m             fano       1.00  1.00  +0.000  AB/B
-  5m             hallands   0.40  0.00  -0.289  AB/B
-  5m             heimaey    1.00  1.00  +0.000  AB/B
   5m             inari      1.00  1.00  +0.025  B/B
   5m             lofoten    1.00  1.00  +0.000  B/B
-  5m             oresund    1.00  1.00  -0.000  AB/B
   5m             samso      1.00  1.00  +0.000  B/B
-  5m             senja      1.00  1.00  +0.000  AB/B
-  5m             tjorn      1.00  1.00  +0.000  AB/B
-  Big O          dovre      0.00  0.00  +0.216  AB/A
-  Big O          fano       0.00  0.00  -0.040  AB/A
-  Big O          hallands   0.40  0.67  +0.079  AB/AB
-  Big O          heimaey    0.60  0.33  -0.258  AB/AB
   Big O          inari      1.00  1.00  -0.053  AB/B
   Big O          lofoten    0.00  0.50  +0.309  AB/B
-  Big O          oresund    1.00  1.00  -0.001  AB/A
   Big O          samso      1.00  0.50  -0.500  AB/B
-  Big O          senja      1.00  1.00  +0.000  AB/A
-  Big O          tjorn      0.40  0.00  -0.344  AB/AB
-  Leviathan      dovre      0.80  0.00  -0.346  AB/B
-  Leviathan      fano       0.80  1.00  +0.200  AB/B
-  Leviathan      hallands   1.00  1.00  +0.000  AB/B
-  Leviathan      heimaey    1.00  1.00  +0.088  AB/B
   Leviathan      inari      1.00  1.00  +0.024  AB/B
   Leviathan      lofoten    1.00  1.00  +0.413  AB/B
-  Leviathan      oresund    1.00  1.00  -0.040  AB/B
   Leviathan      samso      0.50  1.00  -0.225  AB/B
-  Leviathan      senja      1.00  1.00  +0.092  AB/B
-  Leviathan      tjorn      0.20  1.00  +0.779  AB/B
-  Lorem Ipsum    dovre      0.00  0.00  +0.160  AB/A
-  Lorem Ipsum    fano       0.40  0.00  -0.400  AB/A
-  Lorem Ipsum    hallands   0.20  0.00  +0.025  AB/A
-  Lorem Ipsum    heimaey    0.00  1.00  +0.999  AB/A
   Lorem Ipsum    inari      1.00  1.00  -0.045  AB/B
   Lorem Ipsum    lofoten    0.00  0.00  +0.034  AB/B
-  Lorem Ipsum    oresund    1.00  1.00  +0.006  AB/A
   Lorem Ipsum    samso      0.00  1.00  +1.000  AB/B
-  Lorem Ipsum    senja      0.60  1.00  +0.394  AB/A
-  Lorem Ipsum    tjorn      0.20  0.00  -0.183  AB/A
-  Pantheon       dovre      0.20  0.00  +0.019  AB/B
-  Pantheon       fano       0.00  0.00  -0.002  AB/B
-  Pantheon       hallands   0.00  0.00  -0.014  AB/B
-  Pantheon       heimaey    0.00  0.00  +0.000  AB/B
   Pantheon       inari      1.00  1.00  +0.025  AB/A
   Pantheon       lofoten    0.00  0.00  -0.001  AB/A
-  Pantheon       oresund    1.00  1.00  -0.007  AB/B
   Pantheon       samso      0.00  0.00  +0.012  AB/A
-  Pantheon       senja      0.00  0.00  +0.000  AB/B
-  Pantheon       tjorn      0.00  0.00  +0.421  AB/B
-  The Flotte Exp dovre      0.00  0.00  +0.000  AB/A
-  The Flotte Exp fano       0.00  0.00  +0.000  AB/A
-  The Flotte Exp hallands   0.40  0.00  -0.400  AB/A
-  The Flotte Exp heimaey    0.00  0.00  +0.000  AB/A
   The Flotte Exp inari      1.00  1.00  -0.002  AB/A
   The Flotte Exp lofoten    0.50  0.00  -0.500  AB/A
-  The Flotte Exp oresund    1.00  1.00  -0.001  AB/A
   The Flotte Exp samso      0.00  0.00  +0.000  AB/A
-  The Flotte Exp senja      0.20  0.00  -0.200  AB/A
-  The Flotte Exp tjorn      0.00  0.00  +0.000  AB/A
-  dm mean +0.0335 SE 0.0372 (detectable ~0.1043) | dd mean +0.0133 SE 0.0404 | d pairs better 9 worse 12, sign test p=0.8083
-  opponent 5m             blocks 10  dd mean +0.020 SE 0.076
-  opponent Big O          blocks 10  dd mean -0.040 SE 0.093
-  opponent Leviathan      blocks 10  dd mean +0.070 SE 0.130
-  opponent Lorem Ipsum    blocks 10  dd mean +0.160 SE 0.154
-  opponent Pantheon       blocks 10  dd mean -0.020 SE 0.020
-  opponent The Flotte Exp blocks 10  dd mean -0.110 SE 0.060
-verdict: fail (mean dm +0.0335 not above 2 SE = 0.0745)
+  dm mean +0.0287 SE 0.0769 (detectable ~0.2154) | dd mean +0.0556 SE 0.0797 | d pairs better 3 worse 2, sign test p=0.5000
+  opponent 5m             blocks 3  dd mean +0.000 SE 0.000
+  opponent Big O          blocks 3  dd mean +0.000 SE 0.289
+  opponent Leviathan      blocks 3  dd mean +0.167 SE 0.167
+  opponent Lorem Ipsum    blocks 3  dd mean +0.333 SE 0.333
+  opponent Pantheon       blocks 3  dd mean +0.000 SE 0.000
+  opponent The Flotte Exp blocks 3  dd mean -0.167 SE 0.167
+verdict: fail (mean dm +0.0287 not above 2 SE = 0.1538)
