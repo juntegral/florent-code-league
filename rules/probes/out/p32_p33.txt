@@ -1,0 +1,495 @@
+# P32, P33 (rules/probes/probes.json): bots/_probe/enemy_core_hp.py vs itself on rules/probes/maps/dev_open12.map26, seed 1. 2026-11-22, local fcode.
+# 1) the register check
+$ python3 -I -B rules/run_probes.py -j 2 P32 P33
+fcode: fcode, version 2.6.0
+PASS P32 [R-CORE-10 R-CORE-11 R-VIS-02 R-CORE-07 R-HEAL-03 R-ATK-03]  (21 expectations)
+PASS P33 [R-CORE-11 R-HEAL-02 R-CORE-07 R-HEAL-01 R-CORE-10 R-HEAL-03]  (34 expectations)
+games: 2  pass: 2  fail: 0
+
+# 2) the game's EC lines (stderr), ECH_PART=read
+$ ECH_PART=read .venv/bin/fcode run bots/_probe/enemy_core_hp.py bots/_probe/enemy_core_hp.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "read.replay26", "winner": "B", "turns": 41, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 434, "a_titanium_collected": 0, "b_titanium": 570, "b_titanium_collected": 0, "a_units": 4, "a_buildings": 0, "b_units": 1, "b_buildings": 1}
+EC r=0 A core spawned id 906681840 at (4,4)
+EC r=0 B core own_hp=500/500
+EC r=0 B core spawned id 185254775 at (8,10)
+EC r=1 A core spawned id 370780532 at (1,4)
+EC r=1 B core own_hp=500/500
+EC r=1 A A1 first run id 906681840 at (4,4)
+EC r=1 A A1 get_tile_building_id((8,8)) out of vision -> GameError(Position out of vision range)
+EC r=1 A A1 pos=(4,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=32:out (9,8):d2=41:out (8,9):d2=41:out (9,9):d2=50:out
+EC r=1 B B1 first run id 185254775 at (8,10)
+EC r=1 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=2 B core own_hp=500/500
+EC r=2 A A1 pos=(5,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=25:out (9,8):d2=32:out (8,9):d2=34:out (9,9):d2=41:out
+EC r=2 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=2 A A2 first run id 370780532 at (1,4)
+EC r=2 A A2 pos=(1,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=65:out (9,8):d2=80:out (8,9):d2=74:out (9,9):d2=89:out
+EC r=3 B core own_hp=500/500
+EC r=3 A A1 pos=(6,4) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=25:out (8,9):d2=29:out (9,9):d2=34:out
+EC r=3 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=3 A A2 pos=(1,5) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=58:out (9,8):d2=73:out (8,9):d2=65:out (9,9):d2=80:out
+EC r=4 B core own_hp=500/500
+EC r=4 A A1 pos=(7,4) ecore_hp=500/500 nearby=True vis (8,8):d2=17:in (9,8):d2=20:in (8,9):d2=26:out (9,9):d2=29:out
+EC r=4 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=4 A A2 pos=(1,6) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=58:out (9,9):d2=73:out
+EC r=5 B core own_hp=500/500
+EC r=5 A A1 pos=(7,5) ecore_hp=500/500 nearby=True vis (8,8):d2=10:in (9,8):d2=13:in (8,9):d2=17:in (9,9):d2=20:in
+EC r=5 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=5 A A2 pos=(1,7) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=50:out (9,8):d2=65:out (8,9):d2=53:out (9,9):d2=68:out
+EC r=6 B core own_hp=500/500
+EC r=6 A A1 pos=(7,6) ecore_hp=500/500 nearby=True vis (8,8):d2=5:in (9,8):d2=8:in (8,9):d2=10:in (9,9):d2=13:in
+EC r=6 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=6 A A2 pos=(1,8) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=49:out (9,8):d2=64:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=7 B core own_hp=500/500
+EC r=7 A A1 pos=(7,7) ecore_hp=500/500 nearby=True vis (8,8):d2=2:in (9,8):d2=5:in (8,9):d2=5:in (9,9):d2=8:in
+EC r=7 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=7 A A2 pos=(1,9) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=50:out (9,8):d2=65:out (8,9):d2=49:out (9,9):d2=64:out
+EC r=8 B core own_hp=500/500
+EC r=8 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=8 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=8 A A2 pos=(1,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=8 A A2 built S_far id 82106500 at (2,10)
+EC r=9 B core own_hp=500/500
+EC r=9 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=9 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=9 A A2 pos=(1,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=9 A S_far first run id 82106500 vision_r2 32
+EC r=9 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=10 B core own_hp=500/500
+EC r=10 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=10 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=10 A A2 pos=(1,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=58:out (9,8):d2=73:out (8,9):d2=53:out (9,9):d2=68:out
+EC r=10 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=11 B core own_hp=500/500
+EC r=11 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=11 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=11 A A2 pos=(2,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=45:out (9,8):d2=58:out (8,9):d2=40:out (9,9):d2=53:out
+EC r=11 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=12 B core own_hp=500/500
+EC r=12 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=12 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=12 A A2 pos=(3,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=34:out (9,8):d2=45:out (8,9):d2=29:out (9,9):d2=40:out
+EC r=12 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=13 B core own_hp=500/500
+EC r=13 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=13 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=13 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=13 A A2 built S_near id 153334590 at (4,10)
+EC r=13 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=14 B core own_hp=500/500
+EC r=14 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=14 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=14 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=14 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=14 A S_near first run id 153334590 vision_r2 32
+EC r=14 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=15 B core own_hp=500/500
+EC r=15 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=15 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=15 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=15 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=15 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=16 B core own_hp=500/500
+EC r=16 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=16 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=16 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=16 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=16 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=17 B core own_hp=500/500
+EC r=17 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=17 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=17 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=17 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=17 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=18 B core own_hp=500/500
+EC r=18 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=18 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=18 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=18 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=18 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=19 B core own_hp=500/500
+EC r=19 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=19 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=19 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=19 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=19 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=20 B core own_hp=500/500
+EC r=20 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=20 A A1 attack (8,8) can_fire=True -> ecore_hp=498/500 Ti 394->392
+EC r=20 B B1 own core id 2 hp=498/500 can_heal((8,9))=True
+EC r=20 A A2 pos=(4,11) ecore_hp=498/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=20 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=20 A S_near pos=(4,10) ecore_hp=498/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=21 B core own_hp=498/500
+EC r=21 A A1 pos=(7,8) ecore_hp=498/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=21 A A1 attack (8,8) can_fire=True -> ecore_hp=496/500 Ti 392->390
+EC r=21 B B1 own core id 2 hp=496/500 can_heal((8,9))=True
+EC r=21 A A2 pos=(4,11) ecore_hp=496/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=21 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=21 A S_near pos=(4,10) ecore_hp=496/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=22 B core own_hp=496/500
+EC r=22 A A1 pos=(7,8) ecore_hp=496/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=22 A A1 attack (8,8) can_fire=True -> ecore_hp=494/500 Ti 390->388
+EC r=22 B B1 own core id 2 hp=494/500 can_heal((8,9))=True
+EC r=22 A A2 pos=(4,11) ecore_hp=494/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=22 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=22 A S_near pos=(4,10) ecore_hp=494/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=23 B core own_hp=494/500
+EC r=23 A A1 pos=(7,8) ecore_hp=494/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=23 A A1 attack (8,8) can_fire=True -> ecore_hp=492/500 Ti 388->386
+EC r=23 B B1 own core id 2 hp=492/500 can_heal((8,9))=True
+EC r=23 A A2 pos=(4,11) ecore_hp=492/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=23 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=23 A S_near pos=(4,10) ecore_hp=492/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=24 B core own_hp=492/500
+EC r=24 A A1 pos=(7,8) ecore_hp=492/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=24 A A1 attack (8,8) can_fire=True -> ecore_hp=490/500 Ti 396->394
+EC r=24 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=24 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=24 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=24 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=25 B core own_hp=490/500
+EC r=25 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=25 A A1 can_heal((8,8)) on the damaged enemy core = False
+EC r=25 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=25 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=25 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=25 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=26 B core own_hp=490/500
+EC r=26 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=26 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=26 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=26 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=26 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=27 B core own_hp=490/500
+EC r=27 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=27 A A1 can_heal((8,8)) on the damaged enemy core = False
+EC r=27 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=27 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=27 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=27 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=28 B core own_hp=490/500
+EC r=28 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=28 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=28 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=28 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=28 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=29 B core own_hp=490/500
+EC r=29 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=29 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=29 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=29 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=29 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=30 B core own_hp=490/500
+EC r=30 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=30 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=30 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=30 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=30 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=31 B core own_hp=490/500
+EC r=31 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=31 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=31 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=31 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=31 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=32 B core own_hp=490/500
+EC r=32 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=32 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=32 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=32 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=32 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=33 B core own_hp=490/500
+EC r=33 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=33 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=33 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=33 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=33 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=34 B core own_hp=490/500
+EC r=34 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=34 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=34 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=34 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=34 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=35 B core own_hp=490/500
+EC r=35 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=35 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=35 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=35 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=35 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=36 B core own_hp=490/500
+EC r=36 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=36 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=36 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=36 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=36 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=37 B core own_hp=490/500
+EC r=37 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=37 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=37 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=37 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=37 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=38 B core own_hp=490/500
+EC r=38 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=38 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=38 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=38 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=38 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=39 B core own_hp=490/500
+EC r=39 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=39 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=39 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=39 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=39 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=40 B core own_hp=490/500
+EC r=40 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=40 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=40 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=40 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=40 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+
+# 2) the game's EC lines (stderr), ECH_PART=heal
+$ ECH_PART=heal .venv/bin/fcode run bots/_probe/enemy_core_hp.py bots/_probe/enemy_core_hp.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+{"replay": "heal.replay26", "winner": "B", "turns": 41, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 432, "a_titanium_collected": 0, "b_titanium": 566, "b_titanium_collected": 0, "a_units": 4, "a_buildings": 0, "b_units": 1, "b_buildings": 1}
+EC r=0 A core spawned id 906681840 at (4,4)
+EC r=0 B core own_hp=500/500
+EC r=0 B core spawned id 185254775 at (8,10)
+EC r=1 A core spawned id 370780532 at (1,4)
+EC r=1 B core own_hp=500/500
+EC r=1 A A1 first run id 906681840 at (4,4)
+EC r=1 A A1 get_tile_building_id((8,8)) out of vision -> GameError(Position out of vision range)
+EC r=1 A A1 pos=(4,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=32:out (9,8):d2=41:out (8,9):d2=41:out (9,9):d2=50:out
+EC r=1 B B1 first run id 185254775 at (8,10)
+EC r=1 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=2 B core own_hp=500/500
+EC r=2 A A1 pos=(5,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=25:out (9,8):d2=32:out (8,9):d2=34:out (9,9):d2=41:out
+EC r=2 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=2 A A2 first run id 370780532 at (1,4)
+EC r=2 A A2 pos=(1,4) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=65:out (9,8):d2=80:out (8,9):d2=74:out (9,9):d2=89:out
+EC r=3 B core own_hp=500/500
+EC r=3 A A1 pos=(6,4) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=25:out (8,9):d2=29:out (9,9):d2=34:out
+EC r=3 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=3 A A2 pos=(1,5) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=58:out (9,8):d2=73:out (8,9):d2=65:out (9,9):d2=80:out
+EC r=4 B core own_hp=500/500
+EC r=4 A A1 pos=(7,4) ecore_hp=500/500 nearby=True vis (8,8):d2=17:in (9,8):d2=20:in (8,9):d2=26:out (9,9):d2=29:out
+EC r=4 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=4 A A2 pos=(1,6) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=58:out (9,9):d2=73:out
+EC r=5 B core own_hp=500/500
+EC r=5 A A1 pos=(7,5) ecore_hp=500/500 nearby=True vis (8,8):d2=10:in (9,8):d2=13:in (8,9):d2=17:in (9,9):d2=20:in
+EC r=5 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=5 A A2 pos=(1,7) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=50:out (9,8):d2=65:out (8,9):d2=53:out (9,9):d2=68:out
+EC r=6 B core own_hp=500/500
+EC r=6 A A1 pos=(7,6) ecore_hp=500/500 nearby=True vis (8,8):d2=5:in (9,8):d2=8:in (8,9):d2=10:in (9,9):d2=13:in
+EC r=6 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=6 A A2 pos=(1,8) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=49:out (9,8):d2=64:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=7 B core own_hp=500/500
+EC r=7 A A1 pos=(7,7) ecore_hp=500/500 nearby=True vis (8,8):d2=2:in (9,8):d2=5:in (8,9):d2=5:in (9,9):d2=8:in
+EC r=7 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=7 A A2 pos=(1,9) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=50:out (9,8):d2=65:out (8,9):d2=49:out (9,9):d2=64:out
+EC r=8 B core own_hp=500/500
+EC r=8 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=8 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=8 A A2 pos=(1,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=8 A A2 built S_far id 82106500 at (2,10)
+EC r=9 B core own_hp=500/500
+EC r=9 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=9 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=9 A A2 pos=(1,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=53:out (9,8):d2=68:out (8,9):d2=50:out (9,9):d2=65:out
+EC r=9 A S_far first run id 82106500 vision_r2 32
+EC r=9 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=10 B core own_hp=500/500
+EC r=10 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=10 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=10 A A2 pos=(1,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=58:out (9,8):d2=73:out (8,9):d2=53:out (9,9):d2=68:out
+EC r=10 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=11 B core own_hp=500/500
+EC r=11 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=11 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=11 A A2 pos=(2,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=45:out (9,8):d2=58:out (8,9):d2=40:out (9,9):d2=53:out
+EC r=11 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=12 B core own_hp=500/500
+EC r=12 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=12 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=12 A A2 pos=(3,11) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=34:out (9,8):d2=45:out (8,9):d2=29:out (9,9):d2=40:out
+EC r=12 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=13 B core own_hp=500/500
+EC r=13 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=13 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=13 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=13 A A2 built S_near id 153334590 at (4,10)
+EC r=13 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=14 B core own_hp=500/500
+EC r=14 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=14 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=14 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=14 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=14 A S_near first run id 153334590 vision_r2 32
+EC r=14 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=15 B core own_hp=500/500
+EC r=15 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=15 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=15 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=15 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=15 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=16 B core own_hp=500/500
+EC r=16 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=16 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=16 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=16 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=16 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=17 B core own_hp=500/500
+EC r=17 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=17 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=17 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=17 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=17 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=18 B core own_hp=500/500
+EC r=18 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=18 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=18 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=18 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=18 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=19 B core own_hp=500/500
+EC r=19 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=19 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=19 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=19 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=19 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=20 B core own_hp=500/500
+EC r=20 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=20 A A1 attack (8,8) can_fire=True -> ecore_hp=498/500 Ti 394->392
+EC r=20 B B1 own core id 2 hp=498/500 can_heal((8,9))=True
+EC r=20 A A2 pos=(4,11) ecore_hp=498/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=20 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=20 A S_near pos=(4,10) ecore_hp=498/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=21 B core own_hp=498/500
+EC r=21 A A1 pos=(7,8) ecore_hp=498/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=21 A A1 attack (8,8) can_fire=True -> ecore_hp=496/500 Ti 392->390
+EC r=21 B B1 own core id 2 hp=496/500 can_heal((8,9))=True
+EC r=21 A A2 pos=(4,11) ecore_hp=496/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=21 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=21 A S_near pos=(4,10) ecore_hp=496/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=22 B core own_hp=496/500
+EC r=22 A A1 pos=(7,8) ecore_hp=496/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=22 A A1 attack (8,8) can_fire=True -> ecore_hp=494/500 Ti 390->388
+EC r=22 B B1 own core id 2 hp=494/500 can_heal((8,9))=True
+EC r=22 A A2 pos=(4,11) ecore_hp=494/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=22 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=22 A S_near pos=(4,10) ecore_hp=494/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=23 B core own_hp=494/500
+EC r=23 A A1 pos=(7,8) ecore_hp=494/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=23 A A1 attack (8,8) can_fire=True -> ecore_hp=492/500 Ti 388->386
+EC r=23 B B1 own core id 2 hp=492/500 can_heal((8,9))=True
+EC r=23 A A2 pos=(4,11) ecore_hp=492/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=23 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=23 A S_near pos=(4,10) ecore_hp=492/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=24 B core own_hp=492/500
+EC r=24 A A1 pos=(7,8) ecore_hp=492/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=24 A A1 attack (8,8) can_fire=True -> ecore_hp=490/500 Ti 396->394
+EC r=24 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=24 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=24 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=24 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=25 B core own_hp=490/500
+EC r=25 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=25 A A1 can_heal((8,8)) on the damaged enemy core = False
+EC r=25 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=25 A A2 pos=(4,11) ecore_hp=490/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=25 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=25 A S_near pos=(4,10) ecore_hp=490/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=26 B core own_hp=490/500
+EC r=26 A A1 pos=(7,8) ecore_hp=490/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=26 B B1 own core id 2 hp=490/500 can_heal((8,9))=True
+EC r=26 B B1 healed core hp 490->494 Ti 530->529
+EC r=26 A A2 pos=(4,11) ecore_hp=494/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=26 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=26 A S_near pos=(4,10) ecore_hp=494/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=27 B core own_hp=494/500
+EC r=27 A A1 pos=(7,8) ecore_hp=494/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=27 A A1 can_heal((8,8)) on the damaged enemy core = False
+EC r=27 B B1 own core id 2 hp=494/500 can_heal((8,9))=True
+EC r=27 A A2 pos=(4,11) ecore_hp=494/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=27 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=27 A S_near pos=(4,10) ecore_hp=494/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=28 B core own_hp=494/500
+EC r=28 A A1 pos=(7,8) ecore_hp=494/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=28 B B1 own core id 2 hp=494/500 can_heal((8,9))=True
+EC r=28 B B1 healed core hp 494->498 Ti 539->538
+EC r=28 A A2 pos=(4,11) ecore_hp=498/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=28 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=28 A S_near pos=(4,10) ecore_hp=498/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=29 B core own_hp=498/500
+EC r=29 A A1 pos=(7,8) ecore_hp=498/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=29 B B1 own core id 2 hp=498/500 can_heal((8,9))=True
+EC r=29 A A2 pos=(4,11) ecore_hp=498/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=29 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=29 A S_near pos=(4,10) ecore_hp=498/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=30 B core own_hp=498/500
+EC r=30 A A1 pos=(7,8) ecore_hp=498/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=30 B B1 own core id 2 hp=498/500 can_heal((8,9))=True
+EC r=30 B B1 healed core hp 498->500 Ti 538->537
+EC r=30 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=30 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=30 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=31 B core own_hp=500/500
+EC r=31 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=31 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=31 B B1 heal with can_heal False -> GameError(Cannot heal)
+EC r=31 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=31 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=31 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=32 B core own_hp=500/500
+EC r=32 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=32 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=32 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=32 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=32 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=33 B core own_hp=500/500
+EC r=33 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=33 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=33 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=33 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=33 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=34 B core own_hp=500/500
+EC r=34 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=34 A A1 attack (8,8) can_fire=True -> ecore_hp=498/500 Ti 414->412
+EC r=34 B B1 own core id 2 hp=498/500 can_heal((8,9))=True
+EC r=34 B B1 healed core hp 498->500 Ti 547->546
+EC r=34 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=34 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=34 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=35 B core own_hp=500/500
+EC r=35 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=35 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=35 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=35 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=35 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=36 B core own_hp=500/500
+EC r=36 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=36 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=36 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=36 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=36 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=37 B core own_hp=500/500
+EC r=37 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=37 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=37 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=37 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=37 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=38 B core own_hp=500/500
+EC r=38 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=38 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=38 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=38 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=38 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=39 B core own_hp=500/500
+EC r=39 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=39 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=39 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=39 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=39 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in
+EC r=40 B core own_hp=500/500
+EC r=40 A A1 pos=(7,8) ecore_hp=500/500 nearby=True vis (8,8):d2=1:in (9,8):d2=4:in (8,9):d2=2:in (9,9):d2=5:in
+EC r=40 B B1 own core id 2 hp=500/500 can_heal((8,9))=False
+EC r=40 A A2 pos=(4,11) ecore_hp=500/500 nearby=True vis (8,8):d2=25:out (9,8):d2=34:out (8,9):d2=20:in (9,9):d2=29:out
+EC r=40 A S_far pos=(2,10) ecore_hp=GameError(Entity out of vision range) nearby=False vis (8,8):d2=40:out (9,8):d2=53:out (8,9):d2=37:out (9,9):d2=50:out
+EC r=40 A S_near pos=(4,10) ecore_hp=500/500 nearby=True vis (8,8):d2=20:in (9,8):d2=29:in (8,9):d2=17:in (9,9):d2=26:in

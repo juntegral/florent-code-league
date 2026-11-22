@@ -7,14 +7,15 @@ Usage (from anywhere):
   python3 -I -B rules/run_probes.py --list     # probe ids, games and register ids
 
 The probes are listed in rules/probes/probes.json (id, bots, map, seed, env, check function, register ids). Each is
-one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (29 runs in all, 3 of them are validator
+one `fcode run A B MAP --seed S --tle 10 --json --mark 0 --replay <tmp>` (34 runs in all, 3 of them are validator
 rejections that end before round 0). Replays are written to a temporary directory that is deleted at
 the end; nothing is written into the repo. The checks read the bots' stderr lines, the result JSON and the decoded
 replay (tools/replay/decode.py, imported read-only).
 
 Prints `PASS <probe> [register ids]` or `FAIL <probe> ...` with the failed expectations, and exits 1 on any FAIL.
 Bots and maps: rules/probes/bots/, rules/probes/maps/ (copied from experiments/2026-11-19-rules-audit/ and
-experiments/2026-11-19-rules-replication/; provenance in rules/README.md)."""
+experiments/2026-11-19-rules-replication/; provenance in rules/README.md). A bot named `bots/_probe/<file>.py` in
+probes.json is that repo file (P32, P33)."""
 import argparse
 import importlib.util
 import json
@@ -531,6 +532,69 @@ def c_d1(c):
     c.has(r"^D1 r=39 A ring can_spawn n=0 \[\]", "with the new bot standing on the conveyor tile no ring tile is free")
 
 
+def _ec_common(c):
+    """P32/P33 shared part (bots/_probe/enemy_core_hp.py): enemy core HP read by id 2 inside / outside vision."""
+    c.has(r"^EC r=1 A A1 get_tile_building_id\(\(8,8\)\) out of vision -> GameError\(Position out of vision range\)",
+          "R-VIS-02: an in-map tile outside vision raises GameError 'Position out of vision range'")
+    for r, pos in ((1, "4,4"), (2, "5,4")):
+        c.has(r"^EC r=%d A A1 pos=\(%s\) ecore_hp=GameError\(Entity out of vision range\) nearby=False vis \(8,8\):d2=\d+:out \(9,8\):d2=\d+:out \(8,9\):d2=\d+:out \(9,9\):d2=\d+:out" % (r, pos),
+              "R-CORE-10: builder, no footprint tile in vision (r%d): get_hp(enemy core) raises 'Entity out of vision range'" % r)
+    c.has(r"^EC r=3 A A1 pos=\(6,4\) ecore_hp=500/500 nearby=True vis \(8,8\):d2=20:in \(9,8\):d2=25:out \(8,9\):d2=29:out \(9,9\):d2=34:out",
+          "R-CORE-10: builder with only the anchor tile in vision (d2 20) reads 500/500")
+    c.has(r"^EC r=13 A A2 pos=\(4,11\) ecore_hp=500/500 nearby=True vis \(8,8\):d2=25:out \(9,8\):d2=34:out \(8,9\):d2=20:in \(9,9\):d2=29:out",
+          "R-CORE-10: builder with only the non-anchor tile (8,9) in vision reads 500/500 and lists the core in get_nearby_buildings")
+    c.has(r"^EC r=9 A S_far first run id \d+ vision_r2 32", "sentinel vision r2 32")
+    far = c.g.lines(r"^EC r=\d+ A S_far pos=")
+    c.ok(far and all("ecore_hp=GameError(Entity out of vision range) nearby=False" in ln for ln in far),
+         "R-CORE-10: sentinel with the footprint at d2 37..53 (> 32): get_hp raises every round (%d lines)" % len(far))
+    c.has(r"^EC r=14 A S_near pos=\(4,10\) ecore_hp=500/500 nearby=True", "R-CORE-10: sentinel with the footprint in vision reads 500/500")
+    # a builder hit (R-ATK-03) is visible at once to the attacker and to every unit that runs after it in the round
+    c.has(r"^EC r=20 A A1 attack \(8,8\) can_fire=True -> ecore_hp=498/500", "R-CORE-11: the attacker reads 498 right after its hit")
+    c.has(r"^EC r=20 B B1 own core id 2 hp=498/500 can_heal\(\(8,9\)\)=True", "R-CORE-11: B1 (runs after A1) sees 498 in the same round")
+    c.has(r"^EC r=20 A S_near pos=\(4,10\) ecore_hp=498/500", "R-CORE-10/R-CORE-11: the sentinel sees the hit in the same round")
+    c.has(r"^EC r=20 B core own_hp=500/500", "R-CORE-11: B core (runs before A1) still reads 500 in r20")
+    c.has(r"^EC r=21 B core own_hp=498/500", "R-CORE-11: ... and 498 in r21")
+    c.has(r"^EC r=24 A A1 attack \(8,8\) can_fire=True -> ecore_hp=490/500", "five hits: 500 -> 490")
+    full = c.g.lines(r"^EC r=(\d|1\d) B B1 own core id 2 hp=500/500 can_heal")
+    c.ok(len(full) == 19 and all(ln.endswith("can_heal((8,9))=False") for ln in full),
+         "R-CORE-07: B1 next to its full core r1..r19: can_heal False (got %d lines)" % len(full))
+    c.has(r"^EC r=25 A A1 can_heal\(\(8,8\)\) on the damaged enemy core = False", "R-HEAL-03: can_heal False on a damaged enemy core")
+
+
+def c_ec_read(c):
+    """P32 (bots/_probe/enemy_core_hp.py, ECH_PART=read): reading the enemy core's HP; B never heals."""
+    _ec_common(c)
+    c.has(r"^EC r=40 A S_near pos=\(4,10\) ecore_hp=490/500", "no heal: the enemy core stays at 490")
+    c.hasnot(r"^EC r=\d+ B B1 heal", "no heal in this part")
+    c.res(winner="B", turns=41, win_condition="resigned")
+
+
+def c_ec_heal(c):
+    """P33 (bots/_probe/enemy_core_hp.py, ECH_PART=heal): in which round the reader sees the enemy's heal of its core.
+    Run order every round: A core, B core, A1, B1 (the healer), A2, S_far, S_near."""
+    _ec_common(c)
+    c.has(r"^EC r=26 A A1 pos=\(7,8\) ecore_hp=490/500", "R-CORE-11: A1 (runs before the healer) reads 490 in r26")
+    c.has(r"^EC r=26 B B1 healed core hp 490->494 Ti (\d+)->", "R-HEAL-01: heal 490 -> 494")
+    ln = c.g.lines(r"^EC r=26 B B1 healed core hp 490->494 Ti")
+    m = re.search(r"Ti (\d+)->(\d+)", ln[0]) if ln else None
+    c.ok(m is not None and int(m.group(1)) - int(m.group(2)) == 1, "R-HEAL-01: the heal costs 1 Ti")
+    c.has(r"^EC r=26 A A2 pos=\(4,11\) ecore_hp=494/500", "R-CORE-11: A2 (runs after the healer) reads 494 in the same round")
+    c.has(r"^EC r=26 A S_near pos=\(4,10\) ecore_hp=494/500", "R-CORE-11: the sentinel (runs after the healer) reads 494 in the same round")
+    c.has(r"^EC r=27 A A1 pos=\(7,8\) ecore_hp=494/500", "R-CORE-11: A1 reads 494 one round later")
+    c.has(r"^EC r=27 B core own_hp=494/500", "R-CORE-11: B core reads its healed HP one round later")
+    ln = c.g.lines(r"^EC r=30 B B1 healed core hp 498->500 Ti")
+    m = re.search(r"Ti (\d+)->(\d+)", ln[0]) if ln else None
+    c.ok(m is not None and int(m.group(1)) - int(m.group(2)) == 1, "R-HEAL-02: a heal at 498/500 gives 500 (+2, capped) and still costs 1 Ti")
+    c.has(r"^EC r=31 B B1 own core id 2 hp=500/500 can_heal\(\(8,9\)\)=False", "R-CORE-07: can_heal False again at 500/500")
+    c.has(r"^EC r=31 B B1 heal with can_heal False -> GameError\(Cannot heal\)", "R-CORE-07: heal on a full core raises GameError")
+    c.has(r"^EC r=34 A A1 attack \(8,8\) can_fire=True -> ecore_hp=498/500", "r34: hit 500 -> 498")
+    c.has(r"^EC r=34 B B1 healed core hp 498->500", "r34: the healer, later in the round, restores 500")
+    c.has(r"^EC r=34 A A2 pos=\(4,11\) ecore_hp=500/500", "R-CORE-11: units after the healer never see the hit of r34")
+    c.has(r"^EC r=34 A S_near pos=\(4,10\) ecore_hp=500/500", "R-CORE-11: the sentinel never sees the hit of r34")
+    c.has(r"^EC r=35 B core own_hp=500/500", "R-CORE-11: nor does B core in r35")
+    c.res(winner="B", turns=41, win_condition="resigned")
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:
@@ -546,10 +610,15 @@ PROBES = load_probes()
 PROBE_IDS = {p[0] for p in PROBES}
 
 
+def _bot(name):
+    """A probe bot: a folder under rules/probes/bots/, or a repo path under bots/_probe/ (one .py file)."""
+    return os.path.join(ROOT, name) if name.startswith("bots/_probe/") else os.path.join(BOTS, name)
+
+
 def run_one(p, tmp):
     pid, a, b, m, seed, env, check, ids = p
     rp = os.path.join(tmp, pid + ".replay26")
-    cmd = [FCODE, "run", os.path.join(BOTS, a), os.path.join(BOTS, b), os.path.join(MAPS, m + ".map26"),
+    cmd = [FCODE, "run", _bot(a), _bot(b), os.path.join(MAPS, m + ".map26"),
            "--seed", str(seed), "--tle", "10", "--json", "--mark", "0", "--replay", rp]
     e = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **env)
     pr = subprocess.run(cmd, cwd=tmp, env=e, capture_output=True, text=True, timeout=600)
