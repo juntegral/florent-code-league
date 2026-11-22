@@ -1,9 +1,9 @@
 from botcore import make_player
-from config import merged
+from params import as_cfg
 from entries import *  # noqa: F401,F403
 
 # identity reference of arm A without markers (experiments/2026-11-22-v14-marks): same as main.py with debug.mark off
-_Base = make_player(merged(plus(ARMA)))
+_Base = make_player(as_cfg(ARMA))
 
 
 class Player(_Base):

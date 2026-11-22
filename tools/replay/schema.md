@@ -46,7 +46,7 @@
 | 6 | update_players | 팀 수치 | 확인 | G |
 | 7 / 8 | set_action_cooldown / set_move_cooldown (id, value) | 쿨다운 값 | JS | 해독기는 쓰지 않음 |
 | 9 | bot_output (id, stdout, exec_time_us, tled) | 유닛 하나의 그 라운드 실행 기록 | stdout 확인, 나머지 JS | T2(stdout 글), 실행 시간은 수백 마이크로초로 그럴듯하나 서버 기준과의 대조는 못 함 |
-| 10 / 11 | indicator_line / indicator_dot | 봇이 그린 표시 | JS | 해독기는 쓰지 않음 |
+| 10 / 11 | indicator_line / indicator_dot | 봇이 그린 표시. 필드 id(그린 유닛), pos(점) 또는 pos_a·pos_b(선), r, g, b | 점: 로컬 확인(id·칸·색·라운드), 선: JS | `decode.overlays()`가 읽는다(`decode()`는 쓰지 않음). 점의 id·칸·색·턴이 v15 결정 기록의 stdout 줄과 같음(`experiments/2026-11-22-v15-step12`, `tools/replay/dl_decode.py`). 서버 리플레이가 점을 담는지는 미확인 |
 | 12 | fire_turret (from, to) | 포탑 발사. 가시 `from` 칸에 포탑이 있음. 스파이크는 `to` = `from`이면 헛침 | from 확인, to JS | G 판들: 모든 발사의 `from` 칸에 포탑이 있었음(`structure_checks`) |
 | 13 | builder_attack (id, target) | 일꾼 공격 | JS | 관측은 많음(코어를 치는 일꾼), 값의 뜻은 시험으로 안 맞춤 |
 | 14 | core_convert_ammo (team, amount) | 볼티움 → 탄약 | JS | 관측만 |

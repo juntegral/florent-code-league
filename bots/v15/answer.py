@@ -15,15 +15,7 @@ Every number is a rule (docs/florent-docs.md "Entity stats", rules/register.json
                   enemy builders on the target's orthogonal neighbours means a gunner can never remove it (HEALERS_NO_GUN)
   stop            a second spike on the far side covers every orthogonal stand tile of the target (thresholds3.txt:18):
                   MAX_SPIKES = 2."""
-from fcode import EntityType
-
-MAX_HP = {EntityType.GUNNER: 25, EntityType.SENTINEL: 40, EntityType.LAUNCHER: 30, EntityType.SPIKE: 40}
-GUN_DMG = 7
-SPIKE_DMG = 12
-SPIKE_RELOAD = 4
-MAX_SPIKES = 2
-HEALERS_NO_GUN = 2
-D4 = ((0, -1), (1, 0), (0, 1), (-1, 0))
+from params import D4, GUN_DMG, HEALERS_NO_GUN, MAX_HP, MAX_SPIKES, SPIKE_DMG, SPIKE_RELOAD  # noqa: F401 (params.py)
 
 
 def _ceil(a, b):

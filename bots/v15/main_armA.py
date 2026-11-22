@@ -1,9 +1,9 @@
 from botcore import make_player
-from config import merged
+from params import as_cfg
 from entries import *  # noqa: F401,F403
 
 # arm A: SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 13.3)
-_Base = make_player(merged(plus(ARMA, MARK)))
+_Base = make_player(as_cfg(ARMA, MARK))
 
 
 class Player(_Base):

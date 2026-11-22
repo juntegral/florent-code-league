@@ -15,7 +15,11 @@ Checks (every one is a failure, none a warning):
   - at most 500 files, archive at most 5 MB (zipped here with deflate), at most 50 MB uncompressed. The limits are read as decimal
     MB (5,000,000 / 50,000,000 bytes), the stricter reading of "MB". `__pycache__` folders and *.pyc files are left out of the count
     and the sizes (the CLI's own exclusions are not documented: unverified);
-  - no path traversal in archive entry names (a `..` part or an absolute name), no symbolic link in the folder.
+  - no path traversal in archive entry names (a `..` part or an absolute name), no symbolic link in the folder;
+  - no `finally`, no bare `except:` and no `except BaseException` (alone or in a tuple) in any .py file of the folder:
+    the run/upload validator rejects every such file, imported or not (rules/register.jsonl R-CPU-02, engine "partly":
+    the local validator; the server's upload check is not probed, read strictly; review F13 of
+    experiments/2026-11-22-v15-review).
 A syntax error is a failure (the server runs Python 3.12 or 3.13). The scan is static: it cannot see code that is assembled from
 strings by other means. Standard library only."""
 import ast
@@ -72,6 +76,17 @@ def _scan_source(rel, text):
                 bad(node, "use of .%s" % node.attr)
             elif node.attr == "compile" and not (isinstance(node.value, ast.Name) and node.value.id in re_names):
                 bad(node, "use of .compile on something other than re")
+        elif isinstance(node, (ast.Try,) + ((ast.TryStar,) if hasattr(ast, "TryStar") else ())) and node.finalbody:
+            bad(node.finalbody[0], "finally (R-CPU-02)")
+        elif isinstance(node, ast.ExceptHandler):
+            if node.type is None:
+                bad(node, "bare except (R-CPU-02)")
+            else:
+                ts = node.type.elts if isinstance(node.type, ast.Tuple) else [node.type]
+                for t in ts:
+                    nm = t.id if isinstance(t, ast.Name) else (t.attr if isinstance(t, ast.Attribute) else None)
+                    if nm == "BaseException":
+                        bad(node, "except BaseException (R-CPU-02)")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in LOOKUPS:
             if len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value in BANNED_NAMES + ("CodeType",):
                 bad(node, "%s lookup of %s by string" % (node.func.id, node.args[1].value))

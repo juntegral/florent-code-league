@@ -1,5 +1,6 @@
 """Named posture bundles of v14 (docs/selection-argument-7.md 5.1, 5.6, 11 item 3 as amended in 13.2 O3, O11 and 13.3).
-Each bundle is a plain override dict that entries.py lays on the base with plus(); the base itself is v13 SHIP3. The card
+Each bundle is a flat params set ({"<section>.<key>": value}, params.py) that the entry files lay on the base with
+params.as_cfg(); the base itself is v13 SHIP3 (the params defaults). The card
 conditions each bundle leans on and where it breaks are the argument's (section 4, 13.2); the cards are stage-1 cards, so
 every line below is a hypothesis, not a finding.
 
@@ -33,6 +34,5 @@ TIDEF2  the titanium-first posture rebuilt after 13.2 O11 (arm C), the main diss
         class the round-0 rule reads wrongly (walls, launchers: posture_class uses neither)."""
 
 SHIP3 = {}
-CLAIM = {"claim": {"first": True, "contest": True}}
-TIDEF2 = {"volt": {"first": False}, "claim": {"first": True, "contest": True}, "posture": {"split": True},
-          "gate": {"ahead": True}}
+CLAIM = {"claim.first": True, "claim.contest": True}
+TIDEF2 = {"volt.first": False, "claim.first": True, "claim.contest": True, "posture.split": True, "gate.ahead": True}

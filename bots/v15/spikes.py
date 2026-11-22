@@ -12,9 +12,9 @@ every 4 rounds while no enemy bot stands on it), paid only when the salvo's tita
 from fcode import EntityType, Position
 
 import strike
-from mapmem import K_CONV, K_HARV, K_SPLIT
+from mapmem import K_HARV
 
-CHAIN = (K_CONV, K_HARV, K_SPLIT)
+from params import CHAIN  # noqa: E402 (params.py world_rules)
 
 
 def cheb_block(x, y, c):

@@ -201,10 +201,14 @@ _p("spawn.safe", True, DEFAULT)
 #   2026-11-21 01:05: the outcome could not be told, the value rule leans on salvo.reserve's). 상태: switch (off).
 _p("home.replace", False, SWITCH)
 # open.launcher — round 1: a launcher throws builder 0 towards the enemy (stage B opening, WER's order).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-5 (v2.0 default off). 출처: docs/strategy-v2.md:306, :344, :442 (a 라-3 axis, not raced).
 #   상태: switch (off; not built further).
 _p("open.launcher", False, SWITCH)
 # open.home_spikes — home spikes built in the opening (stage B).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 라-3 axis 4. 출처: docs/strategy-v2.md:441; docs/strategy-v4.md:71. 상태: switch (off, 0).
 _p("open.home_spikes", 0, SWITCH)
 
@@ -269,7 +273,8 @@ _p("volt.first", True, SWITCH)
 #   상태: undecided.
 _p("volt.harvesters", 2, UNDECIDED)
 # econ.voltium — "harvest": Voltium ore is posted (only volt.harvesters of them are worked).
-#   왜: docs/design-v0.md 라-1 axis 4 (ignore / deny_barrier / harvest). 출처: docs/design-v0.md:303, :307, :380.
+#   왜: docs/design-v0.md (마) axis 4 (ignore / deny_barrier / harvest; v1 default ignore, 라-2). 출처: docs/design-v0.md:303,
+#   :307, :380.
 #   상태: undecided.
 _p("econ.voltium", "harvest", UNDECIDED)
 
@@ -279,20 +284,26 @@ _p("econ.voltium", "harvest", UNDECIDED)
 _g("dec_ore_assign")
 
 # econ.ti_harvesters_early — titanium harvesters in the opening (nearest first).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-5. 출처: docs/strategy-v2.md:439 (a 라-3 axis 2/3/4, not raced). 상태: undecided.
 _p("econ.ti_harvesters_early", 3, UNDECIDED)
 # econ.ti_harvesters_max — titanium harvesters after the strike (expand_after_strike).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
 _p("econ.ti_harvesters_max", 8, UNDECIDED)
 # econ.expand_after_strike — after the strike ends (or SIEGE) widen the economy to ti_harvesters_max.
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
 _p("econ.expand_after_strike", True, UNDECIDED)
 # econ.claim_enemy_side — once the symmetry is known, the mirror ores are posted too (after ours).
-#   왜: docs/design-v0.md 라-1 axis 5 (a lone harvester blocks the enemy's 2.5 a round). 출처: docs/design-v0.md:381,
+#   왜: docs/design-v0.md (마) axis 5 (a lone harvester blocks the enemy's 2.5 a round). 출처: docs/design-v0.md:381,
 #   loop/queue.md:11. 상태: undecided.
 _p("econ.claim_enemy_side", True, UNDECIDED)
 # econ.far_ore — "claim_only": an ore with no chain within max_chain gets a harvester only.
-#   왜: docs/design-v0.md 라-1 axis 5, 라-5 (2). 출처: docs/design-v0.md:303, :381. 상태: undecided.
+#   왜: docs/design-v0.md (마) axis 5, 라-5. 출처: docs/design-v0.md:303, :338, :381. 상태: undecided.
 _p("econ.far_ore", "claim_only", UNDECIDED)
 # econ.claim_only_min_ti — titanium needed before a claim-only harvester.
 #   왜: config.py. 출처: no recorded count. 상태: undecided.
@@ -344,18 +355,19 @@ _g("dec_chain_plan")
 #   출처: docs/selection-argument-7.md 5.2, 7, 13.3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
 _p("claim.first", False, SWITCH)
 # econ.build_order — "out": chain from the receiver out to the ore (claim.first replaces it per chain).
-#   왜: docs/design-v0.md 라-1 axis 2 (out / claim_first / claim_if_contested). 출처: docs/design-v0.md:303, :378;
+#   왜: docs/design-v0.md (마) axis 2 (out / claim_first / claim_if_contested). 출처: docs/design-v0.md:303, :378;
 #   loop/queue.md:9; docs/selection-argument-7.md:139. 상태: undecided.
 _p("econ.build_order", "out", UNDECIDED)
 # econ.max_chain — longest titanium chain planned (tiles).
-#   왜: docs/strategy-v2.md 다-2 / docs/design-v0.md 라-5. 출처: same (design value). 상태: undecided.
+#   왜: docs/design-v0.md 라-5 (m + 1 > max_chain: far_ore). 출처: docs/strategy-v2.md 다-1 had 12; when it became 40 is
+#   not recorded here (unverified). 상태: undecided.
 _p("econ.max_chain", 40, UNDECIDED)
 # econ.max_chain_far — chain limit for an ore nearer the enemy core than mine (long chains there get cut).
 #   왜: config.py comment. 출처: no recorded count. 상태: undecided.
 _p("econ.max_chain_far", 12, UNDECIDED)
 # volt.max_chain — longest Voltium chain planned.
-#   왜: docs/strategy-v2.md 다-5 ("사슬이 volt.max_chain보다 길면 건너뛴다"). 출처: docs/strategy-v2.md:230, :336.
-#   상태: undecided.
+#   왜: docs/strategy-v2.md 다-5 ("사슬이 volt.max_chain보다 길면 건너뛴다"). 출처: docs/strategy-v2.md:230, :336; 다-1 had
+#   22, the change to 60 is not recorded here (unverified). 상태: undecided.
 _p("volt.max_chain", 60, UNDECIDED)
 # chain.avoid — the chain plan leaves out the 8 tiles around every enemy spike the builder knows; an ore with no way
 #   round is closed until a builder reports the spike gone.
@@ -553,7 +565,7 @@ _g("dec_turret_answer")
 #   왜: docs/design-v0.md 라-3 item 1. 출처: docs/design-v0.md:307 (design). 상태: undecided.
 _p("defense.threat_r2", 18, UNDECIDED)
 # defense.alarm_r2 — squared radius in which an enemy sentinel/gunner raises the alarm.
-#   왜: docs/strategy-v2.md 다-2 (r^2 50). 출처: same. 상태: undecided.
+#   왜: docs/strategy-v2.md 나-3 (r^2 50 around the core). 출처: docs/strategy-v2.md:227. 상태: undecided.
 _p("defense.alarm_r2", 50, UNDECIDED)
 # defense.alarm_hold — rounds without cause after which the alarm drops.
 #   왜: docs/strategy-v2.md 다-5 ("20라운드 동안 둘 다 없으면 0"). 출처: same. 상태: undecided.
@@ -572,6 +584,8 @@ _p("defense.ammo_reserve", 24, UNDECIDED)
 #   왜: docs/strategy-v2.md 다-4 item 3. 출처: same. 상태: undecided.
 _p("defense.max_gunners", 2, UNDECIDED)
 # defense.retire_gunner — a gunner with no target for 30 rounds is removed.
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-6 (포탑의 턴). 출처: same. 상태: undecided.
 _p("defense.retire_gunner", True, UNDECIDED)
 # turret.verify — an answer to an enemy turret at home counts as covering it only inside the rule clock of that answer.
@@ -623,10 +637,14 @@ _p("mines.detect", True, DEFAULT)
 #   왜: docs/strategy-v2.md 다-3. 출처: docs/strategy-v2.md:303. 상태: default.
 _p("mines.clear", True, DEFAULT)
 # mines.lay_home — mines laid on the home approach (stage B; not laid in stage A).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-4 item 4. 출처: docs/strategy-v2.md:318, :441 (a 라-3 axis); docs/strategy-v4.md:351.
 #   상태: switch (off, 0).
 _p("mines.lay_home", 0, SWITCH)
 # mines.lay_lane — mines on the enemy's lanes (WER's form).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 라-3 axis 6. 출처: docs/strategy-v2.md:443. 상태: switch (off, 0).
 _p("mines.lay_lane", 0, SWITCH)
 

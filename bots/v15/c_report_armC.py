@@ -1,9 +1,9 @@
 from botcore import make_player
-from config import merged
+from params import as_cfg
 from entries import *  # noqa: F401,F403
 
 # arm C with the report lines
-_Base = make_player(merged(plus(ARMC, REPORT, MARK)))
+_Base = make_player(as_cfg(ARMC, REPORT, MARK))
 
 
 class Player(_Base):

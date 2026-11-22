@@ -6,10 +6,9 @@ from fcode import EntityType, Position
 
 import answer
 import comms
-from mark import mark
+from run_dlog import dl
 
-PRIO = {EntityType.CORE: 0, EntityType.SENTINEL: 1, EntityType.GUNNER: 1, EntityType.SPIKE: 2,
-        EntityType.LAUNCHER: 2, EntityType.BUILDER_BOT: 3}
+from params import PRIO  # noqa: E402 (params.py world_rules)
 
 
 def enemy_at(ct, p, me):
@@ -93,7 +92,7 @@ def hold_ok(ct, st, t, et, cfg=None):
             h["stop_hp"] = None
             h["hps"] = []
             st.stats["hold_resumes"] += 1
-            mark(cfg, ct, "turret.hold", "hold_end")
+            dl(cfg, ct, "turret.fire", "hold", "hold_end")
         else:
             st.stats["hold_rounds"] += 1
             return False
@@ -104,7 +103,7 @@ def hold_ok(ct, st, t, et, cfg=None):
         h["hps"] = []
         st.stats["hold_stops"] += 1
         st.stats["hold_rounds"] += 1
-        mark(cfg, ct, "turret.hold", "hold_start")
+        dl(cfg, ct, "turret.fire", "hold", "hold_start")
         return False
     h["pending"] = (r, hp)       # round and HP before this shot; kept in hps only if the shot is made
     if len(hs) > 2:

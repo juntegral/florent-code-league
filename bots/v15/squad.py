@@ -2,13 +2,12 @@
 (Chebyshev) from the enemy core block, out of reach of spikes beside the core (a spike reaches its 8 neighbours only,
 R-SPK-01, so a home spike on the core's ring reaches 2 tiles from the block), each facing a core tile on its line
 (5 tiles straight, 4 diagonal: R-TUR-02). Sentinels hold fire until the core's S_SQUAD fire bit (turret.py)."""
-from fcode import Direction, EntityType, Position
+from fcode import EntityType, Position
 
 import comms
 from mapmem import K_CONV, K_SPLIT
 
-D8 = ((0, -1, Direction.NORTH), (1, -1, Direction.NORTHEAST), (1, 0, Direction.EAST), (1, 1, Direction.SOUTHEAST),
-      (0, 1, Direction.SOUTH), (-1, 1, Direction.SOUTHWEST), (-1, 0, Direction.WEST), (-1, -1, Direction.NORTHWEST))
+from params import D8  # noqa: E402 (params.py world_rules)
 
 
 def cheb_block(x, y, ex, ey):

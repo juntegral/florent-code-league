@@ -27,15 +27,14 @@ round and the read round)."""
 from fcode import EntityType, Position
 
 import answer
-from mark import mark
+from run_dlog import dl
 import comms
 import homestate
 import spikes
 import strike
 from mapmem import DIRS, K_CONV, K_HARV, K_SPLIT, K_TUR
 
-LINEK = (K_CONV, K_HARV, K_SPLIT)
-STORE_LAG = 2
+from params import LINEK, STORE_LAG  # noqa: E402 (params.py world_rules)
 
 
 def _st(b):
@@ -577,7 +576,7 @@ def duel(b, ct, r):
             # up and the enemy spike still stands: it is being healed or out-hit (P18); let it go, my spike stays (the
             # core takes the target out of its duel alerts for the game: HomeState.duel_done)
             _st(b)["ld_duel2_stop"] = _st(b).get("ld_duel2_stop", 0) + 1
-            mark(b.cfg, ct, "line.duel3" if d3 else "line.duel2", "duel_stop")
+            dl(b.cfg, ct, "line.duel", "out_vision.clocked" if d3 else "in_vision.clocked", "duel_stop", None, b)
             return _drop(b, r, "duel2 clock")
         pos = ct.get_position()
         here = pos.y * W + pos.x
@@ -650,7 +649,8 @@ def duel(b, ct, r):
         ld["g"] = gi
         ld["gr"] = r
         _st(b)["ld_duel_spikes"] += 1
-        mark(b.cfg, ct, "line.duel3" if d3 else "line.duel2", "duel_spike", (gi % W, gi // W))
+        dl(b.cfg, ct, "line.duel", "out_vision.clocked" if d3 else "in_vision.clocked", "duel_spike", (gi % W, gi // W),
+           b)
         if d3:
             _st(b)["ld_duel3_spikes"] = _st(b).get("ld_duel3_spikes", 0) + 1
         if cn:

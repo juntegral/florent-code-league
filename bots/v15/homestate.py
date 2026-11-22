@@ -22,13 +22,7 @@ from fcode import Direction, EntityType, Environment, Position, ResourceType
 import answer
 import comms
 
-HEAL_HP = 4
-HIT_DMG = 2
-FLOW_WINDOW = 4
-CORE_VIS_R2 = 36          # core vision radius^2 (doc:897)
-STACK = 10.0              # a stack is 10 units (doc:1219, "10 Ti every 4 rounds"); one stack a round on a conveyor
-
-LINE = (EntityType.CONVEYOR, EntityType.HARVESTER, EntityType.SPLITTER)
+from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, STACK  # noqa: F401 (params.py world_rules)
 
 
 def switches(cfg):

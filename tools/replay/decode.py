@@ -357,7 +357,8 @@ def decode(path, with_entities=False):
                     max_exec[e["team"]] = max(max_exec[e["team"]], us)
                     if us >= 5000:
                         slow[e["team"]] += 1
-            # distribute_resources, cooldowns, indicators, core_convert_ammo: no effect on the numbers recorded here
+            # distribute_resources, cooldowns, indicators (read by overlays()), core_convert_ammo: no effect on the
+            # numbers recorded here
         row = {"r": r}
         for tm in ("A", "B"):
             mine = [e for e in ents.values() if e["team"] == tm]
@@ -395,6 +396,36 @@ def decode(path, with_entities=False):
     if with_entities:
         out["lifetimes"] = sorted(life.values(), key=lambda d: d["id"])
     return out
+
+
+def overlays(path):
+    """What the bots drew and printed, uncapped (decode() keeps at most STDOUT_CAP stdout texts and skips indicators):
+    {"dots": [[r, id, x, y, red, green, blue]], "lines": [[r, id, xa, ya, xb, yb, red, green, blue]],
+     "stdout": [[r, id, text]], "team": {id: "A" | "B"}}. r is the turn index as in decode(); id is the field 1 of
+    IndicatorDot / IndicatorLine / BotOutput (the drawing unit, checked against our own DL lines:
+    experiments/2026-11-22-v15-step12). Absent colour fields are 0 (proto3)."""
+    rp = read_replay(path)
+    team = {}
+    for c in rp.get("map", {}).get("cores", []):
+        team[c.get("id", 0)] = team_name(c.get("team", 0))
+    dots, lines, outs = [], [], []
+    for r, turn in enumerate(rp.get("turns", [])):
+        for u in turn.get("updates", []):
+            if "place_entity" in u:
+                e = u["place_entity"].get("entity", {})
+                team[e.get("id", 0)] = team_name(e.get("team", 0))
+            elif "indicator_dot" in u:
+                d = u["indicator_dot"]
+                dots.append([r, d.get("id", 0)] + list(_pos(d.get("pos"))) + [d.get("r", 0), d.get("g", 0), d.get("b", 0)])
+            elif "indicator_line" in u:
+                d = u["indicator_line"]
+                lines.append([r, d.get("id", 0)] + list(_pos(d.get("pos_a"))) + list(_pos(d.get("pos_b")))
+                             + [d.get("r", 0), d.get("g", 0), d.get("b", 0)])
+            elif "bot_output" in u:
+                bo = u["bot_output"]
+                if bo.get("stdout"):
+                    outs.append([r, bo.get("id", 0), bo["stdout"]])
+    return {"dots": dots, "lines": lines, "stdout": outs, "team": team}
 
 
 def main():

@@ -1,9 +1,9 @@
 from botcore import make_player
-from config import merged
+from params import as_cfg
 from entries import *  # noqa: F401,F403
 
 # development only (scene games): arm A with the event log
-_Base = make_player(merged(plus(ARMA, LOG, MARK)))
+_Base = make_player(as_cfg(ARMA, LOG, MARK))
 
 
 class Player(_Base):

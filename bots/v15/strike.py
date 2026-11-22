@@ -7,7 +7,7 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 import sys
 
 import comms
-from mark import mark
+from run_dlog import dl
 import homestate
 
 
@@ -24,9 +24,7 @@ def need_ti(ct, guns):
     return 1.1 * sum(int(30 * (s + 0.2 * k)) for k in range(n))
 
 
-BUILDER_SCALE_TI = 1.1 * 4 * 30 * 0.2   # 26.4: one builder adds 20% to the scale (doc:1334), need_ti's 4 sentinels move by it
-HARV_OUT = 2.5                         # a harvester outputs 10 every 4 rounds (doc:1219); also the passive core income
-                                       # (10 Ti every 4 rounds, doc:1326)
+from params import BUILDER_SCALE_TI, HARV_OUT  # noqa: E402 (params.py world_rules)
 
 
 def funded(core, ct):
@@ -125,11 +123,11 @@ class StrikeCtl:
                     core.stats["ahead_hold"] = core.stats.get("ahead_hold", 0) + 1
                     if not getattr(self, "ahead_held", False):
                         self.ahead_held = True
-                        mark(self.cfg, ct, "gate.ahead", "squad_held_start")
+                        dl(self.cfg, ct, "strike", "gate.ahead", "squad_held_start")
                     return
                 if getattr(self, "ahead_held", False):
                     self.ahead_held = False
-                    mark(self.cfg, ct, "gate.ahead", "squad_held_end")
+                    dl(self.cfg, ct, "strike", "gate.ahead", "squad_held_end")
                 core.stats["ahead_pass"] = core.stats.get("ahead_pass", 0) + 1
                 core.stats["ahead_eh_max"] = max(core.stats.get("ahead_eh_max", 0), ne)
             hs = core.hs

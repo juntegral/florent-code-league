@@ -1,9 +1,9 @@
 from botcore import make_player
-from config import merged
+from params import as_cfg
 from entries import *  # noqa: F401,F403
 
 # every new v14 switch off = v13 SHIP3 (bots/v13/main.py)
-_Base = make_player(merged(plus(SHIP)))
+_Base = make_player(as_cfg(SHIP))
 
 
 class Player(_Base):
