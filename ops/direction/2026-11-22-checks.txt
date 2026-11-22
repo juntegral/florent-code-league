@@ -1,0 +1,57 @@
+[A] ladder segments by our server version (consecutive runs)
+  v1  2026-11-19T16:18..2026-11-19T20:58 rating 1500->1618 (+118) series 11/15 games 70-35
+  v2  2026-11-19T21:28..2026-11-19T21:28 rating 1618->1652 (+34) series 1/1 games 4-3
+  v1  2026-11-19T21:38..2026-11-19T22:01 rating 1652->1681 (+29) series 2/2 games 12-2
+  v3  2026-11-19T22:19..2026-11-20T01:26 rating 1681->1869 (+187) series 9/10 games 56-14
+  v4  2026-11-20T01:38..2026-11-20T02:18 rating 1869->1921 (+53) series 3/3 games 18-3
+  v5  2026-11-20T02:39..2026-11-20T02:59 rating 1921->1975 (+54) series 2/2 games 11-3
+  v6  2026-11-20T03:21..2026-11-20T04:42 rating 1975->2064 (+90) series 4/5 games 27-8
+  v5  2026-11-20T04:59..2026-11-20T06:59 rating 2064->2095 (+30) series 3/7 games 23-26
+  v7  2026-11-20T07:22..2026-11-20T08:02 rating 2095->2103 (+9) series 1/3 games 10-11
+  v5  2026-11-20T08:21..2026-11-20T10:37 rating 2103->2164 (+61) series 6/8 games 35-21
+  v8  2026-11-20T10:58..2026-11-20T10:58 rating 2164->2165 (+1) series 1/1 games 6-1
+  v5  2026-11-20T11:20..2026-11-20T22:20 rating 2165->2193 (+28) series 17/34 games 117-121
+  v9  2026-11-20T22:39..2026-11-21T00:59 rating 2193->2220 (+27) series 5/8 games 29-27
+  v10 2026-11-21T01:20..2026-11-22T04:38 rating 2220->2349 (+129) series 48/83 games 313-268
+  v11 2026-11-22T04:59..2026-11-22T06:40 rating 2349->2257 (-92) series 0/6 games 15-27
+  v12 2026-11-22T07:00..2026-11-22T09:18 rating 2257->2261 (+5) series 2/8 games 15-41
+
+[B] ladder series by opponent strength (opponent rank/rating from the last snapshot before the series)
+  v1  n=11  opp median 1621 | vs higher-rated 5/7 | vs lower-rated 2/4 | vs top8 0/0
+  v2  n=1   opp median 2062 | vs higher-rated 1/1 | vs lower-rated 0/0 | vs top8 0/0
+  v3  n=10  opp median 1805 | vs higher-rated 4/5 | vs lower-rated 5/5 | vs top8 0/0
+  v4  n=3   opp median 1874 | vs higher-rated 1/1 | vs lower-rated 2/2 | vs top8 0/0
+  v5  n=51  opp median 2074 | vs higher-rated 11/25 | vs lower-rated 17/26 | vs top8 0/7
+  v6  n=5   opp median 2046 | vs higher-rated 2/3 | vs lower-rated 2/2 | vs top8 0/0
+  v7  n=3   opp median 2178 | vs higher-rated 1/2 | vs lower-rated 0/1 | vs top8 0/0
+  v8  n=1   opp median 1776 | vs higher-rated 0/0 | vs lower-rated 1/1 | vs top8 0/0
+  v9  n=8   opp median 2218 | vs higher-rated 2/4 | vs lower-rated 3/4 | vs top8 0/1
+  v10 n=82  opp median 2252 | vs higher-rated 8/35 | vs lower-rated 40/47 | vs top8 2/20
+  v11 n=6   opp median 2332 | vs higher-rated 0/2 | vs lower-rated 0/4 | vs top8 0/1
+  v12 n=8   opp median 2603 | vs higher-rated 0/6 | vs lower-rated 2/2 | vs top8 0/3
+  all versions vs top8: 2/32
+
+[C] ladder_check baseline: v11 (server 10) ladder games against the five pinned submissions
+  series against the same pinned submission version: 26
+  set maps        61/90 = 0.678
+  other unsealed  14/36 = 0.389
+  sealed          30/56 = 0.536
+  baseline all maps (rule in decisions.md) 0.577 -> 2 SE threshold over 35 games 0.410 (revert if <= 14 wins)
+  baseline set maps only 0.678 -> 2 SE threshold over 35 games 0.520 (revert if <= 18 wins)
+
+[D] open items
+  gaps by status {'열림': 176} principle {'미대조': 176}
+  deep queue {'closed': 163, 'open': 42}
+  calibration rows 20, last id judge2-spike
+  loop champion bots/v4d, passes 4, sealed-map uses 1 (release_eval: one use per 10 passes)
+  loop runs: ['007', '008', 's001']
+
+[E] tokens (ops/token_log.jsonl) grouped by chain
+  argument 4 (+review, core-hp probe)                  1009337
+  argument 5 (+review, probes x4)                      1105983
+  argument 6 (+review, probes x3)                      1082702
+  v12 chain (arg-3 review, build, server verdict)      1303558
+  v13 build                                             580851
+  scouting and dissect reads                           1932031
+  README                                                182504
+  total 7196966 over 20 agents; dates in log: ['2026-11-22']
