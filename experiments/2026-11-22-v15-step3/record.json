@@ -1,0 +1,17 @@
+{
+ "date": "2026-11-22",
+ "what": "v15 step 3 (docs/architecture-v15.md 12 item 3): dec_line moved (line answer + duel, both sides; world_home facts and events only; world_econ.spend_ok, world_home.holders); dec_claim and dec_strike not done",
+ "duel_keys": {"line.duel.in_vision": ["off", "v10", "clocked"], "line.duel.out_vision": ["off", "clocked"], "line.duel.guard": [true, false]},
+ "alias": "v14 line.duel/duel2/duel3 (+ ring.corners) laid on by params.as_cfg: SHIP3 -> clocked/clocked/on, NODUEL2 -> v10/clocked/on",
+ "diagnosis_entries": {"c_log_duel_off.py": "DUEL_CLEAN_OFF: in_vision off, guard off, out_vision clocked (not default)", "c_log_noduel2.py": "NODUEL2 by the old name"},
+ "identity": {"settings": "cpu.soft_us 0 and 10^9 in both bots, --tle 0, seed 1, 4 opponents x 10 maps x 2 seats",
+              "ship3_armA_armC": {"pairs": 480, "same": 480, "log_pairs": 320, "sw_eq_dl": 320, "dl_lines": 1753, "dots": 1753},
+              "noduel2_vs_v14": {"pairs": 160, "same": 159, "log_same": 160, "diff_reproduced": false, "reruns_equal_to_v14": 4},
+              "clean_off_vs_ship3": {"games": 80, "same": 73, "first_divergence_rounds": [54, 56, 90, 93, 992, 993, 995]}},
+ "safety": {"games": 60, "tle": 10, "failed": 0, "tracebacks": 0, "caught": 0, "tle_turns": 0, "max_unit_turn_us": 3785},
+ "params_eq3": "15/15 entries, defaults, 20/20 constants, 16 duel-switch mixes + v13 noduel2: 0 problems",
+ "owner_rule": {"checked": ["dec_line", "world_home"], "violations": 0},
+ "multi_reader_keys": {"step2": 38, "now": 28},
+ "upload_lint": {"v15": 0, "v14": 0},
+ "not_done": ["dec_claim", "dec_strike"]
+}

@@ -24,12 +24,12 @@
 |---|---|---|
 | 같음 시험(F4): bots/v15 대 bots/v14, soft_us 0과 10^9(두 봇 모두), `--tle 0`, 세 진입점(SHIP3, 팔 A, 팔 C) × 상대 넷 × 맵 열 × 두 자리 | **480짝 모두 같음**(fidelity 첫 갈림 없음, CLI 결과 같음). 실패한 실행 0, 시간 끊김 0 | `identity_line.txt` |
 | 결정 기록(팔 A, C의 320짝) | v14 SW 줄 = v15 DL 줄 320/320, DL 줄 1,753개 모두 점이 있음(1–2단계와 같은 수) | `identity_line.txt` |
-| 옛 "duel2 끔" 혼합 상태(v14 `plus(SHIP, {"line": {"duel2": False}}, MARK)` 대 v15 `as_cfg(SHIP, NODUEL2, MARK)`), soft_us 0과 10^9 × 같은 격자 | NODUEL2_RESULT | `identity_nd2.txt` |
-| 깨끗한 끔(진단, s0만, 짝 없음) 대 v15 SHIP3 | OFF_RESULT | `off_div.txt` |
-| 안전(`--tle 10`, soft_us 기본값): c_report_base, c_report(팔 A), c_report_armC, c_log_noduel2, c_log_duel_off × {v4d, spike_raider} × {senja, dovre, tjorn} × 두 자리 | SAFETY_RESULT | `safety_line.txt` |
+| 옛 "duel2 끔" 혼합 상태(v14 `plus(SHIP, {"line": {"duel2": False}}, MARK)` 대 v15 `as_cfg(SHIP, NODUEL2, MARK)`), soft_us 0과 10^9 × 같은 격자 | **160짝 가운데 159짝 같음**, DL 줄 160/160 같음(95줄, 모두 점). 다른 1짝(s0, 자리 B, spike_raider, b10, 193라운드에 갈림)은 **다시 재현되지 않았다**: 같은 명령으로 v14와 v15를 두 번씩 더 돌린 네 판이 모두 첫 v14 판과 라운드마다 같다(`nd2_rerun.txt`). 그래서 v15 첫 판 하나가 흔들린 것이다. 원인은 미확인이다(가설: soft_us 0의 문턱 `elapsed > 0`이 턴 첫머리에 0을 읽으면 갈린다. 재지 않았다) | `identity_nd2.txt` |
+| 깨끗한 끔(진단, s0만, 짝 없음) 대 v15 SHIP3 | 80판 가운데 73판은 SHIP3 판과 라운드마다 같고 결과도 같다. 7판이 갈렸다(첫 갈림 54, 56, 90, 93, 992, 993, 995라운드, 승자는 7판 모두 같음). off 판에 DL 줄은 없다(시야 밖 결투 가시도 이 격자에서는 0). 시야 안 첫 duel 알림 라운드와의 대조는 하지 않았다(SHIP3 판에 기록이 꺼져 있음) | `off_div.txt` |
+| 안전(`--tle 10`, soft_us 기본값): c_report_base, c_report(팔 A), c_report_armC, c_log_noduel2, c_log_duel_off × {v4d, spike_raider} × {senja, dovre, tjorn} × 두 자리 | 60판: 실패 0, 트레이스백 0, 잡힌 예외 0, 시간 끊김 0. **유닛 턴 최대 3,785 µs**(c_report_armC, 자리 A, spike_raider, senja). 1–2단계의 2,440 µs와는 상대·맵이 달라 견줄 수 없다. 이 판들은 같음 해석 스크립트가 같은 기계에서 돌던 동안에 돌았다 | `safety_line.txt` |
 | params 같음(`as_cfg` = v14 `merged`를 v15 꼴로 옮긴 것) | 진입점 15/15 같음(값·차례), 기본값 = SHIP3, 모듈 상수 20/20(새 모듈 이름으로), 옛 결투 스위치 16조합 + v13 진단 파일 같음 | `params_eq3.txt` |
 | 주인 규칙(`--owners dec_line,world_home`) | **0건**: line.heal, line.rebuild, line.duel.{in_vision,out_vision,guard}, ring.{hold,hold2,corners}, chain.duel_pay는 dec_line만, home.sense는 world_home만 읽는다 | `params_lint_line.txt` |
-| 저장한 봇 = 시험한 사본 | 같음(ast, 글자도 같음) | `ast_same_line.txt` |
+| 저장한 봇 = 시험한 사본 | 같음(ast, 글자도 같음). v14 쪽: 레포 bots/v14 42개 파일이 1–2단계 판을 돌린 사본과 바이트까지 같음 | `ast_same_line.txt`, `v14_copy_check.txt` |
 | upload_lint | bots/v15 0건, bots/v14 0건. `finally`·맨 `except`·`except BaseException` grep 0줄 | `upload_lint*.txt`, `rcpu02_grep.txt` |
 
 ### 두 모듈 이상이 읽는 키 (2단계 38개 → 28개)
@@ -64,6 +64,7 @@
 
 - `mkbots3.py`(→ `mkbots_line.txt`): 사본과 같음 시험 진입점(base, A, C, nd2, off × s0, s9).
 - `run_identity3.sh`(S, STAGE=line, NODUEL2=1; → `id_line_*.jsonl`, `identity_line_run.log`), `identity15.py`(1–2단계의 것 그대로 → `identity_line.txt`, `identity_nd2.txt`), `off_div.py`(→ `off_div.txt`).
+- `rerun_nd2_div.sh`(→ `nd2_rerun.jsonl`, `nd2_rerun_run.log`), `nd2_rerun_cmp.py`(→ `nd2_rerun.txt`): 다른 nd2 1짝의 재현 시험.
 - `run_safety3.sh`(→ `safety_line.jsonl`, `safety_line_run.log`), `safety_sum.py`(→ `safety_line.txt`).
 - `checks3.sh`: params_eq3, params_lint(주인 규칙), upload_lint(v15, v14), R-CPU-02 grep, ast_same, remaining.
 - 리플레이는 레포 밖(스크래치 `florent/v15s3/`)에 있다. `rungames15.py`는 봉인 맵과 판정 맵을 거절한다(1–2단계의 것 그대로).
