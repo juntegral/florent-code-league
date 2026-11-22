@@ -1,0 +1,54 @@
+$ python3 -I experiments/2026-11-22-selection-5/review/recount.py
+
+== A. touch spikes by vision x (pre | into)
+group            vis pre vis in out pre out in | g outpre W outpre | out pre d7+ outpre died
+band all            387      5    366      8 |       71        5 |        315         51
+band v11+v4d        335      4    317      8 |       60        4 |        277         41
+top8 all           1702     20   1455     17 |      208       12 |       1244        334
+top8 v11+v4d        286      6    285     10 |       35        1 |        250         14
+
+== B. won games with an out-of-vision 'pre' spike (the line.duel3 trigger's upper bound): per game
+  band all        5m                     hallands  v10  rounds  187 fire 176 | out-pre spikes 5 (born [170, 149, 167, 144, 160], d [10, 7, 11, 7, 7])
+  band all        The Flotte Experience  senja     v4d  rounds  491 fire 103 | out-pre spikes 2 (born [489, 479], d [5, 12])
+  band all        5m                     hallands  v4d  rounds  190 fire 178 | out-pre spikes 4 (born [182, 147, 135, 137], d [7, 7, 13, 11])
+  band all        5m                     senja     v4d  rounds  645 fire 623 | out-pre spikes 3 (born [578, 387, 382], d [5, 15, 15])
+  band all        5m                     fano      v4d  rounds   95 fire 79 | out-pre spikes 1 (born [77], d [7])
+  band v11+v4d    The Flotte Experience  senja     v4d  rounds  491 fire 103 | out-pre spikes 2 (born [489, 479], d [5, 12])
+  band v11+v4d    5m                     hallands  v4d  rounds  190 fire 178 | out-pre spikes 4 (born [182, 147, 135, 137], d [7, 7, 13, 11])
+  band v11+v4d    5m                     senja     v4d  rounds  645 fire 623 | out-pre spikes 3 (born [578, 387, 382], d [5, 15, 15])
+  band v11+v4d    5m                     fano      v4d  rounds   95 fire 79 | out-pre spikes 1 (born [77], d [7])
+  top8 all        O(1)                   senja     old  rounds  202 fire 110 | out-pre spikes 1 (born [104], d [8])
+  top8 all        O(1)                   tjorn     old  rounds  643 fire 629 | out-pre spikes 2 (born [362, 18], d [7, 6])
+  top8 all        we eat rocks           senja     old  rounds  212 fire 117 | out-pre spikes 2 (born [88, 64], d [5, 6])
+  top8 all        Pantheon               senja     old  rounds  310 fire 102 | out-pre spikes 7 (born [236, 251, 232, 248, 202, 70, 242], d [17, 11, 18, 12, 8, 8, 14])
+  top8 all        Pantheon               dovre     old  rounds  396 fire 244 | out-pre spikes 2 (born [141, 103], d [20, 19])
+  top8 all        O(1)                   senja     v4d  rounds  357 fire 106 | out-pre spikes 3 (born [214, 207, 149], d [6, 17, 14])
+  top8 all        O(1)                   senja     old  rounds  238 fire 108 | out-pre spikes 5 (born [226, 157, 197, 232, 220], d [6, 8, 7, 6, 6])
+  top8 all        Cookie SE              hallands  old  rounds  241 fire 191 | out-pre spikes 6 (born [192, 172, 162, 151, 44, 181], d [7, 8, 10, 13, 6, 7])
+  top8 all        Cookie SE              tjorn     old  rounds  159 fire 137 | out-pre spikes 2 (born [64, 151], d [12, 12])
+  top8 all        O(1)                   dovre     old  rounds 1000 fire None | out-pre spikes 12 (born [124, 136, 848, 104, 120, 815, 189, 192, 769, 90, 177, 128], d [15, 10, 14, 11, 17, 13, 14, 13, 7, 11, 15, 14])
+  top8 all        O(1)                   senja     old  rounds  394 fire 104 | out-pre spikes 2 (born [341, 66], d [8, 10])
+  top8 all        we eat rocks           tjorn     old  rounds  163 fire 124 | out-pre spikes 1 (born [90], d [6])
+  top8 v11+v4d    O(1)                   senja     v4d  rounds  357 fire 106 | out-pre spikes 3 (born [214, 207, 149], d [6, 17, 14])
+
+== C. out-of-vision 'pre' spikes per game, games that have one (upper bound on line.duel3 targets)
+  band all         games  71 median 3 max 28 sum 366
+  band v11+v4d     games  60 median 3.0 max 28 sum 317
+  top8 all         games 208 median 4.0 max 28 sum 1455
+  top8 v11+v4d     games  35 median 4 max 28 sum 285
+
+== D. per opponent (v11+v4d): out pre / out into / out pre that died
+  band  5m                     games  36 | out pre   60 | out into    0 | out pre died   2
+  band  Big O                  games  36 | out pre    0 | out into    0 | out pre died   0
+  band  Leviathan              games  36 | out pre    0 | out into    0 | out pre died   0
+  band  Lorem Ipsum            games  36 | out pre    0 | out into    0 | out pre died   0
+  band  Pantheon               games  36 | out pre  222 | out into    8 | out pre died   7
+  band  The Flotte Experience  games  36 | out pre   35 | out into    0 | out pre died  32
+  top8  AlphaDuck              games   1 | out pre    0 | out into    0 | out pre died   0
+  top8  Coreflood              games   3 | out pre    1 | out into    2 | out pre died   1
+  top8  Merch Trader           games   4 | out pre    6 | out into    0 | out pre died   0
+  top8  O(1)                   games   3 | out pre   34 | out into    0 | out pre died   4
+  top8  Pantheon               games  30 | out pre  201 | out into    8 | out pre died   5
+  top8  TF                     games   2 | out pre   27 | out into    0 | out pre died   0
+  top8  we eat rocks           games   4 | out pre   16 | out into    0 | out pre died   4
+EXIT lines: none

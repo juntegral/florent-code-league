@@ -1,0 +1,42 @@
+$ python3 -I experiments/2026-11-22-selection-5/review/avoid_tables.py
+group                      games | ti0 g<=100/g<=300/rnd%   v0                       both0                    all8                     half                    
+band all any                 252 |   7/ 23/  4.9%            25/ 42/  8.5%             6/ 21/  4.8%             0/  0/  0.0%            26/ 46/ 10.7%          
+band all won                  98 |   0/  1/  0.1%             1/  3/  0.4%             0/  1/  0.1%             0/  0/  0.0%             4/  6/  0.9%          
+band all lost                154 |   7/ 22/  6.9%            24/ 39/ 12.0%             6/ 20/  6.8%             0/  0/  0.0%            22/ 40/ 14.8%          
+band cur any                 216 |   4/ 18/  4.6%            21/ 37/  8.5%             4/ 17/  4.5%             0/  0/  0.0%            22/ 40/ 10.8%          
+band cur won                  84 |   0/  1/  0.1%             1/  3/  0.5%             0/  1/  0.1%             0/  0/  0.0%             4/  6/  1.0%          
+band cur lost                132 |   4/ 17/  6.4%            20/ 34/ 11.8%             4/ 16/  6.3%             0/  0/  0.0%            18/ 34/ 14.9%          
+top8 all any                 256 |  21/ 89/ 16.9%            59/129/ 26.5%            18/ 77/ 15.4%             1/ 16/  3.1%            74/166/ 33.4%          
+top8 all won                  19 |   0/  2/  1.7%             3/  7/ 11.1%             0/  2/  1.0%             0/  1/  0.2%             1/  5/  6.3%          
+top8 all lost                237 |  21/ 87/ 17.9%            56/122/ 27.5%            18/ 75/ 16.4%             1/ 15/  3.2%            73/161/ 35.1%          
+top8 cur any                  47 |   3/ 17/ 16.3%            12/ 27/ 30.3%             3/ 15/ 15.5%             0/  2/  1.8%            14/ 33/ 39.7%          
+top8 cur won                   4 |   0/  0/  0.0%             0/  1/  3.6%             0/  0/  0.0%             0/  0/  0.0%             0/  2/  4.8%          
+top8 cur lost                 43 |   3/ 17/ 17.4%            12/ 26/ 32.1%             3/ 15/ 16.5%             0/  2/  2.0%            14/ 31/ 42.1%          
+
+== won games with a ti0 / v0 / both0 round (any tag): first such round, opponent, map, end round
+  band v4d  5m                     fano      v0     first r80   rounds 1 of 10 sampled
+  band v4d  5m                     dovre     both0  first r210  rounds 2 of 22 sampled
+  band v4d  Pantheon               dovre     v0     first r140  rounds 3 of 16 sampled
+  top8 old  Merch Trader           senja     both0  first r140  rounds 1 of 14 sampled
+  top8 old  O(1)                   tjorn     v0     first r20   rounds 28 of 30 sampled
+  top8 old  Pantheon               senja     both0  first r280  rounds 3 of 30 sampled
+  top8 old  Pantheon               dovre     v0     first r220  rounds 1 of 30 sampled
+  top8 old  Cookie SE              tjorn     v0     first r20   rounds 2 of 15 sampled
+  top8 v4d  Pantheon               dovre     v0     first r140  rounds 3 of 16 sampled
+  top8 old  we eat rocks           tjorn     v0     first r90   rounds 8 of 16 sampled
+
+== by opponent (current policy): games with a both0 round by r100
+  band  5m                     games  36 | both0 by r100   0 | v0 by r100   1
+  band  Big O                  games  36 | both0 by r100   0 | v0 by r100   0
+  band  Leviathan              games  36 | both0 by r100   0 | v0 by r100   0
+  band  Lorem Ipsum            games  36 | both0 by r100   0 | v0 by r100   0
+  band  Pantheon               games  36 | both0 by r100   4 | v0 by r100  10
+  band  The Flotte Experience  games  36 | both0 by r100   0 | v0 by r100  10
+  top8  AlphaDuck              games   1 | both0 by r100   0 | v0 by r100   0
+  top8  Coreflood              games   3 | both0 by r100   0 | v0 by r100   1
+  top8  Merch Trader           games   4 | both0 by r100   0 | v0 by r100   2
+  top8  O(1)                   games   3 | both0 by r100   0 | v0 by r100   1
+  top8  Pantheon               games  30 | both0 by r100   3 | v0 by r100   8
+  top8  TF                     games   2 | both0 by r100   0 | v0 by r100   0
+  top8  we eat rocks           games   4 | both0 by r100   0 | v0 by r100   0
+EXIT lines: none
