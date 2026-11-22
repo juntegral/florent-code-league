@@ -1,0 +1,21 @@
+V3LOG r=64 id=20105930 num=4 pos=(12,3) ld duel3 report (10,1) via deliv (9,0)
+V3LOG r=68 id=20105930 num=4 pos=(12,3) ld take core (9,2) was=(4, 0)
+V3LOG r=72 id=431630705 num=3 pos=(14,4) ld duel3 report (13,1) via deliv (12,0)
+V3LOG r=73 id=20105930 num=4 pos=(9,4) lost [(6, 2, 10, 1)]; ld take core (10,1) was=None; ld release (10,1) empty
+V3LOG r=74 id=431630705 num=3 pos=(12,4) lost [(2, 1, 11, 0)]; ld take core (10,1) was=None; ld release (10,1) empty
+V3LOG r=75 id=20105930 num=4 pos=(9,4) ld take core (9,2) was=(4, 0)
+V3LOG r=78 id=431630705 num=3 pos=(10,4) ld take core (13,1) was=None
+V3LOG r=89 id=20105930 num=4 pos=(8,3) ld take core (7,5) was=(2, 4)
+V3LOG r=100 id=431630705 num=3 pos=(11,1) ld duel3 report (12,2) via deliv (11,3); defend th=[(12, 2)] ngun=0 ammo=596 ti=306 spots=2; defend go (12, 2) to (10,0) kind=g res=moved; state idle_n=0 task=True expl=378 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=104 id=431630705 num=3 pos=(10,1) ld duel3 report (11,2) via deliv (10,2)
+V3LOG r=104 id=20105930 num=4 pos=(7,3) ld duel3 report (11,2) via deliv (10,3)
+V3LOG r=106 id=431630705 num=3 pos=(10,1) lost [(2, 1, 11, 3), (2, 1, 12, 3), (2, 1, 13, 3)]; ld take core (12,2) was=None
+V3LOG r=108 id=431630705 num=3 pos=(10,1) ld release (12,2) no duel spot; replan #1 ore=(4,17) nopath
+V3LOG r=110 id=431630705 num=3 pos=(11,1) lost [(2, 1, 10, 3)]; ld take core (11,2) was=None
+V3LOG r=111 id=431630705 num=3 pos=(11,1) ld release (11,2) no duel spot; plan ore=(4,17) mode=out jobs=[('c', 4, 9), ('c', 4, 10), ('c', 4, 11), ('c', 4, 12), ('c', 4, 13), ('c', 4, 14), ('c', 4, 15), ('c', 4, 16), ('h', 4, 17)]; replan #2 ore=(4,17) nopath
+V3LOG r=116 id=20105930 num=4 pos=(9,5) lost [(6, 2, 11, 2)]; ld take core (13,1) was=None
+V3LOG r=119 id=20105930 num=4 pos=(9,4) lost [(6, 2, 12, 2)]; ld take core (7,5) was=(2, 4)
+V3LOG r=138 id=207153041 num=3 pos=(4,3) ld take core (13,1) was=None
+V3LOG r=147 id=20105930 num=4 pos=(6,4) ld take core (4,4) was=(2, 3)
+V3LOG r=148 id=207153041 num=3 pos=(8,4) ld take core (7,5) was=(2, 4)
+V3LOG r=184 id=207153041 num=3 pos=(8,4) lost [(6, 2, 11, 3)]; ld take core (13,1) was=None

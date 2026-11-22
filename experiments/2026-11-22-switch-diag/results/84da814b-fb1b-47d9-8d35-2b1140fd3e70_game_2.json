@@ -1,0 +1,96 @@
+{
+ "gid": "84da814b-fb1b-47d9-8d35-2b1140fd3e70_game_2",
+ "sel": {
+  "match_id": "84da814b-fb1b-47d9-8d35-2b1140fd3e70",
+  "n": 2,
+  "server_version": 12,
+  "opp": "Bean counters",
+  "opp_version": 109,
+  "opp_team_id": "47803c19-e264-4492-bd62-fbdd58cfd7e6",
+  "map": "senja",
+  "we_won": false,
+  "rounds": 200,
+  "win_condition": "core_destroyed",
+  "seed": 1677219283,
+  "our_side": "A"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 200
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 200
+  }
+ },
+ "sec_on": 3.8,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 106,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 29
+   },
+   "+50": {
+    "r": 50,
+    "ti": 212,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 39
+   },
+   "+100": {
+    "r": 100,
+    "ti": 507,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 28
+   },
+   "end": {
+    "r": 199,
+    "ti": 32,
+    "core_hp": 0,
+    "builders": 3,
+    "buildings": 18
+   }
+  },
+  "lost": {
+   "conveyor": 18,
+   "gunner": 6,
+   "harvester": 5,
+   "sentinel": 3,
+   "builder_bot": 6
+  },
+  "buildings_lost": 32,
+  "builders_lost": 6,
+  "turns": 200,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 450
+ },
+ "branches": {}
+}

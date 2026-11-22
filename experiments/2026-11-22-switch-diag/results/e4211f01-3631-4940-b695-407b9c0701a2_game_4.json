@@ -1,0 +1,90 @@
+{
+ "gid": "e4211f01-3631-4940-b695-407b9c0701a2_game_4",
+ "sel": {
+  "match_id": "e4211f01-3631-4940-b695-407b9c0701a2",
+  "n": 4,
+  "server_version": 12,
+  "opp": "ChickenDinner",
+  "opp_version": 5,
+  "opp_team_id": "f44fa973-15d7-44bc-a156-adbcca31dbcd",
+  "map": "hallands",
+  "we_won": true,
+  "rounds": 199,
+  "win_condition": "core_destroyed",
+  "seed": 838775939,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 199
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 199
+  }
+ },
+ "sec_on": 2.4,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 349,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 12
+   },
+   "+50": {
+    "r": 50,
+    "ti": 220,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 26
+   },
+   "+100": {
+    "r": 100,
+    "ti": 379,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 70
+   },
+   "end": {
+    "r": 198,
+    "ti": 49,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 116
+   }
+  },
+  "lost": {},
+  "buildings_lost": 0,
+  "builders_lost": 0,
+  "turns": 199,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 1400
+ },
+ "branches": {}
+}

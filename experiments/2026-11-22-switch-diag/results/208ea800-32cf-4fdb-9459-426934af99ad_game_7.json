@@ -1,0 +1,93 @@
+{
+ "gid": "208ea800-32cf-4fdb-9459-426934af99ad_game_7",
+ "sel": {
+  "match_id": "208ea800-32cf-4fdb-9459-426934af99ad",
+  "n": 7,
+  "server_version": 12,
+  "opp": "The Flotte Experience",
+  "opp_version": 76,
+  "opp_team_id": "78b72cb2-22c7-4e17-bd36-2883eb5a8524",
+  "map": "dovre",
+  "we_won": false,
+  "rounds": 141,
+  "win_condition": "core_destroyed",
+  "seed": 427244906,
+  "our_side": "A"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 141
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 141
+  }
+ },
+ "sec_on": 2.5,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 403,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 9
+   },
+   "+50": {
+    "r": 50,
+    "ti": 425,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 36
+   },
+   "+100": {
+    "r": 100,
+    "ti": 223,
+    "core_hp": 320,
+    "builders": 6,
+    "buildings": 59
+   },
+   "end": {
+    "r": 140,
+    "ti": 278,
+    "core_hp": 0,
+    "builders": 6,
+    "buildings": 53
+   }
+  },
+  "lost": {
+   "conveyor": 7,
+   "harvester": 4
+  },
+  "buildings_lost": 11,
+  "builders_lost": 0,
+  "turns": 141,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 650
+ },
+ "branches": {}
+}

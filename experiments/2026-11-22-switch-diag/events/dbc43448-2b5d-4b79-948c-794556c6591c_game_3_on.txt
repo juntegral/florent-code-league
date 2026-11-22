@@ -1,0 +1,10 @@
+V3LOG r=17 id=404861474 num=2 pos=(3,6) ld take core (4,6) was=(2, 1)
+V3LOG r=19 id=434567145 num=0 pos=(7,8) ld take core (5,6) was=None
+V3LOG r=22 id=434567145 num=0 pos=(7,8) ld release (5,6) no duel spot
+V3LOG r=26 id=404861474 num=2 pos=(2,6) ld take core (4,7) was=None
+V3LOG r=28 id=404861474 num=2 pos=(2,7) ld duel spike (3,7) on (4,7) ne=1
+V3LOG r=34 id=242323603 num=3 pos=(10,10) lost [(6, 1, 5, 8)]; ld take core (4,7) was=None; ld release (4,7) duel2 dueled
+V3LOG r=35 id=404861474 num=2 pos=(2,8) ld take core (2,6) was=None; ld release (2,6) duel2 dueled
+V3LOG r=41 id=242323603 num=3 pos=(9,10) ld take core (3,10) was=None
+V3LOG r=47 id=242323603 num=3 pos=(5,11) lost [(6, 1, 3, 7)]; ld duel spike (4,11) on (3,10) ne=1
+V3LOG r=62 id=242323603 num=3 pos=(3,12) ld release (3,10) duel2 my spike gone; plan ore=(9,6) mode=out jobs=[('c', 5, 3), ('c', 6, 3), ('c', 7, 3), ('c', 8, 3), ('c', 8, 4), ('c', 8, 5), ('c', 8, 6), ('h', 9, 6)]

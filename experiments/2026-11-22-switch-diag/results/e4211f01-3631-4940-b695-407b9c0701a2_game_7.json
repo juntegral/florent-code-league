@@ -1,0 +1,90 @@
+{
+ "gid": "e4211f01-3631-4940-b695-407b9c0701a2_game_7",
+ "sel": {
+  "match_id": "e4211f01-3631-4940-b695-407b9c0701a2",
+  "n": 7,
+  "server_version": 12,
+  "opp": "ChickenDinner",
+  "opp_version": 5,
+  "opp_team_id": "f44fa973-15d7-44bc-a156-adbcca31dbcd",
+  "map": "dovre",
+  "we_won": true,
+  "rounds": 245,
+  "win_condition": "core_destroyed",
+  "seed": 100404162,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 245
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 245
+  }
+ },
+ "sec_on": 2.4,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 403,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 9
+   },
+   "+50": {
+    "r": 50,
+    "ti": 467,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 29
+   },
+   "+100": {
+    "r": 100,
+    "ti": 605,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 58
+   },
+   "end": {
+    "r": 244,
+    "ti": 1558,
+    "core_hp": 500,
+    "builders": 5,
+    "buildings": 83
+   }
+  },
+  "lost": {},
+  "buildings_lost": 0,
+  "builders_lost": 0,
+  "turns": 245,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 2020
+ },
+ "branches": {}
+}

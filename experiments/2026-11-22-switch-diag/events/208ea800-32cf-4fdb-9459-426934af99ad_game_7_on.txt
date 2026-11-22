@@ -1,0 +1,13 @@
+V3LOG r=77 id=605808977 num=0 pos=(6,9) ld take core (6,1) was=None
+V3LOG r=92 id=201884070 num=3 pos=(11,6) ld take self (10,3) was=(2, 4)
+V3LOG r=92 id=815505978 num=4 pos=(9,5) ld take self (10,3) was=(2, 4)
+V3LOG r=95 id=934832133 num=1 pos=(10,7) ld take self (10,3) was=(2, 4); defend go (7, 2) to (7,1) kind=s res=moved
+V3LOG r=95 id=442403686 num=5 pos=(6,5) ld take self (10,3) was=(2, 4); defend go (7, 2) to (7,1) kind=s res=moved
+V3LOG r=98 id=201884070 num=3 pos=(11,6) ld take self (11,3) was=(2, 4); ld release (11,3) nopath
+V3LOG r=99 id=201884070 num=3 pos=(11,6) ld take self (11,3) was=(2, 4); ld release (11,3) nopath; plan ore=(5,1) mode=out jobs=[('c', 3, 1), ('c', 4, 1)]
+V3LOG r=100 id=201884070 num=3 pos=(11,6) ld take self (11,3) was=(2, 4); defend th=[(7, 2)] ngun=0 ammo=0 ti=213 spots=3; defend go (7, 2) to (8,1) kind=s res=blocked; state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=102 id=201884070 num=3 pos=(11,6) ld take self (11,4) was=(2, 1); ld release (11,4) nopath; plan ore=(5,1) mode=out jobs=[('c', 3, 1), ('c', 4, 1)]
+V3LOG r=104 id=201884070 num=3 pos=(11,4) ld take core (11,3) was=(2, 4)
+V3LOG r=120 id=201884070 num=3 pos=(10,3) ld take core (11,4) was=(2, 1)
+V3LOG r=133 id=815505978 num=4 pos=(5,7) ld take core (3,9) was=(2, 1)
+V3LOG r=140 id=815505978 num=4 pos=(3,8) ld take core (10,3) was=(2, 4); defend th=[(5, 2)] ngun=0 ammo=0 ti=278 spots=3; defend go (5, 2) to (4,1) kind=s res=nopath

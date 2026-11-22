@@ -1,0 +1,24 @@
+V3LOG r=48 id=851640882 num=2 pos=(22,23) ld duel3 report (21,26) via deliv (21,25); plan ore=(15,17) mode=out jobs=[('c', 22, 20), ('c', 22, 19), ('c', 22, 18), ('c', 22, 17), ('c', 21, 17), ('c', 20, 17), ('c', 19, 17), ('c', 18, 17), ('c', 17, 17), ('c', 16, 17), ('h', 15, 17)]
+V3LOG r=54 id=994609940 num=0 pos=(22,21) ld take core (21,26) was=None
+V3LOG r=55 id=851640882 num=2 pos=(20,21) ld take core (24,25) was=None
+V3LOG r=57 id=260099638 num=1 pos=(26,11) ld take core (21,26) was=None
+V3LOG r=58 id=994609940 num=0 pos=(22,24) lost [(2, 1, 25, 24), (2, 1, 25, 25), (2, 1, 23, 26), (2, 1, 24, 26), (2, 1, 25, 26)]; ld duel spike (22,25) on (21,26) d3 ne=1
+V3LOG r=64 id=851640882 num=2 pos=(22,22) lost [(2, 1, 26, 25)]; ld take core (26,29) was=None; ld reopen (25,21)
+V3LOG r=76 id=851640882 num=2 pos=(26,27) ld duel spike (26,28) on (26,29) ne=1
+V3LOG r=98 id=204551136 num=3 pos=(27,28) ld take core (25,28) was=None; ld release (25,28) duel2 dueled
+V3LOG r=106 id=260099638 num=1 pos=(26,26) lost [(2, 1, 26, 27), (6, 1, 26, 28)]; ld take core (24,25) was=None
+V3LOG r=108 id=260099638 num=1 pos=(26,25) ld duel spike (25,25) on (24,25) ne=1
+V3LOG r=137 id=994609940 num=0 pos=(25,26) ld take core (24,26) was=(2, 2)
+V3LOG r=164 id=994609940 num=0 pos=(19,28) ld take core (25,24) was=None
+V3LOG r=169 id=994609940 num=0 pos=(22,28) ld release (25,24) duel2 dueled
+V3LOG r=172 id=994609940 num=0 pos=(20,27) ld duel3 report (18,29) via task (18,28)
+V3LOG r=175 id=994609940 num=0 pos=(20,26) ld take core (26,27) was=None
+V3LOG r=181 id=851640882 num=2 pos=(16,18) ld take core (18,29) was=None
+V3LOG r=187 id=994609940 num=0 pos=(24,23) lost [(2, 1, 25, 20)]; ld take self (21,21) was=(4, 0)
+V3LOG r=196 id=851640882 num=2 pos=(16,28) ld duel spike (17,28) on (18,29) d3 ne=1
+V3LOG r=285 id=121892462 num=3 pos=(24,24) ld duel3 report (21,25) via task (22,24)
+V3LOG r=288 id=121892462 num=3 pos=(23,22) ld take core (21,25) was=None
+V3LOG r=304 id=121892462 num=3 pos=(22,23) ld duel spike (22,24) on (21,25) d3 ne=1
+V3LOG r=325 id=121892462 num=3 pos=(18,24) ld duel3 report (16,24) via task (17,24); replan #1 ore=(15,17) tile k=6 e=1 job=c
+V3LOG r=327 id=121892462 num=3 pos=(18,24) ld take core (16,24) was=None
+V3LOG r=344 id=121892462 num=3 pos=(18,23) ld duel spike (17,23) on (16,24) d3 ne=1

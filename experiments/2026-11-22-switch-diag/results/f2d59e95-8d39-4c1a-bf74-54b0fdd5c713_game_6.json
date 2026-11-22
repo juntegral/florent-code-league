@@ -1,0 +1,93 @@
+{
+ "gid": "f2d59e95-8d39-4c1a-bf74-54b0fdd5c713_game_6",
+ "sel": {
+  "match_id": "f2d59e95-8d39-4c1a-bf74-54b0fdd5c713",
+  "n": 6,
+  "server_version": 12,
+  "opp": "Erebus",
+  "opp_version": 264,
+  "opp_team_id": "9810ba35-66a9-4af3-9a2f-06651aef4109",
+  "map": "oresund",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "coinflip",
+  "seed": 1225611139,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "coinflip",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "coinflip",
+   "turns": 1000
+  }
+ },
+ "sec_on": 1.4,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 19,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 38
+   },
+   "+50": {
+    "r": 50,
+    "ti": 544,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 39
+   },
+   "+100": {
+    "r": 100,
+    "ti": 1684,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 39
+   },
+   "end": {
+    "r": 999,
+    "ti": 61,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 41
+   }
+  },
+  "lost": {
+   "builder_bot": 3,
+   "harvester": 738
+  },
+  "buildings_lost": 738,
+  "builders_lost": 3,
+  "turns": 1000,
+  "winner": "A",
+  "win_condition": "coinflip",
+  "ti_collected_end": 25080
+ },
+ "branches": {}
+}

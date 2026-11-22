@@ -1,0 +1,95 @@
+{
+ "gid": "84da814b-fb1b-47d9-8d35-2b1140fd3e70_game_4",
+ "sel": {
+  "match_id": "84da814b-fb1b-47d9-8d35-2b1140fd3e70",
+  "n": 4,
+  "server_version": 12,
+  "opp": "Bean counters",
+  "opp_version": 109,
+  "opp_team_id": "47803c19-e264-4492-bd62-fbdd58cfd7e6",
+  "map": "heimaey",
+  "we_won": false,
+  "rounds": 245,
+  "win_condition": "core_destroyed",
+  "seed": 741291006,
+  "our_side": "A"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 245
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 245
+  }
+ },
+ "sec_on": 3.6,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 278,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 17
+   },
+   "+50": {
+    "r": 50,
+    "ti": 234,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 26
+   },
+   "+100": {
+    "r": 100,
+    "ti": 166,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 43
+   },
+   "end": {
+    "r": 244,
+    "ti": 46,
+    "core_hp": 0,
+    "builders": 2,
+    "buildings": 24
+   }
+  },
+  "lost": {
+   "conveyor": 23,
+   "gunner": 9,
+   "harvester": 3,
+   "builder_bot": 4
+  },
+  "buildings_lost": 35,
+  "builders_lost": 4,
+  "turns": 245,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 60
+ },
+ "branches": {}
+}
