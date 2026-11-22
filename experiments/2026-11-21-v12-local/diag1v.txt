@@ -1,0 +1,50 @@
+siege_drain.py dovre s1 seat A: sentinel at (6, 5) bare r175-r419 (245 rounds), Ti median 1166 min 680, gone 433 (spike)
+   classes: far 862, on_going_moved 60, on_nospot 33, on_going_blocked 3, unknown 2, on_nopath 1, silent 1
+   dominant: far
+   rounds by furthest-along builder: far 160, on_going_moved 58, on_nospot 21, on_going_blocked 3, unknown 2, on_nopath 1; dominant round class: far
+c_report.py dovre s1 seat B: sentinel at (23, 23) bare r172-r191 (20 rounds), Ti median 836.5 min 755, gone 198 (gun)
+   classes: squad 51, far 34, on_going_moved 12, silent 10, unknown 6, on_going_blocked 1
+   dominant: squad
+   rounds by furthest-along builder: on_going_moved 12, far 4, unknown 3, on_going_blocked 1; dominant round class: on_going_moved
+c_report.py tjorn s1 seat B: sentinel at (18, 8) bare r115-r139 (25 rounds), Ti median 108 min 21, gone None (None)
+   classes: squad 69, on_going_moved 24, other_unpaid+listed 21, then_heal 10, other_going_moved 10, on_unpaid 8, silent 7, unknown 4, far 1
+   dominant: squad
+   rounds by furthest-along builder: on_going_moved 11, on_unpaid 6, other+listed 4, unknown 2, other 2; dominant round class: on_going_moved
+early_sentinel.py heimaey s1 seat B: sentinel at (22, 8) bare r47-r999 (953 rounds), Ti median 25 min 20, gone None (None)
+   classes: then_heal 4736, on_unpaid 2815, other_unpaid+listed 1916, other_going_moved 18, notlisted_covered 5, other_built 3, on_going_wait 2, on_going_moved 2, on_going_blocked 1, silent 1
+   dominant: on_unpaid
+   rounds by furthest-along builder: on_unpaid 948, other 3, on_going_moved 2; dominant round class: on_unpaid
+early_sentinel.py samso s1 seat B: sentinel at (25, 15) bare r48-r68 (21 rounds), Ti median 76 min 29, gone 89 (gun)
+   classes: then_heal 26, far 21, other_going_moved 14, on_unpaid 12, notlisted_covered 11, on_going_moved 11, other_unpaid 8, other_built 3, other_unpaid+listed 2, other_going_blocked 1, on_going_wait 1, silent 0
+   dominant: far
+   rounds by furthest-along builder: on_unpaid 8, notlisted 6, on_going_moved 6, other 1; dominant round class: on_unpaid
+siege_drain.py bank/b26_my_22x22 s1 seat B: sentinel at (8, 20) bare r130-r224 (95 rounds), Ti median 52 min 2, gone 234 (gun)
+   classes: squad 187, other_unpaid+listed 88, on_going_moved 32, other_spiketgt+listed 31, other_going_moved 16, on_unpaid 7, on_going_wait 4, notlisted_none 3, other_spiketgt 3, other_going_blocked 3, silent 3, on_going_blocked 2, other_built 1
+   dominant: squad
+   rounds by furthest-along builder: other+listed 56, on_going_moved 23, on_unpaid 7, other 4, notlisted 3, on_going_wait 2; dominant round class: other+listed
+siege_drain.py bank/b26_my_22x22 s1 seat B: gunner at (9, 17) bare r133-r167 (35 rounds), Ti median 42 min 2, gone 172 (gun)
+   classes: squad 70, on_unpaid 42, other_spiketgt+listed 19, on_going_moved 5, other_spiketgt 2, other_unpaid 1, on_going_blocked 1, silent 0
+   dominant: squad
+   rounds by furthest-along builder: on_unpaid 31, on_going_moved 3, other 1; dominant round class: on_unpaid
+c_report.py bank/b26_my_22x22 s1 seat A: sentinel at (12, 6) bare r83-r103 (21 rounds), Ti median 457 min 424, gone None (None)
+   classes: squad 58, on_going_moved 25, other_going_wait 15, other_going_moved 9, silent 6, on_going_blocked 3, unknown 2, on_nopath 1, other_nopath+listed 1, other_cannot 1
+   dominant: squad
+   rounds by furthest-along builder: on_going_moved 19, on_going_blocked 2; dominant round class: on_going_moved
+c_report.py bank/b26_my_22x22 s1 seat A: sentinel at (7, 2) bare r84-r105 (22 rounds), Ti median 454.5 min 424, gone None (None)
+   classes: squad 64, other_going_moved 35, on_going_wait 17, other_going_blocked 4, silent 3, other_nopath+listed 2, unknown 1, other_cannot 1, other_built 1
+   dominant: squad
+   rounds by furthest-along builder: on_going_wait 17, other 5; dominant round class: on_going_wait
+c_report.py bank/b26_my_22x22 s1 seat A: sentinel at (8, 2) bare r86-r105 (20 rounds), Ti median 453.5 min 424, gone None (None)
+   classes: squad 60, other_going_moved 32, other_going_wait 17, other_going_blocked 4, other_nopath+listed 2, other_cannot 1, other_built 1, silent 1
+   dominant: squad
+   rounds by furthest-along builder: other 18, other+listed 2; dominant round class: other
+c_report.py bank/b076_rot_32x24 s1 seat B: sentinel at (16, 4) bare r76-r135 (60 rounds), Ti median 775.5 min 458, gone None (None)
+   classes: squad 171, on_going_moved 60, far 52, on_going_wait 22, on_going_blocked 16, on_nospot 16, silent 10, unknown 6
+   dominant: squad
+   rounds by furthest-along builder: on_going_moved 39, on_nospot 15, unknown 3, on_going_wait 3; dominant round class: on_going_moved
+
+scenes 11; by opponent {'siege_drain.py': 3, 'c_report.py': 6, 'early_sentinel.py': 2}
+dominant class per scene: squad 8, far 2, on_unpaid 1
+all builder-round classes: then_heal 4772, on_unpaid 2884, other_unpaid+listed 2027, far 970, squad 730, on_going_moved 231, other_going_moved 134, other_spiketgt+listed 50, on_nospot 49, on_going_wait 46, silent 42, other_going_wait 32, on_going_blocked 27, unknown 21, notlisted_covered 16, other_going_blocked 12, other_built 9, other_unpaid 9, other_spiketgt 5, other_nopath+listed 5, notlisted_none 3, other_cannot 3, on_nopath 2
+dominant round class per scene: on_going_moved 4, on_unpaid 3, far 1, other+listed 1, on_going_wait 1, other 1
+all scene rounds by round class: on_unpaid 1000, on_going_moved 173, far 164, other+listed 62, on_nospot 36, other 34, on_going_wait 22, unknown 10, notlisted 9, on_going_blocked 6, on_nopath 1

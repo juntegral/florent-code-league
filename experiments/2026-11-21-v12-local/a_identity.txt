@@ -142,6 +142,7 @@ required c_report_base.py       vs main.py                seat A opp c_report.py
 required c_report_base.py       vs main.py                seat A opp c_report.py            fano      s1 SAME
 required c_report_base.py       vs main.py                seat A opp c_report.py            hallands  s1 SAME
 required c_report_base.py       vs main.py                seat A opp c_report.py            heimaey   s1 SAME
+required c_report_base.py       vs main.py                seat A opp c_report.py            inari     s1 SAME
 required c_report_base.py       vs main.py                seat A opp c_report.py            lofoten   s1 SAME
 required c_report_base.py       vs main.py                seat A opp c_report.py            oresund   s1 SAME
 required c_report_base.py       vs main.py                seat A opp c_report.py            samso     s1 SAME
@@ -191,6 +192,7 @@ required c_report_base.py       vs main.py                seat B opp c_report.py
 required c_report_base.py       vs main.py                seat B opp c_report.py            fano      s1 SAME
 required c_report_base.py       vs main.py                seat B opp c_report.py            hallands  s1 SAME
 required c_report_base.py       vs main.py                seat B opp c_report.py            heimaey   s1 SAME
+required c_report_base.py       vs main.py                seat B opp c_report.py            inari     s1 SAME
 required c_report_base.py       vs main.py                seat B opp c_report.py            lofoten   s1 SAME
 required c_report_base.py       vs main.py                seat B opp c_report.py            oresund   s1 SAME
 required c_report_base.py       vs main.py                seat B opp c_report.py            samso     s1 SAME
@@ -200,6 +202,7 @@ main     main.py                vs c_report.py            seat A opp c_report.py
 main     main.py                vs c_report.py            seat A opp c_report.py            fano      s1 SAME
 main     main.py                vs c_report.py            seat A opp c_report.py            hallands  s1 SAME
 main     main.py                vs c_report.py            seat A opp c_report.py            heimaey   s1 SAME
+main     main.py                vs c_report.py            seat A opp c_report.py            inari     s1 SAME
 main     main.py                vs c_report.py            seat A opp c_report.py            lofoten   s1 SAME
 main     main.py                vs c_report.py            seat A opp c_report.py            oresund   s1 SAME
 main     main.py                vs c_report.py            seat A opp c_report.py            samso     s1 SAME
@@ -209,6 +212,7 @@ main     main.py                vs c_report.py            seat B opp c_report.py
 main     main.py                vs c_report.py            seat B opp c_report.py            fano      s1 SAME
 main     main.py                vs c_report.py            seat B opp c_report.py            hallands  s1 SAME
 main     main.py                vs c_report.py            seat B opp c_report.py            heimaey   s1 SAME
+main     main.py                vs c_report.py            seat B opp c_report.py            inari     s1 SAME
 main     main.py                vs c_report.py            seat B opp c_report.py            lofoten   s1 SAME
 main     main.py                vs c_report.py            seat B opp c_report.py            oresund   s1 SAME
 main     main.py                vs c_report.py            seat B opp c_report.py            samso     s1 SAME
@@ -250,6 +254,7 @@ first    c_report.py            vs c_report_base.py       seat A opp c_report.py
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            fano      s1 SAME
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            hallands  s1 SAME
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            heimaey   s1 SAME
+first    c_report.py            vs c_report_base.py       seat A opp c_report.py            inari     s1 SAME
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            lofoten   s1 SAME
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            oresund   s1 SAME
 first    c_report.py            vs c_report_base.py       seat A opp c_report.py            samso     s1 SAME
@@ -259,27 +264,36 @@ first    c_report.py            vs c_report_base.py       seat B opp c_report.py
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            fano      s1 DIFF
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            hallands  s1 SAME
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            heimaey   s1 DIFF
+first    c_report.py            vs c_report_base.py       seat B opp c_report.py            inari     s1 SAME
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            lofoten   s1 DIFF
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            oresund   s1 SAME
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            samso     s1 DIFF
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            senja     s1 SAME
 first    c_report.py            vs c_report_base.py       seat B opp c_report.py            tjorn     s1 DIFF
+eco      main.py                vs main.py                seat A opp c_report.py            inari     s1 SAME
 eco      main.py                vs main.py                seat A opp c_report.py            oresund   s1 SAME
+eco      main.py                vs main.py                seat B opp c_report.py            inari     s1 SAME
 eco      main.py                vs main.py                seat B opp c_report.py            oresund   s1 SAME
+eco      c_report.py            vs main.py                seat A opp c_report.py            inari     s1 SAME
 eco      c_report.py            vs main.py                seat A opp c_report.py            oresund   s1 SAME
+eco      c_report.py            vs main.py                seat B opp c_report.py            inari     s1 SAME
 eco      c_report.py            vs main.py                seat B opp c_report.py            oresund   s1 SAME
+eco      c_report_recall.py     vs main.py                seat A opp c_report.py            inari     s1 SAME
 eco      c_report_recall.py     vs main.py                seat A opp c_report.py            oresund   s1 SAME
+eco      c_report_recall.py     vs main.py                seat B opp c_report.py            inari     s1 SAME
 eco      c_report_recall.py     vs main.py                seat B opp c_report.py            oresund   s1 SAME
+eco      c_report_hold2.py      vs main.py                seat A opp c_report.py            inari     s1 SAME
 eco      c_report_hold2.py      vs main.py                seat A opp c_report.py            oresund   s1 SAME
+eco      c_report_hold2.py      vs main.py                seat B opp c_report.py            inari     s1 SAME
 eco      c_report_hold2.py      vs main.py                seat B opp c_report.py            oresund   s1 SAME
 
 required main_base.py           vs main.py                same 100 / 100  diff: none
-required c_report_base.py       vs main.py                same 98 / 98  diff: none
-main     main.py                vs c_report.py            same 18 / 18  diff: none
+required c_report_base.py       vs main.py                same 100 / 100  diff: none
+main     main.py                vs c_report.py            same 20 / 20  diff: none
 main     c_log_s.py             vs c_report.py            same 16 / 16  diff: none
 main     c_log_sbase.py         vs c_report_base.py       same 16 / 16  diff: none
-first    c_report.py            vs c_report_base.py       same 10 / 18  diff: c_report.py senja s1 seat A, c_report.py tjorn s1 seat A, c_report.py dovre s1 seat B, c_report.py fano s1 seat B, c_report.py heimaey s1 seat B, c_report.py lofoten s1 seat B, c_report.py samso s1 seat B, c_report.py tjorn s1 seat B
-eco      main.py                vs main.py                same 2 / 2  diff: none
-eco      c_report.py            vs main.py                same 2 / 2  diff: none
-eco      c_report_recall.py     vs main.py                same 2 / 2  diff: none
-eco      c_report_hold2.py      vs main.py                same 2 / 2  diff: none
+first    c_report.py            vs c_report_base.py       same 12 / 20  diff: c_report.py senja s1 seat A, c_report.py tjorn s1 seat A, c_report.py dovre s1 seat B, c_report.py fano s1 seat B, c_report.py heimaey s1 seat B, c_report.py lofoten s1 seat B, c_report.py samso s1 seat B, c_report.py tjorn s1 seat B
+eco      main.py                vs main.py                same 4 / 4  diff: none
+eco      c_report.py            vs main.py                same 4 / 4  diff: none
+eco      c_report_recall.py     vs main.py                same 4 / 4  diff: none
+eco      c_report_hold2.py      vs main.py                same 4 / 4  diff: none
