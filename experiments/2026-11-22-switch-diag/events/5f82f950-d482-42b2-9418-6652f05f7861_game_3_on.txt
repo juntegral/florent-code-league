@@ -1,0 +1,35 @@
+V3LOG r=13 id=575043617 num=1 pos=(10,7) ld take core (10,9) was=None
+V3LOG r=19 id=575043617 num=1 pos=(10,7) ld duel spike (10,8) on (10,9) ne=1
+V3LOG r=24 id=43656558 num=2 pos=(11,5) ld take core (13,8) was=None
+V3LOG r=30 id=43656558 num=2 pos=(13,6) lost [(5, 2, 9, 8)]; ld duel spike (13,7) on (13,8) ne=1
+V3LOG r=35 id=33704121 num=0 pos=(8,10) ld take core (9,10) was=(2, 2)
+V3LOG r=38 id=33704121 num=0 pos=(8,10) ld take core (9,9) was=None; ld release (9,9) duel2 dueled; finish typ=4 ore=(8,8)
+V3LOG r=44 id=33704121 num=0 pos=(5,11) ld take core (10,15) was=None
+V3LOG r=50 id=575043617 num=1 pos=(14,10) ld take core (12,7) was=None; ld release (12,7) duel2 dueled; state idle_n=0 task=True expl=None pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=51 id=33704121 num=0 pos=(9,13) ld take core (8,12) was=None
+V3LOG r=60 id=33704121 num=0 pos=(5,15) ld take core (10,15) was=None; defend th=[(13, 8)] ngun=0 ammo=0 ti=172 spots=0
+V3LOG r=64 id=33704121 num=0 pos=(8,15) ld duel spike (9,15) on (10,15) ne=1
+V3LOG r=65 id=861861207 num=3 pos=(2,10) ld take core (5,11) was=None
+V3LOG r=70 id=861861207 num=3 pos=(3,11) ld duel spike (4,11) on (5,11) ne=1
+V3LOG r=79 id=33704121 num=0 pos=(8,14) ld take core (11,13) was=(2, 1)
+V3LOG r=80 id=33704121 num=0 pos=(8,13) lost [(2, 1, 4, 12)]; ld take core (10,14) was=None; defend th=[(5, 11), (13, 8)] ngun=0 ammo=0 ti=40 spots=0; ld release (10,14) duel2 dueled
+V3LOG r=94 id=43656558 num=2 pos=(12,9) ld take self (13,5) was=(2, 2)
+V3LOG r=95 id=575043617 num=1 pos=(13,8) ld take self (13,5) was=(2, 2)
+V3LOG r=97 id=575043617 num=1 pos=(13,6) ld duel3 report (12,4) via task (11,5)
+V3LOG r=101 id=575043617 num=1 pos=(13,7) ld take core (11,5) was=(4, 0)
+V3LOG r=103 id=575043617 num=1 pos=(13,7) ld take core (13,5) was=(2, 2)
+V3LOG r=105 id=575043617 num=1 pos=(14,7) ld take core (12,4) was=None
+V3LOG r=114 id=33704121 num=0 pos=(14,2) ld take core (15,9) was=None
+V3LOG r=116 id=43656558 num=2 pos=(13,6) lost [(2, 1, 14, 8), (2, 1, 15, 8), (2, 1, 14, 9), (2, 1, 14, 10)]; ld take core (13,5) was=(2, 2)
+V3LOG r=128 id=33704121 num=0 pos=(14,5) lost [(6, 2, 15, 9)]; ld take core (13,5) was=(2, 2)
+V3LOG r=132 id=575043617 num=1 pos=(14,3) ld duel spike (13,3) on (12,4) d3 ne=1
+V3LOG r=139 id=861861207 num=3 pos=(13,7) ld take core (8,9) was=None
+V3LOG r=149 id=575043617 num=1 pos=(14,4) ld take core (13,5) was=(2, 2)
+V3LOG r=200 id=575043617 num=1 pos=(14,3) ld take core (13,5) was=(2, 2); defend th=[(12, 4)] ngun=0 ammo=0 ti=104 spots=0; state idle_n=0 task=False expl=38 pulse=None ctl={'pulse_on': 0, 'pulsers': [], 'cull': set(), 'late': 0, 'tiebreak': 0}
+V3LOG r=204 id=43656558 num=2 pos=(13,9) lost [(2, 1, 8, 10)]; ld take core (14,11) was=(2, 3)
+V3LOG r=215 id=575043617 num=1 pos=(14,3) ld take core (13,5) was=(2, 2)
+V3LOG r=281 id=766604967 num=4 pos=(12,9) ld take core (12,15) was=None
+V3LOG r=292 id=766604967 num=4 pos=(14,15) ld duel spike (13,15) on (12,15) ne=1
+V3LOG r=296 id=43656558 num=2 pos=(8,11) ld take core (8,13) was=None
+V3LOG r=311 id=766604967 num=4 pos=(13,14) ld take core (12,14) was=None; ld release (12,14) duel2 dueled
+V3LOG r=377 id=575043617 num=1 pos=(8,9) ld take core (14,8) was=None; ld release (14,8) nopath

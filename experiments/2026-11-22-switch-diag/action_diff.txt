@@ -1,0 +1,28 @@
+$ python3 -I experiments/2026-11-22-switch-diag/action_diff.py --pairs pairs_selected.json (9 pairs)
+01dea441 g6 (v12) vs v10 a6b9d39b g2 | Juusto dovre: our div 1 [other (no switch fire at this round; latest earlier fire: none)] | opp first 40, after ours 40, clean=True, first switch fire None, opp div after it None
+    ours: v12/11-game only: builder_bot@(29,26) build conveyor 28 26 5 | v10-game only: builder_bot@(29,26) build conveyor 29 27 7
+    opp : v12/11-game only: builder_bot@(4,4) build launcher 22 21 0 | v10-game only: builder_bot@(4,4) move 22 21
+01dea441 g2 (v12) vs v10 a6b9d39b g4 | Juusto heimaey: our div 1 [other (no switch fire at this round; latest earlier fire: none)] | opp first 45, after ours 45, clean=True, first switch fire None, opp div after it None
+    ours: v12/11-game only: builder_bot@(20,15) build conveyor 21 15 1 | v10-game only: builder_bot@(20,15) build conveyor 20 14 3
+    opp : v12/11-game only: builder_bot@(5,7) build launcher 21 11 0 | v10-game only: builder_bot@(5,7) build launcher 23 11 0
+5f82f950 g2 (v12) vs v10 03380c9f g3 | AlphaDuck dovre: our div 2 [other (no switch fire at this round; latest earlier fire: none)] | opp first 10, after ours 10, clean=True, first switch fire 100, opp div after it 100
+    ours: v12/11-game only: builder_bot@(26,29) build conveyor 26 28 3 | v10-game only: builder_bot@(26,29) build conveyor 27 29 1
+    opp : v12/11-game only: builder_bot@(1,4) move 1 3 | v10-game only: 
+5f82f950 g5 (v12) vs v10 03380c9f g5 | AlphaDuck tjorn: our div 1 [other (no switch fire at this round; latest earlier fire: none)] | opp first 11, after ours 11, clean=True, first switch fire 38, opp div after it 38
+    ours: v12/11-game only: builder_bot@(16,15) build conveyor 16 14 3 | v10-game only: builder_bot@(16,15) build conveyor 17 15 1
+    opp : v12/11-game only: builder_bot@(5,15) move 5 14 | v10-game only: 
+5f82f950 g5 (v12) vs v10 a6ff47af g4 | AlphaDuck tjorn: our div 1 [other (no switch fire at this round; latest earlier fire: none)] | opp first 16, after ours 16, clean=True, first switch fire 38, opp div after it 38
+    ours: v12/11-game only: builder_bot@(16,15) build conveyor 16 14 3 | v10-game only: builder_bot@(16,15) build conveyor 17 15 1
+    opp : v12/11-game only: builder_bot@(2,12) build mine 10 16 0; builder_bot@(5,15) build harvester 8 16 0 | v10-game only: builder_bot@(2,12) move 9 15; builder_bot@(5,15) move 8 16
+4ef96b59 g3 (v12) vs v10 45e6fcea g4 | Pivot fano: our div 1 [other (no switch fire at this round; latest earlier fire: none)] | opp first 7, after ours 7, clean=True, first switch fire None, opp div after it None
+    ours: v12/11-game only: builder_bot@(5,5) build conveyor 4 5 1 | v10-game only: builder_bot@(5,5) build conveyor 5 4 7
+    opp : v12/11-game only: builder_bot@(10,10) move 8 5 | v10-game only: builder_bot@(10,10) move 8 7
+503cd0b9 g5 (v11) vs v10 1bd920b7 g3 | 5m fano: our div 3 [other (no switch fire at this round; latest earlier fire: none)] | opp first 20, after ours 20, clean=True, first switch fire None, opp div after it None
+    ours: v12/11-game only: builder_bot@(10,10) build conveyor 10 10 3; builder_bot@(11,10) build conveyor 12 10 7 | v10-game only: builder_bot@(10,10) build conveyor 11 9 5; builder_bot@(11,10) move 11 9
+    opp : v12/11-game only: builder_bot@(5,5) move 7 7 | v10-game only: builder_bot@(5,5) move 8 8
+4ef96b59 g4 (v12) vs v10 45e6fcea g7 | Pivot oresund: our div None [no divergence] | opp first None, after ours None, clean=True, first switch fire None, opp div after it None
+    ours: None
+    opp : None
+2c3ca62f g2 (v12) vs v10 86e15dc6 g2 | Lorem Ipsu heimaey: our div 3 [other (no switch fire at this round; latest earlier fire: none)] | opp first 2, after ours 3, clean=False, first switch fire None, opp div after it None
+    ours: v12/11-game only: builder_bot@(20,15) build conveyor 20 15 1 | v10-game only: builder_bot@(20,15) build conveyor 19 14 3
+    opp : v12/11-game only: builder_bot@(2,5) move 0 5; builder_bot@(3,4) move 3 3 | v10-game only: builder_bot@(2,5) move 1 4; builder_bot@(3,4) move 2 4

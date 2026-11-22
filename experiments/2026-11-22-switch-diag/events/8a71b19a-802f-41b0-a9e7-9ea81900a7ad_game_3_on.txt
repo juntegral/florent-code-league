@@ -1,0 +1,25 @@
+V3LOG r=59 id=584653275 num=1 pos=(19,21) ld duel3 report (21,22) via task (21,21)
+V3LOG r=65 id=584653275 num=1 pos=(18,21) ld take core (21,22) was=None
+V3LOG r=67 id=584653275 num=1 pos=(19,21) ld duel spike (20,21) on (21,22) d3 ne=1
+V3LOG r=82 id=584653275 num=1 pos=(18,21) ld duel3 report (17,22) via task (18,21)
+V3LOG r=83 id=584653275 num=1 pos=(18,21) ld take self (17,20) was=(2, 3); ld release (17,20) nopath; replan #2 ore=(19,19) nopath
+V3LOG r=84 id=584653275 num=1 pos=(19,21) ld take self (17,20) was=(2, 3)
+V3LOG r=86 id=584653275 num=1 pos=(18,21) lost [(2, 1, 17, 20)]; ld take core (17,22) was=None
+V3LOG r=87 id=584653275 num=1 pos=(18,21) ld duel3 report (17,20) via task (18,21)
+V3LOG r=89 id=584653275 num=1 pos=(19,21) ld take core (17,20) was=None
+V3LOG r=90 id=391341274 num=0 pos=(22,19) ld take core (17,22) was=None
+V3LOG r=92 id=584653275 num=1 pos=(19,21) ld duel3 report (18,21) via task (19,21); ld release (17,20) no duel spot; plan ore=(19,19) mode=out jobs=[('c', 25, 14), ('c', 24, 14), ('c', 23, 14), ('c', 22, 14), ('c', 21, 14), ('c', 21, 15), ('c', 20, 15), ('c', 19, 15), ('c', 18, 15), ('c', 18, 16), ('c', 18, 17), ('c', 19, 17), ('c', 19, 18), ('h', 19, 19)]; replan #3 ore=(19,19) nopath
+V3LOG r=101 id=853045036 num=2 pos=(19,24) lost [(2, 1, 19, 21)]; ld duel3 report (17,22) via task (18,23)
+V3LOG r=116 id=391341274 num=0 pos=(21,23) ld release (17,22) no duel spot
+V3LOG r=116 id=853045036 num=2 pos=(20,23) ld duel3 report (19,24) via task (19,23)
+V3LOG r=119 id=391341274 num=0 pos=(21,23) ld take core (17,22) was=None; ld release (17,22) no duel spot
+V3LOG r=123 id=853045036 num=2 pos=(23,21) ld take core (19,24) was=None
+V3LOG r=126 id=764792139 num=1 pos=(19,23) ld duel3 report (19,24) via task (19,23)
+V3LOG r=128 id=853045036 num=2 pos=(21,23) ld duel spike (20,23) on (19,24) d3 ne=1
+V3LOG r=128 id=764792139 num=1 pos=(19,23) ld duel3 report (17,22) via task (18,23)
+V3LOG r=154 id=391341274 num=0 pos=(23,27) ld take core (23,28) was=(2, 1)
+V3LOG r=182 id=391341274 num=0 pos=(23,27) ld take core (25,29) was=(4, 0)
+V3LOG r=186 id=391341274 num=0 pos=(24,29) ld take core (23,28) was=(2, 1); spike at (23,29) on (22,29)
+V3LOG r=202 id=391341274 num=0 pos=(23,26) lost [(6, 1, 23, 29)]; ld take core (22,29) was=None
+V3LOG r=210 id=391341274 num=0 pos=(23,27) ld duel spike (23,28) on (22,29) ne=1
+V3LOG r=223 id=391341274 num=0 pos=(23,26) lost [(6, 1, 23, 28)]; ld release (22,29) duel2 my spike gone

@@ -1,0 +1,93 @@
+{
+ "gid": "e7cb3189-3267-4101-9998-0879e8040b87_game_5",
+ "sel": {
+  "match_id": "e7cb3189-3267-4101-9998-0879e8040b87",
+  "n": 5,
+  "server_version": 12,
+  "opp": "Merch Trader",
+  "opp_version": 207,
+  "opp_team_id": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+  "map": "senja",
+  "we_won": false,
+  "rounds": 175,
+  "win_condition": "core_destroyed",
+  "seed": 1202839671,
+  "our_side": "A"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 175
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 175
+  }
+ },
+ "sec_on": 2.3,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 0,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 0,
+    "ti": 470,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 1
+   },
+   "+25": {
+    "r": 25,
+    "ti": 126,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 26
+   },
+   "+50": {
+    "r": 50,
+    "ti": 106,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 22
+   },
+   "+100": {
+    "r": 100,
+    "ti": 218,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 33
+   },
+   "end": {
+    "r": 174,
+    "ti": 432,
+    "core_hp": 0,
+    "builders": 6,
+    "buildings": 42
+   }
+  },
+  "lost": {
+   "conveyor": 17,
+   "harvester": 2
+  },
+  "buildings_lost": 19,
+  "builders_lost": 0,
+  "turns": 175,
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 880
+ },
+ "branches": {}
+}

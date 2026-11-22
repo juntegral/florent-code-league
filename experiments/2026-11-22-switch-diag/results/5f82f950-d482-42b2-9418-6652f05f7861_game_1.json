@@ -1,0 +1,323 @@
+{
+ "gid": "5f82f950-d482-42b2-9418-6652f05f7861_game_1",
+ "sel": {
+  "match_id": "5f82f950-d482-42b2-9418-6652f05f7861",
+  "n": 1,
+  "server_version": 12,
+  "opp": "AlphaDuck",
+  "opp_version": 208,
+  "opp_team_id": "3a7b78b8-5d79-4e55-94a3-7732fcaa4105",
+  "map": "heimaey",
+  "we_won": false,
+  "rounds": 185,
+  "win_condition": "core_destroyed",
+  "seed": 1966858322,
+  "our_side": "B"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  }
+ },
+ "sec_on": 2.5,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [
+   [
+    26,
+    361742624,
+    "ld duel spike (17,15) on (17,16) ne=1"
+   ],
+   [
+    44,
+    808417553,
+    "ld duel spike (18,13) on (19,13) ne=1"
+   ]
+  ],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 2,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 26,
+    "ti": 244,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 14
+   },
+   "+25": {
+    "r": 51,
+    "ti": 107,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 23
+   },
+   "+50": {
+    "r": 76,
+    "ti": 3,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 37
+   },
+   "+100": {
+    "r": 126,
+    "ti": 6,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 48
+   },
+   "end": {
+    "r": 184,
+    "ti": 52,
+    "core_hp": 0,
+    "builders": 4,
+    "buildings": 37
+   }
+  },
+  "lost": {
+   "conveyor": 25,
+   "harvester": 2,
+   "gunner": 1,
+   "spike": 4
+  },
+  "buildings_lost": 32,
+  "builders_lost": 0,
+  "turns": 185,
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "ti_collected_end": 90
+ },
+ "branches": {
+  "line.duel2": {
+   "first_fire": 26,
+   "on": {
+    "cp": {
+     "fire": {
+      "r": 26,
+      "ti": 244,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 14
+     },
+     "+25": {
+      "r": 51,
+      "ti": 107,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 23
+     },
+     "+50": {
+      "r": 76,
+      "ti": 3,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 37
+     },
+     "+100": {
+      "r": 126,
+      "ti": 6,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 48
+     },
+     "end": {
+      "r": 184,
+      "ti": 52,
+      "core_hp": 0,
+      "builders": 4,
+      "buildings": 37
+     }
+    },
+    "lost": {
+     "conveyor": 25,
+     "harvester": 2,
+     "gunner": 1,
+     "spike": 4
+    },
+    "buildings_lost": 32,
+    "builders_lost": 0,
+    "turns": 185,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 90
+   },
+   "off": {
+    "cp": {
+     "fire": {
+      "r": 26,
+      "ti": 244,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 14
+     },
+     "+25": {
+      "r": 51,
+      "ti": 107,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 23
+     },
+     "+50": {
+      "r": 76,
+      "ti": 3,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 37
+     },
+     "+100": {
+      "r": 126,
+      "ti": 6,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 48
+     },
+     "end": {
+      "r": 184,
+      "ti": 52,
+      "core_hp": 0,
+      "builders": 4,
+      "buildings": 37
+     }
+    },
+    "lost": {
+     "conveyor": 25,
+     "harvester": 2,
+     "gunner": 1,
+     "spike": 4
+    },
+    "buildings_lost": 32,
+    "builders_lost": 0,
+    "turns": 185,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 90
+   },
+   "diverge_on_off": 54,
+   "on_at_div": {
+    "cp": {
+     "fire": {
+      "r": 54,
+      "ti": 110,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 21
+     },
+     "+25": {
+      "r": 79,
+      "ti": 11,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 37
+     },
+     "+50": {
+      "r": 104,
+      "ti": 9,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 41
+     },
+     "+100": {
+      "r": 154,
+      "ti": 61,
+      "core_hp": 284,
+      "builders": 4,
+      "buildings": 38
+     },
+     "end": {
+      "r": 184,
+      "ti": 52,
+      "core_hp": 0,
+      "builders": 4,
+      "buildings": 37
+     }
+    },
+    "lost": {
+     "conveyor": 25,
+     "harvester": 2,
+     "gunner": 1,
+     "spike": 4
+    },
+    "buildings_lost": 32,
+    "builders_lost": 0,
+    "turns": 185,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 90
+   },
+   "off_at_div": {
+    "cp": {
+     "fire": {
+      "r": 54,
+      "ti": 110,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 21
+     },
+     "+25": {
+      "r": 79,
+      "ti": 11,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 37
+     },
+     "+50": {
+      "r": 104,
+      "ti": 9,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 41
+     },
+     "+100": {
+      "r": 154,
+      "ti": 61,
+      "core_hp": 284,
+      "builders": 4,
+      "buildings": 38
+     },
+     "end": {
+      "r": 184,
+      "ti": 52,
+      "core_hp": 0,
+      "builders": 4,
+      "buildings": 37
+     }
+    },
+    "lost": {
+     "conveyor": 25,
+     "harvester": 2,
+     "gunner": 1,
+     "spike": 4
+    },
+    "buildings_lost": 32,
+    "builders_lost": 0,
+    "turns": 185,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 90
+   },
+   "off_fire_n": {
+    "turret.hold": 0,
+    "line.duel2": 2,
+    "line.duel3": 0
+   },
+   "sec": 2.5,
+   "loc_on": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/switchdiag/5f82f950-d482-42b2-9418-6652f05f7861_game_1/on/local.replay26",
+   "loc_off": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/switchdiag/5f82f950-d482-42b2-9418-6652f05f7861_game_1/off_line_duel2/local.replay26"
+  }
+ }
+}

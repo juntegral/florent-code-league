@@ -1,0 +1,341 @@
+{
+ "gid": "e7cb3189-3267-4101-9998-0879e8040b87_game_1",
+ "sel": {
+  "match_id": "e7cb3189-3267-4101-9998-0879e8040b87",
+  "n": 1,
+  "server_version": 12,
+  "opp": "Merch Trader",
+  "opp_version": 207,
+  "opp_team_id": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+  "map": "heimaey",
+  "we_won": false,
+  "rounds": 1000,
+  "win_condition": "titanium_collected",
+  "seed": 1676646299,
+  "our_side": "A"
+ },
+ "entry": "c_log_ship3",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  }
+ },
+ "sec_on": 9.3,
+ "fires": {
+  "turret.hold": [],
+  "line.duel2": [
+   [
+    40,
+    473263155,
+    "ld duel spike (5,8) on (4,8) ne=1"
+   ],
+   [
+    41,
+    915815955,
+    "ld duel spike (6,2) on (5,3) ne=1"
+   ],
+   [
+    184,
+    473263155,
+    "ld duel spike (3,2) on (3,3) ne=1"
+   ],
+   [
+    232,
+    159194086,
+    "ld duel spike (7,4) on (6,4) ne=1"
+   ],
+   [
+    379,
+    473263155,
+    "ld duel spike (4,8) on (3,9) ne=1"
+   ]
+  ],
+  "line.duel3": []
+ },
+ "fire_n": {
+  "turret.hold": 0,
+  "line.duel2": 5,
+  "line.duel3": 0
+ },
+ "on": {
+  "cp": {
+   "fire": {
+    "r": 40,
+    "ti": 61,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 19
+   },
+   "+25": {
+    "r": 65,
+    "ti": 2,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 26
+   },
+   "+50": {
+    "r": 90,
+    "ti": 4,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 31
+   },
+   "+100": {
+    "r": 140,
+    "ti": 71,
+    "core_hp": 500,
+    "builders": 4,
+    "buildings": 33
+   },
+   "end": {
+    "r": 999,
+    "ti": 1512,
+    "core_hp": 500,
+    "builders": 1,
+    "buildings": 3
+   }
+  },
+  "lost": {
+   "conveyor": 62,
+   "spike": 5,
+   "gunner": 5,
+   "builder_bot": 5,
+   "harvester": 4
+  },
+  "buildings_lost": 76,
+  "builders_lost": 5,
+  "turns": 1000,
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "ti_collected_end": 140
+ },
+ "branches": {
+  "line.duel2": {
+   "first_fire": 40,
+   "on": {
+    "cp": {
+     "fire": {
+      "r": 40,
+      "ti": 61,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 19
+     },
+     "+25": {
+      "r": 65,
+      "ti": 2,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 26
+     },
+     "+50": {
+      "r": 90,
+      "ti": 4,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 31
+     },
+     "+100": {
+      "r": 140,
+      "ti": 71,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 33
+     },
+     "end": {
+      "r": 999,
+      "ti": 1512,
+      "core_hp": 500,
+      "builders": 1,
+      "buildings": 3
+     }
+    },
+    "lost": {
+     "conveyor": 62,
+     "spike": 5,
+     "gunner": 5,
+     "builder_bot": 5,
+     "harvester": 4
+    },
+    "buildings_lost": 76,
+    "builders_lost": 5,
+    "turns": 1000,
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "ti_collected_end": 140
+   },
+   "off": {
+    "cp": {
+     "fire": {
+      "r": 40,
+      "ti": 61,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 19
+     },
+     "+25": {
+      "r": 65,
+      "ti": 1,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 26
+     },
+     "+50": {
+      "r": 90,
+      "ti": 18,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 32
+     },
+     "+100": {
+      "r": 140,
+      "ti": 65,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 27
+     },
+     "end": {
+      "r": 795,
+      "ti": 377,
+      "core_hp": 500,
+      "builders": 5,
+      "buildings": 76
+     }
+    },
+    "lost": {
+     "conveyor": 39,
+     "spike": 3,
+     "gunner": 4,
+     "harvester": 1
+    },
+    "buildings_lost": 47,
+    "builders_lost": 0,
+    "turns": 796,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 1540
+   },
+   "diverge_on_off": 55,
+   "on_at_div": {
+    "cp": {
+     "fire": {
+      "r": 55,
+      "ti": 10,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 23
+     },
+     "+25": {
+      "r": 80,
+      "ti": 6,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 30
+     },
+     "+50": {
+      "r": 105,
+      "ti": 25,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 32
+     },
+     "+100": {
+      "r": 155,
+      "ti": 59,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 33
+     },
+     "end": {
+      "r": 999,
+      "ti": 1512,
+      "core_hp": 500,
+      "builders": 1,
+      "buildings": 3
+     }
+    },
+    "lost": {
+     "conveyor": 62,
+     "spike": 5,
+     "gunner": 5,
+     "builder_bot": 5,
+     "harvester": 4
+    },
+    "buildings_lost": 76,
+    "builders_lost": 5,
+    "turns": 1000,
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "ti_collected_end": 140
+   },
+   "off_at_div": {
+    "cp": {
+     "fire": {
+      "r": 55,
+      "ti": 10,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 23
+     },
+     "+25": {
+      "r": 80,
+      "ti": 12,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 30
+     },
+     "+50": {
+      "r": 105,
+      "ti": 30,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 31
+     },
+     "+100": {
+      "r": 155,
+      "ti": 56,
+      "core_hp": 500,
+      "builders": 4,
+      "buildings": 32
+     },
+     "end": {
+      "r": 795,
+      "ti": 377,
+      "core_hp": 500,
+      "builders": 5,
+      "buildings": 76
+     }
+    },
+    "lost": {
+     "conveyor": 39,
+     "spike": 3,
+     "gunner": 4,
+     "harvester": 1
+    },
+    "buildings_lost": 47,
+    "builders_lost": 0,
+    "turns": 796,
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "ti_collected_end": 1540
+   },
+   "off_fire_n": {
+    "turret.hold": 0,
+    "line.duel2": 11,
+    "line.duel3": 2
+   },
+   "sec": 8.2,
+   "loc_on": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/switchdiag/e7cb3189-3267-4101-9998-0879e8040b87_game_1/on/local.replay26",
+   "loc_off": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/switchdiag/e7cb3189-3267-4101-9998-0879e8040b87_game_1/off_line_duel2/local.replay26"
+  }
+ }
+}
