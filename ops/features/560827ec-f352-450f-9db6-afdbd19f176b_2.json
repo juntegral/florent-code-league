@@ -1,0 +1,288 @@
+{
+ "completed_at": "2026-11-22T04:41:56.223Z",
+ "features": {
+  "A": {
+   "ammo_max": 340,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     93,
+     4
+    ]
+   ],
+   "builders_max": 4,
+   "built": {
+    "builder_bot": 4,
+    "conveyor": 24,
+    "core": 1,
+    "harvester": 4,
+    "sentinel": 6
+   },
+   "collected_at_250": 430,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     150
+    ],
+    [
+     93,
+     430
+    ]
+   ],
+   "collected_final": 430,
+   "core_hp_min": 500,
+   "final_kinds": {
+    "builder_bot": 4,
+    "conveyor": 24,
+    "core": 1,
+    "harvester": 4,
+    "sentinel": 6
+   },
+   "first_attack_round": 83,
+   "first_build_round": 1,
+   "first_builder_attack_round": null,
+   "first_builds": [
+    [
+     1,
+     "conveyor"
+    ],
+    [
+     4,
+     "conveyor"
+    ],
+    [
+     5,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     7,
+     "conveyor"
+    ],
+    [
+     9,
+     "conveyor"
+    ],
+    [
+     9,
+     "conveyor"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 20,
+   "first_fire_round": 83,
+   "first_harvester_round": 12,
+   "first_turret_dist_own_core": 7.8,
+   "first_turret_kind": "sentinel",
+   "first_turret_round": 74,
+   "harvesters_at_100": 4,
+   "harvesters_at_250": 4,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     93,
+     4
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 0,
+   "mines_built": 0,
+   "mines_triggered_total": 0,
+   "rounds": 94,
+   "spikes_built": 0,
+   "tle_turns": 0,
+   "turrets_built": 6,
+   "voltium_collected": 190
+  },
+  "B": {
+   "ammo_max": 0,
+   "builders_curve": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     6
+    ],
+    [
+     93,
+     6
+    ]
+   ],
+   "builders_max": 6,
+   "built": {
+    "builder_bot": 6,
+    "conveyor": 31,
+    "core": 1,
+    "harvester": 4
+   },
+   "collected_at_250": 600,
+   "collected_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     240
+    ],
+    [
+     93,
+     600
+    ]
+   ],
+   "collected_final": 600,
+   "core_hp_min": 0,
+   "final_kinds": {
+    "builder_bot": 6,
+    "conveyor": 31,
+    "harvester": 4
+   },
+   "first_attack_round": 16,
+   "first_build_round": 4,
+   "first_builder_attack_round": 16,
+   "first_builds": [
+    [
+     4,
+     "harvester"
+    ],
+    [
+     5,
+     "harvester"
+    ],
+    [
+     6,
+     "conveyor"
+    ],
+    [
+     8,
+     "conveyor"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     10,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     11,
+     "conveyor"
+    ],
+    [
+     13,
+     "conveyor"
+    ],
+    [
+     15,
+     "conveyor"
+    ],
+    [
+     16,
+     "conveyor"
+    ]
+   ],
+   "first_delivery_round": 14,
+   "first_fire_round": null,
+   "first_harvester_round": 4,
+   "first_turret_dist_own_core": null,
+   "first_turret_kind": null,
+   "first_turret_round": null,
+   "harvesters_at_100": 4,
+   "harvesters_at_250": 4,
+   "harvesters_curve": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     93,
+     4
+    ]
+   ],
+   "harvesters_max": 4,
+   "launchers_built": 0,
+   "mines_built": 0,
+   "mines_triggered_total": 0,
+   "rounds": 94,
+   "spikes_built": 0,
+   "tle_turns": 0,
+   "turrets_built": 0,
+   "voltium_collected": 150
+  }
+ },
+ "game": 2,
+ "kind": "unrated",
+ "map": "fano",
+ "match_id": "560827ec-f352-450f-9db6-afdbd19f176b",
+ "rounds": 94,
+ "seed": 354536008,
+ "teams": {
+  "A": {
+   "team_id": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "team_name": "meowsaurus",
+   "version": 11
+  },
+  "B": {
+   "team_id": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
+   "team_name": "Big O",
+   "version": 25
+  }
+ },
+ "win_condition": "core_destroyed",
+ "winner_side": "A"
+}
