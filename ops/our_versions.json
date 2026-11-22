@@ -2,8 +2,31 @@
  "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
  "active": null,
  "versions": {
-  "1": {"bot": "bots/submit_v1", "comms": "v1"},
-  "2": {"bot": "bots/v2", "comms": "v2"},
-  "3": {"bot": "bots/v3", "comms": "v3"}
+  "1": {
+   "bot": "bots/submit_v1",
+   "comms": "v1"
+  },
+  "2": {
+   "bot": "bots/v2",
+   "comms": "v2"
+  },
+  "3": {
+   "bot": "bots/v3",
+   "comms": "v3"
+  },
+  "5": {
+   "bot": "bots/v4d",
+   "comms": "v3"
+  },
+  "10": {
+   "bot": "bots/v11",
+   "comms": "v3"
+  },
+  "11": {
+   "bot": "bots/v12",
+   "comms": "v3",
+   "entry": "SHIP2",
+   "uploaded": "2026-11-22"
+  }
  }
 }
