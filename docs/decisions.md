@@ -1074,3 +1074,9 @@
   - 그래서 `c_log_noduel2.py`(SHIP3에서 duel2만 끔)는 시야 안 대상에 v10의 옛 `line.duel` 규칙(시계 없음, n_e 제한 없음)을 돌린 섞인 상태였다.
 - 그래서 16:5x의 판정을 고친다. 위약 대조가 보인 것은 "duel2 끔 > duel2 켬"이 아니라 "시야 안 결투에서 v10 규칙 > duel2 규칙"이다(9 대 2, 가설). "시야 안 결투를 아예 안 함"은 아직 잰 적이 없다.
 - 다음: v15에서 `line.duel`을 `in_vision`(off / v10 / clocked)과 `out_vision`(off / clocked)으로 나눈 뒤(설계 1.3), 깨끗한 팔(in_vision off)을 같은 방식으로 잰다. v14 논증은 이 셋을 놓고 고른다.
+
+## 2026-11-22 17:4x UTC: 1위 팀 해부 13판 받음, 서버 리플레이에는 print가 없다
+
+- 결과(재료이지 판정이 아님, 논증 7 §14): B(서버 판 12) 0–5, A(13) 0–5, C(14) 0–3. 모두 1위 팀이 이겼다. A의 dovre는 B와 달리 코어 파괴로 졌다(B는 티타늄). 판 읽기는 다음 바퀴의 1단계 재료다.
+- **R-REP-01은 서버에서 서지 않는다.** 표시를 켠 팔 A의 서버 리플레이 두 판(heimaey g1, hallands g5)에 stdout 사건이 0이다. 로컬 리플레이에는 남는다. 규칙 장부를 고쳤다(doc_status contradicts_engine, engine_status refuted).
+- 그래서 서버 판에서 쓸 표시는 indicator 점(doc:185 "replays include ... indicator overlays")으로 옮긴다. 점의 칸이 켜진 자리이고, 색(r, g, b)에 결정과 방법 번호를 싣는다. 서버 리플레이가 indicator를 담는지는 첫 판에서 다시 확인한다. v15의 결정 기록(설계 `docs/architecture-v15.md`)에 이 길을 더한다.
