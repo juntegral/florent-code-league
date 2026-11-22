@@ -24,9 +24,11 @@ PAIRS = [("required", B + "main_base.py", V12), ("required", B + "c_report_base.
          ("main", B + "main.py", B + "c_report.py"), ("main", B + "c_log.py", B + "c_report.py"),
          ("one", B + "c_report_avoid.py", B + "c_report_base.py"), ("one", B + "c_report_duel3.py", B + "c_report_base.py"),
          ("one", B + "c_report_clock.py", B + "c_report.py"), ("one", B + "c_report_corners.py", B + "c_report.py"),
+         ("one", B + "c_report_raid.py", B + "c_report.py"), ("one", B + "c_report_raidkeep.py", B + "c_report.py"),
          ("first", B + "c_report.py", B + "c_report_base.py")] + \
         [("eco", B + n + ".py", V12R) for n in ("main_base", "c_report_base", "main", "c_report", "c_report_avoid",
-                                                "c_report_duel3", "c_report_clock", "c_report_corners")]
+                                                "c_report_duel3", "c_report_clock", "c_report_corners",
+                                                "c_report_raid", "c_report_raidkeep")]
 ECO = ("oresund", "inari")
 rows = [json.loads(l) for f in sys.argv[1:] for l in open(f)]
 

@@ -74,3 +74,7 @@ DUEL3 = {"line": {"duel3": True}}
 FIRST = plus(SHIP, AVOID, DUEL3)
 CLOCK = {"gate": {"clock": True}}
 CORNERS = {"ring": {"corners": True}}
+# v13 add-on (docs/selection-argument-6.md 11, 13.2-13.3): raid.dry on top of FIRST (main_raid.py, c_report_raid.py),
+# raid.keep on top of that (main_raidkeep.py); not in main.py
+RAID = {"raid": {"dry": True}}
+KEEP = {"raid": {"keep": True}}

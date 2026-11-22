@@ -91,6 +91,12 @@ class CoreUnit:
         self.newnum = 0           # the worker-number bits of S_NEWNUM last written (chain.avoid rewrites the slot)
         # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
         self.hp_hist = []
+        # v13 add-on raid.dry (docs/selection-argument-6.md 5.1 as amended in 13.2-13.3)
+        self.raid_cfg = bool(cfg["raid"]["dry"])
+        self.raid_num = None      # the raider's worker number
+        self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
+        self.raid_block = False   # the raider died: no raider again until a closed ore reopens (13.2 O2)
+        self.raid_block_at = 0
         self.script = None
         self.sched = None
         self.sched_on = False
@@ -214,7 +220,7 @@ class CoreUnit:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
         self.last_hp = hp
-        if self.cfg["gate"]["clock"]:
+        if self.cfg["gate"]["clock"] or self.cfg["raid"]["dry"]:
             self.hp_hist.append(hp)
             if len(self.hp_hist) > dc["alarm_hold"] + 1:
                 self.hp_hist.pop(0)
@@ -377,6 +383,62 @@ class CoreUnit:
             return 0.0
         net = h[0] - h[-1]
         return net / float(len(h) - 1) if net > 0 else 0.0
+
+    def raid_step(self, ct, r):
+        """raid.dry (docs/selection-argument-6.md 5.1 as amended in 13.2 O2, O7, O12): the four conditions plus the stock
+        rule; while all hold, one idle home builder is the raider (written in the S_NEWNUM slot, comms.pack_raid)."""
+        if not self.raid_cfg or self.eco or not self.strike.on or not self.hs.on:
+            return
+        hs = self.hs
+        touched = hs.spike_loss or bool(self.av_closed)
+        if touched and hs.rate_now <= 0 and hs.volt_now <= 0:
+            self.raid_dry_n += 1
+        else:
+            self.raid_dry_n = 0
+        stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
+        why = None
+        if not touched:
+            why = "touch"
+        elif self.raid_dry_n < 12:
+            why = "flow"                # 12: a harvester in reach of a new spike is gone after its third strike (b+1, b+5,
+                                        # b+9: R-SPK-05) and no delivery is on its way (argument 6, 13.2 O6)
+        elif self.strike.phase != comms.PH_PREP:
+            why = "phase"
+        elif stock >= self.cfg["strike"]["depart_volt"]:
+            why = "stock"
+        elif self.clock_rho() > 0:
+            why = "hit"                 # net HP loss over alarm_hold (13.2 O12), not the hurt bit
+        if why is None:
+            self.stats["raid_dry_rounds"] = self.stats.get("raid_dry_rounds", 0) + 1
+        if self.raid_num is not None and self.raid_num not in self.workers:
+            self.stats["raid_died"] = self.stats.get("raid_died", 0) + 1
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d raid died n=%d" % (r, self.raid_num), file=sys.stderr)
+            self.raid_num = None
+            self.raid_block = True
+            self.raid_block_at = self.stats.get("av_reopened", 0)
+        if self.raid_block and self.stats.get("av_reopened", 0) > self.raid_block_at:
+            self.raid_block = False     # new information: a closed ore reopened
+        if why is not None:
+            if self.raid_num is not None:
+                k = "raid_released_" + why
+                self.stats[k] = self.stats.get(k, 0) + 1
+                if self.cfg["debug"]["log"]:
+                    print("V3CLOG r=%d raid release n=%d why=%s" % (r, self.raid_num, why), file=sys.stderr)
+            self.raid_num = None
+            return
+        if self.raid_num is None and not self.raid_block:
+            hold = hs.holders(self)
+            idle = sorted(n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers and
+                          n not in self.cull and n not in self.strike.squad and n not in hold)
+            if idle:
+                self.raid_num = idle[0]
+                self.cull.discard(self.raid_num)
+                self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
+                if self.cfg["debug"]["log"]:
+                    print("V3CLOG r=%d raid name n=%d dry=%d stock=%d hp=%d rho=%.2f phase=%d" % (
+                        r, self.raid_num, self.raid_dry_n, stock, ct.get_hp(), self.clock_rho(), self.strike.phase),
+                        file=sys.stderr)
 
     # ---- v13 chain.avoid closures (core side)
     def av_close(self, x, y, sender, expo, r):
@@ -742,7 +804,7 @@ class CoreUnit:
         if extra <= 0:
             return
         idle = sorted((n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers
-                       and n not in self.strike.squad), reverse=True)
+                       and n not in self.strike.squad and n != self.raid_num), reverse=True)
         if idle:
             self.cull = set(idle[:extra])
             self.cull_since = r
@@ -776,16 +838,21 @@ class CoreUnit:
                        | ((1 << 26) if self.sched_on else 0))
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
-        if self.avoid:
-            self.av_exempt_check()
-            ex = self.av_exempt
-            if ex is not None:
-                self.stats["av_exempt_rounds"] = self.stats.get("av_exempt_rounds", 0) + 1
-            if self.cfg["debug"]["log"] and ex != getattr(self, "_ex_logged", None):
-                self._ex_logged = ex
-                print("V3CLOG r=%d avoid exempt %s" % (r, "ore=(%d,%d)" % ex if ex else "none"), file=sys.stderr)
-            ct.write_store(comms.S_NEWNUM, self.newnum | comms.pack_exempt(ex[0] if ex else 0, ex[1] if ex else 0,
-                                                                            1 if ex else 0))
+        if self.avoid or self.raid_cfg:
+            v = self.newnum
+            if self.avoid:
+                self.av_exempt_check()
+                ex = self.av_exempt
+                if ex is not None:
+                    self.stats["av_exempt_rounds"] = self.stats.get("av_exempt_rounds", 0) + 1
+                if self.cfg["debug"]["log"] and ex != getattr(self, "_ex_logged", None):
+                    self._ex_logged = ex
+                    print("V3CLOG r=%d avoid exempt %s" % (r, "ore=(%d,%d)" % ex if ex else "none"), file=sys.stderr)
+                v |= comms.pack_exempt(ex[0] if ex else 0, ex[1] if ex else 0, 1 if ex else 0)
+            if self.raid_cfg:
+                duel = 1 if any(k in ("duel", "duel3", "corner") for xy, k, n in self.hs.alerts) else 0
+                v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, duel)
+            ct.write_store(comms.S_NEWNUM, v)
 
     def volt_retry(self, ct, r):
         """No ammo coming in although Voltium was worked: chains get cut and blocked ores stay closed. Every 60 rounds
@@ -870,6 +937,7 @@ class CoreUnit:
         self.strike.step(self, ct, r)
         self.control(ct, r)
         self.assign(r, ct)
+        self.raid_step(ct, r)
         dem = False
         if self.cfg["home"]["replace"] and self.hs.pin_now > 0:
             n = self.n_alive(ct)

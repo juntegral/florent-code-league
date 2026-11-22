@@ -138,6 +138,7 @@ class HomeState:
         # change cls (the class stays the state of the line the core sees).
         self.d3on = bool(hc["duel3"])
         self.d3 = {}
+        self.spike_loss = False      # raid.dry (argument 6, 5.1 item 1 (a)): a line tile of mine lost beside an enemy spike
         # v13 ring.corners (docs/selection-argument-4.md 5.3; trigger of docs/selection-argument-5.md 5.4): a duel on an
         # enemy spike at d2 is named on a free corner tile of my ring beside it (the spot), once per corner and game; a
         # refusal of a corner alert (every end of that duel) ends the corner and its enemy spike for the game
@@ -308,6 +309,8 @@ class HomeState:
             if not ct.is_in_vision(Position(xy[0], xy[1])):
                 continue
             if info["dropped"] or any(cheb1(xy, s) for s in espikes_all):
+                if any(cheb1(xy, s) for s in espikes_all):
+                    self.spike_loss = True
                 self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
                 self.stats["losses"] += 1
                 if xy in self.eset and not self.ring2:

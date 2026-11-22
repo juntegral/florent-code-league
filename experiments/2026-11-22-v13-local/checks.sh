@@ -21,8 +21,8 @@ if [ $part = i ] || [ $part = all ]; then
   # games where a scripted chain falls back to chain_bfs are counted from the report lines, script_to_bfs)
   python3 -I $E/resume.py $E/i_ident.jsonl bots/v12/main.py,$B/main_base.py,$B/c_report_base.py $OPP $COMBAT 1 > $E/i_ident.log
   python3 -I $E/resume.py $E/i_main.jsonl $B/main.py,$B/c_report.py,$B/c_log.py bots/v4d/c_report.py $COMBAT 1 > $E/i_main.log
-  python3 -I $E/resume.py $E/i_one.jsonl $B/c_report_avoid.py,$B/c_report_duel3.py,$B/c_report_clock.py,$B/c_report_corners.py bots/v4d/c_report.py $COMBAT 1 > $E/i_one.log
-  RG_VERDICT_OK=inari python3 -I $E/resume.py $E/i_eco.jsonl bots/v12/c_report.py,$B/main_base.py,$B/c_report_base.py,$B/main.py,$B/c_report.py,$B/c_report_avoid.py,$B/c_report_duel3.py,$B/c_report_clock.py,$B/c_report_corners.py bots/v4d/c_report.py oresund,inari 1 > $E/i_eco.log
+  python3 -I $E/resume.py $E/i_one.jsonl $B/c_report_avoid.py,$B/c_report_duel3.py,$B/c_report_clock.py,$B/c_report_corners.py,$B/c_report_raid.py,$B/c_report_raidkeep.py bots/v4d/c_report.py $COMBAT 1 > $E/i_one.log
+  RG_VERDICT_OK=inari python3 -I $E/resume.py $E/i_eco.jsonl bots/v12/c_report.py,$B/main_base.py,$B/c_report_base.py,$B/main.py,$B/c_report.py,$B/c_report_avoid.py,$B/c_report_duel3.py,$B/c_report_clock.py,$B/c_report_corners.py,$B/c_report_raid.py,$B/c_report_raidkeep.py bots/v4d/c_report.py oresund,inari 1 > $E/i_eco.log
   python3 -I $E/identity.py $E/i_*.jsonl > $E/i_identity.txt
 fi
 if [ $part = s ] || [ $part = all ]; then
@@ -31,8 +31,20 @@ if [ $part = s ] || [ $part = all ]; then
   RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_first.jsonl $B/c_log.py,$B/c_log_base.py $OPP,bots/v12/c_report.py $COMBAT,$BANK 1 > $E/s_first.log
   RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_one.jsonl $B/c_log_avoid.py,$B/c_log_duel3.py $OPP,bots/v12/c_report.py $COMBAT 1 > $E/s_one.log
   RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_add.jsonl $B/c_log_clock.py,$B/c_log_corners.py $OPP,bots/v12/c_report.py $COMBAT 1 > $E/s_add.log
+  # the add-on of docs/selection-argument-6.md (raid.dry, raid.keep on FIRST): combat maps against every opponent, and the
+  # bank's select maps against the two spike bots (the trigger needs a spike cut and no inflow)
+  RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_raid.jsonl $B/c_log_raid.py,$B/c_log_raidkeep.py $OPP,bots/v12/c_report.py $COMBAT 1 > $E/s_raid.log
+  RG_KEEP=$S/s RG_LOG=$S/s python3 -I $E/resume.py $E/s_raidbank.jsonl $B/c_log_raid.py,$B/c_log_raidkeep.py bots/_probe/spike_raider.py,bots/_probe/spike_mine.py $BANK 1 > $E/s_raidbank.log
   python3 -I $E/scene13.py $E/s_*.jsonl > $E/scene.txt
   python3 -I $E/compare13.py $E/s_*.jsonl > $E/compare.txt
+fi
+if [ $part = l3 ] || [ $part = all ]; then
+  # layer 3 (argument 5 7: REACH with FIRST, CLOCK with FIRST + gate.clock; argument 6 7: RAID and PROTECT with FIRST +
+  # raid.dry); behaviour scenes only, never results or verdicts
+  python3 -I $E/layer3.py run REACH c_log.py $E/l3_reach.jsonl > $E/l3_reach.txt
+  python3 -I $E/layer3.py run CLOCK c_log_clock.py $E/l3_clock.jsonl > $E/l3_clock.txt
+  python3 -I $E/layer3.py run RAID c_log_raid.py $E/l3_raid.jsonl > $E/l3_raid.txt
+  python3 -I $E/layer3.py run PROTECT c_log_raid.py $E/l3_protect.jsonl > $E/l3_protect.txt
 fi
 if [ $part = c ] || [ $part = all ]; then
   python3 -I $E/cpu_solo.py > $E/cpu_solo.txt

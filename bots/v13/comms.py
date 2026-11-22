@@ -197,3 +197,15 @@ def pack_exempt(x, y, valid):
 
 def unpack_exempt(v):
     return (v >> 8) & 63, (v >> 14) & 63, (v >> 20) & 1
+
+
+# ---- v13 raid.dry (docs/selection-argument-6.md 5.4 as amended in 13.2 O1: not the head word, whose bits 27-31 carry
+# the home state). The raid state is a new word in the free bits 21-25 of the S_NEWNUM slot (bits 0-5 the new worker
+# number, 8-20 the chain.avoid exemption): bit 21 raid on, bits 22-24 the raider's number, bit 25 a duel target is
+# known at home (the raid's titanium order, 13.2 O3). Replay readers (losstag.detect_layout, rr.phases) read slot 0 only.
+def pack_raid(on, num, duel):
+    return (((on & 1) << 21) | ((num & 7) << 22) | ((duel & 1) << 25)) & M32
+
+
+def unpack_raid(v):
+    return (v >> 21) & 1, (v >> 22) & 7, (v >> 25) & 1

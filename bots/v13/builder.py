@@ -100,6 +100,14 @@ class Builder:
         self.ld_dtiles = set()    # line.duel3: tiles of my lines that delivered at the last output-period check
         self.d3_sent = set()      # line.duel3: enemy spike tiles I reported
         self.av_fin = {}          # chain.avoid: ore tile I closed -> True once the board showed it closed
+        # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
+        self.raid_cfg = bool(cfg["raid"]["dry"])
+        self.raider = False       # the core names me the raider (S_NEWNUM bits 21-24)
+        self.raid_duel = 0        # a duel target is known at home (bit 25)
+        self.raid_t = None        # the locked target tile (13.2 O9)
+        self.raid_look = 0
+        self.raid_done = False    # reached the enemy core with no target: back to the normal idle branch
+        self.raid_g = None        # raid.keep: my raid spike I guard
 
     def ev(self, msg):
         if self.logon:
@@ -209,6 +217,14 @@ class Builder:
                 self.av_fin[O] = True
         if self.num is None and ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32):
             self.num = ct.read_store(comms.S_NEWNUM) & 63
+        if self.raid_cfg:
+            on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
+            self.raider = bool(on and self.num is not None and rn == self.num and self.head[2])
+            self.raid_duel = du
+            if not self.raider:
+                self.raid_t = None
+                self.raid_done = False
+                self.raid_g = None
         if self.avoid_on:
             ex, ey, exv = comms.unpack_exempt(ct.read_store(comms.S_NEWNUM))
             self.avoid_exempt = ey * self.W + ex if exv and 0 <= ex < self.W and 0 <= ey < self.H else None
@@ -1440,12 +1456,21 @@ class Builder:
                     self.do_task(ct, t, r)
                 elif self.script is not None or not self.explore(ct):
                     busy = False
-                    if spikes.forward(self, ct, r):
+                    if self.raider and not self.eco and spikes.raid(self, ct, r):
+                        busy = True             # raid.dry: only on this branch (no task, nothing to explore: 13.2 O12)
+                    elif spikes.forward(self, ct, r):
                         busy = True             # spike.forward
                     elif self.sweep(ct, r):
                         busy = True
                     elif not self.eco:
                         self.guard(ct, r)
+        if self.raider and (self.task is not None or self.ld is not None) and \
+                (self.raid_t is not None or self.raid_g is not None):
+            # raid.dry (5.2 item 6, 13.2 O2): a home task or alert comes first; the raid stops this round
+            self.stats["raid_task_stop"] = self.stats.get("raid_task_stop", 0) + 1
+            self.ev("raid stop task=%s ld=%s" % (self.task is not None, self.ld is not None))
+            self.raid_t = None
+            self.raid_g = None
         self.idle_n = 0 if busy else self.idle_n + 1
         if not busy and not self.did and self.mem.blocked:
             pos = ct.get_position()

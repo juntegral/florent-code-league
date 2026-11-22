@@ -101,6 +101,12 @@ DEFAULT = {
     # spike at d2 takes a free corner tile of my ring as its spot (docs/selection-argument-4.md 5.3 with the trigger of
     # docs/selection-argument-5.md 5.4)
     "chain": {"avoid": False, "duel_pay": False},
+    # v13 add-on (docs/selection-argument-6.md sections 5, 7, 11 as amended in 13.2-13.3): raid.dry: when the core knows
+    # an enemy spike touched my line, its inflow has been 0 for 12 rounds in a row, the salvo is in PREP, the stock is
+    # below depart_volt and the core HP did not fall over alarm_hold rounds, one idle home builder goes to put spikes
+    # beside the enemy's lines (2+ enemy line tiles in reach, out of known enemy spike reach); it returns to any home
+    # task, and is not sent again after it dies until a closed ore reopens. raid.keep: it stays healing its spike.
+    "raid": {"dry": False, "keep": False},
 }
 
 

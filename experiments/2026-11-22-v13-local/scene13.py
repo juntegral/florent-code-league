@@ -39,6 +39,19 @@ r2 20 (doc:958); core vision r2 36 from the footprint (R-CORE-12).
  K  ring.corners (argument 4 5.3, argument 5 5.4). Events "ld duel spike ... corner". Refuters: (a) not on a corner tile
     of our ring; (b) no enemy spike at d2 of our core alive before that round; (c) on a corner where a spike of ours stood
     before in that game (lost corners are not used again; "once per corner"); (d) n_e >= 2 at the corner.
+ R  raid.dry / raid.keep (docs/selection-argument-6.md 5, 7 as amended in 13.2-13.3; entries c_log_raid, c_log_raidkeep).
+    Core events "raid name n= dry= stock= hp= rho= phase=", "raid release n= why=", "raid died n="; builder events
+    "raid spike (x,y) lines= d= ti0= ti= need= harv= duel=", "raid stop".
+    Refuters: (1) a name line with dry < 12, stock >= 60 (depart_volt), rho > 0 or phase != 0 (PREP); replay recount at
+    that round: stock (ammo // 2 + voltium at the end of r - 1) >= 60, or our core HP net fall over r-21 .. r-1;
+    (2) a raid spike on the enemy core's 4x4 block (Chebyshev <= 1 from its 2x2), with fewer than 2 enemy line buildings
+    alive on its 8 neighbours in the replay, on the 8 neighbours of an enemy spike alive then that this builder knew (the
+    A1 vision proxy), or with titanium after it below the harvester cost (logged ti < harv); (3) a second raider named
+    while one is named (the core holds one number: printed if the log shows two names without a release/death between);
+    (4) a raider named again after a death with no reopen of a closed ore between ("avoid reopen" core events).
+    raid.keep refuters: a heal of ours on our raid spike from a tile in reach of a live enemy spike, or while two or more
+    live enemy spikes stand on the raid spike's 8 neighbours. Counts: trigger rounds, named, spikes, task stops, ends
+    with no target (report lines), opportunity vs action per game (trigger > 0 / named / >= 1 spike).
  L  Leviathan guard stand-in (as v12 scene.py L1): enemy turrets removed with a gunner shot of ours in the 4 rounds up to
     the removal, per entry against bots/v4d.
  S  safety over all rows: non-zero exits, caught errors (report lines), stdout tracebacks, timed-out turns, max exec."""
@@ -279,6 +292,79 @@ def k_scene(G, L, us, them):
     return out
 
 
+def r_scene(G, L, C, us, them):
+    c = G["cores"][us]
+    en = G["cores"][them]
+    esp = [e for e in G["ents"].values() if e["team"] == them and e["kind"] == "spike"]
+    eline = [e for e in G["ents"].values() if e["team"] == them and e["kind"] in LINE]
+    out = {"name_viol": [], "name_viol_ext": [], "spike_viol": [], "two_named": 0, "renamed_no_reopen": 0, "names": 0,
+           "spikes": 0, "keep_viol": []}
+    named = None
+    died_at = None
+    reopen_rounds = [r for r, t in C if t.startswith("avoid reopen")]
+    hp = G["hpcore"]
+    for r, t in C:
+        if t.startswith("raid name"):
+            kv = dict(re.findall(r"(\w+)=([-\d.]+)", t))
+            out["names"] += 1
+            if named is not None:
+                out["two_named"] += 1
+            named = r
+            if died_at is not None and not any(died_at <= q <= r for q in reopen_rounds):
+                out["renamed_no_reopen"] += 1
+            if int(kv["dry"]) < 12 or int(kv["stock"]) >= 60 or float(kv["rho"]) > 0 or int(kv["phase"]) != 0:
+                out["name_viol"].append((r, kv))
+            pl = G["play"][r - 1][us] if r >= 1 else G["play"][0][us]
+            seq = [hp[q] for q in range(max(0, r - 21), r)]
+            if pl["ammo"] // 2 + pl["voltium"] >= 60 or (len(seq) >= 2 and seq[0] > seq[-1]):
+                out["name_viol_ext"].append((r, pl["ammo"] // 2 + pl["voltium"], seq[0] if seq else None,
+                                             seq[-1] if seq else None))
+        elif t.startswith("raid release"):
+            named = None
+        elif t.startswith("raid died"):
+            named = None
+            died_at = r
+    bp = {}
+    mine = {}
+    for r, uid, ev in events(L, "raid spike"):
+        n = nums(ev)
+        g = (n[0], n[1])
+        kv = dict(re.findall(r"(\w+)=([-\d.]+)", ev))
+        out["spikes"] += 1
+        why = []
+        if lr.cheb_block(g, en) <= 1:
+            why.append("4x4")
+        nl = sum(1 for e in eline if lr.alive(e, r) and lr.cheb1((e["x"], e["y"]), g))
+        if nl < 2:
+            why.append("lines %d" % nl)
+        if uid in G["ents"]:
+            if uid not in bp:
+                bp[uid] = bpos_series(G, uid)
+            P = bp[uid]
+            for s in esp:
+                if lr.alive(s, r) and s["born"] < r and lr.cheb1((s["x"], s["y"]), g):
+                    if any(P.get(q) is not None and (P[q][0] - s["x"]) ** 2 + (P[q][1] - s["y"]) ** 2 <= 20
+                           for q in range(max(s["born"], r - 60), r)):
+                        why.append("covered by known %s" % ((s["x"], s["y"]),))
+        if int(kv.get("ti", 0)) < int(kv.get("harv", 0)):
+            why.append("ti %s < harv %s" % (kv.get("ti"), kv.get("harv")))
+        mine[g] = r
+        if why:
+            out["spike_viol"].append((r, g, why))
+    for hr, bid, team, tx, ty in G["heals"]:
+        if team != us or (tx, ty) not in mine or hr < mine[(tx, ty)]:
+            continue
+        if bid not in bp and bid in G["ents"]:
+            bp[bid] = bpos_series(G, bid)
+        p = bp.get(bid, {}).get(hr - 1)
+        n_e = sum(1 for s in esp if lr.alive(s, hr) and lr.cheb1((s["x"], s["y"]), (tx, ty)))
+        inr = p is not None and any(lr.alive(s, hr) and max(abs(s["x"] - p[0]), abs(s["y"] - p[1])) <= 1 for s in esp)
+        if inr or n_e >= 2:
+            out["keep_viol"].append((hr, (tx, ty), "in reach" if inr else "n_e %d" % n_e))
+    out["task_stops"] = len(events(L, "raid stop"))
+    return out
+
+
 def l1(G, us, them):
     kills = 0
     for i, e in G["ents"].items():
@@ -388,6 +474,32 @@ def main():
             print("C %s: holds %d at %s, departs with rho>0 (r, squad, cands, rho) %s, refuters %s %s, rho agree %s, won %s" % (
                 tag, c["holds"], c["hold_rounds"][:8], c["keep_departs"], c["viol_a"], c["viol_b"], c["rho_agree"],
                 row["res"]["winner"] == us))
+        if ent.startswith("c_log_raid"):
+            rs = r_scene(G, L, C, us, them)
+            X["r_trigger_rounds(bot)"] += st.get("raid_dry_rounds", 0)
+            X["r_trigger_games"] += st.get("raid_dry_rounds", 0) > 0
+            X["r_named_games"] += rs["names"] > 0
+            X["r_spike_games"] += rs["spikes"] > 0
+            X["r_names"] += rs["names"]
+            X["r_spikes"] += rs["spikes"]
+            X["r_task_stops"] += rs["task_stops"]
+            X["r_died(bot)"] += st.get("raid_died", 0)
+            X["r_end_nocand(bot)"] += st.get("raid_end_nocand", 0)
+            X["r_ref_pay(bot)"] += st.get("raid_ref_pay", 0)
+            X["R1_name_viol"] += len(rs["name_viol"])
+            X["R1_name_viol_ext"] += len(rs["name_viol_ext"])
+            X["R2_spike_viol"] += len(rs["spike_viol"])
+            X["R3_two_named"] += rs["two_named"]
+            X["R4_renamed_no_reopen"] += rs["renamed_no_reopen"]
+            X["RK_keep_viol"] += len(rs["keep_viol"])
+            X["rk_keep_rounds(bot)"] += st.get("raid_keep_rounds", 0)
+            for kk in ("name_viol", "name_viol_ext", "spike_viol", "keep_viol"):
+                if rs[kk]:
+                    print("R %s %s: %s" % (kk, tag, rs[kk][:5]))
+            if rs["names"] or st.get("raid_dry_rounds", 0):
+                print("R %s: trigger rounds %d, names %d, spikes %d, task stops %d, won %s" % (
+                    tag, st.get("raid_dry_rounds", 0), rs["names"], rs["spikes"], rs["task_stops"],
+                    row["res"]["winner"] == us))
         k = k_scene(G, L, us, them)
         X["k_spikes"] += len(k)
         X["K_a_not_corner"] += sum(1 for x in k if not x["corner"])
