@@ -1,0 +1,110 @@
+== A1 T(n, h) rounds to end a 500 HP core (rows n = 1..6, columns h = 0..8; '-' = never)
+   n=1    55.6  100.0  500.0      -      -      -      -      -      -
+   n=2    27.8   35.7   50.0   83.3  250.0      -      -      -      -
+   n=3    18.5   21.7   26.3   33.3   45.5   71.4  166.7      -      -
+   n=4    13.9   15.6   17.9   20.8   25.0   31.2   41.7   62.5  125.0
+   n=5    11.1   12.2   13.5   15.2   17.2   20.0   23.8   29.4   38.5
+   n=6     9.3   10.0   10.9   11.9   13.2   14.7   16.7   19.2   22.7
+== A2 ammo(n, h) to end it (10 a shot); the stock gate fire_volt 140 = 280 ammo = ammo(n, 0) for every n
+   n=1     280    500   2500      -      -      -      -      -      -
+   n=2     280    360    500    840   2500      -      -      -      -
+   n=3     280    330    400    500    690   1080   2500      -      -
+   n=4     280    320    360    420    500    630    840   1250   2500
+   n=5     280    310    340    380    440    500    600    740    970
+   n=6     280    300    330    360    400    450    500    580    690
+== A3 smallest n that ends the core at all against h healers (9 n > 4 h): h=0: 1, h=1: 1, h=2: 1, h=3: 2, h=4: 2, h=5: 3, h=6: 3, h=7: 4, h=8: 4
+== A4 wait bound T(n, h) - T(4, h): start with n when the forecast wait for the fourth sentinel's titanium is longer
+   n=2  h=0: 13.9 h=1: 20.1 h=2: 32.1 h=3: 62.5 h=4: 225.0
+   n=3  h=0: 4.6 h=1: 6.1 h=2: 8.5 h=3: 12.5 h=4: 20.5
+== A5 need(n) titanium at scale s (strike.py need_ti with n): s=1.0: n=1 33, n=2 73, n=3 119, n=4 172; s=2.0: n=1 66, n=2 139, n=3 218, n=4 304; s=2.6: n=1 86, n=2 178, n=3 277, n=4 383; s=3.0: n=1 99, n=2 205, n=3 317, n=4 436
+   one more harvester (+5% scale) adds to need(2) 2.2, need(4) 4.4; a builder or sentinel (+20%) 13.2 / 26.4; a spike (+10%) 6.6 / 13.2
+== A6 stop-loss: a measuring window of two reload periods (4 rounds) costs 20 n ammo: n=2 40, n=3 60, n=4 80; unhealed it takes 36 n HP: 72 / 108 / 144
+== A7 corner spikes (M1): 4 spikes; base 20 Ti, +10% scale each (doc:1708): at scale s the four cost s=1.0: 92, s=1.2: 108, s=1.5: 132; they add 40% to the scale: need(2) +26.4, need(4) +52.8 at s = 2.0
+   an enemy spike (40 HP) in reach of one corner spike (12 every 4 rounds, R-SPK-01) falls at the 4th strike: at most 4 + 12 = 16 rounds after it is built, unhealed;
+   healed by one builder (+16 per 4 rounds > 12) it does not fall, but that builder stands orthogonally beside it: of the 4 such tiles of a d2 tile, the count inside our spikes' reach is printed by geometry below
+   d2 tiles 20, all in reach: True; of each d2 tile's 4 orthogonal stand tiles, how many lie in our corner spikes' reach -> tiles: {2: 12, 3: 8}
+
+== B baselines
+   B1 v11 games with r2 (two sentinels affordable, stock >= 140, no PLACE yet): 16, our sentinels shot the enemy core in 12 (0.750) | weak4: 7, 3 (0.429) | PLACE within 20 rounds of r2: 2
+   B1 all games with r2 (two sentinels affordable, stock >= 140, no PLACE yet): 108, our sentinels shot the enemy core in 76 (0.704) | weak4: 56, 26 (0.464) | PLACE within 20 rounds of r2: 11
+   B2 v11 blow games 14, killed 13 (0.929) | weak4 4, killed 3
+   B2 all blow games 106, killed 94 (0.887) | weak4 37, killed 30
+   B3 guard: 5m + Leviathan blow games 69, killed 64 (0.928); first core shot round median 132
+   B5 v11 weak-four games with r2: 7, enemy core destroyed by us in 3 (0.429)
+   B5 all weak-four games with r2: 56, enemy core destroyed by us in 22 (0.393)
+   B4 v11 games 98 | enemy spikes at our d2: 106 in 26 games; gone within 16 rounds of their build: 8 (0.075); games where every one was: 2 (0.077) | HOME_CUT games 58, first cutter inside corner reach 23, of those lost 15
+   B4 v4d games 429 | enemy spikes at our d2: 227 in 74 games; gone within 16 rounds of their build: 44 (0.194); games where every one was: 5 (0.068) | HOME_CUT games 229, first cutter inside corner reach 97, of those lost 75
+   B4 all games 1352 | enemy spikes at our d2: 994 in 298 games; gone within 16 rounds of their build: 165 (0.166); games where every one was: 23 (0.077) | HOME_CUT games 690, first cutter inside corner reach 278, of those lost 230
+
+== C binomial tails
+   C1 strike.nstar result 1, weak-four games with r2 in which our sentinels shoot the enemy core (pooled baseline, v11 alone has 7): n = 6, baseline p0 = 0.464, hit = many
+      k=0  P0(X >= k) 1.0000 | P(X <= k) at 0.80: 0.0001  at 0.90: 0.0000
+      k=1  P0(X >= k) 0.9764 | P(X <= k) at 0.80: 0.0016  at 0.90: 0.0001
+      k=2  P0(X >= k) 0.8534 | P(X <= k) at 0.80: 0.0170  at 0.90: 0.0013
+      k=3  P0(X >= k) 0.5871 | P(X <= k) at 0.80: 0.0989  at 0.90: 0.0158
+      k=4  P0(X >= k) 0.2794 | P(X <= k) at 0.80: 0.3446  at 0.90: 0.1143
+      k=5  P0(X >= k) 0.0794 | P(X <= k) at 0.80: 0.7379  at 0.90: 0.4686
+      k=6  P0(X >= k) 0.0100 | P(X <= k) at 0.80: 1.0000  at 0.90: 1.0000
+   C1b strike.nstar result 2, weak-four games with r2 that end with the enemy core destroyed (pooled baseline): n = 6, baseline p0 = 0.393, hit = many
+      k=0  P0(X >= k) 1.0000 | P(X <= k) at 0.70: 0.0007  at 0.80: 0.0001
+      k=1  P0(X >= k) 0.9499 | P(X <= k) at 0.70: 0.0109  at 0.80: 0.0016
+      k=2  P0(X >= k) 0.7554 | P(X <= k) at 0.70: 0.0705  at 0.80: 0.0170
+      k=3  P0(X >= k) 0.4409 | P(X <= k) at 0.70: 0.2557  at 0.80: 0.0989
+      k=4  P0(X >= k) 0.1695 | P(X <= k) at 0.70: 0.5798  at 0.80: 0.3446
+      k=5  P0(X >= k) 0.0378 | P(X <= k) at 0.70: 0.8824  at 0.80: 0.7379
+      k=6  P0(X >= k) 0.0037 | P(X <= k) at 0.70: 1.0000  at 0.80: 1.0000
+   C2 strike.nstar guard, 5m + Leviathan blow games killed (pooled): n = 6, baseline p0 = 0.928, hit = few
+      k=0  P0(X <= k) 0.0000 | P(X >= k) at 0.60: 1.0000  at 0.70: 1.0000
+      k=1  P0(X <= k) 0.0000 | P(X >= k) at 0.60: 0.9959  at 0.70: 0.9993
+      k=2  P0(X <= k) 0.0004 | P(X >= k) at 0.60: 0.9590  at 0.70: 0.9891
+      k=3  P0(X <= k) 0.0064 | P(X >= k) at 0.60: 0.8208  at 0.70: 0.9295
+      k=4  P0(X <= k) 0.0647 | P(X >= k) at 0.60: 0.5443  at 0.70: 0.7443
+      k=5  P0(X <= k) 0.3632 | P(X >= k) at 0.60: 0.2333  at 0.70: 0.4202
+      k=6  P0(X <= k) 1.0000 | P(X >= k) at 0.60: 0.0467  at 0.70: 0.1176
+   C3 ring.corners result, enemy spikes at our d2 gone within 16 rounds (v11 baseline, unit = spike): n = 6, baseline p0 = 0.075, hit = many
+      k=0  P0(X >= k) 1.0000 | P(X <= k) at 0.70: 0.0007  at 0.80: 0.0001
+      k=1  P0(X >= k) 0.3755 | P(X <= k) at 0.70: 0.0109  at 0.80: 0.0016
+      k=2  P0(X >= k) 0.0696 | P(X <= k) at 0.70: 0.0705  at 0.80: 0.0170
+      k=3  P0(X >= k) 0.0072 | P(X <= k) at 0.70: 0.2557  at 0.80: 0.0989
+      k=4  P0(X >= k) 0.0004 | P(X <= k) at 0.70: 0.5798  at 0.80: 0.3446
+      k=5  P0(X >= k) 0.0000 | P(X <= k) at 0.70: 0.8824  at 0.80: 0.7379
+      k=6  P0(X >= k) 0.0000 | P(X <= k) at 0.70: 1.0000  at 0.80: 1.0000
+   C3b the same per game with 8 spikes: n = 8, baseline p0 = 0.075, hit = many
+      k=0  P0(X >= k) 1.0000 | P(X <= k) at 0.70: 0.0001  at 0.80: 0.0000
+      k=1  P0(X >= k) 0.4662 | P(X <= k) at 0.70: 0.0013  at 0.80: 0.0001
+      k=2  P0(X >= k) 0.1176 | P(X <= k) at 0.70: 0.0113  at 0.80: 0.0012
+      k=3  P0(X >= k) 0.0180 | P(X <= k) at 0.70: 0.0580  at 0.80: 0.0104
+      k=4  P0(X >= k) 0.0018 | P(X <= k) at 0.70: 0.1941  at 0.80: 0.0563
+      k=5  P0(X >= k) 0.0001 | P(X <= k) at 0.70: 0.4482  at 0.80: 0.2031
+      k=6  P0(X >= k) 0.0000 | P(X <= k) at 0.70: 0.7447  at 0.80: 0.4967
+      k=7  P0(X >= k) 0.0000 | P(X <= k) at 0.70: 0.9424  at 0.80: 0.8322
+      k=8  P0(X >= k) 0.0000 | P(X <= k) at 0.70: 1.0000  at 0.80: 1.0000
+
+== D layer-3 lists
+   A: lost TI_STALL games of v4d band (stall_ti >= 50): 26 allowed; chosen 11
+      4ecce1d6-6996-4b66-893a-4e78f87041a4_3 5m                     dovre    plan_end PLACE/FIRE     stall_ti  81 | r2 None rh2 None
+      1b38d886-ba5f-4b20-9718-51530a378288_1 Pantheon               senja    plan_end GO, no PLACE   stall_ti 111 | r2 64 rh2 95
+      af1f6922-7449-4f80-a92a-16f6611d7f22_2 Lorem Ipsum            fano     plan_end GO, no PLACE   stall_ti  72 | r2 None rh2 None
+      af1f6922-7449-4f80-a92a-16f6611d7f22_6 Lorem Ipsum            heimaey  plan_end stock60, no GO stall_ti  87 | r2 None rh2 None
+      97632a10-c7da-47e4-8a0d-b8d74079c565_2 Pantheon               fano     plan_end GO, no PLACE   stall_ti 332 | r2 324 rh2 459
+      97632a10-c7da-47e4-8a0d-b8d74079c565_5 Pantheon               tjorn    plan_end PLACE/FIRE     stall_ti 621 | r2 253 rh2 277
+      a24c7065-4b84-4d0d-bb79-e9619e146db7_1 Lorem Ipsum            senja    plan_end GO, no PLACE   stall_ti  96 | r2 None rh2 None
+      f45a4717-f985-4b39-8ad2-269cc2aee0fc_2 Big O                  fano     plan_end GO, no PLACE   stall_ti 343 | r2 None rh2 None
+      f45a4717-f985-4b39-8ad2-269cc2aee0fc_6 Big O                  heimaey  plan_end stock60, no GO stall_ti 480 | r2 443 rh2 None
+      d9f6d6d8-d631-40f5-bfcb-f04bf9604135_6 The Flotte Experience  heimaey  plan_end stock60, no GO stall_ti  97 | r2 103 rh2 None
+      3ccb682f-c928-4a9a-b9f9-87bf5538181f_5 Lorem Ipsum            tjorn    plan_end GO, no PLACE   stall_ti  56 | r2 None rh2 None
+   M1: lost band games of v4d / v11 whose first cut came from inside corner reach: 41; chosen 12
+      12b322f1-cd7d-4a18-a9ac-ca52890fef0d_5 v5  Leviathan              tjorn    cut r189 tile d1 by builder d2
+      236b5b28-d026-4521-8419-7103f1e25871_3 v5  5m                     dovre    cut r176 tile d1 by spike d2
+      3521a662-9d09-4043-9f68-7f21fb1b6210_3 v5  Lorem Ipsum            dovre    cut r35  tile d1 by builder d2
+      3521a662-9d09-4043-9f68-7f21fb1b6210_4 v5  Lorem Ipsum            hallands cut r41  tile d1 by builder d1
+      3521a662-9d09-4043-9f68-7f21fb1b6210_5 v5  Lorem Ipsum            tjorn    cut r47  tile d1 by builder d2
+      3521a662-9d09-4043-9f68-7f21fb1b6210_6 v5  Lorem Ipsum            heimaey  cut r26  tile d1 by builder d2
+      369006ef-5a28-4f43-af5e-d7e921821386_2 v10 Pantheon               fano     cut r18  tile d3 by spike d2
+      3ccb682f-c928-4a9a-b9f9-87bf5538181f_2 v5  Lorem Ipsum            fano     cut r26  tile d1 by builder d2
+      5f537fab-a7fa-42a8-a785-6e026df859d8_2 v10 The Flotte Experience  fano     cut r18  tile d2 by spike d2
+      62227a92-ffa7-4ada-b8fa-51c0a02f1fd1_2 v5  Leviathan              fano     cut r68  tile d1 by builder d1
+      6b844c9d-23e7-4bd6-bb30-331a43d269cc_5 v5  Pantheon               tjorn    cut r70  tile d3 by spike d2
+      70069b9b-615a-48e3-961e-bb18711f18e8_2 v5  Big O                  fano     cut r77  tile d1 by builder d2
+
+EXIT lines: none

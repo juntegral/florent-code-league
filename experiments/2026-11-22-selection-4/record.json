@@ -1,0 +1,29 @@
+{
+ "purpose": "counts, rule arithmetic, baselines and thresholds for docs/selection-argument-4.md (written before any v13 code or game)",
+ "date": "2026-11-22",
+ "commands": [
+  "python3 -I experiments/2026-11-22-selection-4/calc4.py > experiments/2026-11-22-selection-4/calc4.txt",
+  "python3 -I experiments/2026-11-22-selection-4/calc4b.py > experiments/2026-11-22-selection-4/calc4b.txt",
+  "python3 -I experiments/2026-11-22-selection-4/thresholds4.py > experiments/2026-11-22-selection-4/thresholds4.txt",
+  "python3 -I -B rules/lint_citations.py docs/selection-argument-4.md"
+ ],
+ "outputs": [
+  "calc4.txt",
+  "calc4_games.jsonl",
+  "calc4b.txt",
+  "calc4b_games.jsonl",
+  "thresholds4.txt",
+  "layer3_lists.json"
+ ],
+ "games": "games_v11.games(): band games of server versions 10, 9, 5, oresund left out: 252 read, 0 refused; every replay through rr.open_game (holdout.py + graphfeat.refuse_holdout); sealed maps refused in the scripts",
+ "not_done": [
+  "no server call",
+  "no local match",
+  "no sealed map, no held-out game",
+  "ops/cache/match_info not read",
+  "bots/ not edited"
+ ],
+ "processes": "at most 2 (multiprocessing.Pool(2))",
+ "failed_commands": "one run of calc4.py stopped with KeyError 'tag' before any table was printed (the game rows carry 'version', not 'tag'); fixed and rerun; no EXIT line in the kept outputs",
+ "later_additions": "calc4.py T5 and calc4b.py T5 were added after the first tables were read (the healing-feasibility split and the kill rate by ammunition); they are counts of the same games, not tests of a registered prediction"
+}

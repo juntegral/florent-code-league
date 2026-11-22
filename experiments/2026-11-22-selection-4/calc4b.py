@@ -103,6 +103,10 @@ def main():
     rows = [r for r in rows if "refused" not in r]
     print("games %d, refused %d, read %d" % (len(gs), len(ref), len(rows)))
     B = [r for r in rows if r["blow"]]
+    import json
+    with open(os.path.join(HERE, "calc4b_games.jsonl"), "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, sort_keys=True) + "\n")
     print("\nT1 blow games per version: games | blow | killed | won without a blow")
     for tag in ("v11", "v10", "v4d", "all"):
         X = [r for r in rows if tag == "all" or r["tag"] == tag]
