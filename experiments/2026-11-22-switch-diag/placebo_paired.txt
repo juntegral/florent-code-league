@@ -1,0 +1,17 @@
+# paired: per game, ship(on) / switch-off / placebo result; from placebo_results/*.json (main session)
+line.duel2 games 38
+  on=loss off=loss placebo=loss : 18
+  on=loss off=loss placebo=win : 2
+  on=loss off=win placebo=loss : 9
+  on=loss off=win placebo=win : 5
+  on=win off=win placebo=loss : 1
+  on=win off=win placebo=win : 3
+  flips to win: off 14, placebo 7 (both 5); flips to loss: off 0, placebo 1
+line.duel3 games 18
+  on=loss off=loss placebo=loss : 9
+  on=loss off=loss placebo=win : 1
+  on=loss off=win placebo=loss : 1
+  on=loss off=win placebo=win : 2
+  on=win off=loss placebo=win : 2
+  on=win off=win placebo=win : 3
+  flips to win: off 3, placebo 3 (both 2); flips to loss: off 2, placebo 0
