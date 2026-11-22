@@ -32,6 +32,8 @@ DEFAULTS = {
     "our_team_name": "meowsaurus",
     "top_n": 8,                 # ladder top N teams whose recent matches are read
     "per_team_m": 6,            # recent matches read per team
+    "focus_teams": [],          # team ids studied first (set in ops/config.json)
+    "focus_m": 20,              # recent matches read per focus team, processed right after ours
     "recent_opponents": 10,     # distinct recent opponents of ours that are read like top teams
     "replay_cap": 40,           # max replays downloaded per run
     "sleep_s": 1.0,             # pause between platform requests
@@ -576,11 +578,20 @@ class Intel:
         for tid in [t["team_id"] for t in top] + recent:
             if tid not in team_ids and tid != self.us:
                 team_ids.append(tid)
+        focus = [t for t in (self.cfg.get("focus_teams") or []) if t != self.us]
+        for tid in focus:
+            for m in self.list_matches(tid, int(self.cfg.get("focus_m", 20)))[:int(self.cfg.get("focus_m", 20))]:
+                add(m)
         for tid in team_ids:
+            if tid in focus:
+                continue
             for m in self.list_matches(tid, int(self.cfg["per_team_m"]))[:int(self.cfg["per_team_m"])]:
                 add(m)
-        # our recent matches (even those listed earlier) are processed first
-        queue.sort(key=lambda m: 0 if self.us in (m.get("teamAId"), m.get("teamBId")) else 1)
+        # our recent matches first, then the focus teams' matches, then the rest
+        def _order(m):
+            ids = (m.get("teamAId"), m.get("teamBId"))
+            return 0 if self.us in ids else (1 if any(t in ids for t in focus) else 2)
+        queue.sort(key=_order)
         for m in queue:
             if self.cap_hit:
                 break
