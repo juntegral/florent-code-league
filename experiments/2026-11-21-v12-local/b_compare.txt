@@ -1,0 +1,59 @@
+c_log_s2.py vs c_log_sbase: {'pairs': 210, 'wins': 168, 'base_wins': 157}
+  only c_log_s2.py _probe/siege_drain.py bank/b10_rot_30x20 seat B
+  only base _probe/siege_drain.py bank/b12_rot_12x16 seat A
+  only c_log_s2.py _probe/siege_drain.py bank/b12_rot_12x16 seat B
+  only c_log_s2.py _probe/siege_drain.py bank/b26_my_22x22 seat B
+  only c_log_s2.py _probe/siege_drain.py fano seat B
+  only c_log_s2.py _probe/siege_drain.py samso seat B
+  only c_log_s2.py _probe/spike_raider.py bank/b10_rot_30x20 seat B
+  only c_log_s2.py _probe/spike_raider.py bank/b17_mx_28x28 seat A
+  only c_log_s2.py _probe/spike_raider.py bank/b17_mx_28x28 seat B
+  only c_log_s2.py _probe/spike_raider.py bank/b250_mx_27x27 seat A
+  only base _probe/spike_raider.py bank/b250_mx_27x27 seat B
+  only c_log_s2.py _probe/spike_raider.py bank/b283_rot_25x25 seat A
+  only c_log_s2.py _probe/spike_raider.py fano seat B
+  only c_log_s2.py _probe/spike_raider.py hallands seat A
+  only c_log_s2.py _probe/spike_raider.py hallands seat B
+  only c_log_s2.py _probe/spike_raider.py heimaey seat A
+  only base _probe/spike_raider.py tjorn seat B
+  titanium under half the base's over a game at least as long: 2
+    ('_probe/spike_raider.py', 'bank/b26_my_22x22', 'A', (True, 0, 1000, 'harvesters'), (True, 60, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'heimaey', 'B', (True, 420, 843, 'core_destroyed'), (True, 850, 189, 'core_destroyed'))
+c_log_s.py vs c_log_sbase: {'pairs': 210, 'wins': 171, 'base_wins': 157}
+  only c_log_s.py _probe/siege_drain.py bank/b12_rot_12x16 seat B
+  only c_log_s.py _probe/siege_drain.py bank/b26_my_22x22 seat A
+  only c_log_s.py _probe/siege_drain.py bank/b26_my_22x22 seat B
+  only c_log_s.py _probe/siege_drain.py fano seat B
+  only base _probe/siege_drain.py lofoten seat A
+  only c_log_s.py _probe/siege_drain.py samso seat B
+  only c_log_s.py _probe/spike_raider.py bank/b10_rot_30x20 seat B
+  only c_log_s.py _probe/spike_raider.py bank/b17_mx_28x28 seat A
+  only c_log_s.py _probe/spike_raider.py bank/b17_mx_28x28 seat B
+  only c_log_s.py _probe/spike_raider.py bank/b250_mx_27x27 seat A
+  only base _probe/spike_raider.py bank/b250_mx_27x27 seat B
+  only c_log_s.py _probe/spike_raider.py bank/b283_rot_25x25 seat A
+  only c_log_s.py _probe/spike_raider.py fano seat B
+  only c_log_s.py _probe/spike_raider.py hallands seat A
+  only c_log_s.py _probe/spike_raider.py hallands seat B
+  only c_log_s.py _probe/spike_raider.py heimaey seat A
+  only c_log_s.py v11/c_report.py dovre seat B
+  only base v11/c_report.py tjorn seat A
+  only c_log_s.py v11/c_report.py tjorn seat B
+  only c_log_s.py v4d/c_report.py dovre seat B
+  only base v4d/c_report.py tjorn seat A
+  only c_log_s.py v4d/c_report.py tjorn seat B
+  titanium under half the base's over a game at least as long: 4
+    ('_probe/early_sentinel.py', 'heimaey', 'B', (True, 90, 1000, 'titanium_collected'), (True, 1370, 220, 'core_destroyed'))
+    ('_probe/spike_mine.py', 'heimaey', 'B', (True, 790, 286, 'core_destroyed'), (True, 2190, 277, 'core_destroyed'))
+    ('_probe/spike_raider.py', 'bank/b26_my_22x22', 'A', (True, 0, 1000, 'harvesters'), (True, 60, 1000, 'titanium_collected'))
+    ('_probe/spike_raider.py', 'heimaey', 'B', (True, 390, 741, 'core_destroyed'), (True, 850, 189, 'core_destroyed'))
+heimaey seat B:
+  _probe/early_sentinel.py c_log_sbase.py   (True, 1370, 220, 'core_destroyed')
+  _probe/early_sentinel.py c_log_s.py       (True, 90, 1000, 'titanium_collected')
+  _probe/early_sentinel.py c_log_s2.py      (True, 1370, 220, 'core_destroyed')
+  _probe/spike_mine.py     c_log_sbase.py   (True, 2190, 277, 'core_destroyed')
+  _probe/spike_mine.py     c_log_s.py       (True, 790, 286, 'core_destroyed')
+  _probe/spike_mine.py     c_log_s2.py      (True, 2290, 447, 'core_destroyed')
+  _probe/spike_raider.py   c_log_sbase.py   (True, 850, 189, 'core_destroyed')
+  _probe/spike_raider.py   c_log_s.py       (True, 390, 741, 'core_destroyed')
+  _probe/spike_raider.py   c_log_s2.py      (True, 420, 843, 'core_destroyed')

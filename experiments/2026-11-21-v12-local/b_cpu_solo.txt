@@ -1,0 +1,13 @@
+# SHIP2 solo reruns of the heaviest games of the b grids (uptime load ~0.4-1.0 from other agents); cpu_solo.per_turn, the v12 seat
+$ .venv/bin/fcode run bots/_probe/spike_raider.py bots/v12/c_report.py maps/dovre.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat B
+   {'max': 1422, 'at': (541, 'builder_bot'), 'max_late': 1422, 'at_late': (541, 'builder_bot'), 'slow5': 0, 'tle': 0}
+$ .venv/bin/fcode run bots/v4d/c_report.py bots/v12/c_report.py maps/inari.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat B
+   {'max': 1381, 'at': (249, 'builder_bot'), 'max_late': 444, 'at_late': (259, 'builder_bot'), 'slow5': 0, 'tle': 0}
+$ .venv/bin/fcode run bots/v12/c_report.py bots/v4d/c_report.py maps/tjorn.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat A
+   {'max': 1123, 'at': (128, 'builder_bot'), 'max_late': 719, 'at_late': (123, 'builder_bot'), 'slow5': 0, 'tle': 0}
+$ .venv/bin/fcode run bots/v12/c_report_base.py bots/_probe/siege_drain.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat A
+   {'max': 835, 'at': (57, 'builder_bot'), 'max_late': 777, 'at_late': (24, 'builder_bot'), 'slow5': 0, 'tle': 0}
+$ .venv/bin/fcode run bots/v12/main_base.py bots/v4d/c_report.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat A
+   {'max': 780, 'at': (76, 'builder_bot'), 'max_late': 780, 'at_late': (76, 'builder_bot'), 'slow5': 0, 'tle': 0}
+$ .venv/bin/fcode run bots/v12/c_report.py bots/_probe/siege_drain.py maps/fano.map26 --seed 1 --tle 10 --json --mark 0 --replay <scratch>   seat A
+   {'max': 679, 'at': (73, 'builder_bot'), 'max_late': 544, 'at_late': (88, 'core'), 'slow5': 0, 'tle': 0}
