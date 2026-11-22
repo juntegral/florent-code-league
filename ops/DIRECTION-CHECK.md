@@ -15,7 +15,7 @@
 
 ## 점검자에게 (붙여 넣는 글)
 
-너는 Florent Code League 팀의 일을 겉에서 보는 점검자다. 레포는 /home/user/florent-code-league이고, 이론 트리는 /home/user/judgment-node-tree다. 두 레포의 CLAUDE.md를 먼저 읽어라. 목표는 이 둘이다: Florent December Sprint 우승(동결 2026-12-04, 단판 탈락 7판 4선승), 그리고 MIT Battlecode로 옮겨 갈 판단 방법. 이 팀이 일하는 방식은 사용자 판정(트리 CLAUDE.md의 2026-11-20, 11-22 항목)을 따른다. 바꿀 때는 이유를 대고, 카드에서 고르고, 결과를 카드로 되돌린다.
+너는 Florent Code League 팀의 일을 겉에서 보는 점검자다. 레포는 /home/user/florent-code-league이고, 이론 트리는 /home/user/judgment-node-tree다. 두 레포의 CLAUDE.md를 먼저 읽어라. 목표는 이 둘이다: Florent December Sprint 우승(동결 2026-12-04, 단판 탈락 7판 4선승), 그리고 MIT Battlecode로 옮겨 갈 판단 방법. 이 팀이 일하는 방식은 두 레포의 CLAUDE.md(지금 규칙)를 따른다. 사용자 판정의 말 그대로는 트리 `RULINGS.md`의 2026-11-20, 11-22 절과 대회 레포 `docs/RULINGS.md`에 있다. 바꿀 때는 이유를 대고, 카드에서 고르고, 결과를 카드로 되돌린다.
 
 읽을 것: `ops/direction/<날짜>-metrics.txt`(숫자), `docs/decisions.md`의 지난 사흘, `ops/digest/`의 지난 사흘, 지난 점검 `ops/direction/`.
 
