@@ -1,0 +1,10 @@
+$ python3 -I experiments/2026-11-22-selection-6/review/tpd.py
+rows 3873, selected (top8 target, raider not us, no cover, d >= 3) 1904
+d  3-4  n  629 ( 33%) | gone <= 16:  112 | stood to end:  110 | removed by a spike of the target:  449 | conn > 0 before  388: cut  291 (75%), to 0  96
+d  5-6  n  374 ( 20%) | gone <= 16:   58 | stood to end:   85 | removed by a spike of the target:  244 | conn > 0 before  260: cut  209 (80%), to 0  73
+d  7-9  n  359 ( 19%) | gone <= 16:   64 | stood to end:   74 | removed by a spike of the target:  234 | conn > 0 before  269: cut  143 (53%), to 0  24
+d 10-14 n  419 ( 22%) | gone <= 16:   41 | stood to end:  109 | removed by a spike of the target:  236 | conn > 0 before  329: cut  125 (38%), to 0  12
+d 15-99 n  123 (  6%) | gone <= 16:   21 | stood to end:   43 | removed by a spike of the target:   43 | conn > 0 before   91: cut   22 (24%), to 0   1
+d 2 (outside P15's selection), under cover False n  227 | gone <= 16:   35 | stood to end:   73 | conn > 0 before  111: cut   61
+d 2 (outside P15's selection), under cover True  n  661 | gone <= 16:  432 | stood to end:   45 | conn > 0 before  343: cut  164
+EXIT lines: none

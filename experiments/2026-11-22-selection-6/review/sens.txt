@@ -1,0 +1,23 @@
+$ python3 -I experiments/2026-11-22-selection-6/review/sens.py
+rows 508, read 288, skipped {"no cached series": 220}
+maps read: ["dovre", "fano", "hallands", "heimaey", "senja", "tjorn"]
+C = TOUCH + bot dry k rounds + phase now PREP + core not hit; D = the same without TOUCH (after our first delivery);
+P = TOUCH + bot dry k rounds + core not hit, phase NOT required (what PREP protects)
+
+== band/all: 252 games (W 98)
+  k  1 | C:  44 (W 0) | D: 106 (W 12) | P:  62 (W 6)
+  k  4 | C:  42 (W 0) | D:  86 (W 4) | P:  59 (W 5)
+  k  8 | C:  38 (W 0) | D:  81 (W 1) | P:  54 (W 4)
+       D8 WON Lorem Ipsu fano     v4d  t0 None first delivery 14   trigger r 69 rounds core_destroyed 3521a662
+  k 12 | C:  36 (W 0) | D:  79 (W 0) | P:  52 (W 4)
+  k 16 | C:  35 (W 0) | D:  78 (W 0) | P:  49 (W 3)
+  k 24 | C:  35 (W 0) | D:  76 (W 0) | P:  45 (W 0)
+
+== band/now: 216 games (W 84)
+  k  1 | C:  39 (W 0) | D:  92 (W 9) | P:  55 (W 6)
+  k  4 | C:  37 (W 0) | D:  76 (W 3) | P:  52 (W 5)
+  k  8 | C:  34 (W 0) | D:  72 (W 1) | P:  48 (W 4)
+  k 12 | C:  32 (W 0) | D:  70 (W 0) | P:  46 (W 4)
+  k 16 | C:  31 (W 0) | D:  69 (W 0) | P:  44 (W 3)
+  k 24 | C:  31 (W 0) | D:  67 (W 0) | P:  40 (W 0)
+EXIT lines: none

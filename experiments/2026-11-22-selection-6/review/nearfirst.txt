@@ -1,0 +1,8 @@
+$ python3 -I experiments/2026-11-22-selection-6/review/nearfirst.py
+band: D12PRE d12 samples with their conn >= 1: 37
+  rule first tile (n 36): d 2/2/2, walk from our core 23/45/47, harvesters cut 1/2/3, cuts all 12
+  nearest exposed tile (n 36): d 4/5/12, walk from our core 16/25/36, harvesters cut 1/1/1, cuts all 12, touches 1 line tile only 27
+top8: D12PRE d12 samples with their conn >= 1: 185
+  rule first tile (n 168): d 2/2/3, walk from our core 19/27/46, harvesters cut 1/2/3, cuts all 55
+  nearest exposed tile (n 165): d 5/7/11, walk from our core 11/19/34, harvesters cut 1/1/1, cuts all 37, touches 1 line tile only 110
+EXIT lines: none

@@ -1,0 +1,15 @@
+{
+ "what": "independent first-round review of docs/selection-argument-6.md (raid.dry, raid.keep); review.md",
+ "commands": [
+  "python3 -I experiments/2026-11-22-selection-6/review/botlike.py > experiments/2026-11-22-selection-6/review/botlike.txt 2> experiments/2026-11-22-selection-6/review/botlike.err",
+  "python3 -I experiments/2026-11-22-selection-6/review/sens.py > experiments/2026-11-22-selection-6/review/sens.txt 2> experiments/2026-11-22-selection-6/review/sens.err",
+  "python3 -I experiments/2026-11-22-selection-6/review/recount.py > experiments/2026-11-22-selection-6/review/recount.txt",
+  "python3 -I experiments/2026-11-22-selection-6/review/nearfirst.py > experiments/2026-11-22-selection-6/review/nearfirst.txt",
+  "python3 -I experiments/2026-11-22-selection-6/review/tpd.py > experiments/2026-11-22-selection-6/review/tpd.txt",
+  "python3 -I experiments/2026-11-22-selection-6/review/tiebreak.py > experiments/2026-11-22-selection-6/review/tiebreak.txt"
+ ],
+ "replays": "none decoded. botlike, sens and tiebreak read the per-round series cached by experiments/2026-11-20-replay-reading/rr.py (288 of the 508 rows of scan6_games.jsonl have one), each row passing the sealed-map name check, the verdict-only map name check (lofoten, samso, inari) and scan5.refuse (Holdout.why, graphfeat.refuse_holdout, both team ids) before its cache file is opened; maps read: the six band combat maps. recount, nearfirst and tpd read only the author's jsonl rows. ops/cache/match_info not read",
+ "processes": 1,
+ "server_calls": 0,
+ "failed_commands": 0
+}

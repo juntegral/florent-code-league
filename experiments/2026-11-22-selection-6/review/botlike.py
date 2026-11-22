@@ -96,7 +96,8 @@ def main():
                 continue
             nxt = next((q for q in range(t, N) if deliv[q]), None)
             info[k] = {"r": t, "builders": rows[t]["us"]["builders"], "ti": rows[t]["us"]["ti"], "phase_ever_left": any((x or 0) >= 1 for x in ph[:t]),
-                       "next_delivery": nxt, "end": N}
+                       "next_delivery": nxt, "end": N, "core": core[t],
+                       "core_full_after": sum(1 for q in range(t, N) if core[q] >= core[0])}
         out.append({"gid": row["gid"], "pop": row["pop"], "tag": row["tag"], "opp": row["opp"], "map": row["map"], "won": row["won"],
                     "wc": row["wc"], "t0": t0, "fd": fd, "layout": d["layout"], "v": v, "info": info})
     print("rows %d, read %d, skipped %s" % (len(R), len(out), json.dumps(skipped, sort_keys=True)))
@@ -118,6 +119,8 @@ def main():
                     b = sorted(o["info"][k]["builders"] for o in tr)
                     left = sum(1 for o in tr if o["info"][k]["phase_ever_left"])
                     back = [o["info"][k]["next_delivery"] - o["info"][k]["r"] for o in tr if o["info"][k]["next_delivery"] is not None]
+                    print("     core HP below its start value at the trigger round (the head word's hurt bit, the argument's fallback for condition 4 without gate.clock): %d of %d" % (
+                        sum(1 for o in tr if o["info"][k]["core"] < 500), len(tr)))
                     print("     builders at the trigger round: %s (> 4: %d of %d) | a squad had left before (phase >= 1 earlier): %d | a delivery comes back later in %d (rounds after: %s)" % (
                         json.dumps({x: b.count(x) for x in sorted(set(b))}), sum(1 for x in b if x > 4), len(b), left, len(back), tables6.q3(back)))
                 for o in w:
