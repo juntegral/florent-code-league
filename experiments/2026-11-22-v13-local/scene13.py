@@ -187,8 +187,8 @@ def d_scene(G, L, us, them):
     ours = [e for e in G["ents"].values() if e["team"] == us and e["kind"] in LINE]
     reports = {}
     for r, uid, ev in events(L, "ld duel3 report"):
-        n = nums(ev)
-        reports.setdefault((n[1 - 1 + 0], n[1]), []).append((r, (n[2], n[3]) if len(n) >= 4 else None))
+        n = nums(ev.replace("duel3", "duel"))
+        reports.setdefault((n[0], n[1]), []).append((r, (n[2], n[3]) if len(n) >= 4 else None))
     pl = events(L, "ld duel spike")
     seen = collections.Counter()
     out = []
@@ -334,7 +334,10 @@ def r_scene(G, L, C, us, them):
         why = []
         if lr.cheb_block(g, en) <= 1:
             why.append("4x4")
-        nl = sum(1 for e in eline if lr.alive(e, r) and lr.cheb1((e["x"], e["y"]), g))
+        # standing when our builder acted in round r (a removal later in the same round, e.g. by an earlier spike of ours,
+        # still counts as standing at the build)
+        nl = sum(1 for e in eline if e["born"] < r and (e["died"] is None or e["died"] >= r) and
+                 lr.cheb1((e["x"], e["y"]), g))
         if nl < 2:
             why.append("lines %d" % nl)
         if uid in G["ents"]:
