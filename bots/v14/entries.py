@@ -41,6 +41,7 @@ BASE = plus(V4D, {"home": {"sense": True}, "line": {"heal": True, "rebuild": Tru
 V11FIRST = plus(BASE, {"spawn": {"safe": True}, "salvo": {"reserve": True}})   # v11's first candidate (not used in v12)
 
 REPORT = {"debug": {"report": True}}
+MARK = {"debug": {"mark": True}}      # switch fire markers (mark.py); on in the upload-facing entries, off in the base ones
 LOG = {"debug": {"report": True, "log": True}}
 DEFX = {"debug": {"defx": True}}       # v12 diagnosis 1 events (bots/v12/defend.py docstring), with LOG only
 # add-ons, one at a time on FIRST (section 13 "얹는 것": salvo.first4, home.replace, gate.reserve2)

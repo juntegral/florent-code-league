@@ -6,6 +6,7 @@ from fcode import EntityType, Position
 
 import answer
 import comms
+from mark import mark
 
 PRIO = {EntityType.CORE: 0, EntityType.SENTINEL: 1, EntityType.GUNNER: 1, EntityType.SPIKE: 2,
         EntityType.LAUNCHER: 2, EntityType.BUILDER_BOT: 3}
@@ -56,7 +57,7 @@ def gunner_turn(ct, st, cfg=None):
     e = enemy_at(ct, t, ct.get_team())
     if e is None:
         return
-    if cfg is not None and cfg["turret"]["hold"] and e[1] != EntityType.BUILDER_BOT and not hold_ok(ct, st, t, e[1]):
+    if cfg is not None and cfg["turret"]["hold"] and e[1] != EntityType.BUILDER_BOT and not hold_ok(ct, st, t, e[1], cfg):
         return
     if ct.can_fire(t):
         ct.fire(t)
@@ -65,7 +66,7 @@ def gunner_turn(ct, st, cfg=None):
             st.hold["pending"] = None
 
 
-def hold_ok(ct, st, t, et):
+def hold_ok(ct, st, t, et, cfg=None):
     """turret.hold (docs/selection-argument-3.md 5.2): may this gunner shoot the building on tile t this round?
     Two shots in a row (two consecutive rounds) at the same building (7 each, doc:1080) after which its HP is not below
     what it was before the first of them mean the heals of those two rounds were >= 14, so >= 2 healers (+4 each, R-HEAL-01): a gunner's net is
@@ -92,6 +93,7 @@ def hold_ok(ct, st, t, et):
             h["stop_hp"] = None
             h["hps"] = []
             st.stats["hold_resumes"] += 1
+            mark(cfg, ct, "turret.hold", "hold_end")
         else:
             st.stats["hold_rounds"] += 1
             return False
@@ -102,6 +104,7 @@ def hold_ok(ct, st, t, et):
         h["hps"] = []
         st.stats["hold_stops"] += 1
         st.stats["hold_rounds"] += 1
+        mark(cfg, ct, "turret.hold", "hold_start")
         return False
     h["pending"] = (r, hp)       # round and HP before this shot; kept in hps only if the shot is made
     if len(hs) > 2:

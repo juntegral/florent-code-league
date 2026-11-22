@@ -3,7 +3,7 @@ from config import merged
 from entries import *  # noqa: F401,F403
 
 # development only (scene games): arm A with the event log
-_Base = make_player(merged(plus(ARMA, LOG)))
+_Base = make_player(merged(plus(ARMA, LOG, MARK)))
 
 
 class Player(_Base):

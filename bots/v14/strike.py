@@ -7,6 +7,7 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 import sys
 
 import comms
+from mark import mark
 import homestate
 
 
@@ -122,7 +123,13 @@ class StrikeCtl:
                 ok, ne = core.econ_ahead()
                 if not ok:
                     core.stats["ahead_hold"] = core.stats.get("ahead_hold", 0) + 1
+                    if not getattr(self, "ahead_held", False):
+                        self.ahead_held = True
+                        mark(self.cfg, ct, "gate.ahead", "squad_held_start")
                     return
+                if getattr(self, "ahead_held", False):
+                    self.ahead_held = False
+                    mark(self.cfg, ct, "gate.ahead", "squad_held_end")
                 core.stats["ahead_pass"] = core.stats.get("ahead_pass", 0) + 1
                 core.stats["ahead_eh_max"] = max(core.stats.get("ahead_eh_max", 0), ne)
             hs = core.hs

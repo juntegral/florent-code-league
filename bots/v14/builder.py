@@ -10,6 +10,7 @@ import eco_sched
 import eco_script
 import homestate
 import linedef
+from mark import mark
 import mines
 import spikes
 from squad import Squad
@@ -861,6 +862,7 @@ class Builder:
             else:
                 mode = "claim_first"
                 self.stats["first_plans"] = self.stats.get("first_plans", 0) + 1
+                mark(self.cfg, self.ct, "claim.first", "claim", (O % self.W, O // self.W))
         hj = [] if has_h else [("h", O)]
         if mode == "claim_first":
             t["jobs"] = hj + list(reversed(conv))
@@ -1423,6 +1425,7 @@ class Builder:
 
     def turn(self, ct):
         r = ct.get_current_round()
+        self.ct = ct       # for mark.py
         self.did = False
         self.read_comms(ct)
         bo = bool(self.cfg["c3"]["narrow"] and self.head[2] and not self.eco)

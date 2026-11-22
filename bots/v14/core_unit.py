@@ -9,6 +9,7 @@ import eco_sched
 import eco_script
 import homestate
 import strike
+from mark import mark
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
 
@@ -181,6 +182,9 @@ class CoreUnit:
         self.near = 1 if gaps and max(gaps) <= nd else 0
         self.stats["posture_near"] = self.near
         self.stats["posture_gap"] = gaps[-1] if gaps else -1
+        mark(self.cfg, self.ct, "posture", "near" if self.near else "far")
+        if not self.cfg["volt"]["first"]:
+            mark(self.cfg, self.ct, "volt.first", "ti_first")
         if self.cfg["debug"]["log"]:
             print("V3CLOG r=%d posture class=%s gaps=%s cands=%s core=(%d,%d) W=%d H=%d" % (
                 r, "near" if self.near else "far", gaps, list(mem.cands), self.cx, self.cy, self.W, self.H),
@@ -267,6 +271,7 @@ class CoreUnit:
             best["contest"] = 1
             self.contest = p
             self.stats["contest_named"] = self.stats.get("contest_named", 0) + 1
+            mark(self.cfg, self.ct, "claim.contest", "contest_named", p)
             if self.cfg["debug"]["log"]:
                 print("V3CLOG r=%d contest named ore=(%d,%d) du=%d de=%d enemy=%s" % (
                     r, p[0], p[1], bk[0], bk[1], list(en)), file=sys.stderr)
@@ -1067,6 +1072,7 @@ class CoreUnit:
     def turn(self, ct):
         r = ct.get_current_round()
         self.r = r
+        self.ct = ct       # for mark.py
         if self.sched_on:
             self.process_reports(ct, r)
             if self.sched_on:
