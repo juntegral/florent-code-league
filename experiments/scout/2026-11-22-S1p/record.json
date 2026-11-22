@@ -1,0 +1,21 @@
+{
+  "question": "S1' (docs/scout-method.md section 6)",
+  "layer": 2,
+  "expectation": "experiments/scout/2026-11-22-S1p/expect.md (committed before reading, 8dd6266; not edited)",
+  "games": ["d2c6731b-b856-4750-a9b3-ecafe3249bf8 game 2 (G1)", "9e233b0c-a39f-4dd0-b3c2-ae33966efdec game 4 (G2)",
+            "bfdb1de7-3336-49fd-99af-519b08658faf game 5 (G3)", "4ef95880-cbe2-4c57-9c21-3615a706d8f1 game 3 (G4)"],
+  "reserves_read": false,
+  "server_calls": 0,
+  "refusal_check": "read_s1p.refuse: tools/replay/holdout.py Holdout (sealed maps, why) and graphfeat.refuse_holdout for both teams before decoding",
+  "steps": [
+    {"cmd": "python3 -I experiments/scout/2026-11-22-S1p/read_s1p.py", "out": ["read_s1p.txt", "read_s1p.json"], "planned_before_reading": true,
+     "note": "spike strike tally first counted one damage row per fire_turret row (one strike is several rows); fixed to count each damage row once before any note used it; E2 extended to both teams"},
+    {"cmd": "python3 -I tools/replay/render.py REPLAY --rounds ... --window 4 --out frames/G<n>_*.png", "out": ["render.txt", "frames/G1_r6-340.png", "frames/G2_r20-420.png", "frames/G3_r58-640.png", "frames/G4_r20-500.png"]},
+    {"cmd": "python3 -I experiments/scout/2026-11-22-S1p/window.py G<n> --from A --to B [...]", "out": ["windows.txt"]},
+    {"cmd": "python3 -I experiments/scout/2026-11-22-S1p/ring.py", "out": ["ring.txt"], "planned_before_reading": false,
+     "note": "written after reading (corner spikes and d2 spike lifetimes were seen in the windows); counts what was seen"},
+    {"cmd": "python3 -I experiments/scout/2026-11-22-S1p/tally.py", "out": ["tally.txt"]}
+  ],
+  "notes": ["G1-weeatrocks-fano.md", "G2-weeatrocks-heimaey.md", "G3-merchtrader-senja.md", "G4-merchtrader-hallands.md"],
+  "summary_md": "refused by the harness for a subagent; its text was returned in the agent's report"
+}

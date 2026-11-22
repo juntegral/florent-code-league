@@ -1,0 +1,1326 @@
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G1 --from 40 --to 66 --no-moves
+G1 d2c6731b map fano F=A (we eat rocks) cores A (3, 3) B (11, 11); rounds 40..66
+r40  conn A 1 B 1
+r41  conn A 1 B 1
+  B spike removed at (6,8)d4/5
+r42  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (2,5)d1/9
+  A spike at (3,6)d2/8 fires -> (4,5)d1/7 hits [B barrier (4,5)d1/7 hp6]
+r43  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (2,5)d1/9
+  B builds spike at (4,7)d3/7
+  A spike at (3,8)d4/8 fires -> (4,7)d3/7 hits [B spike (4,7)d3/7 hp28]
+r44  conn A 1 B 1
+  A spike at (5,2)d1/9 fires -> (5,2)d1/9 hits []
+  B spike at (4,7)d3/7 fires -> (3,6)d2/8 hits [A spike (3,6)d2/8 hp28; A mine (3,7)d3/8 hp-7; A spike (3,8)d4/8 hp28]
+  B spike at (4,7)d3/7 fires -> (3,7)d3/8 hits [A spike (3,6)d2/8 hp28; A mine (3,7)d3/8 hp-7; A spike (3,8)d4/8 hp28]
+  A mine killed at (3,7)d3/8
+  B spike at (4,7)d3/7 fires -> (3,8)d4/8 hits [A spike (3,6)d2/8 hp28; A mine (3,7)d3/8 hp-7; A spike (3,8)d4/8 hp28]
+r45  conn A 1 B 1
+r46  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  B builds barrier at (5,4)d1/7
+  A builder at (3,9)d5/8 heals (3,8)d4/8
+  A spike at (3,6)d2/8 fires -> (4,5)d1/7 hits [B barrier (4,5)d1/7 hp-6; B spike (4,7)d3/7 hp16]
+  B barrier killed at (4,5)d1/7
+  A spike at (3,6)d2/8 fires -> (4,7)d3/7 hits [B barrier (4,5)d1/7 hp-6; B spike (4,7)d3/7 hp16]
+r47  conn A 1 B 1
+  B builds barrier at (4,5)d1/7
+  A builds conveyor at (4,9)d5/7
+  A spike at (2,5)d1/9 fires -> (2,5)d1/9 hits []
+  A spike at (3,8)d4/8 fires -> (4,7)d3/7 hits [B spike (4,7)d3/7 hp4]
+r48  conn A 1 B 1
+  A spike at (2,2)d1/9 fires -> (2,2)d1/9 hits []
+  B spike at (4,7)d3/7 fires -> (3,6)d2/8 hits [A spike (3,6)d2/8 hp20; A spike (3,8)d4/8 hp20]
+  B spike at (4,7)d3/7 fires -> (3,8)d4/8 hits [A spike (3,6)d2/8 hp20; A spike (3,8)d4/8 hp20]
+r49  conn A 1 B 1
+  A builds harvester at (4,10)d6/7
+r50  conn A 1 B 1
+  A spike at (3,6)d2/8 fires -> (4,5)d1/7 hits [B barrier (4,5)d1/7 hp18; B spike (4,7)d3/7 hp-8]
+  A spike at (3,6)d2/8 fires -> (4,7)d3/7 hits [B barrier (4,5)d1/7 hp18; B spike (4,7)d3/7 hp-8]
+  B spike killed at (4,7)d3/7
+r51  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (2,5)d1/9
+r52  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (2,5)d1/9
+r53  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (2,5)d1/9
+  B builds barrier at (8,2)d4/9
+r54  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  A spike at (3,6)d2/8 fires -> (4,5)d1/7 hits [B barrier (4,5)d1/7 hp6]
+  A spike at (3,8)d4/8 fires -> (3,8)d4/8 hits []
+r55  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  A builds conveyor at (1,6)d2/10
+r56  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  B builds spike at (6,2)d2/9
+  A spike at (5,2)d1/9 fires -> (6,2)d2/9 hits [B spike (6,2)d2/9 hp28]
+r57  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  A builds conveyor at (1,7)d3/10
+  B spike at (6,2)d2/9 fires -> (7,1)d3/10 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+  B spike at (6,2)d2/9 fires -> (5,2)d1/9 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+  B spike at (6,2)d2/9 fires -> (7,2)d3/9 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+  B spike at (6,2)d2/9 fires -> (5,3)d1/8 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+  B spike at (6,2)d2/9 fires -> (6,3)d2/8 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+  B spike at (6,2)d2/9 fires -> (7,3)d3/8 hits [A conveyor (7,1)d3/10 hp8; A spike (5,2)d1/9 hp28; A conveyor (7,2)d3/9 hp8; A conveyor (5,3)d1/8 hp8; A conveyor (6,3)d2/8 hp8; A conveyor (7,3)d3/8 hp8]
+r58  conn A 1 B 1
+  A builder at (2,6)d2/9 heals (3,6)d2/8
+  A spike at (3,6)d2/8 fires -> (4,5)d1/7 hits [B barrier (4,5)d1/7 hp-6]
+  B barrier killed at (4,5)d1/7
+r59  conn A 1 B 1
+  A spike at (2,5)d1/9 fires -> (2,5)d1/9 hits []
+r60  conn A 1 B 1
+  A builds harvester at (1,8)d4/10
+  A spike at (5,2)d1/9 fires -> (6,2)d2/9 hits [B spike (6,2)d2/9 hp16]
+  A spike at (2,2)d1/9 fires -> (2,2)d1/9 hits []
+r61  conn A 0 B 1
+  B builds mine at (8,12)d8/3
+  B spike at (6,2)d2/9 fires -> (7,1)d3/10 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  A conveyor killed at (7,1)d3/10
+  B spike at (6,2)d2/9 fires -> (5,2)d1/9 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  B spike at (6,2)d2/9 fires -> (7,2)d3/9 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  A conveyor killed at (7,2)d3/9
+  B spike at (6,2)d2/9 fires -> (5,3)d1/8 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  A conveyor killed at (5,3)d1/8
+  B spike at (6,2)d2/9 fires -> (6,3)d2/8 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  A conveyor killed at (6,3)d2/8
+  B spike at (6,2)d2/9 fires -> (7,3)d3/8 hits [A conveyor (7,1)d3/10 hp-4; A spike (5,2)d1/9 hp16; A conveyor (7,2)d3/9 hp-4; A conveyor (5,3)d1/8 hp-4; A conveyor (6,3)d2/8 hp-4; A conveyor (7,3)d3/8 hp-4]
+  A conveyor killed at (7,3)d3/8
+r62  conn A 0 B 1
+r63  conn A 1 B 1
+  A builder at (3,7)d3/8 heals (3,8)d4/8
+  B builds spike at (3,1)d2/10
+  A builds conveyor at (1,4)d2/10
+r64  conn A 1 B 1
+  A builder at (3,7)d3/8 heals (3,8)d4/8
+  A spike at (5,2)d1/9 fires -> (6,2)d2/9 hits [B spike (6,2)d2/9 hp4]
+  A spike at (2,2)d1/9 fires -> (3,1)d2/10 hits [B spike (3,1)d2/10 hp28]
+  B spike at (3,1)d2/10 fires -> (2,2)d1/9 hits [A spike (2,2)d1/9 hp28; A conveyor (3,2)d1/9 hp8; A conveyor (4,2)d1/9 hp8]
+  B spike at (3,1)d2/10 fires -> (3,2)d1/9 hits [A spike (2,2)d1/9 hp28; A conveyor (3,2)d1/9 hp8; A conveyor (4,2)d1/9 hp8]
+  B spike at (3,1)d2/10 fires -> (4,2)d1/9 hits [A spike (2,2)d1/9 hp28; A conveyor (3,2)d1/9 hp8; A conveyor (4,2)d1/9 hp8]
+r65  conn A 1 B 1
+  A builder at (3,7)d3/8 heals (3,8)d4/8
+  B spike at (6,2)d2/9 fires -> (5,2)d1/9 hits [A spike (5,2)d1/9 hp4]
+r66  conn A 1 B 1
+  A builder at (3,7)d3/8 heals (3,8)d4/8
+  A spike at (3,6)d2/8 fires -> (3,6)d2/8 hits []
+  A spike at (3,8)d4/8 fires -> (3,8)d4/8 hits []
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G1 --from 118 --to 150 --no-moves --box 8,0,15,15
+G1 d2c6731b map fano F=A (we eat rocks) cores A (3, 3) B (11, 11); rounds 118..150
+r118  conn A 2 B 1
+  A builder at (9,7)d5/4 attacks (10,7)d6/4 B mine
+  B spike at (7,7)d3/4 fires -> (8,6)d4/5 hits [A spike (6,6)d2/5 hp-4; A spike (8,6)d4/5 hp28]
+r119  conn A 2 B 1
+  B mine killed at (10,7)d6/4
+  A builder at (9,7)d5/4 attacks (10,7)d6/4 nothing
+r120  conn A 2 B 1
+  A spike at (8,6)d4/5 fires -> (7,7)d3/4 hits [B spike (7,7)d3/4 hp4]
+r121  conn A 2 B 1
+r122  conn A 2 B 1
+  B spike at (7,7)d3/4 fires -> (8,6)d4/5 hits [A spike (8,6)d4/5 hp16]
+r123  conn A 2 B 1
+  A builder at (11,6)d7/5 attacks (12,6)d8/5 B mine
+  B builds spike at (9,6)d5/5
+  A spike at (8,5)d4/6 fires -> (9,6)d5/5 hits [B spike (9,6)d5/5 hp28]
+r124  conn A 2 B 1
+  A builds spike at (12,4)d8/7
+  A builder at (11,6)d7/5 attacks (12,6)d8/5 B mine
+  A spike at (8,6)d4/5 fires -> (9,6)d5/5 hits [B spike (9,6)d5/5 hp16; B spike (7,7)d3/4 hp-8]
+  A spike at (8,6)d4/5 fires -> (7,7)d3/4 hits [B spike (9,6)d5/5 hp16; B spike (7,7)d3/4 hp-8]
+  B spike at (9,6)d5/5 fires -> (8,5)d4/6 hits [A spike (8,5)d4/6 hp0; A spike (8,6)d4/5 hp4]
+  A spike killed at (8,5)d4/6
+  B spike at (9,6)d5/5 fires -> (8,6)d4/5 hits [A spike (8,5)d4/6 hp0; A spike (8,6)d4/5 hp4]
+r125  conn A 2 B 1
+  B mine killed at (12,6)d8/5
+  A builder at (11,6)d7/5 attacks (12,6)d8/5 nothing
+  A spike at (12,4)d8/7 fires -> (11,5)d7/6 hits [B harvester (11,5)d7/6 hp18]
+r126  conn A 2 B 1
+r127  conn A 2 B 1
+r128  conn A 2 B 1
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  A spike at (8,6)d4/5 fires -> (9,6)d5/5 hits [B spike (9,6)d5/5 hp4]
+  B spike at (9,6)d5/5 fires -> (8,6)d4/5 hits [A spike (8,6)d4/5 hp-8]
+  A spike killed at (8,6)d4/5
+r129  conn A 2 B 1
+  A spike at (12,4)d8/7 fires -> (11,5)d7/6 hits [B harvester (11,5)d7/6 hp10]
+r130  conn A 2 B 1
+  B builds spike at (12,5)d8/6
+r131  conn A 2 B 1
+  B spike at (12,5)d8/6 fires -> (12,4)d8/7 hits [A spike (12,4)d8/7 hp28]
+r132  conn A 2 B 1
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+r133  conn A 2 B 1
+  A builder at (14,8)d10/3 attacks (13,8)d9/3 B mine
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+  A spike at (12,4)d8/7 fires -> (11,5)d7/6 hits [B harvester (11,5)d7/6 hp6; B spike (12,5)d8/6 hp28]
+  A spike at (12,4)d8/7 fires -> (12,5)d8/6 hits [B harvester (11,5)d7/6 hp6; B spike (12,5)d8/6 hp28]
+r134  conn A 2 B 1
+  A builder at (14,8)d10/3 attacks (13,8)d9/3 B mine
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+r135  conn A 2 B 1
+  B mine killed at (13,8)d9/3
+  A builder at (14,8)d10/3 attacks (13,8)d9/3 nothing
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+  B spike at (12,5)d8/6 fires -> (12,4)d8/7 hits [A spike (12,4)d8/7 hp24]
+r136  conn A 2 B 1
+  A builds spike at (13,8)d9/3
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+r137  conn A 2 B 1
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,6)d7/5 heals (11,5)d7/6
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+  A spike at (12,4)d8/7 fires -> (11,5)d7/6 hits [B harvester (11,5)d7/6 hp10; B spike (12,5)d8/6 hp16]
+  A spike at (12,4)d8/7 fires -> (12,5)d8/6 hits [B harvester (11,5)d7/6 hp10; B spike (12,5)d8/6 hp16]
+  A spike at (13,8)d9/3 fires -> (12,7)d8/4 hits [B conveyor (12,7)d8/4 hp8; B mine (13,7)d9/4 hp-7; B conveyor (12,8)d8/3 hp8; B conveyor (12,9)d8/2 hp8]
+  A spike at (13,8)d9/3 fires -> (13,7)d9/4 hits [B conveyor (12,7)d8/4 hp8; B mine (13,7)d9/4 hp-7; B conveyor (12,8)d8/3 hp8; B conveyor (12,9)d8/2 hp8]
+  B mine killed at (13,7)d9/4
+  A spike at (13,8)d9/3 fires -> (12,8)d8/3 hits [B conveyor (12,7)d8/4 hp8; B mine (13,7)d9/4 hp-7; B conveyor (12,8)d8/3 hp8; B conveyor (12,9)d8/2 hp8]
+  A spike at (13,8)d9/3 fires -> (12,9)d8/2 hits [B conveyor (12,7)d8/4 hp8; B mine (13,7)d9/4 hp-7; B conveyor (12,8)d8/3 hp8; B conveyor (12,9)d8/2 hp8]
+r138  conn A 2 B 1
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (9,7)d5/4 heals (9,6)d5/5
+r139  conn A 2 B 1
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,7)d7/4 heals (12,7)d8/4
+  B spike at (12,5)d8/6 fires -> (12,4)d8/7 hits [A spike (12,4)d8/7 hp28]
+r140  conn A 2 B 1
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B builder at (11,7)d7/4 heals (10,7)d6/4
+  B spike removed at (9,6)d5/5
+r141  conn A 2 B 0
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B conveyor removed at (12,7)d8/4
+  B builds spike at (12,7)d8/4
+  A spike at (12,4)d8/7 fires -> (11,5)d7/6 hits [B harvester (11,5)d7/6 hp-2; B spike (12,5)d8/6 hp4]
+  B harvester killed at (11,5)d7/6
+  A spike at (12,4)d8/7 fires -> (12,5)d8/6 hits [B harvester (11,5)d7/6 hp-2; B spike (12,5)d8/6 hp4]
+  A spike at (13,8)d9/3 fires -> (12,7)d8/4 hits [B spike (12,7)d8/4 hp28; B conveyor (12,8)d8/3 hp-4; B conveyor (12,9)d8/2 hp-4]
+  A spike at (13,8)d9/3 fires -> (12,8)d8/3 hits [B spike (12,7)d8/4 hp28; B conveyor (12,8)d8/3 hp-4; B conveyor (12,9)d8/2 hp-4]
+  B conveyor killed at (12,8)d8/3
+  A spike at (13,8)d9/3 fires -> (12,9)d8/2 hits [B spike (12,7)d8/4 hp28; B conveyor (12,8)d8/3 hp-4; B conveyor (12,9)d8/2 hp-4]
+  B conveyor killed at (12,9)d8/2
+r142  conn A 2 B 0
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B spike at (12,7)d8/4 fires -> (13,8)d9/3 hits [A spike (13,8)d9/3 hp28]
+r143  conn A 2 B 0
+  B builder at (11,8)d7/3 heals (11,7)d7/4
+  B spike at (12,5)d8/6 fires -> (12,4)d8/7 hits [A spike (12,4)d8/7 hp28]
+r144  conn A 2 B 0
+r145  conn A 2 B 0
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  A spike at (12,4)d8/7 fires -> (11,4)d7/7 hits [B builder_bot (11,4)d7/7 hp12; B spike (12,5)d8/6 hp-8]
+  A spike at (12,4)d8/7 fires -> (12,5)d8/6 hits [B builder_bot (11,4)d7/7 hp12; B spike (12,5)d8/6 hp-8]
+  B spike killed at (12,5)d8/6
+  A spike at (13,8)d9/3 fires -> (12,7)d8/4 hits [B spike (12,7)d8/4 hp16]
+r146  conn A 2 B 0
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+  B spike at (12,7)d8/4 fires -> (13,8)d9/3 hits [A spike (13,8)d9/3 hp16]
+r147  conn A 2 B 0
+  A builds spike at (12,8)d8/3
+  A builder at (12,3)d8/8 heals (12,4)d8/7
+r148  conn A 2 B 0
+  A spike at (12,8)d8/3 fires -> (11,7)d7/4 hits [B conveyor (11,7)d7/4 hp8; B spike (12,7)d8/4 hp4; B builder_bot (11,8)d7/3 hp28; B conveyor (11,9)d7/2 hp8]
+  A spike at (12,8)d8/3 fires -> (12,7)d8/4 hits [B conveyor (11,7)d7/4 hp8; B spike (12,7)d8/4 hp4; B builder_bot (11,8)d7/3 hp28; B conveyor (11,9)d7/2 hp8]
+  A spike at (12,8)d8/3 fires -> (11,8)d7/3 hits [B conveyor (11,7)d7/4 hp8; B spike (12,7)d8/4 hp4; B builder_bot (11,8)d7/3 hp28; B conveyor (11,9)d7/2 hp8]
+  A spike at (12,8)d8/3 fires -> (11,9)d7/2 hits [B conveyor (11,7)d7/4 hp8; B spike (12,7)d8/4 hp4; B builder_bot (11,8)d7/3 hp28; B conveyor (11,9)d7/2 hp8]
+r149  conn A 2 B 0
+  B builder at (11,8)d7/3 heals (11,7)d7/4
+  A spike at (13,8)d9/3 fires -> (12,7)d8/4 hits [B spike (12,7)d8/4 hp-8]
+  B spike killed at (12,7)d8/4
+r150  conn A 2 B 0
+  B builder at (11,8)d7/3 heals (11,9)d7/2
+  B builder at (11,6)d7/5 heals (11,7)d7/4
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G2 --from 8 --to 70 --no-moves
+G2 9e233b0c map heimaey F=A (we eat rocks) cores A (3, 5) B (21, 13); rounds 8..70
+r8  conn A 0 B 0
+  A spike at (5,7)d1/16 fires -> (5,7)d1/16 hits []
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+r9  conn A 0 B 0
+  A builds mine at (8,6)d4/13
+  B builds conveyor at (23,9)d19/4
+  B builds conveyor at (23,14)d19/1
+  B builds conveyor at (23,13)d19/1
+r10  conn A 0 B 0
+r11  conn A 0 B 0
+  A builds mine at (7,6)d3/14
+  B builds conveyor at (24,9)d20/4
+r12  conn A 0 B 0
+r13  conn A 0 B 0
+  A builds spike at (21,10)d17/3
+r14  conn A 0 B 0
+  B builds mine at (23,8)d19/5
+  A builds conveyor at (3,7)d1/18
+  A spike at (5,4)d1/16 fires -> (5,4)d1/16 hits []
+  A spike at (21,10)d17/3 fires -> (22,9)d18/4 hits [B conveyor (22,9)d18/4 hp8; B conveyor (22,10)d18/3 hp8; B conveyor (22,11)d18/2 hp8]
+  A spike at (21,10)d17/3 fires -> (22,10)d18/3 hits [B conveyor (22,9)d18/4 hp8; B conveyor (22,10)d18/3 hp8; B conveyor (22,11)d18/2 hp8]
+  A spike at (21,10)d17/3 fires -> (22,11)d18/2 hits [B conveyor (22,9)d18/4 hp8; B conveyor (22,10)d18/3 hp8; B conveyor (22,11)d18/2 hp8]
+r15  conn A 0 B 0
+  B conveyor killed at (22,9)d18/4
+  B builds spike at (22,9)d18/4
+r16  conn A 0 B 0
+  A builds conveyor at (3,8)d2/18
+  B builds spike at (20,11)d16/2
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+  B spike at (22,9)d18/4 fires -> (21,10)d17/3 hits [A spike (21,10)d17/3 hp28]
+r17  conn A 0 B 0
+  A builds mine at (9,11)d5/12
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+  B spike at (20,11)d16/2 fires -> (21,10)d17/3 hits [A spike (21,10)d17/3 hp16]
+r18  conn A 0 B 0
+  A builds conveyor at (3,9)d3/18
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+  A spike at (2,7)d1/19 fires -> (2,7)d1/19 hits []
+  A spike at (21,10)d17/3 fires -> (22,9)d18/4 hits [B spike (22,9)d18/4 hp28; B conveyor (22,10)d18/3 hp-4; B spike (20,11)d16/2 hp28; B conveyor (22,11)d18/2 hp8]
+  A spike at (21,10)d17/3 fires -> (22,10)d18/3 hits [B spike (22,9)d18/4 hp28; B conveyor (22,10)d18/3 hp-4; B spike (20,11)d16/2 hp28; B conveyor (22,11)d18/2 hp8]
+  B conveyor killed at (22,10)d18/3
+  A spike at (21,10)d17/3 fires -> (20,11)d16/2 hits [B spike (22,9)d18/4 hp28; B conveyor (22,10)d18/3 hp-4; B spike (20,11)d16/2 hp28; B conveyor (22,11)d18/2 hp8]
+  A spike at (21,10)d17/3 fires -> (22,11)d18/2 hits [B spike (22,9)d18/4 hp28; B conveyor (22,10)d18/3 hp-4; B spike (20,11)d16/2 hp28; B conveyor (22,11)d18/2 hp8]
+r19  conn A 0 B 0
+  A builds mine at (9,12)d6/12
+  B builder at (23,9)d19/4 heals (22,9)d18/4
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+r20  conn A 0 B 0
+  A builds mine at (8,11)d5/13
+  B builder at (23,9)d19/4 heals (22,9)d18/4
+  A builds conveyor at (3,10)d4/18
+  A spike at (5,7)d1/16 fires -> (5,7)d1/16 hits []
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+  B spike at (22,9)d18/4 fires -> (21,10)d17/3 hits [A spike (21,10)d17/3 hp4]
+r21  conn A 0 B 0
+  B builder at (23,9)d19/4 heals (22,9)d18/4
+  B builder at (23,11)d19/2 heals (22,11)d18/2
+  B spike at (20,11)d16/2 fires -> (21,10)d17/3 hits [A spike (21,10)d17/3 hp-8]
+  A spike killed at (21,10)d17/3
+r22  conn A 0 B 0
+  A builds conveyor at (2,10)d4/19
+r23  conn A 0 B 0
+  B builds spike at (6,5)d2/15
+  A spike at (5,4)d1/16 fires -> (6,5)d2/15 hits [B spike (6,5)d2/15 hp28]
+r24  conn A 0 B 0
+  A builds conveyor at (1,10)d4/20
+  B builder at (21,11)d17/2 heals (20,11)d16/2
+  B spike at (6,5)d2/15 fires -> (5,4)d1/16 hits [A spike (5,4)d1/16 hp28; A conveyor (5,6)d1/16 hp8; A mine (7,6)d3/14 hp-7]
+  B spike at (6,5)d2/15 fires -> (5,6)d1/16 hits [A spike (5,4)d1/16 hp28; A conveyor (5,6)d1/16 hp8; A mine (7,6)d3/14 hp-7]
+  B spike at (6,5)d2/15 fires -> (7,6)d3/14 hits [A spike (5,4)d1/16 hp28; A conveyor (5,6)d1/16 hp8; A mine (7,6)d3/14 hp-7]
+  A mine killed at (7,6)d3/14
+r25  conn A 0 B 0
+  B builder at (21,11)d17/2 heals (20,11)d16/2
+r26  conn A 1 B 0
+  A builds harvester at (0,10)d4/21
+  B builder at (21,11)d17/2 heals (20,11)d16/2
+r27  conn A 1 B 0
+  A spike at (5,4)d1/16 fires -> (6,5)d2/15 hits [B spike (6,5)d2/15 hp16]
+r28  conn A 1 B 0
+  A builds conveyor at (2,11)d5/19
+  B spike at (6,5)d2/15 fires -> (5,4)d1/16 hits [A spike (5,4)d1/16 hp16; A conveyor (5,6)d1/16 hp-4]
+  B spike at (6,5)d2/15 fires -> (5,6)d1/16 hits [A spike (5,4)d1/16 hp16; A conveyor (5,6)d1/16 hp-4]
+  A conveyor killed at (5,6)d1/16
+r29  conn A 1 B 0
+r30  conn A 1 B 0
+  B builds spike at (6,7)d2/15
+  A builds conveyor at (2,12)d6/19
+  A spike at (5,7)d1/16 fires -> (6,7)d2/15 hits [B spike (6,7)d2/15 hp28]
+  A spike at (2,7)d1/19 fires -> (2,7)d1/19 hits []
+r31  conn A 1 B 0
+  A spike at (5,4)d1/16 fires -> (6,5)d2/15 hits [B spike (6,5)d2/15 hp4]
+  B spike at (6,7)d2/15 fires -> (5,7)d1/16 hits [A spike (5,7)d1/16 hp28]
+r32  conn A 1 B 0
+  A builds conveyor at (2,13)d7/19
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+  B spike at (6,5)d2/15 fires -> (5,4)d1/16 hits [A spike (5,4)d1/16 hp4]
+r33  conn A 1 B 0
+  B spike removed at (22,9)d18/4
+r34  conn A 1 B 0
+  B builds conveyor at (22,9)d18/4
+  A spike at (5,7)d1/16 fires -> (6,7)d2/15 hits [B spike (6,7)d2/15 hp16]
+r35  conn A 1 B 0
+  B builds spike at (4,9)d3/17
+  B builds mine at (17,11)d13/4
+  A spike at (5,4)d1/16 fires -> (6,5)d2/15 hits [B spike (6,5)d2/15 hp-8]
+  B spike killed at (6,5)d2/15
+  B spike at (6,7)d2/15 fires -> (5,7)d1/16 hits [A spike (5,7)d1/16 hp16]
+r36  conn A 1 B 0
+  A builds conveyor at (2,14)d8/19
+  B spike at (4,9)d3/17 fires -> (3,8)d2/18 hits [A conveyor (3,8)d2/18 hp8; A conveyor (3,9)d3/18 hp8; A conveyor (3,10)d4/18 hp8]
+  B spike at (4,9)d3/17 fires -> (3,9)d3/18 hits [A conveyor (3,8)d2/18 hp8; A conveyor (3,9)d3/18 hp8; A conveyor (3,10)d4/18 hp8]
+  B spike at (4,9)d3/17 fires -> (3,10)d4/18 hits [A conveyor (3,8)d2/18 hp8; A conveyor (3,9)d3/18 hp8; A conveyor (3,10)d4/18 hp8]
+r37  conn A 1 B 0
+r38  conn A 1 B 0
+  B builds barrier at (4,7)d1/17
+  A builds conveyor at (2,15)d9/19
+  A spike at (5,7)d1/16 fires -> (4,7)d1/17 hits [B barrier (4,7)d1/17 hp18; B spike (6,7)d2/15 hp4; B builder_bot (4,8)d2/17 hp28]
+  A spike at (5,7)d1/16 fires -> (6,7)d2/15 hits [B barrier (4,7)d1/17 hp18; B spike (6,7)d2/15 hp4; B builder_bot (4,8)d2/17 hp28]
+  A spike at (5,7)d1/16 fires -> (4,8)d2/17 hits [B barrier (4,7)d1/17 hp18; B spike (6,7)d2/15 hp4; B builder_bot (4,8)d2/17 hp28]
+r39  conn A 1 B 0
+  B builds launcher at (21,9)d17/4
+  A spike at (2,7)d1/19 fires -> (3,8)d2/18 hits [B builder_bot (3,8)d2/18 hp16]
+  B spike at (6,7)d2/15 fires -> (5,7)d1/16 hits [A spike (5,7)d1/16 hp4]
+r40  conn A 0 B 0
+  B builds spike at (2,8)d2/19
+  A builds conveyor at (2,16)d10/19
+  B spike at (4,9)d3/17 fires -> (3,8)d2/18 hits [A conveyor (3,8)d2/18 hp-4; A conveyor (3,9)d3/18 hp-4; A conveyor (3,10)d4/18 hp-4]
+  A conveyor killed at (3,8)d2/18
+  B spike at (4,9)d3/17 fires -> (3,9)d3/18 hits [A conveyor (3,8)d2/18 hp-4; A conveyor (3,9)d3/18 hp-4; A conveyor (3,10)d4/18 hp-4]
+  A conveyor killed at (3,9)d3/18
+  B spike at (4,9)d3/17 fires -> (3,10)d4/18 hits [A conveyor (3,8)d2/18 hp-4; A conveyor (3,9)d3/18 hp-4; A conveyor (3,10)d4/18 hp-4]
+  A conveyor killed at (3,10)d4/18
+  MINE at (23,8)d19/5 kills A builder
+  B mine removed at (23,8)d19/5
+  A builder_bot killed at (23,8)d19/5
+r41  conn A 0 B 0
+  A builds spike at (5,10)d4/16
+  B spike at (2,8)d2/19 fires -> (2,7)d1/19 hits [A spike (2,7)d1/19 hp28; A conveyor (3,7)d1/18 hp8]
+  B spike at (2,8)d2/19 fires -> (3,7)d1/18 hits [A spike (2,7)d1/19 hp28; A conveyor (3,7)d1/18 hp8]
+r42  conn A 0 B 0
+  A builds conveyor at (2,17)d11/19
+  A spike at (5,7)d1/16 fires -> (4,7)d1/17 hits [B barrier (4,7)d1/17 hp6; B spike (6,7)d2/15 hp-8]
+  A spike at (5,7)d1/16 fires -> (6,7)d2/15 hits [B barrier (4,7)d1/17 hp6; B spike (6,7)d2/15 hp-8]
+  B spike killed at (6,7)d2/15
+  A spike at (5,10)d4/16 fires -> (4,9)d3/17 hits [B spike (4,9)d3/17 hp28]
+r43  conn A 0 B 0
+  A spike at (2,7)d1/19 fires -> (2,8)d2/19 hits [B spike (2,8)d2/19 hp28]
+r44  conn A 0 B 0
+  B builder at (4,8)d2/17 heals (4,9)d3/17
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+  B spike at (4,9)d3/17 fires -> (5,10)d4/16 hits [A spike (5,10)d4/16 hp28]
+r45  conn A 0 B 0
+  B builder at (4,8)d2/17 heals (4,9)d3/17
+  B spike at (2,8)d2/19 fires -> (2,7)d1/19 hits [A spike (2,7)d1/19 hp16; A conveyor (3,7)d1/18 hp-4]
+  B spike at (2,8)d2/19 fires -> (3,7)d1/18 hits [A spike (2,7)d1/19 hp16; A conveyor (3,7)d1/18 hp-4]
+  A conveyor killed at (3,7)d1/18
+r46  conn A 0 B 0
+  A spike at (5,7)d1/16 fires -> (4,7)d1/17 hits [B barrier (4,7)d1/17 hp-6]
+  B barrier killed at (4,7)d1/17
+  A spike at (5,10)d4/16 fires -> (4,9)d3/17 hits [B spike (4,9)d3/17 hp24]
+r47  conn A 0 B 0
+  B builds barrier at (3,7)d1/18
+  A spike at (2,7)d1/19 fires -> (3,7)d1/18 hits [B barrier (3,7)d1/18 hp18; B spike (2,8)d2/19 hp16; B builder_bot (3,8)d2/18 hp4]
+  A spike at (2,7)d1/19 fires -> (2,8)d2/19 hits [B barrier (3,7)d1/18 hp18; B spike (2,8)d2/19 hp16; B builder_bot (3,8)d2/18 hp4]
+  A spike at (2,7)d1/19 fires -> (3,8)d2/18 hits [B barrier (3,7)d1/18 hp18; B spike (2,8)d2/19 hp16; B builder_bot (3,8)d2/18 hp4]
+r48  conn A 0 B 0
+  B builder at (3,8)d2/18 heals (2,8)d2/19
+  A builder at (6,10)d4/15 heals (5,10)d4/16
+  A builds harvester at (2,18)d12/19
+  B spike at (4,9)d3/17 fires -> (5,10)d4/16 hits [A spike (5,10)d4/16 hp20]
+r49  conn A 0 B 0
+  B builder at (3,8)d2/18 heals (2,8)d2/19
+  A builder at (6,10)d4/15 heals (5,10)d4/16
+  B spike at (2,8)d2/19 fires -> (2,7)d1/19 hits [A spike (2,7)d1/19 hp4]
+r50  conn A 0 B 0
+  B builder at (3,8)d2/18 heals (2,8)d2/19
+  A builder at (6,10)d4/15 heals (5,10)d4/16
+  A spike at (5,4)d1/16 fires -> (5,4)d1/16 hits []
+  A spike at (5,10)d4/16 fires -> (4,9)d3/17 hits [B spike (4,9)d3/17 hp12]
+r51  conn A 0 B 0
+  B builder at (3,8)d2/18 heals (2,8)d2/19
+  A builder at (6,10)d4/15 heals (5,10)d4/16
+  A spike at (2,7)d1/19 fires -> (3,7)d1/18 hits [B barrier (3,7)d1/18 hp6; B spike (2,8)d2/19 hp20; B builder_bot (3,8)d2/18 hp-8]
+  A spike at (2,7)d1/19 fires -> (2,8)d2/19 hits [B barrier (3,7)d1/18 hp6; B spike (2,8)d2/19 hp20; B builder_bot (3,8)d2/18 hp-8]
+  A spike at (2,7)d1/19 fires -> (3,8)d2/18 hits [B barrier (3,7)d1/18 hp6; B spike (2,8)d2/19 hp20; B builder_bot (3,8)d2/18 hp-8]
+  B builder_bot killed at (3,8)d2/18
+r52  conn A 0 B 0
+  B spike at (4,9)d3/17 fires -> (5,10)d4/16 hits [A spike (5,10)d4/16 hp20]
+r53  conn A 0 B 0
+  B spike at (2,8)d2/19 fires -> (2,7)d1/19 hits [A spike (2,7)d1/19 hp-8]
+  A spike killed at (2,7)d1/19
+r54  conn A 0 B 0
+  A builder at (5,11)d5/16 heals (5,10)d4/16
+  A spike at (5,10)d4/16 fires -> (4,9)d3/17 hits [B spike (4,9)d3/17 hp0]
+  B spike killed at (4,9)d3/17
+r55  conn A 0 B 0
+  A builder at (5,11)d5/16 heals (5,10)d4/16
+r56  conn A 0 B 0
+  A builder at (5,11)d5/16 heals (5,10)d4/16
+  A spike at (5,7)d1/16 fires -> (5,7)d1/16 hits []
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+r57  conn A 0 B 0
+  A builder at (5,11)d5/16 heals (5,10)d4/16
+r58  conn A 0 B 0
+  A builder at (5,11)d5/16 heals (5,10)d4/16
+r59  conn A 0 B 0
+r60  conn A 0 B 0
+  B builds mine at (23,15)d19/1
+r61  conn A 0 B 0
+r62  conn A 0 B 0
+  B builds mine at (21,16)d17/2
+  A spike at (5,4)d1/16 fires -> (5,4)d1/16 hits []
+r63  conn A 0 B 0
+  A builds conveyor at (4,7)d1/17
+r64  conn A 0 B 0
+  B builds mine at (20,16)d16/2
+r65  conn A 0 B 0
+  A builder at (4,7)d1/17 heals (5,7)d1/16
+  B spike removed at (2,8)d2/19
+  A spike at (5,10)d4/16 fires -> (5,10)d4/16 hits []
+r66  conn A 0 B 0
+  A builder at (4,7)d1/17 heals (5,7)d1/16
+r67  conn A 0 B 0
+  A builder at (4,7)d1/17 heals (5,7)d1/16
+  B builds spike at (6,9)d3/15
+r68  conn A 0 B 0
+  A builder at (4,7)d1/17 heals (5,7)d1/16
+  A spike at (5,7)d1/16 fires -> (5,7)d1/16 hits []
+  A spike at (2,4)d1/19 fires -> (2,4)d1/19 hits []
+  B spike at (6,9)d3/15 fires -> (5,10)d4/16 hits [A spike (5,10)d4/16 hp28]
+r69  conn A 0 B 0
+  A spike at (5,10)d4/16 fires -> (6,9)d3/15 hits [B spike (6,9)d3/15 hp28]
+r70  conn A 0 B 0
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G3 --from 285 --to 300 --box 14,0,25,7
+G3 bfdb1de7 map senja F=B (Merch Trader) cores A (18, 3) B (18, 21); rounds 285..300
+r285  conn A 0 B 0
+  A bot916 -> (20,2)d1/19
+r286  conn A 0 B 0
+  A spike at (21,3)d2/18 fires -> (21,3)d2/18 hits []
+  B spike at (18,1)d2/20 fires -> (18,2)d1/19 hits [A conveyor (18,2)d1/19 hp-4; A conveyor (19,2)d1/19 hp-4]
+  A conveyor killed at (18,2)d1/19
+  B spike at (18,1)d2/20 fires -> (19,2)d1/19 hits [A conveyor (18,2)d1/19 hp-4; A conveyor (19,2)d1/19 hp-4]
+  A conveyor killed at (19,2)d1/19
+  A builds conveyor at (19,2)d1/19
+r287  conn A 0 B 0
+  A spike at (22,3)d3/18 fires -> (22,3)d3/18 hits []
+  A bot916 -> (19,2)d1/19
+r288  conn A 0 B 0
+  A builds conveyor at (18,2)d1/19
+r289  conn A 0 B 0
+  A bot916 -> (20,2)d1/19
+r290  conn A 0 B 0
+  B spike at (18,1)d2/20 fires -> (18,2)d1/19 hits [A conveyor (18,2)d1/19 hp8; A conveyor (19,2)d1/19 hp8]
+  B spike at (18,1)d2/20 fires -> (19,2)d1/19 hits [A conveyor (18,2)d1/19 hp8; A conveyor (19,2)d1/19 hp8]
+  A bot916 -> (21,2)d2/19
+r291  conn A 0 B 0
+  A bot916 -> (20,2)d1/19
+r292  conn A 0 B 0
+  A bot916 -> (21,2)d2/19
+r293  conn A 0 B 0
+  A bot916 -> (20,2)d1/19
+r294  conn A 0 B 0
+  A spike at (21,3)d2/18 fires -> (21,3)d2/18 hits []
+  B spike at (18,1)d2/20 fires -> (18,2)d1/19 hits [A conveyor (18,2)d1/19 hp-4; A conveyor (19,2)d1/19 hp-4]
+  A conveyor killed at (18,2)d1/19
+  B spike at (18,1)d2/20 fires -> (19,2)d1/19 hits [A conveyor (18,2)d1/19 hp-4; A conveyor (19,2)d1/19 hp-4]
+  A conveyor killed at (19,2)d1/19
+  A builds conveyor at (19,2)d1/19
+r295  conn A 0 B 0
+  A spike at (22,3)d3/18 fires -> (22,3)d3/18 hits []
+  A bot916 -> (19,2)d1/19
+r296  conn A 0 B 0
+  A builds conveyor at (18,2)d1/19
+r297  conn A 0 B 0
+  A bot916 -> (18,2)d1/19
+r298  conn A 0 B 0
+  B spike at (18,1)d2/20 fires -> (18,2)d1/19 hits [A builder_bot (18,2)d1/19 hp-8; A conveyor (19,2)d1/19 hp8]
+  A builder_bot killed at (18,2)d1/19
+  B spike at (18,1)d2/20 fires -> (19,2)d1/19 hits [A builder_bot (18,2)d1/19 hp-8; A conveyor (19,2)d1/19 hp8]
+r299  conn A 0 B 0
+r300  conn A 0 B 0
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G3 --from 590 --to 640 --box 14,0,25,7 --kinds place,remove,attack,mine
+G3 bfdb1de7 map senja F=B (Merch Trader) cores A (18, 3) B (18, 21); rounds 590..640
+r590  conn A 0 B 5
+r591  conn A 0 B 5
+r592  conn A 0 B 5
+r593  conn A 0 B 5
+r594  conn A 0 B 5
+r595  conn A 0 B 5
+r596  conn A 0 B 5
+  B builds spike at (21,1)d2/20
+r597  conn A 0 B 5
+  A conveyor killed at (20,2)d1/19
+r598  conn A 0 B 5
+r599  conn A 0 B 5
+r600  conn A 0 B 5
+  A builds conveyor at (20,2)d1/19
+r601  conn A 0 B 5
+  A builder_bot killed at (22,2)d3/19
+r602  conn A 0 B 5
+r603  conn A 0 B 5
+r604  conn A 0 B 5
+r605  conn A 0 B 5
+  A conveyor killed at (20,2)d1/19
+  A conveyor killed at (22,2)d3/19
+r606  conn A 0 B 5
+r607  conn A 0 B 5
+r608  conn A 0 B 5
+r609  conn A 0 B 5
+  A builds builder_bot at (20,3)d1/18
+r610  conn A 0 B 5
+r611  conn A 0 B 5
+r612  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r613  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r614  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r615  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r616  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r617  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r618  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r619  conn A 0 B 5
+  B builds barrier at (19,5)d1/16
+  A builds conveyor at (20,2)d1/19
+r620  conn A 0 B 5
+r621  conn A 0 B 5
+r622  conn A 0 B 5
+r623  conn A 0 B 5
+  A builder_bot killed at (22,2)d3/19
+r624  conn A 0 B 5
+  A builds builder_bot at (20,4)d1/17
+  B builds barrier at (17,5)d1/16
+r625  conn A 0 B 5
+r626  conn A 0 B 5
+r627  conn A 0 B 5
+r628  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r629  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r630  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r631  conn A 0 B 5
+  A conveyor killed at (20,2)d1/19
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r632  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r633  conn A 0 B 5
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r634  conn A 0 B 5
+  B builds barrier at (17,2)d1/19
+  A builder at (21,2)d2/19 attacks (21,1)d2/20 B spike
+r635  conn A 0 B 5
+  B builds mine at (16,1)d2/20
+  A builds conveyor at (20,2)d1/19
+r636  conn A 0 B 5
+  B builds mine at (15,2)d3/19
+  A builds conveyor at (22,2)d3/19
+r637  conn A 0 B 5
+r638  conn A 0 B 5
+  A builds conveyor at (21,2)d2/19
+r639  conn A 0 B 5
+  A builder_bot killed at (22,2)d3/19
+r640  conn A 0 B 5
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G4 --from 25 --to 75 --box 15,15,30,30 --no-moves
+G4 4ef95880 map hallands F=B (Merch Trader) cores A (1, 1) B (28, 28); rounds 25..75
+r25  conn A 1 B 0
+r26  conn A 2 B 0
+  B builds conveyor at (21,26)d24/7
+r27  conn A 2 B 0
+  B builds mine at (19,24)d22/9
+r28  conn A 2 B 1
+  B builds harvester at (21,25)d23/7
+r29  conn A 2 B 1
+  B builds conveyor at (20,26)d24/8
+  B builds conveyor at (22,25)d23/6
+r30  conn A 2 B 1
+r31  conn A 2 B 1
+  B builds conveyor at (19,26)d24/9
+r32  conn A 2 B 1
+r33  conn A 2 B 1
+  B builds conveyor at (18,26)d24/10
+r34  conn A 2 B 1
+r35  conn A 2 B 1
+  B builds conveyor at (17,26)d24/11
+  B builds conveyor at (20,25)d23/8
+  B builds conveyor at (25,25)d23/3
+r36  conn A 2 B 1
+r37  conn A 2 B 2
+  A builds spike at (26,25)d24/3
+  B builds harvester at (17,25)d23/11
+  B builds conveyor at (20,24)d22/8
+  B builds conveyor at (25,24)d23/4
+r38  conn A 2 B 2
+  B builds mine at (26,19)d24/9
+  A spike at (26,25)d24/3 fires -> (25,24)d23/4 hits [B conveyor (25,24)d23/4 hp8; B conveyor (25,25)d23/3 hp8; B conveyor (25,26)d24/3 hp8; B conveyor (26,26)d24/2 hp8; B conveyor (27,26)d25/2 hp8]
+  A spike at (26,25)d24/3 fires -> (25,25)d23/3 hits [B conveyor (25,24)d23/4 hp8; B conveyor (25,25)d23/3 hp8; B conveyor (25,26)d24/3 hp8; B conveyor (26,26)d24/2 hp8; B conveyor (27,26)d25/2 hp8]
+  A spike at (26,25)d24/3 fires -> (25,26)d24/3 hits [B conveyor (25,24)d23/4 hp8; B conveyor (25,25)d23/3 hp8; B conveyor (25,26)d24/3 hp8; B conveyor (26,26)d24/2 hp8; B conveyor (27,26)d25/2 hp8]
+  A spike at (26,25)d24/3 fires -> (26,26)d24/2 hits [B conveyor (25,24)d23/4 hp8; B conveyor (25,25)d23/3 hp8; B conveyor (25,26)d24/3 hp8; B conveyor (26,26)d24/2 hp8; B conveyor (27,26)d25/2 hp8]
+  A spike at (26,25)d24/3 fires -> (27,26)d25/2 hits [B conveyor (25,24)d23/4 hp8; B conveyor (25,25)d23/3 hp8; B conveyor (25,26)d24/3 hp8; B conveyor (26,26)d24/2 hp8; B conveyor (27,26)d25/2 hp8]
+r39  conn A 2 B 2
+r40  conn A 3 B 2
+r41  conn A 3 B 2
+r42  conn A 3 B 0
+  A spike at (26,25)d24/3 fires -> (25,24)d23/4 hits [B conveyor (25,24)d23/4 hp-4; B conveyor (25,25)d23/3 hp-4; B conveyor (25,26)d24/3 hp-4; B conveyor (26,26)d24/2 hp-4; B conveyor (27,26)d25/2 hp-4]
+  B conveyor killed at (25,24)d23/4
+  A spike at (26,25)d24/3 fires -> (25,25)d23/3 hits [B conveyor (25,24)d23/4 hp-4; B conveyor (25,25)d23/3 hp-4; B conveyor (25,26)d24/3 hp-4; B conveyor (26,26)d24/2 hp-4; B conveyor (27,26)d25/2 hp-4]
+  B conveyor killed at (25,25)d23/3
+  A spike at (26,25)d24/3 fires -> (25,26)d24/3 hits [B conveyor (25,24)d23/4 hp-4; B conveyor (25,25)d23/3 hp-4; B conveyor (25,26)d24/3 hp-4; B conveyor (26,26)d24/2 hp-4; B conveyor (27,26)d25/2 hp-4]
+  B conveyor killed at (25,26)d24/3
+  A spike at (26,25)d24/3 fires -> (26,26)d24/2 hits [B conveyor (25,24)d23/4 hp-4; B conveyor (25,25)d23/3 hp-4; B conveyor (25,26)d24/3 hp-4; B conveyor (26,26)d24/2 hp-4; B conveyor (27,26)d25/2 hp-4]
+  B conveyor killed at (26,26)d24/2
+  A spike at (26,25)d24/3 fires -> (27,26)d25/2 hits [B conveyor (25,24)d23/4 hp-4; B conveyor (25,25)d23/3 hp-4; B conveyor (25,26)d24/3 hp-4; B conveyor (26,26)d24/2 hp-4; B conveyor (27,26)d25/2 hp-4]
+  B conveyor killed at (27,26)d25/2
+r43  conn A 3 B 0
+r44  conn A 3 B 0
+r45  conn A 3 B 0
+  A builds spike at (23,25)d23/5
+r46  conn A 3 B 0
+  B builds spike at (26,24)d24/4
+  A spike at (26,25)d24/3 fires -> (26,24)d24/4 hits [B spike (26,24)d24/4 hp28]
+  A spike at (23,25)d23/5 fires -> (22,24)d22/6 hits [B launcher (22,24)d22/6 hp18; B conveyor (22,25)d23/6 hp8; B conveyor (22,26)d24/6 hp8; B conveyor (23,26)d24/5 hp8; B conveyor (24,26)d24/4 hp8]
+  A spike at (23,25)d23/5 fires -> (22,25)d23/6 hits [B launcher (22,24)d22/6 hp18; B conveyor (22,25)d23/6 hp8; B conveyor (22,26)d24/6 hp8; B conveyor (23,26)d24/5 hp8; B conveyor (24,26)d24/4 hp8]
+  A spike at (23,25)d23/5 fires -> (22,26)d24/6 hits [B launcher (22,24)d22/6 hp18; B conveyor (22,25)d23/6 hp8; B conveyor (22,26)d24/6 hp8; B conveyor (23,26)d24/5 hp8; B conveyor (24,26)d24/4 hp8]
+  A spike at (23,25)d23/5 fires -> (23,26)d24/5 hits [B launcher (22,24)d22/6 hp18; B conveyor (22,25)d23/6 hp8; B conveyor (22,26)d24/6 hp8; B conveyor (23,26)d24/5 hp8; B conveyor (24,26)d24/4 hp8]
+  A spike at (23,25)d23/5 fires -> (24,26)d24/4 hits [B launcher (22,24)d22/6 hp18; B conveyor (22,25)d23/6 hp8; B conveyor (22,26)d24/6 hp8; B conveyor (23,26)d24/5 hp8; B conveyor (24,26)d24/4 hp8]
+r47  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+  B spike at (26,24)d24/4 fires -> (26,25)d24/3 hits [A spike (26,25)d24/3 hp28]
+r48  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r49  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r50  conn A 3 B 0
+  A spike at (26,25)d24/3 fires -> (26,24)d24/4 hits [B spike (26,24)d24/4 hp28]
+  A spike at (23,25)d23/5 fires -> (22,24)d22/6 hits [B launcher (22,24)d22/6 hp6; B conveyor (22,25)d23/6 hp-4; B conveyor (22,26)d24/6 hp-4; B conveyor (23,26)d24/5 hp-4; B conveyor (24,26)d24/4 hp-4]
+  A spike at (23,25)d23/5 fires -> (22,25)d23/6 hits [B launcher (22,24)d22/6 hp6; B conveyor (22,25)d23/6 hp-4; B conveyor (22,26)d24/6 hp-4; B conveyor (23,26)d24/5 hp-4; B conveyor (24,26)d24/4 hp-4]
+  B conveyor killed at (22,25)d23/6
+  A spike at (23,25)d23/5 fires -> (22,26)d24/6 hits [B launcher (22,24)d22/6 hp6; B conveyor (22,25)d23/6 hp-4; B conveyor (22,26)d24/6 hp-4; B conveyor (23,26)d24/5 hp-4; B conveyor (24,26)d24/4 hp-4]
+  B conveyor killed at (22,26)d24/6
+  A spike at (23,25)d23/5 fires -> (23,26)d24/5 hits [B launcher (22,24)d22/6 hp6; B conveyor (22,25)d23/6 hp-4; B conveyor (22,26)d24/6 hp-4; B conveyor (23,26)d24/5 hp-4; B conveyor (24,26)d24/4 hp-4]
+  B conveyor killed at (23,26)d24/5
+  A spike at (23,25)d23/5 fires -> (24,26)d24/4 hits [B launcher (22,24)d22/6 hp6; B conveyor (22,25)d23/6 hp-4; B conveyor (22,26)d24/6 hp-4; B conveyor (23,26)d24/5 hp-4; B conveyor (24,26)d24/4 hp-4]
+  B conveyor killed at (24,26)d24/4
+r51  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+  B spike at (26,24)d24/4 fires -> (26,25)d24/3 hits [A spike (26,25)d24/3 hp16]
+r52  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r53  conn A 3 B 0
+  A builds spike at (18,25)d23/10
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r54  conn A 3 B 0
+  A spike at (26,25)d24/3 fires -> (26,24)d24/4 hits [B spike (26,24)d24/4 hp28]
+  A spike at (23,25)d23/5 fires -> (22,24)d22/6 hits [B launcher (22,24)d22/6 hp-6]
+  B launcher killed at (22,24)d22/6
+  A spike at (18,25)d23/10 fires -> (19,24)d22/9 hits [B mine (19,24)d22/9 hp-7; B harvester (17,25)d23/11 hp18; B conveyor (17,26)d24/11 hp8; B conveyor (18,26)d24/10 hp8; B conveyor (19,26)d24/9 hp8]
+  B mine killed at (19,24)d22/9
+  A spike at (18,25)d23/10 fires -> (17,25)d23/11 hits [B mine (19,24)d22/9 hp-7; B harvester (17,25)d23/11 hp18; B conveyor (17,26)d24/11 hp8; B conveyor (18,26)d24/10 hp8; B conveyor (19,26)d24/9 hp8]
+  A spike at (18,25)d23/10 fires -> (17,26)d24/11 hits [B mine (19,24)d22/9 hp-7; B harvester (17,25)d23/11 hp18; B conveyor (17,26)d24/11 hp8; B conveyor (18,26)d24/10 hp8; B conveyor (19,26)d24/9 hp8]
+  A spike at (18,25)d23/10 fires -> (18,26)d24/10 hits [B mine (19,24)d22/9 hp-7; B harvester (17,25)d23/11 hp18; B conveyor (17,26)d24/11 hp8; B conveyor (18,26)d24/10 hp8; B conveyor (19,26)d24/9 hp8]
+  A spike at (18,25)d23/10 fires -> (19,26)d24/9 hits [B mine (19,24)d22/9 hp-7; B harvester (17,25)d23/11 hp18; B conveyor (17,26)d24/11 hp8; B conveyor (18,26)d24/10 hp8; B conveyor (19,26)d24/9 hp8]
+r55  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+  B spike at (26,24)d24/4 fires -> (26,25)d24/3 hits [A spike (26,25)d24/3 hp4]
+r56  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r57  conn A 3 B 0
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+r58  conn A 3 B 0
+  A spike at (26,25)d24/3 fires -> (26,24)d24/4 hits [B spike (26,24)d24/4 hp28]
+  A spike at (18,25)d23/10 fires -> (17,25)d23/11 hits [B harvester (17,25)d23/11 hp6; B conveyor (17,26)d24/11 hp-4; B conveyor (18,26)d24/10 hp-4; B conveyor (19,26)d24/9 hp-4]
+  A spike at (18,25)d23/10 fires -> (17,26)d24/11 hits [B harvester (17,25)d23/11 hp6; B conveyor (17,26)d24/11 hp-4; B conveyor (18,26)d24/10 hp-4; B conveyor (19,26)d24/9 hp-4]
+  B conveyor killed at (17,26)d24/11
+  A spike at (18,25)d23/10 fires -> (18,26)d24/10 hits [B harvester (17,25)d23/11 hp6; B conveyor (17,26)d24/11 hp-4; B conveyor (18,26)d24/10 hp-4; B conveyor (19,26)d24/9 hp-4]
+  B conveyor killed at (18,26)d24/10
+  A spike at (18,25)d23/10 fires -> (19,26)d24/9 hits [B harvester (17,25)d23/11 hp6; B conveyor (17,26)d24/11 hp-4; B conveyor (18,26)d24/10 hp-4; B conveyor (19,26)d24/9 hp-4]
+  B conveyor killed at (19,26)d24/9
+r59  conn A 3 B 0
+  A builds spike at (21,24)d22/7
+  B builder at (26,23)d24/5 heals (26,24)d24/4
+  B spike at (26,24)d24/4 fires -> (26,25)d24/3 hits [A spike (26,25)d24/3 hp-8]
+  A spike killed at (26,25)d24/3
+r60  conn A 3 B 0
+  A spike at (23,25)d23/5 fires -> (23,25)d23/5 hits []
+  A spike at (21,24)d22/7 fires -> (20,24)d22/8 hits [B conveyor (20,24)d22/8 hp8; B conveyor (20,25)d23/8 hp8; B harvester (21,25)d23/7 hp18]
+  A spike at (21,24)d22/7 fires -> (20,25)d23/8 hits [B conveyor (20,24)d22/8 hp8; B conveyor (20,25)d23/8 hp8; B harvester (21,25)d23/7 hp18]
+  A spike at (21,24)d22/7 fires -> (21,25)d23/7 hits [B conveyor (20,24)d22/8 hp8; B conveyor (20,25)d23/8 hp8; B harvester (21,25)d23/7 hp18]
+r61  conn A 3 B 0
+  B builds conveyor at (25,24)d23/4
+r62  conn A 3 B 0
+  A spike at (18,25)d23/10 fires -> (17,25)d23/11 hits [B harvester (17,25)d23/11 hp-6]
+  B harvester killed at (17,25)d23/11
+r63  conn A 3 B 0
+  B builds conveyor at (25,26)d24/3
+  B builds conveyor at (25,25)d23/3
+r64  conn A 3 B 0
+  A spike at (21,24)d22/7 fires -> (20,24)d22/8 hits [B conveyor (20,24)d22/8 hp-4; B conveyor (20,25)d23/8 hp-4; B harvester (21,25)d23/7 hp6]
+  B conveyor killed at (20,24)d22/8
+  A spike at (21,24)d22/7 fires -> (20,25)d23/8 hits [B conveyor (20,24)d22/8 hp-4; B conveyor (20,25)d23/8 hp-4; B harvester (21,25)d23/7 hp6]
+  B conveyor killed at (20,25)d23/8
+  A spike at (21,24)d22/7 fires -> (21,25)d23/7 hits [B conveyor (20,24)d22/8 hp-4; B conveyor (20,25)d23/8 hp-4; B harvester (21,25)d23/7 hp6]
+r65  conn A 3 B 0
+  B builds conveyor at (26,26)d24/2
+r66  conn A 3 B 0
+r67  conn A 3 B 0
+  B builds conveyor at (27,26)d25/2
+r68  conn A 3 B 0
+  A spike at (21,24)d22/7 fires -> (21,25)d23/7 hits [B harvester (21,25)d23/7 hp-6]
+  B harvester killed at (21,25)d23/7
+r69  conn A 3 B 0
+  A spike at (18,25)d23/10 fires -> (18,25)d23/10 hits []
+r70  conn A 3 B 0
+r71  conn A 3 B 0
+r72  conn A 3 B 0
+  A spike at (23,25)d23/5 fires -> (23,25)d23/5 hits []
+r73  conn A 3 B 0
+r74  conn A 3 B 0
+r75  conn A 3 B 0
+$ python3 -I experiments/scout/2026-11-22-S1p/window.py G2 --from 40 --to 439 --box 0,0,8,19 --kinds place,remove
+G2 9e233b0c map heimaey F=A (we eat rocks) cores A (3, 5) B (21, 13); rounds 40..439
+r40  conn A 0 B 0
+  B builds spike at (2,8)d2/19
+  A builds conveyor at (2,16)d10/19
+  A conveyor killed at (3,8)d2/18
+  A conveyor killed at (3,9)d3/18
+  A conveyor killed at (3,10)d4/18
+r41  conn A 0 B 0
+  A builds spike at (5,10)d4/16
+r42  conn A 0 B 0
+  A builds conveyor at (2,17)d11/19
+  B spike killed at (6,7)d2/15
+r43  conn A 0 B 0
+r44  conn A 0 B 0
+r45  conn A 0 B 0
+  A conveyor killed at (3,7)d1/18
+r46  conn A 0 B 0
+  B barrier killed at (4,7)d1/17
+r47  conn A 0 B 0
+  B builds barrier at (3,7)d1/18
+r48  conn A 0 B 0
+  A builds harvester at (2,18)d12/19
+r49  conn A 0 B 0
+r50  conn A 0 B 0
+r51  conn A 0 B 0
+  B builder_bot killed at (3,8)d2/18
+r52  conn A 0 B 0
+r53  conn A 0 B 0
+  A spike killed at (2,7)d1/19
+r54  conn A 0 B 0
+  B spike killed at (4,9)d3/17
+r55  conn A 0 B 0
+r56  conn A 0 B 0
+r57  conn A 0 B 0
+r58  conn A 0 B 0
+r59  conn A 0 B 0
+r60  conn A 0 B 0
+r61  conn A 0 B 0
+r62  conn A 0 B 0
+r63  conn A 0 B 0
+  A builds conveyor at (4,7)d1/17
+r64  conn A 0 B 0
+r65  conn A 0 B 0
+  B spike removed at (2,8)d2/19
+r66  conn A 0 B 0
+r67  conn A 0 B 0
+  B builds spike at (6,9)d3/15
+r68  conn A 0 B 0
+r69  conn A 0 B 0
+r70  conn A 0 B 0
+r71  conn A 0 B 0
+r72  conn A 0 B 0
+r73  conn A 0 B 0
+r74  conn A 0 B 0
+  B builds barrier at (3,12)d6/18
+r75  conn A 0 B 0
+r76  conn A 0 B 0
+r77  conn A 0 B 0
+  B builds barrier at (3,10)d4/18
+r78  conn A 0 B 0
+r79  conn A 0 B 0
+  A builds spike at (5,9)d3/16
+r80  conn A 0 B 0
+  A spike killed at (5,10)d4/16
+  B spike killed at (6,9)d3/15
+r81  conn A 0 B 0
+r82  conn A 0 B 0
+r83  conn A 0 B 0
+r84  conn A 0 B 0
+r85  conn A 0 B 0
+r86  conn A 0 B 0
+r87  conn A 0 B 0
+  B builds spike at (1,11)d5/20
+r88  conn A 0 B 0
+  A builds spike at (2,7)d1/19
+  A builds conveyor at (3,9)d3/18
+r89  conn A 0 B 0
+  B barrier killed at (3,7)d1/18
+r90  conn A 0 B 0
+r91  conn A 0 B 0
+r92  conn A 0 B 0
+  A conveyor killed at (1,10)d4/20
+  A conveyor killed at (2,10)d4/19
+  A conveyor killed at (2,11)d5/19
+  A conveyor killed at (2,12)d6/19
+r93  conn A 0 B 0
+r94  conn A 0 B 0
+  B builds barrier at (3,17)d11/18
+r95  conn A 0 B 0
+r96  conn A 0 B 0
+  A harvester killed at (0,10)d4/21
+r97  conn A 0 B 0
+r98  conn A 0 B 0
+r99  conn A 0 B 0
+  B builds barrier at (2,12)d6/19
+r100  conn A 0 B 0
+r101  conn A 0 B 0
+r102  conn A 0 B 0
+r103  conn A 0 B 0
+r104  conn A 0 B 0
+r105  conn A 0 B 0
+r106  conn A 0 B 0
+r107  conn A 0 B 0
+  B builds spike at (3,14)d8/18
+r108  conn A 0 B 0
+  B spike removed at (1,11)d5/20
+r109  conn A 0 B 0
+r110  conn A 0 B 0
+  A builds spike at (4,13)d7/17
+r111  conn A 0 B 0
+r112  conn A 0 B 0
+  A conveyor killed at (2,13)d7/19
+  A conveyor killed at (2,14)d8/19
+  A conveyor killed at (2,15)d9/19
+r113  conn A 0 B 0
+r114  conn A 0 B 0
+r115  conn A 0 B 0
+r116  conn A 0 B 0
+r117  conn A 0 B 0
+r118  conn A 0 B 0
+r119  conn A 0 B 0
+  B barrier killed at (3,12)d6/18
+r120  conn A 0 B 0
+r121  conn A 0 B 0
+  B builds barrier at (2,15)d9/19
+r122  conn A 0 B 0
+  A builds conveyor at (5,6)d1/16
+r123  conn A 0 B 0
+r124  conn A 0 B 0
+  A builds conveyor at (5,5)d1/16
+r125  conn A 0 B 0
+r126  conn A 0 B 0
+r127  conn A 0 B 0
+  B builds spike at (1,17)d11/20
+  B spike killed at (3,14)d8/18
+r128  conn A 0 B 0
+r129  conn A 0 B 0
+r130  conn A 0 B 0
+r131  conn A 0 B 0
+r132  conn A 0 B 0
+  A conveyor killed at (2,16)d10/19
+  A conveyor killed at (2,17)d11/19
+r133  conn A 0 B 0
+r134  conn A 0 B 0
+r135  conn A 0 B 0
+r136  conn A 0 B 0
+  A harvester killed at (2,18)d12/19
+r137  conn A 0 B 0
+r138  conn A 0 B 0
+r139  conn A 0 B 0
+r140  conn A 0 B 0
+  A builds conveyor at (3,4)d1/18
+r141  conn A 0 B 0
+r142  conn A 0 B 0
+  A builds conveyor at (4,4)d1/17
+r143  conn A 0 B 0
+r144  conn A 0 B 0
+r145  conn A 0 B 0
+r146  conn A 0 B 0
+r147  conn A 0 B 0
+  B builds spike at (4,10)d4/17
+r148  conn A 0 B 0
+  B spike removed at (1,17)d11/20
+r149  conn A 0 B 0
+r150  conn A 0 B 0
+r151  conn A 0 B 0
+r152  conn A 0 B 0
+  A conveyor killed at (3,9)d3/18
+r153  conn A 0 B 0
+  A builds conveyor at (3,7)d1/18
+r154  conn A 0 B 0
+r155  conn A 0 B 0
+r156  conn A 0 B 0
+r157  conn A 0 B 0
+r158  conn A 0 B 0
+r159  conn A 0 B 0
+  B spike killed at (4,10)d4/17
+r160  conn A 0 B 0
+r161  conn A 0 B 0
+r162  conn A 0 B 0
+r163  conn A 0 B 0
+r164  conn A 0 B 0
+r165  conn A 0 B 0
+r166  conn A 0 B 0
+r167  conn A 0 B 0
+r168  conn A 0 B 0
+r169  conn A 0 B 0
+  A builds conveyor at (2,13)d7/19
+  B builds spike at (4,3)d2/17
+r170  conn A 0 B 0
+  A spike killed at (5,4)d1/16
+r171  conn A 0 B 0
+r172  conn A 0 B 0
+r173  conn A 0 B 0
+r174  conn A 0 B 0
+  A conveyor killed at (3,4)d1/18
+  A conveyor killed at (4,4)d1/17
+r175  conn A 0 B 0
+  B builds spike at (3,3)d2/18
+r176  conn A 0 B 0
+r177  conn A 0 B 0
+r178  conn A 0 B 0
+r179  conn A 0 B 0
+r180  conn A 0 B 0
+r181  conn A 0 B 0
+r182  conn A 0 B 0
+r183  conn A 0 B 0
+  B builds barrier at (4,4)d1/17
+r184  conn A 0 B 0
+r185  conn A 0 B 0
+  A builds launcher at (6,5)d2/15
+  B barrier killed at (2,12)d6/19
+r186  conn A 0 B 0
+  A builds conveyor at (2,12)d6/19
+  B spike removed at (4,3)d2/17
+  A mine removed at (8,6)d4/13
+  B builder_bot killed at (8,6)d4/13
+r187  conn A 0 B 0
+  A builds mine at (6,6)d2/15
+  B spike killed at (3,3)d2/18
+r188  conn A 0 B 0
+r189  conn A 0 B 0
+r190  conn A 0 B 0
+  A builds conveyor at (2,11)d5/19
+r191  conn A 0 B 0
+r192  conn A 0 B 0
+r193  conn A 0 B 0
+r194  conn A 0 B 0
+r195  conn A 0 B 0
+r196  conn A 0 B 0
+r197  conn A 0 B 0
+r198  conn A 0 B 0
+  A builds conveyor at (3,9)d3/18
+r199  conn A 0 B 0
+r200  conn A 0 B 0
+  A builds conveyor at (3,8)d2/18
+r201  conn A 0 B 0
+r202  conn A 0 B 0
+r203  conn A 0 B 0
+r204  conn A 0 B 0
+  A builds spike at (5,4)d1/16
+r205  conn A 0 B 0
+r206  conn A 0 B 0
+r207  conn A 0 B 0
+r208  conn A 0 B 0
+  A builds conveyor at (2,14)d8/19
+r209  conn A 0 B 0
+r210  conn A 0 B 0
+r211  conn A 0 B 0
+r212  conn A 0 B 0
+r213  conn A 0 B 0
+  B barrier killed at (4,4)d1/17
+r214  conn A 0 B 0
+r215  conn A 0 B 0
+r216  conn A 0 B 0
+r217  conn A 0 B 0
+r218  conn A 0 B 0
+r219  conn A 0 B 0
+  A builds conveyor at (3,4)d1/18
+r220  conn A 0 B 0
+  A builds harvester at (1,18)d12/20
+r221  conn A 0 B 0
+  A builds conveyor at (0,19)d13/21
+r222  conn A 0 B 0
+r223  conn A 0 B 1
+  A builds conveyor at (1,19)d13/20
+r224  conn A 0 B 1
+  A builds conveyor at (0,18)d12/21
+r225  conn A 0 B 1
+r226  conn A 0 B 1
+  A builds conveyor at (0,17)d11/21
+r227  conn A 0 B 1
+r228  conn A 0 B 1
+  A builds conveyor at (0,16)d10/21
+r229  conn A 0 B 1
+r230  conn A 0 B 1
+  A builds conveyor at (0,15)d9/21
+r231  conn A 0 B 1
+r232  conn A 0 B 1
+  A builds conveyor at (0,14)d8/21
+r233  conn A 0 B 1
+r234  conn A 0 B 1
+  A builds conveyor at (0,13)d7/21
+r235  conn A 0 B 1
+r236  conn A 0 B 1
+  A builds conveyor at (0,12)d6/21
+r237  conn A 0 B 1
+r238  conn A 0 B 1
+r239  conn A 0 B 1
+r240  conn A 0 B 1
+  A builds conveyor at (0,11)d5/21
+r241  conn A 0 B 1
+r242  conn A 0 B 1
+  A builds conveyor at (1,11)d5/20
+r243  conn A 0 B 1
+r244  conn A 0 B 1
+r245  conn A 0 B 1
+r246  conn A 0 B 1
+r247  conn A 0 B 1
+r248  conn A 0 B 1
+r249  conn A 0 B 1
+r250  conn A 0 B 1
+r251  conn A 0 B 1
+r252  conn A 0 B 2
+r253  conn A 0 B 2
+r254  conn A 0 B 2
+r255  conn A 0 B 2
+r256  conn A 0 B 2
+r257  conn A 0 B 2
+r258  conn A 0 B 2
+r259  conn A 0 B 3
+r260  conn A 0 B 3
+r261  conn A 0 B 3
+r262  conn A 0 B 3
+r263  conn A 0 B 3
+r264  conn A 0 B 3
+r265  conn A 0 B 3
+r266  conn A 0 B 3
+r267  conn A 0 B 3
+r268  conn A 0 B 3
+r269  conn A 0 B 3
+r270  conn A 0 B 3
+r271  conn A 0 B 3
+r272  conn A 0 B 3
+r273  conn A 0 B 3
+r274  conn A 0 B 3
+r275  conn A 0 B 3
+  A builds harvester at (4,17)d11/17
+r276  conn A 0 B 3
+  A builds conveyor at (4,19)d13/17
+r277  conn A 0 B 3
+r278  conn A 0 B 3
+  A builds conveyor at (4,18)d12/17
+r279  conn A 0 B 3
+  A builds conveyor at (3,19)d13/18
+r280  conn A 0 B 3
+r281  conn A 0 B 3
+  A builds conveyor at (2,19)d13/19
+r282  conn A 0 B 3
+r283  conn A 0 B 3
+r284  conn A 0 B 3
+r285  conn A 0 B 3
+r286  conn A 0 B 3
+  A spike killed at (5,4)d1/16
+r287  conn A 0 B 3
+r288  conn A 0 B 3
+r289  conn A 0 B 3
+r290  conn A 0 B 3
+  A spike killed at (5,7)d1/16
+r291  conn A 0 B 3
+r292  conn A 0 B 3
+r293  conn A 0 B 3
+r294  conn A 0 B 3
+r295  conn A 0 B 3
+  B builds gunner at (2,3)d2/19
+r296  conn A 0 B 3
+  A spike killed at (2,4)d1/19
+r297  conn A 0 B 3
+r298  conn A 0 B 3
+r299  conn A 0 B 3
+  A conveyor killed at (2,5)d1/19
+r300  conn A 0 B 3
+r301  conn A 0 B 3
+r302  conn A 0 B 3
+  A conveyor killed at (2,6)d1/19
+r303  conn A 0 B 3
+r304  conn A 0 B 3
+r305  conn A 0 B 3
+r306  conn A 0 B 3
+r307  conn A 0 B 3
+  A builds spike at (1,4)d2/20
+r308  conn A 0 B 3
+  B builds gunner at (1,3)d2/20
+  A builder_bot killed at (8,4)d4/13
+r309  conn A 0 B 3
+r310  conn A 0 B 3
+r311  conn A 0 B 3
+r312  conn A 0 B 3
+  B gunner killed at (2,3)d2/19
+r313  conn A 0 B 3
+r314  conn A 0 B 3
+  B builds sentinel at (1,2)d3/20
+  A spike killed at (1,4)d2/20
+r315  conn A 0 B 3
+r316  conn A 0 B 3
+  B builds sentinel at (2,2)d3/19
+r317  conn A 0 B 3
+  B gunner killed at (1,3)d2/20
+  A conveyor killed at (5,6)d1/16
+r318  conn A 0 B 3
+r319  conn A 0 B 3
+r320  conn A 0 B 3
+r321  conn A 0 B 3
+  A builds spike at (1,3)d2/20
+  A conveyor killed at (3,4)d1/18
+  A spike killed at (2,7)d1/19
+r322  conn A 0 B 3
+r323  conn A 0 B 3
+r324  conn A 0 B 3
+r325  conn A 0 B 3
+r326  conn A 0 B 3
+r327  conn A 0 B 3
+  B builds gunner at (5,17)d11/16
+r328  conn A 0 B 3
+r329  conn A 0 B 3
+  B sentinel killed at (1,2)d3/20
+r330  conn A 0 B 3
+  B gunner removed at (5,17)d11/16
+r331  conn A 0 B 3
+r332  conn A 0 B 3
+  B sentinel killed at (2,2)d3/19
+  B builds barrier at (2,18)d12/19
+r333  conn A 0 B 3
+r334  conn A 0 B 3
+r335  conn A 0 B 3
+r336  conn A 0 B 3
+r337  conn A 0 B 3
+r338  conn A 0 B 3
+r339  conn A 0 B 3
+  B builds barrier at (1,17)d11/20
+r340  conn A 0 B 3
+r341  conn A 0 B 3
+r342  conn A 0 B 3
+r343  conn A 0 B 3
+r344  conn A 0 B 3
+r345  conn A 0 B 3
+r346  conn A 0 B 3
+  B builds gunner at (3,13)d7/18
+r347  conn A 0 B 3
+  A spike killed at (4,13)d7/17
+r348  conn A 0 B 3
+r349  conn A 0 B 3
+  B builds gunner at (3,11)d5/18
+r350  conn A 0 B 3
+r351  conn A 0 B 3
+r352  conn A 0 B 3
+r353  conn A 0 B 3
+r354  conn A 0 B 3
+  B builds sentinel at (6,3)d2/15
+r355  conn A 0 B 3
+  B builds barrier at (2,10)d4/19
+  A spike killed at (5,9)d3/16
+r356  conn A 0 B 3
+  A builds builder_bot at (5,5)d1/16
+r357  conn A 0 B 3
+r358  conn A 0 B 3
+  B builds sentinel at (5,3)d2/16
+r359  conn A 0 B 3
+r360  conn A 0 B 3
+r361  conn A 0 B 3
+r362  conn A 0 B 3
+  B builds barrier at (0,10)d4/21
+r363  conn A 0 B 3
+  B builds barrier at (4,4)d1/17
+  B gunner removed at (3,13)d7/18
+  A builds conveyor at (5,6)d1/16
+  A spike killed at (1,3)d2/20
+r364  conn A 0 B 3
+r365  conn A 0 B 3
+  B builds barrier at (3,4)d1/18
+  B gunner removed at (3,11)d5/18
+r366  conn A 0 B 3
+r367  conn A 0 B 3
+r368  conn A 0 B 3
+  B builds barrier at (2,5)d1/19
+r369  conn A 0 B 3
+r370  conn A 0 B 3
+r371  conn A 0 B 3
+r372  conn A 0 B 3
+  B builds barrier at (2,6)d1/19
+r373  conn A 0 B 3
+  A builds spike at (5,4)d1/16
+r374  conn A 0 B 3
+r375  conn A 0 B 3
+r376  conn A 0 B 3
+r377  conn A 0 B 3
+r378  conn A 0 B 3
+r379  conn A 0 B 3
+  A spike killed at (5,4)d1/16
+r380  conn A 0 B 3
+r381  conn A 0 B 3
+r382  conn A 0 B 3
+r383  conn A 0 B 3
+r384  conn A 0 B 3
+r385  conn A 0 B 3
+r386  conn A 0 B 3
+r387  conn A 0 B 3
+r388  conn A 0 B 3
+r389  conn A 0 B 3
+r390  conn A 0 B 3
+  B builds gunner at (5,7)d1/16
+r391  conn A 0 B 3
+r392  conn A 0 B 3
+r393  conn A 0 B 3
+  A builder_bot killed at (4,7)d1/17
+r394  conn A 0 B 3
+r395  conn A 0 B 3
+  A builds spike at (5,4)d1/16
+  A conveyor killed at (4,7)d1/17
+r396  conn A 0 B 3
+r397  conn A 0 B 3
+r398  conn A 0 B 3
+  B builds sentinel at (8,5)d4/13
+  A conveyor killed at (3,7)d1/18
+r399  conn A 0 B 3
+r400  conn A 0 B 3
+  B sentinel killed at (6,3)d2/15
+r401  conn A 0 B 3
+  B builds gunner at (4,3)d2/17
+r402  conn A 0 B 3
+  A spike killed at (5,4)d1/16
+r403  conn A 0 B 3
+  A conveyor killed at (5,5)d1/16
+r404  conn A 0 B 3
+r405  conn A 0 B 3
+  A launcher killed at (6,5)d2/15
+r406  conn A 0 B 3
+r407  conn A 0 B 3
+r408  conn A 0 B 3
+r409  conn A 0 B 3
+r410  conn A 0 B 3
+r411  conn A 0 B 3
+r412  conn A 0 B 3
+r413  conn A 0 B 3
+r414  conn A 0 B 3
+r415  conn A 0 B 3
+r416  conn A 0 B 3
+r417  conn A 0 B 3
+  B builds gunner at (7,8)d3/14
+r418  conn A 0 B 3
+r419  conn A 0 B 3
+r420  conn A 0 B 3
+  A builds spike at (6,7)d2/15
+r421  conn A 0 B 3
+r422  conn A 0 B 3
+r423  conn A 0 B 3
+r424  conn A 0 B 3
+r425  conn A 0 B 3
+r426  conn A 0 B 3
+r427  conn A 0 B 3
+r428  conn A 0 B 3
+r429  conn A 0 B 3
+  B gunner killed at (5,7)d1/16
+  B gunner killed at (7,8)d3/14
+r430  conn A 0 B 3
+r431  conn A 0 B 3
+r432  conn A 0 B 3
+  B builds gunner at (7,8)d3/14
+r433  conn A 0 B 3
+r434  conn A 0 B 3
+r435  conn A 0 B 3
+r436  conn A 0 B 3
+r437  conn A 0 B 3
+r438  conn A 0 B 3
+r439  conn A 0 B 3
+  A core killed at (3,5)d0/18

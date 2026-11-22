@@ -1,0 +1,56 @@
+$ python3 -I experiments/scout/2026-11-22-S1p/ring.py
+G1 d2c6731b map fano (A = we eat rocks)
+  team A (we eat rocks): corner spikes [(5, 5, 73, 100), (2, 2, 190, None), (2, 2, 6, 85), (5, 2, 184, None), (2, 5, 4, None), (5, 2, 3, 72), (5, 5, 2, 24), (5, 5, 157, None)]; d2 cover r10 20/20 r100 5/20
+    enemy spikes at d2: 9, lifetimes [7, 8, 13, 12, 9, 16, 13, 13, 13]
+      at (4,6) born r19 died 26 life 7 own spike adjacent at death True
+      at (5,6) born r9 died 17 life 8 own spike adjacent at death True
+      at (6,6) born r73 died 86 life 13 own spike adjacent at death True
+      at (6,2) born r56 died 68 life 12 own spike adjacent at death True
+      at (3,6) born r12 died 21 life 9 own spike adjacent at death True
+      at (5,6) born r95 died 111 life 16 own spike adjacent at death True
+      at (3,1) born r63 died 76 life 13 own spike adjacent at death True
+      at (4,1) born r71 died 84 life 13 own spike adjacent at death False
+      at (3,1) born r84 died 97 life 13 own spike adjacent at death False
+    builders spawned 7; died within 12 rounds of birth at d<=2: 0 []
+  team B (Pantheon): corner spikes [(13, 10, 381, None)]; d2 cover r10 0/20 r100 0/20
+    enemy spikes at d2: 3, lifetimes [58, 45, 11]
+      at (9,11) born r358 died None life 58 own spike adjacent at death None
+      at (12,9) born r349 died 394 life 45 own spike adjacent at death True
+      at (11,14) born r405 died None life 11 own spike adjacent at death None
+    builders spawned 6; died within 12 rounds of birth at d<=2: 1 [(400, 400)]
+G2 9e233b0c map heimaey (A = we eat rocks)
+  team A (we eat rocks): corner spikes [(5, 4, 395, 402), (5, 4, 373, 379), (2, 7, 88, 321), (5, 7, 2, 290), (2, 7, 3, 53), (5, 4, 204, 286), (5, 4, 4, 170), (2, 4, 6, 296)]; d2 cover r10 20/20 r100 20/20
+    enemy spikes at d2: 5, lifetimes [17, 25, 12, 12, 12]
+      at (4,3) born r169 died 186 life 17 own spike adjacent at death False
+      at (2,8) born r40 died 65 life 25 own spike adjacent at death False
+      at (6,7) born r30 died 42 life 12 own spike adjacent at death True
+      at (6,5) born r23 died 35 life 12 own spike adjacent at death True
+      at (3,3) born r175 died 187 life 12 own spike adjacent at death True
+    builders spawned 4; died within 12 rounds of birth at d<=2: 0 []
+  team B (Pantheon): corner spikes []; d2 cover r10 0/20 r100 0/20
+    enemy spikes at d2: 0, lifetimes []
+    builders spawned 5; died within 12 rounds of birth at d<=2: 0 []
+G3 bfdb1de7 map senja (B = Merch Trader)
+  team A (Erebus): corner spikes [(20, 5, 73, 122)]; d2 cover r10 0/20 r100 5/20
+    enemy spikes at d2: 10, lifetimes [560, 865, 530, 4, 45, 233, 144, 887, 138, 14]
+      at (18,6) born r440 died None life 560 own spike adjacent at death None
+      at (18,1) born r135 died None life 865 own spike adjacent at death None
+      at (16,3) born r470 died None life 530 own spike adjacent at death None
+      at (21,2) born r851 died 855 life 4 own spike adjacent at death True
+      at (16,4) born r340 died 385 life 45 own spike adjacent at death False
+      at (21,1) born r596 died 829 life 233 own spike adjacent at death False
+      at (21,2) born r856 died None life 144 own spike adjacent at death None
+      at (21,6) born r113 died None life 887 own spike adjacent at death None
+      at (21,1) born r412 died 550 life 138 own spike adjacent at death False
+      at (21,4) born r60 died 74 life 14 own spike adjacent at death True
+    builders spawned 27; died within 12 rounds of birth at d<=2: 1 [(929, 938)]
+  team B (Merch Trader): corner spikes []; d2 cover r10 0/20 r100 0/20
+    enemy spikes at d2: 0, lifetimes []
+    builders spawned 11; died within 12 rounds of birth at d<=2: 0 []
+G4 4ef95880 map hallands (B = Merch Trader)
+  team A (we eat rocks): corner spikes [(3, 0, 3, None), (3, 3, 2, None), (0, 3, 4, None)]; d2 cover r10 9/9 r100 9/9
+    enemy spikes at d2: 0, lifetimes []
+    builders spawned 18; died within 12 rounds of birth at d<=2: 0 []
+  team B (Merch Trader): corner spikes []; d2 cover r10 0/9 r100 0/9
+    enemy spikes at d2: 0, lifetimes []
+    builders spawned 17; died within 12 rounds of birth at d<=2: 0 []

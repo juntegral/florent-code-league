@@ -1,0 +1,41 @@
+$ python3 -I experiments/scout/2026-11-22-S1p/tally.py
+G1 fano won focus we eat rocks core_destroyed
+  E1 home_cut r61, F inflicted within +-30: 0 []; F's first inflicted cut r141; O's first cut of F r61; cuts F suffered 9, F inflicted 3
+  E1 conn(F)-conn(O) every 5 rounds over +-30: min -1 max 0
+  E2 F before its first cut r61: connected 1, entrances 1, lost by the cut tile 1, line tiles 10
+  E2 O before its first cut r141: connected 1, entrances 1, lost by the cut tile 1, line tiles 14
+  E3 F mines placed 23 (own side 19), enemy builders killed by them 1 at [400]
+     F builders lost by cause {}
+  E3 O mines placed 12 (own side 12), enemy builders killed by them 0 at []
+     O builders lost by cause {"mine": 1, "spike": 4}
+  E4 F built after its first cut {"barrier": 8, "builder_bot": 4, "conveyor": 27, "harvester": 4, "mine": 19, "sentinel": 4, "spike": 21}; first F damage to O core r334; O core hp at end 0
+G2 heimaey lost focus we eat rocks core_destroyed
+  E1 home_cut r40, F inflicted within +-30: 0 []; F's first inflicted cut rNone; O's first cut of F r40; cuts F suffered 3, F inflicted 0
+  E1 conn(F)-conn(O) every 5 rounds over +-30: min 0 max 1
+  E2 F before its first cut r40: connected 1, entrances 1, lost by the cut tile 1, line tiles 14
+  E3 F mines placed 6 (own side 6), enemy builders killed by them 1 at [186]
+     F builders lost by cause {"mine": 1, "turret": 2}
+  E3 O mines placed 7 (own side 7), enemy builders killed by them 1 at [40]
+     O builders lost by cause {"mine": 1, "spike": 1}
+  E4 F built after its first cut {"builder_bot": 1, "conveyor": 32, "harvester": 3, "launcher": 1, "mine": 1, "spike": 11}; first F damage to O core rNone; O core hp at end 500
+G3 senja won focus Merch Trader titanium_collected
+  E1 home_cut r86, F inflicted within +-30: 6 [65, 65, 65, 65, 65, 105]; F's first inflicted cut r65; O's first cut of F r86; cuts F suffered 14, F inflicted 12
+  E1 conn(F)-conn(O) every 5 rounds over +-30: min -2 max 3
+  E2 F before its first cut r86: connected 6, entrances 3, lost by the cut tile 1, line tiles 46
+  E2 O before its first cut r65: connected 6, entrances 5, lost by the cut tile 1, line tiles 34
+  E3 F mines placed 27 (own side 18), enemy builders killed by them 2 at [177, 241]
+     F builders lost by cause {"removed_hp>0": 3, "spike": 3, "turret": 1}
+  E3 O mines placed 0 (own side 0), enemy builders killed by them 0 at []
+     O builders lost by cause {"mine": 2, "spike": 24}
+  E4 F built after its first cut {"barrier": 9, "builder_bot": 6, "conveyor": 52, "harvester": 85, "mine": 17, "spike": 17}; first F damage to O core rNone; O core hp at end 500
+G4 hallands lost focus Merch Trader titanium_collected
+  E1 home_cut r42, F inflicted within +-30: 0 []; F's first inflicted cut r301; O's first cut of F r42; cuts F suffered 5, F inflicted 3
+  E1 conn(F)-conn(O) every 5 rounds over +-30: min -3 max 0
+  E2 F before its first cut r42: connected 2, entrances 1, lost by the cut tile 0, line tiles 20
+  E2 O before its first cut r301: connected 7, entrances 2, lost by the cut tile 4, line tiles 60
+  E3 F mines placed 7 (own side 7), enemy builders killed by them 0 at []
+     F builders lost by cause {"mine": 1, "removed_hp>0": 8, "spike": 8}
+  E3 O mines placed 9 (own side 9), enemy builders killed by them 1 at [190]
+     O builders lost by cause {}
+  E4 F built after its first cut {"builder_bot": 12, "conveyor": 96, "harvester": 4, "mine": 1, "spike": 6}; first F damage to O core rNone; O core hp at end 500
+all four games: mines placed 91, mine triggers on enemy builders 6
