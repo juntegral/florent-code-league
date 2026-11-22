@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-22T05:11:23Z",
+ "last_updated": "2026-11-22T09:24:36Z",
  "team_id": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
  "team_name": "Big O",
  "versions": {
@@ -4185,12 +4185,14 @@
    "match_ids": [
     "04c00b6d-3f2c-4bb9-a657-5a2cb68c031c",
     "1d6639c9-601e-4213-89da-0548b2eb2b3e",
+    "2229ec7f-b2ca-4d8a-ab74-1b0dea9b0064",
     "22c03dd7-4c16-442d-9c07-34610bfdc9c8",
     "293d2451-a6ea-4858-a2aa-f03761174df9",
     "2bb02738-0821-4631-9d3b-91741d220bf4",
     "2ee59d51-d0cd-4071-9fac-d04ea4e43bda",
     "4711b168-0897-47d7-bb3a-ea60005b0f8e",
     "560827ec-f352-450f-9db6-afdbd19f176b",
+    "5c97d03b-82f3-4dd3-b5be-0cd2d0707120",
     "5f410d70-4391-49c4-8f1e-658aba37b506",
     "70069b9b-615a-48e3-961e-bb18711f18e8",
     "744e51d2-0b02-4016-be39-21b335273524",
@@ -4368,6 +4370,20 @@
       "score_us": 5,
       "we_won": true
      },
+     "2229ec7f-b2ca-4d8a-ab74-1b0dea9b0064": {
+      "completed_at": "2026-11-22T06:40:49.679Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "tjorn",
+       "gotland"
+      ],
+      "our_version": 11,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "22c03dd7-4c16-442d-9c07-34610bfdc9c8": {
       "completed_at": "2026-11-20T10:22:10.644Z",
       "kind": "unrated",
@@ -4443,6 +4459,20 @@
       "score_opp": 2,
       "score_us": 5,
       "we_won": true
+     },
+     "5c97d03b-82f3-4dd3-b5be-0cd2d0707120": {
+      "completed_at": "2026-11-22T06:47:39.555Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn"
+      ],
+      "our_version": 12,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
      },
      "5f410d70-4391-49c4-8f1e-658aba37b506": {
       "completed_at": "2026-11-20T05:21:25.139Z",
@@ -4660,8 +4690,8 @@
       "we_won": false
      }
     },
-    "n_matches": 25,
-    "we_lost": 11,
+    "n_matches": 27,
+    "we_lost": 13,
     "we_won": 14
    }
   }
