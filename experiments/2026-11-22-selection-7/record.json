@@ -1,0 +1,14 @@
+{
+  "what": "Selection argument 7 (economy map G8: what binds our economy): counts, rule arithmetic, tables",
+  "doc": "docs/selection-argument-7.md",
+  "commands": [
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/count7.py > experiments/2026-11-22-selection-7/count7_run.txt", "note": "script committed before any game was read (0ae12c5); the first run stopped (TypeError on a game whose core fell before r250); fixed (no samples after a core is gone) and rerun; second run EXIT 0", "out": ["count7_run.txt", "count7_games.jsonl", "count7.err"]},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/tables7.py > experiments/2026-11-22-selection-7/tables7.txt", "out": ["tables7.txt"]},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/tables7b.py > experiments/2026-11-22-selection-7/tables7b.txt", "out": ["tables7b.txt"]},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/check7.py > experiments/2026-11-22-selection-7/check7.txt", "note": "written after tables7.txt showed most W1 builder-rounds are moves", "out": ["check7.txt", "check7.err"]},
+    {"cmd": "python3 -I experiments/2026-11-22-selection-7/arith7.py > experiments/2026-11-22-selection-7/arith7.txt", "note": "rules only, no game read", "out": ["arith7.txt"]}
+  ],
+  "guards": "sealed maps and verdict maps (lofoten, samso, inari) dropped by name before decoding; held-out games refused by holdout.Holdout.why and graphfeat.refuse_holdout for both team ids (scene_table.pool); ops/cache/match_info never printed; no server call; two worker processes; bots/ not edited",
+  "games_read": 790,
+  "refused_before_decoding": {"verdict map": 537, "holdout a": 56, "holdout b": 30, "graphfeat": 16}
+}
