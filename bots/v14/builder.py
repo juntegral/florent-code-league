@@ -909,9 +909,10 @@ class Builder:
         for k, (x, y, kind, state, asg) in enumerate(self.board):
             if state == comms.ST_CLAIMED and asg == self.num:
                 i = y * self.W + x
-                if self.contest_on and i in self.finished and i in self.co_fin:
+                if self.contest_on and i in self.finished and i in self.co_fin and self.contest_k != k:
                     # claim.contest (13.2 O3): the core reopened the contested ore I claimed and gave it to me again: now
-                    # its chain (an ordinary task; its second R_DONE must go out, so the first is forgotten)
+                    # its chain (an ordinary task; its second R_DONE must go out, so the first is forgotten). While the
+                    # core still names this entry as the contested one it has not read my R_DONE yet: wait
                     self.finished.discard(i)
                     self.co_fin.discard(i)
                     self.queued.discard((comms.R_DONE, x, y))

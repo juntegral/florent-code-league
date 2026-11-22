@@ -194,34 +194,38 @@ class CoreUnit:
         without this switch (key0): n_open builders free from rounds 1..n_open (spawn_gap 1), an ore within 2 of one
         already taken waits for that builder (assign's rule), and a task with claim.first lasts d_u + 1 rounds next to the
         core or 3 d_u + 1 otherwise (harvester at m + 2, last conveyor at 3m + 4, m = d_u - 1: 13.2 O12 item 2, a model);
-        no task starts before its ore was known. Of the contested ores still open the one nearest to me is named (ties:
-        the smaller d_e, then y, then x); one a game: once it is claimed none other is named. Walls and launchers are not
-        modelled (Manhattan, 6.1). Off on economy maps, scripted maps, far maps with posture.split, and while the enemy
-        core is neither seen nor fixed by the symmetry."""
-        if self.contest_lock or self.eco or self.script is not None:
-            return
+        no task starts before its ore was known. An ore counts only while going for it now still wins the race: a
+        builder leaving this round stands there at r + d_u + 1 <= d_e + 1 (I8 H3: inside the window; naming an ore the
+        enemy reaches first anyway changes no outcome). The enemy core is the one seen, else every position the symmetry
+        candidates still allow, and an ore must pass for each of them (with one candidate this is mem.enemy_guess,
+        5.3). Of the contested ores still open the one nearest to me is named (ties: the smaller d_e, then y, then x);
+        one a game: once it is claimed none other is named. Walls and launchers are not modelled (Manhattan, 6.1). Off
+        on economy maps, scripted maps and far maps with posture.split."""
+        if self.contest_lock or self.eco or self.script is not None or r >= self.W + self.H:
+            return              # (r + d_u + 1 <= d_e + 1 needs r < W + H: no ore can pass after that)
         if self.split and self.near != 1:
             return
         mem = self.mem
-        en = mem.enemy_core
-        if en is None and len(mem.cands) == 1:
-            en = mem.core_partner_xy(mem.cands[0], self.cx, self.cy)
+        if mem.enemy_core is not None:
+            en = (mem.enemy_core,)
+        else:
+            en = tuple(sorted(set(mem.core_partner_xy(c, self.cx, self.cy) for c in mem.cands)))
         cur = self.ores.get(self.contest) if self.contest is not None else None
         if cur is not None and (cur["state"] != comms.ST_OPEN or cur.get("contest") != 1):
             if cur.get("contest") == 1:
                 cur["contest"] = 0
             self.contest = None
         nopen = sum(1 for e in self.ores.values() if e["state"] == comms.ST_OPEN)
-        ck = (len(self.ores), nopen, en)
+        ck = (len(self.ores), nopen, en, r if nopen else 0)
         if ck == self.contest_key:
             return
         self.contest_key = ck
-        if en is None:
+        if not en:
             return
-        ex, ey = en
 
         def d_e(x, y):
-            return max(ex - x, 0, x - (ex + 1)) + max(ey - y, 0, y - (ey + 1))
+            ds = [max(ex - x, 0, x - (ex + 1)) + max(ey - y, 0, y - (ey + 1)) for ex, ey in en]
+            return min(ds), max(ds)
 
         va = self.volt_allowed()
         seq = sorted((e for e in self.ores.values() if e["kind"] == 0 or (e["x"], e["y"]) in va), key=self.key0)
@@ -244,9 +248,9 @@ class CoreUnit:
             fin = start + (du + 1 if du <= 1 else 3 * du + 1)
             free[w] = fin
             done[p] = (w, fin)
-            de = d_e(p[0], p[1])
+            de, de_hi = d_e(p[0], p[1])
             if e["kind"] == 0 and e["state"] == comms.ST_OPEN and e.get("contest", 0) != 2 and du < de and \
-                    de + 2 <= start + du + 1:
+                    de_hi + 2 <= start + du + 1 and max(r, 1) + du + 1 <= de + 1:
                 k = (du, de, p[1], p[0])
                 if bk is None or k < bk:
                     best = e
@@ -264,8 +268,8 @@ class CoreUnit:
             self.contest = p
             self.stats["contest_named"] = self.stats.get("contest_named", 0) + 1
             if self.cfg["debug"]["log"]:
-                print("V3CLOG r=%d contest named ore=(%d,%d) du=%d de=%d enemy=(%d,%d)" % (
-                    r, p[0], p[1], bk[0], bk[1], ex, ey), file=sys.stderr)
+                print("V3CLOG r=%d contest named ore=(%d,%d) du=%d de=%d enemy=%s" % (
+                    r, p[0], p[1], bk[0], bk[1], list(en)), file=sys.stderr)
 
     def econ_ahead(self):
         """gate.ahead (13.2 O11, I7 H6): my titanium inflow measured at the core's entrances (rate) is above 2.5 a round
