@@ -1,0 +1,7 @@
+$ sh -c python3 -I tools/upload_lint.py /tmp/tmp.Z9wYNE8yOt > /tmp/tmp.Z9wYNE8yOt.out; cat /tmp/tmp.Z9wYNE8yOt.out; grep -c R-CPU-02 /tmp/tmp.Z9wYNE8yOt.out | grep -qx 4
+PROBLEM main.py:9: finally (R-CPU-02)
+PROBLEM main.py:12: bare except (R-CPU-02)
+PROBLEM main.py:16: except BaseException (R-CPU-02)
+PROBLEM main.py:20: except BaseException (R-CPU-02)
+PROBLEM main.py:20: use of builtins
+upload_lint: 5 problem(s) in /tmp/tmp.Z9wYNE8yOt

@@ -1,0 +1,4 @@
+$ .venv/bin/fcode run $S/bots/v15/oresund_probe.py bots/v4d/main.py maps/oresund.map26 --seed 1 --tle 0 --json
+      1 {"winner": "A", "turns": 1000, "win_condition": "coinflip", "resign_message": null, "a_titanium": 61, "a_titanium_collected": 25080, "b_titanium": 61, "b_titanium_collected": 25080, "a_units": 1, "a_buildings": 41, "b_units": 1, "b_buildings": 41}
+      1 PROBE 370780532 builder [('sched_turn', 998)]
+      1 PROBE 1 core [('check_script', 1), ('sched_spawn', 1000)]

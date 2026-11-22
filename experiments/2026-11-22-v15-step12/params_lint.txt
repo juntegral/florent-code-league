@@ -1,0 +1,163 @@
+$ python3 -I tools/params_lint.py bots/v15 --json experiments/2026-11-22-v15-step12/params_lint.json
+params_lint bots/v15: 128 settings, 24 constants, 21 bot modules read
+key                                kind      status     owner (params)     modules that read it (lines)
+cpu.soft_us                        setting   undecided  run                builder:428,955,1197,1288,1317; spikes:185,343; squad:132
+rng.ties                           setting   undecided  run                builder:792,816
+debug.report                       setting   default    run                botcore:13; homestate:115; linedef:140
+debug.log                          setting   default    run                builder:79; core_unit:188,275,498,575,586,598...; homestate:115; linedef:140; strike:165,169,224
+debug.defx                         setting   default    run                builder:1494,1506; defend:134
+debug.mark                         setting   default    run                run_dlog:32
+bots.n_open                        setting   undecided  dec_spawn          core_unit:31
+bots.n_max                         setting   undecided  dec_spawn          core_unit:32
+bots.respawn                       setting   undecided  dec_spawn          core_unit:809
+bots.spawn_gap                     setting   undecided  dec_spawn          core_unit:815
+bots.reserve_ti                    setting   undecided  dec_spawn          core_unit:817,1130
+bots.eco_n_max                     setting   undecided  dec_spawn          core_unit:32
+bots.eco_more_from                 setting   undecided  dec_spawn          core_unit:794
+bots.eco_n_open                    setting   undecided  dec_spawn          core_unit:31
+spawn.safe                         setting   default    dec_spawn          core_unit:842
+home.replace                       setting   switch     dec_spawn          core_unit:798,877,1104,1120
+open.launcher                      setting   switch     dec_spawn          -
+open.home_spikes                   setting   switch     dec_spawn          -
+bots.cull_idle                     setting   undecided  dec_pulse          core_unit:961
+bots.idle_rounds                   setting   undecided  dec_pulse          builder:288,1481
+eco_mode.pulse                     setting   undecided  dec_pulse          core_unit:128,527,897
+eco_mode.pulsers                   setting   undecided  dec_pulse          core_unit:898
+eco_mode.keep_ti                   setting   undecided  dec_pulse          core_unit:899
+eco_mode.start_slack               setting   undecided  dec_pulse          core_unit:900
+late.pulse_from                    setting   undecided  dec_pulse          core_unit:906,1003
+late.pulse_keep_ti                 setting   undecided  dec_pulse          core_unit:908
+late.pulsers                       setting   undecided  dec_pulse          core_unit:907
+late.tiebreak_harvesters_at        setting   undecided  dec_tiebreak       core_unit:1002
+volt.first                         setting   switch     dec_ore_order      core_unit:160,186
+volt.harvesters                    setting   undecided  dec_ore_order      core_unit:293
+econ.voltium                       setting   undecided  dec_ore_order      builder:293; core_unit:309
+econ.ti_harvesters_early           setting   undecided  dec_ore_assign     -
+econ.ti_harvesters_max             setting   undecided  dec_ore_assign     -
+econ.expand_after_strike           setting   undecided  dec_ore_assign     -
+econ.claim_enemy_side              setting   undecided  dec_ore_assign     core_unit:320
+econ.far_ore                       setting   undecided  dec_ore_assign     builder:831
+econ.claim_only_min_ti             setting   undecided  dec_ore_assign     builder:831
+econ.assign_timeout                setting   undecided  dec_ore_assign     core_unit:702
+econ.line_cap                      setting   default    dec_ore_assign     builder:634,657,1199,1201
+claim.contest                      setting   switch     dec_ore_contest    builder:115; core_unit:102
+posture.split                      setting   switch     dec_posture        builder:116; core_unit:106
+posture.near_d                     setting   undecided  dec_posture        core_unit:181
+claim.first                        setting   switch     dec_chain_plan     builder:114
+econ.build_order                   setting   undecided  dec_chain_plan     builder:844
+econ.max_chain                     setting   undecided  dec_chain_plan     builder:793
+econ.max_chain_far                 setting   undecided  dec_chain_plan     builder:802
+volt.max_chain                     setting   undecided  dec_chain_plan     builder:795
+chain.avoid                        setting   switch     dec_chain_plan     builder:99; core_unit:88
+explore.grid                       setting   undecided  dec_explore        builder:1055
+home.sense                         setting   default    world_home         builder:86; homestate:31,76
+line.heal                          setting   default    dec_line           builder:86; homestate:31; linedef:175,376
+line.rebuild                       setting   default    dec_line           builder:86; homestate:31; linedef:178,403
+line.duel                          setting   switch     dec_line           builder:86; homestate:32,77; linedef:368
+line.duel2                         setting   switch     dec_line           builder:86; homestate:32,37,77,125; linedef:165,368,566
+line.duel3                         setting   default    dec_line           builder:86; homestate:32,39,77,133; linedef:165,180,368,560
+ring.hold                          setting   switch     dec_line           builder:86; homestate:33,78; linedef:405
+ring.hold2                         setting   switch     dec_line           builder:86; homestate:33,37,78,119; linedef:405,486
+ring.corners                       setting   switch     dec_line           builder:86; homestate:32,39,77,139; linedef:368,371
+chain.duel_pay                     setting   switch     dec_line           linedef:95,636
+strike.mode                        setting   default    dec_strike         strike:70
+strike.squad                       setting   undecided  dec_strike         strike:191,193,211,212,222
+strike.guns                        setting   undecided  dec_strike         linedef:111; spikes:176; squad:127,128; strike:94,160,287,317
+strike.depart_volt                 setting   undecided  dec_strike         core_unit:567; linedef:97,110; strike:117
+strike.fire_volt                   setting   undecided  dec_strike         strike:37,134,146,249,268
+strike.fire_ti                     setting   undecided  dec_strike         strike:44,268
+strike.reinforce                   setting   undecided  dec_strike         squad:128
+strike.arrive_wait                 setting   undecided  dec_strike         strike:267
+strike.hold_max                    setting   undecided  dec_strike         strike:284,286
+strike.retry_gap                   setting   undecided  dec_strike         strike:306
+strike.home_keep                   setting   undecided  dec_strike         core_unit:801,820; strike:185,188,211
+strike.reburst_shots               setting   undecided  dec_strike         strike:296
+gate.reserve                       setting   switch     dec_strike         core_unit:802; homestate:34; strike:175
+gate.flow                          setting   switch     dec_strike         homestate:34; strike:142
+gate.reserve2                      setting   default    dec_strike         homestate:111; strike:174
+gate.recall                        setting   switch     dec_strike         strike:113
+gate.clock                         setting   switch     dec_strike         core_unit:363; strike:152
+gate.ahead                         setting   switch     dec_strike         builder:117; core_unit:108; strike:119
+salvo.first4                       setting   switch     dec_strike         strike:260,272,277
+salvo.reserve                      setting   switch     dec_strike         core_unit:730,819
+strike.ring_min                    setting   default    dec_squad          squad:70
+strike.ring_max                    setting   default    dec_squad          squad:71,193
+strike.avoid_spike                 setting   default    dec_squad          squad:82
+strike.rally_dist                  setting   undecided  dec_squad          squad:53,112; strike:101
+strike.hold_fire                   setting   default    dec_turret_fire    strike:287; turret:116
+turret.hold                        setting   default    dec_turret_fire    turret:59
+defense.threat_r2                  setting   undecided  dec_turret_answer  core_unit:386
+defense.alarm_r2                   setting   undecided  dec_turret_answer  core_unit:533
+defense.alarm_hold                 setting   undecided  dec_turret_answer  core_unit:361,365,379,534
+defense.anti_turret                setting   undecided  dec_turret_answer  defend:143
+defense.turret_r2                  setting   undecided  dec_turret_answer  defend:44
+defense.ammo_reserve               setting   undecided  dec_turret_answer  defend:172
+defense.max_gunners                setting   undecided  dec_turret_answer  defend:172
+defense.retire_gunner              setting   undecided  dec_turret_answer  -
+turret.verify                      setting   switch     dec_turret_answer  defend:155
+defense.heal                       setting   default    dec_core_heal      builder:1135; core_unit:786
+defense.heal_radius                setting   undecided  dec_core_heal      builder:1143; defend:152
+c3.narrow                          setting   switch     act_move           builder:1431; core_unit:842
+c3.age                             setting   undecided  act_move           builder:705,719,1434
+defense.spike_cost                 setting   undecided  act_move           builder:1473; defend:108
+defense.turret_line_cost           setting   undecided  act_move           builder:1473
+mines.detect                       setting   default    act_build          builder:309,1028
+mines.clear                        setting   default    act_build          builder:325,1033
+mines.lay_home                     setting   switch     act_build          -
+mines.lay_lane                     setting   switch     act_build          -
+spike.home_clear                   setting   switch     dec_spike_home     spikes:82; turret:43
+spike.home_r                       setting   undecided  dec_spike_home     spikes:124
+spike.reach                        setting   undecided  dec_spike_home     spikes:122
+spike.reserve                      setting   undecided  dec_spike_home     spikes:145,176
+spike.guard_rounds                 setting   undecided  dec_spike_home     spikes:94
+spike.forward                      setting   switch     dec_spike_forward  spikes:171
+spike.forward_min                  setting   undecided  dec_spike_forward  spikes:209,214
+spike.forward_per_builder          setting   undecided  dec_spike_forward  spikes:173
+spike.forward_gap                  setting   undecided  dec_spike_forward  spikes:231
+spike.forward_nums                 setting   undecided  dec_spike_forward  spikes:171
+raid.dry                           setting   switch     dec_raid           builder:105; core_unit:96,363
+raid.keep                          setting   switch     dec_raid           spikes:309,398
+sweep.on                           setting   undecided  dec_sweep          builder:1306
+sweep.min_ti                       setting   undecided  dec_sweep          builder:1306
+eco_mode.script                    setting   default    book               core_unit:112
+eco.v4_script_only                 setting   default    book               builder:518; core_unit:901
+eco.stale                          setting   default    book               builder:447
+eco.yield                          setting   default    book               builder:477
+eco.conv_first                     setting   default    book               builder:970
+eco.stand                          setting   default    book               builder:998
+eco.end_tb                         setting   default    book               builder:1224
+eco.step_off                       setting   default    book               builder:1544
+eco.generic_keep_ti                setting   undecided  book               core_unit:902
+eco.generic_start_slack            setting   undecided  book               core_unit:903
+DL_CAP_METHOD                      constant  undecided  run                run_dlog:37,51
+DL_CAP_UNIT                        constant  undecided  run                run_dlog:40,48
+DL_CAP_IND                         constant  undecided  run                run_dlog:57
+DL_COLOURS                         constant  default    run                run_dlog:59
+MAX_HP                             constant  default    world_rules        answer:26,30
+GUN_DMG                            constant  default    world_rules        answer:26
+SPIKE_DMG                          constant  default    world_rules        answer:30
+SPIKE_RELOAD                       constant  default    world_rules        answer:30
+MAX_SPIKES                         constant  default    world_rules        defend:359,460,493,544
+HEALERS_NO_GUN                     constant  default    world_rules        defend:452
+D4                                 constant  default    world_rules        answer:41
+D8                                 constant  default    world_rules        squad:85
+HEAL_HP                            constant  default    world_rules        homestate:44,339; linedef:390,395,586
+HIT_DMG                            constant  default    world_rules        homestate:44,51,224,333; linedef:286
+FLOW_WINDOW                        constant  default    world_rules        homestate:315,353; linedef:219,306
+CORE_VIS_R2                        constant  default    world_rules        homestate:147; linedef:61
+STACK                              constant  default    world_rules        homestate:318,319
+LINE                               constant  default    world_rules        homestate:248,256,300
+LINEK                              constant  default    world_rules        linedef:118,268,363,373
+CHAIN                              constant  default    world_rules        spikes:193,213,252,271
+STORE_LAG                          constant  default    world_rules        linedef:173
+BUILDER_SCALE_TI                   constant  default    world_rules        core_unit:824
+HARV_OUT                           constant  default    world_rules        strike:62,63
+PRIO                               constant  undecided  world_rules        turret:23
+
+keys read by more than one module (owner-rule cases for step 3): 38
+  cpu.soft_us debug.report debug.log debug.defx econ.voltium claim.contest posture.split chain.avoid home.sense line.heal line.rebuild line.duel line.duel2 line.duel3 ring.hold ring.hold2 ring.corners strike.guns strike.depart_volt strike.home_keep gate.reserve gate.flow gate.reserve2 gate.clock gate.ahead strike.rally_dist strike.hold_fire defense.heal defense.heal_radius c3.narrow defense.spike_cost spike.home_clear raid.dry eco.v4_script_only HEAL_HP HIT_DMG FLOW_WINDOW CORE_VIS_R2
+keys read by no module (unused, or read in a form this scan does not see): 8
+  open.launcher open.home_spikes econ.ti_harvesters_early econ.ti_harvesters_max econ.expand_after_strike defense.retire_gunner mines.lay_home mines.lay_lane
+whole sections handed on unread (their keys are read elsewhere): none
+keys read that params does not define: none
+accessor functions (a setting read by a parameter): v4eco -> eco[arg 0]

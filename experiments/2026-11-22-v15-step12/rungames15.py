@@ -51,7 +51,17 @@ def one(spec):
     except Exception:
         row["res"] = None
         row["stdout_tail"] = p.stdout[-500:]
-    row["stderr_tb"] = [ln[:200] for ln in p.stderr.splitlines() if "Traceback" in ln or "Error" in ln][:5]
+    row["stderr_tb"] = [ln[:200] for ln in p.stderr.splitlines() if "Traceback" in ln][:5]
+    last = {}
+    for ln in p.stderr.splitlines():          # V3 report lines (entries with debug.report): caught exceptions per unit
+        if ln.startswith("V3 "):
+            try:
+                d = json.loads(ln[3:])
+                last[(d["team"], d["id"])] = d
+            except Exception:
+                pass
+    row["caught_errors"] = {t: sum(d["errors"] for (tt, _), d in last.items() if tt == t) for t in "AB"}
+    row["report_units"] = {t: sum(1 for (tt, _) in last if tt == t) for t in "AB"}
     if os.path.exists(rp):
         out = decode.decode(rp)
         res = out["result"]

@@ -1,0 +1,95 @@
+{
+ "date": "2026-11-22",
+ "what": "v15 steps 1-2 (docs/architecture-v15.md 12 items 1-2): params.py + as_cfg + named sets, decision log (run_dlog), params_lint, dl_decode, upload_lint R-CPU-02",
+ "params_eq": {
+  "entries": 15,
+  "same": 15,
+  "keys": 128,
+  "sections": 28,
+  "constants": 24,
+  "module_constants_same": "20/20"
+ },
+ "identity": {
+  "settings": "cpu.soft_us 0 and 10^9 in both bots, --tle 0",
+  "entries": [
+   "SHIP3 base",
+   "arm A + MARK",
+   "arm C + MARK"
+  ],
+  "opponents": [
+   "bots/v4d/main.py",
+   "bots/_probe/spike_raider.py",
+   "bots/_probe/siege_drain.py",
+   "bots/_probe/early_sentinel.py"
+  ],
+  "maps": [
+   "senja",
+   "fano",
+   "dovre",
+   "hallands",
+   "tjorn",
+   "heimaey",
+   "oresund",
+   "bank/b10_rot_30x20",
+   "bank/b48_rot_20x14_isl",
+   "bank/b233_mx_26x26_isl"
+  ],
+  "seeds": [
+   1
+  ],
+  "seats": [
+   "A",
+   "B"
+  ],
+  "games": 960,
+  "pairs": 480,
+  "same": 480,
+  "failed_runs": 0,
+  "timed_out_turns": 0,
+  "decision_log": {
+   "pairs": 320,
+   "sw_eq_dl": 320,
+   "dl_lines": 1753,
+   "capped": 0,
+   "dots": 1753,
+   "dots_matched": 1753
+  }
+ },
+ "dots_in_local_replay": true,
+ "dots_in_server_replay": "unverified",
+ "oresund_script_path": {
+  "check_script": 1,
+  "sched_spawn": 1000,
+  "sched_turn": 998
+ },
+ "safety": {
+  "games": 42,
+  "tle": "10",
+  "failed_runs": 0,
+  "timed_out_turns": 0,
+  "caught_exceptions": 0,
+  "max_unit_turn_us": 2440
+ },
+ "upload_lint": {
+  "bots/v15": 0,
+  "bots/v14": 0,
+  "rcpu02_fixture": "4/4 caught"
+ },
+ "params_lint": {
+  "settings": 128,
+  "constants": 24,
+  "multi_reader_keys": 38,
+  "unread_keys": [
+   "open.launcher",
+   "open.home_spikes",
+   "econ.ti_harvesters_early",
+   "econ.ti_harvesters_max",
+   "econ.expand_after_strike",
+   "defense.retire_gunner",
+   "mines.lay_home",
+   "mines.lay_lane"
+  ]
+ },
+ "refused_maps": "sealed (sognefjord, aland, andoya, gotland, varanger) and verdict (lofoten, samso, inari) by rungames15.py, no override",
+ "replays": "outside the repo (scratch florent/v15s12/)"
+}
