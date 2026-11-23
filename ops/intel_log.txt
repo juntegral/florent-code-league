@@ -93,3 +93,66 @@
 2026-11-23T06:26:39Z process_losses process_losses: processed=42 decode_mismatch=0 download_failed=0 error=0 ok=38 refused_scoring_map=0 skipped_holdout=4 still_pending=0 gaps_opened=7 gaps_updated=20 active_version=12
 2026-11-23T12:26:24Z intel: new_matches=18 downloaded=40 decoded=40 skipped_scored_games=21 skipped_holdout_games=6 failures=0 new_losses=46 replay_cap_hit calls=75 secs=213
 2026-11-23T12:27:26Z process_losses process_losses: processed=46 decode_mismatch=0 download_failed=0 error=0 ok=37 refused_scoring_map=0 skipped_holdout=9 still_pending=0 gaps_opened=6 gaps_updated=29 active_version=12
+2026-11-23T18:22:13Z FAIL match list --team 58d68446-8985-42f0-bf52-362e697f0fbb --limit 100 --json -> EXIT 1 Error: True
+2026-11-23T18:22:16Z FAIL match list --team 8b5932b1-007f-483e-94e8-a2692f4b8207 --limit 20 --json -> EXIT 1 Error: True
+2026-11-23T18:22:17Z FAIL match list --team 4691bd56-45c2-460c-a5a5-eb7563c594cb --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:19Z FAIL match list --team 0bf8b248-8275-47c7-a4c3-4dd62ce8e93e --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:20Z FAIL match list --team 383aecea-aeb7-4b81-9296-40ffb22eecf6 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:22Z FAIL match list --team 9810ba35-66a9-4af3-9a2f-06651aef4109 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:26Z FAIL match list --team 3a7b78b8-5d79-4e55-94a3-7732fcaa4105 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:27Z FAIL match list --team 78b72cb2-22c7-4e17-bd36-2883eb5a8524 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:30Z FAIL match list --team a8b7d8f3-2052-4769-adfa-e600599bbd94 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:31Z FAIL match list --team c7571c87-f960-4c88-a13d-14340bb3200f --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:33Z FAIL match list --team 03ab46df-7058-49ec-a9f5-592f86e9a95a --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:37Z FAIL match list --team ec75a887-7dce-489f-8794-bcfa70636fb5 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:38Z FAIL match list --team 00191498-aa36-4f5a-aafb-e432e57607e8 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:22:42Z FAIL match info 83b154bd-c885-4049-aa1a-51efd84c6288 --json -> EXIT 1 Error: True
+2026-11-23T18:22:43Z FAIL match info cac3bb2c-52e0-4907-bbce-7dd3c7f1e935 --json -> EXIT 1 Error: True
+2026-11-23T18:22:46Z FAIL match replay 85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5 --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:22:48Z FAIL match replay 85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5 --game 2 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5_game_2.replay26 -> EXIT 1 Error: True
+2026-11-23T18:22:50Z FAIL match replay 85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5 --game 4 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5_game_4.replay26 -> EXIT 1 Error: True
+2026-11-23T18:22:52Z FAIL match replay 85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5 --game 7 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/85b0ed2f-b5f7-49b7-804a-78efa7c3d1d5_game_7.replay26 -> EXIT 1 Error: True
+2026-11-23T18:22:53Z FAIL match info fbaa9ae2-b8d6-45b4-bd0a-8a9e2ee4e6b3 --json -> EXIT 1 Error: True
+2026-11-23T18:22:57Z FAIL match replay 52b48aff-83fe-4e92-8aee-760ddb29b336 --game 3 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/52b48aff-83fe-4e92-8aee-760ddb29b336_game_3.replay26 -> EXIT 1 Error: True
+2026-11-23T18:22:59Z FAIL match replay 52b48aff-83fe-4e92-8aee-760ddb29b336 --game 4 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/52b48aff-83fe-4e92-8aee-760ddb29b336_game_4.replay26 -> EXIT 1 Error: True
+2026-11-23T18:23:00Z FAIL match replay 52b48aff-83fe-4e92-8aee-760ddb29b336 --game 5 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/52b48aff-83fe-4e92-8aee-760ddb29b336_game_5.replay26 -> EXIT 1 Error: True
+2026-11-23T18:23:02Z FAIL match replay 52b48aff-83fe-4e92-8aee-760ddb29b336 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/52b48aff-83fe-4e92-8aee-760ddb29b336_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:23:03Z FAIL match info ebd2d6bd-1aa2-4ade-a505-7ea15dcbca08 --json -> EXIT 1 Error: True
+2026-11-23T18:23:05Z FAIL match info bf9a6d71-acbc-45cd-a917-363f7c49779a --json -> EXIT 1 Error: True
+2026-11-23T18:23:08Z FAIL match replay e85c1062-eafb-43e3-915d-7915e6e6d13d --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/e85c1062-eafb-43e3-915d-7915e6e6d13d_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:23:10Z FAIL match replay e85c1062-eafb-43e3-915d-7915e6e6d13d --game 2 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/e85c1062-eafb-43e3-915d-7915e6e6d13d_game_2.replay26 -> EXIT 1 Error: True
+2026-11-23T18:23:22Z FAIL match replay e85c1062-eafb-43e3-915d-7915e6e6d13d --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/e85c1062-eafb-43e3-915d-7915e6e6d13d_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:10Z FAIL match replay bf762cd0-3de4-4f16-b9e8-9ad2ad675214 --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/bf762cd0-3de4-4f16-b9e8-9ad2ad675214_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:12Z FAIL match replay bf762cd0-3de4-4f16-b9e8-9ad2ad675214 --game 3 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/bf762cd0-3de4-4f16-b9e8-9ad2ad675214_game_3.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:27Z FAIL match replay 4a2efd1a-aa03-4d3a-916e-4a960600d588 --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/4a2efd1a-aa03-4d3a-916e-4a960600d588_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:29Z FAIL match replay 4a2efd1a-aa03-4d3a-916e-4a960600d588 --game 2 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/4a2efd1a-aa03-4d3a-916e-4a960600d588_game_2.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:31Z FAIL match replay 4a2efd1a-aa03-4d3a-916e-4a960600d588 --game 3 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/4a2efd1a-aa03-4d3a-916e-4a960600d588_game_3.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:37Z FAIL match replay 4a2efd1a-aa03-4d3a-916e-4a960600d588 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/4a2efd1a-aa03-4d3a-916e-4a960600d588_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:24:43Z FAIL match replay bb446a20-6c0f-4b54-9686-ab5010e44ba4 --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/bb446a20-6c0f-4b54-9686-ab5010e44ba4_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:06Z FAIL match replay 1bf03a63-ddef-424a-99a3-a5d8bcaff007 --game 2 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/1bf03a63-ddef-424a-99a3-a5d8bcaff007_game_2.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:08Z FAIL match replay 1bf03a63-ddef-424a-99a3-a5d8bcaff007 --game 5 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/1bf03a63-ddef-424a-99a3-a5d8bcaff007_game_5.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:09Z FAIL match replay 1bf03a63-ddef-424a-99a3-a5d8bcaff007 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/1bf03a63-ddef-424a-99a3-a5d8bcaff007_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:11Z FAIL match replay 1bf03a63-ddef-424a-99a3-a5d8bcaff007 --game 7 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/1bf03a63-ddef-424a-99a3-a5d8bcaff007_game_7.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:14Z FAIL match replay 93981c27-78dc-46b3-ad81-422fa7823038 --game 2 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/93981c27-78dc-46b3-ad81-422fa7823038_game_2.replay26 -> EXIT 1 Error: True
+2026-11-23T18:25:46Z intel: new_matches=0 downloaded=33 decoded=33 skipped_scored_games=31 skipped_holdout_games=4 failures=41 new_losses=0 calls=91 secs=215
+2026-11-23T18:25:46Z process_losses process_losses: processed=0 decode_mismatch=0 download_failed=0 error=0 ok=0 refused_scoring_map=0 skipped_holdout=0 still_pending=0 gaps_opened=0 gaps_updated=0 active_version=12
+2026-11-23T18:26:20Z FAIL match info 11798072-a0eb-49d0-bedc-b7901ca453e0 --json -> EXIT 1 Error: True
+2026-11-23T18:26:21Z FAIL match info c2f2a1b1-49ad-469d-a68c-66bffc1dcda9 --json -> EXIT 1 Error: True
+2026-11-23T18:26:23Z FAIL match info 4f9227f3-afaa-4ad8-8cbd-f0dc40ed067e --json -> EXIT 1 Error: True
+2026-11-23T18:26:25Z FAIL match info 2da95289-16d9-4647-b2ae-9d649bd85b20 --json -> EXIT 1 Error: True
+2026-11-23T18:26:26Z FAIL match info 7c174d92-3984-4d7c-93fb-2fafa6a6b5bc --json -> EXIT 1 Error: True
+2026-11-23T18:26:28Z FAIL match info 66cb99a5-7e27-40cd-b1da-9c101e323463 --json -> EXIT 1 Error: True
+2026-11-23T18:26:42Z FAIL match list --team 4691bd56-45c2-460c-a5a5-eb7563c594cb --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:26:44Z FAIL match list --team 0bf8b248-8275-47c7-a4c3-4dd62ce8e93e --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:26:55Z FAIL match list --team 78b72cb2-22c7-4e17-bd36-2883eb5a8524 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:27:05Z FAIL match list --team 47803c19-e264-4492-bd62-fbdd58cfd7e6 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:27:06Z FAIL match list --team f3362833-2d7a-4636-9a3c-e4f10fcebdc1 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:27:10Z FAIL match list --team d1898db4-121b-485d-8799-d0fa87252db1 --limit 6 --json -> EXIT 1 Error: True
+2026-11-23T18:27:12Z FAIL match replay 5a869f77-2d42-4e0d-b065-a78973a867d6 --game 1 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/5a869f77-2d42-4e0d-b065-a78973a867d6_game_1.replay26 -> EXIT 1 Error: True
+2026-11-23T18:27:16Z FAIL match replay 96a5c597-bbbe-4c1e-aed3-483490be7e87 --game 3 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/96a5c597-bbbe-4c1e-aed3-483490be7e87_game_3.replay26 -> EXIT 1 Error: True
+2026-11-23T18:29:27Z FAIL match replay 11798072-a0eb-49d0-bedc-b7901ca453e0 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/11798072-a0eb-49d0-bedc-b7901ca453e0_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:29:45Z intel: new_matches=12 downloaded=40 decoded=40 skipped_scored_games=38 skipped_holdout_games=13 failures=15 new_losses=30 replay_cap_hit calls=85 secs=220
+2026-11-23T18:29:52Z process_losses FAIL match replay af0ace0e-1545-4749-bc90-507be5c00bb0 --game 4 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/af0ace0e-1545-4749-bc90-507be5c00bb0_game_4.replay26 -> EXIT 1 Error: True
+2026-11-23T18:29:55Z process_losses FAIL match replay af0ace0e-1545-4749-bc90-507be5c00bb0 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/af0ace0e-1545-4749-bc90-507be5c00bb0_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:29:56Z process_losses FAIL match replay 5967ac6a-9eed-4132-b9dd-5406632f4b75 --game 6 --output /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/replays/5967ac6a-9eed-4132-b9dd-5406632f4b75_game_6.replay26 -> EXIT 1 Error: True
+2026-11-23T18:30:13Z process_losses process_losses: processed=30 decode_mismatch=0 download_failed=3 error=0 ok=20 refused_scoring_map=0 skipped_holdout=7 still_pending=3 gaps_opened=3 gaps_updated=23 active_version=12
