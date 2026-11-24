@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-23T18:25:46Z",
+ "last_updated": "2026-11-24T06:25:25Z",
  "team_id": "383aecea-aeb7-4b81-9296-40ffb22eecf6",
  "team_name": "TF",
  "versions": {
@@ -2776,6 +2776,7 @@
     }
    },
    "match_ids": [
+    "4ae1bcc8-66fe-409b-9c34-b04972731d2c",
     "bf762cd0-3de4-4f16-b9e8-9ad2ad675214",
     "dd7d4a0c-6581-4853-8e8b-7956a600e809"
    ],
@@ -2905,9 +2906,27 @@
     }
    },
    "vs_us": {
-    "matches": {},
-    "n_matches": 0,
-    "we_lost": 0,
+    "matches": {
+     "4ae1bcc8-66fe-409b-9c34-b04972731d2c": {
+      "completed_at": "2026-11-24T03:00:00.688Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "hallands",
+       "andoya",
+       "lofoten",
+       "inari",
+       "samso",
+       "heimaey"
+      ],
+      "our_version": 12,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
     "we_won": 0
    }
   },

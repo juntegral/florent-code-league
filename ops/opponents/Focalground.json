@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-24T00:25:51Z",
+ "last_updated": "2026-11-24T06:25:25Z",
  "team_id": "00191498-aa36-4f5a-aafb-e432e57607e8",
  "team_name": "Focalground",
  "versions": {
@@ -217,6 +217,42 @@
      },
      "seat": "B",
      "seed": 1525813527,
+     "vs_us": true,
+     "win_condition": "titanium_collected",
+     "won": true
+    },
+    "594e1f6e-7c26-468a-99c2-7c01a6a094dd_7": {
+     "completed_at": "2026-11-24T04:21:36.091Z",
+     "features_file": "ops/features/594e1f6e-7c26-468a-99c2-7c01a6a094dd_7.json",
+     "game": 7,
+     "kind": "ladder",
+     "map": "lofoten",
+     "match_id": "594e1f6e-7c26-468a-99c2-7c01a6a094dd",
+     "scalars": {
+      "ammo_max": 0,
+      "builders_max": 5,
+      "collected_at_250": 2300,
+      "collected_final": 16950,
+      "core_hp_min": 500,
+      "first_attack_round": 57,
+      "first_build_round": 1,
+      "first_harvester_round": 8,
+      "first_turret_dist_own_core": 2.8,
+      "first_turret_kind": "spike",
+      "first_turret_round": 6,
+      "harvesters_at_100": 3,
+      "harvesters_at_250": 5,
+      "harvesters_max": 5,
+      "launchers_built": 0,
+      "map": "lofoten",
+      "mines_built": 0,
+      "rounds": 1000,
+      "turrets_built": 14,
+      "voltium_collected": 280,
+      "win_condition": "titanium_collected"
+     },
+     "seat": "A",
+     "seed": 1458177829,
      "vs_us": true,
      "win_condition": "titanium_collected",
      "won": true
@@ -1485,6 +1521,7 @@
    "match_ids": [
     "30d6e7a2-32c4-4d2d-80df-44ea40a697d4",
     "4f7ea0e6-ee0f-42d5-8f0a-07694da02251",
+    "594e1f6e-7c26-468a-99c2-7c01a6a094dd",
     "5a869f77-2d42-4e0d-b065-a78973a867d6",
     "938a40ad-5ef0-4148-887b-93b4c567f808",
     "94a0c5fc-1bed-433c-9bfe-5e9e37dffee8",
@@ -1498,90 +1535,90 @@
    "summary": {
     "ammo_max": {
      "max": 8,
-     "median": 0,
+     "median": 0.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "builders_max": {
      "max": 8,
-     "median": 5,
+     "median": 5.0,
      "min": 5,
-     "n": 41
+     "n": 42
     },
     "collected_at_250": {
      "max": 7000,
-     "median": 2020,
+     "median": 2065.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "collected_final": {
      "max": 57570,
-     "median": 13330,
+     "median": 13365.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "core_hp_min": {
      "max": 500,
-     "median": 500,
+     "median": 500.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "first_attack_round": {
      "max": 142,
-     "median": 56,
+     "median": 56.5,
      "min": 11,
-     "n": 33
+     "n": 34
     },
     "first_build_round": {
      "max": 5,
-     "median": 1,
+     "median": 1.0,
      "min": 1,
-     "n": 41
+     "n": 42
     },
     "first_harvester_round": {
      "max": 100,
-     "median": 10.5,
+     "median": 10,
      "min": 1,
-     "n": 40
+     "n": 41
     },
     "first_turret_dist_own_core": {
      "max": 2.8,
      "median": 2.8,
      "min": 1.4,
-     "n": 41
+     "n": 42
     },
     "first_turret_kind_counts": {
-     "spike": 41
+     "spike": 42
     },
     "first_turret_round": {
      "max": 12,
-     "median": 6,
+     "median": 6.0,
      "min": 4,
-     "n": 41
+     "n": 42
     },
     "harvesters_at_100": {
      "max": 11,
-     "median": 3,
+     "median": 3.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "harvesters_at_250": {
      "max": 34,
-     "median": 5,
+     "median": 5.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "harvesters_max": {
      "max": 34,
-     "median": 8,
+     "median": 8.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "launchers_built": {
      "max": 4,
-     "median": 0,
+     "median": 0.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "map_counts": {
      "dovre": 4,
@@ -1589,7 +1626,7 @@
      "hallands": 4,
      "heimaey": 4,
      "inari": 4,
-     "lofoten": 4,
+     "lofoten": 5,
      "oresund": 4,
      "samso": 3,
      "senja": 3,
@@ -1597,32 +1634,32 @@
     },
     "mines_built": {
      "max": 0,
-     "median": 0,
+     "median": 0.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
-    "n_games": 41,
+    "n_games": 42,
     "rounds": {
      "max": 1000,
-     "median": 1000,
+     "median": 1000.0,
      "min": 85,
-     "n": 41
+     "n": 42
     },
     "turrets_built": {
      "max": 46,
-     "median": 16,
+     "median": 15.0,
      "min": 1,
-     "n": 41
+     "n": 42
     },
     "voltium_collected": {
      "max": 280,
-     "median": 0,
+     "median": 0.0,
      "min": 0,
-     "n": 41
+     "n": 42
     },
     "win_condition_counts": {
      "core_destroyed": 12,
-     "titanium_collected": 29
+     "titanium_collected": 30
     }
    },
    "vs_us": {
@@ -1640,6 +1677,20 @@
       "our_version": 12,
       "score_opp": 5,
       "score_us": 2,
+      "we_won": false
+     },
+     "594e1f6e-7c26-468a-99c2-7c01a6a094dd": {
+      "completed_at": "2026-11-24T04:21:36.091Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "hallands",
+       "aland",
+       "gotland",
+       "lofoten"
+      ],
+      "our_version": 12,
+      "score_opp": 4,
+      "score_us": 3,
       "we_won": false
      },
      "5a869f77-2d42-4e0d-b065-a78973a867d6": {
@@ -1750,8 +1801,8 @@
       "we_won": false
      }
     },
-    "n_matches": 9,
-    "we_lost": 4,
+    "n_matches": 10,
+    "we_lost": 5,
     "we_won": 5
    }
   }
