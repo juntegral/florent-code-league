@@ -1,0 +1,10 @@
+{"date": "2026-11-25", "what": "build fixes of C1 line.hold and B1 chain.ring (docs/verdict-arg8.md 5), switches still off in SHIP3D",
+ "base_commit": "bf3ece8", "design_note": "docs/build-c1b1-2026-11-25.md",
+ "off_identity": {"pairs": 48, "same": 48},
+ "hold_misfires": {"before": {"takes": 43, "chk1": 0, "chk2": 0, "chk3_no": 9, "chk4": 1, "keeps_after_H_gone": 4},
+                   "after": {"takes": 33, "chk1": 0, "chk2": 0, "chk3_no": 1, "chk4": 0, "keeps_after_H_gone": 0}},
+ "ring_misfires": {"before": {"fires": 14, "chk1_not_team_first_plan": 5, "chk2": 0, "chk3": 5, "chk4": 0, "refires": 5},
+                   "after": {"fires": 5, "chk1_not_team_first_plan": 0, "chk2": 0, "chk3": 0, "chk4": 0, "refires": 0, "ring_complete_round": 7}},
+ "cpu_max_us": {"hold": {"base": 1661, "old_arm": 1921, "fixed_arm": 1602}, "ring": {"base": 1669, "old_arm": 2418, "fixed_arm": 1794}, "timed_out_turns": 0},
+ "lint": {"params_lint_owners": 0, "upload_lint_hold": 0, "upload_lint_ring": 0}, "tests": "loop/tests 95 OK; tools/replay 6 files OK",
+ "server_actions": "none", "failed_commands": 0}

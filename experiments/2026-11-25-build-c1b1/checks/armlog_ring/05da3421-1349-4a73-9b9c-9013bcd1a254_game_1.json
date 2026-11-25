@@ -1,0 +1,278 @@
+{
+ "fires": [
+  {
+   "r": 17,
+   "unit": "b1@2",
+   "uid": 872735577,
+   "ore": [
+    23,
+    1
+   ],
+   "chk1_is_first_titanium_plan_ore": false,
+   "chk1_is_first_titanium_harvester_tile": false,
+   "chk1_is_first_titanium_plan_of_this_builder": false,
+   "first_titanium_plan_of_this_builder": [
+    2,
+    [
+     22,
+     1
+    ]
+   ],
+   "refire": false,
+   "harvester_life_on_O": [
+    [
+     25,
+     56,
+     98031,
+     "damage; spike shot by B"
+    ]
+   ],
+   "chk2_enemy_spike_adjacent_true": [
+    0,
+    0
+   ],
+   "chk2_known_approx": 0,
+   "plan_barrier_jobs": [
+    [
+     23,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     24,
+     2
+    ]
+   ],
+   "plan_jobs": 6,
+   "plan_conveyor_tiles": [
+    [
+     23,
+     2
+    ]
+   ],
+   "barriers_built_in_60": {
+    "23,0": 39,
+    "22,0": 52,
+    "24,0": 63,
+    "24,2": 66
+   },
+   "k_planned": 4,
+   "k_built_in_60": 4,
+   "unbuilt_tiles_occupant_at_window_end": {},
+   "ring_complete_round": 66,
+   "builder_dead_round_in_window": null,
+   "builder_hp_loss_rounds": [
+    41,
+    56
+   ],
+   "game_ended_before_window_end": false,
+   "chk3_ring_all_built_60": true,
+   "chk3_exempt_builder_lost_or_attacked": true,
+   "chk3_planned_tiles_still_free_at_window_end": [],
+   "chk3_barriers_all_built_by_us": true,
+   "chk3_misfire": false,
+   "free_ring_tiles_at_window_end": [
+    [
+     22,
+     2
+    ],
+    [
+     23,
+     2
+    ]
+   ],
+   "chk4_min_region_size_cap60": 60,
+   "chk4_trapped_rounds": [],
+   "chk4_trapped": false,
+   "r3_first_enemy_near": {
+    "builder_cheb2": 38,
+    "builder_cheb1": 185,
+    "spike_cheb2": 40,
+    "spike_cheb1": 47
+   },
+   "r3_free_ring_tiles_then": {
+    "builder_cheb2": [
+     [
+      22,
+      0
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "spike_cheb2": [
+     [
+      22,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "spike_cheb1": [
+     [
+      22,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "builder_cheb1": [
+     [
+      22,
+      2
+     ],
+     [
+      23,
+      2
+     ]
+    ]
+   },
+   "ring_barriers_lost": []
+  }
+ ],
+ "first_ti_plan": {
+  "round": 2,
+  "uid": 872735577,
+  "ore": [
+   22,
+   1
+  ]
+ },
+ "first_ti_harvester": {
+  "round": 13,
+  "tile": [
+   22,
+   1
+  ]
+ },
+ "result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "resign_message": null,
+  "turns": 195,
+  "a_titanium": 6,
+  "a_titanium_collected": 140,
+  "a_units": 6,
+  "a_buildings": 10,
+  "b_titanium": 41,
+  "b_titanium_collected": 2750,
+  "b_units": 10,
+  "b_buildings": 107,
+  "tle_turns": {
+   "A": 0,
+   "B": 0
+  },
+  "max_exec_us": {
+   "A": 1019,
+   "B": 189
+  },
+  "slow_turns_5ms": {
+   "A": 0,
+   "B": 0
+  },
+  "built": {
+   "A": {
+    "core": 1,
+    "builder_bot": 4,
+    "conveyor": 50,
+    "harvester": 6,
+    "gunner": 4,
+    "spike": 4,
+    "barrier": 4
+   },
+   "B": {
+    "core": 1,
+    "builder_bot": 7,
+    "conveyor": 65,
+    "harvester": 14,
+    "spike": 16,
+    "mine": 14,
+    "barrier": 25,
+    "gunner": 1,
+    "sentinel": 3
+   }
+  },
+  "lost": {
+   "A": {
+    "conveyor": 44,
+    "harvester": 6,
+    "gunner": 3,
+    "spike": 2,
+    "builder_bot": 1,
+    "core": 1
+   },
+   "B": {
+    "mine": 3,
+    "spike": 16,
+    "barrier": 9,
+    "gunner": 1
+   }
+  },
+  "communication_last": {
+   "A": [
+    4089589970,
+    305307648,
+    138411667,
+    3,
+    3904590029,
+    3927370263,
+    3907512793,
+    3910986011,
+    3922782621,
+    3904563614,
+    3922847903,
+    1536,
+    2957115855,
+    2957231256,
+    0,
+    0
+   ],
+   "B": [
+    7,
+    115711,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    1173,
+    1177,
+    0,
+    1,
+    3,
+    285212672,
+    15270144,
+    1,
+    0
+   ]
+  }
+ }
+}

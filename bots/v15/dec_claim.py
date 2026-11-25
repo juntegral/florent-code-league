@@ -28,10 +28,12 @@ Builder side (b = the Builder):
                            harvester's titanium before the departure stock)"""
 import sys
 
+from fcode import Position
+
 import comms
 import dec_strike
 import world_threat
-from mapmem import K_CONV, K_HARV, K_CORE, K_SPLIT
+from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_SPLIT
 from nav import chain_bfs, chain_risk, walk_bfs
 from run_dlog import dl
 
@@ -760,8 +762,11 @@ def plan(b, ct, t, r):
 def ring_first_ok(b, O):
     """chain.ring: O is my team's first titanium harvester as far as my map and the board show (E4: "the ring step on
     the first titanium harvester only", docs/hypotheses-2026-11-25.md E4 item 3): no titanium harvester of mine stands
-    on another tile of my map, and no other titanium ore is claimed on the board by a teammate. Asked at each plan, the
-    same rule for every builder.
+    on another tile of my map, and no titanium ore claimed on the board by a teammate comes before O in the core's
+    board order among titanium ores (key0: the distance to my core, then the tile; claims made in the same rounds, as
+    senja r2-r3, agree on one). Asked at each plan, the same rule for every builder. The terrain is my map's: the
+    board's kind bit is not sent on maps of at most 2048 tiles (comms.pack_entry with board_per_slot 2: every entry
+    reads kind 0, Voltium too), so the rule before took the board's first entry of any kind.
     Build fix 2026-11-25 (docs/build-c1b1-2026-11-25.md B1 ①): the rule before read "the board's first titanium entry
     at my first plan" once per builder, and the board's order moves (claimed first, then open, then closed), so builders
     of one game held different ores (Erebus dovre: builder 1 (5, 1), builder 2 (11, 1)) and on senja the ring went to
@@ -772,8 +777,14 @@ def ring_first_ok(b, O):
     if any(h != O and mem.env[h] == 3 for h in mem.harv):
         return False
     oxy = (O % W, O // W)
-    return not any(kind == 0 and st == comms.ST_CLAIMED and (x, y) != oxy and asg != b.num
-                   for x, y, kind, st, asg in b.board)
+    me = (b.dist_core(O), O)
+    for x, y, kind, st, asg in b.board:
+        i = y * W + x
+        if st == comms.ST_CLAIMED and (x, y) != oxy and asg != b.num and mem.env[i] in (0, 3) and \
+                (b.dist_core(i), i) < me:
+            return False        # a teammate's titanium claim (my map's terrain; unknown counted as titanium) comes first
+                                # in the core's board order (key0: the distance to my core; ties by tile)
+    return True
 
 
 def ring_step(b, ct, t, O):
@@ -809,6 +820,9 @@ def ring_step(b, ct, t, O):
             t["jobs"].extend(("b", v) for v in t["ring_tiles"]
                              if v not in planned and v not in drop and mem.bkind[v] == 0)
         return
+    if mem.env[O] == 0:
+        t["ring_later"] = True  # not seen yet (build fix 2026-11-25: senja's first titanium plan (22, 1) at r2 was
+        return                  # unseen): decided when I see it (ring_seen), the board cannot tell its kind
     if mem.env[O] != 3:
         return
     if not ring_first_ok(b, O):
@@ -870,6 +884,14 @@ def ring_step(b, ct, t, O):
     dl(b.cfg, ct, "chain.plan", "ring", "barrier", (ox, oy), b)
 
 
+def ring_seen(b, ct, t, O):
+    """chain.ring: the ring step of a plan made before I saw the ore (ring_step set ring_later), once my map knows its
+    terrain (Builder.do_task, every turn of the task until then)."""
+    if t.get("ring_later") and b.mem.env[O] != 0:
+        del t["ring_later"]
+        ring_step(b, ct, t, O)
+
+
 def ring_pick(b, t, O, here):
     """chain.ring, build fix 2026-11-25 (B1 ③): when the next job is a ring barrier, the ring tile whose stand is the
     nearest walk from here goes first, among the tiles whose barrier leaves every other ring tile left a stand
@@ -910,6 +932,55 @@ def ring_pick(b, t, O, here):
     jobs.insert(0, jobs.pop(k))
     t["ring_head"] = pick
     b.stats["ring_reorder"] = b.stats.get("ring_reorder", 0) + 1
+
+
+def ring_early(b, ct, t, O, here, stand):
+    """chain.ring, build fix 2026-11-25 (B1 ③, the ring's priority: docs/verdict-arg8.md 5 item 2): while the chain
+    and harvester jobs of this task are not done, and I am about to walk away to the next job's stand tiles (`stand`,
+    Builder.do_task; when I can build the job from here, the job goes first), a ring tile orthogonally beside me gets
+    its barrier now, when (0) the next job keeps a stand tile that is not a ring tile, (1) it is known empty and passes the build-time checks of do_task (no mine, ring_cuts with every
+    ring tile and the ore shut), (2) I keep a way on (an orthogonal neighbour of mine, not a ring tile, I can stand on,
+    the ore tile included before the harvester stands), and (3) the ore keeps an orthogonal neighbour, not a ring tile,
+    to build the harvester from (empty or a conveyor). Returns True when it built (the turn is used: R-ACT-01).
+    Why: the ring after the whole chain left the builder on the far side of the harvester (EMPEROR dovre, seat B: the
+    harvester built from the dead-end corridor (29, 24) at r5, the first south barrier r40, the enemy spike on the free
+    ring tile (28, 25) r42), while during the chain it stood beside three of the four ring tiles (r1-r4). Only turns
+    I would walk are used, so each barrier costs one round of the chain, not a walk."""
+    jobs = t["jobs"]
+    if not jobs or jobs[0][0] == "b":
+        return False
+    rest = set(j[1] for j in jobs if j[0] == "b")
+    if not rest:
+        return False
+    mem = b.mem
+    W = b.W
+    cost = ct.get_barrier_cost()
+    if ct.get_global_resources() < cost:
+        return False
+    shut = rest | {O}
+    for v, d in mem.nbrs(here):
+        if v not in rest or mem.bkind[v] != 0 or mem.env[v] != 1 or v in mem.mines:
+            continue
+        if v in stand and not (set(stand) - rest - {v}):
+            continue            # the next job keeps a stand tile that no ring barrier takes
+        if ring_cuts(mem, v, shut):
+            continue
+        if not any(u != v and u not in rest and (b.standable(u) or u == O) for u, dd in mem.nbrs(here)):
+            continue
+        if not any(u != v and u not in rest and (mem.bkind[u] == 0 or mem.bkind[u] == K_CONV) and mem.env[u] in (1, 3, 4)
+                   for u, dd in mem.nbrs(O)):
+            continue
+        P = Position(v % W, v // W)
+        if not ct.can_build_barrier(P):
+            continue
+        ct.build_barrier(P)
+        mem.set_building(v, -1, K_BARR, 1, 0)
+        b.did = True
+        b.stats["ring_barriers"] = b.stats.get("ring_barriers", 0) + 1
+        b.stats["ring_early"] = b.stats.get("ring_early", 0) + 1
+        t["jobs"] = [j for j in jobs if not (j[0] == "b" and j[1] == v)]
+        return True
+    return False
 
 
 def ring_wait(b, here, stand):

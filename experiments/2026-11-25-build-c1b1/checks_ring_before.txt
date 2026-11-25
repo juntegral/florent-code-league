@@ -1,0 +1,16 @@
+$ python3 -I experiments/2026-11-25-build-c1b1/checks.py armlog --arm ring
+  Erebus senja A r17 ore(23, 1) first_plan=False first_harv=False refire=False built 4/4 complete=66 chk3_fail=False free_end=[]
+  Erebus dovre A r1 ore(5, 1) first_plan=True first_harv=True refire=False built 4/4 complete=34 chk3_fail=False free_end=[]
+  Torsko senja A r17 ore(23, 1) first_plan=False first_harv=False refire=False built 2/4 complete=None chk3_fail=True free_end=['22,0']
+  Torsko dovre A r1 ore(5, 1) first_plan=True first_harv=True refire=False built 4/4 complete=34 chk3_fail=False free_end=[]
+  Torsko dovre A r271 ore(5, 1) first_plan=True first_harv=True refire=True built 0/1 complete=None chk3_fail=False free_end=['4,0']
+  Torsko dovre A r538 ore(5, 1) first_plan=True first_harv=True refire=True built 0/1 complete=None chk3_fail=True free_end=['4,0']
+  Torsko dovre A r813 ore(5, 1) first_plan=True first_harv=True refire=True built 0/1 complete=None chk3_fail=False free_end=['4,0']
+  Torsko dovre A r964 ore(5, 1) first_plan=True first_harv=True refire=True built 0/1 complete=None chk3_fail=False free_end=['4,0']
+  Cookie S senja A r17 ore(23, 1) first_plan=False first_harv=False refire=False built 2/4 complete=None chk3_fail=True free_end=['24,0']
+  Cookie S senja A r65 ore(23, 1) first_plan=False first_harv=False refire=True built 0/0 complete=None chk3_fail=False free_end=[]
+  Cookie S dovre A r1 ore(5, 1) first_plan=True first_harv=True refire=False built 4/4 complete=34 chk3_fail=False free_end=[]
+  EMPEROR  dovre B r1 ore(29, 25) first_plan=True first_harv=True refire=False built 1/4 complete=None chk3_fail=True free_end=['29,24', '30,26']
+  Pantheon senja A r17 ore(23, 1) first_plan=False first_harv=False refire=False built 2/4 complete=None chk3_fail=True free_end=['22,0']
+  Pantheon dovre A r1 ore(5, 1) first_plan=True first_harv=True refire=False built 4/4 complete=34 chk3_fail=False free_end=[]
+summary {"chk1_not_first_harvester_tile": 5, "chk1_not_team_first_plan": 5, "chk2_fail": 0, "chk3_exempt": 2, "chk3_fail": 5, "chk4_trapped": 0, "fires": 14, "refires": 5}

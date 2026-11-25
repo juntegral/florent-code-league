@@ -216,12 +216,14 @@ def builder_observe(b, ct, r):
                     b.ld["dl_kept"] = T
                     dl(b.cfg, ct, "line.duel", "guard", "keep", (T % b.W, T // b.W), b)
             elif b.ld is not None and b.ld.get("hold") and b.ld["T"] != T and b.ld.get("hsent") is not None and \
-                    r > b.ld["hsent"] + STORE_LAG:
+                    r > b.ld["hsent"] + STORE_LAG and _core_sees_hold(b, ct):
                 # line.hold, build fix 2026-11-25 (verdict-arg8 V8): the core has had my hold report for STORE_LAG
                 # rounds and names me all the same. It names no holder (core_turn: `bad |= held`), so it let my hold go:
-                # where it sees the tile, the harvester or every spike beside it is gone (core_turn). I let go too and
-                # take its alert (keep lines after the harvester was gone: Cookie senja r170, fano r118, heimaey r220,
-                # r245, experiments/2026-11-25-arg8-cf/README.md 3.1)
+                # it sees the tile and no harvester of mine or no enemy spike beside it there (core_turn, HomeState
+                # espikes_all = the spikes the core sees). Trusted only when the core sees the harvester's tile and every
+                # spike my map holds beside it (_core_sees_hold): a spike out of its sight would make a false drop
+                # (Cookie tjorn rerun r188). I let go too and take its alert (keep lines after the harvester was gone:
+                # Cookie senja r170, fano r118, heimaey r220, r245, experiments/2026-11-25-arg8-cf/README.md 3.1)
                 _st(b)["ld_hold_dropped"] = _st(b).get("ld_hold_dropped", 0) + 1
                 _unhold(b, r, "hold core dropped")
                 if not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
@@ -354,6 +356,24 @@ def hold_in_time(hp, mx, m, n_e):
     return True
 
 
+def _core_sees_hold(b, ct):
+    """line.hold: my core sees the held harvester's tile and every enemy spike my map holds beside it
+    (world_home.core_vision), so its view of the hold is the true one."""
+    T = b.ld["T"]
+    W = b.W
+    if not world_home.core_vision(b, T % W, T // W):
+        return False
+    th = world_threat.threat(b.mem, ct)
+    return all(world_home.core_vision(b, s % W, s // W) for s in world_threat.spikes_beside(th, W, T))
+
+
+def _seen_now(ct, W, s):
+    try:
+        return ct.is_in_vision(Position(s % W, s // W))
+    except Exception:
+        return False
+
+
 def hold_stands(b, th, T):
     """Orthogonal neighbours of T (heal reaches orthogonal tiles only, R-HEAL-01) I can stand on, not a found mine and
     out of every known enemy spike's reach (world_threat spike_reach, R-SPK-01: the healer is not struck)."""
@@ -399,9 +419,13 @@ def hold_sense(b, ct, r):
             mx = ct.get_max_hp(bid)
         except Exception:
             continue
-        n_e = len(world_threat.spikes_beside(th, W, h))
+        sb = world_threat.spikes_beside(th, W, h)
+        n_e = len(sb)
         if n_e == 0 or hold_need(n_e) > 1:
             continue            # two spikes or more: nobody goes alone (one healer loses, I6 H1 (나))
+        if not all(_seen_now(ct, W, s) for s in sb):
+            continue            # build fix 2026-11-25: a spike my map holds out of my sight may be gone (Cookie fano rerun
+                                # r187: (5, 6) gone at r172, still on the map), so I take only on spikes I see now
         if r < b.ld_hold_bad.get(h, -1):
             continue            # let go of it lately (covered, no stand or path): asked again one spike reload later
                                 # (R-SPK-01), not every turn; a new spike after the old one went is asked at once

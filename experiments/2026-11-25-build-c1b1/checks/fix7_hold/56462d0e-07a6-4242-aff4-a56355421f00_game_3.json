@@ -1,0 +1,191 @@
+{
+ "takes": [
+  {
+   "r": 48,
+   "unit": "b0@1",
+   "uid": 107475601,
+   "H": [
+    8,
+    1
+   ],
+   "log_take": {
+    "m": 6,
+    "hp": 30
+   },
+   "spikes_true_prev": 1,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    47
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "builder_pos_prev": [
+    8,
+    4
+   ],
+   "m_walk": 6,
+   "first_heal_round": null,
+   "deadline": 56,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 6,
+   "chk3_heal_in_time": "n/a (episode ended at 49: released:hold squad, before the deadline)",
+   "end_true": {
+    "H_gone": 56,
+    "spikes_gone": 59
+   },
+   "release_log": [
+    49,
+    "hold squad"
+   ],
+   "spike_fates": {
+    "41391": [
+     59,
+     "damage; gunner shot by A"
+    ]
+   },
+   "end": [
+    "released:hold squad",
+    49
+   ],
+   "rounds_held": 1,
+   "dist_to_stand_at_min_end_deadline": [
+    49,
+    5
+   ],
+   "chk4_after_end": {
+    "rc": 56,
+    "released_at": 49,
+    "release_within_5": true,
+    "same_tile_5": true,
+    "acts_rc+1..rc+5": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 2,
+   "chain_connected_rounds": 2,
+   "chain_connected_at_take": true,
+   "chain_first_disconnected": null,
+   "heals_on_H": 0,
+   "heals_on_H_by_u": 0,
+   "s": 47,
+   "r_eval": 60,
+   "first_take_of_H_scene": true
+  }
+ ],
+ "keeps": [],
+ "result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "resign_message": null,
+  "turns": 113,
+  "a_titanium": 10,
+  "a_titanium_collected": 330,
+  "a_units": 9,
+  "a_buildings": 20,
+  "b_titanium": 411,
+  "b_titanium_collected": 730,
+  "b_units": 12,
+  "b_buildings": 23,
+  "tle_turns": {
+   "A": 0,
+   "B": 0
+  },
+  "max_exec_us": {
+   "A": 1149,
+   "B": 110
+  },
+  "slow_turns_5ms": {
+   "A": 0,
+   "B": 0
+  },
+  "built": {
+   "A": {
+    "core": 1,
+    "builder_bot": 5,
+    "conveyor": 31,
+    "harvester": 5,
+    "gunner": 2,
+    "sentinel": 5
+   },
+   "B": {
+    "core": 1,
+    "builder_bot": 4,
+    "launcher": 4,
+    "conveyor": 18,
+    "harvester": 3,
+    "spike": 8,
+    "barrier": 3
+   }
+  },
+  "lost": {
+   "A": {
+    "conveyor": 14,
+    "harvester": 3,
+    "builder_bot": 1,
+    "gunner": 2
+   },
+   "B": {
+    "spike": 3,
+    "builder_bot": 1,
+    "barrier": 1,
+    "core": 1
+   }
+  },
+  "communication_last": {
+   "A": [
+    835457219,
+    4811,
+    23354575,
+    4,
+    3899207704,
+    3901220984,
+    3901286550,
+    4168542345,
+    4169267319,
+    4175952036,
+    4166776958,
+    2251511429,
+    2617377479,
+    2613117192,
+    3211264,
+    0
+   ],
+   "B": [
+    11,
+    11,
+    3,
+    3,
+    0,
+    1,
+    0,
+    12288112,
+    4104,
+    0,
+    60510282,
+    12288110,
+    0,
+    104337520,
+    1796,
+    1
+   ]
+  }
+ }
+}

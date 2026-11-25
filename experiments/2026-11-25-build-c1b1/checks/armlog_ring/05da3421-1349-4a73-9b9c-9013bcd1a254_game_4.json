@@ -1,0 +1,231 @@
+{
+ "fires": [
+  {
+   "r": 1,
+   "unit": "b0@1",
+   "uid": 870072508,
+   "ore": [
+    5,
+    1
+   ],
+   "chk1_is_first_titanium_plan_ore": true,
+   "chk1_is_first_titanium_harvester_tile": true,
+   "chk1_is_first_titanium_plan_of_this_builder": true,
+   "first_titanium_plan_of_this_builder": [
+    1,
+    [
+     5,
+     1
+    ]
+   ],
+   "refire": false,
+   "harvester_life_on_O": [
+    [
+     5,
+     138,
+     9318,
+     "damage; builder_attack by B"
+    ]
+   ],
+   "chk2_enemy_spike_adjacent_true": [
+    0,
+    0
+   ],
+   "chk2_known_approx": 0,
+   "plan_barrier_jobs": [
+    [
+     5,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "plan_jobs": 7,
+   "plan_conveyor_tiles": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "barriers_built_in_60": {
+    "5,0": 7,
+    "4,0": 10,
+    "6,1": 24,
+    "5,2": 34
+   },
+   "k_planned": 4,
+   "k_built_in_60": 4,
+   "unbuilt_tiles_occupant_at_window_end": {},
+   "ring_complete_round": 34,
+   "builder_dead_round_in_window": null,
+   "builder_hp_loss_rounds": [],
+   "game_ended_before_window_end": false,
+   "chk3_ring_all_built_60": true,
+   "chk3_exempt_builder_lost_or_attacked": false,
+   "chk3_planned_tiles_still_free_at_window_end": [],
+   "chk3_barriers_all_built_by_us": true,
+   "chk3_misfire": false,
+   "free_ring_tiles_at_window_end": [],
+   "chk4_min_region_size_cap60": 60,
+   "chk4_trapped_rounds": [],
+   "chk4_trapped": false,
+   "r3_first_enemy_near": {
+    "builder_cheb2": 70,
+    "builder_cheb1": 73,
+    "spike_cheb2": 99,
+    "spike_cheb1": null
+   },
+   "r3_free_ring_tiles_then": {
+    "builder_cheb2": [],
+    "builder_cheb1": [],
+    "spike_cheb2": []
+   },
+   "ring_barriers_lost": [
+    [
+     152,
+     [
+      4,
+      0
+     ]
+    ],
+    [
+     185,
+     [
+      5,
+      0
+     ]
+    ]
+   ]
+  }
+ ],
+ "first_ti_plan": {
+  "round": 1,
+  "uid": 870072508,
+  "ore": [
+   5,
+   1
+  ]
+ },
+ "first_ti_harvester": {
+  "round": 5,
+  "tile": [
+   5,
+   1
+  ]
+ },
+ "result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "resign_message": null,
+  "turns": 1000,
+  "a_titanium": 606,
+  "a_titanium_collected": 350,
+  "a_units": 10,
+  "a_buildings": 11,
+  "b_titanium": 111,
+  "b_titanium_collected": 16420,
+  "b_units": 15,
+  "b_buildings": 197,
+  "tle_turns": {
+   "A": 0,
+   "B": 0
+  },
+  "max_exec_us": {
+   "A": 1208,
+   "B": 164
+  },
+  "slow_turns_5ms": {
+   "A": 0,
+   "B": 0
+  },
+  "built": {
+   "A": {
+    "core": 1,
+    "builder_bot": 12,
+    "conveyor": 34,
+    "harvester": 9,
+    "barrier": 4,
+    "spike": 6
+   },
+   "B": {
+    "core": 1,
+    "builder_bot": 9,
+    "conveyor": 138,
+    "harvester": 91,
+    "mine": 72,
+    "spike": 19,
+    "barrier": 193,
+    "launcher": 2,
+    "sentinel": 2
+   }
+  },
+  "lost": {
+   "A": {
+    "conveyor": 26,
+    "harvester": 8,
+    "barrier": 3,
+    "builder_bot": 8
+   },
+   "B": {
+    "spike": 10,
+    "barrier": 182,
+    "mine": 36,
+    "builder_bot": 5,
+    "harvester": 80,
+    "sentinel": 2
+   }
+  },
+  "communication_last": {
+   "A": [
+    4089450626,
+    5851,
+    614632899,
+    1,
+    4171036708,
+    4183881770,
+    4191746280,
+    4221368767,
+    4220975908,
+    4208523872,
+    4194433512,
+    1536,
+    4190163200,
+    4190228741,
+    0,
+    196611
+   ],
+   "B": [
+    9,
+    238343,
+    1207959551,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    1755,
+    524288,
+    0,
+    10551297,
+    3,
+    0,
+    6160384,
+    0,
+    0
+   ]
+  }
+ }
+}

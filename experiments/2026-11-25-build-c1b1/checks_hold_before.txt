@@ -1,0 +1,16 @@
+$ python3 -I experiments/2026-11-25-build-c1b1/checks.py armlog --arm hold
+  Torsko fano A take r48 b0@1 H(8, 1) m=6 chk3=n/a chk4=True end=['H_gone', 56]
+  Cookie S senja A take r131 b4@40 H(15, 5) m=1 chk3=no chk4=False end=['H_gone', 140]
+  Cookie S senja A keep r170 b4@40 alert(23, 2) H(15, 5) H gone
+  Cookie S fano A take r107 b5@104 H(1, 8) m=4 chk3=no chk4=False end=['H_gone', 116]
+  Cookie S fano A take r108 b4@62 H(1, 8) m=3 chk3=no chk4=False end=['H_gone', 116]
+  Cookie S fano A keep r118 b4@62 alert(3, 10) H(1, 8) H gone
+  Cookie S heimaey A take r161 b1@2 H(10, 2) m=4 chk3=no chk4=False end=['H_gone', 184]
+  Cookie S heimaey A keep r220 b3@4 alert(9, 4) H(9, 2) H gone
+  Cookie S heimaey A keep r245 b3@4 alert(6, 5) H(9, 2) H gone
+  Erebus senja B take r31 b3@4 H(23, 18) m=2 chk3=no chk4=False end=['H_gone', 40]
+  Erebus fano B take r155 b1@2 H(7, 14) m=7 chk3=no chk4=False end=['H_gone', 175]
+  Erebus hallands B take r45 b2@3 H(21, 25) m=5 chk3=no chk4=False end=['H_gone', 54]
+  Pantheon tjorn B take r38 b1@2 H(12, 15) m=3 chk3=no chk4=False end=['H_gone', 47]
+  Pantheon tjorn B take r39 b0@1 H(12, 15) m=2 chk3=no chk4=False end=['H_gone', 47]
+summary {"chk1_fail": 0, "chk2_fail": 0, "chk3_n/a": 16, "chk3_no": 9, "chk3_not": 1, "chk3_stand_cheb1": 0, "chk3_yes": 17, "chk4_fail": 1, "keeps": 18, "keeps_after_H_gone": 4, "takes": 43}

@@ -725,6 +725,8 @@ class Builder:
             dec_claim.plan(self, ct, t, r)
             if self.task is None or t["jobs"] is None:
                 return
+        if t.get("ring_later"):
+            dec_claim.ring_seen(self, ct, t, O)     # chain.ring: the plan's ring step, now that I see the ore
         jobs = t["jobs"]
         while jobs and self.job_done(jobs[0]):
             jobs.pop(0)
@@ -790,6 +792,11 @@ class Builder:
         if not stand:
             self.replan(t, "nostand")
             return
+        if job[0] != "b" and t.get("ring_tiles"):
+            pos0 = ct.get_position()
+            here0 = pos0.y * self.W + pos0.x
+            if here0 not in stand and dec_claim.ring_early(self, ct, t, O, here0, stand):
+                return                           # chain.ring: a ring tile beside me before I walk on (dec_claim)
         res = self.go(ct, stand, ("stand", tile))
         if res == "nopath" and job[0] == "b":
             pos0 = ct.get_position()

@@ -1,0 +1,245 @@
+{
+ "takes": [
+  {
+   "r": 180,
+   "unit": "b2@3",
+   "uid": 258751514,
+   "H": [
+    9,
+    15
+   ],
+   "log_take": {
+    "m": 0,
+    "hp": 18
+   },
+   "spikes_true_prev": 1,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    159
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     8,
+     15
+    ]
+   ],
+   "builder_pos_prev": [
+    8,
+    15
+   ],
+   "m_walk": 0,
+   "first_heal_round": 180,
+   "deadline": 182,
+   "H_hp_prev": 18,
+   "H_hp_min_to_deadline": 18,
+   "chk3_heal_in_time": "yes",
+   "heal_stand": {
+    "pos": [
+     8,
+     15
+    ],
+    "orth_to_H": true,
+    "min_cheb_to_spike": 2
+   },
+   "chk3_stand_cheb_ge2": true,
+   "end_true": {
+    "spikes_gone": 206,
+    "u_dead": 245,
+    "H_gone": 257
+   },
+   "release_log": [
+    205,
+    "hold nostand"
+   ],
+   "spike_fates": {
+    "67354": [
+     206,
+     "damage; gunner shot by A"
+    ]
+   },
+   "end": [
+    "released:hold nostand",
+    205
+   ],
+   "rounds_held": 25,
+   "dist_to_stand_at_min_end_deadline": [
+    182,
+    0
+   ],
+   "chk4_after_end": {
+    "rc": 206,
+    "released_at": 205,
+    "release_within_5": true,
+    "same_tile_5": false,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "move",
+       7,
+       14
+      ]
+     ],
+     [
+      [
+       "move",
+       6,
+       14
+      ]
+     ],
+     [
+      [
+       "move",
+       6,
+       13
+      ]
+     ],
+     [
+      [
+       "move",
+       6,
+       12
+      ]
+     ],
+     [
+      [
+       "move",
+       5,
+       12
+      ]
+     ]
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 26,
+   "chain_connected_rounds": 26,
+   "chain_connected_at_take": true,
+   "chain_first_disconnected": null,
+   "heals_on_H": 20,
+   "heals_on_H_by_u": 20,
+   "s": 159,
+   "r_eval": 184,
+   "first_take_of_H_scene": true
+  }
+ ],
+ "keeps": [
+  {
+   "r": 188,
+   "unit": "b2@3",
+   "uid": 258751514,
+   "alert_tile": [
+    10,
+    16
+   ],
+   "H": [
+    9,
+    15
+   ],
+   "H_alive": true,
+   "spikes_adjacent_true": 1,
+   "released_by_log_before": false
+  }
+ ],
+ "result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "resign_message": null,
+  "turns": 505,
+  "a_titanium": 57,
+  "a_titanium_collected": 20,
+  "a_units": 7,
+  "a_buildings": 4,
+  "b_titanium": 2030,
+  "b_titanium_collected": 4860,
+  "b_units": 29,
+  "b_buildings": 57,
+  "tle_turns": {
+   "A": 0,
+   "B": 0
+  },
+  "max_exec_us": {
+   "A": 934,
+   "B": 98
+  },
+  "slow_turns_5ms": {
+   "A": 0,
+   "B": 0
+  },
+  "built": {
+   "A": {
+    "core": 1,
+    "builder_bot": 8,
+    "conveyor": 68,
+    "harvester": 5,
+    "spike": 7,
+    "gunner": 4
+   },
+   "B": {
+    "core": 1,
+    "builder_bot": 15,
+    "conveyor": 44,
+    "mine": 10,
+    "spike": 25,
+    "harvester": 7,
+    "sentinel": 1
+   }
+  },
+  "lost": {
+   "A": {
+    "conveyor": 64,
+    "harvester": 5,
+    "builder_bot": 5,
+    "spike": 3,
+    "gunner": 4,
+    "core": 1
+   },
+   "B": {
+    "spike": 11,
+    "builder_bot": 1,
+    "mine": 5
+   }
+  },
+  "communication_last": {
+   "A": [
+    4089586499,
+    310973265,
+    705209642,
+    2,
+    1343623528,
+    4183025664,
+    4183226729,
+    4184734060,
+    4162582533,
+    4162189355,
+    4163303440,
+    1536,
+    4261413828,
+    4261531844,
+    0,
+    0
+   ],
+   "B": [
+    1102,
+    4251876,
+    0,
+    0,
+    0,
+    0,
+    504,
+    2,
+    268435456,
+    268435456,
+    268435456,
+    268435456,
+    268435456,
+    268435456,
+    268435456,
+    268435456
+   ]
+  }
+ }
+}

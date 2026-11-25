@@ -1,0 +1,842 @@
+{
+ "takes": [
+  {
+   "r": 13,
+   "unit": "b0@1",
+   "uid": 389039797,
+   "H": [
+    9,
+    8
+   ],
+   "log_take": {
+    "m": 1,
+    "hp": 30
+   },
+   "spikes_true_prev": 0,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    13
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     9,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "builder_pos_prev": [
+    10,
+    7
+   ],
+   "m_walk": 1,
+   "first_heal_round": 15,
+   "deadline": 16,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 18,
+   "chk3_heal_in_time": "yes",
+   "heal_stand": {
+    "pos": [
+     9,
+     7
+    ],
+    "orth_to_H": true,
+    "min_cheb_to_spike": 2
+   },
+   "chk3_stand_cheb_ge2": true,
+   "end_true": {
+    "spikes_gone": 25,
+    "H_gone": 53,
+    "u_dead": 173
+   },
+   "release_log": [
+    26,
+    "hold spike gone"
+   ],
+   "spike_fates": {
+    "98357": [
+     25,
+     "damage; gunner shot by B"
+    ]
+   },
+   "end": [
+    "spikes_gone",
+    25
+   ],
+   "rounds_held": 12,
+   "dist_to_stand_at_min_end_deadline": [
+    16,
+    0
+   ],
+   "chk4_after_end": {
+    "rc": 25,
+    "released_at": 26,
+    "release_within_5": true,
+    "same_tile_5": false,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "move",
+       8,
+       7
+      ]
+     ],
+     [
+      [
+       "move",
+       8,
+       8
+      ]
+     ],
+     [
+      [
+       "move",
+       8,
+       9
+      ]
+     ],
+     [
+      [
+       "build",
+       "conveyor",
+       8,
+       10,
+       5
+      ]
+     ],
+     null
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 13,
+   "chain_connected_rounds": 5,
+   "chain_connected_at_take": true,
+   "chain_first_disconnected": 18,
+   "heals_on_H": 9,
+   "heals_on_H_by_u": 9,
+   "s": 13,
+   "r_eval": 26,
+   "first_take_of_H_scene": true
+  },
+  {
+   "r": 18,
+   "unit": "b3@4",
+   "uid": 353361154,
+   "H": [
+    9,
+    8
+   ],
+   "log_take": {
+    "m": 4,
+    "hp": 30
+   },
+   "spikes_true_prev": 1,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    13
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     9,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "builder_pos_prev": [
+    8,
+    12
+   ],
+   "m_walk": 4,
+   "first_heal_round": null,
+   "deadline": 24,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 18,
+   "chk3_heal_in_time": "n/a (episode ended at 19: released:hold covered, before the deadline)",
+   "end_true": {
+    "spikes_gone": 25,
+    "H_gone": 53
+   },
+   "release_log": [
+    19,
+    "hold covered"
+   ],
+   "spike_fates": {
+    "98357": [
+     25,
+     "damage; gunner shot by B"
+    ]
+   },
+   "end": [
+    "released:hold covered",
+    19
+   ],
+   "rounds_held": 1,
+   "dist_to_stand_at_min_end_deadline": [
+    19,
+    3
+   ],
+   "chk4_after_end": {
+    "rc": 25,
+    "released_at": 19,
+    "release_within_5": true,
+    "same_tile_5": false,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "move",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "move",
+       6,
+       9
+      ]
+     ]
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 2,
+   "chain_connected_rounds": 0,
+   "chain_connected_at_take": false,
+   "chain_first_disconnected": 18,
+   "heals_on_H": 0,
+   "heals_on_H_by_u": 0,
+   "s": 13,
+   "r_eval": 26,
+   "first_take_of_H_scene": false
+  },
+  {
+   "r": 24,
+   "unit": "b3@4",
+   "uid": 353361154,
+   "H": [
+    9,
+    8
+   ],
+   "log_take": {
+    "m": 5,
+    "hp": 26
+   },
+   "spikes_true_prev": 1,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    13
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     9,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "builder_pos_prev": [
+    6,
+    11
+   ],
+   "m_walk": 5,
+   "first_heal_round": null,
+   "deadline": 31,
+   "H_hp_prev": 22,
+   "H_hp_min_to_deadline": 22,
+   "chk3_heal_in_time": "n/a (episode ended at 25: spikes_gone, before the deadline)",
+   "end_true": {
+    "spikes_gone": 25,
+    "H_gone": 53
+   },
+   "release_log": [
+    25,
+    "hold covered"
+   ],
+   "spike_fates": {
+    "98357": [
+     25,
+     "damage; gunner shot by B"
+    ]
+   },
+   "end": [
+    "spikes_gone",
+    25
+   ],
+   "rounds_held": 1,
+   "dist_to_stand_at_min_end_deadline": [
+    25,
+    3
+   ],
+   "chk4_after_end": {
+    "rc": 25,
+    "released_at": 25,
+    "release_within_5": true,
+    "same_tile_5": false,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "fire",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "move",
+       7,
+       9
+      ]
+     ],
+     [
+      [
+       "move",
+       6,
+       9
+      ]
+     ]
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 2,
+   "chain_connected_rounds": 0,
+   "chain_connected_at_take": false,
+   "chain_first_disconnected": 24,
+   "heals_on_H": 2,
+   "heals_on_H_by_u": 0,
+   "s": 13,
+   "r_eval": 28,
+   "first_take_of_H_scene": false
+  },
+  {
+   "r": 44,
+   "unit": "b1@2",
+   "uid": 684293221,
+   "H": [
+    8,
+    8
+   ],
+   "log_take": {
+    "m": 3,
+    "hp": 30
+   },
+   "spikes_true_prev": 0,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    44
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "builder_pos_prev": [
+    8,
+    10
+   ],
+   "m_walk": 3,
+   "first_heal_round": null,
+   "deadline": 49,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 6,
+   "chk3_heal_in_time": "n/a (episode ended at 48: released:hold covered, before the deadline)",
+   "end_true": {
+    "H_gone": 53,
+    "spikes_gone": 63
+   },
+   "release_log": [
+    48,
+    "hold covered"
+   ],
+   "spike_fates": {
+    "28994": [
+     63,
+     "damage; spike shot by B"
+    ]
+   },
+   "end": [
+    "released:hold covered",
+    48
+   ],
+   "rounds_held": 4,
+   "dist_to_stand_at_min_end_deadline": [
+    48,
+    2
+   ],
+   "chk4_after_end": {
+    "rc": 53,
+    "released_at": 48,
+    "release_within_5": true,
+    "same_tile_5": true,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "heal",
+       8,
+       9
+      ]
+     ],
+     [
+      [
+       "heal",
+       8,
+       9
+      ]
+     ],
+     [
+      [
+       "heal",
+       8,
+       9
+      ]
+     ],
+     null,
+     [
+      [
+       "heal",
+       8,
+       9
+      ]
+     ]
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 5,
+   "chain_connected_rounds": 0,
+   "chain_connected_at_take": false,
+   "chain_first_disconnected": 44,
+   "heals_on_H": 0,
+   "heals_on_H_by_u": 0,
+   "s": 44,
+   "r_eval": 57,
+   "first_take_of_H_scene": true
+  },
+  {
+   "r": 44,
+   "unit": "b2@3",
+   "uid": 380028159,
+   "H": [
+    8,
+    8
+   ],
+   "log_take": {
+    "m": 3,
+    "hp": 30
+   },
+   "spikes_true_prev": 0,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    44
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "builder_pos_prev": [
+    7,
+    11
+   ],
+   "m_walk": 3,
+   "first_heal_round": null,
+   "deadline": 49,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 6,
+   "chk3_heal_in_time": "n/a (episode ended at 48: released:hold covered, before the deadline)",
+   "end_true": {
+    "H_gone": 53,
+    "spikes_gone": 63
+   },
+   "release_log": [
+    48,
+    "hold covered"
+   ],
+   "spike_fates": {
+    "28994": [
+     63,
+     "damage; spike shot by B"
+    ]
+   },
+   "end": [
+    "released:hold covered",
+    48
+   ],
+   "rounds_held": 4,
+   "dist_to_stand_at_min_end_deadline": [
+    48,
+    4
+   ],
+   "chk4_after_end": {
+    "rc": 53,
+    "released_at": 48,
+    "release_within_5": true,
+    "same_tile_5": true,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "heal",
+       7,
+       9
+      ]
+     ],
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 5,
+   "chain_connected_rounds": 0,
+   "chain_connected_at_take": false,
+   "chain_first_disconnected": 44,
+   "heals_on_H": 0,
+   "heals_on_H_by_u": 0,
+   "s": 44,
+   "r_eval": 57,
+   "first_take_of_H_scene": false
+  },
+  {
+   "r": 65,
+   "unit": "b0@1",
+   "uid": 389039797,
+   "H": [
+    11,
+    5
+   ],
+   "log_take": {
+    "m": 6,
+    "hp": 30
+   },
+   "spikes_true_prev": 1,
+   "spikes_true_now": 1,
+   "spikes_known_approx": 1,
+   "spike_births": [
+    64
+   ],
+   "chk1_spike_adjacent": true,
+   "chk1_known_approx": true,
+   "chk2_two_or_more_true": false,
+   "chk2_two_or_more_known": false,
+   "stands": [
+    [
+     11,
+     4
+    ]
+   ],
+   "builder_pos_prev": [
+    8,
+    7
+   ],
+   "m_walk": 6,
+   "first_heal_round": null,
+   "deadline": 73,
+   "H_hp_prev": 30,
+   "H_hp_min_to_deadline": 6,
+   "chk3_heal_in_time": "n/a (episode ended at 73: H_gone, before the deadline)",
+   "end_true": {
+    "H_gone": 73,
+    "u_dead": 173
+   },
+   "release_log": [
+    74,
+    "hold harvester gone"
+   ],
+   "spike_fates": {
+    "95735": [
+     null,
+     "alive at game end"
+    ]
+   },
+   "end": [
+    "H_gone",
+    73
+   ],
+   "rounds_held": 8,
+   "dist_to_stand_at_min_end_deadline": [
+    73,
+    0
+   ],
+   "chk4_after_end": {
+    "rc": 73,
+    "released_at": 74,
+    "release_within_5": true,
+    "same_tile_5": false,
+    "acts_rc+1..rc+5": [
+     [
+      [
+       "move",
+       12,
+       4
+      ]
+     ],
+     [
+      [
+       "move",
+       12,
+       3
+      ]
+     ],
+     [
+      [
+       "move",
+       13,
+       3
+      ]
+     ],
+     [
+      [
+       "move",
+       14,
+       3
+      ]
+     ],
+     [
+      [
+       "move",
+       14,
+       4
+      ]
+     ]
+    ]
+   },
+   "chk4_misfire": false,
+   "chain_rounds": 8,
+   "chain_connected_rounds": 0,
+   "chain_connected_at_take": false,
+   "chain_first_disconnected": 65,
+   "heals_on_H": 0,
+   "heals_on_H_by_u": 0,
+   "s": 64,
+   "r_eval": 77,
+   "first_take_of_H_scene": true
+  }
+ ],
+ "keeps": [
+  {
+   "r": 15,
+   "unit": "b0@1",
+   "uid": 389039797,
+   "alert_tile": [
+    10,
+    9
+   ],
+   "H": [
+    9,
+    8
+   ],
+   "H_alive": true,
+   "spikes_adjacent_true": 1,
+   "released_by_log_before": false
+  },
+  {
+   "r": 47,
+   "unit": "b1@2",
+   "uid": 684293221,
+   "alert_tile": [
+    9,
+    9
+   ],
+   "H": [
+    8,
+    8
+   ],
+   "H_alive": true,
+   "spikes_adjacent_true": 1,
+   "released_by_log_before": false
+  },
+  {
+   "r": 68,
+   "unit": "b0@1",
+   "uid": 389039797,
+   "alert_tile": [
+    12,
+    6
+   ],
+   "H": [
+    11,
+    5
+   ],
+   "H_alive": true,
+   "spikes_adjacent_true": 1,
+   "released_by_log_before": false
+  }
+ ],
+ "result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "resign_message": null,
+  "turns": 229,
+  "a_titanium": 108,
+  "a_titanium_collected": 1840,
+  "a_units": 18,
+  "a_buildings": 52,
+  "b_titanium": 50,
+  "b_titanium_collected": 170,
+  "b_units": 10,
+  "b_buildings": 4,
+  "tle_turns": {
+   "A": 0,
+   "B": 0
+  },
+  "max_exec_us": {
+   "A": 119,
+   "B": 932
+  },
+  "slow_turns_5ms": {
+   "A": 0,
+   "B": 0
+  },
+  "built": {
+   "A": {
+    "core": 1,
+    "builder_bot": 6,
+    "launcher": 1,
+    "spike": 17,
+    "conveyor": 28,
+    "mine": 23,
+    "harvester": 7,
+    "sentinel": 4,
+    "barrier": 5
+   },
+   "B": {
+    "core": 1,
+    "builder_bot": 4,
+    "conveyor": 30,
+    "harvester": 5,
+    "gunner": 1,
+    "spike": 7
+   }
+  },
+  "lost": {
+   "A": {
+    "launcher": 1,
+    "spike": 8,
+    "mine": 9,
+    "harvester": 2,
+    "barrier": 1,
+    "sentinel": 1
+   },
+   "B": {
+    "conveyor": 26,
+    "harvester": 5,
+    "builder_bot": 1,
+    "spike": 1,
+    "core": 1
+   }
+  },
+  "communication_last": {
+   "A": [
+    772,
+    6,
+    0,
+    0,
+    500,
+    3,
+    0,
+    717610417,
+    58373,
+    15,
+    47,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "B": [
+    4089582283,
+    309932227,
+    353361154,
+    3,
+    3901313115,
+    3899254920,
+    3901220984,
+    3900172438,
+    3900631158,
+    4171557095,
+    4162386049,
+    1536,
+    3095528202,
+    3103851147,
+    0,
+    0
+   ]
+  }
+ }
+}
