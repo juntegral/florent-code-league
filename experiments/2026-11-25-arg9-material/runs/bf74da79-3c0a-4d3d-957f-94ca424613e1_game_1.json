@@ -1,0 +1,88 @@
+{
+ "gid": "bf74da79-3c0a-4d3d-957f-94ca424613e1_game_1",
+ "arm": "fold",
+ "team": "Erebus",
+ "map": "senja",
+ "seat": "B",
+ "seed": 960634227,
+ "match": "bf74da79-3c0a-4d3d-957f-94ca424613e1",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_1/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/fold maps/senja.map26 --seed 960634227 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_1/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 165
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 165
+  },
+  "rounds_server": 165,
+  "rounds_local": 165
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 4
+ },
+ "dl": [
+  [
+   32,
+   32,
+   "c",
+   2,
+   [
+    23,
+    17
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   48,
+   48,
+   "c",
+   2,
+   [
+    21,
+    20
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   75,
+   75,
+   "c",
+   2,
+   [
+    14,
+    19
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   77,
+   77,
+   "c",
+   2,
+   [
+    17,
+    19
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_1/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/fold_log maps/senja.map26 --seed 960634227 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_1/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 30313,
+ "sec": 15.2
+}

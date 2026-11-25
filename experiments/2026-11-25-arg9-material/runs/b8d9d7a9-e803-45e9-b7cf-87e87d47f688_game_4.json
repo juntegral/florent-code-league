@@ -1,0 +1,262 @@
+{
+ "gid": "b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_4",
+ "arm": "ring",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1458002661,
+ "match": "b8d9d7a9-e803-45e9-b7cf-87e87d47f688",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring maps/dovre.map26 --seed 1458002661 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_4/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "dl_counts": {
+  "chain.plan/ring/barrier": 1,
+  "line.duel/in_vision.clocked/alert": 7,
+  "line.duel/in_vision.clocked/duel_spike": 4,
+  "line.duel/out_vision.clocked/duel_spike": 2,
+  "line.duel/in_vision.clocked/duel_stop": 2,
+  "line.duel/guard/keep": 1
+ },
+ "dl": [
+  [
+   1,
+   1,
+   "b0@1",
+   222077560,
+   [
+    29,
+    25
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ],
+  [
+   81,
+   81,
+   "c",
+   2,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   96,
+   96,
+   "b1@2",
+   104275265,
+   [
+    25,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   123,
+   123,
+   "b2@3",
+   386749596,
+   [
+    15,
+    19
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   204,
+   204,
+   "c",
+   2,
+   [
+    30,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   211,
+   211,
+   "c",
+   2,
+   [
+    27,
+    22
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   262,
+   262,
+   "b0@1",
+   222077560,
+   [
+    29,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   276,
+   276,
+   "b0@1",
+   222077560,
+   [
+    28,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   330,
+   330,
+   "b0@1",
+   222077560,
+   [
+    25,
+    19
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   332,
+   332,
+   "c",
+   2,
+   [
+    27,
+    30
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   334,
+   334,
+   "b0@1",
+   222077560,
+   [
+    27,
+    30
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   355,
+   355,
+   "b0@1",
+   222077560,
+   [
+    26,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   369,
+   369,
+   "c",
+   2,
+   [
+    26,
+    23
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   510,
+   510,
+   "c",
+   2,
+   [
+    25,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   512,
+   512,
+   "b1@2",
+   104275265,
+   [
+    26,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   526,
+   526,
+   "b1@2",
+   104275265,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   945,
+   945,
+   "c",
+   2,
+   [
+    25,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log maps/dovre.map26 --seed 1458002661 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_4/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 44057,
+ "sec": 52.2
+}

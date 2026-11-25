@@ -1,0 +1,63 @@
+{
+ "gid": "848bfd7b-e558-495a-8ddd-e01106632c04_game_5",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 347480613,
+ "match": "848bfd7b-e558-495a-8ddd-e01106632c04",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_5/opp maps/hallands.map26 --seed 347480613 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_5/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 179
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 179
+  },
+  "rounds_server": 179,
+  "rounds_local": 179
+ },
+ "dl_counts": {
+  "line.duel/out_vision.clocked/duel_spike": 1,
+  "line.duel/out_vision.clocked/duel_stop": 1
+ },
+ "dl": [
+  [
+   56,
+   56,
+   "b0@1",
+   981224361,
+   [
+    9,
+    4
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   70,
+   70,
+   "b0@1",
+   981224361,
+   [
+    8,
+    4
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_stop"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_5/opp maps/hallands.map26 --seed 347480613 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_5/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 14004,
+ "sec": 15.6
+}

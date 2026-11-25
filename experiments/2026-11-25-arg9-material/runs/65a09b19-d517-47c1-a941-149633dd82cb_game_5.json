@@ -1,0 +1,171 @@
+{
+ "gid": "65a09b19-d517-47c1-a941-149633dd82cb_game_5",
+ "arm": "fold",
+ "team": "Cookie SE",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 398152847,
+ "match": "65a09b19-d517-47c1-a941-149633dd82cb",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/fold maps/hallands.map26 --seed 398152847 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_5/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 289
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 289
+  },
+  "rounds_server": 289,
+  "rounds_local": 289
+ },
+ "dl_counts": {
+  "line.duel/out_vision.clocked/duel_spike": 2,
+  "line.duel/out_vision.clocked/duel_stop": 1,
+  "line.duel/in_vision.clocked/alert": 2,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.duel/in_vision.clocked/duel_stop": 2,
+  "strike/fold/fold_start": 1
+ },
+ "dl": [
+  [
+   51,
+   51,
+   "b2@3",
+   580063003,
+   [
+    22,
+    25
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   65,
+   65,
+   "b2@3",
+   580063003,
+   [
+    22,
+    24
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   95,
+   95,
+   "c",
+   2,
+   [
+    27,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   105,
+   105,
+   "c",
+   2,
+   [
+    26,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   109,
+   109,
+   "b1@2",
+   622684304,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   113,
+   113,
+   "b3@4",
+   634044815,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   123,
+   123,
+   "b1@2",
+   622684304,
+   [
+    25,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   127,
+   127,
+   "b3@4",
+   634044815,
+   [
+    25,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   235,
+   235,
+   "c",
+   2,
+   [
+    28,
+    28
+   ],
+   "strike",
+   "fold",
+   "fold_start"
+  ],
+  [
+   288,
+   288,
+   "b0@1",
+   130685464,
+   [
+    14,
+    27
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/fold_log maps/hallands.map26 --seed 398152847 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_5/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 35602,
+ "sec": 15.7
+}

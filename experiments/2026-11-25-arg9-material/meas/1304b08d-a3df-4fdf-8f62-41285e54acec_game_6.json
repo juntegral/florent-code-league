@@ -1,0 +1,410 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+ "arm": "holdn",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "rounds": 1000,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "c1n": {
+  "n_fires_dl": 1,
+  "n_keep_dl": 2,
+  "b": {
+   "takes": [
+    {
+     "r": 44,
+     "unit": "b3@4",
+     "uid": 85122903,
+     "H": [
+      12,
+      15
+     ],
+     "log_take": {
+      "m": 2,
+      "hp": 30
+     },
+     "spikes_true_prev": 0,
+     "spikes_true_now": 1,
+     "spikes_known_approx": 1,
+     "spike_births": [
+      44
+     ],
+     "chk1_spike_adjacent": true,
+     "chk1_known_approx": true,
+     "chk2_two_or_more_true": false,
+     "chk2_two_or_more_known": false,
+     "stands": [
+      [
+       13,
+       15
+      ]
+     ],
+     "builder_pos_prev": [
+      14,
+      16
+     ],
+     "m_walk": 2,
+     "first_heal_round": 46,
+     "deadline": 48,
+     "H_hp_prev": 30,
+     "H_hp_min_to_deadline": 18,
+     "chk3_heal_in_time": "yes",
+     "heal_stand": {
+      "pos": [
+       13,
+       15
+      ],
+      "orth_to_H": true,
+      "min_cheb_to_spike": 2
+     },
+     "chk3_stand_cheb_ge2": true,
+     "end_true": {
+      "H_gone": 61,
+      "spikes_gone": 73,
+      "u_dead": 244
+     },
+     "release_log": [
+      54,
+      "hold line spiked"
+     ],
+     "spike_fates": {
+      "9220": [
+       73,
+       "removed without damage (own destroy or self)"
+      ]
+     },
+     "end": [
+      "released:hold line spiked",
+      54
+     ],
+     "rounds_held": 10,
+     "dist_to_stand_at_min_end_deadline": [
+      48,
+      0
+     ],
+     "chk4_after_end": {
+      "rc": 61,
+      "released_at": 54,
+      "release_within_5": true,
+      "same_tile_5": false,
+      "acts_rc+1..rc+5": [
+       [
+        [
+         "move",
+         20,
+         15
+        ]
+       ],
+       [
+        [
+         "move",
+         20,
+         14
+        ]
+       ],
+       [
+        [
+         "move",
+         20,
+         13
+        ]
+       ],
+       [
+        [
+         "move",
+         20,
+         12
+        ]
+       ],
+       [
+        [
+         "move",
+         19,
+         12
+        ]
+       ]
+      ]
+     },
+     "chk4_misfire": false,
+     "chain_rounds": 11,
+     "chain_connected_rounds": 11,
+     "chain_connected_at_take": true,
+     "chain_first_disconnected": null,
+     "heals_on_H": 6,
+     "heals_on_H_by_u": 6,
+     "s": 44,
+     "r_eval": 57,
+     "first_take_of_H_scene": true
+    }
+   ],
+   "keeps": [
+    {
+     "r": 50,
+     "unit": "b3@4",
+     "uid": 85122903,
+     "alert_tile": [
+      12,
+      16
+     ],
+     "H": [
+      12,
+      15
+     ],
+     "H_alive": true,
+     "spikes_adjacent_true": 1,
+     "released_by_log_before": false
+    },
+    {
+     "r": 54,
+     "unit": "b3@4",
+     "uid": 85122903,
+     "alert_tile": [
+      11,
+      16
+     ],
+     "H": [
+      12,
+      15
+     ],
+     "H_alive": true,
+     "spikes_adjacent_true": 1,
+     "released_by_log_before": false
+    }
+   ]
+  },
+  "scene_rounds": 10,
+  "scene_rows": 44,
+  "episodes": [
+   {
+    "H": [
+     12,
+     15
+    ],
+    "r_start": 45,
+    "r_end": 61,
+    "n_rows": 17,
+    "n_e_first": 1,
+    "truth_rows": 10,
+    "truth_K_rows": 10,
+    "first_truth": 45,
+    "first_truth_K": 45,
+    "conn_first": true,
+    "clear_first": true,
+    "m_min_first": 1,
+    "takes_in_episode": [
+     44
+    ],
+    "taken_within_2": true,
+    "missed": false,
+    "first_take_after_K": null,
+    "K_builder_acts_rk..rk+2": {
+     "77628": [
+      [
+       [
+        "move",
+        15,
+        16
+       ]
+      ],
+      [
+       [
+        "move",
+        15,
+        15
+       ]
+      ],
+      [
+       [
+        "move",
+        15,
+        14
+       ]
+      ]
+     ],
+     "54726": [
+      [
+       [
+        "move",
+        14,
+        13
+       ]
+      ],
+      [
+       [
+        "move",
+        15,
+        13
+       ]
+      ],
+      [
+       [
+        "move",
+        15,
+        12
+       ]
+      ]
+     ],
+     "22903": [
+      [
+       [
+        "move",
+        13,
+        15
+       ]
+      ],
+      [
+       [
+        "heal",
+        12,
+        15
+       ]
+      ],
+      [
+       [
+        "heal",
+        12,
+        15
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "H": [
+     12,
+     16
+    ],
+    "r_start": 45,
+    "r_end": 53,
+    "n_rows": 9,
+    "n_e_first": 1,
+    "truth_rows": 0,
+    "truth_K_rows": 0,
+    "first_truth": null,
+    "first_truth_K": null,
+    "conn_first": true,
+    "clear_first": false,
+    "m_min_first": null,
+    "takes_in_episode": []
+   },
+   {
+    "H": [
+     13,
+     16
+    ],
+    "r_start": 74,
+    "r_end": 82,
+    "n_rows": 9,
+    "n_e_first": 1,
+    "truth_rows": 0,
+    "truth_K_rows": 0,
+    "first_truth": null,
+    "first_truth_K": null,
+    "conn_first": false,
+    "clear_first": false,
+    "m_min_first": 12,
+    "takes_in_episode": []
+   },
+   {
+    "H": [
+     21,
+     1
+    ],
+    "r_start": 265,
+    "r_end": 273,
+    "n_rows": 9,
+    "n_e_first": 1,
+    "truth_rows": 0,
+    "truth_K_rows": 0,
+    "first_truth": null,
+    "first_truth_K": null,
+    "conn_first": false,
+    "clear_first": false,
+    "m_min_first": 5,
+    "takes_in_episode": []
+   }
+  ],
+  "n_episodes": 4,
+  "n_episodes_truth": 1,
+  "n_episodes_truth_K": 1,
+  "n_missed": 0,
+  "takes": [
+   {
+    "r": 44,
+    "H": [
+     12,
+     15
+    ],
+    "uid": 22903,
+    "snap": {
+     "prev": {
+      "conn": true,
+      "clear": true,
+      "known_clear": true,
+      "adj": 0,
+      "ok": true
+     },
+     "now": {
+      "conn": true,
+      "clear": true,
+      "known_clear": true,
+      "adj": 1,
+      "ok": true
+     }
+    },
+    "adj_spikes_true": 1,
+    "truth_conn": true,
+    "truth_clear": true,
+    "known_clear": true,
+    "log_line": 1,
+    "log_clear": 1,
+    "log_m": 2,
+    "truth_misfire_start": false,
+    "misfire_any_snapshot": false,
+    "no_adjacent_spike_true": false,
+    "unknown_spikes_total": 0,
+    "chain_first_disconnected": null,
+    "end": [
+     "released:hold line spiked",
+     54
+    ],
+    "rounds_held": 10,
+    "chain_connected_rounds": 11,
+    "chain_rounds": 11,
+    "first_take_of_H_scene": true,
+    "knowledge_branch": false,
+    "held_after_disconnect": null,
+    "misfire_duration": false
+   }
+  ]
+ },
+ "c1n_hit": {
+  "r_fire": 44,
+  "H": [
+   12,
+   15
+  ],
+  "r_div": 44,
+  "s": 44,
+  "r_eval": 57,
+  "spike0": 9220,
+  "spike0_died": 73,
+  "spike_alive_to_s9": true,
+  "arm_eval_round_used": 57,
+  "arm_H_alive": true,
+  "arm_chain_connected_through_r": true,
+  "cf_eval_round_used": 57,
+  "cf_H_alive": false,
+  "cf_H_first_gone": 53,
+  "arm_H_first_gone": 61,
+  "arm_n": 1000,
+  "cf_n": 1000,
+  "eval_clamped": [
+   false,
+   false
+  ],
+  "cat": "\uc801\uc911 (local)"
+ }
+}

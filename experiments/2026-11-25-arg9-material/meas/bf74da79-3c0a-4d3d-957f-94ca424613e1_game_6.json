@@ -1,0 +1,102 @@
+{
+ "gid": "bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6",
+ "arm": "fold",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "B",
+ "rounds": 769,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 2,
+  "n_ends": 1,
+  "starts": [
+   25,
+   130
+  ],
+  "ends": [
+   50
+  ],
+  "mine_final": 0,
+  "theirs_final": 10,
+  "rounds": 769,
+  "folds": [
+   {
+    "start": 25,
+    "end": 50,
+    "mine_truth": 0,
+    "theirs_truth": 1,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 1,
+    "bot_mine": 0,
+    "bot_theirs": 1,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 5,
+    "lead_longest_run": 5,
+    "fold_rounds": 25,
+    "misfire_duration": true,
+    "lead_run_start": 45,
+    "cause_flags": [],
+    "duration_run_start_truth": [
+     1,
+     1
+    ],
+    "duration_run_start_bot": [
+     0,
+     1
+    ],
+    "bot_first_not_behind_round": 47,
+    "lag_truth_lead_to_bot_not_behind": 2,
+    "rounds_bot_not_behind_to_fold_end": 3,
+    "duration_cause_flags": [
+     "R_DONE_lag (truth mine 1 > bot 0 at r45; born within 8: [(45, 79456)]) tie"
+    ]
+   },
+   {
+    "start": 130,
+    "end": null,
+    "mine_truth": 3,
+    "theirs_truth": 6,
+    "mine_truth_prev": 3,
+    "theirs_truth_prev": 6,
+    "bot_mine": 3,
+    "bot_theirs": 6,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 638,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 1
+ },
+ "e3_cf": {
+  "window": [
+   25,
+   50
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [],
+  "cf_departures": [
+   232
+  ],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [
+   45
+  ],
+  "cf_ti_births_in_window": [
+   45
+  ],
+  "arm_more_ti_harvesters": false,
+  "r_div": 21
+ }
+}

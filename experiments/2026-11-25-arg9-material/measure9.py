@@ -81,7 +81,7 @@ def one(gid):
         W = os.path.join(common.WORK9, gid)
         ga = m9.track(g0["path"], seat)          # server replay = truth
         res = {"gid": gid, "arm": g0["arm"], "team": g0["team"], "map": g0["map"], "seat": seat, "rounds": ga.n,
-               "fidelity_first_divergence": run["fidelity"]["first_divergence"]}
+               "fidelity_first_divergence": run["fidelity"]["first_divergence"], "log_fidelity_first_divergence": run.get("log_fidelity_first_divergence"), "dl_source": run.get("dl_source", "plain")}
         cfp = os.path.join(HERE, "cf", gid + ".json")
         cfj = json.load(open(cfp)) if os.path.isfile(cfp) else None
         err = os.path.join(W, "armlog.err")

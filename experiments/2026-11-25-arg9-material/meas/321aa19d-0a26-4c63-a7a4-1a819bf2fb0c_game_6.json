@@ -1,0 +1,84 @@
+{
+ "gid": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6",
+ "arm": "fold",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "A",
+ "rounds": 328,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 1,
+  "n_ends": 1,
+  "starts": [
+   26
+  ],
+  "ends": [
+   58
+  ],
+  "mine_final": 1,
+  "theirs_final": 3,
+  "rounds": 328,
+  "folds": [
+   {
+    "start": 26,
+    "end": 58,
+    "mine_truth": 0,
+    "theirs_truth": 1,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 1,
+    "bot_mine": 0,
+    "bot_theirs": 1,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 6,
+    "lead_longest_run": 6,
+    "fold_rounds": 32,
+    "misfire_duration": true,
+    "lead_run_start": 52,
+    "cause_flags": [],
+    "duration_run_start_truth": [
+     1,
+     1
+    ],
+    "duration_run_start_bot": [
+     0,
+     1
+    ],
+    "bot_first_not_behind_round": 55,
+    "lag_truth_lead_to_bot_not_behind": 3,
+    "rounds_bot_not_behind_to_fold_end": 3,
+    "duration_cause_flags": [
+     "R_DONE_lag (truth mine 1 > bot 0 at r52; born within 8: [(52, 81529)]) tie"
+    ]
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 1
+ },
+ "e3_cf": {
+  "window": [
+   26,
+   58
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [
+   246
+  ],
+  "cf_departures": [
+   108
+  ],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [
+   52
+  ],
+  "cf_ti_births_in_window": [
+   52
+  ],
+  "arm_more_ti_harvesters": false,
+  "r_div": 22
+ }
+}

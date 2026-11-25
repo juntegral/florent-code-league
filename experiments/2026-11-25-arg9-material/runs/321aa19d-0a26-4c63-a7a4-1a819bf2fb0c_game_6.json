@@ -1,0 +1,158 @@
+{
+ "gid": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6",
+ "arm": "fold",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 651752096,
+ "match": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/fold /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6/opp maps/tjorn.map26 --seed 651752096 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 328
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 328
+  },
+  "rounds_server": 328,
+  "rounds_local": 328
+ },
+ "dl_counts": {
+  "strike/fold/fold_start": 1,
+  "line.duel/in_vision.clocked/alert": 2,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "strike/fold/fold_end": 1,
+  "line.duel/out_vision.clocked/duel_spike": 3,
+  "line.duel/out_vision.clocked/duel_stop": 1
+ },
+ "dl": [
+  [
+   26,
+   26,
+   "c",
+   1,
+   [
+    3,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_start"
+  ],
+  [
+   32,
+   32,
+   "c",
+   1,
+   [
+    9,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   39,
+   39,
+   "c",
+   1,
+   [
+    6,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   47,
+   47,
+   "b0@1",
+   944645111,
+   [
+    5,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   58,
+   58,
+   "c",
+   1,
+   [
+    3,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_end"
+  ],
+  [
+   178,
+   178,
+   "b2@3",
+   105026528,
+   [
+    15,
+    16
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   237,
+   237,
+   "b2@3",
+   105026528,
+   [
+    17,
+    16
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   288,
+   288,
+   "b4@247",
+   315657990,
+   [
+    2,
+    6
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   302,
+   302,
+   "b4@247",
+   315657990,
+   [
+    3,
+    6
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_stop"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/fold_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6/opp maps/tjorn.map26 --seed 651752096 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_6/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 43634,
+ "sec": 14.8
+}

@@ -1,0 +1,185 @@
+{
+ "gid": "848bfd7b-e558-495a-8ddd-e01106632c04_game_4",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "A",
+ "rounds": 1000,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "b1": {
+  "n_fires": 1,
+  "fires_rows": [
+   [
+    1,
+    "b0@1",
+    718315932,
+    [
+     5,
+     1
+    ],
+    "barrier"
+   ]
+  ],
+  "b": {
+   "fires": [
+    {
+     "r": 1,
+     "unit": "b0@1",
+     "uid": 718315932,
+     "ore": [
+      5,
+      1
+     ],
+     "chk1_is_first_titanium_plan_ore": true,
+     "chk1_is_first_titanium_harvester_tile": false,
+     "chk1_is_first_titanium_plan_of_this_builder": true,
+     "first_titanium_plan_of_this_builder": [
+      1,
+      [
+       5,
+       1
+      ]
+     ],
+     "refire": false,
+     "harvester_life_on_O": [
+      [
+       11,
+       null,
+       58882,
+       null
+      ]
+     ],
+     "chk2_enemy_spike_adjacent_true": [
+      0,
+      0
+     ],
+     "chk2_known_approx": 0,
+     "plan_barrier_jobs": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "plan_jobs": 7,
+     "plan_conveyor_tiles": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "barriers_built_in_60": {
+      "4,0": 2,
+      "5,0": 5,
+      "6,1": 6,
+      "5,2": 7
+     },
+     "k_planned": 4,
+     "k_built_in_60": 4,
+     "unbuilt_tiles_occupant_at_window_end": {},
+     "ring_complete_round": 7,
+     "builder_dead_round_in_window": null,
+     "builder_hp_loss_rounds": [],
+     "game_ended_before_window_end": false,
+     "chk3_ring_all_built_60": true,
+     "chk3_exempt_builder_lost_or_attacked": false,
+     "chk3_planned_tiles_still_free_at_window_end": [],
+     "chk3_barriers_all_built_by_us": true,
+     "chk3_misfire": false,
+     "free_ring_tiles_at_window_end": [],
+     "chk4_min_region_size_cap60": 60,
+     "chk4_trapped_rounds": [],
+     "chk4_trapped": false,
+     "r3_first_enemy_near": {
+      "builder_cheb2": null,
+      "builder_cheb1": null,
+      "spike_cheb2": null,
+      "spike_cheb1": null
+     },
+     "r3_free_ring_tiles_then": {},
+     "ring_barriers_lost": []
+    }
+   ],
+   "first_ti_plan": {
+    "round": 1,
+    "uid": 718315932,
+    "ore": [
+     5,
+     1
+    ]
+   },
+   "first_ti_harvester": {
+    "round": 6,
+    "tile": [
+     1,
+     5
+    ]
+   }
+  },
+  "fires": [
+   {
+    "plan_mode": [
+     "out"
+    ],
+    "last_plan_event_for_ore": [
+     1,
+     "out"
+    ],
+    "r_fire": 1,
+    "ore": [
+     5,
+     1
+    ],
+    "is_first_ti_plan": true,
+    "is_first_ti_harvester_tile": false,
+    "planned": 4,
+    "plan_from_log": true,
+    "built_in_60": 4,
+    "ring_complete_round": 7,
+    "ring_complete_le_20": true,
+    "harvester_life": [
+     [
+      11,
+      null,
+      58882,
+      null
+     ]
+    ],
+    "spikes_beside_H_all_ring_standing": [],
+    "spikes_beside_H_ring_incomplete": [],
+    "enemy_came": [
+     104,
+     "spike",
+     3
+    ],
+    "H_loss_round": null,
+    "H_loss_cause": null,
+    "H_first_birth": 11,
+    "ring_barrier_first_lost": null,
+    "rounds_ring_loss_to_H_loss": null,
+    "base_H_life_on_O": "seat differs or no base game"
+   }
+  ]
+ },
+ "base_game": {
+  "gid": "31999272-fa1f-4caa-a440-959ed4bcd12f_game_4",
+  "seat": "B"
+ }
+}

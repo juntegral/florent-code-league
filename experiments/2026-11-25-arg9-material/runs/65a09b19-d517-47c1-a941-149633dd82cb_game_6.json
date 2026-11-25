@@ -1,0 +1,75 @@
+{
+ "gid": "65a09b19-d517-47c1-a941-149633dd82cb_game_6",
+ "arm": "fold",
+ "team": "Cookie SE",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 195141084,
+ "match": "65a09b19-d517-47c1-a941-149633dd82cb",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/fold maps/tjorn.map26 --seed 195141084 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_6/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 136
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 136
+  },
+  "rounds_server": 136,
+  "rounds_local": 136
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 3
+ },
+ "dl": [
+  [
+   52,
+   52,
+   "c",
+   2,
+   [
+    20,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   61,
+   61,
+   "c",
+   2,
+   [
+    20,
+    12
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   100,
+   100,
+   "c",
+   2,
+   [
+    21,
+    9
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/fold_log maps/tjorn.map26 --seed 195141084 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/65a09b19-d517-47c1-a941-149633dd82cb_game_6/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 15345,
+ "sec": 9.5
+}

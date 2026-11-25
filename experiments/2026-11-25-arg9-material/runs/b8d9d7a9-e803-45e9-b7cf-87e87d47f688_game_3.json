@@ -1,0 +1,76 @@
+{
+ "gid": "b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_3",
+ "arm": "ring",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1783451647,
+ "match": "b8d9d7a9-e803-45e9-b7cf-87e87d47f688",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring maps/fano.map26 --seed 1783451647 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_3/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 82
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 82
+  },
+  "rounds_server": 82,
+  "rounds_local": 82
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 2,
+  "line.duel/in_vision.clocked/duel_spike": 1
+ },
+ "dl": [
+  [
+   33,
+   33,
+   "c",
+   2,
+   [
+    7,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   63,
+   63,
+   "c",
+   2,
+   [
+    9,
+    12
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   78,
+   78,
+   "b4@48",
+   267274922,
+   [
+    8,
+    12
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log maps/fano.map26 --seed 1783451647 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b8d9d7a9-e803-45e9-b7cf-87e87d47f688_game_3/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 6522,
+ "sec": 8.9
+}

@@ -1,0 +1,85 @@
+{
+ "gid": "518578da-ffd4-4586-aa0b-1f64ebfad2e6_game_6",
+ "arm": "fold",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "A",
+ "rounds": 230,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 1,
+  "n_ends": 1,
+  "starts": [
+   32
+  ],
+  "ends": [
+   61
+  ],
+  "mine_final": 5,
+  "theirs_final": 1,
+  "rounds": 230,
+  "folds": [
+   {
+    "start": 32,
+    "end": 61,
+    "mine_truth": 0,
+    "theirs_truth": 1,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 1,
+    "bot_mine": 0,
+    "bot_theirs": 1,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 6,
+    "lead_longest_run": 6,
+    "fold_rounds": 29,
+    "misfire_duration": true,
+    "lead_run_start": 55,
+    "cause_flags": [],
+    "duration_run_start_truth": [
+     1,
+     1
+    ],
+    "duration_run_start_bot": [
+     0,
+     1
+    ],
+    "bot_first_not_behind_round": 58,
+    "lag_truth_lead_to_bot_not_behind": 3,
+    "rounds_bot_not_behind_to_fold_end": 3,
+    "duration_cause_flags": [
+     "R_DONE_lag (truth mine 1 > bot 0 at r55; born within 8: [(55, 98406)]) tie"
+    ]
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 1
+ },
+ "e3_cf": {
+  "window": [
+   32,
+   61
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [
+   143
+  ],
+  "cf_departures": [
+   145
+  ],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [
+   55,
+   60
+  ],
+  "cf_ti_births_in_window": [
+   55
+  ],
+  "arm_more_ti_harvesters": true,
+  "r_div": 28
+ }
+}

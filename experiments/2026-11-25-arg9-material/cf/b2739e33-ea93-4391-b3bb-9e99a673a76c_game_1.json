@@ -1,0 +1,44 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1",
+ "arm": "holdn",
+ "team": "Cookie SE",
+ "map": "senja",
+ "seat": "B",
+ "seed": 89076927,
+ "r_fire": 120,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/base maps/senja.map26 --seed 89076927 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1/cf_rec.replay26",
+ "r_div": 120,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(550385722, ('builder_bot', '(24, 25)', '40', 'None', 'B'), ('builder_bot', '(25, 24)', '28', 'None', 'B')), (758550372, ('conveyor', '(25, 24)', '8', '5', 'B'), ('conveyor', '(25, 24)', '20', '5', 'B'))]"
+ ],
+ "cmd_react": "PUPPET_REACT_FROM=119 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/base maps/senja.map26 --seed 89076927 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1/cf_base.replay26",
+ "react_vs_record_first_diff": 145,
+ "rounds_cf": 713,
+ "rounds_rec": 260,
+ "diffs": [
+  {
+   "unit_id": 550385722,
+   "born": [
+    0,
+    "builder_bot",
+    17,
+    20
+   ],
+   "base_cf": [
+    [
+     "move",
+     25,
+     24
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     24,
+     25
+    ]
+   ]
+  }
+ ],
+ "sec": 24.9
+}

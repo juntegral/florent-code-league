@@ -1,0 +1,77 @@
+{
+ "gid": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7",
+ "arm": "fold",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1863824481,
+ "match": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/fold /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/opp maps/heimaey.map26 --seed 1863824481 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  "rounds_server": 280,
+  "rounds_local": 280
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 1,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "strike/fold/fold_start": 1
+ },
+ "dl": [
+  [
+   24,
+   24,
+   "c",
+   1,
+   [
+    4,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   26,
+   26,
+   "b1@2",
+   646522356,
+   [
+    5,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   268,
+   268,
+   "c",
+   1,
+   [
+    3,
+    5
+   ],
+   "strike",
+   "fold",
+   "fold_start"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/fold_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/opp maps/heimaey.map26 --seed 1863824481 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 36195,
+ "sec": 16.2
+}

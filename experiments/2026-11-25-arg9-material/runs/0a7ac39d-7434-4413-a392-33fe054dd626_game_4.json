@@ -1,0 +1,130 @@
+{
+ "gid": "0a7ac39d-7434-4413-a392-33fe054dd626_game_4",
+ "arm": "ring",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 2139603001,
+ "match": "0a7ac39d-7434-4413-a392-33fe054dd626",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/0a7ac39d-7434-4413-a392-33fe054dd626_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring maps/dovre.map26 --seed 2139603001 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/0a7ac39d-7434-4413-a392-33fe054dd626_game_4/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 429
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 429
+  },
+  "rounds_server": 429,
+  "rounds_local": 429
+ },
+ "dl_counts": {
+  "chain.plan/ring/barrier": 1,
+  "line.duel/in_vision.clocked/alert": 3,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.duel/out_vision.clocked/duel_spike": 1
+ },
+ "dl": [
+  [
+   1,
+   1,
+   "b0@1",
+   479604475,
+   [
+    29,
+    25
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ],
+  [
+   63,
+   63,
+   "c",
+   2,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   74,
+   74,
+   "c",
+   2,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   101,
+   101,
+   "b0@1",
+   479604475,
+   [
+    27,
+    24
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   103,
+   103,
+   "b2@3",
+   961575815,
+   [
+    24,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   125,
+   125,
+   "c",
+   2,
+   [
+    30,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   226,
+   226,
+   "b1@2",
+   617702142,
+   [
+    17,
+    16
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/0a7ac39d-7434-4413-a392-33fe054dd626_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log maps/dovre.map26 --seed 2139603001 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/0a7ac39d-7434-4413-a392-33fe054dd626_game_4/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 23185,
+ "sec": 18.6
+}

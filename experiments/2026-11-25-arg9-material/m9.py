@@ -214,36 +214,41 @@ def c1n_analyze(g, seat, run, errpath):
     res["n_episodes_truth"] = sum(1 for e in out_eps if e["truth_rows"])
     res["n_episodes_truth_K"] = sum(1 for e in out_eps if e["truth_K_rows"])
     res["n_missed"] = sum(1 for e in out_eps if e.get("missed"))
-    # misfires by truth and knowledge branch, per take
+    # misfires by truth and knowledge branch, per take. The bot's turn r of seat B sees the other seat's turn-r actions, seat A's does not, and a
+    # replay snapshot holds whole turns: truth is read at both snapshots r0-1 and r0 (spikes alive at either count), a take is a truth misfire when
+    # (conn and clear) fail at BOTH snapshots (misfire_any_snapshot: at least one).
     tk_rows = []
     for e in res["b"]["takes"]:
         r0 = e["r"]; H = tuple(e["H"]); u = e["uid"]
-        S = at(g, r0 - 1)
-        spk = spikes_of(S, en)
-        reach_all = reach_of(spk)
+        spk_u = {i: xy for (i, xy) in spikes_of(at(g, r0 - 1), en) + spikes_of(at(g, r0), en)}
+        spk = list(spk_u.items())
         known = [(i, xy) for (i, xy) in spk if known_at(g, i, r0, seat, cache)]
+        kn_ids = {i for (i, _) in known}
+        reach_all = reach_of(spk)
         reach_kn = reach_of(known)
-        conn = chain_connected(g, r0 - 1, H, seat)[0]
-        clear_t = chain_connected_avoid(g, r0 - 1, H, seat, reach_all) if conn else False
-        clear_k = chain_connected_avoid(g, r0 - 1, H, seat, reach_kn) if conn else False
-        adj_t = [(i, xy) for (i, xy) in spk if xy != H and cheb(xy, H) <= 1]
+        sn = {}
+        for tag, s_ in (("prev", r0 - 1), ("now", r0)):
+            conn = chain_connected(g, s_, H, seat)[0]
+            clear_t = chain_connected_avoid(g, s_, H, seat, reach_all) if conn else False
+            clear_k = chain_connected_avoid(g, s_, H, seat, reach_kn) if conn else False
+            adj = [(i, xy) for (i, xy) in spikes_of(at(g, s_), en) if xy != H and cheb(xy, H) <= 1]
+            sn[tag] = {"conn": conn, "clear": clear_t, "known_clear": clear_k, "adj": len(adj), "ok": bool(conn and clear_t)}
         lg = next((x for x in tl if x["r"] == r0 and x["id"] == u and x["H"] == H), None)
-        bad_spikes = []
-        if conn and not clear_t:
-            # spikes whose reach covers a line tile: the unknown ones are the knowledge branch's cause
-            for (i, xy) in spk:
-                if i not in [k[0] for k in known]:
-                    bad_spikes.append(i % 100000)
-        row = {"r": r0, "H": H, "uid": u % 100000, "adj_spikes_true": len(adj_t), "truth_conn": conn, "truth_clear": clear_t, "known_clear": clear_k,
+        row = {"r": r0, "H": H, "uid": u % 100000, "snap": sn,
+               "adj_spikes_true": max(sn["prev"]["adj"], sn["now"]["adj"]),
+               "truth_conn": sn["prev"]["conn"] or sn["now"]["conn"], "truth_clear": sn["prev"]["clear"] or sn["now"]["clear"],
+               "known_clear": sn["prev"]["known_clear"] or sn["now"]["known_clear"],
                "log_line": lg["line"] if lg else None, "log_clear": lg["clear"] if lg else None, "log_m": lg["m"] if lg else None,
-               "truth_misfire_start": (not conn) or (not clear_t),
-               "no_adjacent_spike_true": len(adj_t) == 0,
-               "unknown_spikes_total": len([1 for (i, xy) in spk if i not in [k[0] for k in known]]),
+               "truth_misfire_start": not (sn["prev"]["ok"] or sn["now"]["ok"]),
+               "misfire_any_snapshot": not (sn["prev"]["ok"] and sn["now"]["ok"]),
+               "no_adjacent_spike_true": sn["prev"]["adj"] == 0 and sn["now"]["adj"] == 0,
+               "unknown_spikes_total": len([1 for (i, xy) in spk if i not in kn_ids]),
                "chain_first_disconnected": e.get("chain_first_disconnected"), "end": e["end"], "rounds_held": e["rounds_held"],
                "chain_connected_rounds": e["chain_connected_rounds"], "chain_rounds": e["chain_rounds"], "first_take_of_H_scene": e.get("first_take_of_H_scene")}
         row["knowledge_branch"] = bool(row["truth_misfire_start"] and lg and lg["line"] == 1 and lg["clear"] == 1)
-        if row["truth_misfire_start"]:
-            row["why"] = "chain not connected in truth" if not conn else "line tile in a live enemy spike's reach (truth); known-spike reach clear=%s" % clear_k
+        if row["misfire_any_snapshot"]:
+            bad = sn["prev"] if not sn["prev"]["ok"] else sn["now"]
+            row["why"] = "chain not connected (truth)" if not bad["conn"] else "line tile in a live enemy spike's reach (truth); known-spike reach clear=%s" % bad["known_clear"]
         c = e.get("chain_first_disconnected")
         row["held_after_disconnect"] = (e["end"][1] - c) if c is not None else None
         row["misfire_duration"] = bool(c is not None and e["end"][1] - c > SPIKE_RELOAD)
@@ -311,9 +316,18 @@ def b1_analyze(g, seat, run, errpath, base=None):
     for e in res["b"]["fires"]:
         O = tuple(e["ore"]); r0 = e["r"]
         bj = [tuple(q) for q in e["plan_barrier_jobs"]]
-        row = {"r_fire": r0, "ore": O, "is_first_ti_plan": e["chk1_is_first_titanium_plan_ore"], "is_first_ti_harvester_tile": e["chk1_is_first_titanium_harvester_tile"],
-               "planned": len(bj), "built_in_60": e["k_built_in_60"], "ring_complete_round": e["ring_complete_round"],
-               "ring_complete_le_20": (e["ring_complete_round"] is not None and e["ring_complete_round"] <= 20),
+        fb = False
+        if not bj:
+            # ring decided later than the plan event (ring_later path, dec_claim.ring_seen) or no plan line at the fire round: the ring tiles are the barriers
+            # of mine placed within Chebyshev 1 of the ore during [fire, fire+60]
+            bj = sorted({(b[2], b[3]) for i, b in g.born.items() if b[1] == "barrier" and b[4] == seat and cheb((b[2], b[3]), O) <= 1 and r0 <= b[0] <= r0 + 60})
+            fb = True
+        pm = [gr[2] for (rr, ii, kk, gr) in log if kk == "plan" and rr == r0 and (int(gr[0]), int(gr[1])) == O]
+        pb = sorted((rr, gr[2]) for (rr, ii, kk, gr) in log if kk == "plan" and rr <= r0 and (int(gr[0]), int(gr[1])) == O)
+        rc = e["ring_complete_round"] if not fb else (max(b[0] for i, b in g.born.items() if b[1] == "barrier" and b[4] == seat and (b[2], b[3]) in bj and r0 <= b[0] <= r0 + 60) if bj else None)
+        row = {"plan_mode": pm[:2], "last_plan_event_for_ore": list(pb[-1]) if pb else None, "r_fire": r0, "ore": O, "is_first_ti_plan": e["chk1_is_first_titanium_plan_ore"], "is_first_ti_harvester_tile": e["chk1_is_first_titanium_harvester_tile"],
+               "planned": len(bj), "plan_from_log": not fb, "built_in_60": e["k_built_in_60"] if not fb else len(bj),
+               "ring_complete_round": rc, "ring_complete_le_20": rc is not None and rc <= 20,
                "harvester_life": e["harvester_life_on_O"]}
         # ring tiles standing at each snapshot: our barrier on every planned tile
         def standing(r):
@@ -413,6 +427,16 @@ def e3_analyze(g, seat, run, errpath):
                 run_len = 0
         row["lead_rounds_total"] = tot; row["lead_longest_run"] = best; row["fold_rounds"] = max(0, end - s0)
         row["misfire_duration"] = best > 4
+        # start round of the longest lead run (for the duration branch: what the bot counted then)
+        run_len = 0; bst = 0; bst_start = None
+        for r in range(s0, end):
+            if n_s(mine, r) >= n_s(theirs, r):
+                run_len += 1
+                if run_len > bst:
+                    bst = run_len; bst_start = r - run_len + 1
+            else:
+                run_len = 0
+        row["lead_run_start"] = bst_start
         # cause branches (flags; for misfire_start and misfire_duration alike, at the start)
         causes = []
         if d is not None:
@@ -428,6 +452,31 @@ def e3_analyze(g, seat, run, errpath):
                 if not young and not reb:
                     causes.append("other (truth mine %d > bot %d, no young/rebuilt harvester)" % (mt, d[0]))
         row["cause_flags"] = causes
+        # the same cause test at the first round of the longest lead run when the fold lasted > 4 rounds into a lead (duration branch)
+        dcauses = []
+        if row["misfire_duration"] and row["lead_run_start"] is not None:
+            rl = row["lead_run_start"]
+            mtl, ttl = n_s(mine, rl), n_s(theirs, rl)
+            row["duration_run_start_truth"] = [mtl, ttl]
+            bs = dbg.get(rl)
+            row["duration_run_start_bot"] = list(bs[:2]) if bs else None
+            f0 = next((rr_ for rr_ in range(rl, end + 8) if rr_ in dbg and dbg[rr_][2] == 0), None)     # first round the bot's own test says "not behind"
+            row["bot_first_not_behind_round"] = f0
+            row["lag_truth_lead_to_bot_not_behind"] = (f0 - rl) if f0 is not None else None
+            row["rounds_bot_not_behind_to_fold_end"] = (e0 - f0) if (e0 is not None and f0 is not None) else None
+            if bs is not None:
+                if bs[1] > ttl:
+                    dcauses.append("dead_enemy_harvester_kept (bot theirs %d > truth %d at r%d)" % (bs[1], ttl, rl))
+                if mtl > bs[0]:
+                    young = [(b, i % 100000) for T, L in tile_births.items() for (b, i) in L if b <= rl and (g.died.get(i) is None or g.died.get(i) > rl) and rl - b <= 8]
+                    reb = [T for T, L in tile_births.items() if len(L) >= 2 and any(b <= rl and (g.died.get(i) is None or g.died.get(i) > rl) for (b, i) in L[1:])]
+                    if young:
+                        dcauses.append("R_DONE_lag (truth mine %d > bot %d at r%d; born within 8: %s)%s" % (mtl, bs[0], rl, young, " tie" if mtl == ttl else ""))
+                    if reb:
+                        dcauses.append("rebuilt_harvester_without_R_DONE (tiles %s)" % reb)
+                    if not young and not reb:
+                        dcauses.append("other (truth mine %d > bot %d)" % (mtl, bs[0]))
+        row["duration_cause_flags"] = dcauses
         rows.append(row)
     res["folds"] = rows
     res["n_misfire_start"] = sum(1 for x in rows if x["misfire_start"])

@@ -1,0 +1,327 @@
+{
+ "gid": "848bfd7b-e558-495a-8ddd-e01106632c04_game_7",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1654586043,
+ "match": "848bfd7b-e558-495a-8ddd-e01106632c04",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/opp maps/heimaey.map26 --seed 1654586043 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 550
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 550
+  },
+  "rounds_server": 550,
+  "rounds_local": 550
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 12,
+  "line.duel/in_vision.clocked/duel_spike": 3,
+  "line.duel/out_vision.clocked/duel_spike": 3,
+  "line.duel/guard/keep": 2,
+  "line.duel/in_vision.clocked/duel_stop": 1,
+  "chain.plan/ring/barrier": 1
+ },
+ "dl": [
+  [
+   27,
+   27,
+   "c",
+   1,
+   [
+    8,
+    1
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b0@1",
+   673384799,
+   [
+    9,
+    0
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   246,
+   246,
+   "b2@3",
+   646027153,
+   [
+    13,
+    3
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   255,
+   255,
+   "b2@3",
+   646027153,
+   [
+    11,
+    1
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   260,
+   260,
+   "c",
+   1,
+   [
+    7,
+    1
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   271,
+   271,
+   "c",
+   1,
+   [
+    8,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   288,
+   288,
+   "c",
+   1,
+   [
+    6,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   304,
+   304,
+   "c",
+   1,
+   [
+    9,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   304,
+   304,
+   "b1@2",
+   572723015,
+   [
+    17,
+    2
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   306,
+   306,
+   "b1@2",
+   572723015,
+   [
+    11,
+    1
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   314,
+   314,
+   "c",
+   1,
+   [
+    7,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   323,
+   323,
+   "b2@3",
+   646027153,
+   [
+    8,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   327,
+   327,
+   "b5@135",
+   524598967,
+   [
+    7,
+    4
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   333,
+   333,
+   "b1@2",
+   572723015,
+   [
+    12,
+    2
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   337,
+   337,
+   "b2@3",
+   646027153,
+   [
+    8,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   374,
+   374,
+   "c",
+   1,
+   [
+    6,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   386,
+   386,
+   "c",
+   1,
+   [
+    5,
+    1
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   398,
+   398,
+   "c",
+   1,
+   [
+    5,
+    3
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   418,
+   418,
+   "c",
+   1,
+   [
+    3,
+    11
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   430,
+   430,
+   "c",
+   1,
+   [
+    0,
+    11
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   497,
+   497,
+   "c",
+   1,
+   [
+    4,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   500,
+   500,
+   "b4@410",
+   677464481,
+   [
+    0,
+    10
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/opp maps/heimaey.map26 --seed 1654586043 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 46935,
+ "sec": 49.9
+}

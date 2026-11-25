@@ -1,0 +1,105 @@
+{
+ "gid": "bf74da79-3c0a-4d3d-957f-94ca424613e1_game_5",
+ "arm": "fold",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "B",
+ "rounds": 748,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 3,
+  "n_ends": 3,
+  "starts": [
+   182,
+   283,
+   377
+  ],
+  "ends": [
+   231,
+   371,
+   396
+  ],
+  "mine_final": 0,
+  "theirs_final": 9,
+  "rounds": 748,
+  "folds": [
+   {
+    "start": 182,
+    "end": 231,
+    "mine_truth": 3,
+    "theirs_truth": 6,
+    "mine_truth_prev": 3,
+    "theirs_truth_prev": 6,
+    "bot_mine": 5,
+    "bot_theirs": 6,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 49,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   },
+   {
+    "start": 283,
+    "end": 371,
+    "mine_truth": 0,
+    "theirs_truth": 7,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 7,
+    "bot_mine": 5,
+    "bot_theirs": 6,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 88,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   },
+   {
+    "start": 377,
+    "end": 396,
+    "mine_truth": 0,
+    "theirs_truth": 7,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 7,
+    "bot_mine": 5,
+    "bot_theirs": 6,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 19,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 0
+ },
+ "e3_cf": {
+  "window": [
+   182,
+   231
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [],
+  "cf_departures": [],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [],
+  "cf_ti_births_in_window": [],
+  "arm_more_ti_harvesters": false,
+  "r_div": 70
+ }
+}

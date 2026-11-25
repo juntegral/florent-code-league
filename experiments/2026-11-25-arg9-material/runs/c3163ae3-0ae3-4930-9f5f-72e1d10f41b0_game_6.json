@@ -1,0 +1,116 @@
+{
+ "gid": "c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_6",
+ "arm": "ring",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 1109041805,
+ "match": "c3163ae3-0ae3-4930-9f5f-72e1d10f41b0",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_6/opp maps/tjorn.map26 --seed 1109041805 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_6/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 4,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "chain.plan/ring/barrier": 1
+ },
+ "dl": [
+  [
+   31,
+   31,
+   "c",
+   1,
+   [
+    7,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   35,
+   35,
+   "c",
+   1,
+   [
+    6,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   44,
+   44,
+   "b3@4",
+   659850986,
+   [
+    5,
+    14
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   62,
+   62,
+   "c",
+   1,
+   [
+    6,
+    14
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   333,
+   333,
+   "c",
+   1,
+   [
+    6,
+    17
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   361,
+   361,
+   "b0@312",
+   115361076,
+   [
+    0,
+    1
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_6/opp maps/tjorn.map26 --seed 1109041805 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_6/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 56687,
+ "sec": 24.8
+}

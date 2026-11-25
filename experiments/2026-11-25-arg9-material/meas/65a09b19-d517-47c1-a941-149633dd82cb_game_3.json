@@ -1,0 +1,61 @@
+{
+ "gid": "65a09b19-d517-47c1-a941-149633dd82cb_game_3",
+ "arm": "fold",
+ "team": "Cookie SE",
+ "map": "fano",
+ "seat": "B",
+ "rounds": 1000,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 1,
+  "n_ends": 0,
+  "starts": [
+   403
+  ],
+  "ends": [],
+  "mine_final": 0,
+  "theirs_final": 4,
+  "rounds": 1000,
+  "folds": [
+   {
+    "start": 403,
+    "end": null,
+    "mine_truth": 2,
+    "theirs_truth": 3,
+    "mine_truth_prev": 2,
+    "theirs_truth_prev": 3,
+    "bot_mine": 2,
+    "bot_theirs": 3,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 596,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 0
+ },
+ "e3_cf": {
+  "window": [
+   403,
+   999
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [],
+  "cf_departures": [],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [],
+  "cf_ti_births_in_window": [],
+  "arm_more_ti_harvesters": false,
+  "r_div": 34
+ }
+}

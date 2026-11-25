@@ -1,0 +1,71 @@
+{
+ "gid": "94841153-bba6-4a9d-b0e7-49f0f21c165d_game_5",
+ "arm": "fold",
+ "team": "Torsko",
+ "map": "hallands",
+ "seat": "B",
+ "rounds": 1000,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 1,
+  "n_ends": 1,
+  "starts": [
+   301
+  ],
+  "ends": [
+   936
+  ],
+  "mine_final": 1,
+  "theirs_final": 11,
+  "rounds": 1000,
+  "folds": [
+   {
+    "start": 301,
+    "end": 936,
+    "mine_truth": 0,
+    "theirs_truth": 8,
+    "mine_truth_prev": 0,
+    "theirs_truth_prev": 8,
+    "bot_mine": 5,
+    "bot_theirs": 7,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 635,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [],
+    "duration_cause_flags": []
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 0
+ },
+ "e3_cf": {
+  "window": [
+   301,
+   936
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [],
+  "cf_departures": [],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [
+   416,
+   768,
+   904
+  ],
+  "cf_ti_births_in_window": [
+   416,
+   768,
+   904
+  ],
+  "arm_more_ti_harvesters": false,
+  "r_div": 64
+ }
+}

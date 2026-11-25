@@ -1,0 +1,101 @@
+{
+ "gid": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_3",
+ "arm": "fold",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "A",
+ "rounds": 301,
+ "fidelity_first_divergence": null,
+ "log_fidelity_first_divergence": null,
+ "dl_source": "plain",
+ "e3": {
+  "n_starts": 2,
+  "n_ends": 2,
+  "starts": [
+   16,
+   40
+  ],
+  "ends": [
+   20,
+   58
+  ],
+  "mine_final": 3,
+  "theirs_final": 2,
+  "rounds": 301,
+  "folds": [
+   {
+    "start": 16,
+    "end": 20,
+    "mine_truth": 1,
+    "theirs_truth": 2,
+    "mine_truth_prev": 1,
+    "theirs_truth_prev": 2,
+    "bot_mine": 0,
+    "bot_theirs": 1,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 0,
+    "lead_longest_run": 0,
+    "fold_rounds": 4,
+    "misfire_duration": false,
+    "lead_run_start": null,
+    "cause_flags": [
+     "R_DONE_lag (truth mine 1 > bot 0; my Ti harvesters born within 8 rounds: [(13, 63573)])"
+    ],
+    "duration_cause_flags": []
+   },
+   {
+    "start": 40,
+    "end": 58,
+    "mine_truth": 1,
+    "theirs_truth": 2,
+    "mine_truth_prev": 1,
+    "theirs_truth_prev": 2,
+    "bot_mine": 1,
+    "bot_theirs": 2,
+    "misfire_start": false,
+    "misfire_start_prev": false,
+    "lead_rounds_total": 7,
+    "lead_longest_run": 7,
+    "fold_rounds": 18,
+    "misfire_duration": true,
+    "lead_run_start": 51,
+    "cause_flags": [],
+    "duration_run_start_truth": [
+     2,
+     2
+    ],
+    "duration_run_start_bot": [
+     1,
+     2
+    ],
+    "bot_first_not_behind_round": 55,
+    "lag_truth_lead_to_bot_not_behind": 4,
+    "rounds_bot_not_behind_to_fold_end": 3,
+    "duration_cause_flags": [
+     "R_DONE_lag (truth mine 2 > bot 1 at r51; born within 8: [(51, 93648)]) tie"
+    ]
+   }
+  ],
+  "n_misfire_start": 0,
+  "n_misfire_duration": 1
+ },
+ "e3_cf": {
+  "window": [
+   16,
+   20
+  ],
+  "layout_arm": "v3",
+  "layout_cf": "v3",
+  "arm_departures": [],
+  "cf_departures": [
+   176
+  ],
+  "cf_departs_in_window": null,
+  "arm_departs_in_window": null,
+  "arm_ti_births_in_window": [],
+  "cf_ti_births_in_window": [],
+  "arm_more_ti_harvesters": false,
+  "r_div": 12
+ }
+}
