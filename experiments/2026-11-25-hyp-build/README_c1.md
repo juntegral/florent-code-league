@@ -1,5 +1,10 @@
 # C1 `line.hold`: 가시 곁 하베스터를 고쳐 버티기 (가설 2026-11-25 C1, 순위 1, 주인 `dec_line`)
 
+## 커밋
+
+- C1의 코드와 이 폴더의 C1 결과는 **자동 WIP 스냅숏 커밋 `d4779e1`**에 들어갔다("hypothesis switches build in progress (not yet checked)"). 그 커밋에는 아직 시험하지 않은 B1·A4·A2·E3의 코드도 함께 들어 있다(모두 SHIP3D에서 꺼짐). 이미 밀어 올라가 있어서 기록은 다시 쓰지 않았다(`experiments/2026-11-25-v15-step45/README.md`의 앞선 예와 같다).
+- 시험한 나무는 `$S/c1b`다(fb56418 + 이 항목의 파일: builder, comms, dec_line, entries, params, world_home, main_ship3d_hold). 뒤 항목의 시험은 그 항목까지의 나무로 한다(`stage.py`). 마지막 항목(E3)의 같음 시험은 모든 스위치가 들어간 나무로 한다.
+
 ## 지은 것
 
 - params `line.hold`(switch, SHIP3D에서 꺼짐), 묶음 `entries.HOLD`, 입구 `bots/v15/main_ship3d_hold.py`(SHIP3D + HOLD + MARK).
