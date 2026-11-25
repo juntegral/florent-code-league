@@ -1,0 +1,25 @@
+cmd: python3 -I ops/challenge.py compare 19 20 --set top5_holdout (after python3 -I ops/challenge.py collect)
+compare: our version 20 (B) against 19 (A) on set top5_holdout; 15 paired blocks (opponent submission, map)
+  opponent       map         d_A   d_B      dm  seats A/B
+  AlphaDuck      inari      1.00  1.00  +0.013  B/B
+  AlphaDuck      lofoten    0.00  0.00  +0.000  B/B
+  AlphaDuck      samso      0.00  0.00  +0.000  B/B
+  Cookie SE      inari      0.00  0.00  -0.000  AB/AB
+  Cookie SE      lofoten    0.00  0.00  +0.009  AB/AB
+  Cookie SE      samso      1.00  0.50  -0.500  AB/AB
+  EMPEROR Tung   inari      0.00  0.00  -0.000  AB/A
+  EMPEROR Tung   lofoten    0.00  0.00  -0.056  AB/A
+  EMPEROR Tung   samso      0.00  0.00  +0.000  AB/A
+  Merch Trader   inari      0.00  0.00  -0.000  AB/AB
+  Merch Trader   lofoten    0.00  0.00  +0.000  AB/AB
+  Merch Trader   samso      0.00  0.00  +0.000  AB/AB
+  O(1)           inari      1.00  1.00  -0.014  B/AB
+  O(1)           lofoten    0.50  0.00  -0.246  B/AB
+  O(1)           samso      0.00  0.00  +0.040  B/AB
+  dm mean -0.0504 SE 0.0364 (detectable ~0.1018) | dd mean -0.0667 SE 0.0454 | d pairs better 0 worse 2, sign test p=1.0000
+  opponent AlphaDuck      blocks 3  dd mean +0.000 SE 0.000
+  opponent Cookie SE      blocks 3  dd mean -0.167 SE 0.167
+  opponent EMPEROR Tung   blocks 3  dd mean +0.000 SE 0.000
+  opponent Merch Trader   blocks 3  dd mean +0.000 SE 0.000
+  opponent O(1)           blocks 3  dd mean -0.167 SE 0.167
+verdict: fail (mean dd -0.067 < 0)
