@@ -1,0 +1,67 @@
+$ python3 -I experiments/2026-11-25-hyp-build/tile_track.py <on: id_sen vs early_sentinel hallands seat A> '7,1;7,0;8,1;6,1' 50 110
+r50   (7, 1)    [('builder_bot', '40', 'B')]
+r50   (7, 0)    []
+r50   (8, 1)    []
+r50   (6, 1)    []
+r51   (7, 1)    []
+r51   (6, 1)    [('builder_bot', '40', 'B')]
+r52   (7, 1)    [('sentinel', '40', 'B')]
+r57   (8, 1)    [('builder_bot', '40', 'A')]
+r58   (8, 1)    []
+r59   (7, 0)    [('spike', '40', 'A')]
+r60   (7, 1)    [('sentinel', '28', 'B')]
+r60   (8, 1)    [('builder_bot', '40', 'A')]
+r60   (6, 1)    [('builder_bot', '28', 'B')]
+r61   (8, 1)    []
+r64   (7, 1)    [('sentinel', '16', 'B')]
+r64   (6, 1)    [('builder_bot', '16', 'B')]
+r68   (7, 1)    [('sentinel', '4', 'B')]
+r68   (6, 1)    [('builder_bot', '4', 'B')]
+r72   (7, 1)    []
+r72   (6, 1)    []
+r73   (6, 1)    [('sentinel', '40', 'B')]
+r76   (6, 1)    [('sentinel', '28', 'B')]
+r80   (6, 1)    [('sentinel', '16', 'B')]
+r84   (6, 1)    [('sentinel', '4', 'B')]
+r88   (6, 1)    []
+r89   (6, 1)    [('sentinel', '40', 'B')]
+r92   (6, 1)    [('sentinel', '28', 'B')]
+r96   (6, 1)    [('sentinel', '16', 'B')]
+r100  (6, 1)    [('sentinel', '4', 'B')]
+r104  (6, 1)    []
+r105  (6, 1)    [('sentinel', '40', 'B')]
+r108  (6, 1)    [('sentinel', '28', 'B')]
+
+$ python3 -I experiments/2026-11-25-hyp-build/tile_track.py <base: id_bmark vs early_sentinel hallands seat A> '7,1;7,0;8,1;6,1' 50 110
+r50   (7, 1)    [('builder_bot', '40', 'B')]
+r50   (7, 0)    []
+r50   (8, 1)    []
+r50   (6, 1)    []
+r51   (7, 1)    []
+r51   (6, 1)    [('builder_bot', '40', 'B')]
+r52   (7, 1)    [('sentinel', '40', 'B')]
+r62   (8, 1)    [('spike', '40', 'A')]
+r63   (7, 1)    [('sentinel', '28', 'B')]
+r67   (7, 1)    [('sentinel', '16', 'B')]
+r71   (7, 1)    [('sentinel', '4', 'B')]
+r75   (7, 1)    []
+r76   (7, 1)    [('sentinel', '40', 'B')]
+r79   (7, 1)    [('sentinel', '28', 'B')]
+r83   (7, 1)    [('sentinel', '16', 'B')]
+r87   (7, 1)    [('sentinel', '4', 'B')]
+r91   (7, 1)    []
+r92   (7, 1)    [('sentinel', '40', 'B')]
+r95   (7, 1)    [('sentinel', '28', 'B')]
+r99   (7, 1)    [('sentinel', '16', 'B')]
+r103  (7, 1)    [('sentinel', '4', 'B')]
+r107  (7, 1)    []
+r108  (7, 1)    [('sentinel', '40', 'B')]
+
+$ python3 -I tools/replay/dl_decode.py <on> --team A (turret.answer)
+line t53   A u906681840    7,1   turret.answer offline              offline b0@1
+line t59   A u35615129     7,1   turret.answer offline              offline b3@4
+line t59   A u906681840    7,0   turret.answer offline              spike b0@1
+line t67   A u153334590    7,1   turret.answer offline              offline b2@3
+line t69   A u370780532    7,1   turret.answer offline              offline b1@2
+line t76   A u714326543    6,1   turret.answer offline              offline b4@74
+line t108  A u408118124    6,1   turret.answer offline              offline b5@75
