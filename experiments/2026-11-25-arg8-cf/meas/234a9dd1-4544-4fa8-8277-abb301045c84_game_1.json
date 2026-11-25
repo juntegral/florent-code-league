@@ -1,0 +1,102 @@
+{
+ "gid": "234a9dd1-4544-4fa8-8277-abb301045c84_game_1",
+ "arm": "risk",
+ "team": "Pantheon",
+ "map": "senja",
+ "seat": "A",
+ "r_div": 92,
+ "r_fire": 88,
+ "n_fires": 1,
+ "arm_rounds": 149,
+ "cf_rounds": 149,
+ "b": {
+  "fires": [
+   {
+    "r": 88,
+    "unit": "b4@35",
+    "uid": 486894711,
+    "ore": [
+     23,
+     1
+    ],
+    "log": {
+     "len_bfs": 12,
+     "len_detour": 40,
+     "reach_bfs": 4,
+     "reach_detour": 0,
+     "lim": 40
+    },
+    "chk1_bfs_through_known_range": true,
+    "chk2_detour_reach_not_fewer": false,
+    "chk3_detour_longer_than_lim": false,
+    "line_arm": {
+     "u": 486894711,
+     "ore": [
+      23,
+      1
+     ],
+     "r_fire": 88,
+     "plan": 88,
+     "n_plan_tiles": 40,
+     "plan_has_harvester_job": true,
+     "plan_tiles_in_true_spike_reach": 0,
+     "n_placed": 0,
+     "r_last": null,
+     "killed_by_spike": 0,
+     "killed_other": 0,
+     "first_connected": null
+    }
+   }
+  ]
+ },
+ "n_log_detours": 1,
+ "d": [
+  {
+   "r_fire": 88,
+   "unit": "b4@35",
+   "ore": [
+    23,
+    1
+   ],
+   "r_fire_before_r_div": true,
+   "arm": {
+    "u": 486894711,
+    "ore": [
+     23,
+     1
+    ],
+    "r_fire": 88,
+    "plan": 88,
+    "n_plan_tiles": 40,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 0,
+    "n_placed": 0,
+    "r_last": null,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "first_connected": null
+   },
+   "cf": {
+    "u": 486894711,
+    "ore": [
+     23,
+     1
+    ],
+    "r_fire": 88,
+    "plan": 88,
+    "n_plan_tiles": 12,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 4,
+    "n_placed": 0,
+    "r_last": null,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "first_connected": null
+   },
+   "first_connected_arm": null,
+   "first_connected_cf": null,
+   "differs": false,
+   "detour_added_tiles": 28
+  }
+ ]
+}

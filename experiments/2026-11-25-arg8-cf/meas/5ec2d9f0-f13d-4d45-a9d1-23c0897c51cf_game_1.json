@@ -1,0 +1,102 @@
+{
+ "gid": "5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_1",
+ "arm": "risk",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "A",
+ "r_div": 27,
+ "r_fire": 27,
+ "n_fires": 1,
+ "arm_rounds": 104,
+ "cf_rounds": 96,
+ "b": {
+  "fires": [
+   {
+    "r": 27,
+    "unit": "b2@3",
+    "uid": 114297254,
+    "ore": [
+     22,
+     8
+    ],
+    "log": {
+     "len_bfs": 16,
+     "len_detour": 21,
+     "reach_bfs": 3,
+     "reach_detour": 0,
+     "lim": 40
+    },
+    "chk1_bfs_through_known_range": true,
+    "chk2_detour_reach_not_fewer": false,
+    "chk3_detour_longer_than_lim": false,
+    "line_arm": {
+     "u": 114297254,
+     "ore": [
+      22,
+      8
+     ],
+     "r_fire": 27,
+     "plan": 27,
+     "n_plan_tiles": 21,
+     "plan_has_harvester_job": true,
+     "plan_tiles_in_true_spike_reach": 0,
+     "n_placed": 0,
+     "r_last": null,
+     "killed_by_spike": 0,
+     "killed_other": 0,
+     "first_connected": null
+    }
+   }
+  ]
+ },
+ "n_log_detours": 1,
+ "d": [
+  {
+   "r_fire": 27,
+   "unit": "b2@3",
+   "ore": [
+    22,
+    8
+   ],
+   "r_fire_before_r_div": false,
+   "arm": {
+    "u": 114297254,
+    "ore": [
+     22,
+     8
+    ],
+    "r_fire": 27,
+    "plan": 27,
+    "n_plan_tiles": 21,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 0,
+    "n_placed": 0,
+    "r_last": null,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "first_connected": null
+   },
+   "cf": {
+    "u": 114297254,
+    "ore": [
+     22,
+     8
+    ],
+    "r_fire": 27,
+    "plan": 27,
+    "n_plan_tiles": 16,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 3,
+    "n_placed": 0,
+    "r_last": null,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "first_connected": null
+   },
+   "first_connected_arm": null,
+   "first_connected_cf": null,
+   "differs": false,
+   "detour_added_tiles": 5
+  }
+ ]
+}

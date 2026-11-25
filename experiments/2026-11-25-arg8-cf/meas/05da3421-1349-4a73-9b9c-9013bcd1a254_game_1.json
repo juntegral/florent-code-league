@@ -1,0 +1,223 @@
+{
+ "gid": "05da3421-1349-4a73-9b9c-9013bcd1a254_game_1",
+ "arm": "ring",
+ "team": "Erebus",
+ "map": "senja",
+ "seat": "A",
+ "r_div": 34,
+ "r_fire": 17,
+ "n_fires": 1,
+ "arm_rounds": 195,
+ "cf_rounds": 1000,
+ "b": {
+  "fires": [
+   {
+    "r": 17,
+    "unit": "b1@2",
+    "uid": 872735577,
+    "ore": [
+     23,
+     1
+    ],
+    "chk1_is_first_titanium_plan_ore": false,
+    "chk1_is_first_titanium_harvester_tile": false,
+    "refire": false,
+    "harvester_life_on_O": [
+     [
+      25,
+      56,
+      98031,
+      "damage; spike shot by B"
+     ]
+    ],
+    "chk2_enemy_spike_adjacent_true": [
+     0,
+     0
+    ],
+    "chk2_known_approx": 0,
+    "plan_barrier_jobs": [
+     [
+      23,
+      0
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "plan_jobs": 6,
+    "plan_conveyor_tiles": [
+     [
+      23,
+      2
+     ]
+    ],
+    "barriers_built_in_60": {
+     "23,0": 39,
+     "22,0": 52,
+     "24,0": 63,
+     "24,2": 66
+    },
+    "k_planned": 4,
+    "k_built_in_60": 4,
+    "ring_complete_round": 66,
+    "builder_dead_round_in_window": null,
+    "builder_hp_loss_rounds": [
+     41,
+     56
+    ],
+    "game_ended_before_window_end": false,
+    "chk3_ring_all_built_60": true,
+    "chk3_exempt_builder_lost_or_attacked": true,
+    "chk3_misfire": false,
+    "free_ring_tiles_at_window_end": [
+     [
+      22,
+      2
+     ],
+     [
+      23,
+      2
+     ]
+    ],
+    "chk4_min_region_size_cap60": 60,
+    "chk4_trapped_rounds": [],
+    "chk4_trapped": false,
+    "r3_first_enemy_near": {
+     "builder_cheb2": 38,
+     "builder_cheb1": 185,
+     "spike_cheb2": 40,
+     "spike_cheb1": 47
+    },
+    "r3_free_ring_tiles_then": {
+     "builder_cheb2": [
+      [
+       22,
+       0
+      ],
+      [
+       23,
+       0
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       24,
+       2
+      ]
+     ],
+     "spike_cheb2": [
+      [
+       22,
+       0
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       24,
+       2
+      ]
+     ],
+     "spike_cheb1": [
+      [
+       22,
+       0
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       24,
+       2
+      ]
+     ],
+     "builder_cheb1": [
+      [
+       22,
+       2
+      ],
+      [
+       23,
+       2
+      ]
+     ]
+    },
+    "ring_barriers_lost": []
+   }
+  ],
+  "first_ti_plan": {
+   "round": 2,
+   "uid": 872735577,
+   "ore": [
+    22,
+    1
+   ]
+  },
+  "first_ti_harvester": {
+   "round": 13,
+   "tile": [
+    22,
+    1
+   ]
+  }
+ },
+ "d": {
+  "ore": [
+   23,
+   1
+  ],
+  "r_fire": 17,
+  "r_div": 34,
+  "arm_harvester_life": [
+   [
+    25,
+    56,
+    98031,
+    "damage; spike shot by B"
+   ]
+  ],
+  "arm_first_loss_round": 56,
+  "arm_first_loss_cause": "damage; spike shot by B",
+  "arm_n_rounds": 195,
+  "arm_enemy_spike_births_cheb1": [
+   47,
+   101
+  ],
+  "arm_Ti_r100": 15,
+  "arm_Ti_collected_r100": 140,
+  "cf_harvester_life": [
+   [
+    25,
+    56,
+    98031,
+    "damage; spike shot by B"
+   ]
+  ],
+  "cf_first_loss_round": 56,
+  "cf_first_loss_cause": "damage; spike shot by B",
+  "cf_n_rounds": 1000,
+  "cf_enemy_spike_births_cheb1": [
+   47
+  ],
+  "cf_Ti_r100": 37,
+  "cf_Ti_collected_r100": 140,
+  "arm_H_alive_at_cf_loss": false,
+  "arm_enemy_spike_before_cf_loss": true,
+  "cf_enemy_spike_before_cf_loss": true,
+  "Ti_r100_arm_minus_cf": -22,
+  "differs": true
+ }
+}

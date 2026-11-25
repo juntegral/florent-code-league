@@ -1,0 +1,370 @@
+{
+ "gid": "afebbae9-7a6d-4cd5-8187-9268c5819038_game_6",
+ "arm": "risk",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "A",
+ "r_div": 43,
+ "r_fire": 43,
+ "n_fires": 1,
+ "arm_rounds": 1000,
+ "cf_rounds": 825,
+ "b": {
+  "fires": [
+   {
+    "r": 43,
+    "unit": "b3@4",
+    "uid": 937112148,
+    "ore": [
+     5,
+     0
+    ],
+    "log": {
+     "len_bfs": 16,
+     "len_detour": 17,
+     "reach_bfs": 3,
+     "reach_detour": 0,
+     "lim": 40
+    },
+    "chk1_bfs_through_known_range": true,
+    "chk2_detour_reach_not_fewer": false,
+    "chk3_detour_longer_than_lim": false,
+    "line_arm": {
+     "u": 937112148,
+     "ore": [
+      5,
+      0
+     ],
+     "r_fire": 43,
+     "plan": 43,
+     "n_plan_tiles": 17,
+     "plan_has_harvester_job": true,
+     "plan_tiles_in_true_spike_reach": 0,
+     "n_placed": 10,
+     "harvester_on_O_at_plan": false,
+     "r_last": 86,
+     "window_end": 94,
+     "killed_by_spike": 3,
+     "killed_other": 0,
+     "killed": [
+      [
+       61,
+       [
+        6,
+        14
+       ],
+       "spike"
+      ],
+      [
+       61,
+       [
+        6,
+        13
+       ],
+       "spike"
+      ],
+      [
+       61,
+       [
+        6,
+        12
+       ],
+       "spike"
+      ]
+     ],
+     "first_connected": null,
+     "connected_before_plan": null,
+     "tiles": [
+      [
+       6,
+       14
+      ],
+      [
+       6,
+       13
+      ],
+      [
+       6,
+       12
+      ],
+      [
+       6,
+       11
+      ],
+      [
+       5,
+       11
+      ],
+      [
+       4,
+       11
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "n_log_detours": 1,
+ "d": [
+  {
+   "r_fire": 43,
+   "unit": "b3@4",
+   "ore": [
+    5,
+    0
+   ],
+   "r_fire_before_r_div": false,
+   "arm": {
+    "u": 937112148,
+    "ore": [
+     5,
+     0
+    ],
+    "r_fire": 43,
+    "plan": 43,
+    "n_plan_tiles": 17,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 0,
+    "n_placed": 10,
+    "harvester_on_O_at_plan": false,
+    "r_last": 86,
+    "window_end": 94,
+    "killed_by_spike": 3,
+    "killed_other": 0,
+    "killed": [
+     [
+      61,
+      [
+       6,
+       14
+      ],
+      "spike"
+     ],
+     [
+      61,
+      [
+       6,
+       13
+      ],
+      "spike"
+     ],
+     [
+      61,
+      [
+       6,
+       12
+      ],
+      "spike"
+     ]
+    ],
+    "first_connected": null,
+    "connected_before_plan": null,
+    "tiles": [
+     [
+      6,
+      14
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "cf": {
+    "u": 937112148,
+    "ore": [
+     5,
+     0
+    ],
+    "r_fire": 43,
+    "plan": 43,
+    "n_plan_tiles": 16,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 3,
+    "n_placed": 6,
+    "harvester_on_O_at_plan": false,
+    "r_last": 97,
+    "window_end": 105,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "killed": [],
+    "first_connected": null,
+    "connected_before_plan": null,
+    "tiles": [
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      12
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "first_connected_arm": null,
+   "first_connected_cf": null,
+   "differs": true,
+   "detour_added_tiles": 1
+  }
+ ]
+}

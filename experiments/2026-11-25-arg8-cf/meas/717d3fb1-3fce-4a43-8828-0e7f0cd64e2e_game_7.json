@@ -1,0 +1,902 @@
+{
+ "gid": "717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_7",
+ "arm": "hold",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "A",
+ "r_div": 56,
+ "r_fire": 55,
+ "n_fires": 9,
+ "arm_rounds": 536,
+ "cf_rounds": 538,
+ "b": {
+  "takes": [
+   {
+    "r": 55,
+    "unit": "b3@4",
+    "uid": 192307171,
+    "H": [
+     9,
+     2
+    ],
+    "log_take": {
+     "m": 2,
+     "hp": 30
+    },
+    "spikes_true_prev": 0,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     55
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      9,
+      3
+     ]
+    ],
+    "builder_pos_prev": [
+     11,
+     3
+    ],
+    "m_walk": 2,
+    "first_heal_round": 58,
+    "deadline": 59,
+    "H_hp_prev": 30,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "yes",
+    "heal_stand": {
+     "pos": [
+      9,
+      3
+     ],
+     "orth_to_H": true,
+     "min_cheb_to_spike": 2
+    },
+    "chk3_stand_cheb_ge2": true,
+    "end_true": {
+     "H_gone": 120,
+     "u_dead": 387
+    },
+    "release_log": [
+     262,
+     "hold nostand"
+    ],
+    "spike_fates": {
+     "16920": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "H_gone",
+     120
+    ],
+    "rounds_held": 65,
+    "chk4_after_end": {
+     "rc": 120,
+     "released_at": 262,
+     "release_within_5": false,
+     "same_tile_5": true,
+     "acts_rc+1..rc+5": [
+      [
+       [
+        "heal",
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        5
+       ]
+      ]
+     ]
+    },
+    "chk4_misfire": false,
+    "chain_rounds": 65,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 55,
+    "heals_on_H": 41,
+    "heals_on_H_by_u": 41,
+    "s": 55,
+    "r_eval": 68,
+    "first_take_of_H_scene": true
+   },
+   {
+    "r": 56,
+    "unit": "b0@1",
+    "uid": 715277265,
+    "H": [
+     10,
+     2
+    ],
+    "log_take": {
+     "m": 0,
+     "hp": 30
+    },
+    "spikes_true_prev": 1,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     55
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      11,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "builder_pos_prev": [
+     11,
+     2
+    ],
+    "m_walk": 0,
+    "first_heal_round": 57,
+    "deadline": 58,
+    "H_hp_prev": 30,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "yes",
+    "heal_stand": {
+     "pos": [
+      11,
+      2
+     ],
+     "orth_to_H": true,
+     "min_cheb_to_spike": 2
+    },
+    "chk3_stand_cheb_ge2": true,
+    "end_true": {
+     "H_gone": 184,
+     "u_dead": 224
+    },
+    "release_log": null,
+    "spike_fates": {
+     "16920": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "H_gone",
+     184
+    ],
+    "rounds_held": 128,
+    "chk4_after_end": {
+     "rc": 184,
+     "released_at": null,
+     "release_within_5": false,
+     "same_tile_5": false,
+     "acts_rc+1..rc+5": [
+      [
+       [
+        "move",
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        "move",
+        6,
+        6
+       ]
+      ],
+      [
+       [
+        "move",
+        5,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    "chk4_misfire": false,
+    "chain_rounds": 128,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 56,
+    "heals_on_H": 90,
+    "heals_on_H_by_u": 90,
+    "s": 55,
+    "r_eval": 68,
+    "first_take_of_H_scene": true
+   },
+   {
+    "r": 83,
+    "unit": "b1@2",
+    "uid": 153270537,
+    "H": [
+     10,
+     2
+    ],
+    "log_take": {
+     "m": 5,
+     "hp": 30
+    },
+    "spikes_true_prev": 1,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     55
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      11,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "builder_pos_prev": [
+     6,
+     4
+    ],
+    "m_walk": 5,
+    "first_heal_round": null,
+    "deadline": 90,
+    "H_hp_prev": 26,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "n/a (episode ended at 84: released:hold covered, before the deadline)",
+    "end_true": {
+     "H_gone": 184
+    },
+    "release_log": [
+     84,
+     "hold covered"
+    ],
+    "spike_fates": {
+     "16920": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "released:hold covered",
+     84
+    ],
+    "rounds_held": 1,
+    "chk4_after_end": {
+     "rc": 184,
+     "released_at": 84,
+     "release_within_5": true,
+     "same_tile_5": true,
+     "acts_rc+1..rc+5": [
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    "chk4_misfire": false,
+    "chain_rounds": 2,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 83,
+    "heals_on_H": 1,
+    "heals_on_H_by_u": 0,
+    "s": 55,
+    "r_eval": 87,
+    "first_take_of_H_scene": false
+   },
+   {
+    "r": 95,
+    "unit": "b1@2",
+    "uid": 153270537,
+    "H": [
+     10,
+     2
+    ],
+    "log_take": {
+     "m": 5,
+     "hp": 30
+    },
+    "spikes_true_prev": 1,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     55
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      11,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "builder_pos_prev": [
+     8,
+     6
+    ],
+    "m_walk": 5,
+    "first_heal_round": null,
+    "deadline": 102,
+    "H_hp_prev": 26,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "n/a (episode ended at 96: released:hold covered, before the deadline)",
+    "end_true": {
+     "H_gone": 184
+    },
+    "release_log": [
+     96,
+     "hold covered"
+    ],
+    "spike_fates": {
+     "16920": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "released:hold covered",
+     96
+    ],
+    "rounds_held": 1,
+    "chk4_after_end": {
+     "rc": 184,
+     "released_at": 96,
+     "release_within_5": true,
+     "same_tile_5": true,
+     "acts_rc+1..rc+5": [
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    "chk4_misfire": false,
+    "chain_rounds": 2,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 95,
+    "heals_on_H": 1,
+    "heals_on_H_by_u": 0,
+    "s": 55,
+    "r_eval": 99,
+    "first_take_of_H_scene": false
+   },
+   {
+    "r": 161,
+    "unit": "b1@2",
+    "uid": 153270537,
+    "H": [
+     10,
+     2
+    ],
+    "log_take": {
+     "m": 4,
+     "hp": 22
+    },
+    "spikes_true_prev": 1,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     55
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      11,
+      2
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    "builder_pos_prev": [
+     6,
+     3
+    ],
+    "m_walk": 4,
+    "first_heal_round": null,
+    "deadline": 167,
+    "H_hp_prev": 18,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "no",
+    "end_true": {
+     "H_gone": 184
+    },
+    "release_log": [
+     275,
+     "hold nostand"
+    ],
+    "spike_fates": {
+     "16920": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "H_gone",
+     184
+    ],
+    "rounds_held": 23,
+    "chk4_after_end": {
+     "rc": 184,
+     "released_at": 275,
+     "release_within_5": false,
+     "same_tile_5": true,
+     "acts_rc+1..rc+5": [
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ],
+      [
+       [
+        "heal",
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    "chk4_misfire": false,
+    "chain_rounds": 23,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 161,
+    "heals_on_H": 12,
+    "heals_on_H_by_u": 0,
+    "s": 55,
+    "r_eval": 165,
+    "first_take_of_H_scene": true
+   },
+   {
+    "r": 320,
+    "unit": "b1@2",
+    "uid": 153270537,
+    "H": [
+     6,
+     17
+    ],
+    "log_take": {
+     "m": 1,
+     "hp": 30
+    },
+    "spikes_true_prev": 1,
+    "spikes_true_now": 1,
+    "spikes_known_approx": 1,
+    "spike_births": [
+     319
+    ],
+    "chk1_spike_adjacent": true,
+    "chk1_known_approx": true,
+    "chk2_two_or_more_true": false,
+    "chk2_two_or_more_known": false,
+    "stands": [
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      17
+     ]
+    ],
+    "builder_pos_prev": [
+     7,
+     16
+    ],
+    "m_walk": 1,
+    "first_heal_round": 321,
+    "deadline": 323,
+    "H_hp_prev": 30,
+    "H_hp_min_to_deadline": 18,
+    "chk3_heal_in_time": "yes",
+    "heal_stand": {
+     "pos": [
+      6,
+      16
+     ],
+     "orth_to_H": true,
+     "min_cheb_to_spike": 2
+    },
+    "chk3_stand_cheb_ge2": true,
+    "end_true": {},
+    "release_log": null,
+    "spike_fates": {
+     "89277": [
+      null,
+      "alive at game end"
+     ]
+    },
+    "end": [
+     "ongoing at game end",
+     535
+    ],
+    "rounds_held": 215,
+    "chk4_after_end": null,
+    "chk4_misfire": false,
+    "chain_rounds": 216,
+    "chain_connected_rounds": 0,
+    "chain_connected_at_take": false,
+    "chain_first_disconnected": 320,
+    "heals_on_H": 162,
+    "heals_on_H_by_u": 162,
+    "s": 319,
+    "r_eval": 332,
+    "first_take_of_H_scene": true
+   }
+  ],
+  "keeps": [
+   {
+    "r": 59,
+    "unit": "b0@1",
+    "uid": 715277265,
+    "alert_tile": [
+     9,
+     2
+    ],
+    "H": [
+     10,
+     2
+    ],
+    "H_alive": true,
+    "spikes_adjacent_true": 1,
+    "released_by_log_before": false
+   },
+   {
+    "r": 220,
+    "unit": "b3@4",
+    "uid": 192307171,
+    "alert_tile": [
+     9,
+     4
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "H_alive": false,
+    "spikes_adjacent_true": 1,
+    "released_by_log_before": false
+   },
+   {
+    "r": 245,
+    "unit": "b3@4",
+    "uid": 192307171,
+    "alert_tile": [
+     6,
+     5
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "H_alive": false,
+    "spikes_adjacent_true": 1,
+    "released_by_log_before": false
+   }
+  ]
+ },
+ "n_log_takes": 6,
+ "d": [
+  {
+   "r_fire": 55,
+   "unit": "b3@4",
+   "H": [
+    9,
+    2
+   ],
+   "s": 55,
+   "r_eval": 68,
+   "first_take_of_H_scene": true,
+   "arm_end_round": 120,
+   "arm_rounds_held": 65,
+   "arm_end": "H_gone",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 18,
+   "arm_eval_round_used": 68,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": 120,
+   "arm_heals_on_H_to_arm_end": 41,
+   "cf_H_alive": false,
+   "cf_H_hp": null,
+   "cf_eval_round_used": 68,
+   "cf_spikes_adjacent": 1,
+   "cf_H_first_gone": 64,
+   "cf_heals_on_H_to_arm_end": 1,
+   "r_fire_before_r_div": true,
+   "differs": true
+  },
+  {
+   "r_fire": 56,
+   "unit": "b0@1",
+   "H": [
+    10,
+    2
+   ],
+   "s": 55,
+   "r_eval": 68,
+   "first_take_of_H_scene": true,
+   "arm_end_round": 184,
+   "arm_rounds_held": 128,
+   "arm_end": "H_gone",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 18,
+   "arm_eval_round_used": 68,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": 184,
+   "arm_heals_on_H_to_arm_end": 90,
+   "cf_H_alive": false,
+   "cf_H_hp": null,
+   "cf_eval_round_used": 68,
+   "cf_spikes_adjacent": 1,
+   "cf_H_first_gone": 64,
+   "cf_heals_on_H_to_arm_end": 0,
+   "r_fire_before_r_div": false,
+   "differs": true
+  },
+  {
+   "r_fire": 83,
+   "unit": "b1@2",
+   "H": [
+    10,
+    2
+   ],
+   "s": 55,
+   "r_eval": 87,
+   "first_take_of_H_scene": false,
+   "arm_end_round": 84,
+   "arm_rounds_held": 1,
+   "arm_end": "released:hold covered",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 30,
+   "arm_eval_round_used": 87,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": 184,
+   "arm_heals_on_H_to_arm_end": 1,
+   "cf_H_alive": false,
+   "cf_H_hp": null,
+   "cf_eval_round_used": 87,
+   "cf_spikes_adjacent": 1,
+   "cf_H_first_gone": 83,
+   "cf_heals_on_H_to_arm_end": 0,
+   "r_fire_before_r_div": false,
+   "differs": true
+  },
+  {
+   "r_fire": 95,
+   "unit": "b1@2",
+   "H": [
+    10,
+    2
+   ],
+   "s": 55,
+   "r_eval": 99,
+   "first_take_of_H_scene": false,
+   "arm_end_round": 96,
+   "arm_rounds_held": 1,
+   "arm_end": "released:hold covered",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 30,
+   "arm_eval_round_used": 99,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": 184,
+   "arm_heals_on_H_to_arm_end": 1,
+   "cf_H_alive": false,
+   "cf_H_hp": null,
+   "cf_eval_round_used": 99,
+   "cf_spikes_adjacent": 0,
+   "cf_H_first_gone": 95,
+   "cf_heals_on_H_to_arm_end": 0,
+   "r_fire_before_r_div": false,
+   "differs": true
+  },
+  {
+   "r_fire": 161,
+   "unit": "b1@2",
+   "H": [
+    10,
+    2
+   ],
+   "s": 55,
+   "r_eval": 165,
+   "first_take_of_H_scene": true,
+   "arm_end_round": 184,
+   "arm_rounds_held": 23,
+   "arm_end": "H_gone",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 22,
+   "arm_eval_round_used": 165,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": 184,
+   "arm_heals_on_H_to_arm_end": 12,
+   "cf_H_alive": false,
+   "cf_H_hp": null,
+   "cf_eval_round_used": 165,
+   "cf_spikes_adjacent": 0,
+   "cf_H_first_gone": 161,
+   "cf_heals_on_H_to_arm_end": 0,
+   "r_fire_before_r_div": false,
+   "differs": true
+  },
+  {
+   "r_fire": 320,
+   "unit": "b1@2",
+   "H": [
+    6,
+    17
+   ],
+   "s": 319,
+   "r_eval": 332,
+   "first_take_of_H_scene": true,
+   "arm_end_round": 535,
+   "arm_rounds_held": 215,
+   "arm_end": "ongoing at game end",
+   "arm_game_rounds": 536,
+   "arm_H_alive": true,
+   "arm_H_hp": 18,
+   "arm_eval_round_used": 332,
+   "arm_spikes_adjacent": 1,
+   "arm_H_first_gone": null,
+   "arm_heals_on_H_to_arm_end": 162,
+   "cf_H_alive": true,
+   "cf_H_hp": 30,
+   "cf_eval_round_used": 332,
+   "cf_spikes_adjacent": 0,
+   "cf_H_first_gone": null,
+   "cf_heals_on_H_to_arm_end": 0,
+   "r_fire_before_r_div": false,
+   "differs": true
+  }
+ ]
+}

@@ -47,7 +47,7 @@ def track(path, seat=None, with_acts=True):
         g.born[c["id"]] = (-1, "core", p.get("x", 0), p.get("y", 0), t)
     g.snaps, g.ev = [], []
     for r, turn in enumerate(rp.get("turns", [])):
-        ev = {"heals": [], "attacks": [], "shots": [], "hp": [], "removed": [], "placed": [], "moves": []}
+        ev = {"heals": [], "attacks": [], "shots": [], "hp": [], "removed": [], "placed": [], "moves": [], "builds": []}
         for u in turn.get("updates", []):
             k = next(iter(u)); v = u[k]
             if k == "place_entity":
@@ -82,6 +82,8 @@ def track(path, seat=None, with_acts=True):
                     del live[i]
             elif k == "builder_heal":
                 t = v.get("target", {}); ev["heals"].append((v.get("id", 0), t.get("x", 0), t.get("y", 0)))
+            elif k == "builder_build":
+                t = v.get("target", {}); ev["builds"].append((v.get("id", 0), t.get("x", 0), t.get("y", 0)))
             elif k == "builder_attack":
                 t = v.get("target", {}); ev["attacks"].append((v.get("id", 0), t.get("x", 0), t.get("y", 0)))
             elif k == "fire_turret":

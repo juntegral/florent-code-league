@@ -28,8 +28,11 @@ def one(g):
 
 if __name__ == "__main__":
     gs, _ = common.load()
-    gs = [g for g in gs if os.path.isfile(os.path.join(MAT, "fires", g["gid"] + ".json")) and json.load(open(os.path.join(MAT, "fires", g["gid"] + ".json"))).get("fires")]
-    print("$ python3 -I experiments/2026-11-25-arg8-cf/armlog.py (%d games)" % len(gs), flush=True)
+    allg = "--all" in sys.argv     # also the arm games without a fire (missed-fire scan, task C)
+    gs = [g for g in gs if g["arm"] in ("hold", "ring", "risk") and os.path.isfile(os.path.join(MAT, "fires", g["gid"] + ".json"))
+          and (allg or json.load(open(os.path.join(MAT, "fires", g["gid"] + ".json"))).get("fires"))
+          and not os.path.isfile(os.path.join(OUT, g["gid"] + ".json")) and not g["holdout"]]
+    print("$ python3 -I experiments/2026-11-25-arg8-cf/armlog.py %s(%d games)" % ("--all " if allg else "", len(gs)), flush=True)
     with mp.Pool(4) as pool:
         for r in pool.imap_unordered(one, gs):
             print(r["gid"][:8], r["gid"][-2:], r["arm"], "exit", r["exit"], "fidelity_first_divergence", r["fidelity_first_divergence"], "err", r["err_bytes"], flush=True)

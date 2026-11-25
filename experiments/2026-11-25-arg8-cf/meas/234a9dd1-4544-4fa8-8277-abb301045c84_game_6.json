@@ -1,0 +1,360 @@
+{
+ "gid": "234a9dd1-4544-4fa8-8277-abb301045c84_game_6",
+ "arm": "risk",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "A",
+ "r_div": 35,
+ "r_fire": 34,
+ "n_fires": 2,
+ "arm_rounds": 1000,
+ "cf_rounds": 1000,
+ "b": {
+  "fires": [
+   {
+    "r": 34,
+    "unit": "b0@1",
+    "uid": 142964632,
+    "ore": [
+     9,
+     16
+    ],
+    "log": {
+     "len_bfs": 6,
+     "len_detour": 8,
+     "reach_bfs": 4,
+     "reach_detour": 1,
+     "lim": 40
+    },
+    "chk1_bfs_through_known_range": true,
+    "chk2_detour_reach_not_fewer": false,
+    "chk3_detour_longer_than_lim": false,
+    "line_arm": {
+     "u": 142964632,
+     "ore": [
+      9,
+      16
+     ],
+     "r_fire": 34,
+     "plan": 34,
+     "n_plan_tiles": 8,
+     "plan_has_harvester_job": true,
+     "plan_tiles_in_true_spike_reach": 2,
+     "n_placed": 6,
+     "harvester_on_O_at_plan": false,
+     "r_last": 56,
+     "window_end": 64,
+     "killed_by_spike": 0,
+     "killed_other": 0,
+     "killed": [],
+     "first_connected": 148,
+     "connected_before_plan": null,
+     "tiles": [
+      [
+       4,
+       15
+      ],
+      [
+       4,
+       16
+      ],
+      [
+       5,
+       16
+      ],
+      [
+       5,
+       17
+      ],
+      [
+       6,
+       17
+      ],
+      [
+       7,
+       17
+      ],
+      [
+       8,
+       17
+      ],
+      [
+       9,
+       17
+      ]
+     ]
+    }
+   },
+   {
+    "r": 78,
+    "unit": "b3@4",
+    "uid": 56719424,
+    "ore": [
+     9,
+     15
+    ],
+    "log": {
+     "len_bfs": 6,
+     "len_detour": 6,
+     "reach_bfs": 4,
+     "reach_detour": 3,
+     "lim": 40
+    },
+    "chk1_bfs_through_known_range": true,
+    "chk2_detour_reach_not_fewer": false,
+    "chk3_detour_longer_than_lim": false,
+    "line_arm": {
+     "u": 56719424,
+     "ore": [
+      9,
+      15
+     ],
+     "r_fire": 78,
+     "plan": 78,
+     "n_plan_tiles": 6,
+     "plan_has_harvester_job": true,
+     "plan_tiles_in_true_spike_reach": 0,
+     "n_placed": 6,
+     "harvester_on_O_at_plan": false,
+     "r_last": 113,
+     "window_end": 121,
+     "killed_by_spike": 0,
+     "killed_other": 0,
+     "killed": [],
+     "first_connected": 115,
+     "connected_before_plan": null,
+     "tiles": [
+      [
+       5,
+       13
+      ],
+      [
+       6,
+       13
+      ],
+      [
+       7,
+       13
+      ],
+      [
+       7,
+       14
+      ],
+      [
+       8,
+       14
+      ],
+      [
+       8,
+       15
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "n_log_detours": 2,
+ "d": [
+  {
+   "r_fire": 34,
+   "unit": "b0@1",
+   "ore": [
+    9,
+    16
+   ],
+   "r_fire_before_r_div": true,
+   "arm": {
+    "u": 142964632,
+    "ore": [
+     9,
+     16
+    ],
+    "r_fire": 34,
+    "plan": 34,
+    "n_plan_tiles": 8,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 2,
+    "n_placed": 6,
+    "harvester_on_O_at_plan": false,
+    "r_last": 56,
+    "window_end": 64,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "killed": [],
+    "first_connected": 148,
+    "connected_before_plan": null,
+    "tiles": [
+     [
+      4,
+      15
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      17
+     ]
+    ]
+   },
+   "cf": {
+    "u": 142964632,
+    "ore": [
+     9,
+     16
+    ],
+    "r_fire": 34,
+    "plan": 34,
+    "n_plan_tiles": 6,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 4,
+    "n_placed": 5,
+    "harvester_on_O_at_plan": false,
+    "r_last": 59,
+    "window_end": 67,
+    "killed_by_spike": 1,
+    "killed_other": 0,
+    "killed": [
+     [
+      66,
+      [
+       7,
+       16
+      ],
+      "spike"
+     ]
+    ],
+    "first_connected": 61,
+    "connected_before_plan": null,
+    "tiles": [
+     [
+      6,
+      15
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      17
+     ]
+    ]
+   },
+   "first_connected_arm": 148,
+   "first_connected_cf": 61,
+   "differs": true,
+   "detour_added_tiles": 2
+  },
+  {
+   "r_fire": 78,
+   "unit": "b3@4",
+   "ore": [
+    9,
+    15
+   ],
+   "r_fire_before_r_div": false,
+   "arm": {
+    "u": 56719424,
+    "ore": [
+     9,
+     15
+    ],
+    "r_fire": 78,
+    "plan": 78,
+    "n_plan_tiles": 6,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 0,
+    "n_placed": 6,
+    "harvester_on_O_at_plan": false,
+    "r_last": 113,
+    "window_end": 121,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "killed": [],
+    "first_connected": 115,
+    "connected_before_plan": null,
+    "tiles": [
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ]
+    ]
+   },
+   "cf": {
+    "u": 56719424,
+    "ore": [
+     9,
+     15
+    ],
+    "r_fire": 78,
+    "plan": 219,
+    "n_plan_tiles": 6,
+    "plan_has_harvester_job": true,
+    "plan_tiles_in_true_spike_reach": 0,
+    "n_placed": 0,
+    "r_last": null,
+    "killed_by_spike": 0,
+    "killed_other": 0,
+    "first_connected": null
+   },
+   "first_connected_arm": 115,
+   "first_connected_cf": null,
+   "differs": true,
+   "detour_added_tiles": 0
+  }
+ ]
+}
