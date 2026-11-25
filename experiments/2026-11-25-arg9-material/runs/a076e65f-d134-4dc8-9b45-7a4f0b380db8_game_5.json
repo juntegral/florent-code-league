@@ -1,0 +1,165 @@
+{
+ "gid": "a076e65f-d134-4dc8-9b45-7a4f0b380db8_game_5",
+ "arm": "base",
+ "team": "Pantheon",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 2143856558,
+ "match": "a076e65f-d134-4dc8-9b45-7a4f0b380db8",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a076e65f-d134-4dc8-9b45-7a4f0b380db8_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/base maps/hallands.map26 --seed 2143856558 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a076e65f-d134-4dc8-9b45-7a4f0b380db8_game_5/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 5,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.duel/guard/keep": 2,
+  "line.duel/out_vision.clocked/duel_spike": 1
+ },
+ "dl": [
+  [
+   44,
+   44,
+   "c",
+   2,
+   [
+    24,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   46,
+   46,
+   "b2@3",
+   295447617,
+   [
+    23,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   49,
+   49,
+   "c",
+   2,
+   [
+    27,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   50,
+   50,
+   "b2@3",
+   295447617,
+   [
+    27,
+    26
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   62,
+   62,
+   "c",
+   2,
+   [
+    24,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   94,
+   94,
+   "c",
+   2,
+   [
+    27,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   95,
+   95,
+   "b2@3",
+   295447617,
+   [
+    28,
+    24
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   102,
+   102,
+   "c",
+   2,
+   [
+    28,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   103,
+   103,
+   "b2@3",
+   295447617,
+   [
+    28,
+    26
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   384,
+   384,
+   "b2@3",
+   295447617,
+   [
+    21,
+    27
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "sec": 28.1
+}
