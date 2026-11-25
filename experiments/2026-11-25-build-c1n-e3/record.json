@@ -1,0 +1,14 @@
+{"date": "2026-11-25", "what": "build of C1n (line.hold = \"chain\") and E3 (가′) (strike.depart = fold, installed vs installed, titanium only), switches still off in SHIP3D",
+ "base_commit": "89ad6c7", "design_note": "docs/build-c1n-e3-2026-11-25.md", "argument": "docs/selection-argument-9.md 6.1, 6.4, 8 (W3, W4, W6), 9",
+ "off_identity": {"pairs": 48, "same": 48, "bad_runs": 0, "timed_out_turns": 0},
+ "c1n_on_rerun_14_hold_games": {
+   "c1_true_arm": {"takes": 33, "take_a0": 17, "take_a1_b0": 9, "take_a1_b1": 7, "releases": {"spike gone": 14, "covered": 6, "squad": 4, "nostand": 3, "harvester gone": 2, "on at end": 4}, "heal_ti": 353, "H_alive_at_hold_end": 30, "holds_with_answer_built": 15, "spike_died_in_hold": 15},
+   "c1n_arm": {"takes": 6, "take_a1_b1": 6, "releases": {"covered": 2, "line spiked": 2, "spike gone": 1, "squad": 1, "line cut": 0}, "heal_ti": 24, "H_alive_at_hold_end": 6, "holds_with_answer_built": 2, "spike_died_in_hold": 1}},
+ "e3_threshold": {"definition": "fold start is a misfire when, at that round, by replay truth my installed Ti harvesters >= the enemy's; games with a misfire <= 1 of 16 (early_sentinel)",
+   "new_fold": {"early_sentinel": {"games": 16, "fold_starts": 0, "misfire_games": 0}, "siege_drain": {"starts": 5, "misfires": 0}, "spike_raider": {"starts": 6, "misfires": 2, "misfire_games": 1, "note": "both ties (1:1, 2:2)"}},
+   "new_fold_v1_reopen_removed": {"early_sentinel": {"misfire_games": 0, "fold_starts": 0}, "siege_drain": {"starts": 6, "misfires": 1}, "spike_raider": {"starts": 12, "misfires": 9, "misfire_games": 5}},
+   "old_fold_same_grid": {"early_sentinel": {"misfire_games": 6, "fold_starts": 6}, "siege_drain": {"starts": 10, "misfires": 9}, "spike_raider": {"starts": 18, "misfires": 15, "misfire_games": 9}},
+   "passes": true, "caveat": "0 fold starts against the weak opponent: the test shows no misfire, not correct firing"},
+ "cpu_max_us": {"fold_grid": {"new_fold": 4581, "old_fold": 3501, "base_twin": 5686}, "hold_reruns": {"base": 1661, "c1": 2094, "c1n": 1786}, "timed_out_turns": 0},
+ "lint": {"params_lint_owners": 0, "upload_lint_holdn": 0, "upload_lint_fold": 0}, "tests": "loop/tests 95 OK; tools/replay 6 files OK (decode 1 skip)",
+ "server_actions": "none", "failed_commands": 0}

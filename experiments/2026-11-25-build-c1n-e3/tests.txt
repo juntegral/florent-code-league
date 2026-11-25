@@ -1,4 +1,7 @@
 $ python3 -I -m unittest discover -s loop/tests -t .
+Ran 95 tests in 59.113s
+OK
+(full output: tests_loop_full.txt)
 NULL_RATE same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 48, 'confirm_new': 0}); stronger by 0.15/0.30/0.50 passed 58/94/100 of 100
 
 NULL_RATE_TARGET same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 47, 'champion_guard': 45, 'confirm_new': 0})
@@ -7,3 +10,22 @@ Ran 5 tests in 0.000s
 
 OK
 $ python3 -I tools/replay/test_decode.py
+Ran 6 tests in 112.896s
+
+OK (skipped=1)
+$ python3 -I tools/replay/test_graphfeat.py
+Ran 19 tests in 0.011s
+
+OK
+$ python3 -I tools/replay/test_judge.py
+Ran 17 tests in 1.662s
+
+OK
+$ python3 -I tools/replay/test_puppet.py
+Ran 10 tests in 0.044s
+
+OK
+$ python3 -I tools/replay/test_situations.py
+Ran 23 tests in 0.808s
+
+OK

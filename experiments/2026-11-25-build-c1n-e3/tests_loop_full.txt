@@ -1,0 +1,48 @@
+/home/user/florent-code-league/loop/tests/test_bank.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/index.json' mode='r' encoding='utf-8'>
+  cls.idx = json.load(open(INDEX, encoding="utf-8"))["maps"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../home/user/florent-code-league/loop/tests/test_bank.py:120: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/tools/mapgen/pool_profile.py' mode='r' encoding='utf-8'>
+  src = open(os.path.join(REPO, "tools", "mapgen", "pool_profile.py"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_bank.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/florent-code-league/maps/bank/pool_profile.json' mode='r' encoding='utf-8'>
+  prof = json.load(open(os.path.join(REPO, "maps", "bank", "pool_profile.json"), encoding="utf-8"))["maps"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................................/home/user/florent-code-league/loop/tests/test_target.py:181: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5vsyfm7y/bots/cand/main.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "main.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5vsyfm7y/bots/cand/c_report.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "c_report.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:181: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5vsyfm7y/bots/champ/main.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "main.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5vsyfm7y/bots/champ/c_report.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "c_report.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/florent-code-league/loop/tests/test_target.py:181: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpy9yfkgjw/bots/cand/main.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "main.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpy9yfkgjw/bots/cand/c_report.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "c_report.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:181: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpy9yfkgjw/bots/champ/main.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "main.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:182: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpy9yfkgjw/bots/champ/c_report.py' mode='w' encoding='utf-8'>
+  open(os.path.join(root, b, "c_report.py"), "w").write("class Player:\n    def run(self, ct):\n        pass\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............/home/user/florent-code-league/loop/tests/test_target.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplemu2v4p/007.md' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "007.md"), "w").write(text)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/florent-code-league/loop/tests/test_target.py:144: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplemu2v4p/007.md' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "007.md"), "w").write("- target: bots/_probe/x.py  (why)\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 95 tests in 59.113s
+
+OK
+
+NULL_RATE same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 48, 'confirm_new': 0}); stronger by 0.15/0.30/0.50 passed 58/94/100 of 100
+
+NULL_RATE_TARGET same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 47, 'champion_guard': 45, 'confirm_new': 0})
