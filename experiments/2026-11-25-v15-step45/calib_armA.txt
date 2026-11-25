@@ -1,0 +1,85 @@
+$ python3 -I experiments/2026-11-25-v15-step45/switch_div45.py experiments/2026-11-25-v15-step45/id_claim_v15_s0.jsonl experiments/2026-11-25-v15-step45/id_claim_v15_s0.jsonl --on id_A_s0.py --off id_base_s0.py --dl chain.plan/claim_first,ore.contest/contest
+seat A main.py            senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B main.py            senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A spike_raider.py    senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat B spike_raider.py    senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A siege_drain.py     senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B siege_drain.py     senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A early_sentinel.py  senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B early_sentinel.py  senja                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat A main.py            fano                   first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B main.py            fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    fano                   first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B spike_raider.py    fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat A siege_drain.py     fano                   first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B siege_drain.py     fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  fano                   first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B early_sentinel.py  fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat A main.py            dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            dovre                  first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B spike_raider.py    dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B siege_drain.py     dovre                  first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B early_sentinel.py  dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat B spike_raider.py    hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat B siege_drain.py     hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B main.py            tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A spike_raider.py    tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat B spike_raider.py    tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A siege_drain.py     tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B siege_drain.py     tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=A off=A
+seat A early_sentinel.py  tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat B early_sentinel.py  tjorn                  first_div=0     first_DL=0     OK (ore.contest contest contest_named c)  win on=B off=B
+seat A main.py            heimaey                first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    heimaey                first_div=None  first_DL=None  OK   win on=B off=B
+seat B spike_raider.py    heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat A siege_drain.py     heimaey                first_div=None  first_DL=None  OK   win on=B off=B
+seat B siege_drain.py     heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat A main.py            oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B siege_drain.py     oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            bank/b10_rot_30x20     first_div=14    first_DL=14    OK (ore.contest contest contest_named c)  win on=B off=B
+seat B main.py            bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    bank/b10_rot_30x20     first_div=14    first_DL=14    OK (ore.contest contest contest_named c)  win on=B off=B
+seat B spike_raider.py    bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=A off=A
+seat A siege_drain.py     bank/b10_rot_30x20     first_div=14    first_DL=14    OK (ore.contest contest contest_named c)  win on=B off=B
+seat B siege_drain.py     bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  bank/b10_rot_30x20     first_div=14    first_DL=14    OK (ore.contest contest contest_named c)  win on=B off=B
+seat B early_sentinel.py  bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=A off=A
+seat A main.py            bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B spike_raider.py    bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A siege_drain.py     bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B siege_drain.py     bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B spike_raider.py    bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A siege_drain.py     bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B siege_drain.py     bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A early_sentinel.py  bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B early_sentinel.py  bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+
+pairs 80: OK (no divergence, or first divergence >= first DL round + 0) 80, same game and result 56, leaks 0
+first divergence - first DL round (pairs with both): {0: 24}
+DL lines by (game, decision, method, chosen): {('on', 'line.duel', 'in_vision.clocked', 'duel_spike'): 8, ('on', 'line.duel', 'in_vision.clocked', 'duel_stop'): 5, ('on', 'ore.contest', 'contest', 'contest_named'): 24}

@@ -1,0 +1,3 @@
+$ sh -c cd /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/tree_claim/bots/v15 && sha256sum *.py | sha256sum; cd /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/v15s45/bots_claim/v15 2>/dev/null && for f in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/tree_claim/bots/v15/*.py; do cmp -s $f $(basename $f) || echo DIFF $(basename $f); done; echo compared with the scratch copy the games ran
+bf7b9185b9cf8991d816e1d4478d86dd038306a49b02dcb01a9c08fdc1a8301e  -
+compared with the scratch copy the games ran

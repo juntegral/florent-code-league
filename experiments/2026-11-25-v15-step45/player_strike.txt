@@ -1,0 +1,2 @@
+$ sh -c for f in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/tree_strike/bots/v15/main*.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/tree_strike/bots/v15/c_*.py /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/tree_strike/bots/v15/ref_*.py; do grep -q '^class Player' $f || { echo "no class Player: $f"; exit 1; }; done; echo every entry file has a literal class Player
+every entry file has a literal class Player

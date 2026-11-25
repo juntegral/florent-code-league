@@ -1,0 +1,3 @@
+$ sh -c git diff --stat c285dd5 f1c9237 -- bots/v14 bots/v4d bots/_probe; git log --format=%h -1 -- bots/v14; for f in bots/v14/*.py; do cmp -s $f /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/florent/v15s12/bots/v14/$(basename $f) || { echo DIFF $f; exit 1; }; done; echo bots/v14 byte-equal to the copy of the step 1-2 v14 games
+f436402
+bots/v14 byte-equal to the copy of the step 1-2 v14 games
