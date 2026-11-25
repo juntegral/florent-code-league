@@ -1,0 +1,5 @@
+$ rungames15.py rows_rerun_b1.jsonl --grid $S/b1/v15/id_ring.py,$S/base/v15/id_bmark.py bots/_probe/spike_raider.py heimaey 1 --swap --tle 10
+b1/v15/id_ring.py                        bots/_probe/spike_raider.py              heimaey                s1 exit=0 win=A core_destroyed turns=705 tle={'A': 0, 'B': 0} maxus={'A': 970, 'B': 696}
+bots/_probe/spike_raider.py              b1/v15/id_ring.py                        heimaey                s1 exit=0 win=B core_destroyed turns=547 tle={'A': 0, 'B': 0} maxus={'A': 642, 'B': 807}
+base/v15/id_bmark.py                     bots/_probe/spike_raider.py              heimaey                s1 exit=0 win=A core_destroyed turns=530 tle={'A': 0, 'B': 0} maxus={'A': 1311, 'B': 902}
+bots/_probe/spike_raider.py              base/v15/id_bmark.py                     heimaey                s1 exit=0 win=B core_destroyed turns=547 tle={'A': 0, 'B': 0} maxus={'A': 981, 'B': 784}

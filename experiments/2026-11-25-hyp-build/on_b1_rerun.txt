@@ -1,0 +1,6 @@
+$ python3 -I experiments/2026-11-25-hyp-build/on_report.py experiments/2026-11-25-hyp-build/rows_rerun_b1.jsonl --on id_ring.py --base id_bmark.py --dl chain.plan/ring experiments/2026-11-25-hyp-build/rows_rerun_b1.jsonl
+seat A spike_raider.py      heimaey                fired   1 first_DL 35    first_div 38    OK win on=A base=A A.titanium 163 != 156; A.buildings 24 != 25; entities: server only [], local only [(183064714, ('barrier', '(8, 0)', '30', 'None', 'A'))], changed []
+seat B spike_raider.py      heimaey                fired   0 first_DL None  first_div None  OK win on=B base=B 
+
+games 2, fired in 1 (DL lines 1: {'barrier': 1}); pairs 2: no divergence 1, OK 2, leaks 0, unpaired 0
+safety (ON games, --tle 10): failed runs 0, caught exceptions 0, timed-out turns 0, max unit turn 970 us (spike_raider.py heimaey seat A)
