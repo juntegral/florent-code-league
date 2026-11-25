@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-24T12:25:46Z",
+ "last_updated": "2026-11-25T15:46:49Z",
  "team_id": "78b72cb2-22c7-4e17-bd36-2883eb5a8524",
  "team_name": "The Flotte Experience",
  "versions": {
@@ -6482,11 +6482,13 @@
     }
    },
    "match_ids": [
+    "051b5207-ed85-490e-9198-7bd88c5a54cf",
     "12e6b3d9-3157-463c-b35f-5f1607c45207",
     "564e2d5b-840b-4244-949d-29e753839e61",
     "690c03df-f3c4-4412-9024-1aa2b6bde1c9",
     "6b2035f0-1894-4034-b3fc-72204d4362bc",
     "6f38ff4a-5540-45b6-b0cc-b4ad171449f5",
+    "71b4c676-ec3e-4561-8ba7-71d450b35d7c",
     "adb755f3-1aa2-4af4-8e71-73965f3712e2",
     "b9b1720f-e2f9-4efa-b7d3-105eeedddb78",
     "de26d0ae-1391-437b-bb5c-494e2267ce41"
@@ -6620,6 +6622,22 @@
    },
    "vs_us": {
     "matches": {
+     "051b5207-ed85-490e-9198-7bd88c5a54cf": {
+      "completed_at": "2026-11-25T14:19:03.744Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "lofoten",
+       "gotland",
+       "aland",
+       "andoya",
+       "samso"
+      ],
+      "our_version": 20,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
      "12e6b3d9-3157-463c-b35f-5f1607c45207": {
       "completed_at": "2026-11-24T03:57:59.074Z",
       "kind": "ladder",
@@ -6693,6 +6711,21 @@
       "score_us": 2,
       "we_won": false
      },
+     "71b4c676-ec3e-4561-8ba7-71d450b35d7c": {
+      "completed_at": "2026-11-25T12:59:11.287Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "heimaey",
+       "dovre",
+       "sognefjord",
+       "aland"
+      ],
+      "our_version": 19,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
      "adb755f3-1aa2-4af4-8e71-73965f3712e2": {
       "completed_at": "2026-11-23T12:58:16.622Z",
       "kind": "ladder",
@@ -6742,8 +6775,8 @@
       "we_won": false
      }
     },
-    "n_matches": 8,
-    "we_lost": 8,
+    "n_matches": 10,
+    "we_lost": 10,
     "we_won": 0
    }
   }

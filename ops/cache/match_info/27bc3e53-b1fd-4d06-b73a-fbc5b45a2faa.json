@@ -1,0 +1,119 @@
+{
+ "games": [
+  {
+   "createdAt": "2026-11-25T13:10:26.084Z",
+   "gameNumber": 1,
+   "id": "8b0ef580-5380-4dd1-a475-a3b3e4b60b5a",
+   "mapName": "lofoten",
+   "mapSeed": 1652813114,
+   "matchId": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa",
+   "replayS3Key": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 251,
+   "turretsA": {
+    "spike": 3
+   },
+   "turretsB": {
+    "launcher": 2,
+    "sentinel": 2,
+    "spike": 10
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-11-25T13:10:36.350Z",
+   "gameNumber": 2,
+   "id": "3ef4e4a4-74d2-445a-91d2-e01e2faa70a4",
+   "mapName": "samso",
+   "mapSeed": 554544751,
+   "matchId": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa",
+   "replayS3Key": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "gunner": 2,
+    "spike": 6
+   },
+   "turretsB": {
+    "launcher": 2,
+    "spike": 19
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-11-25T13:10:40.505Z",
+   "gameNumber": 3,
+   "id": "9ade7215-2d56-4726-89c8-837299c43b1d",
+   "mapName": "inari",
+   "mapSeed": 681988053,
+   "matchId": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa",
+   "replayS3Key": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa_game_3.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {},
+   "turretsB": {},
+   "winCondition": "titanium_collected",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "b"
+  }
+ ],
+ "match": {
+  "completedAt": "2026-11-25T13:10:40.521Z",
+  "createdAt": "2026-11-25T13:10:12.688Z",
+  "eloDeltaA": null,
+  "eloDeltaB": null,
+  "errorMessage": null,
+  "id": "27bc3e53-b1fd-4d06-b73a-fbc5b45a2faa",
+  "mapConfig": [
+   {
+    "mapName": "lofoten",
+    "mapSeed": 1652813114,
+    "s3Key": "maps/a4f903950ac84f0d3d2340d6a63a45f17794a0c135beefd48b7b28b3d89ced7e.map26"
+   },
+   {
+    "mapName": "samso",
+    "mapSeed": 554544751,
+    "s3Key": "maps/ffbfe865e01d840e492a8df1a83a2a06939ac16aaf11614f6e38c137af574822.map26"
+   },
+   {
+    "mapName": "inari",
+    "mapSeed": 681988053,
+    "s3Key": "maps/64869e5322224c0308ca1b5ccc3684f7e4b45e98e3eada2082207bf924b00298.map26"
+   }
+  ],
+  "rated": false,
+  "ratingABefore": 2308.593116772163,
+  "ratingBBefore": 3144.5574004743544,
+  "scoreA": 0,
+  "scoreB": 3,
+  "sourceMatchAId": null,
+  "sourceMatchBId": "1bb0e79b-f902-47a2-9d40-a5da77228d1b",
+  "stage": null,
+  "startedAt": "2026-11-25T13:10:18.672Z",
+  "status": "complete",
+  "submissionAS3Key": null,
+  "submissionBS3Key": null,
+  "teamAId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+  "teamAMatchesPlayed": 431,
+  "teamAName": "meowsaurus",
+  "teamANameStyle": null,
+  "teamARating": 2292.9938814399616,
+  "teamAVersion": 19,
+  "teamBId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+  "teamBMatchesPlayed": 7952,
+  "teamBName": "Merch Trader",
+  "teamBNameStyle": null,
+  "teamBRating": 3152.2058856535637,
+  "teamBVersion": null,
+  "testBotAName": null,
+  "testBotAS3Key": null,
+  "testBotBName": null,
+  "testBotBS3Key": null,
+  "triggeredBy": "unrated",
+  "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb"
+ }
+}
