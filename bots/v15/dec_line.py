@@ -48,9 +48,11 @@ import dec_claim
 import dec_strike
 import spikes
 import world_home
+import world_threat
 from mapmem import DIRS, K_CONV, K_HARV, K_SPLIT
+from nav import walk_bfs
 
-from params import FLOW_WINDOW, HEAL_HP, HIT_DMG, LINEK, STORE_LAG  # noqa: F401 (params.py world_rules)
+from params import FLOW_WINDOW, HEAL_HP, HIT_DMG, LINEK, SPIKE_DMG, SPIKE_RELOAD, STORE_LAG  # noqa: F401 (world_rules)
 
 
 NAME = "line"
@@ -62,7 +64,7 @@ class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
     __slots__ = ("heal", "rebuild", "in_vision", "out_vision", "guard", "ring_hold", "ring2", "corners",
-                 "in_clocked", "out_on", "duel", "ring")
+                 "in_clocked", "out_on", "duel", "ring", "hold")
 
 
 def bind(cfg):
@@ -81,12 +83,13 @@ def bind(cfg):
     p.out_on = p.out_vision == "clocked"
     p.duel = p.in_vision != "off" or p.out_on or p.corners      # v14 switches()["duel"]: any duel alert at all
     p.ring = p.ring_hold or p.ring2
+    p.hold = bool(ln["hold"])
     return p
 
 
 def builder_on(p):
     """A builder answers home alerts at all (with home.sense, world_home.sense_on): one of the builder methods is on."""
-    return p.heal or p.rebuild or p.duel or p.ring
+    return p.heal or p.rebuild or p.duel or p.ring or p.hold
 
 
 def _st(b):
@@ -204,8 +207,19 @@ def builder_observe(b, ct, r):
                     # decision log (v15 seeding step): the guard step changes what I do (without it I take T)
                     b.ld["dl_kept"] = T
                     dl(b.cfg, ct, "line.duel", "guard", "keep", (T % b.W, T // b.W), b)
+            elif b.ld is not None and b.ld.get("hold") and b.ld["T"] != T:
+                # line.hold (hypotheses 2026-11-25 C1): the builder healing a spiked harvester keeps it when the core
+                # names it for another tile (without it I take T and the harvester dies at the spike's next strikes).
+                # No refusal: a refused clocked duel alert would end that duel target for the game (_core_events)
+                _st(b)["ld_hold_keep"] = _st(b).get("ld_hold_keep", 0) + 1
+                if b.ld.get("dl_kept") != T and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
+                    b.ld["dl_kept"] = T
+                    dl(b.cfg, ct, "line.heal", "harvester_hold", "keep", (T % b.W, T // b.W), b)
             elif (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
                 take(b, T, r, "core")
+    if p.hold and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
+            and b.num not in b.ctrl["cull"]:
+        hold_sense(b, ct, r)
     if p.heal and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
             and b.num not in b.ctrl["cull"]:
         self_sense(b, ct, r)
@@ -293,6 +307,190 @@ def self_sense(b, ct, r):
         b.queue.append({"typ": comms.R_THREAT, "x": t % W, "y": t // W, "sent": 0, "k": comms.R_THREAT_HIT})
 
 
+def hold_need(n_e):
+    """line.hold: healers that hold a tile against n_e enemy spikes: a spike takes SPIKE_DMG every SPIKE_RELOAD rounds
+    (R-SPK-01), a healer gives HEAL_HP every round (R-HEAL-01), so g healers hold when g x HEAL_HP x SPIKE_RELOAD >=
+    n_e x SPIKE_DMG (16 >= 12: one healer holds one spike; two spikes need two: I6 H1 (나))."""
+    return -(-n_e * SPIKE_DMG // (SPIKE_RELOAD * HEAL_HP))
+
+
+def hold_in_time(hp, mx, m, n_e):
+    """line.hold reach check, the rules arithmetic of hypotheses C1 in the worst phase: every one of the n_e spikes
+    strikes next round and then every SPIKE_RELOAD rounds (R-SPK-01; a spike built this round strikes next round at the
+    earliest, R-SPK-05); my first heal lands m rounds from now (m moves, then the heal: moving and acting are not in one
+    round, R-ACT-01; m = 0: this turn), +HEAL_HP a round up to max HP (R-HEAL-01, R-HEAL-02), a strike counted before a
+    heal in the same round. True when the tile never reaches 0 HP until one reload after the first heal (from then on
+    the heals outpace the strikes, hold_need)."""
+    for t in range(0, m + SPIKE_RELOAD + 1):
+        if t >= 1 and (t - 1) % SPIKE_RELOAD == 0:
+            hp -= n_e * SPIKE_DMG
+            if hp <= 0:
+                return False
+        if t >= m:
+            hp = min(mx, hp + HEAL_HP)
+    return True
+
+
+def hold_stands(b, th, T):
+    """Orthogonal neighbours of T (heal reaches orthogonal tiles only, R-HEAL-01) I can stand on, not a found mine and
+    out of every known enemy spike's reach (world_threat spike_reach, R-SPK-01: the healer is not struck)."""
+    mem = b.mem
+    return [v for v, d in mem.nbrs(T) if b.standable(v) and v not in mem.mines and
+            not world_threat.has(th.spike_reach, v)]
+
+
+def hold_sense(b, ct, r):
+    """line.hold (hypotheses 2026-11-25 C1; card I6 H1 (나), H7, 1단계 가설): an enemy spike stands beside a harvester
+    of mine that I see. I take it (and heal it from a tile out of the spike's reach) when one healer holds it
+    (hold_need) and I reach it in time (hold_in_time with m = my walk to a stand tile: nav.walk_bfs on my map, Manhattan
+    first as a lower bound) and no friend already stands on a stand tile of it (a holder). The spike tiles and their
+    reach are world_threat's. A harvester I let go of as covered or out of reach is not taken again for one spike
+    reload (R-SPK-01).
+    In and out of the core's vision alike (the core names no heal for a spike-touched tile: make_alerts). I tell the
+    core (R_THREAT_HOLD; R_THREAT_UNHOLD when I let go): it names a holder for no other alert and keeps it home
+    (CoreLine.holds), so the duel on that spike goes to another builder."""
+    mem = b.mem
+    if not mem.harv or not mem.eturrets:
+        return
+    th = world_threat.threat(mem, ct)
+    if not th.spikes or not th.spike_reach:
+        return
+    W = b.W
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    me = ct.get_team()
+    best = None
+    for h in sorted(mem.harv):
+        if not world_threat.has(th.spike_reach, h):
+            continue
+        P = Position(h % W, h // W)
+        try:
+            if not ct.is_in_vision(P):
+                continue
+            bid = ct.get_tile_building_id(P)
+            if bid is None or ct.get_team(bid) != me or ct.get_entity_type(bid) != EntityType.HARVESTER:
+                continue
+            hp = ct.get_hp(bid)
+            mx = ct.get_max_hp(bid)
+        except Exception:
+            continue
+        n_e = len(world_threat.spikes_beside(th, W, h))
+        if n_e == 0 or hold_need(n_e) > 1:
+            continue            # two spikes or more: nobody goes alone (one healer loses, I6 H1 (나))
+        if r < b.ld_hold_bad.get(h, -1):
+            continue            # let go of it lately (covered, no stand or path): asked again one spike reload later
+                                # (R-SPK-01), not every turn; a new spike after the old one went is asked at once
+        st = hold_stands(b, th, h)
+        if not st or _friends_on(b, ct, st) >= hold_need(n_e):
+            continue
+        lb = min(abs(v % W - pos.x) + abs(v // W - pos.y) for v in st)
+        if not hold_in_time(hp, mx, lb, n_e) or (best is not None and lb >= best[0]):
+            continue
+        if here in st:
+            m = 0
+        else:
+            path = walk_bfs(mem, here, set(st), set(b.tmpb))
+            if path is None:
+                continue
+            m = len(path)
+        if not hold_in_time(hp, mx, m, n_e):
+            continue
+        if best is None or m < best[0]:
+            best = (m, h, hp)
+    if best is None:
+        return
+    h = best[1]
+    x = h % W
+    y = h // W
+    take(b, h, r, "hold")
+    b.ld["hold"] = True
+    _st(b)["ld_hold_take"] = _st(b).get("ld_hold_take", 0) + 1
+    b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_HOLD})
+    dl(b.cfg, ct, "line.heal", "harvester_hold", "heal", (x, y), b)
+    b.ev("ld hold take (%d,%d) m=%d hp=%d" % (x, y, best[0], best[2]))
+
+
+def _unhold(b, r, why):
+    """End a hold: tell the core (R_THREAT_UNHOLD; a hold report of this tile not yet sent is dropped so the two cannot
+    arrive in the wrong order) and release the alert (src hold: no other message)."""
+    T = b.ld["T"]
+    x = T % b.W
+    y = T // b.W
+    if why not in ("hold spike gone", "hold harvester gone"):
+        b.ld_hold_bad[T] = r + SPIKE_RELOAD     # covered, no stand, no path: not asked again before the next reload
+    b.queue = [it for it in b.queue if not (it["typ"] == comms.R_THREAT and it["x"] == x and it["y"] == y and
+                                                    it.get("k") == comms.R_THREAT_HOLD)]
+    b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_UNHOLD})
+    release(b, r, why)
+    return False
+
+
+def hold(b, ct, r):
+    """line.hold: stay on a stand tile of the harvester out of the spike's reach and heal it whenever a heal is not
+    wasted (hp <= max - HEAL_HP), until the spikes beside it or the harvester are gone. Released, never refused."""
+    mem = b.mem
+    W = b.W
+    T = b.ld["T"]
+    P = Position(T % W, T // W)
+    if mem.bkind[T] != K_HARV or mem.bteam[T] != 1:
+        return _unhold(b, r, "hold harvester gone")
+    th = world_threat.threat(mem, ct)
+    if not world_threat.spikes_beside(th, W, T):
+        return _unhold(b, r, "hold spike gone")
+    st = hold_stands(b, th, T)
+    if not st:
+        return _unhold(b, r, "hold nostand")
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    if _friends_on(b, ct, st) >= hold_need(len(world_threat.spikes_beside(th, W, T))) and \
+            (here not in st or _friend_on_lower(b, ct, st, here)):
+        return _unhold(b, r, "hold covered")     # another builder of mine holds it (the one on the lower tile stays)
+    if here in st:
+        bid = ct.get_tile_building_id(P) if ct.is_in_vision(P) else None
+        if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - HEAL_HP and ct.can_heal(P):
+            ct.heal(P)
+            b.did = True
+            _st(b)["ld_heals"] += 1
+            _st(b)["ld_hold_heals"] = _st(b).get("ld_hold_heals", 0) + 1
+        return True
+    res = b.go(ct, set(st), ("ldh", T))
+    if res == "nopath":
+        return _unhold(b, r, "hold nopath")
+    return True
+
+
+def _friends_on(b, ct, tiles):
+    """Builders of mine (not me) standing on these tiles."""
+    me = ct.get_team()
+    myid = ct.get_id()
+    n = 0
+    for v in tiles:
+        try:
+            bot = ct.get_tile_builder_bot_id(Position(v % b.W, v // b.W))
+        except Exception:
+            bot = None
+        if bot is not None and bot != myid and ct.get_team(bot) == me:
+            n += 1
+    return n
+
+
+def _friend_on_lower(b, ct, st, here):
+    """Another builder of mine stands on a stand tile with a lower tile index than mine (tile, not id: rng.yield tile,
+    architecture 6)."""
+    me = ct.get_team()
+    myid = ct.get_id()
+    for v in st:
+        if v >= here:
+            continue
+        try:
+            bot = ct.get_tile_builder_bot_id(Position(v % b.W, v // b.W))
+        except Exception:
+            bot = None
+        if bot is not None and bot != myid and ct.get_team(bot) == me:
+            return True
+    return False
+
+
 def reopen_check(b, ct, r):
     """line.rebuild (b): one of my harvesters that delivered at the last output-period check (world_home.track_delivered)
     no longer reaches the core after a conveyor of mine was lost: R_REOPEN once for its ore."""
@@ -346,6 +544,8 @@ def builder_respond(b, ct, r):
     T = ld["T"]
     P = Position(T % W, T // W)
     _st(b)["ld_rounds"] += 1
+    if ld.get("hold"):
+        return hold(b, ct, r)
     pos = ct.get_position()
     here = pos.y * W + pos.x
     adj = mem.dir_between(here, T) >= 0
@@ -699,6 +899,9 @@ class CoreLine:
         self.ring_sent = set()
         self.ring_placed = set()
         self.ring_lost = set()
+        # line.hold (hypotheses 2026-11-25 C1): (x, y) of my harvester -> worker numbers that told me they hold it
+        # (R_THREAT_HOLD); they are named for no other alert and count as alert holders (gate.reserve2) while it lasts
+        self.holds = {}
 
 
 def _core_events(ln, hs):
@@ -706,6 +909,15 @@ def _core_events(ln, hs):
     p = ln.p
     st = hs.stats
     for kind, x, y, sender in hs.events:
+        if kind == "hold" or kind == "unhold":
+            if p.hold:
+                if kind == "hold":
+                    ln.holds.setdefault((x, y), set()).add(sender)
+                elif (x, y) in ln.holds:
+                    ln.holds[(x, y)].discard(sender)
+                    if not ln.holds[(x, y)]:
+                        del ln.holds[(x, y)]
+            continue
         if kind == "duel3":
             if p.out_on and (x, y) not in ln.duel_done and not hs.in_core_vision(x, y):
                 if (x, y) not in ln.d3:
@@ -736,6 +948,14 @@ def core_turn(ln, core, ct, r):
         return
     p = ln.p
     _core_events(ln, hs)
+    if p.hold and ln.holds:
+        # a hold ends with its holder, or, where the core sees the tile, with the harvester or the spikes beside it
+        for xy in list(ln.holds):
+            ln.holds[xy] = set(n for n in ln.holds[xy] if n in core.workers)
+            seen = hs.in_core_vision(xy[0], xy[1]) and ct.is_in_vision(Position(xy[0], xy[1]))
+            if not ln.holds[xy] or (seen and (xy not in hs.mine_at or
+                                               not any(world_home.cheb1(xy, s) for s in hs.espikes_all))):
+                del ln.holds[xy]
     if p.in_clocked:
         mysp = world_home.my_spikes(hs)
         for s in hs.espikes_all:
@@ -876,6 +1096,11 @@ def make_alerts(ln, core, ct, r, mine_at):
     # responders: keep those already given, fill from free builders nearest the tile (last heartbeat position)
     away = core.strike.squad if core.strike.phase >= comms.PH_GO else set()
     bad = set(away) | set(core.pulsers) | set(core.cull)
+    held = set()
+    if p.hold:
+        for ns in ln.holds.values():
+            held |= ns
+        bad |= held                           # line.hold: a holder is named for nothing else
     old = hs.asg
     asg = {}
     used = set()
@@ -933,7 +1158,7 @@ def make_alerts(ln, core, ct, r, mine_at):
             if xy not in old:
                 hs.stats["alerts_new"] += 1
     hs.asg = asg
-    hs.alerted = used
+    hs.alerted = used | held                  # line.hold: holders stay home (gate.reserve2, holders)
     hs.pairs = [(xy, n) for xy, kind, need in hs.alerts for n in asg.get(xy, [])]
     if hs.pairs:
         hs.carry = hs.pairs[r % len(hs.pairs)]

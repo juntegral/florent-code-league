@@ -26,8 +26,10 @@ from fcode import EntityType, Position
 import answer
 import comms
 import dec_strike
+import world_threat
 from mapmem import K_CONV, K_CORE, K_HARV
 from params import D8
+from run_dlog import dl
 
 
 def threats(b):
@@ -111,6 +113,21 @@ def gunner_spots(b, t, et):
     return out
 
 
+def core_sentinel(b, ct, th):
+    """defense.sentinel_first (hypotheses 2026-11-25 A4 + C5): the enemy sentinel among the threats th whose firing line
+    (world_threat lines: the engine's raw pattern, R-TUR-02; not stopped by walls or buildings, R-SEN-03) covers a tile
+    of my core, nearest first (th's order); None when none does or its facing is unknown."""
+    thm = world_threat.threat(b.mem, ct)
+    fp = b.footprint()
+    for t, et in th:
+        if et != EntityType.SENTINEL:
+            continue
+        m = thm.lines.get(t)
+        if m and any(world_threat.has(m, i) for i in fp):
+            return t, thm
+    return None
+
+
 def walk_dist(b, pos, cap):
     """Breadth-first walking distances from pos over tiles a builder can stand on (at most cap tiles)."""
     from collections import deque
@@ -160,6 +177,15 @@ def defend(b, ct, r):
         _why(b, "covered" if allth else "none", None, allth)
         return False
     th.sort(key=lambda z: abs(z[0] % b.W - pos.x) + abs(z[0] // b.W - pos.y))
+    sf = None
+    sf_why = None
+    if dc["sentinel_first"]:
+        # defense.sentinel_first (A4 + C5): the sentinel that shoots my core is answered first (focus: every home builder
+        # picks the same target, I4 H5), and the answer stands off its line
+        sf = core_sentinel(b, ct, th)
+        if sf is not None and th[0][0] != sf[0]:
+            th = [z for z in th if z[0] == sf[0]] + [z for z in th if z[0] != sf[0]]
+            sf_why = "focus"
     t, et = th[0]
     # gunners count against max_gunners only while they are lined up on a live threat (da-4 "retire_gunner")
     live = set(t for t, e in allth)
@@ -185,6 +211,19 @@ def defend(b, ct, r):
                     gi = gy * W + gx
                     if mem.env[gi] not in (2, 5) and mem.bkind[gi] == 0 and gi not in mem.mines:
                         spots.append((gi, None, "s"))
+    if sf is not None and t == sf[0]:
+        # C5: a sentinel shot damages only the tile it targets and its line goes through walls and buildings (R-SEN-01,
+        # R-SEN-03), so a gunner or spike off every known enemy firing line (world_threat line_reach) is not shot from
+        # there; a spot on a line, or with no stand tile off the lines, is left out
+        lr = sf[1].line_reach
+        keep_sp = [z for z in spots if not world_threat.has(lr, z[0]) and
+                   any(b.standable(v) and v not in mem.mines and not world_threat.has(lr, v) for v, dd in mem.nbrs(z[0]))]
+        if len(keep_sp) != len(spots):
+            sf_why = sf_why or "offline"
+        spots = keep_sp
+        if sf_why is not None and getattr(b, "sf_logged", None) != (t, sf_why):
+            b.sf_logged = (t, sf_why)
+            dl(b.cfg, ct, "turret.answer", "offline", sf_why, (t % b.W, t // b.W), b)
     if b.logon and r % 20 == 0:
         b.ev("defend th=%s ngun=%d ammo=%d ti=%d spots=%d" % ([(z[0] % b.W, z[0] // b.W) for z in th], ngun, ammo, ti, len(spots)))
     if not spots:
@@ -202,6 +241,8 @@ def defend(b, ct, r):
         for g, dr, kind in spots:
             if g == keep[0] and kind == keep[2]:
                 stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
+                if sf is not None and t == sf[0]:
+                    stand = [v for v in stand if not world_threat.has(sf[1].line_reach, v)]
                 if stand:
                     best = (g, dr, kind, stand)
     anystand = best is not None
@@ -210,6 +251,8 @@ def defend(b, ct, r):
         bd = 0
         for g, dr, kind in spots:
             stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
+            if sf is not None and t == sf[0]:
+                stand = [v for v in stand if not world_threat.has(sf[1].line_reach, v)]   # C5: the builder off the lines
             if stand:
                 anystand = True
             ds = [dist[v] for v in stand if dist.get(v) is not None]
@@ -248,6 +291,8 @@ def defend(b, ct, r):
             b.did = True
             b.ev("gunner at (%d,%d) on (%d,%d)" % (P.x, P.y, t % b.W, t // b.W))
             _why(b, "built", t)
+            if sf is not None and t == sf[0] and getattr(b, "sf_logged", (None,))[0] == t:
+                dl(b.cfg, ct, "turret.answer", "offline", "gunner", (P.x, P.y), b)     # built where the switch moved it
         else:
             _why(b, "cannot", t)
     else:
@@ -258,6 +303,8 @@ def defend(b, ct, r):
             b.did = True
             b.ev("spike at (%d,%d) on (%d,%d)" % (P.x, P.y, t % b.W, t // b.W))
             _why(b, "built", t)
+            if sf is not None and t == sf[0] and getattr(b, "sf_logged", (None,))[0] == t:
+                dl(b.cfg, ct, "turret.answer", "offline", "spike", (P.x, P.y), b)     # built where the switch moved it
         else:
             _why(b, "cannot", t)
     return True

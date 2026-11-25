@@ -30,13 +30,15 @@ import sys
 
 import comms
 import dec_strike
-from mapmem import K_CONV, K_HARV, K_CORE
-from nav import chain_bfs
+import world_threat
+from mapmem import K_CONV, K_HARV, K_CORE, K_SPLIT
+from nav import chain_bfs, chain_risk
 from run_dlog import dl
 
 NAME = "claim"
 METHODS = {}                  # assignment method name -> function(c, ct, r, free, opens, claimed)
 BASE = "greedy"               # the method of v14 (and of every bot before v15)
+PATHS = {}                    # chain path method name (chain.path) -> function(b, ct, t, sources, goals, lim)
 
 
 def method(name):
@@ -46,10 +48,18 @@ def method(name):
     return reg
 
 
+def path_method(name):
+    def reg(f):
+        PATHS[name] = f
+        return f
+    return reg
+
+
 class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "avoid", "duel_pay", "volt_first", "volt_n", "timeout", "assign", "assign_name",
-                 "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties")
+                 "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
+                 "ring", "path")
 
 
 def bind(cfg):
@@ -62,6 +72,8 @@ def bind(cfg):
     p.contest = bool(cl["contest"])
     p.avoid = bool(ch["avoid"])
     p.duel_pay = bool(ch["duel_pay"])
+    p.ring = bool(ch["ring"])
+    p.path = PATHS[ch["path"]]
     p.volt_first = bool(vo["first"])
     p.volt_n = vo["harvesters"]
     p.volt_max_chain = vo["max_chain"]
@@ -206,7 +218,7 @@ def key0(c, e):
     the distance to my core."""
     if "order" in e:
         return (0, e["order"])
-    if c.cp.volt_first:
+    if c.cp.volt_first and not dec_strike.folded(c):    # strike.depart = fold (E3 + A3): titanium first while folded
         return (0 if e["kind"] == 1 else 1, c.dist_to_core(e["x"], e["y"]))
     return (e["kind"], c.dist_to_core(e["x"], e["y"]))
 
@@ -499,6 +511,8 @@ def builder_init(b, cfg):
     # v14 claim.contest (docs/selection-argument-7.md 5.3 as amended in 13.2 O3)
     b.contest_k = None        # claim.contest: board position of the contested ore this round (None: none)
     b.co_fin = set()          # claim.contest: ore tiles I finished as harvester-only contested claims
+    b.ring_first = None       # chain.ring: (x, y) of the first titanium ore of the board, fixed at my first plan
+    b.ring_fixed = False
 
 
 def builder_read(b, ct, raw_ctrl, bclosed):
@@ -652,14 +666,12 @@ def plan(b, ct, t, r):
                 return
             t["avoidable"] = True
             t["jobs"] = [] if has_h else [("h", O)]
+            ring_step(b, ct, t, O)
             if not has_h and v in conn:
                 b.report_join(v, r, False, O)
             return
     goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and mem.bkind[v] == 0)
     sources = b.sources(conn, r)
-    path = None
-    if goals and sources:
-        path = chain_bfs(mem, sources, goals, b.rng, p.ties)
     lim = p.max_chain
     if mem.env[O] == 4:
         lim = min(lim, p.volt_max_chain)
@@ -670,6 +682,9 @@ def plan(b, ct, t, r):
         oy = O // b.W
         if abs(ox - core[0]) + abs(oy - core[1]) > abs(ox - en[0]) + abs(oy - en[1]):
             lim = p.max_chain_far
+    path = None
+    if goals and sources:
+        path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
     if avoid_active(b, O, r):
         # v13 chain.avoid (5.1 items 2-3): the chain may not touch the reach of a known live enemy spike (a conveyor
         # there dies in 2 strikes, a harvester in 3: P9). When the v12 path touches it, look for one round it (other
@@ -738,8 +753,194 @@ def plan(b, ct, t, r):
         t["jobs"] = hj + list(reversed(conv))
     else:
         t["jobs"] = conv + hj
+    ring_step(b, ct, t, O)
     if b.logon:
         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
+
+
+def ring_step(b, ct, t, O):
+    """chain.ring (hypotheses 2026-11-25 B1 + E4; cards I8 H1, H4, H6 and I6 H4, 1단계 가설): the chain plan's step
+    `ring`. For the first titanium ore of the board only (E4: the first harvester first; read once, at the builder's
+    first plan with a titanium ore on the board, since the board's order moves), the empty tiles among the harvester's 8 neighbours get a barrier after the harvester
+    and its chain, before the task ends (so before this builder extends to another ore). A building on a tile keeps the
+    enemy from building there (R-BLD-04; my conveyor tiles too, R-BLD-06), and a spike needs a tile beside the harvester
+    to strike it (R-SPK-01), so a covered ring leaves no spike spot at distance 1.
+      Covered for free (no job): walls and void, tiles holding a building, tiles of this chain's own conveyors.
+      Left out (open): ore tiles (a barrier closes the ore, R-BLD-01), found mines, the 12 ring tiles of my core (a spawn
+      needs one, R-SPAWN-01).
+      No ring when a known enemy spike already stands beside the harvester (world_threat spike_reach): the spot is
+      taken, the answer is line.hold's (C1).
+      The rule that decides whether the ring is worth it: all the open empty tiles k are covered or none (one free tile
+      is still a spike spot), and k x barrier price <= harvester price at the engine's current prices (both scale with
+      the one cost factor, R-SCALE-01): one averted spike kill, which costs at least the harvester's rebuild, pays for
+      the ring. The builder turns (k builds and the walks between, R-ACT-01) and the +1% scale each barrier adds
+      (docs/florent-docs.md:1704) are the price that rule does not count (open for the stage-3 argument).
+    Never on economy maps or scripted chains (plan returns before)."""
+    if not b.cp.ring or b.eco or t.get("ring_done"):
+        return
+    mem = b.mem
+    W = b.W
+    H = b.H
+    if mem.env[O] != 3:
+        return
+    if not b.ring_fixed:
+        # the board's order moves (claimed, then open, then closed ores, each by the core's key: core_unit.write_all),
+        # so "the first titanium ore" is read once, at my first plan with a titanium ore on the board, and kept
+        first = next(((x, y) for x, y, kind, st, asg in b.board if kind == 0), None)
+        if first is None:
+            return
+        b.ring_first = first
+        b.ring_fixed = True
+    if b.ring_first != (O % W, O // W):
+        return
+    th = world_threat.threat(mem, ct)
+    if world_threat.has(th.spike_reach, O):
+        b.stats["ring_late"] = b.stats.get("ring_late", 0) + 1
+        return                  # an enemy spike already stands beside it: no ring can deny that spot (line.hold's case)
+    jobs = t["jobs"]
+    planned = set(j[1] for j in jobs)
+    core = b.core_xy()
+    cring = set()
+    if core is not None:
+        cring = set(y * W + x for x, y in ((core[0] + dx, core[1] + dy) for dx in range(-1, 3) for dy in range(-1, 3)
+                                           if not (0 <= dx <= 1 and 0 <= dy <= 1)) if 0 <= x < W and 0 <= y < H)
+    ox = O % W
+    oy = O // W
+    tiles = []
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            x = ox + dx
+            y = oy + dy
+            if not (dx or dy) or not (0 <= x < W and 0 <= y < H):
+                continue
+            v = y * W + x
+            e = mem.env[v]
+            if v in planned or e == 2 or e == 5 or mem.bkind[v] != 0:
+                continue
+            if e == 3 or e == 4 or v in mem.mines or v in cring:
+                continue
+            tiles.append(v)
+    t["ring_done"] = True
+    k = len(tiles)
+    shut = set(tiles)
+    shut.add(O)                 # the harvester's own tile is not walkable once it stands (doc:1366-1376)
+    if any(ring_cuts(mem, v, shut, True) for v in tiles):
+        k = 0                   # with the whole ring up, a barrier there would split the walkable tiles round it: that
+                                # tile stays open, so the ring is not whole (all or none)
+    # the build order: tiles with no stand outside the ring first (built from a ring tile that still has a way out),
+    # then the rest; each must have a stand when its turn comes (ring_stand_ok), else the ring is not whole
+    outside = dict((v, any(b.standable(u) and u not in mem.mines and ring_out(W, O, u) for u, d in mem.nbrs(v)))
+                   for v in tiles)
+    order = [v for v in tiles if not outside[v]] + [v for v in tiles if outside[v]]
+    done = set()
+    for v in order:
+        if k == 0:
+            break
+        if not any(ring_stand_ok(b, O, u, done, True) for u, d in mem.nbrs(v)):
+            k = 0
+        done.add(v)
+    tiles = order
+    if k == 0 or k * ct.get_barrier_cost() > ct.get_harvester_cost():
+        b.stats["ring_skip"] = b.stats.get("ring_skip", 0) + 1
+        return
+    jobs.extend(("b", v) for v in tiles)
+    b.stats["ring_plans"] = b.stats.get("ring_plans", 0) + 1
+    dl(b.cfg, ct, "chain.plan", "ring", "barrier", (ox, oy), b)
+
+
+def ring_out(W, O, u):
+    """chain.ring: tile u is outside the ring of O (Chebyshev distance > 1): where a ring barrier is built from."""
+    return max(abs(u % W - O % W), abs(u // W - O // W)) > 1
+
+
+def ring_stand_ok(b, O, u, done=(), unknown_ok=False):
+    """chain.ring: a builder may stand on u to build a ring barrier of O: u is standable, not a found mine, not O and not
+    a ring tile already built (done), and either outside the ring or with a walkable orthogonal neighbour outside it, so
+    the builder is never shut in by the ring it builds (the dovre scene: a builder on an edge tile between two of its
+    barriers and the harvester)."""
+    mem = b.mem
+    W = b.W
+    if u == O or u in done or u in mem.mines or not b.standable(u):
+        return False
+    if ring_out(W, O, u):
+        return True
+    for v, d in mem.nbrs(u):
+        if v == O or not ring_out(W, O, v) or v in mem.mines:
+            continue
+        e = mem.env[v]
+        k = mem.bkind[v]
+        if (e in (1, 3, 4) or (unknown_ok and e == 0)) and (k == 0 or k == K_CONV or k == K_SPLIT):
+            return True
+    return False
+
+
+def ring_cuts(mem, v, shut=(), unknown_ok=False):
+    """chain.ring: a barrier on tile v would split the walkable tiles around it (barriers block walking: doc:1366-1376;
+    walls, void and buildings other than conveyors and splitters too): going round v's 8 neighbours in order, each
+    consecutive pair is orthogonally adjacent, so the walkable ones (known empty or ore with no blocking building, not
+    in `shut`) must form at most one run. Unknown tiles count as walkable when planning (unknown_ok: the chain plan
+    treats them as open too) and are seen by build time, when do_task asks again with what the builder sees then.
+    A local test: it may refuse a barrier a wider search would allow, never the other way round within the 3 x 3
+    block."""
+    W = mem.W
+    H = mem.H
+    x = v % W
+    y = v // W
+    ok = []
+    for dx, dy in ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)):
+        nx = x + dx
+        ny = y + dy
+        if not (0 <= nx < W and 0 <= ny < H):
+            ok.append(False)
+            continue
+        j = ny * W + nx
+        e = mem.env[j]
+        k = mem.bkind[j]
+        ok.append((e in (1, 3, 4) or (unknown_ok and e == 0)) and (k == 0 or k == K_CONV or k == K_SPLIT) and
+                  j not in shut)
+    runs = sum(1 for i in range(8) if ok[i] and not ok[i - 1])
+    if all(ok):
+        runs = 1
+    return runs > 1
+
+
+@path_method("bfs")
+def path_bfs(b, ct, t, sources, goals, lim):
+    """chain.path = bfs (v14, every bot before): the shortest conveyor path, ties by fewer unknown tiles, then the
+    builder's generator (nav.chain_bfs)."""
+    return chain_bfs(b.mem, sources, goals, b.rng, b.cp.ties)
+
+
+@path_method("risk")
+def path_risk(b, ct, t, sources, goals, lim):
+    """chain.path = risk (hypotheses 2026-11-25 A2; card I3, method Dial: the cheapest path with small integer costs,
+    원문 미확보 (Dial 1969); 1단계 가설 I8 H2): the bfs path first (the same draws of the generator), and when it runs
+    through the reach of a known enemy spike (world_threat spike_reach: a spike strikes its 8 neighbours, R-SPK-01, and a
+    conveyor there dies in two strikes, 20 HP, R-SPK-01, the engine's max HP), the cheapest path in which a reach tile
+    costs 1 + lim (nav.chain_risk), so any path within the plan's own length limit `lim` with fewer reach tiles beats
+    one with more. It is taken when it is within lim and has fewer reach tiles; else the bfs path is built as before
+    (the detour is too long: the plan's rule). The decision log marks each detour taken."""
+    mem = b.mem
+    path = chain_bfs(mem, sources, goals, b.rng, b.cp.ties)
+    if path is None:
+        return None
+    th = world_threat.threat(mem, ct)
+    risk = th.spike_reach
+    if not risk:
+        return path
+    hit = sum(1 for i, d in path if (risk >> i) & 1)
+    if hit == 0:
+        return path
+    p2 = chain_risk(mem, sources, goals, risk, lim)
+    if p2 is None or len(p2) > lim:
+        return path
+    hit2 = sum(1 for i, d in p2 if (risk >> i) & 1)
+    if hit2 >= hit:
+        return path
+    b.stats["risk_detours"] = b.stats.get("risk_detours", 0) + 1
+    dl(b.cfg, ct, "chain.plan", "risk", "detour", (t["x"], t["y"]), b)
+    b.ev("risk detour ore=(%d,%d) len %d -> %d reach %d -> %d" % (t["x"], t["y"], len(path), len(p2), hit, hit2))
+    return p2
 
 
 def enemy_conv_beside(b, O):

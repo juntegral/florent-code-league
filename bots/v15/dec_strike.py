@@ -9,6 +9,11 @@ heartbeat stamp's enemy-harvester count with gate.ahead: comms.py).
 
 The departure gate's stock test is a method slot (strike.depart, DEPART below):
   threshold  the v14 rule: the stock (ammo // 2 + Voltium) is at least strike.depart_volt.
+  fold       (hypotheses 2026-11-25 E3 + A3) the threshold, and the core does not leave while the strike preparation is
+             folded: my measured titanium inflow at the entrances (core.rate, the gate.ahead measure) is at most one
+             harvester's output (HARV_OUT 2.5 a round, R-HAR-02) per enemy harvester known, with at least one known
+             (core.econ_ahead). While folded the board puts titanium before Voltium (dec_claim asks folded()). The
+             builders' questions (core None) keep the threshold.
 A formula method (say the stock at which the salvo's expected damage pays for the economy it leaves) is one more
 function registered with @depart("<name>") taking (cfg, ct, stock, core); core is None when a builder asks (spend_ok,
 dec_claim.duel_pay_wait), so such a method must answer from what a builder knows too, or the builder questions keep the
@@ -27,7 +32,7 @@ from run_dlog import dl
 import world_home
 from world_econ import need_ti
 
-from params import BUILDER_SCALE_TI, D8, HARV_OUT  # noqa: E402 (params.py world_rules)
+from params import BUILDER_SCALE_TI, D8, FLOW_WINDOW, HARV_OUT  # noqa: E402 (params.py world_rules)
 
 NAME = "strike"
 DEPART = {}                 # departure stock method name -> function(cfg, ct, stock, core) -> bool
@@ -45,6 +50,20 @@ def depart(name):
 def depart_threshold(cfg, ct, stock, core):
     """v14: the stock (in Voltium: ammo // 2 + Voltium) has reached strike.depart_volt."""
     return stock >= cfg["strike"]["depart_volt"]
+
+
+@depart("fold")
+def depart_fold(cfg, ct, stock, core):
+    """E3 + A3: the threshold, and (the core asking) the preparation not folded (StrikeCtl.fold_step)."""
+    if not depart_threshold(cfg, ct, stock, core):
+        return False
+    return core is None or not core.strike.folded
+
+
+def folded(core):
+    """strike.depart = fold and the economy test fails now (StrikeCtl.fold_step): dec_claim's board order puts titanium
+    before Voltium (volt.first is set aside while folded)."""
+    return core.strike.folded
 
 
 # ---- questions the other modules ask (architecture 12 F1)
@@ -76,7 +95,7 @@ def spend_ok(b, ct, cost):
 def reads_eharv(cfg):
     """gate.ahead reads the enemy harvesters each builder knows: its heartbeat stamp carries the count (comms
     pack_hb_stamp; builder.send_report writes it, core_unit.process_reports reads it)."""
-    return bool(cfg["gate"]["ahead"])
+    return bool(cfg["gate"]["ahead"]) or cfg["strike"]["depart"] == "fold"
 
 
 def holds_fire(cfg):
@@ -141,6 +160,8 @@ class StrikeCtl:
         self.no_squad_since = -1
         self.all_in = -1            # salvo.first4: round every living squad builder had arrived (-1: not yet)
         self.starve = 0             # gate.recall: rounds in a row in GO starved of Voltium (5.3)
+        self.folded = False         # strike.depart = fold: the economy test fails now (fold_step)
+        self.fold_run = 0           # fold: rounds in a row the test said the other state
 
     def total_built(self):
         return sum(self.built.values())
@@ -192,10 +213,34 @@ class StrikeCtl:
             return 30
         return max(5, abs(e[0] - core.cx) + abs(e[1] - core.cy) - self.sc["rally_dist"])
 
+    def fold_step(self, core, ct):
+        """strike.depart = fold (hypotheses 2026-11-25 E3 + A3; cards I7 H5, H6, I5 H1, 1단계 가설): the preparation is
+        folded while my measured titanium inflow (core.rate) is at most HARV_OUT per enemy harvester known and at least
+        one is known (core.econ_ahead, the measure of gate.ahead: no other team's number), read FLOW_WINDOW rounds in a
+        row before the state changes. The decision log marks each start and end (the core's board order and its
+        departure change from that round)."""
+        ok, ne = core.econ_ahead()
+        f = ne >= 1 and not ok
+        # the state changes only after the test has said the other thing for FLOW_WINDOW rounds in a row (one harvester
+        # output period, R-HAR-02, doc:1219: the inflow is measured per period, so one round's reading is not a change)
+        self.fold_run = self.fold_run + 1 if f != self.folded else 0
+        if self.fold_run >= FLOW_WINDOW:
+            self.fold_run = 0
+            self.folded = f
+            core.stats["fold_starts" if f else "fold_ends"] = core.stats.get("fold_starts" if f else "fold_ends", 0) + 1
+            dl(self.cfg, ct, "strike", "fold", "fold_start" if f else "fold_end")
+        if self.folded:
+            core.stats["fold_rounds"] = core.stats.get("fold_rounds", 0) + 1
+
     def step(self, core, ct, r):
         """core: the CoreUnit. Returns nothing; updates phase, squad and fire."""
         if not self.on:
             return
+        if self.sc["depart"] == "fold" and self.phase == comms.PH_PREP:
+            self.fold_step(core, ct)
+        elif self.folded:
+            self.folded = False
+            dl(self.cfg, ct, "strike", "fold", "fold_end")
         sc = self.sc
         workers = core.workers
         self.squad = set(n for n in self.squad if n in workers)

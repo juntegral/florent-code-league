@@ -139,6 +139,10 @@ class HomeState:
     def remote_report(self, x, y, sender, status, r=0):
         if not self.on:
             return
+        if status == comms.R_THREAT_HOLD or status == comms.R_THREAT_UNHOLD:
+            # line.hold (dec_line): an event only (the core does not count the tile as hit or remote)
+            self.events.append(("hold" if status == comms.R_THREAT_HOLD else "unhold", x, y, sender))
+            return
         if status == comms.R_THREAT_DUEL3:
             self.events.append(("duel3", x, y, sender))
             return

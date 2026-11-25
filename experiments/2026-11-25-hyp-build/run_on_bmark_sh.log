@@ -1,0 +1,17 @@
+$ GRID=on BOTS=/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/hyp/base/v15/id_bmark.py OPP=bots/_probe/spike_harvester.py MAPS=senja,fano,dovre,hallands,tjorn,heimaey,bank/b10_rot_30x20,bank/b26_my_22x22 TLE=10 python3 -I experiments/2026-11-25-v15-step45/rungames15.py experiments/2026-11-25-hyp-build/rows_on_bmark_sh.jsonl --grid ...
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           senja                  s1 exit=0 win=A core_destroyed turns=121 tle={'A': 0, 'B': 0} maxus={'A': 845, 'B': 1192}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     senja                  s1 exit=0 win=B core_destroyed turns=119 tle={'A': 0, 'B': 0} maxus={'A': 1163, 'B': 1319}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           fano                   s1 exit=0 win=A core_destroyed turns=190 tle={'A': 0, 'B': 0} maxus={'A': 835, 'B': 614}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     fano                   s1 exit=0 win=B titanium_collected turns=1000 tle={'A': 0, 'B': 0} maxus={'A': 745, 'B': 827}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           dovre                  s1 exit=0 win=A titanium_collected turns=1000 tle={'A': 0, 'B': 0} maxus={'A': 1040, 'B': 1338}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     dovre                  s1 exit=0 win=B core_destroyed turns=211 tle={'A': 0, 'B': 0} maxus={'A': 1704, 'B': 2406}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           hallands               s1 exit=0 win=A core_destroyed turns=360 tle={'A': 0, 'B': 0} maxus={'A': 1872, 'B': 1549}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     hallands               s1 exit=0 win=B core_destroyed turns=276 tle={'A': 0, 'B': 0} maxus={'A': 1103, 'B': 1202}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           tjorn                  s1 exit=0 win=A core_destroyed turns=156 tle={'A': 0, 'B': 0} maxus={'A': 729, 'B': 544}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     tjorn                  s1 exit=0 win=B core_destroyed turns=164 tle={'A': 0, 'B': 0} maxus={'A': 604, 'B': 731}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           heimaey                s1 exit=0 win=A core_destroyed turns=248 tle={'A': 0, 'B': 0} maxus={'A': 838, 'B': 846}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     heimaey                s1 exit=0 win=B core_destroyed turns=350 tle={'A': 0, 'B': 0} maxus={'A': 1075, 'B': 710}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           bank/b10_rot_30x20     s1 exit=0 win=A titanium_collected turns=1000 tle={'A': 0, 'B': 0} maxus={'A': 821, 'B': 1472}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     bank/b10_rot_30x20     s1 exit=0 win=B core_destroyed turns=179 tle={'A': 0, 'B': 0} maxus={'A': 753, 'B': 960}
+base/v15/id_bmark.py                     bots/_probe/spike_harvester.py           bank/b26_my_22x22      s1 exit=0 win=A core_destroyed turns=420 tle={'A': 0, 'B': 0} maxus={'A': 667, 'B': 661}
+bots/_probe/spike_harvester.py           base/v15/id_bmark.py                     bank/b26_my_22x22      s1 exit=0 win=B core_destroyed turns=128 tle={'A': 0, 'B': 0} maxus={'A': 591, 'B': 670}

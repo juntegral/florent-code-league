@@ -187,6 +187,8 @@ AV_GONE = 1           # R_REOPEN status 1: the enemy spike that stood at (x, y) 
 R_THREAT_DUEL3 = 4    # R_THREAT status 4 (line.duel3, O2): an enemy spike at (x, y) out of the core's vision touches a
                       # line of mine that was delivering; the core names a duel on it once per game (HomeState)
                       # (4, not 3: the core reads status & 1 as "hit")
+R_THREAT_HOLD = 6     # R_THREAT status 6 (line.hold, hypotheses 2026-11-25 C1): I heal and hold my harvester at (x, y)
+R_THREAT_UNHOLD = 7   # ... 7: I let it go. Both are taken by HomeState.remote_report before its status & 1 read
 
 
 def pack_exempt(x, y, valid):

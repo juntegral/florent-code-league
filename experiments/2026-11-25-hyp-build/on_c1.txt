@@ -1,0 +1,52 @@
+$ python3 -I experiments/2026-11-25-hyp-build/on_report.py experiments/2026-11-25-hyp-build/rows_on_c1.jsonl --on id_hold.py --base id_bmark.py --dl line.heal/harvester_hold experiments/2026-11-25-hyp-build/rows_on_bmark.jsonl experiments/2026-11-25-hyp-build/rows_on_bmark_sh.jsonl
+seat A spike_harvester.py   bank/b10_rot_30x20     fired   3 first_DL 35    first_div 35    OK win on=A base=A A.titanium 299 != 305; A.buildings 33 != 32; entities: server only [(462325366, ('conveyor', '(6, 9)', '20', '5', 'A'))], local only [], changed [(153
+seat A spike_harvester.py   bank/b26_my_22x22      fired  11 first_DL 9     first_div 10    OK win on=A base=A A.titanium 304 != 303; entities: server only [], local only [], changed [(906681840, ('builder_bot', '(6, 11)', '40', 'None', 'A'), ('builder_bot', '(
+seat A spike_harvester.py   dovre                  fired   1 first_DL 994   first_div 994   OK win on=A base=A A.titanium 2073 != 2072; entities: server only [], local only [], changed [(104690436, ('harvester', '(1, 5)', '18', 'None', 'A'), ('harvester', '(1, 
+seat A spike_harvester.py   fano                   fired   7 first_DL 17    first_div 17    OK win on=A base=A A.titanium 225 != 231; A.buildings 19 != 18; entities: server only [(131049592, ('conveyor', '(2, 8)', '20', '3', 'A'))], local only [], changed [(439
+seat A spike_harvester.py   hallands               fired   6 first_DL 51    first_div 51    OK win on=A base=A entities: server only [], local only [], changed [(802748642, ('conveyor', '(13, 4)', '20', '1', 'A'), ('conveyor', '(13, 4)', '8', '1', 'A')), (37078
+seat A spike_harvester.py   heimaey                fired   3 first_DL 22    first_div 22    OK win on=A base=A entities: server only [], local only [], changed [(906681840, ('builder_bot', '(12, 4)', '40', 'None', 'A'), ('builder_bot', '(12, 2)', '40', 'None', 
+seat A spike_harvester.py   senja                  fired   3 first_DL 61    first_div 64    OK win on=A base=A store differs
+seat A spike_harvester.py   tjorn                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        bank/b10_rot_30x20     fired   4 first_DL 39    first_div 39    OK win on=A base=A entities: server only [], local only [], changed [(967916171, ('builder_bot', '(0, 3)', '40', 'None', 'A'), ('builder_bot', '(1, 2)', '40', 'None', 'A
+seat A spike_mine.py        bank/b26_my_22x22      fired   5 first_DL 9     first_div 10    OK win on=A base=A A.titanium 304 != 303; entities: server only [], local only [], changed [(906681840, ('builder_bot', '(6, 11)', '40', 'None', 'A'), ('builder_bot', '(
+seat A spike_mine.py        dovre                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        fano                   fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        hallands               fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        heimaey                fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        senja                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_mine.py        tjorn                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_raider.py      bank/b10_rot_30x20     fired   4 first_DL 119   first_div 119   OK win on=B base=B entities: server only [], local only [], changed [(153334590, ('builder_bot', '(8, 3)', '28', 'None', 'A'), ('builder_bot', '(7, 2)', '28', 'None', 'A
+seat A spike_raider.py      bank/b26_my_22x22      fired   6 first_DL 9     first_div 15    OK win on=B base=A store differs
+seat A spike_raider.py      dovre                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat A spike_raider.py      fano                   fired   6 first_DL 16    first_div 17    OK win on=A base=A A.titanium 231 != 230; entities: server only [], local only [], changed [(222957913, ('harvester', '(6, 7)', '18', 'None', 'A'), ('harvester', '(6, 7)
+seat A spike_raider.py      hallands               fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_raider.py      heimaey                fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A spike_raider.py      senja                  fired   2 first_DL 66    first_div 67    OK win on=A base=A entities: server only [], local only [], changed [(424110712, ('builder_bot', '(25, 14)', '40', 'None', 'A'), ('builder_bot', '(25, 12)', '40', 'None'
+seat A spike_raider.py      tjorn                  fired   1 first_DL 27    first_div 27    OK win on=A base=A entities: server only [], local only [], changed [(906681840, ('builder_bot', '(7, 16)', '40', 'None', 'A'), ('builder_bot', '(8, 15)', '40', 'None', 
+seat B spike_harvester.py   bank/b10_rot_30x20     fired   4 first_DL 33    first_div 34    OK win on=B base=B entities: server only [], local only [], changed [(439589518, ('builder_bot', '(27, 2)', '40', 'None', 'B'), ('builder_bot', '(27, 1)', '40', 'None', 
+seat B spike_harvester.py   bank/b26_my_22x22      fired   4 first_DL 26    first_div 27    OK win on=B base=B B.titanium 183 != 228; B.buildings 19 != 18; entities: server only [(523722239, ('harvester', '(6, 9)', '30', 'None', 'B'))], local only [], changed [
+seat B spike_harvester.py   dovre                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_harvester.py   fano                   fired  14 first_DL 15    first_div 16    OK win on=B base=B B.titanium 125 != 124; entities: server only [], local only [], changed [(82106500, ('builder_bot', '(11, 7)', '40', 'None', 'B'), ('builder_bot', '(1
+seat B spike_harvester.py   hallands               fired   4 first_DL 52    first_div 52    OK win on=B base=B entities: server only [], local only [], changed [(82106500, ('builder_bot', '(27, 14)', '40', 'None', 'B'), ('builder_bot', '(25, 14)', '40', 'None',
+seat B spike_harvester.py   heimaey                fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_harvester.py   senja                  fired   2 first_DL 115   first_div 115   OK win on=B base=B entities: server only [], local only [], changed [(789706151, ('builder_bot', '(25, 14)', '40', 'None', 'B'), ('builder_bot', '(24, 14)', '40', 'None'
+seat B spike_harvester.py   tjorn                  fired   1 first_DL 107   first_div 108   OK win on=B base=B B.titanium 370 != 369; entities: server only [], local only [], changed [(718052694, ('harvester', '(15, 0)', '22', 'None', 'B'), ('harvester', '(15, 
+seat B spike_mine.py        bank/b10_rot_30x20     fired   3 first_DL 33    first_div 34    OK win on=B base=B entities: server only [], local only [], changed [(439589518, ('builder_bot', '(27, 2)', '40', 'None', 'B'), ('builder_bot', '(27, 1)', '40', 'None', 
+seat B spike_mine.py        bank/b26_my_22x22      fired   6 first_DL 32    first_div 36    OK win on=B base=B B.titanium 29 != 81; B.ammo 116 != 112; B.buildings 18 != 17; entities: server only [(283410223, ('harvester', '(5, 10)', '18', 'None', 'B'))], local 
+seat B spike_mine.py        dovre                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_mine.py        fano                   fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_mine.py        hallands               fired   2 first_DL 52    first_div 52    OK win on=B base=B entities: server only [], local only [], changed [(82106500, ('builder_bot', '(27, 14)', '40', 'None', 'B'), ('builder_bot', '(25, 14)', '40', 'None',
+seat B spike_mine.py        heimaey                fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_mine.py        senja                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_mine.py        tjorn                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_raider.py      bank/b10_rot_30x20     fired   3 first_DL 45    first_div 45    OK win on=A base=A entities: server only [], local only [], changed [(439589518, ('builder_bot', '(26, 4)', '40', 'None', 'B'), ('builder_bot', '(27, 5)', '40', 'None', 
+seat B spike_raider.py      bank/b26_my_22x22      fired  10 first_DL 15    first_div 15    OK win on=A base=A B.titanium 292 != 297; B.buildings 12 != 11; entities: server only [(265590034, ('conveyor', '(3, 12)', '20', '3', 'B'))], local only [], changed [(96
+seat B spike_raider.py      dovre                  fired   1 first_DL 993   first_div 993   OK win on=B base=B B.titanium 1966 != 1967; entities: server only [], local only [], changed [(35615129, ('builder_bot', '(26, 30)', '40', 'None', 'B'), ('builder_bot', 
+seat B spike_raider.py      fano                   fired   1 first_DL 24    first_div 28    OK win on=B base=B store differs
+seat B spike_raider.py      hallands               fired   1 first_DL 53    first_div 54    OK win on=B base=B entities: server only [], local only [], changed [(82106500, ('builder_bot', '(27, 16)', '40', 'None', 'B'), ('builder_bot', '(25, 16)', '40', 'None',
+seat B spike_raider.py      heimaey                fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B spike_raider.py      senja                  fired   1 first_DL 72    first_div 74    OK win on=B base=B store differs
+seat B spike_raider.py      tjorn                  fired   6 first_DL 39    first_div 45    OK win on=A base=A store differs
+
+games 48, fired in 30 (DL lines 125: {'heal': 89, 'keep': 36}); pairs 48: no divergence 18, OK 48, leaks 0, unpaired 0
+safety (ON games, --tle 10): failed runs 0, caught exceptions 0, timed-out turns 0, max unit turn 2050 us (spike_harvester.py hallands seat B)

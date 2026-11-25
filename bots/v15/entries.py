@@ -18,6 +18,13 @@ from posture import CLAIM, TIDEF2, SHIP3  # noqa: F401
 
 SHIP = SHIP3
 SHIP3D = {"rng.seed": "spawn", "rng.yield": "tile"}
+# the hypotheses of 2026-11-25 (docs/hypotheses-2026-11-25.md top 6), each a switch off in SHIP3D, on in its own entry
+# (main_ship3d_<name>.py = SHIP3D + the set + MARK; experiments/2026-11-25-hyp-build)
+HOLD = {"line.hold": True}                       # C1: heal and hold a spiked harvester (dec_line)
+RING = {"chain.ring": True}                      # B1+E4: cover the first harvester's 8-tile ring (dec_claim)
+SENTINEL = {"defense.sentinel_first": True}      # A4+C5: the core's sentinel first, answered off its line (defend)
+RISK = {"chain.path": "risk"}                    # A2: the chain path pays for spike reach (dec_claim, nav.chain_risk)
+FOLD = {"strike.depart": "fold"}                 # E3+A3: fold the strike preparation while our economy test fails
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

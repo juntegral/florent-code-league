@@ -102,6 +102,7 @@ class Builder:
         self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
         self.ld_deliv = set()     # harvesters that delivered at the last output-period check (world_home.track_delivered)
         self.ld_refused = set()   # alert tiles I told the core I cannot answer (dec_line.release)
+        self.ld_hold_bad = {}     # line.hold: harvester tile -> round before which I do not take it again (dec_line)
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []
@@ -699,6 +700,8 @@ class Builder:
 
     def job_done(self, j):
         mem = self.mem
+        if j[0] == "b":
+            return mem.bkind[j[1]] != 0          # chain.ring: any building on the tile covers it (R-BLD-04)
         if j[0] == "c":
             i = j[1]
             return mem.bkind[i] == K_CONV and mem.bteam[i] == 1 and mem.bdir[i] == j[2] + 1
@@ -756,10 +759,16 @@ class Builder:
             return
         k = mem.bkind[tile]
         e = mem.env[tile]
+        if job[0] == "b" and (e not in (0, 1) or tile in mem.mines or
+                              dec_claim.ring_cuts(mem, tile, set(j[1] for j in jobs if j[0] == "b") | {O})):
+            jobs.pop(0)                          # chain.ring: a ring tile that cannot take a barrier is left (no replan)
+            return
         if e == 2 or e == 5 or k != 0 or (job[0] == "c" and e in (3, 4)) or (job[0] == "h" and e in (1, 2, 5)):
             self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
             return
         stand = self.narrow(set(v for v, d in mem.nbrs(tile) if self.standable(v)))
+        if job[0] == "b":
+            stand = set(v for v in stand if dec_claim.ring_stand_ok(self, O, v))   # chain.ring: never shut in
         if self.v4eco("stand") and len(jobs) > 1 and stand:
             # economy map: stand where most of this chain's other unbuilt tiles are also in reach (one spot, more builds)
             pos0 = ct.get_position()
@@ -770,10 +779,16 @@ class Builder:
                 best = max(sc.values())
                 if best > 0:
                     stand = set(v for v in stand if sc[v] == best)
+        if not stand and job[0] == "b":
+            jobs.pop(0)
+            return
         if not stand:
             self.replan(t, "nostand")
             return
         res = self.go(ct, stand, ("stand", tile))
+        if res == "nopath" and job[0] == "b":
+            jobs.pop(0)
+            return
         if res == "nopath":
             self.replan(t, "nopath")
             return
@@ -781,6 +796,8 @@ class Builder:
             return
         if job[0] == "c":
             cost = ct.get_conveyor_cost()
+        elif job[0] == "b":
+            cost = ct.get_barrier_cost()
         else:
             cost = ct.get_harvester_cost()
         if ct.get_global_resources() < cost:
@@ -788,6 +805,8 @@ class Builder:
         P = Position(tile % self.W, tile // self.W)
         if job[0] == "c":
             ok = ct.can_build_conveyor(P, DIRS[job[2]])
+        elif job[0] == "b":
+            ok = ct.can_build_barrier(P)
         else:
             ok = ct.can_build_harvester(P)
         if not ok and not self.eco and self.cfg["mines"]["detect"] and mines.probe(ct, mem, P, tile):
@@ -803,15 +822,23 @@ class Builder:
             if job[0] == "c":
                 ct.build_conveyor(P, DIRS[job[2]])
                 mem.set_building(tile, -1, K_CONV, 1, job[2] + 1)
+            elif job[0] == "b":
+                ct.build_barrier(P)
+                mem.set_building(tile, -1, K_BARR, 1, 0)
+                self.stats["ring_barriers"] = self.stats.get("ring_barriers", 0) + 1
             else:
                 ct.build_harvester(P)
                 mem.set_building(tile, -1, K_HARV, 1, 0)
             self.did = True
             t["fails"] = 0
-            t.setdefault("placed", set()).add(tile)     # line.duel3 reads the tiles my task has placed
+            if job[0] != "b":
+                t.setdefault("placed", set()).add(tile)     # line.duel3 reads the tiles my task has placed
         else:
             t["fails"] += 1
-            if t["fails"] >= 3:
+            if t["fails"] >= 3 and job[0] == "b":
+                t["fails"] = 0
+                jobs.pop(0)
+            elif t["fails"] >= 3:
                 t["fails"] = 0
                 self.replan(t, "buildfail %s ti=%s botat=%s bld=%s env=%s" % (job, ct.get_global_resources(), ct.get_tile_builder_bot_id(P), ct.get_tile_building_id(P), ct.get_tile_env(P)))
 

@@ -44,7 +44,7 @@ CFG_LAYOUT = (
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
                 "reburst_shots", "depart")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
-                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost")),
+                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -58,13 +58,13 @@ CFG_LAYOUT = (
     ("rng", ("ties", "seed", "yield")),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense", "replace")),
-    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard")),
+    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard", "hold")),
     ("ring", ("hold", "hold2", "corners")),
     ("gate", ("reserve", "flow", "reserve2", "recall", "clock", "ahead")),
     ("salvo", ("first4", "reserve")),
     ("spawn", ("safe",)),
     ("turret", ("verify", "hold")),
-    ("chain", ("avoid", "duel_pay")),
+    ("chain", ("avoid", "duel_pay", "ring", "path")),
     ("raid", ("dry", "keep")),
     ("claim", ("first", "contest", "assign")),
     ("posture", ("split", "near_d")),
@@ -169,7 +169,12 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("line.duel", "in_vision.clocked"): (205, 40, 77),
     ("line.duel", "out_vision.clocked"): (205, 80, 77),
     ("strike", "gate.ahead"): (206, 40, 77),
+    ("strike", "fold"): (206, 80, 77),
     ("turret.fire", "hold"): (207, 40, 77),
+    ("line.heal", "harvester_hold"): (208, 40, 77),
+    ("chain.plan", "ring"): (201, 80, 77),
+    ("chain.plan", "risk"): (201, 120, 77),
+    ("turret.answer", "offline"): (209, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -303,6 +308,27 @@ _p("chain.avoid", False, SWITCH)
 #   출처: docs/selection-argument-5.md 13.2 O7, 13.3; withdrawn with chain.avoid (docs/decisions.md 2026-11-22 07:xx).
 #   상태: switch (off; withdrawn).
 _p("chain.duel_pay", False, SWITCH)
+# chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
+#   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
+#   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
+#   harvester price (engine prices; one averted spike kill pays for the ring); else no ring.
+#   왜: a building on a tile keeps the enemy from building there (R-BLD-04, my conveyors R-BLD-06) and a spike strikes
+#   only its 8 neighbours (R-SPK-01), so a covered ring has no spike spot at distance 1; the first harvester first
+#   (early cuts cost more: I6 H4). The prices scale together (R-SCALE-01). The builder turns and the +1% scale per
+#   barrier (docs/florent-docs.md:1704) are not priced by the rule.
+#   출처: docs/hypotheses-2026-11-25.md B1, E4 (top-6 table rank 2); cards I8 H1, H4, H6, I6 H4 (1단계 가설); the
+#   distance-2 answer of R-SPK-04 is the known boundary. 상태: switch (off in SHIP3D; entries.RING, main_ship3d_ring.py).
+_p("chain.ring", False, SWITCH)
+# chain.path — the chain plan's path method (dec_claim.PATHS): bfs = the shortest conveyor path (nav.chain_bfs, v14);
+#   risk = the bfs path, or, when it runs through the reach of a known enemy spike (world_threat), the cheapest path in
+#   which a reach tile costs 1 + the plan's length limit (nav.chain_risk), taken when within the limit and with fewer
+#   reach tiles (hypotheses 2026-11-25 A2, a switch until judged: entries.RISK, main_ship3d_risk.py).
+#   왜: a conveyor in a spike's reach dies in two strikes (R-SPK-01) and a line laid again there is cut again (A2); the
+#   walk already costs spike reach (Dial, defense.spike_cost) but the chain search did not. The reach weight is the
+#   length budget itself, not a tuned number: a detour within the budget always beats a reach tile.
+#   출처: docs/hypotheses-2026-11-25.md A2 (top-6 table rank 5); card I3 Dial (원문 미확보), I8 H2 (1단계 가설); the
+#   bfs method is bots/v14 builder.plan's chain_bfs call. 상태: default (bfs; risk is a switch until judged).
+_p("chain.path", "bfs", DEFAULT)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
 #   대신하지 않는다"; arm C turns it off (13.2 O11, I7 H4 mirror, G3 (d), 가설).
@@ -483,6 +509,18 @@ _p("ring.hold2", False, SWITCH)
 #   왜: docs/selection-argument-4.md 5.3 (with the trigger of argument 5 5.4). 출처: docs/selection-argument-5.md 5.4, 7
 #   (an add-on, not uploaded). 상태: switch (off).
 _p("ring.corners", False, SWITCH)
+# line.hold — an enemy spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds
+#   it and it reaches a stand tile out of the spike's reach in time, heals the harvester there until the spike or the
+#   harvester is gone (dec_line.hold_sense, hold); a core alert for another tile does not take it away (DL keep).
+#   The numbers are rules, not game results: a spike takes SPIKE_DMG every SPIKE_RELOAD rounds (R-SPK-01) and first
+#   strikes the round after it is built (R-SPK-05); a heal gives HEAL_HP a round for 1 Ti (R-HEAL-01), not over max HP
+#   (R-HEAL-02); a builder moves or acts in a round (R-ACT-01); the spike reach is world_threat's (R-SPK-01). So one
+#   healer holds one spike (16 >= 12 a reload) and the reach check simulates the worst strike phase (hold_in_time).
+#   왜: the harvester beside a 1st-place spike died at +7-9 rounds (45/48) and we healed that tile 5/49 times
+#   (docs/hypotheses-2026-11-25.md 0 item 4, C1); the speed condition holds for one spike (I6 H1 (나), 1단계 가설),
+#   the noticing delay is the open part (I6 H7). 출처: hypotheses C1 (the top-6 table, rank 1); cards I6 H1, H7.
+#   상태: switch (off in SHIP3D; entries.HOLD, main_ship3d_hold.py).
+_p("line.hold", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally
@@ -509,8 +547,13 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   least strike.depart_volt (v14). The slot for a formula method (the stock from a model of what the salvo returns
 #   against what leaving costs the economy); the builders' questions (spend_ok, duel_pay_wait) ask the same method.
 #   왜: the decision has a method slot so that a new rule is one function in dec_strike (architecture 4.1, 12 item 3).
-#   출처: bots/v14/strike.py PREP (`stock < depart_volt`), as v15 dec_strike.depart_threshold. 상태: default (the only
-#   built method; any other is a switch until judged).
+#   출처: bots/v14/strike.py PREP (`stock < depart_volt`), as v15 dec_strike.depart_threshold. 상태: default
+#   (threshold; any other method is a switch until judged).
+#   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the threshold, and
+#   the core neither leaves nor sorts Voltium first while my measured titanium inflow (the entrances, gate.ahead's
+#   measure) is at most HARV_OUT per enemy harvester known (>= 1 known). 왜: the longer clock should not race (I7 H6,
+#   H5; I5 H1, 1단계 가설); the measure is ours, no other team's number. 출처: docs/hypotheses-2026-11-25.md E3, A3
+#   (top-6 table rank 6); R-HAR-02.
 _p("strike.depart", "threshold", DEFAULT)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.
@@ -637,6 +680,21 @@ _p("defense.retire_gunner", True, UNDECIDED)
 #   왜: I6 H1 mirror and H6 (가설); the clock count P4 (answer.py). 출처: docs/selection-argument-3.md 5.1, 7; withdrawn
 #   (docs/decisions.md 2026-11-22 04:1x: behaviour scene missed, economy-collapse loop). 상태: switch (off; withdrawn).
 _p("turret.verify", False, SWITCH)
+
+# =====================================================================================================================
+# defend: the switches only defend.py reads (defend.py is dec_turret_answer's file until it is moved: architecture 3.3;
+# a group of its own so the owner rule holds for a new key, architecture 12 F1)
+# =====================================================================================================================
+_g("defend")
+
+# defense.sentinel_first — the enemy sentinel whose firing line covers a tile of my core is the home builders' first
+#   target (all pick the same one: focus), and the gunner or spike that answers it, and the builder's stand tile, are
+#   off every known enemy firing line (world_threat line_reach); a spot on a line is left out (defend.core_sentinel).
+#   왜: a sentinel hits only the tile it aims at, along a line walls and buildings do not stop (R-SEN-01, R-SEN-03;
+#   lines R-TUR-02), so off the line our turret is not shot; core healing does not outlast a sentinel (A4: 18 a shot,
+#   R-TUR-01, against +4 a heal per builder, R-HEAL-01). 출처: docs/hypotheses-2026-11-25.md A4, C5 (top-6 table rank
+#   4); cards I6 H1, I7 H2, I4 H5 (1단계 가설). 상태: switch (off in SHIP3D; entries.SENTINEL, main_ship3d_sentinel.py).
+_p("defense.sentinel_first", False, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)

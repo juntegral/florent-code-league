@@ -1,4 +1,5 @@
 """Searches on the flat tile lists of MapMem: walking (plain, or with danger costs) and conveyor chains."""
+import heapq
 from collections import deque
 
 from mapmem import K_CONV, K_SPLIT
@@ -125,6 +126,61 @@ def chain_bfs(mem, sources, goals, rng, ties, avoid=None):
         path.append((u, outd[u]))
         u = par[u]
     return path
+
+
+def chain_risk(mem, sources, goals, risk, w):
+    """chain.path = risk (dec_claim.path_risk; hypotheses 2026-11-25 A2): the cheapest conveyor path where a tile costs 1
+    and a tile whose bit is set in the mask `risk` costs 1 + w (Dijkstra on (cost, unknown tiles, order pushed): no
+    random tie-break, so no draw of the builder's generator). Same sources, goals, blocked tiles and result form as
+    chain_bfs: [(tile, outdir), ...] from the goal end to the receiver end, or None."""
+    env = mem.env
+    bk = mem.bkind
+    nbrs = mem.nbrs
+    N = mem.N
+    mines = mem.mines
+    if mines:
+        goals = set(g for g in goals if g not in mines)
+    dist = [-1] * N
+    par = [-1] * N
+    unk = [0] * N
+    outd = [0] * N
+    done = bytearray(N)
+    hp = []
+    k = 0
+    for s, dr in sources:
+        if dist[s] < 0 and env[s] in (0, 1) and bk[s] == 0 and s not in mines:
+            c = 1 + (w if (risk >> s) & 1 else 0)
+            dist[s] = c
+            unk[s] = 1 if env[s] == 0 else 0
+            outd[s] = dr
+            heapq.heappush(hp, (c, unk[s], k, s))
+            k += 1
+    while hp:
+        c, u_unk, _, u = heapq.heappop(hp)
+        if done[u] or c != dist[u] or u_unk != unk[u]:
+            continue
+        done[u] = 1
+        if u in goals:
+            path = []
+            while u != -1:
+                path.append((u, outd[u]))
+                u = par[u]
+            return path
+        for v, d in nbrs(u):
+            if done[v]:
+                continue
+            e = env[v]
+            if (e == 0 or e == 1) and bk[v] == 0 and v not in mines:
+                nc = c + 1 + (w if (risk >> v) & 1 else 0)
+                nu = u_unk + (1 if e == 0 else 0)
+                if dist[v] < 0 or nc < dist[v] or (nc == dist[v] and nu < unk[v]):
+                    dist[v] = nc
+                    unk[v] = nu
+                    par[v] = u
+                    outd[v] = (d + 2) % 4
+                    heapq.heappush(hp, (nc, nu, k, v))
+                    k += 1
+    return None
 
 
 def walk_cost(mem, start, goals, tmpb):
