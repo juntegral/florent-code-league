@@ -1,0 +1,1889 @@
+[
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_1",
+  "team": "Pantheon",
+  "map": "senja",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_2",
+  "team": "Pantheon",
+  "map": "oresund",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "seat": "B",
+  "fid": 39,
+  "plain_fid": 39,
+  "first_change": 38,
+  "acts": [],
+  "holds": [
+   {
+    "r": 38,
+    "h": [
+     14,
+     7
+    ],
+    "W": 11,
+    "k": 2,
+    "end_r": 42,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 39,
+    "h": [
+     14,
+     7
+    ],
+    "W": 26,
+    "k": 1,
+    "end_r": 65,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 2
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_4",
+  "team": "Pantheon",
+  "map": "dovre",
+  "seat": "B",
+  "fid": 999,
+  "plain_fid": 999,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_5",
+  "team": "Pantheon",
+  "map": "hallands",
+  "seat": "B",
+  "fid": 49,
+  "plain_fid": 49,
+  "first_change": 49,
+  "acts": [
+   {
+    "u": 781279914,
+    "h": [
+     25,
+     17
+    ],
+    "r0": 66,
+    "k": 3,
+    "walk": 4,
+    "W": 15,
+    "builds": [
+     {
+      "r": 70,
+      "t": [
+       26,
+       26
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 71,
+      "t": [
+       27,
+       27
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "reconn": null,
+    "stay": false
+   },
+   {
+    "u": 249311360,
+    "h": [
+     21,
+     25
+    ],
+    "r0": 149,
+    "k": 4,
+    "walk": 1,
+    "W": 13,
+    "builds": [
+     {
+      "r": 152,
+      "t": [
+       25,
+       27
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 156,
+      "t": [
+       24,
+       27
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "ti",
+    "note": "",
+    "reconn": 161,
+    "stay": true
+   }
+  ],
+  "holds": [
+   {
+    "r": 49,
+    "h": [
+     21,
+     25
+    ],
+    "W": 20,
+    "k": 2,
+    "end_r": 69,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 49,
+    "h": [
+     25,
+     21
+    ],
+    "W": 18,
+    "k": 3,
+    "end_r": 54,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "alive": true,
+    "conn_at": true,
+    "base_relink": 50,
+    "arm_conn_in_win": 50
+   },
+   {
+    "r": 49,
+    "h": [
+     21,
+     25
+    ],
+    "W": 11,
+    "k": 2,
+    "end_r": 54,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 3,
+   "r3_fire": 1,
+   "r3_end_done": 1,
+   "r3_end_ti": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "seat": "B",
+  "fid": 61,
+  "plain_fid": 61,
+  "first_change": 60,
+  "acts": [],
+  "holds": [
+   {
+    "r": 60,
+    "h": [
+     12,
+     15
+    ],
+    "W": 10,
+    "k": 2,
+    "end_r": 70,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_7",
+  "team": "Pantheon",
+  "map": "heimaey",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+  "team": "EMPEROR Tung",
+  "map": "senja",
+  "seat": "B",
+  "fid": 39,
+  "plain_fid": 39,
+  "first_change": 37,
+  "acts": [
+   {
+    "u": 37009095,
+    "h": [
+     22,
+     24
+    ],
+    "r0": 42,
+    "k": 2,
+    "walk": 0,
+    "W": 10,
+    "builds": [
+     {
+      "r": 42,
+      "t": [
+       21,
+       22
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 44,
+      "t": [
+       20,
+       22
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "reconn": 44,
+    "stay": true
+   },
+   {
+    "u": 59347008,
+    "h": [
+     14,
+     20
+    ],
+    "r0": 47,
+    "k": 2,
+    "walk": 2,
+    "W": 12,
+    "builds": [
+     {
+      "r": 49,
+      "t": [
+       17,
+       20
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 51,
+      "t": [
+       16,
+       20
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "deliv",
+    "reconn": 51,
+    "stay": true
+   }
+  ],
+  "holds": [
+   {
+    "r": 37,
+    "h": [
+     22,
+     24
+    ],
+    "W": 10,
+    "k": 2,
+    "end_r": 45,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 44
+   },
+   {
+    "r": 37,
+    "h": [
+     22,
+     24
+    ],
+    "W": 16,
+    "k": 2,
+    "end_r": 44,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 44
+   },
+   {
+    "r": 43,
+    "h": [
+     14,
+     20
+    ],
+    "W": 14,
+    "k": 2,
+    "end_r": 52,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 51
+   },
+   {
+    "r": 43,
+    "h": [
+     15,
+     20
+    ],
+    "W": 14,
+    "k": 2,
+    "end_r": 52,
+    "end_ev": "reopen-drop",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 51
+   },
+   {
+    "r": 45,
+    "h": [
+     14,
+     20
+    ],
+    "W": 27,
+    "k": 1,
+    "end_r": 61,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 51
+   },
+   {
+    "r": 45,
+    "h": [
+     15,
+     20
+    ],
+    "W": 27,
+    "k": 1,
+    "end_r": 47,
+    "end_ev": "reopen-drop",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 51
+   }
+  ],
+  "core": {
+   "r3_core_hold": 6,
+   "r3_core_cancel": 2,
+   "r3_fire": 1,
+   "r3_end_done": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_2",
+  "team": "EMPEROR Tung",
+  "map": "oresund",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_3",
+  "team": "EMPEROR Tung",
+  "map": "fano",
+  "seat": "B",
+  "fid": 21,
+  "plain_fid": 21,
+  "first_change": 19,
+  "acts": [
+   {
+    "u": 399254819,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 31,
+    "k": 3,
+    "walk": 1,
+    "W": 12,
+    "builds": [],
+    "why": "interrupted",
+    "note": "defend",
+    "reconn": null,
+    "stay": false
+   },
+   {
+    "u": 930956446,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 31,
+    "k": 3,
+    "walk": 3,
+    "W": 14,
+    "builds": [],
+    "why": "interrupted",
+    "note": "defend",
+    "reconn": null,
+    "stay": false
+   },
+   {
+    "u": 201843608,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 31,
+    "k": 3,
+    "walk": 0,
+    "W": 11,
+    "builds": [
+     {
+      "r": 31,
+      "t": [
+       11,
+       8
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "defend",
+    "reconn": null,
+    "stay": false
+   }
+  ],
+  "holds": [
+   {
+    "r": 19,
+    "h": [
+     9,
+     8
+    ],
+    "W": 14,
+    "k": 2,
+    "end_r": 23,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 20,
+    "h": [
+     9,
+     8
+    ],
+    "W": 16,
+    "k": 1,
+    "end_r": 23,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 2,
+   "r3_fire": 1,
+   "r3_end_interrupted": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+  "team": "EMPEROR Tung",
+  "map": "dovre",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": 88,
+  "acts": [
+   {
+    "u": 427004793,
+    "h": [
+     23,
+     15
+    ],
+    "r0": 88,
+    "k": 3,
+    "walk": 14,
+    "W": 25,
+    "builds": [],
+    "why": "interrupted",
+    "note": "ld",
+    "reconn": null,
+    "stay": false
+   }
+  ],
+  "holds": [],
+  "core": {
+   "r3_fire": 1,
+   "r3_end_interrupted": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_5",
+  "team": "EMPEROR Tung",
+  "map": "hallands",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6",
+  "team": "EMPEROR Tung",
+  "map": "tjorn",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_7",
+  "team": "EMPEROR Tung",
+  "map": "heimaey",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_1",
+  "team": "Torsko",
+  "map": "senja",
+  "seat": "A",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_2",
+  "team": "Torsko",
+  "map": "oresund",
+  "seat": "A",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+  "team": "Torsko",
+  "map": "fano",
+  "seat": "A",
+  "fid": 54,
+  "plain_fid": 54,
+  "first_change": 53,
+  "acts": [],
+  "holds": [
+   {
+    "r": 53,
+    "h": [
+     8,
+     1
+    ],
+    "W": 16,
+    "k": 1,
+    "end_r": 57,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 53,
+    "h": [
+     8,
+     1
+    ],
+    "W": 16,
+    "k": 2,
+    "end_r": 57,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 2
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_4",
+  "team": "Torsko",
+  "map": "dovre",
+  "seat": "A",
+  "fid": 144,
+  "plain_fid": 144,
+  "first_change": 140,
+  "acts": [
+   {
+    "u": 543404359,
+    "h": [
+     11,
+     11
+    ],
+    "r0": 165,
+    "k": 4,
+    "walk": 3,
+    "W": 15,
+    "builds": [
+     {
+      "r": 168,
+      "t": [
+       12,
+       12
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "ld",
+    "reconn": null,
+    "stay": false
+   }
+  ],
+  "holds": [
+   {
+    "r": 140,
+    "h": [
+     11,
+     11
+    ],
+    "W": 20,
+    "k": 1,
+    "end_r": 160,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 480,
+    "h": [
+     7,
+     15
+    ],
+    "W": 44,
+    "k": 1,
+    "end_r": 485,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 2,
+   "r3_fire": 1,
+   "r3_end_interrupted": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+  "team": "Torsko",
+  "map": "hallands",
+  "seat": "A",
+  "fid": 214,
+  "plain_fid": 214,
+  "first_change": 213,
+  "acts": [
+   {
+    "u": 514764742,
+    "h": [
+     13,
+     15
+    ],
+    "r0": 217,
+    "k": 5,
+    "walk": 2,
+    "W": 15,
+    "builds": [],
+    "why": "interrupted",
+    "note": "ld",
+    "reconn": null,
+    "stay": false
+   }
+  ],
+  "holds": [
+   {
+    "r": 213,
+    "h": [
+     5,
+     9
+    ],
+    "W": 13,
+    "k": 3,
+    "end_r": 217,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 213,
+    "h": [
+     5,
+     13
+    ],
+    "W": 15,
+    "k": 5,
+    "end_r": 217,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 470,
+    "h": [
+     5,
+     9
+    ],
+    "W": 12,
+    "k": 2,
+    "end_r": 482,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 3,
+   "r3_fire": 1,
+   "r3_end_interrupted": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_6",
+  "team": "Torsko",
+  "map": "tjorn",
+  "seat": "A",
+  "fid": 410,
+  "plain_fid": 410,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_7",
+  "team": "Torsko",
+  "map": "heimaey",
+  "seat": "A",
+  "fid": 71,
+  "plain_fid": 71,
+  "first_change": 69,
+  "acts": [
+   {
+    "u": 729434066,
+    "h": [
+     9,
+     2
+    ],
+    "r0": 76,
+    "k": 2,
+    "walk": 1,
+    "W": 11,
+    "builds": [
+     {
+      "r": 77,
+      "t": [
+       5,
+       5
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 79,
+      "t": [
+       5,
+       4
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "deliv",
+    "reconn": 79,
+    "stay": true
+   }
+  ],
+  "holds": [
+   {
+    "r": 69,
+    "h": [
+     9,
+     2
+    ],
+    "W": 18,
+    "k": 2,
+    "end_r": 80,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 79
+   }
+  ],
+  "core": {
+   "r3_core_hold": 1,
+   "r3_core_cancel": 1,
+   "r3_fire": 1,
+   "r3_end_done": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1",
+  "team": "Cookie SE",
+  "map": "senja",
+  "seat": "B",
+  "fid": 31,
+  "plain_fid": 31,
+  "first_change": 31,
+  "acts": [
+   {
+    "u": 871109404,
+    "h": [
+     22,
+     17
+    ],
+    "r0": 36,
+    "k": 5,
+    "walk": 2,
+    "W": 15,
+    "builds": [],
+    "why": "done",
+    "note": "deliv",
+    "reconn": 43,
+    "stay": true
+   },
+   {
+    "u": 700263439,
+    "h": [
+     22,
+     17
+    ],
+    "r0": 36,
+    "k": 5,
+    "walk": 1,
+    "W": 14,
+    "builds": [
+     {
+      "r": 37,
+      "t": [
+       22,
+       18
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 39,
+      "t": [
+       21,
+       18
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 40,
+      "t": [
+       20,
+       19
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 42,
+      "t": [
+       20,
+       18
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 43,
+      "t": [
+       20,
+       20
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "deliv",
+    "reconn": 43,
+    "stay": true
+   }
+  ],
+  "holds": [
+   {
+    "r": 31,
+    "h": [
+     22,
+     17
+    ],
+    "W": 14,
+    "k": 2,
+    "end_r": 45,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 43
+   },
+   {
+    "r": 31,
+    "h": [
+     22,
+     17
+    ],
+    "W": 16,
+    "k": 2,
+    "end_r": 44,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 43
+   },
+   {
+    "r": 31,
+    "h": [
+     22,
+     17
+    ],
+    "W": 15,
+    "k": 5,
+    "end_r": 44,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 43
+   },
+   {
+    "r": 40,
+    "h": [
+     23,
+     24
+    ],
+    "W": 15,
+    "k": 4,
+    "end_r": 55,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 79
+   },
+   {
+    "r": 40,
+    "h": [
+     22,
+     24
+    ],
+    "W": 14,
+    "k": 3,
+    "end_r": 54,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": 54,
+    "arm_conn_in_win": 76
+   },
+   {
+    "r": 40,
+    "h": [
+     23,
+     24
+    ],
+    "W": 13,
+    "k": 4,
+    "end_r": 53,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 79
+   },
+   {
+    "r": 40,
+    "h": [
+     22,
+     24
+    ],
+    "W": 20,
+    "k": 3,
+    "end_r": 60,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": 54,
+    "arm_conn_in_win": 76
+   }
+  ],
+  "core": {
+   "r3_core_hold": 7,
+   "r3_core_cancel": 1,
+   "r3_fire": 1,
+   "r3_end_done": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_2",
+  "team": "Cookie SE",
+  "map": "oresund",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_3",
+  "team": "Cookie SE",
+  "map": "fano",
+  "seat": "B",
+  "fid": 24,
+  "plain_fid": 24,
+  "first_change": 23,
+  "acts": [
+   {
+    "u": 494897743,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 26,
+    "k": 3,
+    "walk": 2,
+    "W": 13,
+    "builds": [
+     {
+      "r": 28,
+      "t": [
+       11,
+       10
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 30,
+      "t": [
+       11,
+       9
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     },
+     {
+      "r": 32,
+      "t": [
+       11,
+       8
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "reconn": 26,
+    "stay": false
+   },
+   {
+    "u": 462160344,
+    "h": [
+     8,
+     8
+    ],
+    "r0": 26,
+    "k": 1,
+    "walk": 6,
+    "W": 15,
+    "builds": [
+     {
+      "r": 32,
+      "t": [
+       9,
+       9
+      ],
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "reconn": null,
+    "stay": false
+   }
+  ],
+  "holds": [
+   {
+    "r": 23,
+    "h": [
+     9,
+     8
+    ],
+    "W": 11,
+    "k": 2,
+    "end_r": 24,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 23,
+    "h": [
+     11,
+     5
+    ],
+    "W": 22,
+    "k": 3,
+    "end_r": 33,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": true,
+    "base_relink": 24,
+    "arm_conn_in_win": 24
+   },
+   {
+    "r": 23,
+    "h": [
+     9,
+     8
+    ],
+    "W": 22,
+    "k": 1,
+    "end_r": 33,
+    "end_ev": "reopen-drop",
+    "end_why": "alldone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 23,
+    "h": [
+     9,
+     8
+    ],
+    "W": 12,
+    "k": 2,
+    "end_r": 24,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 28,
+    "h": [
+     14,
+     7
+    ],
+    "W": 14,
+    "k": 4,
+    "end_r": 33,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 28,
+    "h": [
+     11,
+     5
+    ],
+    "W": 12,
+    "k": 3,
+    "end_r": 32,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 32
+   },
+   {
+    "r": 28,
+    "h": [
+     14,
+     7
+    ],
+    "W": 13,
+    "k": 4,
+    "end_r": 33,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 28,
+    "h": [
+     11,
+     5
+    ],
+    "W": 14,
+    "k": 3,
+    "end_r": 32,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": 32
+   },
+   {
+    "r": 28,
+    "h": [
+     14,
+     7
+    ],
+    "W": 14,
+    "k": 4,
+    "end_r": 32,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 9,
+   "r3_core_cancel": 1,
+   "r3_fire": 1,
+   "r3_end_done": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_4",
+  "team": "Cookie SE",
+  "map": "dovre",
+  "seat": "B",
+  "fid": 225,
+  "plain_fid": 225,
+  "first_change": 224,
+  "acts": [],
+  "holds": [
+   {
+    "r": 224,
+    "h": [
+     19,
+     19
+    ],
+    "W": 13,
+    "k": 1,
+    "end_r": 226,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": false,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_5",
+  "team": "Cookie SE",
+  "map": "hallands",
+  "seat": "B",
+  "fid": 150,
+  "plain_fid": 150,
+  "first_change": 147,
+  "acts": [],
+  "holds": [
+   {
+    "r": 147,
+    "h": [
+     25,
+     17
+    ],
+    "W": 20,
+    "k": 1,
+    "end_r": 150,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": false,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_6",
+  "team": "Cookie SE",
+  "map": "tjorn",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_7",
+  "team": "Cookie SE",
+  "map": "heimaey",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_1",
+  "team": "Erebus",
+  "map": "senja",
+  "seat": "B",
+  "fid": 37,
+  "plain_fid": 37,
+  "first_change": 37,
+  "acts": [],
+  "holds": [
+   {
+    "r": 37,
+    "h": [
+     22,
+     17
+    ],
+    "W": 18,
+    "k": 1,
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 37,
+    "h": [
+     23,
+     18
+    ],
+    "W": 18,
+    "k": 1,
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 37,
+    "h": [
+     22,
+     17
+    ],
+    "W": 17,
+    "k": 1,
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 37,
+    "h": [
+     23,
+     18
+    ],
+    "W": 14,
+    "k": 2,
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 4
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_2",
+  "team": "Erebus",
+  "map": "oresund",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "seat": "B",
+  "fid": 31,
+  "plain_fid": 31,
+  "first_change": 31,
+  "acts": [],
+  "holds": [
+   {
+    "r": 31,
+    "h": [
+     14,
+     7
+    ],
+    "W": 11,
+    "k": 3,
+    "end_r": 35,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": 66,
+    "arm_conn_in_win": 66
+   },
+   {
+    "r": 31,
+    "h": [
+     14,
+     7
+    ],
+    "W": 25,
+    "k": 3,
+    "end_r": 34,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": 66,
+    "arm_conn_in_win": 66
+   }
+  ],
+  "core": {
+   "r3_core_hold": 2
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "seat": "B",
+  "fid": 280,
+  "plain_fid": 280,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "seat": "B",
+  "fid": 58,
+  "plain_fid": 58,
+  "first_change": 51,
+  "acts": [],
+  "holds": [
+   {
+    "r": 51,
+    "h": [
+     21,
+     25
+    ],
+    "W": 11,
+    "k": 2,
+    "end_r": 55,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 58,
+    "h": [
+     25,
+     17
+    ],
+    "W": 13,
+    "k": 2,
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 58,
+    "h": [
+     25,
+     21
+    ],
+    "W": 13,
+    "k": 2,
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 58,
+    "h": [
+     25,
+     21
+    ],
+    "W": 15,
+    "k": 4,
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   },
+   {
+    "r": 166,
+    "h": [
+     21,
+     21
+    ],
+    "W": 15,
+    "k": 5,
+    "end_r": 181,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "alive": true,
+    "conn_at": false,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 5
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "seat": "B",
+  "fid": 87,
+  "plain_fid": 87,
+  "first_change": 82,
+  "acts": [],
+  "holds": [
+   {
+    "r": 82,
+    "h": [
+     12,
+     16
+    ],
+    "W": 14,
+    "k": 1,
+    "end_r": 83,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "alive": true,
+    "conn_at": true,
+    "base_relink": null,
+    "arm_conn_in_win": null
+   }
+  ],
+  "core": {
+   "r3_core_hold": 1
+  },
+  "pending": 0,
+  "v3err": []
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_7",
+  "team": "Erebus",
+  "map": "heimaey",
+  "seat": "B",
+  "fid": null,
+  "plain_fid": null,
+  "first_change": null,
+  "acts": [],
+  "holds": [],
+  "core": {},
+  "pending": 0,
+  "v3err": []
+ }
+]

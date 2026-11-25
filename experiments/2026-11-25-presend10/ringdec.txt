@@ -1,0 +1,17 @@
+$ python3 -I experiments/2026-11-25-presend10/ringdec.py
+window opponent      seat H1        born loss cause                 enemy_came        rounds ring-window-seat
+base   Cookie SE     B    (29, 25)   5    134  damage; spike shot by A (122, 'builder_bot') 1000   A
+base   EMPEROR Tung  B    (29, 25)   5    70   damage; spike shot by A (41, 'builder_bot') 425    B
+base   Erebus        B    (29, 25)   5    54   damage; spike shot by A (44, 'builder_bot') 1000   B
+base   Pantheon      B    (29, 25)   5    None None                   (42, 'builder_bot') 1000   A
+base   Torsko        B    (29, 25)   5    100  damage; spike shot by A (69, 'builder_bot') 1000   B
+holdn  Cookie SE     B    (29, 25)   5    257  damage; spike shot by A (241, 'builder_bot') 457    A
+holdn  EMPEROR Tung  B    (29, 25)   5    70   damage; spike shot by A (41, 'builder_bot') 363    B
+holdn  Erebus        B    (29, 25)   5    54   damage; spike shot by A (44, 'builder_bot') 1000   B
+holdn  Pantheon      B    (29, 25)   5    None None                   (42, 'builder_bot') 1000   A
+holdn  Torsko        A    (5, 1)     5    85   damage; spike shot by B (57, 'builder_bot') 1000   B
+upper bound, baseline window holdn, any seat: 4 opponents ['Cookie SE', 'EMPEROR Tung', 'Erebus', 'Torsko']
+upper bound, baseline window holdn, same seat as the ring window: 2 opponents ['EMPEROR Tung', 'Erebus']
+upper bound, baseline window base, any seat: 4 opponents ['Cookie SE', 'EMPEROR Tung', 'Erebus', 'Torsko']
+upper bound, baseline window base, same seat as the ring window: 3 opponents ['EMPEROR Tung', 'Erebus', 'Torsko']
+union of the two windows, same seat: 3 opponents ['EMPEROR Tung', 'Erebus', 'Torsko']

@@ -1,0 +1,12 @@
+$ python3 -I tools/upload_lint.py $UP10/base
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base
+EXIT 0
+$ python3 -I tools/upload_lint.py $UP10/ring
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring
+EXIT 0
+$ python3 -I tools/upload_lint.py $UP10/fold
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/fold
+EXIT 0
+$ python3 -I tools/upload_lint.py $UP10/relay
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay
+EXIT 0
