@@ -3,17 +3,17 @@
 when to place, when to fire. Builder side (Squad.turn, called from Builder.turn for squad builders): walk to the rally
 ring, then build sentinels on the firing tiles. It is the only reader of the strike.*, gate.* and salvo.* settings
 (params.py group dec_strike). The other modules reach it only through the questions below (depart_stock_ok,
-salvo_need_ti, spend_ok, funded, gate_ti, pay_ok, claim_reserve_on, reads_eharv, holds_fire; StrikeCtl.home_keep,
-spawn_held, keeps_reporters, wants_hp_hist) and the declared store fields (S_SQUAD bits 0-18, the S_HEAD phase, the
-heartbeat stamp's enemy-harvester count with gate.ahead: comms.py).
+salvo_need_ti, spend_ok, funded, gate_ti, pay_ok, claim_reserve_on, reads_eharv, counts_ti, hb_ti, holds_fire;
+StrikeCtl.home_keep, spawn_held, keeps_reporters, wants_hp_hist) and the declared store fields (S_SQUAD bits 0-18, the
+S_HEAD phase, the heartbeat stamp's enemy-harvester count with gate.ahead or fold, titanium only for fold alone: comms.py).
 
 The departure gate's stock test is a method slot (strike.depart, DEPART below):
   threshold  the v14 rule: the stock (ammo // 2 + Voltium) is at least strike.depart_volt.
-  fold       (hypotheses 2026-11-25 E3 + A3) the threshold, and the core does not leave while the strike preparation is
-             folded: my measured titanium inflow at the entrances (core.rate, the gate.ahead measure) is at most one
-             harvester's output (HARV_OUT 2.5 a round, R-HAR-02) per enemy harvester known, with at least one known
-             (core.econ_ahead). While folded the board puts titanium before Voltium (dec_claim asks folded()). The
-             builders' questions (core None) keep the threshold.
+  fold       (hypotheses 2026-11-25 E3 + A3; the test as amended by selection-argument-9 6.4, 8 W6: (가′)) the
+             threshold, and the core does not leave while the strike preparation is folded: my installed titanium
+             harvesters are fewer than the enemy titanium harvesters known (core.ti_installed: installed against
+             installed, titanium only, the same measure on both sides). While folded the board puts titanium before
+             Voltium (dec_claim asks folded()). The builders' questions (core None) keep the threshold.
 A formula method (say the stock at which the salvo's expected damage pays for the economy it leaves) is one more
 function registered with @depart("<name>") taking (cfg, ct, stock, core); core is None when a builder asks (spend_ok,
 dec_claim.duel_pay_wait), so such a method must answer from what a builder knows too, or the builder questions keep the
@@ -98,6 +98,18 @@ def reads_eharv(cfg):
     return bool(cfg["gate"]["ahead"]) or cfg["strike"]["depart"] == "fold"
 
 
+def counts_ti(cfg):
+    """strike.depart = fold: the core keeps its count of my installed titanium harvesters (core_unit.ti_installed)."""
+    return cfg["strike"]["depart"] == "fold"
+
+
+def hb_ti(cfg):
+    """strike.depart = fold without gate.ahead: the heartbeat's enemy-harvester count is the titanium ones only (the
+    builder's map memory gives the ore kind). With gate.ahead on the count stays all kinds (gate.ahead's measure is
+    not changed, econ_ahead) and fold reads the core's own sight only."""
+    return cfg["strike"]["depart"] == "fold" and not cfg["gate"]["ahead"]
+
+
 def holds_fire(cfg):
     """Sentinels hold fire until the S_SQUAD fire bit (strike.hold_fire; turret.sentinel_turn)."""
     return bool(cfg["strike"]["hold_fire"])
@@ -162,7 +174,6 @@ class StrikeCtl:
         self.starve = 0             # gate.recall: rounds in a row in GO starved of Voltium (5.3)
         self.folded = False         # strike.depart = fold: the economy test fails now (fold_step)
         self.fold_run = 0           # fold: rounds in a row the test said the other state
-        self.fold_measured = False  # fold: my measured inflow has been above 0 once (fold_step)
 
     def total_built(self):
         return sum(self.built.values())
@@ -215,19 +226,24 @@ class StrikeCtl:
         return max(5, abs(e[0] - core.cx) + abs(e[1] - core.cy) - self.sc["rally_dist"])
 
     def fold_step(self, core, ct):
-        """strike.depart = fold (hypotheses 2026-11-25 E3 + A3; cards I7 H5, H6, I5 H1, 1단계 가설): the preparation is
-        folded while my measured titanium inflow (core.rate) is at most HARV_OUT per enemy harvester known and at least
-        one is known (core.econ_ahead, the measure of gate.ahead: no other team's number), read FLOW_WINDOW rounds in a
-        row before the state changes, and only once my inflow has been measured above 0 (before my first line delivers
-        the test says "not connected yet", not "behind": the first local runs folded at r10-35 for that reason). The decision log marks each start and end (the core's board order and its
-        departure change from that round)."""
-        ok, ne = core.econ_ahead()
-        if core.rate > 0:
-            self.fold_measured = True   # my inflow has been measured once (a line delivered): before that there is
-                                        # nothing of mine to compare with theirs, only "not connected yet"
-        f = self.fold_measured and ne >= 1 and not ok
-        # the state changes only after the test has said the other thing for FLOW_WINDOW rounds in a row (one harvester
-        # output period, R-HAR-02, doc:1219: the inflow is measured per period, so one round's reading is not a change)
+        """strike.depart = fold (hypotheses 2026-11-25 E3 + A3; cards I7 H5, H6, I5 H1, 1단계 가설; the test of
+        selection-argument-9 6.4 as amended in 8 W6, (가′)): the preparation is folded while my installed titanium
+        harvesters are fewer than the enemy titanium harvesters known (core.ti_installed: installed against installed,
+        titanium only, on both sides). Before, the test set a lagging measure (my inflow, an exponential mean from 0)
+        against one that does not lag (harvesters seen), and a delivery against an installation (8 W6,
+        docs/prep-next-build-e3-a2-a4.md E3); gate.ahead keeps that measure (econ_ahead, not changed).
+        Constants (8 W6: from the rules or the argument text, not tuned):
+          tie   equal counts do not fold. The fold is for being behind (the longer clock should not race, I7 H6); the
+                local threshold written before the result (selection-argument-9 9 item 2) counts a fold as a misfire
+                when my installed titanium harvesters are >= the enemy's, so a tie is "not behind".
+          FLOW_WINDOW  the state changes only after the test has said the other thing FLOW_WINDOW (4) rounds in a row.
+                A harvester outputs one stack every 4 rounds (R-HAR-02, doc:1219), so a count difference that lasts
+                less than one output period moves at most one stack per harvester of difference; and my R_DONE reaches
+                the core a round or more after the build (the report queue, then the store read one round later,
+                R-STORE-03, STORE_LAG 2), within the window when nothing else is queued (추론).
+        The decision log marks each start and end (the core's board order and its departure change from that round)."""
+        mine, theirs = core.ti_installed(ct, core.r)
+        f = mine < theirs
         self.fold_run = self.fold_run + 1 if f != self.folded else 0
         if self.fold_run >= FLOW_WINDOW:
             self.fold_run = 0

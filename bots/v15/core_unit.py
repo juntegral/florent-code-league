@@ -100,6 +100,12 @@ class CoreUnit:
         self.split = bool(cfg["posture"]["split"])
         self.near = None          # posture.split: 1 near, 0 far, fixed at round 0 (posture_class)
         self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: the heartbeats carry enemy harvesters
+        # strike.depart = fold (selection-argument-9 8 W6, E3 (가′)): my installed titanium harvesters as this core knows
+        # them: ore tile index -> round its R_DONE closed it (a titanium ore by its kind), until it is reopened or my core
+        # sees the tile with no harvester of mine (ti_installed)
+        self.ti_on = dec_strike.counts_ti(cfg)
+        self.ti_hb = dec_strike.hb_ti(cfg)       # the heartbeats' enemy count is titanium only
+        self.ti_done = {}
         self.script = None
         self.sched = None
         self.sched_on = False
@@ -179,6 +185,36 @@ class CoreUnit:
         for w in self.workers.values():
             n = max(n, w.get("eh", 0))
         return self.rate > 2.5 * n, n
+
+    def ti_installed(self, ct, r):
+        """strike.depart = fold (selection-argument-9 6.4, 8 W6: (가′) installed against installed, titanium only, the
+        same measure on both sides): (mine, theirs).
+        mine: my titanium ores closed by an R_DONE (a harvester on it, built last of its chain with econ.build_order
+        "out", dec_claim.plan) and not reopened since, less those my core's map memory shows without a harvester of mine
+        in my core's vision on a sensing round (CoreUnit.sense, every 10 rounds) after the R_DONE came: a harvester known
+        and not known to be lost.
+        theirs: the enemy harvesters on titanium ore known (MapMem.eharv: seen, and not seen gone since), my core's own
+        and, when the heartbeats carry the titanium count (dec_strike.hb_ti), the most any builder reported (a lower
+        bound of theirs, as econ_ahead's). The ore kind is the map memory's (env 3 titanium, 4 Voltium): the board kind
+        bit is 0 on maps of up to 2048 tiles (comms.pack_entry), so the board is not read for it."""
+        mem = self.mem
+        if r % 10 == 0 and self.ti_done:
+            for i in [i for i, ra in self.ti_done.items() if ra < r
+                      and not (mem.bkind[i] == K_HARV and mem.bteam[i] == 1) and self.sees(ct, i)]:
+                del self.ti_done[i]
+        n = sum(1 for i in mem.eharv if mem.env[i] == 3)
+        if self.ti_hb:
+            for w in self.workers.values():
+                n = max(n, w.get("eh", 0))
+        return len(self.ti_done), n
+
+    def sees(self, ct, i):
+        """Tile i is in my core's vision now (the engine's answer; the core does not move, so this round's vision is the
+        one its map memory was refreshed with at the start of this sensing turn)."""
+        try:
+            return ct.is_in_vision(Position(i % self.W, i // self.W))
+        except Exception:
+            return False
 
     # ---- board bookkeeping
     def add_ore(self, ct, x, y, kind):
@@ -353,6 +389,11 @@ class CoreUnit:
                 if dec_claim.core_done(self, typ, x, y, sender, r):
                     continue        # claim.contest used it up (dec_claim)
                 self.close(x, y)
+                if self.ti_on and typ == comms.R_DONE and 0 <= x < self.W and 0 <= y < self.H:
+                    e = self.ores.get((x, y))
+                    i = y * self.W + x
+                    if (e["kind"] == 0) if e is not None else self.mem.env[i] == 3:
+                        self.ti_done[i] = r     # fold: a titanium harvester of mine (ti_installed)
                 if typ == comms.R_BLOCKED:
                     self.ore_entr.pop((x, y), None)
                     if (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
@@ -360,6 +401,8 @@ class CoreUnit:
             elif typ == comms.R_REOPEN and x == 63 and y == 63:
                 self.sched_on = False       # a builder could not make a scheduled action: back to the plan logic
             elif typ == comms.R_REOPEN:
+                if self.ti_on and 0 <= x < self.W and 0 <= y < self.H:
+                    self.ti_done.pop(y * self.W + x, None)
                 e = self.ores.get((x, y))
                 if e is not None and e["state"] == comms.ST_CLOSED:
                     e["state"] = comms.ST_OPEN

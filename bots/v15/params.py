@@ -520,6 +520,15 @@ _p("ring.corners", False, SWITCH)
 #   (docs/hypotheses-2026-11-25.md 0 item 4, C1); the speed condition holds for one spike (I6 H1 (나), 1단계 가설),
 #   the noticing delay is the open part (I6 H7). 출처: hypotheses C1 (the top-6 table, rank 1); cards I6 H1, H7.
 #   상태: switch (off in SHIP3D; entries.HOLD, main_ship3d_hold.py).
+#   "chain" (C1n, a value of this key; entries.HOLDN, main_ship3d_holdn.py): as True, and a take also needs (a) the
+#   harvester's line to reach my core (world_home.line_to_core) and (b) one of its lines with no tile in the 8
+#   neighbours of a known enemy spike (world_home.line_chains, world_threat spike_reach); the hold is let go as soon
+#   as (a) or (b) fails (dec_line._line_clear, hold_sense, hold).
+#   왜: then only the harvester is struck, and 0.75 Ti a round of heals holds 2.5 a round of delivery (R-HEAL-01,
+#   R-SPK-01, R-HAR-02); with the line cut or in reach the hold keeps a producer whose output does not arrive (the
+#   Birnbaum order: the cut link first, I6 3절). 출처: docs/selection-argument-9.md 8 W3 (124 of the 606 connected
+#   takes lost H with the line alive, experiments/2026-11-25-arg9-review/recount.txt); card I6 3절 Birnbaum.
+#   상태: switch (off in SHIP3D; True stays the C1 build of docs/build-c1b1-2026-11-25.md for comparison).
 _p("line.hold", False, SWITCH)
 
 # =====================================================================================================================
@@ -550,10 +559,15 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   출처: bots/v14/strike.py PREP (`stock < depart_volt`), as v15 dec_strike.depart_threshold. 상태: default
 #   (threshold; any other method is a switch until judged).
 #   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the threshold, and
-#   the core neither leaves nor sorts Voltium first while my measured titanium inflow (the entrances, gate.ahead's
-#   measure) is at most HARV_OUT per enemy harvester known (>= 1 known), once my inflow has been above 0.
+#   the core neither leaves nor sorts Voltium first while my installed titanium harvesters (the R_DONE-closed titanium
+#   ores, less those my core sees lost) are fewer than the enemy titanium harvesters known (my core's sight and the
+#   builders' heartbeats, titanium only by map memory): core_unit.ti_installed, dec_strike.fold_step. A tie does not
+#   fold; the state changes after FLOW_WINDOW rounds in a row (both justified in fold_step's docstring).
 #   왜: the longer clock should not race (I7 H6, H5; I5 H1, 1단계 가설); the measure is ours, no other team's number.
-#   출처: docs/hypotheses-2026-11-25.md E3, A3 (top-6 table rank 6); R-HAR-02.
+#   The test before (my inflow, an exponential mean from 0, against harvesters seen x HARV_OUT) set a lagging measure
+#   against one that does not lag and a delivery against an installation: 7/16 misfires against a weak opponent.
+#   출처: docs/hypotheses-2026-11-25.md E3, A3 (top-6 table rank 6); R-HAR-02; docs/selection-argument-9.md 6.4, 8 W6
+#   ((가′) installed against installed, titanium only), 9 item 2 (the local threshold).
 _p("strike.depart", "threshold", DEFAULT)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.

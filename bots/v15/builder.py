@@ -123,6 +123,7 @@ class Builder:
         # v14 (docs/selection-argument-7.md 5.2-5.3 as amended in 13.2 O3, O11): posture.split / gate.ahead
         self.split = bool(cfg["posture"]["split"])
         self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: my heartbeat carries the enemy harvesters
+        self.hb_ti = dec_strike.hb_ti(cfg)              # fold (alone): ... the titanium ones only (send_report)
         self.near = None          # posture.split: 1 near, 0 far (the core's round-0 class), None until the core wrote it
 
     def ev(self, msg):
@@ -286,7 +287,13 @@ class Builder:
             return
         pos = ct.get_position()
         typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] else comms.R_HB
-        st = comms.pack_hb_stamp(r, len(self.mem.eharv)) if self.ahead_on else r
+        if self.ahead_on:
+            mem = self.mem
+            # fold (selection-argument-9 8 W6): titanium only, the ore kind from my map memory (env 3), not the board
+            ne = sum(1 for i in mem.eharv if mem.env[i] == 3) if self.hb_ti else len(mem.eharv)
+            st = comms.pack_hb_stamp(r, ne)
+        else:
+            st = r
         ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, self.num, st))
 
     def enqueue_sensed(self, ores, enemy):

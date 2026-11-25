@@ -64,7 +64,7 @@ class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
     __slots__ = ("heal", "rebuild", "in_vision", "out_vision", "guard", "ring_hold", "ring2", "corners",
-                 "in_clocked", "out_on", "duel", "ring", "hold")
+                 "in_clocked", "out_on", "duel", "ring", "hold", "hold_chain")
 
 
 def bind(cfg):
@@ -83,7 +83,8 @@ def bind(cfg):
     p.out_on = p.out_vision == "clocked"
     p.duel = p.in_vision != "off" or p.out_on or p.corners      # v14 switches()["duel"]: any duel alert at all
     p.ring = p.ring_hold or p.ring2
-    p.hold = bool(ln["hold"])
+    p.hold = bool(ln["hold"])                   # line.hold True (C1) or "chain" (C1n)
+    p.hold_chain = ln["hold"] == "chain"        # C1n: a take also needs a clear line to the core (_line_clear)
     return p
 
 
@@ -429,6 +430,9 @@ def hold_sense(b, ct, r):
         if r < b.ld_hold_bad.get(h, -1):
             continue            # let go of it lately (covered, no stand or path): asked again one spike reload later
                                 # (R-SPK-01), not every turn; a new spike after the old one went is asked at once
+        if b.lp.hold_chain and _line_clear(b, th, h, r) != (True, True):
+            continue            # C1n (selection-argument-9 8 W3): hold only a harvester whose line reaches the core and
+                                # has a line no known spike reaches
         st = hold_stands(b, th, h)
         if not st or _friends_on(b, ct, st) >= hold_need(n_e):
             continue
@@ -458,10 +462,29 @@ def hold_sense(b, ct, r):
     b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_HOLD})
     dl(b.cfg, ct, "line.heal", "harvester_hold", "heal", (x, y), b)
     if b.logon:
-        # world_home.line_to_core: whether the held harvester's line reaches my core on my map (logged for the next
-        # argument's "chain connected" question; no decision reads it)
-        b.ev("ld hold take (%d,%d) m=%d hp=%d line=%d" % (x, y, best[0], best[2],
-                                                          1 if world_home.line_to_core(b, h, r) else 0))
+        # world_home.line_to_core and _line_clear at the take (C1n's (a) and (b); with line.hold True no decision reads
+        # them, they are logged for the comparison of the two takes: experiments/2026-11-25-build-c1n-e3)
+        la, lb2 = _line_clear(b, world_threat.threat(mem, ct), h, r)
+        b.ev("ld hold take (%d,%d) m=%d hp=%d line=%d clear=%d" % (x, y, best[0], best[2], 1 if la else 0,
+                                                                    1 if lb2 else 0))
+
+
+def _line_clear(b, th, h, r):
+    """line.hold C1n (selection-argument-9 8 W3; card I6 3절 Birnbaum, a series chain H -> line tiles -> core): (a) the
+    line of my harvester h reaches my core on my map (world_home.line_to_core), and (b) one of its lines
+    (world_home.line_chains) has no tile in the 8 neighbours of a known enemy spike (world_threat spike_reach, R-SPK-01:
+    a spike strikes its 8 neighbours). Then only h is struck, and a heal of 0.75 Ti a round holds a delivery of 2.5 a
+    round (R-HEAL-01, R-SPK-01, R-HAR-02). One clear line is enough: a harvester's output goes to whichever adjacent
+    building takes it (doc:1215), so a second line in reach being cut leaves the clear one delivering (추론). Every
+    spike my map holds counts, seen now or not (a spike out of sight may be gone: the stricter reading of "known live",
+    fewer takes). Returns (a, b); b is False when a is."""
+    if not world_home.line_to_core(b, h, r):
+        return False, False
+    sr = th.spike_reach
+    for ch in world_home.line_chains(b, h, r):
+        if not any(world_threat.has(sr, t) for t in ch):
+            return True, True
+    return True, False
 
 
 def _unhold(b, r, why):
@@ -504,6 +527,12 @@ def hold(b, ct, r):
     th = world_threat.threat(mem, ct)
     if not world_threat.spikes_beside(th, W, T):
         return _unhold(b, r, "hold spike gone")
+    if b.lp.hold_chain:
+        ca, cb = _line_clear(b, th, T, r)
+        if not ca:
+            return _unhold(b, r, "hold line cut")        # C1n (a) failed: the line no longer reaches my core
+        if not cb:
+            return _unhold(b, r, "hold line spiked")     # C1n (b) failed: every line of it has a tile in spike reach
     st = hold_stands(b, th, T)
     if not st:
         return _unhold(b, r, "hold nostand")
@@ -519,6 +548,8 @@ def hold(b, ct, r):
             b.did = True
             _st(b)["ld_heals"] += 1
             _st(b)["ld_hold_heals"] = _st(b).get("ld_hold_heals", 0) + 1
+            if b.logon:
+                b.ev("ld hold heal (%d,%d)" % (T % W, T // W))      # 1 Ti (R-HEAL-01): counted by the build check
         return True
     res = b.go(ct, set(st), ("ldh", T))
     if res == "nopath":

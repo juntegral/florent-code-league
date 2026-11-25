@@ -1,0 +1,68 @@
+$ python3 -I experiments/2026-11-25-build-c1n-e3/hold_counts.py c1h c1n
+== c1h
+  H_alive_at_end_of_hold                   30
+  games                                    14
+  heal_ti                                  353
+  holds_with_answer_built                  15
+  release hold covered                     6
+  release hold harvester gone              2
+  release hold nostand                     3
+  release hold spike gone                  14
+  release hold squad                       4
+  release none (on at game end)            4
+  spike_died_in_hold                       15
+  take_a0_b0                               17
+  take_a1_b0                               9
+  take_a1_b1                               7
+  takes                                    33
+  Torsko fano A r48 u107475601 H[8, 1] m=6 hp=30 a=1 b=0 heals=0 end=49 hold squad H_died=56 spikes=[[7, 2, 59]] answers=[]
+  Cookie SE senja A r70 u62769575 H[23, 1] m=6 hp=30 a=0 b=0 heals=9 end=200 hold spike gone H_died=None spikes=[[22, 2, 199]] answers=[['gunner', 20, 0, 193]]
+  Cookie SE fano A r16 u793583978 H[6, 7] m=0 hp=30 a=1 b=0 heals=12 end=33 hold spike gone H_died=140 spikes=[[5, 6, 32]] answers=[['spike', 5, 7, 19]]
+  Cookie SE fano A r19 u10856555 H[6, 7] m=5 hp=30 a=1 b=0 heals=0 end=20 hold covered H_died=140 spikes=[[5, 6, 32]] answers=[['spike', 5, 7, 19]]
+  Cookie SE fano A r47 u827374800 H[6, 7] m=4 hp=30 a=0 b=0 heals=0 end=48 hold covered H_died=140 spikes=[[5, 6, 172]] answers=[]
+  Cookie SE fano A r47 u10856555 H[6, 7] m=1 hp=30 a=0 b=0 heals=47 end=121 hold nostand H_died=140 spikes=[[5, 6, 172]] answers=[]
+  Cookie SE fano A r158 u343972428 H[6, 7] m=0 hp=30 a=1 b=0 heals=0 end=173 hold spike gone H_died=None spikes=[[5, 6, 172]] answers=[['gunner', 7, 6, 166]]
+  Cookie SE hallands A r179 u436221350 H[17, 9] m=5 hp=30 a=0 b=0 heals=0 end=182 hold squad H_died=183 spikes=[[16, 10, None]] answers=[]
+  Cookie SE hallands A r278 u635385455 H[5, 13] m=1 hp=18 a=0 b=0 heals=114 end=None None H_died=None spikes=[[6, 12, None]] answers=[]
+  Cookie SE tjorn A r180 u258751514 H[9, 15] m=0 hp=18 a=1 b=1 heals=19 end=205 hold nostand H_died=None spikes=[[10, 16, 286]] answers=[]
+  Cookie SE tjorn A r229 u258751514 H[9, 15] m=3 hp=26 a=1 b=1 heals=1 end=287 hold spike gone H_died=None spikes=[[10, 16, 286]] answers=[['gunner', 8, 16, 280]]
+  Cookie SE heimaey A r55 u192307171 H[9, 2] m=2 hp=30 a=0 b=0 heals=24 end=88 hold spike gone H_died=None spikes=[[9, 1, 87]] answers=[['gunner', 11, 1, 56], ['spike', 8, 0, 74]]
+  Cookie SE heimaey A r56 u715277265 H[9, 2] m=3 hp=30 a=0 b=0 heals=0 end=57 hold covered H_died=None spikes=[[9, 1, 87]] answers=[['gunner', 11, 1, 56]]
+  Cookie SE heimaey A r58 u715277265 H[10, 2] m=1 hp=18 a=0 b=0 heals=24 end=88 hold spike gone H_died=None spikes=[[9, 1, 87]] answers=[['spike', 8, 0, 74]]
+  Erebus senja B r31 u480557259 H[23, 18] m=2 hp=30 a=1 b=0 heals=4 end=38 hold squad H_died=None spikes=[[23, 17, 87]] answers=[['gunner', 23, 14, 38]]
+  Erebus senja B r39 u388123896 H[23, 18] m=3 hp=22 a=0 b=0 heals=5 end=88 hold spike gone H_died=None spikes=[[23, 17, 87]] answers=[]
+  Erebus senja B r93 u388123896 H[15, 20] m=3 hp=30 a=1 b=1 heals=0 end=109 hold spike gone H_died=None spikes=[[14, 19, 108]] answers=[['gunner', 17, 19, 102]]
+  Erebus fano B r22 u153129321 H[7, 14] m=2 hp=18 a=0 b=0 heals=39 end=72 hold spike gone H_died=None spikes=[[7, 13, 71]] answers=[['spike', 8, 12, 58]]
+  Erebus fano B r25 u171948532 H[9, 8] m=0 hp=30 a=0 b=0 heals=0 end=27 hold spike gone H_died=57 spikes=[[10, 9, 26]] answers=[]
+  Erebus fano B r26 u959704103 H[14, 7] m=4 hp=30 a=1 b=0 heals=16 end=48 hold spike gone H_died=57 spikes=[[13, 8, 47]] answers=[['spike', 12, 8, 34]]
+  Erebus fano B r74 u153129321 H[7, 14] m=1 hp=18 a=0 b=0 heals=3 end=88 hold spike gone H_died=None spikes=[[8, 13, 87]] answers=[]
+  Erebus fano B r995 u36834999 H[9, 8] m=0 hp=30 a=0 b=0 heals=0 end=None None H_died=None spikes=[[10, 7, None]] answers=[]
+  Erebus dovre B r132 u539130230 H[17, 16] m=6 hp=30 a=0 b=0 heals=0 end=138 hold harvester gone H_died=137 spikes=[[17, 15, 256]] answers=[]
+  Erebus hallands B r45 u780776040 H[21, 25] m=5 hp=30 a=1 b=0 heals=0 end=55 hold harvester gone H_died=54 spikes=[[21, 26, 68]] answers=[]
+  Erebus hallands B r57 u780776040 H[25, 21] m=2 hp=30 a=1 b=1 heals=0 end=58 hold covered H_died=62 spikes=[[24, 20, 79]] answers=[]
+  Erebus tjorn B r33 u462532949 H[12, 15] m=0 hp=14 a=0 b=0 heals=13 end=47 hold spike gone H_died=276 spikes=[[13, 14, 46]] answers=[['spike', 14, 15, 33]]
+  Pantheon fano B r19 u613654089 H[8, 8] m=2 hp=30 a=0 b=0 heals=5 end=26 hold nostand H_died=31 spikes=[[8, 7, 41]] answers=[]
+  Pantheon fano B r293 u32500562 H[7, 8] m=2 hp=30 a=0 b=0 heals=6 end=None None H_died=310 spikes=[[8, 7, 322]] answers=[]
+  Pantheon tjorn B r38 u850624710 H[12, 15] m=3 hp=30 a=1 b=1 heals=0 end=40 hold covered H_died=None spikes=[[11, 16, 50]] answers=[]
+  Pantheon tjorn B r39 u960234263 H[12, 15] m=2 hp=30 a=1 b=1 heals=4 end=45 hold squad H_died=None spikes=[[11, 16, 50]] answers=[['gunner', 9, 16, 44]]
+  EMPEROR Tu fano B r13 u389039797 H[9, 8] m=1 hp=30 a=1 b=0 heals=8 end=25 hold spike gone H_died=None spikes=[[10, 9, 24]] answers=[['spike', 11, 8, 23], ['gunner', 8, 9, 20]]
+  EMPEROR Tu fano B r18 u353361154 H[9, 8] m=4 hp=30 a=1 b=0 heals=0 end=19 hold covered H_died=None spikes=[[10, 9, 24]] answers=[]
+  EMPEROR Tu fano B r947 u684293221 H[9, 6] m=0 hp=30 a=1 b=1 heals=0 end=None None H_died=None spikes=[[8, 5, None]] answers=[]
+== c1n
+  H_alive_at_end_of_hold                   6
+  games                                    14
+  heal_ti                                  24
+  holds_with_answer_built                  2
+  release hold covered                     2
+  release hold line spiked                 2
+  release hold spike gone                  1
+  release hold squad                       1
+  spike_died_in_hold                       1
+  take_a1_b1                               6
+  takes                                    6
+  Cookie SE tjorn A r180 u258751514 H[9, 15] m=0 hp=18 a=1 b=1 heals=19 end=205 hold line spiked H_died=None spikes=[[10, 16, 286]] answers=[]
+  Cookie SE tjorn A r229 u258751514 H[9, 15] m=3 hp=26 a=1 b=1 heals=1 end=287 hold spike gone H_died=None spikes=[[10, 16, 286]] answers=[['gunner', 8, 16, 280]]
+  Cookie SE heimaey A r58 u192307171 H[10, 2] m=2 hp=18 a=1 b=1 heals=0 end=59 hold covered H_died=64 spikes=[[9, 1, 89]] answers=[]
+  Erebus hallands B r57 u512856903 H[25, 21] m=2 hp=30 a=1 b=1 heals=0 end=58 hold line spiked H_died=None spikes=[[24, 20, 79]] answers=[]
+  Pantheon tjorn B r38 u850624710 H[12, 15] m=3 hp=30 a=1 b=1 heals=0 end=40 hold covered H_died=None spikes=[[11, 16, 50]] answers=[]
+  Pantheon tjorn B r39 u960234263 H[12, 15] m=2 hp=30 a=1 b=1 heals=4 end=45 hold squad H_died=None spikes=[[11, 16, 50]] answers=[['gunner', 9, 16, 44]]

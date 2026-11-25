@@ -28,7 +28,7 @@ anything else), so its ledger sees them as the v14 HomeState.remote_report did."
 from fcode import Direction, EntityType, Environment, Position, ResourceType
 
 import comms
-from mapmem import K_CONV
+from mapmem import K_CONV, K_CORE
 
 from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, LINEK, STACK  # noqa: F401 (params.py world_rules)
 
@@ -426,6 +426,36 @@ def line_to_core(b, h, r):
     for the next argument on line.hold ("the held harvester's line is connected", docs/verdict-arg8.md 2); no decision
     reads it yet (dec_line logs it with debug.log only)."""
     return b.delivered(h, r)
+
+
+def line_chains(b, h, r):
+    """Builder side: the lines by which my harvester on tile h reaches my core on my map, each as the list of its
+    conveyor tiles from the one beside h to the one that points into my core, walked as line_to_core walks them
+    (Builder.delivered over Builder.connected: a conveyor of mine beside h that does not point back into h and is
+    connected, then each conveyor's facing up to my core; connected follows conveyors only). [] when no line reaches the
+    core; [[]] when h touches my core itself (no line tile). Facts only (line.hold C1n asks it: dec_line._line_clear)."""
+    mem = b.mem
+    conn = b.connected(r)
+    out = []
+    for v, d in mem.nbrs(h):
+        if mem.bkind[v] == K_CORE and mem.bteam[v] == 1:
+            return [[]]
+        if v not in conn:
+            continue
+        qd = mem.bdir[v] - 1
+        if qd < 0 or mem.step(v, qd) == h:
+            continue
+        ch = []
+        j = v
+        for _ in range(65):           # Builder.connected walks at most 65 tiles of one chain
+            ch.append(j)
+            dd = mem.bdir[j] - 1
+            nx = mem.step(j, dd) if dd >= 0 else -1
+            if nx < 0 or not (mem.bkind[nx] == K_CONV and mem.bteam[nx] == 1) or nx in ch:
+                break
+            j = nx
+        out.append(ch)
+    return out
 
 
 def track_delivered(b, r):
