@@ -27,6 +27,7 @@ SENTINEL = {"defense.sentinel_first": True}      # A4+C5: the core's sentinel fi
 RISK = {"chain.path": "risk"}                    # A2: the chain path pays for spike reach (dec_claim, nav.chain_risk)
 FOLD = {"strike.depart": "fold"}                 # E3+A3: fold the strike preparation while our economy test fails
 RELAY_SHADOW = {"line.relay": "shadow"}          # R3 shadow: log what R3 would do, no action (dec_line.relay_eval)
+RELAY = {"line.relay": True}                     # R3: lay the lost bundle back on the old path (dec_line.relay_site)
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

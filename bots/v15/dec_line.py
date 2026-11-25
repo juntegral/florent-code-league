@@ -629,10 +629,13 @@ def reopen_check(b, ct, r):
                     _r3log(b, ct, r, "reopen h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
 
 
-# ---- line.relay (R3: docs/selection-argument-9.md 14.5, 14.7; docs/build-r3shadow-2026-11-25.md). Only "shadow" is
-# built: these functions write R3S lines on stderr and change no action, no report and no state another function reads
-# (the r3_* fields of Builder and MapMem.r3 / lost3 are read here only). No decision-log dot: in shadow nothing changes
-# what a unit does, and a dot would read as a switch that acted (docs/change-process.md "스위치 작동 확인").
+# ---- line.relay (R3: docs/selection-argument-9.md 14.5, 14.7; docs/build-r3shadow-2026-11-25.md,
+# docs/build-r3active-2026-11-25.md). "shadow": these functions write R3S lines on stderr and change no action, no report
+# and no state another function reads (the r3_* fields of Builder and MapMem.r3 / lost3 are read here only); no
+# decision-log dot, since in shadow nothing changes what a unit does (docs/change-process.md "스위치 작동 확인").
+# True (acting R3): the same knowledge and the same fire rule; at a fire the builder lays the bundle (relay_site,
+# _act_step) and the base reopen of that H is held (reopen_check, _r3_holds, _r3_release). Each change of what a unit does
+# draws a decision-log dot: `line relay` at a fire (the dot on H), `line relay_hold` at a held reopen.
 
 R3_LOG_CAP = 3000        # R3S lines per builder (a bound on output; a capped builder prints one `capped` line)
 
@@ -717,12 +720,24 @@ def _r3_end(b, ct, r, h, why):
         del b.r3_tile[k]
     if bun is not None:
         _r3log(b, ct, r, "end h=%s why=%s k=%d" % (_xy(b.W, h), why, len(bun)))
+    if b.r3_act is not None and b.r3_act["h"] == h:
+        # the bundle ended under the acting R3: H delivers again (deliv), every tile holds my conveyor in its old
+        # direction (alldone) or H is gone from my map (hgone)
+        _act_end(b, ct, r, "h-dead" if why == "hgone" else "done", why)
+    if h in b.r3_defer:
+        if why == "deliv":
+            _r3_drop(b, ct, r, h, why)
+        else:
+            _r3_release(b, ct, r, h, why)
 
 
-def relay_eval(b, ct, r, busy):
+def relay_eval(b, ct, r, busy, act=False):
     """Each turn of a builder with a bundle: would R3 fire now (14.5 as amended in 14.7)? busy = the branch that took the
     turn, or None at R3's place in Builder.turn (before the task). Logs a `fire` line once per H, and a `near` line with
-    every failing condition (the first one first) whenever that list changes. Reads my map only; no action."""
+    every failing condition (the first one first) whenever that list changes. Reads my map only; no action.
+    act (line.relay True, at R3's place): return (H, k, walk, W, missing tiles) at the first fire, the rest of the
+    bundles waiting for a later turn; and an H whose reopen is held (b.r3_defer) gets it back once R3 can no longer act on
+    it here (used, nof1, other, occ: _r3_release). Returns None otherwise."""
     mem = b.mem
     W = b.W
     sp = None
@@ -791,6 +806,8 @@ def relay_eval(b, ct, r, busy):
         k = len(miss)
         if (ROUND_LIMIT - 1 - r) * HARV_OUT < CONV_TI * k:
             fails.append("end")
+        if h in b.r3_defer and ("used" in fails or "nof1" in fails or other or occ):
+            _r3_release(b, ct, r, h, fails[0])
         if fails and (fails[0] == "used" or b.r3_last.get(h) == ",".join(fails)):
             continue
         vis = 0
@@ -817,10 +834,219 @@ def relay_eval(b, ct, r, busy):
                 walk = len(pth) if pth is not None else -1
             _r3log(b, ct, r, "fire h=%s k=%d walk=%d W=%d vis=%d tiles=%s" % (
                 _xy(W, h), k, walk, (walk + k + 8) if walk >= 0 else -1, vis, tiles))
+            if act:
+                return (h, k, walk, (walk + k + 8) if walk >= 0 else -1, miss)
             continue
         key = ",".join(fails)
         b.r3_last[h] = key
         _r3log(b, ct, r, "near h=%s fail=%s k=%d vis=%d tiles=%s" % (_xy(W, h), key, k, vis, tiles))
+    return None
+
+
+# ---- line.relay True: the acting R3 (selection-argument-9 14.5-14.7; docs/build-r3active-2026-11-25.md)
+
+# R3_TI_WAIT — rounds a bundle may wait for titanium in all before it stops (end reason "ti"). The passive income alone
+#   is 10 Ti every 4 rounds (doc:1326, FLOW_WINDOW = the output period), more than one conveyor (CONV_TI 3 Ti x the
+#   cost scale, doc:1334); still short after FLOW_WINDOW rounds of waiting means the team's titanium goes elsewhere, and
+#   the window W (14.7 item 6: walk + k + 4 + 4) has no more room for a wait (Ti waits are the "late" branch, 14.7 item 6).
+R3_TI_WAIT = FLOW_WINDOW
+
+
+def relay_site(b, ct, r):
+    """R3's place in Builder.turn (before the task, 14.7 item 7). "shadow": relay_eval, log only, the turn is not used.
+    True: go on with the bundle in hand (_act_step), or start one when relay_eval fires. Returns True when R3 used the
+    turn (a move, a build, or a wait at the tile); the task then waits for a later turn."""
+    if b.lp.relay is not True:
+        relay_eval(b, ct, r, None)
+        return False
+    if b.r3_act is not None and _act_step(b, ct, r):
+        return True
+    if not b.r3_lost:
+        return False
+    f = relay_eval(b, ct, r, None, act=True)
+    if f is None:
+        return False
+    h, k, walk, Wn, miss = f
+    W = b.W
+    b.r3_act = {"h": h, "r0": r, "k": k, "walk0": walk, "W": Wn, "built": 0, "spent": 0, "tiw": 0, "moves": 0,
+                "waits": 0}
+    b.path = None
+    st = _st(b)
+    st["r3_fire"] = st.get("r3_fire", 0) + 1
+    _r3log(b, ct, r, "act h=%s k=%d walk=%d W=%d" % (_xy(W, h), k, walk, Wn))
+    dl(b.cfg, ct, "line", "relay", "h=%s k=%d tiles=%s" % (_xy(W, h), k, " ".join(_xy(W, t) for t in miss)),
+       (h % W, h // W), b)
+    return _act_step(b, ct, r)
+
+
+def relay_interrupt(b, ct, r, br):
+    """Another branch took a turn of a bundle in hand (squad, hold, defend, home_clear, emergency, ld, pulse): R3 stops
+    for H (no retry: once per H and builder, 14.7 item 5)."""
+    _act_end(b, ct, r, "interrupted", br)
+
+
+def _act_end(b, ct, r, why, note=""):
+    a = b.r3_act
+    if a is None:
+        return False
+    b.r3_act = None
+    b.path = None
+    h = a["h"]
+    st = _st(b)
+    key = "r3_end_" + "".join(c if c.isalnum() else "_" for c in why)
+    st[key] = st.get(key, 0) + 1
+    _r3log(b, ct, r, "stop h=%s why=%s%s built=%d spent=%d tiw=%d moves=%d waits=%d rounds=%d k=%d W=%d" % (
+        _xy(b.W, h), why, (" note=" + note) if note else "", a["built"], a["spent"], a["tiw"], a["moves"], a["waits"],
+        r - a["r0"], a["k"], a["W"]))
+    if why != "done" and h in b.r3_defer:
+        _r3_release(b, ct, r, h, why)
+    return False
+
+
+def _h_stands(b, ct, h):
+    """My harvester on H: by vision when H is in my vision, else my map."""
+    W = b.W
+    P = Position(h % W, h // W)
+    try:
+        if ct.is_in_vision(P):
+            bid = ct.get_tile_building_id(P)
+            return bid is not None and ct.get_team(bid) == ct.get_team() and \
+                ct.get_entity_type(bid) == EntityType.HARVESTER
+    except Exception:
+        pass
+    return h in b.mem.harv
+
+
+def _tile_state(b, ct, t, d):
+    """empty / done (my conveyor in direction d) / other-dir (my conveyor, another direction) / occupied (any other
+    building): by vision when t is in my vision, else my map."""
+    W = b.W
+    P = Position(t % W, t // W)
+    try:
+        if ct.is_in_vision(P):
+            bid = ct.get_tile_building_id(P)
+            if bid is None:
+                return "empty"
+            if ct.get_team(bid) == ct.get_team() and ct.get_entity_type(bid) == EntityType.CONVEYOR:
+                return "done" if DIDX.get(ct.get_direction(bid), -1) + 1 == d else "other-dir"
+            return "occupied"
+    except Exception:
+        pass
+    mem = b.mem
+    k = mem.bkind[t]
+    if k == 0:
+        return "empty"
+    if k == K_CONV and mem.bteam[t] == 1:
+        return "done" if mem.bdir[t] == d else "other-dir"
+    return "occupied"
+
+
+def _act_step(b, ct, r):
+    """One turn of the bundle in hand. Every turn, before anything: H stands (vision, else map), no enemy spike my map
+    holds (or this turn sees) within Chebyshev 1 of H or of a missing tile, each bundle tile empty or my conveyor in
+    its old direction (done); another direction or another building stops the bundle. Then build the missing tile
+    beside me (the tile and its 8 neighbours read by vision right before the build), or walk to a tile beside one.
+    Returns True when the turn was used; every stop returns False and marks nothing new (H is used since the fire)."""
+    a = b.r3_act
+    h = a["h"]
+    bun = b.r3_lost.get(h)
+    if bun is None:
+        return _act_end(b, ct, r, "done", "nobundle")
+    mem = b.mem
+    W = b.W
+    if not _h_stands(b, ct, h):
+        return _act_end(b, ct, r, "h-dead")
+    sp = spikes.enemy_spikes(mem)
+    if any(_cheb1(W, s, h) for s in sp) or _live_enemy_spikes(b, ct, h, -1):
+        return _act_end(b, ct, r, "spike", "h")
+    miss = []
+    for t in sorted(bun):
+        st = _tile_state(b, ct, t, bun[t][0])
+        if st == "other-dir" or st == "occupied":
+            return _act_end(b, ct, r, st, _xy(W, t))
+        if st == "empty":
+            miss.append(t)
+    if not miss:
+        return _act_end(b, ct, r, "done")
+    if any(_cheb1(W, s, t) for t in miss for s in sp):
+        return _act_end(b, ct, r, "spike", "tile")
+    if a["W"] >= 0 and r - a["r0"] > a["W"]:
+        return _act_end(b, ct, r, "late")
+    if (ROUND_LIMIT - 1 - r) * HARV_OUT < CONV_TI * len(miss):
+        return _act_end(b, ct, r, "end")
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    adj = [t for t in miss if mem.dir_between(here, t) >= 0]
+    if adj:
+        t = adj[0]
+        d = bun[t][0]
+        if _live_enemy_spikes(b, ct, t, -1):
+            return _act_end(b, ct, r, "spike", "tile")
+        if not ct.can_act():
+            a["waits"] += 1
+            return True
+        cost = ct.get_conveyor_cost()
+        if ct.get_global_resources() < cost:
+            a["tiw"] += 1
+            if a["tiw"] > R3_TI_WAIT:
+                return _act_end(b, ct, r, "ti")
+            return True
+        P = Position(t % W, t // W)
+        if not ct.can_build_conveyor(P, DIRS[d - 1]):
+            return _act_end(b, ct, r, "cannot", _xy(W, t))
+        ct.build_conveyor(P, DIRS[d - 1])
+        mem.set_building(t, -1, K_CONV, 1, d)
+        b.did = True
+        a["built"] += 1
+        a["spent"] += cost
+        _r3log(b, ct, r, "build h=%s t=%s d=%d cost=%d left=%d" % (_xy(W, h), _xy(W, t), d, cost, len(miss) - 1))
+        return True
+    goals = set()
+    for t in miss:
+        goals.update(_stand(b, t))
+    if not goals:
+        return _act_end(b, ct, r, "nostand")
+    res = b.go(ct, goals, ("r3", h))
+    if res == "nopath":
+        return _act_end(b, ct, r, "nopath")
+    if res == "moved":
+        a["moves"] += 1
+    else:
+        a["waits"] += 1
+    return True
+
+
+def _r3_holds(b, h):
+    """The base reopen of H waits (F10): H has a bundle R3 can still lay here (not used, or in hand) whose every tile was
+    lost with a spike beside it (F1); the other fire conditions (busy, spikes) can still change."""
+    bun = b.r3_lost.get(h)
+    if not bun:
+        return False
+    if h in b.r3_used and not (b.r3_act is not None and b.r3_act["h"] == h):
+        return False
+    return all(v[2] for v in bun.values())
+
+
+def _r3_release(b, ct, r, h, why):
+    """Send the held base reopen of H now (reopen_check's message), if its ore is still closed on my board."""
+    r0 = b.r3_defer.pop(h, None)
+    if r0 is None:
+        return
+    W = b.W
+    xy = (h % W, h // W)
+    if xy in b.board_closed:
+        b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
+        _st(b)["ld_reopen"] += 1
+        b.ev("ld reopen (%d,%d) r3 %s" % (xy[0], xy[1], why))
+        _r3log(b, ct, r, "reopen-sent h=%d,%d why=%s held=%d" % (xy[0], xy[1], why, r - r0))
+    else:
+        _r3log(b, ct, r, "reopen-drop h=%d,%d why=%s held=%d" % (xy[0], xy[1], why + "+open", r - r0))
+
+
+def _r3_drop(b, ct, r, h, why):
+    r0 = b.r3_defer.pop(h, None)
+    if r0 is not None:
+        _r3log(b, ct, r, "reopen-drop h=%s why=%s held=%d" % (_xy(b.W, h), why, r - r0))
 
 
 def _stand(b, t):

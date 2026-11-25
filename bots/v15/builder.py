@@ -118,6 +118,8 @@ class Builder:
         self.r3_last = {}         # H -> the last logged state (shadow log: a line when it changes)
         self.r3_tile = {}         # (H, tile) -> last logged tile state (done / other)
         self.r3_n = 0             # shadow log lines written
+        self.r3_act = None        # line.relay True: the bundle in hand {h, r0, k, W, built, spent, ...} (dec_line._act_step)
+        self.r3_defer = {}        # line.relay True: H -> round its base reopen was held (dec_line.reopen_check, F10)
         self.mem.r3 = self.lp.relay is not False
         # claim.*, chain.*, volt.first: dec_claim (its settings, the chain.avoid closures, the contested ore)
         dec_claim.builder_init(self, cfg)
@@ -1372,10 +1374,11 @@ class Builder:
                 used = self.tiebreak(ct)
             if used:
                 br = "pulse"
+            if not used and self.r3_lost:
+                br = "site"
+                # line.relay: R3's place, before my task (14.7 item 7); True when the acting R3 took the turn
+                used = dec_line.relay_site(self, ct, r)
             if not used:
-                if self.r3_lost:
-                    br = "site"
-                    dec_line.relay_eval(self, ct, r, None)   # line.relay: R3's place, before my task (14.7 item 7)
                 t = dec_claim.pick_task(self)
                 if t is not None:
                     self.do_task(ct, t, r)
@@ -1412,6 +1415,8 @@ class Builder:
                                                                        self.pulse_h, ctl))
         if not self.did:
             self.heal_adjacent(ct)
+        if self.r3_act is not None and br != "site":
+            dec_line.relay_interrupt(self, ct, r, br or "other")   # line.relay True: another branch took the turn
         if self.r3_lost and br != "site":
             dec_line.relay_eval(self, ct, r, br or "other")   # line.relay: not free this turn (log only)
         self.send_report(ct, r)

@@ -175,6 +175,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("chain.plan", "ring"): (201, 80, 77),
     ("chain.plan", "risk"): (201, 120, 77),
     ("turret.answer", "offline"): (209, 40, 77),
+    ("line", "relay"): (210, 40, 77),
+    ("line", "relay_hold"): (210, 80, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -534,7 +536,14 @@ _p("line.hold", False, SWITCH)
 #   path in the old directions once they are free (docs/selection-argument-9.md 14.5, 14.7). False: nothing of R3 runs.
 #   "shadow" (this build, docs/build-r3shadow-2026-11-25.md): everything R3 needs to know and decide, and no action, no
 #   report, no memory another module reads; the builder only writes `R3S` lines on stderr (dec_line.relay_paths,
-#   relay_note, relay_eval). True (the acting R3) is not built yet.
+#   relay_note, relay_eval). True (the acting R3, docs/build-r3active-2026-11-25.md): the same knowledge and fire rule,
+#   and at a fire the builder lays the bundle before its task (dec_line.relay_site, _act_step): each missing tile as a
+#   conveyor in its old direction, re-checked every turn and by vision right before each build (tile empty, no enemy
+#   spike within Chebyshev 1 of the tile or of H, H stands; my conveyor in the old direction = done; another direction or
+#   another building = stop); any stop ends R3 for H in this builder (no retry); titanium waits at most FLOW_WINDOW
+#   rounds in a bundle (dec_line.R3_TI_WAIT); another branch taking a turn of the bundle stops it (interrupted). The base
+#   reopen_check of an H whose bundle R3 can still lay is held and sent once R3 can no longer act on it (F10, 14.7 item 7:
+#   dec_line._r3_holds, _r3_release). Decision log: `line relay` at a fire (dot on H), `line relay_hold` at a held reopen.
 #   What a shadow builder keeps: while my harvester H delivers on my map (Builder.delivered, at each output-period check),
 #   the tiles of its lines with their directions (world_home.line_chains); when a conveyor of mine on such a line is seen
 #   gone, its direction, H and whether a spike my map held stood within Chebyshev 1 at that turn (F1), copied before
@@ -548,7 +557,8 @@ _p("line.hold", False, SWITCH)
 #   one spike kills several tiles of a chain, and the old path's missing tiles re-laid in the old directions reconnect
 #   86/86 cut-alive pairs (experiments/2026-11-25-r1-counts F6); 80% of truth-clear events were seen whole by one builder
 #   (experiments/2026-11-25-r3-counts 2b). 출처: selection-argument-9 14.5-14.7 (14.7 item 8: the shadow first).
-#   상태: switch (False in SHIP3D; "shadow" in entries.RELAY_SHADOW, main_ship3d_r3shadow.py).
+#   상태: switch (False in SHIP3D; "shadow" in entries.RELAY_SHADOW, main_ship3d_r3shadow.py; True in entries.RELAY,
+#   main_ship3d_relay.py).
 _p("line.relay", False, SWITCH)
 
 # =====================================================================================================================
