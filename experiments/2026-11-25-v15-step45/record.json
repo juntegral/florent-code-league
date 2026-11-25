@@ -1,0 +1,7 @@
+{"experiment": "2026-11-25-v15-step45", "steps": ["dec_claim", "dec_strike", "deterministic seeding"],
+ "commits": {"dec_claim": "999a209", "dec_strike": "f1c9237 (git mv in WIP snapshot 218af77)", "seeding": "bd744a9 (automatic WIP snapshot)", "identity results": "2552323"},
+ "identity": {"dec_claim": {"pairs": 560, "same": 559}, "dec_strike": {"pairs": 560, "same": 557}, "non_reproducing_diffs": 4, "reruns_equal_v14": "all"},
+ "owner_rule_dec_claim_dec_strike_dec_line_world_home": 0, "upload_lint": 0,
+ "seed_test": {"ship3_control_pairs_divergent": "8/8 (rounds 1-9)", "ship3d_pairs_same_to_end": "5/8", "ship3d_remaining": "3 pairs, engine Voltium delivery differs with our actions identical", "pythonhashseed_same": "8/8"},
+ "switch_test": {"pairs": 80, "ok": 80, "leaks": 0},
+ "safety": {"games": 48, "tle_10": true, "failures": 0, "max_unit_turn_us": 2912}}

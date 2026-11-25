@@ -1,0 +1,85 @@
+$ python3 -I experiments/2026-11-25-v15-step45/switch_div45.py experiments/2026-11-25-v15-step45/switch_DA.jsonl experiments/2026-11-25-v15-step45/switch_Doff.jsonl --on id_DA_s9.py --off id_Doff_s9.py --dl line.duel/in_vision.clocked,line.duel/guard
+seat A main.py            senja                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            senja                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A spike_raider.py    senja                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    senja                  first_div=73    first_DL=73    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A siege_drain.py     senja                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B siege_drain.py     senja                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  senja                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  senja                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            fano                   first_div=None  first_DL=None  OK   win on=B off=B
+seat A spike_raider.py    fano                   first_div=16    first_DL=16    OK (line.duel in_vision.clocked alert c)  win on=A off=B
+seat B spike_raider.py    fano                   first_div=25    first_DL=25    OK (line.duel in_vision.clocked alert c)  win on=B off=A
+seat A siege_drain.py     fano                   first_div=46    first_DL=46    OK (line.duel in_vision.clocked alert c)  win on=B off=A
+seat B siege_drain.py     fano                   first_div=71    first_DL=71    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A early_sentinel.py  fano                   first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  fano                   first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            dovre                  first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    dovre                  first_div=64    first_DL=64    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat B spike_raider.py    dovre                  first_div=62    first_DL=61    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A siege_drain.py     dovre                  first_div=84    first_DL=84    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat B siege_drain.py     dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  dovre                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  dovre                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    hallands               first_div=89    first_DL=89    OK (line.duel in_vision.clocked alert c)  win on=A off=B
+seat B spike_raider.py    hallands               first_div=65    first_DL=65    OK (line.duel guard keep b0@1)  win on=B off=B
+seat A siege_drain.py     hallands               first_div=95    first_DL=95    OK (line.duel in_vision.clocked alert c)  win on=A off=A
+seat B siege_drain.py     hallands               first_div=83    first_DL=83    OK (line.duel in_vision.clocked alert c)  win on=B off=A
+seat A early_sentinel.py  hallands               first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  hallands               first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            tjorn                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            tjorn                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A spike_raider.py    tjorn                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    tjorn                  first_div=55    first_DL=55    OK (line.duel in_vision.clocked alert c)  win on=A off=B
+seat A siege_drain.py     tjorn                  first_div=50    first_DL=50    OK (line.duel in_vision.clocked alert c)  win on=A off=A
+seat B siege_drain.py     tjorn                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  tjorn                  first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  tjorn                  first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    heimaey                first_div=44    first_DL=44    OK (line.duel in_vision.clocked alert c)  win on=A off=B
+seat B spike_raider.py    heimaey                first_div=37    first_DL=37    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A siege_drain.py     heimaey                first_div=70    first_DL=70    OK (line.duel in_vision.clocked alert c)  win on=A off=A
+seat B siege_drain.py     heimaey                first_div=61    first_DL=61    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A early_sentinel.py  heimaey                first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  heimaey                first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B siege_drain.py     oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  oresund                first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  oresund                first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=B off=B
+seat A spike_raider.py    bank/b10_rot_30x20     first_div=42    first_DL=42    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat B spike_raider.py    bank/b10_rot_30x20     first_div=45    first_DL=45    OK (line.duel in_vision.clocked alert c)  win on=A off=A
+seat A siege_drain.py     bank/b10_rot_30x20     first_div=72    first_DL=72    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat B siege_drain.py     bank/b10_rot_30x20     first_div=63    first_DL=63    OK (line.duel in_vision.clocked alert c)  win on=B off=B
+seat A early_sentinel.py  bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=B off=B
+seat B early_sentinel.py  bank/b10_rot_30x20     first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat B main.py            bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A spike_raider.py    bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B siege_drain.py     bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  bank/b48_rot_20x14_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A main.py            bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B main.py            bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat A spike_raider.py    bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B spike_raider.py    bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A siege_drain.py     bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B siege_drain.py     bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+seat A early_sentinel.py  bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=A off=A
+seat B early_sentinel.py  bank/b233_mx_26x26_isl first_div=None  first_DL=None  OK   win on=B off=B
+
+pairs 80: OK (no divergence, or first divergence >= first DL round + 0) 80, same game and result 58, leaks 0
+first divergence - first DL round (pairs with both): {0: 21, 1: 1}
+DL lines by (game, decision, method, chosen): {('off', 'line.duel', 'out_vision.clocked', 'duel_spike'): 19, ('off', 'line.duel', 'out_vision.clocked', 'duel_stop'): 1, ('off', 'turret.fire', 'hold', 'hold_start'): 1, ('on', 'line.duel', 'guard', 'keep'): 8, ('on', 'line.duel', 'in_vision.clocked', 'alert'): 110, ('on', 'line.duel', 'in_vision.clocked', 'duel_spike'): 51, ('on', 'line.duel', 'in_vision.clocked', 'duel_stop'): 22, ('on', 'line.duel', 'out_vision.clocked', 'duel_spike'): 11, ('on', 'turret.fire', 'hold', 'hold_start'): 1}

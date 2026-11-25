@@ -1,0 +1,6 @@
+$ python3 -I experiments/2026-11-25-v15-step45/safety_sum.py experiments/2026-11-25-v15-step45/safety_seed.jsonl
+c_report.py          games  12  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 1713
+c_report_armC.py     games  12  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 1833
+c_report_base.py     games  12  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 2912
+c_report_ship3d.py   games  12  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 1534
+TOTAL games 48  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 2912 (c_report_base.py seat B vs main.py dovre)
