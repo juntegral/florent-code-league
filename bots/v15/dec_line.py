@@ -186,6 +186,14 @@ def builder_observe(b, ct, r):
     """Every turn of a home builder: learn the core's alert, see hits outside the core's vision, report lost flow
     (v14 linedef.observe; the facts are world_home's, the choices here)."""
     p = b.lp
+    if b.ld is not None and b.ld.get("hold") and b.ld.get("hsent") is None:
+        # line.hold: my hold report went out at the end of an earlier turn once no unsent copy is left in my queue
+        # (Builder.send_report; an R_THREAT report is sent once, Builder.effect)
+        hx = b.ld["T"] % b.W
+        hy = b.ld["T"] // b.W
+        if not any(it["typ"] == comms.R_THREAT and it["x"] == hx and it["y"] == hy and it.get("k") == comms.R_THREAT_HOLD
+                   and it["sent"] == 0 for it in b.queue):
+            b.ld["hsent"] = r - 1
     cls, num, T = world_home.home_alert(b)
     if cls == comms.HC_INTACT:
         b.ld_refused.clear()
@@ -207,6 +215,17 @@ def builder_observe(b, ct, r):
                     # decision log (v15 seeding step): the guard step changes what I do (without it I take T)
                     b.ld["dl_kept"] = T
                     dl(b.cfg, ct, "line.duel", "guard", "keep", (T % b.W, T // b.W), b)
+            elif b.ld is not None and b.ld.get("hold") and b.ld["T"] != T and b.ld.get("hsent") is not None and \
+                    r > b.ld["hsent"] + STORE_LAG:
+                # line.hold, build fix 2026-11-25 (verdict-arg8 V8): the core has had my hold report for STORE_LAG
+                # rounds and names me all the same. It names no holder (core_turn: `bad |= held`), so it let my hold go:
+                # where it sees the tile, the harvester or every spike beside it is gone (core_turn). I let go too and
+                # take its alert (keep lines after the harvester was gone: Cookie senja r170, fano r118, heimaey r220,
+                # r245, experiments/2026-11-25-arg8-cf/README.md 3.1)
+                _st(b)["ld_hold_dropped"] = _st(b).get("ld_hold_dropped", 0) + 1
+                _unhold(b, r, "hold core dropped")
+                if not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
+                    take(b, T, r, "core")
             elif b.ld is not None and b.ld.get("hold") and b.ld["T"] != T:
                 # line.hold (hypotheses 2026-11-25 C1): the builder healing a spiked harvester keeps it when the core
                 # names it for another tile (without it I take T and the harvester dies at the spike's next strikes).
@@ -316,13 +335,17 @@ def hold_need(n_e):
 
 def hold_in_time(hp, mx, m, n_e):
     """line.hold reach check, the rules arithmetic of hypotheses C1 in the worst phase: every one of the n_e spikes
-    strikes next round and then every SPIKE_RELOAD rounds (R-SPK-01; a spike built this round strikes next round at the
-    earliest, R-SPK-05); my first heal lands m rounds from now (m moves, then the heal: moving and acting are not in one
-    round, R-ACT-01; m = 0: this turn), +HEAL_HP a round up to max HP (R-HEAL-01, R-HEAL-02), a strike counted before a
-    heal in the same round. True when the tile never reaches 0 HP until one reload after the first heal (from then on
-    the heals outpace the strikes, hold_need)."""
+    strikes this round after my turn and then every SPIKE_RELOAD rounds (R-SPK-01). The worst phase is t = 0, not t = 1:
+    a spike built last round runs for the first time this round (R-SPK-05) and the spikes run after the units of the
+    round (P38 run order), so the HP I read this turn does not hold this round's strike yet (build C1/B1 2026-11-25,
+    experiments/2026-11-25-build-c1b1/spike_phase.txt: spike born r0 - 1, first strike in r0 after our builders' moves,
+    harvester gone at r0 + 8 in five takes). My first heal lands m rounds from now (m moves, then the heal: moving and
+    acting are not in one round, R-ACT-01; m = 0: this turn), +HEAL_HP a round up to max HP (R-HEAL-01, R-HEAL-02), a
+    strike counted before a heal in the same round (at t = 0 too: conservative when the spike ran before me). True when
+    the tile never reaches 0 HP until one reload after the first heal (from then on the heals outpace the strikes,
+    hold_need)."""
     for t in range(0, m + SPIKE_RELOAD + 1):
-        if t >= 1 and (t - 1) % SPIKE_RELOAD == 0:
+        if t % SPIKE_RELOAD == 0:
             hp -= n_e * SPIKE_DMG
             if hp <= 0:
                 return False
@@ -352,6 +375,8 @@ def hold_sense(b, ct, r):
     mem = b.mem
     if not mem.harv or not mem.eturrets:
         return
+    if b.emergency_due(ct):
+        return                  # my turns go to the core's heal first (Builder.turn): the reach check would not hold
     th = world_threat.threat(mem, ct)
     if not th.spikes or not th.spike_reach:
         return
@@ -404,10 +429,15 @@ def hold_sense(b, ct, r):
     y = h // W
     take(b, h, r, "hold")
     b.ld["hold"] = True
+    b.ld["hsent"] = None        # the round my hold report went out (builder_observe), for the core-dropped check
     _st(b)["ld_hold_take"] = _st(b).get("ld_hold_take", 0) + 1
     b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_HOLD})
     dl(b.cfg, ct, "line.heal", "harvester_hold", "heal", (x, y), b)
-    b.ev("ld hold take (%d,%d) m=%d hp=%d" % (x, y, best[0], best[2]))
+    if b.logon:
+        # world_home.line_to_core: whether the held harvester's line reaches my core on my map (logged for the next
+        # argument's "chain connected" question; no decision reads it)
+        b.ev("ld hold take (%d,%d) m=%d hp=%d line=%d" % (x, y, best[0], best[2],
+                                                          1 if world_home.line_to_core(b, h, r) else 0))
 
 
 def _unhold(b, r, why):
@@ -423,6 +453,19 @@ def _unhold(b, r, why):
     b.queue.append({"typ": comms.R_THREAT, "x": x, "y": y, "sent": 0, "k": comms.R_THREAT_UNHOLD})
     release(b, r, why)
     return False
+
+
+def hold_drop(b, r, why):
+    """line.hold: let go of the hold for a reason outside it (Builder.turn: the core put me in the squad; the hold's
+    reach check counted every turn of mine, R-ACT-01). The core is told (R_THREAT_UNHOLD)."""
+    if b.ld is not None and b.ld.get("hold"):
+        _unhold(b, r, why)
+
+
+def holding(b):
+    """line.hold: this builder holds a harvester (Builder.turn gives its turn to the hold before defend and
+    spike.home_clear: the reach check of hold_sense counted every turn of mine)."""
+    return b.ld is not None and bool(b.ld.get("hold"))
 
 
 def hold(b, ct, r):

@@ -32,7 +32,7 @@ import comms
 import dec_strike
 import world_threat
 from mapmem import K_CONV, K_HARV, K_CORE, K_SPLIT
-from nav import chain_bfs, chain_risk
+from nav import chain_bfs, chain_risk, walk_bfs
 from run_dlog import dl
 
 NAME = "claim"
@@ -511,8 +511,7 @@ def builder_init(b, cfg):
     # v14 claim.contest (docs/selection-argument-7.md 5.3 as amended in 13.2 O3)
     b.contest_k = None        # claim.contest: board position of the contested ore this round (None: none)
     b.co_fin = set()          # claim.contest: ore tiles I finished as harvester-only contested claims
-    b.ring_first = None       # chain.ring: (x, y) of the first titanium ore of the board, fixed at my first plan
-    b.ring_fixed = False
+    b.ring_first = None       # chain.ring: (x, y) of the ore I planned a ring for (ring_first_ok; logging only)
 
 
 def builder_read(b, ct, raw_ctrl, bclosed):
@@ -758,10 +757,29 @@ def plan(b, ct, t, r):
         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
 
 
+def ring_first_ok(b, O):
+    """chain.ring: O is my team's first titanium harvester as far as my map and the board show (E4: "the ring step on
+    the first titanium harvester only", docs/hypotheses-2026-11-25.md E4 item 3): no titanium harvester of mine stands
+    on another tile of my map, and no other titanium ore is claimed on the board by a teammate. Asked at each plan, the
+    same rule for every builder.
+    Build fix 2026-11-25 (docs/build-c1b1-2026-11-25.md B1 ①): the rule before read "the board's first titanium entry
+    at my first plan" once per builder, and the board's order moves (claimed first, then open, then closed), so builders
+    of one game held different ores (Erebus dovre: builder 1 (5, 1), builder 2 (11, 1)) and on senja the ring went to
+    (23, 1) at r17, while the team's first titanium plan and harvester were (22, 1) at r2 (experiments/2026-11-25-arg8-cf
+    README 3.2 ①)."""
+    mem = b.mem
+    W = b.W
+    if any(h != O and mem.env[h] == 3 for h in mem.harv):
+        return False
+    oxy = (O % W, O // W)
+    return not any(kind == 0 and st == comms.ST_CLAIMED and (x, y) != oxy and asg != b.num
+                   for x, y, kind, st, asg in b.board)
+
+
 def ring_step(b, ct, t, O):
     """chain.ring (hypotheses 2026-11-25 B1 + E4; cards I8 H1, H4, H6 and I6 H4, 1단계 가설): the chain plan's step
-    `ring`. For the first titanium ore of the board only (E4: the first harvester first; read once, at the builder's
-    first plan with a titanium ore on the board, since the board's order moves), the empty tiles among the harvester's 8 neighbours get a barrier after the harvester
+    `ring`. For my team's first titanium harvester only (E4: the first harvester first; ring_first_ok), the empty tiles
+    among the harvester's 8 neighbours get a barrier after the harvester
     and its chain, before the task ends (so before this builder extends to another ore). A building on a tile keeps the
     enemy from building there (R-BLD-04; my conveyor tiles too, R-BLD-06), and a spike needs a tile beside the harvester
     to strike it (R-SPK-01), so a covered ring leaves no spike spot at distance 1.
@@ -776,22 +794,24 @@ def ring_step(b, ct, t, O):
       the ring. The builder turns (k builds and the walks between, R-ACT-01) and the +1% scale each barrier adds
       (docs/florent-docs.md:1704) are the price that rule does not count (open for the stage-3 argument).
     Never on economy maps or scripted chains (plan returns before)."""
-    if not b.cp.ring or b.eco or t.get("ring_done"):
+    if not b.cp.ring or b.eco:
         return
     mem = b.mem
     W = b.W
     H = b.H
+    if t.get("ring_done"):
+        # a plan made again for this task (Builder.replan) keeps the ring tiles not built yet: the ring is the task's,
+        # not the plan's (build fix 2026-11-25, B1 ③: the ring was lost on replan, EMPEROR dovre r130). Tiles do_task
+        # left for good (ring_drop) are not asked again; no new decision-log line (the ring was planned once)
+        if t.get("ring_tiles") and not world_threat.has(world_threat.threat(mem, ct).spike_reach, O):
+            planned = set(j[1] for j in t["jobs"])
+            drop = t.get("ring_drop", ())
+            t["jobs"].extend(("b", v) for v in t["ring_tiles"]
+                             if v not in planned and v not in drop and mem.bkind[v] == 0)
+        return
     if mem.env[O] != 3:
         return
-    if not b.ring_fixed:
-        # the board's order moves (claimed, then open, then closed ores, each by the core's key: core_unit.write_all),
-        # so "the first titanium ore" is read once, at my first plan with a titanium ore on the board, and kept
-        first = next(((x, y) for x, y, kind, st, asg in b.board if kind == 0), None)
-        if first is None:
-            return
-        b.ring_first = first
-        b.ring_fixed = True
-    if b.ring_first != (O % W, O // W):
+    if not ring_first_ok(b, O):
         return
     th = world_threat.threat(mem, ct)
     if world_threat.has(th.spike_reach, O):
@@ -844,8 +864,66 @@ def ring_step(b, ct, t, O):
         b.stats["ring_skip"] = b.stats.get("ring_skip", 0) + 1
         return
     jobs.extend(("b", v) for v in tiles)
+    t["ring_tiles"] = list(tiles)
+    b.ring_first = (ox, oy)
     b.stats["ring_plans"] = b.stats.get("ring_plans", 0) + 1
     dl(b.cfg, ct, "chain.plan", "ring", "barrier", (ox, oy), b)
+
+
+def ring_pick(b, t, O, here):
+    """chain.ring, build fix 2026-11-25 (B1 ③): when the next job is a ring barrier, the ring tile whose stand is the
+    nearest walk from here goes first, among the tiles whose barrier leaves every other ring tile left a stand
+    (ring_stand_ok with that tile counted built, for the tiles that have one now: the plan's never-shut-in rule, kept).
+    The plan's fixed order made the
+    builder cross the ring between tiles (senja: (23, 0) from (24, 0), then (22, 0) across the harvesters, then back to
+    (24, 0); EMPEROR dovre: the first barrier 35 rounds after the harvester while the stand of (28, 25) was on the
+    builder's way). Asked again only when the head job changes. One walk (nav.walk_bfs) per change."""
+    jobs = t["jobs"]
+    if not jobs or jobs[0][0] != "b" or t.get("ring_head") == jobs[0][1]:
+        return
+    mem = b.mem
+    rest = [j[1] for j in jobs if j[0] == "b"]
+    t["ring_head"] = jobs[0][1]
+    if len(rest) < 2:
+        return
+    now = {}
+    for v in rest:
+        now[v] = set(u for u, d in mem.nbrs(v) if ring_stand_ok(b, O, u))
+    stands = {}
+    for v in rest:
+        if now[v] and all(any(ring_stand_ok(b, O, u, (v,)) for u, d in mem.nbrs(w)) for w in rest
+                          if w != v and now[w]):
+            stands[v] = now[v]
+    if len(stands) < 2:
+        return
+    goals = set()
+    for sv in stands.values():
+        goals |= sv
+    path = walk_bfs(mem, here, goals, set(b.tmpb))
+    if path is None:
+        return
+    end = path[-1] if path else here
+    pick = next((v for v in rest if v in stands and end in stands[v]), None)
+    if pick is None or pick == jobs[0][1]:
+        return
+    k = next(i for i, j in enumerate(jobs) if j[0] == "b" and j[1] == pick)
+    jobs.insert(0, jobs.pop(k))
+    t["ring_head"] = pick
+    b.stats["ring_reorder"] = b.stats.get("ring_reorder", 0) + 1
+
+
+def ring_wait(b, here, stand):
+    """chain.ring, build fix 2026-11-25 (B1 ③): a ring barrier's stand has no walk now, but has one when the tiles
+    blocked for a few rounds (Builder.tmpb: a builder of mine stood in the way, kept 3 rounds, Builder.go_inner) are
+    left out: wait for them instead of dropping the tile (senja: (22, 0) dropped at r31 for a friend on (25, 2), the one
+    way out of the corner, experiments/2026-11-25-build-c1b1/README.md)."""
+    return bool(b.tmpb) and walk_bfs(b.mem, here, set(stand), set()) is not None
+
+
+def ring_dropped(t, tile):
+    """chain.ring: do_task left this ring tile for good (no barrier possible): a new plan of the task does not ask it
+    again (ring_step)."""
+    t.setdefault("ring_drop", set()).add(tile)
 
 
 def ring_out(W, O, u):

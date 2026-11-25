@@ -747,6 +747,9 @@ class Builder:
                     if k:
                         jobs.insert(0, jobs.pop(k))
                     break
+        if jobs[0][0] == "b":
+            pos0 = ct.get_position()
+            dec_claim.ring_pick(self, t, O, pos0.y * self.W + pos0.x)    # chain.ring: the nearest ring tile first
         job = jobs[0]
         tile = job[1]
         if t.get("avoidable") and dec_claim.avoid_active(self, O, r) and tile in mem.reach:
@@ -761,6 +764,7 @@ class Builder:
         e = mem.env[tile]
         if job[0] == "b" and (e not in (0, 1) or tile in mem.mines or
                               dec_claim.ring_cuts(mem, tile, set(j[1] for j in jobs if j[0] == "b") | {O})):
+            dec_claim.ring_dropped(t, tile)
             jobs.pop(0)                          # chain.ring: a ring tile that cannot take a barrier is left (no replan)
             return
         if e == 2 or e == 5 or k != 0 or (job[0] == "c" and e in (3, 4)) or (job[0] == "h" and e in (1, 2, 5)):
@@ -780,6 +784,7 @@ class Builder:
                 if best > 0:
                     stand = set(v for v in stand if sc[v] == best)
         if not stand and job[0] == "b":
+            dec_claim.ring_dropped(t, tile)
             jobs.pop(0)
             return
         if not stand:
@@ -787,6 +792,10 @@ class Builder:
             return
         res = self.go(ct, stand, ("stand", tile))
         if res == "nopath" and job[0] == "b":
+            pos0 = ct.get_position()
+            if dec_claim.ring_wait(self, pos0.y * self.W + pos0.x, stand):
+                return                           # chain.ring: blocked for a few rounds only (dec_claim.ring_wait)
+            dec_claim.ring_dropped(t, tile)
             jobs.pop(0)
             return
         if res == "nopath":
@@ -837,6 +846,7 @@ class Builder:
             t["fails"] += 1
             if t["fails"] >= 3 and job[0] == "b":
                 t["fails"] = 0
+                dec_claim.ring_dropped(t, tile)
                 jobs.pop(0)
             elif t["fails"] >= 3:
                 t["fails"] = 0
@@ -920,20 +930,24 @@ class Builder:
         if res == "nopath":
             self.guard_retry = r + 20
 
-    def emergency(self, ct):
-        """Core healing (da-4 step 2): while the core is under alarm and hurt, builders within heal_radius go to the
-        tiles beside the core and heal it (4 HP for 1 Ti, docs/florent-docs.md "Heal")."""
+    def emergency_due(self, ct):
+        """The gate of emergency(): the core is under alarm and hurt and I am within heal_radius of it (no action)."""
         dcfg = self.cfg["defense"]
         if not (self.head[5] and self.head[8] and dcfg["heal"]):
             return False
-        c = self.core_xy()
-        if c is None:
+        if self.core_xy() is None:
+            return False
+        pos = ct.get_position()
+        return self.dist_core(pos.y * self.W + pos.x) <= dcfg["heal_radius"]
+
+    def emergency(self, ct):
+        """Core healing (da-4 step 2): while the core is under alarm and hurt, builders within heal_radius go to the
+        tiles beside the core and heal it (4 HP for 1 Ti, docs/florent-docs.md "Heal")."""
+        if not self.emergency_due(ct):
             return False
         pos = ct.get_position()
         W = self.W
         i = pos.y * W + pos.x
-        if self.dist_core(i) > dcfg["heal_radius"]:
-            return False
         fp = set(self.footprint())
         mem = self.mem
         here_ok = i not in mem.blocked or not any(v not in fp and v not in mem.blocked and self.standable(v)
@@ -1276,8 +1290,16 @@ class Builder:
             self.stats["def_squad"] = self.stats.get("def_squad", 0) + 1     # v12 diagnosis 1: defend not consulted
             if self.cfg["debug"]["defx"]:
                 self.ev("defx squad - th=")
+        if in_squad and dec_line.holding(self):
+            dec_line.hold_drop(self, r, "hold squad")      # line.hold: the core put me in the squad (verdict-arg8 2 ④)
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
+        elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
+                dec_line.builder_respond(self, ct, r):
+            pass        # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
+                        # of mine, so the hold goes before defend and spike.home_clear (they took the holder's turns in
+                        # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
+                        # still comes first (emergency_due)
         elif not in_squad and defend.defend(self, ct, r):
             pass        # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif not in_squad and spikes.home_clear(self, ct, r):

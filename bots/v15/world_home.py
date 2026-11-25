@@ -5,7 +5,7 @@ the strike gates, the spawn target and the store read).
 
 Core side: HomeState (v10, switch home.sense), the core's one view of its home line (docs/selection-argument-homecut.md
 5.1). Builder side: the query functions the line answer reads (home_alert, core_vision, deliv_tiles, track_delivered,
-hp_drops). Query functions other modules ask: holders (gate.reserve2), sense_on.
+hp_drops, line_to_core). Query functions other modules ask: holders (gate.reserve2), sense_on.
 
 Every number here comes from an engine-confirmed rule (rules/register.jsonl), not from game results:
   HEAL_HP 4      a heal gives +4 HP to my entities on one orthogonal tile for 1 Ti (R-HEAL-01, doc:1028)
@@ -418,6 +418,14 @@ def deliv_tiles(b, r):
                     break
                 j = nx
     return out
+
+
+def line_to_core(b, h, r):
+    """Builder side: the line of my harvester on tile h reaches my core on my map (Builder.delivered: h touches my core,
+    or a conveyor of mine beside h that does not point back into h is connected to my core, Builder.connected). A query
+    for the next argument on line.hold ("the held harvester's line is connected", docs/verdict-arg8.md 2); no decision
+    reads it yet (dec_line logs it with debug.log only)."""
+    return b.delivered(h, r)
 
 
 def track_delivered(b, r):
