@@ -1,0 +1,108 @@
+{
+ "gid": "848bfd7b-e558-495a-8ddd-e01106632c04_game_4",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1962252731,
+ "match": "848bfd7b-e558-495a-8ddd-e01106632c04",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/848bfd7b-e558-495a-8ddd-e01106632c04_game_4/opp maps/dovre.map26 --seed 1962252731 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/848bfd7b-e558-495a-8ddd-e01106632c04_game_4/local.replay26",
+ "local_first_divergence": 0,
+ "local_result": [
+  {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  1000,
+  1000
+ ],
+ "dl": [
+  [
+   1,
+   1,
+   "b0@1",
+   718315932,
+   [
+    5,
+    1
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ],
+  [
+   47,
+   47,
+   "c",
+   1,
+   [
+    4,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   105,
+   105,
+   "c",
+   1,
+   [
+    5,
+    4
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   291,
+   291,
+   "c",
+   1,
+   [
+    9,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   318,
+   318,
+   "b3@4",
+   19914857,
+   [
+    10,
+    3
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/848bfd7b-e558-495a-8ddd-e01106632c04_game_4/opp maps/dovre.map26 --seed 1962252731 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/848bfd7b-e558-495a-8ddd-e01106632c04_game_4/armlog.replay26",
+ "armlog_first_divergence": 0,
+ "armlog_result": [
+  {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  1000,
+  1000
+ ],
+ "sec": 19.8
+}

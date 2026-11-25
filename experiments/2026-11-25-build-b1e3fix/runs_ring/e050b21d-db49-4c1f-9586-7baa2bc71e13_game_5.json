@@ -1,0 +1,134 @@
+{
+ "gid": "e050b21d-db49-4c1f-9586-7baa2bc71e13_game_5",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 1612640020,
+ "match": "e050b21d-db49-4c1f-9586-7baa2bc71e13",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring maps/hallands.map26 --seed 1612640020 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_5/local.replay26",
+ "local_first_divergence": 8,
+ "local_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 488
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 488
+  },
+  488,
+  488
+ ],
+ "dl": [
+  [
+   51,
+   51,
+   "c",
+   2,
+   [
+    24,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   53,
+   53,
+   "c",
+   2,
+   [
+    27,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   70,
+   70,
+   "b0@1",
+   477123698,
+   [
+    25,
+    21
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   72,
+   72,
+   "b3@4",
+   607830984,
+   [
+    22,
+    25
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   73,
+   73,
+   "b1@2",
+   876732968,
+   [
+    28,
+    21
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   134,
+   134,
+   "c",
+   2,
+   [
+    25,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   141,
+   141,
+   "c",
+   2,
+   [
+    24,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring_log maps/hallands.map26 --seed 1612640020 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_5/armlog.replay26",
+ "armlog_first_divergence": 8,
+ "armlog_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 488
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 488
+  },
+  488,
+  488
+ ],
+ "sec": 9.2
+}

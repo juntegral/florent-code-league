@@ -1,0 +1,82 @@
+{
+ "gid": "c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_3",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "A",
+ "seed": 906510088,
+ "match": "c3163ae3-0ae3-4930-9f5f-72e1d10f41b0",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_3/opp maps/fano.map26 --seed 906510088 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_3/local.replay26",
+ "local_first_divergence": 1,
+ "local_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 376
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 376
+  },
+  376,
+  376
+ ],
+ "dl": [
+  [
+   10,
+   10,
+   "c",
+   1,
+   [
+    5,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   16,
+   16,
+   "b1@2",
+   832547422,
+   [
+    6,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   32,
+   32,
+   "b1@2",
+   832547422,
+   [
+    8,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_3/opp maps/fano.map26 --seed 906510088 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ring/c3163ae3-0ae3-4930-9f5f-72e1d10f41b0_game_3/armlog.replay26",
+ "armlog_first_divergence": 1,
+ "armlog_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 376
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 376
+  },
+  376,
+  376
+ ],
+ "sec": 10.3
+}
