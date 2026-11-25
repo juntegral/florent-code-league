@@ -1,0 +1,21 @@
+$ python3 -I -m unittest discover -s loop/tests -t .
+Ran 95 tests in 15.270s
+OK
+$ python3 -I tools/replay/test_branch.py
+Ran 5 tests in 0.000s
+OK
+$ python3 -I tools/replay/test_decode.py
+Ran 6 tests in 93.299s
+OK (skipped=1)
+$ python3 -I tools/replay/test_graphfeat.py
+Ran 19 tests in 0.011s
+OK
+$ python3 -I tools/replay/test_judge.py
+Ran 17 tests in 1.644s
+OK
+$ python3 -I tools/replay/test_puppet.py
+Ran 10 tests in 0.057s
+OK
+$ python3 -I tools/replay/test_situations.py
+Ran 23 tests in 0.972s
+OK

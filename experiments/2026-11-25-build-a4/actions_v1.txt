@@ -1,0 +1,70 @@
+# first version of the fix (choice-level stand compare, no walk check; tree sha256 1a50fecc86240be0), its run overwritten by the final run; kept from the auto snapshot f0f9b95
+$ git show f0f9b95:experiments/2026-11-25-build-a4/actions.txt
+$ python3 -I experiments/2026-11-25-build-a4/actions.py experiments/2026-11-25-build-a4
+seat A early_sentinel.py  bank/b10_rot_30x20   old_DL   7 new_DL  11 (stand@71,stand@72,stand@72,spot@75,stand@76,spot@77,spot@77,) SFX  33: before_div  18 at_div 5 after_div  10 | first_div 77    first_SFX 71    first_newDL 71    before=after True after=diag True
+    at first_div: turn 77 u906681840 SFX spot t=6,12 g=6,11 k=s bt=6,12 bg=5,11 bk=s here=0/0
+    at first_div: turn 77 u370780532 SFX stand t=6,12 g=6,11 k=s bt=6,12 bg=6,11 bk=s here=0/0
+    at first_div: turn 77 u153334590 SFX stand t=6,12 g=6,11 k=s bt=6,12 bg=6,11 bk=s here=1/1
+    at first_div: turn 77 u588971080 SFX stand t=6,12 g=5,12 k=s bt=6,12 bg=5,12 bk=s here=0/0
+    at first_div: turn 77 u788344115 SFX spot t=6,12 g=5,12 k=s bt=6,12 bg=5,11 bk=s here=0/0
+seat A early_sentinel.py  bank/b26_my_22x22    old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A early_sentinel.py  dovre                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A early_sentinel.py  fano                 old_DL   0 new_DL   5 (stand@46,stand@49,stand@64,stand@68,stand@86) SFX  64: before_div  64 at_div 0 after_div   0 | first_div None  first_SFX 46    first_newDL 46    before=after True after=diag True
+seat A early_sentinel.py  hallands             old_DL   7 new_DL   6 (spot@53,spot@67,stand@76,stand@108,spot@155,stand@156) SFX 111: before_div   0 at_div 1 after_div 110 | first_div 53    first_SFX 53    first_newDL 53    before=after True after=diag True
+    at first_div: turn 53 u906681840 SFX spot t=7,1 g=7,0 k=s bt=7,1 bg=6,1 bk=s here=0/0
+seat A early_sentinel.py  heimaey              old_DL   7 new_DL   2 (stand@47,spot@74) SFX   4: before_div   4 at_div 0 after_div   0 | first_div None  first_SFX 47    first_newDL 47    before=after True after=diag True
+seat A early_sentinel.py  senja                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A early_sentinel.py  tjorn                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     bank/b10_rot_30x20   old_DL   2 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     bank/b26_my_22x22    old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     dovre                old_DL   4 new_DL   3 (stand@288,focus@299,stand@310) SFX  28: before_div  13 at_div 1 after_div  14 | first_div 301   first_SFX 288   first_newDL 288   before=after True after=diag True
+    at first_div: turn 301 u370780532 SFX focus t=3,6 g=4,5 k=s bt=5,0 bg=6,1 bk=s here=0/1
+seat A siege_drain.py     fano                 old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     hallands             old_DL   2 new_DL   1 (spot@158) SFX   1: before_div   0 at_div 1 after_div   0 | first_div 158   first_SFX 158   first_newDL 158   before=after True after=diag True
+    at first_div: turn 158 u451097066 SFX spot t=6,5 g=3,5 k=g bt=6,5 bg=4,3 bk=g here=0/1
+seat A siege_drain.py     heimaey              old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     senja                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat A siege_drain.py     tjorn                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B early_sentinel.py  bank/b10_rot_30x20   old_DL   4 new_DL   3 (spot@55,stand@56,stand@56) SFX  10: before_div   0 at_div 1 after_div   9 | first_div 55    first_SFX 55    first_newDL 55    before=after True after=diag True
+    at first_div: turn 55 u82106500 SFX spot t=27,6 g=26,7 k=s bt=27,6 bg=27,7 bk=s here=0/0
+seat B early_sentinel.py  bank/b26_my_22x22    old_DL   5 new_DL   9 (stand@49,stand@54,stand@57,spot@60,stand@61,spot@62,stand@63) SFX  82: before_div  22 at_div 3 after_div  57 | first_div 61    first_SFX 49    first_newDL 49    before=after True after=diag True
+    at first_div: turn 61 u82106500 SFX stand t=12,11 g=12,12 k=g bt=12,11 bg=12,12 bk=g here=1/1
+    at first_div: turn 61 u298345439 SFX stand t=12,11 g=12,12 k=g bt=12,11 bg=12,12 bk=g here=0/0
+    at first_div: turn 61 u815061438 SFX stand t=12,11 g=12,12 k=g bt=12,11 bg=12,12 bk=g here=0/0
+seat B early_sentinel.py  dovre                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B early_sentinel.py  fano                 old_DL   4 new_DL   1 (spot@79) SFX   1: before_div   0 at_div 1 after_div   0 | first_div 79    first_SFX 79    first_newDL 79    before=after True after=diag True
+    at first_div: turn 79 u369189572 SFX spot t=15,7 g=15,10 k=g bt=15,7 bg=13,9 bk=g here=0/1
+seat B early_sentinel.py  hallands             old_DL   7 new_DL   5 (stand@54,spot@55,stand@56,spot@61,spot@62) SFX  13: before_div   1 at_div 1 after_div  11 | first_div 55    first_SFX 54    first_newDL 54    before=after True after=diag True
+    at first_div: turn 55 u439589518 SFX spot t=29,24 g=30,25 k=s bt=29,24 bg=28,25 bk=s here=0/0
+seat B early_sentinel.py  heimaey              old_DL   7 new_DL   1 (spot@54) SFX   1: before_div   1 at_div 0 after_div   0 | first_div None  first_SFX 54    first_newDL 54    before=after True after=diag True
+seat B early_sentinel.py  senja                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B early_sentinel.py  tjorn                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     bank/b10_rot_30x20   old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     bank/b26_my_22x22    old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     dovre                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     fano                 old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     hallands             old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     heimaey              old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     senja                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+seat B siege_drain.py     tjorn                old_DL   0 new_DL   0 () SFX   0: before_div   0 at_div 0 after_div   0 | first_div None  first_SFX None  first_newDL None  before=after True after=diag True
+
+games 32; same game old-log arm vs fixed arm 32/32; fixed arm vs diagnosis copy 32/32
+DL lines turret.answer/offline: old log 56 in 11 games; fixed log 47 in 11 games
+SFX turns (every turn the choice differs) 348: before first_div 123 (no action change), at first_div 14, after first_div 211 (unjudged)
+games that differ from the base twin 8: first difference on an SFX turn 8, not on one 0; games with SFX turns and no difference 3
+SFX turns by (class, why, here switch/base):
+  changed    focus  here=0/1  1
+  changed    spot   here=0/0  5
+  changed    spot   here=0/1  2
+  changed    stand  here=0/0  4
+  changed    stand  here=1/1  2
+  no_change  focus  here=0/0  2
+  no_change  spot   here=0/0  4
+  no_change  stand  here=0/0  76
+  no_change  stand  here=1/1  41
+  unjudged   focus  here=0/0  3
+  unjudged   focus  here=0/1  5
+  unjudged   spot   here=0/0  6
+  unjudged   spot   here=0/1  2
+  unjudged   stand  here=0/0  172
+  unjudged   stand  here=1/1  23

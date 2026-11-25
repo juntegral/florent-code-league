@@ -1,12 +1,12 @@
 $ python3 -I tools/params_lint.py bots/v15 --owners world_threat,dec_line,dec_claim,world_home,defend,dec_strike,builder
 params_lint bots/v15: 138 settings, 24 constants, 24 bot modules read
 key                                kind      status     owner (params)     modules that read it (lines)
-cpu.soft_us                        setting   undecided  run                builder:428,723,1010,1101,1130; dec_strike:586; spikes:185,343
+cpu.soft_us                        setting   undecided  run                builder:428,723,1010,1101,1130; dec_strike:586; defend:221; spikes:185,343
 rng.seed                           setting   switch     run                builder:36
 rng.yield                          setting   switch     run                builder:42
 debug.report                       setting   default    run                botcore:13; dec_line:174; world_home:131
 debug.log                          setting   default    run                builder:92; core_unit:169,429,440,452,649; dec_claim:179,205,311,381,456; dec_line:174; dec_strike:306,310,365; world_home:131
-debug.defx                         setting   default    run                builder:1298,1318; defend:231
+debug.defx                         setting   default    run                builder:1298,1318; defend:254
 debug.mark                         setting   default    run                run_dlog:32
 debug.placebo_from                 setting   default    run                diag_placebo:18,26
 bots.n_open                        setting   undecided  dec_spawn          core_unit:31
@@ -98,18 +98,18 @@ turret.hold                        setting   default    dec_turret_fire    turre
 defense.threat_r2                  setting   undecided  dec_turret_answer  core_unit:267
 defense.alarm_r2                   setting   undecided  dec_turret_answer  core_unit:387
 defense.alarm_hold                 setting   undecided  dec_turret_answer  core_unit:242,246,260,388
-defense.anti_turret                setting   undecided  dec_turret_answer  defend:240
-defense.turret_r2                  setting   undecided  dec_turret_answer  defend:46
-defense.ammo_reserve               setting   undecided  dec_turret_answer  defend:277
-defense.max_gunners                setting   undecided  dec_turret_answer  defend:277
+defense.anti_turret                setting   undecided  dec_turret_answer  defend:263
+defense.turret_r2                  setting   undecided  dec_turret_answer  defend:47
+defense.ammo_reserve               setting   undecided  dec_turret_answer  defend:300
+defense.max_gunners                setting   undecided  dec_turret_answer  defend:300
 defense.retire_gunner              setting   undecided  dec_turret_answer  -
-turret.verify                      setting   switch     dec_turret_answer  defend:252
-defense.sentinel_first             setting   switch     defend             defend:262
+turret.verify                      setting   switch     dec_turret_answer  defend:275
+defense.sentinel_first             setting   switch     defend             defend:285
 defense.heal                       setting   default    dec_core_heal      builder:943; core_unit:489
-defense.heal_radius                setting   undecided  dec_core_heal      builder:948; defend:249
+defense.heal_radius                setting   undecided  dec_core_heal      builder:948; defend:272
 c3.narrow                          setting   switch     act_move           builder:1244; core_unit:537
 c3.age                             setting   undecided  act_move           builder:1247; dec_claim:587,602
-defense.spike_cost                 setting   undecided  act_move           builder:1276; defend:110
+defense.spike_cost                 setting   undecided  act_move           builder:1276; defend:111
 defense.turret_line_cost           setting   undecided  act_move           builder:1276
 mines.detect                       setting   default    act_build          builder:309,828
 mines.clear                        setting   default    act_build          builder:325,833
@@ -147,10 +147,10 @@ MAX_HP                             constant  default    world_rules        answe
 GUN_DMG                            constant  default    world_rules        answer:26
 SPIKE_DMG                          constant  default    world_rules        answer:30; dec_line:335,351
 SPIKE_RELOAD                       constant  default    world_rules        answer:30; dec_line:335,349,350,474
-MAX_SPIKES                         constant  default    world_rules        defend:455,556,589,640
-HEALERS_NO_GUN                     constant  default    world_rules        defend:548
+MAX_SPIKES                         constant  default    world_rules        defend:478,579,612,663
+HEALERS_NO_GUN                     constant  default    world_rules        defend:571
 D4                                 constant  default    world_rules        answer:41
-D8                                 constant  default    world_rules        dec_strike:539; defend:91
+D8                                 constant  default    world_rules        dec_strike:539; defend:92
 HEAL_HP                            constant  default    world_rules        dec_line:335,355,517,648,653,849; world_home:43,298
 HIT_DMG                            constant  default    world_rules        dec_line:314; world_home:43,50,194,292
 FLOW_WINDOW                        constant  default    world_rules        dec_line:260; dec_strike:232; world_home:274,312,434
@@ -172,7 +172,7 @@ whole sections handed on unread (their keys are read elsewhere): none
 keys read that params does not define: none
 accessor functions (a setting read by a parameter): v4eco -> eco[arg 0]
 owner rule: settings read outside their owner module: 75
-  cpu.soft_us                      owner run                also read by builder,dec_strike,spikes
+  cpu.soft_us                      owner run                also read by builder,dec_strike,defend,spikes
   rng.seed                         owner run                also read by builder
   rng.yield                        owner run                also read by builder
   debug.report                     owner run                also read by botcore,dec_line,world_home

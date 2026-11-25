@@ -76,6 +76,14 @@ def main():
         pre = [s for s in sx if fd is None or s["turn"] < fd]
         at = [s for s in sx if fd is not None and s["turn"] == fd]
         post = [s for s in sx if fd is not None and s["turn"] > fd]
+        # the fixed arm plays the diagnosis copy's game (same_ad), so first_div classifies its DL lines too
+        tot["dl_pre"] += sum(1 for x in new if fd is None or x["turn"] < fd)
+        tot["dl_at"] += sum(1 for x in new if fd is not None and x["turn"] == fd)
+        tot["dl_post"] += sum(1 for x in new if fd is not None and x["turn"] > fd)
+        tot["dl_pre_div_game"] += sum(1 for x in new if fd is not None and x["turn"] < fd)
+        tot["odl_pre"] += sum(1 for x in old if fd is None or x["turn"] < fd)     # old-log arm: same game (same_ba)
+        tot["odl_at"] += sum(1 for x in old if fd is not None and x["turn"] == fd)
+        tot["odl_post"] += sum(1 for x in old if fd is not None and x["turn"] > fd)
         tot["games"] += 1
         tot["same_before_after"] += same_ba
         tot["same_after_diag"] += same_ad
@@ -111,6 +119,11 @@ def main():
         tot["games"], tot["same_before_after"], tot["games"], tot["same_after_diag"], tot["games"]))
     print("DL lines turret.answer/offline: old log %d in %d games; fixed log %d in %d games" % (
         tot["old_dl"], tot["old_fired_games"], tot["new_dl"], tot["new_fired_games"]))
+    print("fixed-log DL lines: before first_div %d (no action change that turn; %d of them in games that differ later),"
+          " at first_div %d, after first_div %d (unjudged)" % (tot["dl_pre"], tot["dl_pre_div_game"], tot["dl_at"],
+                                                              tot["dl_post"]))
+    print("old-log DL lines: before first_div %d, at first_div %d, after first_div %d" % (
+        tot["odl_pre"], tot["odl_at"], tot["odl_post"]))
     print("SFX turns (every turn the choice differs) %d: before first_div %d (no action change), at first_div %d, "
           "after first_div %d (unjudged)" % (tot["sfx_turns"], tot["sfx_pre"], tot["sfx_at"], tot["sfx_post"]))
     print("games that differ from the base twin %d: first difference on an SFX turn %d, not on one %d; games with SFX "
