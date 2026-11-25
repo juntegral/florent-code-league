@@ -1,0 +1,7 @@
+rows 5940
+set vs counts2 filter: equal = True 5940 5940
+counts3 timeline (rows with sid) size 5940 part1 subset-check: S4 == T3 = True
+forbidden maps in output: 0
+attribution check 40 spikes against decode.decode build_action events: bad = 0
+flow vs chain_connected: harvesters 231 mismatches 0
+EXIT 0
