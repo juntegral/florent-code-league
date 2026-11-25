@@ -22,6 +22,9 @@ import sys
 import time
 from datetime import datetime, timezone
 
+# CLAUDE.md "맵과 따로 둔 판": games on the verdict maps are counted only (docs/decisions.md 2026-11-25 01:xx)
+VERDICT_MAPS = {"lofoten", "samso", "inari"}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("OPS_ROOT") or os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
@@ -129,7 +132,8 @@ class Intel:
         self.cap_hit = False
         split = read_json(p("harness", "pool_split.json"))
         try:
-            self.scored = set(split["split"]["score"])
+            # the five sealed scoring maps, and (2026-11-25) the three verdict maps (CLAUDE.md: their games are counted, never decoded)
+            self.scored = set(split["split"]["score"]) | VERDICT_MAPS
         except (TypeError, KeyError):
             raise SystemExit("cannot read the scoring map list from harness/pool_split.json; refusing to run")
         if not self.scored:

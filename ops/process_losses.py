@@ -33,6 +33,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+# CLAUDE.md "맵과 따로 둔 판": games on the verdict maps are counted only (docs/decisions.md 2026-11-25 01:xx)
+VERDICT_MAPS = {"lofoten", "samso", "inari"}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("OPS_ROOT") or os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
@@ -97,7 +100,7 @@ class Processor:
         self.scratch = os.environ.get("FLORENT_SCRATCH") or DEFAULT_SCRATCH
         split = read_json(p("harness", "pool_split.json"))
         try:
-            self.scored = set(split["split"]["score"]) | SEALED
+            self.scored = set(split["split"]["score"]) | SEALED | VERDICT_MAPS  # verdict maps added 2026-11-25
         except (TypeError, KeyError):
             raise SystemExit("cannot read the scoring map list from harness/pool_split.json; refusing to run")
         vers = read_json(p("ops", "our_versions.json"), {}) or {}
