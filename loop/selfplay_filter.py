@@ -184,9 +184,33 @@ def emperor_games():
     return sorted(out, key=lambda x: (EMPEROR_MATCHES.index(x[0]), x[1]))
 
 
-def fetch_replay(match, n):
+LADDER_TOP_LIST = os.path.join(ROOT, "experiments", "2026-11-25-selfplay-filter", "ladder_top_selection.md")
+
+
+def ladder_top_games():
+    """The games listed in ladder_top_selection.md (committed before any run): [(match, n, map, seed, our_side, opp_team_id)].
+    Only replays already on disk are used (fetch_replay would download; ladder_top refuses that)."""
+    want = set()
+    for ln in open(LADDER_TOP_LIST):
+        cells = [c.strip() for c in ln.split("|")]
+        if len(cells) > 3 and len(cells[1]) == 36 and cells[2].isdigit():
+            want.add((cells[1], int(cells[2])))
+    out = []
+    with open(os.path.join(ROOT, "ops", "results.jsonl")) as f:
+        for line in f:
+            d = json.loads(line)
+            for g in d["games"]:
+                if (d["match_id"], g["n"]) in want:
+                    out.append((d["match_id"], g["n"], g["map"], g["seed"], g["our_side"], d["opponent"]["team_id"]))
+    return sorted(out, key=lambda x: (x[0], x[1]))
+
+
+def fetch_replay(match, n, no_download=False):
     rp = os.path.join(REPLAYS, "%s_game_%d.replay26" % (match, n))
     if not os.path.isfile(rp):
+        if no_download:
+            print("missing replay %s game %d (no download)" % (match[:8], n), flush=True)
+            return None
         os.makedirs(REPLAYS, exist_ok=True)
         p = subprocess.run([FCODE, "match", "replay", match, "--game", str(n), "--output", rp], cwd=ROOT,
                            capture_output=True, text=True)
@@ -219,23 +243,24 @@ def make_tasks(a):
                                               seed=seed_of(s, opp, m, seat, k), key=key))
         else:
             hold = holdout.Holdout()
-            for match, n, m, seed, side, opp_id in emperor_games():
-                if maps != COMBAT_MAPS + BANK_MAPS and m not in maps:
+            games = ladder_top_games() if s == "ladder_top" else emperor_games()
+            for match, n, m, seed, side, opp_id in games:
+                if (maps != COMBAT_MAPS + BANK_MAPS or s == "ladder_top") and m not in maps and not (s == "ladder_top" and not a.maps):
                     continue
                 check_map(m)
                 why = hold.why(match, m, opp_id)
                 if why:
                     print("refused %s game %d: %s" % (match[:8], n, why))
                     continue
-                rp = fetch_replay(match, n)
+                rp = fetch_replay(match, n, no_download=(s == "ladder_top"))
                 if rp is None:
                     continue
                 them = "B" if side == "A" else "A"
                 sc = branch.build_script(rp, m, opp_id)
                 opp_dir = os.path.join(WORK, a.tag, "puppet_%s_%d" % (match[:8], n))
                 branch.write_puppet(sc, them, opp_dir, mode="react")
-                tasks.append(dict(common, set=s, opp="emperor", opp_path=os.path.join(opp_dir, "main.py"), map=m, seat=side,
-                                  seed=seed, key="emperor/%s_%d/%s" % (match[:8], n, m), env={"PUPPET_REACT_FROM": "0"}))
+                tasks.append(dict(common, set=s, opp=s, opp_path=os.path.join(opp_dir, "main.py"), map=m, seat=side,
+                                  seed=seed, key="%s/%s_%d/%s" % (s, match[:8], n, m), env={"PUPPET_REACT_FROM": "0"}))
     return tasks
 
 
@@ -245,7 +270,7 @@ def cmd_run(a):
     os.makedirs(a.out, exist_ok=True)
     a.tag = os.path.basename(os.path.abspath(a.out)) + "_%d" % os.getpid()
     done = {}
-    for s in ("probes", "own", "emperor"):
+    for s in ("probes", "own", "emperor", "ladder_top"):
         p = os.path.join(a.out, "pairs_%s.jsonl" % s)
         done[s] = set()
         if os.path.isfile(p):
@@ -348,7 +373,7 @@ def cmd_summary(a):
           "(same games) | cand flips on those games | server delta | sign agrees | gap |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     res = {}
-    for s in ("probes", "own", "emperor"):
+    for s in ("probes", "own", "emperor", "ladder_top"):
         rows = load(a.out, s)
         if not rows:
             continue
@@ -374,7 +399,7 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--cand", required=True)
     r.add_argument("--base", required=True)
-    r.add_argument("--set", required=True, choices=("probes", "own", "emperor", "all"))
+    r.add_argument("--set", required=True, choices=("probes", "own", "emperor", "ladder_top", "all"))
     r.add_argument("--out", required=True)
     r.add_argument("--seeds", type=int, default=1)
     r.add_argument("--maps")
