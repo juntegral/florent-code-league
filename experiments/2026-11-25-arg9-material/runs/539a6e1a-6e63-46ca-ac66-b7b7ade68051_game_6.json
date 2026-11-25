@@ -1,0 +1,63 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6",
+ "arm": "holdn",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 429898934,
+ "match": "539a6e1a-6e63-46ca-ac66-b7b7ade68051",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/holdn maps/tjorn.map26 --seed 429898934 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 261
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 261
+  },
+  "rounds_server": 261,
+  "rounds_local": 261
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 1,
+  "line.duel/in_vision.clocked/duel_spike": 1
+ },
+ "dl": [
+  [
+   12,
+   12,
+   "c",
+   2,
+   [
+    16,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   15,
+   15,
+   "b0@1",
+   693271772,
+   [
+    15,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/holdn_log maps/tjorn.map26 --seed 429898934 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 20237,
+ "sec": 18.8
+}

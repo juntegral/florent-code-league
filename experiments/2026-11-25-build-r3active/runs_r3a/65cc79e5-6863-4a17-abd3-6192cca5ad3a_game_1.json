@@ -1,0 +1,22 @@
+{
+ "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_1",
+ "team": "Cookie SE",
+ "map": "senja",
+ "seat": "B",
+ "arm": "base1",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_1/opp $SCR/up/r3a maps/senja.map26 --seed 508467218 --tle 10 --json --replay $SCR/work/65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_1/r3a.replay26",
+ "fidelity_first_divergence": 31,
+ "diff": [
+  "entities: server only [], local only [], changed [(723771023, ('builder_bot', '(23, 19)', '40', 'None', 'B'), ('builder_bot', '(24, 19)', '40', 'None', 'B')), (121735982, ('builder_bot', '(25, 17)', '40', 'None', 'B'), ('builder_bot', '(25, 16)', '40', 'None', 'B')), (784158799, ('builder_bot', '(17, 23)', '40', 'None', 'B'), ('builder_bot', '(17, 22)', '40', 'None', 'B'))]",
+  "store differs"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 99,
+ "first_r3_change": 31,
+ "max_exec_us_ours": 2480,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}
