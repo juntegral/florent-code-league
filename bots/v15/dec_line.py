@@ -39,6 +39,8 @@ the core counts it). What to do is read on the spot from the tile, not from the 
 The rest of the numbers are rules: hit damage 2 (R-SCALE-03), one action or one move a round (R-ACT-01), store writes
 seen one round later (R-STORE-03: an alert I just released is not taken again from the store for 2 rounds, the write
 round and the read round)."""
+import sys
+
 from fcode import EntityType, Environment, Position
 
 import answer
@@ -53,18 +55,20 @@ from mapmem import DIRS, K_CONV, K_HARV, K_SPLIT
 from nav import walk_bfs
 
 from params import FLOW_WINDOW, HEAL_HP, HIT_DMG, LINEK, SPIKE_DMG, SPIKE_RELOAD, STORE_LAG  # noqa: F401 (world_rules)
+from params import CONV_TI, HARV_OUT, ROUND_LIMIT
 
 
 NAME = "line"
 IN_VISION = ("off", "v10", "clocked")
 OUT_VISION = ("off", "clocked")
+RELAY = (False, "shadow")
 
 
 class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
     __slots__ = ("heal", "rebuild", "in_vision", "out_vision", "guard", "ring_hold", "ring2", "corners",
-                 "in_clocked", "out_on", "duel", "ring", "hold", "hold_chain")
+                 "in_clocked", "out_on", "duel", "ring", "hold", "hold_chain", "relay")
 
 
 def bind(cfg):
@@ -85,6 +89,9 @@ def bind(cfg):
     p.ring = p.ring_hold or p.ring2
     p.hold = bool(ln["hold"])                   # line.hold True (C1) or "chain" (C1n)
     p.hold_chain = ln["hold"] == "chain"        # C1n: a take also needs a clear line to the core (_line_clear)
+    p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*); True is not built yet
+    if p.relay not in RELAY:
+        raise ValueError("line.relay")
     return p
 
 
@@ -248,6 +255,8 @@ def builder_observe(b, ct, r):
     if p.rebuild:
         world_home.track_delivered(b, r)
         reopen_check(b, ct, r)
+    if p.relay is not False:
+        relay_paths(b, ct, r)
     if p.out_on:
         duel3_sense(b, ct, r)
 
@@ -608,6 +617,203 @@ def reopen_check(b, ct, r):
                 b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
                 _st(b)["ld_reopen"] += 1
                 b.ev("ld reopen (%d,%d)" % xy)
+                if h in b.r3_lost:
+                    # line.relay F10 (14.7 item 7): the acting R3 blocks this reopen while H has a bundle; shadow logs it
+                    _r3log(b, ct, r, "reopen h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
+
+
+# ---- line.relay (R3: docs/selection-argument-9.md 14.5, 14.7; docs/build-r3shadow-2026-11-25.md). Only "shadow" is
+# built: these functions write R3S lines on stderr and change no action, no report and no state another function reads
+# (the r3_* fields of Builder and MapMem.r3 / lost3 are read here only). No decision-log dot: in shadow nothing changes
+# what a unit does, and a dot would read as a switch that acted (docs/change-process.md "스위치 작동 확인").
+
+R3_LOG_CAP = 3000        # R3S lines per builder (a bound on output; a capped builder prints one `capped` line)
+
+
+def _r3log(b, ct, r, msg):
+    n = b.r3_n
+    if n > R3_LOG_CAP:
+        return
+    b.r3_n = n + 1
+    try:
+        p = ct.get_position()
+        if n == R3_LOG_CAP:
+            msg = "capped"
+        print("R3S r%d u%d n%s p%d,%d %s" % (r, ct.get_id(), b.num, p.x, p.y, msg), file=sys.stderr)
+    except Exception:
+        pass
+
+
+def _xy(W, t):
+    return "%d,%d" % (t % W, t // W)
+
+
+def relay_paths(b, ct, r):
+    """At each output-period check, for every harvester H of mine that delivers on my map (Builder.delivered), keep the
+    tiles of its lines with their directions (world_home.line_chains: the conveyors from the one beside H to the core).
+    Only when this round's connected set is already built (track_delivered builds it at the check when I know a
+    harvester), so the shadow never fills that cache at another point of the turn. A delivering H ends its bundle."""
+    if r % FLOW_WINDOW != 0 or b._cr != r:
+        return
+    mem = b.mem
+    ht = b.r3_ht
+    path = b.r3_path
+    for h in sorted(mem.harv):
+        if not b.delivered(h, r):
+            continue
+        new = {}
+        for ch in world_home.line_chains(b, h, r):
+            for t in ch:
+                new[t] = mem.bdir[t]
+        old = ht.get(h)
+        if old != new:
+            if old:
+                for t in old:
+                    m = path.get(t)
+                    if m is not None:
+                        m.pop(h, None)
+                        if not m:
+                            del path[t]
+            for t, d in new.items():
+                path.setdefault(t, {})[h] = d
+            ht[h] = new
+        if h in b.r3_lost:
+            _r3_end(b, ct, r, h, "deliv")
+
+
+def relay_note(b, ct, r):
+    """My conveyors seen gone this turn (MapMem.lost3, kind/direction/F1 copied before clear_building): each one that
+    was on the line of a harvester H of mine when H last delivered, in the same direction, joins H's bundle. Tiles of
+    my task's chain.ring plan are left out (B1's ring, 14.7 item 7: barriers there, never a conveyor of a line)."""
+    mem = b.mem
+    lost = mem.lost3
+    mem.lost3 = []
+    tk = b.task
+    ring = tk.get("ring_tiles", ()) if tk is not None else ()
+    W = b.W
+    for t, d, f1 in lost:
+        hs = b.r3_path.get(t)
+        if not hs or t in ring:
+            continue
+        for h in sorted(hs):
+            if hs[h] != d:
+                continue
+            bun = b.r3_lost.setdefault(h, {})
+            bun[t] = (d, r, f1)
+            _r3log(b, ct, r, "lost h=%s t=%s d=%d f1=%d k=%d" % (_xy(W, h), _xy(W, t), d, 1 if f1 else 0, len(bun)))
+
+
+def _r3_end(b, ct, r, h, why):
+    bun = b.r3_lost.pop(h, None)
+    b.r3_last.pop(h, None)
+    for k in [k for k in b.r3_tile if k[0] == h]:
+        del b.r3_tile[k]
+    if bun is not None:
+        _r3log(b, ct, r, "end h=%s why=%s k=%d" % (_xy(b.W, h), why, len(bun)))
+
+
+def relay_eval(b, ct, r, busy):
+    """Each turn of a builder with a bundle: would R3 fire now (14.5 as amended in 14.7)? busy = the branch that took the
+    turn, or None at R3's place in Builder.turn (before the task). Logs a `fire` line once per H, and a `near` line with
+    every failing condition (the first one first) whenever that list changes. Reads my map only; no action."""
+    mem = b.mem
+    W = b.W
+    sp = None
+    conn = None
+    for h in sorted(b.r3_lost):
+        bun = b.r3_lost[h]
+        if h not in mem.harv:
+            _r3_end(b, ct, r, h, "hgone")
+            continue
+        if conn is None:
+            conn = b.connected_peek(r)
+        if b.delivered_on(h, conn):
+            _r3_end(b, ct, r, h, "deliv")
+            continue
+        if sp is None:
+            sp = spikes.enemy_spikes(mem)
+        miss = []
+        other = []
+        occ = []
+        for t in sorted(bun):
+            d = bun[t][0]
+            k = mem.bkind[t]
+            if k == 0:
+                st = "miss"
+                miss.append(t)
+            elif k == K_CONV and mem.bteam[t] == 1:
+                st = "done" if mem.bdir[t] == d else "other"
+                if st == "other":
+                    other.append(t)
+            else:
+                st = "occ"
+                occ.append(t)
+            if st in ("done", "other") and b.r3_tile.get((h, t)) != st:
+                # 14.7 item 1: my conveyor already in the old direction = done; another direction = stop (a branch)
+                _r3log(b, ct, r, "tile h=%s t=%s %s d=%d now=%d" % (_xy(W, h), _xy(W, t), st, d, mem.bdir[t]))
+            b.r3_tile[(h, t)] = st
+        if not miss and not other and not occ:
+            _r3_end(b, ct, r, h, "alldone")
+            continue
+        fails = []
+        if h in b.r3_used:
+            fails.append("used")
+        if busy is not None:
+            fails.append("busy:" + busy)
+        else:
+            if b.ld is not None:
+                fails.append("busy:ldheld")
+            if b.num is None:
+                fails.append("busy:nonum")
+            elif b.num in b.ctrl["pulsers"]:
+                fails.append("busy:pulser")
+            elif b.num in b.ctrl["cull"]:
+                fails.append("busy:cull")
+            if b.eco:
+                fails.append("busy:eco")
+        if other:
+            fails.append("other")
+        if occ:
+            fails.append("occ")
+        if any(not bun[t][2] for t in miss):
+            fails.append("nof1")
+        if any(_cheb1(W, s, t) for t in miss for s in sp):
+            fails.append("tspike")
+        if any(_cheb1(W, s, h) for s in sp):
+            fails.append("hspike")
+        k = len(miss)
+        if (ROUND_LIMIT - 1 - r) * HARV_OUT < CONV_TI * k:
+            fails.append("end")
+        if fails and (fails[0] == "used" or b.r3_last.get(h) == ",".join(fails)):
+            continue
+        vis = 0
+        try:
+            vis = 1 if any(ct.is_in_vision(Position(t % W, t // W)) for t in miss) else 0
+        except Exception:
+            pass
+        tiles = " ".join("%s:%d:%d" % (_xy(W, t), bun[t][0], 1 if bun[t][2] else 0) for t in miss)
+        if not fails:
+            b.r3_used.add(h)
+            b.r3_last[h] = "fire"
+            pos = ct.get_position()
+            st = set()
+            for t in miss:
+                for v, dd in mem.nbrs(t):
+                    if b.standable(v) and v not in mem.mines:
+                        st.add(v)
+            here = pos.y * W + pos.x
+            walk = -1
+            if here in st:
+                walk = 0
+            elif st:
+                pth = walk_bfs(mem, here, st, b.tmpb)
+                walk = len(pth) if pth is not None else -1
+            _r3log(b, ct, r, "fire h=%s k=%d walk=%d W=%d vis=%d tiles=%s" % (
+                _xy(W, h), k, walk, (walk + k + 8) if walk >= 0 else -1, vis, tiles))
+            continue
+        key = ",".join(fails)
+        b.r3_last[h] = key
+        _r3log(b, ct, r, "near h=%s fail=%s k=%d vis=%d tiles=%s" % (_xy(W, h), key, k, vis, tiles))
 
 
 def _stand(b, t):

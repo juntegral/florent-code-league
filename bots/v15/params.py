@@ -58,7 +58,7 @@ CFG_LAYOUT = (
     ("rng", ("ties", "seed", "yield")),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense", "replace")),
-    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard", "hold")),
+    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard", "hold", "relay")),
     ("ring", ("hold", "hold2", "corners")),
     ("gate", ("reserve", "flow", "reserve2", "recall", "clock", "ahead")),
     ("salvo", ("first4", "reserve")),
@@ -530,6 +530,26 @@ _p("ring.corners", False, SWITCH)
 #   takes lost H with the line alive, experiments/2026-11-25-arg9-review/recount.txt); card I6 3절 Birnbaum.
 #   상태: switch (off in SHIP3D; True stays the C1 build of docs/build-c1b1-2026-11-25.md for comparison).
 _p("line.hold", False, SWITCH)
+# line.relay — R3: the builder that saw conveyors of my line die to an enemy spike lays the lost tiles back on the old
+#   path in the old directions once they are free (docs/selection-argument-9.md 14.5, 14.7). False: nothing of R3 runs.
+#   "shadow" (this build, docs/build-r3shadow-2026-11-25.md): everything R3 needs to know and decide, and no action, no
+#   report, no memory another module reads; the builder only writes `R3S` lines on stderr (dec_line.relay_paths,
+#   relay_note, relay_eval). True (the acting R3) is not built yet.
+#   What a shadow builder keeps: while my harvester H delivers on my map (Builder.delivered, at each output-period check),
+#   the tiles of its lines with their directions (world_home.line_chains); when a conveyor of mine on such a line is seen
+#   gone, its direction, H and whether a spike my map held stood within Chebyshev 1 at that turn (F1), copied before
+#   MapMem.clear_building wipes the tile (MapMem.lost3). Would fire, at the place R3 sits in Builder.turn (before the
+#   task, after defend / home_clear / emergency / the alert answer / pulse / tiebreak): H in my map and not delivering,
+#   every lost tile of H empty in my map (my conveyor in the old direction = done), each lost with a spike beside (F1),
+#   no known enemy spike beside a missing tile or beside H, the builder free (no alert, not squad / eco / pulser / cull),
+#   not fired for this H before (once per H and builder), and (ROUND_LIMIT - 1 - r) x HARV_OUT >= CONV_TI x k (I6 4절
+#   함정 ③).
+#   왜: the Birnbaum order, the cut link first (card I6 3절, 1단계 가설); a spike strikes its 8 neighbours (R-SPK-01), so
+#   one spike kills several tiles of a chain, and the old path's missing tiles re-laid in the old directions reconnect
+#   86/86 cut-alive pairs (experiments/2026-11-25-r1-counts F6); 80% of truth-clear events were seen whole by one builder
+#   (experiments/2026-11-25-r3-counts 2b). 출처: selection-argument-9 14.5-14.7 (14.7 item 8: the shadow first).
+#   상태: switch (False in SHIP3D; "shadow" in entries.RELAY_SHADOW, main_ship3d_r3shadow.py).
+_p("line.relay", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally
@@ -940,6 +960,13 @@ BUILDER_SCALE_TI = _c("BUILDER_SCALE_TI", 1.1 * 4 * 30 * 0.2, DEFAULT)
 # HARV_OUT — a harvester outputs 10 every 4 rounds = 2.5 a round; also the passive core income.
 #   왜: strike.py, gate.ahead. 출처: doc:1219, doc:1326, R-HAR-02. 상태: default (rule).
 HARV_OUT = _c("HARV_OUT", 2.5, DEFAULT)
+# ROUND_LIMIT — a game ends after 1000 rounds when no core is destroyed.
+#   왜: line.relay's end-of-game guard (the rounds left to deliver). 출처: doc:21, doc:882. 상태: default (rule).
+ROUND_LIMIT = _c("ROUND_LIMIT", 1000, DEFAULT)
+# CONV_TI — a conveyor's base cost is 3 Ti (+1% scale a build).
+#   왜: line.relay's end-of-game guard (a bundle of k conveyors costs at least 3k). 출처: doc:1701 (Entities table).
+#   상태: default (rule).
+CONV_TI = _c("CONV_TI", 3, DEFAULT)
 # PRIO — turret target priority by kind (lower first): core, then sentinel/gunner, then spike/launcher, then builders.
 #   왜: turret.py (shots only at tiles that hold an enemy entity, R-SEN-02). 출처: no argument section.
 #   상태: undecided (an order with no recorded count).

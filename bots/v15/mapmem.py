@@ -46,6 +46,11 @@ class MapMem:
         self.nb = [None] * n
         self.reg = {}             # building id -> (tiles, kind, team, dir)
         self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
+        # line.relay (R3, dec_line.relay_note; off unless the builder sets r3): (tile, direction 1..4, F1) of my conveyors
+        # seen disappearing, copied before clear_building wipes them; F1 = an enemy spike this memory held stood within
+        # Chebyshev 1 of the tile at that turn (the spikes held before any tile of this sweep was cleared)
+        self.r3 = False
+        self.lost3 = []
         self.conv = set()         # my conveyor tiles
         self.harv = set()         # my harvester tiles
         self.eharv = set()        # enemy harvester tiles (v14 gate.ahead: builders count them in their heartbeats)
@@ -267,11 +272,19 @@ class MapMem:
                     self.tur_seen[i] = r
         bid = self.bid
         bkind = self.bkind
+        sp3 = None
+        if self.r3:
+            sp3 = [t for t, (et, dr) in self.eturrets.items() if et == EntityType.SPIKE]
         for i in vis:
             b = bid[i]
             if b != 0 and b not in idset and bkind[i] != K_CORE:
                 if b > 0:
                     self.lost.append((bkind[i], self.bteam[i], i))
+                    if sp3 is not None and bkind[i] == K_CONV and self.bteam[i] == 1:
+                        x = i % W
+                        y = i // W
+                        f1 = any(abs(s % W - x) <= 1 and abs(s // W - y) <= 1 for s in sp3)
+                        self.lost3.append((i, self.bdir[i], f1))
                 if self.reach_on and i in self.eturrets and self.eturrets[i][0] == EntityType.SPIKE:
                     self.spikes_gone.append(i)
                 self.clear_building(i)

@@ -110,6 +110,15 @@ class Builder:
         # reported to the core (dec_line.duel3_sense)
         self.ld_dtiles = set()    # line.duel3: tiles of my lines that delivered at the last output-period check
         self.d3_sent = set()      # line.duel3: enemy spike tiles I reported
+        # line.relay (R3, dec_line.relay_*; selection-argument-9 14.7): read by dec_line's relay functions only
+        self.r3_ht = {}           # harvester tile H -> {tile: direction 1..4} of its lines when it last delivered
+        self.r3_path = {}         # line tile -> {H: direction} (the inverse of r3_ht)
+        self.r3_lost = {}         # H -> {tile: (direction, round lost, F1)}: my lost conveyors of H's lines (the bundle)
+        self.r3_used = set()      # H I fired (would fire, in shadow) R3 for: once per H and builder
+        self.r3_last = {}         # H -> the last logged state (shadow log: a line when it changes)
+        self.r3_tile = {}         # (H, tile) -> last logged tile state (done / other)
+        self.r3_n = 0             # shadow log lines written
+        self.mem.r3 = self.lp.relay is not False
         # claim.*, chain.*, volt.first: dec_claim (its settings, the chain.avoid closures, the contested ore)
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
@@ -552,6 +561,31 @@ class Builder:
     def connected(self, r):
         if self._cr == r:
             return self._cs
+        ok = self._connected_walk()
+        self._cr = r
+        self._cs = ok
+        return ok
+
+    def connected_peek(self, r):
+        """connected(r) without filling the round's cache (line.relay shadow: a read that must not move when the cache
+        is first filled in this turn, since memory changes within a turn after a build)."""
+        if self._cr == r:
+            return self._cs
+        return self._connected_walk()
+
+    def delivered_on(self, O, conn):
+        """delivered(O, r) on a given connected set."""
+        mem = self.mem
+        for v, d in mem.nbrs(O):
+            if mem.bkind[v] == K_CORE and mem.bteam[v] == 1:
+                return True
+            if v in conn:
+                qd = mem.bdir[v] - 1
+                if qd >= 0 and mem.step(v, qd) != O:
+                    return True
+        return False
+
+    def _connected_walk(self):
         mem = self.mem
         ok = set()
         bad = set()
@@ -587,8 +621,6 @@ class Builder:
                 ok.update(chain)
             else:
                 bad.update(chain)
-        self._cr = r
-        self._cs = ok
         return ok
 
     def delivered(self, O, r):
@@ -1288,6 +1320,8 @@ class Builder:
             if self.logon:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
             self.mem.lost = []
+        if self.mem.lost3:
+            dec_line.relay_note(self, ct, r)     # line.relay: my lost conveyors -> the bundles of their harvesters
         ctl = self.ctrl
         if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
                 and self.task is None:
@@ -1306,26 +1340,28 @@ class Builder:
                 self.ev("defx squad - th=")
         if in_squad and dec_line.holding(self):
             dec_line.hold_drop(self, r, "hold squad")      # line.hold: the core put me in the squad (verdict-arg8 2 ④)
+        br = "squad" if in_squad else None        # line.relay: the branch that took this turn (relay_eval, log only)
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
         elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
                 dec_line.builder_respond(self, ct, r):
-            pass        # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
+            br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
                         # of mine, so the hold goes before defend and spike.home_clear (they took the holder's turns in
                         # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
                         # still comes first (emergency_due)
         elif not in_squad and defend.defend(self, ct, r):
-            pass        # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
+            br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif not in_squad and spikes.home_clear(self, ct, r):
-            pass        # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
+            br = "home_clear"   # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
         elif self.emergency(ct):
+            br = "emergency"
             if self.mem.eturrets and not in_squad:
                 # v12 diagnosis 1: defend let the turn go and the core heal took it (P11: "healed the core instead")
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
         elif self.ld_on and not in_squad and not self.eco and dec_line.builder_respond(self, ct, r):
-            pass        # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+            br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
         else:
             used = False
             if self.num is not None and self.num in ctl["pulsers"]:
@@ -1334,7 +1370,12 @@ class Builder:
                 self.pulse_h = None
             if not used and ctl["tiebreak"]:
                 used = self.tiebreak(ct)
+            if used:
+                br = "pulse"
             if not used:
+                if self.r3_lost:
+                    br = "site"
+                    dec_line.relay_eval(self, ct, r, None)   # line.relay: R3's place, before my task (14.7 item 7)
                 t = dec_claim.pick_task(self)
                 if t is not None:
                     self.do_task(ct, t, r)
@@ -1371,6 +1412,8 @@ class Builder:
                                                                        self.pulse_h, ctl))
         if not self.did:
             self.heal_adjacent(ct)
+        if self.r3_lost and br != "site":
+            dec_line.relay_eval(self, ct, r, br or "other")   # line.relay: not free this turn (log only)
         self.send_report(ct, r)
         self.flush_log(ct, r)
 

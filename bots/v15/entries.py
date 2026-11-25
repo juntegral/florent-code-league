@@ -26,6 +26,7 @@ RING = {"chain.ring": True}                      # B1+E4: cover the first harves
 SENTINEL = {"defense.sentinel_first": True}      # A4+C5: the core's sentinel first, answered off its line (defend)
 RISK = {"chain.path": "risk"}                    # A2: the chain path pays for spike reach (dec_claim, nav.chain_risk)
 FOLD = {"strike.depart": "fold"}                 # E3+A3: fold the strike preparation while our economy test fails
+RELAY_SHADOW = {"line.relay": "shadow"}          # R3 shadow: log what R3 would do, no action (dec_line.relay_eval)
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

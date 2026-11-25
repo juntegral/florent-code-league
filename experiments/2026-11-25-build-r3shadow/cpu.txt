@@ -1,0 +1,5 @@
+$ python3 -I experiments/2026-11-25-build-r3shadow/cpu.py
+games 48; our max us: base 1913, off 2757, shadow 3309
+shadow - off per game (us): min -1480, median 37, max 2253
+largest shadow - off: (2253, ('A', 'main.py', 'tjorn'))
+smallest: (-1480, ('A', 'main.py', 'hallands'))
