@@ -31,9 +31,9 @@ for W in base holdn ring fold; do
   out=$($F submit $UP/$W --name "arg9-$W" 2>&1)
   echo "$(date -u +%H:%M:%S) submit $W :: $(echo "$out" | tr '\n' ' ' | cut -c1-200)"
   V=$(echo "$out" | grep -o "Version [0-9]*" | head -1 | grep -o "[0-9]*")
+  activate 12 || note "activate 12 failed after submit $W"   # always first: an upload auto-activates (upload.md:7)
   if [ -z "$V" ]; then note "submit $W failed: $(echo "$out" | tr '\n' ' ' | cut -c1-300)"; echo "SUBMIT FAILED $W"; continue; fi
   echo "$W=$V" >> $D/versions.txt
-  activate 12 || note "activate 12 failed after submit $W"
   echo "$OPP" | while IFS='|' read TID NAME PIN; do
     if [ ${#TID} -lt 30 ]; then TID=$(python3 -I experiments/2026-11-25-arg8-send/team_id.py "$NAME"); fi
     while true; do
