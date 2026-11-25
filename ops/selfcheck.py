@@ -148,6 +148,29 @@ def check_loop():
 
 
 
+UNTAGGABLE_EXTRA = {"lofoten", "samso", "inari", "sognefjord", "aland", "andoya", "gotland", "varanger"}
+
+
+def _all_losses_untaggable(r):
+    """True when every lost game of the series is on a map that is never read (scoring maps of harness/pool_split.json,
+    the sealed five and the verdict maps; same sets as ops/process_losses.py), so loss tags cannot exist by rule
+    (false alarm found 2026-11-25: b0ec4d7b vs Torsko lost only on inari, lofoten, andoya, gotland). Reads only the
+    map name and winner fields of the cached match info."""
+    import glob
+    try:
+        scored = set(json.load(open(p("harness", "pool_split.json")))["split"]["score"]) | UNTAGGABLE_EXTRA
+        f = glob.glob(p("ops", "cache", "match_info*", "*%s*" % r["match_id"]))
+        if not f:
+            return False
+        d = json.load(open(f[0]))
+        m = d["match"]
+        us = m["teamAId"] if r.get("our_seat") == "A" else m["teamBId"]
+        lost = [g.get("mapName") for g in d.get("games", []) if g.get("winnerId") not in (None, us)]
+        return bool(lost) and all(x in scored for x in lost)
+    except Exception:
+        return False
+
+
 def check_ladder():
     st = json.load(open(p("ops", "state.json"))) if os.path.isfile(p("ops", "state.json")) else {}
     since = st.get("expected_active_since")
@@ -155,6 +178,7 @@ def check_ladder():
     miss = [r for r in read_jsonl(p("ops", "results.jsonl"))
             if r.get("kind") == "ladder" and not r.get("won") and (since is None or r.get("completed_at", "") >= since)
             and r.get("match_id") not in tagged]
+    miss = [r for r in miss if not _all_losses_untaggable(r)]
     return ["ladder: %d lost ladder series without loss tags, e.g. %s vs %s" % (
         len(miss), miss[0]["match_id"][:8], miss[0]["opponent"]["team_name"])] if miss else []
 
