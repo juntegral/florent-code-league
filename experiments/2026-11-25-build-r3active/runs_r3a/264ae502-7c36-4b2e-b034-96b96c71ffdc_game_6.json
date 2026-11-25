@@ -1,0 +1,22 @@
+{
+ "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "B",
+ "arm": "base5",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6/opp $SCR/up/r3a maps/tjorn.map26 --seed 409716651 --tle 10 --json --replay $SCR/work/264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6/r3a.replay26",
+ "fidelity_first_divergence": 81,
+ "diff": [
+  "entities: server only [], local only [], changed [(151922223, ('builder_bot', '(15, 17)', '40', 'None', 'B'), ('builder_bot', '(14, 17)', '40', 'None', 'B')), (681650402, ('builder_bot', '(17, 11)', '40', 'None', 'B'), ('builder_bot', '(16, 11)', '40', 'None', 'B'))]",
+  "store differs"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 289,
+ "first_r3_change": 81,
+ "max_exec_us_ours": 1086,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

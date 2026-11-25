@@ -1,0 +1,129 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4",
+ "arm": "holdn",
+ "team": "Erebus",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1027715893,
+ "match": "ee861731-a01d-44f7-a78b-f724e9a5d10d",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/holdn maps/dovre.map26 --seed 1027715893 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 4,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.duel/guard/keep": 1
+ },
+ "dl": [
+  [
+   46,
+   46,
+   "c",
+   2,
+   [
+    28,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   50,
+   50,
+   "c",
+   2,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   56,
+   56,
+   "b1@2",
+   299041632,
+   [
+    27,
+    24
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   69,
+   69,
+   "b1@2",
+   299041632,
+   [
+    29,
+    27
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   165,
+   165,
+   "c",
+   2,
+   [
+    26,
+    23
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   176,
+   176,
+   "c",
+   2,
+   [
+    23,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   185,
+   185,
+   "b1@2",
+   299041632,
+   [
+    22,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/holdn_log maps/dovre.map26 --seed 1027715893 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 33975,
+ "sec": 24.2
+}
