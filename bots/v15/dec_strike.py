@@ -113,18 +113,24 @@ def hb_ti(cfg):
 
 def fold_heartbeat(b, r, ne):
     """strike.depart = fold alone, Builder.send_report: (sender field, stamp) of a heartbeat. ne: the enemy titanium
-    harvesters this builder's map memory knows. With none: the base heartbeat (sender = my number, stamp = the round), so
-    the store does not differ from the base store before a builder knows an enemy titanium harvester (build fix
-    2026-11-25 b1e3fix 2c). Else bit HB_EXT, the count in the stamp's bits 6-8, and HB_PEND when my current task's
-    harvester stands on titanium while its R_DONE is not out yet (core_unit.ti_installed counts it: R_DONE is sent after
-    the chain delivers, so a standing harvester with a chain still going was not counted; EMPEROR heimaey r175)."""
+    harvesters this builder's map memory knows. The extras (comms.HB_EXT, HB_PEND) are written only when this builder's own
+    view says the team is behind: ne is more than the titanium ores the board shows closed (map memory's ore kind, env 3: the
+    count the core's ti_done follows, an R_DONE closes the entry) plus my own standing harvester whose R_DONE is not out
+    yet. Otherwise the base heartbeat (sender = my number, stamp = the round), so the store does not differ from the base
+    store while no builder believes the fold could start (build fix 2026-11-25 b1e3fix 2c: the information crosses the store
+    only when the fold may need it). HB_PEND: that standing harvester (core_unit.ti_installed counts it: R_DONE is sent
+    after the chain delivers, so a harvester with a chain still going was not counted; EMPEROR heimaey r175)."""
     if ne <= 0:
         return b.num, r
-    sender = b.num | comms.HB_EXT
+    mem = b.mem
+    W = b.W
+    closed = sum(1 for (x, y) in b.board_closed if mem.env[y * W + x] == 3)
     t = b.task
-    if t is not None and t["O"] not in b.finished and b.mem.env[t["O"]] == 3 and \
-            b.mem.bkind[t["O"]] == K_HARV and b.mem.bteam[t["O"]] == 1:
-        sender |= comms.HB_PEND
+    pend = 1 if (t is not None and t["O"] not in b.finished and mem.env[t["O"]] == 3 and
+                 mem.bkind[t["O"]] == K_HARV and mem.bteam[t["O"]] == 1) else 0
+    if ne <= closed + pend:
+        return b.num, r
+    sender = b.num | comms.HB_EXT | (comms.HB_PEND if pend else 0)
     return sender, comms.pack_hb_stamp(r, ne)
 
 

@@ -250,8 +250,9 @@ def unpack_hb_eharv(stamp):
 # strike.depart = fold alone (build fix 2026-11-25 b1e3fix, docs/build-b1e3fix-2026-11-25.md 2): the heartbeat carries its
 # extras in the free high bits of the report's sender field (worker numbers are 0..6, 3 bits; pack_report keeps 6): bit 5
 # HB_EXT "the stamp's bits 6-8 hold the enemy titanium harvesters this builder knows (>= 1)", bit 4 HB_PEND "a harvester
-# of mine on titanium stands in my task and its R_DONE is not out yet". With no enemy titanium harvester known the
-# heartbeat is the base one (stamp = the round), so the store is the base store until a builder knows one.
+# of mine on titanium stands in my task and its R_DONE is not out yet". Both are written only when the builder's own view
+# says the team is behind (dec_strike.fold_heartbeat); otherwise the heartbeat is the base one (stamp = the round), so the
+# store is the base store while no builder believes the fold could start.
 HB_EXT = 32
 HB_PEND = 16
 
