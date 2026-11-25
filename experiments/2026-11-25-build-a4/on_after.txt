@@ -1,0 +1,36 @@
+$ python3 -I experiments/2026-11-25-hyp-build/on_report.py experiments/2026-11-25-build-a4/rows_on_after.jsonl --on id_sen.py --base id_bmark.py --dl turret.answer/offline experiments/2026-11-25-build-a4/rows_on_bmark.jsonl
+seat A early_sentinel.py    bank/b10_rot_30x20     fired  11 first_DL 71    first_div 77    OK win on=A base=B entities: server only [], local only [], changed [(588971080, ('builder_bot', '(4, 11)', '40', 'None', 'A'), ('builder_bot', '(3, 12)', '40', 'None', 
+seat A early_sentinel.py    bank/b26_my_22x22      fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A early_sentinel.py    dovre                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A early_sentinel.py    fano                   fired   5 first_DL 46    first_div None  OK win on=A base=A 
+seat A early_sentinel.py    hallands               fired   6 first_DL 53    first_div 53    OK win on=A base=A entities: server only [], local only [], changed [(906681840, ('builder_bot', '(6, 3)', '40', 'None', 'A'), ('builder_bot', '(7, 4)', '40', 'None', 'A
+seat A early_sentinel.py    heimaey                fired   2 first_DL 47    first_div None  OK win on=A base=A 
+seat A early_sentinel.py    senja                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A early_sentinel.py    tjorn                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A siege_drain.py       bank/b10_rot_30x20     fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat A siege_drain.py       bank/b26_my_22x22      fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A siege_drain.py       dovre                  fired   3 first_DL 288   first_div 301   OK win on=B base=B A.titanium 834 != 894; A.units 7 != 6; entities: server only [(810088473, ('spike', '(6, 1)', '40', 'None', 'A'))], local only [], changed [(370780532
+seat A siege_drain.py       fano                   fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat A siege_drain.py       hallands               fired   1 first_DL 158   first_div 158   OK win on=A base=A A.titanium 327 != 399; A.units 7 != 6; entities: server only [(501701482, ('gunner', '(4, 3)', '25', '4', 'A'))], local only [], changed [(451097066, 
+seat A siege_drain.py       heimaey                fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A siege_drain.py       senja                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat A siege_drain.py       tjorn                  fired   0 first_DL None  first_div None  OK win on=A base=A 
+seat B early_sentinel.py    bank/b10_rot_30x20     fired   3 first_DL 55    first_div 55    OK win on=B base=B entities: server only [], local only [], changed [(82106500, ('builder_bot', '(29, 9)', '40', 'None', 'B'), ('builder_bot', '(29, 11)', '40', 'None', 
+seat B early_sentinel.py    bank/b26_my_22x22      fired   9 first_DL 49    first_div 61    OK win on=B base=B B.titanium 147 != 203; B.units 8 != 7; B.core_hp 472 != 454; entities: server only [(91942681, ('gunner', '(10, 13)', '7', '2', 'B'))], local only [],
+seat B early_sentinel.py    dovre                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B early_sentinel.py    fano                   fired   1 first_DL 79    first_div 79    OK win on=B base=B B.titanium 125 != 188; B.units 8 != 7; entities: server only [(980449889, ('gunner', '(13, 9)', '25', '2', 'B'))], local only [], changed [(369189572,
+seat B early_sentinel.py    hallands               fired   5 first_DL 54    first_div 55    OK win on=B base=B entities: server only [], local only [], changed [(439589518, ('builder_bot', '(27, 26)', '40', 'None', 'B'), ('builder_bot', '(27, 28)', '40', 'None'
+seat B early_sentinel.py    heimaey                fired   1 first_DL 54    first_div None  OK win on=B base=B 
+seat B early_sentinel.py    senja                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B early_sentinel.py    tjorn                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       bank/b10_rot_30x20     fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       bank/b26_my_22x22      fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       dovre                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       fano                   fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       hallands               fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       heimaey                fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       senja                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+seat B siege_drain.py       tjorn                  fired   0 first_DL None  first_div None  OK win on=B base=B 
+
+games 32, fired in 11 (DL lines 47: {'stand': 28, 'spot': 18, 'focus': 1}); pairs 32: no divergence 24, OK 32, leaks 0, unpaired 0
+safety (ON games, --tle 10): failed runs 0, caught exceptions 0, timed-out turns 0, max unit turn 2277 us (siege_drain.py dovre seat B)

@@ -28,6 +28,7 @@ import comms
 import dec_strike
 import world_threat
 from mapmem import K_CONV, K_CORE, K_HARV
+from nav import walk_bfs
 from params import D8
 from run_dlog import dl
 
@@ -144,6 +145,108 @@ def walk_dist(b, pos, cap):
     return dist
 
 
+def _spots(b, ct, t, et, use_gunner, ti):
+    """The candidate spots (gunner tiles lined up on t, else spike tiles beside it when the stock pays) of target t:
+    [(tile, gunner direction or None, "g" | "s")]."""
+    mem = b.mem
+    spots = []
+    if use_gunner:
+        spots = [(g, dr, "g") for g, dr in gunner_spots(b, t, et)]
+    # only when the stock pays for it: a builder waiting here would starve the economy that pays for it
+    if not spots and et != EntityType.SPIKE and ti >= ct.get_spike_cost() + 20:
+        W = b.W
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                gx = t % W + dx
+                gy = t // W + dy
+                if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
+                    gi = gy * W + gx
+                    if mem.env[gi] not in (2, 5) and mem.bkind[gi] == 0 and gi not in mem.mines:
+                        spots.append((gi, None, "s"))
+    return spots
+
+
+def _pick(b, pos, spots, keep, lr, dist_box):
+    """The spot to walk to: the kept one (keep = b.def_target) while it is a candidate with a stand tile, else the nearest
+    by walking. lr: the enemy firing tiles the stand tiles must avoid (defense.sentinel_first's C5), or None. dist_box
+    holds the walking distances, computed at most once a turn. Returns (best (g, dr, kind, stand) or None, any_stand).
+    No state changes: the switch's decision log also calls it for the base's pick."""
+    mem = b.mem
+    best = None
+    if keep is not None:
+        for g, dr, kind in spots:
+            if g == keep[0] and kind == keep[2]:
+                stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
+                if lr is not None:
+                    stand = [v for v in stand if not world_threat.has(lr, v)]
+                if stand:
+                    best = (g, dr, kind, stand)
+    anystand = best is not None
+    if best is None:
+        if dist_box[0] is None:
+            dist_box[0] = walk_dist(b, pos, 400)
+        dist = dist_box[0]
+        bd = 0
+        for g, dr, kind in spots:
+            stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
+            if lr is not None:
+                stand = [v for v in stand if not world_threat.has(lr, v)]   # C5: the builder off the lines
+            if stand:
+                anystand = True
+            ds = [dist[v] for v in stand if dist.get(v) is not None]
+            if not ds:
+                continue
+            d = min(ds)
+            if best is None or d < bd:
+                best = (g, dr, kind, stand)
+                bd = d
+    return best, anystand
+
+
+def _walk_differs(b, ct, pos, g, mine, base):
+    """Same spot g, stand tiles mine (the switch's, a subset of base): does this turn's walk differ? Builder.go_inner
+    (builder.py) answers "here" on a goal tile; else it keeps its path while the key ("def", g) is the same, the path is
+    non-empty, younger than 8 steps and starts next to the builder (the goals are not read then: the same step); else it
+    plans walk_bfs(mem, here, goals, tmpb) again. Past the CPU soft budget it walks the simple way, not worked out here:
+    counted as differing (the log errs towards marking a turn). No state changes."""
+    mem = b.mem
+    i = pos.y * b.W + pos.x
+    if (i in mine) != (i in base):
+        return True
+    if i in mine:
+        return False
+    path = b.path
+    if b.path_key == ("def", g) and path and b.path_age < 8 and mem.dir_between(i, path[0]) >= 0:
+        return False
+    if ct.get_cpu_time_elapsed() > b.cfg["cpu"]["soft_us"]:
+        return True
+    r = ct.get_current_round()
+    tmp = set(k for k, v in b.tmpb.items() if v > r) if b.tmpb else set()
+    return walk_bfs(mem, i, set(mine), tmp) != walk_bfs(mem, i, set(base), tmp)
+
+
+def _sf_changed(b, pos, t, best, t0, use_gunner, ti, ct, keep, dist_box):
+    """defense.sentinel_first's decision log (A4 build fix, docs/build-a4-2026-11-25.md): what the switch changed in this
+    turn's choice against what the base (the switch off: nearest threat t0, every spot and stand tile) would pick from the
+    same state. Returns None when the choices are the same (or neither side has a spot to walk to), else "focus" (another
+    target), "spot" (same target, another gunner/spike tile or kind, or only one side has one) or "stand" (same spot,
+    another set of stand tiles and this turn's walk differs: _walk_differs)."""
+    bt, bet = t0
+    bsp = _spots(b, ct, bt, bet, use_gunner, ti)
+    bbest = _pick(b, pos, bsp, keep, None, dist_box)[0] if bsp else None
+    if best is None and bbest is None:
+        return None                 # neither answers a threat this turn
+    if bt != t:
+        return "focus"
+    if best is None or bbest is None:
+        return "spot"
+    if best[0] != bbest[0] or best[2] != bbest[2]:
+        return "spot"
+    if set(best[3]) != set(bbest[3]) and _walk_differs(b, ct, pos, best[0], best[3], bbest[3]):
+        return "stand"
+    return None
+
+
 def _why(b, k, t, th=None):
     """Diagnosis 1 counter (see the module docstring). No decision reads it. th: the threat tiles of this turn (logged)."""
     s = b.stats
@@ -178,14 +281,13 @@ def defend(b, ct, r):
         return False
     th.sort(key=lambda z: abs(z[0] % b.W - pos.x) + abs(z[0] // b.W - pos.y))
     sf = None
-    sf_why = None
+    t0 = th[0]
     if dc["sentinel_first"]:
         # defense.sentinel_first (A4 + C5): the sentinel that shoots my core is answered first (focus: every home builder
         # picks the same target, I4 H5), and the answer stands off its line
         sf = core_sentinel(b, ct, th)
         if sf is not None and th[0][0] != sf[0]:
             th = [z for z in th if z[0] == sf[0]] + [z for z in th if z[0] != sf[0]]
-            sf_why = "focus"
     t, et = th[0]
     # gunners count against max_gunners only while they are lined up on a live threat (da-4 "retire_gunner")
     live = set(t for t, e in allth)
@@ -197,33 +299,31 @@ def defend(b, ct, r):
     ti = ct.get_global_resources()
     use_gunner = mode == "gunner" and ngun < dc["max_gunners"] and ammo >= dc["ammo_reserve"] \
         and ti >= ct.get_gunner_cost()
-    spots = []
-    if use_gunner:
-        spots = [(g, dr, "g") for g, dr in gunner_spots(b, t, et)]
-    # only when the stock pays for it: a builder waiting here would starve the economy that pays for it
-    if not spots and et != EntityType.SPIKE and ti >= ct.get_spike_cost() + 20:
-        W = b.W
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                gx = t % W + dx
-                gy = t // W + dy
-                if (dx or dy) and 0 <= gx < W and 0 <= gy < b.H:
-                    gi = gy * W + gx
-                    if mem.env[gi] not in (2, 5) and mem.bkind[gi] == 0 and gi not in mem.mines:
-                        spots.append((gi, None, "s"))
+    spots = _spots(b, ct, t, et, use_gunner, ti)
+    lr = None
     if sf is not None and t == sf[0]:
         # C5: a sentinel shot damages only the tile it targets and its line goes through walls and buildings (R-SEN-01,
         # R-SEN-03), so a gunner or spike off every known enemy firing line (world_threat line_reach) is not shot from
         # there; a spot on a line, or with no stand tile off the lines, is left out
         lr = sf[1].line_reach
-        keep_sp = [z for z in spots if not world_threat.has(lr, z[0]) and
-                   any(b.standable(v) and v not in mem.mines and not world_threat.has(lr, v) for v, dd in mem.nbrs(z[0]))]
-        if len(keep_sp) != len(spots):
-            sf_why = sf_why or "offline"
-        spots = keep_sp
-        if sf_why is not None and getattr(b, "sf_logged", None) != (t, sf_why):
-            b.sf_logged = (t, sf_why)
-            dl(b.cfg, ct, "turret.answer", "offline", sf_why, (t % b.W, t // b.W), b)
+        spots = [z for z in spots if not world_threat.has(lr, z[0]) and
+                 any(b.standable(v) and v not in mem.mines and not world_threat.has(lr, v) for v, dd in mem.nbrs(z[0]))]
+    # keep the spot chosen earlier while it is still a candidate (no switching back and forth)
+    keep = getattr(b, "def_target", None)
+    dist_box = [None]
+    best, anystand = _pick(b, pos, spots, keep, lr, dist_box) if spots else (None, False)
+    sf_chg = None
+    if sf is not None:
+        # the decision log only when the switch changed the choice (target, spot or stand tiles) against the base's pick
+        # from the same state (docs/decisions.md 2026-11-25: the old line also marked turns it left unchanged)
+        sf_chg = _sf_changed(b, pos, t, best, t0, use_gunner, ti, ct, keep, dist_box)
+        if sf_chg is None:
+            b.sf_logged = None
+        else:
+            cur = (t, best[0] if best is not None else None, sf_chg)
+            if getattr(b, "sf_logged", None) != cur:
+                b.sf_logged = cur
+                dl(b.cfg, ct, "turret.answer", "offline", sf_chg, (t % b.W, t // b.W), b)
     if b.logon and r % 20 == 0:
         b.ev("defend th=%s ngun=%d ammo=%d ti=%d spots=%d" % ([(z[0] % b.W, z[0] // b.W) for z in th], ngun, ammo, ti, len(spots)))
     if not spots:
@@ -234,34 +334,6 @@ def defend(b, ct, r):
         else:
             _why(b, "nospot", t, th)
         return False
-    # keep the spot chosen earlier while it is still a candidate (no switching back and forth)
-    keep = getattr(b, "def_target", None)
-    best = None
-    if keep is not None:
-        for g, dr, kind in spots:
-            if g == keep[0] and kind == keep[2]:
-                stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
-                if sf is not None and t == sf[0]:
-                    stand = [v for v in stand if not world_threat.has(sf[1].line_reach, v)]
-                if stand:
-                    best = (g, dr, kind, stand)
-    anystand = best is not None
-    if best is None:
-        dist = walk_dist(b, pos, 400)
-        bd = 0
-        for g, dr, kind in spots:
-            stand = list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines)))
-            if sf is not None and t == sf[0]:
-                stand = [v for v in stand if not world_threat.has(sf[1].line_reach, v)]   # C5: the builder off the lines
-            if stand:
-                anystand = True
-            ds = [dist[v] for v in stand if dist.get(v) is not None]
-            if not ds:
-                continue
-            d = min(ds)
-            if best is None or d < bd:
-                best = (g, dr, kind, stand)
-                bd = d
     if best is None:
         _why(b, "unreach" if anystand else "nostand", t, th)
         b.def_target = None
@@ -291,8 +363,8 @@ def defend(b, ct, r):
             b.did = True
             b.ev("gunner at (%d,%d) on (%d,%d)" % (P.x, P.y, t % b.W, t // b.W))
             _why(b, "built", t)
-            if sf is not None and t == sf[0] and getattr(b, "sf_logged", (None,))[0] == t:
-                dl(b.cfg, ct, "turret.answer", "offline", "gunner", (P.x, P.y), b)     # built where the switch moved it
+            if sf_chg in ("focus", "spot"):
+                dl(b.cfg, ct, "turret.answer", "offline", "gunner", (P.x, P.y), b)     # the base would not build this
         else:
             _why(b, "cannot", t)
     else:
@@ -303,8 +375,8 @@ def defend(b, ct, r):
             b.did = True
             b.ev("spike at (%d,%d) on (%d,%d)" % (P.x, P.y, t % b.W, t // b.W))
             _why(b, "built", t)
-            if sf is not None and t == sf[0] and getattr(b, "sf_logged", (None,))[0] == t:
-                dl(b.cfg, ct, "turret.answer", "offline", "spike", (P.x, P.y), b)     # built where the switch moved it
+            if sf_chg in ("focus", "spot"):
+                dl(b.cfg, ct, "turret.answer", "offline", "spike", (P.x, P.y), b)     # the base would not build this
         else:
             _why(b, "cannot", t)
     return True
