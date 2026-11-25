@@ -1,0 +1,20 @@
+$ python3 -I experiments/2026-11-25-hyp-build/threat_check.py $S/d3/v15/id_tchk.py $S/tc bots/_probe/spike_harvester.py,bots/_probe/spike_raider.py,bots/_probe/siege_drain.py senja,fano,dovre,hallands,tjorn,heimaey
+bots/_probe/spike_harvester.py       senja                  exit=0 builder_turns_checked=455 mismatches=0 caught_errors=0
+bots/_probe/spike_harvester.py       fano                   exit=0 builder_turns_checked=390 mismatches=0 caught_errors=0
+bots/_probe/spike_harvester.py       dovre                  exit=0 builder_turns_checked=3859 mismatches=0 caught_errors=0
+bots/_probe/spike_harvester.py       hallands               exit=0 builder_turns_checked=1100 mismatches=0 caught_errors=0
+bots/_probe/spike_harvester.py       tjorn                  exit=0 builder_turns_checked=390 mismatches=0 caught_errors=0
+bots/_probe/spike_harvester.py       heimaey                exit=0 builder_turns_checked=790 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          senja                  exit=0 builder_turns_checked=455 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          fano                   exit=0 builder_turns_checked=3037 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          dovre                  exit=0 builder_turns_checked=3942 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          hallands               exit=0 builder_turns_checked=3990 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          tjorn                  exit=0 builder_turns_checked=773 mismatches=0 caught_errors=0
+bots/_probe/spike_raider.py          heimaey                exit=0 builder_turns_checked=2020 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           senja                  exit=0 builder_turns_checked=455 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           fano                   exit=0 builder_turns_checked=4941 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           dovre                  exit=0 builder_turns_checked=3990 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           hallands               exit=0 builder_turns_checked=4832 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           tjorn                  exit=0 builder_turns_checked=3990 mismatches=0 caught_errors=0
+bots/_probe/siege_drain.py           heimaey                exit=0 builder_turns_checked=437 mismatches=0 caught_errors=0
+games 18  builder turns checked 39846  mismatches 0  failures 0

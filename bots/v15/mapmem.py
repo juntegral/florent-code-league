@@ -56,6 +56,8 @@ class MapMem:
         self.eturrets = {}        # tile -> (EntityType, Direction) of an enemy turret seen there
         self.danger = None        # list of extra path cost per tile, or None when no enemy turret is known
         self.danger_dirty = False
+        self.tver = 0             # world_threat: +1 whenever eturrets changes (the map is recomputed only then)
+        self.threat = None        # world_threat.Threat of this memory (world_threat.threat)
         self.blocked = set()      # c3.narrow: tiles in reach of a known enemy spike (empty on economy maps or when off)
         self.blocked_on = False   # set by the builder on combat maps with c3.narrow
         self.blocked_age = 60
@@ -186,6 +188,7 @@ class MapMem:
         if i in self.eturrets:
             del self.eturrets[i]
             self.danger_dirty = True
+            self.tver += 1
         self.bid[i] = 0
         self.bkind[i] = 0
         self.bteam[i] = 0
@@ -255,6 +258,7 @@ class MapMem:
                         dr = ct.get_direction(b)
                     self.eturrets[p.y * W + p.x] = (et, dr)
                     self.danger_dirty = True
+                    self.tver += 1
                     self.new_eturrets.append((p.x, p.y, et))
         if (self.blocked_on or self.reach_on) and self.eturrets:
             r = ct.get_current_round()

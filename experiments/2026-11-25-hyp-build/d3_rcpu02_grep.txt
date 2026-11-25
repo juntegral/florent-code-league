@@ -1,0 +1,1 @@
+$ sh -c grep -nE '^\s*(finally\s*:|except\s*:|except\s+(\(.*)?BaseException)' /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/hyp/d3/v15/*.py; test $? -eq 1

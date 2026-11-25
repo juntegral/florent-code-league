@@ -12,6 +12,7 @@ import eco_sched
 import eco_script
 import dec_line
 import world_home
+import world_threat
 from run_dlog import dl
 import mines
 import spikes
@@ -182,6 +183,7 @@ class Builder:
                 if ti not in self.mem.eturrets:
                     self.mem.eturrets[ti] = (EntityType.SENTINEL, None)
                     self.mem.danger_dirty = True
+                    self.mem.tver += 1
                 self.core_seen[ti] = r0
         # turrets known only from the core expire when the core stops reporting them
         for ti in [t for t, rr in self.core_seen.items() if r0 - rr > 30]:
@@ -189,6 +191,7 @@ class Builder:
             if ti in self.mem.eturrets and self.mem.bkind[ti] == 0:
                 del self.mem.eturrets[ti]
                 self.mem.danger_dirty = True
+                self.mem.tver += 1
         self.eload_b = comms.unpack_loads(ct.read_store(comms.S_LOADS))
         if self.eidx is None and self.head[2]:
             self.eidx = {}
@@ -1224,6 +1227,7 @@ class Builder:
             dc = self.cfg["defense"]
             self.mem.rebuild_danger(ct, dc["spike_cost"], dc["turret_line_cost"])
             self.path = None
+        world_threat.check(self, ct)      # debug.threat_check only (diagnosis); returns at once when off
         self.lost_now = self.mem.lost
         if self.mem.lost:
             if self.logon:

@@ -56,7 +56,7 @@ CFG_LAYOUT = (
     ("explore", ("grid",)),
     ("cpu", ("soft_us",)),
     ("rng", ("ties", "seed", "yield")),
-    ("debug", ("report", "log", "defx", "mark", "placebo_from")),
+    ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense", "replace")),
     ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard")),
     ("ring", ("hold", "hold2", "corners")),
@@ -388,6 +388,18 @@ _g("world_econ")
 #   왜: a conveyor moves one stack (10) a round and a harvester gives 2.5 a round (10 every 4 rounds, doc:1219):
 #   10 / 2.5 = 4 (config.py comment). 출처: doc:1219 (R-HAR-02). 상태: default (a rule count).
 _p("econ.line_cap", 4.0, DEFAULT)
+
+# =====================================================================================================================
+# world_threat: where the enemy turrets a unit knows can hit (world_threat.threat; hypotheses 2026-11-25 D3)
+# =====================================================================================================================
+_g("world_threat")
+
+# debug.threat_check — diagnosis only: every builder turn compares world_threat's masks with MapMem's own counts
+#   (rebuild_reach's 8-neighbour set, rebuild_danger's tiles) and counts mismatches in the report lines.
+#   왜: the shared map must give the tiles the old per-module counts give (D3: "행동은 바꾸지 않는다", judged by identity
+#   and by this check). 출처: docs/hypotheses-2026-11-25.md D3; R-SPK-01, R-TUR-02. 상태: default (diagnosis only;
+#   never on in an upload entry).
+_p("debug.threat_check", False, DEFAULT)
 
 # =====================================================================================================================
 # dec_posture: the round-0 map class (core_unit.posture_class, builder.posture_on)

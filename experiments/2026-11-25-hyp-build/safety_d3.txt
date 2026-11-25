@@ -1,0 +1,5 @@
+$ python3 -I experiments/2026-11-25-v15-step45/safety_sum.py experiments/2026-11-25-hyp-build/rows_id_base.jsonl experiments/2026-11-25-hyp-build/rows_id_d3.jsonl
+id_base.py           games  48  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 10376
+id_off.py            games  48  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 2356
+id_tchk.py           games  48  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 1714
+TOTAL games 144  exit!=0 0  traceback 0  stdout_err 0  caught 0  tle_turns 0  max_unit_turn_us 10376 (id_base.py seat B vs main.py dovre)
