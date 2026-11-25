@@ -1,0 +1,12 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/lever3_select.py
+ladder snapshot: 20261125T182322Z-ladder.json top_n: 10
+skipped: {'not_top10_pair': 1487, 'verdict_map': 653, 'holdout': 119}
+selected: {'a': 994, 'b': 473}
+cmd: python3 -I experiments/2026-11-26-lever-count/lever3.py
+games selected: 1467 errors: 0
+
+real	4m49.025s
+user	8m49.441s
+sys	0m5.130s
+cmd: python3 -I experiments/2026-11-26-lever-count/lever3_tables.py (writes lever3_tables_body.md, merged into lever3.md with the limits section)
+ok
