@@ -1,0 +1,88 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+ "arm": "holdn",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "A",
+ "seed": 2075025228,
+ "match": "a5638776-a0d6-4c95-ae3c-d187431be2f1",
+ "cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up9/holdn /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3/opp maps/fano.map26 --seed 2075025228 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3/local.replay26",
+ "fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 113
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 113
+  },
+  "rounds_server": 113,
+  "rounds_local": 113
+ },
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 4
+ },
+ "dl": [
+  [
+   48,
+   48,
+   "c",
+   1,
+   [
+    7,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   58,
+   58,
+   "c",
+   1,
+   [
+    5,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   60,
+   60,
+   "c",
+   1,
+   [
+    6,
+    3
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   68,
+   68,
+   "c",
+   1,
+   [
+    2,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "log_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/up/holdn_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3/opp maps/fano.map26 --seed 2075025228 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9mat/a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3/armlog.replay26",
+ "log_exit": 0,
+ "log_fidelity_first_divergence": null,
+ "log_err_bytes": 9902,
+ "sec": 9.9
+}

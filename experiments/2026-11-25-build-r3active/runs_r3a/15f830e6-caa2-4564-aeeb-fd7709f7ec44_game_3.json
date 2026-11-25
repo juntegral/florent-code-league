@@ -1,0 +1,23 @@
+{
+ "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "A",
+ "arm": "base5",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/up/r3a $SCR/work/15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3/opp maps/fano.map26 --seed 856081111 --tle 10 --json --replay $SCR/work/15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3/r3a.replay26",
+ "fidelity_first_divergence": 53,
+ "diff": [
+  "A.titanium 216 != 266",
+  "A.units 6 != 5",
+  "entities: server only [(529359728, ('gunner', '(7, 4)', '25', '1', 'A'))], local only [], changed []"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 84,
+ "first_r3_change": 53,
+ "max_exec_us_ours": 1000,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

@@ -10,7 +10,7 @@ import common9 as common
 import branch
 sys.argv = [sys.argv[0]]
 # reuse pairdiff's helpers without running its main(): exec the module source up to "def main"
-src = open(os.path.join(common.HERE, "pairdiff.py")).read().split("\ndef main():")[0]
+src = open(os.path.join(common.HERE8, "pairdiff.py")).read().split("\ndef main():")[0]
 ns = {"__name__": "pairdiff_lib"}
 exec(compile(src, "pairdiff.py", "exec"), ns)
 compare = ns["compare"]

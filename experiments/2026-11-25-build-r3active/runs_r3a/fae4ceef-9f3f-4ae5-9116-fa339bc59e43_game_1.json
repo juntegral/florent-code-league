@@ -1,0 +1,23 @@
+{
+ "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "arm": "base5",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_1/opp $SCR/up/r3a maps/senja.map26 --seed 1841702678 --tle 10 --json --replay $SCR/work/fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_1/r3a.replay26",
+ "fidelity_first_divergence": 37,
+ "diff": [
+  "B.titanium 102 != 109",
+  "B.buildings 17 != 16",
+  "entities: server only [(834102392, ('conveyor', '(21, 24)', '20', '1', 'B'))], local only [], changed [(70209001, ('builder_bot', '(18, 20)', '40', 'None', 'B'), ('builder_bot', '(17, 20)', '40', 'None', 'B'))]"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 50,
+ "first_r3_change": 37,
+ "max_exec_us_ours": 1193,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

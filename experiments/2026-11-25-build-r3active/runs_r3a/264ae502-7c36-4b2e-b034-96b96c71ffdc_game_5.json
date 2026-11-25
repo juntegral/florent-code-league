@@ -1,0 +1,21 @@
+{
+ "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_5",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "B",
+ "arm": "base5",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/264ae502-7c36-4b2e-b034-96b96c71ffdc_game_5/opp $SCR/up/r3a maps/hallands.map26 --seed 706806437 --tle 10 --json --replay $SCR/work/264ae502-7c36-4b2e-b034-96b96c71ffdc_game_5/r3a.replay26",
+ "fidelity_first_divergence": 51,
+ "diff": [
+  "entities: server only [], local only [], changed [(812123912, ('builder_bot', '(24, 27)', '40', 'None', 'B'), ('builder_bot', '(24, 26)', '28', 'None', 'B')), (43962410, ('conveyor', '(24, 26)', '8', '5', 'B'), ('conveyor', '(24, 26)', '20', '5', 'B'))]"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 94,
+ "first_r3_change": 51,
+ "max_exec_us_ours": 1632,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

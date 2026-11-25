@@ -1,0 +1,22 @@
+{
+ "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "arm": "base5",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/03038e51-fabe-46ad-9421-b3b07e015b30_game_6/opp $SCR/up/r3a maps/tjorn.map26 --seed 1344833148 --tle 10 --json --replay $SCR/work/03038e51-fabe-46ad-9421-b3b07e015b30_game_6/r3a.replay26",
+ "fidelity_first_divergence": 58,
+ "diff": [
+  "entities: server only [], local only [], changed [(350812739, ('builder_bot', '(20, 12)', '40', 'None', 'B'), ('builder_bot', '(19, 12)', '40', 'None', 'B')), (118479071, ('builder_bot', '(17, 11)', '40', 'None', 'B'), ('builder_bot', '(16, 11)', '40', 'None', 'B'))]",
+  "store differs"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 68,
+ "first_r3_change": 58,
+ "max_exec_us_ours": 912,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

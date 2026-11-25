@@ -9,6 +9,8 @@ import common as c8  # noqa: E402  (chdir ROOT, sys.path ops/tools)
 from common import *  # noqa: F401,F403,E402
 import challenge, holdout  # noqa: E402
 
+HERE8 = os.path.join(os.path.dirname(HERE), "2026-11-25-arg8-material")
+HERE = os.path.dirname(os.path.abspath(__file__))   # after the star import (arg8 common also defines HERE)
 SCRATCH = os.path.dirname(c8.SCR)
 UP9 = os.path.join(SCRATCH, "up9")
 WORK9 = os.path.join(SCRATCH, "arg9mat")
