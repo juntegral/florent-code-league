@@ -1,4 +1,18 @@
-"""The sentinel salvo (docs/strategy-v2.md da-6), core side: when to leave, who goes, when to place, when to fire.
+"""dec_strike: the sentinel salvo (docs/strategy-v2.md da-6), both sides, in one module (docs/architecture-v15.md 12 item
+3, F1; v14 strike.py and squad.py). Core side (StrikeCtl.step, called from CoreUnit.turn): when to leave, who goes,
+when to place, when to fire. Builder side (Squad.turn, called from Builder.turn for squad builders): walk to the rally
+ring, then build sentinels on the firing tiles. It is the only reader of the strike.*, gate.* and salvo.* settings
+(params.py group dec_strike). The other modules reach it only through the questions below (depart_stock_ok,
+salvo_need_ti, spend_ok, funded, gate_ti, pay_ok, claim_reserve_on, reads_eharv, holds_fire; StrikeCtl.home_keep,
+spawn_held, keeps_reporters, wants_hp_hist) and the declared store fields (S_SQUAD bits 0-18, the S_HEAD phase, the
+heartbeat stamp's enemy-harvester count with gate.ahead: comms.py).
+
+The departure gate's stock test is a method slot (strike.depart, DEPART below):
+  threshold  the v14 rule: the stock (ammo // 2 + Voltium) is at least strike.depart_volt.
+A formula method (say the stock at which the salvo's expected damage pays for the economy it leaves) is one more
+function registered with @depart("<name>") taking (cfg, ct, stock, core); core is None when a builder asks (spend_ok,
+dec_claim.duel_pay_wait), so such a method must answer from what a builder knows too, or the builder questions keep the
+threshold. The other gates (gate.*) and the squad rules do not change with it.
 
 Rule facts relied on (rules/register.jsonl): a Sentinel hits only the tile it targets (R-SEN-01) and can_fire is True on
 an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot only tiles that hold an enemy entity
@@ -6,13 +20,74 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 (R-TUR-02); the core converts ammo at most once per turn, 2 ammo per Voltium (R-AMMO-01, doc:1713)."""
 import sys
 
+from fcode import EntityType, Position
+
 import comms
 from run_dlog import dl
 import world_home
-from world_econ import need_ti  # noqa: F401 (moved to world_econ in v15 step 3; strike.need_ti is still read)
+from world_econ import need_ti
+
+from params import BUILDER_SCALE_TI, D8, HARV_OUT  # noqa: E402 (params.py world_rules)
+
+NAME = "strike"
+DEPART = {}                 # departure stock method name -> function(cfg, ct, stock, core) -> bool
+BASE = "threshold"
 
 
-from params import BUILDER_SCALE_TI, HARV_OUT  # noqa: E402 (params.py world_rules)
+def depart(name):
+    def reg(f):
+        DEPART[name] = f
+        return f
+    return reg
+
+
+@depart("threshold")
+def depart_threshold(cfg, ct, stock, core):
+    """v14: the stock (in Voltium: ammo // 2 + Voltium) has reached strike.depart_volt."""
+    return stock >= cfg["strike"]["depart_volt"]
+
+
+# ---- questions the other modules ask (architecture 12 F1)
+def depart_stock_ok(cfg, ct, stock, core=None):
+    """The departure gate's stock test (the bound method strike.depart): True when the stock is enough to leave.
+    Asked by the PREP gate, raid.dry (core_unit.raid_step), spend_ok and dec_claim.duel_pay_wait."""
+    return DEPART[cfg["strike"]["depart"]](cfg, ct, stock, core)
+
+
+def salvo_need_ti(cfg, ct):
+    """The titanium the salvo's first sentinels need at today's prices (world_econ.need_ti with strike.guns). Asked by
+    spike.forward (spikes.py) and spend_ok."""
+    return need_ti(ct, cfg["strike"]["guns"])
+
+
+def spend_ok(b, ct, cost):
+    """A spike or a pre-emption conveyor is paid only if the salvo's titanium stays covered once the stock has reached
+    the departure gate (the rule of spikes.forward: need_ti). v14 linedef._pay_ok (v15 step 3: world_econ.spend_ok);
+    asked by dec_line (duel spike, ring conveyor) and defend.defend_v (turret.verify)."""
+    ti = ct.get_global_resources()
+    if ti < cost:
+        return False
+    stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
+    if depart_stock_ok(b.cfg, ct, stock):
+        return ti - cost >= salvo_need_ti(b.cfg, ct)
+    return True
+
+
+def reads_eharv(cfg):
+    """gate.ahead reads the enemy harvesters each builder knows: its heartbeat stamp carries the count (comms
+    pack_hb_stamp; builder.send_report writes it, core_unit.process_reports reads it)."""
+    return bool(cfg["gate"]["ahead"])
+
+
+def holds_fire(cfg):
+    """Sentinels hold fire until the S_SQUAD fire bit (strike.hold_fire; turret.sentinel_turn)."""
+    return bool(cfg["strike"]["hold_fire"])
+
+
+def claim_reserve_on(core, ct):
+    """salvo.reserve holds new claims to the value rule now (dec_claim's assignment): the switch, and the salvo funded
+    and not fired (funded)."""
+    return ct is not None and core.cfg["salvo"]["reserve"] and funded(core, ct)
 
 
 def funded(core, ct):
@@ -81,6 +156,35 @@ class StrikeCtl:
     def need_ti(self, ct):
         return need_ti(ct, self.sc["guns"])
 
+    # ---- questions the core asks (architecture 12 F1)
+    def home_keep(self, core):
+        """Builders that stay home while the squad is away (target_builders): strike.home_keep, with gate.reserve the
+        healers the hit tiles need (world_home.g_of) if that is more."""
+        keep = self.sc["home_keep"]
+        if core.hs.on and self.cfg["gate"]["reserve"]:
+            keep = max(keep, core.hs.g_need)    # gate.reserve: the healers the hit tiles need (world_home.g_of)
+        return keep
+
+    def spawn_held(self, core, ct):
+        """salvo.reserve (5.2 as amended in section 13): a builder pays nothing back in titanium, so while the salvo is
+        funded it is spawned only when the PLACE gate stays covered after it, need_ti raised by its own scale rise
+        (26.4). Not held while fewer than home_keep builders are home (review O5: da-5 keeps two home). True: hold the
+        spawn this round (counted in rsv_spawn_held)."""
+        if self.cfg["salvo"]["reserve"] and funded(core, ct) and \
+                core.n_alive(ct) - self.away() >= self.sc["home_keep"]:
+            if ct.get_global_resources() - ct.get_builder_bot_cost() < gate_ti(core, ct, BUILDER_SCALE_TI):
+                core.stats["rsv_spawn_held"] = core.stats.get("rsv_spawn_held", 0) + 1
+                return True
+        return False
+
+    def keeps_reporters(self):
+        """gate.reserve2 (docs/selection-argument-2.md 5.4): HomeState keeps every reporter of a remote tile."""
+        return bool(self.cfg["gate"]["reserve2"])
+
+    def wants_hp_hist(self):
+        """gate.clock reads my core's HP over the last alarm_hold rounds (core_unit.clock_rho)."""
+        return bool(self.cfg["gate"]["clock"])
+
     def travel(self, core):
         """[model] rounds for the squad to walk to the rally ring: Manhattan distance between the cores less the ring."""
         e = core.mem.enemy_guess((core.cx, core.cy))
@@ -102,7 +206,7 @@ class StrikeCtl:
         if self.phase == comms.PH_PREP:
             if r < self.next_try:
                 return
-            if stock < sc["depart_volt"]:
+            if not depart_stock_ok(self.cfg, ct, stock, core):
                 return
             if self.cfg["gate"]["ahead"]:
                 # v14 gate.ahead (docs/selection-argument-7.md 13.2 O11, I7 H6): leave only while my economy is ahead
@@ -302,3 +406,206 @@ class StrikeCtl:
         for n in self.squad:
             mask |= 1 << (n & 7)
         return comms.pack_squad(mask, self.fire, self.sc["guns"], self.total_built(), len(self.arrived))
+
+
+# ===================================================================================================== builder side
+# v14 squad.py: the sentinel salvo, builder side (docs/strategy-v2.md da-6): walk to the rally ring, then build
+# sentinels 3-5 tiles (Chebyshev) from the enemy core block, out of reach of spikes beside the core (a spike reaches its
+# 8 neighbours only, R-SPK-01, so a home spike on the core's ring reaches 2 tiles from the block), each facing a core
+# tile on its line (5 tiles straight, 4 diagonal: R-TUR-02). Sentinels hold fire until the core's S_SQUAD fire bit
+# (turret.py).
+def cheb_block(x, y, ex, ey):
+    """Chebyshev distance from (x, y) to the 2x2 block whose top-left is (ex, ey)."""
+    dx = max(ex - x, 0, x - (ex + 1))
+    dy = max(ey - y, 0, y - (ey + 1))
+    return max(dx, dy)
+
+
+def spike_near(mem, i):
+    W = mem.W
+    x = i % W
+    y = i // W
+    for (t, (et, dr)) in mem.eturrets.items():
+        if et == EntityType.SPIKE and abs(t % W - x) <= 1 and abs(t // W - y) <= 1:
+            return True
+    return False
+
+
+class Squad:
+    def __init__(self, b):
+        self.b = b
+        self.arrived_sent = False
+        self.built = 0
+        self.spots = None
+        self.spots_key = None
+        self.spots_r = -100
+        self.target = None
+        self.fails = 0
+        self.bad = set()
+
+    def enemy(self):
+        b = self.b
+        mem = b.mem
+        if mem.enemy_core is not None:
+            return mem.enemy_core
+        return mem.enemy_guess(b.core_xy())
+
+    def rally_goals(self, e):
+        b = self.b
+        mem = b.mem
+        W = b.W
+        rd = b.cfg["strike"]["rally_dist"]
+        goals = set()
+        for y in range(max(0, e[1] - rd), min(b.H, e[1] + 2 + rd)):
+            for x in range(max(0, e[0] - rd), min(W, e[0] + 2 + rd)):
+                c = cheb_block(x, y, e[0], e[1])
+                if rd - 1 <= c <= rd:
+                    i = y * W + x
+                    if b.standable(i) and i not in mem.mines and (mem.danger is None or mem.danger[i] == 0):
+                        goals.add(i)
+        return b.narrow(goals)
+
+    def compute_spots(self, e):
+        b = self.b
+        mem = b.mem
+        W = b.W
+        H = b.H
+        sc = b.cfg["strike"]
+        lo = sc["ring_min"]
+        hi = sc["ring_max"]
+        core = set((e[0] + a, e[1] + c) for a in (0, 1) for c in (0, 1))
+        out = []
+        for y in range(max(0, e[1] - hi), min(H, e[1] + 2 + hi)):
+            for x in range(max(0, e[0] - hi), min(W, e[0] + 2 + hi)):
+                d = cheb_block(x, y, e[0], e[1])
+                if d < lo or d > hi:
+                    continue
+                i = y * W + x
+                if mem.env[i] in (2, 5) or mem.bkind[i] != 0 or i in mem.mines or i in self.bad:
+                    continue
+                if sc["avoid_spike"] and spike_near(mem, i):
+                    continue
+                face = None
+                for dx, dy, dr in D8:
+                    reach = 5 if (dx == 0 or dy == 0) else 4
+                    for k in range(1, reach + 1):
+                        if (x + k * dx, y + k * dy) in core:
+                            face = dr
+                            break
+                    if face is not None:
+                        break
+                if face is None:
+                    continue
+                stand = [v for v, dd in mem.nbrs(i) if b.standable(v) and v not in mem.mines]
+                if not stand:
+                    continue
+                out.append((i, face, d))
+        return out
+
+    def turn(self, ct, r, phase, sq):
+        """Returns True when the turn was used."""
+        b = self.b
+        mem = b.mem
+        e = self.enemy()
+        if e is None:
+            return False
+        pos = ct.get_position()
+        me = pos.y * b.W + pos.x
+        if phase == comms.PH_GO:
+            goals = self.rally_goals(e)
+            if me in goals or cheb_block(pos.x, pos.y, e[0], e[1]) <= b.cfg["strike"]["rally_dist"]:
+                if not self.arrived_sent:
+                    self.arrived_sent = True
+                    b.queue.append({"typ": comms.R_SQUAD, "x": 1, "y": 0, "sent": 0})
+                    b.ev("go arrived at (%d,%d) cheb=%d" % (pos.x, pos.y, cheb_block(pos.x, pos.y, e[0], e[1])))
+                return True
+            if not goals:
+                b.ev("go nogoals e=(%d,%d)" % e)          # diagnosis 1 (5.5): the turn falls to the home actions
+                return False
+            res = b.go(ct, goals, ("rally", e))
+            b.ev("go res=%s at (%d,%d) cheb=%d e=(%d,%d)" % (res, pos.x, pos.y, cheb_block(pos.x, pos.y, e[0], e[1]),
+                                                             e[0], e[1]))
+            return res != "nopath"
+        # placing and firing: build my share of sentinels, then more if the salvo is short and titanium allows
+        sc = b.cfg["strike"]
+        share = (sc["guns"] + max(1, bin(sq["mask"]).count("1")) - 1) // max(1, bin(sq["mask"]).count("1"))
+        want = self.built < share or (sc["reinforce"] and sq["built"] < sc["guns"] and self.built < share + 2)
+        if not want:
+            return self.guard(ct, e)
+        if self.spots is None or self.spots_key != e or r - self.spots_r >= 10:
+            if ct.get_cpu_time_elapsed() > b.cfg["cpu"]["soft_us"] // 2:
+                return True
+            self.spots = self.compute_spots(e)
+            self.spots_key = e
+            self.spots_r = r
+            self.target = None
+        if self.target is not None:
+            i, face, d = self.target
+            if mem.bkind[i] != 0 or i in mem.mines:
+                self.target = None
+        if self.target is None:
+            best = None
+            bd = 0
+            for (i, face, d) in self.spots:
+                if mem.bkind[i] != 0:
+                    continue
+                dist = abs(i % b.W - pos.x) + abs(i // b.W - pos.y) - d    # near me, then far from the core
+                if best is None or dist < bd:
+                    best = (i, face, d)
+                    bd = dist
+            self.target = best
+            self.fails = 0
+        if self.target is None:
+            return self.guard(ct, e)
+        i, face, d = self.target
+        stand = b.narrow(set(v for v, dd in mem.nbrs(i) if b.standable(v) and v not in mem.mines))
+        if not stand:
+            self.bad.add(i)
+            self.target = None
+            return True
+        res = b.go(ct, stand, ("spot", i))
+        if res == "nopath":
+            self.bad.add(i)
+            self.target = None
+            return True
+        if res != "here":
+            return True
+        P = Position(i % b.W, i // b.W)
+        if ct.get_global_resources() < ct.get_sentinel_cost():
+            return True
+        if ct.can_build_sentinel(P, face):
+            ct.build_sentinel(P, face)
+            mem.set_building(i, -1, 6, 1, 0)
+            mem.myturrets[i] = EntityType.SENTINEL
+            self.built += 1
+            b.did = True
+            b.queue.append({"typ": comms.R_SQUAD, "x": 2, "y": self.built, "sent": 0})
+            b.ev("sentinel at (%d,%d) facing %s" % (P.x, P.y, face))
+            self.target = None
+        else:
+            self.fails += 1
+            if self.fails >= 3:
+                self.bad.add(i)
+                self.target = None
+        return True
+
+    def guard(self, ct, e):
+        """Stay beside my sentinels; heal_adjacent (builder turn) mends them."""
+        b = self.b
+        mem = b.mem
+        mine = [t for t, et in mem.myturrets.items() if et == EntityType.SENTINEL
+                and cheb_block(t % b.W, t // b.W, e[0], e[1]) <= b.cfg["strike"]["ring_max"] + 1]
+        if not mine:
+            return False
+        goals = set()
+        for t in mine:
+            for v, dd in mem.nbrs(t):
+                if b.standable(v) and v not in mem.mines:
+                    goals.add(v)
+        goals = b.narrow(goals)
+        pos = ct.get_position()
+        me = pos.y * b.W + pos.x
+        if me in goals or not goals:
+            return True
+        b.go(ct, goals, ("sguard",))
+        return True

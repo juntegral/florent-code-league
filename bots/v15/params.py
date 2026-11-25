@@ -42,7 +42,7 @@ CFG_LAYOUT = (
     ("mines", ("detect", "clear", "lay_home", "lay_lane")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
-                "reburst_shots")),
+                "reburst_shots", "depart")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost")),
     ("sweep", ("on", "min_ti")),
@@ -453,7 +453,8 @@ _p("ring.hold2", False, SWITCH)
 _p("ring.corners", False, SWITCH)
 
 # =====================================================================================================================
-# dec_strike: the sentinel salvo, core side: when to leave, who goes, when to place and fire (strike.StrikeCtl)
+# dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally
+# and firing tiles of the squad builders (Squad)
 # =====================================================================================================================
 _g("dec_strike")
 
@@ -472,6 +473,13 @@ _p("strike.guns", 6, UNDECIDED)
 #   왜: docs/strategy-v2.md 다-5 (arrival with fire_volt by the travel model). 출처: docs/selection-argument-7.md:106.
 #   상태: undecided.
 _p("strike.depart_volt", 60, UNDECIDED)
+# strike.depart — the departure gate's stock test (dec_strike.DEPART): threshold = the stock (ammo // 2 + Voltium) is at
+#   least strike.depart_volt (v14). The slot for a formula method (the stock from a model of what the salvo returns
+#   against what leaving costs the economy); the builders' questions (spend_ok, duel_pay_wait) ask the same method.
+#   왜: the decision has a method slot so that a new rule is one function in dec_strike (architecture 4.1, 12 item 3).
+#   출처: bots/v14/strike.py PREP (`stock < depart_volt`), as v15 dec_strike.depart_threshold. 상태: default (the only
+#   built method; any other is a switch until judged).
+_p("strike.depart", "threshold", DEFAULT)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.
 _p("strike.fire_volt", 140, UNDECIDED)
@@ -530,10 +538,7 @@ _p("salvo.first4", False, SWITCH)
 #   behaviour scene did not appear). Read by assign and spawn too (review F1, F18). 상태: switch (off).
 _p("salvo.reserve", False, SWITCH)
 
-# =====================================================================================================================
-# dec_squad: the rally and firing tiles (squad.Squad)
-# =====================================================================================================================
-_g("dec_squad")
+# -- the rally and firing tiles (builder side, v14 squad.Squad)
 
 # strike.ring_min — nearest Chebyshev distance of a firing tile from the enemy core block.
 #   왜: within 2 a home spike on the core's ring reaches the tile (R-SPK-01; docs/strategy-v2.md 다-6).
@@ -549,14 +554,16 @@ _p("strike.avoid_spike", True, DEFAULT)
 #   왜: docs/strategy-v2.md 다-6 item 1 (7 tiles). 출처: same (design). 상태: undecided.
 _p("strike.rally_dist", 7, UNDECIDED)
 
+# strike.hold_fire — sentinels hold fire until the core's S_SQUAD fire bit.
+#   (Asked by turret.sentinel_turn through dec_strike.holds_fire.)
+#   왜: docs/strategy-v2.md 다-6 item 4 (start together, leave no time to heal). 출처: same. 상태: default.
+_p("strike.hold_fire", True, DEFAULT)
+
 # =====================================================================================================================
 # dec_turret_fire: turret turns (turret.spike_turn, gunner_turn, hold_ok, sentinel_turn)
 # =====================================================================================================================
 _g("dec_turret_fire")
 
-# strike.hold_fire — sentinels hold fire until the core's S_SQUAD fire bit.
-#   왜: docs/strategy-v2.md 다-6 item 4 (start together, leave no time to heal). 출처: same. 상태: default.
-_p("strike.hold_fire", True, DEFAULT)
 # turret.hold — a gunner stops on a target whose HP did not drop over two shots (resumes after the gun clock or a drop).
 #   왜: rule count P4 (no card). 출처: docs/selection-argument-3.md 5.2, 7; server verdict docs/decisions.md 2026-11-22
 #   05:xx (SHIP default); 16:5x (fired in 4 games only, no material, kept). 상태: default.

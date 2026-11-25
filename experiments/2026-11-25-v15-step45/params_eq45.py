@@ -47,13 +47,15 @@ if kind == "v14":
 else:
     out["__SHIP3__"] = {"cfg": params.as_cfg(), "n_keys": len(params.P), "n_const": len(params.CONST)}
 V15 = kind == "v15"
-CONSTS = {"answer": "MAX_HP GUN_DMG SPIKE_DMG SPIKE_RELOAD MAX_SPIKES HEALERS_NO_GUN D4",
-          ("world_home" if V15 else "homestate"): "HEAL_HP HIT_DMG FLOW_WINDOW CORE_VIS_R2 STACK LINE",
-          ("dec_line" if V15 else "linedef"): "LINEK STORE_LAG",
-          "spikes": "CHAIN", "squad": "D8", ("dec_strike" if V15 and os.path.exists(d + "/dec_strike.py") else "strike"): "BUILDER_SCALE_TI HARV_OUT", "turret": "PRIO"}
+HAS_STRIKE = V15 and os.path.exists(d + "/dec_strike.py")
+# (module the constant is read from, its v14 name)
+CONSTS = [("answer", "answer", "MAX_HP GUN_DMG SPIKE_DMG SPIKE_RELOAD MAX_SPIKES HEALERS_NO_GUN D4"),
+          ("world_home" if V15 else "homestate", "homestate", "HEAL_HP HIT_DMG FLOW_WINDOW CORE_VIS_R2 STACK LINE"),
+          ("dec_line" if V15 else "linedef", "linedef", "LINEK STORE_LAG"),
+          ("spikes", "spikes", "CHAIN"), ("dec_strike" if HAS_STRIKE else "squad", "squad", "D8"),
+          ("dec_strike" if HAS_STRIKE else "strike", "strike", "BUILDER_SCALE_TI HARV_OUT"), ("turret", "turret", "PRIO")]
 import importlib
-REN = {"world_home": "homestate", "dec_line": "linedef", "dec_strike": "strike"}
-out["__CONST__"] = {REN.get(m, m) + "." + n: repr(getattr(importlib.import_module(m), n)) for m, ns_ in CONSTS.items()
+out["__CONST__"] = {v14 + "." + n: repr(getattr(importlib.import_module(m), n)) for m, v14, ns_ in CONSTS
                     for n in ns_.split()}
 import itertools
 ex = {}

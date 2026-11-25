@@ -6,6 +6,7 @@ from fcode import EntityType, Position
 
 import answer
 import comms
+import dec_strike
 from run_dlog import dl
 
 from params import PRIO  # noqa: E402 (params.py world_rules)
@@ -113,7 +114,7 @@ def hold_ok(ct, st, t, et, cfg=None):
 
 def sentinel_turn(ct, st, cfg):
     sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
-    if cfg["strike"]["hold_fire"] and not sq["fire"]:
+    if dec_strike.holds_fire(cfg) and not sq["fire"]:
         return
     if ct.get_global_ammo() < 10:
         return

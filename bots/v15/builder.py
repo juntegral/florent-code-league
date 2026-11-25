@@ -6,6 +6,7 @@ from fcode import EntityType, Position
 
 import comms
 import dec_claim
+import dec_strike
 import defend
 import eco_sched
 import eco_script
@@ -14,7 +15,7 @@ import world_home
 from run_dlog import dl
 import mines
 import spikes
-from squad import Squad
+from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_SPLIT, MapMem)
 from nav import walk_bfs
@@ -109,7 +110,7 @@ class Builder:
         self.raid_g = None        # raid.keep: my raid spike I guard
         # v14 (docs/selection-argument-7.md 5.2-5.3 as amended in 13.2 O3, O11): posture.split / gate.ahead
         self.split = bool(cfg["posture"]["split"])
-        self.ahead_on = bool(cfg["gate"]["ahead"])
+        self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: my heartbeat carries the enemy harvesters
         self.near = None          # posture.split: 1 near, 0 far (the core's round-0 class), None until the core wrote it
 
     def ev(self, msg):

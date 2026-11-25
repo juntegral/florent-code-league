@@ -8,10 +8,10 @@ home_clear (spike.home_clear): a spike of mine beside an enemy spike or a found 
 touches my chains. Against a spike the two trade 12 every 4 rounds; the builder stays on a tile out of the enemy spike's
 reach beside my spike and heals it, so mine outlasts it (+16 HP per 4 rounds against -12).
 forward (spike.forward): a spike beside enemy chain tiles, on the empty tile that touches the most of them (each takes 12
-every 4 rounds while no enemy bot stands on it), paid only when the salvo's titanium stays covered (strike.need_ti)."""
+every 4 rounds while no enemy bot stands on it), paid only when the salvo's titanium stays covered (dec_strike.salvo_need_ti)."""
 from fcode import EntityType, Position
 
-import strike
+import dec_strike
 from mapmem import K_HARV
 
 from params import CHAIN  # noqa: E402 (params.py world_rules)
@@ -173,7 +173,7 @@ def forward(b, ct, r):
     if getattr(b, "fw_n", 0) >= sc["forward_per_builder"] or r < getattr(b, "fw_next", 0):
         return False
     cost = ct.get_spike_cost()
-    if ct.get_global_resources() < cost + max(sc["reserve"], strike.need_ti(ct, b.cfg["strike"]["guns"])):
+    if ct.get_global_resources() < cost + max(sc["reserve"], dec_strike.salvo_need_ti(b.cfg, ct)):
         return False        # the salvo's titanium first (strike.py need_ti)
     mem = b.mem
     W = b.W

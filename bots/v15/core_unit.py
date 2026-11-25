@@ -9,7 +9,7 @@ import dec_claim
 import eco_sched
 import eco_script
 import dec_line
-import strike
+import dec_strike
 import world_home
 from run_dlog import dl
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
@@ -71,8 +71,9 @@ class CoreUnit:
         P = max(1, (max(1, self.n_max) + 1) // 2)
         self.dead_after = 4 * P + 6
         self.r = 0
-        self.strike = strike.StrikeCtl(cfg, self.eco)
-        self.hs = world_home.HomeState(self, cfg)     # v10 home.sense (off: inert, = v4d): the facts
+        self.strike = dec_strike.StrikeCtl(cfg, self.eco)
+        # v10 home.sense (off: inert, = v4d): the facts; gate.reserve2 (dec_strike) asks it to keep every reporter
+        self.hs = world_home.HomeState(self, cfg, keep_reporters=self.strike.keeps_reporters())
         self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.rep_streak = 0
@@ -100,7 +101,7 @@ class CoreUnit:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
         self.near = None          # posture.split: 1 near, 0 far, fixed at round 0 (posture_class)
-        self.ahead_on = bool(cfg["gate"]["ahead"])
+        self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: the heartbeats carry enemy harvesters
         self.script = None
         self.sched = None
         self.sched_on = False
@@ -242,7 +243,7 @@ class CoreUnit:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
         self.last_hp = hp
-        if self.cfg["gate"]["clock"] or self.cfg["raid"]["dry"]:
+        if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"]:
             self.hp_hist.append(hp)
             if len(self.hp_hist) > dc["alarm_hold"] + 1:
                 self.hp_hist.pop(0)
@@ -419,7 +420,7 @@ class CoreUnit:
                                         # b+9: R-SPK-05) and no delivery is on its way (argument 6, 13.2 O6)
         elif self.strike.phase != comms.PH_PREP:
             why = "phase"
-        elif stock >= self.cfg["strike"]["depart_volt"]:
+        elif dec_strike.depart_stock_ok(self.cfg, ct, stock, self):
             why = "stock"
         elif self.clock_rho() > 0:
             why = "hit"                 # net HP loss over alarm_hold (13.2 O12), not the hurt bit
@@ -502,9 +503,7 @@ class CoreUnit:
         p = self.hs.pin_now if (pin and self.cfg["home"]["replace"]) else 0
         a = self.strike.away()
         if a:
-            keep = self.cfg["strike"]["home_keep"]
-            if self.hs.on and self.cfg["gate"]["reserve"]:
-                keep = max(keep, self.hs.g_need)    # gate.reserve: the healers the hit tiles need (world_home.g_of)
+            keep = self.strike.home_keep(self)      # strike.home_keep, gate.reserve's healers (dec_strike)
             return min(self.n_max, max(self.n_open, a + keep) + p)   # da-5: two stay home
         return min(self.n_max, self.n_open + p)
 
@@ -520,14 +519,8 @@ class CoreUnit:
             return False
         if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
             return False
-        if self.cfg["salvo"]["reserve"] and strike.funded(self, ct) and \
-                self.n_alive(ct) - self.strike.away() >= self.cfg["strike"]["home_keep"]:
-            # salvo.reserve (5.2 as amended in section 13): a builder pays nothing back in titanium, so while the salvo is
-            # funded it is spawned only when the PLACE gate stays covered after it, need_ti raised by its own scale rise
-            # (26.4). Not held while fewer than home_keep builders are home (review O5: da-5 keeps two home)
-            if ct.get_global_resources() - ct.get_builder_bot_cost() < strike.gate_ti(self, ct, strike.BUILDER_SCALE_TI):
-                self.stats["rsv_spawn_held"] = self.stats.get("rsv_spawn_held", 0) + 1
-                return False
+        if self.strike.spawn_held(self, ct):
+            return False            # salvo.reserve (dec_strike): the PLACE gate would not stay covered after it
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:
             return False

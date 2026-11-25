@@ -25,9 +25,9 @@ from fcode import EntityType, Position
 
 import answer
 import comms
-import world_econ
+import dec_strike
 from mapmem import K_CONV, K_CORE, K_HARV
-from squad import D8
+from params import D8
 
 
 def threats(b):
@@ -410,7 +410,7 @@ def defend_v(b, ct, r, dc, mode, pos):
       - gunner spots with no reachable stand fall back to spike spots (5.5: "설 자리 없음 -> 다음 칸");
       - a spike spot holding a visible enemy builder is not a spot (added after the scene games, _enemy_bot_on).
     Value rules are v11's (gunner: ammo >= ammo_reserve, max_gunners, its cost; spike: Ti >= spike cost + 20), and for a
-    spike only turret.verify opens also world_econ.spend_ok, v14 linedef._pay_ok (13.2 G3)."""
+    spike only turret.verify opens also dec_strike.spend_ok, v14 linedef._pay_ok (13.2 G3)."""
     mem = b.mem
     W = b.W
     if not hasattr(b, "ans"):
@@ -458,7 +458,7 @@ def defend_v(b, ct, r, dc, mode, pos):
         # salvo's titanium stays); a target v11 itself would answer keeps v11's rule (Ti >= spike cost + 20)
         vopen = bool(beside) or covered(mem, t)
         if et != EntityType.SPIKE and spike_paid and len(beside) < answer.MAX_SPIKES and \
-                (not vopen or world_econ.spend_ok(b, ct, ct.get_spike_cost())):
+                (not vopen or dec_strike.spend_ok(b, ct, ct.get_spike_cost())):
             for dx in (-1, 0, 1):
                 for dy in (-1, 0, 1):
                     gx = t % W + dx
@@ -546,7 +546,7 @@ def defend_v(b, ct, r, dc, mode, pos):
             b.def_v = None
             return False
         vopen = live_n >= 1 or bool(_spikes_beside(mem, t)) or covered(mem, t)
-        if vopen and not world_econ.spend_ok(b, ct, ct.get_spike_cost()):
+        if vopen and not dec_strike.spend_ok(b, ct, ct.get_spike_cost()):
             _why(b, "unpaid", t, open_)          # 13.2 G3, checked again at the build
             return False
         if ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P):

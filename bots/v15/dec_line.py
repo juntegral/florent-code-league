@@ -31,7 +31,7 @@ the core counts it). What to do is read on the spot from the tile, not from the 
   duel (line.duel)       an enemy spike touching my line or ring: my spike on a free tile beside it, the builder on a tile
                          out of the enemy spike's reach beside mine, healing it, until the enemy spike is gone (spike vs
                          spike: 12 every 4 rounds each, R-SPK-01, and my +HEAL_HP a round, R-HEAL-01). Paid only when the
-                         salvo's titanium stays covered once the stock has reached the departure gate (world_econ.need_ti,
+                         salvo's titanium stays covered once the stock has reached the departure gate (dec_strike.salvo_need_ti,
                          the rule spike.forward already uses: spikes.py).
   ring (ring.hold)       after the first enemy barrier on my ring or the first entrance conveyor lost: conveyors pointing
                          into the core on the free entrance tiles (no building goes on an occupied tile, R-BLD-04;
@@ -45,8 +45,8 @@ import answer
 from run_dlog import dl
 import comms
 import dec_claim
+import dec_strike
 import spikes
-import world_econ
 import world_home
 from mapmem import DIRS, K_CONV, K_HARV, K_SPLIT
 
@@ -131,11 +131,11 @@ def _friends_beside(b, ct, t):
 
 
 def _duel_pay(b, ct):
-    """A duel spike's titanium (line.duel2 / line.duel3 / ring.corners): the salvo's rule (world_econ.spend_ok), then
+    """A duel spike's titanium (line.duel2 / line.duel3 / ring.corners): the salvo's rule (dec_strike.spend_ok), then
     v13 chain.duel_pay (dec_claim.duel_pay_wait: below the departure stock a duel spike does not take the titanium of
     the next harvester either)."""
     cost = ct.get_spike_cost()
-    if not world_econ.spend_ok(b, ct, cost):
+    if not dec_strike.spend_ok(b, ct, cost):
         return False
     if dec_claim.duel_pay_wait(b, ct, cost):
         _st(b)["ld_duel_pay_wait"] = _st(b).get("ld_duel_pay_wait", 0) + 1
@@ -499,7 +499,7 @@ def ring(b, ct, r, adj, entr):
     d = world_home.into_core_dir(P.x, P.y, c[0], c[1])
     if not adj:
         return _walk(b, ct, r, t, ("ldg", t))
-    if not world_econ.spend_ok(b, ct, ct.get_conveyor_cost()):
+    if not dec_strike.spend_ok(b, ct, ct.get_conveyor_cost()):
         release(b, r, "ring unpaid")       # not a refusal: the core names a builder again once it is paid for
         return False
     if not ct.can_act():

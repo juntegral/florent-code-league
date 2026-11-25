@@ -29,7 +29,7 @@ Builder side (b = the Builder):
 import sys
 
 import comms
-import strike
+import dec_strike
 from mapmem import K_CONV, K_HARV, K_CORE
 from nav import chain_bfs
 from run_dlog import dl
@@ -389,9 +389,9 @@ def ore_ok(c, ct, e, spent):
         return True, 0
     m = c.entr_dist(e["x"], e["y"])
     # C = harvester + m conveyors at today's prices; their scale rise adds 132 (0.05 + 0.01 m) to need_ti,
-    # 132 = 1.1 * 4 * 30 (strike.need_ti), +5% a harvester, +1% a conveyor (doc:1334)
+    # 132 = 1.1 * 4 * 30 (dec_strike.need_ti), +5% a harvester, +1% a conveyor (doc:1334)
     cost = ct.get_harvester_cost() + m * ct.get_conveyor_cost()
-    return strike.pay_ok(c, ct, cost, 132.0 * (0.05 + 0.01 * m), m, True, spent), cost
+    return dec_strike.pay_ok(c, ct, cost, 132.0 * (0.05 + 0.01 * m), m, True, spent), cost
 
 
 def assign(c, r, ct=None):
@@ -451,7 +451,7 @@ def assign_greedy(c, ct, r, free, opens, claimed):
     """v14's assignment (core_unit.assign): ores in board order, each to the free worker whose last ore is nearest."""
     # salvo.reserve (docs/selection-argument-2.md 5.2): while the salvo is funded and not fired, a new claim passes the
     # value rule; claims already given run to the end (a half-built chain is worth something only when finished)
-    rsv = ct is not None and c.cfg["salvo"]["reserve"] and strike.funded(c, ct)
+    rsv = dec_strike.claim_reserve_on(c, ct)
     spent = 0
     for e in opens:
         if not free:
@@ -559,7 +559,8 @@ def duel_pay_wait(b, ct, cost):
     if not b.cp.duel_pay:
         return False
     stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
-    return stock < b.cfg["strike"]["depart_volt"] and ct.get_global_resources() < cost + ct.get_harvester_cost()
+    return not dec_strike.depart_stock_ok(b.cfg, ct, stock) and \
+        ct.get_global_resources() < cost + ct.get_harvester_cost()
 
 
 def avoid_active(b, O, r):

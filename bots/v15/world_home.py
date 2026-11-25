@@ -86,7 +86,7 @@ def my_spikes(hs):
 
 
 class HomeState:
-    def __init__(self, core, cfg):
+    def __init__(self, core, cfg, keep_reporters=False):
         self.on = sense_on(cfg) and not core.eco
         self.cx = core.cx
         self.cy = core.cy
@@ -124,7 +124,7 @@ class HomeState:
                       "remote": 0, "max_us": 0}
         # v11 (docs/selection-argument-2.md): gate.reserve2 keeps every reporter of a remote tile (5.4); home.replace reads
         # the pinned responders (5.3); diagnosis 2 counts why an alert got nobody (debug lines only, 5.5)
-        self.r2 = bool(cfg["gate"]["reserve2"])
+        self.r2 = bool(keep_reporters)   # dec_strike StrikeCtl.keeps_reporters (gate.reserve2), given by the core
         self.remote_all = {}     # gate.reserve2: (x, y) -> {sender: round of its last hit report}
         self.r = 0
         self.pin_now = 0         # home.replace: pinned responders this round (core_unit.turn)
