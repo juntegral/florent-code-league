@@ -73,6 +73,27 @@ EDITS = {
          "    kind, dr = ld[\"was\"]\n    if not ct.can_act():\n        b.ev('RB noact')\n        return True\n"),
     ],
     "dec_claim.py": [
+        # assign: why an open ore is not given this round (no free worker, a claimed ore within Manhattan 2, salvo reserve)
+        ("    if not free:\n        return\n    opens = [e for e in c.ores.values() if e[\"state\"] == comms.ST_OPEN]\n",
+         "    if c.cfg[\"debug\"][\"log\"]:\n"
+         "        _op = sorted((e[\"x\"], e[\"y\"]) for e in c.ores.values() if e[\"state\"] == comms.ST_OPEN)\n"
+         "        if _op:\n"
+         "            print('RDASG r=%d free=%s busy=%s pen=%s opens=%s' % (r, free, sorted(busy), sorted(w for w, v in c.penalty.items() if v > r), _op), file=sys.stderr)\n"
+         "    if not free:\n        return\n    opens = [e for e in c.ores.values() if e[\"state\"] == comms.ST_OPEN]\n"),
+        ("        if any(abs(e[\"x\"] - cx) + abs(e[\"y\"] - cy) <= 2 for cx, cy in claimed) and e.get(\"contest\") != 1:\n            continue\n",
+         "        if any(abs(e[\"x\"] - cx) + abs(e[\"y\"] - cy) <= 2 for cx, cy in claimed) and e.get(\"contest\") != 1:\n"
+         "            if c.cfg[\"debug\"][\"log\"]:\n"
+         "                print('RDASG r=%d near (%d,%d)' % (r, e[\"x\"], e[\"y\"]), file=sys.stderr)\n"
+         "            continue\n"),
+        ("                c.stats[\"rsv_ore_held\"] = c.stats.get(\"rsv_ore_held\", 0) + 1\n                continue\n",
+         "                c.stats[\"rsv_ore_held\"] = c.stats.get(\"rsv_ore_held\", 0) + 1\n"
+         "                if c.cfg[\"debug\"][\"log\"]:\n"
+         "                    print('RDASG r=%d rsv (%d,%d)' % (r, e[\"x\"], e[\"y\"]), file=sys.stderr)\n"
+         "                continue\n"),
+        ("        free.remove(best)\n        give(c, e, best, r, claimed)\n",
+         "        free.remove(best)\n        give(c, e, best, r, claimed)\n"
+         "        if c.cfg[\"debug\"][\"log\"]:\n"
+         "            print('RDASG r=%d give (%d,%d) to %d' % (r, e[\"x\"], e[\"y\"], best), file=sys.stderr)\n"),
         # pick_task: a claim of mine on the board that I skip because I finished that ore before
         ("            if i in b.finished:\n                continue\n            t = b.task\n            if t is not None and t[\"O\"] == i:\n",
          "            if i in b.finished:\n                b.ev('PT skip finished (%d,%d)' % (x, y))\n                continue\n"
@@ -121,7 +142,7 @@ def main():
         open(p, "w").write(s)
         print("%s: %d edits" % (fn, len(eds)))
     # imports used by the added lines
-    for fn, imp in (("builder.py", "EntityType"), ("core_unit.py", "sys")):
+    for fn, imp in (("builder.py", "EntityType"), ("core_unit.py", "sys"), ("dec_claim.py", "sys")):
         s = open(os.path.join(DST, fn)).read()
         print(fn, imp, "imported" if ("import sys" in s if imp == "sys" else "EntityType" in s.split("class ")[0]) else "MISSING")
 
