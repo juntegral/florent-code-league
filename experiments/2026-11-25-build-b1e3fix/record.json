@@ -1,0 +1,75 @@
+{
+ "date": "2026-11-25",
+ "code_commit_content": "bots/v15 as of commit b317e8e (content = b2890c8)",
+ "upload_hashes": {
+  "base": "20ef9ca965315cb0",
+  "ring": "5dbbc76bc8fae894",
+  "fold": "bc367cf430e13d21",
+  "relay": "c672eb1c96d27b01"
+ },
+ "upload_hash_up9_holdn": "e70c7c4e0b7d9ec2",
+ "files": 27,
+ "identity_off_vs_v20_48pairs": {
+  "same": 48,
+  "bad_runs": 0,
+  "timed_out_turns": 0
+ },
+ "base20_on_35_holdn_server_games": {
+  "identical": 35,
+  "of": 35
+ },
+ "ring": {
+  "fires_new": 5,
+  "fires_old": 7,
+  "dovre_fire_r1": "5/5",
+  "dovre_ring_complete_le_r7": "5/5",
+  "late_fires": 0,
+  "nofire_games_identical_to_base20_except_store": "30/30"
+ },
+ "fold": {
+  "games": 35,
+  "folded_games": 15,
+  "starts": 22,
+  "ends": 13,
+  "start_misfire": 0,
+  "duration_misfire": 0,
+  "old": {
+   "folded_games": 16,
+   "starts": 22,
+   "duration_misfire": 4
+  },
+  "entity_split_before_first_start": 0
+ },
+ "count_err_rounds": {
+  "under": 495,
+  "over": 6634,
+  "exact": 4710
+ },
+ "params_lint_violations": 0,
+ "upload_lint": {
+  "base": 0,
+  "ring": 0,
+  "fold": 0,
+  "relay": 0
+ },
+ "tests": {
+  "loop_tests": "95 OK",
+  "tools_replay": "6 files OK"
+ },
+ "cpu_max_us": {
+  "ring35": 8421,
+  "ring35_rerun_alone": [
+   2399,
+   2057
+  ],
+  "fold35": 3245,
+  "foldbase35": 5112,
+  "ringbase35": 2410,
+  "holdn35": 4009,
+  "id_base20": 2761,
+  "id_ring20": 4056,
+  "id_fold20": 5049,
+  "id_relay20": 4973,
+  "id_v20_ref": 16704
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "gid": "bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1643355508,
+ "match": "bf74da79-3c0a-4d3d-957f-94ca424613e1",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base maps/tjorn.map26 --seed 1643355508 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6/local.replay26",
+ "local_first_divergence": 21,
+ "local_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 769
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 195
+  },
+  769,
+  195
+ ],
+ "dl": [
+  [
+   15,
+   15,
+   "c",
+   2,
+   [
+    14,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   18,
+   18,
+   "b0@1",
+   84277170,
+   [
+    13,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   27,
+   27,
+   "c",
+   2,
+   [
+    13,
+    14
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b1@2",
+   816270067,
+   [
+    14,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   76,
+   76,
+   "b1@2",
+   816270067,
+   [
+    9,
+    16
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   166,
+   166,
+   "c",
+   2,
+   [
+    13,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base_log maps/tjorn.map26 --seed 1643355508 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/bf74da79-3c0a-4d3d-957f-94ca424613e1_game_6/armlog.replay26",
+ "armlog_first_divergence": 21,
+ "armlog_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 769
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 195
+  },
+  769,
+  195
+ ],
+ "sec": 10.9
+}

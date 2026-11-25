@@ -1,0 +1,121 @@
+{
+ "gid": "848bfd7b-e558-495a-8ddd-e01106632c04_game_7",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1654586043,
+ "match": "848bfd7b-e558-495a-8ddd-e01106632c04",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/opp maps/heimaey.map26 --seed 1654586043 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/local.replay26",
+ "local_first_divergence": 250,
+ "local_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 550
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 300
+  },
+  550,
+  300
+ ],
+ "dl": [
+  [
+   27,
+   27,
+   "c",
+   1,
+   [
+    8,
+    1
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b0@1",
+   673384799,
+   [
+    9,
+    0
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   246,
+   246,
+   "b2@3",
+   646027153,
+   [
+    13,
+    3
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   249,
+   249,
+   "b5@135",
+   524598967,
+   [
+    10,
+    2
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   255,
+   255,
+   "b2@3",
+   646027153,
+   [
+    11,
+    1
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   256,
+   256,
+   "b5@135",
+   524598967,
+   [
+    12,
+    2
+   ],
+   "line.heal",
+   "harvester_hold",
+   "keep"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/opp maps/heimaey.map26 --seed 1654586043 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/848bfd7b-e558-495a-8ddd-e01106632c04_game_7/armlog.replay26",
+ "armlog_first_divergence": 250,
+ "armlog_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 550
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 300
+  },
+  550,
+  300
+ ],
+ "sec": 10.9
+}

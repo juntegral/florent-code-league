@@ -1,0 +1,95 @@
+{
+ "gid": "94841153-bba6-4a9d-b0e7-49f0f21c165d_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1103515340,
+ "match": "94841153-bba6-4a9d-b0e7-49f0f21c165d",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/94841153-bba6-4a9d-b0e7-49f0f21c165d_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base maps/fano.map26 --seed 1103515340 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/94841153-bba6-4a9d-b0e7-49f0f21c165d_game_3/local.replay26",
+ "local_first_divergence": 18,
+ "local_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 80
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 76
+  },
+  80,
+  76
+ ],
+ "dl": [
+  [
+   33,
+   33,
+   "c",
+   2,
+   [
+    7,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b1@2",
+   192157252,
+   [
+    8,
+    8
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   33,
+   33,
+   "b3@4",
+   303974336,
+   [
+    8,
+    8
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   34,
+   34,
+   "b1@2",
+   192157252,
+   [
+    7,
+    7
+   ],
+   "line.heal",
+   "harvester_hold",
+   "keep"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/94841153-bba6-4a9d-b0e7-49f0f21c165d_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base_log maps/fano.map26 --seed 1103515340 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/94841153-bba6-4a9d-b0e7-49f0f21c165d_game_3/armlog.replay26",
+ "armlog_first_divergence": 18,
+ "armlog_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 80
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 76
+  },
+  80,
+  76
+ ],
+ "sec": 4.4
+}

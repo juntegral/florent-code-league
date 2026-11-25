@@ -1,0 +1,121 @@
+{
+ "gid": "e050b21d-db49-4c1f-9586-7baa2bc71e13_game_4",
+ "team": "Erebus",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 672725874,
+ "match": "e050b21d-db49-4c1f-9586-7baa2bc71e13",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base maps/dovre.map26 --seed 672725874 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_4/local.replay26",
+ "local_first_divergence": 2,
+ "local_result": [
+  {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 248
+  },
+  1000,
+  248
+ ],
+ "dl": [
+  [
+   46,
+   46,
+   "c",
+   2,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   49,
+   49,
+   "c",
+   2,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   56,
+   56,
+   "c",
+   2,
+   [
+    30,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   74,
+   74,
+   "b0@1",
+   808410720,
+   [
+    24,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   135,
+   135,
+   "c",
+   2,
+   [
+    23,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   150,
+   150,
+   "b3@4",
+   745266272,
+   [
+    22,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base_log maps/dovre.map26 --seed 672725874 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/ringbase/e050b21d-db49-4c1f-9586-7baa2bc71e13_game_4/armlog.replay26",
+ "armlog_first_divergence": 2,
+ "armlog_result": [
+  {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 248
+  },
+  1000,
+  248
+ ],
+ "sec": 8.1
+}

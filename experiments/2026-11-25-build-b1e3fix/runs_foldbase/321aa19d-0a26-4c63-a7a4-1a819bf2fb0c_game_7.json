@@ -1,0 +1,69 @@
+{
+ "gid": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1863824481,
+ "match": "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c",
+ "local_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/opp maps/heimaey.map26 --seed 1863824481 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/local.replay26",
+ "local_first_divergence": 64,
+ "local_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  280,
+  280
+ ],
+ "dl": [
+  [
+   24,
+   24,
+   "c",
+   1,
+   [
+    4,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   26,
+   26,
+   "b1@2",
+   646522356,
+   [
+    5,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "armlog_cmd": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/opp maps/heimaey.map26 --seed 1863824481 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/b1e3fix/foldbase/321aa19d-0a26-4c63-a7a4-1a819bf2fb0c_game_7/armlog.replay26",
+ "armlog_first_divergence": 64,
+ "armlog_result": [
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 280
+  },
+  280,
+  280
+ ],
+ "sec": 6.8
+}
