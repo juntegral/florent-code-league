@@ -1,0 +1,13 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/lever3_check.py
+R=100 group a connected_ti bins won/n: ['24/663', '109/250', '29/65']
+   harvester-ahead sides, share of harvesters: {'cut': '20%', 'delivering_ti': '39%', 'isolated': '10%', 'leak': '11%', 'other': '0%', 'voltium': '21%'}
+R=100 group b connected_ti bins won/n: ['88/330', '124/248', '242/330']
+   harvester-ahead sides, share of harvesters: {'cut': '9%', 'delivering_ti': '59%', 'isolated': '1%', 'leak': '10%', 'other': '0%', 'voltium': '20%'}
+R=150 group a connected_ti bins won/n: ['25/675', '107/197', '20/33']
+   harvester-ahead sides, share of harvesters: {'cut': '24%', 'delivering_ti': '31%', 'isolated': '15%', 'leak': '11%', 'other': '0%', 'voltium': '19%'}
+R=150 group b connected_ti bins won/n: ['65/342', '102/204', '277/342']
+   harvester-ahead sides, share of harvesters: {'cut': '9%', 'delivering_ti': '64%', 'isolated': '1%', 'leak': '7%', 'other': '0%', 'voltium': '19%'}
+ALL R=100 group a sides 978, harvesters 4042: {'cut': '16%', 'delivering_ti': '56%', 'isolated': '5%', 'leak': '9%', 'other': '0%', 'voltium': '14%'} sides with >=1 isolated: 136
+ALL R=100 group b sides 908, harvesters 2873: {'cut': '8%', 'delivering_ti': '68%', 'isolated': '1%', 'leak': '8%', 'other': '0%', 'voltium': '15%'} sides with >=1 isolated: 29
+ALL R=150 group a sides 905, harvesters 3851: {'cut': '19%', 'delivering_ti': '51%', 'isolated': '8%', 'leak': '10%', 'other': '0%', 'voltium': '13%'} sides with >=1 isolated: 156
+ALL R=150 group b sides 888, harvesters 3349: {'cut': '8%', 'delivering_ti': '65%', 'isolated': '1%', 'leak': '8%', 'other': '0%', 'voltium': '18%'} sides with >=1 isolated: 30
