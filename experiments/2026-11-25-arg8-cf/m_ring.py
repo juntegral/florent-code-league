@@ -60,6 +60,9 @@ def analyze(g, seat, fires, log, cache):
         e = {"r": r0, "unit": label, "uid": u, "ore": O}
         e["chk1_is_first_titanium_plan_ore"] = bool(fp and fp[2] == O)
         e["chk1_is_first_titanium_harvester_tile"] = bool(fh and fh[0][2] == O)
+        mine_first = sorted((r, (int(gr[0]), int(gr[1]))) for (r, i, k, gr) in log if k == "plan" and i == u and g.env.get((int(gr[0]), int(gr[1]))) == 2)
+        e["chk1_is_first_titanium_plan_of_this_builder"] = bool(mine_first and mine_first[0][1] == O)
+        e["first_titanium_plan_of_this_builder"] = list(mine_first[0]) if mine_first else None
         e["refire"] = any(f[0] < r0 and tuple(f[3]) == O for f in fires)
         e["harvester_life_on_O"] = our_harvester_life(g, O, seat)
         sp_p = spikes_near(g, r0 - 1, O, en)
@@ -81,6 +84,16 @@ def analyze(g, seat, fires, log, cache):
                     placed[(x, y)] = r
         e["barriers_built_in_60"] = {"%d,%d" % q: r for q, r in placed.items()}
         e["k_planned"], e["k_built_in_60"] = len(bj), len(placed)
+        wq = min(g.n - 1, r0 + 60)
+        unb = {}
+        for q in bj:
+            if q not in placed:
+                o = None
+                for i_, s_ in at(g, wq).items():
+                    if (s_[1], s_[2]) == q and s_[0] != "builder_bot":
+                        o = [s_[0], s_[4]]
+                unb["%d,%d" % q] = o
+        e["unbuilt_tiles_occupant_at_window_end"] = unb
         e["ring_complete_round"] = max(placed.values()) if len(placed) == len(bj) and bj else None
         # builder fate and attack in the window
         w_end = min(g.n - 1, r0 + 60)

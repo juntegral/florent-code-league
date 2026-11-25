@@ -119,6 +119,9 @@ def analyze(g, seat, fires, log, cache):
         endk, endr = min(ends, key=lambda t: t[1]) if ends else ("ongoing at game end", g.n - 1)
         e["end"] = [endk, endr]
         e["rounds_held"] = endr - r0
+        rq = min(endr, e["deadline"] if e["deadline"] is not None else endr, g.n - 1)
+        sq = at(g, rq).get(u)
+        e["dist_to_stand_at_min_end_deadline"] = [rq, bfs_len(g, rq, (sq[1], sq[2]), stands) if (sq and stands) else None]
         if e["chk3_heal_in_time"] == "no" and e["deadline"] is not None and endr <= e["deadline"]:
             e["chk3_heal_in_time"] = "n/a (episode ended at %d: %s, before the deadline)" % (endr, endk)
         # chk4: stays after spikes/H gone more than one reload cycle
