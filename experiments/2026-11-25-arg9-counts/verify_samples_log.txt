@@ -1,0 +1,13 @@
+python3 -I verify_samples.py
+(a) titanium_collected equals features collected_curve: 404 equal, 0 different
+(b) game d63a8036-572d-4d51-b777-2d2f12e16487_2 fano The Flotte Experience seat A
+   conveyor id 664408552 at (5,4) born 1 died turn 21; hp events that turn: [(664408552, -12)]; spike shots at its tile: [(6, 5, 5, 4)]
+      shooter tile (6, 5) in snapshot r-1: [(147306335, 'spike', 'B')]
+   conveyor id 456251587 at (6,4) born 4 died turn 17; hp events that turn: [(456251587, -12)]; spike shots at its tile: [(6, 5, 6, 4)]
+      shooter tile (6, 5) in snapshot r-1: [(147306335, 'spike', 'B')]
+   conveyor id 269850871 at (4,5) born 4 died turn 16; hp events that turn: [(269850871, -12)]; spike shots at its tile: [(5, 6, 4, 5)]
+      shooter tile (5, 6) in snapshot r-1: [(402410796, 'spike', 'B')]
+(c) harvester id 505501835 at (6,7) born 11; spike beside from turn t0=11; connected at t0: True; first not-connected change turn: 12
+    chain_connected(t0) = (True, 4)  chain_connected(cut_t) = (False, None)
+    our conveyors removed in turn cut_t: [(964946270, 'conveyor', 4, 6), (77297802, 'conveyor', 6, 6), (141947923, 'conveyor', 4, 7)]
+EXIT 0
