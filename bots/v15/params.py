@@ -66,7 +66,7 @@ CFG_LAYOUT = (
     ("turret", ("verify", "hold")),
     ("chain", ("avoid", "duel_pay")),
     ("raid", ("dry", "keep")),
-    ("claim", ("first", "contest")),
+    ("claim", ("first", "contest", "assign")),
     ("posture", ("split", "near_d")),
 )
 
@@ -104,11 +104,6 @@ _g("run")
 #   The identity test fixes it at 0 and 10^9 in both bots (architecture 12 F4).
 #   상태: undecided (work-count budget instead of time is architecture 8 step 6).
 _p("cpu.soft_us", 5000, UNDECIDED)
-# rng.ties — equal-length chain paths are broken with the builder's random generator (else search order).
-#   왜: docs/design-v0.md 다-6 (tie by fewer unknown tiles, then rng). The seed is the unit id (builder.py:25), which the
-#   game seed and the spawn order of both teams set (R-CORE-08): architecture 1.4, 6.
-#   출처: docs/design-v0.md:337. 상태: undecided (architecture 12 item 0: the random-seed hypothesis test comes first).
-_p("rng.ties", True, UNDECIDED)
 # debug.report — V3 summary lines on stderr (CPU, errors, stats) every 100 rounds per unit (botcore.account).
 #   왜: local safety checks (time, exceptions). stderr is not in the replay. 출처: docs/design-v0.md:197, docs/selection-
 #   argument-2.md:302. 상태: default (diagnosis only; off in every upload entry).
@@ -259,10 +254,34 @@ _g("dec_tiebreak")
 _p("late.tiebreak_harvesters_at", 990, UNDECIDED)
 
 # =====================================================================================================================
-# dec_ore_order: the order of the core's ore board (core_unit.key, key0, volt_allowed)
+# dec_claim: which ore each builder goes for and how its chain is laid, core and builder side (dec_claim: the
+# board order, the contested ore, the chain.avoid closures, the assignment, the chain plan, the task pick)
 # =====================================================================================================================
-_g("dec_ore_order")
+_g("dec_claim")
 
+# claim.first — off the scripted path and off economy maps, a new chain's harvester goes first, then its conveyors from
+#   the ore back; an ore with an enemy conveyor on a neighbour keeps "out" (R-HAR-04).
+#   왜: P12 (a harvester standing on an ore costs no titanium and no extra action, R-HAR-03; it turns the enemy's
+#   one-action block of a free ore, R-BLD-01, into a fight for the tile), I8 H1/H4 (가설).
+#   출처: docs/selection-argument-7.md 5.2, 7, 13.3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
+_p("claim.first", False, SWITCH)
+# claim.contest — the core names at most one contested own-half titanium ore a game (the enemy reaches it before my
+#   harvester stands in the claim.first timing model), sorts it before Voltium, skips the adjacent-ore wait, makes it
+#   harvester-only and reopens it for its chain once my harvester stands.
+#   왜: I8 H3 (the window before the ore is shut), I7 H4 mirror (가설, stage-1 cards).
+#   출처: docs/selection-argument-7.md 5.3, 7, 13.2 O3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
+_p("claim.contest", False, SWITCH)
+# chain.avoid — the chain plan leaves out the 8 tiles around every enemy spike the builder knows; an ore with no way
+#   round is closed until a builder reports the spike gone.
+#   왜: I8 H2, I6 H6 condition (가설); the count is P9. 출처: docs/selection-argument-5.md 5.1, 7, 13.3; withdrawn at
+#   upload (docs/decisions.md 2026-11-22 07:xx: local economy starvation against healed spike rings).
+#   상태: switch (off; withdrawn: a candidate to remove at the next switch cleanup).
+_p("chain.avoid", False, SWITCH)
+# chain.duel_pay — before stock depart_volt a duel spike is paid only when a harvester stays paid too (O7).
+#   왜: the amended chain.avoid of argument 5 13.3 carries it (own key so it can be read apart).
+#   출처: docs/selection-argument-5.md 13.2 O7, 13.3; withdrawn with chain.avoid (docs/decisions.md 2026-11-22 07:xx).
+#   상태: switch (off; withdrawn).
+_p("chain.duel_pay", False, SWITCH)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
 #   대신하지 않는다"; arm C turns it off (13.2 O11, I7 H4 mirror, G3 (d), 가설).
@@ -272,88 +291,9 @@ _p("volt.first", True, SWITCH)
 #   왜: docs/strategy-v2.md 다-5 (two Voltium harvesters, 5 Voltium a round). 출처: docs/strategy-v2.md 다-5 (design).
 #   상태: undecided.
 _p("volt.harvesters", 2, UNDECIDED)
-# econ.voltium — "harvest": Voltium ore is posted (only volt.harvesters of them are worked).
-#   왜: docs/design-v0.md (마) axis 4 (ignore / deny_barrier / harvest; v1 default ignore, 라-2). 출처: docs/design-v0.md:303,
-#   :307, :380.
-#   상태: undecided.
-_p("econ.voltium", "harvest", UNDECIDED)
-
-# =====================================================================================================================
-# dec_ore_assign: which ore goes to which worker (core_unit.assign, ore_ok, volt_retry; board upkeep)
-# =====================================================================================================================
-_g("dec_ore_assign")
-
-# econ.ti_harvesters_early — titanium harvesters in the opening (nearest first).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 다-5. 출처: docs/strategy-v2.md:439 (a 라-3 axis 2/3/4, not raced). 상태: undecided.
-_p("econ.ti_harvesters_early", 3, UNDECIDED)
-# econ.ti_harvesters_max — titanium harvesters after the strike (expand_after_strike).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
-_p("econ.ti_harvesters_max", 8, UNDECIDED)
-# econ.expand_after_strike — after the strike ends (or SIEGE) widen the economy to ti_harvesters_max.
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
-_p("econ.expand_after_strike", True, UNDECIDED)
-# econ.claim_enemy_side — once the symmetry is known, the mirror ores are posted too (after ours).
-#   왜: docs/design-v0.md (마) axis 5 (a lone harvester blocks the enemy's 2.5 a round). 출처: docs/design-v0.md:381,
-#   loop/queue.md:11. 상태: undecided.
-_p("econ.claim_enemy_side", True, UNDECIDED)
-# econ.far_ore — "claim_only": an ore with no chain within max_chain gets a harvester only.
-#   왜: docs/design-v0.md (마) axis 5, 라-5. 출처: docs/design-v0.md:303, :338, :381. 상태: undecided.
-_p("econ.far_ore", "claim_only", UNDECIDED)
-# econ.claim_only_min_ti — titanium needed before a claim-only harvester.
-#   왜: config.py. 출처: no recorded count. 상태: undecided.
-_p("econ.claim_only_min_ti", 300, UNDECIDED)
 # econ.assign_timeout — rounds after which a taken task returns to open (the worker is taken for dead).
 #   왜: docs/design-v0.md 다-4 (default 150). 출처: docs/design-v0.md:234. 상태: undecided.
 _p("econ.assign_timeout", 150, UNDECIDED)
-# econ.line_cap — harvesters one entrance line may carry.
-#   왜: a conveyor moves one stack (10) a round and a harvester gives 2.5 a round (10 every 4 rounds, doc:1219):
-#   10 / 2.5 = 4 (config.py comment). 출처: doc:1219 (R-HAR-02). 상태: default (a rule count).
-_p("econ.line_cap", 4.0, DEFAULT)
-
-# =====================================================================================================================
-# dec_ore_contest: the one contested ore of a game (core_unit.contest_pick)
-# =====================================================================================================================
-_g("dec_ore_contest")
-
-# claim.contest — the core names at most one contested own-half titanium ore a game (the enemy reaches it before my
-#   harvester stands in the claim.first timing model), sorts it before Voltium, skips the adjacent-ore wait, makes it
-#   harvester-only and reopens it for its chain once my harvester stands.
-#   왜: I8 H3 (the window before the ore is shut), I7 H4 mirror (가설, stage-1 cards).
-#   출처: docs/selection-argument-7.md 5.3, 7, 13.2 O3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
-_p("claim.contest", False, SWITCH)
-
-# =====================================================================================================================
-# dec_posture: the round-0 map class (core_unit.posture_class, builder.posture_on)
-# =====================================================================================================================
-_g("dec_posture")
-
-# posture.split — fix near/far at round 0; claim.first and claim.contest act on near maps only.
-#   왜: G6 (a posture fixed at game head because the line order cannot be undone), argument 7 13.2 O11 (가설).
-#   출처: docs/selection-argument-7.md 13.2 O11; posture.py TIDEF2. 상태: switch (off in SHIP3 and arm A, on in arm C).
-_p("posture.split", False, SWITCH)
-# posture.near_d — near when the Manhattan gap between the two 4x4 core rings is <= near_d for every enemy core still
-#   possible.
-#   왜: the near/far cut of the counts tidef2 rests on. 출처: experiments/2026-11-22-selection-7/count7.py header
-#   ("near: D <= 20"). 상태: undecided (a cut chosen for counting, not a measured boundary).
-_p("posture.near_d", 20, UNDECIDED)
-
-# =====================================================================================================================
-# dec_chain_plan: the job list of a chain (builder.plan, avoid_*; core_unit.av_*)
-# =====================================================================================================================
-_g("dec_chain_plan")
-
-# claim.first — off the scripted path and off economy maps, a new chain's harvester goes first, then its conveyors from
-#   the ore back; an ore with an enemy conveyor on a neighbour keeps "out" (R-HAR-04).
-#   왜: P12 (a harvester standing on an ore costs no titanium and no extra action, R-HAR-03; it turns the enemy's
-#   one-action block of a free ore, R-BLD-01, into a fight for the tile), I8 H1/H4 (가설).
-#   출처: docs/selection-argument-7.md 5.2, 7, 13.3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
-_p("claim.first", False, SWITCH)
 # econ.build_order — "out": chain from the receiver out to the ore (claim.first replaces it per chain).
 #   왜: docs/design-v0.md (마) axis 2 (out / claim_first / claim_if_contested). 출처: docs/design-v0.md:303, :378;
 #   loop/queue.md:9; docs/selection-argument-7.md:139. 상태: undecided.
@@ -369,12 +309,80 @@ _p("econ.max_chain_far", 12, UNDECIDED)
 #   왜: docs/strategy-v2.md 다-5 ("사슬이 volt.max_chain보다 길면 건너뛴다"). 출처: docs/strategy-v2.md:230, :336; 다-1 had
 #   22, the change to 60 is not recorded here (unverified). 상태: undecided.
 _p("volt.max_chain", 60, UNDECIDED)
-# chain.avoid — the chain plan leaves out the 8 tiles around every enemy spike the builder knows; an ore with no way
-#   round is closed until a builder reports the spike gone.
-#   왜: I8 H2, I6 H6 condition (가설); the count is P9. 출처: docs/selection-argument-5.md 5.1, 7, 13.3; withdrawn at
-#   upload (docs/decisions.md 2026-11-22 07:xx: local economy starvation against healed spike rings).
-#   상태: switch (off; withdrawn: a candidate to remove at the next switch cleanup).
-_p("chain.avoid", False, SWITCH)
+# econ.far_ore — "claim_only": an ore with no chain within max_chain gets a harvester only.
+#   왜: docs/design-v0.md (마) axis 5, 라-5. 출처: docs/design-v0.md:303, :338, :381. 상태: undecided.
+_p("econ.far_ore", "claim_only", UNDECIDED)
+# econ.claim_only_min_ti — titanium needed before a claim-only harvester.
+#   왜: config.py. 출처: no recorded count. 상태: undecided.
+_p("econ.claim_only_min_ti", 300, UNDECIDED)
+# rng.ties — equal-length chain paths are broken with the builder's random generator (else search order).
+#   왜: docs/design-v0.md 다-6 (tie by fewer unknown tiles, then rng). The seed is the unit id (builder.py:25), which the
+#   game seed and the spawn order of both teams set (R-CORE-08): architecture 1.4, 6.
+#   출처: docs/design-v0.md:337. 상태: undecided (architecture 12 item 0: the random-seed hypothesis test comes first).
+_p("rng.ties", True, UNDECIDED)
+# claim.assign — the assignment method: how the core pairs its free workers with the open ores (dec_claim.METHODS).
+#   greedy: v14's rule (ores in board order; an ore within 2 of a claimed one waits; the free worker whose last ore is
+#   nearest). The slot for a Voronoi split or an auction method (architecture 7, 12 F18: such a method first has to
+#   answer the two rules that lean on the order: the adjacent-ore wait and salvo.reserve's running budget).
+#   왜: the decision has a method slot so that a new method is one function in dec_claim (architecture 4.1, 12 item 3).
+#   출처: bots/v14/core_unit.py assign (the greedy rule, as v15 dec_claim.assign_greedy). 상태: default (the only built
+#   method; any other is a switch until judged).
+_p("claim.assign", "greedy", DEFAULT)
+
+# =====================================================================================================================
+# world_board: the core's ore board and what goes on it (core_unit.add_ore, expand_sym; builder.enqueue_sensed)
+# =====================================================================================================================
+_g("world_board")
+
+# econ.voltium — "harvest": Voltium ore is posted (only volt.harvesters of them are worked).
+#   왜: docs/design-v0.md (마) axis 4 (ignore / deny_barrier / harvest; v1 default ignore, 라-2). 출처: docs/design-v0.md:303,
+#   :307, :380.
+#   상태: undecided.
+_p("econ.voltium", "harvest", UNDECIDED)
+# econ.claim_enemy_side — once the symmetry is known, the mirror ores are posted too (after ours).
+#   왜: docs/design-v0.md (마) axis 5 (a lone harvester blocks the enemy's 2.5 a round). 출처: docs/design-v0.md:381,
+#   loop/queue.md:11. 상태: undecided.
+_p("econ.claim_enemy_side", True, UNDECIDED)
+# econ.ti_harvesters_early — titanium harvesters in the opening (nearest first).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
+#   왜: docs/strategy-v2.md 다-5. 출처: docs/strategy-v2.md:439 (a 라-3 axis 2/3/4, not raced). 상태: undecided.
+_p("econ.ti_harvesters_early", 3, UNDECIDED)
+# econ.ti_harvesters_max — titanium harvesters after the strike (expand_after_strike).
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
+#   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
+_p("econ.ti_harvesters_max", 8, UNDECIDED)
+# econ.expand_after_strike — after the strike ends (or SIEGE) widen the economy to ti_harvesters_max.
+#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
+#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
+#   왜: docs/strategy-v2.md 다-8. 출처: same. 상태: undecided.
+_p("econ.expand_after_strike", True, UNDECIDED)
+
+# =====================================================================================================================
+# world_econ: the entrance loads of the lines (builder.line_ok, sources, pulse)
+# =====================================================================================================================
+_g("world_econ")
+
+# econ.line_cap — harvesters one entrance line may carry.
+#   왜: a conveyor moves one stack (10) a round and a harvester gives 2.5 a round (10 every 4 rounds, doc:1219):
+#   10 / 2.5 = 4 (config.py comment). 출처: doc:1219 (R-HAR-02). 상태: default (a rule count).
+_p("econ.line_cap", 4.0, DEFAULT)
+
+# =====================================================================================================================
+# dec_posture: the round-0 map class (core_unit.posture_class, builder.posture_on)
+# =====================================================================================================================
+_g("dec_posture")
+
+# posture.split — fix near/far at round 0; claim.first and claim.contest act on near maps only.
+#   왜: G6 (a posture fixed at game head because the line order cannot be undone), argument 7 13.2 O11 (가설).
+#   출처: docs/selection-argument-7.md 13.2 O11; posture.py TIDEF2. 상태: switch (off in SHIP3 and arm A, on in arm C).
+_p("posture.split", False, SWITCH)
+# posture.near_d — near when the Manhattan gap between the two 4x4 core rings is <= near_d for every enemy core still
+#   possible.
+#   왜: the near/far cut of the counts tidef2 rests on. 출처: experiments/2026-11-22-selection-7/count7.py header
+#   ("near: D <= 20"). 상태: undecided (a cut chosen for counting, not a measured boundary).
+_p("posture.near_d", 20, UNDECIDED)
 
 # =====================================================================================================================
 # dec_explore: where an idle worker walks (builder.compute_grid, explore, guard)
@@ -443,11 +451,6 @@ _p("ring.hold2", False, SWITCH)
 #   왜: docs/selection-argument-4.md 5.3 (with the trigger of argument 5 5.4). 출처: docs/selection-argument-5.md 5.4, 7
 #   (an add-on, not uploaded). 상태: switch (off).
 _p("ring.corners", False, SWITCH)
-# chain.duel_pay — before stock depart_volt a duel spike is paid only when a harvester stays paid too (O7).
-#   왜: the amended chain.avoid of argument 5 13.3 carries it (own key so it can be read apart).
-#   출처: docs/selection-argument-5.md 13.2 O7, 13.3; withdrawn with chain.avoid (docs/decisions.md 2026-11-22 07:xx).
-#   상태: switch (off; withdrawn).
-_p("chain.duel_pay", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, core side: when to leave, who goes, when to place and fire (strike.StrikeCtl)

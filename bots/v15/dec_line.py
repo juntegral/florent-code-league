@@ -1,6 +1,7 @@
 """dec_line: the answer to a cut or hurt home line and the spike duel, both sides, in one module (docs/architecture-v15.md
 4.4, 12 F2, F8; v14 linedef.py and the decision half of homestate.py). The facts it reads are world_home's; it is the
-only reader of the line.*, ring.* and chain.duel_pay settings (bind). Builder side: builder_observe, builder_respond
+only reader of the line.* and ring.* settings (bind); chain.duel_pay is dec_claim's (asked through
+dec_claim.duel_pay_wait). Builder side: builder_observe, builder_respond
 (called from Builder.turn after core healing and before pulse and tasks; squad builders and economy maps never answer).
 Core side: CoreLine, core_turn (called from CoreUnit.turn right after HomeState.update), which publishes the alerts.
 
@@ -43,6 +44,7 @@ from fcode import EntityType, Environment, Position
 import answer
 from run_dlog import dl
 import comms
+import dec_claim
 import spikes
 import world_econ
 import world_home
@@ -57,9 +59,9 @@ OUT_VISION = ("off", "clocked")
 
 
 class LineP:
-    """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys and of
-    chain.duel_pay (architecture 12 F1)."""
-    __slots__ = ("heal", "rebuild", "in_vision", "out_vision", "guard", "ring_hold", "ring2", "corners", "duel_pay",
+    """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
+    (architecture 12 F1)."""
+    __slots__ = ("heal", "rebuild", "in_vision", "out_vision", "guard", "ring_hold", "ring2", "corners",
                  "in_clocked", "out_on", "duel", "ring")
 
 
@@ -75,7 +77,6 @@ def bind(cfg):
     p.ring_hold = bool(rg["hold"])
     p.ring2 = bool(rg["hold2"])
     p.corners = bool(rg["corners"])
-    p.duel_pay = bool(cfg["chain"]["duel_pay"])
     p.in_clocked = p.in_vision == "clocked"
     p.out_on = p.out_vision == "clocked"
     p.duel = p.in_vision != "off" or p.out_on or p.corners      # v14 switches()["duel"]: any duel alert at all
@@ -130,17 +131,15 @@ def _friends_beside(b, ct, t):
 
 
 def _duel_pay(b, ct):
-    """A duel spike's titanium (line.duel2 / line.duel3 / ring.corners). v13 chain.duel_pay (docs/selection-argument-5.md
-    13.2 O7, E3: early, the investment comes first): below the departure stock a duel spike does not take the titanium
-    of the next harvester either (Ti >= spike cost + harvester cost, both at the engine's current prices)."""
+    """A duel spike's titanium (line.duel2 / line.duel3 / ring.corners): the salvo's rule (world_econ.spend_ok), then
+    v13 chain.duel_pay (dec_claim.duel_pay_wait: below the departure stock a duel spike does not take the titanium of
+    the next harvester either)."""
     cost = ct.get_spike_cost()
     if not world_econ.spend_ok(b, ct, cost):
         return False
-    if b.lp.duel_pay:
-        stock = ct.get_global_ammo() // 2 + ct.get_global_voltium()
-        if stock < b.cfg["strike"]["depart_volt"] and ct.get_global_resources() < cost + ct.get_harvester_cost():
-            _st(b)["ld_duel_pay_wait"] = _st(b).get("ld_duel_pay_wait", 0) + 1
-            return False
+    if dec_claim.duel_pay_wait(b, ct, cost):
+        _st(b)["ld_duel_pay_wait"] = _st(b).get("ld_duel_pay_wait", 0) + 1
+        return False
     return True
 
 
@@ -626,7 +625,7 @@ def duel(b, ct, r):
         return True
     if not ct.can_act() or ct.get_global_resources() < ct.get_spike_cost():
         return True
-    if p.duel_pay and not _duel_pay(b, ct):
+    if dec_claim.duel_pay_on(b) and not _duel_pay(b, ct):
         return True
     P = Position(gi % W, gi // W)
     if duel2 and _live_enemy_spikes(b, ct, gi, T) > 0:
