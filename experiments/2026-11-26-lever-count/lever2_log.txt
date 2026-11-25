@@ -1,0 +1,25 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/lever2.py
+
+== R=100 us_vs_top  rows: harvester ratio, cols: collected ratio, cell won/n
+            <0.8            0.8-1.25        >1.25           
+  <0.8      12/404          2/31            0/5             
+  0.8-1.25  13/168          81/181          23/28           
+  >1.25     10/87           14/57           7/18            
+
+== R=100 top_vs_top  rows: harvester ratio, cols: collected ratio, cell won/n
+            <0.8            0.8-1.25        >1.25           
+  <0.8      51/200          55/106          39/62           
+  0.8-1.25  6/44            42/84           38/44           
+  >1.25     23/62           51/106          149/200         
+
+== R=150 us_vs_top  rows: harvester ratio, cols: collected ratio, cell won/n
+            <0.8            0.8-1.25        >1.25           
+  <0.8      15/464          4/25            1/5             
+  0.8-1.25  23/149          66/138          13/13           
+  >1.25     10/55           3/32            17/26           
+
+== R=150 top_vs_top  rows: harvester ratio, cols: collected ratio, cell won/n
+            <0.8            0.8-1.25        >1.25           
+  <0.8      31/243          23/61           17/32           
+  0.8-1.25  25/58           50/100          33/58           
+  >1.25     15/32           38/61           212/243         
