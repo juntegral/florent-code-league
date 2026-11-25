@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-25T12:25:06Z",
+ "last_updated": "2026-11-25T18:26:47Z",
  "team_id": "32087804-2dde-4265-acb2-b6ec9039fbee",
  "team_name": "Juusto",
  "versions": {
@@ -289,6 +289,78 @@
      },
      "seat": "A",
      "seed": 491108821,
+     "vs_us": true,
+     "win_condition": "core_destroyed",
+     "won": false
+    },
+    "433665f7-54f7-4feb-be67-245664650220_5": {
+     "completed_at": "2026-11-25T08:02:22.561Z",
+     "features_file": "ops/features/433665f7-54f7-4feb-be67-245664650220_5.json",
+     "game": 5,
+     "kind": "ladder",
+     "map": "dovre",
+     "match_id": "433665f7-54f7-4feb-be67-245664650220",
+     "scalars": {
+      "ammo_max": 0,
+      "builders_max": 38,
+      "collected_at_250": 3460,
+      "collected_final": 18460,
+      "core_hp_min": 500,
+      "first_attack_round": 79,
+      "first_build_round": 1,
+      "first_harvester_round": 1,
+      "first_turret_dist_own_core": 27.6,
+      "first_turret_kind": "launcher",
+      "first_turret_round": 40,
+      "harvesters_at_100": 7,
+      "harvesters_at_250": 10,
+      "harvesters_max": 11,
+      "launchers_built": 5,
+      "map": "dovre",
+      "mines_built": 0,
+      "rounds": 1000,
+      "turrets_built": 15,
+      "voltium_collected": 0,
+      "win_condition": "titanium_collected"
+     },
+     "seat": "A",
+     "seed": 677366907,
+     "vs_us": true,
+     "win_condition": "titanium_collected",
+     "won": true
+    },
+    "433665f7-54f7-4feb-be67-245664650220_7": {
+     "completed_at": "2026-11-25T08:02:22.561Z",
+     "features_file": "ops/features/433665f7-54f7-4feb-be67-245664650220_7.json",
+     "game": 7,
+     "kind": "ladder",
+     "map": "fano",
+     "match_id": "433665f7-54f7-4feb-be67-245664650220",
+     "scalars": {
+      "ammo_max": 0,
+      "builders_max": 6,
+      "collected_at_250": 710,
+      "collected_final": 710,
+      "core_hp_min": 0,
+      "first_attack_round": 31,
+      "first_build_round": 1,
+      "first_harvester_round": 11,
+      "first_turret_dist_own_core": 6.4,
+      "first_turret_kind": "launcher",
+      "first_turret_round": 8,
+      "harvesters_at_100": 3,
+      "harvesters_at_250": 3,
+      "harvesters_max": 3,
+      "launchers_built": 8,
+      "map": "fano",
+      "mines_built": 0,
+      "rounds": 125,
+      "turrets_built": 14,
+      "voltium_collected": 0,
+      "win_condition": "core_destroyed"
+     },
+     "seat": "A",
+     "seed": 1858073826,
      "vs_us": true,
      "win_condition": "core_destroyed",
      "won": false
@@ -2122,94 +2194,94 @@
      "max": 140,
      "median": 0.0,
      "min": 0,
-     "n": 58
+     "n": 60
     },
     "builders_max": {
-     "max": 12,
+     "max": 38,
      "median": 7.0,
      "min": 5,
-     "n": 58
+     "n": 60
     },
     "collected_at_250": {
      "max": 7700,
      "median": 2100.0,
      "min": 80,
-     "n": 58
+     "n": 60
     },
     "collected_final": {
      "max": 35790,
      "median": 9815.0,
      "min": 80,
-     "n": 58
+     "n": 60
     },
     "core_hp_min": {
      "max": 500,
      "median": 500.0,
      "min": 0,
-     "n": 58
+     "n": 60
     },
     "first_attack_round": {
      "max": 184,
      "median": 62,
      "min": 16,
-     "n": 41
+     "n": 43
     },
     "first_build_round": {
      "max": 14,
      "median": 1.0,
      "min": 1,
-     "n": 58
+     "n": 60
     },
     "first_harvester_round": {
      "max": 31,
      "median": 11.0,
      "min": 1,
-     "n": 58
+     "n": 60
     },
     "first_turret_dist_own_core": {
      "max": 31.8,
      "median": 13.5,
      "min": 1.4,
-     "n": 44
+     "n": 46
     },
     "first_turret_kind_counts": {
      "gunner": 5,
-     "launcher": 38,
+     "launcher": 40,
      "sentinel": 1
     },
     "first_turret_round": {
      "max": 52,
      "median": 36.0,
      "min": 5,
-     "n": 44
+     "n": 46
     },
     "harvesters_at_100": {
      "max": 26,
      "median": 6.0,
      "min": 2,
-     "n": 58
+     "n": 60
     },
     "harvesters_at_250": {
      "max": 40,
      "median": 8.0,
      "min": 2,
-     "n": 58
+     "n": 60
     },
     "harvesters_max": {
      "max": 40,
      "median": 8.0,
      "min": 2,
-     "n": 58
+     "n": 60
     },
     "launchers_built": {
      "max": 21,
      "median": 5.5,
      "min": 0,
-     "n": 58
+     "n": 60
     },
     "map_counts": {
-     "dovre": 6,
-     "fano": 4,
+     "dovre": 7,
+     "fano": 5,
      "hallands": 7,
      "heimaey": 7,
      "inari": 7,
@@ -2223,30 +2295,30 @@
      "max": 0,
      "median": 0.0,
      "min": 0,
-     "n": 58
+     "n": 60
     },
-    "n_games": 58,
+    "n_games": 60,
     "rounds": {
      "max": 1000,
      "median": 1000.0,
      "min": 97,
-     "n": 58
+     "n": 60
     },
     "turrets_built": {
      "max": 68,
-     "median": 13.5,
+     "median": 14.0,
      "min": 0,
-     "n": 58
+     "n": 60
     },
     "voltium_collected": {
      "max": 1200,
      "median": 0.0,
      "min": 0,
-     "n": 58
+     "n": 60
     },
     "win_condition_counts": {
-     "core_destroyed": 16,
-     "titanium_collected": 42
+     "core_destroyed": 17,
+     "titanium_collected": 43
     }
    },
    "vs_us": {

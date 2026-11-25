@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-25T15:46:48Z",
+ "last_updated": "2026-11-25T18:26:46Z",
  "team_id": "7419695b-3b8f-4a50-8cce-e545b086c670",
  "team_name": "O(1)",
  "versions": {
@@ -5710,6 +5710,267 @@
        "lofoten"
       ],
       "our_version": 12,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
+    "we_won": 0
+   }
+  },
+  "81": {
+   "games": {
+    "941b1a9c-114a-4fec-9999-ce777b3eda89_1": {
+     "completed_at": "2026-11-25T17:40:49.418Z",
+     "features_file": "ops/features/941b1a9c-114a-4fec-9999-ce777b3eda89_1.json",
+     "game": 1,
+     "kind": "ladder",
+     "map": "fano",
+     "match_id": "941b1a9c-114a-4fec-9999-ce777b3eda89",
+     "scalars": {
+      "ammo_max": 996,
+      "builders_max": 5,
+      "collected_at_250": 1310,
+      "collected_final": 2340,
+      "core_hp_min": 500,
+      "first_attack_round": 11,
+      "first_build_round": 2,
+      "first_harvester_round": 7,
+      "first_turret_dist_own_core": 6.4,
+      "first_turret_kind": "spike",
+      "first_turret_round": 10,
+      "harvesters_at_100": 4,
+      "harvesters_at_250": 5,
+      "harvesters_max": 5,
+      "launchers_built": 0,
+      "map": "fano",
+      "mines_built": 6,
+      "rounds": 388,
+      "turrets_built": 41,
+      "voltium_collected": 930,
+      "win_condition": "core_destroyed"
+     },
+     "seat": "A",
+     "seed": 1154967397,
+     "vs_us": true,
+     "win_condition": "core_destroyed",
+     "won": true
+    },
+    "941b1a9c-114a-4fec-9999-ce777b3eda89_6": {
+     "completed_at": "2026-11-25T17:40:49.418Z",
+     "features_file": "ops/features/941b1a9c-114a-4fec-9999-ce777b3eda89_6.json",
+     "game": 6,
+     "kind": "ladder",
+     "map": "tjorn",
+     "match_id": "941b1a9c-114a-4fec-9999-ce777b3eda89",
+     "scalars": {
+      "ammo_max": 292,
+      "builders_max": 5,
+      "collected_at_250": 200,
+      "collected_final": 200,
+      "core_hp_min": 0,
+      "first_attack_round": 19,
+      "first_build_round": 2,
+      "first_harvester_round": 10,
+      "first_turret_dist_own_core": 4.5,
+      "first_turret_kind": "gunner",
+      "first_turret_round": 18,
+      "harvesters_at_100": 4,
+      "harvesters_at_250": 4,
+      "harvesters_max": 4,
+      "launchers_built": 0,
+      "map": "tjorn",
+      "mines_built": 3,
+      "rounds": 96,
+      "turrets_built": 6,
+      "voltium_collected": 200,
+      "win_condition": "core_destroyed"
+     },
+     "seat": "A",
+     "seed": 1671486949,
+     "vs_us": true,
+     "win_condition": "core_destroyed",
+     "won": false
+    },
+    "941b1a9c-114a-4fec-9999-ce777b3eda89_7": {
+     "completed_at": "2026-11-25T17:40:49.418Z",
+     "features_file": "ops/features/941b1a9c-114a-4fec-9999-ce777b3eda89_7.json",
+     "game": 7,
+     "kind": "ladder",
+     "map": "senja",
+     "match_id": "941b1a9c-114a-4fec-9999-ce777b3eda89",
+     "scalars": {
+      "ammo_max": 510,
+      "builders_max": 9,
+      "collected_at_250": 1080,
+      "collected_final": 1080,
+      "core_hp_min": 0,
+      "first_attack_round": 108,
+      "first_build_round": 2,
+      "first_harvester_round": 6,
+      "first_turret_dist_own_core": 4.2,
+      "first_turret_kind": "sentinel",
+      "first_turret_round": 107,
+      "harvesters_at_100": 8,
+      "harvesters_at_250": 8,
+      "harvesters_max": 8,
+      "launchers_built": 0,
+      "map": "senja",
+      "mines_built": 5,
+      "rounds": 135,
+      "turrets_built": 5,
+      "voltium_collected": 310,
+      "win_condition": "core_destroyed"
+     },
+     "seat": "A",
+     "seed": 206230115,
+     "vs_us": true,
+     "win_condition": "core_destroyed",
+     "won": false
+    }
+   },
+   "match_ids": [
+    "941b1a9c-114a-4fec-9999-ce777b3eda89"
+   ],
+   "summary": {
+    "ammo_max": {
+     "max": 996,
+     "median": 510,
+     "min": 292,
+     "n": 3
+    },
+    "builders_max": {
+     "max": 9,
+     "median": 5,
+     "min": 5,
+     "n": 3
+    },
+    "collected_at_250": {
+     "max": 1310,
+     "median": 1080,
+     "min": 200,
+     "n": 3
+    },
+    "collected_final": {
+     "max": 2340,
+     "median": 1080,
+     "min": 200,
+     "n": 3
+    },
+    "core_hp_min": {
+     "max": 500,
+     "median": 0,
+     "min": 0,
+     "n": 3
+    },
+    "first_attack_round": {
+     "max": 108,
+     "median": 19,
+     "min": 11,
+     "n": 3
+    },
+    "first_build_round": {
+     "max": 2,
+     "median": 2,
+     "min": 2,
+     "n": 3
+    },
+    "first_harvester_round": {
+     "max": 10,
+     "median": 7,
+     "min": 6,
+     "n": 3
+    },
+    "first_turret_dist_own_core": {
+     "max": 6.4,
+     "median": 4.5,
+     "min": 4.2,
+     "n": 3
+    },
+    "first_turret_kind_counts": {
+     "gunner": 1,
+     "sentinel": 1,
+     "spike": 1
+    },
+    "first_turret_round": {
+     "max": 107,
+     "median": 18,
+     "min": 10,
+     "n": 3
+    },
+    "harvesters_at_100": {
+     "max": 8,
+     "median": 4,
+     "min": 4,
+     "n": 3
+    },
+    "harvesters_at_250": {
+     "max": 8,
+     "median": 5,
+     "min": 4,
+     "n": 3
+    },
+    "harvesters_max": {
+     "max": 8,
+     "median": 5,
+     "min": 4,
+     "n": 3
+    },
+    "launchers_built": {
+     "max": 0,
+     "median": 0,
+     "min": 0,
+     "n": 3
+    },
+    "map_counts": {
+     "fano": 1,
+     "senja": 1,
+     "tjorn": 1
+    },
+    "mines_built": {
+     "max": 6,
+     "median": 5,
+     "min": 3,
+     "n": 3
+    },
+    "n_games": 3,
+    "rounds": {
+     "max": 388,
+     "median": 135,
+     "min": 96,
+     "n": 3
+    },
+    "turrets_built": {
+     "max": 41,
+     "median": 6,
+     "min": 5,
+     "n": 3
+    },
+    "voltium_collected": {
+     "max": 930,
+     "median": 310,
+     "min": 200,
+     "n": 3
+    },
+    "win_condition_counts": {
+     "core_destroyed": 3
+    }
+   },
+   "vs_us": {
+    "matches": {
+     "941b1a9c-114a-4fec-9999-ce777b3eda89": {
+      "completed_at": "2026-11-25T17:40:49.418Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "fano",
+       "varanger",
+       "samso",
+       "andoya",
+       "lofoten"
+      ],
+      "our_version": 20,
       "score_opp": 5,
       "score_us": 2,
       "we_won": false
