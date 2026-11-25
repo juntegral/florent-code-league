@@ -5,16 +5,18 @@
     9,
     8
    ],
-   "r_start": 14,
+   "r_start": 13,
    "r_end": 25,
-   "rounds": 12,
-   "uncovered_rounds": 0,
+   "rounds": 13,
+   "uncovered_rounds": 1,
    "fires_in_episode": [
+    13,
     18,
     24
    ],
-   "n_fires": 2,
-   "missed_rounds": 6,
+   "n_fires": 3,
+   "rounds_under_active_hold": 13,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
@@ -23,14 +25,15 @@
     9,
     8
    ],
-   "r_start": 45,
+   "r_start": 44,
    "r_end": 45,
-   "rounds": 1,
-   "uncovered_rounds": 1,
+   "rounds": 2,
+   "uncovered_rounds": 2,
    "fires_in_episode": [],
    "n_fires": 0,
-   "missed_rounds": 1,
-   "missed_rounds_uncovered": 1,
+   "rounds_under_active_hold": 0,
+   "missed_rounds": 2,
+   "missed_rounds_uncovered": 2,
    "episode_missed_entirely": true
   },
   {
@@ -44,6 +47,7 @@
    "uncovered_rounds": 2,
    "fires_in_episode": [],
    "n_fires": 0,
+   "rounds_under_active_hold": 0,
    "missed_rounds": 2,
    "missed_rounds_uncovered": 2,
    "episode_missed_entirely": true
@@ -53,47 +57,48 @@
     8,
     8
    ],
-   "r_start": 45,
+   "r_start": 44,
    "r_end": 49,
-   "rounds": 5,
-   "uncovered_rounds": 4,
-   "fires_in_episode": [],
-   "n_fires": 0,
-   "missed_rounds": 5,
-   "missed_rounds_uncovered": 4,
-   "episode_missed_entirely": true
+   "rounds": 6,
+   "uncovered_rounds": 5,
+   "fires_in_episode": [
+    44,
+    44
+   ],
+   "n_fires": 2,
+   "rounds_under_active_hold": 5,
+   "missed_rounds": 1,
+   "missed_rounds_uncovered": 1,
+   "episode_missed_entirely": false
   },
   {
    "H": [
     11,
     5
    ],
-   "r_start": 65,
+   "r_start": 64,
    "r_end": 65,
-   "rounds": 1,
-   "uncovered_rounds": 1,
+   "rounds": 2,
+   "uncovered_rounds": 2,
    "fires_in_episode": [
     65
    ],
    "n_fires": 1,
+   "rounds_under_active_hold": 1,
    "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   }
  ],
- "scene_rounds": 21,
- "scene_rounds_uncovered": 8,
- "missed_rounds": 14,
- "missed_rounds_uncovered": 7,
+ "scene_rounds": 25,
+ "scene_rounds_uncovered": 12,
+ "missed_rounds": 5,
+ "missed_rounds_uncovered": 5,
  "n_episodes": 5,
  "n_takes": 6,
- "n_episodes_missed_entirely": 3,
- "n_episodes_missed_entirely_uncovered": 3,
- "takes_outside_scene": [
-  13,
-  44,
-  44
- ],
+ "n_episodes_missed_entirely": 2,
+ "n_episodes_missed_entirely_uncovered": 2,
+ "takes_outside_scene": [],
  "gid": "d5c79083-63f6-47d5-bc71-df90654f2df5_game_3",
  "arm": "hold",
  "team": "EMPEROR Tung",

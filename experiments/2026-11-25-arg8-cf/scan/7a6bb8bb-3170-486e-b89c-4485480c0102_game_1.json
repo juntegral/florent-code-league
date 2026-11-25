@@ -1,42 +1,259 @@
 {
+ "n_fires": 1,
+ "ti_plans": [
+  {
+   "r": 2,
+   "uid": 913099081,
+   "ore": [
+    22,
+    1
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 5,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 3,
+   "uid": 436641990,
+   "ore": [
+    23,
+    7
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 3,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 15,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 5,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 17,
+   "uid": 913099081,
+   "ore": [
+    23,
+    1
+   ],
+   "reason": "fire",
+   "free_ring_tiles": 4,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 21,
+   "uid": 436641990,
+   "ore": [
+    22,
+    8
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 3,
+   "detail": "ore=(22,8) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 31,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 5,
+   "detail": "ore=(23,10) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 35,
+   "uid": 231194940,
+   "ore": [
+    4,
+    7
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 1,
+   "detail": "ore=(4,7) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 36,
+   "uid": 123593745,
+   "ore": [
+    23,
+    1
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 1,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 38,
+   "uid": 123593745,
+   "ore": [
+    22,
+    8
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 3,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 47,
+   "uid": 123593745,
+   "ore": [
+    22,
+    8
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 3,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 57,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 5,
+   "detail": "ore=(23,10) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 57,
+   "uid": 123593745,
+   "ore": [
+    22,
+    8
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 2,
+   "detail": "ore=(22,8) k=0 barrier=7 harvester=52",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 82,
+   "uid": 123593745,
+   "ore": [
+    23,
+    15
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 5,
+   "detail": "ore=(23,15) ring_first=(22, 8)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 94,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 1,
+   "detail": "ore=(23,10) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 100,
+   "uid": 123593745,
+   "ore": [
+    4,
+    7
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 3,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 111,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 1,
+   "detail": "ore=(23,10) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 129,
+   "uid": 42889012,
+   "ore": [
+    23,
+    10
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 1,
+   "detail": "ore=(23,10) ring_first=(23, 1)",
+   "enemy_spike_adjacent_true": 0
+  }
+ ],
+ "reasons": {
+  "fire": 1,
+  "not-first": 8,
+  "late": 0,
+  "skip": 1,
+  "silent": 7
+ },
+ "evaluated_scene": [
+  {
+   "r": 17,
+   "uid": 913099081,
+   "ore": [
+    23,
+    1
+   ],
+   "reason": "fire",
+   "free_ring_tiles": 4,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 57,
+   "uid": 123593745,
+   "ore": [
+    22,
+    8
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 2,
+   "detail": "ore=(22,8) k=0 barrier=7 harvester=52",
+   "enemy_spike_adjacent_true": 0
+  }
+ ],
+ "n_eval_scene": 2,
+ "n_eval_scene_missed": 1,
+ "fire_without_free_tile_before": [],
  "first_ti_plan": {
-  "round": 2,
+  "r": 2,
   "uid": 913099081,
   "ore": [
    22,
    1
   ],
+  "reason": "silent",
   "free_ring_tiles": 5,
-  "free": [
-   [
-    21,
-    0
-   ],
-   [
-    21,
-    1
-   ],
-   [
-    22,
-    0
-   ],
-   [
-    23,
-    0
-   ],
-   [
-    23,
-    2
-   ]
-  ],
-  "enemy_spike_adjacent_true": 0,
-  "price_rule_k_le_6_base_costs": true,
-  "fired_within_2": false,
-  "barrier_jobs_in_plan": 0
+  "detail": null,
+  "enemy_spike_adjacent_true": 0
  },
- "n_fires": 1,
- "scene": true,
- "miss": true,
  "fires_any_tile": [
   [
    17,

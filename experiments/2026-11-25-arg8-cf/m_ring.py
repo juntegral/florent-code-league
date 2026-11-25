@@ -103,9 +103,12 @@ def analyze(g, seat, fires, log, cache):
         e["builder_dead_round_in_window"] = dead_r
         e["builder_hp_loss_rounds"] = hurt[:5]
         e["game_ended_before_window_end"] = g.n - 1 < r0 + 60
-        e["chk3_ring_all_built_60"] = (len(placed) == len(bj)) if bj else None
+        e["chk3_ring_all_built_60"] = (len(placed) == len(bj)) if bj else None   # barriers by us on every planned tile
         e["chk3_exempt_builder_lost_or_attacked"] = (not alive) or bool(hurt)
-        e["chk3_misfire"] = bool(bj) and len(placed) < len(bj) and alive and not hurt and not e["game_ended_before_window_end"]
+        still_free = [q for q in unb if unb[q] is None]
+        e["chk3_planned_tiles_still_free_at_window_end"] = still_free
+        e["chk3_barriers_all_built_by_us"] = len(placed) == len(bj) if bj else None
+        e["chk3_misfire"] = bool(bj) and bool(still_free) and alive and not hurt and not e["game_ended_before_window_end"]
         # free ring tiles (env empty, no building, not our core ring) at r0+60
         fr = []
         for q in ring_tiles(g, O):

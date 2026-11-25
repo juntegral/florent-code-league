@@ -9,6 +9,7 @@ RX = {
     "take": re.compile(r"ld hold take \((\d+),(\d+)\) m=(\d+) hp=(\d+)"),
     "release": re.compile(r"ld release \((\d+),(\d+)\) (.*)"),
     "plan": re.compile(r"plan ore=\((\d+),(\d+)\) mode=(\S+) jobs=(\[.*\])"),
+    "ringdiag": re.compile(r"ringdiag (\S+) (.*)"),
     "detour": re.compile(r"risk detour ore=\((\d+),(\d+)\) len (\d+) -> (\d+) reach (\d+) -> (\d+) lim (\d+)"),
 }
 

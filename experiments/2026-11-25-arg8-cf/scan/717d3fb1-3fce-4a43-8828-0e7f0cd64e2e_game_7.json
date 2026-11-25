@@ -5,24 +5,27 @@
     9,
     2
    ],
-   "r_start": 56,
+   "r_start": 55,
    "r_end": 114,
-   "rounds": 59,
-   "uncovered_rounds": 4,
-   "fires_in_episode": [],
-   "n_fires": 0,
-   "missed_rounds": 59,
-   "missed_rounds_uncovered": 4,
-   "episode_missed_entirely": true
+   "rounds": 60,
+   "uncovered_rounds": 5,
+   "fires_in_episode": [
+    55
+   ],
+   "n_fires": 1,
+   "rounds_under_active_hold": 60,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
+   "episode_missed_entirely": false
   },
   {
    "H": [
     10,
     2
    ],
-   "r_start": 56,
+   "r_start": 55,
    "r_end": 180,
-   "rounds": 125,
+   "rounds": 126,
    "uncovered_rounds": 3,
    "fires_in_episode": [
     56,
@@ -31,8 +34,9 @@
     161
    ],
    "n_fires": 4,
-   "missed_rounds": 115,
-   "missed_rounds_uncovered": 3,
+   "rounds_under_active_hold": 125,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
   {
@@ -40,30 +44,29 @@
     6,
     17
    ],
-   "r_start": 320,
+   "r_start": 319,
    "r_end": 535,
-   "rounds": 216,
-   "uncovered_rounds": 1,
+   "rounds": 217,
+   "uncovered_rounds": 2,
    "fires_in_episode": [
     320
    ],
    "n_fires": 1,
-   "missed_rounds": 215,
+   "rounds_under_active_hold": 216,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   }
  ],
- "scene_rounds": 400,
- "scene_rounds_uncovered": 8,
- "missed_rounds": 389,
- "missed_rounds_uncovered": 7,
+ "scene_rounds": 403,
+ "scene_rounds_uncovered": 10,
+ "missed_rounds": 0,
+ "missed_rounds_uncovered": 0,
  "n_episodes": 3,
  "n_takes": 6,
- "n_episodes_missed_entirely": 1,
- "n_episodes_missed_entirely_uncovered": 1,
- "takes_outside_scene": [
-  55
- ],
+ "n_episodes_missed_entirely": 0,
+ "n_episodes_missed_entirely_uncovered": 0,
+ "takes_outside_scene": [],
  "gid": "717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_7",
  "arm": "hold",
  "team": "Cookie SE",

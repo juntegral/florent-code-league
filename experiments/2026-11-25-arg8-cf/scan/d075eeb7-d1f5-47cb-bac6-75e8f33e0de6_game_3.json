@@ -6,15 +6,16 @@
     8
    ],
    "r_start": 19,
-   "r_end": 26,
-   "rounds": 8,
+   "r_end": 25,
+   "rounds": 7,
    "uncovered_rounds": 2,
    "fires_in_episode": [
     19
    ],
    "n_fires": 1,
-   "missed_rounds": 7,
-   "missed_rounds_uncovered": 1,
+   "rounds_under_active_hold": 7,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
   {
@@ -22,12 +23,29 @@
     14,
     7
    ],
-   "r_start": 33,
+   "r_start": 32,
    "r_end": 33,
+   "rounds": 2,
+   "uncovered_rounds": 2,
+   "fires_in_episode": [],
+   "n_fires": 0,
+   "rounds_under_active_hold": 0,
+   "missed_rounds": 2,
+   "missed_rounds_uncovered": 2,
+   "episode_missed_entirely": true
+  },
+  {
+   "H": [
+    7,
+    14
+   ],
+   "r_start": 98,
+   "r_end": 98,
    "rounds": 1,
    "uncovered_rounds": 1,
    "fires_in_episode": [],
    "n_fires": 0,
+   "rounds_under_active_hold": 0,
    "missed_rounds": 1,
    "missed_rounds_uncovered": 1,
    "episode_missed_entirely": true
@@ -37,28 +55,29 @@
     7,
     8
    ],
-   "r_start": 294,
+   "r_start": 293,
    "r_end": 301,
-   "rounds": 8,
-   "uncovered_rounds": 1,
-   "fires_in_episode": [],
-   "n_fires": 0,
-   "missed_rounds": 8,
-   "missed_rounds_uncovered": 1,
-   "episode_missed_entirely": true
+   "rounds": 9,
+   "uncovered_rounds": 2,
+   "fires_in_episode": [
+    293
+   ],
+   "n_fires": 1,
+   "rounds_under_active_hold": 9,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
+   "episode_missed_entirely": false
   }
  ],
- "scene_rounds": 17,
- "scene_rounds_uncovered": 4,
- "missed_rounds": 16,
+ "scene_rounds": 19,
+ "scene_rounds_uncovered": 7,
+ "missed_rounds": 3,
  "missed_rounds_uncovered": 3,
- "n_episodes": 3,
+ "n_episodes": 4,
  "n_takes": 2,
  "n_episodes_missed_entirely": 2,
  "n_episodes_missed_entirely_uncovered": 2,
- "takes_outside_scene": [
-  293
- ],
+ "takes_outside_scene": [],
  "gid": "d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3",
  "arm": "hold",
  "team": "Pantheon",

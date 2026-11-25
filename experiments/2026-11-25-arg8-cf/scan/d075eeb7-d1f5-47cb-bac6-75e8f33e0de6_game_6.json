@@ -5,16 +5,18 @@
     12,
     15
    ],
-   "r_start": 39,
+   "r_start": 38,
    "r_end": 40,
-   "rounds": 2,
-   "uncovered_rounds": 2,
+   "rounds": 3,
+   "uncovered_rounds": 3,
    "fires_in_episode": [
+    38,
     39
    ],
-   "n_fires": 1,
-   "missed_rounds": 1,
-   "missed_rounds_uncovered": 1,
+   "n_fires": 2,
+   "rounds_under_active_hold": 3,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
   {
@@ -22,29 +24,29 @@
     0,
     1
    ],
-   "r_start": 49,
-   "r_end": 123,
+   "r_start": 48,
+   "r_end": 122,
    "rounds": 75,
-   "uncovered_rounds": 1,
-   "fires_in_episode": [],
-   "n_fires": 0,
-   "missed_rounds": 75,
-   "missed_rounds_uncovered": 1,
-   "episode_missed_entirely": true
+   "uncovered_rounds": 2,
+   "fires_in_episode": [
+    48
+   ],
+   "n_fires": 1,
+   "rounds_under_active_hold": 75,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
+   "episode_missed_entirely": false
   }
  ],
- "scene_rounds": 77,
- "scene_rounds_uncovered": 3,
- "missed_rounds": 76,
- "missed_rounds_uncovered": 2,
+ "scene_rounds": 78,
+ "scene_rounds_uncovered": 5,
+ "missed_rounds": 0,
+ "missed_rounds_uncovered": 0,
  "n_episodes": 2,
  "n_takes": 3,
- "n_episodes_missed_entirely": 1,
- "n_episodes_missed_entirely_uncovered": 1,
- "takes_outside_scene": [
-  38,
-  48
- ],
+ "n_episodes_missed_entirely": 0,
+ "n_episodes_missed_entirely_uncovered": 0,
+ "takes_outside_scene": [],
  "gid": "d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_6",
  "arm": "hold",
  "team": "Pantheon",

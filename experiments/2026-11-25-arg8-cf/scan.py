@@ -14,6 +14,16 @@ def scan_hold(g, seat, fires, log):
     en = other(seat)
     takes = [(f[0], tuple(f[3])) for f in fires if f[4] == "heal"]
     cache = {}
+    # active hold intervals from the bot's own log: take (r, builder, H) until its release of H (or the builder's death / game end)
+    act = []
+    for (r, i, k, gr) in log:
+        if k == "take":
+            H = (int(gr[0]), int(gr[1]))
+            end = next((r2 for (r2, i2, k2, gr2) in log if k2 == "release" and i2 == i and r2 >= r and (int(gr2[0]), int(gr2[1])) == H), g.n)
+            dead = g.died.get(i)
+            if dead is not None:
+                end = min(end, dead)
+            act.append((H, r, end))
     sp_ids = [i for i, b in g.born.items() if b[1] == "spike" and b[4] == en]
     rows = []      # (r, H, n_known, reach_ok, uncovered)
     for r in range(1, g.n):
@@ -21,12 +31,13 @@ def scan_hold(g, seat, fires, log):
         harv = [(i, s) for i, s in S.items() if s[0] == "harvester" and s[4] == seat]
         if not harv:
             continue
-        sp = [i for i in sp_ids if i in S]
+        Sn = at(g, r)
+        sp = [i for i in sp_ids if i in S or i in Sn]      # alive at the end of r-1 or of r (a spike placed this turn can be seen this turn)
         if not sp:
             continue
         for (hid, hs) in harv:
             H = (hs[1], hs[2])
-            near = [i for i in sp if cheb((S[i][1], S[i][2]), H) <= 1 and known_at(g, i, r, seat, cache)]
+            near = [i for i in sp if cheb((g.born[i][2], g.born[i][3]), H) <= 1 and known_at(g, i, r, seat, cache)]
             if len(near) != 1:
                 continue
             reach = set()
@@ -34,7 +45,7 @@ def scan_hold(g, seat, fires, log):
                 if known_at(g, i, r, seat, cache):
                     for dx in (-1, 0, 1):
                         for dy in (-1, 0, 1):
-                            reach.add((S[i][1] + dx, S[i][2] + dy))
+                            reach.add((g.born[i][2] + dx, g.born[i][3] + dy))
             blk = blockers(g, r - 1)
             stands = [q for q in [(H[0] + dx, H[1] + dy) for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))] if ok_tile(g, q, blk) and q not in reach]
             if not stands:
@@ -66,10 +77,11 @@ def scan_hold(g, seat, fires, log):
     for H, cur in ep:
         r1, r2 = cur[0][0], cur[-1][0]
         fired = [t for t, hh in takes if hh == H and r1 <= t <= r2 + 2]
-        mrounds = [r for r, unc in cur if not any(hh == H and r <= t <= r + 2 for t, hh in takes)]
-        mr_unc = [r for r, unc in cur if unc and not any(hh == H and r <= t <= r + 2 for t, hh in takes)]
+        held = lambda r: any(hh == H and a1 <= r <= a2 for hh, a1, a2 in act)   # noqa: E731
+        mrounds = [r for r, unc in cur if not held(r) and not any(hh == H and r <= t <= r + 2 for t, hh in takes)]
+        mr_unc = [r for r, unc in cur if unc and not held(r) and not any(hh == H and r <= t <= r + 2 for t, hh in takes)]
         res["episodes"].append({"H": H, "r_start": r1, "r_end": r2, "rounds": len(cur), "uncovered_rounds": sum(1 for r, u in cur if u),
-                                "fires_in_episode": fired[:6], "n_fires": len(fired), "missed_rounds": len(mrounds),
+                                "fires_in_episode": fired[:6], "n_fires": len(fired), "rounds_under_active_hold": sum(1 for r, u in cur if held(r)), "missed_rounds": len(mrounds),
                                 "missed_rounds_uncovered": len(mr_unc), "episode_missed_entirely": not fired})
         res["scene_rounds"] += len(cur); res["scene_rounds_uncovered"] += sum(1 for r, u in cur if u)
         res["missed_rounds"] += len(mrounds); res["missed_rounds_uncovered"] += len(mr_unc)
@@ -81,22 +93,37 @@ def scan_hold(g, seat, fires, log):
 
 
 def scan_ring(g, seat, fires, log):
+    """Per titanium plan (replay env 2) of any builder: what the bot's own ring_step said (diagnostic copy ship3d_ring_log logs `ringdiag`
+    at each early return): fire (the plan has barrier jobs), not-first (this builder's ring_first is another ore), late (enemy spike
+    reach already on the ore), skip (k = 0 free tiles after the all-or-none/stand/cut/price rule), or silent (ring_done, eco, off)."""
     en = other(seat)
-    fp = m_ring.first_ti_plan(g, log)
-    res = {"first_ti_plan": None, "n_fires": len(fires)}
-    if not fp:
-        return res
-    rp, u, O, jobs = fp
     cr = m_ring.core_ring(g, seat)
-    conv = {(x, y) for (k, x, y) in jobs if k == "c"}
-    free = [q for q in m_ring.ring_tiles(g, O) if g.env.get(q) == 0 and q not in cr and q not in conv and m_ring.occ(g, rp - 1, q) is None]
-    sp = spikes_near(g, rp - 1, O, en)
-    fired = [f for f in fires if tuple(f[3]) == O and abs(f[0] - rp) <= 2]
-    res["first_ti_plan"] = {"round": rp, "uid": u, "ore": O, "free_ring_tiles": len(free), "free": free, "enemy_spike_adjacent_true": len(sp),
-                            "price_rule_k_le_6_base_costs": len(free) <= 6, "fired_within_2": bool(fired),
-                            "barrier_jobs_in_plan": sum(1 for (k, x, y) in jobs if k == "b")}
-    res["scene"] = len(free) >= 1 and not sp
-    res["miss"] = res["scene"] and not fired
+    diag = {}
+    for (r, i, k, gr) in log:
+        if k == "ringdiag":
+            import re
+            m = re.search(r"ore=\((\d+),(\d+)\)", gr[1])
+            if m:
+                diag[(r, i, (int(m.group(1)), int(m.group(2))))] = (gr[0], gr[1])
+    plans = []
+    for (r, i, k, gr) in sorted(x for x in log if x[2] == "plan"):
+        O = (int(gr[0]), int(gr[1]))
+        if g.env.get(O) != 2:
+            continue
+        jobs = ast.literal_eval(gr[3])
+        conv = {(x, y) for (kk, x, y) in jobs if kk == "c"}
+        free = [q for q in m_ring.ring_tiles(g, O) if g.env.get(q) == 0 and q not in cr and q not in conv and m_ring.occ(g, r - 1, q) is None]
+        d = diag.get((r, i, O))
+        reason = "fire" if any(kk == "b" for (kk, x, y) in jobs) else (d[0] if d else "silent")
+        plans.append({"r": r, "uid": i, "ore": O, "reason": reason, "free_ring_tiles": len(free), "detail": d[1][:80] if d else None,
+                      "enemy_spike_adjacent_true": len(spikes_near(g, r - 1, O, en))})
+    res = {"n_fires": len(fires), "ti_plans": plans}
+    res["reasons"] = {k: sum(1 for p in plans if p["reason"] == k) for k in ("fire", "not-first", "late", "skip", "silent")}
+    res["evaluated_scene"] = [p for p in plans if p["reason"] in ("fire", "skip", "late") and p["free_ring_tiles"] >= 1]
+    res["n_eval_scene"] = len(res["evaluated_scene"])
+    res["n_eval_scene_missed"] = sum(1 for p in res["evaluated_scene"] if p["reason"] != "fire")
+    res["fire_without_free_tile_before"] = [p for p in plans if p["reason"] == "fire" and p["free_ring_tiles"] == 0]
+    res["first_ti_plan"] = plans[0] if plans else None
     res["fires_any_tile"] = [[f[0], tuple(f[3])] for f in fires]
     return res
 

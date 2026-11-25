@@ -5,16 +5,17 @@
     7,
     14
    ],
-   "r_start": 19,
+   "r_start": 18,
    "r_end": 23,
-   "rounds": 5,
-   "uncovered_rounds": 5,
+   "rounds": 6,
+   "uncovered_rounds": 6,
    "fires_in_episode": [
     21
    ],
    "n_fires": 1,
-   "missed_rounds": 2,
-   "missed_rounds_uncovered": 2,
+   "rounds_under_active_hold": 3,
+   "missed_rounds": 1,
+   "missed_rounds_uncovered": 1,
    "episode_missed_entirely": false
   },
   {
@@ -28,7 +29,8 @@
    "uncovered_rounds": 0,
    "fires_in_episode": [],
    "n_fires": 0,
-   "missed_rounds": 47,
+   "rounds_under_active_hold": 47,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": true
   },
@@ -37,17 +39,53 @@
     7,
     14
    ],
-   "r_start": 75,
+   "r_start": 74,
    "r_end": 170,
-   "rounds": 96,
-   "uncovered_rounds": 3,
+   "rounds": 97,
+   "uncovered_rounds": 4,
    "fires_in_episode": [
+    74,
     155
    ],
-   "n_fires": 1,
-   "missed_rounds": 93,
-   "missed_rounds_uncovered": 3,
+   "n_fires": 2,
+   "rounds_under_active_hold": 97,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
+  },
+  {
+   "H": [
+    14,
+    7
+   ],
+   "r_start": 25,
+   "r_end": 47,
+   "rounds": 23,
+   "uncovered_rounds": 5,
+   "fires_in_episode": [
+    26
+   ],
+   "n_fires": 1,
+   "rounds_under_active_hold": 22,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
+   "episode_missed_entirely": false
+  },
+  {
+   "H": [
+    14,
+    7
+   ],
+   "r_start": 52,
+   "r_end": 52,
+   "rounds": 1,
+   "uncovered_rounds": 1,
+   "fires_in_episode": [],
+   "n_fires": 0,
+   "rounds_under_active_hold": 0,
+   "missed_rounds": 1,
+   "missed_rounds_uncovered": 1,
+   "episode_missed_entirely": true
   },
   {
    "H": [
@@ -62,7 +100,8 @@
     25
    ],
    "n_fires": 1,
-   "missed_rounds": 1,
+   "rounds_under_active_hold": 2,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
@@ -71,16 +110,17 @@
     9,
     8
    ],
-   "r_start": 49,
+   "r_start": 48,
    "r_end": 53,
-   "rounds": 5,
-   "uncovered_rounds": 5,
+   "rounds": 6,
+   "uncovered_rounds": 6,
    "fires_in_episode": [
     49
    ],
    "n_fires": 1,
-   "missed_rounds": 4,
-   "missed_rounds_uncovered": 4,
+   "rounds_under_active_hold": 5,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": false
   },
   {
@@ -94,7 +134,8 @@
    "uncovered_rounds": 0,
    "fires_in_episode": [],
    "n_fires": 0,
-   "missed_rounds": 1,
+   "rounds_under_active_hold": 1,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": true
   },
@@ -109,7 +150,8 @@
    "uncovered_rounds": 0,
    "fires_in_episode": [],
    "n_fires": 0,
-   "missed_rounds": 2,
+   "rounds_under_active_hold": 2,
+   "missed_rounds": 0,
    "missed_rounds_uncovered": 0,
    "episode_missed_entirely": true
   },
@@ -124,39 +166,21 @@
    "uncovered_rounds": 3,
    "fires_in_episode": [],
    "n_fires": 0,
-   "missed_rounds": 119,
-   "missed_rounds_uncovered": 3,
+   "rounds_under_active_hold": 119,
+   "missed_rounds": 0,
+   "missed_rounds_uncovered": 0,
    "episode_missed_entirely": true
-  },
-  {
-   "H": [
-    14,
-    7
-   ],
-   "r_start": 26,
-   "r_end": 47,
-   "rounds": 22,
-   "uncovered_rounds": 4,
-   "fires_in_episode": [
-    26
-   ],
-   "n_fires": 1,
-   "missed_rounds": 21,
-   "missed_rounds_uncovered": 3,
-   "episode_missed_entirely": false
   }
  ],
- "scene_rounds": 299,
- "scene_rounds_uncovered": 20,
- "missed_rounds": 290,
- "missed_rounds_uncovered": 15,
- "n_episodes": 9,
+ "scene_rounds": 304,
+ "scene_rounds_uncovered": 25,
+ "missed_rounds": 2,
+ "missed_rounds_uncovered": 2,
+ "n_episodes": 10,
  "n_takes": 6,
- "n_episodes_missed_entirely": 4,
- "n_episodes_missed_entirely_uncovered": 1,
- "takes_outside_scene": [
-  74
- ],
+ "n_episodes_missed_entirely": 5,
+ "n_episodes_missed_entirely_uncovered": 2,
+ "takes_outside_scene": [],
  "gid": "97f56ca1-a643-4645-999a-120194fdafb7_game_3",
  "arm": "hold",
  "team": "Erebus",

@@ -1,50 +1,211 @@
 {
+ "n_fires": 0,
+ "ti_plans": [
+  {
+   "r": 14,
+   "uid": 3386649,
+   "ore": [
+    9,
+    5
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 7,
+   "detail": "ore=(9,5) k=0 barrier=5 harvester=36",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 17,
+   "uid": 535258593,
+   "ore": [
+    13,
+    5
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 6,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 18,
+   "uid": 493093644,
+   "ore": [
+    5,
+    9
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 6,
+   "detail": "ore=(5,9) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 21,
+   "uid": 242462236,
+   "ore": [
+    9,
+    9
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 7,
+   "detail": "ore=(9,9) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 29,
+   "uid": 535258593,
+   "ore": [
+    13,
+    5
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 7,
+   "detail": "ore=(13,5) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 40,
+   "uid": 242462236,
+   "ore": [
+    9,
+    9
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 6,
+   "detail": "ore=(9,9) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 45,
+   "uid": 3386649,
+   "ore": [
+    5,
+    13
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 7,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 62,
+   "uid": 493093644,
+   "ore": [
+    9,
+    5
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 7,
+   "detail": "ore=(9,5) k=0 barrier=6 harvester=46",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 71,
+   "uid": 242462236,
+   "ore": [
+    5,
+    9
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 5,
+   "detail": "ore=(5,9) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 1
+  },
+  {
+   "r": 87,
+   "uid": 3386649,
+   "ore": [
+    5,
+    13
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 7,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 107,
+   "uid": 3386649,
+   "ore": [
+    5,
+    13
+   ],
+   "reason": "silent",
+   "free_ring_tiles": 7,
+   "detail": null,
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 114,
+   "uid": 535258593,
+   "ore": [
+    13,
+    5
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 7,
+   "detail": "ore=(13,5) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 125,
+   "uid": 535258593,
+   "ore": [
+    13,
+    5
+   ],
+   "reason": "not-first",
+   "free_ring_tiles": 6,
+   "detail": "ore=(13,5) ring_first=(9, 5)",
+   "enemy_spike_adjacent_true": 0
+  }
+ ],
+ "reasons": {
+  "fire": 0,
+  "not-first": 7,
+  "late": 0,
+  "skip": 2,
+  "silent": 4
+ },
+ "evaluated_scene": [
+  {
+   "r": 14,
+   "uid": 3386649,
+   "ore": [
+    9,
+    5
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 7,
+   "detail": "ore=(9,5) k=0 barrier=5 harvester=36",
+   "enemy_spike_adjacent_true": 0
+  },
+  {
+   "r": 62,
+   "uid": 493093644,
+   "ore": [
+    9,
+    5
+   ],
+   "reason": "skip",
+   "free_ring_tiles": 7,
+   "detail": "ore=(9,5) k=0 barrier=6 harvester=46",
+   "enemy_spike_adjacent_true": 0
+  }
+ ],
+ "n_eval_scene": 2,
+ "n_eval_scene_missed": 2,
+ "fire_without_free_tile_before": [],
  "first_ti_plan": {
-  "round": 14,
+  "r": 14,
   "uid": 3386649,
   "ore": [
    9,
    5
   ],
+  "reason": "skip",
   "free_ring_tiles": 7,
-  "free": [
-   [
-    8,
-    4
-   ],
-   [
-    8,
-    5
-   ],
-   [
-    8,
-    6
-   ],
-   [
-    9,
-    6
-   ],
-   [
-    10,
-    4
-   ],
-   [
-    10,
-    5
-   ],
-   [
-    10,
-    6
-   ]
-  ],
-  "enemy_spike_adjacent_true": 0,
-  "price_rule_k_le_6_base_costs": false,
-  "fired_within_2": false,
-  "barrier_jobs_in_plan": 0
+  "detail": "ore=(9,5) k=0 barrier=5 harvester=36",
+  "enemy_spike_adjacent_true": 0
  },
- "n_fires": 0,
- "scene": true,
- "miss": true,
  "fires_any_tile": [],
  "gid": "05da3421-1349-4a73-9b9c-9013bcd1a254_game_5",
  "arm": "ring",
