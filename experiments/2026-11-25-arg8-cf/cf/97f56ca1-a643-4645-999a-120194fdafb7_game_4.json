@@ -1,0 +1,71 @@
+{
+ "gid": "97f56ca1-a643-4645-999a-120194fdafb7_game_4",
+ "arm": "hold",
+ "team": "Erebus",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 112084930,
+ "fires": [
+  [
+   132,
+   "b3@4",
+   539130230,
+   [
+    17,
+    16
+   ],
+   "heal"
+  ]
+ ],
+ "r_fire": 132,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 112084930 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_4/cf_rec.replay26",
+ "r_div": 132,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(539130230, ('builder_bot', '(14, 19)', '40', 'None', 'B'), ('builder_bot', '(14, 17)', '40', 'None', 'B'))]"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=131 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_4/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 112084930 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_4/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 151,
+ "rounds_cf": 1000,
+ "rounds_rec": 1000,
+ "diffs": [
+  {
+   "unit_id": 539130230,
+   "born": [
+    3,
+    "builder_bot",
+    26,
+    27
+   ],
+   "base_cf": [
+    [
+     "move",
+     14,
+     17
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     14,
+     19
+    ]
+   ]
+  }
+ ],
+ "sec": 15.6
+}

@@ -1,0 +1,47 @@
+{
+ "gid": "234a9dd1-4544-4fa8-8277-abb301045c84_game_1",
+ "arm": "risk",
+ "team": "Pantheon",
+ "map": "senja",
+ "seat": "A",
+ "seed": 807453468,
+ "fires": [
+  [
+   88,
+   "b4@35",
+   486894711,
+   [
+    23,
+    1
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 88,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_1/opp maps/senja.map26 --seed 807453468 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_1/cf_rec.replay26",
+ "r_div": 92,
+ "fid_diff": [
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 149
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 149
+ },
+ "cmd_react": "PUPPET_REACT_FROM=91 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_1/opp_react maps/senja.map26 --seed 807453468 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_1/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 149
+ },
+ "react_vs_record_first_diff": null,
+ "rounds_cf": 149,
+ "rounds_rec": 149,
+ "diffs": [],
+ "sec": 6.7
+}

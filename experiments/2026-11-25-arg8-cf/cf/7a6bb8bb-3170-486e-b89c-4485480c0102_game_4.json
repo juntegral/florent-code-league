@@ -1,0 +1,106 @@
+{
+ "gid": "7a6bb8bb-3170-486e-b89c-4485480c0102_game_4",
+ "arm": "ring",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 454026891,
+ "fires": [
+  [
+   1,
+   "b0@1",
+   427228379,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ],
+  [
+   271,
+   "b1@2",
+   531040718,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ],
+  [
+   538,
+   "b1@387",
+   43633107,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ],
+  [
+   813,
+   "b1@387",
+   43633107,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ],
+  [
+   964,
+   "b0@813",
+   868203058,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ]
+ ],
+ "r_fire": 1,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/7a6bb8bb-3170-486e-b89c-4485480c0102_game_4/opp maps/dovre.map26 --seed 454026891 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/7a6bb8bb-3170-486e-b89c-4485480c0102_game_4/cf_rec.replay26",
+ "r_div": 6,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(427228379, ('builder_bot', '(4, 0)', '40', 'None', 'A'), ('builder_bot', '(5, 0)', '40', 'None', 'A'))]",
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 185
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=5 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/7a6bb8bb-3170-486e-b89c-4485480c0102_game_4/opp_react maps/dovre.map26 --seed 454026891 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/7a6bb8bb-3170-486e-b89c-4485480c0102_game_4/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 196
+ },
+ "react_vs_record_first_diff": 56,
+ "rounds_cf": 196,
+ "rounds_rec": 185,
+ "diffs": [
+  {
+   "unit_id": 427228379,
+   "born": [
+    0,
+    "builder_bot",
+    4,
+    1
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     4,
+     0
+    ]
+   ]
+  }
+ ],
+ "sec": 8.5
+}

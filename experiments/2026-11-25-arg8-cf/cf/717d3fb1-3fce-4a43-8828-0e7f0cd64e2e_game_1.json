@@ -1,0 +1,87 @@
+{
+ "gid": "717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_1",
+ "arm": "hold",
+ "team": "Cookie SE",
+ "map": "senja",
+ "seat": "A",
+ "seed": 483411196,
+ "fires": [
+  [
+   70,
+   "b2@3",
+   62769575,
+   [
+    23,
+    1
+   ],
+   "heal"
+  ],
+  [
+   72,
+   "b2@3",
+   62769575,
+   [
+    22,
+    2
+   ],
+   "keep"
+  ],
+  [
+   131,
+   "b4@40",
+   985844173,
+   [
+    15,
+    5
+   ],
+   "heal"
+  ],
+  [
+   133,
+   "b4@40",
+   985844173,
+   [
+    15,
+    4
+   ],
+   "keep"
+  ],
+  [
+   170,
+   "b4@40",
+   985844173,
+   [
+    23,
+    2
+   ],
+   "keep"
+  ]
+ ],
+ "r_fire": 70,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_1/opp maps/senja.map26 --seed 483411196 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_1/cf_rec.replay26",
+ "r_div": 73,
+ "fid_diff": [
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 353
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 210
+ },
+ "cmd_react": "PUPPET_REACT_FROM=72 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_1/opp_react maps/senja.map26 --seed 483411196 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/717d3fb1-3fce-4a43-8828-0e7f0cd64e2e_game_1/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 88,
+ "rounds_cf": 1000,
+ "rounds_rec": 353,
+ "diffs": [],
+ "sec": 10.0
+}

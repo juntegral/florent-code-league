@@ -1,0 +1,95 @@
+{
+ "gid": "234a9dd1-4544-4fa8-8277-abb301045c84_game_3",
+ "arm": "risk",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "A",
+ "seed": 998794146,
+ "fires": [
+  [
+   18,
+   "b3@4",
+   306863957,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   61,
+   "b3@4",
+   306863957,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   68,
+   "b0@1",
+   302173097,
+   [
+    7,
+    7
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 18,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_3/opp maps/fano.map26 --seed 998794146 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_3/cf_rec.replay26",
+ "r_div": 85,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(954489091, ('conveyor', '(7, 0)', '20', '5', 'A'), ('conveyor', '(7, 2)', '20', '1', 'A'))]"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 314
+ },
+ "cmd_react": "PUPPET_REACT_FROM=84 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_3/opp_react maps/fano.map26 --seed 998794146 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/234a9dd1-4544-4fa8-8277-abb301045c84_game_3/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 447
+ },
+ "react_vs_record_first_diff": 109,
+ "rounds_cf": 447,
+ "rounds_rec": 1000,
+ "diffs": [
+  {
+   "unit_id": 302173097,
+   "born": [
+    0,
+    "builder_bot",
+    5,
+    5
+   ],
+   "base_cf": [
+    [
+     "build",
+     "conveyor",
+     7,
+     2,
+     1
+    ]
+   ],
+   "arm": [
+    [
+     "build",
+     "conveyor",
+     7,
+     0,
+     5
+    ]
+   ]
+  }
+ ],
+ "sec": 9.5
+}

@@ -1,0 +1,75 @@
+{
+ "gid": "89887dcc-4da1-4b66-b824-6709b8dd6dce_game_1",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "senja",
+ "seat": "A",
+ "seed": 2055642379,
+ "fires": [
+  [
+   17,
+   "b1@2",
+   744396701,
+   [
+    23,
+    1
+   ],
+   "barrier"
+  ],
+  [
+   65,
+   "b4@40",
+   616891178,
+   [
+    23,
+    1
+   ],
+   "barrier"
+  ]
+ ],
+ "r_fire": 17,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/89887dcc-4da1-4b66-b824-6709b8dd6dce_game_1/opp maps/senja.map26 --seed 2055642379 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/89887dcc-4da1-4b66-b824-6709b8dd6dce_game_1/cf_rec.replay26",
+ "r_div": 22,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(744396701, ('builder_bot', '(24, 2)', '40', 'None', 'A'), ('builder_bot', '(23, 2)', '40', 'None', 'A'))]"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 137
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 234
+ },
+ "cmd_react": "PUPPET_REACT_FROM=21 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/89887dcc-4da1-4b66-b824-6709b8dd6dce_game_1/opp_react maps/senja.map26 --seed 2055642379 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/89887dcc-4da1-4b66-b824-6709b8dd6dce_game_1/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 31,
+ "rounds_cf": 1000,
+ "rounds_rec": 137,
+ "diffs": [
+  {
+   "unit_id": 744396701,
+   "born": [
+    1,
+    "builder_bot",
+    17,
+    4
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     24,
+     2
+    ]
+   ]
+  }
+ ],
+ "sec": 11.2
+}

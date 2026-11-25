@@ -1,0 +1,91 @@
+{
+ "gid": "24e31a69-7ed5-4b3a-a132-a24680f6f7a4_game_4",
+ "arm": "risk",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1006147866,
+ "fires": [
+  [
+   130,
+   "b2@3",
+   633432990,
+   [
+    16,
+    16
+   ],
+   "detour"
+  ],
+  [
+   518,
+   "b0@1",
+   151884495,
+   [
+    15,
+    23
+   ],
+   "detour"
+  ],
+  [
+   563,
+   "b0@1",
+   151884495,
+   [
+    15,
+    23
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 130,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/24e31a69-7ed5-4b3a-a132-a24680f6f7a4_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 1006147866 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/24e31a69-7ed5-4b3a-a132-a24680f6f7a4_game_4/cf_rec.replay26",
+ "r_div": 138,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(633432990, ('builder_bot', '(17, 21)', '16', 'None', 'B'), ('builder_bot', '(15, 21)', '16', 'None', 'B'))]"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=137 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/24e31a69-7ed5-4b3a-a132-a24680f6f7a4_game_4/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 1006147866 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/24e31a69-7ed5-4b3a-a132-a24680f6f7a4_game_4/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 149,
+ "rounds_cf": 1000,
+ "rounds_rec": 1000,
+ "diffs": [
+  {
+   "unit_id": 633432990,
+   "born": [
+    2,
+    "builder_bot",
+    26,
+    26
+   ],
+   "base_cf": [
+    [
+     "move",
+     15,
+     21
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     17,
+     21
+    ]
+   ]
+  }
+ ],
+ "sec": 16.4
+}

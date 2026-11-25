@@ -1,0 +1,161 @@
+{
+ "gid": "ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_4",
+ "arm": "risk",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 458875872,
+ "fires": [
+  [
+   191,
+   "b0@156",
+   715118628,
+   [
+    17,
+    16
+   ],
+   "detour"
+  ],
+  [
+   312,
+   "b3@283",
+   294877741,
+   [
+    19,
+    29
+   ],
+   "detour"
+  ],
+  [
+   315,
+   "b0@264",
+   633100984,
+   [
+    17,
+    16
+   ],
+   "detour"
+  ],
+  [
+   340,
+   "b0@264",
+   633100984,
+   [
+    17,
+    16
+   ],
+   "detour"
+  ],
+  [
+   468,
+   "b2@463",
+   909945914,
+   [
+    17,
+    14
+   ],
+   "detour"
+  ],
+  [
+   476,
+   "b2@463",
+   909945914,
+   [
+    17,
+    14
+   ],
+   "detour"
+  ],
+  [
+   601,
+   "b3@574",
+   22599256,
+   [
+    19,
+    29
+   ],
+   "detour"
+  ],
+  [
+   622,
+   "b3@574",
+   22599256,
+   [
+    19,
+    29
+   ],
+   "detour"
+  ],
+  [
+   767,
+   "b2@463",
+   909945914,
+   [
+    13,
+    16
+   ],
+   "detour"
+  ],
+  [
+   780,
+   "b2@463",
+   909945914,
+   [
+    13,
+    16
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 191,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 458875872 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_4/cf_rec.replay26",
+ "r_div": 191,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(715118628, ('builder_bot', '(9, 23)', '40', 'None', 'B'), ('builder_bot', '(9, 21)', '40', 'None', 'B'))]"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 378
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=190 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_4/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/dovre.map26 --seed 458875872 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_4/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 197,
+ "rounds_cf": 1000,
+ "rounds_rec": 378,
+ "diffs": [
+  {
+   "unit_id": 715118628,
+   "born": [
+    155,
+    "builder_bot",
+    26,
+    26
+   ],
+   "base_cf": [
+    [
+     "move",
+     9,
+     21
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     9,
+     23
+    ]
+   ]
+  }
+ ],
+ "sec": 19.6
+}

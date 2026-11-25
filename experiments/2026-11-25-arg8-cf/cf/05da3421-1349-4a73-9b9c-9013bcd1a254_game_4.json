@@ -1,0 +1,66 @@
+{
+ "gid": "05da3421-1349-4a73-9b9c-9013bcd1a254_game_4",
+ "arm": "ring",
+ "team": "Erebus",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1628688187,
+ "fires": [
+  [
+   1,
+   "b0@1",
+   870072508,
+   [
+    5,
+    1
+   ],
+   "barrier"
+  ]
+ ],
+ "r_fire": 1,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/05da3421-1349-4a73-9b9c-9013bcd1a254_game_4/opp maps/dovre.map26 --seed 1628688187 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/05da3421-1349-4a73-9b9c-9013bcd1a254_game_4/cf_rec.replay26",
+ "r_div": 6,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(870072508, ('builder_bot', '(4, 0)', '40', 'None', 'A'), ('builder_bot', '(5, 0)', '40', 'None', 'A'))]",
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 172
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=5 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/05da3421-1349-4a73-9b9c-9013bcd1a254_game_4/opp_react maps/dovre.map26 --seed 1628688187 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/05da3421-1349-4a73-9b9c-9013bcd1a254_game_4/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 21,
+ "rounds_cf": 1000,
+ "rounds_rec": 172,
+ "diffs": [
+  {
+   "unit_id": 870072508,
+   "born": [
+    0,
+    "builder_bot",
+    4,
+    1
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     4,
+     0
+    ]
+   ]
+  }
+ ],
+ "sec": 12.8
+}

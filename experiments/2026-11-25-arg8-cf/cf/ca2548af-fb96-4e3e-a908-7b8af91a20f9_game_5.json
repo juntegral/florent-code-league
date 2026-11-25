@@ -1,0 +1,74 @@
+{
+ "gid": "ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_5",
+ "arm": "risk",
+ "team": "Cookie SE",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 423504525,
+ "fires": [
+  [
+   135,
+   "b2@3",
+   173990708,
+   [
+    25,
+    17
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 135,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/hallands.map26 --seed 423504525 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_5/cf_rec.replay26",
+ "r_div": 138,
+ "fid_diff": [
+  "B.titanium 283 != 292",
+  "B.buildings 101 != 100"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 226
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 243
+ },
+ "cmd_react": "PUPPET_REACT_FROM=137 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_5/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/hallands.map26 --seed 423504525 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_5/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 226
+ },
+ "react_vs_record_first_diff": 139,
+ "rounds_cf": 226,
+ "rounds_rec": 226,
+ "diffs": [
+  {
+   "unit_id": 173990708,
+   "born": [
+    2,
+    "builder_bot",
+    27,
+    27
+   ],
+   "base_cf": [
+    [
+     "move",
+     25,
+     20
+    ]
+   ],
+   "arm": [
+    [
+     "build",
+     "conveyor",
+     26,
+     19,
+     5
+    ]
+   ]
+  }
+ ],
+ "sec": 5.7
+}

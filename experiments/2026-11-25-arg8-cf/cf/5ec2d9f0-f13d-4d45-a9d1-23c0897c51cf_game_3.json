@@ -1,0 +1,77 @@
+{
+ "gid": "5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_3",
+ "arm": "risk",
+ "team": "EMPEROR Tung",
+ "map": "fano",
+ "seat": "A",
+ "seed": 71622247,
+ "fires": [
+  [
+   57,
+   "b2@3",
+   51459318,
+   [
+    8,
+    1
+   ],
+   "detour"
+  ],
+  [
+   59,
+   "b3@4",
+   558030559,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   78,
+   "b0@1",
+   416072160,
+   [
+    1,
+    8
+   ],
+   "detour"
+  ],
+  [
+   154,
+   "b0@1",
+   416072160,
+   [
+    1,
+    8
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 57,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_3/opp maps/fano.map26 --seed 71622247 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_3/cf_rec.replay26",
+ "r_div": 61,
+ "fid_diff": [
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 254
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 231
+ },
+ "cmd_react": "PUPPET_REACT_FROM=60 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_3/opp_react maps/fano.map26 --seed 71622247 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/5ec2d9f0-f13d-4d45-a9d1-23c0897c51cf_game_3/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 512
+ },
+ "react_vs_record_first_diff": 82,
+ "rounds_cf": 512,
+ "rounds_rec": 254,
+ "diffs": [],
+ "sec": 10.1
+}

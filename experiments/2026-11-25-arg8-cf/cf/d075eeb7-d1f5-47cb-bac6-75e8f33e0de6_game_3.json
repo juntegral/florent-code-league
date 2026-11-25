@@ -1,0 +1,85 @@
+{
+ "gid": "d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3",
+ "arm": "hold",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1834988279,
+ "fires": [
+  [
+   19,
+   "b0@1",
+   613654089,
+   [
+    8,
+    8
+   ],
+   "heal"
+  ],
+  [
+   21,
+   "b0@1",
+   613654089,
+   [
+    10,
+    9
+   ],
+   "keep"
+  ],
+  [
+   293,
+   "b2@285",
+   32500562,
+   [
+    7,
+    8
+   ],
+   "heal"
+  ]
+ ],
+ "r_fire": 19,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/fano.map26 --seed 1834988279 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3/cf_rec.replay26",
+ "r_div": 19,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(613654089, ('builder_bot', '(7, 9)', '40', 'None', 'B'), ('builder_bot', '(7, 8)', '28', 'None', 'B'))]"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 164
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 470
+ },
+ "cmd_react": "PUPPET_REACT_FROM=18 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/fano.map26 --seed 1834988279 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/d075eeb7-d1f5-47cb-bac6-75e8f33e0de6_game_3/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 336
+ },
+ "react_vs_record_first_diff": 33,
+ "rounds_cf": 336,
+ "rounds_rec": 164,
+ "diffs": [
+  {
+   "unit_id": 613654089,
+   "born": [
+    0,
+    "builder_bot",
+    10,
+    10
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     7,
+     9
+    ]
+   ]
+  }
+ ],
+ "sec": 7.4
+}

@@ -1,0 +1,154 @@
+{
+ "gid": "ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_3",
+ "arm": "risk",
+ "team": "Cookie SE",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1164066911,
+ "fires": [
+  [
+   44,
+   "b3@4",
+   736004376,
+   [
+    11,
+    5
+   ],
+   "detour"
+  ],
+  [
+   214,
+   "b1@2",
+   142771204,
+   [
+    9,
+    8
+   ],
+   "detour"
+  ],
+  [
+   318,
+   "b0@1",
+   350020321,
+   [
+    7,
+    14
+   ],
+   "detour"
+  ],
+  [
+   371,
+   "b1@371",
+   114792673,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   386,
+   "b1@371",
+   114792673,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   415,
+   "b1@415",
+   469387332,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   431,
+   "b1@415",
+   469387332,
+   [
+    9,
+    6
+   ],
+   "detour"
+  ],
+  [
+   473,
+   "b1@469",
+   882883185,
+   [
+    7,
+    7
+   ],
+   "detour"
+  ],
+  [
+   487,
+   "b1@469",
+   882883185,
+   [
+    7,
+    7
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 44,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/fano.map26 --seed 1164066911 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_3/cf_rec.replay26",
+ "r_div": 44,
+ "fid_diff": [
+  "B.titanium 42 != 50",
+  "B.buildings 13 != 12"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 272
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=43 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_3/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/fano.map26 --seed 1164066911 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/ca2548af-fb96-4e3e-a908-7b8af91a20f9_game_3/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 400
+ },
+ "react_vs_record_first_diff": 50,
+ "rounds_cf": 400,
+ "rounds_rec": 272,
+ "diffs": [
+  {
+   "unit_id": 736004376,
+   "born": [
+    3,
+    "builder_bot",
+    10,
+    12
+   ],
+   "base_cf": [
+    [
+     "move",
+     12,
+     9
+    ]
+   ],
+   "arm": [
+    [
+     "build",
+     "conveyor",
+     12,
+     9,
+     5
+    ]
+   ]
+  }
+ ],
+ "sec": 8.8
+}

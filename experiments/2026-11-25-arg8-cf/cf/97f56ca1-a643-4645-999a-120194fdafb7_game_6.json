@@ -1,0 +1,72 @@
+{
+ "gid": "97f56ca1-a643-4645-999a-120194fdafb7_game_6",
+ "arm": "hold",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 268694422,
+ "fires": [
+  [
+   33,
+   "b0@1",
+   462532949,
+   [
+    12,
+    15
+   ],
+   "heal"
+  ]
+ ],
+ "r_fire": 33,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/tjorn.map26 --seed 268694422 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_6/cf_rec.replay26",
+ "r_div": 33,
+ "fid_diff": [
+  "B.titanium 272 != 273",
+  "entities: server only [], local only [], changed [(327597211, ('harvester', '(12, 15)', '18', 'None', 'B'), ('harvester', '(12, 15)', '14', 'None', 'B')), (462532949, ('builder_bot', '(12, 16)', '32', 'None', 'B'), ('builder_bot', '(12, 17)', '32', 'None', 'B'))]"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 296
+ },
+ "server_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 845
+ },
+ "cmd_react": "PUPPET_REACT_FROM=32 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_6/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d maps/tjorn.map26 --seed 268694422 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/97f56ca1-a643-4645-999a-120194fdafb7_game_6/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 88,
+ "rounds_cf": 1000,
+ "rounds_rec": 296,
+ "diffs": [
+  {
+   "unit_id": 462532949,
+   "born": [
+    0,
+    "builder_bot",
+    16,
+    15
+   ],
+   "base_cf": [
+    [
+     "move",
+     12,
+     17
+    ]
+   ],
+   "arm": [
+    [
+     "heal",
+     12,
+     15
+    ]
+   ]
+  }
+ ],
+ "sec": 11.3
+}

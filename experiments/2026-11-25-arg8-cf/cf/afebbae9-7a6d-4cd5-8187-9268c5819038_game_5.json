@@ -1,0 +1,123 @@
+{
+ "gid": "afebbae9-7a6d-4cd5-8187-9268c5819038_game_5",
+ "arm": "risk",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 1562784743,
+ "fires": [
+  [
+   71,
+   "b3@4",
+   840033893,
+   [
+    5,
+    9
+   ],
+   "detour"
+  ],
+  [
+   87,
+   "b0@1",
+   740074660,
+   [
+    5,
+    13
+   ],
+   "detour"
+  ],
+  [
+   93,
+   "b2@3",
+   504536502,
+   [
+    14,
+    14
+   ],
+   "detour"
+  ],
+  [
+   98,
+   "b0@1",
+   740074660,
+   [
+    5,
+    13
+   ],
+   "detour"
+  ],
+  [
+   182,
+   "b2@3",
+   504536502,
+   [
+    14,
+    14
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 71,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_5/opp maps/hallands.map26 --seed 1562784743 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_5/cf_rec.replay26",
+ "r_div": 87,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(740074660, ('builder_bot', '(5, 6)', '40', 'None', 'A'), ('builder_bot', '(5, 5)', '40', 'None', 'A')), (790718018, ('builder_bot', '(5, 5)', '40', 'None', 'A'), ('builder_bot', '(6, 5)', '40', 'None', 'A'))]",
+  "store differs"
+ ],
+ "rec_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "cmd_react": "PUPPET_REACT_FROM=86 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_5/opp_react maps/hallands.map26 --seed 1562784743 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_5/cf_base.replay26",
+ "cf_result": {
+  "winner": "B",
+  "win_condition": "titanium_collected",
+  "turns": 1000
+ },
+ "react_vs_record_first_diff": 89,
+ "rounds_cf": 1000,
+ "rounds_rec": 1000,
+ "diffs": [
+  {
+   "unit_id": 740074660,
+   "born": [
+    0,
+    "builder_bot",
+    0,
+    0
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "unit_id": 790718018,
+   "born": [
+    1,
+    "builder_bot",
+    0,
+    1
+   ],
+   "base_cf": null,
+   "arm": [
+    [
+     "move",
+     5,
+     5
+    ]
+   ]
+  }
+ ],
+ "sec": 15.3
+}

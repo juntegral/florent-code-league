@@ -1,0 +1,84 @@
+{
+ "gid": "afebbae9-7a6d-4cd5-8187-9268c5819038_game_1",
+ "arm": "risk",
+ "team": "Erebus",
+ "map": "senja",
+ "seat": "A",
+ "seed": 1369114998,
+ "fires": [
+  [
+   42,
+   "b1@2",
+   588349089,
+   [
+    15,
+    5
+   ],
+   "detour"
+  ],
+  [
+   145,
+   "b0@1",
+   977128011,
+   [
+    3,
+    6
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 42,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_1/opp maps/senja.map26 --seed 1369114998 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_1/cf_rec.replay26",
+ "r_div": 42,
+ "fid_diff": [
+  "A.titanium 36 != 44",
+  "A.buildings 14 != 13"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 478
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 178
+ },
+ "cmd_react": "PUPPET_REACT_FROM=41 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_1/opp_react maps/senja.map26 --seed 1369114998 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_1/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 564
+ },
+ "react_vs_record_first_diff": 56,
+ "rounds_cf": 564,
+ "rounds_rec": 478,
+ "diffs": [
+  {
+   "unit_id": 588349089,
+   "born": [
+    1,
+    "builder_bot",
+    17,
+    4
+   ],
+   "base_cf": [
+    [
+     "move",
+     17,
+     1
+    ]
+   ],
+   "arm": [
+    [
+     "build",
+     "conveyor",
+     18,
+     2,
+     5
+    ]
+   ]
+  }
+ ],
+ "sec": 9.5
+}

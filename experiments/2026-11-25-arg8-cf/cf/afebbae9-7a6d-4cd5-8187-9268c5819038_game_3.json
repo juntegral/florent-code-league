@@ -1,0 +1,81 @@
+{
+ "gid": "afebbae9-7a6d-4cd5-8187-9268c5819038_game_3",
+ "arm": "risk",
+ "team": "Erebus",
+ "map": "fano",
+ "seat": "A",
+ "seed": 797359815,
+ "fires": [
+  [
+   20,
+   "b0@1",
+   248198781,
+   [
+    7,
+    7
+   ],
+   "detour"
+  ],
+  [
+   63,
+   "b3@4",
+   650210641,
+   [
+    8,
+    1
+   ],
+   "detour"
+  ]
+ ],
+ "r_fire": 20,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_3/opp maps/fano.map26 --seed 797359815 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_3/cf_rec.replay26",
+ "r_div": 20,
+ "fid_diff": [
+  "entities: server only [], local only [], changed [(248198781, ('builder_bot', '(8, 10)', '28', 'None', 'A'), ('builder_bot', '(7, 11)', '28', 'None', 'A'))]"
+ ],
+ "rec_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 194
+ },
+ "server_result": {
+  "winner": "B",
+  "win_condition": "core_destroyed",
+  "turns": 366
+ },
+ "cmd_react": "PUPPET_REACT_FROM=19 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up15/ship3d /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_3/opp_react maps/fano.map26 --seed 797359815 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg8work/afebbae9-7a6d-4cd5-8187-9268c5819038_game_3/cf_base.replay26",
+ "cf_result": {
+  "winner": "A",
+  "win_condition": "core_destroyed",
+  "turns": 225
+ },
+ "react_vs_record_first_diff": 52,
+ "rounds_cf": 225,
+ "rounds_rec": 194,
+ "diffs": [
+  {
+   "unit_id": 248198781,
+   "born": [
+    0,
+    "builder_bot",
+    5,
+    5
+   ],
+   "base_cf": [
+    [
+     "move",
+     7,
+     11
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     8,
+     10
+    ]
+   ]
+  }
+ ],
+ "sec": 5.5
+}
