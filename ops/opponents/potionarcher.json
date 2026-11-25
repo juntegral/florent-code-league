@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-25T06:24:32Z",
+ "last_updated": "2026-11-25T12:25:06Z",
  "team_id": "74ae65ff-96ae-4da5-a43e-692eb6fee38f",
  "team_name": "potionarcher",
  "versions": {
@@ -1663,6 +1663,7 @@
     }
    },
    "match_ids": [
+    "01081191-51cc-4b95-b837-39e6533d6faa",
     "0ebccfc3-2a0f-46dc-b845-1dfbc2d4fdbb",
     "15fde62a-9868-411d-90a8-2d9878814f46",
     "27dfd056-5938-44cd-b3e8-50398f3d0897",
@@ -1671,6 +1672,7 @@
     "48b2bcd9-b082-4eee-9d87-9c2fcc37a28c",
     "4fa02573-881c-468f-a778-79591fbd04a4",
     "5feca630-0409-40be-8b21-7db41abc77a1",
+    "600753dc-3123-4e26-bf7b-866a9c2317b7",
     "68701f9c-3787-4885-af7f-a2a802637054",
     "7e86d677-4ae1-4952-a7d2-77c5c4ab5790",
     "8eba84e8-d050-469f-932e-d0df77fd4af9",
@@ -1821,6 +1823,18 @@
    },
    "vs_us": {
     "matches": {
+     "01081191-51cc-4b95-b837-39e6533d6faa": {
+      "completed_at": "2026-11-25T06:40:35.452Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "hallands"
+      ],
+      "our_version": 12,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "0ebccfc3-2a0f-46dc-b845-1dfbc2d4fdbb": {
       "completed_at": "2026-11-22T05:40:34.185Z",
       "kind": "ladder",
@@ -1926,6 +1940,20 @@
       "our_version": 12,
       "score_opp": 5,
       "score_us": 2,
+      "we_won": false
+     },
+     "600753dc-3123-4e26-bf7b-866a9c2317b7": {
+      "completed_at": "2026-11-25T09:39:41.669Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "lofoten",
+       "tjorn",
+       "dovre"
+      ],
+      "our_version": 12,
+      "score_opp": 4,
+      "score_us": 3,
       "we_won": false
      },
      "68701f9c-3787-4885-af7f-a2a802637054": {
@@ -2108,9 +2136,9 @@
       "we_won": false
      }
     },
-    "n_matches": 21,
-    "we_lost": 12,
-    "we_won": 9
+    "n_matches": 23,
+    "we_lost": 13,
+    "we_won": 10
    }
   }
  }
