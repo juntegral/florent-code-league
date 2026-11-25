@@ -1,0 +1,160 @@
+$ python3 -I experiments/2026-11-25-build-c1n-e3/e3_misfire.py experiments/2026-11-25-build-c1n-e3/rows_fold_new.jsonl --me id_fold.py experiments/2026-11-25-build-c1n-e3/rows_fold_old.jsonl --me id_oldfold.py experiments/2026-11-25-build-c1n-e3/rows_fold_bmark.jsonl --me id_bmark.py
+== experiments/2026-11-25-build-c1n-e3/rows_fold_new.jsonl (me = id_fold.py)
+  early_sentinel.py  bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=979 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b10_rot_30x20   B win=B starts=[] ends=[] max_us=1397 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    A win=A starts=[] ends=[] max_us=1360 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    B win=B starts=[] ends=[] max_us=1446 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                A win=A starts=[] ends=[] max_us=943 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                B win=B starts=[] ends=[] max_us=2012 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 A win=A starts=[] ends=[] max_us=1851 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 B win=B starts=[] ends=[] max_us=928 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             A win=A starts=[] ends=[] max_us=1429 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             B win=B starts=[] ends=[] max_us=1213 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              A win=A starts=[] ends=[] max_us=1321 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              B win=B starts=[] ends=[] max_us=4581 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                A win=A starts=[] ends=[] max_us=1456 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                B win=B starts=[] ends=[] max_us=1390 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                A win=A starts=[] ends=[] max_us=887 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                B win=B starts=[] ends=[] max_us=1029 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1534 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   B win=B starts=[] ends=[] max_us=1408 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    A win=B starts=['r13 0:1', 'r33 1:2'] ends=[22, 40] max_us=1072 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    B win=B starts=['r10 0:1'] ends=[25] max_us=1223 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                A win=B starts=[] ends=[] max_us=1299 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                B win=B starts=[] ends=[] max_us=2251 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 A win=B starts=[] ends=[] max_us=961 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 B win=B starts=[] ends=[] max_us=779 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             A win=A starts=[] ends=[] max_us=1703 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             B win=B starts=[] ends=[] max_us=2467 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              A win=A starts=[] ends=[] max_us=863 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              B win=B starts=[] ends=[] max_us=1698 tle=0 caught=0 exit=0
+  siege_drain.py     senja                A win=A starts=[] ends=[] max_us=1202 tle=0 caught=0 exit=0
+  siege_drain.py     senja                B win=B starts=[] ends=[] max_us=1261 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                A win=A starts=['r22 0:1'] ends=[31] max_us=939 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                B win=B starts=['r29 0:1'] ends=[40] max_us=950 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1535 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   B win=A starts=[] ends=[] max_us=1492 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    A win=B starts=['r13 0:1', 'r293 0:2'] ends=[76] max_us=2617 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    B win=A starts=['r23 1:1 MISFIRE', 'r53 0:1', 'r260 2:2 MISFIRE'] ends=[28, 131, 296] max_us=1326 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                A win=B starts=[] ends=[] max_us=3646 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                B win=B starts=[] ends=[] max_us=1548 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 A win=A starts=[] ends=[] max_us=908 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 B win=B starts=[] ends=[] max_us=1039 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             A win=A starts=[] ends=[] max_us=1953 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             B win=B starts=[] ends=[] max_us=2707 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              A win=A starts=[] ends=[] max_us=1179 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              B win=B starts=[] ends=[] max_us=989 tle=0 caught=0 exit=0
+  spike_raider.py    senja                A win=A starts=[] ends=[] max_us=1302 tle=0 caught=0 exit=0
+  spike_raider.py    senja                B win=B starts=[] ends=[] max_us=1377 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                A win=A starts=[] ends=[] max_us=1181 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                B win=A starts=['r25 0:1'] ends=[40] max_us=1303 tle=0 caught=0 exit=0
+  total early_sentinel.py  games 16, games with a fold start 0, starts 0, misfire starts 0, games with a misfire 0
+  total siege_drain.py     games 16, games with a fold start 4, starts 5, misfire starts 0, games with a misfire 0
+  total spike_raider.py    games 16, games with a fold start 3, starts 6, misfire starts 2, games with a misfire 1
+  my max exec us per unit turn: 4581; tle turns 0; caught errors 0; tracebacks 0; bad exits 0
+== experiments/2026-11-25-build-c1n-e3/rows_fold_old.jsonl (me = id_oldfold.py)
+  early_sentinel.py  bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1409 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b10_rot_30x20   B win=B starts=[] ends=[] max_us=1455 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    A win=A starts=['r31 3:0 MISFIRE'] ends=[43] max_us=1450 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    B win=B starts=['r28 2:0 MISFIRE'] ends=[40] max_us=1322 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                A win=A starts=[] ends=[] max_us=2996 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                B win=B starts=[] ends=[] max_us=2508 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 A win=A starts=['r21 2:0 MISFIRE'] ends=[33] max_us=921 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 B win=B starts=['r21 3:0 MISFIRE'] ends=[29] max_us=1119 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             A win=A starts=[] ends=[] max_us=1644 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             B win=B starts=[] ends=[] max_us=1292 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              A win=A starts=[] ends=[] max_us=1367 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              B win=B starts=[] ends=[] max_us=2071 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                A win=A starts=[] ends=[] max_us=1343 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                B win=B starts=[] ends=[] max_us=1490 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                A win=A starts=['r62 3:0 MISFIRE'] ends=[262] max_us=1141 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                B win=B starts=['r43 1:0 MISFIRE'] ends=[79] max_us=813 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   A win=B starts=['r133 12:4 MISFIRE'] ends=[] max_us=1669 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   B win=B starts=['r107 9:6 MISFIRE'] ends=[220] max_us=1603 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    A win=A starts=['r24 1:1 MISFIRE'] ends=[54] max_us=980 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    B win=B starts=['r29 2:3'] ends=[771] max_us=1280 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                A win=B starts=['r161 7:2 MISFIRE'] ends=[936] max_us=1298 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                B win=B starts=[] ends=[] max_us=1568 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 A win=B starts=['r37 3:3 MISFIRE'] ends=[50] max_us=3501 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 B win=B starts=['r35 3:3 MISFIRE'] ends=[62] max_us=1173 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             A win=A starts=[] ends=[] max_us=2282 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             B win=A starts=['r269 5:3 MISFIRE'] ends=[] max_us=2145 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              A win=A starts=[] ends=[] max_us=1037 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              B win=B starts=[] ends=[] max_us=1210 tle=0 caught=0 exit=0
+  siege_drain.py     senja                A win=A starts=[] ends=[] max_us=1080 tle=0 caught=0 exit=0
+  siege_drain.py     senja                B win=B starts=[] ends=[] max_us=1043 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                A win=A starts=['r69 2:1 MISFIRE'] ends=[89] max_us=890 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                B win=B starts=['r44 1:1 MISFIRE'] ends=[80] max_us=1338 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   A win=B starts=['r217 2:4', 'r383 2:4', 'r452 2:4'] ends=[335, 405] max_us=1990 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   B win=A starts=['r347 5:3 MISFIRE', 'r491 5:3 MISFIRE', 'r598 5:3 MISFIRE', 'r796 5:3 MISFIRE', 'r865 5:3 MISFIRE', 'r923 5:3 MISFIRE'] ends=[426, 552, 728, 836, 894] max_us=1436 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    A win=A starts=['r89 1:1 MISFIRE'] ends=[] max_us=1184 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    B win=A starts=['r27 1:1 MISFIRE'] ends=[344] max_us=1202 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                A win=B starts=['r484 10:1 MISFIRE'] ends=[] max_us=2320 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                B win=B starts=[] ends=[] max_us=1409 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 A win=A starts=['r82 3:2 MISFIRE'] ends=[355] max_us=850 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 B win=B starts=[] ends=[] max_us=858 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             A win=A starts=['r227 7:1 MISFIRE'] ends=[308] max_us=2201 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             B win=B starts=['r332 4:1 MISFIRE'] ends=[] max_us=1566 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              A win=A starts=['r187 2:2 MISFIRE'] ends=[416] max_us=1212 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              B win=B starts=[] ends=[] max_us=1252 tle=0 caught=0 exit=0
+  spike_raider.py    senja                A win=A starts=[] ends=[] max_us=1332 tle=0 caught=0 exit=0
+  spike_raider.py    senja                B win=B starts=[] ends=[] max_us=1243 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                A win=A starts=[] ends=[] max_us=1096 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                B win=A starts=['r45 1:1 MISFIRE', 'r226 1:1 MISFIRE'] ends=[197] max_us=1637 tle=0 caught=0 exit=0
+  total early_sentinel.py  games 16, games with a fold start 6, starts 6, misfire starts 6, games with a misfire 6
+  total siege_drain.py     games 16, games with a fold start 10, starts 10, misfire starts 9, games with a misfire 9
+  total spike_raider.py    games 16, games with a fold start 10, starts 18, misfire starts 15, games with a misfire 9
+  my max exec us per unit turn: 3501; tle turns 0; caught errors 0; tracebacks 0; bad exits 0
+== experiments/2026-11-25-build-c1n-e3/rows_fold_bmark.jsonl (me = id_bmark.py)
+  early_sentinel.py  bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1612 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b10_rot_30x20   B win=B starts=[] ends=[] max_us=1214 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    A win=A starts=[] ends=[] max_us=1021 tle=0 caught=0 exit=0
+  early_sentinel.py  bank/b26_my_22x22    B win=B starts=[] ends=[] max_us=1234 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                A win=A starts=[] ends=[] max_us=1208 tle=0 caught=0 exit=0
+  early_sentinel.py  dovre                B win=B starts=[] ends=[] max_us=1804 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 A win=A starts=[] ends=[] max_us=925 tle=0 caught=0 exit=0
+  early_sentinel.py  fano                 B win=B starts=[] ends=[] max_us=2565 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             A win=A starts=[] ends=[] max_us=1577 tle=0 caught=0 exit=0
+  early_sentinel.py  hallands             B win=B starts=[] ends=[] max_us=1521 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              A win=A starts=[] ends=[] max_us=1305 tle=0 caught=0 exit=0
+  early_sentinel.py  heimaey              B win=B starts=[] ends=[] max_us=5686 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                A win=A starts=[] ends=[] max_us=1432 tle=0 caught=0 exit=0
+  early_sentinel.py  senja                B win=B starts=[] ends=[] max_us=1301 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                A win=A starts=[] ends=[] max_us=877 tle=0 caught=0 exit=0
+  early_sentinel.py  tjorn                B win=B starts=[] ends=[] max_us=874 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1670 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b10_rot_30x20   B win=B starts=[] ends=[] max_us=1667 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    A win=A starts=[] ends=[] max_us=1338 tle=0 caught=0 exit=0
+  siege_drain.py     bank/b26_my_22x22    B win=B starts=[] ends=[] max_us=852 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                A win=B starts=[] ends=[] max_us=1286 tle=0 caught=0 exit=0
+  siege_drain.py     dovre                B win=B starts=[] ends=[] max_us=2336 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 A win=B starts=[] ends=[] max_us=1143 tle=0 caught=0 exit=0
+  siege_drain.py     fano                 B win=B starts=[] ends=[] max_us=918 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             A win=A starts=[] ends=[] max_us=1930 tle=0 caught=0 exit=0
+  siege_drain.py     hallands             B win=B starts=[] ends=[] max_us=2067 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              A win=A starts=[] ends=[] max_us=982 tle=0 caught=0 exit=0
+  siege_drain.py     heimaey              B win=B starts=[] ends=[] max_us=1159 tle=0 caught=0 exit=0
+  siege_drain.py     senja                A win=A starts=[] ends=[] max_us=1109 tle=0 caught=0 exit=0
+  siege_drain.py     senja                B win=B starts=[] ends=[] max_us=1616 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                A win=A starts=[] ends=[] max_us=838 tle=0 caught=0 exit=0
+  siege_drain.py     tjorn                B win=B starts=[] ends=[] max_us=798 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   A win=B starts=[] ends=[] max_us=1542 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b10_rot_30x20   B win=A starts=[] ends=[] max_us=2994 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    A win=A starts=[] ends=[] max_us=2294 tle=0 caught=0 exit=0
+  spike_raider.py    bank/b26_my_22x22    B win=A starts=[] ends=[] max_us=2220 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                A win=B starts=[] ends=[] max_us=1478 tle=0 caught=0 exit=0
+  spike_raider.py    dovre                B win=B starts=[] ends=[] max_us=1597 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 A win=A starts=[] ends=[] max_us=1093 tle=0 caught=0 exit=0
+  spike_raider.py    fano                 B win=B starts=[] ends=[] max_us=699 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             A win=A starts=[] ends=[] max_us=1805 tle=0 caught=0 exit=0
+  spike_raider.py    hallands             B win=B starts=[] ends=[] max_us=1861 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              A win=A starts=[] ends=[] max_us=987 tle=0 caught=0 exit=0
+  spike_raider.py    heimaey              B win=B starts=[] ends=[] max_us=970 tle=0 caught=0 exit=0
+  spike_raider.py    senja                A win=A starts=[] ends=[] max_us=2034 tle=0 caught=0 exit=0
+  spike_raider.py    senja                B win=B starts=[] ends=[] max_us=1876 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                A win=A starts=[] ends=[] max_us=1296 tle=0 caught=0 exit=0
+  spike_raider.py    tjorn                B win=A starts=[] ends=[] max_us=1203 tle=0 caught=0 exit=0
+  total early_sentinel.py  games 16, games with a fold start 0, starts 0, misfire starts 0, games with a misfire 0
+  total siege_drain.py     games 16, games with a fold start 0, starts 0, misfire starts 0, games with a misfire 0
+  total spike_raider.py    games 16, games with a fold start 0, starts 0, misfire starts 0, games with a misfire 0
+  my max exec us per unit turn: 5686; tle turns 0; caught errors 0; tracebacks 0; bad exits 0
