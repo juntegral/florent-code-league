@@ -1,151 +1,176 @@
-"""Re-lay diagnosis, step 3: the first failing condition of each pair (out/pairs.jsonl from collect.py), tables.
-  python3 -I experiments/2026-11-25-relay-diag/classify.py > tables.md
-Conditions, in the order the code needs them (file:line = the uploaded v15 base folder up15/ship3d, the code that played
-the games; bots/v15 is a working copy that moves):
-  (a) dec_line.rebuild: A1 a builder holds b.ld on a dead tile (dec_line.py:149-159 take; reached from builder_respond
-      dec_line.py:590-594 only with ld["was"]).
-  (b) dec_line.reopen_check (dec_line.py:494-512, called from builder_observe dec_line.py:226-228):
-      B1 a builder sees a conveyor/splitter of mine vanish this turn (b.lost_now, builder.py:1258; mapmem.py:270-274)
-      B2 H is in that builder's b.ld_deliv (dec_line.py:498-499; added by world_home.track_delivered world_home.py:423-429)
-      B3 Builder.delivered(H) is false in that builder's memory (dec_line.py:505)
-      B4 H is closed on the board as that builder read it (dec_line.py:509, b.board_closed builder.py:228-232)
+"""Re-lay diagnosis, step 3: the first failing condition of each cut-but-alive pair (out/pairs.jsonl from collect.py).
+  python3 -I experiments/2026-11-25-relay-diag/classify.py > experiments/2026-11-25-relay-diag/tables.md
+file:line = the uploaded v15 base folder (up15/ship3d, the code that played these games; bots/v15 is a working copy
+that moves). The conditions, in the order the code needs them:
+  (a) dec_line.rebuild (dec_line.py:632-668, reached from builder_respond dec_line.py:593-595 only with b.ld on the tile)
+      A1 a builder holds b.ld on the dead tile when it dies (dec_line.take dec_line.py:149; the core names no heal alert for
+         a spike-touched tile dec_line.py:1048, self_sense skips it dec_line.py:288)
+  (b) dec_line.reopen_check (dec_line.py:494-512, every builder turn when line.rebuild, dec_line.py:226-228)
+      B1 a builder sees a conveyor/splitter of mine vanish this turn (b.lost_now builder.py:1258, mapmem.py:270-274)
+      B2 H is in that builder's b.ld_deliv (dec_line.py:498-499, filled by world_home.track_delivered world_home.py:423-429)
+      B3 Builder.delivered(H) false in that builder's memory (dec_line.py:506)
+      B4 H closed on the board as that builder read it (dec_line.py:509; builder.py:215-232; the core puts closed ores last
+         and cuts the board at 14 entries, core_unit.py:687-691)
       B5 the core receives R_REOPEN while the ore is ST_CLOSED (core_unit.py:362-367)
-      B6 the reopened ore is claimed by a builder that takes the task (dec_claim.pick_task dec_claim.py:980-1006;
-         skipped when the ore is in that builder's b.finished, dec_claim.py:998-999)
-  then the state at d (spike gone) and after."""
+  then the claim: a free worker (dec_claim.py:418-432; one claimed ore within Manhattan 2 holds it, dec_claim.py:473) and a
+  claimant that takes it (dec_claim.pick_task skips an ore in b.finished, dec_claim.py:998; b.finished.add builder.py:682;
+  a skipped claim keeps the worker busy until econ.assign_timeout 150, dec_claim.py:421)."""
 import json, os, sys
-from collections import Counter, defaultdict
+from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
-ST = {1: "open", 2: "claimed", 3: "closed", None: "absent"}
+ST = {1: "open", 2: "claimed", 3: "closed"}
 
 
-def stage(f):
-    rc = f["rc"]
+def state_at(hist, r):
+    s = None
+    for t, st, a, onb in hist:
+        if t <= r:
+            s = (st, a, onb)
+        else:
+            break
+    return s
+
+
+def bstage(f, upto):
+    """first failing condition of (b), from the events of rounds k-1 .. upto."""
+    rc = [x for x in f["rc"] if x[0] <= upto]
     ev = [e for r, n, e in rc]
-    if f["lost_seen_n"] == 0:
-        return "B1 nobody saw a conveyor of mine vanish"
+    if not any(x[0] <= upto for x in f["lost_seen"]):
+        return "B1"
     if not rc:
-        if f["nodl"] and all(True for _ in f["nodl"]):
-            return "B2 H not in ld_deliv of any builder that saw a loss"
-        return "B2 H not in ld_deliv of any builder that saw a loss"
+        return "B2"
     if not any(e.endswith("d=0") for e in ev):
-        return "B3 builder memory still shows H delivering (d=1)"
+        return "B3"
     if "queued" not in ev:
-        return "B4 H not closed on the board when the cut was seen (closed=0)"
-    recv = [x for x in f["core_ev"] if x[1] == "reopen_recv"]
+        r0 = min(r for r, n, e in rc if "closed=0" in e)
+        s = state_at(f["ore_hist"], r0)
+        if s is None:
+            return "B4 (ore unknown to the core)"
+        if s[0] == 3 and not s[2]:
+            return "B4 closed but off the board"
+        if s[0] == 3:
+            return "B4 closed on the board after the builder read it (lag)"
+        return "B4 ore was %s, not closed" % ST[s[0]]
+    recv = [x for x in f["core_ev"] if x[1] == "reopen_recv" and x[0] <= upto + 1]
     if not recv:
-        return "B5 R_REOPEN queued, not received by the core"
+        return "B5 queued, not yet received"
     if not any("st=3" in x[2] for x in recv):
-        return "B5 R_REOPEN received while the ore was not closed (st=%s)" % ",".join(sorted(set(x[2].split("st=")[1] for x in recv)))
-    return "B5 passed: ore reopened"
+        return "B5 received while not closed"
+    return "reopened"
 
 
-def at_d(f):
-    s = f["ore_at_d"]
-    st = ST[s[0]] if s else "absent"
-    if s and s[0] == 2:
-        n = str(s[1])
-        sk = f["skip"].get(n)
-        tk = f["task"].get(n)
-        if sk and sk[0] <= f["d"] <= sk[1] + 1:
-            return "claimed, claimant skips (b.finished)"
-        if tk and tk[0] <= f["d"] <= tk[1] + 1:
-            return "claimed, claimant works the task"
-        return "claimed, claimant other"
-    if s and not s[2]:
-        st += " (off board)"
-    return st
-
-
-def post(f):
-    """after d (d..end): did the ore get a working task, a reopen, a skip."""
-    d, e = f["d"], f["end"]
-    reopen_after = any(x[1] == "reopen_recv" and d <= x[0] <= e for x in f["core_ev"])
-    queued_after = any(ev == "queued" and d <= r <= e for r, n, ev in f["rc"])
-    work_after = any(v[1] >= d for v in f["task"].values())
-    skip_after = any(v[1] >= d for v in f["skip"].values())
-    return {"reopen_queued_after_d": queued_after, "reopen_recv_after_d": reopen_after,
-            "task_worked_after_d": work_after, "skip_after_d": skip_after}
+def label(f):
+    d = f["d"]
+    s = state_at(f["ore_hist"], d)
+    st = bstage(f, d)
+    if s is None or s[0] == 3:
+        if st == "reopened":
+            fin = [x for x in f["finish"] if x[0] <= d]
+            return "(b) passed, ore closed again before d" + (" (finish typ=%d)" % fin[-1][2] if fin else "")
+        return "(b) " + st
+    if s[0] == 1:
+        w = f["open_why_after_d"]
+        top = max(w, key=w.get) if w else "?"
+        return "open at d; not given: " + top
+    n = s[1]
+    post = f["post_status"]
+    if post.get("claimed: claimant skips", 0) and n is not None:
+        sk = f["skip"].get(str(n))
+        if sk and sk[0] <= d + 1 <= sk[1] + 1:
+            return "claimed at d; claimant skips it (b.finished)"
+    br = None
+    for k_ in post:
+        pass
+    tk = f["task"].get(str(n))
+    if tk and tk[0] <= d <= tk[1]:
+        return "claimed at d; claimant on the task"
+    return "claimed at d; claimant on another branch"
 
 
 def main():
     P = [json.loads(l) for l in open(os.path.join(HERE, "out", "pairs.jsonl"))]
-    out = []
-    print("# 표 (classify.py 출력, %d쌍)\n" % len(P))
-    print("$ python3 -I experiments/2026-11-25-relay-diag/classify.py > experiments/2026-11-25-relay-diag/tables.md\n")
-    # A
-    a = Counter()
+    print("# 표 (classify.py 출력, %d쌍, 41판)\n" % len(P))
+    print("명령: `python3 -I experiments/2026-11-25-relay-diag/classify.py > experiments/2026-11-25-relay-diag/tables.md`\n")
     for f in P:
-        took = [x for x in f["ld_dead"] if "ld take" in x[2]]
-        reb = [x for x in f["ld_dead"] if "ld rebuild" in x[2]]
-        held_at_k = [x for x in took if x[0] <= f["k"]]
-        a["A1 b.ld on a dead tile when it died: yes" if held_at_k else "A1 b.ld on a dead tile when it died: no"] += 1
-        if took:
-            a["  (b.ld taken on a dead tile at some round in the window)"] += 1
-        if reb:
-            a["  (ld rebuild on a dead tile)"] += 1
-    print("## 1. (a) rebuild 길\n\n| 조건 | 쌍 |\n|---|---|")
-    for k_, v in sorted(a.items()):
-        print("| %s | %d |" % (k_, v))
+        f["label"] = label(f)
+        f["bstage_end"] = bstage(f, f["end"])
+        f["respike5"] = bool(f["reocc"] and f["reocc"][1] == "spike" and f["reocc"][0] <= f["d"] + 5)
+        f["respike"] = bool(f["reocc"] and f["reocc"][1] == "spike")
+    # table 1: first failing condition at d
+    print("## 1. 가시가 사라진 순간 d의 첫 실패 조건 (쌍 단위)\n")
+    print("열: 쌍 수, 서로 다른 장면(base1·base5가 같은 상대·맵에서 똑같이 둔 판이 있어 같은 (상대, 맵, H, k, d)는 하나로 셈), 그중 새 적 가시가 d+5 안에 죽은 칸이나 H의 체비쇼프 1에 선 쌍(재점유, 결함 아님), 창 안(d…min(d+60, H 죽기 전)) 새 가시가 선 쌍, "
+          "그 뒤 다시 이어진 쌍(cut_b rec).\n")
+    print("| 첫 실패 조건 | n | 서로 다른 장면 | 재점유 d+5 | 재점유 창 안 | 나중에 다시 이어짐 |")
+    print("|---|---|---|---|---|---|")
+    uniq = lambda sub: len(set((f["team"], f["map"], tuple(f["hxy"]), f["k"], f["d"]) for f in sub))
+    c = Counter(f["label"] for f in P)
+    for k_, v in sorted(c.items(), key=lambda kv: -kv[1]):
+        sub = [f for f in P if f["label"] == k_]
+        print("| %s | %d | %d | %d | %d | %d |" % (k_, v, uniq(sub), sum(f["respike5"] for f in sub), sum(f["respike"] for f in sub),
+                                            sum(1 for f in sub if f["rec"] is not None)))
+    print("| 합 | %d | %d | %d | %d | %d |" % (len(P), uniq(P), sum(f["respike5"] for f in P), sum(f["respike"] for f in P),
+                                         sum(1 for f in P if f["rec"] is not None)))
+    # table 2: (a)
+    print("\n## 2. (a) rebuild 길\n")
+    a1 = sum(1 for f in P if any("ld take" in x[2] and x[0] <= f["k"] for x in f["ld_dead"]))
+    took = sum(1 for f in P if any("ld take" in x[2] for x in f["ld_dead"]))
+    reb = sum(1 for f in P if any("ld rebuild" in x[2] for x in f["ld_dead"]))
     rel = Counter()
     for f in P:
         for r, n, e in f["ld_dead"]:
             if "ld release" in e:
                 rel[e.split(") ", 1)[1] if ") " in e else e] += 1
-    print("\n(a)에서 죽은 칸을 잡았다가 놓은 이유(사건 수): %s\n" % dict(rel))
-    # B stages
-    c = Counter()
+    print("| 항목 | 쌍 |\n|---|---|")
+    print("| A1 죽을 때 그 칸에 b.ld를 쥔 빌더가 있음 | %d |" % a1)
+    print("| 창 안 어느 때든 죽은 칸에 b.ld (줄 알림·듀얼 알림 포함) | %d |" % took)
+    print("| ld rebuild가 죽은 칸에 놓음 | %d |" % reb)
+    print("\n죽은 칸 b.ld를 놓은 이유(사건 수): %s\n" % dict(rel))
+    # table 3: (b) first failing over the whole window
+    print("## 3. (b) reopen_check 길의 첫 실패, 창 끝까지(k−1 … min(d+60, H 죽기 전))\n")
+    print("| (b) 첫 실패 | 쌍 |\n|---|---|")
+    for k_, v in sorted(Counter(f["bstage_end"] for f in P).items()):
+        print("| %s | %d |" % (k_, v))
+    # table 4: rounds after d by status of ore H
+    print("\n## 4. d 뒤 라운드(…min(d+60, H 죽기 전))의 광석 H 상태 (쌍-라운드 합)\n")
+    tot = Counter()
     for f in P:
-        f["stage"] = stage(f)
-        f["at_d"] = at_d(f)
-        f.update(post(f))
-        c[f["stage"]] += 1
-    print("## 2. (b) reopen_check 길: 첫 실패 조건 (창 k−1 … min(d+60, H 죽기 전))\n\n| 첫 실패 | 쌍 |\n|---|---|")
-    for k_, v in sorted(c.items()):
+        for k_, v in f["post_status"].items():
+            tot[k_] += v
+    print("| 상태 | 쌍-라운드 |\n|---|---|")
+    for k_, v in tot.most_common():
         print("| %s | %d |" % (k_, v))
-    # cross: stage x state at d
-    print("\n## 3. 가시가 사라진 순간(d)의 광석 H 상태 × (b) 단계\n")
-    sd = Counter((f["stage"], f["at_d"]) for f in P)
-    cols = sorted(set(x[1] for x in sd))
-    print("| (b) 단계 | " + " | ".join(cols) + " |")
-    print("|---|" + "---|" * len(cols))
-    for s in sorted(set(x[0] for x in sd)):
-        print("| %s | " % s + " | ".join(str(sd.get((s, c_), 0)) for c_ in cols) + " |")
-    # after d
-    print("\n## 4. d 뒤(…min(d+60, H 죽기 전))\n\n| 항목 | 쌍 |\n|---|---|")
-    for k_ in ("reopen_queued_after_d", "reopen_recv_after_d", "task_worked_after_d", "skip_after_d"):
-        print("| %s | %d |" % (k_, sum(1 for f in P if f[k_])))
-    print("| 다시 이어짐(cut_b rec, d 뒤) | %d |" % sum(1 for f in P if f["rec"] is not None))
-    print("| 옛 줄 칸에 컨베이어(cut_b, d 뒤) | %d |" % sum(1 for f in P if f["first_conv_on_old_path"] is not None))
-    # reoccupation
-    print("\n## 5. 상대가 자리를 다시 잡음 (d … 창 끝, 죽은 칸이나 H의 체비쇼프 1에 새 적 가시, 또는 죽은 칸 위 적 건물)\n")
-    ro = Counter((f["reocc"][1] if f["reocc"] else "none") for f in P)
-    print("| 첫 재점유 | 쌍 |\n|---|---|")
-    for k_, v in sorted(ro.items()):
-        print("| %s | %d |" % (k_, v))
-    ro5 = sum(1 for f in P if f["reocc"] and f["reocc"][1] == "spike" and f["reocc"][0] <= f["d"] + 5)
-    print("\n새 가시가 d+5 안에 선 쌍: %d" % ro5)
-    # near builders
+    w = Counter()
+    for f in P:
+        for k_, v in f["open_why_after_d"].items():
+            w[k_] += v
+    print("\n열림인 라운드의 배정 안 된 이유(dec_claim.assign 로그): %s\n" % dict(w.most_common()))
+    bb = Counter()
+    for f in P:
+        for k_, v in f["busy_br_after_d"].items():
+            bb[k_] += v
+    print("'빈 일꾼 없음' 라운드의 바쁜 일꾼(클레임 쥔 일꾼)의 턴 쓰임(빌더-라운드): %s\n" % dict(bb.most_common()))
+    print("(/own = 그 턴에 그 빌더의 b.task가 있음, +skip = 그 턴에 PT skip finished)\n")
+    # table 5: near builders after d
     nb = Counter()
     for f in P:
         for k_, v in f["near_br"].items():
             nb[k_] += v
-    print("\n## 6. d 뒤 끊긴 자리(죽은 칸 체비쇼프 2) 안 우리 빌더의 턴 쓰임 (빌더-라운드)\n\n| 가지(Builder.turn) | 빌더-라운드 |\n|---|---|")
+    print("## 5. d 뒤 끊긴 자리(죽은 칸 체비쇼프 2) 안 우리 빌더의 턴 쓰임 (빌더-라운드)\n\n| Builder.turn 가지 | 빌더-라운드 |\n|---|---|")
     for k_, v in nb.most_common():
         print("| %s | %d |" % (k_, v))
-    print("\n가지 이름: task = 보드에서 받은 광석 일(pick_task → do_task), ld = 줄 알림 응답(builder_respond), explore = 일 없음 → 탐색, "
-          "idle/guard/sweep/forward = 탐색도 없음, defend = 포탑 처리, emergency = 코어 고침, pulse = 펄스 줄.")
-    # per opponent
-    print("\n## 7. 상대별 (b) 첫 실패\n")
-    po = Counter((f["team"], f["stage"][:2]) for f in P)
-    teams = sorted(set(f["team"] for f in P))
-    sts = sorted(set(f["stage"][:2] for f in P))
-    print("| 상대 | 쌍 | " + " | ".join(sts) + " |")
-    print("|---|---|" + "---|" * len(sts))
-    for t in teams:
-        print("| %s | %d | " % (t, sum(1 for f in P if f["team"] == t)) + " | ".join(str(po.get((t, s), 0)) for s in sts) + " |")
-    json.dump([{k_: f[k_] for k_ in ("gid", "hxy", "k", "d", "stage", "at_d", "reocc", "reopen_queued_after_d",
-                                     "task_worked_after_d", "skip_after_d", "rec")} for f in P],
+    # table 6: per opponent
+    print("\n## 6. 상대·맵별 쌍 수와 첫 실패(약칭)\n")
+    short = lambda s: s.split(";")[0].split(" (")[0][:28]
+    labs = sorted(set(short(f["label"]) for f in P))
+    print("| 상대 | 쌍 | 판 | " + " | ".join(labs) + " |")
+    print("|---|---|---|" + "---|" * len(labs))
+    for t in sorted(set(f["team"] for f in P)):
+        sub = [f for f in P if f["team"] == t]
+        cc = Counter(short(f["label"]) for f in sub)
+        print("| %s | %d | %d | " % (t, len(sub), len(set(f["gid"] for f in sub))) + " | ".join(str(cc.get(l, 0)) for l in labs) + " |")
+    print("\n맵: %s" % dict(Counter(f["map"] for f in P)))
+    json.dump([{k_: f[k_] for k_ in ("gid", "team", "map", "hxy", "spike", "k", "d", "end", "label", "bstage_end", "reocc",
+                                     "rec", "post_status", "finish", "skip", "task")} for f in P],
               open(os.path.join(HERE, "out", "classified.json"), "w"), indent=0)
 
 

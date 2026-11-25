@@ -1,0 +1,71 @@
+{
+ "date": "2026-11-25",
+ "question": "docs/selection-argument-9.md s12: why cut-but-alive harvesters are not re-linked after the enemy spike goes",
+ "kind": "diagnosis (read-only on bots/; print-only instrumented copy in scratch)",
+ "sample": {
+  "version": 15,
+  "arms": [
+   "base1",
+   "base5"
+  ],
+  "games": 41,
+  "pairs": 87,
+  "distinct_scenes": 74,
+  "source": "experiments/2026-11-25-arg9-counts3/out/cut_b.jsonl.gz (alive_at_gone and still_cut_at_d, version 15; Coreflood 5 pairs outside the arg8 game list)"
+ },
+ "fidelity": {
+  "null": 41,
+  "games": 41,
+  "first_attempt_divergences": [
+   "533e4d4c game_4 r248 (instrument v1)",
+   "fae4ceef game_7 r52 (instrument v3)"
+  ],
+  "note": "both reproduced (null) on a rerun of the same copy; read as CPU-time noise (cpu.soft_us gates), inference"
+ },
+ "commands": [
+  "python3 -I experiments/2026-11-25-relay-diag/instrument.py",
+  "python3 -I experiments/2026-11-25-relay-diag/run.py --jobs 3",
+  "python3 -I experiments/2026-11-25-relay-diag/collect.py",
+  "python3 -I experiments/2026-11-25-relay-diag/classify.py > experiments/2026-11-25-relay-diag/tables.md",
+  "python3 -I experiments/2026-11-25-relay-diag/coverage.py > experiments/2026-11-25-relay-diag/coverage.txt"
+ ],
+ "failed_commands": 0,
+ "first_failing_at_d": {
+  "B4 closed on core but off the board (dec_line.py:509; core_unit.py:687-691)": 20,
+  "open, no free worker (dec_claim.py:428-432)": 17,
+  "B2 H not in ld_deliv of the builder that saw the loss (dec_line.py:498-499)": 13,
+  "B3 that builder's memory still shows H delivering (dec_line.py:506)": 8,
+  "claimed, claimant on the task": 7,
+  "claimed, claimant skips it via b.finished (dec_claim.py:998-999)": 5,
+  "open, no free worker, a busy worker skips its claim": 5,
+  "B5 R_REOPEN queued, not yet received": 3,
+  "(b) passed, ore closed again before d": 3,
+  "claimed, claimant on another branch": 2,
+  "B4 closed same round, board not yet read": 2,
+  "B1 nobody saw a conveyor of mine vanish": 1,
+  "open, claimed ore within Manhattan 2 (dec_claim.py:473)": 1
+ },
+ "rebuild_path_a": {
+  "b_ld_on_dead_tile_when_it_died": 2,
+  "ld_rebuild_on_dead_tile": 0,
+  "why": "no heal alert for spike-touched tiles (dec_line.py:1048), self_sense skips them (dec_line.py:288)"
+ },
+ "reoccupied_new_spike_within_d5": 26,
+ "reconnected_later": 4,
+ "proposals": [
+  "P1 local re-lay of the dead tile through dec_line.rebuild when the spike is seen gone (I6 s3)",
+  "P2a reopen when the ore is off the board too (dec_line.py:509)",
+  "P2b defer R_REOPEN until the spike is gone",
+  "P2c clear b.finished for a re-given ore whose harvester stands and does not deliver (dec_claim.py:998)"
+ ],
+ "outputs": [
+  "README.md",
+  "tables.md",
+  "coverage.txt",
+  "out/pairs.jsonl",
+  "out/classified.json",
+  "runs/*.json",
+  "run_log.txt"
+ ],
+ "scratch": "/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/relaydiag (bot copy, work/<game>/diag.err, diag.replay26)"
+}

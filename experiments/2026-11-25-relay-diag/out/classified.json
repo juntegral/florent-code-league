@@ -1,14 +1,21 @@
 [
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_3",
+"team": "Pantheon",
+"map": "fano",
 "hxy": [
 7,
 14
 ],
+"spike": [
+9,
+12
+],
 "k": 18,
 "d": 35,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant works the task",
+"end": 61,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "B4 ore was claimed, not closed",
 "reocc": [
 35,
 "barrier",
@@ -17,21 +24,51 @@
 11
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": 57
+"rec": 57,
+"post_status": {
+"claimed: claimant does ld": 1,
+"claimed: claimant on the task": 23,
+"closed": 3
+},
+"finish": [
+[
+58,
+3,
+3
+]
+],
+"skip": {
+"3": [
+59,
+59,
+1
+]
+},
+"task": {
+"3": [
+17,
+57,
+41
+]
+}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_3",
+"team": "Pantheon",
+"map": "fano",
 "hxy": [
 9,
 8
 ],
+"spike": [
+9,
+10
+],
 "k": 219,
 "d": 231,
-"stage": "B3 builder memory still shows H delivering (d=1)",
-"at_d": "closed",
+"end": 291,
+"label": "(b) B3",
+"bstage_end": "B3",
 "reocc": [
 231,
 "barrier",
@@ -40,21 +77,32 @@
 9
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 50,
+"open": 11
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 21,
 25
 ],
+"spike": [
+24,
+25
+],
 "k": 48,
 "d": 59,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 119,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 59,
 "barrier",
@@ -63,21 +111,31 @@
 24
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 25,
 21
 ],
+"spike": [
+27,
+26
+],
 "k": 53,
 "d": 65,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "open",
+"end": 125,
+"label": "open at d; not given: no free worker",
+"bstage_end": "B4 ore was open, not closed",
 "reocc": [
 65,
 "barrier",
@@ -86,21 +144,39 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 26,
+"claimed: claimant skips": 4,
+"claimed: claimant does ld": 31
+},
+"finish": [],
+"skip": {
+"0": [
+92,
+94,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 53,
 "d": 65,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 125,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 65,
 "barrier",
@@ -109,21 +185,31 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_6",
+"team": "Pantheon",
+"map": "tjorn",
 "hxy": [
 13,
 16
 ],
+"spike": [
+15,
+16
+],
 "k": 57,
 "d": 69,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 79,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 69,
 "barrier",
@@ -132,21 +218,31 @@
 15
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 11
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "03038e51-fabe-46ad-9421-b3b07e015b30_game_7",
+"team": "Pantheon",
+"map": "heimaey",
 "hxy": [
 13,
 19
 ],
+"spike": [
+21,
+16
+],
 "k": 122,
 "d": 134,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 164,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 134,
 "barrier",
@@ -155,69 +251,131 @@
 17
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 31
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3",
+"team": "Torsko",
+"map": "fano",
 "hxy": [
 4,
 10
 ],
+"spike": [
+2,
+7
+],
 "k": 72,
 "d": 88,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant skips (b.finished)",
+"end": 148,
+"label": "claimed at d; claimant skips it (b.finished)",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant skips": 2,
+"closed": 59
+},
+"finish": [
+[
+85,
+4,
+4
+]
+],
+"skip": {
+"4": [
+86,
+90,
+5
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3",
+"team": "Torsko",
+"map": "fano",
 "hxy": [
 7,
 7
 ],
+"spike": [
+6,
+4
+],
 "k": 132,
 "d": 133,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 193,
+"label": "(b) passed, ore closed again before d",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 2,
+"claimed: claimant does ld": 59
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_3",
+"team": "Torsko",
+"map": "fano",
 "hxy": [
 9,
 6
 ],
+"spike": [
+6,
+4
+],
 "k": 132,
 "d": 133,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 193,
+"label": "(b) B5 queued, not yet received",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 2,
+"claimed: claimant does explore": 1,
+"claimed: claimant skips": 58
+},
+"finish": [],
+"skip": {
+"4": [
+136,
+193,
+58
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 13,
 14
 ],
+"spike": [
+5,
+3
+],
 "k": 91,
 "d": 110,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant other",
+"end": 144,
+"label": "claimed at d; claimant skips it (b.finished)",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 136,
 "spike",
@@ -226,53 +384,114 @@
 13
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant on the task": 1,
+"claimed: claimant skips": 1,
+"closed off board": 33
+},
+"finish": [
+[
+110,
+1,
+3
+]
+],
+"skip": {
+"1": [
+111,
+112,
+2
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 11,
 11
 ],
+"spike": [
+5,
+3
+],
 "k": 91,
 "d": 110,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed (off board)",
+"end": 170,
+"label": "(b) B2",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 9,
+"closed": 26,
+"claimed: claimant does ld": 26
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 14,
 14
 ],
+"spike": [
+5,
+3
+],
 "k": 91,
 "d": 110,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "open",
+"end": 170,
+"label": "open at d; not given: no free worker",
+"bstage_end": "B4 closed but off the board",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 13,
+"claimed: claimant skips": 2,
+"claimed: claimant on the task": 1,
+"closed off board": 45
+},
+"finish": [
+[
+113,
+1,
+3
+]
+],
+"skip": {
+"1": [
+114,
+115,
+2
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 7,
 15
 ],
+"spike": [
+4,
+11
+],
 "k": 164,
 "d": 176,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 236,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 176,
 "spike",
@@ -281,21 +500,32 @@
 10
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 33,
+"closed": 28
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_5",
+"team": "Torsko",
+"map": "hallands",
 "hxy": [
 5,
 9
 ],
+"spike": [
+4,
+11
+],
 "k": 212,
 "d": 230,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 290,
+"label": "(b) passed, ore closed again before d (finish typ=3)",
+"bstage_end": "reopened",
 "reocc": [
 230,
 "spike",
@@ -304,21 +534,44 @@
 10
 ]
 ],
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 38,
+"open": 23
+},
+"finish": [
+[
+223,
+3,
+3
+]
+],
+"skip": {
+"3": [
+224,
+227,
+4
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_5",
+"team": "Torsko",
+"map": "hallands",
 "hxy": [
 5,
 13
 ],
+"spike": [
+4,
+11
+],
 "k": 212,
 "d": 230,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 290,
+"label": "open at d; not given: no free worker (a busy worker skips its claim)",
+"bstage_end": "reopened",
 "reocc": [
 230,
 "spike",
@@ -327,21 +580,31 @@
 10
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_6",
+"team": "Torsko",
+"map": "tjorn",
 "hxy": [
 9,
 15
 ],
+"spike": [
+7,
+13
+],
 "k": 130,
 "d": 142,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 202,
+"label": "(b) B1",
+"bstage_end": "reopened",
 "reocc": [
 159,
 "spike",
@@ -350,133 +613,277 @@
 14
 ]
 ],
-"reopen_queued_after_d": true,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 33,
+"claimed: claimant does ld": 1,
+"claimed: claimant on the task": 20,
+"claimed: claimant does defend": 2,
+"claimed: claimant skips": 5
+},
+"finish": [
+[
+186,
+4,
+3
+]
+],
+"skip": {
+"4": [
+187,
+192,
+6
+]
+},
+"task": {
+"4": [
+165,
+185,
+21
+]
+}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_6",
+"team": "Torsko",
+"map": "tjorn",
 "hxy": [
 0,
 1
 ],
+"spike": [
+1,
+11
+],
 "k": 139,
 "d": 151,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 211,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 31,
+"open": 27,
+"claimed: claimant skips": 2,
+"claimed: claimant on the task": 1
+},
+"finish": [
+[
+202,
+4,
+3
+]
+],
+"skip": {
+"4": [
+203,
+204,
+2
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_6",
+"team": "Torsko",
+"map": "tjorn",
 "hxy": [
 0,
 0
 ],
+"spike": [
+1,
+11
+],
 "k": 139,
 "d": 151,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 211,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 19,
+"open": 39,
+"claimed: claimant skips": 2,
+"claimed: claimant on the task": 1
+},
+"finish": [
+[
+205,
+4,
+3
+]
+],
+"skip": {
+"4": [
+206,
+207,
+2
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_6",
+"team": "Torsko",
+"map": "tjorn",
 "hxy": [
 5,
 0
 ],
+"spike": [
+1,
+11
+],
 "k": 139,
 "d": 151,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 211,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 20,
+"open": 41
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_6",
+"team": "Torsko",
+"map": "tjorn",
 "hxy": [
 5,
 1
 ],
+"spike": [
+1,
+11
+],
 "k": 139,
 "d": 151,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 211,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 17,
+"open": 44
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 9,
 2
 ],
+"spike": [
+6,
+5
+],
 "k": 68,
 "d": 75,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 135,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 4,
+"claimed: claimant skips": 57
+},
+"finish": [],
+"skip": {
+"0": [
+80,
+135,
+56
+]
+},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 10,
 2
 ],
+"spike": [
+6,
+5
+],
 "k": 68,
 "d": 75,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
+"end": 135,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 18,
+"closed off board": 34,
+"open": 9
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "15f830e6-caa2-4564-aeeb-fd7709f7ec44_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 12,
 0
 ],
+"spike": [
+6,
+5
+],
 "k": 68,
 "d": 75,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
+"end": 135,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 18,
+"closed off board": 43
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_1",
+"team": "Erebus",
+"map": "senja",
 "hxy": [
 23,
 24
 ],
+"spike": [
+21,
+24
+],
 "k": 168,
 "d": 172,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 177,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 172,
 "spike",
@@ -485,37 +892,59 @@
 22
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 6
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_3",
+"team": "Erebus",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+11,
+8
+],
 "k": 247,
 "d": 111,
-"stage": "B1 nobody saw a conveyor of mine vanish",
-"at_d": "claimed, claimant other",
+"end": 171,
+"label": "claimed at d; claimant on another branch",
+"bstage_end": "B1",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant on the task": 23,
+"claimed: claimant does ld": 11,
+"closed": 27
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_3",
+"team": "Erebus",
+"map": "fano",
 "hxy": [
 9,
 8
 ],
+"spike": [
+11,
+8
+],
 "k": 263,
 "d": 277,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 279,
+"label": "open at d; not given: claimed ore within Manhattan 2",
+"bstage_end": "reopened",
 "reocc": [
 277,
 "spike",
@@ -524,21 +953,31 @@
 9
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 3
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_5",
+"team": "Erebus",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 57,
 "d": 74,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 83,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 74,
 "spike",
@@ -547,21 +986,31 @@
 24
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 10
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_5",
+"team": "Erebus",
+"map": "hallands",
 "hxy": [
 13,
 21
 ],
+"spike": [
+26,
+29
+],
 "k": 204,
 "d": 209,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 269,
+"label": "(b) B2",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 209,
 "barrier",
@@ -570,21 +1019,31 @@
 28
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6",
+"team": "Erebus",
+"map": "tjorn",
 "hxy": [
 12,
 15
 ],
+"spike": [
+14,
+16
+],
 "k": 19,
 "d": 31,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant works the task",
+"end": 38,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "B4 ore was claimed, not closed",
 "reocc": [
 31,
 "spike",
@@ -593,21 +1052,38 @@
 14
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 1,
+"claimed: claimant on the task": 7
+},
+"finish": [],
+"skip": {},
+"task": {
+"0": [
+18,
+38,
+21
+]
+}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6",
+"team": "Erebus",
+"map": "tjorn",
 "hxy": [
 12,
 16
 ],
+"spike": [
+16,
+16
+],
 "k": 80,
 "d": 81,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 141,
+"label": "(b) passed, ore closed again before d",
+"bstage_end": "reopened",
 "reocc": [
 81,
 "barrier",
@@ -616,21 +1092,40 @@
 15
 ]
 ],
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 1,
+"claimed: claimant does defend": 12,
+"claimed: claimant skips": 32,
+"claimed: claimant does ld": 16
+},
+"finish": [],
+"skip": {
+"0": [
+94,
+141,
+32
+]
+},
+"task": {}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_6",
+"team": "Erebus",
+"map": "tjorn",
 "hxy": [
 9,
 16
 ],
+"spike": [
+16,
+16
+],
 "k": 80,
 "d": 81,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant works the task",
+"end": 85,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "B4 ore was claimed, not closed",
 "reocc": [
 81,
 "spike",
@@ -639,21 +1134,37 @@
 15
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does defend": 5
+},
+"finish": [],
+"skip": {},
+"task": {
+"1": [
+79,
+85,
+7
+]
+}
 },
 {
 "gid": "264ae502-7c36-4b2e-b034-96b96c71ffdc_game_7",
+"team": "Erebus",
+"map": "heimaey",
 "hxy": [
 25,
 9
 ],
+"spike": [
+21,
+11
+],
 "k": 35,
 "d": 44,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 49,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 44,
 "spike",
@@ -662,37 +1173,84 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 6
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3",
+"team": "Cookie SE",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+10,
+9
+],
 "k": 22,
 "d": 27,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 87,
+"label": "(b) B5 queued, not yet received",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": 46
+"rec": 46,
+"post_status": {
+"closed": 24,
+"claimed: claimant does explore": 1,
+"claimed: claimant on the task": 15,
+"claimed: claimant does ld": 13,
+"claimed: claimant skips": 8
+},
+"finish": [
+[
+46,
+3,
+3
+]
+],
+"skip": {
+"1": [
+22,
+22,
+1
+],
+"3": [
+47,
+87,
+9
+]
+},
+"task": {
+"3": [
+32,
+45,
+14
+]
+}
 },
 {
 "gid": "3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3",
+"team": "Cookie SE",
+"map": "fano",
 "hxy": [
 8,
 8
 ],
+"spike": [
+10,
+9
+],
 "k": 22,
 "d": 27,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant works the task",
+"end": 61,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "B4 ore was claimed, not closed",
 "reocc": [
 53,
 "spike",
@@ -701,37 +1259,86 @@
 7
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 1,
+"claimed: claimant on the task": 2,
+"claimed: claimant skips": 4,
+"closed": 28
+},
+"finish": [
+[
+29,
+0,
+4
+]
+],
+"skip": {
+"0": [
+30,
+34,
+5
+]
+},
+"task": {
+"0": [
+21,
+28,
+8
+]
+}
 },
 {
 "gid": "3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3",
+"team": "Cookie SE",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+13,
+6
+],
 "k": 64,
 "d": 79,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant other",
+"end": 139,
+"label": "claimed at d; claimant skips it (b.finished)",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 1,
+"claimed: claimant skips": 24,
+"claimed: claimant does defend": 36
+},
+"finish": [],
+"skip": {
+"3": [
+80,
+103,
+24
+]
+},
+"task": {}
 },
 {
 "gid": "3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_7",
+"team": "Cookie SE",
+"map": "heimaey",
 "hxy": [
 16,
 17
 ],
+"spike": [
+19,
+16
+],
 "k": 29,
 "d": 38,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 48,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 40,
 "spike",
@@ -740,21 +1347,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 11
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "46f7fda2-4459-4af7-b5ab-1caf96a6945c_game_3",
+"team": "Pantheon",
+"map": "fano",
 "hxy": [
 7,
 14
 ],
+"spike": [
+9,
+12
+],
 "k": 59,
 "d": 77,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 111,
+"label": "open at d; not given: no free worker (a busy worker skips its claim)",
+"bstage_end": "reopened",
 "reocc": [
 77,
 "barrier",
@@ -763,21 +1380,31 @@
 13
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 35
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "46f7fda2-4459-4af7-b5ab-1caf96a6945c_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 21,
 25
 ],
+"spike": [
+24,
+25
+],
 "k": 48,
 "d": 59,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 119,
+"label": "open at d; not given: no free worker (a busy worker skips its claim)",
+"bstage_end": "reopened",
 "reocc": [
 59,
 "barrier",
@@ -786,21 +1413,31 @@
 24
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "46f7fda2-4459-4af7-b5ab-1caf96a6945c_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 25,
 21
 ],
+"spike": [
+27,
+26
+],
 "k": 53,
 "d": 65,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "open",
+"end": 125,
+"label": "open at d; not given: no free worker",
+"bstage_end": "B4 ore was open, not closed",
 "reocc": [
 65,
 "barrier",
@@ -809,21 +1446,38 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 20,
+"claimed: claimant skips": 41
+},
+"finish": [],
+"skip": {
+"0": [
+86,
+125,
+40
+]
+},
+"task": {}
 },
 {
 "gid": "46f7fda2-4459-4af7-b5ab-1caf96a6945c_game_5",
+"team": "Pantheon",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 53,
 "d": 65,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 125,
+"label": "open at d; not given: no free worker (a busy worker skips its claim)",
+"bstage_end": "reopened",
 "reocc": [
 65,
 "barrier",
@@ -832,37 +1486,58 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 19,
 19
 ],
+"spike": [
+18,
+17
+],
 "k": 112,
 "d": 127,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 187,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 31,
+"closed": 30
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_4",
+"team": "Torsko",
+"map": "dovre",
 "hxy": [
 23,
 15
 ],
+"spike": [
+22,
+17
+],
 "k": 142,
 "d": 154,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 214,
+"label": "(b) B2",
+"bstage_end": "reopened",
 "reocc": [
 168,
 "spike",
@@ -871,37 +1546,65 @@
 18
 ]
 ],
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 25,
+"open": 5,
+"claimed: claimant skips": 31
+},
+"finish": [],
+"skip": {
+"0": [
+185,
+214,
+30
+]
+},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_5",
+"team": "Torsko",
+"map": "hallands",
 "hxy": [
 21,
 25
 ],
+"spike": [
+28,
+26
+],
 "k": 92,
 "d": 152,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed",
+"end": 212,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_5",
+"team": "Torsko",
+"map": "hallands",
 "hxy": [
 17,
 25
 ],
+"spike": [
+25,
+27
+],
 "k": 133,
 "d": 175,
-"stage": "B3 builder memory still shows H delivering (d=1)",
-"at_d": "closed (off board)",
+"end": 219,
+"label": "(b) B3",
+"bstage_end": "B3",
 "reocc": [
 193,
 "spike",
@@ -910,21 +1613,31 @@
 29
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 45
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_5",
+"team": "Torsko",
+"map": "hallands",
 "hxy": [
 13,
 21
 ],
+"spike": [
+25,
+27
+],
 "k": 133,
 "d": 175,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 235,
+"label": "(b) B2",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 193,
 "spike",
@@ -933,21 +1646,31 @@
 29
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 25,
 9
 ],
+"spike": [
+21,
+11
+],
 "k": 71,
 "d": 74,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 91,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 83,
 "spike",
@@ -956,53 +1679,84 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 8,
+"closed": 10
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 22,
 2
 ],
+"spike": [
+21,
+11
+],
 "k": 71,
 "d": 74,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 134,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 23,
 1
 ],
+"spike": [
+21,
+11
+],
 "k": 71,
 "d": 74,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 134,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 16,
 17
 ],
+"spike": [
+18,
+16
+],
 "k": 157,
 "d": 169,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
+"end": 175,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": [
 169,
 "spike",
@@ -1011,21 +1765,31 @@
 17
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 7
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 15,
 17
 ],
+"spike": [
+18,
+16
+],
 "k": 157,
 "d": 169,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
+"end": 172,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": [
 169,
 "spike",
@@ -1034,67 +1798,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 4
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
 "hxy": [
 16,
 18
 ],
-"k": 160,
-"d": 172,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
-"reocc": [
-172,
-"spike",
-[
-17,
-17
-]
-],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
-},
-{
-"gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
-"hxy": [
-15,
-18
-],
-"k": 160,
-"d": 172,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
-"reocc": [
-172,
-"spike",
-[
-17,
-17
-]
-],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
-},
-{
-"gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
-"hxy": [
-13,
+"spike": [
+19,
 19
 ],
 "k": 160,
 "d": 172,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed (off board)",
+"end": 175,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": [
 172,
 "spike",
@@ -1103,21 +1831,97 @@
 17
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 4
+},
+"finish": [],
+"skip": {},
+"task": {}
+},
+{
+"gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
+"hxy": [
+15,
+18
+],
+"spike": [
+19,
+19
+],
+"k": 160,
+"d": 172,
+"end": 188,
+"label": "(b) B2",
+"bstage_end": "B2",
+"reocc": [
+172,
+"spike",
+[
+17,
+17
+]
+],
+"rec": null,
+"post_status": {
+"closed": 17
+},
+"finish": [],
+"skip": {},
+"task": {}
+},
+{
+"gid": "533e4d4c-89b6-468c-ac62-65b6f9486950_game_7",
+"team": "Torsko",
+"map": "heimaey",
+"hxy": [
+13,
+19
+],
+"spike": [
+19,
+19
+],
+"k": 160,
+"d": 172,
+"end": 188,
+"label": "(b) B2",
+"bstage_end": "B2",
+"reocc": [
+172,
+"spike",
+[
+17,
+17
+]
+],
+"rec": null,
+"post_status": {
+"closed off board": 17
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_1",
+"team": "Cookie SE",
+"map": "senja",
 "hxy": [
 22,
 17
 ],
+"spike": [
+21,
+19
+],
 "k": 30,
 "d": 36,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 96,
+"label": "open at d; not given: no free worker (a busy worker skips its claim)",
+"bstage_end": "reopened",
 "reocc": [
 91,
 "spike",
@@ -1126,21 +1930,39 @@
 17
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": 68
+"rec": 68,
+"post_status": {
+"open": 35,
+"claimed: claimant skips": 23,
+"claimed: claimant does ld": 3
+},
+"finish": [],
+"skip": {
+"2": [
+72,
+93,
+22
+]
+},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_3",
+"team": "Cookie SE",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+10,
+8
+],
 "k": 19,
 "d": 29,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant works the task",
+"end": 89,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "reopened",
 "reocc": [
 80,
 "spike",
@@ -1149,53 +1971,131 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant on the task": 46,
+"claimed: claimant skips": 2,
+"closed": 13
+},
+"finish": [
+[
+74,
+3,
+4
+]
+],
+"skip": {
+"1": [
+18,
+19,
+2
+],
+"3": [
+75,
+77,
+3
+]
+},
+"task": {
+"3": [
+24,
+73,
+50
+]
+}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_3",
+"team": "Cookie SE",
+"map": "fano",
 "hxy": [
 7,
 14
 ],
+"spike": [
+9,
+12
+],
 "k": 58,
 "d": 78,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant works the task",
+"end": 138,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": true,
-"skip_after_d": true,
-"rec": 88
+"rec": 88,
+"post_status": {
+"claimed: claimant on the task": 16,
+"closed": 13,
+"claimed: claimant does emergency": 23,
+"claimed: claimant skips": 8,
+"claimed: claimant does defend": 1
+},
+"finish": [
+[
+93,
+1,
+3
+]
+],
+"skip": {
+"1": [
+94,
+137,
+9
+]
+},
+"task": {
+"1": [
+62,
+92,
+31
+]
+}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_4",
+"team": "Cookie SE",
+"map": "dovre",
 "hxy": [
 23,
 15
 ],
+"spike": [
+28,
+25
+],
 "k": 60,
 "d": 79,
-"stage": "B3 builder memory still shows H delivering (d=1)",
-"at_d": "closed (off board)",
+"end": 139,
+"label": "(b) B2",
+"bstage_end": "B3",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 27,
+"closed": 34
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_6",
+"team": "Cookie SE",
+"map": "tjorn",
 "hxy": [
 12,
 15
 ],
+"spike": [
+15,
+16
+],
 "k": 127,
 "d": 139,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 146,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 139,
 "spike",
@@ -1204,21 +2104,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 8
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_6",
+"team": "Cookie SE",
+"map": "tjorn",
 "hxy": [
 12,
 16
 ],
+"spike": [
+15,
+16
+],
 "k": 127,
 "d": 139,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 146,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 139,
 "spike",
@@ -1227,21 +2137,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 8
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_6",
+"team": "Cookie SE",
+"map": "tjorn",
 "hxy": [
 13,
 16
 ],
+"spike": [
+15,
+16
+],
 "k": 127,
 "d": 139,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 154,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": [
 146,
 "spike",
@@ -1250,21 +2170,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 16
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_6",
+"team": "Cookie SE",
+"map": "tjorn",
 "hxy": [
 8,
 16
 ],
+"spike": [
+15,
+16
+],
 "k": 127,
 "d": 139,
-"stage": "B2 H not in ld_deliv of any builder that saw a loss",
-"at_d": "closed",
+"end": 163,
+"label": "(b) B2",
+"bstage_end": "B2",
 "reocc": [
 146,
 "spike",
@@ -1273,21 +2203,31 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 25
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_7",
+"team": "Cookie SE",
+"map": "heimaey",
 "hxy": [
 16,
 17
 ],
+"spike": [
+19,
+16
+],
 "k": 29,
 "d": 37,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 40,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 37,
 "spike",
@@ -1296,53 +2236,83 @@
 16
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 4
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_1",
+"team": "EMPEROR Tung",
+"map": "senja",
 "hxy": [
 22,
 24
 ],
+"spike": [
+21,
+21
+],
 "k": 36,
 "d": 41,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 101,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_1",
+"team": "EMPEROR Tung",
+"map": "senja",
 "hxy": [
 14,
 20
 ],
+"spike": [
+16,
+19
+],
 "k": 42,
 "d": 46,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 106,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_3",
+"team": "EMPEROR Tung",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+10,
+9
+],
 "k": 18,
 "d": 30,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed",
+"end": 65,
+"label": "(b) B4 closed on the board after the builder read it (lag)",
+"bstage_end": "B4 closed on the board after the builder read it (lag)",
 "reocc": [
 57,
 "spike",
@@ -1351,21 +2321,37 @@
 6
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 36
+},
+"finish": [],
+"skip": {
+"1": [
+17,
+19,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_3",
+"team": "EMPEROR Tung",
+"map": "fano",
 "hxy": [
 7,
 14
 ],
+"spike": [
+9,
+12
+],
 "k": 38,
 "d": 61,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant other",
+"end": 80,
+"label": "claimed at d; claimant skips it (b.finished)",
+"bstage_end": "reopened",
 "reocc": [
 72,
 "spike",
@@ -1374,37 +2360,79 @@
 13
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 16,
+"claimed: claimant skips": 4
+},
+"finish": [],
+"skip": {
+"3": [
+62,
+65,
+4
+]
+},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_4",
+"team": "EMPEROR Tung",
+"map": "dovre",
 "hxy": [
 23,
 15
 ],
+"spike": [
+28,
+25
+],
 "k": 66,
 "d": 87,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 147,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 56,
+"claimed: claimant does ?": 1,
+"claimed: claimant on the task": 1,
+"claimed: claimant skips": 3
+},
+"finish": [
+[
+144,
+1,
+4
+]
+],
+"skip": {
+"1": [
+145,
+147,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_5",
+"team": "EMPEROR Tung",
+"map": "hallands",
 "hxy": [
 21,
 25
 ],
+"spike": [
+27,
+26
+],
 "k": 46,
 "d": 57,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 65,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 57,
 "spike",
@@ -1413,21 +2441,37 @@
 26
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 9
+},
+"finish": [],
+"skip": {
+"2": [
+45,
+47,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_5",
+"team": "EMPEROR Tung",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 91,
 "d": 98,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 145,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 98,
 "spike",
@@ -1436,21 +2480,31 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 48
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_7",
+"team": "EMPEROR Tung",
+"map": "heimaey",
 "hxy": [
 25,
 9
 ],
+"spike": [
+21,
+11
+],
 "k": 27,
 "d": 40,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 72,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 64,
 "spike",
@@ -1459,21 +2513,31 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 33
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_1",
+"team": "Erebus",
+"map": "senja",
 "hxy": [
 23,
 24
 ],
+"spike": [
+21,
+24
+],
 "k": 126,
 "d": 135,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 143,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 135,
 "spike",
@@ -1482,21 +2546,31 @@
 22
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 9
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_1",
+"team": "Erebus",
+"map": "senja",
 "hxy": [
 23,
 24
 ],
+"spike": [
+23,
+22
+],
 "k": 126,
 "d": 140,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 143,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 143,
 "gunner",
@@ -1505,37 +2579,59 @@
 23
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 4
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_3",
+"team": "Erebus",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+11,
+8
+],
 "k": 315,
 "d": 111,
-"stage": "B1 nobody saw a conveyor of mine vanish",
-"at_d": "claimed, claimant other",
+"end": 171,
+"label": "claimed at d; claimant on another branch",
+"bstage_end": "B1",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant on the task": 23,
+"claimed: claimant does ld": 11,
+"closed": 27
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_5",
+"team": "Erebus",
+"map": "hallands",
 "hxy": [
 25,
 21
 ],
+"spike": [
+27,
+26
+],
 "k": 57,
 "d": 59,
-"stage": "B5 R_REOPEN queued, not received by the core",
-"at_d": "closed",
+"end": 59,
+"label": "(b) B5 queued, not yet received",
+"bstage_end": "B5 queued, not yet received",
 "reocc": [
 59,
 "spike",
@@ -1544,21 +2640,31 @@
 22
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 1
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_5",
+"team": "Erebus",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 57,
 "d": 59,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 119,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": [
 60,
 "barrier",
@@ -1567,37 +2673,59 @@
 27
 ]
 ],
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 11,
+"open": 50
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_5",
+"team": "Erebus",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+24,
+22
+],
 "k": 57,
 "d": 61,
-"stage": "B5 passed: ore reopened",
-"at_d": "closed",
+"end": 121,
+"label": "(b) B3",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": true,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 9,
+"open": 52
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_6",
+"team": "Erebus",
+"map": "tjorn",
 "hxy": [
 12,
 15
 ],
+"spike": [
+14,
+16
+],
 "k": 19,
 "d": 31,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "claimed, claimant works the task",
+"end": 38,
+"label": "claimed at d; claimant on the task",
+"bstage_end": "B4 ore was claimed, not closed",
 "reocc": [
 31,
 "spike",
@@ -1606,21 +2734,38 @@
 14
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": true,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 1,
+"claimed: claimant on the task": 7
+},
+"finish": [],
+"skip": {},
+"task": {
+"0": [
+18,
+38,
+21
+]
+}
 },
 {
 "gid": "997935fe-63c9-44a6-8006-1338ad434ca3_game_7",
+"team": "Erebus",
+"map": "heimaey",
 "hxy": [
 25,
 9
 ],
+"spike": [
+21,
+11
+],
 "k": 35,
 "d": 44,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 49,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 44,
 "spike",
@@ -1629,53 +2774,83 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 6
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_1",
+"team": "EMPEROR Tung",
+"map": "senja",
 "hxy": [
 22,
 24
 ],
+"spike": [
+21,
+21
+],
 "k": 36,
 "d": 41,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 101,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_1",
+"team": "EMPEROR Tung",
+"map": "senja",
 "hxy": [
 14,
 20
 ],
+"spike": [
+16,
+19
+],
 "k": 42,
 "d": 46,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 106,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 61
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_3",
+"team": "EMPEROR Tung",
+"map": "fano",
 "hxy": [
 11,
 5
 ],
+"spike": [
+10,
+9
+],
 "k": 18,
 "d": 30,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed",
+"end": 65,
+"label": "(b) B4 closed on the board after the builder read it (lag)",
+"bstage_end": "B4 closed on the board after the builder read it (lag)",
 "reocc": [
 57,
 "spike",
@@ -1684,21 +2859,37 @@
 6
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed": 36
+},
+"finish": [],
+"skip": {
+"1": [
+17,
+19,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_3",
+"team": "EMPEROR Tung",
+"map": "fano",
 "hxy": [
 7,
 14
 ],
+"spike": [
+9,
+12
+],
 "k": 38,
 "d": 61,
-"stage": "B5 passed: ore reopened",
-"at_d": "claimed, claimant other",
+"end": 80,
+"label": "claimed at d; claimant skips it (b.finished)",
+"bstage_end": "reopened",
 "reocc": [
 72,
 "spike",
@@ -1707,37 +2898,79 @@
 13
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"claimed: claimant does ld": 16,
+"claimed: claimant skips": 4
+},
+"finish": [],
+"skip": {
+"3": [
+62,
+65,
+4
+]
+},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_4",
+"team": "EMPEROR Tung",
+"map": "dovre",
 "hxy": [
 23,
 15
 ],
+"spike": [
+28,
+25
+],
 "k": 66,
 "d": 87,
-"stage": "B5 passed: ore reopened",
-"at_d": "open",
+"end": 147,
+"label": "open at d; not given: no free worker",
+"bstage_end": "reopened",
 "reocc": null,
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": true,
-"rec": null
+"rec": null,
+"post_status": {
+"open": 56,
+"claimed: claimant does ?": 1,
+"claimed: claimant on the task": 1,
+"claimed: claimant skips": 3
+},
+"finish": [
+[
+144,
+1,
+4
+]
+],
+"skip": {
+"1": [
+145,
+147,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_5",
+"team": "EMPEROR Tung",
+"map": "hallands",
 "hxy": [
 21,
 25
 ],
+"spike": [
+27,
+26
+],
 "k": 46,
 "d": 57,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 65,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 57,
 "spike",
@@ -1746,21 +2979,37 @@
 26
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 9
+},
+"finish": [],
+"skip": {
+"2": [
+45,
+47,
+3
+]
+},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_5",
+"team": "EMPEROR Tung",
+"map": "hallands",
 "hxy": [
 25,
 17
 ],
+"spike": [
+27,
+26
+],
 "k": 91,
 "d": 98,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 145,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 98,
 "spike",
@@ -1769,21 +3018,31 @@
 27
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 48
+},
+"finish": [],
+"skip": {},
+"task": {}
 },
 {
 "gid": "fae4ceef-9f3f-4ae5-9116-fa339bc59e43_game_7",
+"team": "EMPEROR Tung",
+"map": "heimaey",
 "hxy": [
 25,
 9
 ],
+"spike": [
+21,
+11
+],
 "k": 27,
 "d": 40,
-"stage": "B4 H not closed on the board when the cut was seen (closed=0)",
-"at_d": "closed (off board)",
+"end": 72,
+"label": "(b) B4 closed but off the board",
+"bstage_end": "B4 closed but off the board",
 "reocc": [
 64,
 "spike",
@@ -1792,9 +3051,12 @@
 8
 ]
 ],
-"reopen_queued_after_d": false,
-"task_worked_after_d": false,
-"skip_after_d": false,
-"rec": null
+"rec": null,
+"post_status": {
+"closed off board": 33
+},
+"finish": [],
+"skip": {},
+"task": {}
 }
 ]

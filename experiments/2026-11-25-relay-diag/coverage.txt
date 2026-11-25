@@ -1,0 +1,19 @@
+$ python3 -I experiments/2026-11-25-relay-diag/coverage.py
+pairs 87
+P-A same builder saw a dead tile vanish and is within r2 20 of the spike tile in d..d+10: {True: 78, False: 9}
+P-B a builder that evaluated H as cut is within r2 20 of the spike tile in d..d+10: {True: 53, False: 34}
+by first failing condition at d: (P-A, P-B) -> pairs
+  (b) B4 closed but off the board                                          {(True, True): 11, (False, False): 1, (True, False): 8}
+  open at d; not given: no free worker                                     {(True, True): 16, (True, False): 1}
+  (b) B2                                                                   {(True, False): 12, (False, False): 1}
+  (b) B3                                                                   {(True, False): 2, (False, False): 4, (True, True): 2}
+  claimed at d; claimant on the task                                       {(True, True): 7}
+  claimed at d; claimant skips it (b.finished)                             {(False, False): 1, (True, False): 1, (True, True): 3}
+  open at d; not given: no free worker (a busy worker skips its claim)     {(True, True): 5}
+  (b) B5 queued, not yet received                                          {(True, True): 3}
+  (b) passed, ore closed again before d                                    {(True, True): 2}
+  claimed at d; claimant on another branch                                 {(False, False): 2}
+  (b) B4 closed on the board after the builder read it (lag)               {(True, True): 2}
+  (b) passed, ore closed again before d (finish typ=3)                     {(True, True): 1}
+  (b) B1                                                                   {(True, False): 1}
+  open at d; not given: claimed ore within Manhattan 2                     {(True, True): 1}
