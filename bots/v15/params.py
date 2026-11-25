@@ -551,7 +551,7 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   (threshold; any other method is a switch until judged).
 #   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the threshold, and
 #   the core neither leaves nor sorts Voltium first while my measured titanium inflow (the entrances, gate.ahead's
-#   measure) is at most HARV_OUT per enemy harvester known (>= 1 known). 왜: the longer clock should not race (I7 H6,
+#   measure) is at most HARV_OUT per enemy harvester known (>= 1 known), once my inflow has been above 0. 왜: the longer clock should not race (I7 H6,
 #   H5; I5 H1, 1단계 가설); the measure is ours, no other team's number. 출처: docs/hypotheses-2026-11-25.md E3, A3
 #   (top-6 table rank 6); R-HAR-02.
 _p("strike.depart", "threshold", DEFAULT)

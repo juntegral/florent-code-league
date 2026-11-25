@@ -162,6 +162,7 @@ class StrikeCtl:
         self.starve = 0             # gate.recall: rounds in a row in GO starved of Voltium (5.3)
         self.folded = False         # strike.depart = fold: the economy test fails now (fold_step)
         self.fold_run = 0           # fold: rounds in a row the test said the other state
+        self.fold_measured = False  # fold: my measured inflow has been above 0 once (fold_step)
 
     def total_built(self):
         return sum(self.built.values())
@@ -217,10 +218,14 @@ class StrikeCtl:
         """strike.depart = fold (hypotheses 2026-11-25 E3 + A3; cards I7 H5, H6, I5 H1, 1단계 가설): the preparation is
         folded while my measured titanium inflow (core.rate) is at most HARV_OUT per enemy harvester known and at least
         one is known (core.econ_ahead, the measure of gate.ahead: no other team's number), read FLOW_WINDOW rounds in a
-        row before the state changes. The decision log marks each start and end (the core's board order and its
+        row before the state changes, and only once my inflow has been measured above 0 (before my first line delivers
+        the test says "not connected yet", not "behind": the first local runs folded at r10-35 for that reason). The decision log marks each start and end (the core's board order and its
         departure change from that round)."""
         ok, ne = core.econ_ahead()
-        f = ne >= 1 and not ok
+        if core.rate > 0:
+            self.fold_measured = True   # my inflow has been measured once (a line delivered): before that there is
+                                        # nothing of mine to compare with theirs, only "not connected yet"
+        f = self.fold_measured and ne >= 1 and not ok
         # the state changes only after the test has said the other thing for FLOW_WINDOW rounds in a row (one harvester
         # output period, R-HAR-02, doc:1219: the inflow is measured per period, so one round's reading is not a change)
         self.fold_run = self.fold_run + 1 if f != self.folded else 0

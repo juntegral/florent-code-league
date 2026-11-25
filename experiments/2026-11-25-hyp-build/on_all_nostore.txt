@@ -1,0 +1,35 @@
+$ python3 -I experiments/2026-11-25-hyp-build/div_nostore.py experiments/2026-11-25-hyp-build/rows_on_all.jsonl --on id_all.py --base id_bmark.py --dl line.heal/harvester_hold,chain.plan/ring,turret.answer/offline,chain.plan/risk,strike/fold experiments/2026-11-25-hyp-build/rows_on_bmark.jsonl experiments/2026-11-25-hyp-build/rows_on_bmark_sh.jsonl
+seat A siege_drain.py       bank/b10_rot_30x20     first_DL 1     first_div_without_store 5     OK
+seat A siege_drain.py       bank/b26_my_22x22      first_DL 13    first_div_without_store 16    OK
+seat A siege_drain.py       dovre                  first_DL 1     first_div_without_store 6     OK
+seat A siege_drain.py       fano                   first_DL 37    first_div_without_store 48    OK
+seat A siege_drain.py       hallands               first_DL 158   first_div_without_store 158   OK
+seat A siege_drain.py       heimaey                first_DL None  first_div_without_store None  OK
+seat A siege_drain.py       senja                  first_DL 17    first_div_without_store 22    OK
+seat A siege_drain.py       tjorn                  first_DL 22    first_div_without_store 26    OK
+seat A spike_harvester.py   bank/b10_rot_30x20     first_DL 1     first_div_without_store 5     OK
+seat A spike_harvester.py   bank/b26_my_22x22      first_DL 9     first_div_without_store 10    OK
+seat A spike_harvester.py   dovre                  first_DL 1     first_div_without_store 6     OK
+seat A spike_harvester.py   fano                   first_DL 17    first_div_without_store 17    OK
+seat A spike_harvester.py   hallands               first_DL 51    first_div_without_store 51    OK
+seat A spike_harvester.py   heimaey                first_DL 22    first_div_without_store 22    OK
+seat A spike_harvester.py   senja                  first_DL 17    first_div_without_store 22    OK
+seat A spike_harvester.py   tjorn                  first_DL None  first_div_without_store None  OK
+seat B siege_drain.py       bank/b10_rot_30x20     first_DL 1     first_div_without_store 5     OK
+seat B siege_drain.py       bank/b26_my_22x22      first_DL 10    first_div_without_store 16    OK
+seat B siege_drain.py       dovre                  first_DL 1     first_div_without_store 6     OK
+seat B siege_drain.py       fano                   first_DL 35    first_div_without_store 41    OK
+seat B siege_drain.py       hallands               first_DL 116   first_div_without_store 228   OK
+seat B siege_drain.py       heimaey                first_DL 85    first_div_without_store 85    OK
+seat B siege_drain.py       senja                  first_DL None  first_div_without_store None  OK
+seat B siege_drain.py       tjorn                  first_DL 29    first_div_without_store 48    OK
+seat B spike_harvester.py   bank/b10_rot_30x20     first_DL 1     first_div_without_store 5     OK
+seat B spike_harvester.py   bank/b26_my_22x22      first_DL 26    first_div_without_store 27    OK
+seat B spike_harvester.py   dovre                  first_DL 1     first_div_without_store 6     OK
+seat B spike_harvester.py   fano                   first_DL 15    first_div_without_store 16    OK
+seat B spike_harvester.py   hallands               first_DL 52    first_div_without_store 52    OK
+seat B spike_harvester.py   heimaey                first_DL 141   first_div_without_store 160   OK
+seat B spike_harvester.py   senja                  first_DL 115   first_div_without_store 115   OK
+seat B spike_harvester.py   tjorn                  first_DL 66    first_div_without_store 66    OK
+
+pairs 32: OK (no divergence outside the store before the first DL line) 32, leaks 0
