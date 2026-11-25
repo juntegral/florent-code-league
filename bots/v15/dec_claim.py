@@ -97,6 +97,7 @@ def core_init(c, cfg):
     c.cp = bind(cfg)
     c.ring_owner = None       # chain.ring: the worker number the core gave the game's first titanium ore to (while it lives)
     c.ring_named = False      # chain.ring: that ore was given (once per game; a dead owner is not replaced)
+    c.ring_xy = None          # chain.ring: the ore of that first claim (the owner bit ends when that claim leaves CLAIMED)
     # v13 chain.avoid (docs/selection-argument-5.md 5.1 as amended in 13.2 O5-O6): the core holds every closure a
     # builder made for spike reach: ore (x, y) -> {"links": blocking spike tiles not yet seen gone, "expo": reach tiles
     # on its chain, "seen": links seen gone}. Only a report that each blocking spike is gone reopens it; volt_retry,
@@ -201,6 +202,17 @@ def core_ring_bits(c):
     if c.ring_owner is None:
         return 0
     return comms.pack_ring_owner(c.ring_owner, 1)
+
+
+def ring_claim_left(c, e):
+    """chain.ring, presend fix 2026-11-25 (docs/build-presend10-2026-11-25.md B1): the first titanium claim leaves the
+    owner's CLAIMED state (timeout back to open, the owner released, any reassign). The owner bit ends: the core cannot see
+    whether the owner has made its task, but a task made already holds ring_first/ring_ore (builder side, once), so ending
+    the bit changes nothing for it, and a task made after the claim lapsed is not that plan (a late fire of the ring, the
+    Cookie heimaey r500 / Pantheon tjorn r361 kind). No ring for that game after this (the owner is not replaced)."""
+    if c.cp.ring and c.ring_owner is not None and c.ring_xy == (e["x"], e["y"]) and e["asg"] == c.ring_owner:
+        c.ring_owner = None
+        c.stats["ring_owner_cleared"] = c.stats.get("ring_owner_cleared", 0) + 1
 
 
 def core_writes_newnum(c):
@@ -435,6 +447,7 @@ def assign(c, r, ct=None):
             if r - e["since"] > timeout or e["asg"] not in c.workers:
                 if e["asg"] in c.workers:
                     c.penalty[e["asg"]] = r + 100
+                ring_claim_left(c, e)
                 e["state"] = comms.ST_OPEN
                 e["asg"] = comms.ASG_NONE
             else:
@@ -465,6 +478,7 @@ def give(c, e, w, r, claimed):
     if c.cp.ring and not c.ring_named and e["kind"] == 0 and not c.eco:
         c.ring_named = True     # chain.ring: the team's first titanium plan of the game: this worker's task, once
         c.ring_owner = w
+        c.ring_xy = (e["x"], e["y"])
     if e.get("contest") == 1 and not c.contest_lock:
         c.contest_lock = True
         c.stats["contest_claimed"] = c.stats.get("contest_claimed", 0) + 1

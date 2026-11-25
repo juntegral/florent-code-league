@@ -207,7 +207,12 @@ class CoreUnit:
         if self.ti_hb:
             for w in self.workers.values():
                 n = max(n, w.get("eh", 0))
-        pend = sum(1 for w in self.workers.values() if w.get("pend")) if self.ti_hb else 0
+        pend = 0
+        if self.ti_hb:
+            # a pending harvester counts unless its ore is in ti_done already (presend10: an R_REOPEN leaves ti_done set,
+            # the ore is claimed again and the new builder's heartbeat says pend while the standing harvester is counted)
+            held = dict((e["asg"], e["y"] * self.W + e["x"]) for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
+            pend = sum(1 for n, w in self.workers.items() if w.get("pend") and held.get(n) not in self.ti_done)
         return len(self.ti_done) + pend, n
 
     def sees(self, ct, i):
@@ -246,6 +251,7 @@ class CoreUnit:
             self.add_ore(ct, px, py, e["kind"])
 
     def close(self, x, y):
+        self.line.r3_hold.pop((x, y), None)
         e = self.ores.get((x, y))
         if e is not None:
             e["state"] = comms.ST_CLOSED
@@ -254,6 +260,7 @@ class CoreUnit:
     def release(self, num):
         for e in self.ores.values():
             if e["state"] == comms.ST_CLAIMED and e["asg"] == num:
+                dec_claim.ring_claim_left(self, e)
                 e["state"] = comms.ST_OPEN
                 e["asg"] = comms.ASG_NONE
 
@@ -412,6 +419,9 @@ class CoreUnit:
                         self.volt_blocked.add((x, y))
             elif typ == comms.R_REOPEN and x == 63 and y == 63:
                 self.sched_on = False       # a builder could not make a scheduled action: back to the plan logic
+            elif typ == comms.R_REOPEN and self.line.p.relay is True and \
+                    dec_line.core_reopen_hold(self.line, self, x, y, sender, stamp, r):
+                pass                        # line.relay True: a builder's hold of its reopen (or its cancel), kept here
             elif typ == comms.R_REOPEN:
                 # fold's ti_done keeps the ore: a plain R_REOPEN of my ore is line.rebuild's (dec_line.reopen_check: the
                 # harvester still stands, its line was cut), not a lost harvester (experiments/2026-11-25-build-c1n-e3
@@ -830,6 +840,7 @@ class CoreUnit:
             self.posture_class(r)
         self.measure_rate(ct)
         self.process_reports(ct, r)
+        dec_line.core_relay_tick(self.line, self, r)        # line.relay True: a held reopen whose builder died or whose W ran out
         dec_claim.core_contest_step(self, r)
         el = [0.0] * 8
         for k in self.ore_entr.values():

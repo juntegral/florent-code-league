@@ -614,11 +614,18 @@ def reopen_check(b, ct, r):
             dv.discard(h)
             xy = (h % W, h // W)
             if xy in b.board_closed:
-                if b.lp.relay is True and _r3_holds(b, h):
+                wh = _hold_window(b, ct, h) if b.lp.relay is True and _r3_holds(b, h) else None
+                if wh is not None:
                     # line.relay True, F10 (14.7 item 7): no base reopen while R3 can still lay H's bundle; held until
-                    # the bundle ends without H delivering again or R3 can no longer act on it (_r3_release)
+                    # the bundle ends without H delivering again or R3 can no longer act on it (_r3_release), and at
+                    # most W = walk + k + 8 rounds (build fix presend10: _hold_window). The core is told (R_REOPEN with
+                    # the hold flag and W in the stamp, core_reopen_hold) and sends the reopen itself when W has run out
+                    # or this builder is gone: a hold held only here died with its builder.
                     b.r3_defer[h] = r
-                    _r3log(b, ct, r, "reopen-held h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
+                    b.r3_cap[h] = r + wh
+                    b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0,
+                                    "st": R3_HOLD_FLAG | min(wh, 255)})
+                    _r3log(b, ct, r, "reopen-held h=%d,%d k=%d W=%d" % (xy[0], xy[1], len(b.r3_lost[h]), wh))
                     dl(b.cfg, ct, "line", "relay_hold", "reopen_held,k=%d" % len(b.r3_lost[h]), xy, b)
                     continue
                 b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
@@ -638,6 +645,8 @@ def reopen_check(b, ct, r):
 # _act_step) and the base reopen of that H is held (reopen_check, _r3_holds, _r3_release). Each change of what a unit does
 # draws a decision-log dot: `line relay` at a fire (the dot on H), `line relay_hold` at a held reopen.
 
+R3_HOLD_FLAG = 256       # the stamp of an R_REOPEN with line.relay True: bit 8 = a hold message (W in bits 0-7, 0 = cancelled);
+                         # every other R_REOPEN carries the round in bits 0-7 (builder.send_report)
 R3_LOG_CAP = 3000        # R3S lines per builder (a bound on output; a capped builder prints one `capped` line)
 
 
@@ -732,6 +741,41 @@ def _r3_end(b, ct, r, h, why):
             _r3_release(b, ct, r, h, why)
 
 
+def _bundle_walk(b, ct, miss):
+    """Steps from my tile to a tile beside one of the bundle's empty tiles (0 when I stand on one), -1 with none or no way."""
+    mem = b.mem
+    W = b.W
+    pos = ct.get_position()
+    st = set()
+    for t in miss:
+        for v, dd in mem.nbrs(t):
+            if b.standable(v) and v not in mem.mines:
+                st.add(v)
+    here = pos.y * W + pos.x
+    if here in st:
+        return 0
+    if st:
+        pth = walk_bfs(mem, here, st, b.tmpb)
+        return len(pth) if pth is not None else -1
+    return -1
+
+
+def _hold_window(b, ct, h):
+    """Build fix presend10 (docs/build-presend10-2026-11-25.md R3): the longest a base reopen of H may be held, W = walk + k +
+    8 rounds (14.7 item 6: the window R3 has to lay k tiles), counted from the hold. None = do not hold: no tile of the bundle
+    is empty, or no way to a tile beside one (R3 cannot act, so the hold would only delay the base reopen)."""
+    bun = b.r3_lost.get(h)
+    if not bun:
+        return None
+    miss = [t for t in bun if b.mem.bkind[t] == 0]
+    if not miss:
+        return None
+    walk = _bundle_walk(b, ct, miss)
+    if walk < 0:
+        return None
+    return walk + len(miss) + 8
+
+
 def relay_eval(b, ct, r, busy, act=False):
     """Each turn of a builder with a bundle: would R3 fire now (14.5 as amended in 14.7)? busy = the branch that took the
     turn, or None at R3's place in Builder.turn (before the task). Logs a `fire` line once per H, and a `near` line with
@@ -809,6 +853,10 @@ def relay_eval(b, ct, r, busy, act=False):
             fails.append("end")
         if h in b.r3_defer:
             why = "used" if "used" in fails else "nof1" if "nof1" in fails else "other" if other else "occ" if occ else None
+            if why is None and "end" in fails:
+                why = "end"         # presend10: the game ends before the bundle could pay: it never can act
+            if why is None and h not in b.r3_used and r >= b.r3_cap.get(h, r):
+                why = "cap"         # presend10: R3 has not acted within W of the hold (tspike, hspike, busy, or just slow)
             if why is not None:
                 _r3_release(b, ct, r, h, why)
         if fails and (fails[0] == "used" or b.r3_last.get(h) == ",".join(fails)):
@@ -822,19 +870,7 @@ def relay_eval(b, ct, r, busy, act=False):
         if not fails:
             b.r3_used.add(h)
             b.r3_last[h] = "fire"
-            pos = ct.get_position()
-            st = set()
-            for t in miss:
-                for v, dd in mem.nbrs(t):
-                    if b.standable(v) and v not in mem.mines:
-                        st.add(v)
-            here = pos.y * W + pos.x
-            walk = -1
-            if here in st:
-                walk = 0
-            elif st:
-                pth = walk_bfs(mem, here, st, b.tmpb)
-                walk = len(pth) if pth is not None else -1
+            walk = _bundle_walk(b, ct, miss)
             _r3log(b, ct, r, "fire h=%s k=%d walk=%d W=%d vis=%d tiles=%s" % (
                 _xy(W, h), k, walk, (walk + k + 8) if walk >= 0 else -1, vis, tiles))
             if act:
@@ -1033,6 +1069,7 @@ def _r3_holds(b, h):
 def _r3_release(b, ct, r, h, why):
     """Send the held base reopen of H now (reopen_check's message), if its ore is still closed on my board."""
     r0 = b.r3_defer.pop(h, None)
+    b.r3_cap.pop(h, None)
     if r0 is None:
         return
     W = b.W
@@ -1048,7 +1085,10 @@ def _r3_release(b, ct, r, h, why):
 
 def _r3_drop(b, ct, r, h, why):
     r0 = b.r3_defer.pop(h, None)
+    b.r3_cap.pop(h, None)
     if r0 is not None:
+        # H delivers again: the core's copy of the hold is cancelled (the hold flag with W = 0), twice
+        b.queue.append({"typ": comms.R_REOPEN, "x": h % b.W, "y": h // b.W, "sent": 0, "st": R3_HOLD_FLAG, "n": 2})
         _r3log(b, ct, r, "reopen-drop h=%s why=%s held=%d" % (_xy(b.W, h), why, r - r0))
 
 
@@ -1403,6 +1443,44 @@ def duel(b, ct, r):
 # =====================================================================================================================
 # core side (v14 homestate.HomeState: the duel ledger of update and remote_report, corner_spots, make_alerts)
 # =====================================================================================================================
+def core_reopen_hold(cl, core, x, y, sender, stamp, r):
+    """CoreUnit.process_reports, an R_REOPEN, line.relay True (build fix presend10): the core keeps the held reopen of a
+    builder (the hold flag in the stamp, W in its low 8 bits): the ore stays closed until that builder sends the plain
+    reopen (released), cancels (stamp W = 0: H delivers again), W + 4 rounds have passed since the message, or the sender is
+    no longer one of my workers (core_relay_tick). Returns True for a hold or cancel message; any other R_REOPEN of that ore
+    ends the hold and is handled as before (returns False)."""
+    xy = (x, y)
+    if stamp & R3_HOLD_FLAG:
+        w = stamp & 255
+        if w == 0:
+            if cl.r3_hold.pop(xy, None) is not None:
+                core.stats["r3_core_cancel"] = core.stats.get("r3_core_cancel", 0) + 1
+        else:
+            cl.r3_hold[xy] = (sender, r + w + 4)
+            core.stats["r3_core_hold"] = core.stats.get("r3_core_hold", 0) + 1
+        return True
+    cl.r3_hold.pop(xy, None)
+    return False
+
+
+def core_relay_tick(cl, core, r):
+    """CoreUnit.turn, after the reports: a held reopen whose sender died or whose W ran out is sent now (the core does
+    what the plain R_REOPEN does: a closed ore opens)."""
+    if not cl.r3_hold:
+        return
+    for xy, (snd, dead) in list(cl.r3_hold.items()):
+        why = "death" if snd not in core.workers else "cap" if r >= dead else None
+        if why is None:
+            continue
+        del cl.r3_hold[xy]
+        e = core.ores.get(xy)
+        if e is not None and e["state"] == comms.ST_CLOSED:
+            e["state"] = comms.ST_OPEN
+            e["asg"] = comms.ASG_NONE
+            key = "r3_core_sent_" + why
+            core.stats[key] = core.stats.get(key, 0) + 1
+
+
 class CoreLine:
     """The core's line-answer and duel state. The facts it reads are core.hs (world_home.HomeState); what it decides
     (the alert list and its responders) it publishes there: hs.alerts, hs.asg, hs.alerted, hs.pairs, hs.carry,
@@ -1411,6 +1489,7 @@ class CoreLine:
     def __init__(self, core, cfg):
         p = bind(cfg)
         self.p = p
+        self.r3_hold = {}            # line.relay True: ore (x, y) -> (the holding builder's number, the round its hold lapses)
         cx, cy = core.cx, core.cy
         # v12 line.duel2 (5.4 item 3) = v15 in_vision clocked: enemy spikes taken out of the duel alerts for the game: a
         # spike of mine seen beside it for more than the spike clock (14), or seen beside it and then gone while it stands

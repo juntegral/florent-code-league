@@ -120,6 +120,7 @@ class Builder:
         self.r3_n = 0             # shadow log lines written
         self.r3_act = None        # line.relay True: the bundle in hand {h, r0, k, W, built, spent, ...} (dec_line._act_step)
         self.r3_defer = {}        # line.relay True: H -> round its base reopen was held (dec_line.reopen_check, F10)
+        self.r3_cap = {}          # line.relay True: H -> the round its held reopen lapses (hold round + W, dec_line._hold_window)
         self.mem.r3 = self.lp.relay is not False
         # claim.*, chain.*, volt.first: dec_claim (its settings, the chain.avoid closures, the contested ore)
         dec_claim.builder_init(self, cfg)
@@ -274,7 +275,7 @@ class Builder:
             return self.enemy[2] == 1
         if typ == comms.R_SYM:
             return self.head[3] == it["x"]
-        return it["sent"] >= 1
+        return it["sent"] >= it.get("n", 1)
 
     def send_report(self, ct, r):
         """Reports go out in turn (one writer per slot and round); with nothing queued the turn carries a heartbeat
@@ -293,6 +294,10 @@ class Builder:
             if k is None:
                 k = dec_claim.report_status(self, it["typ"])
             st = r if k is None else (k | ((r & 63) << 3))
+            if it.get("st") is not None:
+                st = it["st"]               # line.relay True: the hold flag and W (dec_line.R3_HOLD_FLAG)
+            elif it["typ"] == comms.R_REOPEN and self.lp.relay is True:
+                st = r & 255                # line.relay True: bit 8 is the hold flag, so no other reopen sets it
             ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(it["x"], it["y"], it["typ"], self.num, st))
             it["sent"] += 1
             return
