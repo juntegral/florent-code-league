@@ -1,0 +1,36 @@
+$ python3 -I experiments/2026-11-25-selection-8/opponents.py
+games 230 dropped {'verdict': 90}
+
+== every opponent submission with >= 1 spike-early game (team | version | s/g | our wins | eligible | maps ok)
+404NameNotFound                  v7    s 5/17  ours 3  eligible False maps 7  spike rounds [29, 36, 42, 43, 58]  last 2026-11-24T16:00 pin 628fcd02
+Merch Trader                     v230  s 5/12  ours 0  eligible False maps 7  spike rounds [2, 2, 2, 3, 32]  last 2026-11-24T10:59 pin 38bc2cd6
+Pantheon                         v24   s 5/7  ours 1  eligible True  maps 7  spike rounds [12, 14, 43, 43, 50]  last 2026-11-24T09:41 pin 9dd89083
+Torsko                           v288  s 4/8  ours 3  eligible True  maps 7  spike rounds [3, 3, 5, 5]  last 2026-11-24T21:00 pin 64832757
+Cookie SE                        v28   s 4/6  ours 1  eligible True  maps 7  spike rounds [11, 21, 21, 42]  last 2026-11-24T10:19 pin 25cdb6db
+AlphaDuck                        v208  s 4/4  ours 0  eligible True  maps 7  spike rounds [17, 21, 27, 43]  last 2026-11-23T16:59 pin af57b4e8
+Erebus                           v267  s 4/4  ours 0  eligible True  maps 7  spike rounds [11, 17, 26, 45]  last 2026-11-24T20:38 pin 0a90bb8c
+The Flotte Experience            v80   s 3/15  ours 6  eligible False maps 7  spike rounds [11, 56, 56]  last 2026-11-24T12:19 pin b9b1720f
+StinkyBinky                      v3    s 3/4  ours 2  eligible True  maps 7  spike rounds [13, 21, 49]  last 2026-11-23T05:21 pin 39caa4ea
+5m                               v3    s 2/14  ours 12  eligible False maps 7  spike rounds [51, 58]  last 2026-11-24T09:59 pin 4603976e
+Coreflood                        v183  s 2/6  ours 1  eligible False maps 7  spike rounds [2, 2]  last 2026-11-24T03:39 pin 6df20e6e
+Sheeesh---                       v1    s 2/5  ours 4  eligible False maps 7  spike rounds [14, 52]  last 2026-11-24T23:59 pin 83429629
+O(1)                             v78   s 2/4  ours 1  eligible True  maps 7  spike rounds [12, 28]  last 2026-11-23T05:38 pin 30974f83
+Erebus                           v266  s 2/3  ours 0  eligible True  maps 7  spike rounds [14, 47]  last 2026-11-24T00:19 pin b5cdecdb
+O(1)                             v80   s 2/3  ours 1  eligible True  maps 7  spike rounds [30, 50]  last 2026-11-24T17:00 pin ad5fb817
+kladde chatte tville (och oss)   v261  s 2/2  ours 2  eligible False maps 7  spike rounds [3, 4]  last 2026-11-23T22:59 pin ad30f24e
+TF                               v49   s 2/2  ours 0  eligible False maps 7  spike rounds [25, 48]  last 2026-11-24T16:20 pin 2c330a48
+ChickenDinner                    v5    s 1/4  ours 4  eligible False maps 7  spike rounds [32]  last 2026-11-24T10:39 pin 8ff5d463
+
+EMPEROR Tung in the window: no spike-early game
+
+== chosen (slot | team | team id | pin match | allowed maps)
+1 | EMPEROR Tung | 8b5932b1-007f-483e-94e8-a2692f4b8207 | 9b439a18-02e8-438c-9299-839da5ee45cb | senja,oresund,fano,dovre,hallands,tjorn,heimaey
+2 | Pantheon | 0bf8b248-8275-47c7-a4c3-4dd62ce8e93e | 9dd89083-7603-477e-a0d4-66ada447ee4e (v24, s 5/7, ours 1) | senja,oresund,fano,dovre,hallands,tjorn,heimaey
+3 | Torsko | bd5df261-fb0e-476e-920a-96ef88f7d441 | 64832757-dc0d-45cc-a71e-92c8a9faf55f (v288, s 4/8, ours 3) | senja,oresund,fano,dovre,hallands,tjorn,heimaey
+4 | Cookie SE | de8e7efa-3bf8-4552-86be-b67f462b6e99 | 25cdb6db-ee39-491e-81a1-82f19f92d6bf (v28, s 4/6, ours 1) | senja,oresund,fano,dovre,hallands,tjorn,heimaey
+5 | Erebus | 9810ba35-66a9-4af3-9a2f-06651aef4109 | 0a90bb8c-8c04-44ba-867f-8ff5dceba269 (v267, s 4/4, ours 0) | senja,oresund,fano,dovre,hallands,tjorn,heimaey
+
+next in line (not chosen):
+  AlphaDuck v208 s 4/4
+  StinkyBinky v3 s 3/4
+  O(1) v78 s 2/4

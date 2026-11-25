@@ -1,0 +1,47 @@
+# Local checks for docs/selection-argument-8.md (5.3, 6.1, 3.2): does chain.ring fire on oresund per seat; the full dot listing of one ring game; does the base SHIP3D + MARK draw dots (line.duel) by itself. S = the session scratchpad sel8 folder.
+$ .venv/bin/fcode run bots/v15/main_ship3d_ring.py bots/_probe/spike_raider.py maps/oresund.map26 --seed 1 --tle 10 --replay $S/ring_oresund_A.replay26 --json
+{'winner': 'A', 'turns': 1000, 'win_condition': 'titanium_collected'}
+$ python3 -I tools/replay/dl_decode.py $S/ring_oresund_A.replay26 --params bots/v15/params.py | grep chain.plan; (summary line)
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/ring_oresund_A.replay26: {"bad_lines": 0, "dots_matched_to_lines": 0, "line_round_eq_turn": true, "n_dots": 0, "n_indicator_lines": 0, "n_lines": 0, "n_lines_capped": 0, "unknown_dots": 0}
+$ .venv/bin/fcode run bots/_probe/spike_raider.py bots/v15/main_ship3d_ring.py maps/oresund.map26 --seed 1 --tle 10 --replay $S/ring_oresund_B.replay26 --json
+{'winner': 'B', 'turns': 1000, 'win_condition': 'titanium_collected'}
+$ python3 -I tools/replay/dl_decode.py $S/ring_oresund_B.replay26 --params bots/v15/params.py | grep chain.plan; (summary line)
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/ring_oresund_B.replay26: {"bad_lines": 0, "dots_matched_to_lines": 0, "line_round_eq_turn": true, "n_dots": 0, "n_indicator_lines": 0, "n_lines": 0, "n_lines_capped": 0, "unknown_dots": 0}
+$ .venv/bin/fcode run bots/v15/main_ship3d_ring.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 1 --tle 10 --replay $S/ring_dovre_A.replay26 --json
+{'winner': 'A', 'turns': 1000, 'win_condition': 'titanium_collected'}
+$ python3 -I tools/replay/dl_decode.py $S/ring_dovre_A.replay26 --params bots/v15/params.py | grep chain.plan; (summary line)
+dot  t1    A u906681840    5,1   chain.plan   ring                 
+line t1    A u906681840    5,1   chain.plan   ring                 barrier b0@1
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/ring_dovre_A.replay26: {"bad_lines": 0, "dots_matched_to_lines": 9, "line_round_eq_turn": true, "n_dots": 9, "n_indicator_lines": 0, "n_lines": 9, "n_lines_capped": 0, "unknown_dots": 0}
+
+$ python3 -I tools/replay/dl_decode.py $S/ring_dovre_A.replay26 --params bots/v15/params.py   (full listing: the base's line.duel dots)
+dot  t1    A u906681840    5,1   chain.plan   ring                 
+line t1    A u906681840    5,1   chain.plan   ring                 barrier b0@1
+dot  t58   A u439589518    7,10  line.duel    out_vision.clocked   
+line t58   A u439589518    7,10  line.duel    out_vision.clocked   duel_spike b2@3
+dot  t72   A u439589518    7,11  line.duel    out_vision.clocked   
+line t72   A u439589518    7,11  line.duel    out_vision.clocked   duel_stop b2@3
+dot  t74   A u967916171    8,7   line.duel    out_vision.clocked   
+line t74   A u967916171    8,7   line.duel    out_vision.clocked   duel_spike b3@4
+dot  t88   A u967916171    7,7   line.duel    out_vision.clocked   
+line t88   A u967916171    7,7   line.duel    out_vision.clocked   duel_stop b3@4
+dot  t100  A u370780532   13,5   line.duel    out_vision.clocked   
+line t100  A u370780532   13,5   line.duel    out_vision.clocked   duel_spike b1@2
+dot  t105  A u370780532   11,6   line.duel    guard                
+line t105  A u370780532   11,6   line.duel    guard                keep b1@2
+dot  t115  A u906681840    5,13  line.duel    out_vision.clocked   
+line t115  A u906681840    5,13  line.duel    out_vision.clocked   duel_spike b0@1
+dot  t222  A u906681840   12,9   line.duel    out_vision.clocked   
+line t222  A u906681840   12,9   line.duel    out_vision.clocked   duel_spike b0@1
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/ring_dovre_A.replay26: {"bad_lines": 0, "dots_matched_to_lines": 9, "line_round_eq_turn": true, "n_dots": 9, "n_indicator_lines": 0, "n_lines": 9, "n_lines_capped": 0, "unknown_dots": 0}
+
+# base check: $S/basemark = copy of bots/v15/*.py without diag_placebo.py, main.py = make_player(as_cfg(SHIP3D, MARK))
+$ .venv/bin/fcode run $S/basemark/main.py bots/_probe/spike_raider.py maps/dovre.map26 --seed 1 --tle 10 --replay $S/basemark_dovre_A.replay26 --json
+{'winner': 'B', 'turns': 1000, 'win_condition': 'titanium_collected'}
+$ python3 -I tools/replay/dl_decode.py $S/basemark_dovre_A.replay26 --params bots/v15/params.py | awk '{print $6, $7}' | sort | uniq -c   (dots by decision, method)
+      1 line.duel guard
+     18 line.duel in_vision.clocked
+      2 line.duel out_vision.clocked
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/basemark_dovre_A.replay26: {"bad_lines": 0, "dots_matched_to_lines": 21, "line_round_eq_turn": true, "n_dots": 21, "n_indicator_lines": 0, "n_lines": 21, "n_lines_capped": 0, "unknown_dots": 0}
+$ python3 -I tools/upload_lint.py $S/basemark
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/sel8/basemark
