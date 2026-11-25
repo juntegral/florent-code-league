@@ -3,6 +3,8 @@ every bots/v15/*.py except the files the argument-8 upload folders left out (dia
 ref_A.py, ref_C.py; as experiments/2026-11-25-build-c1n-e3/mkfolders.py), and a main.py:
   r3a   SHIP3D + RELAY (line.relay True) + MARK                  (the 69-game rerun arm; upload_lint of the R3 entry)
   off   SHIP3D + MARK                                          (line.relay False: the uploaded v15 base shape)
+  r3arep  SHIP3D + RELAY + MARK + REPORT  (diagnosis only: debug.report prints the exception guard's V3ERR lines, which
+          the upload shape keeps silent; used to count caught exceptions over the 69 games)
 cpu.soft_us is left at its params value (5000), as in the uploaded folders, so a rerun can equal the server game.
   python3 -I experiments/2026-11-25-build-r3active/mkfolders.py TREE/bots/v15 OUTDIR"""
 import os, shutil, sys
@@ -18,7 +20,7 @@ _Base = make_player(as_cfg(%s))
 class Player(_Base):
     pass
 '''
-SETS = {"r3a": "SHIP3D, RELAY, MARK", "off": "SHIP3D, MARK"}
+SETS = {"r3a": "SHIP3D, RELAY, MARK", "off": "SHIP3D, MARK", "r3arep": "SHIP3D, RELAY, MARK, REPORT"}
 src, out = sys.argv[1], sys.argv[2]
 if os.path.abspath(out).startswith(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) + "/"):
     raise SystemExit("OUTDIR must be outside the repo")

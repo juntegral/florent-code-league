@@ -1,11 +1,20 @@
-$ python3 -I tools/replay/dl_decode.py $SCR/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26 --team B  (rows with 'line', and the summary)
+$ python3 -I tools/replay/dl_decode.py $SCR/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26 --team B   (rows of decision 'line', then the summary)
 dot  t28   B u163598063    8,8   line         relay                
+line t28   B u163598063    8,8   line         relay                k=2,tiles=9,9;9,10 b3@4
 dot  t29   B u557811074    8,8   line         relay                
+line t29   B u557811074    8,8   line         relay                k=2,tiles=9,9;9,10 b0@1
 dot  t33   B u692622387   11,5   line         relay                
+line t33   B u692622387   11,5   line         relay                k=3,tiles=11,8;11,9;11,10 b1@2
 dot  t53   B u418927220    8,8   line         relay                
-dot  t53   B u418927220    8,8   line         relay                
-dot  t54   B u2            9,7   line.duel    in_vision.clocked    
-line t54   B u2            9,7   line.duel    in_vision.clocked    alert c
-dot  t60   B u2           13,6   line.duel    in_vision.clocked    
-line t60   B u2           13,6   line.duel    in_vision.clocked    alert c
-dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/r3active/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26: {"bad_lines": 4, "dots_matched_to_lines": 5, "line_round_eq_turn": true, "n_dots": 9, "n_indicator_lines": 0, "n_lines": 5, "n_lines_capped": 0, "unknown_dots": 0}
+line t53   B u418927220    8,8   line         relay                k=1,tiles=9,9 b2@3
+dl_decode $SCR/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26: {"bad_lines": 0, "dots_matched_to_lines": 9, "line_round_eq_turn": true, "n_dots": 9, "n_indicator_lines": 0, "n_lines": 9, "n_lines_capped": 0, "unknown_dots": 0}
+R3S act / reopen-held lines: 4 / 6
+$ python3 -I tools/replay/dl_decode.py $SCR/work/533e4d4c-89b6-468c-ac62-65b6f9486950_game_5/r3a.replay26 --team B   (rows of decision 'line', then the summary)
+dot  t176  B u111542445   21,25  line         relay                
+line t176  B u111542445   21,25  line         relay                k=9,tiles=22,25;22,26;23,26;24,26;24,27;25,27;26,27;27,27;28,27 b3@4
+dot  t277  B u823906662   21,25  line         relay                
+line t277  B u823906662   21,25  line         relay                k=4,tiles=22,25;22,26;23,26;24,26 b2@3
+dot  t342  B u243354877   15,14  line         relay                
+line t342  B u243354877   15,14  line         relay                k=6,tiles=15,20;16,20;17,20;15,21;15,22;16,22 b1@2
+dl_decode $SCR/work/533e4d4c-89b6-468c-ac62-65b6f9486950_game_5/r3a.replay26: {"bad_lines": 0, "dots_matched_to_lines": 23, "line_round_eq_turn": true, "n_dots": 23, "n_indicator_lines": 0, "n_lines": 23, "n_lines_capped": 0, "unknown_dots": 0}
+R3S act / reopen-held lines: 3 / 0

@@ -216,6 +216,12 @@ def main():
     print("\n## 6. CPU (우리 쪽 유닛 턴 최대 µs, 올림 꼴 cpu.soft_us 5000, --tle 10)\n")
     print("- 판마다 최대: %s; 전체 최대 %d; 시간 끊김 턴 합 %s" % (med(us), max(us), sum(sum((g["tle"] or {}).values()) if isinstance(g["tle"], dict) else (g["tle"] or 0) for g in G)))
     print("- 로그가 상한에 걸린 빌더: %d" % sum(g["capped"] for g in G))
+    rep = os.path.join(HERE, "runs_r3arep")
+    if os.path.isdir(rep):
+        RR = [json.load(open(os.path.join(rep, f))) for f in sorted(os.listdir(rep))]
+        V = [(r["gid"], e) for r in RR for e in r.get("v3err", [])]
+        print("- 잡힌 예외(같은 69판을 debug.report를 더한 r3arep로 다시 돌림, botcore의 V3ERR 줄): 판 %d, 실행 실패 %d, "
+              "예외 줄 %d %s" % (len(RR), sum(r["exit"] != 0 for r in RR), len(V), V[:5]))
     print("\n## 7. act 줄 (판, 라운드, 빌더, H, k, W, 까닭, 짓기, Ti, 이어짐)\n")
     print("| 상대 | 맵 | 판 | r0 | u | H | k | W | 까닭 | 짓기 | Ti | 라운드 | 이어짐 r | 4 유지 |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")

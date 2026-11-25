@@ -1,0 +1,12 @@
+$ .venv/bin/fcode run $S/cand/v15/id_r3a.py bots/_probe/early_sentinel.py maps/fano.map26 --seed 1 --tle 0 --json --replay $S/rerun_id_r3a.replay26  (try 1)
+max_exec_us {'A': 828, 'B': 340}
+0
+$ .venv/bin/fcode run $S/cand/v15/id_mark.py bots/_probe/early_sentinel.py maps/fano.map26 --seed 1 --tle 0 --json --replay $S/rerun_id_mark.replay26  (try 1)
+max_exec_us {'A': 951, 'B': 341}
+0
+$ .venv/bin/fcode run $S/cand/v15/id_r3a.py bots/_probe/early_sentinel.py maps/fano.map26 --seed 1 --tle 0 --json --replay $S/rerun_id_r3a.replay26  (try 2)
+max_exec_us {'A': 849, 'B': 363}
+0
+$ .venv/bin/fcode run $S/cand/v15/id_mark.py bots/_probe/early_sentinel.py maps/fano.map26 --seed 1 --tle 0 --json --replay $S/rerun_id_mark.replay26  (try 2)
+max_exec_us {'A': 859, 'B': 306}
+0

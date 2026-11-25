@@ -602,16 +602,16 @@ def reopen_check(b, ct, r):
     """line.rebuild (b): one of my harvesters that delivered at the last output-period check (world_home.track_delivered)
     no longer reaches the core after a conveyor of mine was lost: R_REOPEN once for its ore."""
     mem = b.mem
-    dl = b.ld_deliv
-    if not dl or not any(x[1] == 1 and x[0] in (K_CONV, K_SPLIT) for x in b.lost_now):
+    dv = b.ld_deliv          # (not `dl`: that name is the decision log, run_dlog.dl)
+    if not dv or not any(x[1] == 1 and x[0] in (K_CONV, K_SPLIT) for x in b.lost_now):
         return
     W = b.W
-    for h in list(dl):
+    for h in list(dv):
         if h not in mem.harv:
-            dl.discard(h)
+            dv.discard(h)
             continue
         if not b.delivered(h, r):
-            dl.discard(h)
+            dv.discard(h)
             xy = (h % W, h // W)
             if xy in b.board_closed:
                 if b.lp.relay is True and _r3_holds(b, h):
@@ -625,7 +625,8 @@ def reopen_check(b, ct, r):
                 _st(b)["ld_reopen"] += 1
                 b.ev("ld reopen (%d,%d)" % xy)
                 if h in b.r3_lost:
-                    # line.relay F10 (14.7 item 7): the acting R3 blocks this reopen while H has a bundle; shadow logs it
+                    # line.relay F10 (14.7 item 7): a base reopen sent while H has a bundle (shadow; or, with True, a
+                    # bundle R3 can no longer lay here: _r3_holds)
                     _r3log(b, ct, r, "reopen h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
 
 

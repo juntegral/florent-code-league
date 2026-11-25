@@ -62,6 +62,7 @@ def one(g):
         r["diff"] = (fid["diff"] or [])[:3]
     r["tracebacks"] = sum(1 for ln in p.stderr.splitlines() if "Traceback" in ln)
     r["r3s_lines"] = sum(1 for ln in p.stderr.splitlines() if ln.startswith("R3S "))
+    r["v3err"] = [ln for ln in p.stderr.splitlines() if ln.startswith("V3ERR")][:5]   # only with debug.report (r3arep)
     ch = [int(ln.split()[1][1:]) for ln in p.stderr.splitlines() if ln.startswith("R3S ") and
           (" act " in ln or " reopen-held " in ln)]
     r["first_r3_change"] = min(ch) if ch else None

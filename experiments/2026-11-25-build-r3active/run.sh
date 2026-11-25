@@ -4,7 +4,8 @@
 # cpu.soft_us fixed at 10^9 so the time branch is deterministic):
 #   $S/base = bots/v15 at 177a62b (HEAD before this build): id_mark = SHIP3D+MARK
 #   $S/cand = this build's bots/v15: id_mark = SHIP3D+MARK (line.relay False), id_r3s = SHIP3D+RELAY_SHADOW+MARK,
-#             id_r3a = SHIP3D+RELAY+MARK (line.relay True: not an identity arm; CPU and crash check on the grid)
+#             id_r3a = SHIP3D+RELAY+MARK+REPORT (line.relay True: not an identity arm; CPU and caught-exception check on
+#             the grid: debug.report prints the guard's V3ERR lines and the runner counts them as caught_errors)
 # grid: v4d, spike_raider, early_sentinel, siege_drain x senja, fano, dovre, hallands, tjorn, heimaey x both seats,
 #   seed 1, --tle 0 (as experiments/2026-11-25-build-r3shadow/run.sh).
 # Rows to rows_<NAME>.jsonl, log to run_<NAME>.log, replays outside the repo. A failed command prints EXIT n.
