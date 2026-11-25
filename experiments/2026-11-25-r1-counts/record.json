@@ -1,0 +1,5 @@
+{"date": "2026-11-25", "question": "docs/selection-argument-9.md 14.2 F3 F5 F6 F7 and R1c coverage",
+ "commands": ["python3 -I experiments/2026-11-25-r1-counts/instrument2.py", "python3 -I experiments/2026-11-25-r1-counts/run.py --jobs 4 > experiments/2026-11-25-r1-counts/run_log.txt",
+              "python3 -I experiments/2026-11-25-r1-counts/scenes.py --jobs 4 > experiments/2026-11-25-r1-counts/scenes_log.txt",
+              "python3 -I experiments/2026-11-25-r1-counts/report.py > experiments/2026-11-25-r1-counts/tables.md"],
+ "fidelity_null": "70/70", "headline_games": 69, "excluded_game": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_4", "exit_all": 0}
