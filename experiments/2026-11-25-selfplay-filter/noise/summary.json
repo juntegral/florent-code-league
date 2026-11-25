@@ -1,0 +1,80 @@
+{
+ "probes": {
+  "pairs": 180,
+  "diverged": 0,
+  "same": 180,
+  "base_wr": 0.8222222222222222,
+  "cand_wr": 0.8222222222222222,
+  "delta": 0.0,
+  "se_pair": 0.0,
+  "se_map": 0.0,
+  "n_map": 9,
+  "cand_up": 0,
+  "cand_dn": 0,
+  "placebo_pairs": 180,
+  "pl_up": 1,
+  "pl_dn": 2,
+  "cand_up_on_pl": 0,
+  "cand_dn_on_pl": 0,
+  "pl_early_div": 0,
+  "pl_no_div": 105,
+  "pl_delta": -0.005555555555555556,
+  "cand_delta_on_pl": 0.0,
+  "by_opp": {
+   "bots/_probe/early_sentinel.py": {
+    "pairs": 36,
+    "base_wr": 1.0,
+    "cand_wr": 1.0
+   },
+   "bots/_probe/siege_drain.py": {
+    "pairs": 36,
+    "base_wr": 0.8055555555555556,
+    "cand_wr": 0.8055555555555556
+   },
+   "bots/_probe/spike_mine.py": {
+    "pairs": 36,
+    "base_wr": 1.0,
+    "cand_wr": 1.0
+   },
+   "bots/_probe/spike_raider.py": {
+    "pairs": 36,
+    "base_wr": 0.7777777777777778,
+    "cand_wr": 0.7777777777777778
+   },
+   "bots/v4d/c_report.py": {
+    "pairs": 36,
+    "base_wr": 0.5277777777777778,
+    "cand_wr": 0.5277777777777778
+   }
+  }
+ },
+ "emperor": {
+  "pairs": 13,
+  "diverged": 0,
+  "same": 13,
+  "base_wr": 0.38461538461538464,
+  "cand_wr": 0.38461538461538464,
+  "delta": 0.0,
+  "se_pair": 0.0,
+  "se_map": 0.0,
+  "n_map": 5,
+  "cand_up": 0,
+  "cand_dn": 0,
+  "placebo_pairs": 13,
+  "pl_up": 2,
+  "pl_dn": 0,
+  "cand_up_on_pl": 0,
+  "cand_dn_on_pl": 0,
+  "pl_early_div": 0,
+  "pl_no_div": 6,
+  "pl_delta": 0.15384615384615385,
+  "cand_delta_on_pl": 0.0,
+  "by_opp": {
+   "emperor": {
+    "pairs": 13,
+    "base_wr": 0.38461538461538464,
+    "cand_wr": 0.38461538461538464
+   }
+  }
+ }
+}

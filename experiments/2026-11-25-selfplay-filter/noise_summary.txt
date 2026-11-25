@@ -1,0 +1,14 @@
+| set | pairs | diverged | base wr | cand wr | delta (SE pair / SE map) | cand flips win/loss | placebo flips win/loss (same games) | cand flips on those games | server delta | sign agrees | gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| probes | 180 | 0 | 0.822 | 0.822 | +0.000 (0.000 / 0.000) | 0/0 | 1/2 (180 games) | 0/0 | - | - | - |
+| emperor | 13 | 0 | 0.385 | 0.385 | +0.000 (0.000 / 0.000) | 0/0 | 2/0 (13 games) | 0/0 | - | - | - |
+
+probes per opponent:
+  bots/_probe/early_sentinel.py      pairs  36 base wr 1.000 cand wr 1.000
+  bots/_probe/siege_drain.py         pairs  36 base wr 0.806 cand wr 0.806
+  bots/_probe/spike_mine.py          pairs  36 base wr 1.000 cand wr 1.000
+  bots/_probe/spike_raider.py        pairs  36 base wr 0.778 cand wr 0.778
+  bots/v4d/c_report.py               pairs  36 base wr 0.528 cand wr 0.528
+
+emperor per opponent:
+  emperor                            pairs  13 base wr 0.385 cand wr 0.385

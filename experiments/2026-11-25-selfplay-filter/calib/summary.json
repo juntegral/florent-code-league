@@ -1,0 +1,99 @@
+{
+ "probes": {
+  "pairs": 180,
+  "diverged": 98,
+  "same": 82,
+  "base_wr": 0.7611111111111111,
+  "cand_wr": 0.8222222222222222,
+  "delta": 0.061111111111111116,
+  "se_pair": 0.022511310198066545,
+  "se_map": 0.02324055629261321,
+  "n_map": 9,
+  "cand_up": 14,
+  "cand_dn": 3,
+  "placebo_pairs": 0,
+  "server_delta": -0.142,
+  "sign_agrees": false,
+  "gap": 0.2031111111111111,
+  "by_opp": {
+   "bots/_probe/early_sentinel.py": {
+    "pairs": 36,
+    "base_wr": 1.0,
+    "cand_wr": 1.0
+   },
+   "bots/_probe/siege_drain.py": {
+    "pairs": 36,
+    "base_wr": 0.8611111111111112,
+    "cand_wr": 0.8055555555555556
+   },
+   "bots/_probe/spike_mine.py": {
+    "pairs": 36,
+    "base_wr": 1.0,
+    "cand_wr": 1.0
+   },
+   "bots/_probe/spike_raider.py": {
+    "pairs": 36,
+    "base_wr": 0.4166666666666667,
+    "cand_wr": 0.7777777777777778
+   },
+   "bots/v4d/c_report.py": {
+    "pairs": 36,
+    "base_wr": 0.5277777777777778,
+    "cand_wr": 0.5277777777777778
+   }
+  }
+ },
+ "own": {
+  "pairs": 72,
+  "diverged": 1,
+  "same": 71,
+  "base_wr": 0.4583333333333333,
+  "cand_wr": 0.4583333333333333,
+  "delta": 0.0,
+  "se_pair": 0.0,
+  "se_map": 0.0,
+  "n_map": 9,
+  "cand_up": 0,
+  "cand_dn": 0,
+  "placebo_pairs": 0,
+  "server_delta": -0.142,
+  "sign_agrees": false,
+  "gap": 0.142,
+  "by_opp": {
+   "bots/v11/c_report.py": {
+    "pairs": 36,
+    "base_wr": 0.5277777777777778,
+    "cand_wr": 0.5277777777777778
+   },
+   "bots/v13/c_report.py": {
+    "pairs": 36,
+    "base_wr": 0.3888888888888889,
+    "cand_wr": 0.3888888888888889
+   }
+  }
+ },
+ "emperor": {
+  "pairs": 13,
+  "diverged": 13,
+  "same": 0,
+  "base_wr": 0.6923076923076923,
+  "cand_wr": 0.38461538461538464,
+  "delta": -0.30769230769230765,
+  "se_pair": 0.17484848329469044,
+  "se_map": 0.13333333333333333,
+  "n_map": 5,
+  "cand_up": 1,
+  "cand_dn": 5,
+  "placebo_pairs": 0,
+  "server_delta": -0.142,
+  "sign_agrees": true,
+  "gap": -0.16569230769230767,
+  "by_opp": {
+   "emperor": {
+    "pairs": 13,
+    "base_wr": 0.6923076923076923,
+    "cand_wr": 0.38461538461538464
+   }
+  }
+ }
+}
