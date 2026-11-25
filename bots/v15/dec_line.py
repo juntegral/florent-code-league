@@ -619,7 +619,7 @@ def reopen_check(b, ct, r):
                     # the bundle ends without H delivering again or R3 can no longer act on it (_r3_release)
                     b.r3_defer[h] = r
                     _r3log(b, ct, r, "reopen-held h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
-                    dl(b.cfg, ct, "line", "relay_hold", "reopen_held k=%d" % len(b.r3_lost[h]), xy, b)
+                    dl(b.cfg, ct, "line", "relay_hold", "reopen_held,k=%d" % len(b.r3_lost[h]), xy, b)
                     continue
                 b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
                 _st(b)["ld_reopen"] += 1
@@ -806,8 +806,10 @@ def relay_eval(b, ct, r, busy, act=False):
         k = len(miss)
         if (ROUND_LIMIT - 1 - r) * HARV_OUT < CONV_TI * k:
             fails.append("end")
-        if h in b.r3_defer and ("used" in fails or "nof1" in fails or other or occ):
-            _r3_release(b, ct, r, h, fails[0])
+        if h in b.r3_defer:
+            why = "used" if "used" in fails else "nof1" if "nof1" in fails else "other" if other else "occ" if occ else None
+            if why is not None:
+                _r3_release(b, ct, r, h, why)
         if fails and (fails[0] == "used" or b.r3_last.get(h) == ",".join(fails)):
             continue
         vis = 0
@@ -874,8 +876,8 @@ def relay_site(b, ct, r):
     st = _st(b)
     st["r3_fire"] = st.get("r3_fire", 0) + 1
     _r3log(b, ct, r, "act h=%s k=%d walk=%d W=%d" % (_xy(W, h), k, walk, Wn))
-    dl(b.cfg, ct, "line", "relay", "h=%s k=%d tiles=%s" % (_xy(W, h), k, " ".join(_xy(W, t) for t in miss)),
-       (h % W, h // W), b)
+    # one token (tools/replay/dl_decode.py reads 8 fields); the dot and the line's tile are H
+    dl(b.cfg, ct, "line", "relay", "k=%d,tiles=%s" % (k, ";".join(_xy(W, t) for t in miss)), (h % W, h // W), b)
     return _act_step(b, ct, r)
 
 

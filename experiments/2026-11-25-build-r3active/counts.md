@@ -64,12 +64,12 @@
 
 ## 5. 붙든 reopen (F10)
 
-- 붙듦 93, (판, H) 52. 끝: {('reopen-sent', 'hgone'): 25, ('reopen-drop', 'deliv'): 18, ('reopen-sent', 'busy:ld'): 13, ('reopen-sent', 'occ'): 8, ('reopen-sent', 'busy:defend'): 6, ('reopen-drop', 'hgone'): 4, ('reopen-sent', 'nof1'): 3, ('reopen-sent', 'interrupted'): 3, ('reopen-sent', 'spike'): 1, ('reopen-drop', 'interrupted'): 1, ('reopen-drop', 'busy:defend'): 1, ('reopen-sent', 'alldone'): 1, ('reopen-drop', 'alldone'): 1, ('reopen-sent', 'occupied'): 1, ('reopen-sent', 'busy:emergency'): 1}
+- 붙듦 93, (판, H) 52. 끝: {('reopen-sent', 'hgone'): 25, ('reopen-sent', 'occ'): 24, ('reopen-drop', 'deliv'): 18, ('reopen-sent', 'nof1'): 7, ('reopen-drop', 'hgone'): 4, ('reopen-sent', 'interrupted'): 3, ('reopen-sent', 'spike'): 1, ('reopen-drop', 'interrupted'): 1, ('reopen-drop', 'occ'): 1, ('reopen-sent', 'alldone'): 1, ('reopen-drop', 'alldone'): 1, ('reopen-sent', 'occupied'): 1}
 - 붙든 라운드(보냄): 4 / 2–6 / 15 (n=62); (버림): 11 / 6–18 / 75 (n=25); 판이 끝날 때까지 붙든 채 6
 
 ## 6. CPU (우리 쪽 유닛 턴 최대 µs, 올림 꼴 cpu.soft_us 5000, --tle 10)
 
-- 판마다 최대: 1122 / 919–1691 / 3470 (n=69); 전체 최대 3470; 시간 끊김 턴 합 0
+- 판마다 최대: 1276 / 895–1643 / 4699 (n=69); 전체 최대 4699; 시간 끊김 턴 합 0
 - 로그가 상한에 걸린 빌더: 0
 
 ## 7. act 줄 (판, 라운드, 빌더, H, k, W, 까닭, 짓기, Ti, 이어짐)

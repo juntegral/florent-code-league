@@ -1,0 +1,11 @@
+$ python3 -I tools/replay/dl_decode.py $SCR/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26 --team B  (rows with 'line', and the summary)
+dot  t28   B u163598063    8,8   line         relay                
+dot  t29   B u557811074    8,8   line         relay                
+dot  t33   B u692622387   11,5   line         relay                
+dot  t53   B u418927220    8,8   line         relay                
+dot  t53   B u418927220    8,8   line         relay                
+dot  t54   B u2            9,7   line.duel    in_vision.clocked    
+line t54   B u2            9,7   line.duel    in_vision.clocked    alert c
+dot  t60   B u2           13,6   line.duel    in_vision.clocked    
+line t60   B u2           13,6   line.duel    in_vision.clocked    alert c
+dl_decode /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/r3active/work/3b6c92e9-cad0-4652-8844-0dc7e8a77b80_game_3/r3a.replay26: {"bad_lines": 4, "dots_matched_to_lines": 5, "line_round_eq_turn": true, "n_dots": 9, "n_indicator_lines": 0, "n_lines": 5, "n_lines_capped": 0, "unknown_dots": 0}
