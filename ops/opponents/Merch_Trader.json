@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-24T12:25:46Z",
+ "last_updated": "2026-11-25T06:24:32Z",
  "team_id": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
  "team_name": "Merch Trader",
  "versions": {
@@ -12945,6 +12945,269 @@
     },
     "n_matches": 4,
     "we_lost": 4,
+    "we_won": 0
+   }
+  },
+  "237": {
+   "games": {
+    "a84eaae6-b076-4991-b983-0980eca19486_2": {
+     "completed_at": "2026-11-25T03:39:49.462Z",
+     "features_file": "ops/features/a84eaae6-b076-4991-b983-0980eca19486_2.json",
+     "game": 2,
+     "kind": "ladder",
+     "map": "heimaey",
+     "match_id": "a84eaae6-b076-4991-b983-0980eca19486",
+     "scalars": {
+      "ammo_max": 0,
+      "builders_max": 10,
+      "collected_at_250": 2820,
+      "collected_final": 20280,
+      "core_hp_min": 500,
+      "first_attack_round": 22,
+      "first_build_round": 1,
+      "first_harvester_round": 16,
+      "first_turret_dist_own_core": 2.0,
+      "first_turret_kind": "launcher",
+      "first_turret_round": 1,
+      "harvesters_at_100": 4,
+      "harvesters_at_250": 10,
+      "harvesters_max": 10,
+      "launchers_built": 1,
+      "map": "heimaey",
+      "mines_built": 40,
+      "rounds": 1000,
+      "turrets_built": 25,
+      "voltium_collected": 0,
+      "win_condition": "titanium_collected"
+     },
+     "seat": "B",
+     "seed": 323165531,
+     "vs_us": true,
+     "win_condition": "titanium_collected",
+     "won": true
+    },
+    "a84eaae6-b076-4991-b983-0980eca19486_3": {
+     "completed_at": "2026-11-25T03:39:49.462Z",
+     "features_file": "ops/features/a84eaae6-b076-4991-b983-0980eca19486_3.json",
+     "game": 3,
+     "kind": "ladder",
+     "map": "tjorn",
+     "match_id": "a84eaae6-b076-4991-b983-0980eca19486",
+     "scalars": {
+      "ammo_max": 890,
+      "builders_max": 10,
+      "collected_at_250": 1760,
+      "collected_final": 4580,
+      "core_hp_min": 500,
+      "first_attack_round": 17,
+      "first_build_round": 4,
+      "first_harvester_round": 20,
+      "first_turret_dist_own_core": 9.5,
+      "first_turret_kind": "spike",
+      "first_turret_round": 16,
+      "harvesters_at_100": 2,
+      "harvesters_at_250": 7,
+      "harvesters_max": 9,
+      "launchers_built": 1,
+      "map": "tjorn",
+      "mines_built": 16,
+      "rounds": 477,
+      "turrets_built": 22,
+      "voltium_collected": 590,
+      "win_condition": "core_destroyed"
+     },
+     "seat": "B",
+     "seed": 872938984,
+     "vs_us": true,
+     "win_condition": "core_destroyed",
+     "won": true
+    },
+    "a84eaae6-b076-4991-b983-0980eca19486_7": {
+     "completed_at": "2026-11-25T03:39:49.462Z",
+     "features_file": "ops/features/a84eaae6-b076-4991-b983-0980eca19486_7.json",
+     "game": 7,
+     "kind": "ladder",
+     "map": "oresund",
+     "match_id": "a84eaae6-b076-4991-b983-0980eca19486",
+     "scalars": {
+      "ammo_max": 0,
+      "builders_max": 4,
+      "collected_at_250": 4580,
+      "collected_final": 25110,
+      "core_hp_min": 500,
+      "first_attack_round": null,
+      "first_build_round": 1,
+      "first_harvester_round": 9,
+      "first_turret_dist_own_core": null,
+      "first_turret_kind": null,
+      "first_turret_round": null,
+      "harvesters_at_100": 8,
+      "harvesters_at_250": 8,
+      "harvesters_max": 10,
+      "launchers_built": 0,
+      "map": "oresund",
+      "mines_built": 0,
+      "rounds": 1000,
+      "turrets_built": 0,
+      "voltium_collected": 0,
+      "win_condition": "titanium_collected"
+     },
+     "seat": "B",
+     "seed": 117188502,
+     "vs_us": true,
+     "win_condition": "titanium_collected",
+     "won": true
+    }
+   },
+   "match_ids": [
+    "a84eaae6-b076-4991-b983-0980eca19486"
+   ],
+   "summary": {
+    "ammo_max": {
+     "max": 890,
+     "median": 0,
+     "min": 0,
+     "n": 3
+    },
+    "builders_max": {
+     "max": 10,
+     "median": 10,
+     "min": 4,
+     "n": 3
+    },
+    "collected_at_250": {
+     "max": 4580,
+     "median": 2820,
+     "min": 1760,
+     "n": 3
+    },
+    "collected_final": {
+     "max": 25110,
+     "median": 20280,
+     "min": 4580,
+     "n": 3
+    },
+    "core_hp_min": {
+     "max": 500,
+     "median": 500,
+     "min": 500,
+     "n": 3
+    },
+    "first_attack_round": {
+     "max": 22,
+     "median": 19.5,
+     "min": 17,
+     "n": 2
+    },
+    "first_build_round": {
+     "max": 4,
+     "median": 1,
+     "min": 1,
+     "n": 3
+    },
+    "first_harvester_round": {
+     "max": 20,
+     "median": 16,
+     "min": 9,
+     "n": 3
+    },
+    "first_turret_dist_own_core": {
+     "max": 9.5,
+     "median": 5.75,
+     "min": 2.0,
+     "n": 2
+    },
+    "first_turret_kind_counts": {
+     "launcher": 1,
+     "spike": 1
+    },
+    "first_turret_round": {
+     "max": 16,
+     "median": 8.5,
+     "min": 1,
+     "n": 2
+    },
+    "harvesters_at_100": {
+     "max": 8,
+     "median": 4,
+     "min": 2,
+     "n": 3
+    },
+    "harvesters_at_250": {
+     "max": 10,
+     "median": 8,
+     "min": 7,
+     "n": 3
+    },
+    "harvesters_max": {
+     "max": 10,
+     "median": 10,
+     "min": 9,
+     "n": 3
+    },
+    "launchers_built": {
+     "max": 1,
+     "median": 1,
+     "min": 0,
+     "n": 3
+    },
+    "map_counts": {
+     "heimaey": 1,
+     "oresund": 1,
+     "tjorn": 1
+    },
+    "mines_built": {
+     "max": 40,
+     "median": 16,
+     "min": 0,
+     "n": 3
+    },
+    "n_games": 3,
+    "rounds": {
+     "max": 1000,
+     "median": 1000,
+     "min": 477,
+     "n": 3
+    },
+    "turrets_built": {
+     "max": 25,
+     "median": 22,
+     "min": 0,
+     "n": 3
+    },
+    "voltium_collected": {
+     "max": 590,
+     "median": 0,
+     "min": 0,
+     "n": 3
+    },
+    "win_condition_counts": {
+     "core_destroyed": 1,
+     "titanium_collected": 2
+    }
+   },
+   "vs_us": {
+    "matches": {
+     "a84eaae6-b076-4991-b983-0980eca19486": {
+      "completed_at": "2026-11-25T03:39:49.462Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "heimaey",
+       "tjorn",
+       "lofoten",
+       "gotland",
+       "andoya",
+       "oresund"
+      ],
+      "our_version": 12,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
     "we_won": 0
    }
   }
