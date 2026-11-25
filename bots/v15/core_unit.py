@@ -1,5 +1,4 @@
 """The core: ore board, assignments, worker numbers with liveness, respawn, alarm, pulse and cull control."""
-import random
 import sys
 
 from fcode import EntityType, Position, ResourceType
@@ -18,7 +17,6 @@ from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 class CoreUnit:
     def __init__(self, ct, cfg):
         self.cfg = cfg
-        self.rng = random.Random(ct.get_id() * 7919 + 13)
         self.mem = MapMem(ct)
         pos = ct.get_position()
         self.cx = pos.x

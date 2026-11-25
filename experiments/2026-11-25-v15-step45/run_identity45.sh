@@ -3,7 +3,7 @@
 # 0 and 10^9) against v4d and three threat probes, both seats, 10 maps, seed 1, --tle 0. The v14 twins of base/A/C are
 # the step 1-2 runs (experiments/2026-11-22-v15-step12/id_v14_s{0,9}.jsonl: bots/v14 is byte-equal to the copy they ran,
 # v14_copy_check.txt). With X=1 also the switch-mix entry X (s0) on both bots (new v14 games: no earlier twin).
-#   S=<scratch> STAGE=<name> [SETS="base A C"] [SOFTS="s0 s9"] [X=1] run_identity45.sh
+#   S=<scratch> STAGE=<name> [SETS="base A C"] [SOFTS="s0 s9"] [X=1 [X_VERS="v15"]] run_identity45.sh
 set -u
 cd "$(dirname "$0")/../.."
 S=${S:?scratch dir}; STAGE=${STAGE:?stage}
@@ -19,7 +19,7 @@ for soft in ${SOFTS:-s0 s9}; do
   python3 -I $E/rungames15.py $E/id_${STAGE}_v15_${soft}.jsonl --grid $A $OPP $MAPS 1 --swap --tle 0 || echo "EXIT $?"
 done
 if [ "${X:-0}" = 1 ]; then
-  for v in v15 v14; do
+  for v in ${X_VERS:-v15 v14}; do
     echo "== X $v s0"
     python3 -I $E/rungames15.py $E/id_${STAGE}_X_${v}_s0.jsonl --grid $B/$v/id_X_s0.py $OPP $MAPS 1 --swap --tle 0 \
       || echo "EXIT $?"

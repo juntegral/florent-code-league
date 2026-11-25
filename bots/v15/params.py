@@ -55,7 +55,7 @@ CFG_LAYOUT = (
              "generic_start_slack")),
     ("explore", ("grid",)),
     ("cpu", ("soft_us",)),
-    ("rng", ("ties",)),
+    ("rng", ("ties", "seed", "yield")),
     ("debug", ("report", "log", "defx", "mark")),
     ("home", ("sense", "replace")),
     ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard")),
@@ -104,6 +104,20 @@ _g("run")
 #   The identity test fixes it at 0 and 10^9 in both bots (architecture 12 F4).
 #   상태: undecided (work-count budget instead of time is architecture 8 step 6).
 _p("cpu.soft_us", 5000, UNDECIDED)
+# rng.seed — what seeds a builder's tie-break generator (random_step's shuffle, chain_bfs ties): id = its unit id (v14);
+#   spawn = map width, height, its birth tile and birth round (architecture 6; entries.SHIP3D).
+#   왜: the unit id is set by the match seed and by both teams' spawn order (R-CORE-08, P37), so with id the same game
+#   against the same opponent differs from round 1-9 across match seeds (experiments/2026-11-22-rng-test, tests 1-2);
+#   a server pair cannot then show what one switch did. What the builder knows at birth is ours alone until our play
+#   differs. 출처: architecture 1.4, 6, 12 item 5; rng-test report (c_diag_seed). 상태: switch (id in SHIP3, spawn in
+#   SHIP3D; the seeding step's tests: experiments/2026-11-25-v15-step45).
+_p("rng.seed", "id", SWITCH)
+# rng.yield — two of my builders facing each other on a walk: id = the higher unit id waits (v14 builder.py:476);
+#   tile = the one on the higher tile index y * W + x waits (both see both tiles).
+#   왜: the other place a v14 builder reads its own id (rng-test test 2: with only the seed changed, games still differ
+#   at rounds 3-28 across match seeds; with this too they do not). 출처: architecture 6 (가); rng-test c_diag_noyield.
+#   상태: switch (id in SHIP3, tile in SHIP3D).
+_p("rng.yield", "id", SWITCH)
 # debug.report — V3 summary lines on stderr (CPU, errors, stats) every 100 rounds per unit (botcore.account).
 #   왜: local safety checks (time, exceptions). stderr is not in the replay. 출처: docs/design-v0.md:197, docs/selection-
 #   argument-2.md:302. 상태: default (diagnosis only; off in every upload entry).
@@ -141,6 +155,7 @@ DL_CAP_IND = _c("DL_CAP_IND", 100, UNDECIDED)
 #   왜: server replays carry no stdout (R-REP-01); a dot carries a tile, a round, a unit id and a colour.
 #   출처: docs/decisions.md 2026-11-22 17:4x ("색에 결정과 방법 번호를 싣는다"). 상태: default (a definition).
 DL_COLOURS = _c("DL_COLOURS", {
+    ("line.duel", "guard"): (205, 120, 77),
     ("chain.plan", "claim_first"): (201, 40, 77),
     ("posture", "split"): (202, 40, 77),
     ("ore.order", "ti_first"): (203, 40, 77),
@@ -316,8 +331,7 @@ _p("econ.far_ore", "claim_only", UNDECIDED)
 #   왜: config.py. 출처: no recorded count. 상태: undecided.
 _p("econ.claim_only_min_ti", 300, UNDECIDED)
 # rng.ties — equal-length chain paths are broken with the builder's random generator (else search order).
-#   왜: docs/design-v0.md 다-6 (tie by fewer unknown tiles, then rng). The seed is the unit id (builder.py:25), which the
-#   game seed and the spawn order of both teams set (R-CORE-08): architecture 1.4, 6.
+#   왜: docs/design-v0.md 다-6 (tie by fewer unknown tiles, then rng). The generator's seed is rng.seed's (run group).
 #   출처: docs/design-v0.md:337. 상태: undecided (architecture 12 item 0: the random-seed hypothesis test comes first).
 _p("rng.ties", True, UNDECIDED)
 # claim.assign — the assignment method: how the core pairs its free workers with the open ores (dec_claim.METHODS).

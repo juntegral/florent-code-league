@@ -6,6 +6,8 @@ the same nested dict as the bots/v14 set of the same name through config.merged(
 (experiments/2026-11-22-v15-step12/params_eq.py).
 
   SHIP3 / SHIP   v13's upload entry (v12 SHIP2 + line.duel3) = the defaults: main_base.py, c_report_base.py, c_log_base.py
+  SHIP3D         SHIP3 with deterministic seeding (rng.seed spawn, rng.yield tile; architecture 6): the base of the
+                 switches judged from now on (experiments/2026-11-25-v15-step45): main_ship3d.py, c_report_ship3d.py
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py, main_armA.py
   ARMC           arm C = SHIP3 + tidef2 (posture.py; argument 7 13.2 O11, 13.3): main_armC.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
@@ -15,6 +17,7 @@ The add-ons of earlier arguments (all off in SHIP3) are kept as sets so that an 
 from posture import CLAIM, TIDEF2, SHIP3  # noqa: F401
 
 SHIP = SHIP3
+SHIP3D = {"rng.seed": "spawn", "rng.yield": "tile"}
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

@@ -24,11 +24,21 @@ from nav import walk_bfs
 class Builder:
     def __init__(self, ct, cfg):
         self.cfg = cfg
-        self.rng = random.Random(ct.get_id() & 0xFFFFFFFF)
         self.mem = MapMem(ct)
         self.W = self.mem.W
         self.H = self.mem.H
         self.start_round = ct.get_current_round()
+        # the tie-break generator (random_step, chain_bfs ties): rng.seed id = v14 (the unit id, which the match seed and
+        # both teams' spawn order set: R-CORE-08, experiments/2026-11-22-rng-test); spawn = what this builder knows at
+        # birth and the opponent cannot move before our play differs (architecture 6): map width, height, birth tile,
+        # birth round. No hash() (PYTHONHASHSEED).
+        if cfg["rng"]["seed"] == "spawn":
+            p0 = ct.get_position()
+            s = (((self.W * 64 + self.H) * 64 + p0.x) * 64 + p0.y) * 2048 + self.start_round
+            self.rng = random.Random(s ^ 0x9E3779B9)
+        else:
+            self.rng = random.Random(ct.get_id() & 0xFFFFFFFF)
+        self.yield_tile = cfg["rng"]["yield"] == "tile"
         self.num = None
         self.head = (0, 0, 0, 0, 0, 0, 0, 0, 0)
         self.enemy = (0, 0, 0, 0, 0, 0, 0)
@@ -459,12 +469,15 @@ class Builder:
             bot = ct.get_tile_builder_bot_id(P)
         except Exception:
             bot = None
-        if bot is not None and ct.get_team(bot) == ct.get_team() and bot < ct.get_id() and \
+        if bot is not None and ct.get_team(bot) == ct.get_team() and \
+                (nxt < i if self.yield_tile else bot < ct.get_id()) and \
                 (not self.eco or (self.v4eco("yield") and self.yield_n < 2)):
             self.yield_n += 1
             if wl:
                 self.ev("walk yield (%d,%d)" % (nxt % W, nxt // W))
-            return "wait"       # two of mine face each other: the higher id waits, the lower one goes round
+            # two of mine face each other: the higher id waits (rng.yield id, v14) or the one on the higher tile index
+            # y * W + x waits (rng.yield tile: both see both tiles, no id); the other one goes round
+            return "wait"
         self.yield_n = 0        # (not for ever: the other one may be idle and never move)
         if wl:
             self.ev("walk bump (%d,%d) bot=%s" % (nxt % W, nxt // W, "mine" if bot is not None and

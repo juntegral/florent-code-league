@@ -200,6 +200,10 @@ def builder_observe(b, ct, r):
                 # lost (scene.txt "AGAIN", b26 spike_mine A: builder 1 left (10,5) for (5,6) at r35, builder 3 re-dueled
                 # it at r63)
                 _st(b)["ld_duel2_keep"] = _st(b).get("ld_duel2_keep", 0) + 1
+                if b.ld.get("dl_kept") != T and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
+                    # decision log (v15 seeding step): the guard step changes what I do (without it I take T)
+                    b.ld["dl_kept"] = T
+                    dl(b.cfg, ct, "line.duel", "guard", "keep", (T % b.W, T // b.W), b)
             elif (b.ld is None or b.ld["T"] != T) and not (rel is not None and rel[0] == T and r - rel[1] <= STORE_LAG):
                 take(b, T, r, "core")
     if p.heal and b.ld is None and b.num is not None and b.num not in b.ctrl["pulsers"] \
@@ -672,6 +676,7 @@ class CoreLine:
         # spike of mine seen beside it for more than the spike clock (14), or seen beside it and then gone while it stands
         self.duel_seen = {}
         self.duel_done = set()
+        self.dl_named = set()        # decision log only: in-vision duel targets already logged (DL ... alert)
         self.duel_alerted = set()    # every tile ever named in a clocked duel alert (a refusal may come when it no
                                      # longer is one)
         # v13 line.duel3 (5.2 as amended in 13.2 O2) = v15 out_vision clocked: enemy spikes out of my vision that a
@@ -846,6 +851,11 @@ def make_alerts(ln, core, ct, r, mine_at):
                 continue                      # v15 in_vision off (diagnosis entry): no duel alert in the core's vision
             if p.in_clocked:
                 ln.duel_alerted.add(s)
+                if s not in ln.dl_named:
+                    # decision log (v15 seeding step): the core's own act of the in-vision duel, naming the target
+                    # (the store changes this round, before any builder's duel_spike line)
+                    ln.dl_named.add(s)
+                    dl(core.cfg, ct, "line.duel", "in_vision.clocked", "alert", s)
             al.append((-w, s, "duel", 1))
         if p.out_on:
             for s in [s for s in ln.d3 if s in ln.duel_done]:
