@@ -51,7 +51,7 @@ import dec_strike
 import spikes
 import world_home
 import world_threat
-from mapmem import DIRS, K_CONV, K_HARV, K_SPLIT
+from mapmem import DIDX, DIRS, K_CONV, K_HARV, K_SPLIT
 from nav import walk_bfs
 
 from params import FLOW_WINDOW, HEAL_HP, HIT_DMG, LINEK, SPIKE_DMG, SPIKE_RELOAD, STORE_LAG  # noqa: F401 (world_rules)
@@ -61,7 +61,7 @@ from params import CONV_TI, HARV_OUT, ROUND_LIMIT
 NAME = "line"
 IN_VISION = ("off", "v10", "clocked")
 OUT_VISION = ("off", "clocked")
-RELAY = (False, "shadow")
+RELAY = (False, "shadow", True)
 
 
 class LineP:
@@ -89,8 +89,8 @@ def bind(cfg):
     p.ring = p.ring_hold or p.ring2
     p.hold = bool(ln["hold"])                   # line.hold True (C1) or "chain" (C1n)
     p.hold_chain = ln["hold"] == "chain"        # C1n: a take also needs a clear line to the core (_line_clear)
-    p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*); True is not built yet
-    if p.relay not in RELAY:
+    p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*, log only) / True (acting R3)
+    if not (p.relay is False or p.relay is True or p.relay == "shadow"):     # RELAY, by identity (1 == True)
         raise ValueError("line.relay")
     return p
 
@@ -614,6 +614,13 @@ def reopen_check(b, ct, r):
             dl.discard(h)
             xy = (h % W, h // W)
             if xy in b.board_closed:
+                if b.lp.relay is True and _r3_holds(b, h):
+                    # line.relay True, F10 (14.7 item 7): no base reopen while R3 can still lay H's bundle; held until
+                    # the bundle ends without H delivering again or R3 can no longer act on it (_r3_release)
+                    b.r3_defer[h] = r
+                    _r3log(b, ct, r, "reopen-held h=%d,%d k=%d" % (xy[0], xy[1], len(b.r3_lost[h])))
+                    dl(b.cfg, ct, "line", "relay_hold", "reopen_held k=%d" % len(b.r3_lost[h]), xy, b)
+                    continue
                 b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
                 _st(b)["ld_reopen"] += 1
                 b.ev("ld reopen (%d,%d)" % xy)
