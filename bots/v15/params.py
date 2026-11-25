@@ -599,8 +599,8 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   titanium only by map memory): core_unit.ti_installed, dec_strike.fold_step. A tie does not fold; the fold starts after
 #   FLOW_WINDOW rounds in a row of "behind" and ends at the first round of "not behind" (build fix 2026-11-25 b1e3fix,
 #   docs/build-b1e3fix-2026-11-25.md 2: the count only lags the truth, a window at the end added to the lag). The
-#   heartbeat carries the extras in the sender field's free bits only when that builder's own view says the team is
-#   behind (comms.HB_EXT, HB_PEND; dec_strike.fold_heartbeat), so the store is the base store while no builder believes so. Entries: FOLD20.
+#   heartbeat carries the extras in the sender field's free bits only once a builder knows an enemy titanium harvester
+#   (comms.HB_EXT, HB_PEND; dec_strike.fold_heartbeat), so the store is the base store before that. Entries: FOLD20.
 #   왜: the longer clock should not race (I7 H6, H5; I5 H1, 1단계 가설); the measure is ours, no other team's number.
 #   The test before (my inflow, an exponential mean from 0, against harvesters seen x HARV_OUT) set a lagging measure
 #   against one that does not lag and a delivery against an installation: 7/16 misfires against a weak opponent.
