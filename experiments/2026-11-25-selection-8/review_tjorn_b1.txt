@@ -1,0 +1,11 @@
+$ python3 -I experiments/2026-11-25-selection-8/review_tjorn_b1.py $SCRATCH/hyp/replays_on_b1/bots__probe_spike_raider.py__b1_v15_id_ring.py__tjorn__s1__tle10.replay26
+r35 our harvester placed at 13,16
+r108 unit 35615129 hp -12
+r115 unit 35615129 hp -12
+r115 unit 35615129 hp -12
+r119 unit 35615129 hp -12
+r119 unit 35615129 removed
+turns 1000; moves of unit 35615129 from r63: 55
+$ python3 -I tools/replay/dl_decode.py (same replay) --params bots/v15/params.py | grep chain.plan
+dot  t63   B u35615129    13,16  chain.plan   ring                 
+line t63   B u35615129    13,16  chain.plan   ring                 barrier b2@3

@@ -1,0 +1,19 @@
+$ python3 -I experiments/2026-11-25-selection-8/review_soft.py $SCRATCH/rv8s
+$ fcode run $SCRATCH/rv8s/risk_soft_default/main.py bots/_probe/spike_mine.py maps/bank/b10_rot_30x20.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_bank_b10_rot_30x20_A_default.replay26
+$ fcode run $SCRATCH/rv8s/risk_soft_1e9/main.py bots/_probe/spike_mine.py maps/bank/b10_rot_30x20.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_bank_b10_rot_30x20_A_1e9.replay26
+risk  bank/b10_rot_30x20   seat A soft default vs 1e9: first_divergence None  results A/296 vs A/296 | -
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/risk_soft_default/main.py maps/fano.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_fano_B_default.replay26
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/risk_soft_1e9/main.py maps/fano.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_fano_B_1e9.replay26
+risk  fano                 seat B soft default vs 1e9: first_divergence None  results B/441 vs B/441 | -
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/risk_soft_default/main.py maps/hallands.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_hallands_B_default.replay26
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/risk_soft_1e9/main.py maps/hallands.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/risk_hallands_B_1e9.replay26
+risk  hallands             seat B soft default vs 1e9: first_divergence None  results B/1000 vs B/1000 | -
+$ fcode run $SCRATCH/rv8s/base_soft_default/main.py bots/_probe/spike_mine.py maps/bank/b10_rot_30x20.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_bank_b10_rot_30x20_A_default.replay26
+$ fcode run $SCRATCH/rv8s/base_soft_1e9/main.py bots/_probe/spike_mine.py maps/bank/b10_rot_30x20.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_bank_b10_rot_30x20_A_1e9.replay26
+base  bank/b10_rot_30x20   seat A soft default vs 1e9: first_divergence None  results A/298 vs A/298 | -
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/base_soft_default/main.py maps/fano.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_fano_B_default.replay26
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/base_soft_1e9/main.py maps/fano.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_fano_B_1e9.replay26
+base  fano                 seat B soft default vs 1e9: first_divergence None  results B/530 vs B/530 | -
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/base_soft_default/main.py maps/hallands.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_hallands_B_default.replay26
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8s/base_soft_1e9/main.py maps/hallands.map26 --seed 1 --tle 0 --json --mark 0 --replay $SCRATCH/rv8s/base_hallands_B_1e9.replay26
+base  hallands             seat B soft default vs 1e9: first_divergence None  results B/1000 vs B/1000 | -

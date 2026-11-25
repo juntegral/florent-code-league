@@ -1,0 +1,11 @@
+$ python3 -I experiments/2026-11-25-selection-8/review_until0.py $SCRATCH/rv8u
+$ fcode run bots/_probe/spike_raider.py $SCRATCH/rv8u/base/main.py maps/dovre.map26 --seed 7 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/dovre_s7_orig.replay26
+$ fcode run $SCRATCH/rv8u/dovre_s7_oppA/main.py $SCRATCH/rv8u/base/main.py maps/dovre.map26 --seed 7 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/dovre_s7_warm.replay26
+dovre_s7  warm   first_divergence None  stand-in B/titanium_collected at 1000 | replay B/titanium_collected at 1000 | first diff -
+$ fcode run $SCRATCH/rv8u/dovre_s7_oppA/main.py $SCRATCH/rv8u/dovre_s7_until0B/main.py maps/dovre.map26 --seed 7 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/dovre_s7_until0.replay26
+dovre_s7  until0 first_divergence 1     stand-in B/titanium_collected at 1000 | replay B/core_destroyed at 198 | first diff entities: server only [], local only [], changed [(421117064, ('builder_bot', '(26, 29)', '40', 'None', 'B'), ('builder_bot', '(26, 26)', '40', 'None', 'B'))]
+$ fcode run bots/_probe/spike_harvester.py $SCRATCH/rv8u/base/main.py maps/fano.map26 --seed 3 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/fano_s3_orig.replay26
+$ fcode run $SCRATCH/rv8u/fano_s3_oppA/main.py $SCRATCH/rv8u/base/main.py maps/fano.map26 --seed 3 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/fano_s3_warm.replay26
+fano_s3   warm   first_divergence None  stand-in B/titanium_collected at 1000 | replay B/titanium_collected at 1000 | first diff -
+$ fcode run $SCRATCH/rv8u/fano_s3_oppA/main.py $SCRATCH/rv8u/fano_s3_until0B/main.py maps/fano.map26 --seed 3 --tle 0 --json --mark 0 --replay $SCRATCH/rv8u/fano_s3_until0.replay26
+fano_s3   until0 first_divergence 1     stand-in B/titanium_collected at 1000 | replay B/core_destroyed at 147 | first diff store differs
