@@ -1,0 +1,32 @@
+$ python3 -I experiments/2026-11-25-hypotheses/angle_a.py
+tagged losses 209 dropped {'verdict': 87}
+feature games 230 wins 106 losses 124 dropped {'verdict': 90}
+any-tag [('NO_STRIKE', 180), ('LATE_TITANIUM', 101), ('SPIKE_STRANGLE', 94), ('CORE_RUSHED', 41), ('STRIKE_FAILED', 23), ('ECONOMY_RACE', 6), ('EXECUTION', 1)]
+
+== A1 LATE_TITANIUM closeness (our / their titanium collected at the end)
+LATE_TITANIUM losses 101 ratio buckets {'0.8-0.9': 3, '<0.5': 86, '0.5-0.8': 11, '>=0.9': 1} median ratio 0.11
+titanium wins 33 median our/their ratio 1.30 wins with ratio < 1.25: 7
+titanium-race games total (win+loss) with |ratio-1| < 0.1: 5 of 134
+
+== A2 SPIKE_STRANGLE
+losses with >=3 of our builders/harvesters/conveyors killed by spikes by r200: 133/209 (64%)
+spike kills of ours by kind over all tagged losses (whole game): {'builder_bot': 622, 'conveyor': 6160, 'harvester': 508, 'other': 490}
+SPIKE_STRANGLE losses 94 of which also LATE_TITANIUM 42 CORE_RUSHED 19
+opponent's first turret is a spike by r60: games 54 our wins 8/54 (15%) | other games 176 our wins 98/176 (56%)
+median enemy spikes built: in our wins 0.0 in our losses 9.0
+
+== A3 NO_STRIKE
+strike max phase over tagged losses (0 PREP,1 GO,2 PLACE,3 FIRE): {1: 42, 0: 141, 3: 23, 2: 3}
+NO_STRIKE losses 180 median our Voltium collected by r200 10.0 median our Ti collected by r200 400.0
+our wins with a sentinel built: 75/106 (71%) | our losses with a sentinel built: 12/124 (10%)
+our wins by condition: {'titanium_collected': 33, 'core_destroyed': 73}
+median our Voltium collected (whole game): wins 330.0 losses 55.0
+median our Ti collected by r200: wins 1305.0 losses 555.0
+
+== A4 core destroyed losses: first hit by, rounds from first hit to end
+core_destroyed losses 102 first hit by {'sentinel': 67, 'builder': 28, 'gunner': 7}
+rounds first hit -> end: median 100.5 <=20: 6 21-60: 27 >60: 69
+CORE_RUSHED 41 first hit by {'sentinel': 30, 'builder': 10, 'gunner': 1}
+
+== A5 STRIKE_FAILED: enemy core HP minimum
+STRIKE_FAILED 23 enemy core min HP sorted [28, 64, 74, 86, 88, 108, 144, 160, 160, 168, 188, 212, 216, 246, 260, 270, 300, 428, 450, 500, 500, 500, 500] <=100: 5

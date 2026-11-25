@@ -1,0 +1,21 @@
+$ python3 -I experiments/2026-11-25-hypotheses/angle_d.py
+== D1 v15 settings by status, and the decision-log call sites
+settings (_p) by status: {'UNDECIDED': 71, 'SWITCH': 31, 'DEFAULT': 30}
+dl() call sites 12 [('core_unit.py', 167, 'posture'), ('dec_claim.py', 111, 'ore.order'), ('dec_claim.py', 296, 'ore.contest'), ('dec_claim.py', 735, 'chain.plan'), ('dec_line.py', 206, 'line.duel'), ('dec_line.py', 575, 'line.duel'), ('dec_line.py', 648, 'line.duel'), ('dec_line.py', 858, 'line.duel'), ('dec_strike.py', 218, 'strike'), ('dec_strike.py', 222, 'strike'), ('turret.py', 96, 'turret.fire'), ('turret.py', 107, 'turret.fire')]
+switches 31 -> ['rng.seed', 'rng.yield', 'home.replace', 'open.launcher', 'open.home_spikes', 'claim.first', 'claim.contest', 'chain.avoid', 'chain.duel_pay', 'volt.first', 'posture.split', 'line.duel.in_vision', 'line.duel.guard', 'ring.hold', 'ring.hold2', 'ring.corners', 'gate.reserve', 'gate.flow', 'gate.recall', 'gate.clock', 'gate.ahead', 'salvo.first4', 'salvo.reserve', 'turret.verify', 'c3.narrow', 'mines.lay_home', 'mines.lay_lane', 'spike.home_clear', 'spike.forward', 'raid.dry', 'raid.keep']
+
+== D2 server pairs (same opponent submission, same map): our first divergence round
+pairs 9 our first divergence rounds [1, 1, 1, 1, 1, 2, 3, 3] opponent first divergence [2, 7, 10, 11, 16, 20, 40, 45]
+id use in v15: builder.py:38 self.rng = random.Random(s ^ 0x9E3779B9)
+id use in v15: builder.py:40 self.rng = random.Random(ct.get_id() & 0xFFFFFFFF)
+id use in v15: builder.py:473 (nxt < i if self.yield_tile else bot < ct.get_id()) and \
+
+== D3 modules that compute or read enemy spike reach
+  dec_line.py 18
+  spikes.py 9
+  world_home.py 9
+dec_claim.py lines naming chain.avoid: 56
+
+== D4 our timed-out turns (ops/features tle_turns) in v12 games
+games 230 with any timed-out turn: 0/230 (0%) max 0
+opponents' games with any timed-out turn: 29/230 (13%)

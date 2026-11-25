@@ -1,0 +1,34 @@
+$ python3 -I experiments/2026-11-25-hypotheses/angle_b.py
+dissect games 13 (we are side B in every one, the #1 team side A)
+
+== B1 #1-team spike beside our standing harvester
+our harvesters 87 with a #1-team spike placed at Chebyshev 1 while it stood: 49/87 (56%) of those removed later: 48
+rounds harvester -> adjacent spike: sorted [1, 1, 1, 2, 2, 2, 3, 3, 6, 6, 7, 8, 8, 9, 10, 11, 11, 14, 15, 15, 17, 18, 19, 19, 22, 24, 24, 25, 29, 36, 43, 44, 46, 51, 52, 57, 70, 100, 123, 126, 127, 134, 150, 157, 180, 180, 183, 195, 622] median 22
+rounds spike -> harvester removed: sorted [7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 13, 21, 225] median 9.0
+our buildings already on the 8-ring when the spike went up: counts {6: 4, 1: 16, 3: 9, 5: 3, 2: 5, 4: 5, 0: 6, 7: 1}
+
+== B2 #1-team sentinels against our core
+sentinels 68 Chebyshev distance to our core position (core is 2x2, +-1): {3: 34, 4: 18, 5: 14, 2: 2}
+killed by us: 40/68 (59%) | sentinels that took any damage: 43/68 (63%)
+rounds alive median 12.0 | games with a sentinel: 11 of 13
+
+== B3 tempo
+first connected titanium round (us, #1): [('A_1', 55, 17), ('A_2', None, 29), ('A_3', 20, 17), ('A_4', 5, 14), ('A_5', 35, 18), ('B_1', None, 17), ('B_2', 52, 24), ('B_3', 19, 17), ('B_4', 5, 14), ('B_5', 31, 18), ('C_1', 19, 17), ('C_2', 41, 24), ('C_3', 19, 17)]
+titanium collected at r100 (us, #1): [(60, 540), (0, 170), (380, 560), (280, 500), (200, 500), (0, 550), (120, 190), (130, 560), (370, 500), (10, 550), (100, 550), (150, 190), (90, 560)] games we lead at r100: 0
+top5 games 29 our wins 3/29 (10%) | median (our - their) first delivery round 0 | we lead Ti collected at r100: 2/29 (7%)
+others games 201 our wins 103/201 (51%) | median (our - their) first delivery round 1 | we lead Ti collected at r100: 58/201 (29%)
+
+== B4 launcher openings
+#1-team launchers placed by r10: 26 in 13 games; removed within 3 rounds: 23
+top5 opponent opens with a launcher in its first 3 builds: 4/29 (14%) | we do: 0/29 (0%)
+others opponent opens with a launcher in its first 3 builds: 56/201 (28%) | we do: 0/201 (0%)
+our wins when the opponent opens with a launcher 25/60 (42%) | otherwise 81/170 (48%)
+median opponent harvesters at r50: launcher opening 3.0 other 5.0
+
+== B5 first turret kind of the opponent
+top5 {'spike': 20, 'launcher': 5, None: 4}
+others {None: 32, 'gunner': 18, 'spike': 47, 'sentinel': 15, 'launcher': 89}
+opponent first turret spike games 67 our wins 15/67 (22%) median round 32
+opponent first turret sentinel games 15 our wins 6/15 (40%) median round 57
+opponent first turret gunner games 18 our wins 9/18 (50%) median round 65.5
+opponent first turret launcher games 94 our wins 44/94 (47%) median round 1.0

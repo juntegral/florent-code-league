@@ -1,0 +1,29 @@
+$ python3 -I experiments/2026-11-25-hypotheses/angle_c.py
+== C1 reach race: (dist to #1 core) - (dist to our core) of our harvesters, spiked vs not
+spiked harvesters 49 median rel 16 rel<=6 (no nearer to us than 6 steps): 13
+unspiked harvesters 38 median rel 16.0 rel<=6: 7
+
+== C3 did we heal a spiked harvester before it died?
+spiked harvesters with at least one heal of ours on that tile in the spike->removal window: 5/49 (10%)
+removal delay after the spike, sorted: [7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 13, 21, 225]
+#1-team spikes placed at Chebyshev 1 of one spiked harvester during its life (1 = one spike): {1: 45, 2: 4}
+spiked harvesters inside our core's vision (r2 36), lower-upper over the core anchors: 19-25 of 49
+
+== C4 stalled titanium flow, windows of 12 rounds from the first connection to r200
+us stalled windows 58/140 (41%)
+#1 stalled windows 0/172 (0%)
+
+== C5 strike phases in v12 losses
+left (GO) but never placed/fired: 42 GO round median 123.0 win conditions {'titanium_collected': 24, 'core_destroyed': 18}
+never left PREP: 141 median our Voltium collected by r200 0
+
+== C6 our fire at the #1 team's sentinel tiles, by our turret kind
+our shots that landed on a live #1-team sentinel tile: {'gunner': 105, 'spike': 47}
+
+== C7 our conveyors placed at Chebyshev 1 of a live #1-team spike
+our conveyor placements 752 into the reach of a #1-team spike that stood at that round: 87/752 (12%)
+
+== C2 harvesters standing at r50 and r100 (ops/features)
+vs top5 29 median harvesters r50 us/them 3 3 | r100 4 5 | builders r50 us/them 4 4
+our wins 106 median harvesters r50 us/them 5.0 5.0 | r100 6.0 6.5 | builders r50 us/them 4.0 5.0
+our losses vs others 98 median harvesters r50 us/them 3.0 4.0 | r100 4.0 6.0 | builders r50 us/them 4.0 4.0

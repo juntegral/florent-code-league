@@ -1,0 +1,23 @@
+$ python3 -I experiments/2026-11-25-hypotheses/angle_e.py
+== E1 our wins by our/their titanium collected at a checkpoint
+r50 {'0.5-1': '30/71 (42%)', '1-2': '44/71 (62%)', '<0.5': '19/70 (27%)', '>=2': '13/18 (72%)'}
+r100 {'0.5-1': '47/102 (46%)', '1-2': '44/62 (71%)', '<0.5': '9/60 (15%)', '>=2': '6/6 (100%)'}
+r200 {'0.5-1': '43/75 (57%)', '1-2': '43/56 (77%)', '<0.5': '14/92 (15%)', '>=2': '6/7 (86%)'}
+
+== E2 titanium losses: first checkpoint where ours < 0.5 x theirs (theirs >= 100)
+titanium losses 69 {'<=100': 28, '101-250': 19, 'never': 10, '>500': 5, '251-500': 7}
+
+== E3 core_destroyed losses: first hit, first core heal, end
+games 102 no core heal at all: 20 | first heal - first hit: median 3.0 sorted [0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2] ... | heals per game median 93.0
+
+== E4 the two clocks
+our core_destroyed wins 73 median end round 162 | their core_destroyed wins 55 median end round 299
+vs top5 our kills 1 median 209 | their kills 17 median 388
+vs others our kills 72 median 161.5 | their kills 38 median 246.0
+core_destroyed losses where their first core hit came before our strike left (or it never left): 81/102 (79%)
+
+== E5 their first spike round against our first harvester round
+games with an enemy spike as first turret 67 gap (their spike - our first harvester) median 11 | spike by r30: 33/67 (49%)
+  their first spike r0-30: games 33, our wins 4/33 (12%)
+  their first spike r31-60: games 21, our wins 4/21 (19%)
+  their first spike r61-1000: games 13, our wins 7/13 (54%)
