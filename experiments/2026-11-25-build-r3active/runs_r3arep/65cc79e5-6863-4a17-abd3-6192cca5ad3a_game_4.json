@@ -1,0 +1,24 @@
+{
+ "gid": "65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_4",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "B",
+ "arm": "base1",
+ "exit": 0,
+ "cmd": ".venv/bin/fcode run $SCR/work/65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_4/opp $SCR/up/r3arep maps/dovre.map26 --seed 1686929754 --tle 10 --json --replay $SCR/work/65cc79e5-6863-4a17-abd3-6192cca5ad3a_game_4/r3arep.replay26",
+ "fidelity_first_divergence": 126,
+ "diff": [
+  "B.titanium 212 != 265",
+  "B.buildings 47 != 46",
+  "entities: server only [(429360189, ('spike', '(17, 22)', '40', 'None', 'A'))], local only [], changed [(860578497, ('builder_bot', '(15, 22)', '40', 'None', 'B'), ('builder_bot', '(15, 21)', '40', 'None', 'B')), (479035314, ('harvester', '(15, 23)', '30', 'None', 'B'), ('spike', '(17, 22)', '40', 'None', 'A'))]"
+ ],
+ "tracebacks": 0,
+ "r3s_lines": 131,
+ "v3err": [],
+ "first_r3_change": 125,
+ "max_exec_us_ours": 2779,
+ "tle_turns": {
+  "A": 0,
+  "B": 0
+ }
+}

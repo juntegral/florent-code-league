@@ -1,5 +1,5 @@
 $ python3 -I experiments/2026-11-25-build-r3active/cpu.py
-games 48; our max us: base 2210, off 1999, shadow 3222, active 5654
-active - off per game (us): min -764, median -23, max 4799
-largest active - off: (4799, ('A', 'early_sentinel.py', 'fano'))
-smallest: (-764, ('A', 'early_sentinel.py', 'tjorn'))
+games 48; our max us: base 2210, off 3500, shadow 3428, active 9080
+active - off per game (us): min -2628, median 11, max 7758
+largest active - off: (7758, ('A', 'main.py', 'heimaey'))
+smallest: (-2628, ('B', 'spike_raider.py', 'heimaey'))
