@@ -1,0 +1,46 @@
+== bank_b10_rot_30x20_B_spike_raider "winner": "A", "turns": 1000
+FOLDDIAG r=380 state=start mine=2 theirs=3 core_eti=0 hb=[0, 0, 2, 3] ti_done=[(26, 18), (29, 6)]
+FOLDDIAG r=426 state=end mine=2 theirs=0 core_eti=0 hb=[0, 0, 0, 0] ti_done=[(26, 18), (29, 6)]
+FOLDDIAG r=796 state=start mine=2 theirs=3 core_eti=0 hb=[0, 0, 0, 3] ti_done=[(26, 18), (29, 6)]
+FOLDDIAG r=836 state=end mine=2 theirs=0 core_eti=0 hb=[0, 0, 0, 0] ti_done=[(26, 18), (29, 6)]
+FOLDDIAG r=865 state=start mine=2 theirs=3 core_eti=0 hb=[0, 0, 0, 3] ti_done=[(26, 18), (29, 6)]
+FOLDDIAG r=894 state=end mine=2 theirs=0 core_eti=0 hb=[0, 0, 0, 0] ti_done=[(26, 18), (29, 6)]
+== fano_A_spike_raider "winner": "A", "turns": 851
+FOLDDIAG r=82 state=start mine=0 theirs=1 core_eti=0 hb=[0, 0, 0, 1] ti_done=[]
+FOLDDIAG r=335 state=end mine=2 theirs=2 core_eti=0 hb=[1, 2, 2, 2] ti_done=[(1, 8), (8, 1)]
+== heimaey_A_spike_raider "winner": "A", "turns": 559
+FOLDDIAG r=187 state=start mine=0 theirs=1 core_eti=0 hb=[0, 0, 0, 1] ti_done=[]
+FOLDDIAG r=377 state=end mine=2 theirs=2 core_eti=0 hb=[0, 1, 2, 2] ti_done=[(4, 17), (12, 0)]
+== hallands_B_siege_drain "winner": "B", "turns": 738
+FOLDDIAG r=272 state=start mine=2 theirs=3 core_eti=0 hb=[0, 0, 3] ti_done=[(13, 21), (17, 25)]
+FOLDDIAG r=472 state=end mine=3 theirs=3 core_eti=0 hb=[0, 3, 3, 3] ti_done=[(13, 21), (17, 25), (21, 21)]
+== bank_b26_my_22x22_A_spike_raider "winner": "B", "turns": 1000
+FOLDDIAG r=13 state=start mine=0 theirs=1 core_eti=1 hb=[0, 0, 0, 0] ti_done=[]
+FOLDDIAG r=76 state=end mine=1 theirs=1 core_eti=1 hb=[0, 0, 1, 1] ti_done=[(6, 0)]
+FOLDDIAG r=97 state=start mine=0 theirs=1 core_eti=1 hb=[0, 0, 1, 1] ti_done=[]
+FOLDDIAG r=182 state=end mine=1 theirs=1 core_eti=1 hb=[0, 1, 1, 1] ti_done=[(6, 9)]
+FOLDDIAG r=193 state=start mine=0 theirs=1 core_eti=1 hb=[1, 1, 1, 1] ti_done=[]
+
+# trace of the first version (R_REOPEN took the ore off ti_done): TIDIAG lines of a diagnosis copy that also printed every
+# R_DONE / R_REOPEN / seen-lost of ti_done; fano, spike_raider, seat A, seed 1, --tle 10; then the true harvesters of A (x y env born died)
+TIDIAG r=17 done (4,10) e=0 env=3
+TIDIAG r=22 done (6,7) e=1 env=4
+TIDIAG r=25 done (8,1) e=0 env=3
+TIDIAG r=26 reopen (4,10)
+TIDIAG r=28 reopen (4,10)
+TIDIAG r=29 reopen (4,10)
+TIDIAG r=41 done (1,8) e=0 env=3
+TIDIAG r=47 done (4,10) e=0 env=3
+TIDIAG r=49 reopen (8,1)
+TIDIAG r=50 reopen (8,1)
+TIDIAG r=58 reopen (1,8)
+TIDIAG r=59 reopen (1,8)
+TIDIAG r=62 reopen (4,10)
+FOLDDIAG r=82 state=start mine=0 theirs=1 core_eti=0 hb=[0, 0, 0, 1] ti_done=[]
+TIDIAG r=140 done (1,8) e=0 env=3
+TIDIAG r=332 done (8,1) e=0 env=3
+FOLDDIAG r=335 state=end mine=2 theirs=2 core_eti=0 hb=[1, 2, 2, 2] ti_done=[(1, 8), (8, 1)]
+TIDIAG r=340 done (4,10) e=0 env=3
+TIDIAG r=355 reopen (4,10)
+TIDIAG r=374 done (6,7) e=1 env=4
+true A harvesters born <= r340: (6,7) volt 15-21; (7,7) volt 108-; (11,5) ti 97-; (4,10) ti 13-; (1,8) ti 37-; (8,1) ti 22-

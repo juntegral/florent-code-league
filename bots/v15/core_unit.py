@@ -190,9 +190,10 @@ class CoreUnit:
         """strike.depart = fold (selection-argument-9 6.4, 8 W6: (가′) installed against installed, titanium only, the
         same measure on both sides): (mine, theirs).
         mine: my titanium ores closed by an R_DONE (a harvester on it, built last of its chain with econ.build_order
-        "out", dec_claim.plan) and not reopened since, less those my core's map memory shows without a harvester of mine
-        in my core's vision on a sensing round (CoreUnit.sense, every 10 rounds) after the R_DONE came: a harvester known
-        and not known to be lost.
+        "out", dec_claim.plan), less those my core's map memory shows without a harvester of mine in my core's vision on
+        a sensing round (CoreUnit.sense, every 10 rounds) after the R_DONE came: a harvester known and not known to be
+        lost. A reopen (R_REOPEN) does not take it off: line.rebuild reopens an ore whose harvester stands and whose line
+        was cut (dec_line.reopen_check), so it is still installed.
         theirs: the enemy harvesters on titanium ore known (MapMem.eharv: seen, and not seen gone since), my core's own
         and, when the heartbeats carry the titanium count (dec_strike.hb_ti), the most any builder reported (a lower
         bound of theirs, as econ_ahead's). The ore kind is the map memory's (env 3 titanium, 4 Voltium): the board kind
@@ -401,8 +402,9 @@ class CoreUnit:
             elif typ == comms.R_REOPEN and x == 63 and y == 63:
                 self.sched_on = False       # a builder could not make a scheduled action: back to the plan logic
             elif typ == comms.R_REOPEN:
-                if self.ti_on and 0 <= x < self.W and 0 <= y < self.H:
-                    self.ti_done.pop(y * self.W + x, None)
+                # fold's ti_done keeps the ore: a plain R_REOPEN of my ore is line.rebuild's (dec_line.reopen_check: the
+                # harvester still stands, its line was cut), not a lost harvester (experiments/2026-11-25-build-c1n-e3
+                # folddiag.txt: removing it here counted installed-and-connected, a delivery measure again)
                 e = self.ores.get((x, y))
                 if e is not None and e["state"] == comms.ST_CLOSED:
                     e["state"] = comms.ST_OPEN

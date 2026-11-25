@@ -27,7 +27,7 @@ one() {   # NAME BOT OPP MAPS TLE
   } > $E/run_$1.log 2>&1
   echo "done $1: $(grep -c . $E/rows_$1.jsonl) rows"
 }
-for N in "${@:-idbase idcand fold_new fold_old fold_bmark}"; do
+for N in ${@:-idbase idcand fold_new fold_old fold_bmark}; do
   case $N in
     idbase)     one idbase     $S/base/v15/id_mark.py    $IDOPP $IDMAPS 0 ;;
     idcand)     one idcand     $S/cand/v15/id_mark.py    $IDOPP $IDMAPS 0 ;;
