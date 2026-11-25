@@ -1,12 +1,12 @@
 $ python3 -I experiments/2026-11-25-hyp-build/on_report.py experiments/2026-11-25-hyp-build/rows_on_all.jsonl --on id_all.py --base id_bmark.py --dl line.heal/harvester_hold,chain.plan/ring,turret.answer/offline,chain.plan/risk,strike/fold experiments/2026-11-25-hyp-build/rows_on_bmark.jsonl experiments/2026-11-25-hyp-build/rows_on_bmark_sh.jsonl
 seat A siege_drain.py       bank/b10_rot_30x20     fired   2 first_DL 1     first_div 5     OK win on=A base=B entities: server only [], local only [], changed [(906681840, ('builder_bot', '(3, 11)', '40', 'None', 'A'), ('builder_bot', '(3, 10)', '40', 'None', 
-seat A siege_drain.py       bank/b26_my_22x22      fired  17 first_DL 13    first_div 10    LEAK win on=A base=A store differs
+seat A siege_drain.py       bank/b26_my_22x22      fired   2 first_DL 24    first_div 10    LEAK win on=A base=A store differs
 seat A siege_drain.py       dovre                  fired   4 first_DL 1     first_div 6     OK win on=B base=B entities: server only [], local only [], changed [(906681840, ('builder_bot', '(5, 0)', '40', 'None', 'A'), ('builder_bot', '(4, 0)', '40', 'None', 'A
 seat A siege_drain.py       fano                   fired   7 first_DL 37    first_div 30    LEAK win on=A base=B store differs
 seat A siege_drain.py       hallands               fired   2 first_DL 158   first_div 64    LEAK win on=A base=A store differs
 seat A siege_drain.py       heimaey                fired   0 first_DL None  first_div 49    LEAK win on=A base=A store differs
 seat A siege_drain.py       senja                  fired   1 first_DL 17    first_div 22    OK win on=A base=A entities: server only [], local only [], changed [(370780532, ('builder_bot', '(23, 2)', '40', 'None', 'A'), ('builder_bot', '(24, 2)', '40', 'None', 
-seat A siege_drain.py       tjorn                  fired   3 first_DL 22    first_div 18    LEAK win on=A base=A store differs
+seat A siege_drain.py       tjorn                  fired   3 first_DL 69    first_div 18    LEAK win on=A base=A store differs
 seat A spike_harvester.py   bank/b10_rot_30x20     fired   8 first_DL 1     first_div 5     OK win on=A base=A entities: server only [], local only [], changed [(967916171, ('builder_bot', '(3, 10)', '40', 'None', 'A'), ('builder_bot', '(3, 9)', '40', 'None', '
 seat A spike_harvester.py   bank/b26_my_22x22      fired  12 first_DL 9     first_div 10    OK win on=A base=A A.titanium 304 != 303; entities: server only [], local only [], changed [(906681840, ('builder_bot', '(6, 11)', '40', 'None', 'A'), ('builder_bot', '(
 seat A spike_harvester.py   dovre                  fired   1 first_DL 1     first_div 6     OK win on=A base=A entities: server only [], local only [], changed [(906681840, ('builder_bot', '(5, 0)', '40', 'None', 'A'), ('builder_bot', '(4, 0)', '40', 'None', 'A
@@ -16,13 +16,13 @@ seat A spike_harvester.py   heimaey                fired   7 first_DL 22    firs
 seat A spike_harvester.py   senja                  fired   9 first_DL 17    first_div 22    OK win on=A base=A entities: server only [], local only [], changed [(370780532, ('builder_bot', '(23, 2)', '40', 'None', 'A'), ('builder_bot', '(24, 2)', '40', 'None', 
 seat A spike_harvester.py   tjorn                  fired   0 first_DL None  first_div 64    LEAK win on=A base=A store differs
 seat B siege_drain.py       bank/b10_rot_30x20     fired   8 first_DL 1     first_div 5     OK win on=B base=B B.titanium 315 != 310; B.buildings 5 != 6; entities: server only [], local only [(821176545, ('conveyor', '(26, 12)', '20', '1', 'B'))], changed [(813
-seat B siege_drain.py       bank/b26_my_22x22      fired   4 first_DL 10    first_div 6     LEAK win on=B base=B store differs
+seat B siege_drain.py       bank/b26_my_22x22      fired   2 first_DL 29    first_div 6     LEAK win on=B base=B store differs
 seat B siege_drain.py       dovre                  fired  36 first_DL 1     first_div 6     OK win on=A base=B entities: server only [], local only [], changed [(185254775, ('builder_bot', '(29, 24)', '40', 'None', 'B'), ('builder_bot', '(29, 23)', '40', 'None'
 seat B siege_drain.py       fano                   fired   7 first_DL 35    first_div 30    LEAK win on=B base=B store differs
 seat B siege_drain.py       hallands               fired   6 first_DL 116   first_div 64    LEAK win on=B base=B store differs
 seat B siege_drain.py       heimaey                fired   4 first_DL 85    first_div 64    LEAK win on=B base=B store differs
 seat B siege_drain.py       senja                  fired   0 first_DL None  first_div 43    LEAK win on=B base=B store differs
-seat B siege_drain.py       tjorn                  fired   7 first_DL 29    first_div 25    LEAK win on=B base=B store differs
+seat B siege_drain.py       tjorn                  fired   7 first_DL 44    first_div 25    LEAK win on=B base=B store differs
 seat B spike_harvester.py   bank/b10_rot_30x20     fired   3 first_DL 1     first_div 5     OK win on=B base=B B.titanium 315 != 310; B.buildings 5 != 6; entities: server only [], local only [(393417386, ('conveyor', '(26, 12)', '20', '1', 'B'))], changed [(530
 seat B spike_harvester.py   bank/b26_my_22x22      fired   5 first_DL 26    first_div 27    OK win on=B base=B B.titanium 183 != 228; B.buildings 19 != 18; entities: server only [(523722239, ('harvester', '(6, 9)', '30', 'None', 'B'))], local only [], changed [
 seat B spike_harvester.py   dovre                  fired   7 first_DL 1     first_div 6     OK win on=B base=B entities: server only [], local only [], changed [(185254775, ('builder_bot', '(29, 24)', '40', 'None', 'B'), ('builder_bot', '(29, 23)', '40', 'None'
@@ -32,5 +32,5 @@ seat B spike_harvester.py   heimaey                fired   1 first_DL 141   firs
 seat B spike_harvester.py   senja                  fired   2 first_DL 115   first_div 64    LEAK win on=B base=B store differs
 seat B spike_harvester.py   tjorn                  fired   2 first_DL 66    first_div 64    LEAK win on=B base=B store differs
 
-games 32, fired in 29 (DL lines 222: {'barrier': 12, 'detour': 58, 'fold_start': 10, 'fold_end': 8, 'heal': 55, 'keep': 33, 'focus': 15, 'offline': 27, 'spike': 2, 'gunner': 2}); pairs 32: no divergence 0, OK 17, leaks 15, unpaired 0
-safety (ON games, --tle 10): failed runs 0, caught exceptions 0, timed-out turns 0, max unit turn 4277 us (siege_drain.py bank/b10_rot_30x20 seat B)
+games 32, fired in 29 (DL lines 205: {'barrier': 12, 'detour': 54, 'fold_start': 10, 'fold_end': 8, 'heal': 50, 'keep': 28, 'offline': 26, 'gunner': 2, 'focus': 14, 'spike': 1}); pairs 32: no divergence 0, OK 17, leaks 15, unpaired 0
+safety (ON games, --tle 10): failed runs 0, caught exceptions 0, timed-out turns 0, max unit turn 2812 us (siege_drain.py hallands seat A)

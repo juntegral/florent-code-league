@@ -19,12 +19,7 @@ DROP = {   # item -> files taken back to BASE when the item is taken out, files 
         "params.py": [('    ("strike", "fold"): (206, 80, 77),\n', ""),
                       ("상태: default\n#   (threshold; any other method is a switch until judged).\n", "상태: default (the only\n"
                        "#   built method; any other is a switch until judged).\n"),
-                      ("#   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the"
-                       " threshold, and\n#   the core neither leaves nor sorts Voltium first while my measured titanium inflow"
-                       " (the entrances, gate.ahead's\n#   measure) is at most HARV_OUT per enemy harvester known (>= 1 known)."
-                       " 왜: the longer clock should not race (I7 H6,\n#   H5; I5 H1, 1단계 가설); the measure is ours, no"
-                       " other team's number. 출처: docs/hypotheses-2026-11-25.md E3, A3\n#   (top-6 table rank 6); R-HAR-02.\n",
-                       "")],
+                      ("FOLD_BLOCK", "")],
         "entries.py": [('FOLD = {"strike.depart": "fold"}                 # E3+A3: fold the strike preparation while our '
                         'economy test fails\n', "")]}},
     "a2": {"base": ["nav.py"], "rm": ["main_ship3d_risk.py"], "edits": {
@@ -121,6 +116,9 @@ def main():
                 for new, old in eds:
                     if new == "PARAM_BLOCK":
                         s = drop_param_block(s, old)
+                    elif new == "FOLD_BLOCK":
+                        a = s.index("#   fold (hypotheses 2026-11-25 E3 + A3")
+                        s = s[:a] + s[s.index('_p("strike.depart", "threshold", DEFAULT)', a):]
                     elif new == "GROUP_BLOCK":
                         s = drop_group_block(s, old)
                     else:
