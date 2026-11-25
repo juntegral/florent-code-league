@@ -1,0 +1,5 @@
+{"date": "2026-11-25", "question": "docs/selection-argument-9.md 14.5 candidate R3 counts (observer coverage, truth/memory split, per-opponent scenes, k and W, end-of-game guard)",
+ "commands": ["python3 -I experiments/2026-11-25-r3-counts/events.py --jobs 4 > experiments/2026-11-25-r3-counts/events_log.txt",
+              "python3 -I experiments/2026-11-25-r3-counts/report.py > experiments/2026-11-25-r3-counts/tables.md"],
+ "reuses": ["experiments/2026-11-25-r1-counts (scenes.py, out/scenes.jsonl, out/pairs_f6f3.jsonl, runs/, scratch r1counts/work diag.err and diag.replay26)"],
+ "fidelity_null": "70/70 (r1-counts)", "headline_games": 69, "excluded_game": "8b59d180-7c76-4f8a-82d4-b423eafff352_game_4", "exit_all": 0}
