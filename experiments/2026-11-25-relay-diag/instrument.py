@@ -64,12 +64,19 @@ EDITS = {
          "        return\n"
          "    W = b.W\n    for h in list(dl):\n        if h not in mem.harv:\n            dl.discard(h)\n"
          "            b.ev('RC h=(%d,%d) noharv' % (h % W, h // W))\n            continue\n"
+         "        b.ev('RC h=(%d,%d) d=%d' % (h % W, h // W, int(b.delivered(h, r))))\n"
          "        if not b.delivered(h, r):\n            dl.discard(h)\n            xy = (h % W, h // W)\n"
          "            b.ev('RC h=(%d,%d) cut closed=%d' % (xy[0], xy[1], int(xy in b.board_closed)))\n"),
         # rebuild: why it waits
         ("    if not adj:\n        return _walk(b, ct, r, T, (\"ldr\", T))\n    kind, dr = ld[\"was\"]\n    if not ct.can_act():\n        return True\n",
          "    if not adj:\n        b.ev('RB walk (%d,%d)' % (T % W, T // W))\n        return _walk(b, ct, r, T, (\"ldr\", T))\n"
          "    kind, dr = ld[\"was\"]\n    if not ct.can_act():\n        b.ev('RB noact')\n        return True\n"),
+    ],
+    "dec_claim.py": [
+        # pick_task: a claim of mine on the board that I skip because I finished that ore before
+        ("            if i in b.finished:\n                continue\n            t = b.task\n            if t is not None and t[\"O\"] == i:\n",
+         "            if i in b.finished:\n                b.ev('PT skip finished (%d,%d)' % (x, y))\n                continue\n"
+         "            t = b.task\n            if t is not None and t[\"O\"] == i:\n"),
     ],
     "core_unit.py": [
         ("    def close(self, x, y):\n        e = self.ores.get((x, y))\n",
