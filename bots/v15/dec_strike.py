@@ -28,6 +28,7 @@ import sys
 from fcode import EntityType, Position
 
 import comms
+from mapmem import K_HARV
 from run_dlog import dl
 import world_home
 from world_econ import need_ti
@@ -108,6 +109,23 @@ def hb_ti(cfg):
     builder's map memory gives the ore kind). With gate.ahead on the count stays all kinds (gate.ahead's measure is
     not changed, econ_ahead) and fold reads the core's own sight only."""
     return cfg["strike"]["depart"] == "fold" and not cfg["gate"]["ahead"]
+
+
+def fold_heartbeat(b, r, ne):
+    """strike.depart = fold alone, Builder.send_report: (sender field, stamp) of a heartbeat. ne: the enemy titanium
+    harvesters this builder's map memory knows. With none: the base heartbeat (sender = my number, stamp = the round), so
+    the store does not differ from the base store before a builder knows an enemy titanium harvester (build fix
+    2026-11-25 b1e3fix 2c). Else bit HB_EXT, the count in the stamp's bits 6-8, and HB_PEND when my current task's
+    harvester stands on titanium while its R_DONE is not out yet (core_unit.ti_installed counts it: R_DONE is sent after
+    the chain delivers, so a standing harvester with a chain still going was not counted; EMPEROR heimaey r175)."""
+    if ne <= 0:
+        return b.num, r
+    sender = b.num | comms.HB_EXT
+    t = b.task
+    if t is not None and t["O"] not in b.finished and b.mem.env[t["O"]] == 3 and \
+            b.mem.bkind[t["O"]] == K_HARV and b.mem.bteam[t["O"]] == 1:
+        sender |= comms.HB_PEND
+    return sender, comms.pack_hb_stamp(r, ne)
 
 
 def holds_fire(cfg):
@@ -236,7 +254,8 @@ class StrikeCtl:
           tie   equal counts do not fold. The fold is for being behind (the longer clock should not race, I7 H6); the
                 local threshold written before the result (selection-argument-9 9 item 2) counts a fold as a misfire
                 when my installed titanium harvesters are >= the enemy's, so a tie is "not behind".
-          FLOW_WINDOW  the state changes only after the test has said the other thing FLOW_WINDOW (4) rounds in a row.
+          FLOW_WINDOW  the fold STARTS only after the test has said "behind" FLOW_WINDOW (4) rounds in a row; it ENDS at the
+                first round the test says "not behind" (below).
                 A harvester outputs one stack every 4 rounds (R-HAR-02, doc:1219), so a count difference that lasts
                 less than one output period moves at most one stack per harvester of difference; and my R_DONE reaches
                 the core a round or more after the build (the report queue, then the store read one round later,
@@ -244,12 +263,25 @@ class StrikeCtl:
         The decision log marks each start and end (the core's board order and its departure change from that round)."""
         mine, theirs = core.ti_installed(ct, core.r)
         f = mine < theirs
-        self.fold_run = self.fold_run + 1 if f != self.folded else 0
-        if self.fold_run >= FLOW_WINDOW:
+        if f == self.folded:
             self.fold_run = 0
-            self.folded = f
-            core.stats["fold_starts" if f else "fold_ends"] = core.stats.get("fold_starts" if f else "fold_ends", 0) + 1
-            dl(self.cfg, ct, "strike", "fold", "fold_start" if f else "fold_end")
+        elif not f:
+            # the end is at once (build fix 2026-11-25 b1e3fix 2a): the count of mine lags the truth when a harvester is added (an R_DONE or a
+            # heartbeat is read STORE_LAG 2 rounds after it is written, R-STORE-03, after waiting at most one report period
+            # P for the builder's slot, Builder.send_report), and a loss is seen by sight; so "not behind" in the count is
+            # "not behind" in the truth, late by that lag at most, and a window after it only adds to the lag (4 rounds, FLOW_WINDOW, had held the fold
+            # 5-7 rounds into a tie of the truth in 4 of the 22 starts of the server games)
+            self.fold_run = 0
+            self.folded = False
+            core.stats["fold_ends"] = core.stats.get("fold_ends", 0) + 1
+            dl(self.cfg, ct, "strike", "fold", "fold_end")
+        else:
+            self.fold_run += 1
+            if self.fold_run >= FLOW_WINDOW:
+                self.fold_run = 0
+                self.folded = True
+                core.stats["fold_starts"] = core.stats.get("fold_starts", 0) + 1
+                dl(self.cfg, ct, "strike", "fold", "fold_start")
         if self.folded:
             core.stats["fold_rounds"] = core.stats.get("fold_rounds", 0) + 1
 

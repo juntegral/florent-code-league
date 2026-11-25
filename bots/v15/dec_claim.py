@@ -95,6 +95,8 @@ def bind(cfg):
 def core_init(c, cfg):
     """CoreUnit.__init__: the bound settings and the claim state the core keeps."""
     c.cp = bind(cfg)
+    c.ring_owner = None       # chain.ring: the worker number the core gave the game's first titanium ore to (while it lives)
+    c.ring_named = False      # chain.ring: that ore was given (once per game; a dead owner is not replaced)
     # v13 chain.avoid (docs/selection-argument-5.md 5.1 as amended in 13.2 O5-O6): the core holds every closure a
     # builder made for spike reach: ore (x, y) -> {"links": blocking spike tiles not yet seen gone, "expo": reach tiles
     # on its chain, "seen": links seen gone}. Only a report that each blocking spike is gone reopens it; volt_retry,
@@ -189,6 +191,16 @@ def core_ctrl_bits(c, sel):
             if (e["x"], e["y"]) == c.contest and e.get("contest") == 1:
                 return comms.pack_contest(k, 1)       # claim.contest: the board position of the contested ore
     return 0
+
+
+def core_ring_bits(c):
+    """chain.ring: the S_NEWNUM bits naming the owner of the game's first titanium ore (0 before it is given, and after the
+    owner died: its number may be given to a new builder, which must not inherit the ring)."""
+    if c.ring_owner is not None and c.ring_owner not in c.workers:
+        c.ring_owner = None
+    if c.ring_owner is None:
+        return 0
+    return comms.pack_ring_owner(c.ring_owner, 1)
 
 
 def core_writes_newnum(c):
@@ -450,6 +462,9 @@ def give(c, e, w, r, claimed):
     e["state"] = comms.ST_CLAIMED
     e["asg"] = w
     e["since"] = r
+    if c.cp.ring and not c.ring_named and e["kind"] == 0 and not c.eco:
+        c.ring_named = True     # chain.ring: the team's first titanium plan of the game: this worker's task, once
+        c.ring_owner = w
     if e.get("contest") == 1 and not c.contest_lock:
         c.contest_lock = True
         c.stats["contest_claimed"] = c.stats.get("contest_claimed", 0) + 1
@@ -513,7 +528,9 @@ def builder_init(b, cfg):
     # v14 claim.contest (docs/selection-argument-7.md 5.3 as amended in 13.2 O3)
     b.contest_k = None        # claim.contest: board position of the contested ore this round (None: none)
     b.co_fin = set()          # claim.contest: ore tiles I finished as harvester-only contested claims
-    b.ring_first = None       # chain.ring: (x, y) of the ore I planned a ring for (ring_first_ok; logging only)
+    b.ring_ore = None         # chain.ring: the ore of the one task that may ring (ring_task_init), once per game
+    b.ring_bit = False        # chain.ring: the core names me the owner of the game's first titanium ore (S_NEWNUM)
+    b.ring_first = None       # chain.ring: (x, y) of the ore I planned a ring for (logging only)
 
 
 def builder_read(b, ct, raw_ctrl, bclosed):
@@ -522,6 +539,9 @@ def builder_read(b, ct, raw_ctrl, bclosed):
     for O in b.av_fin:
         if (O % b.W, O // b.W) in bclosed:
             b.av_fin[O] = True
+    if b.cp.ring:
+        on, ov = comms.unpack_ring_owner(ct.read_store(comms.S_NEWNUM))
+        b.ring_bit = bool(ov and b.num is not None and on == b.num)
     if b.cp.contest:
         k, kv = comms.unpack_contest(raw_ctrl)
         b.contest_k = k if kv else None
@@ -759,37 +779,22 @@ def plan(b, ct, t, r):
         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
 
 
-def ring_first_ok(b, O):
-    """chain.ring: O is my team's first titanium harvester as far as my map and the board show (E4: "the ring step on
-    the first titanium harvester only", docs/hypotheses-2026-11-25.md E4 item 3): no titanium harvester of mine stands
-    on another tile of my map, and no titanium ore claimed on the board by a teammate comes before O in the core's
-    board order among titanium ores (key0: the distance to my core, then the tile; claims made in the same rounds, as
-    senja r2-r3, agree on one). Asked at each plan, the same rule for every builder. The terrain is my map's: the
-    board's kind bit is not sent on maps of at most 2048 tiles (comms.pack_entry with board_per_slot 2: every entry
-    reads kind 0, Voltium too), so the rule before took the board's first entry of any kind.
-    Build fix 2026-11-25 (docs/build-c1b1-2026-11-25.md B1 ①): the rule before read "the board's first titanium entry
-    at my first plan" once per builder, and the board's order moves (claimed first, then open, then closed), so builders
-    of one game held different ores (Erebus dovre: builder 1 (5, 1), builder 2 (11, 1)) and on senja the ring went to
-    (23, 1) at r17, while the team's first titanium plan and harvester were (22, 1) at r2 (experiments/2026-11-25-arg8-cf
-    README 3.2 ①)."""
-    mem = b.mem
-    W = b.W
-    if any(h != O and mem.env[h] == 3 for h in mem.harv):
-        return False
-    oxy = (O % W, O // W)
-    me = (b.dist_core(O), O)
-    for x, y, kind, st, asg in b.board:
-        i = y * W + x
-        if st == comms.ST_CLAIMED and (x, y) != oxy and asg != b.num and mem.env[i] in (0, 3) and \
-                (b.dist_core(i), i) < me:
-            return False        # a teammate's titanium claim (my map's terrain; unknown counted as titanium) comes first
-                                # in the core's board order (key0: the distance to my core; ties by tile)
-    return True
+def ring_task_init(b, t):
+    """chain.ring, build fix 2026-11-25 (docs/build-b1e3fix-2026-11-25.md 1): Builder.pick_task, a task just made. The ring
+    is the team's first titanium plan of the game, one ore per game, decided once (docs/verdict-arg9.md 6 W1). The core
+    names the owner of that plan in the store (comms.pack_ring_owner) in the round it gives the first titanium ore, in the
+    same write as the board that shows the claim; the owner was free then, so the task it makes while that bit stands and
+    before it has made any task under it is that plan. Every builder reads the same bit; no map or board order is
+    consulted (the rule before, ring_first_ok, read per-builder maps and boards and let a later plan after a lost
+    harvester ring: Cookie heimaey r500, Pantheon tjorn r361)."""
+    if b.cp.ring and b.ring_ore is None and b.ring_bit:
+        b.ring_ore = t["O"]
+        t["ring_first"] = True
 
 
 def ring_step(b, ct, t, O):
     """chain.ring (hypotheses 2026-11-25 B1 + E4; cards I8 H1, H4, H6 and I6 H4, 1단계 가설): the chain plan's step
-    `ring`. For my team's first titanium harvester only (E4: the first harvester first; ring_first_ok), the empty tiles
+    `ring`. For my team's first titanium harvester only (E4: the first harvester first; ring_task_init), the empty tiles
     among the harvester's 8 neighbours get a barrier after the harvester
     and its chain, before the task ends (so before this builder extends to another ore). A building on a tile keeps the
     enemy from building there (R-BLD-04; my conveyor tiles too, R-BLD-06), and a spike needs a tile beside the harvester
@@ -820,13 +825,14 @@ def ring_step(b, ct, t, O):
             t["jobs"].extend(("b", v) for v in t["ring_tiles"]
                              if v not in planned and v not in drop and mem.bkind[v] == 0)
         return
+    if not t.get("ring_first") or t.get("ring_decided"):
+        return                  # not the team's first titanium plan (ring_task_init), or already decided
     if mem.env[O] == 0:
         t["ring_later"] = True  # not seen yet (build fix 2026-11-25: senja's first titanium plan (22, 1) at r2 was
         return                  # unseen): decided when I see it (ring_seen), the board cannot tell its kind
     if mem.env[O] != 3:
         return
-    if not ring_first_ok(b, O):
-        return
+    t["ring_decided"] = True    # decided once: a replan of this task does not ask again, whatever the answer
     th = world_threat.threat(mem, ct)
     if world_threat.has(th.spike_reach, O):
         b.stats["ring_late"] = b.stats.get("ring_late", 0) + 1
@@ -1151,6 +1157,7 @@ def pick_task(b):
                 return t
             b.path = None
             b.task = {"O": i, "x": x, "y": y, "jobs": None, "fails": 0, "replans": 0, "claim_only": False}
+            ring_task_init(b, b.task)       # chain.ring: the team's first titanium plan (named by the core)
             if b.cp.contest and b.contest_k == k and b.posture_on() and i not in b.co_fin:
                 b.task["contest"] = True
             return b.task

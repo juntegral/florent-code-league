@@ -298,14 +298,17 @@ class Builder:
             return
         pos = ct.get_position()
         typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] else comms.R_HB
+        snd = self.num
         if self.ahead_on:
             mem = self.mem
             # fold (selection-argument-9 8 W6): titanium only, the ore kind from my map memory (env 3), not the board
-            ne = sum(1 for i in mem.eharv if mem.env[i] == 3) if self.hb_ti else len(mem.eharv)
-            st = comms.pack_hb_stamp(r, ne)
+            if self.hb_ti:
+                snd, st = dec_strike.fold_heartbeat(self, r, sum(1 for i in mem.eharv if mem.env[i] == 3))
+            else:
+                st = comms.pack_hb_stamp(r, len(mem.eharv))
         else:
             st = r
-        ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, self.num, st))
+        ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, snd, st))
 
     def enqueue_sensed(self, ores, enemy):
         volt_ok = self.cfg["econ"]["voltium"] != "ignore"

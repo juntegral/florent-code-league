@@ -207,7 +207,8 @@ class CoreUnit:
         if self.ti_hb:
             for w in self.workers.values():
                 n = max(n, w.get("eh", 0))
-        return len(self.ti_done), n
+        pend = sum(1 for w in self.workers.values() if w.get("pend")) if self.ti_hb else 0
+        return len(self.ti_done) + pend, n
 
     def sees(self, ct, i):
         """Tile i is in my core's vision now (the engine's answer; the core does not move, so this round's vision is the
@@ -364,6 +365,9 @@ class CoreUnit:
                 continue
             self.last_rep[s] = v
             x, y, typ, sender, stamp, _ = comms.unpack_report(v)
+            hbx = sender & (comms.HB_EXT | comms.HB_PEND) if self.ti_hb else 0     # fold alone: the heartbeat's extras
+            if self.ti_hb:
+                sender &= 7
             w = self.workers.get(sender)
             if w is not None:
                 w["last"] = r
@@ -373,7 +377,12 @@ class CoreUnit:
                 elif typ == comms.R_HB:
                     w["idle"] = -1
                 if self.ahead_on and (typ == comms.R_IDLE or typ == comms.R_HB):
-                    w["eh"] = comms.unpack_hb_eharv(stamp)     # gate.ahead: enemy harvesters that builder knows
+                    if self.ti_hb:
+                        # fold alone: no HB_EXT = no enemy titanium harvester known to that builder
+                        w["eh"] = comms.unpack_hb_eharv(stamp) if hbx & comms.HB_EXT else 0
+                        w["pend"] = bool(hbx & comms.HB_PEND)
+                    else:
+                        w["eh"] = comms.unpack_hb_eharv(stamp)     # gate.ahead: enemy harvesters that builder knows
                 if self.hs.on and (typ == comms.R_IDLE or typ == comms.R_HB):
                     w["pos"] = (x, y)           # a heartbeat carries the sender's position (builder.send_report)
             if typ == comms.R_TI:
@@ -387,6 +396,8 @@ class CoreUnit:
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
                 if typ == comms.R_DONE and (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                     self.volt_done.add((x, y))
+                if w is not None:
+                    w["pend"] = False       # fold: its R_DONE is out, the closed ore counts (ti_done)
                 if dec_claim.core_done(self, typ, x, y, sender, r):
                     continue        # claim.contest used it up (dec_claim)
                 self.close(x, y)
@@ -620,7 +631,7 @@ class CoreUnit:
             self.rep_born[num] = r
         new_id = ct.spawn_builder(best)
         ct.write_store(comms.S_NEWID, new_id & comms.M32)
-        ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6))
+        ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6) | dec_claim.core_ring_bits(self))
         self.newnum = num & 63
         self.workers[num] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
         self.n_spawned += 1
@@ -748,8 +759,9 @@ class CoreUnit:
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         av = dec_claim.core_writes_newnum(self)
-        if av or self.raid_cfg:
-            v = self.newnum
+        rb = dec_claim.core_ring_bits(self)
+        if av or self.raid_cfg or rb:
+            v = self.newnum | rb
             if av:
                 v |= dec_claim.core_exempt_bits(self, r)
             if self.raid_cfg:
@@ -793,7 +805,7 @@ class CoreUnit:
                 return
             new_id = ct.spawn_builder(p)
             ct.write_store(comms.S_NEWID, new_id & comms.M32)
-            ct.write_store(comms.S_NEWNUM, k & 63)
+            ct.write_store(comms.S_NEWNUM, (k & 63) | dec_claim.core_ring_bits(self))
             self.newnum = k & 63
             self.workers[k] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
             self.n_spawned += 1

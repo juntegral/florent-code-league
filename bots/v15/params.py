@@ -320,6 +320,10 @@ _p("chain.duel_pay", False, SWITCH)
 #   barrier (docs/florent-docs.md:1704) are not priced by the rule.
 #   출처: docs/hypotheses-2026-11-25.md B1, E4 (top-6 table rank 2); cards I8 H1, H4, H6, I6 H4 (1단계 가설); the
 #   distance-2 answer of R-SPK-04 is the known boundary. 상태: switch (off in SHIP3D; entries.RING, main_ship3d_ring.py).
+#   Build fix 2026-11-25 (docs/build-b1e3fix-2026-11-25.md 1): "the first titanium ore" is the team's first titanium plan of
+#   the game, named once by the core (the worker it gives the first titanium ore to; comms.pack_ring_owner, S_NEWNUM bits
+#   26-29) and taken by that builder's first task made under the bit (dec_claim.ring_task_init); decided once per task.
+#   Entries: RING (on SHIP3D), RING20 (on v20).
 _p("chain.ring", False, SWITCH)
 # chain.path — the chain plan's path method (dec_claim.PATHS): bfs = the shortest conveyor path (nav.chain_bfs, v14);
 #   risk = the bfs path, or, when it runs through the reach of a known enemy spike (world_threat), the cheapest path in
@@ -590,9 +594,13 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   (threshold; any other method is a switch until judged).
 #   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the threshold, and
 #   the core neither leaves nor sorts Voltium first while my installed titanium harvesters (the R_DONE-closed titanium
-#   ores, less those my core sees lost) are fewer than the enemy titanium harvesters known (my core's sight and the
-#   builders' heartbeats, titanium only by map memory): core_unit.ti_installed, dec_strike.fold_step. A tie does not
-#   fold; the state changes after FLOW_WINDOW rounds in a row (both justified in fold_step's docstring).
+#   ores, less those my core sees lost, plus the standing harvesters whose R_DONE is not out yet that a builder's
+#   heartbeat names) are fewer than the enemy titanium harvesters known (my core's sight and the builders' heartbeats,
+#   titanium only by map memory): core_unit.ti_installed, dec_strike.fold_step. A tie does not fold; the fold starts after
+#   FLOW_WINDOW rounds in a row of "behind" and ends at the first round of "not behind" (build fix 2026-11-25 b1e3fix,
+#   docs/build-b1e3fix-2026-11-25.md 2: the count only lags the truth, a window at the end added to the lag). The
+#   heartbeat carries the extras in the sender field's free bits only once a builder knows an enemy titanium harvester
+#   (comms.HB_EXT, HB_PEND; dec_strike.fold_heartbeat), so the store is the base store before that. Entries: FOLD20.
 #   왜: the longer clock should not race (I7 H6, H5; I5 H1, 1단계 가설); the measure is ours, no other team's number.
 #   The test before (my inflow, an exponential mean from 0, against harvesters seen x HARV_OUT) set a lagging measure
 #   against one that does not lag and a delivery against an installation: 7/16 misfires against a weak opponent.

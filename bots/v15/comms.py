@@ -245,3 +245,24 @@ def pack_hb_stamp(r, eharv):
 
 def unpack_hb_eharv(stamp):
     return (stamp >> 6) & 7
+
+
+# strike.depart = fold alone (build fix 2026-11-25 b1e3fix, docs/build-b1e3fix-2026-11-25.md 2): the heartbeat carries its
+# extras in the free high bits of the report's sender field (worker numbers are 0..6, 3 bits; pack_report keeps 6): bit 5
+# HB_EXT "the stamp's bits 6-8 hold the enemy titanium harvesters this builder knows (>= 1)", bit 4 HB_PEND "a harvester
+# of mine on titanium stands in my task and its R_DONE is not out yet". With no enemy titanium harvester known the
+# heartbeat is the base one (stamp = the round), so the store is the base store until a builder knows one.
+HB_EXT = 32
+HB_PEND = 16
+
+
+# chain.ring (build fix 2026-11-25 b1e3fix): the team's first titanium plan of the game, named once by the core in the free
+# bits 26-29 of the S_NEWNUM slot (bits 0-5 the new worker number, 8-25 the chain.avoid exemption and the raid state):
+# bit 26 valid, bits 27-29 the worker number the core gave the first titanium ore to. Only that builder may ring, and
+# only on that first task (dec_claim.ring_task_init).
+def pack_ring_owner(num, valid):
+    return (((valid & 1) << 26) | ((num & 7) << 27)) & M32
+
+
+def unpack_ring_owner(v):
+    return (v >> 27) & 7, (v >> 26) & 1
