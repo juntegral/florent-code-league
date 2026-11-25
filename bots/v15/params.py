@@ -56,7 +56,7 @@ CFG_LAYOUT = (
     ("explore", ("grid",)),
     ("cpu", ("soft_us",)),
     ("rng", ("ties", "seed", "yield")),
-    ("debug", ("report", "log", "defx", "mark")),
+    ("debug", ("report", "log", "defx", "mark", "placebo_from")),
     ("home", ("sense", "replace")),
     ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard")),
     ("ring", ("hold", "hold2", "corners")),
@@ -137,6 +137,12 @@ _p("debug.defx", False, DEFAULT)
 #   출처: docs/change-process.md "스위치 작동 확인" 5; docs/selection-argument-7.md:324. 상태: default (on in the
 #   upload-facing entries, off in the base references: entries.MARK).
 _p("debug.mark", False, DEFAULT)
+# debug.placebo_from — diagnosis only: from this round each builder re-seeds its tie-break rng once (loop/selfplay_filter.py
+#   placebo arm, bots/v15/diag_placebo.py; the same placebo as bots/v13 debug.placebo_from). None = no change at all.
+#   왜: a flip between candidate and base in a local pair is read against the flips a no-meaning change makes on the same
+#   games (experiments/2026-11-22-switch-diag/placebo.md). 출처: loop/selfplay_filter.py. 상태: default (diagnosis only; never
+#   set in an upload entry).
+_p("debug.placebo_from", None, DEFAULT)
 # DL_CAP_METHOD — decision-log lines per (decision, method) and unit; the next one prints `... capped` and no dot.
 #   왜: the old SW cap (mark.py CAP 25 per switch and process; locally one process per unit, review F14), kept so the DL
 #   stream matches the SW stream line for line. 출처: bots/v14/mark.py:7, review F14. 상태: undecided.
