@@ -947,13 +947,6 @@ def pick_task(b):
             t = b.task
             if t is not None and t["O"] == i:
                 return t
-            if i in b.r3_own and b.cp.ghost == "core":
-                # claim.ghost "core" (argument 10 16, F7): another builder's R3 act is live on this ore's H (line.relay "act"
-                # keeps b.r3_own; empty otherwise): I do not take the task this round, I look again next round
-                b.stats["ghost_defer"] = b.stats.get("ghost_defer", 0) + 1
-                if b.logon:
-                    print("DL commit claim ghost defer ore=(%d,%d) r=%d" % (x, y, b.ct.get_current_round()), file=sys.stderr)
-                continue
             if b.logon and t is not None:
                 b.task_drop_dl(t, "pick_board_other")   # debug.log only: another claim of mine on the board replaces it
             b.path = None

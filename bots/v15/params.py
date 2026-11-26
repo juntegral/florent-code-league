@@ -280,9 +280,9 @@ _p("claim.first", False, SWITCH)
 #   출처: docs/selection-argument-7.md 5.3, 7, 13.2 O3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
 _p("claim.contest", False, SWITCH)
 # claim.ghost — "core": the core remembers, per ore, the worker numbers that ended that ore with R_DONE or R_BLOCKED and
-#   gives that ore to none of them (dec_claim.assign_greedy; a number taken by a new builder is forgotten); a builder given
-#   an ore whose H has another builder's live R3 act (b.r3_own, line.relay "act") takes the task the next round instead.
-#   Logs (debug.log only): `DL commit claim ghost skip|defer ...`.
+#   gives that ore to none of them (dec_claim.assign_greedy; a number taken by a new builder is forgotten). Core side only:
+#   a builder given an ore under another builder's live R3 act behaves as in the base (no defer, review B5).
+#   Logs (debug.log only): `DL commit claim ghost skip ...`.
 #   왜: a worker that ended an ore never takes it again (builder.finished), so a re-opened ore given to it is a ghost claim
 #   (53 in 16 of the 35 argument-9 games, 150 rounds each); the core is the one place where every route of a re-open passes
 #   (card I1, one owner per resource). 출처: docs/selection-argument-10.md 16 (15 is replaced). 상태: switch (False in the
