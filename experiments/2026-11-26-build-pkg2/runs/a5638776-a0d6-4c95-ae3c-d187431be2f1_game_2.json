@@ -1,0 +1,108 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_2",
+ "team": "Torsko",
+ "map": "oresund",
+ "seat": "A",
+ "seed": 115335628,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 49,
+   "p99": 121,
+   "max": 495,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "pkg2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "baselog": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "nom2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  }
+ },
+ "pairs": {
+  "p": {
+   "arm": "pkg2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_pkg2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  },
+  "g": {
+   "arm": "nom2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_nom2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  }
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 61,
+   "p99": 127,
+   "max": 737,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

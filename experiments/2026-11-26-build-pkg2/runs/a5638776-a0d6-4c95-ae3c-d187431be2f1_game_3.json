@@ -1,0 +1,156 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "A",
+ "seed": 2075025228,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 113
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 113
+   }
+  ],
+  "rounds": [
+   113,
+   113
+  ],
+  "cpu": {
+   "turns": 663,
+   "p50": 257,
+   "p99": 716,
+   "max": 1473,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "pkg2log": {
+   "r_div": 14,
+   "first": {
+    "any": [
+     7,
+     "ring start"
+    ],
+    "act": [
+     14,
+     "ring job"
+    ]
+   },
+   "v3err": 0,
+   "rounds": 97
+  },
+  "baselog": {
+   "r_div": 55,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 109
+  },
+  "nom2log": {
+   "r_div": 14,
+   "first": {
+    "any": [
+     7,
+     "ring start"
+    ],
+    "act": [
+     14,
+     "ring job"
+    ]
+   },
+   "v3err": 0,
+   "rounds": 97
+  }
+ },
+ "pairs": {
+  "p": {
+   "arm": "pkg2log",
+   "ref": "baselog",
+   "r_div_arm": 14,
+   "r_div_ref": 55,
+   "react_from": 13,
+   "r_part": 14,
+   "arm_run": "react_pkg2log_13",
+   "ref_run": "react_baselog_13",
+   "arm_first": {
+    "any": [
+     7,
+     "ring start"
+    ],
+    "act": [
+     14,
+     "ring job"
+    ]
+   },
+   "v3err": [
+    0,
+    0
+   ],
+   "report_errors": [
+    0,
+    0
+   ],
+   "rounds": [
+    205,
+    109
+   ]
+  },
+  "g": {
+   "arm": "nom2log",
+   "ref": "baselog",
+   "r_div_arm": 14,
+   "r_div_ref": 55,
+   "react_from": 13,
+   "r_part": 14,
+   "arm_run": "react_nom2log_13",
+   "ref_run": "react_baselog_13",
+   "arm_first": {
+    "any": [
+     7,
+     "ring start"
+    ],
+    "act": [
+     14,
+     "ring job"
+    ]
+   },
+   "v3err": [
+    0,
+    0
+   ],
+   "report_errors": [
+    0,
+    0
+   ],
+   "rounds": [
+    205,
+    109
+   ]
+  }
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   205,
+   205
+  ],
+  "cpu": {
+   "turns": 1691,
+   "p50": 196,
+   "p99": 555,
+   "max": 1003,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

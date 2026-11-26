@@ -1,0 +1,43 @@
+$ python3 -I experiments/2026-11-26-build-pkg2/cpu.py > cpu.txt
+
+1304b08d_1 Pantheon       senja    off p99  1147 max  1772 | on p99   871 max  1730 | tle 0/0 | from 13
+1304b08d_2 Pantheon       oresund  off p99   181 max  1214 | on p99   138 max   576 | tle 0/0 | from None
+1304b08d_3 Pantheon       fano     off p99   585 max  1039 | on p99   571 max  1762 | tle 0/0 | from 12
+1304b08d_4 Pantheon       dovre    off p99   669 max  1304 | on p99   629 max  1325 | tle 0/0 | from 1
+1304b08d_5 Pantheon       hallands off p99   651 max  1819 | on p99   870 max  1697 | tle 0/0 | from 35
+1304b08d_6 Pantheon       tjorn    off p99   588 max  1166 | on p99   466 max  1465 | tle 0/0 | from 128
+1304b08d_7 Pantheon       heimaey  off p99   658 max  1234 | on p99   644 max  1206 | tle 0/0 | from 14
+539a6e1a_1 EMPEROR Tung   senja    off p99   654 max   880 | on p99   709 max  1031 | tle 0/0 | from 25
+539a6e1a_2 EMPEROR Tung   oresund  off p99    91 max   675 | on p99    91 max   788 | tle 0/0 | from None
+539a6e1a_3 EMPEROR Tung   fano     off p99   423 max  2368 | on p99   621 max  1549 | tle 0/0 | from 13
+539a6e1a_4 EMPEROR Tung   dovre    off p99  1076 max  3002 | on p99   839 max  1866 | tle 0/0 | from 1
+539a6e1a_5 EMPEROR Tung   hallands off p99   655 max  2079 | on p99   682 max  1269 | tle 0/0 | from 40
+539a6e1a_6 EMPEROR Tung   tjorn    off p99   657 max  1168 | on p99   679 max  1530 | tle 0/0 | from 62
+539a6e1a_7 EMPEROR Tung   heimaey  off p99   645 max  1037 | on p99   681 max  1814 | tle 0/0 | from 14
+a5638776_1 Torsko         senja    off p99   652 max  1381 | on p99   895 max  1644 | tle 0/0 | from 11
+a5638776_2 Torsko         oresund  off p99   121 max   495 | on p99   127 max   737 | tle 0/0 | from None
+a5638776_3 Torsko         fano     off p99   716 max  1473 | on p99   555 max  1003 | tle 0/0 | from 13
+a5638776_4 Torsko         dovre    off p99   734 max  3582 | on p99   710 max  1305 | tle 0/0 | from 1
+a5638776_5 Torsko         hallands off p99   808 max  1677 | on p99   831 max  2422 | tle 0/0 | from 13
+a5638776_6 Torsko         tjorn    off p99   525 max  1164 | on p99   550 max  1208 | tle 0/0 | from 52
+a5638776_7 Torsko         heimaey  off p99   519 max   959 | on p99   755 max  1242 | tle 0/0 | from 14
+b2739e33_1 Cookie SE      senja    off p99   940 max  1593 | on p99   806 max  1050 | tle 0/0 | from 13
+b2739e33_2 Cookie SE      oresund  off p99   153 max   969 | on p99    89 max   637 | tle 0/0 | from None
+b2739e33_3 Cookie SE      fano     off p99   555 max   763 | on p99   440 max  1048 | tle 0/0 | from 13
+b2739e33_4 Cookie SE      dovre    off p99   863 max  1561 | on p99   661 max  1432 | tle 0/0 | from 1
+b2739e33_5 Cookie SE      hallands off p99   839 max  1557 | on p99   838 max  1822 | tle 0/0 | from 35
+b2739e33_6 Cookie SE      tjorn    off p99   696 max  1120 | on p99   650 max  1010 | tle 0/0 | from 16
+b2739e33_7 Cookie SE      heimaey  off p99   762 max  1094 | on p99   715 max  1084 | tle 0/0 | from 14
+ee861731_1 Erebus         senja    off p99   742 max  1593 | on p99   928 max  2095 | tle 0/0 | from 13
+ee861731_2 Erebus         oresund  off p99   112 max   546 | on p99   114 max   805 | tle 0/0 | from None
+ee861731_3 Erebus         fano     off p99   559 max   914 | on p99   404 max   967 | tle 0/0 | from 9
+ee861731_4 Erebus         dovre    off p99   746 max  1475 | on p99   835 max  2377 | tle 0/0 | from 1
+ee861731_5 Erebus         hallands off p99   843 max  1465 | on p99   794 max  1529 | tle 0/0 | from 35
+ee861731_6 Erebus         tjorn    off p99   563 max  1005 | on p99   585 max  1041 | tle 0/0 | from 85
+ee861731_7 Erebus         heimaey  off p99   595 max   944 | on p99   593 max  1085 | tle 0/0 | from 14
+
+off: games 35, per-game p99 median 654 max 1147; per-game max median 1214 max 3582; timed-out turns 0
+
+on: games 35, per-game p99 median 661 max 928; per-game max median 1269 max 2422; timed-out turns 0
+per-game p99 on - off: median -2, min -276, max +243
+games where the PKG2 arm left the server game (react FROM set) 30: per-game p99 on - off median -2, min -276, max +243

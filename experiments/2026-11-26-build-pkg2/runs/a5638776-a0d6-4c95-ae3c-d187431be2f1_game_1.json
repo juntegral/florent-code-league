@@ -1,0 +1,156 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_1",
+ "team": "Torsko",
+ "map": "senja",
+ "seat": "A",
+ "seed": 1542384237,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 138
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 138
+   }
+  ],
+  "rounds": [
+   138,
+   138
+  ],
+  "cpu": {
+   "turns": 907,
+   "p50": 161,
+   "p99": 652,
+   "max": 1381,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "pkg2log": {
+   "r_div": 12,
+   "first": {
+    "any": [
+     5,
+     "ring start"
+    ],
+    "act": [
+     12,
+     "ring mine"
+    ]
+   },
+   "v3err": 0,
+   "rounds": 153
+  },
+  "baselog": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 138
+  },
+  "nom2log": {
+   "r_div": 12,
+   "first": {
+    "any": [
+     5,
+     "ring start"
+    ],
+    "act": [
+     12,
+     "ring mine"
+    ]
+   },
+   "v3err": 0,
+   "rounds": 153
+  }
+ },
+ "pairs": {
+  "p": {
+   "arm": "pkg2log",
+   "ref": "baselog",
+   "r_div_arm": 12,
+   "r_div_ref": null,
+   "react_from": 11,
+   "r_part": 12,
+   "arm_run": "react_pkg2log_11",
+   "ref_run": "react_baselog_11",
+   "arm_first": {
+    "any": [
+     5,
+     "ring start"
+    ],
+    "act": [
+     12,
+     "ring mine"
+    ]
+   },
+   "v3err": [
+    0,
+    0
+   ],
+   "report_errors": [
+    0,
+    0
+   ],
+   "rounds": [
+    151,
+    138
+   ]
+  },
+  "g": {
+   "arm": "nom2log",
+   "ref": "baselog",
+   "r_div_arm": 12,
+   "r_div_ref": null,
+   "react_from": 11,
+   "r_part": 12,
+   "arm_run": "react_nom2log_11",
+   "ref_run": "react_baselog_11",
+   "arm_first": {
+    "any": [
+     5,
+     "ring start"
+    ],
+    "act": [
+     12,
+     "ring mine"
+    ]
+   },
+   "v3err": [
+    0,
+    0
+   ],
+   "report_errors": [
+    0,
+    0
+   ],
+   "rounds": [
+    151,
+    138
+   ]
+  }
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   151,
+   151
+  ],
+  "cpu": {
+   "turns": 915,
+   "p50": 237,
+   "p99": 895,
+   "max": 1644,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

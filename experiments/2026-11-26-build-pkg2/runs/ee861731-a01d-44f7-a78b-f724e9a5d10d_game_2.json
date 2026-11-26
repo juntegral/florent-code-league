@@ -1,0 +1,108 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_2",
+ "team": "Erebus",
+ "map": "oresund",
+ "seat": "B",
+ "seed": 142337372,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 51,
+   "p99": 112,
+   "max": 546,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "pkg2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "baselog": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "nom2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  }
+ },
+ "pairs": {
+  "p": {
+   "arm": "pkg2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_pkg2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  },
+  "g": {
+   "arm": "nom2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_nom2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  }
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 57,
+   "p99": 114,
+   "max": 805,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

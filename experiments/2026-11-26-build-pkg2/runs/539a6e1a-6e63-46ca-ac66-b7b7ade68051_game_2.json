@@ -1,0 +1,108 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_2",
+ "team": "EMPEROR Tung",
+ "map": "oresund",
+ "seat": "B",
+ "seed": 667723537,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 37,
+   "p99": 91,
+   "max": 675,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "pkg2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "baselog": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  },
+  "nom2log": {
+   "r_div": null,
+   "first": {
+    "any": null,
+    "act": null
+   },
+   "v3err": 0,
+   "rounds": 1000
+  }
+ },
+ "pairs": {
+  "p": {
+   "arm": "pkg2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_pkg2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  },
+  "g": {
+   "arm": "nom2log",
+   "ref": "baselog",
+   "r_div_arm": null,
+   "r_div_ref": null,
+   "react_from": null,
+   "r_part": null,
+   "arm_run": "rec_nom2log",
+   "ref_run": "rec_baselog",
+   "arm_first": {
+    "any": null,
+    "act": null
+   }
+  }
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 37,
+   "p99": 91,
+   "max": 788,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}
