@@ -1,0 +1,187 @@
+cmd: python3 -I experiments/2026-11-26-pkg2-count/agg.py --ver 15 19
+band: our version 15-19
+games a: 163 (us sides 163, opp sides 163); b sides 888
+
+### 1. builders (per side, mean)
+| item | us r50 | opp r50 | b r50 | us r100 | opp r100 | b r100 | us r150 | opp r150 | b r150 |
+|---|---|---|---|---|---|---|---|---|---|
+| alive | 3.55 | 3.50 | 3.53 | 3.59 | 3.58 | 3.70 | 3.67 | 4.21 | 3.89 |
+| built | 4.08 | 4.01 | 3.96 | 4.20 | 4.28 | 4.49 | 4.51 | 5.09 | 5.13 |
+| lost: spike | 0.02 | 0.04 | 0.08 | 0.06 | 0.16 | 0.22 | 0.15 | 0.26 | 0.40 |
+| lost: turret | 0.00 | 0.01 | 0.00 | 0.01 | 0.09 | 0.02 | 0.05 | 0.16 | 0.04 |
+| lost: builder attack | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| lost: mine | 0.05 | 0.00 | 0.25 | 0.09 | 0.00 | 0.45 | 0.18 | 0.00 | 0.69 |
+| lost: other damage | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| removed, no damage (self_removed) | 0.46 | 0.46 | 0.10 | 0.46 | 0.46 | 0.11 | 0.46 | 0.46 | 0.12 |
+| builder-rounds (born+1..min(died-1,r)) | 179.56 | 175.25 | 175.17 | 358.53 | 348.42 | 353.69 | 537.63 | 541.55 | 542.12 |
+
+builder spawn timing (spawn round of the k-th builder incl. the round-0 one; mean over sides that reached it)
+| k | us | opp | b |
+|---|---|---|---|
+| 1 | 0.0 (n=163) | 0.0 (n=163) | 0.0 (n=888) |
+| 2 | 1.0 (n=163) | 1.0 (n=163) | 1.0 (n=888) |
+| 3 | 2.0 (n=163) | 2.0 (n=163) | 2.0 (n=888) |
+| 4 | 3.0 (n=163) | 17.1 (n=158) | 50.1 (n=870) |
+| 5 | 205.1 (n=114) | 130.3 (n=117) | 129.8 (n=770) |
+| 6 | 267.1 (n=92) | 176.4 (n=107) | 226.4 (n=702) |
+| 7 | 362.1 (n=69) | 216.6 (n=103) | 278.3 (n=625) |
+| 8 | 430.0 (n=52) | 279.7 (n=82) | 318.1 (n=530) |
+
+### 2. harvesters (all kinds; per side mean)
+| item | us r50 | opp r50 | b r50 | us r100 | opp r100 | b r100 | us r150 | opp r150 | b r150 |
+|---|---|---|---|---|---|---|---|---|---|
+| built | 3.74 | 4.01 | 2.56 | 4.87 | 6.77 | 3.78 | 5.52 | 9.49 | 4.91 |
+| alive | 3.26 | 3.46 | 2.33 | 3.48 | 4.82 | 3.15 | 3.72 | 6.06 | 3.77 |
+| alive on Ti ore | 2.75 | 3.12 | 2.06 | 2.96 | 4.15 | 2.68 | 3.23 | 5.05 | 3.10 |
+| built on Ti ore | 2.98 | 3.67 | 2.26 | 3.85 | 6.10 | 3.24 | 4.35 | 8.46 | 4.06 |
+| lost: total | 0.48 | 0.55 | 0.23 | 1.39 | 1.96 | 0.63 | 1.79 | 3.44 | 1.14 |
+| lost: spike | 0.48 | 0.00 | 0.19 | 1.28 | 0.00 | 0.49 | 1.61 | 0.02 | 0.87 |
+| lost: turret | 0.01 | 0.00 | 0.00 | 0.04 | 0.00 | 0.02 | 0.07 | 0.00 | 0.02 |
+| lost: builder attack | 0.00 | 0.00 | 0.00 | 0.07 | 0.00 | 0.01 | 0.11 | 0.06 | 0.02 |
+| lost: mine | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| lost: other damage | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| removed, no damage (self_removed) | 0.00 | 0.55 | 0.03 | 0.00 | 1.96 | 0.12 | 0.00 | 3.36 | 0.22 |
+
+### 3. Ti spent by category (MODEL floor(base x scale)); per side mean
+| item | us r50 | opp r50 | b r50 | us r100 | opp r100 | b r100 | us r150 | opp r150 | b r150 |
+|---|---|---|---|---|---|---|---|---|---|
+| harvester | 150.8 | 165.3 | 108.0 | 203.6 | 286.6 | 167.2 | 236.9 | 419.5 | 231.1 |
+| conveyor | 128.1 | 130.6 | 107.1 | 235.0 | 210.4 | 160.8 | 294.0 | 292.0 | 220.1 |
+| barrier | 0.6 | 12.7 | 2.2 | 0.8 | 40.8 | 6.5 | 0.8 | 57.8 | 10.2 |
+| gunner | 23.4 | 1.5 | 0.8 | 40.3 | 13.3 | 4.8 | 55.7 | 27.5 | 9.9 |
+| sentinel | 0.0 | 4.1 | 2.4 | 0.0 | 15.1 | 6.0 | 8.1 | 62.0 | 20.9 |
+| spike | 40.9 | 113.3 | 140.0 | 72.8 | 217.7 | 230.0 | 97.8 | 318.0 | 325.9 |
+| launcher | 0.0 | 17.5 | 42.9 | 0.0 | 19.1 | 50.1 | 0.0 | 22.4 | 55.5 |
+| builder | 161.2 | 160.2 | 160.8 | 169.5 | 181.1 | 199.7 | 193.9 | 252.9 | 250.9 |
+| mine | 0.0 | 58.1 | 59.2 | 0.0 | 80.3 | 94.8 | 0.0 | 125.9 | 121.3 |
+| attack | 1.8 | 3.5 | 2.1 | 4.8 | 14.3 | 6.5 | 11.9 | 22.4 | 13.5 |
+| heal | 8.3 | 1.7 | 5.2 | 21.4 | 5.3 | 13.4 | 38.4 | 9.7 | 24.5 |
+| spent total | 515.1 | 668.4 | 630.7 | 748.2 | 1084.1 | 939.9 | 937.5 | 1610.0 | 1283.8 |
+| collected (R-TIE-01 counter) | 156.2 | 191.7 | 113.6 | 401.3 | 630.6 | 347.4 | 639.9 | 1183.7 | 623.5 |
+| balance (decoded) | 261.1 | 143.3 | 102.8 | 403.1 | 295.7 | 156.9 | 572.4 | 441.9 | 208.5 |
+| model balance - decoded (residual) | 0.0 | 0.0 | 0.1 | 0.0 | 0.7 | 0.6 | 0.0 | 1.7 | 1.1 |
+
+residual check (model balance - decoded balance), r150: share of sides with |residual| <= 5, <= 20, and the median / mean
+us n=163  |res|<=5: 100.0%  <=20: 100.0%  median 0  mean 0.0
+opp n=163  |res|<=5: 93.9%  <=20: 97.5%  median 0  mean 1.7
+b n=888  |res|<=5: 96.7%  <=20: 98.5%  median 0  mean 1.1
+
+### 4. Ti ore tiles (per side mean; a tile counted once: own harv / enemy harv / other building / free)
+| item | us r50 | opp r50 | b r50 | us r100 | opp r100 | b r100 | us r150 | opp r150 | b r150 |
+|---|---|---|---|---|---|---|---|---|---|
+| Ti ore tiles on map | 14.52 | 14.52 | 15.19 | 14.52 | 14.52 | 15.19 | 14.52 | 14.52 | 15.19 |
+| own harvester | 2.75 | 3.12 | 2.06 | 2.96 | 4.15 | 2.68 | 3.23 | 5.05 | 3.10 |
+| enemy harvester | 3.12 | 2.75 | 2.06 | 4.15 | 2.96 | 2.68 | 5.05 | 3.23 | 3.10 |
+| other building on ore | 0.21 | 0.21 | 0.10 | 0.44 | 0.44 | 0.30 | 0.58 | 0.58 | 0.41 |
+| free | 8.44 | 8.44 | 10.97 | 6.96 | 6.96 | 9.53 | 5.66 | 5.66 | 8.58 |
+| free, in own territory | 3.93 | 4.01 | 5.22 | 3.53 | 3.08 | 4.55 | 3.07 | 2.19 | 4.01 |
+| free, tie | 0.50 | 0.50 | 0.52 | 0.36 | 0.36 | 0.44 | 0.39 | 0.39 | 0.56 |
+| free, in enemy territory | 4.01 | 3.93 | 5.22 | 3.08 | 3.53 | 4.55 | 2.19 | 3.07 | 4.01 |
+| free, reached by nobody | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+sides with >=1 free ore tile in own territory: 
+  us r50: 71.8% (n=163)
+  us r100: 77.9% (n=163)
+  us r150: 76.7% (n=163)
+  opp r50: 77.3% (n=163)
+  opp r100: 75.5% (n=163)
+  opp r150: 69.3% (n=163)
+  b r50: 89.3% (n=888)
+  b r100: 87.3% (n=888)
+  b r150: 84.7% (n=888)
+
+### 5. builder action budget up to r (per side mean; one action or move per builder-round)
+| item | us r50 | opp r50 | b r50 | us r100 | opp r100 | b r100 | us r150 | opp r150 | b r150 |
+|---|---|---|---|---|---|---|---|---|---|
+| builder-rounds | 179.6 | 175.2 | 175.2 | 358.5 | 348.4 | 353.7 | 537.6 | 541.5 | 542.1 |
+| moves | 119.9 | 119.6 | 117.3 | 219.4 | 222.2 | 224.7 | 310.7 | 341.3 | 335.1 |
+| builds: harvester | 3.7 | 4.0 | 2.6 | 4.9 | 6.8 | 3.8 | 5.5 | 9.5 | 4.9 |
+| builds: conveyor+splitter | 23.6 | 23.1 | 18.4 | 39.6 | 33.7 | 25.9 | 47.8 | 42.9 | 33.1 |
+| builds: barrier | 0.1 | 1.9 | 0.4 | 0.1 | 5.8 | 1.0 | 0.1 | 7.9 | 1.5 |
+| builds: gunner+sentinel | 0.5 | 0.1 | 0.1 | 0.9 | 0.5 | 0.2 | 1.3 | 1.2 | 0.4 |
+| builds: spike+launcher | 1.0 | 3.2 | 4.8 | 1.7 | 5.3 | 6.8 | 2.2 | 7.0 | 8.6 |
+| builds: mine | 0.0 | 4.7 | 4.7 | 0.0 | 6.1 | 7.1 | 0.0 | 8.7 | 8.7 |
+| attacks | 0.9 | 1.8 | 1.0 | 2.4 | 7.2 | 3.2 | 5.9 | 11.2 | 6.7 |
+| heals | 8.3 | 1.7 | 5.2 | 21.4 | 5.3 | 13.4 | 38.4 | 9.7 | 24.5 |
+| idle/other (br - moves - builds - attacks - heals) | 21.5 | 15.2 | 20.9 | 68.2 | 55.7 | 67.6 | 125.6 | 102.1 | 118.5 |
+
+## count gap decomposition (paired: opp - us, same games, r150; MODEL where marked)
+alive gap G (opp - us) = 2.33  [built gap 3.98 + lost term -1.64 (= us lost 1.79 - opp lost 3.44)]
+pooled mean cost paid per harvester (model) cbar = 43.74 Ti; us 42.95, opp 44.20
+
+Ti-budget lens: harvester spend gap = 182.6 Ti = sum of the terms below (identity up to the residual)
+| term (opp - us, Ti) | Ti | harvester-equivalents (Ti / cbar) |
+|---|---|---|
+| income V (500 + passive + collected) [circular: includes titanium the extra harvesters delivered] | 543.8 | 12.43 |
+| spent on builders (negative of the opp-us difference) | -59.1 | -1.35 |
+| spent on conveyors+splitters (negative of the opp-us difference) | 2.1 | 0.05 |
+| spent on barriers (negative of the opp-us difference) | -57.0 | -1.30 |
+| spent on mines (negative of the opp-us difference) | -125.9 | -2.88 |
+| spent on gunner+sentinel | -25.6 | -0.59 |
+| spent on spike+launcher | -242.6 | -5.55 |
+| spent on attack+heal | 18.2 | 0.42 |
+| unspent balance at r150 (negative of the difference) | 130.4 | 2.98 |
+| model residual (decoded balance vs model) | -1.7 | -0.04 |
+| sum | 182.6 | 4.17 |
+check: harvester spend gap 182.6 vs sum 182.6
+cost-per-harvester effect (scale: same Ti buys fewer harvesters when the scale is higher): built gap 3.98 - spend gap/cbar 4.17 = -0.20
+
+builder-time lens (MODEL): harvester builds H = builder-rounds BR x rate. us: BR 538 H 5.52 rate 0.0103; opp: BR 542 H 9.49 rate 0.0175
+  fewer builder-rounds: (BR_opp - BR_us) x pooled rate = 0.05
+  lower harvester-build rate per builder-round (time on other actions, moves, idle): mean BR x (rate_opp - rate_us) = 3.92
+  sum 3.98 vs harvester builds gap 3.98 (the difference is the interaction term)
+  of builds per builder-round: us 0.115 opp 0.159; moves per builder-round us 0.538 opp 0.594
+
+ore lens: mean free Ti ore tiles in own territory at r150: us 3.07 opp 2.19; sides with 0 free own-territory ore: us 23.3% opp 30.7%
+  harvesters of the OTHER side standing on Ti ore: us-side sees enemy_harv 5.05 (that is opp's Ti-ore harvester count) ; opp-side sees 3.23
+
+Ti stock check: share of sides whose decoded balance at r150 >= 40 Ti (>= one harvester at scale ~2): us 66.9% opp 79.8%; at r100: us 76.1% opp 82.8%
+
+## alive-lens decomposition (paired opp - us, r150): alive = built - enemy_caused_loss - self_removed
+| alive gap G | 2.33 |
+| + built gap (opp built more, includes rebuilds) | 3.98 |
+| - enemy-caused loss gap (us lose more): -(opp - us) | 1.71 |
+|    of which spike | 1.59 |
+|    of which turret | 0.07 |
+|    of which builder attack | 0.05 |
+| - self-removed gap (opp removes its own): -(opp - us) | -3.36 |
+check: built gap 3.98 - (opp-us enemy loss) -1.71 - (opp-us self-removed) 3.36 = 2.33
+net-new built (built - self_removed): us 5.52 opp 6.13 gap 0.62
+distinct harvester tiles ever built by r150: us 5.41 opp 6.07 gap 0.66 (Ti ore tiles: us 4.28 opp 5.05)
+rebuilds on a tile that held our own harvester before: us 0.10 opp 3.42; self_removed harvesters 0.00 / 3.36 of which the tile gets a same-side harvester within 5 rounds: 0.00 / 3.35
+our sides with >=1 / >=2 / >=3 harvesters killed by enemy spike by r150: 63.2% / 47.9% / 26.4%; opp sides >=1: 1.8%
+share of G explained by enemy-caused loss gap: 73%; by built gap net of self-removal: 27%
+MODEL counterfactual: our alive + our enemy-caused losses = 5.52 (opp alive 6.06): add-back leaves 0.62 of the gap
+
+| split | n games | alive us | alive opp | G | enemy-caused loss us | opp | built net of self-removal us | opp |
+|---|---|---|---|---|---|---|---|---|
+| all | 163 | 3.72 | 6.06 | 2.33 | 1.79 | 0.08 | 5.52 | 6.13 |
+| our version 15-19 | 163 | 3.72 | 6.06 | 2.33 | 1.79 | 0.08 | 5.52 | 6.13 |
+| map dovre | 25 | 4.96 | 5.52 | 0.56 | 1.80 | 0.00 | 6.76 | 5.52 |
+| map fano | 25 | 1.36 | 4.04 | 2.68 | 3.32 | 0.52 | 4.68 | 4.56 |
+| map hallands | 25 | 3.32 | 6.36 | 3.04 | 1.36 | 0.00 | 4.68 | 6.36 |
+| map heimaey | 25 | 2.44 | 7.00 | 4.56 | 1.92 | 0.00 | 4.36 | 7.00 |
+| map oresund | 25 | 8.00 | 8.00 | 0.00 | 0.00 | 0.00 | 8.00 | 8.00 |
+| map senja | 14 | 2.29 | 9.21 | 6.93 | 3.79 | 0.00 | 6.07 | 9.21 |
+| map tjorn | 24 | 3.04 | 3.54 | 0.50 | 1.21 | 0.00 | 4.25 | 3.54 |
+| we won | 25 | 6.72 | 6.88 | 0.16 | 0.28 | 0.00 | 7.00 | 6.88 |
+| we lost | 138 | 3.18 | 5.91 | 2.72 | 2.07 | 0.09 | 5.25 | 6.00 |
+
+group b reference (winner side vs loser side of the same game, r150):
+  alive                winner 4.55 loser 2.99
+  built                winner 5.18 loser 4.64
+  enemy-caused loss    winner 0.40 loser 1.44
+  self-removed         winner 0.23 loser 0.21
+  builders alive       winner 4.17 loser 3.61
+  Ti spent total       winner 1382.92 loser 1184.66
+
+## FINAL count gap decomposition (opp - us, paired, per side mean; harvesters)
+| r | alive gap G | enemy-caused loss of ours (spike+turret+builder) | net-new built gap (built - self_removed) | of it: builder-rounds gap x rate (MODEL) | of it: net harvester-build rate gap x builder-rounds (MODEL) | sum of last 3 cols minus G |
+|---|---|---|---|---|---|---|
+| 50 | 0.20 | 0.48 | -0.28 | -0.09 | -0.19 | -0.00 |
+|   (rates per builder-round: us 0.0208 opp 0.0197; builder-rounds us 180 opp 175; balance us 261 opp 143; free own-territory ore us 3.93 opp 4.01) | | | | | | |
+| 100 | 1.33 | 1.39 | -0.06 | -0.14 | 0.08 | -0.00 |
+|   (rates per builder-round: us 0.0136 opp 0.0138; builder-rounds us 359 opp 348; balance us 403 opp 296; free own-territory ore us 3.53 opp 3.08) | | | | | | |
+| 150 | 2.33 | 1.71 | 0.62 | 0.04 | 0.58 | 0.00 |
+|   (rates per builder-round: us 0.0103 opp 0.0113; builder-rounds us 538 opp 542; balance us 572 opp 442; free own-territory ore us 3.07 opp 2.19) | | | | | | |
+EXIT 0

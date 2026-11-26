@@ -1,0 +1,25 @@
+cmd: python3 -I experiments/2026-11-26-pkg2-count/state_share.py
+games: 35  task_drop lines with r<=150: 337
+
+by why (r<=150):
+  finish_done:delivered               129
+  finish_blocked:plan_far             113
+  finish_blocked:enemy_bld             56
+  finish_done:claim_only               28
+  squad_join                            9
+  finish_blocked:other_bld              2
+
+by state slot at drop (r<=150): {'task': 208, 'explore': 113, 'ld': 8, 'defend': 4, 'None': 2, 'sweep': 1, 'emergency': 1}
+
+covered builder-rounds in r0-150 (union of [since, r] per builder and state; LOWER BOUND, not a share of all builder time):
+  task         4185  (78.5% of the covered)
+  explore       686  (12.9% of the covered)
+  None          256  (4.8% of the covered)
+  ld            163  (3.1% of the covered)
+  defend         20  (0.4% of the covered)
+  emergency      12  (0.2% of the covered)
+  sweep           6  (0.1% of the covered)
+  total covered 5328
+
+(h, conn) at drop, r<=150: {('1', '1'): 131, ('0', '-'): 170, ('1', '0'): 36}
+EXIT 0
