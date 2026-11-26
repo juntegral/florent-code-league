@@ -1,0 +1,18 @@
+$ python3 -I experiments/2026-11-26-arg11-count/review_recount.py
+## 1-2
+U: killed Ti <= r150 941; first adjacent spike age <= 2k 171 (18%), <= 10 188 (20%)
+  exposure after birth+10 by free10: 0: 85/407 (21%), 1: 86/317 (27%), 2: 112/275 (41%), 3: 120/268 (45%), 4: 334/677 (49%), 5: 179/1263 (14%), 6: 207/407 (51%), 7: 221/805 (27%)
+U20: killed Ti <= r150 182; first adjacent spike age <= 2k 29 (16%), <= 10 31 (17%)
+  exposure after birth+10 by free10: 0: 19/84 (23%), 1: 17/53 (32%), 2: 20/41 (49%), 3: 19/36 (53%), 4: 68/111 (61%), 5: 40/213 (19%), 6: 36/63 (57%), 7: 45/125 (36%)
+W: killed Ti <= r150 75; first adjacent spike age <= 2k 11 (15%), <= 10 12 (16%)
+  exposure after birth+10 by free10: 0: 11/31 (35%), 1: 10/21 (48%), 2: 11/18 (61%), 3: 9/19 (47%), 4: 28/43 (65%), 5: 14/82 (17%), 6: 18/26 (69%), 7: 18/53 (34%)
+T: killed Ti <= r150 627; first adjacent spike age <= 2k 95 (15%), <= 10 102 (16%)
+  exposure after birth+10 by free10: 0: 44/386 (11%), 1: 42/132 (32%), 2: 80/389 (21%), 3: 111/344 (32%), 4: 197/549 (36%), 5: 127/869 (15%), 6: 79/377 (21%), 7: 112/415 (27%)
+## 3 (M2, Ti only)
+U all: per game 0.74 (games >= 1: 362/905); builder beside 0.33 (games >= 1: 209/905)
+U Ti only: per game 0.47 (games >= 1: 262/905); builder beside 0.18 (games >= 1: 120/905)
+U20 all: per game 1.07 (games >= 1: 90/166); builder beside 0.47 (games >= 1: 51/166)
+U20 Ti only: per game 0.67 (games >= 1: 68/166); builder beside 0.28 (games >= 1: 34/166)
+W all: per game 1.19 (games >= 1: 33/63); builder beside 0.49 (games >= 1: 20/63)
+W Ti only: per game 0.76 (games >= 1: 28/63); builder beside 0.27 (games >= 1: 12/63)
+EXIT 0

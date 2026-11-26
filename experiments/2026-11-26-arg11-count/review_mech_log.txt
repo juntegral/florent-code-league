@@ -1,0 +1,16 @@
+$ python3 -I experiments/2026-11-26-arg11-count/review_mech.py
+## part 1: our spike-killed Ti harvesters (<= r150) under the modelled M1 ring
+U: sides 905, kills 941: early 166/941 (18%), notfree 154/941 (16%), cleared 55/941 (6%), blocked 566/941 (60%); blocked with the placing builder standing on a ring mine tile 115/566 (20%)
+U20: sides 166, kills 182: early 28/182 (15%), notfree 32/182 (18%), cleared 9/182 (5%), blocked 113/182 (62%); blocked with the placing builder standing on a ring mine tile 23/113 (20%)
+W: sides 63, kills 75: early 11/75 (15%), notfree 11/75 (15%), cleared 4/75 (5%), blocked 49/75 (65%); blocked with the placing builder standing on a ring mine tile 8/49 (16%)
+## part 2: top teams (T) Ti harvesters born <= r140, by ring state at birth+10
+- free10 = 0, own mines in ring >= 1: harvesters 33, enemy spike at Cheb 1 placed after birth+10 3/33 (9%)
+- free10 = 0, own mines in ring = 0: harvesters 353, enemy spike at Cheb 1 placed after birth+10 41/353 (12%)
+- free10 > 0, own mines in ring >= 1: harvesters 256, enemy spike at Cheb 1 placed after birth+10 79/256 (31%)
+- free10 > 0, own mines in ring = 0: harvesters 2819, enemy spike at Cheb 1 placed after birth+10 678/2819 (24%)
+- exposed with mines: first adjacent spike on a tile that held its mine at birth+10 40/82 (49%); how that mine ended {'builder': 38, 'spike': 1, 'triggered': 1}
+## part 3: our gunner shots crossing a modelled ring-mine tile (R-MIN-10)
+U20: gunner shots 2784 (at enemy spikes 913), crossing a modelled ring mine 68/2784 (2%) (at enemy spikes 49/913 (5%))
+W: gunner shots 1128 (at enemy spikes 482), crossing a modelled ring mine 33/1128 (3%) (at enemy spikes 24/482 (5%))
+errors: 0
+EXIT 0
