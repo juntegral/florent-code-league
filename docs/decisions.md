@@ -1446,3 +1446,10 @@
 - 근거는 `docs/selection-argument-11.md` §12다.
 - 가장 큰 고침(A1): 같은 판 반사실은 막은 일을 못 본다. 그래서 M1은 둘로 잰다. 하나는 바탕 기록 위에서 M1을 켠 판이고, 다른 하나는 진짜 상대의 서버 사실이다. `docs/change-process.md`에도 넣었다.
 - 짓기는 구조를 바꾸는 짓기라 Opus가 한다. 우리 지뢰를 걸을 수 있게 하는 것과 do_task 고침이 들어간다.
+
+## 2026-11-26 08:17 UTC — 논증 11 묶음 팔 보냄 (v27 = PKG2: P5 + M1 + M2)
+
+- v27은 base26 + P5 + `chain.ring="mine"`(M1) + `claim.rekill="open"`(M2) + MARK다. 폴더 해시는 fb6bb7d646d37fc1이다.
+- 보내기 전 확인: 메인 세션이 HEAD에서 끈 판으로 v20 서버 판 35판을 다시 돌렸다. 35/35 같다(`experiments/2026-11-26-build-pkg2/verify_main_off.txt`). 엔진 탐침은 45/45 통과했다. 판정 규칙(§12–§14)은 보내기 전에 커밋했다(0be6cfe).
+- 표 5장을 보냈다. 같은 PIN을 쓰는 상대 다섯이고, 읽을 수 있는 맵 일곱이다(`experiments/2026-11-26-arg11-send/send.log`). 활성은 20 그대로다.
+- selfcheck의 git·protect 이상은 보내기 기록이 아직 커밋되지 않아서 났다. 이 커밋으로 풀린다. scored_maps 경보는 판단 근거가 아니다.
