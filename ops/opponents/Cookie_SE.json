@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-26T00:24:51Z",
+ "last_updated": "2026-11-26T06:26:15Z",
  "team_id": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
  "team_name": "Cookie SE",
  "versions": {
@@ -8729,6 +8729,7 @@
     "2259f8e3-bf8a-4518-b6b2-3a57f14d8b9d",
     "2339e239-4009-44f9-949a-f729b43de1fa",
     "25cdb6db-ee39-491e-81a1-82f19f92d6bf",
+    "276841d2-5bfd-4a02-8bad-14c7ace81e30",
     "2cf662cc-80ec-4dae-82b9-e150df0d87fb",
     "31999272-fa1f-4caa-a440-959ed4bcd12f",
     "3b6c92e9-cad0-4652-8844-0dc7e8a77b80",
@@ -8770,6 +8771,7 @@
     "c5cec92c-a9f8-4795-9366-25487d978fc5",
     "c74ce1c3-eab3-4b1e-8ea9-87c1bba41467",
     "ca2548af-fb96-4e3e-a908-7b8af91a20f9",
+    "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe",
     "e86f0328-adc2-452b-998f-0dc680e4b28d",
     "eed7212c-8724-4de6-8250-6269ead2120a",
     "ef2d27c4-ee64-4478-aa02-fb1f914f24a7",
@@ -9028,6 +9030,21 @@
       "our_version": 12,
       "score_opp": 7,
       "score_us": 0,
+      "we_won": false
+     },
+     "276841d2-5bfd-4a02-8bad-14c7ace81e30": {
+      "completed_at": "2026-11-26T01:59:08.224Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "tjorn",
+       "gotland",
+       "heimaey",
+       "lofoten"
+      ],
+      "our_version": 20,
+      "score_opp": 5,
+      "score_us": 2,
       "we_won": false
      },
      "2cf662cc-80ec-4dae-82b9-e150df0d87fb": {
@@ -9459,10 +9476,26 @@
       "score_opp": 5,
       "score_us": 2,
       "we_won": false
+     },
+     "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe": {
+      "completed_at": "2026-11-26T02:41:13.498Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 26,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
      }
     },
-    "n_matches": 38,
-    "we_lost": 36,
+    "n_matches": 40,
+    "we_lost": 38,
     "we_won": 0
    }
   }
