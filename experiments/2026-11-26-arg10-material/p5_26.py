@@ -243,8 +243,8 @@ def trial(g, T, P, C, Pc, r_cf_div, srv_path, cf_path, with_harm):
             cf190 = conn_any(C, e1, s, s + HARM_WIN) if C is not T else None
             od = opp_div(srv_path, cf_path, g["opp_side"], s, min(s + HARM_WIN, last, C.last)) if C is not T else None
             op["harm"] = {"w2_closed_in_40": closed, "closed_as": op["end_branch"] if closed else None, "cf_connected_in_190": cf190,
-                          "cf_opponent_actions_first_diff_in_[s,s+190]": od, "harm_candidate": bool(closed and cf190 is not None),
-                          "cannot_tell": bool(closed and cf190 is not None and od is not None and od <= cf190)}
+                          "cf_opponent_actions_first_diff_in_[s,s+190]": od, "opp_diff_not_after_cf_connection": bool(od is not None and cf190 is not None and od <= cf190), "harm_candidate": bool(closed and cf190 is not None),
+                          "cannot_tell": bool(closed and cf190 is not None and od is not None)}
         # reasons (facts) for a miss
         op["h_dead_in_window"] = (not T.alive(min(s + WIN, last), e1)) if T.alive(s - 1, e1) else None
         op["new_enemy_spike_near_e1"] = [[q, list(p)] for q, p in T.new_spikes_near({tuple(e1)}, tuple(e1), s, s + WIN)][:4]
