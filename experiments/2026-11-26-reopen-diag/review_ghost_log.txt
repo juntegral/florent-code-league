@@ -1,0 +1,85 @@
+ghost claims: 53 in 16 games; worker-rounds held 5755; median held 151
+by source of the claim (how the ore got to the worker): {'open_by_volt_retry(from_closed)': 20, 'regive_in_assign(prev_claim_assign1)': 3, 'open_by_reports(from_closed)': 23, 'open_by_liveness(from_claimed)': 2, 'open_by_assign1(from_claimed)': 5}
+by source x kind (0 Ti, 1 Volt) x reason: [(('open_by_assign1(from_claimed)', 0, 'finish_blocked'), 2), (('open_by_assign1(from_claimed)', 1, 'finish_done'), 3), (('open_by_liveness(from_claimed)', 0, 'finish_done'), 2), (('open_by_reports(from_closed)', 0, 'finish_blocked'), 5), (('open_by_reports(from_closed)', 0, 'finish_done'), 14), (('open_by_reports(from_closed)', 1, 'finish_done'), 4), (('open_by_volt_retry(from_closed)', 1, 'finish_blocked'), 16), (('open_by_volt_retry(from_closed)', 1, 'finish_done'), 4), (('regive_in_assign(prev_claim_assign1)', 0, 'finish_done'), 1), (('regive_in_assign(prev_claim_assign1)', 1, 'finish_done'), 2)]
+by the ghost worker's last finish reason of that ore: {'finish_done': 30, 'finish_blocked': 23}
+  full reasons: {'finish_done:delivered': 26, 'finish_blocked:enemy_bld': 10, 'finish_blocked:plan_far': 13, 'finish_done:claim_only': 4}
+worker-rounds held by reason: {'finish_done': 3855, 'finish_blocked': 1900}
+ended: timeout 32, other {'liveness': 7, 'assign1': 2, 'open': 2, 'reports': 10}
+w's board left 'CLAIMED by w' between its finish and the ghost segment: {True: 53}
+gap finish -> ghost start (rounds): [4, 9, 14, 14, 14, 14, 14, 17, 20, 21, 22, 23, 25, 25, 26, 26, 26, 26, 29, 30, 30, 30, 30, 32, 36, 38, 42, 44, 53, 54, 62, 63, 67, 87, 87, 93, 116, 159, 209, 275, 314, 324, 369, 379, 385, 432, 532, 565, 641, 671, 816, 860, 898]
+next claim of the same ore after the ghost claim: {('other', 'unanswered'): 10, ('other', 'took'): 25, None: 12, ('other', 'ghost'): 1, ('same', 'ghost'): 4, ('same', 'took'): 1}
+R_BLOCKED-finished ghosts: 23; next claim: [('_game_5', (15, 17), (398, 3, 'other', 'took')), ('_game_7', (13, 18), (411, 3, 'other', 'took')), ('_game_3', (11, 5), (291, 3, 'other', 'unanswered')), ('_game_3', (11, 5), (793, 3, 'other', 'unanswered')), ('_game_4', (17, 16), (311, 2, 'other', 'took')), ('_game_4', (15, 7), (746, 3, 'other', 'took')), ('_game_5', (17, 9), None), ('_game_5', (15, 13), (378, 0, 'other', 'took')), ('_game_6', (8, 16), (322, 4, 'other', 'took')), ('_game_6', (8, 16), (760, 4, 'same', 'ghost')), ('_game_6', (8, 16), (911, 0, 'other', 'took')), ('_game_4', (17, 16), (311, 0, 'other', 'took')), ('_game_1', (15, 20), None), ('_game_1', (14, 20), None), ('_game_1', (5, 18), None), ('_game_1', (15, 5), None), ('_game_1', (14, 5), None), ('_game_1', (5, 7), None), ('_game_3', (8, 7), None), ('_game_4', (17, 16), (314, 3, 'other', 'took')), ('_game_4', (16, 16), (187, 1, 'other', 'took')), ('_game_4', (17, 14), (187, 0, 'other', 'took')), ('_game_4', (16, 15), (202, 1, 'other', 'took'))]
+same (game, ore, worker) ghost repeats: [2, 2, 2, 2, 3, 4]
+
+stale skips (own finish -> core close window, inside a taken claim): 460 in 30 games; {(skip-fin, close-fin): n} [((1, -1), 1), ((1, 2), 274), ((1, 3), 109), ((1, 4), 20), ((1, 5), 34), ((1, 6), 5), ((1, 7), 1), ((1, 8), 4), ((1, 9), 5), ((1, 11), 1), ((1, 19), 2), ((1, 21), 1), ((1, 22), 1), ((3, 5), 1), ((4, 7), 1)]
+stale skips by finish reason: {'finish_done:delivered': 100, 'finish_blocked:plan_far': 231, 'finish_blocked:enemy_bld': 93, 'finish_done:claim_only': 30, 'finish_blocked:other_bld': 4, 'finish_blocked:replan_nopath': 2}
+
+by opponent (games in window; ghost claims by last finish reason; games with a ghost of that reason):
+  Cookie SE        games=7 ghosts={'finish_done': 6, 'finish_blocked': 1} games_with={'finish_done': 2, 'finish_blocked': 1}
+  EMPEROR Tung     games=7 ghosts={'finish_done': 4, 'finish_blocked': 3} games_with={'finish_done': 1, 'finish_blocked': 2}
+  Erebus           games=7 ghosts={'finish_blocked': 11, 'finish_done': 3} games_with={'finish_done': 2, 'finish_blocked': 3}
+  Pantheon         games=7 ghosts={'finish_done': 5, 'finish_blocked': 2} games_with={'finish_done': 3, 'finish_blocked': 2}
+  Torsko           games=7 ghosts={'finish_done': 12, 'finish_blocked': 6} games_with={'finish_done': 3, 'finish_blocked': 3}
+
+scopes (ghost claims / games / opponents):
+  all (§15 as written)      53 / 16 / 5  worker-rounds 5755
+  take: finish_done         30 / 11 / 5  worker-rounds 3855
+  return: finish_blocked    23 / 11 / 5  worker-rounds 1900
+  Ti only (kind 0)          24 /  8 / 5  worker-rounds 3130
+  Ti and finish_done        17 /  7 / 5  worker-rounds 2190
+  Volt via volt_retry       20 /  9 / 5  worker-rounds 1416
+
+per ghost: gid-tail ore w start held timeout why left_since_fin next
+  4acec_game_4 17,16    w2 s=160  held=151  to=1 finish_done:delivered        left=True next=(311, 0, 'other', 'unanswered')
+  4acec_game_4 17,16    w2 s=462  held=151  to=1 finish_done:delivered        left=True next=(613, 0, 'other', 'unanswered')
+  4acec_game_4 17,16    w2 s=764  held=151  to=1 finish_done:delivered        left=True next=(915, 1, 'other', 'took')
+  4acec_game_5 25,21    w0 s=88   held=151  to=1 finish_done:delivered        left=True next=(239, 3, 'other', 'took')
+  4acec_game_5 15,17    w1 s=247  held=151  to=1 finish_blocked:enemy_bld     left=True next=(398, 3, 'other', 'took')
+  4acec_game_7 16,17    w0 s=103  held=151  to=1 finish_done:delivered        left=True next=(254, 2, 'other', 'took')
+  4acec_game_7 13,18    w2 s=260  held=151  to=1 finish_blocked:enemy_bld     left=True next=(411, 3, 'other', 'took')
+  68051_game_3 7,14     w3 s=40   held=151  to=1 finish_done:delivered        left=True next=(328, 1, 'other', 'unanswered')
+  68051_game_3 9,8      w0 s=49   held=151  to=1 finish_done:delivered        left=True next=(203, 4, 'other', 'unanswered')
+  68051_game_3 14,7     w1 s=77   held=151  to=1 finish_done:delivered        left=True next=(300, 0, 'other', 'unanswered')
+  68051_game_3 11,5     w2 s=140  held=151  to=1 finish_blocked:enemy_bld     left=True next=(291, 3, 'other', 'unanswered')
+  68051_game_3 11,5     w2 s=642  held=151  to=1 finish_blocked:enemy_bld     left=True next=(793, 3, 'other', 'unanswered')
+  68051_game_3 14,7     w1 s=961  held=25   to=0 finish_done:delivered        left=True next=None
+  68051_game_4 17,16    w1 s=220  held=91   to=0 finish_blocked:plan_far      left=True next=(311, 2, 'other', 'took')
+  be2f1_game_4 7,15     w2 s=277  held=151  to=1 finish_done:delivered        left=True next=(428, 0, 'other', 'took')
+  be2f1_game_4 15,7     w0 s=595  held=151  to=1 finish_blocked:enemy_bld     left=True next=(746, 3, 'other', 'took')
+  be2f1_game_4 11,1     w2 s=614  held=151  to=1 finish_done:claim_only       left=True next=(767, 3, 'other', 'took')
+  be2f1_game_4 11,11    w1 s=721  held=151  to=1 finish_done:delivered        left=True next=(872, 0, 'other', 'took')
+  be2f1_game_4 11,1     w2 s=934  held=3    to=0 finish_done:claim_only       left=True next=(937, 0, 'other', 'ghost')
+  be2f1_game_4 11,1     w0 s=937  held=61   to=0 finish_done:claim_only       left=True next=(998, 1, 'other', 'unanswered')
+  be2f1_game_5 9,5      w0 s=127  held=151  to=1 finish_done:delivered        left=True next=(414, 1, 'other', 'took')
+  be2f1_game_5 13,15    w1 s=163  held=151  to=1 finish_done:delivered        left=True next=(379, 2, 'other', 'took')
+  be2f1_game_5 15,13    w3 s=227  held=151  to=1 finish_blocked:plan_far      left=True next=(378, 0, 'other', 'took')
+  be2f1_game_5 17,9     w2 s=482  held=151  to=1 finish_blocked:enemy_bld     left=True next=None
+  be2f1_game_5 5,13     w0 s=516  held=138  to=0 finish_done:delivered        left=True next=None
+  be2f1_game_6 8,16     w3 s=188  held=34   to=0 finish_blocked:enemy_bld     left=True next=(322, 4, 'other', 'took')
+  be2f1_game_6 8,16     w4 s=411  held=151  to=1 finish_blocked:enemy_bld     left=True next=(760, 4, 'same', 'ghost')
+  be2f1_game_6 8,16     w4 s=760  held=151  to=1 finish_blocked:enemy_bld     left=True next=(911, 0, 'other', 'took')
+  be2f1_game_7 9,2      w0 s=79   held=151  to=1 finish_done:delivered        left=True next=(330, 0, 'same', 'ghost')
+  be2f1_game_7 9,2      w0 s=330  held=151  to=1 finish_done:delivered        left=True next=(581, 0, 'same', 'ghost')
+  be2f1_game_7 9,2      w0 s=581  held=151  to=1 finish_done:delivered        left=True next=(832, 0, 'same', 'ghost')
+  be2f1_game_7 9,2      w0 s=832  held=35   to=0 finish_done:delivered        left=True next=(900, 4, 'other', 'unanswered')
+  3a76c_game_1 23,24    w1 s=43   held=151  to=1 finish_done:delivered        left=True next=None
+  3a76c_game_1 22,17    w2 s=80   held=151  to=1 finish_done:delivered        left=True next=None
+  3a76c_game_3 9,8      w0 s=31   held=151  to=0 finish_done:delivered        left=True next=(182, 0, 'same', 'took')
+  3a76c_game_3 11,5     w1 s=37   held=151  to=1 finish_done:delivered        left=True next=(224, 4, 'other', 'took')
+  3a76c_game_3 14,7     w2 s=68   held=151  to=1 finish_done:delivered        left=True next=(264, 4, 'other', 'took')
+  3a76c_game_3 1,8      w3 s=91   held=151  to=1 finish_done:delivered        left=True next=(319, 2, 'other', 'unanswered')
+  3a76c_game_4 17,16    w2 s=160  held=151  to=1 finish_blocked:plan_far      left=True next=(311, 0, 'other', 'took')
+  5d10d_game_1 15,20    w5 s=261  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_1 14,20    w5 s=264  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_1 5,18     w5 s=267  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_1 15,5     w5 s=270  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_1 14,5     w5 s=273  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_1 5,7      w5 s=276  held=3    to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_3 8,7      w1 s=110  held=144  to=0 finish_blocked:plan_far      left=True next=None
+  5d10d_game_4 17,16    w2 s=101  held=3    to=0 finish_done:claim_only       left=True next=(166, 1, 'other', 'took')
+  5d10d_game_4 16,16    w2 s=104  held=3    to=0 finish_blocked:plan_far      left=True next=(187, 1, 'other', 'took')
+  5d10d_game_4 17,14    w2 s=107  held=3    to=0 finish_blocked:plan_far      left=True next=(187, 0, 'other', 'took')
+  5d10d_game_4 16,15    w2 s=110  held=3    to=0 finish_blocked:plan_far      left=True next=(202, 1, 'other', 'took')
+  5d10d_game_4 17,16    w1 s=220  held=94   to=0 finish_blocked:enemy_bld     left=True next=(314, 3, 'other', 'took')
+  5d10d_game_4 29,25    w0 s=281  held=151  to=1 finish_done:delivered        left=True next=(432, 4, 'other', 'took')
+  5d10d_game_6 12,16    w0 s=86   held=117  to=0 finish_done:delivered        left=True next=(224, 3, 'other', 'took')
