@@ -1,0 +1,10 @@
+$ for t in pkg1log nop1log nop5log; do diff -rq -x __pycache__ $S/up/pkg1 $S/up/$t; done
+Files /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/pkg1/main.py and /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/pkg1log/main.py differ
+Files /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/pkg1/main.py and /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/nop1log/main.py differ
+Files /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/pkg1/main.py and /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg10mat/up/nop5log/main.py differ
+$ sha256 of the .py files in sorted name order, first 16 hex, after all runs
+off e6dd0cf592d12408
+pkg1 e10631aac0434cf3
+pkg1log cac41b67fa9df5f6
+nop1log f6e263cff87ca01e
+nop5log 959052e7926844ad

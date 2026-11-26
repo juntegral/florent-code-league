@@ -1,0 +1,67 @@
+{
+ "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "A",
+ "seed": 1581759076,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 92
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 92
+    }
+   ],
+   "rounds": [
+    92,
+    92
+   ],
+   "cpu": {
+    "turns": 728,
+    "p50": 226,
+    "p99": 858,
+    "max": 1082,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   92,
+   92
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": null
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_1",
+ "team": "Pantheon",
+ "map": "senja",
+ "seat": "B",
+ "seed": 1167646137,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 148
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 148
+    }
+   ],
+   "rounds": [
+    148,
+    148
+   ],
+   "cpu": {
+    "turns": 996,
+    "p50": 217,
+    "p99": 966,
+    "max": 1528,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   148,
+   148
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": null
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_7",
+ "team": "EMPEROR Tung",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1620745235,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 177
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 177
+    }
+   ],
+   "rounds": [
+    177,
+    177
+   ],
+   "cpu": {
+    "turns": 1230,
+    "p50": 187,
+    "p99": 713,
+    "max": 1215,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   177,
+   177
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": 82
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": 82,
+   "react_from": 81,
+   "arm_react_replay": "react_pkg1log_81.replay26",
+   "cf_react_replay": "react_nop5log_81.replay26",
+   "r_part": 82,
+   "arm_react_vs_server_first_div": 139,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 175
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 171
+    }
+   },
+   "rounds": {
+    "arm": 175,
+    "cf": 171
+   }
+  }
+ }
+}

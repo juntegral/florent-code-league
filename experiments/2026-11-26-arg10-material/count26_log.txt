@@ -1,0 +1,104 @@
+$ python3 -I experiments/2026-11-26-arg10-material/count26.py > count26.md
+
+## per game
+
+| game | opp | map | seat | acts (pend) | fires/yields | pauses spells/rounds | W used / paused rounds | ends | open | second | hold msgs / core hold | deliv (misfire at r / at r-1,r,r+1 none) | V3ERR/errors |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2350c6e1_1 | Pantheon | senja | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_2 | Pantheon | oresund | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_3 | Pantheon | fano | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_4 | Pantheon | dovre | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_5 | Pantheon | hallands | B | 2 (1) | 1/0 | 0/0 | 10 / 0 | done 1 spike 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_6 | Pantheon | tjorn | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 2350c6e1_7 | Pantheon | heimaey | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 23d2a2cf_1 | EMPEROR Tung | senja | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 23d2a2cf_2 | EMPEROR Tung | oresund | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 23d2a2cf_3 | EMPEROR Tung | fano | A | 2 (0) | 1/1 | 0/0 | 14 / 0 | deliv 1 ti 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+| 23d2a2cf_4 | EMPEROR Tung | dovre | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 23d2a2cf_5 | EMPEROR Tung | hallands | A | 1 (0) | 0/0 | 0/0 | 7 / 0 | deliv 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+| 23d2a2cf_6 | EMPEROR Tung | tjorn | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 23d2a2cf_7 | EMPEROR Tung | heimaey | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 36de4c66_1 | Erebus | senja | A | 2 (1) | 1/0 | 0/0 | 10 / 0 | deliv 1 spike 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+| 36de4c66_2 | Erebus | oresund | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 36de4c66_3 | Erebus | fano | A | 1 (1) | 1/0 | 0/0 | 4 / 0 | h-dead 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 36de4c66_4 | Erebus | dovre | A | 1 (0) | 0/0 | 0/0 | 7 / 0 | done 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 36de4c66_5 | Erebus | hallands | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 36de4c66_6 | Erebus | tjorn | A | 1 (1) | 1/0 | 0/0 | 4 / 0 | deliv 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+| 36de4c66_7 | Erebus | heimaey | A | 1 (0) | 0/0 | 0/0 | 0 / 0 | - | 1 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_1 | Torsko | senja | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_2 | Torsko | oresund | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_3 | Torsko | fano | B | 4 (2) | 2/0 | 1/6 | 26 / 6 | deliv 3 late 1 | 0 | 0 | 0/0 | 3 (0/0) | 0/0 |
+| 91bcf95a_4 | Torsko | dovre | B | 1 (0) | 0/0 | 2/6 | 15 / 6 | occupied 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_5 | Torsko | hallands | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_6 | Torsko | tjorn | B | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| 91bcf95a_7 | Torsko | heimaey | B | 3 (3) | 3/0 | 6/54 | 32 / 54 | deliv 2 late 1 | 0 | 0 | 0/0 | 2 (1/1) | 0/0 |
+| d70f4ec0_1 | Cookie SE | senja | A | 1 (0) | 0/0 | 1/1 | 6 / 1 | spike 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| d70f4ec0_2 | Cookie SE | oresund | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| d70f4ec0_3 | Cookie SE | fano | A | 1 (0) | 0/0 | 1/24 | 6 / 24 | h-dead 1 | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| d70f4ec0_4 | Cookie SE | dovre | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| d70f4ec0_5 | Cookie SE | hallands | A | 1 (1) | 1/0 | 1/18 | 15 / 18 | deliv 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+| d70f4ec0_6 | Cookie SE | tjorn | A | 0 (0) | 0/0 | 0/0 | 0 / 0 | - | 0 | 0 | 0/0 | 0 (0/0) | 0/0 |
+| d70f4ec0_7 | Cookie SE | heimaey | A | 1 (0) | 1/1 | 0/0 | 13 / 0 | deliv 1 | 0 | 0 | 0/0 | 1 (0/0) | 0/0 |
+
+## totals
+
+games 35, games with an act 15, opponents with an act 5 (Cookie SE 4, EMPEROR Tung 3, Erebus 6, Pantheon 2, Torsko 8)
+starts         23
+pend           10
+fires          12
+yields         2
+spells         12
+prounds        109
+used           169
+paused         109
+open           1
+second         0
+held           0
+core_hold      0
+interrupted    0
+deliv          11
+deliv_mis      1
+deliv_mis_any  1
+v3err          0
+errors         0
+ends by why: deliv 11, done 2, h-dead 2, late 2, occupied 1, spike 3, ti 1
+
+## per act: W, used (pauses excluded), paused, end
+
+- 2350c6e1_5 Pantheon hallands u152861303 H 25,17 start r67 pend=1 k=3 walk=4 W=15 -> end r73 why=done note=- built=2 spent=12 used=6 paused=0 pauses=0
+- 2350c6e1_5 Pantheon hallands u468656800 H 21,25 start r102 pend=0 k=2 walk=5 W=15 -> end r106 why=spike note=tile built=0 spent=0 used=4 paused=0 pauses=0
+- 23d2a2cf_3 EMPEROR Tung fano u560948350 H 4,10 start r34 pend=0 k=3 walk=0 W=11 -> end r39 why=deliv note=- built=3 spent=18 used=5 paused=0 pauses=0
+- 23d2a2cf_3 EMPEROR Tung fano u710665278 H 1,8 start r102 pend=0 k=3 walk=3 W=14 -> end r111 why=ti note=- built=1 spent=7 used=9 paused=0 pauses=0
+- 23d2a2cf_5 EMPEROR Tung hallands u683835821 H 5,13 start r157 pend=0 k=1 walk=6 W=15 -> end r164 why=deliv note=bundle built=1 spent=8 used=7 paused=0 pauses=0
+- 36de4c66_1 Erebus senja u4954182 H 14,5 start r45 pend=0 k=1 walk=4 W=13 -> end r47 why=spike note=tile built=0 spent=0 used=2 paused=0 pauses=0
+- 36de4c66_1 Erebus senja u321611706 H 22,1 start r49 pend=1 k=3 walk=2 W=13 -> end r57 why=deliv note=- built=3 spent=24 used=8 paused=0 pauses=0
+- 36de4c66_3 Erebus fano u767061673 H 7,8 start r578 pend=1 k=4 walk=4 W=16 -> end r582 why=h-dead note=- built=0 spent=0 used=4 paused=0 pauses=0
+- 36de4c66_4 Erebus dovre u906189783 H 7,15 start r91 pend=0 k=1 walk=4 W=13 -> end r98 why=done note=- built=2 spent=14 used=7 paused=0 pauses=0
+- 36de4c66_6 Erebus tjorn u999862287 H 9,15 start r74 pend=1 k=2 walk=2 W=12 -> end r78 why=deliv note=- built=2 spent=12 used=4 paused=0 pauses=0
+- 36de4c66_7 Erebus heimaey u709019217 H 0,10 start r277 pend=0 k=2 walk=18 W=28 -> no end
+- 91bcf95a_3 Torsko fano u246221967 H 8,8 start r76 pend=0 k=4 walk=1 W=13 -> end r90 why=late note=- built=0 spent=0 used=14 paused=0 pauses=0
+- 91bcf95a_3 Torsko fano u600458376 H 11,5 start r91 pend=1 k=3 walk=1 W=12 -> end r102 why=deliv note=- built=0 spent=0 used=5 paused=6 pauses=1
+- 91bcf95a_3 Torsko fano u600458376 H 8,8 start r103 pend=1 k=3 walk=0 W=11 -> end r107 why=deliv note=- built=3 spent=23 used=4 paused=0 pauses=0
+- 91bcf95a_3 Torsko fano u246221967 H 11,5 start r106 pend=0 k=1 walk=8 W=17 -> end r109 why=deliv note=- built=0 spent=0 used=3 paused=0 pauses=0
+- 91bcf95a_4 Torsko dovre u42538526 H 19,19 start r145 pend=0 k=7 walk=2 W=17 -> end r166 why=occupied note=22,21 built=6 spent=48 used=15 paused=6 pauses=2
+- 91bcf95a_7 Torsko heimaey u318993557 H 23,1 start r76 pend=1 k=3 walk=2 W=13 -> end r118 why=late note=- built=6 spent=53 used=14 paused=28 pauses=2
+- 91bcf95a_7 Torsko heimaey u656720375 H 22,2 start r77 pend=1 k=3 walk=4 W=15 -> end r119 why=deliv note=- built=1 spent=8 used=16 paused=26 pauses=4
+- 91bcf95a_7 Torsko heimaey u318993557 H 22,2 start r124 pend=1 k=1 walk=1 W=10 -> end r126 why=deliv note=- built=1 spent=9 used=2 paused=0 pauses=0
+- d70f4ec0_1 Cookie SE senja u199980199 H 14,5 start r68 pend=0 k=3 walk=7 W=18 -> end r75 why=spike note=h built=0 spent=0 used=6 paused=1 pauses=1
+- d70f4ec0_3 Cookie SE fano u457569950 H 1,8 start r222 pend=0 k=2 walk=8 W=18 -> end r252 why=h-dead note=hgone built=0 spent=0 used=6 paused=24 pauses=1
+- d70f4ec0_5 Cookie SE hallands u595778889 H 9,5 start r218 pend=1 k=3 walk=9 W=20 -> end r251 why=deliv note=- built=3 spent=33 used=15 paused=18 pauses=1
+- d70f4ec0_7 Cookie SE heimaey u350997701 H 9,2 start r39 pend=0 k=4 walk=4 W=16 -> end r52 why=deliv note=bundle built=5 spent=31 used=13 paused=0 pauses=0
+
+## deliv ends (truth: H in the flow-graph reach at turn r-1, r, r+1)
+
+- 23d2a2cf_3 EMPEROR Tung fano r39 2 u560948350 H 4,10 note=- used=5 paused=0: 1 1 1
+- 23d2a2cf_5 EMPEROR Tung hallands r164 2 u683835821 H 5,13 note=bundle used=7 paused=0: 1 1 1
+- 36de4c66_1 Erebus senja r57 1 u321611706 H 22,1 note=- used=8 paused=0: 1 1 1
+- 36de4c66_6 Erebus tjorn r78 3 u999862287 H 9,15 note=- used=4 paused=0: 1 1 1
+- 91bcf95a_3 Torsko fano r102 1 u600458376 H 11,5 note=- used=5 paused=6: 1 1 1
+- 91bcf95a_3 Torsko fano r107 1 u600458376 H 8,8 note=- used=4 paused=0: 1 1 1
+- 91bcf95a_3 Torsko fano r109 2 u246221967 H 11,5 note=- used=3 paused=0: 1 1 1
+- 91bcf95a_7 Torsko heimaey r119 3 u656720375 H 22,2 note=- used=16 paused=26: 0 0 0
+- 91bcf95a_7 Torsko heimaey r126 1 u318993557 H 22,2 note=- used=2 paused=0: 1 1 1
+- d70f4ec0_5 Cookie SE hallands r251 3 u595778889 H 9,5 note=- used=15 paused=18: 1 1 1
+- d70f4ec0_7 Cookie SE heimaey r52 0 u350997701 H 9,2 note=bundle used=13 paused=0: 1 1 1

@@ -1,0 +1,86 @@
+{
+ "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_5",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 819399640,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 7786,
+    "p50": 143,
+    "p99": 625,
+    "max": 2214,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": 95
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": 95,
+   "react_from": 94,
+   "arm_react_replay": "react_pkg1log_94.replay26",
+   "cf_react_replay": "react_nop5log_94.replay26",
+   "r_part": 95,
+   "arm_react_vs_server_first_div": 244,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  }
+ }
+}

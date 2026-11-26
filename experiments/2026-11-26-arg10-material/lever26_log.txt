@@ -1,0 +1,48 @@
+$ python3 -I experiments/2026-11-26-arg10-material/lever26.py > lever26.md
+
+| opponent | map | seat v26 / v20 | v26 r100 harv / connected_ti | v20 r100 | v26 r150 harv / connected_ti | v20 r150 |
+|---|---|---|---|---|---|---|
+| Cookie SE | dovre | A / B (differs) | 7 / 4 | 5 / 3 | 8 / 3 | 6 / 2 |
+| Cookie SE | fano | A / B (differs) | 4 / 2 | 1 / 1 | 2 / 2 | 1 / 1 |
+| Cookie SE | hallands | A / B (differs) | 5 / 4 | 4 / 4 | 5 / 5 | 6 / 4 |
+| Cookie SE | heimaey | A / B (differs) | 2 / 1 | 4 / 1 | 1 / 1 | 5 / 3 |
+| Cookie SE | oresund | A / B (differs) | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 |
+| Cookie SE | senja | A / B (differs) | 3 / 0 | 4 / 0 | 1 / 0 | 4 / 2 |
+| Cookie SE | tjorn | A / B (differs) | 2 / 0 | 4 / 2 | 3 / 0 | - |
+| EMPEROR Tung | dovre | A / B (differs) | 4 / 0 | 4 / 0 | 5 / 0 | 4 / 0 |
+| EMPEROR Tung | fano | A / B (differs) | 1 / 0 | 0 / 0 | 1 / 0 | 0 / 0 |
+| EMPEROR Tung | hallands | A / B (differs) | 4 / 4 | 1 / 0 | 3 / 1 | 0 / 0 |
+| EMPEROR Tung | heimaey | A / B (differs) | 3 / 1 | 1 / 0 | 1 / 1 | 1 / 0 |
+| EMPEROR Tung | oresund | A / B (differs) | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 |
+| EMPEROR Tung | senja | A / B (differs) | - | 2 / 0 | - | - |
+| EMPEROR Tung | tjorn | A / B (differs) | 6 / 4 | 4 / 1 | 6 / 4 | 4 / 1 |
+| Erebus | dovre | A / B (differs) | 3 / 0 | 2 / 0 | 4 / 0 | 3 / 0 |
+| Erebus | fano | A / B (differs) | 2 / 0 | 2 / 0 | 1 / 0 | 0 / 0 |
+| Erebus | hallands | A / B (differs) | 0 / 0 | 1 / 0 | 1 / 0 | 2 / 0 |
+| Erebus | heimaey | A / B (differs) | 2 / 0 | 0 / 0 | 2 / 0 | 0 / 0 |
+| Erebus | oresund | A / B (differs) | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 |
+| Erebus | senja | A / B (differs) | 1 / 1 | 2 / 0 | 1 / 0 | 2 / 0 |
+| Erebus | tjorn | A / B (differs) | 0 / 0 | 3 / 1 | 0 / 0 | 3 / 0 |
+| Pantheon | dovre | B / B | 4 / 2 | 7 / 2 | 7 / 2 | 8 / 2 |
+| Pantheon | fano | B / B | 1 / 0 | 0 / 0 | 1 / 0 | 0 / 0 |
+| Pantheon | hallands | B / B | 3 / 0 | 4 / 0 | 3 / 0 | 4 / 0 |
+| Pantheon | heimaey | B / B | 4 / 0 | 2 / 0 | 3 / 0 | 2 / 0 |
+| Pantheon | oresund | B / B | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 |
+| Pantheon | senja | B / B | 5 / 0 | 4 / 0 | - | 4 / 0 |
+| Pantheon | tjorn | B / B | 1 / 0 | 0 / 0 | 1 / 0 | 0 / 0 |
+| Torsko | dovre | B / A (differs) | 4 / 3 | 6 / 2 | 5 / 1 | 5 / 2 |
+| Torsko | fano | B / A (differs) | 2 / 0 | 2 / 0 | 2 / 0 | - |
+| Torsko | hallands | B / A (differs) | 4 / 1 | 6 / 5 | 4 / 0 | 11 / 3 |
+| Torsko | heimaey | B / A (differs) | 7 / 3 | 6 / 3 | 5 / 3 | 10 / 7 |
+| Torsko | oresund | B / A (differs) | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 |
+| Torsko | senja | B / A (differs) | 10 / 7 | 8 / 6 | - | - |
+| Torsko | tjorn | B / A (differs) | 3 / 2 | 5 / 2 | 5 / 3 | 7 / 2 |
+
+## per opponent, same-seat pairs only: sum of connected_ti (v26 vs v20), games
+
+| opponent | pairs | r100 v26 | r100 v20 | r150 v26 | r150 v20 |
+|---|---|---|---|---|---|
+| Pantheon | 7 | 10 | 10 | 10 | 10 |
+| all same-seat pairs | 7 | 10 | 10 | 10 | 10 |
+
+all 35 v26 games: mean connected_ti r100 2.32, r150 2.06 (n=34)

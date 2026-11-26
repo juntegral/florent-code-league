@@ -1,0 +1,7044 @@
+[
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_1",
+  "team": "Pantheon",
+  "map": "senja",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_2",
+  "team": "Pantheon",
+  "map": "oresund",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_4",
+  "team": "Pantheon",
+  "map": "dovre",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_5",
+  "team": "Pantheon",
+  "map": "hallands",
+  "seat": "B",
+  "r_div_nop1": 66,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 66,
+   "react_from": 65,
+   "arm_react_replay": "react_pkg1log_65.replay26",
+   "cf_react_replay": "react_nop1log_65.replay26",
+   "r_part": 66,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 65",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 152861303,
+     "h": [
+      25,
+      17
+     ],
+     "r0": 67,
+     "k": 3,
+     "walk": 4,
+     "W": 15,
+     "pos": [
+      26,
+      24
+     ],
+     "bundle": [
+      [
+       26,
+       26
+      ],
+      [
+       27,
+       27
+      ],
+      [
+       28,
+       27
+      ]
+     ],
+     "builds": [
+      {
+       "r": 70,
+       "t": [
+        26,
+        26
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 71,
+       "t": [
+        27,
+        27
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "done",
+     "note": "",
+     "stop": 73,
+     "built": 2,
+     "spent": 12,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 6,
+     "stop_r": 73,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": 96,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "outside_missing",
+     "detail": {
+      "old_path_len": 13,
+      "missing_at_stop": [
+       [
+        [
+         26,
+         27
+        ],
+        [
+         "barrier",
+         "A"
+        ]
+       ],
+       [
+        [
+         26,
+         25
+        ],
+        [
+         "barrier",
+         "A"
+        ]
+       ]
+      ],
+      "n_missing": 2,
+      "path_snapshot": 52
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 468656800,
+     "h": [
+      21,
+      25
+     ],
+     "r0": 102,
+     "k": 2,
+     "walk": 5,
+     "W": 15,
+     "pos": [
+      23,
+      21
+     ],
+     "bundle": [
+      [
+       23,
+       26
+      ],
+      [
+       24,
+       26
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "tile",
+     "stop": 106,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 106,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_old_or_none",
+     "detail": {
+      "new_spikes": [],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     152861303,
+     [
+      25,
+      17
+     ],
+     "outside_missing",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 152861303,
+    "h": [
+     25,
+     17
+    ],
+    "r0": 67,
+    "W": 15,
+    "k": 3,
+    "why": "done",
+    "note": "",
+    "code": "outside_missing",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 73,
+    "detail": {
+     "old_path_len": 13,
+     "missing_at_stop": [
+      [
+       [
+        26,
+        27
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ],
+      [
+       [
+        26,
+        25
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 2,
+     "path_snapshot": 52
+    },
+    "built": 2,
+    "spent": 12,
+    "rounds": 6,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      67,
+      106
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 3,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": 81
+    },
+    "reaction_cf_40": {
+     "window": [
+      67,
+      106
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 3,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": 81
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 152861303,
+     "h": [
+      25,
+      17
+     ],
+     "r0": 67,
+     "k": 3,
+     "walk": 4,
+     "W": 15,
+     "pos": [
+      26,
+      24
+     ],
+     "bundle": [
+      [
+       26,
+       26
+      ],
+      [
+       27,
+       27
+      ],
+      [
+       28,
+       27
+      ]
+     ],
+     "builds": [
+      {
+       "r": 70,
+       "t": [
+        26,
+        26
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 71,
+       "t": [
+        27,
+        27
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "done",
+     "note": "",
+     "stop": 73,
+     "built": 2,
+     "spent": 12,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 6,
+     "stop_r": 73,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": 96,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "outside_missing",
+     "detail": {
+      "old_path_len": 13,
+      "missing_at_stop": [
+       [
+        [
+         26,
+         27
+        ],
+        [
+         "barrier",
+         "A"
+        ]
+       ],
+       [
+        [
+         26,
+         25
+        ],
+        [
+         "barrier",
+         "A"
+        ]
+       ]
+      ],
+      "n_missing": 2,
+      "path_snapshot": 52
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 468656800,
+     "h": [
+      21,
+      25
+     ],
+     "r0": 102,
+     "k": 2,
+     "walk": 5,
+     "W": 15,
+     "pos": [
+      23,
+      21
+     ],
+     "bundle": [
+      [
+       23,
+       26
+      ],
+      [
+       24,
+       26
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "tile",
+     "stop": 106,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 106,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_old_or_none",
+     "detail": {
+      "new_spikes": [],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     152861303,
+     [
+      25,
+      17
+     ],
+     "outside_missing",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 152861303,
+    "h": [
+     25,
+     17
+    ],
+    "r0": 67,
+    "W": 15,
+    "k": 3,
+    "why": "done",
+    "note": "",
+    "code": "outside_missing",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 73,
+    "detail": {
+     "old_path_len": 13,
+     "missing_at_stop": [
+      [
+       [
+        26,
+        27
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ],
+      [
+       [
+        26,
+        25
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 2,
+     "path_snapshot": 52
+    },
+    "built": 2,
+    "spent": 12,
+    "rounds": 6,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      67,
+      106
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 3,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": 81
+    },
+    "reaction_cf_40": {
+     "window": [
+      67,
+      106
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 3,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": 81
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_7",
+  "team": "Pantheon",
+  "map": "heimaey",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_1",
+  "team": "EMPEROR Tung",
+  "map": "senja",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_2",
+  "team": "EMPEROR Tung",
+  "map": "oresund",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_3",
+  "team": "EMPEROR Tung",
+  "map": "fano",
+  "seat": "A",
+  "r_div_nop1": 34,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 34,
+   "react_from": 33,
+   "arm_react_replay": "react_pkg1log_33.replay26",
+   "cf_react_replay": "react_nop1log_33.replay26",
+   "r_part": 34,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 209,
+    "cf": 285
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 33",
+  "server_view": {
+   "rounds": 209,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 560948350,
+     "h": [
+      4,
+      10
+     ],
+     "r0": 34,
+     "k": 3,
+     "walk": 0,
+     "W": 11,
+     "pos": [
+      4,
+      8
+     ],
+     "bundle": [
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "builds": [
+      {
+       "r": 34,
+       "t": [
+        4,
+        7
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 36,
+       "t": [
+        4,
+        6
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 38,
+       "t": [
+        4,
+        5
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 39,
+     "built": 3,
+     "spent": 18,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 5,
+     "stop_r": 39,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 38,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": false,
+      "rounds_cf": 285,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 41,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 710665278,
+     "h": [
+      1,
+      8
+     ],
+     "r0": 102,
+     "k": 3,
+     "walk": 3,
+     "W": 14,
+     "pos": [
+      4,
+      11
+     ],
+     "bundle": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "builds": [
+      {
+       "r": 108,
+       "t": [
+        3,
+        8
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "ti",
+     "note": "",
+     "stop": 111,
+     "built": 1,
+     "spent": 7,
+     "tiw": 5,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 9,
+     "stop_r": 111,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 112,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": false,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 285,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": true,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     560948350,
+     [
+      4,
+      10
+     ],
+     "reconnected_stays",
+     38
+    ]
+   ],
+   "first_act_info": {
+    "u": 560948350,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 34,
+    "W": 11,
+    "k": 3,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 38,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 285,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 39,
+    "detail": null,
+    "built": 3,
+    "spent": 18,
+    "rounds": 5,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": true,
+    "cf_relink_40": 41,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 41,
+     "horizon_parts": {
+      "cf_reconnect": 41,
+      "h_death": 77,
+      "r_div_plus_40": 74,
+      "last": 208
+     },
+     "held_consecutive": 4,
+     "held_any": 4,
+     "delivered_ti": 10.0,
+     "spent_ti": 18,
+     "act_rounds": 5,
+     "builder_delay_ti": 12.5,
+     "cost_ti": 30.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 22,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 68
+    },
+    "reaction_cf_40": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 22,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 4,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 209,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 560948350,
+     "h": [
+      4,
+      10
+     ],
+     "r0": 34,
+     "k": 3,
+     "walk": 0,
+     "W": 11,
+     "pos": [
+      4,
+      8
+     ],
+     "bundle": [
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "builds": [
+      {
+       "r": 34,
+       "t": [
+        4,
+        7
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 36,
+       "t": [
+        4,
+        6
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 38,
+       "t": [
+        4,
+        5
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 39,
+     "built": 3,
+     "spent": 18,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 5,
+     "stop_r": 39,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 38,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": false,
+      "rounds_cf": 285,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 41,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 710665278,
+     "h": [
+      1,
+      8
+     ],
+     "r0": 102,
+     "k": 3,
+     "walk": 3,
+     "W": 14,
+     "pos": [
+      4,
+      11
+     ],
+     "bundle": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "builds": [
+      {
+       "r": 108,
+       "t": [
+        3,
+        8
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "ti",
+     "note": "",
+     "stop": 111,
+     "built": 1,
+     "spent": 7,
+     "tiw": 5,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 9,
+     "stop_r": 111,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 112,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": false,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 285,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": true,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     560948350,
+     [
+      4,
+      10
+     ],
+     "reconnected_stays",
+     38
+    ]
+   ],
+   "first_act_info": {
+    "u": 560948350,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 34,
+    "W": 11,
+    "k": 3,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 38,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 285,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 39,
+    "detail": null,
+    "built": 3,
+    "spent": 18,
+    "rounds": 5,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": true,
+    "cf_relink_40": 41,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 41,
+     "horizon_parts": {
+      "cf_reconnect": 41,
+      "h_death": 77,
+      "r_div_plus_40": 74,
+      "last": 208
+     },
+     "held_consecutive": 4,
+     "held_any": 4,
+     "delivered_ti": 10.0,
+     "spent_ti": 18,
+     "act_rounds": 5,
+     "builder_delay_ti": 12.5,
+     "cost_ti": 30.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 22,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 68
+    },
+    "reaction_cf_40": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 22,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 4,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_4",
+  "team": "EMPEROR Tung",
+  "map": "dovre",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_5",
+  "team": "EMPEROR Tung",
+  "map": "hallands",
+  "seat": "A",
+  "r_div_nop1": 157,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 157,
+   "react_from": 156,
+   "arm_react_replay": "react_pkg1log_156.replay26",
+   "cf_react_replay": "react_nop1log_156.replay26",
+   "r_part": 157,
+   "arm_react_vs_server_first_div": 199,
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 156",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 683835821,
+     "h": [
+      5,
+      13
+     ],
+     "r0": 157,
+     "k": 1,
+     "walk": 6,
+     "W": 15,
+     "pos": [
+      9,
+      11
+     ],
+     "bundle": [
+      [
+       5,
+       10
+      ]
+     ],
+     "builds": [
+      {
+       "r": 163,
+       "t": [
+        5,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "bundle",
+     "stop": 164,
+     "built": 1,
+     "spent": 8,
+     "tiw": 0,
+     "moves": 6,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 164,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 163,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     683835821,
+     [
+      5,
+      13
+     ],
+     "reconnected_stays",
+     163
+    ]
+   ],
+   "first_act_info": {
+    "u": 683835821,
+    "h": [
+     5,
+     13
+    ],
+    "r0": 157,
+    "W": 15,
+    "k": 1,
+    "why": "deliv",
+    "note": "bundle",
+    "code": "reconnected_stays",
+    "r_c": 163,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 164,
+    "detail": null,
+    "built": 1,
+    "spent": 8,
+    "rounds": 7,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 177,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 177,
+      "r_div_plus_40": 197,
+      "last": 999
+     },
+     "held_consecutive": 10,
+     "held_any": 10,
+     "delivered_ti": 25.0,
+     "spent_ti": 8,
+     "act_rounds": 7,
+     "builder_delay_ti": 17.5,
+     "cost_ti": 25.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      158,
+      197
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 197,
+     "first_same_line_spike": 168
+    },
+    "reaction_cf_40": {
+     "window": [
+      158,
+      197
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 197,
+     "first_same_line_spike": 168
+    }
+   },
+   "builds": 1,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 683835821,
+     "h": [
+      5,
+      13
+     ],
+     "r0": 157,
+     "k": 1,
+     "walk": 6,
+     "W": 15,
+     "pos": [
+      9,
+      11
+     ],
+     "bundle": [
+      [
+       5,
+       10
+      ]
+     ],
+     "builds": [
+      {
+       "r": 163,
+       "t": [
+        5,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "bundle",
+     "stop": 164,
+     "built": 1,
+     "spent": 8,
+     "tiw": 0,
+     "moves": 6,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 164,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 163,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     683835821,
+     [
+      5,
+      13
+     ],
+     "reconnected_stays",
+     163
+    ]
+   ],
+   "first_act_info": {
+    "u": 683835821,
+    "h": [
+     5,
+     13
+    ],
+    "r0": 157,
+    "W": 15,
+    "k": 1,
+    "why": "deliv",
+    "note": "bundle",
+    "code": "reconnected_stays",
+    "r_c": 163,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 164,
+    "detail": null,
+    "built": 1,
+    "spent": 8,
+    "rounds": 7,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 177,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 177,
+      "r_div_plus_40": 197,
+      "last": 999
+     },
+     "held_consecutive": 10,
+     "held_any": 10,
+     "delivered_ti": 25.0,
+     "spent_ti": 8,
+     "act_rounds": 7,
+     "builder_delay_ti": 17.5,
+     "cost_ti": 25.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      158,
+      197
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 197,
+     "first_same_line_spike": 168
+    },
+    "reaction_cf_40": {
+     "window": [
+      158,
+      197
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 197,
+     "first_same_line_spike": 168
+    }
+   },
+   "builds": 1,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_6",
+  "team": "EMPEROR Tung",
+  "map": "tjorn",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_7",
+  "team": "EMPEROR Tung",
+  "map": "heimaey",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_1",
+  "team": "Erebus",
+  "map": "senja",
+  "seat": "A",
+  "r_div_nop1": 45,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 45,
+   "react_from": 44,
+   "arm_react_replay": "react_pkg1log_44.replay26",
+   "cf_react_replay": "react_nop1log_44.replay26",
+   "r_part": 45,
+   "arm_react_vs_server_first_div": 156,
+   "rounds": {
+    "arm": 185,
+    "cf": 973
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 44",
+  "server_view": {
+   "rounds": 185,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 4954182,
+     "h": [
+      14,
+      5
+     ],
+     "r0": 45,
+     "k": 1,
+     "walk": 4,
+     "W": 13,
+     "pos": [
+      12,
+      6
+     ],
+     "bundle": [
+      [
+       16,
+       5
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "tile",
+     "stop": 47,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 2,
+     "stop_r": 47,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_old_or_none",
+     "detail": {
+      "new_spikes": [],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 321611706,
+     "h": [
+      22,
+      1
+     ],
+     "r0": 49,
+     "k": 3,
+     "walk": 2,
+     "W": 13,
+     "pos": [
+      18,
+      0
+     ],
+     "bundle": [
+      [
+       20,
+       2
+      ],
+      [
+       21,
+       2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "builds": [
+      {
+       "r": 52,
+       "t": [
+        20,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 54,
+       "t": [
+        21,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 56,
+       "t": [
+        22,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 57,
+     "built": 3,
+     "spent": 24,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 0,
+     "rounds": 8,
+     "stop_r": 57,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 56,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 973,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     4954182,
+     [
+      14,
+      5
+     ],
+     "spike_old_or_none",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 4954182,
+    "h": [
+     14,
+     5
+    ],
+    "r0": 45,
+    "W": 13,
+    "k": 1,
+    "why": "spike",
+    "note": "tile",
+    "code": "spike_old_or_none",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 47,
+    "detail": {
+     "new_spikes": [],
+     "old_spikes_at_r0m1": []
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 2,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      46,
+      85
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 57
+    },
+    "reaction_cf_40": {
+     "window": [
+      46,
+      85
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 57
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 185,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 4954182,
+     "h": [
+      14,
+      5
+     ],
+     "r0": 45,
+     "k": 1,
+     "walk": 4,
+     "W": 13,
+     "pos": [
+      12,
+      6
+     ],
+     "bundle": [
+      [
+       16,
+       5
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "tile",
+     "stop": 47,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 2,
+     "stop_r": 47,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_old_or_none",
+     "detail": {
+      "new_spikes": [],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 321611706,
+     "h": [
+      22,
+      1
+     ],
+     "r0": 49,
+     "k": 3,
+     "walk": 2,
+     "W": 13,
+     "pos": [
+      18,
+      0
+     ],
+     "bundle": [
+      [
+       20,
+       2
+      ],
+      [
+       21,
+       2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "builds": [
+      {
+       "r": 52,
+       "t": [
+        20,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 54,
+       "t": [
+        21,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 56,
+       "t": [
+        22,
+        2
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 57,
+     "built": 3,
+     "spent": 24,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 0,
+     "rounds": 8,
+     "stop_r": 57,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 56,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 973,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 2,
+   "first_act_ties": [
+    [
+     4954182,
+     [
+      14,
+      5
+     ],
+     "spike_old_or_none",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 4954182,
+    "h": [
+     14,
+     5
+    ],
+    "r0": 45,
+    "W": 13,
+    "k": 1,
+    "why": "spike",
+    "note": "tile",
+    "code": "spike_old_or_none",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 47,
+    "detail": {
+     "new_spikes": [],
+     "old_spikes_at_r0m1": []
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 2,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      46,
+      85
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 57
+    },
+    "reaction_cf_40": {
+     "window": [
+      46,
+      85
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 57
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_2",
+  "team": "Erebus",
+  "map": "oresund",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "seat": "A",
+  "r_div_nop1": 577,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 577,
+   "react_from": 576,
+   "arm_react_replay": "react_pkg1log_576.replay26",
+   "cf_react_replay": "react_nop1log_576.replay26",
+   "r_part": 577,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 738,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 576",
+  "server_view": {
+   "rounds": 738,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 767061673,
+     "h": [
+      7,
+      8
+     ],
+     "r0": 578,
+     "k": 4,
+     "walk": 4,
+     "W": 16,
+     "pos": [
+      1,
+      10
+     ],
+     "bundle": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       8
+      ]
+     ],
+     "builds": [],
+     "why": "h-dead",
+     "note": "",
+     "stop": 582,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 582,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": 579,
+     "code": "h_dead_truth",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     767061673,
+     [
+      7,
+      8
+     ],
+     "h_dead_truth",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 767061673,
+    "h": [
+     7,
+     8
+    ],
+    "r0": 578,
+    "W": 16,
+    "k": 4,
+    "why": "h-dead",
+    "note": "",
+    "code": "h_dead_truth",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 582,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 4,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      578,
+      617
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 617,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      578,
+      617
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 617,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 738,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 767061673,
+     "h": [
+      7,
+      8
+     ],
+     "r0": 578,
+     "k": 4,
+     "walk": 4,
+     "W": 16,
+     "pos": [
+      1,
+      10
+     ],
+     "bundle": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       8
+      ]
+     ],
+     "builds": [],
+     "why": "h-dead",
+     "note": "",
+     "stop": 582,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 582,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": 579,
+     "code": "h_dead_truth",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     767061673,
+     [
+      7,
+      8
+     ],
+     "h_dead_truth",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 767061673,
+    "h": [
+     7,
+     8
+    ],
+    "r0": 578,
+    "W": 16,
+    "k": 4,
+    "why": "h-dead",
+    "note": "",
+    "code": "h_dead_truth",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 582,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 4,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      578,
+      617
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 617,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      578,
+      617
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 617,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "seat": "A",
+  "r_div_nop1": 91,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 91,
+   "react_from": 90,
+   "arm_react_replay": "react_pkg1log_90.replay26",
+   "cf_react_replay": "react_nop1log_90.replay26",
+   "r_part": 91,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 648,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 90",
+  "server_view": {
+   "rounds": 648,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 906189783,
+     "h": [
+      7,
+      15
+     ],
+     "r0": 91,
+     "k": 1,
+     "walk": 4,
+     "W": 13,
+     "pos": [
+      8,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       5
+      ]
+     ],
+     "builds": [
+      {
+       "r": 95,
+       "t": [
+        3,
+        5
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 97,
+       "t": [
+        3,
+        4
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "done",
+     "note": "",
+     "stop": 98,
+     "built": 2,
+     "spent": 14,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 98,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "outside_missing",
+     "detail": {
+      "old_path_len": 15,
+      "missing_at_stop": [
+       [
+        [
+         3,
+         6
+        ],
+        [
+         "spike",
+         "A"
+        ]
+       ]
+      ],
+      "n_missing": 1,
+      "path_snapshot": 65
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     906189783,
+     [
+      7,
+      15
+     ],
+     "outside_missing",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 906189783,
+    "h": [
+     7,
+     15
+    ],
+    "r0": 91,
+    "W": 13,
+    "k": 1,
+    "why": "done",
+    "note": "",
+    "code": "outside_missing",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 98,
+    "detail": {
+     "old_path_len": 15,
+     "missing_at_stop": [
+      [
+       [
+        3,
+        6
+       ],
+       [
+        "spike",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 1,
+     "path_snapshot": 65
+    },
+    "built": 2,
+    "spent": 14,
+    "rounds": 7,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      92,
+      131
+     ],
+     "spikes_same_line": 4,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 131,
+     "first_same_line_spike": 107
+    },
+    "reaction_cf_40": {
+     "window": [
+      92,
+      131
+     ],
+     "spikes_same_line": 4,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 131,
+     "first_same_line_spike": 107
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 648,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 906189783,
+     "h": [
+      7,
+      15
+     ],
+     "r0": 91,
+     "k": 1,
+     "walk": 4,
+     "W": 13,
+     "pos": [
+      8,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       5
+      ]
+     ],
+     "builds": [
+      {
+       "r": 95,
+       "t": [
+        3,
+        5
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 97,
+       "t": [
+        3,
+        4
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "done",
+     "note": "",
+     "stop": 98,
+     "built": 2,
+     "spent": 14,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 98,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "outside_missing",
+     "detail": {
+      "old_path_len": 15,
+      "missing_at_stop": [
+       [
+        [
+         3,
+         6
+        ],
+        [
+         "spike",
+         "A"
+        ]
+       ]
+      ],
+      "n_missing": 1,
+      "path_snapshot": 65
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     906189783,
+     [
+      7,
+      15
+     ],
+     "outside_missing",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 906189783,
+    "h": [
+     7,
+     15
+    ],
+    "r0": 91,
+    "W": 13,
+    "k": 1,
+    "why": "done",
+    "note": "",
+    "code": "outside_missing",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 98,
+    "detail": {
+     "old_path_len": 15,
+     "missing_at_stop": [
+      [
+       [
+        3,
+        6
+       ],
+       [
+        "spike",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 1,
+     "path_snapshot": 65
+    },
+    "built": 2,
+    "spent": 14,
+    "rounds": 7,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      92,
+      131
+     ],
+     "spikes_same_line": 4,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 131,
+     "first_same_line_spike": 107
+    },
+    "reaction_cf_40": {
+     "window": [
+      92,
+      131
+     ],
+     "spikes_same_line": 4,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 131,
+     "first_same_line_spike": 107
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "seat": "A",
+  "r_div_nop1": 73,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 73,
+   "react_from": 72,
+   "arm_react_replay": "react_pkg1log_72.replay26",
+   "cf_react_replay": "react_nop1log_72.replay26",
+   "r_part": 73,
+   "arm_react_vs_server_first_div": 115,
+   "rounds": {
+    "arm": 561,
+    "cf": 374
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 72",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 999862287,
+     "h": [
+      9,
+      15
+     ],
+     "r0": 74,
+     "k": 2,
+     "walk": 2,
+     "W": 12,
+     "pos": [
+      5,
+      14
+     ],
+     "bundle": [
+      [
+       7,
+       14
+      ],
+      [
+       8,
+       14
+      ]
+     ],
+     "builds": [
+      {
+       "r": 75,
+       "t": [
+        7,
+        14
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 77,
+       "t": [
+        8,
+        14
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 78,
+     "built": 2,
+     "spent": 12,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 78,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 77,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 374,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     999862287,
+     [
+      9,
+      15
+     ],
+     "reconnected_stays",
+     77
+    ]
+   ],
+   "first_act_info": {
+    "u": 999862287,
+    "h": [
+     9,
+     15
+    ],
+    "r0": 74,
+    "W": 12,
+    "k": 2,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 77,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 374,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 78,
+    "detail": null,
+    "built": 2,
+    "spent": 12,
+    "rounds": 4,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 95,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 95,
+      "r_div_plus_40": 113,
+      "last": 999
+     },
+     "held_consecutive": 9,
+     "held_any": 9,
+     "delivered_ti": 22.5,
+     "spent_ti": 12,
+     "act_rounds": 4,
+     "builder_delay_ti": 10.0,
+     "cost_ti": 22.0,
+     "cost_gt_delivered": false
+    },
+    "reaction_arm_40": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": 81
+    },
+    "reaction_cf_40": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 561,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 999862287,
+     "h": [
+      9,
+      15
+     ],
+     "r0": 74,
+     "k": 2,
+     "walk": 2,
+     "W": 12,
+     "pos": [
+      5,
+      14
+     ],
+     "bundle": [
+      [
+       7,
+       14
+      ],
+      [
+       8,
+       14
+      ]
+     ],
+     "builds": [
+      {
+       "r": 75,
+       "t": [
+        7,
+        14
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 77,
+       "t": [
+        8,
+        14
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 78,
+     "built": 2,
+     "spent": 12,
+     "tiw": 0,
+     "moves": 2,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 78,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 77,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 374,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     999862287,
+     [
+      9,
+      15
+     ],
+     "reconnected_stays",
+     77
+    ]
+   ],
+   "first_act_info": {
+    "u": 999862287,
+    "h": [
+     9,
+     15
+    ],
+    "r0": 74,
+    "W": 12,
+    "k": 2,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 77,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 374,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 78,
+    "detail": null,
+    "built": 2,
+    "spent": 12,
+    "rounds": 4,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 95,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 95,
+      "r_div_plus_40": 113,
+      "last": 560
+     },
+     "held_consecutive": 9,
+     "held_any": 9,
+     "delivered_ti": 22.5,
+     "spent_ti": 12,
+     "act_rounds": 4,
+     "builder_delay_ti": 10.0,
+     "cost_ti": 22.0,
+     "cost_gt_delivered": false
+    },
+    "reaction_arm_40": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": 81
+    },
+    "reaction_cf_40": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 2,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_7",
+  "team": "Erebus",
+  "map": "heimaey",
+  "seat": "A",
+  "r_div_nop1": 277,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 277,
+   "react_from": 276,
+   "arm_react_replay": "react_pkg1log_276.replay26",
+   "cf_react_replay": "react_nop1log_276.replay26",
+   "r_part": 277,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 281,
+    "cf": 281
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 276",
+  "server_view": {
+   "rounds": 281,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 709019217,
+     "h": [
+      0,
+      10
+     ],
+     "r0": 277,
+     "k": 2,
+     "walk": 18,
+     "W": 28,
+     "pos": [
+      0,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       8
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "builds": [],
+     "why": "gameover",
+     "note": "",
+     "stop": null,
+     "built": 0,
+     "spent": 0,
+     "rounds": 3,
+     "stop_r": 280,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": false,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "gameover",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     709019217,
+     [
+      0,
+      10
+     ],
+     "gameover",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 709019217,
+    "h": [
+     0,
+     10
+    ],
+    "r0": 277,
+    "W": 28,
+    "k": 2,
+    "why": "gameover",
+    "note": "",
+    "code": "gameover",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 280,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 3,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      278,
+      280
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 0,
+     "last_enemy_builder_round_le5": null,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      278,
+      280
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 0,
+     "last_enemy_builder_round_le5": null,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 281,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 709019217,
+     "h": [
+      0,
+      10
+     ],
+     "r0": 277,
+     "k": 2,
+     "walk": 18,
+     "W": 28,
+     "pos": [
+      0,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       8
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "builds": [],
+     "why": "gameover",
+     "note": "",
+     "stop": null,
+     "built": 0,
+     "spent": 0,
+     "rounds": 3,
+     "stop_r": 280,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": false,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "gameover",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     709019217,
+     [
+      0,
+      10
+     ],
+     "gameover",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 709019217,
+    "h": [
+     0,
+     10
+    ],
+    "r0": 277,
+    "W": 28,
+    "k": 2,
+    "why": "gameover",
+    "note": "",
+    "code": "gameover",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 280,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 3,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      278,
+      280
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 0,
+     "last_enemy_builder_round_le5": null,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      278,
+      280
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 0,
+     "last_enemy_builder_round_le5": null,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_1",
+  "team": "Torsko",
+  "map": "senja",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_2",
+  "team": "Torsko",
+  "map": "oresund",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_3",
+  "team": "Torsko",
+  "map": "fano",
+  "seat": "B",
+  "r_div_nop1": 76,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 76,
+   "react_from": 75,
+   "arm_react_replay": "react_pkg1log_75.replay26",
+   "cf_react_replay": "react_nop1log_75.replay26",
+   "r_part": 76,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 1000,
+    "cf": 339
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 75",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 246221967,
+     "h": [
+      8,
+      8
+     ],
+     "r0": 76,
+     "k": 4,
+     "walk": 1,
+     "W": 13,
+     "pos": [
+      11,
+      9
+     ],
+     "bundle": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       9,
+       11
+      ]
+     ],
+     "builds": [],
+     "why": "late",
+     "note": "",
+     "stop": 90,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 0,
+     "waits": 14,
+     "rounds": 14,
+     "stop_r": 90,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": 106,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": 104,
+     "h_death_in_act": null,
+     "code": "late",
+     "detail": {
+      "W": 13,
+      "rounds": 14
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 600458376,
+     "h": [
+      11,
+      5
+     ],
+     "r0": 91,
+     "k": 3,
+     "walk": 1,
+     "W": 12,
+     "pos": [
+      9,
+      9
+     ],
+     "bundle": [
+      [
+       11,
+       6
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "builds": [],
+     "why": "deliv",
+     "note": "",
+     "stop": 102,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 1,
+     "rounds": 11,
+     "stop_r": 102,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 6,
+     "r_c": 101,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 339,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 101,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 600458376,
+     "h": [
+      8,
+      8
+     ],
+     "r0": 103,
+     "k": 3,
+     "walk": 0,
+     "W": 11,
+     "pos": [
+      9,
+      9
+     ],
+     "bundle": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "builds": [
+      {
+       "r": 103,
+       "t": [
+        8,
+        9
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 104,
+       "t": [
+        9,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 106,
+       "t": [
+        9,
+        9
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 107,
+     "built": 3,
+     "spent": 23,
+     "tiw": 0,
+     "moves": 1,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 107,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 106,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 339,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 104,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 246221967,
+     "h": [
+      11,
+      5
+     ],
+     "r0": 106,
+     "k": 1,
+     "walk": 8,
+     "W": 17,
+     "pos": [
+      6,
+      8
+     ],
+     "bundle": [
+      [
+       11,
+       6
+      ]
+     ],
+     "builds": [],
+     "why": "deliv",
+     "note": "",
+     "stop": 109,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 3,
+     "waits": 0,
+     "rounds": 3,
+     "stop_r": 109,
+     "conn_before_r0m1": true,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "deliv_connected",
+     "detail": {
+      "conn_at_stop": true,
+      "alive_at_stop": true,
+      "conn_before_r0m1": true
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 4,
+   "first_act_ties": [
+    [
+     246221967,
+     [
+      8,
+      8
+     ],
+     "late",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 246221967,
+    "h": [
+     8,
+     8
+    ],
+    "r0": 76,
+    "W": 13,
+    "k": 4,
+    "why": "late",
+    "note": "",
+    "code": "late",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 90,
+    "detail": {
+     "W": 13,
+     "rounds": 14
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 14,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": 104,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      77,
+      116
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 4,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 116,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      77,
+      116
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 4,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 116,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 246221967,
+     "h": [
+      8,
+      8
+     ],
+     "r0": 76,
+     "k": 4,
+     "walk": 1,
+     "W": 13,
+     "pos": [
+      11,
+      9
+     ],
+     "bundle": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       9,
+       11
+      ]
+     ],
+     "builds": [],
+     "why": "late",
+     "note": "",
+     "stop": 90,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 0,
+     "waits": 14,
+     "rounds": 14,
+     "stop_r": 90,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": 106,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": 104,
+     "h_death_in_act": null,
+     "code": "late",
+     "detail": {
+      "W": 13,
+      "rounds": 14
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 600458376,
+     "h": [
+      11,
+      5
+     ],
+     "r0": 91,
+     "k": 3,
+     "walk": 1,
+     "W": 12,
+     "pos": [
+      9,
+      9
+     ],
+     "bundle": [
+      [
+       11,
+       6
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       11,
+       8
+      ]
+     ],
+     "builds": [],
+     "why": "deliv",
+     "note": "",
+     "stop": 102,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 4,
+     "waits": 1,
+     "rounds": 11,
+     "stop_r": 102,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 6,
+     "r_c": 101,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 339,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 101,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 600458376,
+     "h": [
+      8,
+      8
+     ],
+     "r0": 103,
+     "k": 3,
+     "walk": 0,
+     "W": 11,
+     "pos": [
+      9,
+      9
+     ],
+     "bundle": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "builds": [
+      {
+       "r": 103,
+       "t": [
+        8,
+        9
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 104,
+       "t": [
+        9,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 106,
+       "t": [
+        9,
+        9
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 107,
+     "built": 3,
+     "spent": 23,
+     "tiw": 0,
+     "moves": 1,
+     "waits": 0,
+     "rounds": 4,
+     "stop_r": 107,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 106,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": true,
+      "rounds_cf": 339,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 104,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    },
+    {
+     "u": 246221967,
+     "h": [
+      11,
+      5
+     ],
+     "r0": 106,
+     "k": 1,
+     "walk": 8,
+     "W": 17,
+     "pos": [
+      6,
+      8
+     ],
+     "bundle": [
+      [
+       11,
+       6
+      ]
+     ],
+     "builds": [],
+     "why": "deliv",
+     "note": "",
+     "stop": 109,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 3,
+     "waits": 0,
+     "rounds": 3,
+     "stop_r": 109,
+     "conn_before_r0m1": true,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "deliv_connected",
+     "detail": {
+      "conn_at_stop": true,
+      "alive_at_stop": true,
+      "conn_before_r0m1": true
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 4,
+   "first_act_ties": [
+    [
+     246221967,
+     [
+      8,
+      8
+     ],
+     "late",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 246221967,
+    "h": [
+     8,
+     8
+    ],
+    "r0": 76,
+    "W": 13,
+    "k": 4,
+    "why": "late",
+    "note": "",
+    "code": "late",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 90,
+    "detail": {
+     "W": 13,
+     "rounds": 14
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 14,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": 104,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      77,
+      116
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 4,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 116,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      77,
+      116
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 4,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 116,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_4",
+  "team": "Torsko",
+  "map": "dovre",
+  "seat": "B",
+  "r_div_nop1": 145,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 145,
+   "react_from": 144,
+   "arm_react_replay": "react_pkg1log_144.replay26",
+   "cf_react_replay": "react_nop1log_144.replay26",
+   "r_part": 145,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 144",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 42538526,
+     "h": [
+      19,
+      19
+     ],
+     "r0": 145,
+     "k": 7,
+     "walk": 2,
+     "W": 17,
+     "pos": [
+      15,
+      20
+     ],
+     "bundle": [
+      [
+       17,
+       18
+      ],
+      [
+       18,
+       18
+      ],
+      [
+       19,
+       18
+      ],
+      [
+       17,
+       19
+      ],
+      [
+       17,
+       20
+      ],
+      [
+       20,
+       21
+      ],
+      [
+       21,
+       21
+      ]
+     ],
+     "builds": [
+      {
+       "r": 147,
+       "t": [
+        17,
+        19
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 149,
+       "t": [
+        17,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 151,
+       "t": [
+        18,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 153,
+       "t": [
+        19,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 161,
+       "t": [
+        21,
+        21
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 165,
+       "t": [
+        20,
+        21
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "occupied",
+     "note": "22,21",
+     "stop": 166,
+     "built": 6,
+     "spent": 48,
+     "tiw": 0,
+     "moves": 9,
+     "waits": 0,
+     "rounds": 21,
+     "stop_r": 166,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 6,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "occupied_other",
+     "detail": {
+      "remaining_occupied": [],
+      "remaining": 1
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     42538526,
+     [
+      19,
+      19
+     ],
+     "occupied_other",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 42538526,
+    "h": [
+     19,
+     19
+    ],
+    "r0": 145,
+    "W": 17,
+    "k": 7,
+    "why": "occupied",
+    "note": "22,21",
+    "code": "occupied_other",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 166,
+    "detail": {
+     "remaining_occupied": [],
+     "remaining": 1
+    },
+    "built": 6,
+    "spent": 48,
+    "rounds": 21,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      146,
+      185
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 175,
+     "first_same_line_spike": 155
+    },
+    "reaction_cf_40": {
+     "window": [
+      146,
+      185
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 175,
+     "first_same_line_spike": 155
+    }
+   },
+   "builds": 6,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 42538526,
+     "h": [
+      19,
+      19
+     ],
+     "r0": 145,
+     "k": 7,
+     "walk": 2,
+     "W": 17,
+     "pos": [
+      15,
+      20
+     ],
+     "bundle": [
+      [
+       17,
+       18
+      ],
+      [
+       18,
+       18
+      ],
+      [
+       19,
+       18
+      ],
+      [
+       17,
+       19
+      ],
+      [
+       17,
+       20
+      ],
+      [
+       20,
+       21
+      ],
+      [
+       21,
+       21
+      ]
+     ],
+     "builds": [
+      {
+       "r": 147,
+       "t": [
+        17,
+        19
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 149,
+       "t": [
+        17,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 151,
+       "t": [
+        18,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 153,
+       "t": [
+        19,
+        18
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 161,
+       "t": [
+        21,
+        21
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 165,
+       "t": [
+        20,
+        21
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "occupied",
+     "note": "22,21",
+     "stop": 166,
+     "built": 6,
+     "spent": 48,
+     "tiw": 0,
+     "moves": 9,
+     "waits": 0,
+     "rounds": 21,
+     "stop_r": 166,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 6,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "occupied_other",
+     "detail": {
+      "remaining_occupied": [],
+      "remaining": 1
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     42538526,
+     [
+      19,
+      19
+     ],
+     "occupied_other",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 42538526,
+    "h": [
+     19,
+     19
+    ],
+    "r0": 145,
+    "W": 17,
+    "k": 7,
+    "why": "occupied",
+    "note": "22,21",
+    "code": "occupied_other",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 166,
+    "detail": {
+     "remaining_occupied": [],
+     "remaining": 1
+    },
+    "built": 6,
+    "spent": 48,
+    "rounds": 21,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      146,
+      185
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 175,
+     "first_same_line_spike": 155
+    },
+    "reaction_cf_40": {
+     "window": [
+      146,
+      185
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 175,
+     "first_same_line_spike": 155
+    }
+   },
+   "builds": 6,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_5",
+  "team": "Torsko",
+  "map": "hallands",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_6",
+  "team": "Torsko",
+  "map": "tjorn",
+  "seat": "B",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_7",
+  "team": "Torsko",
+  "map": "heimaey",
+  "seat": "B",
+  "r_div_nop1": 75,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 75,
+   "react_from": 74,
+   "arm_react_replay": "react_pkg1log_74.replay26",
+   "cf_react_replay": "react_nop1log_74.replay26",
+   "r_part": 75,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 169,
+    "cf": 181
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 74",
+  "server_view": {
+   "rounds": 169,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 318993557,
+     "h": [
+      23,
+      1
+     ],
+     "r0": 76,
+     "k": 3,
+     "walk": 2,
+     "W": 13,
+     "pos": [
+      20,
+      10
+     ],
+     "bundle": [
+      [
+       22,
+       10
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 77,
+       "t": [
+        22,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 98,
+       "t": [
+        23,
+        7
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 100,
+       "t": [
+        23,
+        8
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 102,
+       "t": [
+        23,
+        9
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 114,
+       "t": [
+        22,
+        10
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 116,
+       "t": [
+        22,
+        11
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "late",
+     "note": "",
+     "stop": 118,
+     "built": 6,
+     "spent": 53,
+     "tiw": 0,
+     "moves": 7,
+     "waits": 1,
+     "rounds": 42,
+     "stop_r": 118,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 28,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "late",
+     "detail": {
+      "W": 13,
+      "rounds": 42
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 656720375,
+     "h": [
+      22,
+      2
+     ],
+     "r0": 77,
+     "k": 3,
+     "walk": 4,
+     "W": 15,
+     "pos": [
+      18,
+      12
+     ],
+     "bundle": [
+      [
+       22,
+       10
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 80,
+       "t": [
+        22,
+        12
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 119,
+     "built": 1,
+     "spent": 8,
+     "tiw": 0,
+     "moves": 14,
+     "waits": 1,
+     "rounds": 42,
+     "stop_r": 119,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 26,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "deliv_misfire",
+     "detail": {
+      "conn_at_stop": false,
+      "alive_at_stop": true,
+      "conn_before_r0m1": false
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 318993557,
+     "h": [
+      22,
+      2
+     ],
+     "r0": 124,
+     "k": 1,
+     "walk": 1,
+     "W": 10,
+     "pos": [
+      20,
+      12
+     ],
+     "bundle": [
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 125,
+       "t": [
+        22,
+        12
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 126,
+     "built": 1,
+     "spent": 9,
+     "tiw": 0,
+     "moves": 1,
+     "waits": 0,
+     "rounds": 2,
+     "stop_r": 126,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 125,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 181,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 3,
+   "first_act_ties": [
+    [
+     318993557,
+     [
+      23,
+      1
+     ],
+     "late",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 318993557,
+    "h": [
+     23,
+     1
+    ],
+    "r0": 76,
+    "W": 13,
+    "k": 3,
+    "why": "late",
+    "note": "",
+    "code": "late",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 118,
+    "detail": {
+     "W": 13,
+     "rounds": 42
+    },
+    "built": 6,
+    "spent": 53,
+    "rounds": 42,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 9,
+     "last_enemy_builder_round_le5": 102,
+     "first_same_line_spike": 83
+    },
+    "reaction_cf_40": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 11,
+     "last_enemy_builder_round_le5": 104,
+     "first_same_line_spike": 83
+    }
+   },
+   "builds": 8,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 169,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 318993557,
+     "h": [
+      23,
+      1
+     ],
+     "r0": 76,
+     "k": 3,
+     "walk": 2,
+     "W": 13,
+     "pos": [
+      20,
+      10
+     ],
+     "bundle": [
+      [
+       22,
+       10
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 77,
+       "t": [
+        22,
+        10
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 98,
+       "t": [
+        23,
+        7
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 100,
+       "t": [
+        23,
+        8
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 102,
+       "t": [
+        23,
+        9
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 114,
+       "t": [
+        22,
+        10
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 116,
+       "t": [
+        22,
+        11
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "late",
+     "note": "",
+     "stop": 118,
+     "built": 6,
+     "spent": 53,
+     "tiw": 0,
+     "moves": 7,
+     "waits": 1,
+     "rounds": 42,
+     "stop_r": 118,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 28,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "late",
+     "detail": {
+      "W": 13,
+      "rounds": 42
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 656720375,
+     "h": [
+      22,
+      2
+     ],
+     "r0": 77,
+     "k": 3,
+     "walk": 4,
+     "W": 15,
+     "pos": [
+      18,
+      12
+     ],
+     "bundle": [
+      [
+       22,
+       10
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 80,
+       "t": [
+        22,
+        12
+       ],
+       "cost": 8,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 119,
+     "built": 1,
+     "spent": 8,
+     "tiw": 0,
+     "moves": 14,
+     "waits": 1,
+     "rounds": 42,
+     "stop_r": 119,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 26,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "deliv_misfire",
+     "detail": {
+      "conn_at_stop": false,
+      "alive_at_stop": true,
+      "conn_before_r0m1": false
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    },
+    {
+     "u": 318993557,
+     "h": [
+      22,
+      2
+     ],
+     "r0": 124,
+     "k": 1,
+     "walk": 1,
+     "W": 10,
+     "pos": [
+      20,
+      12
+     ],
+     "bundle": [
+      [
+       22,
+       12
+      ]
+     ],
+     "builds": [
+      {
+       "r": 125,
+       "t": [
+        22,
+        12
+       ],
+       "cost": 9,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 126,
+     "built": 1,
+     "spent": 9,
+     "tiw": 0,
+     "moves": 1,
+     "waits": 0,
+     "rounds": 2,
+     "stop_r": 126,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 125,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 181,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 3,
+   "first_act_ties": [
+    [
+     318993557,
+     [
+      23,
+      1
+     ],
+     "late",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 318993557,
+    "h": [
+     23,
+     1
+    ],
+    "r0": 76,
+    "W": 13,
+    "k": 3,
+    "why": "late",
+    "note": "",
+    "code": "late",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 118,
+    "detail": {
+     "W": 13,
+     "rounds": 42
+    },
+    "built": 6,
+    "spent": 53,
+    "rounds": 42,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 9,
+     "last_enemy_builder_round_le5": 102,
+     "first_same_line_spike": 83
+    },
+    "reaction_cf_40": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 11,
+     "last_enemy_builder_round_le5": 104,
+     "first_same_line_spike": 83
+    }
+   },
+   "builds": 8,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_1",
+  "team": "Cookie SE",
+  "map": "senja",
+  "seat": "A",
+  "r_div_nop1": 68,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 68,
+   "react_from": 67,
+   "arm_react_replay": "react_pkg1log_67.replay26",
+   "cf_react_replay": "react_nop1log_67.replay26",
+   "r_part": 68,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 309,
+    "cf": 388
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 67",
+  "server_view": {
+   "rounds": 309,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 199980199,
+     "h": [
+      14,
+      5
+     ],
+     "r0": 68,
+     "k": 3,
+     "walk": 7,
+     "W": 18,
+     "pos": [
+      20,
+      5
+     ],
+     "bundle": [
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       17,
+       4
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "h",
+     "stop": 75,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 6,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 75,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 1,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_new",
+     "detail": {
+      "new_spikes": [
+       [
+        74,
+        [
+         15,
+         5
+        ]
+       ]
+      ],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     199980199,
+     [
+      14,
+      5
+     ],
+     "spike_new",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 199980199,
+    "h": [
+     14,
+     5
+    ],
+    "r0": 68,
+    "W": 18,
+    "k": 3,
+    "why": "spike",
+    "note": "h",
+    "code": "spike_new",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 75,
+    "detail": {
+     "new_spikes": [
+      [
+       74,
+       [
+        15,
+        5
+       ]
+      ]
+     ],
+     "old_spikes_at_r0m1": []
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 7,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      69,
+      108
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 17,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 74
+    },
+    "reaction_cf_40": {
+     "window": [
+      69,
+      108
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 19,
+     "last_enemy_builder_round_le5": 87,
+     "first_same_line_spike": 74
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 309,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 199980199,
+     "h": [
+      14,
+      5
+     ],
+     "r0": 68,
+     "k": 3,
+     "walk": 7,
+     "W": 18,
+     "pos": [
+      20,
+      5
+     ],
+     "bundle": [
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       17,
+       4
+      ]
+     ],
+     "builds": [],
+     "why": "spike",
+     "note": "h",
+     "stop": 75,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 6,
+     "waits": 0,
+     "rounds": 7,
+     "stop_r": 75,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 1,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "spike_new",
+     "detail": {
+      "new_spikes": [
+       [
+        74,
+        [
+         15,
+         5
+        ]
+       ]
+      ],
+      "old_spikes_at_r0m1": []
+     },
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     199980199,
+     [
+      14,
+      5
+     ],
+     "spike_new",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 199980199,
+    "h": [
+     14,
+     5
+    ],
+    "r0": 68,
+    "W": 18,
+    "k": 3,
+    "why": "spike",
+    "note": "h",
+    "code": "spike_new",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 75,
+    "detail": {
+     "new_spikes": [
+      [
+       74,
+       [
+        15,
+        5
+       ]
+      ]
+     ],
+     "old_spikes_at_r0m1": []
+    },
+    "built": 0,
+    "spent": 0,
+    "rounds": 7,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      69,
+      108
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 17,
+     "last_enemy_builder_round_le5": 85,
+     "first_same_line_spike": 74
+    },
+    "reaction_cf_40": {
+     "window": [
+      69,
+      108
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 19,
+     "last_enemy_builder_round_le5": 87,
+     "first_same_line_spike": 74
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_2",
+  "team": "Cookie SE",
+  "map": "oresund",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_3",
+  "team": "Cookie SE",
+  "map": "fano",
+  "seat": "A",
+  "r_div_nop1": 222,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 222,
+   "react_from": 221,
+   "arm_react_replay": "react_pkg1log_221.replay26",
+   "cf_react_replay": "react_nop1log_221.replay26",
+   "r_part": 222,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 221",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 457569950,
+     "h": [
+      1,
+      8
+     ],
+     "r0": 222,
+     "k": 2,
+     "walk": 8,
+     "W": 18,
+     "pos": [
+      5,
+      3
+     ],
+     "bundle": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "builds": [],
+     "why": "h-dead",
+     "note": "hgone",
+     "stop": 252,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 2,
+     "rounds": 30,
+     "stop_r": 252,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 24,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": 251,
+     "code": "h_dead_truth",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     457569950,
+     [
+      1,
+      8
+     ],
+     "h_dead_truth",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 457569950,
+    "h": [
+     1,
+     8
+    ],
+    "r0": 222,
+    "W": 18,
+    "k": 2,
+    "why": "h-dead",
+    "note": "hgone",
+    "code": "h_dead_truth",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 252,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 30,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      223,
+      262
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 262,
+     "first_same_line_spike": 242
+    },
+    "reaction_cf_40": {
+     "window": [
+      223,
+      262
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 262,
+     "first_same_line_spike": 242
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 457569950,
+     "h": [
+      1,
+      8
+     ],
+     "r0": 222,
+     "k": 2,
+     "walk": 8,
+     "W": 18,
+     "pos": [
+      5,
+      3
+     ],
+     "bundle": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "builds": [],
+     "why": "h-dead",
+     "note": "hgone",
+     "stop": 252,
+     "built": 0,
+     "spent": 0,
+     "tiw": 0,
+     "moves": 5,
+     "waits": 2,
+     "rounds": 30,
+     "stop_r": 252,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 24,
+     "r_c": null,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": false,
+     "cf": null,
+     "cf_relink_40": null,
+     "h_death_in_act": 251,
+     "code": "h_dead_truth",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     457569950,
+     [
+      1,
+      8
+     ],
+     "h_dead_truth",
+     null
+    ]
+   ],
+   "first_act_info": {
+    "u": 457569950,
+    "h": [
+     1,
+     8
+    ],
+    "r0": 222,
+    "W": 18,
+    "k": 2,
+    "why": "h-dead",
+    "note": "hgone",
+    "code": "h_dead_truth",
+    "r_c": null,
+    "stay": false,
+    "cf": null,
+    "stop_r": 252,
+    "detail": null,
+    "built": 0,
+    "spent": 0,
+    "rounds": 30,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "reaction_arm_40": {
+     "window": [
+      223,
+      262
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 262,
+     "first_same_line_spike": 242
+    },
+    "reaction_cf_40": {
+     "window": [
+      223,
+      262
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 262,
+     "first_same_line_spike": 242
+    }
+   },
+   "builds": 0,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_4",
+  "team": "Cookie SE",
+  "map": "dovre",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_5",
+  "team": "Cookie SE",
+  "map": "hallands",
+  "seat": "A",
+  "r_div_nop1": 217,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 217,
+   "react_from": 216,
+   "arm_react_replay": "react_pkg1log_216.replay26",
+   "cf_react_replay": "react_nop1log_216.replay26",
+   "r_part": 217,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 216",
+  "server_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 595778889,
+     "h": [
+      9,
+      5
+     ],
+     "r0": 218,
+     "k": 3,
+     "walk": 9,
+     "W": 20,
+     "pos": [
+      1,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "builds": [
+      {
+       "r": 228,
+       "t": [
+        3,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 247,
+       "t": [
+        5,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 250,
+       "t": [
+        4,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 251,
+     "built": 3,
+     "spent": 33,
+     "tiw": 0,
+     "moves": 11,
+     "waits": 1,
+     "rounds": 33,
+     "stop_r": 251,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 18,
+     "r_c": 250,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 252,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     595778889,
+     [
+      9,
+      5
+     ],
+     "reconnected_stays",
+     250
+    ]
+   ],
+   "first_act_info": {
+    "u": 595778889,
+    "h": [
+     9,
+     5
+    ],
+    "r0": 218,
+    "W": 20,
+    "k": 3,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 250,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 251,
+    "detail": null,
+    "built": 3,
+    "spent": 33,
+    "rounds": 33,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": true,
+    "cf_relink_40": 252,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 252,
+     "horizon_parts": {
+      "cf_reconnect": 252,
+      "h_death": 314,
+      "r_div_plus_40": 257,
+      "last": 999
+     },
+     "held_consecutive": 3,
+     "held_any": 3,
+     "delivered_ti": 7.5,
+     "spent_ti": 33,
+     "act_rounds": 33,
+     "builder_delay_ti": 82.5,
+     "cost_ti": 115.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      218,
+      257
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 252,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      218,
+      257
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 252,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 1000,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 595778889,
+     "h": [
+      9,
+      5
+     ],
+     "r0": 218,
+     "k": 3,
+     "walk": 9,
+     "W": 20,
+     "pos": [
+      1,
+      5
+     ],
+     "bundle": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "builds": [
+      {
+       "r": 228,
+       "t": [
+        3,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 247,
+       "t": [
+        5,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 250,
+       "t": [
+        4,
+        2
+       ],
+       "cost": 11,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "",
+     "stop": 251,
+     "built": 3,
+     "spent": 33,
+     "tiw": 0,
+     "moves": 11,
+     "waits": 1,
+     "rounds": 33,
+     "stop_r": 251,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 18,
+     "r_c": 250,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": true,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": 252,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": false,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": true,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     595778889,
+     [
+      9,
+      5
+     ],
+     "reconnected_stays",
+     250
+    ]
+   ],
+   "first_act_info": {
+    "u": 595778889,
+    "h": [
+     9,
+     5
+    ],
+    "r0": 218,
+    "W": 20,
+    "k": 3,
+    "why": "deliv",
+    "note": "",
+    "code": "reconnected_stays",
+    "r_c": 250,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 251,
+    "detail": null,
+    "built": 3,
+    "spent": 33,
+    "rounds": 33,
+    "hit_cf_cut": false,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": true,
+    "cf_relink_40": 252,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 252,
+     "horizon_parts": {
+      "cf_reconnect": 252,
+      "h_death": 314,
+      "r_div_plus_40": 257,
+      "last": 999
+     },
+     "held_consecutive": 3,
+     "held_any": 3,
+     "delivered_ti": 7.5,
+     "spent_ti": 33,
+     "act_rounds": 33,
+     "builder_delay_ti": 82.5,
+     "cost_ti": 115.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      218,
+      257
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 252,
+     "first_same_line_spike": null
+    },
+    "reaction_cf_40": {
+     "window": [
+      218,
+      257
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 252,
+     "first_same_line_spike": null
+    }
+   },
+   "builds": 3,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_6",
+  "team": "Cookie SE",
+  "map": "tjorn",
+  "seat": "A",
+  "r_div_nop1": null,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "identity_ok": true,
+  "acts_server": 0
+ },
+ {
+  "gid": "d70f4ec0-e704-4516-9b38-bfe88c1fa9fe_game_7",
+  "team": "Cookie SE",
+  "map": "heimaey",
+  "seat": "A",
+  "r_div_nop1": 39,
+  "pair": {
+   "r_div_arm": null,
+   "r_div_cf": 39,
+   "react_from": 38,
+   "arm_react_replay": "react_pkg1log_38.replay26",
+   "cf_react_replay": "react_nop1log_38.replay26",
+   "r_part": 39,
+   "arm_react_vs_server_first_div": null,
+   "rounds": {
+    "arm": 366,
+    "cf": 1000
+   }
+  },
+  "identity_ok": true,
+  "cf_kind": "nop1log react from 38",
+  "server_view": {
+   "rounds": 366,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 350997701,
+     "h": [
+      9,
+      2
+     ],
+     "r0": 39,
+     "k": 4,
+     "walk": 4,
+     "W": 16,
+     "pos": [
+      10,
+      4
+     ],
+     "bundle": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "builds": [
+      {
+       "r": 43,
+       "t": [
+        7,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 45,
+       "t": [
+        6,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 47,
+       "t": [
+        5,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 49,
+       "t": [
+        5,
+        3
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 51,
+       "t": [
+        5,
+        4
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "bundle",
+     "stop": 52,
+     "built": 5,
+     "spent": 31,
+     "tiw": 0,
+     "moves": 8,
+     "waits": 0,
+     "rounds": 13,
+     "stop_r": 52,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 51,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     350997701,
+     [
+      9,
+      2
+     ],
+     "reconnected_stays",
+     51
+    ]
+   ],
+   "first_act_info": {
+    "u": 350997701,
+    "h": [
+     9,
+     2
+    ],
+    "r0": 39,
+    "W": 16,
+    "k": 4,
+    "why": "deliv",
+    "note": "bundle",
+    "code": "reconnected_stays",
+    "r_c": 51,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 52,
+    "detail": null,
+    "built": 5,
+    "spent": 31,
+    "rounds": 13,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 62,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 62,
+      "r_div_plus_40": 79,
+      "last": 365
+     },
+     "held_consecutive": 7,
+     "held_any": 7,
+     "delivered_ti": 17.5,
+     "spent_ti": 31,
+     "act_rounds": 13,
+     "builder_delay_ti": 32.5,
+     "cost_ti": 63.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      40,
+      79
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 79,
+     "first_same_line_spike": 53
+    },
+    "reaction_cf_40": {
+     "window": [
+      40,
+      79
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 79,
+     "first_same_line_spike": 53
+    }
+   },
+   "builds": 5,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  },
+  "samepuppet_view": {
+   "rounds": 366,
+   "cf_same_game": false,
+   "acts": [
+    {
+     "u": 350997701,
+     "h": [
+      9,
+      2
+     ],
+     "r0": 39,
+     "k": 4,
+     "walk": 4,
+     "W": 16,
+     "pos": [
+      10,
+      4
+     ],
+     "bundle": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "builds": [
+      {
+       "r": 43,
+       "t": [
+        7,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 45,
+       "t": [
+        6,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 47,
+       "t": [
+        5,
+        2
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 49,
+       "t": [
+        5,
+        3
+       ],
+       "cost": 6,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      },
+      {
+       "r": 51,
+       "t": [
+        5,
+        4
+       ],
+       "cost": 7,
+       "h_alive": true,
+       "spike_tile": false,
+       "spike_h": false,
+       "spike_new_at_r": false,
+       "occ": null,
+       "h_connected_r1": false
+      }
+     ],
+     "why": "deliv",
+     "note": "bundle",
+     "stop": 52,
+     "built": 5,
+     "spent": 31,
+     "tiw": 0,
+     "moves": 8,
+     "waits": 0,
+     "rounds": 13,
+     "stop_r": 52,
+     "conn_before_r0m1": false,
+     "h_alive_r0m1": true,
+     "paused_rounds": 0,
+     "r_c": 51,
+     "r_c_late40": null,
+     "concurrent_same_H": [],
+     "stay": true,
+     "cf": {
+      "alive_rc4": true,
+      "conn_rc4": false,
+      "conn_rc": false,
+      "rounds_cf": 1000,
+      "rc4_beyond_cf_end": false
+     },
+     "cf_relink_40": null,
+     "h_death_in_act": null,
+     "code": "reconnected_stays",
+     "detail": null,
+     "second_act_on_owned_H": false,
+     "hit_cf_cut": true,
+     "hit_cf_dead": false,
+     "not_distinguishable_cf_conn": false,
+     "cf_ends_early": false
+    }
+   ],
+   "n_acts": 1,
+   "first_act_ties": [
+    [
+     350997701,
+     [
+      9,
+      2
+     ],
+     "reconnected_stays",
+     51
+    ]
+   ],
+   "first_act_info": {
+    "u": 350997701,
+    "h": [
+     9,
+     2
+    ],
+    "r0": 39,
+    "W": 16,
+    "k": 4,
+    "why": "deliv",
+    "note": "bundle",
+    "code": "reconnected_stays",
+    "r_c": 51,
+    "stay": true,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 1000,
+     "rc4_beyond_cf_end": false
+    },
+    "stop_r": 52,
+    "detail": null,
+    "built": 5,
+    "spent": 31,
+    "rounds": 13,
+    "hit_cf_cut": true,
+    "hit_cf_dead": false,
+    "not_distinguishable_cf_conn": false,
+    "cf_relink_40": null,
+    "cf_ends_early": false,
+    "conn_before_r0m1": false,
+    "cost": {
+     "horizon": 62,
+     "horizon_parts": {
+      "cf_reconnect": null,
+      "h_death": 62,
+      "r_div_plus_40": 79,
+      "last": 365
+     },
+     "held_consecutive": 7,
+     "held_any": 7,
+     "delivered_ti": 17.5,
+     "spent_ti": 31,
+     "act_rounds": 13,
+     "builder_delay_ti": 32.5,
+     "cost_ti": 63.5,
+     "cost_gt_delivered": true
+    },
+    "reaction_arm_40": {
+     "window": [
+      40,
+      79
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 79,
+     "first_same_line_spike": 53
+    },
+    "reaction_cf_40": {
+     "window": [
+      40,
+      79
+     ],
+     "spikes_same_line": 3,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 79,
+     "first_same_line_spike": 53
+    }
+   },
+   "builds": 5,
+   "build_misfire": [],
+   "build_new_at_r_only": 0
+  }
+ }
+]

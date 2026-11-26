@@ -1,0 +1,86 @@
+{
+ "gid": "36de4c66-325d-4fbb-a950-02f8f550a1b7_game_1",
+ "team": "Erebus",
+ "map": "senja",
+ "seat": "A",
+ "seed": 1145127134,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 185
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 185
+    }
+   ],
+   "rounds": [
+    185,
+    185
+   ],
+   "cpu": {
+    "turns": 1306,
+    "p50": 217,
+    "p99": 692,
+    "max": 1081,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   185,
+   185
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": 45,
+  "nop5log": null
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": 45,
+   "react_from": 44,
+   "arm_react_replay": "react_pkg1log_44.replay26",
+   "cf_react_replay": "react_nop1log_44.replay26",
+   "r_part": 45,
+   "arm_react_vs_server_first_div": 156,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 185
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 973
+    }
+   },
+   "rounds": {
+    "arm": 185,
+    "cf": 973
+   }
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

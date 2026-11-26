@@ -1,0 +1,86 @@
+{
+ "gid": "2350c6e1-3d95-4d72-8d26-455352d776ad_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1307254055,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 581
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 581
+    }
+   ],
+   "rounds": [
+    581,
+    581
+   ],
+   "cpu": {
+    "turns": 2952,
+    "p50": 195,
+    "p99": 679,
+    "max": 1287,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   581,
+   581
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": 97
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": 97,
+   "react_from": 96,
+   "arm_react_replay": "react_pkg1log_96.replay26",
+   "cf_react_replay": "react_nop5log_96.replay26",
+   "r_part": 97,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 581
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 581,
+    "cf": 1000
+   }
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_1",
+ "team": "Torsko",
+ "map": "senja",
+ "seat": "B",
+ "seed": 407453707,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 131
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 131
+    }
+   ],
+   "rounds": [
+    131,
+    131
+   ],
+   "cpu": {
+    "turns": 801,
+    "p50": 183,
+    "p99": 737,
+    "max": 1678,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   131,
+   131
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": null
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

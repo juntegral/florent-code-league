@@ -1,0 +1,105 @@
+{
+ "gid": "91bcf95a-7af3-41cd-bf77-5dbd61addfeb_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "B",
+ "seed": 871234235,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 11159,
+    "p50": 21,
+    "p99": 422,
+    "max": 868,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": 76,
+  "nop5log": 124
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": 76,
+   "react_from": 75,
+   "arm_react_replay": "react_pkg1log_75.replay26",
+   "cf_react_replay": "react_nop1log_75.replay26",
+   "r_part": 76,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 339
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 339
+   }
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": 124,
+   "react_from": 123,
+   "arm_react_replay": "react_pkg1log_123.replay26",
+   "cf_react_replay": "react_nop5log_123.replay26",
+   "r_part": 124,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  }
+ }
+}

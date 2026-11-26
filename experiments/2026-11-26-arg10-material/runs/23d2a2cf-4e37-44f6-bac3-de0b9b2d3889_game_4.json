@@ -1,0 +1,86 @@
+{
+ "gid": "23d2a2cf-4e37-44f6-bac3-de0b9b2d3889_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1270781508,
+ "version": 26,
+ "identity_pkg1": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 374
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 374
+    }
+   ],
+   "rounds": [
+    374,
+    374
+   ],
+   "cpu": {
+    "turns": 2583,
+    "p50": 194,
+    "p99": 886,
+    "max": 1807,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg1log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg1": null,
+  "result_same": true,
+  "rounds": [
+   374,
+   374
+  ]
+ },
+ "r_div": {
+  "pkg1log": null,
+  "nop1log": null,
+  "nop5log": 97
+ },
+ "pairs": {
+  "nop1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nop5": {
+   "r_div_arm": null,
+   "r_div_cf": 97,
+   "react_from": 96,
+   "arm_react_replay": "react_pkg1log_96.replay26",
+   "cf_react_replay": "react_nop5log_96.replay26",
+   "r_part": 97,
+   "arm_react_vs_server_first_div": 248,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 374
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 374,
+    "cf": 1000
+   }
+  }
+ }
+}
