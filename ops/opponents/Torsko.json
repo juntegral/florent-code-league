@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-26T06:26:15Z",
+ "last_updated": "2026-11-26T12:25:53Z",
  "team_id": "bd5df261-fb0e-476e-920a-96ef88f7d441",
  "team_name": "Torsko",
  "versions": {
@@ -6383,6 +6383,7 @@
     "0d0bb041-c0f8-487c-ba0e-1ef73b77c2f1",
     "11265c5a-57cc-4256-ad04-2dd5dacb8ba8",
     "15f830e6-caa2-4564-aeeb-fd7709f7ec44",
+    "1bdb4b05-2b82-4f6b-b44f-a4331d208293",
     "24e31a69-7ed5-4b3a-a132-a24680f6f7a4",
     "4469105f-b366-4371-9aef-08dd9555c698",
     "45f28b3b-4041-46f7-bac5-55181f6c5162",
@@ -6410,8 +6411,10 @@
     "b8d9d7a9-e803-45e9-b7cf-87e87d47f688",
     "c08e8b34-22de-4e6a-b0fe-ac8f2ff4f838",
     "d0e914a9-7542-4faf-af9c-bb030d4910fb",
+    "d447a585-acf7-4ca2-a42b-bf61cd3b34c3",
     "d6005722-16d6-48c3-81b2-7e3885cf9365",
     "d710435a-5acf-4632-9bd2-8d6bed131ae1",
+    "e54891ce-cc21-4521-b045-b6685fccb126",
     "fe6fb132-c483-4870-9d42-623a6a882a28",
     "ff168b8a-042f-47b7-850d-19ae7ce9b868"
    ],
@@ -6587,6 +6590,21 @@
        "heimaey"
       ],
       "our_version": 15,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
+     "1bdb4b05-2b82-4f6b-b44f-a4331d208293": {
+      "completed_at": "2026-11-26T09:01:44.963Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
       "score_opp": 5,
       "score_us": 2,
       "we_won": false
@@ -6939,6 +6957,19 @@
       "score_us": 2,
       "we_won": false
      },
+     "d447a585-acf7-4ca2-a42b-bf61cd3b34c3": {
+      "completed_at": "2026-11-26T09:22:08.702Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "dovre",
+       "hallands",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "d6005722-16d6-48c3-81b2-7e3885cf9365": {
       "completed_at": "2026-11-22T19:01:14.252Z",
       "kind": "ladder",
@@ -6963,6 +6994,19 @@
        "dovre"
       ],
       "our_version": 10,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
+     "e54891ce-cc21-4521-b045-b6685fccb126": {
+      "completed_at": "2026-11-26T08:20:50.740Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "hallands",
+       "tjorn"
+      ],
+      "our_version": 27,
       "score_opp": 3,
       "score_us": 4,
       "we_won": true
@@ -6993,9 +7037,9 @@
       "we_won": true
      }
     },
-    "n_matches": 32,
-    "we_lost": 20,
-    "we_won": 12
+    "n_matches": 35,
+    "we_lost": 21,
+    "we_won": 14
    }
   }
  }

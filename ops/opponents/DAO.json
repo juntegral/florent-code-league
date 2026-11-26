@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-26T06:26:15Z",
+ "last_updated": "2026-11-26T12:25:53Z",
  "team_id": "51ac3914-8b54-4483-ba0f-24a691da5023",
  "team_name": "DAO",
  "versions": {
@@ -115,8 +115,10 @@
     }
    },
    "match_ids": [
+    "0660ac87-2c60-4941-bed4-b29b671805c6",
     "3fe7d5d2-00d6-450f-81d9-02d27517ccfb",
-    "60274b61-c647-4a6d-9e1b-e43bd877675e"
+    "60274b61-c647-4a6d-9e1b-e43bd877675e",
+    "66f82d67-3d22-4732-92ae-796d75b29aa8"
    ],
    "summary": {
     "ammo_max": {
@@ -242,6 +244,17 @@
    },
    "vs_us": {
     "matches": {
+     "0660ac87-2c60-4941-bed4-b29b671805c6": {
+      "completed_at": "2026-11-26T09:20:59.087Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "dovre"
+      ],
+      "our_version": 20,
+      "score_opp": 1,
+      "score_us": 6,
+      "we_won": true
+     },
      "3fe7d5d2-00d6-450f-81d9-02d27517ccfb": {
       "completed_at": "2026-11-25T20:40:55.772Z",
       "kind": "ladder",
@@ -267,11 +280,22 @@
       "score_opp": 2,
       "score_us": 5,
       "we_won": true
+     },
+     "66f82d67-3d22-4732-92ae-796d75b29aa8": {
+      "completed_at": "2026-11-26T08:59:51.268Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "dovre"
+      ],
+      "our_version": 20,
+      "score_opp": 1,
+      "score_us": 6,
+      "we_won": true
      }
     },
-    "n_matches": 2,
+    "n_matches": 4,
     "we_lost": 1,
-    "we_won": 1
+    "we_won": 3
    }
   }
  }
