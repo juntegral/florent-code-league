@@ -1,0 +1,99 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/cnt1_dovre.py
+
+## (a) dovre, v20 holdn window (5 games): task_drop lines with h=1 conn=0 or claim only
+
+| opp | seat | r | ore | our frame | path | h | conn | co | placed | d_us | d_enemy | side | chain (truth) | limit | chain vs limit | chain, my dead belts free | chain, maze only |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cookie SE | B | 55 | 15,7 | 15,7 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | 23 | 12 | over | 23 | 33 |
+| Cookie SE | B | 92 | 23,15 | 23,15 | finish_done:claim_only | 1 | 0 | 1 | 1 | 16 | 32 | near | None | 40 | none | 5 | 15 |
+| Cookie SE | B | 120 | 19,29 | 19,29 | finish_done:claim_only | 1 | 0 | 1 | 1 | 9 | 42 | near | None | 40 | none | 8 | 21 |
+| Cookie SE | B | 129 | 7,15 | 7,15 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 43 |
+| Cookie SE | B | 130 | 17,16 | 17,16 | finish_blocked:plan_far | 1 | 0 | 0 | 1 | 21 | 27 | near | None | 40 | none | 7 | 20 |
+| Cookie SE | B | 140 | 11,11 | 11,11 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 31 |
+| Cookie SE | B | 142 | 11,1 | 11,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 42 | 9 | far | None | 12 | none | None | 41 |
+| Cookie SE | B | 155 | 5,1 | 5,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 47 |
+| Cookie SE | B | 157 | 1,5 | 1,5 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | 42 | 49 |
+| Cookie SE | B | 169 | 15,23 | 15,23 | finish_done:claim_only | 1 | 0 | 1 | 1 | 16 | 32 | near | None | 40 | none | 6 | 19 |
+| Cookie SE | B | 184 | 29,5 | 29,5 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 23 | 28 | near | None | 40 | none | None | 47 |
+| Cookie SE | B | 227 | 19,19 | 19,19 | finish_done:claim_only | 1 | 0 | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 21 |
+| Cookie SE | B | 241 | 1,25 | 1,25 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 28 | 23 | far | None | 12 | none | None | 47 |
+| Cookie SE | B | 423 | 17,14 | 17,14 | finish_done:claim_only | 1 | 0 | 1 | 1 | 23 | 25 | near | None | 40 | none | None | 24 |
+| EMPEROR Tung | B | 55 | 15,7 | 15,7 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | 21 | 12 | over | 21 | 33 |
+| EMPEROR Tung | B | 67 | 7,15 | 7,15 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 43 |
+| EMPEROR Tung | B | 74 | 11,11 | 11,11 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | 39 | 12 | over | 31 | 31 |
+| EMPEROR Tung | B | 94 | 5,1 | 5,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 47 |
+| Erebus | B | 55 | 15,7 | 15,7 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | 33 | 12 | over | 33 | 33 |
+| Erebus | B | 87 | 17,16 | 17,16 | finish_done:claim_only | 1 | 0 | 1 | 1 | 21 | 27 | near | None | 40 | none | None | 20 |
+| Erebus | B | 88 | 23,15 | 23,15 | finish_done:claim_only | 1 | 0 | 1 | 1 | 16 | 32 | near | None | 40 | none | None | 15 |
+| Erebus | B | 126 | 15,23 | 15,23 | finish_done:claim_only | 1 | 0 | 1 | 1 | 16 | 32 | near | None | 40 | none | None | 19 |
+| Erebus | B | 136 | 11,11 | 11,11 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 31 |
+| Erebus | B | 147 | 7,15 | 7,15 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | None | 12 | none | None | 43 |
+| Erebus | B | 157 | 1,5 | 1,5 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 49 |
+| Erebus | B | 163 | 19,19 | 19,19 | finish_done:claim_only | 1 | 0 | 1 | 1 | 16 | 32 | near | None | 40 | none | None | 21 |
+| Erebus | B | 164 | 5,1 | 5,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 47 |
+| Erebus | B | 166 | 11,1 | 11,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 42 | 9 | far | None | 12 | none | None | 41 |
+| Erebus | B | 171 | 19,29 | 19,29 | finish_blocked:plan_far | 1 | 0 | 0 | 1 | 9 | 42 | near | None | 40 | none | None | 21 |
+| Erebus | B | 479 | 29,25 | 29,25 | finish_done:claim_only | 1 | 0 | 1 | 1 | 3 | 48 | near | None | 40 | none | None | 2 |
+| Erebus | B | 543 | 29,5 | 29,5 | finish_done:claim_only | 1 | 0 | 1 | 1 | 23 | 28 | near | None | 40 | none | None | 47 |
+| Pantheon | B | 64 | 15,7 | 15,7 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | 18 | 12 | over | 18 | 33 |
+| Pantheon | B | 94 | 7,15 | 7,15 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 43 |
+| Pantheon | B | 116 | 11,11 | 11,11 | finish_done:claim_only | 1 | 0 | 1 | 1 | 32 | 16 | far | None | 12 | none | None | 31 |
+| Pantheon | B | 118 | 19,29 | 19,29 | finish_done:claim_only | 1 | 0 | 1 | 1 | 9 | 42 | near | None | 40 | none | None | 21 |
+| Pantheon | B | 122 | 11,1 | 11,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 42 | 9 | far | None | 12 | none | None | 41 |
+| Pantheon | B | 143 | 1,5 | 1,5 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 49 |
+| Pantheon | B | 180 | 5,1 | 5,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 47 |
+| Pantheon | B | 306 | 29,5 | 29,5 | finish_done:claim_only | 1 | 0 | 1 | 1 | 23 | 28 | near | None | 40 | none | None | 47 |
+| Pantheon | B | 376 | 1,25 | 1,25 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 28 | 23 | far | None | 12 | none | None | 47 |
+| Pantheon | B | 409 | 15,23 | 15,23 | finish_blocked:replan_nopath | 0 | - | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 19 |
+| Torsko | A | 77 | 11,1 | 19,29 | finish_done:claim_only | 1 | 0 | 1 | 1 | 9 | 42 | near | 9 | 40 | within | 9 | 21 |
+| Torsko | A | 95 | 15,23 | 15,7 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 33 |
+| Torsko | A | 106 | 23,15 | 7,15 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 43 |
+| Torsko | A | 117 | 19,29 | 11,1 | finish_done:claim_only | 1 | 0 | 1 | 1 | 42 | 9 | far | 29 | 12 | over | 29 | 41 |
+| Torsko | A | 133 | 15,7 | 15,23 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 19 |
+| Torsko | A | 171 | 11,11 | 19,19 | finish_done:claim_only | 1 | 0 | 1 | 0 | 16 | 32 | near | None | 40 | none | 19 | 21 |
+| Torsko | A | 181 | 19,19 | 11,11 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 32 | 16 | far | None | 12 | none | None | 31 |
+| Torsko | A | 207 | 29,25 | 1,5 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | None | 49 |
+| Torsko | A | 225 | 13,14 | 17,16 | finish_blocked:other_bld | 0 | - | 1 | 0 | 21 | 27 | near | None | 40 | none | 18 | 20 |
+| Torsko | A | 228 | 14,14 | 16,16 | finish_blocked:plan_far | 1 | 0 | 0 | 0 | 22 | 26 | near | None | 40 | none | 19 | 21 |
+| Torsko | A | 243 | 14,15 | 16,15 | finish_done:claim_only | 1 | 0 | 1 | 1 | 23 | 25 | near | None | 40 | none | 22 | 24 |
+| Torsko | A | 250 | 25,29 | 5,1 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 48 | 3 | far | None | 12 | none | 47 | 47 |
+| Torsko | A | 340 | 1,25 | 29,5 | finish_done:claim_only | 1 | 0 | 1 | 1 | 23 | 28 | near | None | 40 | none | None | 47 |
+| Torsko | A | 344 | 29,5 | 1,25 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 28 | 23 | far | None | 12 | none | None | 47 |
+| Torsko | A | 429 | 7,15 | 23,15 | finish_done:claim_only | 1 | 0 | 1 | 0 | 16 | 32 | near | 33 | 40 | within | 33 | 15 |
+| Torsko | A | 610 | 11,1 | 19,29 | finish_done:claim_only | 1 | 0 | 1 | 1 | 9 | 42 | near | None | 40 | none | None | 21 |
+| Torsko | A | 766 | 15,7 | 15,23 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 19 |
+| Torsko | A | 773 | 11,1 | 19,29 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 9 | 42 | near | None | 40 | none | None | 21 |
+| Torsko | A | 812 | 7,15 | 23,15 | finish_blocked:enemy_bld | 0 | - | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 15 |
+| Torsko | A | 883 | 11,11 | 19,19 | finish_blocked:replan_nopath | 0 | - | 1 | 0 | 16 | 32 | near | None | 40 | none | None | 21 |
+
+h=1 conn=0 lines: 30 (claim-only 27, plan_far 3, other 0)
+  by side: {'far': 8, 'near': 22}
+  chain vs limit: {('far', 'over'): 6, ('far', 'none'): 2, ('near', 'none'): 20, ('near', 'within'): 2}
+  class (truth none -> which blocks): {'truth_over': 6, 'blocked_by_enemy_buildings(+my dead belts)': 15, 'truth_within': 2, 'blocked_by_my_dead_belts(len <= near lim)': 7}
+  chain lengths (truth, tiles): [9, 18, 21, 23, 29, 33, 33, 39]
+  our-frame tiles x games: {'19,29': 5, '15,7': 4, '29,5': 3, '19,19': 3, '23,15': 3, '11,11': 2, '17,16': 2, '15,23': 2, '11,1': 1, '16,16': 1, '16,15': 1, '17,14': 1, '7,15': 1, '29,25': 1}
+
+## (b) lever3 group a (us vs top), dovre, isolated Ti harvesters at r150
+
+our dovre sides with an r150 row: 142; sides with >= 1 isolated: 101; isolated harvesters: 209
+
+| our-frame tile | sides (games) | side | chain at r150 (truth): min / median / max / none |
+|---|---|---|---|
+| 19,29 | 47 | {'near': 47} | 5 / 9 / 47 / 41 |
+| 15,23 | 45 | {'near': 45} | 3 / 3 / 19 / 40 |
+| 11,11 | 23 | {'far': 23} | 21 / 23 / 25 / 19 |
+| 29,5 | 22 | {'near': 22} | 31 / 38 / 65 / 14 |
+| 23,15 | 21 | {'near': 21} | 11 / 11 / 11 / 20 |
+| 7,15 | 19 | {'far': 19} | 20 / 33 / 47 / 13 |
+| 19,19 | 11 | {'near': 11} | 2 / 24 / 31 / 8 |
+| 15,7 | 11 | {'far': 11} | 13 / 23 / 23 / 8 |
+| 11,1 | 9 | {'far': 9} | 54 / 54 / 54 / 8 |
+| 1,25 | 1 | {'far': 1} | - / - / - / 1 |
+
+by side: {'far': 63, 'near': 146}
+chain > 12 (far limit): 28, <= 12: 9, none: 172
+class at r150: {'blocked_by_enemy_buildings(+my dead belts)': 114, 'blocked_by_my_dead_belts': 58, 'truth_chain_exists(>12,<=40 far)': 12, 'truth_chain_exists(>12,<=40 near)': 10, 'truth_chain_exists(<=12 near)': 9, 'truth_chain_exists(>40 near)': 4, 'truth_chain_exists(>40 far)': 2}
+
+## (a) and (b) together
+
+lever3 isolated harvesters on a tile that is an h=1 conn=0 tile of the v20 window: 208 / 209

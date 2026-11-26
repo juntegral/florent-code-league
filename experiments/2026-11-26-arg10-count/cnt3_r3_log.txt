@@ -1,0 +1,39 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/cnt3_r3.py
+
+| opp | map | acts | acts interrupted (branch) | holds | hold miss (H alive, cut) | hold miss literal |
+|---|---|---|---|---|---|---|
+| Cookie SE | dovre | 0 | 0 {} | 1 | 0 | 0 |
+| Cookie SE | fano | 3 | 0 {} | 11 | 0 | 0 |
+| Cookie SE | hallands | 0 | 0 {} | 7 | 1 | 4 |
+| Cookie SE | senja | 0 | 0 {} | 5 | 3 | 3 |
+| Cookie SE | tjorn | 0 | 0 {} | 2 | 0 | 0 |
+| EMPEROR Tung | dovre | 0 | 0 {} | 1 | 0 | 0 |
+| EMPEROR Tung | fano | 3 | 0 {} | 11 | 0 | 2 |
+| EMPEROR Tung | hallands | 1 | 0 {} | 0 | 0 | 0 |
+| EMPEROR Tung | heimaey | 0 | 0 {} | 3 | 0 | 0 |
+| EMPEROR Tung | senja | 0 | 0 {} | 1 | 0 | 0 |
+| Erebus | fano | 2 | 0 {} | 5 | 0 | 0 |
+| Erebus | hallands | 0 | 0 {} | 4 | 0 | 0 |
+| Erebus | senja | 0 | 0 {} | 4 | 0 | 0 |
+| Erebus | tjorn | 0 | 0 {} | 1 | 0 | 0 |
+| Pantheon | hallands | 1 | 1 {'ld': 1} | 1 | 0 | 0 |
+| Pantheon | heimaey | 2 | 0 {} | 1 | 0 | 0 |
+| Pantheon | senja | 0 | 0 {} | 1 | 0 | 0 |
+| Pantheon | tjorn | 0 | 0 {} | 2 | 0 | 0 |
+| Torsko | dovre | 1 | 1 {'ld': 1} | 2 | 0 | 0 |
+| Torsko | fano | 8 | 2 {'ld': 2} | 15 | 3 | 3 |
+| Torsko | heimaey | 3 | 2 {'ld': 1, 'defend': 1} | 1 | 0 | 0 |
+| Torsko | senja | 1 | 1 {'ld': 1} | 6 | 0 | 0 |
+
+| kind | count | games with >= 1 / 35 | opponents |
+|---|---|---|---|
+| acts | 25 | 10 | 5 |
+| interrupted | 7 | 5 | 2 |
+| holds | 85 | 21 | 5 |
+| hold_miss | 7 | 3 | 2 |
+| collision | 14 | 7 | 3 |
+
+hold_miss_literal (H dead included): 12
+act stop reasons: {'done': 15, 'interrupted': 7, 'spike': 2, 'other-dir': 1}
+interrupted branches: {'ld': 6, 'defend': 1}
+hold end events: {'reopen-sent': 69, 'reopen-drop': 16}

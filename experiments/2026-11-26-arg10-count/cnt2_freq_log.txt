@@ -1,0 +1,95 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/cnt2_freq.py
+
+games: 35 (opponents ['Cookie SE', 'EMPEROR Tung', 'Erebus', 'Pantheon', 'Torsko'])
+
+## (a) harvester-only / plan_far harvesters left unconnected (task_drop h=1 conn=0)
+
+| opp | map | claim_only | plan_far | re-plan opportunity (chain within limit later, truth) | ends |
+|---|---|---|---|---|---|
+| Cookie SE | dovre | 6 | 1 | 0 [] | {'died': 3, 'game_end': 3, 'no_match': 1} |
+| Cookie SE | fano | 0 | 1 | 0 [] | {'died': 1} |
+| Cookie SE | tjorn | 0 | 1 | 0 [] | {'game_end': 1} |
+| EMPEROR Tung | dovre | 2 | 0 | 0 [] | {'game_end': 2} |
+| EMPEROR Tung | fano | 0 | 1 | 1 ['plan_far r47->r72 len 5/60'] | {'died': 1} |
+| EMPEROR Tung | tjorn | 1 | 1 | 0 [] | {'game_end': 2} |
+| Erebus | dovre | 8 | 1 | 1 ['claim_only r479->r784 len 12/40'] | {'died': 7, 'game_end': 2} |
+| Erebus | fano | 0 | 3 | 1 ['plan_far r78->r108 len 29/40'] | {'died': 3} |
+| Erebus | senja | 0 | 1 | 0 [] | {'died': 1} |
+| Erebus | tjorn | 0 | 4 | 0 [] | {'died': 4} |
+| Pantheon | dovre | 4 | 0 | 0 [] | {'died': 4} |
+| Pantheon | fano | 0 | 3 | 0 [] | {'died': 2, 'no_match': 1} |
+| Pantheon | hallands | 2 | 5 | 0 [] | {'died': 4, 'no_match': 2, 'game_end': 1} |
+| Pantheon | heimaey | 0 | 2 | 0 [] | {'died': 1, 'game_end': 1} |
+| Torsko | dovre | 7 | 1 | 5 ['claim_only r77->r77 len 9/40', 'claim_only r171->r371 len 27/40', 'plan_far r228->r373 len 27/60', 'claim_only r243->r373 len 30/60', 'claim_only r429->r429 len 33/40'] | {'died': 6, 'game_end': 2} |
+| Torsko | fano | 1 | 0 | 0 [] | {'game_end': 1} |
+| Torsko | hallands | 5 | 3 | 3 ['claim_only r94->r94 len 11/60', 'claim_only r110->r110 len 12/12', 'plan_far r195->r205 len 10/60'] | {'game_end': 6, 'died': 1, 'no_match': 1} |
+| Torsko | tjorn | 8 | 1 | 1 ['plan_far r563->r563 len 1/60'] | {'game_end': 8, 'connected': 1} |
+
+| kind | lines | games with >= 1 / 35 | opponents |
+|---|---|---|---|
+| claim_only | 44 | 10 | 5 |
+| plan_far | 29 | 15 | 5 |
+| any | 73 | 18 | 5 |
+| opportunity | 12 | 6 | 3 |
+| claim_only_exdovre | 17 | 5 | 3 |
+| plan_far_exdovre | 26 | 12 | 5 |
+| any_exdovre | 43 | 13 | 5 |
+| opportunity_exdovre | 6 | 4 | 3 |
+
+re-plan opportunities (rounds from drop to the first chain within the limit): [0, 0, 0, 0, 0, 10, 25, 30, 130, 145, 200, 305]
+
+## (b) cut episodes on our lines (a harvester that reached the core at r-1 stands unconnected at r)
+
+| opp | cut events | episodes (turns) | events r<=150 | events r<=300 | fate in 40: reconnected / died / still cut / end |
+|---|---|---|---|---|---|
+| Cookie SE | 29 | 21 | 12 | 29 | 1 / 22 / 4 / 2 |
+| EMPEROR Tung | 14 | 11 | 14 | 14 | 0 / 7 / 7 / 0 |
+| Erebus | 19 | 14 | 19 | 19 | 0 / 12 / 7 / 0 |
+| Pantheon | 18 | 13 | 15 | 18 | 0 / 7 / 9 / 2 |
+| Torsko | 26 | 14 | 13 | 24 | 1 / 5 / 20 / 0 |
+| total | 106 | 73 | 73 | 104 | 2 / 53 / 47 / 4 |
+
+games with >= 1 cut event: 27 / 35; with one at r<=150: 26 / 35; episodes per game: 2.09; events per game: 3.03
+
+## (c) base re-link path (debug.log V3LOG events of the reruns)
+
+| event | count | games with >= 1 |
+|---|---|---|
+| ld reopen | 85 | 23 |
+| ld take | 361 | 29 |
+| ld release | 236 | 28 |
+| ld hold | 27 | 2 |
+| ld rebuild | 1 | 1 |
+
+## (d) assignment switches (task_drop pick_board_gone / pick_board_other)
+
+lines: 25, games: 15, opponents: 5
+| opp | map | r | why | h | jobs | left | work done (jobs-left) |
+|---|---|---|---|---|---|---|---|
+| Cookie SE | heimaey | 174 | pick_board_gone | 1 | 12 | 11 | 1 |
+| Cookie SE | senja | 167 | pick_board_gone | 0 | 11 | 8 | 3 |
+| EMPEROR Tung | dovre | 178 | pick_board_gone | 0 | 11 | 10 | 1 |
+| EMPEROR Tung | fano | 709 | pick_board_gone | 0 | 6 | 6 | 0 |
+| EMPEROR Tung | fano | 733 | pick_board_gone | 1 | 6 | 6 | 0 |
+| EMPEROR Tung | hallands | 199 | pick_board_gone | 0 | 6 | 6 | 0 |
+| EMPEROR Tung | hallands | 202 | pick_board_gone | 0 | 23 | 21 | 2 |
+| EMPEROR Tung | hallands | 231 | pick_board_gone | 0 | 4 | 4 | 0 |
+| EMPEROR Tung | hallands | 268 | pick_board_gone | 0 | 21 | 20 | 1 |
+| EMPEROR Tung | hallands | 482 | pick_board_gone | 0 | 1 | 1 | 0 |
+| EMPEROR Tung | hallands | 733 | pick_board_gone | 0 | 21 | 21 | 0 |
+| EMPEROR Tung | tjorn | 198 | pick_board_gone | 0 | 2 | 1 | 1 |
+| EMPEROR Tung | tjorn | 238 | pick_board_gone | 0 | 8 | 8 | 0 |
+| Erebus | hallands | 199 | pick_board_gone | 0 | 19 | 19 | 0 |
+| Erebus | hallands | 226 | pick_board_gone | 0 | 22 | 22 | 0 |
+| Erebus | senja | 213 | pick_board_gone | 0 | 8 | 8 | 0 |
+| Pantheon | dovre | 362 | pick_board_gone | 0 | 30 | 30 | 0 |
+| Pantheon | fano | 177 | pick_board_gone | 0 | 24 | 24 | 0 |
+| Pantheon | hallands | 199 | pick_board_gone | 0 | 8 | 7 | 1 |
+| Pantheon | heimaey | 178 | pick_board_gone | 0 | 30 | 30 | 0 |
+| Pantheon | heimaey | 181 | pick_board_gone | 0 | 1 | 1 | 0 |
+| Pantheon | tjorn | 181 | pick_board_gone | 0 | 7 | 7 | 0 |
+| Torsko | hallands | 283 | pick_board_gone | 0 | 13 | 13 | 0 |
+| Torsko | tjorn | 223 | pick_board_gone | 0 | 4 | 4 | 0 |
+| Torsko | tjorn | 263 | pick_board_gone | 0 | 1 | 1 | 0 |
+
+switches that drop work already done (jobs - left > 0): 7 (games 6, opponents 3)
