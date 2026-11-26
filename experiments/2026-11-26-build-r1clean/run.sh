@@ -6,7 +6,8 @@
 # grid: v4d, spike_raider, early_sentinel, siege_drain x senja, fano, dovre, hallands, tjorn, heimaey x both seats, seed 1, --tle 0 (the 48-pair grid;
 # --tle 0: the identity needs a play that does not hang on the machine's timing; the 10 ms limit is checked on the server-game reruns, --tle 10).
 # Replays outside the repo. The runner refuses the sealed and the verdict maps. A failed command prints EXIT n.
-#   S=<scratch ss/> bash run.sh idcand26
+#   S=<scratch ss/> bash run.sh idcand26      (the identity rows)
+#   S=<scratch ss/> bash run.sh idref2 &  S=<scratch ss/> bash run.sh idcand26b   (the CPU pair, run side by side)
 set -u
 cd "$(dirname "$0")/../.."
 E=experiments/2026-11-26-build-r1clean
@@ -24,6 +25,9 @@ one() {   # NAME BOT
 }
 for N in "$@"; do
   case $N in
-    idcand26) one idcand26 $S/cand26/v15/id_base26.py ;;
+    idcand26)  one idcand26  $S/cand26/v15/id_base26.py ;;
+    # CPU pair: both grids played again at the same time (equal machine load) for experiments/.../cpu_grid.py
+    idref2)    one idref2    $S/ref/v15/id_v20.py ;;
+    idcand26b) one idcand26b $S/cand26/v15/id_base26.py ;;
   esac
 done
