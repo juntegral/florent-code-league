@@ -34,6 +34,11 @@ BASE20 = dict(SHIP3D, **HOLDN)
 RING20 = dict(BASE20, **RING)                    # B1 fixed: the ring on the team's first titanium plan only (dec_claim)
 FOLD20 = dict(BASE20, **FOLD)                    # E3 fixed: exit at once, standing harvesters counted, base store (dec_strike)
 RELAY20 = dict(BASE20, **RELAY)                  # R3 acting (dec_line.relay_site)
+# the state-slot build (2026-11-26, docs/build-stateslot-2026-11-26.md): the builder's state slot and commit_step change
+# nothing; with debug.log on, a builder prints one stderr line `DL task_drop ...` per task end (Builder.task_drop_dl).
+# TASKLOG20 = v20 + debug.log: diagnosis only (main_ship3d_tasklog20.py), never an upload entry
+TASKLOG = {"debug.log": True}
+TASKLOG20 = dict(BASE20, **TASKLOG)
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

@@ -21,6 +21,20 @@ from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_SPLIT, MapMem)
 from nav import walk_bfs
 
+# The state slot's vocabulary (Builder.state, written by Builder.commit_step / set_state; docs/build-stateslot-2026-11-26.md):
+# the branch of Builder.turn that took the turn. Bookkeeping only: no decision reads it.
+#   script     the observed build order played this round (sched_turn)     cull     the cull self-destruct
+#   squad      the squad's turn (Squad.turn True)                           hold     line.hold answered (dec_line)
+#   defend     defend.defend                                                home_clear  spikes.home_clear
+#   emergency  core healing (Builder.emergency)                             ld       the home alert (dec_line.builder_respond)
+#   pulse      Builder.pulse                                                tiebreak Builder.tiebreak
+#   site       line.relay's place (dec_line.relay_site True)                task     a task picked (do_task)
+#   explore    Builder.explore True                                         raid     spikes.raid
+#   forward    spikes.forward                                               sweep    Builder.sweep
+#   guard      nothing else, not on an economy map (Builder.guard)          idle     nothing else, economy map
+STATES = ("script", "cull", "squad", "hold", "defend", "home_clear", "emergency", "ld", "pulse", "tiebreak", "site", "task",
+          "explore", "raid", "forward", "sweep", "guard", "idle")
+
 
 class Builder:
     def __init__(self, ct, cfg):
@@ -137,6 +151,11 @@ class Builder:
         self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: my heartbeat carries the enemy harvesters
         self.hb_ti = dec_strike.hb_ti(cfg)              # fold (alone): ... the titanium ones only (send_report)
         self.near = None          # posture.split: 1 near, 0 far (the core's round-0 class), None until the core wrote it
+        # state slot (docs/build-stateslot-2026-11-26.md): the branch of Builder.turn that took my last finished turn
+        # (STATES) and the round it last changed. Bookkeeping only: no decision reads it (written by commit_step).
+        self.state = None
+        self.state_since = -1
+        self.td_sq = None         # debug.log only: the task I held when I joined the squad (its task_drop line went out)
 
     def ev(self, msg):
         if self.logon:
@@ -144,6 +163,8 @@ class Builder:
 
     def reset_soft(self):
         """Called after an exception: drop the volatile plan, keep the map."""
+        if self.logon and self.task is not None:
+            self.task_drop_dl(self.task, "exception")
         self.task = None
         self.path = None
         self.path_key = None
@@ -725,8 +746,12 @@ class Builder:
             return False
         return not self.split or self.near == 1
 
-    def finish(self, t, typ):
+    def finish(self, t, typ, why=""):
+        """why: the path that ends the task, for the debug.log task_drop line only (nothing else reads it)."""
         self.ev("finish typ=%d ore=(%d,%d)" % (typ, t["x"], t["y"]))
+        if self.logon:
+            self.task_drop_dl(t, "finish_%s%s" % ("done" if typ == comms.R_DONE else "blocked" if typ == comms.R_BLOCKED
+                                                  else str(typ), (":" + why) if why else ""))
         self.queue_report(typ, t["x"], t["y"])
         self.finished.add(t["O"])
         dec_claim.builder_finished(self, t, typ)
@@ -745,7 +770,7 @@ class Builder:
         # unknown tiles are planned as open, so a far chain meets walls one by one: a Voltium chain (the only ammo) gets
         # more tries
         if t["replans"] > (15 if self.mem.env[t["O"]] == 4 else 5):
-            self.finish(t, comms.R_BLOCKED)
+            self.finish(t, comms.R_BLOCKED, "replan_" + (why.split(" ", 1)[0] if why else "none"))
 
     def job_done(self, j):
         mem = self.mem
@@ -760,13 +785,13 @@ class Builder:
         mem = self.mem
         O = t["O"]
         if mem.bteam[O] == 2 and mem.bkind[O] != 0:
-            self.finish(t, comms.R_BLOCKED)
+            self.finish(t, comms.R_BLOCKED, "enemy_bld")
             return
         if mem.env[O] not in (0, 3, 4):
-            self.finish(t, comms.R_BLOCKED)
+            self.finish(t, comms.R_BLOCKED, "env")
             return
         if mem.bkind[O] != 0 and not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
-            self.finish(t, comms.R_BLOCKED)
+            self.finish(t, comms.R_BLOCKED, "other_bld")
             return
         if t["jobs"] is None:
             if ct.get_cpu_time_elapsed() > self.cfg["cpu"]["soft_us"]:
@@ -782,7 +807,7 @@ class Builder:
         if not jobs:
             has_h = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
             if has_h and (t["claim_only"] or self.delivered(O, r)):
-                self.finish(t, comms.R_DONE)
+                self.finish(t, comms.R_DONE, "claim_only" if t["claim_only"] else "delivered")
             else:
                 self.replan(t, "emptyjobs")
             return
@@ -1297,6 +1322,7 @@ class Builder:
             self.mem.danger_dirty = True
         if self.sched is not None and self.sched_ok and self.sched_core and self.num is not None:
             if self.sched_turn(ct, r):
+                self.set_state("script", r)
                 self.send_report(ct, r)
                 return
             # the order broke: tell the core (R_REOPEN at 63,63) and play this and later rounds by the plan logic
@@ -1336,6 +1362,7 @@ class Builder:
         if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
                 and self.task is None:
             self.ev("cull")
+            self.set_state("cull", r)
             self.flush_log(ct, r)
             ct.self_destruct()
             return
@@ -1349,64 +1376,77 @@ class Builder:
             if self.cfg["debug"]["defx"]:
                 self.ev("defx squad - th=")
         if in_squad and dec_line.holding(self):
+            # stays here, before the decision (not in commit_step): the release is due before the squad's turn and its
+            # R_THREAT_UNHOLD report goes into the queue ahead of whatever the turn queues (docs/build-stateslot-2026-11-26.md)
             dec_line.hold_drop(self, r, "hold squad")      # line.hold: the core put me in the squad (verdict-arg8 2 ④)
+        if in_squad and self.logon and self.task is not None and self.td_sq is not self.task:
+            self.td_sq = self.task
+            self.task_drop_dl(self.task, "squad_join")    # the task stays set, but the squad takes my turns
         br = "squad" if in_squad else None        # line.relay: the branch that took this turn (relay_eval, log only)
+        st = "squad"                              # the state slot: the branch that took this turn (STATES)
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
         elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
                 dec_line.builder_respond(self, ct, r):
-            br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
+            st = br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
                         # of mine, so the hold goes before defend and spike.home_clear (they took the holder's turns in
                         # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
                         # still comes first (emergency_due)
         elif not in_squad and defend.defend(self, ct, r):
-            br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
+            st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif not in_squad and spikes.home_clear(self, ct, r):
-            br = "home_clear"   # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
+            st = br = "home_clear"   # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
         elif self.emergency(ct):
-            br = "emergency"
+            st = br = "emergency"
             if self.mem.eturrets and not in_squad:
                 # v12 diagnosis 1: defend let the turn go and the core heal took it (P11: "healed the core instead")
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
         elif self.ld_on and not in_squad and not self.eco and dec_line.builder_respond(self, ct, r):
-            br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+            st = br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
         else:
             used = False
             if self.num is not None and self.num in ctl["pulsers"]:
                 used = self.pulse(ct, r, ctl["pulsers"].index(self.num), ctl["pulse_on"])
+                if used:
+                    st = "pulse"
             else:
                 self.pulse_h = None
             if not used and ctl["tiebreak"]:
                 used = self.tiebreak(ct)
+                if used:
+                    st = "tiebreak"
             if used:
                 br = "pulse"
             if not used and self.r3_lost:
                 br = "site"
                 # line.relay: R3's place, before my task (14.7 item 7); True when the acting R3 took the turn
                 used = dec_line.relay_site(self, ct, r)
+                if used:
+                    st = "site"
             if not used:
                 t = dec_claim.pick_task(self)
                 if t is not None:
+                    st = "task"
                     self.do_task(ct, t, r)
                 elif self.script is not None or not self.explore(ct):
                     busy = False
+                    st = "idle"
                     if self.raider and not self.eco and spikes.raid(self, ct, r):
                         busy = True             # raid.dry: only on this branch (no task, nothing to explore: 13.2 O12)
+                        st = "raid"
                     elif spikes.forward(self, ct, r):
                         busy = True             # spike.forward
+                        st = "forward"
                     elif self.sweep(ct, r):
                         busy = True
+                        st = "sweep"
                     elif not self.eco:
                         self.guard(ct, r)
-        if self.raider and (self.task is not None or self.ld is not None) and \
-                (self.raid_t is not None or self.raid_g is not None):
-            # raid.dry (5.2 item 6, 13.2 O2): a home task or alert comes first; the raid stops this round
-            self.stats["raid_task_stop"] = self.stats.get("raid_task_stop", 0) + 1
-            self.ev("raid stop task=%s ld=%s" % (self.task is not None, self.ld is not None))
-            self.raid_t = None
-            self.raid_g = None
+                        st = "guard"
+                else:
+                    st = "explore"
         self.idle_n = 0 if busy else self.idle_n + 1
         if not busy and not self.did and self.mem.blocked:
             pos = ct.get_position()
@@ -1423,12 +1463,66 @@ class Builder:
                                                                        self.pulse_h, ctl))
         if not self.did:
             self.heal_adjacent(ct)
+        self.commit_step(ct, r, br, st)
+        self.send_report(ct, r)
+        self.flush_log(ct, r)
+
+    def set_state(self, st, r):
+        """The state slot (bookkeeping only, nothing reads it for a decision): st one of STATES, state_since the round it
+        last changed."""
+        if st != self.state:
+            self.state = st
+            self.state_since = r
+
+    def commit_step(self, ct, r, br, st):
+        """The one place of the releases after this turn's decision (docs/build-stateslot-2026-11-26.md), in the order
+        Builder.turn had them: (1) the state slot; (2) raid.dry: a home task or alert ends the raid; (3) line.relay True:
+        another branch took the turn from the bundle in hand; (4) line.relay: the not-free turn of a lost bundle.
+        br is the relay branch label of turn (None for task, explore and the idle branches: "other" here, as before)."""
+        self.set_state(st, r)
+        if self.raider and (self.task is not None or self.ld is not None) and \
+                (self.raid_t is not None or self.raid_g is not None):
+            # raid.dry (5.2 item 6, 13.2 O2): a home task or alert comes first; the raid stops this round
+            self.stats["raid_task_stop"] = self.stats.get("raid_task_stop", 0) + 1
+            self.ev("raid stop task=%s ld=%s" % (self.task is not None, self.ld is not None))
+            self.raid_t = None
+            self.raid_g = None
         if self.r3_act is not None and br != "site":
             dec_line.relay_interrupt(self, ct, r, br or "other")   # line.relay True: another branch took the turn
         if self.r3_lost and br != "site":
             dec_line.relay_eval(self, ct, r, br or "other")   # line.relay: not free this turn (log only)
-        self.send_report(ct, r)
-        self.flush_log(ct, r)
+
+    def task_drop_dl(self, t, why):
+        """debug.log only (callers check self.logon): one stderr line when my task (claim of ore O) ends or is dropped,
+            DL task_drop <why> r<round> b<num>@<birth> u<id> <x>,<y> st=<state>@<since> h=<0|1> conn=<0|1|-> placed=<0|1>
+               jobs=<n|-> left=<n|-> co=<0|1> rp=<replans> sq=<0|1> bd=<board state:assignee|->
+        h: a harvester of mine stands on O (my map); conn: its line reaches my core (Builder.delivered_on over
+        connected_peek, which leaves the round's cache alone); placed: this task built the harvester; jobs: the job list's
+        length; left: its conveyor and harvester jobs not yet done on my map; co: claim only; sq: the line of this task
+        went out at squad join already; bd: O's entry on the board I read this round. The state slot is the one of my
+        last finished turn (commit_step writes it at the end of the turn). Reads only, no draw, no report."""
+        try:
+            ct = self.ct
+            r = ct.get_current_round()
+            mem = self.mem
+            O = t["O"]
+            h = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+            conn = "-"
+            if h:
+                conn = "1" if self.delivered_on(O, self.connected_peek(r)) else "0"
+            jobs = t.get("jobs")
+            left = "-" if jobs is None else str(sum(1 for j in jobs if j[0] in ("c", "h") and not self.job_done(j)))
+            bd = "-"
+            for x, y, kind, state, asg in self.board:
+                if x == t["x"] and y == t["y"]:
+                    bd = "%d:%d" % (state, asg)
+            print("DL task_drop %s r%d b%s@%d u%d %d,%d st=%s@%d h=%d conn=%s placed=%d jobs=%s left=%s co=%d rp=%d sq=%d bd=%s"
+                  % (why, r, "?" if self.num is None else self.num, self.start_round, ct.get_id(), t["x"], t["y"],
+                     self.state, self.state_since, h, conn, O in t.get("placed", ()), "-" if jobs is None else len(jobs),
+                     left, bool(t.get("claim_only")), t.get("replans", 0), self.td_sq is t and why != "squad_join", bd),
+                  file=sys.stderr)
+        except Exception:
+            pass
 
     def flush_log(self, ct, r):
         if self.logon and self.events:

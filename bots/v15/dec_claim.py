@@ -643,6 +643,8 @@ def avoid_close(b, t, O, path, r, why):
         b.queue.append({"typ": comms.R_ESPIKE, "x": sp % W, "y": sp // W, "sent": 0, "k": comms.AV_LINK})
     b.finished.add(O)
     b.av_fin[O] = False
+    if b.logon:
+        b.task_drop_dl(t, "avoid_close")       # debug.log only (Builder.task_drop_dl)
     b.task = None
     b.path = None
     b.stats["avoid_closed"] = b.stats.get("avoid_closed", 0) + 1
@@ -752,7 +754,7 @@ def plan(b, ct, t, r):
             t["claim_only"] = True
             t["jobs"] = [] if has_h else [("h", O)]
         else:
-            b.finish(t, comms.R_BLOCKED)
+            b.finish(t, comms.R_BLOCKED, "plan_far")
         return
     conv = [("c", i, d) for (i, d) in reversed(path)]  # receiver end first
     pm, pd = path[-1]
@@ -1122,6 +1124,8 @@ def pick_task(b):
     """The task of this round: my next ore of a scripted plan with owners, else the ore the core gave me on the board
     (v14 Builder.pick_task)."""
     if b.num is None:
+        if b.logon and b.task is not None:
+            b.task_drop_dl(b.task, "pick_nonum")    # debug.log only (Builder.task_drop_dl)
         b.task = None
         return None
     sc = b.script
@@ -1141,9 +1145,13 @@ def pick_task(b):
                 continue
             if t is not None and t["O"] == i:
                 return t
+            if b.logon and t is not None:
+                b.task_drop_dl(t, "pick_script_next")   # debug.log only: my plan's next ore replaces the task
             b.path = None
             b.task = {"O": i, "x": o[0], "y": o[1], "jobs": None, "fails": 0, "replans": 0, "claim_only": False}
             return b.task
+        if b.logon and b.task is not None:
+            b.task_drop_dl(b.task, "pick_script_none")  # debug.log only: no ore of my plan is left
         b.task = None
         return None
     for k, (x, y, kind, state, asg) in enumerate(b.board):
@@ -1169,11 +1177,15 @@ def pick_task(b):
             t = b.task
             if t is not None and t["O"] == i:
                 return t
+            if b.logon and t is not None:
+                b.task_drop_dl(t, "pick_board_other")   # debug.log only: another claim of mine on the board replaces it
             b.path = None
             b.task = {"O": i, "x": x, "y": y, "jobs": None, "fails": 0, "replans": 0, "claim_only": False}
             ring_task_init(b, b.task)       # chain.ring: the team's first titanium plan (named by the core)
             if b.cp.contest and b.contest_k == k and b.posture_on() and i not in b.co_fin:
                 b.task["contest"] = True
             return b.task
+    if b.logon and b.task is not None:
+        b.task_drop_dl(b.task, "pick_board_gone")      # debug.log only: the board no longer claims the ore for me
     b.task = None
     return None
