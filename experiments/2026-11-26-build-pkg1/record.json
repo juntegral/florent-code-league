@@ -1,0 +1,13 @@
+{"name": "build-pkg1", "date": "2026-11-26", "code_commits": ["3484241", "2e96bcb"], "ref": "experiments/2026-11-26-build-r1clean/rows_idcand26.jsonl (bots/v15 at 0bab963 = base26; no bots/v15 commit between 0bab963 and 695667c)",
+ "identity_grid": {"pairs": 48, "same": 48, "bad_runs": 0, "timed_out_turns": 0, "tle": 0},
+ "server_reruns_off": {"games": 35, "off_eq_server": 35, "tle": 10, "tle_turns": 0},
+ "on_arm": {"games": 35, "games_changed": 10, "opponents_with_act": 4, "r_div_before_first_commit_line": 0,
+            "acts": 23, "odd_fires": 10, "odd_started": 8, "yields": 2, "pause_spells": 7, "pause_rounds": 79,
+            "ends": {"deliv": 9, "done": 2, "h-dead": 2, "late": 4, "occupied": 2, "spike": 4, "race_lost": 0, "interrupted": 0},
+            "open_acts": 0, "second_act_on_owned_h": 0, "hold_messages": 0, "deliv_not_connected_truth": 0,
+            "plain_eq_log_run": 35, "v3err": 0, "report_errors": 0},
+ "cpu_us_tle10": {"off": {"p99_median": 572, "p99_max": 788, "max": 2036}, "on": {"p99_median": 562, "p99_max": 791, "max": 2943}, "tle_turns": 0},
+ "lint": {"params_lint_owner_violations": 0, "shadow_lint": 0, "upload_lint_off": 0, "upload_lint_pkg1": 0},
+ "tests": {"loop_tests": "95 OK", "ops_tests": "challenge 29, deep_queue 8, intel 9, process_losses 8: OK"},
+ "upload_hash": {"pkg1": "650490ac49acffdc", "off": "34a4287c7f425819", "files": 27},
+ "server_actions": "none"}
