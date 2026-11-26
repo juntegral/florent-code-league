@@ -56,7 +56,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path")
+                 "ring", "path", "ghost")
 
 
 def bind(cfg):
@@ -67,6 +67,9 @@ def bind(cfg):
     vo = cfg["volt"]
     p.first = bool(cl["first"])
     p.contest = bool(cl["contest"])
+    p.ghost = cl["ghost"]
+    if not (p.ghost is False or p.ghost == "core"):      # by identity (1 == True)
+        raise ValueError("claim.ghost")
     p.ring = bool(ch["ring"])
     p.path = PATHS[ch["path"]]
     p.volt_first = bool(vo["first"])
@@ -95,6 +98,8 @@ def core_init(c, cfg):
     c.contest = None          # (x, y) of the contested ore named now (entry "contest" 1), None: none
     c.contest_lock = False    # the named ore was claimed: no other ore is named this game (one a game, 6.1 / O3)
     c.contest_key = None      # what contest_pick last ran on (it runs again only when this changes)
+    # claim.ghost "core" (docs/selection-argument-10.md 16): ore (x, y) -> {worker number: round of its R_DONE / R_BLOCKED}
+    c.ghost = {}
 
 
 def core_ore_added(c, e):
@@ -139,6 +144,28 @@ def core_done(c, typ, x, y, sender, r):
             print("V3CLOG r=%d contest reopen ore=(%d,%d)" % (r, x, y), file=sys.stderr)
         return True
     return False
+
+
+def core_ended(c, x, y, sender, typ, r):
+    """CoreUnit.process_reports, an R_DONE / R_BLOCKED not used up by core_done: claim.ghost "core" remembers that worker
+    `sender` ended ore (x, y) (the core gives that ore to that worker no more, assign_greedy)."""
+    if c.cp.ghost != "core" or sender is None:
+        return
+    c.ghost.setdefault((x, y), {})[sender] = r
+    if c.cfg["debug"]["log"]:
+        print("V3CLOG r=%d ghost mark ore=(%d,%d) w=%d typ=%d" % (r, x, y, sender, typ), file=sys.stderr)
+
+
+def core_worker_new(c, num, r):
+    """CoreUnit: worker number `num` was taken by a new builder (a spawn into a free number): claim.ghost "core" forgets
+    that number everywhere (the old worker of that number is gone)."""
+    if c.cp.ghost != "core":
+        return
+    for ore in list(c.ghost):
+        if c.ghost[ore].pop(num, None) is not None and c.cfg["debug"]["log"]:
+            print("V3CLOG r=%d ghost clear ore=(%d,%d) w=%d" % (r, ore[0], ore[1], num), file=sys.stderr)
+        if not c.ghost[ore]:
+            del c.ghost[ore]
 
 
 def core_ctrl_bits(c, sel):
@@ -341,6 +368,8 @@ def give(c, e, w, r, claimed):
         c.stats["contest_claimed"] = c.stats.get("contest_claimed", 0) + 1
         if c.cfg["debug"]["log"]:
             print("V3CLOG r=%d contest claimed ore=(%d,%d) by=%d" % (r, e["x"], e["y"], w), file=sys.stderr)
+    if c.cfg["debug"]["log"]:
+        print("V3CLOG r=%d give ore=(%d,%d) w=%d" % (r, e["x"], e["y"], w), file=sys.stderr)
     c.last_ore[w] = (e["x"], e["y"])
     claimed.append((e["x"], e["y"]))
     c.workers[w]["idle"] = -1
@@ -356,6 +385,7 @@ def assign_greedy(c, ct, r, free, opens, claimed):
         # (claim.contest: not the named contested ore, 5.3 / O3)
         if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1:
             continue
+        gh = c.ghost.get((e["x"], e["y"])) if c.cp.ghost == "core" else None
         best = None
         bd = 0
         for w in free:
@@ -364,6 +394,27 @@ def assign_greedy(c, ct, r, free, opens, claimed):
             if best is None or d < bd:
                 best = w
                 bd = d
+        if gh and best in gh:
+            # claim.ghost "core" (argument 10 16): the worker that ended this ore is not given it again (it would not take it)
+            first = best
+            best = None
+            bd = 0
+            for w in free:
+                if w in gh:
+                    continue
+                lo = c.last_ore.get(w)
+                d = 1000 + w if lo is None else abs(lo[0] - e["x"]) + abs(lo[1] - e["y"])
+                if best is None or d < bd:
+                    best = w
+                    bd = d
+            c.stats["ghost_skip"] = c.stats.get("ghost_skip", 0) + 1
+            if c.cfg["debug"]["log"]:
+                print("DL commit claim ghost skip ore=(%d,%d) w=%d r=%d" % (e["x"], e["y"], first, r), file=sys.stderr)
+                print("V3CLOG r=%d ghost skip-detail ore=(%d,%d) w=%d mr=%d born=%d others=%d to=%s" % (
+                    r, e["x"], e["y"], first, gh[first], c.workers[first]["born"], sum(1 for w in free if w not in gh),
+                    "none" if best is None else best), file=sys.stderr)
+            if best is None:
+                continue
         free.remove(best)
         give(c, e, best, r, claimed)
 
@@ -895,6 +946,13 @@ def pick_task(b):
             t = b.task
             if t is not None and t["O"] == i:
                 return t
+            if i in b.r3_own and b.cp.ghost == "core":
+                # claim.ghost "core" (argument 10 16, F7): another builder's R3 act is live on this ore's H (line.relay "act"
+                # keeps b.r3_own; empty otherwise): I do not take the task this round, I look again next round
+                b.stats["ghost_defer"] = b.stats.get("ghost_defer", 0) + 1
+                if b.logon:
+                    print("DL commit claim ghost defer ore=(%d,%d) r=%d" % (x, y, b.ct.get_current_round()), file=sys.stderr)
+                continue
             if b.logon and t is not None:
                 b.task_drop_dl(t, "pick_board_other")   # debug.log only: another claim of mine on the board replaces it
             b.path = None

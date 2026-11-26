@@ -395,6 +395,7 @@ class CoreUnit:
                     w["pend"] = False       # fold: its R_DONE is out, the closed ore counts (ti_done)
                 if dec_claim.core_done(self, typ, x, y, sender, r):
                     continue        # claim.contest used it up (dec_claim)
+                dec_claim.core_ended(self, x, y, sender, typ, r)        # claim.ghost "core": who ended this ore
                 self.close(x, y)
                 if self.ti_on and typ == comms.R_DONE and 0 <= x < self.W and 0 <= y < self.H:
                     e = self.ores.get((x, y))
@@ -617,6 +618,7 @@ class CoreUnit:
         ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6) | dec_claim.core_ring_bits(self))
         self.newnum = num & 63
         self.workers[num] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
+        dec_claim.core_worker_new(self, num, r)
         self.n_spawned += 1
         self.last_spawn = r
         return True
@@ -783,6 +785,7 @@ class CoreUnit:
             ct.write_store(comms.S_NEWNUM, (k & 63) | dec_claim.core_ring_bits(self))
             self.newnum = k & 63
             self.workers[k] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
+            dec_claim.core_worker_new(self, k, r)
             self.n_spawned += 1
             self.last_spawn = r
 

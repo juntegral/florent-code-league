@@ -279,6 +279,15 @@ _p("claim.first", False, SWITCH)
 #   왜: I8 H3 (the window before the ore is shut), I7 H4 mirror (가설, stage-1 cards).
 #   출처: docs/selection-argument-7.md 5.3, 7, 13.2 O3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
 _p("claim.contest", False, SWITCH)
+# claim.ghost — "core": the core remembers, per ore, the worker numbers that ended that ore with R_DONE or R_BLOCKED and
+#   gives that ore to none of them (dec_claim.assign_greedy; a number taken by a new builder is forgotten); a builder given
+#   an ore whose H has another builder's live R3 act (b.r3_own, line.relay "act") takes the task the next round instead.
+#   Logs (debug.log only): `DL commit claim ghost skip|defer ...`.
+#   왜: a worker that ended an ore never takes it again (builder.finished), so a re-opened ore given to it is a ghost claim
+#   (53 in 16 of the 35 argument-9 games, 150 rounds each); the core is the one place where every route of a re-open passes
+#   (card I1, one owner per resource). 출처: docs/selection-argument-10.md 16 (15 is replaced). 상태: switch (False in the
+#   base; "core" in entries.PKG1).
+_p("claim.ghost", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
