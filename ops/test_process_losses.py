@@ -212,21 +212,25 @@ class ProcessTest(unittest.TestCase):
                       row("l3", 1, mp="lofoten"),               # held-out map, not a top-five team: tagged
                       row("c1", 1, mp="mapx", opp=TOP)])        # a top-five team on another map: tagged
         s = self.run_it()
-        self.assertIn("skipped_holdout=3", s)
-        self.assertIn("ok=2", s)
+        # since 1c4f74f (2026-11-25) the verdict maps lofoten, samso, inari are refused for every opponent before the
+        # holdout check (never downloaded or decoded): l1, l2 and l3 are refused, h1 is held out, c1 is tagged
+        self.assertIn("refused_scoring_map=3", s)
+        self.assertIn("skipped_holdout=1", s)
+        self.assertIn("ok=1", s)
         tags = {t["key"]: t for t in self.jl("loss_tags.jsonl")}
-        for k in ("h1_1", "l1_1", "l2_1"):
-            self.assertEqual(tags[k]["skipped"], "holdout")
-            self.assertEqual(tags[k]["we_won"], False)
-            self.assertEqual(tags[k]["win_condition"], "core_destroyed")
+        self.assertEqual(tags["h1_1"]["skipped"], "holdout")
+        self.assertEqual(tags["h1_1"]["we_won"], False)
+        self.assertEqual(tags["h1_1"]["win_condition"], "core_destroyed")
+        self.assertNotIn("metrics", tags["h1_1"])
+        self.assertNotIn("tags", tags["h1_1"])
+        self.assertTrue(tags["h1_1"]["holdout_rule"].startswith("a"))
+        for k in ("l1_1", "l2_1", "l3_1"):
+            self.assertEqual(tags[k]["status"], "refused_scoring_map")
             self.assertNotIn("metrics", tags[k])
             self.assertNotIn("tags", tags[k])
-        self.assertTrue(tags["h1_1"]["holdout_rule"].startswith("a"))
-        self.assertTrue(tags["l1_1"]["holdout_rule"].startswith("b"))
-        self.assertEqual(tags["l3_1"]["status"], "ok")
         self.assertEqual(tags["c1_1"]["status"], "ok")
         got = [c.split()[2] for c in self.calls() if c.startswith("match replay")]
-        self.assertEqual(sorted(got), ["c1", "l3"])              # held-out games are never downloaded
+        self.assertEqual(sorted(got), ["c1"])                    # held-out and verdict-map games are never downloaded
         for mid in ("h1", "l1", "l2"):
             self.assertFalse(os.path.exists(os.path.join(self.scratch, "%s_game_1.replay26" % mid)))
 
