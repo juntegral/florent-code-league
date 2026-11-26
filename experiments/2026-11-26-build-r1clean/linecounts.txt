@@ -1,4 +1,4 @@
-$ for rev in 8f7c12e HEAD: wc -l of bots/v15/*.py at that revision (git archive)
+$ for rev in 8f7c12e HEAD(0bab963): wc -l of bots/v15/*.py at that revision (git archive)
 == 8f7c12e
     53 answer.py
     94 botcore.py
@@ -61,14 +61,14 @@ $ for rev in 8f7c12e HEAD: wc -l of bots/v15/*.py at that revision (git archive)
    490 world_home.py
    139 world_threat.py
  10911 total
-== HEAD
+== 0bab963
     26 answer.py
     94 botcore.py
   1501 builder.py
     10 c_log.py
     10 c_report.py
    254 comms.py
-   836 core_unit.py
+   832 core_unit.py
    909 dec_claim.py
   1744 dec_line.py
    628 dec_strike.py
@@ -106,4 +106,4 @@ $ for rev in 8f7c12e HEAD: wc -l of bots/v15/*.py at that revision (git archive)
     17 world_econ.py
    475 world_home.py
    139 world_threat.py
-  9522 total
+  9518 total
