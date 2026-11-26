@@ -1,0 +1,41 @@
+# 메인 세션의 다시 확인 (2026-11-26T00:14Z)
+cmd: python3 -I experiments/2026-11-26-build-stateslot/mkup.py $S/up fc9572e; UPSS=$S/up python3 -I experiments/2026-11-26-build-stateslot/runss.py --jobs 4
+result: 35/35 base_div=None log_div=None log_vs_base=None v3err=0; run files equal to the committed ones except cpu timings (0 non-cpu differences)
+
+$ UPSS=$S/up python3 -I experiments/2026-11-26-build-stateslot/runss.py --jobs 4 (35 games)
+539a6e1a_1 EMPEROR Tung senja    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=4 p99=599 max=1073 tle=0
+539a6e1a_2 EMPEROR Tung oresund  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=0 p99=89 max=495 tle=0
+539a6e1a_4 EMPEROR Tung dovre    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=29 p99=689 max=2168 tle=0
+539a6e1a_6 EMPEROR Tung tjorn    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=19 p99=522 max=1589 tle=0
+539a6e1a_7 EMPEROR Tung heimaey  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=7 p99=567 max=967 tle=0
+1304b08d_1 Pantheon     senja    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=15 p99=717 max=1250 tle=0
+539a6e1a_3 EMPEROR Tung fano     seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=13 p99=340 max=753 tle=0
+1304b08d_2 Pantheon     oresund  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=0 p99=95 max=660 tle=0
+1304b08d_3 Pantheon     fano     seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=28 p99=525 max=735 tle=0
+539a6e1a_5 EMPEROR Tung hallands seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=10 p99=495 max=1305 tle=0
+1304b08d_4 Pantheon     dovre    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=19 p99=520 max=1941 tle=0
+1304b08d_5 Pantheon     hallands seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=33 p99=553 max=1583 tle=0
+a5638776_1 Torsko       senja    seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=12 p99=545 max=952 tle=0
+1304b08d_7 Pantheon     heimaey  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=33 p99=541 max=881 tle=0
+1304b08d_6 Pantheon     tjorn    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=23 p99=394 max=1431 tle=0
+a5638776_3 Torsko       fano     seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=9 p99=483 max=779 tle=0
+a5638776_2 Torsko       oresund  seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=0 p99=102 max=469 tle=0
+a5638776_5 Torsko       hallands seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=31 p99=657 max=1579 tle=0
+a5638776_7 Torsko       heimaey  seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=14 p99=387 max=770 tle=0
+a5638776_6 Torsko       tjorn    seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=31 p99=464 max=1097 tle=0
+a5638776_4 Torsko       dovre    seat A: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=35 p99=558 max=1253 tle=0
+b2739e33_1 Cookie SE    senja    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=8 p99=597 max=998 tle=0
+b2739e33_2 Cookie SE    oresund  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=0 p99=87 max=630 tle=0
+b2739e33_3 Cookie SE    fano     seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=9 p99=454 max=856 tle=0
+b2739e33_6 Cookie SE    tjorn    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=13 p99=511 max=877 tle=0
+b2739e33_4 Cookie SE    dovre    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=26 p99=664 max=1066 tle=0
+b2739e33_5 Cookie SE    hallands seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=21 p99=746 max=1521 tle=0
+ee861731_2 Erebus       oresund  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=0 p99=79 max=509 tle=0
+ee861731_3 Erebus       fano     seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=16 p99=395 max=602 tle=0
+ee861731_1 Erebus       senja    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=33 p99=541 max=1346 tle=0
+b2739e33_7 Cookie SE    heimaey  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=16 p99=543 max=2623 tle=0
+ee861731_7 Erebus       heimaey  seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=8 p99=463 max=888 tle=0
+ee861731_5 Erebus       hallands seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=29 p99=669 max=1238 tle=0
+ee861731_6 Erebus       tjorn    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=27 p99=453 max=725 tle=0
+ee861731_4 Erebus       dovre    seat B: ok base_div=None log_div=None log_vs_base=None v3err=0 drops=39 p99=536 max=909 tle=0
+EXIT 0
