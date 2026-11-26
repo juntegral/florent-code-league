@@ -1,0 +1,49 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/review_lever_check.py
+group a sides us 994 opp 994 group b sides 946
+kinds a Counter({'unrated': 736, 'ladder': 258})
+win_condition a Counter({'core_destroyed': 610, 'titanium_collected': 380, 'coinflip': 3, 'harvesters': 1})
+win_condition b Counter({'core_destroyed': 291, 'titanium_collected': 176, 'coinflip': 6})
+our versions [(1, 70), (2, 35), (3, 80), (4, 10), (5, 89), (6, 38), (7, 28), (8, 14), (9, 16), (10, 77), (11, 18), (12, 159), (13, 5), (14, 3), (15, 60), (16, 28), (17, 28), (18, 28), (19, 30), (20, 38), (21, 28), (22, 28), (23, 28), (24, 28), (25, 28)]
+dates a 2026-11-19T17:08:12.521Z 2026-11-25T17:40:49.418Z
+us all       (905, 3851, {'cut': '19%', 'delivering_ti': '51%', 'isolated': '8%', 'leak': '10%', 'other': '0%', 'voltium': '13%'}, 156)
+opp in a     (905, 5501, {'cut': '0%', 'delivering_ti': '80%', 'isolated': '0%', 'leak': '3%', 'other': '0%', 'voltium': '16%'}, 18)
+b all        (888, 3349, {'cut': '8%', 'delivering_ti': '65%', 'isolated': '1%', 'leak': '8%', 'other': '0%', 'voltium': '18%'}, 30)
+b losers     (444, 1328, {'cut': '13%', 'delivering_ti': '55%', 'isolated': '2%', 'leak': '12%', 'other': '0%', 'voltium': '18%'}, 19)
+b winners    (444, 2021, {'cut': '5%', 'delivering_ti': '72%', 'isolated': '1%', 'leak': '5%', 'other': '0%', 'voltium': '18%'}, 11)
+us losers    (753, 2768, {'cut': '25%', 'delivering_ti': '37%', 'isolated': '10%', 'leak': '13%', 'other': '0%', 'voltium': '14%'}, 146)
+us winners   (152, 1083, {'cut': '2%', 'delivering_ti': '87%', 'isolated': '1%', 'leak': '1%', 'other': '0%', 'voltium': '9%'}, 10)
+us ver 0-14 (576, 2618, {'cut': '19%', 'delivering_ti': '52%', 'isolated': '8%', 'leak': '10%', 'other': '0%', 'voltium': '12%'}, 106)
+us ver 15-19 (163, 607, {'cut': '17%', 'delivering_ti': '52%', 'isolated': '7%', 'leak': '11%', 'other': '0%', 'voltium': '13%'}, 24)
+us ver 20-99 (166, 626, {'cut': '19%', 'delivering_ti': '46%', 'isolated': '8%', 'leak': '11%', 'other': '0%', 'voltium': '16%'}, 26)
+opp names a [('Pantheon', 181), ('Cookie SE', 147), ('The Flotte Experience', 107), ('Erebus', 107), ('EMPEROR Tung', 102), ('Merch Trader', 92), ('AlphaDuck', 89), ('O(1)', 68), ('we eat rocks', 50), ('Coreflood', 24), ('TF', 23), ('Gemini 4 Braincells', 4)]
+maps a [('oresund', 160), ('hallands', 146), ('dovre', 142), ('fano', 141), ('senja', 138), ('heimaey', 137), ('tjorn', 130)]
+maps b [('heimaey', 108), ('tjorn', 93), ('senja', 77), ('fano', 69), ('dovre', 68), ('hallands', 41), ('oresund', 17)]
+R100 us (978, 4042, {'cut': '16%', 'delivering_ti': '56%', 'isolated': '5%', 'leak': '9%', 'other': '0%', 'voltium': '14%'}, 136)
+R100 opp (978, 5035, {'cut': '0%', 'delivering_ti': '82%', 'isolated': '0%', 'leak': '3%', 'other': '0%', 'voltium': '15%'}, 18)
+R100 b losers (454, 1350, {'cut': '11%', 'delivering_ti': '58%', 'isolated': '1%', 'leak': '12%', 'other': '0%', 'voltium': '18%'}, 17)
+us harvesters r100 parity -> r150 shares (362, 2202, {'cut': '11%', 'delivering_ti': '70%', 'isolated': '4%', 'leak': '6%', 'other': '0%', 'voltium': '8%'}, 56)
+b harvesters r100 parity -> r150 shares (160, 829, {'cut': '4%', 'delivering_ti': '78%', 'isolated': '0%', 'leak': '7%', 'other': '0%', 'voltium': '12%'}, 3)
+--- by map r150 (us losers vs b losers)
+dovre us 126 16% 32% | b 67 12% 2%
+fano us 132 40% 3% | b 64 20% 2%
+hallands us 133 46% 4% | b 41 38% 2%
+heimaey us 119 37% 5% | b 108 14% 3%
+oresund us 70 0% 0% | b 17 0% 0%
+senja us 82 34% 3% | b 60 8% 1%
+tjorn us 91 27% 9% | b 87 13% 1%
+--- excluding dovre r150
+us (775, 3177, {'cut': '19%', 'delivering_ti': '57%', 'isolated': '3%', 'leak': '8%', 'other': '0%', 'voltium': '12%'}, 55)
+b  (754, 2731, {'cut': '8%', 'delivering_ti': '65%', 'isolated': '1%', 'leak': '8%', 'other': '0%', 'voltium': '18%'}, 24)
+dovre us (130, 674, {'cut': '16%', 'delivering_ti': '21%', 'isolated': '31%', 'leak': '18%', 'other': '0%', 'voltium': '15%'}, 101)
+dovre b  (134, 618, {'cut': '11%', 'delivering_ti': '64%', 'isolated': '1%', 'leak': '10%', 'other': '0%', 'voltium': '15%'}, 6)
+dovre us v20+ (25, 138, {'cut': '14%', 'delivering_ti': '15%', 'isolated': '33%', 'leak': '17%', 'other': '0%', 'voltium': '21%'}, 21)
+--- seat effect connected_ti r150
+us A 418 2.22
+us B 487 2.13
+b A 444 2.46
+b B 444 2.44
+opp A 487 4.78
+opp B 418 5.02
+per side harvesters r150: us 4.26 opp 6.08 b 3.77
+connected_ti per side r150: us 2.17 opp 4.89 b 2.45
+our harvester ratio vs actual opponent r150 {'<0.8': 492, 'mid': 300, '>1.25': 113, 'eq0': 0, 'inf': 0}

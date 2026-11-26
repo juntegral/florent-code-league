@@ -1,0 +1,36 @@
+cmd: python3 -I experiments/2026-11-26-arg9b-material/review_recount_relay.py experiments/2026-11-26-arg9b-material/relay10.json
+games 35
+act games 10 hold games 21 moved 22
+n acts 25 n holds 85
+Cookie SE fano 36 [4, 10] done  reconnected_stays 40 hit cf {'alive_rc4': True, 'conn_rc4': False, 'conn_rc': False, 'rounds_cf': 259, 'rc4_beyond_cf_end': False} built 2 conc [[453989449, 36, 'done']] overlap [] fa_match None
+Torsko senja 491 [14, 20] interrupted ld interrupted None expl:interrupted cf None built 0 conc [] overlap [] fa_match None
+Torsko fano 75 [8, 8] interrupted ld interrupted None expl:interrupted cf None built 1 conc [] overlap [[275279104, [11, 5], 76, 'done', 3], [564823809, [11, 5], 79, 'done', 0], [564823809, [9, 8], 81, 'spike', 0]] fa_match None
+Torsko dovre 143 [19, 19] interrupted ld interrupted None expl:interrupted cf None built 5 conc [] overlap [] fa_match None
+Torsko heimaey 75 [23, 1] interrupted ld reconnected_stays 82 hit cf {'alive_rc4': True, 'conn_rc4': False, 'conn_rc': False, 'rounds_cf': 237, 'rc4_beyond_cf_end': False} built 1 conc [] overlap [[344725758, [22, 2], 75, 'interrupted', 2]] fa_match None
+Erebus fano 85 [9, 8] done  outside_missing None expl:outside_missing cf None built 1 conc [[949276372, 93, 'done']] overlap [] fa_match None
+EMPEROR Tung fano 32 [4, 10] done  reconnected_stays 37 nd_cfconn cf {'alive_rc4': True, 'conn_rc4': True, 'conn_rc': False, 'rounds_cf': 292, 'rc4_beyond_cf_end': False} built 3 conc [[756259174, 32, 'done']] overlap [] fa_match None
+EMPEROR Tung hallands 155 [5, 13] done deliv reconnected_stays 159 hit cf {'alive_rc4': True, 'conn_rc4': False, 'conn_rc': False, 'rounds_cf': 737, 'rc4_beyond_cf_end': False} built 1 conc [] overlap [] fa_match None
+Pantheon hallands 66 [9, 5] interrupted ld interrupted None expl:interrupted cf None built 0 conc [] overlap [] fa_match None
+Pantheon heimaey 40 [0, 10] spike tile spike_new None expl:spike_new cf None built 0 conc [] overlap [] fa_match None
+Counter({'expl:interrupted': 4, 'hit': 3, 'expl:outside_missing': 1, 'nd_cfconn': 1, 'expl:spike_new': 1}) {'Cookie SE', 'EMPEROR Tung', 'Torsko'}
+builds field [(6, [], 0), (0, [], 0), (7, [], 0), (5, [], 0), (6, [], 0), (1, [], 0), (3, [], 0), (1, [], 0), (0, [], 0), (1, [], 0)]
+recomputed builds 30 misfire 0 [] new_at_r 0
+holds 85 H dead at hold 8 in vision 0 out 8
+h_alive_r0m1 False 8
+cf reconnect in 40: 19
+literal 12 recomp 12 alive_cut 7 recomp 7
+Counter({'Cookie SE': 4, 'Torsko': 3}) Counter({'Cookie SE': 7, 'Torsko': 3, 'EMPEROR Tung': 2})
+  Cookie SE senja 32 [15, 5] 45 alive True deadAtHold False arm40 55 beyond False invis False baseword None reopen-sent occ 34
+  Cookie SE senja 32 [14, 5] 47 alive True deadAtHold False arm40 60 beyond False invis True baseword 34 reopen-sent occ 33
+  Cookie SE senja 32 [15, 5] 45 alive True deadAtHold False arm40 55 beyond False invis True baseword None reopen-sent occ 33
+  Cookie SE hallands 64 [13, 5] 98 alive False deadAtHold False arm40 None beyond False invis True baseword None reopen-sent hgone 68
+  Cookie SE hallands 64 [9, 5] 90 alive True deadAtHold False arm40 95 beyond False invis True baseword None reopen-sent cap 80
+  Cookie SE hallands 212 [5, 13] 213 alive False deadAtHold True arm40 None beyond False invis False baseword None reopen-sent occ 219
+  Cookie SE hallands 230 [5, 13] 231 alive False deadAtHold True arm40 None beyond False invis False baseword None reopen-sent nof1 233
+  Torsko fano 50 [8, 8] 89 alive True deadAtHold False arm40 None beyond False invis True baseword 52 reopen-sent cap 65
+  Torsko fano 50 [8, 8] 89 alive True deadAtHold False arm40 None beyond False invis True baseword 52 reopen-sent cap 64
+  Torsko fano 142 [11, 5] 143 alive True deadAtHold False arm40 None beyond False invis False baseword None reopen-drop cap 156
+  EMPEROR Tung fano 39 [8, 1] 77 alive False deadAtHold False arm40 None beyond False invis False baseword 39 reopen-sent cap 54
+  EMPEROR Tung fano 55 [8, 1] 77 alive False deadAtHold True arm40 92 beyond False invis False baseword None reopen-drop hgone 58
+base_rb==r 0
+rb4_beyond_arm_end 0
