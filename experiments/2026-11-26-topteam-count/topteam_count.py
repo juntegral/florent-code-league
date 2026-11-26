@@ -15,7 +15,7 @@ live_line) come from experiments/2026-11-26-arg11-count/spike_count.py with RMAX
 Cost model (MODEL, same as pkg2-count/count_gap.py): cost = floor(base * scale / 100), scale = 100 + sum of the shares of the
 team's alive built entities (docs/florent-docs.md:1334, R-SCALE-01/04/05, R-DES-01); not checked against the Ti balance here.
 
-Usage: python3 -I experiments/2026-11-26-topteam-count/topteam_count.py [LIMIT]  -> rows.jsonl.gz (tee to topteam_count_log.txt)
+Usage: python3 -I experiments/2026-11-26-topteam-count/topteam_count.py [LIMIT]  -> rows_a.jsonl.gz, rows_b.jsonl.gz (tee to topteam_count_log.txt)
 """
 import gzip
 import json
@@ -326,15 +326,18 @@ def main():
     if lim:
         sels = sels[:lim]
     n_err = n_rows = 0
-    with Pool(2) as pool, gzip.open(os.path.join(HERE, "rows.jsonl.gz"), "wt") as fh:
+    fhs = {g_: gzip.open(os.path.join(HERE, "rows_%s.jsonl.gz" % g_), "wt") for g_ in "ab"}   # split: each file < 5 MB
+    with Pool(2) as pool:
         for res in pool.imap_unordered(safe, sels, chunksize=4):
             if isinstance(res, dict):
                 n_err += 1
                 print("error:", res)
                 continue
             for row in res:
-                fh.write(json.dumps(row, separators=(",", ":")) + "\n")
+                fhs[row["group"]].write(json.dumps(row, separators=(",", ":")) + "\n")
                 n_rows += 1
+    for f_ in fhs.values():
+        f_.close()
     print("games:", len(sels), "rows:", n_rows, "errors:", n_err)
     print("EXIT 1" if n_err else "EXIT 0")
 
