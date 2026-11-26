@@ -1,0 +1,211 @@
+$ python3 -I tools/params_lint.py bots/v15 --owners world_threat,dec_line,dec_claim,world_home,defend,dec_strike,builder,core_unit
+params_lint bots/v15: 115 settings, 22 constants, 24 bot modules read
+key                                kind      status     owner (params)     modules that read it (lines)
+cpu.soft_us                        setting   undecided  run                builder:479,801,1080,1171,1200; dec_strike:553; defend:218; spikes:174
+debug.report                       setting   default    run                botcore:13; dec_line:159; world_home:130
+debug.log                          setting   default    run                builder:100; core_unit:171,486,494,506,690; dec_claim:143,155,166,302,370,372...; dec_line:159; dec_strike:294,298,351; world_home:130
+debug.defx                         setting   default    run                builder:1364,1390; defend:251
+debug.mark                         setting   default    run                run_dlog:32
+debug.placebo_from                 setting   default    run                diag_placebo:18,26
+bots.n_open                        setting   undecided  dec_spawn          core_unit:31
+bots.n_max                         setting   undecided  dec_spawn          core_unit:32
+bots.respawn                       setting   undecided  dec_spawn          core_unit:556
+bots.spawn_gap                     setting   undecided  dec_spawn          core_unit:562
+bots.reserve_ti                    setting   undecided  dec_spawn          core_unit:564
+bots.eco_n_max                     setting   undecided  dec_spawn          core_unit:32
+bots.eco_more_from                 setting   undecided  dec_spawn          core_unit:545
+bots.eco_n_open                    setting   undecided  dec_spawn          core_unit:31
+spawn.safe                         setting   default    dec_spawn          core_unit:581
+bots.cull_idle                     setting   undecided  dec_pulse          core_unit:697
+bots.idle_rounds                   setting   undecided  dec_pulse          builder:330,1350
+eco_mode.pulse                     setting   undecided  dec_pulse          core_unit:124,438,633
+eco_mode.pulsers                   setting   undecided  dec_pulse          core_unit:634
+eco_mode.keep_ti                   setting   undecided  dec_pulse          core_unit:635
+eco_mode.start_slack               setting   undecided  dec_pulse          core_unit:636
+late.pulse_from                    setting   undecided  dec_pulse          core_unit:642,737
+late.pulse_keep_ti                 setting   undecided  dec_pulse          core_unit:644
+late.pulsers                       setting   undecided  dec_pulse          core_unit:643
+late.tiebreak_harvesters_at        setting   undecided  dec_tiebreak       core_unit:736
+claim.first                        setting   switch     dec_claim          dec_claim:68
+claim.contest                      setting   switch     dec_claim          dec_claim:69
+claim.ghost                        setting   switch     dec_claim          dec_claim:70
+chain.ring                         setting   switch     dec_claim          dec_claim:73
+chain.path                         setting   switch     dec_claim          dec_claim:74
+volt.first                         setting   switch     dec_claim          dec_claim:75
+volt.harvesters                    setting   undecided  dec_claim          dec_claim:76
+econ.assign_timeout                setting   undecided  dec_claim          dec_claim:78
+econ.build_order                   setting   undecided  dec_claim          dec_claim:83
+econ.max_chain                     setting   undecided  dec_claim          dec_claim:79
+econ.max_chain_far                 setting   undecided  dec_claim          dec_claim:80
+volt.max_chain                     setting   undecided  dec_claim          dec_claim:77
+econ.far_ore                       setting   undecided  dec_claim          dec_claim:81
+econ.claim_only_min_ti             setting   undecided  dec_claim          dec_claim:82
+rng.ties                           setting   undecided  dec_claim          dec_claim:84
+claim.assign                       setting   default    dec_claim          dec_claim:85
+econ.voltium                       setting   undecided  world_board        builder:344; core_unit:230
+econ.claim_enemy_side              setting   undecided  world_board        core_unit:240
+econ.ti_harvesters_early           setting   undecided  world_board        -
+econ.ti_harvesters_max             setting   undecided  world_board        -
+econ.expand_after_strike           setting   undecided  world_board        -
+econ.line_cap                      setting   default    world_econ         builder:711,734,1082,1084
+debug.threat_check                 setting   default    world_threat       world_threat:114
+posture.split                      setting   switch     dec_posture        builder:150; core_unit:96
+posture.near_d                     setting   undecided  dec_posture        core_unit:165
+explore.grid                       setting   undecided  dec_explore        builder:934
+home.sense                         setting   default    world_home         world_home:38
+line.heal                          setting   default    dec_line           dec_line:73
+line.rebuild                       setting   default    dec_line           dec_line:74
+line.duel.out_vision               setting   default    dec_line           dec_line:75
+line.duel.guard                    setting   switch     dec_line           dec_line:76
+ring.hold                          setting   switch     dec_line           dec_line:77
+ring.hold2                         setting   switch     dec_line           dec_line:78
+ring.corners                       setting   switch     dec_line           dec_line:79
+line.relay                         setting   switch     dec_line           dec_line:82
+strike.mode                        setting   default    dec_strike         dec_strike:139
+strike.squad                       setting   undecided  dec_strike         dec_strike:319,321,338,339,349
+strike.guns                        setting   undecided  dec_strike         dec_strike:79,164,289,395,425,548...
+strike.depart_volt                 setting   undecided  dec_strike         dec_strike:52
+strike.depart                      setting   switch     dec_strike         dec_strike:73,98,103,110,232
+strike.fire_volt                   setting   undecided  dec_strike         dec_strike:264,275,376,388
+strike.fire_ti                     setting   undecided  dec_strike         dec_strike:388
+strike.reinforce                   setting   undecided  dec_strike         dec_strike:549
+strike.arrive_wait                 setting   undecided  dec_strike         dec_strike:387
+strike.hold_max                    setting   undecided  dec_strike         dec_strike:394
+strike.retry_gap                   setting   undecided  dec_strike         dec_strike:414
+strike.home_keep                   setting   undecided  dec_strike         dec_strike:169,313,316,338
+strike.reburst_shots               setting   undecided  dec_strike         dec_strike:404
+gate.flow                          setting   switch     dec_strike         dec_strike:271
+gate.reserve2                      setting   default    dec_strike         dec_strike:173,303
+gate.recall                        setting   switch     dec_strike         dec_strike:243
+gate.clock                         setting   switch     dec_strike         dec_strike:177,281
+gate.ahead                         setting   switch     dec_strike         dec_strike:98,110,249
+strike.ring_min                    setting   default    dec_strike         dec_strike:491
+strike.ring_max                    setting   default    dec_strike         dec_strike:492,614
+strike.avoid_spike                 setting   default    dec_strike         dec_strike:503
+strike.rally_dist                  setting   undecided  dec_strike         dec_strike:184,474,533
+strike.hold_fire                   setting   default    dec_strike         dec_strike:132,395
+turret.hold                        setting   default    dec_turret_fire    turret:53
+defense.threat_r2                  setting   undecided  dec_turret_answer  core_unit:302
+defense.alarm_r2                   setting   undecided  dec_turret_answer  core_unit:444
+defense.alarm_hold                 setting   undecided  dec_turret_answer  core_unit:277,281,295,445
+defense.anti_turret                setting   undecided  dec_turret_answer  defend:260
+defense.turret_r2                  setting   undecided  dec_turret_answer  defend:44
+defense.ammo_reserve               setting   undecided  dec_turret_answer  defend:295
+defense.max_gunners                setting   undecided  dec_turret_answer  defend:295
+defense.retire_gunner              setting   undecided  dec_turret_answer  -
+defense.sentinel_first             setting   switch     defend             defend:280
+defense.heal                       setting   default    dec_core_heal      builder:1013; core_unit:537
+defense.heal_radius                setting   undecided  dec_core_heal      builder:1018; defend:269
+c3.narrow                          setting   switch     act_move           builder:1314; core_unit:581
+c3.age                             setting   undecided  act_move           builder:1317
+defense.spike_cost                 setting   undecided  act_move           builder:1339; defend:108
+defense.turret_line_cost           setting   undecided  act_move           builder:1339
+mines.detect                       setting   default    act_build          builder:360,898
+mines.clear                        setting   default    act_build          builder:376,903
+raid.dry                           setting   switch     dec_raid           builder:142; core_unit:90,279
+raid.keep                          setting   switch     dec_raid           spikes:140,229
+sweep.on                           setting   undecided  dec_sweep          builder:1189
+sweep.min_ti                       setting   undecided  dec_sweep          builder:1189
+eco_mode.script                    setting   default    book               core_unit:108
+eco.v4_script_only                 setting   default    book               builder:572; core_unit:637
+eco.stale                          setting   default    book               builder:498
+eco.yield                          setting   default    book               builder:529
+eco.conv_first                     setting   default    book               builder:818
+eco.stand                          setting   default    book               builder:848
+eco.end_tb                         setting   default    book               builder:1107
+eco.step_off                       setting   default    book               builder:1438
+eco.generic_keep_ti                setting   undecided  book               core_unit:638
+eco.generic_start_slack            setting   undecided  book               core_unit:639
+DL_CAP_METHOD                      constant  undecided  run                run_dlog:37,51
+DL_CAP_UNIT                        constant  undecided  run                run_dlog:40,48
+DL_CAP_IND                         constant  undecided  run                run_dlog:57
+DL_COLOURS                         constant  default    run                run_dlog:59
+MAX_HP                             constant  default    world_rules        answer:22,26
+GUN_DMG                            constant  default    world_rules        answer:22
+SPIKE_DMG                          constant  default    world_rules        answer:26; dec_line:322,338
+SPIKE_RELOAD                       constant  default    world_rules        answer:26; dec_line:322,336,337,482
+D8                                 constant  default    world_rules        dec_strike:506; defend:89
+HEAL_HP                            constant  default    world_rules        dec_line:322,342,530,1284,1289,1476; world_home:43,284
+HIT_DMG                            constant  default    world_rules        dec_line:301; world_home:43,50,278
+FLOW_WINDOW                        constant  default    world_rules        dec_line:247,651,874; dec_strike:220; world_home:260,297,449
+CORE_VIS_R2                        constant  default    world_rules        world_home:135,377
+STACK                              constant  default    world_rules        world_home:263,264
+LINE                               constant  default    world_rules        world_home:204,212,245
+LINEK                              constant  default    world_rules        dec_line:137,1257,1267; world_home:463
+CHAIN                              constant  default    world_rules        spikes:83,102
+STORE_LAG                          constant  default    world_rules        dec_line:199,204,214,221,224
+HARV_OUT                           constant  default    world_rules        dec_line:833,1137
+ROUND_LIMIT                        constant  default    world_rules        dec_line:833,1137
+CONV_TI                            constant  default    world_rules        dec_line:833,1137
+PRIO                               constant  undecided  world_rules        turret:24
+
+keys read by more than one module (owner-rule cases for step 3): 19
+  cpu.soft_us debug.report debug.log debug.defx econ.voltium posture.split defense.heal defense.heal_radius c3.narrow defense.spike_cost raid.dry eco.v4_script_only SPIKE_DMG SPIKE_RELOAD D8 HEAL_HP HIT_DMG FLOW_WINDOW LINEK
+keys read by no module (unused, or read in a form this scan does not see): 4
+  econ.ti_harvesters_early econ.ti_harvesters_max econ.expand_after_strike defense.retire_gunner
+whole sections handed on unread (their keys are read elsewhere): none
+keys read that params does not define: none
+accessor functions (a setting read by a parameter): v4eco -> eco[arg 0]
+owner rule: settings read outside their owner module: 61
+  cpu.soft_us                      owner run                also read by builder,dec_strike,defend,spikes
+  debug.report                     owner run                also read by botcore,dec_line,world_home
+  debug.log                        owner run                also read by builder,core_unit,dec_claim,dec_line,dec_strike,world_home
+  debug.defx                       owner run                also read by builder,defend
+  debug.mark                       owner run                also read by run_dlog
+  debug.placebo_from               owner run                also read by diag_placebo
+  bots.n_open                      owner dec_spawn          also read by core_unit
+  bots.n_max                       owner dec_spawn          also read by core_unit
+  bots.respawn                     owner dec_spawn          also read by core_unit
+  bots.spawn_gap                   owner dec_spawn          also read by core_unit
+  bots.reserve_ti                  owner dec_spawn          also read by core_unit
+  bots.eco_n_max                   owner dec_spawn          also read by core_unit
+  bots.eco_more_from               owner dec_spawn          also read by core_unit
+  bots.eco_n_open                  owner dec_spawn          also read by core_unit
+  spawn.safe                       owner dec_spawn          also read by core_unit
+  bots.cull_idle                   owner dec_pulse          also read by core_unit
+  bots.idle_rounds                 owner dec_pulse          also read by builder
+  eco_mode.pulse                   owner dec_pulse          also read by core_unit
+  eco_mode.pulsers                 owner dec_pulse          also read by core_unit
+  eco_mode.keep_ti                 owner dec_pulse          also read by core_unit
+  eco_mode.start_slack             owner dec_pulse          also read by core_unit
+  late.pulse_from                  owner dec_pulse          also read by core_unit
+  late.pulse_keep_ti               owner dec_pulse          also read by core_unit
+  late.pulsers                     owner dec_pulse          also read by core_unit
+  late.tiebreak_harvesters_at      owner dec_tiebreak       also read by core_unit
+  econ.voltium                     owner world_board        also read by builder,core_unit
+  econ.claim_enemy_side            owner world_board        also read by core_unit
+  econ.line_cap                    owner world_econ         also read by builder
+  posture.split                    owner dec_posture        also read by builder,core_unit
+  posture.near_d                   owner dec_posture        also read by core_unit
+  explore.grid                     owner dec_explore        also read by builder
+  turret.hold                      owner dec_turret_fire    also read by turret
+  defense.threat_r2                owner dec_turret_answer  also read by core_unit
+  defense.alarm_r2                 owner dec_turret_answer  also read by core_unit
+  defense.alarm_hold               owner dec_turret_answer  also read by core_unit
+  defense.anti_turret              owner dec_turret_answer  also read by defend
+  defense.turret_r2                owner dec_turret_answer  also read by defend
+  defense.ammo_reserve             owner dec_turret_answer  also read by defend
+  defense.max_gunners              owner dec_turret_answer  also read by defend
+  defense.heal                     owner dec_core_heal      also read by builder,core_unit
+  defense.heal_radius              owner dec_core_heal      also read by builder,defend
+  c3.narrow                        owner act_move           also read by builder,core_unit
+  c3.age                           owner act_move           also read by builder
+  defense.spike_cost               owner act_move           also read by builder,defend
+  defense.turret_line_cost         owner act_move           also read by builder
+  mines.detect                     owner act_build          also read by builder
+  mines.clear                      owner act_build          also read by builder
+  raid.dry                         owner dec_raid           also read by builder,core_unit
+  raid.keep                        owner dec_raid           also read by spikes
+  sweep.on                         owner dec_sweep          also read by builder
+  sweep.min_ti                     owner dec_sweep          also read by builder
+  eco_mode.script                  owner book               also read by core_unit
+  eco.v4_script_only               owner book               also read by builder,core_unit
+  eco.stale                        owner book               also read by builder
+  eco.yield                        owner book               also read by builder
+  eco.conv_first                   owner book               also read by builder
+  eco.stand                        owner book               also read by builder
+  eco.end_tb                       owner book               also read by builder
+  eco.step_off                     owner book               also read by builder
+  eco.generic_keep_ti              owner book               also read by core_unit
+  eco.generic_start_slack          owner book               also read by core_unit
+owner-rule check for world_threat,dec_line,dec_claim,world_home,defend,dec_strike,builder,core_unit: 0 settings read outside the owner

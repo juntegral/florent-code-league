@@ -1,0 +1,8 @@
+$ .venv/bin/python experiments/2026-11-26-build-pkg1b/unit_p5.py
+excluded nearest worker skipped, other free worker given     ok
+only the excluded worker free: ore stays open                ok
+another ore: nearest worker 0 given, no new skip             ok
+number reused by a new builder: forgotten, worker 0 given    ok
+off: nothing recorded, worker 0 given                        ok
+excluded worker not the nearest: no skip, base choice        ok
+ALL OK

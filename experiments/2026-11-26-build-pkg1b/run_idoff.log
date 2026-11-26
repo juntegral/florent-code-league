@@ -1,0 +1,18 @@
+$ RG_KEEP=$S/replays_idoff python3 -I experiments/2026-11-25-v15-step45/rungames15.py experiments/2026-11-26-build-pkg1b/rows_idoff.jsonl --grid $S/cand/v15/id_pkg1off.py bots/v4d/main.py,bots/_probe/spike_raider.py,bots/_probe/early_sentinel.py,bots/_probe/siege_drain.py senja,fano,dovre,hallands,tjorn,heimaey 1 --swap --tle 0
+cand/v15/id_pkg1off.py                   bots/v4d/main.py                         senja                  s1 exit=0 win=B core_destroyed turns=142 tle={'A': 0, 'B': 0} maxus={'A': 1415, 'B': 1155}
+bots/v4d/main.py                         cand/v15/id_pkg1off.py                   senja                  s1 exit=0 win=B core_destroyed turns=134 tle={'A': 0, 'B': 0} maxus={'A': 2262, 'B': 892}
+cand/v15/id_pkg1off.py                   bots/_probe/spike_raider.py              senja                  s1 exit=0 win=A core_destroyed turns=118 tle={'A': 0, 'B': 0} maxus={'A': 1256, 'B': 1091}
+bots/_probe/spike_raider.py              cand/v15/id_pkg1off.py                   senja                  s1 exit=0 win=B core_destroyed turns=133 tle={'A': 0, 'B': 0} maxus={'A': 1281, 'B': 1796}
+cand/v15/id_pkg1off.py                   bots/_probe/early_sentinel.py            senja                  s1 exit=0 win=A core_destroyed turns=116 tle={'A': 0, 'B': 0} maxus={'A': 1042, 'B': 768}
+bots/_probe/early_sentinel.py            cand/v15/id_pkg1off.py                   senja                  s1 exit=0 win=B core_destroyed turns=123 tle={'A': 0, 'B': 0} maxus={'A': 806, 'B': 975}
+cand/v15/id_pkg1off.py                   bots/_probe/siege_drain.py               senja                  s1 exit=0 win=A core_destroyed turns=120 tle={'A': 0, 'B': 0} maxus={'A': 1095, 'B': 673}
+bots/_probe/siege_drain.py               cand/v15/id_pkg1off.py                   senja                  s1 exit=0 win=B core_destroyed turns=129 tle={'A': 0, 'B': 0} maxus={'A': 841, 'B': 939}
+cand/v15/id_pkg1off.py                   bots/v4d/main.py                         fano                   s1 exit=0 win=A core_destroyed turns=126 tle={'A': 0, 'B': 0} maxus={'A': 509, 'B': 635}
+bots/v4d/main.py                         cand/v15/id_pkg1off.py                   fano                   s1 exit=0 win=B core_destroyed turns=79 tle={'A': 0, 'B': 0} maxus={'A': 892, 'B': 601}
+cand/v15/id_pkg1off.py                   bots/_probe/spike_raider.py              fano                   s1 exit=0 win=A core_destroyed turns=834 tle={'A': 0, 'B': 0} maxus={'A': 619, 'B': 317}
+bots/_probe/spike_raider.py              cand/v15/id_pkg1off.py                   fano                   s1 exit=0 win=B core_destroyed turns=530 tle={'A': 0, 'B': 0} maxus={'A': 473, 'B': 584}
+cand/v15/id_pkg1off.py                   bots/_probe/early_sentinel.py            fano                   s1 exit=0 win=A core_destroyed turns=123 tle={'A': 0, 'B': 0} maxus={'A': 826, 'B': 366}
+bots/_probe/early_sentinel.py            cand/v15/id_pkg1off.py                   fano                   s1 exit=0 win=B core_destroyed turns=154 tle={'A': 0, 'B': 0} maxus={'A': 293, 'B': 796}
+cand/v15/id_pkg1off.py                   bots/_probe/siege_drain.py               fano                   s1 exit=0 win=B titanium_collected turns=1000 tle={'A': 0, 'B': 0} maxus={'A': 872, 'B': 594}
+bots/_probe/siege_drain.py               cand/v15/id_pkg1off.py                   fano                   s1 exit=0 win=B core_destroyed turns=79 tle={'A': 0, 'B': 0} maxus={'A': 437, 'B': 556}
+cand/v15/id_pkg1off.py                   bots/v4d/main.py                         dovre                  s1 exit=0 win=B core_destroyed turns=223 tle={'A': 0, 'B': 0} maxus={'A': 1173, 'B': 1097}
