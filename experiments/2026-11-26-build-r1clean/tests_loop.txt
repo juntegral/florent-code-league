@@ -1,0 +1,15 @@
+$ python3 -I -m unittest discover -s loop/tests -t . -v   (last lines; full output not kept)
+  open(os.path.join(d, "007.md"), "w").write("- target: bots/_probe/x.py  (why)\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 95 tests in 12.533s
+
+OK
+
+NULL_RATE same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 48, 'confirm_new': 0}); stronger by 0.15/0.30/0.50 passed 58/94/100 of 100
+
+NULL_RATE_TARGET same-strength candidate passed 0 of 100 (stage passes {'health': 100, 'select': 47, 'champion_guard': 45, 'confirm_new': 0})
+Ran 95 tests in 12.533s
+OK
