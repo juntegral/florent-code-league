@@ -47,11 +47,23 @@ def core_dist(st, team, x, y):
     return min(abs(x - (c["x"] + dx)) + abs(y - (c["y"] + dy)) for dx in (0, 1) for dy in (0, 1))
 
 
-def chain_len(st, team, O, mode="truth"):
+def spike_reach(st, team):
+    """Tiles within Chebyshev 1 of a live enemy spike (R-SPK-01: a spike strikes its 8 neighbours)."""
+    out = set()
+    for (x, y), b in st.bld.items():
+        if b["kind"] == "spike" and b["team"] != team:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    out.add((x + dx, y + dy))
+    return out
+
+
+def chain_len(st, team, O, mode="truth", avoid=None):
     """Shortest conveyor chain (tiles) the bot's plan() could lay at this state, in the replay's truth: from an empty tile
     orthogonally beside O (plan's goals) to a source (an empty tile beside the core footprint, or beside a belt of mine
     that reaches the core: Builder.sources), over empty tiles (no building, not wall/void/ore: nav.chain_bfs takes env 0/1
     and no building). None = no such chain.
+    avoid: a set of tiles the chain may not use (e.g. spike_reach: a chain that keeps out of known spike reach).
     mode "own_dead_free": my belts that do not reach the core count as free tiles (the chain could run where my dead
     line lies); mode "own_dead_enemy_free": that and every enemy building but the core; mode "terrain": every building but the cores counts as free (the maze alone)."""
     g = G.flow_graph(st, team)
@@ -73,7 +85,8 @@ def chain_len(st, team, O, mode="truth"):
 
     def empty(x, y):
         t = st.env(x, y)
-        return t is not None and t not in (G.WALL, G.VOID, G.ORE_TI, G.ORE_V) and free_bld(x, y)
+        return t is not None and t not in (G.WALL, G.VOID, G.ORE_TI, G.ORE_V) and free_bld(x, y) and \
+            (avoid is None or (x, y) not in avoid)
     live = set() if mode == "terrain" else {p for p in reach if p != G.CORE and g["nodes"].get(p) in G.BELTS}
     srcs = set()
     for (x, y) in fp | live:

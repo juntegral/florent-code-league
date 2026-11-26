@@ -4,7 +4,8 @@ server games: c10.task_drops asserts it).
  (a) harvester-only / plan_far harvesters left unconnected: task_drop lines h=1 conn=0 with why finish_done:claim_only or
      finish_blocked:plan_far; per game and opponent; and for each, the first round (checked every 5 rounds from the drop
      while it stands unconnected) at which a chain within plan()'s limit exists in the replay's truth (c10.chain_len,
-     limit 12 on the enemy's side of the map, 40 else, 60 for Voltium) = the round a commitment that re-plans could act.
+     limit 12 on the enemy's side of the map, 40 else; Voltium the same, since plan() takes min(40, volt.max_chain 60) before the
+     far rule) = the round a commitment that re-plans could act.
  (b) cut episodes: a harvester of mine that reached the core at turn r-1 and stands at r without reaching it (graphfeat flow
      graph, every turn). Events per game; episode = the turns with >= 1 cut, events of one turn together. Fate within 40
      turns: reconnected (same harvester), died unconnected, still cut.
@@ -71,7 +72,9 @@ def work(g):
                 continue
             if d["opp_round"] is None and (r - d["r"]) % 5 == 0:
                 du, de = c10.core_dist(st, seat, *p), c10.core_dist(st, en, *p)
-                lim = 60 if d.get("env") == G.ORE_V else (c10.LIM_FAR if du > de else c10.LIM_NEAR)
+                if du is None or de is None:      # a core is gone (the game's last turns)
+                    continue
+                lim = c10.LIM_FAR if du > de else c10.LIM_NEAR     # Voltium: min(40, volt.max_chain 60) = 40, then far 12 (plan)
                 L = c10.chain_len(st, seat, p)
                 if L is not None and L <= lim:
                     d["opp_round"] = r; d["opp_len"] = L; d["opp_lim"] = lim

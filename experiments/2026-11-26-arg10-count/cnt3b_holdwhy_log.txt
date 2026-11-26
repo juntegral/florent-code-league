@@ -1,0 +1,50 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/cnt3b_holdwhy.py
+
+holds without a usable diagnostic copy: 0
+
+## act_during_hold (10 holds)
+
+| fail reasons seen during the hold (R3S near) | holds |
+|---|---|
+| tspike(+busy:ld) | 5 |
+| tspike | 3 |
+| no_near_line | 2 |
+
+first near line's reasons: {'tspike': 4, 'busy:ld,tspike': 4}
+
+## hold_miss (7 holds)
+
+| fail reasons seen during the hold (R3S near) | holds |
+|---|---|
+| tspike(+busy:ld,occ) | 2 |
+| tspike(+busy:defend,busy:ld) | 2 |
+| tspike(+occ) | 1 |
+| tspike(+busy:ld) | 1 |
+| tspike(+busy:squad) | 1 |
+
+first near line's reasons: {'tspike': 4, 'busy:ld,tspike': 3}
+
+## no_act_other (68 holds)
+
+| fail reasons seen during the hold (R3S near) | holds |
+|---|---|
+| tspike(+busy:ld,hspike) | 16 |
+| tspike(+hspike) | 9 |
+| tspike(+busy:ld,hspike,occ) | 5 |
+| tspike(+busy:ld,occ) | 5 |
+| tspike | 4 |
+| tspike(+busy:ld,nof1) | 4 |
+| tspike(+busy:defend,busy:ld,hspike) | 4 |
+| tspike(+busy:defend,hspike) | 4 |
+| tspike(+occ) | 3 |
+| tspike(+busy:ld) | 3 |
+| tspike(+busy:defend,busy:ld) | 3 |
+| tspike(+busy:defend,busy:squad,hspike) | 3 |
+| tspike(+hspike,occ) | 2 |
+| tspike(+busy:squad,hspike) | 1 |
+| busy:ld,occ | 1 |
+| tspike(+busy:defend,occ) | 1 |
+
+first near line's reasons: {'busy:ld,tspike,hspike': 18, 'busy:ld,tspike': 14, 'tspike': 12, 'tspike,hspike': 11, 'busy:defend,tspike,hspike': 10, 'busy:ld,occ': 1, 'busy:ld,occ,tspike,hspike': 1, 'busy:defend,tspike': 1}
+
+all holds, tspike seen vs not: {'tspike': 82, 'no_near_line': 2, 'busy:ld,occ': 1}

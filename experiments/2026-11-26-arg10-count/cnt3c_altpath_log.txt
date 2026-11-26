@@ -1,0 +1,32 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/cnt3c_altpath.py
+
+holds: 85
+
+| hold class | alt_free_within_lim | only_through_threat | no_chain_within_lim | H_dead |
+|---|---|---|---|---|
+| act_during_hold | 6 | 4 | 0 | 0 |
+| hold_miss | 4 | 2 | 1 | 0 |
+| no_act_other | 31 | 24 | 3 | 10 |
+
+holds where the shortest chain runs through spike reach but a threat-free chain within the limit exists (A2's detour case): 23 / 85; the shortest chain is already threat-free: 18
+  detour case: games 10, opponents 5, by class {'no_act_other': 22, 'act_during_hold': 1}; detour lengths (threat-free - shortest): [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 11, 11]
+
+| opp | map | r | class | base chain (truth) | threat-free chain | limit |
+|---|---|---|---|---|---|---|
+| Cookie SE | fano | 23 | act_during_hold | 2 | 2 | 40 |
+| EMPEROR Tung | fano | 19 | act_during_hold | 3 | 3 | 40 |
+| Erebus | fano | 76 | act_during_hold | 9 | None | 40 |
+| Erebus | fano | 76 | act_during_hold | 9 | None | 40 |
+| Pantheon | hallands | 53 | act_during_hold | 7 | 12 | 40 |
+| Pantheon | heimaey | 29 | act_during_hold | 13 | 13 | 40 |
+| Torsko | fano | 74 | act_during_hold | 3 | None | 40 |
+| Torsko | fano | 74 | act_during_hold | 3 | None | 40 |
+| Torsko | fano | 120 | act_during_hold | 2 | 2 | 40 |
+| Torsko | fano | 120 | act_during_hold | 2 | 2 | 40 |
+| Cookie SE | hallands | 64 | hold_miss | 2 | 2 | 40 |
+| Cookie SE | senja | 32 | hold_miss | 3 | 3 | 40 |
+| Cookie SE | senja | 32 | hold_miss | 4 | 4 | 40 |
+| Cookie SE | senja | 32 | hold_miss | 3 | 3 | 40 |
+| Torsko | fano | 50 | hold_miss | 3 | None | 40 |
+| Torsko | fano | 50 | hold_miss | 3 | None | 40 |
+| Torsko | fano | 142 | hold_miss | None | None | 40 |
