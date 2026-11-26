@@ -526,7 +526,21 @@ _p("ring.corners", False, SWITCH)
 #   one spike kills several tiles of a chain, and the old path's missing tiles re-laid in the old directions reconnect
 #   86/86 cut-alive pairs (experiments/2026-11-25-r1-counts F6); 80% of truth-clear events were seen whole by one builder
 #   (experiments/2026-11-25-r3-counts 2b). 출처: selection-argument-9 14.5-14.7 (14.7 item 8: the shadow first).
-#   상태: switch (False in the base; "shadow" in entries.RELAY_SHADOW; True in entries.RELAY20, main_ship3d_relay20.py).
+#   "act" (P1 R3c, docs/selection-argument-10.md 4.1, 6.1, 14.2; docs/build-pkg1-2026-11-26.md): True's knowledge, fire rule
+#   and steps with five changes. (1) No hold: reopen_check sends the base reopen as in the base (no R3_HOLD_FLAG message,
+#   no core hold). (2) The owner rule (14.2 item 1): the builder that starts an act on H owns H's re-link; no other act
+#   starts on H while it is live. A fire goes out only in the builder's report round with a claim on H in its report slot
+#   (an R_REOPEN on H whose stamp is the write round XOR dec_line.R3_CLAIM_START; the end of the act sends R3_CLAIM_END);
+#   every builder reads both report slots each turn (dec_line.relay_claims) and keeps the owner of each H; the even worker
+#   number of the round's report pair starts at once, the odd one the next round unless the even one claimed the same H in
+#   the same round (then it yields). The core ignores a claim (dec_line.core_claim_msg). (3) Pause, not end (14.2 item 4):
+#   another branch taking a turn of the act pauses it (Builder.commit_step, dec_line.relay_pause); W counts only the rounds
+#   the act used the turn. (4) H delivering (Builder.delivered_on over connected_peek) ends the act first in each step:
+#   `deliv` (14.2 item 5). (5) A conveyor of mine in another direction on a bundle tile ends it as `race_lost` (14.2 item 2).
+#   Bookkeeping: with debug.log, `DL commit relay <fire|start|pause|resume|end|yield> ...` stderr lines (commit_step).
+#   왜·출처: argument 10 14.2 (the review R3-R7: the R3 builder relinks faster than the base, 1/53 base relinks in 40 rounds).
+#   상태: switch (False in the base; "shadow" in entries.RELAY_SHADOW; True in entries.RELAY20, main_ship3d_relay20.py;
+#   "act" in entries.PKG1).
 _p("line.relay", False, SWITCH)
 
 # =====================================================================================================================

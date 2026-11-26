@@ -57,7 +57,7 @@ from params import CONV_TI, HARV_OUT, ROUND_LIMIT
 
 NAME = "line"
 OUT_VISION = ("off", "clocked")
-RELAY = (False, "shadow", True)
+RELAY = (False, "shadow", True, "act")
 
 
 class LineP:
@@ -79,8 +79,8 @@ def bind(cfg):
     p.corners = bool(rg["corners"])
     p.out_on = p.out_vision == "clocked"
     p.ring = p.ring_hold or p.ring2
-    p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*, log only) / True (acting R3)
-    if not (p.relay is False or p.relay is True or p.relay == "shadow"):     # RELAY, by identity (1 == True)
+    p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*, log only) / True (acting R3) / "act"
+    if not (p.relay is False or p.relay is True or p.relay == "shadow" or p.relay == "act"):    # RELAY, by identity (1 == True)
         raise ValueError("line.relay")
     return p
 
@@ -707,8 +707,12 @@ def _r3_end(b, ct, r, h, why):
         _r3log(b, ct, r, "end h=%s why=%s k=%d" % (_xy(b.W, h), why, len(bun)))
     if b.r3_act is not None and b.r3_act["h"] == h:
         # the bundle ended under the acting R3: H delivers again (deliv), every tile holds my conveyor in its old
-        # direction (alldone) or H is gone from my map (hgone)
-        _act_end(b, ct, r, "h-dead" if why == "hgone" else "done", why)
+        # direction (alldone) or H is gone from my map (hgone). "act" (argument 10 14.2 item 5): H delivering ends the act
+        # with its own reason, deliv
+        if why == "deliv" and b.lp.relay == "act":
+            _act_end(b, ct, r, "deliv", "bundle")
+        else:
+            _act_end(b, ct, r, "h-dead" if why == "hgone" else "done", why)
     if h in b.r3_defer:
         if why == "deliv":
             _r3_drop(b, ct, r, h, why)
@@ -800,6 +804,8 @@ def relay_eval(b, ct, r, busy, act=False):
         fails = []
         if h in b.r3_used:
             fails.append("used")
+        if h in b.r3_own:
+            fails.append("owned")       # "act" (argument 10 14.2 item 1): another builder's act on H is live
         if busy is not None:
             fails.append("busy:" + busy)
         else:
@@ -842,6 +848,8 @@ def relay_eval(b, ct, r, busy, act=False):
         except Exception:
             pass
         tiles = " ".join("%s:%d:%d" % (_xy(W, t), bun[t][0], 1 if bun[t][2] else 0) for t in miss)
+        if not fails and act and b.lp.relay == "act" and not _send_round(b, r):
+            continue                    # "act": a fire waits for my report round (the owner's claim goes out with it)
         if not fails:
             b.r3_used.add(h)
             b.r3_last[h] = "fire"
@@ -868,9 +876,12 @@ R3_TI_WAIT = FLOW_WINDOW
 
 def relay_site(b, ct, r):
     """R3's place in Builder.turn (before the task, 14.7 item 7). "shadow": relay_eval, log only, the turn is not used.
-    True: go on with the bundle in hand (_act_step), or start one when relay_eval fires. Returns True when R3 used the
-    turn (a move, a build, or a wait at the tile); the task then waits for a later turn."""
-    if b.lp.relay is not True:
+    True / "act": go on with the bundle in hand (_act_step), or start one when relay_eval fires. Returns True when R3 used
+    the turn (a move, a build, or a wait at the tile); the task then waits for a later turn.
+    "act" (argument 10 14.2 item 1, the owner rule): a fire goes out only in my report round (relay_eval, _send_round) with
+    my claim on H (relay_claim); the even worker number of the round's pair starts at once, the odd one starts the next
+    round unless the even one claimed the same H in the same round (relay_claims)."""
+    if b.lp.relay is not True and b.lp.relay != "act":
         relay_eval(b, ct, r, None)
         return False
     if b.r3_act is not None and _act_step(b, ct, r):
@@ -880,17 +891,141 @@ def relay_site(b, ct, r):
     f = relay_eval(b, ct, r, None, act=True)
     if f is None:
         return False
+    if b.lp.relay == "act":
+        relay_claim(b, f[0], R3_CLAIM_START)
+        b.r3_cl = (f[0], r)
+        if b.num & 1:
+            b.r3_pend = (f, r)          # the odd one of the pair: start next round unless the even one claimed H too
+            _r3log(b, ct, r, "claim h=%s pend" % _xy(b.W, f[0]))
+            _ev(b, "fire", r, f[0], "why=pend k=%d walk=%d W=%d" % (f[1], f[2], f[3]))
+            return False
+    _act_start(b, ct, r, f, 0)
+    return _act_step(b, ct, r)
+
+
+def _act_start(b, ct, r, f, pend):
     h, k, walk, Wn, miss = f
     W = b.W
     b.r3_act = {"h": h, "r0": r, "k": k, "walk0": walk, "W": Wn, "built": 0, "spent": 0, "tiw": 0, "moves": 0,
-                "waits": 0}
+                "waits": 0, "paused": 0, "pauses": 0, "inp": False, "pn": 0}
     b.path = None
     st = _st(b)
     st["r3_fire"] = st.get("r3_fire", 0) + 1
     _r3log(b, ct, r, "act h=%s k=%d walk=%d W=%d" % (_xy(W, h), k, walk, Wn))
+    _ev(b, "start", r, h, "why=fire k=%d walk=%d W=%d pend=%d" % (k, walk, Wn, pend))
     # one token (tools/replay/dl_decode.py reads 8 fields); the dot and the line's tile are H
     dl(b.cfg, ct, "line", "relay", "k=%d,tiles=%s" % (k, ";".join(_xy(W, t) for t in miss)), (h % W, h // W), b)
-    return _act_step(b, ct, r)
+
+
+# ---- line.relay "act": the owner rule (argument 10 14.2 item 1) over the report slots
+# R3_CLAIM_START / R3_CLAIM_END — an R_REOPEN on H's tile whose stamp is the write round (r & 511) XOR this value: my act on
+#   H starts / ends. A plain R_REOPEN carries the write round itself (builder.send_report), so the core and the builders tell
+#   a claim from a reopen by the XOR with the round the word was written in (the round before the reader's: one writer per
+#   slot and round, every word is read the round after it is written). The core ignores a claim (core_claim_msg).
+R3_CLAIM_START = 256
+R3_CLAIM_END = 128
+
+
+def _send_round(b, r):
+    """My report round (Builder.send_report's rotation): the round my claim is written, with the one of my pair partner."""
+    if b.num is None:
+        return False
+    P = max(1, (max(1, b.head[4]) + 1) // 2)
+    return r % P == (b.num // 2) % P
+
+
+def relay_claim(b, h, kind):
+    """Queue a claim on H (start or end); send_report writes it first, ahead of every other report."""
+    b.queue.append({"typ": comms.R_REOPEN, "x": h % b.W, "y": h // b.W, "sent": 0, "r3c": kind})
+
+
+def relay_claims(b, ct, r):
+    """"act", Builder.read_comms: read the claims of the last round in the two report slots. An owner per H (b.r3_own: H ->
+    the worker number of its live act; the lower number when two start H in the same round); an end clears it. Then my
+    pending odd fire (relay_site): yield when the even one of my pair claimed the same H in the same round, else start."""
+    seen = b.r3_seen
+    first = seen[0] is None
+    starts = {}
+    for k, s in enumerate(comms.S_REP):
+        v = ct.read_store(s)
+        if v == seen[k]:
+            continue
+        seen[k] = v
+        if first:
+            continue                    # my first read: a word of an earlier round is not told apart (no claim of mine yet)
+        x, y, typ, snd, stamp, valid = comms.unpack_report(v)
+        if typ != comms.R_REOPEN or not valid or snd == b.num:
+            continue
+        d = stamp ^ ((r - 1) & 511)
+        h = y * b.W + x
+        if d == R3_CLAIM_END:
+            if b.r3_own.get(h) == snd:
+                del b.r3_own[h]
+        elif d == R3_CLAIM_START:
+            if b.r3_cl == (h, r - 1) and snd > b.num:
+                continue                # the odd one of my pair claimed my H in my round: it yields (it reads mine)
+            starts.setdefault(h, []).append(snd)
+    nid = ct.read_store(comms.S_NEWID)
+    if nid != b.r3_nid:
+        if b.r3_nid is not None:
+            n = ct.read_store(comms.S_NEWNUM) & 63      # a new worker took this number: its earlier owner is gone
+            for h in [h for h, o in b.r3_own.items() if o == n]:
+                del b.r3_own[h]
+        b.r3_nid = nid
+    mine = b.r3_act["h"] if b.r3_act is not None else None
+    for h, ss in starts.items():
+        if h != mine and h not in b.r3_own:
+            b.r3_own[h] = min(ss)
+    pd = b.r3_pend
+    if pd is None:
+        return
+    b.r3_pend = None
+    f, r0 = pd
+    h = f[0]
+    o = b.r3_own.get(h)
+    if o is not None and o < b.num:
+        b.r3_used.discard(h)            # not an act of mine: H may be mine later, once that act ends
+        b.r3_last[h] = "yield"
+        st = _st(b)
+        st["r3_yield"] = st.get("r3_yield", 0) + 1
+        _r3log(b, ct, r, "yield h=%s to=%d" % (_xy(b.W, h), o))
+        _ev(b, "yield", r, h, "why=pair o=%d" % o)
+        return
+    b.r3_own.pop(h, None)
+    _act_start(b, ct, r, f, 1)
+
+
+def _ev(b, what, r, h, rest):
+    """"act": one bookkeeping event of my act, printed by Builder.commit_step as `DL commit relay ...` (debug.log only)."""
+    if b.logon:
+        b.r3_evq.append("DL commit relay %s r%d b%s %s %s" % (what, r, b.num, _xy(b.W, h), rest))
+
+
+def core_claim_msg(stamp, r):
+    """CoreUnit.process_reports, "act": an R_REOPEN that is a builder's claim (relay_claims), not a reopen: ignored."""
+    return (stamp ^ ((r - 1) & 511)) in (R3_CLAIM_START, R3_CLAIM_END)
+
+
+def relay_pause(b, ct, r, br):
+    """"act" (argument 10 14.2 item 4), Builder.commit_step: another branch took a turn of the act in hand: the act pauses
+    (it is not ended); the round is not counted against W. relay_resume: the act took the turn again."""
+    a = b.r3_act
+    a["paused"] += 1
+    if not a["inp"]:
+        a["inp"] = True
+        a["pauses"] += 1
+        a["pn"] = 0
+    a["pn"] += 1
+    st = _st(b)
+    st["r3_pause_rounds"] = st.get("r3_pause_rounds", 0) + 1
+    _ev(b, "pause", r, a["h"], "why=%s n=%d tot=%d" % (br, a["pn"], a["paused"]))
+
+
+def relay_resume(b, ct, r):
+    a = b.r3_act
+    if a["inp"]:
+        a["inp"] = False
+        _ev(b, "resume", r, a["h"], "why=site n=%d tot=%d" % (a["pn"], a["paused"]))
 
 
 def relay_interrupt(b, ct, r, br):
@@ -912,6 +1047,10 @@ def _act_end(b, ct, r, why, note=""):
     _r3log(b, ct, r, "stop h=%s why=%s%s built=%d spent=%d tiw=%d moves=%d waits=%d rounds=%d k=%d W=%d" % (
         _xy(b.W, h), why, (" note=" + note) if note else "", a["built"], a["spent"], a["tiw"], a["moves"], a["waits"],
         r - a["r0"], a["k"], a["W"]))
+    if b.lp.relay == "act":
+        relay_claim(b, h, R3_CLAIM_END)     # the owner rule: H is free for another builder's act once this is read
+        _ev(b, "end", r, h, "why=%s note=%s built=%d spent=%d used=%d paused=%d pauses=%d k=%d W=%d" % (
+            why, note or "-", a["built"], a["spent"], r - a["r0"] - a["paused"], a["paused"], a["pauses"], a["k"], a["W"]))
     if why != "done" and h in b.r3_defer:
         _r3_release(b, ct, r, h, why)
     return False
@@ -963,11 +1102,14 @@ def _act_step(b, ct, r):
     Returns True when the turn was used; every stop returns False and marks nothing new (H is used since the fire)."""
     a = b.r3_act
     h = a["h"]
+    mem = b.mem
+    W = b.W
+    act = b.lp.relay == "act"
+    if act and h in mem.harv and b.delivered_on(h, b.connected_peek(r)):
+        return _act_end(b, ct, r, "deliv")      # argument 10 14.2 item 5: H delivers (whoever linked it), first
     bun = b.r3_lost.get(h)
     if bun is None:
         return _act_end(b, ct, r, "done", "nobundle")
-    mem = b.mem
-    W = b.W
     if not _h_stands(b, ct, h):
         return _act_end(b, ct, r, "h-dead")
     sp = spikes.enemy_spikes(mem)
@@ -976,6 +1118,8 @@ def _act_step(b, ct, r):
     miss = []
     for t in sorted(bun):
         st = _tile_state(b, ct, t, bun[t][0])
+        if st == "other-dir" and act:
+            return _act_end(b, ct, r, "race_lost", _xy(W, t))   # 14.2 item 2: another line of mine took the tile first
         if st == "other-dir" or st == "occupied":
             return _act_end(b, ct, r, st, _xy(W, t))
         if st == "empty":
@@ -984,8 +1128,8 @@ def _act_step(b, ct, r):
         return _act_end(b, ct, r, "done")
     if any(_cheb1(W, s, t) for t in miss for s in sp):
         return _act_end(b, ct, r, "spike", "tile")
-    if a["W"] >= 0 and r - a["r0"] > a["W"]:
-        return _act_end(b, ct, r, "late")
+    if a["W"] >= 0 and r - a["r0"] - a.get("paused", 0) > a["W"]:
+        return _act_end(b, ct, r, "late")       # "act" (14.2 item 4): W counts the rounds the act used the turn only
     if (ROUND_LIMIT - 1 - r) * HARV_OUT < CONV_TI * len(miss):
         return _act_end(b, ct, r, "end")
     pos = ct.get_position()

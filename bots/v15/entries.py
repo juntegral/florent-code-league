@@ -13,6 +13,7 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
                  plays v13 (v13's seeding by unit id and line.hold off are gone from the code; git history has them).
   SHIP3D         SHIP3 with deterministic seeding (architecture 6; experiments/2026-11-25-v15-step45): an alias of BASE26
                  since the cleanup (the uploads of v15-v19 on SHIP3D had line.hold off: their trees are in git history)
+  PKG1           package 1 part P1 (argument 10 14): BASE26 + line.relay "act"; main_pkg1.py (upload entry, + MARK)
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
@@ -43,6 +44,10 @@ RELAY20 = dict(BASE20, **RELAY)                  # R3 acting (dec_line.relay_sit
 # TASKLOG20 = v20 + debug.log: diagnosis only (main_ship3d_tasklog20.py), never an upload entry
 TASKLOG = {"debug.log": True}
 TASKLOG20 = dict(BASE20, **TASKLOG)
+# package 1, part P1 (docs/selection-argument-10.md 14, docs/build-pkg1-2026-11-26.md): R3 acts only (no hold), owns H's re-link,
+# pauses when another branch takes the turn, ends when H delivers (deliv) or another line of mine took a tile (race_lost).
+# main_pkg1.py = PKG1 + MARK is the upload entry; c_log_pkg1.py = PKG1 + MARK + LOG is the local counting copy (never uploaded)
+PKG1 = dict(BASE26, **{"line.relay": "act"})
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

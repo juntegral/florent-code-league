@@ -410,6 +410,8 @@ class CoreUnit:
             elif typ == comms.R_REOPEN and self.line.p.relay is True and \
                     dec_line.core_reopen_hold(self.line, self, x, y, sender, stamp, r):
                 pass                        # line.relay True: a builder's hold of its reopen (or its cancel), kept here
+            elif typ == comms.R_REOPEN and self.line.p.relay == "act" and dec_line.core_claim_msg(stamp, r):
+                pass                        # line.relay "act": a builder's claim on its act (dec_line.relay_claims), no reopen
             elif typ == comms.R_REOPEN:
                 # fold's ti_done keeps the ore: a plain R_REOPEN of my ore is line.rebuild's (dec_line.reopen_check: the
                 # harvester still stands, its line was cut), not a lost harvester (experiments/2026-11-25-build-c1n-e3

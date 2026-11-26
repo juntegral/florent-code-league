@@ -127,6 +127,14 @@ class Builder:
         self.r3_act = None        # line.relay True: the bundle in hand {h, r0, k, W, built, spent, ...} (dec_line._act_step)
         self.r3_defer = {}        # line.relay True: H -> round its base reopen was held (dec_line.reopen_check, F10)
         self.r3_cap = {}          # line.relay True: H -> the round its held reopen lapses (hold round + W, dec_line._hold_window)
+        # line.relay "act" (argument 10 14.2): the owner rule over the report slots (dec_line.relay_claims) and the act's
+        # bookkeeping lines (commit_step)
+        self.r3_own = {}          # H -> worker number of another builder's live act on H (from its claims)
+        self.r3_pend = None       # (fire, round): my odd-number fire waiting one round for my pair partner's claim
+        self.r3_cl = None         # (H, round) of my last start claim
+        self.r3_seen = [None, None]   # the report slot words last read (a word is read once)
+        self.r3_nid = None        # S_NEWID last read (a new worker takes a number: that number's claims are void)
+        self.r3_evq = []          # debug.log: `DL commit relay ...` lines of this turn (dec_line._ev)
         self.mem.r3 = self.lp.relay is not False
         # claim.*, chain.*, volt.first: dec_claim (its settings, the contested ore)
         dec_claim.builder_init(self, cfg)
@@ -270,6 +278,8 @@ class Builder:
             dec, nr = comms.unpack_posture(ct.read_store(comms.S_ENEMY))
             self.near = nr if dec else None
         dec_claim.builder_read(self, ct, raw)
+        if self.lp.relay == "act":
+            dec_line.relay_claims(self, ct, r0)     # line.relay "act": the owners of acts (argument 10 14.2 item 1)
 
     def queue_report(self, typ, x, y, sent=0):
         key = (typ, x, y)
@@ -301,11 +311,15 @@ class Builder:
         if r % P != (self.num // 2) % P:
             return
         if keep:
-            urgent = [q for q in keep if q["typ"] == comms.R_SQUAD and q["sent"] == 0]
+            urgent = [q for q in keep if q.get("r3c") == dec_line.R3_CLAIM_START] or \
+                [q for q in keep if q.get("r3c") is not None] or \
+                [q for q in keep if q["typ"] == comms.R_SQUAD and q["sent"] == 0]     # line.relay "act": a claim first
             it = urgent[0] if urgent else min(keep, key=lambda q: q["sent"])
             k = it.get("k")
             st = r if k is None else (k | ((r & 63) << 3))
-            if it.get("st") is not None:
+            if it.get("r3c") is not None:
+                st = (r & 511) ^ it["r3c"]  # line.relay "act": a claim (dec_line.R3_CLAIM_START / END, relay_claims)
+            elif it.get("st") is not None:
                 st = it["st"]               # line.relay True: the hold flag and W (dec_line.R3_HOLD_FLAG)
             elif it["typ"] == comms.R_REOPEN and self.lp.relay is True:
                 st = r & 255                # line.relay True: bit 8 is the hold flag, so no other reopen sets it
@@ -1456,10 +1470,21 @@ class Builder:
             self.ev("raid stop task=%s ld=%s" % (self.task is not None, self.ld is not None))
             self.raid_t = None
             self.raid_g = None
-        if self.r3_act is not None and br != "site":
-            dec_line.relay_interrupt(self, ct, r, br or "other")   # line.relay True: another branch took the turn
+        if self.r3_act is not None:
+            if self.lp.relay == "act":
+                # line.relay "act" (argument 10 14.2 item 4): another branch took the turn: the act pauses, not ends
+                if br != "site":
+                    dec_line.relay_pause(self, ct, r, br or "other")
+                else:
+                    dec_line.relay_resume(self, ct, r)
+            elif br != "site":
+                dec_line.relay_interrupt(self, ct, r, br or "other")   # line.relay True: another branch took the turn
         if self.r3_lost and br != "site":
             dec_line.relay_eval(self, ct, r, br or "other")   # line.relay: not free this turn (log only)
+        if self.r3_evq:
+            for ln in self.r3_evq:          # debug.log only (dec_line._ev): the act's start / pause / resume / end
+                print(ln, file=sys.stderr)
+            self.r3_evq = []
 
     def task_drop_dl(self, t, why):
         """debug.log only (callers check self.logon): one stderr line when my task (claim of ore O) ends or is dropped,
