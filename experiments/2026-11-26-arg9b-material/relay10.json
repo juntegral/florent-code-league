@@ -48,6 +48,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 66
    },
    {
@@ -77,6 +79,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 55
    },
    {
@@ -106,6 +110,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": 34,
+    "arm_reopen_word_for_H_r_to_r3": 34,
     "arm_conn_in_40": 60
    },
    {
@@ -135,6 +141,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 55
    },
    {
@@ -161,6 +169,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 70,
+    "arm_reopen_word_for_H_r_to_r3": 70,
     "arm_conn_in_40": null
    }
   ],
@@ -427,6 +437,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 40,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      453989449,
+      36,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -497,6 +516,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 40,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      50742972,
+      36,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -593,6 +621,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 83,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -633,6 +664,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 40
    },
    {
@@ -659,6 +692,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 46
    },
    {
@@ -685,6 +720,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 40
    },
    {
@@ -711,6 +748,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 40
    },
    {
@@ -737,6 +776,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 46
    },
    {
@@ -763,6 +804,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 52
    },
    {
@@ -789,6 +832,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 52
    },
    {
@@ -815,6 +860,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 52
    },
    {
@@ -842,6 +889,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 31,
+    "arm_reopen_word_for_H_r_to_r3": 31,
     "arm_conn_in_40": 46
    },
    {
@@ -868,6 +917,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 79,
     "arm_conn_in_40": 83
    },
    {
@@ -894,6 +945,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 79,
     "arm_conn_in_40": 83
    }
   ],
@@ -906,6 +959,26 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 6,
+  "first_act_ties": [
+   [
+    50742972,
+    [
+     4,
+     10
+    ],
+    "reconnected_stays",
+    40
+   ],
+   [
+    453989449,
+    [
+     4,
+     10
+    ],
+    "reconnected_stays",
+    40
+   ]
+  ],
   "first_act_info": {
    "u": 50742972,
    "h": [
@@ -1006,6 +1079,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 31,
+    "arm_reopen_word_for_H_r_to_r3": 31,
     "arm_conn_in_40": 46
    }
   ],
@@ -1174,6 +1249,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 60,
+    "arm_reopen_word_for_H_r_to_r3": 60,
     "arm_conn_in_40": null
    }
   ],
@@ -1273,6 +1350,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1302,6 +1381,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 95
    },
    {
@@ -1332,6 +1413,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1359,6 +1442,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1386,6 +1471,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 231,
     "arm_conn_in_40": null
    },
    {
@@ -1416,6 +1503,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1443,6 +1532,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -1488,6 +1579,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1515,6 +1608,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1542,6 +1637,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 231,
     "arm_conn_in_40": null
    },
    {
@@ -1572,6 +1669,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -1599,6 +1698,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -1797,6 +1898,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 24,
+    "arm_reopen_word_for_H_r_to_r3": 24,
     "arm_conn_in_40": null
    },
    {
@@ -1823,6 +1926,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 24,
+    "arm_reopen_word_for_H_r_to_r3": 24,
     "arm_conn_in_40": null
    }
   ],
@@ -1976,6 +2081,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -2010,6 +2118,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -2036,6 +2146,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -2062,6 +2174,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 469,
+    "arm_reopen_word_for_H_r_to_r3": 469,
     "arm_conn_in_40": null
    },
    {
@@ -2088,6 +2202,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -2114,6 +2230,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -2140,6 +2258,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -2152,6 +2272,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 5,
+  "first_act_ties": [
+   [
+    841155233,
+    [
+     14,
+     20
+    ],
+    "interrupted",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 841155233,
    "h": [
@@ -2508,6 +2639,40 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      275279104,
+      [
+       11,
+       5
+      ],
+      76,
+      "done",
+      3
+     ],
+     [
+      564823809,
+      [
+       11,
+       5
+      ],
+      79,
+      "done",
+      0
+     ],
+     [
+      564823809,
+      [
+       9,
+       8
+      ],
+      81,
+      "spike",
+      0
+     ]
+    ],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -2598,6 +2763,56 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 80,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      564823809,
+      79,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [
+     [
+      564823809,
+      [
+       8,
+       8
+      ],
+      75,
+      "interrupted",
+      1
+     ],
+     [
+      564823809,
+      [
+       9,
+       8
+      ],
+      81,
+      "spike",
+      0
+     ],
+     [
+      275279104,
+      [
+       8,
+       8
+      ],
+      81,
+      "interrupted",
+      0
+     ],
+     [
+      564823809,
+      [
+       7,
+       14
+      ],
+      83,
+      "done",
+      0
+     ]
+    ],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -2646,6 +2861,56 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 80,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      275279104,
+      76,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [
+     [
+      564823809,
+      [
+       8,
+       8
+      ],
+      75,
+      "interrupted",
+      1
+     ],
+     [
+      564823809,
+      [
+       9,
+       8
+      ],
+      81,
+      "spike",
+      0
+     ],
+     [
+      275279104,
+      [
+       8,
+       8
+      ],
+      81,
+      "interrupted",
+      0
+     ],
+     [
+      564823809,
+      [
+       7,
+       14
+      ],
+      83,
+      "done",
+      0
+     ]
+    ],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -2698,6 +2963,60 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      564823809,
+      [
+       8,
+       8
+      ],
+      75,
+      "interrupted",
+      1
+     ],
+     [
+      275279104,
+      [
+       11,
+       5
+      ],
+      76,
+      "done",
+      3
+     ],
+     [
+      564823809,
+      [
+       11,
+       5
+      ],
+      79,
+      "done",
+      0
+     ],
+     [
+      275279104,
+      [
+       8,
+       8
+      ],
+      81,
+      "interrupted",
+      0
+     ],
+     [
+      564823809,
+      [
+       7,
+       14
+      ],
+      83,
+      "done",
+      0
+     ]
+    ],
     "stay": false,
     "r_c_late40": 103,
     "cf": null,
@@ -2759,6 +3078,50 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      275279104,
+      [
+       11,
+       5
+      ],
+      76,
+      "done",
+      3
+     ],
+     [
+      564823809,
+      [
+       11,
+       5
+      ],
+      79,
+      "done",
+      0
+     ],
+     [
+      564823809,
+      [
+       9,
+       8
+      ],
+      81,
+      "spike",
+      0
+     ],
+     [
+      564823809,
+      [
+       7,
+       14
+      ],
+      83,
+      "done",
+      0
+     ]
+    ],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -2801,6 +3164,50 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 83,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      275279104,
+      [
+       11,
+       5
+      ],
+      76,
+      "done",
+      3
+     ],
+     [
+      564823809,
+      [
+       11,
+       5
+      ],
+      79,
+      "done",
+      0
+     ],
+     [
+      564823809,
+      [
+       9,
+       8
+      ],
+      81,
+      "spike",
+      0
+     ],
+     [
+      275279104,
+      [
+       8,
+       8
+      ],
+      81,
+      "interrupted",
+      0
+     ]
+    ],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -2857,6 +3264,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 124,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      677355353,
+      120,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -2953,6 +3369,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 124,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      275279104,
+      120,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -2993,6 +3418,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 83
    },
    {
@@ -3022,6 +3449,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": 52,
+    "arm_reopen_word_for_H_r_to_r3": 52,
     "arm_conn_in_40": null
    },
    {
@@ -3048,6 +3477,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -3077,6 +3508,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": 52,
+    "arm_reopen_word_for_H_r_to_r3": 52,
     "arm_conn_in_40": null
    },
    {
@@ -3103,6 +3536,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -3129,6 +3564,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 61,
+    "arm_reopen_word_for_H_r_to_r3": 61,
     "arm_conn_in_40": null
    },
    {
@@ -3155,6 +3592,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 61,
+    "arm_reopen_word_for_H_r_to_r3": 61,
     "arm_conn_in_40": null
    },
    {
@@ -3184,6 +3623,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 80
    },
    {
@@ -3213,6 +3654,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": 80
    },
    {
@@ -3242,6 +3685,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 120,
     "arm_conn_in_40": 124
    },
    {
@@ -3271,6 +3716,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 120,
     "arm_conn_in_40": 124
    },
    {
@@ -3297,6 +3744,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 142,
     "arm_conn_in_40": 149
    },
    {
@@ -3326,6 +3775,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": true,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 144,
     "arm_conn_in_40": null
    },
    {
@@ -3352,6 +3803,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -3378,6 +3831,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -3390,6 +3845,17 @@
   "acts_distinct_H": 4,
   "hold_only": false,
   "r_div_vs_r_fire": 3,
+  "first_act_ties": [
+   [
+    564823809,
+    [
+     8,
+     8
+    ],
+    "interrupted",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 564823809,
    "h": [
@@ -3736,6 +4202,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -3770,6 +4239,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 198,
+    "arm_reopen_word_for_H_r_to_r3": 198,
     "arm_conn_in_40": null
    },
    {
@@ -3796,6 +4267,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 198,
+    "arm_reopen_word_for_H_r_to_r3": 198,
     "arm_conn_in_40": null
    }
   ],
@@ -3808,6 +4281,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 0,
+  "first_act_ties": [
+   [
+    840254634,
+    [
+     19,
+     19
+    ],
+    "interrupted",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 840254634,
    "h": [
@@ -4043,6 +4527,20 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 82,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      344725758,
+      [
+       22,
+       2
+      ],
+      75,
+      "interrupted",
+      2
+     ]
+    ],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -4126,6 +4624,20 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 82,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [
+     [
+      225013668,
+      [
+       23,
+       1
+      ],
+      75,
+      "interrupted",
+      1
+     ]
+    ],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -4222,6 +4734,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 102,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -4262,6 +4777,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 90,
     "arm_conn_in_40": null
    }
   ],
@@ -4274,6 +4791,26 @@
   "acts_distinct_H": 2,
   "hold_only": false,
   "r_div_vs_r_fire": 0,
+  "first_act_ties": [
+   [
+    225013668,
+    [
+     23,
+     1
+    ],
+    "reconnected_stays",
+    82
+   ],
+   [
+    344725758,
+    [
+     22,
+     2
+    ],
+    "reconnected_stays",
+    82
+   ]
+  ],
   "first_act_info": {
    "u": 225013668,
    "h": [
@@ -4428,6 +4965,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 37,
+    "arm_reopen_word_for_H_r_to_r3": 37,
     "arm_conn_in_40": null
    },
    {
@@ -4454,6 +4993,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 40,
+    "arm_reopen_word_for_H_r_to_r3": 40,
     "arm_conn_in_40": null
    },
    {
@@ -4480,6 +5021,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 37,
+    "arm_reopen_word_for_H_r_to_r3": 37,
     "arm_conn_in_40": null
    },
    {
@@ -4506,6 +5049,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 40,
+    "arm_reopen_word_for_H_r_to_r3": 40,
     "arm_conn_in_40": null
    }
   ],
@@ -4691,6 +5236,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      949276372,
+      93,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -4750,6 +5304,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      46058940,
+      85,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -4801,6 +5364,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 33,
+    "arm_reopen_word_for_H_r_to_r3": 33,
     "arm_conn_in_40": null
    },
    {
@@ -4827,6 +5392,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 33,
+    "arm_reopen_word_for_H_r_to_r3": 33,
     "arm_conn_in_40": null
    },
    {
@@ -4853,6 +5420,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 78,
+    "arm_reopen_word_for_H_r_to_r3": 78,
     "arm_conn_in_40": null
    },
    {
@@ -4879,6 +5448,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 78,
+    "arm_reopen_word_for_H_r_to_r3": 78,
     "arm_conn_in_40": null
    },
    {
@@ -4905,6 +5476,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 78,
+    "arm_reopen_word_for_H_r_to_r3": 78,
     "arm_conn_in_40": null
    }
   ],
@@ -4917,6 +5490,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 3,
+  "first_act_ties": [
+   [
+    46058940,
+    [
+     9,
+     8
+    ],
+    "outside_missing",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 46058940,
    "h": [
@@ -5129,6 +5713,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -5155,6 +5741,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 60,
+    "arm_reopen_word_for_H_r_to_r3": 60,
     "arm_conn_in_40": null
    },
    {
@@ -5181,6 +5769,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -5207,6 +5797,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -5360,6 +5952,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 81,
+    "arm_reopen_word_for_H_r_to_r3": 81,
     "arm_conn_in_40": null
    }
   ],
@@ -5491,6 +6085,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 36,
+    "arm_reopen_word_for_H_r_to_r3": 36,
     "arm_conn_in_40": null
    }
   ],
@@ -5684,6 +6280,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 37,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      756259174,
+      32,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -5740,6 +6345,15 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 37,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [
+     [
+      380108925,
+      32,
+      "done"
+     ]
+    ],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -5799,19 +6413,16 @@
     "stop_r": 120,
     "conn_before_r0m1": true,
     "h_alive_r0m1": false,
-    "r_c": 111,
-    "stay": true,
-    "r_c_late40": null,
-    "cf": {
-     "alive_rc4": true,
-     "conn_rc4": true,
-     "conn_rc": true,
-     "rounds_cf": 292,
-     "rc4_beyond_cf_end": false
-    },
+    "r_c": null,
+    "r_c_if_connected_at_start": 111,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
+    "stay": false,
+    "r_c_late40": 135,
+    "cf": null,
     "cf_conn_at_stop": true,
     "h_death_in_act": null,
-    "code": "reconnected_stays",
+    "code": "already_connected_at_start(other-dir)",
     "detail": null
    }
   ],
@@ -5843,6 +6454,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": 19,
+    "arm_reopen_word_for_H_r_to_r3": 19,
     "arm_conn_in_40": 37
    },
    {
@@ -5872,6 +6485,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": false,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": 19,
+    "arm_reopen_word_for_H_r_to_r3": 19,
     "arm_conn_in_40": 37
    },
    {
@@ -5901,6 +6516,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": 39,
+    "arm_reopen_word_for_H_r_to_r3": 39,
     "arm_conn_in_40": null
    },
    {
@@ -5931,6 +6548,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 57,
     "arm_conn_in_40": 92
    },
    {
@@ -5957,6 +6576,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 64,
+    "arm_reopen_word_for_H_r_to_r3": 64,
     "arm_conn_in_40": null
    },
    {
@@ -5984,6 +6605,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    },
    {
@@ -6010,6 +6633,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 367,
     "arm_conn_in_40": null
    },
    {
@@ -6036,6 +6661,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 568,
     "arm_conn_in_40": null
    },
    {
@@ -6062,6 +6689,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 666,
     "arm_conn_in_40": null
    },
    {
@@ -6088,6 +6717,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 666,
     "arm_conn_in_40": null
    },
    {
@@ -6114,6 +6745,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 873,
     "arm_conn_in_40": null
    }
   ],
@@ -6126,6 +6759,26 @@
   "acts_distinct_H": 2,
   "hold_only": false,
   "r_div_vs_r_fire": 1,
+  "first_act_ties": [
+   [
+    380108925,
+    [
+     4,
+     10
+    ],
+    "reconnected_stays",
+    37
+   ],
+   [
+    756259174,
+    [
+     4,
+     10
+    ],
+    "reconnected_stays",
+    37
+   ]
+  ],
   "first_act_info": {
    "u": 380108925,
    "h": [
@@ -6229,6 +6882,8 @@
     "rb4_beyond_arm_end": false,
     "hold_miss_literal": true,
     "hold_miss_alive_cut": false,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": 57,
     "arm_conn_in_40": 92
    },
    {
@@ -6256,6 +6911,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": null,
+    "arm_reopen_word_for_H_r_to_r3": null,
     "arm_conn_in_40": null
    }
   ],
@@ -6395,6 +7052,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 82,
+    "arm_reopen_word_for_H_r_to_r3": 82,
     "arm_conn_in_40": null
    }
   ],
@@ -6513,6 +7172,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": 159,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": true,
     "r_c_late40": null,
     "cf": {
@@ -6538,6 +7200,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 0,
+  "first_act_ties": [
+   [
+    675690647,
+    [
+     5,
+     13
+    ],
+    "reconnected_stays",
+    159
+   ]
+  ],
   "first_act_info": {
    "u": 675690647,
    "h": [
@@ -6698,6 +7371,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 27,
+    "arm_reopen_word_for_H_r_to_r3": 27,
     "arm_conn_in_40": null
    },
    {
@@ -6724,6 +7399,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 27,
+    "arm_reopen_word_for_H_r_to_r3": 27,
     "arm_conn_in_40": null
    },
    {
@@ -6750,6 +7427,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 39,
+    "arm_reopen_word_for_H_r_to_r3": 39,
     "arm_conn_in_40": null
    }
   ],
@@ -6874,6 +7553,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 37,
+    "arm_reopen_word_for_H_r_to_r3": 37,
     "arm_conn_in_40": null
    }
   ],
@@ -7095,6 +7776,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -7129,6 +7813,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 54,
+    "arm_reopen_word_for_H_r_to_r3": 54,
     "arm_conn_in_40": null
    }
   ],
@@ -7141,6 +7827,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 2,
+  "first_act_ties": [
+   [
+    125913056,
+    [
+     9,
+     5
+    ],
+    "interrupted",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 125913056,
    "h": [
@@ -7271,6 +7968,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 36,
+    "arm_reopen_word_for_H_r_to_r3": 36,
     "arm_conn_in_40": null
    },
    {
@@ -7297,6 +7996,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 36,
+    "arm_reopen_word_for_H_r_to_r3": 36,
     "arm_conn_in_40": null
    }
   ],
@@ -7401,6 +8102,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -7468,6 +8172,9 @@
     "conn_before_r0m1": false,
     "h_alive_r0m1": true,
     "r_c": null,
+    "r_c_if_connected_at_start": null,
+    "concurrent_same_H": [],
+    "other_acts_overlapping": [],
     "stay": false,
     "r_c_late40": null,
     "cf": null,
@@ -7529,6 +8236,8 @@
     "base_rb": null,
     "arm_conn_at_rb4": null,
     "arm_alive_at_rb4": null,
+    "base_reopen_word_for_H_r_to_r3": 30,
+    "arm_reopen_word_for_H_r_to_r3": 30,
     "arm_conn_in_40": null
    }
   ],
@@ -7541,6 +8250,17 @@
   "acts_distinct_H": 1,
   "hold_only": false,
   "r_div_vs_r_fire": 2,
+  "first_act_ties": [
+   [
+    60813726,
+    [
+     0,
+     10
+    ],
+    "spike_new",
+    null
+   ]
+  ],
   "first_act_info": {
    "u": 60813726,
    "h": [

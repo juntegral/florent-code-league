@@ -1,0 +1,133 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "seed": 924081363,
+ "base_first_divergence": null,
+ "base_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 135
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 135
+  },
+  135,
+  135
+ ],
+ "cpu": {
+  "turns": 1105,
+  "p50": 131,
+  "p99": 535,
+  "max": 765,
+  "tle": 0
+ },
+ "tasklog_first_divergence": null,
+ "tasklog_result": [
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 135
+  },
+  {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 135
+  },
+  135,
+  135
+ ],
+ "v3err": 0,
+ "task_drop": [
+  {
+   "why": "finish_done:delivered",
+   "r": "9",
+   "num": "0",
+   "birth": "1",
+   "uid": "330900314",
+   "x": "15",
+   "y": "20",
+   "st": "task",
+   "since": "1",
+   "h": "1",
+   "conn": "1",
+   "placed": "1",
+   "jobs": "0",
+   "left": "0",
+   "co": "0",
+   "rp": "0",
+   "sq": "0",
+   "bd": "2:0"
+  },
+  {
+   "why": "finish_blocked:enemy_bld",
+   "r": "10",
+   "num": "2",
+   "birth": "3",
+   "uid": "59347008",
+   "x": "22",
+   "y": "17",
+   "st": "defend",
+   "since": "9",
+   "h": "0",
+   "conn": "-",
+   "placed": "0",
+   "jobs": "5",
+   "left": "5",
+   "co": "0",
+   "rp": "0",
+   "sq": "0",
+   "bd": "2:2"
+  },
+  {
+   "why": "finish_done:delivered",
+   "r": "26",
+   "num": "0",
+   "birth": "1",
+   "uid": "330900314",
+   "x": "14",
+   "y": "20",
+   "st": "task",
+   "since": "18",
+   "h": "1",
+   "conn": "1",
+   "placed": "1",
+   "jobs": "0",
+   "left": "0",
+   "co": "0",
+   "rp": "0",
+   "sq": "0",
+   "bd": "2:0"
+  },
+  {
+   "why": "finish_done:delivered",
+   "r": "28",
+   "num": "1",
+   "birth": "2",
+   "uid": "37009095",
+   "x": "22",
+   "y": "24",
+   "st": "task",
+   "since": "15",
+   "h": "1",
+   "conn": "1",
+   "placed": "1",
+   "jobs": "0",
+   "left": "0",
+   "co": "0",
+   "rp": "0",
+   "sq": "0",
+   "bd": "2:1"
+  }
+ ],
+ "task_drop_unparsed": 0,
+ "log_vs_base_first_divergence": null,
+ "log_vs_base_rounds": [
+  135,
+  135
+ ]
+}

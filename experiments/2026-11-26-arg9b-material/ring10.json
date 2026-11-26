@@ -1,0 +1,2096 @@
+[
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4",
+  "team": "Cookie SE",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 427,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": 2,
+  "r_div_raw": 0,
+  "r_div_kinds": [
+   "ents",
+   "team"
+  ],
+  "r_div_slots": {},
+  "dl_ring": [
+   [
+    1,
+    1,
+    "b0@1",
+    328942281,
+    [
+     5,
+     1
+    ],
+    "chain.plan",
+    "ring",
+    "barrier"
+   ]
+  ],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 1,
+   "fires_rows": [
+    [
+     1,
+     "b0@1",
+     328942281,
+     [
+      5,
+      1
+     ],
+     "barrier"
+    ]
+   ],
+   "b": {
+    "fires": [
+     {
+      "r": 1,
+      "unit": "b0@1",
+      "uid": 328942281,
+      "ore": [
+       5,
+       1
+      ],
+      "chk1_is_first_titanium_plan_ore": true,
+      "chk1_is_first_titanium_harvester_tile": false,
+      "chk1_is_first_titanium_plan_of_this_builder": true,
+      "first_titanium_plan_of_this_builder": [
+       1,
+       [
+        5,
+        1
+       ]
+      ],
+      "refire": false,
+      "harvester_life_on_O": [
+       [
+        11,
+        null,
+        44861,
+        null
+       ]
+      ],
+      "chk2_enemy_spike_adjacent_true": [
+       0,
+       0
+      ],
+      "chk2_known_approx": 0,
+      "plan_barrier_jobs": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "plan_jobs": 7,
+      "plan_conveyor_tiles": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "barriers_built_in_60": {
+       "4,0": 2,
+       "5,0": 5,
+       "6,1": 6,
+       "5,2": 7
+      },
+      "k_planned": 4,
+      "k_built_in_60": 4,
+      "unbuilt_tiles_occupant_at_window_end": {},
+      "ring_complete_round": 7,
+      "builder_dead_round_in_window": null,
+      "builder_hp_loss_rounds": [],
+      "game_ended_before_window_end": false,
+      "chk3_ring_all_built_60": true,
+      "chk3_exempt_builder_lost_or_attacked": false,
+      "chk3_planned_tiles_still_free_at_window_end": [],
+      "chk3_barriers_all_built_by_us": true,
+      "chk3_misfire": false,
+      "free_ring_tiles_at_window_end": [],
+      "chk4_min_region_size_cap60": 60,
+      "chk4_trapped_rounds": [],
+      "chk4_trapped": false,
+      "r3_first_enemy_near": {
+       "builder_cheb2": 291,
+       "builder_cheb1": null,
+       "spike_cheb2": null,
+       "spike_cheb1": null
+      },
+      "r3_free_ring_tiles_then": {
+       "builder_cheb2": []
+      },
+      "ring_barriers_lost": []
+     }
+    ],
+    "first_ti_plan": {
+     "round": 1,
+     "uid": 328942281,
+     "ore": [
+      5,
+      1
+     ]
+    },
+    "first_ti_harvester": {
+     "round": 6,
+     "tile": [
+      1,
+      5
+     ]
+    }
+   },
+   "fires": [
+    {
+     "plan_mode": [
+      "out"
+     ],
+     "last_plan_event_for_ore": [
+      1,
+      "out"
+     ],
+     "r_fire": 1,
+     "ore": [
+      5,
+      1
+     ],
+     "is_first_ti_plan": true,
+     "is_first_ti_harvester_tile": false,
+     "planned": 4,
+     "plan_from_log": true,
+     "built_in_60": 4,
+     "ring_complete_round": 7,
+     "ring_complete_le_20": true,
+     "harvester_life": [
+      [
+       11,
+       null,
+       44861,
+       null
+      ]
+     ],
+     "spikes_beside_H_all_ring_standing": [],
+     "spikes_beside_H_ring_incomplete": [],
+     "enemy_came": [
+      108,
+      "spike",
+      3
+     ],
+     "H_loss_round": null,
+     "H_loss_cause": null,
+     "H_first_birth": 11,
+     "ring_barrier_first_lost": null,
+     "rounds_ring_loss_to_H_loss": null,
+     "base_H_life_on_O": "seat differs or no base game"
+    }
+   ]
+  },
+  "reaction": {
+   "scene": "ore [5, 1], ring tiles = Chebyshev 1 around it; window after r_div",
+   "arm_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 4,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "arm_to_end": {
+    "window": [
+     3,
+     426
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 5,
+    "enemy_builder_rounds_le5": 161,
+    "last_enemy_builder_round_le5": 426,
+    "first_same_line_spike": null
+   },
+   "cf_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 4,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "cf_to_end": {
+    "window": [
+     3,
+     424
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 5,
+    "enemy_builder_rounds_le5": 159,
+    "last_enemy_builder_round_le5": 424,
+    "first_same_line_spike": null
+   }
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_3",
+  "team": "Cookie SE",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5",
+  "team": "Cookie SE",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 506,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 13,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_7",
+  "team": "Cookie SE",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 468,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_2",
+  "team": "Cookie SE",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": null,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_1",
+  "team": "Cookie SE",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 276,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_6",
+  "team": "Cookie SE",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 17,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_4",
+  "team": "EMPEROR Tung",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 336,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": 2,
+  "r_div_raw": 0,
+  "r_div_kinds": [
+   "ents",
+   "team"
+  ],
+  "r_div_slots": {},
+  "dl_ring": [
+   [
+    1,
+    1,
+    "b0@1",
+    809321892,
+    [
+     5,
+     1
+    ],
+    "chain.plan",
+    "ring",
+    "barrier"
+   ]
+  ],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 1,
+   "fires_rows": [
+    [
+     1,
+     "b0@1",
+     809321892,
+     [
+      5,
+      1
+     ],
+     "barrier"
+    ]
+   ],
+   "b": {
+    "fires": [
+     {
+      "r": 1,
+      "unit": "b0@1",
+      "uid": 809321892,
+      "ore": [
+       5,
+       1
+      ],
+      "chk1_is_first_titanium_plan_ore": true,
+      "chk1_is_first_titanium_harvester_tile": false,
+      "chk1_is_first_titanium_plan_of_this_builder": true,
+      "first_titanium_plan_of_this_builder": [
+       1,
+       [
+        5,
+        1
+       ]
+      ],
+      "refire": false,
+      "harvester_life_on_O": [
+       [
+        11,
+        null,
+        40129,
+        null
+       ]
+      ],
+      "chk2_enemy_spike_adjacent_true": [
+       0,
+       0
+      ],
+      "chk2_known_approx": 0,
+      "plan_barrier_jobs": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "plan_jobs": 7,
+      "plan_conveyor_tiles": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "barriers_built_in_60": {
+       "4,0": 2,
+       "5,0": 5,
+       "6,1": 6,
+       "5,2": 7
+      },
+      "k_planned": 4,
+      "k_built_in_60": 4,
+      "unbuilt_tiles_occupant_at_window_end": {},
+      "ring_complete_round": 7,
+      "builder_dead_round_in_window": null,
+      "builder_hp_loss_rounds": [],
+      "game_ended_before_window_end": false,
+      "chk3_ring_all_built_60": true,
+      "chk3_exempt_builder_lost_or_attacked": false,
+      "chk3_planned_tiles_still_free_at_window_end": [],
+      "chk3_barriers_all_built_by_us": true,
+      "chk3_misfire": false,
+      "free_ring_tiles_at_window_end": [],
+      "chk4_min_region_size_cap60": 60,
+      "chk4_trapped_rounds": [],
+      "chk4_trapped": false,
+      "r3_first_enemy_near": {
+       "builder_cheb2": 47,
+       "builder_cheb1": 48,
+       "spike_cheb2": 72,
+       "spike_cheb1": null
+      },
+      "r3_free_ring_tiles_then": {
+       "builder_cheb2": [],
+       "builder_cheb1": [],
+       "spike_cheb2": []
+      },
+      "ring_barriers_lost": [
+       [
+        81,
+        [
+         4,
+         0
+        ]
+       ]
+      ]
+     }
+    ],
+    "first_ti_plan": {
+     "round": 1,
+     "uid": 809321892,
+     "ore": [
+      5,
+      1
+     ]
+    },
+    "first_ti_harvester": {
+     "round": 6,
+     "tile": [
+      1,
+      5
+     ]
+    }
+   },
+   "fires": [
+    {
+     "plan_mode": [
+      "out"
+     ],
+     "last_plan_event_for_ore": [
+      1,
+      "out"
+     ],
+     "r_fire": 1,
+     "ore": [
+      5,
+      1
+     ],
+     "is_first_ti_plan": true,
+     "is_first_ti_harvester_tile": false,
+     "planned": 4,
+     "plan_from_log": true,
+     "built_in_60": 4,
+     "ring_complete_round": 7,
+     "ring_complete_le_20": true,
+     "harvester_life": [
+      [
+       11,
+       null,
+       40129,
+       null
+      ]
+     ],
+     "spikes_beside_H_all_ring_standing": [],
+     "spikes_beside_H_ring_incomplete": [],
+     "enemy_came": [
+      47,
+      "builder_bot",
+      2
+     ],
+     "H_loss_round": null,
+     "H_loss_cause": null,
+     "H_first_birth": 11,
+     "ring_barrier_first_lost": [
+      81,
+      [
+       4,
+       0
+      ]
+     ],
+     "rounds_ring_loss_to_H_loss": null,
+     "base_H_life_on_O": "seat differs or no base game"
+    }
+   ]
+  },
+  "reaction": {
+   "scene": "ore [5, 1], ring tiles = Chebyshev 1 around it; window after r_div",
+   "arm_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 7,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "arm_to_end": {
+    "window": [
+     3,
+     335
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 4,
+    "enemy_builder_rounds_le5": 267,
+    "last_enemy_builder_round_le5": 335,
+    "first_same_line_spike": 72
+   },
+   "cf_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 7,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "cf_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 4,
+    "enemy_builder_rounds_le5": 931,
+    "last_enemy_builder_round_le5": 999,
+    "first_same_line_spike": 72
+   }
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_3",
+  "team": "EMPEROR Tung",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 244,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_5",
+  "team": "EMPEROR Tung",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 241,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 13,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_7",
+  "team": "EMPEROR Tung",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 176,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_2",
+  "team": "EMPEROR Tung",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": null,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_1",
+  "team": "EMPEROR Tung",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 92,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "6b6ac8d6-70bb-4fa2-90fb-6267b4786c2c_game_6",
+  "team": "EMPEROR Tung",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 206,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 17,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 612,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": 2,
+  "r_div_raw": 0,
+  "r_div_kinds": [
+   "ents",
+   "team"
+  ],
+  "r_div_slots": {},
+  "dl_ring": [
+   [
+    1,
+    1,
+    "b0@1",
+    597090088,
+    [
+     5,
+     1
+    ],
+    "chain.plan",
+    "ring",
+    "barrier"
+   ]
+  ],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 1,
+   "fires_rows": [
+    [
+     1,
+     "b0@1",
+     597090088,
+     [
+      5,
+      1
+     ],
+     "barrier"
+    ]
+   ],
+   "b": {
+    "fires": [
+     {
+      "r": 1,
+      "unit": "b0@1",
+      "uid": 597090088,
+      "ore": [
+       5,
+       1
+      ],
+      "chk1_is_first_titanium_plan_ore": true,
+      "chk1_is_first_titanium_harvester_tile": false,
+      "chk1_is_first_titanium_plan_of_this_builder": true,
+      "first_titanium_plan_of_this_builder": [
+       1,
+       [
+        5,
+        1
+       ]
+      ],
+      "refire": false,
+      "harvester_life_on_O": [
+       [
+        11,
+        162,
+        67259,
+        "damage; builder_attack by B"
+       ]
+      ],
+      "chk2_enemy_spike_adjacent_true": [
+       0,
+       0
+      ],
+      "chk2_known_approx": 0,
+      "plan_barrier_jobs": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "plan_jobs": 7,
+      "plan_conveyor_tiles": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "barriers_built_in_60": {
+       "4,0": 2,
+       "5,0": 5,
+       "6,1": 6,
+       "5,2": 7
+      },
+      "k_planned": 4,
+      "k_built_in_60": 4,
+      "unbuilt_tiles_occupant_at_window_end": {},
+      "ring_complete_round": 7,
+      "builder_dead_round_in_window": null,
+      "builder_hp_loss_rounds": [],
+      "game_ended_before_window_end": false,
+      "chk3_ring_all_built_60": true,
+      "chk3_exempt_builder_lost_or_attacked": false,
+      "chk3_planned_tiles_still_free_at_window_end": [],
+      "chk3_barriers_all_built_by_us": true,
+      "chk3_misfire": false,
+      "free_ring_tiles_at_window_end": [],
+      "chk4_min_region_size_cap60": 60,
+      "chk4_trapped_rounds": [],
+      "chk4_trapped": false,
+      "r3_first_enemy_near": {
+       "builder_cheb2": 54,
+       "builder_cheb1": 77,
+       "spike_cheb2": 81,
+       "spike_cheb1": null
+      },
+      "r3_free_ring_tiles_then": {
+       "builder_cheb2": [],
+       "builder_cheb1": [],
+       "spike_cheb2": []
+      },
+      "ring_barriers_lost": [
+       [
+        167,
+        [
+         4,
+         0
+        ]
+       ],
+       [
+        193,
+        [
+         5,
+         0
+        ]
+       ]
+      ]
+     }
+    ],
+    "first_ti_plan": {
+     "round": 1,
+     "uid": 597090088,
+     "ore": [
+      5,
+      1
+     ]
+    },
+    "first_ti_harvester": {
+     "round": 6,
+     "tile": [
+      1,
+      5
+     ]
+    }
+   },
+   "fires": [
+    {
+     "plan_mode": [
+      "out"
+     ],
+     "last_plan_event_for_ore": [
+      1,
+      "out"
+     ],
+     "r_fire": 1,
+     "ore": [
+      5,
+      1
+     ],
+     "is_first_ti_plan": true,
+     "is_first_ti_harvester_tile": false,
+     "planned": 4,
+     "plan_from_log": true,
+     "built_in_60": 4,
+     "ring_complete_round": 7,
+     "ring_complete_le_20": true,
+     "harvester_life": [
+      [
+       11,
+       162,
+       67259,
+       "damage; builder_attack by B"
+      ]
+     ],
+     "spikes_beside_H_all_ring_standing": [],
+     "spikes_beside_H_ring_incomplete": [],
+     "enemy_came": [
+      54,
+      "builder_bot",
+      2
+     ],
+     "H_loss_round": 162,
+     "H_loss_cause": "damage; builder_attack by B",
+     "H_first_birth": 11,
+     "ring_barrier_first_lost": [
+      167,
+      [
+       4,
+       0
+      ]
+     ],
+     "rounds_ring_loss_to_H_loss": null,
+     "base_H_life_on_O": "seat differs or no base game"
+    }
+   ]
+  },
+  "reaction": {
+   "scene": "ore [5, 1], ring tiles = Chebyshev 1 around it; window after r_div",
+   "arm_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 0,
+    "last_enemy_builder_round_le5": null,
+    "first_same_line_spike": null
+   },
+   "arm_to_end": {
+    "window": [
+     3,
+     611
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 6,
+    "enemy_builder_rounds_le5": 563,
+    "last_enemy_builder_round_le5": 611,
+    "first_same_line_spike": 81
+   },
+   "cf_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 0,
+    "last_enemy_builder_round_le5": null,
+    "first_same_line_spike": null
+   },
+   "cf_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 4,
+    "enemy_builder_rounds_le5": 427,
+    "last_enemy_builder_round_le5": 605,
+    "first_same_line_spike": 81
+   }
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 417,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 13,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_7",
+  "team": "Erebus",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 255,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_2",
+  "team": "Erebus",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": null,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_1",
+  "team": "Erebus",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 280,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "3f31aa5a-39e5-48f4-97c9-bfeccf0a42c2_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 17,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_4",
+  "team": "Pantheon",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": 2,
+  "r_div_raw": 0,
+  "r_div_kinds": [
+   "ents",
+   "team"
+  ],
+  "r_div_slots": {},
+  "dl_ring": [
+   [
+    1,
+    1,
+    "b0@1",
+    162971454,
+    [
+     5,
+     1
+    ],
+    "chain.plan",
+    "ring",
+    "barrier"
+   ]
+  ],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 1,
+   "fires_rows": [
+    [
+     1,
+     "b0@1",
+     162971454,
+     [
+      5,
+      1
+     ],
+     "barrier"
+    ]
+   ],
+   "b": {
+    "fires": [
+     {
+      "r": 1,
+      "unit": "b0@1",
+      "uid": 162971454,
+      "ore": [
+       5,
+       1
+      ],
+      "chk1_is_first_titanium_plan_ore": true,
+      "chk1_is_first_titanium_harvester_tile": false,
+      "chk1_is_first_titanium_plan_of_this_builder": true,
+      "first_titanium_plan_of_this_builder": [
+       1,
+       [
+        5,
+        1
+       ]
+      ],
+      "refire": false,
+      "harvester_life_on_O": [
+       [
+        11,
+        null,
+        20929,
+        null
+       ]
+      ],
+      "chk2_enemy_spike_adjacent_true": [
+       0,
+       0
+      ],
+      "chk2_known_approx": 0,
+      "plan_barrier_jobs": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "plan_jobs": 7,
+      "plan_conveyor_tiles": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "barriers_built_in_60": {
+       "4,0": 2,
+       "5,0": 5,
+       "6,1": 6,
+       "5,2": 7
+      },
+      "k_planned": 4,
+      "k_built_in_60": 4,
+      "unbuilt_tiles_occupant_at_window_end": {},
+      "ring_complete_round": 7,
+      "builder_dead_round_in_window": null,
+      "builder_hp_loss_rounds": [],
+      "game_ended_before_window_end": false,
+      "chk3_ring_all_built_60": true,
+      "chk3_exempt_builder_lost_or_attacked": false,
+      "chk3_planned_tiles_still_free_at_window_end": [],
+      "chk3_barriers_all_built_by_us": true,
+      "chk3_misfire": false,
+      "free_ring_tiles_at_window_end": [],
+      "chk4_min_region_size_cap60": 60,
+      "chk4_trapped_rounds": [],
+      "chk4_trapped": false,
+      "r3_first_enemy_near": {
+       "builder_cheb2": 44,
+       "builder_cheb1": null,
+       "spike_cheb2": null,
+       "spike_cheb1": null
+      },
+      "r3_free_ring_tiles_then": {
+       "builder_cheb2": []
+      },
+      "ring_barriers_lost": [
+       [
+        115,
+        [
+         5,
+         2
+        ]
+       ],
+       [
+        339,
+        [
+         6,
+         1
+        ]
+       ]
+      ]
+     }
+    ],
+    "first_ti_plan": {
+     "round": 1,
+     "uid": 162971454,
+     "ore": [
+      5,
+      1
+     ]
+    },
+    "first_ti_harvester": {
+     "round": 6,
+     "tile": [
+      1,
+      5
+     ]
+    }
+   },
+   "fires": [
+    {
+     "plan_mode": [
+      "out"
+     ],
+     "last_plan_event_for_ore": [
+      1,
+      "out"
+     ],
+     "r_fire": 1,
+     "ore": [
+      5,
+      1
+     ],
+     "is_first_ti_plan": true,
+     "is_first_ti_harvester_tile": false,
+     "planned": 4,
+     "plan_from_log": true,
+     "built_in_60": 4,
+     "ring_complete_round": 7,
+     "ring_complete_le_20": true,
+     "harvester_life": [
+      [
+       11,
+       null,
+       20929,
+       null
+      ]
+     ],
+     "spikes_beside_H_all_ring_standing": [],
+     "spikes_beside_H_ring_incomplete": [],
+     "enemy_came": [
+      44,
+      "builder_bot",
+      2
+     ],
+     "H_loss_round": null,
+     "H_loss_cause": null,
+     "H_first_birth": 11,
+     "ring_barrier_first_lost": [
+      115,
+      [
+       5,
+       2
+      ]
+     ],
+     "rounds_ring_loss_to_H_loss": null,
+     "base_H_life_on_O": "seat differs or no base game"
+    }
+   ]
+  },
+  "reaction": {
+   "scene": "ore [5, 1], ring tiles = Chebyshev 1 around it; window after r_div",
+   "arm_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 4,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "arm_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 3,
+    "enemy_builder_rounds_le5": 942,
+    "last_enemy_builder_round_le5": 999,
+    "first_same_line_spike": null
+   },
+   "cf_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 4,
+    "last_enemy_builder_round_le5": 42,
+    "first_same_line_spike": null
+   },
+   "cf_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 2,
+    "enemy_builder_rounds_le5": 935,
+    "last_enemy_builder_round_le5": 999,
+    "first_same_line_spike": null
+   }
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 270,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_5",
+  "team": "Pantheon",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 13,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_7",
+  "team": "Pantheon",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 271,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_2",
+  "team": "Pantheon",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": null,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_1",
+  "team": "Pantheon",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 235,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 17,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "B",
+   "base": "B"
+  },
+  "base_used": null,
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_4",
+  "team": "Torsko",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": 2,
+  "r_div_raw": 0,
+  "r_div_kinds": [
+   "ents",
+   "team"
+  ],
+  "r_div_slots": {},
+  "dl_ring": [
+   [
+    1,
+    1,
+    "b0@1",
+    859967496,
+    [
+     5,
+     1
+    ],
+    "chain.plan",
+    "ring",
+    "barrier"
+   ]
+  ],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_4",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 1,
+   "fires_rows": [
+    [
+     1,
+     "b0@1",
+     859967496,
+     [
+      5,
+      1
+     ],
+     "barrier"
+    ]
+   ],
+   "b": {
+    "fires": [
+     {
+      "r": 1,
+      "unit": "b0@1",
+      "uid": 859967496,
+      "ore": [
+       5,
+       1
+      ],
+      "chk1_is_first_titanium_plan_ore": true,
+      "chk1_is_first_titanium_harvester_tile": false,
+      "chk1_is_first_titanium_plan_of_this_builder": true,
+      "first_titanium_plan_of_this_builder": [
+       1,
+       [
+        5,
+        1
+       ]
+      ],
+      "refire": false,
+      "harvester_life_on_O": [
+       [
+        11,
+        829,
+        99233,
+        "damage; spike shot by B"
+       ]
+      ],
+      "chk2_enemy_spike_adjacent_true": [
+       0,
+       0
+      ],
+      "chk2_known_approx": 0,
+      "plan_barrier_jobs": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "plan_jobs": 7,
+      "plan_conveyor_tiles": [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "barriers_built_in_60": {
+       "4,0": 2,
+       "5,0": 5,
+       "6,1": 6,
+       "5,2": 7
+      },
+      "k_planned": 4,
+      "k_built_in_60": 4,
+      "unbuilt_tiles_occupant_at_window_end": {},
+      "ring_complete_round": 7,
+      "builder_dead_round_in_window": null,
+      "builder_hp_loss_rounds": [],
+      "game_ended_before_window_end": false,
+      "chk3_ring_all_built_60": true,
+      "chk3_exempt_builder_lost_or_attacked": false,
+      "chk3_planned_tiles_still_free_at_window_end": [],
+      "chk3_barriers_all_built_by_us": true,
+      "chk3_misfire": false,
+      "free_ring_tiles_at_window_end": [],
+      "chk4_min_region_size_cap60": 60,
+      "chk4_trapped_rounds": [],
+      "chk4_trapped": false,
+      "r3_first_enemy_near": {
+       "builder_cheb2": 54,
+       "builder_cheb1": 122,
+       "spike_cheb2": null,
+       "spike_cheb1": null
+      },
+      "r3_free_ring_tiles_then": {
+       "builder_cheb2": [],
+       "builder_cheb1": []
+      },
+      "ring_barriers_lost": []
+     }
+    ],
+    "first_ti_plan": {
+     "round": 1,
+     "uid": 859967496,
+     "ore": [
+      5,
+      1
+     ]
+    },
+    "first_ti_harvester": {
+     "round": 6,
+     "tile": [
+      1,
+      5
+     ]
+    }
+   },
+   "fires": [
+    {
+     "plan_mode": [
+      "out"
+     ],
+     "last_plan_event_for_ore": [
+      1,
+      "out"
+     ],
+     "r_fire": 1,
+     "ore": [
+      5,
+      1
+     ],
+     "is_first_ti_plan": true,
+     "is_first_ti_harvester_tile": false,
+     "planned": 4,
+     "plan_from_log": true,
+     "built_in_60": 4,
+     "ring_complete_round": 7,
+     "ring_complete_le_20": true,
+     "harvester_life": [
+      [
+       11,
+       829,
+       99233,
+       "damage; spike shot by B"
+      ]
+     ],
+     "spikes_beside_H_all_ring_standing": [],
+     "spikes_beside_H_ring_incomplete": [
+      {
+       "spike": 70639,
+       "tile": [
+        6,
+        1
+       ],
+       "born": 820,
+       "tile_in_plan": true,
+       "ring_all_standing_before": false
+      }
+     ],
+     "enemy_came": [
+      54,
+      "builder_bot",
+      2
+     ],
+     "H_loss_round": 829,
+     "H_loss_cause": "damage; spike shot by B",
+     "H_first_birth": 11,
+     "ring_barrier_first_lost": null,
+     "rounds_ring_loss_to_H_loss": null,
+     "base_H_life_on_O": [
+      [
+       5,
+       85,
+       54968,
+       "damage; spike shot by B"
+      ]
+     ],
+     "base_H_loss_round": 85,
+     "arm_alive_at_base_loss_plus9_round": 94,
+     "arm_game_rounds": 1000,
+     "arm_H_alive_at_base_loss_plus9": true,
+     "arm_ended_before": false
+    }
+   ]
+  },
+  "base_same_seat": {
+   "H_life": [
+    [
+     5,
+     85,
+     54968,
+     "damage; spike shot by B"
+    ]
+   ],
+   "H_loss_round": 85,
+   "H_loss_cause": "damage; spike shot by B",
+   "enemy_came": [
+    57,
+    "builder_bot"
+   ],
+   "rounds": 1000
+  },
+  "reaction": {
+   "scene": "ore [5, 1], ring tiles = Chebyshev 1 around it; window after r_div",
+   "arm_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 0,
+    "last_enemy_builder_round_le5": null,
+    "first_same_line_spike": null
+   },
+   "arm_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 3,
+    "spikes_elsewhere_le6": 12,
+    "enemy_builder_rounds_le5": 951,
+    "last_enemy_builder_round_le5": 999,
+    "first_same_line_spike": 792
+   },
+   "cf_40": {
+    "window": [
+     3,
+     42
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 0,
+    "last_enemy_builder_round_le5": null,
+    "first_same_line_spike": null
+   },
+   "cf_to_end": {
+    "window": [
+     3,
+     999
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 10,
+    "enemy_builder_rounds_le5": 951,
+    "last_enemy_builder_round_le5": 999,
+    "first_same_line_spike": null
+   }
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_3",
+  "team": "Torsko",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 655,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_5",
+  "team": "Torsko",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 13,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_7",
+  "team": "Torsko",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_7",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_2",
+  "team": "Torsko",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": null,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_2",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_1",
+  "team": "Torsko",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 146,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 1,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_1",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ },
+ {
+  "gid": "d0e914a9-7542-4faf-af9c-bb030d4910fb_game_6",
+  "team": "Torsko",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 1000,
+  "plain_div": null,
+  "diag_div": null,
+  "r_div": null,
+  "r_div_raw": 17,
+  "r_div_kinds": null,
+  "r_div_slots": null,
+  "dl_ring": [],
+  "seats_available": {
+   "holdn": "A",
+   "base": "B"
+  },
+  "base_used": {
+   "arm": "holdn",
+   "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_6",
+   "seat": "A"
+  },
+  "b1": {
+   "n_fires": 0,
+   "fires_rows": []
+  }
+ }
+]

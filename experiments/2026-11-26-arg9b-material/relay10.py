@@ -21,6 +21,7 @@ import common10 as common
 sys.path.insert(0, os.path.join(HERE, "..", "2026-11-25-arg9-material"))
 import m9   # noqa: E402  (puts arg8-cf lib/scene on the path)
 import scene   # noqa: E402
+import branch   # noqa: E402
 from lib import cheb, VIS_R2_BUILDER   # noqa: E402
 
 RX = re.compile(r"^R3S r(\d+) u(\d+) n(\S+) p(\d+),(\d+) (\S+) ?(.*)$")
@@ -246,8 +247,12 @@ def analyze(g):
         a["h_alive_r0m1"] = T.alive(r0 - 1, h)
         W = a["W"] if a["W"] >= 0 else a["k"] + 8
         hi = min(r0 + W, last)
-        rc = next((q for q in range(r0, hi + 1) if T.conn(q, h)), None)
+        rc = next((q for q in range(r0, hi + 1) if T.conn(q, h)), None) if not a["conn_before_r0m1"] else None
         a["r_c"] = rc
+        a["r_c_if_connected_at_start"] = next((q for q in range(r0, hi + 1) if T.conn(q, h)), None) if a["conn_before_r0m1"] else None
+        # other acts on the same H whose rounds overlap this one (concurrent start collision candidates) and acts on other H that overlap in time
+        a["concurrent_same_H"] = [[b["u"], b["r0"], b["why"]] for b in acts if b is not a and b["h"] == h and b["r0"] <= (a["stop"] if a["stop"] is not None else last) and (b["stop"] if b["stop"] is not None else last) >= r0]
+        a["other_acts_overlapping"] = [[b["u"], list(b["h"]), b["r0"], b["why"], b.get("built")] for b in acts if b is not a and b["h"] != h and b["r0"] <= (a["stop"] if a["stop"] is not None else last) + 4 and (b["stop"] if b["stop"] is not None else last) >= r0 - 4]
         a["stay"] = rc is not None and rc + STAY <= last and all(T.conn(q, h) for q in range(rc, rc + STAY + 1))
         # connected later than W (fact only)
         a["r_c_late40"] = next((q for q in range(hi + 1, min(r0 + 40, last) + 1) if T.conn(q, h)), None) if rc is None else None
@@ -317,12 +322,35 @@ def analyze(g):
                 code = "outside_missing" if miss else "done_not_connected"
         else:
             code = "unlisted:" + why
+        if a["conn_before_r0m1"] and code not in ("interrupted", "nopath", "end", "gameover", "occupied_enemy", "spike_new", "h_dead_truth"):
+            code = "already_connected_at_start(%s)" % code     # not on the list: unexplained
+        if code == "done_not_connected" and a["concurrent_same_H"] and not a["conn_before_r0m1"]:
+            detail = dict(detail or {}); detail["concurrent_same_H"] = a["concurrent_same_H"]
+            code = "concurrent_start_collision"        # unexplained (16.3 item 3)
         a["code"] = code; a["detail"] = detail
     res["acts"] = acts
     # --- holds
     held = [e for e in L if e["ev"] == "reopen-held"]
     rel = [e for e in L if e["ev"] in ("reopen-sent", "reopen-drop")]
     holds = []
+    # store words (S_REP slots 12, 13) of our team per round, arm game and counterfactual game: did the base send R_REOPEN for H around the hold round
+    def rep_words(path):
+        rows, _ = branch.state_rows(path)
+        out = []
+        for r in range(len(rows)):
+            c = rows[r]["comm"].get(ours)
+            out.append([c[i] for i in (12, 13)] if c else [None, None])
+        return out
+    RW_ARM = rep_words(g["path"]) if held else None
+    RW_CF = rep_words(cfp) if (held and C is not None and C is not T and os.path.isfile(cfp)) else (RW_ARM if (held and C is T) else None)
+    def reopen_for(RW, h, lo, hi):
+        if RW is None:
+            return None
+        for r in range(lo, min(hi, len(RW) - 1) + 1):
+            for v in RW[r]:
+                if v is not None and (v >> 31) & 1 and ((v >> 12) & 15) == 14 and (v & 63, (v >> 6) & 63) == h:
+                    return r
+        return None
     for e in held:
         h = xy(e["h"]); r0 = e["r"]; pos = e["pos"]
         end = next((x for x in rel if x["h"] == e["h"] and x["u"] == e["u"] and x["r"] >= r0), None)
@@ -348,6 +376,8 @@ def analyze(g):
             d["rb4_beyond_arm_end"] = q > last
             d["hold_miss_literal"] = (q <= last) and (not T.conn(q, h))
             d["hold_miss_alive_cut"] = (q <= last) and T.alive(q, h) and (not T.conn(q, h))
+        d["base_reopen_word_for_H_r_to_r3"] = reopen_for(RW_CF, h, r0, r0 + 3)
+        d["arm_reopen_word_for_H_r_to_r3"] = reopen_for(RW_ARM, h, r0, r0 + 3)
         d["arm_conn_in_40"] = next((q for q in range(r0 + 1, min(r0 + HOR, last) + 1) if T.conn(q, h)), None)
         holds.append(d)
     res["holds"] = holds
@@ -362,7 +392,9 @@ def analyze(g):
     res["r_div_vs_r_fire"] = (None if (r_div is None or res["r_fire"] is None) else r_div - res["r_fire"])
     # --- first act (F4) summary, cost, reaction
     if acts:
-        a = sorted(acts, key=lambda a: (a["r0"], a["u"]))[0]
+        ordered = sorted(acts, key=lambda a: a["r0"])        # stable: ties keep the R3S line order
+        a = ordered[0]
+        res["first_act_ties"] = [[b["u"], list(b["h"]), b["code"], b["r_c"]] for b in ordered if b["r0"] == a["r0"]]
         fa_ = {"u": a["u"], "h": a["h"], "r0": a["r0"], "W": a["W"], "k": a["k"], "why": a["why"], "note": a["note"], "code": a["code"], "r_c": a["r_c"], "stay": a["stay"],
                "cf": a["cf"], "cf_conn_at_stop": a.get("cf_conn_at_stop"), "stop_r": a["stop_r"], "detail": a["detail"], "built": a["built"], "spent": a["spent"], "rounds": a["rounds"]}
         hit = bool(a["r_c"] is not None and a["stay"] and a["cf"] and a["cf"]["alive_rc4"] and not a["cf"]["conn_rc4"] and not a["cf"]["rc4_beyond_cf_end"])

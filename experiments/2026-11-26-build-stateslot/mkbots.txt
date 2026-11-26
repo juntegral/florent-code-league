@@ -1,0 +1,4 @@
+$ python3 -I experiments/2026-11-25-hyp-build/mkbots.py $S/ref --rev e24130f v20=SHIP3D+HOLDN+MARK
+$S/ref/v15 <- bots/v15 at e24130f; tree sha256 23b46ea9ce07dccb; entries id_v20.py
+$ python3 -I experiments/2026-11-25-hyp-build/mkbots.py $S/cand --rev fc9572e base20=BASE20+MARK
+$S/cand/v15 <- bots/v15 at fc9572e; tree sha256 3b19e7549130fd9d; entries id_base20.py

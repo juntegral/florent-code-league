@@ -1,0 +1,15 @@
+$ python3 -I experiments/2026-11-26-arg9b-material/pairs10.py
+| 팔 | 비교 | 같은 자리 칸 | 자리 다름 | 우리 r_div 있음 | 답 짝(r_opp >= r_div) | 상대 먼저(r_opp < r_div) | 상대 안 갈림 | 답 짝의 상대 | r_div 없음 |
+|---|---|---|---|---|---|---|---|---|---|
+| ring | v20 holdn 창 | 7 | 28 | 5 | 3 | 2 | 0 | 1 (Torsko) | 2 |
+| ring | v19 base 창(대체) | 0 | 35 | 0 | 0 | 0 | 0 | 0 () | 0 |
+| fold | v20 holdn 창 | 21 | 14 | 16 | 6 | 10 | 0 | 2 (EMPEROR Tung, Torsko) | 5 |
+| relay | v20 holdn 창 | 7 | 28 | 6 | 3 | 3 | 0 | 1 (Erebus) | 1 |
+
+칸별 (같은 자리만): 우리 r_div, 상대 r_opp, 먼저, 씨 같음
+
+| 팔 | 비교 | 상대 | 맵 | 자리(팔/비교) | r_div | r_opp | 먼저 | 씨 같음 |
+|---|---|---|---|---|---|---|---|---|
+| fold | holdn | Cookie SE | dovre | B/B | 40 | 3 | opp | False |
+| fold | holdn | Cookie SE | fano | B/B | 15 | 3 | opp | False |
+| fold | holdn | Cookie SE | hallands | B/B | 44 | 3 | opp | False |

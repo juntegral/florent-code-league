@@ -1,8 +1,8 @@
 """RING20 facts per server game (docs/selection-argument-9.md 16.2: firing, misfire, the 13' 3 hit facts against the same-seat dovre base game of the
 v20 holdn window first, else the v19 window). Truth = server replay. Fires = DL lines chain.plan/ring of the plain upload folder (run10.py); plan
 barrier tiles from the V3LOG lines of the diagnostic copy (ring_log). Reuses experiments/2026-11-25-arg9-material/m9.py b1_analyze unchanged.
-Seat rule: the comparison base is used only when it has the same seat as the arm game; a different-seat base game is written under `cross_seat_reference`
-(facts for the reader, not comparable).
+Seat rule: the comparison base is used only when it has the same seat as the arm game (ore coordinates and sides differ with the seat, so a
+different-seat base game is not comparable and is not measured; `seats_available` lists the seats).
   python3 -I experiments/2026-11-26-arg9b-material/ring10.py  -> ring10.json"""
 import json, os, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +11,7 @@ import common10 as common
 sys.path.insert(0, os.path.join(HERE, "..", "2026-11-25-arg9-material"))
 import m9, m_ring   # noqa: E402
 from lib import cheb, at   # noqa: E402
+import relay10   # noqa: E402  (Truth, reaction: the enemy's answer near a scene, facts only)
 
 
 def base_facts(gb, seat, O):
@@ -54,10 +55,16 @@ def main():
                 O = tuple(b1["fires"][0]["ore"])
                 if same:
                     row["base_same_seat"] = base_facts(bg, seat, O)
-                ref = cands[0] if cands[0]["seat"] != seat else None
-                if ref is not None:
-                    gr = m9.track(ref["path"], ref["seat"], with_acts=False)
-                    row["cross_seat_reference"] = {"arm": ref["arm"], "gid": ref["gid"], "seat": ref["seat"], "note": "different seat: not comparable", "facts": base_facts(gr, ref["seat"], O)}
+            if b1.get("fires") and cfj.get("r_div") is not None:
+                O = tuple(b1["fires"][0]["ore"])
+                ring_t = {(O[0] + dx, O[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy)}
+                T = relay10.Truth(g["path"], seat)
+                cfp = os.path.join(common.WORK10, gid, "cf_base.replay26")
+                C = relay10.Truth(cfp, seat) if os.path.isfile(cfp) else None
+                lo = cfj["r_div"]
+                row["reaction"] = {"scene": "ore %s, ring tiles = Chebyshev 1 around it; window after r_div" % (list(O),),
+                                   "arm_40": relay10.reaction(T, O, ring_t, lo + 1, lo + 40), "arm_to_end": relay10.reaction(T, O, ring_t, lo + 1, T.last),
+                                   "cf_40": relay10.reaction(C, O, ring_t, lo + 1, lo + 40) if C else None, "cf_to_end": relay10.reaction(C, O, ring_t, lo + 1, C.last) if C else None}
             out.append(row)
             f = b1.get("fires") or []
             print("ok %s %-12s %-8s fires=%d complete=%s base=%s" % (gid[:8] + gid[-2:], g["team"], g["map"], len(run["dl"] and row["dl_ring"]), [x["ring_complete_round"] for x in f], row["base_used"]["arm"] if row["base_used"] else None), flush=True)
