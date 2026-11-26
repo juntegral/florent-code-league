@@ -1,0 +1,8 @@
+{"name": "build-stateslot", "date": "2026-11-26", "code_commit": "fc9572e", "ref_commit": "e24130f",
+ "identity_grid": {"pairs": 48, "same": 48, "bad_runs": 0, "timed_out_turns": 0, "tle": 0},
+ "server_reruns": {"games": 35, "base_eq_server": 35, "tasklog_eq_server": 35, "tasklog_eq_base": 35, "tle": 10, "tle_turns": 0, "v3err": 0},
+ "cpu_grid_us": {"ref": {"p50": 106, "p99": 488, "p999": 906, "max": 4148}, "cand": {"p50": 108, "p99": 489, "p999": 867, "max": 2534}},
+ "lint": {"params_lint_owner_violations": 0, "shadow_lint": 0, "upload_lint_base": 0},
+ "task_drop": {"lines": 610, "h1": 220, "h1_conn0": 75, "h1_conn0_claim_only": 44, "traced_matched": 68, "no_match": 7,
+               "fate": {"conn_at_drop": 0, "later": 1, "died": 38, "end": 29}, "r150_of_drops_before_150": {"unconnected": 22, "connected": 0, "gone": 12}},
+ "server_actions": "none"}

@@ -28,7 +28,15 @@ def fates(path, seat, cands):
         last_r = R
         pend = [c for c in out if c["id"] is None and c["r"] - 1 <= R <= c["r"] + 1]
         live = [c for c in out if c["id"] is not None and "fate" not in c]
-        need =pend or live or any(c["id"] is not None and c.get("r150") is None and c["r"] < 150 for c in out)
+        for c in out:     # no_match detail: the turns a harvester of ours stood on the tile, before and after the drop
+            if c["id"] is None:
+                b = st.bld.get((c["x"], c["y"]))
+                if b is not None and b["kind"] == "harvester" and b["team"] == seat:
+                    if R < c["r"] - 1:
+                        c["seen_before"] = R
+                    elif R > c["r"] + 1 and c.get("seen_after") is None:
+                        c["seen_after"] = R
+        need = pend or live or any(c["id"] is not None and c.get("r150") is None and c["r"] < 150 for c in out)
         if not need:
             continue
         g = gf.flow_graph(st, seat)
@@ -99,6 +107,12 @@ def main():
     print("## h=1 conn=0: path x state\n\n| path | state | n |\n|---|---|---|")
     for (w, s), n in sorted(collections.Counter((d["why"], d["st"]) for d in rows if unc(d)).items(), key=lambda kv: -kv[1]):
         print("| %s | %s | %d |" % (w, s, n))
+    print("\n## h=1 conn=0: did this task place the harvester (placed), replans before the drop (rp)\n\n| path | placed=1 | placed=0 | rp values |\n|---|---|---|---|")
+    for w in sorted(set(d["why"] for d in rows if unc(d))):
+        ds = [d for d in rows if unc(d) and d["why"] == w]
+        rpc = collections.Counter(d["rp"] for d in ds)
+        print("| %s | %d | %d | %s |" % (w, sum(d["placed"] == "1" for d in ds), sum(d["placed"] == "0" for d in ds),
+                                        ", ".join("%s: %d" % kv for kv in sorted(rpc.items()))))
     # jobs left for the unconnected ones
     print("\n## h=1 conn=0: chain jobs left (conveyor and harvester jobs not done on my map; - = no job list)\n")
     print("| path | left values |\n|---|---|")
@@ -118,7 +132,7 @@ def main():
         path = os.path.join(WORK, gid, "tasklog.replay26")
         res = fates(path, seat, [(int(d["x"]), int(d["y"]), int(d["r"])) for d in ds])
         for d, f in zip(ds, res):
-            fa.append(dict(d, **{k: f.get(k) for k in ("fate", "fate_turn", "r150", "match_turn")}))
+            fa.append(dict(d, **{k: f.get(k) for k in ("fate", "fate_turn", "r150", "match_turn", "seen_before", "seen_after")}))
     print("\n## h=1 conn=0: the harvester's fate in the replay (games where the tasklog rerun is the server game)\n")
     print("| path | n | conn_at_drop | later | died | end | no_match | r150 unconnected / connected / gone (drops < r150) |")
     print("|---|---|---|---|---|---|---|---|")
@@ -135,6 +149,9 @@ def main():
               fw[w]["end"], fw[w]["no_match"], f150[w]["unconnected"], f150[w]["connected"], f150[w]["gone"]))
     print("| total | %d | %d | %d | %d | %d | %d | %d / %d / %d |" % (sum(tot.values()), tot["conn_at_drop"], tot["later"], tot["died"], tot["end"],
           tot["no_match"], t150["unconnected"], t150["connected"], t150["gone"]))
+    nm = [d for d in fa if d["fate"] == "no_match"]
+    print("\nno_match (no harvester of ours on the tile at turns r-1..r+1 though my map had one): %d; last turn one stood there "
+          "before the drop: %s; first turn after: %s" % (len(nm), [d.get("seen_before") for d in nm], [d.get("seen_after") for d in nm]))
     lat = sorted(int(d["fate_turn"]) - int(d["r"]) for d in fa if d["fate"] == "later")
     if lat:
         print("\nlater: rounds from the drop to the first connected turn, median %d (min %d, max %d)" % (lat[len(lat) // 2], lat[0], lat[-1]))
