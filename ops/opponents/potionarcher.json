@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-25T12:25:06Z",
+ "last_updated": "2026-11-26T00:24:51Z",
  "team_id": "74ae65ff-96ae-4da5-a43e-692eb6fee38f",
  "team_name": "potionarcher",
  "versions": {
@@ -1667,6 +1667,7 @@
     "0ebccfc3-2a0f-46dc-b845-1dfbc2d4fdbb",
     "15fde62a-9868-411d-90a8-2d9878814f46",
     "27dfd056-5938-44cd-b3e8-50398f3d0897",
+    "2a745e90-417c-4993-aea5-ad95d4e6bc25",
     "2c2a485b-ac2f-4d0d-949b-bf180af2a6ee",
     "3385a139-731b-48fa-b153-2c1bb3ce85c2",
     "48b2bcd9-b082-4eee-9d87-9c2fcc37a28c",
@@ -1677,7 +1678,9 @@
     "7e86d677-4ae1-4952-a7d2-77c5c4ab5790",
     "8eba84e8-d050-469f-932e-d0df77fd4af9",
     "9082356f-3f34-4544-9cfb-ef3df5c94e9b",
+    "90b049d4-bbc8-4afb-8353-ee3ec08595ee",
     "97a9f52a-38ed-4758-a53a-275456636176",
+    "9873df74-3ffe-4e79-b9c3-0c7dbc2ae7e6",
     "a91f455d-4c01-4c8b-acb5-a752b81f64c9",
     "a9fdd193-bbc1-4ba7-8306-7f2a0688ced3",
     "aa21a606-ce56-40af-8eba-041646f8fc3c",
@@ -1875,6 +1878,21 @@
       "score_us": 4,
       "we_won": true
      },
+     "2a745e90-417c-4993-aea5-ad95d4e6bc25": {
+      "completed_at": "2026-11-25T23:18:56.040Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "lofoten",
+       "varanger",
+       "senja",
+       "samso",
+       "dovre"
+      ],
+      "our_version": 20,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
      "2c2a485b-ac2f-4d0d-949b-bf180af2a6ee": {
       "completed_at": "2026-11-21T01:20:27.153Z",
       "kind": "ladder",
@@ -2011,6 +2029,18 @@
       "score_us": 6,
       "we_won": true
      },
+     "90b049d4-bbc8-4afb-8353-ee3ec08595ee": {
+      "completed_at": "2026-11-25T21:18:51.030Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey",
+       "lofoten"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "97a9f52a-38ed-4758-a53a-275456636176": {
       "completed_at": "2026-11-24T18:19:46.576Z",
       "kind": "ladder",
@@ -2025,6 +2055,19 @@
       "score_opp": 5,
       "score_us": 2,
       "we_won": false
+     },
+     "9873df74-3ffe-4e79-b9c3-0c7dbc2ae7e6": {
+      "completed_at": "2026-11-25T19:20:56.289Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "samso",
+       "dovre",
+       "varanger"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
      },
      "a91f455d-4c01-4c8b-acb5-a752b81f64c9": {
       "completed_at": "2026-11-20T09:40:42.008Z",
@@ -2136,9 +2179,9 @@
       "we_won": false
      }
     },
-    "n_matches": 23,
-    "we_lost": 13,
-    "we_won": 10
+    "n_matches": 26,
+    "we_lost": 14,
+    "we_won": 12
    }
   }
  }
