@@ -1,0 +1,7 @@
+{"date": "2026-11-26", "stage": "diagnosis (counts and causes, no verdicts)", "for": "docs/review-arg10-2026-11-26.md R1",
+ "base_commit": "695667c", "bots_changed": false, "server_actions": 0,
+ "games": {"v20_holdn_server_reruns": 35, "per_game_runs": ["plain base26 (bots/v15 HEAD, hash 2b00becd9bc6388d)", "instr (base26 + instr.diff, scratch only)"]},
+ "local_games_run": 70, "tle": 10, "first_divergence": {"plain_vs_server": "null 35/35", "instr_vs_server": "null 35/35", "instr_vs_plain": "null 35/35"},
+ "cases": {"ld_reopen_events": 66, "h_alive_and_cut": 53},
+ "outputs": ["run_diag_log.txt", "diag_cases_log.txt", "classify_log.txt", "table.md", "instr.diff", "runs/"],
+ "failed_commands": 0}

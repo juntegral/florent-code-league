@@ -1,0 +1,228 @@
+cases: 53 (games 20)
+
+first failing link:
+   24  L4_not_assigned:no_free_workers
+   13  L5_assigned_builder_refuses_finished
+    4  L7_planned_path_not_connected
+    3  L6_plan_refused_plan_far(R_BLOCKED)
+    2  L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+    2  L5_assigned_builder_no_task
+    2  L6_plan_claim_only(harvester_only)
+    1  L6_plan_direct_builder_thinks_connected(truth_at_plan=H_gone)
+    1  L4_not_assigned:volt_not_allowed
+    1  L4_not_assigned:adjacent_to_claimed
+
+by fate x first fail:
+   12  still_cut | L4_not_assigned:no_free_workers
+   11  died | L4_not_assigned:no_free_workers
+    7  still_cut | L5_assigned_builder_refuses_finished
+    6  died | L5_assigned_builder_refuses_finished
+    3  died | L7_planned_path_not_connected
+    3  still_cut | L6_plan_refused_plan_far(R_BLOCKED)
+    2  died | L5_assigned_builder_no_task
+    1  died | L6_plan_direct_builder_thinks_connected(truth_at_plan=H_gone)
+    1  died | L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+    1  game_end | L6_plan_claim_only(harvester_only)
+    1  reconnected | L4_not_assigned:no_free_workers
+    1  still_cut | L4_not_assigned:adjacent_to_claimed
+    1  still_cut | L4_not_assigned:volt_not_allowed
+    1  still_cut | L6_plan_claim_only(harvester_only)
+    1  still_cut | L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+    1  still_cut | L7_planned_path_not_connected
+
+reopen funnel: queued>=1 53, written>=1 53, received>=1 53; state at first receipt: {3: 53}
+receipt latency (core receipt round - ld reopen round): [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 7, 8, 9]
+H gone (truth) at or before the core's first receipt: 11
+OPEN ore cut off the board by capacity (rounds>0): 0 cases
+
+first fail x (H gone before the core received the reopen):
+   18  H_gone_before_rec=False | L4_not_assigned:no_free_workers
+    9  H_gone_before_rec=False | L5_assigned_builder_refuses_finished
+    6  H_gone_before_rec=True | L4_not_assigned:no_free_workers
+    4  H_gone_before_rec=False | L7_planned_path_not_connected
+    4  H_gone_before_rec=True | L5_assigned_builder_refuses_finished
+    3  H_gone_before_rec=False | L6_plan_refused_plan_far(R_BLOCKED)
+    2  H_gone_before_rec=False | L5_assigned_builder_no_task
+    2  H_gone_before_rec=False | L6_plan_claim_only(harvester_only)
+    2  H_gone_before_rec=False | L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+    1  H_gone_before_rec=False | L4_not_assigned:adjacent_to_claimed
+    1  H_gone_before_rec=False | L4_not_assigned:volt_not_allowed
+    1  H_gone_before_rec=True | L6_plan_direct_builder_thinks_connected(truth_at_plan=H_gone)
+
+rounds with an empty free list inside the windows (distinct game-rounds): 849
+worker-rounds by what the worker was doing:
+   1911 (54.6%)  busy_working
+    661 (18.9%)  squad
+    543 (15.5%)  busy_ghost
+    134 ( 3.8%)  penalty
+    113 ( 3.2%)  busy_ghost+reports_idle
+     91 ( 2.6%)  busy_done_report_pending
+     50 ( 1.4%)  busy_unanswered
+empty-free-list rounds with at least one ghost/unanswered holder: 379 / 849
+empty-free-list rounds where every worker was a ghost/unanswered holder: 54
+
+all claims of the 35 games (every ore, from the board lines): {'took': 658, 'unanswered': 41, 'ghost': 53}
+ghost claims: 53 in 16 games, worker-rounds held 5755, duration min/median/max = 3/151/151; ended by {'timeout(150)': 32, 'worker dead (liveness)': 7, 'other:assign1': 2, 'other:open': 2, 'other:reports': 10}
+L4 no_free_workers cases: 24; with a ghost/unanswered holder in >=1 empty-list round: 8; in every empty-list round: 5; in none: 16
+L5 ghost first claims: 13; the claimed worker's last ore was this ore (d=0): 2; given d values: ['0', '0', '1', '1', '1', '1', '1', '2', '7', '11', '12', '12', '28']
+
+per case (claim chain after the first receipt, outcome of each claim: took / ghost / unanswered):
+Cookie SE    fano     r0=23   ore=9,8      fate=died        dead=36 rec=+2 no_free_rounds=37(ghost 31/37) reasons={'no_free_workers': 6, 'given': 1}
+      chain=[(31, 182, 0, 'ghost', 32, None), (182, 215, 0, 'took', 183, None), (215, 242, 0, 'took', 216, None), (258, 380, 0, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Cookie SE    fano     r0=28   ore=14,7     fate=died        dead=31 rec=+4 no_free_rounds=35(ghost 35/35) reasons={'no_free_workers': 35, 'no_free_break': 1, 'given': 1}
+      chain=[(68, 219, 2, 'ghost', 69, None), (264, None, 4, 'took', 265, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Cookie SE    fano     r0=28   ore=11,5     fate=died        dead=53 rec=+0 no_free_rounds=38(ghost 35/38) reasons={'no_free_workers': 8, 'no_free_break': 1, 'given': 1}
+      chain=[(37, 188, 1, 'ghost', 70, None), (224, 264, 4, 'took', 252, (262, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Cookie SE    fano     r0=88   ore=1,8      fate=died        dead=89 rec=+3 no_free_rounds=37(ghost 37/37) reasons={'given': 1}
+      chain=[(91, 242, 3, 'ghost', 92, None), (319, None, 2, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Cookie SE    fano     r0=164  ore=7,14     fate=died        dead=183 rec=+2 no_free_rounds=39(ghost 39/39) reasons={'no_free_workers': 39, 'no_free_break': 1}
+      chain=[(288, None, 1, 'unanswered', None, None)] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Cookie SE    hallands r0=223  ore=21,21    fate=died        dead=259 rec=+5 no_free_rounds=35(ghost 35/35) reasons={'given': 1}
+      chain=[(228, None, 4, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_no_task
+Cookie SE    hallands r0=231  ore=17,25    fate=died        dead=239 rec=+9 no_free_rounds=25(ghost 25/25) reasons={'no_free_workers': 25}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Cookie SE    senja    r0=31   ore=22,17    fate=died        dead=60 rec=+1 no_free_rounds=33(ghost 28/33) reasons={'no_free_workers': 33, 'adjacent_to_claimed': 6, 'no_free_break': 1}
+      chain=[(80, 231, 2, 'ghost', 81, None)] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Cookie SE    senja    r0=40   ore=23,24    fate=still_cut   dead=None rec=+3 no_free_rounds=36(ghost 36/36) reasons={'given': 1}
+      chain=[(43, 194, 1, 'ghost', 113, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Cookie SE    senja    r0=40   ore=22,24    fate=reconnected dead=None rec=+6 no_free_rounds=34(ghost 34/34) reasons={'no_free_workers': 34, 'adjacent_to_claimed': 1}
+      chain=[(228, None, 4, 'unanswered', None, None)] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung dovre    r0=80   ore=23,15    fate=still_cut   dead=None rec=+2 no_free_rounds=38(ghost 0/38) reasons={'no_free_workers': 38, 'no_free_break': 1}
+      chain=[(143, 148, 1, 'took', 144, (144, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung fano     r0=19   ore=9,8      fate=died        dead=22 rec=+3 no_free_rounds=0(ghost 0/0) reasons={'adjacent_to_claimed': 27, 'given': 1}
+      chain=[(49, 200, 0, 'ghost', 50, None), (203, 354, 4, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+EMPEROR Tung fano     r0=20   ore=9,8      fate=died        dead=22 rec=+2 no_free_rounds=0(ghost 0/0) reasons={'adjacent_to_claimed': 27, 'given': 1}
+      chain=[(49, 200, 0, 'ghost', 50, None), (203, 354, 4, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+EMPEROR Tung fano     r0=39   ore=7,14     fate=still_cut   dead=81 rec=+1 no_free_rounds=0(ghost 0/0) reasons={'given': 1}
+      chain=[(40, 191, 3, 'ghost', 62, None), (328, 479, 1, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+EMPEROR Tung fano     r0=58   ore=14,7     fate=died        dead=61 rec=+4 no_free_rounds=0(ghost 0/0) reasons={'given': 2}
+      chain=[(62, 64, 1, 'took', 63, (63, 'finish_done:delivered')), (77, 228, 1, 'ghost', 78, None), (300, 451, 0, 'unanswered', None, None)] plan=[(63, 'direct')] task_end=(63, 'finish_done:delivered', '0', '0', '1')
+      -> L6_plan_direct_builder_thinks_connected(truth_at_plan=H_gone)
+EMPEROR Tung senja    r0=37   ore=22,24    fate=still_cut   dead=None rec=+3 no_free_rounds=37(ghost 0/37) reasons={'adjacent_to_claimed': 1, 'no_free_workers': 37}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung senja    r0=43   ore=14,20    fate=still_cut   dead=None rec=+1 no_free_rounds=40(ghost 0/40) reasons={'no_free_workers': 40}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung senja    r0=43   ore=15,20    fate=died        dead=46 rec=+4 no_free_rounds=37(ghost 0/37) reasons={'no_free_workers': 37}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung senja    r0=45   ore=15,20    fate=died        dead=46 rec=+2 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 39}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+EMPEROR Tung tjorn    r0=108  ore=12,15    fate=still_cut   dead=None rec=+2 no_free_rounds=0(ghost 0/0) reasons={'volt_not_allowed': 40}
+      chain=[] plan=None task_end=None
+      -> L4_not_assigned:volt_not_allowed
+Erebus       fano     r0=31   ore=14,7     fate=died        dead=34 rec=+1 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 39, 'no_free_break': 1}
+      chain=[(79, 82, 1, 'took', 80, (80, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=51   ore=21,25    fate=died        dead=54 rec=+8 no_free_rounds=33(ghost 0/33) reasons={'no_free_workers': 33}
+      chain=[(110, 113, 3, 'took', 111, (111, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=58   ore=25,17    fate=still_cut   dead=None rec=+3 no_free_rounds=38(ghost 0/38) reasons={'no_free_workers': 38}
+      chain=[(113, 137, 3, 'took', 114, (134, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=58   ore=25,21    fate=died        dead=67 rec=+6 no_free_rounds=35(ghost 0/35) reasons={'no_free_workers': 35}
+      chain=[(107, 110, 3, 'took', 108, (108, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=59   ore=25,17    fate=still_cut   dead=None rec=+2 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 39}
+      chain=[(113, 137, 3, 'took', 114, (134, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=59   ore=25,21    fate=died        dead=67 rec=+5 no_free_rounds=36(ghost 0/36) reasons={'no_free_workers': 36}
+      chain=[(107, 110, 3, 'took', 108, (108, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       hallands r0=166  ore=21,21    fate=still_cut   dead=None rec=+7 no_free_rounds=0(ghost 0/0) reasons={'given': 1}
+      chain=[(173, 176, 2, 'took', 174, (174, 'finish_blocked:plan_far'))] plan=[(174, 'blocked_plan_far')] task_end=(174, 'finish_blocked:plan_far', '0', '-', '1')
+      -> L6_plan_refused_plan_far(R_BLOCKED)
+Erebus       senja    r0=37   ore=22,17    fate=died        dead=40 rec=+1 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 4, 'given': 1}
+      chain=[(42, 159, 4, 'took', 43, (158, 'finish_blocked:plan_far'))] plan=[(43, 'path'), (60, 'path'), (158, 'blocked_plan_far')] task_end=(158, 'finish_blocked:plan_far', '0', '-', '-')
+      -> L7_planned_path_not_connected
+Erebus       senja    r0=37   ore=23,18    fate=died        dead=40 rec=+4 no_free_rounds=36(ghost 0/36) reasons={'no_free_workers': 36, 'no_free_break': 1}
+      chain=[(159, 162, 4, 'took', 160, (160, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Erebus       tjorn    r0=82   ore=12,16    fate=still_cut   dead=None rec=+4 no_free_rounds=30(ghost 30/30) reasons={'given': 1}
+      chain=[(86, 203, 0, 'ghost', 87, None), (224, 227, 3, 'took', 225, (225, 'finish_blocked:plan_far')), (263, 266, 2, 'took', 264, (264, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Erebus       tjorn    r0=84   ore=12,16    fate=still_cut   dead=None rec=+2 no_free_rounds=32(ghost 32/32) reasons={'given': 1}
+      chain=[(86, 203, 0, 'ghost', 87, None), (224, 227, 3, 'took', 225, (225, 'finish_blocked:plan_far')), (263, 266, 2, 'took', 264, (264, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Erebus       tjorn    r0=195  ore=21,1     fate=still_cut   dead=251 rec=+2 no_free_rounds=29(ghost 5/29) reasons={'given': 1}
+      chain=[(197, 221, 3, 'took', 218, (218, 'finish_blocked:plan_far'))] plan=[(218, 'blocked_plan_far')] task_end=(218, 'finish_blocked:plan_far', '0', '-', '0')
+      -> L6_plan_refused_plan_far(R_BLOCKED)
+Erebus       tjorn    r0=195  ore=21,0     fate=still_cut   dead=251 rec=+5 no_free_rounds=27(ghost 3/27) reasons={'no_free_workers': 25, 'no_free_break': 2, 'given': 1}
+      chain=[(227, 233, 3, 'took', 228, (228, 'finish_blocked:plan_far'))] plan=[(228, 'blocked_plan_far')] task_end=(228, 'finish_blocked:plan_far', '0', '-', '0')
+      -> L6_plan_refused_plan_far(R_BLOCKED)
+Pantheon     fano     r0=38   ore=14,7     fate=died        dead=41 rec=+2 no_free_rounds=36(ghost 0/36) reasons={'no_free_workers': 6, 'given': 1}
+      chain=[(46, 103, 1, 'took', 47, (101, 'finish_blocked:enemy_bld'))] plan=[(47, 'path')] task_end=(101, 'finish_blocked:enemy_bld', '0', '1', '-')
+      -> L7_planned_path_not_connected
+Pantheon     fano     r0=39   ore=14,7     fate=died        dead=41 rec=+1 no_free_rounds=37(ghost 0/37) reasons={'no_free_workers': 6, 'given': 1}
+      chain=[(46, 103, 1, 'took', 47, (101, 'finish_blocked:enemy_bld'))] plan=[(47, 'path')] task_end=(101, 'finish_blocked:enemy_bld', '0', '1', '-')
+      -> L7_planned_path_not_connected
+Pantheon     hallands r0=49   ore=21,25    fate=still_cut   dead=None rec=+4 no_free_rounds=36(ghost 1/36) reasons={'no_free_workers': 36, 'no_free_break': 1}
+      chain=[(188, 206, 3, 'took', 189, (203, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Pantheon     hallands r0=62   ore=25,17    fate=still_cut   dead=None rec=+2 no_free_rounds=38(ghost 14/38) reasons={'no_free_workers': 38, 'no_free_break': 1}
+      chain=[(206, 209, 3, 'took', 207, (207, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Pantheon     senja    r0=52   ore=22,17    fate=died        dead=68 rec=+1 no_free_rounds=32(ghost 0/32) reasons={'no_free_workers': 7, 'given': 1}
+      chain=[(60, 63, 4, 'took', 61, (61, 'finish_done:delivered'))] plan=[(61, 'direct')] task_end=(61, 'finish_done:delivered', '0', '0', '1')
+      -> L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+Pantheon     tjorn    r0=60   ore=12,15    fate=died        dead=61 rec=+2 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 39}
+      chain=[(180, 313, 4, 'took', 181, None), (313, 331, 0, 'took', 330, (330, 'finish_blocked:plan_far'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       dovre    r0=140  ore=11,11    fate=still_cut   dead=None rec=+5 no_free_rounds=34(ghost 0/34) reasons={'given': 1}
+      chain=[(145, 176, 2, 'took', 171, (171, 'finish_done:claim_only'))] plan=[(171, 'claim_only_far')] task_end=(171, 'finish_done:claim_only', '0', '0', '0')
+      -> L6_plan_claim_only(harvester_only)
+Torsko       dovre    r0=274  ore=7,15     fate=still_cut   dead=None rec=+3 no_free_rounds=0(ghost 0/0) reasons={'given': 1}
+      chain=[(277, 428, 2, 'ghost', 278, None), (428, 430, 0, 'took', 429, (429, 'finish_done:claim_only'))] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Torsko       fano     r0=53   ore=8,1      fate=died        dead=56 rec=+2 no_free_rounds=14(ghost 14/14) reasons={'given': 1}
+      chain=[(55, None, 1, 'unanswered', None, None)] plan=None task_end=None
+      -> L5_assigned_builder_no_task
+Torsko       fano     r0=73   ore=4,10     fate=game_end    dead=None rec=+5 no_free_rounds=14(ghost 14/14) reasons={'given': 1}
+      chain=[(78, 93, 4, 'took', 89, (89, 'finish_done:claim_only'))] plan=[(89, 'claim_only_far')] task_end=(89, 'finish_done:claim_only', '0', '0', '0')
+      -> L6_plan_claim_only(harvester_only)
+Torsko       hallands r0=118  ore=9,5      fate=still_cut   dead=None rec=+1 no_free_rounds=36(ghost 28/36) reasons={'no_free_workers': 8, 'given': 1}
+      chain=[(127, 278, 0, 'ghost', 128, None), (414, 443, 1, 'took', 415, (449, 'finish_blocked:enemy_bld'))] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Torsko       hallands r0=118  ore=13,5     fate=still_cut   dead=172 rec=+4 no_free_rounds=33(ghost 28/33) reasons={'no_free_workers': 5, 'no_free_break': 1, 'given': 1}
+      chain=[(128, 279, 2, 'took', 129, (283, 'pick_board_gone'))] plan=[(129, 'path'), (149, 'path'), (203, 'path')] task_end=(283, 'pick_board_gone', '0', '13', '-')
+      -> L7_planned_path_not_connected
+Torsko       hallands r0=213  ore=5,9      fate=still_cut   dead=None rec=+2 no_free_rounds=37(ghost 37/37) reasons={'given': 1}
+      chain=[(215, 227, 3, 'took', 223, (223, 'finish_done:delivered')), (454, 527, 1, 'took', 455, None)] plan=[(223, 'direct')] task_end=(223, 'finish_done:delivered', '0', '0', '1')
+      -> L6_plan_direct_builder_thinks_connected(truth_at_plan=cut)
+Torsko       hallands r0=213  ore=5,13     fate=still_cut   dead=None rec=+5 no_free_rounds=35(ghost 35/35) reasons={'no_free_workers': 35, 'no_free_break': 1}
+      chain=[(478, 516, 3, 'took', 479, None)] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       hallands r0=263  ore=5,9      fate=still_cut   dead=305 rec=+5 no_free_rounds=36(ghost 36/36) reasons={'no_free_workers': 36}
+      chain=[(454, 527, 1, 'took', 455, None), (556, None, 1, 'took', 557, None)] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       heimaey  r0=69   ore=9,2      fate=still_cut   dead=None rec=+3 no_free_rounds=37(ghost 30/37) reasons={'no_free_workers': 7, 'given': 1}
+      chain=[(79, 230, 0, 'ghost', 80, None), (330, 481, 0, 'ghost', 331, None)] plan=None task_end=None
+      -> L5_assigned_builder_refuses_finished
+Torsko       tjorn    r0=244  ore=0,1      fate=still_cut   dead=None rec=+2 no_free_rounds=39(ghost 0/39) reasons={'no_free_workers': 39}
+      chain=[(378, 381, 4, 'took', 379, (379, 'finish_done:claim_only'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       tjorn    r0=246  ore=0,0      fate=still_cut   dead=None rec=+3 no_free_rounds=38(ghost 0/38) reasons={'no_free_workers': 38}
+      chain=[(381, 384, 4, 'took', 382, (382, 'finish_done:claim_only'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       tjorn    r0=246  ore=0,1      fate=still_cut   dead=None rec=+0 no_free_rounds=41(ghost 0/41) reasons={'no_free_workers': 41}
+      chain=[(378, 381, 4, 'took', 379, (379, 'finish_done:claim_only'))] plan=None task_end=None
+      -> L4_not_assigned:no_free_workers
+Torsko       tjorn    r0=448  ore=9,15     fate=still_cut   dead=None rec=+2 no_free_rounds=0(ghost 0/0) reasons={'adjacent_to_claimed': 40}
+      chain=[(562, 582, 2, 'took', 563, (563, 'finish_blocked:plan_far')), (582, 593, 0, 'unanswered', None, None), (593, 739, 1, 'took', 722, (738, 'finish_done:delivered')), (739, 745, 0, 'unanswered', None, None)] plan=None task_end=None
+      -> L4_not_assigned:adjacent_to_claimed

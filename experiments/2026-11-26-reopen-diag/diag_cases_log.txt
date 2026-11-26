@@ -1,0 +1,2221 @@
+distinct (game, ore, round) ld reopens: 66; H alive and cut at the reopen round: 53
+fate: {'still_cut': 27, 'died': 24, 'game_end': 1, 'reconnected': 1}
+
+### Cookie SE fano ore=(9, 8) r0=23 fate=died (+13)
+    b_reopen_queue r=23 num=0 ore=9,8
+    b_reopen_queue r=23 num=1 ore=9,8
+    b_reopen_queue r=23 num=3 ore=9,8
+    b_reopen_write r=24 num=0 ore=9,8 slot=0 n_sent=1
+    core_reopen r=25 ore=9,8 sender=0 stamp=24 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=25 ore=9,8 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=25 ore=9,8 why=no_free_workers n_workers=4
+    b_reopen_write r=25 num=3 ore=9,8 slot=1 n_sent=1
+    core_reopen r=26 ore=9,8 sender=3 stamp=25 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_skip r=26 ore=9,8 why=no_free_workers n_workers=4
+    assign_skip r=27 ore=9,8 why=no_free_workers n_workers=4
+    b_reopen_write r=27 num=1 ore=9,8 slot=1 n_sent=1
+    core_reopen r=28 ore=9,8 sender=1 stamp=27 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_skip r=28 ore=9,8 why=no_free_workers n_workers=4
+    assign_skip r=29 ore=9,8 why=no_free_workers n_workers=4
+    assign_skip r=30 ore=9,8 why=no_free_workers n_workers=4
+    assign_ore r=31 ore=9,8 given to=0 d=1 rank=0 free_left=0 last_ore=(8, 8)
+    board r=31 ore=9,8 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=32 num=0 ore=9,8
+    b_skip_finished r=46 num=0 ore=9,8
+
+### Cookie SE fano ore=(14, 7) r0=28 fate=died (+3)
+    b_reopen_queue r=28 num=0 ore=14,7
+    b_reopen_queue r=28 num=1 ore=14,7
+    b_reopen_queue r=28 num=2 ore=14,7
+    b_reopen_write r=31 num=2 ore=14,7 slot=0 n_sent=1
+    core_reopen r=32 ore=14,7 sender=2 stamp=31 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=32 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=32 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=33 ore=14,7 why=no_free_workers n_workers=4
+    b_reopen_write r=33 num=0 ore=14,7 slot=0 n_sent=1
+    b_reopen_write r=33 num=1 ore=14,7 slot=1 n_sent=1
+    core_reopen r=34 ore=14,7 sender=0 stamp=33 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    core_reopen r=34 ore=14,7 sender=1 stamp=33 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=34 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=35 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=36 ore=14,7 why=no_free_workers n_workers=4
+    assign_ore r=37 ore=14,7 why=no_free_break rank=2
+    assign_skip r=38 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=39 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=40 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=41 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=42 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=43 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=44 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=46 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=52 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=14,7 why=no_free_workers n_workers=4
+    assign_ore r=68 ore=14,7 given to=2 d=12 rank=1 free_left=1 last_ore=(8, 1)
+    board r=68 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_skip_finished r=69 num=2 ore=14,7
+
+### Cookie SE fano ore=(11, 5) r0=28 fate=died (+25)
+    b_reopen_write r=27 num=0 ore=11,5 slot=0 n_sent=1
+    core_reopen r=28 ore=11,5 sender=0 stamp=27 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=28 ore=11,5 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=28 ore=11,5 why=no_free_workers n_workers=4
+    b_reopen_queue r=28 num=1 ore=11,5
+    b_reopen_queue r=28 num=2 ore=11,5
+    b_reopen_write r=28 num=2 ore=11,5 slot=0 n_sent=1
+    core_reopen r=29 ore=11,5 sender=2 stamp=28 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=29 ore=11,5 why=no_free_workers n_workers=4
+    assign_skip r=30 ore=11,5 why=no_free_workers n_workers=4
+    b_reopen_write r=30 num=1 ore=11,5 slot=1 n_sent=1
+    core_reopen r=31 ore=11,5 sender=1 stamp=30 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_ore r=31 ore=11,5 why=no_free_break rank=2
+    assign_skip r=32 ore=11,5 why=no_free_workers n_workers=4
+    assign_skip r=33 ore=11,5 why=no_free_workers n_workers=4
+    assign_skip r=34 ore=11,5 why=no_free_workers n_workers=4
+    assign_skip r=35 ore=11,5 why=no_free_workers n_workers=4
+    assign_skip r=36 ore=11,5 why=no_free_workers n_workers=4
+    assign_ore r=37 ore=11,5 given to=1 d=12 rank=1 free_left=0 last_ore=(4, 10)
+    board r=37 ore=11,5 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_skip_finished r=70 num=1 ore=11,5
+
+### Cookie SE fano ore=(1, 8) r0=88 fate=died (+1)
+    b_reopen_queue r=88 num=1 ore=1,8
+    b_reopen_write r=90 num=1 ore=1,8 slot=1 n_sent=1
+    core_reopen r=91 ore=1,8 sender=1 stamp=90 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=91 ore=1,8 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=91 ore=1,8 given to=3 d=0 rank=1 free_left=0 last_ore=(1, 8)
+    board r=91 ore=1,8 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_skip_finished r=92 num=3 ore=1,8
+
+### Cookie SE fano ore=(7, 14) r0=164 fate=died (+19)
+    b_reopen_queue r=164 num=1 ore=7,14
+    b_reopen_queue r=164 num=2 ore=7,14
+    b_reopen_write r=165 num=1 ore=7,14 slot=1 n_sent=1
+    core_reopen r=166 ore=7,14 sender=1 stamp=165 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=166 ore=7,14 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=166 ore=7,14 why=no_free_workers n_workers=4
+    b_reopen_write r=166 num=2 ore=7,14 slot=0 n_sent=1
+    core_reopen r=167 ore=7,14 sender=2 stamp=166 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=167 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=168 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=169 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=170 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=171 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=172 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=173 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=174 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=175 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=176 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=177 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=178 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=179 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=180 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=181 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=182 ore=7,14 why=no_free_workers n_workers=3
+    assign_ore r=182 ore=7,14 why=no_free_break rank=2
+    assign_skip r=183 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=184 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=185 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=186 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=187 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=188 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=189 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=190 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=191 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=192 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=193 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=194 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=195 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=196 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=197 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=198 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=199 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=200 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=201 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=202 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=203 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=204 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=205 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=206 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=207 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=208 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=209 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=210 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=211 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=212 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=213 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=214 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=215 ore=7,14 why=no_free_workers n_workers=3
+    assign_ore r=215 ore=7,14 why=no_free_break rank=3
+    assign_skip r=216 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=217 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=218 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=219 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=220 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=221 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=222 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=223 ore=7,14 why=no_free_workers n_workers=4
+    assign_skip r=224 ore=7,14 why=no_free_workers n_workers=4
+    assign_ore r=224 ore=7,14 why=no_free_break rank=3
+
+### Cookie SE hallands ore=(21, 21) r0=223 fate=died (+36)
+    b_reopen_queue r=223 num=4 ore=21,21
+    b_reopen_write r=227 num=4 ore=21,21 slot=0 n_sent=1
+    core_reopen r=228 ore=21,21 sender=4 stamp=227 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=228 ore=21,21 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=228 ore=21,21 given to=4 d=16 rank=0 free_left=0 last_ore=(9, 25)
+    board r=228 ore=21,21 at=assign1 kind=0 prev=(1, 7) cur=(2, 4)
+
+### Cookie SE hallands ore=(17, 25) r0=231 fate=died (+8)
+    b_reopen_queue r=231 num=4 ore=17,25
+    b_reopen_write r=239 num=4 ore=17,25 slot=0 n_sent=1
+    core_reopen r=240 ore=17,25 sender=4 stamp=239 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=240 ore=17,25 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=240 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=241 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=242 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=243 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=244 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=245 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=246 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=247 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=248 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=249 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=250 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=251 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=252 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=253 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=254 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=255 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=256 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=257 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=258 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=259 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=260 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=261 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=262 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=263 ore=17,25 why=no_free_workers n_workers=5
+    assign_skip r=264 ore=17,25 why=no_free_workers n_workers=5
+
+### Cookie SE senja ore=(22, 17) r0=31 fate=died (+29)
+    b_reopen_queue r=31 num=0 ore=22,17
+    b_reopen_queue r=31 num=2 ore=22,17
+    b_reopen_queue r=31 num=3 ore=22,17
+    b_reopen_write r=31 num=3 ore=22,17 slot=1 n_sent=1
+    core_reopen r=32 ore=22,17 sender=3 stamp=31 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=32 ore=22,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=32 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=33 ore=22,17 why=no_free_workers n_workers=4
+    b_reopen_write r=33 num=0 ore=22,17 slot=0 n_sent=1
+    core_reopen r=34 ore=22,17 sender=0 stamp=33 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=34 ore=22,17 why=no_free_workers n_workers=4
+    b_reopen_write r=34 num=2 ore=22,17 slot=0 n_sent=1
+    core_reopen r=35 ore=22,17 sender=2 stamp=34 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=35 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=36 ore=22,17 why=no_free_workers n_workers=4
+    assign_ore r=37 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=38 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=39 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=40 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=41 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=42 ore=22,17 why=adjacent_to_claimed claimed_near=[(23, 18)] rank=0
+    assign_ore r=43 ore=22,17 why=no_free_break rank=1
+    assign_skip r=44 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=46 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=52 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=22,17 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=22,17 why=no_free_workers n_workers=4
+    assign_ore r=80 ore=22,17 given to=2 d=2 rank=1 free_left=0 last_ore=(23, 18)
+    board r=80 ore=22,17 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_skip_finished r=81 num=2 ore=22,17
+
+### Cookie SE senja ore=(23, 24) r0=40 fate=still_cut (+40)
+    b_reopen_queue r=40 num=0 ore=23,24
+    b_reopen_queue r=40 num=1 ore=23,24
+    b_reopen_write r=42 num=0 ore=23,24 slot=0 n_sent=1
+    b_reopen_write r=42 num=1 ore=23,24 slot=1 n_sent=1
+    core_reopen r=43 ore=23,24 sender=0 stamp=42 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    core_reopen r=43 ore=23,24 sender=1 stamp=42 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=43 ore=23,24 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=43 ore=23,24 given to=1 d=0 rank=0 free_left=0 last_ore=(23, 24)
+    board r=43 ore=23,24 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+
+### Cookie SE senja ore=(22, 24) r0=40 fate=reconnected (+14)
+    b_reopen_queue r=40 num=0 ore=22,24
+    b_reopen_queue r=40 num=1 ore=22,24
+    b_reopen_write r=45 num=0 ore=22,24 slot=0 n_sent=1
+    b_reopen_write r=45 num=1 ore=22,24 slot=1 n_sent=1
+    core_reopen r=46 ore=22,24 sender=0 stamp=45 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    core_reopen r=46 ore=22,24 sender=1 stamp=45 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=46 ore=22,24 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=46 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=52 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=22,24 why=no_free_workers n_workers=4
+    assign_ore r=80 ore=22,24 why=adjacent_to_claimed claimed_near=[(23, 24)] rank=0
+    assign_skip r=81 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=22,24 why=no_free_workers n_workers=4
+
+### EMPEROR Tung dovre ore=(23, 15) r0=80 fate=still_cut (+40)
+    b_reopen_queue r=80 num=0 ore=23,15
+    b_reopen_write r=81 num=0 ore=23,15 slot=0 n_sent=1
+    core_reopen r=82 ore=23,15 sender=0 stamp=81 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=82 ore=23,15 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=82 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=23,15 why=no_free_workers n_workers=4
+    assign_ore r=95 ore=23,15 why=no_free_break rank=2
+    assign_skip r=96 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=107 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=108 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=110 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=111 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=112 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=113 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=114 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=115 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=116 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=117 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=118 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=119 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=120 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=121 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=122 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=123 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=124 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=125 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=126 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=127 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=128 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=129 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=130 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=131 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=132 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=133 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=134 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=135 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=136 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=137 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=138 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=139 ore=23,15 why=no_free_workers n_workers=4
+    assign_skip r=140 ore=23,15 why=no_free_workers n_workers=4
+
+### EMPEROR Tung fano ore=(9, 8) r0=19 fate=died (+3)
+    b_reopen_queue r=19 num=0 ore=9,8
+    b_reopen_queue r=20 num=2 ore=9,8
+    b_reopen_write r=21 num=0 ore=9,8 slot=0 n_sent=1
+    core_reopen r=22 ore=9,8 sender=0 stamp=21 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=22 ore=9,8 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_ore r=22 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    b_reopen_write r=22 num=2 ore=9,8 slot=0 n_sent=1
+    core_reopen r=23 ore=9,8 sender=2 stamp=22 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_ore r=23 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=24 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=25 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=26 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=27 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=28 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=29 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=30 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=31 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=32 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=33 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=34 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=35 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=36 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=37 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=38 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=39 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=40 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=41 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=42 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=43 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=44 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=45 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=46 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=47 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=48 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=49 ore=9,8 given to=0 d=1 rank=0 free_left=1 last_ore=(8, 8)
+    board r=49 ore=9,8 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=50 num=0 ore=9,8
+
+### EMPEROR Tung fano ore=(9, 8) r0=20 fate=died (+2)
+    b_reopen_queue r=19 num=0 ore=9,8
+    b_reopen_queue r=20 num=2 ore=9,8
+    b_reopen_write r=21 num=0 ore=9,8 slot=0 n_sent=1
+    core_reopen r=22 ore=9,8 sender=0 stamp=21 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=22 ore=9,8 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_ore r=22 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    b_reopen_write r=22 num=2 ore=9,8 slot=0 n_sent=1
+    core_reopen r=23 ore=9,8 sender=2 stamp=22 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_ore r=23 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=24 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=25 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=26 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=27 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=28 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=29 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=30 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=31 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=32 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=33 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=34 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=35 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=36 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=37 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=38 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=39 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=40 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=41 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=42 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=43 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=44 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=45 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=46 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=47 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=48 ore=9,8 why=adjacent_to_claimed claimed_near=[(8, 8)] rank=0
+    assign_ore r=49 ore=9,8 given to=0 d=1 rank=0 free_left=1 last_ore=(8, 8)
+    board r=49 ore=9,8 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=50 num=0 ore=9,8
+
+### EMPEROR Tung fano ore=(7, 14) r0=39 fate=still_cut (+40)
+    b_reopen_queue r=39 num=1 ore=7,14
+    b_reopen_write r=39 num=1 ore=7,14 slot=1 n_sent=1
+    b_reopen_queue r=39 num=3 ore=7,14
+    core_reopen r=40 ore=7,14 sender=1 stamp=39 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=40 ore=7,14 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=40 ore=7,14 given to=3 d=7 rank=1 free_left=1 last_ore=(4, 10)
+    board r=40 ore=7,14 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_reopen_write r=40 num=3 ore=7,14 slot=1 n_sent=1
+    core_reopen r=41 ore=7,14 sender=3 stamp=40 known=1 state=2 asg=3 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    b_skip_finished r=62 num=3 ore=7,14
+
+### EMPEROR Tung fano ore=(14, 7) r0=58 fate=died (+3)
+    b_reopen_queue r=58 num=2 ore=14,7
+    b_reopen_write r=61 num=2 ore=14,7 slot=0 n_sent=1
+    core_reopen r=62 ore=14,7 sender=2 stamp=61 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=62 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=62 ore=14,7 given to=1 d=12 rank=1 free_left=1 last_ore=(8, 1)
+    board r=62 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_task_new r=63 num=1 ore=14,7 how=board finished=0
+    b_plan r=63 num=1 ore=14,7 result=direct has_h=1 via=125
+    core_close r=64 typ=3 ore=14,7 sender=1 state=2 asg=1 w_alive=1
+    board r=64 ore=14,7 at=reports kind=0 prev=(2, 1) cur=(3, 7)
+    b_skip_finished r=64 num=1 ore=14,7
+    b_reopen_queue r=74 num=3 ore=14,7
+    b_reopen_queue r=76 num=0 ore=14,7
+    b_reopen_write r=76 num=3 ore=14,7 slot=1 n_sent=1
+    core_reopen r=77 ore=14,7 sender=3 stamp=76 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=77 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=77 ore=14,7 given to=1 d=0 rank=1 free_left=1 last_ore=(14, 7)
+    board r=77 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_reopen_write r=78 num=0 ore=14,7 slot=0 n_sent=1
+    b_skip_finished r=78 num=1 ore=14,7
+    core_reopen r=79 ore=14,7 sender=0 stamp=78 known=1 state=2 asg=1 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    TD DL task_drop finish_done:delivered r63 b1@2 u930956446 14,7 st=explore@39 h=1 conn=1 placed=0 jobs=0 left=0 co=0 rp=0 sq=0 bd=2:1
+
+### EMPEROR Tung senja ore=(22, 24) r0=37 fate=still_cut (+40)
+    b_reopen_queue r=37 num=1 ore=22,24
+    b_reopen_queue r=37 num=2 ore=22,24
+    b_reopen_write r=39 num=1 ore=22,24 slot=1 n_sent=1
+    core_reopen r=40 ore=22,24 sender=1 stamp=39 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=40 ore=22,24 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=40 ore=22,24 why=adjacent_to_claimed claimed_near=[(23, 24)] rank=0
+    b_reopen_write r=40 num=2 ore=22,24 slot=0 n_sent=1
+    core_reopen r=41 ore=22,24 sender=2 stamp=40 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=41 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=42 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=43 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=44 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=46 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=52 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=22,24 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=22,24 why=no_free_workers n_workers=4
+
+### EMPEROR Tung senja ore=(14, 20) r0=43 fate=still_cut (+40)
+    b_reopen_queue r=43 num=2 ore=14,20
+    b_reopen_write r=43 num=2 ore=14,20 slot=0 n_sent=1
+    core_reopen r=44 ore=14,20 sender=2 stamp=43 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=44 ore=14,20 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=44 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=46 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=52 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=14,20 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=14,20 why=no_free_workers n_workers=4
+
+### EMPEROR Tung senja ore=(15, 20) r0=43 fate=died (+3)
+    b_reopen_queue r=43 num=2 ore=15,20
+    b_reopen_queue r=45 num=0 ore=15,20
+    b_reopen_write r=46 num=2 ore=15,20 slot=0 n_sent=1
+    core_reopen r=47 ore=15,20 sender=2 stamp=46 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=47 ore=15,20 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=47 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=15,20 why=no_free_workers n_workers=4
+    b_reopen_write r=51 num=0 ore=15,20 slot=0 n_sent=1
+    core_reopen r=52 ore=15,20 sender=0 stamp=51 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_skip r=52 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=15,20 why=no_free_workers n_workers=4
+
+### EMPEROR Tung senja ore=(15, 20) r0=45 fate=died (+1)
+    b_reopen_queue r=45 num=0 ore=15,20
+    b_reopen_write r=46 num=2 ore=15,20 slot=0 n_sent=1
+    core_reopen r=47 ore=15,20 sender=2 stamp=46 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=47 ore=15,20 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=47 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=48 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=49 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=50 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=51 ore=15,20 why=no_free_workers n_workers=4
+    b_reopen_write r=51 num=0 ore=15,20 slot=0 n_sent=1
+    core_reopen r=52 ore=15,20 sender=0 stamp=51 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_skip r=52 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=53 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=55 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=15,20 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=15,20 why=no_free_workers n_workers=4
+
+### EMPEROR Tung tjorn ore=(12, 15) r0=108 fate=still_cut (+40)
+    b_reopen_queue r=108 num=2 ore=12,15
+    b_reopen_write r=109 num=2 ore=12,15 slot=0 n_sent=1
+    core_reopen r=110 ore=12,15 sender=2 stamp=109 known=1 state=3 asg=7 kind=1 volt_blocked=1 volt_done=0 skipped=0
+    board r=110 ore=12,15 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=110 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=111 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=112 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=113 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=114 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=115 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=116 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=117 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=118 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=119 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=120 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=121 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=122 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=123 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=124 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=125 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=126 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=127 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=128 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=129 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=130 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=131 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=132 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=133 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=134 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=135 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=136 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=137 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=138 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=139 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=140 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=140 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=141 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=142 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=143 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=144 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=145 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=146 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=147 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=148 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=149 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=150 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=151 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=152 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=153 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=154 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=155 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=156 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=157 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=158 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=159 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=160 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=161 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=162 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=163 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=164 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=165 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=166 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=167 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+    assign_skip r=168 ore=12,15 why=volt_not_allowed kind=1 volt_blocked=1
+
+### Erebus fano ore=(14, 7) r0=31 fate=died (+3)
+    b_reopen_queue r=31 num=1 ore=14,7
+    b_reopen_queue r=31 num=2 ore=14,7
+    b_reopen_write r=31 num=2 ore=14,7 slot=0 n_sent=1
+    core_reopen r=32 ore=14,7 sender=2 stamp=31 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=32 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=32 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=33 ore=14,7 why=no_free_workers n_workers=4
+    b_reopen_write r=33 num=1 ore=14,7 slot=1 n_sent=1
+    core_reopen r=34 ore=14,7 sender=1 stamp=33 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=34 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=35 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=36 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=37 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=38 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=39 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=40 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=41 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=42 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=43 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=44 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=46 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=47 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=48 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=49 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=50 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=51 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=52 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=53 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=54 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=55 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=56 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=57 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=58 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=59 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=60 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=61 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=62 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=63 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=64 ore=14,7 why=no_free_workers n_workers=3
+    assign_ore r=65 ore=14,7 why=no_free_break rank=2
+    assign_skip r=66 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=67 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=68 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=69 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=70 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=71 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=72 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=73 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=74 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=75 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=76 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=77 ore=14,7 why=no_free_workers n_workers=3
+    assign_skip r=78 ore=14,7 why=no_free_workers n_workers=3
+    assign_ore r=79 ore=14,7 given to=1 d=5 rank=1 free_left=0 last_ore=(11, 5)
+    board r=79 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_task_new r=80 num=1 ore=14,7 how=board finished=0
+    b_skip_finished r=81 num=1 ore=14,7
+    core_close r=82 typ=4 ore=14,7 sender=1 state=2 asg=1 w_alive=1
+    board r=82 ore=14,7 at=reports kind=0 prev=(2, 1) cur=(3, 7)
+    TD DL task_drop finish_blocked:enemy_bld r80 b1@2 u795097089 14,7 st=explore@79 h=0 conn=- placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:1
+
+### Erebus hallands ore=(21, 25) r0=51 fate=died (+3)
+    b_reopen_queue r=51 num=2 ore=21,25
+    b_reopen_write r=58 num=2 ore=21,25 slot=0 n_sent=1
+    core_reopen r=59 ore=21,25 sender=2 stamp=58 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=59 ore=21,25 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=59 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=21,25 why=no_free_workers n_workers=4
+    assign_ore r=107 ore=21,25 why=no_free_break rank=2
+    assign_skip r=108 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=21,25 why=no_free_workers n_workers=4
+    assign_ore r=110 ore=21,25 given to=3 d=8 rank=1 free_left=0 last_ore=(25, 21)
+    board r=110 ore=21,25 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=111 num=3 ore=21,25 how=board finished=0
+    TD DL task_drop finish_blocked:enemy_bld r111 b3@4 u402449470 21,25 st=explore@109 h=0 conn=- placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:3
+
+### Erebus hallands ore=(25, 17) r0=58 fate=still_cut (+40)
+    b_reopen_queue r=58 num=0 ore=25,17
+    b_reopen_queue r=59 num=1 ore=25,17
+    b_reopen_write r=60 num=0 ore=25,17 slot=0 n_sent=1
+    core_reopen r=61 ore=25,17 sender=0 stamp=60 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=61 ore=25,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=61 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=25,17 why=no_free_workers n_workers=4
+    b_reopen_write r=63 num=1 ore=25,17 slot=1 n_sent=1
+    core_reopen r=64 ore=25,17 sender=1 stamp=63 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=64 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=107 ore=25,17 why=no_free_break rank=3
+    assign_skip r=108 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=110 ore=25,17 why=no_free_break rank=2
+    assign_skip r=111 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=112 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=113 ore=25,17 given to=3 d=12 rank=1 free_left=0 last_ore=(21, 25)
+    board r=113 ore=25,17 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=114 num=3 ore=25,17 how=board finished=0
+    b_plan r=114 num=3 ore=25,17 result=path has_h=1 conv=8 mode=out
+
+### Erebus hallands ore=(25, 21) r0=58 fate=died (+9)
+    b_reopen_queue r=58 num=0 ore=25,21
+    b_reopen_queue r=58 num=2 ore=25,21
+    b_reopen_queue r=59 num=1 ore=25,21
+    b_reopen_write r=63 num=0 ore=25,21 slot=0 n_sent=1
+    core_reopen r=64 ore=25,21 sender=0 stamp=63 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=64 ore=25,21 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=64 ore=25,21 why=no_free_workers n_workers=4
+    b_reopen_write r=64 num=2 ore=25,21 slot=0 n_sent=1
+    core_reopen r=65 ore=25,21 sender=2 stamp=64 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=65 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=25,21 why=no_free_workers n_workers=4
+    b_reopen_write r=66 num=1 ore=25,21 slot=1 n_sent=1
+    core_reopen r=67 ore=25,21 sender=1 stamp=66 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=67 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=25,21 why=no_free_workers n_workers=4
+    assign_ore r=107 ore=25,21 given to=3 d=4 rank=1 free_left=0 last_ore=(21, 21)
+    board r=107 ore=25,21 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=108 num=3 ore=25,21 how=board finished=0
+    b_skip_finished r=109 num=3 ore=25,21
+    core_close r=110 typ=4 ore=25,21 sender=3 state=2 asg=3 w_alive=1
+    board r=110 ore=25,21 at=reports kind=0 prev=(2, 3) cur=(3, 7)
+    board_cut r=110 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=111 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=112 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=113 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=114 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=115 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=116 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=117 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=118 ore=25,21 state=3 sel=14 cap=14
+    TD DL task_drop finish_blocked:enemy_bld r108 b3@4 u402449470 25,21 st=explore@105 h=0 conn=- placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:3
+
+### Erebus hallands ore=(25, 17) r0=59 fate=still_cut (+40)
+    b_reopen_queue r=58 num=0 ore=25,17
+    b_reopen_queue r=59 num=1 ore=25,17
+    b_reopen_write r=60 num=0 ore=25,17 slot=0 n_sent=1
+    core_reopen r=61 ore=25,17 sender=0 stamp=60 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=61 ore=25,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=61 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=25,17 why=no_free_workers n_workers=4
+    b_reopen_write r=63 num=1 ore=25,17 slot=1 n_sent=1
+    core_reopen r=64 ore=25,17 sender=1 stamp=63 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=64 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=107 ore=25,17 why=no_free_break rank=3
+    assign_skip r=108 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=110 ore=25,17 why=no_free_break rank=2
+    assign_skip r=111 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=112 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=113 ore=25,17 given to=3 d=12 rank=1 free_left=0 last_ore=(21, 25)
+    board r=113 ore=25,17 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=114 num=3 ore=25,17 how=board finished=0
+    b_plan r=114 num=3 ore=25,17 result=path has_h=1 conv=8 mode=out
+
+### Erebus hallands ore=(25, 21) r0=59 fate=died (+8)
+    b_reopen_queue r=58 num=0 ore=25,21
+    b_reopen_queue r=58 num=2 ore=25,21
+    b_reopen_queue r=59 num=1 ore=25,21
+    b_reopen_write r=63 num=0 ore=25,21 slot=0 n_sent=1
+    core_reopen r=64 ore=25,21 sender=0 stamp=63 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=64 ore=25,21 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=64 ore=25,21 why=no_free_workers n_workers=4
+    b_reopen_write r=64 num=2 ore=25,21 slot=0 n_sent=1
+    core_reopen r=65 ore=25,21 sender=2 stamp=64 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=65 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=25,21 why=no_free_workers n_workers=4
+    b_reopen_write r=66 num=1 ore=25,21 slot=1 n_sent=1
+    core_reopen r=67 ore=25,21 sender=1 stamp=66 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=67 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=88 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=89 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=25,21 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=25,21 why=no_free_workers n_workers=4
+    assign_ore r=107 ore=25,21 given to=3 d=4 rank=1 free_left=0 last_ore=(21, 21)
+    board r=107 ore=25,21 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=108 num=3 ore=25,21 how=board finished=0
+    b_skip_finished r=109 num=3 ore=25,21
+    core_close r=110 typ=4 ore=25,21 sender=3 state=2 asg=3 w_alive=1
+    board r=110 ore=25,21 at=reports kind=0 prev=(2, 3) cur=(3, 7)
+    board_cut r=110 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=111 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=112 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=113 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=114 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=115 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=116 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=117 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=118 ore=25,21 state=3 sel=14 cap=14
+    board_cut r=119 ore=25,21 state=3 sel=14 cap=14
+    TD DL task_drop finish_blocked:enemy_bld r108 b3@4 u402449470 25,21 st=explore@105 h=0 conn=- placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:3
+
+### Erebus hallands ore=(21, 21) r0=166 fate=still_cut (+40)
+    b_reopen_queue r=166 num=3 ore=21,21
+    b_reopen_write r=172 num=3 ore=21,21 slot=1 n_sent=1
+    core_reopen r=173 ore=21,21 sender=3 stamp=172 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=173 ore=21,21 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=173 ore=21,21 given to=2 d=28 rank=1 free_left=1 last_ore=(5, 9)
+    board r=173 ore=21,21 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_task_new r=174 num=2 ore=21,21 how=board finished=0
+    b_plan r=174 num=2 ore=21,21 result=blocked_plan_far has_h=1 volt=0 goals=3 sources=7 path=None lim=40 far_ore=claim_only ti=4
+    b_skip_finished r=175 num=2 ore=21,21
+    core_close r=176 typ=4 ore=21,21 sender=2 state=2 asg=2 w_alive=1
+    board r=176 ore=21,21 at=reports kind=0 prev=(2, 2) cur=(3, 7)
+    TD DL task_drop finish_blocked:plan_far r174 b2@3 u843394233 21,21 st=explore@142 h=1 conn=1 placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:2
+
+### Erebus senja ore=(22, 17) r0=37 fate=died (+3)
+    b_reopen_queue r=37 num=2 ore=22,17
+    b_reopen_queue r=37 num=3 ore=22,17
+    b_reopen_write r=37 num=3 ore=22,17 slot=1 n_sent=1
+    core_reopen r=38 ore=22,17 sender=3 stamp=37 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=38 ore=22,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=38 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=39 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=40 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=41 ore=22,17 why=no_free_workers n_workers=5
+    assign_ore r=42 ore=22,17 given to=4 d=1 rank=0 free_left=0 last_ore=(23, 17)
+    board r=42 ore=22,17 at=assign1 kind=0 prev=(1, 7) cur=(2, 4)
+    b_task_new r=43 num=4 ore=22,17 how=board finished=0
+    b_plan r=43 num=4 ore=22,17 result=path has_h=0 conv=14 mode=out
+    b_reopen_write r=46 num=2 ore=22,17 slot=0 n_sent=1
+    core_reopen r=47 ore=22,17 sender=2 stamp=46 known=1 state=2 asg=4 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    b_plan r=60 num=4 ore=22,17 result=path has_h=0 conv=16 mode=out
+
+### Erebus senja ore=(23, 18) r0=37 fate=died (+3)
+    b_reopen_queue r=37 num=2 ore=23,18
+    b_reopen_queue r=37 num=3 ore=23,18
+    b_reopen_write r=40 num=3 ore=23,18 slot=1 n_sent=1
+    core_reopen r=41 ore=23,18 sender=3 stamp=40 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=41 ore=23,18 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=41 ore=23,18 why=no_free_workers n_workers=5
+    assign_ore r=42 ore=23,18 why=no_free_break rank=1
+    assign_skip r=43 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=44 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=45 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=46 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=47 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=48 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=49 ore=23,18 why=no_free_workers n_workers=5
+    b_reopen_write r=49 num=2 ore=23,18 slot=0 n_sent=1
+    core_reopen r=50 ore=23,18 sender=2 stamp=49 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=50 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=51 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=52 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=53 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=54 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=55 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=56 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=57 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=58 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=59 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=60 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=61 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=62 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=63 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=64 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=65 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=66 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=67 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=68 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=69 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=70 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=71 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=72 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=73 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=74 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=75 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=76 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=77 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=78 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=79 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=80 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=81 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=82 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=83 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=84 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=85 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=86 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=87 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=88 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=89 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=90 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=91 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=92 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=93 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=94 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=95 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=96 ore=23,18 why=no_free_workers n_workers=5
+    assign_skip r=97 ore=23,18 why=no_free_workers n_workers=5
+
+### Erebus tjorn ore=(12, 16) r0=82 fate=still_cut (+40)
+    b_reopen_queue r=82 num=1 ore=12,16
+    b_reopen_queue r=84 num=3 ore=12,16
+    b_reopen_write r=85 num=3 ore=12,16 slot=1 n_sent=1
+    core_reopen r=86 ore=12,16 sender=3 stamp=85 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=86 ore=12,16 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_ore r=86 ore=12,16 given to=0 d=1 rank=0 free_left=1 last_ore=(13, 16)
+    board r=86 ore=12,16 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=87 num=0 ore=12,16
+    b_reopen_write r=87 num=1 ore=12,16 slot=1 n_sent=1
+    core_reopen r=88 ore=12,16 sender=1 stamp=87 known=1 state=2 asg=0 kind=1 volt_blocked=0 volt_done=1 skipped=0
+
+### Erebus tjorn ore=(12, 16) r0=84 fate=still_cut (+40)
+    b_reopen_queue r=84 num=3 ore=12,16
+    b_reopen_write r=85 num=3 ore=12,16 slot=1 n_sent=1
+    core_reopen r=86 ore=12,16 sender=3 stamp=85 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=86 ore=12,16 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_ore r=86 ore=12,16 given to=0 d=1 rank=0 free_left=1 last_ore=(13, 16)
+    board r=86 ore=12,16 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=87 num=0 ore=12,16
+    b_reopen_write r=87 num=1 ore=12,16 slot=1 n_sent=1
+    core_reopen r=88 ore=12,16 sender=1 stamp=87 known=1 state=2 asg=0 kind=1 volt_blocked=0 volt_done=1 skipped=0
+
+### Erebus tjorn ore=(21, 1) r0=195 fate=still_cut (+40)
+    b_reopen_queue r=195 num=2 ore=21,1
+    b_reopen_write r=196 num=2 ore=21,1 slot=0 n_sent=1
+    core_reopen r=197 ore=21,1 sender=2 stamp=196 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=197 ore=21,1 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=197 ore=21,1 given to=3 d=7 rank=1 free_left=0 last_ore=(15, 0)
+    board r=197 ore=21,1 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=218 num=3 ore=21,1 how=board finished=0
+    b_plan r=218 num=3 ore=21,1 result=blocked_plan_far has_h=1 volt=0 goals=0 sources=8 path=None lim=40 far_ore=claim_only ti=67
+    b_skip_finished r=219 num=3 ore=21,1
+    core_close r=221 typ=4 ore=21,1 sender=3 state=2 asg=3 w_alive=1
+    board r=221 ore=21,1 at=reports kind=0 prev=(2, 3) cur=(3, 7)
+    TD DL task_drop finish_blocked:plan_far r218 b3@52 u307605261 21,1 st=ld@210 h=1 conn=0 placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:3
+
+### Erebus tjorn ore=(21, 0) r0=195 fate=still_cut (+40)
+    b_reopen_queue r=195 num=2 ore=21,0
+    b_reopen_write r=199 num=2 ore=21,0 slot=0 n_sent=1
+    core_reopen r=200 ore=21,0 sender=2 stamp=199 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=200 ore=21,0 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=200 ore=21,0 why=no_free_workers n_workers=3
+    assign_skip r=201 ore=21,0 why=no_free_workers n_workers=3
+    assign_skip r=202 ore=21,0 why=no_free_workers n_workers=3
+    assign_skip r=203 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=204 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=205 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=206 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=207 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=208 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=209 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=210 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=211 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=212 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=213 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=214 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=215 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=216 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=217 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=218 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=219 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=220 ore=21,0 why=no_free_workers n_workers=2
+    assign_ore r=221 ore=21,0 why=no_free_break rank=2
+    assign_skip r=222 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=223 ore=21,0 why=no_free_workers n_workers=2
+    assign_ore r=224 ore=21,0 why=no_free_break rank=2
+    assign_skip r=225 ore=21,0 why=no_free_workers n_workers=2
+    assign_skip r=226 ore=21,0 why=no_free_workers n_workers=2
+    assign_ore r=227 ore=21,0 given to=3 d=25 rank=1 free_left=0 last_ore=(12, 16)
+    board r=227 ore=21,0 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=228 num=3 ore=21,0 how=board finished=0
+    b_plan r=228 num=3 ore=21,0 result=blocked_plan_far has_h=1 volt=0 goals=0 sources=8 path=None lim=40 far_ore=claim_only ti=90
+    b_skip_finished r=229 num=3 ore=21,0
+    core_close r=233 typ=4 ore=21,0 sender=3 state=2 asg=3 w_alive=1
+    board r=233 ore=21,0 at=reports kind=0 prev=(2, 3) cur=(3, 7)
+    TD DL task_drop finish_blocked:plan_far r228 b3@52 u307605261 21,0 st=explore@226 h=1 conn=0 placed=0 jobs=- left=- co=0 rp=0 sq=0 bd=2:3
+
+### Pantheon fano ore=(14, 7) r0=38 fate=died (+3)
+    b_reopen_queue r=38 num=1 ore=14,7
+    b_reopen_write r=39 num=1 ore=14,7 slot=1 n_sent=1
+    b_reopen_queue r=39 num=2 ore=14,7
+    core_reopen r=40 ore=14,7 sender=1 stamp=39 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=40 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=40 ore=14,7 why=no_free_workers n_workers=4
+    b_reopen_write r=40 num=2 ore=14,7 slot=0 n_sent=1
+    core_reopen r=41 ore=14,7 sender=2 stamp=40 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=41 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=42 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=43 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=44 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=14,7 why=no_free_workers n_workers=4
+    assign_ore r=46 ore=14,7 given to=1 d=5 rank=1 free_left=0 last_ore=(11, 5)
+    board r=46 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_task_new r=47 num=1 ore=14,7 how=board finished=0
+    b_plan r=47 num=1 ore=14,7 result=path has_h=0 conv=4 mode=out
+
+### Pantheon fano ore=(14, 7) r0=39 fate=died (+2)
+    b_reopen_queue r=38 num=1 ore=14,7
+    b_reopen_write r=39 num=1 ore=14,7 slot=1 n_sent=1
+    b_reopen_queue r=39 num=2 ore=14,7
+    core_reopen r=40 ore=14,7 sender=1 stamp=39 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=40 ore=14,7 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=40 ore=14,7 why=no_free_workers n_workers=4
+    b_reopen_write r=40 num=2 ore=14,7 slot=0 n_sent=1
+    core_reopen r=41 ore=14,7 sender=2 stamp=40 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=41 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=42 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=43 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=44 ore=14,7 why=no_free_workers n_workers=4
+    assign_skip r=45 ore=14,7 why=no_free_workers n_workers=4
+    assign_ore r=46 ore=14,7 given to=1 d=5 rank=1 free_left=0 last_ore=(11, 5)
+    board r=46 ore=14,7 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_task_new r=47 num=1 ore=14,7 how=board finished=0
+    b_plan r=47 num=1 ore=14,7 result=path has_h=0 conv=4 mode=out
+
+### Pantheon hallands ore=(21, 25) r0=49 fate=still_cut (+40)
+    b_reopen_queue r=49 num=0 ore=21,25
+    b_reopen_queue r=49 num=2 ore=21,25
+    b_reopen_write r=52 num=2 ore=21,25 slot=0 n_sent=1
+    core_reopen r=53 ore=21,25 sender=2 stamp=52 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=53 ore=21,25 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=53 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=54 ore=21,25 why=no_free_workers n_workers=4
+    b_reopen_write r=54 num=0 ore=21,25 slot=0 n_sent=1
+    core_reopen r=55 ore=21,25 sender=0 stamp=54 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=55 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=56 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=57 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=58 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=59 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=60 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=61 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=62 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=63 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=64 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=21,25 why=no_free_workers n_workers=4
+    assign_ore r=88 ore=21,25 why=no_free_break rank=2
+    assign_skip r=89 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=107 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=108 ore=21,25 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=21,25 why=no_free_workers n_workers=4
+
+### Pantheon hallands ore=(25, 17) r0=62 fate=still_cut (+40)
+    b_reopen_queue r=62 num=1 ore=25,17
+    b_reopen_write r=63 num=1 ore=25,17 slot=1 n_sent=1
+    core_reopen r=64 ore=25,17 sender=1 stamp=63 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=64 ore=25,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=64 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=65 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=66 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=67 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=68 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=69 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=70 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=71 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=72 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=73 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=74 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=75 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=76 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=77 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=78 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=79 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=80 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=81 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=82 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=83 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=84 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=85 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=86 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=87 ore=25,17 why=no_free_workers n_workers=4
+    assign_ore r=88 ore=25,17 why=no_free_break rank=3
+    assign_skip r=89 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=90 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=91 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=92 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=93 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=94 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=95 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=96 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=97 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=98 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=99 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=100 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=101 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=102 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=103 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=104 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=105 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=106 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=107 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=108 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=109 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=110 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=111 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=112 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=113 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=114 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=115 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=116 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=117 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=118 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=119 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=120 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=121 ore=25,17 why=no_free_workers n_workers=4
+    assign_skip r=122 ore=25,17 why=no_free_workers n_workers=4
+
+### Pantheon senja ore=(22, 17) r0=52 fate=died (+16)
+    b_reopen_queue r=52 num=3 ore=22,17
+    b_reopen_write r=52 num=3 ore=22,17 slot=1 n_sent=1
+    core_reopen r=53 ore=22,17 sender=3 stamp=52 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=53 ore=22,17 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=53 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=54 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=55 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=56 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=57 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=58 ore=22,17 why=no_free_workers n_workers=5
+    assign_skip r=59 ore=22,17 why=no_free_workers n_workers=5
+    assign_ore r=60 ore=22,17 given to=4 d=8 rank=0 free_left=0 last_ore=(23, 10)
+    board r=60 ore=22,17 at=assign1 kind=0 prev=(1, 7) cur=(2, 4)
+    b_task_new r=61 num=4 ore=22,17 how=board finished=0
+    b_plan r=61 num=4 ore=22,17 result=direct has_h=1 via=490
+    b_skip_finished r=62 num=4 ore=22,17
+    core_close r=63 typ=3 ore=22,17 sender=4 state=2 asg=4 w_alive=1
+    board r=63 ore=22,17 at=reports kind=0 prev=(2, 4) cur=(3, 7)
+    TD DL task_drop finish_done:delivered r61 b4@41 u905529766 22,17 st=explore@60 h=1 conn=1 placed=0 jobs=0 left=0 co=0 rp=0 sq=0 bd=2:4
+
+### Pantheon tjorn ore=(12, 15) r0=60 fate=died (+1)
+    b_reopen_queue r=60 num=3 ore=12,15
+    b_reopen_queue r=60 num=4 ore=12,15
+    b_reopen_write r=61 num=3 ore=12,15 slot=1 n_sent=1
+    core_reopen r=62 ore=12,15 sender=3 stamp=61 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=62 ore=12,15 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=62 ore=12,15 why=no_free_workers n_workers=5
+    b_reopen_write r=62 num=4 ore=12,15 slot=0 n_sent=1
+    core_reopen r=63 ore=12,15 sender=4 stamp=62 known=1 state=1 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    assign_skip r=63 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=64 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=65 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=66 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=67 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=68 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=69 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=70 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=71 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=72 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=73 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=74 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=75 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=76 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=77 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=78 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=79 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=80 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=81 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=82 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=83 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=84 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=85 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=86 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=87 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=88 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=89 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=90 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=91 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=92 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=93 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=94 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=95 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=96 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=97 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=98 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=99 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=100 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=101 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=102 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=103 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=104 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=105 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=106 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=107 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=108 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=109 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=110 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=111 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=112 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=113 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=114 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=115 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=116 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=117 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=118 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=119 ore=12,15 why=no_free_workers n_workers=5
+    assign_skip r=120 ore=12,15 why=no_free_workers n_workers=5
+
+### Torsko dovre ore=(11, 11) r0=140 fate=still_cut (+40)
+    b_reopen_queue r=140 num=1 ore=11,11
+    b_reopen_write r=144 num=1 ore=11,11 slot=1 n_sent=1
+    core_reopen r=145 ore=11,11 sender=1 stamp=144 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=145 ore=11,11 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=145 ore=11,11 given to=2 d=8 rank=0 free_left=0 last_ore=(15, 7)
+    board r=145 ore=11,11 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_task_new r=171 num=2 ore=11,11 how=board finished=0
+    b_plan r=171 num=2 ore=11,11 result=claim_only_far has_h=1 volt=0 goals=0 sources=13 path=None lim=40
+    core_close r=176 typ=3 ore=11,11 sender=2 state=2 asg=2 w_alive=1
+    board r=176 ore=11,11 at=reports kind=0 prev=(2, 2) cur=(3, 7)
+    board_cut r=176 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=177 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=178 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=179 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=180 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=181 ore=11,11 state=3 sel=14 cap=14
+    core_close r=182 typ=3 ore=11,11 sender=2 state=3 asg=7 w_alive=1
+    board_cut r=182 ore=11,11 state=3 sel=14 cap=14
+    board_cut r=183 ore=11,11 state=3 sel=14 cap=14
+    core_close r=185 typ=3 ore=11,11 sender=2 state=3 asg=7 w_alive=1
+    TD DL task_drop finish_done:claim_only r171 b2@3 u493479413 11,11 st=ld@142 h=1 conn=0 placed=0 jobs=0 left=0 co=1 rp=0 sq=0 bd=2:2
+
+### Torsko dovre ore=(7, 15) r0=274 fate=still_cut (+40)
+    b_reopen_queue r=274 num=0 ore=7,15
+    b_reopen_write r=276 num=0 ore=7,15 slot=0 n_sent=1
+    core_reopen r=277 ore=7,15 sender=0 stamp=276 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=277 ore=7,15 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=277 ore=7,15 given to=2 d=11 rank=0 free_left=1 last_ore=(17, 16)
+    board r=277 ore=7,15 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_skip_finished r=278 num=2 ore=7,15
+
+### Torsko fano ore=(8, 1) r0=53 fate=died (+3)
+    b_reopen_queue r=53 num=1 ore=8,1
+    b_reopen_queue r=53 num=4 ore=8,1
+    b_reopen_write r=54 num=1 ore=8,1 slot=1 n_sent=1
+    core_reopen r=55 ore=8,1 sender=1 stamp=54 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=55 ore=8,1 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=55 ore=8,1 given to=1 d=12 rank=0 free_left=1 last_ore=(14, 7)
+    board r=55 ore=8,1 at=assign1 kind=0 prev=(1, 7) cur=(2, 1)
+    b_reopen_write r=56 num=4 ore=8,1 slot=0 n_sent=1
+    core_reopen r=57 ore=8,1 sender=4 stamp=56 known=1 state=2 asg=1 kind=0 volt_blocked=0 volt_done=0 skipped=0
+
+### Torsko fano ore=(4, 10) r0=73 fate=game_end (+None)
+    b_reopen_queue r=73 num=4 ore=4,10
+    b_reopen_write r=77 num=4 ore=4,10 slot=0 n_sent=1
+    core_reopen r=78 ore=4,10 sender=4 stamp=77 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=78 ore=4,10 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=78 ore=4,10 given to=4 d=1004 rank=0 free_left=0 last_ore=None
+    board r=78 ore=4,10 at=assign1 kind=0 prev=(1, 7) cur=(2, 4)
+    b_task_new r=89 num=4 ore=4,10 how=board finished=0
+    b_plan r=89 num=4 ore=4,10 result=claim_only_far has_h=1 volt=0 goals=0 sources=29 path=None lim=40
+    b_skip_finished r=90 num=4 ore=4,10
+    core_close r=93 typ=3 ore=4,10 sender=4 state=2 asg=4 w_alive=1
+    board r=93 ore=4,10 at=reports kind=0 prev=(2, 4) cur=(3, 7)
+    TD DL task_drop finish_done:claim_only r89 b4@49 u419614943 4,10 st=ld@74 h=1 conn=0 placed=0 jobs=0 left=0 co=1 rp=0 sq=0 bd=2:4
+
+### Torsko hallands ore=(9, 5) r0=118 fate=still_cut (+40)
+    b_reopen_queue r=118 num=3 ore=9,5
+    b_reopen_write r=118 num=3 ore=9,5 slot=1 n_sent=1
+    core_reopen r=119 ore=9,5 sender=3 stamp=118 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=119 ore=9,5 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=119 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=120 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=121 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=122 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=123 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=124 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=125 ore=9,5 why=no_free_workers n_workers=4
+    assign_skip r=126 ore=9,5 why=no_free_workers n_workers=4
+    assign_ore r=127 ore=9,5 given to=0 d=28 rank=0 free_left=0 last_ore=(21, 21)
+    board r=127 ore=9,5 at=assign1 kind=0 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=128 num=0 ore=9,5
+
+### Torsko hallands ore=(13, 5) r0=118 fate=still_cut (+40)
+    b_reopen_queue r=118 num=3 ore=13,5
+    b_reopen_write r=121 num=3 ore=13,5 slot=1 n_sent=1
+    core_reopen r=122 ore=13,5 sender=3 stamp=121 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=122 ore=13,5 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=122 ore=13,5 why=no_free_workers n_workers=4
+    assign_skip r=123 ore=13,5 why=no_free_workers n_workers=4
+    assign_skip r=124 ore=13,5 why=no_free_workers n_workers=4
+    assign_skip r=125 ore=13,5 why=no_free_workers n_workers=4
+    assign_skip r=126 ore=13,5 why=no_free_workers n_workers=4
+    assign_ore r=127 ore=13,5 why=no_free_break rank=1
+    assign_ore r=128 ore=13,5 given to=2 d=24 rank=0 free_left=0 last_ore=(17, 25)
+    board r=128 ore=13,5 at=assign1 kind=0 prev=(1, 7) cur=(2, 2)
+    b_task_new r=129 num=2 ore=13,5 how=board finished=0
+    b_plan r=129 num=2 ore=13,5 result=path has_h=1 conv=3 mode=out
+    b_plan r=149 num=2 ore=13,5 result=path has_h=1 conv=4 mode=out
+
+### Torsko hallands ore=(5, 9) r0=213 fate=still_cut (+40)
+    b_reopen_queue r=213 num=2 ore=5,9
+    b_reopen_write r=214 num=2 ore=5,9 slot=0 n_sent=1
+    core_reopen r=215 ore=5,9 sender=2 stamp=214 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=215 ore=5,9 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_ore r=215 ore=5,9 given to=3 d=32 rank=1 free_left=0 last_ore=(25, 21)
+    board r=215 ore=5,9 at=assign1 kind=0 prev=(1, 7) cur=(2, 3)
+    b_task_new r=223 num=3 ore=5,9 how=board finished=0
+    b_plan r=223 num=3 ore=5,9 result=direct has_h=1 via=315
+    b_skip_finished r=224 num=3 ore=5,9
+    core_close r=227 typ=3 ore=5,9 sender=3 state=2 asg=3 w_alive=1
+    board r=227 ore=5,9 at=reports kind=0 prev=(2, 3) cur=(3, 7)
+    b_reopen_queue r=263 num=0 ore=5,9
+    b_reopen_write r=267 num=0 ore=5,9 slot=0 n_sent=1
+    core_reopen r=268 ore=5,9 sender=0 stamp=267 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=268 ore=5,9 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=268 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=5,9 why=no_free_workers n_workers=4
+    TD DL task_drop finish_done:delivered r223 b3@4 u273767840 5,9 st=ld@215 h=1 conn=1 placed=0 jobs=0 left=0 co=0 rp=0 sq=0 bd=2:3
+
+### Torsko hallands ore=(5, 13) r0=213 fate=still_cut (+40)
+    b_reopen_queue r=213 num=2 ore=5,13
+    b_reopen_write r=217 num=2 ore=5,13 slot=0 n_sent=1
+    core_reopen r=218 ore=5,13 sender=2 stamp=217 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=218 ore=5,13 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=218 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=219 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=220 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=221 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=222 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=223 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=224 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=225 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=226 ore=5,13 why=no_free_workers n_workers=4
+    assign_ore r=227 ore=5,13 why=no_free_break rank=1
+    assign_skip r=228 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=229 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=230 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=231 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=232 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=233 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=234 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=235 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=236 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=237 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=238 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=239 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=240 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=241 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=242 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=243 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=244 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=245 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=246 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=247 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=248 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=249 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=250 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=251 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=252 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=253 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=254 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=255 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=256 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=257 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=258 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=259 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=260 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=261 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=262 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=263 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=264 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=265 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=266 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=267 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=268 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=5,13 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=5,13 why=no_free_workers n_workers=4
+
+### Torsko hallands ore=(5, 9) r0=263 fate=still_cut (+40)
+    b_reopen_queue r=263 num=0 ore=5,9
+    b_reopen_write r=267 num=0 ore=5,9 slot=0 n_sent=1
+    core_reopen r=268 ore=5,9 sender=0 stamp=267 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=268 ore=5,9 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=268 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=274 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=275 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=276 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=277 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=278 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=279 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=280 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=281 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=282 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=283 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=284 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=285 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=286 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=287 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=288 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=289 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=290 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=291 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=292 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=293 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=294 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=295 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=296 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=297 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=298 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=299 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=300 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=301 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=302 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=303 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=304 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=305 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=306 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=307 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=308 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=309 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=310 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=311 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=312 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=313 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=314 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=315 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=316 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=317 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=318 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=319 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=320 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=321 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=322 ore=5,9 why=no_free_workers n_workers=4
+    assign_skip r=323 ore=5,9 why=no_free_workers n_workers=4
+
+### Torsko heimaey ore=(9, 2) r0=69 fate=still_cut (+40)
+    b_reopen_queue r=69 num=4 ore=9,2
+    b_reopen_write r=71 num=4 ore=9,2 slot=0 n_sent=1
+    core_reopen r=72 ore=9,2 sender=4 stamp=71 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=72 ore=9,2 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_skip r=72 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=73 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=74 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=75 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=76 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=77 ore=9,2 why=no_free_workers n_workers=5
+    assign_skip r=78 ore=9,2 why=no_free_workers n_workers=5
+    assign_ore r=79 ore=9,2 given to=0 d=2 rank=0 free_left=0 last_ore=(10, 1)
+    board r=79 ore=9,2 at=assign1 kind=1 prev=(1, 7) cur=(2, 0)
+    b_skip_finished r=80 num=0 ore=9,2
+
+### Torsko tjorn ore=(0, 1) r0=244 fate=still_cut (+40)
+    b_reopen_queue r=244 num=4 ore=0,1
+    b_reopen_write r=245 num=4 ore=0,1 slot=0 n_sent=1
+    core_reopen r=246 ore=0,1 sender=4 stamp=245 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=246 ore=0,1 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=246 ore=0,1 why=no_free_workers n_workers=4
+    b_reopen_queue r=246 num=5 ore=0,1
+    assign_skip r=247 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=248 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=249 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=250 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=251 ore=0,1 why=no_free_workers n_workers=4
+    b_reopen_write r=251 num=5 ore=0,1 slot=1 n_sent=1
+    core_reopen r=252 ore=0,1 sender=5 stamp=251 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=252 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=253 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=254 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=255 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=256 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=257 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=258 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=259 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=260 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=261 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=262 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=263 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=264 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=265 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=266 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=267 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=268 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=274 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=275 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=276 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=277 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=278 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=279 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=280 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=281 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=282 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=283 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=284 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=285 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=286 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=287 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=288 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=289 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=290 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=291 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=292 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=293 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=294 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=295 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=296 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=297 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=298 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=299 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=300 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=301 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=302 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=303 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=304 ore=0,1 why=no_free_workers n_workers=4
+
+### Torsko tjorn ore=(0, 0) r0=246 fate=still_cut (+40)
+    b_reopen_queue r=246 num=5 ore=0,0
+    b_reopen_write r=248 num=5 ore=0,0 slot=1 n_sent=1
+    core_reopen r=249 ore=0,0 sender=5 stamp=248 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=249 ore=0,0 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=249 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=250 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=251 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=252 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=253 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=254 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=255 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=256 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=257 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=258 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=259 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=260 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=261 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=262 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=263 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=264 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=265 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=266 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=267 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=268 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=274 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=275 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=276 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=277 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=278 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=279 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=280 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=281 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=282 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=283 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=284 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=285 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=286 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=287 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=288 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=289 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=290 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=291 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=292 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=293 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=294 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=295 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=296 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=297 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=298 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=299 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=300 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=301 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=302 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=303 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=304 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=305 ore=0,0 why=no_free_workers n_workers=4
+    assign_skip r=306 ore=0,0 why=no_free_workers n_workers=4
+
+### Torsko tjorn ore=(0, 1) r0=246 fate=still_cut (+40)
+    b_reopen_write r=245 num=4 ore=0,1 slot=0 n_sent=1
+    core_reopen r=246 ore=0,1 sender=4 stamp=245 known=1 state=3 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    board r=246 ore=0,1 at=reports kind=0 prev=(3, 7) cur=(1, 7)
+    assign_skip r=246 ore=0,1 why=no_free_workers n_workers=4
+    b_reopen_queue r=246 num=5 ore=0,1
+    assign_skip r=247 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=248 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=249 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=250 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=251 ore=0,1 why=no_free_workers n_workers=4
+    b_reopen_write r=251 num=5 ore=0,1 slot=1 n_sent=1
+    core_reopen r=252 ore=0,1 sender=5 stamp=251 known=1 state=1 asg=7 kind=0 volt_blocked=0 volt_done=0 skipped=0
+    assign_skip r=252 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=253 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=254 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=255 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=256 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=257 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=258 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=259 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=260 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=261 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=262 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=263 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=264 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=265 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=266 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=267 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=268 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=269 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=270 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=271 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=272 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=273 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=274 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=275 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=276 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=277 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=278 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=279 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=280 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=281 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=282 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=283 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=284 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=285 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=286 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=287 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=288 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=289 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=290 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=291 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=292 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=293 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=294 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=295 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=296 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=297 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=298 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=299 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=300 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=301 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=302 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=303 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=304 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=305 ore=0,1 why=no_free_workers n_workers=4
+    assign_skip r=306 ore=0,1 why=no_free_workers n_workers=4
+
+### Torsko tjorn ore=(9, 15) r0=448 fate=still_cut (+40)
+    b_reopen_queue r=448 num=4 ore=9,15
+    b_reopen_write r=449 num=4 ore=9,15 slot=0 n_sent=1
+    core_reopen r=450 ore=9,15 sender=4 stamp=449 known=1 state=3 asg=7 kind=1 volt_blocked=0 volt_done=1 skipped=0
+    board r=450 ore=9,15 at=reports kind=1 prev=(3, 7) cur=(1, 7)
+    assign_ore r=450 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=451 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=452 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=453 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=454 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=455 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=456 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=457 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=458 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=459 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=460 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=461 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=462 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=463 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=464 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=465 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=466 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=467 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=467 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=468 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=469 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=470 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=471 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=472 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=473 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=474 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=475 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=476 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=477 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=478 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=479 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=480 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=481 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=482 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=483 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=484 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=485 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=486 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=487 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=488 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=489 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=490 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=491 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=491 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=492 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=493 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=494 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=495 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=496 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=497 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=498 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=498 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=499 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=500 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=501 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=502 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=503 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=504 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=505 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=506 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=507 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0
+    assign_ore r=508 ore=9,15 why=adjacent_to_claimed claimed_near=[(8, 16)] rank=0

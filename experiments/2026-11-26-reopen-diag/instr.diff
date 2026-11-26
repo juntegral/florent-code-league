@@ -1,0 +1,396 @@
+diff -ruN base26/builder.py instr/builder.py
+--- base26/builder.py	2026-11-26 01:42:09.532780352 +0000
++++ instr/builder.py	2026-11-26 01:44:07.646194165 +0000
+@@ -6,6 +6,7 @@
+ 
+ import comms
+ import dec_claim
++import dg
+ import dec_strike
+ import defend
+ import eco_sched
+@@ -310,6 +311,7 @@
+             elif it["typ"] == comms.R_REOPEN and self.lp.relay is True:
+                 st = r & 255                # line.relay True: bit 8 is the hold flag, so no other reopen sets it
+             ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(it["x"], it["y"], it["typ"], self.num, st))
++            dg.reopen_sent(self, r, it, self.num & 1)
+             it["sent"] += 1
+             return
+         pos = ct.get_position()
+@@ -1294,6 +1296,7 @@
+ 
+     def turn(self, ct):
+         r = ct.get_current_round()
++        self.cur_r = r
+         self.ct = ct       # for run_dlog.py
+         self.did = False
+         self.read_comms(ct)
+diff -ruN base26/core_unit.py instr/core_unit.py
+--- base26/core_unit.py	2026-11-26 01:42:09.532844421 +0000
++++ instr/core_unit.py	2026-11-26 01:44:07.646247607 +0000
+@@ -5,6 +5,7 @@
+ 
+ import comms
+ import dec_claim
++import dg
+ import eco_sched
+ import eco_script
+ import dec_line
+@@ -395,6 +396,7 @@
+                     w["pend"] = False       # fold: its R_DONE is out, the closed ore counts (ti_done)
+                 if dec_claim.core_done(self, typ, x, y, sender, r):
+                     continue        # claim.contest used it up (dec_claim)
++                dg.closing(self, r, typ, x, y, sender)
+                 self.close(x, y)
+                 if self.ti_on and typ == comms.R_DONE and 0 <= x < self.W and 0 <= y < self.H:
+                     e = self.ores.get((x, y))
+@@ -411,6 +413,7 @@
+                     dec_line.core_reopen_hold(self.line, self, x, y, sender, stamp, r):
+                 pass                        # line.relay True: a builder's hold of its reopen (or its cancel), kept here
+             elif typ == comms.R_REOPEN:
++                dg.reopen(self, r, x, y, sender, stamp)
+                 # fold's ti_done keeps the ore: a plain R_REOPEN of my ore is line.rebuild's (dec_line.reopen_check: the
+                 # harvester still stands, its line was cut), not a lost harvester (experiments/2026-11-25-build-c1n-e3
+                 # folddiag.txt: removing it here counted installed-and-connected, a delivery measure again)
+@@ -723,6 +726,8 @@
+         closed = [e for e in self.ores.values() if e["state"] == comms.ST_CLOSED]
+         per = comms.board_per_slot(self.W, self.H)
+         sel = (claimed + opens + closed)[:comms.board_capacity(self.W, self.H)]
++        dg.snap(self, r, "write_all")
++        dg.board(self, r, len(sel), comms.board_capacity(self.W, self.H), (claimed + opens + closed)[comms.board_capacity(self.W, self.H):])
+         vals = [0] * comms.N_BOARD_SLOTS
+         for k, e in enumerate(sel):
+             ent = comms.pack_entry(e["x"], e["y"], e["kind"], e["state"], e["asg"], self.W, self.H)
+@@ -803,6 +808,7 @@
+             self.posture_class(r)
+         self.measure_rate(ct)
+         self.process_reports(ct, r)
++        dg.snap(self, r, "reports")
+         dec_line.core_relay_tick(self.line, self, r)        # line.relay True: a held reopen whose builder died or whose W ran out
+         dec_claim.core_contest_step(self, r)
+         el = [0.0] * 8
+@@ -810,6 +816,7 @@
+             el[k] += 1.0
+         self.eload = el
+         self.liveness(ct, r)
++        dg.snap(self, r, "liveness")
+         if self.hs.on:
+             t0 = ct.get_cpu_time_elapsed()
+             self.hs.update(self, ct, r)
+@@ -823,10 +830,13 @@
+         self.convert(ct)
+         self.last_ammo = ct.get_global_ammo()
+         self.volt_retry(ct, r)
++        dg.snap(self, r, "volt_retry")
+         self.strike.step(self, ct, r)
+         self.control(ct, r)
+         dec_claim.assign(self, r, ct)
++        dg.snap(self, r, "assign1")
+         self.raid_step(ct, r)
+         if self.spawn(ct, r):
+             dec_claim.assign(self, r, ct)
++            dg.snap(self, r, "assign2")
+         self.write_all(ct, r)
+diff -ruN base26/dec_claim.py instr/dec_claim.py
+--- base26/dec_claim.py	2026-11-26 01:42:09.532876572 +0000
++++ instr/dec_claim.py	2026-11-26 01:44:07.646274673 +0000
+@@ -27,6 +27,7 @@
+ 
+ import comms
+ import dec_strike
++import dg
+ import world_threat
+ from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_SPLIT
+ from nav import chain_bfs, chain_risk, walk_bfs
+@@ -304,6 +305,8 @@
+             if r - e["since"] > timeout or e["asg"] not in c.workers:
+                 if e["asg"] in c.workers:
+                     c.penalty[e["asg"]] = r + 100
++                dg.P("claim_timeout", "r=%d" % r, "ore=%d,%d" % (e["x"], e["y"]), "asg=%s" % e["asg"], "since=%d" % e["since"],
++                     "worker_alive=%d" % (e["asg"] in c.workers))
+                 ring_claim_left(c, e)
+                 e["state"] = comms.ST_OPEN
+                 e["asg"] = comms.ASG_NONE
+@@ -312,16 +315,22 @@
+     free = sorted(w for w in c.workers if w not in busy and w not in c.pulsers and w not in c.cull
+                   and w not in c.strike.squad
+                   and c.penalty.get(w, -1) <= r)
++    dg.assign_in(c, r, free, busy)
+     if not free:
++        dg.assign_nofree(c, r, busy)
+         return
+     opens = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN]
+     if any(e["kind"] == 1 for e in opens):
+         va = volt_allowed(c)
++        _b = opens
+         opens = [e for e in opens if e["kind"] == 0 or (e["x"], e["y"]) in va]
++        dg.assign_filter(c, r, _b, opens, "volt_not_allowed")
+     if c.script is not None:
+         chain_left = any(e["state"] != comms.ST_CLOSED for e in c.ores.values() if not e.get("extra"))
+         if chain_left or c.rate < 72.0:
++            _b = opens
+             opens = [e for e in opens if not e.get("extra")]
++            dg.assign_filter(c, r, _b, opens, "script_extra")
+     opens.sort(key=lambda e: key(c, e))
+     claimed = [(e["x"], e["y"]) for e in c.ores.values() if e["state"] == comms.ST_CLAIMED]
+     c.cp.assign(c, ct, r, free, opens, claimed)
+@@ -349,12 +358,14 @@
+ @method("greedy")
+ def assign_greedy(c, ct, r, free, opens, claimed):
+     """v14's assignment (core_unit.assign): ores in board order, each to the free worker whose last ore is nearest."""
+-    for e in opens:
++    for _i, e in enumerate(opens):
+         if not free:
++            dg.greedy_rest(c, r, opens, _i)
+             break
+         # an ore next to one another worker is on waits: the same worker can chain both (no parallel lines)
+         # (claim.contest: not the named contested ore, 5.3 / O3)
+         if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1:
++            dg.greedy(c, r, e, "why=adjacent_to_claimed", "claimed_near=%s rank=%d" % ([q for q in claimed if abs(e["x"] - q[0]) + abs(e["y"] - q[1]) <= 2], _i))
+             continue
+         best = None
+         bd = 0
+@@ -365,6 +376,7 @@
+                 best = w
+                 bd = d
+         free.remove(best)
++        dg.greedy(c, r, e, "given", "to=%d d=%d rank=%d free_left=%d last_ore=%s" % (best, bd, _i, len(free), c.last_ore.get(best)))
+         give(c, e, best, r, claimed)
+ 
+ 
+@@ -454,6 +466,7 @@
+             ring_step(b, ct, t, O)
+             if not has_h and v in conn:
+                 b.report_join(v, r, False, O)
++            dg.plan(b, r, t, "direct", "has_h=%d via=%s" % (has_h, v))
+             return
+     goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and mem.bkind[v] == 0)
+     sources = b.sources(conn, r)
+@@ -476,7 +489,9 @@
+         if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti:
+             t["claim_only"] = True
+             t["jobs"] = [] if has_h else [("h", O)]
++            dg.plan(b, r, t, "claim_only_far", "has_h=%d volt=%d goals=%d sources=%d path=%s lim=%d" % (has_h, mem.env[O] == 4, len(goals), len(sources), None if path is None else len(path), lim))
+         else:
++            dg.plan(b, r, t, "blocked_plan_far", "has_h=%d volt=%d goals=%d sources=%d path=%s lim=%d far_ore=%s ti=%d" % (has_h, mem.env[O] == 4, len(goals), len(sources), None if path is None else len(path), lim, p.far_ore, ct.get_global_resources()))
+             b.finish(t, comms.R_BLOCKED, "plan_far")
+         return
+     conv = [("c", i, d) for (i, d) in reversed(path)]  # receiver end first
+@@ -514,6 +529,7 @@
+     else:
+         t["jobs"] = conv + hj
+     ring_step(b, ct, t, O)
++    dg.plan(b, r, t, "path", "has_h=%d conv=%d mode=%s" % (has_h, len(conv), mode))
+     if b.logon:
+         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
+ 
+@@ -891,10 +907,12 @@
+                                                                and it["y"] == y)]
+                 b.stats["contest_rechain"] = b.stats.get("contest_rechain", 0) + 1
+             if i in b.finished:
++                dg.skip_fin(b, b.cur_r, i, x, y)
+                 continue
+             t = b.task
+             if t is not None and t["O"] == i:
+                 return t
++            dg.task_new(b, b.cur_r, i, x, y, "board")
+             if b.logon and t is not None:
+                 b.task_drop_dl(t, "pick_board_other")   # debug.log only: another claim of mine on the board replaces it
+             b.path = None
+diff -ruN base26/dec_line.py instr/dec_line.py
+--- base26/dec_line.py	2026-11-26 01:42:09.532902752 +0000
++++ instr/dec_line.py	2026-11-26 01:44:07.646307790 +0000
+@@ -45,6 +45,7 @@
+ from run_dlog import dl
+ import comms
+ import dec_strike
++import dg
+ import spikes
+ import world_home
+ import world_threat
+@@ -605,6 +606,7 @@
+                     continue
+                 b.queue.append({"typ": comms.R_REOPEN, "x": xy[0], "y": xy[1], "sent": 0})
+                 _st(b)["ld_reopen"] += 1
++                dg.reopen_queued(b, r, xy)
+                 b.ev("ld reopen (%d,%d)" % xy)
+                 if h in b.r3_lost:
+                     # line.relay F10 (14.7 item 7): a base reopen sent while H has a bundle (shadow; or, with True, a
+diff -ruN base26/dg.py instr/dg.py
+--- base26/dg.py	1970-01-01 00:00:00.000000000 +0000
++++ instr/dg.py	2026-11-26 01:44:07.646782355 +0000
+@@ -0,0 +1,157 @@
++"""DIAG instrumentation (diagnosis copy, scratch only): stderr lines `DIAG <kind> ...`, no behaviour change.
++Every function is wrapped so that a failure of the log can never reach the bot."""
++import sys
++
++WIN = 70            # rounds after a core reopen during which assign summaries are logged
++_W = {}             # (x, y) -> round of the last core R_REOPEN receipt (core process state)
++
++
++def P(*a):
++    try:
++        print("DIAG " + " ".join(str(x) for x in a), file=sys.stderr)
++    except Exception:
++        pass
++
++
++def _active(c, r):
++    return [o for o, rr in _W.items() if 0 <= r - rr <= WIN]
++
++
++def snap(c, r, where):
++    try:
++        d = c.__dict__.setdefault("_dg", {})
++        for o, e in c.ores.items():
++            cur = (e["state"], e["asg"])
++            prev = d.get(o)
++            if prev != cur:
++                if prev is not None or cur != (1, 7):
++                    P("board", "r=%d" % r, "ore=%d,%d" % o, "at=" + where, "kind=%d" % e["kind"], "prev=%s" % (prev,), "cur=%s" % (cur,))
++                d[o] = cur
++    except Exception:
++        pass
++
++
++def reopen(c, r, x, y, sender, stamp):
++    try:
++        e = c.ores.get((x, y))
++        _W[(x, y)] = r
++        P("core_reopen", "r=%d" % r, "ore=%d,%d" % (x, y), "sender=%d" % sender, "stamp=%d" % stamp,
++          "known=%d" % (e is not None), "state=%s" % (None if e is None else e["state"]),
++          "asg=%s" % (None if e is None else e["asg"]), "kind=%s" % (None if e is None else e["kind"]),
++          "volt_blocked=%d" % ((x, y) in c.volt_blocked), "volt_done=%d" % ((x, y) in c.volt_done),
++          "skipped=%d" % ((x, y) in c.skipped))
++    except Exception:
++        pass
++
++
++def closing(c, r, typ, x, y, sender):
++    try:
++        e = c.ores.get((x, y))
++        P("core_close", "r=%d" % r, "typ=%d" % typ, "ore=%d,%d" % (x, y), "sender=%d" % sender,
++          "state=%s" % (None if e is None else e["state"]), "asg=%s" % (None if e is None else e["asg"]),
++          "w_alive=%d" % (sender in c.workers))
++    except Exception:
++        pass
++
++
++def assign_in(c, r, free, busy):
++    try:
++        act = _active(c, r)
++        if not act:
++            return
++        sts = dict((o, (c.ores[o]["state"], c.ores[o]["asg"])) for o in act if o in c.ores)
++        P("assign_sum", "r=%d" % r, "free=%s" % sorted(free), "busy=%s" % sorted(busy), "workers=%s" % sorted(c.workers),
++          "idle=%s" % sorted(n for n, w in c.workers.items() if w["idle"] >= 0),
++          "pulsers=%s" % sorted(c.pulsers), "cull=%s" % sorted(c.cull), "squad=%s" % sorted(c.strike.squad),
++          "penalty=%s" % sorted(n for n, v in c.penalty.items() if v > r), "watched=%s" % sts)
++    except Exception:
++        pass
++
++
++def assign_nofree(c, r, busy):
++    try:
++        for o in _active(c, r):
++            e = c.ores.get(o)
++            if e is not None and e["state"] == 1:
++                P("assign_skip", "r=%d" % r, "ore=%d,%d" % o, "why=no_free_workers", "n_workers=%d" % len(c.workers))
++    except Exception:
++        pass
++
++
++def assign_filter(c, r, before, after, why):
++    try:
++        keep = set((e["x"], e["y"]) for e in after)
++        for e in before:
++            o = (e["x"], e["y"])
++            if o not in keep and o in _W and 0 <= r - _W[o] <= WIN:
++                P("assign_skip", "r=%d" % r, "ore=%d,%d" % o, "why=" + why, "kind=%d" % e["kind"],
++                  "volt_blocked=%d" % (o in c.volt_blocked))
++    except Exception:
++        pass
++
++
++def greedy(c, r, e, what, extra=""):
++    try:
++        o = (e["x"], e["y"])
++        if o in _W and 0 <= r - _W[o] <= WIN:
++            P("assign_ore", "r=%d" % r, "ore=%d,%d" % o, what, extra)
++    except Exception:
++        pass
++
++
++def greedy_rest(c, r, opens, idx):
++    try:
++        for e in opens[idx:]:
++            greedy(c, r, e, "why=no_free_break", "rank=%d" % opens.index(e))
++    except Exception:
++        pass
++
++
++def board(c, r, sel_n, cap, cut):
++    try:
++        for e in cut:
++            o = (e["x"], e["y"])
++            if o in _W and 0 <= r - _W[o] <= WIN:
++                P("board_cut", "r=%d" % r, "ore=%d,%d" % o, "state=%d" % e["state"], "sel=%d" % sel_n, "cap=%d" % cap)
++    except Exception:
++        pass
++
++
++# ------------------------------------------------------------------------------------------------- builder side
++def reopen_queued(b, r, xy):
++    P("b_reopen_queue", "r=%d" % r, "num=%s" % b.num, "ore=%d,%d" % xy)
++
++
++def reopen_sent(b, r, it, slot):
++    try:
++        if it["typ"] == 14:
++            P("b_reopen_write", "r=%d" % r, "num=%s" % b.num, "ore=%d,%d" % (it["x"], it["y"]), "slot=%d" % slot,
++              "n_sent=%d" % (it["sent"] + 1))
++    except Exception:
++        pass
++
++
++def task_new(b, r, i, x, y, how):
++    try:
++        P("b_task_new", "r=%d" % r, "num=%s" % b.num, "ore=%d,%d" % (x, y), "how=" + how,
++          "finished=%d" % (i in b.finished))
++    except Exception:
++        pass
++
++
++def skip_fin(b, r, i, x, y):
++    try:
++        d = b.__dict__.setdefault("_dg_sk", {})
++        last = d.get(i)
++        d[i] = r
++        if last is None or r - last > 1:
++            P("b_skip_finished", "r=%d" % r, "num=%s" % b.num, "ore=%d,%d" % (x, y))
++    except Exception:
++        pass
++
++
++def plan(b, r, t, what, extra=""):
++    try:
++        P("b_plan", "r=%d" % r, "num=%s" % b.num, "ore=%d,%d" % (t["x"], t["y"]), "result=" + what, extra)
++    except Exception:
++        pass
+diff -ruN base26/main.py instr/main.py
+--- base26/main.py	2026-11-26 01:42:09.533291376 +0000
++++ instr/main.py	2026-11-26 01:44:07.646766111 +0000
+@@ -1,11 +1,9 @@
+-"""BASE26 + the decision log = v20's play after the cleanup of 2026-11-26 (docs/cleanup-r1-2026-11-26.md,
+-docs/build-r1clean-2026-11-26.md): the new base version's upload entry. BASE26 is the params defaults; the four values v20 set
+-apart from SHIP3 (rng.seed spawn, rng.yield tile, line.hold chain, line.duel.in_vision clocked) are plain code now."""
++"""diagnosis entry (scratch only): BASE26 + MARK + debug.log (the V3LOG lines / DL task_drop lines of TASKLOG20) + the DIAG lines of dg.py"""
+ from botcore import make_player
+ from params import as_cfg
+ from entries import *  # noqa: F401,F403
+ 
+-_Base = make_player(as_cfg(BASE26, MARK))
++_Base = make_player(as_cfg(BASE26, MARK, TASKLOG))
+ 
+ 
+ class Player(_Base):
