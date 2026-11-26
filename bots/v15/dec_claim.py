@@ -153,7 +153,8 @@ def core_ended(c, x, y, sender, typ, r):
         return
     c.ghost.setdefault((x, y), {})[sender] = r
     if c.cfg["debug"]["log"]:
-        print("V3CLOG r=%d ghost mark ore=(%d,%d) w=%d typ=%d" % (r, x, y, sender, typ), file=sys.stderr)
+        print("V3CLOG r=%d ghost mark ore=(%d,%d) w=%d typ=%d id=%s" % (
+            r, x, y, sender, typ, c.workers[sender]["id"] if sender in c.workers else "-"), file=sys.stderr)
 
 
 def core_worker_new(c, num, r):
@@ -410,8 +411,8 @@ def assign_greedy(c, ct, r, free, opens, claimed):
             c.stats["ghost_skip"] = c.stats.get("ghost_skip", 0) + 1
             if c.cfg["debug"]["log"]:
                 print("DL commit claim ghost skip ore=(%d,%d) w=%d r=%d" % (e["x"], e["y"], first, r), file=sys.stderr)
-                print("V3CLOG r=%d ghost skip-detail ore=(%d,%d) w=%d mr=%d born=%d others=%d to=%s" % (
-                    r, e["x"], e["y"], first, gh[first], c.workers[first]["born"], sum(1 for w in free if w not in gh),
+                print("V3CLOG r=%d ghost skip-detail ore=(%d,%d) w=%d mr=%d born=%d id=%s others=%d to=%s" % (
+                    r, e["x"], e["y"], first, gh[first], c.workers[first]["born"], c.workers[first]["id"], sum(1 for w in free if w not in gh),
                     "none" if best is None else best), file=sys.stderr)
             if best is None:
                 continue
