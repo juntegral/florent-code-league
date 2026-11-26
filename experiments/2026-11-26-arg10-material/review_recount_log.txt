@@ -1,0 +1,47 @@
+python3 -I experiments/2026-11-26-arg10-material/review_recount.py
+P1 starts 23 deliv 11 deliv_mis(r) 1 deliv_mis(r-1..r+1 all) 1 second 0 interrupted 0 held 0 core_hold 0 games with act 15
+server Pantheon hallands code outside_missing class explained r0 67 r_c None r_c-r0 None cost None same-line arm/cf 2 1 elsewhere arm/cf 0 0
+samepu Pantheon hallands code outside_missing class explained r0 67 r_c None r_c-r0 None cost None same-line arm/cf 2 1 elsewhere arm/cf 0 0
+server EMPEROR  fano code reconnected_stays class nd_cf_conn r0 34 r_c 38 r_c-r0 4 cost (30.5, 10.0, True) same-line arm/cf 1 0 elsewhere arm/cf 1 2
+samepu EMPEROR  fano code reconnected_stays class nd_cf_conn r0 34 r_c 38 r_c-r0 4 cost (30.5, 10.0, True) same-line arm/cf 1 0 elsewhere arm/cf 1 2
+server EMPEROR  hallands code reconnected_stays class hit r0 157 r_c 163 r_c-r0 6 cost (25.5, 25.0, True) same-line arm/cf 3 3 elsewhere arm/cf 0 0
+samepu EMPEROR  hallands code reconnected_stays class hit r0 157 r_c 163 r_c-r0 6 cost (25.5, 25.0, True) same-line arm/cf 3 3 elsewhere arm/cf 0 0
+server Erebus senja code spike_old_or_none class unexplained:spike_old_or_none r0 45 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 1 1
+samepu Erebus senja code spike_old_or_none class unexplained:spike_old_or_none r0 45 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 1 1
+server Erebus fano code h_dead_truth class explained r0 578 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 1 1
+samepu Erebus fano code h_dead_truth class explained r0 578 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 1 1
+server Erebus dovre code outside_missing class explained r0 91 r_c None r_c-r0 None cost None same-line arm/cf 4 4 elsewhere arm/cf 2 2
+samepu Erebus dovre code outside_missing class explained r0 91 r_c None r_c-r0 None cost None same-line arm/cf 4 4 elsewhere arm/cf 2 2
+server Erebus tjorn code reconnected_stays class hit r0 74 r_c 77 r_c-r0 3 cost (22.0, 22.5, False) same-line arm/cf 3 0 elsewhere arm/cf 0 2
+samepu Erebus tjorn code reconnected_stays class hit r0 74 r_c 77 r_c-r0 3 cost (22.0, 22.5, False) same-line arm/cf 3 0 elsewhere arm/cf 0 2
+server Erebus heimaey code gameover class explained r0 277 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 0 0
+samepu Erebus heimaey code gameover class explained r0 277 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 0 0
+server Torsko fano code late class unexplained:late r0 76 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 4 4
+samepu Torsko fano code late class unexplained:late r0 76 r_c None r_c-r0 None cost None same-line arm/cf 0 0 elsewhere arm/cf 4 4
+server Torsko dovre code occupied_other class unexplained:occupied_other r0 145 r_c None r_c-r0 None cost None same-line arm/cf 3 3 elsewhere arm/cf 1 1
+samepu Torsko dovre code occupied_other class unexplained:occupied_other r0 145 r_c None r_c-r0 None cost None same-line arm/cf 3 3 elsewhere arm/cf 1 1
+server Torsko heimaey code late class unexplained:late r0 76 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 1 1
+samepu Torsko heimaey code late class unexplained:late r0 76 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 1 1
+server Cookie S senja code spike_new class explained r0 68 r_c None r_c-r0 None cost None same-line arm/cf 1 1 elsewhere arm/cf 1 1
+samepu Cookie S senja code spike_new class explained r0 68 r_c None r_c-r0 None cost None same-line arm/cf 1 1 elsewhere arm/cf 1 1
+server Cookie S fano code h_dead_truth class explained r0 222 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 3 3
+samepu Cookie S fano code h_dead_truth class explained r0 222 r_c None r_c-r0 None cost None same-line arm/cf 2 2 elsewhere arm/cf 3 3
+server Cookie S hallands code reconnected_stays class nd_cf_conn r0 218 r_c 250 r_c-r0 32 cost (115.5, 7.5, True) same-line arm/cf 0 0 elsewhere arm/cf 0 0
+samepu Cookie S hallands code reconnected_stays class nd_cf_conn r0 218 r_c 250 r_c-r0 32 cost (115.5, 7.5, True) same-line arm/cf 0 0 elsewhere arm/cf 0 0
+server Cookie S heimaey code reconnected_stays class hit r0 39 r_c 51 r_c-r0 12 cost (63.5, 17.5, True) same-line arm/cf 3 3 elsewhere arm/cf 0 0
+samepu Cookie S heimaey code reconnected_stays class hit r0 39 r_c 51 r_c-r0 12 cost (63.5, 17.5, True) same-line arm/cf 3 3 elsewhere arm/cf 0 0
+P1 first-act classes per opponent (server view): {'Pantheon': {'explained': 1}, 'EMPEROR Tung': {'nd_cf_conn': 1, 'hit': 1}, 'Erebus': {'unexplained': 1, 'explained': 3, 'hit': 1}, 'Torsko': {'unexplained': 3}, 'Cookie SE': {'explained': 2, 'nd_cf_conn': 1, 'hit': 1}}
+P5 trials 22 hits 0 swaps 0 skip lines 1073 misfire ga/na/da 0 0 0
+P5 w1 ends {'open': 7, 'plan_far': 7, 'no_other_ore': 6, 'other:finish_blocked:enemy_bld': 2}
+P5 w2 ends (ore path 13 ) {'open': 7, 'other:finish_blocked:replan_nopath': 1, 'plan_far': 1, 'direct': 2, 'other:finish_blocked:enemy_bld': 1, 'claim_only': 1}
+P5 ore path: e1 harvester alive at s-1 (truth) {False: 8, True: 5} | opponent puppet diverges inside [s, s+190]: 13 of 13
+P5 trial class by earlier end (strict list: plan_far, nopath, new spike, H death explained):
+   6 explained w1:plan_far
+   1 explained w2:plan_far
+   1 no work for w1, e1 to nobody (unlisted)
+   6 not explained (strict) w1:open
+   1 not explained (strict) w1:open+w2:open
+   2 not explained (strict) w1:other:finish_blocked:enemy_bld
+   1 not explained (strict) w1:plan_far+w2:direct
+   1 not explained (strict) w2:direct
+   3 not explained (strict) w2:open
