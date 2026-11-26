@@ -9,7 +9,7 @@
 **메인 세션이 할 일.**
 1. `python3 -I ops/direction_metrics.py --days 3 > ops/direction/<날짜>-metrics.txt`
 2. 아래 "점검자에게"를 그대로 붙여 점검 에이전트를 띄운다. 작업자(메인 세션)의 해명이나 계획은 덧붙이지 않는다.
-3. 결과 `ops/direction/<날짜>.md`를 커밋한다. "바꿀 것"이 나오면 근거와 함께 사용자에게 올린다. 혼자 정하지 않는다(2026-11-22 사용자 지시).
+3. 결과 `ops/direction/<날짜>.md`를 커밋한다. "바꿀 것"은 오케스트레이터가 반박 회로로 판정하고 `docs/decisions.md`에 근거와 함께 적은 뒤 사용자에게 보고한다(2026-11-22 저녁 사용자 판정, `CLAUDE.md` "사용자와의 경계"). 사용자의 판정을 뒤집는 일만 먼저 묻는다.
 4. 점검 결과에서 "다음 대회의 첫날에 미리 해 뒀으면 좋았을 것"을 판단 노드 트리 `SCAFFOLD-NOTES.md`에 한 줄씩 더한다(2026-11-22 사용자 지시). 게임 내용은 넣지 않는다.
 5. 에이전트가 끝날 때마다 `ops/token_log.jsonl`에 한 줄을 더한다: `{"t": 날짜, "agent": 이름, "kind": argument|review|build|verdict|probe|learn|direction|other, "model": deep|standard, "tokens": n}`.
 

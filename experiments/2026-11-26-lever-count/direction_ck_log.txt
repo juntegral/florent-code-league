@@ -1,0 +1,67 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/direction_ck.py .
+[A] ladder segments since 2026-11-22T09 (consecutive runs of one server version)
+  v12 2026-11-22T09:00..2026-11-25T04:59 rating 2251->2267 (+16) series 87/205 games 630-805
+  v15 2026-11-25T05:18..2026-11-25T05:18 rating 2267->2263 (-5) series 0/1 games 0-7
+  v12 2026-11-25T05:40..2026-11-25T11:57 rating 2263->2302 (+39) series 12/20 games 66-74
+  v20 2026-11-25T12:19..2026-11-25T12:40 rating 2302->2306 (+4) series 1/2 games 7-7
+  v19 2026-11-25T12:59..2026-11-25T13:19 rating 2306->2310 (+4) series 1/2 games 7-7
+  v20 2026-11-25T13:41..2026-11-26T00:20 rating 2310->2269 (-41) series 13/33 games 105-126
+
+[B] ladder series by opponent strength (rank/rating from last snapshot before the series)
+  before-window v1  n=11  opp median 1621 | vs higher-rated 5/7 | vs lower-rated 2/4 | vs top8 series 0/0 games 0-0
+  before-window v2  n=1   opp median 2062 | vs higher-rated 1/1 | vs lower-rated 0/0 | vs top8 series 0/0 games 0-0
+  before-window v3  n=10  opp median 1805 | vs higher-rated 4/5 | vs lower-rated 5/5 | vs top8 series 0/0 games 0-0
+  before-window v4  n=3   opp median 1874 | vs higher-rated 1/1 | vs lower-rated 2/2 | vs top8 series 0/0 games 0-0
+  before-window v5  n=51  opp median 2074 | vs higher-rated 11/25 | vs lower-rated 17/26 | vs top8 series 0/7 games 10-39
+  before-window v6  n=5   opp median 2046 | vs higher-rated 2/3 | vs lower-rated 2/2 | vs top8 series 0/0 games 0-0
+  before-window v7  n=3   opp median 2178 | vs higher-rated 1/2 | vs lower-rated 0/1 | vs top8 series 0/0 games 0-0
+  before-window v8  n=1   opp median 1776 | vs higher-rated 0/0 | vs lower-rated 1/1 | vs top8 series 0/0 games 0-0
+  before-window v9  n=8   opp median 2218 | vs higher-rated 2/4 | vs lower-rated 3/4 | vs top8 series 0/1 games 0-7
+  before-window v10 n=82  opp median 2252 | vs higher-rated 8/35 | vs lower-rated 40/47 | vs top8 series 2/20 games 33-107
+  before-window v11 n=6   opp median 2332 | vs higher-rated 0/2 | vs lower-rated 0/4 | vs top8 series 0/1 games 1-6
+  before-window v12 n=6   opp median 2623 | vs higher-rated 0/5 | vs lower-rated 1/1 | vs top8 series 0/3 games 2-19
+  window v12 n=225 opp median 2280 | vs higher-rated 16/115 | vs lower-rated 83/110 | vs top8 series 0/44 games 36-272
+  window v15 n=1   opp median 2660 | vs higher-rated 0/1 | vs lower-rated 0/0 | vs top8 series 0/0 games 0-0
+  window v20 n=35  opp median 2320 | vs higher-rated 2/18 | vs lower-rated 12/17 | vs top8 series 0/8 games 9-47
+  window v19 n=2   opp median 2728 | vs higher-rated 0/1 | vs lower-rated 1/1 | vs top8 series 0/1 games 2-5
+
+[C] games with >=4 wins needed: top8 series where we took >=3 games (close)
+  2026-11-19..2026-11-22T09 top8 series by our game score {0: 10, 1: 8, 2: 8, 3: 4, 5: 2}
+  2026-11-22T09..2026-12-31 top8 series by our game score {0: 23, 1: 15, 2: 13, 3: 2}
+
+[D] unrated tickets in window by our version
+   {12: 5, 15: 10, 16: 5, 17: 5, 18: 5, 19: 15, 20: 15, 21: 5, 22: 5, 23: 5, 24: 5, 25: 5} total 85
+
+[E] tokens since 2026-11-23 (ops/token_log.jsonl) by chain (name match, see GROUPS)
+    3046164 (opus   2156230) 10 agents  arg8 chain (tree slots, hyps, 6 switch builds, calib, arg8, review, material, cf, verdict review)
+     492705 (opus    492705)  1 agents  v15 structure (dec_claim/strike, SHIP3D)
+    4809853 (opus   2553144) 18 agents  arg9 chain (tree slots, fixes C1B1 A4 C1n-E3 B1E3, counts x5, reviews x3, material, send, presend)
+    2112938 (opus   1669646)  8 agents  R3 relay chain (diag, R1/R2/R3 counts+reviews, shadow+active build)
+     339074 (opus    339074)  1 agents  tree stage-1 card (G2/I6)
+    1340292 (opus    540077)  5 agents  arg9b + lever + state slot + review + switch inventory (11-26)
+  unassigned: []
+  total 12141026 over 43 agents; opus 7750876; rows without 'kind': 35
+
+[F] agent overlap from token_log (start = t - ms; rows without ms skipped)
+  >2 at 2026-11-25 11:44:51.989000 ['arg9-counts', 'arg9-material', 'build-r3active']
+  >2 at 2026-11-25 11:50:53.787000 ['arg9-counts', 'arg9-verdict-review', 'build-r3active']
+  >2 at 2026-11-25 23:58:21.039000 ['arg9b-material', 'build-stateslot', 'lever3']
+
+[G] open items
+  gaps 270 status {'열림': 270} principle {'미대조': 270}
+  calibration rows 20, last judge2-spike
+  deep queue {'closed': 561}
+  loop champion bots/v4d passes 4 score_uses 1
+  loop runs last: ['008', 's001']
+
+[H] turret counts per game, ladder, not scored map, not verdict maps (lofoten samso inari); median ours / theirs
+  before top8  games 113 | spikes us 0 them 12 | all turrets us 3 them 16 | {('L', 'core_destroyed'): 58, ('L', 'titanium_collected'): 30, ('W', 'titanium_collected'): 9, ('W', 'core_destroyed'): 15, ('W', 'harvesters'): 1}
+  before rest  games 504 | spikes us 0.0 them 0.0 | all turrets us 5.0 them 7.0 | {('W', 'titanium_collected'): 115, ('L', 'core_destroyed'): 60, ('L', 'titanium_collected'): 126, ('W', 'core_destroyed'): 202, ('L', 'harvesters'): 1}
+  window top8  games 172 | spikes us 3.5 them 11.0 | all turrets us 7.0 them 18.0 | {('L', 'core_destroyed'): 94, ('L', 'titanium_collected'): 51, ('W', 'core_destroyed'): 13, ('W', 'titanium_collected'): 13, ('L', 'coinflip'): 1}
+  window rest  games 671 | spikes us 1 them 1 | all turrets us 6 them 10 | {('L', 'core_destroyed'): 119, ('L', 'coinflip'): 3, ('W', 'core_destroyed'): 267, ('W', 'titanium_collected'): 112, ('L', 'titanium_collected'): 169, ('L', 'harvesters'): 1}
+
+[I] package ceiling (model): our sides vs top (lever3 group a, r150). cf = connected_ti + cut + isolated (upper bound: every cut and isolated harvester delivers Ti)
+  paired games 905
+  now                  {'<0.8': 675, 'mid': 197, '>1.25': 30, 'inf': 3}
+  cut fixed only       {'<0.8': 571, 'mid': 262, '>1.25': 69, 'inf': 3}
+  cut+isolated fixed   {'<0.8': 526, 'mid': 274, '>1.25': 102, 'inf': 3}

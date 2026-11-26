@@ -1,0 +1,7 @@
+cmd: python3 -I experiments/2026-11-26-lever-count/lever4_coreloss.py
+('L', 'core_destroyed') games 539 median end round 266 | r100 {'<0.8': 458, '0.8-1.25': 51, 'ended<R': 15, '>1.25': 15} | r150 {'<0.8': 436, 'ended<R': 78, '0.8-1.25': 16, '>1.25': 9}
+('L', 'titanium_collected') games 289 median end round 1000 | r100 {'<0.8': 181, '0.8-1.25': 87, '>1.25': 21} | r150 {'<0.8': 214, '0.8-1.25': 71, '>1.25': 4}
+('W', 'titanium_collected') games 91 median end round 1000 | r100 {'0.8-1.25': 82, '>1.25': 8, '<0.8': 1} | r150 {'0.8-1.25': 88, '>1.25': 3}
+('W', 'core_destroyed') games 71 median end round 202 | r100 {'0.8-1.25': 26, '<0.8': 23, '>1.25': 21, 'ended<R': 1} | r150 {'0.8-1.25': 18, '<0.8': 25, 'ended<R': 11, '>1.25': 17}
+('L', 'coinflip') games 3 median end round 1000 | r100 {'0.8-1.25': 3} | r150 {'0.8-1.25': 3}
+('W', 'harvesters') games 1 median end round 1000 | r100 {'0.8-1.25': 1} | r150 {'0.8-1.25': 1}
