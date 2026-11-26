@@ -1,0 +1,238 @@
+{
+ "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_5",
+ "arm": "relay",
+ "team": "Erebus",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 1480589196,
+ "match": "9a3ffef3-add3-4119-808c-f902d911320c",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/9a3ffef3-add3-4119-808c-f902d911320c_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay maps/hallands.map26 --seed 1480589196 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/9a3ffef3-add3-4119-808c-f902d911320c_game_5/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 446
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 446
+  },
+  "rounds_server": 446,
+  "rounds_local": 446
+ },
+ "plain_max_exec_us": 1067,
+ "dl": [
+  [
+   51,
+   51,
+   "c",
+   2,
+   [
+    24,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   51,
+   51,
+   "b2@3",
+   814213530,
+   [
+    21,
+    25
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=2"
+  ],
+  [
+   53,
+   53,
+   "c",
+   2,
+   [
+    27,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   58,
+   58,
+   "b0@1",
+   637367338,
+   [
+    25,
+    17
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=2"
+  ],
+  [
+   58,
+   58,
+   "b0@1",
+   637367338,
+   [
+    25,
+    21
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=2"
+  ],
+  [
+   58,
+   58,
+   "b2@3",
+   814213530,
+   [
+    25,
+    21
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=4"
+  ],
+  [
+   61,
+   61,
+   "b0@1",
+   637367338,
+   [
+    26,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   62,
+   62,
+   "c",
+   2,
+   [
+    25,
+    24
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   75,
+   75,
+   "b3@4",
+   320508925,
+   [
+    20,
+    25
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   133,
+   133,
+   "c",
+   2,
+   [
+    26,
+    27
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   138,
+   138,
+   "b1@2",
+   999397260,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   152,
+   152,
+   "b1@2",
+   999397260,
+   [
+    24,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   172,
+   172,
+   "b1@2",
+   999397260,
+   [
+    26,
+    19
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   282,
+   282,
+   "c",
+   2,
+   [
+    24,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 5,
+  "line/relay_hold/reopen_held,k=2": 3,
+  "line/relay_hold/reopen_held,k=4": 1,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.duel/out_vision.clocked/duel_spike": 2,
+  "line.duel/in_vision.clocked/duel_stop": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/9a3ffef3-add3-4119-808c-f902d911320c_game_5/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report maps/hallands.map26 --seed 1480589196 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/9a3ffef3-add3-4119-808c-f902d911320c_game_5/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 446
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 446
+  },
+  "rounds_server": 446,
+  "rounds_local": 446
+ },
+ "diag_max_exec_us": 1104,
+ "sec": 7.5
+}

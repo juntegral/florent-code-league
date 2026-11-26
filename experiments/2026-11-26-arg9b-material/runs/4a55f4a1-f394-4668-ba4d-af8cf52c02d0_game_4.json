@@ -1,0 +1,303 @@
+{
+ "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4",
+ "arm": "relay",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 67042309,
+ "match": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay maps/dovre.map26 --seed 67042309 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "plain_max_exec_us": 1416,
+ "dl": [
+  [
+   92,
+   92,
+   "c",
+   2,
+   [
+    30,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   103,
+   103,
+   "b3@4",
+   903282797,
+   [
+    29,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   114,
+   114,
+   "b2@3",
+   840254634,
+   [
+    17,
+    17
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   117,
+   117,
+   "b3@4",
+   903282797,
+   [
+    28,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   143,
+   143,
+   "b2@3",
+   840254634,
+   [
+    19,
+    19
+   ],
+   "line",
+   "relay",
+   "k=7,tiles=17,18;18,18;19,18;17,19;17,20;20,21;21,21"
+  ],
+  [
+   156,
+   156,
+   "c",
+   2,
+   [
+    26,
+    23
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   192,
+   192,
+   "c",
+   2,
+   [
+    27,
+    30
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   197,
+   197,
+   "b1@2",
+   144373973,
+   [
+    25,
+    29
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   197,
+   197,
+   "b3@4",
+   903282797,
+   [
+    25,
+    29
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   197,
+   197,
+   "b3@4",
+   903282797,
+   [
+    26,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   211,
+   211,
+   "b3@4",
+   903282797,
+   [
+    26,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   216,
+   216,
+   "c",
+   2,
+   [
+    23,
+    26
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   229,
+   229,
+   "b3@4",
+   903282797,
+   [
+    24,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   284,
+   284,
+   "c",
+   2,
+   [
+    28,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   285,
+   285,
+   "b2@3",
+   840254634,
+   [
+    27,
+    24
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   300,
+   300,
+   "b2@3",
+   840254634,
+   [
+    24,
+    23
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   532,
+   532,
+   "c",
+   2,
+   [
+    27,
+    25
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   643,
+   643,
+   "c",
+   2,
+   [
+    24,
+    29
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   665,
+   665,
+   "c",
+   2,
+   [
+    25,
+    28
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 8,
+  "line.duel/in_vision.clocked/duel_spike": 4,
+  "line.duel/out_vision.clocked/duel_spike": 1,
+  "line.duel/in_vision.clocked/duel_stop": 3,
+  "line/relay/k=7,tiles=17,18;18,18;19,18;17,19;17,20;20,21;21,21": 1,
+  "line/relay_hold/reopen_held,k=1": 2
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report maps/dovre.map26 --seed 67042309 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "diag_max_exec_us": 1309,
+ "sec": 16.2
+}

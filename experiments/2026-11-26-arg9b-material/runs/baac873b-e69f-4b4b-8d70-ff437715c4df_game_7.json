@@ -1,0 +1,120 @@
+{
+ "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_7",
+ "arm": "relay",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1105717928,
+ "match": "baac873b-e69f-4b4b-8d70-ff437715c4df",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/baac873b-e69f-4b4b-8d70-ff437715c4df_game_7/opp maps/heimaey.map26 --seed 1105717928 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/baac873b-e69f-4b4b-8d70-ff437715c4df_game_7/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 443
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 443
+  },
+  "rounds_server": 443,
+  "rounds_local": 443
+ },
+ "plain_max_exec_us": 932,
+ "dl": [
+  [
+   24,
+   24,
+   "c",
+   1,
+   [
+    4,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   26,
+   26,
+   "b1@2",
+   60813726,
+   [
+    5,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   29,
+   29,
+   "b1@2",
+   60813726,
+   [
+    0,
+    10
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   40,
+   40,
+   "b1@2",
+   60813726,
+   [
+    0,
+    10
+   ],
+   "line",
+   "relay",
+   "k=3,tiles=3,7;3,8;3,9"
+  ],
+  [
+   67,
+   67,
+   "b2@3",
+   634713711,
+   [
+    0,
+    10
+   ],
+   "line",
+   "relay",
+   "k=1,tiles=3,8"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 1,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "line/relay_hold/reopen_held,k=3": 1,
+  "line/relay/k=3,tiles=3,7;3,8;3,9": 1,
+  "line/relay/k=1,tiles=3,8": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/baac873b-e69f-4b4b-8d70-ff437715c4df_game_7/opp maps/heimaey.map26 --seed 1105717928 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/baac873b-e69f-4b4b-8d70-ff437715c4df_game_7/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 443
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 443
+  },
+  "rounds_server": 443,
+  "rounds_local": 443
+ },
+ "diag_max_exec_us": 2213,
+ "sec": 10.4
+}

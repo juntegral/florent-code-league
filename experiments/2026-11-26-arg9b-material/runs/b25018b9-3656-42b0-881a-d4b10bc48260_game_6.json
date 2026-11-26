@@ -1,0 +1,172 @@
+{
+ "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_6",
+ "arm": "ring",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 529535442,
+ "match": "b25018b9-3656-42b0-881a-d4b10bc48260",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_6/opp maps/tjorn.map26 --seed 529535442 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_6/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "plain_max_exec_us": 866,
+ "dl": [
+  [
+   32,
+   32,
+   "c",
+   1,
+   [
+    9,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   39,
+   39,
+   "c",
+   1,
+   [
+    6,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   47,
+   47,
+   "b0@1",
+   780026239,
+   [
+    5,
+    15
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   239,
+   239,
+   "b4@109",
+   159266233,
+   [
+    12,
+    16
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   305,
+   305,
+   "c",
+   1,
+   [
+    3,
+    11
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   456,
+   456,
+   "c",
+   1,
+   [
+    7,
+    13
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   457,
+   457,
+   "b1@265",
+   240516560,
+   [
+    6,
+    14
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   460,
+   460,
+   "t",
+   805486775,
+   [
+    6,
+    15
+   ],
+   "turret.fire",
+   "hold",
+   "hold_start"
+  ],
+  [
+   467,
+   467,
+   "t",
+   805486775,
+   [
+    6,
+    15
+   ],
+   "turret.fire",
+   "hold",
+   "hold_end"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 4,
+  "line.duel/in_vision.clocked/duel_spike": 2,
+  "line.heal/harvester_hold/heal": 1,
+  "turret.fire/hold/hold_start": 1,
+  "turret.fire/hold/hold_end": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_6/opp maps/tjorn.map26 --seed 529535442 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_6/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "diag_max_exec_us": 992,
+ "sec": 21.0
+}

@@ -1,0 +1,106 @@
+{
+ "gid": "78f8e28f-63c7-4b9e-ac53-366df5c20734_game_6",
+ "arm": "fold",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 135954636,
+ "match": "78f8e28f-63c7-4b9e-ac53-366df5c20734",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/78f8e28f-63c7-4b9e-ac53-366df5c20734_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/fold maps/tjorn.map26 --seed 135954636 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/78f8e28f-63c7-4b9e-ac53-366df5c20734_game_6/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  },
+  "rounds_server": 185,
+  "rounds_local": 185
+ },
+ "plain_max_exec_us": 989,
+ "dl": [
+  [
+   12,
+   12,
+   "c",
+   2,
+   [
+    16,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   15,
+   15,
+   "b0@1",
+   732780645,
+   [
+    15,
+    16
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   26,
+   26,
+   "c",
+   2,
+   [
+    17,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_start"
+  ],
+  [
+   50,
+   50,
+   "c",
+   2,
+   [
+    17,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_end"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 1,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "strike/fold/fold_start": 1,
+  "strike/fold/fold_end": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/78f8e28f-63c7-4b9e-ac53-366df5c20734_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/fold_log maps/tjorn.map26 --seed 135954636 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/78f8e28f-63c7-4b9e-ac53-366df5c20734_game_6/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 185
+  },
+  "rounds_server": 185,
+  "rounds_local": 185
+ },
+ "diag_max_exec_us": 989,
+ "sec": 9.2
+}

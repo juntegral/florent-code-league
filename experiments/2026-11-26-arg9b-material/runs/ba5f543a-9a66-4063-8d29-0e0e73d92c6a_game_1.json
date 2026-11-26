@@ -1,0 +1,91 @@
+{
+ "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1",
+ "arm": "relay",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "A",
+ "seed": 2114439311,
+ "match": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1/opp maps/senja.map26 --seed 2114439311 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 92
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 92
+  },
+  "rounds_server": 92,
+  "rounds_local": 92
+ },
+ "plain_max_exec_us": 1067,
+ "dl": [
+  [
+   28,
+   28,
+   "c",
+   1,
+   [
+    24,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b1@2",
+   79319044,
+   [
+    23,
+    7
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   40,
+   40,
+   "c",
+   1,
+   [
+    21,
+    1
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 2,
+  "line/relay_hold/reopen_held,k=1": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1/opp maps/senja.map26 --seed 2114439311 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 92
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 92
+  },
+  "rounds_server": 92,
+  "rounds_local": 92
+ },
+ "diag_max_exec_us": 1431,
+ "sec": 8.9
+}

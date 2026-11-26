@@ -1,0 +1,223 @@
+{
+ "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 1788929976,
+ "match": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5/opp maps/hallands.map26 --seed 1788929976 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 506
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 506
+  },
+  "rounds_server": 506,
+  "rounds_local": 506
+ },
+ "plain_max_exec_us": 1135,
+ "dl": [
+  [
+   61,
+   61,
+   "b0@1",
+   41576255,
+   [
+    9,
+    4
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   84,
+   84,
+   "b3@4",
+   312470162,
+   [
+    5,
+    9
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   85,
+   85,
+   "b0@1",
+   41576255,
+   [
+    5,
+    9
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   95,
+   95,
+   "b2@3",
+   989352314,
+   [
+    7,
+    8
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   99,
+   99,
+   "b1@2",
+   639426385,
+   [
+    11,
+    5
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   109,
+   109,
+   "b2@3",
+   989352314,
+   [
+    8,
+    8
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_stop"
+  ],
+  [
+   277,
+   277,
+   "c",
+   1,
+   [
+    2,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   293,
+   293,
+   "c",
+   1,
+   [
+    2,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   310,
+   310,
+   "c",
+   1,
+   [
+    4,
+    3
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   319,
+   319,
+   "c",
+   1,
+   [
+    5,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   373,
+   373,
+   "c",
+   1,
+   [
+    6,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   389,
+   389,
+   "c",
+   1,
+   [
+    6,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   433,
+   433,
+   "c",
+   1,
+   [
+    3,
+    4
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/out_vision.clocked/duel_spike": 3,
+  "line.heal/harvester_hold/heal": 2,
+  "line.duel/out_vision.clocked/duel_stop": 1,
+  "line.duel/in_vision.clocked/alert": 7
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5/opp maps/hallands.map26 --seed 1788929976 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_5/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 506
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 506
+  },
+  "rounds_server": 506,
+  "rounds_local": 506
+ },
+ "diag_max_exec_us": 1202,
+ "sec": 25.7
+}

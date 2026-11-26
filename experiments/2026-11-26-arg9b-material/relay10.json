@@ -1,0 +1,7639 @@
+[
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_1",
+  "team": "Cookie SE",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 427,
+  "r_div": 32,
+  "r_div_raw": 31,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 427
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 5
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 27,
+    "u": 586391779,
+    "h": [
+     23,
+     7
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     17,
+     2
+    ],
+    "end_r": 34,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 66,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 66
+   },
+   {
+    "r": 32,
+    "u": 586391779,
+    "h": [
+     15,
+     5
+    ],
+    "W": 16,
+    "k": 1,
+    "pos": [
+     20,
+     1
+    ],
+    "end_r": 34,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 45,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": 55
+   },
+   {
+    "r": 32,
+    "u": 135314858,
+    "h": [
+     14,
+     5
+    ],
+    "W": 10,
+    "k": 1,
+    "pos": [
+     17,
+     6
+    ],
+    "end_r": 33,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 47,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": 60
+   },
+   {
+    "r": 32,
+    "u": 135314858,
+    "h": [
+     15,
+     5
+    ],
+    "W": 10,
+    "k": 1,
+    "pos": [
+     17,
+     6
+    ],
+    "end_r": 33,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 45,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": 55
+   },
+   {
+    "r": 68,
+    "u": 135314858,
+    "h": [
+     23,
+     1
+    ],
+    "W": 15,
+    "k": 1,
+    "pos": [
+     22,
+     6
+    ],
+    "end_r": 83,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": true,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 27,
+  "r_fire": 27,
+  "n_acts": 0,
+  "n_holds": 5,
+  "holds_distinct_H": 4,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 5,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     23,
+     7
+    ],
+    "r": 27,
+    "arm": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 72,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 72,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     15,
+     5
+    ],
+    "r": 32,
+    "arm": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 7,
+     "last_enemy_builder_round_le5": 39,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 7,
+     "last_enemy_builder_round_le5": 39,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     14,
+     5
+    ],
+    "r": 32,
+    "arm": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 1,
+     "last_enemy_builder_round_le5": 36,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 1,
+     "last_enemy_builder_round_le5": 36,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     23,
+     1
+    ],
+    "r": 68,
+    "arm": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 37,
+     "last_enemy_builder_round_le5": 72,
+     "first_same_line_spike": 64
+    },
+    "cf": {
+     "window": [
+      33,
+      72
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 37,
+     "last_enemy_builder_round_le5": 72,
+     "first_same_line_spike": 64
+    }
+   }
+  ]
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_2",
+  "team": "Cookie SE",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_3",
+  "team": "Cookie SE",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 196,
+  "r_div": 29,
+  "r_div_raw": 28,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 196
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 4,
+   "line/relay_hold/reopen_held,k=4": 3,
+   "line/relay_hold/reopen_held,k=2": 3,
+   "line/relay_hold/reopen_held,k=1": 1,
+   "line/relay/k=3,tiles=4,5;4,6;4,7": 3
+  },
+  "acts": [
+   {
+    "u": 50742972,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 36,
+    "k": 3,
+    "walk": 1,
+    "W": 12,
+    "pos": [
+     5,
+     8
+    ],
+    "bundle": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "builds": [
+     {
+      "r": 37,
+      "t": [
+       4,
+       7
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 39,
+      "t": [
+       4,
+       6
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 41,
+    "built": 2,
+    "spent": 12,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 1,
+    "rounds": 5,
+    "stop_r": 41,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 40,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 259,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 453989449,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 36,
+    "k": 3,
+    "walk": 3,
+    "W": 14,
+    "pos": [
+     7,
+     7
+    ],
+    "bundle": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "builds": [
+     {
+      "r": 40,
+      "t": [
+       4,
+       5
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 41,
+    "built": 1,
+    "spent": 6,
+    "tiw": 0,
+    "moves": 4,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 41,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 40,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 259,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 122266933,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 80,
+    "k": 3,
+    "walk": 0,
+    "W": 11,
+    "pos": [
+     4,
+     6
+    ],
+    "bundle": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "builds": [
+     {
+      "r": 80,
+      "t": [
+       4,
+       5
+      ],
+      "cost": 7,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 81,
+      "t": [
+       4,
+       7
+      ],
+      "cost": 7,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 83,
+      "t": [
+       4,
+       6
+      ],
+      "cost": 7,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "deliv",
+    "stop": 84,
+    "built": 3,
+    "spent": 21,
+    "tiw": 0,
+    "moves": 1,
+    "waits": 0,
+    "rounds": 4,
+    "stop_r": 84,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 83,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 259,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": true,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 23,
+    "u": 50742972,
+    "h": [
+     4,
+     10
+    ],
+    "W": 12,
+    "k": 3,
+    "pos": [
+     5,
+     8
+    ],
+    "end_r": 35,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 40
+   },
+   {
+    "r": 23,
+    "u": 50742972,
+    "h": [
+     6,
+     7
+    ],
+    "W": 16,
+    "k": 4,
+    "pos": [
+     5,
+     8
+    ],
+    "end_r": 27,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 46
+   },
+   {
+    "r": 23,
+    "u": 996132472,
+    "h": [
+     4,
+     10
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     2,
+     10
+    ],
+    "end_r": 37,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 40
+   },
+   {
+    "r": 23,
+    "u": 453989449,
+    "h": [
+     4,
+     10
+    ],
+    "W": 11,
+    "k": 3,
+    "pos": [
+     4,
+     8
+    ],
+    "end_r": 34,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 40
+   },
+   {
+    "r": 23,
+    "u": 453989449,
+    "h": [
+     6,
+     7
+    ],
+    "W": 24,
+    "k": 4,
+    "pos": [
+     4,
+     8
+    ],
+    "end_r": 28,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 46
+   },
+   {
+    "r": 28,
+    "u": 50742972,
+    "h": [
+     1,
+     8
+    ],
+    "W": 13,
+    "k": 4,
+    "pos": [
+     5,
+     8
+    ],
+    "end_r": 32,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 52
+   },
+   {
+    "r": 28,
+    "u": 996132472,
+    "h": [
+     1,
+     8
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     0,
+     10
+    ],
+    "end_r": 32,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 52
+   },
+   {
+    "r": 28,
+    "u": 453989449,
+    "h": [
+     1,
+     8
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     4,
+     11
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 52
+   },
+   {
+    "r": 31,
+    "u": 996132472,
+    "h": [
+     6,
+     7
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     0,
+     7
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 25,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 46
+   },
+   {
+    "r": 78,
+    "u": 122266933,
+    "h": [
+     7,
+     7
+    ],
+    "W": 11,
+    "k": 2,
+    "pos": [
+     6,
+     6
+    ],
+    "end_r": 79,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 83
+   },
+   {
+    "r": 78,
+    "u": 996132472,
+    "h": [
+     7,
+     7
+    ],
+    "W": 15,
+    "k": 2,
+    "pos": [
+     2,
+     8
+    ],
+    "end_r": 83,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 83
+   }
+  ],
+  "first_act": 36,
+  "first_hold": 23,
+  "r_fire": 23,
+  "n_acts": 3,
+  "n_holds": 11,
+  "holds_distinct_H": 4,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 6,
+  "first_act_info": {
+   "u": 50742972,
+   "h": [
+    4,
+    10
+   ],
+   "r0": 36,
+   "W": 12,
+   "k": 3,
+   "why": "done",
+   "note": "",
+   "code": "reconnected_stays",
+   "r_c": 40,
+   "stay": true,
+   "cf": {
+    "alive_rc4": true,
+    "conn_rc4": false,
+    "conn_rc": false,
+    "rounds_cf": 259,
+    "rc4_beyond_cf_end": false
+   },
+   "cf_conn_at_stop": false,
+   "stop_r": 41,
+   "detail": null,
+   "built": 2,
+   "spent": 12,
+   "rounds": 5,
+   "hit_cf_cut": true,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "cost": {
+    "horizon": 69,
+    "horizon_parts": {
+     "cf_reconnect": 84,
+     "h_death": 182,
+     "r_div_plus_40": 69,
+     "last": 195
+    },
+    "held_consecutive": 30,
+    "held_any": 30,
+    "delivered_ti": 75.0,
+    "spent_ti": 12,
+    "act_rounds": 5,
+    "builder_delay_ti": 12.5,
+    "cost_ti": 24.5,
+    "cost_gt_delivered": false
+   },
+   "reaction_arm_40": {
+    "window": [
+     30,
+     69
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 69,
+    "first_same_line_spike": null
+   },
+   "reaction_cf_40": {
+    "window": [
+     30,
+     69
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 69,
+    "first_same_line_spike": null
+   }
+  },
+  "builds": 6,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [
+   {
+    "r": 31,
+    "u": 996132472,
+    "h": [
+     6,
+     7
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     0,
+     7
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 25,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 46
+   }
+  ],
+  "hold_reactions": [
+   {
+    "h": [
+     4,
+     10
+    ],
+    "r": 23,
+    "arm": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     6,
+     7
+    ],
+    "r": 23,
+    "arm": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": 61
+    },
+    "cf": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": 61
+    }
+   },
+   {
+    "h": [
+     1,
+     8
+    ],
+    "r": 28,
+    "arm": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 39,
+     "last_enemy_builder_round_le5": 68,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     7,
+     7
+    ],
+    "r": 78,
+    "arm": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": 61
+    },
+    "cf": {
+     "window": [
+      30,
+      69
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 69,
+     "first_same_line_spike": 61
+    }
+   }
+  ]
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_4",
+  "team": "Cookie SE",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": 61,
+  "r_div_raw": 60,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 60,
+    "u": 611329497,
+    "h": [
+     5,
+     1
+    ],
+    "W": 33,
+    "k": 1,
+    "pos": [
+     7,
+     1
+    ],
+    "end_r": 64,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 60,
+  "r_fire": 60,
+  "n_acts": 0,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 1,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     5,
+     1
+    ],
+    "r": 60,
+    "arm": {
+     "window": [
+      62,
+      101
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 101,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      62,
+      101
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 101,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_5",
+  "team": "Cookie SE",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 310,
+  "r_div": 73,
+  "r_div_raw": 72,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 310
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 2,
+   "line/relay_hold/reopen_held,k=1": 5
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 64,
+    "u": 106612845,
+    "h": [
+     13,
+     5
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     13,
+     6
+    ],
+    "end_r": 68,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 98,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 64,
+    "u": 106612845,
+    "h": [
+     9,
+     5
+    ],
+    "W": 16,
+    "k": 1,
+    "pos": [
+     13,
+     6
+    ],
+    "end_r": 80,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 90,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": 95
+   },
+   {
+    "r": 212,
+    "u": 883683538,
+    "h": [
+     5,
+     13
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     8,
+     7
+    ],
+    "end_r": 219,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 156,
+    "base_rb": 213,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 217,
+    "u": 985359802,
+    "h": [
+     9,
+     9
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     4,
+     12
+    ],
+    "end_r": 219,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 148,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     9,
+     9
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-drop",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 148,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     5,
+     13
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 156,
+    "base_rb": 231,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     5,
+     9
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 133,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 64,
+  "r_fire": 64,
+  "n_acts": 0,
+  "n_holds": 7,
+  "holds_distinct_H": 5,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 9,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [
+   {
+    "r": 212,
+    "u": 883683538,
+    "h": [
+     5,
+     13
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     8,
+     7
+    ],
+    "end_r": 219,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 156,
+    "base_rb": 213,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 217,
+    "u": 985359802,
+    "h": [
+     9,
+     9
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     4,
+     12
+    ],
+    "end_r": 219,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 148,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     9,
+     9
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-drop",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 148,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     5,
+     13
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 156,
+    "base_rb": 231,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 230,
+    "u": 663266797,
+    "h": [
+     5,
+     9
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 233,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 133,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "hold_reactions": [
+   {
+    "h": [
+     13,
+     5
+    ],
+    "r": 64,
+    "arm": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 2,
+     "last_enemy_builder_round_le5": 75,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 2,
+     "last_enemy_builder_round_le5": 75,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     9,
+     5
+    ],
+    "r": 64,
+    "arm": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     5,
+     13
+    ],
+    "r": 212,
+    "arm": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     9,
+     9
+    ],
+    "r": 217,
+    "arm": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     5,
+     9
+    ],
+    "r": 230,
+    "arm": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      74,
+      113
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 113,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_6",
+  "team": "Cookie SE",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 400,
+  "r_div": 25,
+  "r_div_raw": 24,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 400
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=2": 1,
+   "line/relay_hold/reopen_held,k=4": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 23,
+    "u": 507259824,
+    "h": [
+     9,
+     15
+    ],
+    "W": 16,
+    "k": 4,
+    "pos": [
+     6,
+     17
+    ],
+    "end_r": 30,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 23,
+    "u": 76439093,
+    "h": [
+     9,
+     15
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     3,
+     12
+    ],
+    "end_r": 37,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 23,
+  "r_fire": 23,
+  "n_acts": 0,
+  "n_holds": 2,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 2,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     9,
+     15
+    ],
+    "r": 23,
+    "arm": {
+     "window": [
+      26,
+      65
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 26,
+     "last_enemy_builder_round_le5": 51,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      26,
+      65
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 26,
+     "last_enemy_builder_round_le5": 51,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "1e459e04-110a-41a5-8f5d-7ccec37389bb_game_7",
+  "team": "Cookie SE",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 101,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 101
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_1",
+  "team": "Torsko",
+  "map": "senja",
+  "seat": "B",
+  "rounds": 629,
+  "r_div": 440,
+  "r_div_raw": 439,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 629
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 2,
+   "line/relay_hold/reopen_held,k=6": 1,
+   "line/relay_hold/reopen_held,k=5": 1,
+   "line/relay_hold/reopen_held,k=1": 1,
+   "line/relay_hold/reopen_held,k=2": 1,
+   "line/relay/k=3,tiles=16,20;17,20;18,20": 1
+  },
+  "acts": [
+   {
+    "u": 841155233,
+    "h": [
+     14,
+     20
+    ],
+    "r0": 491,
+    "k": 3,
+    "walk": 13,
+    "W": 24,
+    "pos": [
+     19,
+     25
+    ],
+    "bundle": [
+     [
+      16,
+      20
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      18,
+      20
+     ]
+    ],
+    "builds": [],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 493,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 2,
+    "stop_r": 493,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "interrupted",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 435,
+    "u": 841155233,
+    "h": [
+     14,
+     20
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     14,
+     22
+    ],
+    "end_r": 438,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 435,
+    "u": 841155233,
+    "h": [
+     15,
+     20
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     14,
+     22
+    ],
+    "end_r": 438,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 467,
+    "u": 841155233,
+    "h": [
+     23,
+     18
+    ],
+    "W": 17,
+    "k": 6,
+    "pos": [
+     22,
+     22
+    ],
+    "end_r": 470,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 467,
+    "u": 841155233,
+    "h": [
+     22,
+     17
+    ],
+    "W": 16,
+    "k": 5,
+    "pos": [
+     22,
+     22
+    ],
+    "end_r": 470,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 477,
+    "u": 841155233,
+    "h": [
+     23,
+     24
+    ],
+    "W": 16,
+    "k": 1,
+    "pos": [
+     19,
+     25
+    ],
+    "end_r": 481,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 480,
+    "u": 841155233,
+    "h": [
+     22,
+     24
+    ],
+    "W": 13,
+    "k": 2,
+    "pos": [
+     19,
+     25
+    ],
+    "end_r": 484,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 491,
+  "first_hold": 435,
+  "r_fire": 435,
+  "n_acts": 1,
+  "n_holds": 6,
+  "holds_distinct_H": 6,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 5,
+  "first_act_info": {
+   "u": 841155233,
+   "h": [
+    14,
+    20
+   ],
+   "r0": 491,
+   "W": 24,
+   "k": 3,
+   "why": "interrupted",
+   "note": "ld",
+   "code": "interrupted",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 493,
+   "detail": null,
+   "built": 0,
+   "spent": 0,
+   "rounds": 2,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     441,
+     480
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 480,
+    "first_same_line_spike": null
+   },
+   "reaction_cf_40": {
+    "window": [
+     441,
+     480
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 480,
+    "first_same_line_spike": null
+   }
+  },
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     14,
+     20
+    ],
+    "r": 435,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     15,
+     20
+    ],
+    "r": 435,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     23,
+     18
+    ],
+    "r": 467,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 479,
+     "first_same_line_spike": 461
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 36,
+     "last_enemy_builder_round_le5": 479,
+     "first_same_line_spike": 461
+    }
+   },
+   {
+    "h": [
+     22,
+     17
+    ],
+    "r": 467,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 26,
+     "last_enemy_builder_round_le5": 466,
+     "first_same_line_spike": 461
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 26,
+     "last_enemy_builder_round_le5": 466,
+     "first_same_line_spike": 461
+    }
+   },
+   {
+    "h": [
+     23,
+     24
+    ],
+    "r": 477,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 39,
+     "last_enemy_builder_round_le5": 479,
+     "first_same_line_spike": 471
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 39,
+     "last_enemy_builder_round_le5": 479,
+     "first_same_line_spike": 471
+    }
+   },
+   {
+    "h": [
+     22,
+     24
+    ],
+    "r": 480,
+    "arm": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": 474
+    },
+    "cf": {
+     "window": [
+      441,
+      480
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 480,
+     "first_same_line_spike": 474
+    }
+   }
+  ]
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_2",
+  "team": "Torsko",
+  "map": "oresund",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3",
+  "team": "Torsko",
+  "map": "fano",
+  "seat": "B",
+  "rounds": 263,
+  "r_div": 53,
+  "r_div_raw": 52,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 263
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=4": 2,
+   "line/relay_hold/reopen_held,k=3": 8,
+   "line/relay_hold/reopen_held,k=1": 3,
+   "line/relay/k=4,tiles=8,9;9,9;9,10;9,11": 1,
+   "line/relay/k=3,tiles=11,6;11,7;11,8": 1,
+   "line/relay/k=1,tiles=11,6": 1,
+   "line/relay/k=3,tiles=8,9;9,10;9,11": 1,
+   "line/relay/k=2,tiles=9,10;9,11": 1,
+   "line/relay/k=1,tiles=8,11": 1,
+   "line/relay/k=3,tiles=8,12;8,13;8,14": 2,
+   "line/relay_hold/reopen_held,k=2": 2
+  },
+  "acts": [
+   {
+    "u": 564823809,
+    "h": [
+     8,
+     8
+    ],
+    "r0": 75,
+    "k": 4,
+    "walk": 0,
+    "W": 12,
+    "pos": [
+     8,
+     9
+    ],
+    "bundle": [
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ]
+    ],
+    "builds": [
+     {
+      "r": 75,
+      "t": [
+       9,
+       9
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 77,
+    "built": 1,
+    "spent": 6,
+    "tiw": 0,
+    "moves": 1,
+    "waits": 0,
+    "rounds": 2,
+    "stop_r": 77,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "interrupted",
+    "detail": null
+   },
+   {
+    "u": 275279104,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 76,
+    "k": 3,
+    "walk": 0,
+    "W": 11,
+    "pos": [
+     11,
+     9
+    ],
+    "bundle": [
+     [
+      11,
+      6
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      11,
+      8
+     ]
+    ],
+    "builds": [
+     {
+      "r": 76,
+      "t": [
+       11,
+       8
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 78,
+      "t": [
+       11,
+       7
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 80,
+      "t": [
+       11,
+       6
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 81,
+    "built": 3,
+    "spent": 18,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 81,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 80,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 250,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 564823809,
+    "h": [
+     11,
+     5
+    ],
+    "r0": 79,
+    "k": 1,
+    "walk": 4,
+    "W": 13,
+    "pos": [
+     9,
+     9
+    ],
+    "bundle": [
+     [
+      11,
+      6
+     ]
+    ],
+    "builds": [],
+    "why": "done",
+    "note": "",
+    "stop": 81,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 2,
+    "stop_r": 81,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 80,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 250,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 564823809,
+    "h": [
+     9,
+     8
+    ],
+    "r0": 81,
+    "k": 2,
+    "walk": 2,
+    "W": 12,
+    "pos": [
+     10,
+     8
+    ],
+    "bundle": [
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ]
+    ],
+    "builds": [],
+    "why": "spike",
+    "note": "h",
+    "stop": 83,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 2,
+    "stop_r": 83,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": 103,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": 83,
+    "code": "spike_new",
+    "detail": {
+     "new_spikes": [
+      [
+       82,
+       [
+        10,
+        8
+       ]
+      ]
+     ],
+     "old_spikes_at_r0m1": []
+    }
+   },
+   {
+    "u": 275279104,
+    "h": [
+     8,
+     8
+    ],
+    "r0": 81,
+    "k": 3,
+    "walk": 4,
+    "W": 15,
+    "pos": [
+     11,
+     7
+    ],
+    "bundle": [
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ]
+    ],
+    "builds": [],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 84,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 3,
+    "waits": 0,
+    "rounds": 3,
+    "stop_r": 84,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "interrupted",
+    "detail": null
+   },
+   {
+    "u": 564823809,
+    "h": [
+     7,
+     14
+    ],
+    "r0": 83,
+    "k": 1,
+    "walk": 2,
+    "W": 11,
+    "pos": [
+     9,
+     9
+    ],
+    "bundle": [
+     [
+      8,
+      11
+     ]
+    ],
+    "builds": [],
+    "why": "done",
+    "note": "deliv",
+    "stop": 84,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 1,
+    "waits": 0,
+    "rounds": 1,
+    "stop_r": 84,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 83,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 250,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 275279104,
+    "h": [
+     7,
+     14
+    ],
+    "r0": 120,
+    "k": 3,
+    "walk": 4,
+    "W": 15,
+    "pos": [
+     5,
+     14
+    ],
+    "bundle": [
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ]
+    ],
+    "builds": [],
+    "why": "done",
+    "note": "",
+    "stop": 125,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 5,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 125,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 124,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 250,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 677355353,
+    "h": [
+     7,
+     14
+    ],
+    "r0": 120,
+    "k": 3,
+    "walk": 0,
+    "W": 11,
+    "pos": [
+     8,
+     11
+    ],
+    "bundle": [
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ]
+    ],
+    "builds": [
+     {
+      "r": 120,
+      "t": [
+       8,
+       12
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 122,
+      "t": [
+       8,
+       13
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 124,
+      "t": [
+       8,
+       14
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 125,
+    "built": 3,
+    "spent": 24,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 125,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 124,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 250,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 50,
+    "u": 564823809,
+    "h": [
+     7,
+     14
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     11,
+     7
+    ],
+    "end_r": 64,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 83
+   },
+   {
+    "r": 50,
+    "u": 564823809,
+    "h": [
+     8,
+     8
+    ],
+    "W": 15,
+    "k": 4,
+    "pos": [
+     11,
+     7
+    ],
+    "end_r": 65,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 89,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 50,
+    "u": 564823809,
+    "h": [
+     9,
+     8
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     11,
+     7
+    ],
+    "end_r": 64,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 50,
+    "u": 275279104,
+    "h": [
+     8,
+     8
+    ],
+    "W": 14,
+    "k": 4,
+    "pos": [
+     10,
+     7
+    ],
+    "end_r": 64,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 89,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 50,
+    "u": 275279104,
+    "h": [
+     9,
+     8
+    ],
+    "W": 13,
+    "k": 3,
+    "pos": [
+     10,
+     7
+    ],
+    "end_r": 63,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 58,
+    "u": 564823809,
+    "h": [
+     14,
+     7
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     11,
+     7
+    ],
+    "end_r": 63,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 58,
+    "u": 275279104,
+    "h": [
+     14,
+     7
+    ],
+    "W": 12,
+    "k": 3,
+    "pos": [
+     10,
+     8
+    ],
+    "end_r": 62,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 74,
+    "u": 564823809,
+    "h": [
+     11,
+     5
+    ],
+    "W": 14,
+    "k": 3,
+    "pos": [
+     8,
+     9
+    ],
+    "end_r": 81,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 107,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 80
+   },
+   {
+    "r": 74,
+    "u": 275279104,
+    "h": [
+     11,
+     5
+    ],
+    "W": 13,
+    "k": 3,
+    "pos": [
+     12,
+     10
+    ],
+    "end_r": 81,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 107,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 80
+   },
+   {
+    "r": 120,
+    "u": 275279104,
+    "h": [
+     7,
+     14
+    ],
+    "W": 15,
+    "k": 3,
+    "pos": [
+     5,
+     14
+    ],
+    "end_r": 125,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 133,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 124
+   },
+   {
+    "r": 120,
+    "u": 677355353,
+    "h": [
+     7,
+     14
+    ],
+    "W": 11,
+    "k": 3,
+    "pos": [
+     8,
+     11
+    ],
+    "end_r": 125,
+    "end_ev": "reopen-drop",
+    "end_why": "deliv",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 133,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 124
+   },
+   {
+    "r": 142,
+    "u": 677355353,
+    "h": [
+     9,
+     8
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     13,
+     13
+    ],
+    "end_r": 156,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": 149
+   },
+   {
+    "r": 142,
+    "u": 677355353,
+    "h": [
+     11,
+     5
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     13,
+     13
+    ],
+    "end_r": 156,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 143,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": true,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 178,
+    "u": 468773655,
+    "h": [
+     8,
+     8
+    ],
+    "W": 24,
+    "k": 2,
+    "pos": [
+     11,
+     10
+    ],
+    "end_r": 182,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 178,
+    "u": 468773655,
+    "h": [
+     9,
+     8
+    ],
+    "W": 24,
+    "k": 2,
+    "pos": [
+     11,
+     10
+    ],
+    "end_r": 185,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 75,
+  "first_hold": 50,
+  "r_fire": 50,
+  "n_acts": 8,
+  "n_holds": 15,
+  "holds_distinct_H": 5,
+  "acts_distinct_H": 4,
+  "hold_only": false,
+  "r_div_vs_r_fire": 3,
+  "first_act_info": {
+   "u": 564823809,
+   "h": [
+    8,
+    8
+   ],
+   "r0": 75,
+   "W": 12,
+   "k": 4,
+   "why": "interrupted",
+   "note": "ld",
+   "code": "interrupted",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 77,
+   "detail": null,
+   "built": 1,
+   "spent": 6,
+   "rounds": 2,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     54,
+     93
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 3,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 93,
+    "first_same_line_spike": 82
+   },
+   "reaction_cf_40": {
+    "window": [
+     54,
+     93
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 3,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 93,
+    "first_same_line_spike": 82
+   }
+  },
+  "builds": 7,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     7,
+     14
+    ],
+    "r": 50,
+    "arm": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 27,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 27,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     8,
+     8
+    ],
+    "r": 50,
+    "arm": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 82
+    },
+    "cf": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 3,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 82
+    }
+   },
+   {
+    "h": [
+     9,
+     8
+    ],
+    "r": 50,
+    "arm": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 68
+    },
+    "cf": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 68
+    }
+   },
+   {
+    "h": [
+     14,
+     7
+    ],
+    "r": 58,
+    "arm": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 74
+    },
+    "cf": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 74
+    }
+   },
+   {
+    "h": [
+     11,
+     5
+    ],
+    "r": 74,
+    "arm": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 68
+    },
+    "cf": {
+     "window": [
+      54,
+      93
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 68
+    }
+   }
+  ]
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4",
+  "team": "Torsko",
+  "map": "dovre",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": 143,
+  "r_div_raw": 143,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {
+   "line/relay/k=7,tiles=17,18;18,18;19,18;17,19;17,20;20,21;21,21": 1,
+   "line/relay_hold/reopen_held,k=1": 2
+  },
+  "acts": [
+   {
+    "u": 840254634,
+    "h": [
+     19,
+     19
+    ],
+    "r0": 143,
+    "k": 7,
+    "walk": 2,
+    "W": 17,
+    "pos": [
+     15,
+     21
+    ],
+    "bundle": [
+     [
+      17,
+      18
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      17,
+      19
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      20,
+      21
+     ],
+     [
+      21,
+      21
+     ]
+    ],
+    "builds": [
+     {
+      "r": 145,
+      "t": [
+       17,
+       20
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 147,
+      "t": [
+       17,
+       19
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 149,
+      "t": [
+       17,
+       18
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 151,
+      "t": [
+       18,
+       18
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 153,
+      "t": [
+       19,
+       18
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 156,
+    "built": 5,
+    "spent": 40,
+    "tiw": 0,
+    "moves": 8,
+    "waits": 0,
+    "rounds": 13,
+    "stop_r": 156,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "interrupted",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 197,
+    "u": 144373973,
+    "h": [
+     25,
+     29
+    ],
+    "W": 13,
+    "k": 1,
+    "pos": [
+     25,
+     25
+    ],
+    "end_r": 198,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 197,
+    "u": 903282797,
+    "h": [
+     25,
+     29
+    ],
+    "W": 9,
+    "k": 1,
+    "pos": [
+     26,
+     28
+    ],
+    "end_r": 197,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 143,
+  "first_hold": 197,
+  "r_fire": 143,
+  "n_acts": 1,
+  "n_holds": 2,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 0,
+  "first_act_info": {
+   "u": 840254634,
+   "h": [
+    19,
+    19
+   ],
+   "r0": 143,
+   "W": 17,
+   "k": 7,
+   "why": "interrupted",
+   "note": "ld",
+   "code": "interrupted",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 156,
+   "detail": null,
+   "built": 5,
+   "spent": 40,
+   "rounds": 13,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     144,
+     183
+    ],
+    "spikes_same_line": 3,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 14,
+    "last_enemy_builder_round_le5": 173,
+    "first_same_line_spike": 155
+   },
+   "reaction_cf_40": {
+    "window": [
+     144,
+     183
+    ],
+    "spikes_same_line": 3,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 14,
+    "last_enemy_builder_round_le5": 173,
+    "first_same_line_spike": 155
+   }
+  },
+  "builds": 5,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     25,
+     29
+    ],
+    "r": 197,
+    "arm": {
+     "window": [
+      144,
+      183
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 183,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      144,
+      183
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 183,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_5",
+  "team": "Torsko",
+  "map": "hallands",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": 342,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6",
+  "team": "Torsko",
+  "map": "tjorn",
+  "seat": "B",
+  "rounds": 496,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 496
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_7",
+  "team": "Torsko",
+  "map": "heimaey",
+  "seat": "B",
+  "rounds": 225,
+  "r_div": 75,
+  "r_div_raw": 75,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 225
+  },
+  "dl_relay_counts": {
+   "line/relay/k=3,tiles=22,10;22,11;22,12": 2,
+   "line/relay_hold/reopen_held,k=2": 1,
+   "line/relay/k=3,tiles=23,7;23,8;23,9": 1
+  },
+  "acts": [
+   {
+    "u": 225013668,
+    "h": [
+     23,
+     1
+    ],
+    "r0": 75,
+    "k": 3,
+    "walk": 2,
+    "W": 13,
+    "pos": [
+     19,
+     10
+    ],
+    "bundle": [
+     [
+      22,
+      10
+     ],
+     [
+      22,
+      11
+     ],
+     [
+      22,
+      12
+     ]
+    ],
+    "builds": [
+     {
+      "r": 77,
+      "t": [
+       22,
+       10
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 80,
+    "built": 1,
+    "spent": 8,
+    "tiw": 0,
+    "moves": 3,
+    "waits": 1,
+    "rounds": 5,
+    "stop_r": 80,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 82,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 237,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 344725758,
+    "h": [
+     22,
+     2
+    ],
+    "r0": 75,
+    "k": 3,
+    "walk": 4,
+    "W": 15,
+    "pos": [
+     18,
+     13
+    ],
+    "bundle": [
+     [
+      22,
+      10
+     ],
+     [
+      22,
+      11
+     ],
+     [
+      22,
+      12
+     ]
+    ],
+    "builds": [
+     {
+      "r": 79,
+      "t": [
+       22,
+       12
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 82,
+      "t": [
+       22,
+       11
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "interrupted",
+    "note": "defend",
+    "stop": 83,
+    "built": 2,
+    "spent": 16,
+    "tiw": 0,
+    "moves": 5,
+    "waits": 1,
+    "rounds": 8,
+    "stop_r": 83,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 82,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 237,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 225013668,
+    "h": [
+     22,
+     2
+    ],
+    "r0": 98,
+    "k": 3,
+    "walk": 0,
+    "W": 11,
+    "pos": [
+     23,
+     6
+    ],
+    "bundle": [
+     [
+      23,
+      7
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      23,
+      9
+     ]
+    ],
+    "builds": [
+     {
+      "r": 98,
+      "t": [
+       23,
+       7
+      ],
+      "cost": 9,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 100,
+      "t": [
+       23,
+       8
+      ],
+      "cost": 9,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 102,
+      "t": [
+       23,
+       9
+      ],
+      "cost": 9,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 103,
+    "built": 3,
+    "spent": 27,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 103,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 102,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 237,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 89,
+    "u": 225013668,
+    "h": [
+     25,
+     9
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     22,
+     5
+    ],
+    "end_r": 93,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 75,
+  "first_hold": 89,
+  "r_fire": 75,
+  "n_acts": 3,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 2,
+  "hold_only": false,
+  "r_div_vs_r_fire": 0,
+  "first_act_info": {
+   "u": 225013668,
+   "h": [
+    23,
+    1
+   ],
+   "r0": 75,
+   "W": 13,
+   "k": 3,
+   "why": "interrupted",
+   "note": "ld",
+   "code": "reconnected_stays",
+   "r_c": 82,
+   "stay": true,
+   "cf": {
+    "alive_rc4": true,
+    "conn_rc4": false,
+    "conn_rc": false,
+    "rounds_cf": 237,
+    "rc4_beyond_cf_end": false
+   },
+   "cf_conn_at_stop": false,
+   "stop_r": 80,
+   "detail": null,
+   "built": 1,
+   "spent": 8,
+   "rounds": 5,
+   "hit_cf_cut": true,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "cost": {
+    "horizon": 115,
+    "horizon_parts": {
+     "cf_reconnect": null,
+     "h_death": 166,
+     "r_div_plus_40": 115,
+     "last": 224
+    },
+    "held_consecutive": 6,
+    "held_any": 20,
+    "delivered_ti": 15.0,
+    "spent_ti": 8,
+    "act_rounds": 5,
+    "builder_delay_ti": 12.5,
+    "cost_ti": 20.5,
+    "cost_gt_delivered": true
+   },
+   "reaction_arm_40": {
+    "window": [
+     76,
+     115
+    ],
+    "spikes_same_line": 2,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 10,
+    "last_enemy_builder_round_le5": 114,
+    "first_same_line_spike": 83
+   },
+   "reaction_cf_40": {
+    "window": [
+     76,
+     115
+    ],
+    "spikes_same_line": 2,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 11,
+    "last_enemy_builder_round_le5": 104,
+    "first_same_line_spike": 83
+   }
+  },
+  "builds": 6,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     25,
+     9
+    ],
+    "r": 89,
+    "arm": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 115,
+     "first_same_line_spike": 83
+    },
+    "cf": {
+     "window": [
+      76,
+      115
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 115,
+     "first_same_line_spike": 83
+    }
+   }
+  ]
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_1",
+  "team": "Erebus",
+  "map": "senja",
+  "seat": "B",
+  "rounds": 284,
+  "r_div": 38,
+  "r_div_raw": 37,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 284
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 3,
+   "line/relay_hold/reopen_held,k=2": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 37,
+    "u": 961451871,
+    "h": [
+     22,
+     17
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     24,
+     14
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 37,
+    "u": 961451871,
+    "h": [
+     23,
+     18
+    ],
+    "W": 18,
+    "k": 1,
+    "pos": [
+     24,
+     14
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 37,
+    "u": 904554876,
+    "h": [
+     22,
+     17
+    ],
+    "W": 17,
+    "k": 1,
+    "pos": [
+     24,
+     15
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 37,
+    "u": 904554876,
+    "h": [
+     23,
+     18
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     24,
+     15
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 37,
+  "r_fire": 37,
+  "n_acts": 0,
+  "n_holds": 4,
+  "holds_distinct_H": 2,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 1,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     22,
+     17
+    ],
+    "r": 37,
+    "arm": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 47
+    },
+    "cf": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 35,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 47
+    }
+   },
+   {
+    "h": [
+     23,
+     18
+    ],
+    "r": 37,
+    "arm": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 47
+    },
+    "cf": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 47
+    }
+   }
+  ]
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_2",
+  "team": "Erebus",
+  "map": "oresund",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "seat": "B",
+  "rounds": 342,
+  "r_div": 34,
+  "r_div_raw": 33,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 342
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=4": 2,
+   "line/relay_hold/reopen_held,k=1": 3,
+   "line/relay/k=1,tiles=10,9": 2
+  },
+  "acts": [
+   {
+    "u": 46058940,
+    "h": [
+     9,
+     8
+    ],
+    "r0": 85,
+    "k": 1,
+    "walk": 7,
+    "W": 16,
+    "pos": [
+     9,
+     4
+    ],
+    "bundle": [
+     [
+      10,
+      9
+     ]
+    ],
+    "builds": [
+     {
+      "r": 92,
+      "t": [
+       10,
+       9
+      ],
+      "cost": 7,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 93,
+    "built": 1,
+    "spent": 7,
+    "tiw": 0,
+    "moves": 7,
+    "waits": 0,
+    "rounds": 8,
+    "stop_r": 93,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "_old_path_len": 5,
+    "code": "outside_missing",
+    "detail": {
+     "old_path_len": 5,
+     "missing_at_stop": [
+      [
+       [
+        12,
+        10
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 1,
+     "path_snapshot": 74
+    }
+   },
+   {
+    "u": 949276372,
+    "h": [
+     9,
+     8
+    ],
+    "r0": 93,
+    "k": 1,
+    "walk": 7,
+    "W": 16,
+    "pos": [
+     9,
+     4
+    ],
+    "bundle": [
+     [
+      10,
+      9
+     ]
+    ],
+    "builds": [],
+    "why": "done",
+    "note": "deliv",
+    "stop": 96,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 3,
+    "waits": 0,
+    "rounds": 3,
+    "stop_r": 96,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "_old_path_len": 5,
+    "code": "outside_missing",
+    "detail": {
+     "old_path_len": 5,
+     "missing_at_stop": [
+      [
+       [
+        12,
+        10
+       ],
+       [
+        "barrier",
+        "A"
+       ]
+      ]
+     ],
+     "n_missing": 1,
+     "path_snapshot": 74
+    }
+   }
+  ],
+  "holds": [
+   {
+    "r": 31,
+    "u": 195911112,
+    "h": [
+     14,
+     7
+    ],
+    "W": 12,
+    "k": 4,
+    "pos": [
+     11,
+     9
+    ],
+    "end_r": 32,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 31,
+    "u": 905819102,
+    "h": [
+     14,
+     7
+    ],
+    "W": 12,
+    "k": 4,
+    "pos": [
+     11,
+     7
+    ],
+    "end_r": 31,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 76,
+    "u": 195911112,
+    "h": [
+     9,
+     8
+    ],
+    "W": 26,
+    "k": 1,
+    "pos": [
+     13,
+     8
+    ],
+    "end_r": 79,
+    "end_ev": "reopen-sent",
+    "end_why": "nof1",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 76,
+    "u": 46058940,
+    "h": [
+     9,
+     8
+    ],
+    "W": 15,
+    "k": 1,
+    "pos": [
+     6,
+     8
+    ],
+    "end_r": 93,
+    "end_ev": "reopen-drop",
+    "end_why": "alldone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 76,
+    "u": 949276372,
+    "h": [
+     9,
+     8
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     6,
+     11
+    ],
+    "end_r": 90,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 85,
+  "first_hold": 31,
+  "r_fire": 31,
+  "n_acts": 2,
+  "n_holds": 5,
+  "holds_distinct_H": 2,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 3,
+  "first_act_info": {
+   "u": 46058940,
+   "h": [
+    9,
+    8
+   ],
+   "r0": 85,
+   "W": 16,
+   "k": 1,
+   "why": "done",
+   "note": "",
+   "code": "outside_missing",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 93,
+   "detail": {
+    "old_path_len": 5,
+    "missing_at_stop": [
+     [
+      [
+       12,
+       10
+      ],
+      [
+       "barrier",
+       "A"
+      ]
+     ]
+    ],
+    "n_missing": 1,
+    "path_snapshot": 74
+   },
+   "built": 1,
+   "spent": 7,
+   "rounds": 8,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     35,
+     74
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 74,
+    "first_same_line_spike": 70
+   },
+   "reaction_cf_40": {
+    "window": [
+     35,
+     74
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 40,
+    "last_enemy_builder_round_le5": 74,
+    "first_same_line_spike": 70
+   }
+  },
+  "builds": 1,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     14,
+     7
+    ],
+    "r": 31,
+    "arm": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 70
+    },
+    "cf": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 70
+    }
+   },
+   {
+    "h": [
+     9,
+     8
+    ],
+    "r": 76,
+    "arm": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 70
+    },
+    "cf": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": 70
+    }
+   }
+  ]
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": 280,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "seat": "B",
+  "rounds": 446,
+  "r_div": 59,
+  "r_div_raw": 58,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 446
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=2": 3,
+   "line/relay_hold/reopen_held,k=4": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 51,
+    "u": 814213530,
+    "h": [
+     21,
+     25
+    ],
+    "W": 11,
+    "k": 2,
+    "pos": [
+     24,
+     26
+    ],
+    "end_r": 52,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 58,
+    "u": 637367338,
+    "h": [
+     25,
+     17
+    ],
+    "W": 13,
+    "k": 2,
+    "pos": [
+     25,
+     22
+    ],
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 58,
+    "u": 637367338,
+    "h": [
+     25,
+     21
+    ],
+    "W": 13,
+    "k": 2,
+    "pos": [
+     25,
+     22
+    ],
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 58,
+    "u": 814213530,
+    "h": [
+     25,
+     21
+    ],
+    "W": 15,
+    "k": 4,
+    "pos": [
+     23,
+     28
+    ],
+    "end_r": 61,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 51,
+  "r_fire": 51,
+  "n_acts": 0,
+  "n_holds": 4,
+  "holds_distinct_H": 3,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 8,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     21,
+     25
+    ],
+    "r": 51,
+    "arm": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 34,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 34,
+     "last_enemy_builder_round_le5": 96,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     25,
+     17
+    ],
+    "r": 58,
+    "arm": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 34,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 61
+    },
+    "cf": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 34,
+     "last_enemy_builder_round_le5": 93,
+     "first_same_line_spike": 61
+    }
+   },
+   {
+    "h": [
+     25,
+     21
+    ],
+    "r": 58,
+    "arm": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 99,
+     "first_same_line_spike": 60
+    },
+    "cf": {
+     "window": [
+      60,
+      99
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 99,
+     "first_same_line_spike": 60
+    }
+   }
+  ]
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "seat": "B",
+  "rounds": 1000,
+  "r_div": 82,
+  "r_div_raw": 81,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 81,
+    "u": 61972006,
+    "h": [
+     12,
+     16
+    ],
+    "W": 15,
+    "k": 3,
+    "pos": [
+     16,
+     11
+    ],
+    "end_r": 82,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 81,
+  "r_fire": 81,
+  "n_acts": 0,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 1,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     12,
+     16
+    ],
+    "r": 81,
+    "arm": {
+     "window": [
+      83,
+      122
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 9,
+     "last_enemy_builder_round_le5": 122,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      83,
+      122
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 9,
+     "last_enemy_builder_round_le5": 122,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "9a3ffef3-add3-4119-808c-f902d911320c_game_7",
+  "team": "Erebus",
+  "map": "heimaey",
+  "seat": "B",
+  "rounds": 170,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 170
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_1",
+  "team": "EMPEROR Tung",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 92,
+  "r_div": 37,
+  "r_div_raw": 36,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 92
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 33,
+    "u": 79319044,
+    "h": [
+     23,
+     7
+    ],
+    "W": 12,
+    "k": 1,
+    "pos": [
+     20,
+     5
+    ],
+    "end_r": 45,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 33,
+  "r_fire": 33,
+  "n_acts": 0,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 4,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     23,
+     7
+    ],
+    "r": 33,
+    "arm": {
+     "window": [
+      38,
+      77
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 66,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      38,
+      77
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 15,
+     "last_enemy_builder_round_le5": 66,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_2",
+  "team": "EMPEROR Tung",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_3",
+  "team": "EMPEROR Tung",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": 20,
+  "r_div_raw": 19,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 1,
+   "line/relay_hold/reopen_held,k=2": 4,
+   "line/relay/k=3,tiles=4,5;4,6;4,7": 2,
+   "line/relay_hold/reopen_held,k=1": 5,
+   "line/relay_hold/reopen_held,k=4": 1,
+   "line/relay/k=4,tiles=6,1;7,1;5,2;5,3": 1
+  },
+  "acts": [
+   {
+    "u": 380108925,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 32,
+    "k": 3,
+    "walk": 1,
+    "W": 12,
+    "pos": [
+     5,
+     8
+    ],
+    "bundle": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "builds": [
+     {
+      "r": 33,
+      "t": [
+       4,
+       7
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 35,
+      "t": [
+       4,
+       6
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     },
+     {
+      "r": 37,
+      "t": [
+       4,
+       5
+      ],
+      "cost": 6,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 38,
+    "built": 3,
+    "spent": 18,
+    "tiw": 0,
+    "moves": 3,
+    "waits": 0,
+    "rounds": 6,
+    "stop_r": 38,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 37,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 292,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 756259174,
+    "h": [
+     4,
+     10
+    ],
+    "r0": 32,
+    "k": 3,
+    "walk": 5,
+    "W": 16,
+    "pos": [
+     7,
+     10
+    ],
+    "bundle": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "builds": [],
+    "why": "done",
+    "note": "",
+    "stop": 37,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 2,
+    "waits": 3,
+    "rounds": 5,
+    "stop_r": 37,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 37,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": false,
+     "rounds_cf": 292,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   },
+   {
+    "u": 154462780,
+    "h": [
+     8,
+     1
+    ],
+    "r0": 111,
+    "k": 4,
+    "walk": 11,
+    "W": 23,
+    "pos": [
+     1,
+     10
+    ],
+    "bundle": [
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "builds": [],
+    "why": "other-dir",
+    "note": "6,1",
+    "stop": 120,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 9,
+    "waits": 0,
+    "rounds": 9,
+    "stop_r": 120,
+    "conn_before_r0m1": true,
+    "h_alive_r0m1": false,
+    "r_c": 111,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": true,
+     "conn_rc": true,
+     "rounds_cf": 292,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": true,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 19,
+    "u": 380108925,
+    "h": [
+     4,
+     10
+    ],
+    "W": 12,
+    "k": 3,
+    "pos": [
+     5,
+     8
+    ],
+    "end_r": 31,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 41,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 37
+   },
+   {
+    "r": 19,
+    "u": 756259174,
+    "h": [
+     4,
+     10
+    ],
+    "W": 13,
+    "k": 2,
+    "pos": [
+     3,
+     10
+    ],
+    "end_r": 32,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 41,
+    "arm_conn_at_rb4": true,
+    "arm_alive_at_rb4": true,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": false,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 37
+   },
+   {
+    "r": 39,
+    "u": 154462780,
+    "h": [
+     8,
+     1
+    ],
+    "W": 15,
+    "k": 2,
+    "pos": [
+     2,
+     5
+    ],
+    "end_r": 54,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": 77,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 55,
+    "u": 886125747,
+    "h": [
+     8,
+     1
+    ],
+    "W": 22,
+    "k": 1,
+    "pos": [
+     7,
+     7
+    ],
+    "end_r": 58,
+    "end_ev": "reopen-drop",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 53,
+    "base_rb": 77,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 92
+   },
+   {
+    "r": 64,
+    "u": 154462780,
+    "h": [
+     1,
+     8
+    ],
+    "W": 13,
+    "k": 4,
+    "pos": [
+     4,
+     5
+    ],
+    "end_r": 65,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 98,
+    "u": 886125747,
+    "h": [
+     1,
+     8
+    ],
+    "W": 13,
+    "k": 1,
+    "pos": [
+     7,
+     8
+    ],
+    "end_r": 103,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 66,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 365,
+    "u": 380108925,
+    "h": [
+     8,
+     1
+    ],
+    "W": 17,
+    "k": 1,
+    "pos": [
+     7,
+     0
+    ],
+    "end_r": 369,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 568,
+    "u": 380108925,
+    "h": [
+     8,
+     1
+    ],
+    "W": 15,
+    "k": 1,
+    "pos": [
+     5,
+     0
+    ],
+    "end_r": 572,
+    "end_ev": "reopen-drop",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 665,
+    "u": 814997983,
+    "h": [
+     1,
+     8
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     3,
+     5
+    ],
+    "end_r": 667,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 665,
+    "u": 183263622,
+    "h": [
+     1,
+     8
+    ],
+    "W": 11,
+    "k": 2,
+    "pos": [
+     4,
+     7
+    ],
+    "end_r": 666,
+    "end_ev": "reopen-sent",
+    "end_why": "occ",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 871,
+    "u": 983181913,
+    "h": [
+     1,
+     8
+    ],
+    "W": 17,
+    "k": 1,
+    "pos": [
+     1,
+     6
+    ],
+    "end_r": 875,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 32,
+  "first_hold": 19,
+  "r_fire": 19,
+  "n_acts": 3,
+  "n_holds": 11,
+  "holds_distinct_H": 3,
+  "acts_distinct_H": 2,
+  "hold_only": false,
+  "r_div_vs_r_fire": 1,
+  "first_act_info": {
+   "u": 380108925,
+   "h": [
+    4,
+    10
+   ],
+   "r0": 32,
+   "W": 12,
+   "k": 3,
+   "why": "done",
+   "note": "",
+   "code": "reconnected_stays",
+   "r_c": 37,
+   "stay": true,
+   "cf": {
+    "alive_rc4": true,
+    "conn_rc4": true,
+    "conn_rc": false,
+    "rounds_cf": 292,
+    "rc4_beyond_cf_end": false
+   },
+   "cf_conn_at_stop": false,
+   "stop_r": 38,
+   "detail": null,
+   "built": 3,
+   "spent": 18,
+   "rounds": 6,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": true,
+   "cost": {
+    "horizon": 41,
+    "horizon_parts": {
+     "cf_reconnect": 41,
+     "h_death": 85,
+     "r_div_plus_40": 60,
+     "last": 999
+    },
+    "held_consecutive": 5,
+    "held_any": 5,
+    "delivered_ti": 12.5,
+    "spent_ti": 18,
+    "act_rounds": 6,
+    "builder_delay_ti": 15.0,
+    "cost_ti": 33.0,
+    "cost_gt_delivered": true
+   },
+   "reaction_arm_40": {
+    "window": [
+     21,
+     60
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 20,
+    "last_enemy_builder_round_le5": 60,
+    "first_same_line_spike": null
+   },
+   "reaction_cf_40": {
+    "window": [
+     21,
+     60
+    ],
+    "spikes_same_line": 0,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 20,
+    "last_enemy_builder_round_le5": 60,
+    "first_same_line_spike": null
+   }
+  },
+  "builds": 3,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [
+   {
+    "r": 55,
+    "u": 886125747,
+    "h": [
+     8,
+     1
+    ],
+    "W": 22,
+    "k": 1,
+    "pos": [
+     7,
+     7
+    ],
+    "end_r": 58,
+    "end_ev": "reopen-drop",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 53,
+    "base_rb": 77,
+    "arm_conn_at_rb4": false,
+    "arm_alive_at_rb4": false,
+    "rb4_beyond_arm_end": false,
+    "hold_miss_literal": true,
+    "hold_miss_alive_cut": false,
+    "arm_conn_in_40": 92
+   },
+   {
+    "r": 98,
+    "u": 886125747,
+    "h": [
+     1,
+     8
+    ],
+    "W": 13,
+    "k": 1,
+    "pos": [
+     7,
+     8
+    ],
+    "end_r": 103,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": false,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": true,
+    "misfire_class": "knowledge_branch_out_of_vision",
+    "h_last_alive_round": 66,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "hold_reactions": [
+   {
+    "h": [
+     4,
+     10
+    ],
+    "r": 19,
+    "arm": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 20,
+     "last_enemy_builder_round_le5": 60,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 20,
+     "last_enemy_builder_round_le5": 60,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     8,
+     1
+    ],
+    "r": 39,
+    "arm": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 30,
+     "last_enemy_builder_round_le5": 50,
+     "first_same_line_spike": 33
+    },
+    "cf": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 30,
+     "last_enemy_builder_round_le5": 50,
+     "first_same_line_spike": 33
+    }
+   },
+   {
+    "h": [
+     1,
+     8
+    ],
+    "r": 64,
+    "arm": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 24,
+     "last_enemy_builder_round_le5": 60,
+     "first_same_line_spike": 58
+    },
+    "cf": {
+     "window": [
+      21,
+      60
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 2,
+     "enemy_builder_rounds_le5": 24,
+     "last_enemy_builder_round_le5": 60,
+     "first_same_line_spike": 58
+    }
+   }
+  ]
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_4",
+  "team": "EMPEROR Tung",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 317,
+  "r_div": 83,
+  "r_div_raw": 82,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 317
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 79,
+    "u": 574581530,
+    "h": [
+     5,
+     1
+    ],
+    "W": 20,
+    "k": 1,
+    "pos": [
+     6,
+     5
+    ],
+    "end_r": 85,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 79,
+  "r_fire": 79,
+  "n_acts": 0,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 4,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     5,
+     1
+    ],
+    "r": 79,
+    "arm": {
+     "window": [
+      84,
+      123
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 123,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      84,
+      123
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 123,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_5",
+  "team": "EMPEROR Tung",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": 155,
+  "r_div_raw": 155,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {
+   "line/relay/k=1,tiles=5,10": 1
+  },
+  "acts": [
+   {
+    "u": 675690647,
+    "h": [
+     5,
+     13
+    ],
+    "r0": 155,
+    "k": 1,
+    "walk": 4,
+    "W": 13,
+    "pos": [
+     8,
+     10
+    ],
+    "bundle": [
+     [
+      5,
+      10
+     ]
+    ],
+    "builds": [
+     {
+      "r": 159,
+      "t": [
+       5,
+       10
+      ],
+      "cost": 8,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "deliv",
+    "stop": 160,
+    "built": 1,
+    "spent": 8,
+    "tiw": 0,
+    "moves": 4,
+    "waits": 0,
+    "rounds": 5,
+    "stop_r": 160,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": 159,
+    "stay": true,
+    "r_c_late40": null,
+    "cf": {
+     "alive_rc4": true,
+     "conn_rc4": false,
+     "conn_rc": false,
+     "rounds_cf": 737,
+     "rc4_beyond_cf_end": false
+    },
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "reconnected_stays",
+    "detail": null
+   }
+  ],
+  "holds": [],
+  "first_act": 155,
+  "first_hold": null,
+  "r_fire": 155,
+  "n_acts": 1,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 0,
+  "first_act_info": {
+   "u": 675690647,
+   "h": [
+    5,
+    13
+   ],
+   "r0": 155,
+   "W": 13,
+   "k": 1,
+   "why": "done",
+   "note": "deliv",
+   "code": "reconnected_stays",
+   "r_c": 159,
+   "stay": true,
+   "cf": {
+    "alive_rc4": true,
+    "conn_rc4": false,
+    "conn_rc": false,
+    "rounds_cf": 737,
+    "rc4_beyond_cf_end": false
+   },
+   "cf_conn_at_stop": false,
+   "stop_r": 160,
+   "detail": null,
+   "built": 1,
+   "spent": 8,
+   "rounds": 5,
+   "hit_cf_cut": true,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "cost": {
+    "horizon": 175,
+    "horizon_parts": {
+     "cf_reconnect": null,
+     "h_death": 175,
+     "r_div_plus_40": 195,
+     "last": 999
+    },
+    "held_consecutive": 12,
+    "held_any": 12,
+    "delivered_ti": 30.0,
+    "spent_ti": 8,
+    "act_rounds": 5,
+    "builder_delay_ti": 12.5,
+    "cost_ti": 20.5,
+    "cost_gt_delivered": false
+   },
+   "reaction_arm_40": {
+    "window": [
+     156,
+     195
+    ],
+    "spikes_same_line": 3,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 34,
+    "last_enemy_builder_round_le5": 195,
+    "first_same_line_spike": 166
+   },
+   "reaction_cf_40": {
+    "window": [
+     156,
+     195
+    ],
+    "spikes_same_line": 3,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 34,
+    "last_enemy_builder_round_le5": 195,
+    "first_same_line_spike": 166
+   }
+  },
+  "builds": 1,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6",
+  "team": "EMPEROR Tung",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 206,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 206
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_7",
+  "team": "EMPEROR Tung",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 176,
+  "r_div": 28,
+  "r_div_raw": 27,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 176
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=2": 2,
+   "line/relay_hold/reopen_held,k=1": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 24,
+    "u": 447974923,
+    "h": [
+     9,
+     2
+    ],
+    "W": 14,
+    "k": 2,
+    "pos": [
+     10,
+     3
+    ],
+    "end_r": 28,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 24,
+    "u": 486821662,
+    "h": [
+     9,
+     2
+    ],
+    "W": 16,
+    "k": 2,
+    "pos": [
+     10,
+     5
+    ],
+    "end_r": 28,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 39,
+    "u": 726823276,
+    "h": [
+     0,
+     10
+    ],
+    "W": 15,
+    "k": 1,
+    "pos": [
+     4,
+     3
+    ],
+    "end_r": 54,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 24,
+  "r_fire": 24,
+  "n_acts": 0,
+  "n_holds": 3,
+  "holds_distinct_H": 2,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 4,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     9,
+     2
+    ],
+    "r": 24,
+    "arm": {
+     "window": [
+      29,
+      68
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 68,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      29,
+      68
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 68,
+     "first_same_line_spike": null
+    }
+   },
+   {
+    "h": [
+     0,
+     10
+    ],
+    "r": 39,
+    "arm": {
+     "window": [
+      29,
+      68
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 11,
+     "last_enemy_builder_round_le5": 39,
+     "first_same_line_spike": null
+    },
+    "cf": {
+     "window": [
+      29,
+      68
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 11,
+     "last_enemy_builder_round_le5": 39,
+     "first_same_line_spike": null
+    }
+   }
+  ]
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_1",
+  "team": "Pantheon",
+  "map": "senja",
+  "seat": "A",
+  "rounds": 177,
+  "r_div": 38,
+  "r_div_raw": 37,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 177
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=1": 1
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 37,
+    "u": 576061538,
+    "h": [
+     23,
+     7
+    ],
+    "W": 14,
+    "k": 1,
+    "pos": [
+     25,
+     8
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "hgone",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 37,
+  "r_fire": 37,
+  "n_acts": 0,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": 1,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     23,
+     7
+    ],
+    "r": 37,
+    "arm": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 52
+    },
+    "cf": {
+     "window": [
+      39,
+      78
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 78,
+     "first_same_line_spike": 52
+    }
+   }
+  ]
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_2",
+  "team": "Pantheon",
+  "map": "oresund",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "seat": "A",
+  "rounds": 241,
+  "r_div": null,
+  "r_div_raw": null,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 241
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_4",
+  "team": "Pantheon",
+  "map": "dovre",
+  "seat": "A",
+  "rounds": 1000,
+  "r_div": null,
+  "r_div_raw": 367,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "dl_relay_counts": {},
+  "acts": [],
+  "holds": [],
+  "first_act": null,
+  "first_hold": null,
+  "r_fire": null,
+  "n_acts": 0,
+  "n_holds": 0,
+  "holds_distinct_H": 0,
+  "acts_distinct_H": 0,
+  "hold_only": false,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": []
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_5",
+  "team": "Pantheon",
+  "map": "hallands",
+  "seat": "A",
+  "rounds": 298,
+  "r_div": 55,
+  "r_div_raw": 54,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 298
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 1,
+   "line/relay/k=3,tiles=3,2;4,2;5,2": 1
+  },
+  "acts": [
+   {
+    "u": 125913056,
+    "h": [
+     9,
+     5
+    ],
+    "r0": 66,
+    "k": 3,
+    "walk": 2,
+    "W": 13,
+    "pos": [
+     6,
+     4
+    ],
+    "bundle": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "builds": [],
+    "why": "interrupted",
+    "note": "ld",
+    "stop": 67,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 1,
+    "waits": 0,
+    "rounds": 1,
+    "stop_r": 67,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "interrupted",
+    "detail": null
+   }
+  ],
+  "holds": [
+   {
+    "r": 53,
+    "u": 125913056,
+    "h": [
+     9,
+     5
+    ],
+    "W": 13,
+    "k": 3,
+    "pos": [
+     6,
+     4
+    ],
+    "end_r": 66,
+    "end_ev": "reopen-sent",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 66,
+  "first_hold": 53,
+  "r_fire": 53,
+  "n_acts": 1,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 2,
+  "first_act_info": {
+   "u": 125913056,
+   "h": [
+    9,
+    5
+   ],
+   "r0": 66,
+   "W": 13,
+   "k": 3,
+   "why": "interrupted",
+   "note": "ld",
+   "code": "interrupted",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 67,
+   "detail": null,
+   "built": 0,
+   "spent": 0,
+   "rounds": 1,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     56,
+     95
+    ],
+    "spikes_same_line": 2,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 25,
+    "last_enemy_builder_round_le5": 94,
+    "first_same_line_spike": 74
+   },
+   "reaction_cf_40": {
+    "window": [
+     56,
+     95
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 1,
+    "enemy_builder_rounds_le5": 24,
+    "last_enemy_builder_round_le5": 95,
+    "first_same_line_spike": 74
+   }
+  },
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     9,
+     5
+    ],
+    "r": 53,
+    "arm": {
+     "window": [
+      56,
+      95
+     ],
+     "spikes_same_line": 2,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 25,
+     "last_enemy_builder_round_le5": 94,
+     "first_same_line_spike": 74
+    },
+    "cf": {
+     "window": [
+      56,
+      95
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 1,
+     "enemy_builder_rounds_le5": 24,
+     "last_enemy_builder_round_le5": 95,
+     "first_same_line_spike": 74
+    }
+   }
+  ]
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "seat": "A",
+  "rounds": 620,
+  "r_div": null,
+  "r_div_raw": 40,
+  "cf_kind": "same_game (masked r_div None: the base plays the same game)",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 620
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=2": 2
+  },
+  "acts": [],
+  "holds": [
+   {
+    "r": 34,
+    "u": 175595941,
+    "h": [
+     9,
+     15
+    ],
+    "W": 10,
+    "k": 2,
+    "pos": [
+     7,
+     13
+    ],
+    "end_r": 44,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": true,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   },
+   {
+    "r": 34,
+    "u": 427268933,
+    "h": [
+     9,
+     15
+    ],
+    "W": 12,
+    "k": 2,
+    "pos": [
+     5,
+     12
+    ],
+    "end_r": 46,
+    "end_ev": "reopen-drop",
+    "end_why": "cap",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": null,
+  "first_hold": 34,
+  "r_fire": 34,
+  "n_acts": 0,
+  "n_holds": 2,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 0,
+  "hold_only": true,
+  "r_div_vs_r_fire": null,
+  "builds": 0,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     9,
+     15
+    ],
+    "r": 34,
+    "arm": {
+     "window": [
+      35,
+      74
+     ],
+     "spikes_same_line": 0,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 40,
+     "last_enemy_builder_round_le5": 74,
+     "first_same_line_spike": null
+    },
+    "cf": null
+   }
+  ]
+ },
+ {
+  "gid": "baac873b-e69f-4b4b-8d70-ff437715c4df_game_7",
+  "team": "Pantheon",
+  "map": "heimaey",
+  "seat": "A",
+  "rounds": 443,
+  "r_div": 31,
+  "r_div_raw": 30,
+  "cf_kind": "react from r_div-1",
+  "plain_div": null,
+  "diag_div": null,
+  "dl_relay": 0,
+  "winner_arm": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 443
+  },
+  "dl_relay_counts": {
+   "line/relay_hold/reopen_held,k=3": 1,
+   "line/relay/k=3,tiles=3,7;3,8;3,9": 1,
+   "line/relay/k=1,tiles=3,8": 1
+  },
+  "acts": [
+   {
+    "u": 60813726,
+    "h": [
+     0,
+     10
+    ],
+    "r0": 40,
+    "k": 3,
+    "walk": 5,
+    "W": 16,
+    "pos": [
+     5,
+     6
+    ],
+    "bundle": [
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      9
+     ]
+    ],
+    "builds": [],
+    "why": "spike",
+    "note": "tile",
+    "stop": 41,
+    "built": 0,
+    "spent": 0,
+    "tiw": 0,
+    "moves": 1,
+    "waits": 0,
+    "rounds": 1,
+    "stop_r": 41,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "code": "spike_new",
+    "detail": {
+     "new_spikes": [
+      [
+       41,
+       [
+        4,
+        8
+       ]
+      ]
+     ],
+     "old_spikes_at_r0m1": []
+    }
+   },
+   {
+    "u": 634713711,
+    "h": [
+     0,
+     10
+    ],
+    "r0": 67,
+    "k": 1,
+    "walk": 5,
+    "W": 14,
+    "pos": [
+     6,
+     5
+    ],
+    "bundle": [
+     [
+      3,
+      8
+     ]
+    ],
+    "builds": [
+     {
+      "r": 72,
+      "t": [
+       3,
+       8
+      ],
+      "cost": 7,
+      "h_alive": true,
+      "spike_tile": false,
+      "spike_h": false,
+      "spike_new_at_r": false,
+      "occ": null
+     }
+    ],
+    "why": "done",
+    "note": "",
+    "stop": 73,
+    "built": 1,
+    "spent": 7,
+    "tiw": 0,
+    "moves": 5,
+    "waits": 0,
+    "rounds": 6,
+    "stop_r": 73,
+    "conn_before_r0m1": false,
+    "h_alive_r0m1": true,
+    "r_c": null,
+    "stay": false,
+    "r_c_late40": null,
+    "cf": null,
+    "cf_conn_at_stop": false,
+    "h_death_in_act": null,
+    "_old_path_len": 6,
+    "code": "outside_missing",
+    "detail": {
+     "old_path_len": 6,
+     "missing_at_stop": [
+      [
+       [
+        3,
+        7
+       ],
+       [
+        "barrier",
+        "B"
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ],
+       [
+        "barrier",
+        "B"
+       ]
+      ]
+     ],
+     "n_missing": 2,
+     "path_snapshot": 27
+    }
+   }
+  ],
+  "holds": [
+   {
+    "r": 29,
+    "u": 60813726,
+    "h": [
+     0,
+     10
+    ],
+    "W": 19,
+    "k": 3,
+    "pos": [
+     5,
+     6
+    ],
+    "end_r": 41,
+    "end_ev": "reopen-sent",
+    "end_why": "spike",
+    "h_alive_r0m1": true,
+    "in_vision": false,
+    "conn_r0m1": false,
+    "h_dead_hold": false,
+    "misfire_class": null,
+    "base_rb": null,
+    "arm_conn_at_rb4": null,
+    "arm_alive_at_rb4": null,
+    "arm_conn_in_40": null
+   }
+  ],
+  "first_act": 40,
+  "first_hold": 29,
+  "r_fire": 29,
+  "n_acts": 2,
+  "n_holds": 1,
+  "holds_distinct_H": 1,
+  "acts_distinct_H": 1,
+  "hold_only": false,
+  "r_div_vs_r_fire": 2,
+  "first_act_info": {
+   "u": 60813726,
+   "h": [
+    0,
+    10
+   ],
+   "r0": 40,
+   "W": 16,
+   "k": 3,
+   "why": "spike",
+   "note": "tile",
+   "code": "spike_new",
+   "r_c": null,
+   "stay": false,
+   "cf": null,
+   "cf_conn_at_stop": false,
+   "stop_r": 41,
+   "detail": {
+    "new_spikes": [
+     [
+      41,
+      [
+       4,
+       8
+      ]
+     ]
+    ],
+    "old_spikes_at_r0m1": []
+   },
+   "built": 0,
+   "spent": 0,
+   "rounds": 1,
+   "hit_cf_cut": false,
+   "hit_cf_dead": false,
+   "not_distinguishable_cf_conn": false,
+   "reaction_arm_40": {
+    "window": [
+     32,
+     71
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 17,
+    "last_enemy_builder_round_le5": 48,
+    "first_same_line_spike": 41
+   },
+   "reaction_cf_40": {
+    "window": [
+     32,
+     71
+    ],
+    "spikes_same_line": 1,
+    "spikes_elsewhere_le6": 0,
+    "enemy_builder_rounds_le5": 17,
+    "last_enemy_builder_round_le5": 48,
+    "first_same_line_spike": 41
+   }
+  },
+  "builds": 1,
+  "build_misfire": [],
+  "build_new_at_r_only": 0,
+  "hold_misfire_in_vision": [],
+  "hold_knowledge_branch": [],
+  "hold_reactions": [
+   {
+    "h": [
+     0,
+     10
+    ],
+    "r": 29,
+    "arm": {
+     "window": [
+      32,
+      71
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 17,
+     "last_enemy_builder_round_le5": 48,
+     "first_same_line_spike": 41
+    },
+    "cf": {
+     "window": [
+      32,
+      71
+     ],
+     "spikes_same_line": 1,
+     "spikes_elsewhere_le6": 0,
+     "enemy_builder_rounds_le5": 17,
+     "last_enemy_builder_round_le5": 48,
+     "first_same_line_spike": 41
+    }
+   }
+  ]
+ }
+]

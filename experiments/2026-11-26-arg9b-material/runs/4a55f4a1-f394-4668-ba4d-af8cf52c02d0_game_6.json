@@ -1,0 +1,64 @@
+{
+ "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6",
+ "arm": "relay",
+ "team": "Torsko",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 965832270,
+ "match": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay maps/tjorn.map26 --seed 965832270 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 496
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 496
+  },
+  "rounds_server": 496,
+  "rounds_local": 496
+ },
+ "plain_max_exec_us": 959,
+ "dl": [
+  [
+   416,
+   416,
+   "b0@276",
+   765792423,
+   [
+    16,
+    1
+   ],
+   "line.duel",
+   "out_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/out_vision.clocked/duel_spike": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report maps/tjorn.map26 --seed 965832270 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_6/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 496
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 496
+  },
+  "rounds_server": 496,
+  "rounds_local": 496
+ },
+ "diag_max_exec_us": 855,
+ "sec": 11.5
+}

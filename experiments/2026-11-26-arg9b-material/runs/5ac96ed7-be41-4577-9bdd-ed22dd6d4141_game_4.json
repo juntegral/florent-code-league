@@ -1,0 +1,118 @@
+{
+ "gid": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4",
+ "arm": "ring",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 533464794,
+ "match": "5ac96ed7-be41-4577-9bdd-ed22dd6d4141",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4/opp maps/dovre.map26 --seed 533464794 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 427
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 427
+  },
+  "rounds_server": 427,
+  "rounds_local": 427
+ },
+ "plain_max_exec_us": 1251,
+ "dl": [
+  [
+   1,
+   1,
+   "b0@1",
+   328942281,
+   [
+    5,
+    1
+   ],
+   "chain.plan",
+   "ring",
+   "barrier"
+  ],
+  [
+   47,
+   47,
+   "c",
+   1,
+   [
+    4,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   109,
+   109,
+   "c",
+   1,
+   [
+    5,
+    4
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   295,
+   295,
+   "b3@4",
+   595501702,
+   [
+    6,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   404,
+   404,
+   "c",
+   1,
+   [
+    9,
+    2
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ]
+ ],
+ "dl_counts": {
+  "chain.plan/ring/barrier": 1,
+  "line.duel/in_vision.clocked/alert": 3,
+  "line.duel/in_vision.clocked/duel_spike": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4/opp maps/dovre.map26 --seed 533464794 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/5ac96ed7-be41-4577-9bdd-ed22dd6d4141_game_4/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 427
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 427
+  },
+  "rounds_server": 427,
+  "rounds_local": 427
+ },
+ "diag_max_exec_us": 1952,
+ "sec": 18.9
+}

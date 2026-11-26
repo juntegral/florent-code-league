@@ -1,0 +1,78 @@
+{
+ "gid": "485eb6d3-2c7b-45b4-9d34-a96490925062_game_6",
+ "arm": "fold",
+ "team": "Torsko",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 1157097215,
+ "match": "485eb6d3-2c7b-45b4-9d34-a96490925062",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/fold /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/485eb6d3-2c7b-45b4-9d34-a96490925062_game_6/opp maps/tjorn.map26 --seed 1157097215 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/485eb6d3-2c7b-45b4-9d34-a96490925062_game_6/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "plain_max_exec_us": 1546,
+ "dl": [
+  [
+   22,
+   22,
+   "c",
+   1,
+   [
+    3,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_start"
+  ],
+  [
+   64,
+   64,
+   "c",
+   1,
+   [
+    3,
+    13
+   ],
+   "strike",
+   "fold",
+   "fold_end"
+  ]
+ ],
+ "dl_counts": {
+  "strike/fold/fold_start": 1,
+  "strike/fold/fold_end": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/fold_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/485eb6d3-2c7b-45b4-9d34-a96490925062_game_6/opp maps/tjorn.map26 --seed 1157097215 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/485eb6d3-2c7b-45b4-9d34-a96490925062_game_6/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "rounds_server": 1000,
+  "rounds_local": 1000
+ },
+ "diag_max_exec_us": 1026,
+ "sec": 38.7
+}

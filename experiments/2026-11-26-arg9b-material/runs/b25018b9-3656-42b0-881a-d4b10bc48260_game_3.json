@@ -1,0 +1,117 @@
+{
+ "gid": "b25018b9-3656-42b0-881a-d4b10bc48260_game_3",
+ "arm": "ring",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "A",
+ "seed": 1293886728,
+ "match": "b25018b9-3656-42b0-881a-d4b10bc48260",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/ring /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_3/opp maps/fano.map26 --seed 1293886728 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_3/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 270
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 270
+  },
+  "rounds_server": 270,
+  "rounds_local": 270
+ },
+ "plain_max_exec_us": 673,
+ "dl": [
+  [
+   10,
+   10,
+   "c",
+   1,
+   [
+    5,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   16,
+   16,
+   "b1@2",
+   309443524,
+   [
+    6,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   20,
+   20,
+   "c",
+   1,
+   [
+    5,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   71,
+   71,
+   "c",
+   1,
+   [
+    6,
+    5
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   80,
+   80,
+   "b0@1",
+   512947179,
+   [
+    6,
+    6
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 3,
+  "line.duel/in_vision.clocked/duel_spike": 2
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/up/ring_log /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_3/opp maps/fano.map26 --seed 1293886728 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/b25018b9-3656-42b0-881a-d4b10bc48260_game_3/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 270
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 270
+  },
+  "rounds_server": 270,
+  "rounds_local": 270
+ },
+ "diag_max_exec_us": 714,
+ "sec": 8.6
+}

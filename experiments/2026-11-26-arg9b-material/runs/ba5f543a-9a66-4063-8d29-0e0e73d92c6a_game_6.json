@@ -1,0 +1,78 @@
+{
+ "gid": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6",
+ "arm": "relay",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 1632066149,
+ "match": "ba5f543a-9a66-4063-8d29-0e0e73d92c6a",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6/opp maps/tjorn.map26 --seed 1632066149 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 206
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 206
+  },
+  "rounds_server": 206,
+  "rounds_local": 206
+ },
+ "plain_max_exec_us": 1028,
+ "dl": [
+  [
+   10,
+   10,
+   "c",
+   1,
+   [
+    6,
+    13
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   16,
+   16,
+   "b0@1",
+   470228697,
+   [
+    5,
+    14
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 1,
+  "line.duel/in_vision.clocked/duel_spike": 1
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6/opp maps/tjorn.map26 --seed 1632066149 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/ba5f543a-9a66-4063-8d29-0e0e73d92c6a_game_6/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 206
+  },
+  "local": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 206
+  },
+  "rounds_server": 206,
+  "rounds_local": 206
+ },
+ "diag_max_exec_us": 1326,
+ "sec": 12.2
+}

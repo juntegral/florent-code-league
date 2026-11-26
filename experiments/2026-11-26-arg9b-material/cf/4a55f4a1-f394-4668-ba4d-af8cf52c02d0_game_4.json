@@ -1,0 +1,53 @@
+{
+ "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4",
+ "arm": "relay",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 67042309,
+ "cmd_record": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base maps/dovre.map26 --seed 67042309 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/cf_rec.replay26",
+ "r_div_raw": 143,
+ "rounds_rec": 372,
+ "rounds_arm": 1000,
+ "r_div": 143,
+ "r_div_kinds": [
+  "ents",
+  "team"
+ ],
+ "r_div_diff": [
+  "B.titanium 681 != 673",
+  "B.buildings 40 != 41"
+ ],
+ "r_div_slots": {},
+ "cmd_react": "PUPPET_REACT_FROM=142 /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/opp_react /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/base maps/dovre.map26 --seed 67042309 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_4/cf_base.replay26",
+ "react_vs_record_first_diff": 149,
+ "rounds_cf": 1000,
+ "diffs": [
+  {
+   "unit_id": 840254634,
+   "born": [
+    2,
+    "builder_bot",
+    26,
+    26
+   ],
+   "base_cf": [
+    [
+     "build",
+     "conveyor",
+     15,
+     20,
+     5
+    ]
+   ],
+   "arm": [
+    [
+     "move",
+     16,
+     21
+    ]
+   ]
+  }
+ ],
+ "sec": 13.1
+}

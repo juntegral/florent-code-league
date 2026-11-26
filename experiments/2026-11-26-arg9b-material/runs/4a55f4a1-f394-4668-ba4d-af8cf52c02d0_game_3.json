@@ -1,0 +1,560 @@
+{
+ "gid": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3",
+ "arm": "relay",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1836071930,
+ "match": "4a55f4a1-f394-4668-ba4d-af8cf52c02d0",
+ "cmd_plain": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay maps/fano.map26 --seed 1836071930 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3/local.replay26",
+ "plain_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 263
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 263
+  },
+  "rounds_server": 263,
+  "rounds_local": 263
+ },
+ "plain_max_exec_us": 1010,
+ "dl": [
+  [
+   33,
+   33,
+   "c",
+   2,
+   [
+    7,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   33,
+   33,
+   "b3@4",
+   291376711,
+   [
+    8,
+    8
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   33,
+   33,
+   "b1@2",
+   564823809,
+   [
+    8,
+    8
+   ],
+   "line.heal",
+   "harvester_hold",
+   "heal"
+  ],
+  [
+   34,
+   34,
+   "b1@2",
+   564823809,
+   [
+    7,
+    7
+   ],
+   "line.heal",
+   "harvester_hold",
+   "keep"
+  ],
+  [
+   45,
+   45,
+   "c",
+   2,
+   [
+    8,
+    10
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   50,
+   50,
+   "b2@3",
+   275279104,
+   [
+    8,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=4"
+  ],
+  [
+   50,
+   50,
+   "b2@3",
+   275279104,
+   [
+    9,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   50,
+   50,
+   "b1@2",
+   564823809,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   50,
+   50,
+   "b1@2",
+   564823809,
+   [
+    8,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=4"
+  ],
+  [
+   50,
+   50,
+   "b1@2",
+   564823809,
+   [
+    9,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   53,
+   53,
+   "c",
+   2,
+   [
+    13,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   58,
+   58,
+   "b2@3",
+   275279104,
+   [
+    14,
+    7
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   58,
+   58,
+   "b1@2",
+   564823809,
+   [
+    14,
+    7
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   62,
+   62,
+   "b2@3",
+   275279104,
+   [
+    12,
+    9
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "duel_spike"
+  ],
+  [
+   69,
+   69,
+   "c",
+   2,
+   [
+    10,
+    7
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   70,
+   70,
+   "b2@3",
+   275279104,
+   [
+    10,
+    7
+   ],
+   "line.duel",
+   "guard",
+   "keep"
+  ],
+  [
+   74,
+   74,
+   "b2@3",
+   275279104,
+   [
+    11,
+    5
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   74,
+   74,
+   "b1@2",
+   564823809,
+   [
+    11,
+    5
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   75,
+   75,
+   "c",
+   2,
+   [
+    13,
+    9
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   75,
+   75,
+   "b1@2",
+   564823809,
+   [
+    8,
+    8
+   ],
+   "line",
+   "relay",
+   "k=4,tiles=8,9;9,9;9,10;9,11"
+  ],
+  [
+   76,
+   76,
+   "b2@3",
+   275279104,
+   [
+    11,
+    5
+   ],
+   "line",
+   "relay",
+   "k=3,tiles=11,6;11,7;11,8"
+  ],
+  [
+   79,
+   79,
+   "b1@2",
+   564823809,
+   [
+    11,
+    5
+   ],
+   "line",
+   "relay",
+   "k=1,tiles=11,6"
+  ],
+  [
+   81,
+   81,
+   "b2@3",
+   275279104,
+   [
+    8,
+    8
+   ],
+   "line",
+   "relay",
+   "k=3,tiles=8,9;9,10;9,11"
+  ],
+  [
+   81,
+   81,
+   "b1@2",
+   564823809,
+   [
+    9,
+    8
+   ],
+   "line",
+   "relay",
+   "k=2,tiles=9,10;9,11"
+  ],
+  [
+   83,
+   83,
+   "c",
+   2,
+   [
+    10,
+    8
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   83,
+   83,
+   "b1@2",
+   564823809,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay",
+   "k=1,tiles=8,11"
+  ],
+  [
+   107,
+   107,
+   "c",
+   2,
+   [
+    6,
+    12
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   115,
+   115,
+   "c",
+   2,
+   [
+    7,
+    13
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   120,
+   120,
+   "b2@3",
+   275279104,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   120,
+   120,
+   "b2@3",
+   275279104,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay",
+   "k=3,tiles=8,12;8,13;8,14"
+  ],
+  [
+   120,
+   120,
+   "b0@90",
+   677355353,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=3"
+  ],
+  [
+   120,
+   120,
+   "b0@90",
+   677355353,
+   [
+    7,
+    14
+   ],
+   "line",
+   "relay",
+   "k=3,tiles=8,12;8,13;8,14"
+  ],
+  [
+   142,
+   142,
+   "b0@90",
+   677355353,
+   [
+    9,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   142,
+   142,
+   "b0@90",
+   677355353,
+   [
+    11,
+    5
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=1"
+  ],
+  [
+   156,
+   156,
+   "c",
+   2,
+   [
+    12,
+    9
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   173,
+   173,
+   "c",
+   2,
+   [
+    7,
+    9
+   ],
+   "line.duel",
+   "in_vision.clocked",
+   "alert"
+  ],
+  [
+   178,
+   178,
+   "b3@147",
+   468773655,
+   [
+    8,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=2"
+  ],
+  [
+   178,
+   178,
+   "b3@147",
+   468773655,
+   [
+    9,
+    8
+   ],
+   "line",
+   "relay_hold",
+   "reopen_held,k=2"
+  ]
+ ],
+ "dl_counts": {
+  "line.duel/in_vision.clocked/alert": 10,
+  "line.heal/harvester_hold/heal": 2,
+  "line.heal/harvester_hold/keep": 1,
+  "line/relay_hold/reopen_held,k=4": 2,
+  "line/relay_hold/reopen_held,k=3": 8,
+  "line/relay_hold/reopen_held,k=1": 3,
+  "line.duel/in_vision.clocked/duel_spike": 1,
+  "line.duel/guard/keep": 1,
+  "line/relay/k=4,tiles=8,9;9,9;9,10;9,11": 1,
+  "line/relay/k=3,tiles=11,6;11,7;11,8": 1,
+  "line/relay/k=1,tiles=11,6": 1,
+  "line/relay/k=3,tiles=8,9;9,10;9,11": 1,
+  "line/relay/k=2,tiles=9,10;9,11": 1,
+  "line/relay/k=1,tiles=8,11": 1,
+  "line/relay/k=3,tiles=8,12;8,13;8,14": 2,
+  "line/relay_hold/reopen_held,k=2": 2
+ },
+ "cmd_diag": "/home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3/opp /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/up10/relay_report maps/fano.map26 --seed 1836071930 --tle 10 --json --replay /tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3fea/scratchpad/arg9bmat/4a55f4a1-f394-4668-ba4d-af8cf52c02d0_game_3/diag.replay26",
+ "diag_fidelity": {
+  "first_divergence": null,
+  "diff": [],
+  "server": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 263
+  },
+  "local": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 263
+  },
+  "rounds_server": 263,
+  "rounds_local": 263
+ },
+ "diag_max_exec_us": 935,
+ "sec": 8.8
+}
