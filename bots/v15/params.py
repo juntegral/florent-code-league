@@ -64,7 +64,7 @@ CFG_LAYOUT = (
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep")),
-    ("claim", ("first", "contest", "assign")),
+    ("claim", ("first", "contest", "ghost", "assign")),
     ("posture", ("split", "near_d")),
 )
 
