@@ -1,0 +1,134 @@
+# P41-P44 (rules/probes/probes.json): rules/probes/bots/mine_q vs itself on rules/probes/maps/los16x12.map26, seed 1, MQ_PART=enemy/destroy/gun/spawn. 2026-11-26, local fcode 2.6.0. P20 rerun for R-MIN-03 at the end.
+# 1) the register check
+$ python3 -I -B rules/run_probes.py -j 2 P20 P41 P42 P43 P44
+fcode: fcode, version 2.6.0
+PASS P20 [R-MIN-01 R-MIN-02 R-MIN-03 R-MIN-04 R-API-01]  (9 expectations)
+PASS P41 [R-MIN-07 R-MIN-08 R-MIN-01 R-MIN-06]  (29 expectations)
+PASS P42 [R-MIN-09 R-DES-01]  (10 expectations)
+PASS P43 [R-MIN-10 R-GUN-01]  (6 expectations)
+PASS P44 [R-MIN-11 R-MIN-05]  (9 expectations)
+games: 5  pass: 5  fail: 0
+
+# MQ lines, MQ_PART=enemy
+$ MQ_PART=enemy .venv/bin/fcode run rules/probes/bots/mine_q rules/probes/bots/mine_q rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+MQ r=0 A core spawned id 906681840 at (3,3) scale=120.0 Ti=470
+MQ r=0 B core spawned id 185254775 at (12,3) scale=120.0 Ti=470
+MQ r=1 A builder(3,3) first run id 906681840 hp=40
+MQ r=1 B builder(12,3) first run id 185254775 hp=40
+MQ r=3 A builder(3,3) built mine id 370780532 at (6,3) from Position(x=5, y=3): scale 120.0->121.0 Ti 470->463
+MQ r=5 A builder(3,3) built mine id 82106500 at (6,4) from Position(x=5, y=4): scale 121.0->122.0 Ti 473->466
+MQ r=7 A builder(3,3) built mine id 153334590 at (6,5) from Position(x=5, y=5): scale 122.0->123.0 Ti 466->459
+MQ r=9 A builder(3,3) built mine id 439589518 at (6,6) from Position(x=5, y=6): scale 123.0->124.0 Ti 469->462
+MQ r=11 A builder(3,3) built mine id 35615129 at (6,7) from Position(x=5, y=7): scale 124.0->125.0 Ti 462->455
+MQ r=13 A builder(3,3) built mine id 298345439 at (6,8) from Position(x=5, y=8): scale 125.0->126.0 Ti 465->458
+MQ r=17 A builder(3,3) own view (6,3)=bld[mine A hp5] bot[-] (6,4)=bld[mine A hp5] bot[-] (6,5)=bld[mine A hp5] bot[-] (6,6)=bld[mine A hp5] bot[-] (6,7)=bld[mine A hp5] bot[-] (6,8)=bld[mine A hp5] bot[-]
+MQ r=49 B builder(12,3) at (7,3) hp=40 cooldowns move=1 act=0
+MQ r=50 B builder(12,3) T(6,3) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=50 B builder(12,3) control (8,3) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=50 B builder(12,3) build_spike((6,3)) -> GameError(Cannot build spike); Ti 590->590 scale 120.0->120.0 | B-view after is_tile_empty=True bid=None passable=True | (6,3)=bld[-] bot[-]
+MQ r=51 B builder(12,3) at (7,4) hp=40 cooldowns move=1 act=0
+MQ r=52 B builder(12,3) T(6,4) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=52 B builder(12,3) control (8,4) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=52 B builder(12,3) build_barrier((6,4)) -> GameError(Cannot build barrier); Ti 600->600 scale 120.0->120.0 | B-view after is_tile_empty=True bid=None passable=True | (6,4)=bld[-] bot[-]
+MQ r=53 B builder(12,3) at (7,5) hp=40 cooldowns move=1 act=0
+MQ r=54 B builder(12,3) T(6,5) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=54 B builder(12,3) control (8,5) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=54 B builder(12,3) build_mine((6,5)) -> GameError(Cannot build mine); Ti 600->600 scale 120.0->120.0 | B-view after is_tile_empty=True bid=None passable=True | (6,5)=bld[-] bot[-]
+MQ r=55 B builder(12,3) at (7,6) hp=40 cooldowns move=1 act=0
+MQ r=56 B builder(12,3) T(6,6) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=56 B builder(12,3) control (8,6) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=56 B builder(12,3) build_conveyor((6,6)) -> GameError(Cannot build conveyor); Ti 610->610 scale 120.0->120.0 | B-view after is_tile_empty=True bid=None passable=True | (6,6)=bld[-] bot[-]
+MQ r=57 B builder(12,3) at (7,7) hp=40 cooldowns move=1 act=0
+MQ r=58 B builder(12,3) T(6,7) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=58 B builder(12,3) control (8,7) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=58 B builder(12,3) build_gunner((6,7)) -> GameError(Cannot build gunner); Ti 610->610 scale 120.0->120.0 | B-view after is_tile_empty=True bid=None passable=True | (6,7)=bld[-] bot[-]
+MQ r=59 B builder(12,3) at (7,8) hp=40 cooldowns move=1 act=0
+MQ r=60 B builder(12,3) T(6,8) B-view: is_tile_empty=True bid=None passable=True | can_conveyor=False can_splitter=False can_barrier=False can_mine=False can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True
+MQ r=60 B builder(12,3) control (8,8) empty tile, B-view: is_tile_empty=True bid=None passable=True | can_conveyor=True can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False
+MQ r=60 B builder(12,3) walking WEST onto (6,8): can_move=True
+MQ r=61 A builder(3,3) own view (6,3)=bld[mine A hp5] bot[-] (6,4)=bld[mine A hp5] bot[-] (6,5)=bld[mine A hp5] bot[-] (6,6)=bld[mine A hp5] bot[-] (6,7)=bld[mine A hp5] bot[-] (6,8)=bld[-] bot[-]
+MQ r=80 A core resign at r80
+{"replay": "/tmp/claude-0/mq_enemy.replay26", "winner": "B", "turns": 81, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 628, "a_titanium_collected": 0, "b_titanium": 670, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 5, "b_units": 0, "b_buildings": 1}
+
+# MQ lines, MQ_PART=destroy
+$ MQ_PART=destroy .venv/bin/fcode run rules/probes/bots/mine_q rules/probes/bots/mine_q rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+MQ r=0 A core spawned id 906681840 at (3,3) scale=120.0 Ti=470
+MQ r=1 A builder(3,3) first run id 906681840 hp=40
+MQ r=1 A builder(3,3) built mine (3,4): Ti=463 scale=121.0 can_act=False
+MQ r=2 A builder(3,3) stage 1 before: (3,4)=bld[mine A hp5] bot[-] can_act=True cooldown=0 Ti=463 scale=121.0 can_destroy=True
+MQ r=2 A builder(3,3) destroy(3,4) -> ok None; (3,4)=bld[-] bot[-] can_act=True cooldown=0 Ti 463->463 scale 121.0->120.0
+MQ r=2 A builder(3,3) same round: can_build_barrier=True
+MQ r=2 A builder(3,3) build_barrier(3,4) -> ok 370780532; (3,4)=bld[barrier A hp30] bot[-] can_act=False cooldown=1 Ti 463->460 scale 120.0->121.0
+MQ r=3 A builder(3,3) built mine (4,3): Ti=453 scale=122.0 can_act=False
+MQ r=4 A builder(3,3) stage 3 before: (4,3)=bld[mine A hp5] bot[-] can_act=True cooldown=0 Ti=463 scale=122.0 can_destroy=True
+MQ r=4 A builder(3,3) destroy(4,3) -> ok None; (4,3)=bld[-] bot[-] can_act=True cooldown=0 Ti 463->463 scale 122.0->121.0
+MQ r=4 A builder(3,3) same round: can_build_mine=True
+MQ r=4 A builder(3,3) build_mine(4,3) -> ok 153334590; (4,3)=bld[mine A hp5] bot[-] can_act=False cooldown=1 Ti 463->456 scale 121.0->122.0
+MQ r=5 A builder(3,3) next round: (3,4) (3,4)=bld[barrier A hp30] bot[-] | (4,3) (4,3)=bld[mine A hp5] bot[-]
+MQ r=9 A core resign at r9
+{"replay": "/tmp/claude-0/mq_destroy.replay26", "winner": "B", "turns": 10, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 466, "a_titanium_collected": 0, "b_titanium": 520, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 2, "b_units": 0, "b_buildings": 1}
+
+# MQ lines, MQ_PART=gun
+$ MQ_PART=gun .venv/bin/fcode run rules/probes/bots/mine_q rules/probes/bots/mine_q rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+MQ r=0 A core spawned id 906681840 at (3,3) scale=120.0 Ti=470
+MQ r=0 B core spawned id 185254775 at (12,3) scale=120.0 Ti=470
+MQ r=1 A builder(3,3) first run id 906681840 hp=40
+MQ r=1 A builder(3,3) built harvester id 370780532 at (3,2) from Position(x=3, y=3): scale 120.0->125.0 Ti 470->446
+MQ r=1 B builder(12,3) first run id 185254775 hp=40
+MQ r=5 A builder(3,3) built harvester id 153334590 at (3,1) from Position(x=4, y=1): scale 125.0->130.0 Ti 456->431
+MQ r=9 B builder(12,3) built barrier id 298345439 at (4,4) from Position(x=5, y=4): scale 120.0->121.0 Ti 490->487
+MQ r=11 A builder(3,3) built gunner id 973993395 at (1,4) from Position(x=2, y=4): scale 130.0->150.0 Ti 441->415
+MQ r=12 A gunner ammo=100 can_act=True target=(2,4) can_fire (2,4):True (3,4):False (4,4):False | (2,4)=bld[-] bot[A hp40] | (3,4)=bld[-] bot[-] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=16 A gunner ammo=140 can_act=True target=(3,4) can_fire (2,4):False (3,4):True (4,4):False | (2,4)=bld[-] bot[-] | (3,4)=bld[-] bot[A hp40] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=17 A gunner ammo=140 can_act=True target=(4,4) can_fire (2,4):False (3,4):False (4,4):True | (2,4)=bld[-] bot[-] | (3,4)=bld[-] bot[-] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=18 A builder(3,3) built mine id 813980798 at (3,4) from Position(x=3, y=5): scale 150.0->151.0 Ti 435->426
+MQ r=18 A gunner ammo=180 can_act=True target=(3,4) can_fire (2,4):False (3,4):True (4,4):False | (2,4)=bld[-] bot[-] | (3,4)=bld[mine A hp5] bot[-] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=18 A gunner fire((4,4)) with the own mine on (3,4) -> GameError(Cannot fire); ammo 180->180 | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=19 A gunner ammo=180 can_act=True target=(3,4) can_fire (2,4):False (3,4):True (4,4):False | (2,4)=bld[-] bot[-] | (3,4)=bld[mine A hp5] bot[A hp40] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=20 A gunner ammo=180 can_act=True target=(3,4) can_fire (2,4):False (3,4):True (4,4):False | (2,4)=bld[-] bot[-] | (3,4)=bld[mine A hp5] bot[-] | (4,4)=bld[barrier B hp30] bot[-]
+MQ r=40 A core resign at r40
+{"replay": "/tmp/claude-0/mq_gun.replay26", "winner": "B", "turns": 41, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 486, "a_titanium_collected": 0, "b_titanium": 567, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 3, "b_units": 1, "b_buildings": 2}
+
+# MQ lines, MQ_PART=spawn
+$ MQ_PART=spawn .venv/bin/fcode run rules/probes/bots/mine_q rules/probes/bots/mine_q rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+MQ r=0 A core spawned id 906681840 at (3,3) scale=120.0 Ti=470
+MQ r=1 A builder(3,3) first run id 906681840 hp=40
+MQ r=1 A builder(3,3) built mine on ring tile (2,3), Ti=463
+MQ r=2 A core own mine tile (2,3): (2,3)=bld[mine A hp5] bot[-] | is_tile_empty=False bid=185254775 passable=True can_spawn=True Ti=463 units=2
+MQ r=2 A core spawn_builder((2,3)) -> ok 370780532 | (2,3)=bld[mine A hp5] bot[A hp40] | Ti 463->427 units 2->3 scale=141.0
+MQ r=2 A builder(3,3) sees (2,3)=bld[mine A hp5] bot[A hp40]
+MQ r=3 A builder(2,3) first run id 370780532 hp=40
+MQ r=3 A builder(2,3) pos=(2,3) hp=40 sees (2,3)=bld[mine A hp5] bot[A hp40]
+MQ r=5 A core after spawn: (2,3)=bld[mine A hp5] bot[A hp40] units=3
+MQ r=8 A builder(3,3) sees (2,3)=bld[mine A hp5] bot[A hp40]
+MQ r=8 A builder(2,3) pos=(2,3) hp=40 sees (2,3)=bld[mine A hp5] bot[A hp40]
+MQ r=9 A core resign at r9
+{"replay": "/tmp/claude-0/mq_spawn.replay26", "winner": "B", "turns": 10, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 447, "a_titanium_collected": 0, "b_titanium": 520, "b_titanium_collected": 0, "a_units": 2, "a_buildings": 1, "b_units": 0, "b_buildings": 1}
+
+# P20 (R-MIN-03: one spike strike removes the 8 mines): bot lines
+$ .venv/bin/fcode run rules/probes/bots/f6_layer rules/probes/bots/f6_prober rules/probes/maps/mine12x8.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>
+R4 PROBER spike-view 5,0:e=True,f=True,b=None 6,0:e=True,f=True,b=None 7,0:e=True,f=True,b=None 5,1:e=True,f=True,b=None 7,1:e=True,f=True,b=None 5,2:e=True,f=True,b=None 6,2:e=True,f=True,b=None 7,2:e=True,f=True,b=None
+{"replay": "/tmp/claude-0/p20.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2907, "a_titanium_collected": 0, "b_titanium": 2940, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 2, "b_buildings": 1}
+# P20 replay events of round 120 (spike strike):
+[120, 'damage', 439589518, 'A', 'mine', 5, 0, -12, -7]
+[120, 'remove', 439589518, 'A', 'mine', 5, 0]
+[120, 'damage', 153334590, 'A', 'mine', 6, 0, -12, -7]
+[120, 'remove', 153334590, 'A', 'mine', 6, 0]
+[120, 'damage', 53080087, 'A', 'mine', 7, 0, -12, -7]
+[120, 'remove', 53080087, 'A', 'mine', 7, 0]
+[120, 'damage', 35615129, 'A', 'mine', 5, 1, -12, -7]
+[120, 'remove', 35615129, 'A', 'mine', 5, 1]
+[120, 'damage', 973993395, 'A', 'mine', 7, 1, -12, -7]
+[120, 'remove', 973993395, 'A', 'mine', 7, 1]
+[120, 'damage', 298345439, 'A', 'mine', 5, 2, -12, -7]
+[120, 'remove', 298345439, 'A', 'mine', 5, 2]
+[120, 'damage', 967916171, 'A', 'mine', 6, 2, -12, -7]
+[120, 'remove', 967916171, 'A', 'mine', 6, 2]
+[120, 'damage', 889640730, 'A', 'mine', 7, 2, -12, -7]
+[120, 'remove', 889640730, 'A', 'mine', 7, 2]
+
+# P41 replay events on the mine tile (6,8), round 60 (the replay holds no build events by B on the five other mine tiles):
+[60, 'remove', 298345439, 'A', 'mine', 6, 8]
+[60, 'damage', 185254775, 'B', 'builder_bot', 6, 8, -40, 0]
+[60, 'remove', 185254775, 'B', 'builder_bot', 6, 8]
+# P41 replay: events of B's build attempts r50-58 (place/build_action by team B): []

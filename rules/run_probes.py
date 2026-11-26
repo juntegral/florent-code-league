@@ -821,6 +821,81 @@ def c_sc_scale(c):
     c.ok(a.get(max(a)) == (120.0, 24, 2), "A ends at 120.0 (only its builder left)")
 
 
+# P41-P44: rules/probes/bots/mine_q/main.py (MQ_PART) on rules/probes/maps/los16x12.map26 (rules/probe-mines-2026-11-26.md).
+
+def _mq_common(c):
+    c.hasnot(r"^MQ .* uncaught ", "no probe unit raised")
+    c.res(winner="B", win_condition="resigned")
+
+
+def c_mq_enemy(c):
+    """P41 (MQ_PART=enemy): an enemy builder next to / onto our hidden mines."""
+    _mq_common(c)
+    c.has(r"^MQ r=17 A builder\(3,3\) own view (\(6,[3-8]\)=bld\[mine A hp5\] bot\[-\] ?){6}$", "six own mines stand on (6,3)..(6,8) before B acts")
+    allf = (r"is_tile_empty=True bid=None passable=True \| can_conveyor=False can_splitter=False can_barrier=False can_mine=False "
+            r"can_spike=False can_launcher=False can_gunner=False can_sentinel=False can_destroy=False can_fire=True$")
+    for y in range(3, 9):
+        c.has(r"^MQ r=\d+ B builder\(12,3\) T\(6,%d\) B-view: %s" % (y, allf),
+              "R-MIN-07: enemy builder next to our mine (6,%d): looks empty and passable, every can_build_* and can_destroy False, can_fire True" % y)
+        c.has(r"^MQ r=\d+ B builder\(12,3\) control \(8,%d\) empty tile, B-view: is_tile_empty=True bid=None passable=True \| can_conveyor=True "
+              r"can_splitter=True can_barrier=True can_mine=True can_spike=True can_launcher=True can_gunner=True can_sentinel=True can_destroy=False can_fire=False$" % y,
+              "control: a really empty neighbour tile reads every can_build_* True")
+    for y, what in ((3, "spike"), (4, "barrier"), (5, "mine"), (6, "conveyor"), (7, "gunner")):
+        c.has(r"^MQ r=\d+ B builder\(12,3\) build_%s\(\(6,%d\)\) -> GameError\(Cannot build %s\); Ti (\d+)->\1 scale 120\.0->120\.0 \| B-view after "
+              r"is_tile_empty=True bid=None passable=True \| \(6,%d\)=bld\[-\] bot\[-\]$" % (what, y, what, y),
+              "R-MIN-07: build_%s on our mine tile raises GameError, no Ti spent, no scale change" % what)
+    own = c.g.lines(r"^MQ r=\d+ A builder\(3,3\) own view ")
+    c.ok(len(own) == 2 and "(6,8)=bld[-] bot[-]" in own[-1] and own[-1].count("mine A hp5") == 5,
+         "R-MIN-07: A sees only two own-view changes: six mines, then five (all five untouched by B's builds; got %d lines)" % len(own))
+    c.has(r"^MQ r=\d+ B builder\(12,3\) at \(7,3\) hp=40 ", "B walked along x=7 (orthogonally next to (6,y), diagonally next to (6,y+-1))")
+    c.hasnot(r"^MQ r=\d+ B builder\(12,3\) .* hp=(?!40\b)", "R-MIN-08: B's builder keeps hp 40 on every (7,y), next to up to three mines")
+    c.has(r"^MQ r=\d+ B builder\(12,3\) walking WEST onto \(6,8\): can_move=True$", "R-MIN-08: can_move onto the hidden mine tile is True (no tell)")
+    c.hasnot(r"^MQ r=\d+ B builder\(12,3\) move\(WEST\) ->", "R-MIN-08: code after move() onto the mine does not run (turn ends, doc:1286)")
+    ev = [e for e in c.g.events() if e[1] in ("damage", "remove") and (e[5], e[6]) == (6, 8)]
+    c.ok([(e[1], e[4], e[7] if e[1] == "damage" else None) for e in ev] == [("remove", "mine", None), ("damage", "builder_bot", -40), ("remove", "builder_bot", None)],
+         "R-MIN-08 / R-MIN-06: stepping onto the mine: mine removed, builder -40 and removed (got %r)" % ev)
+    others = [e for e in c.g.events() if e[1] in ("damage", "remove") and e[4] in ("mine", "builder_bot") and (e[5], e[6]) != (6, 8)]
+    c.ok(not others, "R-MIN-08: no other mine or builder was hit (got %r)" % others)
+    c.has(r"^MQ r=\d+ A builder\(3,3\) own view .*\(6,3\)=bld\[mine A hp5\] bot\[-\] \(6,4\)=bld\[mine A hp5\] bot\[-\] \(6,5\)=bld\[mine A hp5\] bot\[-\] "
+          r"\(6,6\)=bld\[mine A hp5\] bot\[-\] \(6,7\)=bld\[mine A hp5\] bot\[-\] \(6,8\)=bld\[-\] bot\[-\]$", "A sees the stepped-on mine gone, the five others standing")
+
+
+def c_mq_destroy(c):
+    """P42 (MQ_PART=destroy): destroy our own mine and build on the tile in the same round."""
+    _mq_common(c)
+    c.has(r"^MQ r=2 A builder\(3,3\) stage 1 before: \(3,4\)=bld\[mine A hp5\] bot\[-\] can_act=True cooldown=0 Ti=(\d+) scale=121\.0 can_destroy=True$", "own mine on (3,4), can_act True")
+    c.has(r"^MQ r=2 A builder\(3,3\) destroy\(3,4\) -> ok None; \(3,4\)=bld\[-\] bot\[-\] can_act=True cooldown=0 Ti (\d+)->\1 scale 121\.0->120\.0$",
+          "R-DES-01: destroy of an own mine: gone at once, can_act still True, cooldown 0, no Ti, scale -1")
+    c.has(r"^MQ r=2 A builder\(3,3\) same round: can_build_barrier=True$", "R-DES-01: can_build_barrier True on the freed tile, same round")
+    c.has(r"^MQ r=2 A builder\(3,3\) build_barrier\(3,4\) -> ok \d+; \(3,4\)=bld\[barrier A hp30\] bot\[-\] can_act=False cooldown=1 Ti (\d+)->(\d+) scale 120\.0->121\.0$",
+          "R-DES-01: build_barrier on the freed tile, same round, works")
+    c.has(r"^MQ r=4 A builder\(3,3\) destroy\(4,3\) -> ok None; \(4,3\)=bld\[-\] bot\[-\] can_act=True cooldown=0 Ti (\d+)->\1 scale 122\.0->121\.0$", "second mine: same")
+    c.has(r"^MQ r=4 A builder\(3,3\) build_mine\(4,3\) -> ok \d+; \(4,3\)=bld\[mine A hp5\] bot\[-\] can_act=False cooldown=1 ", "R-DES-01: a new mine on the same tile, same round")
+    c.has(r"^MQ r=5 A builder\(3,3\) next round: \(3,4\) \(3,4\)=bld\[barrier A hp30\] bot\[-\] \| \(4,3\) \(4,3\)=bld\[mine A hp5\] bot\[-\]$", "both rebuilt buildings stand next round")
+
+
+def c_mq_gun(c):
+    """P43 (MQ_PART=gun): our own mine on a Gunner's line."""
+    _mq_common(c)
+    c.has(r"^MQ r=17 A gunner ammo=\d+ can_act=True target=\(4,4\) can_fire \(2,4\):False \(3,4\):False \(4,4\):True \| \(2,4\)=bld\[-\] bot\[-\] \| \(3,4\)=bld\[-\] bot\[-\] \| "
+          r"\(4,4\)=bld\[barrier B hp30\] bot\[-\]$", "control: no mine on the line, the target is the enemy barrier (4,4)")
+    c.has(r"^MQ r=18 A gunner ammo=\d+ can_act=True target=\(3,4\) can_fire \(2,4\):False \(3,4\):True \(4,4\):False \| \(2,4\)=bld\[-\] bot\[-\] \| "
+          r"\(3,4\)=bld\[mine A hp5\] bot\[-\] \| \(4,4\)=bld\[barrier B hp30\] bot\[-\]$", "R-MIN-10: with our own mine on (3,4) the target is the mine, can_fire (4,4) False")
+    c.has(r"^MQ r=18 A gunner fire\(\(4,4\)\) with the own mine on \(3,4\) -> GameError\(Cannot fire\); ammo (\d+)->\1 \| \(4,4\)=bld\[barrier B hp30\] bot\[-\]$",
+          "R-MIN-10: fire((4,4)) behind our own mine raises GameError, no ammo spent, the barrier keeps 30")
+
+
+def c_mq_spawn(c):
+    """P44 (MQ_PART=spawn): our core spawns a builder onto a ring tile holding our own mine."""
+    _mq_common(c)
+    c.has(r"^MQ r=1 A builder\(3,3\) built mine on ring tile \(2,3\)", "mine on the ring tile (2,3)")
+    c.has(r"^MQ r=2 A core own mine tile \(2,3\): \(2,3\)=bld\[mine A hp5\] bot\[-\] \| is_tile_empty=False bid=\d+ passable=True can_spawn=True ", "R-MIN-11: can_spawn True on our own mine tile")
+    c.has(r"^MQ r=2 A core spawn_builder\(\(2,3\)\) -> ok \d+ \| \(2,3\)=bld\[mine A hp5\] bot\[A hp40\] \| Ti \d+->\d+ units 2->3 ", "R-MIN-11: spawn_builder onto our mine works, the bot stands there at 40 hp, the mine stays")
+    c.has(r"^MQ r=5 A core after spawn: \(2,3\)=bld\[mine A hp5\] bot\[A hp40\] units=3$", "R-MIN-11: next round bot and mine still there, units 3")
+    c.has(r"^MQ r=8 A builder\(2,3\) pos=\(2,3\) hp=40 sees \(2,3\)=bld\[mine A hp5\] bot\[A hp40\]$", "R-MIN-11: the spawned builder lives on, hp 40, mine untouched")
+    c.ok(not [e for e in c.g.events() if e[1] in ("damage",)], "R-MIN-11: no damage event in the game")
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:
