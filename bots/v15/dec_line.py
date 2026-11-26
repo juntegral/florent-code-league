@@ -998,7 +998,11 @@ def relay_claims(b, ct, r):
 def _ev(b, what, r, h, rest):
     """"act": one bookkeeping event of my act, printed by Builder.commit_step as `DL commit relay ...` (debug.log only)."""
     if b.logon:
-        b.r3_evq.append("DL commit relay %s r%d b%s %s %s" % (what, r, b.num, _xy(b.W, h), rest))
+        try:
+            uid = b.ct.get_id()
+        except Exception:
+            uid = -1
+        b.r3_evq.append("DL commit relay %s r%d b%s@%d u%d %s %s" % (what, r, b.num, b.start_round, uid, _xy(b.W, h), rest))
 
 
 def core_claim_msg(stamp, r):
