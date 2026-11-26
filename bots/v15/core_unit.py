@@ -90,8 +90,7 @@ class CoreUnit:
         self.raid_cfg = bool(cfg["raid"]["dry"])
         self.raid_num = None      # the raider's worker number
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
-        self.raid_block = False   # the raider died: no raider again until a closed ore reopens (13.2 O2)
-        self.raid_block_at = 0
+        self.raid_block = False   # the raider died: no raider again (13.2 O2; the unblock by a reopened closed ore went with chain.avoid)
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -485,9 +484,6 @@ class CoreUnit:
                 print("V3CLOG r=%d raid died n=%d" % (r, self.raid_num), file=sys.stderr)
             self.raid_num = None
             self.raid_block = True
-            self.raid_block_at = self.stats.get("av_reopened", 0)
-        if self.raid_block and self.stats.get("av_reopened", 0) > self.raid_block_at:
-            self.raid_block = False     # new information: a closed ore reopened
         if why is not None:
             if self.raid_num is not None:
                 k = "raid_released_" + why
