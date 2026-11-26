@@ -33,7 +33,7 @@ class TurretState:
         self.hold = None          # turret.hold (gunner): {"id", "et", "hps", "stop", "stop_hp"}
 
 
-def spike_turn(ct, st, cfg):
+def spike_turn(ct, st):
     me = ct.get_team()
     if st.tiles is None:
         st.tiles = ct.get_attackable_tiles()
@@ -41,13 +41,6 @@ def spike_turn(ct, st, cfg):
         if enemy_at(ct, p, me) is not None and ct.can_fire(p):
             ct.fire(p)
             return
-    if cfg["spike"]["home_clear"]:
-        # a strike costs no ammo (doc:1119) and removes the enemy mines on all 8 tiles (R-MIN-03), which the spike
-        # cannot see (R-MIN-04, R-MIN-01): strike anyway, my own units are never hit
-        for p in st.tiles:
-            if ct.can_fire(p):
-                ct.fire(p)
-                return
 
 
 def gunner_turn(ct, st, cfg=None):
@@ -135,7 +128,7 @@ def sentinel_turn(ct, st, cfg):
 def turret_turn(ct, st, cfg):
     et = ct.get_entity_type()
     if et == EntityType.SPIKE:
-        spike_turn(ct, st, cfg)
+        spike_turn(ct, st)
     elif et == EntityType.GUNNER:
         gunner_turn(ct, st, cfg)
     elif et == EntityType.SENTINEL:

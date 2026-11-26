@@ -13,9 +13,11 @@ it only through the owner's question functions or a declared store slot). `_g(ow
 the v15 module the architecture's tables (3.3, 4.3, 12 F2) assign. tools/params_lint.py lists who reads each key today
 (report only; it becomes the owner-rule check in step 3).
 
-The values are SHIP3's (v13's upload entry = v14 main_base.py): entries.SHIP3 = {}. as_cfg(*sets) gives the nested dict
-that bots/v14 config.merged(entries.plus(...)) gives for the same entry (experiments/2026-11-22-v15-step12/params_eq.py
-checks every entry of bots/v14). The history of how SHIP3 was layered (DEFAULT all off, then V4D, BASE, SHIP, SHIP2,
+The values are the base's (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md, docs/build-r1clean-2026-11-26.md): v20's
+settings with the decision log off, entries.BASE26 + entries.MARK = v20's play. They are SHIP3's values (v13's upload entry =
+v14 main_base.py) except the four that v20 changed and that are baked in now (their keys are gone, the notes sit at the
+place of each key): rng.seed = spawn, rng.yield = tile, line.hold = chain, line.duel.in_vision = clocked. as_cfg(*sets) gives
+the nested dict of the settings. The history of how SHIP3 was layered (DEFAULT all off, then V4D, BASE, SHIP, SHIP2,
 DUEL3: bots/v14/entries.py) is in each entry's 출처 line."""
 from fcode import Direction, EntityType
 
@@ -24,7 +26,7 @@ from mapmem import K_CONV, K_HARV, K_SPLIT
 DEFAULT, SWITCH, UNDECIDED = "default", "switch", "undecided"
 STATUSES = (DEFAULT, SWITCH, UNDECIDED)
 
-P = {}         # setting name -> SHIP3 value (the keys of the old nested cfg)
+P = {}         # setting name -> the base value (the keys of the nested cfg)
 CONST = {}     # constant name -> value (module-level constants)
 STATUS = {}    # name -> status
 OWNER = {}     # name -> owner module
@@ -34,12 +36,11 @@ _G = [None]    # the current group while this file is read (import time only)
 CFG_LAYOUT = (
     ("bots", ("n_open", "n_max", "respawn", "spawn_gap", "reserve_ti", "cull_idle", "idle_rounds", "eco_n_max",
               "eco_more_from", "eco_n_open")),
-    ("open", ("launcher", "home_spikes")),
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
     ("volt", ("harvesters", "max_chain", "first")),
-    ("mines", ("detect", "clear", "lay_home", "lay_lane")),
+    ("mines", ("detect", "clear")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
                 "reburst_shots", "depart")),
@@ -49,22 +50,19 @@ CFG_LAYOUT = (
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
     ("c3", ("narrow", "age")),
-    ("spike", ("home_clear", "home_r", "reach", "reserve", "guard_rounds", "forward", "forward_min",
-               "forward_per_builder", "forward_gap", "forward_nums")),
     ("eco", ("v4_script_only", "stale", "yield", "conv_first", "stand", "end_tb", "step_off", "generic_keep_ti",
              "generic_start_slack")),
     ("explore", ("grid",)),
     ("cpu", ("soft_us",)),
-    ("rng", ("ties", "seed", "yield")),
+    ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
-    ("home", ("sense", "replace")),
-    ("line", ("heal", "rebuild", "duel.in_vision", "duel.out_vision", "duel.guard", "hold", "relay")),
+    ("home", ("sense",)),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay")),
     ("ring", ("hold", "hold2", "corners")),
-    ("gate", ("reserve", "flow", "reserve2", "recall", "clock", "ahead")),
-    ("salvo", ("first4", "reserve")),
+    ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
-    ("turret", ("verify", "hold")),
-    ("chain", ("avoid", "duel_pay", "ring", "path")),
+    ("turret", ("hold",)),
+    ("chain", ("ring", "path")),
     ("raid", ("dry", "keep")),
     ("claim", ("first", "contest", "assign")),
     ("posture", ("split", "near_d")),
@@ -104,20 +102,17 @@ _g("run")
 #   The identity test fixes it at 0 and 10^9 in both bots (architecture 12 F4).
 #   상태: undecided (work-count budget instead of time is architecture 8 step 6).
 _p("cpu.soft_us", 5000, UNDECIDED)
-# rng.seed — what seeds a builder's tie-break generator (random_step's shuffle, chain_bfs ties): id = its unit id (v14);
-#   spawn = map width, height, its birth tile and birth round (architecture 6; entries.SHIP3D).
-#   왜: the unit id is set by the match seed and by both teams' spawn order (R-CORE-08, P37), so with id the same game
-#   against the same opponent differs from round 1-9 across match seeds (experiments/2026-11-22-rng-test, tests 1-2);
-#   a server pair cannot then show what one switch did. What the builder knows at birth is ours alone until our play
-#   differs. 출처: architecture 1.4, 6, 12 item 5; rng-test report (c_diag_seed). 상태: switch (id in SHIP3, spawn in
-#   SHIP3D; the seeding step's tests: experiments/2026-11-25-v15-step45).
-_p("rng.seed", "id", SWITCH)
-# rng.yield — two of my builders facing each other on a walk: id = the higher unit id waits (v14 builder.py:476);
-#   tile = the one on the higher tile index y * W + x waits (both see both tiles).
-#   왜: the other place a v14 builder reads its own id (rng-test test 2: with only the seed changed, games still differ
-#   at rounds 3-28 across match seeds; with this too they do not). 출처: architecture 6 (가); rng-test c_diag_noyield.
-#   상태: switch (id in SHIP3, tile in SHIP3D).
-_p("rng.yield", "id", SWITCH)
+# rng.seed, rng.yield — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no keys any more).
+#   rng.seed = spawn: a builder's tie-break generator (random_step's shuffle, chain_bfs ties) is seeded from the map width and
+#   height, its birth tile and birth round (builder.Builder.__init__), not from its unit id (v14). rng.yield = tile: of two of
+#   my builders facing each other on a walk, the one on the higher tile index y * W + x waits (builder.walk), not the higher id.
+#   왜: the unit id is set by the match seed and by both teams' spawn order (R-CORE-08, P37), so with id the same game against
+#   the same opponent differs from round 1-9 across match seeds (experiments/2026-11-22-rng-test, tests 1-2); a server pair
+#   cannot then show what one switch did, and the same-game counterfactuals of docs/selection-argument-8.md 14 need the
+#   deterministic seed. What the builder knows at birth is ours alone until our play differs.
+#   출처: architecture 1.4, 6, 12 item 5; rng-test report (c_diag_seed, c_diag_noyield); in every upload since v15 (SHIP3D); no
+#   judgment of the seed itself (docs/verdict-arg9.md:91), baked in as a base of measurement, not as a strategy claim.
+#   상태: default (baked in; the id values were removed).
 # debug.report — V3 summary lines on stderr (CPU, errors, stats) every 100 rounds per unit (botcore.account).
 #   왜: local safety checks (time, exceptions). stderr is not in the replay. 출처: docs/design-v0.md:197, docs/selection-
 #   argument-2.md:302. 상태: default (diagnosis only; off in every upload entry).
@@ -219,21 +214,6 @@ _p("bots.eco_n_open", 4, UNDECIDED)
 #   출처: docs/selection-argument-2.md 5.4, 7 (no card: rule count); local verdict docs/decisions.md 2026-11-21 01:05
 #   (in), server 02:02. 상태: default.
 _p("spawn.safe", True, DEFAULT)
-# home.replace — the spawn target adds the responders pinned by an attacker.
-#   왜: docs/selection-argument-2.md 5.3 (I6 H1 (가) reading, 가설). 출처: same; left out at upload (docs/decisions.md
-#   2026-11-21 01:05: the outcome could not be told, the value rule leans on salvo.reserve's). 상태: switch (off).
-_p("home.replace", False, SWITCH)
-# open.launcher — round 1: a launcher throws builder 0 towards the enemy (stage B opening, WER's order).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 다-5 (v2.0 default off). 출처: docs/strategy-v2.md:306, :344, :442 (a 라-3 axis, not raced).
-#   상태: switch (off; not built further).
-_p("open.launcher", False, SWITCH)
-# open.home_spikes — home spikes built in the opening (stage B).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 라-3 axis 4. 출처: docs/strategy-v2.md:441; docs/strategy-v4.md:71. 상태: switch (off, 0).
-_p("open.home_spikes", 0, SWITCH)
 
 # =====================================================================================================================
 # dec_cull and dec_pulse: idle builders leave; the destroy-and-rebuild pulse (core_unit.control, builder.pulse)
@@ -283,7 +263,7 @@ _p("late.tiebreak_harvesters_at", 990, UNDECIDED)
 
 # =====================================================================================================================
 # dec_claim: which ore each builder goes for and how its chain is laid, core and builder side (dec_claim: the
-# board order, the contested ore, the chain.avoid closures, the assignment, the chain plan, the task pick)
+# board order, the contested ore, the assignment, the chain plan, the task pick)
 # =====================================================================================================================
 _g("dec_claim")
 
@@ -299,17 +279,6 @@ _p("claim.first", False, SWITCH)
 #   왜: I8 H3 (the window before the ore is shut), I7 H4 mirror (가설, stage-1 cards).
 #   출처: docs/selection-argument-7.md 5.3, 7, 13.2 O3; posture.py CLAIM. 상태: switch (off in SHIP3, on in arms A, C).
 _p("claim.contest", False, SWITCH)
-# chain.avoid — the chain plan leaves out the 8 tiles around every enemy spike the builder knows; an ore with no way
-#   round is closed until a builder reports the spike gone.
-#   왜: I8 H2, I6 H6 condition (가설); the count is P9. 출처: docs/selection-argument-5.md 5.1, 7, 13.3; withdrawn at
-#   upload (docs/decisions.md 2026-11-22 07:xx: local economy starvation against healed spike rings).
-#   상태: switch (off; withdrawn: a candidate to remove at the next switch cleanup).
-_p("chain.avoid", False, SWITCH)
-# chain.duel_pay — before stock depart_volt a duel spike is paid only when a harvester stays paid too (O7).
-#   왜: the amended chain.avoid of argument 5 13.3 carries it (own key so it can be read apart).
-#   출처: docs/selection-argument-5.md 13.2 O7, 13.3; withdrawn with chain.avoid (docs/decisions.md 2026-11-22 07:xx).
-#   상태: switch (off; withdrawn).
-_p("chain.duel_pay", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -319,7 +288,7 @@ _p("chain.duel_pay", False, SWITCH)
 #   (early cuts cost more: I6 H4). The prices scale together (R-SCALE-01). The builder turns and the +1% scale per
 #   barrier (docs/florent-docs.md:1704) are not priced by the rule.
 #   출처: docs/hypotheses-2026-11-25.md B1, E4 (top-6 table rank 2); cards I8 H1, H4, H6, I6 H4 (1단계 가설); the
-#   distance-2 answer of R-SPK-04 is the known boundary. 상태: switch (off in SHIP3D; entries.RING, main_ship3d_ring.py).
+#   distance-2 answer of R-SPK-04 is the known boundary. 상태: switch (off in the base; entries.RING20, main_ship3d_ring20.py on the v20 base).
 #   Build fix 2026-11-25 (docs/build-b1e3fix-2026-11-25.md 1): "the first titanium ore" is the team's first titanium plan of
 #   the game, named once by the core (the worker it gives the first titanium ore to; comms.pack_ring_owner, S_NEWNUM bits
 #   26-29) and taken by that builder's first task made under the bit (dec_claim.ring_task_init); decided once per task.
@@ -333,8 +302,10 @@ _p("chain.ring", False, SWITCH)
 #   walk already costs spike reach (Dial, defense.spike_cost) but the chain search did not. The reach weight is the
 #   length budget itself, not a tuned number: a detour within the budget always beats a reach tile.
 #   출처: docs/hypotheses-2026-11-25.md A2 (top-6 table rank 5); card I3 Dial (원문 미확보), I8 H2 (1단계 가설); the
-#   bfs method is bots/v14 builder.plan's chain_bfs call. 상태: default (bfs; risk is a switch until judged).
-_p("chain.path", "bfs", DEFAULT)
+#   bfs method is bots/v14 builder.plan's chain_bfs call.
+#   상태: switch (판정 보류: bfs is the base; risk = A2, "스위치로 둠, 더 필요", docs/verdict-arg8.md:19; the status was
+#   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
+_p("chain.path", "bfs", SWITCH)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
 #   대신하지 않는다"; arm C turns it off (13.2 O11, I7 H4 mirror, G3 (d), 가설).
@@ -375,7 +346,7 @@ _p("rng.ties", True, UNDECIDED)
 # claim.assign — the assignment method: how the core pairs its free workers with the open ores (dec_claim.METHODS).
 #   greedy: v14's rule (ores in board order; an ore within 2 of a claimed one waits; the free worker whose last ore is
 #   nearest). The slot for a Voronoi split or an auction method (architecture 7, 12 F18: such a method first has to
-#   answer the two rules that lean on the order: the adjacent-ore wait and salvo.reserve's running budget).
+#   answer the rule that leans on the order: the adjacent-ore wait).
 #   왜: the decision has a method slot so that a new method is one function in dec_claim (architecture 4.1, 12 item 3).
 #   출처: bots/v14/core_unit.py assign (the greedy rule, as v15 dec_claim.assign_greedy). 상태: default (the only built
 #   method; any other is a switch until judged).
@@ -482,17 +453,15 @@ _p("line.heal", True, DEFAULT)
 #   왜: I6 H6 (가설: the cheapest revival). 출처: docs/selection-argument-homecut.md 5.3, 7; docs/decisions.md
 #   2026-11-20 23:31 (no refutation, weak scene). 상태: default.
 _p("line.rebuild", True, DEFAULT)
-# line.duel.in_vision — the duel rule for enemy spikes in the core's vision that touch my line or ring (dec_line).
-#   off: no duel there (diagnosis only) / v10: homecut 5.2's rule (no n_e limit, no clock, renamed when my spike dies,
-#   a refusal does not end the target) / clocked: line.duel2's rules (n_e = 1, the 14-round spike clock, once per enemy
-#   spike, a refusal ends it for the game).
+# line.duel.in_vision — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): the duel rule for
+#   enemy spikes in the core's vision that touch my line or ring is the clocked rule (line.duel2's: n_e = 1, the 14-round spike
+#   clock, once per enemy spike, a refusal ends it for the game; dec_line.duel, CoreLine). The off value (diagnosis only) and the
+#   v10 value (homecut 5.2's rule) were removed.
 #   왜: I6 "끊는 유닛을 침", H7 (가설); rule count P18 (a healed spike outlasts one spike), P8 (spike vs spike).
-#   출처: v14 line.duel (v10, docs/selection-argument-homecut.md 5.2, 7; bots/v10/entries.py:27, never uploaded alone) and
-#   line.duel2 (docs/selection-argument-3.md 5.4, 7; server verdict docs/decisions.md 2026-11-22 05:xx, SHIP default;
-#   placebo check 16:5x, "효과는 음으로 기움", 가설, as corrected 17:3x: its "off" arm was v10 + guard, architecture
-#   12 F8). Old names: as_cfg maps line.duel / line.duel2 / line.duel3 / ring.corners onto the three duel keys (ALIAS).
-#   상태: switch (clocked in SHIP3; the v14 argument decides off / v10 / clocked).
-_p("line.duel.in_vision", "clocked", SWITCH)
+#   출처: v14 line.duel2 (docs/selection-argument-3.md 5.4, 7; server verdict docs/decisions.md 2026-11-22 05:xx, SHIP default;
+#   placebo check 16:5x, "효과는 음으로 기움", 가설, as corrected 17:3x) and duel3 "올린다" (docs/decisions.md:899). This is
+#   "the base's value kept", not a verdict that the other values are worse: they were never measured on the server.
+#   상태: default (baked in).
 # line.duel.out_vision — enemy spikes out of the core's vision touching a delivering line of mine are reported; the core
 #   names a duel on them (always the clocked rules). off / clocked.
 #   왜: I6 H7 (가설); the counter-spike count of argument 3 P18. 출처: v14 line.duel3 (docs/selection-argument-5.md 5.2,
@@ -515,27 +484,23 @@ _p("ring.hold2", False, SWITCH)
 #   왜: docs/selection-argument-4.md 5.3 (with the trigger of argument 5 5.4). 출처: docs/selection-argument-5.md 5.4, 7
 #   (an add-on, not uploaded). 상태: switch (off).
 _p("ring.corners", False, SWITCH)
-# line.hold — an enemy spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds
-#   it and it reaches a stand tile out of the spike's reach in time, heals the harvester there until the spike or the
-#   harvester is gone (dec_line.hold_sense, hold); a core alert for another tile does not take it away (DL keep).
-#   The numbers are rules, not game results: a spike takes SPIKE_DMG every SPIKE_RELOAD rounds (R-SPK-01) and first
-#   strikes the round after it is built (R-SPK-05); a heal gives HEAL_HP a round for 1 Ti (R-HEAL-01), not over max HP
-#   (R-HEAL-02); a builder moves or acts in a round (R-ACT-01); the spike reach is world_threat's (R-SPK-01). So one
-#   healer holds one spike (16 >= 12 a reload) and the reach check simulates the worst strike phase (hold_in_time).
-#   왜: the harvester beside a 1st-place spike died at +7-9 rounds (45/48) and we healed that tile 5/49 times
-#   (docs/hypotheses-2026-11-25.md 0 item 4, C1); the speed condition holds for one spike (I6 H1 (나), 1단계 가설),
-#   the noticing delay is the open part (I6 H7). 출처: hypotheses C1 (the top-6 table, rank 1); cards I6 H1, H7.
-#   상태: switch (off in SHIP3D; entries.HOLD, main_ship3d_hold.py).
-#   "chain" (C1n, a value of this key; entries.HOLDN, main_ship3d_holdn.py): as True, and a take also needs (a) the
-#   harvester's line to reach my core (world_home.line_to_core) and (b) one of its lines with no tile in the 8
-#   neighbours of a known enemy spike (world_home.line_chains, world_threat spike_reach); the hold is let go as soon
-#   as (a) or (b) fails (dec_line._line_clear, hold_sense, hold).
-#   왜: then only the harvester is struck, and 0.75 Ti a round of heals holds 2.5 a round of delivery (R-HEAL-01,
-#   R-SPK-01, R-HAR-02); with the line cut or in reach the hold keeps a producer whose output does not arrive (the
-#   Birnbaum order: the cut link first, I6 3절). 출처: docs/selection-argument-9.md 8 W3 (124 of the 606 connected
-#   takes lost H with the line alive, experiments/2026-11-25-arg9-review/recount.txt); card I6 3절 Birnbaum.
-#   상태: switch (off in SHIP3D; True stays the C1 build of docs/build-c1b1-2026-11-25.md for comparison).
-_p("line.hold", False, SWITCH)
+# line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
+#   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
+#   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
+#   hold); a core alert for another tile does not take it away (DL keep). A take also needs (a) the harvester's line to reach my
+#   core (world_home.line_to_core) and (b) one of its lines with no tile in the 8 neighbours of a known enemy spike (world_home.
+#   line_chains, world_threat spike_reach); the hold is let go as soon as (a) or (b) fails (dec_line._line_clear). The numbers are
+#   rules: a spike takes SPIKE_DMG every SPIKE_RELOAD rounds (R-SPK-01) and first strikes the round after it is built (R-SPK-05);
+#   a heal gives HEAL_HP a round for 1 Ti (R-HEAL-01), not over max HP (R-HEAL-02); a builder moves or acts in a round (R-ACT-01);
+#   so one healer holds one spike (16 >= 12 a reload) and the reach check simulates the worst strike phase (hold_in_time).
+#   왜: the harvester beside a 1st-place spike died at +7-9 rounds (45/48) and we healed that tile 5/49 times (docs/hypotheses-
+#   2026-11-25.md 0 item 4, C1); with the line cut or in reach the hold keeps a producer whose output does not arrive (the
+#   Birnbaum order: the cut link first, I6 3절); then only the harvester is struck, and 0.75 Ti a round of heals holds 2.5 a round
+#   of delivery (R-HEAL-01, R-SPK-01, R-HAR-02).
+#   출처: docs/selection-argument-9.md 8 W3 (124 of the 606 connected takes lost H with the line alive); docs/verdict-arg9.md:13
+#   (C1n "넣음": local hits 2, two opponents, wrongly-on 0; the harm pair "보지 못함", :111-112); card I6 3절 Birnbaum. The True
+#   value (C1, wrongly on, docs/verdict-arg8.md:17) was removed.
+#   상태: default (baked in; v20's value).
 # line.relay — R3: the builder that saw conveyors of my line die to an enemy spike lays the lost tiles back on the old
 #   path in the old directions once they are free (docs/selection-argument-9.md 14.5, 14.7). False: nothing of R3 runs.
 #   "shadow" (this build, docs/build-r3shadow-2026-11-25.md): everything R3 needs to know and decide, and no action, no
@@ -561,8 +526,7 @@ _p("line.hold", False, SWITCH)
 #   one spike kills several tiles of a chain, and the old path's missing tiles re-laid in the old directions reconnect
 #   86/86 cut-alive pairs (experiments/2026-11-25-r1-counts F6); 80% of truth-clear events were seen whole by one builder
 #   (experiments/2026-11-25-r3-counts 2b). 출처: selection-argument-9 14.5-14.7 (14.7 item 8: the shadow first).
-#   상태: switch (False in SHIP3D; "shadow" in entries.RELAY_SHADOW, main_ship3d_r3shadow.py; True in entries.RELAY,
-#   main_ship3d_relay.py).
+#   상태: switch (False in the base; "shadow" in entries.RELAY_SHADOW; True in entries.RELAY20, main_ship3d_relay20.py).
 _p("line.relay", False, SWITCH)
 
 # =====================================================================================================================
@@ -588,11 +552,11 @@ _p("strike.guns", 6, UNDECIDED)
 _p("strike.depart_volt", 60, UNDECIDED)
 # strike.depart — the departure gate's stock test (dec_strike.DEPART): threshold = the stock (ammo // 2 + Voltium) is at
 #   least strike.depart_volt (v14). The slot for a formula method (the stock from a model of what the salvo returns
-#   against what leaving costs the economy); the builders' questions (spend_ok, duel_pay_wait) ask the same method.
+#   against what leaving costs the economy); the builders' question (spend_ok) asks the same method.
 #   왜: the decision has a method slot so that a new rule is one function in dec_strike (architecture 4.1, 12 item 3).
 #   출처: bots/v14/strike.py PREP (`stock < depart_volt`), as v15 dec_strike.depart_threshold. 상태: default
 #   (threshold; any other method is a switch until judged).
-#   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, main_ship3d_fold.py): the threshold, and
+#   fold (hypotheses 2026-11-25 E3 + A3, a switch until judged: entries.FOLD, FOLD20, main_ship3d_fold20.py): the threshold, and
 #   the core neither leaves nor sorts Voltium first while my installed titanium harvesters (the R_DONE-closed titanium
 #   ores, less those my core sees lost, plus the standing harvesters whose R_DONE is not out yet that a builder's
 #   heartbeat names) are fewer than the enemy titanium harvesters known (my core's sight and the builders' heartbeats,
@@ -606,7 +570,9 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   against one that does not lag and a delivery against an installation: 7/16 misfires against a weak opponent.
 #   출처: docs/hypotheses-2026-11-25.md E3, A3 (top-6 table rank 6); R-HAR-02; docs/selection-argument-9.md 6.4, 8 W6
 #   ((가′) installed against installed, titanium only), 9 item 2 (the local threshold).
-_p("strike.depart", "threshold", DEFAULT)
+#   상태: switch (판정 보류: threshold is the base; fold = E3, FOLD20 "스위치로 둠", docs/verdict-arg9b.md 3절; the status was
+#   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
+_p("strike.depart", "threshold", SWITCH)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.
 _p("strike.fire_volt", 140, UNDECIDED)
@@ -631,15 +597,11 @@ _p("strike.home_keep", 2, UNDECIDED)
 # strike.reburst_shots — after the ammo runs dry, hold fire until this many shots are stocked.
 #   왜: config.py comment. 출처: no recorded count. 상태: undecided.
 _p("strike.reburst_shots", 15, UNDECIDED)
-# gate.reserve — who and how many stay home on departure (v10).
-#   왜: I6 H5, I1 reading (가설). 출처: docs/selection-argument-homecut.md 7; refuted on the server (docs/decisions.md
-#   2026-11-20 23:31), replaced by gate.reserve2. 상태: switch (off; refuted: a candidate to remove).
-_p("gate.reserve", False, SWITCH)
 # gate.flow — the inflow forecast in the departure gate (v10).
 #   왜: I6 H5 (가설). 출처: docs/selection-argument-homecut.md 7 (not in any upload). 상태: switch (off).
 _p("gate.flow", False, SWITCH)
 # gate.reserve2 — every builder holding a live alert stays home on departure.
-#   왜: I6 H5, I1 reading (가설); fixes gate.reserve's refutation. 출처: docs/selection-argument-2.md 5.4, 7; local
+#   왜: I6 H5, I1 reading (가설); fixes the refutation of the removed gate.reserve (v10). 출처: docs/selection-argument-2.md 5.4, 7; local
 #   verdict docs/decisions.md 2026-11-21 01:05 (in), server 02:02. 상태: default.
 _p("gate.reserve2", True, DEFAULT)
 # gate.recall — a GO squad starved of Voltium for 2 x travel rounds is called home; PREP does not leave starved.
@@ -656,14 +618,6 @@ _p("gate.clock", False, SWITCH)
 #   왜: I7 H6 ("strike only when the economy is ahead", map G4/G6; 가설). 출처: docs/selection-argument-7.md 13.2 O11;
 #   docs/decisions.md 2026-11-22 16:0x; posture.py TIDEF2. 상태: switch (off in SHIP3 and arm A, on in arm C).
 _p("gate.ahead", False, SWITCH)
-# salvo.first4 — PLACE as soon as one squad builder arrived, FIRE held until min(guns, 4) sentinels.
-#   왜: I7 H3 (가설); the build-time count P10. 출처: docs/selection-argument-2.md 5.1, 7, 13; left out (docs/decisions.md
-#   2026-11-21 01:05: the gain sits in won games, review O2). 상태: switch (off).
-_p("salvo.first4", False, SWITCH)
-# salvo.reserve — from stock 140 until FIRE, new titanium ore claims and builder spawns pass the value rule.
-#   왜: I7 H4 (가설). 출처: docs/selection-argument-2.md 5.2, 7, 13; left out (docs/decisions.md 2026-11-21 01:05: the
-#   behaviour scene did not appear). Read by assign and spawn too (review F1, F18). 상태: switch (off).
-_p("salvo.reserve", False, SWITCH)
 
 # -- the rally and firing tiles (builder side, v14 squad.Squad)
 
@@ -728,10 +682,6 @@ _p("defense.max_gunners", 2, UNDECIDED)
 #   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
 #   왜: docs/strategy-v2.md 다-6 (포탑의 턴). 출처: same. 상태: undecided.
 _p("defense.retire_gunner", True, UNDECIDED)
-# turret.verify — an answer to an enemy turret at home counts as covering it only inside the rule clock of that answer.
-#   왜: I6 H1 mirror and H6 (가설); the clock count P4 (answer.py). 출처: docs/selection-argument-3.md 5.1, 7; withdrawn
-#   (docs/decisions.md 2026-11-22 04:1x: behaviour scene missed, economy-collapse loop). 상태: switch (off; withdrawn).
-_p("turret.verify", False, SWITCH)
 
 # =====================================================================================================================
 # defend: the switches only defend.py reads (defend.py is dec_turret_answer's file until it is moved: architecture 3.3;
@@ -745,7 +695,7 @@ _g("defend")
 #   왜: a sentinel hits only the tile it aims at, along a line walls and buildings do not stop (R-SEN-01, R-SEN-03;
 #   lines R-TUR-02), so off the line our turret is not shot; core healing does not outlast a sentinel (A4: 18 a shot,
 #   R-TUR-01, against +4 a heal per builder, R-HEAL-01). 출처: docs/hypotheses-2026-11-25.md A4, C5 (top-6 table rank
-#   4); cards I6 H1, I7 H2, I4 H5 (1단계 가설). 상태: switch (off in SHIP3D; entries.SENTINEL, main_ship3d_sentinel.py).
+#   4); cards I6 H1, I7 H2, I4 H5 (1단계 가설). 상태: switch (off in the base; entries.SENTINEL; its entry file main_ship3d_sentinel.py was removed 2026-11-26).
 _p("defense.sentinel_first", False, SWITCH)
 
 # =====================================================================================================================
@@ -791,61 +741,6 @@ _p("mines.detect", True, DEFAULT)
 # mines.clear — a found enemy mine is removed.
 #   왜: docs/strategy-v2.md 다-3. 출처: docs/strategy-v2.md:303. 상태: default.
 _p("mines.clear", True, DEFAULT)
-# mines.lay_home — mines laid on the home approach (stage B; not laid in stage A).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 다-4 item 4. 출처: docs/strategy-v2.md:318, :441 (a 라-3 axis); docs/strategy-v4.md:351.
-#   상태: switch (off, 0).
-_p("mines.lay_home", 0, SWITCH)
-# mines.lay_lane — mines on the enemy's lanes (WER's form).
-#   NOT READ: no module of bots/v14 or bots/v15 reads this key (tools/params_lint.py; grep), so its value
-#   changes nothing; the comment below is the design intent of docs/strategy-v2.md, not built.
-#   왜: docs/strategy-v2.md 라-3 axis 6. 출처: docs/strategy-v2.md:443. 상태: switch (off, 0).
-_p("mines.lay_lane", 0, SWITCH)
-
-# =====================================================================================================================
-# dec_spike_home: a spike beside an enemy spike or mine near my core or my chains (spikes.home_clear)
-# =====================================================================================================================
-_g("dec_spike_home")
-
-# spike.home_clear — the spike axis, home side (loop item 12).
-#   왜: spikes.py docstring (+16 HP per 4 rounds healed against -12, R-SPK-01, R-HEAL-01). 출처: loop/queue.md:21;
-#   docs/selection-argument-homecut.md:78 (off since v4d). 상태: switch (off).
-_p("spike.home_clear", False, SWITCH)
-# spike.home_r — "near my core": Chebyshev distance from the core block.
-#   왜: config.py comment. 출처: no recorded count. 상태: undecided.
-_p("spike.home_r", 4, UNDECIDED)
-# spike.reach — builders this far (Manhattan) from a target go for it.
-#   왜: config.py comment. 출처: no recorded count. 상태: undecided.
-_p("spike.reach", 12, UNDECIDED)
-# spike.reserve — titanium kept after paying for a spike.
-#   왜: config.py comment. 출처: no recorded count. 상태: undecided.
-_p("spike.reserve", 20, UNDECIDED)
-# spike.guard_rounds — the builder stays beside its spike, healing it, this long at most.
-#   왜: R-HEAL-01 (config.py comment). 출처: no recorded count. 상태: undecided.
-_p("spike.guard_rounds", 40, UNDECIDED)
-
-# =====================================================================================================================
-# dec_spike_forward: spikes beside enemy chains (spikes.forward)
-# =====================================================================================================================
-_g("dec_spike_forward")
-
-# spike.forward — the spike axis, forward side (loop item 13; the top teams' move).
-#   왜: spikes.py docstring. 출처: loop/queue.md; docs/selection-argument-3.md:142, docs/selection-argument-6.md:14
-#   (off since v4d). 상태: switch (off).
-_p("spike.forward", False, SWITCH)
-# spike.forward_min — enemy chain tiles a forward spike must touch.
-#   왜: config.py comment. 출처: no recorded count. 상태: undecided.
-_p("spike.forward_min", 2, UNDECIDED)
-# spike.forward_per_builder — forward spikes per builder.
-#   왜: config.py. 출처: no recorded count. 상태: undecided.
-_p("spike.forward_per_builder", 3, UNDECIDED)
-# spike.forward_gap — rounds between forward spikes.
-#   왜: config.py. 출처: no recorded count. 상태: undecided.
-_p("spike.forward_gap", 10, UNDECIDED)
-# spike.forward_nums — builders numbered >= this go forward.
-#   왜: config.py comment. 출처: no recorded count. 상태: undecided.
-_p("spike.forward_nums", 2, UNDECIDED)
 
 # =====================================================================================================================
 # dec_raid: one idle home builder spikes the enemy's lines when my inflow is dry (spikes.raid, core_unit.raid_step)
@@ -917,7 +812,7 @@ _p("eco.generic_start_slack", 0, UNDECIDED)
 _g("world_rules")
 
 # MAX_HP — max HP of the turret kinds the answer clocks read (answer.py).
-#   왜: the clocks of turret.verify. 출처: doc:1370 ("Entity stats"). 상태: default (rule).
+#   왜: the answer clocks (the ladder of the removed turret.verify used them too). 출처: doc:1370 ("Entity stats"). 상태: default (rule).
 MAX_HP = _c("MAX_HP", {EntityType.GUNNER: 25, EntityType.SENTINEL: 40, EntityType.LAUNCHER: 30,
                        EntityType.SPIKE: 40}, DEFAULT)
 # GUN_DMG — a gunner shot does 7, one shot a round.
@@ -929,17 +824,6 @@ SPIKE_DMG = _c("SPIKE_DMG", 12, DEFAULT)
 # SPIKE_RELOAD — a spike strikes every 4 rounds.
 #   왜: the spike clock 4 x (ceil(HP / 12) - 1) + 2. 출처: R-SPK-01. 상태: default (rule).
 SPIKE_RELOAD = _c("SPIKE_RELOAD", 4, DEFAULT)
-# MAX_SPIKES — a second spike on the far side covers every orthogonal stand tile of the target: two spikes are the end
-#   of the answer ladder.
-#   왜: answer.py docstring. 출처: thresholds3.txt:18 (experiments of argument 3), docs/selection-argument-3.md 5.1
-#   item 2. 상태: default (a rule count).
-MAX_SPIKES = _c("MAX_SPIKES", 2, DEFAULT)
-# HEALERS_NO_GUN — with h enemy healers a gunner's net is 7 - 4h, so h >= 2 means a gunner never removes the target.
-#   왜: answer.py docstring. 출처: R-HEAL-01 with GUN_DMG. 상태: default (a rule count).
-HEALERS_NO_GUN = _c("HEALERS_NO_GUN", 2, DEFAULT)
-# D4 — the four orthogonal steps (dx, dy): N, E, S, W.
-#   왜: heal and stand tiles are orthogonal (R-HEAL-01). 출처: definition. 상태: default.
-D4 = _c("D4", ((0, -1), (1, 0), (0, 1), (-1, 0)), DEFAULT)
 # D8 — the eight steps with their Direction, N first, clockwise.
 #   왜: spike reach and sentinel lines (R-SPK-01, R-TUR-02). 출처: definition (squad.py). 상태: default.
 D8 = _c("D8", ((0, -1, Direction.NORTH), (1, -1, Direction.NORTHEAST), (1, 0, Direction.EAST),
@@ -972,9 +856,6 @@ CHAIN = _c("CHAIN", (K_CONV, K_HARV, K_SPLIT), DEFAULT)
 # STORE_LAG — an alert I just released is not taken again from the store for 2 rounds (the write and the read round).
 #   왜: linedef.py docstring. 출처: R-STORE-03. 상태: default (rule).
 STORE_LAG = _c("STORE_LAG", 2, DEFAULT)
-# BUILDER_SCALE_TI — 26.4: one builder adds 20% to the scale, and need_ti's 4 sentinels move by 1.1 x 4 x 30 x 0.2.
-#   왜: strike.py value rules. 출처: doc:1334 ("Cost scaling"). 상태: default (a rule count).
-BUILDER_SCALE_TI = _c("BUILDER_SCALE_TI", 1.1 * 4 * 30 * 0.2, DEFAULT)
 # HARV_OUT — a harvester outputs 10 every 4 rounds = 2.5 a round; also the passive core income.
 #   왜: strike.py, gate.ahead. 출처: doc:1219, doc:1326, R-HAR-02. 상태: default (rule).
 HARV_OUT = _c("HARV_OUT", 2.5, DEFAULT)
@@ -994,48 +875,22 @@ PRIO = _c("PRIO", {EntityType.CORE: 0, EntityType.SENTINEL: 1, EntityType.GUNNER
 _G[0] = None
 
 
-# The v14 duel switch names (line.duel, line.duel2, line.duel3) are not settings any more; a named set may still use them
-# (with ring.corners), and as_cfg lays them on the three v15 duel keys by the v14 code (linedef.py:165-166, :560-567,
-# homestate.py:32-38, :174, :286-296, :490-498; architecture 1.3 as corrected in 12 F8):
-#   in_vision  = clocked if line.duel2, else v10 if any of line.duel / line.duel3 / ring.corners, else off
-#   out_vision = clocked if line.duel3, else off
-#   guard      = line.duel2 or line.duel3
-# They start at SHIP3's v14 values. They are recomputed after every set that names one of them, or names ring.corners
-# once one of them has been named; a later set that names a v15 duel key wins over them.
-ALIAS = {"line.duel": False, "line.duel2": True, "line.duel3": True}
-DUEL_KEYS = ("line.duel.in_vision", "line.duel.out_vision", "line.duel.guard")
-VALUES = {"line.duel.in_vision": ("off", "v10", "clocked"), "line.duel.out_vision": ("off", "clocked"),
-          "line.duel.guard": (True, False)}
-
-
-def duel_from_v14(duel, duel2, duel3, corners):
-    """The v15 duel keys of a v14 setting of line.duel, line.duel2, line.duel3, ring.corners."""
-    return {"line.duel.in_vision": "clocked" if duel2 else ("v10" if (duel or duel3 or corners) else "off"),
-            "line.duel.out_vision": "clocked" if duel3 else "off",
-            "line.duel.guard": bool(duel2 or duel3)}
+# The v14 duel switch names (line.duel, line.duel2, line.duel3) and the key line.duel.in_vision are gone (the cleanup of
+# 2026-11-26: in_vision is plain clocked code; the alias layer that laid the v14 names on the duel keys went with it). The
+# duel keys that remain take these values:
+VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False)}
 
 
 def as_cfg(*sets):
-    """The nested setting dict of the old code (bots/v14 config.merged): SHIP3's values with each named set laid on in
-    order (later sets win). A set is a flat dict {"<section>.<key>": value}; an unknown key raises KeyError, a value a
-    v15 duel key does not take raises ValueError. The v14 duel names are laid on as ALIAS says."""
+    """The nested setting dict (bots/v14 config.merged's form): the base values with each named set laid on in order
+    (later sets win). A set is a flat dict {"<section>.<key>": value}; an unknown key raises KeyError, a value a duel key
+    does not take raises ValueError."""
     flat = dict(P)
-    old = dict(ALIAS)
-    named = False
     for s in sets:
-        redo = False
         for k, v in s.items():
-            if k in old:
-                old[k] = v
-                named = redo = True
-                continue
             if k not in P:
                 raise KeyError(k)
             flat[k] = v
-            if k == "ring.corners" and named:
-                redo = True
-        if redo and not any(k in s for k in DUEL_KEYS):
-            flat.update(duel_from_v14(old["line.duel"], old["line.duel2"], old["line.duel3"], flat["ring.corners"]))
     for k, vals in VALUES.items():
         if flat[k] not in vals:
             raise ValueError(k)

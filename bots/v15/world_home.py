@@ -112,7 +112,7 @@ class HomeState:
         self.alerts = []         # [((x, y), kind, need)] in order of the flow a loss would cut
         self.asg = {}            # (x, y) -> [worker numbers]
         self.pairs = []          # [((x, y), num)] carried one a round
-        self.alerted = set()     # worker numbers answering an alert (gate.reserve keeps them home)
+        self.alerted = set()     # worker numbers answering an alert (gate.reserve2 keeps them home)
         self.g_need = 0
         self.carry = None        # ((x, y), num) written this round
         self.refused = {}        # (x, y) -> worker numbers that said they cannot answer it (kept while the alert lasts)
@@ -122,12 +122,11 @@ class HomeState:
         self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
         self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
                       "remote": 0, "max_us": 0}
-        # v11 (docs/selection-argument-2.md): gate.reserve2 keeps every reporter of a remote tile (5.4); home.replace reads
-        # the pinned responders (5.3); diagnosis 2 counts why an alert got nobody (debug lines only, 5.5)
+        # v11 (docs/selection-argument-2.md): gate.reserve2 keeps every reporter of a remote tile (5.4); diagnosis 2 counts
+        # why an alert got nobody (debug lines only, 5.5)
         self.r2 = bool(keep_reporters)   # dec_strike StrikeCtl.keeps_reporters (gate.reserve2), given by the core
         self.remote_all = {}     # gate.reserve2: (x, y) -> {sender: round of its last hit report}
         self.r = 0
-        self.pin_now = 0         # home.replace: pinned responders this round (core_unit.turn)
         self.dbg = bool(cfg["debug"]["report"] or cfg["debug"]["log"])
         self.spike_loss = False      # raid.dry (argument 6, 5.1 item 1 (a)): a line tile of mine lost beside an enemy spike
 
@@ -181,19 +180,6 @@ class HomeState:
         else:
             del self.remote_all[xy]
             self.remote.pop(xy, None)
-
-    def pinned(self, core):
-        """home.replace (5.3): responders named for a hit tile that an enemy builder stands orthogonally beside, the cause
-        lasting longer than the tile's max HP / 2 rounds (HIT_DMG 2 a round), i.e. longer than the tile would
-        have lived unhealed (conveyor 10, harvester 15 rounds): only the healing holds it. A count of builders.
-        Damage 2 a hit: doc:1016, R-ATK-02 (section 13 / review O9; R-SCALE-03 is the 2 Ti cost of a hit)."""
-        if not self.on:
-            return 0
-        n = 0
-        for xy, h in self.hits.items():
-            if h.get("kadj", 0) > 0 and self.r - h["since"] > h["max"] / float(HIT_DMG):
-                n += len(self.asg.get(xy, ()))
-        return n
 
     # ---- per round (facts only; dec_line.core_turn follows it in core_unit.turn)
     def update(self, core, ct, r):
@@ -303,8 +289,7 @@ class HomeState:
                 self.stats["hits_seen"] += 1
             prev = self.hits.get(xy)
             hits[xy] = {"k": max(1, k), "hp": hp, "max": info["max"], "spike": spike,
-                        "k_seen": max(k, prev["k_seen"] if prev else 0),
-                        "kadj": kadj, "since": prev["since"] if prev else r}     # v11 home.replace: start of the cause
+                        "k_seen": max(k, prev["k_seen"] if prev else 0)}
         self.hits = hits
         # flow back: my building on the lost tile again, or the inflow at least what it was before the loss
         for xy in list(self.lost):

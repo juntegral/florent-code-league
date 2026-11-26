@@ -1,11 +1,4 @@
-"""SHIP3D + line.hold (hypotheses 2026-11-25 C1, dec_line) + the decision log. A switch entry; not an upload entry until
-judged (experiments/2026-11-25-hyp-build)."""
-from botcore import make_player
-from params import as_cfg
-from entries import *  # noqa: F401,F403
-
-_Base = make_player(as_cfg(SHIP3D, HOLD, MARK))
-
-
-class Player(_Base):
-    pass
+"""Record of v16: SHIP3D + line.hold True (C1, hypotheses 2026-11-25) + the decision log, uploaded as v16. The C1 "True" path of
+line.hold was removed in the cleanup of 2026-11-26 (docs/cleanup-r1-2026-11-26.md 1: only C1n "chain" stays, as plain code), so
+this entry can no longer be built here. The v16 tree is in git history (docs/verdict-arg8.md, ops/our_versions.json "16")."""
+raise ImportError("main_ship3d_hold.py: line.hold True (C1) was removed with the cleanup of 2026-11-26; see git history for v16")

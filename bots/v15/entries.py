@@ -1,36 +1,40 @@
 """Entry settings of v15: small named params sets (docs/architecture-v15.md 5). Each set is a flat dict
-{"<section>.<key>": value} over the params defaults, which are v13 SHIP3's values; an entry file builds its player with
-make_player(params.as_cfg(<set>, <set>, ...)), later sets winning. bots/v14/entries.py layered DEFAULT (all off) -> V4D
--> BASE -> SHIP -> SHIP2 -> SHIP3; that history is in the 출처 lines of params.py. Every set below gives, through as_cfg,
-the same nested dict as the bots/v14 set of the same name through config.merged(plus(...))
-(experiments/2026-11-22-v15-step12/params_eq.py).
+{"<section>.<key>": value} over the params defaults (the base: v20's settings since the cleanup of 2026-11-26); an entry
+file builds its player with make_player(params.as_cfg(<set>, <set>, ...)), later sets winning. bots/v14/entries.py layered
+DEFAULT (all off) -> V4D -> BASE -> SHIP -> SHIP2 -> SHIP3; that history is in the 출처 lines of params.py. Until the
+cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set of the same name
+(experiments/2026-11-22-v15-step12/params_eq.py); the baked-in keys are gone, so that equality ends there.
 
-  SHIP3 / SHIP   v13's upload entry (v12 SHIP2 + line.duel3) = the defaults: main_base.py, c_report_base.py, c_log_base.py
-  SHIP3D         SHIP3 with deterministic seeding (rng.seed spawn, rng.yield tile; architecture 6): the base of the
-                 switches judged from now on (experiments/2026-11-25-v15-step45): main_ship3d.py, c_report_ship3d.py
-  ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py, main_armA.py
-  ARMC           arm C = SHIP3 + tidef2 (posture.py; argument 7 13.2 O11, 13.3): main_armC.py
+  BASE26         the base since the cleanup of 2026-11-26 (docs/cleanup-r1-2026-11-26.md, docs/build-r1clean-2026-11-26.md):
+                 v20's settings. The defaults of params.py carry them (the four values v20 set apart from SHIP3, rng.seed
+                 spawn, rng.yield tile, line.hold chain, line.duel.in_vision clocked, are baked into the code), so the set is
+                 empty; the decision log is MARK: main_base26.py = BASE26 + MARK is the upload entry.
+  SHIP3 / SHIP   v13's names for the defaults: main_base.py. Since the cleanup the defaults are BASE26, so this no longer
+                 plays v13 (v13's seeding by unit id and line.hold off are gone from the code; git history has them).
+  SHIP3D         SHIP3 with deterministic seeding (architecture 6; experiments/2026-11-25-v15-step45): an alias of BASE26
+                 since the cleanup (the uploads of v15-v19 on SHIP3D had line.hold off: their trees are in git history)
+  ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
-                 off in the base references (main_base, c_report_base, c_log_base, ref_A, ref_C)
-The add-ons of earlier arguments (all off in SHIP3) are kept as sets so that an entry can still turn one on."""
+                 off in the base reference (main_base)
+The add-ons of earlier arguments (all off) are kept as sets so that an entry can still turn one on."""
 from posture import CLAIM, TIDEF2, SHIP3  # noqa: F401
 
 SHIP = SHIP3
-SHIP3D = {"rng.seed": "spawn", "rng.yield": "tile"}
-# the hypotheses of 2026-11-25 (docs/hypotheses-2026-11-25.md top 6), each a switch off in SHIP3D, on in its own entry
-# (main_ship3d_<name>.py = SHIP3D + the set + MARK; experiments/2026-11-25-hyp-build)
-HOLD = {"line.hold": True}                       # C1: heal and hold a spiked harvester (dec_line)
-HOLDN = {"line.hold": "chain"}                   # C1n: C1, only while the harvester's line to the core is clear
+BASE26 = {}                                      # v20's settings: the params defaults (the cleanup of 2026-11-26)
+SHIP3D = BASE26                                  # the name of the seeding step's base (main_ship3d*.py); = BASE26 now
+# the hypotheses of 2026-11-25 (docs/hypotheses-2026-11-25.md top 6), each a switch off in BASE26, on in its own entry
+# (main_ship3d_<name>.py = SHIP3D + the set + MARK; experiments/2026-11-25-hyp-build). C1 (line.hold True) is gone: its
+# C1n form, line.hold chain, is the base's plain code (verdict-arg9: v20)
 RING = {"chain.ring": True}                      # B1+E4: cover the first harvester's 8-tile ring (dec_claim)
 SENTINEL = {"defense.sentinel_first": True}      # A4+C5: the core's sentinel first, answered off its line (defend)
 RISK = {"chain.path": "risk"}                    # A2: the chain path pays for spike reach (dec_claim, nav.chain_risk)
 FOLD = {"strike.depart": "fold"}                 # E3+A3: fold the strike preparation while our economy test fails
 RELAY_SHADOW = {"line.relay": "shadow"}          # R3 shadow: log what R3 would do, no action (dec_line.relay_eval)
 RELAY = {"line.relay": True}                     # R3: lay the lost bundle back on the old path (dec_line.relay_site)
-# the arms built on v20 (2026-11-25, docs/build-b1e3fix-2026-11-25.md): v20 = SHIP3D + HOLDN + MARK is the live version, so a
-# new arm is BASE20 plus one switch (main_ship3d_<name>20.py = the set + MARK)
-BASE20 = dict(SHIP3D, **HOLDN)
+# the arms built on v20 (2026-11-25, docs/build-b1e3fix-2026-11-25.md): v20 = BASE26 + MARK (it was SHIP3D + line.hold chain +
+# MARK) is the live version, so a new arm is BASE20 plus one switch (main_ship3d_<name>20.py = the set + MARK)
+BASE20 = BASE26
 RING20 = dict(BASE20, **RING)                    # B1 fixed: the ring on the team's first titanium plan only (dec_claim)
 FOLD20 = dict(BASE20, **FOLD)                    # E3 fixed: exit at once, standing harvesters counted, base store (dec_strike)
 RELAY20 = dict(BASE20, **RELAY)                  # R3 acting (dec_line.relay_site)
@@ -48,21 +52,12 @@ MARK = {"debug.mark": True}
 LOG = {"debug.report": True, "debug.log": True}
 DEFX = {"debug.defx": True}
 
-# add-ons of earlier arguments, each off in SHIP3 (params.py 출처 lines say why each stayed out)
-FIRST4 = {"salvo.first4": True}
-REPLACE = {"home.replace": True}
+# add-ons of earlier arguments, each off in the base (params.py 출처 lines say why each stayed out). The sets of the switches
+# removed 2026-11-26 (salvo.first4, home.replace, chain.avoid + chain.duel_pay, turret.verify, salvo.reserve) and the diagnosis
+# sets of the duel's old in_vision values (NODUEL2, DUEL_CLEAN_OFF) are gone with them
 RECALL = {"gate.recall": True}
 HOLD2 = {"ring.hold2": True}
-AVOID = {"chain.avoid": True, "chain.duel_pay": True}
 CLOCK = {"gate.clock": True}
 CORNERS = {"ring.corners": True}
 RAID = {"raid.dry": True}
 KEEP = {"raid.keep": True}
-VERIFY = {"turret.verify": True}
-SALVO_RESERVE = {"salvo.reserve": True}
-# the diagnosis "duel2 off" arm (bots/v13/c_log_noduel2.py), by its v14 name: params.as_cfg lays it on as
-# in_vision = v10, out_vision = clocked, guard = on (architecture 1.3 as corrected in 12 F8; the placebo check's "off")
-NODUEL2 = {"line.duel2": False}
-# diagnosis only, never the default (architecture 12 F8): the clean "no duel in the core's vision": no in-vision duel, no
-# guard step, the out-of-vision duel as in SHIP3
-DUEL_CLEAN_OFF = {"line.duel.in_vision": "off", "line.duel.guard": False, "line.duel.out_vision": "clocked"}

@@ -68,12 +68,6 @@ class MapMem:
         self.blocked_age = 60
         self.blocked_r = -1
         self.tur_seen = {}        # enemy turret tile -> round it was last in my vision
-        # v13 chain.avoid (docs/selection-argument-5.md 5.1): the 8 tiles around every enemy spike this unit knows (the
-        # same count as c3.narrow's blocked set, its own switch); spikes_gone = enemy spike tiles seen empty this turn
-        self.reach_on = False
-        self.reach = set()
-        self.reach_r = -1
-        self.spikes_gone = []
         self.mines = set()        # tiles where an enemy mine was found and not yet cleared
         self.new_eturrets = []
         self.myturrets = {}       # tile -> EntityType of my turrets seen there
@@ -265,7 +259,7 @@ class MapMem:
                     self.danger_dirty = True
                     self.tver += 1
                     self.new_eturrets.append((p.x, p.y, et))
-        if (self.blocked_on or self.reach_on) and self.eturrets:
+        if self.blocked_on and self.eturrets:
             r = ct.get_current_round()
             for i in vis:
                 if i in self.eturrets:
@@ -285,8 +279,6 @@ class MapMem:
                         y = i // W
                         f1 = any(abs(s % W - x) <= 1 and abs(s // W - y) <= 1 for s in sp3)
                         self.lost3.append((i, self.bdir[i], f1))
-                if self.reach_on and i in self.eturrets and self.eturrets[i][0] == EntityType.SPIKE:
-                    self.spikes_gone.append(i)
                 self.clear_building(i)
         # symmetry
         if len(self.cands) > 1:
@@ -331,28 +323,6 @@ class MapMem:
                         if (dx or dy) and 0 <= x + dx < W and 0 <= y + dy < H:
                             bl.add((y + dy) * W + x + dx)
         self.blocked = bl
-
-    def live_spikes(self, r, age):
-        """Enemy spikes this unit knows, less those not in its vision for more than age rounds (c3.age: a spike not seen
-        for a while may be gone, its reach lapses until it is seen again)."""
-        return [i for i, (et, dr) in self.eturrets.items()
-                if et == EntityType.SPIKE and r - self.tur_seen.get(i, r) <= age]
-
-    def rebuild_reach(self, r, age):
-        """chain.avoid: the 8 neighbours of every live known enemy spike (R-SPK-01), the set rebuild_blocked counts."""
-        self.reach_r = r
-        W = self.W
-        H = self.H
-        rc = set()
-        for i in self.live_spikes(r, age):
-            x = i % W
-            y = i // W
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if (dx or dy) and 0 <= x + dx < W and 0 <= y + dy < H:
-                        rc.add((y + dy) * W + x + dx)
-        self.reach = rc
-        return rc
 
     # ---- danger (path costs near enemy turrets)
     def rebuild_danger(self, ct, spike_cost, line_cost):

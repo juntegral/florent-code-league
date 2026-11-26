@@ -2,7 +2,7 @@ from botcore import make_player
 from params import as_cfg
 from entries import *  # noqa: F401,F403
 
-# v14 upload entry (arm A) with the report lines: SHIP3 + claim.first + claim.contest
+# development entry (arm A) with the report lines: claim.first + claim.contest
 _Base = make_player(as_cfg(ARMA, REPORT, MARK))
 
 

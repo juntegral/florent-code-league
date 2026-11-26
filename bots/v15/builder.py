@@ -25,15 +25,14 @@ from nav import walk_bfs
 # the branch of Builder.turn that took the turn. Bookkeeping only: no decision reads it.
 #   script     the observed build order played this round (sched_turn)     cull     the cull self-destruct
 #   squad      the squad's turn (Squad.turn True)                           hold     line.hold answered (dec_line)
-#   defend     defend.defend                                                home_clear  spikes.home_clear
-#   emergency  core healing (Builder.emergency)                             ld       the home alert (dec_line.builder_respond)
-#   pulse      Builder.pulse                                                tiebreak Builder.tiebreak
-#   site       line.relay's place (dec_line.relay_site True)                task     a task picked (do_task)
-#   explore    Builder.explore True                                         raid     spikes.raid
-#   forward    spikes.forward                                               sweep    Builder.sweep
-#   guard      nothing else, not on an economy map (Builder.guard)          idle     nothing else, economy map
-STATES = ("script", "cull", "squad", "hold", "defend", "home_clear", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "forward", "sweep", "guard", "idle")
+#   defend     defend.defend                                                emergency  core healing (Builder.emergency)
+#   ld         the home alert (dec_line.builder_respond)                    pulse      Builder.pulse
+#   tiebreak   Builder.tiebreak                                             site       line.relay's place (dec_line.relay_site True)
+#   task       a task picked (do_task)                                      explore    Builder.explore True
+#   raid       spikes.raid                                                  sweep      Builder.sweep
+#   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
+STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
+          "explore", "raid", "sweep", "guard", "idle")
 
 
 class Builder:
@@ -43,17 +42,12 @@ class Builder:
         self.W = self.mem.W
         self.H = self.mem.H
         self.start_round = ct.get_current_round()
-        # the tie-break generator (random_step, chain_bfs ties): rng.seed id = v14 (the unit id, which the match seed and
-        # both teams' spawn order set: R-CORE-08, experiments/2026-11-22-rng-test); spawn = what this builder knows at
-        # birth and the opponent cannot move before our play differs (architecture 6): map width, height, birth tile,
-        # birth round. No hash() (PYTHONHASHSEED).
-        if cfg["rng"]["seed"] == "spawn":
-            p0 = ct.get_position()
-            s = (((self.W * 64 + self.H) * 64 + p0.x) * 64 + p0.y) * 2048 + self.start_round
-            self.rng = random.Random(s ^ 0x9E3779B9)
-        else:
-            self.rng = random.Random(ct.get_id() & 0xFFFFFFFF)
-        self.yield_tile = cfg["rng"]["yield"] == "tile"
+        # the tie-break generator (random_step, chain_bfs ties): seeded by what this builder knows at birth and the opponent
+        # cannot move before our play differs (architecture 6; docs/verdict-arg9.md:91): map width, height, birth tile,
+        # birth round. No hash() (PYTHONHASHSEED), no unit id (R-CORE-08: the match seed and both teams' spawn order set it).
+        p0 = ct.get_position()
+        s = (((self.W * 64 + self.H) * 64 + p0.x) * 64 + p0.y) * 2048 + self.start_round
+        self.rng = random.Random(s ^ 0x9E3779B9)
         self.num = None
         self.head = (0, 0, 0, 0, 0, 0, 0, 0, 0)
         self.enemy = (0, 0, 0, 0, 0, 0, 0)
@@ -105,12 +99,10 @@ class Builder:
         self._cs = set()
         self.logon = cfg["debug"]["log"]
         self.events = []
-        self.hc = None            # spike.home_clear state
-        self.mine_forget = {}     # mine tile -> round after which a spike of mine has removed it
-        self.stats = {"home_spikes": 0, "forward_spikes": 0}
-        # v10 home-cut answer (dec_line.py): needs home.sense (the core's alerts) and one of the builder methods
+        self.stats = {}
+        # v10 home-cut answer (dec_line.py): needs home.sense (the core's alerts)
         self.lp = dec_line.bind(cfg)
-        self.ld_on = bool(world_home.sense_on(cfg) and dec_line.builder_on(self.lp))
+        self.ld_on = bool(world_home.sense_on(cfg))
         self.ld = None            # the alert this builder answers (dec_line.py)
         self.ld_rel = None        # (tile, round) of the alert last released (dec_line.builder_observe)
         self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
@@ -136,7 +128,7 @@ class Builder:
         self.r3_defer = {}        # line.relay True: H -> round its base reopen was held (dec_line.reopen_check, F10)
         self.r3_cap = {}          # line.relay True: H -> the round its held reopen lapses (hold round + W, dec_line._hold_window)
         self.mem.r3 = self.lp.relay is not False
-        # claim.*, chain.*, volt.first: dec_claim (its settings, the chain.avoid closures, the contested ore)
+        # claim.*, chain.*, volt.first: dec_claim (its settings, the contested ore)
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
         self.raid_cfg = bool(cfg["raid"]["dry"])
@@ -277,7 +269,7 @@ class Builder:
         if self.split:
             dec, nr = comms.unpack_posture(ct.read_store(comms.S_ENEMY))
             self.near = nr if dec else None
-        dec_claim.builder_read(self, ct, raw, bclosed)
+        dec_claim.builder_read(self, ct, raw)
 
     def queue_report(self, typ, x, y, sent=0):
         key = (typ, x, y)
@@ -312,8 +304,6 @@ class Builder:
             urgent = [q for q in keep if q["typ"] == comms.R_SQUAD and q["sent"] == 0]
             it = urgent[0] if urgent else min(keep, key=lambda q: q["sent"])
             k = it.get("k")
-            if k is None:
-                k = dec_claim.report_status(self, it["typ"])
             st = r if k is None else (k | ((r & 63) << 3))
             if it.get("st") is not None:
                 st = it["st"]               # line.relay True: the hold flag and W (dec_line.R3_HOLD_FLAG)
@@ -521,13 +511,13 @@ class Builder:
         except Exception:
             bot = None
         if bot is not None and ct.get_team(bot) == ct.get_team() and \
-                (nxt < i if self.yield_tile else bot < ct.get_id()) and \
+                nxt < i and \
                 (not self.eco or (self.v4eco("yield") and self.yield_n < 2)):
             self.yield_n += 1
             if wl:
                 self.ev("walk yield (%d,%d)" % (nxt % W, nxt // W))
-            # two of mine face each other: the higher id waits (rng.yield id, v14) or the one on the higher tile index
-            # y * W + x waits (rng.yield tile: both see both tiles, no id); the other one goes round
+            # two of mine face each other: the one on the higher tile index y * W + x waits (both see both tiles, no id);
+            # the other one goes round
             return "wait"
         self.yield_n = 0        # (not for ever: the other one may be idle and never move)
         if wl:
@@ -828,14 +818,6 @@ class Builder:
             dec_claim.ring_pick(self, t, O, pos0.y * self.W + pos0.x)    # chain.ring: the nearest ring tile first
         job = jobs[0]
         tile = job[1]
-        if t.get("avoidable") and dec_claim.avoid_active(self, O, r) and tile in mem.reach:
-            # chain.avoid (5.1 item 5): a spike went up beside the next tile of my chain: plan again (not counted as a
-            # failed replan; the new plan goes round it or closes the ore)
-            self.stats["avoid_replan"] = self.stats.get("avoid_replan", 0) + 1
-            self.ev("avoid replan ore=(%d,%d) tile=(%d,%d)" % (t["x"], t["y"], tile % self.W, tile // self.W))
-            t["jobs"] = None
-            self.path = None
-            return
         k = mem.bkind[tile]
         e = mem.env[tile]
         if job[0] == "b" and (e not in (0, 1) or tile in mem.mines or
@@ -1329,16 +1311,8 @@ class Builder:
             self.sched_ok = False
             self.queue.insert(0, {"typ": comms.R_REOPEN, "x": 63, "y": 63, "sent": 0})
             self.ev("schedule dropped at r=%d" % r)
-        dec_claim.builder_pre_sense(self)
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
-        dec_claim.builder_spikes_gone(self)
-        if self.mine_forget:
-            for t in [t for t, rr in self.mine_forget.items() if r >= rr]:
-                del self.mine_forget[t]
-                if t in self.mem.mines:
-                    self.mem.mines.discard(t)
-                    self.path = None
         if self.mem.new_eturrets:
             self.report_turrets()
         if self.mem.blocked_on and self.mem.blocked and r - self.mem.blocked_r >= 10:
@@ -1389,13 +1363,11 @@ class Builder:
         elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
                 dec_line.builder_respond(self, ct, r):
             st = br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
-                        # of mine, so the hold goes before defend and spike.home_clear (they took the holder's turns in
+                        # of mine, so the hold goes before defend (it took the holder's turns in
                         # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
                         # still comes first (emergency_due)
         elif not in_squad and defend.defend(self, ct, r):
             st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
-        elif not in_squad and spikes.home_clear(self, ct, r):
-            st = br = "home_clear"   # an enemy spike or mine at my chains or core: a spike of mine beside it (spike.home_clear)
         elif self.emergency(ct):
             st = br = "emergency"
             if self.mem.eturrets and not in_squad:
@@ -1436,9 +1408,6 @@ class Builder:
                     if self.raider and not self.eco and spikes.raid(self, ct, r):
                         busy = True             # raid.dry: only on this branch (no task, nothing to explore: 13.2 O12)
                         st = "raid"
-                    elif spikes.forward(self, ct, r):
-                        busy = True             # spike.forward
-                        st = "forward"
                     elif self.sweep(ct, r):
                         busy = True
                         st = "sweep"

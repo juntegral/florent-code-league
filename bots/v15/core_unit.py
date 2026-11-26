@@ -74,8 +74,6 @@ class CoreUnit:
         self.hs = world_home.HomeState(self, cfg, keep_reporters=self.strike.keeps_reporters())
         self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
-        self.rep_streak = 0
-        self.rep_born = {}        # home.replace: worker number -> round of a spawn only home.replace asked for
         self.volt_done = set()
         self.volt_blocked = set()
         self.volt_last = 0
@@ -83,10 +81,9 @@ class CoreUnit:
         self.volt_retries = 0
         self.ammo_spent = 0
         self.last_ammo = 0
-        # claim.*, chain.*, volt.first and the assignment: dec_claim (its settings, the chain.avoid closures, the
-        # contested ore)
+        # claim.*, chain.*, volt.first and the assignment: dec_claim (its settings, the contested ore)
         dec_claim.core_init(self, cfg)
-        self.newnum = 0           # the worker-number bits of S_NEWNUM last written (chain.avoid rewrites the slot)
+        self.newnum = 0           # the worker-number bits of S_NEWNUM last written
         # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
         self.hp_hist = []
         # v13 add-on raid.dry (docs/selection-argument-6.md 5.1 as amended in 13.2-13.3)
@@ -267,15 +264,9 @@ class CoreUnit:
     # ---- per-round steps
     def sense(self, ct, r):
         if r == 0 or r % 10 == 0:
-            if dec_claim.core_wants_reach(self):
-                self.mem.reach_on = True
             ores, enemy = self.mem.sense(ct)
             for x, y, k in ores:
                 self.add_ore(ct, x, y, k)
-            if self.mem.spikes_gone:
-                for sp in self.mem.spikes_gone:      # chain.avoid: the core sees a blocking spike gone itself
-                    dec_claim.av_gone(self, sp % self.W, sp // self.W, r)
-                self.mem.spikes_gone = []
             if self.mem.enemy_core is not None and not self.eknown:
                 self.eknown = 1
                 self.ex, self.ey = self.mem.enemy_core
@@ -398,8 +389,6 @@ class CoreUnit:
                 self.add_ore(ct, x, y, 1)
             elif typ == comms.R_SQUAD:
                 self.strike.report(sender, x, y)
-            elif dec_claim.core_report(self, typ, x, y, sender, stamp, r):
-                pass        # chain.avoid's reports (dec_claim)
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
                 if typ == comms.R_DONE and (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                     self.volt_done.add((x, y))
@@ -470,7 +459,7 @@ class CoreUnit:
         if not self.raid_cfg or self.eco or not self.strike.on or not self.hs.on:
             return
         hs = self.hs
-        touched = hs.spike_loss or bool(self.av_closed)
+        touched = hs.spike_loss
         if touched and hs.rate_now <= 0 and hs.volt_now <= 0:
             self.raid_dry_n += 1
         else:
@@ -534,11 +523,6 @@ class CoreUnit:
     def n_alive(self, ct):
         return min(len(self.workers), max(0, ct.get_unit_count() - 1))
 
-    def entr_dist(self, x, y):
-        """Manhattan distance from (x, y) to the nearest entrance tile of my core (comms.entrance_tiles): the conveyors a
-        chain from an ore there needs at the fewest (salvo.reserve's m, docs/selection-argument-2.md 5.2)."""
-        return min(abs(x - ex) + abs(y - ey) for ex, ey in self.etiles)
-
     def work_left(self):
         n = 0
         extras_ok = self.rate >= 72.0
@@ -549,9 +533,8 @@ class CoreUnit:
                 n += 1
         return n
 
-    def target_builders(self, ct, r, pin=True):
-        """How many builders the team should have now; spawning fills up to it and culling trims down to it.
-        pin=False: without home.replace's pinned responders (the v11 base's target)."""
+    def target_builders(self, ct, r):
+        """How many builders the team should have now; spawning fills up to it and culling trims down to it."""
         if self.alarm and self.cfg["defense"]["heal"] and ct.get_hp() < ct.get_max_hp() and \
                 ct.get_global_resources() >= 2 * ct.get_builder_bot_cost() + 40:
             return self.n_max       # more healers only when the stock also pays for the heals (1 Ti each, R-HEAL-01)
@@ -563,13 +546,11 @@ class CoreUnit:
             if left >= self.cfg["bots"]["eco_more_from"] and ct.get_global_resources() >= 150:
                 t = self.n_max
             return t
-        # home.replace (docs/selection-argument-2.md 5.3): the responders an attacker pins add to the target, cut at n_max
-        p = self.hs.pin_now if (pin and self.cfg["home"]["replace"]) else 0
         a = self.strike.away()
         if a:
-            keep = self.strike.home_keep(self)      # strike.home_keep, gate.reserve's healers (dec_strike)
-            return min(self.n_max, max(self.n_open, a + keep) + p)   # da-5: two stay home
-        return min(self.n_max, self.n_open + p)
+            keep = self.strike.home_keep(self)      # strike.home_keep (dec_strike)
+            return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
+        return min(self.n_max, self.n_open)
 
     def spawn(self, ct, r):
         bc = self.cfg["bots"]
@@ -583,8 +564,6 @@ class CoreUnit:
             return False
         if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
             return False
-        if self.strike.spawn_held(self, ct):
-            return False            # salvo.reserve (dec_strike): the PLACE gate would not stay covered after it
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:
             return False
@@ -635,10 +614,6 @@ class CoreUnit:
             return False
         if reach and any(ct.can_spawn(Position(x, y)) for x, y in reach):
             self.stats["safe_moved"] = self.stats.get("safe_moved", 0) + 1     # a free ring tile in reach was passed over
-        if self.cfg["home"]["replace"] and self.hs.pin_now > 0 and \
-                self.n_alive(ct) >= self.target_builders(ct, r, pin=False):
-            self.stats["rep_spawns"] = self.stats.get("rep_spawns", 0) + 1     # a spawn only home.replace asked for
-            self.rep_born[num] = r
         new_id = ct.spawn_builder(best)
         ct.write_store(comms.S_NEWID, new_id & comms.M32)
         ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6) | dec_claim.core_ring_bits(self))
@@ -735,9 +710,6 @@ class CoreUnit:
         if idle:
             self.cull = set(idle[:extra])
             self.cull_since = r
-            for n in self.cull:
-                if r - self.rep_born.get(n, -1000) <= 20:
-                    self.stats["rep_cull20"] = self.stats.get("rep_cull20", 0) + 1    # home.replace's refutation scene
 
     def write_all(self, ct, r):
         hurt = 1 if ct.get_hp() < ct.get_max_hp() else 0
@@ -768,12 +740,9 @@ class CoreUnit:
                        | ((1 << 26) if self.sched_on else 0) | cv)
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
-        av = dec_claim.core_writes_newnum(self)
         rb = dec_claim.core_ring_bits(self)
-        if av or self.raid_cfg or rb:
+        if self.raid_cfg or rb:
             v = self.newnum | rb
-            if av:
-                v |= dec_claim.core_exempt_bits(self, r)
             if self.raid_cfg:
                 duel = 1 if any(k in ("duel", "duel3", "corner") for xy, k, n in self.hs.alerts) else 0
                 v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, duel)
@@ -794,8 +763,6 @@ class CoreUnit:
         self.volt_done = set()
         for e in self.ores.values():
             if e["kind"] == 1 and e["state"] == comms.ST_CLOSED:
-                if (e["x"], e["y"]) in self.av_closed:
-                    continue            # chain.avoid (13.2 O5): a closure for spike reach waits for the spike to go
                 e["state"] = comms.ST_OPEN
                 e["asg"] = comms.ASG_NONE
 
@@ -854,11 +821,6 @@ class CoreUnit:
             us = ct.get_cpu_time_elapsed() - t0
             if us > self.hs.stats["max_us"]:
                 self.hs.stats["max_us"] = us
-        if self.cfg["home"]["replace"]:
-            self.hs.pin_now = self.hs.pinned(self)     # once a round, after hs.update (read by target_builders)
-            if self.hs.pin_now > 0:
-                self.stats["pin_rounds"] = self.stats.get("pin_rounds", 0) + 1
-                self.stats["pin_max"] = max(self.stats.get("pin_max", 0), self.hs.pin_now)
         a = ct.get_global_ammo()
         if a < self.last_ammo:
             self.ammo_spent += self.last_ammo - a
@@ -869,25 +831,6 @@ class CoreUnit:
         self.control(ct, r)
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
-        dem = False
-        if self.cfg["home"]["replace"] and self.hs.pin_now > 0:
-            n = self.n_alive(ct)
-            dem = self.target_builders(ct, r, pin=False) <= n < self.target_builders(ct, r)
-            held0 = self.stats.get("rsv_spawn_held", 0)
         if self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
-            self.rep_streak = 0
-        elif dem:
-            # report lines only (home.replace's behaviour scene, 7): rounds home.replace asked for a builder and none came,
-            # held by the titanium rules (the value rule of 5.2 or the plain cost) or by anything else (gap, cull, ring)
-            if ct.get_global_resources() < ct.get_builder_bot_cost() + self.cfg["bots"]["reserve_ti"] or \
-                    self.stats.get("rsv_spawn_held", 0) > held0:
-                self.stats["rep_held_value"] = self.stats.get("rep_held_value", 0) + 1
-                self.rep_streak = 0
-            else:
-                self.rep_streak += 1
-                self.stats["rep_held_other"] = self.stats.get("rep_held_other", 0) + 1
-                self.stats["rep_other_max"] = max(self.stats.get("rep_other_max", 0), self.rep_streak)
-        if dem:
-            self.stats["rep_demand"] = self.stats.get("rep_demand", 0) + 1
         self.write_all(ct, r)

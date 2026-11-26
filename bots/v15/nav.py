@@ -55,13 +55,12 @@ def _walk(mem, start, goals, tmpb):
     return None
 
 
-def chain_bfs(mem, sources, goals, rng, ties, avoid=None):
+def chain_bfs(mem, sources, goals, rng, ties):
     """Multi-source search for a conveyor path.
     sources: list of (tile, dir index the conveyor on that tile must face).
     goals: set of tiles at which the search may end (tiles next to the ore).
     Returns [(tile, outdir), ...] from the goal end (p0) to the receiver end (pm), or None.
-    Among shortest paths the one with fewer unknown tiles wins, then random order.
-    avoid (v13 chain.avoid): tiles the path may not use (start, pass or end); None = v12."""
+    Among shortest paths the one with fewer unknown tiles wins, then random order."""
     env = mem.env
     bk = mem.bkind
     nbrs = mem.nbrs
@@ -69,9 +68,6 @@ def chain_bfs(mem, sources, goals, rng, ties, avoid=None):
     mines = mem.mines
     if mines:
         goals = set(g for g in goals if g not in mines)
-    if avoid:
-        goals = set(g for g in goals if g not in avoid)
-        mines = set(mines) | avoid if mines else avoid
     dist = [-1] * N
     par = [-1] * N
     unk = [0] * N

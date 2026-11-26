@@ -3,8 +3,8 @@
 when to place, when to fire. Builder side (Squad.turn, called from Builder.turn for squad builders): walk to the rally
 ring, then build sentinels on the firing tiles. It is the only reader of the strike.*, gate.* and salvo.* settings
 (params.py group dec_strike). The other modules reach it only through the questions below (depart_stock_ok,
-salvo_need_ti, spend_ok, funded, gate_ti, pay_ok, claim_reserve_on, reads_eharv, counts_ti, hb_ti, holds_fire;
-StrikeCtl.home_keep, spawn_held, keeps_reporters, wants_hp_hist) and the declared store fields (S_SQUAD bits 0-18, the
+salvo_need_ti, spend_ok, reads_eharv, counts_ti, hb_ti, holds_fire; StrikeCtl.home_keep, keeps_reporters,
+wants_hp_hist) and the declared store fields (S_SQUAD bits 0-18, the
 S_HEAD phase, the heartbeat stamp's enemy-harvester count with gate.ahead or fold, titanium only for fold alone: comms.py).
 
 The departure gate's stock test is a method slot (strike.depart, DEPART below):
@@ -15,9 +15,8 @@ The departure gate's stock test is a method slot (strike.depart, DEPART below):
              installed, titanium only, the same measure on both sides). While folded the board puts titanium before
              Voltium (dec_claim asks folded()). The builders' questions (core None) keep the threshold.
 A formula method (say the stock at which the salvo's expected damage pays for the economy it leaves) is one more
-function registered with @depart("<name>") taking (cfg, ct, stock, core); core is None when a builder asks (spend_ok,
-dec_claim.duel_pay_wait), so such a method must answer from what a builder knows too, or the builder questions keep the
-threshold. The other gates (gate.*) and the squad rules do not change with it.
+function registered with @depart("<name>") taking (cfg, ct, stock, core); core is None when a builder asks (spend_ok),
+so such a method must answer from what a builder knows too, or the builder questions keep the threshold. The other gates (gate.*) and the squad rules do not change with it.
 
 Rule facts relied on (rules/register.jsonl): a Sentinel hits only the tile it targets (R-SEN-01) and can_fire is True on
 an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot only tiles that hold an enemy entity
@@ -33,7 +32,7 @@ from run_dlog import dl
 import world_home
 from world_econ import need_ti
 
-from params import BUILDER_SCALE_TI, D8, FLOW_WINDOW, HARV_OUT  # noqa: E402 (params.py world_rules)
+from params import D8, FLOW_WINDOW  # noqa: E402 (params.py world_rules)
 
 NAME = "strike"
 DEPART = {}                 # departure stock method name -> function(cfg, ct, stock, core) -> bool
@@ -70,20 +69,20 @@ def folded(core):
 # ---- questions the other modules ask (architecture 12 F1)
 def depart_stock_ok(cfg, ct, stock, core=None):
     """The departure gate's stock test (the bound method strike.depart): True when the stock is enough to leave.
-    Asked by the PREP gate, raid.dry (core_unit.raid_step), spend_ok and dec_claim.duel_pay_wait."""
+    Asked by the PREP gate, raid.dry (core_unit.raid_step) and spend_ok."""
     return DEPART[cfg["strike"]["depart"]](cfg, ct, stock, core)
 
 
 def salvo_need_ti(cfg, ct):
     """The titanium the salvo's first sentinels need at today's prices (world_econ.need_ti with strike.guns). Asked by
-    spike.forward (spikes.py) and spend_ok."""
+    spend_ok and the spikes' reserve rule (spikes.py)."""
     return need_ti(ct, cfg["strike"]["guns"])
 
 
 def spend_ok(b, ct, cost):
     """A spike or a pre-emption conveyor is paid only if the salvo's titanium stays covered once the stock has reached
     the departure gate (the rule of spikes.forward: need_ti). v14 linedef._pay_ok (v15 step 3: world_econ.spend_ok);
-    asked by dec_line (duel spike, ring conveyor) and defend.defend_v (turret.verify)."""
+    asked by dec_line (duel spike, ring conveyor)."""
     ti = ct.get_global_resources()
     if ti < cost:
         return False
@@ -133,48 +132,6 @@ def holds_fire(cfg):
     return bool(cfg["strike"]["hold_fire"])
 
 
-def claim_reserve_on(core, ct):
-    """salvo.reserve holds new claims to the value rule now (dec_claim's assignment): the switch, and the salvo funded
-    and not fired (funded)."""
-    return ct is not None and core.cfg["salvo"]["reserve"] and funded(core, ct)
-
-
-def funded(core, ct):
-    """salvo.reserve as amended (docs/selection-argument-2.md section 13, review O3): a combat map (StrikeCtl.on), the
-    stock (ammo // 2 + voltium) at fire_volt 140 ("ready": the ammo that ends the core, P5) and the salvo not fired.
-    Below 140 Voltium, not titanium, is what binds (review O3), so nothing is held there."""
-    sk = core.strike
-    if not sk.on or sk.phase >= comms.PH_FIRE:
-        return False
-    return ct.get_global_ammo() // 2 + ct.get_global_voltium() >= sk.sc["fire_volt"]
-
-
-def gate_ti(core, ct, rise=0.0):
-    """The titanium the PLACE gate asks for, min(fire_ti, need_ti) (strike.py GO branch), after a scale rise that adds
-    `rise` to need_ti (section 13 / review O7: the value rule aims at the gate it waits for; a rise above 420 moves
-    nothing)."""
-    return min(core.strike.sc["fire_ti"], core.strike.need_ti(ct) + rise)
-
-
-def pay_ok(core, ct, cost, rise, m, payback, spent=0):
-    """The value rule of salvo.reserve (5.2 as amended in 13; a calculation [model] on rule counts, review O13).
-    cost: titanium of the new spending at today's prices; rise: what its scale rise adds to need_ti; m: its conveyors
-    (build rounds m + 1, one action a round, R-ACT-01). Allowed when the gate stays covered after paying
-    (Ti - C >= gate after the rise); otherwise, if payback (a titanium line), when it pays for itself before the gate
-    opens: (C + d) / 2.5 + (m + 1) < W, d = the rise of the gate, W = (gate - Ti) / (2.5 + rate) the rounds still to wait
-    (the forecast term of the departure gate, strike.py PREP; 2.5 = a harvester's output and the passive income).
-    No haul delay is counted (lenient). spent: titanium already allowed this round (claims are not paid at once)."""
-    ti = ct.get_global_resources() - spent
-    g0 = gate_ti(core, ct)
-    g1 = gate_ti(core, ct, rise)
-    if ti - cost >= g1:
-        return True
-    if not payback:
-        return False
-    w = (g0 - ti) / (HARV_OUT + max(0.0, core.rate))
-    return (cost + (g1 - g0)) / HARV_OUT + (m + 1) < w
-
-
 class StrikeCtl:
     def __init__(self, cfg, eco):
         self.cfg = cfg
@@ -188,7 +145,6 @@ class StrikeCtl:
         self.next_try = 0
         self.fire = 0
         self.no_squad_since = -1
-        self.all_in = -1            # salvo.first4: round every living squad builder had arrived (-1: not yet)
         self.starve = 0             # gate.recall: rounds in a row in GO starved of Voltium (5.3)
         self.folded = False         # strike.depart = fold: the economy test fails now (fold_step)
         self.fold_run = 0           # fold: rounds in a row the test said the other state
@@ -209,24 +165,8 @@ class StrikeCtl:
 
     # ---- questions the core asks (architecture 12 F1)
     def home_keep(self, core):
-        """Builders that stay home while the squad is away (target_builders): strike.home_keep, with gate.reserve the
-        healers the hit tiles need (world_home.g_of) if that is more."""
-        keep = self.sc["home_keep"]
-        if core.hs.on and self.cfg["gate"]["reserve"]:
-            keep = max(keep, core.hs.g_need)    # gate.reserve: the healers the hit tiles need (world_home.g_of)
-        return keep
-
-    def spawn_held(self, core, ct):
-        """salvo.reserve (5.2 as amended in section 13): a builder pays nothing back in titanium, so while the salvo is
-        funded it is spawned only when the PLACE gate stays covered after it, need_ti raised by its own scale rise
-        (26.4). Not held while fewer than home_keep builders are home (review O5: da-5 keeps two home). True: hold the
-        spawn this round (counted in rsv_spawn_held)."""
-        if self.cfg["salvo"]["reserve"] and funded(core, ct) and \
-                core.n_alive(ct) - self.away() >= self.sc["home_keep"]:
-            if ct.get_global_resources() - ct.get_builder_bot_cost() < gate_ti(core, ct, BUILDER_SCALE_TI):
-                core.stats["rsv_spawn_held"] = core.stats.get("rsv_spawn_held", 0) + 1
-                return True
-        return False
+        """Builders that stay home while the squad is away (target_builders): strike.home_keep."""
+        return self.sc["home_keep"]
 
     def keeps_reporters(self):
         """gate.reserve2 (docs/selection-argument-2.md 5.4): HomeState keeps every reporter of a remote tile."""
@@ -360,12 +300,11 @@ class StrikeCtl:
                           (r, ct.get_hp(), rho, d, ours, theirs), file=sys.stderr)
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
-            r2 = pressed and self.cfg["gate"]["reserve2"]
-            reserve = pressed and (self.cfg["gate"]["reserve"] or r2)
+            reserve = pressed and self.cfg["gate"]["reserve2"]
             cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
                            key=lambda n: (1 if n in claimed else 0, n))
             if reserve:
-                # gate.reserve (5.4 items 1-2): max(1, min(g_need, home_keep)) builders stay home, and the builders
+                # gate.reserve2 (5.4 items 1-2): max(1, min(g_need, home_keep)) builders stay home, and the builders
                 # answering alerts are among those who stay (never in the squad). One hit tile with k <= 2 keeps the
                 # squad size of v4d; only who stays changes. With too few the squad leaves next round (no lockout)
                 # v11 gate.reserve2 (docs/selection-argument-2.md 5.4): who stays = every holder of a live alert
@@ -375,7 +314,7 @@ class StrikeCtl:
                 stay0 = stay
                 if rho > 0:
                     stay = sc["home_keep"]      # gate.clock (5.3 item 3): the core is being hit: home_keep stay
-                hold = world_home.holders(hs, core) if r2 else hs.alerted
+                hold = world_home.holders(hs, core)
                 free = [n for n in cands if n not in hold]
                 k = min(sc["squad"], len(cands) - stay, len(free))
                 if rho > 0:
@@ -391,9 +330,8 @@ class StrikeCtl:
                     return
                 cands = free
                 hs.stats["reserve_departs"] = hs.stats.get("reserve_departs", 0) + 1
-                if r2:
-                    hs.stats["r2_departs"] = hs.stats.get("r2_departs", 0) + 1
-                    hs.stats["r2_held"] = hs.stats.get("r2_held", 0) + sum(1 for n in hold if n in workers)
+                hs.stats["r2_departs"] = hs.stats.get("r2_departs", 0) + 1
+                hs.stats["r2_held"] = hs.stats.get("r2_held", 0) + sum(1 for n in hold if n in workers)
             elif rho > 0:
                 # gate.clock (5.3 item 3, 13.2 O8): leaving while the core is being hit keeps home_keep builders home
                 # (the number of the PRESSED branch); with too few the squad waits as that branch does
@@ -446,33 +384,14 @@ class StrikeCtl:
                     self.reset(r)
                     return
             arr = len(self.arrived & self.squad)
-            if self.cfg["salvo"]["first4"]:
-                # salvo.first4 (docs/selection-argument-2.md section 13, review O4): place as soon as one living squad
-                # builder has arrived; the late ones still walk to their spots and build after PLACE (squad.py, PLACE
-                # branch). FIRE then waits for min(guns, 4) sentinels (PLACE branch below), so a lone start does not
-                # fire with one (the review's count: median 1 at FIRE when not all had arrived). arrive_wait is not read.
-                ready = arr >= 1
-            else:
-                ready = arr >= len(self.squad) or (self.arrived and r - self.t_phase > sc["arrive_wait"])
+            ready = arr >= len(self.squad) or (self.arrived and r - self.t_phase > sc["arrive_wait"])
             if ready and stock >= sc["fire_volt"] and ct.get_global_resources() >= min(sc["fire_ti"], self.need_ti(ct)):
                 self.phase = comms.PH_PLACE
                 self.t_phase = r
-                self.all_in = r if arr >= len(self.squad) else -1
-                if self.cfg["salvo"]["first4"] and arr < len(self.squad):
-                    core.stats["first_place"] = core.stats.get("first_place", 0) + 1
                 core.stats["places"] = core.stats.get("places", 0) + 1
             return
         if self.phase == comms.PH_PLACE:
-            if self.cfg["salvo"]["first4"]:
-                # salvo.first4: hold_max counts from the round every living squad builder has arrived (when the base
-                # would have placed), not from a lone PLACE; until then only min(guns, 4) built releases the salvo.
-                # Not a new number: the same hold_max, started where the base starts it (implementation choice: without
-                # it a squad that cannot build four would hold fire for ever).
-                if self.all_in < 0 and len(self.arrived & self.squad) >= len(self.squad):
-                    self.all_in = r
-                timeout = self.all_in >= 0 and r - max(self.t_phase, self.all_in) > sc["hold_max"]
-            else:
-                timeout = r - self.t_phase > sc["hold_max"]
+            timeout = r - self.t_phase > sc["hold_max"]
             if self.total_built() >= min(sc["guns"], 4) or timeout or not sc["hold_fire"]:
                 self.phase = comms.PH_FIRE
                 self.fire = 1
