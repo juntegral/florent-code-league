@@ -1396,3 +1396,11 @@
 
 - P1(3484241, 2e96bcb, `docs/build-pkg1-2026-11-26.md`) 받음. 메인 세션이 HEAD에서 끈 판으로 v20 서버 판 35판을 다시 돌렸다. 35/35 같다(`experiments/2026-11-26-build-pkg1/verify_main_off.txt`). 켠 판 로컬 반사실: 켜진 판 10(상대 4), 붙듦 0, interrupted 끝 0, 두 번째 act 0, deliv 잘못 켜짐 0/9.
 - P5: 검토의 필수 다섯을 피하는 코어 쪽 꼴로 다시 적었다(`docs/selection-argument-10.md` §16). 짓기는 Sonnet(있는 길에 조건 하나)이다. 그 뒤 PKG1(P1+P5)의 같음 셋, 켠 판 셈, 부품마다 끈 반사실을 다시 돌린다.
+
+## 2026-11-26 02:40 UTC — 논증 10 묶음 팔 보냄 (v26 = PKG1: P1 + P5)
+
+- v26은 base26 + `line.relay="act"`(P1) + `claim.ghost="core"`(P5) + MARK다. 폴더 해시는 e10631aac0434cf3이고, 짓기 기록과 같다.
+- 보내기 전 확인: 메인 세션이 HEAD에서 끈 판으로 v20 서버 판 35판을 다시 돌렸다. 35/35 같다(`experiments/2026-11-26-build-pkg1b/verify_main_off.txt`).
+- 표 5장을 보냈다. EMPEROR Tung, Pantheon, Torsko, Cookie SE, Erebus에 v20 창과 같은 PIN을 쓰고, 읽을 수 있는 맵 일곱에서 둔다(`experiments/2026-11-26-arg10-send/send.log`). 활성은 20 그대로다.
+- 바탕 팔은 v20 holdn 창을 다시 쓴다(§14.2 7). 같은 PIN이 상대의 제출 판을 고정한다. 바탕 팔은 서술에만 쓰고, 채택은 부품마다 그것만 끈 같은 판 반사실로 한다.
+- 판정은 결과가 오면 §14, §17의 규칙대로 한다.
