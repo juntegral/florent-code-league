@@ -2,6 +2,8 @@
 can_fire is True on an empty tile, where a shot still spends 10 ammo (R-SEN-02); turrets damage my own buildings
 (R-TUR-01); a Gunner's line stops at the first building or bot (R-GUN-01); can_fire on a Launcher raises GameError
 (R-LAU-01), so it is never called there. So every shot goes only at a tile that holds an enemy entity."""
+import sys
+
 from fcode import EntityType, Position
 
 import answer
@@ -43,10 +45,47 @@ def spike_turn(ct, st):
             return
 
 
+def gun_blocked_log(ct, t):
+    """debug.log only (package 2, R-MIN-10, docs/selection-argument-11.md 12.3, 13.5): my gunner's line stops at my own
+    mine on tile t; when the first bot or building behind it on the line (within the gunner's attackable tiles) is an
+    enemy's, one stderr line `DL pkg2 gun_blocked r<round> t u<id> <gx>,<gy> mine=<x>,<y> enemy=<x>,<y> kind=<kind>`.
+    Reads only; changes nothing."""
+    try:
+        me = ct.get_team()
+        bid = ct.get_tile_building_id(t)
+        if bid is None or ct.get_team(bid) != me or ct.get_entity_type(bid) != EntityType.MINE:
+            return
+        p = ct.get_position()
+        dx = (t.x > p.x) - (t.x < p.x)
+        dy = (t.y > p.y) - (t.y < p.y)
+        line = set((q.x, q.y) for q in ct.get_attackable_tiles())
+        x, y = t.x, t.y
+        while True:
+            x += dx
+            y += dy
+            if (x, y) not in line:
+                return
+            q = Position(x, y)
+            o = ct.get_tile_builder_bot_id(q)
+            if o is None:
+                o = ct.get_tile_building_id(q)
+            if o is None:
+                continue
+            if ct.get_team(o) != me:
+                print("DL pkg2 gun_blocked r%d t u%d %d,%d mine=%d,%d enemy=%d,%d kind=%s" % (
+                    ct.get_current_round(), ct.get_id(), p.x, p.y, t.x, t.y, x, y, ct.get_entity_type(o).value),
+                    file=sys.stderr)
+            return
+    except Exception:
+        return
+
+
 def gunner_turn(ct, st, cfg=None):
     t = ct.get_gunner_target()
     if t is None:
         return
+    if cfg is not None and cfg["debug"]["log"]:
+        gun_blocked_log(ct, t)
     e = enemy_at(ct, t, ct.get_team())
     if e is None:
         return

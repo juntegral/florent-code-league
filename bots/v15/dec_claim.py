@@ -23,12 +23,12 @@ Builder side (b = the Builder):
                            (chain.path), the length limits, far_ore, the build order (claim.first)"""
 import sys
 
-from fcode import Position
+from fcode import EntityType, Position
 
 import comms
 import dec_strike
 import world_threat
-from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_SPLIT
+from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT
 from nav import chain_bfs, chain_risk, walk_bfs
 from run_dlog import dl
 
@@ -56,7 +56,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost")
+                 "ring", "path", "ghost", "mine", "rekill")
 
 
 def bind(cfg):
@@ -70,7 +70,14 @@ def bind(cfg):
     p.ghost = cl["ghost"]
     if not (p.ghost is False or p.ghost == "core"):      # by identity (1 == True)
         raise ValueError("claim.ghost")
-    p.ring = bool(ch["ring"])
+    rv = ch["ring"]
+    if not (rv is False or rv is True or rv == "mine"):  # by identity (1 == True)
+        raise ValueError("chain.ring")
+    p.ring = rv is True           # B1: barriers on the first titanium plan's ring
+    p.mine = rv == "mine"         # M1 (argument 11 3.1, 12, 13): mines on the ring of every titanium task
+    p.rekill = cl["rekill"]
+    if not (p.rekill is False or p.rekill == "open"):
+        raise ValueError("claim.rekill")
     p.path = PATHS[ch["path"]]
     p.volt_first = bool(vo["first"])
     p.volt_n = vo["harvesters"]
@@ -438,6 +445,10 @@ def builder_init(b, cfg):
     b.ring_ore = None         # chain.ring: the ore of the one task that may ring (ring_task_init), once per game
     b.ring_bit = False        # chain.ring: the core names me the owner of the game's first titanium ore (S_NEWNUM)
     b.ring_first = None       # chain.ring: (x, y) of the ore I planned a ring for (logging only)
+    b.mring = None            # chain.ring "mine" (M1): my live ring {O, tiles, k, laid, used, paused, end, why, ...} (mine_step)
+    b.rk = {}                 # claim.rekill "open" (M2): killed titanium tile of mine -> round I saw it lost
+    b.rk_sent = set()         # M2: tiles I reopened (once, until my harvester stands there again or it dies again)
+    b.rk_why = {}             # M2: tile -> the last skip reason written (debug.log: a line when it changes)
 
 
 def builder_read(b, ct, raw_ctrl):
@@ -507,7 +518,9 @@ def plan(b, ct, t, r):
             if not has_h and v in conn:
                 b.report_join(v, r, False, O)
             return
-    goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and mem.bkind[v] == 0)
+    # chain.ring "mine" (argument 11 12.3): my own mine is a free tile for the chain (do_task destroys it and builds, R-MIN-09);
+    # with no mine of mine on the map (M1 off) this is the base's test
+    goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and (mem.bkind[v] == 0 or mem.own_mine(v)))
     sources = b.sources(conn, r)
     lim = p.max_chain
     if mem.env[O] == 4:
@@ -600,7 +613,11 @@ def ring_step(b, ct, t, O):
       the one cost factor, R-SCALE-01): one averted spike kill, which costs at least the harvester's rebuild, pays for
       the ring. The builder turns (k builds and the walks between, R-ACT-01) and the +1% scale each barrier adds
       (docs/florent-docs.md:1704) are the price that rule does not count (open for the stage-3 argument).
-    Never on economy maps or scripted chains (plan returns before)."""
+    Never on economy maps or scripted chains (plan returns before).
+    chain.ring "mine" (M1) goes to mine_step instead."""
+    if b.cp.mine:
+        mine_step(b, ct, t, O)
+        return
     if not b.cp.ring or b.eco:
         return
     mem = b.mem
@@ -959,3 +976,314 @@ def pick_task(b):
         b.task_drop_dl(b.task, "pick_board_gone")      # debug.log only: the board no longer claims the ore for me
     b.task = None
     return None
+
+
+# ============================== package 2 "가시 막기" (docs/selection-argument-11.md 3, 4 (다), 5, 8; 12 and 13 win over them)
+# M1 chain.ring "mine": the ring of every titanium task gets a mine on each free tile; M2 claim.rekill "open": a builder that
+# senses one of my killed titanium harvester tiles empty, with no enemy spike beside it, reopens that ore once. The
+# commitment of a ring (start, pause, end) is written in Builder.commit_step; the DL lines go to stderr under debug.log only
+# (MARK's stdout and dots are not touched, so the off arms play byte for byte as the base).
+RING_ENDS = ("done", "h_lost", "spiked", "ti", "nostand", "fail", "task")
+
+
+def p2_dl(b, ct, what, xy, rest=""):
+    """debug.log only: one stderr line `DL pkg2 <what> r<round> b<num>@<birth> u<id> <x>,<y> <rest>`."""
+    if b.logon:
+        print("DL pkg2 %s r%d b%s@%d u%d %d,%d %s" % (what, ct.get_current_round(), "?" if b.num is None else b.num,
+                                                      b.start_round, ct.get_id(), xy[0], xy[1], rest), file=sys.stderr)
+
+
+def mine_covered(mem, v):
+    """M1: a ring tile needs no mine: a building of either team stands there (R-BLD-04: nothing else can be built on it; my
+    mine there R-MIN-07), it is a wall or void, or it holds an enemy mine I found (the enemy's own building)."""
+    return mem.bkind[v] != 0 or mem.env[v] == 2 or mem.env[v] == 5 or v in mem.mines
+
+
+def mine_step(b, ct, t, O):
+    """M1, the chain plan's step `ring` with chain.ring "mine" (argument 11 3.1, 8 item 3; 12.3): for every titanium task
+    (env 3; not economy maps, not scripted chains or the claim-only and contest plans, which return before), after the
+    harvester and chain jobs the task gets a job ("m", v) for every free tile v of the harvester's 8 neighbours: on the map,
+    not a wall or void, no building, not a tile of this plan's own jobs (its conveyors cover it), not my core's 4 x 4 block
+    (an enemy spike cannot stand there, R-SPK-02), not a found enemy mine. Ore tiles are in (R-BLD-01: a mine may stand on
+    ore; a later harvester there destroys it first, R-MIN-09). No shut-in rule and no k x price rule (a mine does not block
+    walking, R-MIN-05; 3.1 "판 안의 값 규칙(없음)"). The ring is the task's, not the plan's: a replan keeps the tiles not
+    covered yet. The commitment's end conditions are checked in mring_check (commit_step) and do_mine."""
+    if b.eco:
+        return
+    mem = b.mem
+    mr = t.get("mring")
+    if b.mring is not None and b.mring is not mr:
+        mring_check(b, ct, ct.get_current_round(), "task")    # the ring of a task that left me this turn ends first
+    if mr is not None:
+        if mr["end"] is None:
+            planned = set(j[1] for j in t["jobs"])
+            t["jobs"].extend(("m", v) for v in mr["tiles"] if v not in planned and not mine_covered(mem, v))
+        return
+    if mem.env[O] == 0:
+        t["ring_later"] = True      # decided when I see the ore (ring_seen): the board cannot tell its kind
+        return
+    if mem.env[O] != 3:
+        return                      # titanium only (the lever is titanium; m4)
+    W = b.W
+    H = b.H
+    planned = set(j[1] for j in t["jobs"])
+    core = b.core_xy()
+    cblock = set()
+    if core is not None:
+        cblock = set(y * W + x for x, y in ((core[0] + dx, core[1] + dy) for dx in range(-1, 3) for dy in range(-1, 3))
+                     if 0 <= x < W and 0 <= y < H)
+    ox = O % W
+    oy = O // W
+    tiles = []
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            x = ox + dx
+            y = oy + dy
+            if not (dx or dy) or not (0 <= x < W and 0 <= y < H):
+                continue
+            v = y * W + x
+            if v in planned or v in cblock or mine_covered(mem, v):
+                continue
+            tiles.append(v)
+    mr = {"O": O, "tiles": tiles, "k": len(tiles), "r0": ct.get_current_round(), "laid": 0, "early": 0, "used": 0,
+          "paused": 0, "spell": 0, "pauses": 0, "end": None, "why": None, "logged": False, "h_seen": False,
+          "head": False}
+    t["mring"] = mr
+    t["jobs"].extend(("m", v) for v in tiles)
+    b.mring = mr
+    b.stats["mring_plans"] = b.stats.get("mring_plans", 0) + 1
+
+
+def mring_end(b, t, mr, why):
+    """M1: the ring's commitment ends (RING_ENDS); its jobs not done leave the task. The line is written by commit_step."""
+    if mr["end"] is not None:
+        return
+    mr["end"] = b.ct.get_current_round()
+    mr["why"] = why
+    if t is not None and t.get("jobs"):
+        t["jobs"] = [j for j in t["jobs"] if j[0] != "m"]
+
+
+def mring_check(b, ct, r, st):
+    """M1, Builder.commit_step: the end conditions of my live ring, after this turn's decision, and its lines (start once,
+    pause per round, end once). `task` also when the board no longer shows the ore claimed by me. `done`: every ring tile is covered (any building, R-BLD-04); `h_lost`: the harvester I saw
+    standing on the ore is gone from my map; `spiked`: a known enemy spike stands in the ring (world_threat spike_reach of
+    the ore: the spot is taken, it dies in 9 rounds); `task`: the task ended or left me otherwise (finish, replan limit,
+    the board, the squad's drop). `ti`, `nostand`, `fail` are set in do_mine / mine_early. Pause (not an end): another
+    branch took the turn (st != "task": defend, emergency, ld, squad, hold, ...); the ring's jobs stay in the task."""
+    mr = b.mring
+    if mr is None:
+        return
+    mem = b.mem
+    O = mr["O"]
+    t = b.task
+    if mr["end"] is None:
+        mine = t is not None and t.get("mring") is mr
+        if mine and b.num is not None:
+            # the board no longer gives me the ore (the core took it back while another branch held my turns, e.g. the
+            # squad: the task is not mine any more, pick_task drops it when it runs again)
+            xo = O % b.W
+            yo = O // b.W
+            mine = any(x == xo and y == yo and state == comms.ST_CLAIMED and asg == b.num
+                       for x, y, kind, state, asg in b.board)
+        hnow = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+        if hnow:
+            mr["h_seen"] = True
+        if all(mine_covered(mem, v) for v in mr["tiles"]):
+            mring_end(b, t if mine else None, mr, "done")
+        elif mr["h_seen"] and not hnow:
+            mring_end(b, t if mine else None, mr, "h_lost")
+        elif not mine:
+            mring_end(b, None, mr, "task")
+        elif world_threat.has(world_threat.threat(mem, ct).spike_reach, O):
+            mring_end(b, t, mr, "spiked")
+    xy = (O % b.W, O // b.W)
+    if b.logon and not mr["logged"]:
+        mr["logged"] = True
+        p2_dl(b, ct, "ring start", xy, "k=%d tiles=%s r0=%d" % (
+            mr["k"], ";".join("%d:%d" % (v % b.W, v // b.W) for v in mr["tiles"]) or "-", mr["r0"]))
+    if mr["end"] is None:
+        if st != "task":
+            if mr["spell"] == 0:
+                mr["pauses"] += 1
+            mr["spell"] += 1
+            mr["paused"] += 1
+            p2_dl(b, ct, "ring pause", xy, "why=%s n=%d tot=%d" % (st, mr["spell"], mr["paused"]))
+        else:
+            mr["spell"] = 0
+        return
+    left = sum(1 for v in mr["tiles"] if not mine_covered(mem, v))
+    p2_dl(b, ct, "ring end", xy, "why=%s k=%d laid=%d early=%d used=%d paused=%d pauses=%d left=%d h=%d r0=%d" % (
+        mr["why"], mr["k"], mr["laid"], mr["early"], mr["used"], mr["paused"], mr["pauses"], left,
+        1 if mr["h_seen"] else 0, mr["r0"]))
+    b.mring = None
+
+
+def mine_gate(ct):
+    """M1's Ti gate (3.1, 4 (다) `ti`): after the mine the balance stays >= the harvester price now (engine prices)."""
+    return ct.get_global_resources() - ct.get_mine_cost() >= ct.get_harvester_cost()
+
+
+def mine_lay(b, ct, t, mr, v, early):
+    """M1: lay my mine on ring tile v (orthogonally beside me, I can act, the gate passed). Returns True when built."""
+    P = Position(v % b.W, v // b.W)
+    if not ct.can_build_mine(P):
+        return False
+    ct.build_mine(P)
+    b.mem.set_building(v, -1, K_MINE, 1, 0)
+    b.did = True
+    mr["laid"] += 1
+    if early:
+        mr["early"] += 1
+    t["jobs"] = [j for j in t["jobs"] if not (j[0] == "m" and j[1] == v)]
+    b.stats["mring_mines"] = b.stats.get("mring_mines", 0) + 1
+    mem = b.mem
+    O = mr["O"]
+    p2_dl(b, ct, "ring mine", (O % b.W, O // b.W), "at=%d,%d n=%d early=%d h=%d ti=%d hc=%d" % (
+        P.x, P.y, mr["laid"], 1 if early else 0, 1 if (mem.bkind[O] == K_HARV and mem.bteam[O] == 1) else 0,
+        ct.get_global_resources(), ct.get_harvester_cost()))
+    return True
+
+
+def mine_job_round(b, ct, mr, kind):
+    """M1, 13.5: one round of this builder's turn went to the ring (job `m`: walk, build or wait; or ring_early)."""
+    mr["used"] += 1
+    O = mr["O"]
+    if b.logon and not mr["head"]:
+        mr["head"] = True
+        p2_dl(b, ct, "ring head", (O % b.W, O // b.W), "kind=%s" % kind)
+    p2_dl(b, ct, "ring job", (O % b.W, O // b.W), "kind=%s n=%d" % (kind, mr["used"]))
+
+
+def mine_early(b, ct, t, O, here, stand):
+    """M1, ring_early for mines (8 item 3: fewer walks): while a chain or harvester job of this task is the head and I am
+    about to walk away to its stand tiles, a ring tile orthogonally beside me that needs a mine gets it now (the turn is
+    used, R-ACT-01). No shut-in checks: a mine does not block walking (R-MIN-05). The ore must still be free of any building
+    but my harvester (else the task is about to end). Returns True when it built. An early ring whose task then ends with
+    no harvester is counted apart (13.4 B7: `ring end why=task h=0`)."""
+    mr = t.get("mring")
+    if mr is None or mr["end"] is not None:
+        return False
+    mem = b.mem
+    if mem.bkind[O] != 0 and not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
+        return False
+    rest = set(j[1] for j in t["jobs"] if j[0] == "m")
+    if not rest or not ct.can_act():
+        return False
+    for v, d in mem.nbrs(here):
+        if v not in rest or mine_covered(mem, v) or mem.env[v] not in (1, 3, 4):
+            continue
+        if not mine_gate(ct):
+            return False        # not here: the gate ends the ring only when a mine is the job (do_mine)
+        if mine_lay(b, ct, t, mr, v, True):
+            mine_job_round(b, ct, mr, "early")
+            return True
+    return False
+
+
+def mine_pick(b, t, here):
+    """M1, ring_pick for mines (no shut-in rule): the head job is a ring mine; the ring tile beside me goes first, else the
+    one whose stand is the nearest walk from here (one nav.walk_bfs to every stand of the ring tiles left). Asked again only
+    when the head changes."""
+    jobs = t["jobs"]
+    if not jobs or jobs[0][0] != "m" or t.get("mring_head") == jobs[0][1]:
+        return
+    mem = b.mem
+    rest = [j[1] for j in jobs if j[0] == "m"]
+    t["mring_head"] = jobs[0][1]
+    if len(rest) < 2:
+        return
+    near = set(u for u, d in mem.nbrs(here))
+    pick = next((v for v in rest if v in near), None)
+    if pick is None:
+        stands = {}
+        for v in rest:
+            stands[v] = set(u for u, d in mem.nbrs(v) if b.standable(u) and u not in mem.mines)
+        goals = set()
+        for sv in stands.values():
+            goals |= sv
+        path = walk_bfs(mem, here, goals, set(b.tmpb)) if goals else None
+        if path is None:
+            return
+        end = path[-1] if path else here
+        pick = next((v for v in rest if end in stands[v]), None)
+    if pick is None or pick == jobs[0][1]:
+        return
+    k = next(i for i, j in enumerate(jobs) if j[0] == "m" and j[1] == pick)
+    jobs.insert(0, jobs.pop(k))
+    t["mring_head"] = pick
+
+
+def rekill_lost(b, lost):
+    """M2 (claim.rekill "open", argument 11 3.2, 8 item 5): my titanium harvesters seen disappearing this turn
+    (MapMem.lost) become killed tiles; a tile I reopened before is forgotten when it dies again."""
+    mem = b.mem
+    r = b.ct.get_current_round()
+    for kind, team, i in lost:
+        if kind == K_HARV and team == 1 and mem.env[i] == 3:
+            b.rk[i] = r
+            b.rk_sent.discard(i)
+            b.rk_why.pop(i, None)
+
+
+def rekill_step(b, ct, r):
+    """M2: for each killed titanium tile of mine I know, by this turn's sensing only (verdict-arg10 V4: never the map
+    alone): the tile and its 8 neighbours are all in my vision (ct.is_in_vision), no building stands on the tile
+    (ct.get_tile_building_id; my harvester there again: forget the tile), no enemy spike stands on its 8 neighbours, and
+    the board shows the ore closed (the R_DONE of its old task; an open or claimed ore is being handled). Then R_REOPEN
+    once (the core opens a closed ore: core_unit.process_reports). Titanium only. The core's P5 (claim.ghost "core") keeps
+    the reopened ore from a worker that ended it."""
+    if not b.rk:
+        return
+    mem = b.mem
+    W = b.W
+    H = b.H
+    me = ct.get_team()
+    for i in list(b.rk):
+        x = i % W
+        y = i // W
+        P = Position(x, y)
+        if mem.bkind[i] == K_HARV and mem.bteam[i] == 1:
+            del b.rk[i]                 # my harvester stands there again (rebuilt)
+            b.rk_sent.discard(i)
+            b.rk_why.pop(i, None)
+            continue
+        if i in b.rk_sent:
+            continue
+        why = None
+        if not ct.is_in_vision(P):
+            why = "unseen"
+        else:
+            nb = [Position(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                  if (dx or dy) and 0 <= x + dx < W and 0 <= y + dy < H]
+            if not all(ct.is_in_vision(q) for q in nb):
+                why = "unseen"
+            else:
+                bid = ct.get_tile_building_id(P)
+                if bid is not None:
+                    if ct.get_team(bid) != me:
+                        why = "enemy_bld"
+                    elif ct.get_entity_type(bid) == EntityType.HARVESTER:
+                        del b.rk[i]
+                        b.rk_why.pop(i, None)
+                        continue
+                    else:
+                        why = "own_bld"
+                if why is None:
+                    for q in nb:
+                        qb = ct.get_tile_building_id(q)
+                        if qb is not None and ct.get_team(qb) != me and ct.get_entity_type(qb) == EntityType.SPIKE:
+                            why = "spike"
+                            break
+                if why is None and (x, y) not in b.board_closed:
+                    why = "notclosed"
+        if why is not None:
+            if b.rk_why.get(i) != why:
+                b.rk_why[i] = why
+                p2_dl(b, ct, "rekill skip", (x, y), "why=%s lost=%d" % (why, b.rk[i]))
+            continue
+        b.queue.append({"typ": comms.R_REOPEN, "x": x, "y": y, "sent": 0})
+        b.rk_sent.add(i)
+        b.rk_why[i] = "open"
+        b.stats["rekill_open"] = b.stats.get("rekill_open", 0) + 1
+        p2_dl(b, ct, "rekill open", (x, y), "lost=%d" % b.rk[i])

@@ -64,7 +64,7 @@ CFG_LAYOUT = (
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep")),
-    ("claim", ("first", "contest", "ghost", "assign")),
+    ("claim", ("first", "contest", "ghost", "rekill", "assign")),
     ("posture", ("split", "near_d")),
 )
 
@@ -288,6 +288,18 @@ _p("claim.contest", False, SWITCH)
 #   (card I1, one owner per resource). 출처: docs/selection-argument-10.md 16 (15 is replaced). 상태: switch (False in the
 #   base; "core" in entries.PKG1).
 _p("claim.ghost", False, SWITCH)
+# claim.rekill — "open": a builder that this turn senses one of my killed titanium harvester tiles (seen lost on its map,
+#   MapMem.lost) empty — the tile and its 8 neighbours in its vision, no building on the tile, no enemy spike on the 8
+#   neighbours (get_tile_building_id this turn, never the map alone) — and sees the ore closed on the board, sends the
+#   existing R_REOPEN once for it (the core opens a closed ore, core_unit.process_reports). Titanium only.
+#   Logs (debug.log only): `DL pkg2 rekill open|skip ...` (skip on a change of reason: unseen, own_bld, enemy_bld, spike,
+#   notclosed).
+#   왜: of my spike-killed tiles 50-64% see the spike leave, but only 6% are built again (T 26%); the rebuilt ones die again
+#   61% of the time unless the ring covers them, so M2 goes with M1 (argument 11 1 item 6, 3.2; cards I6 4, H11, 가설).
+#   The reopened ore must not go back to the worker that ended it: P5 (claim.ghost "core") is on in both arms (12.5).
+#   출처: docs/selection-argument-11.md 3.2, 8 item 5, 12, 13 (verdict-arg10 V4: this turn's sensing only).
+#   상태: switch (False in the base; "open" in entries.PKG2).
+_p("claim.rekill", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -302,6 +314,21 @@ _p("claim.ghost", False, SWITCH)
 #   the game, named once by the core (the worker it gives the first titanium ore to; comms.pack_ring_owner, S_NEWNUM bits
 #   26-29) and taken by that builder's first task made under the bit (dec_claim.ring_task_init); decided once per task.
 #   Entries: RING (on SHIP3D), RING20 (on v20).
+#   "mine" (M1, package 2 "가시 막기"): every titanium task (not the first plan only) gets, after its harvester and chain, a
+#   mine on every free tile of the harvester's 8 neighbours (ore tiles included; walls, void, buildings, the plan's own
+#   conveyor tiles, my core's 4 x 4 block and found enemy mines left out), dec_claim.mine_step / Builder.do_mine. No
+#   shut-in rule and no k x price rule; the Ti gate: the balance after a mine stays >= the harvester price (else the ring
+#   ends). Ends: done, h_lost, spiked, ti, nostand, fail (3 refused builds on one tile), task (the task left me);
+#   defend, emergency, ld and the other branches pause it (DL pkg2 ring pause). Holes after `done` are not laid again
+#   (12.2). My own mines are walkable and standable and yield (destroy, then build in the same round) to my conveyors and
+#   harvesters (nav, Builder.standable, dec_claim.plan, Builder.do_task: R-MIN-05, R-MIN-09). Logs (debug.log only):
+#   `DL pkg2 ring start|head|job|mine|pause|end`, `DL pkg2 mine_yield`.
+#   왜 ("mine"): an enemy cannot build anything on my mine's tile (R-MIN-07, probe P41) and an enemy builder that steps on
+#   it dies (R-MIN-08); 85-88% of my spike-killed Ti harvesters were killed from a ring tile free when the harvester stood,
+#   and 47% of the placers stood on a ring tile; the top teams lay mines (2.16 within Chebyshev 2 of a live harvester).
+#   Mines rather than barriers: they do not block my walks (B1 was cut to one map by its shut-in rule).
+#   출처 ("mine"): docs/selection-argument-11.md 3.1, 4 (다), 8, 12 (wins), 13 (wins over 12); rules/probe-mines-2026-11-26.md.
+#   상태 ("mine"): switch (entries.PKG2, PKG2_NOM2; off in PKG2_BASE, PKG2_NOM1).
 _p("chain.ring", False, SWITCH)
 # chain.path — the chain plan's path method (dec_claim.PATHS): bfs = the shortest conveyor path (nav.chain_bfs, v14);
 #   risk = the bfs path, or, when it runs through the reach of a known enemy spike (world_threat), the cheapest path in

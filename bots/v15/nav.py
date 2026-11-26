@@ -2,12 +2,13 @@
 import heapq
 from collections import deque
 
-from mapmem import K_CONV, K_SPLIT
+from mapmem import K_CONV, K_MINE, K_SPLIT
 
 
 def walk_bfs(mem, start, goals, tmpb):
     """Shortest walk from start to any tile in goals. Returns the list of tiles after start
-    (empty when start is a goal) or None. Unknown tiles count as passable. Found mines are blocked.
+    (empty when start is a goal) or None. Unknown tiles count as passable. Found (enemy) mines are blocked; my own mines
+    are passable (R-MIN-05, argument 11 12.3; none exist unless chain.ring "mine" laid them).
     With danger costs known (enemy turrets) the walk is the cheapest one (Dial's buckets, costs 1 + danger).
     c3.narrow: tiles in reach of a known enemy spike (mem.blocked) are left out while another walk exists; the start and
     the goals themselves are never left out."""
@@ -27,6 +28,7 @@ def _walk(mem, start, goals, tmpb):
         return walk_cost(mem, start, goals, tmpb)
     env = mem.env
     bk = mem.bkind
+    bt = mem.bteam
     nbrs = mem.nbrs
     prev = [-2] * mem.N
     prev[start] = -1
@@ -46,7 +48,7 @@ def _walk(mem, start, goals, tmpb):
                 if e == 2 or e == 5:
                     continue
                 k = bk[v]
-                if k and k != K_CONV and k != K_SPLIT:
+                if k and k != K_CONV and k != K_SPLIT and not (k == K_MINE and bt[v] == 1):
                     continue
                 if v in tmpb:
                     continue
@@ -63,6 +65,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
     Among shortest paths the one with fewer unknown tiles wins, then random order."""
     env = mem.env
     bk = mem.bkind
+    bt = mem.bteam              # my own mine is a free tile for a chain (do_task destroys it and builds, R-MIN-09)
     nbrs = mem.nbrs
     N = mem.N
     mines = mem.mines
@@ -79,7 +82,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
         rng.shuffle(sources)
         rot = rng.randrange(4)
     for s, dr in sources:
-        if dist[s] < 0 and env[s] in (0, 1) and bk[s] == 0 and s not in mines:
+        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1)) and s not in mines:
             dist[s] = 0
             unk[s] = 1 if env[s] == 0 else 0
             outd[s] = dr
@@ -102,7 +105,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
             nb = nb[k:] + nb[:k]
         for v, d in nb:
             e = env[v]
-            if (e == 0 or e == 1) and bk[v] == 0 and v not in mines:
+            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1)) and v not in mines:
                 nu = unk[u] + (1 if e == 0 else 0)
                 if dist[v] < 0:
                     dist[v] = dist[u] + 1
@@ -131,6 +134,7 @@ def chain_risk(mem, sources, goals, risk, w):
     chain_bfs: [(tile, outdir), ...] from the goal end to the receiver end, or None."""
     env = mem.env
     bk = mem.bkind
+    bt = mem.bteam              # my own mine is a free tile for a chain (do_task destroys it and builds, R-MIN-09)
     nbrs = mem.nbrs
     N = mem.N
     mines = mem.mines
@@ -144,7 +148,7 @@ def chain_risk(mem, sources, goals, risk, w):
     hp = []
     k = 0
     for s, dr in sources:
-        if dist[s] < 0 and env[s] in (0, 1) and bk[s] == 0 and s not in mines:
+        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1)) and s not in mines:
             c = 1 + (w if (risk >> s) & 1 else 0)
             dist[s] = c
             unk[s] = 1 if env[s] == 0 else 0
@@ -166,7 +170,7 @@ def chain_risk(mem, sources, goals, risk, w):
             if done[v]:
                 continue
             e = env[v]
-            if (e == 0 or e == 1) and bk[v] == 0 and v not in mines:
+            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1)) and v not in mines:
                 nc = c + 1 + (w if (risk >> v) & 1 else 0)
                 nu = u_unk + (1 if e == 0 else 0)
                 if dist[v] < 0 or nc < dist[v] or (nc == dist[v] and nu < unk[v]):
@@ -182,6 +186,7 @@ def chain_risk(mem, sources, goals, risk, w):
 def walk_cost(mem, start, goals, tmpb):
     env = mem.env
     bk = mem.bkind
+    bt = mem.bteam
     nbrs = mem.nbrs
     dg = mem.danger
     N = mem.N
@@ -213,7 +218,7 @@ def walk_cost(mem, start, goals, tmpb):
                 if e == 2 or e == 5:
                     continue
                 k = bk[v]
-                if k and k != K_CONV and k != K_SPLIT:
+                if k and k != K_CONV and k != K_SPLIT and not (k == K_MINE and bt[v] == 1):
                     continue
                 if v in tmpb:
                     continue

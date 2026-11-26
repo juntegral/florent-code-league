@@ -18,7 +18,7 @@ import mines
 import spikes
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
-from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_SPLIT, MapMem)
+from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, MapMem)
 from nav import walk_bfs
 
 # The state slot's vocabulary (Builder.state, written by Builder.commit_step / set_state; docs/build-stateslot-2026-11-26.md):
@@ -496,7 +496,8 @@ class Builder:
         nxt = path[0]
         d = mem.dir_between(i, nxt)
         if (not self.eco or self.v4eco("stale")) and \
-                (mem.env[nxt] in (2, 5) or (mem.bkind[nxt] and mem.bkind[nxt] not in (K_CONV, K_SPLIT))):
+                (mem.env[nxt] in (2, 5) or (mem.bkind[nxt] and mem.bkind[nxt] not in (K_CONV, K_SPLIT)
+                                            and not mem.own_mine(nxt))):
             if wl:
                 self.ev("walk stale (%d,%d) env=%d bk=%d" % (nxt % W, nxt // W, mem.env[nxt], mem.bkind[nxt]))
             self.path = None      # the path ran into a tile found blocked since it was made
@@ -577,7 +578,8 @@ class Builder:
         if e == 2 or e == 5:
             return False
         k = mem.bkind[v]
-        return k == 0 or k == K_CONV or k == K_SPLIT
+        # my own mine: R-MIN-05 (argument 11 12.3); only chain.ring "mine" lays one, so with it off this is the base's test
+        return k == 0 or k == K_CONV or k == K_SPLIT or (k == K_MINE and mem.bteam[v] == 1)
 
     def stand_ok(self, v):
         """standable, and (c3.narrow) not in reach of a known enemy spike."""
@@ -780,6 +782,8 @@ class Builder:
         mem = self.mem
         if j[0] == "b":
             return mem.bkind[j[1]] != 0          # chain.ring: any building on the tile covers it (R-BLD-04)
+        if j[0] == "m":
+            return dec_claim.mine_covered(mem, j[1])     # chain.ring "mine": any building covers it, or a wall
         if j[0] == "c":
             i = j[1]
             return mem.bkind[i] == K_CONV and mem.bteam[i] == 1 and mem.bdir[i] == j[2] + 1
@@ -794,7 +798,8 @@ class Builder:
         if mem.env[O] not in (0, 3, 4):
             self.finish(t, comms.R_BLOCKED, "env")
             return
-        if mem.bkind[O] != 0 and not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
+        if mem.bkind[O] != 0 and not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1) and not mem.own_mine(O):
+            # (my own mine on the ore is destroyed and the harvester built in the same round: argument 11 12.3, R-MIN-09)
             self.finish(t, comms.R_BLOCKED, "other_bld")
             return
         if t["jobs"] is None:
@@ -827,6 +832,9 @@ class Builder:
                     if k:
                         jobs.insert(0, jobs.pop(k))
                     break
+        if jobs[0][0] == "m":
+            self.do_mine(ct, t, O, r)                # chain.ring "mine": the ring's mines (M1)
+            return
         if jobs[0][0] == "b":
             pos0 = ct.get_position()
             dec_claim.ring_pick(self, t, O, pos0.y * self.W + pos0.x)    # chain.ring: the nearest ring tile first
@@ -839,7 +847,9 @@ class Builder:
             dec_claim.ring_dropped(t, tile)
             jobs.pop(0)                          # chain.ring: a ring tile that cannot take a barrier is left (no replan)
             return
-        if e == 2 or e == 5 or k != 0 or (job[0] == "c" and e in (3, 4)) or (job[0] == "h" and e in (1, 2, 5)):
+        own = k != 0 and mem.own_mine(tile)      # chain.ring "mine": my mine yields to my conveyor or harvester (R-MIN-09)
+        if e == 2 or e == 5 or (k != 0 and not own) or (job[0] == "c" and e in (3, 4)) or \
+                (job[0] == "h" and e in (1, 2, 5)):
             self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
             return
         stand = self.narrow(set(v for v, d in mem.nbrs(tile) if self.standable(v)))
@@ -867,6 +877,11 @@ class Builder:
             here0 = pos0.y * self.W + pos0.x
             if here0 not in stand and dec_claim.ring_early(self, ct, t, O, here0, stand):
                 return                           # chain.ring: a ring tile beside me before I walk on (dec_claim)
+        if t.get("mring") is not None:
+            pos0 = ct.get_position()
+            here0 = pos0.y * self.W + pos0.x
+            if here0 not in stand and dec_claim.mine_early(self, ct, t, O, here0, stand):
+                return                           # chain.ring "mine": a ring mine beside me before I walk on (dec_claim)
         res = self.go(ct, stand, ("stand", tile))
         if res == "nopath" and job[0] == "b":
             pos0 = ct.get_position()
@@ -889,6 +904,15 @@ class Builder:
         if ct.get_global_resources() < cost:
             return
         P = Position(tile % self.W, tile // self.W)
+        if own:
+            # chain.ring "mine" (argument 11 12.3): my mine on this conveyor / harvester tile is destroyed (no Ti, no
+            # cooldown, R-DES-01) and the build made in the same round (R-MIN-09). Not when the build cannot follow now:
+            # I cannot act, or a bot stands on a harvester tile (only a conveyor can go under a bot, R-BLD-02)
+            if not ct.can_act() or (job[0] == "h" and ct.get_tile_builder_bot_id(P) is not None) or not ct.can_destroy(P):
+                return
+            ct.destroy(P)
+            mem.clear_building(tile)
+            dec_claim.p2_dl(self, ct, "mine_yield", (P.x, P.y), "job=%s ore=%d,%d" % (job[0], t["x"], t["y"]))
         if job[0] == "c":
             ok = ct.can_build_conveyor(P, DIRS[job[2]])
         elif job[0] == "b":
@@ -928,6 +952,64 @@ class Builder:
             elif t["fails"] >= 3:
                 t["fails"] = 0
                 self.replan(t, "buildfail %s ti=%s botat=%s bld=%s env=%s" % (job, ct.get_global_resources(), ct.get_tile_builder_bot_id(P), ct.get_tile_building_id(P), ct.get_tile_env(P)))
+
+    def do_mine(self, ct, t, O, r):
+        """chain.ring "mine" (M1, argument 11 3.1, 4 (다), 8 item 4; 12, 13): the head job of task t is a ring mine. The
+        harvester must stand on my map (else the ring ends `h_lost`; m2), no known enemy spike in the ring (`spiked`). The
+        nearest ring tile first (dec_claim.mine_pick); walk to a stand (any standable neighbour: my mines too; none ->
+        `nostand`; no walk, unless only my builders block it for a few rounds -> `nostand`); at the stand the Ti gate
+        (balance after the mine >= harvester price, else `ti`) and the build. A tile that refuses the mine 3 times with
+        nobody on it ends the ring `fail` (one free tile is still a spike spot: all or none, argument 11 1 item 3). An
+        enemy mine found there covers the tile. Every such round is a job round (13.5)."""
+        mem = self.mem
+        mr = t["mring"]
+        if not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
+            dec_claim.mring_end(self, t, mr, "h_lost")
+            return
+        if world_threat.has(world_threat.threat(mem, ct).spike_reach, O):
+            dec_claim.mring_end(self, t, mr, "spiked")
+            return
+        pos0 = ct.get_position()
+        here = pos0.y * self.W + pos0.x
+        dec_claim.mine_pick(self, t, here)
+        jobs = t["jobs"]
+        tile = jobs[0][1]
+        stand = self.narrow(set(v for v, d in mem.nbrs(tile) if self.standable(v) and v not in mem.mines))
+        if not stand:
+            dec_claim.mring_end(self, t, mr, "nostand")
+            return
+        res = self.go(ct, stand, ("stand", tile))
+        if res == "nopath":
+            if dec_claim.ring_wait(self, here, stand):
+                dec_claim.mine_job_round(self, ct, mr, "wait")
+                return
+            dec_claim.mring_end(self, t, mr, "nostand")
+            return
+        if res != "here":
+            dec_claim.mine_job_round(self, ct, mr, "walk")
+            return
+        dec_claim.mine_job_round(self, ct, mr, "build")
+        if not ct.can_act():
+            return
+        if not dec_claim.mine_gate(ct):
+            dec_claim.mring_end(self, t, mr, "ti")
+            return
+        if dec_claim.mine_lay(self, ct, t, mr, tile, False):
+            t["fails"] = 0
+            return
+        P = Position(tile % self.W, tile // self.W)
+        if ct.get_tile_builder_bot_id(P) is not None:
+            return                               # a bot stands there: only a conveyor goes under a bot (R-BLD-02)
+        if not self.eco and self.cfg["mines"]["detect"] and mines.probe(ct, mem, P, tile):
+            if tile not in mem.mines:
+                mem.mines.add(tile)              # an enemy mine covers the tile (no attack: the ring needs no clearing)
+                self.n_mines += 1
+                self.queue_report(comms.R_MINE, P.x, P.y)
+            return
+        t["fails"] += 1
+        if t["fails"] >= 3:
+            t["fails"] = 0
+            dec_claim.mring_end(self, t, mr, "fail")
 
     # ------------------------------------------------------------ idle behaviour
     def compute_grid(self):
@@ -1340,6 +1422,11 @@ class Builder:
             self.path = None
         world_threat.check(self, ct)      # debug.threat_check only (diagnosis); returns at once when off
         self.lost_now = self.mem.lost
+        if self.cp.rekill and not self.eco:
+            # claim.rekill "open" (M2, argument 11 3.2): my killed titanium tiles, then the reopen by this turn's sensing
+            if self.mem.lost:
+                dec_claim.rekill_lost(self, self.mem.lost)
+            dec_claim.rekill_step(self, ct, r)
         if self.mem.lost:
             if self.logon:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
@@ -1481,6 +1568,8 @@ class Builder:
                 dec_line.relay_interrupt(self, ct, r, br or "other")   # line.relay True: another branch took the turn
         if self.r3_lost and br != "site":
             dec_line.relay_eval(self, ct, r, br or "other")   # line.relay: not free this turn (log only)
+        if self.mring is not None:
+            dec_claim.mring_check(self, ct, r, st)  # chain.ring "mine": the ring's end conditions, pause, start/end lines
         if self.r3_evq:
             for ln in self.r3_evq:          # debug.log only (dec_line._ev): the act's start / pause / resume / end
                 print(ln, file=sys.stderr)

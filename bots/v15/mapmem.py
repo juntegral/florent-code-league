@@ -164,6 +164,12 @@ class MapMem:
                 self.cands = keep
 
     # ---- buildings
+    def own_mine(self, i):
+        """A mine of my team stands on tile i (argument 11 12.3, R-MIN-05: my builders walk and stand on it; a build of mine
+        there destroys it first, R-MIN-09). An enemy mine is never sensed (doc:1278), so a mine on my map is mine; the team
+        test keeps that explicit. Only chain.ring "mine" lays mines, so with it off no tile answers True."""
+        return self.bkind[i] == K_MINE and self.bteam[i] == 1
+
     def set_building(self, i, b, kind, team, d):
         self.bid[i] = b
         self.bkind[i] = kind

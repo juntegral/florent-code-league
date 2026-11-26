@@ -15,6 +15,9 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
                  since the cleanup (the uploads of v15-v19 on SHIP3D had line.hold off: their trees are in git history)
   PKG1           package 1 (argument 10 14, 16): BASE26 + line.relay "act" (P1) + claim.ghost "core" (P5); main_pkg1.py (upload
                  entry, + MARK). PKG1_NOP5 = P1 only (the first PKG1), PKG1_NOP1 = P5 only: the per-part counterfactuals
+  PKG2           package 2 (argument 11 3, 8, 12, 13): BASE26 + claim.ghost "core" (P5, the base of both arms) + chain.ring
+                 "mine" (M1) + claim.rekill "open" (M2); main_pkg2.py (upload entry, + MARK). PKG2_BASE = P5 only,
+                 PKG2_NOM1 = M1 off, PKG2_NOM2 = M2 off: the references and per-part counterfactuals
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
@@ -51,6 +54,14 @@ TASKLOG20 = dict(BASE20, **TASKLOG)
 PKG1_NOP5 = dict(BASE26, **{"line.relay": "act"})                          # P1 only: the first PKG1 (build-pkg1-2026-11-26)
 PKG1_NOP1 = dict(BASE26, **{"claim.ghost": "core"})                        # P5 only (counterfactual of the P1 part)
 PKG1 = dict(BASE26, **{"line.relay": "act", "claim.ghost": "core"})        # P1 + P5 (docs/selection-argument-10.md 14, 16)
+# package 2 "가시 막기" (docs/selection-argument-11.md 3, 8, 12, 13; docs/build-pkg2-2026-11-26.md): M1 chain.ring "mine" (mines on the
+# ring of every titanium task) + M2 claim.rekill "open" (reopen a killed titanium tile seen empty with no spike beside), on P5
+# (claim.ghost "core") in every arm (12.5). PKG2_BASE = BASE26 + P5 only: the reference of the identity check 2 and of the (ㄱ)
+# tool (13.3). main_pkg2.py = PKG2 + MARK is the upload entry; c_log_pkg2*.py (+ LOG) are the local counting copies
+PKG2_BASE = dict(BASE26, **{"claim.ghost": "core"})                                     # P5 only
+PKG2 = dict(PKG2_BASE, **{"chain.ring": "mine", "claim.rekill": "open"})                # P5 + M1 + M2
+PKG2_NOM1 = dict(PKG2, **{"chain.ring": False})                                         # M1 off (P5 + M2)
+PKG2_NOM2 = dict(PKG2, **{"claim.rekill": False})                                       # M2 off (P5 + M1): the (ㄱ) arm
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}
