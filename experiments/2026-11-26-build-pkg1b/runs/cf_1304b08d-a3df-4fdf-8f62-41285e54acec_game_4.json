@@ -1,0 +1,62 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_4",
+ "team": "Pantheon",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1621610839,
+ "r_div": {
+  "pkg1log": 160,
+  "nop5log": null,
+  "nop1log": 160
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 160,
+   "r_div_cf": null,
+   "react_from": 159,
+   "r_part": 160,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_159.replay26",
+   "cf_replay": "cf_react_nop5log_159.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 160,
+   "r_div_cf": 160,
+   "react_from": 159,
+   "r_part": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_159.replay26",
+   "cf_replay": "cf_react_nop1log_159.replay26"
+  }
+ }
+}

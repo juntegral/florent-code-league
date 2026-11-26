@@ -1,0 +1,62 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "seed": 924081363,
+ "r_div": {
+  "pkg1log": 42,
+  "nop5log": 42,
+  "nop1log": null
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 42,
+   "r_div_cf": 42,
+   "react_from": 41,
+   "r_part": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 307
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 307
+    }
+   },
+   "rounds": {
+    "arm": 307,
+    "cf": 307
+   },
+   "arm_replay": "cf_react_pkg1log_41.replay26",
+   "cf_replay": "cf_react_nop5log_41.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 42,
+   "r_div_cf": null,
+   "react_from": 41,
+   "r_part": 42,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 307
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 135
+    }
+   },
+   "rounds": {
+    "arm": 307,
+    "cf": 135
+   },
+   "arm_replay": "cf_react_pkg1log_41.replay26",
+   "cf_replay": "cf_react_nop1log_41.replay26"
+  }
+ }
+}

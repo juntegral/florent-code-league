@@ -1,0 +1,61 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_1",
+ "team": "Erebus",
+ "map": "senja",
+ "seat": "B",
+ "seed": 1199372879,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 342
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 342
+   }
+  ],
+  "rounds": [
+   342,
+   342
+  ],
+  "cpu": {
+   "turns": 2441,
+   "p50": 155,
+   "p99": 588,
+   "max": 992,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 261,
+ "first_commit_rec": {
+  "ghost_skip": 261
+ },
+ "rounds_rec": 342,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=260",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   342,
+   342
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 342
+  },
+  "cpu": {
+   "turns": 2441,
+   "p50": 158,
+   "p99": 622,
+   "max": 1141,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1618586418,
+ "r_div": {
+  "pkg1log": 88,
+  "nop5log": 88,
+  "nop1log": 220
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 88,
+   "r_div_cf": 88,
+   "react_from": 87,
+   "r_part": 197,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_87.replay26",
+   "cf_replay": "cf_react_nop5log_87.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 88,
+   "r_div_cf": 220,
+   "react_from": 87,
+   "r_part": 88,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 355
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 355
+   },
+   "arm_replay": "cf_react_pkg1log_87.replay26",
+   "cf_replay": "cf_react_nop1log_87.replay26"
+  }
+ }
+}

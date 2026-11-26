@@ -1,0 +1,64 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1618586418,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 363
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 363
+   }
+  ],
+  "rounds": [
+   363,
+   363
+  ],
+  "cpu": {
+   "turns": 2624,
+   "p50": 137,
+   "p99": 690,
+   "max": 1440,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 88,
+ "first_commit_rec": {
+  "start": 88,
+  "pause": 89,
+  "resume": 121,
+  "end": 126
+ },
+ "rounds_rec": 252,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=87",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "cpu": {
+   "turns": 8981,
+   "p50": 140,
+   "p99": 622,
+   "max": 1619,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

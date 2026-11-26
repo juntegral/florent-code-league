@@ -1,0 +1,62 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_6",
+ "team": "Torsko",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 690358774,
+ "r_div": {
+  "pkg1log": 188,
+  "nop5log": null,
+  "nop1log": 188
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 188,
+   "r_div_cf": null,
+   "react_from": 187,
+   "r_part": 188,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 702
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 702,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_187.replay26",
+   "cf_replay": "cf_react_nop5log_187.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 188,
+   "r_div_cf": 188,
+   "react_from": 187,
+   "r_part": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 702
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 702
+    }
+   },
+   "rounds": {
+    "arm": 702,
+    "cf": 702
+   },
+   "arm_replay": "cf_react_pkg1log_187.replay26",
+   "cf_replay": "cf_react_nop1log_187.replay26"
+  }
+ }
+}

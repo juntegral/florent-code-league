@@ -1,0 +1,61 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_4",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 441054041,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 457
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 457
+   }
+  ],
+  "rounds": [
+   457,
+   457
+  ],
+  "cpu": {
+   "turns": 3060,
+   "p50": 160,
+   "p99": 858,
+   "max": 2351,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 160,
+ "first_commit_rec": {
+  "ghost_skip": 160
+ },
+ "rounds_rec": 1000,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=159",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "titanium_collected",
+   "turns": 1000
+  },
+  "cpu": {
+   "turns": 8793,
+   "p50": 130,
+   "p99": 667,
+   "max": 1243,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

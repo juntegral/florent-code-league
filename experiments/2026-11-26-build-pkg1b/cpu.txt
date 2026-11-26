@@ -1,0 +1,43 @@
+$ python3 -I experiments/2026-11-26-build-pkg1b/cpu.py > cpu.txt
+
+1304b08d_1 Pantheon       senja    off p99   808 max  1528 | on p99   749 max  1013 | tle 0/0 | r_div None
+1304b08d_2 Pantheon       oresund  off p99    89 max   646 | on p99   103 max   495 | tle 0/0 | r_div None
+1304b08d_3 Pantheon       fano     off p99   482 max   760 | on p99   368 max   963 | tle 0/0 | r_div 91
+1304b08d_4 Pantheon       dovre    off p99   503 max   973 | on p99   760 max  1049 | tle 0/0 | r_div 160
+1304b08d_5 Pantheon       hallands off p99   531 max  1213 | on p99   608 max  1103 | tle 0/0 | r_div 66
+1304b08d_6 Pantheon       tjorn    off p99   402 max   934 | on p99   418 max  1139 | tle 0/0 | r_div None
+1304b08d_7 Pantheon       heimaey  off p99   574 max   942 | on p99   567 max  1005 | tle 0/0 | r_div 103
+539a6e1a_1 EMPEROR Tung   senja    off p99   577 max   789 | on p99   604 max  1043 | tle 0/0 | r_div 42
+539a6e1a_2 EMPEROR Tung   oresund  off p99    78 max   575 | on p99    79 max   532 | tle 0/0 | r_div None
+539a6e1a_3 EMPEROR Tung   fano     off p99   360 max   759 | on p99   494 max   776 | tle 0/0 | r_div 31
+539a6e1a_4 EMPEROR Tung   dovre    off p99   690 max  1440 | on p99   622 max  1619 | tle 0/0 | r_div 88
+539a6e1a_5 EMPEROR Tung   hallands off p99   494 max  1311 | on p99   519 max  2524 | tle 0/0 | r_div None
+539a6e1a_6 EMPEROR Tung   tjorn    off p99   513 max   905 | on p99   501 max  1028 | tle 0/0 | r_div None
+539a6e1a_7 EMPEROR Tung   heimaey  off p99   557 max  1143 | on p99   558 max   907 | tle 0/0 | r_div None
+a5638776_1 Torsko         senja    off p99   656 max  1031 | on p99   557 max   965 | tle 0/0 | r_div None
+a5638776_2 Torsko         oresund  off p99   105 max   657 | on p99   118 max   589 | tle 0/0 | r_div None
+a5638776_3 Torsko         fano     off p99   492 max   833 | on p99   521 max  1145 | tle 0/0 | r_div 55
+a5638776_4 Torsko         dovre    off p99   590 max  1229 | on p99   658 max  1294 | tle 0/0 | r_div 165
+a5638776_5 Torsko         hallands off p99   648 max  2133 | on p99   586 max  1893 | tle 0/0 | r_div 127
+a5638776_6 Torsko         tjorn    off p99   530 max   964 | on p99   499 max  1028 | tle 0/0 | r_div 188
+a5638776_7 Torsko         heimaey  off p99   386 max   829 | on p99   590 max   912 | tle 0/0 | r_div 77
+b2739e33_1 Cookie SE      senja    off p99   588 max   846 | on p99   776 max  1331 | tle 0/0 | r_div 37
+b2739e33_2 Cookie SE      oresund  off p99   114 max   530 | on p99   102 max   503 | tle 0/0 | r_div None
+b2739e33_3 Cookie SE      fano     off p99   480 max   904 | on p99   484 max   736 | tle 0/0 | r_div 27
+b2739e33_4 Cookie SE      dovre    off p99   858 max  2351 | on p99   667 max  1243 | tle 0/0 | r_div 160
+b2739e33_5 Cookie SE      hallands off p99   760 max  1357 | on p99   829 max  1514 | tle 0/0 | r_div None
+b2739e33_6 Cookie SE      tjorn    off p99   523 max   871 | on p99   532 max   765 | tle 0/0 | r_div None
+b2739e33_7 Cookie SE      heimaey  off p99   559 max  1097 | on p99   564 max  1049 | tle 0/0 | r_div 366
+ee861731_1 Erebus         senja    off p99   588 max   992 | on p99   622 max  1141 | tle 0/0 | r_div 261
+ee861731_2 Erebus         oresund  off p99   102 max   505 | on p99    81 max   558 | tle 0/0 | r_div None
+ee861731_3 Erebus         fano     off p99   441 max   705 | on p99   328 max   590 | tle 0/0 | r_div 110
+ee861731_4 Erebus         dovre    off p99   587 max  1019 | on p99   672 max  1401 | tle 0/0 | r_div 101
+ee861731_5 Erebus         hallands off p99   622 max  1209 | on p99   650 max  1302 | tle 0/0 | r_div None
+ee861731_6 Erebus         tjorn    off p99   451 max   756 | on p99   533 max   823 | tle 0/0 | r_div 86
+ee861731_7 Erebus         heimaey  off p99   526 max   952 | on p99   545 max   696 | tle 0/0 | r_div None
+
+off: games 35, per-game p99 median 526 max 858; per-game max median 942 max 2351; timed-out turns 0
+
+on: games 35, per-game p99 median 557 max 829; per-game max median 1028 max 2524; timed-out turns 0
+per-game p99 on - off: median +13, min -191, max +257
+games where the on arm left the server game (r_div set) 20: per-game p99 on - off median +29, min -191, max +257

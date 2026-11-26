@@ -1,0 +1,62 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_4",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 441054041,
+ "r_div": {
+  "pkg1log": 160,
+  "nop5log": null,
+  "nop1log": 160
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 160,
+   "r_div_cf": null,
+   "react_from": 159,
+   "r_part": 160,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 457
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 457
+   },
+   "arm_replay": "cf_react_pkg1log_159.replay26",
+   "cf_replay": "cf_react_nop5log_159.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 160,
+   "r_div_cf": 160,
+   "react_from": 159,
+   "r_part": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_159.replay26",
+   "cf_replay": "cf_react_nop1log_159.replay26"
+  }
+ }
+}

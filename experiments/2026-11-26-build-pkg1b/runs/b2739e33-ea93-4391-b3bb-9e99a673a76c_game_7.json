@@ -1,0 +1,61 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_7",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 397220261,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 380
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 380
+   }
+  ],
+  "rounds": [
+   380,
+   380
+  ],
+  "cpu": {
+   "turns": 2640,
+   "p50": 147,
+   "p99": 559,
+   "max": 1097,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 366,
+ "first_commit_rec": {
+  "ghost_skip": 366
+ },
+ "rounds_rec": 380,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=365",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   380,
+   380
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 380
+  },
+  "cpu": {
+   "turns": 2640,
+   "p50": 156,
+   "p99": 564,
+   "max": 1049,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

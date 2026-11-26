@@ -51,7 +51,7 @@ def main():
     opp_acts = collections.Counter()
     games_acts = set()
     deliv_rows = []
-    for f in sorted(glob.glob(os.path.join(HERE, "runs", "[0-9a-f]*.json"))):
+    for f in sorted(f for f in glob.glob(os.path.join(HERE, "runs", "*_game_*.json")) if not os.path.basename(f).startswith("cf_")):
         g = json.load(open(f))
         if g.get("refused") or g.get("error"):
             rows.append((g, None)); continue

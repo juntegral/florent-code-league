@@ -6,7 +6,7 @@ import glob, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 print("$ python3 -I experiments/2026-11-26-build-pkg1b/cpu.py > cpu.txt\n")
 rows = []
-for f in sorted(glob.glob(os.path.join(HERE, "runs", "[0-9a-f]*.json"))):
+for f in sorted(f for f in glob.glob(os.path.join(HERE, "runs", "*_game_*.json")) if not os.path.basename(f).startswith("cf_")):
     g = json.load(open(f))
     if "on" not in g:
         continue
@@ -25,4 +25,4 @@ print("per-game p99 on - off: median %+d, min %+d, max %+d" % (d[len(d) // 2], d
 dv = [r for r in rows if r[0]["r_div"] is not None]
 d2 = sorted(r[2]["p99"] - r[1]["p99"] for r in dv)
 if d2:
-    print("games where P1 changed the game (r_div set) %d: per-game p99 on - off median %+d, min %+d, max %+d" % (len(dv), d2[len(d2) // 2], d2[0], d2[-1]))
+    print("games where the on arm left the server game (r_div set) %d: per-game p99 on - off median %+d, min %+d, max %+d" % (len(dv), d2[len(d2) // 2], d2[0], d2[-1]))

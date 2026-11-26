@@ -1,6 +1,7 @@
 """P5 counts of the PKG1 build (docs/build-pkg1b-2026-11-26.md, check 3; machine work, no judgment), from runon.py's counted run per
 game (pkg1log, react from r_div - 1 or the record run) and, for the harm check, cf.py's react runs of the pair PKG1 / PKG1_NOP5.
-  skips, defers  `DL commit claim ghost skip|defer` lines (games, opponents)
+  skips  `DL commit claim ghost skip` lines (one per round the excluded worker is the nearest free one while the ore is open), and
+         episodes = runs of consecutive rounds of the same (game, ore, worker) (games, opponents)
   (ga)  a skip whose (ore, worker) has no core mark line `V3CLOG ghost mark` before it, or whose mark's unit id has no builder-side
         `DL task_drop finish_done|finish_blocked` of that id on that ore at or before the mark round: the worker did not end the ore
         ("unconfirmed" when only the builder-side task_drop is missing: a scripted finish, which has no task_drop line)
@@ -9,8 +10,9 @@ game (pkg1log, react from r_div - 1 or the record run) and, for the harm check, 
         after that mark: a reused number kept being excluded
   harm  (cf.py runs of PKG1 vs PKG1_NOP5, the harm cell of docs/selection-argument-10.md 16): per skip of the arm, the counterfactual
         (P5 off) gave that ore to the same worker number within 150 rounds (`V3CLOG give`), that worker's task ended with
-        `DL task_drop ... h=1 conn=1` (its H standing and connected), the replay truth (tools/replay/graphfeat.py flow graph, the state
-        after turn r_d and r_d+-1) has that H in the reach of our core in the counterfactual, and not in the arm at the same round
+        `DL task_drop ... h=1 conn=1` (its H standing and connected), the replay truth (tools/replay/graphfeat.py flow graph) has that H (the ore tile)
+        not in the reach of our core in the counterfactual just before that give and in the reach at some round r_g+5, r_g+10 .. r_g+150, while the
+        arm has it out of reach at the same round and gave the ore to nobody up to then (per skip episode, not per skip line)
   python3 -I experiments/2026-11-26-build-pkg1b/count_p5.py > count_p5.md"""
 import collections, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,7 +62,7 @@ def main():
     tot = collections.Counter()
     opp_sk, opp_df, g_sk, g_df = collections.Counter(), collections.Counter(), set(), set()
     rows, skips_all = [], []
-    for f in sorted(glob.glob(os.path.join(HERE, "runs", "[0-9a-f]*.json"))):
+    for f in sorted(f for f in glob.glob(os.path.join(HERE, "runs", "*_game_*.json")) if not os.path.basename(f).startswith("cf_")):
         g = json.load(open(f))
         if g.get("refused") or g.get("error"):
             continue
@@ -105,72 +107,86 @@ def main():
         c["defer"] = len(d["defer"])
         for k in ("skip", "defer", "ga", "ga_unconf", "na", "da"):
             tot[k] += c[k]
+        sr = sorted((s_[3], s_[4], s_[5]) for s_ in skips_all if s_[0] == gid)
+        ep = 0
+        prev = {}
+        for ore_, w_, r_ in sr:
+            if prev.get((ore_, w_)) is None or r_ > prev[(ore_, w_)] + 1:
+                ep += 1
+            prev[(ore_, w_)] = r_
+        c["ep"] = ep
+        tot["ep"] += ep
         if c["skip"]:
             g_sk.add(gid); opp_sk[g["team"]] += c["skip"]
         if c["defer"]:
             g_df.add(gid); opp_df[g["team"]] += c["defer"]
         rows.append((gid, g, c, len(d["mark"]), len(d["clear"])))
     print("## per game (counted run: pkg1log, react from r_div - 1, or the record run)\n")
-    print("| game | opp | map | r_div | marks | clears | skips | defers | (ga) misfire / unconfirmed | (na) | (da) |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| game | opp | map | r_div | marks | clears | skips (episodes) | first skip r | defers | (ga) misfire / unconfirmed | (na) | (da) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for gid, g, c, nm, nc in rows:
-        print("| %s | %s | %s | %s | %d | %d | %d | %d | %d / %d | %d | %d |" % (gid, g["team"][:14], g["map"], g["r_div"], nm, nc,
-              c["skip"], c["defer"], c["ga"], c["ga_unconf"], c["na"], c["da"]))
+        print("| %s | %s | %s | %s | %d | %d | %d (%d) | %s | %d | %d / %d | %d | %d |" % (gid, g["team"][:14], g["map"], g["r_div"], nm, nc,
+              c["skip"], c["ep"], min([s_[5] for s_ in skips_all if s_[0] == gid] or ["-"]), c["defer"], c["ga"], c["ga_unconf"], c["na"], c["da"]))
     print("\n## totals\n")
-    print("games %d; skips %d in %d games, opponents %d (%s)" % (len(rows), tot["skip"], len(g_sk), len(opp_sk), ", ".join("%s %d" % x for x in sorted(opp_sk.items()))))
+    print("games %d; skip lines %d, episodes %d, in %d games, opponents %d (%s)" % (len(rows), tot["skip"], tot["ep"], len(g_sk), len(opp_sk), ", ".join("%s %d" % x for x in sorted(opp_sk.items()))))
     print("defers %d in %d games, opponents %d (%s)" % (tot["defer"], len(g_df), len(opp_df), ", ".join("%s %d" % x for x in sorted(opp_df.items()))))
     print("misfire (ga) a worker that never ended that ore: %d (unconfirmed, no builder-side finish line: %d)" % (tot["ga"], tot["ga_unconf"]))
     print("misfire (na) skip, another free worker existed, ore given to nobody: %d" % tot["na"])
     print("misfire (da) a reused number kept being excluded: %d" % tot["da"])
     if skips_all:
-        print("\n## skips\n")
+        print("\n## skip episodes (the first line of each; detail = (mark round, born, unit id, other free workers, given to))\n")
+        last = {}
         for gid, team, mp, ore, w, r, ga, na, da, dt in skips_all:
+            if last.get((gid, ore, w)) is not None and r == last[(gid, ore, w)] + 1:
+                last[(gid, ore, w)] = r
+                continue            # only the first round of an episode is listed
+            last[(gid, ore, w)] = r
             print("- %s %s %s ore %d,%d w=%d r=%d: ga=%s na=%s da=%s detail=%s" % (gid, team[:14], mp, ore[0], ore[1], w, r, ga, na, da, dt))
     # ---- harm: arm (pkg1log) vs the P5-off counterfactual (nop5log), cf.py's react runs
-    print("\n## harm (cf.py: PKG1 vs PKG1_NOP5, same game, react from min r_div - 1)\n")
+    print("\n## harm (cf.py: PKG1 vs PKG1_NOP5, same game, react from min r_div - 1; one line per skip episode)\n")
     harm = collections.Counter()
-    for f in sorted(glob.glob(os.path.join(HERE, "runs", "cf_*.json"))):
+    for f in sorted(x for x in glob.glob(os.path.join(HERE, "runs", "cf_*.json"))):
         g = json.load(open(f))
         pr = (g.get("pairs") or {}).get("nop5")
-        if not pr or pr.get("r_part") is None and pr.get("react_from") is None:
+        if not pr or pr.get("react_from") is None:
             continue
         gid = g["gid"][:8] + g["gid"][-2:]
         wk = os.path.join(WORK, g["gid"])
         pa, pb = os.path.join(wk, pr["arm_replay"]), os.path.join(wk, pr["cf_replay"])
         A, B = parse(pa[:-len(".replay26")] + ".err"), parse(pb[:-len(".replay26")] + ".err")
-        if not A["skip"]:
-            continue
-        need = []
-        cand = []
-        for x, y, w, r in A["skip"]:
-            ore, w, r = (int(x), int(y)), int(w), int(r)
-            harm["skips"] += 1
+        eps, last = [], {}
+        for x, y, w, r in sorted(A["skip"], key=lambda t: (int(t[3]))):
+            k = ((int(x), int(y)), int(w))
+            if last.get(k) is None or int(r) > last[k] + 1:
+                eps.append((k[0], k[1], int(r)))
+            last[k] = int(r)
+        cands, need = [], set()
+        for ore, w, r in eps:
+            harm["episodes"] += 1
             gv = [int(gr) for gr, gx, gy, gw in B["give"] if (int(gx), int(gy)) == ore and int(gw) == w and r <= int(gr) <= r + 150]
             if not gv:
-                print("- %s %s skip ore %d,%d w=%d r=%d: the counterfactual did not give the ore to that worker within 150 rounds" % (gid, g["team"][:14], ore[0], ore[1], w, r))
+                print("- %s %s episode ore %d,%d w=%d from r%d: the counterfactual did not give the ore to that worker within 150 rounds" % (gid, g["team"][:14], ore[0], ore[1], w, r))
                 continue
             harm["cf_gave_same_worker"] += 1
             rg = gv[0]
-            # that worker's unit in the cf at r_g: the drop lines of a unit with number w at the ore after r_g
-            dr = [(int(rd), uid, h, conn) for why, rd, num, birth, uid, dx, dy, h, conn in B["drop"] if num == str(w) and (int(dx), int(dy)) == ore and int(rd) >= rg]
-            if not dr:
-                print("- %s %s skip ore %d,%d w=%d r=%d: cf gave at r%d, no task_drop of that worker on the ore afterwards" % (gid, g["team"][:14], ore[0], ore[1], w, r, rg))
-                continue
-            rd, uid, h, conn = min(dr)
-            if h == "1" and conn == "1":
-                harm["cf_reconnected_selfreport"] += 1
-                cand.append((ore, w, r, rg, rd))
-                need.append(rd)
-            else:
-                print("- %s %s skip ore %d,%d w=%d r=%d: cf gave at r%d, task ended r%d h=%s conn=%s (no reconnect)" % (gid, g["team"][:14], ore[0], ore[1], w, r, rg, rd, h, conn))
-        if cand:
-            ra, rb = reach_at(pa, g["seat"], need), reach_at(pb, g["seat"], need)
-            for ore, w, r, rg, rd in cand:
-                at_b = [ore in rb.get(x, set()) for x in (rd - 1, rd, rd + 1)]
-                print("- %s %s skip ore %d,%d w=%d r=%d: cf gave r%d, ended r%d conn=1; truth reach cf %s arm %s" % (
-                    gid, g["team"][:14], ore[0], ore[1], w, r, rg, rd, at_b, [ore in ra.get(x, set()) for x in (rd - 1, rd, rd + 1)]))
-                if at_b[1] and not (ore in ra.get(rd, set())):
+            ts = list(range(rg + 5, rg + 151, 5))
+            cands.append((ore, w, r, rg, ts))
+            need.update([rg - 1] + ts)
+        if cands:
+            ra, rb = reach_at(pa, g["seat"], sorted(need)), reach_at(pb, g["seat"], sorted(need))
+            for ore, w, r, rg, ts in cands:
+                if ore in rb.get(rg - 1, set()):
+                    print("- %s %s episode ore %d,%d w=%d from r%d: cf gave r%d, the H was already connected then (no reconnect)" % (gid, g["team"][:14], ore[0], ore[1], w, r, rg))
+                    continue
+                gives_a = [int(gr) for gr, gx, gy, gw in A["give"] if (int(gx), int(gy)) == ore and int(gr) >= r]
+                hit = [t for t in ts if t in rb and ore in rb[t] and ore not in ra.get(t, set()) and not any(ga <= t for ga in gives_a)]
+                cf_conn = [t for t in ts if t in rb and ore in rb[t]]
+                if cf_conn:
+                    harm["cf_reconnected"] += 1
+                if hit:
                     harm["HARM"] += 1
+                print("- %s %s episode ore %d,%d w=%d from r%d: cf gave r%d; cf H connected at sampled rounds %s; arm gave the ore at %s; HARM=%s%s" % (
+                    gid, g["team"][:14], ore[0], ore[1], w, r, rg, cf_conn[:3] or "none", gives_a[:2] or "never", bool(hit), (" first r%d" % hit[0]) if hit else ""))
     print("\nharm totals: " + ", ".join("%s %d" % x for x in sorted(harm.items())))
 
 

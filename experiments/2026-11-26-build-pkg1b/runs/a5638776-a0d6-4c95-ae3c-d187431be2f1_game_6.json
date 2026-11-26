@@ -1,0 +1,61 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_6",
+ "team": "Torsko",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 690358774,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 7646,
+   "p50": 117,
+   "p99": 530,
+   "max": 964,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 188,
+ "first_commit_rec": {
+  "ghost_skip": 188
+ },
+ "rounds_rec": 641,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=187",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   702,
+   702
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 702
+  },
+  "cpu": {
+   "turns": 5259,
+   "p50": 134,
+   "p99": 499,
+   "max": 1028,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

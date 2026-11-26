@@ -1,0 +1,65 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_3",
+ "team": "Cookie SE",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1905430118,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 408
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 408
+   }
+  ],
+  "rounds": [
+   408,
+   408
+  ],
+  "cpu": {
+   "turns": 2681,
+   "p50": 133,
+   "p99": 480,
+   "max": 904,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 27,
+ "first_commit_rec": {
+  "start": 27,
+  "fire": 27,
+  "pause": 29,
+  "end": 30,
+  "ghost_skip": 43
+ },
+ "rounds_rec": 182,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=26",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   207,
+   207
+  ],
+  "result": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 207
+  },
+  "cpu": {
+   "turns": 1731,
+   "p50": 142,
+   "p99": 484,
+   "max": 736,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+ "team": "Torsko",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 730232402,
+ "r_div": {
+  "pkg1log": 127,
+  "nop5log": null,
+  "nop1log": 127
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 127,
+   "r_div_cf": null,
+   "react_from": 126,
+   "r_part": 127,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 654
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 654
+   },
+   "arm_replay": "cf_react_pkg1log_126.replay26",
+   "cf_replay": "cf_react_nop5log_126.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 127,
+   "r_div_cf": 127,
+   "react_from": 126,
+   "r_part": 196,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   },
+   "arm_replay": "cf_react_pkg1log_126.replay26",
+   "cf_replay": "cf_react_nop1log_126.replay26"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "seed": 924081363,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 135
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 135
+   }
+  ],
+  "rounds": [
+   135,
+   135
+  ],
+  "cpu": {
+   "turns": 1105,
+   "p50": 112,
+   "p99": 577,
+   "max": 789,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 42,
+ "first_commit_rec": {
+  "fire": 42,
+  "start": 43,
+  "end": 47
+ },
+ "rounds_rec": 228,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=41",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   307,
+   307
+  ],
+  "result": {
+   "winner": "B",
+   "win_condition": "core_destroyed",
+   "turns": 307
+  },
+  "cpu": {
+   "turns": 2775,
+   "p50": 118,
+   "p99": 604,
+   "max": 1043,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

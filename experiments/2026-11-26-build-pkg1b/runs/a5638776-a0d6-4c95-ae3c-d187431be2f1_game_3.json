@@ -1,0 +1,61 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "A",
+ "seed": 2075025228,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 113
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 113
+   }
+  ],
+  "rounds": [
+   113,
+   113
+  ],
+  "cpu": {
+   "turns": 663,
+   "p50": 156,
+   "p99": 492,
+   "max": 833,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "r_div": 55,
+ "first_commit_rec": {
+  "ghost_skip": 55
+ },
+ "rounds_rec": 109,
+ "counted": "onlog_react",
+ "cmd_react": "PUPPET_REACT_FROM=54",
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   109,
+   109
+  ],
+  "result": {
+   "winner": "A",
+   "win_condition": "core_destroyed",
+   "turns": 109
+  },
+  "cpu": {
+   "turns": 643,
+   "p50": 168,
+   "p99": 521,
+   "max": 1145,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

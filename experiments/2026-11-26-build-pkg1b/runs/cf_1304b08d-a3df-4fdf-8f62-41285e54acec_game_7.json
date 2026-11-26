@@ -1,0 +1,62 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_7",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 1503257460,
+ "r_div": {
+  "pkg1log": 103,
+  "nop5log": null,
+  "nop1log": 103
+ },
+ "pairs": {
+  "nop5": {
+   "r_div_arm": 103,
+   "r_div_cf": null,
+   "react_from": 102,
+   "r_part": 103,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 551
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 467
+    }
+   },
+   "rounds": {
+    "arm": 551,
+    "cf": 467
+   },
+   "arm_replay": "cf_react_pkg1log_102.replay26",
+   "cf_replay": "cf_react_nop5log_102.replay26"
+  },
+  "nop1": {
+   "r_div_arm": 103,
+   "r_div_cf": 103,
+   "react_from": 102,
+   "r_part": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 551
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 551
+    }
+   },
+   "rounds": {
+    "arm": 551,
+    "cf": 551
+   },
+   "arm_replay": "cf_react_pkg1log_102.replay26",
+   "cf_replay": "cf_react_nop1log_102.replay26"
+  }
+ }
+}
