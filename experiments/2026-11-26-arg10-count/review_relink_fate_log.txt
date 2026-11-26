@@ -1,0 +1,73 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/review_relink_fate.py
+
+distinct (game, ore, round) ld reopens: 66 (games 23)
+fate at +40 (truth): {'still_cut': 27, 'died': 24, 'H_dead_at_reopen': 11, 'connected_at_reopen': 2, 'game_end': 1, 'reconnected': 1}
+
+H alive and cut at the reopen round: 53
+  fate: {'still_cut': 27, 'died': 24, 'game_end': 1, 'reconnected': 1}
+  rounds to reconnect: [14]
+  rounds to death: [1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 8, 8, 9, 13, 16, 19, 25, 29, 36]
+  first task_drop of that ore within 60 rounds (why): {'none': 41, 'finish_blocked:enemy_bld': 4, 'finish_done:delivered': 3, 'finish_blocked:plan_far': 3, 'finish_done:claim_only': 2}
+  a plan of that ore (V3LOG plan, any builder) within 40 rounds: 4 / 53; rounds to the first plan: [6, 8, 9, 11]; its conveyor jobs: [3, 4, 4, 14]
+  by fate x planned within 40: {('still_cut', False): 26, ('died', False): 21, ('died', True): 3, ('game_end', False): 1, ('still_cut', True): 1, ('reconnected', False): 1}
+  by fate x first task_drop why:
+    reconnected: {'none': 1}
+    died: {'none': 18, 'finish_blocked:enemy_bld': 4, 'finish_done:delivered': 2}
+    still_cut: {'none': 22, 'finish_blocked:plan_far': 3, 'finish_done:claim_only': 1, 'finish_done:delivered': 1}
+    game_end: {'finish_done:claim_only': 1}
+
+| opp | map | r | ore | fate | +rounds | first task_drop (why, +rounds, placed, left) | first plan (+rounds, conveyors) |
+|---|---|---|---|---|---|---|---|
+| Cookie SE | fano | 23 | 9,8 | died | 13 | None | None |
+| Cookie SE | fano | 28 | 14,7 | died | 3 | None | None |
+| Cookie SE | fano | 28 | 11,5 | died | 25 | None | None |
+| Cookie SE | fano | 88 | 1,8 | died | 1 | None | None |
+| Cookie SE | fano | 164 | 7,14 | died | 19 | None | None |
+| Cookie SE | hallands | 223 | 21,21 | died | 36 | None | None |
+| Cookie SE | hallands | 231 | 17,25 | died | 8 | None | None |
+| Cookie SE | senja | 31 | 22,17 | died | 29 | None | None |
+| Cookie SE | senja | 40 | 23,24 | still_cut | 40 | None | None |
+| Cookie SE | senja | 40 | 22,24 | reconnected | 14 | None | None |
+| EMPEROR Tung | dovre | 80 | 23,15 | still_cut | 40 | None | None |
+| EMPEROR Tung | fano | 19 | 9,8 | died | 3 | None | None |
+| EMPEROR Tung | fano | 20 | 9,8 | died | 2 | None | None |
+| EMPEROR Tung | fano | 39 | 7,14 | still_cut | 40 | None | None |
+| EMPEROR Tung | fano | 58 | 14,7 | died | 3 | ('finish_done:delivered', 5, '0', '0') | None |
+| EMPEROR Tung | senja | 37 | 22,24 | still_cut | 40 | None | None |
+| EMPEROR Tung | senja | 43 | 14,20 | still_cut | 40 | None | None |
+| EMPEROR Tung | senja | 43 | 15,20 | died | 3 | None | None |
+| EMPEROR Tung | senja | 45 | 15,20 | died | 1 | None | None |
+| EMPEROR Tung | tjorn | 108 | 12,15 | still_cut | 40 | None | None |
+| Erebus | fano | 31 | 14,7 | died | 3 | ('finish_blocked:enemy_bld', 49, '0', '-') | None |
+| Erebus | hallands | 51 | 21,25 | died | 3 | ('finish_blocked:enemy_bld', 60, '0', '-') | None |
+| Erebus | hallands | 58 | 25,17 | still_cut | 40 | None | None |
+| Erebus | hallands | 58 | 25,21 | died | 9 | ('finish_blocked:enemy_bld', 50, '0', '-') | None |
+| Erebus | hallands | 59 | 25,17 | still_cut | 40 | None | None |
+| Erebus | hallands | 59 | 25,21 | died | 8 | ('finish_blocked:enemy_bld', 49, '0', '-') | None |
+| Erebus | hallands | 166 | 21,21 | still_cut | 40 | ('finish_blocked:plan_far', 8, '0', '-') | None |
+| Erebus | senja | 37 | 22,17 | died | 3 | None | (6, 14) |
+| Erebus | senja | 37 | 23,18 | died | 3 | None | None |
+| Erebus | tjorn | 82 | 12,16 | still_cut | 40 | None | None |
+| Erebus | tjorn | 84 | 12,16 | still_cut | 40 | None | None |
+| Erebus | tjorn | 195 | 21,1 | still_cut | 40 | ('finish_blocked:plan_far', 23, '0', '-') | None |
+| Erebus | tjorn | 195 | 21,0 | still_cut | 40 | ('finish_blocked:plan_far', 33, '0', '-') | None |
+| Pantheon | fano | 38 | 14,7 | died | 3 | None | (9, 4) |
+| Pantheon | fano | 39 | 14,7 | died | 2 | None | (8, 4) |
+| Pantheon | hallands | 49 | 21,25 | still_cut | 40 | None | None |
+| Pantheon | hallands | 62 | 25,17 | still_cut | 40 | None | None |
+| Pantheon | senja | 52 | 22,17 | died | 16 | ('finish_done:delivered', 9, '0', '0') | None |
+| Pantheon | tjorn | 60 | 12,15 | died | 1 | None | None |
+| Torsko | dovre | 140 | 11,11 | still_cut | 40 | ('finish_done:claim_only', 31, '0', '0') | None |
+| Torsko | dovre | 274 | 7,15 | still_cut | 40 | None | None |
+| Torsko | fano | 53 | 8,1 | died | 3 | None | None |
+| Torsko | fano | 73 | 4,10 | game_end | - | ('finish_done:claim_only', 16, '0', '0') | None |
+| Torsko | hallands | 118 | 9,5 | still_cut | 40 | None | None |
+| Torsko | hallands | 118 | 13,5 | still_cut | 40 | None | (11, 3) |
+| Torsko | hallands | 213 | 5,9 | still_cut | 40 | ('finish_done:delivered', 10, '0', '0') | None |
+| Torsko | hallands | 213 | 5,13 | still_cut | 40 | None | None |
+| Torsko | hallands | 263 | 5,9 | still_cut | 40 | None | None |
+| Torsko | heimaey | 69 | 9,2 | still_cut | 40 | None | None |
+| Torsko | tjorn | 244 | 0,1 | still_cut | 40 | None | None |
+| Torsko | tjorn | 246 | 0,0 | still_cut | 40 | None | None |
+| Torsko | tjorn | 246 | 0,1 | still_cut | 40 | None | None |
+| Torsko | tjorn | 448 | 9,15 | still_cut | 40 | None | None |

@@ -1,0 +1,15 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/review_relink_free.py
+
+H alive and cut at the reopen round: 53
+
+planned within 40 = True: 4
+  core phase (ph) at the reopen: {0: 4}
+  workers outside squad and pulsers (upper bound on free workers; busy claims not removed): {4: 4}
+  squad size / workers: [(0, 4), (0, 4), (0, 4), (0, 4)]
+
+planned within 40 = False: 49
+  core phase (ph) at the reopen: {0: 38, 1: 7, 3: 4}
+  workers outside squad and pulsers (upper bound on free workers; busy claims not removed): {2: 8, 3: 5, 4: 35, 5: 1}
+  squad size / workers: [(0, 3), (0, 3), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 5), (2, 4), (2, 5), (2, 5), (2, 5), (3, 5), (3, 5), (3, 5), (3, 5), (3, 5), (3, 5), (3, 5)]
+
+reopen round <= 150 and not planned within 40: 35 of 39 (alive, cut)

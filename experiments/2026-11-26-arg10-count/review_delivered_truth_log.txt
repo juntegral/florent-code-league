@@ -1,0 +1,29 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/review_delivered_truth.py
+
+task_drop lines with h=1 conn=1 (bot map: delivering): 145
+truth at that round: {'connected': 130, 'cut': 12, 'harvester_gone': 3}
+
+| path (why) | after a re-link reopen (60 rounds) | lines | truth connected | truth cut | harvester gone |
+|---|---|---|---|---|---|
+| finish_blocked:plan_far | True | 1 | 0 | 1 | 0 |
+| finish_done:claim_only | False | 2 | 2 | 0 | 0 |
+| finish_done:delivered | False | 138 | 127 | 9 | 2 |
+| finish_done:delivered | True | 4 | 1 | 2 | 1 |
+
+bot says delivering, truth not: 15 lines, games 9, opponents 4
+  EMPEROR Tung dovre r75 ore (19, 19) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  EMPEROR Tung fano r63 ore (14, 7) finish_done:delivered truth=harvester_gone (r+1 harvester_gone, r+4 harvester_gone) relink=True
+  Erebus hallands r174 ore (21, 21) finish_blocked:plan_far truth=cut (r+1 cut, r+4 cut) relink=True
+  Erebus tjorn r113 ore (21, 0) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Pantheon dovre r75 ore (19, 19) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Pantheon dovre r93 ore (17, 16) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Pantheon dovre r101 ore (16, 16) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Pantheon dovre r916 ore (17, 16) finish_done:delivered truth=harvester_gone (r+1 harvester_gone, r+4 harvester_gone) relink=False
+  Pantheon dovre r920 ore (16, 16) finish_done:delivered truth=harvester_gone (r+1 harvester_gone, r+4 harvester_gone) relink=False
+  Pantheon heimaey r65 ore (13, 19) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Pantheon senja r61 ore (22, 17) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=True
+  Torsko dovre r110 ore (13, 14) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Torsko dovre r113 ore (14, 14) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Torsko hallands r146 ore (13, 15) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=False
+  Torsko hallands r223 ore (5, 9) finish_done:delivered truth=cut (r+1 cut, r+4 cut) relink=True
+of these, truth still not connected at r+4: 15 (games 9, opponents 4)

@@ -1,0 +1,30 @@
+cmd: python3 -I experiments/2026-11-26-arg10-count/review_a2r_v20.py
+
+## A2r population in base26 (v20 holdn window, 35 games): every ld reopen, deduplicated by (game, ore, round)
+
+ld reopen events (raw, as cnt2 (c)): 85; distinct (game, ore, round): 66
+classes: {'detour': 18, 'no_chain_within_lim': 15, 'shortest_already_free': 12, 'H_dead': 11, 'only_through_threat': 10}
+detour case (shortest chain through spike reach, a threat-free chain within the limit exists): 18 events, games 8, opponents 5; r<=150: 16 events, games 7
+detour lengths (threat-free - shortest): [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 11, 11]
+by opponent: {'Pantheon': 2, 'EMPEROR Tung': 2, 'Torsko': 2, 'Cookie SE': 6, 'Erebus': 6}
+by map: {'hallands': 8, 'fano': 8, 'senja': 2}
+
+## K2 re-plan opportunities (cnt2_rows.json) by ore kind and round
+
+| opp | map | why | drop r | opportunity r | env (graphfeat: 2 Ti, 4 Voltium) | chain | end |
+|---|---|---|---|---|---|---|---|
+| EMPEROR Tung | fano | finish_blocked:plan_far | 47 | 72 | 4 | 5/40 | died |
+| Erebus | dovre | finish_done:claim_only | 479 | 784 | 2 | 12/40 | game_end |
+| Erebus | fano | finish_blocked:plan_far | 78 | 108 | 2 | 29/40 | died |
+| Torsko | dovre | finish_done:claim_only | 77 | 77 | 2 | 9/40 | died |
+| Torsko | dovre | finish_done:claim_only | 171 | 371 | 2 | 27/40 | died |
+| Torsko | dovre | finish_blocked:plan_far | 228 | 373 | 4 | 27/40 | died |
+| Torsko | dovre | finish_done:claim_only | 243 | 373 | 4 | 30/40 | died |
+| Torsko | dovre | finish_done:claim_only | 429 | 429 | 2 | 33/40 | died |
+| Torsko | hallands | finish_done:claim_only | 94 | 94 | 4 | 11/12 | game_end |
+| Torsko | hallands | finish_done:claim_only | 110 | 110 | 2 | 12/12 | game_end |
+| Torsko | hallands | finish_blocked:plan_far | 195 | 205 | 4 | 10/40 | died |
+| Torsko | tjorn | finish_blocked:plan_far | 563 | 563 | 4 | 1/40 | connected |
+
+lagged opportunities (opportunity after the drop): 7 (Voltium 4, titanium 3); titanium: games 3, opponents 2; titanium with the opportunity at r<=150: 1
+Voltium plan_far finishes are R_BLOCKED, which put the ore in core volt_blocked (bots/v15/core_unit.py:404-407); R_REOPEN does not clear it (:413-422) and dec_claim.volt_allowed skips it (bots/v15/dec_claim.py:281), so a reopened Voltium plan_far ore is not given out until volt_retry (core_unit.py:747-763) clears the set.
