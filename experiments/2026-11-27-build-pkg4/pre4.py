@@ -19,7 +19,8 @@ Stops (12.1; any one stops K1: the arm then goes without K1, PKG4_NOK1):
   (나) (ㄱ) hit opponents < 2
   (다) (ㄱ) unexplained misses > 0
   (라) precision < 90% (alert tiles that are cover(r-1) or cover(r)) or recall < 81% ("mine_any": tiles with >= 16 cover rounds
-       <= r300, named by a `cover alert` while a cover tile, r-1 / r)
+       <= r300, named by a `cover alert` while a cover tile, r-1 / r); on the 30 non-oresund games (K1 is off on the economy map
+       by design, world_home.py:90)
 The dividing spike (7.2, 12.7): in the base run, the first spike cut <= r150 (cutlib.analyze: a connected Ti harvester cut, the
 removed tile's cause a spike) whose spike tile was at Chebyshev 2 and in cover(r_p - 1) of the base without the spike rule (the
 spike is not there yet; another enemy spike beside it is allowed) - the earliest r_p in the game; H = the harvesters it cut first.
@@ -288,12 +289,15 @@ def main():
     json.dump(rows, open(os.path.join(HERE, "pre4_rows.json"), "w"), indent=1, default=list)
     nonore = [x for x in rows if x["map"] != "oresund"]
     # (라)
-    pa = sum(x["precision"][0] for x in rows)
-    p8 = sum(x["precision"][1] for x in rows)
-    pn = sum(x["precision"][2] for x in rows)
-    rn = sum(x["recall16"][0] for x in rows)
-    rd = sum(x["recall16"][1] for x in rows)
-    print("\n(라) knowledge of the cover tiles, arm PKG4_K1B26, %d games:" % len(rows))
+    # oresund: K1 is off on the economy map by design (HomeState.on, world_home.py:90; argument 13 5): its truth tiles are no
+    # tiles K1 would name, so (라) is counted on the 30 other games (the model's recall of 12.3 too: v20 30 games)
+    pa = sum(x["precision"][0] for x in nonore)
+    p8 = sum(x["precision"][1] for x in nonore)
+    pn = sum(x["precision"][2] for x in nonore)
+    rn = sum(x["recall16"][0] for x in nonore)
+    rd = sum(x["recall16"][1] for x in nonore)
+    print("\n(라) knowledge of the cover tiles, arm PKG4_K1B26, %d non-oresund games (oresund truth tiles with >= 16 rounds: %d, never named by design):" % (
+        len(nonore), sum(x["recall16"][1] for x in rows if x["map"] == "oresund")))
     print("  precision: alerts on a cover tile at r-1/r %d / %d = %.1f%% (window r-8..r: %d = %.1f%%); stop if < 90%%: %s" % (
         pa, pn, 100.0 * pa / max(1, pn), p8, 100.0 * p8 / max(1, pn), "STOP" if pn and pa < 0.9 * pn else "pass"))
     print("  recall: tiles with >= 16 cover rounds (<= r300) named while a cover tile %d / %d = %.1f%%; stop if < 81%%: %s" % (

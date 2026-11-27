@@ -1,0 +1,6 @@
+$ python3 -I tools/upload_lint.py $S/up/off
+upload_lint: 0 problem(s) in $S/up/off
+$ python3 -I tools/upload_lint.py $S/up/pkg4
+upload_lint: 0 problem(s) in $S/up/pkg4
+$ python3 -I tools/upload_lint.py $S/up/pkg4on3
+upload_lint: 0 problem(s) in $S/up/pkg4on3

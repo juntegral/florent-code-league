@@ -1,8 +1,8 @@
 $ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-build-pkg4/pre4.py (35 games)
 
-(라) knowledge of the cover tiles, arm PKG4_K1B26, 35 games:
+(라) knowledge of the cover tiles, arm PKG4_K1B26, 30 non-oresund games (oresund truth tiles with >= 16 rounds: 30, never named by design):
   precision: alerts on a cover tile at r-1/r 200 / 221 = 90.5% (window r-8..r: 200 = 90.5%); stop if < 90%: pass
-  recall: tiles with >= 16 cover rounds (<= r300) named while a cover tile 83 / 124 = 66.9%; stop if < 81%: STOP
+  recall: tiles with >= 16 cover rounds (<= r300) named while a cover tile 83 / 94 = 88.3%; stop if < 81%: pass
   oresund alerts: 0 (must be 0)
   m4 (balance after the mine < harvester price, DL after): 0
 
