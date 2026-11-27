@@ -24,14 +24,14 @@ $ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-build-pkg4/count4.py   (3
 
 ## Smoke facts (counted PKG4 runs; 30 non-oresund games; no verdict)
 
-| opponent | games | k1_mine150 | mines | k2_live150 | k2_alerts_live | k2_alerts_dead | k2_first_dead | relink_build150 | relink_build | yield | after_ti_lt_hv | gun_blocked |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EMPEROR | 6 | 5 | 34 | 3 | 12 | 9 | 2 | 15 | 16 | 2 | 0 | 0 |
-| Pantheon | 6 | 6 | 36 | 2 | 2 | 11 | 3 | 4 | 7 | 4 | 0 | 0 |
-| Torsko | 6 | 6 | 47 | 0 | 0 | 4 | 2 | 4 | 4 | 3 | 0 | 0 |
-| Cookie | 6 | 5 | 35 | 2 | 10 | 6 | 2 | 12 | 12 | 5 | 0 | 0 |
-| Erebus | 6 | 5 | 40 | 2 | 5 | 8 | 3 | 12 | 17 | 1 | 0 | 0 |
-| **sum** | 30 | 27 | 192 | 9 | 29 | 38 | 12 | 47 | 56 | 15 | 0 | 0 |
+| opponent | games | k1_mine150 | mines | k2_live150 | k2_alerts_live | k2_alerts_dead | k2_dead_volt | k2_first_dead | relink_build150 | relink_build | yield | after_ti_lt_hv | gun_blocked |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EMPEROR | 6 | 5 | 34 | 3 | 12 | 9 | 2 | 2 | 15 | 16 | 2 | 0 | 0 |
+| Pantheon | 6 | 6 | 36 | 2 | 2 | 11 | 5 | 3 | 4 | 7 | 4 | 0 | 0 |
+| Torsko | 6 | 6 | 47 | 0 | 0 | 4 | 0 | 2 | 4 | 4 | 3 | 0 | 0 |
+| Cookie | 6 | 5 | 35 | 2 | 10 | 6 | 1 | 2 | 12 | 12 | 5 | 0 | 0 |
+| Erebus | 6 | 5 | 40 | 2 | 5 | 8 | 1 | 3 | 12 | 17 | 1 | 0 | 0 |
+| **sum** | 30 | 27 | 192 | 9 | 29 | 38 | 9 | 12 | 47 | 56 | 15 | 0 | 0 |
 
 - K1: games with a `cover mine` <= r150: 27 / 30 = 0.90 (band 49 / 60 = 0.82, 14.3)
 - K2: games with a live-upstream `relink alert` <= r150: 9 / 30 = 0.30 (band 11 / 60 = 0.18, 12.9 K1 mine_any world)

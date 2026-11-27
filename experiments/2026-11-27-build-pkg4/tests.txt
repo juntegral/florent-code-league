@@ -2,3 +2,14 @@ $ python3 -I -m unittest discover -s loop/tests -t .   (result lines)
 Ran 101 tests in 16.267s
 OK
 $ python3 -I ops/test_challenge.py
+Ran 29 tests in 6.505s
+OK
+$ python3 -I ops/test_deep_queue.py
+Ran 8 tests in 0.474s
+OK
+$ python3 -I ops/test_intel.py
+Ran 9 tests in 3.691s
+OK
+$ python3 -I ops/test_process_losses.py
+Ran 8 tests in 1.602s
+OK

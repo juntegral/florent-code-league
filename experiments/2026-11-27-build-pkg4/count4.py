@@ -36,6 +36,9 @@ def dl_lines(err):
     return out
 
 
+VOLT = {}                               # (path, round, tile) -> no Ti harvester but a voltium one up the line
+
+
 def live_upstream(path, S, asks):
     """asks: [(round, tile)] -> {(round, tile): True when a Ti harvester of S stands up the line of the tile at that round}.
     In the state after round - 1, walk up from the tile: a neighbour u feeds the current tile when it holds a conveyor of S
@@ -70,6 +73,7 @@ def live_upstream(path, S, asks):
             seen = {t}
             stack = [t]
             live = False
+            volt = False
             while stack and not live and len(seen) < 200:
                 cur = stack.pop()
                 for dx, dy in G.N4:
@@ -82,9 +86,11 @@ def live_upstream(path, S, asks):
                         if ctx.env(u) == G.ORE_TI:
                             live = True
                             break
+                        volt = True
                         continue
                     stack.append(u)
             out[(st.r + 1, t)] = live
+            VOLT[(path, st.r + 1, t)] = volt and not live
     return out
 
 
@@ -189,6 +195,7 @@ def main():
         per[o]["k2_live150"] += bool(live_a)
         per[o]["k2_alerts_live"] += len(live_a)
         per[o]["k2_alerts_dead"] += len(dead_a)
+        per[o]["k2_dead_volt"] += sum(1 for k in dead_a if VOLT.get((os.path.join(WORK, g["gid"], c + ".replay26"),) + k))
         if lu:
             f1 = min(lu)                                  # the game's first relink alert <= r150 (7.3 "판마다 첫")
             per[o]["k2_first_dead"] += not lu[f1]
@@ -203,7 +210,7 @@ def main():
                 reasons["%s wait st=%s%s" % (d[0], d[5].get("st"), (" kw=" + d[5]["kw"]) if "kw" in d[5] else "")] += 1
         gb = sum(1 for l in open(err, errors="replace") if l.startswith("DL pkg4 gun_blocked"))
         per[o]["gun_blocked"] += gb
-    cols = ("games", "k1_mine150", "mines", "k2_live150", "k2_alerts_live", "k2_alerts_dead", "k2_first_dead", "relink_build150", "relink_build",
+    cols = ("games", "k1_mine150", "mines", "k2_live150", "k2_alerts_live", "k2_alerts_dead", "k2_dead_volt", "k2_first_dead", "relink_build150", "relink_build",
             "yield", "after_ti_lt_hv", "gun_blocked")
     print("| opponent | " + " | ".join(cols) + " |\n|---|" + "---|" * len(cols))
     S_ = Counter()
