@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T12:25:00Z",
+ "last_updated": "2026-11-27T18:26:00Z",
  "team_id": "32087804-2dde-4265-acb2-b6ec9039fbee",
  "team_name": "Juusto",
  "versions": {
@@ -2858,6 +2858,7 @@
     "1bf03a63-ddef-424a-99a3-a5d8bcaff007",
     "433665f7-54f7-4feb-be67-245664650220",
     "444199df-2447-44ed-8a17-a25e3ddaf2d2",
+    "46a525ce-2dd0-48e3-b85a-28306b7a4b54",
     "4a2efd1a-aa03-4d3a-916e-4a960600d588",
     "4a4c69e1-57fa-43c7-8e1e-80b5fd7681a8",
     "4b585816-43bc-467a-ba83-348cf0e86129",
@@ -2876,10 +2877,12 @@
     "bb446a20-6c0f-4b54-9686-ab5010e44ba4",
     "c000af61-f8d1-4b12-bbeb-87bb34230c3b",
     "c520111c-a954-4212-8797-bc36352d7ccb",
+    "c73d3b51-9c94-4709-be25-a3f9437c2d90",
     "d01f3050-9f0d-4406-a538-66572eafc0e4",
     "dd7d4a0c-6581-4853-8e8b-7956a600e809",
     "e5dd7c13-dce2-4de1-bcd6-d18ba101f6db",
     "ecfa8541-9bff-4425-8f92-332d61046501",
+    "f10be3fd-0407-44a1-b9cb-342bda5f4fad",
     "fe2c68d4-f4f2-4206-b69f-3fb7af7e586b",
     "ff7a6984-fc71-400d-a754-a614f85a40a6"
    ],
@@ -3102,6 +3105,19 @@
       "score_us": 2,
       "we_won": false
      },
+     "46a525ce-2dd0-48e3-b85a-28306b7a4b54": {
+      "completed_at": "2026-11-27T17:24:16.851Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "tjorn"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "4a4c69e1-57fa-43c7-8e1e-80b5fd7681a8": {
       "completed_at": "2026-11-24T06:20:31.526Z",
       "kind": "ladder",
@@ -3293,6 +3309,18 @@
       "score_us": 5,
       "we_won": true
      },
+     "c73d3b51-9c94-4709-be25-a3f9437c2d90": {
+      "completed_at": "2026-11-27T14:02:04.623Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "gotland",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "d01f3050-9f0d-4406-a538-66572eafc0e4": {
       "completed_at": "2026-11-25T06:21:27.878Z",
       "kind": "ladder",
@@ -3333,6 +3361,20 @@
       "score_us": 3,
       "we_won": false
      },
+     "f10be3fd-0407-44a1-b9cb-342bda5f4fad": {
+      "completed_at": "2026-11-27T12:24:50.935Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "fe2c68d4-f4f2-4206-b69f-3fb7af7e586b": {
       "completed_at": "2026-11-23T21:20:57.145Z",
       "kind": "ladder",
@@ -3359,9 +3401,9 @@
       "we_won": true
      }
     },
-    "n_matches": 25,
-    "we_lost": 14,
-    "we_won": 11
+    "n_matches": 28,
+    "we_lost": 15,
+    "we_won": 13
    }
   }
  }

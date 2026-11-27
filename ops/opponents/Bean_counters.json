@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-26T18:25:36Z",
+ "last_updated": "2026-11-27T18:26:00Z",
  "team_id": "47803c19-e264-4492-bd62-fbdd58cfd7e6",
  "team_name": "Bean counters",
  "versions": {
@@ -2854,11 +2854,13 @@
     "238136ad-a41c-469e-a0dd-b47b173fa6d4",
     "285a14b0-6681-4d87-983b-a6afc2db2f77",
     "2caf3f30-825e-4487-9185-a81b63b88444",
+    "30fff45a-92db-4ec3-8b37-87616334c989",
     "3b95cc1e-ce2b-41ae-bae7-0f661243ddff",
     "3ccaa4b0-5eba-4fc1-b823-56eb3c94cfbf",
     "442e5a50-f1d9-491d-bc29-fe1cbbdfa6e2",
     "4a9847e7-bf8f-4f7e-8fe8-dd7f2a84a8bd",
     "4b37583f-9d85-46b8-9249-95045565c9e7",
+    "4f8ee4de-45c5-4d90-9b4b-114c50cfc731",
     "5f80df8f-8fd5-473c-822b-137862959e81",
     "626158cd-7c9e-4250-89e2-c7522ec004a0",
     "84da814b-fb1b-47d9-8d35-2b1140fd3e70",
@@ -2868,6 +2870,7 @@
     "95dc5d75-32f3-438f-90c7-c45294532da7",
     "96a93113-4aff-4451-9237-3991809cbac5",
     "9bb876ef-d688-4aa8-87d2-6f6b51e2ce0c",
+    "9bdec066-72f5-48e8-be72-cff85b363c22",
     "a90615d8-18ba-467d-b047-fdbfcd9376b1",
     "ba1cf690-3a0b-4bb3-8fa4-1e4dec68294e",
     "cb3a062a-0661-4e11-9a7e-af81ee7acd55",
@@ -3046,6 +3049,20 @@
       "score_us": 4,
       "we_won": true
      },
+     "30fff45a-92db-4ec3-8b37-87616334c989": {
+      "completed_at": "2026-11-27T17:46:52.552Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "dovre",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "3b95cc1e-ce2b-41ae-bae7-0f661243ddff": {
       "completed_at": "2026-11-26T12:24:52.063Z",
       "kind": "unrated",
@@ -3108,6 +3125,17 @@
       "our_version": 7,
       "score_opp": 3,
       "score_us": 4,
+      "we_won": true
+     },
+     "4f8ee4de-45c5-4d90-9b4b-114c50cfc731": {
+      "completed_at": "2026-11-27T17:41:32.250Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 1,
+      "score_us": 6,
       "we_won": true
      },
      "5f80df8f-8fd5-473c-822b-137862959e81": {
@@ -3227,6 +3255,19 @@
       "score_us": 4,
       "we_won": true
      },
+     "9bdec066-72f5-48e8-be72-cff85b363c22": {
+      "completed_at": "2026-11-27T16:00:01.489Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "a90615d8-18ba-467d-b047-fdbfcd9376b1": {
       "completed_at": "2026-11-25T15:41:52.887Z",
       "kind": "ladder",
@@ -3287,9 +3328,9 @@
       "we_won": true
      }
     },
-    "n_matches": 22,
-    "we_lost": 4,
-    "we_won": 18
+    "n_matches": 25,
+    "we_lost": 5,
+    "we_won": 20
    }
   }
  }

@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T12:25:00Z",
+ "last_updated": "2026-11-27T18:26:00Z",
  "team_id": "a8b7d8f3-2052-4769-adfa-e600599bbd94",
  "team_name": "5m",
  "versions": {
@@ -7258,6 +7258,7 @@
     "46956d28-827c-4e57-890c-235dac444906",
     "4ecce1d6-6996-4b66-893a-4e78f87041a4",
     "503cd0b9-bf25-4c89-82f1-d454934d0017",
+    "541d19bf-837b-4a07-828e-c68b2b39a89b",
     "547a546e-1c7f-4b04-b0ac-2dfaf5cd2bcb",
     "5f029224-bb60-4e59-ac81-f79a43e81051",
     "613e3bf4-4318-4ad2-b7e7-10454003db51",
@@ -7275,12 +7276,14 @@
     "9ab19dab-bca2-4bcc-aa9d-716bc906cba2",
     "a67e8b87-b407-4095-962e-9b70d2876c1a",
     "aa997bda-bb8e-409a-8f09-4a0f37d6f2f9",
+    "ae3f9808-88ad-45e2-b04b-b408efd0c178",
     "b16a7503-5cb3-4741-83d5-c995d088aed6",
     "b31190a4-baa3-4386-8f32-f5064a1fde0e",
     "bb7a5505-4af3-4983-955b-372d6bee2e7f",
     "bca0ed68-88a6-46b9-aa4e-8a7b1f93c6d5",
     "be172770-9d66-4a0e-956b-4e31163e09b4",
     "c09bf777-45d9-4d91-80e4-8576fc9d5cb3",
+    "c6ec63e5-1409-42f9-b20a-46c7f49e71e0",
     "c9252475-cfb2-486d-b46b-090d4dd7b8e0",
     "cab638d9-205a-479f-8bc5-28c1b17116ce",
     "d12b07e9-8c9f-48c2-acae-bdacb64bcf2d",
@@ -7614,6 +7617,18 @@
       "score_us": 3,
       "we_won": false
      },
+     "541d19bf-837b-4a07-828e-c68b2b39a89b": {
+      "completed_at": "2026-11-27T12:23:44.225Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "dovre",
+       "hallands"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "547a546e-1c7f-4b04-b0ac-2dfaf5cd2bcb": {
       "completed_at": "2026-11-22T09:30:11.532Z",
       "kind": "unrated",
@@ -7810,6 +7825,19 @@
       "score_us": 7,
       "we_won": true
      },
+     "ae3f9808-88ad-45e2-b04b-b408efd0c178": {
+      "completed_at": "2026-11-27T16:59:00.456Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "fano",
+       "hallands",
+       "lofoten"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "b16a7503-5cb3-4741-83d5-c995d088aed6": {
       "completed_at": "2026-11-22T06:45:41.876Z",
       "kind": "unrated",
@@ -7880,6 +7908,18 @@
       "our_version": 10,
       "score_opp": 1,
       "score_us": 6,
+      "we_won": true
+     },
+     "c6ec63e5-1409-42f9-b20a-46c7f49e71e0": {
+      "completed_at": "2026-11-27T17:23:01.106Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "hallands"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
       "we_won": true
      },
      "c9252475-cfb2-486d-b46b-090d4dd7b8e0": {
@@ -8046,9 +8086,9 @@
       "we_won": true
      }
     },
-    "n_matches": 53,
+    "n_matches": 56,
     "we_lost": 3,
-    "we_won": 50
+    "we_won": 53
    }
   }
  }

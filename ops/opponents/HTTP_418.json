@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T06:24:49Z",
+ "last_updated": "2026-11-27T18:26:00Z",
  "team_id": "12fdece5-48c9-4913-9533-6d95b73e22ab",
  "team_name": "HTTP 418",
  "versions": {
@@ -1555,6 +1555,8 @@
     }
    },
    "match_ids": [
+    "0c5f8355-b458-4d18-a333-80e2fe1dd4f6",
+    "1151ca3e-d893-497f-98a6-e881f5b73a3e",
     "155f91de-da92-4a95-b122-4c9d5f31bcec",
     "23dd8cc7-bdb0-4be3-aba3-5c65c6a17cf0",
     "2dcdde14-49bd-484e-a46c-b4d1d35f9f74",
@@ -1568,6 +1570,7 @@
     "b34d15f0-4885-4d47-a248-2ed8d2a2e6ed",
     "ca141e19-ad13-48df-8ebb-5cbe6b1536e6",
     "dc8f0524-7f3f-4e75-8918-bb4f2118f3bb",
+    "e73ec4c3-d3ee-4ff7-aa25-989eb0bf3670",
     "eab326a3-57ec-4100-90e4-74bfbffecaed",
     "f6dc0fc6-5ed5-4e40-acb5-576dff66dc82"
    ],
@@ -1703,6 +1706,31 @@
    },
    "vs_us": {
     "matches": {
+     "0c5f8355-b458-4d18-a333-80e2fe1dd4f6": {
+      "completed_at": "2026-11-27T17:23:53.188Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "hallands",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
+     "1151ca3e-d893-497f-98a6-e881f5b73a3e": {
+      "completed_at": "2026-11-27T15:00:01.055Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "gotland",
+       "lofoten",
+       "hallands"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "155f91de-da92-4a95-b122-4c9d5f31bcec": {
       "completed_at": "2026-11-26T03:40:54.610Z",
       "kind": "ladder",
@@ -1869,6 +1897,19 @@
       "score_us": 5,
       "we_won": true
      },
+     "e73ec4c3-d3ee-4ff7-aa25-989eb0bf3670": {
+      "completed_at": "2026-11-27T12:24:26.754Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "hallands"
+      ],
+      "our_version": 20,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "eab326a3-57ec-4100-90e4-74bfbffecaed": {
       "completed_at": "2026-11-21T12:20:41.072Z",
       "kind": "ladder",
@@ -1898,9 +1939,9 @@
       "we_won": false
      }
     },
-    "n_matches": 15,
+    "n_matches": 18,
     "we_lost": 5,
-    "we_won": 10
+    "we_won": 13
    }
   }
  }

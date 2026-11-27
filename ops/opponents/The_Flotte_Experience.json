@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T12:25:00Z",
+ "last_updated": "2026-11-27T18:26:00Z",
  "team_id": "78b72cb2-22c7-4e17-bd36-2883eb5a8524",
  "team_name": "The Flotte Experience",
  "versions": {
@@ -6914,6 +6914,7 @@
     }
    },
    "match_ids": [
+    "019a603c-701e-4fc2-86e0-8d8ee1b822f9",
     "051b5207-ed85-490e-9198-7bd88c5a54cf",
     "12e6b3d9-3157-463c-b35f-5f1607c45207",
     "464c422e-696a-4d46-9f54-01576a8e9053",
@@ -6925,6 +6926,7 @@
     "896a47c3-b67d-4637-8e84-1129d5604a3b",
     "adb755f3-1aa2-4af4-8e71-73965f3712e2",
     "af48dc8a-ca9a-4dbb-843c-c7eaa37700e4",
+    "b1b334a3-4ced-4fb6-b8d1-6a5ef39d3ab1",
     "b9b1720f-e2f9-4efa-b7d3-105eeedddb78",
     "de26d0ae-1391-437b-bb5c-494e2267ce41",
     "faf6979b-4383-49de-9ef2-d3ba9bfd872a"
@@ -7059,6 +7061,21 @@
    },
    "vs_us": {
     "matches": {
+     "019a603c-701e-4fc2-86e0-8d8ee1b822f9": {
+      "completed_at": "2026-11-27T16:39:32.769Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
      "051b5207-ed85-490e-9198-7bd88c5a54cf": {
       "completed_at": "2026-11-25T14:19:03.744Z",
       "kind": "ladder",
@@ -7224,6 +7241,23 @@
       "score_us": 3,
       "we_won": false
      },
+     "b1b334a3-4ced-4fb6-b8d1-6a5ef39d3ab1": {
+      "completed_at": "2026-11-27T12:40:32.157Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey",
+       "sognefjord",
+       "gotland",
+       "senja",
+       "samso",
+       "tjorn",
+       "varanger"
+      ],
+      "our_version": 20,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     },
      "b9b1720f-e2f9-4efa-b7d3-105eeedddb78": {
       "completed_at": "2026-11-24T12:19:08.546Z",
       "kind": "ladder",
@@ -7273,8 +7307,8 @@
       "we_won": false
      }
     },
-    "n_matches": 14,
-    "we_lost": 14,
+    "n_matches": 16,
+    "we_lost": 16,
     "we_won": 0
    }
   }
