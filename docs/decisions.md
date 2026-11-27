@@ -1494,3 +1494,8 @@
 
 - 논증 13 §12(53d8f9b): 내 결정 3(빈 일꾼만·한 칸씩)이면 K1이 47 가운데 4만 막는다(과녁 어긋남). §13으로 `"mine_any"`(한 칸씩, 집 빌더 누구든; 20/47, 다섯 상대, 빌더 라운드 2.3%)로 고침. 결과 전.
 - PKG3 다시 짓기(9c3b0b9, f20ea50): C1 이름 30/30(중앙 r5), r150 전 원정 가시 26/30, C2 27, C3 7. C1의 같음 점은 `raid name` 한 라운드 앞 `raid roam`(탐색 깃발이 저장소에 써짐; 저장소를 빼면 이름 전 갈림 0/35)으로 받음. 메인 세션이 HEAD(53d8f9b)의 묶음 끔 폴더(해시 68b5bbd540bdd7cb, 짓기 문서의 off와 같음)로 v20 서버 35판을 다시 두는 중.
+
+## 2026-11-27 18:5x UTC — PKG3 같음을 메인 세션이 확인, 보냄
+
+- HEAD(0dd30d8 위, 코드 9c3b0b9)에서 `experiments/2026-11-27-build-pkg3/mkup.py`로 만든 폴더(pkg3 3cb0dfb6a75c2a8e, off 68b5bbd540bdd7cb; 짓기 문서와 같음)로 `run3.py`를 다시 돌림: off 35/35가 v20 서버 판과 같음(첫 갈림 없음, 결과 같음), 올림 사본 = 로그 사본 35/35, 레포의 `runs/`는 바뀌지 않음(`experiments/2026-11-27-arg12-send/identity_main_log.txt`).
+- 보냄: 팔 하나 PKG3, 표 10장(고정 다섯 + 래더 상위 10의 고정 아닌 다섯: Merch Trader, TF, O(1), The Flotte Experience, AlphaDuck), `experiments/2026-11-27-arg12-send/send.sh`. 활성은 v20 그대로(올린 뒤 곧바로 되돌림).
