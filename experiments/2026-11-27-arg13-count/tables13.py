@@ -185,6 +185,7 @@ print()
 # ---- 8. re-cuts after reconnection (cut count rows): was the re-cutting spike's tile in E (cutlib cover rank)
 print("## 8. Re-cuts after a reconnection (cut count rows, whole game) and the later cuts' cover\n")
 n = rc = inE = 0
+dc = []
 for r in cut:
     for h in r["res"]["harv"]:
         for i, cu in enumerate(h["cuts"][1:], 1):
@@ -192,9 +193,10 @@ for r in cut:
             sp = cu.get("spike")
             if sp:
                 rc += 1
+                dc.append(sp["d_core"])
                 if (sp.get("cover") or {}).get("why") == "in_E":
                     inE += 1
-print("later cuts (idx >= 1):", n, "by spike:", rc, "spike tile in E at placement-1:", inE)
+print("later cuts (idx >= 1):", n, "by spike:", rc, "spike tile in E at placement-1:", inE, "| spike core Chebyshev:", sorted(dc))
 print()
 
 # ---- 9. oresund (firing band)

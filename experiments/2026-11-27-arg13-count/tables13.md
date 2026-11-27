@@ -114,7 +114,7 @@ saved rounds per first cut (harvester unit), all 89: 29 (4-55); zero: 0
 
 ## 8. Re-cuts after a reconnection (cut count rows, whole game) and the later cuts' cover
 
-later cuts (idx >= 1): 11 by spike: 9 spike tile in E at placement-1: 7
+later cuts (idx >= 1): 11 by spike: 9 spike tile in E at placement-1: 7 | spike core Chebyshev: [2, 2, 2, 2, 2, 2, 3, 7, 11]
 
 ## 9. oresund games: 10, with |union E| >= 1: 10, contact spikes: 0
 all 70 games with |union E| >= 1 <= r150: 70; per window pkg2 35 / v20holdn 35
