@@ -119,7 +119,7 @@ def one(args):
             if iv[u][0] <= r and (iv[u][1] is None or r <= iv[u][1]):
                 wf["v1"].append((r, u))
             else:
-                wf["info_pass_by_former_raider"].append((r, u, iv[u]))
+                wf["info_pass_outside_raid_interval"].append((r, u, iv[u]))
         p = g.bpos.get(u, {}).get(r)
         if p is not None:
             de, do = mdist(p, g.core[E]), mdist(p, g.core[S])
@@ -192,6 +192,19 @@ def main():
         md.append(L.table(("opponent", "non-oresund games", "C1 `raid name` (any round)", "C1 name <= r150", "C1 raid spike <= r150", "C2 `pass spike` <= r300", "C2 pass spike <= r150", "C3 avoid/stepoff/stand_drop", "C3 `lau known` games"), rows))
     open(os.path.join(HERE, "fired28.md"), "w").write("\n".join(md))
     print("\n".join(md))
+    # reason lines of the games below the bands (non-oresund)
+    print("\n### games with no C1 name (non-oresund): last `raid waitsum`, first `raid wait` reasons")
+    for x in res:
+        if x["map"] != "oresund" and not x["names"]:
+            print("[%s]" % ("pinned" if x["team"] in L.common.PINNED else "other"), x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], "waitsum=%s" % x["waitsum_last"], "waits=%s" % x["waits"][:3])
+    print("\n### games with no C2 `pass spike` <= r300 (non-oresund): `pass skip` (first), `pass none reach`, `pass enter` (first), C1 name round")
+    for x in res:
+        if x["map"] != "oresund" and not any(s_[0] <= 300 for s_ in x["pass_spikes"]):
+            print("[%s]" % ("pinned" if x["team"] in L.common.PINNED else "other"), x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], "skip=%s" % x["pass_skip"][:1], "none=%s" % x["pass_none"], "enter=%s" % x["pass_enter"][:1], "first pass spike (any round)=%s" % (x["pass_spikes"][0][0] if x["pass_spikes"] else None))
+    print("\n### games with no C3 avoid/stepoff/stand_drop (non-oresund): `lau known` games and other lau lines")
+    for x in res:
+        if x["map"] != "oresund" and not any(x["lau"].get(k) for k in ("lau avoid", "lau stepoff", "lau stand_drop")):
+            print("[%s]" % ("pinned" if x["team"] in L.common.PINNED else "other"), x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], x["lau"])
     # wrong fires
     tot = collections.Counter()
     for x in res:

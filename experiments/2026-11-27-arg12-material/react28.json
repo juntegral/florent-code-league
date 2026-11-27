@@ -648,6 +648,73 @@
    }
   },
   {
+   "gid": "0509df49-4a03-4a99-845f-3702cf13d585_game_7",
+   "team": "Erebus",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 12,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [
+    {
+     "u": 568496233,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 56
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 200,
+    "ends": [
+     [
+      "raid end",
+      288,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      290,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [
+     87,
+     126,
+     131,
+     155,
+     176,
+     195,
+     204,
+     219,
+     237,
+     250,
+     281
+    ],
+    "targets_rounds": [
+     19,
+     116,
+     127,
+     147,
+     174,
+     191,
+     201,
+     209,
+     221,
+     241,
+     277
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
    "gid": "197b9976-82c3-4cb2-a4b7-9a0ed234fafd_game_1",
    "team": "Torsko",
    "map": "senja",
@@ -741,7 +808,7 @@
      "part": "C1",
      "born": 3,
      "died": 193,
-     "cause": "other",
+     "cause": "spike",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 0
     },
@@ -2778,6 +2845,1977 @@
    }
   },
   {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_1",
+   "team": "O(1)",
+   "map": "senja",
+   "cut": null,
+   "enemy_off_spikes_150": 1,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 60,
+     "t": [
+      25,
+      13
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 283459541
+    },
+    {
+     "part": "C1",
+     "b": 96,
+     "t": [
+      21,
+      16
+     ],
+     "kind": "ring",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 6,
+     "u": 877363107
+    },
+    {
+     "part": "C2",
+     "b": 98,
+     "t": [
+      23,
+      13
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 665443438
+    },
+    {
+     "part": "C1",
+     "b": 123,
+     "t": [
+      21,
+      23
+     ],
+     "kind": "ring",
+     "life": 15,
+     "died": 138,
+     "cause": "spike",
+     "heal_K_b_b9": 3,
+     "u": 877363107
+    },
+    {
+     "part": "C1",
+     "b": 129,
+     "t": [
+      22,
+      25
+     ],
+     "kind": "ring",
+     "life": 42,
+     "died": 171,
+     "cause": "turret",
+     "heal_K_b_b9": 0,
+     "u": 877363107
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     null
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C1",
+     52
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     48
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     55
+    ],
+    [
+     "C1",
+     36
+    ],
+    [
+     "C1",
+     null
+    ]
+   ],
+   "heal_K": {
+    "C2": 0,
+    "C1": 9
+   },
+   "raiders": [
+    {
+     "u": 877363107,
+     "part": "C1",
+     "born": 3,
+     "died": 149,
+     "cause": "turret",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    },
+    {
+     "u": 283459541,
+     "part": "C2",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 4
+    },
+    {
+     "u": 665443438,
+     "part": "C2",
+     "born": 1,
+     "died": 178,
+     "cause": "turret",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 96,
+    "ends": [
+     [
+      "raid end",
+      168,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     140
+    ],
+    "targets_rounds": [
+     52,
+     53,
+     54,
+     55,
+     57,
+     80,
+     81,
+     83,
+     84,
+     87,
+     88,
+     97,
+     116,
+     117,
+     124,
+     130
+    ],
+    "dead_lt150": true,
+    "dead_round": 149,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_2",
+   "team": "O(1)",
+   "map": "oresund",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [],
+   "c1": {
+    "name": null,
+    "first_spike": null,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_3",
+   "team": "O(1)",
+   "map": "fano",
+   "cut": null,
+   "enemy_off_spikes_150": 2,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 78,
+     "t": [
+      9,
+      9
+     ],
+     "kind": "ring",
+     "life": 46,
+     "died": 124,
+     "cause": "spike",
+     "heal_K_b_b9": 6,
+     "u": 300218162
+    },
+    {
+     "part": "C2",
+     "b": 81,
+     "t": [
+      8,
+      11
+     ],
+     "kind": "cut",
+     "life": 18,
+     "died": 99,
+     "cause": "turret",
+     "heal_K_b_b9": 2,
+     "u": 300218162
+    },
+    {
+     "part": "C1",
+     "b": 92,
+     "t": [
+      12,
+      9
+     ],
+     "kind": "cut",
+     "life": 96,
+     "died": 188,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 300218162
+    },
+    {
+     "part": "C1",
+     "b": 96,
+     "t": [
+      14,
+      12
+     ],
+     "kind": "cut",
+     "life": 433,
+     "died": 529,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 300218162
+    },
+    {
+     "part": "C1",
+     "b": 104,
+     "t": [
+      15,
+      10
+     ],
+     "kind": "cut",
+     "life": 122,
+     "died": 226,
+     "cause": "turret",
+     "heal_K_b_b9": 0,
+     "u": 300218162
+    },
+    {
+     "part": "C1",
+     "b": 136,
+     "t": [
+      15,
+      8
+     ],
+     "kind": "ring",
+     "life": 72,
+     "died": 208,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 300218162
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     128
+    ],
+    [
+     "C2",
+     15
+    ],
+    [
+     "C2",
+     17
+    ],
+    [
+     "C2",
+     14
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     112
+    ],
+    [
+     "C1",
+     88
+    ],
+    [
+     "C1",
+     117
+    ],
+    [
+     "C1",
+     453
+    ],
+    [
+     "C1",
+     455
+    ],
+    [
+     "C1",
+     125
+    ],
+    [
+     "C1",
+     123
+    ],
+    [
+     "C1",
+     89
+    ],
+    [
+     "C1",
+     79
+    ]
+   ],
+   "heal_K": {
+    "C2": 8,
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 300218162,
+     "part": "C1",
+     "born": 3,
+     "died": 567,
+     "cause": "self_removed",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 7
+    }
+   ],
+   "c1": {
+    "name": 83,
+    "first_spike": 92,
+    "ends": [
+     [
+      "raid end",
+      151,
+      "hit"
+     ],
+     [
+      "raid stop",
+      152,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [
+     100,
+     109
+    ],
+    "targets_rounds": [
+     88,
+     93,
+     97,
+     105,
+     137
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_4",
+   "team": "O(1)",
+   "map": "dovre",
+   "cut": null,
+   "enemy_off_spikes_150": 9,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 71,
+     "t": [
+      28,
+      25
+     ],
+     "kind": "ring",
+     "life": 60,
+     "died": 131,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 509108672
+    },
+    {
+     "part": "C1",
+     "b": 75,
+     "t": [
+      30,
+      26
+     ],
+     "kind": "ring",
+     "life": 100,
+     "died": 175,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 509108672
+    },
+    {
+     "part": "C1",
+     "b": 80,
+     "t": [
+      25,
+      27
+     ],
+     "kind": "cut",
+     "life": 14,
+     "died": 94,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 509108672
+    },
+    {
+     "part": "C1",
+     "b": 83,
+     "t": [
+      26,
+      30
+     ],
+     "kind": "ring",
+     "life": 127,
+     "died": 210,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 509108672
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     105
+    ],
+    [
+     "C1",
+     354
+    ],
+    [
+     "C1",
+     105
+    ],
+    [
+     "C1",
+     353
+    ],
+    [
+     "C1",
+     354
+    ],
+    [
+     "C1",
+     50
+    ],
+    [
+     "C1",
+     50
+    ],
+    [
+     "C1",
+     139
+    ],
+    [
+     "C1",
+     238
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 509108672,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 71,
+    "ends": [
+     [
+      "raid end",
+      86,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      89,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     68,
+     72,
+     76,
+     81,
+     84
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_5",
+   "team": "O(1)",
+   "map": "hallands",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 44,
+     "t": [
+      26,
+      18
+     ],
+     "kind": "ring",
+     "life": 297,
+     "died": 341,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 758357754
+    },
+    {
+     "part": "C1",
+     "b": 60,
+     "t": [
+      26,
+      22
+     ],
+     "kind": "ring",
+     "life": 77,
+     "died": 137,
+     "cause": "spike",
+     "heal_K_b_b9": 6,
+     "u": 758357754
+    },
+    {
+     "part": "C1",
+     "b": 66,
+     "t": [
+      27,
+      26
+     ],
+     "kind": "cut",
+     "life": 227,
+     "died": 293,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 758357754
+    },
+    {
+     "part": "C1",
+     "b": 67,
+     "t": [
+      29,
+      26
+     ],
+     "kind": "cut",
+     "life": 130,
+     "died": 197,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 758357754
+    },
+    {
+     "part": "C1",
+     "b": 74,
+     "t": [
+      27,
+      24
+     ],
+     "kind": "cut",
+     "life": 83,
+     "died": 157,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 758357754
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     364
+    ],
+    [
+     "C1",
+     299
+    ],
+    [
+     "C1",
+     296
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     94
+    ],
+    [
+     "C1",
+     96
+    ],
+    [
+     "C1",
+     251
+    ],
+    [
+     "C1",
+     262
+    ],
+    [
+     "C1",
+     261
+    ],
+    [
+     "C1",
+     296
+    ],
+    [
+     "C1",
+     263
+    ],
+    [
+     "C1",
+     251
+    ],
+    [
+     "C1",
+     261
+    ],
+    [
+     "C1",
+     263
+    ],
+    [
+     "C1",
+     84
+    ],
+    [
+     "C1",
+     257
+    ]
+   ],
+   "heal_K": {
+    "C1": 6
+   },
+   "raiders": [
+    {
+     "u": 758357754,
+     "part": "C1",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 44,
+    "ends": [
+     [
+      "raid end",
+      412,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      415,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [
+     81,
+     232,
+     241,
+     263,
+     273,
+     280,
+     303
+    ],
+    "targets_rounds": [
+     39,
+     45,
+     61,
+     67,
+     68,
+     69,
+     71,
+     76,
+     229,
+     235,
+     254,
+     257,
+     265,
+     275,
+     286,
+     300,
+     307,
+     308,
+     309,
+     314,
+     321,
+     335,
+     354,
+     358,
+     371,
+     372,
+     377,
+     387,
+     388,
+     389,
+     390,
+     391,
+     396
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_6",
+   "team": "O(1)",
+   "map": "tjorn",
+   "cut": null,
+   "enemy_off_spikes_150": 5,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 21,
+     "t": [
+      14,
+      16
+     ],
+     "kind": "ring",
+     "life": 7,
+     "died": 28,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 54841870
+    },
+    {
+     "part": "C1",
+     "b": 100,
+     "t": [
+      14,
+      13
+     ],
+     "kind": "cut",
+     "life": 72,
+     "died": 172,
+     "cause": "spike",
+     "heal_K_b_b9": 6,
+     "u": 397266244
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     27
+    ],
+    [
+     "C1",
+     90
+    ],
+    [
+     "C1",
+     88
+    ],
+    [
+     "C1",
+     62
+    ]
+   ],
+   "heal_K": {
+    "C2": 0,
+    "C1": 6
+   },
+   "raiders": [
+    {
+     "u": 397266244,
+     "part": "C1",
+     "born": 1,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    },
+    {
+     "u": 54841870,
+     "part": "C2",
+     "born": 3,
+     "died": 174,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 1
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 100,
+    "ends": [
+     [
+      "raid end",
+      109,
+      "hit"
+     ],
+     [
+      "raid stop",
+      110,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [
+     86,
+     104
+    ],
+    "targets_rounds": [
+     49,
+     101
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "70340610-60b4-4ea3-9dd7-9ca786099895_game_7",
+   "team": "O(1)",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 8,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 34,
+     "t": [
+      19,
+      13
+     ],
+     "kind": "cut",
+     "life": 15,
+     "died": 49,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 777259698
+    },
+    {
+     "part": "C1",
+     "b": 39,
+     "t": [
+      19,
+      15
+     ],
+     "kind": "cut",
+     "life": 30,
+     "died": 69,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 777259698
+    },
+    {
+     "part": "C1",
+     "b": 128,
+     "t": [
+      18,
+      17
+     ],
+     "kind": "cut",
+     "life": 30,
+     "died": 158,
+     "cause": "spike",
+     "heal_K_b_b9": 6,
+     "u": 777259698
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     38
+    ],
+    [
+     "C1",
+     53
+    ],
+    [
+     "C1",
+     52
+    ],
+    [
+     "C1",
+     38
+    ],
+    [
+     "C1",
+     53
+    ],
+    [
+     "C1",
+     52
+    ],
+    [
+     "C1",
+     46
+    ],
+    [
+     "C1",
+     30
+    ]
+   ],
+   "heal_K": {
+    "C1": 6
+   },
+   "raiders": [
+    {
+     "u": 777259698,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 34,
+    "ends": [
+     [
+      "raid end",
+      611,
+      "hit"
+     ],
+     [
+      "raid stop",
+      612,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [
+     43,
+     130,
+     148,
+     306
+    ],
+    "targets_rounds": [
+     31,
+     35,
+     40,
+     129,
+     301
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_1",
+   "team": "AlphaDuck",
+   "map": "senja",
+   "cut": null,
+   "enemy_off_spikes_150": 6,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [
+    {
+     "u": 106736587,
+     "part": "C1",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": null,
+    "ends": [
+     [
+      "raid end",
+      77,
+      "hit"
+     ],
+     [
+      "raid stop",
+      78,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": [
+     [
+      "raid end",
+      77,
+      "hit"
+     ],
+     [
+      "raid stop",
+      78,
+      "unnamed"
+     ]
+    ]
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_2",
+   "team": "AlphaDuck",
+   "map": "oresund",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [],
+   "c1": {
+    "name": null,
+    "first_spike": null,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_3",
+   "team": "AlphaDuck",
+   "map": "fano",
+   "cut": null,
+   "enemy_off_spikes_150": 10,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 76,
+     "t": [
+      6,
+      3
+     ],
+     "kind": "cut",
+     "life": 8,
+     "died": 84,
+     "cause": "spike",
+     "heal_K_b_b9": 2,
+     "u": 423766233
+    },
+    {
+     "part": "C1",
+     "b": 79,
+     "t": [
+      6,
+      1
+     ],
+     "kind": "cut",
+     "life": 13,
+     "died": 92,
+     "cause": "builder",
+     "heal_K_b_b9": 5,
+     "u": 423766233
+    },
+    {
+     "part": "C1",
+     "b": 96,
+     "t": [
+      5,
+      6
+     ],
+     "kind": "cut",
+     "life": 12,
+     "died": 108,
+     "cause": "builder",
+     "heal_K_b_b9": 5,
+     "u": 423766233
+    },
+    {
+     "part": "C1",
+     "b": 108,
+     "t": [
+      3,
+      6
+     ],
+     "kind": "cut",
+     "life": 13,
+     "died": 121,
+     "cause": "builder",
+     "heal_K_b_b9": 0,
+     "u": 423766233
+    },
+    {
+     "part": "C1",
+     "b": 124,
+     "t": [
+      1,
+      4
+     ],
+     "kind": "cut",
+     "life": 16,
+     "died": 140,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 423766233
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     16
+    ],
+    [
+     "C1",
+     18
+    ],
+    [
+     "C1",
+     112
+    ],
+    [
+     "C1",
+     10
+    ],
+    [
+     "C1",
+     16
+    ],
+    [
+     "C1",
+     18
+    ],
+    [
+     "C1",
+     90
+    ],
+    [
+     "C1",
+     30
+    ],
+    [
+     "C1",
+     21
+    ],
+    [
+     "C1",
+     31
+    ],
+    [
+     "C1",
+     84
+    ],
+    [
+     "C1",
+     61
+    ],
+    [
+     "C1",
+     76
+    ],
+    [
+     "C1",
+     74
+    ]
+   ],
+   "heal_K": {
+    "C1": 12
+   },
+   "raiders": [
+    {
+     "u": 423766233,
+     "part": "C1",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 4
+    }
+   ],
+   "c1": {
+    "name": 46,
+    "first_spike": 76,
+    "ends": [
+     [
+      "raid end",
+      232,
+      "hit"
+     ],
+     [
+      "raid stop",
+      233,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [
+     99,
+     111,
+     131
+    ],
+    "targets_rounds": [
+     48,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     80,
+     97,
+     109,
+     125
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_4",
+   "team": "AlphaDuck",
+   "map": "dovre",
+   "cut": null,
+   "enemy_off_spikes_150": 7,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 81,
+     "t": [
+      13,
+      6
+     ],
+     "kind": "cut",
+     "life": 23,
+     "died": 104,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 982615754
+    },
+    {
+     "part": "C1",
+     "b": 84,
+     "t": [
+      12,
+      9
+     ],
+     "kind": "cut",
+     "life": 19,
+     "died": 103,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 982615754
+    },
+    {
+     "part": "C1",
+     "b": 88,
+     "t": [
+      12,
+      12
+     ],
+     "kind": "cut",
+     "life": 35,
+     "died": 123,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 982615754
+    },
+    {
+     "part": "C1",
+     "b": 101,
+     "t": [
+      14,
+      18
+     ],
+     "kind": "cut",
+     "life": 19,
+     "died": 120,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 982615754
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     73
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     75
+    ],
+    [
+     "C1",
+     61
+    ],
+    [
+     "C1",
+     65
+    ],
+    [
+     "C1",
+     63
+    ],
+    [
+     "C1",
+     314
+    ],
+    [
+     "C1",
+     312
+    ],
+    [
+     "C1",
+     312
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 982615754,
+     "part": "C1",
+     "born": 2,
+     "died": 429,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 121
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 81,
+    "ends": [
+     [
+      "raid end",
+      447,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     406,
+     423
+    ],
+    "targets_rounds": [
+     55,
+     56,
+     82,
+     87,
+     92,
+     98,
+     102,
+     150,
+     407,
+     429
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_5",
+   "team": "AlphaDuck",
+   "map": "hallands",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 44,
+     "t": [
+      12,
+      4
+     ],
+     "kind": "ring",
+     "life": 23,
+     "died": 67,
+     "cause": "spike",
+     "heal_K_b_b9": 1,
+     "u": 381251084
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     77
+    ],
+    [
+     "C1",
+     83
+    ],
+    [
+     "C1",
+     139
+    ]
+   ],
+   "heal_K": {
+    "C1": 1
+   },
+   "raiders": [
+    {
+     "u": 381251084,
+     "part": "C1",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 44,
+    "ends": [],
+    "ti_pauses": [
+     118,
+     361,
+     488,
+     529
+    ],
+    "targets_rounds": [
+     39,
+     45,
+     48,
+     49,
+     50,
+     51,
+     52,
+     337,
+     338,
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     345,
+     346,
+     347,
+     348,
+     349,
+     350,
+     351,
+     352,
+     353,
+     354,
+     355,
+     356,
+     357,
+     358,
+     359,
+     360,
+     361,
+     488,
+     529
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_6",
+   "team": "AlphaDuck",
+   "map": "tjorn",
+   "cut": null,
+   "enemy_off_spikes_150": 3,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 128,
+     "t": [
+      8,
+      15
+     ],
+     "kind": "ring",
+     "life": 420,
+     "died": 548,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 941129311
+    },
+    {
+     "part": "C2",
+     "b": 132,
+     "t": [
+      8,
+      17
+     ],
+     "kind": "ring",
+     "life": 489,
+     "died": 621,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 941129311
+    },
+    {
+     "part": "C2",
+     "b": 139,
+     "t": [
+      6,
+      14
+     ],
+     "kind": "cut",
+     "life": 59,
+     "died": 198,
+     "cause": "spike",
+     "heal_K_b_b9": 7,
+     "u": 941129311
+    },
+    {
+     "part": "C2",
+     "b": 148,
+     "t": [
+      4,
+      16
+     ],
+     "kind": "cut",
+     "life": 394,
+     "died": 542,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 941129311
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     536
+    ],
+    [
+     "C2",
+     550
+    ],
+    [
+     "C2",
+     536
+    ],
+    [
+     "C2",
+     550
+    ],
+    [
+     "C2",
+     488
+    ],
+    [
+     "C2",
+     486
+    ],
+    [
+     "C2",
+     495
+    ]
+   ],
+   "heal_K": {
+    "C2": 7
+   },
+   "raiders": [
+    {
+     "u": 221917181,
+     "part": "C1",
+     "born": 1,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 11
+    },
+    {
+     "u": 941129311,
+     "part": "C2",
+     "born": 0,
+     "died": 692,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": null,
+    "ends": [
+     [
+      "raid end",
+      42,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      43,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     12,
+     20,
+     22,
+     25,
+     33,
+     34,
+     36,
+     37,
+     39,
+     40
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": [
+     [
+      "raid end",
+      42,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      43,
+      "nocand"
+     ]
+    ]
+   }
+  },
+  {
+   "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_7",
+   "team": "AlphaDuck",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 2,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 23,
+     "t": [
+      6,
+      6
+     ],
+     "kind": "cut",
+     "life": 9,
+     "died": 32,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 49607415
+    },
+    {
+     "part": "C1",
+     "b": 29,
+     "t": [
+      4,
+      8
+     ],
+     "kind": "cut",
+     "life": 122,
+     "died": 151,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 49607415
+    },
+    {
+     "part": "C1",
+     "b": 32,
+     "t": [
+      2,
+      8
+     ],
+     "kind": "cut",
+     "life": 222,
+     "died": 254,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 49607415
+    },
+    {
+     "part": "C1",
+     "b": 39,
+     "t": [
+      5,
+      3
+     ],
+     "kind": "cut",
+     "life": 151,
+     "died": 190,
+     "cause": "spike",
+     "heal_K_b_b9": 3,
+     "u": 49607415
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     449
+    ],
+    [
+     "C1",
+     440
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     230
+    ],
+    [
+     "C1",
+     228
+    ],
+    [
+     "C1",
+     226
+    ],
+    [
+     "C1",
+     449
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     230
+    ],
+    [
+     "C1",
+     228
+    ],
+    [
+     "C1",
+     226
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ]
+   ],
+   "heal_K": {
+    "C1": 3
+   },
+   "raiders": [
+    {
+     "u": 49607415,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 23,
+    "ends": [
+     [
+      "raid end",
+      868,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      869,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [
+     40,
+     172,
+     291,
+     360,
+     370,
+     379,
+     414,
+     420,
+     440,
+     464,
+     485,
+     514,
+     531,
+     572,
+     593,
+     606,
+     626,
+     647,
+     652,
+     687,
+     716,
+     724,
+     751,
+     776,
+     779,
+     797,
+     806,
+     827,
+     853
+    ],
+    "targets_rounds": [
+     21,
+     24,
+     29,
+     30,
+     33,
+     40,
+     285,
+     357,
+     358,
+     359,
+     360,
+     362,
+     377,
+     413,
+     417,
+     437,
+     457,
+     481,
+     505,
+     529,
+     553,
+     554,
+     557,
+     563,
+     577,
+     601,
+     625,
+     626,
+     649,
+     673,
+     674,
+     675,
+     676,
+     677,
+     678,
+     679,
+     697,
+     721,
+     749,
+     773,
+     778,
+     797,
+     802,
+     825,
+     853
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
    "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_1",
    "team": "Merch Trader",
    "map": "senja",
@@ -2859,6 +4897,1836 @@
    }
   },
   {
+   "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_3",
+   "team": "Merch Trader",
+   "map": "fano",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 65,
+     "t": [
+      8,
+      11
+     ],
+     "kind": "cut",
+     "life": 16,
+     "died": 81,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 659426885
+    },
+    {
+     "part": "C2",
+     "b": 72,
+     "t": [
+      7,
+      15
+     ],
+     "kind": "ring",
+     "life": 32,
+     "died": 104,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 659426885
+    },
+    {
+     "part": "C2",
+     "b": 87,
+     "t": [
+      14,
+      8
+     ],
+     "kind": "ring",
+     "life": 69,
+     "died": 156,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 659426885
+    },
+    {
+     "part": "C2",
+     "b": 88,
+     "t": [
+      12,
+      5
+     ],
+     "kind": "ring",
+     "life": 79,
+     "died": 167,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 106164326
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     16
+    ],
+    [
+     "C2",
+     14
+    ],
+    [
+     "C2",
+     32
+    ],
+    [
+     "C2",
+     32
+    ],
+    [
+     "C2",
+     100
+    ],
+    [
+     "C2",
+     96
+    ],
+    [
+     "C2",
+     88
+    ],
+    [
+     "C2",
+     90
+    ]
+   ],
+   "heal_K": {
+    "C2": 0
+   },
+   "raiders": [
+    {
+     "u": 783454407,
+     "part": "C1",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    },
+    {
+     "u": 659426885,
+     "part": "C2",
+     "born": 1,
+     "died": 284,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 1
+    },
+    {
+     "u": 106164326,
+     "part": "C2",
+     "born": 2,
+     "died": 135,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 3
+    }
+   ],
+   "c1": {
+    "name": 68,
+    "first_spike": 153,
+    "ends": [
+     [
+      "raid end",
+      199,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      200,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     70,
+     127,
+     141,
+     154
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_4",
+   "team": "Merch Trader",
+   "map": "dovre",
+   "cut": null,
+   "enemy_off_spikes_150": 8,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 103,
+     "t": [
+      29,
+      24
+     ],
+     "kind": "ring",
+     "life": 84,
+     "died": 187,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 189864670
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     105
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 189864670,
+     "part": "C1",
+     "born": 2,
+     "died": 310,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 4
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 103,
+    "ends": [
+     [
+      "raid end",
+      330,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     124,
+     169,
+     196
+    ],
+    "targets_rounds": [
+     40,
+     62,
+     81,
+     82,
+     83,
+     84,
+     104,
+     121,
+     159,
+     169,
+     184,
+     188,
+     189,
+     190,
+     195,
+     285,
+     305
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_5",
+   "team": "Merch Trader",
+   "map": "hallands",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 52,
+     "t": [
+      22,
+      24
+     ],
+     "kind": "ring",
+     "life": 13,
+     "died": 65,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 363516513
+    },
+    {
+     "part": "C1",
+     "b": 58,
+     "t": [
+      26,
+      27
+     ],
+     "kind": "cut",
+     "life": 16,
+     "died": 74,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 363516513
+    },
+    {
+     "part": "C1",
+     "b": 63,
+     "t": [
+      26,
+      29
+     ],
+     "kind": "cut",
+     "life": 18,
+     "died": 81,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 363516513
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     22
+    ],
+    [
+     "C1",
+     56
+    ],
+    [
+     "C1",
+     20
+    ],
+    [
+     "C1",
+     20
+    ],
+    [
+     "C1",
+     24
+    ],
+    [
+     "C1",
+     22
+    ],
+    [
+     "C1",
+     20
+    ],
+    [
+     "C1",
+     20
+    ],
+    [
+     "C1",
+     24
+    ],
+    [
+     "C1",
+     22
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 363516513,
+     "part": "C1",
+     "born": 0,
+     "died": 161,
+     "cause": "other",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 52,
+    "ends": [
+     [
+      "raid end",
+      179,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     72,
+     96,
+     103
+    ],
+    "targets_rounds": [
+     46,
+     49,
+     53,
+     59,
+     64,
+     83,
+     101,
+     158
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_6",
+   "team": "Merch Trader",
+   "map": "tjorn",
+   "cut": null,
+   "enemy_off_spikes_150": 7,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 103,
+     "t": [
+      17,
+      11
+     ],
+     "kind": "cut",
+     "life": 17,
+     "died": 120,
+     "cause": "spike",
+     "heal_K_b_b9": 1,
+     "u": 919852652
+    },
+    {
+     "part": "C1",
+     "b": 109,
+     "t": [
+      20,
+      14
+     ],
+     "kind": "cut",
+     "life": 18,
+     "died": 127,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 919852652
+    },
+    {
+     "part": "C1",
+     "b": 118,
+     "t": [
+      15,
+      13
+     ],
+     "kind": "cut",
+     "life": 36,
+     "died": 154,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 919852652
+    },
+    {
+     "part": "C1",
+     "b": 121,
+     "t": [
+      16,
+      16
+     ],
+     "kind": "cut",
+     "life": 48,
+     "died": 169,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 919852652
+    },
+    {
+     "part": "C1",
+     "b": 124,
+     "t": [
+      18,
+      16
+     ],
+     "kind": "cut",
+     "life": 54,
+     "died": 178,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 919852652
+    },
+    {
+     "part": "C1",
+     "b": 148,
+     "t": [
+      14,
+      16
+     ],
+     "kind": "ring",
+     "life": 48,
+     "died": 196,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 919852652
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     31
+    ],
+    [
+     "C1",
+     33
+    ],
+    [
+     "C1",
+     30
+    ],
+    [
+     "C1",
+     21
+    ],
+    [
+     "C1",
+     18
+    ],
+    [
+     "C1",
+     19
+    ],
+    [
+     "C1",
+     36
+    ],
+    [
+     "C1",
+     34
+    ],
+    [
+     "C1",
+     39
+    ],
+    [
+     "C1",
+     72
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     152
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     152
+    ],
+    [
+     "C1",
+     150
+    ],
+    [
+     "C1",
+     49
+    ],
+    [
+     "C1",
+     59
+    ],
+    [
+     "C1",
+     47
+    ]
+   ],
+   "heal_K": {
+    "C1": 1
+   },
+   "raiders": [
+    {
+     "u": 919852652,
+     "part": "C1",
+     "born": 1,
+     "died": 184,
+     "cause": "other",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 103,
+    "ends": [
+     [
+      "raid end",
+      203,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     129,
+     163,
+     174
+    ],
+    "targets_rounds": [
+     51,
+     104,
+     110,
+     119,
+     122,
+     125,
+     149,
+     154,
+     157,
+     182
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_7",
+   "team": "Merch Trader",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 48,
+     "t": [
+      21,
+      10
+     ],
+     "kind": "cut",
+     "life": 25,
+     "died": 73,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 732558845
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     29
+    ],
+    [
+     "C1",
+     24
+    ],
+    [
+     "C1",
+     26
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 732558845,
+     "part": "C1",
+     "born": 2,
+     "died": 361,
+     "cause": "other",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 4
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 48,
+    "ends": [
+     [
+      "raid end",
+      381,
+      "dead"
+     ]
+    ],
+    "ti_pauses": [
+     50,
+     59,
+     91,
+     99,
+     150,
+     171
+    ],
+    "targets_rounds": [
+     42,
+     43,
+     49,
+     54,
+     88,
+     96,
+     146,
+     153,
+     163,
+     173,
+     182,
+     212,
+     230,
+     233,
+     238,
+     260,
+     265,
+     310,
+     321,
+     326,
+     333,
+     343
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_1",
+   "team": "The Flotte Experience",
+   "map": "senja",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 76,
+     "t": [
+      25,
+      14
+     ],
+     "kind": "ring",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 66453964
+    },
+    {
+     "part": "C1",
+     "b": 85,
+     "t": [
+      23,
+      16
+     ],
+     "kind": "ring",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 66453964
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 66453964,
+     "part": "C1",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 76,
+    "ends": [
+     [
+      "raid end",
+      87,
+      "hit"
+     ],
+     [
+      "raid stop",
+      88,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     74,
+     75,
+     83,
+     86
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_2",
+   "team": "The Flotte Experience",
+   "map": "oresund",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [],
+   "c1": {
+    "name": null,
+    "first_spike": null,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_3",
+   "team": "The Flotte Experience",
+   "map": "fano",
+   "cut": null,
+   "enemy_off_spikes_150": 7,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 41,
+     "t": [
+      6,
+      12
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 858263054
+    },
+    {
+     "part": "C1",
+     "b": 75,
+     "t": [
+      13,
+      9
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 762762174
+    },
+    {
+     "part": "C2",
+     "b": 89,
+     "t": [
+      9,
+      10
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 217282911
+    },
+    {
+     "part": "C1",
+     "b": 104,
+     "t": [
+      9,
+      13
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 762762174
+    },
+    {
+     "part": "C2",
+     "b": 131,
+     "t": [
+      11,
+      9
+     ],
+     "kind": "cut",
+     "life": 179,
+     "died": 310,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 325269553
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     null
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C1",
+     29
+    ],
+    [
+     "C1",
+     48
+    ],
+    [
+     "C1",
+     46
+    ],
+    [
+     "C1",
+     27
+    ],
+    [
+     "C1",
+     29
+    ],
+    [
+     "C2",
+     3
+    ],
+    [
+     "C2",
+     5
+    ],
+    [
+     "C2",
+     218
+    ],
+    [
+     "C2",
+     10
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C1",
+     201
+    ],
+    [
+     "C1",
+     204
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C2",
+     null
+    ]
+   ],
+   "heal_K": {
+    "C2": 0,
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 762762174,
+     "part": "C1",
+     "born": 1,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 10
+    },
+    {
+     "u": 858263054,
+     "part": "C2",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 6
+    },
+    {
+     "u": 217282911,
+     "part": "C2",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 1
+    },
+    {
+     "u": 325269553,
+     "part": "C2",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 4
+    }
+   ],
+   "c1": {
+    "name": 52,
+    "first_spike": 75,
+    "ends": [
+     [
+      "raid end",
+      107,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      109,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [
+     68
+    ],
+    "targets_rounds": [
+     54,
+     76,
+     81,
+     90,
+     105
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_4",
+   "team": "The Flotte Experience",
+   "map": "dovre",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 70,
+     "t": [
+      22,
+      23
+     ],
+     "kind": "cut",
+     "life": 13,
+     "died": 83,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 77,
+     "t": [
+      26,
+      25
+     ],
+     "kind": "cut",
+     "life": 45,
+     "died": 122,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 82,
+     "t": [
+      28,
+      25
+     ],
+     "kind": "ring",
+     "life": 32,
+     "died": 114,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 84,
+     "t": [
+      30,
+      26
+     ],
+     "kind": "ring",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 96,
+     "t": [
+      24,
+      29
+     ],
+     "kind": "ring",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 99,
+     "t": [
+      23,
+      26
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 118,
+     "t": [
+      26,
+      23
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    },
+    {
+     "part": "C1",
+     "b": 128,
+     "t": [
+      19,
+      24
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 410029631
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     37
+    ],
+    [
+     "C1",
+     34
+    ],
+    [
+     "C1",
+     50
+    ],
+    [
+     "C1",
+     55
+    ],
+    [
+     "C1",
+     41
+    ],
+    [
+     "C1",
+     52
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     50
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     52
+    ],
+    [
+     "C1",
+     40
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     35
+    ],
+    [
+     "C1",
+     55
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 410029631,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 70,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [
+     40,
+     58,
+     71,
+     72,
+     78,
+     83,
+     85,
+     97,
+     102,
+     119,
+     122,
+     123,
+     124,
+     129,
+     157,
+     179,
+     193
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_5",
+   "team": "The Flotte Experience",
+   "map": "hallands",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 48,
+     "t": [
+      24,
+      22
+     ],
+     "kind": "ring",
+     "life": 11,
+     "died": 59,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 66,
+     "t": [
+      26,
+      27
+     ],
+     "kind": "cut",
+     "life": 39,
+     "died": 105,
+     "cause": "builder",
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 70,
+     "t": [
+      26,
+      30
+     ],
+     "kind": "cut",
+     "life": 33,
+     "died": 103,
+     "cause": "builder",
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 74,
+     "t": [
+      24,
+      27
+     ],
+     "kind": "cut",
+     "life": 13,
+     "died": 87,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 100,
+     "t": [
+      26,
+      25
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 108,
+     "t": [
+      24,
+      28
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 122,
+     "t": [
+      26,
+      27
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 125,
+     "t": [
+      23,
+      26
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 136,
+     "t": [
+      22,
+      23
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    },
+    {
+     "part": "C1",
+     "b": 145,
+     "t": [
+      27,
+      22
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 108161852
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     19
+    ],
+    [
+     "C1",
+     4
+    ],
+    [
+     "C1",
+     17
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     36
+    ],
+    [
+     "C1",
+     38
+    ],
+    [
+     "C1",
+     62
+    ],
+    [
+     "C1",
+     67
+    ],
+    [
+     "C1",
+     60
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     28
+    ],
+    [
+     "C1",
+     31
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     31
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 108161852,
+     "part": "C1",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 1
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 48,
+    "ends": [],
+    "ti_pauses": [
+     76,
+     111,
+     189
+    ],
+    "targets_rounds": [
+     44,
+     49,
+     64,
+     67,
+     71,
+     75,
+     81,
+     101,
+     106,
+     109,
+     113,
+     123,
+     127,
+     128,
+     132,
+     137,
+     146,
+     160,
+     165,
+     171,
+     177,
+     182
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_6",
+   "team": "The Flotte Experience",
+   "map": "tjorn",
+   "cut": null,
+   "enemy_off_spikes_150": 1,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 24,
+     "t": [
+      14,
+      16
+     ],
+     "kind": "ring",
+     "life": 15,
+     "died": 39,
+     "cause": "spike",
+     "heal_K_b_b9": 5,
+     "u": 985309714
+    },
+    {
+     "part": "C2",
+     "b": 32,
+     "t": [
+      15,
+      13
+     ],
+     "kind": "cut",
+     "life": null,
+     "died": null,
+     "cause": null,
+     "heal_K_b_b9": 0,
+     "u": 985309714
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     32
+    ],
+    [
+     "C2",
+     36
+    ],
+    [
+     "C2",
+     null
+    ],
+    [
+     "C2",
+     39
+    ]
+   ],
+   "heal_K": {
+    "C2": 5
+   },
+   "raiders": [
+    {
+     "u": 667349164,
+     "part": "C1",
+     "born": 1,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    },
+    {
+     "u": 985309714,
+     "part": "C2",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": null,
+    "ends": [
+     [
+      "raid end",
+      25,
+      "hit"
+     ],
+     [
+      "raid stop",
+      26,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": [
+     [
+      "raid end",
+      25,
+      "hit"
+     ],
+     [
+      "raid stop",
+      26,
+      "unnamed"
+     ]
+    ]
+   }
+  },
+  {
+   "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_7",
+   "team": "The Flotte Experience",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 1,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 36,
+     "t": [
+      21,
+      10
+     ],
+     "kind": "cut",
+     "life": 130,
+     "died": 166,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 349851849
+    },
+    {
+     "part": "C1",
+     "b": 40,
+     "t": [
+      23,
+      11
+     ],
+     "kind": "cut",
+     "life": 126,
+     "died": 166,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 349851849
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     142
+    ],
+    [
+     "C1",
+     137
+    ],
+    [
+     "C1",
+     139
+    ],
+    [
+     "C1",
+     142
+    ],
+    [
+     "C1",
+     139
+    ],
+    [
+     "C1",
+     20
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 349851849,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 36,
+    "ends": [
+     [
+      "raid end",
+      42,
+      "hit"
+     ],
+     [
+      "raid stop",
+      43,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     32,
+     37,
+     41
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
    "gid": "d0f00702-b4d0-452b-95fa-7afb6e2ac601_game_1",
    "team": "Pantheon",
    "map": "senja",
@@ -2873,7 +6741,7 @@
      "part": "C1",
      "born": 3,
      "died": 333,
-     "cause": "other",
+     "cause": "turret",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 0
     }
@@ -3704,7 +7572,7 @@
      "part": "C1",
      "born": 3,
      "died": 539,
-     "cause": "other",
+     "cause": "spike",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 16
     },
@@ -3713,7 +7581,7 @@
      "part": "C2",
      "born": 2,
      "died": 281,
-     "cause": "other",
+     "cause": "spike",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 0
     }
@@ -3876,7 +7744,7 @@
      "part": "C1",
      "born": 0,
      "died": 462,
-     "cause": "other",
+     "cause": "spike",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 0
     },
@@ -4685,7 +8553,7 @@
      "part": "C1",
      "born": 1,
      "died": 178,
-     "cause": "other",
+     "cause": "spike",
      "launcher_born_beside_last4": 0,
      "mine_attacks": 2
     },
@@ -4961,6 +8829,902 @@
      241,
      289,
      309
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_1",
+   "team": "TF",
+   "map": "senja",
+   "cut": null,
+   "enemy_off_spikes_150": 1,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 56,
+     "t": [
+      25,
+      8
+     ],
+     "kind": "cut",
+     "life": 67,
+     "died": 123,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 58789866
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     106
+    ]
+   ],
+   "heal_K": {
+    "C2": 0
+   },
+   "raiders": [
+    {
+     "u": 58789866,
+     "part": "C1",
+     "born": 3,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": null,
+    "ends": [
+     [
+      "raid end",
+      54,
+      "hit"
+     ],
+     [
+      "raid stop",
+      55,
+      "unnamed"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     51,
+     52
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": [
+     [
+      "raid end",
+      54,
+      "hit"
+     ],
+     [
+      "raid stop",
+      55,
+      "unnamed"
+     ]
+    ]
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_2",
+   "team": "TF",
+   "map": "oresund",
+   "cut": null,
+   "enemy_off_spikes_150": 0,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [],
+   "c1": {
+    "name": null,
+    "first_spike": null,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_3",
+   "team": "TF",
+   "map": "fano",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [],
+   "rebuild_gaps": [],
+   "heal_K": {},
+   "raiders": [],
+   "c1": {
+    "name": null,
+    "first_spike": null,
+    "ends": [],
+    "ti_pauses": [],
+    "targets_rounds": [],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_4",
+   "team": "TF",
+   "map": "dovre",
+   "cut": null,
+   "enemy_off_spikes_150": 1,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 54,
+     "t": [
+      12,
+      5
+     ],
+     "kind": "cut",
+     "life": 33,
+     "died": 87,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 55,
+     "t": [
+      14,
+      5
+     ],
+     "kind": "cut",
+     "life": 48,
+     "died": 103,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 66,
+     "t": [
+      7,
+      4
+     ],
+     "kind": "cut",
+     "life": 16,
+     "died": 82,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 69,
+     "t": [
+      4,
+      5
+     ],
+     "kind": "cut",
+     "life": 37,
+     "died": 106,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 78,
+     "t": [
+      0,
+      4
+     ],
+     "kind": "ring",
+     "life": 92,
+     "died": 170,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 136,
+     "t": [
+      3,
+      6
+     ],
+     "kind": "cut",
+     "life": 54,
+     "died": 190,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    },
+    {
+     "part": "C1",
+     "b": 148,
+     "t": [
+      6,
+      9
+     ],
+     "kind": "cut",
+     "life": 64,
+     "died": 212,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 109193552
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     67
+    ],
+    [
+     "C1",
+     62
+    ],
+    [
+     "C1",
+     65
+    ],
+    [
+     "C1",
+     67
+    ],
+    [
+     "C1",
+     62
+    ],
+    [
+     "C1",
+     65
+    ],
+    [
+     "C1",
+     502
+    ],
+    [
+     "C1",
+     504
+    ],
+    [
+     "C1",
+     506
+    ],
+    [
+     "C1",
+     275
+    ],
+    [
+     "C1",
+     102
+    ],
+    [
+     "C1",
+     508
+    ],
+    [
+     "C1",
+     278
+    ],
+    [
+     "C1",
+     506
+    ],
+    [
+     "C1",
+     249
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     199
+    ],
+    [
+     "C1",
+     215
+    ],
+    [
+     "C1",
+     323
+    ],
+    [
+     "C1",
+     257
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 109193552,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 2
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 54,
+    "ends": [
+     [
+      "raid end",
+      215,
+      "nopath"
+     ],
+     [
+      "raid closed",
+      218,
+      "nopath"
+     ]
+    ],
+    "ti_pauses": [
+     81,
+     91,
+     118,
+     141,
+     151,
+     164
+    ],
+    "targets_rounds": [
+     43,
+     46,
+     50,
+     55,
+     59,
+     60,
+     67,
+     70,
+     71,
+     79,
+     84,
+     88,
+     118,
+     137,
+     149,
+     162,
+     167,
+     214
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_5",
+   "team": "TF",
+   "map": "hallands",
+   "cut": null,
+   "enemy_off_spikes_150": 4,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 46,
+     "t": [
+      12,
+      3
+     ],
+     "kind": "cut",
+     "life": 15,
+     "died": 61,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    },
+    {
+     "part": "C1",
+     "b": 52,
+     "t": [
+      8,
+      2
+     ],
+     "kind": "cut",
+     "life": 54,
+     "died": 106,
+     "cause": "builder",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    },
+    {
+     "part": "C1",
+     "b": 58,
+     "t": [
+      5,
+      2
+     ],
+     "kind": "cut",
+     "life": 18,
+     "died": 76,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    },
+    {
+     "part": "C1",
+     "b": 60,
+     "t": [
+      4,
+      0
+     ],
+     "kind": "cut",
+     "life": 45,
+     "died": 105,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    },
+    {
+     "part": "C1",
+     "b": 65,
+     "t": [
+      2,
+      4
+     ],
+     "kind": "cut",
+     "life": 18,
+     "died": 83,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    },
+    {
+     "part": "C1",
+     "b": 149,
+     "t": [
+      4,
+      3
+     ],
+     "kind": "cut",
+     "life": 60,
+     "died": 209,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 170605368
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     22
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     166
+    ],
+    [
+     "C1",
+     161
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     166
+    ],
+    [
+     "C1",
+     197
+    ],
+    [
+     "C1",
+     27
+    ],
+    [
+     "C1",
+     30
+    ],
+    [
+     "C1",
+     59
+    ],
+    [
+     "C1",
+     62
+    ],
+    [
+     "C1",
+     null
+    ],
+    [
+     "C1",
+     68
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 170605368,
+     "part": "C1",
+     "born": 0,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 8
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 46,
+    "ends": [
+     [
+      "raid end",
+      299,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      301,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [
+     72,
+     117,
+     176,
+     210,
+     269
+    ],
+    "targets_rounds": [
+     38,
+     42,
+     47,
+     53,
+     59,
+     61,
+     66,
+     129,
+     150,
+     205,
+     210,
+     227,
+     233,
+     235,
+     239,
+     265,
+     271,
+     278,
+     281,
+     286,
+     291
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_6",
+   "team": "TF",
+   "map": "tjorn",
+   "cut": null,
+   "enemy_off_spikes_150": 6,
+   "spikes": [
+    {
+     "part": "C2",
+     "b": 18,
+     "t": [
+      8,
+      14
+     ],
+     "kind": "cut",
+     "life": 103,
+     "died": 121,
+     "cause": "spike",
+     "heal_K_b_b9": 1,
+     "u": 881186490
+    },
+    {
+     "part": "C1",
+     "b": 20,
+     "t": [
+      6,
+      15
+     ],
+     "kind": "cut",
+     "life": 16,
+     "died": 36,
+     "cause": "spike",
+     "heal_K_b_b9": 1,
+     "u": 38590714
+    },
+    {
+     "part": "C1",
+     "b": 23,
+     "t": [
+      6,
+      13
+     ],
+     "kind": "cut",
+     "life": 14,
+     "died": 37,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 38590714
+    },
+    {
+     "part": "C1",
+     "b": 36,
+     "t": [
+      1,
+      12
+     ],
+     "kind": "cut",
+     "life": 17,
+     "died": 53,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 38590714
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C2",
+     235
+    ],
+    [
+     "C2",
+     259
+    ],
+    [
+     "C2",
+     260
+    ],
+    [
+     "C1",
+     235
+    ],
+    [
+     "C1",
+     34
+    ],
+    [
+     "C1",
+     228
+    ],
+    [
+     "C1",
+     259
+    ],
+    [
+     "C1",
+     19
+    ],
+    [
+     "C1",
+     34
+    ],
+    [
+     "C1",
+     228
+    ],
+    [
+     "C1",
+     179
+    ],
+    [
+     "C1",
+     195
+    ]
+   ],
+   "heal_K": {
+    "C2": 1,
+    "C1": 1
+   },
+   "raiders": [
+    {
+     "u": 38590714,
+     "part": "C1",
+     "born": 1,
+     "died": 270,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    },
+    {
+     "u": 881186490,
+     "part": "C2",
+     "born": 3,
+     "died": 227,
+     "cause": "spike",
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 4,
+    "first_spike": 20,
+    "ends": [
+     [
+      "raid end",
+      37,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      40,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     11,
+     19,
+     21,
+     24,
+     25,
+     28,
+     33
+    ],
+    "dead_lt150": false,
+    "dead_round": null,
+    "target_within10": false,
+    "end_reason_before_first_spike": []
+   }
+  },
+  {
+   "gid": "f52210c0-6815-4241-ade6-4c1a5772d62b_game_7",
+   "team": "TF",
+   "map": "heimaey",
+   "cut": null,
+   "enemy_off_spikes_150": 8,
+   "spikes": [
+    {
+     "part": "C1",
+     "b": 26,
+     "t": [
+      6,
+      3
+     ],
+     "kind": "cut",
+     "life": 15,
+     "died": 41,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 920692119
+    },
+    {
+     "part": "C1",
+     "b": 31,
+     "t": [
+      4,
+      3
+     ],
+     "kind": "cut",
+     "life": 46,
+     "died": 77,
+     "cause": "spike",
+     "heal_K_b_b9": 0,
+     "u": 920692119
+    }
+   ],
+   "rebuild_gaps": [
+    [
+     "C1",
+     113
+    ],
+    [
+     "C1",
+     61
+    ],
+    [
+     "C1",
+     111
+    ],
+    [
+     "C1",
+     115
+    ],
+    [
+     "C1",
+     117
+    ],
+    [
+     "C1",
+     113
+    ],
+    [
+     "C1",
+     111
+    ],
+    [
+     "C1",
+     115
+    ]
+   ],
+   "heal_K": {
+    "C1": 0
+   },
+   "raiders": [
+    {
+     "u": 920692119,
+     "part": "C1",
+     "born": 2,
+     "died": null,
+     "cause": null,
+     "launcher_born_beside_last4": 0,
+     "mine_attacks": 0
+    }
+   ],
+   "c1": {
+    "name": 5,
+    "first_spike": 26,
+    "ends": [
+     [
+      "raid end",
+      32,
+      "nocand"
+     ],
+     [
+      "raid closed",
+      35,
+      "nocand"
+     ]
+    ],
+    "ti_pauses": [],
+    "targets_rounds": [
+     21,
+     27
     ],
     "dead_lt150": false,
     "dead_round": null,

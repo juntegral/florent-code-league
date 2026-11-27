@@ -1,0 +1,67 @@
+{
+ "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_2",
+ "team": "AlphaDuck",
+ "map": "oresund",
+ "seat": "B",
+ "seed": 1576518360,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 2053,
+    "p50": 35,
+    "p99": 84,
+    "max": 482,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": null,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

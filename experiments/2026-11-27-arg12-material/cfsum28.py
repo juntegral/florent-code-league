@@ -94,22 +94,22 @@ def main():
                     sel = [x for x in sel if cl_all.get((part, x["gid"])) == "hit"]
                 n = len(sel)
                 if not n:
-                    rows.append((lab, 0) + ("-",) * 14)
+                    rows.append((lab, 0) + ("-",) * 15)
                     continue
                 g = lambda k: [x["cost"][k] for x in sel]
                 sp = sum(g("spike_cost")); sc_ = sum(g("scale_term")); dl = sum(g("delay"))
-                rows.append((lab, n, sum(x["cost"]["n_spikes_150"] for x in sel), L.med(g("gain")), L.med(g("spike_cost")), L.med(g("scale_term")), L.med(g("delay")), L.med(g("delay_occ")), L.med(g("spent")),
-                             sum(g("cost_miss")), sum(g("cost_miss_cap")), sum(g("cost_miss_occ")), sum(g("cost_miss_occ_cap")), sum(g("cost_miss_no_delay")),
+                rows.append((lab, n, sum(x["cost"]["n_spikes_150"] for x in sel), L.med(g("gain")), L.med(g("spike_cost")), L.med(g("scale_term")), L.med(g("delay")), L.med(g("delay_any")), L.med(g("delay_occ")), L.med(g("spent")),
+                             sum(g("cost_miss")), sum(g("cost_miss_cap")), sum(g("cost_miss_any")), sum(g("cost_miss_occ")), sum(g("cost_miss_no_delay")),
                              "%.3f" % (sc_ / (sp + sc_ + 2.5 * dl)) if (sp + sc_ + 2.5 * dl) else "-", "%.3f" % (sc_ / (sp + sc_)) if (sp + sc_) else "-"))
-            md.append("\n%s, %s (gain = killed K buildings + 2.5 x interrupted rounds; spent = spike DL cost + scale term while the spike lives + 2.5 x delay; delay literal = first arm give of the ore at a round >= a, occ = k-th give matched):\n" % (part, which))
-            md.append(L.table(("group", "raids", "spikes", "gain median", "spike cost median", "scale term median", "delay median (lit)", "delay median (occ)", "spent median (lit)", "cost miss (lit)", "cost miss (lit, capped at r_close+1)", "cost miss (occ)", "cost miss (occ, capped)", "cost miss (no delay)", "scale-term share of spent (with delay lit)", "scale-term share (spike + scale only)"), rows))
+            md.append("\n%s, %s (gain = killed K buildings + 2.5 x interrupted rounds; spent = spike DL cost + scale term while the spike lives + 2.5 x delay; delay readings: lit = first arm give of the ore at a round >= a (none: r_close + 1); any = 0 when the arm gave the ore at or before a; occ = k-th give of the ore matched):\n" % (part, which))
+            md.append(L.table(("group", "raids", "spikes", "gain median", "spike cost median", "scale term median", "delay median (lit)", "delay median (any)", "delay median (occ)", "spent median (lit)", "cost miss (lit)", "cost miss (lit, capped at r_close+1)", "cost miss (any)", "cost miss (occ)", "cost miss (no delay)", "scale-term share of spent (with delay lit)", "scale-term share (spike + scale only)"), rows))
     # per-raid rows
     rr = []
     for x in sorted(res, key=lambda x: (x["part"], x["team"], x["map"])):
         c = x.get("cost")
         if c:
             rr.append((x["part"], x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], cl_all.get((x["part"], x["gid"]), "-"), c["n_spikes_150"], c["gain_bld"], c["cut_rounds"], c["gain"], c["spike_cost"], c["spike_cost_model"], c["scale_term"],
-                       c["delay"], c["delay_cap"], c["delay_occ"], c["spent"], c["spent_no_delay"], "/".join(str(k) for k in c["kinds"])))
+                       c["delay"], c["delay_cap"], c["delay_any"], c["delay_occ"], c["spent"], c["spent_no_delay"], "/".join(str(k) for k in c["kinds"])))
     # kind gains (12.9)
     md.append("\n## 12.9: gain per spike by `kind=cut|ring` (C1 spikes <= r150; gain of a spike = killed K value + 2.5 x the interrupted rounds first attributed to it)\n")
     rows = []
@@ -148,7 +148,17 @@ def main():
             md.append(L.table(("group", "games with a pair", "counted-hit games", "less", "less and first divergence is the placement", "harm cells", "less and equal deaths", "-"), rows))
     open(os.path.join(HERE, "cfsum28.md"), "w").write("\n".join(md))
     sm = [L.table(("part", "opponent", "map", "game", "from", "r_part", "scene", "kind", "K", "killed by t", "i", "ii", "miss", "F1 first div", "F1", "F2", "F2 counted", "12.3 exempt", "14.2 exempt", "class"), out_scenes)]
-    sm.append("\n\nper-raid cost rows\n\n" + L.table(("part", "opponent", "map", "game", "class", "spikes<=150", "gain_bld", "cut rounds", "gain", "spike cost (DL)", "spike (model)", "scale term", "delay lit", "delay lit capped", "delay occ", "spent lit", "spent no delay", "kinds"), rr))
+    sm.append("\n\nper-raid cost rows\n\n" + L.table(("part", "opponent", "map", "game", "class", "spikes<=150", "gain_bld", "cut rounds", "gain", "spike cost (DL)", "spike (model)", "scale term", "delay lit", "delay lit capped", "delay any", "delay occ", "spent lit", "spent no delay", "kinds"), rr))
+    hr = []
+    for x in sorted(res, key=lambda x: (x["part"], x["team"], x["map"])):
+        h = x.get("harm")
+        if not h:
+            continue
+        if x["part"] == "C1":
+            hr.append((x["part"], x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], x["react_from"], x["r_part"], h["r"], h["arm_ti"], h["cf_ti"], h["less"], h["name_round"], h["n"], len(h["n1_ore_lost"]), h["n2_turns"], h["harm"]))
+        else:
+            hr.append((x["part"], x["team"], x["map"], x["gid"][:8] + x["gid"][-2:], x["react_from"], x["r_part"], h["r"], h["arm_ti"], h["cf_ti"], h["less"], h["first_pass_round"], h["first_div_is_pass"], "%s/%s" % (h["deaths_arm"], h["deaths_cf"]), "-", h["harm"]))
+    sm.append("\n\nper-game harm cells (C1: name round, raider n, n1 ores lost, n2 turns; C2: first pass round, first divergence is the placement, builder deaths arm/cf)\n\n" + L.table(("part", "opponent", "map", "game", "from", "r_part", "r", "arm Ti", "cf Ti", "less", "name / first pass r", "n / div is pass", "n1 / deaths a/c", "n2", "harm"), hr))
     open(os.path.join(HERE, "cf28_scenes.md"), "w").write("\n".join(sm))
     print("\n".join(md))
 

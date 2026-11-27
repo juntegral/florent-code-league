@@ -162,30 +162,28 @@ def raid_cost(ga, gc, S, E, spikes, cf_gives, arm_gives, name_info, part):
         rows.append({"b": b, "t": list(t), "K": len(K), "killed": len(killed), "gain_bld": gb, "cut_rounds": ncut, "H": H, "scale_term": round(st, 1),
                      "spike_cost_dl": ti0 - ti, "spike_cost_model": 20 * scO // 100, "spike_died": sp["died"] if sp else None})
     gain = gain_b + 2.5 * len(cut)
-    D = {"lit": 0, "lit_cap": 0, "occ": 0, "occ_cap": 0}
+    D = {"lit": 0, "lit_cap": 0, "any": 0, "occ": 0}
     if part == "C1" and name_info is not None:
         r_name, n, r_end = name_info
         r_close = min(R, r_end, 190)
-        seen = collections.Counter()
         for (a, ore, w) in cf_gives:
             if w != n or not (r_name <= a <= r_close):
                 continue
-            nx = [a2 for (a2, o2, w2) in arm_gives if o2 == ore and a2 >= a]
-            a2 = min(nx) if nx else r_close + 1
-            D["lit"] += max(0, a2 - a)
-            D["lit_cap"] += max(0, min(a2, r_close + 1) - a)
-            # occurrence reading: the k-th give of this ore in the counterfactual (all workers, all rounds up to the give) is matched to the k-th in the arm
-            k = sum(1 for (a1, o1, w1) in cf_gives if o1 == ore and a1 <= a) - 1
             ag = sorted(a1 for (a1, o1, w1) in arm_gives if o1 == ore)
+            nx = [a2 for a2 in ag if a2 >= a]
+            a2 = min(nx) if nx else r_close + 1
+            D["lit"] += max(0, a2 - a)                              # literal: the first arm give at a round >= a (else r_close + 1)
+            D["lit_cap"] += max(0, min(a2, r_close + 1) - a)
+            D["any"] += 0 if any(a1 <= a for a1 in ag) else max(0, a2 - a)   # the arm gave this ore at or before a: the work was not late
+            k = sum(1 for (a1, o1, w1) in cf_gives if o1 == ore and a1 <= a) - 1   # occurrence: k-th give of the ore in the cf <-> k-th in the arm
             a3 = ag[k] if 0 <= k < len(ag) else r_close + 1
             D["occ"] += max(0, a3 - a)
-            D["occ_cap"] += max(0, min(a3, r_close + 1) - a)
     delay, delay_cap = D["lit"], D["lit_cap"]
     spent = spent_spike + scale_term + 2.5 * (delay or 0)
     spent_cap = spent_spike + scale_term + 2.5 * (delay_cap or 0)
     return {"spikes": rows, "gain_bld": gain_bld_round(gain_b), "cut_rounds": len(cut), "gain": round(gain, 1), "spike_cost": spent_spike, "spike_cost_model": spent_model,
-            "scale_term": round(scale_term, 1), "delay": delay, "delay_cap": delay_cap, "delay_occ": D["occ"], "delay_occ_cap": D["occ_cap"], "spent": round(spent, 1), "spent_cap": round(spent_cap, 1),
-            "spent_no_delay": round(spent_spike + scale_term, 1), "cost_miss_occ": spent_spike + scale_term + 2.5 * D["occ"] > gain, "cost_miss_occ_cap": spent_spike + scale_term + 2.5 * D["occ_cap"] > gain, "cost_miss": spent > gain, "cost_miss_cap": spent_cap > gain, "cost_miss_no_delay": spent_spike + scale_term > gain,
+            "scale_term": round(scale_term, 1), "delay": delay, "delay_cap": delay_cap, "delay_any": D["any"], "delay_occ": D["occ"], "spent": round(spent, 1), "spent_cap": round(spent_cap, 1),
+            "spent_no_delay": round(spent_spike + scale_term, 1), "cost_miss_any": spent_spike + scale_term + 2.5 * D["any"] > gain, "cost_miss_occ": spent_spike + scale_term + 2.5 * D["occ"] > gain, "cost_miss": spent > gain, "cost_miss_cap": spent_cap > gain, "cost_miss_no_delay": spent_spike + scale_term > gain,
             "kinds": None}
 
 

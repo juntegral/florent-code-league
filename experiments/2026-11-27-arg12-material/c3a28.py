@@ -151,6 +151,8 @@ def fate(g, u, r_t, S):
     q = min(r_t + 20, g.R)
     th = [qq for qq in (r_t - 1, r_t) if thrown_at(g, u, qq)]
     f = {"exists": True, "thrown": th, "alive_end": g.alive(l, q), "check_round": q, "died": l["died"]}
+    mr = g.mine_v.get(u)
+    f["mine_death_in_scene"] = bool(l["died"] is not None and mr is not None and r_t - 1 <= mr <= r_t + 1)   # a thrown builder dies on the mine (no position that round)
     if l["died"] is not None:
         f["cause"] = g.cause(l["died"], u, S, l["x"], l["y"]) if False else ("mine" if g.mine_v.get(u) is not None and l["died"] - 1 <= g.mine_v[u] <= l["died"] else "other")
     return f
@@ -176,8 +178,8 @@ def ana_one(r):
     out = dict(r, scene=[r_t, u], n_thrown=len(c["thrown"]))
     out["arm_fate"], out["ref_fate"] = fate(ga, u, r_t, S), fate(gr, u, r_t, S)
     a, rf = out["arm_fate"], out["ref_fate"]
-    out["hit"] = bool(a.get("exists") and not a["thrown"] and a["alive_end"])
-    out["indistinct"] = bool(out["hit"] and rf.get("exists") and not rf["thrown"] and rf["alive_end"])
+    out["hit"] = bool(a.get("exists") and not a["thrown"] and not a["mine_death_in_scene"] and a["alive_end"])
+    out["indistinct"] = bool(out["hit"] and rf.get("exists") and not rf["thrown"] and not rf["mine_death_in_scene"] and rf["alive_end"])
     # fidelity
     f1 = branch.fidelity(c["path"], ref_p)
     out["f1"] = {"first_divergence": f1["first_divergence"], "ok": f1["first_divergence"] is None or f1["first_divergence"] > r_t}
@@ -231,12 +233,30 @@ def ana_one(r):
     return out
 
 
+def summary(res):
+    rows = []
+    for lab, teams in (("EMPEROR Tung", ("EMPEROR Tung",)), ("Erebus", ("Erebus",)), ("Pantheon", ("Pantheon",)), ("all", ("EMPEROR Tung", "Erebus", "Pantheon"))):
+        sel = [x for x in res if x["team"] in teams]
+        ok = [x for x in sel if not x.get("dropped") and not x.get("error")]
+        dropped = [x for x in sel if x.get("dropped")]
+        fid_ok = [x for x in ok if x["f1"]["ok"] and (x["f2"] is None or x["f2"]["ok"])]
+        hit = [x for x in fid_ok if x["hit"] and not x["indistinct"]]
+        ind = [x for x in fid_ok if x["indistinct"]]
+        miss = [x for x in fid_ok if not x["hit"]]
+        hm = [x for x in ok if x["harm"]["harm"]]
+        less = [x for x in ok if x["harm"]["less"]]
+        rows.append((lab, len(sel), len(dropped), len(ok), len(fid_ok), len(ok) - len(fid_ok), len(hit), len(ind), len(miss), len(less), len(hm)))
+    return L.table(("opponent", "base games with a throw", "dropped (reference != base game)", "scenes", "fidelity ok", "fidelity out", "hit", "indistinct", "miss", "harm: arm Ti < reference", "harm cells"), rows)
+
+
 def analyze():
     runs = json.load(open(os.path.join(HERE, "c3a_runs.json")))
     print("$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/c3a28.py analyze (%d games)" % len(runs))
     with mp.Pool(3) as p:
         res = p.map(ana_one, runs)
     json.dump(res, open(os.path.join(HERE, "c3a28.json"), "w"), indent=1, default=list)
+    print(summary(res))
+    open(os.path.join(HERE, "c3a28.md"), "w").write(summary(res))
     for x in res:
         if x.get("dropped") or x.get("error"):
             print(x["gid"][:8] + x["gid"][-2:], x["team"][:10], x["map"], "DROPPED/ERR", x.get("dropped") or x.get("error"))
