@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-27",
+ "stage": "2 (count for selection argument 13)",
+ "model": "Opus (argument agent)",
+ "sample": "70 server games: PKG2 v27 window 35 + v20 holdn window 35 (same list and guards as experiments/2026-11-27-cut-count/run_ours.py); tables on the 60 non-oresund games",
+ "commands": [
+  "FLORENT_SCRATCH=... python3 -I experiments/2026-11-27-arg13-count/cover13.py",
+  "python3 -I experiments/2026-11-27-arg13-count/tables13.py > tables13.md",
+  "FLORENT_SCRATCH=... ARG13_H=150 python3 -I experiments/2026-11-27-arg13-count/policy13.py",
+  "FLORENT_SCRATCH=... ARG13_H=300 python3 -I experiments/2026-11-27-arg13-count/policy13.py",
+  "ARG13_H=150 python3 -I experiments/2026-11-27-arg13-count/tables13p.py > tables13p.md",
+  "ARG13_H=300 python3 -I experiments/2026-11-27-arg13-count/tables13p.py > tables13p_h300.md",
+  "python3 -I experiments/2026-11-27-arg13-count/reconn13.py > reconn13.md",
+  "FLORENT_SCRATCH=... python3 -I experiments/2026-11-27-arg13-count/reconn13b.py > reconn13b.md",
+  "python3 -I experiments/2026-11-27-arg13-count/pre2all13.py > pre2all13.md",
+  "python3 -I experiments/2026-11-27-arg13-count/k2mirror13.py > k2mirror13.md",
+  "python3 -I experiments/2026-11-27-arg13-count/shiftmirror13.py > shiftmirror13.md"
+ ],
+ "failed_commands": 0,
+ "no_bot_change": true,
+ "no_server_call": true,
+ "match_info_printed": false,
+ "replays_in_repo": false,
+ "files": {
+  "README.md": {
+   "bytes": 9611,
+   "sha256_16": "decb685c78921c74"
+  },
+  "cover13.py": {
+   "bytes": 10936,
+   "sha256_16": "e98ec0d84dde1f70"
+  },
+  "cover13_log.txt": {
+   "bytes": 316,
+   "sha256_16": "fbe297c93ffd720d"
+  },
+  "k2mirror13.md": {
+   "bytes": 590,
+   "sha256_16": "64e77c45f669684e"
+  },
+  "k2mirror13.py": {
+   "bytes": 2401,
+   "sha256_16": "c9237a4d2119a28d"
+  },
+  "policy13.py": {
+   "bytes": 10200,
+   "sha256_16": "cfe81c367fa365bf"
+  },
+  "policy13_h150_log.txt": {
+   "bytes": 290,
+   "sha256_16": "1f9756ffdd1f0588"
+  },
+  "policy13_h300_log.txt": {
+   "bytes": 290,
+   "sha256_16": "cf1b4bf94e794d46"
+  },
+  "pre2all13.md": {
+   "bytes": 370,
+   "sha256_16": "1178f289f772cc00"
+  },
+  "pre2all13.py": {
+   "bytes": 1783,
+   "sha256_16": "30d1fc1f629d7351"
+  },
+  "reconn13.md": {
+   "bytes": 1504,
+   "sha256_16": "c3bbaf6b39fe9614"
+  },
+  "reconn13.py": {
+   "bytes": 2513,
+   "sha256_16": "6a9495967ea73f17"
+  },
+  "reconn13b.md": {
+   "bytes": 1520,
+   "sha256_16": "5a5c8293d504eb4a"
+  },
+  "reconn13b.py": {
+   "bytes": 7398,
+   "sha256_16": "2700fff89cdec3df"
+  },
+  "rows13.jsonl.gz": {
+   "bytes": 64435,
+   "sha256_16": "a06676b068bee0f4"
+  },
+  "rows13p.jsonl.gz": {
+   "bytes": 11620,
+   "sha256_16": "3a94b4177e9965ac"
+  },
+  "rows13p_h300.jsonl.gz": {
+   "bytes": 13596,
+   "sha256_16": "c101417322fbebfe"
+  },
+  "shiftmirror13.md": {
+   "bytes": 668,
+   "sha256_16": "cc3f4f142bb8ec25"
+  },
+  "shiftmirror13.py": {
+   "bytes": 2258,
+   "sha256_16": "b77494eab42627fe"
+  },
+  "tables13.md": {
+   "bytes": 9380,
+   "sha256_16": "99ef4465b11db168"
+  },
+  "tables13.py": {
+   "bytes": 12427,
+   "sha256_16": "9333dd9f3b574b35"
+  },
+  "tables13p.md": {
+   "bytes": 8992,
+   "sha256_16": "9583997309d48944"
+  },
+  "tables13p.py": {
+   "bytes": 7872,
+   "sha256_16": "2ad65cd988f0bea8"
+  },
+  "tables13p_h300.md": {
+   "bytes": 9131,
+   "sha256_16": "77c19fb746b1b9f2"
+  }
+ }
+}

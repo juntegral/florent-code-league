@@ -93,6 +93,10 @@ L = 5
 |   pre2 mined by rp-1 | 11/14 (79%) | 7/12 (58%) | 8/12 (67%) | 8/17 (47%) | 7/22 (32%) | 41/77 (53%) |
 |   marked but laid too late (react) | 2 | 3 | 1 | 6 | 9 | 21 |
 |   never marked (react) | 1 | 3 | 0 | 7 | 6 | 17 |
+| pre2: (enemy builder, mined tile) pairs with the builder ending a turn orthogonally next to the still-empty tile, per game | 2 (1-5.25) | 4 (3-6) | 1 (0-8.5) | 1 (0-3) | 6 (2.5-9.5) | 3 (1-6) |
+|   games with >= 1 such pair | 11/12 (92%) | 12/12 (100%) | 7/12 (58%) | 8/12 (67%) | 11/12 (92%) | 49/60 (82%) |
+| pre2: enemy builders ending a turn on a mined (still empty) tile, per game | 1 (0-1) | 1 (1-1.75) | 1 (0-1.75) | 0 (0-1) | 2 (1.25-3) | 1 (0-2) |
+|   games with >= 1 | 8/12 (67%) | 10/12 (83%) | 7/12 (58%) | 4/12 (33%) | 10/12 (83%) | 39/60 (65%) |
 
 oresund: 10 games; react trigger games 0; pre2 mines median 7 (7-7)
 all 70: react trigger games 51 (pkg2 25, v20holdn 26); pre2 games with >= 1 mine 69

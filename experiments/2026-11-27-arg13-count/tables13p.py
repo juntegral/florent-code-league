@@ -131,6 +131,10 @@ grow("  react mined by rp-1", lambda v: pct(sum(1 for g, s in cs(v) if s["react_
 grow("  pre2 mined by rp-1", lambda v: pct(sum(1 for g, s in cs(v) if s["first_EL"] is not None and s["core_d"] <= 2 and s["first_EL"] <= s["rp"] - 1), len(cs(v))))
 grow("  marked but laid too late (react)", lambda v: str(sum(1 for g, s in cs(v) if s["react_lay"] is not None and s["react_lay"] > s["rp"] - 1)))
 grow("  never marked (react)", lambda v: str(sum(1 for g, s in cs(v) if s["react_lay"] is None)))
+grow("pre2: (enemy builder, mined tile) pairs with the builder ending a turn orthogonally next to the still-empty tile, per game", lambda v: med([g["pre2_stand"] for g in v]))
+grow("  games with >= 1 such pair", lambda v: pct(sum(1 for g in v if g["pre2_stand"]), len(v)))
+grow("pre2: enemy builders ending a turn on a mined (still empty) tile, per game", lambda v: med([g["pre2_on_builders"] for g in v]))
+grow("  games with >= 1", lambda v: pct(sum(1 for g in v if g["pre2_on_builders"]), len(v)))
 ore = [g for g in games if g["map"] == "oresund"]
 print()
 print("oresund: %d games; react trigger games %d; pre2 mines median %s" % (len(ore), sum(1 for g in ore if g["trig_events"]), med([g["pol"]["pre2"]["n"] for g in ore])))

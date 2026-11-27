@@ -54,6 +54,9 @@ def analyze(g0):
         return min(cheb(p, q) for q in core)
 
     per = {}
+    occ = {}
+    ring2 = set((x, y) for x in range(min(c[0] for c in core) - 2, max(c[0] for c in core) + 3)
+                for y in range(min(c[1] for c in core) - 2, max(c[1] for c in core) + 3) if core_d((x, y)) == 2)
     for st in G.iter_states(path):
         r = st.r
         if r > R150 + 1:
@@ -74,6 +77,7 @@ def analyze(g0):
                 if d <= 4:
                     el[q] = d
         per[r] = (live, el, {e["id"]: (e["x"], e["y"]) for e in st.bots[S]}, {e["id"]: (e["x"], e["y"]) for e in st.bots[O]})
+        occ[r] = frozenset(q for q in ring2 if q in st.bld)
     rounds = sorted(per)
     ours = [l for l in ctx.life if l["team"] == S and l["kind"] in C.INC]
 
@@ -150,6 +154,25 @@ def analyze(g0):
             if any(r0 < b2 <= R150 for b2 in later.get(q, [])):
                 yl += 1
         pol[name] = {"n": len(mined), "ti": ti, "scale_term": round(st_, 2), "yield": yl, "mined": {"%d,%d" % q: r for q, r in mined.items()}}
+    # enemy builders at pre2-mined tiles after the mine round while the tile is still empty in the base (rounds <= R150):
+    # ending a turn orthogonally next to it (a stand from which it could build there: blocked under pre2) or on it (R-MIN-08)
+    m2 = pol["pre2"]["mined"]
+    stand_ev, on_ev = set(), set()
+    for r in rounds:
+        if r > R150:
+            break
+        for bid, p in per[r][3].items():
+            for k, r0 in m2.items():
+                q = tuple(int(v) for v in k.split(","))
+                if r0 > r or q in occ.get(r, ()):
+                    continue
+                if abs(p[0] - q[0]) + abs(p[1] - q[1]) == 1:
+                    stand_ev.add((bid, k))
+                elif p == q:
+                    on_ev.add((bid, k))
+    pre2_stand = len(stand_ev)
+    pre2_on = len(on_ev)
+    pre2_on_builders = len(set(b for b, k in on_ev))
     # spikes touching live paths
     sp = []
     for l in ctx.spikes[O]:
@@ -166,7 +189,8 @@ def analyze(g0):
         rec["react_lay"] = lay.get(t)
         sp.append(rec)
     return {"gid": g0["gid"], "arm": g0["arm"], "map": g0["map"], "team": g0["team"], "seat": S, "pol": pol, "spikes": sp,
-            "trig_rounds": trig_rounds, "trig_events": trig_events,
+            "trig_rounds": trig_rounds, "trig_events": trig_events, "pre2_stand": pre2_stand, "pre2_on": pre2_on,
+            "pre2_on_builders": pre2_on_builders,
             "el_sizes": [len(per[r][1]) for r in rounds if r <= R150 and per[r][0]]}
 
 
