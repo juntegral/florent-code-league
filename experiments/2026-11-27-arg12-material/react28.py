@@ -50,7 +50,8 @@ def death_cause(g, l, S, E):
         return "mine_walked"
     if l["id"] in g.pit:
         return "pit"
-    return g.cause(d, l["id"], S, l["x"], l["y"])
+    p = pos.get(d - 1) or (pos[max(pos)] if pos else (l["x"], l["y"]))
+    return g.cause(d, l["id"], S, p[0], p[1])
 
 
 def one(args):
@@ -81,7 +82,7 @@ def one(args):
         life = None if l is None or l["died"] is None else l["died"] - b
         cause = None
         if l is not None and l["died"] is not None:
-            cause = death_cause(g, l, S, E) if False else g.cause(l["died"], l["id"], S, l["x"], l["y"])
+            cause = g.cause(l["died"], l["id"], S, l["x"], l["y"])
         K = [m for m in g.life if m["team"] == E and m["kind"] in CHAIN and g.alive(m, b - 1) and cheb((m["x"], m["y"]), t) == 1]
         nh = sum(1 for r in range(b, min(R, b + 9) + 1) for (ht, hx, hy, hid) in g.heals.get(r, []) if ht == E and any((m["x"], m["y"]) == (hx, hy) for m in K))
         heal_k[part] += nh
