@@ -59,7 +59,8 @@ def analyze(job):
             continue
         ok = core_d(T) == 2 and T not in block and any(T in per.get(rr, {}).get("cov_ns", ()) for rr in range(max(0, r - W_LATE), r))
         if not ok:
-            m1.append([r, list(T), core_d(T), T in block])
+            nl = any(cheb(t, T) == 1 for rr in range(max(0, r - W_LATE), r) for t in per.get(rr, {}).get("live", ()))
+            m1.append([r, list(T), core_d(T), T in block, bool(nl)])
         sp = [s for s in per.get(r - 1, {}).get("esp", ()) if cheb(s, T) <= 1]
         if sp:
             m5.append([r, list(T), [list(s) for s in sp], [bool(L.vis6(core, s)) for s in sp]])
