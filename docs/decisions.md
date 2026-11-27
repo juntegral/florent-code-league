@@ -1499,3 +1499,8 @@
 
 - HEAD(0dd30d8 위, 코드 9c3b0b9)에서 `experiments/2026-11-27-build-pkg3/mkup.py`로 만든 폴더(pkg3 3cb0dfb6a75c2a8e, off 68b5bbd540bdd7cb; 짓기 문서와 같음)로 `run3.py`를 다시 돌림: off 35/35가 v20 서버 판과 같음(첫 갈림 없음, 결과 같음), 올림 사본 = 로그 사본 35/35, 레포의 `runs/`는 바뀌지 않음(`experiments/2026-11-27-arg12-send/identity_main_log.txt`).
 - 보냄: 팔 하나 PKG3, 표 10장(고정 다섯 + 래더 상위 10의 고정 아닌 다섯: Merch Trader, TF, O(1), The Flotte Experience, AlphaDuck), `experiments/2026-11-27-arg12-send/send.sh`. 활성은 v20 그대로(올린 뒤 곧바로 되돌림).
+
+## 2026-11-27 18:4x UTC — 논증 13 2회차 검토 반영, 짓기는 PKG3 결과 뒤
+
+- 검토 `docs/review-arg13b-2026-11-27.md`(ecd17e6, Sonnet): 필수 셋. §14로 고침: n6 무효는 상대마다 바탕 몫과 이항 꼬리, `heard m=`와 `skip why=` 값 목록, 짓기 목록·예측을 "mine_any"로. 새 채점 표본을 표 8장으로 닫음.
+- 짓기(PKG4)는 PKG3 서버 판이 끝난 뒤 그 판정을 보고 바탕을 정한다(PKG3가 들어가면 그 위에 짓는다). 같은 `bots/v15` 파일을 건드려서다.
