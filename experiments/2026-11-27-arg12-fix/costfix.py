@@ -93,6 +93,8 @@ def run(sel):
         kt = set((l["x"], l["y"]) for l in K)
         hv = [p for p, kk in fg["nodes"].items() if kk == "harvester" and p in reach and g.env(p) == G.ORE_TI
               and CM.downstream(fg, p) & kt]
+        if k == 0:
+            nthrough0 = len(hv)
         for l in lifeS:
             if l["kind"] != "harvester" or (l["x"], l["y"]) not in hv or not g.alive(l, b - 1):
                 continue
@@ -120,7 +122,8 @@ def run(sel):
     gP = gain_b + 2.5 * sum(cutP.values())
     return {"gid": os.path.basename(sel["path"]), "opp": sel["opp_name"], "map": sel["map"], "off": True, "n": len(mine),
             "hit1": hit1, "gain_bld": gain_b, "cutU": sum(cutU.values()), "cutP": round(sum(cutP.values()), 1), "gainU": gU,
-            "gainP": round(gP, 1), "spent": round(spent, 1), "walk": walk}
+            "gainP": round(gP, 1), "spent": round(spent, 1), "walk": walk,
+            "bs": [o[0] for o in mine], "through0": nthrough0}
 
 
 def main():
