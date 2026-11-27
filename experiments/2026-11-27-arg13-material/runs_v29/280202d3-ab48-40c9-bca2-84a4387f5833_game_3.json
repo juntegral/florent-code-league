@@ -1,0 +1,93 @@
+{
+ "gid": "280202d3-ab48-40c9-bca2-84a4387f5833_game_3",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "A",
+ "seed": 1401757569,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 232
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 232
+    }
+   ],
+   "rounds": [
+    232,
+    232
+   ],
+   "cpu": {
+    "turns": 1197,
+    "p50": 170,
+    "p99": 565,
+    "max": 1029,
+    "tle": 0,
+    "core_p99": 637,
+    "core_max": 700
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   232,
+   232
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 27,
+  "nok2log": null
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 27,
+   "react_from": 26,
+   "arm_react": "react_pkg4log_26",
+   "cf_react": "react_nok1log_26",
+   "r_part": 27,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 232
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 418
+    }
+   },
+   "rounds": {
+    "arm": 232,
+    "cf": 418
+   }
+  }
+ }
+}
