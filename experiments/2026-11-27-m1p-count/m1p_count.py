@@ -37,6 +37,19 @@ def reach_series(path, seat):
     return out
 
 
+def core_tiles(path, us):
+    """our core's 2 x 2 footprint (doc:897) from the replay map's core list (position = the top-left tile, as dec_claim's core block)."""
+    import decode
+    rp = decode.read_replay(path)
+    out = set()
+    for c in rp.get("map", {}).get("cores", []):
+        if c.get("team", 0) == us:
+            p = c.get("position", {})
+            out |= set((p.get("x", 0) + dx, p.get("y", 0) + dy) for dx in (0, 1) for dy in (0, 1))
+    assert out, "no core"
+    return out
+
+
 def conn(rs, tile, r):
     return tile in rs.get(r, ())
 
@@ -222,10 +235,8 @@ def part_c(out):
         GF.refuse_holdout(g["path"], g["map"], g["team_id"])
         T = truth.Truth(g["path"])
         us = 0 if g["seat"] == "A" else 1
-        cores = [(x, y) for (x, y), recs in T.blds.items() for rec in recs if rec[2] == "core" and rec[3] == us]
-        blk = set()
-        for (cx, cy) in cores:
-            blk |= set((cx + dx, cy + dy) for dx in range(-2, 3) for dy in range(-2, 3))
+        cores = core_tiles(g["path"], us)
+        blk = set((cx + dx, cy + dy) for (cx, cy) in cores for dx in (-1, 0, 1) for dy in (-1, 0, 1))   # dec_claim mine_step's 4 x 4 block
         rs = reach_series(g["path"], g["seat"])
         last = T.turns - 1
         lo = up = 0
