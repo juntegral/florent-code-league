@@ -27,6 +27,7 @@ def mdist(p, blk):
 def one(args):
     gid, team, mp, seat, cut = args
     G.refuse_holdout(L.games()[gid]["path"], mp, L.games()[gid]["team_id"])
+    G.refuse_holdout(L.games()[gid]["path"], mp, L.common.OUR_ID)
     assert mp not in L.common.SEEN_FORBID
     w = L.wdir(gid)
     err = os.path.join(w, "rec_pkg3log.err")
@@ -101,15 +102,24 @@ def one(args):
         if sees:
             res["w5"] = (b, sees)
         return res
-    raider = set(u for r, u, kv, rest in [(r, u, kv, rest) for k, r, who, u, xy, kv, rest in ls if k == "raid start"])
+    # the raiders' active intervals [raid start, the unit's own raid end / stop line] (a former raider is a normal builder again afterwards)
+    iv = {}
+    for k, r, who, u, xy, kv, rest in ls:
+        if k == "raid start":
+            iv.setdefault(u, [r, None])
+        elif k in ("raid end", "raid stop") and who != "c" and u in iv and iv[u][1] is None and r >= iv[u][0]:
+            iv[u][1] = r
     for r, u, xy, kv in rs:
         for k, v in truth(r, xy, u, "raid", kv).items():
             wf[k].append(v)
     for r, u, xy, kv in ps:
         for k, v in truth(r, xy, u, "pass", kv).items():
             wf["v3_" + k].append(v)
-        if u in raider:
-            wf["v1"].append((r, u))
+        if u in iv:
+            if iv[u][0] <= r and (iv[u][1] is None or r <= iv[u][1]):
+                wf["v1"].append((r, u))
+            else:
+                wf["info_pass_by_former_raider"].append((r, u, iv[u]))
         p = g.bpos.get(u, {}).get(r)
         if p is not None:
             de, do = mdist(p, g.core[E]), mdist(p, g.core[S])
@@ -146,6 +156,7 @@ def one(args):
             if life is not None and life["died"] is not None and life["died"] in (r, r + 1) and g.mine_v.get(u) is not None and r - 1 <= g.mine_v[u] <= r + 1 and g.bpos.get(u, {}).get(r) == to:
                 wf["z2_stepoff_mine"].append((r, u, list(to)))
     out["wrong"] = {k: v for k, v in wf.items()}
+    out["n_checked"] = {"raid_spikes": len(rs), "pass_spikes": len(ps), "names": len(names), "lau_lines": sum(lcount.values())}
     return out
 
 
@@ -186,7 +197,8 @@ def main():
     for x in res:
         for k, v in x["wrong"].items():
             tot[k] += len(v)
-    print("\nwrong-fire counts over all 70 games:", dict(tot))
+    print("\nlines checked: %s" % dict(sum((collections.Counter(x["n_checked"]) for x in res), collections.Counter())))
+    print("wrong-fire counts over all games:", dict(tot))
     for x in res:
         if x["wrong"]:
             print(x["team"][:10], x["map"], {k: v for k, v in x["wrong"].items()})
