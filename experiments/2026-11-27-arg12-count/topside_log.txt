@@ -1,0 +1,59 @@
+$ python3 -I experiments/2026-11-27-arg12-count/topside.py
+side rows 2934
+
+## 1. Offensive spikes placed AGAINST a defender (attacker = the other side of the game); not oresund
+defender | group | games | attacker OFF/side <=150 | OFF spikes (all) | kills/OFF | first contact harvester | that harvester died | spike died | spike life (died-b) median | placer stood from own core median
+Cookie SE    | a | 123 | 0.05 | 23 | 3.04 | 65% (15/23) | 73% (11/15) | 96% (22/23) | 20.5 | 4
+Cookie SE    | b | 54 | 3.00 | 378 | 3.94 | 37% (139/378) | 94% (130/139) | 74% (281/378) | 27 | 16.0
+EMPEROR Tung | a | 90 | 0.00 | 2 | 2.00 | 50% (1/2) | 100% (1/1) | 50% (1/2) | 32 | 9.0
+EMPEROR Tung | b | 93 | 1.96 | 662 | 2.76 | 17% (114/662) | 95% (108/114) | 81% (536/662) | 21.0 | 16.0
+Erebus       | a | 90 | 0.00 | 14 | 3.57 | 43% (6/14) | 83% (5/6) | 86% (12/14) | 21.0 | 3.0
+Erebus       | b | 15 | 4.07 | 171 | 5.16 | 27% (47/171) | 98% (46/47) | 44% (76/171) | 37.0 | 16
+Pantheon     | a | 155 | 0.02 | 38 | 3.66 | 16% (6/38) | 67% (4/6) | 84% (32/38) | 18.0 | 4.0
+Pantheon     | b | 116 | 1.41 | 569 | 3.22 | 44% (253/569) | 62% (158/253) | 89% (505/569) | 21 | 17
+US           | a | 834 | 5.51 | 9428 | 3.58 | 26% (2447/9428) | 92% (2249/2447) | 50% (4692/9428) | 19.0 | 17.0
+
+## 2. Approaches to a defender's harvester (attacker builder first within Chebyshev 2, r0 <= R), outcome within 20 rounds
+defender | group | R | approaches | spiked | attacker died: mine / spike / turret / other | harvester died otherwise | left | approach with >=1 defender mine near h
+Cookie SE    | a | 150 | 763 | 0% (1/763) | 2% (16/763) / 1% (6/763) / 0% (0/763) / 0% (0/763) | 0% (3/763) | 97% (737/763) | 35% (269/763)
+Cookie SE    | a | 300 | 1456 | 0% (4/1456) | 1% (19/1456) / 1% (19/1456) / 0% (0/1456) / 1% (9/1456) | 1% (12/1456) | 96% (1393/1456) | 38% (554/1456)
+Cookie SE    | b | 150 | 272 | 21% (57/272) | 1% (4/272) / 0% (0/272) / 0% (0/272) / 0% (0/272) | 3% (8/272) | 75% (203/272) | 38% (104/272)
+Cookie SE    | b | 300 | 470 | 16% (76/470) | 2% (11/470) / 0% (0/470) / 1% (3/470) / 0% (1/470) | 3% (12/470) | 78% (367/470) | 37% (176/470)
+EMPEROR Tung | a | 150 | 331 | 0% (0/331) | 3% (11/331) / 0% (0/331) / 0% (0/331) / 1% (3/331) | 10% (33/331) | 86% (284/331) | 34% (113/331)
+EMPEROR Tung | a | 300 | 783 | 0% (1/783) | 3% (20/783) / 1% (8/783) / 0% (0/783) / 1% (4/783) | 5% (41/783) | 91% (709/783) | 35% (275/783)
+EMPEROR Tung | b | 150 | 212 | 12% (26/212) | 13% (27/212) / 2% (5/212) / 0% (0/212) / 1% (3/212) | 10% (21/212) | 61% (130/212) | 18% (39/212)
+EMPEROR Tung | b | 300 | 461 | 13% (59/461) | 16% (74/461) / 2% (11/461) / 0% (0/461) / 1% (5/461) | 8% (38/461) | 59% (274/461) | 15% (67/461)
+Erebus       | a | 150 | 273 | 0% (0/273) | 4% (12/273) / 7% (19/273) / 0% (0/273) / 5% (15/273) | 0% (1/273) | 83% (226/273) | 19% (51/273)
+Erebus       | a | 300 | 912 | 0% (1/912) | 14% (125/912) / 4% (36/912) / 0% (0/912) / 2% (18/912) | 1% (6/912) | 80% (726/912) | 44% (399/912)
+Erebus       | b | 150 | 64 | 25% (16/64) | 3% (2/64) / 3% (2/64) / 0% (0/64) / 0% (0/64) | 3% (2/64) | 66% (42/64) | 28% (18/64)
+Erebus       | b | 300 | 107 | 25% (27/107) | 3% (3/107) / 2% (2/107) / 0% (0/107) / 0% (0/107) | 3% (3/107) | 67% (72/107) | 24% (26/107)
+Pantheon     | a | 150 | 571 | 1% (4/571) | 3% (18/571) / 3% (15/571) / 0% (1/571) / 1% (4/571) | 0% (0/571) | 93% (529/571) | 22% (127/571)
+Pantheon     | a | 300 | 1271 | 0% (4/1271) | 5% (62/1271) / 3% (44/1271) / 0% (2/1271) / 2% (24/1271) | 0% (1/1271) | 89% (1134/1271) | 30% (377/1271)
+Pantheon     | b | 150 | 246 | 25% (61/246) | 3% (8/246) / 0% (0/246) / 0% (0/246) / 0% (0/246) | 4% (9/246) | 68% (168/246) | 76% (188/246)
+Pantheon     | b | 300 | 452 | 21% (95/452) | 6% (25/452) / 0% (1/452) / 0% (0/452) / 0% (1/452) | 3% (15/452) | 70% (315/452) | 70% (318/452)
+US           | a | 150 | 4752 | 28% (1351/4752) | 0% (0/4752) / 0% (16/4752) / 1% (26/4752) / 0% (14/4752) | 13% (610/4752) | 58% (2735/4752) | 0% (0/4752)
+US           | a | 300 | 7106 | 27% (1906/7106) | 0% (0/7106) / 0% (31/7106) / 1% (41/7106) / 0% (20/7106) | 12% (877/7106) | 60% (4231/7106) | 0% (0/7106)
+US           | w | 150 | 207 | 34% (71/207) | 0% (0/207) / 1% (2/207) / 2% (4/207) / 0% (1/207) | 12% (25/207) | 50% (104/207) | 0% (0/207)
+US           | w | 300 | 368 | 28% (103/368) | 0% (0/368) / 1% (3/368) / 2% (6/368) / 1% (2/368) | 10% (37/368) | 59% (217/368) | 0% (0/368)
+
+## 3. Defender mines born <= r150 within Chebyshev 2 of its nearest harvester, per side (mean / share of sides with >= 1)
+Cookie SE    | a | sides 123 | mean 4.10 | >=1 76% (94/123)
+Cookie SE    | b | sides 54 | mean 3.39 | >=1 70% (38/54)
+EMPEROR Tung | a | sides 90 | mean 3.39 | >=1 76% (68/90)
+EMPEROR Tung | b | sides 93 | mean 1.08 | >=1 48% (45/93)
+Erebus       | a | sides 90 | mean 2.21 | >=1 54% (49/90)
+Erebus       | b | sides 15 | mean 2.00 | >=1 53% (8/15)
+Pantheon     | a | sides 155 | mean 4.72 | >=1 46% (72/155)
+Pantheon     | b | sides 116 | mean 7.51 | >=1 91% (105/116)
+US           | a | sides 834 | mean 0.00 | >=1 0% (0/834)
+US           | w | sides 36 | mean 0.00 | >=1 0% (0/36)
+
+## 4. Attacker placers (OFF spikes <= r150) per attacking side, not oresund: distinct placers, first OFF round, OFF spikes per placer, two placers placing within the same 20 rounds
+a EMPEROR Tung | sides 90 | with OFF 89 | placers/side mean 1.08 | first OFF median 24 | OFF per placer median 3 | sides with two placers overlapping 3% (3/89)
+a Pantheon     | sides 155 | with OFF 136 | placers/side mean 1.63 | first OFF median 31.0 | OFF per placer median 3.0 | sides with two placers overlapping 45% (61/136)
+a Cookie SE    | sides 123 | with OFF 121 | placers/side mean 1.45 | first OFF median 25 | OFF per placer median 3.0 | sides with two placers overlapping 21% (26/121)
+a Erebus       | sides 90 | with OFF 90 | placers/side mean 2.42 | first OFF median 23.0 | OFF per placer median 3.0 | sides with two placers overlapping 73% (66/90)
+b EMPEROR Tung | sides 93 | with OFF 78 | placers/side mean 1.05 | first OFF median 20.0 | OFF per placer median 2.0 | sides with two placers overlapping 13% (10/78)
+b Pantheon     | sides 116 | with OFF 97 | placers/side mean 1.33 | first OFF median 38 | OFF per placer median 2.0 | sides with two placers overlapping 14% (14/97)
+b Cookie SE    | sides 54 | with OFF 27 | placers/side mean 0.67 | first OFF median 40 | OFF per placer median 1.0 | sides with two placers overlapping 11% (3/27)
+b Erebus       | sides 15 | with OFF 10 | placers/side mean 0.93 | first OFF median 49.0 | OFF per placer median 1.0 | sides with two placers overlapping 10% (1/10)
