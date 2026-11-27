@@ -78,6 +78,7 @@ PKG3 = dict(BASE26, **{"raid.off": True, "raid.pass": True, "nav.launcher": True
 PKG3_NOC1 = dict(PKG3, **{"raid.off": False})                                           # C1 off (C2 + C3)
 PKG3_NOC2 = dict(PKG3, **{"raid.pass": False})                                          # C2 off (C1 + C3)
 PKG3_NOC3 = dict(PKG3, **{"nav.launcher": False})                                       # C3 off (C1 + C2)
+ACT30 = dict(BASE26, **{"nav.launcher": True})                                          # v30: base26 + C3 (argument 12 verdict, docs/verdict-arg12.md)
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
 # (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)
 # + K2 line.relink "core" (the core names a conveyor lost beside an enemy spike for re-laying once the spike is gone and the
