@@ -37,14 +37,14 @@ def cheb(a, b):
 
 
 def part_spikes(err_path, part):
-    """[(round, (x, y))] of the part's spikes in the arm's stderr (`DL pkg3 raid spike` / `pass spike`)."""
+    """[(round, (x, y), unit id)] of the part's spikes in the arm's stderr (`DL pkg3 raid spike` / `pass spike`)."""
     out = []
     key = "DL pkg3 " + FIRST[part] + " r"
     for l in open(err_path):
         if l.startswith(key):
             p = l.split()
             x, y = p[7].split(",")
-            out.append((int(p[4][1:]), (int(x), int(y))))
+            out.append((int(p[4][1:]), (int(x), int(y)), int(p[6][1:])))
     return out
 
 
@@ -85,8 +85,12 @@ def _tile_of(text):
     return None
 
 
-def f2(cf_replay, script_json, b, t, opp, exempt_tiles):
+def f2(cf_replay, script_json, b, t, opp, exempt_tiles, arm_rows=None, part_unit=None):
+    """arm_rows, part_unit: when given, a counted `['spike'] no legal target` line of an enemy spike that, in the arm, had
+    the part's own builder (part_unit, the id of the scene's DL line) on its 8 neighbours in that round is also listed in
+    `alt_part_unit` (not an exemption of 12.3: a reading the main session may adopt; counted stays as it is)."""
     rows = branch.state_rows(cf_replay)[0]
+    alt = []
     ov = decode.overlays(cf_replay)
     acts = json.load(open(script_json))["acts"]
     rid = {}
@@ -128,23 +132,28 @@ def f2(cf_replay, script_json, b, t, opp, exempt_tiles):
                     exempt.append(row)
                     continue
             counted.append(row)
-    return {"ok": not counted, "counted": counted, "exempt": exempt}
+            if arm_rows is not None and part_unit is not None and "no legal target" in rest:
+                pu = ents_at(arm_rows, rr).get(part_unit)
+                if pu is not None and cheb(ast.literal_eval(pu[1]), pos) <= 1:
+                    alt.append(row)
+    return {"ok": not counted, "counted": counted, "exempt": exempt, "alt_part_unit": alt,
+            "ok_alt": len(counted) == len(alt)}
 
 
 def scene_check(arm_replay, arm_err, cf_replay, script_json, opp, part, server=None):
     sp = part_spikes(arm_err, part)
     if not sp:
         return {"scene": None}
-    b, t = sp[0]
+    b, t, pu = sp[0]
     rows = branch.state_rows(arm_replay)[0]
     K = k_set(rows, b, t, opp)
     kd = killed(rows, K, b)
-    ex = set(xy for r, xy in sp if r <= b + 9) | set(v[1] for v in kd.values())
+    ex = set(xy for r, xy, u in sp if r <= b + 9) | set(v[1] for v in kd.values())
     out = {"scene": [b, list(t)], "K": {i: [v[0], list(v[1])] for i, v in K.items()},
            "killed": {i: [v[0], list(v[1])] for i, v in kd.items()}, "exempt_tiles": sorted(list(x) for x in ex)}
     if server is not None:
         out["f1"] = f1(server, arm_replay, b)
-    out["f2"] = f2(cf_replay, script_json, b, t, opp, ex)
+    out["f2"] = f2(cf_replay, script_json, b, t, opp, ex, rows, pu)
     return out
 
 
