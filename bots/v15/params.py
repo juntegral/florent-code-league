@@ -63,9 +63,10 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep")),
+    ("raid", ("dry", "keep", "off", "pass")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign")),
     ("posture", ("split", "near_d")),
+    ("nav", ("launcher",)),
 )
 
 
@@ -172,6 +173,14 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("turret.answer", "offline"): (209, 40, 77),
     ("line", "relay"): (210, 40, 77),
     ("line", "relay_hold"): (210, 80, 77),
+    ("raid.off", "name"): (211, 40, 77),
+    ("raid.off", "spike"): (211, 80, 77),
+    ("raid.pass", "spike"): (212, 40, 77),
+    ("nav.launcher", "known"): (213, 40, 77),
+    ("nav.launcher", "avoid"): (213, 80, 77),
+    ("nav.launcher", "forced"): (213, 120, 77),
+    ("nav.launcher", "stepoff"): (213, 160, 77),
+    ("nav.launcher", "stand_drop"): (213, 200, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -805,6 +814,38 @@ _p("raid.dry", False, SWITCH)
 # raid.keep — the raider stays healing its spike.
 #   왜: I8 H1 mirror (가설). 출처: docs/selection-argument-6.md 5.3, 7. 상태: switch (off).
 _p("raid.keep", False, SWITCH)
+# raid.off — package 3 part C1 "원정 가시": the core names one idle worker the raider (not a board claim owner, pulser,
+#   cull, squad or home holder; the lowest number) on the first round with no economy map, an enemy core known or guessed
+#   and my core not losing HP over alarm_hold (clock_rho 0); one raider a game, never again after its end (dead, hit,
+#   nocand, nopath). The raider's promise slot (Builder.rd) opens and closes only in Builder.commit_step; its turn comes
+#   after defend, emergency and ld and before pulse in the builder's chain (state "raid"); it finds its targets by its
+#   own sight (spikes.raid_off: _raid_find when its sense added an enemy chain tile, every 5 rounds, or within Chebyshev 3
+#   of the enemy core) and places a spike when Ti >= spike + harvester (engine prices). The core gives it no ore, no
+#   squad seat, no home alert. Logs: `DL pkg3 raid ...` (debug.log), decision-log dots raid.off name / spike.
+#   왜: the top teams place attack spikes beside our economy in 93% of non-oresund games, we in 3% (I6 2 interdiction
+#   proxy, I8 H1 exchange; all stage-1 hypotheses). 출처: docs/selection-argument-12.md 3.1, 12.2, 12.6, 12.8-12.10, 13.1,
+#   13.3; docs/build-pkg3-2026-11-27.md. 상태: switch (off; never on together with raid.dry: as_cfg and
+#   tools/params_lint.py refuse it).
+_p("raid.off", False, SWITCH)
+# raid.pass — package 3 part C2 "지나가며 가시": a builder that is not the raider, in the enemy half (nearer the enemy core
+#   block than mine), on an explore, guard or sweep step or the squad's rally wait, places a spike on an orthogonal
+#   neighbour that keeps spikes.raid_rule when Ti >= spike + harvester (+ the salvo's titanium when it is a squad member in
+#   GO or later) instead of that step. Task, defend and ld turns are left alone (`pkg3 pass skip`). Logs `DL pkg3 pass ...`,
+#   dot raid.pass spike.
+#   왜: our builders that reach the enemy half stand beside a raid tile with the Ti gate open in 62% of games and place
+#   nothing (argument 12 count 3c). 출처: docs/selection-argument-12.md 3.2, 12.6, 12.8, 12.10 C2, 13.3.
+#   상태: switch (off).
+_p("raid.pass", False, SWITCH)
+# nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
+#   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
+#   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,
+#   squad; the optional raid, pass, explore, sweep and guard get no walk); the stand sets (Builder.narrow, spikes.stands,
+#   defend's walk distances) drop them; a builder that starts its turn on one steps off first (state "stepoff"). Not on
+#   economy maps. Logs `DL pkg3 lau known|avoid|forced|refuse|stepoff|noexit|stand_drop`, dots nav.launcher *.
+#   왜: 149 of the 162 enemy-mine deaths of our builders in the count sample were throws, 131 from beside a live enemy
+#   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
+#   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
+_p("nav.launcher", False, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -944,4 +985,6 @@ def as_cfg(*sets):
     for k, vals in VALUES.items():
         if flat[k] not in vals:
             raise ValueError(k)
+    if flat["raid.dry"] and flat["raid.off"]:
+        raise ValueError("raid.dry and raid.off")      # two raid triggers on one raider slot (argument 12 12.10 item 1)
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}

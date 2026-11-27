@@ -18,6 +18,10 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
   PKG2           package 2 (argument 11 3, 8, 12, 13): BASE26 + claim.ghost "core" (P5, the base of both arms) + chain.ring
                  "mine" (M1) + claim.rekill "open" (M2); main_pkg2.py (upload entry, + MARK). PKG2_BASE = P5 only,
                  PKG2_NOM1 = M1 off, PKG2_NOM2 = M2 off: the references and per-part counterfactuals
+  PKG3           package 3 "공격 가시" (argument 12 3, 12.10, 13): BASE26 + raid.off (C1, the raider) + raid.pass (C2, a spike on
+                 the way) + nav.launcher (C3, launcher-adjacent avoidance); main_pkg3.py (upload entry, + MARK). PKG3_BASE =
+                 BASE26 (the bundle off), PKG3_NOC1 / NOC2 / NOC3 = one part off: the per-part counterfactuals; c_log_pkg3*.py
+                 (+ LOG) are the local counting copies
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
@@ -62,6 +66,15 @@ PKG2_BASE = dict(BASE26, **{"claim.ghost": "core"})                             
 PKG2 = dict(PKG2_BASE, **{"chain.ring": "mine", "claim.rekill": "open"})                # P5 + M1 + M2
 PKG2_NOM1 = dict(PKG2, **{"chain.ring": False})                                         # M1 off (P5 + M2)
 PKG2_NOM2 = dict(PKG2, **{"claim.rekill": False})                                       # M2 off (P5 + M1): the (ㄱ) arm
+# package 3 "공격 가시" (docs/selection-argument-12.md 3, 12.10, 13; docs/build-pkg3-2026-11-27.md): C1 raid.off (one idle worker is
+# the raider), C2 raid.pass (a spike placed on the way in the enemy half), C3 nav.launcher (no walk or stand beside a known
+# enemy launcher, step off first), on BASE26 (the live v20; argument 12 5, 12.12). main_pkg3.py = PKG3 + MARK is the upload
+# entry; c_log_pkg3*.py (+ LOG) are the local counting copies
+PKG3_BASE = BASE26                                                                      # the bundle off
+PKG3 = dict(BASE26, **{"raid.off": True, "raid.pass": True, "nav.launcher": True})       # C1 + C2 + C3
+PKG3_NOC1 = dict(PKG3, **{"raid.off": False})                                           # C1 off (C2 + C3)
+PKG3_NOC2 = dict(PKG3, **{"raid.pass": False})                                          # C2 off (C1 + C3)
+PKG3_NOC3 = dict(PKG3, **{"nav.launcher": False})                                       # C3 off (C1 + C2)
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

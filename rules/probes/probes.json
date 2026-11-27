@@ -43,5 +43,7 @@
   {"id": "P41", "a": "mine_q", "b": "mine_q", "map": "los16x12", "seed": 1, "env": {"MQ_PART": "enemy"}, "check": "c_mq_enemy", "covers": ["R-MIN-07", "R-MIN-08", "R-MIN-01", "R-MIN-06"]},
   {"id": "P42", "a": "mine_q", "b": "mine_q", "map": "los16x12", "seed": 1, "env": {"MQ_PART": "destroy"}, "check": "c_mq_destroy", "covers": ["R-MIN-09", "R-DES-01"]},
   {"id": "P43", "a": "mine_q", "b": "mine_q", "map": "los16x12", "seed": 1, "env": {"MQ_PART": "gun"}, "check": "c_mq_gun", "covers": ["R-MIN-10", "R-GUN-01"]},
-  {"id": "P44", "a": "mine_q", "b": "mine_q", "map": "los16x12", "seed": 1, "env": {"MQ_PART": "spawn"}, "check": "c_mq_spawn", "covers": ["R-MIN-11", "R-MIN-05"]}
+  {"id": "P44", "a": "mine_q", "b": "mine_q", "map": "los16x12", "seed": 1, "env": {"MQ_PART": "spawn"}, "check": "c_mq_spawn", "covers": ["R-MIN-11", "R-MIN-05"]},
+  {"id": "P45", "a": "lau_q", "b": "lau_q", "map": "los16x12", "seed": 1, "env": {"LQ_PART": "pickup"}, "check": "c_lq_pickup", "covers": ["R-LAU-05", "R-MIN-06"]},
+  {"id": "P46", "a": "lau_q", "b": "lau_q", "map": "los16x12", "seed": 1, "env": {"LQ_PART": "fresh"}, "check": "c_lq_fresh", "covers": ["R-LAU-06"]}
 ]

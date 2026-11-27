@@ -130,13 +130,14 @@ def walk_dist(b, pos, cap):
     """Breadth-first walking distances from pos over tiles a builder can stand on (at most cap tiles)."""
     from collections import deque
     mem = b.mem
+    la = mem.lau_adj                # nav.launcher (argument 12 12.10 C3-5): not beside a known enemy launcher (empty: off)
     s0 = pos.y * b.W + pos.x
     dist = {s0: 0}
     dq = deque([s0])
     while dq and len(dist) < cap:
         u = dq.popleft()
         for v, d in mem.nbrs(u):
-            if v not in dist and b.standable(v) and v not in mem.mines:
+            if v not in dist and b.standable(v) and v not in mem.mines and v not in la:
                 dist[v] = dist[u] + 1
                 dq.append(v)
     return dist
@@ -302,7 +303,8 @@ def defend(b, ct, r):
         # there; a spot on a line, or with no stand tile off the lines, is left out
         lr = sf[1].line_reach
         spots = [z for z in spots if not world_threat.has(lr, z[0]) and
-                 any(b.standable(v) and v not in mem.mines and not world_threat.has(lr, v) for v, dd in mem.nbrs(z[0]))]
+                 any(b.standable(v) and v not in mem.mines and not world_threat.has(lr, v) and v not in mem.lau_adj
+                     for v, dd in mem.nbrs(z[0]))]
     # keep the spot chosen earlier while it is still a candidate (no switching back and forth)
     keep = getattr(b, "def_target", None)
     dist_box = [None]

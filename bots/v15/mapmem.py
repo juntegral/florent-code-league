@@ -71,6 +71,18 @@ class MapMem:
         self.mines = set()        # tiles where an enemy mine was found and not yet cleared
         self.new_eturrets = []
         self.myturrets = {}       # tile -> EntityType of my turrets seen there
+        # package 3 (docs/selection-argument-12.md 12.10 C1-7, C3-1): echain_ver +1 whenever an enemy chain building first
+        # shows on a tile (the raider's look trigger); nav.launcher (lau_on, set by the builder like blocked_on): the 8
+        # neighbours of every known enemy Launcher (lau_adj, empty when off), adjacent tile -> launcher tile (lau_of), the
+        # launcher tiles seen in a rebuild (lau_known) and those new in the last one (lau_new, for the `lau known` line),
+        # and the last walk's launcher verdict (lau_last: None or (kind, tile), nav.walk_bfs)
+        self.echain_ver = 0
+        self.lau_on = False
+        self.lau_adj = set()
+        self.lau_of = {}
+        self.lau_known = set()
+        self.lau_new = []
+        self.lau_last = None
         pit = ct.get_pit()
         if pit is not None:
             axis, at, width = pit
@@ -171,6 +183,8 @@ class MapMem:
         return self.bkind[i] == K_MINE and self.bteam[i] == 1
 
     def set_building(self, i, b, kind, team, d):
+        if team == 2 and kind in (K_CONV, K_SPLIT, K_HARV) and (self.bteam[i] != 2 or self.bkind[i] != kind):
+            self.echain_ver += 1      # package 3 C1-7: a new enemy chain tile (a counter; nothing of the base reads it)
         self.bid[i] = b
         self.bkind[i] = kind
         self.bteam[i] = team
@@ -335,6 +349,10 @@ class MapMem:
         self.danger_dirty = False
         if self.blocked_on:
             self.rebuild_blocked(ct.get_current_round())
+        if self.lau_adj or self.lau_of:
+            self.lau_adj = set()
+            self.lau_of = {}
+        self.lau_new = []
         if not self.eturrets:
             self.danger = None
             return
@@ -353,6 +371,22 @@ class MapMem:
                             j = ny * W + nx
                             if dg[j] < spike_cost:
                                 dg[j] = spike_cost
+            elif et == EntityType.LAUNCHER and self.lau_on:
+                # nav.launcher (argument 12 12.10 C3-1): a Launcher picks a builder up from its 8 neighbours only (R-LAU-05,
+                # P45) and throws it onto its team's mine (R-MIN-06): those tiles get the spike cost and form lau_adj
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx = x + dx
+                        ny = y + dy
+                        if (dx or dy) and 0 <= nx < W and 0 <= ny < H:
+                            j = ny * W + nx
+                            if dg[j] < spike_cost:
+                                dg[j] = spike_cost
+                            self.lau_adj.add(j)
+                            self.lau_of.setdefault(j, i)
+                if i not in self.lau_known:
+                    self.lau_known.add(i)
+                    self.lau_new.append(i)
             elif dr is not None:
                 try:
                     tiles = ct.get_attackable_tiles_from(Position(x, y), dr, et)

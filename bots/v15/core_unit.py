@@ -10,7 +10,7 @@ import eco_script
 import dec_line
 import dec_strike
 import world_home
-from run_dlog import dl
+from run_dlog import dl, p3
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
 
@@ -91,6 +91,14 @@ class CoreUnit:
         self.raid_num = None      # the raider's worker number
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
         self.raid_block = False   # the raider died: no raider again (13.2 O2; the unblock by a reopened closed ore went with chain.avoid)
+        # package 3 C1 raid.off (docs/selection-argument-12.md 3.1, 12.10 C1-1..C1-4): raid_num / raid_block are shared with
+        # raid.dry (never both on: params.as_cfg); raid_ever: a raider was named once (S_NEWNUM carries the raid word from
+        # then on, C1-3); the `raid wait` line went out (once a game, 13.3) and the per-condition round counts
+        self.raid_off = bool(cfg["raid"]["off"])
+        self.raid_ever = False
+        self.raid_r_name = None
+        self.raid_wait_done = False
+        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0}
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -276,7 +284,7 @@ class CoreUnit:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
         self.last_hp = hp
-        if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"]:
+        if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"] or self.raid_off:
             self.hp_hist.append(hp)
             if len(self.hp_hist) > dc["alarm_hold"] + 1:
                 self.hp_hist.pop(0)
@@ -386,6 +394,8 @@ class CoreUnit:
                 self.add_ore(ct, x, y, 0)
             elif typ == comms.R_VOLT:
                 self.add_ore(ct, x, y, 1)
+            elif typ == comms.R_SQUAD and x == 3 and self.raid_off:
+                self.raid_off_end(ct, r, sender, y)     # raid.off (C1-4): the raider's own end (nocand / nopath)
             elif typ == comms.R_SQUAD:
                 self.strike.report(sender, x, y)
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
@@ -507,6 +517,72 @@ class CoreUnit:
                     print("V3CLOG r=%d raid name n=%d dry=%d stock=%d hp=%d rho=%.2f phase=%d" % (
                         r, self.raid_num, self.raid_dry_n, stock, ct.get_hp(), self.clock_rho(), self.strike.phase),
                         file=sys.stderr)
+
+    def raid_off_step(self, ct, r):
+        """raid.off (C1, docs/selection-argument-12.md 3.1 (ㄱ), 12.6, 12.10 C1-1, 13.3): once the four conditions hold
+        together (not an economy map, an enemy core known or guessed, my core not losing HP over alarm_hold, an idle
+        worker), the lowest such worker is the raider, one a game. Idle: an R_IDLE heartbeat, not pulsing, not culled, not
+        in the squad, not a home holder, and not the owner of a board claim (assign's busy: a ghost owner is not idle,
+        12.6). Ends here: the raider left the workers (dead) or my core is losing HP (hit: the name goes back, the builder
+        returns to the base's work); either way, and after the raider's own end (raid_off_end), no raider again.
+        `DL pkg3 raid wait` once a game at the first round some condition fails (all failing ones, 13.3), and every 100
+        rounds until a name the failing rounds per condition (`raid waitsum`)."""
+        if not self.raid_off or self.eco:
+            return
+        if self.raid_num is not None:
+            if self.raid_num not in self.workers:
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                self.raid_num = None
+                self.raid_block = True
+            elif self.clock_rho() > 0:
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
+                    self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
+                self.raid_num = None
+                self.raid_block = True
+            return
+        if self.raid_block:
+            return
+        fail = []
+        en = self.mem.enemy_guess((self.cx, self.cy))
+        if en is None:
+            fail.append("noenemy")
+        if self.clock_rho() > 0:
+            fail.append("hit")
+        busy = set(e["asg"] for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
+        hold = world_home.holders(self.hs, self) if self.hs.on else set()
+        idle = sorted(n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers and
+                      n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy)
+        if not idle:
+            fail.append("noidle")
+        if fail:
+            for k in fail:
+                self.raid_wait_n[k] += 1
+            if not self.raid_wait_done:
+                self.raid_wait_done = True
+                p3(self.cfg, ct, None, "raid wait", (self.cx, self.cy), "why=%s workers=%d" % (",".join(fail), len(self.workers)))
+            if r % 100 == 99:
+                p3(self.cfg, ct, None, "raid waitsum", (self.cx, self.cy), " ".join(
+                    "%s=%d" % (k, self.raid_wait_n[k]) for k in ("noidle", "hit", "noenemy")))
+            return
+        n = idle[0]
+        self.raid_num = n
+        self.raid_ever = True
+        self.raid_r_name = r
+        self.cull.discard(n)
+        self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
+        claimed = sum(1 for e in self.ores.values() if e["state"] == comms.ST_CLAIMED and e["asg"] == n)
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d en=%d,%d" % (
+            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], en[0], en[1]))
+        dl(self.cfg, ct, "raid.off", "name", "n%d" % n, (self.cx, self.cy))
+
+    def raid_off_end(self, ct, r, sender, y):
+        """raid.off (C1-4): the raider's R_SQUAD x = 3 report (y = 1 nocand, 2 nopath; spikes.raid_commit): its raid
+        ended on its side; no raider again."""
+        if self.raid_num is not None and sender == self.raid_num:
+            p3(self.cfg, ct, None, "raid closed", (self.cx, self.cy), "why=%s n=%d since=%d" % (
+                "nocand" if y == 1 else "nopath" if y == 2 else "y%d" % y, sender, self.raid_r_name))
+            self.raid_num = None
+            self.raid_block = True
 
     # ---- workers
     def liveness(self, ct, r):
@@ -678,7 +754,8 @@ class CoreUnit:
         if len(cur) > kk:
             cur = cur[:kk]
         if len(cur) < kk:
-            cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad),
+            cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad
+                            and not (self.raid_off and n == self.raid_num)),        # raid.off: the raider does not pulse
                            key=lambda n: (0 if self.workers[n]["idle"] >= 0 else 1, n))
             for n in cands:
                 if len(cur) >= kk:
@@ -741,11 +818,14 @@ class CoreUnit:
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         rb = dec_claim.core_ring_bits(self)
-        if self.raid_cfg or rb:
+        ro = self.raid_off and self.raid_ever       # raid.off (C1-3): the raid word from the first name on (base before)
+        if self.raid_cfg or rb or ro:
             v = self.newnum | rb
             if self.raid_cfg:
                 duel = 1 if any(k in ("duel", "duel3", "corner") for xy, k, n in self.hs.alerts) else 0
                 v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, duel)
+            elif ro:
+                v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, 0)
             ct.write_store(comms.S_NEWNUM, v)
 
     def volt_retry(self, ct, r):
@@ -832,6 +912,7 @@ class CoreUnit:
         self.control(ct, r)
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
+        self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
         if self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
         self.write_all(ct, r)

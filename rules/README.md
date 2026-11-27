@@ -5,8 +5,8 @@
 | 파일 | 하는 일 |
 |---|---|
 | `register.jsonl` | 규칙 장부. 사실 한 줄에 id(`R-XXX-NN`), 요소(4-1절의 44개), 문장, 규칙 문서 줄, 문서 상태, 탐침 id, 엔진 상태, 결정 무게 |
-| `probes/probes.json`, `probes/bots/`, `probes/maps/` | 탐침 45판의 목록, 봇, 맵. P41–P44의 봇은 `probes/bots/mine_q/`(지뢰 질문 여섯, 노트 `probe-mines-2026-11-26.md`). P32·P33의 봇은 `bots/_probe/enemy_core_hp.py`, P34–P37의 봇은 `bots/_probe/los_scale_vision.py`, P38–P40의 봇은 `bots/_probe/spike_conv_scale.py`(probes.json에 레포 경로로 적는다) |
-| `probes/out/` | 탐침 실행 기록(명령과 출력). `p32_p33.txt`: P32·P33의 판정과 두 판의 EC 줄. `p34_p37.txt`: P34–P37의 판정과 네 판의 LS 줄. `p38_p40.txt`: P38–P40의 판정과 세 판의 SC 줄, 리플레이 사건. `p41_p44.txt`: P41–P44의 판정과 네 판의 MQ 줄, P20 다시 돌린 줄 |
+| `probes/probes.json`, `probes/bots/`, `probes/maps/` | 탐침 47판의 목록, 봇, 맵. P41–P44의 봇은 `probes/bots/mine_q/`(지뢰 질문 여섯, 노트 `probe-mines-2026-11-26.md`). P45·P46의 봇은 `probes/bots/lau_q/`(런처 질문, 논증 12 §12.10 0). P32·P33의 봇은 `bots/_probe/enemy_core_hp.py`, P34–P37의 봇은 `bots/_probe/los_scale_vision.py`, P38–P40의 봇은 `bots/_probe/spike_conv_scale.py`(probes.json에 레포 경로로 적는다) |
+| `probes/out/` | 탐침 실행 기록(명령과 출력). `p32_p33.txt`: P32·P33의 판정과 두 판의 EC 줄. `p34_p37.txt`: P34–P37의 판정과 네 판의 LS 줄. `p38_p40.txt`: P38–P40의 판정과 세 판의 SC 줄, 리플레이 사건. `p41_p44.txt`: P41–P44의 판정과 네 판의 MQ 줄, P20 다시 돌린 줄. `p45_p46.txt`: P45·P46의 판정과 두 판의 LQ 줄, 리플레이 사건 |
 | `run_probes.py` | 탐침을 돌려 엔진 동작을 단언한다. 탐침마다 PASS/FAIL과 장부 id를 찍고, FAIL이 하나라도 있으면 1로 끝난다 |
 | `lint_citations.py`, `test_lint.py` | 설계 문서의 `doc:N` 인용 검사와 그 시험 |
 | `epoch.py`, `epoch.json` | 엔진 판과 규칙 문서 sha256의 기록과 대조 |
@@ -15,7 +15,7 @@
 
 ```
 python3 -I -B rules/epoch.py              # 엔진·규칙 문서가 바뀌었나
-python3 -I -B rules/run_probes.py         # 탐침 45판(로컬에서 10초 안팎), 리플레이는 임시 폴더에만
+python3 -I -B rules/run_probes.py         # 탐침 47판(로컬에서 10초 안팎), 리플레이는 임시 폴더에만
 python3 -I -B rules/lint_citations.py [FILE ...]   # strategy-v2, design-v0, operations-v1 + FILE
 python3 -I -B rules/test_lint.py          # 린트의 단위 시험
 ```
@@ -32,6 +32,7 @@ python3 -I -B rules/test_lint.py          # 린트의 단위 시험
 - `doc_status`: `stated` 문서에 있다, `silent` 문서에 없다(`doc`는 빈 목록), `ambiguous` 모호하거나 문서끼리 어긋난다, `contradicts_engine` 문서가 엔진(또는 맵 풀)과 다르다.
 - `engine_status`: `confirmed`, `refuted`, `partly`, `unprobed`. `R-CLM-*`는 원문의 주장을 그대로 적은 줄이다(기대지 말 것). 사실은 notes가 가리키는 id에 있다.
 - 탐침은 로컬 fcode 2.6.0의 동작이다. 서버 엔진과 같은지는 보지 않았다(`docs/rules-audit.md` M5).
+- 런처 탐침 P45·P46(2026-11-27, `docs/selection-argument-12.md` §12.10 0): R-LAU-05(런처는 체비쇼프 1, 직교·대각에서만 집고 체비쇼프 2에서는 못 집는다. 런처보다 먼저 태어난 빌더가 곁으로 걸어 들어온 그 라운드에 집는다. 그 런처 팀의 지뢰 위에 던지면 죽는다)를 confirmed로 올렸고, R-LAU-06(지은 라운드에는 런처가 돌지 않고 다음 라운드에 처음 돈다. 그 라운드에 먼저 태어난 빌더가 먼저 비켜서면 못 집는다)을 더했다(108줄).
 - 지뢰 탐침 P41–P44(2026-11-26): R-MIN-07(적은 우리 지뢰 칸에 아무것도 못 짓는다, 가시 포함), R-MIN-08(곁에 서는 것은 무해, 칸에 들어서면 40으로 죽는다), R-MIN-09(지뢰를 부수고 같은 라운드에 그 칸에 짓기), R-MIN-10(우리 지뢰가 우리 총포의 줄을 막는다), R-MIN-11(우리 코어가 우리 지뢰 칸에 빌더를 뽑는다)을 더했다(106줄, 엔진 상태 confirmed 95). 아래 수는 그 전(2026-11-22)의 것이다.
 - 수(2026-11-22, 99줄): 문서 상태 stated 45, silent 25, ambiguous 19, contradicts_engine 10. 엔진 상태 confirmed 90, partly 4, refuted 2, unprobed 3. 논증 6의 탐침 P-S6-1–3(`docs/selection-argument-6.md` 5.5)으로 R-SPK-05(새 가시는 지은 다음 라운드에 첫 타격), R-MOV-02(빌더는 적 컨베이어 칸에 선다), R-BLD-05(그 칸에서 곁에 짓는다), R-BLD-06(적 컨베이어 칸 위에는 아무것도 못 짓는다), R-SPK-06(우리 빌더가 선 적 건물도 우리 가시에 맞는다), R-SCALE-05(적이 부순 가시의 눈금 몫도 빠진다)를 더했다(P38–P40, `probes/out/p38_p40.txt`). 논증 5의 탐침 P-S5-1–4(`docs/selection-argument-5.md` 5.5)로 R-SEN-03(센티넬은 벽 너머를 친다), R-GUN-02(총포의 줄은 벽에서 멈춘다), R-SCALE-04(적이 부순 건물의 눈금 몫도 빠진다), R-CORE-12(코어 시야는 발자국 기준)를 더하고, R-VIS-03을 고쳐 confirmed로 올렸다(시야보다 큰 dist_sq는 GameError; P34–P37, `probes/out/p34_p37.txt`). 논증 4의 탐침 P-A1·P-A2(`docs/selection-argument-4.md` 5.5)로 R-CORE-10, R-CORE-11, R-HEAL-02, R-HEAL-03을 더하고 R-VIS-02를 confirmed로 올렸다(P32, P33, `probes/out/p32_p33.txt`). 결정 1의 탐침 사실 셋(R-SPK-04, R-BAR-01, R-SPAWN-01; 탐침 D1-01, `run_probes_d1.py`로 따로도 돈다)은 `docs/selection-argument-3.md`를 쓰며 합쳤다.
 

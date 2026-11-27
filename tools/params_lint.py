@@ -4,7 +4,9 @@
 
   python3 -I tools/params_lint.py [BOT_DIR] [--json OUT] [--owners MOD,MOD...]
       (default bots/v15). Exit 0, unless the files do not parse, or --owners names modules and a setting one of them
-      owns is read by any other module (exit 1: the owner-rule check of the modules moved so far, v15 step 3).
+      owns is read by any other module (exit 1: the owner-rule check of the modules moved so far, v15 step 3), or a
+      value rule (NEVER_BOTH: raid.dry and raid.off) is broken by a set of entries.py / posture.py or an entry file's
+      as_cfg(...) (exit 1).
 
 Static (ast), nothing of the bot is imported or run. What counts as a read of setting "<section>.<key>":
   - X["<section>"]["<key>"] anywhere (X is cfg, self.cfg, b.cfg, ...);
@@ -217,6 +219,84 @@ def scan(path, sections, consts, flat, acc):
     return reads
 
 
+# Value rules (docs/selection-argument-12.md 12.10 item 1): pairs of settings that no entry may turn on together. Checked on
+# every set of entries.py / posture.py and on every as_cfg(...) of an entry file (main*, c_*), statically.
+NEVER_BOTH = (("raid.dry", "raid.off"),)
+
+
+def _eval_sets(paths):
+    """Module-level flat sets of entries.py / posture.py: NAME = {..} | dict(NAME, **{..}) | NAME (ast only)."""
+    env = {}
+
+    def ev(n):
+        if isinstance(n, ast.Dict):
+            out = {}
+            for k, v in zip(n.keys, n.values):
+                if k is None:
+                    out.update(ev(v))
+                else:
+                    out[ast.literal_eval(k)] = ast.literal_eval(v)
+            return out
+        if isinstance(n, ast.Name):
+            return dict(env[n.id])
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "dict":
+            out = {}
+            for a in n.args:
+                out.update(ev(a))
+            for kw in n.keywords:
+                if kw.arg is None:
+                    out.update(ev(kw.value))
+                else:
+                    out[kw.arg] = ast.literal_eval(kw.value)
+            return out
+        raise ValueError(ast.unparse(n))
+    for path in paths:
+        for n in ast.parse(open(path).read()).body:
+            if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+                try:
+                    env[n.targets[0].id] = ev(n.value)
+                except (ValueError, KeyError, SyntaxError):
+                    pass
+    return env
+
+
+def value_rules(bot, defaults):
+    """-> list of violations (text) of NEVER_BOTH over the sets and the entry files' as_cfg calls."""
+    env = _eval_sets([os.path.join(bot, f) for f in ("posture.py", "entries.py") if os.path.exists(os.path.join(bot, f))])
+    combos = [("set " + k, v) for k, v in sorted(env.items())]
+    for f in sorted(os.listdir(bot)):
+        if not (f.endswith(".py") and f.startswith(("main", "c_"))):
+            continue
+        for n in ast.walk(ast.parse(open(os.path.join(bot, f)).read())):
+            if isinstance(n, ast.Call) and ast.unparse(n.func).split(".")[-1] == "as_cfg":
+                flat = {}
+                ok = True
+                for a in n.args:
+                    if isinstance(a, ast.Name) and a.id in env:
+                        flat.update(env[a.id])
+                    else:
+                        ok = False
+                combos.append(("%s as_cfg(%s)%s" % (f, ", ".join(ast.unparse(a) for a in n.args), "" if ok else " (partly read)"), flat))
+    bad = []
+    for what, flat in combos:
+        for a, b in NEVER_BOTH:
+            if flat.get(a, defaults.get(a)) and flat.get(b, defaults.get(b)):
+                bad.append("%s: %s and %s both on" % (what, a, b))
+    return bad, len(combos)
+
+
+def _defaults(path):
+    out = {}
+    for n in ast.parse(open(path).read()).body:
+        if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Name) and \
+                n.value.func.id == "_p" and len(n.value.args) >= 2:
+            try:
+                out[ast.literal_eval(n.value.args[0])] = ast.literal_eval(n.value.args[1])
+            except ValueError:
+                pass
+    return out
+
+
 def main(argv):
     js = None
     if "--json" in argv:
@@ -282,11 +362,16 @@ def main(argv):
             print("  FAIL %s (owner %s) read by %s" % (k, sets[k][1], ",".join(ms)))
         for o in missing:
             print("  FAIL no module file %s.py" % o)
+    vbad, ncombo = value_rules(bot, _defaults(os.path.join(bot, "params.py")))
+    print("value rules (%s never both on) over %d sets and entry calls: %d violation(s)" % (
+        "; ".join("+".join(p) for p in NEVER_BOTH), ncombo, len(vbad)))
+    for v in vbad:
+        print("  FAIL " + v)
     if js:
         with open(js, "w") as f:
             json.dump({"rows": rows, "multi": multi, "none": none, "whole_sections": whole, "unknown": unknown,
                        "outside_owner": outside, "owners_checked": owners, "owner_fail": bad}, f, indent=1)
-    return 1 if owners and (bad or missing) else 0
+    return 1 if (owners and (bad or missing)) or vbad else 0
 
 
 if __name__ == "__main__":

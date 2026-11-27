@@ -346,7 +346,8 @@ def assign(c, r, ct=None):
                 busy.add(e["asg"])
     free = sorted(w for w in c.workers if w not in busy and w not in c.pulsers and w not in c.cull
                   and w not in c.strike.squad
-                  and c.penalty.get(w, -1) <= r)
+                  and c.penalty.get(w, -1) <= r
+                  and not (c.raid_off and w == c.raid_num))     # raid.off (C1-2): the raider gets no ore
     if not free:
         return
     opens = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN]

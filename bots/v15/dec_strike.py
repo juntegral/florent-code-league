@@ -27,6 +27,7 @@ import sys
 from fcode import EntityType, Position
 
 import comms
+import spikes
 from mapmem import K_HARV
 from run_dlog import dl
 import world_home
@@ -301,7 +302,8 @@ class StrikeCtl:
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
             reserve = pressed and self.cfg["gate"]["reserve2"]
-            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
+            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull
+                            and not (core.raid_off and n == core.raid_num)),       # raid.off (C1-2): not the raider
                            key=lambda n: (1 if n in claimed else 0, n))
             if reserve:
                 # gate.reserve2 (5.4 items 1-2): max(1, min(g_need, home_keep)) builders stay home, and the builders
@@ -535,6 +537,8 @@ class Squad:
                     self.arrived_sent = True
                     b.queue.append({"typ": comms.R_SQUAD, "x": 1, "y": 0, "sent": 0})
                     b.ev("go arrived at (%d,%d) cheb=%d" % (pos.x, pos.y, cheb_block(pos.x, pos.y, e[0], e[1])))
+                elif b.pass_on:
+                    spikes.passing(b, ct, r, "squad")    # raid.pass (C2-2): a spike beside me while the squad waits
                 return True
             if not goals:
                 b.ev("go nogoals e=(%d,%d)" % e)          # diagnosis 1 (5.5): the turn falls to the home actions

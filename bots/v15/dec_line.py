@@ -1825,6 +1825,8 @@ def make_alerts(ln, core, ct, r, mine_at):
     for ns in ln.holds.values():
         held |= ns
     bad |= held                               # line.hold: a holder is named for nothing else
+    if core.raid_off and core.raid_num is not None:
+        bad.add(core.raid_num)                # raid.off (C1-2): the raider answers no home alert
     old = hs.asg
     asg = {}
     used = set()

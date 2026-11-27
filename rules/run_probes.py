@@ -896,6 +896,49 @@ def c_mq_spawn(c):
     c.ok(not [e for e in c.g.events() if e[1] in ("damage",)], "R-MIN-11: no damage event in the game")
 
 
+def _lq_common(c):
+    c.hasnot(r"^LQ .* uncaught ", "no probe unit raised")
+    c.res(winner="B", win_condition="resigned")
+
+
+def c_lq_pickup(c):
+    """P45 (LQ_PART=pickup): which tiles an enemy launcher can pick our builder up from; same-round pickup of a bot that
+    walks in (the bot was spawned before the launcher); the throw onto the launcher team's mine."""
+    _lq_common(c)
+    c.has(r"^LQ r=13 A builder\(3,3\) built launcher id \d+ at \(8, 6\)$", "launcher on (8,6), built r13")
+    for t in ("10,6", "10,8", "10,7"):
+        c.has(r"^LQ r=\d+ A launcher sees B bot on \(%s\) cheb=2 can_launch->\(6, 6\)=False can_launch->M\(8, 9\)=False$" % t,
+              "R-LAU-05: no pickup from Chebyshev 2 (%s), both throw targets in range" % t)
+    c.hasnot(r"^LQ r=\d+ A launcher sees B bot on \(\d+,\d+\) cheb=2 can_launch->\(6, 6\)=True", "R-LAU-05: can_launch is never True at Chebyshev 2")
+    c.has(r"^LQ r=29 B builder\(12,3\) moved WEST to \(9,6\) cheb_to_L=1$", "B steps onto (9,6) (orthogonal neighbour) in r29")
+    c.has(r"^LQ r=29 A launcher sees B bot on \(9,6\) cheb=1 can_launch->\(6, 6\)=True can_launch->M\(8, 9\)=True$",
+          "R-LAU-05: orthogonal pickup; widening: the later-born launcher can pick up the bot in the round it walked in (r29)")
+    c.has(r"^LQ r=3[0-2] A launcher sees B bot on \(9,6\) cheb=1 can_launch->\(6, 6\)=True", "R-LAU-05: a bot that ends its turns beside the launcher can be picked up every round")
+    c.has(r"^LQ r=33 B builder\(12,3\) moved NORTH to \(9,5\) cheb_to_L=1$", "B steps onto (9,5) (diagonal neighbour) in r33")
+    c.text(r"^LQ r=33 B builder\(12,3\) moved NORTH to \(9,5\)[^\n]*\n(?:LQ r=33 [^\n]*\n)*LQ r=33 A launcher sees B bot on \(9,5\) cheb=1 can_launch->\(6, 6\)=True can_launch->M\(8, 9\)=True\nLQ r=33 A launcher launch\(\(9,5\) -> M\(8, 9\)\) -> ok None",
+           "R-LAU-05: diagonal pickup and throw in the round B walked in (B acts first: spawned earlier, doc:870)")
+    ev = [e for e in c.g.events() if e[1] in ("damage", "remove") and e[0] == 33]
+    c.ok([(e[1], e[3], e[4], e[5], e[6]) + ((e[7],) if e[1] == "damage" else ()) for e in ev] ==
+         [("remove", "A", "mine", 8, 9), ("damage", "B", "builder_bot", 8, 9, -40), ("remove", "B", "builder_bot", 8, 9)],
+         "R-MIN-06: thrown onto the launcher team's mine: mine removed, our builder -40 and removed (got %r)" % ev)
+    c.res(b_units=0)
+
+
+def c_lq_fresh(c):
+    """P46 (LQ_PART=fresh): a launcher built in round r first runs in round r+1; an older bot beside it steps off first."""
+    _lq_common(c)
+    c.has(r"^LQ r=10 A builder\(3,3\) built launcher id \d+ at \(8, 6\), B builder on \(9,6\)$", "launcher built r10 beside B's builder")
+    c.has(r"^LQ r=10 B builder\(12,3\) first sees an A launcher on \(8, 6\) next to me on \(9,6\): stays this round$", "B stays beside it in r10")
+    c.hasnot(r"^LQ r=10 A launcher ", "R-LAU-06: the new launcher does not run in the round it is built")
+    c.has(r"^LQ r=11 A launcher first run r11 cooldown=0 can_act=True$", "R-LAU-06: first run the next round, cooldown 0")
+    c.text(r"^LQ r=11 B builder\(12,3\) step off EAST -> ok None; pos=\(10,6\) cheb_to_L=2[^\n]*\nLQ r=11 A launcher first run",
+           "R-LAU-06: in r11 the older bot moves before the launcher's first turn")
+    c.has(r"^LQ r=11 A launcher sees B bot on \(10,6\) cheb=2 can_launch->\(6, 6\)=False$", "R-LAU-06: after the step-off the launcher cannot pick it up")
+    c.hasnot(r"^LQ r=\d+ A launcher launch", "no throw in the game")
+    c.ok(not [e for e in c.g.events() if e[1] == "damage"], "no damage event in the game")
+    c.res(b_units=1)
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:
