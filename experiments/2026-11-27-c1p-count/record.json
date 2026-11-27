@@ -1,0 +1,19 @@
+{
+ "date": "2026-11-27",
+ "purpose": "docs/selection-argument-12.md section 15 (C1', before results): raider selection, target order, measurement, C2', bands",
+ "material": "experiments/2026-11-27-arg12-material (v28 = PKG3, 70 server games; C1 pairs 59, C2 pairs 38)",
+ "scratch": "/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/arg12mat",
+ "commands": [
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/select.py > experiments/2026-11-27-c1p-count/select_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-count/select_sum.py > experiments/2026-11-27-c1p-count/select_sum_log.txt",
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/ledger.py > experiments/2026-11-27-c1p-count/ledger_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-count/ledger_sum.py > experiments/2026-11-27-c1p-count/ledger_sum_log.txt",
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/fidfix.py > experiments/2026-11-27-c1p-count/fidfix_log.txt",
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/ringcut.py > experiments/2026-11-27-c1p-count/ringcut_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-count/predict.py > experiments/2026-11-27-c1p-count/predict_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-count/bands.py > experiments/2026-11-27-c1p-count/bands_log.txt"
+ ],
+ "failed_commands": 0,
+ "holdout": "every decoded replay passed graphfeat.refuse_holdout on both team ids; no scoring or verdict map in the sample",
+ "verdict_of_v28_changed": false
+}
