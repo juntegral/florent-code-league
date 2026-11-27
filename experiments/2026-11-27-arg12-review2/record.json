@@ -1,0 +1,11 @@
+{
+ "experiment": "2026-11-27-arg12-review2",
+ "stage": "second independent review of docs/selection-argument-12.md section 12 (b45dfcd), before results",
+ "commands": [
+  "sh experiments/2026-11-27-arg12-review2/rerun.sh <replay dir of the count sample P> > experiments/2026-11-27-arg12-review2/rerun_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-review2/sens.py > experiments/2026-11-27-arg12-review2/sens_log.txt"
+ ],
+ "failed_commands": 0,
+ "filters": "costfix.py calls refuse_holdout with both team ids before each decode; sealed / verdict maps refused by name; match_info never opened",
+ "bot_changes": 0, "server_calls": 0, "downloads": 0
+}
