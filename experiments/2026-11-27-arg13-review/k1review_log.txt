@@ -1,0 +1,77 @@
+$ FLORENT_SCRATCH=... python3 -I experiments/2026-11-27-arg13-review/k1review.py > experiments/2026-11-27-arg13-review/k1review_log.txt
+
+games 70, non-oresund 60
+
+## 1. Blocked first cuts <= r150 (pre2, d = 2 live contact) by lay delay L
+
+L = 0: blocked 47 / 89 first spike cuts
+L = 5: blocked 40 / 89 first spike cuts
+L = 8: blocked 36 / 89 first spike cuts
+
+## 2. Cost-rule mirrors (per game, benefit 2.5 x saved rounds to r300 of blocked first cuts <= r150; pass = benefit >= cost)
+
+| scope | mines laid <= | L | D (re-cut) | games with a block | cost misses | share | rule (<= half) |
+|---|---|---|---|---|---|---|---|
+| ALL | r300 | 0 | never | 31 | 9 | 29% | pass |
+| ALL | r300 | 0 | 40 | 31 | 14 | 45% | pass |
+| ALL | r300 | 0 | 20 | 31 | 20 | 65% | FAIL |
+| ALL | r300 | 0 | 10 | 31 | 31 | 100% | FAIL |
+| ALL | r300 | 8 | never | 24 | 8 | 33% | pass |
+| ALL | r300 | 8 | 40 | 24 | 13 | 54% | FAIL |
+| ALL | r300 | 8 | 20 | 24 | 17 | 71% | FAIL |
+| ALL | r300 | 8 | 10 | 24 | 24 | 100% | FAIL |
+| ALL | r150 | 0 | never | 31 | 9 | 29% | pass |
+| ALL | r150 | 0 | 40 | 31 | 13 | 42% | pass |
+| ALL | r150 | 0 | 20 | 31 | 20 | 65% | FAIL |
+| ALL | r150 | 0 | 10 | 31 | 30 | 97% | FAIL |
+| ALL | r150 | 8 | never | 24 | 8 | 33% | pass |
+| ALL | r150 | 8 | 40 | 24 | 12 | 50% | pass |
+| ALL | r150 | 8 | 20 | 24 | 17 | 71% | FAIL |
+| ALL | r150 | 8 | 10 | 24 | 23 | 96% | FAIL |
+| FIRST | r300 | 0 | never | 31 | 11 | 35% | pass |
+| FIRST | r300 | 0 | 40 | 31 | 15 | 48% | pass |
+| FIRST | r300 | 0 | 20 | 31 | 20 | 65% | FAIL |
+| FIRST | r300 | 0 | 10 | 31 | 31 | 100% | FAIL |
+| FIRST | r300 | 8 | never | 24 | 8 | 33% | pass |
+| FIRST | r300 | 8 | 40 | 24 | 13 | 54% | FAIL |
+| FIRST | r300 | 8 | 20 | 24 | 17 | 71% | FAIL |
+| FIRST | r300 | 8 | 10 | 24 | 24 | 100% | FAIL |
+| FIRST | r150 | 0 | never | 31 | 11 | 35% | pass |
+| FIRST | r150 | 0 | 40 | 31 | 14 | 45% | pass |
+| FIRST | r150 | 0 | 20 | 31 | 20 | 65% | FAIL |
+| FIRST | r150 | 0 | 10 | 31 | 30 | 97% | FAIL |
+| FIRST | r150 | 8 | never | 24 | 8 | 33% | pass |
+| FIRST | r150 | 8 | 40 | 24 | 12 | 50% | pass |
+| FIRST | r150 | 8 | 20 | 24 | 17 | 71% | FAIL |
+| FIRST | r150 | 8 | 10 | 24 | 23 | 96% | FAIL |
+
+## 2b. Horizon = the harvester's end in the base (no cap; the mechanism's own horizon), cuts <= r150, mines <= r150, FIRST and ALL
+
+| scope | L | D | games with a block | cost misses | share | rule |
+|---|---|---|---|---|---|---|
+| ALL | 0 | never | 31 | 9 | 29% | pass |
+| ALL | 0 | 40 | 31 | 13 | 42% | pass |
+| ALL | 0 | 20 | 31 | 21 | 68% | FAIL |
+| ALL | 0 | 10 | 31 | 31 | 100% | FAIL |
+| ALL | 8 | never | 24 | 8 | 33% | pass |
+| ALL | 8 | 40 | 24 | 12 | 50% | pass |
+| ALL | 8 | 20 | 24 | 18 | 75% | FAIL |
+| ALL | 8 | 10 | 24 | 24 | 100% | FAIL |
+| FIRST | 0 | never | 31 | 11 | 35% | pass |
+| FIRST | 0 | 40 | 31 | 14 | 45% | pass |
+| FIRST | 0 | 20 | 31 | 21 | 68% | FAIL |
+| FIRST | 0 | 10 | 31 | 31 | 100% | FAIL |
+| FIRST | 8 | never | 24 | 8 | 33% | pass |
+| FIRST | 8 | 40 | 24 | 12 | 50% | pass |
+| FIRST | 8 | 20 | 24 | 18 | 75% | FAIL |
+| FIRST | 8 | 10 | 24 | 24 | 100% | FAIL |
+
+## 3. Blocked spikes (pre2, L = 0): could the react puppet retry beside, and was another enemy spike already beside
+
+| | EMPEROR | Pantheon | Torsko | Cookie | Erebus | all |
+|---|---|---|---|---|---|---|
+| blocked cutting spikes | 11 | 6 | 7 | 6 | 7 | 37 |
+|   placer track found | 11 | 6 | 7 | 6 | 7 | 37 |
+|   puppet retry tile reaching a recorded target | 5 | 2 | 0 | 4 | 3 | 14 |
+|   retry tile touching the same live path | 3 | 2 | 0 | 1 | 2 | 8 |
+|   another enemy spike beside at rp-1 | 0 | 0 | 1 | 0 | 0 | 1 |
