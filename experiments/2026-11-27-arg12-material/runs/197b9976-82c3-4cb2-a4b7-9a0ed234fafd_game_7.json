@@ -1,0 +1,86 @@
+{
+ "gid": "197b9976-82c3-4cb2-a4b7-9a0ed234fafd_game_7",
+ "team": "Torsko",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1081165594,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 217
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 217
+    }
+   ],
+   "rounds": [
+    217,
+    217
+   ],
+   "cpu": {
+    "turns": 2306,
+    "p50": 30,
+    "p99": 604,
+    "max": 1038,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   217,
+   217
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 4,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 4,
+   "react_from": 3,
+   "arm_react": "react_pkg3log_3",
+   "cf_react": "react_noc1log_3",
+   "r_part": 4,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 217
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 171
+    }
+   },
+   "rounds": {
+    "arm": 217,
+    "cf": 171
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}
