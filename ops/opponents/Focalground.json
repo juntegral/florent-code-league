@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T00:25:37Z",
+ "last_updated": "2026-11-27T12:25:00Z",
  "team_id": "00191498-aa36-4f5a-aafb-e432e57607e8",
  "team_name": "Focalground",
  "versions": {
@@ -1558,8 +1558,10 @@
     "2d72dc77-c73e-43e8-a916-a3a04cff9e02",
     "301b277e-6f46-4e92-8b9a-883fa2ea4c26",
     "30d6e7a2-32c4-4d2d-80df-44ea40a697d4",
+    "33f7c17f-1237-429f-a3e9-106000a648da",
     "4f7ea0e6-ee0f-42d5-8f0a-07694da02251",
     "4f87683e-0640-4472-9bd5-293b8d82b49e",
+    "57fc71bb-5f47-4a77-81c3-821ab81f51c0",
     "594e1f6e-7c26-468a-99c2-7c01a6a094dd",
     "5a869f77-2d42-4e0d-b065-a78973a867d6",
     "6cf316c1-b588-46db-acf9-c5859f50df9c",
@@ -1738,6 +1740,18 @@
       "score_us": 3,
       "we_won": false
      },
+     "33f7c17f-1237-429f-a3e9-106000a648da": {
+      "completed_at": "2026-11-27T10:00:53.993Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "hallands",
+       "tjorn"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "4f7ea0e6-ee0f-42d5-8f0a-07694da02251": {
       "completed_at": "2026-11-23T10:01:46.990Z",
       "kind": "ladder",
@@ -1764,6 +1778,20 @@
       "score_opp": 2,
       "score_us": 5,
       "we_won": true
+     },
+     "57fc71bb-5f47-4a77-81c3-821ab81f51c0": {
+      "completed_at": "2026-11-27T12:02:11.427Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "lofoten",
+       "hallands",
+       "tjorn"
+      ],
+      "our_version": 20,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
      },
      "594e1f6e-7c26-468a-99c2-7c01a6a094dd": {
       "completed_at": "2026-11-24T04:21:36.091Z",
@@ -1972,9 +2000,9 @@
       "we_won": false
      }
     },
-    "n_matches": 19,
-    "we_lost": 11,
-    "we_won": 8
+    "n_matches": 21,
+    "we_lost": 12,
+    "we_won": 9
    }
   }
  }

@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T00:25:37Z",
+ "last_updated": "2026-11-27T12:25:00Z",
  "team_id": "ea0d33c8-ca2b-497a-9be0-1837379eab1e",
  "team_name": "Coreflood",
  "versions": {
@@ -5763,10 +5763,12 @@
    },
    "match_ids": [
     "2042218c-f3ca-4dab-b933-cc10dc0b26d3",
+    "4a11bab2-359c-4329-b128-6507c8d0e121",
     "4ac726ca-d6d3-46e7-ba6c-c3314f3018c8",
     "6201e15c-6e30-4838-b05d-df5651c8deab",
     "6421b0c6-dc34-483d-a8db-c645b537a97f",
     "9e09873b-baea-45e8-8263-4ddbbaead1dc",
+    "a823f2af-da5b-4dd8-ba17-8805e6f00d1f",
     "b695aafa-3694-4f82-9fb2-2640beb2a8be",
     "c3f3915b-145f-4d73-8bd0-9dfecaeba3a8",
     "fea5c9fe-8309-4993-8b9d-73057854404e"
@@ -5917,6 +5919,23 @@
       "score_us": 1,
       "we_won": false
      },
+     "4a11bab2-359c-4329-b128-6507c8d0e121": {
+      "completed_at": "2026-11-27T06:22:58.401Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "oresund",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     },
      "4ac726ca-d6d3-46e7-ba6c-c3314f3018c8": {
       "completed_at": "2026-11-25T05:18:51.397Z",
       "kind": "ladder",
@@ -5983,6 +6002,22 @@
       "score_us": 0,
       "we_won": false
      },
+     "a823f2af-da5b-4dd8-ba17-8805e6f00d1f": {
+      "completed_at": "2026-11-27T07:18:29.014Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "tjorn",
+       "aland",
+       "fano",
+       "heimaey",
+       "senja",
+       "oresund"
+      ],
+      "our_version": 20,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
      "b695aafa-3694-4f82-9fb2-2640beb2a8be": {
       "completed_at": "2026-11-27T00:20:15.760Z",
       "kind": "ladder",
@@ -6030,8 +6065,8 @@
       "we_won": false
      }
     },
-    "n_matches": 8,
-    "we_lost": 8,
+    "n_matches": 10,
+    "we_lost": 10,
     "we_won": 0
    }
   }
