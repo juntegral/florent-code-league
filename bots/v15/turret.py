@@ -75,6 +75,11 @@ def gun_blocked_log(ct, t):
                 print("DL pkg2 gun_blocked r%d t u%d %d,%d mine=%d,%d enemy=%d,%d kind=%s" % (
                     ct.get_current_round(), ct.get_id(), p.x, p.y, t.x, t.y, x, y, ct.get_entity_type(o).value),
                     file=sys.stderr)
+                # package 4 (argument 13 12.8 (나3), 12.10 9): the same fact under the K1 name (with chain.ring off every
+                # mine of mine is a K1 cover mine)
+                print("DL pkg4 gun_blocked r%d t u%d %d,%d t=%d,%d mine=%d,%d kind=%s" % (
+                    ct.get_current_round(), ct.get_id(), t.x, t.y, x, y, t.x, t.y, ct.get_entity_type(o).value),
+                    file=sys.stderr)
             return
     except Exception:
         return

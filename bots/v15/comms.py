@@ -256,3 +256,32 @@ def pack_ring_owner(num, valid):
 
 def unpack_ring_owner(v):
     return (v >> 27) & 7, (v >> 26) & 1
+
+
+# package 4 (docs/selection-argument-13.md 12.10 3): the kind of the home alert carried this round, in the free bits 8-11 of
+# the S_NEWNUM slot (bits 0-5 the new worker number, 6-7 written 0 at a spawn, 21-25 the raid word, 26-29 chain.ring's
+# owner): bit 8 = the carried alert is a K1 cover tile (ring.cover), bit 9 = a K2 relink tile (line.relink), bits 10-11 the
+# relink direction (0 N, 1 E, 2 S, 3 W). The alert tile and its named worker stay where they were (S_SQUAD bits 19-31, S_HEAD
+# bits 27-31); these bits only say what the tile is for. The core writes them from its first K alert on
+# (HomeState.k_ever); before that the slot is the base's.
+KA_NONE = 0
+KA_COVER = 1
+KA_RELINK = 2
+
+
+def pack_kalert(kind, d):
+    """kind KA_NONE / KA_COVER / KA_RELINK, d the relink direction 0..3 (N, E, S, W)."""
+    if kind == KA_COVER:
+        return 1 << 8
+    if kind == KA_RELINK:
+        return ((1 << 9) | ((d & 3) << 10)) & M32
+    return 0
+
+
+def unpack_kalert(v):
+    """(kind, direction) from the S_NEWNUM word."""
+    if (v >> 8) & 1:
+        return KA_COVER, 0
+    if (v >> 9) & 1:
+        return KA_RELINK, (v >> 10) & 3
+    return KA_NONE, 0

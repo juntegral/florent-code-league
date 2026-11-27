@@ -79,3 +79,19 @@ def p3(cfg, ct, unit, what, xy, rest=""):
                                                   rest), file=sys.stderr)
     except Exception:
         pass
+
+
+def p4(cfg, ct, unit, what, xy, rest=""):
+    """Package 4 (docs/selection-argument-13.md 12.10 9, 14.2): with debug.log on, one stderr line
+        DL pkg4 <what> r<round> <unit> u<id> <x>,<y> <rest>
+    the form of p3. The counting copies (c_log_pkg4*) read it; nothing reads it for a decision and it never raises."""
+    try:
+        if not cfg["debug"]["log"]:
+            return
+        if xy is None:
+            p = ct.get_position()
+            xy = (p.x, p.y)
+        print("DL pkg4 %s r%d %s u%d %d,%d %s" % (what, ct.get_current_round(), _who(ct, unit), ct.get_id(), xy[0], xy[1],
+                                                  rest), file=sys.stderr)
+    except Exception:
+        pass

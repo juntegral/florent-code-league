@@ -14,7 +14,7 @@ import dec_line
 import lau
 import world_home
 import world_threat
-from run_dlog import dl, p3
+from run_dlog import dl, p3, p4
 import mines
 import spikes
 from dec_strike import Squad
@@ -138,6 +138,15 @@ class Builder:
         self.r3_nid = None        # S_NEWID last read (a new worker takes a number: that number's claims are void)
         self.r3_evq = []          # debug.log: `DL commit relay ...` lines of this turn (dec_line._ev)
         self.mem.r3 = self.lp.relay is not False
+        # package 4 (docs/selection-argument-13.md 12.10 3, 6-8): the kind of the alert the core carried this round (S_NEWNUM
+        # bits 8-11, read_comms; KA_NONE with both switches off), the relink tiles I heard (no duel spot), the last `wait`
+        # line said, the reason of my last release; mem.k2: MapMem keeps harv_gone (G1)
+        self.k_kind = comms.KA_NONE
+        self.k_dir = 0
+        self.relink_heard = set()
+        self.k_wait_last = None
+        self.ld_why = ""
+        self.mem.k2 = bool(self.lp.relink)
         # claim.*, chain.*, volt.first: dec_claim (its settings, the contested ore)
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
@@ -300,6 +309,9 @@ class Builder:
                 self.raid_t = None
                 self.raid_done = False
                 self.raid_g = None
+        if self.lp.kon:
+            # package 4 (12.10 3): the kind of the home alert the core carries this round (the alert read with head_raw / sq_raw)
+            self.k_kind, self.k_dir = comms.unpack_kalert(ct.read_store(comms.S_NEWNUM))
         if self.raid_off_on:
             # raid.off (C1-5): the core names me the raider (the promise slot opens in commit_step, spikes.raid_commit)
             on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
@@ -955,6 +967,8 @@ class Builder:
             ct.destroy(P)
             mem.clear_building(tile)
             dec_claim.p2_dl(self, ct, "mine_yield", (P.x, P.y), "job=%s ore=%d,%d" % (job[0], t["x"], t["y"]))
+            if self.lp.cover:
+                p4(self.cfg, ct, self, "cover yield", (P.x, P.y), "why=task job=%s ore=%d,%d" % (job[0], t["x"], t["y"]))
         if job[0] == "c":
             ok = ct.can_build_conveyor(P, DIRS[job[2]])
         elif job[0] == "b":
@@ -1657,6 +1671,8 @@ class Builder:
             spikes.raid_commit(self, ct, r, st)     # raid.off (C1-5): the raider's slot opens, pauses and closes here only
         if self.pass_on:
             spikes.pass_commit(self, ct, r, st)     # raid.pass (C2-3): the skip / enter / none counting lines
+        if self.lp.kon and self.logon:
+            dec_line.k_wait(self, ct, r, st)       # package 4 (12.10 6): `DL pkg4 cover|relink wait` (debug.log only)
         if self.logon and st in ("ld", "hold", "defend", "emergency"):
             # package 3, argument 12 13.1 (C1's harm filter (나2)): every builder's home-answer turns, in every log copy
             p3(self.cfg, ct, self, "turn", None, "br=%s u=%s" % (st, "?" if self.num is None else self.num))

@@ -22,6 +22,9 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
                  the way) + nav.launcher (C3, launcher-adjacent avoidance); main_pkg3.py (upload entry, + MARK). PKG3_BASE =
                  BASE26 (the bundle off), PKG3_NOC1 / NOC2 / NOC3 = one part off: the per-part counterfactuals; c_log_pkg3*.py
                  (+ LOG) are the local counting copies
+  PKG4           package 4 "코어 입구 지킴" (argument 13 3, 12.10, 13, 14): PKG4_BASE (= BASE26) + ring.cover "mine_any" (K1) +
+                 line.relink "core" (K2); main_pkg4.py (+ MARK). PKG4_NOK1 / NOK2 = one part off, PKG4_K1B26 = BASE26 + K1,
+                 PKG4_ON3 = PKG3 + K1 + K2 (main_pkg4on3.py); c_log_pkg4*.py, c_log_base26.py (+ LOG) the counting copies
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
@@ -75,6 +78,19 @@ PKG3 = dict(BASE26, **{"raid.off": True, "raid.pass": True, "nav.launcher": True
 PKG3_NOC1 = dict(PKG3, **{"raid.off": False})                                           # C1 off (C2 + C3)
 PKG3_NOC2 = dict(PKG3, **{"raid.pass": False})                                          # C2 off (C1 + C3)
 PKG3_NOC3 = dict(PKG3, **{"nav.launcher": False})                                       # C3 off (C1 + C2)
+# package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
+# (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)
+# + K2 line.relink "core" (the core names a conveyor lost beside an enemy spike for re-laying once the spike is gone and the
+# line upstream stands), on the base of the live version at the build (12.10 0: v20 = BASE26; PKG3 is not live).
+# PKG4_K1B26 = BASE26 + K1: the (ㄱ) arm on the v20 records (12.1, 12.10 0). PKG4_ON3 = PKG3 + K1 + K2 (the bundle on PKG3, if
+# PKG3 is put in first: argument 13 9, 12.10 0). main_pkg4.py / main_pkg4on3.py (+ MARK) are the upload entries;
+# c_log_pkg4*.py, c_log_base26.py (+ LOG) the local counting copies
+PKG4_BASE = BASE26                                                                      # the bundle off
+PKG4 = dict(PKG4_BASE, **{"ring.cover": "mine_any", "line.relink": "core"})              # K1 + K2
+PKG4_NOK1 = dict(PKG4, **{"ring.cover": False})                                         # K1 off (K2 alone)
+PKG4_NOK2 = dict(PKG4, **{"line.relink": False})                                        # K2 off (K1 alone)
+PKG4_K1B26 = dict(BASE26, **{"ring.cover": "mine_any"})                                 # K1 on v20 (12.1 (ㄱ) arm)
+PKG4_ON3 = dict(PKG3, **{"ring.cover": "mine_any", "line.relink": "core"})              # PKG3 + K1 + K2
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

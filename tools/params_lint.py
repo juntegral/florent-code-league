@@ -5,7 +5,7 @@
   python3 -I tools/params_lint.py [BOT_DIR] [--json OUT] [--owners MOD,MOD...]
       (default bots/v15). Exit 0, unless the files do not parse, or --owners names modules and a setting one of them
       owns is read by any other module (exit 1: the owner-rule check of the modules moved so far, v15 step 3), or a
-      value rule (NEVER_BOTH: raid.dry and raid.off) is broken by a set of entries.py / posture.py or an entry file's
+      value rule (NEVER_BOTH: raid.dry and raid.off; REQUIRES: ring.cover / line.relink need home.sense) is broken by a set of entries.py / posture.py or an entry file's
       as_cfg(...) (exit 1).
 
 Static (ast), nothing of the bot is imported or run. What counts as a read of setting "<section>.<key>":
@@ -222,6 +222,9 @@ def scan(path, sections, consts, flat, acc):
 # Value rules (docs/selection-argument-12.md 12.10 item 1): pairs of settings that no entry may turn on together. Checked on
 # every set of entries.py / posture.py and on every as_cfg(...) of an entry file (main*, c_*), statically.
 NEVER_BOTH = (("raid.dry", "raid.off"),)
+# docs/selection-argument-13.md 12.10 2: a setting that needs another one on (HomeState is off without home.sense, so K1 and K2
+# would never act: world_home.py:90)
+REQUIRES = (("ring.cover", "home.sense"), ("line.relink", "home.sense"))
 
 
 def _eval_sets(paths):
@@ -282,6 +285,9 @@ def value_rules(bot, defaults):
         for a, b in NEVER_BOTH:
             if flat.get(a, defaults.get(a)) and flat.get(b, defaults.get(b)):
                 bad.append("%s: %s and %s both on" % (what, a, b))
+        for a, b in REQUIRES:
+            if flat.get(a, defaults.get(a)) and not flat.get(b, defaults.get(b)):
+                bad.append("%s: %s on without %s" % (what, a, b))
     return bad, len(combos)
 
 
@@ -363,8 +369,8 @@ def main(argv):
         for o in missing:
             print("  FAIL no module file %s.py" % o)
     vbad, ncombo = value_rules(bot, _defaults(os.path.join(bot, "params.py")))
-    print("value rules (%s never both on) over %d sets and entry calls: %d violation(s)" % (
-        "; ".join("+".join(p) for p in NEVER_BOTH), ncombo, len(vbad)))
+    print("value rules (%s never both on; %s) over %d sets and entry calls: %d violation(s)" % (
+        "; ".join("+".join(p) for p in NEVER_BOTH), "; ".join("%s needs %s" % p for p in REQUIRES), ncombo, len(vbad)))
     for v in vbad:
         print("  FAIL " + v)
     if js:

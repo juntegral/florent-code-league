@@ -57,8 +57,8 @@ CFG_LAYOUT = (
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
-    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay")),
-    ("ring", ("hold", "hold2", "corners")),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink")),
+    ("ring", ("hold", "hold2", "corners", "cover")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
@@ -181,6 +181,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("nav.launcher", "forced"): (213, 120, 77),
     ("nav.launcher", "stepoff"): (213, 160, 77),
     ("nav.launcher", "stand_drop"): (213, 200, 77),
+    ("ring.cover", "mine"): (214, 40, 77),
+    ("ring.cover", "alert"): (214, 80, 77),
+    ("line.relink", "build"): (215, 40, 77),
+    ("line.relink", "alert"): (215, 80, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -529,6 +533,21 @@ _p("ring.hold2", False, SWITCH)
 #   왜: docs/selection-argument-4.md 5.3 (with the trigger of argument 5 5.4). 출처: docs/selection-argument-5.md 5.4, 7
 #   (an add-on, not uploaded). 상태: switch (off).
 _p("ring.corners", False, SWITCH)
+# ring.cover — K1 "입구 고리 덮개" (package 4 "코어 입구 지킴", docs/selection-argument-13.md 3.1, 12.3, 12.10, 13, 14):
+#   the core names, one tile at a time (CoreLine.cov_cur, the heaviest first), an empty tile at Chebyshev 2 of its 2x2 block
+#   that touches (8 neighbours) a line tile of mine delivering titanium now (world_home.HomeState: an entrance conveyor that
+#   held a titanium stack in the last FLOW_WINDOW rounds, or an entrance harvester on titanium, and the line tiles that
+#   feed it, traced up from it in the core's vision), with no enemy spike among its 8 neighbours (I8 H2) and not a tile the
+#   core keeps for K2 (relink_lost); the nearest home builder (any, a builder with a task too: its task waits) answers on
+#   the alert branch: stands orthogonally beside it and lays my mine, when after the mine the stock still pays a harvester
+#   at the scale the mine raises (R-SCALE-01). An enemy builder cannot build on my mine tile (R-MIN-07); ending a turn on
+#   it costs it 40 HP (R-MIN-08); my builders walk it (R-MIN-05), my builds there destroy it first (R-MIN-09). The core
+#   names a tile again whenever it is empty again (no timer).
+#   Values: False | "mine_any" (§13, §14.3: the only form; the "mine" form, idle workers only, is not built).
+#   왜: the d = 2 band is the nearest band an enemy spike may take (R-SPK-02) and the smallest cut set of every titanium
+#   line at the core (I8 H3, I6 5절 요새화, 1단계 가설); 47/89 first spike cuts <= r150 were at d = 2 beside a live line.
+#   출처: docs/selection-argument-13.md 3.1, 12.3 (라), 12.10, 13, 14.3. 상태: switch (off in BASE26; "mine_any" in PKG4).
+_p("ring.cover", False, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
@@ -587,6 +606,18 @@ _p("ring.corners", False, SWITCH)
 #   상태: switch (False in the base; "shadow" in entries.RELAY_SHADOW; True in entries.RELAY20, main_ship3d_relay20.py;
 #   "act" in entries.PKG1).
 _p("line.relay", False, SWITCH)
+# line.relink — K2 "잃은 입구 칸 하나 다시 잇기" (package 4, docs/selection-argument-13.md 3.2, 12.5, 12.10): a conveyor of
+#   mine the core saw lost beside an enemy spike (world_home.HomeState.relink_lost, its direction and the line tiles that fed
+#   it) is named by the core for re-laying once this round's sensing shows it empty, no enemy spike among its 8 neighbours
+#   (espikes_all), in its vision, a conveyor paid for, and a feeder still standing (or a feeder that is itself such a lost
+#   tile with a standing feeder up its line); the answering builder lays the conveyor in the lost direction (dec_line.rebuild)
+#   unless its own map saw the line's harvester die (G1, `noharv`). The base never names these tiles: a spike-touched tile
+#   is no heal alert (make_alerts: "a spike-touched tile dies before an answer arrives") and the rebuild needs the
+#   answering builder's memory of the tile (ld["was"]).
+#   Values: False | "core".
+#   왜: I6 H11 (다시 잇는 때 = 위협이 떠남 + 생산자가 삶, 1단계 가설); 36 empty cases with a live upstream in 60 games.
+#   출처: docs/selection-argument-13.md 3.2, 12.5, 12.10. 상태: switch (off in BASE26; "core" in PKG4).
+_p("line.relink", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally
@@ -971,7 +1002,8 @@ _G[0] = None
 # The v14 duel switch names (line.duel, line.duel2, line.duel3) and the key line.duel.in_vision are gone (the cleanup of
 # 2026-11-26: in_vision is plain clocked code; the alias layer that laid the v14 names on the duel keys went with it). The
 # duel keys that remain take these values:
-VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False)}
+VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
+          "ring.cover": (False, "mine_any"), "line.relink": (False, "core")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
@@ -987,6 +1019,11 @@ def as_cfg(*sets):
     for k, vals in VALUES.items():
         if flat[k] not in vals:
             raise ValueError(k)
+    for k in ("ring.cover", "line.relink"):
+        if flat[k] is True or (flat[k] is not False and not isinstance(flat[k], str)):
+            raise ValueError(k)                        # a str value or False only (1 == True would pass the tuple test)
+    if (flat["ring.cover"] or flat["line.relink"]) and not flat["home.sense"]:
+        raise ValueError("ring.cover / line.relink need home.sense")   # HomeState is off without it (world_home.py:90)
     if flat["raid.dry"] and flat["raid.off"]:
         raise ValueError("raid.dry and raid.off")      # two raid triggers on one raider slot (argument 12 12.10 item 1)
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}

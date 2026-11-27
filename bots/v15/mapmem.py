@@ -77,6 +77,11 @@ class MapMem:
         # launcher tiles seen in a rebuild (lau_known) and those new in the last one (lau_new, for the `lau known` line),
         # and the last walk's launcher verdict (lau_last: None or (kind, tile), nav.walk_bfs)
         self.echain_ver = 0
+        # package 4 (docs/selection-argument-13.md 12.5 G1, 12.10 8): with k2 (line.relink, set by the builder) the tiles where
+        # I saw my harvester go (harv_gone; a harvester of mine standing there again takes the tile out). Nothing of the
+        # base reads it
+        self.k2 = False
+        self.harv_gone = set()
         self.lau_on = False
         self.lau_adj = set()
         self.lau_of = {}
@@ -179,7 +184,8 @@ class MapMem:
     def own_mine(self, i):
         """A mine of my team stands on tile i (argument 11 12.3, R-MIN-05: my builders walk and stand on it; a build of mine
         there destroys it first, R-MIN-09). An enemy mine is never sensed (doc:1278), so a mine on my map is mine; the team
-        test keeps that explicit. Only chain.ring "mine" lays mines, so with it off no tile answers True."""
+        test keeps that explicit. chain.ring "mine" (M1) and ring.cover (K1, package 4) lay mines; with both off no tile
+        answers True."""
         return self.bkind[i] == K_MINE and self.bteam[i] == 1
 
     def set_building(self, i, b, kind, team, d):
@@ -195,6 +201,7 @@ class MapMem:
             self.conv.discard(i)
         if kind == K_HARV and team == 1:
             self.harv.add(i)
+            self.harv_gone.discard(i)
         else:
             self.harv.discard(i)
         if kind == K_HARV and team == 2:
@@ -292,6 +299,8 @@ class MapMem:
         for i in vis:
             b = bid[i]
             if b != 0 and b not in idset and bkind[i] != K_CORE:
+                if self.k2 and bkind[i] == K_HARV and self.bteam[i] == 1:
+                    self.harv_gone.add(i)         # package 4 G1: I saw my harvester go
                 if b > 0:
                     self.lost.append((bkind[i], self.bteam[i], i))
                     if sp3 is not None and bkind[i] == K_CONV and self.bteam[i] == 1:

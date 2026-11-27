@@ -830,13 +830,16 @@ class CoreUnit:
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         rb = dec_claim.core_ring_bits(self)
         ro = self.raid_off and self.raid_ever       # raid.off (C1-3): the raid word from the first name on (base before)
-        if self.raid_cfg or rb or ro:
+        ke = self.hs.k_ever                         # package 4 (argument 13 12.10 0, 3): the K kind bits from the first K alert
+        if self.raid_cfg or rb or ro or ke:
             v = self.newnum | rb
             if self.raid_cfg:
                 duel = 1 if any(k in ("duel", "duel3", "corner") for xy, k, n in self.hs.alerts) else 0
                 v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, duel)
             elif ro:
                 v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, 0)
+            if ke:
+                v |= self.hs.kind_bits()
             ct.write_store(comms.S_NEWNUM, v)
 
     def volt_retry(self, ct, r):

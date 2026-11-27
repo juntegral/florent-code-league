@@ -28,7 +28,10 @@ anything else), so its ledger sees them as the v14 HomeState.remote_report did."
 from fcode import Direction, EntityType, Environment, Position, ResourceType
 
 import comms
-from mapmem import K_CONV, K_CORE
+from mapmem import DIDX, DIRS, K_CONV, K_CORE
+
+DIRS4 = DIRS                     # N, E, S, W (mapmem order; comms.pack_kalert's direction numbers)
+DXY = ((0, -1), (1, 0), (0, 1), (-1, 0))
 
 from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, LINEK, STACK  # noqa: F401 (params.py world_rules)
 
@@ -129,6 +132,22 @@ class HomeState:
         self.r = 0
         self.dbg = bool(cfg["debug"]["report"] or cfg["debug"]["log"])
         self.spike_loss = False      # raid.dry (argument 6, 5.1 item 1 (a)): a line tile of mine lost beside an enemy spike
+        # package 4 (docs/selection-argument-13.md 12.10 4): facts for K1 ring.cover and K2 line.relink. cov_on / rel_on are
+        # given by dec_line (CoreLine, the only reader of the switches); with both off nothing below is computed and
+        # update() is the base's.
+        self.cov_on = False
+        self.rel_on = False
+        self.k_ever = False          # a K alert was carried once: S_NEWNUM carries the kind bits from then on (core_unit)
+        self.ring2 = None            # the tiles at Chebyshev 2 of the 2x2 block, in the map, not wall / void (first update)
+        self.ent_ti = {}             # entrance tile -> last round a titanium stack stood on its conveyor into the core
+        self.deliv = set()           # this round: my line tiles that deliver titanium (traced up from the delivering entrances)
+        self.cover_targets = {}      # this round: cover tile (x, y) -> weight (delivering line tiles among its 8 neighbours)
+        self.cover_why = {}          # this round: ring2 tile -> why it is not a cover target although it touches deliv
+        self.cov_mines = set()       # ring2 tiles holding my mine this round (my mine is a building to me, R-MIN-11)
+        self.cov_clear = []          # this round: ring2 tiles whose mine of mine is gone and that are empty (DL `clear`)
+        self.relink_lost = {}        # (x, y) -> {"r", "d" (0 N .. 3 W), "feeders"}: conveyors lost beside an enemy spike
+        self.relink_ends = []        # this round: [((x, y), why, entry)] (done / occupied / gone), dec_line prints them
+        self.kinds = {}              # published by dec_line.make_alerts: K alert tile -> (comms kind, relink direction)
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -194,6 +213,10 @@ class HomeState:
         nti = nv = 0
         adj_ti = adj_v = 0       # my harvesters on entrance tiles feed the core directly (one output period: 2.5 a round)
         drops = {}
+        kon = self.cov_on or self.rel_on
+        occ = set()              # package 4: every tile a building I see stands on (2x2 cores: their anchor only)
+        my_mines = set()
+        ti_ent = []
         for b in ids:
             info = self.known.get(b)
             if info is None:
@@ -208,6 +231,10 @@ class HomeState:
                 self.known[b] = info
             seen.add(b)
             xy = (info["x"], info["y"])
+            if kon:
+                occ.add(xy)
+                if info["team"] == 1 and info["et"] == EntityType.MINE:
+                    my_mines.add(xy)
             if info["team"] == 1:
                 if info["et"] in LINE:
                     hp = ct.get_hp(b)
@@ -234,6 +261,8 @@ class HomeState:
                             res = None
                         if res == ResourceType.TITANIUM:
                             nti += 1
+                            if kon:
+                                ti_ent.append(xy)
                         elif res is not None:
                             nv += 1
             else:
@@ -252,6 +281,11 @@ class HomeState:
                     self.spike_loss = True
                 self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
                 self.stats["losses"] += 1
+                if self.rel_on and info["et"] == EntityType.CONVEYOR and info.get("dir") in DIDX and \
+                        any(cheb1(xy, s) for s in espikes_all):
+                    # K2 (12.10 4): a conveyor lost beside an enemy spike (not a splitter or a harvester: review 14; not a
+                    # builder's hit without a spike: heal / rebuild's path); self.mine_at is still last round's
+                    self.relink_lost[xy] = {"r": r, "d": DIDX[info["dir"]], "feeders": self._feeders(xy, self.mine_at)}
                 if xy in self.eset:
                     self.entr_lost = True
         self.prev_ids = seen
@@ -313,6 +347,17 @@ class HomeState:
         line_xy = set(mine_at)
         self.espikes = [s for s in espikes_all if any(cheb1(s, t) for t in line_xy) or any(cheb1(s, t) for t in self.ring)]
         self.espikes_all = espikes_all
+        if kon:
+            try:
+                self._k_update(ct, r, mine_at, enemy_at, espikes_all, occ, my_mines, ti_ent, adj_ti)
+            except Exception:
+                # never raises into the core's turn: no K fact this round (dec_line names no K alert then)
+                self.stats["k_errors"] = self.stats.get("k_errors", 0) + 1
+                self.deliv = set()
+                self.cover_targets = {}
+                self.cover_why = {}
+                self.relink_ends = []
+                self.cov_clear = []
         self.mine_at = mine_at
         self.enemy_at = enemy_at
         # class
@@ -326,6 +371,129 @@ class HomeState:
             self.stats["cut_rounds"] += 1
         elif self.cls == comms.HC_PRESSED:
             self.stats["pressed_rounds"] += 1
+
+    # ---- package 4 (docs/selection-argument-13.md 12.10 4)
+    def _feeders(self, xy, mine_at):
+        """The line tiles of mine that fed tile xy (in mine_at): a conveyor beside it facing it, a harvester or a splitter
+        orthogonally beside it."""
+        out = set()
+        for k in range(4):
+            u = (xy[0] - DXY[k][0], xy[1] - DXY[k][1])       # the neighbour on the side opposite to direction k
+            info = mine_at.get(u)
+            if info is None:
+                continue
+            et = info["et"]
+            if et == EntityType.CONVEYOR:
+                if info.get("dir") == DIRS4[k]:
+                    out.add(u)                              # u + direction k = xy: u faces xy
+            elif et == EntityType.HARVESTER or et == EntityType.SPLITTER:
+                out.add(u)
+        return out
+
+    def _k_update(self, ct, r, mine_at, enemy_at, espikes_all, occ, my_mines, ti_ent, adj_ti):
+        if self.ring2 is None:
+            ring2 = []
+            for dx in range(-2, 4):
+                for dy in range(-2, 4):
+                    if -1 <= dx <= 2 and -1 <= dy <= 2:
+                        continue
+                    x, y = self.cx + dx, self.cy + dy
+                    if not (0 <= x < self.W and 0 <= y < self.H):
+                        continue
+                    try:
+                        e = ct.get_tile_env(Position(x, y))
+                    except Exception:
+                        continue
+                    if e == Environment.WALL or e == Environment.VOID:
+                        continue
+                    ring2.append((x, y))
+            self.ring2 = ring2
+        # delivering entrances: an entrance conveyor into the core with a titanium stack in the last FLOW_WINDOW rounds;
+        # an entrance harvester of mine on titanium ore delivers by itself (R-HAR-02: into the core beside it)
+        for xy in ti_ent:
+            self.ent_ti[xy] = r
+        src = [xy for xy, rr in self.ent_ti.items() if r - rr < FLOW_WINDOW and xy in mine_at]
+        if adj_ti:
+            for xy in self.etiles:
+                info = mine_at.get(xy)
+                if info is not None and info["et"] == EntityType.HARVESTER and info.get("ore") != Environment.ORE_VOLTIUM:
+                    src.append(xy)
+        deliv = set(src)
+        todo = list(src)
+        while todo and len(deliv) < 64:
+            t = todo.pop()
+            info = mine_at.get(t)
+            if info is None or info["et"] == EntityType.HARVESTER:
+                continue                                    # a harvester is a source: nothing feeds it
+            for u in self._feeders(t, mine_at):
+                if u not in deliv:
+                    deliv.add(u)
+                    todo.append(u)
+        self.deliv = deliv
+        # my mines on the ring2 tiles: covered; gone and empty = cleared (DL `clear`)
+        mm = set(xy for xy in my_mines if max(max(self.cx - xy[0], 0, xy[0] - (self.cx + 1)),
+                                               max(self.cy - xy[1], 0, xy[1] - (self.cy + 1))) == 2)
+        self.cov_clear = [xy for xy in sorted(self.cov_mines - mm) if xy not in occ]
+        self.cov_mines = mm
+        # K2's lost tiles: their ends (the core's sensing this round)
+        self.relink_ends = []
+        ends = []
+        if self.rel_on and self.relink_lost:
+            for xy in sorted(self.relink_lost):
+                if xy in mine_at:
+                    ends.append((xy, "done"))
+                elif xy in enemy_at:
+                    ends.append((xy, "occupied"))
+                elif self.relink_live(xy, mine_at) is None and all(self.in_core_vision(f[0], f[1]) and
+                                                                    ct.is_in_vision(Position(f[0], f[1]))
+                                                                    for f in self.relink_lost[xy]["feeders"]):
+                    ends.append((xy, "gone"))
+            for xy, w_ in ends:
+                self.relink_ends.append((xy, w_, self.relink_lost.pop(xy)))
+        # K1's cover targets
+        ct_ = {}
+        why = {}
+        if self.cov_on:
+            for xy in self.ring2:
+                w = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (xy[0] + dx, xy[1] + dy) in deliv)
+                if w == 0:
+                    continue
+                if xy in occ:
+                    continue                                # a building (my mine too: R-MIN-11) stands there
+                if xy in self.relink_lost:
+                    why[xy] = "relink"
+                    continue
+                if any(cheb1(xy, s) for s in espikes_all):
+                    why[xy] = "spiked"
+                    continue
+                if not ct.is_in_vision(Position(xy[0], xy[1])):
+                    continue
+                ct_[xy] = w
+        self.cover_targets = ct_
+        self.cover_why = why
+
+    def relink_live(self, xy, mine_at, seen=None):
+        """K2: a standing line tile of mine up the feeders of lost tile xy (through other lost tiles of relink_lost), or
+        None."""
+        seen = set() if seen is None else seen
+        seen.add(xy)
+        for f in sorted(self.relink_lost[xy]["feeders"]):
+            if f in mine_at:
+                return f
+            if f in self.relink_lost and f not in seen:
+                g = self.relink_live(f, mine_at, seen)
+                if g is not None:
+                    return g
+        return None
+
+    def kind_bits(self):
+        """S_NEWNUM bits 8-11 for the alert carried this round (self.kinds: tile -> (kind, relink direction))."""
+        if self.carry is None:
+            return 0
+        k = self.kinds.get(self.carry[0])
+        if k is None:
+            return 0
+        return comms.pack_kalert(k[0], k[1])
 
     def weight(self, core, xy, mine_at):
         """Flow a loss of tile xy would cut: follow my conveyors from xy to an entrance; the core's count of the chains
