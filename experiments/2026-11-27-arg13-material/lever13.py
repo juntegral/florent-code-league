@@ -67,7 +67,16 @@ def one(g):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--holdn", action="store_true", help="only the v20 holdn window (argument 9 server games, 35) -> lever13_holdn.json (R1 base)")
     a = ap.parse_args()
+    if a.holdn:
+        gs, _ = common.c9.load9()
+        gs = [g for g in gs if g["arm"] == "holdn" and os.path.isfile(g["path"]) and not g["holdout"]]
+        print("$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg13-material/lever13.py --holdn --jobs %d (%d games)" % (a.jobs, len(gs)), flush=True)
+        with Pool(a.jobs) as pool:
+            rows = pool.map(one, gs)
+        json.dump(rows, open(os.path.join(HERE, "lever13_holdn.json"), "w"), indent=1)
+        return
     g29, _ = common.load13("v29")
     gf, _ = common.load13("fresh")
     print("$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg13-material/lever13.py --jobs %d (v29 %d games, fresh v20 %d games)" % (a.jobs, len(g29), len(gf)), flush=True)

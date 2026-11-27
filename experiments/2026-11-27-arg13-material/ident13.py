@@ -33,18 +33,20 @@ for which, key in (("v29", "identity_pkg4"), ("fresh", "identity_off")):
         final_ok = sum(1 for i in ids if i[-1]["first_divergence"] is None)
         same = sum(1 for i in ids if i[-1]["first_divergence"] is None and i[-1]["result"][0] == i[-1]["result"][1] and i[-1]["rounds"][0] == i[-1]["rounds"][1])
         if which == "v29":
+            first_div = sum(1 for g, j in sel if j["identity_pkg4log"].get("first_run_divergence_vs_server") is not None)
             log_srv = sum(1 for g, j in sel if j["identity_pkg4log"]["first_divergence_vs_server"] is None)
             log_pkg = sum(1 for g, j in sel if j["identity_pkg4log"]["first_divergence_vs_pkg4"] is None)
         else:
             log_srv = sum(1 for g, j in sel if j["identity_baselog"]["first_divergence_vs_server"] is None)
             log_pkg = "-"
+            first_div = "-"
         tle = sum(i[-1]["cpu"]["tle"] for i in ids)
         v3 = sum(i[-1]["v3err"] for i in ids)
         p99 = [i[-1]["cpu"]["p99"] for i in ids]
         mx = [i[-1]["cpu"]["max"] for i in ids]
-        out.append((name, len(sel), first_ok, rerun, final_ok, same, log_srv, log_pkg, tle, v3, med(p99), max(p99), max(mx)))
+        out.append((name, len(sel), first_ok, rerun, final_ok, same, log_srv, log_pkg, first_div, tle, v3, med(p99), max(p99), max(mx)))
     print(table(("group", "games", "first run: first divergence none", "reruns needed", "final: none", "result and rounds same",
-                 "log copy = server" if which == "v29" else "baselog (+LOG) = server", "log copy = pkg4 run" if which == "v29" else "-", "timed-out turns",
+                 "log copy = server" if which == "v29" else "baselog (+LOG) = server", "log copy = pkg4 run" if which == "v29" else "-", "log copy first run diverged (then identical on rerun)" if which == "v29" else "-", "timed-out turns",
                  "V3ERR lines", "per-game p99 us median", "p99 max", "single turn max us"), out))
     bad = [(g["gid"][:8] + g["gid"][-2:], g["team"], g["map"], j[key][-1]["first_divergence"], j[key][-1]["diff"]) for g, j in rows if not j.get("error") and j[key][-1]["first_divergence"] is not None]
     print("\ngames with a divergence in the final run: %d %s\n" % (len(bad), bad))

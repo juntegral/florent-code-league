@@ -100,12 +100,12 @@ def v3core(err):
 
 
 def jobs_of(dls, kind):
-    """(builder uid, tile) -> [first heard r, last line r] for the part's lines of builders."""
+    """(builder entity id, tile) -> [first heard r, last line r] for the part's lines of builders."""
     w = {}
     for d in dls:
         if d["k"] != kind or d["u"] == "c":
             continue
-        key = (d["u"], d["xy"])
+        key = (d["uid"], d["xy"])
         a = w.setdefault(key, [d["r"], d["r"]])
         a[0] = min(a[0], d["r"]) if d["s"] == "heard" else a[0]
         a[1] = max(a[1], d["r"])
@@ -144,8 +144,7 @@ def harm(S, arm_p, cf_p, arm_err, kind, part_first, r_part):
             hb = max(hl, key=lambda l: l["born"])
             ba = [b for b in cctx.build_at.get((hb["born"], h[0], h[1]), []) if b[1] == S]
             builder = ba[0][0] if ba else None
-            uid = "u%d" % builder if builder is not None else None
-            held = [list(k[1]) for k, v in wins.items() if k[0] == uid and v[0] <= hb["born"] <= v[1]] if uid else []
+            held = [list(k[1]) for k, v in wins.items() if k[0] == builder and v[0] <= hb["born"] <= v[1]] if builder is not None else []
             T = [x for x in core if x[0] <= hb["born"]]
             gate = (T[-1][1] < T[-1][2]) if T else None
             earlier.append({"h": list(h), "cf_conn": rc, "arm_conn": ra, "cf_built": hb["born"], "builder": builder, "builder_in_arm": bool(builder in actx.byid),
@@ -260,9 +259,53 @@ def analyze(job):
         skips = [(d["r"], d["kv"].get("why")) for d in tl if d["s"] == "skip"]
         waits = [(d["r"], d["kv"].get("st"), d["kv"].get("kw")) for d in tl if d["s"] == "wait"]
         heard = [(d["r"], d["kv"].get("m")) for d in tl if d["s"] == "heard"]
+        # where the arm's line from H ends at the end of the window (x4 "other lost tile out of vision" or not): walk forward from each H along the flow graph
+        # of the arm's state at the window's last round; a dead end = a tile with no outgoing edge; the tile it points at (conveyor direction) is the break
+        r_end = min(win[1], last)
+        line_end = []
+        DV = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
+        for st in G.iter_states(arm_p):
+            if st.r != r_end:
+                continue
+            gS = G.flow_graph(st, S)
+            reach = G._reach_core(gS)
+            for h in H:
+                seen, stack, ends = {tuple(h)}, [tuple(h)], []
+                while stack:
+                    u = stack.pop()
+                    nxt = [q for q in gS["edges"].get(u, ()) if q != G.CORE]
+                    if G.CORE in gS["edges"].get(u, ()):
+                        ends.append(("core", u))
+                    for q in nxt:
+                        if q not in seen:
+                            seen.add(q)
+                            stack.append(q)
+                    if not gS["edges"].get(u):
+                        b = st.bld.get(u)
+                        m = None
+                        if b is not None and b.get("kind") == "conveyor" and DV.get(b.get("dir")):
+                            m = (u[0] + DV[b["dir"]][0], u[1] + DV[b["dir"]][1])
+                        ends.append(("dead_end", u, m))
+                rec_ = {"h": list(h), "H_in_reach": tuple(h) in reach, "ends": []}
+                for e in ends:
+                    if e[0] == "core":
+                        rec_["ends"].append({"kind": "core", "tile": list(e[1])})
+                        continue
+                    u, m = e[1], e[2]
+                    d = {"kind": "dead_end", "tile": list(u), "points_at": list(m) if m else None}
+                    if m:
+                        d["m_in_core_vision"] = bool(L.vis6(actx.core[S], m))
+                        d["m_building"] = (st.bld.get(m) or {}).get("kind")
+                        d["m_building_team"] = (st.bld.get(m) or {}).get("team")
+                        d["spike_beside_m"] = any(cheb(m, (e2["x"], e2["y"])) <= 1 for e2 in st.ents if e2["team"] == O and e2["kind"] == "spike")
+                        d["our_conveyor_ever_on_m"] = any(l["team"] == S and l["kind"] == "conveyor" and (l["x"], l["y"]) == m for l in actx.life)
+                    rec_["ends"].append(d)
+                line_end.append(rec_)
+            break
+        sc["line_end"] = line_end
         sc["miss_facts"] = {"recut": recut, "H_died": hdied, "enemy_on_tile": tile_enemy, "refuse": refuse, "skips": skips, "waits": waits, "heard": heard,
                             "builds": sc["builds_in_window"], "ended_early": not sc["window_complete"],
-                            "dl_lines_tile": ["%s %s r%d %s" % (d["k"], d["s"], d["r"], d["rest"]) for d in tl][:40]}
+                            "line_end": line_end, "dl_lines_tile": ["%s %s r%d %s" % (d["k"], d["s"], d["r"], d["rest"]) for d in tl][:40]}
         if not sc["window_complete"]:
             sc["branch"] = "x7_game_end"
         elif recut:

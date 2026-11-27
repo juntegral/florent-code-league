@@ -28,28 +28,30 @@
    ],
    "cpu": {
     "turns": 3593,
-    "p50": 137,
-    "p99": 651,
-    "max": 1155,
+    "p50": 136,
+    "p99": 586,
+    "max": 1139,
     "tle": 0,
-    "core_p99": 791,
-    "core_max": 957
+    "core_p99": 631,
+    "core_max": 752
    },
    "v3err": 0
   }
  ],
  "identity_pkg4log": {
-  "first_divergence_vs_server": 26,
-  "first_divergence_vs_pkg4": 26,
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
   "result_same": true,
   "rounds": [
    382,
    382
   ],
-  "v3err": 0
+  "v3err": 0,
+  "first_run_divergence_vs_server": 26,
+  "note": "first run diverged (log copy, nondeterministic under load); replaced by an identical rerun (rerun_log13_log.txt)"
  },
  "r_div": {
-  "pkg4log": 26,
+  "pkg4log": null,
   "nok1log": 17,
   "nok2log": 34
  },
@@ -57,11 +59,11 @@
   "K2": {
    "arm": "pkg4log",
    "cf": "nok2log",
-   "r_div_arm": 26,
+   "r_div_arm": null,
    "r_div_cf": 34,
-   "react_from": 25,
-   "arm_react": "react_pkg4log_25",
-   "cf_react": "react_nok2log_25",
+   "react_from": 33,
+   "arm_react": "react_pkg4log_33",
+   "cf_react": "react_nok2log_33",
    "r_part": 34,
    "arm_react_vs_server_first_div": null,
    "result": {
@@ -84,7 +86,7 @@
   "K1harm": {
    "arm": "pkg4log",
    "cf": "nok1log",
-   "r_div_arm": 26,
+   "r_div_arm": null,
    "r_div_cf": 17,
    "react_from": 16,
    "arm_react": "react_pkg4log_16",

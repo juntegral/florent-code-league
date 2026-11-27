@@ -139,6 +139,21 @@ def analyze(job):
                        "w1": [list(s) for s in w1], "w1p": [list(s) for s in w1p], "spike_at_r": [list(s) for s in sp_r], "w2": bool(w2),
                        "dir_built_vs_lost": w3, "built": bool(builds), "ti_spent": ti_spent})
     res["k2_alerts150"] = alerts
+    # w3 over every build: the build's direction against the lost conveyor of the latest alert on the tile at or before the build (truth: the last conveyor
+    # of ours that died there at or before that alert)
+    w3b = []
+    for b in rb:
+        T = b["xy"]
+        al = [d for d in ra if d["xy"] == T and d["r"] <= b["r"]]
+        if not al:
+            w3b.append([b["r"], list(T), None, None, None])
+            continue
+        a_ = max(al, key=lambda d: d["r"])
+        cl = [l for l in ctx.life if l["team"] == S and l["kind"] == "conveyor" and (l["x"], l["y"]) == T and l["died"] is not None and l["died"] <= a_["r"]]
+        lostdir = max(cl, key=lambda l: l["died"]).get("dir") if cl else None
+        bd = {"0": "north", "1": "east", "2": "south", "3": "west"}.get(b["kv"].get("dir"))
+        w3b.append([b["r"], list(T), bd, lostdir, {"0": "north", "1": "east", "2": "south", "3": "west"}.get(a_["kv"].get("dir"))])
+    res["w3_builds"] = w3b
     # R4 (7.6): every `relink build` tile: a new enemy spike born in (b, b+40] on its 8 neighbours
     r4 = []
     for b in rb:
@@ -214,7 +229,7 @@ def analyze(job):
             elif any(s in ("queue", "noidle", "outranked", "spiked", "refuse", "untarget") for s in skips):
                 rec["branch"] = "q_" + next(s for s in skips if s in ("queue", "noidle", "outranked", "spiked", "refuse", "untarget"))
             elif heard:
-                rec["branch"] = "U_heard_no_mine"
+                rec["branch"] = "U_heard_no_mine" + ("[wait kw=bot]" if any(k == "bot" for st, k in waits) else "")
             elif alerts_:
                 rec["branch"] = "U_alert_no_heard"
             else:

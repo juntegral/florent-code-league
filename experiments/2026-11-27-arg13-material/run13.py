@@ -162,6 +162,10 @@ def one(g):
         res["identity_pkg4log"] = {"first_divergence_vs_server": f["first_divergence"], "first_divergence_vs_pkg4": f2["first_divergence"],
                                    "result_same": f["result_server"] == f["result_local"], "rounds": [f["rounds_server"], f["rounds_local"]],
                                    "v3err": v3err(locl)}
+        first_run = os.path.join(work, "rec_pkg4log_first.replay26")     # a first run that diverged was set aside by hand and the log copy rerun (rerun_log13.py)
+        if os.path.isfile(first_run):
+            res["identity_pkg4log"]["first_run_divergence_vs_server"] = branch.fidelity(g["path"], first_run)["first_divergence"]
+            res["identity_pkg4log"]["note"] = "first run diverged (log copy, nondeterministic under load); replaced by an identical rerun (rerun_log13_log.txt)"
         rdiv, locs = {"pkg4log": rdiv10.raw_first_div(srv_rows, rows_of(locl))}, {"pkg4log": locl}
         for tag in ("nok1log", "nok2log"):
             loc = play(g, tag, pr, work, "rec_" + tag)

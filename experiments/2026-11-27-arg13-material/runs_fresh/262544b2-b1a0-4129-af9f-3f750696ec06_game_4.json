@@ -1,0 +1,77 @@
+{
+ "gid": "262544b2-b1a0-4129-af9f-3f750696ec06_game_4",
+ "team": "Cookie SE",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1902147137,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 5755,
+    "p50": 192,
+    "p99": 786,
+    "max": 1789,
+    "tle": 0,
+    "core_p99": 452,
+    "core_max": 587
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 7
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 7,
+   "r_div_cf": null,
+   "react_from": 6,
+   "arm_react": "react_k1b26log_6",
+   "cf_react": "react_baselog_6",
+   "r_part": 7,
+   "arm_react_vs_server_first_div": 7,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  }
+ }
+}

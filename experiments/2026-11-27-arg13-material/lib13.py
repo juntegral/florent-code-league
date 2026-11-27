@@ -30,7 +30,7 @@ def dl_lines(err):
         m = DLX.match(l.rstrip("\n"))
         if m:
             kv = dict(x.split("=", 1) for x in m.group(8).split() if "=" in x)
-            out.append({"k": m.group(1), "s": m.group(2), "r": int(m.group(3)), "u": m.group(4), "xy": (int(m.group(6)), int(m.group(7))),
+            out.append({"k": m.group(1), "s": m.group(2), "r": int(m.group(3)), "u": m.group(4), "uid": int(m.group(5)), "xy": (int(m.group(6)), int(m.group(7))),
                         "kv": kv, "rest": m.group(8)})
     return out
 
