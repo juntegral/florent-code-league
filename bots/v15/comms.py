@@ -240,6 +240,10 @@ def unpack_hb_eharv(stamp):
 # heartbeat is the base one (stamp = the round), so the store is the base store until a builder knows one.
 HB_EXT = 32
 HB_PEND = 16
+# raid.off (argument 12 14.1): sender bit 3 of a busy heartbeat (R_HB) = "my last turn was explore, guard or sweep" (a raider
+# candidate). Only a builder with raid.off on sets it (worker numbers are 0..6, so bits 0-2 are the number); the core with
+# raid.off on reads and clears it (core_unit.process_reports). Off: never written, the store is the base store.
+HB_ROAM = 8
 
 
 # chain.ring (build fix 2026-11-25 b1e3fix): the team's first titanium plan of the game, named once by the core in the free

@@ -370,6 +370,10 @@ class CoreUnit:
                 continue
             self.last_rep[s] = v
             x, y, typ, sender, stamp, _ = comms.unpack_report(v)
+            roam = 0
+            if self.raid_off and typ == comms.R_HB:
+                roam = sender & comms.HB_ROAM       # raid.off (14.1): the heartbeat of an explore / guard / sweep turn
+                sender &= ~comms.HB_ROAM
             hbx = sender & (comms.HB_EXT | comms.HB_PEND) if self.ti_hb else 0     # fold alone: the heartbeat's extras
             if self.ti_hb:
                 sender &= 7
@@ -381,6 +385,8 @@ class CoreUnit:
                         w["idle"] = r
                 elif typ == comms.R_HB:
                     w["idle"] = -1
+                if self.raid_off and (typ == comms.R_IDLE or typ == comms.R_HB):
+                    w["roam"] = bool(roam)          # raid.off (14.1): a raider candidate though busy
                 if self.ahead_on and (typ == comms.R_IDLE or typ == comms.R_HB):
                     if self.ti_hb:
                         # fold alone: no HB_EXT = no enemy titanium harvester known to that builder
@@ -521,9 +527,10 @@ class CoreUnit:
     def raid_off_step(self, ct, r):
         """raid.off (C1, docs/selection-argument-12.md 3.1 (ㄱ), 12.6, 12.10 C1-1, 13.3): once the four conditions hold
         together (not an economy map, an enemy core known or guessed, my core not losing HP over alarm_hold, an idle
-        worker), the lowest such worker is the raider, one a game. Idle: an R_IDLE heartbeat, not pulsing, not culled, not
-        in the squad, not a home holder, and not the owner of a board claim (assign's busy: a ghost owner is not idle,
-        12.6). Ends here: the raider left the workers (dead) or my core is losing HP (hit: the name goes back, the builder
+        worker), the lowest such worker is the raider, one a game. Idle: an R_IDLE heartbeat or (14.1) a busy heartbeat with
+        HB_ROAM (its turn was explore, guard or sweep; R_IDLE ones first, then the smallest number), not pulsing, not
+        culled, not in the squad, not a home holder, and not the owner of a board claim (assign's busy: a ghost owner is
+        not idle, 12.6). Ends here: the raider left the workers (dead) or my core is losing HP (hit: the name goes back, the builder
         returns to the base's work); either way, and after the raider's own end (raid_off_end), no raider again.
         `DL pkg3 raid wait` once a game at the first round some condition fails (all failing ones, 13.3), and every 100
         rounds until a name the failing rounds per condition (`raid waitsum`)."""
@@ -550,7 +557,10 @@ class CoreUnit:
             fail.append("hit")
         busy = set(e["asg"] for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
         hold = world_home.holders(self.hs, self) if self.hs.on else set()
-        idle = sorted(n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers and
+        # 14.1: an idle worker (R_IDLE) or one whose last heartbeat came from an explore / guard / sweep turn (HB_ROAM);
+        # idle first, then the smallest number
+        idle = sorted((0 if w["idle"] >= 0 else 1, n) for n, w in self.workers.items()
+                      if (w["idle"] >= 0 or w.get("roam")) and n not in self.pulsers and
                       n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy)
         if not idle:
             fail.append("noidle")
@@ -564,15 +574,16 @@ class CoreUnit:
                 p3(self.cfg, ct, None, "raid waitsum", (self.cx, self.cy), " ".join(
                     "%s=%d" % (k, self.raid_wait_n[k]) for k in ("noidle", "hit", "noenemy")))
             return
-        n = idle[0]
+        roam = idle[0][0]
+        n = idle[0][1]
         self.raid_num = n
         self.raid_ever = True
         self.raid_r_name = r
         self.cull.discard(n)
         self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
         claimed = sum(1 for e in self.ores.values() if e["state"] == comms.ST_CLAIMED and e["asg"] == n)
-        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d en=%d,%d" % (
-            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], en[0], en[1]))
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d roam=%d en=%d,%d" % (
+            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], roam, en[0], en[1]))
         dl(self.cfg, ct, "raid.off", "name", "n%d" % n, (self.cx, self.cy))
 
     def raid_off_end(self, ct, r, sender, y):

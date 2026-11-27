@@ -160,6 +160,7 @@ class Builder:
         self.rd = None
         self.rd_named = False
         self.rd_done = False
+        self.rd_roam_dl = False   # the first heartbeat with HB_ROAM went out (`raid roam` line, once)
         self.pass_n = 0
         self.pass_r = -1
         self.pass_reach = 0
@@ -367,6 +368,12 @@ class Builder:
                 st = comms.pack_hb_stamp(r, len(mem.eharv))
         else:
             st = r
+        if self.raid_off_on and typ == comms.R_HB and self.rd is None and not self.rd_done and \
+                self.state in ("explore", "guard", "sweep"):
+            snd |= comms.HB_ROAM        # raid.off (14.1): I am a raider candidate (explore / guard / sweep)
+            if not self.rd_roam_dl:
+                self.rd_roam_dl = True
+                p3(self.cfg, ct, self, "raid roam", None, "st=%s" % self.state)
         ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, snd, st))
 
     def enqueue_sensed(self, ores, enemy):

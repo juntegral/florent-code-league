@@ -815,7 +815,9 @@ _p("raid.dry", False, SWITCH)
 #   왜: I8 H1 mirror (가설). 출처: docs/selection-argument-6.md 5.3, 7. 상태: switch (off).
 _p("raid.keep", False, SWITCH)
 # raid.off — package 3 part C1 "원정 가시": the core names one idle worker the raider (not a board claim owner, pulser,
-#   cull, squad or home holder; the lowest number) on the first round with no economy map, an enemy core known or guessed
+#   cull, squad or home holder; argument 12 14.1: also a worker whose last busy heartbeat came from an explore, guard or
+#   sweep turn, flagged by comms.HB_ROAM, written only with raid.off on; R_IDLE first, then the lowest number) on the
+#   first round with no economy map, an enemy core known or guessed
 #   and my core not losing HP over alarm_hold (clock_rho 0); one raider a game, never again after its end (dead, hit,
 #   nocand, nopath). The raider's promise slot (Builder.rd) opens and closes only in Builder.commit_step; its turn comes
 #   after defend, emergency and ld and before pulse in the builder's chain (state "raid"); it finds its targets by its
@@ -824,7 +826,7 @@ _p("raid.keep", False, SWITCH)
 #   squad seat, no home alert. Logs: `DL pkg3 raid ...` (debug.log), decision-log dots raid.off name / spike.
 #   왜: the top teams place attack spikes beside our economy in 93% of non-oresund games, we in 3% (I6 2 interdiction
 #   proxy, I8 H1 exchange; all stage-1 hypotheses). 출처: docs/selection-argument-12.md 3.1, 12.2, 12.6, 12.8-12.10, 13.1,
-#   13.3; docs/build-pkg3-2026-11-27.md. 상태: switch (off; never on together with raid.dry: as_cfg and
+#   13.3, 14.1; docs/build-pkg3-2026-11-27.md. 상태: switch (off; never on together with raid.dry: as_cfg and
 #   tools/params_lint.py refuse it).
 _p("raid.off", False, SWITCH)
 # raid.pass — package 3 part C2 "지나가며 가시": a builder that is not the raider, in the enemy half (nearer the enemy core
