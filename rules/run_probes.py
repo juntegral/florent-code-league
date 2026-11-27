@@ -939,6 +939,19 @@ def c_lq_fresh(c):
     c.res(b_units=1)
 
 
+def c_sd_scale(c):
+    """P47 (R-SCALE-06; docs/selection-argument-12.md 16.3): a Builder Bot's self_destruct() removes its +20 from our cost
+    scale at once (140 -> 120 at the next core reading, builder cost 42 -> 36). Expected values: the review's run on fcode
+    2.6.0 (experiments/2026-11-27-c1p-review/sd_scale_probe_log.txt)."""
+    c.hasnot(r"^SD .*uncaught", "no uncaught exception in the probe bot")
+    c.has(r"^SD r=0 A core spawned at \(4,3\) scale now 120\.0$", "first builder: +20")
+    c.has(r"^SD r=2 A core scale=140\.0 builder_cost=42 units=3 ", "two builders: 140, builder cost 42")
+    c.has(r"^SD r=3 A builder \(4,3\) self_destruct; scale before 140\.0$", "the builder self-destructs at 140")
+    c.has(r"^SD r=4 A core scale=120\.0 builder_cost=36 units=2 ", "R-SCALE-06: the next core reading is 120, builder cost 36")
+    c.hasnot(r"^SD r=(?:[4-9]|1[0-2]) A core scale=(?!120\.0)", "the scale stays 120 to the end")
+    c.has(r"^SD r=12 B core scale=100\.0 ", "the other team's scale is untouched")
+
+
 def load_probes():
     """rules/probes/probes.json: one object per probe game (id, bots a/b, map, seed, env, check function, register ids)."""
     with open(os.path.join(HERE, "probes", "probes.json")) as f:

@@ -1,0 +1,17 @@
+{
+ "date": "2026-11-27",
+ "purpose": "argument 12 section 16 (C1' review fixes, before any result): design checks of the fixed ledger window, exact scale term, raider end, harm filter on v28",
+ "argument": "docs/selection-argument-12.md section 16",
+ "review": "docs/review-arg12c-2026-11-27.md",
+ "material": "experiments/2026-11-27-arg12-material (v28 = PKG3 pairs), experiments/2026-11-27-c1p-count (select.json, fidfix.json)",
+ "scratch": "$FLORENT_SCRATCH/arg12mat (FLORENT_SCRATCH=/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/florent)",
+ "commands": [
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-fix/cut.py > experiments/2026-11-27-c1p-fix/cut_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-fix/cut_sum.py > experiments/2026-11-27-c1p-fix/cut_sum_log.txt",
+  "python3 -I experiments/2026-11-27-c1p-fix/harm.py > experiments/2026-11-27-c1p-fix/harm_log.txt",
+  "python3 -I -B rules/lint_citations.py; python3 -I -B rules/test_lint.py; python3 -I -B rules/run_probes.py --list (P47 listed, not run)"
+ ],
+ "failed_commands": 0,
+ "holdout": "every decoded replay passed graphfeat.refuse_holdout on both team ids; no scoring or verdict map opened",
+ "edits_outside_this_folder": ["docs/selection-argument-12.md", "rules/register.jsonl", "rules/probes/probes.json", "rules/run_probes.py", "rules/probes/bots/sd_scale/main.py", "rules/README.md"]
+}
