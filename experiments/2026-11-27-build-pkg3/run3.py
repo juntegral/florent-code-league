@@ -24,7 +24,7 @@ import rdiv10  # noqa: E402
 
 UPSS = os.environ.get("UPSS") or os.path.join(common.SCRATCH, "pkg3", "up")
 WORK = os.path.join(common.SCRATCH, "pkg3", "srv")
-RX = re.compile(r"^DL pkg3 (\S+(?: (?:wait|waitsum|name|start|target|pause|spike|end|stop|closed|skip|enter|none|known|avoid|forced|refuse|stepoff|noexit|stand_drop))?) r(\d+) ")
+RX = re.compile(r"^DL pkg3 (\S+(?: (?:wait|waitsum|roam|name|start|target|pause|spike|end|stop|closed|skip|enter|none|known|avoid|forced|refuse|stepoff|noexit|stand_drop))?) r(\d+) ")
 FIRST = {"c1log": "raid name", "c2log": "pass spike", "c3log": "lau known"}
 
 
@@ -49,6 +49,16 @@ def pct(xs, q):
 def cpu(loc, seat):
     us, tle = cpu_ours(loc, seat)
     return {"turns": len(us), "p50": pct(us, 0.5), "p99": pct(us, 0.99), "max": max(us) if us else None, "tle": tle}
+
+
+def ents_first_div(rows_a, rows_b):
+    """The first round whose entities or team numbers differ (the store left out): argument 12 14.1's heartbeat flag
+    (comms.HB_ROAM) changes the store before C1's first name, nothing a unit does."""
+    for r in range(min(len(rows_a), len(rows_b))):
+        x, y = rows_a[r], rows_b[r]
+        if x["ents"] != y["ents"] or any(x[t][k] != y[t][k] for t in "AB" for k in branch.ROW_KEYS):
+            return r
+    return None
 
 
 def firsts(err):
@@ -126,8 +136,8 @@ def one(g):
             res["error"] = "record run failed " + tag
             return res
         rows = branch.state_rows(loc)[0]
-        rec[tag] = {"r_div": rdiv10.raw_first_div(srv, rows), "first": firsts(err), "v3err": v3err(err),
-                    "report_errors": report_errors(err), "rounds": len(rows)}
+        rec[tag] = {"r_div": rdiv10.raw_first_div(srv, rows), "r_div_ents": ents_first_div(srv, rows), "first": firsts(err),
+                    "v3err": v3err(err), "report_errors": report_errors(err), "rounds": len(rows)}
     res["rec"] = rec
     rd = rec["pkg3log"]["r_div"]
     if rd is None:

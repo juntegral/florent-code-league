@@ -1,0 +1,122 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 429898934,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 261
+   },
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 261
+   }
+  ],
+  "rounds": [
+   261,
+   261
+  ],
+  "cpu": {
+   "turns": 2221,
+   "p50": 186,
+   "p99": 768,
+   "max": 1964,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 261
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 261
+  },
+  "c2log": {
+   "r_div": 23,
+   "first": {
+    "pass enter": 17,
+    "pass spike": 23,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 196
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 261
+  },
+  "pkg3log": {
+   "r_div": 23,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 17,
+    "pass spike": 23,
+    "raid waitsum": 99,
+    "pass none": 150,
+    "raid name": 188,
+    "raid start": 189,
+    "raid target": 190
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 196
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_22",
+  "react_from": 22,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 17,
+   "pass spike": 23,
+   "raid waitsum": 99,
+   "raid name": 146,
+   "raid start": 147,
+   "raid pause": 148,
+   "pass none": 150,
+   "raid target": 158,
+   "raid spike": 170,
+   "raid end": 189,
+   "raid closed": 191
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   234,
+   234
+  ],
+  "cpu": {
+   "turns": 2154,
+   "p50": 140,
+   "p99": 654,
+   "max": 1152,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

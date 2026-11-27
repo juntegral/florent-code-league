@@ -6,15 +6,15 @@
   "r_div": {
    "pkg3log": 24,
    "noc1log": 24,
-   "noc2log": 200
+   "noc2log": 31
   },
   "pairs": {
    "C1": {
     "from": 23,
-    "r_part": 122,
+    "r_part": 31,
     "check": {
      "scene": [
-      152,
+      129,
       [
        5,
        7
@@ -41,6 +41,13 @@
         4,
         8
        ]
+      ],
+      "824531073": [
+       "harvester",
+       [
+        6,
+        7
+       ]
       ]
      },
      "killed": {
@@ -64,6 +71,13 @@
         4,
         8
        ]
+      ],
+      "824531073": [
+       "harvester",
+       [
+        6,
+        7
+       ]
       ]
      },
      "exempt_tiles": [
@@ -82,6 +96,10 @@
       [
        5,
        7
+      ],
+      [
+       6,
+       7
       ]
      ],
      "f1": {
@@ -93,7 +111,7 @@
       "counted": [
        {
         "kind": "PUPPET_FAIL",
-        "r": 159,
+        "r": 135,
         "id": 893073171,
         "pos": [
          5,
@@ -104,8 +122,10 @@
        }
       ],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": false
+      "exempt_unit": [],
+      "n_counted": 1,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    },
@@ -197,8 +217,10 @@
        }
       ],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": false
+      "exempt_unit": [],
+      "n_counted": 2,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    }
@@ -209,155 +231,104 @@
   "team": "Pantheon",
   "map": "tjorn",
   "r_div": {
-   "pkg3log": 15,
+   "pkg3log": 3,
    "noc1log": 15,
-   "noc2log": 212
+   "noc2log": 3
   },
   "pairs": {
    "C1": {
-    "from": 14,
-    "r_part": 133,
+    "from": 2,
+    "r_part": 3,
     "check": {
      "scene": [
-      147,
+      33,
       [
-       1,
-       15
+       4,
+       16
       ]
      ],
      "K": {
-      "612164204": [
+      "965558613": [
        "conveyor",
        [
-        2,
-        14
+        4,
+        15
        ]
       ],
-      "431354564": [
+      "751658611": [
        "conveyor",
        [
-        0,
-        14
-       ]
-      ],
-      "824383159": [
-       "conveyor",
-       [
-        1,
-        14
+        3,
+        15
        ]
       ]
      },
      "killed": {
-      "612164204": [
+      "965558613": [
        "conveyor",
        [
-        2,
-        14
+        4,
+        15
        ]
       ],
-      "431354564": [
+      "751658611": [
        "conveyor",
        [
-        0,
-        14
-       ]
-      ],
-      "824383159": [
-       "conveyor",
-       [
-        1,
-        14
+        3,
+        15
        ]
       ]
      },
      "exempt_tiles": [
       [
-       0,
-       14
-      ],
-      [
-       1,
-       14
-      ],
-      [
-       1,
+       3,
        15
       ],
       [
-       2,
-       14
+       4,
+       15
       ],
       [
-       3,
+       4,
        16
       ]
      ],
      "f1": {
-      "first_divergence": 20,
+      "first_divergence": 42,
       "ok": false
      },
      "f2": {
       "ok": false,
       "counted": [
        {
-        "kind": "PUPPET_FAIL",
-        "r": 146,
-        "id": 664894662,
+        "kind": "PUPPET_REPATH",
+        "r": 42,
+        "id": 24734654,
         "pos": [
-         2,
-         13
+         6,
+         14
         ],
-        "text": "['heal', 3, 13] GameError: Cannot heal",
-        "tile": [
-         3,
-         13
-        ]
-       },
-       {
-        "kind": "PUPPET_FAIL",
-        "r": 147,
-        "id": 664894662,
-        "pos": [
-         2,
-         13
-        ],
-        "text": "['heal', 3, 13] GameError: Cannot heal",
-        "tile": [
-         3,
-         13
-        ]
-       },
-       {
-        "kind": "PUPPET_FAIL",
-        "r": 148,
-        "id": 664894662,
-        "pos": [
-         2,
-         13
-        ],
-        "text": "['heal', 3, 13] GameError: Cannot heal",
-        "tile": [
-         3,
-         13
-        ]
+        "text": "move",
+        "tile": null
        }
       ],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": false
+      "exempt_unit": [],
+      "n_counted": 1,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    },
    "C2": {
-    "from": 14,
-    "r_part": 15,
+    "from": 2,
+    "r_part": 26,
     "check": {
      "scene": [
-      15,
+      26,
       [
        7,
-       15
+       13
       ]
      ],
      "K": {
@@ -381,30 +352,9 @@
         8,
         14
        ]
-      ],
-      "23384796": [
-       "conveyor",
-       [
-        8,
-        15
-       ]
-      ],
-      "24190779": [
-       "harvester",
-       [
-        8,
-        16
-       ]
       ]
      },
      "killed": {
-      "937296715": [
-       "conveyor",
-       [
-        6,
-        14
-       ]
-      ],
       "612436546": [
        "conveyor",
        [
@@ -418,27 +368,9 @@
         8,
         14
        ]
-      ],
-      "23384796": [
-       "conveyor",
-       [
-        8,
-        15
-       ]
-      ],
-      "24190779": [
-       "harvester",
-       [
-        8,
-        16
-       ]
       ]
      },
      "exempt_tiles": [
-      [
-       6,
-       14
-      ],
       [
        7,
        13
@@ -448,36 +380,56 @@
        14
       ],
       [
-       7,
-       15
-      ],
-      [
        8,
        14
-      ],
-      [
-       8,
-       15
-      ],
-      [
-       8,
-       16
-      ],
-      [
-       9,
-       15
       ]
      ],
      "f1": {
-      "first_divergence": 20,
-      "ok": false
+      "first_divergence": 42,
+      "ok": true
      },
      "f2": {
-      "ok": true,
-      "counted": [],
+      "ok": false,
+      "counted": [
+       {
+        "kind": "PUPPET_FAIL",
+        "r": 33,
+        "id": 489587739,
+        "pos": [
+         6,
+         14
+        ],
+        "text": "['move'] no path",
+        "tile": null
+       },
+       {
+        "kind": "PUPPET_REPATH",
+        "r": 34,
+        "id": 489587739,
+        "pos": [
+         6,
+         15
+        ],
+        "text": "move",
+        "tile": null
+       },
+       {
+        "kind": "PUPPET_REPATH",
+        "r": 35,
+        "id": 489587739,
+        "pos": [
+         6,
+         15
+        ],
+        "text": "move",
+        "tile": null
+       }
+      ],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": true
+      "exempt_unit": [],
+      "n_counted": 3,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    }
@@ -488,66 +440,84 @@
   "team": "Torsko",
   "map": "fano",
   "r_div": {
-   "pkg3log": 34,
+   "pkg3log": 33,
    "noc1log": 34,
-   "noc2log": 39
+   "noc2log": 33
   },
   "pairs": {
    "C1": {
-    "from": 33,
-    "r_part": 74,
+    "from": 32,
+    "r_part": 33,
     "check": {
      "scene": [
-      119,
+      52,
       [
-       14,
-       9
+       9,
+       13
       ]
      ],
      "K": {
-      "244607887": [
+      "139987770": [
        "conveyor",
        [
-        13,
-        8
+        10,
+        12
        ]
       ],
-      "83428671": [
+      "837277119": [
        "conveyor",
        [
-        13,
-        9
+        8,
+        14
+       ]
+      ],
+      "331077568": [
+       "conveyor",
+       [
+        9,
+        12
        ]
       ]
      },
      "killed": {
-      "244607887": [
+      "139987770": [
        "conveyor",
        [
-        13,
-        8
+        10,
+        12
        ]
       ],
-      "83428671": [
+      "837277119": [
        "conveyor",
        [
-        13,
-        9
+        8,
+        14
+       ]
+      ],
+      "331077568": [
+       "conveyor",
+       [
+        9,
+        12
        ]
       ]
      },
      "exempt_tiles": [
       [
-       13,
-       8
+       8,
+       14
       ],
       [
-       13,
-       9
+       9,
+       12
       ],
       [
-       14,
-       9
+       9,
+       13
+      ],
+      [
+       10,
+       12
       ]
      ],
      "f1": {
@@ -558,13 +528,15 @@
       "ok": true,
       "counted": [],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": true
+      "exempt_unit": [],
+      "n_counted": 0,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    },
    "C2": {
-    "from": 33,
+    "from": 32,
     "r_part": 34,
     "check": {
      "scene": [
@@ -654,8 +626,10 @@
       "ok": true,
       "counted": [],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": true
+      "exempt_unit": [],
+      "n_counted": 0,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    }
@@ -673,10 +647,130 @@
   "pairs": {
    "C1": {
     "from": 26,
-    "r_part": 143,
+    "r_part": 96,
     "check": {
      "scene": [
-      224,
+      113,
+      [
+       5,
+       6
+      ]
+     ],
+     "K": {
+      "588388328": [
+       "conveyor",
+       [
+        5,
+        5
+       ]
+      ],
+      "108654292": [
+       "conveyor",
+       [
+        4,
+        5
+       ]
+      ],
+      "290043932": [
+       "conveyor",
+       [
+        6,
+        6
+       ]
+      ],
+      "411137541": [
+       "conveyor",
+       [
+        6,
+        5
+       ]
+      ]
+     },
+     "killed": {
+      "588388328": [
+       "conveyor",
+       [
+        5,
+        5
+       ]
+      ],
+      "108654292": [
+       "conveyor",
+       [
+        4,
+        5
+       ]
+      ],
+      "290043932": [
+       "conveyor",
+       [
+        6,
+        6
+       ]
+      ],
+      "411137541": [
+       "conveyor",
+       [
+        6,
+        5
+       ]
+      ]
+     },
+     "exempt_tiles": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "f1": {
+      "first_divergence": 31,
+      "ok": false
+     },
+     "f2": {
+      "ok": false,
+      "counted": [
+       {
+        "kind": "PUPPET_FAIL",
+        "r": 116,
+        "id": 615424796,
+        "pos": [
+         7,
+         6
+        ],
+        "text": "['spike'] no legal target",
+        "tile": null
+       }
+      ],
+      "exempt": [],
+      "exempt_unit": [],
+      "n_counted": 1,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
+     }
+    }
+   },
+   "C2": {
+    "from": 26,
+    "r_part": 124,
+    "check": {
+     "scene": [
+      124,
       [
        6,
        1
@@ -713,6 +807,13 @@
       ]
      },
      "killed": {
+      "852540246": [
+       "conveyor",
+       [
+        5,
+        2
+       ]
+      ],
       "729371596": [
        "conveyor",
        [
@@ -741,6 +842,10 @@
        1
       ],
       [
+       5,
+       2
+      ],
+      [
        6,
        1
       ],
@@ -762,7 +867,7 @@
       "counted": [
        {
         "kind": "PUPPET_FAIL",
-        "r": 225,
+        "r": 129,
         "id": 951126108,
         "pos": [
          6,
@@ -772,113 +877,47 @@
         "tile": null
        },
        {
-        "kind": "PUPPET_FAIL",
-        "r": 233,
-        "id": 951126108,
+        "kind": "PUPPET_REPATH",
+        "r": 132,
+        "id": 369968531,
         "pos": [
-         6,
+         5,
          3
         ],
-        "text": "['spike'] no legal target",
-        "tile": null
-       }
-      ],
-      "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": false
-     }
-    }
-   },
-   "C2": {
-    "from": 26,
-    "r_part": 113,
-    "check": {
-     "scene": [
-      113,
-      [
-       1,
-       7
-      ]
-     ],
-     "K": {
-      "630583506": [
-       "conveyor",
-       [
-        2,
-        8
-       ]
-      ],
-      "219399166": [
-       "harvester",
-       [
-        1,
-        8
-       ]
-      ]
-     },
-     "killed": {
-      "630583506": [
-       "conveyor",
-       [
-        2,
-        8
-       ]
-      ],
-      "219399166": [
-       "harvester",
-       [
-        1,
-        8
-       ]
-      ]
-     },
-     "exempt_tiles": [
-      [
-       1,
-       7
-      ],
-      [
-       1,
-       8
-      ],
-      [
-       2,
-       8
-      ]
-     ],
-     "f1": {
-      "first_divergence": 31,
-      "ok": false
-     },
-     "f2": {
-      "ok": false,
-      "counted": [
-       {
-        "kind": "PUPPET_FAIL",
-        "r": 114,
-        "id": 125816469,
-        "pos": [
-         2,
-         5
-        ],
-        "text": "['spike'] no legal target",
+        "text": "move",
         "tile": null
        },
        {
         "kind": "PUPPET_FAIL",
-        "r": 122,
-        "id": 125816469,
+        "r": 133,
+        "id": 369968531,
         "pos": [
-         2,
-         5
+         5,
+         2
         ],
-        "text": "['spike'] no legal target",
+        "text": "['build', 'spike'] retry pending",
+        "tile": [
+         5,
+         0
+        ]
+       },
+       {
+        "kind": "PUPPET_REPATH",
+        "r": 133,
+        "id": 369968531,
+        "pos": [
+         5,
+         2
+        ],
+        "text": "catch-up",
         "tile": null
        }
       ],
       "exempt": [],
-      "alt_part_unit": [],
-      "ok_alt": false
+      "exempt_unit": [],
+      "n_counted": 4,
+      "n_exempt": 0,
+      "n_exempt_unit": 0
      }
     }
    }

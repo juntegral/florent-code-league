@@ -65,11 +65,11 @@ def main():
         rows.append(r)
         for part, p in (r.get("pairs") or {}).items():
             c = p.get("check") or {}
-            print("%s %-12s %-8s %s: from=%s r_part=%s scene=%s K=%d killed=%d f1=%s f2_ok=%s counted=%d exempt=%d alt_part_unit=%d" % (
+            print("%s %-12s %-8s %s: from=%s r_part=%s scene=%s K=%d killed=%d f1=%s f2_ok=%s counted=%d exempt=%d exempt_unit=%d" % (
                 r["gid"][:8] + r["gid"][-2:], r["team"][:12], r["map"], part, p.get("from"), p.get("r_part"), c.get("scene"),
                 len(c.get("K") or {}), len(c.get("killed") or {}), (c.get("f1") or {}).get("ok"), (c.get("f2") or {}).get("ok"),
                 len((c.get("f2") or {}).get("counted") or []), len((c.get("f2") or {}).get("exempt") or []),
-                len((c.get("f2") or {}).get("alt_part_unit") or [])), flush=True)
+                len((c.get("f2") or {}).get("exempt_unit") or [])), flush=True)
     json.dump(rows, open(os.path.join(HERE, "cf3_rows.json"), "w"), indent=1)
 
 

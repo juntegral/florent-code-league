@@ -1,31 +1,31 @@
 $ python3 -I tools/params_lint.py bots/v15 --owners world_threat,dec_line,dec_claim,world_home,defend,dec_strike,builder,core_unit
 params_lint bots/v15: 119 settings, 22 constants, 25 bot modules read
 key                                kind      status     owner (params)     modules that read it (lines)
-cpu.soft_us                        setting   undecided  run                builder:508,841,1203,1294,1323; dec_strike:557; defend:219; spikes:183,305,434
+cpu.soft_us                        setting   undecided  run                builder:515,848,1210,1301,1330; dec_strike:557; defend:219; spikes:183,305,434
 debug.report                       setting   default    run                botcore:13; dec_line:159; world_home:130
-debug.log                          setting   default    run                builder:102; core_unit:179,496,504,516,767; dec_claim:150,162,173,309,378,380...; dec_line:159; dec_strike:295,299,353; run_dlog:73; turret:87; world_home:130
-debug.defx                         setting   default    run                builder:1507,1536; defend:252
+debug.log                          setting   default    run                builder:102; core_unit:179,502,510,522,778; dec_claim:150,162,173,309,378,380...; dec_line:159; dec_strike:295,299,353; run_dlog:73; turret:87; world_home:130
+debug.defx                         setting   default    run                builder:1514,1543; defend:252
 debug.mark                         setting   default    run                run_dlog:34
 debug.placebo_from                 setting   default    run                diag_placebo:18,26
 bots.n_open                        setting   undecided  dec_spawn          core_unit:31
 bots.n_max                         setting   undecided  dec_spawn          core_unit:32
-bots.respawn                       setting   undecided  dec_spawn          core_unit:632
-bots.spawn_gap                     setting   undecided  dec_spawn          core_unit:638
-bots.reserve_ti                    setting   undecided  dec_spawn          core_unit:640
+bots.respawn                       setting   undecided  dec_spawn          core_unit:643
+bots.spawn_gap                     setting   undecided  dec_spawn          core_unit:649
+bots.reserve_ti                    setting   undecided  dec_spawn          core_unit:651
 bots.eco_n_max                     setting   undecided  dec_spawn          core_unit:32
-bots.eco_more_from                 setting   undecided  dec_spawn          core_unit:621
+bots.eco_more_from                 setting   undecided  dec_spawn          core_unit:632
 bots.eco_n_open                    setting   undecided  dec_spawn          core_unit:31
-spawn.safe                         setting   default    dec_spawn          core_unit:657
-bots.cull_idle                     setting   undecided  dec_pulse          core_unit:774
-bots.idle_rounds                   setting   undecided  dec_pulse          builder:359,1493
-eco_mode.pulse                     setting   undecided  dec_pulse          core_unit:132,448,709
-eco_mode.pulsers                   setting   undecided  dec_pulse          core_unit:710
-eco_mode.keep_ti                   setting   undecided  dec_pulse          core_unit:711
-eco_mode.start_slack               setting   undecided  dec_pulse          core_unit:712
-late.pulse_from                    setting   undecided  dec_pulse          core_unit:718,814
-late.pulse_keep_ti                 setting   undecided  dec_pulse          core_unit:720
-late.pulsers                       setting   undecided  dec_pulse          core_unit:719
-late.tiebreak_harvesters_at        setting   undecided  dec_tiebreak       core_unit:813
+spawn.safe                         setting   default    dec_spawn          core_unit:668
+bots.cull_idle                     setting   undecided  dec_pulse          core_unit:785
+bots.idle_rounds                   setting   undecided  dec_pulse          builder:360,1500
+eco_mode.pulse                     setting   undecided  dec_pulse          core_unit:132,454,720
+eco_mode.pulsers                   setting   undecided  dec_pulse          core_unit:721
+eco_mode.keep_ti                   setting   undecided  dec_pulse          core_unit:722
+eco_mode.start_slack               setting   undecided  dec_pulse          core_unit:723
+late.pulse_from                    setting   undecided  dec_pulse          core_unit:729,825
+late.pulse_keep_ti                 setting   undecided  dec_pulse          core_unit:731
+late.pulsers                       setting   undecided  dec_pulse          core_unit:730
+late.tiebreak_harvesters_at        setting   undecided  dec_tiebreak       core_unit:824
 claim.first                        setting   switch     dec_claim          dec_claim:68
 claim.contest                      setting   switch     dec_claim          dec_claim:69
 claim.ghost                        setting   switch     dec_claim          dec_claim:70
@@ -43,16 +43,16 @@ econ.far_ore                       setting   undecided  dec_claim          dec_c
 econ.claim_only_min_ti             setting   undecided  dec_claim          dec_claim:89
 rng.ties                           setting   undecided  dec_claim          dec_claim:91
 claim.assign                       setting   default    dec_claim          dec_claim:92
-econ.voltium                       setting   undecided  world_board        builder:373; core_unit:238
+econ.voltium                       setting   undecided  world_board        builder:380; core_unit:238
 econ.claim_enemy_side              setting   undecided  world_board        core_unit:248
 econ.ti_harvesters_early           setting   undecided  world_board        -
 econ.ti_harvesters_max             setting   undecided  world_board        -
 econ.expand_after_strike           setting   undecided  world_board        -
-econ.line_cap                      setting   default    world_econ         builder:748,771,1205,1207
+econ.line_cap                      setting   default    world_econ         builder:755,778,1212,1214
 debug.threat_check                 setting   default    world_threat       world_threat:114
-posture.split                      setting   switch     dec_posture        builder:175; core_unit:104
+posture.split                      setting   switch     dec_posture        builder:176; core_unit:104
 posture.near_d                     setting   undecided  dec_posture        core_unit:173
-explore.grid                       setting   undecided  dec_explore        builder:1051
+explore.grid                       setting   undecided  dec_explore        builder:1058
 home.sense                         setting   default    world_home         world_home:38
 line.heal                          setting   default    dec_line           dec_line:73
 line.rebuild                       setting   default    dec_line           dec_line:74
@@ -87,39 +87,39 @@ strike.rally_dist                  setting   undecided  dec_strike         dec_s
 strike.hold_fire                   setting   default    dec_strike         dec_strike:133,397
 turret.hold                        setting   default    dec_turret_fire    turret:92
 defense.threat_r2                  setting   undecided  dec_turret_answer  core_unit:310
-defense.alarm_r2                   setting   undecided  dec_turret_answer  core_unit:454
-defense.alarm_hold                 setting   undecided  dec_turret_answer  core_unit:285,289,303,455
+defense.alarm_r2                   setting   undecided  dec_turret_answer  core_unit:460
+defense.alarm_hold                 setting   undecided  dec_turret_answer  core_unit:285,289,303,461
 defense.anti_turret                setting   undecided  dec_turret_answer  defend:261
 defense.turret_r2                  setting   undecided  dec_turret_answer  defend:44
 defense.ammo_reserve               setting   undecided  dec_turret_answer  defend:296
 defense.max_gunners                setting   undecided  dec_turret_answer  defend:296
 defense.retire_gunner              setting   undecided  dec_turret_answer  -
 defense.sentinel_first             setting   switch     defend             defend:281
-defense.heal                       setting   default    dec_core_heal      builder:1136; core_unit:613
-defense.heal_radius                setting   undecided  dec_core_heal      builder:1141; defend:270
-c3.narrow                          setting   switch     act_move           builder:1439; core_unit:657
-c3.age                             setting   undecided  act_move           builder:1442
-defense.spike_cost                 setting   undecided  act_move           builder:1468; defend:108
-defense.turret_line_cost           setting   undecided  act_move           builder:1468
-mines.detect                       setting   default    act_build          builder:389,957,1038
-mines.clear                        setting   default    act_build          builder:405,962
+defense.heal                       setting   default    dec_core_heal      builder:1143; core_unit:624
+defense.heal_radius                setting   undecided  dec_core_heal      builder:1148; defend:270
+c3.narrow                          setting   switch     act_move           builder:1446; core_unit:668
+c3.age                             setting   undecided  act_move           builder:1449
+defense.spike_cost                 setting   undecided  act_move           builder:1475; defend:108
+defense.turret_line_cost           setting   undecided  act_move           builder:1475
+mines.detect                       setting   default    act_build          builder:396,964,1045
+mines.clear                        setting   default    act_build          builder:412,969
 raid.dry                           setting   switch     dec_raid           builder:144; core_unit:90,287
 raid.keep                          setting   switch     dec_raid           spikes:149,238
 raid.off                           setting   switch     dec_raid           builder:157; core_unit:97
 raid.pass                          setting   switch     dec_raid           builder:158
 nav.launcher                       setting   switch     dec_raid           builder:159
-sweep.on                           setting   undecided  dec_sweep          builder:1312
-sweep.min_ti                       setting   undecided  dec_sweep          builder:1312
+sweep.on                           setting   undecided  dec_sweep          builder:1319
+sweep.min_ti                       setting   undecided  dec_sweep          builder:1319
 eco_mode.script                    setting   default    book               core_unit:116
-eco.v4_script_only                 setting   default    book               builder:604; core_unit:713
-eco.stale                          setting   default    book               builder:529
-eco.yield                          setting   default    book               builder:561
-eco.conv_first                     setting   default    book               builder:858
-eco.stand                          setting   default    book               builder:893
-eco.end_tb                         setting   default    book               builder:1230
-eco.step_off                       setting   default    book               builder:1591
-eco.generic_keep_ti                setting   undecided  book               core_unit:714
-eco.generic_start_slack            setting   undecided  book               core_unit:715
+eco.v4_script_only                 setting   default    book               builder:611; core_unit:724
+eco.stale                          setting   default    book               builder:536
+eco.yield                          setting   default    book               builder:568
+eco.conv_first                     setting   default    book               builder:865
+eco.stand                          setting   default    book               builder:900
+eco.end_tb                         setting   default    book               builder:1237
+eco.step_off                       setting   default    book               builder:1598
+eco.generic_keep_ti                setting   undecided  book               core_unit:725
+eco.generic_start_slack            setting   undecided  book               core_unit:726
 DL_CAP_METHOD                      constant  undecided  run                run_dlog:39,53
 DL_CAP_UNIT                        constant  undecided  run                run_dlog:42,50
 DL_CAP_IND                         constant  undecided  run                run_dlog:59

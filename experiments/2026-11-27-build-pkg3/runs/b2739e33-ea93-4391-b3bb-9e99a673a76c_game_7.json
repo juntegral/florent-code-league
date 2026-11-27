@@ -24,9 +24,9 @@
   ],
   "cpu": {
    "turns": 2640,
-   "p50": 150,
-   "p99": 537,
-   "max": 873,
+   "p50": 149,
+   "p99": 551,
+   "max": 858,
    "tle": 0
   },
   "v3err": 0
@@ -34,23 +34,31 @@
  "rec": {
   "baselog": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 380
   },
   "c1log": {
-   "r_div": null,
+   "r_div": 4,
+   "r_div_ents": 9,
    "first": {
     "raid wait": 0,
-    "raid waitsum": 99
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 21,
+    "raid spike": 49,
+    "raid pause": 64
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 380
+   "rounds": 198
   },
   "c2log": {
    "r_div": 159,
+   "r_div_ents": 159,
    "first": {
     "pass enter": 27,
     "pass none": 150,
@@ -62,34 +70,48 @@
   },
   "c3log": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 380
   },
   "pkg3log": {
-   "r_div": 159,
+   "r_div": 4,
+   "r_div_ents": 9,
    "first": {
     "raid wait": 0,
-    "pass enter": 27,
-    "raid waitsum": 99,
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 21,
+    "raid spike": 49,
+    "raid pause": 64,
+    "pass enter": 115,
     "pass none": 150,
-    "pass spike": 159
+    "pass skip": 151
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 366
+   "rounds": 198
   }
  },
  "counted": {
-  "run": "react_pkg3log_158",
-  "react_from": 158,
+  "run": "react_pkg3log_3",
+  "react_from": 3,
   "first": {
    "raid wait": 0,
-   "pass enter": 27,
-   "raid waitsum": 99,
-   "pass none": 150,
-   "pass spike": 159
+   "raid roam": 4,
+   "raid name": 5,
+   "raid start": 6,
+   "raid target": 21,
+   "raid spike": 49,
+   "raid pause": 54,
+   "raid end": 133,
+   "raid stop": 134,
+   "pass enter": 134,
+   "pass spike": 144,
+   "pass none": 150
   },
   "v3err": 0,
   "report_errors": 0
@@ -97,14 +119,14 @@
  "on": {
   "plain_vs_log_first_divergence": null,
   "rounds": [
-   1000,
-   1000
+   319,
+   319
   ],
   "cpu": {
-   "turns": 13041,
-   "p50": 17,
-   "p99": 447,
-   "max": 2710,
+   "turns": 4360,
+   "p50": 16,
+   "p99": 480,
+   "max": 1203,
    "tle": 0
   },
   "v3err_plain": 0

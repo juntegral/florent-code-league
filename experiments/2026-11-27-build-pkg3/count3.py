@@ -34,6 +34,7 @@ def facts(ls):
         first.setdefault(kind, r)
     f["first"] = first
     f["name"] = first.get("raid name")
+    f["name_roam"] = next((1 if "roam=1" in x else 0 for k, r, w, x in ls if k == "raid name"), None)
     f["raid_spike"] = first.get("raid spike")
     f["raid_spikes"] = sum(1 for k, r, w, x in ls if k == "raid spike")
     f["raid_spikes150"] = sum(1 for k, r, w, x in ls if k == "raid spike" and r <= 150)
@@ -94,6 +95,26 @@ def main():
                 n_after += 1
         print("| %s | `%s` | %d | %d | %d | %d | %d | %d |" % (part, fl, n_line, n_none, n_eq, n_after, n_before, n_noline))
     print("\nviolations: %s" % (bad or "none"))
+    # argument 12 14.1: C1's heartbeat flag (HB_ROAM, `raid roam`) changes the store before the first name; what a unit does
+    # (entities and team numbers, the store left out) must stay the base's until the first `raid name`
+    n1 = n1b = n1s = 0
+    bad1 = []
+    for r in rows:
+        rc = r["rec"]["c1log"]
+        f = rc["first"].get("raid name")
+        fr = rc["first"].get("raid roam")
+        de = rc.get("r_div_ents")
+        d = rc["r_div"]
+        if de is not None and (f is None or de < f):
+            bad1.append((r["gid"], de, f))
+        if d is not None:
+            n1 += 1
+            split = min(x for x in (f, fr) if x is not None) if (f is not None or fr is not None) else None
+            if split is None or d < split:
+                n1s += 1
+                bad1.append((r["gid"], "store", d, split))
+    print("C1 (14.1): record runs with a store divergence %d; store divergence before the first `raid roam` / `raid name` %d; "
+          "entity divergence before the first `raid name`: %s" % (n1, n1s, [b for b in bad1 if b[1] != "store"] or "none"))
     s3 = [(r["team"], r["map"], r["rec"]["c3log"]["r_div"]) for r in rows if r["rec"]["c3log"]["first"].get("lau known") is None]
     print("\nS3: games with no `lau known` in the C3-alone record run: %d; of them r_div None: %d; by opponent: %s" % (
         len(s3), sum(1 for t, m, d in s3 if d is None), dict(collections.Counter(t for t, m, d in s3))))
@@ -124,8 +145,8 @@ def main():
             run = r["counted"]["run"] if which == "counted" else "rec_pkg3log"
             f = facts(lines(os.path.join(w, run + ".err")))
             per.append((r, f))
-        print("| opponent | games | non-oresund | C1 name | C1 first raid spike | C1 spike <= r150 | C2 pass spike | C2 pass spike <= r300 | C3 lau known | avoid | forced | stepoff | stand_drop | C3 avoid/stepoff/stand_drop |")
-        print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        print("| opponent | games | non-oresund | C1 name | C1 name <= r150 | C1 name round median | C1 first raid spike | C1 spike <= r150 | C2 pass spike | C2 pass spike <= r300 | C3 lau known | avoid | forced | stepoff | stand_drop | C3 avoid/stepoff/stand_drop |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         tot = collections.Counter()
         for opp in OPP + ("all",):
             sel = [(r, f) for r, f in per if opp == "all" or r["team"] == opp]
@@ -134,6 +155,8 @@ def main():
             c["games"] = len(sel)
             c["nonores"] = len(nn)
             c["name"] = sum(1 for r, f in nn if f["name"] is not None)
+            c["name150"] = sum(1 for r, f in nn if f["name"] is not None and f["name"] <= 150)
+            c["name_med"] = statistics.median([f["name"] for r, f in nn if f["name"] is not None]) if c["name"] else "-"
             c["rspike"] = sum(1 for r, f in nn if f["raid_spike"] is not None)
             c["rspike150"] = sum(1 for r, f in nn if f["raid_spikes150"])
             c["pass"] = sum(1 for r, f in nn if f["pass_spike"] is not None)
@@ -142,14 +165,15 @@ def main():
                 c[k] = sum(1 for r, f in nn if f[k])
             c["c3any"] = sum(1 for r, f in nn if f["avoid"] or f["stepoff"] or f["stand_drop"])
             print("| %s | %s |" % (opp, " | ".join(str(v) for v in c.values())))
-        print("\nbands (12.8, 30 non-oresund games of the five pinned): C1 `raid name` >= 21, C2 `pass spike` (<= r300) >= 19, C3 avoid/stepoff/stand_drop >= 5")
+        print("\n14.1 prediction: C1 name before r150 in >= 21 of 30. bands (12.8, 30 non-oresund games of the five pinned): C1 `raid name` >= 21, C2 `pass spike` (<= r300) >= 19, C3 avoid/stepoff/stand_drop >= 5")
         nn = [(r, f) for r, f in per if r["map"] != "oresund"]
         named = [(r, f) for r, f in nn if f["name"] is not None]
         reach = [f["raid_spike"] - f["name"] for r, f in named if f["raid_spike"] is not None]
         print("\nC1 reach (12.8): named %d, first raid spike %d (%s), name -> first spike median %s rounds; ends %s; pause reasons (rounds where it changed) %s" % (
             len(named), len(reach), "%.2f" % (len(reach) / len(named)) if named else "-", statistics.median(reach) if reach else "-",
             dict(collections.Counter(e for r, f in nn for e in f["ends"])), dict(sum((f["pauses"] for r, f in nn), collections.Counter()))))
-        print("C1 name round per game: %s" % sorted(f["name"] for r, f in named))
+        print("C1 name round per game: %s; named through HB_ROAM (14.1, not R_IDLE): %d" % (
+            sorted(f["name"] for r, f in named), sum(1 for r, f in named if f["name_roam"])))
         nonamed = [(r["team"][:8], r["map"], f["waitsum_last"]) for r, f in nn if f["name"] is None]
         print("C1 games with no name (opponent, map, last waitsum): %s" % nonamed)
         print("C2 games with no pass spike: %s" % [(r["team"][:8], r["map"], "skip" if f["pass_skip"] else "-", "reach=%d" % f["pass_none_reach"]) for r, f in nn if f["pass_spike"] is None])

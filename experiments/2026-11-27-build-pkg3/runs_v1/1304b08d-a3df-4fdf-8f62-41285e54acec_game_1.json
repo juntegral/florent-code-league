@@ -1,0 +1,103 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_1",
+ "team": "Pantheon",
+ "map": "senja",
+ "seat": "B",
+ "seed": 490559362,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 173
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 173
+   }
+  ],
+  "rounds": [
+   173,
+   173
+  ],
+  "cpu": {
+   "turns": 1275,
+   "p50": 189,
+   "p99": 856,
+   "max": 1338,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 173
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 173
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {
+    "pass enter": 50,
+    "pass none": 150,
+    "pass skip": 151
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 173
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 173
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 50,
+    "raid waitsum": 99,
+    "pass none": 150,
+    "pass skip": 151
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 173
+  }
+ },
+ "counted": {
+  "run": "rec_pkg3log",
+  "react_from": null
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   173,
+   173
+  ],
+  "cpu": {
+   "turns": 1275,
+   "p50": 178,
+   "p99": 845,
+   "max": 1311,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

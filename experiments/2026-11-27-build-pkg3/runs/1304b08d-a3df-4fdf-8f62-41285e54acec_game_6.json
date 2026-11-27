@@ -24,9 +24,9 @@
   ],
   "cpu": {
    "turns": 5783,
-   "p50": 125,
-   "p99": 410,
-   "max": 1114,
+   "p50": 126,
+   "p99": 385,
+   "max": 859,
    "tle": 0
   },
   "v3err": 0
@@ -34,27 +34,33 @@
  "rec": {
   "baselog": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 1000
   },
   "c1log": {
-   "r_div": 364,
+   "r_div": 3,
+   "r_div_ents": 6,
    "first": {
     "raid wait": 0,
-    "raid waitsum": 99,
-    "raid name": 364,
-    "raid start": 365,
-    "raid end": 366,
-    "raid closed": 367
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 10,
+    "raid spike": 30,
+    "raid pause": 106,
+    "raid end": 173,
+    "raid closed": 175
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 1000
+   "rounds": 202
   },
   "c2log": {
    "r_div": 15,
+   "r_div_ents": 15,
    "first": {
     "pass spike": 15,
     "pass enter": 15,
@@ -67,6 +73,7 @@
   },
   "c3log": {
    "r_div": 212,
+   "r_div_ents": 212,
    "first": {
     "lau known": 157,
     "lau noexit": 157,
@@ -80,37 +87,43 @@
    "rounds": 1000
   },
   "pkg3log": {
-   "r_div": 15,
+   "r_div": 3,
+   "r_div_ents": 6,
    "first": {
     "raid wait": 0,
-    "pass spike": 15,
-    "pass enter": 15,
-    "raid waitsum": 99,
-    "raid name": 107,
-    "raid start": 108,
-    "raid target": 109,
-    "pass none": 150
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 10,
+    "pass enter": 18,
+    "pass spike": 26,
+    "raid spike": 33,
+    "raid pause": 55,
+    "pass none": 150,
+    "raid end": 167,
+    "raid closed": 169
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 166
+   "rounds": 219
   }
  },
  "counted": {
-  "run": "react_pkg3log_14",
-  "react_from": 14,
+  "run": "react_pkg3log_2",
+  "react_from": 2,
   "first": {
    "raid wait": 0,
-   "pass spike": 15,
-   "pass enter": 15,
-   "raid waitsum": 99,
-   "raid name": 133,
-   "raid start": 134,
-   "raid target": 135,
-   "raid spike": 147,
+   "raid roam": 3,
+   "raid name": 4,
+   "raid start": 5,
+   "raid target": 10,
+   "pass enter": 18,
+   "pass spike": 26,
+   "raid spike": 33,
+   "raid pause": 55,
    "pass none": 150,
-   "raid end": 168,
-   "raid closed": 169
+   "raid end": 338,
+   "raid closed": 340
   },
   "v3err": 0,
   "report_errors": 0
@@ -118,14 +131,14 @@
  "on": {
   "plain_vs_log_first_divergence": null,
   "rounds": [
-   199,
-   199
+   514,
+   514
   ],
   "cpu": {
-   "turns": 2013,
-   "p50": 39,
-   "p99": 456,
-   "max": 944,
+   "turns": 6590,
+   "p50": 18,
+   "p99": 374,
+   "max": 971,
    "tle": 0
   },
   "v3err_plain": 0

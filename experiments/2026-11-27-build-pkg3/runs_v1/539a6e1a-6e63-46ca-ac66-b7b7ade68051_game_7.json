@@ -1,0 +1,101 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_7",
+ "team": "EMPEROR Tung",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 1768175012,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 185
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 185
+   }
+  ],
+  "rounds": [
+   185,
+   185
+  ],
+  "cpu": {
+   "turns": 1392,
+   "p50": 173,
+   "p99": 635,
+   "max": 1028,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {
+    "pass enter": 89,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 89,
+    "raid waitsum": 99,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  }
+ },
+ "counted": {
+  "run": "rec_pkg3log",
+  "react_from": null
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   185,
+   185
+  ],
+  "cpu": {
+   "turns": 1392,
+   "p50": 157,
+   "p99": 647,
+   "max": 1397,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

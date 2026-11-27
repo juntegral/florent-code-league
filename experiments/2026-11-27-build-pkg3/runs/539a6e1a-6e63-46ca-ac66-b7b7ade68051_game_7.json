@@ -24,9 +24,9 @@
   ],
   "cpu": {
    "turns": 1392,
-   "p50": 173,
-   "p99": 635,
-   "max": 1028,
+   "p50": 140,
+   "p99": 546,
+   "max": 932,
    "tle": 0
   },
   "v3err": 0
@@ -34,23 +34,31 @@
  "rec": {
   "baselog": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 185
   },
   "c1log": {
-   "r_div": null,
+   "r_div": 4,
+   "r_div_ents": 9,
    "first": {
     "raid wait": 0,
-    "raid waitsum": 99
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 23,
+    "raid spike": 28,
+    "raid pause": 35
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 185
+   "rounds": 337
   },
   "c2log": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {
     "pass enter": 89,
     "pass none": 150
@@ -61,39 +69,63 @@
   },
   "c3log": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 185
   },
   "pkg3log": {
-   "r_div": null,
+   "r_div": 4,
+   "r_div_ents": 9,
    "first": {
     "raid wait": 0,
-    "pass enter": 89,
-    "raid waitsum": 99,
-    "pass none": 150
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 23,
+    "raid spike": 28,
+    "raid pause": 35,
+    "pass enter": 109,
+    "pass none": 150,
+    "pass spike": 243
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 185
+   "rounds": 346
   }
  },
  "counted": {
-  "run": "rec_pkg3log",
-  "react_from": null
+  "run": "react_pkg3log_3",
+  "react_from": 3,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 4,
+   "raid name": 5,
+   "raid start": 6,
+   "raid target": 23,
+   "raid spike": 28,
+   "raid pause": 35,
+   "pass enter": 93,
+   "pass none": 150,
+   "pass spike": 239,
+   "raid end": 252,
+   "raid closed": 254
+  },
+  "v3err": 0,
+  "report_errors": 0
  },
  "on": {
   "plain_vs_log_first_divergence": null,
   "rounds": [
-   185,
-   185
+   385,
+   385
   ],
   "cpu": {
-   "turns": 1392,
-   "p50": 157,
-   "p99": 647,
-   "max": 1397,
+   "turns": 4131,
+   "p50": 35,
+   "p99": 461,
+   "max": 858,
    "tle": 0
   },
   "v3err_plain": 0

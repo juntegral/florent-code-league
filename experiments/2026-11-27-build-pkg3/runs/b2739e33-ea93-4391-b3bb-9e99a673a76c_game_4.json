@@ -24,9 +24,9 @@
   ],
   "cpu": {
    "turns": 3060,
-   "p50": 181,
-   "p99": 894,
-   "max": 1558,
+   "p50": 158,
+   "p99": 711,
+   "max": 4744,
    "tle": 0
   },
   "v3err": 0
@@ -34,23 +34,30 @@
  "rec": {
   "baselog": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 457
   },
   "c1log": {
-   "r_div": null,
+   "r_div": 4,
+   "r_div_ents": 26,
    "first": {
     "raid wait": 0,
-    "raid waitsum": 99
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 56,
+    "raid spike": 68
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 457
+   "rounds": 248
   },
   "c2log": {
    "r_div": 59,
+   "r_div_ents": 59,
    "first": {
     "pass enter": 43,
     "pass spike": 59,
@@ -63,40 +70,45 @@
   },
   "c3log": {
    "r_div": null,
+   "r_div_ents": null,
    "first": {},
    "v3err": 0,
    "report_errors": 0,
    "rounds": 457
   },
   "pkg3log": {
-   "r_div": 59,
+   "r_div": 4,
+   "r_div_ents": 26,
    "first": {
     "raid wait": 0,
-    "pass enter": 43,
-    "pass spike": 59,
-    "raid waitsum": 99,
-    "pass skip": 121,
-    "pass none": 150
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 56,
+    "raid spike": 68,
+    "pass enter": 77,
+    "pass none": 150,
+    "pass skip": 215
    },
    "v3err": 0,
    "report_errors": 0,
-   "rounds": 350
+   "rounds": 248
   }
  },
  "counted": {
-  "run": "react_pkg3log_58",
-  "react_from": 58,
+  "run": "react_pkg3log_3",
+  "react_from": 3,
   "first": {
    "raid wait": 0,
-   "pass enter": 43,
-   "pass spike": 59,
-   "raid waitsum": 99,
-   "pass skip": 121,
-   "pass none": 150,
-   "raid name": 563,
-   "raid start": 564,
-   "raid target": 565,
-   "raid end": 588
+   "raid roam": 4,
+   "raid name": 5,
+   "raid start": 6,
+   "raid target": 56,
+   "raid spike": 73,
+   "pass enter": 79,
+   "pass skip": 90,
+   "pass spike": 93,
+   "pass none": 150
   },
   "v3err": 0,
   "report_errors": 0
@@ -104,14 +116,14 @@
  "on": {
   "plain_vs_log_first_divergence": null,
   "rounds": [
-   1000,
-   1000
+   280,
+   280
   ],
   "cpu": {
-   "turns": 18103,
-   "p50": 16,
-   "p99": 507,
-   "max": 1148,
+   "turns": 3932,
+   "p50": 17,
+   "p99": 515,
+   "max": 1815,
    "tle": 0
   },
   "v3err_plain": 0

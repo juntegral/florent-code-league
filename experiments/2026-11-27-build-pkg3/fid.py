@@ -12,6 +12,8 @@ tile t. K = the enemy chain buildings (harvester, conveyor, splitter) alive on t
      record rebuilds there): by design that target does not exist in the counterfactual (12.3; 13.3: the exemption is
      read from the PUPPET lines, the puppet's script and the counterfactual's replay truth: the target tile must hold no
      building of ours in the counterfactual in that round, else the line counts).
+     14.2 (argument 12): a line is also left out when its target was, in the arm in that round or the one before, the
+     part's own builder's tile or one of its 8 neighbours (`exempt_unit`, counted per scene).
      A "retry pending" line names no tile: its tile is the recorded build of that unit in that round (script.json acts,
      through the PUPPET_MAP ids).
   python3 -I fid.py ARM_REPLAY ARM_ERR CF_REPLAY SCRIPT_JSON OPP_TEAM(A|B) PART(C1|C2) [--server SERVER_REPLAY]
@@ -86,15 +88,16 @@ def _tile_of(text):
 
 
 def f2(cf_replay, script_json, b, t, opp, exempt_tiles, arm_rows=None, part_unit=None):
-    """arm_rows, part_unit: when given, a counted `['spike'] no legal target` line of an enemy spike that, in the arm, had
-    the part's own builder (part_unit, the id of the scene's DL line) on its 8 neighbours in that round is also listed in
-    `alt_part_unit` (not an exemption of 12.3: a reading the main session may adopt; counted stays as it is)."""
+    """arm_rows, part_unit (argument 12 14.2): a line is also left out (`exempt_unit`, counted per scene) when the recorded
+    action's target was, in the arm in that round or the round before, the tile of the part's own builder (part_unit: the
+    unit of the scene's DL line) or one of its 8 neighbours: the part's builder is not there in the counterfactual (the
+    part made that difference). The target is the line's tile; for a spike's `no legal target` (no tile: a spike hits its
+    8 neighbours) it is the spike's own tile, so the part's builder stood on one of the spike's neighbours."""
     rows = branch.state_rows(cf_replay)[0]
-    alt = []
     ov = decode.overlays(cf_replay)
     acts = json.load(open(script_json))["acts"]
     rid = {}
-    counted, exempt = [], []
+    counted, exempt, exempt_unit = [], [], []
     for r, uid, text in ov["stdout"]:
         for ln in text.splitlines():
             m = RX_PUP.match(ln.strip())
@@ -125,19 +128,26 @@ def f2(cf_replay, script_json, b, t, opp, exempt_tiles, arm_rows=None, part_unit
                         tile = (a[2], a[3])
             row = {"kind": kind, "r": rr, "id": i, "pos": pos, "text": rest[:100], "tile": tile}
             if tile is not None and tuple(tile) in exempt_tiles:
-                # truth check: the target tile holds no building of the opponent's enemy in the counterfactual then
+                # truth check: the target tile holds no building of ours in the counterfactual then
                 ours = [s for s in ents_at(rows, rr).values() if ast.literal_eval(s[1]) == tuple(tile) and s[4] != opp
                         and s[0] != "builder_bot"]
                 if not ours:
                     exempt.append(row)
                     continue
+            if arm_rows is not None and part_unit is not None:
+                tgt = tuple(tile) if tile is not None else (pos if "no legal target" in rest else None)
+                if tgt is not None:
+                    hit = False
+                    for q in (rr, rr - 1):
+                        pu = ents_at(arm_rows, q).get(part_unit)
+                        if pu is not None and cheb(ast.literal_eval(pu[1]), tgt) <= 1:
+                            hit = True
+                    if hit:
+                        exempt_unit.append(row)
+                        continue
             counted.append(row)
-            if arm_rows is not None and part_unit is not None and "no legal target" in rest:
-                pu = ents_at(arm_rows, rr).get(part_unit)
-                if pu is not None and cheb(ast.literal_eval(pu[1]), pos) <= 1:
-                    alt.append(row)
-    return {"ok": not counted, "counted": counted, "exempt": exempt, "alt_part_unit": alt,
-            "ok_alt": len(counted) == len(alt)}
+    return {"ok": not counted, "counted": counted, "exempt": exempt, "exempt_unit": exempt_unit,
+            "n_counted": len(counted), "n_exempt": len(exempt), "n_exempt_unit": len(exempt_unit)}
 
 
 def scene_check(arm_replay, arm_err, cf_replay, script_json, opp, part, server=None):
