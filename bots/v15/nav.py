@@ -67,6 +67,8 @@ def _walk_base(mem, start, goals, tmpb):
 
 
 def _walk(mem, start, goals, tmpb):
+    if mem.walk_cut:
+        return None                 # cpu.hard_us: an earlier walk of this go_inner stopped at the limit
     if mem.mines:
         tmpb = set(tmpb) | mem.mines
     if mem.danger is not None:
@@ -78,8 +80,15 @@ def _walk(mem, start, goals, tmpb):
     prev = [-2] * mem.N
     prev[start] = -1
     dq = deque([start])
+    clock = mem.walk_clock
+    n = 0
     while dq:
         u = dq.popleft()
+        if clock is not None:
+            n += 1
+            if not n & 63 and clock() > mem.walk_limit:
+                mem.walk_cut = True     # cpu.hard_us (v65): the turn is past the limit; go_inner steps the simple way
+                return None
         if u in goals:
             path = []
             while u != start:
@@ -244,7 +253,11 @@ def walk_cost(mem, start, goals, tmpb):
     prev[start] = -1
     buckets = [[start]]
     c = 0
+    clock = mem.walk_clock
     while c < len(buckets):
+        if clock is not None and clock() > mem.walk_limit:
+            mem.walk_cut = True         # cpu.hard_us (v65): checked at every cost level; go_inner steps the simple way
+            return None
         bucket = buckets[c]
         while bucket:
             u = bucket.pop()

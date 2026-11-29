@@ -1,0 +1,21 @@
+$ python3 -I server_cpu.py <scout cache: 1940 server replays> 30
+('opp', None) {'games': 1026, 'turns': 8400110, 't5': 787696, 't8': 458916, 't10': 154374, 'tled': 150364, 'g8': 280, 'gtle': 158, 'max': 16797} slow kinds {'builder_bot': 762615, 'core': 22622, 'launcher': 2459}
+('us', 30) {'games': 828, 'turns': 3606402, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 3859} slow kinds {}
+('us', 31) {'games': 42, 'turns': 167698, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 3181} slow kinds {}
+('us', 32) {'games': 156, 'turns': 744188, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 3149} slow kinds {}
+EXIT 0
+
+$ python3 -I server_cpu.py <scout cache> 33
+slow us v35 dovre r44 builder_bot 7913 tled=False
+slow us v40 fano r21 core 6242 tled=False
+('opp', None) {'games': 489, 'turns': 3214785, 't5': 152366, 't8': 53179, 't10': 1521, 'tled': 1327, 'g8': 83, 'gtle': 26, 'max': 12176} slow kinds {'launcher': 1952, 'core': 3061, 'builder_bot': 147353}
+('us', 33) {'games': 34, 'turns': 155231, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 2572} slow kinds {}
+('us', 35) {'games': 70, 'turns': 525896, 't5': 1, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 7913} slow kinds {'builder_bot': 1}
+('us', 36) {'games': 35, 'turns': 213504, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 2300} slow kinds {}
+('us', 38) {'games': 35, 'turns': 127539, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 2526} slow kinds {}
+('us', 39) {'games': 35, 'turns': 230509, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 2565} slow kinds {}
+('us', 40) {'games': 140, 'turns': 956981, 't5': 1, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 6242} slow kinds {'core': 1}
+('us', 41) {'games': 35, 'turns': 252826, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 2967} slow kinds {}
+('us', 42) {'games': 35, 'turns': 245616, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 3452} slow kinds {}
+('us', 43) {'games': 70, 'turns': 449507, 't5': 0, 't8': 0, 't10': 0, 'tled': 0, 'g8': 0, 'gtle': 0, 'max': 3494} slow kinds {}
+EXIT 0

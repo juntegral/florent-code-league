@@ -576,7 +576,25 @@ class Builder:
             if self.tmpb:
                 self.tmpb = {k: v for k, v in self.tmpb.items() if v > r}
                 tmp = set(self.tmpb)
-            path = walk_bfs(mem, i, goals, tmp, self.branch_now)
+            hard = self.cfg["cpu"]["hard_us"]
+            if hard:
+                mem.walk_clock = ct.get_cpu_time_elapsed
+                mem.walk_limit = hard
+                mem.walk_cut = False
+                path = walk_bfs(mem, i, goals, tmp, self.branch_now)
+                cut = mem.walk_cut
+                mem.walk_clock = None
+                mem.walk_cut = False
+                if cut:
+                    # cpu.hard_us (v65): the walk stopped past the limit (a slow turn); the simple step, as past soft_us
+                    # above, and a new walk next turn (path None)
+                    self.path = None
+                    self.stats["walk_cut"] = self.stats.get("walk_cut", 0) + 1
+                    if self.logon:
+                        self.ev("walk cut us=%d" % ct.get_cpu_time_elapsed())
+                    return self.go_simple(ct, goals)
+            else:
+                path = walk_bfs(mem, i, goals, tmp, self.branch_now)
             if mem.lau_adj:
                 lau.walk_dl(self, ct, self.branch_now)     # nav.launcher: the walk's verdict (avoid / forced / refuse)
             self.path_key = key

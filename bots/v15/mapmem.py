@@ -90,6 +90,11 @@ class MapMem:
         self.lau_known = set()
         self.lau_new = []
         self.lau_last = None
+        # cpu.hard_us (v65): the clock and the limit of the walk Builder.go_inner runs now (walk_clock None: no check, every
+        # other walk) and whether that walk stopped at the limit (walk_cut; nav._walk / nav.walk_cost return None then)
+        self.walk_clock = None
+        self.walk_limit = 0
+        self.walk_cut = False
         pit = ct.get_pit()
         if pit is not None:
             axis, at, width = pit

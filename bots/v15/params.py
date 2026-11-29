@@ -55,7 +55,7 @@ CFG_LAYOUT = (
     ("eco", ("v4_script_only", "stale", "yield", "conv_first", "stand", "end_tb", "step_off", "generic_keep_ti",
              "generic_start_slack")),
     ("explore", ("grid",)),
-    ("cpu", ("soft_us",)),
+    ("cpu", ("soft_us", "hard_us")),
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
@@ -115,6 +115,18 @@ _g("run")
 #   The identity test fixes it at 0 and 10^9 in both bots (architecture 12 F4).
 #   상태: undecided (work-count budget instead of time is architecture 8 step 6).
 _p("cpu.soft_us", 5000, UNDECIDED)
+# cpu.hard_us — a walk of Builder.go_inner (nav.walk_bfs: nav._walk / nav.walk_cost) stops once the turn has used this much
+#   CPU (us, the engine's clock ct.get_cpu_time_elapsed, checked every 64 tiles of the BFS and at every cost level of the
+#   Dial walk); the builder then takes go_simple's step, as go_inner does when soft_us is passed before the walk, and walks
+#   again next turn. 0 = off (no check: the base's walk).
+#   왜: a slow turn here was never the bot's work. The 7 tled turns of the v64 build and the 3 of the v65 sweep were turns
+#   that cost 0.2-1 ms in a rerun of the same game (the same seed gives the same game); the machine adds 3-15 ms to a
+#   random unit's thread clock now and then (experiments/2026-11-29-v65-cpu/repeat.py, docs/build-v65-cpu-2026-11-29.md).
+#   Such an added stall plus a long walk is what passes 10 ms; the check makes the walk, the turn's largest part (nav, the
+#   profile of c_prof.py), give way. Below hard_us nothing changes (the bot's own largest turn: about 4 ms locally).
+#   출처: the 6 ms of the v65 order (main session) — a design value, no count behind it.
+#   상태: undecided.
+_p("cpu.hard_us", 0, UNDECIDED)
 # rng.seed, rng.yield — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no keys any more).
 #   rng.seed = spawn: a builder's tie-break generator (random_step's shuffle, chain_bfs ties) is seeded from the map width and
 #   height, its birth tile and birth round (builder.Builder.__init__), not from its unit id (v14). rng.yield = tile: of two of
