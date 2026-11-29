@@ -39,7 +39,7 @@ def keep(n):
     return not (n == "diag_placebo.py" or n.startswith(("c_diag_", "ref_", "c_log", "c_report", "main_")))
 
 
-ENT = {"v33x": "main_v33x.py", "v34d": "main_v34d.py", "v34dlog": "c_log_v34d.py", "v33xlog": "c_log_v33x.py", "rusht": "c_log_rusht.py"}
+ENT = {"v33x": "main_v33x.py", "v34e": "main_v34e.py", "v34elog": "c_log_v34e.py", "v34d": "main_v34d.py", "v34dlog": "c_log_v34d.py", "v33xlog": "c_log_v33x.py", "rusht": "c_log_rusht.py"}
 for name, ent in ENT.items():
     if ent not in files:
         continue
