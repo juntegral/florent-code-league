@@ -35,6 +35,10 @@ DXY = ((0, -1), (1, 0), (0, 1), (-1, 0))
 
 from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, LINEK, STACK  # noqa: F401 (params.py world_rules)
 
+# line.live "stack" (v32): a line tile fed by a live harvester holds a titanium stack at least once in 4 output periods (a
+# harvester outputs every FLOW_WINDOW rounds to the least recently used of up to 4 accepting neighbours, doc:1223)
+LIVE_WINDOW = 4 * FLOW_WINDOW
+
 
 def sense_on(cfg):
     """home.sense: HomeState and its alerts exist (the owner of the key; builders ask it for their answer)."""
@@ -148,6 +152,11 @@ class HomeState:
         self.relink_lost = {}        # (x, y) -> {"r", "d" (0 N .. 3 W), "feeders"}: conveyors lost beside an enemy spike
         self.relink_ends = []        # this round: [((x, y), why, entry)] (done / occupied / gone), dec_line prints them
         self.kinds = {}              # published by dec_line.make_alerts: K alert tile -> (comms kind, relink direction)
+        # line.live "stack" (v32, given by dec_line like cov_on): the last round each line tile of mine held titanium
+        self.live_on = False
+        self.ti_seen = {}            # (x, y) -> last round a conveyor / splitter of mine there held a titanium stack
+        self.live = set()            # this round: my live line tiles in vision (titanium within LIVE_WINDOW, Ti harvesters)
+        self.dead_skip = 0           # K2 losses not kept because the tile was not live (stats)
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -243,6 +252,8 @@ class HomeState:
                         info["dropped"] = True
                     info["hp"] = hp
                     mine_at[xy] = info
+                    if self.live_on:
+                        self._live_sense(ct, b, xy, info, r)
                     if xy in self.eset and info["et"] == EntityType.HARVESTER:
                         if "ore" not in info:
                             try:
@@ -255,10 +266,13 @@ class HomeState:
                             adj_ti += 1
                     if xy in self.eset and info["et"] == EntityType.CONVEYOR and \
                             info["dir"] == into_core_dir(xy[0], xy[1], self.cx, self.cy):
-                        try:
-                            res = ct.get_stored_resource(b)
-                        except Exception:
-                            res = None
+                        if self.live_on:
+                            res = info.get("res")       # read once this round by _live_sense
+                        else:
+                            try:
+                                res = ct.get_stored_resource(b)
+                            except Exception:
+                                res = None
                         if res == ResourceType.TITANIUM:
                             nti += 1
                             if kon:
@@ -281,7 +295,10 @@ class HomeState:
                     self.spike_loss = True
                 self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
                 self.stats["losses"] += 1
-                if self.rel_on and info["et"] == EntityType.CONVEYOR and info.get("dir") in DIDX and \
+                if self.live_on and self.rel_on and r - self.ti_seen.get(xy, -10 ** 6) > LIVE_WINDOW and \
+                        info["et"] == EntityType.CONVEYOR and any(cheb1(xy, s) for s in espikes_all):
+                    self.dead_skip += 1     # line.live: a dead tile (no titanium within LIVE_WINDOW) is not re-laid
+                elif self.rel_on and info["et"] == EntityType.CONVEYOR and info.get("dir") in DIDX and \
                         any(cheb1(xy, s) for s in espikes_all):
                     # K2 (12.10 4): a conveyor lost beside an enemy spike (not a splitter or a harvester: review 14; not a
                     # builder's hit without a spike: heal / rebuild's path); self.mine_at is still last round's
@@ -372,6 +389,36 @@ class HomeState:
         elif self.cls == comms.HC_PRESSED:
             self.stats["pressed_rounds"] += 1
 
+    # ---- line.live "stack" (v32)
+    def _live_sense(self, ct, b, xy, info, r):
+        """This round's titanium of my line building b on xy (a conveyor or splitter: its stored stack; a harvester: on
+        titanium ore). Writes info["res"] and ti_seen."""
+        et = info["et"]
+        if et == EntityType.HARVESTER:
+            if "ore" not in info:
+                try:
+                    info["ore"] = ct.get_tile_env(Position(xy[0], xy[1]))
+                except Exception:
+                    info["ore"] = None
+            return
+        try:
+            res = ct.get_stored_resource(b)
+        except Exception:
+            res = None
+        info["res"] = res
+        if res == ResourceType.TITANIUM:
+            self.ti_seen[xy] = r
+
+    def _live_set(self, mine_at, r):
+        out = set()
+        for xy, info in mine_at.items():
+            if info["et"] == EntityType.HARVESTER:
+                if info.get("ore") == Environment.ORE_TITANIUM:
+                    out.add(xy)
+            elif r - self.ti_seen.get(xy, -10 ** 6) <= LIVE_WINDOW:
+                out.add(xy)
+        return out
+
     # ---- package 4 (docs/selection-argument-13.md 12.10 4)
     def _feeders(self, xy, mine_at):
         """The line tiles of mine that fed tile xy (in mine_at): a conveyor beside it facing it, a harvester or a splitter
@@ -418,6 +465,8 @@ class HomeState:
                 info = mine_at.get(xy)
                 if info is not None and info["et"] == EntityType.HARVESTER and info.get("ore") != Environment.ORE_VOLTIUM:
                     src.append(xy)
+        live = self._live_set(mine_at, r) if self.live_on else None
+        self.live = live if live is not None else set()
         deliv = set(src)
         todo = list(src)
         while todo and len(deliv) < 64:
@@ -426,6 +475,8 @@ class HomeState:
             if info is None or info["et"] == EntityType.HARVESTER:
                 continue                                    # a harvester is a source: nothing feeds it
             for u in self._feeders(t, mine_at):
+                if live is not None and u not in live:
+                    continue                                # line.live: a feeder with no titanium of late is a dead branch
                 if u not in deliv:
                     deliv.add(u)
                     todo.append(u)
@@ -478,8 +529,8 @@ class HomeState:
         seen = set() if seen is None else seen
         seen.add(xy)
         for f in sorted(self.relink_lost[xy]["feeders"]):
-            if f in mine_at:
-                return f
+            if f in mine_at and (not self.live_on or f in self.live):
+                return f                        # (line.live: a standing feeder with titanium of late, or a Ti harvester)
             if f in self.relink_lost and f not in seen:
                 g = self.relink_live(f, mine_at, seen)
                 if g is not None:

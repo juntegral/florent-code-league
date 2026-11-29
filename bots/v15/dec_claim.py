@@ -56,7 +56,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost", "mine", "rekill")
+                 "ring", "path", "ghost", "mine", "rekill", "chain_only")
 
 
 def bind(cfg):
@@ -76,6 +76,7 @@ def bind(cfg):
     p.ring = rv is True           # B1: barriers on the first titanium plan's ring
     p.mine = rv == "mine"         # M1 (argument 11 3.1, 12, 13): mines on the ring of every titanium task
     p.rekill = cl["rekill"]
+    p.chain_only = cl["chain_only"] is True        # v32 step 1: no harvester without a planned chain (plan)
     if not (p.rekill is False or p.rekill == "open"):
         raise ValueError("claim.rekill")
     p.path = PATHS[ch["path"]]
@@ -537,9 +538,14 @@ def plan(b, ct, t, r):
     if goals and sources:
         path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
     if path is None or len(path) > lim:
+        if b.logon:
+            print("DL plan_far r%d ore=%d,%d d=%d goals=%d sources=%d path=%s lim=%d ti=%d h=%d" % (
+                r, O % b.W, O // b.W, b.dist_core(O), len(goals), len(sources), "-" if path is None else len(path), lim,
+                ct.get_global_resources(), 1 if has_h else 0), file=sys.stderr)
         # a harvester without a chain only counts for the second tiebreak (R-TIE-02) and denies the ore; a
         # Voltium one gives no ammo, and titanium is short before the salvo, so only claim when rich
-        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti:
+        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti and \
+                not p.chain_only:
             t["claim_only"] = True
             t["jobs"] = [] if has_h else [("h", O)]
         else:

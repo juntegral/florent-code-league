@@ -57,14 +57,14 @@ CFG_LAYOUT = (
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
-    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink")),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live")),
     ("ring", ("hold", "hold2", "corners", "cover")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass")),
-    ("claim", ("first", "contest", "ghost", "rekill", "assign")),
+    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
 )
@@ -313,6 +313,14 @@ _p("claim.ghost", False, SWITCH)
 #   출처: docs/selection-argument-11.md 3.2, 8 item 5, 12, 13 (verdict-arg10 V4: this turn's sensing only).
 #   상태: switch (False in the base; "open" in entries.PKG2).
 _p("claim.rekill", False, SWITCH)
+# claim.chain_only — True (v32, docs/build-v32-2026-11-29.md 1): a titanium ore whose chain cannot be planned now (no path from
+#   a source of mine to the ore within econ.max_chain / max_chain_far) gets no harvester at all: the task ends R_BLOCKED
+#   (plan_far) instead of the econ.far_ore "claim_only" harvester. Off: the base (claim_only when the stock >= 300).
+#   왜: a harvester raises every build cost by 5% (R-SCALE-01, doc:1334) and gives nothing without a chain (R-HAR-01/02);
+#   of 309 of our Ti harvesters (60 server games) 93 were never connected, 73 of them with no chain started, median 12
+#   tiles from our core (experiments/2026-11-27-cut-count/README.md 3); claim_only is the plan path that builds exactly
+#   those (dec_claim.plan). The builder is free for the next ore at once. 상태: switch (off in BASE26; True in V32).
+_p("claim.chain_only", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -354,6 +362,7 @@ _p("chain.ring", False, SWITCH)
 #   bfs method is bots/v14 builder.plan's chain_bfs call.
 #   상태: switch (판정 보류: bfs is the base; risk = A2, "스위치로 둠, 더 필요", docs/verdict-arg8.md:19; the status was
 #   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
+#   v32 (docs/build-v32-2026-11-29.md 3): "risk" in entries.V32 (a re-planned chain after a cut goes round the spike that cut it).
 _p("chain.path", "bfs", SWITCH)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
@@ -618,6 +627,18 @@ _p("line.relay", False, SWITCH)
 #   왜: I6 H11 (다시 잇는 때 = 위협이 떠남 + 생산자가 삶, 1단계 가설); 36 empty cases with a live upstream in 60 games.
 #   출처: docs/selection-argument-13.md 3.2, 12.5, 12.10. 상태: switch (off in BASE26; "core" in PKG4).
 _p("line.relink", False, SWITCH)
+# line.live — "stack" (v32, docs/build-v32-2026-11-29.md 2): the core knows which of its line tiles carry titanium from a live
+#   harvester: every conveyor / splitter of mine in the core's vision that holds a titanium stack this round is marked
+#   (get_stored_resource), and a line tile is live while its last titanium stack is at most LIVE_WINDOW rounds old (a
+#   titanium harvester of mine in vision is live while it stands). K1's delivering tiles (HomeState.deliv) are then traced
+#   up from the delivering entrances through live tiles only (no dead side branch), and K2 names a lost conveyor only when
+#   it was live when lost (no dead line is re-laid). LIVE_WINDOW = 4 x FLOW_WINDOW: a harvester outputs one stack every 4
+#   rounds to the least recently used of up to 4 accepting neighbours (doc:1223), so a fed tile holds titanium at least
+#   once in 16 rounds. Values: False | "stack". Needs home.sense and K1 or K2 to act.
+#   왜: K1 laid 28/326 mines beside dead side branches and K2 re-laid 111 dead-line tiles (751 Ti): the core did not know
+#   which entrance lines have a live titanium harvester upstream (docs/verdict-arg13.md 14, 22, 34).
+#   상태: switch (off in BASE26; "stack" in V32).
+_p("line.live", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally

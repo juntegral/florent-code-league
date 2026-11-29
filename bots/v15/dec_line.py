@@ -65,7 +65,7 @@ class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
     __slots__ = ("heal", "rebuild", "out_vision", "guard", "ring_hold", "ring2", "corners", "out_on", "ring", "relay",
-                 "cover", "relink", "kon")
+                 "cover", "relink", "kon", "live")
 
 
 def bind(cfg):
@@ -88,6 +88,9 @@ def bind(cfg):
     p.cover = rg["cover"] == "mine_any" and rg["cover"] is not True
     p.relink = ln["relink"] == "core" and ln["relink"] is not True
     p.kon = p.cover or p.relink
+    p.live = ln["live"] == "stack"                # v32 step 2: the core's live-line knowledge for K1 / K2 (world_home)
+    if not (ln["live"] is False or p.live):
+        raise ValueError("line.live")
     return p
 
 
@@ -1885,6 +1888,7 @@ class CoreLine:
         hs = core.hs
         hs.cov_on = bool(p.cover and hs.on)
         hs.rel_on = bool(p.relink and hs.on)
+        hs.live_on = bool(p.live and p.kon and hs.on)
         self.cov_cur = None
         self.cov_n = None
         self.cov_al = False          # cov_cur is in the alert list (`cover alert` said for it)
