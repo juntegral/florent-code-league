@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/fcode run *)",
+      "Bash(/home/user/florent-code-league/.venv/bin/fcode run *)",
+      "Bash(fcode run *)",
+      "Bash(python3 -I experiments/*)",
+      "Bash(python3 -I tools/*)",
+      "Read(maps/**)"
+    ]
+  }
+}
