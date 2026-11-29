@@ -1680,3 +1680,7 @@
 
 - `docs/build-v62-openings-2026-11-29.md`(cb9b287): 11개 지도 × 두 자리 초반 정석(r≤14)을 만들었으나 시험한 6개 지도 모두에서 r100 이어진 Ti가 떨어지고(fano 0 대 3 등) V60 대 12판을 모두 짐, 러시 봇 대 heimaey 두 자리를 새로 짐. 원인: 코어가 가까운 지도는 적이 r8–9에 보여 정석이 끊기는데, 평소 판단이 반쯤 지은 정석 건물을 이어받지 못해 수입이 0 근처에 머묾. MAPCFG에 넣지 않음(데이터와 `race.sched_cap`은 꺼진 채 남음). 고치려면 평소 판단이 이미 있는 건물을 이어받아야 함 — 큰 일, 미룸.
 - 새 8개 지도 가운데 5개(sognefjord, aland, andoya, lofoten, samso)는 에이전트 쪽 권한 검사가 게임 실행을 막아 시험하지 못함(사용자에게 알림).
+
+## 2026-11-29 20:2x UTC — 지도 알아내기 새 8개 지도 점검 끝 (메인 세션 셸)
+
+- `experiments/2026-11-29-v57/check.py`로 sognefjord, aland, andoya, gotland, varanger, lofoten, samso, inari × 두 자리: 16/16 r0에 맞게 알아냄(gotland/varanger 열쇠 겹침도 가름), 예외 0, 10 ms 넘는 턴 0, 가장 긴 턴 2.8 ms. 앞 7개 지도 14/14와 합쳐 30/30.
