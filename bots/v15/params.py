@@ -67,13 +67,15 @@ CFG_LAYOUT = (
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
     ("siege", ("keep",)),
-    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
+    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate", "cut_idle")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k")),
+    ("medic", ("on", "n", "ti", "from", "hold", "wait")),
+    ("rewatch", ("on", "quiet", "drop", "unmapped")),
 )
 
 
@@ -218,6 +220,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "tier"): (223, 80, 77),
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
+    ("medic", "on"): (224, 40, 77),
+    ("rewatch", "reopen"): (225, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -387,6 +391,11 @@ _p("claim.backoff", 0, SWITCH)
 #   (experiments/2026-11-29-zero-conn/README.md M3); claim.chain_only gates our half too (it lowered local Ti built).
 #   상태: switch (False in V32B; True in V33R).
 _p("claim.far_gate", False, SWITCH)
+# claim.cut_idle — v51 (False = off): assign_greedy gives a cut titanium line (an ore lam.on_cut marked) only to a free
+#   builder that reported idle (R_IDLE); with none it stays open (medic "cut" then asks for a builder).
+#   왜: v51 local cutt senja B: ore (22,17) cut r135, given r139 to a builder busy in another branch, never planned; 21 of
+#   40 cuts with the spike gone and >= 150 Ti were never planned (experiments/2026-11-29-v51/cutan.py). 상태: switch.
+_p("claim.cut_idle", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -1504,3 +1513,48 @@ def as_cfg(*sets):
             and not flat["raid.off"]:
         raise ValueError("raid.pick / raid.order / raid.sd need raid.off")
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}
+
+# =====================================================================================================================
+# medic (v51, "econ.medic"; docs/build-v51-2026-11-29.md): hands for the cut lines. core_unit.medic_extra
+# =====================================================================================================================
+_g("core_unit")
+
+# medic.on — v51 (False = off, the base): target_builders asks medic.n more builders (at most bots.n_max) while the core's
+#   titanium inflow (rate / 2.5) is below regrow's target (1 + r / 40, at most regrow.cap) less 0.5 and the stock pays a
+#   builder plus medic.ti; then for medic.hold rounds. Marks: DL medic on, V3CLOG medic on.
+#   왜: v50 local (experiments/2026-11-29-v51/cutan.py on 24 games): of 80 cuts 21 laid again by r400; in 46 of the 59
+#   others no plan for the ore at all while the builders were in ld / unspike / raid (task 30-40% of builder rounds), with
+#   300-1100 Ti in stock and 4 builders (n_open). Theory 2 (experiments/2026-11-29-econ-theory/README.md): q is the lever.
+#   상태: switch.
+#   "cut" (v51): only while a cut titanium line (an ore lam.on_cut marked, from rewatch or a builder's R_REOPEN) waits on
+#   the board untaken medic.wait rounds; True = the inflow form above (tried: local recovery 23-26% vs v50 35-38%).
+_p("medic.on", False, SWITCH)
+# medic.n — the extra builders (one more than the ld + unspike share of 4 builders takes on average, about 1.2).
+_p("medic.n", 2, UNDECIDED)
+# medic.ti — the stock above a builder's cost from which the extra builders are spawned (a harvester and a short chain).
+_p("medic.ti", 60, UNDECIDED)
+# medic.from — the first round (the opening's own builders are out by then).
+_p("medic.from", 60, UNDECIDED)
+# medic.hold — rounds the extra builders stay wanted after the last round the condition held.
+_p("medic.hold", 60, UNDECIDED)
+# rewatch.on — v51 (False = off, the base): the core watches its entrance tiles; an entrance that delivered titanium and
+#   then held none for rewatch.quiet rounds reopens the closed titanium ores whose chain joined there, as cut lines (first
+#   on the board with lam.relink). Marks: DL rewatch reopen, V3CLOG rewatch reopen.
+#   왜: v50 local (experiments/2026-11-29-v51/cutan.py, 24 games): in 46 of 59 cuts never laid again by r400 the ore was
+#   not planned again at all; the core counted cut=0 (no builder saw the loss), e.g. cutt-v50 dovre B: a line cut r67 at
+#   d = 1, its spike dead 16 rounds later, 410 Ti, the ore given again only at r441 (regrow's guard: other work open).
+#   상태: switch.
+_p("rewatch.on", False, SWITCH)
+# rewatch.quiet — rounds without titanium on a delivering entrance before it counts as cut (a harvester's stack comes
+#   every 4 rounds, R-HAR-02; three missed stacks).
+_p("rewatch.quiet", 12, UNDECIDED)
+# medic.wait — rounds a cut line waits on the board untaken before medic "cut" asks for its builder.
+_p("medic.wait", 5, UNDECIDED)
+# rewatch.drop — 0 = off; else an entrance whose titanium rounds in the last 20 are this many fewer than in the 20 before
+#   (one harvester is 5 stacks in 20 rounds, R-HAR-02) fires too, at most once in 40 rounds: a cut in a merged line.
+#   왜: v51 local (rewatch quiet only): the r67 dovre cut fed entrance (27,26) with two other chains, which never went
+#   quiet. 상태: undecided.
+_p("rewatch.drop", 0, UNDECIDED)
+# rewatch.unmapped — a fire also reopens the delivered titanium ores (lam.done) that no R_JOIN mapped to any entrance
+#   (29 of 47 fires reopened nothing: the ore's entrance was never reported). 상태: switch.
+_p("rewatch.unmapped", False, SWITCH)

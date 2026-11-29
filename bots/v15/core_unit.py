@@ -83,6 +83,10 @@ class CoreUnit:
         self.lam_on = self.lam.on
         self.rg_blocked = {}      # regrow.reopen (v46): ore (x, y) -> R_BLOCKED ends so far
         self.rg_next = {}         # regrow.reopen (v46): ore (x, y) -> first round of its next try after a block
+        self.medic_until = 0      # medic.on (v51): the extra builders are wanted until this round
+        self.rw_last = [-1] * 8   # rewatch.on (v51): entrance k -> the last round its conveyor held titanium
+        self.rw_fired = [-1] * 8  # rewatch.on (v51): entrance k -> the round its ores were last reopened
+        self.rw_hist = [[] for _ in range(8)]   # rewatch.drop (v51): entrance k -> rounds (last 40) it held titanium
         self.volt_blocked = set()
         self.volt_last = 0
         self.volt_last_r = 0
@@ -803,6 +807,7 @@ class CoreUnit:
             keep = self.strike.home_keep(self)      # strike.home_keep (dec_strike)
             return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
         base = min(self.n_max, self.n_open)
+        base = min(self.n_max, base + self.medic_extra(ct, r))     # medic.on (v51): hands for a starved economy
         bc = self.cfg["bots"]
         if not bc["lean"] or r < bc["lean_from"] or self.alarm or self.clock_rho() > 0 or \
                 ct.get_hp() < ct.get_max_hp() or defend.core_reserve(self.cfg, self, ct):
@@ -816,6 +821,92 @@ class CoreUnit:
         if t < ne and not self.lean_worth(ct, r):
             t = ne          # the saving does not pay a later respawn yet: no cull
         return max(bc["lean"], min(base, t))
+
+    def rewatch_step(self, ct, r):
+        """rewatch.on (v51, docs/build-v51-2026-11-29.md): the core watches its 8 entrance tiles. An entrance whose
+        conveyor held titanium and then held none for rewatch.quiet rounds (its conveyor gone or starved) had its line
+        cut somewhere, seen by a builder or not: every closed titanium ore whose chain joined there (ore_entr, R_JOIN)
+        goes back on the board as open and as a cut line (lam.on_cut: dec_claim.key0 puts it first, rho 54), once per
+        delivery. A standing delivering harvester ends at once as delivered (regrow's form). Not on an economy map."""
+        rc = self.cfg["rewatch"]
+        if not rc["on"] or self.eco:
+            return
+        mem = self.mem
+        for k, (x, y) in enumerate(self.etiles):
+            if 0 <= x < self.W and 0 <= y < self.H:
+                i = y * self.W + x
+                if mem.bteam[i] == 1 and mem.bkind[i] == K_CONV and mem.bid[i] > 0:
+                    try:
+                        if ct.get_stored_resource(mem.bid[i]) == ResourceType.TITANIUM:
+                            self.rw_last[k] = r
+                            self.rw_hist[k].append(r)
+                    except Exception:
+                        pass
+            h = self.rw_hist[k]
+            while h and h[0] <= r - 40:
+                h.pop(0)
+        for k, last in enumerate(self.rw_last):
+            why = None
+            if last >= 0 and r - last >= rc["quiet"] and self.rw_fired[k] < last:
+                why = "quiet"
+            elif rc["drop"] and r >= 40 and r - self.rw_fired[k] >= 40:
+                # a merged line: the entrance still carries the other chains' stacks, but one harvester's worth (a stack
+                # every 4 rounds, 5 in 20) or more is gone from the last 20 rounds against the 20 before
+                now = sum(1 for t in self.rw_hist[k] if t > r - 20)
+                if len(self.rw_hist[k]) - now - now >= rc["drop"]:
+                    why = "drop"
+            if why is None:
+                continue
+            self.rw_fired[k] = r
+            n = 0
+            for o, e in list(self.ores.items()):
+                kk = self.ore_entr.get(o)
+                if e["kind"] != 0 or e["state"] != comms.ST_CLOSED:
+                    continue
+                if kk != k and not (kk is None and rc["unmapped"] and self.lam_on and o in self.lam.done):
+                    continue        # rewatch.unmapped: a delivered ore whose entrance the core never heard of, too
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+                if self.lam_on:
+                    self.lam.on_cut(self, e, r)
+                n += 1
+            self.stats["rewatch_fire"] = self.stats.get("rewatch_fire", 0) + 1
+            self.stats["rewatch_reopen"] = self.stats.get("rewatch_reopen", 0) + n
+            dl(self.cfg, ct, "rewatch", "reopen", "k=%d n=%d %s quiet=%d" % (k, n, why, r - last), self.etiles[k])
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d rewatch reopen k=%d n=%d why=%s quiet=%d ti=%d" % (
+                    r, k, n, why, r - last, ct.get_global_resources()), file=sys.stderr)
+
+    def medic_extra(self, ct, r):
+        """medic.on (v51, docs/build-v51-2026-11-29.md): extra builders while the titanium inflow at the entrances (rate /
+        2.5 = delivering harvesters) is below regrow's target 1 + r / 40 less 0.5 and the stock pays a builder plus
+        medic.ti: the cut lines wait for a free builder while the stock grows (v50 local: 4 builders, 1100 Ti, inflow 0.2
+        harvesters r150-r200). Once on, it stays on medic.hold rounds (no cull and respawn churn). Not on an economy map."""
+        md = self.cfg["medic"]
+        if not md["on"] or self.eco or r < md["from"]:
+            return 0
+        if r < self.medic_until:
+            return md["n"]
+        target = min(self.cfg["regrow"]["cap"], 1 + r // 40)
+        have = self.rate / 2.5
+        if ct.get_global_resources() < ct.get_builder_bot_cost() + md["ti"]:
+            return 0
+        if md["on"] == "cut":
+            # a cut line (lam.on_cut: rewatch or a builder's R_REOPEN) waits on the board untaken for medic.wait rounds
+            wait = sum(1 for e in self.ores.values() if e["kind"] == 0 and e["state"] == comms.ST_OPEN and
+                       e["asg"] == comms.ASG_NONE and "cut" in e and r - e["cut"] >= md["wait"])
+            if not wait:
+                return 0
+        elif have >= target - 0.5:
+            return 0
+        self.medic_until = r + md["hold"]
+        self.stats["medic_on"] = self.stats.get("medic_on", 0) + 1
+        dl(self.cfg, ct, "medic", "on", "have=%.1f target=%d ti=%d" % (have, target, ct.get_global_resources()),
+           (self.cx, self.cy))
+        if self.cfg["debug"]["log"]:
+            print("V3CLOG r=%d medic on have=%.1f target=%d ti=%d n=%d" % (
+                r, have, target, ct.get_global_resources(), self.n_eco(ct)), file=sys.stderr)
+        return md["n"]
 
     def lean_worth(self, ct, r):
         """bots.lean (v36): a builder's +20 on the scale (R-SCALE-06) costs 0.2 x base spending a round; with the income
@@ -1204,6 +1295,7 @@ class CoreUnit:
         if self.split and self.near is None:
             self.posture_class(r)
         self.measure_rate(ct)
+        self.rewatch_step(ct, r)
         self.process_reports(ct, r)
         dec_line.core_relay_tick(self.line, self, r)        # line.relay True: a held reopen whose builder died or whose W ran out
         dec_claim.core_contest_step(self, r)
