@@ -63,7 +63,7 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
@@ -904,6 +904,12 @@ _p("raid.order", "core", SWITCH)
 #   this round (0 = only at the raid's end), removing its +20 from our cost scale (R-SCALE-06, P47).
 #   출처: docs/selection-argument-12.md 16.3. 상태: switch (0).
 _p("raid.sd", 0, SWITCH)
+# raid.spawn_after — v33b, with raid.pick "spawn": False (spawn as soon as v33's conditions hold, r4 in the 12 local games)
+#   or (n, R): the raider is spawned only once the core sees >= n of my Ti lines delivering into it (HomeState.n_live_in:
+#   entrance conveyors with a titanium stack within FLOW_WINDOW, entrance Ti harvesters; needs ring.cover or line.relink)
+#   or at round R, whichever first. 왜: v33's r4 spawn took a builder's cost and +20 scale from the opening (local r150
+#   connected Ti 1.90 vs v32b 2.90, docs/build-v33-2026-11-29.md). 상태: switch (False).
+_p("raid.spawn_after", False, SWITCH)
 # nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
 #   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
 #   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,
@@ -1062,6 +1068,7 @@ def as_cfg(*sets):
         raise ValueError("ring.cover / line.relink need home.sense")   # HomeState is off without it (world_home.py:90)
     if flat["raid.dry"] and flat["raid.off"]:
         raise ValueError("raid.dry and raid.off")      # two raid triggers on one raider slot (argument 12 12.10 item 1)
-    if (flat["raid.pick"] != "roam" or flat["raid.order"] != "core" or flat["raid.sd"]) and not flat["raid.off"]:
+    if (flat["raid.pick"] != "roam" or flat["raid.order"] != "core" or flat["raid.sd"] or flat["raid.spawn_after"]) \
+            and not flat["raid.off"]:
         raise ValueError("raid.pick / raid.order / raid.sd need raid.off")
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}

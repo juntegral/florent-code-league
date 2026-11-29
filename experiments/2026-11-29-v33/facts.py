@@ -4,13 +4,14 @@
     end / self-destruct round and why;
   - writes S/rows.jsonl for experiments/2026-11-29-v32/conn_count.py (both seats of the A=v33 games: our and the opponent's
     r150 connected Ti, timed-out turns, max unit-turn).
-  python3 -I experiments/2026-11-29-v33/facts.py S"""
+  python3 -I experiments/2026-11-29-v33/facts.py S [TAG]   (TAG v33 (default) or v33b: games TAG and TAGlog)"""
 import json, os, re, sys
 S = sys.argv[1]
 MAPS = ("senja", "fano", "dovre", "hallands", "tjorn", "heimaey")
-print("$ python3 -I experiments/2026-11-29-v33/facts.py %s" % S)
+T = sys.argv[2] if len(sys.argv) > 2 else "v33"
+print("$ python3 -I experiments/2026-11-29-v33/facts.py %s" % " ".join(sys.argv[1:]))
 rows = []
-for tag in ("v33", "v33log"):
+for tag in (T, T + "log"):
     for m in MAPS:
         for seat in "AB":
             n = "%s_%s_%s_s1" % (tag, m, seat)
@@ -19,8 +20,8 @@ for tag in ("v33", "v33log"):
             tb = sum(1 for l in err if "Traceback" in l)
             rep = sum(1 for l in err if l.startswith("REPORT"))
             res = "win" if js["winner"] == seat else "loss"
-            line = "%-6s %-9s v33 seat %s  %s r%-4d %-19s traceback %d report %d" % (tag, m, seat, res, js["turns"], js["win_condition"], tb, rep)
-            if tag == "v33log":
+            line = "%-7s %-9s us seat %s  %s r%-4d %-19s traceback %d report %d" % (tag, m, seat, res, js["turns"], js["win_condition"], tb, rep)
+            if tag.endswith("log"):
                 f = {}
                 kinds = {"ring": 0, "cut": 0}
                 for l in err:
@@ -48,9 +49,9 @@ for tag in ("v33", "v33log"):
                     line += " (wait %s)" % f.get("wait", "-")
             else:
                 rp = os.path.join(S, "rep", n + ".replay")
-                rows.append({"replay": rp, "seat": seat, "tag": "v33", "map": m, "seed": 1})
+                rows.append({"replay": rp, "seat": seat, "tag": T, "map": m, "seed": 1})
                 rows.append({"replay": rp, "seat": "B" if seat == "A" else "A", "tag": "v32b_opp", "map": m, "seed": 1})
             print(line)
-with open(os.path.join(S, "rows.jsonl"), "w") as fh:
+with open(os.path.join(S, "rows_%s.jsonl" % T), "w") as fh:
     for r in rows:
         fh.write(json.dumps(r) + "\n")

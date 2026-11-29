@@ -98,11 +98,12 @@ class CoreUnit:
         self.raid_ever = False
         self.raid_r_name = None
         self.raid_wait_done = False
-        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0}
+        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0, "early": 0}
         # v33 raid.pick "spawn" (argument 12 15.1, 16.3): the core spawns the raider; raid_sp its number while it is in
         # workers (n_eco leaves it out); raid.sd: the round it self-destructs (the core drops it from workers then)
         self.raid_pick = cfg["raid"]["pick"]
         self.raid_sd = int(cfg["raid"]["sd"] or 0)
+        self.raid_after = cfg["raid"]["spawn_after"]       # v33b: False or (n live Ti lines into the core, round)
         self.raid_sp = None
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
@@ -639,6 +640,8 @@ class CoreUnit:
             fail.append("hit")
         if en is not None and self.raid_sd and r + max(abs(en[0] - self.cx), abs(en[1] - self.cy)) >= self.raid_sd:
             fail.append("late")         # it could not reach the enemy core before its raid.sd round
+        if self.raid_after and r < self.raid_after[1] and self.hs.n_live_in < self.raid_after[0]:
+            fail.append("early")        # raid.spawn_after (v33b): the opening economy first
         tb = self.target_builders(ct, r)
         ne = self.n_eco(ct)
         if ne < tb or self.cull or self.n_spawned < self.n_open:
@@ -669,8 +672,8 @@ class CoreUnit:
         self.raid_ever = True
         self.raid_r_name = r
         self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
-        p3(self.cfg, ct, None, "raid spawn", (self.cx, self.cy), "n=%d r=%d ti0=%d ti=%d s=%s target=%d n_eco=%d nalive=%d" % (
-            num, r, ti0, ct.get_global_resources(), sc, tb, ne, self.n_alive(ct)))
+        p3(self.cfg, ct, None, "raid spawn", (self.cx, self.cy), "n=%d r=%d ti0=%d ti=%d s=%s target=%d n_eco=%d nalive=%d live_in=%d" % (
+            num, r, ti0, ct.get_global_resources(), sc, tb, ne, self.n_alive(ct), self.hs.n_live_in))
         p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d pick=spawn en=%d,%d" % (num, r, en[0], en[1]))
         dl(self.cfg, ct, "raid.off", "name", "n%d" % num, (self.cx, self.cy))
 

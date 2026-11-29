@@ -144,6 +144,7 @@ class HomeState:
         self.k_ever = False          # a K alert was carried once: S_NEWNUM carries the kind bits from then on (core_unit)
         self.ring2 = None            # the tiles at Chebyshev 2 of the 2x2 block, in the map, not wall / void (first update)
         self.ent_ti = {}             # entrance tile -> last round a titanium stack stood on its conveyor into the core
+        self.n_live_in = 0           # v33b raid.spawn_after: my Ti lines delivering into the core now (len of _k_update's src)
         self.deliv = set()           # this round: my line tiles that deliver titanium (traced up from the delivering entrances)
         self.cover_targets = {}      # this round: cover tile (x, y) -> weight (delivering line tiles among its 8 neighbours)
         self.cover_why = {}          # this round: ring2 tile -> why it is not a cover target although it touches deliv
@@ -465,6 +466,7 @@ class HomeState:
                 info = mine_at.get(xy)
                 if info is not None and info["et"] == EntityType.HARVESTER and info.get("ore") != Environment.ORE_VOLTIUM:
                     src.append(xy)
+        self.n_live_in = len(set(src))
         live = self._live_set(mine_at, r) if self.live_on else None
         self.live = live if live is not None else set()
         deliv = set(src)
