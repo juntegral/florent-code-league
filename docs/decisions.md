@@ -1603,3 +1603,8 @@
 - v38 서버 35판 25–10(상대 5팀, v36과 같은 상대 없음 — 승률 비교 못 함). EMPEROR Tung 2–5, Merch Trader 2–5; 진 10판 중 센티넬 러시 패배 6.
 - 짓기 `docs/build-v40-2026-11-29.md`(be670b6), `docs/build-v41-2026-11-29.md`(39febfb), `docs/build-v43-2026-11-29.md`(b39ca53). v40+v41을 함께 켠 V42는 러시 봇 대 heimaey A에서 r116에 무너짐(하나씩은 r327–345, `experiments/2026-11-29-v42/README.md`): 덮개가 적을 센티넬 셋으로 돌리고, 코어 곁 안전 칸 하나에 고치는 빌더 셋이 줄 서서 하나만 고침. 고침: `defense.heal_free`(고치는 빌더가 빈 코어 곁 칸으로), `defense.rush_free`(빌더가 선 대응 칸 건너뜀).
 - 로컬 V43: 러시 봇 대 4–2(v39 3–3), heimaey A 이김 r745, V39 대 5–7(자리 B 우세 꼴), 예외·시간 초과 0. 메가믹스 규칙(`CLAUDE.md`)대로 올린다. 서버에서 볼 것: 센티넬 러시 패배 수, r150 이어진 Ti(덮개 띠의 Ti 비용).
+
+## 2026-11-29 15:36 UTC — v40(= V44: v39 + 덮개를 가까운 띠부터) 활성
+
+- v39 서버 35판 17–18(상대: Juusto, Coreflood, Fable Maximus, Clankers, 404NameNotFound), r150 이어진 Ti 2.44/3.71(v38 3.35/2.81, 상대가 다름). 같은 상대·같은 지도로 직전 판과 견줌(`ops/flips.md`): Coreflood fano·heimaey L→W, senja W→L; Juusto senja L→W, dovre W→L; 404 senja W→L; Fable·Clankers 변화 없음 — 뒤집힘 3 대 3.
+- 짓기 `docs/build-v44-2026-11-29.md`(e77da15): 러시 봇 대 fano A 패배(r174)는 덮개 띠 4 자체 — 띠 전체에서 무거운 칸부터 골라 거리 3 칸이 r20–22에 먼저 가고, 거리 2 칸 경보는 r29에야 나와 적 쪽 일을 막 놓은 빌더를 붙잡음(v41에서는 그 빌더가 지나가며 가시·센티넬로 적 Ti를 말림). 고침 `ring.cover_near`: 가까운 띠부터. fano A 4개 시드 모두 W463(V43 0/4), 러시 봇 대 5–1, V43 대 8–4, 예외·시간 초과 0(47판). heimaey B r551은 남음(고침이 Ti를 다 먹어 반격 센티넬을 못 삼, 추론).

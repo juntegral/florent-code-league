@@ -1,10 +1,10 @@
 # 지도별 뒤집힘 (생성: `ops/flips.py`; 손으로 고치지 않음)
 
 칸: 우리 판 번호와 결과(W/L)를 시간 순으로. **L→W** = 전에 진 지도를 이긴 것, *W→L* = 전에 이긴 지도를 진 것.
-합계: L→W 91, W→L 48. 다시 붙일 상대(마지막 판이 진 지도가 있음): 18팀.
+합계: L→W 94, W→L 51. 다시 붙일 상대(마지막 판이 진 지도가 있음): 18팀.
 
 
-- **404NameNotFound**: dovre: v30L v30L v30W v35W **L→W**; fano: v30L v30L v35L; hallands: v30L v35L; heimaey: v30L v35L; oresund: v30W v35W; senja: v30W v30W v35W; tjorn: v30W v35L *W→L*
+- **404NameNotFound**: dovre: v30L v30L v30W v35W v39W **L→W**; fano: v30L v30L v35L v39L; hallands: v30L v35L v39L; heimaey: v30L v35L v39L; oresund: v30W v35W v39W; senja: v30W v30W v35W v39L *W→L*; tjorn: v30W v35L v39L *W→L*
 - **5m**: dovre: v30W v30W v32W v36W; fano: v30W v30W v30W v30W v32W v36W; hallands: v30L v30L v30L v32W v36W **L→W**; heimaey: v30W v30W v30W v30W v32W v36W; oresund: v30W v30W v30W v30W v30W v32W v36W; senja: v30W v30W v30W v32W v36W; tjorn: v30W v30W v30W v30W v32W v36W
 - **AlphaDuck**: dovre: v28L v30L v30L v32W v35L **L→W** *W→L*; fano: v28L v30L v30L v32L v35L; hallands: v28L v30L v32L v35L; heimaey: v28L v30L v32L v35L; oresund: v28W v30W v32W v35W; senja: v28L v30L v30L v32L v35L; tjorn: v28L v30L v32L v35L
 - **Askar City**: dovre: v30W v30W v30W v32W v32W; fano: v30W v30W v32W v32W; hallands: v30W v30W v32W; heimaey: v30W v32W v32W; oresund: v30W v32W; senja: v30W; tjorn: v30L v30W v30W v32W **L→W**
@@ -12,17 +12,17 @@
 - **Big O**: dovre: v30L v30L v32W v32W v38W **L→W**; fano: v30L v30L v30W v32W v38W **L→W**; hallands: v30W v30W v32W v38W; heimaey: v30W v30W v32W v38W; oresund: v30W v30W v32W v38W; senja: v30W v32W v32W v38W; tjorn: v30L v30W v32L v38W **L→W** *W→L* **L→W**
 - **ChickenDinner**: dovre: v30W; heimaey: v30W; senja: v30W
 - **Chikibamboy**: dovre: v30L v30L v30W v32L v35W **L→W** *W→L* **L→W**; fano: v30W v30W v32W v35W; hallands: v32W v35W; heimaey: v30L v30L v30W v30W v32W v35W **L→W**; oresund: v30W v30W v30W v32W v35W; senja: v30L v32W v35W **L→W**; tjorn: v30L v32L v35W **L→W**
-- **Clankers**: dovre: v30L v30L v32L v33W **L→W**; fano: v30W v32L v33L *W→L*; hallands: v30L v32L v33L; heimaey: v30L v30W v32L v33L **L→W** *W→L*; oresund: v30W v32W v33W; senja: v30W v32L v33L *W→L*; tjorn: v30L v30L v32L v33L
+- **Clankers**: dovre: v30L v30L v32L v33W v39W **L→W**; fano: v30W v32L v33L v39L *W→L*; hallands: v30L v32L v33L v39L; heimaey: v30L v30W v32L v33L v39L **L→W** *W→L*; oresund: v30W v32W v33W v39W; senja: v30W v32L v33L v39L *W→L*; tjorn: v30L v30L v32L v33L v39L
 - **Cookie SE**: dovre: v28L v29L v29L v30L v32L; fano: v28L v29L v29L v30L v32W **L→W**; hallands: v28W v29L v29L v30L v30L v32W *W→L* **L→W**; heimaey: v28L v29L v29L v30L v30L v32W **L→W**; oresund: v28W v29W v29W v30W v30W v30W v32W; senja: v28L v29L v29L v30L v30L v32L; tjorn: v28W v29W v29W v30L v32W *W→L* **L→W**
-- **Coreflood**: dovre: v30L v30L v32L v35W **L→W**; fano: v30L v32W v35L **L→W** *W→L*; hallands: v32L v35W **L→W**; heimaey: v32L v35L; oresund: v30L v30L v32L v35L; senja: v30L v32L v35W **L→W**; tjorn: v32W v35W
+- **Coreflood**: dovre: v30L v30L v32L v35W v39W **L→W**; fano: v30L v32W v35L v39W **L→W** *W→L* **L→W**; hallands: v32L v35W v39W **L→W**; heimaey: v32L v35L v39W **L→W**; oresund: v30L v30L v32L v35L v39L; senja: v30L v32L v35W v39L **L→W** *W→L*; tjorn: v32W v35W v39W
 - **DAO**: dovre: v30L v30W v32W v36W **L→W**; fano: v30L v30W v31W v32W v36W **L→W**; hallands: v30L v30L v32W v36W **L→W**; heimaey: v30W v30W v32W v36W; oresund: v30W v30W v30W v31W v32W v36W; senja: v30W v30W v31W v32W v36W; tjorn: v30W v30W v32W v36W
 - **Deploy Then Understand**: dovre: v30L v32W **L→W**; fano: v30W v32W; hallands: v30L v30W v32W **L→W**; heimaey: v30W v30W v32W; oresund: v30W v32W; senja: v30W v30W v30W v32W; tjorn: v30L v30W v32W **L→W**
 - **Drachenlord**: dovre: v30W; fano: v30W; heimaey: v30W; tjorn: v30W
 - **Erebus**: dovre: v28L v29L v29L v30L v31L v35W **L→W**; fano: v28L v29L v29L v31L v35L; hallands: v28W v29L v29L v30L v31W v35L *W→L* **L→W** *W→L*; heimaey: v28L v29L v29L v31L v35W **L→W**; oresund: v28L v29L v29L v30W v31W v35W **L→W**; senja: v28L v29L v29L v31L v35L; tjorn: v28W v29L v29W v31L v35W *W→L* **L→W** *W→L* **L→W**
-- **Fable Maximus**: dovre: v28L v29L v29L v31L v33L v38L; fano: v28L v29L v29L v31L v33L v38L; hallands: v28W v29L v29L v31L v33W v38W *W→L* **L→W**; heimaey: v28L v29L v29L v31L v33W v38W **L→W**; oresund: v28L v29L v29L v31L v33L v38L; senja: v28L v29L v29L v31L v38L; tjorn: v28W v29L v29W v31L v33W v38L *W→L* **L→W** *W→L* **L→W** *W→L*
+- **Fable Maximus**: dovre: v28L v29L v29L v31L v33L v38L v39L; fano: v28L v29L v29L v31L v33L v38L v39L; hallands: v28W v29L v29L v31L v33W v38W v39W *W→L* **L→W**; heimaey: v28L v29L v29L v31L v33W v38W v39W **L→W**; oresund: v28L v29L v29L v31L v33L v38L v39L; senja: v28L v29L v29L v31L v38L v39L; tjorn: v28W v29L v29W v31L v33W v38L v39L *W→L* **L→W** *W→L* **L→W** *W→L*
 - **HTTP 418**: dovre: v30L v30L v30L v30L v32W v38W **L→W**; fano: v30W v30W v30W v30W v32W v38W; hallands: v30W v30W v30W v32W v38W; heimaey: v30L v30W v30W v30W v32W v38W **L→W**; oresund: v30W v30W v30W v30W v32W v38W; senja: v30W v30W v30W v30W v30W v32W v38W; tjorn: v30W v30W v30W v30W v30W v32W v38W
 - **jazz 2**: dovre: v30L v32L v35L; fano: v30L v30L v30L v32L v35L; hallands: v30L v30L v32W v35L **L→W** *W→L*; heimaey: v30L v30L v30L v32W v35W **L→W**; oresund: v30W v30W v32W v35W; senja: v30W v32L v35L *W→L*; tjorn: v30L v30L v32W v35W **L→W**
-- **Juusto**: dovre: v30L v30L v32L v32L v36W **L→W**; fano: v30L v30L v30W v32W v32W v36W **L→W**; hallands: v30L v30L v30L v30W v30W v32W v32W v36W **L→W**; heimaey: v30L v30L v30L v30L v30L v30W v32W v36W **L→W**; oresund: v30W v30W v30W v30W v32W v36W; senja: v30W v30W v30W v32W v36L *W→L*; tjorn: v30W v30W v32W v32W v36W
+- **Juusto**: dovre: v30L v30L v32L v32L v36W v39L **L→W** *W→L*; fano: v30L v30L v30W v32W v32W v36W v39W **L→W**; hallands: v30L v30L v30L v30W v30W v32W v32W v36W v39W **L→W**; heimaey: v30L v30L v30L v30L v30L v30W v32W v36W v39W **L→W**; oresund: v30W v30W v30W v30W v32W v36W v39W; senja: v30W v30W v30W v32W v36L v39W *W→L* **L→W**; tjorn: v30W v30W v32W v32W v36W v39W
 - **kladde chatte tville (och oss)**: dovre: v30L v30L v32W v35W **L→W**; fano: v30L v30W v30W v32L v32W v35W **L→W** *W→L* **L→W**; hallands: v30L v30L v30L v32W v32W v35W **L→W**; heimaey: v30W v30W v32W v35W; oresund: v30W v32W v35W; senja: v30L v30L v30L v30L v32L v32W v35W **L→W**; tjorn: v30W v30W v30W v30W v32W v32W v35W
 - **Kleos**: dovre: v30W; fano: v30W v30W; hallands: v30W; heimaey: v30W v30W v30W; oresund: v30W v30W; senja: v30W; tjorn: v30W v30W v30W
 - **Leviathan**: fano: v30L; heimaey: v30W; tjorn: v30W
