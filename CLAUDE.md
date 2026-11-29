@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Florent Code League 대회 레포다(봇, 실험, 기록). 2026-11-29 사용자 판정으로 앞의 규칙은 `docs/archive/CLAUDE-2026-11-29.md`에 보관했다. 그 문서와 절차 문서들(`docs/change-process.md` 등)은 참고만 한다.
+Florent Code League 대회 레포다(봇, 실험, 기록). 메인 세션이 정하고 돌리는 법은 `ops/LOOP.md`(한 장)를 먼저 읽는다. 2026-11-29 사용자 판정으로 앞의 규칙은 `docs/archive/CLAUDE-2026-11-29.md`에 보관했다. 그 문서와 절차 문서들(`docs/change-process.md` 등)은 참고만 한다.
 
 ## 목표
 
