@@ -44,3 +44,19 @@ hallands B 480 core_destroyed
 tjorn B 258 core_destroyed
 heimaey B 241 core_destroyed
 EXIT 0
+
+$ python3 -I experiments/2026-11-29-v34d/mkup.py <S>/upc HEAD (7ef55d5)
+rev HEAD 7ef55d5bc6fa25bc61fbbd8978f3f5ec63a2aaed
+v33x       main_v33x.py           files=29 hash=3b4d320d1cee6e5d
+v34d       main_v34d.py           files=29 hash=eed6e172e189f288
+v34dlog    c_log_v34d.py          files=29 hash=7da969770fffb586
+v33xlog    c_log_v33x.py          files=29 hash=b8b7aefae00e9486
+rusht      c_log_rusht.py         files=29 hash=5360591a70c5a1c9
+$ identity: committed v34d folder vs tested snapshot, seed 1 (winner turns Ti collected A B)
+committed senja A 179 1390 1280
+committed fano B 297 670 2100
+committed tjorn B 258 500 1490
+tested v34d_senja_A_s1 A 179 1390 1280
+tested v34d_fano_B_s1 B 297 670 2100
+tested v34d_tjorn_A_s1 B 258 500 1490
+EXIT 0
