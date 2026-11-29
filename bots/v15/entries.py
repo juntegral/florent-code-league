@@ -125,6 +125,7 @@ V55 = dict(V54, **{"push.busy": (400, 900), "race.pit_explore": True})  # v55: v
 V56 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v56: v54 + v51 rewatch + v52 ferry/snatch (docs/build-v51-2026-11-29.md, docs/build-v52-2026-11-29.md)
 V57 = V56  # v57: v56 + map identification (mapid.py) with the per-map override sets of mapcfg.MAPCFG (main_v57.py; docs/build-v57-2026-11-29.md)
 V58 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "lau.snatch": (3, 20, 2)})  # v58: v56 without raid.ferry (ferry alone lost the core vs RUSHT on heimaey r187 and samso r125 where v54 wins)
+V59 = dict(V58, **{"push.busy": (400, 900), "race.pit_explore": True})  # v59: v58 (rewatch + snatch) + v55 race switches
 V54R = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v56 component check
 V54S = dict(V54, **{"lau.snatch": (3, 20, 2)})  # v56 component check
 V54F = dict(V54, **{"raid.ferry": 60})  # v56 component check
