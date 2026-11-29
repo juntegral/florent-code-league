@@ -46,7 +46,8 @@ CFG_LAYOUT = (
                 "reburst_shots", "depart")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
-                 "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo")),
+                 "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
+                 "rush_heal_keep")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -880,6 +881,12 @@ _p("defense.rush_idle", 6, UNDECIDED)
 #   왜: 3 shots of 10 kill a 40-HP sentinel (doc:1070, doc:1706); 40 leaves one shot to spare. 출처: same (계산).
 #   상태: undecided.
 _p("defense.rush_ammo", 40, UNDECIDED)
+# defense.rush_heal_keep — while my core is hurt, titanium left above the price of a rush spike or sentinel (for heals).
+#   왜: a heal is +4 HP for 1 Ti (R-HEAL-01), an answer takes its walk plus 5-13 rounds against 9 a round per sentinel
+#   (doc:1706): 30 Ti heals 120 HP, about that time against one sentinel. v34d vs rusht heimaey (2026-11-29): with
+#   ~60 Ti every builder walked to a spike and the core, healed in v34e, died at r94 (v34e r276). 출처: same (계산, 관측).
+#   상태: undecided.
+_p("defense.rush_heal_keep", 30, UNDECIDED)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)

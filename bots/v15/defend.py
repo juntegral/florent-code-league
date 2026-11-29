@@ -539,7 +539,11 @@ def rush(b, ct, r):
             face.add(f)
     need = [t for t, et, dr in rt if _my_spikes_beside(mem, t) < dc["rush_spikes"]]
     cands = []                  # (spike tile, number of need targets it touches)
-    if need and ti >= sc:
+    # my core hurt (S_HEAD hurt bit): a heal is +4 HP for 1 Ti (R-HEAL-01), so the answer leaves rush_heal_keep Ti for
+    # the heals that carry the core through its walk and kill time (the base heals in Builder.emergency)
+    hurt = bool(b.head[8])
+    keep = dc["rush_heal_keep"] if hurt else 0
+    if need and ti >= sc + keep:
         rset = set(t for t, et, dr in rt)
         seen = set()
         for t in need:
@@ -566,7 +570,7 @@ def rush(b, ct, r):
     # for 40 HP, 30 ammo; only with the ammo in stock (doc:1070) and the titanium for it
     scands = []                 # (sentinel tile, facing, target)
     nsen = [t for t, et, dr in rt if not _my_sentinel_on(mem, t)]
-    if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost():
+    if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost() + keep:
         fdir = dict((t, _facing_tile(b, t, dr)) for t, et, dr in rt)
         for t in nsen:
             tx = t % W
@@ -616,8 +620,14 @@ def rush(b, ct, r):
                 dl(b.cfg, ct, "defense.rush", "spike", "spike", (P.x, P.y), b)
                 _rush_open(b, ct, r, need[0], "spike")
                 return True
+    # while the core is hurt under alarm and I am within heal reach (Builder.emergency_due), healing it gives +4 HP for
+    # 1 Ti a turn (R-HEAL-01) against an attack's 2 for 2 Ti (doc:1016) and a sentinel's 9 a round (18 / reload 2,
+    # doc:1706): no attack then, and only odd-numbered builders walk to answer (the even ones heal): half and half
+    heal_first = hurt and b.dist_core(here) <= dc["heal_radius"]
+    if heal_first and b.num is not None and b.num % 2 == 0:
+        return None
     # 2) a rush target beside me (orthogonal): attack it while the stock keeps a spike's price
-    if ti >= sc + dc["rush_keep"] + 2:
+    if not heal_first and ti >= sc + dc["rush_keep"] + 2:
         for t, et, dr in rt:
             if any(v == here for v, dd in mem.nbrs(t)):
                 P = Position(t % W, t // W)
@@ -653,7 +663,7 @@ def rush(b, ct, r):
         if best is not None:
             for v in best[2]:
                 goals[v] = ("s", best[1])
-    if not goals and ti >= sc + dc["rush_keep"] + 2:
+    if not goals and not heal_first and ti >= sc + dc["rush_keep"] + 2:
         for t, et, dr in rt:
             for v in _stand(b, t, bad):
                 goals.setdefault(v, ("a", t))
