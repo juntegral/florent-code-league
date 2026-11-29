@@ -67,6 +67,7 @@ CFG_LAYOUT = (
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
 )
 
 
@@ -188,6 +189,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("line.relink", "fix"): (215, 120, 77),
     ("claim.backoff", "skip"): (216, 40, 77),
     ("claim.far_gate", "skip"): (217, 40, 77),
+    ("spike.unspike", "on"): (218, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -958,6 +960,33 @@ _p("raid.again", False, SWITCH)
 #   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
 #   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
 _p("nav.launcher", False, SWITCH)
+# unspike.on — spike.unspike (v34e): a builder whose next conveyor/harvester tile or home-alert tile is in a known enemy
+#   spike's reach, or that is the nearest builder it sees to a known enemy spike within unspike.radius of my core, builds a
+#   spike of mine beside it from a stand out of every known enemy spike's reach and heals it while the enemy one stands
+#   (unspike.py; branch after emergency, before the home alert; never on economy maps, in the squad or as the raider).
+#   Logs `DL pkg4 unspike take|build|end`, dots spike.unspike on.
+#   왜: two spikes beside each other hit each other (R-SPK-01, R-SPK-03; 40 HP, 12 per 4 rounds); a heal gives 16 per 4
+#   rounds from Chebyshev 2 (R-HEAL-01), so mine outlasts one or two enemy spikes. v32 server losses: 66 of 75 spike
+#   deaths of our builders walked into the reach of a spike that already stood; 44 died to 9 spikes that killed again
+#   (experiments/2026-11-29-v34e/README.md). 출처: same; docs/build-v34e-2026-11-29.md. 상태: switch (off; on in V34E).
+_p("unspike.on", False, SWITCH)
+# unspike.radius — Chebyshev distance from my core block within which a known enemy spike is a target without blocking a
+#   job of mine. 왜: cuts are enemy spikes within about 5 of my core (experiments/2026-11-27-cut-count). 상태: undecided.
+_p("unspike.radius", 5, UNDECIDED)
+# unspike.wait — rounds after the target was taken within which my spike must go up, else I let it go and go back to my
+#   work. 왜: local games (experiments/2026-11-29-v34e) showed three takes that ran the whole clock (41 rounds) unbuilt.
+#   상태: undecided.
+_p("unspike.wait", 20, UNDECIDED)
+# unspike.clock — rounds after my spike went up before I let the target go.
+#   왜: 4 strikes of mine take 13-16 rounds; past 40 the enemy spike is healed or out-hits mine. 상태: undecided.
+_p("unspike.clock", 40, UNDECIDED)
+# unspike.bad — rounds a target that was let go is not taken again by this builder. 상태: undecided.
+_p("unspike.bad", 150, UNDECIDED)
+# unspike.max_ne — most known enemy spikes beside my spike's spot (two: 24 a cycle against a heal's 16, mine still lasts
+#   5 cycles, more than the 4 strikes it needs). 상태: undecided.
+_p("unspike.max_ne", 2, UNDECIDED)
+# unspike.reserve — titanium kept above the spike's price before building it. 상태: undecided.
+_p("unspike.reserve", 5, UNDECIDED)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)

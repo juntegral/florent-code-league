@@ -17,6 +17,7 @@ import world_threat
 from run_dlog import dl, p3, p4
 import mines
 import spikes
+import unspike
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, MapMem)
@@ -34,7 +35,7 @@ from nav import walk_bfs
 #   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "sweep", "guard", "idle", "stepoff")
+          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike")
 
 
 class Builder:
@@ -106,6 +107,9 @@ class Builder:
         self.lp = dec_line.bind(cfg)
         self.ld_on = bool(world_home.sense_on(cfg))
         self.ld = None            # the alert this builder answers (dec_line.py)
+        self.us_on = bool(cfg["unspike"]["on"])   # spike.unspike (v34e): my spike + heal beside a blocking enemy spike
+        self.us = None            # spike.unspike: the target (unspike.py)
+        self.us_bad = {}          # spike.unspike: enemy spike tile -> round its bad mark ends
         self.ld_rel = None        # (tile, round) of the alert last released (dec_line.builder_observe)
         self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
         self.ld_deliv = set()     # harvesters that delivered at the last output-period check (world_home.track_delivered)
@@ -1576,6 +1580,9 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
+        elif self.us_on and not in_squad and not self.eco and self.rd is None and self._br("unspike") and \
+                unspike.step(self, ct, r):
+            st = br = "unspike"  # spike.unspike (v34e): remove the enemy spike that blocks my job or sits by my core
         elif self.ld_on and not in_squad and not self.eco and self._br("ld") and dec_line.builder_respond(self, ct, r):
             st = br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
         elif self.rd is not None and not in_squad and not self.eco and self._br("raid") and spikes.raid_off(self, ct, r):
