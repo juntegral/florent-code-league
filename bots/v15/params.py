@@ -72,9 +72,10 @@ CFG_LAYOUT = (
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
-    ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
+    ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
+    ("race", ("pit_explore",)),
 )
 
 
@@ -211,6 +212,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("spike.unspike", "on"): (218, 40, 77),
     ("push", "run"): (220, 40, 77),
     ("push", "reopen"): (220, 80, 77),
+    ("push", "busy"): (221, 161, 78),
     ("push", "raid_stop"): (220, 120, 77),
     ("volt.retry", "open"): (221, 40, 77),
     ("regrow", "reopen"): (222, 40, 77),
@@ -1434,6 +1436,29 @@ _p("push.reopen_ti", 200, SWITCH)
 # push.raid_stop — v35t: in the push the raider's name goes back (it returns to the base's work) and no raid or raid.pass
 #   spike is placed (enemy buildings killed after the push no longer change their collected titanium much: 전부 추론).
 _p("push.raid_stop", False, SWITCH)
+# push.busy — v55 (None = off, the base; (margin, from)): in the push pulse from round `from`, while the stock is >= keep_ti
+#   + margin + one harvester price per pulser, a worker with a task may be named a pulser when too few are idle (idle ones first; never the squad, the raider
+#   or a culled one). 왜: V54 v V54 dovre seed 1 ended at r1000 with 5874 and 4130 Ti unspent (k=2, kk=2, pulsers=[] from
+#   r650: push.reopen keeps every worker on a task, so the idle-only rule names none); a stock unspent at r1000 is worth 0
+#   to the first tiebreak (docs/florent-docs.md:21, experiments/2026-11-29-econ-theory/README.md 0), each pulse adds 7.5
+#   delivered (docs/florent-docs.md:1223). busy keeps two late harvester-and-line packages (2 x (C + 10 conveyors) ≈ 400
+#   at C ≈ 70) for the tasks the pulser leaves. 출처: docs/build-v55-2026-11-29.md. 상태: switch.
+_p("push.busy", None, SWITCH)
+
+# =====================================================================================================================
+# race (v55, docs/build-v55-2026-11-29.md): the economy race on a map whose pit no thrown bot clears (core_unit.eco, the
+# observable trigger at round 0: ct.get_pit() and not ct.pit_crossable()) when no stored plan matched (eco_script), i.e.
+# every economy map we have not seen. builder.explore
+# =====================================================================================================================
+_g("race")
+
+# race.pit_explore — v55: on an economy map the exploration grid (explore.grid) drops the points in the pit and across
+#   it, where no builder can stand (doc:1692: a void tile is not passable and the pit splits the board).
+#   왜: the base walks a builder toward such a point until nopath or six blocked steps put it in `unreach`, one point at
+#   a time; V54 v V54 b149_rot_16x22_isl seat B saw its four nearest ores at rows 20-21 only after r90 and built two
+#   harvesters all game (7400 Ti v 17670). On 28 bank island maps (pit width >= 3), both seats, v V54: +1.2% Ti on the 20
+#   not looked at first, +4.2% on the first 8 (docs/build-v55-2026-11-29.md). 출처: same (재현). 상태: switch.
+_p("race.pit_explore", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more

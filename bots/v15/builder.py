@@ -1194,6 +1194,8 @@ class Builder:
     def explore(self, ct):
         if self.grid_pts is None:
             self.compute_grid()
+            if self.eco and self.cfg["race"]["pit_explore"]:
+                self.grid_pts = self.race_grid(ct)
         mem = self.mem
         env = mem.env
         W = self.W
@@ -1233,6 +1235,30 @@ class Builder:
             self.unreach.add(t)
             self.expl = None
         return True
+
+    def race_grid(self, ct):
+        """race.pit_explore (v55): the exploration points on my side of the pit (none in the void, none across it)."""
+        c = self.core_xy()
+        try:
+            pit = ct.get_pit()
+        except Exception:
+            pit = None
+        if c is None or pit is None:
+            return self.grid_pts
+        W = self.W
+        out = []
+        for p in self.grid_pts:
+            x, y = p % W, p // W
+            v = x if pit[0] == "x" else y
+            if pit[1] <= v < pit[1] + pit[2]:
+                continue
+            try:
+                if ct.pit_separates(Position(x, y), Position(c[0], c[1])):
+                    continue
+            except Exception:
+                pass
+            out.append(p)
+        return out or self.grid_pts
 
     def guard(self, ct, r):
         mem = self.mem
