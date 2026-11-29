@@ -1671,3 +1671,16 @@
 
 - `experiments/2026-11-29-opening-determinism/`(2c33d14, 876판, 137칸): r60까지 같은 칸은 TF 4/10, Fable 4/29, Merch 3/33, Pantheon·O(1)·Erebus 2/14–23, Clankers 0/14. 첫 10수는 대부분 같고(TF 10/10, Fable 23/29) r9–15에 갈림, 대부분 접촉 뒤. 적진 첫 가시 칸이 되풀이되는 것은 Fable 11/23뿐.
 - 판정: 상대별 대응표는 첫 10–15라운드와 Fable의 첫 가시 칸에만 쓴다. 힘은 상대와 무관한 우리 정석(경주 지도처럼)과 끝내기 표에 둔다.
+
+## 2026-11-29 19:5x UTC — v46(= V60 + 길목·던지기 지도 덮어쓰기) 활성
+
+- 짓기 `docs/build-v61-choke-2026-11-29.md`: aland 1칸 통로 둘에 지뢰(자리 B 무너짐 원인 = 그 통로로 온 적 가시가 r93·r112에 주머니 하베스터 둘을 끊음; V60 대 4/4, 러시 봇 대 W W·전 L L), andoya·sognefjord `raid.ferry`(안 켜지던 결함 고침; sognefjord B Ti 19,460 대 18,040), hallands·lofoten 덮개 지뢰를 λ 거름에서 뺌(hallands 4/4·lofoten 3/4, 줄 끊김은 아직). tjorn은 덮어쓰기 없음(가운데 틈 지뢰는 자리 A Ti 0으로 뺌). 63판 예외 0, 다른 지도 같음.
+
+## 2026-11-29 20:0x UTC — 부딪히는 지도 초반 정석: 모두 뺌
+
+- `docs/build-v62-openings-2026-11-29.md`(cb9b287): 11개 지도 × 두 자리 초반 정석(r≤14)을 만들었으나 시험한 6개 지도 모두에서 r100 이어진 Ti가 떨어지고(fano 0 대 3 등) V60 대 12판을 모두 짐, 러시 봇 대 heimaey 두 자리를 새로 짐. 원인: 코어가 가까운 지도는 적이 r8–9에 보여 정석이 끊기는데, 평소 판단이 반쯤 지은 정석 건물을 이어받지 못해 수입이 0 근처에 머묾. MAPCFG에 넣지 않음(데이터와 `race.sched_cap`은 꺼진 채 남음). 고치려면 평소 판단이 이미 있는 건물을 이어받아야 함 — 큰 일, 미룸.
+- 새 8개 지도 가운데 5개(sognefjord, aland, andoya, lofoten, samso)는 에이전트 쪽 권한 검사가 게임 실행을 막아 시험하지 못함(사용자에게 알림).
+
+## 2026-11-29 20:2x UTC — 지도 알아내기 새 8개 지도 점검 끝 (메인 세션 셸)
+
+- `experiments/2026-11-29-v57/check.py`로 sognefjord, aland, andoya, gotland, varanger, lofoten, samso, inari × 두 자리: 16/16 r0에 맞게 알아냄(gotland/varanger 열쇠 겹침도 가름), 예외 0, 10 ms 넘는 턴 0, 가장 긴 턴 2.8 ms. 앞 7개 지도 14/14와 합쳐 30/30.
