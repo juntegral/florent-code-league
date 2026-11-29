@@ -1,0 +1,11 @@
+"""V60 + MARK + LOG: the local counting copy of main_v60.py (never uploaded), with the per-map overrides (mapcfg.MAPCFG)."""
+from botcore import make_player
+from mapid import make_map_player
+from params import as_cfg
+from entries import *  # noqa: F401,F403
+
+_Base = make_map_player(make_player, as_cfg, (V60, MARK, LOG), MAPCFG)
+
+
+class Player(_Base):
+    pass

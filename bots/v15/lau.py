@@ -232,14 +232,26 @@ def ferry_step(b, ct, r):
     if (P[0] + P[1]) % 2 == 0 or not ct.can_act():
         return False                # an even tile: my next orthogonal step makes it odd
     d = face_dir(P[0], P[1], en)
-    L = (P[0] + d[0], P[1] + d[1])
-    if face_dir(L[0], L[1], en) != d:
+    if face_dir(P[0] + d[0], P[1] + d[1], en) != d:
         return False
+    # v61: the neighbour facing the enemy core first, then the side neighbours that do not step away from it (dot >= 0):
+    # local andoya seat A r15 (V60 + raid.ferry): the facing neighbour (7,7) could not take a launcher, the raid's 8
+    # rounds ran out and no ferry was ever built (experiments/2026-11-29-v61-choke/README.md). The launcher's pick-up
+    # reaches me from any neighbour (r2 2, R-LAU-05) and its throw is measured from the launcher (r2 26), so a side
+    # neighbour costs at most one tile of the throw.
+    ex, ey = en[0] + 0.5 - P[0], en[1] + 0.5 - P[1]
+    cand = [d] + sorted((q for q in ((1, 0), (-1, 0), (0, 1), (0, -1)) if q != d and q[0] * ex + q[1] * ey >= 0),
+                        key=lambda q: -(q[0] * ex + q[1] * ey))
     try:
         if ct.get_global_resources() < ct.get_launcher_cost() + ct.get_harvester_cost() + b.cfg["bots"]["reserve_ti"]:
             return False
-        lp = Position(L[0], L[1])
-        if not ct.can_build_launcher(lp):
+        L = None
+        for q in cand:
+            lp = Position(P[0] + q[0], P[1] + q[1])
+            if ct.can_build_launcher(lp):
+                L = (lp.x, lp.y)
+                break
+        if L is None:
             return False
         ct.build_launcher(lp)
     except Exception:

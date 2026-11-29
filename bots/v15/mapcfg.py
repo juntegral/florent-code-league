@@ -6,8 +6,23 @@ A map not listed here, or an unidentified map, plays the entry's own settings. N
   aland andoya dovre fano gotland hallands heimaey inari lofoten oresund samso senja sognefjord tjorn varanger"""
 
 MAPCFG = {
-    # the example of the v57 build (no play change): the CPU / error summary lines on stderr (debug.report) on fano only,
-    # to prove that an override takes effect on its map and nowhere else (docs/build-v57-2026-11-29.md). Remove it when
-    # the first real override lands.
-    "fano": {"debug.report": True},
+    # v61 (docs/build-v61-choke-2026-11-29.md): the width-2 pit maps are a throwing war (map-plans README 5, 6: Pantheon
+    # 26-3 on andoya, the winners throw); raid.ferry (v52) throws the raider across instead of no crossing at all. Off
+    # globally (it lost the core vs RUSHT on heimaey / samso, V58), here only. The ferry now takes a side neighbour when
+    # the facing one cannot hold the launcher (lau.ferry_step; before, it never fired on andoya).
+    "andoya": {"raid.ferry": 60},
+    "sognefjord": {"raid.ferry": 60},
+    # v61: aland's narrowest crossing is two 1-wide corridors 3-6 steps from each core (map-plans mapfeat cut 2); the
+    # enemy siege spikes that killed seat B's two pocket harvesters (r93 / r112, local V60 self-play) came through them.
+    # A mine on each corridor tile (choke.mines; builder 3, the last of the opening four: builder 1 cost seat A its
+    # opening lines). Per seat: the core's top-left, then its corridor tiles.
+    "aland": {"choke.mines": (150, ((3, 3), ((9, 4), (10, 4), (4, 9), (4, 10))),
+                              ((27, 27), ((22, 27), (21, 27), (27, 22), (27, 21)))), "choke.n": 3},
+    # v61: hallands / lofoten blackout (r100-r450 income 0): the enemy's siege and raid spikes within Chebyshev 2-5 of my
+    # core cut each line within ~20 rounds; the lambda gate then skipped every K1 cover mine (DL cover skip; no
+    # ring.cover mine at all on hallands in V60 self-play), while the stock went to counter spikes and half chains.
+    # The cover mines (6 Ti, an enemy cannot build a spike on them, R-MIN-07) leave the gate here: lam.gate keeps
+    # pulse and raid only.
+    "hallands": {"lam.gate": ("pulse", "raid")},
+    "lofoten": {"lam.gate": ("pulse", "raid")},
 }

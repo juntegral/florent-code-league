@@ -78,6 +78,7 @@ CFG_LAYOUT = (
     ("race", ("pit_explore",)),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
+    ("choke", ("mines", "n")),
 )
 
 
@@ -237,6 +238,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "rseen"): (223, 240, 77),
     ("medic", "on"): (226, 40, 77),
     ("rewatch", "reopen"): (227, 40, 77),
+    ("choke.mines", "mine"): (228, 40, 77),
+    ("choke.mines", "skip"): (228, 80, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1633,3 +1636,25 @@ _p("rewatch.drop", 0, UNDECIDED)
 # rewatch.unmapped — a fire also reopens the delivered titanium ores (lam.done) that no R_JOIN mapped to any entrance
 #   (29 of 47 fires reopened nothing: the ore's entrance was never reported). 상태: switch.
 _p("rewatch.unmapped", False, SWITCH)
+
+# =====================================================================================================================
+# choke (v61, docs/build-v61-choke-2026-11-29.md): mines on a map's narrowest crossing. choke.py (Builder.turn branch)
+# =====================================================================================================================
+_g("choke")
+
+# choke.mines — v61 (False = off, the base): False or (r_end, ((core_x, core_y), tiles), ...): per seat, the top-left of
+#   that seat's core and its tiles ((x, y), ...) in engine coordinates (a builder keeps the tiles of its own core's
+#   entry: the map is known from mapid.py, its seats from the map file). Until r_end the builder
+#   numbered choke.n (not the raider, not in the squad, not on an economy map) walks to each kept tile still without a
+#   building of mine and lays a mine on it from an orthogonal neighbour while the stock after the mine still pays a
+#   harvester (dec_claim.mine_gate's rule); a tile it cannot reach or build on within 30 rounds of its first try is skipped. A conveyor of mine
+#   may later be built over the mine (R-MIN-09), so the mines never close my own lines. Marks: DL choke.mines mine / skip.
+#   Meant only for MAPCFG (per-map tiles), never for an entry set.
+#   왜: every walking enemy builder that enters my side crosses the narrowest cut (max flow = the cut width, map-plans
+#   mapfeat.py `cut`); one mine kills one builder (MINE_DAMAGE 40 = builder HP, R-MIN-06) and an enemy cannot build on a
+#   mined tile (R-MIN-07). aland: cut 2 at walk 3 of each core, the enemy siege spikes that cut seat B's two pocket
+#   harvesters r93 / r112 (local V60 self-play) came through it. 출처: experiments/2026-11-29-map-plans/README.md 7, 11;
+#   experiments/2026-11-29-v61-choke/README.md. 상태: switch (False; per-map overrides only).
+_p("choke.mines", False, SWITCH)
+# choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
+_p("choke.n", 1, UNDECIDED)
