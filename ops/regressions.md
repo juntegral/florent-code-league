@@ -4,6 +4,7 @@
 
 | 우리 판(진) | 상대 | 지도 | 전에 이긴 판 |
 |---|---|---|---|
+| v42 | Fable Maximus | fano | v41 |
 | v40 | Merch Trader | tjorn | v38 |
 | v39 | Juusto | dovre | v36 |
 | v39 | 404NameNotFound | senja | v35 |

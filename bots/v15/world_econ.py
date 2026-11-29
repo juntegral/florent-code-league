@@ -5,7 +5,10 @@ that own it."""
 import math
 import sys
 
+from fcode import EntityType
+
 import comms
+from mapmem import ENV_VOLT
 from run_dlog import dl
 
 
@@ -96,6 +99,7 @@ class LamState:
         self.fix_n = 0          # cut lines laid again (R_DONE of a cut ore)
         self.fix_rounds = 0
         self.prev_have = 0.0
+        self.vrush = False      # lam.rush_volt (v53): Voltium first on the board this round
         self.vopen = False      # lam.volt: Voltium may be opened (latched once 2 harvesters deliver or a threat is seen)
         self.vheld = set()
         self.stats = {}
@@ -210,6 +214,18 @@ class LamState:
                    (cu.cx, cu.cy))
         stock = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         ok = self.vopen and stock < self.cfg["lam"]["volt_k"]
+        # lam.rush_volt (v53): under a threat with the answer's ammo short, Voltium goes first on the board (dec_claim.key0)
+        # (one line: none of my Voltium ores claimed yet; a Voltium harvester feeds one sentinel, fluid-strategy 2.4)
+        vr = bool(self.cfg["lam"]["rush_volt"] and self.threat and ok and
+                  not any(e["kind"] == 1 and e["state"] == comms.ST_CLAIMED for e in cu.ores.values()))
+        if vr and not self.vrush:
+            dl(self.cfg, ct, "econ.lambda", "rvolt", "first stock=%d" % stock, (cu.cx, cu.cy))
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d rush_volt on stock=%d" % (r, stock), file=sys.stderr)
+        self.vrush = vr
+        if vr and r % 10 == 0 and self.cfg["debug"]["log"]:
+            print("V3CLOG r=%d rush_volt ores=%s" % (r, sorted((xy, e["state"], e["asg"]) for xy, e in cu.ores.items()
+                                                                if e["kind"] == 1)), file=sys.stderr)
         for (x, y), e in cu.ores.items():
             if e["kind"] != 1:
                 continue
@@ -231,7 +247,7 @@ def b_reserve(b, ct, r, bank, relink):
     """Builder.do_task with lam.tier: the stock a task build leaves (R*). A threat (the core's bit, or my memory's
     rush turret: bank > 0) keeps the full answer; else a relink build (my harvester stands on the ore) keeps nothing."""
     lvl, thr = getattr(b, "lamw", (0, 0))
-    threat = thr or bank > 0
+    threat = thr or bank > 0 or getattr(b, "gs_early", False)
     if relink and not threat and b.cfg["lam"]["relink"]:
         return 0
     return reserve(b.cfg, r, threat, ct.get_spike_cost())
@@ -243,3 +259,33 @@ def b_gated(b, kind, rho):
     if not lc["on"] or kind not in (lc["gate"] or ()):
         return False
     return rho < LEVELS[getattr(b, "lamw", (0, 0))[0]]
+
+
+def watch_early(b, ct):
+    """lam.rush_seen (v53): an enemy sentinel or gunner in this builder's memory up to round lam.rush_seen latches the
+    threat (b.gs_early) for the rest of the game (b_reserve keeps the full R*)."""
+    lim = b.cfg["lam"]["rush_seen"]
+    if not lim or getattr(b, "gs_early", False):
+        return
+    r = ct.get_current_round()
+    if r > lim:
+        return
+    W = b.W
+    for t, (et, dr) in b.mem.eturrets.items():
+        if et == EntityType.SENTINEL or et == EntityType.GUNNER:
+            b.gs_early = True
+            dl(b.cfg, ct, "econ.lambda", "rseen", "latch r=%d" % r, (t % W, t // W), b)
+            if b.logon:
+                b.ev("rush_seen latch at (%d,%d)" % (t % W, t // W))
+            return
+
+
+def b_rush_volt(b, ct, O):
+    """lam.rush_volt (v53): True when this task build on ore tile O (a Voltium ore) keeps no R*: a threat is seen (the
+    core's bit, or the lam.rush_seen latch) and ammo + 2 V < lam.volt_k (the counter-sentinel cannot be armed)."""
+    lc = b.cfg["lam"]
+    if not lc["rush_volt"] or b.mem.env[O] != ENV_VOLT:
+        return False
+    if not (getattr(b, "lamw", (0, 0))[1] or getattr(b, "gs_early", False)):
+        return False
+    return ct.get_global_ammo() + 2 * ct.get_global_voltium() < lc["volt_k"]
