@@ -75,7 +75,7 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1484,9 +1484,15 @@ _g("race_sched")
 _p("race.sched", False, SWITCH)
 # race.sched_fallback — v61: "enemy": a race unit that sees an enemy unit (builder r² 20, core r² 36) sets S_CTRL to
 #   race_sched.DROP and every race unit of the team plays on as a normal unit; "end": that, and also once the last
-#   order of the seat is done (a contested map: normal play keeps the lines); False: never (the order to the end).
+#   order of the seat is done (a contested map: normal play keeps the lines); False: never (the order to the end);
 #   왜: an order taken from another game is no plan once the enemy is here (gotland, a thrown builder). 상태: switch.
 _p("race.sched_fallback", "enemy", SWITCH)
+# race.sched_hold — v63: 0 = off; N > 0 (with sched_fallback): up to round N an enemy seen ends the core's order only (it
+#   plays on as a normal core and spawns normal builders); each race builder keeps its own order to round N and then
+#   falls back as sched_fallback says ("end": also once its order is done). 왜: gotland seat A met the enemy at r49 and
+#   every order ended at ~1/5, 15,960 Ti, while seat B met it at r98 and kept 34,350 (vs V60 a70af8b, seed 1;
+#   docs/build-v62-race-opt-2026-11-29.md). 출처: 자체 가설. Marks: "race-drop ... end|enemy". 상태: switch.
+_p("race.sched_hold", 0, SWITCH)
 # race.sched_cap — v62: 0 = off; N > 0: from round N + 1 the team plays on as normal units even if the order is not done
 #   (an OPENING: race_open_data.OPENS holds the first 14 rounds of the strongest team of a contact map, copied builder by
 #   builder; with sched_fallback "enemy" the first enemy seen ends it earlier). 왜: the first ~10 builds of a top team repeat
@@ -1586,7 +1592,7 @@ _p("lam.rush_seen", 0, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 14), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 14), "race.sched_hold": (0, 100, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

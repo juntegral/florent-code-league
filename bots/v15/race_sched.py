@@ -3,7 +3,9 @@ our seat (race_sched_data.SCHEDS[map][our core position]), the core spawns and e
 self-destructs as the best team did, round by round. An action that cannot be made waits (the order may run late, never
 early); after STUCK rounds it is skipped. A race unit that sees an enemy unit (builder ENEMY_R2, core r^2 36) tells the
 team (S_CTRL = DROP) and every race unit then plays on as a normal unit (fallback); with race.sched_fallback "end" so does the whole
-team once the last order is done (the core sets DROP; a builder whose order is done waits for it or its death round). Marks (debug.mark): "race <map> core|b<k> r<round>" on the first turn, "race-drop ..." on a fallback."""
+team once the last order is done (the core sets DROP; a builder whose order is done waits for it or its death round). Marks (debug.mark): "race <map> core|b<k> r<round>" on the first turn, "race-drop ..." on a fallback.
+v62 (docs/build-v62-race-opt-2026-11-29.md): ("q", r0, r1, x, y, keep) is a budgeted pulse: rebuild the harvester on
+(x, y) every round r0..r1 while the stock stays at or above `keep` after paying."""
 from fcode import Direction, EntityType, Position
 
 import comms
@@ -57,7 +59,7 @@ class RaceCore:
         self.make_fallback = make_fallback
         self.fb = None
         self.next = 0
-        self.end = max([a[2] if a[0] == "p" else a[1] for ops in seat["ops"].values() for a in ops[-1:]], default=0)
+        self.end = max([a[2] if a[0] in ("p", "q") else a[1] for ops in seat["ops"].values() for a in ops[-1:]], default=0)
         self.mark = cfg["debug"]["mark"]
         pos = ct.get_position()
         ns = NAMES.get((ct.get_map_width(), ct.get_map_height(), pos.x, pos.y), ())
@@ -85,9 +87,9 @@ class RaceCore:
                 print("race-drop %s core r%d cap" % (self.name, r))
             self.fb = self.make_fallback(ct)
             return
-        if self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, 36)
-                                                   or (self.cfg["race"]["sched_fallback"] == "end" and r > self.end
-                                                       and self.next >= len(sp))):
+        fbm = self.cfg["race"]["sched_fallback"]
+        if fbm and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, 36)
+                    or (fbm == "end" and r > self.end and self.next >= len(sp))):
             if self.mark:
                 print("race-drop %s core r%d %s" % (self.name, r, "end" if r > self.end else "enemy"))
             ct.write_store(comms.S_CTRL, DROP)
@@ -130,10 +132,18 @@ class RaceBuilder:
         ops = self.ops
         n = len(ops)
         cap = self.cfg["race"]["sched_cap"]
-        if (cap and r > cap) or (self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP
-                                                                         or _enemy_near(ct, ENEMY_R2))):
+        fbm = self.cfg["race"]["sched_fallback"]
+        hold = self.cfg["race"]["sched_hold"]
+        done_end = hold and fbm == "end" and self.i >= n and self.death is None
+        if hold and fbm and r <= hold and not (cap and r > cap) and not done_end:
+            # v63 (race.sched_hold, docs/build-v62-race-opt-2026-11-29.md, gotland): up to round `hold` an enemy seen
+            # ends the core's order only (DROP); the builder keeps its own order
+            if _enemy_near(ct, ENEMY_R2):
+                ct.write_store(comms.S_CTRL, DROP)
+        elif (cap and r > cap) or (fbm and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, ENEMY_R2)
+                                            or done_end)):
             ct.write_store(comms.S_CTRL, DROP)
-            self.drop(ct, "enemy")
+            self.drop(ct, "enemy" if self.i < n else "end")
             self.fb.turn(ct)
             return
         if self.i >= n:
@@ -170,6 +180,22 @@ class RaceBuilder:
                     ok = True
             elif acted:
                 break
+            elif op == "q":
+                # budgeted pulse (v62): every round r0..r1, destroy and rebuild the harvester on (x, y) only when the
+                # stock keeps `keep` after paying (no destroyed harvester left waiting for titanium); a free tile is
+                # rebuilt the same way
+                if r > a[2]:
+                    ok = True
+                else:
+                    p = Position(a[3], a[4])
+                    if ct.get_global_resources() >= ct.get_harvester_cost() + a[5]:
+                        bid = ct.get_tile_building_id(p)
+                        if bid is not None and ct.can_destroy(p) and ct.get_entity_type(bid) == EntityType.HARVESTER:
+                            ct.destroy(p)
+                            bid = None
+                        if bid is None and ct.can_build_harvester(p):
+                            ct.build_harvester(p)
+                    break
             elif op == "m":
                 pos = ct.get_position()
                 if (pos.x, pos.y) == (a[2], a[3]):
