@@ -22,7 +22,7 @@
 | unspike + c3.narrow (`facts_abl_both.txt`, wait 없음) | 4-8 | 7 / 14 | 26 / 24 | 0 | 0 | 1769 us |
 | c3.narrow만 (`facts_abl_narrow_only.txt`) | 5-7 | 32 / 21 | 18 / 31 | 0 | 0 | 1885 us |
 | unspike만 (`facts_abl_unspike_only.txt`, wait 없음) | 5-7 | 5 / 28 | 32 / 27 | 0 | 0 | 1782 us |
-| **V34E = unspike만 + `unspike.wait` 20 (`facts_v34e.txt`)** | **5-7** | **6 / 29** | **32 / 27** | **0** | **0** | **1769 us** |
+| **V34E = unspike만 + `unspike.wait` 20 (`facts_v34e.txt`)** | **5-7** | **6 / 29** | **32 / 27** | **0** | **0** | **1822 us** (커밋 531177a 폴더로 다시 돌림, 수 같음) |
 
 - c3.narrow는 혼자 켜면 우리 가시 죽음이 늘었다(tjorn B 20). 그래서 V34E에서 뺐다.
 - V34E가 거울과 다른 판: hallands A 승(거울 패), tjorn B·hallands B 패(거울 승, 코어 파괴 r592·r912). 그 두 패의 까닭은 미확인.

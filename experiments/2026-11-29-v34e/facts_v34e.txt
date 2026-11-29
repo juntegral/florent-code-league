@@ -1,14 +1,14 @@
 $ python3 -I experiments/2026-11-29-v34e/facts.py /tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v34e v34e v33x 1
-senja     seat A L r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 4 them 2 | clast us 0 them 2 | tle 0 max_us 990
-senja     seat B W r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 2 them 4 | clast us 2 them 0 | tle 0 max_us 764
-fano      seat A L r165  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 27 | c150 us 0 them 3 | clast us 0 them 3 | tle 0 max_us 1106
-fano      seat B W r243  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 3 them 0 | clast us 3 them 0 | tle 0 max_us 601
-dovre     seat A L r1000 titanium_collected   err 0 | spike-killed builders us 3 them 3 | unspike dots 20 | c150 us 2 them 2 | clast us 1 them 2 | tle 0 max_us 1209
-dovre     seat B W r1000 titanium_collected   err 0 | spike-killed builders us 2 them 13 | unspike dots 13 | c150 us 2 them 3 | clast us 3 them 0 | tle 0 max_us 1190
-hallands  seat A W r731  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 13 | c150 us 0 them 0 | clast us 3 them 0 | tle 0 max_us 1187
-hallands  seat B L r912  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 28 | c150 us 0 them 0 | clast us 0 them 3 | tle 0 max_us 1769
-tjorn     seat A L r343  core_destroyed       err 0 | spike-killed builders us 0 them 5 | unspike dots 25 | c150 us 4 them 3 | clast us 0 them 2 | tle 0 max_us 834
-tjorn     seat B L r592  core_destroyed       err 0 | spike-killed builders us 1 them 6 | unspike dots 23 | c150 us 4 them 2 | clast us 0 them 1 | tle 0 max_us 899
-heimaey   seat A L r224  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 25 | c150 us 4 them 7 | clast us 0 them 5 | tle 0 max_us 1204
-heimaey   seat B W r241  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 7 them 1 | clast us 7 them 0 | tle 0 max_us 932
-TOTAL {'W': 5, 'err': 0, 'sk_us': 6, 'sk_them': 29, 'tle': 0, 'c150_us': 32, 'c150_them': 27, 'us_dots': 178, 'max_us': 1769}
+senja     seat A L r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 4 them 2 | clast us 0 them 2 | tle 0 max_us 1563
+senja     seat B W r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 2 them 4 | clast us 2 them 0 | tle 0 max_us 743
+fano      seat A L r165  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 27 | c150 us 0 them 3 | clast us 0 them 3 | tle 0 max_us 580
+fano      seat B W r243  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 3 them 0 | clast us 3 them 0 | tle 0 max_us 826
+dovre     seat A L r1000 titanium_collected   err 0 | spike-killed builders us 3 them 3 | unspike dots 20 | c150 us 2 them 2 | clast us 1 them 2 | tle 0 max_us 1745
+dovre     seat B W r1000 titanium_collected   err 0 | spike-killed builders us 2 them 13 | unspike dots 13 | c150 us 2 them 3 | clast us 3 them 0 | tle 0 max_us 1154
+hallands  seat A W r731  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 13 | c150 us 0 them 0 | clast us 3 them 0 | tle 0 max_us 1611
+hallands  seat B L r912  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 28 | c150 us 0 them 0 | clast us 0 them 3 | tle 0 max_us 1822
+tjorn     seat A L r343  core_destroyed       err 0 | spike-killed builders us 0 them 5 | unspike dots 25 | c150 us 4 them 3 | clast us 0 them 2 | tle 0 max_us 649
+tjorn     seat B L r592  core_destroyed       err 0 | spike-killed builders us 1 them 6 | unspike dots 23 | c150 us 4 them 2 | clast us 0 them 1 | tle 0 max_us 1052
+heimaey   seat A L r224  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 25 | c150 us 4 them 7 | clast us 0 them 5 | tle 0 max_us 1275
+heimaey   seat B W r241  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 7 them 1 | clast us 7 them 0 | tle 0 max_us 776
+TOTAL {'W': 5, 'err': 0, 'sk_us': 6, 'sk_them': 29, 'tle': 0, 'c150_us': 32, 'c150_them': 27, 'us_dots': 178, 'max_us': 1822}
