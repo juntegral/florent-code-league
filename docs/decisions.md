@@ -1641,3 +1641,8 @@
 
 - v42(V50) 서버 35판 11–24, r150 이어진 Ti 2.40/2.86, 센티넬 러시 패배 12/24. v41 서버 진 판에서 탄 0(TF senja r80까지 0·센티넬 0, O(1) senja 판 내내 0, Fable dovre Ti 1,269 남기고 탄 바닥; `docs/build-v53-2026-11-29.md`, `experiments/2026-11-29-regressions/`) → V48의 "Voltium 제때"가 포탑을 굶긴 것으로 판정.
 - v53(`lam.rush_volt`)은 러시 봇 대 코어 2 잃음(V50 1)으로 보류. V54 로컬(18판, 예외 0): V50 대 3–3, 러시 봇 대 2–4(V50 3–3) — 로컬 러시 봇에는 이른 Voltium이 Ti를 먼저 먹어 조금 불리. 서버의 탄 0 패배가 근거라 서버에서 판정한다. 볼 것: 센티넬 러시 패배 수, 첫 위협 때 탄.
+
+## 2026-11-29 19:0x UTC — 새로 연 8개 지도 안전 점검 (V54 대 RUSHT, 두 자리, 16판)
+
+- 16판 모두 예외 0, 시간 초과 0. V54 7승: andoya 2, lofoten 2, samso A, sognefjord A(그 밖 자리 B 짐). 진 지도: aland 2(코어 r517·r816), gotland 2(Ti 4,240 대 14,480 등), varanger 2, inari 2(71,440 대 71,660 — oresund 같은 경주 지도, 220 차), samso B, sognefjord B.
+- 지도별 계획은 `experiments/2026-11-29-map-plans/`(작성 중)에서 정한다.
