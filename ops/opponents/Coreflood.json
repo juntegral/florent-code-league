@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T18:26:00Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "ea0d33c8-ca2b-497a-9be0-1837379eab1e",
  "team_name": "Coreflood",
  "versions": {
@@ -5762,6 +5762,8 @@
     }
    },
    "match_ids": [
+    "0c06dbea-d02b-4c16-acf2-0322d33f1ab4",
+    "12b1f348-1c5c-4112-9a4e-0c78887d8125",
     "2042218c-f3ca-4dab-b933-cc10dc0b26d3",
     "4a11bab2-359c-4329-b128-6507c8d0e121",
     "4ac726ca-d6d3-46e7-ba6c-c3314f3018c8",
@@ -5771,6 +5773,8 @@
     "a823f2af-da5b-4dd8-ba17-8805e6f00d1f",
     "b695aafa-3694-4f82-9fb2-2640beb2a8be",
     "c3f3915b-145f-4d73-8bd0-9dfecaeba3a8",
+    "dff40fd1-8c31-41f2-9635-92a986a40f05",
+    "e50ac8dd-a1cf-4a80-8d89-fc8dd2080b6e",
     "fea5c9fe-8309-4993-8b9d-73057854404e",
     "feb5e8ca-8bf8-4c24-87c3-11ca3bdceb19"
    ],
@@ -5904,6 +5908,38 @@
    },
    "vs_us": {
     "matches": {
+     "0c06dbea-d02b-4c16-acf2-0322d33f1ab4": {
+      "completed_at": "2026-11-29T10:01:35.006Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "oresund",
+       "dovre",
+       "hallands",
+       "heimaey"
+      ],
+      "our_version": 32,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
+     "12b1f348-1c5c-4112-9a4e-0c78887d8125": {
+      "completed_at": "2026-11-29T00:38:58.254Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "andoya",
+       "senja",
+       "varanger",
+       "lofoten",
+       "gotland",
+       "dovre",
+       "oresund"
+      ],
+      "our_version": 30,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     },
      "2042218c-f3ca-4dab-b933-cc10dc0b26d3": {
       "completed_at": "2026-11-25T22:38:14.106Z",
       "kind": "ladder",
@@ -6050,6 +6086,38 @@
       "score_us": 1,
       "we_won": false
      },
+     "dff40fd1-8c31-41f2-9635-92a986a40f05": {
+      "completed_at": "2026-11-28T13:58:32.464Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "lofoten",
+       "oresund",
+       "inari",
+       "dovre",
+       "fano"
+      ],
+      "our_version": 30,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "e50ac8dd-a1cf-4a80-8d89-fc8dd2080b6e": {
+      "completed_at": "2026-11-27T18:29:22.706Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "oresund",
+       "fano",
+       "dovre",
+       "hallands",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
      "fea5c9fe-8309-4993-8b9d-73057854404e": {
       "completed_at": "2026-11-25T19:39:41.870Z",
       "kind": "ladder",
@@ -6080,8 +6148,8 @@
       "we_won": false
      }
     },
-    "n_matches": 11,
-    "we_lost": 11,
+    "n_matches": 15,
+    "we_lost": 15,
     "we_won": 0
    }
   }

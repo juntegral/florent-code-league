@@ -1,8 +1,64 @@
 {
- "last_updated": "2026-11-27T00:25:37Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "74ae65ff-96ae-4da5-a43e-692eb6fee38f",
  "team_name": "potionarcher",
  "versions": {
+  "100": {
+   "games": {},
+   "match_ids": [
+    "27d8c79b-6d49-41b8-a708-a23182db5f73"
+   ],
+   "summary": {},
+   "vs_us": {
+    "matches": {
+     "27d8c79b-6d49-41b8-a708-a23182db5f73": {
+      "completed_at": "2026-11-28T19:01:46.100Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "dovre",
+       "heimaey",
+       "aland"
+      ],
+      "our_version": 30,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 0,
+    "we_won": 1
+   }
+  },
+  "102": {
+   "games": {},
+   "match_ids": [
+    "245cd6b3-1da4-416d-ac24-85ba7e796ab0"
+   ],
+   "summary": {},
+   "vs_us": {
+    "matches": {
+     "245cd6b3-1da4-416d-ac24-85ba7e796ab0": {
+      "completed_at": "2026-11-28T20:36:25.544Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "samso",
+       "hallands",
+       "lofoten",
+       "gotland",
+       "heimaey"
+      ],
+      "our_version": 30,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
+    "we_won": 0
+   }
+  },
   "98": {
    "games": {
     "0ebccfc3-2a0f-46dc-b845-1dfbc2d4fdbb_3": {
@@ -1673,6 +1729,7 @@
     "3385a139-731b-48fa-b153-2c1bb3ce85c2",
     "380b5eeb-ea82-4946-8bfc-6541872768bd",
     "48b2bcd9-b082-4eee-9d87-9c2fcc37a28c",
+    "4b4250f5-eeb3-4b6b-aae2-2ada7e3e183c",
     "4fa02573-881c-468f-a778-79591fbd04a4",
     "5feca630-0409-40be-8b21-7db41abc77a1",
     "600753dc-3123-4e26-bf7b-866a9c2317b7",
@@ -1689,6 +1746,7 @@
     "ac7d32a6-271d-4c9b-8b17-8b8780de11fb",
     "b8c2f9c5-847d-437f-ac04-788934bb541e",
     "b92d8432-a9c8-484f-8c8e-78fdec655762",
+    "d53fe60a-d694-46d6-807c-6bba746780b6",
     "d7615b54-01bf-4bfe-94ce-2451d1306cc3",
     "de266d09-d1c8-448a-aa3b-81011d798687",
     "ece0396c-b7d0-4878-a3d9-640303776ca6",
@@ -1966,6 +2024,18 @@
       "score_us": 4,
       "we_won": true
      },
+     "4b4250f5-eeb3-4b6b-aae2-2ada7e3e183c": {
+      "completed_at": "2026-11-28T02:58:42.475Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "hallands"
+      ],
+      "our_version": 30,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "4fa02573-881c-468f-a778-79591fbd04a4": {
       "completed_at": "2026-11-22T04:20:01.184Z",
       "kind": "ladder",
@@ -2172,6 +2242,20 @@
       "score_us": 1,
       "we_won": false
      },
+     "d53fe60a-d694-46d6-807c-6bba746780b6": {
+      "completed_at": "2026-11-28T09:19:43.078Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey",
+       "lofoten",
+       "samso",
+       "gotland"
+      ],
+      "our_version": 30,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "d7615b54-01bf-4bfe-94ce-2451d1306cc3": {
       "completed_at": "2026-11-21T10:59:33.514Z",
       "kind": "ladder",
@@ -2237,9 +2321,9 @@
       "we_won": false
      }
     },
-    "n_matches": 30,
-    "we_lost": 16,
-    "we_won": 14
+    "n_matches": 32,
+    "we_lost": 17,
+    "we_won": 15
    }
   }
  }

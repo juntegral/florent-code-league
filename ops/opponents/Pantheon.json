@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T18:26:00Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "0bf8b248-8275-47c7-a4c3-4dd62ce8e93e",
  "team_name": "Pantheon",
  "versions": {
@@ -9968,11 +9968,13 @@
    },
    "match_ids": [
     "03038e51-fabe-46ad-9421-b3b07e015b30",
+    "0a36f020-7e29-4ad3-ab2d-48934787835d",
     "0aae8915-1896-4761-a8d2-4f29f87fe936",
     "0f6b5ae5-2fc2-4984-b86f-f891741dbba2",
     "1304b08d-a3df-4fdf-8f62-41285e54acec",
     "234a9dd1-4544-4fa8-8277-abb301045c84",
     "2350c6e1-3d95-4d72-8d26-455352d776ad",
+    "280202d3-ab48-40c9-bca2-84a4387f5833",
     "321aa19d-0a26-4c63-a7a4-1a819bf2fb0c",
     "46f7fda2-4459-4af7-b5ab-1caf96a6945c",
     "56e4d74c-2f34-44aa-a74d-8ecff95d108d",
@@ -9983,6 +9985,7 @@
     "baac873b-e69f-4b4b-8d70-ff437715c4df",
     "c3163ae3-0ae3-4930-9f5f-72e1d10f41b0",
     "d075eeb7-d1f5-47cb-bac6-75e8f33e0de6",
+    "d0f00702-b4d0-452b-95fa-7afb6e2ac601",
     "d37b5b82-e88f-4d55-8d88-0cacbd1ef22b"
    ],
    "summary": {
@@ -10132,6 +10135,22 @@
       "score_us": 1,
       "we_won": false
      },
+     "0a36f020-7e29-4ad3-ab2d-48934787835d": {
+      "completed_at": "2026-11-27T19:32:02.178Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 29,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
      "0aae8915-1896-4761-a8d2-4f29f87fe936": {
       "completed_at": "2026-11-22T23:20:32.500Z",
       "kind": "ladder",
@@ -10208,6 +10227,22 @@
        "heimaey"
       ],
       "our_version": 26,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "280202d3-ab48-40c9-bca2-84a4387f5833": {
+      "completed_at": "2026-11-27T19:54:25.776Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 29,
       "score_opp": 6,
       "score_us": 1,
       "we_won": false
@@ -10371,6 +10406,20 @@
       "score_us": 1,
       "we_won": false
      },
+     "d0f00702-b4d0-452b-95fa-7afb6e2ac601": {
+      "completed_at": "2026-11-27T18:49:31.531Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "heimaey"
+      ],
+      "our_version": 28,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "d37b5b82-e88f-4d55-8d88-0cacbd1ef22b": {
       "completed_at": "2026-11-25T04:27:18.702Z",
       "kind": "unrated",
@@ -10388,8 +10437,8 @@
       "we_won": false
      }
     },
-    "n_matches": 17,
-    "we_lost": 17,
+    "n_matches": 20,
+    "we_lost": 20,
     "we_won": 0
    }
   },
@@ -10863,6 +10912,83 @@
     },
     "n_matches": 3,
     "we_lost": 3,
+    "we_won": 0
+   }
+  },
+  "29": {
+   "games": {},
+   "match_ids": [
+    "ccbdccda-dd50-422a-ba6d-b9b87f926614"
+   ],
+   "summary": {},
+   "vs_us": {
+    "matches": {
+     "ccbdccda-dd50-422a-ba6d-b9b87f926614": {
+      "completed_at": "2026-11-28T03:19:43.186Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "gotland",
+       "andoya",
+       "hallands",
+       "samso",
+       "sognefjord",
+       "fano"
+      ],
+      "our_version": 30,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     }
+    },
+    "n_matches": 1,
+    "we_lost": 1,
+    "we_won": 0
+   }
+  },
+  "30": {
+   "games": {},
+   "match_ids": [
+    "4e5aaefc-7540-4287-be04-429df5838884",
+    "ae24030e-0269-4ab9-a501-18fd1c06abd9"
+   ],
+   "summary": {},
+   "vs_us": {
+    "matches": {
+     "4e5aaefc-7540-4287-be04-429df5838884": {
+      "completed_at": "2026-11-28T20:19:04.203Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey",
+       "hallands",
+       "sognefjord",
+       "senja",
+       "dovre",
+       "varanger"
+      ],
+      "our_version": 30,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "ae24030e-0269-4ab9-a501-18fd1c06abd9": {
+      "completed_at": "2026-11-29T09:40:16.689Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 31,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     }
+    },
+    "n_matches": 2,
+    "we_lost": 2,
     "we_won": 0
    }
   },

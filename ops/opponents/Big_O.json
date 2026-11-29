@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T18:26:00Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "f3362833-2d7a-4636-9a3c-e4f10fcebdc1",
  "team_name": "Big O",
  "versions": {
@@ -5769,6 +5769,7 @@
    "match_ids": [
     "04c00b6d-3f2c-4bb9-a657-5a2cb68c031c",
     "0cbbf3c1-5b59-4855-818c-b5b19ada95d7",
+    "10a284df-db3c-46ae-8e0a-580c561a0382",
     "1c6ccfab-822c-4050-9042-ffa3d66a4f54",
     "1d6639c9-601e-4213-89da-0548b2eb2b3e",
     "2229ec7f-b2ca-4d8a-ab74-1b0dea9b0064",
@@ -5780,6 +5781,7 @@
     "35f4c77f-3a1b-41b0-ac82-9e79e164fd62",
     "3b57d336-c513-47ed-97f9-efbf655a8048",
     "3c9dc541-718c-4718-af43-de8eb79415e9",
+    "45754ef8-050c-47f5-b872-60a11a061ded",
     "4711b168-0897-47d7-bb3a-ea60005b0f8e",
     "560827ec-f352-450f-9db6-afdbd19f176b",
     "5c756cc0-95da-4bca-a15e-7711b91195ea",
@@ -5788,6 +5790,7 @@
     "5fa0b957-56cf-4a58-9602-fb6926bb74a8",
     "61a11655-1366-482e-9473-22d9057bcc36",
     "66568391-e6ac-4d7d-9e0d-4ee523e01a54",
+    "6e64a4d1-4e2f-43f5-bc31-85b8ad37808e",
     "70069b9b-615a-48e3-961e-bb18711f18e8",
     "744e51d2-0b02-4016-be39-21b335273524",
     "7d4f3933-961c-444f-96bd-f05b0eefde85",
@@ -5810,6 +5813,7 @@
     "ce781ec7-f1f4-423d-820e-3f3667a5e7a5",
     "d7fe4428-4005-41bd-a24c-a87090490bbb",
     "e327dad5-9214-4ad6-b667-366cd611a2cb",
+    "ec6f5d60-d0fe-4c44-a371-182b5103718b",
     "f45a4717-f985-4b39-8ad2-269cc2aee0fc"
    ],
    "summary": {
@@ -5971,6 +5975,18 @@
       "score_us": 5,
       "we_won": true
      },
+     "10a284df-db3c-46ae-8e0a-580c561a0382": {
+      "completed_at": "2026-11-29T10:40:48.931Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "andoya"
+      ],
+      "our_version": 32,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "1c6ccfab-822c-4050-9042-ffa3d66a4f54": {
       "completed_at": "2026-11-26T11:41:00.739Z",
       "kind": "ladder",
@@ -6117,6 +6133,19 @@
       "score_us": 3,
       "we_won": false
      },
+     "45754ef8-050c-47f5-b872-60a11a061ded": {
+      "completed_at": "2026-11-27T20:37:24.414Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "fano",
+       "dovre",
+       "tjorn"
+      ],
+      "our_version": 30,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
      "4711b168-0897-47d7-bb3a-ea60005b0f8e": {
       "completed_at": "2026-11-20T11:56:53.656Z",
       "kind": "unrated",
@@ -6218,6 +6247,18 @@
       "our_version": 20,
       "score_opp": 1,
       "score_us": 6,
+      "we_won": true
+     },
+     "6e64a4d1-4e2f-43f5-bc31-85b8ad37808e": {
+      "completed_at": "2026-11-29T03:20:44.138Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "varanger",
+       "dovre"
+      ],
+      "our_version": 30,
+      "score_opp": 2,
+      "score_us": 5,
       "we_won": true
      },
      "70069b9b-615a-48e3-961e-bb18711f18e8": {
@@ -6504,6 +6545,20 @@
       "score_us": 2,
       "we_won": false
      },
+     "ec6f5d60-d0fe-4c44-a371-182b5103718b": {
+      "completed_at": "2026-11-28T09:42:08.251Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "andoya",
+       "varanger",
+       "fano",
+       "lofoten"
+      ],
+      "our_version": 30,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "f45a4717-f985-4b39-8ad2-269cc2aee0fc": {
       "completed_at": "2026-11-20T06:52:32.916Z",
       "kind": "unrated",
@@ -6519,9 +6574,9 @@
       "we_won": false
      }
     },
-    "n_matches": 44,
-    "we_lost": 21,
-    "we_won": 23
+    "n_matches": 48,
+    "we_lost": 22,
+    "we_won": 26
    }
   }
  }

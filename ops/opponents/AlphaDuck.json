@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-27T18:26:00Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "3a7b78b8-5d79-4e55-94a3-7732fcaa4105",
  "team_name": "AlphaDuck",
  "versions": {
@@ -6493,6 +6493,7 @@
     "1b9e54a2-77ac-499c-924f-0fca1100dcd0",
     "1f47e956-c31c-475a-9bfe-0d9a751cb0b6",
     "241a268d-4e88-4ecc-bf98-80c825a09592",
+    "27cab16e-fd00-4cfa-b4b6-f2370e1998e5",
     "2af27d56-12ea-439a-8ada-5957af5ac2d4",
     "2fc27ef3-6411-4f7a-bd29-2102e6d319af",
     "3618876d-e4a8-498b-8a2a-61241e7fc4e4",
@@ -6521,6 +6522,8 @@
     "8f05ddcb-8f57-4463-a74d-1c54d93c4580",
     "8f9718c5-e8e2-4243-b57d-83ecd7c17538",
     "906e1030-e689-4186-a211-893be5343f8d",
+    "a2a1a6f3-6777-4270-aa7c-b3ce683293fc",
+    "a496d102-3708-49c0-b68a-ea3593ac5919",
     "a6ff47af-22f3-48d0-a221-152fb215ed39",
     "a9139a51-5267-455c-bd7e-ce5cad635be1",
     "adae02a5-3be8-44b1-8521-52edd61863b8",
@@ -6529,7 +6532,10 @@
     "bc55f32d-a1ac-44f4-8ae6-b53f388beb5f",
     "bca4b7b7-e325-4fb9-8fc6-029fe564c24e",
     "bd53a8f4-9d17-44c8-86f7-edb5e7093389",
+    "befbf01f-2542-40ae-8723-2624adcff278",
+    "c3a53c5e-0317-4388-b275-3729572394d3",
     "c5663b44-748c-4ffb-a371-c942a930eee2",
+    "cce52f62-5a12-4ea0-9a5a-e48c48b552b6",
     "d2001ae0-e8c5-4192-b36a-c34505e74d62",
     "d5d77b9f-4e1f-4abf-a517-a39b20b2614c",
     "d632c36f-1381-4dfe-87b0-b3ea4964e772",
@@ -6731,6 +6737,22 @@
       ],
       "our_version": 19,
       "score_opp": 2,
+      "score_us": 1,
+      "we_won": false
+     },
+     "27cab16e-fd00-4cfa-b4b6-f2370e1998e5": {
+      "completed_at": "2026-11-28T21:20:52.730Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "aland",
+       "dovre",
+       "samso",
+       "varanger",
+       "fano",
+       "hallands"
+      ],
+      "our_version": 30,
+      "score_opp": 6,
       "score_us": 1,
       "we_won": false
      },
@@ -6989,6 +7011,39 @@
       "score_us": 2,
       "we_won": false
      },
+     "a2a1a6f3-6777-4270-aa7c-b3ce683293fc": {
+      "completed_at": "2026-11-27T19:13:28.282Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 28,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "a496d102-3708-49c0-b68a-ea3593ac5919": {
+      "completed_at": "2026-11-28T00:59:31.001Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "lofoten",
+       "andoya",
+       "dovre",
+       "samso",
+       "senja",
+       "gotland",
+       "tjorn"
+      ],
+      "our_version": 30,
+      "score_opp": 7,
+      "score_us": 0,
+      "we_won": false
+     },
      "a6ff47af-22f3-48d0-a221-152fb215ed39": {
       "completed_at": "2026-11-22T00:20:18.789Z",
       "kind": "ladder",
@@ -7077,8 +7132,55 @@
       "score_us": 2,
       "we_won": false
      },
+     "befbf01f-2542-40ae-8723-2624adcff278": {
+      "completed_at": "2026-11-29T04:00:01.145Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "gotland",
+       "fano",
+       "heimaey",
+       "varanger",
+       "aland",
+       "senja"
+      ],
+      "our_version": 30,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "c3a53c5e-0317-4388-b275-3729572394d3": {
+      "completed_at": "2026-11-29T10:01:49.919Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 32,
+      "score_opp": 5,
+      "score_us": 2,
+      "we_won": false
+     },
      "c5663b44-748c-4ffb-a371-c942a930eee2": {
       "completed_at": "2026-11-27T18:08:58.292Z",
+      "kind": "unrated",
+      "maps_we_lost": [
+       "senja",
+       "fano",
+       "dovre",
+       "hallands",
+       "tjorn",
+       "heimaey"
+      ],
+      "our_version": 20,
+      "score_opp": 6,
+      "score_us": 1,
+      "we_won": false
+     },
+     "cce52f62-5a12-4ea0-9a5a-e48c48b552b6": {
+      "completed_at": "2026-11-27T18:30:12.549Z",
       "kind": "unrated",
       "maps_we_lost": [
        "senja",
@@ -7192,8 +7294,8 @@
       "we_won": false
      }
     },
-    "n_matches": 37,
-    "we_lost": 32,
+    "n_matches": 43,
+    "we_lost": 38,
     "we_won": 5
    }
   }
