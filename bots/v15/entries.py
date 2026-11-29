@@ -31,6 +31,7 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
                  off in the base reference (main_base)
 The add-ons of earlier arguments (all off) are kept as sets so that an entry can still turn one on."""
 from posture import CLAIM, TIDEF2, SHIP3  # noqa: F401
+from mapcfg import MAPCFG  # noqa: F401  (v57: per-map override sets)
 
 SHIP = SHIP3
 BASE26 = {}                                      # v20's settings: the params defaults (the cleanup of 2026-11-26)
@@ -112,8 +113,21 @@ V48H = dict(V48R, **{"lam.gate": ("cover", "pulse", "raid", "heal")})  # tried, 
 V47H = dict(V47, **{"siege.keep": (2, 20, 400, 3, 1)})  # tried, not in v47: below 2 alive the siege spike also leaves a harvester's Ti (local seed 2 4/12 vs v44, entrance spikes by r200 2.7 a game)
 V49 = dict(V44, **{"raid.order": "entrance", "siege.keep": (2, 20, 400, 3, 0), "strike.finish": (200, 140, 2, 40), "turret.face_multi": True, "turret.rotate_cover": True})  # v49: v44 + v47 siege under a finish gate (strike.finish: enemy core seen and no enemy sentinel/gunner within r2 64 -> finishing sentinels at Chebyshev 3-4, healer first; closed -> light siege unless Ti slack) + turret.face_multi + turret.rotate_cover (docs/build-v49-2026-11-29.md)
 V50 = dict(V48, **{"raid.order": "entrance", "siege.keep": (2, 20, 400, 3, 0), "strike.finish": (200, 140, 2, 40), "turret.face_multi": True, "turret.rotate_cover": True})  # v50: v48 (econ.lambda) + v49 switches (strike.finish, turret.face_multi, turret.rotate_cover)
+V51 = dict(V50, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v51: v50 + econ.rewatch (the core watches its entrances; one that went quiet or lost a harvester's stacks reopens its delivered Ti ores as cut lines, first on the board) (docs/build-v51-2026-11-29.md)
+V51F = dict(V51, **{"medic.on": "cut", "medic.n": 1, "claim.cut_idle": True})  # tried, not in v51: + medic "cut" + claim.cut_idle (local vs cutt recovery 45% / 38% seed 1 / 2, blackout 42% / 42%)
+V51D = dict(V51, **{"claim.cut_idle": True})  # tried, not in v51: + claim.cut_idle (vs cutt blackout 42% / 33% against v51 25% / 25%)
+V51B = dict(V50, **{"rewatch.on": True, "medic.on": "cut", "medic.n": 1, "claim.cut_idle": True})  # tried: rewatch quiet only + medic cut + cut_idle (local recovery 39% / 39% vs cutt / v50)
+V51A = dict(V50, **{"rewatch.on": True, "medic.on": "cut", "medic.n": 1})  # tried: rewatch quiet + medic cut (local recovery 27% / 29%)
+V51R = dict(V50, **{"rewatch.on": True})  # tried: rewatch quiet only (local recovery 35% / 35%: 32 of 52 fires reopened nothing)
+V51M = dict(V50, **{"medic.on": True})  # tried: econ.medic inflow form (2 extra builders while the Ti inflow is below target; local recovery 23% / 26% vs v50 38% / 35%)
 V54 = dict(V50, **{"volt.first": True, "lam.volt": False})  # v54: v50 with early Voltium back (server v41 losses had ammo 0: TF senja, O(1) senja, Fable dovre; experiments/2026-11-29-regressions, docs/build-v53-2026-11-29.md)
 V55 = dict(V54, **{"push.busy": (400, 900), "race.pit_explore": True})  # v55: v54 + push.busy (from r900 a worker with a task may pulse while the stock is >= keep + 400 + kk harvester prices) + race.pit_explore (economy map: no exploration points in or across the pit) (docs/build-v55-2026-11-29.md)
+V56 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v56: v54 + v51 rewatch + v52 ferry/snatch (docs/build-v51-2026-11-29.md, docs/build-v52-2026-11-29.md)
+V57 = V56  # v57: v56 + map identification (mapid.py) with the per-map override sets of mapcfg.MAPCFG (main_v57.py; docs/build-v57-2026-11-29.md)
+V58 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "lau.snatch": (3, 20, 2)})  # v58: v56 without raid.ferry (ferry alone lost the core vs RUSHT on heimaey r187 and samso r125 where v54 wins)
+V54R = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v56 component check
+V54S = dict(V54, **{"lau.snatch": (3, 20, 2)})  # v56 component check
+V54F = dict(V54, **{"raid.ferry": 60})  # v56 component check
 V49NF = dict(V49, **{"turret.face_multi": False, "turret.rotate_cover": False})  # diagnosis: v49 without the facing switches
 V52 = dict(V50, **{"raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v52: v50 + raid.ferry (the raider named by r60 builds a launcher, is thrown toward the enemy core, the launcher self-destructs) + lau.snatch (a launcher beside an enemy builder near my core throws it onto my mine / across a wide pit / away) (docs/build-v52-2026-11-29.md)
 V53 = dict(V50, **{"lam.rush_volt": True})  # v53: v50 + the answer's ammo (lam.rush_volt: under a threat with ammo + 2 V < 60 and no Voltium ore claimed, one Voltium ore first on the board, no adjacency wait, and its line keeps no R*) (docs/build-v53-2026-11-29.md)

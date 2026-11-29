@@ -54,7 +54,7 @@ def path_method(name):
 
 class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
-    __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
+    __slots__ = ("cut_idle", "first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
                  "ring", "path", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate", "reuse")
 
@@ -94,6 +94,7 @@ def bind(cfg):
     p.ties = cfg["rng"]["ties"]
     p.assign_name = cl["assign"]
     p.assign = METHODS[p.assign_name]
+    p.cut_idle = bool(cl["cut_idle"])      # claim.cut_idle (v51): a cut line goes only to an idle builder
     p.reuse = bool(cfg["regrow"]["on"]) and bool(cfg["regrow"]["reuse"])     # v46 regrow.reuse (plan, builder.do_task)
     return p
 
@@ -408,7 +409,18 @@ def assign_greedy(c, ct, r, free, opens, claimed):
         gh = c.ghost.get((e["x"], e["y"])) if c.cp.ghost == "core" else None
         best = None
         bd = 0
-        for w in free:
+        cand = free
+        if c.cp.cut_idle and "cut" in e:
+            # claim.cut_idle (v51): a cut line waits for a builder that reported idle (R_IDLE) rather than going to one
+            # busy in ld / unspike / raid that holds it unplanned (v50 local: cut ores given and never planned)
+            cand = [w for w in free if c.workers[w]["idle"] >= 0]
+            if not cand:
+                c.stats["cut_wait"] = c.stats.get("cut_wait", 0) + 1
+                continue
+            c.stats["cut_idle_give"] = c.stats.get("cut_idle_give", 0) + 1
+            if c.cfg["debug"]["log"]:
+                print("V3CLOG r=%d cut_idle give ore=(%d,%d) cand=%s" % (r, e["x"], e["y"], cand), file=sys.stderr)
+        for w in cand:
             lo = c.last_ore.get(w)
             d = 1000 + w if lo is None else abs(lo[0] - e["x"]) + abs(lo[1] - e["y"])
             if best is None or d < bd:

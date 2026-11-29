@@ -1641,3 +1641,17 @@
 
 - v42(V50) 서버 35판 11–24, r150 이어진 Ti 2.40/2.86, 센티넬 러시 패배 12/24. v41 서버 진 판에서 탄 0(TF senja r80까지 0·센티넬 0, O(1) senja 판 내내 0, Fable dovre Ti 1,269 남기고 탄 바닥; `docs/build-v53-2026-11-29.md`, `experiments/2026-11-29-regressions/`) → V48의 "Voltium 제때"가 포탑을 굶긴 것으로 판정.
 - v53(`lam.rush_volt`)은 러시 봇 대 코어 2 잃음(V50 1)으로 보류. V54 로컬(18판, 예외 0): V50 대 3–3, 러시 봇 대 2–4(V50 3–3) — 로컬 러시 봇에는 이른 Voltium이 Ti를 먼저 먹어 조금 불리. 서버의 탄 0 패배가 근거라 서버에서 판정한다. 볼 것: 센티넬 러시 패배 수, 첫 위협 때 탄.
+
+## 2026-11-29 19:0x UTC — 새로 연 8개 지도 안전 점검 (V54 대 RUSHT, 두 자리, 16판)
+
+- 16판 모두 예외 0, 시간 초과 0. V54 7승: andoya 2, lofoten 2, samso A, sognefjord A(그 밖 자리 B 짐). 진 지도: aland 2(코어 r517·r816), gotland 2(Ti 4,240 대 14,480 등), varanger 2, inari 2(71,440 대 71,660 — oresund 같은 경주 지도, 220 차), samso B, sognefjord B.
+- 지도별 계획은 `experiments/2026-11-29-map-plans/`(작성 중)에서 정한다.
+
+## 2026-11-29 19:4x UTC — V56 보류, 원정꾼 날리기(ferry)가 범인 → V58
+
+- V56(= V54 + rewatch + ferry + snatch) 로컬: V54 대 8–4지만 러시 봇 대 heimaey A r187·samso A r135에 코어 잃음(V54는 둘 다 이김). 하나씩 켜서 가림(러시 봇 대, 자리 A): ferry만 → heimaey r187·samso r125 짐, rewatch만 → heimaey 이김·samso r633 짐, snatch만 → 둘 다 이김. ferry를 뺀 V58 = V54 + rewatch + snatch. v43 35판 뒤 올림.
+
+## 2026-11-29 18:5x UTC — v57 지도 알아내기·지도별 덮어쓰기 (반만 점검)
+
+- 짓기 `docs/build-v57-2026-11-29.md`(c3f9f95, 합침 0c10672): 모든 유닛이 r0에 지도를 알아내고(코어 위치는 통신 칸 S_HEAD), `MAPCFG[지도]`를 기본 입구 위에 덮어씀. 7개 지도 14자리 모두 맞게 알아냄, 결과는 V56과 같음, 예시 덮어쓰기는 fano에서만 켜짐, 가장 긴 턴 3.2 ms. oresund는 엔진에서 폭 30(구덩이 포함)이라 표를 고침. gotland/varanger는 열쇠가 같아 다른 칸으로 가름(게임으로 아직 확인 안 함).
+- 나머지 8개 지도 점검은 에이전트 쪽 권한 검사가 막음 — 사용자에게 알림. V57은 V56(ferry 포함) 위에 지어서, 쓸 때 V58 위로 옮긴다.
