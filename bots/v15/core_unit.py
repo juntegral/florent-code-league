@@ -48,6 +48,8 @@ class CoreUnit:
         self.tvalid = 0
         self.tkind = 0
         self.alarm = 0
+        self.hit_until = 0        # push (v35t): the round until which the last HP loss of my core holds the push pulse
+        self.push_n = {"reopen": 0, "runs": 0, "raid_stop": 0}
         self.workers = {}         # number -> {"id", "last", "idle", "born"}
         self.pulsers = []
         self.pulse_on = 0
@@ -296,6 +298,7 @@ class CoreUnit:
         if hp < self.last_hp:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
+            self.hit_until = r + dc["alarm_hold"]
         self.last_hp = hp
         if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"] or self.raid_off:
             self.hp_hist.append(hp)
@@ -548,6 +551,16 @@ class CoreUnit:
         `DL pkg3 raid wait` once a game at the first round some condition fails (all failing ones, 13.3), and every 100
         rounds until a name the failing rounds per condition (`raid waitsum`)."""
         if not self.raid_off or self.eco:
+            return
+        if self.push_on(r) and self.cfg["push"]["raid_stop"]:
+            if self.raid_num is not None:
+                # push.raid_stop (v35t): the name goes back; the builder returns to the base's work (spikes.raid_commit)
+                self.push_n["raid_stop"] += 1
+                p3(self.cfg, ct, None, "push raid_stop", (self.cx, self.cy), "n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                dl(self.cfg, ct, "push", "raid_stop", "n%d" % self.raid_num, (self.cx, self.cy))
+                self.raid_sd_drop(ct, r)
+                self.raid_num = None
+            self.raid_block = True
             return
         spawn = self.raid_pick == "spawn"
         if self.raid_sp is not None and self.raid_sp not in self.workers:
@@ -839,13 +852,44 @@ class CoreUnit:
         return True if raid is None else num
 
     # ---- pulse (destroy and rebuild a harvester every round) and culling
+    def push_on(self, r):
+        """push.from (v35t): the late titanium push is on (off an economy map, from push.from)."""
+        f = self.cfg["push"]["from"]
+        return bool(f) and not self.eco and r >= f
+
+    def push_step(self, ct, r):
+        """push.reopen (v35t): every push.reopen rounds in the push, with the stock >= push.reopen_ti, every closed titanium
+        ore is open again (the R_REOPEN form, process_reports), so an idle builder retries its harvester and chain."""
+        pc = self.cfg["push"]
+        if not pc["reopen"] or not self.push_on(r) or (r - pc["from"]) % pc["reopen"] != 0:
+            return
+        if ct.get_global_resources() < pc["reopen_ti"]:
+            return
+        n = 0
+        for e in self.ores.values():
+            if e["kind"] == 0 and e["state"] == comms.ST_CLOSED:
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+                n += 1
+        if n:
+            self.push_n["reopen"] += n
+            p3(self.cfg, ct, None, "push reopen", (self.cx, self.cy), "r=%d n=%d ti=%d" % (r, n, ct.get_global_resources()))
+            dl(self.cfg, ct, "push", "reopen", "n=%d" % n, (self.cx, self.cy))
+
     def control(self, ct, r):
         ec = self.cfg["eco_mode"]
         lc = self.cfg["late"]
+        pc = self.cfg["push"]
         k = 0
         keep = 0
         slack = 0
-        if self.eco and ec["pulse"] and not self.alarm:
+        push = False
+        if self.push_on(r) and r >= pc["pulse_from"] and r >= self.hit_until:
+            # push (v35t): no HP loss for alarm_hold rounds, not "no alarm" (a visible enemy turret keeps the alarm on)
+            k = pc["pulsers"]
+            keep = pc["keep_ti"]
+            push = True
+        elif self.eco and ec["pulse"] and not self.alarm:
             k = ec["pulsers"]
             keep = ec["keep_ti"]
             slack = ec["start_slack"]
@@ -881,6 +925,14 @@ class CoreUnit:
             kk = min(k, self.pulse_run)
             while kk > 0 and T < kk * C + keep:
                 kk -= 1
+        elif push:
+            # push: a stock unspent at round 1000 is worth 0 to the first tiebreak, so a run starts whenever the stock pays
+            for j in range(1, k + 1):
+                if T >= j * C + keep:
+                    kk = j
+            if kk > 0:
+                self.push_n["runs"] += 1
+                dl(self.cfg, ct, "push", "run", "kk=%d ti=%d" % (kk, T), (self.cx, self.cy))
         else:
             for j in range(1, k + 1):
                 if T >= j * C + keep and T + R * (inc + 7.5 * j - j * Cp) >= keep - slack:
@@ -894,7 +946,8 @@ class CoreUnit:
             cur = cur[:kk]
         if len(cur) < kk:
             cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad
-                            and not (self.raid_off and n == self.raid_num)),        # raid.off: the raider does not pulse
+                            and not (self.raid_off and n == self.raid_num)          # raid.off: the raider does not pulse
+                            and not (push and self.workers[n]["idle"] < 0)),        # push: idle workers only
                            key=lambda n: (0 if self.workers[n]["idle"] >= 0 else 1, n))
             for n in cands:
                 if len(cur) >= kk:
@@ -1052,6 +1105,7 @@ class CoreUnit:
         self.volt_retry(ct, r)
         self.strike.step(self, ct, r)
         self.control(ct, r)
+        self.push_step(ct, r)
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle

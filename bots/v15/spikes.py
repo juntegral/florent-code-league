@@ -499,6 +499,9 @@ def passing(b, ct, r, st):
     placed (the turn is used). Exceptions: False (the step goes on)."""
     if not b.pass_on or b.eco or b.rd is not None or b.rd_named:
         return False
+    pf = b.cfg["push"]["from"]
+    if pf and b.cfg["push"]["raid_stop"] and r >= pf:      # push.raid_stop (v35t): no raid.pass spike in the push
+        return False
     try:
         if not ct.can_act():
             return False

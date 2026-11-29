@@ -70,6 +70,7 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
+    ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
 )
 
 
@@ -196,6 +197,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("claim.backoff", "skip"): (216, 40, 77),
     ("claim.far_gate", "skip"): (217, 40, 77),
     ("spike.unspike", "on"): (218, 40, 77),
+    ("push", "run"): (220, 40, 77),
+    ("push", "reopen"): (220, 80, 77),
+    ("push", "raid_stop"): (220, 120, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1171,6 +1175,39 @@ _G[0] = None
 
 # The v14 duel switch names (line.duel, line.duel2, line.duel3) and the key line.duel.in_vision are gone (the cleanup of
 # 2026-11-26: in_vision is plain clocked code; the alias layer that laid the v14 names on the duel keys went with it). The
+# =====================================================================================================================
+# push (v35t): the late titanium push, core_unit.push_on / control / push_step, spikes.passing
+# =====================================================================================================================
+_g("push")
+
+# push.from — v35t (0 = off, the base). Off an economy map, from this round, collected titanium is the only thing the
+#   stock still buys before round 1000 (the first tiebreak counts delivered titanium, not the stock: R-TIE-01), so the
+#   switches below turn the stock into deliveries.
+#   왜: v32+v35 server Ti-tiebreak losses (experiments/2026-11-29-v35t/tb_count_log.txt, late_probe_log.txt): our stock at
+#   r950 median 680 and >= 2000 in 8 of 35, nothing built after r600 in 7; the late pulse ran in 4 of 35 (3 oresund).
+#   출처: those logs (재현). 상태: switch.
+_p("push.from", 0, SWITCH)
+# push.pulse_from — v35t: the push pulse's first round. The gate is "my core lost no HP for alarm_hold rounds" (the
+#   base's late pulse waits for no alarm, and the alarm stays on while any enemy gunner / sentinel is in the core's view:
+#   400 of 400 rounds in 4 of those losses), and a run starts whenever the stock pays one pulse over keep_ti (the base
+#   asks the stock to carry the run to round 994: a stock unspent at 1000 is worth 0, each pulse adds 7.5 delivered for
+#   one harvester price, experiments/2026-11-26-topteam-count/README.md B). Only idle workers become push pulsers.
+_p("push.pulse_from", 650, SWITCH)
+# push.pulsers — v35t: builders that may pulse in the push (the line rule of builder.pulse still picks a line with room).
+_p("push.pulsers", 2, SWITCH)
+# push.keep_ti — v35t: titanium the push pulse leaves for defence and line repairs.
+_p("push.keep_ti", 250, SWITCH)
+# push.reopen — v35t (0 = off): every this many rounds in the push, while the stock is >= reopen_ti, every closed
+#   titanium ore goes back on the board as open (the R_REOPEN form), so idle builders try its harvester and chain again
+#   (a standing delivering harvester ends at once as "delivered"). 왜: 4 builders idle from r254 with 2050 Ti (v32 dovre
+#   jazz 2), lines near the core cut r125-150 and never relaid (late_probe_log.txt and the probe in the build note).
+_p("push.reopen", 0, SWITCH)
+# push.reopen_ti — v35t: the stock from which push.reopen reopens.
+_p("push.reopen_ti", 200, SWITCH)
+# push.raid_stop — v35t: in the push the raider's name goes back (it returns to the base's work) and no raid or raid.pass
+#   spike is placed (enemy buildings killed after the push no longer change their collected titanium much: 전부 추론).
+_p("push.raid_stop", False, SWITCH)
+
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
