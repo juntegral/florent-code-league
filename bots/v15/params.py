@@ -60,7 +60,7 @@ CFG_LAYOUT = (
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
     ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
-    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band")),
+    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
@@ -641,6 +641,16 @@ _p("ring.cover_volt", False, SWITCH)
 #   against v40log, 39 against v39log, in 6 games each; no CUTT builder died on a mine). 출처:
 #   docs/build-v40-2026-11-29.md. 상태: switch (2; 4 in V40). Needs ring.cover.
 _p("ring.cover_band", 2, SWITCH)
+# ring.cover_near — v44: K1 names its cover tiles nearest band first (Chebyshev 2 of my core block, then 3, then 4), the
+#   heaviest first inside a band (v40 cover_band: the heaviest first over the whole band 2..4, the nearer band only on a tie).
+#   왜: the d = 2 band is the smallest cut set of every titanium line at the core (I8 H3, the ring.cover note above); the
+#   outer band is added cover, not a replacement. With cover_band 4 and the heaviest-first order the d = 3 tiles (5,7) (2,7)
+#   took the cover turns r18-22 and the d = 2 tile (6,4) came up only at r29 (local fano, rusht, our seat A, seed 1); its
+#   alert took the builder whose task had just dropped on the enemy side, and the raid.pass spike (10,7) r34 plus sentinel
+#   (8,7) r35 that v41 built with it (and that pulled rusht's builders into a gunner fight, spending its Ti) never came;
+#   rusht pass-spiked my lines at (7,4) r35, (8,2) r40, (5,7) r49, (6,5) r54 and my core died r174 (v41 won r276, seeds 1-4:
+#   v43 0 of 4, V43 with band 2 4 of 4). 출처: docs/build-v44-2026-11-29.md. 상태: switch (off; on in V44). Needs ring.cover.
+_p("ring.cover_near", False, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,

@@ -132,6 +132,7 @@ class HomeState:
         self.cov_early = bool(cfg["ring"]["cover_early"])     # ring.cover_early (v37): K1 covers standing lines too
         self.cov_volt = bool(cfg["ring"]["cover_volt"])       # ring.cover_volt (v39): and lines from a Voltium harvester
         self.cov_band = int(cfg["ring"]["cover_band"])        # ring.cover_band (v40): K1 cover tiles at Chebyshev 2..band
+        self.cov_near = bool(cfg["ring"]["cover_near"])      # ring.cover_near (v44): K1 names the nearest band first
         self.live_volt = bool(cfg["line"]["live_volt"])       # line.live_volt (v39): a Voltium stack is live too
         self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
         self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
