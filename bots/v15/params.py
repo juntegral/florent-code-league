@@ -75,7 +75,7 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore",)),
+    ("race", ("pit_explore", "sched", "sched_fallback")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
 )
@@ -1469,6 +1469,22 @@ _g("race")
 #   not looked at first, +4.2% on the first 8 (docs/build-v55-2026-11-29.md). 출처: same (재현). 상태: switch.
 _p("race.pit_explore", False, SWITCH)
 
+_g("race_sched")
+
+# race.sched — v61 (False = off, the base): a map name; on that map, when race_sched_data.SCHEDS has an observed build
+#   order for our seat (key: our core position), the core and builders play it round by round (race_sched.py), late but
+#   never early, an action stuck 25 rounds skipped. Set only per map (mapcfg.MAPCFG), never in an entry set.
+#   왜: on the race maps (varanger, oresund, inari) nothing of the enemy reaches us and the winner is the titanium
+#   delivered by r1000 (doc:21); the best team's order is the best known plan and is deterministic (the same 64,430 /
+#   25,330 / 75,260 in both seats over many games, experiments/2026-11-29-map-plans/sides_new.jsonl), while ours ends at
+#   25,900 / 25,080 / 71,500 (docs/build-v61-race-2026-11-29.md). 출처: 모방 (TF). Marks: "race <map> ...". 상태: switch.
+_p("race.sched", False, SWITCH)
+# race.sched_fallback — v61: "enemy": a race unit that sees an enemy unit (builder r² 20, core r² 36) sets S_CTRL to
+#   race_sched.DROP and every race unit of the team plays on as a normal unit; "end": that, and also once the last
+#   order of the seat is done (a contested map: normal play keeps the lines); False: never (the order to the end).
+#   왜: an order taken from another game is no plan once the enemy is here (gotland, a thrown builder). 상태: switch.
+_p("race.sched_fallback", "enemy", SWITCH)
+
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
 # connected titanium harvester all game long, and a cut line laid again. core_unit.regrow_step, dec_claim.plan, builder.do_task
@@ -1561,7 +1577,8 @@ _p("lam.rush_seen", 0, SWITCH)
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
-          "raid.pick": ("roam", "spawn"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "raid.pick": ("roam", "spawn"),
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland"), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

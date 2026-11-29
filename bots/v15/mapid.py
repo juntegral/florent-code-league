@@ -80,6 +80,20 @@ def core_key(ct):
     return None, "none"
 
 
+RACE_MODE = 7      # head mode field value written only by a race core (race_sched.RaceCore); phase = index in NAMES[key]
+
+
+def race_hint(ct, key):
+    """v61: on a shared key, the name the race core of our team wrote in the head word (mode RACE_MODE), else None."""
+    ns = NAMES.get(key)
+    if not ns:
+        return None
+    h = unpack_head(ct.read_store(S_HEAD))
+    if h[2] and h[7] == RACE_MODE and h[6] < len(ns):
+        return ns[h[6]]
+    return None
+
+
 def make_map_player(make_player, as_cfg, sets, mapcfg):
     """The Player class of an entry with per-map settings: as_cfg(*sets) when the map is unknown or has no override,
     as_cfg(*sets, mapcfg[name]) on map `name`. make_player / as_cfg are passed in (botcore / params) so that this module
@@ -119,6 +133,10 @@ def make_map_player(make_player, as_cfg, sets, mapcfg):
                     else:
                         key, src = core_key(ct)
                         name = name_of(ct, key) if key is not None else None
+                        if name is None and key is not None:
+                            name = race_hint(ct, key)
+                            if name is not None:
+                                src += "+race"
                         if mark:
                             print("mapid-u %s src=%s r%d" % (name, src, ct.get_current_round()))
                     cls = player_for(name)

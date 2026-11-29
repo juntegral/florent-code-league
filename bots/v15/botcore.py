@@ -6,11 +6,18 @@ from fcode import EntityType, Team
 
 import builder
 import core_unit
+import race_sched
 import turret
 
 
 def make_player(cfg):
     report = cfg["debug"]["report"]
+
+    def _fallback(ct):
+        """The normal unit for a race unit that leaves its order (race_sched.py)."""
+        if ct.get_entity_type() == EntityType.CORE:
+            return core_unit.CoreUnit(ct, cfg)
+        return builder.Builder(ct, cfg)
 
     class Player:
         def __init__(self):
@@ -77,7 +84,11 @@ def make_player(cfg):
         def turn(self, ct):
             if self.kind is None:
                 et = ct.get_entity_type()
-                if et == EntityType.CORE:
+                race = race_sched.make_unit(ct, cfg, _fallback)
+                if race is not None:
+                    self.unit = race
+                    self.kind = "race"
+                elif et == EntityType.CORE:
                     self.unit = core_unit.CoreUnit(ct, cfg)
                     self.kind = "core"
                 elif et == EntityType.BUILDER_BOT:
