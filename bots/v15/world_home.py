@@ -130,6 +130,8 @@ class HomeState:
         self.etiles = comms.entrance_tiles(self.cx, self.cy)
         self.eset = set(self.etiles)
         self.cov_early = bool(cfg["ring"]["cover_early"])     # ring.cover_early (v37): K1 covers standing lines too
+        self.cov_volt = bool(cfg["ring"]["cover_volt"])       # ring.cover_volt (v39): and lines from a Voltium harvester
+        self.live_volt = bool(cfg["line"]["live_volt"])       # line.live_volt (v39): a Voltium stack is live too
         self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
         self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
                       "remote": 0, "max_us": 0}
@@ -419,14 +421,14 @@ class HomeState:
         except Exception:
             res = None
         info["res"] = res
-        if res == ResourceType.TITANIUM:
+        if res == ResourceType.TITANIUM or (self.live_volt and res == ResourceType.VOLTIUM):
             self.ti_seen[xy] = r
 
     def _live_set(self, mine_at, r):
         out = set()
         for xy, info in mine_at.items():
             if info["et"] == EntityType.HARVESTER:
-                if info.get("ore") == Environment.ORE_TITANIUM:
+                if info.get("ore") == Environment.ORE_TITANIUM or (self.live_volt and info.get("ore") == Environment.ORE_VOLTIUM):
                     out.add(xy)
             elif r - self.ti_seen.get(xy, -10 ** 6) <= LIVE_WINDOW:
                 out.add(xy)
@@ -549,7 +551,7 @@ class HomeState:
                 continue
             et = info["et"]
             if et == EntityType.HARVESTER:
-                if info.get("ore") == Environment.ORE_TITANIUM:
+                if info.get("ore") == Environment.ORE_TITANIUM or (self.cov_volt and info.get("ore") == Environment.ORE_VOLTIUM):
                     out.add(xy)
                 continue
             if et != EntityType.CONVEYOR or info.get("dir") != into_core_dir(xy[0], xy[1], self.cx, self.cy):
@@ -565,7 +567,8 @@ class HomeState:
                     seen.add(u)
                     iu = mine_at[u]
                     if iu["et"] == EntityType.HARVESTER:
-                        ok = ok or iu.get("ore") == Environment.ORE_TITANIUM
+                        ok = ok or iu.get("ore") == Environment.ORE_TITANIUM or \
+                            (self.cov_volt and iu.get("ore") == Environment.ORE_VOLTIUM)
                         continue
                     todo.append(u)
             if ok:

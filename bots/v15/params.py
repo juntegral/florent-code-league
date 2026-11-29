@@ -39,7 +39,7 @@ CFG_LAYOUT = (
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
-    ("volt", ("harvesters", "max_chain", "first")),
+    ("volt", ("harvesters", "max_chain", "first", "retry", "keep")),
     ("mines", ("detect", "clear")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
@@ -59,8 +59,8 @@ CFG_LAYOUT = (
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
-    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix")),
-    ("ring", ("hold", "hold2", "corners", "cover", "cover_early")),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
+    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
@@ -200,6 +200,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("push", "run"): (220, 40, 77),
     ("push", "reopen"): (220, 80, 77),
     ("push", "raid_stop"): (220, 120, 77),
+    ("volt.retry", "open"): (221, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -439,6 +440,19 @@ _p("econ.max_chain_far", 12, UNDECIDED)
 #   왜: docs/strategy-v2.md 다-5 ("사슬이 volt.max_chain보다 길면 건너뛴다"). 출처: docs/strategy-v2.md:230, :336; 다-1 had
 #   22, the change to 60 is not recorded here (unverified). 상태: undecided.
 _p("volt.max_chain", 60, UNDECIDED)
+# volt.retry — (start, gap, n): the core opens its closed and blocked Voltium ores again when no new Voltium (stock 2 x
+#   Voltium + ammo + ammo spent) came for gap rounds, from round start, at most n times (core_unit.volt_retry). Base
+#   (100, 60, 3) is v14's rule; v39 (20, 20, 8) with volt.keep.
+#   왜: fano v35 losses 4 of 5 built no Voltium harvester at all, 404 hallands/heimaey none either: the enemy's spikes at
+#   r4-r11 beside my core cut the first Voltium chain while it was laid (its conveyors died r14-r16), the ore went to
+#   volt_blocked on that R_BLOCKED, and the first reopen was at r100 at the earliest. No ammo, no gunner or sentinel shot
+#   (doc:1320, doc:1070). A spike stands 15-30 rounds there (vh.py), so a try every 20 rounds meets a gone or known spike
+#   (chain.path "risk" detours a known spike's reach). 출처: docs/build-v39-2026-11-29.md. 상태: switch (base rule; V39).
+_p("volt.retry", (100, 60, 3), SWITCH)
+# volt.keep — with volt.retry: no retry while ammo + 2 x Voltium is at least this (0 = no such gate, the base). The value
+#   is defense.rush_ammo (the stock a counter-sentinel waits for), so the retries stop once one home turret can be armed.
+#   출처: docs/build-v39-2026-11-29.md. 상태: switch (0; 40 in V39).
+_p("volt.keep", 0, SWITCH)
 # econ.far_ore — "claim_only": an ore with no chain within max_chain gets a harvester only.
 #   왜: docs/design-v0.md (마) axis 5, 라-5. 출처: docs/design-v0.md:303, :338, :381. 상태: undecided.
 _p("econ.far_ore", "claim_only", UNDECIDED)
@@ -613,6 +627,11 @@ _p("ring.cover", False, SWITCH)
 #   r23); an enemy builder cannot build on my mine (R-MIN-07) and one that ends a turn on it loses 40 HP (R-MIN-08).
 #   출처: docs/build-v37-2026-11-29.md. 상태: switch (off; on in V37). Needs ring.cover.
 _p("ring.cover_early", False, SWITCH)
+# ring.cover_volt — with ring.cover_early: a standing line whose trace reaches a Voltium harvester (and an entrance
+#   harvester on Voltium) is covered too. 왜: the six server losses with no turret had no Voltium by r150; the enemy's
+#   early spikes stood at Chebyshev 2-4 of my core on the Voltium side (fano (5,6) (4,6) (4,7), r4-r11). 출처:
+#   docs/build-v39-2026-11-29.md. 상태: switch (off; built for v39, off: local seat-B losses fano, heimaey against v38 that nocov won). Needs ring.cover and ring.cover_early.
+_p("ring.cover_volt", False, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
@@ -705,6 +724,11 @@ _p("line.live", False, SWITCH)
 #   왜: 23 cuts within 5 of our core, 4 relinked, 10 with no conveyor laid again (experiments/2026-11-29-zero-conn M1).
 #   상태: switch (False in V32B; True in V33R).
 _p("line.relink_fix", False, SWITCH)
+# line.live_volt — line.live counts a Voltium stack (and a harvester on Voltium) as live, as titanium. Without it a
+#   Voltium line is a dead branch for line.live: its conveyor lost beside an enemy spike is never re-laid by K2 (dead_skip)
+#   and its feeders do not count as standing. 출처: docs/build-v39-2026-11-29.md (world_home._live_sense / _live_set read
+#   only ResourceType.TITANIUM). 상태: switch (off; on in V39).
+_p("line.live_volt", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally

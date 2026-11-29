@@ -1069,10 +1069,22 @@ class CoreUnit:
         if stock > self.volt_last:
             self.volt_last = stock
             self.volt_last_r = r
-        if self.eco or not self.strike.on or r < 100 or r - self.volt_last_r < 60 or self.volt_retries >= 3:
+        start, gap, nmax = self.cfg["volt"]["retry"]     # volt.retry (v39): base (100, 60, 3), the v14 rule
+        if self.eco or not self.strike.on or r < start or r - self.volt_last_r < gap or self.volt_retries >= nmax:
             return
+        keep = self.cfg["volt"]["keep"]
+        if keep and ct.get_global_ammo() + 2 * ct.get_global_voltium() >= keep:
+            return                  # volt.keep (v39): one home turret's ammo is in stock, no retry
+        if keep and not self.volt_blocked and not any(e["kind"] == 1 and e["state"] == comms.ST_CLOSED
+                                                      for e in self.ores.values()):
+            return                  # volt.keep (v39): nothing closed or blocked to open, no retry used up
         self.volt_retries += 1
         self.volt_last_r = r
+        if keep:
+            dl(self.cfg, ct, "volt.retry", "open", "n=%d ammo=%d blocked=%d" % (
+                self.volt_retries, ct.get_global_ammo(), len(self.volt_blocked)), (self.cx, self.cy))
+            p3(self.cfg, ct, None, "volt retry", (self.cx, self.cy), "n=%d ammo=%d blocked=%s done=%s" % (
+                self.volt_retries, ct.get_global_ammo(), sorted(self.volt_blocked), sorted(self.volt_done)))
         self.volt_blocked = set()
         self.volt_done = set()
         for e in self.ores.values():
