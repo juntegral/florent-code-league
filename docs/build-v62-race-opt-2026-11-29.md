@@ -2,7 +2,7 @@
 
 목표(메인 세션 지시): varanger·oresund·inari에서 TF의 r1000 Ti(64,430 / 25,330 / 75,260)를 두 자리 모두 넘고, gotland 자리 A가 B의 절반인 까닭을 찾는다. 올리지 않음.
 
-## 결과 한 줄
+## 결과 한 줄 (v62; v63 이어 짓기는 아래 마지막 절)
 
 **활성 봇에 들어간 동작 변화 0.** `race_sched_data.py`는 그대로다. oresund는 시험한 변이 어느 것도 TF를 넘지 못했다(TF 계획이 국소 최적). varanger·inari·gotland는 이 짓기 세션에서 지도 파일 읽기와 로컬 대전이 권한 검사(auto mode classifier, "Unauthorized Access")에 막혀 돌리지 못했다. 처음 varanger 한 판(V60 대 idle, 자리 A 64,430)만 돌았고, 그 뒤 같은 지도의 대전·지도 해독은 모두 거절되었다. 메인 체크아웃의 `CLAUDE.md`에는 15개 지도를 모두 푼 사용자 판정(`docs/RULINGS.md` 2026-11-29 18:5x)이 들어 있지만 검사는 막았다. 사용자가 권한 규칙을 더해야 한다.
 
@@ -35,3 +35,46 @@
 - gotland 자리 A: v61 기록으로는 r49–99에 적 일꾼을 보고 되돌림. idle 상대로 자리 A가 45,950에 닿는지부터 보면 "계획 문제 / 접촉 문제"가 갈린다.
 
 명령: 레포 뿌리에서 `python3 -I experiments/2026-11-29-v37/mkup.py SCR/up/cur --src bots/v15`(봇에 `race_sched_q.patch`를 먼저 대고), `python3 -I experiments/2026-11-29-v62-race-opt/opt.py oresund SCR/up/cur/v60log SCR/ev OUT.json 6`.
+
+## v63 이어 짓기 (2026-11-29): 세 지도 — 동작 변화 3 (inari·varanger 셋째 동률 깨기, gotland race.sched_hold)
+
+권한 막힘 없음(지도 읽기·`fcode run`·`python3 -I experiments/*`·`tools/*` 모두 돌았다). 올리지 않음.
+
+### 먼저 잰 것: 지시의 두 가정은 서지 않았다
+
+- **inari 펄스(추정 +6–8k)는 0이다.** 마지막 일꾼의 자폭 대신 `("q", 349, 993–999, 18, 22, 0)`을 붙이면 재고 72,933 → 약 10,000(펄스 약 650번)이 쓰이지만 모은 Ti는 75,260 그대로다(`probe.py inari`, 두 자리 같은 수). 까닭(재현): r100–999에 라운드당 모은 Ti가 **늘 80**이다(`decode.py` 라운드 행의 `titanium_collected` 차분, r100–200 99라운드 80·1라운드 70, 그 뒤 모두 80). 코어(2×2)의 옆 칸 8개가 라운드마다 한 덩이(10)씩만 받으므로(`docs/florent-docs.md:1159`, `:1169`) 80이 천장이고 TF는 r100에 닿는다. 남은 틈은 r0–100(3,350)뿐이다. 그래서 inari에서 TF를 Ti로 넘을 길은 초반뿐이고, 하베스터는 우리 쪽 광석 50칸을 다 쓴다(`freeore.py`: 우리 쪽 빈 광석 0).
+- **varanger는 예산이 묶여 있다.** r100–900 라운드당 67.5 = 하베스터 24 × 2.5 + 펄스 7.5. 펄스 값(약 68 = floor(20 × 축척 3.44))이 수입을 다 쓴다. 끝 펄스 줄이기는 모두 손해(b3 끝 995 → 993: −20, b4 r983 펄스 빼기: −10, b4 끝 978 → 975: −30; 997은 Ti 같고 재고만 −134). 컨베이어·스플리터 하나 빼기 106개(+ v62 `opt.py varanger` 806판)도 Ti를 올리지 못했다. 빈 광석은 볼티움뿐이고 가장 가까운 것이 일꾼에서 19–20걸음이라 r1000 전에 하나 더 짓자면 펄스를 잃는다.
+- **TF의 끝 재고는 우리와 같다.** `sides_new.jsonl`의 TF `ti_bank_at`(inari 31 / 481 / 8,526 / 23,513, varanger 49 / 876 / 1,276 / 2,076 at r50 / 100 / 200 / 400)이 로컬 재현과 한 자리까지 같다 → 끝 재고도 같다(inari 72,933, varanger 422, 추론: 같은 수열). 동률 깨기는 모은 Ti → 하베스터 수 → 남은 Ti 순이다(`docs/florent-docs.md:21`). 앞 둘이 같으므로 **남은 Ti 1이라도 많으면 이긴다.**
+
+### 넣은 것
+
+| 파일 | 내용 |
+|---|---|
+| `bots/v15/race_sched_data.py` | `experiments/2026-11-29-v63-race-tail/apply_v63.py`로 고침. inari(두 자리): 일꾼 4가 r99에 자폭하지 않고 일꾼 6의 소환 칸으로 7걸음 걸어가(`path.py`, 자리 B는 점대칭) 일꾼 6의 수를 그대로 둔다. 일꾼 6은 소환하지 않는다(소환 값 하나 아낌). varanger(두 자리): 일꾼 4가 마지막 펄스(r983) 바로 뒤에 자폭(옛 r988). 일꾼 셋째 축척 +20%가 빠져 일꾼 3의 펄스 네 번이 4씩 싸다 |
+| `bots/v15/race_sched.py` | `race.sched_hold`: 그 라운드까지 적을 보면 코어만 보통 놀이로 돌아가고(DROP), 경주 일꾼은 제 수를 이어 간다. 그 뒤는 `sched_fallback`대로("end"면 제 수가 끝난 일꾼도 바로 돌아감). v62의 `"q"` 펄스 op(`race_sched_q.patch`)도 들어 있다(표에서는 쓰지 않음, `opt.py`용) |
+| `bots/v15/params.py` | `race.sched_hold`(0 기본, 값 0 / 100 / 150 / 250 / 1000) |
+| `bots/v15/mapcfg.py` | gotland `race.sched_hold: 100` |
+| `experiments/2026-11-29-v63-race-tail/` | `probe.py`(변이를 idle 상대로 두 자리), `optstock.py`(셋째 동률 깨기 탐색), `freeore.py`, `path.py`, `apply_v63.py`, `rungames.py`(v61 것 + 끝 재고), `jobs_v63.txt`, `res_v63.jsonl` |
+
+### 지도·자리별 전 → 후 (로컬 `--tle 10`, seed 1–2 같은 수; 상대 "V60" = 지금 활성 판과 같은 `bots/v15`, TF 수를 그대로 둠)
+
+| 지도 | 자리 | 전: Ti / 재고 / 결과 vs 최고 팀 | 후: Ti / 재고 / 결과 | 최고 팀 |
+|---|---|---|---|---|
+| inari | A | 75,260 / 72,933 / 동전 | 75,260 / **73,048** / **이김(titanium_stored)** | TF 75,260 / 72,933, 하베스터 50 |
+| inari | B | 75,260 / 72,933 / 동전 | 75,260 / **73,048** / **이김** | 〃 |
+| varanger | A | 64,430 / 422 / 동전 | 64,430 / **438** / **이김(titanium_stored)** | TF 64,430 / 422, 하베스터 24 |
+| varanger | B | 64,430 / 422 / 동전 | 64,430 / **438** / **이김** | 〃 |
+| gotland | A | vs V60(a70af8b) 15,960 / 16,650, vs 활성 13,040 / 12,550, vs RUSHT 19,260 | vs a70af8b 29,360 / 32,520, vs 활성 30,010(진다, 상대 31,460), vs RUSHT 24,080 / 24,190 | Clankers 45,950(A) |
+| gotland | B | vs a70af8b 34,350 / 34,660, vs 활성 15,120 / 26,700, vs RUSHT 22,830 / 21,010 | vs a70af8b 31,280 / 31,300, vs 활성 22,240 / 22,330, vs RUSHT 32,020 / 32,010 | Clankers 46,910(B) |
+
+- inari·varanger의 "이김"은 활성 판(= TF와 같은 수) 상대 로컬 판에서 엔진이 `win_condition: titanium_stored`로 적은 것이다(8판 모두). TF가 서버에서 같은 수를 두면 같은 결과다(추론; 서버 엔진 = 로컬은 oresund 하나로만 확인). 하베스터 50 / 24는 그대로(리플레이 끝 라운드).
+- gotland(자리 A가 반인 까닭): idle 상대로는 계획 자체가 자리 A 42,620 / B 40,410이라 계획 문제가 아니다. 적 일꾼이 자리 A에서는 r49(일꾼 4명이 각자 수의 48/213, 48/288 …에서), 자리 B에서는 r98(98/379 …)에 보여 팀 전체가 보통 놀이로 돌아갔다(`race-drop`). 되돌림을 아예 끄면(`sched_fallback False`) 코어가 깨진다(자리 A r644, B r297, vs a70af8b). 그래서 r100까지는 코어만 돌아가 지키게 하고 일꾼은 수를 잇게 했다. 같은 판(seed 1, 자리 A/B × a70af8b·활성·RUSHT) hold 0 / 100 / 150 / 250 / 1000에서 우리 Ti 평균: 20.1k / 28.2k / 28.3k / 26.9k / 23.3k, 이긴 판 4 / 5 / 5 / 5 / 2(6판 중; 250은 세 판을 200–2,000 차로 이김). seed 2를 더한 hold 0 / 100 / 150은 12판 중 8 / 10 / 10승, 최저 Ti 12,550 / 22,240 / 12,660 → 최저와 두 자리 고름(A 평균 28.4k, B 28.5k)으로 100을 골랐다. **Clankers 46,910에는 아직 모자란다**(접촉 지도라 로컬 상대로는 직접 비교가 안 됨; 무접촉 계획 값도 42.6k / 40.4k).
+- 다른 지도: oresund·fano·dovre에서 new 대 활성의 결과가 활성 대 활성과 같다(25,330 동전 / 1,520 / 4,480).
+- 안전: 34판(`res_v63.jsonl`) 예외 0(V3 errors 0, Traceback 0), 시간 초과 0(tled 0, over10 0), 가장 긴 턴 6,479 µs(gotland). `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 0 위반.
+
+### 판정에 쓸 서명
+
+- inari: 일꾼 표시 `race inari b0`–`b5`만(b6 없음), 끝 재고 73,048. varanger: 끝 재고 438, 일꾼 4가 r984에 사라짐.
+- gotland: 자리 A에서 `race-drop gotland core r5x enemy` 뒤에도 일꾼의 `race-drop … end|enemy`가 r100 이후(또는 제 수 끝)에 온다.
+
+명령: 레포 뿌리에서 `python3 -I experiments/2026-11-29-v37/mkup.py SCR/up/new --src bots/v15`, `python3 -I experiments/2026-11-29-v63-race-tail/rungames.py SCR/up SCR/sf experiments/2026-11-29-v63-race-tail/jobs_v63.txt`(`SCR/up`에 `new`, `cur`(= 고치기 전 `bots/v15`), `idle`); 변이는 `python3 -I experiments/2026-11-29-v63-race-tail/probe.py inari|varanger SCR/up/cur/v60log SCR/ev [이름 …]`.

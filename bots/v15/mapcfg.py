@@ -36,5 +36,7 @@ MAPCFG = {
     "inari": {"race.sched": "inari"},
     # gotland is contested (106 top games, 10 core kills): Clankers' order (46,910 / 45,950, pure harvester + conveyor),
     # the whole team back to normal play at the first enemy seen or when the order is done.
-    "gotland": {"race.sched": "gotland", "race.sched_fallback": "end"},
+    # v63 (docs/build-v62-race-opt-2026-11-29.md): race.sched_hold 100 - up to r100 an enemy seen ends the core's order
+    # only; the builders keep theirs (seat A met the enemy at r49: 15,960 -> 29,360 vs V60 a70af8b, seed 1).
+    "gotland": {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100},
 }

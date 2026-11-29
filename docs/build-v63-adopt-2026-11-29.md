@@ -64,6 +64,7 @@ hallands 판 수: 상대 V60 두 자리 × seed 1–2(4판), RUSHT·CUTT 두 자
 - 이 짓기의 판 199개(`res_*.jsonl` 전부): 예외 0(V3 errors 0, Traceback 0), 시간 초과 0(tled 0, over10 0).
 - 오프닝 없는 지도는 V60과 같다: 지금 코드(`cur`) 대 V60의 fano·oresund·tjorn·senja 판이 V60 대 V60과 같은 수(1520/790, 25330/25330, 880/560, 15690/17690; `res_ident.jsonl`). 실은 `bots/v15` 그대로(`fin`)도 fano·senja 같음, hallands 4판 예외 0(`res_fin.jsonl`).
 - `tools/upload_lint.py` 0 문제, `tools/params_lint.py` EXIT 0. 올리지 않음.
+- 합침: 같은 날 다른 짓기의 `race.sched_hold`(v63 race-tail)와 `race_sched.py`·`params.py`에서 겹쳐 손으로 합쳤다. 합친 뒤 hallands·fano·senja 6판이 합치기 전과 같은 수(`res_fin.jsonl`). `race.adopt`와 `race.sched_hold`를 한 지도에 함께 켜면 코어가 먼저 보통 일꾼을 낳은 뒤 경주 일꾼이 번호를 가져와 겹칠 수 있다 — 함께 켜지 않는다(지금 MAPCFG에 그런 지도 없음).
 
 ## 판정에 쓸 서명
 
