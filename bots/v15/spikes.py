@@ -99,12 +99,32 @@ def raid_rule(b, g, sp, en):
             and my_spike_near(b.mem, g) is None)
 
 
+def _harv_n(b, g):
+    """Enemy harvesters on g's 8 neighbours (my map; the count of _kind)."""
+    mem = b.mem
+    W = b.W
+    n = 0
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            x = g % W + dx
+            y = g // W + dy
+            if (dx or dy) and 0 <= x < W and 0 <= y < b.H:
+                j = y * W + x
+                if mem.bteam[j] == 2 and mem.bkind[j] == K_HARV:
+                    n += 1
+    return n
+
+
 def _raid_find(b, sp, en, pos, bad=None):
-    """bad: tiles left out (raid.off: targets whose stand had no walk or that refused the build), None for raid.dry."""
+    """bad: tiles left out (raid.off: targets whose stand had no walk or that refused the build), None for raid.dry.
+    raid.order "ring" (v33, argument 12 15.2): enemy harvesters beside the tile first, then enemy chain tiles beside it, then
+    nearest me; b.raid_ringn = the ring candidates (raid_rule kept, a harvester beside) of this look."""
     mem = b.mem
     W = b.W
     seen = set()
     best = None
+    ring = bad is not None and b.cfg["raid"]["order"] == "ring"
+    ringn = 0
     for i in range(mem.N):
         if mem.bteam[i] != 2 or mem.bkind[i] not in CHAIN:
             continue
@@ -124,10 +144,17 @@ def _raid_find(b, sp, en, pos, bad=None):
                     continue
                 if not raid_rule(b, g, sp, en):
                     continue
-                # order (5.2 item 2): nearest to the enemy core block, then more enemy line tiles, then nearest to me
-                key = (cheb_block(gx, gy, en), -_enemy_line_n(b, g), abs(gx - pos.x) + abs(gy - pos.y), g)
+                if ring:
+                    hn = _harv_n(b, g)
+                    if hn:
+                        ringn += 1
+                    key = (-hn, -_enemy_line_n(b, g), abs(gx - pos.x) + abs(gy - pos.y), g)
+                else:
+                    # order (5.2 item 2): nearest to the enemy core block, then more enemy line tiles, then nearest to me
+                    key = (cheb_block(gx, gy, en), -_enemy_line_n(b, g), abs(gx - pos.x) + abs(gy - pos.y), g)
                 if best is None or key < best:
                     best = key
+    b.raid_ringn = ringn
     return None if best is None else best[3]
 
 
@@ -309,8 +336,8 @@ def _raid_off(b, ct, r, rd):
         rd["ever"] = mem.echain_ver
         t = rd["t"] = _raid_find(b, sp, en, pos, rd["bad"])
         if t is not None:
-            p3(b.cfg, ct, b, "raid target", (t % W, t // W), "d=%d lines=%d kind=%s" % (
-                cheb_block(t % W, t // W, en), _enemy_line_n(b, t), _kind(b, t)))
+            p3(b.cfg, ct, b, "raid target", (t % W, t // W), "d=%d lines=%d kind=%s ringn=%d" % (
+                cheb_block(t % W, t // W, en), _enemy_line_n(b, t), _kind(b, t), getattr(b, "raid_ringn", -1)))
     if t is None:
         if near_core:
             rd["end"] = "nocand"
@@ -388,14 +415,23 @@ def raid_commit(b, ct, r, st):
         return
     if rd["end"] is not None:
         why = rd["end"]
-        b.queue.append({"typ": comms.R_SQUAD, "x": 3, "y": 1 if why == "nocand" else 2, "sent": 0})
-        p3(b.cfg, ct, b, "raid end", None, "why=%s n=%d since=%d spikes=%d" % (why, rd["n"], rd["since"], rd["spikes"]))
+        it = {"typ": comms.R_SQUAD, "x": 3, "y": 1 if why == "nocand" else 2, "sent": 0}
+        if b.rd_spawn:
+            b.queue.insert(0, it)       # raid.pick "spawn": first, I self-destruct at the end of this turn
+            b.rd_sd = why
+        else:
+            b.queue.append(it)
+        p3(b.cfg, ct, b, "raid end", None, "why=%s n=%d since=%d spikes=%d%s" % (why, rd["n"], rd["since"], rd["spikes"],
+                                                                               " sd=1" if b.rd_spawn else ""))
         b.rd = None
         b.rd_done = True
         b.path = None
         return
     if not b.rd_named:
-        p3(b.cfg, ct, b, "raid stop", None, "why=unnamed n=%d since=%d spikes=%d" % (rd["n"], rd["since"], rd["spikes"]))
+        if b.rd_spawn:
+            b.rd_sd = "close" if (b.rd_sdr and r >= b.rd_sdr) else "hit"   # the core took the name back (hit or close)
+        p3(b.cfg, ct, b, "raid stop", None, "why=unnamed n=%d since=%d spikes=%d%s" % (
+            rd["n"], rd["since"], rd["spikes"], (" sd=1 sdwhy=" + b.rd_sd) if b.rd_spawn else ""))
         b.rd = None
         b.rd_done = True
         b.path = None

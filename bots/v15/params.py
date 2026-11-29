@@ -63,7 +63,7 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
@@ -890,6 +890,20 @@ _p("raid.off", False, SWITCH)
 #   nothing (argument 12 count 3c). 출처: docs/selection-argument-12.md 3.2, 12.6, 12.8, 12.10 C2, 13.3.
 #   상태: switch (off).
 _p("raid.pass", False, SWITCH)
+# raid.pick — v33 (C1' of argument 12 15.1, 16.3; docs/build-v33-2026-11-29.md): "roam" = v31's C1 (the core names an idle
+#   or exploring founding builder); "spawn" = the core spawns a dedicated raider once the C1 conditions hold, the economy
+#   builders (n_eco, the raider left out) are at target_builders, a free number < n_max exists and Ti >= builder +
+#   harvester + reserve_ti (the next harvester is not starved); the raider is named the round it is born.
+#   왜: the roam raider was a founding builder that would soon get ore work (counterfactual G median 4); its economy delay
+#   was most of C1's cost (docs/verdict-arg12.md). 출처: docs/selection-argument-12.md 15.1, 16.3, 16.9 B2. 상태: switch.
+_p("raid.pick", "roam", SWITCH)
+# raid.order — "core" = v31 (nearest the enemy core block first); "ring" = enemy harvesters beside the tile first, then
+#   enemy chain tiles beside it, then nearest me (argument 12 15.2: gain per spike ring 107 vs cut 46). 상태: switch.
+_p("raid.order", "core", SWITCH)
+# raid.sd — with raid.pick "spawn": the raider self-destructs at the first of its raid's end (hit, nocand, nopath) and
+#   this round (0 = only at the raid's end), removing its +20 from our cost scale (R-SCALE-06, P47).
+#   출처: docs/selection-argument-12.md 16.3. 상태: switch (0).
+_p("raid.sd", 0, SWITCH)
 # nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
 #   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
 #   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,
@@ -1024,7 +1038,8 @@ _G[0] = None
 # 2026-11-26: in_vision is plain clocked code; the alias layer that laid the v14 names on the duel keys went with it). The
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
-          "ring.cover": (False, "mine_any"), "line.relink": (False, "core")}       # package 4 (argument 13 12.10 2, 14.3)
+          "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
+          "raid.pick": ("roam", "spawn"), "raid.order": ("core", "ring")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
@@ -1047,4 +1062,6 @@ def as_cfg(*sets):
         raise ValueError("ring.cover / line.relink need home.sense")   # HomeState is off without it (world_home.py:90)
     if flat["raid.dry"] and flat["raid.off"]:
         raise ValueError("raid.dry and raid.off")      # two raid triggers on one raider slot (argument 12 12.10 item 1)
+    if (flat["raid.pick"] != "roam" or flat["raid.order"] != "core" or flat["raid.sd"]) and not flat["raid.off"]:
+        raise ValueError("raid.pick / raid.order / raid.sd need raid.off")
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}

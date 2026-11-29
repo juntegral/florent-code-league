@@ -98,7 +98,12 @@ class CoreUnit:
         self.raid_ever = False
         self.raid_r_name = None
         self.raid_wait_done = False
-        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0}
+        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0}
+        # v33 raid.pick "spawn" (argument 12 15.1, 16.3): the core spawns the raider; raid_sp its number while it is in
+        # workers (n_eco leaves it out); raid.sd: the round it self-destructs (the core drops it from workers then)
+        self.raid_pick = cfg["raid"]["pick"]
+        self.raid_sd = int(cfg["raid"]["sd"] or 0)
+        self.raid_sp = None
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -536,6 +541,9 @@ class CoreUnit:
         rounds until a name the failing rounds per condition (`raid waitsum`)."""
         if not self.raid_off or self.eco:
             return
+        spawn = self.raid_pick == "spawn"
+        if self.raid_sp is not None and self.raid_sp not in self.workers:
+            self.raid_sp = None
         if self.raid_num is not None:
             if self.raid_num not in self.workers:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
@@ -544,10 +552,22 @@ class CoreUnit:
             elif self.clock_rho() > 0:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
                     self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
+                self.raid_sd_drop(ct, r)
+                self.raid_num = None
+                self.raid_block = True
+            elif spawn and self.raid_sd and r >= self.raid_sd:
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=close n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                self.raid_sd_drop(ct, r)
                 self.raid_num = None
                 self.raid_block = True
             return
         if self.raid_block:
+            return
+        if spawn:
+            try:
+                self.raid_spawn_step(ct, r)
+            except Exception:
+                pass            # the base's turn goes on (16.9 B8: the spawn step catches its own exceptions)
             return
         fail = []
         en = self.mem.enemy_guess((self.cx, self.cy))
@@ -586,12 +606,81 @@ class CoreUnit:
             n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], roam, en[0], en[1]))
         dl(self.cfg, ct, "raid.off", "name", "n%d" % n, (self.cx, self.cy))
 
+    def raid_sd_drop(self, ct, r):
+        """raid.pick "spawn": the raider self-destructs this round (its own side, spikes.raid_commit / Builder.turn), so it
+        leaves workers now (the sched_spawn deaths form): n_alive and the numbers do not wait for liveness."""
+        n = self.raid_sp
+        if self.raid_pick != "spawn" or n is None:
+            return
+        if n in self.workers:
+            del self.workers[n]
+            self.release(n)
+            self.cull.discard(n)
+        self.raid_sp = None
+        p3(self.cfg, ct, None, "raid sd", (self.cx, self.cy), "n=%d r=%d" % (n, r))
+
+    def n_eco(self, ct):
+        """The economy builders: n_alive without the spawned raider (raid.pick "spawn"; = n_alive otherwise). The unit
+        count bound still holds (a dead raider not yet out of workers is not subtracted twice)."""
+        if self.raid_sp is None or self.raid_sp not in self.workers:
+            return self.n_alive(ct)
+        return min(len(self.workers) - 1, max(0, ct.get_unit_count() - 1))
+
+    def raid_spawn_step(self, ct, r):
+        """raid.pick "spawn" (argument 12 15.1, 16.9 B2): the first round the C1 conditions hold (not an economy map: the
+        caller; an enemy core known or guessed; my core not losing HP) and the economy builders are at target_builders, a
+        free number < n_max, Ti >= builder + harvester + reserve_ti and the spawn gap passed: one builder is spawned and
+        named the raider the same round (the S_NEWNUM slot carries its number and the raid word). One a game."""
+        fail = []
+        en = self.mem.enemy_guess((self.cx, self.cy))
+        if en is None:
+            fail.append("noenemy")
+        if self.clock_rho() > 0:
+            fail.append("hit")
+        if en is not None and self.raid_sd and r + max(abs(en[0] - self.cx), abs(en[1] - self.cy)) >= self.raid_sd:
+            fail.append("late")         # it could not reach the enemy core before its raid.sd round
+        tb = self.target_builders(ct, r)
+        ne = self.n_eco(ct)
+        if ne < tb or self.cull or self.n_spawned < self.n_open:
+            fail.append("base")
+        if not [n for n in range(self.n_max) if n not in self.workers]:
+            fail.append("nonum")
+        bc = self.cfg["bots"]
+        ti0 = ct.get_global_resources()
+        if ti0 < ct.get_builder_bot_cost() + ct.get_harvester_cost() + bc["reserve_ti"] or \
+                r - self.last_spawn < bc["spawn_gap"]:
+            fail.append("noti")
+        if fail:
+            for k in fail:
+                self.raid_wait_n[k] += 1
+            if not self.raid_wait_done:
+                self.raid_wait_done = True
+                p3(self.cfg, ct, None, "raid wait", (self.cx, self.cy), "why=%s workers=%d" % (",".join(fail), len(self.workers)))
+            if r % 100 == 99:
+                p3(self.cfg, ct, None, "raid waitsum", (self.cx, self.cy), " ".join(
+                    "%s=%d" % (k, v) for k, v in sorted(self.raid_wait_n.items())))
+            return
+        sc = ct.get_scale_percent() if self.cfg["debug"]["log"] else 0
+        num = self.spawn(ct, r, raid=en)
+        if num is None:
+            return
+        self.raid_num = num
+        self.raid_sp = num
+        self.raid_ever = True
+        self.raid_r_name = r
+        self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
+        p3(self.cfg, ct, None, "raid spawn", (self.cx, self.cy), "n=%d r=%d ti0=%d ti=%d s=%s target=%d n_eco=%d nalive=%d" % (
+            num, r, ti0, ct.get_global_resources(), sc, tb, ne, self.n_alive(ct)))
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d pick=spawn en=%d,%d" % (num, r, en[0], en[1]))
+        dl(self.cfg, ct, "raid.off", "name", "n%d" % num, (self.cx, self.cy))
+
     def raid_off_end(self, ct, r, sender, y):
         """raid.off (C1-4): the raider's R_SQUAD x = 3 report (y = 1 nocand, 2 nopath; spikes.raid_commit): its raid
         ended on its side; no raider again."""
         if self.raid_num is not None and sender == self.raid_num:
             p3(self.cfg, ct, None, "raid closed", (self.cx, self.cy), "why=%s n=%d since=%d" % (
                 "nocand" if y == 1 else "nopath" if y == 2 else "y%d" % y, sender, self.raid_r_name))
+            self.raid_sd_drop(ct, r)
             self.raid_num = None
             self.raid_block = True
 
@@ -638,25 +727,29 @@ class CoreUnit:
             return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
         return min(self.n_max, self.n_open)
 
-    def spawn(self, ct, r):
+    def spawn(self, ct, r, raid=None):
+        """raid: None (the base's spawn: True / False), or the enemy core (x, y) for raid.pick "spawn" (its caller checked
+        the conditions; the builder is born on the ring side facing it; returns its number or None)."""
         bc = self.cfg["bots"]
-        if not bc["respawn"] and self.n_spawned >= self.n_open:
-            return False
-        if self.n_alive(ct) >= self.target_builders(ct, r):
-            return False
-        if self.cull:
-            return False
-        if r - self.last_spawn < bc["spawn_gap"]:
-            return False
-        if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
-            return False
+        fail = False if raid is None else None
+        if raid is None:
+            if not bc["respawn"] and self.n_spawned >= self.n_open:
+                return False
+            if self.n_eco(ct) >= self.target_builders(ct, r):
+                return False
+            if self.cull:
+                return False
+            if r - self.last_spawn < bc["spawn_gap"]:
+                return False
+            if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
+                return False
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:
-            return False
+            return fail
         num = free[0]
-        fo = dec_claim.first_open(self)
+        fo = dec_claim.first_open(self) if raid is None else {"x": raid[0], "y": raid[1]}
         sc = self.script
-        if sc is not None and sc.get("owners"):
+        if raid is None and sc is not None and sc.get("owners"):
             # spawn beside the side of the core that faces this builder's first ore of the plan
             for k, o in enumerate(sc["order"]):
                 if sc["owners"][k] == num:
@@ -697,7 +790,7 @@ class CoreUnit:
         if best is None:
             if reach:
                 self.stats["safe_held"] = self.stats.get("safe_held", 0) + 1
-            return False
+            return fail
         if reach and any(ct.can_spawn(Position(x, y)) for x, y in reach):
             self.stats["safe_moved"] = self.stats.get("safe_moved", 0) + 1     # a free ring tile in reach was passed over
         new_id = ct.spawn_builder(best)
@@ -708,7 +801,7 @@ class CoreUnit:
         dec_claim.core_worker_new(self, num, r)
         self.n_spawned += 1
         self.last_spawn = r
-        return True
+        return True if raid is None else num
 
     # ---- pulse (destroy and rebuild a harvester every round) and culling
     def control(self, ct, r):
@@ -790,11 +883,11 @@ class CoreUnit:
             return
         self.cull = set()
         need = self.target_builders(ct, r)
-        extra = self.n_alive(ct) - need
+        extra = self.n_eco(ct) - need
         if extra <= 0:
             return
         idle = sorted((n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers
-                       and n not in self.strike.squad and n != self.raid_num), reverse=True)
+                       and n not in self.strike.squad and n != self.raid_num and n != self.raid_sp), reverse=True)
         if idle:
             self.cull = set(idle[:extra])
             self.cull_since = r

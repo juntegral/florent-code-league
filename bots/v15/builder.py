@@ -169,6 +169,11 @@ class Builder:
         self.rd = None
         self.rd_named = False
         self.rd_done = False
+        # v33 raid.pick "spawn" / raid.sd (argument 12 16.3): the spawned raider self-destructs at its raid's end (rd_sd: the
+        # why, set in spikes.raid_commit, done at the end of that turn) or at the start of its turn r >= raid.sd
+        self.rd_spawn = cfg["raid"]["pick"] == "spawn"
+        self.rd_sdr = int(cfg["raid"]["sd"] or 0)
+        self.rd_sd = None
         self.rd_roam_dl = False   # the first heartbeat with HB_ROAM went out (`raid roam` line, once)
         self.pass_n = 0
         self.pass_r = -1
@@ -1466,6 +1471,14 @@ class Builder:
         if lo != self.mem.lau_on:
             self.mem.lau_on = lo        # nav.launcher (C3-1): the launcher tiles enter the danger map at its next rebuild
             self.mem.danger_dirty = True
+        if self.rd_spawn and self.rd_sdr and r >= self.rd_sdr and (self.rd is not None or self.rd_named):
+            rd = self.rd or {"n": self.num, "since": r, "spikes": 0}
+            p3(self.cfg, ct, self, "raid end", None, "why=close n=%s since=%d spikes=%d sd=1" % (rd["n"], rd["since"], rd["spikes"]))
+            self.rd = None
+            self.rd_done = True
+            self.flush_log(ct, r)
+            ct.self_destruct()          # raid.sd (16.3): at the start of my turn, even while placing a spike
+            return
         if self.sched is not None and self.sched_ok and self.sched_core and self.num is not None:
             if self.sched_turn(ct, r):
                 self.set_state("script", r)
@@ -1509,6 +1522,8 @@ class Builder:
             self.commit_step(ct, r, "stepoff", "stepoff")
             self.send_report(ct, r)
             self.flush_log(ct, r)
+            if self.rd_sd is not None:
+                ct.self_destruct()      # raid.pick "spawn": my raid ended this turn (spikes.raid_commit)
             return
         ctl = self.ctrl
         if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
@@ -1624,6 +1639,8 @@ class Builder:
         self.commit_step(ct, r, br, st)
         self.send_report(ct, r)
         self.flush_log(ct, r)
+        if self.rd_sd is not None:
+            ct.self_destruct()          # raid.pick "spawn": my raid ended this turn (spikes.raid_commit)
 
     def _br(self, name):
         """Name the branch that asks for walks next (branch_now, nav.launcher C3-3); always True (for the chain's and)."""
