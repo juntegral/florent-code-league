@@ -1684,3 +1684,8 @@
 ## 2026-11-29 20:2x UTC — 지도 알아내기 새 8개 지도 점검 끝 (메인 세션 셸)
 
 - `experiments/2026-11-29-v57/check.py`로 sognefjord, aland, andoya, gotland, varanger, lofoten, samso, inari × 두 자리: 16/16 r0에 맞게 알아냄(gotland/varanger 열쇠 겹침도 가름), 예외 0, 10 ms 넘는 턴 0, 가장 긴 턴 2.8 ms. 앞 7개 지도 14/14와 합쳐 30/30.
+
+## 2026-11-29 20:3x UTC — 경주 지도 정석 다듬기: oresund만, 나머지는 권한에 막힘
+
+- `docs/build-v62-race-opt-2026-11-29.md`(4f8edb3): oresund 284판 탐색 — TF 정석(펄스 시작 r231, r993 뒤 펄스는 r1000 전에 못 닿음)보다 나은 것 없음, 봇 변화 없음. varanger·inari·gotland는 에이전트 쪽 권한 검사가 지도 파일 읽기·게임을 막아 못 함.
+- 다음 후보(미시험): inari에서 r349에 자폭하는 마지막 빌더 대신 펄스(TF가 안 쓰고 남긴 재고 72,933), 추정 +6–8k Ti.
