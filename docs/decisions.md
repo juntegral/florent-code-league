@@ -1608,3 +1608,7 @@
 
 - v39 서버 35판 17–18(상대: Juusto, Coreflood, Fable Maximus, Clankers, 404NameNotFound), r150 이어진 Ti 2.44/3.71(v38 3.35/2.81, 상대가 다름). 같은 상대·같은 지도로 직전 판과 견줌(`ops/flips.md`): Coreflood fano·heimaey L→W, senja W→L; Juusto senja L→W, dovre W→L; 404 senja W→L; Fable·Clankers 변화 없음 — 뒤집힘 3 대 3.
 - 짓기 `docs/build-v44-2026-11-29.md`(e77da15): 러시 봇 대 fano A 패배(r174)는 덮개 띠 4 자체 — 띠 전체에서 무거운 칸부터 골라 거리 3 칸이 r20–22에 먼저 가고, 거리 2 칸 경보는 r29에야 나와 적 쪽 일을 막 놓은 빌더를 붙잡음(v41에서는 그 빌더가 지나가며 가시·센티넬로 적 Ti를 말림). 고침 `ring.cover_near`: 가까운 띠부터. fano A 4개 시드 모두 W463(V43 0/4), 러시 봇 대 5–1, V43 대 8–4, 예외·시간 초과 0(47판). heimaey B r551은 남음(고침이 Ti를 다 먹어 반격 센티넬을 못 삼, 추론).
+
+## 2026-11-29 — v45(`turret.rotate`) 지금은 올리지 않음
+
+- `docs/build-v45-2026-11-29.md`(ff15b95): heimaey B 러시 패배의 Ti 쪽 가설은 맞음(r150–200 고침 152 Ti 대 수입 125, 줄은 r130까지 다 끊김). "반격 값 남기기"(`defense.heal_budget`)는 틀림 — 센티넬 하나를 죽여도 새 센티넬이 r177·r185에 섬. 찾은 것: 이미 서 있던 우리 거너가 적 센티넬을 사거리 안에 두고도 다른 쪽을 봄, 코드에 거너를 돌리는 곳이 없음(회전 10 Ti, 여섯 발). `turret.rotate`로 적 센티넬 10기를 죽였으나 heimaey B는 r361로 더 일찍 짐(시드 4개 모두 L297–361, V44 L551–588), heimaey A W551(V44 W756). 원리는 맞아 보이나 지금 꼴은 손해 — 공격 쪽 짓기 뒤에 다시 본다.
