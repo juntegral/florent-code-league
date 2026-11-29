@@ -1,0 +1,51 @@
+# v52 safety set, final build (mkup --src bots/v15: v52 hash ae59b1ae1ffaf5a5, v50 f2e744ca6c8160fd), seed 1, local fcode 2.6.0, --tle 10, 3 at a time
+$ bash experiments/2026-11-29-v52/all.sh <scratch>/safe2 <scratch>/up2 1  (20 games) + 6 log-copy games (v52log vs rusht fano, cutt heimaey, v50 senja/tjorn/dovre/heimaey)
+EXIT counts (26 games):
+     26 0
+stderr Traceback/Error/timeout lines (20 games): 0
+V3 lines 347 errors 0 over10ms 0 max_us 2077
+upload_lint: 0 problem(s) in <scratch>/up2/v52
+value rules (raid.dry+raid.off never both on; ring.cover needs home.sense; line.relink needs home.sense) over 197 sets and entry calls: 0 violation(s)
+$ python3 -I experiments/2026-11-29-v52/measure.py <scratch>/safe2/*.replay
+103 marks=snatch:build=2,snatch:retire=1
+5 marks=ferry:build=1,ferry:throw=1,ferry:landed=1,snatch:build=1,snatch:retire=1
+120 marks=snatch:build=2,snatch:retire=2
+262 marks=ferry:build=1,ferry:throw=1,ferry:landed=1,snatch:build=3,snatch:kill_mine=1,snatch:retire=3
+179 marks=ferry:build=1,ferry:throw=1,ferry:landed=1
+244 marks=
+201 marks=ferry:build=1,ferry:throw=1,ferry:landed=1
+176 marks=ferry:build=1,ferry:throw=1,ferry:landed=1,snatch:build=1,snatch:retire=1
+6 marks=ferry:build=1,ferry:throw=1,ferry:landed=1,snatch:build=3,snatch:retire=3
+103 marks=ferry:build=1,ferry:throw=1,ferry:landed=1,snatch:build=1
+5 marks=
+5 marks=
+171 marks=
+6 marks=
+6 marks=
+289 marks=
+5 marks=
+5 marks=
+6 marks=
+221 marks=
+# per game, v52 side (from the lines above)
+opp map seat W/L half_us half_them ferry snatch_built kill_mine push conn200_us conn200_them
+cutt fano B W 31 13 - 2 0 0 3 0
+cutt heimaey B W 9 12 ferry 1 0 0 8 1
+rusht fano B W 21 - - 2 0 0 3 0
+rusht heimaey B W 9 19 ferry 3 1 0 3 1
+v50 dovre B L 23 36 ferry 0 0 0 2 5
+v50 fano B W 22 21 - 0 0 0 0 0
+v50 hallands B W 26 31 ferry 0 0 0 4 1
+v50 heimaey B W 9 17 ferry 1 0 0 8 2
+v50 senja B W 19 54 ferry 3 0 0 0 2
+v50 tjorn B W 9 28 ferry 1 0 0 3 4
+cutt fano A W 22 23 - 3 0 0 4 0
+cutt heimaey A W 14 20 ferry 2 0 0 8 0
+rusht fano A W 25 179 - 2 0 0 4 0
+rusht heimaey A W 14 17 ferry 4 0 0 1 0
+v50 dovre A L 31 33 ferry 3 1 0 0 2
+v50 fano A W 21 30 - 7 2 0 2 0
+v50 hallands A W 27 31 ferry 0 0 0 4 1
+v50 heimaey A L 14 20 ferry 2 0 0 1 1
+v50 senja A L 72 57 ferry 3 0 0 1 0
+v50 tjorn A L 10 42 ferry 2 0 0 0 0

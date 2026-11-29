@@ -65,11 +65,12 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold", "rotate", "face_multi", "rotate_cover")),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep", "ferry")),
     ("siege", ("keep",)),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
+    ("lau", ("snatch",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
@@ -218,6 +219,16 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "tier"): (223, 80, 77),
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
+    ("raid.ferry", "build"): (224, 40, 77),
+    ("raid.ferry", "throw"): (224, 80, 77),
+    ("raid.ferry", "landed"): (224, 120, 77),
+    ("raid.ferry", "timeout"): (224, 160, 77),
+    ("lau.snatch", "build"): (225, 40, 77),
+    ("lau.snatch", "kill_mine"): (225, 80, 77),
+    ("lau.snatch", "kill_pit"): (225, 120, 77),
+    ("lau.snatch", "push"): (225, 160, 77),
+    ("lau.snatch", "retire"): (225, 200, 77),
+    ("raid.off", "half"): (211, 120, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1213,6 +1224,29 @@ _p("raid.eco_keep", 0, SWITCH)
 #   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
 #   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
 _p("nav.launcher", False, SWITCH)
+# raid.ferry — v52 (spec D of experiments/2026-11-29-top7-study/README.md 5, 2.4 of experiments/2026-11-29-alex-imitate/
+#   README.md): False or R. With raid.off, a raider named at r <= R builds, within 8 rounds of its name and once per raid,
+#   a launcher on the neighbour facing the enemy core (an even tile: lau.py's parity rule) when it stands more than 8 from
+#   the enemy core block and Ti >= launcher + harvester + reserve_ti, and waits beside it; the launcher's first run throws
+#   it to the tile in r2 26 nearest the enemy core block (off visible enemy spike / launcher reach and turret lines, never
+#   across a pit too wide to clear) and self-destructs in the same turn (its +10 off the scale; probe ferry_q). Lines: dl
+#   raid.ferry build / throw / landed / timeout; dl raid.off half (the raider's first round in the enemy half, every
+#   raid.off raider, a count line). 왜: first arrival in the enemy half Fable r7, Pantheon r12, we r37; top teams throw
+#   their own builders 1.3-1.7 a game before r30, we 0 (top7-study M5, throws.txt). 출처: the two specs; R-LAU-02..06,
+#   R-PIT-03/04, probe rules/probes/bots/ferry_q (docs/build-v52-2026-11-29.md). 상태: switch (False).
+_p("raid.ferry", False, SWITCH)
+# lau.snatch — v52 (2.2 of experiments/2026-11-29-alex-imitate/README.md, his ratnap + throw): False or (cheb_r, retire,
+#   cap). A home builder (not the raider, not in the squad) that sees an enemy builder within Chebyshev cheb_r of my core
+#   block, lingering (one stood within Chebyshev 1 of it in my last turn), with no launcher of mine within Chebyshev 2 of
+#   it builds a launcher on an odd neighbour Chebyshev 1 of it (Ti >= launcher + harvester + reserve_ti, one build in 10
+#   rounds, at most cap builds per builder; the nearest of my builders walks up to 5 to such a stand); the launcher
+#   throws an enemy builder beside it onto a mine of mine (it dies, R-MIN-06), else across a pit too wide to clear (lost,
+#   R-PIT-04), else to the tile farthest from my core (>= 3 farther), and self-destructs after retire rounds with no enemy
+#   builder within Chebyshev 2. Lines: dl lau.snatch build / kill_mine / kill_pit / push / retire.
+#   왜: top teams throw enemy builders 0.6 a game (Clankers 0.61, Fable 0.65), we 0 (top7-study throws.txt); the siege
+#   (M2) is done by enemy builders beside my core. 출처: the spec; probe ferry_q (a launcher sees its own mine and may
+#   throw onto it). 상태: switch (False).
+_p("lau.snatch", False, SWITCH)
 # unspike.on — spike.unspike (v34e): a builder whose next conveyor/harvester tile or home-alert tile is in a known enemy
 #   spike's reach, or that is the nearest builder it sees to a known enemy spike within unspike.radius of my core, builds a
 #   spike of mine beside it from a stand out of every known enemy spike's reach and heals it while the enemy one stands

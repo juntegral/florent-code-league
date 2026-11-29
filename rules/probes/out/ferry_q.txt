@@ -1,0 +1,31 @@
+# ferry_q (v52 build probe, 2026-11-29, local fcode 2.6.0): $ .venv/bin/fcode run rules/probes/bots/ferry_q rules/probes/bots/ferry_q rules/probes/maps/los16x12.map26 --seed 1 --tle 10 --json --replay <tmp>/fq.replay26
+FQ r=0 core scale=100.0 ti=500
+FQ r=0 core spawn at 0,0 -> ok 906681840
+FQ r=1 core scale=120.0 ti=470
+FQ r=1 builder pos=0,0
+FQ r=1 builder mine at 1,0 -> ok 185254775
+FQ r=2 core scale=121.0 ti=463
+FQ r=2 builder pos=0,0
+FQ r=2 builder launcher at 0,1 -> ok 370780532
+FQ r=3 core scale=131.0 ti=439
+FQ r=3 builder pos=0,0
+FQ r=3 launcher at 0,1 bots_adj=1
+FQ r=3 launcher nearby building mine mine_team=True at 1,0 tile_building_id=185254775
+FQ r=3 launcher nearby building launcher mine_team=True at 0,1 tile_building_id=370780532
+FQ r=3 launcher nearby building core mine_team=True at 1,1 tile_building_id=1
+FQ r=3 launcher can_launch own builder -> own mine 1,0 = True
+FQ r=3 launcher best Position(x=5, y=1)
+FQ r=3 launcher launch -> ok None
+FQ r=3 launcher can_act after=False
+FQ r=4 core scale=121.0 ti=449
+FQ r=4 builder pos=5,1
+FQ r=5 core scale=121.0 ti=449
+FQ r=5 builder pos=5,1
+FQ r=6 core scale=121.0 ti=449
+FQ r=6 builder pos=5,1
+FQ r=7 core scale=121.0 ti=449
+FQ r=7 builder pos=5,1
+FQ r=8 core scale=121.0 ti=459
+FQ r=8 builder pos=5,1
+{"replay": "<tmp>/fq.replay26", "winner": "B", "turns": 31, "win_condition": "resigned", "resign_message": "probe done", "a_titanium": 509, "a_titanium_collected": 0, "b_titanium": 570, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 1, "b_units": 0, "b_buildings": 1}
+EXIT 0

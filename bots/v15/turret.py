@@ -10,6 +10,7 @@ import answer
 import comms
 import dec_strike
 import defend
+import lau
 from run_dlog import dl
 
 from params import D8, PRIO  # noqa: E402 (params.py world_rules)
@@ -34,6 +35,9 @@ class TurretState:
     def __init__(self):
         self.tiles = None
         self.hold = None          # turret.hold (gunner): {"id", "et", "hps", "stop", "stop_hp"}
+        self.lau_r0 = None        # v52 launcher (lau.launcher_turn): my first run, rounds with no enemy builder seen, throws
+        self.lau_idle = 0
+        self.sn_n = 0
 
 
 def spike_turn(ct, st):
@@ -354,4 +358,5 @@ def turret_turn(ct, st, cfg):
         gunner_turn(ct, st, cfg)
     elif et == EntityType.SENTINEL:
         sentinel_turn(ct, st, cfg)
-    # Launcher: nothing (can_fire would raise, R-LAU-01)
+    elif et == EntityType.LAUNCHER and (cfg["raid"]["ferry"] or cfg["lau"]["snatch"]):
+        lau.launcher_turn(ct, st, cfg)      # v52 raid.ferry / lau.snatch (never can_fire: it would raise, R-LAU-01)
