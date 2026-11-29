@@ -47,6 +47,7 @@ from run_dlog import p4 as p4log
 import comms
 import dec_strike
 import spikes
+import world_econ
 import world_home
 import world_threat
 from mapmem import DIDX, DIRS, K_CONV, K_HARV, K_MINE, K_SPLIT
@@ -1952,6 +1953,8 @@ def _k_cover_alerts(ln, core, ct, r, al, kinds):
             _k_core_dl(core, ct, "cover skip", xy, "why=untarget")
             ln.cov_skip.pop(xy, None)
     gate = ct.get_global_resources() >= ct.get_harvester_cost() + ct.get_mine_cost()
+    if gate and tg and core.lam.gated("cover", world_econ.RHO_MINE):
+        gate = False        # econ.lambda (v48): a K1 cover mine (rho 1.3) waits while titanium buys more elsewhere
     if ln.cov_cur is None and tg:
         if hs.cov_near:
             best = min(tg, key=lambda t: (hs._dcore(t), -tg[t], t))   # v44 ring.cover_near: the nearest band first

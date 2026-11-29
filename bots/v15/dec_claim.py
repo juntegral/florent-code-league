@@ -222,6 +222,8 @@ def key0(c, e):
     the distance to my core."""
     if "order" in e:
         return (0, e["order"])
+    if e.get("cut") is not None and c.lam_on and c.cfg["lam"]["relink"]:
+        return (-2, c.dist_to_core(e["x"], e["y"]))      # lam.relink (v48): a cut line first (rho 54)
     if c.cp.volt_first and not dec_strike.folded(c):    # strike.depart = fold (E3 + A3): titanium first while folded
         return (0 if e["kind"] == 1 else 1, c.dist_to_core(e["x"], e["y"]))
     return (e["kind"], c.dist_to_core(e["x"], e["y"]))

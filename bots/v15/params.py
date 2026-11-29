@@ -73,6 +73,7 @@ CFG_LAYOUT = (
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k")),
 )
 
 
@@ -207,6 +208,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("volt.retry", "open"): (221, 40, 77),
     ("regrow", "reopen"): (222, 40, 77),
     ("regrow", "reuse"): (222, 120, 77),
+    ("econ.lambda", "lam"): (223, 40, 77),
+    ("econ.lambda", "tier"): (223, 80, 77),
+    ("econ.lambda", "heal"): (223, 120, 77),
+    ("econ.lambda", "volt"): (223, 160, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1394,6 +1399,49 @@ _p("regrow.reopen", 20, SWITCH)
 _p("regrow.reopen_ti", 40, SWITCH)
 # regrow.cap — the most connected titanium harvesters the target asks for.
 _p("regrow.cap", 8, SWITCH)
+
+# =====================================================================================================================
+# lam (v48, "econ.lambda"; experiments/2026-11-29-econ-theory/README.md 1, 2, 4, 5, docs/build-v48-2026-11-29.md): one
+# shadow price of titanium for the optional uses, one reserve R* (econ.tier), relink first, Voltium just in time.
+# world_econ.LamState (core), world_econ.b_reserve / b_gated (builders), comms.pack_lam (S_CTRL bits 12-15)
+# =====================================================================================================================
+_g("world_econ")
+
+# lam.on — v48 (False = off, the base): the core computes lambda each round = the rho (value / price) of the first use, in
+#   rho order, that the stock less R* cannot pay (0 when every candidate is paid): cut lines (rho 54), a siege spike while a
+#   raider is named (12), the open titanium ores (2.5 A(h, q, 30, 1000 - r - lag) / (harvester + n conveyors), h the
+#   gamma-Poisson cut hazard, q the share of cut lines laid again), a K1 cover mine (1.3), a late pulse (0.14), and
+#   publishes its level and the threat bit. Marks: DL econ.lambda lam (a level change), V3CLOG lam (every 10 rounds).
+#   왜: our stock median 48 < a 131 harvester package: titanium is bound mid-game (lambda ~ 4.4), and the fixed keeps of
+#   each module do not compare uses (theory 1). 상태: switch.
+_p("lam.on", False, SWITCH)
+# lam.gate — the optional uses that wait while their rho < lambda: "cover" (K1 cover mines, dec_line), "pulse" (the late
+#   and push pulses, core_unit.control), "raid" (no raider named, core_unit.raid_off_step), "heal" (a core heal above half
+#   HP, rho 2: Builder.heal_hold). Relink and new harvesters are not gated (they define lambda).
+#   왜: theory 1 table (mines on all 8 tiles rho 1.3, a late pulse 0.14 < lambda ~ 4.4). 상태: switch.
+_p("lam.gate", (), SWITCH)
+# lam.tier — econ.tier: a task build (Builder.do_task) and a spawn (core_unit.spawn) leave R* (world_econ.reserve) in the
+#   stock, in place of defense.bank's rush price and bots.reserve_ti + core_reserve: from lam.r_from two spikes less
+#   lam.r_less, the full two spikes while a threat is seen (an enemy turret or builder at my core within 100 rounds, or a
+#   rush turret in the builder's memory), 0 from r990.
+#   왜: theory 4 (newsvendor quantile 0.81 at p_rush 0.04: R* ~ 70 at r200, 110-120 under threat; we lost 14 cores with a
+#   median stock of 34.5). 상태: switch.
+_p("lam.tier", False, SWITCH)
+# lam.r_from — the round from which the calm R* is kept (theory P4.1: r80).
+_p("lam.r_from", 80, SWITCH)
+# lam.r_less — the calm R* is two spikes less this (the income over the answer's lead time, I x tau = 4 x 10).
+_p("lam.r_less", 40, SWITCH)
+# lam.relink — relink first: a cut line (an R_REOPEN of an ore of mine that had delivered) goes first in the board order
+#   (dec_claim.key0) and its build keeps no calm R* (world_econ.b_reserve). With regrow.on (reuse, reopen) of v46.
+#   왜: relink is rho 54 and 4x any economic use per builder-round; our recovery 21% vs Clankers 70% (theory 1, 2). 상태: switch.
+_p("lam.relink", False, SWITCH)
+# lam.volt — Voltium just in time: Voltium ores are held closed on the board until 2 titanium harvesters deliver (rate / 2.5)
+#   or a threat is seen, and again while ammo + 2 V >= lam.volt_k (core LamState.volt_step; volt_retry is off with it).
+#   Standing Voltium harvesters are kept. 왜: theory 5 (we fire 32% of the ammo made; P5.1 +0.5 connected Ti at r100).
+#   상태: switch.
+_p("lam.volt", False, SWITCH)
+# lam.volt_k — K, the ammo (+ 2 V) at which no new Voltium line opens: two threats' kill (30 ammo each, theory 5).
+_p("lam.volt_k", 60, SWITCH)
 
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),

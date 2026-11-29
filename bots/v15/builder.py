@@ -12,6 +12,7 @@ import eco_sched
 import eco_script
 import dec_line
 import lau
+import world_econ
 import world_home
 import world_threat
 from run_dlog import dl, p3, p4
@@ -254,6 +255,7 @@ class Builder:
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
+        self.lamw = comms.unpack_lam(raw)       # econ.lambda (v48): lambda's level, the threat bit
         self.sched_core = (raw >> 26) & 1
         self.sq_raw = ct.read_store(comms.S_SQUAD)
         self.sq = comms.unpack_squad(self.sq_raw)
@@ -1028,11 +1030,20 @@ class Builder:
         if ct.get_global_resources() < cost:
             return
         bank = defend.rush_bank(self, ct, r)
+        if self.cfg["lam"]["tier"]:
+            # econ.tier (v48): one reserve R* (world_econ.reserve) instead of the bank; a relink keeps none when calm
+            rl = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+            bank = world_econ.b_reserve(self, ct, r, bank, rl)
+            if rl:
+                self.stats["lam_relink"] = self.stats.get("lam_relink", 0) + 1
         if bank and ct.get_global_resources() < cost + bank:
             if self.logon:
                 self.ev("bank hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()))
             self.stats["bank_hold"] = self.stats.get("bank_hold", 0) + 1
-            return      # defense.bank (v41): the rush answer's price stays in the stock
+            if self.cfg["lam"]["tier"] and self.stats["bank_hold"] % 20 == 1:
+                dl(self.cfg, ct, "econ.lambda", "tier", "hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()),
+                   None, self)
+            return      # defense.bank (v41) / econ.tier (v48): the rush answer's price stays in the stock
         P = Position(tile % self.W, tile // self.W)
         if reuse and not self.reuse_ok(ct, t, tile, r):
             self.replan(t, "noreuse")
@@ -1247,6 +1258,18 @@ class Builder:
         the price that kills the shooter is never reached (local v34d vs rusht tjorn: 453 Ti of heals, Ti 11-20 from
         r90, the rush answer never paid)."""
         dc = self.cfg["defense"]
+        if self.cfg["lam"]["on"]:
+            try:
+                cid = ct.get_tile_building_id(P)
+                rho = world_econ.RHO_HEAL if cid is None or 2 * ct.get_hp(cid) < ct.get_max_hp(cid) else \
+                    world_econ.RHO_HEAL_TIME
+            except Exception:
+                rho = world_econ.RHO_HEAL
+            if world_econ.b_gated(self, "heal", rho):
+                self.stats["lam_heal_hold"] = self.stats.get("lam_heal_hold", 0) + 1
+                if self.stats["lam_heal_hold"] % 20 == 1:
+                    dl(self.cfg, ct, "econ.lambda", "heal", "hold lvl=%d" % self.lamw[0], None, self)
+                return True     # econ.lambda (v48): a heal that only buys time (core HP above half) waits
         if dc["heal_budget"] and dc["rush"]:
             return defend.heal_budget(self, ct, P)
         hh = dc["heal_hold"]

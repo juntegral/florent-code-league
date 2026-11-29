@@ -285,3 +285,14 @@ def unpack_kalert(v):
     if (v >> 9) & 1:
         return KA_RELINK, (v >> 10) & 3
     return KA_NONE, 0
+
+
+# econ.lambda (v48, world_econ.LamState): bits 12-14 of the S_CTRL word (free: pack_ctrl uses 0-11 and 16-25, 26 the
+# schedule flag, 27-31 claim.contest) carry the published level of lambda (world_econ.LEVELS), bit 15 the threat that
+# keeps the full reserve R*. Off: 0, the base's word.
+def pack_lam(lvl, threat):
+    return ((lvl & 7) << 12) | ((threat & 1) << 15)
+
+
+def unpack_lam(v):
+    return (v >> 12) & 7, (v >> 15) & 1

@@ -10,6 +10,7 @@ import eco_script
 import dec_line
 import dec_strike
 import defend
+import world_econ
 import world_home
 from run_dlog import dl, p3
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
@@ -78,6 +79,8 @@ class CoreUnit:
         self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.volt_done = set()
+        self.lam = world_econ.LamState(cfg)    # econ.lambda (v48): lambda, R*, Voltium just in time
+        self.lam_on = self.lam.on
         self.rg_blocked = {}      # regrow.reopen (v46): ore (x, y) -> R_BLOCKED ends so far
         self.rg_next = {}         # regrow.reopen (v46): ore (x, y) -> first round of its next try after a block
         self.volt_blocked = set()
@@ -432,6 +435,8 @@ class CoreUnit:
                     self.volt_done.add((x, y))
                 if w is not None:
                     w["pend"] = False       # fold: its R_DONE is out, the closed ore counts (ti_done)
+                if self.lam_on:
+                    self.lam.on_end(self, typ, x, y, r)     # econ.lambda (v48): a cut ore's end (laid again or not)
                 if dec_claim.core_done(self, typ, x, y, sender, r):
                     continue        # claim.contest used it up (dec_claim)
                 dec_claim.core_ended(self, x, y, sender, typ, r)        # claim.ghost "core": who ended this ore
@@ -461,6 +466,8 @@ class CoreUnit:
                 if e is not None and e["state"] == comms.ST_CLOSED:
                     e["state"] = comms.ST_OPEN
                     e["asg"] = comms.ASG_NONE
+                    if self.lam_on and (x, y) in self.lam.done:
+                        self.lam.on_cut(self, e, r)     # econ.lambda (v48): my delivered ore's line was cut
                 elif e is None:
                     self.add_ore(ct, x, y, 0)
             elif typ == comms.R_ENEMY_CORE:
@@ -570,6 +577,8 @@ class CoreUnit:
                 self.raid_num = None
             self.raid_block = True
             return
+        if self.raid_num is None and self.lam.gated("raid", world_econ.RHO_SIEGE):
+            return      # econ.lambda (v48): no raider named while titanium buys more than a siege spike (rho 12)
         spawn = self.raid_pick == "spawn"
         if self.raid_sp is not None and self.raid_sp not in self.workers:
             self.raid_sp = None
@@ -831,7 +840,10 @@ class CoreUnit:
                 return False
             if r - self.last_spawn < bc["spawn_gap"]:
                 return False
-            if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct):
+            keep = bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
+            if self.lam_on and self.cfg["lam"]["tier"]:
+                keep = max(bc["reserve_ti"], self.lam.rstar)    # econ.tier (v48): R* replaces the spawn keeps
+            if ct.get_global_resources() < ct.get_builder_bot_cost() + keep:
                 return False
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:
@@ -980,6 +992,8 @@ class CoreUnit:
             keep = lc["pulse_keep_ti"]
         if self.rate >= 72.0:
             k = 0       # the entrances are full: a pulse adds nothing
+        if k and not self.eco and self.lam.gated("pulse", world_econ.RHO_PULSE):
+            k = 0       # econ.lambda (v48): a pulse (rho 0.14) waits while titanium buys more elsewhere
         T = ct.get_global_resources()
         C = ct.get_harvester_cost()
         # A pulse gains most in an unbroken run: a rebuild every round turns the harvester's 2.5 per round into 10, while
@@ -1094,7 +1108,7 @@ class CoreUnit:
         late = 1 if (not self.eco and r >= self.cfg["late"]["pulse_from"]) else 0
         cv = dec_claim.core_ctrl_bits(self, sel)
         ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb)
-                       | ((1 << 26) if self.sched_on else 0) | cv)
+                       | ((1 << 26) if self.sched_on else 0) | cv | self.lam.bits())
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         rb = dec_claim.core_ring_bits(self)
@@ -1121,6 +1135,8 @@ class CoreUnit:
         start, gap, nmax = self.cfg["volt"]["retry"]     # volt.retry (v39): base (100, 60, 3), the v14 rule
         if self.eco or not self.strike.on or r < start or r - self.volt_last_r < gap or self.volt_retries >= nmax:
             return
+        if self.lam_on and self.cfg["lam"]["volt"]:
+            return                  # lam.volt (v48): LamState.volt_step opens Voltium
         keep = self.cfg["volt"]["keep"]
         if keep and ct.get_global_ammo() + 2 * ct.get_global_voltium() >= keep:
             return                  # volt.keep (v39): one home turret's ammo is in stock, no retry
@@ -1190,6 +1206,8 @@ class CoreUnit:
             el[k] += 1.0
         self.eload = el
         self.liveness(ct, r)
+        if self.lam_on:
+            self.lam.step(self, ct, r)      # econ.lambda (v48): lambda and R* of this round, before the spending steps
         if self.hs.on:
             t0 = ct.get_cpu_time_elapsed()
             self.hs.update(self, ct, r)
@@ -1207,6 +1225,8 @@ class CoreUnit:
         self.control(ct, r)
         self.push_step(ct, r)
         self.regrow_step(ct, r)
+        if self.lam_on:
+            self.lam.volt_step(self, ct, r)     # lam.volt (v48): Voltium ores held closed until due
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
