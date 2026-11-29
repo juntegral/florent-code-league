@@ -31,6 +31,7 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
                  off in the base reference (main_base)
 The add-ons of earlier arguments (all off) are kept as sets so that an entry can still turn one on."""
 from posture import CLAIM, TIDEF2, SHIP3  # noqa: F401
+from mapcfg import MAPCFG  # noqa: F401  (v57: per-map override sets)
 
 SHIP = SHIP3
 BASE26 = {}                                      # v20's settings: the params defaults (the cleanup of 2026-11-26)
@@ -121,6 +122,7 @@ V51R = dict(V50, **{"rewatch.on": True})  # tried: rewatch quiet only (local rec
 V51M = dict(V50, **{"medic.on": True})  # tried: econ.medic inflow form (2 extra builders while the Ti inflow is below target; local recovery 23% / 26% vs v50 38% / 35%)
 V54 = dict(V50, **{"volt.first": True, "lam.volt": False})  # v54: v50 with early Voltium back (server v41 losses had ammo 0: TF senja, O(1) senja, Fable dovre; experiments/2026-11-29-regressions, docs/build-v53-2026-11-29.md)
 V56 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v56: v54 + v51 rewatch + v52 ferry/snatch (docs/build-v51-2026-11-29.md, docs/build-v52-2026-11-29.md)
+V57 = V56  # v57: v56 + map identification (mapid.py) with the per-map override sets of mapcfg.MAPCFG (main_v57.py; docs/build-v57-2026-11-29.md)
 V49NF = dict(V49, **{"turret.face_multi": False, "turret.rotate_cover": False})  # diagnosis: v49 without the facing switches
 V52 = dict(V50, **{"raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v52: v50 + raid.ferry (the raider named by r60 builds a launcher, is thrown toward the enemy core, the launcher self-destructs) + lau.snatch (a launcher beside an enemy builder near my core throws it onto my mine / across a wide pit / away) (docs/build-v52-2026-11-29.md)
 V53 = dict(V50, **{"lam.rush_volt": True})  # v53: v50 + the answer's ammo (lam.rush_volt: under a threat with ammo + 2 V < 60 and no Voltium ore claimed, one Voltium ore first on the board, no adjacency wait, and its line keeps no R*) (docs/build-v53-2026-11-29.md)
