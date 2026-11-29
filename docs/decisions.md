@@ -1646,3 +1646,7 @@
 
 - 16판 모두 예외 0, 시간 초과 0. V54 7승: andoya 2, lofoten 2, samso A, sognefjord A(그 밖 자리 B 짐). 진 지도: aland 2(코어 r517·r816), gotland 2(Ti 4,240 대 14,480 등), varanger 2, inari 2(71,440 대 71,660 — oresund 같은 경주 지도, 220 차), samso B, sognefjord B.
 - 지도별 계획은 `experiments/2026-11-29-map-plans/`(작성 중)에서 정한다.
+
+## 2026-11-29 19:4x UTC — V56 보류, 원정꾼 날리기(ferry)가 범인 → V58
+
+- V56(= V54 + rewatch + ferry + snatch) 로컬: V54 대 8–4지만 러시 봇 대 heimaey A r187·samso A r135에 코어 잃음(V54는 둘 다 이김). 하나씩 켜서 가림(러시 봇 대, 자리 A): ferry만 → heimaey r187·samso r125 짐, rewatch만 → heimaey 이김·samso r633 짐, snatch만 → 둘 다 이김. ferry를 뺀 V58 = V54 + rewatch + snatch. v43 35판 뒤 올림.
