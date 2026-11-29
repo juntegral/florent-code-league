@@ -39,7 +39,7 @@ def keep(n):
     return not (n == "diag_placebo.py" or n.startswith(("c_diag_", "ref_", "c_log", "c_report", "main_")))
 
 
-ENT = {"v41": "main_v41.py", "v41log": "c_log_v41.py", "v39": "main_v39.py", "v39log": "c_log_v39.py", "noretry": "c_log_v39_noretry.py", "nocov": "c_log_v39_nocov.py", "nolive": "c_log_v39_nolive.py", "v38log": "c_log_v38.py", "v38": "main_v38.py", "v35t": "main_v35t.py", "v37": "main_v37.py", "v34d": "main_v34d.py", "v37log": "c_log_v37.py", "v34dlog": "c_log_v34d.py", "rusht": "c_log_rusht.py", "cutt": "c_log_cutt.py", "v40": "main_v40.py", "v40log": "c_log_v40.py", "face": "c_log_v37_face.py", "watch": "c_log_v37_watch.py", "cov": "c_log_v37_cov.py"}
+ENT = {"v42": "main_v42.py", "v41": "main_v41.py", "v41log": "c_log_v41.py", "v39": "main_v39.py", "v39log": "c_log_v39.py", "noretry": "c_log_v39_noretry.py", "nocov": "c_log_v39_nocov.py", "nolive": "c_log_v39_nolive.py", "v38log": "c_log_v38.py", "v38": "main_v38.py", "v35t": "main_v35t.py", "v37": "main_v37.py", "v34d": "main_v34d.py", "v37log": "c_log_v37.py", "v34dlog": "c_log_v34d.py", "rusht": "c_log_rusht.py", "cutt": "c_log_cutt.py", "v40": "main_v40.py", "v40log": "c_log_v40.py", "face": "c_log_v37_face.py", "watch": "c_log_v37_watch.py", "cov": "c_log_v37_cov.py"}
 for name, ent in ENT.items():
     if ent not in files:
         continue

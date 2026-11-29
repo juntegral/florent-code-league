@@ -98,6 +98,7 @@ V38 = dict(V35T, **{"defense.sen_face": True, "ring.cover_early": True})  # v38:
 V39 = dict(V38, **{"volt.retry": (20, 20, 8), "volt.keep": 40, "line.live_volt": True})  # v39: v38 + Voltium home: early Voltium reopen while ammo < 40 + Voltium lines live for K2 relink; ring.cover_volt built but off (local harm, docs/build-v39-2026-11-29.md)
 V40 = dict(V39, **{"ring.cover_band": 4})  # v40: v39 + K1 cover band d 2-4 (mines beside my lines out to Chebyshev 4 of my core, not only d 2) (docs/build-v40-2026-11-29.md)
 V41 = dict(V39, **{"defense.bank": 100})  # v41: v39 + defense.bank 100 (task builds leave the rush answer price while an enemy turret stands within rush_r2 of my core, 100 rounds after; banked counter-sentinel without heal keep) (docs/build-v41-2026-11-29.md)
+V42 = dict(V39, **{"ring.cover_band": 4, "defense.bank": 100})  # v42: v39 + v40 cover band + v41 rush bank (docs/build-v40-2026-11-29.md, docs/build-v41-2026-11-29.md)
 CUTT = dict(V39, **{"raid.pick": "spawn", "raid.order": "core"})  # local test opponent only: v39 whose spawned raider walks to my core and spikes my entrance lines first (server cut shape r4-70, docs/build-v40-2026-11-29.md); never an upload
 RUSHT = dict(V33X, **{"strike.depart_volt": 10, "strike.fire_volt": 25, "strike.fire_ti": 140, "strike.arrive_wait": 30})  # local test opponent only: v33x whose sentinel squad leaves and places early (a rusher); never an upload
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
