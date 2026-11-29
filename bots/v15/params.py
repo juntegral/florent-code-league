@@ -35,7 +35,7 @@ _G = [None]    # the current group while this file is read (import time only)
 # the section/key order of bots/v14/config.py DEFAULT, kept so that as_cfg's dict iterates as merged's did
 CFG_LAYOUT = (
     ("bots", ("n_open", "n_max", "respawn", "spawn_gap", "reserve_ti", "cull_idle", "idle_rounds", "eco_n_max",
-              "eco_more_from", "eco_n_open")),
+              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam")),
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
@@ -256,6 +256,22 @@ _p("bots.cull_idle", True, UNDECIDED)
 #   왜: config.py comment. 출처: no argument section (argument 7 P5 counts idle walking but does not set this).
 #   상태: undecided.
 _p("bots.idle_rounds", 6, UNDECIDED)
+# bots.lean — v36 (0 = off, the base). Off an economy map, from round lean_from, while there is no alarm, no strike away,
+#   no HP loss (clock_rho 0), full core HP and no rush threat (defend.core_reserve 0): the builder target is the builders
+#   with work (not idle) plus one when open ores outnumber the idle builders, never below `lean` and never above the base
+#   target (core_unit.target_builders). So a dead builder is respawned only for queued work no idle builder can take, and
+#   the cull (bots.cull_idle) removes idle surplus. A builder whose turns went to explore / guard / sweep for lean_roam
+#   rounds with no task, no alert and no raid reports idle (Builder.lean_idle) and takes the cull. The raider, the squad,
+#   pulsers and home-alert holders are never culled. The cull waits while the cost-scale saving to round 1000
+#   (0.2 x income / scale per round) is below a later respawn's price (30 x scale; CoreUnit.lean_worth).
+#   왜: a living builder adds +20% to every later price (R-SCALE-06, doc:1395); the v35b ledger put builders at +80-120%
+#   of the r150 scale, the largest part (docs/build-v35b-2026-11-29.md); local v34d census: 7-30% of builder turns r60-400
+#   went to explore (docs/build-v36-2026-11-29.md). 출처: docs/florent-docs.md:1050, 1395 (계산). 상태: switch.
+_p("bots.lean", 0, SWITCH)
+# bots.lean_from — v36: the first round of bots.lean (the opening's four builders stay).
+_p("bots.lean_from", 80, SWITCH)
+# bots.lean_roam — v36: rounds of explore / guard / sweep turns after which a builder counts as idle under bots.lean.
+_p("bots.lean_roam", 20, SWITCH)
 # eco_mode.pulse — on an economy map one builder destroys and rebuilds the harvester nearest the core every round.
 #   왜: docs/strategy-v2.md 다-7 item 3 (the top teams' end game on oresund/inari, 관측). 출처: docs/strategy-v2.md:382.
 #   상태: undecided.
