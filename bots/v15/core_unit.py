@@ -98,13 +98,19 @@ class CoreUnit:
         self.raid_ever = False
         self.raid_r_name = None
         self.raid_wait_done = False
-        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0, "early": 0}
+        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0, "early": 0, "gap": 0, "home": 0}
         # v33 raid.pick "spawn" (argument 12 15.1, 16.3): the core spawns the raider; raid_sp its number while it is in
         # workers (n_eco leaves it out); raid.sd: the round it self-destructs (the core drops it from workers then)
         self.raid_pick = cfg["raid"]["pick"]
         self.raid_sd = int(cfg["raid"]["sd"] or 0)
         self.raid_after = cfg["raid"]["spawn_after"]       # v33b: False or (n live Ti lines into the core, round)
         self.raid_sp = None
+        # v33x raid.again (roam only): re-name a raider after an end while r < raid_again; raid_k re-names so far,
+        # raid_past the living workers that raided (their rd_done), raid_next the first round a re-name may come
+        self.raid_again = int(cfg["raid"]["again"] or 0) if self.raid_pick == "roam" else 0
+        self.raid_k = 0
+        self.raid_past = set()
+        self.raid_next = 0
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -548,14 +554,12 @@ class CoreUnit:
         if self.raid_num is not None:
             if self.raid_num not in self.workers:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
-                self.raid_num = None
-                self.raid_block = True
+                self.raid_ended(r, 0)
             elif self.clock_rho() > 0:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
                     self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
                 self.raid_sd_drop(ct, r)
-                self.raid_num = None
-                self.raid_block = True
+                self.raid_ended(r, 0)
             elif spawn and self.raid_sd and r >= self.raid_sd:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=close n=%d since=%d" % (self.raid_num, self.raid_r_name))
                 self.raid_sd_drop(ct, r)
@@ -582,9 +586,20 @@ class CoreUnit:
         # idle first, then the smallest number
         idle = sorted((0 if w["idle"] >= 0 else 1, n) for n, w in self.workers.items()
                       if (w["idle"] >= 0 or w.get("roam")) and n not in self.pulsers and
-                      n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy)
+                      n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy and
+                      n not in self.raid_past)
         if not idle:
             fail.append("noidle")
+        if self.raid_ever:
+            # raid.again (v33x): a re-name only before raid_again, after the gap, and with >= 2 other workers at home
+            if r >= self.raid_again:
+                self.raid_block = True
+                return
+            if r < self.raid_next:
+                fail.append("gap")
+            elif idle and sum(1 for m in self.workers if m != idle[0][1] and m not in self.pulsers and
+                              m not in self.strike.squad) < 2:
+                fail.append("home")
         if fail:
             for k in fail:
                 self.raid_wait_n[k] += 1
@@ -597,14 +612,18 @@ class CoreUnit:
             return
         roam = idle[0][0]
         n = idle[0][1]
+        again = 0
+        if self.raid_ever:
+            self.raid_k += 1
+            again = self.raid_k
         self.raid_num = n
         self.raid_ever = True
         self.raid_r_name = r
         self.cull.discard(n)
         self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
         claimed = sum(1 for e in self.ores.values() if e["state"] == comms.ST_CLAIMED and e["asg"] == n)
-        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d roam=%d en=%d,%d" % (
-            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], roam, en[0], en[1]))
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d roam=%d en=%d,%d again=%d" % (
+            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], roam, en[0], en[1], again))
         dl(self.cfg, ct, "raid.off", "name", "n%d" % n, (self.cx, self.cy))
 
     def raid_sd_drop(self, ct, r):
@@ -684,7 +703,18 @@ class CoreUnit:
             p3(self.cfg, ct, None, "raid closed", (self.cx, self.cy), "why=%s n=%d since=%d" % (
                 "nocand" if y == 1 else "nopath" if y == 2 else "y%d" % y, sender, self.raid_r_name))
             self.raid_sd_drop(ct, r)
-            self.raid_num = None
+            self.raid_ended(r, 40)
+
+    def raid_ended(self, r, gap):
+        """The raider's end (dead, hit, nocand / nopath): no raider again (v31), or with raid.again (v33x) a re-name may
+        come from round r + gap while r < raid_again (the ended raider, if alive, is never named again: its rd_done)."""
+        n = self.raid_num
+        self.raid_num = None
+        if self.raid_again and r < self.raid_again:
+            if n is not None and n in self.workers:
+                self.raid_past.add(n)
+            self.raid_next = max(self.raid_next, r + gap)
+        else:
             self.raid_block = True
 
     # ---- workers
@@ -693,6 +723,7 @@ class CoreUnit:
         # the unit count is a hard upper bound on living builders (stage A builds no turrets)
         for n in dead:
             del self.workers[n]
+            self.raid_past.discard(n)
             self.release(n)
             if n in self.pulsers:
                 self.pulsers.remove(n)

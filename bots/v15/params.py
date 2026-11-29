@@ -63,7 +63,7 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
@@ -940,6 +940,14 @@ _p("raid.sd", 0, SWITCH)
 #   or at round R, whichever first. 왜: v33's r4 spawn took a builder's cost and +20 scale from the opening (local r150
 #   connected Ti 1.90 vs v32b 2.90, docs/build-v33-2026-11-29.md). 상태: switch (False).
 _p("raid.spawn_after", False, SWITCH)
+# raid.again — v33x, with raid.pick "roam": False (v31: one raider a game) or R: after a raider's end (dead; hit: the name
+#   went back; its own nocand / nopath) another raider is named by the same C1 conditions while r < R, never a worker
+#   that already raided (its rd_done), at least 40 rounds after a nocand / nopath end, and only when >= 2 other
+#   workers stay home (not the candidate, not pulsing, not in the squad; the home-defence guard: the raider is never the
+#   last home builder). Each re-name logs `raid name ... again=k`.
+#   왜: v32's one roam raider killed 516 enemy buildings by b+9 in 35 server games (experiments/2026-11-29-server-v31v32);
+#   argument 12 12.9 left a second raider as a hypothesis. 출처: docs/build-v33x-2026-11-29.md. 상태: switch (False).
+_p("raid.again", False, SWITCH)
 # nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
 #   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
 #   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,
