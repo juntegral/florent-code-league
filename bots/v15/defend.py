@@ -165,6 +165,60 @@ def _spots(b, ct, t, et, use_gunner, ti):
     return spots
 
 
+def _face_gunner(b, ct, pos, g, dr, spots):
+    """turret.face_multi (v49, experiments/2026-11-29-alex-imitate/README.md 2.3): standing beside gunner tile g, the
+    gunner spot (all of them cover the same target, gunner_spots) beside me whose raw line holds the most threat tiles
+    (world_threat.threat_tiles); ties keep (g, dr). -> (tile, facing)."""
+    mem = b.mem
+    W = b.W
+    here = pos.y * W + pos.x
+    tiles = world_threat.threat_tiles(mem, ct)
+    k0 = world_threat.line_k(mem, ct, g, dr, EntityType.GUNNER, tiles)
+    best = (k0, g, dr)
+    for g2, dr2, kind2 in spots:
+        if kind2 != "g" or (g2 == g and dr2 == dr) or mem.bkind[g2] != 0 or \
+                not any(v == here for v, dd in mem.nbrs(g2)):
+            continue
+        k = world_threat.line_k(mem, ct, g2, dr2, EntityType.GUNNER, tiles)
+        if k > best[0]:
+            try:
+                if not ct.can_build_gunner(Position(g2 % W, g2 // W), dr2):
+                    continue
+            except Exception:
+                continue
+            best = (k, g2, dr2)
+    if best[1] != g or best[2] != dr:
+        b.stats["face_multi"] = b.stats.get("face_multi", 0) + 1
+        dl(b.cfg, ct, "turret.face_multi", "pick", "gunner k%d>%d" % (best[0], k0), (best[1] % W, best[1] // W), b)
+        return best[1], best[2]
+    return g, dr
+
+
+def _face_sentinels(b, ct, here, scands):
+    """turret.face_multi (v49) for the counter-sentinel: the candidates beside me (step 0 builds the first that can be
+    built) put in order of the threat tiles on their raw line, most first; the others keep their order (a stable sort:
+    ties keep the base order)."""
+    mem = b.mem
+    W = b.W
+    tiles = world_threat.threat_tiles(mem, ct)
+    near = []
+    rest = []
+    for c in scands:
+        if any(v == here for v, dd in mem.nbrs(c[0])):
+            near.append(c)
+        else:
+            rest.append(c)
+    if len(near) < 2:
+        return scands
+    ks = [world_threat.line_k(mem, ct, g, d, EntityType.SENTINEL, tiles) for g, d, t in near]
+    order = sorted(range(len(near)), key=lambda j: -ks[j])
+    if order[0] != 0 and ks[order[0]] > ks[0]:
+        g = near[order[0]][0]
+        b.stats["face_multi"] = b.stats.get("face_multi", 0) + 1
+        dl(b.cfg, ct, "turret.face_multi", "pick", "sentinel k%d>%d" % (ks[order[0]], ks[0]), (g % W, g // W), b)
+    return [near[j] for j in order] + rest
+
+
 def _pick(b, pos, spots, keep, lr, dist_box):
     """The spot to walk to: the kept one (keep = b.def_target) while it is a candidate with a stand tile, else the nearest
     by walking. lr: the enemy firing tiles the stand tiles must avoid (defense.sentinel_first's C5), or None. dist_box
@@ -371,6 +425,9 @@ def defend(b, ct, r):
         b.def_fails = 0
         b.def_target = None
     if kind == "g":
+        if b.cfg["turret"]["face_multi"]:
+            g, dr = _face_gunner(b, ct, pos, g, dr, spots)
+            P = Position(g % b.W, g // b.W)
         if ct.get_global_resources() >= ct.get_gunner_cost() and ct.can_build_gunner(P, dr):
             ct.build_gunner(P, dr)
             mem.set_building(g, -1, 6, 1, 0)
@@ -713,6 +770,8 @@ def rush(b, ct, r):
                         continue
                     scands.append((g, d, t))
     # 0) a counter-sentinel tile beside me: build now
+    if scands and b.cfg["turret"]["face_multi"]:
+        scands = _face_sentinels(b, ct, here, scands)
     for g, d, t in scands:
         if any(v == here for v, dd in mem.nbrs(g)):
             P = Position(g % W, g // W)

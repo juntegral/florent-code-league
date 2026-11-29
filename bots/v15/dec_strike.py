@@ -128,6 +128,12 @@ def fold_heartbeat(b, r, ne):
     return sender, comms.pack_hb_stamp(r, ne)
 
 
+def finish_on(cfg):
+    """strike.finish (v49): the finish gate's settings (ammo_open, ammo_tl, cap, keep), or False (spikes._siege_off,
+    turret.sentinel_turn)."""
+    return cfg["strike"]["finish"]
+
+
 def holds_fire(cfg):
     """Sentinels hold fire until the S_SQUAD fire bit (strike.hold_fire; turret.sentinel_turn)."""
     return bool(cfg["strike"]["hold_fire"])
@@ -440,6 +446,24 @@ def cheb_block(x, y, ex, ey):
     return max(dx, dy)
 
 
+def line_score(mem, W, H, x, y, dx, dy, reach, e):
+    """turret.face_multi (v49) for a sentinel on (x, y) facing (dx, dy) toward the enemy core block e: the tiles of its
+    line (reach tiles; R-SEN-03, a sentinel line is not stopped) on the core's Chebyshev-1 ring (where its healers and
+    last conveyors stand) plus 2 x the known enemy buildings on it (map memory)."""
+    n = 0
+    for k in range(1, reach + 1):
+        qx = x + k * dx
+        qy = y + k * dy
+        if not (0 <= qx < W and 0 <= qy < H):
+            break
+        j = qy * W + qx
+        if cheb_block(qx, qy, e[0], e[1]) == 1 and mem.env[j] not in (2, 5):
+            n += 1
+        if mem.bteam[j] == 2:
+            n += 2
+    return n
+
+
 def spike_near(mem, i):
     W = mem.W
     x = i % W
@@ -493,6 +517,8 @@ class Squad:
         lo = sc["ring_min"]
         hi = sc["ring_max"]
         core = set((e[0] + a, e[1] + c) for a in (0, 1) for c in (0, 1))
+        multi = b.cfg["turret"]["face_multi"]
+        self.face_k = {}
         out = []
         for y in range(max(0, e[1] - hi), min(H, e[1] + 2 + hi)):
             for x in range(max(0, e[0] - hi), min(W, e[0] + 2 + hi)):
@@ -505,16 +531,30 @@ class Squad:
                 if sc["avoid_spike"] and spike_near(mem, i):
                     continue
                 face = None
+                fk = None           # turret.face_multi: (k, k of the base face)
                 for dx, dy, dr in D8:
                     reach = 5 if (dx == 0 or dy == 0) else 4
+                    hit = False
                     for k in range(1, reach + 1):
                         if (x + k * dx, y + k * dy) in core:
-                            face = dr
+                            hit = True
                             break
-                    if face is not None:
+                    if not hit:
+                        continue
+                    if not multi:
+                        face = dr
                         break
+                    kk = line_score(mem, W, H, x, y, dx, dy, reach, e)
+                    if face is None:
+                        face = dr
+                        fk = (kk, kk)
+                    elif kk > fk[0]:
+                        face = dr
+                        fk = (kk, fk[1])
                 if face is None:
                     continue
+                if fk is not None and fk[0] > fk[1]:
+                    self.face_k[i] = fk
                 stand = [v for v, dd in mem.nbrs(i) if b.standable(v) and v not in mem.mines]
                 if not stand:
                     continue
@@ -603,6 +643,10 @@ class Squad:
             b.did = True
             b.queue.append({"typ": comms.R_SQUAD, "x": 2, "y": self.built, "sent": 0})
             b.ev("sentinel at (%d,%d) facing %s" % (P.x, P.y, face))
+            fk = getattr(self, "face_k", {}).get(i)
+            if fk is not None:
+                b.stats["face_multi"] = b.stats.get("face_multi", 0) + 1
+                dl(b.cfg, ct, "turret.face_multi", "pick", "squad k%d>%d" % fk, (P.x, P.y), b)
             self.target = None
         else:
             self.fails += 1

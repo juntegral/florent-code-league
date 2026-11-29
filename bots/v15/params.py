@@ -43,7 +43,7 @@ CFG_LAYOUT = (
     ("mines", ("detect", "clear")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
-                "reburst_shots", "depart")),
+                "reburst_shots", "depart", "finish")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
@@ -63,7 +63,7 @@ CFG_LAYOUT = (
     ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
-    ("turret", ("hold", "rotate")),
+    ("turret", ("hold", "rotate", "face_multi", "rotate_cover")),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
     ("siege", ("keep",)),
@@ -184,6 +184,12 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("defense.rush", "sentinel"): (219, 160, 77),
     ("defense.heal_budget", "hold"): (219, 200, 77),
     ("turret.rotate", "turn"): (207, 80, 77),
+    ("turret.rotate", "cover"): (207, 120, 77),
+    ("turret.face_multi", "pick"): (207, 160, 77),
+    ("strike.finish", "gate"): (220, 40, 77),
+    ("strike.finish", "sentinel"): (220, 80, 77),
+    ("strike.finish", "fire"): (220, 120, 77),
+    ("strike.finish", "light"): (220, 160, 77),
     ("line", "relay"): (210, 40, 77),
     ("line", "relay_hold"): (210, 80, 77),
     ("raid.off", "name"): (211, 40, 77),
@@ -804,6 +810,19 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   상태: switch (판정 보류: threshold is the base; fold = E3, FOLD20 "스위치로 둠", docs/verdict-arg9b.md 3절; the status was
 #   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
 _p("strike.depart", "threshold", SWITCH)
+# strike.finish — v49 (False = off, the base). Needs raid.order "entrance". (ammo_open, ammo_tl, cap, keep): the finish gate
+#   is open while the raider has seen the enemy core (not a mirror guess) and knows no enemy sentinel or gunner within
+#   r2 64 of a core tile; "tl" (turretless) when it has never known an enemy sentinel or gunner at all. While open and
+#   ammo + 2 Voltium >= ammo_open (ammo_tl when tl) and Ti >= sentinel + keep, the raider builds a finishing sentinel at
+#   Chebyshev 3-4 of the enemy core block (a core tile on its line, out of enemy spike reach), up to cap of them, and
+#   heals it. While closed the siege is light: siege.keep (1, r0, r1, 1, 1) unless Ti >= sentinel + harvester + 2
+#   spikes (slack). A sentinel whose line holds an enemy core tile fires without the squad's fire bit while no squad
+#   is placing (phase PREP or GO), and shoots a builder beside that core first when the core did not lose HP over the
+#   last 4 rounds (a healer: 40 HP = 3 shots; 18 - 8b per 2 rounds, experiments/2026-11-29-econ-theory).
+#   왜: experiments/2026-11-29-fluid-strategy/README.md 2.3: we hit the enemy core in 9/49 games vs top teams and
+#   converted 8; the window signal is no enemy turret by the core; Clankers builds no turrets and was core-killed in
+#   14/134. 출처: same, R-SEN-01, doc:1706. 상태: switch.
+_p("strike.finish", False, SWITCH)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.
 _p("strike.fire_volt", 140, UNDECIDED)
@@ -888,6 +907,18 @@ _p("turret.hold", True, DEFAULT)
 #   r185. Ammo stood at 812. A turn costs 10 Ti against a counter-sentinel's 87 (scale 2.9) and kills a 40 HP sentinel in
 #   6 shots of 7 (doc:1080). No gunner in the code ever rotated. 출처: docs/florent-docs.md:1080, 1147, 1430 (규칙). 상태: switch.
 _p("turret.rotate", False, SWITCH)
+# turret.face_multi — v49 (False = off). At build time a turret's (tile, facing) among those that still cover the
+#   original target is the one whose raw line (ct.get_attackable_tiles_from) holds the most threat tiles (known enemy
+#   turrets, enemy builders in sight; for the strike sentinels also the enemy core's Chebyshev-1 ring); ties keep the
+#   base choice. A sentinel cannot rotate (R-SEN-01) and a gunner turn costs 10 Ti (doc:1147), so the build is the free
+#   choice. 왜: experiments/2026-11-29-alex-imitate/README.md 2.3 (his calculateDefensiveDirection); v45 heimaey B: the
+#   enemy sentinel (17,10) on no gunner's line shot 33 times. 상태: switch.
+_p("turret.face_multi", False, SWITCH)
+# turret.rotate_cover — v49 (False = off). turret.rotate's turn only toward an enemy sentinel or gunner that no other
+#   sentinel or gunner of mine in my sight has on its line, while Ti >= 10 + a sentinel's price, at most once per 25
+#   rounds per gunner. 왜: v45's rotate turned 11 times a game (110 Ti) toward any turret, spikes included, and lost
+#   earlier (docs/build-v45-2026-11-29.md). 상태: switch.
+_p("turret.rotate_cover", False, SWITCH)
 
 # =====================================================================================================================
 # dec_turret_answer: answers to enemy turrets and threats at home (defend.py, answer.py)

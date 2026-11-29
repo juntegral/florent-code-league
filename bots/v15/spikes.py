@@ -4,6 +4,8 @@ neighbours every 4 rounds for 12 (R-SPK-01) and needs no ammo (doc:1119); on eac
 the enemy building only when no enemy bot stands on that tile (R-SPK-03); one strike removes the enemy mines on all 8
 tiles (R-MIN-03); no spike may stand on the 4x4 block around the enemy core (R-SPK-02); my spikes never hit my own
 units. A heal gives +4 HP for 1 Ti to my entities on one orthogonal tile (R-HEAL-01)."""
+import sys
+
 import comms
 from fcode import EntityType, Position
 from mapmem import K_CORE, K_HARV
@@ -123,7 +125,8 @@ def _raid_find(b, sp, en, pos, bad=None):
     W = b.W
     seen = set()
     best = None
-    ring = bad is not None and b.cfg["raid"]["order"] == "ring"
+    ring = bad is not None and (b.cfg["raid"]["order"] == "ring" or
+                                (b.cfg["raid"]["order"] == "entrance" and b.cfg["strike"]["finish"]))
     ringn = 0
     for i in range(mem.N):
         if mem.bteam[i] != 2 or mem.bkind[i] not in CHAIN:
@@ -308,9 +311,14 @@ def raid_off(b, ct, r):
     rd["pnow"] = None
     try:
         if b.cfg["raid"]["order"] == "entrance":
+            if b.cfg["strike"]["finish"] and not _siege_now(b, ct, rd):
+                return _raid_off(b, ct, r, rd)
             return _siege_off(b, ct, r, rd)
         return _raid_off(b, ct, r, rd)
     except Exception:
+        if b.cfg["debug"]["log"]:
+            import traceback
+            print("DL raid_off exc r%d %s" % (r, traceback.format_exc().replace("\n", " | ")), file=sys.stderr)
         return False
 
 
@@ -434,6 +442,193 @@ def _siege_wait(b, ct, r, sp, en, alive):
     return True
 
 
+# ---- v49 strike.finish: the finish gate (experiments/2026-11-29-fluid-strategy/README.md 2.1 FINISH, 2.3)
+def siege_slack(ct):
+    """strike.finish: Ti is slack, >= a sentinel + a harvester + 2 spikes at today's prices (the siege spikes then)."""
+    return ct.get_global_resources() >= ct.get_sentinel_cost() + ct.get_harvester_cost() + 2 * ct.get_spike_cost()
+
+
+def _siege_now(b, ct, rd):
+    """strike.finish: the siege (and the finish) only while the raider has seen the enemy core and the finish gate is
+    open with a finishing sentinel of mine standing or the ammo (fin[0], fin[1] when turretless) and Ti (sentinel +
+    fin[3]) for one now; else the v44
+    raid (raid.order "ring", _raid_off). Inside the siege, spikes only on slack Ti (siege_slack, _siege_off). Each change
+    leaves a `DL strike.finish light` line (siege / ring). (Tried: the siege on slack Ti alone flipped the mode and
+    moved the raider off its v44 targets: fano A vs cutt, the first spike r100 against r64.)"""
+    mem = b.mem
+    en = mem.enemy_core
+    ok = False
+    if en is not None:
+        fin = b.cfg["strike"]["finish"]
+        gate = finish_gate(b, ct, en)
+        alive = finish_alive(b, en)
+        ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+        ok = gate != "closed" and bool(alive or (ammo >= (fin[1] if gate == "tl" else fin[0]) and
+                                                 ct.get_global_resources() >= ct.get_sentinel_cost() + fin[3]))
+    # the siege after 3 rounds in a row of ok (a gate seen open for one round, a turret of theirs out of my sight for
+    # one round, does not move the raider); back to the ring raid at once. Each mode keeps its own target.
+    rd["ok_n"] = rd.get("ok_n", 0) + 1 if ok else 0
+    m = rd.get("mode") or "ring"
+    if m == "ring" and rd["ok_n"] >= 3:
+        m = "siege"
+    elif m == "siege" and not ok:
+        m = "ring"
+    if rd.get("mode") != m:
+        old = rd.get("mode")
+        if old is not None:
+            rd["t_" + old] = rd["t"]
+            rd["t"] = rd.get("t_" + m)
+        rd["mode"] = m
+        dl(b.cfg, ct, "strike.finish", "light", m, en, b)
+    return m == "siege"
+
+
+def finish_gate(b, ct, en):
+    """The raider has seen the enemy core block en: "closed" while it knows an enemy sentinel or gunner within r2 64 of
+    a core tile; else "tl" (turretless) when it has never known one anywhere (b.fin_gs, sticky), else "open". Each
+    change of the answer leaves a `DL strike.finish gate` line."""
+    W = b.W
+    gs = [t for t, (et, dr) in b.mem.eturrets.items() if et in (EntityType.SENTINEL, EntityType.GUNNER)]
+    if gs:
+        b.fin_gs = True
+    near = False
+    for t in gs:
+        x = t % W
+        y = t // W
+        if min((x - en[0] - a) ** 2 + (y - en[1] - c) ** 2 for a in (0, 1) for c in (0, 1)) <= 64:
+            near = True
+            break
+    g = "closed" if near else ("open" if getattr(b, "fin_gs", False) else "tl")
+    if g != getattr(b, "fin_gate", None):
+        b.fin_gate = g
+        st = b.stats
+        st["fin_gate_" + g] = st.get("fin_gate_" + g, 0) + 1
+        dl(b.cfg, ct, "strike.finish", "gate", g, en, b)
+        p3(b.cfg, ct, b, "finish gate", en, g)
+    return g
+
+
+def finish_alive(b, en):
+    """My sentinels in my memory at Chebyshev <= 4 of the enemy core block and nearer it than my own core (on a small
+    map a home rush sentinel can stand at Chebyshev 5 of theirs: fano (7,6))."""
+    W = b.W
+    c = b.core_xy()
+    out = []
+    for g, et in b.mem.myturrets.items():
+        if et != EntityType.SENTINEL:
+            continue
+        d = cheb_block(g % W, g // W, en)
+        if d <= 4 and (c is None or d < cheb_block(g % W, g // W, c)):
+            out.append(g)
+    return out
+
+
+def _finish_find(b, ct, sp, en, pos):
+    """A finishing sentinel's (tile, facing): Chebyshev 3-4 of the enemy core block, empty as far as I know, not in enemy
+    spike reach, a core tile on its line (5 straight / 4 diagonal, R-TUR-02), an orthogonal stand tile out of spike
+    reach. Facing: with turret.face_multi the line with the most core-ring tiles and known enemy buildings
+    (dec_strike.line_score), else the first. The tile: nearest me (Manhattan) less that score."""
+    mem = b.mem
+    W = b.W
+    H = b.H
+    multi = b.cfg["turret"]["face_multi"]
+    core = set((en[0] + a, en[1] + c) for a in (0, 1) for c in (0, 1))
+    best = None
+    from dec_strike import line_score
+    from params import D8
+    for y in range(max(0, en[1] - 4), min(H, en[1] + 6)):
+        for x in range(max(0, en[0] - 4), min(W, en[0] + 6)):
+            d = cheb_block(x, y, en)
+            if d < 3 or d > 4:
+                continue
+            i = y * W + x
+            if mem.env[i] in (2, 5) or mem.bkind[i] != 0 or i in mem.mines or in_reach(W, i, sp):
+                continue
+            if not stands(b, i, sp):
+                continue
+            face = None
+            fk = -1
+            for dx, dy, dr in D8:
+                reach = 5 if (dx == 0 or dy == 0) else 4
+                if not any((x + k * dx, y + k * dy) in core for k in range(1, reach + 1)):
+                    continue
+                kk = line_score(mem, W, H, x, y, dx, dy, reach, en) if multi else 0
+                if kk > fk:
+                    face = dr
+                    fk = kk
+                if not multi:
+                    break
+            if face is None:
+                continue
+            key = abs(x - pos.x) + abs(y - pos.y) - fk
+            if best is None or key < best[0]:
+                best = (key, i, face, fk)
+    return None if best is None else best[1:]
+
+
+def _finish_step(b, ct, r, rd, en, sp, gate, fin):
+    """strike.finish, the raider's turn while the gate is open: heal a hurt finishing sentinel beside me; below cap
+    of them, with ammo + 2 Voltium >= fin[0] (fin[1] when turretless) and Ti >= sentinel + fin[3], walk to a spot
+    (_finish_find) and build it. True when the turn was used; False hands it to the siege."""
+    mem = b.mem
+    W = b.W
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    alive = finish_alive(b, en)
+    if alive and _siege_heal(b, ct, here, alive):
+        return True
+    if len(alive) >= fin[2]:
+        rd["ft"] = None
+        return False
+    ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+    if ammo < (fin[1] if gate == "tl" else fin[0]):
+        return False
+    scost = ct.get_sentinel_cost()
+    if ct.get_global_resources() < scost + fin[3]:
+        return False
+    ft = rd.get("ft")
+    if ft is not None and (mem.bkind[ft[0]] != 0 or ft[0] in mem.mines or in_reach(W, ft[0], sp)):
+        ft = None
+    if ft is None or r - rd.get("ft_r", -100) >= 10:
+        if ct.get_cpu_time_elapsed() > b.cfg["cpu"]["soft_us"] // 2:
+            return True
+        ft = _finish_find(b, ct, sp, en, pos)
+        rd["ft"] = ft
+        rd["ft_r"] = r
+        if ft is None:
+            return False
+    i, face, fk = ft
+    sd = stands(b, i, sp)
+    if not sd:
+        rd["ft"] = None
+        return False
+    res = b.go(ct, set(sd), ("fin", i))
+    if res == "nopath":
+        rd["ft"] = None
+        return False
+    if res != "here":
+        return True
+    if not ct.can_act():
+        return True
+    P = Position(i % W, i // W)
+    if not ct.can_build_sentinel(P, face):
+        rd["ft"] = None
+        rd["ft_r"] = -100
+        return True
+    ct.build_sentinel(P, face)
+    mem.set_building(i, -1, 6, 1, 0)
+    mem.myturrets[i] = EntityType.SENTINEL
+    mem.mysdir[i] = face
+    b.did = True
+    rd["ft"] = None
+    st = b.stats
+    st["fin_sentinels"] = st.get("fin_sentinels", 0) + 1
+    dl(b.cfg, ct, "strike.finish", "sentinel", "%s k%d ammo%d" % (gate, fk, ammo), (P.x, P.y), b)
+    p3(b.cfg, ct, b, "finish sentinel", (P.x, P.y), "gate=%s d=%d face=%s k=%d ammo=%d ti=%d" % (
+        gate, cheb_block(P.x, P.y, en), face, fk, ammo, ct.get_global_resources()))
+    return True
+
+
 def _siege_off(b, ct, r, rd):
     """raid.order "entrance" (v47): the raider places spikes at Chebyshev 2 (then 3) of the enemy core block
     (_siege_find) and, while siege.keep's window is open (r0 <= r < r1), keeps >= n of them alive: below n it places
@@ -461,11 +656,20 @@ def _siege_off(b, ct, r, rd):
         en = mem.enemy_guess(c)
     sp = enemy_spikes(mem)
     keep = b.cfg["siege"]["keep"] or (2, 0, 0, 3, 1)
+    fin = b.cfg["strike"]["finish"]
+    if fin and mem.enemy_core is not None:
+        gate = finish_gate(b, ct, en)
+        if gate != "closed" and _finish_step(b, ct, r, rd, en, sp, gate, fin):
+            return True
     on = siege_on(b.cfg, r)
     alive = siege_alive(b, en)
     n_alive = len(alive)
     near_core = cheb_block(pos.x, pos.y, en) <= 4
     want = n_alive < keep[0] or n_alive < keep[3]
+    if fin:
+        if not siege_slack(ct):
+            want = False        # strike.finish: siege spikes only on slack Ti (v47 drained the stock to 1-7 Ti)
+        alive = alive + finish_alive(b, en)     # heal and wait beside the finishing sentinels too
     if _siege_heal(b, ct, pos.y * W + pos.x, alive):
         return True             # keeping a placed spike alive comes before placing the next (siege.keep)
     t = rd["t"]

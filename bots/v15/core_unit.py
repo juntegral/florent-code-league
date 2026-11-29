@@ -119,7 +119,10 @@ class CoreUnit:
         # v47 siege.keep (n, r0, r1, cap): a raider that dies is spawned (raid.pick "spawn") or named (roam) again, 20
         # rounds after, while r < r1, and my core losing HP does not take the name back inside the window (spikes._siege_off)
         self.siege_keep = cfg["siege"]["keep"]
-        if self.siege_keep:
+        # v49 strike.finish: the siege runs inside the v44 raid (spikes._siege_now), so the raider's naming keeps v44's
+        # rules (raid.again, no 20-round gap after a death): rusht fano B, v44 named again at r83, the siege rules not
+        self.siege_name = bool(self.siege_keep) and not cfg["strike"]["finish"]
+        if self.siege_name:
             self.raid_again = max(self.raid_again, int(self.siege_keep[2]))
         self.raid_k = 0
         self.raid_past = set()
@@ -585,8 +588,11 @@ class CoreUnit:
         if self.raid_num is not None:
             if self.raid_num not in self.workers:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
-                self.raid_ended(r, 20 if self.siege_keep else 0)
-            elif self.clock_rho() > 0 and not (self.siege_keep and self.siege_keep[1] <= r < self.siege_keep[2]):
+                self.raid_ended(r, 20 if self.siege_name else 0)
+            elif self.clock_rho() > 0 and not (self.siege_keep and self.siege_keep[1] <= r < self.siege_keep[2]
+                                               and not self.cfg["strike"]["finish"]):
+                # v49 strike.finish: my core losing HP ends the raid inside the siege window too (v44's rule; v49 fano A
+                # vs rusht: the raider stayed at the enemy core while a rush sentinel shot my core r104-603)
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
                     self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
                 self.raid_sd_drop(ct, r)

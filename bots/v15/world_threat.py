@@ -165,3 +165,35 @@ def backoff_on(b, ct, i, r):
         return False
     th = threat(b.mem, ct)
     return has(th.spike_reach | th.line_reach, i)
+
+
+# ---- v49 turret.face_multi: threat tiles on a hypothetical turret's raw line (facts only; the choice is the caller's)
+def threat_tiles(mem, ct):
+    """The tiles (i = y * W + x) of the enemy turrets this unit knows and of the enemy builders in its sight, cached for
+    the round on mem (mem.ft_r, mem.ft)."""
+    r = ct.get_current_round()
+    if getattr(mem, "ft_r", None) == r:
+        return mem.ft
+    W = mem.W
+    out = set(mem.eturrets.keys())
+    try:
+        me = ct.get_team()
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                q = ct.get_position(u)
+                out.add(q.y * W + q.x)
+    except Exception:
+        pass
+    mem.ft_r = r
+    mem.ft = out
+    return out
+
+
+def line_k(mem, ct, g, d, typ, tiles):
+    """How many of tiles lie on the raw line of a turret of kind typ on tile g facing d (ct.get_attackable_tiles_from:
+    R-TUR-02, gunner 3 / 2, sentinel 5 / 4). 0 on an engine error."""
+    W = mem.W
+    try:
+        return sum(1 for q in ct.get_attackable_tiles_from(Position(g % W, g // W), d, typ) if q.y * W + q.x in tiles)
+    except Exception:
+        return 0
