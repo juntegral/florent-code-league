@@ -28,7 +28,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MIN_VERSION = 28
-FORBID = {"lofoten", "samso", "inari", "sognefjord", "aland", "andoya", "gotland", "varanger"}
+FORBID = set()  # 2026-11-29: all 15 rotation maps released by the user
 SCR = os.environ.get("FLORENT_SCRATCH") or "/tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/florent"
 REPLAYS = os.path.join(SCR, "replays")
 ROWS = os.path.join(HERE, "scoreboard_rows.jsonl")

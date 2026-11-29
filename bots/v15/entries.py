@@ -119,7 +119,11 @@ V51B = dict(V50, **{"rewatch.on": True, "medic.on": "cut", "medic.n": 1, "claim.
 V51A = dict(V50, **{"rewatch.on": True, "medic.on": "cut", "medic.n": 1})  # tried: rewatch quiet + medic cut (local recovery 27% / 29%)
 V51R = dict(V50, **{"rewatch.on": True})  # tried: rewatch quiet only (local recovery 35% / 35%: 32 of 52 fires reopened nothing)
 V51M = dict(V50, **{"medic.on": True})  # tried: econ.medic inflow form (2 extra builders while the Ti inflow is below target; local recovery 23% / 26% vs v50 38% / 35%)
+V54 = dict(V50, **{"volt.first": True, "lam.volt": False})  # v54: v50 with early Voltium back (server v41 losses had ammo 0: TF senja, O(1) senja, Fable dovre; experiments/2026-11-29-regressions, docs/build-v53-2026-11-29.md)
 V49NF = dict(V49, **{"turret.face_multi": False, "turret.rotate_cover": False})  # diagnosis: v49 without the facing switches
+V52 = dict(V50, **{"raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v52: v50 + raid.ferry (the raider named by r60 builds a launcher, is thrown toward the enemy core, the launcher self-destructs) + lau.snatch (a launcher beside an enemy builder near my core throws it onto my mine / across a wide pit / away) (docs/build-v52-2026-11-29.md)
+V53 = dict(V50, **{"lam.rush_volt": True})  # v53: v50 + the answer's ammo (lam.rush_volt: under a threat with ammo + 2 V < 60 and no Voltium ore claimed, one Voltium ore first on the board, no adjacency wait, and its line keeps no R*) (docs/build-v53-2026-11-29.md)
+V53S = dict(V53, **{"lam.rush_seen": 80})  # tried, not in v53: + lam.rush_seen (an enemy sentinel/gunner seen by r80 latches the threat R*): local vs rusht heimaey A core lost r888 / r339 (v50: none / r500)
 CUTT = dict(V39, **{"raid.pick": "spawn", "raid.order": "core"})  # local test opponent only: v39 whose spawned raider walks to my core and spikes my entrance lines first (server cut shape r4-70, docs/build-v40-2026-11-29.md); never an upload
 RUSHT = dict(V33X, **{"strike.depart_volt": 10, "strike.fire_volt": 25, "strike.fire_ti": 140, "strike.arrive_wait": 30})  # local test opponent only: v33x whose sentinel squad leaves and places early (a rusher); never an upload
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"

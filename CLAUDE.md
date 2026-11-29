@@ -12,7 +12,8 @@ Florent Code League 대회 레포다(봇, 실험, 기록). 여기에는 **바뀌
 - **사용량:** 하루 사용량이 주간의 14%를 넘지 않게 한다(사용자). 그 안의 에이전트 수·모델은 메인 세션이 정한다. 재는 법: `ops/agent_cost.py` → `ops/cost_log.jsonl`(1% ≈ API 가격 $13–14, 사용자 화면으로 다시 맞춤).
 - **코드 구조 유지:** `bots/v15/`의 모듈, `params.py` 스위치, `entries.py` 입구, `main_*.py` 올림 입구. 안은 자유.
 - **올리기:** 로컬 안전 점검(`--tle 10`, 예외 0, 시간 초과 0) 뒤. 활성 판은 `ops/state.json`, 올린 판은 `ops/our_versions.json`에 적는다. 옛 판으로 되돌리지 않는다. 동결 뒤에는 아무것도 올리지 않는다.
-- **보안(예외 없음):** 채점용 맵(sognefjord, aland, andoya, gotland, varanger)과 판정용 맵(lofoten, samso, inari)은 열거나 돌리거나 해독하지 않는다. 따로 둔 판은 `tools/replay/holdout.py`로 거르고 해독하지 않는다. `ops/cache/match_info*`는 출력하지 않는다. Florent 토큰은 네트워크 비밀로만 두고 `~/.fcode/credentials.json`은 자리표시다. 리플레이·5 MB 넘는 파일은 커밋하지 않는다.
+- **지도:** 본선은 지금 로테이션 15개 지도에서 한다(공식 공지). 15개 모두 열고 돌리고 해독하고 지도별로 맞춘다(2026-11-29 사용자: 떼어 둔 평가용 8개를 풂, "과적합 때리는게 가장 효율이 좋겠는데"). 따로 둔 상대·지도 짝(`ops/gauntlets.json`)은 `tools/replay/holdout.py`로 계속 거른다.
+- **보안(예외 없음):** `ops/cache/match_info*`는 출력하지 않는다. Florent 토큰은 네트워크 비밀로만 두고 `~/.fcode/credentials.json`은 자리표시다. 리플레이·5 MB 넘는 파일은 커밋하지 않는다.
 - **커밋:** 작성자·커미터 `juntegral <jun0829park@gmail.com>`, 꼬리말 없음(사용자 2026-11-20). 브랜치 `claude/vibrant-noether-frsy52`.
 - **보고:** 하루 한 번 KST 10:00 무렵(예약 "Florent daily report"). 첫 줄에 활성 봇에 실제로 들어간 동작 변화의 수와 이름. 좋게 말하지 않고 숫자로.
 - 사용자의 말은 `docs/RULINGS.md`에 그대로 남긴다. 문서는 한국어, 식별자·명령·커밋은 영어.

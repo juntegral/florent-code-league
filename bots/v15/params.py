@@ -65,15 +65,16 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold", "rotate", "face_multi", "rotate_cover")),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep", "ferry")),
     ("siege", ("keep",)),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate", "cut_idle")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
+    ("lau", ("snatch",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
-    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
 )
@@ -220,8 +221,20 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "tier"): (223, 80, 77),
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
-    ("medic", "on"): (224, 40, 77),
-    ("rewatch", "reopen"): (225, 40, 77),
+    ("raid.ferry", "build"): (224, 40, 77),
+    ("raid.ferry", "throw"): (224, 80, 77),
+    ("raid.ferry", "landed"): (224, 120, 77),
+    ("raid.ferry", "timeout"): (224, 160, 77),
+    ("lau.snatch", "build"): (225, 40, 77),
+    ("lau.snatch", "kill_mine"): (225, 80, 77),
+    ("lau.snatch", "kill_pit"): (225, 120, 77),
+    ("lau.snatch", "push"): (225, 160, 77),
+    ("lau.snatch", "retire"): (225, 200, 77),
+    ("raid.off", "half"): (211, 120, 77),
+    ("econ.lambda", "rvolt"): (223, 200, 77),
+    ("econ.lambda", "rseen"): (223, 240, 77),
+    ("medic", "on"): (226, 40, 77),
+    ("rewatch", "reopen"): (227, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1222,6 +1235,29 @@ _p("raid.eco_keep", 0, SWITCH)
 #   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
 #   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
 _p("nav.launcher", False, SWITCH)
+# raid.ferry — v52 (spec D of experiments/2026-11-29-top7-study/README.md 5, 2.4 of experiments/2026-11-29-alex-imitate/
+#   README.md): False or R. With raid.off, a raider named at r <= R builds, within 8 rounds of its name and once per raid,
+#   a launcher on the neighbour facing the enemy core (an even tile: lau.py's parity rule) when it stands more than 8 from
+#   the enemy core block and Ti >= launcher + harvester + reserve_ti, and waits beside it; the launcher's first run throws
+#   it to the tile in r2 26 nearest the enemy core block (off visible enemy spike / launcher reach and turret lines, never
+#   across a pit too wide to clear) and self-destructs in the same turn (its +10 off the scale; probe ferry_q). Lines: dl
+#   raid.ferry build / throw / landed / timeout; dl raid.off half (the raider's first round in the enemy half, every
+#   raid.off raider, a count line). 왜: first arrival in the enemy half Fable r7, Pantheon r12, we r37; top teams throw
+#   their own builders 1.3-1.7 a game before r30, we 0 (top7-study M5, throws.txt). 출처: the two specs; R-LAU-02..06,
+#   R-PIT-03/04, probe rules/probes/bots/ferry_q (docs/build-v52-2026-11-29.md). 상태: switch (False).
+_p("raid.ferry", False, SWITCH)
+# lau.snatch — v52 (2.2 of experiments/2026-11-29-alex-imitate/README.md, his ratnap + throw): False or (cheb_r, retire,
+#   cap). A home builder (not the raider, not in the squad) that sees an enemy builder within Chebyshev cheb_r of my core
+#   block, lingering (one stood within Chebyshev 1 of it in my last turn), with no launcher of mine within Chebyshev 2 of
+#   it builds a launcher on an odd neighbour Chebyshev 1 of it (Ti >= launcher + harvester + reserve_ti, one build in 10
+#   rounds, at most cap builds per builder; the nearest of my builders walks up to 5 to such a stand); the launcher
+#   throws an enemy builder beside it onto a mine of mine (it dies, R-MIN-06), else across a pit too wide to clear (lost,
+#   R-PIT-04), else to the tile farthest from my core (>= 3 farther), and self-destructs after retire rounds with no enemy
+#   builder within Chebyshev 2. Lines: dl lau.snatch build / kill_mine / kill_pit / push / retire.
+#   왜: top teams throw enemy builders 0.6 a game (Clankers 0.61, Fable 0.65), we 0 (top7-study throws.txt); the siege
+#   (M2) is done by enemy builders beside my core. 출처: the spec; probe ferry_q (a launcher sees its own mine and may
+#   throw onto it). 상태: switch (False).
+_p("lau.snatch", False, SWITCH)
 # unspike.on — spike.unspike (v34e): a builder whose next conveyor/harvester tile or home-alert tile is in a known enemy
 #   spike's reach, or that is the nearest builder it sees to a known enemy spike within unspike.radius of my core, builds a
 #   spike of mine beside it from a stand out of every known enemy spike's reach and heals it while the enemy one stands
@@ -1482,6 +1518,20 @@ _p("lam.relink", False, SWITCH)
 _p("lam.volt", False, SWITCH)
 # lam.volt_k — K, the ammo (+ 2 V) at which no new Voltium line opens: two threats' kill (30 ammo each, theory 5).
 _p("lam.volt_k", 60, SWITCH)
+# lam.rush_volt — (v53, docs/build-v53-2026-11-29.md) the answer's ammo: while a threat is seen (the core's threat bit) and
+#   ammo + 2 V < lam.volt_k and none of my Voltium ores is claimed, an open Voltium ore goes ahead of titanium on the board
+#   (dec_claim.key0, below a cut line; no adjacency wait in assign_greedy), and
+#   a builder's Voltium line build keeps no R* while ammo + 2 V < lam.volt_k (world_econ.b_rush_volt): without ammo no
+#   counter-sentinel can be built (defense.rush_ammo), so the R* that waits for one only starves the line that arms it.
+#   왜: server v41 (V48) TF senja: enemy sentinel r26, our ammo 0 until r80, 0 sentinels by r60 (v40: 4); local V50 vs
+#   rusht heimaey A: Voltium reopened r70 but never named, ammo 0 all game, core lost r500. 이론: fluid-strategy 2.4 규칙 1의
+#   예외(돌격형이면 집 센티넬 하나 몫의 탄약은 포탑을 본 턴부터). 상태: switch.
+_p("lam.rush_volt", False, SWITCH)
+# lam.rush_seen — (v53) a builder that sees an enemy sentinel or gunner anywhere up to this round latches the threat for the
+#   rest of the game (its R* is the full answer, world_econ.b_reserve); 0 = off.
+#   왜: fluid-strategy 2.2 (S1): seen by r80, the core is hit by r400 in 57% of games vs 18%; the core's threat bit lapses
+#   100 rounds after the last sighting (local V50 vs rusht heimaey A: thr 0 at r250-270, stock 20-28). 상태: switch.
+_p("lam.rush_seen", 0, SWITCH)
 
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),

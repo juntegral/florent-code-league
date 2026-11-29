@@ -36,7 +36,7 @@ from nav import walk_bfs
 #   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike")
+          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch")
 
 
 class Builder:
@@ -175,6 +175,16 @@ class Builder:
         self.raid_off_on = bool(cfg["raid"]["off"])
         self.pass_on = bool(cfg["raid"]["pass"])
         self.lau_cfg = bool(cfg["nav"]["launcher"])
+        # v52 raid.ferry (fy: {since, st, r, P}, lau.ferry_step) and lau.snatch (sn_r: my last snatch build round,
+        # lau.snatch_step); half_since: the raid whose enemy-half line went out (lau.half_dl)
+        self.fy_cfg = int(cfg["raid"]["ferry"] or 0)
+        self.fy = None
+        self.sn_cfg = cfg["lau"]["snatch"]
+        self.sn_r = -99
+        self.sn_k = 0             # snatch launchers I built (cap: lau.snatch[2])
+        self.sn_prev = set()      # enemy builder tiles near my core in my last turn, and that turn's round
+        self.sn_prev_r = -1
+        self.half_since = None
         self.rd = None
         self.rd_named = False
         self.rd_done = False
@@ -256,6 +266,7 @@ class Builder:
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
         self.lamw = comms.unpack_lam(raw)       # econ.lambda (v48): lambda's level, the threat bit
+        world_econ.watch_early(self, ct)        # lam.rush_seen (v53): the early-sighting latch
         self.sched_core = (raw >> 26) & 1
         self.sq_raw = ct.read_store(comms.S_SQUAD)
         self.sq = comms.unpack_squad(self.sq_raw)
@@ -1034,6 +1045,14 @@ class Builder:
             # econ.tier (v48): one reserve R* (world_econ.reserve) instead of the bank; a relink keeps none when calm
             rl = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
             bank = world_econ.b_reserve(self, ct, r, bank, rl)
+            if bank and world_econ.b_rush_volt(self, ct, O):
+                # lam.rush_volt (v53): the Voltium line that arms the counter-sentinel keeps no R*
+                if getattr(self, "rv_logged", None) != O:
+                    self.rv_logged = O
+                    dl(self.cfg, ct, "econ.lambda", "rvolt", "build R*=%d ti=%d" % (bank, ct.get_global_resources()),
+                       (O % self.W, O // self.W), self)
+                self.stats["rush_volt_build"] = self.stats.get("rush_volt_build", 0) + 1
+                bank = 0
             if rl:
                 self.stats["lam_relink"] = self.stats.get("lam_relink", 0) + 1
         if bank and ct.get_global_resources() < cost + bank:
@@ -1730,11 +1749,17 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
+        elif self.sn_cfg and not in_squad and not self.eco and self.rd is None and self._br("snatch") and \
+                lau.snatch_step(self, ct, r):
+            st = br = "snatch"   # lau.snatch (v52): a launcher beside an enemy builder near my core, after core healing
         elif self.us_on and not in_squad and not self.eco and self.rd is None and self._br("unspike") and \
                 unspike.step(self, ct, r):
             st = br = "unspike"  # spike.unspike (v34e): remove the enemy spike that blocks my job or sits by my core
         elif self.ld_on and not in_squad and not self.eco and self._br("ld") and dec_line.builder_respond(self, ct, r):
             st = br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+        elif self.fy_cfg and self.rd is not None and not in_squad and not self.eco and self._br("raid") and \
+                lau.ferry_step(self, ct, r):
+            st = br = "raid"     # raid.ferry (v52): the raider builds its launcher and waits to be thrown, before its raid turn
         elif self.rd is not None and not in_squad and not self.eco and self._br("raid") and spikes.raid_off(self, ct, r):
             st = br = "raid"     # raid.off (C1-6): the raider's turn, after defend, emergency and ld, before pulse
         else:
@@ -1798,6 +1823,8 @@ class Builder:
         if not self.did:
             self.heal_adjacent(ct)
         self.branch_now = None
+        if self.rd is not None and self.raid_off_on:
+            lau.half_dl(self, ct, r)     # v52 count line: the raider's first round in the enemy half (dl raid.off half)
         self.commit_step(ct, r, br, st)
         self.send_report(ct, r)
         self.flush_log(ct, r)
