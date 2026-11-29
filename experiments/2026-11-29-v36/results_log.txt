@@ -1,0 +1,61 @@
+# v36 results (2026-11-29). seed 1, --tle 10, at most 3 games at a time, working tree (v34d/v36 folders from mkup.py --src bots/v15; v36 hash e010cfed767945ff).
+# cmd: S=<scratch> bash experiments/2026-11-29-v36/all.sh (EXIT lines: 0); .venv/bin/python -I experiments/2026-11-29-v36/summ.py $S
+# b = living builders r50,100,...,400; sc = our scale % r100/150/300; ti = Ti stock r100/200/300; c150 = r150 connected Ti harvesters us/them
+v36_dovre_A_s1           L 1000 titanium_collected tmo/tb=0 b=44444333 sc=282/307/359 ti=279/59/35 c150=2/2 built=5
+v36_dovre_B_s1           W 1000 titanium_collected tmo/tb=0 b=44433443 sc=269/313/376 ti=351/147/150 c150=2/2 built=7
+v36_fano_A_s1            L 1000 titanium_collected tmo/tb=0 b=43333344 sc=249/279/339 ti=2/51/40 c150=1/3 built=5
+v36_fano_B_s1            W 1000 titanium_collected tmo/tb=0 b=44344444 sc=319/342/389 ti=61/173/682 c150=3/1 built=6
+v36_hallands_A_s1        L 1000 titanium_collected tmo/tb=0 b=44444444 sc=250/268/311 ti=20/9/41 c150=0/0 built=4
+v36_hallands_B_s1        W 1000 titanium_collected tmo/tb=0 b=44444444 sc=257/267/320 ti=29/3/50 c150=0/0 built=4
+v36_heimaey_A_s1         L  242 core_destroyed   tmo/tb=0 b=44444444 sc=298/325/363 ti=11/138/None c150=4/7 built=4
+v36_heimaey_B_s1         W  242 core_destroyed   tmo/tb=0 b=44444444 sc=275/317/412 ti=20/426/None c150=7/4 built=4
+v36_senja_A_s1           W  222 core_destroyed   tmo/tb=0 b=44655555 sc=262/409/379 ti=675/150/None c150=4/2 built=7
+v36_senja_B_s1           L  418 core_destroyed   tmo/tb=0 b=44456664 sc=257/247/383 ti=657/452/499 c150=2/4 built=9
+v36_tjorn_A_s1           L 1000 titanium_collected tmo/tb=0 b=44446555 sc=238/267/386 ti=86/103/628 c150=3/4 built=9
+v36_tjorn_B_s1           W  202 core_destroyed   tmo/tb=0 b=44554444 sc=231/272/339 ti=165/99/None c150=4/3 built=6
+v36log_dovre_A_s1        L 1000 titanium_collected tmo/tb=0 err=0 max_us=1252 over10=0 culls=1
+v36log_dovre_B_s1        W 1000 titanium_collected tmo/tb=0 err=0 max_us=1893 over10=0 culls=3
+v36log_fano_A_s1         L 1000 titanium_collected tmo/tb=0 err=0 max_us=1814 over10=0 culls=1
+v36log_fano_B_s1         W 1000 titanium_collected tmo/tb=0 err=0 max_us=907 over10=0 culls=2
+v36log_hallands_A_s1     L 1000 titanium_collected tmo/tb=0 err=0 max_us=1660 over10=0 culls=0
+v36log_hallands_B_s1     W 1000 titanium_collected tmo/tb=0 err=0 max_us=2486 over10=0 culls=0
+v36log_heimaey_A_s1      L  242 core_destroyed   tmo/tb=0 err=0 max_us=787 over10=0 culls=0
+v36log_heimaey_B_s1      W  242 core_destroyed   tmo/tb=0 err=0 max_us=1520 over10=0 culls=0
+v36log_senja_A_s1        W  222 core_destroyed   tmo/tb=0 err=0 max_us=1632 over10=0 culls=1
+v36log_senja_B_s1        L  418 core_destroyed   tmo/tb=0 err=0 max_us=1562 over10=0 culls=1
+v36log_tjorn_A_s1        L 1000 titanium_collected tmo/tb=0 err=0 max_us=3181 over10=0 culls=2
+v36log_tjorn_B_s1        W  202 core_destroyed   tmo/tb=0 err=0 max_us=899 over10=0 culls=0
+rusht:v36_dovre_A        L 1000 titanium_collected tmo/tb=0 b=44444321 sc=282/307/352 ti=279/40/108 c150=2/2 built=5
+rusht:v36_dovre_B        W 1000 titanium_collected tmo/tb=0 b=44444333 sc=269/318/358 ti=351/100/672 c150=2/3 built=4
+rusht:v36_fano_A         L  145 core_destroyed   tmo/tb=0 b=44444444 sc=279/324/324 ti=13/None/None c150=None/None built=4
+rusht:v36_fano_B         W  348 core_destroyed   tmo/tb=0 b=44443344 sc=344/383/406 ti=55/109/450 c150=2/2 built=5
+rusht:v36_hallands_A     W 1000 titanium_collected tmo/tb=0 b=44443443 sc=250/268/288 ti=20/11/50 c150=0/0 built=5
+rusht:v36_hallands_B     L  694 core_destroyed   tmo/tb=0 b=44443333 sc=256/265/265 ti=25/47/27 c150=0/0 built=4
+rusht:v36_heimaey_A      L  194 core_destroyed   tmo/tb=0 b=44444444 sc=288/318/338 ti=75/None/None c150=1/0 built=4
+rusht:v36_heimaey_B      L  435 core_destroyed   tmo/tb=0 b=44444444 sc=258/305/347 ti=51/8/15 c150=2/4 built=4
+rusht:v36_senja_A        W  179 core_destroyed   tmo/tb=0 b=46666666 sc=366/426/486 ti=196/None/None c150=4/3 built=6
+rusht:v36_senja_B        W  157 core_destroyed   tmo/tb=0 b=44444444 sc=257/287/284 ti=657/None/None c150=2/4 built=4
+rusht:v36_tjorn_A        L  242 core_destroyed   tmo/tb=0 b=55555555 sc=247/247/247 ti=19/19/None c150=0/0 built=6
+rusht:v36_tjorn_B        L 1000 titanium_collected tmo/tb=0 b=43444344 sc=227/307/305 ti=138/41/8 c150=2/5 built=7
+
+## reference: v34d mirror (v34dlog A vs v34d B), census.py per side
+v34d_senja_A {"b": [4, 4, 6, 5, 5, 5, 5, 6], "scale": [262, 409, 407], "ti": [675, 255, 193], "c150": [4, 2], "built": 11, "winner": "A", "turns": 540}
+v34d_senja_B {"b": [4, 4, 4, 5, 6, 6, 6, 4], "scale": [257, 247, 383], "ti": [657, 452, 499], "c150": [2, 4], "built": 9, "winner": "A", "turns": 540}
+v34d_fano_A {"b": [4, 3, 3, 3, 3, 3, 4, 4], "scale": [249, 279, 339], "ti": [2, 51, 40], "c150": [1, 3], "built": 5, "winner": "B", "turns": 1000}
+v34d_fano_B {"b": [4, 4, 3, 4, 4, 4, 4, 4], "scale": [319, 342, 389], "ti": [61, 173, 682], "c150": [3, 1], "built": 6, "winner": "B", "turns": 1000}
+v34d_dovre_A {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [282, 307, 379], "ti": [279, 59, 31], "c150": [2, 2], "built": 5, "winner": "B", "turns": 1000}
+v34d_dovre_B {"b": [4, 4, 4, 3, 3, 4, 4, 4], "scale": [269, 313, 376], "ti": [351, 147, 150], "c150": [2, 2], "built": 6, "winner": "B", "turns": 1000}
+v34d_hallands_A {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [250, 268, 311], "ti": [20, 9, 41], "c150": [0, 0], "built": 4, "winner": "B", "turns": 1000}
+v34d_hallands_B {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [257, 267, 320], "ti": [29, 3, 50], "c150": [0, 0], "built": 4, "winner": "B", "turns": 1000}
+v34d_tjorn_A {"b": [4, 4, 4, 5, 5, 5, 5, 5], "scale": [238, 267, 402], "ti": [86, 60, null], "c150": [3, 4], "built": 6, "winner": "B", "turns": 202}
+v34d_tjorn_B {"b": [4, 4, 5, 5, 4, 4, 4, 4], "scale": [231, 272, 339], "ti": [165, 99, null], "c150": [4, 3], "built": 6, "winner": "B", "turns": 202}
+v34d_heimaey_A {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [298, 325, 363], "ti": [11, 138, null], "c150": [4, 7], "built": 4, "winner": "B", "turns": 242}
+v34d_heimaey_B {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [275, 317, 412], "ti": [20, 426, null], "c150": [7, 4], "built": 4, "winner": "B", "turns": 242}
+
+## arm not kept: V36 + bots.lean 2, lean_roam 10 (seat A vs v34d)
+v36x_senja_A {"b": [4, 4, 6, 5, 5, 5, 5, 5], "scale": [262, 409, 379], "ti": [675, 150, null], "c150": [4, 2], "built": 7, "winner": "A", "turns": 222}
+v36x_dovre_A {"b": [4, 4, 4, 4, 4, 3, 3, 3], "scale": [282, 307, 359], "ti": [279, 59, 39], "c150": [2, 2], "built": 5, "winner": "B", "turns": 1000}
+v36x_hallands_A {"b": [4, 4, 4, 4, 4, 3, 3, 4], "scale": [250, 268, 291], "ti": [20, 9, 41], "c150": [0, 0], "built": 5, "winner": "B", "turns": 456}
+v36x_tjorn_A {"b": [4, 4, 3, 4, 4, 4, 4, 4], "scale": [238, 247, 392], "ti": [86, 172, null], "c150": [3, 4], "built": 6, "winner": "B", "turns": 211}
+v36x_fano_A {"b": [4, 3, 3, 3, 3, 3, 4, 4], "scale": [249, 279, 339], "ti": [2, 51, 40], "c150": [1, 3], "built": 5, "winner": "B", "turns": 1000}
+v36x_heimaey_A {"b": [4, 4, 4, 4, 4, 4, 4, 4], "scale": [298, 325, 363], "ti": [11, 138, null], "c150": [4, 7], "built": 4, "winner": "B", "turns": 242}

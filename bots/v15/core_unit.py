@@ -760,7 +760,35 @@ class CoreUnit:
         if a:
             keep = self.strike.home_keep(self)      # strike.home_keep (dec_strike)
             return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
-        return min(self.n_max, self.n_open)
+        base = min(self.n_max, self.n_open)
+        bc = self.cfg["bots"]
+        if not bc["lean"] or r < bc["lean_from"] or self.alarm or self.clock_rho() > 0 or \
+                ct.get_hp() < ct.get_max_hp() or defend.core_reserve(self.cfg, self, ct):
+            return base
+        # bots.lean (v36): the builders with work, plus one for queued work no idle builder takes
+        ne = self.n_eco(ct)
+        idle = sum(1 for n, w in self.workers.items() if w["idle"] >= 0 and n != self.raid_num and n != self.raid_sp)
+        extras_ok = self.rate >= 72.0
+        opn = sum(1 for e in self.ores.values() if e["state"] == comms.ST_OPEN and (extras_ok or not e.get("extra")))
+        t = ne - idle + (1 if opn > idle else 0)
+        if t < ne and not self.lean_worth(ct, r):
+            t = ne          # the saving does not pay a later respawn yet: no cull
+        return max(bc["lean"], min(base, t))
+
+    def lean_worth(self, ct, r):
+        """bots.lean (v36): a builder's +20 on the scale (R-SCALE-06) costs 0.2 x base spending a round; with the income
+        spent, base spending = income / scale. Cull when that saving to the game's end (round 1000) beats a later respawn
+        (30 x scale)."""
+        try:
+            sc = float(ct.get_scale_percent())
+            if sc > 10:
+                sc = sc / 100.0
+        except Exception:
+            return True
+        if sc <= 0.2:
+            return False
+        H = max(0, 1000 - r)
+        return 0.2 * (2.5 + self.rate) / sc * H > 30.0 * (sc - 0.2)
 
     def spawn(self, ct, r, raid=None):
         """raid: None (the base's spawn: True / False), or the enemy core (x, y) for raid.pick "spawn" (its caller checked
@@ -919,13 +947,24 @@ class CoreUnit:
         self.cull = set()
         need = self.target_builders(ct, r)
         extra = self.n_eco(ct) - need
+        if self.cfg["debug"]["log"] and r % 25 == 0 and self.cfg["bots"]["lean"]:
+            print("V3CLOG r=%d lean need=%d ne=%d alarm=%d rho=%.2f hp=%d/%d res=%d idle=%s roam=%s" % (
+                r, need, self.n_eco(ct), self.alarm, self.clock_rho(), ct.get_hp(), ct.get_max_hp(),
+                defend.core_reserve(self.cfg, self, ct), sorted(n for n, w in self.workers.items() if w["idle"] >= 0),
+                sorted(n for n, w in self.workers.items() if w.get("roam"))), file=sys.stderr)
         if extra <= 0:
             return
         idle = sorted((n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers
                        and n not in self.strike.squad and n != self.raid_num and n != self.raid_sp), reverse=True)
+        if self.cfg["bots"]["lean"] and self.hs.on:
+            hold = world_home.holders(self.hs, self)      # bots.lean: a home-alert holder stays
+            busy = set(e["asg"] for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
+            idle = [n for n in idle if n not in hold and n not in busy]
         if idle:
             self.cull = set(idle[:extra])
             self.cull_since = r
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d cull %s need=%d ne=%d" % (r, sorted(self.cull), need, self.n_eco(ct)), file=sys.stderr)
 
     def write_all(self, ct, r):
         hurt = 1 if ct.get_hp() < ct.get_max_hp() else 0

@@ -382,7 +382,7 @@ class Builder:
             it["sent"] += 1
             return
         pos = ct.get_position()
-        typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] else comms.R_HB
+        typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] or self.lean_idle(r) else comms.R_HB
         snd = self.num
         if self.ahead_on:
             mem = self.mem
@@ -1562,8 +1562,8 @@ class Builder:
                 ct.self_destruct()      # raid.pick "spawn": my raid ended this turn (spikes.raid_commit)
             return
         ctl = self.ctrl
-        if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
-                and self.task is None:
+        if self.num is not None and self.num in ctl["cull"] and \
+                (self.idle_n >= self.cfg["bots"]["idle_rounds"] or self.lean_idle(r)) and self.task is None:
             self.ev("cull")
             self.set_state("cull", r)
             self.flush_log(ct, r)
@@ -1688,6 +1688,13 @@ class Builder:
         self.branch_now = name
         return True
 
+    def lean_idle(self, r):
+        """bots.lean (v36): my turns went to explore / guard / sweep for lean_roam rounds, off an economy map, with no
+        task, no home alert and no raid: I count as idle (R_IDLE heartbeat, the cull may take me)."""
+        bc = self.cfg["bots"]
+        return bool(bc["lean"]) and not self.eco and self.state in ("explore", "guard", "sweep") and \
+            r - self.state_since >= bc["lean_roam"] and self.task is None and self.ld is None and self.rd is None
+
     def set_state(self, st, r):
         """The state slot (bookkeeping only, nothing reads it for a decision): st one of STATES, state_since the round it
         last changed."""
@@ -1701,6 +1708,8 @@ class Builder:
         another branch took the turn from the bundle in hand; (4) line.relay: the not-free turn of a lost bundle.
         br is the relay branch label of turn (None for task, explore and the idle branches: "other" here, as before)."""
         self.set_state(st, r)
+        if self.logon and r % 10 == 0:
+            print("DLST r=%d n=%s st=%s idle_n=%d" % (r, self.num, st, self.idle_n), file=sys.stderr)   # debug.log only (v36 builder census)
         if self.raider and (self.task is not None or self.ld is not None) and \
                 (self.raid_t is not None or self.raid_g is not None):
             # raid.dry (5.2 item 6, 13.2 O2): a home task or alert comes first; the raid stops this round
