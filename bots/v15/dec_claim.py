@@ -28,7 +28,7 @@ from fcode import EntityType, Position
 import comms
 import dec_strike
 import world_threat
-from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT
+from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT, K_TUR
 from nav import chain_bfs, chain_risk, walk_bfs
 from run_dlog import dl
 
@@ -56,7 +56,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate")
+                 "ring", "path", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate", "reuse")
 
 
 def bind(cfg):
@@ -94,6 +94,7 @@ def bind(cfg):
     p.ties = cfg["rng"]["ties"]
     p.assign_name = cl["assign"]
     p.assign = METHODS[p.assign_name]
+    p.reuse = bool(cfg["regrow"]["on"]) and bool(cfg["regrow"]["reuse"])     # v46 regrow.reuse (plan, builder.do_task)
     return p
 
 
@@ -472,6 +473,18 @@ def builder_finished(b, t, typ):
         b.co_fin.add(t["O"])
 
 
+def _enemy_near(mem, W, i, d):
+    """regrow.reuse (v46): an enemy building on a tile within Chebyshev d of tile i in this memory."""
+    x0 = i % W
+    y0 = i // W
+    for y in range(max(0, y0 - d), min(mem.H, y0 + d + 1)):
+        for x in range(max(0, x0 - d), min(W, x0 + d + 1)):
+            j = y * W + x
+            if mem.bteam[j] == 2 and mem.bkind[j] != 0:
+                return True
+    return False
+
+
 def plan(b, ct, t, r):
     """The job list of task t (v14 Builder.plan; called from Builder.do_task when the task has none)."""
     mem = b.mem
@@ -539,8 +552,28 @@ def plan(b, ct, t, r):
             lim = p.max_chain_far
             far_half = True
     path = None
+    if p.reuse:
+        # regrow.reuse (v46): my conveyors not connected to my core in my memory are free tiles for this plan, less those
+        # this task found still live (t["noreuse"], builder.reuse_ok)
+        mem.reuse = set(i for i in mem.conv if i not in conn and mem.bteam[i] == 1 and mem.bkind[i] == K_CONV)
+        # ... and my spikes with no enemy building within Chebyshev 2 in my memory (a duel / unspike spike whose target is
+        # gone: on a maze map such spikes beside my core close the corridors, docs/build-v46-2026-11-29.md 1); a gunner or
+        # sentinel on the tile is found at the build (builder.reuse_ok: spikes only) and the task replans without it
+        W = b.W
+        for i in range(mem.N):
+            if mem.bkind[i] == K_TUR and mem.bteam[i] == 1 and not _enemy_near(mem, W, i, 2):
+                mem.reuse.add(i)
+        mem.reuse -= t.get("noreuse", set())
+        goals |= set(v for v, d in mem.nbrs(O) if v in mem.reuse and mem.env[v] in (0, 1))
     if goals and sources:
         path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
+    if p.reuse:
+        t["reuse"] = set(i for i, d in path if i in mem.reuse) if path is not None else set()
+        if t["reuse"]:
+            b.stats["regrow_reuse"] = b.stats.get("regrow_reuse", 0) + 1
+            dl(b.cfg, ct, "regrow", "reuse", "n=%d" % len(t["reuse"]), (t["x"], t["y"]), b)
+            b.ev("regrow reuse ore=(%d,%d) n=%d len=%d" % (t["x"], t["y"], len(t["reuse"]), len(path)))
+        mem.reuse = set()
     if path is None or len(path) > lim:
         if b.logon:
             print("DL plan_far r%d ore=%d,%d d=%d goals=%d sources=%d path=%s lim=%d ti=%d h=%d" % (

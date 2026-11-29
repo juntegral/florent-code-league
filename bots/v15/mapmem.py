@@ -69,6 +69,7 @@ class MapMem:
         self.blocked_r = -1
         self.tur_seen = {}        # enemy turret tile -> round it was last in my vision
         self.mines = set()        # tiles where an enemy mine was found and not yet cleared
+        self.reuse = set()        # regrow.reuse (v46): my dead conveyors the chain plan may lay over (set by dec_claim.plan only)
         self.new_eturrets = []
         self.myturrets = {}       # tile -> EntityType of my turrets seen there
         self.mysdir = {}          # tile -> facing of my sentinels (defense.sen_face, v37: seen or built; a sentinel cannot rotate)

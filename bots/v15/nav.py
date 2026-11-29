@@ -114,6 +114,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
     nbrs = mem.nbrs
     N = mem.N
     mines = mem.mines
+    reuse = mem.reuse           # regrow.reuse (v46): my dead conveyors a plan may lay over (empty with it off)
     if mines:
         goals = set(g for g in goals if g not in mines)
     dist = [-1] * N
@@ -127,7 +128,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
         rng.shuffle(sources)
         rot = rng.randrange(4)
     for s, dr in sources:
-        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1)) and s not in mines:
+        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1) or s in reuse) and s not in mines:
             dist[s] = 0
             unk[s] = 1 if env[s] == 0 else 0
             outd[s] = dr
@@ -150,7 +151,7 @@ def chain_bfs(mem, sources, goals, rng, ties):
             nb = nb[k:] + nb[:k]
         for v, d in nb:
             e = env[v]
-            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1)) and v not in mines:
+            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1) or v in reuse) and v not in mines:
                 nu = unk[u] + (1 if e == 0 else 0)
                 if dist[v] < 0:
                     dist[v] = dist[u] + 1
@@ -183,6 +184,7 @@ def chain_risk(mem, sources, goals, risk, w):
     nbrs = mem.nbrs
     N = mem.N
     mines = mem.mines
+    reuse = mem.reuse           # regrow.reuse (v46): my dead conveyors a plan may lay over (empty with it off)
     if mines:
         goals = set(g for g in goals if g not in mines)
     dist = [-1] * N
@@ -193,7 +195,7 @@ def chain_risk(mem, sources, goals, risk, w):
     hp = []
     k = 0
     for s, dr in sources:
-        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1)) and s not in mines:
+        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1) or s in reuse) and s not in mines:
             c = 1 + (w if (risk >> s) & 1 else 0)
             dist[s] = c
             unk[s] = 1 if env[s] == 0 else 0
@@ -215,7 +217,7 @@ def chain_risk(mem, sources, goals, risk, w):
             if done[v]:
                 continue
             e = env[v]
-            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1)) and v not in mines:
+            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1) or v in reuse) and v not in mines:
                 nc = c + 1 + (w if (risk >> v) & 1 else 0)
                 nu = u_unk + (1 if e == 0 else 0)
                 if dist[v] < 0 or nc < dist[v] or (nc == dist[v] and nu < unk[v]):

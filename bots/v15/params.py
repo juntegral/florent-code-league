@@ -72,6 +72,7 @@ CFG_LAYOUT = (
     ("nav", ("launcher",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
+    ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
 )
 
 
@@ -204,6 +205,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("push", "reopen"): (220, 80, 77),
     ("push", "raid_stop"): (220, 120, 77),
     ("volt.retry", "open"): (221, 40, 77),
+    ("regrow", "reopen"): (222, 40, 77),
+    ("regrow", "reuse"): (222, 120, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1359,6 +1362,38 @@ _p("push.reopen_ti", 200, SWITCH)
 # push.raid_stop — v35t: in the push the raider's name goes back (it returns to the base's work) and no raid or raid.pass
 #   spike is placed (enemy buildings killed after the push no longer change their collected titanium much: 전부 추론).
 _p("push.raid_stop", False, SWITCH)
+
+# =====================================================================================================================
+# regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
+# connected titanium harvester all game long, and a cut line laid again. core_unit.regrow_step, dec_claim.plan, builder.do_task
+# =====================================================================================================================
+_g("regrow")
+
+# regrow.on — v46 (False = off, the base): the master switch of the keys below (each acts only with it on).
+#   왜: the top-7 study (330 server games): winners have more connected Ti harvesters at r100 (174 vs 29 games) and r200
+#   (215 vs 22); Clankers 1.5 -> 4.0 (r50 -> r200), we 0.7 -> 0.9; after a drop we get back 21% of the time (Clankers
+#   70%), 80% of our games have a 50+ round blackout. Local v44 dovre (docs/build-v46-2026-11-29.md 1): a line cut r80 near
+#   the core is never laid again in 920 rounds, the stock reaches 3700, and every new plan fails (plan_far, path none)
+#   because the cut line's own dead conveyors and a duel spike close the maze's corridors. 상태: switch.
+_p("regrow.on", False, SWITCH)
+# regrow.reuse — the chain plan (nav.chain_bfs / chain_risk) may run over my own conveyors that are not connected to my
+#   core in the builder's memory (a cut line's dead half); the build destroys such a conveyor and lays the new one in the
+#   same round (destroy is free and takes no cooldown, doc "Destroy"), only when the conveyor is still not connected and
+#   the break of its old line is in the builder's vision now (so a line another builder laid again is not taken). A dead
+#   conveyor already facing the planned way is kept as it is (job_done).
+#   왜: Clankers place 13.2 conveyors per 100 blackout rounds, we 7.5 (blackout.txt); the dovre scene above. 상태: switch.
+_p("regrow.reuse", True, SWITCH)
+# regrow.reopen — every this many rounds (0 = off), while the core's titanium inflow (rate / 2.5 = harvesters delivering,
+#   R-HAR-02) is below the target 1 + r / 40 (at most regrow.cap), every closed titanium ore goes back on the board as open
+#   (push.reopen's form, from round 0): a standing delivering harvester ends at once as delivered, a cut one gets its chain
+#   planned again (with reuse), a blocked ore is tried again (its corridor may be free now).
+#   왜: an ore that ended R_BLOCKED (plan_far) stays closed for the game (core_unit.close) until push.reopen at r600;
+#   target 1 + r / 40 is the study's spec A (Clankers' r50..r200 curve). 상태: switch.
+_p("regrow.reopen", 20, SWITCH)
+# regrow.reopen_ti — the stock from which regrow.reopen reopens (one harvester and a few conveyors).
+_p("regrow.reopen_ti", 40, SWITCH)
+# regrow.cap — the most connected titanium harvesters the target asks for.
+_p("regrow.cap", 8, SWITCH)
 
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),

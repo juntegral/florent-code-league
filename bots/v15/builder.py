@@ -20,7 +20,7 @@ import spikes
 import unspike
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
-from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, MapMem)
+from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, K_TUR, MapMem)
 from nav import walk_bfs
 
 # The state slot's vocabulary (Builder.state, written by Builder.commit_step / set_state; docs/build-stateslot-2026-11-26.md):
@@ -727,6 +727,55 @@ class Builder:
                 bad.update(chain)
         return ok
 
+    def reuse_drop(self, t, tile):
+        """regrow.reuse (v46): tile is not to be laid over in task t (found live): out of its reuse, into its noreuse."""
+        t.setdefault("noreuse", set()).add(tile)
+        t["reuse"].discard(tile)
+        self.stats["regrow_noreuse"] = self.stats.get("regrow_noreuse", 0) + 1
+
+    def reuse_ok(self, ct, t, tile, r):
+        """regrow.reuse (v46): my conveyor on `tile` (a job tile of task t's plan) may be destroyed for the new line: it is
+        still not connected to my core in my memory, and the break of its old line (the first tile its chain runs into that
+        is not my conveyor or my core) is in my vision now, so my memory of the break is fresh. Otherwise the tile is taken
+        out of this task's reuse (t["noreuse"]) and the task replans (do_task's tile test)."""
+        mem = self.mem
+        if mem.bkind[tile] == K_TUR:
+            # my spike (not a gunner / sentinel), and no enemy building within Chebyshev 2 now (I stand beside it)
+            try:
+                bid = ct.get_tile_building_id(Position(tile % self.W, tile // self.W))
+                ok = bid is not None and ct.get_entity_type(bid) == EntityType.SPIKE and \
+                    not dec_claim._enemy_near(mem, self.W, tile, 2)
+            except Exception:
+                ok = False
+            if not ok:
+                self.reuse_drop(t, tile)
+                return False
+            self.stats["regrow_unspike"] = self.stats.get("regrow_unspike", 0) + 1
+            if self.logon:
+                self.ev("regrow clear spike (%d,%d) ore=(%d,%d)" % (tile % self.W, tile // self.W, t["x"], t["y"]))
+            return True
+        ok = tile not in self.connected(r)
+        if ok:
+            d = mem.bdir[tile] - 1
+            j = mem.step(tile, d) if d >= 0 else -1
+            seen = set()
+            while j >= 0 and j not in seen and mem.bkind[j] == K_CONV and mem.bteam[j] == 1 and len(seen) < 64:
+                seen.add(j)
+                d = mem.bdir[j] - 1
+                j = mem.step(j, d) if d >= 0 else -1
+            if j >= 0 and not (mem.bkind[j] == K_CORE and mem.bteam[j] == 1):
+                try:
+                    ok = ct.is_in_vision(Position(j % self.W, j // self.W))
+                except Exception:
+                    ok = False
+        if not ok:
+            self.reuse_drop(t, tile)
+            return False
+        self.stats["regrow_relay"] = self.stats.get("regrow_relay", 0) + 1
+        if self.logon:
+            self.ev("regrow relay (%d,%d) ore=(%d,%d)" % (tile % self.W, tile // self.W, t["x"], t["y"]))
+        return True
+
     def delivered(self, O, r):
         mem = self.mem
         conn = self.connected(r)
@@ -915,6 +964,12 @@ class Builder:
             jobs.pop(0)                          # chain.ring: a ring tile that cannot take a barrier is left (no replan)
             return
         own = k != 0 and mem.own_mine(tile)      # chain.ring "mine": my mine yields to my conveyor or harvester (R-MIN-09)
+        reuse = False
+        if not own and job[0] == "c" and k in (K_CONV, K_TUR) and mem.bteam[tile] == 1 and tile in t.get("reuse", ()):
+            # regrow.reuse (v46): my dead conveyor or idle spike yields to the new line (the last tests beside it)
+            own = reuse = k == K_TUR or tile not in self.connected(r)
+            if not own:
+                self.reuse_drop(t, tile)
         if e == 2 or e == 5 or (k != 0 and not own) or (job[0] == "c" and e in (3, 4)) or \
                 (job[0] == "h" and e in (1, 2, 5)):
             self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
@@ -979,6 +1034,9 @@ class Builder:
             self.stats["bank_hold"] = self.stats.get("bank_hold", 0) + 1
             return      # defense.bank (v41): the rush answer's price stays in the stock
         P = Position(tile % self.W, tile // self.W)
+        if reuse and not self.reuse_ok(ct, t, tile, r):
+            self.replan(t, "noreuse")
+            return
         if own:
             # chain.ring "mine" (argument 11 12.3): my mine on this conveyor / harvester tile is destroyed (no Ti, no
             # cooldown, R-DES-01) and the build made in the same round (R-MIN-09). Not when the build cannot follow now:

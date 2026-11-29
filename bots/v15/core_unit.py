@@ -78,6 +78,8 @@ class CoreUnit:
         self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.volt_done = set()
+        self.rg_blocked = {}      # regrow.reopen (v46): ore (x, y) -> R_BLOCKED ends so far
+        self.rg_next = {}         # regrow.reopen (v46): ore (x, y) -> first round of its next try after a block
         self.volt_blocked = set()
         self.volt_last = 0
         self.volt_last_r = 0
@@ -441,6 +443,7 @@ class CoreUnit:
                         self.ti_done[i] = r     # fold: a titanium harvester of mine (ti_installed)
                 if typ == comms.R_BLOCKED:
                     self.ore_entr.pop((x, y), None)
+                    self.rg_blocked[(x, y)] = self.rg_blocked.get((x, y), 0) + 1      # regrow.reopen's back-off (v46)
                     if (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                         self.volt_blocked.add((x, y))
             elif typ == comms.R_REOPEN and x == 63 and y == 63:
@@ -915,6 +918,41 @@ class CoreUnit:
             p3(self.cfg, ct, None, "push reopen", (self.cx, self.cy), "r=%d n=%d ti=%d" % (r, n, ct.get_global_resources()))
             dl(self.cfg, ct, "push", "reopen", "n=%d" % n, (self.cx, self.cy))
 
+    def regrow_step(self, ct, r):
+        """regrow.reopen (v46, docs/build-v46-2026-11-29.md): every regrow.reopen rounds, while my titanium inflow at the
+        entrances (rate / 2.5 = delivering harvesters, R-HAR-02) is below the target 1 + r / 40 (at most regrow.cap) and the
+        stock is >= regrow.reopen_ti, every closed titanium ore is open again (push_step's form): a delivering harvester
+        ends at once as delivered, a cut one is planned again (regrow.reuse lays over its dead conveyors), a blocked ore is
+        tried again. Not on an economy map (its script plans the lines)."""
+        g = self.cfg["regrow"]
+        if not g["on"] or not g["reopen"] or self.eco or r < g["reopen"] or r % g["reopen"] != 0:
+            return
+        target = min(g["cap"], 1 + r // 40)
+        have = self.rate / 2.5
+        if have >= target - 0.5 or ct.get_global_resources() < g["reopen_ti"]:
+            return
+        if any(e["kind"] == 0 and e["state"] != comms.ST_CLOSED for e in self.ores.values()):
+            return          # titanium work is on the board (open or taken): no reopen on top of it
+        n = 0
+        bl = self.rg_blocked
+        for (x, y), e in self.ores.items():
+            if e["kind"] == 0 and e["state"] == comms.ST_CLOSED:
+                k = bl.get((x, y), 0)
+                if k and r < self.rg_next.get((x, y), 0):
+                    continue    # an ore that ended R_BLOCKED k times waits 20 * 2^k rounds before the next try
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+                if k:
+                    self.rg_next[(x, y)] = r + g["reopen"] * (2 ** min(k, 4))
+                n += 1
+        self.stats["regrow_reopen"] = self.stats.get("regrow_reopen", 0) + n
+        if n:
+            dl(self.cfg, ct, "regrow", "reopen", "n=%d have=%.1f target=%d ti=%d" % (n, have, target,
+                                                                                ct.get_global_resources()), (self.cx, self.cy))
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d regrow reopen n=%d have=%.1f target=%d ti=%d" % (
+                    r, n, have, target, ct.get_global_resources()), file=sys.stderr)
+
     def control(self, ct, r):
         ec = self.cfg["eco_mode"]
         lc = self.cfg["late"]
@@ -1168,6 +1206,7 @@ class CoreUnit:
         self.strike.step(self, ct, r)
         self.control(ct, r)
         self.push_step(ct, r)
+        self.regrow_step(ct, r)
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
