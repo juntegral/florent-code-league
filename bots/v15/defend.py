@@ -414,6 +414,33 @@ def rush_targets(b):
     return [(t, et, dr) for d2, t, et, dr in out]
 
 
+def rush_bank(b, ct, r):
+    """defense.bank (v41, docs/build-v41-2026-11-29.md): the titanium a task build (Builder.do_task: chain conveyor,
+    barrier, harvester) must leave in the stock while a rush is on my side: my memory holds an enemy turret (spike,
+    sentinel, gunner) within rush_r2 of my core now, or held one within the last bank rounds. The price is that of the
+    answer the stock can use: a counter-sentinel while the ammo pays its shots (>= rush_ammo), else a rush spike. 0 when
+    off or no such turret was seen: no change to a game without a rush."""
+    dc = b.cfg["defense"]
+    hold = dc["bank"]
+    if not hold or not dc["rush"]:
+        return 0
+    c = b.core_xy()
+    if c is None:
+        return 0
+    W = b.W
+    r2 = dc["rush_r2"]
+    for t, (et, dr) in b.mem.eturrets.items():
+        if et in (EntityType.SPIKE, EntityType.SENTINEL, EntityType.GUNNER) and \
+                (t % W - c[0]) ** 2 + (t // W - c[1]) ** 2 <= r2:
+            b.bank_seen = r
+            break
+    if r - getattr(b, "bank_seen", -10 ** 6) > hold:
+        return 0
+    if ct.get_global_ammo() >= dc["rush_ammo"]:
+        return ct.get_sentinel_cost()
+    return ct.get_spike_cost()
+
+
 def _my_spikes_beside(mem, t):
     W = mem.W
     tx = t % W
@@ -587,7 +614,10 @@ def rush(b, ct, r):
     # for 40 HP, 30 ammo; only with the ammo in stock (doc:1070) and the titanium for it
     scands = []                 # (sentinel tile, facing, target)
     nsen = [t for t, et, dr in rt if not _my_sentinel_on(mem, t, dc["sen_face"])]
-    if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost() + keep:
+    # defense.bank (v41): the banked counter-sentinel is built at its price even while the core is hurt: its 3 shots
+    # (5 rounds) end the 9 a round the target deals, which the kept heal Ti (rush_heal_keep) would only offset
+    skeep = 0 if dc["bank"] else keep
+    if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost() + skeep:
         fdir = dict((t, _facing_tile(b, t, dr)) for t, et, dr in rt)
         for t in nsen:
             tx = t % W

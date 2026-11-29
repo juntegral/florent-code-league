@@ -972,6 +972,12 @@ class Builder:
             cost = ct.get_harvester_cost()
         if ct.get_global_resources() < cost:
             return
+        bank = defend.rush_bank(self, ct, r)
+        if bank and ct.get_global_resources() < cost + bank:
+            if self.logon:
+                self.ev("bank hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()))
+            self.stats["bank_hold"] = self.stats.get("bank_hold", 0) + 1
+            return      # defense.bank (v41): the rush answer's price stays in the stock
         P = Position(tile % self.W, tile // self.W)
         if own:
             # chain.ring "mine" (argument 11 12.3): my mine on this conveyor / harvester tile is destroyed (no Ti, no

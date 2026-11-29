@@ -47,7 +47,7 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep", "heal_hold", "sen_face", "watch")),
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -948,6 +948,15 @@ _p("defense.rush_ammo", 40, UNDECIDED)
 #   ~60 Ti every builder walked to a spike and the core, healed in v34e, died at r94 (v34e r276). 출처: same (계산, 관측).
 #   상태: undecided.
 _p("defense.rush_heal_keep", 30, UNDECIDED)
+# defense.bank — v41 (0 = off). With defense.rush on: while my memory holds an enemy spike, sentinel or gunner within
+#   rush_r2 of my core, and for this many rounds after the last such sighting, a task build (Builder.do_task) leaves the
+#   rush answer's price in the stock (a sentinel's while the ammo is >= rush_ammo, else a spike's; defend.rush_bank), and
+#   the rush counter-sentinel is built at its own price while the core is hurt (no rush_heal_keep on top).
+#   왜: local v39 vs rusht heimaey (docs/build-v41-2026-11-29.md): the second wave found Ti 9-28 against a sentinel price
+#   near 90 (scale about 3: 50 conveyors, 7 harvesters, 4 builders, 2 gunners, doc:1334) with 1152 ammo in stock; every
+#   Ti had gone to task conveyors while enemy spikes stood at Chebyshev 2-4 of the core (r137-178). With no enemy turret
+#   near my core it is 0, so a game without a rush is unchanged. 출처: same (관측, 계산). 상태: switch.
+_p("defense.bank", 0, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)
