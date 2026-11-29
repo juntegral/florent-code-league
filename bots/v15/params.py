@@ -47,7 +47,7 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep")),
+                 "rush_heal_keep", "heal_hold")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -65,7 +65,7 @@ CFG_LAYOUT = (
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
@@ -899,6 +899,14 @@ _p("defense.heal", True, DEFAULT)
 # defense.heal_radius — walking distance to the core within which a builder answers the alarm.
 #   왜: docs/strategy-v2.md 다-4 item 2. 출처: docs/strategy-v2.md:311 (design). 상태: undecided.
 _p("defense.heal_radius", 8, UNDECIDED)
+# defense.heal_hold — v35b (0 = off, the base). With defense.rush on: a builder beside my core does not heal it while the
+#   core has >= heal_hold HP, a rush target is known (defend.rush_targets) and the stock is below spike + rush_heal_keep;
+#   it stays beside the core (Builder.heal_hold, asked by emergency and the turn-end heal_adjacent). 왜: a heal is +4 HP for 1 Ti at any HP (R-HEAL-01, not scaled), so the
+#   heals spent each Ti as it came and the rush answer (spike at Ti >= spike + rush_heal_keep while the core is hurt)
+#   never paid: local v34d vs rusht tjorn 453 Ti of heals by r242, Ti 11-20 from r90 (experiments/2026-11-29-v35b).
+#   An earlier v35b arm that cleared the hurt bit instead (the builders left the core) lost heimaey r96 against r194.
+#   출처: docs/florent-docs.md:1028, R-HEAL-01 (계산). 상태: switch.
+_p("defense.heal_hold", 0, SWITCH)
 
 # =====================================================================================================================
 # act_move: the path costs and the narrow walk (builder.go*, nav)
@@ -997,6 +1005,13 @@ _p("raid.spawn_after", False, SWITCH)
 #   왜: v32's one roam raider killed 516 enemy buildings by b+9 in 35 server games (experiments/2026-11-29-server-v31v32);
 #   argument 12 12.9 left a second raider as a hypothesis. 출처: docs/build-v33x-2026-11-29.md. 상태: switch (False).
 _p("raid.again", False, SWITCH)
+# raid.eco_keep — v35b: titanium a C1 raider's spike (spikes._raid_off) and a C2 pass spike (spikes._pass_spot) leave
+#   above spike + harvester (0 = v33x). 왜: the home economy builders pay a harvester or a conveyor from the same stock;
+#   with the v33x gate a raid spike is bought the round the stock reaches spike + harvester, so our lines wait. Local
+#   ledger (experiments/2026-11-29-v35b/ledger.py, v34d seat A, 12 games, r<300): raid spikes 2465 Ti (11% of all
+#   spending, +10% cost scale each while alive), 793 Ti of them destroyed within 40 rounds; enemy entities they killed
+#   713 Ti at base cost. 출처: 계산 (ledger_log.txt). 상태: switch (0).
+_p("raid.eco_keep", 0, SWITCH)
 # nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
 #   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
 #   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,

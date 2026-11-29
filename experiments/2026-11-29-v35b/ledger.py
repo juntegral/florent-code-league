@@ -4,7 +4,7 @@ Spending is rebuilt from the replay's place/remove events with the cost-scale ru
 builder/gunner/sentinel +20%, removed on destruction), plus builder attacks (2 Ti, doc:1016) and heals (1 Ti, R-HEAL-01).
 Spikes are split by place: home (Chebyshev <= 8 from our core), counter (touching a live enemy spike, not home),
 raid (nearer the enemy core), mid. Also: our Ti stock and collected at r100/200/300, connected Ti harvesters
-(graphfeat, the lever) at r150 us/them.
+(graphfeat, the lever) at r150 us/them; lost40 = Ti of our entities destroyed within 40 rounds of their placement.
   python3 -I experiments/2026-11-29-v35b/ledger.py REPLAY TEAM [R]"""
 import json, os, sys
 from collections import defaultdict
@@ -28,12 +28,20 @@ def ledger(path, T, R=300):
     E = "B" if T == "A" else "A"
     cores = {c["team"]: (c["x"], c["y"]) for c in [dict(team=D.team_name(c.get("team", 0)), x=D._pos(c.get("position"))[0], y=D._pos(c.get("position"))[1]) for c in D.read_replay(path).get("map", {}).get("cores", [])]} if hasattr(D, "read_replay") else {}
     alive = {}
+    lab_of = {}
+    born = {}
+    lost = defaultdict(int)
+    sc150 = None
     espk = {}
     pct = 0
     spend = defaultdict(int)
     n = defaultdict(int)
     for ev in d["events"]:
         r = ev[0]
+        if r >= 150 and sc150 is None:
+            sc150 = defaultdict(int)
+            for j, kd in alive.items():
+                sc150[lab_of[j].split(".")[0] if kd != "spike" else lab_of[j]] += SC[kd]
         if r >= R:
             break
         k = ev[1]
@@ -60,11 +68,15 @@ def ledger(path, T, R=300):
             n[lab] += 1
             pct += SC[kind]
             alive[i] = kind
+            lab_of[i] = lab
+            born[i] = (r, cost)
         elif k == "remove":
             i = ev[2]
             espk.pop(i, None)
             if i in alive:
                 pct -= SC[alive.pop(i)]
+                if r - born[i][0] < 40:
+                    lost[lab_of[i]] += born[i][1]
         elif k == "attack" and ev[3] == T:
             spend["attack"] += 2
             n["attack"] += 1
@@ -81,8 +93,8 @@ def ledger(path, T, R=300):
                 reach = G._reach_core(gr)
                 c150[tm] = sum(1 for p, kk in gr["nodes"].items() if kk == "harvester" and st.env(*p) == G.ORE_TI and p in reach)
             break
-    return {"spend": dict(spend), "n": dict(n), "total": sum(spend.values()), "ti": ti, "c150": [c150.get(T), c150.get(E)],
-            "scale_pct_end": pct, "result": d["result"]["winner"], "turns": d["result"].get("turns")}
+    return {"spend": dict(spend), "n": dict(n), "total": sum(spend.values()), "lost40": dict(lost), "ti": ti, "c150": [c150.get(T), c150.get(E)],
+            "scale_pct_end": pct, "scale150": dict(sc150 or {}), "result": d["result"]["winner"], "turns": d["result"].get("turns")}
 
 
 if __name__ == "__main__":

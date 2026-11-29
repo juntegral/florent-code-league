@@ -1176,6 +1176,26 @@ class Builder:
         pos = ct.get_position()
         return self.dist_core(pos.y * self.W + pos.x) <= dcfg["heal_radius"]
 
+    def heal_hold(self, ct, P):
+        """defense.heal_hold (v35b): no heal while my core keeps >= heal_hold HP, a rush target (an enemy sentinel or
+        gunner within rush_r2 of my core, defend.rush_targets) is known and the stock is below the rush answer's price
+        (spike + rush_heal_keep, defend.rush): the heals would spend each Ti as it comes (+4 HP for 1 Ti, R-HEAL-01) and
+        the price that kills the shooter is never reached (local v34d vs rusht tjorn: 453 Ti of heals, Ti 11-20 from
+        r90, the rush answer never paid)."""
+        dc = self.cfg["defense"]
+        hh = dc["heal_hold"]
+        if not hh or not dc["rush"]:
+            return False
+        if ct.get_global_resources() >= ct.get_spike_cost() + dc["rush_heal_keep"] + 1:
+            return False
+        try:
+            cid = ct.get_tile_building_id(P)
+            if cid is None or ct.get_hp(cid) < hh:
+                return False
+        except Exception:
+            return False
+        return bool(defend.rush_targets(self))
+
     def emergency(self, ct):
         """Core healing (da-4 step 2): while the core is under alarm and hurt, builders within heal_radius go to the
         tiles beside the core and heal it (4 HP for 1 Ti, docs/florent-docs.md "Heal")."""
@@ -1192,6 +1212,8 @@ class Builder:
             if v in fp and here_ok:
                 P = Position(v % W, v // W)
                 if ct.can_heal(P):
+                    if self.heal_hold(ct, P):
+                        return True     # defense.heal_hold (v35b): beside the core, the Ti saved for the rush answer
                     ct.heal(P)
                     self.did = True
                     return True
@@ -1217,6 +1239,8 @@ class Builder:
             if 0 <= x < self.W and 0 <= y < self.H:
                 P = Position(x, y)
                 if ct.can_heal(P):
+                    if self.heal_hold(ct, P):
+                        continue        # defense.heal_hold (v35b): the core's top-up waits for the rush answer's Ti
                     ct.heal(P)
                     self.did = True
                     return

@@ -361,7 +361,7 @@ def _raid_off(b, ct, r, rd):
         return True
     sc = ct.get_spike_cost()
     hv = ct.get_harvester_cost()
-    if ct.get_global_resources() < sc + hv:
+    if ct.get_global_resources() < sc + hv + b.cfg["raid"]["eco_keep"]:
         rd["pnow"] = "ti"
         return True             # standing on a stand tile (out of reach), not building: the harvester is not starved
     P = Position(t % W, t // W)
@@ -482,7 +482,7 @@ def _pass_spot(b, ct, need_salvo):
     if need_salvo:
         from dec_strike import salvo_need_ti
         salvo = int(salvo_need_ti(b.cfg, ct))
-    need = ct.get_spike_cost() + ct.get_harvester_cost() + salvo
+    need = ct.get_spike_cost() + ct.get_harvester_cost() + salvo + b.cfg["raid"]["eco_keep"]
     if ct.get_global_resources() < need:
         return None
     return best[2], need, salvo
