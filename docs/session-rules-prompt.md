@@ -71,7 +71,7 @@
 ## 5. 서버와 제출
 
 - 허가 수준은 3이다(`OPERATOR.md`). 그 파일은 읽기만 한다.
-- 판을 올리면 자동으로 활성이 된다. **곧바로 챔피언(지금 30, 2026-11-27 19:4x UTC부터)을 다시 활성으로 한다.** 보내기 스크립트 꼴은 `experiments/2026-11-26-arg11-send/send.sh`다.
+- 판을 올리면 자동으로 활성이 된다. **곧바로 챔피언(지금 31, 2026-11-29 09:4x UTC부터)을 다시 활성으로 한다.** 보내기 스크립트 꼴은 `experiments/2026-11-26-arg11-send/send.sh`다.
 - 활성 판은 `ops/state.json`의 expected_active에 적는다. 올린 판은 `ops/our_versions.json`에 한 줄을 더한다.
 - 판정 묶음은 PIN을 건 같은 다섯 상대(EMPEROR Tung, Pantheon, Torsko, Cookie SE, Erebus)에, 읽을 수 있는 맵 일곱(senja, oresund, fano, dovre, hallands, tjorn, heimaey)에서 둔다. 바탕 팔은 v20 holdn 창을 다시 쓴다(같은 PIN이 상대 제출판을 고정함).
 - **정찰 고리(`ops/scout_loop.sh`):** 20분마다 빈 티켓 자리를 모두 쓴다(사용자: "최대로 다 쓰는게 좋아"). 상대는 우리 순위 ±8 팀과 상위 10팀을 돌아가며 고르고, 판정 묶음이 돌면 비켜 준다. 컨테이너가 바뀌면 멈추므로 운영 주기 2a가 다시 띄운다.
