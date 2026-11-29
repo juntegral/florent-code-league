@@ -25,4 +25,13 @@ MAPCFG = {
     # pulse and raid only.
     "hallands": {"lam.gate": ("pulse", "raid")},
     "lofoten": {"lam.gate": ("pulse", "raid")},
+    # v61 race maps (docs/build-v61-race-2026-11-29.md): no enemy reaches us; play the best team's observed order for our
+    # seat (race.sched, race_sched_data.SCHEDS from experiments/2026-11-29-v61-race/). TF: varanger 64,430, oresund
+    # 25,330, inari 75,260 delivered in both seats; ours before 25,900 / 25,080 / 71,500.
+    "varanger": {"race.sched": "varanger"},
+    "oresund": {"race.sched": "oresund"},
+    "inari": {"race.sched": "inari"},
+    # gotland is contested (106 top games, 10 core kills): Clankers' order (46,910 / 45,950, pure harvester + conveyor),
+    # the whole team back to normal play at the first enemy seen or when the order is done.
+    "gotland": {"race.sched": "gotland", "race.sched_fallback": "end"},
 }
