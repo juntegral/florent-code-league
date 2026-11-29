@@ -1,62 +1,62 @@
 {
-  "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
-  "active": null,
-  "versions": {
-    "1": {
-      "bot": "bots/submit_v1",
-      "comms": "v1"
-    },
-    "2": {
-      "bot": "bots/v2",
-      "comms": "v2"
-    },
-    "3": {
-      "bot": "bots/v3",
-      "comms": "v3"
-    },
-    "5": {
-      "bot": "bots/v4d",
-      "comms": "v3"
-    },
-    "10": {
-      "bot": "bots/v11",
-      "comms": "v3"
-    },
-    "11": {
-      "bot": "bots/v12",
-      "comms": "v3",
-      "entry": "SHIP2",
-      "uploaded": "2026-11-22"
-    },
-    "12": {
-      "bot": "bots/v13",
-      "comms": "v3",
-      "entry": "SHIP3",
-      "uploaded": "2026-11-22"
-    }
+ "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
+ "active": null,
+ "versions": {
+  "1": {
+   "bot": "bots/submit_v1",
+   "comms": "v1"
   },
-  "13": "bots/v14",
-  "14": "bots/v14 (main.py = main_armC.py)",
-  "15": "bots/v15 SHIP3D+MARK (main_ship3d_mark.py)",
-  "16": "bots/v15 SHIP3D+line.hold (main_ship3d_hold.py)",
-  "17": "bots/v15 SHIP3D+chain.ring (main_ship3d_ring.py)",
-  "18": "bots/v15 SHIP3D+chain.path=risk (main_ship3d_risk.py)",
-  "19": "bots/v15 SHIP3D+MARK base, HEAD e24130f (arg9 base window)",
-  "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) — ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
-  "21": "bots/v15 SHIP3D+chain.ring fixed (main_ship3d_ring.py, 14772d1+)",
-  "22": "bots/v15 SHIP3D+strike.depart=fold installed-vs-installed (main_ship3d_fold.py)",
-  "23": "bots/v15 BASE20+chain.ring fixed (main_ship3d_ring20.py, HEAD 3d8719f code)",
-  "24": "bots/v15 BASE20+strike.depart=fold fixed (main_ship3d_fold20.py)",
-  "25": "bots/v15 BASE20+line.relay=True R3 (main_ship3d_relay20.py)",
-  "26": "bots/v15 BASE26+line.relay=act (P1) + claim.ghost=core (P5) PKG1 (main_pkg1.py, hash e10631aac0434cf3, HEAD 4a1bff0)",
-  "27": "bots/v15 BASE26 + claim.ghost=core (P5) + chain.ring=mine (M1) + claim.rekill=open (M2) PKG2 (main_pkg2.py, hash fb6bb7d646d37fc1, HEAD 645d4ed)",
-  "28": "bots/v15 BASE26 + raid.off (C1) + raid.pass (C2) + nav.launcher (C3) PKG3 (main_pkg3.py, hash 3cb0dfb6a75c2a8e, code 9c3b0b9)",
-  "29": "bots/v15 BASE26 + ring.cover=mine_any (K1) + line.relink=core (K2) PKG4 (main_pkg4.py, hash 643c39ad7441aeeb, code 4412e24)",
-  "30": "bots/v15 BASE26 + nav.launcher (C3) ACT30 (main_act30.py, hash f35987baff039162, code 2cbc09d); champion from 2026-11-27 19:4x UTC",
-  "31": "bots/v15 ACT30 + raid.off (C1) + ring.cover=mine_any (K1) + line.relink=core (K2) V31 (main_v31.py, hash 735a81f2b4abbaeb); champion from 2026-11-29 09:4x UTC",
-  "32": "bots/v15 V31 + line.live=stack + chain.path=risk V32B (main_v32b.py, hash 5c4a93c66edfcc42, code ea18a74 + entry); champion from 2026-11-29 12:xx UTC",
-  "33": "bots/v15 V32B + raid.pass (C2) + raid.order=ring + raid.again=300 V33X (main_v33x.py, hash ff17e7228ed0ba2a, code 7d605c5); champion from 2026-11-29 13:3x UTC",
-  "34": "bots/v15 V33X + unspike.on V34E (main_v34e.py, hash 0632cdf7b8f991ef, code 531177a); champion from 2026-11-29 13:4x UTC",
-  "35": "bots/v15 V34E + defense.rush + defense.sentinel_first V34D (main_v34d.py, hash 3049fb24e064121b, code d1eb6ea); champion from 2026-11-29 14:2x UTC",
-  "36": "bots/v15 V34D + late Ti push V35T (main_v35t.py, hash 094091b8ea69b3c3, code 41e3e2d); champion from 2026-11-29T14:11Z"
+  "2": {
+   "bot": "bots/v2",
+   "comms": "v2"
+  },
+  "3": {
+   "bot": "bots/v3",
+   "comms": "v3"
+  },
+  "5": {
+   "bot": "bots/v4d",
+   "comms": "v3"
+  },
+  "10": {
+   "bot": "bots/v11",
+   "comms": "v3"
+  },
+  "11": {
+   "bot": "bots/v12",
+   "comms": "v3",
+   "entry": "SHIP2",
+   "uploaded": "2026-11-22"
+  },
+  "12": {
+   "bot": "bots/v13",
+   "comms": "v3",
+   "entry": "SHIP3",
+   "uploaded": "2026-11-22"
+  }
+ },
+ "13": "bots/v14",
+ "14": "bots/v14 (main.py = main_armC.py)",
+ "15": "bots/v15 SHIP3D+MARK (main_ship3d_mark.py)",
+ "16": "bots/v15 SHIP3D+line.hold (main_ship3d_hold.py)",
+ "17": "bots/v15 SHIP3D+chain.ring (main_ship3d_ring.py)",
+ "18": "bots/v15 SHIP3D+chain.path=risk (main_ship3d_risk.py)",
+ "19": "bots/v15 SHIP3D+MARK base, HEAD e24130f (arg9 base window)",
+ "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) — ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
+ "21": "bots/v15 SHIP3D+chain.ring fixed (main_ship3d_ring.py, 14772d1+)",
+ "22": "bots/v15 SHIP3D+strike.depart=fold installed-vs-installed (main_ship3d_fold.py)",
+ "23": "bots/v15 BASE20+chain.ring fixed (main_ship3d_ring20.py, HEAD 3d8719f code)",
+ "24": "bots/v15 BASE20+strike.depart=fold fixed (main_ship3d_fold20.py)",
+ "25": "bots/v15 BASE20+line.relay=True R3 (main_ship3d_relay20.py)",
+ "26": "bots/v15 BASE26+line.relay=act (P1) + claim.ghost=core (P5) PKG1 (main_pkg1.py, hash e10631aac0434cf3, HEAD 4a1bff0)",
+ "27": "bots/v15 BASE26 + claim.ghost=core (P5) + chain.ring=mine (M1) + claim.rekill=open (M2) PKG2 (main_pkg2.py, hash fb6bb7d646d37fc1, HEAD 645d4ed)",
+ "28": "bots/v15 BASE26 + raid.off (C1) + raid.pass (C2) + nav.launcher (C3) PKG3 (main_pkg3.py, hash 3cb0dfb6a75c2a8e, code 9c3b0b9)",
+ "29": "bots/v15 BASE26 + ring.cover=mine_any (K1) + line.relink=core (K2) PKG4 (main_pkg4.py, hash 643c39ad7441aeeb, code 4412e24)",
+ "30": "bots/v15 BASE26 + nav.launcher (C3) ACT30 (main_act30.py, hash f35987baff039162, code 2cbc09d); champion from 2026-11-27 19:4x UTC",
+ "31": "bots/v15 ACT30 + raid.off (C1) + ring.cover=mine_any (K1) + line.relink=core (K2) V31 (main_v31.py, hash 735a81f2b4abbaeb); champion from 2026-11-29 09:4x UTC",
+ "32": "bots/v15 V31 + line.live=stack + chain.path=risk V32B (main_v32b.py, hash 5c4a93c66edfcc42, code ea18a74 + entry); champion from 2026-11-29 12:xx UTC",
+ "33": "bots/v15 V32B + raid.pass (C2) + raid.order=ring + raid.again=300 V33X (main_v33x.py, hash ff17e7228ed0ba2a, code 7d605c5); champion from 2026-11-29 13:3x UTC",
+ "34": "bots/v15 V33X + unspike.on V34E (main_v34e.py, hash 0632cdf7b8f991ef, code 531177a); champion from 2026-11-29 13:4x UTC",
+ "35": "bots/v15 V34E + defense.rush + defense.sentinel_first V34D (main_v34d.py, hash 3049fb24e064121b, code d1eb6ea); champion from 2026-11-29 14:2x UTC",
+ "36": "bots/v15 V34D + late Ti push V35T (main_v35t.py, hash 094091b8ea69b3c3, code 41e3e2d); champion from 2026-11-29T14:11Z"
 }
