@@ -67,6 +67,9 @@ class Builder:
         self.eload_b = [0] * 8
         self.eidx = None
         self.eco = False
+        # defense.rush (v34d): the rush answer's promise slot (None, or {t, since, last}); defend.rush opens it, Builder.commit_step
+        # closes it (defend.rush_commit); while open, defend takes the turn ahead of line.hold
+        self.rush = None
         self.idle_n = 0
         self.loads = None
         self.loads_r = -1
@@ -1565,13 +1568,15 @@ class Builder:
         self.branch_now = "squad"
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
+        elif not in_squad and self.rush is not None and self._br("defend") and defend.defend(self, ct, r):
+            st = br = "defend"   # defense.rush (v34d): the open promise slot of the rush answer goes ahead of line.hold
         elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
                 self._br("hold") and dec_line.builder_respond(self, ct, r):
             st = br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
                         # of mine, so the hold goes before defend (it took the holder's turns in
                         # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
                         # still comes first (emergency_due)
-        elif not in_squad and self._br("defend") and defend.defend(self, ct, r):
+        elif not in_squad and self.rush is None and self._br("defend") and defend.defend(self, ct, r):
             st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
         elif self._br("emergency") and self.emergency(ct):
             st = br = "emergency"
@@ -1698,6 +1703,8 @@ class Builder:
             self.r3_evq = []
         if self.raid_off_on:
             spikes.raid_commit(self, ct, r, st)     # raid.off (C1-5): the raider's slot opens, pauses and closes here only
+        if self.rush is not None:
+            defend.rush_commit(self, ct, r, st)     # defense.rush (v34d): the promise slot's end conditions
         if self.pass_on:
             spikes.pass_commit(self, ct, r, st)     # raid.pass (C2-3): the skip / enter / none counting lines
         if self.lp.kon and self.logon:

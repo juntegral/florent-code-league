@@ -45,7 +45,8 @@ CFG_LAYOUT = (
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
                 "reburst_shots", "depart")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
-                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first")),
+                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
+                 "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -172,6 +173,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("chain.plan", "ring"): (201, 80, 77),
     ("chain.plan", "risk"): (201, 120, 77),
     ("turret.answer", "offline"): (209, 40, 77),
+    ("defense.rush", "spike"): (219, 40, 77),
+    ("defense.rush", "attack"): (219, 80, 77),
+    ("defense.rush", "open"): (219, 120, 77),
+    ("defense.rush", "sentinel"): (219, 160, 77),
     ("line", "relay"): (210, 40, 77),
     ("line", "relay_hold"): (210, 80, 77),
     ("raid.off", "name"): (211, 40, 77),
@@ -840,6 +845,41 @@ _g("defend")
 #   R-TUR-01, against +4 a heal per builder, R-HEAL-01). 출처: docs/hypotheses-2026-11-25.md A4, C5 (top-6 table rank
 #   4); cards I6 H1, I7 H2, I4 H5 (1단계 가설). 상태: switch (off in the base; entries.SENTINEL; its entry file main_ship3d_sentinel.py was removed 2026-11-26).
 _p("defense.sentinel_first", False, SWITCH)
+# defense.rush — the anti-sentinel-rush answer (v34d, docs/build-v34d-2026-11-29.md): an enemy sentinel or gunner within
+#   rush_r2 of my core is answered first by a counter-sentinel on its line (with rush_ammo in stock; the home sentinel
+#   fires at once, defend.home_fire) or spikes beside it (rush_spikes of them), whichever the walk plus the kill time
+#   makes sooner, each on a tile off every known enemy firing line and spike reach, then by home builders attacking it from
+#   an orthogonal neighbour while titanium keeps a spike's price + rush_keep; the eco gate (b.eco) does not stop it, and
+#   a builder that started the answer keeps it (promise slot Builder.rush, opened and closed in commit_step) ahead of
+#   line.hold until the target is gone or rush_idle rounds pass without a step of it; while my core sees such a turret
+#   within rush_r2, its builder spawn keeps a sentinel's price in the stock (defend.core_reserve).
+#   왜: a spike strikes every enemy building on its 8 neighbours for 12 every 4 rounds with no ammo (R-SPK-01, R-SPK-03,
+#   doc:1708), so two spikes kill a 40-HP sentinel (doc:1706) in 2 strikes (first strike the round after the build,
+#   R-SPK-05), for 2 x 20 Ti; a sentinel hits only the tile it aims at, on its fixed line (R-SEN-01, R-TUR-02), so a spike
+#   off that line is not shot by it; a gunner needs ammo (4 a shot, doc:1070; we often have none) and has 25 HP; a builder
+#   hit is 2 dmg for 2 Ti (doc:1016, R-ATK-02). v32 server losses: 13 of 33 by sentinels 2-5 tiles from the core
+#   (experiments/2026-11-29-v32-losses/README.md M1). 상태: switch (V34D).
+_p("defense.rush", False, SWITCH)
+# defense.rush_r2 — squared radius round my core (its corner tile) within which an enemy sentinel/gunner is a rush target.
+#   왜: a sentinel reaches 5 straight / 4 diagonal (R-TUR-02): from the far core tile, diagonal 4 is r2 50 from the corner,
+#   so 64 holds every sentinel that can reach the core and a tile more. 출처: R-TUR-02 (계산). 상태: undecided.
+_p("defense.rush_r2", 64, UNDECIDED)
+# defense.rush_spikes — my spikes beside a rush target before it counts as answered.
+#   왜: 40 HP / 12 a strike: 4 strikes for one spike (13 rounds), 2 strikes for two (5 rounds); a third adds no strike
+#   saved. 출처: doc:1706, doc:1708 (계산). 상태: undecided.
+_p("defense.rush_spikes", 2, UNDECIDED)
+# defense.rush_keep — titanium above a spike's price below which a builder does not attack a rush target (the spike first).
+#   왜: the spike does 12 / 4 rounds for one payment, the attack 2 for 2 Ti each turn: the stock goes to the spike first.
+#   출처: doc:1016, doc:1708 (계산). 상태: undecided.
+_p("defense.rush_keep", 10, UNDECIDED)
+# defense.rush_idle — rounds without a turn of the answer after which the promise slot closes.
+#   왜: a slot no turn feeds must not hold the builder from line.hold. 출처: none (bookkeeping). 상태: undecided.
+_p("defense.rush_idle", 6, UNDECIDED)
+# defense.rush_ammo — ammo in stock before the rush answer builds a counter-sentinel (on the target's line, walls do not
+#   stop it: R-SEN-03), and the home sentinel fires at once (defend.home_fire, not the salvo's hold).
+#   왜: 3 shots of 10 kill a 40-HP sentinel (doc:1070, doc:1706); 40 leaves one shot to spare. 출처: same (계산).
+#   상태: undecided.
+_p("defense.rush_ammo", 40, UNDECIDED)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)

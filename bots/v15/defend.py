@@ -23,6 +23,7 @@ an event "defx <why> (x,y)" naming the target it was about):
   built    a gunner or spike was built"""
 from fcode import EntityType, Position
 
+import comms
 import world_threat
 from mapmem import K_CONV, K_CORE, K_HARV
 from nav import walk_bfs
@@ -259,9 +260,17 @@ def defend(b, ct, r):
     """Returns True when the turn was used."""
     dc = b.cfg["defense"]
     mode = dc["anti_turret"]
-    if mode == "none" or b.eco:
+    if mode == "none" or (b.eco and not dc["rush"]):
         return False
     mem = b.mem
+    if dc["rush"] and mem.eturrets:
+        c = b.core_xy()
+        p0 = ct.get_position()
+        if b.rush is not None or c is None or b.dist_core(p0.y * b.W + p0.x) <= dc["heal_radius"] + 6:
+            if rush(b, ct, r):
+                return True
+        if b.eco:
+            return False
     if not mem.eturrets:
         _why(b, "unknown", None)       # this builder knows no enemy turret (diagnosis 1: "did not see it")
         return False
@@ -377,3 +386,308 @@ def defend(b, ct, r):
         else:
             _why(b, "cannot", t)
     return True
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# defense.rush (v34d, docs/build-v34d-2026-11-29.md): the anti-sentinel-rush answer, ahead of the base's gunner/spike pick
+# ---------------------------------------------------------------------------------------------------------------------
+def rush_targets(b):
+    """Enemy sentinels and gunners within defense.rush_r2 of my core (corner tile), nearest to the core first."""
+    c = b.core_xy()
+    if c is None:
+        return []
+    W = b.W
+    r2 = b.cfg["defense"]["rush_r2"]
+    out = []
+    for t, (et, dr) in b.mem.eturrets.items():
+        if et != EntityType.SENTINEL and et != EntityType.GUNNER:
+            continue
+        d2 = (t % W - c[0]) ** 2 + (t // W - c[1]) ** 2
+        if d2 <= r2:
+            out.append((d2, t, et, dr))
+    out.sort()
+    return [(t, et, dr) for d2, t, et, dr in out]
+
+
+def _my_spikes_beside(mem, t):
+    W = mem.W
+    tx = t % W
+    ty = t // W
+    n = 0
+    for g, et in mem.myturrets.items():
+        if et == EntityType.SPIKE and abs(tx - g % W) <= 1 and abs(ty - g // W) <= 1 and g != t:
+            n += 1
+    return n
+
+
+def _my_sentinel_on(mem, t):
+    """One of my sentinels stands on a line through t within its reach (its facing is not kept: the rush answer builds
+    home sentinels facing their target, and the squad's stand by the enemy core)."""
+    W = mem.W
+    tx = t % W
+    ty = t // W
+    for g, et in mem.myturrets.items():
+        if et != EntityType.SENTINEL:
+            continue
+        dx = tx - g % W
+        dy = ty - g // W
+        if (dx == 0 or dy == 0 or abs(dx) == abs(dy)) and 0 < max(abs(dx), abs(dy)) <= (5 if dx == 0 or dy == 0 else 4):
+            return True
+    return False
+
+
+def home_fire(cfg, ct):
+    """turret.sentinel_turn: with defense.rush, a sentinel of mine within rush_r2 + 16 of my core (S_HEAD) does not hold
+    fire for the squad's salvo (strike.hold_fire): it is a rush answer."""
+    dc = cfg["defense"]
+    if not dc["rush"]:
+        return False
+    h = comms.unpack_head(ct.read_store(comms.S_HEAD))
+    if not h[2]:
+        return False
+    p = ct.get_position()
+    return (p.x - h[0]) ** 2 + (p.y - h[1]) ** 2 <= dc["rush_r2"] + 16
+
+
+def core_reserve(cfg, cu, ct):
+    """core_unit.spawn: with defense.rush, while my core sees an enemy sentinel or gunner within rush_r2 (its S_ENEMY
+    threat fields, CoreUnit.sense), a new builder must leave a counter-sentinel's price in the stock (the answer first)."""
+    dc = cfg["defense"]
+    if not dc["rush"] or not cu.tvalid or cu.tkind != 1:
+        return 0
+    if (cu.tx - cu.cx) ** 2 + (cu.ty - cu.cy) ** 2 > dc["rush_r2"]:
+        return 0
+    return ct.get_sentinel_cost()
+
+
+def _facing_tile(b, t, dr):
+    """The tile in front of turret t: by its known facing, else the step from t toward my core (a rush sentinel is
+    built to face the core: its likely line)."""
+    W = b.W
+    if dr is not None:
+        for dx, dy, d in D8:
+            if d == dr:
+                return (t // W + dy) * W + t % W + dx
+    c = b.core_xy()
+    if c is None:
+        return None
+    tx = t % W
+    ty = t // W
+    cx = min(max(tx, c[0]), c[0] + 1)
+    cy = min(max(ty, c[1]), c[1] + 1)
+    sx = (cx > tx) - (cx < tx)
+    sy = (cy > ty) - (cy < ty)
+    return (ty + sy) * W + tx + sx
+
+
+def _stand(b, g, bad):
+    mem = b.mem
+    return list(b.narrow(set(v for v, dd in mem.nbrs(g) if b.standable(v) and v not in mem.mines
+                             and v not in mem.lau_adj and not world_threat.has(bad, v))))
+
+
+def _rush_open(b, ct, r, t, kind):
+    if b.rush is None:
+        b.rush = {"t": t, "since": r, "last": r}
+        dl(b.cfg, ct, "defense.rush", "open", "open", (t % b.W, t // b.W), b)
+    else:
+        b.rush["t"] = t
+        b.rush["last"] = r
+    b.stats["rush_" + kind] = b.stats.get("rush_" + kind, 0) + 1
+
+
+def rush(b, ct, r):
+    """The rush answer of this turn. Returns True (turn used), or None (no rush target, or nothing this builder can do:
+    the base's defend goes on)."""
+    rt = rush_targets(b)
+    mem = b.mem
+    if rt:
+        # a target known only from a report (no building record, so sensing never clears it: mapmem.sense) on a tile I
+        # see now with no building: gone
+        gone = []
+        for t, et, dr in rt:
+            if mem.bid[t] == 0:
+                try:
+                    if ct.is_in_vision(Position(t % b.W, t // b.W)):
+                        gone.append(t)
+                except Exception:
+                    pass
+        if gone:
+            for t in gone:
+                mem.eturrets.pop(t, None)
+                b.core_seen.pop(t, None)
+            mem.danger_dirty = True
+            mem.tver += 1
+            rt = [z for z in rt if z[0] not in gone]
+    if b.logon:
+        b.ev("rush chk rt=%s ti=%d" % ([(t % b.W, t // b.W) for t, et, dr in rt], ct.get_global_resources()))
+    if not rt:
+        return None
+    dc = b.cfg["defense"]
+    W = b.W
+    H = b.H
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    ti = ct.get_global_resources()
+    sc = ct.get_spike_cost()
+    thm = world_threat.threat(mem, ct)
+    bad = thm.spike_reach | thm.line_reach
+    face = set()
+    for t, et, dr in rt:
+        f = _facing_tile(b, t, dr)
+        if f is not None:
+            face.add(f)
+    need = [t for t, et, dr in rt if _my_spikes_beside(mem, t) < dc["rush_spikes"]]
+    cands = []                  # (spike tile, number of need targets it touches)
+    if need and ti >= sc:
+        rset = set(t for t, et, dr in rt)
+        seen = set()
+        for t in need:
+            tx = t % W
+            ty = t // W
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    gx = tx + dx
+                    gy = ty + dy
+                    if not (dx or dy) or not (0 <= gx < W and 0 <= gy < H):
+                        continue
+                    g = gy * W + gx
+                    if g in seen:
+                        continue
+                    seen.add(g)
+                    if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or g in face or \
+                            world_threat.has(bad, g):
+                        continue
+                    k = sum(1 for u in need if abs(u % W - gx) <= 1 and abs(u // W - gy) <= 1)
+                    k2 = sum(1 for u in rset if abs(u % W - gx) <= 1 and abs(u // W - gy) <= 1)
+                    cands.append((g, k * 10 + k2))
+    # counter-sentinel spots: a sentinel's line is not stopped by walls or buildings (R-SEN-03) and reaches 5 straight /
+    # 4 diagonal (R-TUR-02), so it hits a rush sentinel a wall keeps my builders from; 18 a shot (doc:1706): 3 shots
+    # for 40 HP, 30 ammo; only with the ammo in stock (doc:1070) and the titanium for it
+    scands = []                 # (sentinel tile, facing, target)
+    nsen = [t for t, et, dr in rt if not _my_sentinel_on(mem, t)]
+    if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost():
+        fdir = dict((t, _facing_tile(b, t, dr)) for t, et, dr in rt)
+        for t in nsen:
+            tx = t % W
+            ty = t // W
+            f = fdir.get(t)
+            for dx, dy, d in D8:
+                if f is not None and f == (ty - dy) * W + tx - dx:
+                    continue            # the ray in front of the target: its own line (known, or toward my core)
+                reach = 5 if (dx == 0 or dy == 0) else 4
+                for k in range(1, reach + 1):
+                    gx = tx - k * dx
+                    gy = ty - k * dy
+                    if not (0 <= gx < W and 0 <= gy < H):
+                        break
+                    g = gy * W + gx
+                    if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or world_threat.has(bad, g):
+                        continue
+                    scands.append((g, d, t))
+    # 0) a counter-sentinel tile beside me: build now
+    for g, d, t in scands:
+        if any(v == here for v, dd in mem.nbrs(g)):
+            P = Position(g % W, g // W)
+            if ct.can_build_sentinel(P, d):
+                ct.build_sentinel(P, d)
+                mem.set_building(g, -1, 6, 1, 0)
+                mem.myturrets[g] = EntityType.SENTINEL
+                b.did = True
+                b.ev("rush sentinel at (%d,%d) on (%d,%d)" % (P.x, P.y, t % W, t // W))
+                dl(b.cfg, ct, "defense.rush", "sentinel", "sentinel", (P.x, P.y), b)
+                _rush_open(b, ct, r, t, "sentinel")
+                return True
+    # 1) a spike tile beside me: build now (the most targets touched first)
+    if cands:
+        best = None
+        for g, k in cands:
+            if any(v == here for v, dd in mem.nbrs(g)):
+                if best is None or k > best[1]:
+                    best = (g, k)
+        if best is not None:
+            P = Position(best[0] % W, best[0] // W)
+            if ct.can_build_spike(P):
+                ct.build_spike(P)
+                mem.set_building(best[0], -1, 6, 1, 0)
+                mem.myturrets[best[0]] = EntityType.SPIKE
+                b.did = True
+                b.ev("rush spike at (%d,%d)" % (P.x, P.y))
+                dl(b.cfg, ct, "defense.rush", "spike", "spike", (P.x, P.y), b)
+                _rush_open(b, ct, r, need[0], "spike")
+                return True
+    # 2) a rush target beside me (orthogonal): attack it while the stock keeps a spike's price
+    if ti >= sc + dc["rush_keep"] + 2:
+        for t, et, dr in rt:
+            if any(v == here for v, dd in mem.nbrs(t)):
+                P = Position(t % W, t // W)
+                if ct.can_fire(P):
+                    ct.fire(P)
+                    b.did = True
+                    b.ev("rush attack (%d,%d)" % (P.x, P.y))
+                    dl(b.cfg, ct, "defense.rush", "attack", "attack", (P.x, P.y), b)
+                    _rush_open(b, ct, r, t, "attack")
+                    return True
+    # 3) walk: to a stand tile of the best spike tile, else beside a target to attack it
+    goals = {}
+    if cands or scands:
+        # the spike tile with the shortest walk plus the time its strikes take (a tile touching one more target
+        # counting as 4 steps nearer), or the counter-sentinel tile with the shortest walk plus its shots' time: a lone
+        # spike kills in 4 strikes, 13 rounds (R-SPK-01, R-SPK-05), a sentinel in 3 shots, 5 rounds (reload 2, doc:1706)
+        dist = walk_dist(b, pos, 400)
+        best = None
+        for g, k in cands:
+            st = [v for v in _stand(b, g, bad) if v in dist]
+            if not st:
+                continue
+            c = min(dist[v] for v in st) - 4 * (k // 10) + 13
+            if best is None or c < best[0]:
+                best = (c, g, st)
+        for g, d, t in scands:
+            st = [v for v in _stand(b, g, bad) if v in dist]
+            if not st:
+                continue
+            c = min(dist[v] for v in st) + 5
+            if best is None or c < best[0]:
+                best = (c, g, st)
+        if best is not None:
+            for v in best[2]:
+                goals[v] = ("s", best[1])
+    if not goals and ti >= sc + dc["rush_keep"] + 2:
+        for t, et, dr in rt:
+            for v in _stand(b, t, bad):
+                goals.setdefault(v, ("a", t))
+    if not goals:
+        return None
+    key = ("rush", min(goals))
+    res = b.go(ct, set(goals), key)
+    if b.logon:
+        b.ev("rush go res=%s goals=%d cands=%d need=%d" % (res, len(goals), len(cands), len(need)))
+    if res == "nopath":
+        _why(b, "rush_nopath", rt[0][0])
+        return None
+    if res == "here":
+        # at the stand tile but the build/attack was refused this turn (cooldown, can_* False): wait a little, then let
+        # the base go on
+        b.rush_here = getattr(b, "rush_here", 0) + 1
+        if b.rush_here > 3:
+            b.rush_here = 0
+            return None
+        return True
+    b.rush_here = 0
+    _rush_open(b, ct, r, rt[0][0], "go")
+    return True
+
+
+def rush_commit(b, ct, r, st):
+    """Builder.commit_step: the promise slot closes when its target is gone or no turn fed it for rush_idle rounds."""
+    s = b.rush
+    if s is None:
+        return
+    t = s["t"]
+    if t not in b.mem.eturrets or not rush_targets(b):
+        b.rush = None
+        b.ev("rush close gone")
+    elif r - s["last"] > b.cfg["defense"]["rush_idle"]:
+        b.rush = None
+        b.ev("rush close idle")

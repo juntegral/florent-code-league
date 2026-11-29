@@ -9,6 +9,7 @@ import eco_sched
 import eco_script
 import dec_line
 import dec_strike
+import defend
 import world_home
 from run_dlog import dl, p3
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
@@ -775,7 +776,7 @@ class CoreUnit:
                 return False
             if r - self.last_spawn < bc["spawn_gap"]:
                 return False
-            if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
+            if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct):
                 return False
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:

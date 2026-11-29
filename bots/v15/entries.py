@@ -88,6 +88,8 @@ V33R = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30, "claim.far_ga
 V33S = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30})                          # V33R without claim.far_gate (hallands)
 V33T = dict(V32B, **{"line.relink_fix": True})                                            # relink fix alone
 V33X = dict(V32B, **{"raid.pass": True, "raid.again": 300, "raid.order": "ring"})          # v33x: v32b + C2 spike-on-the-way + re-named roam raiders until r300 + ring-first targets (docs/build-v33x-2026-11-29.md)
+V34D = dict(V33X, **{"defense.rush": True, "defense.sentinel_first": True})                  # v34d: v33x + the anti-sentinel-rush answer (spikes beside, builder attacks, promise slot) + sentinel_first (docs/build-v34d-2026-11-29.md)
+RUSHT = dict(V33X, **{"strike.depart_volt": 10, "strike.fire_volt": 25, "strike.fire_ti": 140, "strike.arrive_wait": 30})  # local test opponent only: v33x whose sentinel squad leaves and places early (a rusher); never an upload
 V34E = dict(V33X, **{"unspike.on": True})                                                # v34e: v33x + spike.unspike (my spike + heal beside a blocking enemy spike; c3.narrow alone was worse locally) (docs/build-v34e-2026-11-29.md)
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
 # (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)

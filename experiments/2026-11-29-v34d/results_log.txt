@@ -1,0 +1,46 @@
+$ S=<S> bash experiments/2026-11-29-v34d/all.sh; python3 -I experiments/2026-11-29-v34d/summ.py <S>   (tested snapshot of bots/v15 with spawn reserve; v34d hash 50e7de3bcf88771c, v33x = HEAD e90ece7 folder ff17e7228ed0ba2a; seed 1, --tle 10)
+v34d_dovre_A_s1              L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+v34d_dovre_B_s1              W 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+v34d_fano_A_s1               L  224 core_destroyed     DLrush={'attack': 2, 'sentinel': 1, 'open': 2} enemy_turrets_placed=8
+v34d_fano_B_s1               W  297 core_destroyed     DLrush={'sentinel': 3, 'open': 15, 'spike': 4, 'attack': 5} enemy_turrets_placed=8
+v34d_hallands_A_s1           L  480 core_destroyed     DLrush={'open': 2} enemy_turrets_placed=4
+v34d_hallands_B_s1           W  480 core_destroyed     DLrush={} enemy_turrets_placed=0
+v34d_heimaey_A_s1            L  238 core_destroyed     DLrush={'open': 3, 'spike': 1} enemy_turrets_placed=6
+v34d_heimaey_B_s1            W  241 core_destroyed     DLrush={} enemy_turrets_placed=5
+v34d_senja_A_s1              W  179 core_destroyed     DLrush={'open': 7, 'sentinel': 4} enemy_turrets_placed=8
+v34d_senja_B_s1              W  157 core_destroyed     DLrush={} enemy_turrets_placed=1
+v34d_tjorn_A_s1              L  258 core_destroyed     DLrush={'open': 1, 'spike': 1} enemy_turrets_placed=6
+v34d_tjorn_B_s1              W  258 core_destroyed     DLrush={} enemy_turrets_placed=0
+v34dlog_dovre_A_s1           L 1000 titanium_collected err=0 max_us=1217 over10=0 tmo_lines=0 rush={}
+v34dlog_dovre_B_s1           W 1000 titanium_collected err=0 max_us=1148 over10=0 tmo_lines=0 rush={}
+v34dlog_fano_A_s1            L  224 core_destroyed     err=0 max_us=717 over10=0 tmo_lines=0 rush={'attack': 2, 'sentinel': 1}
+v34dlog_fano_B_s1            W  297 core_destroyed     err=0 max_us=769 over10=0 tmo_lines=0 rush={'sentinel': 3, 'spike': 4, 'attack': 5}
+v34dlog_hallands_A_s1        L  480 core_destroyed     err=0 max_us=1058 over10=0 tmo_lines=0 rush={}
+v34dlog_hallands_B_s1        W  480 core_destroyed     err=0 max_us=1643 over10=0 tmo_lines=0 rush={}
+v34dlog_heimaey_A_s1         L  238 core_destroyed     err=0 max_us=735 over10=0 tmo_lines=0 rush={'spike': 1}
+v34dlog_heimaey_B_s1         W  241 core_destroyed     err=0 max_us=872 over10=0 tmo_lines=0 rush={}
+v34dlog_senja_A_s1           W  179 core_destroyed     err=0 max_us=732 over10=0 tmo_lines=0 rush={'sentinel': 4}
+v34dlog_senja_B_s1           W  157 core_destroyed     err=0 max_us=829 over10=0 tmo_lines=0 rush={}
+v34dlog_tjorn_A_s1           L  258 core_destroyed     err=0 max_us=882 over10=0 tmo_lines=0 rush={'spike': 1}
+v34dlog_tjorn_B_s1           W  258 core_destroyed     err=0 max_us=817 over10=0 tmo_lines=0 rush={}
+rusht:v33x_dovre             L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+rusht:v33x_fano              L  211 core_destroyed     DLrush={} enemy_turrets_placed=9
+rusht:v33x_hallands          L  403 core_destroyed     DLrush={} enemy_turrets_placed=4
+rusht:v33x_heimaey           L   86 core_destroyed     DLrush={} enemy_turrets_placed=3
+rusht:v33x_senja             L  137 core_destroyed     DLrush={} enemy_turrets_placed=5
+rusht:v33x_tjorn             L  316 core_destroyed     DLrush={} enemy_turrets_placed=8
+rusht:v34d_dovre             L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+rusht:v34d_fano              L  193 core_destroyed     DLrush={'attack': 2, 'sentinel': 1, 'open': 6} enemy_turrets_placed=8
+rusht:v34d_hallands          L  403 core_destroyed     DLrush={} enemy_turrets_placed=4
+rusht:v34d_heimaey           L   85 core_destroyed     DLrush={'open': 4, 'spike': 1} enemy_turrets_placed=3
+rusht:v34d_senja             L  337 core_destroyed     DLrush={'open': 5, 'sentinel': 4, 'attack': 1, 'spike': 2} enemy_turrets_placed=12
+rusht:v34d_tjorn             L  190 core_destroyed     DLrush={'open': 12, 'spike': 4, 'attack': 2} enemy_turrets_placed=8
+
+$ v33x vs v33x mirror, seed 1 (winner turns condition)
+senja B 157 core_destroyed
+fano B 243 core_destroyed
+dovre B 1000 titanium_collected
+hallands B 480 core_destroyed
+tjorn B 258 core_destroyed
+heimaey B 241 core_destroyed
+EXIT 0

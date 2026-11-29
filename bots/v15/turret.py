@@ -9,6 +9,7 @@ from fcode import EntityType, Position
 import answer
 import comms
 import dec_strike
+import defend
 from run_dlog import dl
 
 from params import PRIO  # noqa: E402 (params.py world_rules)
@@ -151,8 +152,8 @@ def hold_ok(ct, st, t, et, cfg=None):
 
 def sentinel_turn(ct, st, cfg):
     sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
-    if dec_strike.holds_fire(cfg) and not sq["fire"]:
-        return
+    if dec_strike.holds_fire(cfg) and not sq["fire"] and not defend.home_fire(cfg, ct):
+        return                  # (defense.rush: a home sentinel answers the rush, it does not wait for the salvo)
     if ct.get_global_ammo() < 10:
         return
     me = ct.get_team()
