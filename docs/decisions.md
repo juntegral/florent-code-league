@@ -1702,3 +1702,8 @@
 ## 2026-11-29 20:5x UTC — v48(= V60 + 정석 이어받기: hallands, aland, andoya) 활성
 
 - 다섯 지도 시험(메인 세션 셸, 지도마다 새 판 대 기준 V60·러시 봇·끊기 봇 8판): aland 6/8(평균 Ti 5,414 대 기준끼리 3,552), andoya 6/8(18,479 대 17,465) → 넣음. sognefjord 5/8(Ti 같음), lofoten 4/8(Ti 낮음), samso 2/8(Ti 낮음) → 뺌. 러시 봇 대 시드 2: aland·andoya 이김. 예외 0.
+
+## 2026-11-29 21:2x UTC — 가까운 지도: fano A·senja B 지뢰만, 그리고 V60 자체의 턴 초과 발견
+
+- `docs/build-v64-close-maps-2026-11-29.md`(482951e): TF가 코어를 깬 판마다 첫 코어 피해는 지도·자리별로 같은 칸의 센티넬 하나(tjorn r9, senja B r26, heimaey r41–52). O(1)은 칸이 바뀜. 대리 상대 TFX(V60 + TF 칸으로 걷는 빌더 둘). MAPCFG `choke.mines`: fano 자리 A, senja 자리 B만 남김(TF 센티넬 fano A r9 → r45, senja B r150까지 없음; 상대별 두 판씩이라 근거 약함). heimaey·samso·fano B는 손해로 뺌, tjorn·senja A는 칸이 벽 뒤라 제때 못 깜.
+- 같은 시험에서 7판에 턴 초과 한 번씩, 그중 3판은 바뀌지 않은 V60 → 원인 찾기 짓기를 띄움(v65). 지뢰 변경은 그 결과와 함께 올린다.
