@@ -22,9 +22,30 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
 import decode  # noqa: E402
 import graphfeat as G  # noqa: E402
 
-CHECK = (50, 100, 150, 200, 300, 400)
+CHECK = (50, 100, 150, 200, 300, 400, 600, 800)
+SERIES = tuple(range(10, 401, 10))
 BELTS = ("conveyor", "splitter")
 TUR = ("gunner", "sentinel", "launcher")
+
+
+def CORE_ADJ(st, t, p):
+    ct = st.core_tiles(t)
+    return any((p[0] + dx, p[1] + dy) in ct for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
+
+def recover(series):
+    """drops of connected Ti harvesters in the 10-round series up to r400 and rounds until the previous level is back."""
+    drops, rec, peak = 0, [], 0
+    i = 0
+    while i < len(series):
+        r, v = series[i]
+        if i and v < series[i - 1][1]:
+            drops += 1
+            lvl = series[i - 1][1]
+            j = next((j for j in range(i, len(series)) if series[j][1] >= lvl), None)
+            rec.append(series[j][0] - series[i - 1][0] if j is not None else None)
+        i += 1
+    return drops, rec
 
 
 def oth(t):
@@ -102,19 +123,41 @@ def analyze(path):
 
     # states at checkpoints
     flow = {}
-    want = {min(c, N - 1) for c in CHECK}
+    want = {min(c, N - 1) for c in CHECK + SERIES}
+    ser = {"A": [], "B": []}
+    prot = {}
     for st in G.iter_states(path):
         if st.r in want:
             for t in "AB":
                 ff, conn = G.flow_features(st, t)
+                ser[t].append((st.r, sum(1 for p in conn if st.env(*p) == G.ORE_TI)))
+                if st.r == min(200, N - 1):
+                    g0 = G.flow_graph(st, t)
+                    reach = G._reach_core(g0)
+                    dl = [p for p, k in g0["nodes"].items() if k in BELTS and p in reach]
+                    near = {}
+                    for p in dl:
+                        for dx in (-1, 0, 1):
+                            for dy in (-1, 0, 1):
+                                b = st.bld.get((p[0] + dx, p[1] + dy))
+                                if b is not None and b["team"] == t and b["kind"] in ("barrier", "spike", "gunner", "sentinel", "launcher"):
+                                    near[(b["x"], b["y"])] = b["kind"]
+                    entries = set()
+                    for ch in ff["chains"]:
+                        for e in ch["entries"]:
+                            entries.add(tuple(e))
+                    core_adj = sum(1 for p in conn if CORE_ADJ(st, t, p))
+                    prot[t] = {"deliv_belts": len(dl), "guards_near_deliv": dict(Counter(near.values())),
+                               "core_entries": len(entries), "core_adj_harv": core_adj}
                 ti = [p for p in conn if st.env(*p) == G.ORE_TI]
                 flow[(st.r, t)] = {"conn_ti": len(ti), "conn": ff["connected"], "harv": ff["harvesters"],
                                    "n_chains": ff["n_chains"], "deliv": ff["delivering_tiles"], "belts": ff["belts_total"],
                                    "max_chain_tiles": max(ff["tiles_per_chain"] or [0]),
-                                   "cut_tiles": len(ff["cuts"]), "top_cut_w": ff["cuts"][0]["weight"] if ff["cuts"] else 0,
-                                   "conn_tiles": [list(p) for p in conn]}
+                                   "cut_tiles": len(ff["cuts"]), "top_cut_w": ff["cuts"][0]["weight"] if ff["cuts"] else 0}
         if st.r >= max(want):
             break
+    for t in "AB":
+        ser[t] = sorted(set(ser[t]))
     out = {}
     for t in "AB":
         o = oth(t)
@@ -140,6 +183,18 @@ def analyze(path):
         m["v_harv_at"] = {k: alive(vh, k) for k in CHECK}
         m["ti_harv_built"] = len(tih)
         m["ti_harv_lost"] = sum(1 for l in tih if l["died"] is not None and l["died"] < N - 1)
+        e_harv_tiles = {}
+        for q in theirs:
+            if q["kind"] == "harvester":
+                e_harv_tiles.setdefault((q["x"], q["y"]), q["born"])
+        hs_all = [(l, side_s((l["x"], l["y"]), t)) for l in tih]
+        m["harv_zone"] = {"own": sum(1 for l, s_ in hs_all if s_ < -0.25), "mid": sum(1 for l, s_ in hs_all if -0.25 <= s_ <= 0.25),
+                          "enemy": sum(1 for l, s_ in hs_all if s_ > 0.25)}
+        m["harv_zone_rounds"] = {z: sum(((l["died"] if l["died"] is not None else N) - l["born"]) for l, s_ in hs_all
+                                        if (z == "own" and s_ < -0.25) or (z == "mid" and -0.25 <= s_ <= 0.25) or (z == "enemy" and s_ > 0.25))
+                                 for z in ("own", "mid", "enemy")}
+        m["first_nonown_harv_r"] = min([l["born"] for l, s_ in hs_all if s_ >= -0.25], default=None)
+        m["harv_retaken"] = sum(1 for l in tih if (l["x"], l["y"]) in e_harv_tiles and e_harv_tiles[(l["x"], l["y"])] < l["born"])
         m["harv_s_by200"] = sorted(round(side_s((l["x"], l["y"]), t), 2) for l in tih if l["born"] <= 200)
         m["harv_core_dist_by200"] = sorted(round(abs(l["x"] - cc[t][0]) + abs(l["y"] - cc[t][1]), 1) for l in tih if l["born"] <= 200)
         m["ti_coll_at"] = {k: g(k, "titanium_collected") for k in (50, 100, 150, 200, 300, 400, 600, 800)}
@@ -149,6 +204,11 @@ def analyze(path):
         m["first_volt_r"] = next((x["r"] for x in rd if x[t]["voltium_collected"] > 0), None)
         m["ammo_max"] = max(x[t]["ammo"] for x in rd)
         m["flow"] = {k: flow.get((min(k, N - 1), t)) for k in CHECK}
+        m["conn_ti_series"] = [v for r, v in ser[t] if r in SERIES]
+        dr, rc = recover([x for x in ser[t] if x[0] in SERIES])
+        m["conn_drops_400"] = dr
+        m["conn_recover"] = rc
+        m["prot200"] = prot.get(t)
         # buildings
         built = Counter(l["kind"] for l in mine)
         m["built"] = dict(built)

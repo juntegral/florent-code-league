@@ -34,11 +34,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-team", type=int, default=40)
     ap.add_argument("--max-replays", type=int, default=160)
+    ap.add_argument("--index-only", action="store_true", help="no network: index the cached infos and replays")
     a = ap.parse_args()
     os.makedirs(os.path.join(SCR, "info"), exist_ok=True)
     os.makedirs(os.path.join(SCR, "replays"), exist_ok=True)
     matches = {}
-    for tid in TOP7:
+    if a.index_only:
+        for fn in os.listdir(os.path.join(SCR, "info")):
+            m = json.load(open(os.path.join(SCR, "info", fn)))["match"]
+            matches[m["id"]] = m
+        a.max_replays = 0
+    for tid in ([] if a.index_only else TOP7):
         out = fc(["match", "list", "--team", tid, "--limit", str(a.per_team), "--json"])
         if not out:
             continue
