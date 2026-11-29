@@ -3,7 +3,7 @@
 # fetch: python3 -I fetch.py --per-team 40 --max-replays 160   (twice; read-only fcode)
 set -e
 cd "$(dirname "$0")"
-python3 -I extract.py > sides.jsonl 2> extract.err
+python3 -I extract.py > sides.jsonl
 python3 -I siege.py > siege.jsonl
 python3 -I killers.py > killers.jsonl
 python3 -I minecover.py > minecover.jsonl
