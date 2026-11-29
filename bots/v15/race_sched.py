@@ -3,8 +3,12 @@ our seat (race_sched_data.SCHEDS[map][our core position]), the core spawns and e
 self-destructs as the best team did, round by round. An action that cannot be made waits (the order may run late, never
 early); after STUCK rounds it is skipped. A race unit that sees an enemy unit (builder ENEMY_R2, core r^2 36) tells the
 team (S_CTRL = DROP) and every race unit then plays on as a normal unit (fallback); with race.sched_fallback "end" so does the whole
-team once the last order is done (the core sets DROP; a builder whose order is done waits for it or its death round). Marks (debug.mark): "race <map> core|b<k> r<round>" on the first turn, "race-drop ..." on a fallback."""
-from fcode import Direction, EntityType, Position
+team once the last order is done (the core sets DROP; a builder whose order is done waits for it or its death round). Marks (debug.mark): "race <map> core|b<k> r<round>" on the first turn, "race-drop ..." on a fallback.
+With race.adopt (v63, docs/build-v63-adopt-2026-11-29.md) the fallback adopts what the order made: the core takes the race
+builders as its workers (number = spawn index k, the ids it spawned), the builders take that number and report the ores of
+the harvesters they built (CoreUnit.adopt, Builder.adopt), and the chain plan ends a new line on the open tip of my own
+conveyor chain beside the ore (dec_claim.plan). Mark: "race-adopt ..."."""
+from fcode import Direction, EntityType, Environment, Position
 
 import comms
 from mapid_data import NAMES
@@ -57,6 +61,8 @@ class RaceCore:
         self.make_fallback = make_fallback
         self.fb = None
         self.next = 0
+        self.ids = []      # race.adopt: the ids of the builders spawned, in spawn order (index = k = worker number)
+        self.born = []
         self.end = max([a[2] if a[0] == "p" else a[1] for ops in seat["ops"].values() for a in ops[-1:]], default=0)
         self.mark = cfg["debug"]["mark"]
         pos = ct.get_position()
@@ -76,14 +82,15 @@ class RaceCore:
             _, x, y = sp[self.next]
             p = Position(x, y)
             if ct.can_spawn(p):
-                ct.spawn_builder(p)
+                self.ids.append(ct.spawn_builder(p))
+                self.born.append(r)
                 self.next += 1
         cap = self.cfg["race"]["sched_cap"]
         if cap and r > cap:
             ct.write_store(comms.S_CTRL, DROP)
             if self.mark:
                 print("race-drop %s core r%d cap" % (self.name, r))
-            self.fb = self.make_fallback(ct)
+            self.fb = self.make_fallback(ct, self.adopt_info())
             return
         if self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, 36)
                                                    or (self.cfg["race"]["sched_fallback"] == "end" and r > self.end
@@ -91,7 +98,12 @@ class RaceCore:
             if self.mark:
                 print("race-drop %s core r%d %s" % (self.name, r, "end" if r > self.end else "enemy"))
             ct.write_store(comms.S_CTRL, DROP)
-            self.fb = self.make_fallback(ct)
+            self.fb = self.make_fallback(ct, self.adopt_info())
+
+    def adopt_info(self):
+        if not self.cfg["race"]["adopt"]:
+            return None
+        return {"ids": list(self.ids), "born": list(self.born), "name": self.name}
 
 
 class RaceBuilder:
@@ -111,6 +123,7 @@ class RaceBuilder:
         self.death = seat["deaths"][best] if best is not None else None
         self.i = 0
         self.stuck = 0
+        self.built_h = []  # race.adopt: (x, y, kind 0 Ti / 1 Voltium) of the harvesters this builder built
         self.mark = cfg["debug"]["mark"]
         if self.mark:
             print("race %s b%s r%d" % (name, best, r))
@@ -120,7 +133,10 @@ class RaceBuilder:
     def drop(self, ct, why):
         if self.mark:
             print("race-drop %s b%s r%d %s i=%d/%d" % (self.name, self.k, ct.get_current_round(), why, self.i, len(self.ops)))
-        self.fb = self.make_fallback(ct)
+        adopt = None
+        if self.cfg["race"]["adopt"]:
+            adopt = {"k": self.k, "harv": list(self.built_h), "name": self.name}
+        self.fb = self.make_fallback(ct, adopt)
 
     def turn(self, ct):
         if self.fb is not None:
@@ -184,7 +200,15 @@ class RaceBuilder:
                 et = EntityType(a[2])
                 ex = Direction(a[5]) if a[5] else None
                 if ct.can_build(et, p, ex):
+                    kind = None
+                    if et == EntityType.HARVESTER:
+                        try:
+                            kind = 1 if ct.get_tile_env(p) == Environment.ORE_VOLTIUM else 0
+                        except Exception:
+                            kind = 0
                     ct.build(et, p, ex)
+                    if kind is not None:
+                        self.built_h.append((p.x, p.y, kind))
                     ok = acted = True
             if ok:
                 self.i += 1
@@ -210,6 +234,12 @@ def make_unit(ct, cfg, make_fallback):
         return RaceCore(ct, cfg, seat, name, make_fallback) if seat else None
     if et != EntityType.BUILDER_BOT:
         return None
+    if cfg["race"]["adopt"]:
+        # race.adopt: a builder the normal core spawned (it names the new id in S_NEWID; a race core never does) or one
+        # born after the cap is a normal builder, even on a race spawn tile (else it took a race index as its number)
+        cap = cfg["race"]["sched_cap"]
+        if ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32) or (cap and ct.get_current_round() > cap):
+            return None
     me = ct.get_team()
     for i in ct.get_nearby_buildings():
         if ct.get_entity_type(i) == EntityType.CORE and ct.get_team(i) == me:
@@ -217,3 +247,11 @@ def make_unit(ct, cfg, make_fallback):
             seat = seat_for(name, p.x, p.y)
             return RaceBuilder(ct, cfg, seat, name, make_fallback) if seat else None
     return None
+
+
+def adopt_cap(ct, cfg):
+    """race.adopt: how many race builders the fallback core takes as workers (CoreUnit.n_max, the same formula)."""
+    bc = cfg["bots"]
+    eco = ct.get_pit() is not None and not ct.pit_crossable()
+    n_open = bc["eco_n_open"] if eco else bc["n_open"]
+    return min(7, max(n_open, bc["eco_n_max"] if eco else bc["n_max"]))

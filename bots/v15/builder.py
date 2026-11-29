@@ -6,6 +6,7 @@ from fcode import EntityType, Position
 
 import comms
 import dec_claim
+import race_sched
 import dec_strike
 import defend
 import eco_sched
@@ -219,6 +220,19 @@ class Builder:
         self.state = None
         self.state_since = -1
         self.td_sq = None         # debug.log only: the task I held when I joined the squad (its task_drop line went out)
+
+    def adopt(self, ct, a):
+        """race.adopt (v63, race_sched.py): this builder was a race builder whose order ended. It keeps its spawn index
+        as its worker number (the fallback core took the same number, CoreUnit.adopt) and reports the ores of the
+        harvesters it built, so the core's board holds them and a line still missing is laid (dec_claim.plan)."""
+        k = a.get("k")
+        if k is not None and k < race_sched.adopt_cap(ct, self.cfg):
+            self.num = k
+        for x, y, kind in a.get("harv", ()):
+            self.queue_report(comms.R_VOLT if kind else comms.R_TI, x, y)
+        if self.cfg["debug"]["mark"]:
+            print("race-adopt %s b%s r%d num=%s harv=%d" % (a.get("name"), k, ct.get_current_round(), self.num,
+                                                           len(a.get("harv", ()))))
 
     def ev(self, msg):
         if self.logon:

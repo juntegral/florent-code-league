@@ -13,11 +13,16 @@ import turret
 def make_player(cfg):
     report = cfg["debug"]["report"]
 
-    def _fallback(ct):
-        """The normal unit for a race unit that leaves its order (race_sched.py)."""
+    def _fallback(ct, adopt=None):
+        """The normal unit for a race unit that leaves its order (race_sched.py); with race.adopt (adopt not None) it
+        takes over what the order made (CoreUnit.adopt, Builder.adopt)."""
         if ct.get_entity_type() == EntityType.CORE:
-            return core_unit.CoreUnit(ct, cfg)
-        return builder.Builder(ct, cfg)
+            u = core_unit.CoreUnit(ct, cfg)
+        else:
+            u = builder.Builder(ct, cfg)
+        if adopt is not None:
+            u.adopt(ct, adopt)
+        return u
 
     class Player:
         def __init__(self):

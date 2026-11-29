@@ -75,7 +75,7 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "adopt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1492,6 +1492,14 @@ _p("race.sched_fallback", "enemy", SWITCH)
 #   builder; with sched_fallback "enemy" the first enemy seen ends it earlier). 왜: the first ~10 builds of a top team repeat
 #   across games (experiments/2026-11-29-opening-determinism), contact comes after. 출처: 모방. Marks as race.sched. 상태: switch.
 _p("race.sched_cap", 0, SWITCH)
+# race.adopt — v63 (False = off, the base): when a race order ends (contact, cap, or the end), the normal units take over what
+#   it made: the core takes the race builders as workers (number = spawn index) and puts the ores under my harvesters in
+#   sight on its board, each race builder keeps that number and reports the ores of the harvesters it built, and the chain
+#   plan may end a line on the open tip of my own conveyor chain beside the ore (dec_claim.chain_tips). Set only per map
+#   with an opening (mapcfg.MAPCFG). 왜: v62's openings left the race builders with no worker number (no task, no report)
+#   and the new core spawned others; Ti income stayed near 0 (fano r100 connected Ti 0 v 3, docs/build-v62-openings-2026-11-29.md).
+#   출처: docs/build-v63-adopt-2026-11-29.md (재현). Marks: "race-adopt ...". 상태: switch.
+_p("race.adopt", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1586,7 +1594,7 @@ _p("lam.rush_seen", 0, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 14), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14), "race.adopt": (False, True), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

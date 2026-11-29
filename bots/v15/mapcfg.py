@@ -23,7 +23,10 @@ MAPCFG = {
     # ring.cover mine at all on hallands in V60 self-play), while the stock went to counter spikes and half chains.
     # The cover mines (6 Ti, an enemy cannot build a spike on them, R-MIN-07) leave the gate here: lam.gate keeps
     # pulse and raid only.
-    "hallands": {"lam.gate": ("pulse", "raid")},
+    # v63 (docs/build-v63-adopt-2026-11-29.md): + the v62 opening (race_open_data.OPENS) to round 10, then normal play
+    # adopts what it built (race.adopt). Local, both seats v V60: r50 connected Ti 8/4 (A) and 6/2 (B), r100 0/0 and 4/0;
+    # v RUSHT / CUTT no game lost that V60 won (seat A won two V60 lost). Cap 14 and the other contact maps: dropped.
+    "hallands": {"lam.gate": ("pulse", "raid"), "race.sched": "hallands", "race.sched_cap": 10, "race.adopt": True},
     "lofoten": {"lam.gate": ("pulse", "raid")},
     # v61 race maps (docs/build-v61-race-2026-11-29.md): no enemy reaches us; play the best team's observed order for our
     # seat (race.sched, race_sched_data.SCHEDS from experiments/2026-11-29-v61-race/). TF: varanger 64,430, oresund

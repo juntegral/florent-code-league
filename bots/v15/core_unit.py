@@ -165,6 +165,39 @@ class CoreUnit:
                 # the plan's first chain has its own entrance (eco_plan.py --exclusive-first): the pulse line
                 self.reserved = self.script["chains"][self.script["order"][0]]["entr"]
 
+    def adopt(self, ct, a):
+        """race.adopt (v63, race_sched.py): this core takes over from a race core whose order ended. The race builders
+        become my workers (number = spawn index, at most n_max; liveness drops the dead ones), the board learns the free
+        ores in sight now and the ores under my harvesters in sight (a harvester the order built may still need its
+        line), and the entrances are read now instead of at the next tenth round."""
+        r = ct.get_current_round()
+        ids = a.get("ids", ())
+        born = a.get("born", ())
+        for k, bid in enumerate(ids):
+            if k >= self.n_max:
+                break
+            self.workers[k] = {"id": bid, "last": r + 2, "idle": -1, "born": born[k] if k < len(born) else r}
+            dec_claim.core_worker_new(self, k, r)
+        self.n_spawned = len(ids)
+        if born:
+            self.last_spawn = max(born)
+        ores, enemy = self.mem.sense(ct)
+        for x, y, k in ores:
+            self.add_ore(ct, x, y, k)
+        nh = 0
+        for i in sorted(self.mem.harv):
+            e = self.mem.env[i]
+            if e in (3, 4):
+                self.add_ore(ct, i % self.W, i // self.W, 0 if e == 3 else 1)
+                nh += 1
+        if self.mem.enemy_core is not None and not self.eknown:
+            self.eknown = 1
+            self.ex, self.ey = self.mem.enemy_core
+        self.find_entrances(ct)
+        if self.cfg["debug"]["mark"]:
+            print("race-adopt %s core r%d workers=%d harv=%d ores=%d" % (a.get("name"), r, len(self.workers), nh,
+                                                                       len(self.ores)))
+
     # ---- geometry
     def dist_to_core(self, x, y):
         dx = max(self.cx - x, 0, x - (self.cx + 1))

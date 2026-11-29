@@ -557,6 +557,11 @@ def plan(b, ct, t, r):
     # chain.ring "mine" (argument 11 12.3): my own mine is a free tile for the chain (do_task destroys it and builds, R-MIN-09);
     # with no mine of mine on the map (M1 off) this is the base's test
     goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and (mem.bkind[v] == 0 or mem.own_mine(v)))
+    if b.cfg["race"]["adopt"]:
+        tips = chain_tips(mem, O, conn)
+        if tips:
+            goals |= tips       # race.adopt (v63): the line ends on the open tip of my half-built chain from this ore
+            b.stats["adopt_tips"] = b.stats.get("adopt_tips", 0) + 1
     sources = b.sources(conn, r)
     lim = p.max_chain
     if mem.env[O] == 4:
@@ -650,6 +655,30 @@ def plan(b, ct, t, r):
     ring_step(b, ct, t, O)
     if b.logon:
         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
+
+
+def chain_tips(mem, O, conn):
+    """race.adopt (v63, race_sched.py): the open tips of my conveyor chains that leave ore O and do not reach my core:
+    from each conveyor of mine beside O that does not face O and is not connected, follow the facings over my conveyors;
+    the tile the last one faces, when it is free (empty or my mine, not walled), is a tip. A chain plan that ends there
+    joins the half-built line (a harvester on O feeds the conveyor beside it, R-HAR-03) instead of laying a second one
+    around it."""
+    out = set()
+    for v, d in mem.nbrs(O):
+        if mem.bkind[v] != K_CONV or mem.bteam[v] != 1 or v in conn:
+            continue
+        qd = mem.bdir[v] - 1
+        if qd < 0 or mem.step(v, qd) == O:
+            continue
+        j = v
+        seen = set()
+        while j >= 0 and j not in seen and mem.bkind[j] == K_CONV and mem.bteam[j] == 1 and len(seen) < 64:
+            seen.add(j)
+            qd = mem.bdir[j] - 1
+            j = mem.step(j, qd) if qd >= 0 else -1
+        if j >= 0 and j not in seen and j != O and mem.env[j] in (0, 1) and (mem.bkind[j] == 0 or mem.own_mine(j)):
+            out.add(j)
+    return out
 
 
 def ring_task_init(b, t):
