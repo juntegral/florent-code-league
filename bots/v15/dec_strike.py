@@ -598,6 +598,7 @@ class Squad:
             ct.build_sentinel(P, face)
             mem.set_building(i, -1, 6, 1, 0)
             mem.myturrets[i] = EntityType.SENTINEL
+            mem.mysdir[i] = face
             self.built += 1
             b.did = True
             b.queue.append({"typ": comms.R_SQUAD, "x": 2, "y": self.built, "sent": 0})

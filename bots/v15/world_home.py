@@ -129,6 +129,7 @@ class HomeState:
         self.ring = set(ring_tiles(self.cx, self.cy))
         self.etiles = comms.entrance_tiles(self.cx, self.cy)
         self.eset = set(self.etiles)
+        self.cov_early = bool(cfg["ring"]["cover_early"])     # ring.cover_early (v37): K1 covers standing lines too
         self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
         self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
                       "remote": 0, "max_us": 0}
@@ -518,8 +519,9 @@ class HomeState:
         ct_ = {}
         why = {}
         if self.cov_on:
+            cdel = deliv | self._early_lines(mine_at) if self.cov_early else deliv
             for xy in self.ring2:
-                w = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (xy[0] + dx, xy[1] + dy) in deliv)
+                w = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (xy[0] + dx, xy[1] + dy) in cdel)
                 if w == 0:
                     continue
                 if xy in occ:
@@ -535,6 +537,40 @@ class HomeState:
                 ct_[xy] = w
         self.cover_targets = ct_
         self.cover_why = why
+
+    def _early_lines(self, mine_at):
+        """ring.cover_early (v37): the line tiles (in mine_at) of my standing lines into the core whose trace up from the
+        entrance (an entrance conveyor facing the core, through _feeders) reaches a titanium harvester, and my entrance
+        harvesters on titanium; no delivery needed."""
+        out = set()
+        for xy in self.etiles:
+            info = mine_at.get(xy)
+            if info is None:
+                continue
+            et = info["et"]
+            if et == EntityType.HARVESTER:
+                if info.get("ore") == Environment.ORE_TITANIUM:
+                    out.add(xy)
+                continue
+            if et != EntityType.CONVEYOR or info.get("dir") != into_core_dir(xy[0], xy[1], self.cx, self.cy):
+                continue
+            seen = {xy}
+            todo = [xy]
+            ok = False
+            while todo and len(seen) < 64:
+                t = todo.pop()
+                for u in self._feeders(t, mine_at):
+                    if u in seen:
+                        continue
+                    seen.add(u)
+                    iu = mine_at[u]
+                    if iu["et"] == EntityType.HARVESTER:
+                        ok = ok or iu.get("ore") == Environment.ORE_TITANIUM
+                        continue
+                    todo.append(u)
+            if ok:
+                out |= seen
+        return out
 
     def relink_live(self, xy, mine_at, seen=None):
         """K2: a standing line tile of mine up the feeders of lost tile xy (through other lost tiles of relink_lost), or

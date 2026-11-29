@@ -27,7 +27,7 @@ import comms
 import world_threat
 from mapmem import K_CONV, K_CORE, K_HARV
 from nav import walk_bfs
-from params import D8
+from params import D8, WATCH_WALK
 from run_dlog import dl
 
 
@@ -271,6 +271,11 @@ def defend(b, ct, r):
                 return True
         if b.eco:
             return False
+    if dc["watch"] and b.rush is None:
+        if watch(b, ct, r):
+            return True
+        if b.eco:
+            return False
     if not mem.eturrets:
         _why(b, "unknown", None)       # this builder knows no enemy turret (diagnosis 1: "did not see it")
         return False
@@ -420,19 +425,31 @@ def _my_spikes_beside(mem, t):
     return n
 
 
-def _my_sentinel_on(mem, t):
-    """One of my sentinels stands on a line through t within its reach (its facing is not kept: the rush answer builds
-    home sentinels facing their target, and the squad's stand by the enemy core)."""
+_DSTEP = dict((d, (dx, dy)) for dx, dy, d in D8)
+
+
+def _my_sentinel_on(mem, t, face=False):
+    """One of my sentinels stands on a line through t within its reach. face (defense.sen_face, v37): only its facing
+    line counts when my memory holds its facing (mem.mysdir: a sentinel hits only its facing line and cannot rotate,
+    R-SEN-01, doc:1147); without face, or with the facing unknown, any of its 8 lines counts (v34d)."""
     W = mem.W
     tx = t % W
     ty = t // W
+    sd = mem.mysdir
     for g, et in mem.myturrets.items():
         if et != EntityType.SENTINEL:
             continue
         dx = tx - g % W
         dy = ty - g // W
         if (dx == 0 or dy == 0 or abs(dx) == abs(dy)) and 0 < max(abs(dx), abs(dy)) <= (5 if dx == 0 or dy == 0 else 4):
-            return True
+            st = _DSTEP.get(sd.get(g)) if face else None
+            if st is None:
+                if not face or g not in sd:
+                    return True
+                continue
+            k = max(abs(dx), abs(dy))
+            if dx == st[0] * k and dy == st[1] * k:
+                return True
     return False
 
 
@@ -569,7 +586,7 @@ def rush(b, ct, r):
     # 4 diagonal (R-TUR-02), so it hits a rush sentinel a wall keeps my builders from; 18 a shot (doc:1706): 3 shots
     # for 40 HP, 30 ammo; only with the ammo in stock (doc:1070) and the titanium for it
     scands = []                 # (sentinel tile, facing, target)
-    nsen = [t for t, et, dr in rt if not _my_sentinel_on(mem, t)]
+    nsen = [t for t, et, dr in rt if not _my_sentinel_on(mem, t, dc["sen_face"])]
     if nsen and ct.get_global_ammo() >= dc["rush_ammo"] and ti >= ct.get_sentinel_cost() + keep:
         fdir = dict((t, _facing_tile(b, t, dr)) for t, et, dr in rt)
         for t in nsen:
@@ -597,6 +614,7 @@ def rush(b, ct, r):
                 ct.build_sentinel(P, d)
                 mem.set_building(g, -1, 6, 1, 0)
                 mem.myturrets[g] = EntityType.SENTINEL
+                mem.mysdir[g] = d
                 b.did = True
                 b.ev("rush sentinel at (%d,%d) on (%d,%d)" % (P.x, P.y, t % W, t // W))
                 dl(b.cfg, ct, "defense.rush", "sentinel", "sentinel", (P.x, P.y), b)
@@ -701,3 +719,102 @@ def rush_commit(b, ct, r, st):
     elif r - s["last"] > b.cfg["defense"]["rush_idle"]:
         b.rush = None
         b.ev("rush close idle")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# defense.watch (v37, docs/build-v37-2026-11-29.md): the approach answer, a home sentinel on the line of an enemy builder
+# that comes within rush_r2 of my core, before any enemy turret stands there
+# ---------------------------------------------------------------------------------------------------------------------
+def _home_sentinels(b, c):
+    W = b.W
+    r2 = b.cfg["defense"]["rush_r2"] + 16
+    return [g for g, et in b.mem.myturrets.items()
+            if et == EntityType.SENTINEL and (g % W - c[0]) ** 2 + (g // W - c[1]) ** 2 <= r2]
+
+
+def watch(b, ct, r):
+    """True when the turn was used (built the sentinel or walked to its tile); None otherwise."""
+    dc = b.cfg["defense"]
+    c = b.core_xy()
+    if c is None:
+        return None
+    mem = b.mem
+    W = b.W
+    H = b.H
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    if b.dist_core(here) > dc["heal_radius"] + 6:
+        return None
+    if ct.get_global_ammo() < dc["rush_ammo"]:
+        return None                 # no ammo, no shot (doc:1320)
+    ti = ct.get_global_resources()
+    if ti < ct.get_sentinel_cost() + ct.get_harvester_cost():
+        return None                 # the economy keeps a harvester's price
+    if len(_home_sentinels(b, c)) >= dc["watch"]:
+        return None
+    r2 = dc["rush_r2"]
+    me = ct.get_team()
+    eb = []
+    for u in ct.get_nearby_units():
+        if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+            p = ct.get_position(u)
+            if (p.x - c[0]) ** 2 + (p.y - c[1]) ** 2 <= r2:
+                t = p.y * W + p.x
+                if not _my_sentinel_on(mem, t, True):
+                    eb.append(t)
+    if not eb:
+        return None
+    thm = world_threat.threat(mem, ct)
+    bad = thm.spike_reach | thm.line_reach
+    cx0, cy0 = c
+    scands = []
+    seen = set()
+    for t in eb:
+        tx = t % W
+        ty = t // W
+        for dx, dy, d in D8:
+            reach = 5 if (dx == 0 or dy == 0) else 4
+            for k in range(1, reach + 1):
+                gx = tx - k * dx
+                gy = ty - k * dy
+                if not (0 <= gx < W and 0 <= gy < H):
+                    break
+                # Chebyshev 2 or more from the 2x2 core block: the ring at 1 holds my entrances
+                if max(cx0 - gx, 0, gx - cx0 - 1, cy0 - gy, 0, gy - cy0 - 1) < 2:
+                    continue
+                g = gy * W + gx
+                if (g, d) in seen:
+                    continue
+                seen.add((g, d))
+                if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or world_threat.has(bad, g):
+                    continue
+                scands.append((g, d, t))
+    if not scands:
+        return None
+    for g, d, t in scands:
+        if any(v == here for v, dd in mem.nbrs(g)):
+            P = Position(g % W, g // W)
+            if ct.can_build_sentinel(P, d):
+                ct.build_sentinel(P, d)
+                mem.set_building(g, -1, 6, 1, 0)
+                mem.myturrets[g] = EntityType.SENTINEL
+                mem.mysdir[g] = d
+                b.did = True
+                b.stats["watch_sentinel"] = b.stats.get("watch_sentinel", 0) + 1
+                b.ev("watch sentinel at (%d,%d) on (%d,%d)" % (P.x, P.y, t % W, t // W))
+                dl(b.cfg, ct, "defense.watch", "sentinel", "sentinel", (P.x, P.y), b)
+                return True
+    dist = walk_dist(b, pos, 200)
+    best = None
+    for g, d, t in scands:
+        st = [v for v in _stand(b, g, bad) if v in dist and dist[v] <= WATCH_WALK]
+        if st:
+            k = min(dist[v] for v in st)
+            if best is None or k < best[0]:
+                best = (k, g, st)
+    if best is None:
+        return None
+    res = b.go(ct, set(best[2]), ("watch", best[1]))
+    if res == "nopath" or res == "here":
+        return None
+    return True

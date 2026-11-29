@@ -47,7 +47,7 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep", "heal_hold")),
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -60,7 +60,7 @@ CFG_LAYOUT = (
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
     ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix")),
-    ("ring", ("hold", "hold2", "corners", "cover")),
+    ("ring", ("hold", "hold2", "corners", "cover", "cover_early")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
@@ -605,6 +605,14 @@ _p("ring.corners", False, SWITCH)
 #   line at the core (I8 H3, I6 5절 요새화, 1단계 가설); 47/89 first spike cuts <= r150 were at d = 2 beside a live line.
 #   출처: docs/selection-argument-13.md 3.1, 12.3 (라), 12.10, 13, 14.3. 상태: switch (off in BASE26; "mine_any" in PKG4).
 _p("ring.cover", False, SWITCH)
+# ring.cover_early — K1's cover also counts the line tiles of a standing line of mine into the core whose upstream holds a
+#   titanium harvester, before it delivers (the line tiles traced from my entrance conveyors facing the core, and
+#   entrance harvesters, with no line.live filter; only traces that reach a titanium harvester).
+#   왜: the first line tile lost to the enemy dies at r11-r99 (13 of 18 by r50), mostly to enemy spikes at Chebyshev 2-4 of my core (v35 losses: 17 of the first three
+#   lost line tiles at d 1, 13 at d 2), and K1 waits for the first delivered stack (local fano V34D seed 1: first cover mine
+#   r23); an enemy builder cannot build on my mine (R-MIN-07) and one that ends a turn on it loses 40 HP (R-MIN-08).
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (off; on in V37). Needs ring.cover.
+_p("ring.cover_early", False, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
@@ -927,6 +935,27 @@ _p("defense.heal_radius", 8, UNDECIDED)
 #   An earlier v35b arm that cleared the hurt bit instead (the builders left the core) lost heimaey r96 against r194.
 #   출처: docs/florent-docs.md:1028, R-HEAL-01 (계산). 상태: switch.
 _p("defense.heal_hold", 0, SWITCH)
+# defense.sen_face — the rush answer counts a target as answered by my sentinel only when the target is on that
+#   sentinel's facing line within reach (5 straight, 4 diagonal); a sentinel whose facing my memory lacks counts on any line
+#   (the v34d check).
+#   왜: a sentinel hits only the tiles of its facing line and cannot rotate (R-SEN-01, doc:1092, doc:1147); v34d counted a
+#   target on any of a sentinel's 8 lines as answered, so a second rush sentinel beside a home sentinel facing elsewhere
+#   got no answer (The Flotte senja v35: six enemy sentinels r82-93, two of ours, Ti 474 and ammo 600 at r79).
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (off; on in V37).
+_p("defense.sen_face", False, SWITCH)
+# defense.watch — the approach answer: a home builder (within heal_radius + 6 of my core) that sees an enemy builder within
+#   rush_r2 of my core, not on a home sentinel's facing line, builds a sentinel whose facing line holds that builder's
+#   tile, while my home sentinels (within rush_r2 + 16) number fewer than this value, the ammo is at least rush_ammo and the
+#   stock keeps a harvester's price after it (no core reserve: tried, no change). 0: off. The sentinel tile is at Chebyshev 2 or more from the core block,
+#   off every known enemy firing line and spike reach, and at most WATCH_WALK steps away.
+#   왜: a rush sentinel fires the round it is placed (core damage the next round in 8 of the 13 v35 core losses) and kills
+#   a 40 HP sentinel or builder in 3 shots (18 a shot, reload 2, doc:1706); an answer that starts after the enemy turret
+#   stands is late (R3: 4 losses, ours 1-17 rounds after theirs). A sentinel standing on the approach line shoots the
+#   builder that carries the rush, and the turret it places on that line in the round it is placed. A gunner or sentinel
+#   with no ammo does nothing (doc:1320), hence the ammo gate.
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (0; tried 1 locally: B-seat heimaey lost to v34d with Ti 860/4440, so
+#   off in V37).
+_p("defense.watch", 0, SWITCH)
 
 # =====================================================================================================================
 # act_move: the path costs and the narrow walk (builder.go*, nav)
@@ -1145,6 +1174,10 @@ D8 = _c("D8", ((0, -1, Direction.NORTH), (1, -1, Direction.NORTHEAST), (1, 0, Di
                (-1, 0, Direction.WEST), (-1, -1, Direction.NORTHWEST)), DEFAULT)
 # HEAL_HP — a heal gives +4 HP to my entities on one orthogonal tile for 1 Ti.
 #   왜: the healer count g = ceil(k x HIT_DMG / HEAL_HP) (homestate.py). 출처: R-HEAL-01, doc:1028. 상태: default (rule).
+# WATCH_WALK — the farthest walk (steps) to a defense.watch sentinel tile.
+#   왜: the approach answer is for a home builder; a longer walk leaves its task for a builder that may be gone (no basis
+#   for the number beyond "home": heal_radius is 8). 출처: docs/build-v37-2026-11-29.md. 상태: undecided.
+WATCH_WALK = _c("WATCH_WALK", 8, UNDECIDED)
 HEAL_HP = _c("HEAL_HP", 4, DEFAULT)
 # HIT_DMG — a builder hit does 2 damage for 2 Ti.
 #   왜: homestate.py. 출처: R-SCALE-03, R-ATK-02, doc:1016. 상태: default (rule).

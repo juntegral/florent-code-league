@@ -71,6 +71,7 @@ class MapMem:
         self.mines = set()        # tiles where an enemy mine was found and not yet cleared
         self.new_eturrets = []
         self.myturrets = {}       # tile -> EntityType of my turrets seen there
+        self.mysdir = {}          # tile -> facing of my sentinels (defense.sen_face, v37: seen or built; a sentinel cannot rotate)
         # package 3 (docs/selection-argument-12.md 12.10 C1-7, C3-1): echain_ver +1 whenever an enemy chain building first
         # shows on a tile (the raider's look trigger); nav.launcher (lau_on, set by the builder like blocked_on): the 8
         # neighbours of every known enemy Launcher (lau_adj, empty when off), adjacent tile -> launcher tile (lau_of), the
@@ -211,6 +212,7 @@ class MapMem:
 
     def clear_building(self, i):
         self.myturrets.pop(i, None)
+        self.mysdir.pop(i, None)
         if i in self.eturrets:
             del self.eturrets[i]
             self.danger_dirty = True
@@ -276,7 +278,10 @@ class MapMem:
                 self.set_building(p.y * W + p.x, b, k, team, d)
                 self.reg[b] = ([p.y * W + p.x], k, team, d)
                 if k == K_TUR and team == 1:
-                    self.myturrets[p.y * W + p.x] = ct.get_entity_type(b)
+                    et = ct.get_entity_type(b)
+                    self.myturrets[p.y * W + p.x] = et
+                    if et == EntityType.SENTINEL:
+                        self.mysdir[p.y * W + p.x] = ct.get_direction(b)
                 if k == K_TUR and team == 2:
                     et = ct.get_entity_type(b)
                     dr = None
