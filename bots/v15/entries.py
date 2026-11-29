@@ -121,6 +121,7 @@ V51A = dict(V50, **{"rewatch.on": True, "medic.on": "cut", "medic.n": 1})  # tri
 V51R = dict(V50, **{"rewatch.on": True})  # tried: rewatch quiet only (local recovery 35% / 35%: 32 of 52 fires reopened nothing)
 V51M = dict(V50, **{"medic.on": True})  # tried: econ.medic inflow form (2 extra builders while the Ti inflow is below target; local recovery 23% / 26% vs v50 38% / 35%)
 V54 = dict(V50, **{"volt.first": True, "lam.volt": False})  # v54: v50 with early Voltium back (server v41 losses had ammo 0: TF senja, O(1) senja, Fable dovre; experiments/2026-11-29-regressions, docs/build-v53-2026-11-29.md)
+V55 = dict(V54, **{"push.busy": (400, 900), "race.pit_explore": True})  # v55: v54 + push.busy (from r900 a worker with a task may pulse while the stock is >= keep + 400 + kk harvester prices) + race.pit_explore (economy map: no exploration points in or across the pit) (docs/build-v55-2026-11-29.md)
 V56 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v56: v54 + v51 rewatch + v52 ferry/snatch (docs/build-v51-2026-11-29.md, docs/build-v52-2026-11-29.md)
 V57 = V56  # v57: v56 + map identification (mapid.py) with the per-map override sets of mapcfg.MAPCFG (main_v57.py; docs/build-v57-2026-11-29.md)
 V58 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True, "lau.snatch": (3, 20, 2)})  # v58: v56 without raid.ferry (ferry alone lost the core vs RUSHT on heimaey r187 and samso r125 where v54 wins)

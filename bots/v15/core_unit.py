@@ -1132,11 +1132,16 @@ class CoreUnit:
         cur = [n for n in self.pulsers if n in self.workers]
         if len(cur) > kk:
             cur = cur[:kk]
+        # push.busy (v55): with the stock well over keep, a worker with a task may pulse too (idle ones still first)
+        busy = push and kk > 0 and bool(pc["busy"]) and r >= pc["busy"][1] and T >= keep + pc["busy"][0] + kk * C
         if len(cur) < kk:
             cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad
                             and not (self.raid_off and n == self.raid_num)          # raid.off: the raider does not pulse
-                            and not (push and self.workers[n]["idle"] < 0)),        # push: idle workers only
+                            and not (busy and n in (self.raid_num, self.raid_sp))   # push.busy: no raider either
+                            and not (push and not busy and self.workers[n]["idle"] < 0)),   # push: idle workers only
                            key=lambda n: (0 if self.workers[n]["idle"] >= 0 else 1, n))
+            if busy and any(self.workers[n]["idle"] < 0 for n in cands[:kk - len(cur)]):
+                dl(self.cfg, ct, "push", "busy", "kk=%d ti=%d cands=%s" % (kk, T, cands[:kk - len(cur)]), (self.cx, self.cy))
             for n in cands:
                 if len(cur) >= kk:
                     break
