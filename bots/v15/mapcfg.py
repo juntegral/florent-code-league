@@ -40,3 +40,9 @@ MAPCFG = {
     # only; the builders keep theirs (seat A met the enemy at r49: 15,960 -> 29,360 vs V60 a70af8b, seed 1).
     "gotland": {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100},
 }
+
+# v63 adopt, five maps run by the main session (scratchpad v63five, 8 games per map vs base V60 / RUSHT / CUTT, both seats):
+# aland new 6/8, mean Ti 5,414 vs base mirror 3,552; andoya new 6/8, 18,479 vs 17,465. Kept: opening to r14 + race.adopt.
+# Dropped: sognefjord (5/8, Ti equal), lofoten (4/8, Ti lower), samso (2/8, Ti lower). (docs/decisions.md 2026-11-29 20:5x)
+for _m in ("aland", "andoya"):
+    MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"race.sched": _m, "race.sched_cap": 14, "race.adopt": True})
