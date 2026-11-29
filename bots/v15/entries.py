@@ -85,6 +85,8 @@ V32B = dict(V31, **{"line.live": "stack", "chain.path": "risk"})                
 V33 = dict(V32B, **{"raid.pick": "spawn", "raid.order": "ring", "raid.sd": 190})          # v33: v32b + a spawned raider, ring-first targets, self-destruct at its end or r190 (docs/build-v33-2026-11-29.md)
 V33B = dict(V33, **{"raid.spawn_after": (3, 80)})                                       # v33b: v33, the raider spawned at >= 3 live Ti lines into the core or r80
 V33R = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30, "claim.far_gate": True})  # v33r: v32b + the three fixes of experiments/2026-11-29-zero-conn (docs/build-v33r-2026-11-29.md)
+V33S = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30})                          # V33R without claim.far_gate (hallands)
+V33T = dict(V32B, **{"line.relink_fix": True})                                            # relink fix alone
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
 # (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)
 # + K2 line.relink "core" (the core names a conveyor lost beside an enemy spike for re-laying once the spike is gone and the
