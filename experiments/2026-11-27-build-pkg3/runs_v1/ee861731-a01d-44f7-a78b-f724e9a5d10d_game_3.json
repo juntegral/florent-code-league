@@ -1,0 +1,141 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_3",
+ "team": "Erebus",
+ "map": "fano",
+ "seat": "B",
+ "seed": 775208642,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 254
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 254
+   }
+  ],
+  "rounds": [
+   254,
+   254
+  ],
+  "cpu": {
+   "turns": 2163,
+   "p50": 108,
+   "p99": 511,
+   "max": 832,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 254
+  },
+  "c1log": {
+   "r_div": 122,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 122,
+    "raid start": 123,
+    "raid target": 124,
+    "raid spike": 138,
+    "raid pause": 162,
+    "raid end": 315,
+    "raid closed": 317
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 638
+  },
+  "c2log": {
+   "r_div": 132,
+   "first": {
+    "pass enter": 84,
+    "pass spike": 132,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 485
+  },
+  "c3log": {
+   "r_div": 27,
+   "first": {
+    "lau known": 26,
+    "lau stepoff": 27
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 27,
+   "first": {
+    "raid wait": 0,
+    "lau known": 26,
+    "lau stepoff": 27,
+    "pass enter": 27,
+    "raid waitsum": 99,
+    "pass skip": 134,
+    "pass none": 150,
+    "pass spike": 237,
+    "raid name": 277,
+    "raid start": 278,
+    "raid target": 279,
+    "raid spike": 302,
+    "raid end": 329,
+    "raid closed": 331
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_26",
+  "react_from": 26,
+  "first": {
+   "raid wait": 0,
+   "lau known": 26,
+   "lau stepoff": 27,
+   "pass enter": 27,
+   "raid waitsum": 99,
+   "pass spike": 113,
+   "raid name": 143,
+   "raid start": 144,
+   "raid target": 145,
+   "pass none": 150,
+   "raid pause": 174,
+   "pass skip": 224,
+   "raid spike": 224,
+   "raid end": 379,
+   "raid closed": 380
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   625,
+   625
+  ],
+  "cpu": {
+   "turns": 9068,
+   "p50": 17,
+   "p99": 355,
+   "max": 643,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

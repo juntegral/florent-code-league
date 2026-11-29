@@ -1,0 +1,67 @@
+{
+ "gid": "2e944f24-c948-4edb-8bd6-cd65522a98e3_game_2",
+ "team": "Erebus",
+ "map": "oresund",
+ "seat": "A",
+ "seed": 377560789,
+ "version": 27,
+ "identity_pkg2": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 2053,
+    "p50": 40,
+    "p99": 119,
+    "max": 528,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg2log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg2": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg2log": null,
+  "nom1log": null,
+  "nom2log": null
+ },
+ "pairs": {
+  "nom1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "nom2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

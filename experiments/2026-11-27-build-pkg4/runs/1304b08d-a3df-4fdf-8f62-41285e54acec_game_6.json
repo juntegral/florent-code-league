@@ -1,0 +1,209 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1465682950,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 5783,
+   "p50": 124,
+   "p99": 381,
+   "max": 876,
+   "tle": 0,
+   "core_p99": 380,
+   "core_max": 610
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "k1b26log": {
+   "r_div": 39,
+   "first": {
+    "cover skip": 39,
+    "cover alert": 39,
+    "cover heard": 40,
+    "cover wait": 41,
+    "cover end": 47,
+    "cover mine": 58,
+    "cover after": 58
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 137
+  },
+  "nok1log": {
+   "r_div": 73,
+   "first": {
+    "relink skip": 59,
+    "relink end": 60,
+    "relink alert": 72,
+    "relink heard": 74,
+    "relink wait": 74,
+    "relink refuse": 95
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "pkg4log": {
+   "r_div": 39,
+   "first": {
+    "cover skip": 39,
+    "cover alert": 39,
+    "cover heard": 40,
+    "cover wait": 41,
+    "cover end": 47,
+    "cover mine": 58,
+    "cover after": 58
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 137
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 219,
+   "vs_old_tree": null
+  },
+  "pkg4on3log": {
+   "r_div": 3,
+   "first": {
+    "cover skip": 41,
+    "cover alert": 41,
+    "cover heard": 42,
+    "cover mine": 49,
+    "cover after": 49,
+    "cover end": 50,
+    "cover clear": 73,
+    "cover wait": 105
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 255,
+   "r_div_vs_pkg3": 41
+  }
+ },
+ "counted": {
+  "run": "react_pkg4log_38",
+  "react_from": 38,
+  "first": {
+   "cover skip": 39,
+   "cover alert": 39,
+   "cover heard": 40,
+   "cover wait": 41,
+   "cover end": 47,
+   "relink skip": 59,
+   "relink end": 60,
+   "cover refuse": 65,
+   "relink alert": 72,
+   "relink heard": 74,
+   "relink refuse": 74,
+   "cover mine": 127,
+   "cover after": 127,
+   "cover clear": 198
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   287,
+   287
+  ],
+  "cpu": {
+   "turns": 2019,
+   "p50": 136,
+   "p99": 514,
+   "max": 859,
+   "tle": 0,
+   "core_p99": 514,
+   "core_max": 593
+  },
+  "v3err_plain": 0
+ },
+ "giyeok": {
+  "react_from": 38,
+  "arm": "react_k1b26log_38",
+  "base": "react_baselog_38",
+  "arm_first": {
+   "cover skip": 39,
+   "cover alert": 39,
+   "cover heard": 40,
+   "cover wait": 41,
+   "cover end": 47,
+   "cover refuse": 65,
+   "cover mine": 127,
+   "cover after": 127,
+   "cover clear": 198
+  },
+  "arm_v3err": 0,
+  "base_v3err": 0,
+  "arm_errors": [
+   0,
+   0
+  ]
+ },
+ "on3": {
+  "run": "react_pkg4on3log_2",
+  "react_from": 2,
+  "first": {
+   "cover skip": 41,
+   "cover alert": 41,
+   "cover heard": 42,
+   "cover mine": 49,
+   "cover after": 49,
+   "cover end": 50,
+   "cover clear": 68,
+   "cover yield": 219,
+   "cover wait": 221
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0,
+  "cpu": {
+   "turns": 3231,
+   "p50": 26,
+   "p99": 429,
+   "max": 889,
+   "tle": 0,
+   "core_p99": 589,
+   "core_max": 771
+  }
+ }
+}

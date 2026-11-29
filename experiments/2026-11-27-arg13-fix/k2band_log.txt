@@ -1,0 +1,8 @@
+$ python3 -I experiments/2026-11-27-arg13-fix/k2band.py > experiments/2026-11-27-arg13-fix/k2band_log.txt
+
+live free K2 cases (no K1): 36, games 25 / 60
+  band (60 games): >= 18 (P(X < 18) = 0.023)
+K1 world `fixed` (pkg2 by pre2 at L = 24): cases 29, games 22 / 60 (v20 10 / 30), opponents ['Cookie', 'EMPEROR', 'Erebus', 'Pantheon', 'Torsko']; band >= 15 (P(X < 15) = 0.020)
+K1 world `any1` (pkg2 by pre2 at L = 13): cases 22, games 18 / 60 (v20 7 / 30), opponents ['Cookie', 'EMPEROR', 'Erebus', 'Pantheon', 'Torsko']; band >= 11 (P(X < 11) = 0.014)
+K1 `fixed` firing: 17 / 30 v20 games with a mine <= r150; band for 60 PKG4 games >= 26 (P(X < 26) = 0.014)
+K1 `any1` firing: 27 / 30 v20 games with a mine <= r150; band for 60 PKG4 games >= 49 (P(X < 49) = 0.015)

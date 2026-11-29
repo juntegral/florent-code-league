@@ -1,0 +1,26 @@
+$ python3 -I experiments/2026-11-27-build-pkg4/mkup.py $S/upc 4412e24
+rev 4412e24 4412e240e8af6e90377acab20baa6d16eace7163
+off        main_base26.py         files=28 hash=efaa2db955d6a492
+pkg4       main_pkg4.py           files=28 hash=643c39ad7441aeeb
+pkg4on3    main_pkg4on3.py        files=28 hash=8bc332373245e1a4
+pkg3       main_pkg3.py           files=28 hash=921e6406d4f21778
+pkg4log    c_log_pkg4.py          files=28 hash=5870d5f327df292d
+nok1log    c_log_pkg4_nok1.py     files=28 hash=5eda5d0e0cc234b5
+nok2log    c_log_pkg4_nok2.py     files=28 hash=ee2778aefca8647b
+k1b26log   c_log_pkg4_k1b26.py    files=28 hash=83e646c3fd3d67a3
+baselog    c_log_base26.py        files=28 hash=9f3beea10a7eeabf
+pkg4on3log c_log_pkg4on3.py       files=28 hash=f05300e733e2a0ba
+pkg3log    c_log_pkg3.py          files=28 hash=0bc2151b521bee2b
+$ python3 -I experiments/2026-11-27-build-pkg4/mkup.py $S/up --src $S/tree/v15   (the tree every run used)
+src $S/tree/v15
+off        main_base26.py         files=28 hash=efaa2db955d6a492
+pkg4       main_pkg4.py           files=28 hash=643c39ad7441aeeb
+pkg4on3    main_pkg4on3.py        files=28 hash=8bc332373245e1a4
+pkg3       main_pkg3.py           files=28 hash=921e6406d4f21778
+pkg4log    c_log_pkg4.py          files=28 hash=5870d5f327df292d
+nok1log    c_log_pkg4_nok1.py     files=28 hash=5eda5d0e0cc234b5
+nok2log    c_log_pkg4_nok2.py     files=28 hash=ee2778aefca8647b
+k1b26log   c_log_pkg4_k1b26.py    files=28 hash=83e646c3fd3d67a3
+baselog    c_log_base26.py        files=28 hash=9f3beea10a7eeabf
+pkg4on3log c_log_pkg4on3.py       files=28 hash=f05300e733e2a0ba
+pkg3log    c_log_pkg3.py          files=28 hash=0bc2151b521bee2b

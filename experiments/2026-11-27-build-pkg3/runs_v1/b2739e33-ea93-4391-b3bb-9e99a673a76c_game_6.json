@@ -1,0 +1,122 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_6",
+ "team": "Cookie SE",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 712178109,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 143
+   },
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 143
+   }
+  ],
+  "rounds": [
+   143,
+   143
+  ],
+  "cpu": {
+   "turns": 932,
+   "p50": 178,
+   "p99": 720,
+   "max": 1080,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 143
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 143
+  },
+  "c2log": {
+   "r_div": 15,
+   "first": {
+    "pass spike": 15,
+    "pass enter": 15,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 302
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 143
+  },
+  "pkg3log": {
+   "r_div": 15,
+   "first": {
+    "raid wait": 0,
+    "pass spike": 15,
+    "pass enter": 15,
+    "raid waitsum": 99,
+    "raid name": 124,
+    "raid start": 125,
+    "raid target": 126,
+    "pass none": 150,
+    "raid spike": 151,
+    "raid pause": 157,
+    "raid end": 205,
+    "raid closed": 208
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 293
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_14",
+  "react_from": 14,
+  "first": {
+   "raid wait": 0,
+   "pass spike": 15,
+   "pass enter": 15,
+   "raid waitsum": 99,
+   "raid name": 124,
+   "raid start": 125,
+   "raid target": 126,
+   "pass none": 150
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   224,
+   224
+  ],
+  "cpu": {
+   "turns": 2478,
+   "p50": 27,
+   "p99": 546,
+   "max": 1139,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "gid": "d0f00702-b4d0-452b-95fa-7afb6e2ac601_game_2",
+ "team": "Pantheon",
+ "map": "oresund",
+ "seat": "A",
+ "seed": 1203992183,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 2053,
+    "p50": 38,
+    "p99": 100,
+    "max": 587,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": null,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

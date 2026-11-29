@@ -1,0 +1,105 @@
+{
+ "gid": "0509df49-4a03-4a99-845f-3702cf13d585_game_7",
+ "team": "Erebus",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 1257016005,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 9678,
+    "p50": 111,
+    "p99": 397,
+    "max": 1155,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 4,
+  "noc2log": 260
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 4,
+   "react_from": 3,
+   "arm_react": "react_pkg3log_3",
+   "cf_react": "react_noc1log_3",
+   "r_part": 4,
+   "arm_react_vs_server_first_div": 43,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 893
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 893
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": 260,
+   "react_from": 259,
+   "arm_react": "react_pkg3log_259",
+   "cf_react": "react_noc2log_259",
+   "r_part": 260,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_5",
+ "team": "EMPEROR Tung",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 579300153,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 11828,
+   "p50": 17,
+   "p99": 534,
+   "max": 1822,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 39,
+    "raid spike": 45,
+    "raid pause": 69
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 260
+  },
+  "c2log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {
+    "pass enter": 36,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c3log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "pass enter": 36,
+    "raid target": 39,
+    "raid spike": 45,
+    "raid pause": 69,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 260
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_2",
+  "react_from": 2,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 3,
+   "raid name": 4,
+   "raid start": 5,
+   "pass enter": 36,
+   "raid target": 39,
+   "raid spike": 45,
+   "raid pause": 68,
+   "pass none": 150,
+   "pass spike": 630,
+   "raid end": 736,
+   "raid closed": 739
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 17870,
+   "p50": 15,
+   "p99": 395,
+   "max": 1711,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

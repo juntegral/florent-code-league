@@ -1,0 +1,93 @@
+{
+ "gid": "90b52915-3675-4b03-9f61-b3926edc0bf1_game_6",
+ "team": "Erebus",
+ "map": "tjorn",
+ "seat": "A",
+ "seed": 980161028,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 778
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 778
+    }
+   ],
+   "rounds": [
+    778,
+    778
+   ],
+   "cpu": {
+    "turns": 6815,
+    "p50": 110,
+    "p99": 494,
+    "max": 1052,
+    "tle": 0,
+    "core_p99": 596,
+    "core_max": 718
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   778,
+   778
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": null,
+  "nok2log": 73
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": 73,
+   "react_from": 72,
+   "arm_react": "react_pkg4log_72",
+   "cf_react": "react_nok2log_72",
+   "r_part": 73,
+   "arm_react_vs_server_first_div": 632,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 778
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 420
+    }
+   },
+   "rounds": {
+    "arm": 778,
+    "cf": 420
+   }
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

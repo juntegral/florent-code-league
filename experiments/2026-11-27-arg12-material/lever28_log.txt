@@ -1,0 +1,49 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/lever28.py (v28 70 games, v20 holdn 35 games)
+| window | maps | opponent | games with r150 | opp sum connected_ti r150 | opp mean | ours sum | ours mean |
+|---|---|---|---|---|---|---|---|
+| v28 | all maps | all | 66 | 196 | 2.97 | 152 | 2.30 |
+| v28 | all maps | EMPEROR Tung | 6 | 14 | 2.33 | 16 | 2.67 |
+| v28 | all maps | Pantheon | 7 | 22 | 3.14 | 13 | 1.86 |
+| v28 | all maps | Torsko | 6 | 14 | 2.33 | 26 | 4.33 |
+| v28 | all maps | Cookie SE | 7 | 10 | 1.43 | 13 | 1.86 |
+| v28 | all maps | Erebus | 7 | 17 | 2.43 | 10 | 1.43 |
+| v28 | all maps | Merch Trader | 7 | 37 | 5.29 | 14 | 2.00 |
+| v28 | all maps | TF | 6 | 26 | 4.33 | 16 | 2.67 |
+| v28 | all maps | O(1) | 7 | 14 | 2.00 | 16 | 2.29 |
+| v28 | all maps | The Flotte Experience | 6 | 11 | 1.83 | 20 | 3.33 |
+| v28 | all maps | AlphaDuck | 7 | 31 | 4.43 | 8 | 1.14 |
+| v28 | without oresund | all | 56 | 117 | 2.09 | 72 | 1.29 |
+| v28 | without oresund | EMPEROR Tung | 5 | 6 | 1.20 | 8 | 1.60 |
+| v28 | without oresund | Pantheon | 6 | 14 | 2.33 | 5 | 0.83 |
+| v28 | without oresund | Torsko | 5 | 7 | 1.40 | 18 | 3.60 |
+| v28 | without oresund | Cookie SE | 6 | 2 | 0.33 | 5 | 0.83 |
+| v28 | without oresund | Erebus | 6 | 9 | 1.50 | 2 | 0.33 |
+| v28 | without oresund | Merch Trader | 6 | 29 | 4.83 | 6 | 1.00 |
+| v28 | without oresund | TF | 5 | 18 | 3.60 | 8 | 1.60 |
+| v28 | without oresund | O(1) | 6 | 6 | 1.00 | 8 | 1.33 |
+| v28 | without oresund | The Flotte Experience | 5 | 3 | 0.60 | 12 | 2.40 |
+| v28 | without oresund | AlphaDuck | 6 | 23 | 3.83 | 0 | 0.00 |
+| v20 holdn | all maps | all | 31 | 155 | 5.00 | 69 | 2.23 |
+| v20 holdn | all maps | EMPEROR Tung | 6 | 30 | 5.00 | 9 | 1.50 |
+| v20 holdn | all maps | Pantheon | 7 | 29 | 4.14 | 10 | 1.43 |
+| v20 holdn | all maps | Torsko | 5 | 27 | 5.40 | 22 | 4.40 |
+| v20 holdn | all maps | Cookie SE | 6 | 38 | 6.33 | 20 | 3.33 |
+| v20 holdn | all maps | Erebus | 7 | 31 | 4.43 | 8 | 1.14 |
+| v20 holdn | without oresund | all | 26 | 115 | 4.42 | 29 | 1.12 |
+| v20 holdn | without oresund | EMPEROR Tung | 5 | 22 | 4.40 | 1 | 0.20 |
+| v20 holdn | without oresund | Pantheon | 6 | 21 | 3.50 | 2 | 0.33 |
+| v20 holdn | without oresund | Torsko | 4 | 19 | 4.75 | 14 | 3.50 |
+| v20 holdn | without oresund | Cookie SE | 5 | 30 | 6.00 | 12 | 2.40 |
+| v20 holdn | without oresund | Erebus | 6 | 23 | 3.83 | 0 | 0.00 |
+v28 pinned five without oresund: games 28, opponent mean r150 connected_ti 1.36, ours 1.36
+v28 other five without oresund: games 28, opponent mean r150 connected_ti 2.82, ours 1.21
+v20 holdn pinned five without oresund: games 26, opponent mean r150 connected_ti 4.42, ours 1.12
+
+pairs (same opponent and map, without oresund; seat may differ: Cookie SE and Erebus sit on the other side in v20):
+| opponent | pairs | opp v28 | opp v20 | ours v28 | ours v20 |
+|---|---|---|---|---|---|
+| Cookie SE | 5 | 2 | 30 | 4 | 12 |
+| EMPEROR Tung | 5 | 6 | 22 | 8 | 1 |
+| Erebus | 6 | 9 | 23 | 2 | 0 |
+| Pantheon | 6 | 14 | 21 | 5 | 2 |
+| Torsko | 4 | 2 | 19 | 11 | 14 |

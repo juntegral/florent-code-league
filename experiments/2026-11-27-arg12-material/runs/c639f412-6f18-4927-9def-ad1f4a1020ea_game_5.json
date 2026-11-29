@@ -1,0 +1,86 @@
+{
+ "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_5",
+ "team": "The Flotte Experience",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 1850081492,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 200
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 200
+    }
+   ],
+   "rounds": [
+    200,
+    200
+   ],
+   "cpu": {
+    "turns": 1727,
+    "p50": 120,
+    "p99": 755,
+    "max": 1822,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   200,
+   200
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 3,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 3,
+   "react_from": 2,
+   "arm_react": "react_pkg3log_2",
+   "cf_react": "react_noc1log_2",
+   "r_part": 3,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 200
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 211
+    }
+   },
+   "rounds": {
+    "arm": 200,
+    "cf": 211
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

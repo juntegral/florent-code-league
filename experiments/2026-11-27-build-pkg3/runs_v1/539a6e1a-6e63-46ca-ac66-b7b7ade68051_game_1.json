@@ -1,0 +1,96 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "seed": 924081363,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 135
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 135
+   }
+  ],
+  "rounds": [
+   135,
+   135
+  ],
+  "cpu": {
+   "turns": 1105,
+   "p50": 158,
+   "p99": 773,
+   "max": 1124,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 135
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 135
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 135
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 135
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 135
+  }
+ },
+ "counted": {
+  "run": "rec_pkg3log",
+  "react_from": null
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   135,
+   135
+  ],
+  "cpu": {
+   "turns": 1105,
+   "p50": 133,
+   "p99": 821,
+   "max": 1033,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

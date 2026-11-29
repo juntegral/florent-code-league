@@ -1,0 +1,31 @@
+v35t_dovre_A_s1          L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1270/2480 1270/3980 1290/4970 pulses=0
+v35t_dovre_B_s1          W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=2480/1270 4300/1270 5790/1270 pulses=0
+v35t_fano_A_s1           L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1660/3620 3170/5140 3840/6130 pulses=0
+v35t_fano_B_s1           W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=3620/1660 5360/3010 6870/3510 pulses=22
+v35t_hallands_A_s1       L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=410/1830 440/4290 440/6710 pulses=0
+v35t_hallands_B_s1       W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1830/410 4420/410 7150/1070 pulses=48
+v35t_heimaey_A_s1        L  242 core_destroyed     tmo/tb=0 ti500/800/end us/them=730/2240 730/2240 730/2240 pulses=0
+v35t_heimaey_B_s1        W  242 core_destroyed     tmo/tb=0 ti500/800/end us/them=2240/730 2240/730 2240/730 pulses=0
+v35t_senja_A_s1          W  540 core_destroyed     tmo/tb=0 ti500/800/end us/them=5510/3250 6080/3530 6080/3530 pulses=0
+v35t_senja_B_s1          L  540 core_destroyed     tmo/tb=0 ti500/800/end us/them=3250/5510 3530/6080 3530/6080 pulses=0
+v35t_tjorn_A_s1          L  202 core_destroyed     tmo/tb=0 ti500/800/end us/them=800/910 800/910 800/910 pulses=0
+v35t_tjorn_B_s1          W  202 core_destroyed     tmo/tb=0 ti500/800/end us/them=910/800 910/800 910/800 pulses=0
+v35tlog_dovre_A_s1       L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1270/2480 1270/3980 1290/4970 pulses=0 err=0 max_us=1194 over10=0 push_reopen=0 raid_stop=0
+v35tlog_dovre_B_s1       W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=2480/1270 4300/1270 5790/1270 pulses=0 err=0 max_us=1382 over10=0 push_reopen=6 raid_stop=0
+v35tlog_fano_A_s1        L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1660/3620 3170/5140 3840/6130 pulses=0 err=0 max_us=1100 over10=0 push_reopen=2 raid_stop=1
+v35tlog_fano_B_s1        W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=3620/1660 5360/3010 6870/3510 pulses=22 err=0 max_us=1232 over10=0 push_reopen=5 raid_stop=0
+v35tlog_hallands_A_s1    L 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=410/1830 440/4290 440/6710 pulses=0 err=0 max_us=1885 over10=0 push_reopen=0 raid_stop=0
+v35tlog_hallands_B_s1    W 1000 titanium_collected tmo/tb=0 ti500/800/end us/them=1830/410 4420/410 7150/1070 pulses=48 err=0 max_us=1573 over10=0 push_reopen=4 raid_stop=0
+v35tlog_heimaey_A_s1     L  242 core_destroyed     tmo/tb=0 ti500/800/end us/them=730/2240 730/2240 730/2240 pulses=0 err=0 max_us=1643 over10=0 push_reopen=0 raid_stop=0
+v35tlog_heimaey_B_s1     W  242 core_destroyed     tmo/tb=0 ti500/800/end us/them=2240/730 2240/730 2240/730 pulses=0 err=0 max_us=857 over10=0 push_reopen=0 raid_stop=0
+v35tlog_senja_A_s1       W  540 core_destroyed     tmo/tb=0 ti500/800/end us/them=5510/3250 6080/3530 6080/3530 pulses=0 err=0 max_us=1857 over10=0 push_reopen=0 raid_stop=0
+v35tlog_senja_B_s1       L  540 core_destroyed     tmo/tb=0 ti500/800/end us/them=3250/5510 3530/6080 3530/6080 pulses=0 err=0 max_us=1553 over10=0 push_reopen=0 raid_stop=0
+v35tlog_tjorn_A_s1       L  202 core_destroyed     tmo/tb=0 ti500/800/end us/them=800/910 800/910 800/910 pulses=0 err=0 max_us=919 over10=0 push_reopen=0 raid_stop=0
+v35tlog_tjorn_B_s1       W  202 core_destroyed     tmo/tb=0 ti500/800/end us/them=910/800 910/800 910/800 pulses=0 err=0 max_us=895 over10=0 push_reopen=0 raid_stop=0
+TOTAL upload copy W-L-D 6-6-0; tmo/traceback lines 0; LOG copies errors 0, over10 0, max unit-turn 1885 us
+EXIT 0
+
+## reference: v34dH vs v34dH, seed 1, --tle 10 (Ti collected r500 r800 end, A/B)
+v34d-v34d dovre B 1000 titanium_collected 1270/2480 1270/3980 1270/4970
+v34d-v34d fano B 1000 titanium_collected 1660/3620 3170/5020 4170/6160
+v34d-v34d hallands B 1000 titanium_collected 410/1830 440/4290 440/6710

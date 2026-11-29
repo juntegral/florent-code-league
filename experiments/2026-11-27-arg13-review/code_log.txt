@@ -1,0 +1,81 @@
+$ git grep -nE "\.lost\b" HEAD -- bots/v15/
+HEAD:bots/v15/builder.py:1424:        self.lost_now = self.mem.lost
+HEAD:bots/v15/builder.py:1427:            if self.mem.lost:
+HEAD:bots/v15/builder.py:1428:                dec_claim.rekill_lost(self, self.mem.lost)
+HEAD:bots/v15/builder.py:1430:        if self.mem.lost:
+HEAD:bots/v15/builder.py:1432:                self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
+HEAD:bots/v15/builder.py:1433:            self.mem.lost = []
+HEAD:bots/v15/dec_claim.py:1219:    (MapMem.lost) become killed tiles; a tile I reopened before is forgotten when it dies again."""
+HEAD:bots/v15/mapmem.py:48:        self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
+HEAD:bots/v15/mapmem.py:282:                    self.lost.append((bkind[i], self.bteam[i], i))
+HEAD:bots/v15/params.py:292:#   MapMem.lost) empty — the tile and its 8 neighbours in its vision, no building on the tile, no enemy spike on the 8
+HEAD:bots/v15/world_home.py:98:        self.lost = {}           # (x, y) -> {"r", "before", "kind"}: line tiles lost to the enemy, flow not back yet
+HEAD:bots/v15/world_home.py:253:                self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
+HEAD:bots/v15/world_home.py:295:        for xy in list(self.lost):
+HEAD:bots/v15/world_home.py:296:            L = self.lost[xy]
+HEAD:bots/v15/world_home.py:298:                del self.lost[xy]
+HEAD:bots/v15/world_home.py:319:        if self.lost:
+
+$ git show HEAD:bots/v15/dec_line.py | sed -n 1776,1779p
+    for xy, h in hs.hits.items():
+        if h["spike"]:
+            continue                          # a spike-touched tile dies before an answer arrives (duel instead)
+        al.append((-hs.weight(core, xy, mine_at), xy, "heal", world_home.g_of(h["k"])))
+
+$ git show HEAD:bots/v15/dec_line.py | sed -n 1266,1270p;1294,1299p
+        return corner(b, ct, r)
+    if mem.bteam[T] == 1 and mem.bkind[T] in LINEK:
+        if ld["was"] is None:
+            ld["was"] = (mem.bkind[T], mem.bdir[T])
+        if not p.heal:
+    if mem.bkind[T] == 0:
+        c = b.core_xy()
+        entr = comms.entrance_tiles(c[0], c[1]) if c is not None else []
+        if ld["was"] is not None and p.rebuild:
+            return rebuild(b, ct, r, adj)
+        if p.ring and (T % W, T // W) in entr:
+
+$ git show HEAD:bots/v15/dec_line.py | sed -n 1846,1856p  (responder candidates: every worker not in bad, nearest first)
+        for n, w in core.workers.items():
+            if n in used or n in bad or n in keep or n in no:
+                continue
+            pos = w.get("pos")
+            if pos is None:
+                continue
+            d = abs(pos[0] - xy[0]) + abs(pos[1] - xy[1])
+            if kind == "heal":
+                h = hs.hits[xy]
+                if not world_home.reach_ok(d, lat, h["hp"], h["k"]):
+                    continue
+
+$ git show HEAD:bots/v15/dec_line.py | sed -n 1886,1890p  (one alert pair carried a round)
+    hs.pairs = [(xy, n) for xy, kind, need in hs.alerts for n in asg.get(xy, [])]
+    if hs.pairs:
+        hs.carry = hs.pairs[r % len(hs.pairs)]
+    elif hs.alerts:
+        hs.carry = (hs.alerts[r % len(hs.alerts)][0], comms.ASG_NONE)
+
+$ git show HEAD:bots/v15/builder.py | sed -n 1479,1480p;1505,1508p  (ld branch before task)
+        elif self.ld_on and not in_squad and not self.eco and dec_line.builder_respond(self, ct, r):
+            st = br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+                    self.do_task(ct, t, r)
+                elif self.script is not None or not self.explore(ct):
+                    busy = False
+                    st = "idle"
+
+$ git show HEAD:bots/v15/comms.py | sed -n 171,177p  (alert word: x 19-24, y 25-30, valid 31)
+def pack_home_alert(x, y):
+    return ((x & 63) << 19 | (y & 63) << 25 | (1 << 31)) & M32
+
+
+def unpack_home_alert(v):
+    """(x, y, valid) of the alert tile carried in the squad word."""
+    return (v >> 19) & 63, (v >> 25) & 63, (v >> 31) & 1
+
+$ git show HEAD:bots/v15/world_home.py | sed -n 204,209p  (known already holds dir)
+                if team == 1 and et in LINE:
+                    info["max"] = ct.get_max_hp(b)
+                    info["hp"] = ct.get_hp(b)
+                    info["dir"] = ct.get_direction(b) if et != EntityType.HARVESTER else None
+                self.known[b] = info
+            seen.add(b)

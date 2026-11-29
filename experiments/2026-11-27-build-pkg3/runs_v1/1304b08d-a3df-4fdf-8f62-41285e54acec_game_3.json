@@ -1,0 +1,139 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_3",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "B",
+ "seed": 526584739,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 291
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 291
+   }
+  ],
+  "rounds": [
+   291,
+   291
+  ],
+  "cpu": {
+   "turns": 1366,
+   "p50": 175,
+   "p99": 554,
+   "max": 945,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 291
+  },
+  "c1log": {
+   "r_div": 214,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 214,
+    "raid start": 215,
+    "raid target": 216,
+    "raid pause": 221
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": 25,
+   "first": {
+    "pass enter": 21,
+    "pass spike": 25,
+    "pass skip": 106,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 179
+  },
+  "c3log": {
+   "r_div": 187,
+   "first": {
+    "lau known": 187,
+    "lau stepoff": 187,
+    "lau avoid": 417,
+    "lau stand_drop": 547
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 566
+  },
+  "pkg3log": {
+   "r_div": 25,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 21,
+    "pass spike": 25,
+    "raid waitsum": 99,
+    "pass skip": 106,
+    "raid name": 133,
+    "raid start": 134,
+    "raid target": 135,
+    "raid spike": 144,
+    "pass none": 150,
+    "raid end": 167,
+    "raid closed": 169
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 212
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_24",
+  "react_from": 24,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 21,
+   "pass spike": 25,
+   "raid waitsum": 99,
+   "pass none": 150,
+   "raid name": 152,
+   "raid start": 153,
+   "raid target": 154,
+   "raid pause": 165,
+   "lau known": 187,
+   "lau stepoff": 187,
+   "raid spike": 195,
+   "raid end": 365,
+   "raid closed": 368,
+   "lau stand_drop": 554
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   568,
+   568
+  ],
+  "cpu": {
+   "turns": 5862,
+   "p50": 42,
+   "p99": 354,
+   "max": 661,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

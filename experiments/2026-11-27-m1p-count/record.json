@@ -1,0 +1,12 @@
+{"date": "2026-11-27", "what": "M1-prime count first (argument 11 section 15)", "by": "argument agent (Opus)", "bots_changed": false, "server_calls": 0, "tickets": 0,
+ "commands": ["FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/m1p_count.py > experiments/2026-11-27-m1p-count/m1p_count.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/cut_timing.py > experiments/2026-11-27-m1p-count/cut_timing.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/stranded.py > experiments/2026-11-27-m1p-count/stranded.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/strand_dist.py > experiments/2026-11-27-m1p-count/strand_dist.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/a_vision.py > experiments/2026-11-27-m1p-count/a_vision.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/a_place.py > experiments/2026-11-27-m1p-count/a_place.md",
+              "FLORENT_SCRATCH=<scratch>/florent python3 -I experiments/2026-11-27-m1p-count/e13_trace.py > experiments/2026-11-27-m1p-count/e13_trace.md"],
+ "failed_commands": 0,
+ "key_counts": {"A_blocked": 18, "A_gate_kept": 16, "A_gate_kept_cost_miss": 11, "A_zero_horizon": 9, "A_zero_cut_before_place": 6, "A_zero_cut_after_place_arm_only_spike": 2,
+                "B_ring_ti_harvesters": 131, "B_gate_kept": 98, "B_games_with_kept_of_30_non_oresund": 29, "band_non_oresund": 27,
+                "F_v20_spike_killed_ti": 70, "F_v20_connected_before_spike": 24, "F_v20_cut_before": 32, "F_v20_never_connected": 14}}

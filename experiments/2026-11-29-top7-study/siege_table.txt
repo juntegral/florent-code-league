@@ -1,0 +1,19 @@
+team              n siege%  nMed  first  dMin  dMed   life    incB    incA   oppTiE   win%sg victims(sum) / spike deaths(sum)
+Clankers        134     84  19.0   26.5   2.0   3.0   57.5     0.5     1.0   1120.0       81 {'conveyor': 3815, 'spike': 1007, 'mine': 337, 'harvester': 262, 'builder_bot': 244} / {'alive': 219, 'no_dmg': 279, 'spike': 1459, 'turret': 42, 'builder': 70}
+Erebus           74     74    13     15     2     3     26     0.0    2.25     1350       42 {'conveyor': 1215, 'spike': 279, 'harvester': 96, 'mine': 83, 'builder_bot': 57} / {'alive': 72, 'no_dmg': 311, 'spike': 439, 'turret': 25, 'builder': 12}
+Fable Maximus   133     66  10.0   15.0   2.0   4.0   30.0     0.0     2.9   4010.0       52 {'conveyor': 2801, 'harvester': 337, 'spike': 189, 'builder_bot': 136, 'mine': 69} / {'spike': 680, 'no_dmg': 12, 'alive': 252, 'turret': 49, 'builder': 18}
+Merch Trader    107     84   9.0   19.5   2.0   3.0   82.0     0.0     2.9   2485.0       50 {'conveyor': 1484, 'spike': 419, 'mine': 191, 'builder_bot': 141, 'harvester': 137} / {'alive': 316, 'spike': 569, 'turret': 19, 'no_dmg': 9, 'builder': 5}
+O(1)             52     65   6.0   44.0   2.0   3.0   67.5     0.4     1.9   1050.0       53 {'conveyor': 666, 'spike': 101, 'builder_bot': 65, 'mine': 50, 'harvester': 25} / {'alive': 107, 'no_dmg': 16, 'spike': 135, 'builder': 9, 'turret': 14}
+Pantheon         72     69   8.5   14.0   2.0   3.0   17.5     0.0     3.3   1040.0       78 {'conveyor': 1043, 'spike': 203, 'harvester': 78, 'mine': 65, 'builder_bot': 43} / {'no_dmg': 281, 'spike': 234, 'alive': 25, 'builder': 12, 'turret': 2}
+TF               39     38     4     23     2     5     54     0.0     5.4     2850       53 {'conveyor': 155, 'spike': 31, 'mine': 26, 'builder_bot': 20, 'harvester': 19} / {'spike': 56, 'alive': 17, 'turret': 3, 'builder': 4, 'no_dmg': 10}
+us               49     53   6.5   33.0   2.0   4.0   77.0     0.5     1.9   2520.0       46 {'conveyor': 420, 'spike': 50, 'harvester': 37, 'mine': 27, 'builder_bot': 22} / {'alive': 57, 'spike': 112, 'turret': 3, 'builder': 5}
+
+siege (>=3 spikes r2<=64 of the enemy core) vs no siege, win% of the attacker, by team:
+  Clankers       siege 91/112   no-siege 4/22
+  Erebus         siege 23/55   no-siege 1/19
+  Fable Maximus  siege 46/88   no-siege 14/45
+  Merch Trader   siege 45/90   no-siege 7/17
+  O(1)           siege 18/34   no-siege 1/18
+  Pantheon       siege 39/50   no-siege 10/22
+  TF             siege 8/15   no-siege 7/24
+  us             siege 12/26   no-siege 4/23

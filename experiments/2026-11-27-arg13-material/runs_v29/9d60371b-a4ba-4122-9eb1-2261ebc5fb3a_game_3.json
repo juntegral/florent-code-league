@@ -1,0 +1,93 @@
+{
+ "gid": "9d60371b-a4ba-4122-9eb1-2261ebc5fb3a_game_3",
+ "team": "Torsko",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1166067841,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 101
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 101
+    }
+   ],
+   "rounds": [
+    101,
+    101
+   ],
+   "cpu": {
+    "turns": 677,
+    "p50": 222,
+    "p99": 678,
+    "max": 850,
+    "tle": 0,
+    "core_p99": 678,
+    "core_max": 746
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   101,
+   101
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 18,
+  "nok2log": null
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 18,
+   "react_from": 17,
+   "arm_react": "react_pkg4log_17",
+   "cf_react": "react_nok1log_17",
+   "r_part": 18,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 101
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 86
+    }
+   },
+   "rounds": {
+    "arm": 101,
+    "cf": 86
+   }
+  }
+ }
+}

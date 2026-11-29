@@ -1,0 +1,146 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1465682950,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 5783,
+   "p50": 126,
+   "p99": 385,
+   "max": 859,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 10,
+    "raid spike": 30,
+    "raid pause": 106,
+    "raid end": 173,
+    "raid closed": 175
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 202
+  },
+  "c2log": {
+   "r_div": 15,
+   "r_div_ents": 15,
+   "first": {
+    "pass spike": 15,
+    "pass enter": 15,
+    "pass none": 150,
+    "pass skip": 161
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 226
+  },
+  "c3log": {
+   "r_div": 212,
+   "r_div_ents": 212,
+   "first": {
+    "lau known": 157,
+    "lau noexit": 157,
+    "lau forced": 157,
+    "lau stepoff": 203,
+    "lau avoid": 212,
+    "lau refuse": 229
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 10,
+    "pass enter": 18,
+    "pass spike": 26,
+    "raid spike": 33,
+    "raid pause": 55,
+    "pass none": 150,
+    "raid end": 167,
+    "raid closed": 169
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 219
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_2",
+  "react_from": 2,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 3,
+   "raid name": 4,
+   "raid start": 5,
+   "raid target": 10,
+   "pass enter": 18,
+   "pass spike": 26,
+   "raid spike": 33,
+   "raid pause": 55,
+   "pass none": 150,
+   "raid end": 338,
+   "raid closed": 340
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   514,
+   514
+  ],
+  "cpu": {
+   "turns": 6590,
+   "p50": 18,
+   "p99": 374,
+   "max": 971,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

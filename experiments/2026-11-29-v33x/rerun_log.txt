@@ -1,0 +1,5 @@
+$ .venv/bin/fcode run $S/up/v32b $S/up/v33x maps/hallands.map26 --seed 1 --tle 10 --json --replay $S/re_hallands_B.replay   (alone, no parallel games)
+$ python3 -I experiments/2026-11-29-v33r/same_play.py $S/re_hallands_B.replay $S/rep/v33x_hallands_B_s1.replay
+same 667
+team B (v33x) top unit-turns of the re-run (exec_time_us, turn, kind): (2249, 516, builder_bot), (1484, 515, builder_bot), (1308, 302, builder_bot), (1266, 370, builder_bot)
+first run: the one 7321 us turn was the core at turn 523 (next highest 1526); the same play re-run alone has no such turn (one-off host jitter, 3 games in parallel).

@@ -1,0 +1,27 @@
+$ python3 -I experiments/2026-11-29-v33r/cuts.py <S>/rows.jsonl
+v33r  senja     seat A  cuts 6   relinked 0   (<=30 rounds 0)  r<=150: cuts 2 relinked by r150 0
+v32b  senja     seat B  cuts 1   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v33r  senja     seat B  cuts 1   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v32b  senja     seat A  cuts 6   relinked 0   (<=30 rounds 0)  r<=150: cuts 2 relinked by r150 0
+v33r  fano      seat A  cuts 3   relinked 1   (<=30 rounds 1)  r<=150: cuts 3 relinked by r150 1
+v32b  fano      seat B  cuts 6   relinked 2   (<=30 rounds 2)  r<=150: cuts 4 relinked by r150 2
+v33r  fano      seat B  cuts 3   relinked 1   (<=30 rounds 0)  r<=150: cuts 3 relinked by r150 1
+v32b  fano      seat A  cuts 7   relinked 4   (<=30 rounds 3)  r<=150: cuts 4 relinked by r150 2
+v33r  dovre     seat A  cuts 2   relinked 1   (<=30 rounds 1)  r<=150: cuts 2 relinked by r150 1
+v32b  dovre     seat B  cuts 3   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v33r  dovre     seat B  cuts 1   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v32b  dovre     seat A  cuts 2   relinked 0   (<=30 rounds 0)  r<=150: cuts 2 relinked by r150 0
+v33r  hallands  seat A  cuts 7   relinked 2   (<=30 rounds 0)  r<=150: cuts 3 relinked by r150 0
+v32b  hallands  seat B  cuts 1   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v33r  hallands  seat B  cuts 5   relinked 2   (<=30 rounds 2)  r<=150: cuts 1 relinked by r150 0
+v32b  hallands  seat A  cuts 3   relinked 2   (<=30 rounds 0)  r<=150: cuts 3 relinked by r150 0
+v33r  tjorn     seat A  cuts 0   relinked 0   (<=30 rounds 0)  r<=150: cuts 0 relinked by r150 0
+v32b  tjorn     seat B  cuts 5   relinked 0   (<=30 rounds 0)  r<=150: cuts 0 relinked by r150 0
+v33r  tjorn     seat B  cuts 5   relinked 0   (<=30 rounds 0)  r<=150: cuts 0 relinked by r150 0
+v32b  tjorn     seat A  cuts 0   relinked 0   (<=30 rounds 0)  r<=150: cuts 0 relinked by r150 0
+v33r  heimaey   seat A  cuts 2   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v32b  heimaey   seat B  cuts 1   relinked 1   (<=30 rounds 1)  r<=150: cuts 1 relinked by r150 1
+v33r  heimaey   seat B  cuts 1   relinked 1   (<=30 rounds 1)  r<=150: cuts 1 relinked by r150 1
+v32b  heimaey   seat A  cuts 2   relinked 0   (<=30 rounds 0)  r<=150: cuts 1 relinked by r150 0
+v32b: cuts 37, relinked 9 (<=30 rounds 6); r<=150 cuts 20, relinked by r150 5
+v33r: cuts 36, relinked 8 (<=30 rounds 5); r<=150 cuts 18, relinked by r150 4

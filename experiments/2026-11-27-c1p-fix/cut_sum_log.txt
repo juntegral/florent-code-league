@@ -1,0 +1,87 @@
+$ python3 -I experiments/2026-11-27-c1p-fix/cut_sum.py
+scenes (fidfix C1 with a raid spike <= r150 in cut.json): 46 of fidfix 48
+M per raid: median 29.0, min 19, max 41
+counterfactual PUPPET lines in [r_name, close] by class: {'drift': 4038, 'X14': 143, 'E3l': 3, 'X12': 511, 'E3h': 549, 'E3s': 189}
+first drift line (kind, action, before / after b1 - 1): {('FAIL', 'move', 'pre-b1'): 15, ('FAIL', 'spike', 'pre-b1'): 8, ('FAIL', 'move', 'post'): 7, ('FAIL', 'spike', 'post'): 5, ('FAIL', 'build', 'post'): 5, ('FAIL', 'build', 'pre-b1'): 2, ('FAIL', 'fire', 'pre-b1'): 1, ('REPATH', 'catch-up', 'post'): 1, ('RETRY', 'spike', 'pre-b1'): 1, ('RETRY', 'spike', 'post'): 1}
+[rule] cut - b1: median -7.5, q25 -34, q75 8 | cut <= b1: 29 | window < M: 44 | out of local fidelity: 6 | unmeasurable 44 / 46 = 0.957
+   R0: counted hits measurable 2 | cost miss 1 / 2 = 0.50 | L median -35.449999999999996 | us med -14.5 op med 33.0 K med 87.0 cost med 168.7
+   S: counted hits measurable 2 | cost miss 2 / 2 = 1.00 | L median -141.8 | us med 0.0 op med 33.0 K med 87.0 cost med 311.3
+[from_b1] cut - b1: median 3.0, q25 -1, q75 12 | cut <= b1: 16 | window < M: 44 | out of local fidelity: 6 | unmeasurable 44 / 46 = 0.957
+   R0: counted hits measurable 2 | cost miss 1 / 2 = 0.50 | L median -35.449999999999996 | us med -14.5 op med 33.0 K med 87.0 cost med 168.7
+   S: counted hits measurable 2 | cost miss 2 / 2 = 1.00 | L median -141.8 | us med 0.0 op med 33.0 K med 87.0 cost med 311.3
+[with_arm] cut - b1: median -7.5, q25 -34, q75 8 | cut <= b1: 29 | window < M: 44 | out of local fidelity: 6 | unmeasurable 44 / 46 = 0.957
+   R0: counted hits measurable 2 | cost miss 1 / 2 = 0.50 | L median -35.449999999999996 | us med -14.5 op med 33.0 K med 87.0 cost med 168.7
+   S: counted hits measurable 2 | cost miss 2 / 2 = 1.00 | L median -141.8 | us med 0.0 op med 33.0 K med 87.0 cost med 311.3
+
+local form (16.1 (iii)): local cut, local cut-flow + K value (no us side); cost miss among measurable counted hits
+   R0: unmeasurable 29 / 46 | hits 16 (opponents 10) | cost miss 12 | L median -28.549999999999983
+   S: unmeasurable 29 / 46 | hits 16 (opponents 10) | cost miss 16 | L median -178.7
+   S without the local cut (the same hits): cost miss 16 | L median -155.0
+
+C2 pairs (nothing detached; the proxy of how fast a same-puppet counterfactual leaves the record when the part only adds
+spikes): first pass spike <= r150
+   [rule] scenes 21 | cut - b1 median 18 q25 7 q75 29 | cut - b1 < 30: 16 | no drift line in [r_part, close]: 1
+   [local] scenes 21 | cut - b1 median 28 q25 13 q75 47 | cut - b1 < 30: 13 | no drift line in [r_part, close]: 4
+   [rule] C2 proxy of the 1/3 rule (window < M of the same game, or out of local fidelity): 15 / 21 = 0.714
+   [local] C2 proxy of the 1/3 rule (window < M of the same game, or out of local fidelity): 12 / 21 = 0.571
+sensitivity (description, not the rule): M = 9 (the kill window only), rule cut
+   C1: unmeasurable 35 / 46 = 0.761
+   C2: unmeasurable 6 / 21 = 0.286
+
+old window (no cut, close) for comparison, the same hits as 15.3 with E3:
+   R0: hits 38 | cost miss 24 | L median -167.0
+   S: hits 38 | cost miss 21 | L median -19.150000000000006
+
+scale terms (S model): builder tax to gone median 85.7 sum 3198 | to close median 90.69999999999999 | spike tax to close median 35.7 | spike tax after close (not counted) sum 1243
+gone_S - r_name: median 183.0 | gone at 190 (close): 26 / 38
+
+opponent heals on tiles the part's spikes hit (arm, [b1, close]; reaction, not drift): per opponent (raids, heals)
+   {'AlphaDuck': (4, 136), 'Cookie SE': (6, 113), 'EMPEROR Tung': (4, 62), 'Erebus': (5, 13), 'Merch Trader': (4, 87), 'O(1)': (6, 227), 'Pantheon': (3, 58), 'TF': (4, 118), 'The Flotte Experience': (5, 20), 'Torsko': (5, 62)}
+
+per scene: team map r0 b1 cut(rule) cut(from_b1) M | local ok | first drift line
+   Erebus senja 5 134 26 133 19 | False | [26, 'FAIL', 'drift', 'move', [24, 19]]
+   Erebus fano 71 148 77 149 37 | True | [77, 'FAIL', 'drift', 'spike', [7, 7]]
+   Erebus dovre 5 66 57 68 28 | True | [57, 'FAIL', 'drift', 'move', [13, 9]]
+   Erebus hallands 4 55 45 54 27 | True | [45, 'FAIL', 'drift', 'move', [20, 25]]
+   Erebus tjorn 4 32 11 32 27 | True | [11, 'FAIL', 'drift', 'move', [11, 17]]
+   Torsko senja 5 87 75 99 26 | True | [75, 'FAIL', 'drift', 'build', [24, 14]]
+   Torsko fano 34 49 60 60 37 | True | [60, 'FAIL', 'drift', 'move', [6, 3]]
+   Torsko dovre 5 48 53 53 29 | True | [53, 'FAIL', 'drift', 'move', [9, 1]]
+   Torsko hallands 4 44 66 66 29 | True | [66, 'FAIL', 'drift', 'move', [26, 27]]
+   Torsko heimaey 5 38 39 39 27 | False | [39, 'FAIL', 'drift', 'move', [15, 14]]
+   EMPEROR Tu dovre 5 62 8 63 28 | True | [8, 'FAIL', 'drift', 'spike', [29, 29]]
+   EMPEROR Tu hallands 4 45 10 46 29 | True | [10, 'FAIL', 'drift', 'spike', [27, 30]]
+   EMPEROR Tu tjorn 4 116 8 115 30 | False | [8, 'FAIL', 'drift', 'spike', [16, 12]]
+   EMPEROR Tu heimaey 5 33 13 36 29 | False | [13, 'FAIL', 'drift', 'spike', [20, 15]]
+   O(1) senja 5 96 34 123 32 | True | [34, 'FAIL', 'drift', 'fire', [20, 10]]
+   O(1) fano 83 92 120 120 33 | True | [120, 'FAIL', 'drift', 'spike', [6, 6]]
+   O(1) dovre 5 71 50 70 28 | True | [50, 'FAIL', 'drift', 'move', [10, 9]]
+   O(1) hallands 4 44 47 47 29 | True | [47, 'FAIL', 'drift', 'build', [6, 9]]
+   O(1) tjorn 4 100 31 100 29 | True | [31, 'FAIL', 'drift', 'spike', [4, 16]]
+   O(1) heimaey 5 34 50 50 29 | True | [50, 'FAIL', 'drift', 'move', [5, 12]]
+   AlphaDuck fano 46 76 52 79 30 | True | [52, 'FAIL', 'drift', 'spike', [13, 8]]
+   AlphaDuck dovre 5 81 74 80 29 | True | [74, 'FAIL', 'drift', 'move', [13, 20]]
+   AlphaDuck hallands 4 44 48 48 30 | True | [48, 'FAIL', 'drift', 'build', [27, 25]]
+   AlphaDuck heimaey 5 23 34 34 30 | True | [34, 'FAIL', 'drift', 'move', [20, 15]]
+   Merch Trad dovre 5 103 33 108 29 | True | [33, 'FAIL', 'drift', 'move', [6, 7]]
+   Merch Trad hallands 4 52 42 54 31 | True | [42, 'FAIL', 'drift', 'build', [4, 10]]
+   Merch Trad tjorn 4 103 30 102 22 | True | [30, 'FAIL', 'drift', 'spike', [4, 11]]
+   Merch Trad heimaey 5 48 48 48 36 | True | [48, 'FAIL', 'drift', 'spike', [6, 3]]
+   The Flotte senja 5 76 84 84 32 | True | [84, 'FAIL', 'drift', 'move', [23, 6]]
+   The Flotte fano 52 75 55 74 40 | False | [55, 'FAIL', 'drift', 'move', [7, 6]]
+   The Flotte dovre 5 70 65 69 28 | True | [65, 'FAIL', 'drift', 'move', [13, 9]]
+   The Flotte hallands 4 48 84 84 29 | True | [84, 'REPATH', 'drift', 'catch-up', [25, 27]]
+   The Flotte heimaey 5 36 44 44 30 | True | [44, 'FAIL', 'drift', 'build', [14, 16]]
+   Pantheon dovre 5 55 45 68 30 | True | [45, 'FAIL', 'drift', 'move', [7, 5]]
+   Pantheon hallands 4 45 44 44 29 | True | [44, 'FAIL', 'drift', 'spike', [6, 5]]
+   Pantheon tjorn 4 140 17 152 34 | True | [17, 'FAIL', 'drift', 'move', [6, 14]]
+   Cookie SE senja 5 96 23 95 22 | True | [23, 'FAIL', 'drift', 'move', [23, 18]]
+   Cookie SE fano 25 69 35 68 41 | False | [35, 'FAIL', 'drift', 'move', [7, 3]]
+   Cookie SE dovre 5 63 59 79 25 | True | [59, 'FAIL', 'drift', 'move', [14, 9]]
+   Cookie SE hallands 4 54 66 66 28 | True | [66, 'FAIL', 'drift', 'spike', [7, 2]]
+   Cookie SE tjorn 4 16 44 44 31 | True | [44, 'FAIL', 'drift', 'build', [5, 15]]
+   Cookie SE heimaey 5 51 45 50 30 | True | [45, 'RETRY', 'drift', 'spike', [24, 8]]
+   TF dovre 5 54 77 77 27 | True | [77, 'FAIL', 'drift', 'spike', [28, 25]]
+   TF hallands 4 46 63 63 27 | True | [63, 'RETRY', 'drift', 'spike', [6, 4]]
+   TF tjorn 4 20 12 19 29 | True | [12, 'FAIL', 'drift', 'move', [9, 17]]
+   TF heimaey 5 26 69 69 28 | True | [69, 'FAIL', 'drift', 'build', [16, 18]]

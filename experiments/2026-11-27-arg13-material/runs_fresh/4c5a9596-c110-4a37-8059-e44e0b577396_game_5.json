@@ -1,0 +1,58 @@
+{
+ "gid": "4c5a9596-c110-4a37-8059-e44e0b577396_game_5",
+ "team": "Pantheon",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 843582391,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 257
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 257
+    }
+   ],
+   "rounds": [
+    257,
+    257
+   ],
+   "cpu": {
+    "turns": 1360,
+    "p50": 157,
+    "p99": 692,
+    "max": 1116,
+    "tle": 0,
+    "core_p99": 440,
+    "core_max": 493
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": null
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}
