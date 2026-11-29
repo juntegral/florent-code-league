@@ -1,0 +1,90 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_2",
+ "team": "Torsko",
+ "map": "oresund",
+ "seat": "A",
+ "seed": 115335628,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 35,
+   "p99": 92,
+   "max": 528,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  }
+ },
+ "counted": {
+  "run": "rec_pkg3log",
+  "react_from": null
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 51,
+   "p99": 119,
+   "max": 644,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

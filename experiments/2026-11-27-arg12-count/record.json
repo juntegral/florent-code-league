@@ -1,0 +1,24 @@
+{
+ "experiment": "2026-11-27-arg12-count",
+ "stage": "2 count first (no verdict)",
+ "for": "docs/selection-argument-12.md",
+ "env": "FLORENT_SCRATCH=<scratch>/florent/replays (replays outside the repo)",
+ "commands": [
+  "python3 -I experiments/2026-11-27-arg12-count/inventory.py > experiments/2026-11-27-arg12-count/inventory_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/count.py > experiments/2026-11-27-arg12-count/count_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/tables.py > experiments/2026-11-27-arg12-count/tables.md",
+  "python3 -I experiments/2026-11-27-arg12-count/topside.py > experiments/2026-11-27-arg12-count/topside_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/offkind.py > experiments/2026-11-27-arg12-count/offkind_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/minedeath.py > experiments/2026-11-27-arg12-count/minedeath_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/minedetect.py > experiments/2026-11-27-arg12-count/minedetect_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/cull.py > experiments/2026-11-27-arg12-count/cull_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-count/bands.py > experiments/2026-11-27-arg12-count/bands_log.txt"
+ ],
+ "games": 86,
+ "decode_errors": 0,
+ "failed_commands": 0,
+ "filters": "holdout.py with both team ids and sealed/verdict maps before any decode (inventory.py); refuse_holdout with both ids before each decode (count.py, minedeath.py, minedetect.py); match_info never opened",
+ "bot_changes": 0,
+ "server_calls": 0,
+ "downloads": 0
+}

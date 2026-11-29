@@ -1,0 +1,54 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg13-material/ident13.py > experiments/2026-11-27-arg13-material/ident13_log.txt
+
+## v29: 70 games listed, runs recorded 70, errors 0, held-out 0, forbidden-map 0
+
+| group | games | first run: first divergence none | reruns needed | final: none | result and rounds same | log copy = server | log copy = pkg4 run | log copy first run diverged (then identical on rerun) | timed-out turns | V3ERR lines | per-game p99 us median | p99 max | single turn max us |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 70 | 70 | 0 | 70 | 70 | 70 | 70 | 1 | 0 | 0 | 604.5 | 1018 | 2198 |
+| EMPEROR Tung | 14 | 14 | 0 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 603.0 | 1018 | 1731 |
+| Pantheon | 14 | 14 | 0 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 616.5 | 840 | 2183 |
+| Torsko | 14 | 14 | 0 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 668.5 | 887 | 1868 |
+| Cookie SE | 14 | 14 | 0 | 14 | 14 | 14 | 14 | 1 | 0 | 0 | 648.5 | 803 | 1404 |
+| Erebus | 14 | 14 | 0 | 14 | 14 | 14 | 14 | 0 | 0 | 0 | 584.5 | 703 | 2198 |
+
+games with a divergence in the final run: 0 []
+
+per ticket (match id prefix): games, identity none
+| ticket | opponent | games | identity none |
+|---|---|---|---|
+| 791826a9 | Cookie SE | 7 | 7 |
+| a789d8f1 | Cookie SE | 7 | 7 |
+| 269dc43e | EMPEROR Tung | 7 | 7 |
+| b8fb2a94 | EMPEROR Tung | 7 | 7 |
+| 90b52915 | Erebus | 7 | 7 |
+| 950ad9ac | Erebus | 7 | 7 |
+| 0a36f020 | Pantheon | 7 | 7 |
+| 280202d3 | Pantheon | 7 | 7 |
+| 90f66f93 | Torsko | 7 | 7 |
+| 9d60371b | Torsko | 7 | 7 |
+
+## fresh: 56 games listed, runs recorded 56, errors 0, held-out 0, forbidden-map 0
+
+| group | games | first run: first divergence none | reruns needed | final: none | result and rounds same | baselog (+LOG) = server | - | - | timed-out turns | V3ERR lines | per-game p99 us median | p99 max | single turn max us |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 56 | 56 | 0 | 56 | 56 | 56 | - | - | 0 | 0 | 545.0 | 835 | 2092 |
+| EMPEROR Tung | 14 | 14 | 0 | 14 | 14 | 14 | - | - | 0 | 0 | 514.0 | 835 | 2092 |
+| Pantheon | 14 | 14 | 0 | 14 | 14 | 14 | - | - | 0 | 0 | 588.5 | 767 | 1827 |
+| Torsko | 7 | 7 | 0 | 7 | 7 | 7 | - | - | 0 | 0 | 596 | 623 | 1900 |
+| Cookie SE | 14 | 14 | 0 | 14 | 14 | 14 | - | - | 0 | 0 | 545.0 | 786 | 2027 |
+| Erebus | 7 | 7 | 0 | 7 | 7 | 7 | - | - | 0 | 0 | 519 | 627 | 1221 |
+
+games with a divergence in the final run: 0 []
+
+per ticket (match id prefix): games, identity none
+| ticket | opponent | games | identity none |
+|---|---|---|---|
+| 262544b2 | Cookie SE | 7 | 7 |
+| 72d8c19f | Cookie SE | 7 | 7 |
+| c3c5a9ab | EMPEROR Tung | 7 | 7 |
+| ea974095 | EMPEROR Tung | 7 | 7 |
+| bb152508 | Erebus | 7 | 7 |
+| 2e768752 | Pantheon | 7 | 7 |
+| 4c5a9596 | Pantheon | 7 | 7 |
+| 79374a83 | Torsko | 7 | 7 |
+

@@ -1,0 +1,90 @@
+{
+ "name": "build-pkg4",
+ "date": "2026-11-27",
+ "code_commits": [
+  "4412e24"
+ ],
+ "spec": "docs/selection-argument-13.md 12.10, amended by 13 (K1 mine_any) and 14 (14.2 DL, 14.3 mine_any only); later sections win",
+ "base": "BASE26 at HEAD cd8d1f8 (PKG3 code present, off); PKG4_ON3 = PKG3 + K1 + K2",
+ "probes": {
+  "all": "47/47 PASS (probes_all.txt)",
+  "new": 0,
+  "lint_citations": "register 108, (a) 0 (b) 0 (r) 0",
+  "rules_relied_on": "R-MIN-01/02/03/05/07/08/09/10/11, R-SPK-01/02/03/05, R-BLD-02/04, R-STORE-03, R-CORE-12, R-SCALE-01/04, R-CNV-01/02/03, R-DES-01: all confirmed"
+ },
+ "identity": {
+  "S1_grid": {
+   "pairs": 48,
+   "same": 48,
+   "bad_runs": 0,
+   "timed_out_turns": 0,
+   "base": "rows_idbase.jsonl of build-pkg3 (65870c0 base26+MARK)",
+   "cand": "4412e24 tree id_pkg4off = PKG4_BASE+MARK"
+  },
+  "S1_server_35": {
+   "off_eq_server": 35,
+   "baselog_eq_server": 35,
+   "plain_eq_log": 35,
+   "tle": 10
+  },
+  "S2": {
+   "K1_k1b26log": {
+    "none": 6,
+    "eq_first": 24,
+    "after": 5,
+    "violations": 0
+   },
+   "K2_nok1log": {
+    "none": 12,
+    "eq_first": 19,
+    "after": 4,
+    "violations": 0
+   },
+   "PKG4_pkg4log": {
+    "none": 5,
+    "eq_first": 26,
+    "after": 4,
+    "violations": 0
+   }
+  },
+  "S3_k1b26log": "= S2 K1: 0 violations of 35",
+  "ON3": {
+   "pkg3log_eq_pkg3_build_record": 35,
+   "pkg4on3_vs_pkg3_before_first_K": 0,
+   "none": 5,
+   "after_first_K": 30
+  }
+ },
+ "presend_stops": {
+  "ga_cost": "3/7 cost misses (hit games) -> pass",
+  "na_hit_opponents": "3 (EMPEROR 1, Erebus 3, Torsko 3) -> pass",
+  "da_unexplained": "0 (hit 7, a2 3, a1 2) -> pass",
+  "ra_precision": "200/221 = 90.5% -> pass (near)",
+  "ra_recall_mine_any": "83/94 = 88.3% (>= 81%) -> pass",
+  "identity": "pass",
+  "k1_removal_rule_12_3_da": "not triggered"
+ },
+ "checks": {
+  "params_lint": "owner 0, value rules 0 (NEVER_BOTH + REQUIRES)",
+  "shadow_lint": 0,
+  "upload_lint": "off 0, pkg4 0, pkg4on3 0",
+  "loop_tests": "101 OK",
+  "ops_tests": "29 + 8 + 9 + 8 OK",
+  "caught_exceptions": 0
+ },
+ "smoke_30": {
+  "k1_mine_le150_games": "27/30 (band 49/60)",
+  "k2_live_relink_alert_le150_games": "9/30 (band 11/60)",
+  "k2_first_alert_dead_upstream_games": 12,
+  "mines_total": 192,
+  "relink_builds": 56,
+  "oresund_K_lines": 0,
+  "hv_prediction_eq_engine": "377/377"
+ },
+ "upload_hashes": {
+  "pkg4": "643c39ad7441aeeb",
+  "pkg4on3": "8bc332373245e1a4",
+  "off": "efaa2db955d6a492"
+ },
+ "not_done": "no upload, no activation, no tickets, no server calls"
+}

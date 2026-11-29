@@ -1,0 +1,30 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/c3n28.py (60 v28 non-oresund games)
+
+## v28 (PKG3)
+| opponent | games | A known-adjacent (truth) | A (DL) | A1 thrown next (DL) | X exposure (truth) | X (DL) | T_all | T_known (truth) | T_known (DL) | T_known/100X (truth) | T_known/100X (DL) | new | known | unseen | none | none y3-cand | older than all | <=r150 | y4 | y5 mand. | y5 opt. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| total | 60 | 0 | 2 | 2 | 1683 | 1714 | 3 | 0 | 2 | 0.00 | 0.12 | 3 | 0 | 0 | 0 | 0 | 3 | 2 | 3 | 0 | 0 |
+| EMPEROR Tung | 6 | 0 | 0 | 0 | 98 | 99 | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Pantheon | 6 | 0 | 0 | 0 | 516 | 522 | 1 | 0 | 0 | 0.00 | 0.00 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| Torsko | 6 | 0 | 0 | 0 | 305 | 308 | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cookie SE | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Erebus | 6 | 0 | 2 | 2 | 704 | 718 | 2 | 0 | 2 | 0.00 | 0.28 | 2 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 0 | 0 |
+| Merch Trader | 6 | 0 | 0 | 0 | 33 | 36 | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| TF | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| O(1) | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| The Flotte Experience | 6 | 0 | 0 | 0 | 27 | 31 | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AlphaDuck | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## v20 holdn window (base26)
+| opponent | games | A known-adjacent (truth) | A (DL) | A1 thrown next (DL) | X exposure (truth) | X (DL) | T_all | T_known (truth) | T_known (DL) | T_known/100X (truth) | T_known/100X (DL) | new | known | unseen | none | none y3-cand | older than all | <=r150 | y4 | y5 mand. | y5 opt. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| total | 30 | 10 | 0 | 0 | 616 | 0 | 24 | 6 | 0 | 0.97 | - | 9 | 6 | 0 | 9 | 9 | 9 | 2 | 0 | 0 | 0 |
+| EMPEROR Tung | 6 | 1 | 0 | 0 | 43 | 0 | 2 | 1 | 0 | 2.33 | - | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Pantheon | 6 | 2 | 0 | 0 | 92 | 0 | 11 | 2 | 0 | 2.17 | - | 3 | 2 | 0 | 6 | 6 | 3 | 0 | 0 | 0 | 0 |
+| Torsko | 6 | 4 | 0 | 0 | 392 | 0 | 0 | 0 | 0 | 0.00 | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cookie SE | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Erebus | 6 | 3 | 0 | 0 | 89 | 0 | 11 | 3 | 0 | 3.37 | - | 6 | 3 | 0 | 2 | 2 | 6 | 1 | 0 | 0 | 0 |
+
+A (DL) labels in v28 (builder-rounds at Chebyshev 1 of a known launcher): {'A_lab_y4': 2}
+unexplained A rounds (no y4/y5-mandatory label): []
+divergent record runs (cut): []

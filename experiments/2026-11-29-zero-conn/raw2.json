@@ -1,0 +1,2516 @@
+[
+{
+"gid": "dd64ecb2-812a-44df-b490-306e6a102b7b_game_5",
+"v": 31,
+"opp": "Merch Trader",
+"map": "hallands",
+"seat": "B",
+"rounds": 614,
+"core": [
+28,
+28
+],
+"ecore": [
+1,
+1
+],
+"harv": [
+{
+"id": 696037566,
+"xy": [
+25,
+21
+],
+"born": 28,
+"cd": 7,
+"first_conn": 28,
+"died": 49,
+"dcause": "spike",
+"belts_near3": 20,
+"cuts": [],
+"builder": 230700758
+},
+{
+"id": 936593033,
+"xy": [
+17,
+9
+],
+"born": 39,
+"cd": 19,
+"first_conn": null,
+"died": null,
+"dcause": null,
+"belts_near3": 0,
+"cuts": [],
+"builder": 513437954
+},
+{
+"id": 958048774,
+"xy": [
+25,
+17
+],
+"born": 87,
+"cd": 11,
+"first_conn": null,
+"died": null,
+"dcause": null,
+"belts_near3": 6,
+"cuts": [],
+"builder": 621112673
+}
+],
+"builders": [
+{
+"id": 230700758,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 8.5,
+"min_enemy_core_d": 25,
+"builds": {
+"conveyor/home": 9,
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 9.7,
+"min_enemy_core_d": 25,
+"builds": {
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 21.9,
+"min_enemy_core_d": 20,
+"builds": {}
+}
+}
+},
+{
+"id": 513437954,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 13.1,
+"min_enemy_core_d": 13,
+"builds": {
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 6.6,
+"min_enemy_core_d": 16,
+"builds": {
+"conveyor/home": 5
+}
+},
+"100": {
+"mean_core_d": 7.4,
+"min_enemy_core_d": 20,
+"builds": {
+"conveyor/home": 3,
+"conveyor/far": 5
+}
+}
+}
+},
+{
+"id": 551122703,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 15.2,
+"min_enemy_core_d": 7,
+"builds": {
+"spike/far": 1
+}
+},
+"50": {
+"mean_core_d": 26.2,
+"min_enemy_core_d": 3,
+"builds": {
+"spike/far": 3
+}
+},
+"100": {
+"mean_core_d": 27.0,
+"min_enemy_core_d": 4,
+"builds": {}
+}
+}
+},
+{
+"id": 621112673,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 4.9,
+"min_enemy_core_d": 24,
+"builds": {
+"conveyor/home": 5,
+"conveyor/far": 3,
+"mine/home": 1,
+"spike/home": 1
+}
+},
+"50": {
+"mean_core_d": 6.6,
+"min_enemy_core_d": 23,
+"builds": {
+"spike/far": 1,
+"conveyor/far": 3,
+"harvester/far": 1
+}
+},
+"100": {
+"mean_core_d": 5.3,
+"min_enemy_core_d": 27,
+"builds": {
+"conveyor/home": 6,
+"conveyor/far": 5
+}
+}
+}
+}
+]
+},
+{
+"gid": "78ef6d42-be27-4cbf-af24-81ec7edbf3e0_game_3",
+"v": 31,
+"opp": "Fable Maximus",
+"map": "fano",
+"seat": "B",
+"rounds": 198,
+"core": [
+11,
+11
+],
+"ecore": [
+3,
+3
+],
+"harv": [
+{
+"id": 304641831,
+"xy": [
+14,
+7
+],
+"born": 13,
+"cd": 4,
+"first_conn": 13,
+"died": 75,
+"dcause": "spike",
+"belts_near3": 10,
+"cuts": [
+{
+"r": 71,
+"cause": "spike",
+"tile": [
+13,
+7
+],
+"d_core": 4,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 66,
+"died": 95,
+"d_core": 3,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "spike"
+},
+"relink_belts": 1,
+"relink_lost": 0,
+"first_relink_r": 148,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 736926036
+},
+{
+"id": 783882429,
+"xy": [
+11,
+5
+],
+"born": 14,
+"cd": 6,
+"first_conn": 14,
+"died": 81,
+"dcause": "spike",
+"belts_near3": 5,
+"cuts": [
+{
+"r": 18,
+"cause": "spike",
+"tile": [
+11,
+8
+],
+"d_core": 3,
+"d_harv": 3,
+"reconn": 43,
+"kind": "conveyor",
+"spike": {
+"born": 13,
+"died": 30,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "spike"
+},
+"relink_belts": 5,
+"relink_lost": 3,
+"first_relink_r": 35,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 6
+},
+{
+"r": 77,
+"cause": "spike",
+"tile": [
+11,
+6
+],
+"d_core": 5,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 72,
+"died": 94,
+"d_core": 5,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "spike"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 2
+}
+],
+"builder": 408444762
+},
+{
+"id": 210685172,
+"xy": [
+7,
+14
+],
+"born": 14,
+"cd": 4,
+"first_conn": 14,
+"died": 63,
+"dcause": "spike",
+"belts_near3": 11,
+"cuts": [
+{
+"r": 47,
+"cause": "spike",
+"tile": [
+8,
+13
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 42,
+"died": 61,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 6,
+"relink_lost": 6,
+"first_relink_r": 66,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 1,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 212104273
+}
+],
+"builders": [
+{
+"id": 212104273,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 2.6,
+"min_enemy_core_d": 6,
+"builds": {
+"conveyor/home": 7,
+"harvester/home": 1,
+"mine/home": 3
+}
+},
+"50": {
+"mean_core_d": 2.1,
+"min_enemy_core_d": 5,
+"builds": {
+"gunner/home": 1,
+"conveyor/home": 1,
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 3.5,
+"min_enemy_core_d": 5,
+"builds": {
+"spike/home": 1,
+"conveyor/home": 1
+}
+}
+}
+},
+{
+"id": 408444762,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.2,
+"min_enemy_core_d": 5,
+"builds": {
+"conveyor/home": 6,
+"harvester/home": 1
+}
+},
+"50": {
+"mean_core_d": 5.2,
+"min_enemy_core_d": 4,
+"builds": {
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 8.0,
+"min_enemy_core_d": 5,
+"builds": {}
+}
+}
+},
+{
+"id": 658711687,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.3,
+"min_enemy_core_d": 5,
+"builds": {
+"conveyor/home": 5,
+"harvester/home": 1,
+"spike/home": 1
+}
+},
+"50": {
+"mean_core_d": 4.8,
+"min_enemy_core_d": 7,
+"builds": {
+"conveyor/home": 2,
+"gunner/home": 1,
+"spike/home": 2
+}
+},
+"100": {
+"mean_core_d": 3.6,
+"min_enemy_core_d": 5,
+"builds": {
+"conveyor/home": 2
+}
+}
+}
+},
+{
+"id": 736926036,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.3,
+"min_enemy_core_d": 6,
+"builds": {
+"conveyor/home": 7,
+"harvester/home": 1,
+"mine/home": 1
+}
+},
+"50": {
+"mean_core_d": 3.0,
+"min_enemy_core_d": 6,
+"builds": {
+"mine/home": 1,
+"conveyor/home": 1,
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 8.0,
+"min_enemy_core_d": 3,
+"builds": {
+"conveyor/home": 2
+}
+}
+}
+}
+]
+},
+{
+"gid": "ae24030e-0269-4ab9-a501-18fd1c06abd9_game_1",
+"v": 31,
+"opp": "Pantheon",
+"map": "senja",
+"seat": "A",
+"rounds": 208,
+"core": [
+18,
+3
+],
+"ecore": [
+18,
+21
+],
+"harv": [
+{
+"id": 585911356,
+"xy": [
+22,
+1
+],
+"born": 13,
+"cd": 3,
+"first_conn": 13,
+"died": null,
+"dcause": null,
+"belts_near3": 8,
+"cuts": [
+{
+"r": 72,
+"cause": "spike",
+"tile": [
+19,
+2
+],
+"d_core": 1,
+"d_harv": 3,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 67,
+"died": 84,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "self_removed"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 7,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 1
+}
+],
+"builder": 191328120
+},
+{
+"id": 702549994,
+"xy": [
+23,
+7
+],
+"born": 15,
+"cd": 4,
+"first_conn": 15,
+"died": null,
+"dcause": null,
+"belts_near3": 12,
+"cuts": [
+{
+"r": 99,
+"cause": "spike",
+"tile": [
+22,
+6
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 94,
+"died": 111,
+"d_core": 3,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "self_removed"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 6,
+"enemy_spikes_within2_alive150": 1,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 524567989
+},
+{
+"id": 717903199,
+"xy": [
+22,
+8
+],
+"born": 26,
+"cd": 4,
+"first_conn": 26,
+"died": 95,
+"dcause": "spike",
+"belts_near3": 11,
+"cuts": [
+{
+"r": 51,
+"cause": "spike",
+"tile": [
+22,
+7
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": 58,
+"kind": "conveyor",
+"spike": {
+"born": 46,
+"died": 54,
+"d_core": 4,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 1,
+"relink_lost": 1,
+"first_relink_r": 58,
+"our_builders_within6_after": 7,
+"enemy_spikes_within2_alive150": 1,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 524567989
+},
+{
+"id": 58951100,
+"xy": [
+23,
+1
+],
+"born": 27,
+"cd": 4,
+"first_conn": 27,
+"died": null,
+"dcause": null,
+"belts_near3": 5,
+"cuts": [
+{
+"r": 72,
+"cause": "spike",
+"tile": [
+19,
+2
+],
+"d_core": 1,
+"d_harv": 4,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 67,
+"died": 84,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "self_removed"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 7,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 1
+}
+],
+"builder": 191328120
+}
+],
+"builders": [
+{
+"id": 70854255,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 1.5,
+"min_enemy_core_d": 15,
+"builds": {
+"conveyor/home": 3,
+"harvester/home": 1,
+"spike/home": 1,
+"mine/home": 5
+}
+},
+"50": {
+"mean_core_d": 2.4,
+"min_enemy_core_d": 14,
+"builds": {
+"conveyor/home": 4
+}
+},
+"100": {
+"mean_core_d": 2.0,
+"min_enemy_core_d": 15,
+"builds": {}
+}
+}
+},
+{
+"id": 191328120,
+"born": 1,
+"died": 143,
+"cause": "turret",
+"death_xy": [
+20,
+4
+],
+"win": {
+"0": {
+"mean_core_d": 3.1,
+"min_enemy_core_d": 17,
+"builds": {
+"conveyor/home": 10,
+"harvester/home": 2,
+"mine/home": 2
+}
+},
+"50": {
+"mean_core_d": 1.8,
+"min_enemy_core_d": 16,
+"builds": {
+"conveyor/home": 1,
+"mine/home": 1,
+"spike/home": 3
+}
+},
+"100": {
+"mean_core_d": 1.9,
+"min_enemy_core_d": 17,
+"builds": {}
+}
+}
+},
+{
+"id": 299745929,
+"born": 102,
+"died": 136,
+"cause": "spike",
+"death_xy": [
+17,
+5
+],
+"win": {
+"100": {
+"mean_core_d": 1.5,
+"min_enemy_core_d": 15,
+"builds": {}
+}
+}
+},
+{
+"id": 344182411,
+"born": 74,
+"died": 139,
+"cause": "turret",
+"death_xy": [
+20,
+4
+],
+"win": {
+"50": {
+"mean_core_d": 1.5,
+"min_enemy_core_d": 16,
+"builds": {}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 17,
+"builds": {}
+}
+}
+},
+{
+"id": 524567989,
+"born": 2,
+"died": 82,
+"cause": "turret",
+"death_xy": [
+20,
+2
+],
+"win": {
+"0": {
+"mean_core_d": 3.9,
+"min_enemy_core_d": 10,
+"builds": {
+"conveyor/home": 13,
+"harvester/home": 2,
+"mine/home": 1,
+"conveyor/far": 1,
+"gunner/far": 1
+}
+},
+"50": {
+"mean_core_d": 6.1,
+"min_enemy_core_d": 7,
+"builds": {
+"conveyor/far": 1
+}
+}
+}
+},
+{
+"id": 641085620,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 5.9,
+"min_enemy_core_d": 10,
+"builds": {}
+},
+"50": {
+"mean_core_d": 14.7,
+"min_enemy_core_d": 10,
+"builds": {}
+},
+"100": {
+"mean_core_d": 14.0,
+"min_enemy_core_d": 2,
+"builds": {}
+}
+}
+},
+{
+"id": 839196036,
+"born": 73,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"50": {
+"mean_core_d": 1.5,
+"min_enemy_core_d": 15,
+"builds": {}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 16,
+"builds": {}
+}
+}
+}
+]
+},
+{
+"gid": "ae24030e-0269-4ab9-a501-18fd1c06abd9_game_7",
+"v": 31,
+"opp": "Pantheon",
+"map": "heimaey",
+"seat": "A",
+"rounds": 214,
+"core": [
+3,
+5
+],
+"ecore": [
+21,
+13
+],
+"harv": [
+{
+"id": 711781952,
+"xy": [
+0,
+10
+],
+"born": 14,
+"cd": 4,
+"first_conn": 14,
+"died": null,
+"dcause": null,
+"belts_near3": 6,
+"cuts": [
+{
+"r": 24,
+"cause": "spike",
+"tile": [
+3,
+9
+],
+"d_core": 3,
+"d_harv": 3,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 19,
+"died": 40,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "spike"
+},
+"relink_belts": 9,
+"relink_lost": 0,
+"first_relink_r": 98,
+"our_builders_within6_after": 3,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 1
+}
+],
+"builder": 777294401
+},
+{
+"id": 274059700,
+"xy": [
+9,
+1
+],
+"born": 60,
+"cd": 5,
+"first_conn": 60,
+"died": null,
+"dcause": null,
+"belts_near3": 5,
+"cuts": [
+{
+"r": 91,
+"cause": "spike",
+"tile": [
+5,
+5
+],
+"d_core": 1,
+"d_harv": 4,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 11,
+"died": 28,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 80,
+"death_cause": "spike"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 2,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 2
+}
+],
+"builder": 738455842
+},
+{
+"id": 64490214,
+"xy": [
+12,
+0
+],
+"born": 80,
+"cd": 8,
+"first_conn": 80,
+"died": null,
+"dcause": null,
+"belts_near3": 1,
+"cuts": [
+{
+"r": 91,
+"cause": "spike",
+"tile": [
+5,
+5
+],
+"d_core": 1,
+"d_harv": 7,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 11,
+"died": 28,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 80,
+"death_cause": "spike"
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 2,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 2
+}
+],
+"builder": 777294401
+}
+],
+"builders": [
+{
+"id": 47001142,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 5.5,
+"min_enemy_core_d": 5,
+"builds": {
+"spike/home": 1
+}
+},
+"50": {
+"mean_core_d": 7.2,
+"min_enemy_core_d": 3,
+"builds": {
+"conveyor/home": 3
+}
+},
+"100": {
+"mean_core_d": 6.2,
+"min_enemy_core_d": 12,
+"builds": {
+"conveyor/home": 13,
+"conveyor/far": 7
+}
+}
+}
+},
+{
+"id": 410105429,
+"born": 2,
+"died": 94,
+"cause": "mine",
+"death_xy": [
+18,
+14
+],
+"win": {
+"0": {
+"mean_core_d": 10.3,
+"min_enemy_core_d": 2,
+"builds": {
+"spike/far": 1
+}
+},
+"50": {
+"mean_core_d": 15.6,
+"min_enemy_core_d": 1,
+"builds": {
+"spike/far": 1
+}
+}
+}
+},
+{
+"id": 738455842,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.5,
+"min_enemy_core_d": 10,
+"builds": {
+"conveyor/home": 15,
+"harvester/home": 2
+}
+},
+"50": {
+"mean_core_d": 7.2,
+"min_enemy_core_d": 8,
+"builds": {
+"conveyor/home": 1,
+"harvester/home": 1,
+"conveyor/far": 2
+}
+},
+"100": {
+"mean_core_d": 2.7,
+"min_enemy_core_d": 15,
+"builds": {
+"conveyor/home": 4
+}
+}
+}
+},
+{
+"id": 777294401,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.4,
+"min_enemy_core_d": 11,
+"builds": {
+"conveyor/home": 6,
+"harvester/home": 1,
+"spike/home": 1,
+"conveyor/far": 1
+}
+},
+"50": {
+"mean_core_d": 8.8,
+"min_enemy_core_d": 8,
+"builds": {
+"conveyor/far": 3,
+"harvester/far": 1
+}
+},
+"100": {
+"mean_core_d": 11.1,
+"min_enemy_core_d": 4,
+"builds": {}
+}
+}
+}
+]
+},
+{
+"gid": "c107ee31-dd3f-438e-909c-fc3bcdc7d9e3_game_1",
+"v": 31,
+"opp": "TF",
+"map": "senja",
+"seat": "A",
+"rounds": 154,
+"core": [
+18,
+3
+],
+"ecore": [
+18,
+21
+],
+"harv": [
+{
+"id": 346087091,
+"xy": [
+22,
+1
+],
+"born": 13,
+"cd": 3,
+"first_conn": 13,
+"died": null,
+"dcause": null,
+"belts_near3": 7,
+"cuts": [
+{
+"r": 116,
+"cause": "builder",
+"tile": [
+22,
+2
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 0
+}
+],
+"builder": 606923885
+},
+{
+"id": 701711181,
+"xy": [
+23,
+7
+],
+"born": 15,
+"cd": 4,
+"first_conn": 15,
+"died": 26,
+"dcause": "spike",
+"belts_near3": 7,
+"cuts": [
+{
+"r": 22,
+"cause": "spike",
+"tile": [
+22,
+7
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 17,
+"died": 41,
+"d_core": 4,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "spike"
+},
+"relink_belts": 1,
+"relink_lost": 0,
+"first_relink_r": 33,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 1
+}
+],
+"builder": 695887061
+},
+{
+"id": 461362082,
+"xy": [
+23,
+1
+],
+"born": 27,
+"cd": 4,
+"first_conn": 27,
+"died": null,
+"dcause": null,
+"belts_near3": 5,
+"cuts": [
+{
+"r": 116,
+"cause": "builder",
+"tile": [
+22,
+2
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 0,
+"enemy_spikes_within2_ever": 0
+}
+],
+"builder": 606923885
+}
+],
+"builders": [
+{
+"id": 74060302,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 5.4,
+"min_enemy_core_d": 10,
+"builds": {}
+},
+"50": {
+"mean_core_d": 1.9,
+"min_enemy_core_d": 15,
+"builds": {
+"gunner/home": 3
+}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 17,
+"builds": {
+"gunner/home": 1
+}
+}
+}
+},
+{
+"id": 606923885,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 1.8,
+"min_enemy_core_d": 17,
+"builds": {
+"conveyor/home": 5,
+"harvester/home": 2,
+"mine/home": 4
+}
+},
+"50": {
+"mean_core_d": 1.1,
+"min_enemy_core_d": 18,
+"builds": {
+"mine/home": 1
+}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 19,
+"builds": {}
+}
+}
+},
+{
+"id": 695887061,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 2.5,
+"min_enemy_core_d": 13,
+"builds": {
+"conveyor/home": 6,
+"harvester/home": 1,
+"gunner/home": 1,
+"spike/home": 1
+}
+},
+"50": {
+"mean_core_d": 3.1,
+"min_enemy_core_d": 11,
+"builds": {}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 16,
+"builds": {}
+}
+}
+},
+{
+"id": 795561800,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 2.8,
+"min_enemy_core_d": 15,
+"builds": {
+"conveyor/home": 12,
+"harvester/home": 2,
+"mine/home": 1
+}
+},
+"50": {
+"mean_core_d": 2.2,
+"min_enemy_core_d": 15,
+"builds": {
+"conveyor/home": 2,
+"gunner/home": 3
+}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 19,
+"builds": {}
+}
+}
+}
+]
+},
+{
+"gid": "ef5bf5b3-410e-4a12-9ae0-2663ad681ea9_game_1",
+"v": 32,
+"opp": "O(1)",
+"map": "senja",
+"seat": "B",
+"rounds": 180,
+"core": [
+18,
+21
+],
+"ecore": [
+18,
+3
+],
+"harv": [
+{
+"id": 626304095,
+"xy": [
+22,
+17
+],
+"born": 17,
+"cd": 4,
+"first_conn": 17,
+"died": 52,
+"dcause": "turret",
+"belts_near3": 2,
+"cuts": [],
+"builder": 48057056
+},
+{
+"id": 744449229,
+"xy": [
+22,
+24
+],
+"born": 20,
+"cd": 3,
+"first_conn": 20,
+"died": 101,
+"dcause": "spike",
+"belts_near3": 3,
+"cuts": [],
+"builder": 469833240
+},
+{
+"id": 947207006,
+"xy": [
+23,
+18
+],
+"born": 41,
+"cd": 4,
+"first_conn": 41,
+"died": 91,
+"dcause": "spike",
+"belts_near3": 0,
+"cuts": [],
+"builder": 48057056
+},
+{
+"id": 778828417,
+"xy": [
+23,
+24
+],
+"born": 50,
+"cd": 4,
+"first_conn": 50,
+"died": 95,
+"dcause": "turret",
+"belts_near3": 1,
+"cuts": [
+{
+"r": 93,
+"cause": "spike",
+"tile": [
+23,
+23
+],
+"d_core": 4,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 88,
+"died": null,
+"d_core": 5,
+"placer_seen_before": true,
+"to_cut": 5
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 3,
+"enemy_spikes_within2_alive150": 4,
+"enemy_spikes_within2_ever": 4
+}
+],
+"builder": 469833240
+},
+{
+"id": 524201274,
+"xy": [
+22,
+17
+],
+"born": 53,
+"cd": 4,
+"first_conn": 53,
+"died": 61,
+"dcause": "turret",
+"belts_near3": 0,
+"cuts": [],
+"builder": 48057056
+},
+{
+"id": 510381169,
+"xy": [
+22,
+17
+],
+"born": 62,
+"cd": 4,
+"first_conn": 62,
+"died": 70,
+"dcause": "turret",
+"belts_near3": 0,
+"cuts": [],
+"builder": 48057056
+},
+{
+"id": 751342724,
+"xy": [
+22,
+17
+],
+"born": 71,
+"cd": 4,
+"first_conn": 71,
+"died": 79,
+"dcause": "turret",
+"belts_near3": 0,
+"cuts": [],
+"builder": 48057056
+},
+{
+"id": 170172851,
+"xy": [
+22,
+17
+],
+"born": 80,
+"cd": 4,
+"first_conn": 80,
+"died": 85,
+"dcause": "turret",
+"belts_near3": 0,
+"cuts": [],
+"builder": 48057056
+}
+],
+"builders": [
+{
+"id": 48057056,
+"born": 2,
+"died": 100,
+"cause": "spike",
+"death_xy": [
+22,
+14
+],
+"win": {
+"0": {
+"mean_core_d": 4.6,
+"min_enemy_core_d": 11,
+"builds": {
+"conveyor/home": 6,
+"harvester/home": 2,
+"gunner/far": 1,
+"spike/home": 1
+}
+},
+"50": {
+"mean_core_d": 5.3,
+"min_enemy_core_d": 11,
+"builds": {
+"harvester/home": 4,
+"gunner/home": 1
+}
+}
+}
+},
+{
+"id": 221802717,
+"born": 115,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"100": {
+"mean_core_d": 1.2,
+"min_enemy_core_d": 16,
+"builds": {}
+}
+}
+},
+{
+"id": 396764404,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.4,
+"min_enemy_core_d": 12,
+"builds": {
+"conveyor/home": 6,
+"harvester/home": 2,
+"gunner/home": 1
+}
+},
+"50": {
+"mean_core_d": 8.6,
+"min_enemy_core_d": 7,
+"builds": {}
+},
+"100": {
+"mean_core_d": 11.0,
+"min_enemy_core_d": 7,
+"builds": {}
+}
+}
+},
+{
+"id": 469833240,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 2.9,
+"min_enemy_core_d": 14,
+"builds": {
+"conveyor/home": 5,
+"harvester/home": 1,
+"mine/home": 2
+}
+},
+"50": {
+"mean_core_d": 3.1,
+"min_enemy_core_d": 11,
+"builds": {
+"harvester/home": 1,
+"mine/home": 4
+}
+},
+"100": {
+"mean_core_d": 14.4,
+"min_enemy_core_d": 7,
+"builds": {}
+}
+}
+},
+{
+"id": 655402399,
+"born": 3,
+"died": 132,
+"cause": "turret",
+"death_xy": [
+19,
+23
+],
+"win": {
+"0": {
+"mean_core_d": 4.9,
+"min_enemy_core_d": 11,
+"builds": {}
+},
+"50": {
+"mean_core_d": 7.9,
+"min_enemy_core_d": 6,
+"builds": {
+"spike/far": 1
+}
+},
+"100": {
+"mean_core_d": 2.4,
+"min_enemy_core_d": 12,
+"builds": {
+"gunner/home": 2
+}
+}
+}
+},
+{
+"id": 749930596,
+"born": 114,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"100": {
+"mean_core_d": 1.2,
+"min_enemy_core_d": 16,
+"builds": {
+"gunner/home": 1
+}
+}
+}
+}
+]
+},
+{
+"gid": "ef5bf5b3-410e-4a12-9ae0-2663ad681ea9_game_5",
+"v": 32,
+"opp": "O(1)",
+"map": "hallands",
+"seat": "B",
+"rounds": 1000,
+"core": [
+28,
+28
+],
+"ecore": [
+1,
+1
+],
+"harv": [
+{
+"id": 688794867,
+"xy": [
+25,
+21
+],
+"born": 28,
+"cd": 7,
+"first_conn": 28,
+"died": 58,
+"dcause": "spike",
+"belts_near3": 10,
+"cuts": [],
+"builder": 922790631
+},
+{
+"id": 529523794,
+"xy": [
+17,
+9
+],
+"born": 39,
+"cd": 19,
+"first_conn": null,
+"died": 82,
+"dcause": "builder",
+"belts_near3": 0,
+"cuts": [],
+"builder": 502325860
+},
+{
+"id": 68702946,
+"xy": [
+21,
+5
+],
+"born": 50,
+"cd": 23,
+"first_conn": null,
+"died": 107,
+"dcause": "builder",
+"belts_near3": 0,
+"cuts": [],
+"builder": 922790631
+}
+],
+"builders": [
+{
+"id": 414849395,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 15.4,
+"min_enemy_core_d": 9,
+"builds": {
+"spike/far": 1
+}
+},
+"50": {
+"mean_core_d": 27.2,
+"min_enemy_core_d": 4,
+"builds": {
+"spike/far": 5
+}
+},
+"100": {
+"mean_core_d": 28.0,
+"min_enemy_core_d": 9,
+"builds": {}
+}
+}
+},
+{
+"id": 502325860,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 13.1,
+"min_enemy_core_d": 13,
+"builds": {
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 6.1,
+"min_enemy_core_d": 16,
+"builds": {}
+},
+"100": {
+"mean_core_d": 1.0,
+"min_enemy_core_d": 26,
+"builds": {}
+}
+}
+},
+{
+"id": 888397723,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 4.7,
+"min_enemy_core_d": 25,
+"builds": {
+"conveyor/home": 5,
+"conveyor/far": 3,
+"mine/home": 2
+}
+},
+"50": {
+"mean_core_d": 4.7,
+"min_enemy_core_d": 25,
+"builds": {
+"mine/home": 2,
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 9.3,
+"min_enemy_core_d": 24,
+"builds": {
+"conveyor/far": 2
+}
+}
+}
+},
+{
+"id": 922790631,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 8.7,
+"min_enemy_core_d": 21,
+"builds": {
+"conveyor/home": 9,
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 11.6,
+"min_enemy_core_d": 21,
+"builds": {
+"harvester/far": 1,
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 4.1,
+"min_enemy_core_d": 22,
+"builds": {
+"conveyor/home": 14,
+"conveyor/far": 1
+}
+}
+}
+}
+]
+},
+{
+"gid": "8da9c242-32b4-4dff-8af8-ed8b9154031d_game_1",
+"v": 32,
+"opp": "Cookie SE",
+"map": "senja",
+"seat": "B",
+"rounds": 476,
+"core": [
+18,
+21
+],
+"ecore": [
+18,
+3
+],
+"harv": [
+{
+"id": 491081587,
+"xy": [
+22,
+17
+],
+"born": 17,
+"cd": 4,
+"first_conn": 17,
+"died": 91,
+"dcause": "spike",
+"belts_near3": 18,
+"cuts": [
+{
+"r": 30,
+"cause": "spike",
+"tile": [
+22,
+18
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": 48,
+"kind": "conveyor",
+"spike": {
+"born": 25,
+"died": 33,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 12,
+"relink_lost": 9,
+"first_relink_r": 40,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 4
+},
+{
+"r": 56,
+"cause": "spike",
+"tile": [
+20,
+19
+],
+"d_core": 2,
+"d_harv": 2,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 51,
+"died": 62,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 3,
+"relink_lost": 1,
+"first_relink_r": 71,
+"our_builders_within6_after": 3,
+"enemy_spikes_within2_alive150": 1,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 840914654
+},
+{
+"id": 660092625,
+"xy": [
+22,
+24
+],
+"born": 20,
+"cd": 3,
+"first_conn": 20,
+"died": 80,
+"dcause": "spike",
+"belts_near3": 4,
+"cuts": [
+{
+"r": 39,
+"cause": "spike",
+"tile": [
+22,
+23
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 34,
+"died": null,
+"d_core": 3,
+"placer_seen_before": true,
+"to_cut": 5
+},
+"relink_belts": 1,
+"relink_lost": 1,
+"first_relink_r": 71,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 605710950
+},
+{
+"id": 774239029,
+"xy": [
+23,
+18
+],
+"born": 27,
+"cd": 4,
+"first_conn": 27,
+"died": 73,
+"dcause": "spike",
+"belts_near3": 17,
+"cuts": [
+{
+"r": 30,
+"cause": "spike",
+"tile": [
+22,
+18
+],
+"d_core": 3,
+"d_harv": 1,
+"reconn": 48,
+"kind": "conveyor",
+"spike": {
+"born": 25,
+"died": 33,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 12,
+"relink_lost": 9,
+"first_relink_r": 40,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 4
+},
+{
+"r": 56,
+"cause": "spike",
+"tile": [
+20,
+19
+],
+"d_core": 2,
+"d_harv": 3,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 51,
+"died": 62,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5,
+"death_cause": "turret"
+},
+"relink_belts": 3,
+"relink_lost": 1,
+"first_relink_r": 71,
+"our_builders_within6_after": 3,
+"enemy_spikes_within2_alive150": 1,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 840914654
+},
+{
+"id": 523737010,
+"xy": [
+23,
+24
+],
+"born": 31,
+"cd": 4,
+"first_conn": 31,
+"died": 80,
+"dcause": "spike",
+"belts_near3": 2,
+"cuts": [
+{
+"r": 39,
+"cause": "spike",
+"tile": [
+23,
+23
+],
+"d_core": 4,
+"d_harv": 1,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 34,
+"died": null,
+"d_core": 3,
+"placer_seen_before": true,
+"to_cut": 5
+},
+"relink_belts": 0,
+"relink_lost": 0,
+"first_relink_r": null,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 605710950
+}
+],
+"builders": [
+{
+"id": 218727827,
+"born": 0,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 1.9,
+"min_enemy_core_d": 15,
+"builds": {
+"conveyor/home": 8,
+"harvester/home": 2,
+"mine/home": 1
+}
+},
+"50": {
+"mean_core_d": 4.1,
+"min_enemy_core_d": 11,
+"builds": {
+"conveyor/home": 7,
+"gunner/home": 1
+}
+},
+"100": {
+"mean_core_d": 4.5,
+"min_enemy_core_d": 8,
+"builds": {
+"conveyor/home": 1
+}
+}
+}
+},
+{
+"id": 500052851,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 4.9,
+"min_enemy_core_d": 11,
+"builds": {}
+},
+"50": {
+"mean_core_d": 13.9,
+"min_enemy_core_d": 5,
+"builds": {}
+},
+"100": {
+"mean_core_d": 16.4,
+"min_enemy_core_d": 2,
+"builds": {
+"spike/far": 2
+}
+}
+}
+},
+{
+"id": 605710950,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 2.1,
+"min_enemy_core_d": 16,
+"builds": {
+"conveyor/home": 7,
+"harvester/home": 2,
+"gunner/home": 1
+}
+},
+"50": {
+"mean_core_d": 1.9,
+"min_enemy_core_d": 15,
+"builds": {
+"gunner/home": 2,
+"conveyor/home": 2
+}
+},
+"100": {
+"mean_core_d": 7.5,
+"min_enemy_core_d": 11,
+"builds": {}
+}
+}
+},
+{
+"id": 840914654,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 3.9,
+"min_enemy_core_d": 11,
+"builds": {
+"conveyor/home": 8,
+"harvester/home": 2
+}
+},
+"50": {
+"mean_core_d": 7.3,
+"min_enemy_core_d": 8,
+"builds": {}
+},
+"100": {
+"mean_core_d": 4.7,
+"min_enemy_core_d": 11,
+"builds": {
+"conveyor/home": 1
+}
+}
+}
+}
+]
+},
+{
+"gid": "0c06dbea-d02b-4c16-acf2-0322d33f1ab4_game_5",
+"v": 32,
+"opp": "Coreflood",
+"map": "hallands",
+"seat": "B",
+"rounds": 1000,
+"core": [
+28,
+28
+],
+"ecore": [
+1,
+1
+],
+"harv": [
+{
+"id": 29933214,
+"xy": [
+25,
+21
+],
+"born": 28,
+"cd": 7,
+"first_conn": 28,
+"died": null,
+"dcause": null,
+"belts_near3": 23,
+"cuts": [
+{
+"r": 117,
+"cause": "spike",
+"tile": [
+26,
+27
+],
+"d_core": 2,
+"d_harv": 6,
+"reconn": null,
+"kind": "conveyor",
+"spike": {
+"born": 112,
+"died": null,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5
+},
+"relink_belts": 2,
+"relink_lost": 0,
+"first_relink_r": 118,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 391654785
+},
+{
+"id": 558165759,
+"xy": [
+17,
+9
+],
+"born": 39,
+"cd": 19,
+"first_conn": null,
+"died": null,
+"dcause": null,
+"belts_near3": 0,
+"cuts": [],
+"builder": 883877535
+},
+{
+"id": 209397413,
+"xy": [
+21,
+5
+],
+"born": 50,
+"cd": 23,
+"first_conn": null,
+"died": null,
+"dcause": null,
+"belts_near3": 0,
+"cuts": [],
+"builder": 391654785
+},
+{
+"id": 533001065,
+"xy": [
+25,
+17
+],
+"born": 69,
+"cd": 11,
+"first_conn": 69,
+"died": null,
+"dcause": null,
+"belts_near3": 10,
+"cuts": [
+{
+"r": 117,
+"cause": "spike",
+"tile": [
+26,
+27
+],
+"d_core": 2,
+"d_harv": 10,
+"reconn": 164,
+"kind": "conveyor",
+"spike": {
+"born": 112,
+"died": null,
+"d_core": 2,
+"placer_seen_before": true,
+"to_cut": 5
+},
+"relink_belts": 2,
+"relink_lost": 0,
+"first_relink_r": 118,
+"our_builders_within6_after": 4,
+"enemy_spikes_within2_alive150": 2,
+"enemy_spikes_within2_ever": 3
+}
+],
+"builder": 748205655
+}
+],
+"builders": [
+{
+"id": 87492982,
+"born": 140,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"100": {
+"mean_core_d": 4.7,
+"min_enemy_core_d": 26,
+"builds": {
+"conveyor/home": 1
+}
+}
+}
+},
+{
+"id": 391654785,
+"born": 1,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 8.7,
+"min_enemy_core_d": 21,
+"builds": {
+"conveyor/home": 9,
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 9.8,
+"min_enemy_core_d": 21,
+"builds": {
+"harvester/far": 1,
+"conveyor/home": 5,
+"spike/home": 1
+}
+},
+"100": {
+"mean_core_d": 5.1,
+"min_enemy_core_d": 25,
+"builds": {
+"spike/home": 1,
+"conveyor/home": 2,
+"conveyor/far": 4
+}
+}
+}
+},
+{
+"id": 748205655,
+"born": 2,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 4.7,
+"min_enemy_core_d": 25,
+"builds": {
+"conveyor/home": 5,
+"conveyor/far": 3,
+"mine/home": 2
+}
+},
+"50": {
+"mean_core_d": 5.3,
+"min_enemy_core_d": 25,
+"builds": {
+"mine/home": 2,
+"conveyor/far": 2,
+"harvester/far": 1,
+"conveyor/home": 2
+}
+},
+"100": {
+"mean_core_d": 4.5,
+"min_enemy_core_d": 25,
+"builds": {
+"conveyor/home": 11,
+"conveyor/far": 1
+}
+}
+}
+},
+{
+"id": 762912793,
+"born": 0,
+"died": 122,
+"cause": "mine",
+"death_xy": [
+7,
+6
+],
+"win": {
+"0": {
+"mean_core_d": 14.7,
+"min_enemy_core_d": 9,
+"builds": {}
+},
+"50": {
+"mean_core_d": 22.9,
+"min_enemy_core_d": 4,
+"builds": {
+"spike/far": 1
+}
+},
+"100": {
+"mean_core_d": 22.0,
+"min_enemy_core_d": 6,
+"builds": {}
+}
+}
+},
+{
+"id": 883877535,
+"born": 3,
+"died": null,
+"cause": null,
+"death_xy": null,
+"win": {
+"0": {
+"mean_core_d": 13.1,
+"min_enemy_core_d": 13,
+"builds": {
+"harvester/far": 1
+}
+},
+"50": {
+"mean_core_d": 9.6,
+"min_enemy_core_d": 16,
+"builds": {
+"conveyor/home": 5,
+"conveyor/far": 8
+}
+},
+"100": {
+"mean_core_d": 7.8,
+"min_enemy_core_d": 17,
+"builds": {
+"conveyor/far": 8,
+"conveyor/home": 1,
+"mine/home": 1
+}
+}
+}
+}
+]
+}
+]

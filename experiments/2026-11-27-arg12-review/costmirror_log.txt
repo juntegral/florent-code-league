@@ -1,0 +1,15 @@
+$ python3 -I experiments/2026-11-27-arg12-review/costmirror.py
+games 86, with an E offensive spike <= r150 73, first one a hit (K killed by spike <= b+9) 72
+ALL           hits 72 | cost miss without walk 36 (50%) | with walk 58 (81%) | median gain 61.0 (bld 30.0, cut rounds 1), spike 46, mult 15.3, walk 15
+Cookie SE     hits 20 | cost miss without walk 10 (50%) | with walk 15 (75%) | median gain 58.5 (bld 36.0, cut rounds 0), spike 45, mult 14.8, walk 13
+EMPEROR Tung  hits 14 | cost miss without walk  7 (50%) | with walk 12 (86%) | median gain 71.0 (bld 30.0, cut rounds 0), spike 44, mult 15.4, walk 15
+Erebus        hits 13 | cost miss without walk 12 (92%) | with walk 13 (100%) | median gain 30.0 (bld 30.0, cut rounds 0), spike 43, mult 17.8, walk 14
+Pantheon      hits 10 | cost miss without walk  4 (40%) | with walk  6 (60%) | median gain 73.0 (bld 52.0, cut rounds 0), spike 46, mult 17.4, walk 17
+Torsko        hits 15 | cost miss without walk  3 (20%) | with walk 12 (80%) | median gain 92.0 (bld 24.0, cut rounds 4), spike 59, mult 11.9, walk 31
+variant H = min(b+40, end) (no rebuild cut): ALL           cost miss without walk 36/72, with walk 57/72; median H-b 40, median cut40 1
+variant H = min(b+40, end) (no rebuild cut): Cookie SE     cost miss without walk 10/20, with walk 15/20; median H-b 40, median cut40 0
+variant H = min(b+40, end) (no rebuild cut): EMPEROR Tung  cost miss without walk  7/14, with walk 11/14; median H-b 40, median cut40 0
+variant H = min(b+40, end) (no rebuild cut): Erebus        cost miss without walk 12/13, with walk 13/13; median H-b 40, median cut40 0
+variant H = min(b+40, end) (no rebuild cut): Pantheon      cost miss without walk  4/10, with walk  6/10; median H-b 40, median cut40 0
+variant H = min(b+40, end) (no rebuild cut): Torsko        cost miss without walk  3/15, with walk 12/15; median H-b 40, median cut40 4
+hits whose K carried no connected Ti harvester's flow at b-1: 35/72

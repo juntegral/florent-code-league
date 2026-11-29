@@ -1,0 +1,12 @@
+{
+ "experiment": "2026-11-27-arg13-fix",
+ "stage": "3 argument fix after the independent review (Opus), before results: docs/selection-argument-13.md section 12",
+ "env": "windows: <scratch f0480472>/florent/replays (70); our local logs: <scratch f0480472>/pkg3/srv/<gid>/rec_baselog.err (PKG3 build run3.py, rec.baselog.r_div null 35/35) copied to <scratch f0480472>/arg13fix/baselog/<gid>/",
+ "commands": [
+  "FLORENT_SCRATCH=<scratch>/florent PKG3SRV=<scratch>/arg13fix/baselog python3 -I experiments/2026-11-27-arg13-fix/fix13.py > experiments/2026-11-27-arg13-fix/fix13_log.txt",
+  "python3 -I experiments/2026-11-27-arg13-fix/k2band.py > experiments/2026-11-27-arg13-fix/k2band_log.txt"
+ ],
+ "failed_commands": 0,
+ "filters": "the argument-13 count's 70-game list, asserts and refuse_holdout with both team ids before each decode; sealed / verdict maps asserted absent; match_info never printed; the fresh scoring games (section 12.1) never opened",
+ "bot_changes": 0, "server_calls": 0, "downloads": 0, "tickets": 0
+}

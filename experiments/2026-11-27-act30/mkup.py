@@ -1,0 +1,57 @@
+"""Upload-shaped folders of the package-4 build (scratch, outside the repo), from a git revision or a staged copy of bots/v15,
+the method of experiments/2026-11-27-build-pkg3/mkup.py: every bots/v15/*.py except the diagnostic files (diag_placebo.py,
+c_diag_*, ref_*, c_log*, c_report*, every main_*.py), main.py = a copy of the chosen entry file.
+  off       = main_base26.py        (BASE26 + MARK = PKG4_BASE + MARK: the bundle off, the base's play)
+  pkg4      = main_pkg4.py          (PKG4 + MARK: the upload entry of the package-4 arm)
+  pkg4on3   = main_pkg4on3.py       (PKG4_ON3 + MARK: package 4 on package 3)
+  pkg3      = main_pkg3.py          (PKG3 + MARK: the reference of pkg4on3)
+  pkg4log   = c_log_pkg4.py         (PKG4 + MARK + LOG)
+  nok1log   = c_log_pkg4_nok1.py    (K1 off = BASE26 + K2: K2 alone, identity S2 of K2)
+  nok2log   = c_log_pkg4_nok2.py    (K2 off = BASE26 + K1: K1 alone, identity S2 of K1; the same settings as PKG4_K1B26)
+  k1b26log  = c_log_pkg4_k1b26.py   (PKG4_K1B26 + MARK + LOG: the (ㄱ) arm, S3)
+  baselog   = c_log_base26.py       (BASE26 + MARK + LOG: the (ㄱ) reference)
+  pkg4on3log = c_log_pkg4on3.py, pkg3log = c_log_pkg3.py (+ LOG)
+Prints per folder: file count and the hash (sha256 of all .py contents in sorted name order, first 16 hex).
+  python3 -I experiments/2026-11-27-build-pkg4/mkup.py OUTDIR (REV | --src DIR)"""
+import hashlib, io, os, shutil, subprocess, sys, tarfile
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+out = os.path.abspath(sys.argv[1])
+assert not out.startswith(ROOT + "/")
+files = {}
+if sys.argv[2] == "--src":
+    src = os.path.abspath(sys.argv[3])
+    for n in os.listdir(src):
+        if n.endswith(".py"):
+            files[n] = open(os.path.join(src, n), "rb").read()
+    print("src", src)
+else:
+    rev = sys.argv[2]
+    tar = subprocess.run(["git", "archive", rev, "bots/v15"], cwd=ROOT, capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        for m in t.getmembers():
+            if m.isfile() and m.name.endswith(".py"):
+                files[os.path.basename(m.name)] = t.extractfile(m).read()
+    print("rev", rev, subprocess.run(["git", "rev-parse", rev], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+
+
+def keep(n):
+    return not (n == "diag_placebo.py" or n.startswith(("c_diag_", "ref_", "c_log", "c_report", "main_")))
+
+
+ENT = {"off": "main_base26.py", "act30": "main_act30.py", "pkg4": "main_pkg4.py", "pkg4on3": "main_pkg4on3.py", "pkg3": "main_pkg3.py",
+       "pkg4log": "c_log_pkg4.py", "nok1log": "c_log_pkg4_nok1.py", "nok2log": "c_log_pkg4_nok2.py",
+       "k1b26log": "c_log_pkg4_k1b26.py", "baselog": "c_log_base26.py", "pkg4on3log": "c_log_pkg4on3.py",
+       "pkg3log": "c_log_pkg3.py"}
+for name, ent in ENT.items():
+    d = os.path.join(out, name)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for n, b in sorted(files.items()):
+        if keep(n) and n != "main.py":
+            open(os.path.join(d, n), "wb").write(b)
+    open(os.path.join(d, "main.py"), "wb").write(files[ent])
+    h = hashlib.sha256()
+    for n in sorted(os.listdir(d)):
+        if n.endswith(".py"):
+            h.update(open(os.path.join(d, n), "rb").read())
+    print("%-10s %-22s files=%d hash=%s" % (name, ent, len(os.listdir(d)), h.hexdigest()[:16]))

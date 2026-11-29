@@ -1,0 +1,133 @@
+direction_metrics at 2026-11-27T00:22Z, window 3 days (since 2026-11-24)
+
+[1] rating by day (last ladder snapshot of the day)
+  20261124  rank 18/50  rating 2237  (20261124T182144Z-ladder.json)
+  20261125  rank 17/50  rating 2292  (20261125T182322Z-ladder.json)
+  20261126  rank 17/50  rating 2258  (20261126T182211Z-ladder.json)
+
+[2] ladder series by our server version (all time; the window's versions marked *)
+    v1   bots/submit_v1 series  17 won  13  games   82-37    rating   +148  last 2026-11-19T22:01
+    v2   bots/v2        series   1 won   1  games    4-3     rating    +34  last 2026-11-19T21:28
+    v3   bots/v3        series  10 won   9  games   56-14    rating   +187  last 2026-11-20T01:26
+    v4   ?              series   3 won   3  games   18-3     rating    +53  last 2026-11-20T02:18
+    v5   bots/v4d       series  51 won  28  games  186-171   rating   +172  last 2026-11-20T22:20
+    v6   ?              series   5 won   4  games   27-8     rating    +90  last 2026-11-20T04:42
+    v7   ?              series   3 won   1  games   10-11    rating     +9  last 2026-11-20T08:02
+    v8   ?              series   1 won   1  games    6-1     rating     +1  last 2026-11-20T10:58
+    v9   ?              series   8 won   5  games   29-27    rating    +27  last 2026-11-21T00:59
+    v10  bots/v11       series  83 won  48  games  313-268   rating   +129  last 2026-11-22T04:38
+    v11  bots/v12       series   6 won   0  games   15-27    rating    -92  last 2026-11-22T06:40
+  * v12  bots/v13       series 231 won 100  games  706-911   rating    +50  last 2026-11-25T11:57
+  * v15  ?              series   1 won   0  games    0-7     rating     -5  last 2026-11-25T05:18
+  * v19  ?              series   2 won   1  games    7-7     rating     +4  last 2026-11-25T13:19
+  * v20  ?              series  89 won  42  games  301-322   rating    -48  last 2026-11-26T18:20
+
+[3] paired band comparison of each recent version with the one before (ops/challenge.py compare, set band)
+  5 -> 10: compare: our version 10 (B) against 5 (A) on set band; 42 paired blocks (opponent submission, map) | dm mean +0.0356 SE 0.0424 (detectable ~0.1188) | dd mean -0.0048 SE 0.0469 | d pairs better 6 worse 10, sign test p=0.8949 | verdict: fail (mean dd -0.005 < 0)
+  10 -> 11: compare: our version 11 (B) against 10 (A) on set band; 42 paired blocks (opponent submission, map) | dm mean +0.0217 SE 0.0598 (detectable ~0.1675) | dd mean +0.0476 SE 0.0658 | d pairs better 6 worse 3, sign test p=0.2539 | verdict: fail (mean dm +0.0217 not above 2 SE = 0.1196)
+  11 -> 12: compare: our version 12 (B) against 11 (A) on set band; 42 paired blocks (opponent submission, map) | dm mean +0.0256 SE 0.0657 (detectable ~0.1839) | dd mean +0.0238 SE 0.0722 | d pairs better 5 worse 4, sign test p=0.5000 | verdict: fail (mean dm +0.0256 not above 2 SE = 0.1313)
+
+[4] decisions in the window (docs/decisions.md headings)
+  2026-11-25 01:xx UTC: 도구 고침 — 판정용 맵(lofoten, samso, inari)의 래더 판도 해독하지 않는다
+  2026-11-25 0x:xx UTC: v15 4–5단계 받음 — dec_claim, dec_strike, 결정적인 씨(SHIP3D)
+  2026-11-25 0x:xx UTC: 자가대전 거름의 보정 — 탐침 묶음은 서버와 반대로 읽는다
+  2026-11-25 0x:xx UTC: 다시 보정 — 인형 묶음도 서버와 반대로 읽는다. 로컬은 장면·안전만, 효과는 서버 짝으로
+  2026-11-25 0x:xx UTC: 가설 스위치의 로컬 작동 확인 — 셋은 서버 짝으로, 둘은 고친 뒤, 하나는 바탕
+  2026-11-25 05:3x — 논증 8 서버 짝: 25 티켓 끝, 승수는 판정에 쓰지 않음
+  2026-11-25 07:xx — 논증 8 판정: 기본값으로 넣는 스위치 없음
+  2026-11-25 10:3x — C1·B1 짓기 고침 받음 (14772d1)
+  2026-11-25 14:3x — A4 기록 고침 받음 (79c7745)
+  2026-11-25 19:xx — C1n·E3 (가′) 짓기 받음 (d3fdc32)
+  2026-11-25 09:40 — 시각 정정, 논증 9 보내기 시작
+  2026-11-25 11:4x UTC — 모델 쓰임 조정 (메인 세션 운영)
+  2026-11-25 11:57 UTC — v20(SHIP3D + C1n + MARK)을 활성으로
+  2026-11-25 12:1x UTC — R3 활성 짓기 받음 (bb068f9)
+  2026-11-25 15:5x UTC — selfcheck 경보: v20이 채점용 맵에서 더 진다 (결과만 셈)
+  2026-11-25 16:4x UTC — 알렉스 구조: 부분만 따름, 한 유닛 따라가기를 복기에 넣음
+  2026-11-25 23:4x UTC — 해로움 짝: C1n은 해롭지 않음(보지 못함), v20 그대로
+  2026-11-26 00:0x UTC — 지렛대: r150의 이어진 Ti 하베스터, 우리 몫은 끊김과 외톨이에서 샘
+  2026-11-26 00:11 UTC — arg9b 판정: 셋 다 넣지 않음, v20 그대로
+  2026-11-26 00:20 UTC — 리팩터링 먼저: R1 스위치 정리, R2 약속 칸, R3 루프 도구
+  2026-11-26 00:37 UTC — 방향 점검(`ops/direction/2026-11-26.md`)에 대한 판정
+  2026-11-26 00:47 UTC — 동결 날 고르기: 사용자 답 (a), 예외로 둠
+  2026-11-26 00:53 UTC — R1 스위치 정리 받음, 새 기준판 base26
+  2026-11-26 01:40 UTC — 논증 10 검토 반영: P1만 짓고, "다시 연 광석을 아무도 잡지 않음"을 먼저 셈
+  2026-11-26 02:09 UTC — P1 받음, P5는 코어 쪽 꼴(F11)로 짓기
+  2026-11-26 02:40 UTC — 논증 10 묶음 팔 보냄 (v26 = PKG1: P1 + P5)
+  2026-11-26 06:45 UTC — 묶음 2 먼저 세기: 하베스터 수의 차이는 적 가시에 죽은 하베스터다
+  2026-11-26 06:48 UTC — 논증 10 판정: v26의 P1·P5 넣지 않음, v20 그대로
+  2026-11-26 07:01 UTC — 판정 arg10 검토 반영, 앞선 보고 하나 고침
+  2026-11-26 07:25 UTC — 논증 11의 기댄 규칙 탐침: 우리 지뢰 칸에 적은 가시를 놓을 수 없음(확인)
+  2026-11-26 07:38 UTC — 논증 11 검토 반영: 막는 부품의 측정을 바꿈, 짓기로 넘김
+  2026-11-26 08:17 UTC — 논증 11 묶음 팔 보냄 (v27 = PKG2: P5 + M1 + M2)
+  2026-11-26 08:37 UTC — 보고 규칙과 바퀴 고침 (사용자 B·C·D 찬성)
+
+[5] work in the window by kind (experiments/ folders by name date; files changed per folder)
+  other              experiments/2026-11-25-arg8-cf
+  other              experiments/2026-11-25-arg8-material
+  other              experiments/2026-11-25-arg8-send
+  other              experiments/2026-11-25-arg9-baserepro
+  other              experiments/2026-11-25-arg9-counts
+  other              experiments/2026-11-25-arg9-counts2
+  other              experiments/2026-11-25-arg9-counts3
+  other              experiments/2026-11-25-arg9-counts4
+  other              experiments/2026-11-25-arg9-material
+  other              experiments/2026-11-25-arg9-review
+  other              experiments/2026-11-25-arg9-send
+  other              experiments/2026-11-25-arg9b-send
+  other              experiments/2026-11-25-build-a4
+  other              experiments/2026-11-25-build-b1e3fix
+  other              experiments/2026-11-25-build-c1b1
+  other              experiments/2026-11-25-build-c1n-e3
+  other              experiments/2026-11-25-build-r3active
+  other              experiments/2026-11-25-build-r3shadow
+  other              experiments/2026-11-25-harm-v20
+  other              experiments/2026-11-25-hyp-build
+  other              experiments/2026-11-25-hypotheses
+  other              experiments/2026-11-25-presend10
+  other              experiments/2026-11-25-r1-counts
+  other              experiments/2026-11-25-r3-counts
+  other              experiments/2026-11-25-relay-diag
+  selection-argument experiments/2026-11-25-selection-8
+  other              experiments/2026-11-25-selfplay-filter
+  other              experiments/2026-11-25-v15-step45
+  other              experiments/2026-11-25-wed-material
+  other              experiments/2026-11-26-arg10-count
+  other              experiments/2026-11-26-arg10-material
+  other              experiments/2026-11-26-arg10-send
+  other              experiments/2026-11-26-arg11-count
+  other              experiments/2026-11-26-arg11-send
+  other              experiments/2026-11-26-arg9b-material
+  other              experiments/2026-11-26-build-pkg1
+  other              experiments/2026-11-26-build-pkg1b
+  other              experiments/2026-11-26-build-pkg2
+  other              experiments/2026-11-26-build-r1clean
+  other              experiments/2026-11-26-build-stateslot
+  other              experiments/2026-11-26-harm-v20
+  other              experiments/2026-11-26-lever-count
+  other              experiments/2026-11-26-pkg2-count
+  other              experiments/2026-11-26-reopen-diag
+  other              experiments/2026-11-26-topteam-count
+  totals: other 44, selection-argument 1
+
+[6] agent tokens in the window (ops/token_log.jsonl, appended by the main session; may be incomplete)
+  ?                    9429154    52%
+  review               1618863     9%
+  build                1543213     9%
+  probe                1035782     6%
+  argument              838279     5%
+  build 6 hypothesis switches on v15 (D3 C1 B1 A4 A2 E3)    591085     3%
+  v15 dec_claim + dec_strike move, deterministic seeding (SHIP3D)    492705     3%
+  hypotheses from five angles + stage-2 counts    383574     2%
+  selection argument 8 (server pair plan C1 B1 A2)    356581     2%
+  verdict               349090     2%
+  learn                 308931     2%
+  independent review of argument 8    292778     2%
+  tree method slots (I8 I1 I6 I3 E3 I5)    282735     2%
+  direction             239101     1%
+  self-play filter harness + calibration (v13 vs v11)    182405     1%
+  ladder_top puppet set + recalibration    130009     1%
+  total 18074285 tokens over 62 agents
+
+[7] open items
+  deep queue open 0; gaps rows 291

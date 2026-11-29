@@ -18,6 +18,13 @@ cleanup every set gave, through as_cfg, the same nested dict as the bots/v14 set
   PKG2           package 2 (argument 11 3, 8, 12, 13): BASE26 + claim.ghost "core" (P5, the base of both arms) + chain.ring
                  "mine" (M1) + claim.rekill "open" (M2); main_pkg2.py (upload entry, + MARK). PKG2_BASE = P5 only,
                  PKG2_NOM1 = M1 off, PKG2_NOM2 = M2 off: the references and per-part counterfactuals
+  PKG3           package 3 "공격 가시" (argument 12 3, 12.10, 13): BASE26 + raid.off (C1, the raider) + raid.pass (C2, a spike on
+                 the way) + nav.launcher (C3, launcher-adjacent avoidance); main_pkg3.py (upload entry, + MARK). PKG3_BASE =
+                 BASE26 (the bundle off), PKG3_NOC1 / NOC2 / NOC3 = one part off: the per-part counterfactuals; c_log_pkg3*.py
+                 (+ LOG) are the local counting copies
+  PKG4           package 4 "코어 입구 지킴" (argument 13 3, 12.10, 13, 14): PKG4_BASE (= BASE26) + ring.cover "mine_any" (K1) +
+                 line.relink "core" (K2); main_pkg4.py (+ MARK). PKG4_NOK1 / NOK2 = one part off, PKG4_K1B26 = BASE26 + K1,
+                 PKG4_ON3 = PKG3 + K1 + K2 (main_pkg4on3.py); c_log_pkg4*.py, c_log_base26.py (+ LOG) the counting copies
   ARMA           arm A = SHIP3 + claim.first + claim.contest (docs/selection-argument-7.md 4.5, 13.3): main.py
   FIRSTONLY      claim.first alone (local behaviour scenes only)
   REPORT, LOG, MARK, DEFX   the debug sets: MARK (the decision log, run_dlog.py) is on in the upload-facing entries and
@@ -62,6 +69,65 @@ PKG2_BASE = dict(BASE26, **{"claim.ghost": "core"})                             
 PKG2 = dict(PKG2_BASE, **{"chain.ring": "mine", "claim.rekill": "open"})                # P5 + M1 + M2
 PKG2_NOM1 = dict(PKG2, **{"chain.ring": False})                                         # M1 off (P5 + M2)
 PKG2_NOM2 = dict(PKG2, **{"claim.rekill": False})                                       # M2 off (P5 + M1): the (ㄱ) arm
+# package 3 "공격 가시" (docs/selection-argument-12.md 3, 12.10, 13; docs/build-pkg3-2026-11-27.md): C1 raid.off (one idle worker is
+# the raider), C2 raid.pass (a spike placed on the way in the enemy half), C3 nav.launcher (no walk or stand beside a known
+# enemy launcher, step off first), on BASE26 (the live v20; argument 12 5, 12.12). main_pkg3.py = PKG3 + MARK is the upload
+# entry; c_log_pkg3*.py (+ LOG) are the local counting copies
+PKG3_BASE = BASE26                                                                      # the bundle off
+PKG3 = dict(BASE26, **{"raid.off": True, "raid.pass": True, "nav.launcher": True})       # C1 + C2 + C3
+PKG3_NOC1 = dict(PKG3, **{"raid.off": False})                                           # C1 off (C2 + C3)
+PKG3_NOC2 = dict(PKG3, **{"raid.pass": False})                                          # C2 off (C1 + C3)
+PKG3_NOC3 = dict(PKG3, **{"nav.launcher": False})                                       # C3 off (C1 + C2)
+ACT30 = dict(BASE26, **{"nav.launcher": True})                                          # v30: base26 + C3 (argument 12 verdict, docs/verdict-arg12.md)
+V31 = dict(ACT30, **{"raid.off": True, "ring.cover": "mine_any", "line.relink": "core"})        # v31: v30 + C1 + K1 + K2 (2026-11-29, free-hand ruling)
+V32 = dict(V31, **{"claim.chain_only": True, "line.live": "stack", "chain.path": "risk"})   # v32: v31 + chain-first harvesters + live-line K1/K2 + spike-reach detour of (re)planned chains (docs/build-v32-2026-11-29.md)
+V32B = dict(V31, **{"line.live": "stack", "chain.path": "risk"})                           # v32 without claim.chain_only (2026-11-29: chain_only lowered the local lever)
+V33 = dict(V32B, **{"raid.pick": "spawn", "raid.order": "ring", "raid.sd": 190})          # v33: v32b + a spawned raider, ring-first targets, self-destruct at its end or r190 (docs/build-v33-2026-11-29.md)
+V33B = dict(V33, **{"raid.spawn_after": (3, 80)})                                       # v33b: v33, the raider spawned at >= 3 live Ti lines into the core or r80
+V33R = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30, "claim.far_gate": True})  # v33r: v32b + the three fixes of experiments/2026-11-29-zero-conn (docs/build-v33r-2026-11-29.md)
+V33S = dict(V32B, **{"line.relink_fix": True, "claim.backoff": 30})                          # V33R without claim.far_gate (hallands)
+V33T = dict(V32B, **{"line.relink_fix": True})                                            # relink fix alone
+V33X = dict(V32B, **{"raid.pass": True, "raid.again": 300, "raid.order": "ring"})          # v33x: v32b + C2 spike-on-the-way + re-named roam raiders until r300 + ring-first targets (docs/build-v33x-2026-11-29.md)
+V34E = dict(V33X, **{"unspike.on": True})                                                # v34e: v33x + spike.unspike (my spike + heal beside a blocking enemy spike; c3.narrow alone was worse locally) (docs/build-v34e-2026-11-29.md)
+V34D = dict(V34E, **{"defense.rush": True, "defense.sentinel_first": True})                  # v34d: v34e + the anti-sentinel-rush answer (spikes beside, builder attacks, promise slot) + sentinel_first (docs/build-v34d-2026-11-29.md)
+V35B = dict(V34D, **{"defense.heal_hold": 300})                                               # v35b: v34d + defense.heal_hold 300 (no core heal above 300 HP while a rush target is known and Ti is below the rush answer price) (docs/build-v35b-2026-11-29.md)
+V35T = dict(V34D, **{"push.from": 600, "push.reopen": 50, "push.raid_stop": True})          # v35t: v34d + the late Ti push from r600 (pulse gated on core HP loss, not the alarm; run starts whenever the stock pays; closed Ti ores reopened every 50 rounds; raid name back, no raid.pass spike) (docs/build-v35t-2026-11-29.md)
+V36 = dict(V34D, **{"bots.lean": 3})                                                     # v36: v34d + bots.lean 3 (builder target = builders with work + 1 for untaken open ores, floor 3; sustained explorers report idle and take the cull) (docs/build-v36-2026-11-29.md)
+V37 = dict(V34D, **{"defense.sen_face": True, "ring.cover_early": True})  # v37: v34d + sen_face (a rush target counts as answered only on my sentinel's facing line) + ring.cover_early (K1 covers standing Ti lines before they deliver); defense.watch stays 0 (local harm, docs/build-v37-2026-11-29.md)
+V38 = dict(V35T, **{"defense.sen_face": True, "ring.cover_early": True})  # v38: v35t + v37 switches (sen_face, ring.cover_early)
+V39 = dict(V38, **{"volt.retry": (20, 20, 8), "volt.keep": 40, "line.live_volt": True})  # v39: v38 + Voltium home: early Voltium reopen while ammo < 40 + Voltium lines live for K2 relink; ring.cover_volt built but off (local harm, docs/build-v39-2026-11-29.md)
+V40 = dict(V39, **{"ring.cover_band": 4})  # v40: v39 + K1 cover band d 2-4 (mines beside my lines out to Chebyshev 4 of my core, not only d 2) (docs/build-v40-2026-11-29.md)
+V41 = dict(V39, **{"defense.bank": 100})  # v41: v39 + defense.bank 100 (task builds leave the rush answer price while an enemy turret stands within rush_r2 of my core, 100 rounds after; banked counter-sentinel without heal keep) (docs/build-v41-2026-11-29.md)
+V42 = dict(V39, **{"ring.cover_band": 4, "defense.bank": 100})  # v42: v39 + v40 cover band + v41 rush bank (docs/build-v40-2026-11-29.md, docs/build-v41-2026-11-29.md)
+V43 = dict(V39, **{"ring.cover_band": 4, "defense.bank": 100, "defense.heal_free": True, "defense.rush_free": True})  # v43: v42 + defense.heal_free (core-heal walk to ring tiles free of my builders, rush healers stay) + defense.rush_free (rush spike/sentinel tiles without a builder on them); v42 vs rusht heimaey A (docs/build-v43-2026-11-29.md)
+V44 = dict(V43, **{"ring.cover_near": True})  # v44: v43 + ring.cover_near (K1 cover tiles nearest band first: v43 fano A vs rusht named the d = 2 tile late and lost its r34 raid.pass) (docs/build-v44-2026-11-29.md)
+V45 = dict(V44, **{"turret.rotate": True})  # v45: v44 + turret.rotate (a gunner with no enemy on its line turns, 10 Ti, to a line whose first target is an enemy turret in its vision; v44 vs rusht heimaey B: my gunner faced south beside the enemy sentinel that shot my core r141-551) (docs/build-v45-2026-11-29.md)
+V45HB = dict(V45, **{"defense.heal_budget": True})  # tried, not in v45: + defense.heal_budget (heimaey B r217 vs r551: the counter-sentinel killed (17,9) r179, rusht had two more by r185)
+V46 = dict(V44, **{"regrow.on": True})  # v46: v44 + econ.regrow (regrow.reuse: a cut line's dead conveyors are laid over; regrow.reopen: closed Ti ores reopen every 20 rounds while delivering harvesters < 1 + r/40) (docs/build-v46-2026-11-29.md)
+V47 = dict(V44, **{"raid.order": "entrance", "siege.keep": (2, 20, 400, 3, 0)})  # v47: v44 + core-entrance siege (spec B, experiments/2026-11-29-top7-study): the roam raider spikes Chebyshev 2 (then 3) of the enemy core and keeps >= 2 alive r20-r400, re-named when dead (docs/build-v47-2026-11-29.md)
+V47S = dict(V47, **{"raid.pick": "spawn", "raid.sd": 400, "raid.spawn_after": (2, 10)})  # tried, not in v47: the siege raider spawned at r10 (local 2/12 vs v44; r40 spawn 4/12; roam 5/12)
+V48 = dict(V44, **{"regrow.on": True, "volt.first": False, "lam.on": True, "lam.gate": ("cover", "pulse", "raid"), "lam.tier": True, "lam.r_from": 990, "lam.relink": True, "lam.volt": True})  # v48: v44 + econ.lambda (lambda gate on K1 cover mines, late pulse, raider naming; econ.tier R* = two spikes while a threat is seen, no calm R*; relink first with v46 regrow; Voltium just in time) (docs/build-v48-2026-11-29.md)
+V48R = dict(V48, **{"lam.r_from": 80})  # tried, not in v48: the calm R* (two spikes - 40 from r80): local 8-4 / 5-1 / 3-3 vs v44 / cutt / rusht against v48's 9-3 / 5-1 / 5-1
+V48H = dict(V48R, **{"lam.gate": ("cover", "pulse", "raid", "heal")})  # tried, not in v48: + the heal gate (a core heal above half HP, rho 2): v48h vs rusht heimaey A core lost r176 (without it r638)
+V47H = dict(V47, **{"siege.keep": (2, 20, 400, 3, 1)})  # tried, not in v47: below 2 alive the siege spike also leaves a harvester's Ti (local seed 2 4/12 vs v44, entrance spikes by r200 2.7 a game)
+V49 = dict(V44, **{"raid.order": "entrance", "siege.keep": (2, 20, 400, 3, 0), "strike.finish": (200, 140, 2, 40), "turret.face_multi": True, "turret.rotate_cover": True})  # v49: v44 + v47 siege under a finish gate (strike.finish: enemy core seen and no enemy sentinel/gunner within r2 64 -> finishing sentinels at Chebyshev 3-4, healer first; closed -> light siege unless Ti slack) + turret.face_multi + turret.rotate_cover (docs/build-v49-2026-11-29.md)
+V50 = dict(V48, **{"raid.order": "entrance", "siege.keep": (2, 20, 400, 3, 0), "strike.finish": (200, 140, 2, 40), "turret.face_multi": True, "turret.rotate_cover": True})  # v50: v48 (econ.lambda) + v49 switches (strike.finish, turret.face_multi, turret.rotate_cover)
+V49NF = dict(V49, **{"turret.face_multi": False, "turret.rotate_cover": False})  # diagnosis: v49 without the facing switches
+CUTT = dict(V39, **{"raid.pick": "spawn", "raid.order": "core"})  # local test opponent only: v39 whose spawned raider walks to my core and spikes my entrance lines first (server cut shape r4-70, docs/build-v40-2026-11-29.md); never an upload
+RUSHT = dict(V33X, **{"strike.depart_volt": 10, "strike.fire_volt": 25, "strike.fire_ti": 140, "strike.arrive_wait": 30})  # local test opponent only: v33x whose sentinel squad leaves and places early (a rusher); never an upload
+# package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
+# (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)
+# + K2 line.relink "core" (the core names a conveyor lost beside an enemy spike for re-laying once the spike is gone and the
+# line upstream stands), on the base of the live version at the build (12.10 0: v20 = BASE26; PKG3 is not live).
+# PKG4_K1B26 = BASE26 + K1: the (ㄱ) arm on the v20 records (12.1, 12.10 0). PKG4_ON3 = PKG3 + K1 + K2 (the bundle on PKG3, if
+# PKG3 is put in first: argument 13 9, 12.10 0). main_pkg4.py / main_pkg4on3.py (+ MARK) are the upload entries;
+# c_log_pkg4*.py, c_log_base26.py (+ LOG) the local counting copies
+PKG4_BASE = BASE26                                                                      # the bundle off
+PKG4 = dict(PKG4_BASE, **{"ring.cover": "mine_any", "line.relink": "core"})              # K1 + K2
+PKG4_NOK1 = dict(PKG4, **{"ring.cover": False})                                         # K1 off (K2 alone)
+PKG4_NOK2 = dict(PKG4, **{"line.relink": False})                                        # K2 off (K1 alone)
+PKG4_K1B26 = dict(BASE26, **{"ring.cover": "mine_any"})                                 # K1 on v20 (12.1 (ㄱ) arm)
+PKG4_ON3 = dict(PKG3, **{"ring.cover": "mine_any", "line.relink": "core"})              # PKG3 + K1 + K2
 ARMA = dict(CLAIM)
 ARMC = dict(TIDEF2)
 FIRSTONLY = {"claim.first": True}

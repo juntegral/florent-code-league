@@ -1,0 +1,112 @@
+{
+ "gid": "0a36f020-7e29-4ad3-ab2d-48934787835d_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1529271958,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 661
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 661
+    }
+   ],
+   "rounds": [
+    661,
+    661
+   ],
+   "cpu": {
+    "turns": 3453,
+    "p50": 162,
+    "p99": 556,
+    "max": 1533,
+    "tle": 0,
+    "core_p99": 486,
+    "core_max": 728
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   661,
+   661
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 41,
+  "nok2log": 86
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": 86,
+   "react_from": 85,
+   "arm_react": "react_pkg4log_85",
+   "cf_react": "react_nok2log_85",
+   "r_part": 86,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 661
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 661,
+    "cf": 1000
+   }
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 41,
+   "react_from": 40,
+   "arm_react": "react_pkg4log_40",
+   "cf_react": "react_nok1log_40",
+   "r_part": 41,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 661
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 661,
+    "cf": 1000
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "gid": "a2a1a6f3-6777-4270-aa7c-b3ce683293fc_game_3",
+ "team": "AlphaDuck",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1644096792,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 273
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 273
+    }
+   ],
+   "rounds": [
+    273,
+    273
+   ],
+   "cpu": {
+    "turns": 1488,
+    "p50": 190,
+    "p99": 560,
+    "max": 1054,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   273,
+   273
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 40,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 40,
+   "react_from": 39,
+   "arm_react": "react_pkg3log_39",
+   "cf_react": "react_noc1log_39",
+   "r_part": 40,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 273
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 223
+    }
+   },
+   "rounds": {
+    "arm": 273,
+    "cf": 223
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

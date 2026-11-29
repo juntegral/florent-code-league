@@ -11,6 +11,8 @@ Caps (review F14), counted per unit id whatever the process layout: DL_CAP_METHO
 `... capped` line and nothing more for that pair; DL_CAP_UNIT lines per unit, then one `DL dl total ... capped` line;
 DL_CAP_IND indicators (dots and lines) per unit. Nothing is formatted before the flag is checked, and the log never
 raises (the old mark.py guard)."""
+import sys
+
 from fcode import EntityType, Position
 
 from params import DL_CAP_IND, DL_CAP_METHOD, DL_CAP_UNIT, DL_COLOURS
@@ -58,5 +60,38 @@ def dl(cfg, ct, decision, method, chosen, xy=None, unit=None):
             _N[ki] = m + 1
             c = DL_COLOURS[(decision, method)]
             ct.draw_indicator_dot(Position(xy[0], xy[1]), c[0], c[1], c[2])
+    except Exception:
+        pass
+
+
+def p3(cfg, ct, unit, what, xy, rest=""):
+    """Package 3 (docs/selection-argument-12.md 12.10, 13): with debug.log on, one stderr line
+        DL pkg3 <what> r<round> <unit> u<id> <x>,<y> <rest>
+    (<unit> as dl(): c = core, b<num>@<birth> = builder). The counting copies (c_log_pkg3*) read it; nothing reads it for a
+    decision and it never raises."""
+    try:
+        if not cfg["debug"]["log"]:
+            return
+        if xy is None:
+            p = ct.get_position()
+            xy = (p.x, p.y)
+        print("DL pkg3 %s r%d %s u%d %d,%d %s" % (what, ct.get_current_round(), _who(ct, unit), ct.get_id(), xy[0], xy[1],
+                                                  rest), file=sys.stderr)
+    except Exception:
+        pass
+
+
+def p4(cfg, ct, unit, what, xy, rest=""):
+    """Package 4 (docs/selection-argument-13.md 12.10 9, 14.2): with debug.log on, one stderr line
+        DL pkg4 <what> r<round> <unit> u<id> <x>,<y> <rest>
+    the form of p3. The counting copies (c_log_pkg4*) read it; nothing reads it for a decision and it never raises."""
+    try:
+        if not cfg["debug"]["log"]:
+            return
+        if xy is None:
+            p = ct.get_position()
+            xy = (p.x, p.y)
+        print("DL pkg4 %s r%d %s u%d %d,%d %s" % (what, ct.get_current_round(), _who(ct, unit), ct.get_id(), xy[0], xy[1],
+                                                  rest), file=sys.stderr)
     except Exception:
         pass

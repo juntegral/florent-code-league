@@ -9,9 +9,10 @@ from fcode import EntityType, Position
 import answer
 import comms
 import dec_strike
+import defend
 from run_dlog import dl
 
-from params import PRIO  # noqa: E402 (params.py world_rules)
+from params import D8, PRIO  # noqa: E402 (params.py world_rules)
 
 
 def enemy_at(ct, p, me):
@@ -75,13 +76,124 @@ def gun_blocked_log(ct, t):
                 print("DL pkg2 gun_blocked r%d t u%d %d,%d mine=%d,%d enemy=%d,%d kind=%s" % (
                     ct.get_current_round(), ct.get_id(), p.x, p.y, t.x, t.y, x, y, ct.get_entity_type(o).value),
                     file=sys.stderr)
+                # package 4 (argument 13 12.8 (나3), 12.10 9): the same fact under the K1 name (with chain.ring off every
+                # mine of mine is a K1 cover mine)
+                print("DL pkg4 gun_blocked r%d t u%d %d,%d t=%d,%d mine=%d,%d kind=%s" % (
+                    ct.get_current_round(), ct.get_id(), t.x, t.y, x, y, t.x, t.y, ct.get_entity_type(o).value),
+                    file=sys.stderr)
             return
     except Exception:
         return
 
 
+_ROT_KIND = {EntityType.SENTINEL: 0, EntityType.GUNNER: 1, EntityType.SPIKE: 2, EntityType.LAUNCHER: 3}
+
+
+def gun_rotate(ct, cfg):
+    """turret.rotate (v45, docs/build-v45-2026-11-29.md): my facing line holds no enemy; turn to the line on which an
+    enemy turret in my vision is the first target (can_fire_from: the line stops at the first bot or building, R-GUN-01),
+    sentinels first, then the nearest. 10 Ti a turn (doc:1147); the shot comes the next round. True when turned."""
+    me = ct.get_team()
+    p = ct.get_position()
+    cur = ct.get_direction()
+    best = None
+    try:
+        ids = ct.get_nearby_buildings()
+    except Exception:
+        return False
+    for bid in ids:
+        try:
+            if ct.get_team(bid) == me:
+                continue
+            k = _ROT_KIND.get(ct.get_entity_type(bid))
+            if k is None:
+                continue
+            q = ct.get_position(bid)
+        except Exception:
+            continue
+        key = (k, (q.x - p.x) ** 2 + (q.y - p.y) ** 2)
+        if best is not None and key >= best[0]:
+            continue
+        for dx, dy, d in D8:
+            if d == cur:
+                continue
+            try:
+                if ct.can_fire_from(p, d, EntityType.GUNNER, q):
+                    best = (key, d, q)
+                    break
+            except Exception:
+                break
+    if best is None:
+        return False
+    d = best[1]
+    try:
+        if not ct.can_rotate(d):
+            return False
+        ct.rotate(d)
+    except Exception:
+        return False
+    dl(cfg, ct, "turret.rotate", "turn", "turn %s on %d,%d" % (d, best[2].x, best[2].y))
+    return True
+
+
+def gun_rotate_cover(ct, st, cfg):
+    """turret.rotate_cover (v49): turn only toward an enemy sentinel or gunner in my vision that no sentinel or gunner
+    of mine in my vision has on its line (can_fire_from with its facing), the nearest first, while Ti >= 10 + a
+    sentinel's price, at most once per 25 rounds. True when turned."""
+    r = ct.get_current_round()
+    if r - getattr(st, "rot_r", -100) < 25:
+        return False
+    try:
+        if ct.get_global_resources() < 10 + ct.get_sentinel_cost():
+            return False
+        me = ct.get_team()
+        p = ct.get_position()
+        cur = ct.get_direction()
+        mine = []
+        foes = []
+        myid = ct.get_id()
+        for bid in ct.get_nearby_buildings():
+            et = ct.get_entity_type(bid)
+            if et not in (EntityType.SENTINEL, EntityType.GUNNER):
+                continue
+            if ct.get_team(bid) == me:
+                if bid != myid:
+                    mine.append((ct.get_position(bid), ct.get_direction(bid), et))
+            else:
+                q = ct.get_position(bid)
+                foes.append(((q.x - p.x) ** 2 + (q.y - p.y) ** 2, q))
+    except Exception:
+        return False
+    foes.sort(key=lambda z: z[0])
+    for _, q in foes:
+        try:
+            if ct.can_fire_from(p, cur, EntityType.GUNNER, q):
+                return False            # already on my line
+            if any(ct.can_fire_from(mq, md, met, q) for mq, md, met in mine):
+                continue
+        except Exception:
+            continue
+        for dx, dy, d in D8:
+            if d == cur:
+                continue
+            try:
+                if ct.can_fire_from(p, d, EntityType.GUNNER, q) and ct.can_rotate(d):
+                    ct.rotate(d)
+                    st.rot_r = r
+                    dl(cfg, ct, "turret.rotate", "cover", "turn %s on %d,%d" % (d, q.x, q.y))
+                    return True
+            except Exception:
+                break
+    return False
+
+
 def gunner_turn(ct, st, cfg=None):
     t = ct.get_gunner_target()
+    if t is None or enemy_at(ct, t, ct.get_team()) is None:
+        if cfg is not None and cfg["turret"]["rotate_cover"] and gun_rotate_cover(ct, st, cfg):
+            return
+        if cfg is not None and cfg["turret"]["rotate"] and gun_rotate(ct, cfg):
+            return
     if t is None:
         return
     if cfg is not None and cfg["debug"]["log"]:
@@ -144,10 +256,80 @@ def hold_ok(ct, st, t, et, cfg=None):
     return True
 
 
+def _finisher(ct, st):
+    """strike.finish (v49): the enemy core tiles on this sentinel's line ([Position], cached: a core does not move)."""
+    if getattr(st, "fin", None) is None:
+        out = []
+        me = ct.get_team()
+        try:
+            for p in st.tiles:
+                bid = ct.get_tile_building_id(p)
+                if bid is not None and ct.get_team(bid) != me and ct.get_entity_type(bid) == EntityType.CORE:
+                    out.append(p)
+        except Exception:
+            out = []
+        st.fin = out
+        st.fin_h = []
+    return st.fin
+
+
+def finish_turn(ct, st, cfg, fin, keep):
+    """strike.finish (v49): a sentinel with an enemy core tile on its line. While the core lost no HP over the last 4
+    rounds (healers keep up: 18 - 8b per 2 rounds, b healers) an enemy builder on my line beside the core is shot first
+    (40 HP, 3 shots); else the core. keep: the ammo below which it does not fire (PREP / GO: 40, a home sentinel's
+    three shots stay; FIRE: 10, the salvo's own)."""
+    me = ct.get_team()
+    r = ct.get_current_round()
+    try:
+        cid = ct.get_tile_building_id(fin[0])
+        hp = ct.get_hp(cid) if cid is not None else None
+    except Exception:
+        hp = None
+    if hp is None:
+        st.fin = []             # the core is gone
+        return False
+    h = st.fin_h
+    h.append((r, hp))
+    while h and h[0][0] < r - 4:
+        del h[0]
+    if ct.get_global_ammo() < keep:
+        return True
+    stuck = len(h) >= 2 and h[0][0] <= r - 4 and hp >= h[0][1]
+    target = None
+    if stuck:
+        xs = [p.x for p in fin]
+        ys = [p.y for p in fin]
+        for p in st.tiles:
+            e = enemy_at(ct, p, me)
+            if e is not None and e[1] == EntityType.BUILDER_BOT and \
+                    min(max(abs(p.x - x), abs(p.y - y)) for x, y in zip(xs, ys)) <= 1:
+                target = p
+                break
+    if target is None:
+        target = fin[0]
+    if ct.can_fire(target):
+        ct.fire(target)
+        if not getattr(st, "fin_dl", False):
+            st.fin_dl = True
+            dl(cfg, ct, "strike.finish", "fire", "core" if target is fin[0] else "healer", (target.x, target.y))
+        return True
+    return False
+
+
 def sentinel_turn(ct, st, cfg):
     sq = comms.unpack_squad(ct.read_store(comms.S_SQUAD))
-    if dec_strike.holds_fire(cfg) and not sq["fire"]:
-        return
+    if dec_strike.finish_on(cfg):
+        if st.tiles is None:
+            st.tiles = ct.get_attackable_tiles()
+        fin = _finisher(ct, st)
+        if fin:
+            ph = comms.unpack_head(ct.read_store(comms.S_HEAD))[6]
+            free = ph in (comms.PH_PREP, comms.PH_GO)
+            if free or sq["fire"]:
+                if finish_turn(ct, st, cfg, fin, 40 if free else 10):
+                    return
+    if dec_strike.holds_fire(cfg) and not sq["fire"] and not defend.home_fire(cfg, ct):
+        return                  # (defense.rush: a home sentinel answers the rush, it does not wait for the salvo)
     if ct.get_global_ammo() < 10:
         return
     me = ct.get_team()

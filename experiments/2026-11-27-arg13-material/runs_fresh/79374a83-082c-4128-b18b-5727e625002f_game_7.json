@@ -1,0 +1,77 @@
+{
+ "gid": "79374a83-082c-4128-b18b-5727e625002f_game_7",
+ "team": "Torsko",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 996740265,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 189
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 189
+    }
+   ],
+   "rounds": [
+    189,
+    189
+   ],
+   "cpu": {
+    "turns": 1203,
+    "p50": 139,
+    "p99": 598,
+    "max": 754,
+    "tle": 0,
+    "core_p99": 519,
+    "core_max": 582
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 20
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 20,
+   "r_div_cf": null,
+   "react_from": 19,
+   "arm_react": "react_k1b26log_19",
+   "cf_react": "react_baselog_19",
+   "r_part": 20,
+   "arm_react_vs_server_first_div": 20,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 172
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 189
+    }
+   },
+   "rounds": {
+    "arm": 172,
+    "cf": 189
+   }
+  }
+ }
+}

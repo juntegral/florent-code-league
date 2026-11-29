@@ -1,0 +1,133 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+ "team": "Pantheon",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1465682950,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 5783,
+   "p50": 125,
+   "p99": 410,
+   "max": 1114,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 364,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 364,
+    "raid start": 365,
+    "raid end": 366,
+    "raid closed": 367
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": 15,
+   "first": {
+    "pass spike": 15,
+    "pass enter": 15,
+    "pass none": 150,
+    "pass skip": 161
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 226
+  },
+  "c3log": {
+   "r_div": 212,
+   "first": {
+    "lau known": 157,
+    "lau noexit": 157,
+    "lau forced": 157,
+    "lau stepoff": 203,
+    "lau avoid": 212,
+    "lau refuse": 229
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 15,
+   "first": {
+    "raid wait": 0,
+    "pass spike": 15,
+    "pass enter": 15,
+    "raid waitsum": 99,
+    "raid name": 107,
+    "raid start": 108,
+    "raid target": 109,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 166
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_14",
+  "react_from": 14,
+  "first": {
+   "raid wait": 0,
+   "pass spike": 15,
+   "pass enter": 15,
+   "raid waitsum": 99,
+   "raid name": 133,
+   "raid start": 134,
+   "raid target": 135,
+   "raid spike": 147,
+   "pass none": 150,
+   "raid end": 168,
+   "raid closed": 169
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   199,
+   199
+  ],
+  "cpu": {
+   "turns": 2013,
+   "p50": 39,
+   "p99": 456,
+   "max": 944,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

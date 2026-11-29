@@ -1,0 +1,65 @@
+# v44 build, 2026-11-29. Scratch S = /tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v44, up/ from: python3 -I experiments/2026-11-29-v37/mkup.py $S/up --src bots/v15
+# Variants (var.sh, from up/v44, the v44 bots tree; the new key off unless named):
+#   hb = dict(V41, heal_free, rush_free)  (V43 with cover_band 2) ; b3 = dict(V43, cover_band 3)
+#   b4 = dict(V43, heal_free False) ; b5 = dict(V43, rush_free False) ; v42 = V42
+#   (an earlier try, ring.cover_noexp "an explorer refuses a cover alert", fano A rusht seeds 2-4: L182 L204 L155; removed)
+
+## seeds 1-4 vs rusht: S=$S bash runs.sh rusht MAP SEAT "1 2 3 4" ENTRIES  (W/L + rounds; t = not a core kill)
+== fano A
+v41: W276 W583 W583 W276   (seed 1 from the v43 build; seeds 2-4 here)
+v43: L174 L189 L195 L174
+hb: W379 W1000t W1000t W379
+b3: L158 L197 L170 L158
+b4: L174 L272 L195 L172
+b5: L197 L189 L197 L197
+v42: L196 L272 L196 L196
+v44: W463 W463 W463 W463
+== fano B
+v43: W416 W418 W416 W416
+hb: W193 W193 W275 W275
+b3: W332 W332 W332 W226
+v44: W316 W326 W277 W277
+== heimaey A
+v43: W745 W745 W745 W745
+hb: L434 L434 L434 L434
+b3: L422 L384 L393 L377
+v44: W756 W756 W756 W756
+== heimaey B
+v43: L551 L551 L588 L588
+hb: L327 L333 L333 L327
+b3: L388 L328 L1000t L321
+v44: L551 L551 L588 L588
+== hallands A
+v43: W1000t W716 W467 L579
+hb: W978 W567 W467 L572
+b3: W692 W685 W467 W839
+v44: W1000t W946 W467 L579
+== hallands B
+v43: W697 W619 W626 W864
+hb: W526 W501 W481 W969
+b3: L507 L499 L527 L527
+v44: W655 W547 W533 W567
+# stderr of the 27 v44 seed games: 0 files with Traceback/Error/time-out lines
+
+## safety set: S=$S/safe bash all.sh ; python3 -I summ.py $S/safe   (seed 1)
+cutt-v44-fano          v44=B L  185 core_destroyed   err=0 coredead=185 c150=0/3
+rusht-v44-fano         v44=B W  316 core_destroyed   err=0 coredead=- c150=3/0
+rusht-v44-hallands     v44=B W  655 core_destroyed   err=0 coredead=- c150=0/0
+rusht-v44-heimaey      v44=B L  551 core_destroyed   err=0 coredead=551 c150=0/3
+v43-v44-dovre          v44=B L 1000 titanium_collected err=0 coredead=- c150=1/2
+v43-v44-fano           v44=B W  284 core_destroyed   err=0 coredead=- c150=3/0
+v43-v44-hallands       v44=B W 1000 titanium_collected err=0 coredead=- c150=0/0
+v43-v44-heimaey        v44=B W 1000 titanium_collected err=0 coredead=- c150=4/1
+v43-v44-senja          v44=B L  511 core_destroyed   err=0 coredead=511 c150=2/4
+v43-v44-tjorn          v44=B W  292 core_destroyed   err=0 coredead=- c150=4/3
+v44-cutt-fano          v44=A W  479 core_destroyed   err=0 coredead=- c150=3/2
+v44-rusht-fano         v44=A W  463 core_destroyed   err=0 coredead=- c150=3/1
+v44-rusht-hallands     v44=A W 1000 titanium_collected err=0 coredead=- c150=0/0
+v44-rusht-heimaey      v44=A W  756 core_destroyed   err=0 coredead=- c150=1/0
+v44-v43-dovre          v44=A W 1000 titanium_collected err=0 coredead=- c150=2/1
+v44-v43-fano           v44=A W  608 core_destroyed   err=0 coredead=- c150=3/1
+v44-v43-hallands       v44=A L  516 core_destroyed   err=0 coredead=516 c150=0/0
+v44-v43-heimaey        v44=A W  663 core_destroyed   err=0 coredead=- c150=1/4
+v44-v43-senja          v44=A W  272 core_destroyed   err=0 coredead=- c150=2/4
+v44-v43-tjorn          v44=A L  334 core_destroyed   err=0 coredead=334 c150=0/3
+# EXIT lines: 0. upload_lint: 0 problem(s) in up/v44. params_lint: 0 violation(s), exit 0.

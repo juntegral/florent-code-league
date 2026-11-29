@@ -1,0 +1,27 @@
+$ python3 -I experiments/2026-11-29-v32/conn_count.py <S>/rows.jsonl
+v33r  senja     seed 1  seat A  c150 4    clast 0   (r161 ) ti_by150 6   orphan_by150 0   tle 0 max_us 1669
+v32b  senja     seed 1  seat B  c150 4    clast 4   (r161 ) ti_by150 5   orphan_by150 0   tle 0 max_us 1186
+v33r  senja     seed 1  seat B  c150 4    clast 4   (r161 ) ti_by150 5   orphan_by150 0   tle 0 max_us 1141
+v32b  senja     seed 1  seat A  c150 4    clast 0   (r161 ) ti_by150 6   orphan_by150 0   tle 0 max_us 1683
+v33r  fano      seed 1  seat A  c150 1    clast 1   (r723 ) ti_by150 3   orphan_by150 0   tle 0 max_us 1546
+v32b  fano      seed 1  seat B  c150 1    clast 0   (r723 ) ti_by150 3   orphan_by150 0   tle 0 max_us 1147
+v33r  fano      seed 1  seat B  c150 1    clast 1   (r999 ) ti_by150 3   orphan_by150 0   tle 0 max_us 1478
+v32b  fano      seed 1  seat A  c150 1    clast 3   (r999 ) ti_by150 3   orphan_by150 0   tle 0 max_us 2511
+v33r  dovre     seed 1  seat A  c150 2    clast 2   (r225 ) ti_by150 3   orphan_by150 0   tle 0 max_us 916
+v32b  dovre     seed 1  seat B  c150 2    clast 0   (r225 ) ti_by150 3   orphan_by150 0   tle 0 max_us 2137
+v33r  dovre     seed 1  seat B  c150 2    clast 2   (r999 ) ti_by150 5   orphan_by150 2   tle 0 max_us 1456
+v32b  dovre     seed 1  seat A  c150 1    clast 2   (r999 ) ti_by150 3   orphan_by150 0   tle 0 max_us 1632
+v33r  hallands  seed 1  seat A  c150 0    clast 0   (r553 ) ti_by150 3   orphan_by150 0   tle 0 max_us 1441
+v32b  hallands  seed 1  seat B  c150 0    clast 4   (r553 ) ti_by150 3   orphan_by150 2   tle 0 max_us 1645
+v33r  hallands  seed 1  seat B  c150 0    clast 0   (r563 ) ti_by150 1   orphan_by150 0   tle 0 max_us 1692
+v32b  hallands  seed 1  seat A  c150 0    clast 7   (r563 ) ti_by150 3   orphan_by150 0   tle 0 max_us 2006
+v33r  tjorn     seed 1  seat A  c150 4    clast 5   (r570 ) ti_by150 6   orphan_by150 2   tle 0 max_us 1242
+v32b  tjorn     seed 1  seat B  c150 5    clast 0   (r570 ) ti_by150 5   orphan_by150 0   tle 0 max_us 1119
+v33r  tjorn     seed 1  seat B  c150 5    clast 0   (r570 ) ti_by150 5   orphan_by150 0   tle 0 max_us 2809
+v32b  tjorn     seed 1  seat A  c150 4    clast 5   (r570 ) ti_by150 6   orphan_by150 2   tle 0 max_us 1165
+v33r  heimaey   seed 1  seat A  c150 1    clast 0   (r215 ) ti_by150 2   orphan_by150 0   tle 0 max_us 1101
+v32b  heimaey   seed 1  seat B  c150 7    clast 7   (r215 ) ti_by150 7   orphan_by150 0   tle 0 max_us 952
+v33r  heimaey   seed 1  seat B  c150 7    clast 7   (r215 ) ti_by150 7   orphan_by150 0   tle 0 max_us 880
+v32b  heimaey   seed 1  seat A  c150 1    clast 0   (r215 ) ti_by150 2   orphan_by150 0   tle 0 max_us 981
+v32b: games 12, mean c150 2.50 over 12 games reaching r150, Ti by r150 49, orphans by r150 4, timed-out turns 0, max unit-turn 2511 us
+v33r: games 12, mean c150 2.58 over 12 games reaching r150, Ti by r150 49, orphans by r150 4, timed-out turns 0, max unit-turn 2809 us

@@ -1,0 +1,86 @@
+{
+ "gid": "d330ff23-8f71-4fca-829a-41450c2f55c7_game_6",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 1300386789,
+ "version": 27,
+ "identity_pkg2": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 164
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 164
+    }
+   ],
+   "rounds": [
+    164,
+    164
+   ],
+   "cpu": {
+    "turns": 1157,
+    "p50": 154,
+    "p99": 606,
+    "max": 1084,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg2log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg2": null,
+  "result_same": true,
+  "rounds": [
+   164,
+   164
+  ]
+ },
+ "r_div": {
+  "pkg2log": null,
+  "nom1log": 63,
+  "nom2log": null
+ },
+ "pairs": {
+  "nom1": {
+   "r_div_arm": null,
+   "r_div_cf": 63,
+   "react_from": 62,
+   "arm_react_replay": "react_pkg2log_62.replay26",
+   "cf_react_replay": "react_nom1log_62.replay26",
+   "r_part": 63,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 164
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 254
+    }
+   },
+   "rounds": {
+    "arm": 164,
+    "cf": 254
+   }
+  },
+  "nom2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

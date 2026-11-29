@@ -1,0 +1,2310 @@
+[
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_1",
+"team": "Pantheon",
+"map": "senja",
+"seat": "B",
+"from": 13,
+"r_part": 14,
+"kill": null
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_2",
+"team": "Pantheon",
+"map": "oresund",
+"seat": "B",
+"from": null,
+"r_part": null,
+"kill": null
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_3",
+"team": "Pantheon",
+"map": "fano",
+"seat": "B",
+"from": 12,
+"r_part": 13,
+"kill": [
+14,
+7,
+13,
+41,
+[
+13,
+6
+],
+32,
+33
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 3,
+"rings_on_O": [
+[
+3,
+25,
+"done",
+7
+],
+[
+53,
+105,
+"ti",
+1
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+41,
+81
+],
+"arm_connected_rounds": 5,
+"base_connected_rounds": 0,
+"revived_delivery": 12.5,
+"mines": 7,
+"mine_ti": 88,
+"k_pct": 7,
+"arm_spend_in_horizon": 140,
+"multiplier_ti": 9.8,
+"job_m_rounds": 12,
+"job_ti": 30.0,
+"spent": 127.8,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+33,
+73
+],
+"arm_connected_rounds": 13,
+"base_connected_rounds": 4,
+"revived_delivery": 22.5,
+"mines": 7,
+"mine_ti": 88,
+"k_pct": 7,
+"arm_spend_in_horizon": 147,
+"multiplier_ti": 10.3,
+"job_m_rounds": 12,
+"job_ti": 30.0,
+"spent": 128.3,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_4",
+"team": "Pantheon",
+"map": "dovre",
+"seat": "B",
+"from": 1,
+"r_part": 2,
+"kill": null
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_5",
+"team": "Pantheon",
+"map": "hallands",
+"seat": "B",
+"from": 35,
+"r_part": 36,
+"kill": [
+21,
+25,
+42,
+225,
+[
+20,
+26
+],
+216,
+217
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 32,
+"rings_on_O": [
+[
+32,
+61,
+"ti",
+6
+],
+[
+182,
+238,
+"ti",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+225,
+265
+],
+"arm_connected_rounds": 19,
+"base_connected_rounds": 0,
+"revived_delivery": 47.5,
+"mines": 1,
+"mine_ti": 13,
+"k_pct": 1,
+"arm_spend_in_horizon": 80,
+"multiplier_ti": 0.8,
+"job_m_rounds": 12,
+"job_ti": 30.0,
+"spent": 43.8,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+217,
+257
+],
+"arm_connected_rounds": 12,
+"base_connected_rounds": 0,
+"revived_delivery": 30.0,
+"mines": 1,
+"mine_ti": 13,
+"k_pct": 1,
+"arm_spend_in_horizon": 82,
+"multiplier_ti": 0.8,
+"job_m_rounds": 12,
+"job_ti": 30.0,
+"spent": 43.8,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+"team": "Pantheon",
+"map": "tjorn",
+"seat": "B",
+"from": 128,
+"r_part": 129,
+"kill": [
+13,
+16,
+34,
+82,
+[
+14,
+16
+],
+73,
+74
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 32,
+"rings_on_O": [
+[
+32,
+32,
+"done",
+0
+]
+],
+"death": {
+"spike_on_S": 82,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+32,
+32,
+"done",
+0
+]
+],
+"arm_harvesters": [
+[
+34,
+82
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+14,
+16
+],
+"r_place": 73,
+"r_death": 82
+}
+],
+"arm_branch": [
+"complete:e1",
+{
+"bld": [
+19,
+59,
+"conveyor",
+1,
+858433741
+]
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+},
+"shot": {
+"spike_on_S": 74,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+32,
+32,
+"done",
+0
+]
+],
+"arm_harvesters": [
+[
+34,
+82
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+14,
+16
+],
+"r_place": 73,
+"r_death": 82
+}
+],
+"arm_branch": [
+"complete:e1",
+{
+"bld": [
+19,
+59,
+"conveyor",
+1,
+858433741
+]
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+}
+},
+{
+"gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_7",
+"team": "Pantheon",
+"map": "heimaey",
+"seat": "B",
+"from": 14,
+"r_part": 15,
+"kill": [
+25,
+9,
+14,
+200,
+[
+24,
+8
+],
+195,
+196
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 2,
+"rings_on_O": [
+[
+2,
+17,
+"done",
+2
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+200,
+240
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 24,
+"k_pct": 2,
+"arm_spend_in_horizon": 56,
+"multiplier_ti": 1.1,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 32.6,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+196,
+236
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 24,
+"k_pct": 2,
+"arm_spend_in_horizon": 100,
+"multiplier_ti": 2.0,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 33.5,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_1",
+"team": "EMPEROR Tung",
+"map": "senja",
+"seat": "B",
+"from": 25,
+"r_part": 26,
+"kill": null
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_2",
+"team": "EMPEROR Tung",
+"map": "oresund",
+"seat": "B",
+"from": null,
+"r_part": null,
+"kill": null
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_3",
+"team": "EMPEROR Tung",
+"map": "fano",
+"seat": "B",
+"from": 13,
+"r_part": 14,
+"kill": [
+14,
+7,
+13,
+61,
+[
+13,
+8
+],
+52,
+53
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 3,
+"rings_on_O": [
+[
+3,
+17,
+"ti",
+7
+],
+[
+60,
+85,
+"ti",
+5
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+52,
+[
+11,
+8
+],
+[
+13,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+61,
+101
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 25,
+"k_pct": 2,
+"arm_spend_in_horizon": 240,
+"multiplier_ti": 4.8,
+"job_m_rounds": 27,
+"job_ti": 67.5,
+"spent": 97.3,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+52,
+[
+11,
+8
+],
+[
+13,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+53,
+93
+],
+"arm_connected_rounds": 4,
+"base_connected_rounds": 4,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 25,
+"k_pct": 2,
+"arm_spend_in_horizon": 218,
+"multiplier_ti": 4.4,
+"job_m_rounds": 27,
+"job_ti": 67.5,
+"spent": 96.9,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+"team": "EMPEROR Tung",
+"map": "dovre",
+"seat": "B",
+"from": 1,
+"r_part": 2,
+"kill": [
+29,
+25,
+5,
+70,
+[
+28,
+25
+],
+61,
+62
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 1,
+"rings_on_O": [
+[
+1,
+7,
+"done",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+70,
+110
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 4,
+"mine_ti": 42,
+"k_pct": 4,
+"arm_spend_in_horizon": 376,
+"multiplier_ti": 15.0,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 67.0,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+62,
+102
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 4,
+"revived_delivery": 92.5,
+"mines": 4,
+"mine_ti": 42,
+"k_pct": 4,
+"arm_spend_in_horizon": 376,
+"multiplier_ti": 15.0,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 67.0,
+"cost_miss": false
+}
+}
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_5",
+"team": "EMPEROR Tung",
+"map": "hallands",
+"seat": "B",
+"from": 40,
+"r_part": 41,
+"kill": [
+21,
+25,
+42,
+66,
+[
+21,
+26
+],
+57,
+58
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 32,
+"rings_on_O": [
+[
+32,
+78,
+"ti",
+6
+],
+[
+265,
+296,
+"done",
+2
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [
+[
+57,
+[
+23,
+26
+],
+[
+21,
+26
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+66,
+106
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 5,
+"mine_ti": 64,
+"k_pct": 5,
+"arm_spend_in_horizon": 133,
+"multiplier_ti": 6.7,
+"job_m_rounds": 15,
+"job_ti": 37.5,
+"spent": 108.2,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [
+[
+57,
+[
+23,
+26
+],
+[
+21,
+26
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+58,
+98
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 5,
+"mine_ti": 64,
+"k_pct": 5,
+"arm_spend_in_horizon": 191,
+"multiplier_ti": 9.6,
+"job_m_rounds": 15,
+"job_ti": 37.5,
+"spent": 111.0,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6",
+"team": "EMPEROR Tung",
+"map": "tjorn",
+"seat": "B",
+"from": 62,
+"r_part": 63,
+"kill": null
+},
+{
+"gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_7",
+"team": "EMPEROR Tung",
+"map": "heimaey",
+"seat": "B",
+"from": 14,
+"r_part": 15,
+"kill": [
+25,
+9,
+14,
+73,
+[
+24,
+8
+],
+64,
+65
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 2,
+"rings_on_O": [
+[
+2,
+17,
+"done",
+2
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+64,
+[
+22,
+8
+],
+[
+24,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+73,
+113
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 22,
+"k_pct": 2,
+"arm_spend_in_horizon": 74,
+"multiplier_ti": 1.5,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 31.0,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+64,
+[
+22,
+8
+],
+[
+24,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+65,
+105
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 22,
+"k_pct": 2,
+"arm_spend_in_horizon": 95,
+"multiplier_ti": 1.9,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 31.4,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_1",
+"team": "Torsko",
+"map": "senja",
+"seat": "A",
+"from": 11,
+"r_part": 12,
+"kill": null
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_2",
+"team": "Torsko",
+"map": "oresund",
+"seat": "A",
+"from": null,
+"r_part": null,
+"kill": null
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_3",
+"team": "Torsko",
+"map": "fano",
+"seat": "A",
+"from": 13,
+"r_part": 14,
+"kill": [
+8,
+1,
+22,
+56,
+[
+7,
+2
+],
+47,
+48
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 9,
+"rings_on_O": [
+[
+9,
+26,
+"ti",
+6
+],
+[
+57,
+95,
+"ti",
+6
+]
+],
+"death": {
+"spike_on_S": 56,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+9,
+26,
+"ti",
+6
+],
+[
+57,
+95,
+"ti",
+6
+]
+],
+"arm_harvesters": [
+[
+25,
+56
+],
+[
+94,
+null
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+7,
+2
+],
+"r_place": 47,
+"r_death": 56
+},
+null
+],
+"arm_branch": [
+"open:e3",
+{
+"why": "ti",
+"end_r": 26
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+},
+"shot": {
+"spike_on_S": 48,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+9,
+26,
+"ti",
+6
+],
+[
+57,
+95,
+"ti",
+6
+]
+],
+"arm_harvesters": [
+[
+25,
+56
+],
+[
+94,
+null
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+7,
+2
+],
+"r_place": 47,
+"r_death": 56
+},
+null
+],
+"arm_branch": [
+"open:e3",
+{
+"why": "ti",
+"end_r": 26
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+}
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_4",
+"team": "Torsko",
+"map": "dovre",
+"seat": "A",
+"from": 1,
+"r_part": 2,
+"kill": [
+5,
+1,
+5,
+85,
+[
+5,
+2
+],
+76,
+77
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 1,
+"rings_on_O": [
+[
+1,
+35,
+"done",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+85,
+125
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 4,
+"mine_ti": 44,
+"k_pct": 4,
+"arm_spend_in_horizon": 328,
+"multiplier_ti": 13.1,
+"job_m_rounds": 30,
+"job_ti": 75.0,
+"spent": 132.1,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+77,
+117
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 4,
+"revived_delivery": 92.5,
+"mines": 4,
+"mine_ti": 44,
+"k_pct": 4,
+"arm_spend_in_horizon": 336,
+"multiplier_ti": 13.4,
+"job_m_rounds": 30,
+"job_ti": 75.0,
+"spent": 132.4,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+"team": "Torsko",
+"map": "hallands",
+"seat": "A",
+"from": 13,
+"r_part": 14,
+"kill": [
+13,
+5,
+50,
+172,
+[
+13,
+4
+],
+163,
+164
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 18,
+"rings_on_O": [
+[
+18,
+53,
+"ti",
+6
+],
+[
+125,
+235,
+"task",
+5
+],
+[
+276,
+306,
+"done",
+3
+],
+[
+471,
+479,
+"done",
+1
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+172,
+196
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 0,
+"mine_ti": 0,
+"k_pct": 0,
+"arm_spend_in_horizon": 129,
+"multiplier_ti": 0.0,
+"job_m_rounds": 1,
+"job_ti": 2.5,
+"spent": 2.5,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+164,
+196
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 0,
+"mine_ti": 0,
+"k_pct": 0,
+"arm_spend_in_horizon": 188,
+"multiplier_ti": 0.0,
+"job_m_rounds": 1,
+"job_ti": 2.5,
+"spent": 2.5,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_6",
+"team": "Torsko",
+"map": "tjorn",
+"seat": "A",
+"from": 52,
+"r_part": 53,
+"kill": null
+},
+{
+"gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_7",
+"team": "Torsko",
+"map": "heimaey",
+"seat": "A",
+"from": 14,
+"r_part": 15,
+"kill": null
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1",
+"team": "Cookie SE",
+"map": "senja",
+"seat": "B",
+"from": 13,
+"r_part": 14,
+"kill": [
+22,
+17,
+17,
+60,
+[
+22,
+18
+],
+51,
+52
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 4,
+"rings_on_O": [
+[
+4,
+23,
+"task",
+5
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+60,
+100
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 5,
+"mine_ti": 61,
+"k_pct": 5,
+"arm_spend_in_horizon": 271,
+"multiplier_ti": 13.6,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 87.0,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+52,
+92
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 5,
+"mine_ti": 61,
+"k_pct": 5,
+"arm_spend_in_horizon": 349,
+"multiplier_ti": 17.4,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 91.0,
+"cost_miss": false
+}
+}
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_2",
+"team": "Cookie SE",
+"map": "oresund",
+"seat": "B",
+"from": null,
+"r_part": null,
+"kill": null
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_3",
+"team": "Cookie SE",
+"map": "fano",
+"seat": "B",
+"from": 13,
+"r_part": 14,
+"kill": [
+14,
+7,
+13,
+31,
+[
+13,
+8
+],
+22,
+23
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 3,
+"rings_on_O": [
+[
+3,
+19,
+"ti",
+7
+],
+[
+56,
+83,
+"ti",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+25,
+[
+11,
+8
+],
+[
+13,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+31,
+71
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 5,
+"mine_ti": 66,
+"k_pct": 5,
+"arm_spend_in_horizon": 238,
+"multiplier_ti": 11.9,
+"job_m_rounds": 8,
+"job_ti": 20.0,
+"spent": 97.9,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+25,
+[
+11,
+8
+],
+[
+13,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+23,
+63
+],
+"arm_connected_rounds": 7,
+"base_connected_rounds": 4,
+"revived_delivery": 7.5,
+"mines": 3,
+"mine_ti": 38,
+"k_pct": 3,
+"arm_spend_in_horizon": 256,
+"multiplier_ti": 7.7,
+"job_m_rounds": 6,
+"job_ti": 15.0,
+"spent": 60.7,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_4",
+"team": "Cookie SE",
+"map": "dovre",
+"seat": "B",
+"from": 1,
+"r_part": 2,
+"kill": [
+15,
+7,
+54,
+134,
+[
+15,
+8
+],
+125,
+126
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": false,
+"arm_ring_start": null,
+"rings_on_O": [],
+"death": {
+"spike_on_S": 134,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [],
+"arm_harvesters": [],
+"arm_case": "no_arm_harvester_on_ore"
+}
+},
+"shot": {
+"spike_on_S": 126,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [],
+"arm_harvesters": [],
+"arm_case": "no_arm_harvester_on_ore"
+}
+}
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_5",
+"team": "Cookie SE",
+"map": "hallands",
+"seat": "B",
+"from": 35,
+"r_part": 36,
+"kill": [
+25,
+17,
+39,
+64,
+[
+24,
+18
+],
+55,
+56
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 31,
+"rings_on_O": [
+[
+31,
+50,
+"done",
+7
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+64,
+104
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 7,
+"mine_ti": 89,
+"k_pct": 7,
+"arm_spend_in_horizon": 469,
+"multiplier_ti": 32.8,
+"job_m_rounds": 11,
+"job_ti": 27.5,
+"spent": 149.3,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+56,
+96
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 4,
+"revived_delivery": 92.5,
+"mines": 7,
+"mine_ti": 89,
+"k_pct": 7,
+"arm_spend_in_horizon": 343,
+"multiplier_ti": 24.0,
+"job_m_rounds": 11,
+"job_ti": 27.5,
+"spent": 140.5,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_6",
+"team": "Cookie SE",
+"map": "tjorn",
+"seat": "B",
+"from": 16,
+"r_part": 17,
+"kill": null
+},
+{
+"gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_7",
+"team": "Cookie SE",
+"map": "heimaey",
+"seat": "B",
+"from": 14,
+"r_part": 15,
+"kill": [
+22,
+2,
+54,
+119,
+[
+23,
+2
+],
+110,
+111
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 23,
+"rings_on_O": [
+[
+23,
+109,
+"ti",
+5
+],
+[
+205,
+null,
+null,
+5
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+119,
+159
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 0,
+"mine_ti": 0,
+"k_pct": 0,
+"arm_spend_in_horizon": 218,
+"multiplier_ti": 0.0,
+"job_m_rounds": 1,
+"job_ti": 2.5,
+"spent": 2.5,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+111,
+151
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 0,
+"mine_ti": 0,
+"k_pct": 0,
+"arm_spend_in_horizon": 153,
+"multiplier_ti": 0.0,
+"job_m_rounds": 1,
+"job_ti": 2.5,
+"spent": 2.5,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_1",
+"team": "Erebus",
+"map": "senja",
+"seat": "B",
+"from": 13,
+"r_part": 14,
+"kill": [
+22,
+17,
+18,
+40,
+[
+23,
+17
+],
+31,
+32
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 4,
+"rings_on_O": [
+[
+4,
+22,
+"done",
+5
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+40,
+80
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 5,
+"mine_ti": 61,
+"k_pct": 5,
+"arm_spend_in_horizon": 294,
+"multiplier_ti": 14.7,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 88.2,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+32,
+72
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 4,
+"revived_delivery": 92.5,
+"mines": 5,
+"mine_ti": 61,
+"k_pct": 5,
+"arm_spend_in_horizon": 319,
+"multiplier_ti": 15.9,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 89.5,
+"cost_miss": false
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_2",
+"team": "Erebus",
+"map": "oresund",
+"seat": "B",
+"from": null,
+"r_part": null,
+"kill": null
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_3",
+"team": "Erebus",
+"map": "fano",
+"seat": "B",
+"from": 9,
+"r_part": 10,
+"kill": [
+7,
+14,
+14,
+27,
+[
+7,
+13
+],
+18,
+19
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": false,
+"arm_ring_start": 4,
+"rings_on_O": [
+[
+4,
+23,
+"ti",
+5
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+27,
+67
+],
+"arm_connected_rounds": 33,
+"base_connected_rounds": 0,
+"revived_delivery": 82.5,
+"mines": 2,
+"mine_ti": 26,
+"k_pct": 2,
+"arm_spend_in_horizon": 176,
+"multiplier_ti": 3.5,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 39.5,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+19,
+59
+],
+"arm_connected_rounds": 25,
+"base_connected_rounds": 0,
+"revived_delivery": 62.5,
+"mines": 2,
+"mine_ti": 26,
+"k_pct": 2,
+"arm_spend_in_horizon": 261,
+"multiplier_ti": 5.2,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 41.2,
+"cost_miss": false
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4",
+"team": "Erebus",
+"map": "dovre",
+"seat": "B",
+"from": 1,
+"r_part": 2,
+"kill": [
+29,
+25,
+5,
+54,
+[
+28,
+25
+],
+45,
+46
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 1,
+"rings_on_O": [
+[
+1,
+7,
+"done",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+45,
+[
+26,
+25
+],
+[
+28,
+25
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+54,
+94
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 0,
+"revived_delivery": 102.5,
+"mines": 4,
+"mine_ti": 42,
+"k_pct": 4,
+"arm_spend_in_horizon": 343,
+"multiplier_ti": 13.7,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 65.7,
+"cost_miss": false
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+45,
+[
+26,
+25
+],
+[
+28,
+25
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+46,
+86
+],
+"arm_connected_rounds": 41,
+"base_connected_rounds": 4,
+"revived_delivery": 92.5,
+"mines": 4,
+"mine_ti": 42,
+"k_pct": 4,
+"arm_spend_in_horizon": 346,
+"multiplier_ti": 13.8,
+"job_m_rounds": 4,
+"job_ti": 10.0,
+"spent": 65.8,
+"cost_miss": false
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_5",
+"team": "Erebus",
+"map": "hallands",
+"seat": "B",
+"from": 35,
+"r_part": 36,
+"kill": [
+21,
+25,
+42,
+54,
+[
+21,
+26
+],
+45,
+46
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 32,
+"rings_on_O": [
+[
+32,
+45,
+"spiked",
+6
+]
+],
+"death": {
+"spike_on_S": 54,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+32,
+45,
+"spiked",
+6
+]
+],
+"arm_harvesters": [
+[
+42,
+54
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+21,
+26
+],
+"r_place": 45,
+"r_death": 54
+}
+],
+"arm_branch": [
+"open:e7x_open",
+{
+"window_end": 44
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+},
+"shot": {
+"spike_on_S": 46,
+"h_alive": false,
+"blocked": false,
+"mine_kill": 1,
+"retries": [],
+"other_spike": [],
+"base_alive": false,
+"nonblocked": {
+"arm_rings_on_ore": [
+[
+32,
+45,
+"spiked",
+6
+]
+],
+"arm_harvesters": [
+[
+42,
+54
+]
+],
+"arm_spike_deaths": [
+{
+"S": [
+21,
+26
+],
+"r_place": 45,
+"r_death": 54
+}
+],
+"arm_branch": [
+"open:e7x_open",
+{
+"window_end": 44
+}
+],
+"arm_case": "arm_harvester_died_by_spike_near_R"
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_6",
+"team": "Erebus",
+"map": "tjorn",
+"seat": "B",
+"from": 85,
+"r_part": 89,
+"kill": [
+21,
+1,
+96,
+251,
+[
+20,
+1
+],
+242,
+243
+],
+"arm_mine_on_S_before": false,
+"arm_h_at_place": true,
+"arm_ring_start": 24,
+"rings_on_O": [
+[
+24,
+100,
+"ti",
+4
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+242,
+[
+19,
+1
+],
+[
+20,
+1
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+251,
+291
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 27,
+"k_pct": 2,
+"arm_spend_in_horizon": 0,
+"multiplier_ti": 0.0,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 39.5,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 0,
+"retries": [
+[
+242,
+[
+19,
+1
+],
+[
+20,
+1
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+243,
+283
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 27,
+"k_pct": 2,
+"arm_spend_in_horizon": 0,
+"multiplier_ti": 0.0,
+"job_m_rounds": 5,
+"job_ti": 12.5,
+"spent": 39.5,
+"cost_miss": true
+}
+}
+},
+{
+"gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_7",
+"team": "Erebus",
+"map": "heimaey",
+"seat": "B",
+"from": 14,
+"r_part": 15,
+"kill": [
+25,
+9,
+14,
+50,
+[
+24,
+8
+],
+41,
+42
+],
+"arm_mine_on_S_before": true,
+"arm_h_at_place": true,
+"arm_ring_start": 2,
+"rings_on_O": [
+[
+2,
+17,
+"done",
+2
+]
+],
+"death": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [
+[
+41,
+[
+24,
+6
+],
+[
+24,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+50,
+90
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 24,
+"k_pct": 2,
+"arm_spend_in_horizon": 120,
+"multiplier_ti": 2.4,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 33.9,
+"cost_miss": true
+}
+},
+"shot": {
+"spike_on_S": null,
+"h_alive": true,
+"blocked": true,
+"mine_kill": 1,
+"retries": [
+[
+41,
+[
+24,
+6
+],
+[
+24,
+8
+]
+]
+],
+"other_spike": [],
+"base_alive": false,
+"cost": {
+"horizon": [
+42,
+82
+],
+"arm_connected_rounds": 0,
+"base_connected_rounds": 0,
+"revived_delivery": 0.0,
+"mines": 2,
+"mine_ti": 24,
+"k_pct": 2,
+"arm_spend_in_horizon": 161,
+"multiplier_ti": 3.2,
+"job_m_rounds": 3,
+"job_ti": 7.5,
+"spent": 34.7,
+"cost_miss": true
+}
+}
+}
+]

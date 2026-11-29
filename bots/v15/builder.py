@@ -11,14 +11,17 @@ import defend
 import eco_sched
 import eco_script
 import dec_line
+import lau
+import world_econ
 import world_home
 import world_threat
-from run_dlog import dl
+from run_dlog import dl, p3, p4
 import mines
 import spikes
+import unspike
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
-from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, MapMem)
+from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, K_TUR, MapMem)
 from nav import walk_bfs
 
 # The state slot's vocabulary (Builder.state, written by Builder.commit_step / set_state; docs/build-stateslot-2026-11-26.md):
@@ -31,8 +34,9 @@ from nav import walk_bfs
 #   task       a task picked (do_task)                                      explore    Builder.explore True
 #   raid       spikes.raid                                                  sweep      Builder.sweep
 #   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
+#   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "sweep", "guard", "idle")
+          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike")
 
 
 class Builder:
@@ -64,6 +68,9 @@ class Builder:
         self.eload_b = [0] * 8
         self.eidx = None
         self.eco = False
+        # defense.rush (v34d): the rush answer's promise slot (None, or {t, since, last}); defend.rush opens it, Builder.commit_step
+        # closes it (defend.rush_commit); while open, defend takes the turn ahead of line.hold
+        self.rush = None
         self.idle_n = 0
         self.loads = None
         self.loads_r = -1
@@ -104,6 +111,9 @@ class Builder:
         self.lp = dec_line.bind(cfg)
         self.ld_on = bool(world_home.sense_on(cfg))
         self.ld = None            # the alert this builder answers (dec_line.py)
+        self.us_on = bool(cfg["unspike"]["on"])   # spike.unspike (v34e): my spike + heal beside a blocking enemy spike
+        self.us = None            # spike.unspike: the target (unspike.py)
+        self.us_bad = {}          # spike.unspike: enemy spike tile -> round its bad mark ends
         self.ld_rel = None        # (tile, round) of the alert last released (dec_line.builder_observe)
         self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
         self.ld_deliv = set()     # harvesters that delivered at the last output-period check (world_home.track_delivered)
@@ -112,6 +122,7 @@ class Builder:
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []
+        self.bo_kill = {}         # claim.backoff: tile -> round a harvester / conveyor of mine died there in enemy reach
         # line.duel3 (5.2, 13.2 O1-O2): out-of-core-vision enemy spikes beside a line of mine that was delivering are
         # reported to the core (dec_line.duel3_sense)
         self.ld_dtiles = set()    # line.duel3: tiles of my lines that delivered at the last output-period check
@@ -136,6 +147,15 @@ class Builder:
         self.r3_nid = None        # S_NEWID last read (a new worker takes a number: that number's claims are void)
         self.r3_evq = []          # debug.log: `DL commit relay ...` lines of this turn (dec_line._ev)
         self.mem.r3 = self.lp.relay is not False
+        # package 4 (docs/selection-argument-13.md 12.10 3, 6-8): the kind of the alert the core carried this round (S_NEWNUM
+        # bits 8-11, read_comms; KA_NONE with both switches off), the relink tiles I heard (no duel spot), the last `wait`
+        # line said, the reason of my last release; mem.k2: MapMem keeps harv_gone (G1)
+        self.k_kind = comms.KA_NONE
+        self.k_dir = 0
+        self.relink_heard = set()
+        self.k_wait_last = None
+        self.ld_why = ""
+        self.mem.k2 = bool(self.lp.relink)
         # claim.*, chain.*, volt.first: dec_claim (its settings, the contested ore)
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
@@ -146,6 +166,35 @@ class Builder:
         self.raid_look = 0
         self.raid_done = False    # reached the enemy core with no target: back to the normal idle branch
         self.raid_g = None        # raid.keep: my raid spike I guard
+        # package 3 (docs/selection-argument-12.md 12.10, 13; docs/build-pkg3-2026-11-27.md). raid.off (C1): the raider's
+        # promise slot rd (None, or {n, since, spikes, pause, pnow, t, look, ever, end, bad}: spikes.raid_commit opens,
+        # pauses and closes it in commit_step only), rd_named (the core names me this round: S_NEWNUM bits 21-24, read in
+        # read_comms), rd_done (my raid ended: never again). raid.pass (C2): pass_* (counting lines, spikes.pass_commit).
+        # nav.launcher (C3): mem.lau_on; the branch that has the turn now (branch_now: nav.walk_bfs's mandatory / optional
+        # rule, C3-3) and the line dedupe sets of lau.py
+        self.raid_off_on = bool(cfg["raid"]["off"])
+        self.pass_on = bool(cfg["raid"]["pass"])
+        self.lau_cfg = bool(cfg["nav"]["launcher"])
+        self.rd = None
+        self.rd_named = False
+        self.rd_done = False
+        # v33 raid.pick "spawn" / raid.sd (argument 12 16.3): the spawned raider self-destructs at its raid's end (rd_sd: the
+        # why, set in spikes.raid_commit, done at the end of that turn) or at the start of its turn r >= raid.sd
+        self.rd_spawn = cfg["raid"]["pick"] == "spawn"
+        self.rd_sdr = int(cfg["raid"]["sd"] or 0)
+        self.rd_sd = None
+        self.rd_roam_dl = False   # the first heartbeat with HB_ROAM went out (`raid roam` line, once)
+        self.pass_n = 0
+        self.pass_r = -1
+        self.pass_reach = 0
+        self.pass_entered = False
+        self.pass_skip_done = False
+        self.pass_none_done = False
+        self.branch_now = None
+        self.lau_avoided = set()
+        self.lau_refused = set()
+        self.lau_forced_last = None
+        self.lau_sd = set()
         # v14 (docs/selection-argument-7.md 5.2-5.3 as amended in 13.2 O3, O11): posture.split / gate.ahead
         self.split = bool(cfg["posture"]["split"])
         self.ahead_on = dec_strike.reads_eharv(cfg)    # gate.ahead: my heartbeat carries the enemy harvesters
@@ -206,6 +255,7 @@ class Builder:
         self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
+        self.lamw = comms.unpack_lam(raw)       # econ.lambda (v48): lambda's level, the threat bit
         self.sched_core = (raw >> 26) & 1
         self.sq_raw = ct.read_store(comms.S_SQUAD)
         self.sq = comms.unpack_squad(self.sq_raw)
@@ -274,6 +324,13 @@ class Builder:
                 self.raid_t = None
                 self.raid_done = False
                 self.raid_g = None
+        if self.lp.kon:
+            # package 4 (12.10 3): the kind of the home alert the core carries this round (the alert read with head_raw / sq_raw)
+            self.k_kind, self.k_dir = comms.unpack_kalert(ct.read_store(comms.S_NEWNUM))
+        if self.raid_off_on:
+            # raid.off (C1-5): the core names me the raider (the promise slot opens in commit_step, spikes.raid_commit)
+            on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
+            self.rd_named = bool(on and self.num is not None and rn == self.num and self.head[2])
         if self.split:
             dec, nr = comms.unpack_posture(ct.read_store(comms.S_ENEMY))
             self.near = nr if dec else None
@@ -327,7 +384,7 @@ class Builder:
             it["sent"] += 1
             return
         pos = ct.get_position()
-        typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] else comms.R_HB
+        typ = comms.R_IDLE if self.idle_n >= self.cfg["bots"]["idle_rounds"] or self.lean_idle(r) else comms.R_HB
         snd = self.num
         if self.ahead_on:
             mem = self.mem
@@ -338,6 +395,12 @@ class Builder:
                 st = comms.pack_hb_stamp(r, len(mem.eharv))
         else:
             st = r
+        if self.raid_off_on and typ == comms.R_HB and self.rd is None and not self.rd_done and \
+                self.state in ("explore", "guard", "sweep"):
+            snd |= comms.HB_ROAM        # raid.off (14.1): I am a raider candidate (explore / guard / sweep)
+            if not self.rd_roam_dl:
+                self.rd_roam_dl = True
+                p3(self.cfg, ct, self, "raid roam", None, "st=%s" % self.state)
         ct.write_store(comms.S_REP[self.num & 1], comms.pack_report(pos.x, pos.y, typ, snd, st))
 
     def enqueue_sensed(self, ores, enemy):
@@ -405,8 +468,8 @@ class Builder:
             if not ct.can_move(d):
                 continue
             j = ny * W + nx
-            if j in self.mem.mines:
-                continue
+            if j in self.mem.mines or j in self.mem.lau_adj:
+                continue        # (lau_adj: nav.launcher C3-4, empty when off)
             sf = self.step_safe(ct, j)
             if sf == "ok":
                 ct.move(d)
@@ -438,7 +501,7 @@ class Builder:
         for k in range(4):
             j = (pos.y + DY[k]) * W + pos.x + DX[k]
             if 0 <= pos.x + DX[k] < W and 0 <= pos.y + DY[k] < self.H and j not in mem.blocked and j not in mem.mines \
-                    and ct.can_move(DIRS[k]) and self.step_safe(ct, j) == "ok":
+                    and j not in mem.lau_adj and ct.can_move(DIRS[k]) and self.step_safe(ct, j) == "ok":
                 ct.move(DIRS[k])
                 self.did = True
                 return True
@@ -454,8 +517,8 @@ class Builder:
             if not ct.can_move(d):
                 continue
             j = (pos.y + DY[k]) * W + pos.x + DX[k]
-            if j in self.mem.mines:
-                continue
+            if j in self.mem.mines or j in self.mem.lau_adj:
+                continue        # (lau_adj: nav.launcher C3-4, empty when off)
             if self.step_safe(ct, j) == "ok":
                 ct.move(d)
                 self.did = True
@@ -484,7 +547,9 @@ class Builder:
             if self.tmpb:
                 self.tmpb = {k: v for k, v in self.tmpb.items() if v > r}
                 tmp = set(self.tmpb)
-            path = walk_bfs(mem, i, goals, tmp)
+            path = walk_bfs(mem, i, goals, tmp, self.branch_now)
+            if mem.lau_adj:
+                lau.walk_dl(self, ct, self.branch_now)     # nav.launcher: the walk's verdict (avoid / forced / refuse)
             self.path_key = key
             self.path_age = 0
             if wl:
@@ -582,17 +647,21 @@ class Builder:
         return k == 0 or k == K_CONV or k == K_SPLIT or (k == K_MINE and mem.bteam[v] == 1)
 
     def stand_ok(self, v):
-        """standable, and (c3.narrow) not in reach of a known enemy spike."""
-        return self.standable(v) and v not in self.mem.blocked
+        """standable, and (c3.narrow) not in reach of a known enemy spike, and (nav.launcher) not beside a known enemy
+        launcher."""
+        return self.standable(v) and v not in self.mem.blocked and v not in self.mem.lau_adj
 
     def narrow(self, tiles):
         """c3.narrow: of these goal tiles keep those out of known enemy spike reach; when none is, keep them all (so no
-        ore or chain tile is ever given up for it)."""
+        ore or chain tile is ever given up for it). nav.launcher (argument 12 12.10 C3-5; mem.lau_adj empty when off):
+        then drop the tiles beside a known enemy launcher, all of them if need be (lau.drop)."""
         bl = self.mem.blocked
-        if not bl:
-            return tiles
-        out = set(v for v in tiles if v not in bl)
-        return out if out else tiles
+        if bl:
+            out = set(v for v in tiles if v not in bl)
+            tiles = out if out else tiles
+        if self.mem.lau_adj and tiles:
+            return lau.drop(self, self.ct, tiles)
+        return tiles
 
     # ------------------------------------------------------------ chains
     def connected(self, r):
@@ -659,6 +728,55 @@ class Builder:
             else:
                 bad.update(chain)
         return ok
+
+    def reuse_drop(self, t, tile):
+        """regrow.reuse (v46): tile is not to be laid over in task t (found live): out of its reuse, into its noreuse."""
+        t.setdefault("noreuse", set()).add(tile)
+        t["reuse"].discard(tile)
+        self.stats["regrow_noreuse"] = self.stats.get("regrow_noreuse", 0) + 1
+
+    def reuse_ok(self, ct, t, tile, r):
+        """regrow.reuse (v46): my conveyor on `tile` (a job tile of task t's plan) may be destroyed for the new line: it is
+        still not connected to my core in my memory, and the break of its old line (the first tile its chain runs into that
+        is not my conveyor or my core) is in my vision now, so my memory of the break is fresh. Otherwise the tile is taken
+        out of this task's reuse (t["noreuse"]) and the task replans (do_task's tile test)."""
+        mem = self.mem
+        if mem.bkind[tile] == K_TUR:
+            # my spike (not a gunner / sentinel), and no enemy building within Chebyshev 2 now (I stand beside it)
+            try:
+                bid = ct.get_tile_building_id(Position(tile % self.W, tile // self.W))
+                ok = bid is not None and ct.get_entity_type(bid) == EntityType.SPIKE and \
+                    not dec_claim._enemy_near(mem, self.W, tile, 2)
+            except Exception:
+                ok = False
+            if not ok:
+                self.reuse_drop(t, tile)
+                return False
+            self.stats["regrow_unspike"] = self.stats.get("regrow_unspike", 0) + 1
+            if self.logon:
+                self.ev("regrow clear spike (%d,%d) ore=(%d,%d)" % (tile % self.W, tile // self.W, t["x"], t["y"]))
+            return True
+        ok = tile not in self.connected(r)
+        if ok:
+            d = mem.bdir[tile] - 1
+            j = mem.step(tile, d) if d >= 0 else -1
+            seen = set()
+            while j >= 0 and j not in seen and mem.bkind[j] == K_CONV and mem.bteam[j] == 1 and len(seen) < 64:
+                seen.add(j)
+                d = mem.bdir[j] - 1
+                j = mem.step(j, d) if d >= 0 else -1
+            if j >= 0 and not (mem.bkind[j] == K_CORE and mem.bteam[j] == 1):
+                try:
+                    ok = ct.is_in_vision(Position(j % self.W, j // self.W))
+                except Exception:
+                    ok = False
+        if not ok:
+            self.reuse_drop(t, tile)
+            return False
+        self.stats["regrow_relay"] = self.stats.get("regrow_relay", 0) + 1
+        if self.logon:
+            self.ev("regrow relay (%d,%d) ore=(%d,%d)" % (tile % self.W, tile // self.W, t["x"], t["y"]))
+        return True
 
     def delivered(self, O, r):
         mem = self.mem
@@ -848,10 +966,18 @@ class Builder:
             jobs.pop(0)                          # chain.ring: a ring tile that cannot take a barrier is left (no replan)
             return
         own = k != 0 and mem.own_mine(tile)      # chain.ring "mine": my mine yields to my conveyor or harvester (R-MIN-09)
+        reuse = False
+        if not own and job[0] == "c" and k in (K_CONV, K_TUR) and mem.bteam[tile] == 1 and tile in t.get("reuse", ()):
+            # regrow.reuse (v46): my dead conveyor or idle spike yields to the new line (the last tests beside it)
+            own = reuse = k == K_TUR or tile not in self.connected(r)
+            if not own:
+                self.reuse_drop(t, tile)
         if e == 2 or e == 5 or (k != 0 and not own) or (job[0] == "c" and e in (3, 4)) or \
                 (job[0] == "h" and e in (1, 2, 5)):
             self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
             return
+        if self.cp.backoff and job[0] in ("h", "c") and dec_claim.backoff_gate(self, ct, t, O, job, r):
+            return                               # claim.backoff (v33r): the task ended or replanned
         stand = self.narrow(set(v for v, d in mem.nbrs(tile) if self.standable(v)))
         if job[0] == "b":
             stand = set(v for v in stand if dec_claim.ring_stand_ok(self, O, v))   # chain.ring: never shut in
@@ -903,7 +1029,25 @@ class Builder:
             cost = ct.get_harvester_cost()
         if ct.get_global_resources() < cost:
             return
+        bank = defend.rush_bank(self, ct, r)
+        if self.cfg["lam"]["tier"]:
+            # econ.tier (v48): one reserve R* (world_econ.reserve) instead of the bank; a relink keeps none when calm
+            rl = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
+            bank = world_econ.b_reserve(self, ct, r, bank, rl)
+            if rl:
+                self.stats["lam_relink"] = self.stats.get("lam_relink", 0) + 1
+        if bank and ct.get_global_resources() < cost + bank:
+            if self.logon:
+                self.ev("bank hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()))
+            self.stats["bank_hold"] = self.stats.get("bank_hold", 0) + 1
+            if self.cfg["lam"]["tier"] and self.stats["bank_hold"] % 20 == 1:
+                dl(self.cfg, ct, "econ.lambda", "tier", "hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()),
+                   None, self)
+            return      # defense.bank (v41) / econ.tier (v48): the rush answer's price stays in the stock
         P = Position(tile % self.W, tile // self.W)
+        if reuse and not self.reuse_ok(ct, t, tile, r):
+            self.replan(t, "noreuse")
+            return
         if own:
             # chain.ring "mine" (argument 11 12.3): my mine on this conveyor / harvester tile is destroyed (no Ti, no
             # cooldown, R-DES-01) and the build made in the same round (R-MIN-09). Not when the build cannot follow now:
@@ -913,6 +1057,8 @@ class Builder:
             ct.destroy(P)
             mem.clear_building(tile)
             dec_claim.p2_dl(self, ct, "mine_yield", (P.x, P.y), "job=%s ore=%d,%d" % (job[0], t["x"], t["y"]))
+            if self.lp.cover:
+                p4(self.cfg, ct, self, "cover yield", (P.x, P.y), "why=task job=%s ore=%d,%d" % (job[0], t["x"], t["y"]))
         if job[0] == "c":
             ok = ct.can_build_conveyor(P, DIRS[job[2]])
         elif job[0] == "b":
@@ -1058,6 +1204,8 @@ class Builder:
             self.expl_blk = 0
         if t is None:
             return False
+        if self.pass_on and spikes.passing(self, ct, ct.get_current_round(), "explore"):
+            return True         # raid.pass (C2): a spike beside me in the enemy half instead of this step
         res = self.go(ct, {t}, ("x", t))
         if res == "blocked":
             self.expl_blk += 1
@@ -1085,6 +1233,10 @@ class Builder:
         goals = self.narrow(set(p for p in self.guard_pts if mem.env[p] == 1 and mem.bkind[p] == 0 and p not in mem.mines))
         if not goals:
             return
+        if self.pass_on:
+            pos = ct.get_position()
+            if pos.y * self.W + pos.x not in goals and spikes.passing(self, ct, r, "guard"):
+                return          # raid.pass (C2): a spike beside me in the enemy half instead of this step
         res = self.go(ct, goals, ("guard",))
         if res == "nopath":
             self.guard_retry = r + 20
@@ -1098,6 +1250,40 @@ class Builder:
             return False
         pos = ct.get_position()
         return self.dist_core(pos.y * self.W + pos.x) <= dcfg["heal_radius"]
+
+    def heal_hold(self, ct, P):
+        """defense.heal_hold (v35b): no heal while my core keeps >= heal_hold HP, a rush target (an enemy sentinel or
+        gunner within rush_r2 of my core, defend.rush_targets) is known and the stock is below the rush answer's price
+        (spike + rush_heal_keep, defend.rush): the heals would spend each Ti as it comes (+4 HP for 1 Ti, R-HEAL-01) and
+        the price that kills the shooter is never reached (local v34d vs rusht tjorn: 453 Ti of heals, Ti 11-20 from
+        r90, the rush answer never paid)."""
+        dc = self.cfg["defense"]
+        if self.cfg["lam"]["on"]:
+            try:
+                cid = ct.get_tile_building_id(P)
+                rho = world_econ.RHO_HEAL if cid is None or 2 * ct.get_hp(cid) < ct.get_max_hp(cid) else \
+                    world_econ.RHO_HEAL_TIME
+            except Exception:
+                rho = world_econ.RHO_HEAL
+            if world_econ.b_gated(self, "heal", rho):
+                self.stats["lam_heal_hold"] = self.stats.get("lam_heal_hold", 0) + 1
+                if self.stats["lam_heal_hold"] % 20 == 1:
+                    dl(self.cfg, ct, "econ.lambda", "heal", "hold lvl=%d" % self.lamw[0], None, self)
+                return True     # econ.lambda (v48): a heal that only buys time (core HP above half) waits
+        if dc["heal_budget"] and dc["rush"]:
+            return defend.heal_budget(self, ct, P)
+        hh = dc["heal_hold"]
+        if not hh or not dc["rush"]:
+            return False
+        if ct.get_global_resources() >= ct.get_spike_cost() + dc["rush_heal_keep"] + 1:
+            return False
+        try:
+            cid = ct.get_tile_building_id(P)
+            if cid is None or ct.get_hp(cid) < hh:
+                return False
+        except Exception:
+            return False
+        return bool(defend.rush_targets(self))
 
     def emergency(self, ct):
         """Core healing (da-4 step 2): while the core is under alarm and hurt, builders within heal_radius go to the
@@ -1115,6 +1301,8 @@ class Builder:
             if v in fp and here_ok:
                 P = Position(v % W, v // W)
                 if ct.can_heal(P):
+                    if self.heal_hold(ct, P):
+                        return True     # defense.heal_hold (v35b): beside the core, the Ti saved for the rush answer
                     ct.heal(P)
                     self.did = True
                     return True
@@ -1129,8 +1317,40 @@ class Builder:
         ring = self.narrow(ring)
         if not ring:
             return False
+        if self.cfg["defense"]["heal_free"]:
+            ring = self.ring_free(ct, ring)
         res = self.go(ct, ring, ("ring",))
         return res != "nopath"
+
+    def ring_free(self, ct, ring):
+        """defense.heal_free (v43, docs/build-v43-2026-11-29.md): of the core's ring tiles keep those without another
+        builder of mine (it heals there already); the tiles it holds are left out of this turn's walk (tmpb), and a kept
+        path that ends or passes on one is dropped, so the walk goes round it instead of waiting behind it (go_inner's
+        yield never ends while that builder stays). When every ring tile is held, the ring is kept as it was."""
+        W = self.W
+        me = ct.get_id()
+        team = ct.get_team()
+        occ = set()
+        for v in ring:
+            try:
+                bot = ct.get_tile_builder_bot_id(Position(v % W, v // W))
+            except Exception:
+                bot = None
+            if bot is not None and bot != me and ct.get_team(bot) == team:
+                occ.add(v)
+        if not occ:
+            return ring
+        free = ring - occ
+        if not free:
+            return ring
+        r = ct.get_current_round()
+        for v in occ:
+            self.tmpb[v] = max(self.tmpb.get(v, 0), r + 1)
+        if self.path and any(v in occ for v in self.path):
+            self.path = None
+        if self.logon:
+            self.ev("heal free occ=%s" % sorted((v % W, v // W) for v in occ))
+        return free
 
     def heal_adjacent(self, ct):
         pos = ct.get_position()
@@ -1140,6 +1360,8 @@ class Builder:
             if 0 <= x < self.W and 0 <= y < self.H:
                 P = Position(x, y)
                 if ct.can_heal(P):
+                    if self.heal_hold(ct, P):
+                        continue        # defense.heal_hold (v35b): the core's top-up waits for the rush answer's Ti
                     ct.heal(P)
                     self.did = True
                     return
@@ -1317,6 +1539,8 @@ class Builder:
         if not stand:
             self.sweep_t = None
             return False
+        if self.pass_on and pos.y * W + pos.x not in stand and spikes.passing(self, ct, r, "sweep"):
+            return True         # raid.pass (C2): a spike beside me in the enemy half instead of this step
         res = self.go(ct, stand, ("sweep", t))
         if res == "nopath":
             self.sweep_t = None
@@ -1398,6 +1622,18 @@ class Builder:
             self.mem.blocked_on = bo
             self.mem.blocked_age = self.cfg["c3"]["age"]
             self.mem.danger_dirty = True
+        lo = bool(self.lau_cfg and self.head[2] and not self.eco)
+        if lo != self.mem.lau_on:
+            self.mem.lau_on = lo        # nav.launcher (C3-1): the launcher tiles enter the danger map at its next rebuild
+            self.mem.danger_dirty = True
+        if self.rd_spawn and self.rd_sdr and r >= self.rd_sdr and (self.rd is not None or self.rd_named):
+            rd = self.rd or {"n": self.num, "since": r, "spikes": 0}
+            p3(self.cfg, ct, self, "raid end", None, "why=close n=%s since=%d spikes=%d sd=1" % (rd["n"], rd["since"], rd["spikes"]))
+            self.rd = None
+            self.rd_done = True
+            self.flush_log(ct, r)
+            ct.self_destruct()          # raid.sd (16.3): at the start of my turn, even while placing a spike
+            return
         if self.sched is not None and self.sched_ok and self.sched_core and self.num is not None:
             if self.sched_turn(ct, r):
                 self.set_state("script", r)
@@ -1420,8 +1656,12 @@ class Builder:
             dc = self.cfg["defense"]
             self.mem.rebuild_danger(ct, dc["spike_cost"], dc["turret_line_cost"])
             self.path = None
+            if self.mem.lau_new:
+                lau.known_dl(self, ct)          # nav.launcher: `lau known` for a launcher new in the danger map
         world_threat.check(self, ct)      # debug.threat_check only (diagnosis); returns at once when off
         self.lost_now = self.mem.lost
+        if self.cp.backoff and self.mem.lost:
+            world_threat.backoff_note(self, ct, r)     # claim.backoff (v33r): my buildings lost inside a known enemy reach
         if self.cp.rekill and not self.eco:
             # claim.rekill "open" (M2, argument 11 3.2): my killed titanium tiles, then the reopen by this turn's sensing
             if self.mem.lost:
@@ -1433,9 +1673,18 @@ class Builder:
             self.mem.lost = []
         if self.mem.lost3:
             dec_line.relay_note(self, ct, r)     # line.relay: my lost conveyors -> the bundles of their harvesters
+        if self.mem.lau_adj and lau.stepoff(self, ct, r):
+            # nav.launcher (C3-6): I started my turn beside a known enemy launcher and stepped off: the turn is used
+            # (R-ACT-01); the older bot moves before a younger launcher's turn (R-LAU-06, P46)
+            self.commit_step(ct, r, "stepoff", "stepoff")
+            self.send_report(ct, r)
+            self.flush_log(ct, r)
+            if self.rd_sd is not None:
+                ct.self_destruct()      # raid.pick "spawn": my raid ended this turn (spikes.raid_commit)
+            return
         ctl = self.ctrl
-        if self.num is not None and self.num in ctl["cull"] and self.idle_n >= self.cfg["bots"]["idle_rounds"] \
-                and self.task is None:
+        if self.num is not None and self.num in ctl["cull"] and \
+                (self.idle_n >= self.cfg["bots"]["idle_rounds"] or self.lean_idle(r)) and self.task is None:
             self.ev("cull")
             self.set_state("cull", r)
             self.flush_log(ct, r)
@@ -1444,8 +1693,8 @@ class Builder:
         busy = True
         phase = self.head[6]
         in_squad = self.num is not None and (self.sq["mask"] >> self.num) & 1 and phase >= comms.PH_GO
-        if self.ld_on and not in_squad and not self.eco:
-            dec_line.builder_observe(self, ct, r)
+        if self.ld_on and not in_squad and not self.eco and self.rd is None:
+            dec_line.builder_observe(self, ct, r)    # (raid.off: the raider answers no home alert, C1-6)
         if in_squad and self.mem.eturrets:
             self.stats["def_squad"] = self.stats.get("def_squad", 0) + 1     # v12 diagnosis 1: defend not consulted
             if self.cfg["debug"]["defx"]:
@@ -1459,34 +1708,46 @@ class Builder:
             self.task_drop_dl(self.task, "squad_join")    # the task stays set, but the squad takes my turns
         br = "squad" if in_squad else None        # line.relay: the branch that took this turn (relay_eval, log only)
         st = "squad"                              # the state slot: the branch that took this turn (STATES)
+        # branch_now: the branch asking for a walk (nav.walk_bfs's forced-walk rule, nav.launcher C3-3); no decision of
+        # the base reads it
+        self.branch_now = "squad"
         if in_squad and self.squadc.turn(ct, r, phase, self.sq):
             pass
+        elif not in_squad and self.rush is not None and self._br("defend") and defend.defend(self, ct, r):
+            st = br = "defend"   # defense.rush (v34d): the open promise slot of the rush answer goes ahead of line.hold
         elif not in_squad and dec_line.holding(self) and not self.eco and not self.emergency_due(ct) and \
-                dec_line.builder_respond(self, ct, r):
+                self._br("hold") and dec_line.builder_respond(self, ct, r):
             st = br = "hold"  # line.hold, build fix 2026-11-25 (verdict-arg8 2 ③): the hold's reach check counted every turn
                         # of mine, so the hold goes before defend (it took the holder's turns in
                         # 121 held turns, experiments/2026-11-25-build-c1b1/hold_turns_before.txt); the core's heal
                         # still comes first (emergency_due)
-        elif not in_squad and defend.defend(self, ct, r):
+        elif not in_squad and self.rush is None and self._br("defend") and defend.defend(self, ct, r):
             st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
-        elif self.emergency(ct):
+        elif self._br("emergency") and self.emergency(ct):
             st = br = "emergency"
             if self.mem.eturrets and not in_squad:
                 # v12 diagnosis 1: defend let the turn go and the core heal took it (P11: "healed the core instead")
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
-        elif self.ld_on and not in_squad and not self.eco and dec_line.builder_respond(self, ct, r):
+        elif self.us_on and not in_squad and not self.eco and self.rd is None and self._br("unspike") and \
+                unspike.step(self, ct, r):
+            st = br = "unspike"  # spike.unspike (v34e): remove the enemy spike that blocks my job or sits by my core
+        elif self.ld_on and not in_squad and not self.eco and self._br("ld") and dec_line.builder_respond(self, ct, r):
             st = br = "ld"   # v10: answer the home alert (heal / rebuild / duel / ring), after core healing
+        elif self.rd is not None and not in_squad and not self.eco and self._br("raid") and spikes.raid_off(self, ct, r):
+            st = br = "raid"     # raid.off (C1-6): the raider's turn, after defend, emergency and ld, before pulse
         else:
             used = False
             if self.num is not None and self.num in ctl["pulsers"]:
+                self.branch_now = "pulse"
                 used = self.pulse(ct, r, ctl["pulsers"].index(self.num), ctl["pulse_on"])
                 if used:
                     st = "pulse"
             else:
                 self.pulse_h = None
             if not used and ctl["tiebreak"]:
+                self.branch_now = "tiebreak"
                 used = self.tiebreak(ct)
                 if used:
                     st = "tiebreak"
@@ -1494,6 +1755,7 @@ class Builder:
                 br = "pulse"
             if not used and self.r3_lost:
                 br = "site"
+                self.branch_now = "site"
                 # line.relay: R3's place, before my task (14.7 item 7); True when the acting R3 took the turn
                 used = dec_line.relay_site(self, ct, r)
                 if used:
@@ -1502,17 +1764,19 @@ class Builder:
                 t = dec_claim.pick_task(self)
                 if t is not None:
                     st = "task"
+                    self.branch_now = "task"
                     self.do_task(ct, t, r)
-                elif self.script is not None or not self.explore(ct):
+                elif self.script is not None or not self._br("explore") or not self.explore(ct):
                     busy = False
                     st = "idle"
-                    if self.raider and not self.eco and spikes.raid(self, ct, r):
+                    if self.raider and not self.eco and self._br("raid") and spikes.raid(self, ct, r):
                         busy = True             # raid.dry: only on this branch (no task, nothing to explore: 13.2 O12)
                         st = "raid"
-                    elif self.sweep(ct, r):
+                    elif self._br("sweep") and self.sweep(ct, r):
                         busy = True
                         st = "sweep"
                     elif not self.eco:
+                        self.branch_now = "guard"
                         self.guard(ct, r)
                         st = "guard"
                 else:
@@ -1533,9 +1797,24 @@ class Builder:
                                                                        self.pulse_h, ctl))
         if not self.did:
             self.heal_adjacent(ct)
+        self.branch_now = None
         self.commit_step(ct, r, br, st)
         self.send_report(ct, r)
         self.flush_log(ct, r)
+        if self.rd_sd is not None:
+            ct.self_destruct()          # raid.pick "spawn": my raid ended this turn (spikes.raid_commit)
+
+    def _br(self, name):
+        """Name the branch that asks for walks next (branch_now, nav.launcher C3-3); always True (for the chain's and)."""
+        self.branch_now = name
+        return True
+
+    def lean_idle(self, r):
+        """bots.lean (v36): my turns went to explore / guard / sweep for lean_roam rounds, off an economy map, with no
+        task, no home alert and no raid: I count as idle (R_IDLE heartbeat, the cull may take me)."""
+        bc = self.cfg["bots"]
+        return bool(bc["lean"]) and not self.eco and self.state in ("explore", "guard", "sweep") and \
+            r - self.state_since >= bc["lean_roam"] and self.task is None and self.ld is None and self.rd is None
 
     def set_state(self, st, r):
         """The state slot (bookkeeping only, nothing reads it for a decision): st one of STATES, state_since the round it
@@ -1550,6 +1829,8 @@ class Builder:
         another branch took the turn from the bundle in hand; (4) line.relay: the not-free turn of a lost bundle.
         br is the relay branch label of turn (None for task, explore and the idle branches: "other" here, as before)."""
         self.set_state(st, r)
+        if self.logon and r % 10 == 0:
+            print("DLST r=%d n=%s st=%s idle_n=%d" % (r, self.num, st, self.idle_n), file=sys.stderr)   # debug.log only (v36 builder census)
         if self.raider and (self.task is not None or self.ld is not None) and \
                 (self.raid_t is not None or self.raid_g is not None):
             # raid.dry (5.2 item 6, 13.2 O2): a home task or alert comes first; the raid stops this round
@@ -1574,6 +1855,17 @@ class Builder:
             for ln in self.r3_evq:          # debug.log only (dec_line._ev): the act's start / pause / resume / end
                 print(ln, file=sys.stderr)
             self.r3_evq = []
+        if self.raid_off_on:
+            spikes.raid_commit(self, ct, r, st)     # raid.off (C1-5): the raider's slot opens, pauses and closes here only
+        if self.rush is not None:
+            defend.rush_commit(self, ct, r, st)     # defense.rush (v34d): the promise slot's end conditions
+        if self.pass_on:
+            spikes.pass_commit(self, ct, r, st)     # raid.pass (C2-3): the skip / enter / none counting lines
+        if self.lp.kon and self.logon:
+            dec_line.k_wait(self, ct, r, st)       # package 4 (12.10 6): `DL pkg4 cover|relink wait` (debug.log only)
+        if self.logon and st in ("ld", "hold", "defend", "emergency"):
+            # package 3, argument 12 13.1 (C1's harm filter (나2)): every builder's home-answer turns, in every log copy
+            p3(self.cfg, ct, self, "turn", None, "br=%s u=%s" % (st, "?" if self.num is None else self.num))
 
     def task_drop_dl(self, t, why):
         """debug.log only (callers check self.logon): one stderr line when my task (claim of ore O) ends or is dropped,

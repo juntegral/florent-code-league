@@ -1,0 +1,195 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "B",
+ "seed": 1618586418,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 363
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 363
+   }
+  ],
+  "rounds": [
+   363,
+   363
+  ],
+  "cpu": {
+   "turns": 2624,
+   "p50": 145,
+   "p99": 695,
+   "max": 2165,
+   "tle": 0,
+   "core_p99": 438,
+   "core_max": 577
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 363
+  },
+  "k1b26log": {
+   "r_div": 7,
+   "first": {
+    "cover skip": 7,
+    "cover alert": 7,
+    "cover heard": 8,
+    "cover mine": 27,
+    "cover after": 27,
+    "cover end": 28
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 269
+  },
+  "nok1log": {
+   "r_div": 88,
+   "first": {
+    "relink skip": 67,
+    "relink end": 71,
+    "relink alert": 88,
+    "relink heard": 89,
+    "relink build": 101
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 352
+  },
+  "pkg4log": {
+   "r_div": 7,
+   "first": {
+    "cover skip": 7,
+    "cover alert": 7,
+    "cover heard": 8,
+    "cover mine": 27,
+    "cover after": 27,
+    "cover end": 28
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 269
+  },
+  "pkg3log": {
+   "r_div": 4,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000,
+   "vs_old_tree": null
+  },
+  "pkg4on3log": {
+   "r_div": 4,
+   "first": {
+    "cover skip": 7,
+    "cover alert": 7,
+    "cover heard": 8,
+    "cover mine": 12,
+    "cover after": 12,
+    "cover end": 13,
+    "cover yield": 119
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000,
+   "r_div_vs_pkg3": 7
+  }
+ },
+ "counted": {
+  "run": "react_pkg4log_6",
+  "react_from": 6,
+  "first": {
+   "cover skip": 7,
+   "cover alert": 7,
+   "cover heard": 8,
+   "cover mine": 27,
+   "cover after": 27,
+   "cover end": 28,
+   "cover clear": 78
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   299,
+   299
+  ],
+  "cpu": {
+   "turns": 1667,
+   "p50": 150,
+   "p99": 638,
+   "max": 1499,
+   "tle": 0,
+   "core_p99": 547,
+   "core_max": 633
+  },
+  "v3err_plain": 0
+ },
+ "giyeok": {
+  "react_from": 6,
+  "arm": "react_k1b26log_6",
+  "base": "react_baselog_6",
+  "arm_first": {
+   "cover skip": 7,
+   "cover alert": 7,
+   "cover heard": 8,
+   "cover mine": 27,
+   "cover after": 27,
+   "cover end": 28,
+   "cover clear": 78
+  },
+  "arm_v3err": 0,
+  "base_v3err": 0,
+  "arm_errors": [
+   0,
+   0
+  ]
+ },
+ "on3": {
+  "run": "react_pkg4on3log_3",
+  "react_from": 3,
+  "first": {
+   "cover skip": 7,
+   "cover alert": 7,
+   "cover heard": 8,
+   "cover mine": 12,
+   "cover after": 12,
+   "cover end": 13,
+   "cover yield": 98,
+   "cover clear": 278
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0,
+  "cpu": {
+   "turns": 2757,
+   "p50": 133,
+   "p99": 687,
+   "max": 1828,
+   "tle": 0,
+   "core_p99": 676,
+   "core_max": 1828
+  }
+ }
+}
