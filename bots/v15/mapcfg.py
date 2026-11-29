@@ -39,6 +39,16 @@ MAPCFG = {
     # v63 (docs/build-v62-race-opt-2026-11-29.md): race.sched_hold 100 - up to r100 an enemy seen ends the core's order
     # only; the builders keep theirs (seat A met the enemy at r49: 15,960 -> 29,360 vs V60 a70af8b, seed 1).
     "gotland": {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100},
+    # v64 (docs/build-v64-close-maps-2026-11-29.md): TF's first core-hitting sentinel stands on the same tile in every TF
+    # core-kill win of a map and seat (decoded, experiments/2026-11-29-v64-close/mkproxy.py SPOTS). choke.mines lays a mine
+    # on that tile (no enemy building on a mined tile, R-MIN-07; hidden, so TF's choice does not change) and on its
+    # orthogonal non-wall neighbours, the only tiles a builder can build it from (40 = a builder's HP, R-MIN-06). Per seat:
+    # my core's top-left, then the tiles; a seat not listed plays the base. Kept only where the local test (both seats,
+    # seeds 1-2 vs the TF proxy, RUSHT, CUTT, V60) lost no game more than V60: senja seat B (builder 3; TF's sentinel
+    # there r63) and fano seat A (builder 0; TF's r23-46, the mines by r8). Dropped: heimaey, samso, fano seat B (more
+    # losses to RUSHT / the proxy / V60), tjorn and senja seat A (the tile is behind a wall: choke skip r35, no mine).
+    "senja": {"choke.mines": (200, ((18, 21), ((22, 25), (22, 24), (21, 25), (23, 25)))), "choke.n": 3},
+    "fano": {"choke.mines": (200, ((3, 3), ((9, 4), (8, 4), (9, 3), (10, 4)))), "choke.n": 0},
 }
 
 # v63 adopt, five maps run by the main session (scratchpad v63five, 8 games per map vs base V60 / RUSHT / CUTT, both seats):
