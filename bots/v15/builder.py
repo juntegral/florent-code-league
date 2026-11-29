@@ -256,6 +256,7 @@ class Builder:
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
         self.lamw = comms.unpack_lam(raw)       # econ.lambda (v48): lambda's level, the threat bit
+        world_econ.watch_early(self, ct)        # lam.rush_seen (v53): the early-sighting latch
         self.sched_core = (raw >> 26) & 1
         self.sq_raw = ct.read_store(comms.S_SQUAD)
         self.sq = comms.unpack_squad(self.sq_raw)
@@ -1034,6 +1035,14 @@ class Builder:
             # econ.tier (v48): one reserve R* (world_econ.reserve) instead of the bank; a relink keeps none when calm
             rl = mem.bkind[O] == K_HARV and mem.bteam[O] == 1
             bank = world_econ.b_reserve(self, ct, r, bank, rl)
+            if bank and world_econ.b_rush_volt(self, ct, O):
+                # lam.rush_volt (v53): the Voltium line that arms the counter-sentinel keeps no R*
+                if getattr(self, "rv_logged", None) != O:
+                    self.rv_logged = O
+                    dl(self.cfg, ct, "econ.lambda", "rvolt", "build R*=%d ti=%d" % (bank, ct.get_global_resources()),
+                       (O % self.W, O // self.W), self)
+                self.stats["rush_volt_build"] = self.stats.get("rush_volt_build", 0) + 1
+                bank = 0
             if rl:
                 self.stats["lam_relink"] = self.stats.get("lam_relink", 0) + 1
         if bank and ct.get_global_resources() < cost + bank:

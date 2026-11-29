@@ -73,7 +73,7 @@ CFG_LAYOUT = (
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
-    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
 )
 
 
@@ -218,6 +218,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "tier"): (223, 80, 77),
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
+    ("econ.lambda", "rvolt"): (223, 200, 77),
+    ("econ.lambda", "rseen"): (223, 240, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1473,6 +1475,20 @@ _p("lam.relink", False, SWITCH)
 _p("lam.volt", False, SWITCH)
 # lam.volt_k — K, the ammo (+ 2 V) at which no new Voltium line opens: two threats' kill (30 ammo each, theory 5).
 _p("lam.volt_k", 60, SWITCH)
+# lam.rush_volt — (v53, docs/build-v53-2026-11-29.md) the answer's ammo: while a threat is seen (the core's threat bit) and
+#   ammo + 2 V < lam.volt_k and none of my Voltium ores is claimed, an open Voltium ore goes ahead of titanium on the board
+#   (dec_claim.key0, below a cut line; no adjacency wait in assign_greedy), and
+#   a builder's Voltium line build keeps no R* while ammo + 2 V < lam.volt_k (world_econ.b_rush_volt): without ammo no
+#   counter-sentinel can be built (defense.rush_ammo), so the R* that waits for one only starves the line that arms it.
+#   왜: server v41 (V48) TF senja: enemy sentinel r26, our ammo 0 until r80, 0 sentinels by r60 (v40: 4); local V50 vs
+#   rusht heimaey A: Voltium reopened r70 but never named, ammo 0 all game, core lost r500. 이론: fluid-strategy 2.4 규칙 1의
+#   예외(돌격형이면 집 센티넬 하나 몫의 탄약은 포탑을 본 턴부터). 상태: switch.
+_p("lam.rush_volt", False, SWITCH)
+# lam.rush_seen — (v53) a builder that sees an enemy sentinel or gunner anywhere up to this round latches the threat for the
+#   rest of the game (its R* is the full answer, world_econ.b_reserve); 0 = off.
+#   왜: fluid-strategy 2.2 (S1): seen by r80, the core is hit by r400 in 57% of games vs 18%; the core's threat bit lapses
+#   100 rounds after the last sighting (local V50 vs rusht heimaey A: thr 0 at r250-270, stock 20-28). 상태: switch.
+_p("lam.rush_seen", 0, SWITCH)
 
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
