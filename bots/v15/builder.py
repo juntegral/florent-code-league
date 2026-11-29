@@ -114,6 +114,7 @@ class Builder:
         self.head_raw = 0
         self.sq_raw = 0
         self.lost_now = []
+        self.bo_kill = {}         # claim.backoff: tile -> round a harvester / conveyor of mine died there in enemy reach
         # line.duel3 (5.2, 13.2 O1-O2): out-of-core-vision enemy spikes beside a line of mine that was delivering are
         # reported to the core (dec_line.duel3_sense)
         self.ld_dtiles = set()    # line.duel3: tiles of my lines that delivered at the last output-period check
@@ -911,6 +912,8 @@ class Builder:
                 (job[0] == "h" and e in (1, 2, 5)):
             self.replan(t, "tile k=%d e=%d job=%s" % (k, e, job[0]))
             return
+        if self.cp.backoff and job[0] in ("h", "c") and dec_claim.backoff_gate(self, ct, t, O, job, r):
+            return                               # claim.backoff (v33r): the task ended or replanned
         stand = self.narrow(set(v for v, d in mem.nbrs(tile) if self.standable(v)))
         if job[0] == "b":
             stand = set(v for v in stand if dec_claim.ring_stand_ok(self, O, v))   # chain.ring: never shut in
@@ -1505,6 +1508,8 @@ class Builder:
                 lau.known_dl(self, ct)          # nav.launcher: `lau known` for a launcher new in the danger map
         world_threat.check(self, ct)      # debug.threat_check only (diagnosis); returns at once when off
         self.lost_now = self.mem.lost
+        if self.cp.backoff and self.mem.lost:
+            world_threat.backoff_note(self, ct, r)     # claim.backoff (v33r): my buildings lost inside a known enemy reach
         if self.cp.rekill and not self.eco:
             # claim.rekill "open" (M2, argument 11 3.2): my killed titanium tiles, then the reopen by this turn's sensing
             if self.mem.lost:

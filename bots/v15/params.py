@@ -57,14 +57,14 @@ CFG_LAYOUT = (
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
-    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live")),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix")),
     ("ring", ("hold", "hold2", "corners", "cover")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after")),
-    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only")),
+    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
 )
@@ -185,6 +185,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("ring.cover", "alert"): (214, 80, 77),
     ("line.relink", "build"): (215, 40, 77),
     ("line.relink", "alert"): (215, 80, 77),
+    ("line.relink", "fix"): (215, 120, 77),
+    ("claim.backoff", "skip"): (216, 40, 77),
+    ("claim.far_gate", "skip"): (217, 40, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -321,6 +324,23 @@ _p("claim.rekill", False, SWITCH)
 #   tiles from our core (experiments/2026-11-27-cut-count/README.md 3); claim_only is the plan path that builds exactly
 #   those (dec_claim.plan). The builder is free for the next ore at once. 상태: switch (off in BASE26; True in V32).
 _p("claim.chain_only", False, SWITCH)
+# claim.backoff — N rounds (0 off; v33r 30, docs/build-v33r-2026-11-29.md 2): a builder that sees a harvester or conveyor of
+#   mine disappear on a tile inside the reach of a known enemy turret or spike (world_threat spike_reach | line_reach) keeps
+#   the tile for N rounds; while it is kept and still in a known reach, the task does not build there again (a harvester:
+#   the task ends R_BLOCKED `backoff`; a conveyor: one replan, and the same tile again means no other path: built) and
+#   line.rebuild drops it. A harvester job on an ore inside a known turret's firing tiles (line_reach) is not built at all.
+#   The chain.path "risk" planner then counts turret firing tiles as reach too.
+#   왜: one builder rebuilt the same harvester five times under an enemy turret, each killed 5-9 rounds later
+#   (experiments/2026-11-29-zero-conn/README.md M2, 81ea9_game_1); N = 30 = the longest spike life in that sample (8-30).
+#   상태: switch (0 in V32B; 30 in V33R).
+_p("claim.backoff", 0, SWITCH)
+# claim.far_gate — True (v33r, docs/build-v33r-2026-11-29.md 3): the econ.far_ore "claim_only" harvester (no chain) is not
+#   built on an ore nearer the enemy core than mine (the plan's max_chain_far case); our half keeps the base's claim_only.
+#   왜: on hallands every never-connected harvester of the zero-connected games came from this path (local DL plan_far
+#   lines: ore 17,9 / 21,5, path 28 / 20 > lim 12, ti >= 300), none was ever connected and two died to enemy builders
+#   (experiments/2026-11-29-zero-conn/README.md M3); claim.chain_only gates our half too (it lowered local Ti built).
+#   상태: switch (False in V32B; True in V33R).
+_p("claim.far_gate", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -639,6 +659,16 @@ _p("line.relink", False, SWITCH)
 #   which entrance lines have a live titanium harvester upstream (docs/verdict-arg13.md 14, 22, 34).
 #   상태: switch (off in BASE26; "stack" in V32).
 _p("line.live", False, SWITCH)
+# line.relink_fix — True (v33r, docs/build-v33r-2026-11-29.md 1): K2 with the facts as of before the cut. (a) a conveyor
+#   lost to an enemy builder's hit (no spike beside) is kept for re-laying too; (b) a lost conveyor that was in last round's
+#   delivering set (HomeState.deliv) counts as live; (c) a feeder that was live in the round before the cut stays a feeder
+#   for RELINK_LIVE0 rounds (the line upstream of a cut may stop carrying titanium); a lost tile whose feeders the core did
+#   not see is relinked on its own liveness for that time instead of ending `gone` at once; (d) builders record the
+#   harvesters that deliver every round with no loss in sight (line.rebuild's reopen also covers a harvester cut before
+#   the first output-period check). Needs line.relink.
+#   왜: 23 cuts within 5 of our core, 4 relinked, 10 with no conveyor laid again (experiments/2026-11-29-zero-conn M1).
+#   상태: switch (False in V32B; True in V33R).
+_p("line.relink_fix", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally

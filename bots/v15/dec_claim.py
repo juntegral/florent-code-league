@@ -56,7 +56,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost", "mine", "rekill", "chain_only")
+                 "ring", "path", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate")
 
 
 def bind(cfg):
@@ -77,6 +77,8 @@ def bind(cfg):
     p.mine = rv == "mine"         # M1 (argument 11 3.1, 12, 13): mines on the ring of every titanium task
     p.rekill = cl["rekill"]
     p.chain_only = cl["chain_only"] is True        # v32 step 1: no harvester without a planned chain (plan)
+    p.backoff = int(cl["backoff"] or 0)            # v33r: rounds a tile where my building died in enemy reach is left
+    p.far_gate = cl["far_gate"] is True            # v33r: no chainless claim_only harvester on the enemy's half (plan)
     if not (p.rekill is False or p.rekill == "open"):
         raise ValueError("claim.rekill")
     p.path = PATHS[ch["path"]]
@@ -529,11 +531,13 @@ def plan(b, ct, t, r):
         lim = min(lim, p.volt_max_chain)
     core = b.core_xy()
     en = mem.enemy_guess(core)
+    far_half = False
     if not b.eco and core is not None and en is not None:
         ox = O % b.W
         oy = O // b.W
         if abs(ox - core[0]) + abs(oy - core[1]) > abs(ox - en[0]) + abs(oy - en[1]):
             lim = p.max_chain_far
+            far_half = True
     path = None
     if goals and sources:
         path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
@@ -544,8 +548,14 @@ def plan(b, ct, t, r):
                 ct.get_global_resources(), 1 if has_h else 0), file=sys.stderr)
         # a harvester without a chain only counts for the second tiebreak (R-TIE-02) and denies the ore; a
         # Voltium one gives no ammo, and titanium is short before the salvo, so only claim when rich
+        gated = False
         if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti and \
-                not p.chain_only:
+                not p.chain_only and p.far_gate and far_half and not has_h:
+            gated = True                # claim.far_gate (v33r): no chainless harvester on the enemy's half
+            dl(b.cfg, ct, "claim.far_gate", "skip", "plan_far", (t["x"], t["y"]), b)
+            b.ev("far_gate skip ore=(%d,%d) path=%s lim=%d" % (t["x"], t["y"], "-" if path is None else len(path), lim))
+        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti and \
+                not p.chain_only and not gated:
             t["claim_only"] = True
             t["jobs"] = [] if has_h else [("h", O)]
         else:
@@ -896,6 +906,8 @@ def path_risk(b, ct, t, sources, goals, lim):
         return None
     th = world_threat.threat(mem, ct)
     risk = th.spike_reach
+    if b.cp.backoff:
+        risk |= th.line_reach        # claim.backoff (v33r): a known turret's firing tiles are reach too
     if not risk:
         return path
     hit = sum(1 for i, d in path if (risk >> i) & 1)
@@ -911,6 +923,37 @@ def path_risk(b, ct, t, sources, goals, lim):
     dl(b.cfg, ct, "chain.plan", "risk", "detour", (t["x"], t["y"]), b)
     b.ev("risk detour ore=(%d,%d) len %d -> %d reach %d -> %d" % (t["x"], t["y"], len(path), len(p2), hit, hit2))
     return p2
+
+
+def backoff_gate(b, ct, t, O, job, r):
+    """claim.backoff (v33r, docs/build-v33r-2026-11-29.md 2), before the walk to a harvester or conveyor job of task t on
+    ore O. The harvester of O not standing, and O inside a known enemy turret's firing tiles (line_reach) or kept by
+    world_threat.backoff_on: the task ends R_BLOCKED `backoff` (before more of its chain is laid). A conveyor job on a kept
+    tile: one replan (chain.path "risk" counts the reach); the same tile again means no other path, and it is built.
+    True: the task ended or was replanned this turn."""
+    mem = b.mem
+    if not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
+        th = world_threat.threat(mem, ct)
+        if world_threat.has(th.line_reach, O) or world_threat.backoff_on(b, ct, O, r):
+            dl(b.cfg, ct, "claim.backoff", "skip", "h", (t["x"], t["y"]), b)
+            b.ev("backoff skip h ore=(%d,%d)" % (t["x"], t["y"]))
+            b.stats["backoff_h"] = b.stats.get("backoff_h", 0) + 1
+            b.finish(t, comms.R_BLOCKED, "backoff")
+            return True
+    if job[0] != "c":
+        return False
+    tile = job[1]
+    if not world_threat.backoff_on(b, ct, tile, r):
+        return False
+    tried = t.setdefault("bo_tried", set())
+    if tile in tried:
+        return False                    # replanned once and the planner kept the tile: no other path
+    tried.add(tile)
+    dl(b.cfg, ct, "claim.backoff", "skip", "c", (tile % b.W, tile // b.W), b)
+    b.ev("backoff replan c=(%d,%d) ore=(%d,%d)" % (tile % b.W, tile // b.W, t["x"], t["y"]))
+    b.stats["backoff_c"] = b.stats.get("backoff_c", 0) + 1
+    b.replan(t, "backoff")
+    return True
 
 
 def enemy_conv_beside(b, O):

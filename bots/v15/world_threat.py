@@ -22,6 +22,8 @@ A turret known only from the core's report (Builder.read_comms: kind unknown, no
 debug.threat_check (diagnosis only) compares the masks with MapMem's own counts on every builder turn (check)."""
 from fcode import EntityType, Position
 
+from mapmem import K_CONV as K_CONV_, K_HARV as K_HARV_
+
 
 class Threat:
     __slots__ = ("ver", "spikes", "sentinels", "gunners", "spike_reach", "line_reach", "lines")
@@ -137,3 +139,29 @@ def check(b, ct):
     st["threat_checks"] = st.get("threat_checks", 0) + 1
     if bad:
         st["threat_mismatch"] = st.get("threat_mismatch", 0) + 1
+
+
+# ---- claim.backoff (v33r, docs/build-v33r-2026-11-29.md 2)
+def backoff_note(b, ct, r):
+    """claim.backoff: each harvester / conveyor of mine my map saw disappear this round (MapMem.lost) on a tile inside a
+    known enemy spike's or turret's reach is kept in b.bo_kill with the round."""
+    th = threat(b.mem, ct)
+    reach = th.spike_reach | th.line_reach
+    if not reach:
+        return
+    for k, tm, i in b.mem.lost:
+        if tm == 1 and k in (K_HARV_, K_CONV_) and has(reach, i):
+            b.bo_kill[i] = r
+
+
+def backoff_on(b, ct, i, r):
+    """claim.backoff: tile i is kept (a building of mine died there fewer than claim.backoff rounds ago) and still inside a
+    known enemy reach."""
+    k = b.bo_kill.get(i)
+    if k is None:
+        return False
+    if r - k >= b.cp.backoff:
+        del b.bo_kill[i]
+        return False
+    th = threat(b.mem, ct)
+    return has(th.spike_reach | th.line_reach, i)

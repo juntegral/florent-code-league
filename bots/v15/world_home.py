@@ -38,6 +38,9 @@ from params import CORE_VIS_R2, FLOW_WINDOW, HEAL_HP, HIT_DMG, LINE, LINEK, STAC
 # line.live "stack" (v32): a line tile fed by a live harvester holds a titanium stack at least once in 4 output periods (a
 # harvester outputs every FLOW_WINDOW rounds to the least recently used of up to 4 accepting neighbours, doc:1223)
 LIVE_WINDOW = 4 * FLOW_WINDOW
+# line.relink_fix (v33r): how long a feeder that was live in the round before a cut stays a feeder of the lost tile. A spike
+# beside the cut lives 8-30 rounds (experiments/2026-11-29-zero-conn tables), K2 waits for it to leave, then a builder walks.
+RELINK_LIVE0 = 3 * LIVE_WINDOW
 
 
 def sense_on(cfg):
@@ -158,6 +161,7 @@ class HomeState:
         self.ti_seen = {}            # (x, y) -> last round a conveyor / splitter of mine there held a titanium stack
         self.live = set()            # this round: my live line tiles in vision (titanium within LIVE_WINDOW, Ti harvesters)
         self.dead_skip = 0           # K2 losses not kept because the tile was not live (stats)
+        self.rfix = False            # line.relink_fix (v33r, given by dec_line like rel_on): K2 on the facts before the cut
 
     # ---- geometry
     def in_core_vision(self, x, y):
@@ -296,14 +300,21 @@ class HomeState:
                     self.spike_loss = True
                 self.lost[xy] = {"r": r, "before": self.rate_now + self.volt_now, "kind": info["et"]}
                 self.stats["losses"] += 1
-                if self.live_on and self.rel_on and r - self.ti_seen.get(xy, -10 ** 6) > LIVE_WINDOW and \
-                        info["et"] == EntityType.CONVEYOR and any(cheb1(xy, s) for s in espikes_all):
+                spk = any(cheb1(xy, s) for s in espikes_all)
+                # K2 (12.10 4): a conveyor lost beside an enemy spike (not a splitter or a harvester: review 14; without
+                # line.relink_fix not a builder's hit without a spike: heal / rebuild's path)
+                k2 = self.rel_on and info["et"] == EntityType.CONVEYOR and (spk or (self.rfix and info["dropped"]))
+                if k2 and self.live_on and r - self.ti_seen.get(xy, -10 ** 6) > LIVE_WINDOW and \
+                        not (self.rfix and xy in self.deliv):
                     self.dead_skip += 1     # line.live: a dead tile (no titanium within LIVE_WINDOW) is not re-laid
-                elif self.rel_on and info["et"] == EntityType.CONVEYOR and info.get("dir") in DIDX and \
-                        any(cheb1(xy, s) for s in espikes_all):
-                    # K2 (12.10 4): a conveyor lost beside an enemy spike (not a splitter or a harvester: review 14; not a
-                    # builder's hit without a spike: heal / rebuild's path); self.mine_at is still last round's
-                    self.relink_lost[xy] = {"r": r, "d": DIDX[info["dir"]], "feeders": self._feeders(xy, self.mine_at)}
+                elif k2 and info.get("dir") in DIDX:
+                    # self.mine_at, self.live and self.deliv are still last round's (the facts before the cut)
+                    fd = self._feeders(xy, self.mine_at)
+                    e = {"r": r, "d": DIDX[info["dir"]], "feeders": fd}
+                    if self.rfix:
+                        e["live0"] = set(f for f in fd if f in self.live)
+                        e["why"] = "spike" if spk else "hit"
+                    self.relink_lost[xy] = e
                 if xy in self.eset:
                     self.entr_lost = True
         self.prev_ids = seen
@@ -530,9 +541,14 @@ class HomeState:
         None."""
         seen = set() if seen is None else seen
         seen.add(xy)
-        for f in sorted(self.relink_lost[xy]["feeders"]):
-            if f in mine_at and (not self.live_on or f in self.live):
-                return f                        # (line.live: a standing feeder with titanium of late, or a Ti harvester)
+        e = self.relink_lost[xy]
+        l0 = e.get("live0") if self.rfix and self.r - e["r"] <= RELINK_LIVE0 else None
+        if l0 is not None and not e["feeders"]:
+            return xy                           # line.relink_fix: no feeder seen at the cut; the lost tile was live
+        for f in sorted(e["feeders"]):
+            if f in mine_at and (not self.live_on or f in self.live or (l0 is not None and f in l0)):
+                return f                        # (line.live: a standing feeder with titanium of late, or a Ti harvester;
+                                                # line.relink_fix: or live in the round before the cut)
             if f in self.relink_lost and f not in seen:
                 g = self.relink_live(f, mine_at, seen)
                 if g is not None:
@@ -667,7 +683,8 @@ def line_chains(b, h, r):
 def track_delivered(b, r):
     """At each output-period check (FLOW_WINDOW rounds, doc:1219) add the harvesters of mine that delivered to b.ld_deliv."""
     mem = b.mem
-    if r % FLOW_WINDOW == 0 and mem.harv:
+    if (r % FLOW_WINDOW == 0 or (b.lp.rfix and not any(x[1] == 1 for x in b.lost_now))) and mem.harv:
+        # line.relink_fix: also every round with no loss in my sight (my map is then as before any cut I could see)
         for h in mem.harv:
             if b.delivered(h, r):
                 b.ld_deliv.add(h)

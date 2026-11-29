@@ -65,7 +65,7 @@ class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
     __slots__ = ("heal", "rebuild", "out_vision", "guard", "ring_hold", "ring2", "corners", "out_on", "ring", "relay",
-                 "cover", "relink", "kon", "live")
+                 "cover", "relink", "kon", "live", "rfix")
 
 
 def bind(cfg):
@@ -89,6 +89,7 @@ def bind(cfg):
     p.relink = ln["relink"] == "core" and ln["relink"] is not True
     p.kon = p.cover or p.relink
     p.live = ln["live"] == "stack"                # v32 step 2: the core's live-line knowledge for K1 / K2 (world_home)
+    p.rfix = bool(ln["relink_fix"]) and p.relink   # v33r: K2 on the facts before the cut (world_home, track_delivered)
     if not (ln["live"] is False or p.live):
         raise ValueError("line.live")
     return p
@@ -1579,6 +1580,9 @@ def rebuild(b, ct, r, adj):
     P = Position(T % W, T // W)
     if _spiked(b, T):
         return _drop(b, r, "spike reach")
+    if b.cp.backoff and world_threat.backoff_on(b, ct, T, r):
+        dl(b.cfg, ct, "claim.backoff", "skip", "rebuild", (T % W, T // W), b)
+        return _drop(b, r, "backoff")      # claim.backoff (v33r): a tile where my building died in enemy reach, kept
     if not adj:
         return _walk(b, ct, r, T, ("ldr", T))
     kind, dr = ld["was"]
@@ -1889,6 +1893,8 @@ class CoreLine:
         hs.cov_on = bool(p.cover and hs.on)
         hs.rel_on = bool(p.relink and hs.on)
         hs.live_on = bool(p.live and p.kon and hs.on)
+        hs.rfix = bool(p.rfix and hs.rel_on)
+        self.rel_fixdl = set()       # line.relink_fix: tiles whose alert the fix let through (one DL dot each)
         self.cov_cur = None
         self.cov_n = None
         self.cov_al = False          # cov_cur is in the alert list (`cover alert` said for it)
@@ -2004,8 +2010,16 @@ def _k_relink_alerts(ln, core, ct, r, al, kinds, mine_at):
             why = "spike"
         elif ct.get_global_resources() < ct.get_conveyor_cost():
             why = "ti"
-        elif hs.relink_live(xy, mine_at) is None:
-            why = "nofeed"
+        else:
+            g = hs.relink_live(xy, mine_at)
+            if g is None:
+                why = "nofeed"
+            elif hs.rfix and xy not in ln.rel_fixdl and (e.get("why") == "hit" or g == xy or
+                                                        (hs.live_on and g not in hs.live)):
+                # line.relink_fix let this alert through (a builder's hit, an unseen feeder, a feeder live before the cut)
+                ln.rel_fixdl.add(xy)
+                _k_core_dl(core, ct, "relink fix", xy, "why=%s g=%d,%d lost_r=%d" % (e.get("why"), g[0], g[1], e["r"]))
+                dl(core.cfg, ct, "line.relink", "fix", e.get("why") or "-", xy)
         if why is not None:
             if ln.rel_skip.get(xy) != why:
                 ln.rel_skip[xy] = why
