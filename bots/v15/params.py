@@ -75,7 +75,7 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1487,6 +1487,11 @@ _p("race.sched", False, SWITCH)
 #   order of the seat is done (a contested map: normal play keeps the lines); False: never (the order to the end).
 #   왜: an order taken from another game is no plan once the enemy is here (gotland, a thrown builder). 상태: switch.
 _p("race.sched_fallback", "enemy", SWITCH)
+# race.sched_cap — v62: 0 = off; N > 0: from round N + 1 the team plays on as normal units even if the order is not done
+#   (an OPENING: race_open_data.OPENS holds the first 14 rounds of the strongest team of a contact map, copied builder by
+#   builder; with sched_fallback "enemy" the first enemy seen ends it earlier). 왜: the first ~10 builds of a top team repeat
+#   across games (experiments/2026-11-29-opening-determinism), contact comes after. 출처: 모방. Marks as race.sched. 상태: switch.
+_p("race.sched_cap", 0, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1581,7 +1586,7 @@ _p("lam.rush_seen", 0, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland"), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 14), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

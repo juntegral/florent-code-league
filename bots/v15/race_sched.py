@@ -9,6 +9,7 @@ from fcode import Direction, EntityType, Position
 import comms
 from mapid_data import NAMES
 from race_sched_data import SCHEDS
+from race_open_data import OPENS
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -19,7 +20,7 @@ END_R = 990        # from this round a builder whose order is done builds harves
 
 
 def seat_for(name, cx, cy):
-    m = SCHEDS.get(name)
+    m = SCHEDS.get(name) or OPENS.get(name)
     if not m:
         return None
     return m.get((cx, cy))
@@ -77,6 +78,13 @@ class RaceCore:
             if ct.can_spawn(p):
                 ct.spawn_builder(p)
                 self.next += 1
+        cap = self.cfg["race"]["sched_cap"]
+        if cap and r > cap:
+            ct.write_store(comms.S_CTRL, DROP)
+            if self.mark:
+                print("race-drop %s core r%d cap" % (self.name, r))
+            self.fb = self.make_fallback(ct)
+            return
         if self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, 36)
                                                    or (self.cfg["race"]["sched_fallback"] == "end" and r > self.end
                                                        and self.next >= len(sp))):
@@ -121,7 +129,9 @@ class RaceBuilder:
         r = ct.get_current_round()
         ops = self.ops
         n = len(ops)
-        if self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, ENEMY_R2)):
+        cap = self.cfg["race"]["sched_cap"]
+        if (cap and r > cap) or (self.cfg["race"]["sched_fallback"] and (ct.read_store(comms.S_CTRL) == DROP
+                                                                         or _enemy_near(ct, ENEMY_R2))):
             ct.write_store(comms.S_CTRL, DROP)
             self.drop(ct, "enemy")
             self.fb.turn(ct)
