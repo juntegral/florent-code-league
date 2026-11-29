@@ -23,6 +23,27 @@ r = [t["rank"] for t in teams if t["team_id"] == us]
 r = r[0] if r else 20
 pick = [t for t in teams if t["team_id"] != us and not t.get("ladder_banned") and (abs(t["rank"] - r) <= 8 or t["rank"] <= 10)]
 pick.sort(key=lambda t: (abs(t["rank"] - r) > 8, t["rank"]))
+# User 2026-11-29: progress = a map we lost to an opponent before is now won. Opponents with an open loss
+# (ops/rechallenge.txt from ops/flips.py) that the active version has not met yet go first.
+import os
+act = json.load(open("ops/state.json")).get("expected_active")
+met = set()
+for l in open("ops/challenges.jsonl"):
+    try:
+        c = json.loads(l)
+    except ValueError:
+        continue
+    if c.get("our_version_at_send") == act and c.get("outcome") == "sent":
+        met.add(c.get("team_id"))
+first = []
+if os.path.exists("ops/rechallenge.txt"):
+    for l in open("ops/rechallenge.txt"):
+        if "|" in l:
+            tid, nm = l.strip().split("|", 1)
+            if tid not in met and tid != us:
+                first.append({"team_id": tid, "team_name": nm})
+ids = {t["team_id"] for t in first}
+pick = first + [t for t in pick if t["team_id"] not in ids]
 for t in pick:
     print("%s|%s" % (t["team_id"], t["team_name"].replace("|", "/")))
 PY
