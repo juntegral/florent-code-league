@@ -47,7 +47,7 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank")),
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -957,6 +957,12 @@ _p("defense.rush_heal_keep", 30, UNDECIDED)
 #   Ti had gone to task conveyors while enemy spikes stood at Chebyshev 2-4 of the core (r137-178). With no enemy turret
 #   near my core it is 0, so a game without a rush is unchanged. 출처: same (관측, 계산). 상태: switch.
 _p("defense.bank", 0, SWITCH)
+# defense.rush_free — v43 (False = off, the base). The rush answer (defend.rush) leaves out of its spike and
+#   counter-sentinel tiles those that hold a builder bot I see (either team, defend._bot_held). 왜: no building goes on a
+#   tile with a unit on it; local v43log vs rusht heimaey A (docs/build-v43-2026-11-29.md): an enemy builder mending its
+#   sentinel stood on the chosen spike tile (7,11) r88-107 and two of my builders waited at its stand tiles with 100-190
+#   Ti (can_build_spike False every turn) while that sentinel shot my core. 출처: same (관측). 상태: switch.
+_p("defense.rush_free", False, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)
@@ -977,6 +983,16 @@ _p("defense.heal_radius", 8, UNDECIDED)
 #   An earlier v35b arm that cleared the hurt bit instead (the builders left the core) lost heimaey r96 against r194.
 #   출처: docs/florent-docs.md:1028, R-HEAL-01 (계산). 상태: switch.
 _p("defense.heal_hold", 0, SWITCH)
+# defense.heal_free — v43 (False = off, the base). Builder.emergency walks a builder to the core's ring tiles that hold
+#   none of my other builders (and around them), not to the nearest ring tile. 왜: local v42 vs rusht heimaey seat A
+#   (docs/build-v43-2026-11-29.md): the walk with danger costs sent all three builders to the one ring tile (5,5) out of
+#   the enemy sentinel lines; the first stood there and healed, the other two waited behind it (go_inner's yield, which
+#   never ends while the first stays) for r67-96, so one builder healed (+4 a round, R-HEAL-01) against three sentinels
+#   (27 a round, doc:1706) and the core fell from 446 to 110 by r84 (v41 at the same rounds: three healers).
+#   Second part: an even-numbered builder that the rush answer keeps for the heal (defend.rush heal_first, half and
+#   half) is not taken by the base answer in defend.defend (it walked every builder off the core r85-104, no heal).
+#   출처: same (관측, 계산). 상태: switch.
+_p("defense.heal_free", False, SWITCH)
 # defense.sen_face — the rush answer counts a target as answered by my sentinel only when the target is on that
 #   sentinel's facing line within reach (5 straight, 4 diagonal); a sentinel whose facing my memory lacks counts on any line
 #   (the v34d check).

@@ -269,6 +269,10 @@ def defend(b, ct, r):
         if b.rush is not None or c is None or b.dist_core(p0.y * b.W + p0.x) <= dc["heal_radius"] + 6:
             if rush(b, ct, r):
                 return True
+            if dc["heal_free"] and getattr(b, "rush_healer", None) == r:
+                # defense.heal_free (v43, docs/build-v43-2026-11-29.md): the rush answer kept this even-numbered builder
+                # for the heal (half and half); the base answer below would walk it off the core as well
+                return False
         if b.eco:
             return False
     if dc["watch"] and b.rush is None:
@@ -530,6 +534,23 @@ def _stand(b, g, bad):
                              and v not in mem.lau_adj and not world_threat.has(bad, v))))
 
 
+def _bot_held(b, ct):
+    """defense.rush_free (v43, docs/build-v43-2026-11-29.md): the tiles in my vision that hold a builder bot (either
+    team, ct.get_nearby_units): no spike or sentinel can be built there while it stands (local v43log vs rusht heimaey A:
+    an enemy builder mending its sentinel stood on the chosen spike tile (7,11) r88-107, and two of my builders waited
+    at its stand tiles with 100-190 Ti)."""
+    W = b.W
+    out = set()
+    try:
+        for u in ct.get_nearby_units():
+            if ct.get_entity_type(u) == EntityType.BUILDER_BOT and u != ct.get_id():
+                p = ct.get_position(u)
+                out.add(p.y * W + p.x)
+    except Exception:
+        return set()
+    return out
+
+
 def _rush_open(b, ct, r, t, kind):
     if b.rush is None:
         b.rush = {"t": t, "since": r, "last": r}
@@ -583,6 +604,7 @@ def rush(b, ct, r):
             face.add(f)
     need = [t for t, et, dr in rt if _my_spikes_beside(mem, t) < dc["rush_spikes"]]
     cands = []                  # (spike tile, number of need targets it touches)
+    held = _bot_held(b, ct) if dc["rush_free"] else ()
     # my core hurt (S_HEAD hurt bit): a heal is +4 HP for 1 Ti (R-HEAL-01), so the answer leaves rush_heal_keep Ti for
     # the heals that carry the core through its walk and kill time (the base heals in Builder.emergency)
     hurt = bool(b.head[8])
@@ -604,7 +626,7 @@ def rush(b, ct, r):
                         continue
                     seen.add(g)
                     if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or g in face or \
-                            world_threat.has(bad, g):
+                            world_threat.has(bad, g) or g in held:
                         continue
                     k = sum(1 for u in need if abs(u % W - gx) <= 1 and abs(u // W - gy) <= 1)
                     k2 = sum(1 for u in rset if abs(u % W - gx) <= 1 and abs(u // W - gy) <= 1)
@@ -633,7 +655,8 @@ def rush(b, ct, r):
                     if not (0 <= gx < W and 0 <= gy < H):
                         break
                     g = gy * W + gx
-                    if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or world_threat.has(bad, g):
+                    if mem.env[g] in (2, 5) or mem.bkind[g] != 0 or g in mem.mines or world_threat.has(bad, g) or \
+                            g in held:
                         continue
                     scands.append((g, d, t))
     # 0) a counter-sentinel tile beside me: build now
@@ -673,6 +696,7 @@ def rush(b, ct, r):
     # doc:1706): no attack then, and only odd-numbered builders walk to answer (the even ones heal): half and half
     heal_first = hurt and b.dist_core(here) <= dc["heal_radius"]
     if heal_first and b.num is not None and b.num % 2 == 0:
+        b.rush_healer = r       # defense.heal_free (v43): defend() then leaves this turn to the heal (Builder.emergency)
         return None
     # 2) a rush target beside me (orthogonal): attack it while the stock keeps a spike's price
     if not heal_first and ti >= sc + dc["rush_keep"] + 2:

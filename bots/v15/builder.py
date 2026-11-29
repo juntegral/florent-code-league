@@ -1234,8 +1234,40 @@ class Builder:
         ring = self.narrow(ring)
         if not ring:
             return False
+        if self.cfg["defense"]["heal_free"]:
+            ring = self.ring_free(ct, ring)
         res = self.go(ct, ring, ("ring",))
         return res != "nopath"
+
+    def ring_free(self, ct, ring):
+        """defense.heal_free (v43, docs/build-v43-2026-11-29.md): of the core's ring tiles keep those without another
+        builder of mine (it heals there already); the tiles it holds are left out of this turn's walk (tmpb), and a kept
+        path that ends or passes on one is dropped, so the walk goes round it instead of waiting behind it (go_inner's
+        yield never ends while that builder stays). When every ring tile is held, the ring is kept as it was."""
+        W = self.W
+        me = ct.get_id()
+        team = ct.get_team()
+        occ = set()
+        for v in ring:
+            try:
+                bot = ct.get_tile_builder_bot_id(Position(v % W, v // W))
+            except Exception:
+                bot = None
+            if bot is not None and bot != me and ct.get_team(bot) == team:
+                occ.add(v)
+        if not occ:
+            return ring
+        free = ring - occ
+        if not free:
+            return ring
+        r = ct.get_current_round()
+        for v in occ:
+            self.tmpb[v] = max(self.tmpb.get(v, 0), r + 1)
+        if self.path and any(v in occ for v in self.path):
+            self.path = None
+        if self.logon:
+            self.ev("heal free occ=%s" % sorted((v % W, v // W) for v in occ))
+        return free
 
     def heal_adjacent(self, ct):
         pos = ct.get_position()
