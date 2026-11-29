@@ -1671,3 +1671,7 @@
 
 - `experiments/2026-11-29-opening-determinism/`(2c33d14, 876판, 137칸): r60까지 같은 칸은 TF 4/10, Fable 4/29, Merch 3/33, Pantheon·O(1)·Erebus 2/14–23, Clankers 0/14. 첫 10수는 대부분 같고(TF 10/10, Fable 23/29) r9–15에 갈림, 대부분 접촉 뒤. 적진 첫 가시 칸이 되풀이되는 것은 Fable 11/23뿐.
 - 판정: 상대별 대응표는 첫 10–15라운드와 Fable의 첫 가시 칸에만 쓴다. 힘은 상대와 무관한 우리 정석(경주 지도처럼)과 끝내기 표에 둔다.
+
+## 2026-11-29 19:5x UTC — v46(= V60 + 길목·던지기 지도 덮어쓰기) 활성
+
+- 짓기 `docs/build-v61-choke-2026-11-29.md`: aland 1칸 통로 둘에 지뢰(자리 B 무너짐 원인 = 그 통로로 온 적 가시가 r93·r112에 주머니 하베스터 둘을 끊음; V60 대 4/4, 러시 봇 대 W W·전 L L), andoya·sognefjord `raid.ferry`(안 켜지던 결함 고침; sognefjord B Ti 19,460 대 18,040), hallands·lofoten 덮개 지뢰를 λ 거름에서 뺌(hallands 4/4·lofoten 3/4, 줄 끊김은 아직). tjorn은 덮어쓰기 없음(가운데 틈 지뢰는 자리 A Ti 0으로 뺌). 63판 예외 0, 다른 지도 같음.
