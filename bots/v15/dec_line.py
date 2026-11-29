@@ -1953,7 +1953,7 @@ def _k_cover_alerts(ln, core, ct, r, al, kinds):
             ln.cov_skip.pop(xy, None)
     gate = ct.get_global_resources() >= ct.get_harvester_cost() + ct.get_mine_cost()
     if ln.cov_cur is None and tg:
-        best = min(tg, key=lambda t: (-tg[t], t))
+        best = min(tg, key=lambda t: (-tg[t], hs._dcore(t), t))   # v40 ring.cover_band: the nearer band first on a tie (band 2: v39)
         if gate:
             ln.cov_cur = best
             ln.cov_queued.discard(best)

@@ -131,6 +131,7 @@ class HomeState:
         self.eset = set(self.etiles)
         self.cov_early = bool(cfg["ring"]["cover_early"])     # ring.cover_early (v37): K1 covers standing lines too
         self.cov_volt = bool(cfg["ring"]["cover_volt"])       # ring.cover_volt (v39): and lines from a Voltium harvester
+        self.cov_band = int(cfg["ring"]["cover_band"])        # ring.cover_band (v40): K1 cover tiles at Chebyshev 2..band
         self.live_volt = bool(cfg["line"]["live_volt"])       # line.live_volt (v39): a Voltium stack is live too
         self.fp = set((self.cx + dx, self.cy + dy) for dx in (0, 1) for dy in (0, 1))
         self.stats = {"alerts_new": 0, "hits_seen": 0, "losses": 0, "pressed_rounds": 0, "cut_rounds": 0,
@@ -455,8 +456,9 @@ class HomeState:
     def _k_update(self, ct, r, mine_at, enemy_at, espikes_all, occ, my_mines, ti_ent, adj_ti):
         if self.ring2 is None:
             ring2 = []
-            for dx in range(-2, 4):
-                for dy in range(-2, 4):
+            D = max(2, self.cov_band) if self.cov_on else 2
+            for dx in range(-D, D + 2):
+                for dy in range(-D, D + 2):
                     if -1 <= dx <= 2 and -1 <= dy <= 2:
                         continue
                     x, y = self.cx + dx, self.cy + dy
@@ -498,8 +500,7 @@ class HomeState:
                     todo.append(u)
         self.deliv = deliv
         # my mines on the ring2 tiles: covered; gone and empty = cleared (DL `clear`)
-        mm = set(xy for xy in my_mines if max(max(self.cx - xy[0], 0, xy[0] - (self.cx + 1)),
-                                               max(self.cy - xy[1], 0, xy[1] - (self.cy + 1))) == 2)
+        mm = set(xy for xy in my_mines if 2 <= self._dcore(xy) <= max(2, self.cov_band))
         self.cov_clear = [xy for xy in sorted(self.cov_mines - mm) if xy not in occ]
         self.cov_mines = mm
         # K2's lost tiles: their ends (the core's sensing this round)
@@ -523,6 +524,8 @@ class HomeState:
         if self.cov_on:
             cdel = deliv | self._early_lines(mine_at) if self.cov_early else deliv
             for xy in self.ring2:
+                if self._dcore(xy) > max(2, self.cov_band):
+                    continue
                 w = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (xy[0] + dx, xy[1] + dy) in cdel)
                 if w == 0:
                     continue
@@ -539,6 +542,10 @@ class HomeState:
                 ct_[xy] = w
         self.cover_targets = ct_
         self.cover_why = why
+
+    def _dcore(self, xy):
+        """Chebyshev distance from tile xy to my 2x2 core block."""
+        return max(max(self.cx - xy[0], 0, xy[0] - (self.cx + 1)), max(self.cy - xy[1], 0, xy[1] - (self.cy + 1)))
 
     def _early_lines(self, mine_at):
         """ring.cover_early (v37): the line tiles (in mine_at) of my standing lines into the core whose trace up from the

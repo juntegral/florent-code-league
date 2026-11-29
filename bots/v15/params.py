@@ -60,7 +60,7 @@ CFG_LAYOUT = (
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
     ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
-    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt")),
+    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold",)),
@@ -632,6 +632,15 @@ _p("ring.cover_early", False, SWITCH)
 #   early spikes stood at Chebyshev 2-4 of my core on the Voltium side (fano (5,6) (4,6) (4,7), r4-r11). 출처:
 #   docs/build-v39-2026-11-29.md. 상태: switch (off; built for v39, off: local seat-B losses fano, heimaey against v38 that nocov won). Needs ring.cover and ring.cover_early.
 _p("ring.cover_volt", False, SWITCH)
+# ring.cover_band — v40: K1's cover tiles are the tiles at Chebyshev 2..band of my core block (2 = v39: the d = 2 band only),
+#   beside a covered line tile (deliv, and with ring.cover_early the standing Ti lines); one tile at a time as before, the
+#   heaviest first, then the nearest band. 왜: the server cuts of the v35 losses (experiments/2026-11-29-v37/cuts_log.txt)
+#   took my line tiles at d 1-4 (43 of the first 46 losses) to enemy spikes born at d 2-4; the local cutter CUTT spikes at
+#   d 2-6 (experiments/2026-11-29-v40). An enemy builder cannot build on my mine and one that ends a turn on it loses 40 HP
+#   (R-MIN-07, R-MIN-08), so a mined tile beside my line is no spike spot (locally CUTT placed 23 spikes before r150
+#   against v40log, 39 against v39log, in 6 games each; no CUTT builder died on a mine). 출처:
+#   docs/build-v40-2026-11-29.md. 상태: switch (2; 4 in V40). Needs ring.cover.
+_p("ring.cover_band", 2, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
