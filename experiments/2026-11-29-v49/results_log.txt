@@ -1,0 +1,174 @@
+# v49 build results (2026-11-29). Upload folders: python3 -I experiments/2026-11-29-v37/mkup.py OUT 6984557 -> v49 files=29 hash=8399f85b6964239e
+# safety: bash all.sh OUT BUILD 1; bash all.sh OUT BUILD 2 (48 games): EXIT != 0 lines: 0; stderr Traceback/Error/timeout lines: 0; upload_lint 0; params_lint value rules 0 violations
+# baseline v44 vs rusht/cutt: run3.sh with the same 12 games per seed (build from the working tree at the time; v44 hash differs only by other entries' code)
+## v49 seed 1: python3 -I measure.py fin1/*.replay
+cutt-v49-fano-s1.replay | win=A r=185 core_dest | A: shots=sen33,spi112 conn200=3 ti200=1140 marks= | B: shots=gun15,spi40 conn200=0 ti200=190 marks=
+cutt-v49-hallands-s1.replay | win=B r=253 core_dest | A: shots=spi39 conn200=2 ti200=690 marks= | B: shots=sen35,spi140 conn200=6 ti200=1060 marks=finish:gate=1,finish:sentinel=4,finish:fire=4,finish:light=2
+cutt-v49-heimaey-s1.replay | win=B r=176 core_dest | A: shots=gun22,spi29 conn200=0 ti200=570 marks= | B: shots=sen28,spi79 conn200=5 ti200=1210 marks=finish:gate=1,finish:fire=5,finish:light=1
+rusht-v49-fano-s1.replay | win=B r=316 core_dest | A: shots=gun35,spi103 conn200=0 ti200=360 marks= | B: shots=gun11,sen44,spi108 conn200=3 ti200=1370 marks=finish:gate=5,finish:fire=5,finish:light=2
+rusht-v49-hallands-s1.replay | win=B r=582 core_dest | A: shots=spi114 conn200=1 ti200=150 marks= | B: shots=sen41,spi203 conn200=2 ti200=200 marks=finish:gate=1,finish:sentinel=1,finish:fire=4,finish:light=2
+rusht-v49-heimaey-s1.replay | win=A r=553 core_dest | A: shots=gun12,sen227,spi130 conn200=6 ti200=1100 marks= | B: shots=gun140,sen15,spi25 conn200=0 ti200=250 marks=finish:gate=1,finish:light=1,face_multi:pick=1
+v44-v49-dovre-s1.replay | win=A r=1000 titanium_ | A: shots=spi94 conn200=2 ti200=980 marks= | B: shots=spi151 conn200=1 ti200=830 marks=finish:gate=1,finish:light=1
+v44-v49-fano-s1.replay | win=B r=265 core_dest | A: shots=gun12,sen3,spi73 conn200=1 ti200=640 marks= | B: shots=gun6,sen51,spi95 conn200=2 ti200=1000 marks=finish:gate=6,finish:fire=5,finish:light=5
+v44-v49-hallands-s1.replay | win=B r=1000 titanium_ | A: shots=spi131 conn200=0 ti200=80 marks= | B: shots=gun4,spi232 conn200=1 ti200=80 marks=finish:gate=1,finish:light=2
+v44-v49-heimaey-s1.replay | win=B r=274 core_dest | A: shots=gun9,spi78 conn200=2 ti200=550 marks= | B: shots=gun18,sen28,spi43 conn200=6 ti200=970 marks=finish:gate=1,finish:fire=4,finish:light=1,face_multi:pick=1
+v44-v49-senja-s1.replay | win=B r=164 core_dest | A: shots=sen21,spi6 conn200=0 ti200=1110 marks= | B: shots=sen54,spi11 conn200=4 ti200=1270 marks=finish:fire=5,finish:light=1
+v44-v49-tjorn-s1.replay | win=B r=314 core_dest | A: shots=spi106 conn200=2 ti200=500 marks= | B: shots=sen72,spi75 conn200=5 ti200=950 marks=finish:gate=3,finish:sentinel=3,finish:fire=7,finish:light=5
+v49-cutt-fano-s1.replay | win=A r=479 core_dest | A: shots=gun6,sen39,spi237 conn200=3 ti200=1150 marks=finish:gate=8,finish:fire=6,finish:light=3 | B: shots=gun69,sen5,spi171 conn200=0 ti200=760 marks=
+v49-cutt-hallands-s1.replay | win=B r=344 core_dest | A: shots=spi64 conn200=1 ti200=170 marks=finish:light=1 | B: shots=sen41,spi123 conn200=5 ti200=1000 marks=
+v49-cutt-heimaey-s1.replay | win=A r=362 core_dest | A: shots=sen64,spi150 conn200=3 ti200=790 marks=finish:gate=1,finish:fire=5,finish:light=1 | B: shots=gun44,spi23 conn200=0 ti200=230 marks=
+v49-rusht-fano-s1.replay | win=A r=416 core_dest | A: shots=gun39,sen60,spi178 conn200=3 ti200=1300 marks=finish:gate=3,finish:fire=4,finish:light=1,rotate:cover=1 | B: shots=gun102,spi20 conn200=1 ti200=770 marks=
+v49-rusht-hallands-s1.replay | win=A r=1000 titanium_ | A: shots=sen29,spi173 conn200=0 ti200=80 marks=finish:gate=2,finish:fire=7,finish:light=1 | B: shots=gun65,spi181 conn200=0 ti200=70 marks=
+v49-rusht-heimaey-s1.replay | win=A r=756 core_dest | A: shots=gun17,sen34,spi267 conn200=1 ti200=460 marks=finish:gate=4,finish:fire=5,finish:light=3 | B: shots=gun45,sen88,spi43 conn200=0 ti200=50 marks=
+v49-v44-dovre-s1.replay | win=A r=1000 titanium_ | A: shots=spi94 conn200=2 ti200=980 marks=finish:gate=2,finish:light=2 | B: shots=spi151 conn200=1 ti200=830 marks=
+v49-v44-fano-s1.replay | win=B r=265 core_dest | A: shots=gun12,sen3,spi73 conn200=1 ti200=640 marks=finish:gate=2,finish:light=1 | B: shots=gun6,sen51,spi95 conn200=2 ti200=1000 marks=
+v49-v44-hallands-s1.replay | win=B r=1000 titanium_ | A: shots=gun6,spi128 conn200=0 ti200=80 marks=finish:gate=2,finish:light=1 | B: shots=sen16,spi229 conn200=1 ti200=80 marks=
+v49-v44-heimaey-s1.replay | win=B r=314 core_dest | A: shots=gun15,sen2,spi102 conn200=2 ti200=550 marks=finish:gate=2,finish:light=1 | B: shots=gun27,sen30,spi34 conn200=6 ti200=970 marks=
+v49-v44-senja-s1.replay | win=B r=164 core_dest | A: shots=sen27,spi6 conn200=0 ti200=1110 marks=finish:gate=2,finish:fire=6,finish:light=2 | B: shots=sen55,spi11 conn200=4 ti200=1270 marks=
+v49-v44-tjorn-s1.replay | win=B r=1000 titanium_ | A: shots=spi275 conn200=0 ti200=450 marks=finish:gate=3,finish:light=2 | B: shots=gun7,sen45,spi157 conn200=4 ti200=950 marks=
+## v49 seed 2: python3 -I measure.py fin2/*.replay
+cutt-v49-fano-s2.replay | win=A r=168 core_dest | A: shots=sen32,spi96 conn200=3 ti200=1020 marks= | B: shots=gun15,spi54 conn200=0 ti200=190 marks=
+cutt-v49-hallands-s2.replay | win=B r=247 core_dest | A: shots=spi32 conn200=2 ti200=680 marks= | B: shots=sen35,spi137 conn200=6 ti200=1060 marks=finish:gate=1,finish:sentinel=3,finish:fire=3,finish:light=2
+cutt-v49-heimaey-s2.replay | win=B r=217 core_dest | A: shots=gun25,spi27 conn200=0 ti200=460 marks= | B: shots=sen35,spi142 conn200=5 ti200=1540 marks=finish:gate=1,finish:fire=5,finish:light=1
+rusht-v49-fano-s2.replay | win=B r=326 core_dest | A: shots=gun35,spi98 conn200=0 ti200=360 marks= | B: shots=gun10,sen47,spi112 conn200=3 ti200=1370 marks=finish:gate=5,finish:fire=5,finish:light=2
+rusht-v49-hallands-s2.replay | win=B r=542 core_dest | A: shots=spi112 conn200=1 ti200=150 marks= | B: shots=sen33,spi196 conn200=2 ti200=200 marks=finish:gate=1,finish:sentinel=1,finish:fire=5,finish:light=2
+rusht-v49-heimaey-s2.replay | win=A r=553 core_dest | A: shots=gun12,sen227,spi130 conn200=6 ti200=1100 marks= | B: shots=gun140,sen15,spi25 conn200=0 ti200=250 marks=finish:gate=1,finish:light=1,face_multi:pick=1
+v44-v49-dovre-s2.replay | win=A r=1000 titanium_ | A: shots=spi90 conn200=2 ti200=980 marks= | B: shots=spi139 conn200=1 ti200=830 marks=finish:gate=1,finish:light=1
+v44-v49-fano-s2.replay | win=B r=286 core_dest | A: shots=gun12,sen3,spi114 conn200=1 ti200=730 marks= | B: shots=gun6,sen47,spi106 conn200=2 ti200=1000 marks=finish:gate=6,finish:sentinel=1,finish:fire=7,finish:light=6
+v44-v49-hallands-s2.replay | win=B r=457 core_dest | A: shots=spi63 conn200=0 ti200=80 marks= | B: shots=sen48,spi133 conn200=1 ti200=80 marks=finish:gate=1,finish:sentinel=2,finish:fire=3,finish:light=2
+v44-v49-heimaey-s2.replay | win=B r=293 core_dest | A: shots=gun10,sen4,spi90 conn200=3 ti200=550 marks= | B: shots=gun7,sen28,spi41 conn200=6 ti200=970 marks=finish:gate=1,finish:fire=3,finish:light=1
+v44-v49-senja-s2.replay | win=B r=164 core_dest | A: shots=sen21,spi6 conn200=0 ti200=1110 marks= | B: shots=sen54,spi11 conn200=4 ti200=1270 marks=finish:fire=5,finish:light=1
+v44-v49-tjorn-s2.replay | win=B r=1000 titanium_ | A: shots=spi233 conn200=4 ti200=670 marks= | B: shots=gun31,sen100,spi104 conn200=2 ti200=730 marks=finish:gate=1,finish:fire=8,finish:light=1
+v49-cutt-fano-s2.replay | win=A r=423 core_dest | A: shots=gun6,sen60,spi192 conn200=3 ti200=1150 marks=finish:gate=6,finish:fire=6,finish:light=2 | B: shots=gun44,sen2,spi149 conn200=0 ti200=700 marks=
+v49-cutt-hallands-s2.replay | win=B r=374 core_dest | A: shots=spi65 conn200=2 ti200=240 marks=finish:light=1 | B: shots=sen42,spi157 conn200=5 ti200=850 marks=
+v49-cutt-heimaey-s2.replay | win=A r=330 core_dest | A: shots=sen38,spi158 conn200=3 ti200=790 marks=finish:gate=1,finish:fire=3,finish:light=1 | B: shots=gun44,spi19 conn200=0 ti200=230 marks=
+v49-rusht-fano-s2.replay | win=A r=416 core_dest | A: shots=gun39,sen60,spi178 conn200=3 ti200=1300 marks=finish:gate=3,finish:fire=4,finish:light=1,rotate:cover=1 | B: shots=gun102,spi20 conn200=1 ti200=770 marks=
+v49-rusht-hallands-s2.replay | win=A r=1000 titanium_ | A: shots=gun12,sen227,spi122 conn200=0 ti200=80 marks=finish:gate=1,finish:sentinel=1,finish:fire=2,finish:light=2 | B: shots=gun12,sen5,spi113 conn200=0 ti200=70 marks=
+v49-rusht-heimaey-s2.replay | win=A r=756 core_dest | A: shots=gun17,sen34,spi267 conn200=1 ti200=460 marks=finish:gate=4,finish:fire=5,finish:light=3 | B: shots=gun45,sen88,spi43 conn200=0 ti200=50 marks=
+v49-v44-dovre-s2.replay | win=A r=1000 titanium_ | A: shots=spi90 conn200=2 ti200=980 marks=finish:gate=2,finish:light=2 | B: shots=spi139 conn200=1 ti200=830 marks=
+v49-v44-fano-s2.replay | win=B r=272 core_dest | A: shots=gun12,sen3,spi120 conn200=1 ti200=730 marks=finish:gate=2,finish:light=1 | B: shots=gun6,sen34,spi109 conn200=2 ti200=1000 marks=
+v49-v44-hallands-s2.replay | win=B r=556 core_dest | A: shots=spi97 conn200=0 ti200=80 marks=finish:gate=2,finish:light=1 | B: shots=sen34,spi197 conn200=1 ti200=80 marks=
+v49-v44-heimaey-s2.replay | win=B r=293 core_dest | A: shots=gun10,sen4,spi90 conn200=3 ti200=550 marks=finish:gate=2,finish:light=1 | B: shots=gun7,sen28,spi41 conn200=6 ti200=970 marks=
+v49-v44-senja-s2.replay | win=B r=164 core_dest | A: shots=sen27,spi6 conn200=0 ti200=1110 marks=finish:gate=2,finish:fire=6,finish:light=2 | B: shots=sen55,spi11 conn200=4 ti200=1270 marks=
+v49-v44-tjorn-s2.replay | win=B r=1000 titanium_ | A: shots=sen3,spi292 conn200=4 ti200=670 marks=finish:gate=2,finish:light=2 | B: shots=gun25,sen107,spi115 conn200=2 ti200=730 marks=
+## python3 -I tally.py fin1/measure.txt fin2/measure.txt
+fin1 cutt 4 / 6 fanoA:W479 fanoB:L185 hallA:L344 hallB:W253 heimA:W362 heimB:W176
+fin1 rusht 5 / 6 fanoA:W416 fanoB:W316 hallA:W1000 hallB:W582 heimA:W756 heimB:L553
+fin1 v44 6 / 12 dovrA:W1000 dovrB:L1000 fanoA:L265 fanoB:W265 hallA:L1000 hallB:W1000 heimA:L314 heimB:W274 senjA:L164 senjB:W164 tjorA:L1000 tjorB:W314
+fin2 cutt 4 / 6 fanoA:W423 fanoB:L168 hallA:L374 hallB:W247 heimA:W330 heimB:W217
+fin2 rusht 5 / 6 fanoA:W416 fanoB:W326 hallA:W1000 hallB:W542 heimA:W756 heimB:L553
+fin2 v44 6 / 12 dovrA:W1000 dovrB:L1000 fanoA:L272 fanoB:W286 hallA:L556 hallB:W457 heimA:L293 heimB:W293 senjA:L164 senjB:W164 tjorA:L1000 tjorB:W1000
+## python3 -I summary.py v49 fin1/measure.txt fin2/measure.txt
+cutt   s1 fanoB  L185core     shots=gun15,spi40            conn200=0/3 fin=0
+cutt   s1 hallB  W253core     shots=sen35,spi140           conn200=6/2 fin=4
+cutt   s1 heimB  W176core     shots=sen28,spi79            conn200=5/0 fin=0
+rusht  s1 fanoB  W316core     shots=gun11,sen44,spi108     conn200=3/0 fin=0
+rusht  s1 hallB  W582core     shots=sen41,spi203           conn200=2/1 fin=1
+rusht  s1 heimB  L553core     shots=gun140,sen15,spi25     conn200=0/6 fin=0
+v44    s1 dovrB  L1000ti      shots=spi151                 conn200=1/2 fin=0
+v44    s1 fanoB  W265core     shots=gun6,sen51,spi95       conn200=2/1 fin=0
+v44    s1 hallB  W1000ti      shots=gun4,spi232            conn200=1/0 fin=0
+v44    s1 heimB  W274core     shots=gun18,sen28,spi43      conn200=6/2 fin=0
+v44    s1 senjB  W164core     shots=sen54,spi11            conn200=4/0 fin=0
+v44    s1 tjorB  W314core     shots=sen72,spi75            conn200=5/2 fin=3
+cutt   s1 fanoA  W479core     shots=gun6,sen39,spi237      conn200=3/0 fin=0
+cutt   s1 hallA  L344core     shots=spi64                  conn200=1/5 fin=0
+cutt   s1 heimA  W362core     shots=sen64,spi150           conn200=3/0 fin=0
+rusht  s1 fanoA  W416core     shots=gun39,sen60,spi178     conn200=3/1 fin=0
+rusht  s1 hallA  W1000ti      shots=sen29,spi173           conn200=0/0 fin=0
+rusht  s1 heimA  W756core     shots=gun17,sen34,spi267     conn200=1/0 fin=0
+v44    s1 dovrA  W1000ti      shots=spi94                  conn200=2/1 fin=0
+v44    s1 fanoA  L265core     shots=gun12,sen3,spi73       conn200=1/2 fin=0
+v44    s1 hallA  L1000ti      shots=gun6,spi128            conn200=0/1 fin=0
+v44    s1 heimA  L314core     shots=gun15,sen2,spi102      conn200=2/6 fin=0
+v44    s1 senjA  L164core     shots=sen27,spi6             conn200=0/4 fin=0
+v44    s1 tjorA  L1000ti      shots=spi275                 conn200=0/4 fin=0
+cutt   s2 fanoB  L168core     shots=gun15,spi54            conn200=0/3 fin=0
+cutt   s2 hallB  W247core     shots=sen35,spi137           conn200=6/2 fin=3
+cutt   s2 heimB  W217core     shots=sen35,spi142           conn200=5/0 fin=0
+rusht  s2 fanoB  W326core     shots=gun10,sen47,spi112     conn200=3/0 fin=0
+rusht  s2 hallB  W542core     shots=sen33,spi196           conn200=2/1 fin=1
+rusht  s2 heimB  L553core     shots=gun140,sen15,spi25     conn200=0/6 fin=0
+v44    s2 dovrB  L1000ti      shots=spi139                 conn200=1/2 fin=0
+v44    s2 fanoB  W286core     shots=gun6,sen47,spi106      conn200=2/1 fin=1
+v44    s2 hallB  W457core     shots=sen48,spi133           conn200=1/0 fin=2
+v44    s2 heimB  W293core     shots=gun7,sen28,spi41       conn200=6/3 fin=0
+v44    s2 senjB  W164core     shots=sen54,spi11            conn200=4/0 fin=0
+v44    s2 tjorB  W1000ti      shots=gun31,sen100,spi104    conn200=2/4 fin=0
+cutt   s2 fanoA  W423core     shots=gun6,sen60,spi192      conn200=3/0 fin=0
+cutt   s2 hallA  L374core     shots=spi65                  conn200=2/5 fin=0
+cutt   s2 heimA  W330core     shots=sen38,spi158           conn200=3/0 fin=0
+rusht  s2 fanoA  W416core     shots=gun39,sen60,spi178     conn200=3/1 fin=0
+rusht  s2 hallA  W1000ti      shots=gun12,sen227,spi122    conn200=0/0 fin=1
+rusht  s2 heimA  W756core     shots=gun17,sen34,spi267     conn200=1/0 fin=0
+v44    s2 dovrA  W1000ti      shots=spi90                  conn200=2/1 fin=0
+v44    s2 fanoA  L272core     shots=gun12,sen3,spi120      conn200=1/2 fin=0
+v44    s2 hallA  L556core     shots=spi97                  conn200=0/1 fin=0
+v44    s2 heimA  L293core     shots=gun10,sen4,spi90       conn200=3/6 fin=0
+v44    s2 senjA  L164core     shots=sen27,spi6             conn200=0/4 fin=0
+v44    s2 tjorA  L1000ti      shots=sen3,spi292            conn200=4/2 fin=0
+total cutt 8/12
+total rusht 10/12
+total v44 12/24
+enemy core kills 24 rounds [164, 164, 176, 217, 247, 253, 265, 274, 286, 293, 314, 316, 326, 330, 362, 416, 416, 423, 457, 479, 542, 582, 756, 756]
+## v44 baseline seed 1 (vs rusht, cutt; seed 2 also v44 mirror)
+cutt-v44-fano-s1.replay | win=A r=185 core_dest | A: shots=sen33,spi112 conn200=3 ti200=1140 marks= | B: shots=gun15,spi40 conn200=0 ti200=190 marks=
+cutt-v44-hallands-s1.replay | win=B r=280 core_dest | A: shots=spi39 conn200=2 ti200=690 marks= | B: shots=sen28,spi192 conn200=6 ti200=1060 marks=
+cutt-v44-heimaey-s1.replay | win=B r=176 core_dest | A: shots=gun22,spi29 conn200=0 ti200=570 marks= | B: shots=sen28,spi79 conn200=5 ti200=1210 marks=
+rusht-v44-fano-s1.replay | win=B r=316 core_dest | A: shots=gun35,spi103 conn200=0 ti200=360 marks= | B: shots=gun11,sen44,spi108 conn200=3 ti200=1370 marks=
+rusht-v44-hallands-s1.replay | win=B r=655 core_dest | A: shots=spi136 conn200=1 ti200=150 marks= | B: shots=sen40,spi246 conn200=2 ti200=200 marks=
+rusht-v44-heimaey-s1.replay | win=A r=551 core_dest | A: shots=gun12,sen226,spi130 conn200=6 ti200=1100 marks= | B: shots=gun140,sen13,spi25 conn200=0 ti200=250 marks=
+v44-cutt-fano-s1.replay | win=A r=479 core_dest | A: shots=gun6,sen39,spi237 conn200=3 ti200=1150 marks= | B: shots=gun69,sen5,spi171 conn200=0 ti200=760 marks=
+v44-cutt-hallands-s1.replay | win=B r=344 core_dest | A: shots=spi64 conn200=1 ti200=170 marks= | B: shots=sen41,spi123 conn200=5 ti200=1000 marks=
+v44-cutt-heimaey-s1.replay | win=A r=362 core_dest | A: shots=sen64,spi150 conn200=3 ti200=790 marks= | B: shots=gun44,spi23 conn200=0 ti200=230 marks=
+v44-rusht-fano-s1.replay | win=A r=463 core_dest | A: shots=gun34,sen62,spi165 conn200=3 ti200=1300 marks= | B: shots=gun119,spi30 conn200=1 ti200=770 marks=
+v44-rusht-hallands-s1.replay | win=A r=1000 titanium_ | A: shots=sen29,spi173 conn200=0 ti200=80 marks= | B: shots=gun65,spi181 conn200=0 ti200=70 marks=
+v44-rusht-heimaey-s1.replay | win=A r=756 core_dest | A: shots=gun17,sen34,spi267 conn200=1 ti200=460 marks= | B: shots=gun45,sen88,spi43 conn200=0 ti200=50 marks=
+## v44 baseline seed 2 (vs rusht, cutt; seed 2 also v44 mirror)
+cutt-v44-fano-s2.replay | win=A r=168 core_dest | A: shots=sen32,spi96 conn200=3 ti200=1020 marks= | B: shots=gun15,spi54 conn200=0 ti200=190 marks=
+cutt-v44-hallands-s2.replay | win=B r=283 core_dest | A: shots=spi41 conn200=2 ti200=680 marks= | B: shots=sen29,spi198 conn200=6 ti200=1060 marks=
+cutt-v44-heimaey-s2.replay | win=B r=217 core_dest | A: shots=gun25,spi27 conn200=0 ti200=460 marks= | B: shots=sen35,spi142 conn200=5 ti200=1540 marks=
+rusht-v44-fano-s2.replay | win=B r=326 core_dest | A: shots=gun35,spi98 conn200=0 ti200=360 marks= | B: shots=gun10,sen47,spi112 conn200=3 ti200=1370 marks=
+rusht-v44-hallands-s2.replay | win=B r=547 core_dest | A: shots=spi116 conn200=1 ti200=150 marks= | B: shots=sen28,spi226 conn200=2 ti200=200 marks=
+rusht-v44-heimaey-s2.replay | win=A r=551 core_dest | A: shots=gun12,sen226,spi130 conn200=6 ti200=1100 marks= | B: shots=gun140,sen13,spi25 conn200=0 ti200=250 marks=
+v44-cutt-fano-s2.replay | win=A r=423 core_dest | A: shots=gun6,sen60,spi192 conn200=3 ti200=1150 marks= | B: shots=gun44,sen2,spi149 conn200=0 ti200=700 marks=
+v44-cutt-hallands-s2.replay | win=B r=374 core_dest | A: shots=spi65 conn200=2 ti200=240 marks= | B: shots=sen42,spi157 conn200=5 ti200=850 marks=
+v44-cutt-heimaey-s2.replay | win=A r=330 core_dest | A: shots=sen38,spi158 conn200=3 ti200=790 marks= | B: shots=gun44,spi19 conn200=0 ti200=230 marks=
+v44-rusht-fano-s2.replay | win=A r=463 core_dest | A: shots=gun34,sen62,spi165 conn200=3 ti200=1300 marks= | B: shots=gun119,spi30 conn200=1 ti200=770 marks=
+v44-rusht-hallands-s2.replay | win=A r=946 core_dest | A: shots=gun18,sen28,spi261 conn200=0 ti200=80 marks= | B: shots=gun34,spi281 conn200=0 ti200=70 marks=
+v44-rusht-heimaey-s2.replay | win=A r=756 core_dest | A: shots=gun17,sen34,spi267 conn200=1 ti200=460 marks= | B: shots=gun45,sen88,spi43 conn200=0 ti200=50 marks=
+v44-v44-dovre-s2.replay | win=A r=1000 titanium_ | A: shots=spi90 conn200=2 ti200=980 marks= | B: shots=spi139 conn200=1 ti200=830 marks=
+v44-v44-fano-s2.replay | win=B r=272 core_dest | A: shots=gun12,sen3,spi120 conn200=1 ti200=730 marks= | B: shots=gun6,sen34,spi109 conn200=2 ti200=1000 marks=
+v44-v44-hallands-s2.replay | win=B r=556 core_dest | A: shots=spi97 conn200=0 ti200=80 marks= | B: shots=sen34,spi197 conn200=1 ti200=80 marks=
+v44-v44-heimaey-s2.replay | win=B r=293 core_dest | A: shots=gun10,sen4,spi90 conn200=3 ti200=550 marks= | B: shots=gun7,sen28,spi41 conn200=6 ti200=970 marks=
+v44-v44-senja-s2.replay | win=B r=164 core_dest | A: shots=sen21,spi6 conn200=0 ti200=1110 marks= | B: shots=sen54,spi11 conn200=4 ti200=1270 marks=
+v44-v44-tjorn-s2.replay | win=B r=1000 titanium_ | A: shots=sen3,spi292 conn200=4 ti200=670 marks= | B: shots=gun25,sen107,spi115 conn200=2 ti200=730 marks=
+## python3 -I summary.py v44 base1 base2 (the mirror rows count seat A only)
+cutt   s1 fanoB  L185core     shots=gun15,spi40            conn200=0/3 fin=0
+cutt   s1 hallB  W280core     shots=sen28,spi192           conn200=6/2 fin=0
+cutt   s1 heimB  W176core     shots=sen28,spi79            conn200=5/0 fin=0
+rusht  s1 fanoB  W316core     shots=gun11,sen44,spi108     conn200=3/0 fin=0
+rusht  s1 hallB  W655core     shots=sen40,spi246           conn200=2/1 fin=0
+rusht  s1 heimB  L551core     shots=gun140,sen13,spi25     conn200=0/6 fin=0
+cutt   s1 fanoA  W479core     shots=gun6,sen39,spi237      conn200=3/0 fin=0
+cutt   s1 hallA  L344core     shots=spi64                  conn200=1/5 fin=0
+cutt   s1 heimA  W362core     shots=sen64,spi150           conn200=3/0 fin=0
+rusht  s1 fanoA  W463core     shots=gun34,sen62,spi165     conn200=3/1 fin=0
+rusht  s1 hallA  W1000ti      shots=sen29,spi173           conn200=0/0 fin=0
+rusht  s1 heimA  W756core     shots=gun17,sen34,spi267     conn200=1/0 fin=0
+cutt   s2 fanoB  L168core     shots=gun15,spi54            conn200=0/3 fin=0
+cutt   s2 hallB  W283core     shots=sen29,spi198           conn200=6/2 fin=0
+cutt   s2 heimB  W217core     shots=sen35,spi142           conn200=5/0 fin=0
+rusht  s2 fanoB  W326core     shots=gun10,sen47,spi112     conn200=3/0 fin=0
+rusht  s2 hallB  W547core     shots=sen28,spi226           conn200=2/1 fin=0
+rusht  s2 heimB  L551core     shots=gun140,sen13,spi25     conn200=0/6 fin=0
+cutt   s2 fanoA  W423core     shots=gun6,sen60,spi192      conn200=3/0 fin=0
+cutt   s2 hallA  L374core     shots=spi65                  conn200=2/5 fin=0
+cutt   s2 heimA  W330core     shots=sen38,spi158           conn200=3/0 fin=0
+rusht  s2 fanoA  W463core     shots=gun34,sen62,spi165     conn200=3/1 fin=0
+rusht  s2 hallA  W946core     shots=gun18,sen28,spi261     conn200=0/0 fin=0
+rusht  s2 heimA  W756core     shots=gun17,sen34,spi267     conn200=1/0 fin=0
+total cutt 8/12
+total rusht 10/12
+total v44 1/6
+enemy core kills 17 rounds [176, 217, 280, 283, 316, 326, 330, 362, 423, 463, 463, 479, 547, 655, 756, 756, 946]

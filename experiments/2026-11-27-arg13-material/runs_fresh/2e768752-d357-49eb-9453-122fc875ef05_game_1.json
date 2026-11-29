@@ -1,0 +1,77 @@
+{
+ "gid": "2e768752-d357-49eb-9453-122fc875ef05_game_1",
+ "team": "Pantheon",
+ "map": "senja",
+ "seat": "A",
+ "seed": 911824363,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 177
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 177
+    }
+   ],
+   "rounds": [
+    177,
+    177
+   ],
+   "cpu": {
+    "turns": 1489,
+    "p50": 139,
+    "p99": 767,
+    "max": 1307,
+    "tle": 0,
+    "core_p99": 524,
+    "core_max": 633
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 17
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 17,
+   "r_div_cf": null,
+   "react_from": 16,
+   "arm_react": "react_k1b26log_16",
+   "cf_react": "react_baselog_16",
+   "r_part": 17,
+   "arm_react_vs_server_first_div": 17,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 296
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 177
+    }
+   },
+   "rounds": {
+    "arm": 296,
+    "cf": 177
+   }
+  }
+ }
+}

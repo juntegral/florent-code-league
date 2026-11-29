@@ -1,0 +1,96 @@
+# v35b results (2026-11-29). seed 1, --tle 10, at most 3 games at a time. v34dH = committed v34d folder (hash 3049fb24e064121b), rushtH = committed rusht (6876f42a3e1e9f16).
+# cmd: S=<scratch> bash experiments/2026-11-29-v35b/all.sh; python3 -I experiments/2026-11-29-v35b/summ.py $S   (EXIT lines in all.sh output: 0 for every arm)
+
+## shipped V35B = V34D + defense.heal_hold 300 (heal_adjacent also holds)
+v35b_dovre_A_s1              L 1000 titanium_collected ti100/200/300=279/59/31 c150=2/2 raid=655/11
+v35b_dovre_B_s1              W 1000 titanium_collected ti100/200/300=351/147/150 c150=2/2 raid=712/12
+v35b_fano_A_s1               L 1000 titanium_collected ti100/200/300=2/51/40 c150=1/3 raid=46/1
+v35b_fano_B_s1               W 1000 titanium_collected ti100/200/300=61/173/682 c150=3/1 raid=552/8
+v35b_hallands_A_s1           L 1000 titanium_collected ti100/200/300=20/9/41 c150=0/0 raid=182/4
+v35b_hallands_B_s1           W 1000 titanium_collected ti100/200/300=29/3/50 c150=0/0 raid=229/5
+v35b_heimaey_A_s1            L  239 core_destroyed     ti100/200/300=11/138/- c150=4/7 raid=51/1
+v35b_heimaey_B_s1            W  242 core_destroyed     ti100/200/300=20/426/- c150=7/4 raid=717/12
+v35b_senja_A_s1              W  540 core_destroyed     ti100/200/300=675/256/193 c150=4/2 raid=339/5
+v35b_senja_B_s1              L  538 core_destroyed     ti100/200/300=657/452/499 c150=2/4 raid=155/3
+v35b_tjorn_A_s1              L  201 core_destroyed     ti100/200/300=86/55/- c150=3/4 raid=110/2
+v35b_tjorn_B_s1              W  202 core_destroyed     ti100/200/300=165/99/- c150=4/3 raid=80/2
+v35blog_dovre_A_s1           L 1000 titanium_collected err=0 max_us=1060 over10=0
+v35blog_dovre_B_s1           W 1000 titanium_collected err=0 max_us=1322 over10=0
+v35blog_fano_A_s1            L 1000 titanium_collected err=0 max_us=2093 over10=0
+v35blog_fano_B_s1            W 1000 titanium_collected err=0 max_us=1124 over10=0
+v35blog_hallands_A_s1        L 1000 titanium_collected err=0 max_us=2114 over10=0
+v35blog_hallands_B_s1        W 1000 titanium_collected err=0 max_us=2177 over10=0
+v35blog_heimaey_A_s1         L  239 core_destroyed     err=0 max_us=743 over10=0
+v35blog_heimaey_B_s1         W  242 core_destroyed     err=0 max_us=854 over10=0
+v35blog_senja_A_s1           W  540 core_destroyed     err=0 max_us=1156 over10=0
+v35blog_senja_B_s1           L  538 core_destroyed     err=0 max_us=1907 over10=0
+v35blog_tjorn_A_s1           L  201 core_destroyed     err=0 max_us=964 over10=0
+v35blog_tjorn_B_s1           W  202 core_destroyed     err=0 max_us=808 over10=0
+rusht:v34dH_dovre_A          L 1000 titanium_collected ti100/200/300=279/40/104 c150=2/2 raid=598/10
+rusht:v34dH_dovre_B          W 1000 titanium_collected ti100/200/300=351/100/668 c150=2/3 raid=661/11
+rusht:v34dH_fano_A           L  145 core_destroyed     ti100/200/300=13/-/- c150=None/None raid=46/1
+rusht:v34dH_fano_B           W  366 core_destroyed     ti100/200/300=55/109/438 c150=2/2 raid=401/5
+rusht:v34dH_hallands_A       W  731 core_destroyed     ti100/200/300=20/11/108 c150=0/0 raid=237/5
+rusht:v34dH_hallands_B       L  728 core_destroyed     ti100/200/300=25/47/28 c150=0/0 raid=179/4
+rusht:v34dH_heimaey_A        L  194 core_destroyed     ti100/200/300=75/-/- c150=1/0 raid=148/3
+rusht:v34dH_heimaey_B        L  435 core_destroyed     ti100/200/300=51/8/15 c150=2/4 raid=216/5
+rusht:v34dH_senja_A          W  179 core_destroyed     ti100/200/300=196/-/- c150=4/3 raid=53/1
+rusht:v34dH_senja_B          W  157 core_destroyed     ti100/200/300=657/-/- c150=2/4 raid=50/1
+rusht:v34dH_tjorn_A          L  242 core_destroyed     ti100/200/300=19/19/- c150=0/0 raid=0/0
+rusht:v34dH_tjorn_B          L 1000 titanium_collected ti100/200/300=135/66/75 c150=4/2 raid=367/7
+rusht:v35b_dovre_A           L 1000 titanium_collected ti100/200/300=279/40/104 c150=2/2 raid=598/10
+rusht:v35b_dovre_B           W 1000 titanium_collected ti100/200/300=351/100/668 c150=2/3 raid=661/11
+rusht:v35b_fano_A            L  145 core_destroyed     ti100/200/300=13/-/- c150=None/None raid=46/1
+rusht:v35b_fano_B            W  663 core_destroyed     ti100/200/300=55/67/63 c150=2/2 raid=80/1
+rusht:v35b_hallands_A        W  731 core_destroyed     ti100/200/300=20/11/108 c150=0/0 raid=237/5
+rusht:v35b_hallands_B        L  728 core_destroyed     ti100/200/300=25/47/28 c150=0/0 raid=179/4
+rusht:v35b_heimaey_A         L  405 core_destroyed     ti100/200/300=98/51/73 c150=1/0 raid=148/3
+rusht:v35b_heimaey_B         L  463 core_destroyed     ti100/200/300=51/149/49 c150=2/4 raid=216/5
+rusht:v35b_senja_A           W  179 core_destroyed     ti100/200/300=196/-/- c150=4/3 raid=53/1
+rusht:v35b_senja_B           W  157 core_destroyed     ti100/200/300=657/-/- c150=2/4 raid=50/1
+rusht:v35b_tjorn_A           L  141 core_destroyed     ti100/200/300=61/-/- c150=None/None raid=0/0
+rusht:v35b_tjorn_B           L 1000 titanium_collected ti100/200/300=135/66/75 c150=4/2 raid=367/7
+
+## arm raid.eco_keep 40 (not shipped; switch kept, default 0)
+v35b_dovre_A_s1              L 1000 titanium_collected ti100/200/300=279/132/177 c150=2/2 raid=653/11
+v35b_dovre_B_s1              W 1000 titanium_collected ti100/200/300=351/151/166 c150=2/2 raid=793/13
+v35b_fano_A_s1               L  187 core_destroyed     ti100/200/300=29/-/- c150=1/3 raid=46/1
+v35b_fano_B_s1               W  348 core_destroyed     ti100/200/300=168/658/1398 c150=2/0 raid=220/4
+v35b_hallands_A_s1           L  497 core_destroyed     ti100/200/300=17/8/53 c150=0/0 raid=132/3
+v35b_hallands_B_s1           W  990 core_destroyed     ti100/200/300=27/6/29 c150=0/0 raid=179/4
+v35b_heimaey_A_s1            L  242 core_destroyed     ti100/200/300=11/138/- c150=4/7 raid=51/1
+v35b_heimaey_B_s1            W  227 core_destroyed     ti100/200/300=20/178/- c150=7/4 raid=296/6
+v35b_senja_A_s1              W  420 core_destroyed     ti100/200/300=675/255/193 c150=4/2 raid=339/5
+v35b_senja_B_s1              L  496 core_destroyed     ti100/200/300=657/526/369 c150=2/4 raid=95/2
+v35b_tjorn_A_s1              L  202 core_destroyed     ti100/200/300=86/60/- c150=3/4 raid=110/2
+v35b_tjorn_B_s1              W  202 core_destroyed     ti100/200/300=165/99/- c150=4/3 raid=80/2
+v35blog_dovre_A_s1           L 1000 titanium_collected err=0 max_us=1182 over10=0
+v35blog_dovre_B_s1           W 1000 titanium_collected err=0 max_us=1217 over10=0
+v35blog_fano_A_s1            L  187 core_destroyed     err=0 max_us=615 over10=0
+v35blog_fano_B_s1            W  348 core_destroyed     err=0 max_us=638 over10=0
+v35blog_hallands_A_s1        L  497 core_destroyed     err=0 max_us=967 over10=0
+v35blog_hallands_B_s1        W  990 core_destroyed     err=0 max_us=1222 over10=0
+v35blog_heimaey_A_s1         L  242 core_destroyed     err=0 max_us=785 over10=0
+v35blog_heimaey_B_s1         W  227 core_destroyed     err=0 max_us=1081 over10=0
+v35blog_senja_A_s1           W  420 core_destroyed     err=0 max_us=1096 over10=0
+v35blog_senja_B_s1           L  496 core_destroyed     err=0 max_us=1287 over10=0
+v35blog_tjorn_A_s1           L  202 core_destroyed     err=0 max_us=852 over10=0
+v35blog_tjorn_B_s1           W  202 core_destroyed     err=0 max_us=853 over10=0
+rusht:v35b_dovre_A           L 1000 titanium_collected ti100/200/300=279/112/158 c150=2/2 raid=605/10
+rusht:v35b_dovre_B           W  673 core_destroyed     ti100/200/300=351/173/491 c150=2/3 raid=585/10
+rusht:v35b_fano_A            L  185 core_destroyed     ti100/200/300=53/-/- c150=0/3 raid=46/1
+rusht:v35b_fano_B            W  979 core_destroyed     ti100/200/300=19/60/16 c150=0/3 raid=0/0
+rusht:v35b_hallands_A        L  355 core_destroyed     ti100/200/300=15/6/47 c150=0/0 raid=132/3
+rusht:v35b_hallands_B        L  728 core_destroyed     ti100/200/300=25/47/28 c150=0/0 raid=179/4
+rusht:v35b_heimaey_A         L  141 core_destroyed     ti100/200/300=69/-/- c150=None/None raid=95/2
+rusht:v35b_heimaey_B         L  429 core_destroyed     ti100/200/300=82/105/70 c150=3/3 raid=170/4
+rusht:v35b_senja_A           W  179 core_destroyed     ti100/200/300=196/-/- c150=4/3 raid=53/1
+rusht:v35b_senja_B           W  157 core_destroyed     ti100/200/300=657/-/- c150=2/4 raid=50/1
+rusht:v35b_tjorn_A           L  242 core_destroyed     ti100/200/300=19/19/- c150=0/0 raid=0/0
+rusht:v35b_tjorn_B           L  424 core_destroyed     ti100/200/300=135/66/140 c150=4/2 raid=302/6
+
+## arm heal_hold v1 (emergency only; inert: heal_adjacent healed anyway) mirror rows identical to the shipped arm except heimaey A r242, senja r540; rusht rows = v34d except heimaey A r192, B r334
+
+## arm heal_floor 300 (hurt bit cleared above 300 unless Ti >= spike + harvester + 20; code removed): v35b seat A vs rusht
+senja W 179, fano L 143, dovre L 1000 Ti, hallands W 731, tjorn L 230 (v34d 242), heimaey L 96 (v34d 194)
+EXIT 0

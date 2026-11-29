@@ -1,0 +1,17 @@
+{
+ "experiment": "2026-11-27-arg12-review",
+ "stage": "4 independent review (Opus, first round) of docs/selection-argument-12.md",
+ "env": "P replays: <scratch eda0b06a>/florent/replays (the count's own); windows: <scratch f0480472>/florent/replays (v20 holdn 35 + v27 PKG2 35, same PINs)",
+ "commands": [
+  "SCR=<scratch> REPLAYS=<P replays> bash experiments/2026-11-27-arg12-review/mirror_rerun.sh > experiments/2026-11-27-arg12-review/rerun_P_log.txt",
+  "SCR=<scratch>/win REPLAYS=<window replays> bash experiments/2026-11-27-arg12-review/mirror_rerun.sh   (outputs copied to windows/)",
+  "FLORENT_SCRATCH=<P replays> python3 -I experiments/2026-11-27-arg12-review/costmirror.py > experiments/2026-11-27-arg12-review/costmirror_log.txt",
+  "FLORENT_SCRATCH=<P replays> python3 -I experiments/2026-11-27-arg12-review/costraid.py > experiments/2026-11-27-arg12-review/costraid_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-review/topbld.py > experiments/2026-11-27-arg12-review/topbld_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-review/neardup.py > experiments/2026-11-27-arg12-review/neardup_log.txt",
+  "FLORENT_SCRATCH=<P replays> python3 -I experiments/2026-11-27-arg12-review/chain.py experiments/2026-11-27-arg12-count/games.json > chain_log.txt; FLORENT_SCRATCH=<window replays> python3 -I ... chain.py experiments/2026-11-27-arg12-review/games_windows.json >> chain_log.txt"
+ ],
+ "failed_commands": 0,
+ "filters": "inventory.py (holdout.py both ids, sealed/verdict maps) before any decode; refuse_holdout with both ids before each decode in every script here; match_info never opened",
+ "bot_changes": 0, "server_calls": 0, "downloads": 0
+}

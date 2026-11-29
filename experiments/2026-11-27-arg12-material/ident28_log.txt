@@ -1,0 +1,91 @@
+$ python3 -I experiments/2026-11-27-arg12-material/ident28.py
+server games (tickets with our_version_at_send 28): 70; runs recorded 70; refused as held out 0; on a forbidden map 0; run errors 0
+| group | games | pkg3 first divergence none (1st run) | reruns needed | pkg3 first divergence none (final) | result and rounds same | pkg3log = server | pkg3log = pkg3 | timed-out turns | V3ERR lines | per-game p99 us median | p99 max | single turn max us |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pinned five | 35 | 35 | 0 | 35 | 35 | 35 | 35 | 0 | 0 | 505 | 853 | 3889 |
+| other five | 35 | 35 | 0 | 35 | 35 | 35 | 35 | 0 | 0 | 572 | 973 | 2630 |
+| all ten | 70 | 70 | 0 | 70 | 70 | 70 | 70 | 0 | 0 | 558.5 | 973 | 3889 |
+| EMPEROR Tung | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 589 | 853 | 1841 |
+| Pantheon | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 522 | 720 | 1796 |
+| Torsko | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 603 | 647 | 1530 |
+| Cookie SE | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 505 | 676 | 3889 |
+| Erebus | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 412 | 692 | 1777 |
+| Merch Trader | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 626 | 841 | 2630 |
+| TF | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 582 | 700 | 1659 |
+| O(1) | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 545 | 700 | 1767 |
+| The Flotte Experience | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 572 | 895 | 1822 |
+| AlphaDuck | 7 | 7 | 0 | 7 | 7 | 7 | 7 | 0 | 0 | 560 | 973 | 1633 |
+
+games with any divergence: 0
+
+per game (opponent map seat | pkg3 first divergence | pkg3log vs server | result server/local | rounds server/local | p99 | max)
+a2a1a6f3_4 AlphaDuck dovre B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 973 | 1633
+a2a1a6f3_3 AlphaDuck fano B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 273}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 273}] | [273, 273] | 560 | 1054
+a2a1a6f3_5 AlphaDuck hallands B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 705 | 1413
+a2a1a6f3_7 AlphaDuck heimaey B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 422 | 1552
+a2a1a6f3_2 AlphaDuck oresund B | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 84 | 482
+a2a1a6f3_1 AlphaDuck senja B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 261}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 261}] | [261, 261] | 723 | 1105
+a2a1a6f3_6 AlphaDuck tjorn B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 521 | 1275
+e27ffc35_4 Cookie SE dovre B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 505 | 1677
+e27ffc35_3 Cookie SE fano B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 557 | 1197
+e27ffc35_5 Cookie SE hallands B | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 318}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 318}] | [318, 318] | 626 | 2029
+e27ffc35_7 Cookie SE heimaey B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 378 | 997
+e27ffc35_2 Cookie SE oresund B | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 76 | 632
+e27ffc35_1 Cookie SE senja B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 676 | 3889
+e27ffc35_6 Cookie SE tjorn B | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 509}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 509}] | [509, 509] | 389 | 877
+5ef186c0_4 EMPEROR Tung dovre A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 394}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 394}] | [394, 394] | 675 | 1841
+5ef186c0_3 EMPEROR Tung fano A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 282}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 282}] | [282, 282] | 470 | 750
+5ef186c0_5 EMPEROR Tung hallands A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 209}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 209}] | [209, 209] | 770 | 1486
+5ef186c0_7 EMPEROR Tung heimaey A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 402}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 402}] | [402, 402] | 589 | 1386
+5ef186c0_2 EMPEROR Tung oresund A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 110 | 514
+5ef186c0_1 EMPEROR Tung senja A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 102}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 102}] | [102, 102] | 853 | 1426
+5ef186c0_6 EMPEROR Tung tjorn A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 250}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 250}] | [250, 250] | 461 | 1037
+0509df49_4 Erebus dovre B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 427 | 1503
+0509df49_3 Erebus fano B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 345 | 792
+0509df49_5 Erebus hallands B | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 619}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 619}] | [619, 619] | 484 | 1308
+0509df49_7 Erebus heimaey B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 397 | 1155
+0509df49_2 Erebus oresund B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 85 | 505
+0509df49_1 Erebus senja B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 524}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 524}] | [524, 524] | 692 | 1777
+0509df49_6 Erebus tjorn B | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 313}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 313}] | [313, 313] | 412 | 643
+ab2423cc_4 Merch Trader dovre A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 442}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 442}] | [442, 442] | 728 | 2153
+ab2423cc_3 Merch Trader fano A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 564 | 1149
+ab2423cc_5 Merch Trader hallands A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 769}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 769}] | [769, 769] | 841 | 2630
+ab2423cc_7 Merch Trader heimaey A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 387}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 387}] | [387, 387] | 626 | 1235
+ab2423cc_2 Merch Trader oresund A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 90 | 531
+ab2423cc_1 Merch Trader senja A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 223}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 223}] | [223, 223] | 606 | 2214
+ab2423cc_6 Merch Trader tjorn A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 295}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 295}] | [295, 295] | 697 | 1078
+70340610_4 O(1) dovre A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 694 | 1767
+70340610_3 O(1) fano A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 497 | 972
+70340610_5 O(1) hallands A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 455}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 455}] | [455, 455] | 550 | 1660
+70340610_7 O(1) heimaey A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 689}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 689}] | [689, 689] | 700 | 1495
+70340610_2 O(1) oresund A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 86 | 431
+70340610_1 O(1) senja A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 209}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 209}] | [209, 209] | 545 | 1363
+70340610_6 O(1) tjorn A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 565}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 565}] | [565, 565] | 530 | 977
+d0f00702_4 Pantheon dovre A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 680 | 1796
+d0f00702_3 Pantheon fano A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 265}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 265}] | [265, 265] | 486 | 617
+d0f00702_5 Pantheon hallands A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 522 | 1672
+d0f00702_7 Pantheon heimaey A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 156}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 156}] | [156, 156] | 589 | 804
+d0f00702_2 Pantheon oresund A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 100 | 587
+d0f00702_1 Pantheon senja A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 338}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 338}] | [338, 338] | 720 | 1139
+d0f00702_6 Pantheon tjorn A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 525}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 525}] | [525, 525] | 428 | 1030
+f52210c0_4 TF dovre B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 678 | 1429
+f52210c0_3 TF fano B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 116}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 116}] | [116, 116] | 496 | 629
+f52210c0_5 TF hallands B | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 323}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 323}] | [323, 323] | 700 | 1659
+f52210c0_7 TF heimaey B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 180}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 180}] | [180, 180] | 582 | 1288
+f52210c0_2 TF oresund B | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 75 | 595
+f52210c0_1 TF senja B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 195}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 195}] | [195, 195] | 621 | 1195
+f52210c0_6 TF tjorn B | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 474}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 474}] | [474, 474] | 561 | 947
+c639f412_4 The Flotte Experience dovre A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 220}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 220}] | [220, 220] | 572 | 1010
+c639f412_3 The Flotte Experience fano A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 337}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 337}] | [337, 337] | 452 | 913
+c639f412_5 The Flotte Experience hallands A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 200}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 200}] | [200, 200] | 755 | 1822
+c639f412_7 The Flotte Experience heimaey A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 246}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 246}] | [246, 246] | 530 | 886
+c639f412_2 The Flotte Experience oresund A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 92 | 632
+c639f412_1 The Flotte Experience senja A | None | None | [{'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 96}, {'winner': 'B', 'win_condition': 'core_destroyed', 'turns': 96}] | [96, 96] | 895 | 1049
+c639f412_6 The Flotte Experience tjorn A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 634 | 996
+197b9976_4 Torsko dovre A | None | None | [{'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'B', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 458 | 1530
+197b9976_3 Torsko fano A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 117}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 117}] | [117, 117] | 510 | 712
+197b9976_5 Torsko hallands A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 221}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 221}] | [221, 221] | 618 | 1179
+197b9976_7 Torsko heimaey A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 217}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 217}] | [217, 217] | 604 | 1038
+197b9976_2 Torsko oresund A | None | None | [{'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}, {'winner': 'A', 'win_condition': 'titanium_collected', 'turns': 1000}] | [1000, 1000] | 92 | 457
+197b9976_1 Torsko senja A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 208}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 208}] | [208, 208] | 647 | 1106
+197b9976_6 Torsko tjorn A | None | None | [{'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 170}, {'winner': 'A', 'win_condition': 'core_destroyed', 'turns': 170}] | [170, 170] | 603 | 660

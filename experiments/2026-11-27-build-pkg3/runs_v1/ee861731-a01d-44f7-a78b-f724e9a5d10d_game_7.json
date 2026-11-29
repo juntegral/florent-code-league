@@ -1,0 +1,101 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_7",
+ "team": "Erebus",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 688938579,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 160
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 160
+   }
+  ],
+  "rounds": [
+   160,
+   160
+  ],
+  "cpu": {
+   "turns": 1222,
+   "p50": 124,
+   "p99": 477,
+   "max": 754,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 160
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 160
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {
+    "pass enter": 27,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 160
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 160
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 27,
+    "raid waitsum": 99,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 160
+  }
+ },
+ "counted": {
+  "run": "rec_pkg3log",
+  "react_from": null
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   160,
+   160
+  ],
+  "cpu": {
+   "turns": 1222,
+   "p50": 130,
+   "p99": 555,
+   "max": 861,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

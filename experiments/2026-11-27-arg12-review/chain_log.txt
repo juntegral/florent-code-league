@@ -1,0 +1,8 @@
+$ python3 -I experiments/2026-11-27-arg12-review/chain.py experiments/2026-11-27-arg12-count/games.json
+EMPEROR Tung builder_older_than_all_adjacent_launchers 1 | c_stayed 1 | thrown 1
+Erebus       b_walked_in_r-1 98 | builder_older_than_all_adjacent_launchers 23 | c_stayed 8 | d_no_launcher_r-1 24 | thrown 130 | thrown<=150 5
+Pantheon     b_walked_in_r-1 9 | builder_older_than_all_adjacent_launchers 6 | c_stayed 3 | d_no_launcher_r-1 6 | thrown 18 | thrown<=150 9
+$ python3 -I experiments/2026-11-27-arg12-review/chain.py experiments/2026-11-27-arg12-review/games_windows.json
+EMPEROR Tung b_walked_in_r-1 1 | d_no_launcher_r-1 1 | thrown 2 | thrown<=150 1
+Erebus       b_walked_in_r-1 52 | builder_older_than_all_adjacent_launchers 17 | c_stayed 8 | d_no_launcher_r-1 16 | thrown 76 | thrown<=150 3
+Pantheon     b_walked_in_r-1 8 | builder_older_than_all_adjacent_launchers 7 | c_stayed 3 | d_no_launcher_r-1 8 | thrown 19 | thrown<=150 3

@@ -1,0 +1,4 @@
+$ python3 -I experiments/2026-11-25-hyp-build/mkbots.py $S/base --rev 65870c067e10919377008c6ffb7871506cf956c0 base26=BASE26+MARK
+/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/pkg3/base/v15 <- bots/v15 at 65870c067e10919377008c6ffb7871506cf956c0; tree sha256 239f39210296fbcb; entries id_base26.py
+$ python3 -I experiments/2026-11-25-hyp-build/mkbots.py $S/cand --src $TREE pkg3off=PKG3_BASE+MARK
+/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/pkg3/cand/v15 <- /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/pkg3/tree/v15; tree sha256 c694a60c4f29525f; entries id_pkg3off.py

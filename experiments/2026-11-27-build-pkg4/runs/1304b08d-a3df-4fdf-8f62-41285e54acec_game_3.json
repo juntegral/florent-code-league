@@ -1,0 +1,228 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_3",
+ "team": "Pantheon",
+ "map": "fano",
+ "seat": "B",
+ "seed": 526584739,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 291
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 291
+   }
+  ],
+  "rounds": [
+   291,
+   291
+  ],
+  "cpu": {
+   "turns": 1366,
+   "p50": 170,
+   "p99": 584,
+   "max": 1052,
+   "tle": 0,
+   "core_p99": 669,
+   "core_max": 1052
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 291
+  },
+  "k1b26log": {
+   "r_div": 19,
+   "first": {
+    "cover skip": 18,
+    "cover alert": 18,
+    "cover heard": 20,
+    "cover mine": 25,
+    "cover after": 25,
+    "cover end": 26,
+    "cover wait": 30,
+    "cover refuse": 32
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 163
+  },
+  "nok1log": {
+   "r_div": 25,
+   "first": {
+    "relink end": 15,
+    "relink skip": 15,
+    "relink alert": 25,
+    "relink heard": 29,
+    "relink build": 45
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 195
+  },
+  "pkg4log": {
+   "r_div": 19,
+   "first": {
+    "relink end": 15,
+    "relink skip": 15,
+    "cover alert": 18,
+    "cover heard": 20,
+    "relink alert": 25,
+    "cover skip": 25,
+    "cover mine": 25,
+    "cover after": 25,
+    "cover end": 26,
+    "relink heard": 29,
+    "relink build": 45,
+    "cover yield": 64,
+    "cover wait": 73,
+    "cover clear": 156
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 189
+  },
+  "pkg3log": {
+   "r_div": 25,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 258,
+   "vs_old_tree": null
+  },
+  "pkg4on3log": {
+   "r_div": 19,
+   "first": {
+    "relink end": 15,
+    "relink skip": 15,
+    "cover alert": 18,
+    "cover heard": 20,
+    "relink alert": 25,
+    "cover skip": 25,
+    "cover mine": 25,
+    "cover after": 25,
+    "cover end": 26,
+    "relink heard": 29,
+    "relink build": 45,
+    "cover refuse": 74,
+    "cover yield": 135
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 231,
+   "r_div_vs_pkg3": 19
+  }
+ },
+ "counted": {
+  "run": "react_pkg4log_18",
+  "react_from": 18,
+  "first": {
+   "relink end": 15,
+   "relink skip": 15,
+   "cover alert": 18,
+   "cover heard": 20,
+   "relink alert": 25,
+   "cover skip": 25,
+   "cover mine": 25,
+   "cover after": 25,
+   "cover end": 26,
+   "relink heard": 29,
+   "relink build": 44,
+   "relink refuse": 54,
+   "cover clear": 80,
+   "relink wait": 91,
+   "cover wait": 149
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   439,
+   439
+  ],
+  "cpu": {
+   "turns": 3673,
+   "p50": 120,
+   "p99": 425,
+   "max": 911,
+   "tle": 0,
+   "core_p99": 507,
+   "core_max": 751
+  },
+  "v3err_plain": 0
+ },
+ "giyeok": {
+  "react_from": 18,
+  "arm": "react_k1b26log_18",
+  "base": "react_baselog_18",
+  "arm_first": {
+   "cover skip": 18,
+   "cover alert": 18,
+   "cover heard": 20,
+   "cover mine": 25,
+   "cover after": 25,
+   "cover end": 26,
+   "cover wait": 30,
+   "cover refuse": 32,
+   "cover clear": 51
+  },
+  "arm_v3err": 0,
+  "base_v3err": 0,
+  "arm_errors": [
+   0,
+   0
+  ]
+ },
+ "on3": {
+  "run": "react_pkg4on3log_18",
+  "react_from": 18,
+  "first": {
+   "relink end": 15,
+   "relink skip": 15,
+   "cover alert": 18,
+   "cover heard": 20,
+   "relink alert": 25,
+   "cover skip": 25,
+   "cover mine": 25,
+   "cover after": 25,
+   "cover end": 26,
+   "relink heard": 29,
+   "relink build": 43,
+   "relink wait": 46,
+   "relink refuse": 55,
+   "cover yield": 64,
+   "cover wait": 422
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0,
+  "cpu": {
+   "turns": 6230,
+   "p50": 26,
+   "p99": 438,
+   "max": 1100,
+   "tle": 0,
+   "core_p99": 545,
+   "core_max": 1100
+  }
+ }
+}

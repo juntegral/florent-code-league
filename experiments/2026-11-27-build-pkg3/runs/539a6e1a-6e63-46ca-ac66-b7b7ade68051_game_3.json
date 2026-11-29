@@ -1,0 +1,139 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_3",
+ "team": "EMPEROR Tung",
+ "map": "fano",
+ "seat": "B",
+ "seed": 1577126812,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 8943,
+   "p50": 128,
+   "p99": 346,
+   "max": 815,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 31,
+   "r_div_ents": 39,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 31,
+    "raid name": 32,
+    "raid start": 33,
+    "raid pause": 34,
+    "raid target": 46,
+    "raid spike": 88,
+    "raid end": 167,
+    "raid closed": 170
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 270
+  },
+  "c2log": {
+   "r_div": 24,
+   "r_div_ents": 24,
+   "first": {
+    "pass enter": 21,
+    "pass spike": 24,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 185
+  },
+  "c3log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 24,
+   "r_div_ents": 24,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 21,
+    "pass spike": 24,
+    "raid roam": 31,
+    "raid name": 32,
+    "raid start": 33,
+    "raid pause": 34,
+    "raid target": 43,
+    "raid spike": 88,
+    "raid end": 96,
+    "raid closed": 98,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 181
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_23",
+  "react_from": 23,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 21,
+   "pass spike": 24,
+   "raid roam": 31,
+   "raid name": 32,
+   "raid start": 33,
+   "raid pause": 34,
+   "raid target": 46,
+   "pass skip": 128,
+   "raid spike": 129,
+   "raid end": 149,
+   "pass none": 150,
+   "raid closed": 152
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   370,
+   370
+  ],
+  "cpu": {
+   "turns": 4873,
+   "p50": 16,
+   "p99": 351,
+   "max": 795,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

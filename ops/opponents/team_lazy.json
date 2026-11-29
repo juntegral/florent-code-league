@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-11-25T00:25:30Z",
+ "last_updated": "2026-11-29T13:03:37Z",
  "team_id": "648d1d5b-5443-4257-a0aa-7048661b612d",
  "team_name": "team lazy",
  "versions": {
@@ -1267,6 +1267,8 @@
     }
    },
    "match_ids": [
+    "07700e70-2c35-42de-9ce9-bbfcc4638d0a",
+    "18f49c25-0a01-4953-8c0b-c83279722ebf",
     "194b6e40-6931-4568-abe9-4b8a63d519e6",
     "1e30b94c-744a-464b-9aa9-b57fa957772e",
     "220e44eb-4ccf-4f56-911c-2351f62175e8",
@@ -1275,6 +1277,9 @@
     "b65669e0-dd15-4068-b773-1ed01b7e3d67",
     "c939718a-2633-4d7c-a7ad-d4967fe72031",
     "cd5b49ab-51ce-45f1-9d39-18e824d460a2",
+    "d28288e4-2dc3-4a4d-bbcf-f7c36091e20e",
+    "d45a362f-f351-4ecc-8da2-f89bb9ecf450",
+    "d66c32d7-49f9-4a6f-8e54-bedf0d6de9bf",
     "da168220-2e8a-4b3e-b9e2-c243b85f97fa"
    ],
    "summary": {
@@ -1410,6 +1415,31 @@
    },
    "vs_us": {
     "matches": {
+     "07700e70-2c35-42de-9ce9-bbfcc4638d0a": {
+      "completed_at": "2026-11-28T00:18:57.806Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "heimaey",
+       "lofoten",
+       "dovre"
+      ],
+      "our_version": 30,
+      "score_opp": 3,
+      "score_us": 4,
+      "we_won": true
+     },
+     "18f49c25-0a01-4953-8c0b-c83279722ebf": {
+      "completed_at": "2026-11-26T12:38:42.048Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "hallands",
+       "samso"
+      ],
+      "our_version": 20,
+      "score_opp": 2,
+      "score_us": 5,
+      "we_won": true
+     },
      "194b6e40-6931-4568-abe9-4b8a63d519e6": {
       "completed_at": "2026-11-20T12:59:31.893Z",
       "kind": "ladder",
@@ -1514,6 +1544,38 @@
       "score_us": 7,
       "we_won": true
      },
+     "d28288e4-2dc3-4a4d-bbcf-f7c36091e20e": {
+      "completed_at": "2026-11-29T00:20:05.539Z",
+      "kind": "ladder",
+      "maps_we_lost": [],
+      "our_version": 30,
+      "score_opp": 0,
+      "score_us": 7,
+      "we_won": true
+     },
+     "d45a362f-f351-4ecc-8da2-f89bb9ecf450": {
+      "completed_at": "2026-11-27T20:19:02.461Z",
+      "kind": "ladder",
+      "maps_we_lost": [],
+      "our_version": 30,
+      "score_opp": 0,
+      "score_us": 7,
+      "we_won": true
+     },
+     "d66c32d7-49f9-4a6f-8e54-bedf0d6de9bf": {
+      "completed_at": "2026-11-27T06:59:57.750Z",
+      "kind": "ladder",
+      "maps_we_lost": [
+       "lofoten",
+       "aland",
+       "dovre",
+       "hallands"
+      ],
+      "our_version": 20,
+      "score_opp": 4,
+      "score_us": 3,
+      "we_won": false
+     },
      "da168220-2e8a-4b3e-b9e2-c243b85f97fa": {
       "completed_at": "2026-11-21T02:18:38.353Z",
       "kind": "ladder",
@@ -1524,9 +1586,9 @@
       "we_won": true
      }
     },
-    "n_matches": 9,
-    "we_lost": 4,
-    "we_won": 5
+    "n_matches": 14,
+    "we_lost": 5,
+    "we_won": 9
    }
   }
  }

@@ -1,0 +1,56 @@
+$ python3 -I experiments/2026-11-29-econ-theory/measure.py
+source ../2026-11-29-top7-study/sides.jsonl, sides 594 (oresund out)
+
+A. per victim team: g (Ti / conn-harvester-round), h (cuts / conn-harvester-round), 1/h, recovery, chains, stock
+team              n      g        h     1/h  drops    rec%  recMd  belts  maxln   bk50  bk100  bk200   spend
+Clankers        126   2.39   0.0026     388    492     70%     40    6.5     21 157.00  59.00 290.50 1534.00
+Erebus           63   2.42   0.0031     324     87     37%     50    5.6   8.00     81     83     81    1443
+Fable Maximus   124   2.44   0.0039     253    319     50%     50    6.2  14.50  81.50  45.50  59.00 1371.50
+Merch Trader     98   2.32   0.0044     229    369     57%     40    7.1     18  70.00  56.50  75.00 1520.00
+O(1)             45   2.47   0.0046     217     79     52%     65    7.5   8.50     34     41     44     972
+Pantheon         65   2.50   0.0033     307    139     57%     50    7.9  15.00     65     66     97    1172
+TF               32   2.58   0.0051     197     67     40%     70    7.0      9  43.00  40.50  43.00 1072.50
+us               41   2.30   0.0053     189     62     21%     30    9.5  21.50    118     48     48    1020
+
+B. hazard on the victim by attacker (h per conn-harvester-round; drops / harvester-rounds)
+victim   attacker          n        h     1/h   hrounds
+top      Clankers        118   0.0067     150     60780
+top      Erebus           57   0.0031     321     39760
+top      Fable Maximus   109   0.0028     359    131260
+top      Merch Trader     92   0.0027     370     86100
+top      O(1)             39   0.0036     276     24330
+top      Pantheon         65   0.0048     209     42470
+top      TF               32   0.0017     595     33340
+top      us               41   0.0019     519     39430
+us       Clankers          8   0.0137      73      1170
+us       Erebus            6   0.0094     107       640
+us       Fable Maximus    15   0.0030     336      6710
+us       Merch Trader      6   0.0028     356      2490
+us       O(1)              6   0.0183      55       710
+
+C. our stock and ammo (us rows): quantiles p25/p50/p75
+  ti_bank r50   68 / 118 / 265   (n=41)
+  ti_bank r100  29 / 48 / 136   (n=41)
+  ti_bank r200  22 / 48 / 90   (n=41)
+  ti_bank r400  23 / 46 / 121   (n=41)
+  volt_coll_end 0 / 170 / 570
+  ammo_max      0 / 340 / 900
+  gun+sentinel shots p50 34, ammo fired p25/p50/p75 0 / 156 / 328
+  ammo fired / ammo made (2 x Voltium) p25/p50/p75 0.16 / 0.32 / 0.59 (games with Voltium 27)
+  first Voltium harvester r p50 15; first Ti harvester r p50 14
+  Clankers       Voltium p50   0.0  ammo fired p50   0.0  won-by-core 0/126  lost-by-core 14/126
+  Erebus         Voltium p50     0  ammo fired p50     0  won-by-core 13/63  lost-by-core 27/63
+  Fable Maximus  Voltium p50   0.0  ammo fired p50   0.0  won-by-core 32/124  lost-by-core 21/124
+  Merch Trader   Voltium p50 275.0  ammo fired p50  25.0  won-by-core 34/98  lost-by-core 18/98
+  O(1)           Voltium p50   250  ammo fired p50    72  won-by-core 12/45  lost-by-core 17/45
+  Pantheon       Voltium p50   290  ammo fired p50   390  won-by-core 33/65  lost-by-core 15/65
+  TF             Voltium p50 180.0  ammo fired p50 195.0  won-by-core 8/32  lost-by-core 14/32
+  us             Voltium p50   170  ammo fired p50   156  won-by-core 8/41  lost-by-core 14/41
+
+D. final collected Ti difference in titanium_collected games (paired by gid)
+  games 157, |diff| p10 1730 p25 5220 p50 9940; share |diff| < 500: 0.05, < 1000: 0.08
+  dP(win)/dTi near a tie (w=250): 3.82e-05 per Ti  ->  1 game-loss = 26167 Ti
+  dP(win)/dTi near a tie (w=500): 5.10e-05 per Ti  ->  1 game-loss = 19625 Ti
+  dP(win)/dTi near a tie (w=1000): 3.82e-05 per Ti  ->  1 game-loss = 26167 Ti
+  core_destroyed games 140 of 297 paired
+EXIT 0

@@ -1,0 +1,119 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_4",
+ "team": "Torsko",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 2039219465,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "B",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 9083,
+   "p50": 115,
+   "p99": 567,
+   "max": 1040,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 765,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 765,
+    "raid start": 766,
+    "raid target": 767,
+    "raid spike": 829
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": 96,
+   "first": {
+    "pass enter": 88,
+    "pass skip": 92,
+    "pass spike": 96,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 476
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 96,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 88,
+    "pass skip": 92,
+    "pass spike": 96,
+    "raid waitsum": 99,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 476
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_95",
+  "react_from": 95,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 88,
+   "pass skip": 92,
+   "pass spike": 96,
+   "raid waitsum": 99,
+   "pass none": 150
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   483,
+   483
+  ],
+  "cpu": {
+   "turns": 7256,
+   "p50": 15,
+   "p99": 541,
+   "max": 932,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

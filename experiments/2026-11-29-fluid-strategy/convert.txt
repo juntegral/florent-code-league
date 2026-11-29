@@ -1,0 +1,20 @@
+T(att)          hits   kills     conv  hit->kill   conv|win
+Clankers           0       0       0%       None        0/0
+Pantheon          48      33      69%         66      18/23
+Merch Trader      44      34      77%       35.0      23/23
+Fable Maximus     40      32      80%       49.0      20/22
+TF                15       8      53%       99.0        4/4
+O(1)              19      12      63%      134.5        5/9
+Erebus            17      13      76%         96      12/14
+us                 9       8      89%       17.0        5/5
+conv = kills / games where T hit O's core; hit->kill = median rounds from T's first hit to the end (kills only);
+conv|win = kills / hits that started while O was in the window (Ti < 70, no O guard r2<=64).
+
+vs Clankers (T = other teams): T's results
+   Pantheon       n= 13 won   8 (kill   4)
+   Merch Trader   n= 32 won   9 (kill   4)
+   Fable Maximus  n= 53 won  10 (kill   2)
+   TF             n=  8 won   4 (kill   3)
+   O(1)           n=  9 won   4 (kill   1)
+   Erebus         n=  9 won   1 (kill   0)
+   us             n= 10 won   3 (kill   0)

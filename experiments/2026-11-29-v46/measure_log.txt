@@ -1,0 +1,187 @@
+# python3 -I experiments/2026-11-29-v46/measure.py $S/c_v44log   (v44log vs cutt, 24 games)
+cutt   vs v44log dovre     A c50=2 c100=2 c200=0 c300=0 drops=3 rec=0 bo=220 won=True rounds=596
+v44log vs cutt   dovre     B c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=False rounds=596
+cutt   vs v44log dovre     A c50=2 c100=2 c200=0 c300=0 drops=3 rec=0 bo=220 won=False rounds=999
+v44log vs cutt   dovre     B c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=True rounds=999
+cutt   vs v44log fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=184
+v44log vs cutt   fano      B c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=110 won=False rounds=184
+cutt   vs v44log fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=167
+v44log vs cutt   fano      B c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=90 won=False rounds=167
+cutt   vs v44log hallands  A c50=2 c100=1 c200=2 c300=0 drops=3 rec=1 bo=70 won=False rounds=279
+v44log vs cutt   hallands  B c50=1 c100=2 c200=6 c300=0 drops=0 rec=0 bo=0 won=True rounds=279
+cutt   vs v44log hallands  A c50=2 c100=1 c200=2 c300=0 drops=3 rec=1 bo=80 won=False rounds=282
+v44log vs cutt   hallands  B c50=1 c100=2 c200=6 c300=0 drops=0 rec=0 bo=0 won=True rounds=282
+cutt   vs v44log heimaey   A c50=1 c100=2 c200=0 c300=0 drops=0 rec=0 bo=0 won=False rounds=175
+v44log vs cutt   heimaey   B c50=2 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=175
+cutt   vs v44log heimaey   A c50=1 c100=2 c200=0 c300=0 drops=2 rec=0 bo=60 won=False rounds=216
+v44log vs cutt   heimaey   B c50=2 c100=4 c200=5 c300=0 drops=0 rec=0 bo=0 won=True rounds=216
+cutt   vs v44log senja     A c50=4 c100=2 c200=2 c300=2 drops=3 rec=2 bo=60 won=False rounds=415
+v44log vs cutt   senja     B c50=4 c100=4 c200=7 c300=5 drops=2 rec=0 bo=0 won=True rounds=415
+cutt   vs v44log senja     A c50=4 c100=2 c200=2 c300=2 drops=3 rec=1 bo=60 won=True rounds=335
+v44log vs cutt   senja     B c50=4 c100=4 c200=7 c300=8 drops=0 rec=0 bo=0 won=False rounds=335
+cutt   vs v44log tjorn     A c50=0 c100=0 c200=3 c300=0 drops=1 rec=0 bo=90 won=False rounds=264
+v44log vs cutt   tjorn     B c50=1 c100=3 c200=2 c300=0 drops=1 rec=0 bo=0 won=True rounds=264
+cutt   vs v44log tjorn     A c50=0 c100=1 c200=0 c300=0 drops=1 rec=0 bo=210 won=False rounds=843
+v44log vs cutt   tjorn     B c50=1 c100=1 c200=1 c300=1 drops=2 rec=0 bo=0 won=True rounds=843
+v44log vs cutt   dovre     A c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+cutt   vs v44log dovre     B c50=2 c100=2 c200=1 c300=1 drops=2 rec=1 bo=0 won=True rounds=999
+v44log vs cutt   dovre     A c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+cutt   vs v44log dovre     B c50=2 c100=2 c200=1 c300=1 drops=2 rec=1 bo=0 won=True rounds=999
+v44log vs cutt   fano      A c50=3 c100=2 c200=3 c300=3 drops=2 rec=1 bo=0 won=True rounds=478
+cutt   vs v44log fano      B c50=3 c100=1 c200=0 c300=0 drops=5 rec=2 bo=230 won=False rounds=478
+v44log vs cutt   fano      A c50=3 c100=2 c200=3 c300=3 drops=1 rec=1 bo=0 won=True rounds=422
+cutt   vs v44log fano      B c50=3 c100=1 c200=0 c300=0 drops=4 rec=1 bo=230 won=False rounds=422
+v44log vs cutt   hallands  A c50=2 c100=0 c200=1 c300=0 drops=3 rec=1 bo=130 won=False rounds=343
+cutt   vs v44log hallands  B c50=3 c100=1 c200=5 c300=6 drops=2 rec=2 bo=0 won=True rounds=343
+v44log vs cutt   hallands  A c50=2 c100=0 c200=2 c300=0 drops=2 rec=1 bo=160 won=False rounds=373
+cutt   vs v44log hallands  B c50=3 c100=1 c200=5 c300=5 drops=2 rec=2 bo=0 won=True rounds=373
+v44log vs cutt   heimaey   A c50=1 c100=1 c200=3 c300=3 drops=0 rec=0 bo=0 won=True rounds=361
+cutt   vs v44log heimaey   B c50=2 c100=0 c200=0 c300=0 drops=3 rec=1 bo=170 won=False rounds=361
+v44log vs cutt   heimaey   A c50=1 c100=1 c200=3 c300=3 drops=0 rec=0 bo=0 won=True rounds=329
+cutt   vs v44log heimaey   B c50=2 c100=0 c200=0 c300=0 drops=3 rec=1 bo=130 won=False rounds=329
+v44log vs cutt   senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=True rounds=163
+cutt   vs v44log senja     B c50=4 c100=6 c200=0 c300=0 drops=3 rec=0 bo=10 won=False rounds=163
+v44log vs cutt   senja     A c50=4 c100=1 c200=0 c300=0 drops=3 rec=0 bo=290 won=True rounds=734
+cutt   vs v44log senja     B c50=4 c100=2 c200=0 c300=0 drops=3 rec=0 bo=260 won=False rounds=734
+v44log vs cutt   tjorn     A c50=0 c100=4 c200=5 c300=0 drops=0 rec=0 bo=10 won=True rounds=259
+cutt   vs v44log tjorn     B c50=1 c100=1 c200=0 c300=0 drops=2 rec=0 bo=60 won=False rounds=259
+v44log vs cutt   tjorn     A c50=0 c100=4 c200=5 c300=0 drops=0 rec=0 bo=10 won=True rounds=237
+cutt   vs v44log tjorn     B c50=1 c100=1 c200=1 c300=0 drops=2 rec=0 bo=30 won=False rounds=237
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+cutt/v44log     24   1.62   1.00   0.71      29%    62%     8
+v44log/cutt     24   2.04   2.71   1.33      17%    21%    16
+
+# python3 -I experiments/2026-11-29-v46/measure.py $S/c_v46log   (v46log vs cutt, 24 games, final code)
+cutt   vs v46log dovre     A c50=2 c100=2 c200=0 c300=0 drops=3 rec=0 bo=160 won=True rounds=340
+v46log vs cutt   dovre     B c50=2 c100=2 c200=3 c300=3 drops=1 rec=0 bo=10 won=False rounds=340
+cutt   vs v46log dovre     A c50=2 c100=2 c200=0 c300=0 drops=3 rec=0 bo=150 won=True rounds=330
+v46log vs cutt   dovre     B c50=2 c100=2 c200=2 c300=2 drops=1 rec=0 bo=10 won=False rounds=330
+cutt   vs v46log fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=182
+v46log vs cutt   fano      B c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=110 won=False rounds=182
+cutt   vs v46log fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=183
+v46log vs cutt   fano      B c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=110 won=False rounds=183
+cutt   vs v46log hallands  A c50=2 c100=1 c200=2 c300=0 drops=3 rec=1 bo=80 won=False rounds=280
+v46log vs cutt   hallands  B c50=1 c100=2 c200=6 c300=0 drops=0 rec=0 bo=0 won=True rounds=280
+cutt   vs v46log hallands  A c50=2 c100=1 c200=2 c300=0 drops=3 rec=1 bo=80 won=False rounds=285
+v46log vs cutt   hallands  B c50=1 c100=2 c200=6 c300=0 drops=0 rec=0 bo=0 won=True rounds=285
+cutt   vs v46log heimaey   A c50=1 c100=2 c200=0 c300=0 drops=1 rec=0 bo=10 won=False rounds=188
+v46log vs cutt   heimaey   B c50=2 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=188
+cutt   vs v46log heimaey   A c50=1 c100=2 c200=0 c300=0 drops=2 rec=0 bo=60 won=False rounds=216
+v46log vs cutt   heimaey   B c50=2 c100=4 c200=5 c300=0 drops=0 rec=0 bo=0 won=True rounds=216
+cutt   vs v46log senja     A c50=4 c100=2 c200=2 c300=0 drops=3 rec=1 bo=80 won=False rounds=254
+v46log vs cutt   senja     B c50=4 c100=4 c200=8 c300=0 drops=0 rec=0 bo=0 won=True rounds=254
+cutt   vs v46log senja     A c50=4 c100=2 c200=0 c300=0 drops=3 rec=0 bo=130 won=False rounds=234
+v46log vs cutt   senja     B c50=4 c100=4 c200=8 c300=0 drops=0 rec=0 bo=0 won=True rounds=234
+cutt   vs v46log tjorn     A c50=0 c100=0 c200=3 c300=0 drops=1 rec=0 bo=90 won=False rounds=249
+v46log vs cutt   tjorn     B c50=1 c100=3 c200=3 c300=0 drops=1 rec=0 bo=0 won=True rounds=249
+cutt   vs v46log tjorn     A c50=0 c100=1 c200=0 c300=0 drops=1 rec=0 bo=110 won=False rounds=470
+v46log vs cutt   tjorn     B c50=1 c100=1 c200=1 c300=1 drops=2 rec=1 bo=0 won=True rounds=470
+v46log vs cutt   dovre     A c50=2 c100=2 c200=3 c300=2 drops=1 rec=0 bo=0 won=True rounds=346
+cutt   vs v46log dovre     B c50=2 c100=2 c200=1 c300=1 drops=2 rec=1 bo=0 won=False rounds=346
+v46log vs cutt   dovre     A c50=2 c100=2 c200=3 c300=2 drops=1 rec=0 bo=0 won=True rounds=346
+cutt   vs v46log dovre     B c50=2 c100=2 c200=1 c300=1 drops=2 rec=1 bo=0 won=False rounds=346
+v46log vs cutt   fano      A c50=3 c100=2 c200=3 c300=3 drops=1 rec=1 bo=0 won=True rounds=431
+cutt   vs v46log fano      B c50=3 c100=1 c200=0 c300=1 drops=6 rec=3 bo=100 won=False rounds=431
+v46log vs cutt   fano      A c50=3 c100=2 c200=3 c300=3 drops=1 rec=1 bo=0 won=True rounds=575
+cutt   vs v46log fano      B c50=3 c100=1 c200=0 c300=0 drops=4 rec=1 bo=230 won=False rounds=575
+v46log vs cutt   hallands  A c50=2 c100=0 c200=1 c300=0 drops=3 rec=1 bo=90 won=False rounds=309
+cutt   vs v46log hallands  B c50=3 c100=1 c200=5 c300=6 drops=2 rec=2 bo=0 won=True rounds=309
+v46log vs cutt   hallands  A c50=2 c100=0 c200=2 c300=1 drops=5 rec=2 bo=90 won=False rounds=430
+cutt   vs v46log hallands  B c50=3 c100=1 c200=5 c300=4 drops=3 rec=3 bo=0 won=True rounds=430
+v46log vs cutt   heimaey   A c50=1 c100=1 c200=3 c300=0 drops=0 rec=0 bo=0 won=True rounds=283
+cutt   vs v46log heimaey   B c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=190 won=False rounds=283
+v46log vs cutt   heimaey   A c50=1 c100=1 c200=3 c300=3 drops=0 rec=0 bo=0 won=True rounds=319
+cutt   vs v46log heimaey   B c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=220 won=False rounds=319
+v46log vs cutt   senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=True rounds=163
+cutt   vs v46log senja     B c50=4 c100=6 c200=0 c300=0 drops=3 rec=0 bo=10 won=False rounds=163
+v46log vs cutt   senja     A c50=4 c100=1 c200=0 c300=0 drops=3 rec=1 bo=280 won=True rounds=553
+cutt   vs v46log senja     B c50=4 c100=2 c200=0 c300=0 drops=3 rec=0 bo=260 won=False rounds=553
+v46log vs cutt   tjorn     A c50=0 c100=4 c200=5 c300=1 drops=2 rec=1 bo=70 won=True rounds=999
+cutt   vs v46log tjorn     B c50=1 c100=1 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v46log vs cutt   tjorn     A c50=0 c100=4 c200=5 c300=0 drops=0 rec=0 bo=10 won=True rounds=237
+cutt   vs v46log tjorn     B c50=1 c100=1 c200=1 c300=0 drops=2 rec=0 bo=30 won=False rounds=237
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+cutt/v46log     24   1.62   0.96   0.58      25%    58%     6
+v46log/cutt     24   2.04   3.04   0.88      30%    25%    18
+
+# python3 -I experiments/2026-11-29-v46/measure.py $S/g   (safety set, upload copy v46)
+cutt   vs v46    fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=182
+v46    vs cutt   fano      B c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=110 won=False rounds=182
+cutt   vs v46    heimaey   A c50=1 c100=2 c200=0 c300=0 drops=1 rec=0 bo=10 won=False rounds=188
+v46    vs cutt   heimaey   B c50=2 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=188
+rusht  vs v46    fano      A c50=1 c100=1 c200=1 c300=0 drops=2 rec=1 bo=70 won=False rounds=266
+v46    vs rusht  fano      B c50=3 c100=3 c200=3 c300=0 drops=1 rec=1 bo=0 won=True rounds=266
+rusht  vs v46    heimaey   A c50=1 c100=3 c200=6 c300=9 drops=0 rec=0 bo=0 won=True rounds=550
+v46    vs rusht  heimaey   B c50=0 c100=1 c200=0 c300=0 drops=2 rec=1 bo=280 won=False rounds=550
+v44    vs v46    dovre     A c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=True rounds=999
+v46    vs v44    dovre     B c50=2 c100=2 c200=1 c300=1 drops=1 rec=1 bo=0 won=False rounds=999
+v44    vs v46    fano      A c50=2 c100=1 c200=1 c300=0 drops=2 rec=0 bo=0 won=False rounds=253
+v46    vs v44    fano      B c50=2 c100=2 c200=2 c300=0 drops=1 rec=1 bo=0 won=True rounds=253
+v44    vs v46    hallands  A c50=2 c100=0 c200=0 c300=0 drops=3 rec=1 bo=150 won=False rounds=999
+v46    vs v44    hallands  B c50=1 c100=0 c200=1 c300=2 drops=1 rec=1 bo=130 won=True rounds=999
+v44    vs v46    heimaey   A c50=1 c100=1 c200=2 c300=5 drops=1 rec=0 bo=0 won=False rounds=574
+v46    vs v44    heimaey   B c50=0 c100=1 c200=6 c300=5 drops=4 rec=2 bo=10 won=True rounds=574
+v44    vs v46    senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=False rounds=163
+v46    vs v44    senja     B c50=4 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=163
+v44    vs v46    tjorn     A c50=0 c100=2 c200=0 c300=0 drops=3 rec=0 bo=160 won=False rounds=347
+v46    vs v44    tjorn     B c50=1 c100=2 c200=4 c300=5 drops=2 rec=2 bo=0 won=True rounds=347
+v46    vs cutt   fano      A c50=3 c100=2 c200=3 c300=3 drops=1 rec=1 bo=0 won=True rounds=431
+cutt   vs v46    fano      B c50=3 c100=1 c200=0 c300=1 drops=6 rec=3 bo=100 won=False rounds=431
+v46    vs cutt   heimaey   A c50=1 c100=1 c200=3 c300=0 drops=0 rec=0 bo=0 won=True rounds=283
+cutt   vs v46    heimaey   B c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=190 won=False rounds=283
+v46    vs rusht  fano      A c50=3 c100=3 c200=3 c300=3 drops=1 rec=1 bo=0 won=True rounds=469
+rusht  vs v46    fano      B c50=3 c100=2 c200=1 c300=1 drops=5 rec=2 bo=100 won=False rounds=469
+v46    vs rusht  heimaey   A c50=1 c100=1 c200=1 c300=1 drops=0 rec=0 bo=0 won=True rounds=761
+rusht  vs v46    heimaey   B c50=0 c100=0 c200=0 c300=0 drops=1 rec=0 bo=360 won=False rounds=761
+v46    vs v44    dovre     A c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=True rounds=999
+v44    vs v46    dovre     B c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v46    vs v44    fano      A c50=2 c100=1 c200=1 c300=0 drops=2 rec=0 bo=0 won=False rounds=268
+v44    vs v46    fano      B c50=2 c100=2 c200=2 c300=0 drops=1 rec=1 bo=0 won=True rounds=268
+v46    vs v44    hallands  A c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=340 won=False rounds=999
+v44    vs v46    hallands  B c50=1 c100=0 c200=1 c300=2 drops=1 rec=1 bo=130 won=True rounds=999
+v46    vs v44    heimaey   A c50=1 c100=1 c200=2 c300=0 drops=0 rec=0 bo=0 won=False rounds=297
+v44    vs v46    heimaey   B c50=0 c100=1 c200=6 c300=0 drops=2 rec=1 bo=10 won=True rounds=297
+v46    vs v44    senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=False rounds=163
+v44    vs v46    senja     B c50=4 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=163
+v46    vs v44    tjorn     A c50=0 c100=2 c200=0 c300=0 drops=3 rec=1 bo=190 won=False rounds=598
+v44    vs v46    tjorn     B c50=1 c100=2 c200=4 c300=4 drops=2 rec=1 bo=0 won=True rounds=598
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+cutt/v46         4   1.50   0.00   0.25      33%    50%     1
+rusht/v46        4   1.50   2.00   2.50      38%    75%     1
+v44/v46         12   1.58   1.58   1.17      29%    25%     6
+v46/cutt         4   1.75   1.50   0.75      33%    25%     3
+v46/rusht        4   2.00   1.75   1.00      75%    25%     3
+v46/v44         12   1.58   1.58   1.25      47%    25%     6
+
+# python3 -I experiments/2026-11-29-v46/measure.py $S/b2   (reference v44log vs v44, 12 games)
+v44    vs v44log dovre     A c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=True rounds=999
+v44log vs v44    dovre     B c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v44    vs v44log fano      A c50=2 c100=1 c200=1 c300=0 drops=2 rec=0 bo=0 won=False rounds=264
+v44log vs v44    fano      B c50=2 c100=2 c200=2 c300=0 drops=1 rec=1 bo=0 won=True rounds=264
+v44    vs v44log hallands  A c50=2 c100=0 c200=0 c300=0 drops=3 rec=1 bo=150 won=False rounds=999
+v44log vs v44    hallands  B c50=1 c100=0 c200=1 c300=2 drops=1 rec=1 bo=130 won=True rounds=999
+v44    vs v44log heimaey   A c50=1 c100=1 c200=2 c300=5 drops=0 rec=0 bo=0 won=False rounds=313
+v44log vs v44    heimaey   B c50=0 c100=1 c200=6 c300=3 drops=5 rec=2 bo=10 won=True rounds=313
+v44    vs v44log senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=False rounds=163
+v44log vs v44    senja     B c50=4 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=163
+v44    vs v44log tjorn     A c50=0 c100=2 c200=0 c300=0 drops=3 rec=0 bo=220 won=False rounds=999
+v44log vs v44    tjorn     B c50=1 c100=2 c200=4 c300=4 drops=2 rec=1 bo=0 won=True rounds=999
+v44log vs v44    dovre     A c50=2 c100=2 c200=2 c300=2 drops=0 rec=0 bo=0 won=True rounds=999
+v44    vs v44log dovre     B c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v44log vs v44    fano      A c50=2 c100=1 c200=1 c300=0 drops=2 rec=0 bo=0 won=False rounds=264
+v44    vs v44log fano      B c50=2 c100=2 c200=2 c300=0 drops=1 rec=1 bo=0 won=True rounds=264
+v44log vs v44    hallands  A c50=2 c100=0 c200=0 c300=0 drops=3 rec=1 bo=150 won=False rounds=999
+v44    vs v44log hallands  B c50=1 c100=0 c200=1 c300=2 drops=1 rec=1 bo=130 won=True rounds=999
+v44log vs v44    heimaey   A c50=1 c100=1 c200=2 c300=5 drops=0 rec=0 bo=0 won=False rounds=313
+v44    vs v44log heimaey   B c50=0 c100=1 c200=6 c300=3 drops=5 rec=2 bo=10 won=True rounds=313
+v44log vs v44    senja     A c50=4 c100=2 c200=0 c300=0 drops=1 rec=0 bo=0 won=False rounds=163
+v44    vs v44log senja     B c50=4 c100=4 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=163
+v44log vs v44    tjorn     A c50=0 c100=2 c200=0 c300=0 drops=3 rec=0 bo=220 won=False rounds=999
+v44    vs v44log tjorn     B c50=1 c100=2 c200=4 c300=4 drops=2 rec=1 bo=0 won=True rounds=999
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+v44/v44log      12   1.58   1.58   1.42      32%    25%     6
+v44log/v44      12   1.58   1.58   1.42      32%    25%     6

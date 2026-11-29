@@ -1,0 +1,236 @@
+# v47 build results (2026-11-29). Games: experiments/2026-11-29-v47/run3.sh OUT BUILD 'A B map seed' ... (fcode 2.6.0, --tle 10, <= 3 at a time);
+# BUILD = python3 -I experiments/2026-11-29-v37/mkup.py OUT --src bots/v15 (+ test copies whose main.py sets one override, named below).
+# measure: python3 -I experiments/2026-11-29-v47/measure.py REPLAY... ; summary: python3 -I experiments/2026-11-29-v47/summary.py TEST MEASURE
+# EXIT lines: every arm below had EXIT 0 for all games; stderr Traceback/Error/timeout lines 0 in the final safety set (fin2).
+
+## fin2 [v47] final V47 (upload entry), safety set seed 1: vs V44 6 maps x 2 seats + vs RUSHT/CUTT fano, heimaey
+# EXIT count:      20 0
+cutt-v47-fano-s1.replay | win=A r=185 core_dest | A: siege200=4 c3by200=5 c3n=5 alive=1/1/1 conn150=3 conn200=3 ti200=1140 tiEnd=1140 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=190 tiEnd=190
+cutt-v47-heimaey-s1.replay | win=B r=149 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=400 tiEnd=400 | B: siege200=7 c3by200=7 c3n=7 alive=3/3/3 conn150=1 conn200=1 ti200=330 tiEnd=330
+rusht-v47-fano-s1.replay | win=B r=455 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=2 ti200=1040 tiEnd=1170 | B: siege200=3 c3by200=5 c3n=10 alive=1/2/4 conn150=2 conn200=2 ti200=1070 tiEnd=2340
+rusht-v47-heimaey-s1.replay | win=A r=433 core_dest | A: siege200=4 c3by200=2 c3n=4 alive=0/0/0 conn150=1 conn200=3 ti200=520 tiEnd=2240 | B: siege200=5 c3by200=5 c3n=6 alive=0/2/2 conn150=0 conn200=0 ti200=220 tiEnd=220
+v44-v47-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/0 conn150=0 conn200=1 ti200=660 tiEnd=4850 | B: siege200=5 c3by200=5 c3n=7 alive=2/0/0 conn150=1 conn200=1 ti200=830 tiEnd=4140
+v44-v47-fano-s1.replay | win=A r=542 core_dest | A: siege200=3 c3by200=0 c3n=3 alive=0/0/0 conn150=2 conn200=2 ti200=930 tiEnd=2630 | B: siege200=5 c3by200=5 c3n=15 alive=1/1/1 conn150=1 conn200=1 ti200=830 tiEnd=1170
+v44-v47-hallands-s1.replay | win=A r=597 core_dest | A: siege200=2 c3by200=0 c3n=3 alive=0/0/0 conn150=0 conn200=0 ti200=40 tiEnd=1680 | B: siege200=6 c3by200=6 c3n=11 alive=2/1/0 conn150=0 conn200=0 ti200=70 tiEnd=70
+v44-v47-heimaey-s1.replay | win=A r=302 core_dest | A: siege200=5 c3by200=2 c3n=3 alive=2/1/2 conn150=2 conn200=3 ti200=640 tiEnd=1400 | B: siege200=5 c3by200=5 c3n=7 alive=0/1/2 conn150=0 conn200=0 ti200=130 tiEnd=130
+v44-v47-senja-s1.replay | win=B r=1000 titanium_ | A: siege200=0 c3by200=0 c3n=4 alive=0/0/2 conn150=4 conn200=4 ti200=1780 tiEnd=10070 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1650 tiEnd=11150
+v44-v47-tjorn-s1.replay | win=B r=243 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=8 c3by200=6 c3n=6 alive=2/1/1 conn150=5 conn200=5 ti200=980 tiEnd=1510
+v47-cutt-fano-s1.replay | win=B r=601 core_dest | A: siege200=2 c3by200=4 c3n=4 alive=1/0/0 conn150=1 conn200=0 ti200=600 tiEnd=600 | B: siege200=6 c3by200=4 c3n=4 alive=1/0/0 conn150=2 conn200=3 ti200=1090 tiEnd=4080
+v47-cutt-heimaey-s1.replay | win=A r=279 core_dest | A: siege200=7 c3by200=7 c3n=8 alive=2/1/2 conn150=2 conn200=1 ti200=600 tiEnd=790 | B: siege200=2 c3by200=2 c3n=3 alive=0/0/1 conn150=3 conn200=4 ti200=900 tiEnd=1720
+v47-rusht-fano-s1.replay | win=B r=590 core_dest | A: siege200=4 c3by200=6 c3n=10 alive=0/1/0 conn150=2 conn200=1 ti200=1080 tiEnd=2000 | B: siege200=4 c3by200=3 c3n=3 alive=0/1/0 conn150=2 conn200=2 ti200=1070 tiEnd=3780
+v47-rusht-heimaey-s1.replay | win=A r=509 core_dest | A: siege200=6 c3by200=6 c3n=10 alive=2/1/2 conn150=1 conn200=1 ti200=460 tiEnd=2990 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=0 conn200=0 ti200=50 tiEnd=50
+v47-v44-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=6 c3by200=6 c3n=6 alive=1/1/1 conn150=2 conn200=2 ti200=980 tiEnd=5340 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=0 conn200=0 ti200=530 tiEnd=2520
+v47-v44-fano-s1.replay | win=B r=316 core_dest | A: siege200=3 c3by200=2 c3n=5 alive=0/1/2 conn150=1 conn200=1 ti200=640 tiEnd=910 | B: siege200=6 c3by200=4 c3n=4 alive=2/0/0 conn150=2 conn200=2 ti200=1000 tiEnd=1680
+v47-v44-hallands-s1.replay | win=B r=355 core_dest | A: siege200=4 c3by200=4 c3n=4 alive=1/1/0 conn150=1 conn200=2 ti200=390 tiEnd=600 | B: siege200=5 c3by200=1 c3n=3 alive=0/0/1 conn150=3 conn200=3 ti200=880 tiEnd=2050
+v47-v44-heimaey-s1.replay | win=B r=912 core_dest | A: siege200=6 c3by200=6 c3n=11 alive=2/2/1 conn150=1 conn200=2 ti200=520 tiEnd=700 | B: siege200=5 c3by200=2 c3n=6 alive=0/0/1 conn150=4 conn200=4 ti200=1020 tiEnd=9380
+v47-v44-senja-s1.replay | win=A r=155 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=980 | B: siege200=4 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=940 tiEnd=940
+v47-v44-tjorn-s1.replay | win=A r=399 core_dest | A: siege200=6 c3by200=6 c3n=10 alive=1/1/2 conn150=1 conn200=4 ti200=320 tiEnd=2490 | B: siege200=5 c3by200=4 c3n=4 alive=0/0/0 conn150=0 conn200=0 ti200=290 tiEnd=290
+### summary
+games 12  wins 5 (A 3/6, B 2/6)
+  c3by200   test      4.5   enemy      1.4
+  siege200  test      4.8   enemy      3.5
+  c3n       test      7.1   enemy      2.8
+  conn150   test      1.6   enemy      1.6
+  conn200   test      2.0   enemy      1.6
+  ti200     test    693.3   enemy    725.8
+  tiEnd     test   2432.5   enemy   3124.2
+  games with test c3by200 >= 5: 8/12
+
+## g [v47g] final V47 settings (V47G test copy = siege.keep hv 0, identical to final V47), seed 2 vs V44 + rusht/cutt fano
+# EXIT count:      15 0
+rusht-v47g-fano-s1.replay | win=B r=455 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=2 ti200=1040 tiEnd=1170 | B: siege200=3 c3by200=5 c3n=10 alive=1/2/4 conn150=2 conn200=2 ti200=1070 tiEnd=2340
+v44-v47g-dovre-s2.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/0 conn150=0 conn200=1 ti200=660 tiEnd=4990 | B: siege200=5 c3by200=5 c3n=6 alive=2/0/0 conn150=1 conn200=1 ti200=830 tiEnd=2920
+v44-v47g-fano-s2.replay | win=A r=552 core_dest | A: siege200=4 c3by200=1 c3n=6 alive=0/0/1 conn150=2 conn200=2 ti200=930 tiEnd=2680 | B: siege200=2 c3by200=3 c3n=5 alive=1/2/1 conn150=0 conn200=0 ti200=720 tiEnd=720
+v44-v47g-hallands-s2.replay | win=A r=1000 titanium_ | A: siege200=3 c3by200=1 c3n=1 alive=0/1/0 conn150=0 conn200=3 ti200=240 tiEnd=3810 | B: siege200=6 c3by200=6 c3n=10 alive=2/1/2 conn150=0 conn200=0 ti200=70 tiEnd=1770
+v44-v47g-heimaey-s2.replay | win=A r=513 core_dest | A: siege200=6 c3by200=2 c3n=4 alive=2/1/1 conn150=2 conn200=2 ti200=650 tiEnd=3230 | B: siege200=6 c3by200=6 c3n=10 alive=0/1/2 conn150=0 conn200=0 ti200=130 tiEnd=130
+v44-v47g-senja-s2.replay | win=B r=492 core_dest | A: siege200=0 c3by200=0 c3n=5 alive=0/0/2 conn150=4 conn200=4 ti200=1780 tiEnd=4630 | B: siege200=0 c3by200=0 c3n=2 alive=0/0/0 conn150=4 conn200=4 ti200=1650 tiEnd=4100
+v44-v47g-tjorn-s2.replay | win=B r=237 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=11 c3by200=7 c3n=7 alive=2/1/1 conn150=5 conn200=5 ti200=1010 tiEnd=1460
+v47g-cutt-fano-s1.replay | win=B r=601 core_dest | A: siege200=2 c3by200=4 c3n=4 alive=1/0/0 conn150=1 conn200=0 ti200=600 tiEnd=600 | B: siege200=6 c3by200=4 c3n=4 alive=1/0/0 conn150=2 conn200=3 ti200=1090 tiEnd=4080
+v47g-rusht-fano-s1.replay | win=B r=590 core_dest | A: siege200=4 c3by200=6 c3n=10 alive=0/1/0 conn150=2 conn200=1 ti200=1080 tiEnd=2000 | B: siege200=4 c3by200=3 c3n=3 alive=0/1/0 conn150=2 conn200=2 ti200=1070 tiEnd=3780
+v47g-v44-dovre-s2.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=5 c3n=6 alive=1/0/0 conn150=2 conn200=2 ti200=980 tiEnd=4800 | B: siege200=2 c3by200=1 c3n=3 alive=1/0/0 conn150=0 conn200=0 ti200=530 tiEnd=2370
+v47g-v44-fano-s2.replay | win=B r=272 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=730 tiEnd=890 | B: siege200=6 c3by200=5 c3n=5 alive=1/2/0 conn150=2 conn200=2 ti200=1000 tiEnd=1470
+v47g-v44-hallands-s2.replay | win=B r=355 core_dest | A: siege200=4 c3by200=4 c3n=4 alive=1/1/0 conn150=1 conn200=2 ti200=390 tiEnd=600 | B: siege200=5 c3by200=1 c3n=3 alive=0/0/1 conn150=3 conn200=3 ti200=880 tiEnd=2050
+v47g-v44-heimaey-s2.replay | win=B r=444 core_dest | A: siege200=5 c3by200=5 c3n=14 alive=2/1/1 conn150=1 conn200=3 ti200=550 tiEnd=2520 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=4 conn200=4 ti200=1160 tiEnd=4140
+v47g-v44-senja-s2.replay | win=A r=155 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=980 | B: siege200=4 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=940 tiEnd=940
+v47g-v44-tjorn-s2.replay | win=A r=1000 titanium_ | A: siege200=7 c3by200=7 c3n=12 alive=1/3/0 conn150=4 conn200=4 ti200=680 tiEnd=8700 | B: siege200=4 c3by200=3 c3n=4 alive=0/0/0 conn150=2 conn200=0 ti200=710 tiEnd=1020
+### summary
+games 12  wins 5 (A 3/6, B 2/6)
+  c3by200   test      4.3   enemy      1.6
+  siege200  test      4.7   enemy      3.6
+  c3n       test      6.7   enemy      3.0
+  conn150   test      1.8   enemy      1.8
+  conn200   test      2.0   enemy      1.8
+  ti200     test    726.7   enemy    790.0
+  tiEnd     test   2465.8   enemy   2610.8
+  games with test c3by200 >= 5: 7/12
+
+## fin [v47] V47H gate (spike + harvester below 2 alive), seed 1 safety set; v47log = same, seed 2
+# EXIT count:      32 0
+cutt-v47-fano-s1.replay | win=A r=185 core_dest | A: siege200=4 c3by200=5 c3n=5 alive=1/1/1 conn150=3 conn200=3 ti200=1140 tiEnd=1140 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=190 tiEnd=190
+cutt-v47-heimaey-s1.replay | win=B r=149 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=400 tiEnd=400 | B: siege200=7 c3by200=7 c3n=7 alive=3/3/3 conn150=1 conn200=1 ti200=330 tiEnd=330
+rusht-v47-fano-s1.replay | win=A r=424 core_dest | A: siege200=2 c3by200=1 c3n=3 alive=0/0/0 conn150=2 conn200=3 ti200=1230 tiEnd=2900 | B: siege200=2 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=1 ti200=1000 tiEnd=1020
+rusht-v47-heimaey-s1.replay | win=B r=878 core_dest | A: siege200=3 c3by200=1 c3n=3 alive=0/0/2 conn150=1 conn200=5 ti200=850 tiEnd=8690 | B: siege200=4 c3by200=4 c3n=6 alive=0/0/1 conn150=1 conn200=1 ti200=370 tiEnd=2660
+v44-v47-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/0 conn150=0 conn200=1 ti200=660 tiEnd=4850 | B: siege200=5 c3by200=5 c3n=7 alive=2/0/0 conn150=1 conn200=1 ti200=830 tiEnd=4140
+v44-v47-fano-s1.replay | win=A r=423 core_dest | A: siege200=5 c3by200=0 c3n=3 alive=0/0/0 conn150=3 conn200=3 ti200=1060 tiEnd=2710 | B: siege200=3 c3by200=2 c3n=2 alive=2/0/0 conn150=1 conn200=1 ti200=810 tiEnd=870
+v44-v47-hallands-s1.replay | win=A r=1000 titanium_ | A: siege200=2 c3by200=0 c3n=3 alive=0/0/0 conn150=0 conn200=0 ti200=40 tiEnd=7860 | B: siege200=3 c3by200=3 c3n=5 alive=1/0/0 conn150=0 conn200=0 ti200=70 tiEnd=780
+v44-v47-heimaey-s1.replay | win=A r=314 core_dest | A: siege200=7 c3by200=2 c3n=3 alive=2/0/1 conn150=4 conn200=5 ti200=990 tiEnd=2400 | B: siege200=2 c3by200=2 c3n=2 alive=0/0/0 conn150=0 conn200=0 ti200=130 tiEnd=130
+v44-v47-senja-s1.replay | win=B r=1000 titanium_ | A: siege200=0 c3by200=0 c3n=4 alive=0/0/2 conn150=4 conn200=4 ti200=1780 tiEnd=10070 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1650 tiEnd=11150
+v44-v47-tjorn-s1.replay | win=B r=243 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=8 c3by200=6 c3n=6 alive=2/1/1 conn150=5 conn200=5 ti200=980 tiEnd=1510
+v47-cutt-fano-s1.replay | win=B r=250 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=2/1/0 conn150=1 conn200=1 ti200=660 tiEnd=780 | B: siege200=8 c3by200=6 c3n=6 alive=2/2/0 conn150=3 conn200=3 ti200=1370 tiEnd=1730
+v47-cutt-heimaey-s1.replay | win=A r=279 core_dest | A: siege200=7 c3by200=7 c3n=8 alive=2/1/2 conn150=2 conn200=1 ti200=600 tiEnd=790 | B: siege200=2 c3by200=2 c3n=3 alive=0/0/1 conn150=3 conn200=4 ti200=900 tiEnd=1720
+v47-rusht-fano-s1.replay | win=A r=290 core_dest | A: siege200=4 c3by200=3 c3n=4 alive=1/2/3 conn150=3 conn200=3 ti200=1350 tiEnd=2010 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=3 conn200=2 ti200=1240 tiEnd=1550
+v47-rusht-heimaey-s1.replay | win=A r=473 core_dest | A: siege200=4 c3by200=4 c3n=4 alive=1/3/3 conn150=1 conn200=1 ti200=460 tiEnd=2960 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=0 conn200=1 ti200=70 tiEnd=70
+v47-v44-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=6 c3by200=6 c3n=6 alive=1/1/1 conn150=2 conn200=2 ti200=980 tiEnd=5340 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=0 conn200=0 ti200=530 tiEnd=2520
+v47-v44-fano-s1.replay | win=B r=268 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=640 tiEnd=810 | B: siege200=6 c3by200=4 c3n=4 alive=2/0/0 conn150=2 conn200=2 ti200=1000 tiEnd=1340
+v47-v44-hallands-s1.replay | win=B r=513 core_dest | A: siege200=1 c3by200=1 c3n=3 alive=1/0/0 conn150=2 conn200=5 ti200=490 tiEnd=940 | B: siege200=4 c3by200=1 c3n=4 alive=0/0/1 conn150=3 conn200=7 ti200=1030 tiEnd=3480
+v47-v44-heimaey-s1.replay | win=B r=248 core_dest | A: siege200=1 c3by200=1 c3n=1 alive=1/0/0 conn150=1 conn200=3 ti200=570 tiEnd=880 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=4 conn200=5 ti200=1220 tiEnd=1770
+v47-v44-senja-s1.replay | win=A r=155 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=980 | B: siege200=4 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=940 tiEnd=940
+v47-v44-tjorn-s1.replay | win=A r=587 core_dest | A: siege200=2 c3by200=2 c3n=9 alive=1/0/3 conn150=4 conn200=4 ti200=690 tiEnd=4960 | B: siege200=5 c3by200=4 c3n=4 alive=0/0/0 conn150=2 conn200=2 ti200=680 tiEnd=980
+### summary
+games 12  wins 5 (A 3/6, B 2/6)
+  c3by200   test      2.7   enemy      1.4
+  siege200  test      3.0   enemy      3.7
+  c3n       test      3.8   enemy      2.6
+  conn150   test      1.9   enemy      2.0
+  conn200   test      2.3   enemy      2.4
+  ti200     test    735.0   enemy    827.5
+  tiEnd     test   2707.5   enemy   3243.3
+  games with test c3by200 >= 5: 3/12
+
+## r7 [v47r] roam raider before heal-first and the two-spike rule (hv 0), seed 1
+# EXIT count:      12 0
+v44-v47r-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/0 conn150=0 conn200=2 ti200=660 tiEnd=5010 | B: siege200=7 c3by200=7 c3n=7 alive=2/1/0 conn150=1 conn200=1 ti200=830 tiEnd=4220
+v44-v47r-fano-s1.replay | win=A r=432 core_dest | A: siege200=5 c3by200=1 c3n=3 alive=0/1/1 conn150=2 conn200=2 ti200=930 tiEnd=2080 | B: siege200=2 c3by200=3 c3n=9 alive=1/1/1 conn150=2 conn200=1 ti200=930 tiEnd=960
+v44-v47r-hallands-s1.replay | win=A r=1000 titanium_ | A: siege200=2 c3by200=0 c3n=2 alive=0/0/2 conn150=0 conn200=0 ti200=40 tiEnd=2810 | B: siege200=6 c3by200=6 c3n=15 alive=2/1/2 conn150=0 conn200=0 ti200=70 tiEnd=680
+v44-v47r-heimaey-s1.replay | win=A r=712 core_dest | A: siege200=3 c3by200=2 c3n=4 alive=1/2/0 conn150=2 conn200=3 ti200=470 tiEnd=4180 | B: siege200=6 c3by200=6 c3n=13 alive=0/0/2 conn150=1 conn200=3 ti200=290 tiEnd=2060
+v44-v47r-senja-s1.replay | win=B r=1000 titanium_ | A: siege200=0 c3by200=0 c3n=4 alive=0/0/2 conn150=4 conn200=4 ti200=1780 tiEnd=10070 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1650 tiEnd=11150
+v44-v47r-tjorn-s1.replay | win=B r=298 core_dest | A: siege200=1 c3by200=1 c3n=1 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=13 c3by200=11 c3n=12 alive=1/2/1 conn150=3 conn200=3 ti200=840 tiEnd=1160
+v47r-v44-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=8 c3by200=8 c3n=26 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=5290 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=0 conn200=0 ti200=530 tiEnd=2490
+v47r-v44-fano-s1.replay | win=B r=355 core_dest | A: siege200=3 c3by200=2 c3n=10 alive=0/1/2 conn150=1 conn200=1 ti200=640 tiEnd=1000 | B: siege200=6 c3by200=4 c3n=4 alive=2/0/0 conn150=2 conn200=2 ti200=1000 tiEnd=1850
+v47r-v44-hallands-s1.replay | win=B r=354 core_dest | A: siege200=4 c3by200=4 c3n=5 alive=1/1/0 conn150=1 conn200=2 ti200=390 tiEnd=600 | B: siege200=5 c3by200=1 c3n=3 alive=0/0/0 conn150=3 conn200=3 ti200=880 tiEnd=2040
+v47r-v44-heimaey-s1.replay | win=B r=700 core_dest | A: siege200=5 c3by200=5 c3n=8 alive=2/0/1 conn150=1 conn200=2 ti200=520 tiEnd=2050 | B: siege200=4 c3by200=2 c3n=4 alive=0/0/0 conn150=4 conn200=4 ti200=1020 tiEnd=7550
+v47r-v44-senja-s1.replay | win=A r=155 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=980 | B: siege200=4 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=940 tiEnd=940
+v47r-v44-tjorn-s1.replay | win=A r=1000 titanium_ | A: siege200=4 c3by200=4 c3n=9 alive=1/0/2 conn150=1 conn200=4 ti200=410 tiEnd=1080 | B: siege200=5 c3by200=4 c3n=5 alive=0/0/0 conn150=0 conn200=0 ti200=290 tiEnd=600
+### summary
+games 12  wins 5 (A 3/6, B 2/6)
+  c3by200   test      4.9   enemy      1.6
+  siege200  test      5.1   enemy      3.5
+  c3n       test      9.8   enemy      2.8
+  conn150   test      1.6   enemy      1.6
+  conn200   test      2.1   enemy      1.7
+  ti200     test    710.8   enemy    711.7
+  tiEnd     test   2602.5   enemy   3301.7
+  games with test c3by200 >= 5: 6/12
+
+## r8 [v47log] same as r7, seed 2
+# EXIT count:      18 0
+v44-v47log-dovre-s2.replay | win=B r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/0 conn150=0 conn200=1 ti200=670 tiEnd=2800 | B: siege200=7 c3by200=7 c3n=9 alive=2/0/0 conn150=1 conn200=1 ti200=830 tiEnd=4060
+v44-v47log-fano-s2.replay | win=A r=573 core_dest | A: siege200=3 c3by200=0 c3n=4 alive=0/0/0 conn150=2 conn200=2 ti200=920 tiEnd=2780 | B: siege200=3 c3by200=3 c3n=4 alive=1/1/1 conn150=2 conn200=1 ti200=990 tiEnd=1110
+v44-v47log-hallands-s2.replay | win=A r=922 core_dest | A: siege200=2 c3by200=0 c3n=3 alive=0/0/1 conn150=0 conn200=0 ti200=40 tiEnd=1860 | B: siege200=6 c3by200=6 c3n=16 alive=2/1/2 conn150=0 conn200=0 ti200=70 tiEnd=70
+v44-v47log-heimaey-s2.replay | win=B r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=3 alive=1/2/1 conn150=1 conn200=1 ti200=410 tiEnd=3660 | B: siege200=8 c3by200=8 c3n=19 alive=0/1/1 conn150=1 conn200=1 ti200=220 tiEnd=9550
+v44-v47log-senja-s2.replay | win=B r=492 core_dest | A: siege200=0 c3by200=0 c3n=5 alive=0/0/2 conn150=4 conn200=4 ti200=1780 tiEnd=4630 | B: siege200=0 c3by200=0 c3n=2 alive=0/0/0 conn150=4 conn200=4 ti200=1650 tiEnd=4100
+v44-v47log-tjorn-s2.replay | win=B r=1000 titanium_ | A: siege200=1 c3by200=1 c3n=1 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=1770 | B: siege200=10 c3by200=8 c3n=8 alive=1/0/0 conn150=3 conn200=3 ti200=840 tiEnd=5250
+v47log-v44-dovre-s2.replay | win=A r=1000 titanium_ | A: siege200=6 c3by200=6 c3n=6 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=4960 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=0 conn200=0 ti200=530 tiEnd=3510
+v47log-v44-fano-s2.replay | win=B r=272 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=730 tiEnd=890 | B: siege200=6 c3by200=5 c3n=5 alive=1/2/0 conn150=2 conn200=2 ti200=1000 tiEnd=1470
+v47log-v44-hallands-s2.replay | win=B r=354 core_dest | A: siege200=4 c3by200=4 c3n=5 alive=1/1/0 conn150=1 conn200=2 ti200=390 tiEnd=600 | B: siege200=5 c3by200=1 c3n=3 alive=0/0/0 conn150=3 conn200=3 ti200=880 tiEnd=2040
+v47log-v44-heimaey-s2.replay | win=B r=1000 titanium_ | A: siege200=5 c3by200=5 c3n=14 alive=2/1/1 conn150=1 conn200=3 ti200=550 tiEnd=3250 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=4 conn200=4 ti200=1160 tiEnd=13640
+v47log-v44-senja-s2.replay | win=A r=155 core_dest | A: siege200=3 c3by200=3 c3n=3 alive=1/2/2 conn150=2 conn200=2 ti200=980 tiEnd=980 | B: siege200=4 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=940 tiEnd=940
+v47log-v44-tjorn-s2.replay | win=B r=259 core_dest | A: siege200=8 c3by200=8 c3n=8 alive=1/3/1 conn150=3 conn200=4 ti200=660 tiEnd=1230 | B: siege200=4 c3by200=3 c3n=4 alive=0/0/1 conn150=2 conn200=0 ti200=710 tiEnd=710
+### summary
+games 12  wins 6 (A 2/6, B 4/6)
+  c3by200   test      4.9   enemy      1.5
+  siege200  test      5.2   enemy      3.4
+  c3n       test      7.9   enemy      2.8
+  conn150   test      1.8   enemy      1.7
+  conn200   test      2.0   enemy      1.4
+  ti200     test    740.8   enemy    753.3
+  tiEnd     test   3004.2   enemy   3317.5
+  games with test c3by200 >= 5: 7/12
+
+## r4 [v47log] V47S spawned raider at r10, seed 1
+# EXIT count:      12 0
+v44-v47log-dovre-s1.replay | win=B r=1000 titanium_ | A: siege200=4 c3by200=0 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=800 tiEnd=3790 | B: siege200=7 c3by200=7 c3n=7 alive=1/2/2 conn150=3 conn200=2 ti200=1110 tiEnd=5170
+v44-v47log-fano-s1.replay | win=A r=1000 titanium_ | A: siege200=6 c3by200=2 c3n=3 alive=0/0/1 conn150=3 conn200=3 ti200=1330 tiEnd=8570 | B: siege200=4 c3by200=4 c3n=7 alive=0/0/1 conn150=1 conn200=0 ti200=880 tiEnd=880
+v44-v47log-hallands-s1.replay | win=A r=1000 titanium_ | A: siege200=4 c3by200=2 c3n=3 alive=2/1/0 conn150=0 conn200=0 ti200=240 tiEnd=1060 | B: siege200=5 c3by200=5 c3n=8 alive=1/1/1 conn150=0 conn200=0 ti200=180 tiEnd=180
+v44-v47log-heimaey-s1.replay | win=A r=413 core_dest | A: siege200=9 c3by200=2 c3n=2 alive=1/1/0 conn150=2 conn200=3 ti200=810 tiEnd=2350 | B: siege200=2 c3by200=2 c3n=5 alive=0/1/0 conn150=1 conn200=1 ti200=360 tiEnd=670
+v44-v47log-senja-s1.replay | win=A r=238 core_dest | A: siege200=4 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1780 tiEnd=2160 | B: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=3 ti200=1500 tiEnd=1770
+v44-v47log-tjorn-s1.replay | win=B r=293 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=14 c3by200=10 c3n=10 alive=1/2/1 conn150=5 conn200=5 ti200=1170 tiEnd=2320
+v47log-v44-dovre-s1.replay | win=B r=1000 titanium_ | A: siege200=7 c3by200=7 c3n=8 alive=0/2/0 conn150=1 conn200=1 ti200=810 tiEnd=3160 | B: siege200=6 c3by200=3 c3n=3 alive=1/0/0 conn150=2 conn200=2 ti200=980 tiEnd=5380
+v47log-v44-fano-s1.replay | win=B r=215 core_dest | A: siege200=1 c3by200=1 c3n=1 alive=0/0/0 conn150=0 conn200=0 ti200=210 tiEnd=210 | B: siege200=7 c3by200=6 c3n=6 alive=2/1/1 conn150=3 conn200=3 ti200=1720 tiEnd=1860
+v47log-v44-hallands-s1.replay | win=B r=405 core_dest | A: siege200=2 c3by200=2 c3n=5 alive=1/0/1 conn150=2 conn200=2 ti200=620 tiEnd=1420 | B: siege200=1 c3by200=0 c3n=1 alive=0/0/0 conn150=1 conn200=2 ti200=420 tiEnd=1530
+v47log-v44-heimaey-s1.replay | win=B r=1000 titanium_ | A: siege200=5 c3by200=5 c3n=5 alive=2/0/0 conn150=1 conn200=3 ti200=640 tiEnd=7150 | B: siege200=5 c3by200=2 c3n=4 alive=0/0/2 conn150=4 conn200=4 ti200=1080 tiEnd=8320
+v47log-v44-senja-s1.replay | win=B r=185 core_dest | A: siege200=5 c3by200=5 c3n=5 alive=0/2/2 conn150=2 conn200=0 ti200=970 tiEnd=970 | B: siege200=5 c3by200=1 c3n=1 alive=0/1/1 conn150=2 conn200=2 ti200=1210 tiEnd=1210
+v47log-v44-tjorn-s1.replay | win=B r=1000 titanium_ | A: siege200=3 c3by200=3 c3n=6 alive=0/1/0 conn150=1 conn200=0 ti200=90 tiEnd=1970 | B: siege200=5 c3by200=3 c3n=5 alive=0/1/1 conn150=1 conn200=1 ti200=410 tiEnd=2350
+### summary
+games 12  wins 2 (A 0/6, B 2/6)
+  c3by200   test      4.2   enemy      1.8
+  siege200  test      4.6   enemy      4.7
+  c3n       test      5.6   enemy      2.4
+  conn150   test      1.8   enemy      1.9
+  conn200   test      1.4   enemy      2.1
+  ti200     test    711.7   enemy    898.3
+  tiEnd     test   2155.8   enemy   3215.0
+  games with test c3by200 >= 5: 6/12
+
+## r5 [v47l] V47S spawned at >= 2 lines or r40, seed 1
+# EXIT count:      12 0
+v44-v47l-dovre-s1.replay | win=B r=1000 titanium_ | A: siege200=4 c3by200=0 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=800 tiEnd=3790 | B: siege200=7 c3by200=7 c3n=7 alive=1/2/2 conn150=3 conn200=2 ti200=1110 tiEnd=5170
+v44-v47l-fano-s1.replay | win=A r=312 core_dest | A: siege200=3 c3by200=1 c3n=1 alive=0/1/0 conn150=3 conn200=3 ti200=1110 tiEnd=2090 | B: siege200=2 c3by200=3 c3n=3 alive=0/1/0 conn150=0 conn200=0 ti200=610 tiEnd=610
+v44-v47l-hallands-s1.replay | win=A r=245 core_dest | A: siege200=8 c3by200=1 c3n=1 alive=0/1/1 conn150=5 conn200=5 ti200=1480 tiEnd=1950 | B: siege200=1 c3by200=1 c3n=3 alive=0/0/2 conn150=0 conn200=0 ti200=200 tiEnd=200
+v44-v47l-heimaey-s1.replay | win=A r=609 core_dest | A: siege200=8 c3by200=2 c3n=3 alive=2/2/1 conn150=2 conn200=2 ti200=590 tiEnd=4220 | B: siege200=3 c3by200=3 c3n=8 alive=0/1/0 conn150=0 conn200=0 ti200=120 tiEnd=120
+v44-v47l-senja-s1.replay | win=B r=205 core_dest | A: siege200=6 c3by200=3 c3n=3 alive=0/2/2 conn150=2 conn200=2 ti200=1210 tiEnd=1230 | B: siege200=1 c3by200=0 c3n=0 alive=0/0/0 conn150=2 conn200=1 ti200=1400 tiEnd=1420
+v44-v47l-tjorn-s1.replay | win=B r=302 core_dest | A: siege200=0 c3by200=0 c3n=1 alive=0/0/1 conn150=0 conn200=0 ti200=0 tiEnd=90 | B: siege200=11 c3by200=9 c3n=9 alive=1/1/0 conn150=4 conn200=5 ti200=1120 tiEnd=2310
+v47l-v44-dovre-s1.replay | win=B r=1000 titanium_ | A: siege200=7 c3by200=7 c3n=8 alive=0/2/0 conn150=1 conn200=1 ti200=810 tiEnd=3160 | B: siege200=6 c3by200=3 c3n=3 alive=1/0/0 conn150=2 conn200=2 ti200=980 tiEnd=5380
+v47l-v44-fano-s1.replay | win=B r=173 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=370 tiEnd=370 | B: siege200=6 c3by200=5 c3n=5 alive=1/2/2 conn150=3 conn200=3 ti200=1450 tiEnd=1450
+v47l-v44-hallands-s1.replay | win=A r=319 core_dest | A: siege200=3 c3by200=3 c3n=9 alive=0/2/3 conn150=2 conn200=3 ti200=650 tiEnd=1540 | B: siege200=2 c3by200=0 c3n=0 alive=0/0/0 conn150=3 conn200=3 ti200=730 tiEnd=770
+v47l-v44-heimaey-s1.replay | win=B r=304 core_dest | A: siege200=2 c3by200=1 c3n=2 alive=0/0/1 conn150=1 conn200=2 ti200=580 tiEnd=860 | B: siege200=5 c3by200=1 c3n=2 alive=0/0/0 conn150=4 conn200=6 ti200=990 tiEnd=2500
+v47l-v44-senja-s1.replay | win=B r=211 core_dest | A: siege200=1 c3by200=1 c3n=1 alive=0/0/0 conn150=2 conn200=0 ti200=950 tiEnd=950 | B: siege200=5 c3by200=3 c3n=3 alive=0/2/2 conn150=7 conn200=7 ti200=1970 tiEnd=2120
+v47l-v44-tjorn-s1.replay | win=B r=455 core_dest | A: siege200=2 c3by200=2 c3n=2 alive=0/0/0 conn150=0 conn200=0 ti200=0 tiEnd=0 | B: siege200=7 c3by200=5 c3n=5 alive=1/1/0 conn150=1 conn200=1 ti200=420 tiEnd=3270
+### summary
+games 12  wins 4 (A 1/6, B 3/6)
+  c3by200   test      3.1   enemy      2.0
+  siege200  test      3.3   enemy      5.0
+  c3n       test      4.3   enemy      2.3
+  conn150   test      1.2   enemy      2.8
+  conn200   test      1.2   enemy      2.9
+  ti200     test    660.0   enemy    977.5
+  tiEnd     test   1392.5   enemy   2405.0
+  games with test c3by200 >= 5: 3/12
+
+## r6 [v44log] V44 self-play baseline seed 1 (seat B = v44log)
+# EXIT count:       6 0
+v44-v44log-dovre-s1.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/1 conn150=2 conn200=2 ti200=980 tiEnd=4960 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=1 conn200=1 ti200=830 tiEnd=3090
+v44-v44log-fano-s1.replay | win=B r=265 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=640 tiEnd=780 | B: siege200=6 c3by200=4 c3n=4 alive=2/0/0 conn150=2 conn200=2 ti200=1000 tiEnd=1420
+v44-v44log-hallands-s1.replay | win=B r=1000 titanium_ | A: siege200=2 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=80 tiEnd=860 | B: siege200=2 c3by200=0 c3n=3 alive=0/0/2 conn150=0 conn200=1 ti200=80 tiEnd=10630
+v44-v44log-heimaey-s1.replay | win=B r=314 core_dest | A: siege200=3 c3by200=0 c3n=3 alive=0/0/0 conn150=1 conn200=2 ti200=550 tiEnd=1510 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=4 conn200=6 ti200=970 tiEnd=2320
+v44-v44log-senja-s1.replay | win=B r=164 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=2 conn200=0 ti200=1110 tiEnd=1110 | B: siege200=1 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1270 tiEnd=1270
+v44-v44log-tjorn-s1.replay | win=B r=1000 titanium_ | A: siege200=3 c3by200=2 c3n=2 alive=0/2/0 conn150=2 conn200=0 ti200=450 tiEnd=450 | B: siege200=9 c3by200=6 c3n=6 alive=0/1/0 conn150=4 conn200=4 ti200=950 tiEnd=3490
+### summary
+games 6  wins 5 (A 0/0, B 5/6)
+  c3by200   test      2.2   enemy      0.8
+  siege200  test      4.0   enemy      2.5
+  c3n       test      2.7   enemy      1.3
+  conn150   test      2.5   enemy      1.3
+  conn200   test      3.0   enemy      0.8
+  ti200     test    850.0   enemy    635.0
+  tiEnd     test   3703.3   enemy   1611.7
+  games with test c3by200 >= 5: 1/6
+
+## r8 [v44log] V44 self-play baseline seed 2 (seat B = v44log)
+# EXIT count:      18 0
+v44-v44log-dovre-s2.replay | win=A r=1000 titanium_ | A: siege200=5 c3by200=2 c3n=2 alive=0/1/1 conn150=2 conn200=2 ti200=980 tiEnd=5640 | B: siege200=2 c3by200=1 c3n=1 alive=1/0/0 conn150=1 conn200=1 ti200=830 tiEnd=3020
+v44-v44log-fano-s2.replay | win=B r=272 core_dest | A: siege200=2 c3by200=1 c3n=1 alive=0/0/0 conn150=1 conn200=1 ti200=730 tiEnd=890 | B: siege200=6 c3by200=5 c3n=5 alive=1/2/0 conn150=2 conn200=2 ti200=1000 tiEnd=1470
+v44-v44log-hallands-s2.replay | win=B r=556 core_dest | A: siege200=2 c3by200=0 c3n=0 alive=0/0/0 conn150=0 conn200=0 ti200=80 tiEnd=150 | B: siege200=2 c3by200=0 c3n=3 alive=0/0/2 conn150=0 conn200=1 ti200=80 tiEnd=3170
+v44-v44log-heimaey-s2.replay | win=B r=293 core_dest | A: siege200=2 c3by200=0 c3n=2 alive=0/0/0 conn150=1 conn200=3 ti200=550 tiEnd=1510 | B: siege200=4 c3by200=2 c3n=2 alive=0/0/0 conn150=4 conn200=6 ti200=970 tiEnd=1930
+v44-v44log-senja-s2.replay | win=B r=164 core_dest | A: siege200=0 c3by200=0 c3n=0 alive=0/0/0 conn150=2 conn200=0 ti200=1110 tiEnd=1110 | B: siege200=1 c3by200=0 c3n=0 alive=0/0/0 conn150=4 conn200=4 ti200=1270 tiEnd=1270
+v44-v44log-tjorn-s2.replay | win=B r=1000 titanium_ | A: siege200=3 c3by200=2 c3n=2 alive=0/0/0 conn150=3 conn200=4 ti200=670 tiEnd=2040 | B: siege200=4 c3by200=3 c3n=4 alive=0/0/0 conn150=2 conn200=2 ti200=730 tiEnd=2780
+### summary
+games 6  wins 5 (A 0/0, B 5/6)
+  c3by200   test      1.8   enemy      0.8
+  siege200  test      3.2   enemy      2.3
+  c3n       test      2.5   enemy      1.2
+  conn150   test      2.2   enemy      1.5
+  conn200   test      2.7   enemy      1.7
+  ti200     test    813.3   enemy    686.7
+  tiEnd     test   2273.3   enemy   1890.0
+  games with test c3by200 >= 5: 1/6

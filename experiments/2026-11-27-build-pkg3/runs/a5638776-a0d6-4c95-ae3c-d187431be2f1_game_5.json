@@ -1,0 +1,139 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+ "team": "Torsko",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 730232402,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 654
+   },
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 654
+   }
+  ],
+  "rounds": [
+   654,
+   654
+  ],
+  "cpu": {
+   "turns": 6065,
+   "p50": 77,
+   "p99": 749,
+   "max": 1963,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 654
+  },
+  "c1log": {
+   "r_div": 3,
+   "r_div_ents": 11,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 39,
+    "raid spike": 44,
+    "raid pause": 59,
+    "raid end": 275,
+    "raid closed": 277
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 287
+  },
+  "c2log": {
+   "r_div": 79,
+   "r_div_ents": 79,
+   "first": {
+    "pass enter": 66,
+    "pass spike": 79,
+    "pass skip": 83,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 271
+  },
+  "c3log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 654
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "r_div_ents": 11,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid target": 39,
+    "raid spike": 44,
+    "raid pause": 59,
+    "pass enter": 134,
+    "pass none": 150,
+    "pass spike": 189,
+    "raid end": 269,
+    "raid closed": 271
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 279
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_2",
+  "react_from": 2,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 3,
+   "raid name": 4,
+   "raid start": 5,
+   "raid target": 39,
+   "raid spike": 44,
+   "raid pause": 59,
+   "pass enter": 133,
+   "pass none": 150,
+   "pass spike": 151,
+   "raid end": 180,
+   "raid closed": 181
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   244,
+   244
+  ],
+  "cpu": {
+   "turns": 3196,
+   "p50": 19,
+   "p99": 549,
+   "max": 1628,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

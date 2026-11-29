@@ -1,0 +1,56 @@
+== Clankers  games 134  versions [43]
+   first-15 kinds (r<=40) per game: {'conveyor': 11.9, 'harvester': 1.7, 'spike': 1.0, 'mine': 0.1, 'launcher': 0.0, 'barrier': 0.0}
+   spike<=r20 39/134  launcher<=r20 0/134  mine<=r40 12/134  barrier<=r40 2/134
+   builders spawned by r10 median 4.0, by r100 median 4.0, total median 10.0
+   ex hallands e6c78a13 vs Merch Trader won=True: spawn [0, 1, 2, 3, 178, 365]  builds 21con 23con 25con 27con 29con 31con 32har 33con 34con 35con 36con 37con
+   ex dovre e6c78a13 vs Merch Trader won=False: spawn [0, 1, 2, 3, 117, 180]  builds 4con 6har 6con 6con 8con 10har 32har 34con 36con 36con 38con 38con
+   ex fano e6c78a13 vs Merch Trader won=True: spawn [0, 1, 2, 3, 52, 120]  builds 4con 6con 6con 6con 7con 8con 9con 10con 10har 11con 12con 14con
+== Erebus  games 74  versions [270]
+   first-15 kinds (r<=40) per game: {'conveyor': 8.6, 'spike': 1.8, 'launcher': 1.5, 'mine': 1.1, 'harvester': 0.9, 'barrier': 0.7}
+   spike<=r20 39/74  launcher<=r20 53/74  mine<=r40 30/74  barrier<=r40 19/74
+   builders spawned by r10 median 4.0, by r100 median 5.0, total median 8.0
+   ex fano 559334e7 vs Pantheon won=False: spawn [0, 1, 2, 3, 168, 289]  builds 3con 5con 8min 8spi 9spi 11con 13con 18spi 21spi 24con 25bar 26con
+   ex oresund 36ac1e6a vs O(1) won=True: spawn [0, 1, 2, 3]  builds 1con 2con 3con 3con 4con 5con 5con 6con 7con 7con 8con 9con
+   ex fano 36ac1e6a vs O(1) won=True: spawn [0, 1, 2, 3, 85]  builds 3con 5con 7con 9con 10spi 11con 12spi 13har 15spi 16bar 16spi 17min
+== Fable Maximus  games 133  versions [1138, 1142, 1143, 1144, 1145, 1146, 1147]
+   first-15 kinds (r<=40) per game: {'conveyor': 8.1, 'launcher': 1.8, 'spike': 1.7, 'mine': 1.2, 'harvester': 0.9, 'barrier': 0.9}
+   spike<=r20 96/133  launcher<=r20 124/133  mine<=r40 66/133  barrier<=r40 83/133
+   builders spawned by r10 median 3, by r100 median 4, total median 7
+   ex oresund 9950250d vs Merch Trader won=True: spawn [0, 1, 2, 3]  builds 1con 2con 3con 3con 4con 4con 4con 5con 5con 5con 6con 7con
+   ex heimaey 9950250d vs Merch Trader won=False: spawn [0, 1, 2, 101, 107, 231]  builds 1lau 2con 3bar 3lau 4con 5con 7con 9con 9min 10min 10min 11con
+   ex senja 9950250d vs Merch Trader won=True: spawn [0, 1, 2, 72, 94, 170]  builds 1lau 2con 3bar 3lau 5con 9con 12con 13con 14har 15spi 15con 15har
+== Merch Trader  games 107  versions [330, 331, 332]
+   first-15 kinds (r<=40) per game: {'conveyor': 10.9, 'mine': 1.7, 'spike': 1.0, 'harvester': 0.9, 'launcher': 0.4, 'barrier': 0.2}
+   spike<=r20 63/107  launcher<=r20 30/107  mine<=r40 64/107  barrier<=r40 17/107
+   builders spawned by r10 median 4, by r100 median 4, total median 9
+   ex oresund 9950250d vs Fable Maximus won=False: spawn [0, 1, 2, 3]  builds 1con 2con 3con 3con 4con 4con 4con 5con 5con 5con 6con 7con
+   ex heimaey 9950250d vs Fable Maximus won=True: spawn [0, 1, 2, 146, 161, 163]  builds 1lau 4con 5min 6con 7min 8con 10spi 10con 12con 13con 14con 16har
+   ex senja 9950250d vs Fable Maximus won=False: spawn [0, 1, 2, 3, 25, 351]  builds 5con 7con 9con 9con 10con 10min 11con 11con 12min 13con 13con 15spi
+== O(1)  games 52  versions [86]
+   first-15 kinds (r<=40) per game: {'conveyor': 8.9, 'harvester': 2.2, 'spike': 1.7, 'barrier': 0.4, 'mine': 0.2, 'gunner': 0.1, 'sentinel': 0.1}
+   spike<=r20 20/52  launcher<=r20 0/52  mine<=r40 7/52  barrier<=r40 17/52
+   builders spawned by r10 median 5.0, by r100 median 5.0, total median 8.0
+   ex senja 73a0b041 vs Merch Trader won=False: spawn [0, 1, 2, 3, 4]  builds 2con 3con 4con 6har 6har 7con 7con 7con 9con 9con 10con 11con
+   ex fano 73a0b041 vs Merch Trader won=True: spawn [0, 1, 2, 3, 4, 153]  builds 2con 4con 5con 6con 7har 11con 11spi 12spi 13spi 16min 17spi 18con
+   ex heimaey 73a0b041 vs Merch Trader won=True: spawn [0, 1, 2, 3, 4, 158]  builds 2con 3con 8har 10con 12con 13con 14con 14con 15con 20har 21con 21con
+== Pantheon  games 72  versions [30, 31]
+   first-15 kinds (r<=40) per game: {'conveyor': 8.9, 'harvester': 1.7, 'mine': 1.5, 'launcher': 1.3, 'spike': 1.2, 'barrier': 0.3}
+   spike<=r20 43/72  launcher<=r20 38/72  mine<=r40 42/72  barrier<=r40 16/72
+   builders spawned by r10 median 4.0, by r100 median 4.0, total median 6.5
+   ex oresund b67bb3eb vs O(1) won=True: spawn [0, 1, 2, 3]  builds 2con 3con 4con 4con 5con 5con 5con 6con 6con 6con 7con 8con
+   ex dovre 18040746 vs Clankers won=True: spawn [0, 1, 2, 3, 6, 115]  builds 1lau 2con 3lau 3con 4con 5har 5con 6har 12lau 17lau 21spi 24har
+   ex hallands 18040746 vs Clankers won=False: spawn [0, 1, 2, 3, 137]  builds 1lau 3lau 10har 12con 14con 16con 16har 18con 18con 20con 20con 22con
+== TF  games 39  versions [150, 152]
+   first-15 kinds (r<=40) per game: {'conveyor': 11.1, 'harvester': 1.3, 'spike': 1.3, 'mine': 0.6, 'barrier': 0.3, 'sentinel': 0.2, 'launcher': 0.1}
+   spike<=r20 19/39  launcher<=r20 4/39  mine<=r40 8/39  barrier<=r40 10/39
+   builders spawned by r10 median 5, by r100 median 5, total median 9
+   ex heimaey 943b8983 vs Clankers won=False: spawn [0, 1, 2, 3, 4, 196]  builds 1con 2con 3con 4con 5con 6con 7con 8con 9con 10con 11con 12con
+   ex hallands 943b8983 vs Clankers won=True: spawn [0, 1, 2, 3, 5, 80]  builds 5con 6con 8con 11con 13con 15con 17con 19con 20con 21con 22con 23har
+   ex oresund 943b8983 vs Clankers won=True: spawn [0, 1, 2, 3]  builds 5har 6con 6con 7con 7har 7con 8con 8con 9con 9con 9har 10con
+== us  games 49  versions [33, 35, 37, 38, 39, 40]
+   first-15 kinds (r<=40) per game: {'conveyor': 12.4, 'harvester': 1.0, 'mine': 0.6, 'spike': 0.5, 'gunner': 0.1}
+   spike<=r20 16/49  launcher<=r20 0/49  mine<=r40 6/49  barrier<=r40 0/49
+   builders spawned by r10 median 4, by r100 median 4, total median 5
+   ex oresund a2f8ef7b vs Clankers won=True: spawn [0, 1, 2, 3]  builds 2con 3con 4con 4con 5con 5con 5con 6con 6con 6con 7con 8con
+   ex fano a2f8ef7b vs Clankers won=False: spawn [0, 1, 2, 3, 264, 532]  builds 1con 3con 4con 4con 5con 6con 6con 6con 7con 8con 8con 8con
+   ex heimaey a2f8ef7b vs Clankers won=False: spawn [0, 1, 2, 3, 324, 356]  builds 1con 2con 3con 4con 5con 6con 7con 8con 9con 10con 11con 12con

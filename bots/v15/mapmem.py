@@ -69,8 +69,27 @@ class MapMem:
         self.blocked_r = -1
         self.tur_seen = {}        # enemy turret tile -> round it was last in my vision
         self.mines = set()        # tiles where an enemy mine was found and not yet cleared
+        self.reuse = set()        # regrow.reuse (v46): my dead conveyors the chain plan may lay over (set by dec_claim.plan only)
         self.new_eturrets = []
         self.myturrets = {}       # tile -> EntityType of my turrets seen there
+        self.mysdir = {}          # tile -> facing of my sentinels (defense.sen_face, v37: seen or built; a sentinel cannot rotate)
+        # package 3 (docs/selection-argument-12.md 12.10 C1-7, C3-1): echain_ver +1 whenever an enemy chain building first
+        # shows on a tile (the raider's look trigger); nav.launcher (lau_on, set by the builder like blocked_on): the 8
+        # neighbours of every known enemy Launcher (lau_adj, empty when off), adjacent tile -> launcher tile (lau_of), the
+        # launcher tiles seen in a rebuild (lau_known) and those new in the last one (lau_new, for the `lau known` line),
+        # and the last walk's launcher verdict (lau_last: None or (kind, tile), nav.walk_bfs)
+        self.echain_ver = 0
+        # package 4 (docs/selection-argument-13.md 12.5 G1, 12.10 8): with k2 (line.relink, set by the builder) the tiles where
+        # I saw my harvester go (harv_gone; a harvester of mine standing there again takes the tile out). Nothing of the
+        # base reads it
+        self.k2 = False
+        self.harv_gone = set()
+        self.lau_on = False
+        self.lau_adj = set()
+        self.lau_of = {}
+        self.lau_known = set()
+        self.lau_new = []
+        self.lau_last = None
         pit = ct.get_pit()
         if pit is not None:
             axis, at, width = pit
@@ -167,10 +186,13 @@ class MapMem:
     def own_mine(self, i):
         """A mine of my team stands on tile i (argument 11 12.3, R-MIN-05: my builders walk and stand on it; a build of mine
         there destroys it first, R-MIN-09). An enemy mine is never sensed (doc:1278), so a mine on my map is mine; the team
-        test keeps that explicit. Only chain.ring "mine" lays mines, so with it off no tile answers True."""
+        test keeps that explicit. chain.ring "mine" (M1) and ring.cover (K1, package 4) lay mines; with both off no tile
+        answers True."""
         return self.bkind[i] == K_MINE and self.bteam[i] == 1
 
     def set_building(self, i, b, kind, team, d):
+        if team == 2 and kind in (K_CONV, K_SPLIT, K_HARV) and (self.bteam[i] != 2 or self.bkind[i] != kind):
+            self.echain_ver += 1      # package 3 C1-7: a new enemy chain tile (a counter; nothing of the base reads it)
         self.bid[i] = b
         self.bkind[i] = kind
         self.bteam[i] = team
@@ -181,6 +203,7 @@ class MapMem:
             self.conv.discard(i)
         if kind == K_HARV and team == 1:
             self.harv.add(i)
+            self.harv_gone.discard(i)
         else:
             self.harv.discard(i)
         if kind == K_HARV and team == 2:
@@ -190,6 +213,7 @@ class MapMem:
 
     def clear_building(self, i):
         self.myturrets.pop(i, None)
+        self.mysdir.pop(i, None)
         if i in self.eturrets:
             del self.eturrets[i]
             self.danger_dirty = True
@@ -255,7 +279,10 @@ class MapMem:
                 self.set_building(p.y * W + p.x, b, k, team, d)
                 self.reg[b] = ([p.y * W + p.x], k, team, d)
                 if k == K_TUR and team == 1:
-                    self.myturrets[p.y * W + p.x] = ct.get_entity_type(b)
+                    et = ct.get_entity_type(b)
+                    self.myturrets[p.y * W + p.x] = et
+                    if et == EntityType.SENTINEL:
+                        self.mysdir[p.y * W + p.x] = ct.get_direction(b)
                 if k == K_TUR and team == 2:
                     et = ct.get_entity_type(b)
                     dr = None
@@ -278,6 +305,8 @@ class MapMem:
         for i in vis:
             b = bid[i]
             if b != 0 and b not in idset and bkind[i] != K_CORE:
+                if self.k2 and bkind[i] == K_HARV and self.bteam[i] == 1:
+                    self.harv_gone.add(i)         # package 4 G1: I saw my harvester go
                 if b > 0:
                     self.lost.append((bkind[i], self.bteam[i], i))
                     if sp3 is not None and bkind[i] == K_CONV and self.bteam[i] == 1:
@@ -335,6 +364,10 @@ class MapMem:
         self.danger_dirty = False
         if self.blocked_on:
             self.rebuild_blocked(ct.get_current_round())
+        if self.lau_adj or self.lau_of:
+            self.lau_adj = set()
+            self.lau_of = {}
+        self.lau_new = []
         if not self.eturrets:
             self.danger = None
             return
@@ -353,6 +386,22 @@ class MapMem:
                             j = ny * W + nx
                             if dg[j] < spike_cost:
                                 dg[j] = spike_cost
+            elif et == EntityType.LAUNCHER and self.lau_on:
+                # nav.launcher (argument 12 12.10 C3-1): a Launcher picks a builder up from its 8 neighbours only (R-LAU-05,
+                # P45) and throws it onto its team's mine (R-MIN-06): those tiles get the spike cost and form lau_adj
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx = x + dx
+                        ny = y + dy
+                        if (dx or dy) and 0 <= nx < W and 0 <= ny < H:
+                            j = ny * W + nx
+                            if dg[j] < spike_cost:
+                                dg[j] = spike_cost
+                            self.lau_adj.add(j)
+                            self.lau_of.setdefault(j, i)
+                if i not in self.lau_known:
+                    self.lau_known.add(i)
+                    self.lau_new.append(i)
             elif dr is not None:
                 try:
                     tiles = ct.get_attackable_tiles_from(Position(x, y), dr, et)

@@ -1,0 +1,129 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_6",
+ "team": "EMPEROR Tung",
+ "map": "tjorn",
+ "seat": "B",
+ "seed": 429898934,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 261
+   },
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 261
+   }
+  ],
+  "rounds": [
+   261,
+   261
+  ],
+  "cpu": {
+   "turns": 2221,
+   "p50": 138,
+   "p99": 494,
+   "max": 914,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 261
+  },
+  "c1log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid end": 18,
+    "raid closed": 19
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 224
+  },
+  "c2log": {
+   "r_div": 23,
+   "r_div_ents": 23,
+   "first": {
+    "pass enter": 17,
+    "pass spike": 23,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 196
+  },
+  "c3log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 261
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "r_div_ents": 6,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 3,
+    "raid name": 4,
+    "raid start": 5,
+    "raid end": 18,
+    "pass enter": 18,
+    "raid closed": 19,
+    "pass none": 150,
+    "pass skip": 193
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 224
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_2",
+  "react_from": 2,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 3,
+   "raid name": 4,
+   "raid start": 5,
+   "raid end": 18,
+   "pass enter": 18,
+   "raid closed": 19,
+   "pass spike": 107,
+   "pass none": 150
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   327,
+   327
+  ],
+  "cpu": {
+   "turns": 3696,
+   "p50": 99,
+   "p99": 461,
+   "max": 982,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

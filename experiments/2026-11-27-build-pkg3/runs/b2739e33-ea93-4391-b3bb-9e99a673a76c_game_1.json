@@ -1,0 +1,133 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_1",
+ "team": "Cookie SE",
+ "map": "senja",
+ "seat": "B",
+ "seed": 89076927,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 251
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 251
+   }
+  ],
+  "rounds": [
+   251,
+   251
+  ],
+  "cpu": {
+   "turns": 1673,
+   "p50": 172,
+   "p99": 697,
+   "max": 1246,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 251
+  },
+  "c1log": {
+   "r_div": 4,
+   "r_div_ents": 12,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "raid target": 80,
+    "raid spike": 113
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 139
+  },
+  "c2log": {
+   "r_div": 144,
+   "r_div_ents": 144,
+   "first": {
+    "pass enter": 128,
+    "pass spike": 144,
+    "pass none": 150,
+    "pass skip": 380
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 400
+  },
+  "c3log": {
+   "r_div": null,
+   "r_div_ents": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 251
+  },
+  "pkg3log": {
+   "r_div": 4,
+   "r_div_ents": 12,
+   "first": {
+    "raid wait": 0,
+    "raid roam": 4,
+    "raid name": 5,
+    "raid start": 6,
+    "pass enter": 67,
+    "pass spike": 72,
+    "raid target": 117,
+    "raid spike": 124
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 140
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_3",
+  "react_from": 3,
+  "first": {
+   "raid wait": 0,
+   "raid roam": 4,
+   "raid name": 5,
+   "raid start": 6,
+   "pass enter": 41,
+   "raid target": 81,
+   "pass skip": 83,
+   "pass spike": 83,
+   "raid pause": 85,
+   "raid spike": 115,
+   "pass none": 150,
+   "raid end": 366,
+   "raid closed": 368
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   508,
+   508
+  ],
+  "cpu": {
+   "turns": 7276,
+   "p50": 14,
+   "p99": 476,
+   "max": 1165,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

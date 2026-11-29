@@ -240,6 +240,10 @@ def unpack_hb_eharv(stamp):
 # heartbeat is the base one (stamp = the round), so the store is the base store until a builder knows one.
 HB_EXT = 32
 HB_PEND = 16
+# raid.off (argument 12 14.1): sender bit 3 of a busy heartbeat (R_HB) = "my last turn was explore, guard or sweep" (a raider
+# candidate). Only a builder with raid.off on sets it (worker numbers are 0..6, so bits 0-2 are the number); the core with
+# raid.off on reads and clears it (core_unit.process_reports). Off: never written, the store is the base store.
+HB_ROAM = 8
 
 
 # chain.ring (build fix 2026-11-25 b1e3fix): the team's first titanium plan of the game, named once by the core in the free
@@ -252,3 +256,43 @@ def pack_ring_owner(num, valid):
 
 def unpack_ring_owner(v):
     return (v >> 27) & 7, (v >> 26) & 1
+
+
+# package 4 (docs/selection-argument-13.md 12.10 3): the kind of the home alert carried this round, in the free bits 8-11 of
+# the S_NEWNUM slot (bits 0-5 the new worker number, 6-7 written 0 at a spawn, 21-25 the raid word, 26-29 chain.ring's
+# owner): bit 8 = the carried alert is a K1 cover tile (ring.cover), bit 9 = a K2 relink tile (line.relink), bits 10-11 the
+# relink direction (0 N, 1 E, 2 S, 3 W). The alert tile and its named worker stay where they were (S_SQUAD bits 19-31, S_HEAD
+# bits 27-31); these bits only say what the tile is for. The core writes them from its first K alert on
+# (HomeState.k_ever); before that the slot is the base's.
+KA_NONE = 0
+KA_COVER = 1
+KA_RELINK = 2
+
+
+def pack_kalert(kind, d):
+    """kind KA_NONE / KA_COVER / KA_RELINK, d the relink direction 0..3 (N, E, S, W)."""
+    if kind == KA_COVER:
+        return 1 << 8
+    if kind == KA_RELINK:
+        return ((1 << 9) | ((d & 3) << 10)) & M32
+    return 0
+
+
+def unpack_kalert(v):
+    """(kind, direction) from the S_NEWNUM word."""
+    if (v >> 8) & 1:
+        return KA_COVER, 0
+    if (v >> 9) & 1:
+        return KA_RELINK, (v >> 10) & 3
+    return KA_NONE, 0
+
+
+# econ.lambda (v48, world_econ.LamState): bits 12-14 of the S_CTRL word (free: pack_ctrl uses 0-11 and 16-25, 26 the
+# schedule flag, 27-31 claim.contest) carry the published level of lambda (world_econ.LEVELS), bit 15 the threat that
+# keeps the full reserve R*. Off: 0, the base's word.
+def pack_lam(lvl, threat):
+    return ((lvl & 7) << 12) | ((threat & 1) << 15)
+
+
+def unpack_lam(v):
+    return (v >> 12) & 7, (v >> 15) & 1

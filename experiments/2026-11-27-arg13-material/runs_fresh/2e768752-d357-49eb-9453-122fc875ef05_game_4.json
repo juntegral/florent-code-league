@@ -1,0 +1,77 @@
+{
+ "gid": "2e768752-d357-49eb-9453-122fc875ef05_game_4",
+ "team": "Pantheon",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1718509866,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 772
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 772
+    }
+   ],
+   "rounds": [
+    772,
+    772
+   ],
+   "cpu": {
+    "turns": 4985,
+    "p50": 146,
+    "p99": 630,
+    "max": 1827,
+    "tle": 0,
+    "core_p99": 394,
+    "core_max": 544
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 7
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 7,
+   "r_div_cf": null,
+   "react_from": 6,
+   "arm_react": "react_k1b26log_6",
+   "cf_react": "react_baselog_6",
+   "r_part": 7,
+   "arm_react_vs_server_first_div": 7,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 772
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 772
+   }
+  }
+ }
+}

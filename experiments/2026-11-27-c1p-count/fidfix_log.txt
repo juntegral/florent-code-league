@@ -1,0 +1,16 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/fidfix.py
+C1 scenes 48 | out (old rule) 22 share 0.458 | out (E3) 7 share 0.146 | counted lines by class {'drift': 12, 'E3 heal': 27, 'E3 shot': 27}
+   still out: Erebus senja b=134 f1=False {'drift': 3} [('PUPPET_FAIL', 135, "['spike'] no legal target"), ('PUPPET_FAIL', 141, "['spike'] no legal target"), ('PUPPET_FAIL', 143, "['spike'] no legal target")]
+   still out: Erebus heimaey b=200 f1=False {} []
+   still out: Torsko heimaey b=38 f1=True {'drift': 2} [('PUPPET_REPATH', 46, 'move'), ('PUPPET_REPATH', 47, 'catch-up')]
+   still out: EMPEROR Tu tjorn b=116 f1=False {'drift': 2} [('PUPPET_FAIL', 116, "['spike'] no legal target"), ('PUPPET_FAIL', 117, "['spike'] no legal target")]
+   still out: EMPEROR Tu heimaey b=33 f1=True {'drift': 1} [('PUPPET_FAIL', 42, "['spike'] no legal target")]
+   still out: The Flotte fano b=75 f1=True {'drift': 3} [('PUPPET_FAIL', 82, "['move'] no path"), ('PUPPET_REPATH', 83, 'move'), ('PUPPET_REPATH', 84, 'move')]
+   still out: Cookie SE fano b=69 f1=True {'drift': 1} [('PUPPET_REPATH', 78, 'catch-up')]
+C2 scenes 38 | out (old rule) 17 share 0.447 | out (E3) 6 share 0.158 | counted lines by class {'drift': 15, 'E3 shot': 13, 'E3 heal': 39}
+   still out: Erebus heimaey b=260 f1=True {'drift': 4} [('PUPPET_FAIL', 260, "['spike'] no legal target"), ('PUPPET_FAIL', 264, "['spike'] no legal target"), ('PUPPET_FAIL', 265, "['spike'] no legal target"), ('PUPPET_FAIL', 268, "['spike'] no legal target")]
+   still out: Torsko tjorn b=27 f1=True {'E3 heal': 8, 'drift': 3} [('PUPPET_FAIL', 31, "['heal', 15, 13] GameError: Cannot heal"), ('PUPPET_FAIL', 32, "['heal', 15, 13] GameError: Cannot heal"), ('PUPPET_FAIL', 36, "['heal', 15, 13] GameError: Cannot heal")]
+   still out: EMPEROR Tu heimaey b=160 f1=True {'drift': 1} [('PUPPET_FAIL', 169, "['spike'] no legal target")]
+   still out: AlphaDuck heimaey b=359 f1=True {'drift': 1} [('PUPPET_FAIL', 362, "['move'] no path")]
+   still out: Merch Trad dovre b=264 f1=True {'drift': 4} [('PUPPET_FAIL', 271, "['move'] no path"), ('PUPPET_RETRY', 272, 'spike at (15, 19) for (15, 20)'), ('PUPPET_FAIL', 273, "['move'] no path"), ('PUPPET_FAIL', 273, "['spike'] no legal target")]
+   still out: Merch Trad hallands b=316 f1=True {'drift': 2, 'E3 heal': 4} [('PUPPET_FAIL', 321, "['move'] no path"), ('PUPPET_FAIL', 322, "['move'] no path")]

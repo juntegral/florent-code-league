@@ -1,0 +1,32 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-review/postdrift.py
+counted-hit raids 25
+PUPPET lines in (b + 9, close]: counterfactual 2227 (raids with any: 24), arm 253
+counterfactual by (kind, action): {('REPATH', 'move'): 536, ('FAIL', 'heal'): 476, ('FAIL', 'spike'): 413, ('FAIL', 'move'): 303, ('FAIL', 'fire'): 143, ('FAIL', 'build'): 142, ('REPATH', 'catch-up'): 107, ('FAIL', 'convert'): 69, ('RETRY', 'spike'): 29, ('FAIL', 'destroy'): 7, ('RETRY', 'spawn'): 1, ('RETRY', 'sentinel'): 1}
+arm by (kind, action): {('FAIL', 'spike'): 253}
+rounds from b + 9 to the first counterfactual PUPPET line that is not a heal / spike / fire (none of E3's classes): [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 4, 6, 7, 8, 13, 20, 21, 23, 30, 41, 55]
+per raid: team map b close | cf lines, arm lines, cf FAIL build-like | 2.5 x op after the first spike | first such line
+  Erebus fano 148 190 53 25 1 95.0 first move/build/convert-type line r158
+  Erebus dovre 66 190 173 17 4 -12.5 first move/build/convert-type line r96
+  Erebus hallands 55 190 141 19 7 335.0 first move/build/convert-type line r70
+  Erebus tjorn 32 190 183 63 11 0.0 first move/build/convert-type line r42
+  Erebus heimaey 200 190 0 0 0 0.0 first move/build/convert-type line rNone
+  Torsko senja 87 123 26 0 1 -15.0 first move/build/convert-type line r99
+  Torsko fano 49 116 37 0 0 0.0 first move/build/convert-type line r60
+  Torsko dovre 48 190 90 0 6 375.0 first move/build/convert-type line r58
+  Torsko hallands 44 190 101 0 12 577.5 first move/build/convert-type line r66
+  EMPEROR Tu dovre 62 190 132 56 6 267.5 first move/build/convert-type line r112
+  EMPEROR Tu hallands 45 190 191 73 14 745.0 first move/build/convert-type line r74
+  O(1) dovre 71 190 76 0 4 482.5 first move/build/convert-type line r135
+  O(1) hallands 44 190 112 0 3 682.5 first move/build/convert-type line r54
+  O(1) tjorn 100 190 70 0 3 67.5 first move/build/convert-type line r110
+  Merch Trad fano 153 190 13 0 1 -110.0 first move/build/convert-type line r185
+  Merch Trad dovre 103 190 169 0 10 -312.5 first move/build/convert-type line r113
+  Merch Trad heimaey 48 190 81 0 8 207.5 first move/build/convert-type line r61
+  The Flotte senja 76 95 33 0 5 25.0 first move/build/convert-type line r86
+  The Flotte heimaey 36 190 189 0 15 -810.0 first move/build/convert-type line r46
+  Pantheon hallands 45 190 58 0 7 510.0 first move/build/convert-type line r55
+  Pantheon tjorn 140 190 28 0 3 0.0 first move/build/convert-type line r152
+  Cookie SE senja 96 150 44 0 2 575.0 first move/build/convert-type line r106
+  Cookie SE dovre 63 190 43 0 2 537.5 first move/build/convert-type line r80
+  Cookie SE hallands 54 190 63 0 11 1065.0 first move/build/convert-type line r70
+  TF dovre 54 190 121 0 6 585.0 first move/build/convert-type line r93

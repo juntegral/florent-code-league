@@ -1,0 +1,9 @@
+$ python3 -I experiments/2026-11-27-arg12-fix/costfix.py
+games 86, raids (first offensive placer, offensive spikes <= r150) whose first spike is a hit: 72
+ALL           raids 72 | cost miss U/D0 31  U/D1 44  P/D0 31  P/D1 44 | median gain U 222.0 P 222.0 (bld 108, cutU 37.0) spent 211.7 walk 15
+Cookie SE     raids 20 | cost miss U/D0  8  U/D1 10  P/D0  8  P/D1 10 | median gain U 335.0 P 335.0 (bld 118, cutU 37.0) spent 300.7 walk 13
+EMPEROR Tung  raids 14 | cost miss U/D0  7  U/D1  7  P/D0  7  P/D1  7 | median gain U 378.0 P 378.0 (bld 208, cutU 62.0) spent 373.8 walk 15
+Erebus        raids 13 | cost miss U/D0  9  U/D1 12  P/D0  9  P/D1 12 | median gain U 120.0 P 120.0 (bld 104, cutU 36.0) spent 211.1 walk 14
+Pantheon      raids 10 | cost miss U/D0  5  U/D1  6  P/D0  5  P/D1  6 | median gain U 198.0 P 198.0 (bld 108, cutU 36.0) spent 170.5 walk 17
+Torsko        raids 15 | cost miss U/D0  2  U/D1  9  P/D0  2  P/D1  9 | median gain U 272.0 P 272.0 (bld 86, cutU 72.0) spent 108.6 walk 31
+break-even delay (rounds, P reading): quartiles 0.0 14.960000000000003 52.44; raids passing with delay <= 10: 38, <= 20: 32, <= 30: 25 of 72

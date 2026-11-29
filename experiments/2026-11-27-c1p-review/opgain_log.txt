@@ -1,0 +1,35 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-review/opgain.py
+counted-hit raids 23
+old cut-flow gain (2.5 x cut rounds) median 90.0 sum 2910 | ledger opponent side 2.5 x op median 267.5 sum 6012 | op > old flow in 14 / 23
+scale term: select.py 20/s0 x spend median 128.7 sum 2960 | per-build exact median 92 sum 2160 | ratio of sums 0.73
+(a) old gain, spawn in place of delay, select.py scale term: cost miss 21 / 23, L median -164.3
+(a') old gain, exact scale term: cost miss 20 / 23, L median -121.3
+(b) ledger, us = 0 (predict Lsp), select.py scale term: cost miss 12 / 23, L median -23.69999999999999
+(b') ledger, us = 0, exact scale term: cost miss 10 / 23, L median 22.30000000000001
+(c) ledger, us = v28 measured (P4 failing side), select.py scale term: cost miss 14 / 23, L median -155.39999999999998
+(d) ledger, us = -40 (P4 lower edge), exact scale term: cost miss 14 / 23, L median -77.69999999999999
+
+per raid: team map b1 close | old_flow op25 after-first-spike | us | spawn value, scale term, exact
+  Erebus fano 148 190 | 90.0 95.0 95.0 | 0 | 70 18.1 18
+  Erebus dovre 66 190 | 0.0 -22.5 -12.5 | 0 | 56 38.6 31
+  Erebus hallands 55 190 | 100.0 335.0 335.0 | -291 | 54 153.0 107
+  Erebus tjorn 32 190 | 0.0 0.0 0.0 | -287 | 54 77.3 71
+  Torsko senja 87 123 | 45.0 -45.0 -15.0 | 62 | 55 136.3 100
+  Torsko fano 49 116 | 0.0 0.0 0.0 | 0 | 72 92.0 76
+  Torsko dovre 48 190 | 182.5 375.0 375.0 | -132 | 56 118.4 92
+  Torsko hallands 44 190 | 217.5 577.5 577.5 | -91 | 54 197.0 143
+  EMPEROR Tu dovre 62 190 | 180.0 267.5 267.5 | 0 | 56 94.4 76
+  EMPEROR Tu hallands 45 190 | 190.0 745.0 745.0 | -52 | 54 267.4 164
+  O(1) dovre 71 190 | 197.5 482.5 482.5 | -127 | 56 132.1 96
+  O(1) hallands 44 190 | 280.0 682.5 682.5 | -421 | 54 215.2 145
+  O(1) tjorn 100 190 | 80.0 55.0 67.5 | -171 | 54 110.6 89
+  Merch Trad dovre 103 190 | 90.0 -312.5 -312.5 | -99 | 56 132.5 94
+  Merch Trad heimaey 48 190 | 62.5 207.5 207.5 | 22 | 55 148.2 88
+  The Flotte senja 76 95 | 25.0 25.0 25.0 | 4 | 55 186.7 123
+  The Flotte heimaey 36 190 | 90.0 -810.0 -810.0 | -199 | 55 125.8 90
+  Pantheon hallands 45 190 | 25.0 510.0 510.0 | -279 | 54 133.4 102
+  Pantheon tjorn 140 190 | 0.0 0.0 0.0 | -30 | 54 72.3 64
+  Cookie SE senja 96 150 | 375.0 657.5 575.0 | -24 | 54 85.6 79
+  Cookie SE dovre 63 190 | 170.0 537.5 537.5 | -4 | 56 106.6 73
+  Cookie SE hallands 54 190 | 330.0 1065.0 1065.0 | -183 | 54 190.2 136
+  TF dovre 54 190 | 180.0 585.0 585.0 | -42 | 56 128.7 103

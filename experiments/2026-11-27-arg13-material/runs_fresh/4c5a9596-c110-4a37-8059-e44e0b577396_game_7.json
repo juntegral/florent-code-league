@@ -1,0 +1,77 @@
+{
+ "gid": "4c5a9596-c110-4a37-8059-e44e0b577396_game_7",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 462564822,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 138
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 138
+    }
+   ],
+   "rounds": [
+    138,
+    138
+   ],
+   "cpu": {
+    "turns": 829,
+    "p50": 163,
+    "p99": 708,
+    "max": 1107,
+    "tle": 0,
+    "core_p99": 570,
+    "core_max": 1107
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 21
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 21,
+   "r_div_cf": null,
+   "react_from": 20,
+   "arm_react": "react_k1b26log_20",
+   "cf_react": "react_baselog_20",
+   "r_part": 21,
+   "arm_react_vs_server_first_div": 21,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 305
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 138
+    }
+   },
+   "rounds": {
+    "arm": 305,
+    "cf": 138
+   }
+  }
+ }
+}

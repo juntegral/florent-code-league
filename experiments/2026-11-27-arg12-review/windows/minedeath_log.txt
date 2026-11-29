@@ -1,0 +1,76 @@
+$ python3 -I experiments/2026-11-27-arg12-count/minedeath.py
+EMPEROR Tung v20 | mine deaths 2 | moved onto the mine tile that round 2 | thrown (jump > 1 step) 2 | E launcher at Chebyshev 1 the round before 1 | stood next to the mine tile earlier 0
+      of those with a launcher beside: every such launcher born in the last two rounds (built next to our builder) 0
+Erebus       v20 | mine deaths 13 | moved onto the mine tile that round 13 | thrown (jump > 1 step) 11 | E launcher at Chebyshev 1 the round before 9 | stood next to the mine tile earlier 8
+      of those with a launcher beside: every such launcher born in the last two rounds (built next to our builder) 6
+Erebus       v27 | mine deaths 71 | moved onto the mine tile that round 71 | thrown (jump > 1 step) 65 | E launcher at Chebyshev 1 the round before 56 | stood next to the mine tile earlier 27
+      of those with a launcher beside: every such launcher born in the last two rounds (built next to our builder) 11
+Pantheon     v20 | mine deaths 11 | moved onto the mine tile that round 11 | thrown (jump > 1 step) 11 | E launcher at Chebyshev 1 the round before 5 | stood next to the mine tile earlier 3
+      of those with a launcher beside: every such launcher born in the last two rounds (built next to our builder) 3
+Pantheon     v27 | mine deaths 9 | moved onto the mine tile that round 9 | thrown (jump > 1 step) 8 | E launcher at Chebyshev 1 the round before 7 | stood next to the mine tile earlier 2
+      of those with a launcher beside: every such launcher born in the last two rounds (built next to our builder) 4
+thrown deaths by round (opp: <=150 / <=300 / all), and the mine tile's Chebyshev distance to E's core block (median):
+  EMPEROR Tung 1 / 2 / 2  d_Ecore median 2  games with >=1 thrown death 1
+  Erebus       3 / 20 / 76  d_Ecore median 13  games with >=1 thrown death 10
+  Pantheon     3 / 14 / 19  d_Ecore median 5  games with >=1 thrown death 6
+rows (opp, version, map, round, moved, thrown, next_to_before, d_Ecore, mine_born, builder_born):
+  ('EMPEROR Tung', 20, 'dovre', 123, True, True, False, 2, 28, 1, ('539a6e1a-6e63-46ca-ac66-b7b7ade68051', 4))
+  ('EMPEROR Tung', 20, 'dovre', 292, True, True, False, 2, 168, 143, ('539a6e1a-6e63-46ca-ac66-b7b7ade68051', 4))
+  ('Erebus', 20, 'dovre', 165, True, True, False, 4, 33, 2, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 294, True, True, True, 11, 284, 1, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 354, True, False, True, 14, 300, 3, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 567, True, False, True, 14, 362, 178, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 734, True, True, False, 16, 423, 686, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 839, True, True, False, 17, 417, 752, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'dovre', 961, True, True, True, 20, 433, 693, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 4))
+  ('Erebus', 20, 'fano', 27, True, True, False, 5, 20, 0, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 3))
+  ('Erebus', 20, 'hallands', 209, True, True, True, 8, 190, 2, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 5))
+  ('Erebus', 20, 'hallands', 301, True, True, True, 15, 264, 0, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 5))
+  ('Erebus', 20, 'hallands', 306, True, True, True, 17, 269, 1, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 5))
+  ('Erebus', 20, 'hallands', 333, True, True, False, 17, 308, 228, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 5))
+  ('Erebus', 20, 'tjorn', 265, True, True, True, 11, 160, 2, ('ee861731-a01d-44f7-a78b-f724e9a5d10d', 6))
+  ('Erebus', 27, 'dovre', 195, True, True, False, 10, 186, 2, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 318, True, True, True, 20, 307, 3, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 441, True, False, True, 18, 302, 1, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 547, True, True, False, 25, 463, 446, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 612, True, True, False, 23, 471, 566, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 643, True, True, False, 5, 420, 213, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 648, True, True, True, 6, 207, 461, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 670, True, True, False, 25, 651, 336, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 686, True, True, False, 22, 455, 629, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 738, True, True, False, 23, 708, 687, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 749, True, True, False, 5, 660, 660, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 753, True, True, False, 22, 696, 704, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 819, True, True, False, 5, 757, 665, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 835, True, True, False, 22, 491, 770, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 858, True, True, True, 4, 265, 768, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 918, True, True, True, 20, 450, 854, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'dovre', 952, True, True, False, 17, 239, 756, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 4))
+  ('Erebus', 27, 'fano', 21, True, True, False, 4, 17, 0, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'fano', 169, True, True, False, 4, 138, 3, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'fano', 188, True, True, False, 4, 131, 108, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'fano', 222, True, True, False, 5, 220, 189, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'fano', 291, True, True, False, 5, 216, 240, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'fano', 294, True, True, False, 4, 263, 2, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 3))
+  ('Erebus', 27, 'hallands', 260, True, True, False, 14, 244, 3, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 352, True, True, False, 14, 264, 2, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 499, True, True, True, 5, 177, 1, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 553, True, True, False, 7, 509, 0, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 635, True, True, False, 19, 602, 592, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 704, True, True, False, 20, 334, 658, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 733, True, True, False, 16, 470, 700, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 762, True, True, False, 21, 729, 734, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 790, True, True, False, 14, 232, 760, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 858, True, True, False, 6, 725, 788, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 859, True, True, True, 6, 857, 636, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 954, True, True, False, 20, 466, 884, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'hallands', 963, True, True, False, 13, 536, 816, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 5))
+  ('Erebus', 27, 'heimaey', 152, True, True, True, 5, 146, 3, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 7))
+  ('Erebus', 27, 'heimaey', 230, True, True, False, 10, 203, 0, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 7))
+  ('Erebus', 27, 'heimaey', 281, True, True, False, 12, 255, 264, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 7))
+  ('Erebus', 27, 'heimaey', 286, True, True, False, 9, 273, 1, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 7))
+  ('Erebus', 27, 'senja', 300, True, True, False, 17, 271, 3, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 1))
+  ('Erebus', 27, 'senja', 307, True, True, False, 17, 281, 0, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 1))
+  ('Erebus', 27, 'senja', 318, True, True, True, 17, 266, 1, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 1))
+  ('Erebus', 27, 'senja', 321, True, True, True, 12, 312, 2, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 1))
+  ('Erebus', 27, 'senja', 416, True, False, True, 18, 314, 339, ('2e944f24-c948-4edb-8bd6-cd65522a98e3', 1))

@@ -9,8 +9,10 @@ import eco_sched
 import eco_script
 import dec_line
 import dec_strike
+import defend
+import world_econ
 import world_home
-from run_dlog import dl
+from run_dlog import dl, p3
 from mapmem import K_CONV, K_HARV, KINDMAP, MapMem
 
 
@@ -47,6 +49,8 @@ class CoreUnit:
         self.tvalid = 0
         self.tkind = 0
         self.alarm = 0
+        self.hit_until = 0        # push (v35t): the round until which the last HP loss of my core holds the push pulse
+        self.push_n = {"reopen": 0, "runs": 0, "raid_stop": 0}
         self.workers = {}         # number -> {"id", "last", "idle", "born"}
         self.pulsers = []
         self.pulse_on = 0
@@ -75,6 +79,10 @@ class CoreUnit:
         self.line = dec_line.CoreLine(self, cfg)      # the line answer and the duel, core side (dec_line.core_turn)
         self.stats = self.hs.stats                    # report lines only (botcore.account)
         self.volt_done = set()
+        self.lam = world_econ.LamState(cfg)    # econ.lambda (v48): lambda, R*, Voltium just in time
+        self.lam_on = self.lam.on
+        self.rg_blocked = {}      # regrow.reopen (v46): ore (x, y) -> R_BLOCKED ends so far
+        self.rg_next = {}         # regrow.reopen (v46): ore (x, y) -> first round of its next try after a block
         self.volt_blocked = set()
         self.volt_last = 0
         self.volt_last_r = 0
@@ -91,6 +99,34 @@ class CoreUnit:
         self.raid_num = None      # the raider's worker number
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
         self.raid_block = False   # the raider died: no raider again (13.2 O2; the unblock by a reopened closed ore went with chain.avoid)
+        # package 3 C1 raid.off (docs/selection-argument-12.md 3.1, 12.10 C1-1..C1-4): raid_num / raid_block are shared with
+        # raid.dry (never both on: params.as_cfg); raid_ever: a raider was named once (S_NEWNUM carries the raid word from
+        # then on, C1-3); the `raid wait` line went out (once a game, 13.3) and the per-condition round counts
+        self.raid_off = bool(cfg["raid"]["off"])
+        self.raid_ever = False
+        self.raid_r_name = None
+        self.raid_wait_done = False
+        self.raid_wait_n = {"noidle": 0, "hit": 0, "noenemy": 0, "base": 0, "nonum": 0, "noti": 0, "late": 0, "early": 0, "gap": 0, "home": 0}
+        # v33 raid.pick "spawn" (argument 12 15.1, 16.3): the core spawns the raider; raid_sp its number while it is in
+        # workers (n_eco leaves it out); raid.sd: the round it self-destructs (the core drops it from workers then)
+        self.raid_pick = cfg["raid"]["pick"]
+        self.raid_sd = int(cfg["raid"]["sd"] or 0)
+        self.raid_after = cfg["raid"]["spawn_after"]       # v33b: False or (n live Ti lines into the core, round)
+        self.raid_sp = None
+        # v33x raid.again (roam only): re-name a raider after an end while r < raid_again; raid_k re-names so far,
+        # raid_past the living workers that raided (their rd_done), raid_next the first round a re-name may come
+        self.raid_again = int(cfg["raid"]["again"] or 0) if self.raid_pick == "roam" else 0
+        # v47 siege.keep (n, r0, r1, cap): a raider that dies is spawned (raid.pick "spawn") or named (roam) again, 20
+        # rounds after, while r < r1, and my core losing HP does not take the name back inside the window (spikes._siege_off)
+        self.siege_keep = cfg["siege"]["keep"]
+        # v49 strike.finish: the siege runs inside the v44 raid (spikes._siege_now), so the raider's naming keeps v44's
+        # rules (raid.again, no 20-round gap after a death): rusht fano B, v44 named again at r83, the siege rules not
+        self.siege_name = bool(self.siege_keep) and not cfg["strike"]["finish"]
+        if self.siege_name:
+            self.raid_again = max(self.raid_again, int(self.siege_keep[2]))
+        self.raid_k = 0
+        self.raid_past = set()
+        self.raid_next = 0
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -275,8 +311,9 @@ class CoreUnit:
         if hp < self.last_hp:
             self.threat_until = r + 10
             self.alarm_until = r + dc["alarm_hold"]
+            self.hit_until = r + dc["alarm_hold"]
         self.last_hp = hp
-        if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"]:
+        if self.strike.wants_hp_hist() or self.cfg["raid"]["dry"] or self.raid_off:
             self.hp_hist.append(hp)
             if len(self.hp_hist) > dc["alarm_hold"] + 1:
                 self.hp_hist.pop(0)
@@ -362,6 +399,10 @@ class CoreUnit:
                 continue
             self.last_rep[s] = v
             x, y, typ, sender, stamp, _ = comms.unpack_report(v)
+            roam = 0
+            if self.raid_off and typ == comms.R_HB:
+                roam = sender & comms.HB_ROAM       # raid.off (14.1): the heartbeat of an explore / guard / sweep turn
+                sender &= ~comms.HB_ROAM
             hbx = sender & (comms.HB_EXT | comms.HB_PEND) if self.ti_hb else 0     # fold alone: the heartbeat's extras
             if self.ti_hb:
                 sender &= 7
@@ -373,6 +414,8 @@ class CoreUnit:
                         w["idle"] = r
                 elif typ == comms.R_HB:
                     w["idle"] = -1
+                if self.raid_off and (typ == comms.R_IDLE or typ == comms.R_HB):
+                    w["roam"] = bool(roam)          # raid.off (14.1): a raider candidate though busy
                 if self.ahead_on and (typ == comms.R_IDLE or typ == comms.R_HB):
                     if self.ti_hb:
                         # fold alone: no HB_EXT = no enemy titanium harvester known to that builder
@@ -386,6 +429,8 @@ class CoreUnit:
                 self.add_ore(ct, x, y, 0)
             elif typ == comms.R_VOLT:
                 self.add_ore(ct, x, y, 1)
+            elif typ == comms.R_SQUAD and x == 3 and self.raid_off:
+                self.raid_off_end(ct, r, sender, y)     # raid.off (C1-4): the raider's own end (nocand / nopath)
             elif typ == comms.R_SQUAD:
                 self.strike.report(sender, x, y)
             elif typ == comms.R_DONE or typ == comms.R_BLOCKED:
@@ -393,6 +438,8 @@ class CoreUnit:
                     self.volt_done.add((x, y))
                 if w is not None:
                     w["pend"] = False       # fold: its R_DONE is out, the closed ore counts (ti_done)
+                if self.lam_on:
+                    self.lam.on_end(self, typ, x, y, r)     # econ.lambda (v48): a cut ore's end (laid again or not)
                 if dec_claim.core_done(self, typ, x, y, sender, r):
                     continue        # claim.contest used it up (dec_claim)
                 dec_claim.core_ended(self, x, y, sender, typ, r)        # claim.ghost "core": who ended this ore
@@ -404,6 +451,7 @@ class CoreUnit:
                         self.ti_done[i] = r     # fold: a titanium harvester of mine (ti_installed)
                 if typ == comms.R_BLOCKED:
                     self.ore_entr.pop((x, y), None)
+                    self.rg_blocked[(x, y)] = self.rg_blocked.get((x, y), 0) + 1      # regrow.reopen's back-off (v46)
                     if (x, y) in self.ores and self.ores[(x, y)]["kind"] == 1:
                         self.volt_blocked.add((x, y))
             elif typ == comms.R_REOPEN and x == 63 and y == 63:
@@ -421,6 +469,8 @@ class CoreUnit:
                 if e is not None and e["state"] == comms.ST_CLOSED:
                     e["state"] = comms.ST_OPEN
                     e["asg"] = comms.ASG_NONE
+                    if self.lam_on and (x, y) in self.lam.done:
+                        self.lam.on_cut(self, e, r)     # econ.lambda (v48): my delivered ore's line was cut
                 elif e is None:
                     self.add_ore(ct, x, y, 0)
             elif typ == comms.R_ENEMY_CORE:
@@ -508,12 +558,215 @@ class CoreUnit:
                         r, self.raid_num, self.raid_dry_n, stock, ct.get_hp(), self.clock_rho(), self.strike.phase),
                         file=sys.stderr)
 
+    def raid_off_step(self, ct, r):
+        """raid.off (C1, docs/selection-argument-12.md 3.1 (ㄱ), 12.6, 12.10 C1-1, 13.3): once the four conditions hold
+        together (not an economy map, an enemy core known or guessed, my core not losing HP over alarm_hold, an idle
+        worker), the lowest such worker is the raider, one a game. Idle: an R_IDLE heartbeat or (14.1) a busy heartbeat with
+        HB_ROAM (its turn was explore, guard or sweep; R_IDLE ones first, then the smallest number), not pulsing, not
+        culled, not in the squad, not a home holder, and not the owner of a board claim (assign's busy: a ghost owner is
+        not idle, 12.6). Ends here: the raider left the workers (dead) or my core is losing HP (hit: the name goes back, the builder
+        returns to the base's work); either way, and after the raider's own end (raid_off_end), no raider again.
+        `DL pkg3 raid wait` once a game at the first round some condition fails (all failing ones, 13.3), and every 100
+        rounds until a name the failing rounds per condition (`raid waitsum`)."""
+        if not self.raid_off or self.eco:
+            return
+        if self.push_on(r) and self.cfg["push"]["raid_stop"]:
+            if self.raid_num is not None:
+                # push.raid_stop (v35t): the name goes back; the builder returns to the base's work (spikes.raid_commit)
+                self.push_n["raid_stop"] += 1
+                p3(self.cfg, ct, None, "push raid_stop", (self.cx, self.cy), "n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                dl(self.cfg, ct, "push", "raid_stop", "n%d" % self.raid_num, (self.cx, self.cy))
+                self.raid_sd_drop(ct, r)
+                self.raid_num = None
+            self.raid_block = True
+            return
+        if self.raid_num is None and self.lam.gated("raid", world_econ.RHO_SIEGE):
+            return      # econ.lambda (v48): no raider named while titanium buys more than a siege spike (rho 12)
+        spawn = self.raid_pick == "spawn"
+        if self.raid_sp is not None and self.raid_sp not in self.workers:
+            self.raid_sp = None
+        if self.raid_num is not None:
+            if self.raid_num not in self.workers:
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                self.raid_ended(r, 20 if self.siege_name else 0)
+            elif self.clock_rho() > 0 and not (self.siege_keep and self.siege_keep[1] <= r < self.siege_keep[2]
+                                               and not self.cfg["strike"]["finish"]):
+                # v49 strike.finish: my core losing HP ends the raid inside the siege window too (v44's rule; v49 fano A
+                # vs rusht: the raider stayed at the enemy core while a rush sentinel shot my core r104-603)
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
+                    self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
+                self.raid_sd_drop(ct, r)
+                self.raid_ended(r, 0)
+            elif spawn and self.raid_sd and r >= self.raid_sd:
+                p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=close n=%d since=%d" % (self.raid_num, self.raid_r_name))
+                self.raid_sd_drop(ct, r)
+                self.raid_num = None
+                self.raid_block = True
+            return
+        if self.raid_block:
+            return
+        if spawn:
+            if self.raid_ever and self.siege_keep:
+                if r >= self.raid_again:
+                    self.raid_block = True
+                    return
+                if r < self.raid_next:
+                    return
+            try:
+                self.raid_spawn_step(ct, r)
+            except Exception:
+                pass            # the base's turn goes on (16.9 B8: the spawn step catches its own exceptions)
+            return
+        fail = []
+        en = self.mem.enemy_guess((self.cx, self.cy))
+        if en is None:
+            fail.append("noenemy")
+        if self.clock_rho() > 0:
+            fail.append("hit")
+        busy = set(e["asg"] for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
+        hold = world_home.holders(self.hs, self) if self.hs.on else set()
+        # 14.1: an idle worker (R_IDLE) or one whose last heartbeat came from an explore / guard / sweep turn (HB_ROAM);
+        # idle first, then the smallest number
+        idle = sorted((0 if w["idle"] >= 0 else 1, n) for n, w in self.workers.items()
+                      if (w["idle"] >= 0 or w.get("roam")) and n not in self.pulsers and
+                      n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy and
+                      n not in self.raid_past)
+        if not idle:
+            fail.append("noidle")
+        if self.raid_ever:
+            # raid.again (v33x): a re-name only before raid_again, after the gap, and with >= 2 other workers at home
+            if r >= self.raid_again:
+                self.raid_block = True
+                return
+            if r < self.raid_next:
+                fail.append("gap")
+            elif idle and sum(1 for m in self.workers if m != idle[0][1] and m not in self.pulsers and
+                              m not in self.strike.squad) < 2:
+                fail.append("home")
+        if fail:
+            for k in fail:
+                self.raid_wait_n[k] += 1
+            if not self.raid_wait_done:
+                self.raid_wait_done = True
+                p3(self.cfg, ct, None, "raid wait", (self.cx, self.cy), "why=%s workers=%d" % (",".join(fail), len(self.workers)))
+            if r % 100 == 99:
+                p3(self.cfg, ct, None, "raid waitsum", (self.cx, self.cy), " ".join(
+                    "%s=%d" % (k, self.raid_wait_n[k]) for k in ("noidle", "hit", "noenemy")))
+            return
+        roam = idle[0][0]
+        n = idle[0][1]
+        again = 0
+        if self.raid_ever:
+            self.raid_k += 1
+            again = self.raid_k
+        self.raid_num = n
+        self.raid_ever = True
+        self.raid_r_name = r
+        self.cull.discard(n)
+        self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
+        claimed = sum(1 for e in self.ores.values() if e["state"] == comms.ST_CLAIMED and e["asg"] == n)
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d ti=%d claimed=%d idle_since=%d roam=%d en=%d,%d again=%d" % (
+            n, r, ct.get_global_resources(), claimed, self.workers[n]["idle"], roam, en[0], en[1], again))
+        dl(self.cfg, ct, "raid.off", "name", "n%d" % n, (self.cx, self.cy))
+
+    def raid_sd_drop(self, ct, r):
+        """raid.pick "spawn": the raider self-destructs this round (its own side, spikes.raid_commit / Builder.turn), so it
+        leaves workers now (the sched_spawn deaths form): n_alive and the numbers do not wait for liveness."""
+        n = self.raid_sp
+        if self.raid_pick != "spawn" or n is None:
+            return
+        if n in self.workers:
+            del self.workers[n]
+            self.release(n)
+            self.cull.discard(n)
+        self.raid_sp = None
+        p3(self.cfg, ct, None, "raid sd", (self.cx, self.cy), "n=%d r=%d" % (n, r))
+
+    def n_eco(self, ct):
+        """The economy builders: n_alive without the spawned raider (raid.pick "spawn"; = n_alive otherwise). The unit
+        count bound still holds (a dead raider not yet out of workers is not subtracted twice)."""
+        if self.raid_sp is None or self.raid_sp not in self.workers:
+            return self.n_alive(ct)
+        return min(len(self.workers) - 1, max(0, ct.get_unit_count() - 1))
+
+    def raid_spawn_step(self, ct, r):
+        """raid.pick "spawn" (argument 12 15.1, 16.9 B2): the first round the C1 conditions hold (not an economy map: the
+        caller; an enemy core known or guessed; my core not losing HP) and the economy builders are at target_builders, a
+        free number < n_max, Ti >= builder + harvester + reserve_ti and the spawn gap passed: one builder is spawned and
+        named the raider the same round (the S_NEWNUM slot carries its number and the raid word). One a game."""
+        fail = []
+        en = self.mem.enemy_guess((self.cx, self.cy))
+        if en is None:
+            fail.append("noenemy")
+        if self.clock_rho() > 0:
+            fail.append("hit")
+        if en is not None and self.raid_sd and r + max(abs(en[0] - self.cx), abs(en[1] - self.cy)) >= self.raid_sd:
+            fail.append("late")         # it could not reach the enemy core before its raid.sd round
+        if self.raid_after and r < self.raid_after[1] and self.hs.n_live_in < self.raid_after[0]:
+            fail.append("early")        # raid.spawn_after (v33b): the opening economy first
+        tb = self.target_builders(ct, r)
+        ne = self.n_eco(ct)
+        if ne < tb or self.cull or self.n_spawned < self.n_open:
+            fail.append("base")
+        if not [n for n in range(self.n_max) if n not in self.workers]:
+            fail.append("nonum")
+        bc = self.cfg["bots"]
+        ti0 = ct.get_global_resources()
+        if ti0 < ct.get_builder_bot_cost() + ct.get_harvester_cost() + bc["reserve_ti"] or \
+                r - self.last_spawn < bc["spawn_gap"]:
+            fail.append("noti")
+        if fail:
+            for k in fail:
+                self.raid_wait_n[k] += 1
+            if not self.raid_wait_done:
+                self.raid_wait_done = True
+                p3(self.cfg, ct, None, "raid wait", (self.cx, self.cy), "why=%s workers=%d" % (",".join(fail), len(self.workers)))
+            if r % 100 == 99:
+                p3(self.cfg, ct, None, "raid waitsum", (self.cx, self.cy), " ".join(
+                    "%s=%d" % (k, v) for k, v in sorted(self.raid_wait_n.items())))
+            return
+        sc = ct.get_scale_percent() if self.cfg["debug"]["log"] else 0
+        num = self.spawn(ct, r, raid=en)
+        if num is None:
+            return
+        self.raid_num = num
+        self.raid_sp = num
+        self.raid_ever = True
+        self.raid_r_name = r
+        self.stats["raid_named"] = self.stats.get("raid_named", 0) + 1
+        p3(self.cfg, ct, None, "raid spawn", (self.cx, self.cy), "n=%d r=%d ti0=%d ti=%d s=%s target=%d n_eco=%d nalive=%d live_in=%d" % (
+            num, r, ti0, ct.get_global_resources(), sc, tb, ne, self.n_alive(ct), self.hs.n_live_in))
+        p3(self.cfg, ct, None, "raid name", (self.cx, self.cy), "n=%d r=%d pick=spawn en=%d,%d" % (num, r, en[0], en[1]))
+        dl(self.cfg, ct, "raid.off", "name", "n%d" % num, (self.cx, self.cy))
+
+    def raid_off_end(self, ct, r, sender, y):
+        """raid.off (C1-4): the raider's R_SQUAD x = 3 report (y = 1 nocand, 2 nopath; spikes.raid_commit): its raid
+        ended on its side; no raider again."""
+        if self.raid_num is not None and sender == self.raid_num:
+            p3(self.cfg, ct, None, "raid closed", (self.cx, self.cy), "why=%s n=%d since=%d" % (
+                "nocand" if y == 1 else "nopath" if y == 2 else "y%d" % y, sender, self.raid_r_name))
+            self.raid_sd_drop(ct, r)
+            self.raid_ended(r, 40)
+
+    def raid_ended(self, r, gap):
+        """The raider's end (dead, hit, nocand / nopath): no raider again (v31), or with raid.again (v33x) a re-name may
+        come from round r + gap while r < raid_again (the ended raider, if alive, is never named again: its rd_done)."""
+        n = self.raid_num
+        self.raid_num = None
+        if self.raid_again and r < self.raid_again:
+            if n is not None and n in self.workers:
+                self.raid_past.add(n)
+            self.raid_next = max(self.raid_next, r + gap)
+        else:
+            self.raid_block = True
+
     # ---- workers
     def liveness(self, ct, r):
         dead = [n for n, w in self.workers.items() if r - w["last"] > self.dead_after]
         # the unit count is a hard upper bound on living builders (stage A builds no turrets)
         for n in dead:
             del self.workers[n]
+            self.raid_past.discard(n)
             self.release(n)
             if n in self.pulsers:
                 self.pulsers.remove(n)
@@ -549,27 +802,62 @@ class CoreUnit:
         if a:
             keep = self.strike.home_keep(self)      # strike.home_keep (dec_strike)
             return min(self.n_max, max(self.n_open, a + keep))   # da-5: two stay home
-        return min(self.n_max, self.n_open)
-
-    def spawn(self, ct, r):
+        base = min(self.n_max, self.n_open)
         bc = self.cfg["bots"]
-        if not bc["respawn"] and self.n_spawned >= self.n_open:
+        if not bc["lean"] or r < bc["lean_from"] or self.alarm or self.clock_rho() > 0 or \
+                ct.get_hp() < ct.get_max_hp() or defend.core_reserve(self.cfg, self, ct):
+            return base
+        # bots.lean (v36): the builders with work, plus one for queued work no idle builder takes
+        ne = self.n_eco(ct)
+        idle = sum(1 for n, w in self.workers.items() if w["idle"] >= 0 and n != self.raid_num and n != self.raid_sp)
+        extras_ok = self.rate >= 72.0
+        opn = sum(1 for e in self.ores.values() if e["state"] == comms.ST_OPEN and (extras_ok or not e.get("extra")))
+        t = ne - idle + (1 if opn > idle else 0)
+        if t < ne and not self.lean_worth(ct, r):
+            t = ne          # the saving does not pay a later respawn yet: no cull
+        return max(bc["lean"], min(base, t))
+
+    def lean_worth(self, ct, r):
+        """bots.lean (v36): a builder's +20 on the scale (R-SCALE-06) costs 0.2 x base spending a round; with the income
+        spent, base spending = income / scale. Cull when that saving to the game's end (round 1000) beats a later respawn
+        (30 x scale)."""
+        try:
+            sc = float(ct.get_scale_percent())
+            if sc > 10:
+                sc = sc / 100.0
+        except Exception:
+            return True
+        if sc <= 0.2:
             return False
-        if self.n_alive(ct) >= self.target_builders(ct, r):
-            return False
-        if self.cull:
-            return False
-        if r - self.last_spawn < bc["spawn_gap"]:
-            return False
-        if ct.get_global_resources() < ct.get_builder_bot_cost() + bc["reserve_ti"]:
-            return False
+        H = max(0, 1000 - r)
+        return 0.2 * (2.5 + self.rate) / sc * H > 30.0 * (sc - 0.2)
+
+    def spawn(self, ct, r, raid=None):
+        """raid: None (the base's spawn: True / False), or the enemy core (x, y) for raid.pick "spawn" (its caller checked
+        the conditions; the builder is born on the ring side facing it; returns its number or None)."""
+        bc = self.cfg["bots"]
+        fail = False if raid is None else None
+        if raid is None:
+            if not bc["respawn"] and self.n_spawned >= self.n_open:
+                return False
+            if self.n_eco(ct) >= self.target_builders(ct, r):
+                return False
+            if self.cull:
+                return False
+            if r - self.last_spawn < bc["spawn_gap"]:
+                return False
+            keep = bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
+            if self.lam_on and self.cfg["lam"]["tier"]:
+                keep = max(bc["reserve_ti"], self.lam.rstar)    # econ.tier (v48): R* replaces the spawn keeps
+            if ct.get_global_resources() < ct.get_builder_bot_cost() + keep:
+                return False
         free = [n for n in range(self.n_max) if n not in self.workers]
         if not free:
-            return False
+            return fail
         num = free[0]
-        fo = dec_claim.first_open(self)
+        fo = dec_claim.first_open(self) if raid is None else {"x": raid[0], "y": raid[1]}
         sc = self.script
-        if sc is not None and sc.get("owners"):
+        if raid is None and sc is not None and sc.get("owners"):
             # spawn beside the side of the core that faces this builder's first ore of the plan
             for k, o in enumerate(sc["order"]):
                 if sc["owners"][k] == num:
@@ -610,7 +898,7 @@ class CoreUnit:
         if best is None:
             if reach:
                 self.stats["safe_held"] = self.stats.get("safe_held", 0) + 1
-            return False
+            return fail
         if reach and any(ct.can_spawn(Position(x, y)) for x, y in reach):
             self.stats["safe_moved"] = self.stats.get("safe_moved", 0) + 1     # a free ring tile in reach was passed over
         new_id = ct.spawn_builder(best)
@@ -621,16 +909,82 @@ class CoreUnit:
         dec_claim.core_worker_new(self, num, r)
         self.n_spawned += 1
         self.last_spawn = r
-        return True
+        return True if raid is None else num
 
     # ---- pulse (destroy and rebuild a harvester every round) and culling
+    def push_on(self, r):
+        """push.from (v35t): the late titanium push is on (off an economy map, from push.from)."""
+        f = self.cfg["push"]["from"]
+        return bool(f) and not self.eco and r >= f
+
+    def push_step(self, ct, r):
+        """push.reopen (v35t): every push.reopen rounds in the push, with the stock >= push.reopen_ti, every closed titanium
+        ore is open again (the R_REOPEN form, process_reports), so an idle builder retries its harvester and chain."""
+        pc = self.cfg["push"]
+        if not pc["reopen"] or not self.push_on(r) or (r - pc["from"]) % pc["reopen"] != 0:
+            return
+        if ct.get_global_resources() < pc["reopen_ti"]:
+            return
+        n = 0
+        for e in self.ores.values():
+            if e["kind"] == 0 and e["state"] == comms.ST_CLOSED:
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+                n += 1
+        if n:
+            self.push_n["reopen"] += n
+            p3(self.cfg, ct, None, "push reopen", (self.cx, self.cy), "r=%d n=%d ti=%d" % (r, n, ct.get_global_resources()))
+            dl(self.cfg, ct, "push", "reopen", "n=%d" % n, (self.cx, self.cy))
+
+    def regrow_step(self, ct, r):
+        """regrow.reopen (v46, docs/build-v46-2026-11-29.md): every regrow.reopen rounds, while my titanium inflow at the
+        entrances (rate / 2.5 = delivering harvesters, R-HAR-02) is below the target 1 + r / 40 (at most regrow.cap) and the
+        stock is >= regrow.reopen_ti, every closed titanium ore is open again (push_step's form): a delivering harvester
+        ends at once as delivered, a cut one is planned again (regrow.reuse lays over its dead conveyors), a blocked ore is
+        tried again. Not on an economy map (its script plans the lines)."""
+        g = self.cfg["regrow"]
+        if not g["on"] or not g["reopen"] or self.eco or r < g["reopen"] or r % g["reopen"] != 0:
+            return
+        target = min(g["cap"], 1 + r // 40)
+        have = self.rate / 2.5
+        if have >= target - 0.5 or ct.get_global_resources() < g["reopen_ti"]:
+            return
+        if any(e["kind"] == 0 and e["state"] != comms.ST_CLOSED for e in self.ores.values()):
+            return          # titanium work is on the board (open or taken): no reopen on top of it
+        n = 0
+        bl = self.rg_blocked
+        for (x, y), e in self.ores.items():
+            if e["kind"] == 0 and e["state"] == comms.ST_CLOSED:
+                k = bl.get((x, y), 0)
+                if k and r < self.rg_next.get((x, y), 0):
+                    continue    # an ore that ended R_BLOCKED k times waits 20 * 2^k rounds before the next try
+                e["state"] = comms.ST_OPEN
+                e["asg"] = comms.ASG_NONE
+                if k:
+                    self.rg_next[(x, y)] = r + g["reopen"] * (2 ** min(k, 4))
+                n += 1
+        self.stats["regrow_reopen"] = self.stats.get("regrow_reopen", 0) + n
+        if n:
+            dl(self.cfg, ct, "regrow", "reopen", "n=%d have=%.1f target=%d ti=%d" % (n, have, target,
+                                                                                ct.get_global_resources()), (self.cx, self.cy))
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d regrow reopen n=%d have=%.1f target=%d ti=%d" % (
+                    r, n, have, target, ct.get_global_resources()), file=sys.stderr)
+
     def control(self, ct, r):
         ec = self.cfg["eco_mode"]
         lc = self.cfg["late"]
+        pc = self.cfg["push"]
         k = 0
         keep = 0
         slack = 0
-        if self.eco and ec["pulse"] and not self.alarm:
+        push = False
+        if self.push_on(r) and r >= pc["pulse_from"] and r >= self.hit_until:
+            # push (v35t): no HP loss for alarm_hold rounds, not "no alarm" (a visible enemy turret keeps the alarm on)
+            k = pc["pulsers"]
+            keep = pc["keep_ti"]
+            push = True
+        elif self.eco and ec["pulse"] and not self.alarm:
             k = ec["pulsers"]
             keep = ec["keep_ti"]
             slack = ec["start_slack"]
@@ -644,6 +998,8 @@ class CoreUnit:
             keep = lc["pulse_keep_ti"]
         if self.rate >= 72.0:
             k = 0       # the entrances are full: a pulse adds nothing
+        if k and not self.eco and self.lam.gated("pulse", world_econ.RHO_PULSE):
+            k = 0       # econ.lambda (v48): a pulse (rho 0.14) waits while titanium buys more elsewhere
         T = ct.get_global_resources()
         C = ct.get_harvester_cost()
         # A pulse gains most in an unbroken run: a rebuild every round turns the harvester's 2.5 per round into 10, while
@@ -666,6 +1022,14 @@ class CoreUnit:
             kk = min(k, self.pulse_run)
             while kk > 0 and T < kk * C + keep:
                 kk -= 1
+        elif push:
+            # push: a stock unspent at round 1000 is worth 0 to the first tiebreak, so a run starts whenever the stock pays
+            for j in range(1, k + 1):
+                if T >= j * C + keep:
+                    kk = j
+            if kk > 0:
+                self.push_n["runs"] += 1
+                dl(self.cfg, ct, "push", "run", "kk=%d ti=%d" % (kk, T), (self.cx, self.cy))
         else:
             for j in range(1, k + 1):
                 if T >= j * C + keep and T + R * (inc + 7.5 * j - j * Cp) >= keep - slack:
@@ -678,7 +1042,9 @@ class CoreUnit:
         if len(cur) > kk:
             cur = cur[:kk]
         if len(cur) < kk:
-            cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad),
+            cands = sorted((n for n in self.workers if n not in cur and n not in self.cull and n not in self.strike.squad
+                            and not (self.raid_off and n == self.raid_num)          # raid.off: the raider does not pulse
+                            and not (push and self.workers[n]["idle"] < 0)),        # push: idle workers only
                            key=lambda n: (0 if self.workers[n]["idle"] >= 0 else 1, n))
             for n in cands:
                 if len(cur) >= kk:
@@ -702,14 +1068,25 @@ class CoreUnit:
             return
         self.cull = set()
         need = self.target_builders(ct, r)
-        extra = self.n_alive(ct) - need
+        extra = self.n_eco(ct) - need
+        if self.cfg["debug"]["log"] and r % 25 == 0 and self.cfg["bots"]["lean"]:
+            print("V3CLOG r=%d lean need=%d ne=%d alarm=%d rho=%.2f hp=%d/%d res=%d idle=%s roam=%s" % (
+                r, need, self.n_eco(ct), self.alarm, self.clock_rho(), ct.get_hp(), ct.get_max_hp(),
+                defend.core_reserve(self.cfg, self, ct), sorted(n for n, w in self.workers.items() if w["idle"] >= 0),
+                sorted(n for n, w in self.workers.items() if w.get("roam"))), file=sys.stderr)
         if extra <= 0:
             return
         idle = sorted((n for n, w in self.workers.items() if w["idle"] >= 0 and n not in self.pulsers
-                       and n not in self.strike.squad and n != self.raid_num), reverse=True)
+                       and n not in self.strike.squad and n != self.raid_num and n != self.raid_sp), reverse=True)
+        if self.cfg["bots"]["lean"] and self.hs.on:
+            hold = world_home.holders(self.hs, self)      # bots.lean: a home-alert holder stays
+            busy = set(e["asg"] for e in self.ores.values() if e["state"] == comms.ST_CLAIMED)
+            idle = [n for n in idle if n not in hold and n not in busy]
         if idle:
             self.cull = set(idle[:extra])
             self.cull_since = r
+            if self.cfg["debug"]["log"]:
+                print("V3CLOG r=%d cull %s need=%d ne=%d" % (r, sorted(self.cull), need, self.n_eco(ct)), file=sys.stderr)
 
     def write_all(self, ct, r):
         hurt = 1 if ct.get_hp() < ct.get_max_hp() else 0
@@ -737,15 +1114,21 @@ class CoreUnit:
         late = 1 if (not self.eco and r >= self.cfg["late"]["pulse_from"]) else 0
         cv = dec_claim.core_ctrl_bits(self, sel)
         ct.write_store(comms.S_CTRL, comms.pack_ctrl(self.pulse_on, self.pulsers, self.cull, late, tb)
-                       | ((1 << 26) if self.sched_on else 0) | cv)
+                       | ((1 << 26) if self.sched_on else 0) | cv | self.lam.bits())
         lv = [comms.LOAD_RESERVED if k == self.reserved else min(14, int(self.eload[k] + 0.5)) for k in range(8)]
         ct.write_store(comms.S_LOADS, comms.pack_loads(lv))
         rb = dec_claim.core_ring_bits(self)
-        if self.raid_cfg or rb:
+        ro = self.raid_off and self.raid_ever       # raid.off (C1-3): the raid word from the first name on (base before)
+        ke = self.hs.k_ever                         # package 4 (argument 13 12.10 0, 3): the K kind bits from the first K alert
+        if self.raid_cfg or rb or ro or ke:
             v = self.newnum | rb
             if self.raid_cfg:
                 duel = 1 if any(k in ("duel", "duel3", "corner") for xy, k, n in self.hs.alerts) else 0
                 v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, duel)
+            elif ro:
+                v |= comms.pack_raid(1 if self.raid_num is not None else 0, self.raid_num or 0, 0)
+            if ke:
+                v |= self.hs.kind_bits()
             ct.write_store(comms.S_NEWNUM, v)
 
     def volt_retry(self, ct, r):
@@ -755,10 +1138,24 @@ class CoreUnit:
         if stock > self.volt_last:
             self.volt_last = stock
             self.volt_last_r = r
-        if self.eco or not self.strike.on or r < 100 or r - self.volt_last_r < 60 or self.volt_retries >= 3:
+        start, gap, nmax = self.cfg["volt"]["retry"]     # volt.retry (v39): base (100, 60, 3), the v14 rule
+        if self.eco or not self.strike.on or r < start or r - self.volt_last_r < gap or self.volt_retries >= nmax:
             return
+        if self.lam_on and self.cfg["lam"]["volt"]:
+            return                  # lam.volt (v48): LamState.volt_step opens Voltium
+        keep = self.cfg["volt"]["keep"]
+        if keep and ct.get_global_ammo() + 2 * ct.get_global_voltium() >= keep:
+            return                  # volt.keep (v39): one home turret's ammo is in stock, no retry
+        if keep and not self.volt_blocked and not any(e["kind"] == 1 and e["state"] == comms.ST_CLOSED
+                                                      for e in self.ores.values()):
+            return                  # volt.keep (v39): nothing closed or blocked to open, no retry used up
         self.volt_retries += 1
         self.volt_last_r = r
+        if keep:
+            dl(self.cfg, ct, "volt.retry", "open", "n=%d ammo=%d blocked=%d" % (
+                self.volt_retries, ct.get_global_ammo(), len(self.volt_blocked)), (self.cx, self.cy))
+            p3(self.cfg, ct, None, "volt retry", (self.cx, self.cy), "n=%d ammo=%d blocked=%s done=%s" % (
+                self.volt_retries, ct.get_global_ammo(), sorted(self.volt_blocked), sorted(self.volt_done)))
         self.volt_blocked = set()
         self.volt_done = set()
         for e in self.ores.values():
@@ -815,6 +1212,8 @@ class CoreUnit:
             el[k] += 1.0
         self.eload = el
         self.liveness(ct, r)
+        if self.lam_on:
+            self.lam.step(self, ct, r)      # econ.lambda (v48): lambda and R* of this round, before the spending steps
         if self.hs.on:
             t0 = ct.get_cpu_time_elapsed()
             self.hs.update(self, ct, r)
@@ -830,8 +1229,13 @@ class CoreUnit:
         self.volt_retry(ct, r)
         self.strike.step(self, ct, r)
         self.control(ct, r)
+        self.push_step(ct, r)
+        self.regrow_step(ct, r)
+        if self.lam_on:
+            self.lam.volt_step(self, ct, r)     # lam.volt (v48): Voltium ores held closed until due
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
+        self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
         if self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
         self.write_all(ct, r)
