@@ -1707,3 +1707,8 @@
 
 - `docs/build-v64-close-maps-2026-11-29.md`(482951e): TF가 코어를 깬 판마다 첫 코어 피해는 지도·자리별로 같은 칸의 센티넬 하나(tjorn r9, senja B r26, heimaey r41–52). O(1)은 칸이 바뀜. 대리 상대 TFX(V60 + TF 칸으로 걷는 빌더 둘). MAPCFG `choke.mines`: fano 자리 A, senja 자리 B만 남김(TF 센티넬 fano A r9 → r45, senja B r150까지 없음; 상대별 두 판씩이라 근거 약함). heimaey·samso·fano B는 손해로 뺌, tjorn·senja A는 칸이 벽 뒤라 제때 못 깜.
 - 같은 시험에서 7판에 턴 초과 한 번씩, 그중 3판은 바뀌지 않은 V60 → 원인 찾기 짓기를 띄움(v65). 지뢰 변경은 그 결과와 함께 올린다.
+
+## 2026-11-29 22:0x UTC — v49(= V65: v48 + 6 ms 길찾기 상한 + fano A·senja B 지뢰) 활성
+
+- `docs/build-v65-cpu-2026-11-29.md`(a3f067f): 턴 초과는 우리 코드가 아니라 이 컨테이너가 아무 턴에나 3–15 ms를 더하는 잡음 — 같은 판을 다시 돌리면 그 턴은 0.2–1 ms. 실제 최대 2.9 ms(gotland, 빌더 길찾기). 서버 판(v30–v43) 약 1,500판에서 턴 초과 0. 안전망 `cpu.hard_us` 6000(6 ms 넘으면 길찾기를 멈추고 단순 걸음) — 225판에서 한 번도 안 켜짐, 결과 224/225 같음.
+- 함께: fano 자리 A·senja 자리 B `choke.mines`(`docs/build-v64-close-maps-2026-11-29.md`).
