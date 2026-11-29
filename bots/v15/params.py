@@ -47,7 +47,7 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free")),
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free", "heal_budget")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -63,7 +63,7 @@ CFG_LAYOUT = (
     ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
-    ("turret", ("hold",)),
+    ("turret", ("hold", "rotate")),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
@@ -179,6 +179,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("defense.rush", "attack"): (219, 80, 77),
     ("defense.rush", "open"): (219, 120, 77),
     ("defense.rush", "sentinel"): (219, 160, 77),
+    ("defense.heal_budget", "hold"): (219, 200, 77),
+    ("turret.rotate", "turn"): (207, 80, 77),
     ("line", "relay"): (210, 40, 77),
     ("line", "relay_hold"): (210, 80, 77),
     ("raid.off", "name"): (211, 40, 77),
@@ -869,6 +871,14 @@ _g("dec_turret_fire")
 #   왜: rule count P4 (no card). 출처: docs/selection-argument-3.md 5.2, 7; server verdict docs/decisions.md 2026-11-22
 #   05:xx (SHIP default); 16:5x (fired in 4 games only, no material, kept). 상태: default.
 _p("turret.hold", True, DEFAULT)
+# turret.rotate — v45 (False = off, the base). A gunner whose facing line holds no enemy turns (ct.rotate, 10 Ti, doc:1147)
+#   to a line on which an enemy turret in its vision is its first target (ct.can_fire_from), sentinels first, then
+#   gunners, spikes, launchers, the nearest to me first. 왜: local v44 vs rusht heimaey seat B (docs/build-v45-2026-11-29.md):
+#   my gunner (19,11) faced south from r136 while the enemy sentinel (17,9), two diagonal steps away (r2 8 <= 13), shot
+#   my core r141-551 (63 shots); my gunner (22,8) faced east while the enemy sentinel (21,8) beside it shot my core from
+#   r185. Ammo stood at 812. A turn costs 10 Ti against a counter-sentinel's 87 (scale 2.9) and kills a 40 HP sentinel in
+#   6 shots of 7 (doc:1080). No gunner in the code ever rotated. 출처: docs/florent-docs.md:1080, 1147, 1430 (규칙). 상태: switch.
+_p("turret.rotate", False, SWITCH)
 
 # =====================================================================================================================
 # dec_turret_answer: answers to enemy turrets and threats at home (defend.py, answer.py)
@@ -1003,6 +1013,18 @@ _p("defense.heal_hold", 0, SWITCH)
 #   half) is not taken by the base answer in defend.defend (it walked every builder off the core r85-104, no heal).
 #   출처: same (관측, 계산). 상태: switch.
 _p("defense.heal_free", False, SWITCH)
+# defense.heal_budget — v45 (False = off, the base). With defense.rush on: while an enemy sentinel/gunner that reaches my
+#   core (attack r2 from a core tile: sentinel 32, gunner 13, doc:1370) is a rush target and the stock is below the rush
+#   answer's price (a counter-sentinel while the ammo is >= rush_ammo, else a spike + rush_heal_keep; the same choice
+#   as defend.rush), a builder does not heal my core while its HP is above what it needs to live until that price is
+#   paid from the passive income alone and the answer has killed: dps x ((price - Ti) / 2.5 + walk + kill), dps 9 a
+#   sentinel and 7 a gunner, walk isqrt(rush_r2), kill 5 rounds for a sentinel (3 shots, reload 2) and 13 for a spike
+#   (Builder.heal_hold, defend.heal_budget). 왜: local v44 vs rusht heimaey seat B (docs/build-v45-2026-11-29.md): one
+#   enemy sentinel (17,9) shot my core from r141, the heals took 152 Ti in r150-200 against the 125 of passive income
+#   (Ti 3-52 to the end) and the counter-sentinel (87 Ti at scale 2.9, ammo 812 in stock) was never paid; each heal
+#   buys 4/9 of a round, the answer ends the 9 a round. A rule from the game's rates (doc:943, 1028, 1092), no tuned
+#   number. 출처: docs/florent-docs.md:943, 1028, 1092, 1370 (계산). 상태: switch.
+_p("defense.heal_budget", False, SWITCH)
 # defense.sen_face — the rush answer counts a target as answered by my sentinel only when the target is on that
 #   sentinel's facing line within reach (5 straight, 4 diagonal); a sentinel whose facing my memory lacks counts on any line
 #   (the v34d check).

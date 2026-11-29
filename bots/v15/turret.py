@@ -12,7 +12,7 @@ import dec_strike
 import defend
 from run_dlog import dl
 
-from params import PRIO  # noqa: E402 (params.py world_rules)
+from params import D8, PRIO  # noqa: E402 (params.py world_rules)
 
 
 def enemy_at(ct, p, me):
@@ -86,8 +86,61 @@ def gun_blocked_log(ct, t):
         return
 
 
+_ROT_KIND = {EntityType.SENTINEL: 0, EntityType.GUNNER: 1, EntityType.SPIKE: 2, EntityType.LAUNCHER: 3}
+
+
+def gun_rotate(ct, cfg):
+    """turret.rotate (v45, docs/build-v45-2026-11-29.md): my facing line holds no enemy; turn to the line on which an
+    enemy turret in my vision is the first target (can_fire_from: the line stops at the first bot or building, R-GUN-01),
+    sentinels first, then the nearest. 10 Ti a turn (doc:1147); the shot comes the next round. True when turned."""
+    me = ct.get_team()
+    p = ct.get_position()
+    cur = ct.get_direction()
+    best = None
+    try:
+        ids = ct.get_nearby_buildings()
+    except Exception:
+        return False
+    for bid in ids:
+        try:
+            if ct.get_team(bid) == me:
+                continue
+            k = _ROT_KIND.get(ct.get_entity_type(bid))
+            if k is None:
+                continue
+            q = ct.get_position(bid)
+        except Exception:
+            continue
+        key = (k, (q.x - p.x) ** 2 + (q.y - p.y) ** 2)
+        if best is not None and key >= best[0]:
+            continue
+        for dx, dy, d in D8:
+            if d == cur:
+                continue
+            try:
+                if ct.can_fire_from(p, d, EntityType.GUNNER, q):
+                    best = (key, d, q)
+                    break
+            except Exception:
+                break
+    if best is None:
+        return False
+    d = best[1]
+    try:
+        if not ct.can_rotate(d):
+            return False
+        ct.rotate(d)
+    except Exception:
+        return False
+    dl(cfg, ct, "turret.rotate", "turn", "turn %s on %d,%d" % (d, best[2].x, best[2].y))
+    return True
+
+
 def gunner_turn(ct, st, cfg=None):
     t = ct.get_gunner_target()
+    if t is None or enemy_at(ct, t, ct.get_team()) is None:
+        if cfg is not None and cfg["turret"]["rotate"] and gun_rotate(ct, cfg):
+            return
     if t is None:
         return
     if cfg is not None and cfg["debug"]["log"]:

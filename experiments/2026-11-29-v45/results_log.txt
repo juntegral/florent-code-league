@@ -1,0 +1,126 @@
+# v45 results (2026-11-29). Scratch S=/tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v45
+## diagnosis: rusht vs v44log heimaey seed 1 (our seat B); python3 -I heals.py <decoded> B ; python3 -I turrets.py <decoded --entities> B
+0 ti 470 coll 80 heals 0 hp 500 -> 500 ammo 140 harv 3 sent 0 spk 2 gun 0 bb 4
+50 ti 90 coll 110 heals 0 hp 500 -> 500 ammo 616 harv 3 sent 0 spk 0 gun 1 bb 4
+100 ti 18 coll 60 heals 2 hp 500 -> 472 ammo 812 harv 4 sent 0 spk 0 gun 2 bb 4
+150 ti 31 coll 0 heals 152 hp 476 -> 292 ammo 812 harv 4 sent 0 spk 0 gun 2 bb 4
+200 ti 6 coll 10 heals 128 hp 272 -> 228 ammo 804 harv 4 sent 0 spk 0 gun 2 bb 4
+250 ti 1 coll 0 heals 123 hp 240 -> 396 ammo 804 harv 1 sent 0 spk 0 gun 2 bb 3
+300 ti 8 coll 0 heals 107 hp 408 -> 500 ammo 624 harv 1 sent 0 spk 0 gun 2 bb 3
+350 ti 18 coll 0 heals 94 hp 500 -> 228 ammo 424 harv 1 sent 0 spk 0 gun 2 bb 2
+400 ti 52 coll 0 heals 95 hp 236 -> 248 ammo 234 harv 1 sent 1 spk 0 gun 2 bb 2
+450 ti 18 coll 0 heals 100 hp 256 -> 288 ammo 210 harv 1 sent 1 spk 0 gun 2 bb 2
+500 ti 48 coll 0 heals 90 hp 296 -> 54 ammo 170 harv 1 sent 2 spk 0 gun 2 bb 2
+550 ti 13 coll 0 heals 2 hp 0 -> 0 ammo 170 harv 1 sent 2 spk 0 gun 2 bb 2
+A sentinel (21, 8) d2 25 born 185 died None dir south
+A spike (15, 18) d2 61 born 256 died None dir None
+A spike (19, 16) d2 13 born 137 died None dir None
+A sentinel (18, 11) d2 13 born 246 died 544 dir southeast
+A spike (17, 14) d2 17 born 288 died None dir None
+B gunner (22, 8) d2 26 born 52 died None dir east
+A sentinel (17, 9) d2 32 born 141 died None dir southeast
+A spike (24, 8) d2 34 born 45 died 58 dir None
+A spike (19, 14) d2 5 born 116 died 142 dir None
+A spike (24, 8) d2 34 born 314 died 325 dir None
+B sentinel (20, 9) d2 17 born 537 died None dir southwest
+A sentinel (17, 10) d2 25 born 233 died None dir southeast
+B sentinel (19, 14) d2 5 born 416 died None dir north
+A sentinel (19, 10) d2 13 born 219 died 421 dir southeast
+A spike (21, 11) d2 4 born 260 died None dir None
+A sentinel (18, 9) d2 25 born 177 died None dir southeast
+A spike (15, 15) d2 40 born 265 died None dir None
+A spike (22, 6) d2 50 born 271 died None dir None
+A spike (14, 12) d2 50 born 482 died None dir None
+A spike (18, 18) d2 34 born 283 died None dir None
+B gunner (19, 11) d2 8 born 136 died None dir south
+[(('sentinel', 17, 9), 63), (('sentinel', 18, 9), 47), (('sentinel', 21, 8), 43), (('sentinel', 17, 10), 32), (('sentinel', 18, 11), 25), (('sentinel', 19, 10), 16), (('gunner', 11, 3), 6), (('gunner', 5, 1), 6)]
+## tried: V45HB (v44 + defense.heal_budget) rusht vs v45hb heimaey seed 1 B: L217 (counter-sentinel (17,14) r174 killed (17,9) r179; rusht (18,9) r177, (21,8) r185)
+A spike (19, 16) d2 13 born 137 died None dir None
+A sentinel (21, 8) d2 25 born 185 died None dir south
+B gunner (22, 8) d2 26 born 52 died None dir east
+A sentinel (17, 9) d2 32 born 141 died 179 dir southeast
+A spike (24, 8) d2 34 born 45 died 58 dir None
+A spike (19, 14) d2 5 born 116 died 142 dir None
+A sentinel (18, 9) d2 25 born 177 died None dir southeast
+B sentinel (17, 14) d2 17 born 174 died None dir north
+B gunner (19, 11) d2 8 born 136 died None dir south
+[(('sentinel', 18, 9), 20), (('sentinel', 17, 9), 17), (('sentinel', 21, 8), 16), (('gunner', 11, 3), 6), (('gunner', 5, 1), 6)]
+## v45 (turret.rotate) rusht vs v45log heimaey seed 1 B: L361
+0 ti 470 coll 80 heals 0 hp 500 -> 500 ammo 140 harv 3 sent 0 spk 2 gun 0 bb 4
+50 ti 90 coll 110 heals 0 hp 500 -> 500 ammo 616 harv 3 sent 0 spk 0 gun 1 bb 4
+100 ti 18 coll 60 heals 2 hp 500 -> 490 ammo 788 harv 4 sent 0 spk 0 gun 2 bb 4
+150 ti 21 coll 0 heals 52 hp 494 -> 440 ammo 960 harv 4 sent 0 spk 0 gun 3 bb 4
+200 ti 6 coll 40 heals 93 hp 456 -> 500 ammo 988 harv 1 sent 0 spk 0 gun 3 bb 4
+250 ti 57 coll 40 heals 34 hp 500 -> 380 ammo 808 harv 1 sent 0 spk 2 gun 3 bb 4
+300 ti 37 coll 0 heals 130 hp 374 -> 194 ammo 728 harv 1 sent 0 spk 2 gun 3 bb 2
+350 ti 0 coll 0 heals 12 hp 140 -> 0 ammo 692 harv 1 sent 0 spk 2 gun 3 bb 2
+A spike (24, 8) d2 34 born 277 died 289 dir None
+B gunner (20, 9) d2 17 born 181 died None dir west
+A spike (19, 16) d2 13 born 137 died None dir None
+A spike (17, 12) d2 17 born 253 died 281 dir None
+B gunner (22, 8) d2 26 born 52 died None dir east
+A spike (19, 14) d2 5 born 241 died 256 dir None
+A sentinel (17, 9) d2 32 born 141 died 149 dir southeast
+B spike (18, 14) d2 10 born 252 died None dir None
+A spike (15, 18) d2 61 born 200 died None dir None
+A sentinel (17, 9) d2 32 born 289 died 294 dir southeast
+A sentinel (18, 9) d2 25 born 176 died 188 dir southeast
+A sentinel (18, 9) d2 25 born 341 died None dir southeast
+A spike (24, 8) d2 34 born 45 died 58 dir None
+A spike (15, 12) d2 37 born 255 died None dir None
+A spike (19, 14) d2 5 born 116 died 142 dir None
+B spike (18, 13) d2 9 born 268 died None dir None
+A spike (21, 11) d2 4 born 329 died None dir None
+A sentinel (18, 11) d2 13 born 306 died 311 dir southeast
+A sentinel (17, 9) d2 32 born 282 died 286 dir southeast
+A spike (15, 15) d2 40 born 224 died None dir None
+A sentinel (21, 8) d2 25 born 184 died 234 dir south
+A sentinel (17, 9) d2 32 born 335 died 354 dir southeast
+A spike (19, 12) d2 5 born 246 died 252 dir None
+A sentinel (21, 8) d2 25 born 301 died 303 dir south
+A spike (18, 18) d2 34 born 237 died None dir None
+A spike (21, 18) d2 25 born 350 died None dir None
+A sentinel (18, 9) d2 25 born 284 died 290 dir southeast
+A sentinel (21, 8) d2 25 born 287 died 296 dir south
+A sentinel (17, 10) d2 25 born 295 died None dir southeast
+B gunner (19, 11) d2 8 born 136 died None dir south
+[(('sentinel', 17, 10), 33), (('sentinel', 21, 8), 30), (('sentinel', 18, 9), 18), (('sentinel', 17, 9), 12), (('gunner', 11, 3), 6), (('gunner', 5, 1), 6), (('sentinel', 18, 11), 2)]
+## safety set: S=$S bash all.sh ; python3 -I summ.py $S
+Traceback (most recent call last):
+  File "/home/user/florent-code-league/experiments/2026-11-29-v45/summ.py", line 20, in <module>
+    err = open(f[:-5] + ".err", errors="replace").read()
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v45/g/rusht-v45-fano.dec.err'
+## turret.rotate marks (our side, DL turret.rotate in replay stdout): game n [rounds]
+rusht-v45-fano 0 []
+rusht-v45-hallands 0 []
+rusht-v45-heimaey 11 [143, 228, 246, 282, 283, 290, 295, 306]
+v44-v45-dovre 0 []
+v44-v45-fano 1 [72]
+v44-v45-hallands 0 []
+v44-v45-heimaey 3 [272, 283, 288]
+v44-v45-senja 0 []
+v44-v45-tjorn 1 [440]
+v45-rusht-fano 1 [257]
+v45-rusht-hallands 0 []
+v45-rusht-heimaey 1 [37]
+v45-v44-dovre 0 []
+v45-v44-fano 1 [164]
+v45-v44-hallands 0 []
+v45-v44-heimaey 7 [37, 201, 208, 313, 336, 342, 366]
+v45-v44-senja 0 []
+v45-v44-tjorn 0 []
+## v44 vs v44 mirrors seed 1 (seat effect): winner turns
+heimaey B 314 core_destroyed
+fano B 265 core_destroyed
+tjorn B 1000 titanium_collected
+## rusht vs v45 heimaey seeds 2-4 (our seat B)
+seed 2 A 361 core_destroyed
+err lines 0
+seed 3 A 297 core_destroyed
+err lines 0
+seed 4 A 361 core_destroyed
+err lines 0
+## lints
+upload_lint: 0 problem(s) in /tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v45/up/v45
+value rules (raid.dry+raid.off never both on; ring.cover needs home.sense; line.relink needs home.sense) over 174 sets and entry calls: 0 violation(s)

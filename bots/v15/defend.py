@@ -445,6 +445,59 @@ def rush_bank(b, ct, r):
     return ct.get_spike_cost()
 
 
+def heal_budget(b, ct, P):
+    """defense.heal_budget (v45, docs/build-v45-2026-11-29.md): True (hold this heal of my core at P) while rush targets
+    reach my core, the rush answer's price is not in the stock and the core's HP is above dps x (rounds to pay the price
+    from the passive income + walk + kill rounds). A heal is +4 HP for 1 Ti (doc:1028) against a sentinel's 9 a round
+    (doc:1092): it buys time only; the answer's price, paid at 10 Ti every 4 rounds (doc:943), ends the damage. When the
+    core cannot live that long the heals go on (the base)."""
+    dc = b.cfg["defense"]
+    try:
+        cid = ct.get_tile_building_id(P)
+        if cid is None or ct.get_entity_type(cid) != EntityType.CORE:
+            return False
+        hp = ct.get_hp(cid)
+    except Exception:
+        return False
+    rt = rush_targets(b)
+    if not rt:
+        return False
+    W = b.W
+    fp = b.footprint()
+    dps = 0
+    sen = False
+    for t, et, dr in rt:
+        tx = t % W
+        ty = t // W
+        d2 = min((tx - f % W) ** 2 + (ty - f // W) ** 2 for f in fp)
+        if et == EntityType.SENTINEL and d2 <= 32:
+            dps += 9
+            sen = True
+        elif et == EntityType.GUNNER and d2 <= 13:
+            dps += 7
+    if not dps:
+        return False
+    ti = ct.get_global_resources()
+    nsen = [t for t, et, dr in rt if not _my_sentinel_on(b.mem, t, dc["sen_face"])]
+    if nsen and sen and ct.get_global_ammo() >= dc["rush_ammo"]:
+        price = ct.get_sentinel_cost() + (0 if dc["bank"] else dc["rush_heal_keep"])
+        kill = 5
+    else:
+        price = ct.get_spike_cost() + dc["rush_heal_keep"]
+        kill = 13
+    if ti >= price:
+        return False
+    walk = int(dc["rush_r2"] ** 0.5)
+    need = dps * ((price - ti) / 2.5 + walk + kill)
+    hold = hp > need
+    if b.logon:
+        b.ev("heal budget hp=%d need=%d dps=%d price=%d ti=%d hold=%d" % (hp, need, dps, price, ti, hold))
+    if hold:
+        b.stats["heal_budget_hold"] = b.stats.get("heal_budget_hold", 0) + 1
+        dl(b.cfg, ct, "defense.heal_budget", "hold", "hold hp=%d need=%d" % (hp, need), (P.x, P.y), b)
+    return hold
+
+
 def _my_spikes_beside(mem, t):
     W = mem.W
     tx = t % W

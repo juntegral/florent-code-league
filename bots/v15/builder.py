@@ -1189,6 +1189,8 @@ class Builder:
         the price that kills the shooter is never reached (local v34d vs rusht tjorn: 453 Ti of heals, Ti 11-20 from
         r90, the rush answer never paid)."""
         dc = self.cfg["defense"]
+        if dc["heal_budget"] and dc["rush"]:
+            return defend.heal_budget(self, ct, P)
         hh = dc["heal_hold"]
         if not hh or not dc["rush"]:
             return False
