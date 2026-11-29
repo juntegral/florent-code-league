@@ -81,6 +81,7 @@ PKG3_NOC3 = dict(PKG3, **{"nav.launcher": False})                               
 ACT30 = dict(BASE26, **{"nav.launcher": True})                                          # v30: base26 + C3 (argument 12 verdict, docs/verdict-arg12.md)
 V31 = dict(ACT30, **{"raid.off": True, "ring.cover": "mine_any", "line.relink": "core"})        # v31: v30 + C1 + K1 + K2 (2026-11-29, free-hand ruling)
 V32 = dict(V31, **{"claim.chain_only": True, "line.live": "stack", "chain.path": "risk"})   # v32: v31 + chain-first harvesters + live-line K1/K2 + spike-reach detour of (re)planned chains (docs/build-v32-2026-11-29.md)
+V32B = dict(V31, **{"line.live": "stack", "chain.path": "risk"})                           # v32 without claim.chain_only (2026-11-29: chain_only lowered the local lever)
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
 # (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)
 # + K2 line.relink "core" (the core names a conveyor lost beside an enemy spike for re-laying once the spike is gone and the

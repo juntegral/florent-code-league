@@ -39,7 +39,7 @@ def keep(n):
     return not (n == "diag_placebo.py" or n.startswith(("c_diag_", "ref_", "c_log", "c_report", "main_")))
 
 
-ENT = {"v31": "main_v31.py", "v32": "main_v32.py", "v31log": "c_log_v31.py", "v32log": "c_log_v32.py"}
+ENT = {"v31": "main_v31.py", "v32": "main_v32.py", "v32b": "main_v32b.py", "v31log": "c_log_v31.py", "v32log": "c_log_v32.py"}
 for name, ent in ENT.items():
     d = os.path.join(out, name)
     shutil.rmtree(d, ignore_errors=True)
