@@ -44,3 +44,21 @@ hallands B 484 core_destroyed
 tjorn B 227 core_destroyed
 heimaey B 224 core_destroyed
 EXIT 0
+
+$ python3 -I experiments/2026-11-29-v34d/mkup.py <S>/upc HEAD (d1eb6ea)
+rev HEAD d1eb6ea212200d344af5a7f3df702083c6d526c5
+v33x       main_v33x.py           files=29 hash=092b1f4bc4ac0d3d
+v34e       main_v34e.py           files=29 hash=b5cc69a709f51f22
+v34elog    c_log_v34e.py          files=29 hash=a17d54e02de656d0
+v34d       main_v34d.py           files=29 hash=3049fb24e064121b
+v34dlog    c_log_v34d.py          files=29 hash=d9158007d6b77e0a
+v33xlog    c_log_v33x.py          files=29 hash=2b4a02438cf4f52f
+rusht      c_log_rusht.py         files=29 hash=6876f42a3e1e9f16
+$ identity: committed folder vs tested snapshot
+committed senja A 176 1450 1260
+committed fano B 194 700 1300
+committed hallands B 1000 440 6710
+tested v34d_senja_A_s1 A 176 1450 1260
+tested v34d_fano_B_s1 B 194 700 1300
+tested v34d_hallands_A_s1 B 1000 440 6710
+EXIT 0
