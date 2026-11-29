@@ -111,6 +111,11 @@ class CoreUnit:
         # v33x raid.again (roam only): re-name a raider after an end while r < raid_again; raid_k re-names so far,
         # raid_past the living workers that raided (their rd_done), raid_next the first round a re-name may come
         self.raid_again = int(cfg["raid"]["again"] or 0) if self.raid_pick == "roam" else 0
+        # v47 siege.keep (n, r0, r1, cap): a raider that dies is spawned (raid.pick "spawn") or named (roam) again, 20
+        # rounds after, while r < r1, and my core losing HP does not take the name back inside the window (spikes._siege_off)
+        self.siege_keep = cfg["siege"]["keep"]
+        if self.siege_keep:
+            self.raid_again = max(self.raid_again, int(self.siege_keep[2]))
         self.raid_k = 0
         self.raid_past = set()
         self.raid_next = 0
@@ -568,8 +573,8 @@ class CoreUnit:
         if self.raid_num is not None:
             if self.raid_num not in self.workers:
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=dead n=%d since=%d" % (self.raid_num, self.raid_r_name))
-                self.raid_ended(r, 0)
-            elif self.clock_rho() > 0:
+                self.raid_ended(r, 20 if self.siege_keep else 0)
+            elif self.clock_rho() > 0 and not (self.siege_keep and self.siege_keep[1] <= r < self.siege_keep[2]):
                 p3(self.cfg, ct, None, "raid end", (self.cx, self.cy), "why=hit n=%d since=%d hp=%d rho=%.2f" % (
                     self.raid_num, self.raid_r_name, ct.get_hp(), self.clock_rho()))
                 self.raid_sd_drop(ct, r)
@@ -583,6 +588,12 @@ class CoreUnit:
         if self.raid_block:
             return
         if spawn:
+            if self.raid_ever and self.siege_keep:
+                if r >= self.raid_again:
+                    self.raid_block = True
+                    return
+                if r < self.raid_next:
+                    return
             try:
                 self.raid_spawn_step(ct, r)
             except Exception:

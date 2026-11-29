@@ -66,6 +66,7 @@ CFG_LAYOUT = (
     ("turret", ("hold", "rotate")),
     ("chain", ("ring", "path")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep")),
+    ("siege", ("keep",)),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate")),
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
@@ -1126,6 +1127,18 @@ _p("raid.pick", "roam", SWITCH)
 # raid.order — "core" = v31 (nearest the enemy core block first); "ring" = enemy harvesters beside the tile first, then
 #   enemy chain tiles beside it, then nearest me (argument 12 15.2: gain per spike ring 107 vs cut 46). 상태: switch.
 _p("raid.order", "core", SWITCH)
+#   "entrance" (v47, spec B of experiments/2026-11-29-top7-study/README.md 5): the raider's spots are the enemy core
+#   block's Chebyshev-2 ring (then 3), the tile covering the most spawn-ring tiles not yet covered plus enemy chain
+#   tiles first, inside enemy spike reach too (spikes._siege_off / _siege_find; raid.pass keeps raid_rule).
+#   왜: top-7 games, r200 siege spikes (r2 <= 64 of the enemy core) winner > loser 194 vs 51; Clankers 6.7 a game, we
+#   2.3; far enemy-line spikes do not separate (paired_sides.txt, spike_split.txt). 상태: switch.
+# siege.keep — v47, with raid.order "entrance": False or (n, r0, r1, cap, hv): while r0 <= r < r1 the raider keeps >= n
+#   siege spikes (mine, Chebyshev <= 3 of the enemy core block) alive, re-placing a killed one, and places more up to
+#   cap when Ti >= 3 spikes + harvester (below n: spike + hv x harvester; a hurt siege spike beside the raider is healed
+#   first; no spot under two enemy spikes); with raid.pick "spawn" a dead raider is spawned again 20 rounds later while
+#   r < r1, and a hit on my core does not end the raid inside the window. 출처: the same study (M2; siege_defense.txt:
+#   the siege spikes die to the defender's spikes 66-77%, the side that re-places wins). 상태: switch (False).
+_p("siege.keep", False, SWITCH)
 # raid.sd — with raid.pick "spawn": the raider self-destructs at the first of its raid's end (hit, nocand, nopath) and
 #   this round (0 = only at the raid's end), removing its +20 from our cost scale (R-SCALE-06, P47).
 #   출처: docs/selection-argument-12.md 16.3. 상태: switch (0).
@@ -1350,7 +1363,7 @@ _p("push.raid_stop", False, SWITCH)
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
-          "raid.pick": ("roam", "spawn"), "raid.order": ("core", "ring")}       # package 4 (argument 13 12.10 2, 14.3)
+          "raid.pick": ("roam", "spawn"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

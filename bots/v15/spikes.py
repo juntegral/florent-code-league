@@ -6,7 +6,7 @@ tiles (R-MIN-03); no spike may stand on the 4x4 block around the enemy core (R-S
 units. A heal gives +4 HP for 1 Ti to my entities on one orthogonal tile (R-HEAL-01)."""
 import comms
 from fcode import EntityType, Position
-from mapmem import K_HARV
+from mapmem import K_CORE, K_HARV
 from run_dlog import dl, p3
 
 
@@ -307,9 +307,246 @@ def raid_off(b, ct, r):
     rd = b.rd
     rd["pnow"] = None
     try:
+        if b.cfg["raid"]["order"] == "entrance":
+            return _siege_off(b, ct, r, rd)
         return _raid_off(b, ct, r, rd)
     except Exception:
         return False
+
+
+# ---- v47 raid.order "entrance" + siege.keep (spec B of experiments/2026-11-29-top7-study/README.md 5, M2)
+def siege_on(cfg, r):
+    """siege.keep (n, r0, r1, cap): True while r0 <= r < r1."""
+    k = cfg["siege"]["keep"]
+    return bool(k) and k[1] <= r < k[2]
+
+
+def _ring_d(b, en, d):
+    """Tiles at Chebyshev d of the enemy core's 2x2 block."""
+    out = []
+    for dx in range(-d, d + 2):
+        for dy in range(-d, d + 2):
+            x = en[0] + dx
+            y = en[1] + dy
+            if 0 <= x < b.W and 0 <= y < b.H and cheb_block(x, y, en) == d:
+                out.append(y * b.W + x)
+    return out
+
+
+def siege_alive(b, en):
+    """My spikes in my memory at Chebyshev <= 3 of the enemy core block (the siege spikes; a dead one leaves
+    mem.myturrets when a unit of mine sees its tile empty, MapMem.sense)."""
+    W = b.W
+    return [g for g, et in b.mem.myturrets.items() if et == EntityType.SPIKE and cheb_block(g % W, g // W, en) <= 3]
+
+
+def _siege_stands(b, g):
+    mem = b.mem
+    la = mem.lau_adj
+    return [v for v, d in mem.nbrs(g) if b.standable(v) and v not in mem.mines and v not in la]
+
+
+def _siege_find(b, sp, en, pos, bad, alive):
+    """The entrance spot: Chebyshev 2 of the enemy core block first, then 3 (R-SPK-02: 2 is the nearest legal tile; a
+    spike there strikes the spawn ring and the last conveyor of every enemy line); among them the tile whose 8
+    neighbours hold the most ring tiles (Chebyshev 1, not wall) no siege spike of mine covers yet plus 2 x the enemy
+    chain tiles there; then a stand tile out of every known enemy spike's reach; then nearest me. The reach of one enemy
+    spike does not rule a tile out (two do: one healer's +16 per 4 rounds beats one spike's 12, not two) (the top teams' siege spikes die to the defender's spikes in 66-77% of cases: the siege is a spike
+    exchange, won by re-placing; siege_defense.txt). -> tile or None."""
+    mem = b.mem
+    W = b.W
+    cov = set()
+    for g in alive:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                cov.add((g // W + dy) * W + g % W + dx)
+    best = None
+    for d in (2, 3):
+        for g in _ring_d(b, en, d):
+            if g in bad or not spot_ok(b, g, en):
+                continue
+            if sum(1 for q in sp if abs(q % W - g % W) <= 1 and abs(q // W - g // W) <= 1) >= 2:
+                continue        # two enemy spikes on it outhit one healer (24 per 4 rounds > 16; raid.keep's rule)
+            sd = _siege_stands(b, g)
+            if not sd:
+                continue
+            safe = any(not in_reach(W, v, sp) for v in sd)
+            gx = g % W
+            gy = g // W
+            sc = 0
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    x = gx + dx
+                    y = gy + dy
+                    if not ((dx or dy) and 0 <= x < W and 0 <= y < b.H):
+                        continue
+                    j = y * W + x
+                    if mem.bteam[j] == 2 and mem.bkind[j] in CHAIN:
+                        sc += 2
+                    if j not in cov and mem.env[j] not in (2, 5) and cheb_block(x, y, en) == 1:
+                        sc += 1
+            key = (d, -sc, 0 if safe else 1, 0 if mem.env[g] else 1, abs(gx - pos.x) + abs(gy - pos.y), g)
+            if best is None or key < best:
+                best = key
+    return None if best is None else best[5]
+
+
+def _siege_heal(b, ct, here, alive):
+    """Heal a hurt siege spike of mine on an orthogonal neighbour (+4 for 1 Ti, R-HEAL-01) while Ti > 1. True when healed."""
+    W = b.W
+    if not ct.can_act() or ct.get_global_resources() < 2:
+        return False
+    for g in alive:
+        if b.mem.dir_between(here, g) >= 0:
+            P = Position(g % W, g // W)
+            bid = ct.get_tile_building_id(P)
+            if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - 4 and ct.can_heal(P):
+                ct.heal(P)
+                b.did = True
+                b.stats["siege_heal"] = b.stats.get("siege_heal", 0) + 1
+                return True
+    return False
+
+
+def _siege_wait(b, ct, r, sp, en, alive):
+    """Nothing to place: stand beside a siege spike of mine out of enemy spike reach and heal it when hurt (+4 for 1 Ti,
+    R-HEAL-01: one healer outheals one enemy spike, 12 per 4 rounds); with none such, wait on the Chebyshev 3-4 ring
+    out of reach. True (the turn is used)."""
+    mem = b.mem
+    W = b.W
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    if _siege_heal(b, ct, here, alive):
+        return True
+    goals = set()
+    for g in alive:
+        for v in _siege_stands(b, g):
+            if not in_reach(W, v, sp):
+                goals.add(v)
+    if not goals:
+        for d in (3, 4):
+            for v in _ring_d(b, en, d):
+                if b.standable(v) and v not in mem.mines and not in_reach(W, v, sp) and v not in mem.lau_adj:
+                    goals.add(v)
+    if not goals or here in goals:
+        return True
+    b.go(ct, goals, ("sw", en))
+    return True
+
+
+def _siege_off(b, ct, r, rd):
+    """raid.order "entrance" (v47): the raider places spikes at Chebyshev 2 (then 3) of the enemy core block
+    (_siege_find) and, while siege.keep's window is open (r0 <= r < r1), keeps >= n of them alive: below n it places
+    when Ti >= spike + harvester + raid.eco_keep, from n up to cap when Ti >= 3 spikes + harvester + eco_keep, a hurt
+    siege spike beside me healed first, and only once the
+    enemy core has been seen (not a mirror guess); with
+    nothing to place it waits (heals). It walks to the enemy core's Chebyshev-3 ring while it knows no spot. Outside the
+    window (r >= r1) the raid ends (nocand) once at the core with nothing to place, as raid.off does."""
+    mem = b.mem
+    W = b.W
+    c = b.core_xy()
+    en = mem.enemy_guess(c)
+    if en is None or c is None:
+        rd["pnow"] = "noenemy"
+        return False
+    st = b.stats
+    pos = ct.get_position()
+    if mem.enemy_core is None and len(mem.cands) > 1 and \
+            (en[0] - pos.x) ** 2 + (en[1] - pos.y) ** 2 <= 13 and mem.bkind[en[1] * W + en[0]] != K_CORE:
+        # the guessed core tile is in my sight (r2 13 < vision 20) and holds no core: that mirror candidate is wrong
+        mem.cands.remove(mem.cands[0])
+        rd["t"] = None
+        st["siege_guess_drop"] = st.get("siege_guess_drop", 0) + 1
+        p3(b.cfg, ct, b, "siege guess drop", en, "left=%d" % len(mem.cands))
+        en = mem.enemy_guess(c)
+    sp = enemy_spikes(mem)
+    keep = b.cfg["siege"]["keep"] or (2, 0, 0, 3, 1)
+    on = siege_on(b.cfg, r)
+    alive = siege_alive(b, en)
+    n_alive = len(alive)
+    near_core = cheb_block(pos.x, pos.y, en) <= 4
+    want = n_alive < keep[0] or n_alive < keep[3]
+    if _siege_heal(b, ct, pos.y * W + pos.x, alive):
+        return True             # keeping a placed spike alive comes before placing the next (siege.keep)
+    t = rd["t"]
+    if t is not None and (t in rd["bad"] or cheb_block(t % W, t // W, en) > 3 or not spot_ok(b, t, en) or
+                          not _siege_stands(b, t)):
+        st["raid_relock"] = st.get("raid_relock", 0) + 1
+        t = rd["t"] = None
+    if not want:
+        rd["t"] = None
+        if on:
+            return _siege_wait(b, ct, r, sp, en, alive)
+        rd["end"] = "nocand"
+        return False
+    if t is None and (r >= rd["look"] or mem.echain_ver != rd["ever"]):
+        if ct.get_cpu_time_elapsed() > b.cfg["cpu"]["soft_us"] // 2:
+            rd["pnow"] = "cpu"
+            return True
+        rd["look"] = r + 3
+        rd["ever"] = mem.echain_ver
+        t = rd["t"] = _siege_find(b, sp, en, pos, rd["bad"], alive)
+        if t is not None:
+            p3(b.cfg, ct, b, "siege target", (t % W, t // W), "d=%d alive=%d" % (cheb_block(t % W, t // W, en), n_alive))
+    if t is None:
+        if near_core:
+            if on:
+                return _siege_wait(b, ct, r, sp, en, alive)
+            rd["end"] = "nocand"
+            return False
+        res = b.go(ct, _ring3(b, en), ("rw", en))
+        if res == "nopath":
+            rd["end"] = "nopath"
+            return False
+        return True
+    sd = _siege_stands(b, t)
+    safe = [v for v in sd if not in_reach(W, v, sp)]
+    res = b.go(ct, set(safe or sd), ("st", t))
+    if res == "nopath":
+        if safe and len(safe) < len(sd):
+            res = b.go(ct, set(sd), ("st2", t))
+        if res == "nopath":
+            st["raid_relock"] = st.get("raid_relock", 0) + 1
+            rd["bad"].add(t)
+            rd["t"] = None
+            rd["look"] = r
+            return True
+    if res != "here":
+        return True
+    if not ct.can_act():
+        return True
+    sc = ct.get_spike_cost()
+    hv = ct.get_harvester_cost()
+    if mem.enemy_core is None:
+        rd["pnow"] = "guess"
+        return True             # the core is only guessed (mirror candidates): no spike until I have seen it
+    # below n: spike + keep[4] x harvester (1: raid.off's gate, the economy's next harvester is not starved; 0: the spike
+    # alone, which drained the stock to 2-7 Ti on fano A vs rusht r72-r132 before the heal-first rule); n to cap: + 2 spikes
+    need = sc + b.cfg["raid"]["eco_keep"] + (hv * keep[4] if n_alive < keep[0] else hv + 2 * sc)
+    if ct.get_global_resources() < need:
+        rd["pnow"] = "ti"
+        return True
+    P = Position(t % W, t // W)
+    if not ct.can_build_spike(P):
+        if ct.get_tile_builder_bot_id(P) is None:
+            rd["bad"].add(t)
+        rd["t"] = None
+        rd["look"] = r
+        return True
+    ti0 = ct.get_global_resources()
+    ct.build_spike(P)
+    mem.set_building(t, -1, 6, 1, 0)
+    mem.myturrets[t] = EntityType.SPIKE
+    b.did = True
+    rd["spikes"] += 1
+    rd["t"] = None
+    rd["look"] = r
+    st["raid_spikes"] = st.get("raid_spikes", 0) + 1
+    st["siege_spikes"] = st.get("siege_spikes", 0) + 1
+    p3(b.cfg, ct, b, "siege spike", (P.x, P.y), "d=%d alive=%d ti0=%d ti=%d need=%d n=%d" % (
+        cheb_block(P.x, P.y, en), n_alive + 1, ti0, ct.get_global_resources(), need, rd["spikes"]))
+    dl(b.cfg, ct, "raid.off", "spike", "siege", (P.x, P.y), b)
+    return True
 
 
 def _raid_off(b, ct, r, rd):
