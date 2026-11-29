@@ -21,7 +21,8 @@ teams = json.load(open(lad))["teams"]
 us = json.load(open("ops/config.json"))["our_team_id"]
 r = [t["rank"] for t in teams if t["team_id"] == us]
 r = r[0] if r else 20
-pick = [t for t in teams if t["team_id"] != us and not t.get("ladder_banned") and (abs(t["rank"] - r) <= 8 or t["rank"] <= 10)]
+# User 2026-11-29: study only the top 7 of the ladder.
+pick = [t for t in teams if t["team_id"] != us and not t.get("ladder_banned") and t["rank"] <= 7]
 pick.sort(key=lambda t: (abs(t["rank"] - r) > 8, t["rank"]))
 # User 2026-11-29: progress = a map we lost to an opponent before is now won. Opponents with an open loss
 # (ops/rechallenge.txt from ops/flips.py) that the active version has not met yet go first.
@@ -40,7 +41,7 @@ if os.path.exists("ops/rechallenge.txt"):
     for l in open("ops/rechallenge.txt"):
         if "|" in l:
             tid, nm = l.strip().split("|", 1)
-            if tid not in met and tid != us:
+            if tid not in met and tid != us and tid in {t["team_id"] for t in pick}:
                 first.append({"team_id": tid, "team_name": nm})
 ids = {t["team_id"] for t in first}
 pick = first + [t for t in pick if t["team_id"] not in ids]
