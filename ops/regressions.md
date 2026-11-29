@@ -4,6 +4,9 @@
 
 | 우리 판(진) | 상대 | 지도 | 전에 이긴 판 |
 |---|---|---|---|
+| v41 | TF | senja | v40 |
+| v41 | O(1) | fano | v40 |
+| v41 | Clankers | dovre | v40 |
 | v40 | Merch Trader | tjorn | v38 |
 | v39 | Juusto | dovre | v36 |
 | v39 | 404NameNotFound | senja | v35 |
