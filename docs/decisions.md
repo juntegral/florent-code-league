@@ -1751,3 +1751,8 @@
 
 - 상위 팀 63칸 인형(약 0.8 MB). 충실도 낮음: 서버 승자 재현 48/126판(38%), 코어 죽는 때·Ti 차까지 가까운 것 17판; 두 시드 모두 맞는 칸 21/63. TF 칸은 잘 맞음(fano B r118, heimaey A r152, hallands B r236, oresund A·varanger A 동점). Clankers·Merch 인형은 반응 수비가 없어 약함 — 믿지 않음.
 - V65는 101/126 이김, 진 칸 14: tf heimaey_A, tf hallands_B, clankers hallands_B·aland_A·hallands_A·samso_B, tf gotland_B, tf senja_A·B, tf oresund_A·varanger_A(동점 패). 다음 짓기: TF 칸(인형이 믿을 만한 곳).
+
+## 2026-11-30 03:5x UTC — 동점 판정 순서 확인: Ti 총량 → 살아 있는 하베스터 수 → 남은 Ti → 동전
+
+- `experiments/2026-11-30-tiebreak/`(171826b): 둘째 기준은 살아 있는 하베스터 수(Voltium·안 이어진 것 포함). V65 대 TF 인형: varanger A 하베스터 24 대 25로 3/3 짐(TF는 r999에 하나 더 지음, 우리 꼬리는 r983에 빌더 4를 죽임), varanger B 남은 Ti로 3/3 이김, oresund A 모든 것 같음(동전), inari 거울 동전. 앞서 "셋째 기준으로 TF를 이긴다"던 판단(v62 짓기)은 둘째 기준을 빠뜨린 것 — 틀림.
+- 대응: 끝 라운드에 남은 재고로 아무 광맥에나 하베스터를 최대한 짓기(쓴 Ti는 점수에서 안 빠짐) — v74 짓기.
