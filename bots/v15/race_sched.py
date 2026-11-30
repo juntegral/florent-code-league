@@ -18,6 +18,7 @@ from race_sched_data import SCHEDS as _SCHEDS
 from race_sched_v66 import SCHEDS_V66
 from race_sched_v70 import SCHEDS_V70
 from race_open_data import OPENS
+from race_sched_v74 import SCHEDS_V74
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -37,6 +38,16 @@ def seat_for(name, cx, cy):
     if not m:
         return None
     return m.get((cx, cy))
+
+
+def seat_for_cfg(cfg, name, cx, cy):
+    """seat_for, with end.dump (v74, docs/build-v74-endgame-harvesters-2026-11-30.md) TF's newer varanger order
+    (race_sched_v74.SCHEDS_V74: builder 4 lives after its last pulse r975 for the dump) in place of the v63 one."""
+    if cfg["end"]["dump"]:
+        m = SCHEDS_V74.get(name)
+        if m and (cx, cy) in m:
+            return m[(cx, cy)]
+    return seat_for(name, cx, cy)
 
 
 def _expand(ops):
@@ -125,6 +136,7 @@ class RaceBuilder:
                 best = k
         self.k = best
         self.cfg = cfg
+        self.seat = seat   # end.dump (v74): the whole seat's order (its last round = the team end)
         self.name = name
         self.make_fallback = make_fallback
         self.fb = None
@@ -505,7 +517,7 @@ def make_unit(ct, cfg, make_fallback):
     et = ct.get_entity_type()
     if et == EntityType.CORE:
         pos = ct.get_position()
-        seat = seat_for(name, pos.x, pos.y)
+        seat = seat_for_cfg(cfg, name, pos.x, pos.y)
         return RaceCore(ct, cfg, seat, name, make_fallback) if seat else None
     if et != EntityType.BUILDER_BOT:
         return None
@@ -520,7 +532,7 @@ def make_unit(ct, cfg, make_fallback):
     for i in ct.get_nearby_buildings():
         if ct.get_entity_type(i) == EntityType.CORE and ct.get_team(i) == me:
             p = ct.get_position(i)
-            seat = seat_for(name, p.x, p.y)
+            seat = seat_for_cfg(cfg, name, p.x, p.y)
             return RaceBuilder(ct, cfg, seat, name, make_fallback) if seat else None
     return None
 

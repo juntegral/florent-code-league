@@ -143,6 +143,7 @@ def make_map_player(make_player, as_cfg, sets, mapcfg):
                 except Exception:
                     cls = players[None]
                 self.inner = cls()
+                self.inner.map_name = name    # end.dump (v74): the map's static board (enddump_data.BOARD)
             self.inner.run(ct)
 
     return Player

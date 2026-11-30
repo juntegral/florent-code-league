@@ -6,6 +6,7 @@ from fcode import EntityType, Team
 
 import builder
 import core_unit
+import enddump
 import race_sched
 import throwraid
 import turret
@@ -13,6 +14,7 @@ import turret
 
 def make_player(cfg):
     report = cfg["debug"]["report"]
+    dump_on = cfg["end"]["dump"]
 
     def _fallback(ct, adopt=None):
         """The normal unit for a race unit that leaves its order (race_sched.py); with race.adopt (adopt not None) it
@@ -40,6 +42,9 @@ def make_player(cfg):
             self.interrupted = 0
             self.in_run = False
             self.last_err = ""
+            self.map_name = None   # set by mapid.make_map_player (end.dump's board)
+            self.dump = None       # end.dump (v74): enddump.Dumper of this unit
+            self.dump_tried = False
 
         def run(self, ct):
             if self.in_run:
@@ -88,6 +93,13 @@ def make_player(cfg):
                     "stats": getattr(self.unit, "stats", None)}), file=sys.stderr)
 
         def turn(self, ct):
+            if self.kind is None and dump_on and ct.get_entity_type() == EntityType.BUILDER_BOT \
+                    and ct.get_current_round() >= enddump.PLAN_FROM and enddump.is_dump_born(ct):
+                # end.dump (v74): the core's dump spawn is a dump builder (never a race index or a normal worker)
+                self.dump = enddump.make(ct, cfg, self.map_name, born=True)
+                self.dump_tried = True
+                if self.dump is not None:
+                    self.kind = "dump"
             if self.kind is None:
                 et = ct.get_entity_type()
                 race = race_sched.make_unit(ct, cfg, _fallback)
@@ -111,7 +123,28 @@ def make_player(cfg):
                     self.kind = "turret"
             if self.kind == "turret":
                 turret.turret_turn(ct, self.unit, cfg)
-            else:
-                self.unit.turn(ct)
+                return
+            if dump_on and self.kind != "throw" and ct.get_current_round() >= enddump.PLAN_FROM:
+                if self.dump is None and not self.dump_tried:
+                    self.dump_tried = True
+                    self.dump = enddump.make(ct, cfg, self.map_name)
+                if self.dump is not None and not self.dump.off:
+                    try:
+                        if self.dump.pre(ct, self.unit):
+                            return
+                    except Exception as e:
+                        self.dump.off = True
+                        if report:
+                            print("V3ERR dump " + type(e).__name__ + ":" + str(e)[:80], file=sys.stderr)
+            if self.kind == "dump":
+                return
+            self.unit.turn(ct)
+            if self.dump is not None and not self.dump.off and self.kind in ("core", "race"):
+                try:
+                    self.dump.post(ct, self.unit)
+                except Exception as e:
+                    self.dump.off = True
+                    if report:
+                        print("V3ERR dump " + type(e).__name__ + ":" + str(e)[:80], file=sys.stderr)
 
     return Player

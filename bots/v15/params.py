@@ -82,6 +82,7 @@ CFG_LAYOUT = (
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first")),
     ("throw", ("raid", "keep")),
+    ("end", ("dump", "contact_from", "keep", "spawn")),
 )
 
 
@@ -1802,3 +1803,27 @@ _g("throw")
 _p("throw.raid", False, SWITCH)
 # throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
 _p("throw.keep", 40, UNDECIDED)
+
+
+# =====================================================================================================================
+# end (v74, docs/build-v74-endgame-harvesters-2026-11-30.md): the endgame harvester dump for the second tiebreak.
+# enddump.py (botcore: Dumper.pre before a builder's turn, Dumper.post after the core's)
+# =====================================================================================================================
+_g("enddump")
+
+# end.dump — v74 (False = off, the base): in the last rounds builders walk to free ore they reach by r999 and spend the
+#   stock on harvesters (any ore, connected or not); on a race map only after the seat order's last op, and the
+#   varanger order is TF's newer one whose builder 4 lives after r975 (race_sched_v74). The core spawns one dump builder
+#   when none can (oresund: r994, 6 steps). Contact maps: a builder leaves its job only from end.contact_from, just in
+#   time for its walk. Marks: "end-dump ...".
+#   왜: the r1000 tiebreak is titanium collected, then live harvesters, then stock (doc:21); spent titanium is not taken
+#   off. Varanger seat A lost to TF 24 v 25 harvesters (TF builds one at r999), oresund A and the mirrors were coin flips
+#   with the same harvesters (experiments/2026-11-30-tiebreak/README.md). 출처: 모방 (TF, varanger r999) + 자체 가설. 상태: switch.
+_p("end.dump", False, SWITCH)
+# end.contact_from — v74: with no race order on, no builder leaves its job for the dump before this round, and the core's
+#   dump spawn waits for it. 왜: defence before ~r980 stays as it was (a 500 HP core is not lost in 20 rounds). 상태: undecided.
+_p("end.contact_from", 980, UNDECIDED)
+# end.keep — v74: on contact maps a dump build before r996 and the dump spawn leave this much titanium (repairs). 상태: undecided.
+_p("end.keep", 30, UNDECIDED)
+# end.spawn — v74: the core's dump spawn (True) or builders only (False). 상태: switch.
+_p("end.spawn", True, SWITCH)
