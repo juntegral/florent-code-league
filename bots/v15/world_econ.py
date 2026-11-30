@@ -8,7 +8,7 @@ import sys
 from fcode import EntityType
 
 import comms
-from mapmem import ENV_VOLT
+from mapmem import ENV_TI, ENV_VOLT, K_HARV
 from run_dlog import dl
 
 
@@ -248,6 +248,8 @@ def b_reserve(b, ct, r, bank, relink):
     rush turret: bank > 0) keeps the full answer; else a relink build (my harvester stands on the ore) keeps nothing."""
     lvl, thr = getattr(b, "lamw", (0, 0))
     threat = thr or bank > 0 or getattr(b, "gs_early", False)
+    if b_starved(b, ct, r):
+        return 0
     tl = b.cfg["tl"]["plan"]
     if tl and getattr(b, "tl_bit", 0) and not getattr(b, "rd", None) and \
             ct.get_global_ammo() + 2 * ct.get_global_voltium() >= tl[1]:
@@ -256,6 +258,29 @@ def b_reserve(b, ct, r, bank, relink):
     if relink and not threat and b.cfg["lam"]["relink"]:
         return 0
     return reserve(b.cfg, r, threat, ct.get_spike_cost())
+
+
+def b_starved(b, ct, r):
+    """lam.starve (v81): True when this builder's seat is listed and its map memory holds fewer than N of my titanium
+    harvesters: a task build then keeps no R* (with no titanium income the reserve only fills from the passive income
+    while other spending empties it first). Mark "starve-build ..." once per 50 rounds per builder."""
+    st = b.cfg["lam"]["starve"]
+    if not st:
+        return False
+    n, cores = st
+    if cores and b.core_xy() not in cores:
+        return False
+    if getattr(b, "starve_r", -1) != r:
+        mem = b.mem
+        b.starve_r = r
+        b.starve_n = sum(1 for i in range(len(mem.bkind))
+                         if mem.bkind[i] == K_HARV and mem.bteam[i] == 1 and mem.env[i] == ENV_TI)
+    if b.starve_n >= n:
+        return False
+    if b.cfg["debug"]["mark"] and r - getattr(b, "starve_mark", -999) >= 50:
+        b.starve_mark = r
+        print("starve-build b%s r%d hv=%d ti=%d" % (getattr(b, "num", None), r, b.starve_n, ct.get_global_resources()))
+    return True
 
 
 def b_gated(b, kind, rho):

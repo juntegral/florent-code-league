@@ -74,8 +74,9 @@ CFG_LAYOUT = (
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
-    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
+              "reroute")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1553,6 +1554,17 @@ _p("race.adopt", False, SWITCH)
 #   (experiments/2026-11-30-v66-gotland-dovre/, docs/build-v66-gotland-dovre-2026-11-30.md). 출처: 모방 (Clankers).
 #   Marks: "race-keep ...". 상태: switch.
 _p("race.keep", False, SWITCH)
+# race.reroute — v81 (False = off, the base; set per seat in the seat's "race" dict, race_sched.rp): a race builder whose
+#   next order steps (the next REROUTE_LOOK move / build tiles) or own tile lie on an enemy building or within an enemy
+#   spike's reach (r^2 2), or whose move is blocked by an enemy unit, skips those steps (no STUCK wait) and walks round
+#   the blocked tiles to the first later move tile that is clear, then goes on with the order; none, or no closer for
+#   12 rounds: normal play (race.adopt) takes it over (marks "race-reroute <map> b<k> r<round> <why> x,y i=../.. -> j",
+#   "... rejoin"). Not set anywhere (v81: tjorn seat A CUTT 2/2 -> 0/2 with it on).
+#   왜: server v61 tjorn seat A 0/3 (Clankers, Coreflood, Merch; r1000 Ti 160 / 310 / 0 vs 11,720 / 450 / 11,180):
+#   enemy spikes r14-65 beside the order's centre ore, on the x=0 line and in the top corner; the order walked its
+#   builders into them (2 of 4 dead by r40) and every later step waited STUCK 25 rounds
+#   (docs/build-v80-tjorn-2026-11-30.md "v81 다시 잡기"). 출처: 자체 가설. 상태: switch.
+_p("race.reroute", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1642,6 +1654,15 @@ _p("lam.rush_volt", False, SWITCH)
 #   왜: fluid-strategy 2.2 (S1): seen by r80, the core is hit by r400 in 57% of games vs 18%; the core's threat bit lapses
 #   100 rounds after the last sighting (local V50 vs rusht heimaey A: thr 0 at r250-270, stock 20-28). 상태: switch.
 _p("lam.rush_seen", 0, SWITCH)
+# lam.starve — v81 (0 = off, the base): (N, cores): while a builder knows fewer than N of my titanium harvesters (its
+#   map memory) its harvester / chain builds keep no R* (world_econ.b_reserve), on the seats whose core position is in
+#   `cores` (() = every seat). Mark "starve-build b<k> r<round> hv=<n> R*=<kept before>" (debug.mark, once per 50 rounds).
+#   왜: local v80 vs the server v61 tjorn puppets (seat A): after the order the builders held every harvester build for
+#   R* = 2 spikes (104-128 Ti, the enemy spikes by my core set the threat) while raids / spikes / respawns spent the
+#   stock first, so the stock stayed 5-106 and no titanium harvester stood r72-r330 (Ti collected 0-160 by r300).
+#   With no titanium income the reserve only fills from the passive 2.5 a round. Not set anywhere (v81: tjorn seat A
+#   CUTT 2/2 -> 0/2 with it on). 출처: 자체 가설. 상태: switch.
+_p("lam.starve", 0, SWITCH)
 
 # tl.plan — v69 (docs/build-v69-anticlankers-2026-11-30.md; False = off, the base): the anti-turretless plan, (r0, ammo,
 #   cap, keep, vgoal). Detection: a raider whose finish gate reads "tl" at the enemy core (it saw the core and never knew an

@@ -108,6 +108,82 @@ def _enemy_near(ct, r2):
     return False
 
 
+REROUTE_LOOK = 6    # race.reroute (v81): the next order steps (move / build tiles) checked for the enemy
+REROUTE_UNIT = 3    # race.reroute: rounds a move may wait on an enemy unit standing on its tile
+REROUTE_WAIT = 12   # race.reroute: rounds the walk to the rejoin tile may go without getting closer before the drop
+
+
+def _threat(ct):
+    """race.reroute (v81): (enemy building tiles, enemy spike tiles) in sight."""
+    me = ct.get_team()
+    spikes = []
+    occ = set()
+    for b in ct.get_nearby_buildings():
+        if ct.get_team(b) == me:
+            continue
+        p = ct.get_position(b)
+        occ.add((p.x, p.y))
+        if ct.get_entity_type(b) == EntityType.SPIKE:
+            spikes.append((p.x, p.y))
+    return occ, spikes
+
+
+def _blocked(thr, x, y):
+    occ, spikes = thr
+    if (x, y) in occ:
+        return True
+    for sx, sy in spikes:
+        if (sx - x) ** 2 + (sy - y) ** 2 <= 2:
+            return True
+    return False
+
+
+def _reroute_why(ct, ops, i, stuck, thr, half):
+    """race.reroute (v81): (why, x, y, op index) when the order's way ahead on my half (half = (W, my side is x < W/2))
+    is blocked by the enemy, else None: my tile or one of the next REROUTE_LOOK move / build tiles holds an enemy
+    building ("bld") or lies within an enemy spike's reach (r^2 2, "spike"), or the current move has waited REROUTE_UNIT
+    rounds on an enemy unit on its tile ("unit")."""
+    W, west = half
+    pos = ct.get_position()
+    tiles = [(pos.x, pos.y, i - 1)]
+    for k in range(i, len(ops)):
+        a = ops[k]
+        if a[0] == "m":
+            tiles.append((a[2], a[3], k))
+        elif a[0] == "b":
+            tiles.append((a[3], a[4], k))
+        if len(tiles) > REROUTE_LOOK:
+            break
+    if thr[0] or thr[1]:
+        last = None
+        for x, y, k in tiles:
+            if (x < W / 2) != west:
+                continue
+            if _blocked(thr, x, y):
+                last = (x, y, k)
+        if last is not None:
+            return ("spike" if last[:2] not in thr[0] else "bld", last[0], last[1], last[2])
+    a = ops[i]
+    if a[0] == "m" and stuck >= REROUTE_UNIT and ((a[2] < W / 2) == west):
+        u = ct.get_tile_builder_bot_id(Position(a[2], a[3]))
+        if u is not None and ct.get_team(u) != me_team(ct):
+            return ("unit", a[2], a[3], i)
+    return None
+
+
+def me_team(ct):
+    return ct.get_team()
+
+
+def _rejoin(ops, i, thr, after):
+    """race.reroute (v81): the first move after op index `after` (and from i) whose tile is not blocked, or None."""
+    for k in range(max(i, after + 1), len(ops)):
+        a = ops[k]
+        if a[0] == "m" and not _blocked(thr, a[2], a[3]):
+            return k
+    return None
+
+
 class RaceCore:
     def __init__(self, ct, cfg, seat, name, make_fallback):
         self.seat = seat
@@ -200,6 +276,8 @@ class RaceBuilder:
         self.mark = cfg["debug"]["mark"]
         self.ident = ident_of(seat)
         self.sig = False
+        self.rr = None     # race.reroute (v81): [rejoin op index, start round, last round it got closer]
+        self.half = (ct.get_map_width(), seat["spawns"][0][1] < ct.get_map_width() / 2) if seat["spawns"] else (0, True)
         if self.mark:
             print("race %s b%s r%d" % (name, best, r))
         if best is None:
@@ -210,6 +288,66 @@ class RaceBuilder:
             self.drop(ct, "land")
             if hasattr(self.fb, "lm_force"):
                 self.fb.lm_force = True
+
+    def reroute_turn(self, ct, r, ops, n):
+        """race.reroute (v81): True when this turn went to the re-route (a walk round the enemy, or a drop). When a
+        step ahead on my half is blocked (_reroute_why), the steps up to the first later move whose tile is clear are
+        skipped and the builder walks there round the blocked tiles (greedy, 8 directions), then goes on with the
+        order; no such move, or a walk stuck REROUTE_WAIT rounds: the order is left (race-drop ... reroute)."""
+        thr = _threat(ct)
+        g = self.rr
+        if g is None:
+            why = _reroute_why(ct, ops, self.i, self.stuck, thr, self.half)
+            if why is None:
+                return False
+            j = _rejoin(ops, self.i, thr, why[3])
+            if self.mark:
+                print("race-reroute %s b%s r%d %s %d,%d i=%d/%d -> %s" % (self.name, self.k, r, why[0], why[1], why[2],
+                                                                       self.i, n, j))
+            if j is None:
+                self.drop(ct, "reroute")
+                self.fb.turn(ct)
+                return True
+            g = self.rr = [j, r, r]
+        j = g[0]
+        gx, gy = ops[j][2], ops[j][3]
+        if _blocked(thr, gx, gy):
+            j2 = _rejoin(ops, j, thr, j)
+            if j2 is None:
+                self.rr = None
+                self.drop(ct, "reroute")
+                self.fb.turn(ct)
+                return True
+            g[0] = j = j2
+            gx, gy = ops[j][2], ops[j][3]
+        pos = ct.get_position()
+        if (pos.x, pos.y) == (gx, gy):
+            self.i = j + 1
+            self.stuck = 0
+            self.rr = None
+            if self.mark:
+                print("race-reroute %s b%s r%d rejoin i=%d" % (self.name, self.k, r, self.i))
+            return False
+        d0 = max(abs(gx - pos.x), abs(gy - pos.y))
+        best = None
+        for d in Direction:
+            if d.name == "CENTER" or not ct.can_move(d):
+                continue
+            q = pos.add(d)
+            if _blocked(thr, q.x, q.y):
+                continue
+            k = (max(abs(gx - q.x), abs(gy - q.y)), (gx - q.x) ** 2 + (gy - q.y) ** 2)
+            if best is None or k < best[0]:
+                best = (k, d)
+        if best is not None and best[0][0] < d0:
+            ct.move(best[1])
+            g[2] = r
+        elif best is not None and r - g[2] < 3:
+            ct.move(best[1])     # a side step round the blocked tiles (no closer this round)
+        if r - g[2] > REROUTE_WAIT:
+            self.rr = None
+            self.drop(ct, "reroute")
+        return True
 
     def drop(self, ct, why):
         if self.mark:
@@ -265,6 +403,9 @@ class RaceBuilder:
             self.drop(ct, "enemy" if self.i < n else "end")
             self.fb.turn(ct)
             return
+        if self.i < n and rp(self.seat, self.cfg, "reroute"):
+            if self.reroute_turn(ct, r, ops, n):
+                return
         if self.i >= n:
             if self.death is not None and r >= self.death:
                 ct.self_destruct()
