@@ -1781,3 +1781,8 @@
 ## 2026-11-30 09:xx UTC — v59(= V75 + aland A·hallands B 정석) 활성
 
 - `docs/build-v78-cells-2026-11-30.md`(8f80a30): aland 자리 A 첫 14라운드는 Clankers 자리 B 순서를 점대칭으로 — clankers_aland_A 옛·새 인형 4/4(인형 코어를 r235–440에 깸; V75 0/4), RUSHT 2/2, CUTT 2/2, 거울 1/2(V75 2/2, 2/2, 0/2). hallands 자리 B 첫 14라운드는 새 TF 자리 A 순서를 점대칭으로 — tf_hallands_B 2/2(TF 코어 r292; V75는 우리 코어 r506), 다른 인형 6/6, RUSHT 1/2, CUTT 2/2, 거울 2/2. senja는 TF 순서가 TF 칸은 이기나 거울·RUSHT·CUTT 3/12(V75 12/12)라 뺌.
+
+## 2026-11-30 11:3x UTC — v60 올림(v79 senja TF)
+- 무엇: senja에서 TF의 벽 발사대를 보면 보초를 세우고 팀 전체가 TF 맞춤 설정으로 바뀐다(MAPCFG senja만, 보기 전은 V75 그대로).
+- 근거: TF 인형 4칸 중 3칸 0/2→2/2, 옛 tf_senja_A는 여전히 0/2(17,150 v 17,780). 거울·RUSHT·CUTT·clankers_senja_B 12판+ 결과 같음(스위치 안 켜짐). 메인 점검 senja·aland 두 자리 RUSHT 상대 예외 없음.
+- 남은 것: 옛 tf_senja_A(점수 차 630). 여는 수를 바꾼 갈래는 CUTT A를 2번 져서 뺐다.
