@@ -81,6 +81,7 @@ CFG_LAYOUT = (
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first")),
+    ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
@@ -262,6 +263,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "mine"): (229, 40, 77),
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
+    ("antilau.sentinel", "seen"): (233, 40, 77),
+    ("antilau.sentinel", "build"): (233, 80, 77),
+    ("antilau.sentinel", "rest"): (233, 120, 77),
+    ("antilau.mode", "on"): (233, 160, 77),
     ("throw.raid", "spawn"): (230, 40, 77),
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
@@ -1792,6 +1797,36 @@ _p("land.keep", 10, UNDECIDED)
 #   docs/build-v71-midmaps-2026-11-30.md; TF seals both 3-wide corridors by r51-75 with spike + barriers + mines and is
 #   never reached). Meant only for MAPCFG. 상태: switch.
 _p("land.first", False, SWITCH)
+
+# =====================================================================================================================
+# antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
+# antilau.py (Builder.turn branch, after core healing, before choke)
+# =====================================================================================================================
+_g("antilau")
+
+# antilau.tiles — v79 (False = off, the base): False or (((core_x, core_y), (sx, sy, facing)[, {"until": r}]), ...): per
+#   seat, the top-left of that seat's core, a sentinel tile of my side and its facing ("north", ...). When a builder
+#   knows an enemy launcher on that sentinel's line (get_attackable_tiles_from) and the tile is empty, it walks beside it
+#   and builds the sentinel (again after it is gone, while the launcher is still known) while the stock keeps
+#   antilau.keep above the price. A game without such a launcher is unchanged. Meant only for MAPCFG.
+#   Seat options: "until" (last round), "more" ((sx, sy, facing), ...) further sentinels built once the team is switched
+#   (antilau.mode) from round "more_from" while the stock keeps "more_keep" over the price (tried, not used: build note 3).
+#   Marks: DL antilau.sentinel seen / build / rest.
+#   왜: senja TF seals its side of the wall gaps and throws builder after builder from one launcher by the wall
+#   ((21,14) / (21,11)); the thrown builders' sentinels tie my builders to the rush answer and their harvesters take my
+#   side's ores (V75 v the TF senja puppets: 13,760 / 17,710 and 8,860 / 20,120 Ti). A sentinel's line passes walls
+#   (R-SEN-03), 5 straight (R-TUR-02); 18 a shot v a launcher's 30 HP (doc constants). 출처: experiments/2026-11-30-v79-senja-tf/
+#   (관측: puppet throws, 계산). 상태: switch (False; per-map overrides only).
+_p("antilau.tiles", False, SWITCH)
+# antilau.keep — the stock the anti-launcher sentinel must leave (Ti). 상태: undecided.
+_p("antilau.keep", 10, UNDECIDED)
+# antilau.mode — v79 (False = off): False or (("<section>.<key>", value), ...): the settings every unit of my team
+#   switches to once the enemy launcher on my seat's antilau line is known (a builder sees it and reports it as
+#   R_ETURRET; the core then sets S_NEWNUM bit 12, antilau.AL_BIT, every builder switches when it reads it). The opening
+#   before that is the base's own. Meant only for MAPCFG. Mark: DL antilau.mode on.
+#   왜: an opponent's opening is told by that launcher (senja TF r16, seen r21); what beats it (its economy race) loses
+#   to the other opponents when played from round 0 (docs/build-v78-cells-2026-11-30.md 4). 상태: switch (False).
+_p("antilau.mode", False, SWITCH)
 
 # =====================================================================================================================
 # throw (v67, docs/build-v67-throwmaps-2026-11-30.md): the launcher raid on the width-2 pit maps. throwraid.py (botcore

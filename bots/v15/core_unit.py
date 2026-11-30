@@ -4,6 +4,7 @@ import sys
 from fcode import EntityType, Position, ResourceType
 
 import comms
+import antilau
 import race_sched
 import dec_claim
 import eco_sched
@@ -97,6 +98,8 @@ class CoreUnit:
         # claim.*, chain.*, volt.first and the assignment: dec_claim (its settings, the contested ore)
         dec_claim.core_init(self, cfg)
         self.newnum = 0           # the worker-number bits of S_NEWNUM last written
+        self.al_on = False        # antilau.mode (v79): switched (S_NEWNUM bit 12 from then on)
+        self.al_line = None       # antilau.mode: my seat's sentinel line (tile set)
         # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
         self.hp_hist = []
         # v13 add-on raid.dry (docs/selection-argument-6.md 5.1 as amended in 13.2-13.3)
@@ -550,6 +553,12 @@ class CoreUnit:
             elif typ == comms.R_THREAT and self.hs.on:
                 self.hs.remote_report(x, y, sender, stamp & 7, r)
             elif typ == comms.R_ETURRET:
+                if self.cfg["antilau"]["mode"] and not self.al_on and stamp == antilau.AL_STAMP:
+                    if self.al_line is None:
+                        self.al_line = antilau.line_of(self.cfg, ct, (self.cx, self.cy)) or set()
+                    if y * ct.get_map_width() + x in self.al_line:
+                        self.al_on = True       # antilau.mode (v79): the enemy launcher on my line is known
+                        antilau.apply_mode(self.cfg, ct, "core", (x, y))
                 self.tl_seen = True
                 if (x - self.cx) ** 2 + (y - self.cy) ** 2 <= dc["alarm_r2"]:
                     self.alarm_until = r + dc["alarm_hold"]
@@ -1068,7 +1077,8 @@ class CoreUnit:
             self.stats["safe_moved"] = self.stats.get("safe_moved", 0) + 1     # a free ring tile in reach was passed over
         new_id = ct.spawn_builder(best)
         ct.write_store(comms.S_NEWID, new_id & comms.M32)
-        ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6) | dec_claim.core_ring_bits(self))
+        ct.write_store(comms.S_NEWNUM, (num & 63) | (0 << 6) | dec_claim.core_ring_bits(self)
+                       | (antilau.AL_BIT if self.al_on else 0))
         self.newnum = num & 63
         self.workers[num] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
         dec_claim.core_worker_new(self, num, r)
@@ -1290,6 +1300,8 @@ class CoreUnit:
         rb = dec_claim.core_ring_bits(self)
         ro = self.raid_off and self.raid_ever       # raid.off (C1-3): the raid word from the first name on (base before)
         ke = self.hs.k_ever                         # package 4 (argument 13 12.10 0, 3): the K kind bits from the first K alert
+        if self.al_on:
+            rb |= antilau.AL_BIT        # antilau.mode (v79): the switch, in every S_NEWNUM word from now on
         if self.raid_cfg or rb or ro or ke:
             v = self.newnum | rb
             if self.raid_cfg:
@@ -1349,7 +1361,8 @@ class CoreUnit:
                 return
             new_id = ct.spawn_builder(p)
             ct.write_store(comms.S_NEWID, new_id & comms.M32)
-            ct.write_store(comms.S_NEWNUM, (k & 63) | dec_claim.core_ring_bits(self))
+            ct.write_store(comms.S_NEWNUM, (k & 63) | dec_claim.core_ring_bits(self)
+                               | (antilau.AL_BIT if self.al_on else 0))
             self.newnum = k & 63
             self.workers[k] = {"id": new_id, "last": r + 2, "idle": -1, "born": r}
             dec_claim.core_worker_new(self, k, r)

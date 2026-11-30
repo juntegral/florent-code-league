@@ -212,3 +212,19 @@ MAPCFG["gotland"] = {"race.sched": "gotland", "race.sched_fallback": "end", "rac
 # hallands seat B (core (28,28)): the new TF's seat-A order (server f6a1591d_g4), point mirror, to r14 (cap 14 for that
 #   seat). Local, seeds 1-2: puppet tf_hallands_B (new TF) 2/2, TF core killed r292 (V75 0/2, our core lost r506);
 #   clankers / merch / old tf hallands_B 6/6 (6/6); seat B v RUSHT 1/2 (1/2), CUTT 2/2 (2/2), V75 mirror 2/2 (0/2).
+
+# v79 (docs/build-v79-senja-tf-2026-11-30.md, experiments/2026-11-30-v79-senja-tf/): senja v TF. TF seals its side of the
+# y12-13 gaps by r12-17 and throws builders from one launcher by the wall ((21,14) as seat B, (21,11) as seat A) onto my
+# side; the thrown builders' sentinels tie my builders to the rush answer and their harvesters take my side's ores.
+# antilau.tiles: once a builder knows an enemy launcher on the line of (21,9) facing south (seat A) / (21,16) facing north
+# (seat B), it builds a sentinel there (seen r21, built r21-22; the launcher dies r24-25 in the puppet games).
+# antilau.mode: the same sighting switches the team (S_NEWNUM bit 12): no econ.tier reserve, no more landing mines (TF's
+# gaps are sealed), the rush answer by spikes only (no counter-sentinel), the squad never departs (no way through).
+# A game with no enemy launcher on that line plays as V75 (the opening up to the sighting is V75's own).
+# Local, seeds 1-2: old TF puppets (experiments/2026-11-30-gauntlet) tf_senja_B 2/2 (20,410 v 20,110; V75 0/2),
+# tf_senja_A 0/2 (17,150 v 17,780; V75 13,760 v 17,710); new TF puppets (experiments/2026-11-30-v78-cells) A 2/2
+# (17,6xx v 17,580; V75 0/2), B 2/2 (V75 0/2); clankers_senja_B as V75; senja v V75 / RUSHT / CUTT 12 games equal to V75's.
+MAPCFG["senja"] = dict(MAPCFG["senja"], **{
+    "antilau.tiles": (((18, 3), (21, 9, "south")), ((18, 21), (21, 16, "north"))),
+    "antilau.mode": (("lam.tier", False), ("land.mines", False), ("defense.rush_ammo", 10 ** 6),
+                     ("strike.depart_volt", 10 ** 6))})

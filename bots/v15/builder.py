@@ -21,6 +21,7 @@ import mines
 import spikes
 import unspike
 import choke
+import antilau
 import landmine
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
@@ -39,7 +40,7 @@ from nav import walk_bfs
 #   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land")
+          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau")
 
 
 class Builder:
@@ -195,6 +196,16 @@ class Builder:
         self.lm_kind = {}         # land.mines (v71): tile index -> "b" barrier / "s" spike (else a mine)
         self.lm_force = False     # land.first (v71): the race builder land.n left its order for the list (race_sched)
         self.lm_n = cfg["land"]["n"]  # land.mines (v72): the land builder's number for my seat (a seat's own "n" option)
+        self.al_cfg = cfg["antilau"]["tiles"]  # antilau.tiles (v79): per-seat sentinel tile on the enemy launcher's line
+        self.al = None            # antilau: (tile, Direction, line, options), False (seat not listed) or None (core unknown)
+        self.al_seen = False      # antilau: the "seen" mark printed
+        self.al_firstd = {}       # antilau: tile -> the round I first went for it (antilau.TRY)
+        self.al_restd = {}        # antilau: tile -> the round it may be tried again (antilau.REST)
+        self.al_done = set()      # antilau: "more" sentinel tiles I built (once each)
+        self.al_until = 1000      # antilau: the seat's "until" option
+        self.al_more = (0, 0)     # antilau: the seat's ("more_from", "more_keep") options
+        self.al_on = False        # antilau.mode (v79): my settings switched
+        self.al_line = None       # antilau.mode: my seat's sentinel line (tile set), None until my core is known
         self.sn_r = -99
         self.sn_k = 0             # snatch launchers I built (cap: lau.snatch[2])
         self.sn_prev = set()      # enemy builder tiles near my core in my last turn, and that turn's round
@@ -368,6 +379,9 @@ class Builder:
         if self.lp.kon:
             # package 4 (12.10 3): the kind of the home alert the core carries this round (the alert read with head_raw / sq_raw)
             self.k_kind, self.k_dir = comms.unpack_kalert(ct.read_store(comms.S_NEWNUM))
+        if self.al_cfg and not self.al_on and ct.read_store(comms.S_NEWNUM) & antilau.AL_BIT:
+            self.al_on = True       # antilau.mode (v79): the core switched the team
+            antilau.apply_mode(self.cfg, ct, "bit", None, self)
         if self.raid_off_on:
             # raid.off (C1-5): the core names me the raider (the promise slot opens in commit_step, spikes.raid_commit)
             on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
@@ -1647,10 +1661,21 @@ class Builder:
                 self.did = True
         return True
 
-    def report_turrets(self):
+    def report_turrets(self, ct):
         c = self.core_xy()
         tl = self.cfg["tl"]["plan"]
         for x, y, et in self.mem.new_eturrets:
+            if et == EntityType.LAUNCHER and self.al_cfg and self.cfg["antilau"]["mode"]:
+                if self.al_line is None:
+                    self.al_line = antilau.line_of(self.cfg, ct, c)
+                if self.al_line and y * self.W + x in self.al_line:
+                    if ("al", x, y) not in self.queued:   # antilau.mode (v79): the core switches the team on this report
+                        self.queued.add(("al", x, y))
+                        self.queue.append({"typ": comms.R_ETURRET, "x": x, "y": y, "sent": 0, "st": antilau.AL_STAMP})
+                    if not self.al_on:
+                        self.al_on = True
+                        antilau.apply_mode(self.cfg, ct, "seen", (x, y), self)
+                continue
             if c is not None and (x - c[0]) ** 2 + (y - c[1]) ** 2 > 100:
                 if tl and (et == EntityType.SENTINEL or et == EntityType.GUNNER):
                     self.queue_report(comms.R_ETURRET, x, y)     # tl.plan (v69): any enemy sentinel / gunner closes it
@@ -1744,7 +1769,7 @@ class Builder:
         ores, enemy = self.mem.sense(ct)
         self.enqueue_sensed(ores, enemy)
         if self.mem.new_eturrets:
-            self.report_turrets()
+            self.report_turrets(ct)
         if self.mem.blocked_on and self.mem.blocked and r - self.mem.blocked_r >= 10:
             old = self.mem.blocked
             self.mem.rebuild_blocked(r)          # reach of spikes not seen for a while lapses
@@ -1828,6 +1853,9 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
+        elif self.al_cfg and not in_squad and not self.eco and self.rd is None and self._br("antilau") and \
+                antilau.step(self, ct, r):
+            st = br = "antilau"  # antilau.tiles (v79): a sentinel on the enemy wall launcher's line, after core healing
         elif self.ch_cfg and not in_squad and not self.eco and self.rd is None and self._br("choke") and \
                 choke.step(self, ct, r):
             st = br = "choke"    # choke.mines (v61): mines on the map's narrowest crossing, after core healing
