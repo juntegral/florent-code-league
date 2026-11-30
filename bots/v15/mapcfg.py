@@ -157,3 +157,28 @@ MAPCFG["senja"] = dict(MAPCFG["senja"], **{
                          ((18, 21), ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12)),
                           {"n": 3})),
     "land.n": 1})
+
+# v76 (docs/build-v76-hallands-samso-2026-11-30.md, experiments/2026-11-30-v76-hallands-samso/): the hallands / samso
+# blackout. Server v46+ vs the top 7 (dec76.py, dec_server.txt): Clankers / Coreflood / Merch / TF builders stand beside
+# my first harvesters and spike their rings by r30-45 (samso B: Coreflood (17,17) r36 kills (17,16) r45, Clankers stand
+# (18,13) -> (18,14) r36-44; samso A: Coreflood stand (8,11) -> spike on my Voltium ore (9,11) r30, Clankers (9,4) /
+# (10,4) / (11,4) r67-88; hallands A: Clankers (9,3) r64, Merch (6,13) r36). land.mines keeps a mine on those stand /
+# spike tiles (laid again after it goes off; Clankers step on mines, v72 minefate.py), none on a tile my own lines use in
+# >= 5 of ~17 base games (lines76.py: a mine there sent my chain plan round it; every hr1 / hr3 game lost to V75 / RUSHT /
+# CUTT), plus on samso seat A TF's core-hitting sentinel tile (8,1) and its neighbours (mkproxy SPOTS).
+# samso: seat A builder 3, seat B builder 2 (builder 2 in seat A lost the V75 mirror twice; builder 3 in seat B lost
+#   RUSHT twice). Local, seeds 1-4: v CLXB 6/8 (V75 4/8), CLXB + squad-off device 4/4 20.7-23.1k (V75 1/4, 0.9-15.7k),
+#   RUSHT 6/8 (2/8), CUTT 8/8 (8/8), TF proxy 8/8 (4/8: seat A 0/4 -> 4/4), the V75 mirror 8/8 (V75: seat A only, 4/8);
+#   puppets clankers_samso_A 2/2, clankers_samso_B 2/2 (1/2), tf_samso_A 2/2.
+# hallands seat A only: builder 2 from r42 (landmine "from": after my first harvesters; from r12 it cost the (13,5) line
+#   and lost CUTT / V75 games). Local, seeds 1-6, seat A: v CLXB / CUTT / RUSHT / V75 24/24 as V75; squad-off v CLXB
+#   15.4-17.5k (11.6-12.2k); puppet clankers_hallands_A 2/2 (V75 0/2, 320-900 Ti), merch_hallands_A 1/2 (1/2). Seat B
+#   left out: every seat-B list that beat the puppets (clankers / tf_hallands_B 0/2 -> 2/2) lost one more RUSHT game
+#   (best: builder 1 from r46, RUSHT 3/6 vs 4/6).
+MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{
+    "land.mines": (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)),
+                          {"n": 3}),
+                         ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)),
+                          {"n": 2}))})
+MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
+    "land.mines": (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42}))})

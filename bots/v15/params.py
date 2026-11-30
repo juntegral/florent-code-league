@@ -1765,6 +1765,8 @@ _g("land")
 #   v72: a seat entry may be ((core_x, core_y), tiles, {"n": k, "first": bool}): that seat's land builder and land.first
 #   (missing keys take land.n / land.first; landmine.seat_opts). Used on gotland: seat A keeps its seal (builder 0,
 #   land.first), seat B mines its corridors with builder 1 (docs/build-v72-blackout-2026-11-30.md).
+#   v76: the seat options may also carry "from": that seat's land builder starts at this round (default 0); used where
+#   the mines must wait until my first harvesters stand (docs/build-v76-hallands-samso-2026-11-30.md).
 #   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
 #   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
 #   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP

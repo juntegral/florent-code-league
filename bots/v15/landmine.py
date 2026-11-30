@@ -39,6 +39,7 @@ def _init(b):
         core, tiles = e[0], e[1]
         if tuple(core) == tuple(c):
             b.lm_n = seat_opts(b.cfg, e)[0]
+            b.lm_from = int(e[2].get("from", 0)) if len(e) > 2 and isinstance(e[2], dict) else 0   # v76: seat start round
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -53,7 +54,8 @@ def _init(b):
 def seat_opts(cfg, e):
     """v72 (docs/build-v72-blackout-2026-11-30.md): a seat entry may carry a third element, a dict of options for that
     seat: "n" (the land builder's number) and "first" (land.first for that seat); missing ones take land.n / land.first.
-    Lets one map keep seat A's seal (builder 0, land.first) and give seat B another builder."""
+    Lets one map keep seat A's seal (builder 0, land.first) and give seat B another builder.
+    v76: "from" (the round that seat's land builder starts, default 0) is read in _init (b.lm_from)."""
     o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
     return int(o.get("n", cfg["land"]["n"])), bool(o.get("first", cfg["land"]["first"]))
 
@@ -118,6 +120,8 @@ def step(b, ct, r):
         b.lm_strip = _strip(ct, int(b.cfg["land"]["watch"] or 0), ct.get_position()) if b.lm_list is not None else None
     if b.num != b.lm_n and not b.lm_force:
         return False
+    if r < getattr(b, "lm_from", 0):
+        return False                # v76: the seat's "from" option (hallands: after my first harvesters are built)
     _watch(b, ct, r)
     mem = b.mem
     W = b.W
