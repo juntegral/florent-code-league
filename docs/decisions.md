@@ -1746,3 +1746,8 @@
 ## 2026-11-30 03:xx UTC — v54(= V65 + senja 벽 틈 지뢰) 활성
 
 - `docs/build-v72-blackout-2026-11-30.md`(77a4816): 두 코어 사이 땅길은 모두 senja 벽 띠의 틈 넷(x 0/22/23/25, 두 줄)을 지남 — 서버에서 Clankers·Coreflood의 자리 B 진입 29 중 28이 그 틈, 우리 지뢰에 69번 터짐. 두 자리 모두 그 틈에 지뢰를 깔고 터지면 다시 깖. CLXB(대리 Clankers 강화) 대 4/4(전 1/4), 자리 B Ti 2,960 → 17.5–20.7k, r400 하베스터 1 → 11–15. V65·CLXT·CLXB·RUSHT·CUTT·TF 대리 대 24/24(전 19/24). samso·gotland B는 TF 대리에 새로 져서 뺌. 436판 예외 0.
+
+## 2026-11-30 03:xx UTC — 인형 모의고사(`experiments/2026-11-30-gauntlet/`)
+
+- 상위 팀 63칸 인형(약 0.8 MB). 충실도 낮음: 서버 승자 재현 48/126판(38%), 코어 죽는 때·Ti 차까지 가까운 것 17판; 두 시드 모두 맞는 칸 21/63. TF 칸은 잘 맞음(fano B r118, heimaey A r152, hallands B r236, oresund A·varanger A 동점). Clankers·Merch 인형은 반응 수비가 없어 약함 — 믿지 않음.
+- V65는 101/126 이김, 진 칸 14: tf heimaey_A, tf hallands_B, clankers hallands_B·aland_A·hallands_A·samso_B, tf gotland_B, tf senja_A·B, tf oresund_A·varanger_A(동점 패). 다음 짓기: TF 칸(인형이 믿을 만한 곳).
