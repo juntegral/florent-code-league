@@ -1738,3 +1738,7 @@
 ## 2026-11-30 02:xx UTC — v52(= V65 + gotland 자리 A 통로 봉쇄) 활성
 
 - `docs/build-v71-midmaps-2026-11-30.md`(03d8933): gotland 0–15는 모두 Ti — TF(9판)는 우리를 안 건드리고 너비 3 통로 둘을 r9–75에 봉쇄(장벽 둘 사이 가시, 지뢰 줄)해 44.5k 대 우리 39.4–41.1k; Clankers·Fable·O(1)(6판)는 r45–75에 우리 코어 d2–8에 가시 → 하베스터 0–6, Ti 2.6–6.7k. samso·senja·hallands는 Clankers·Coreflood가 같은 정전을 만듦. 고침: `land.mines`가 장벽·가시도 깔고 `land.first`로 자리 A 빌더 0이 봉쇄 목록을 먼저(TF 봉쇄를 따옴). 대리 Clankers(CLXT) 대 자리 A 0/2(21–22k) → 4/4(42.4k), V65·RUSHT·CUTT·TF 대리 대 모두 이김(+6–16k Ti). 자리 B는 그대로(봉쇄가 손해). samso·senja·hallands는 바꾼 것 없음.
+
+## 2026-11-30 02:4x UTC — v53(= V65 + TF 상대 자리 B: fano·tjorn·lofoten) 활성
+
+- `docs/build-v70-tf-seatb-2026-11-30.md`(be440e7, 합침 f65d0f8): 인형 TFP가 TF의 자리 A 기보를 빌더별로 재생 — 우리 서버 v49의 fano 패배(r118)를 그대로 재현, tjorn r407–409(서버 r434–453). 자리 B만: fano는 TF 빌더가 짓기 직전 밟는 칸에 지뢰((8,8) r7, (11,4) r18) → 둘 다 죽고 센티넬 없음, r114 승(v68 설정 r563 패); tjorn은 손으로 쓴 정석(`race_sched_v70.py`, r12까지 (12,15)/(13,16) 하베스터와 줄) + TF 길 지뢰 → 4/4(v68 Ti 0); lofoten은 우리 구석으로 오는 길 다섯에 지뢰 → TF 빌더 5–7 죽음, r232까지 센티넬 없음. 새 패배 1(fano B, V65 시드 1), 새 승리 4. 예외 0.
