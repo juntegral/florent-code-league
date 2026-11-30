@@ -185,3 +185,20 @@ MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
     "land.mines": (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42}),
                          ((28, 28), ((20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {"n": 1, "from": 46}))})
+
+# v77 (docs/build-v77-new-tf-2026-11-30.md, experiments/2026-11-30-v77-newtf/): the new TF (server from 2026-11-29
+# 22:58 UTC). inari / oresund: race_sched_data takes the new TF orders, and race.die_now (a builder whose order ended
+# goes in that turn, as TF does: oresund stock 225 -> 231 = TF). The server losses by collected +10 (inari) / stock +5
+# (oresund) become ties on all three tiebreaks (a coin flip; nothing beyond found, opt2.py). heimaey seat A: TF
+# builders 2 / 4 walk (10,3)-(10,4)-(9,4)-(8,4) r26-31 to the r47 sentinel (8,6) that killed our core at r152 in every
+# server game; mines there (builder 1) kill both (r26, r30): puppet tf_heimaey_A 2/2 (r135 core kill; V75 0/2),
+# clankers / o1 heimaey A puppets 4/4 (4/4), V75 mirror 2/2 (0/2), RUSHT / CUTT 4/4 (4/4). gotland: TF's new order
+# (44,810 collected, 17 harvesters, pulse) in both seats (seat A its point mirror), its idle builders gone after their
+# last op, the late pulse budgeted: 45,550 v the new TF puppets 4/4 (V75 40.7-41.0k, 0/4), the old gotland puppets 12/12
+# (9/12), V75 mirror / RUSHT / CUTT both seats 12/12 (10/12). It replaces the v71 seal of seat A (TF's order has its own).
+MAPCFG["oresund"] = dict(MAPCFG["oresund"], **{"race.die_now": True})
+MAPCFG["inari"] = dict(MAPCFG["inari"], **{"race.die_now": True})
+MAPCFG["heimaey"] = dict(MAPCFG.get("heimaey", {}), **{
+    "land.mines": (1000, ((3, 5), ((10, 4), (9, 4), (10, 3), (8, 4), (8, 6), (8, 7)), {"n": 1}))})
+MAPCFG["gotland"] = {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100, "race.die_now": True,
+                     "end.sched_blk": True}

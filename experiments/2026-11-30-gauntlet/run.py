@@ -41,14 +41,15 @@ OLD = {46: ("47b62a9", "v60", None), 47: ("a64ee63", "v60", "6fb8dcc774b49def"),
 
 def load_cells(a):
     cells = []
-    for n in sorted(os.listdir(os.path.join(HERE, "puppets"))):
+    pd = a.pupdir or os.path.join(HERE, "puppets")
+    for n in sorted(os.listdir(pd)):
         if not n.endswith(".json.gz"):
             continue
         slug = n[:-8]
         team, m, seat = slug.rsplit("_", 2)
         if (a.teams and team not in a.teams) or (a.maps and m not in a.maps) or (a.seats and seat not in a.seats):
             continue
-        cells.append((slug, json.loads(gzip.open(os.path.join(HERE, "puppets", n)).read())))
+        cells.append((slug, json.loads(gzip.open(os.path.join(pd, n)).read())))
     return cells
 
 
@@ -105,6 +106,15 @@ def play(job):
                 if e[3] == th:
                     pe += e[5].count("pup err")
         out["core_hp_end"] = d["rounds"][-1][us]["core_hp"]
+        out["st_us"], out["st_them"] = res.get("%s_titanium" % us.lower()), res.get("%s_titanium" % th.lower())
+        try:
+            dl = decode.decode(rep, with_entities=True)["lifetimes"]
+            dl = dl.values() if isinstance(dl, dict) else dl
+            T = res.get("turns")
+            out["hv_us"], out["hv_them"] = [sum(1 for L in dl if L["team"] == t and L["kind"] == "harvester"
+                                                and (L["died"] is None or L["died"] > T)) for t in (us, th)]
+        except Exception:  # noqa: BLE001
+            pass
         hit = [e[0] for e in d["events"] if e[1] == "damage" and e[3] == us and e[4] == "core"]
         out["first_core_hit"] = hit[0] if hit else None
     except Exception as ex:  # noqa: BLE001
@@ -148,6 +158,7 @@ def main():
     ap.add_argument("--fid", action="store_true")
     ap.add_argument("--no-bot", action="store_true")
     ap.add_argument("--md")
+    ap.add_argument("--pupdir", help="puppet folder (default puppets/ here)")
     a = ap.parse_args()
     scr = os.path.abspath(a.scratch)
     for d in ("pup", "rep"):

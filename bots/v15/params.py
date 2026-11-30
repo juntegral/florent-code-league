@@ -75,14 +75,14 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first")),
     ("throw", ("raid", "keep")),
-    ("end", ("dump", "contact_from", "keep", "spawn")),
+    ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
 
@@ -1524,6 +1524,12 @@ _p("race.sched_hold", 0, SWITCH)
 #   builder; with sched_fallback "enemy" the first enemy seen ends it earlier). 왜: the first ~10 builds of a top team repeat
 #   across games (experiments/2026-11-29-opening-determinism), contact comes after. 출처: 모방. Marks as race.sched. 상태: switch.
 _p("race.sched_cap", 0, SWITCH)
+# race.die_now — v77 (False = off, the base): a race builder whose order is done and whose death round has come
+#   self-destructs in the same turn as its last op (before: the next turn). 왜: TF's new oresund order (server
+#   2026-11-30) removes builder 0 in the round of its last harvester (r13); our copy lived one more round, and every
+#   builder alive raises the build price, so its stock ended 225 vs TF's 231 - the third tiebreak (stock) that TF won
+#   (docs/build-v77-new-tf-2026-11-30.md). 출처: 모방 (TF). 상태: switch.
+_p("race.die_now", False, SWITCH)
 # race.adopt — v63 (False = off, the base): when a race order ends (contact, cap, or the end), the normal units take over what
 #   it made: the core takes the race builders as workers (number = spawn index) and puts the ores under my harvesters in
 #   sight on its board, each race builder keeps that number and reports the ores of the harvesters it built, and the chain
@@ -1652,7 +1658,7 @@ _p("tl.plan", False, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40), "race.adopt": (False, True), "race.keep": (False, True), "race.sched_hold": (0, 40, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
@@ -1829,3 +1835,8 @@ _p("end.contact_from", 980, UNDECIDED)
 _p("end.keep", 30, UNDECIDED)
 # end.spawn — v74: the core's dump spawn (True) or builders only (False). 상태: switch.
 _p("end.spawn", True, SWITCH)
+# end.sched_blk — v77 (False = off, the base): in race mode the dump's board counts the blocking buildings of both seats'
+#   race orders (barriers, spikes, turrets, harvesters) as walls before it has seen them. 왜: on gotland with TF's order
+#   the seal's barrier stood on the planned walk (r900 plan d=38, stuck at (7,0) from r918, no harvester; collected
+#   and harvesters tied with TF, stock 973 v 985 lost; docs/build-v77-new-tf-2026-11-30.md). 상태: switch.
+_p("end.sched_blk", False, SWITCH)

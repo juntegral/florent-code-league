@@ -54,6 +54,21 @@ def _sched_tiles(name):
     return out
 
 
+def _sched_blk(name):
+    """Tiles the race orders of both seats put a blocking building on (end.sched_blk, v77: the gotland seal's barriers
+    and spikes stand between the end builder and the free ore; a plan through them walked into the barrier at r918)."""
+    import race_sched
+    kinds = {et.value for et in BLOCK}
+    out = set()
+    for tab in (race_sched.SCHEDS.get(name) or {}, race_sched.SCHEDS_V74.get(name) or {}):
+        for seat in tab.values():
+            for ops in seat["ops"].values():
+                for a in ops:
+                    if a[0] == "b" and a[2] in kinds:
+                        out.add((a[3], a[4]))
+    return out
+
+
 def _team_end(seat):
     return max([a[2] if a[0] in ("p", "q") else a[1] for ops in seat["ops"].values() for a in ops], default=0)
 
@@ -76,13 +91,15 @@ def _my_core(ct):
 class Board:
     """The static board of a map and what this unit has seen on it."""
 
-    def __init__(self, ct, name, race):
+    def __init__(self, ct, name, race, sched_blk=False):
         W, H, tiles = BOARD[name]
         self.W, self.H = W, H
         self.tiles = tiles
         self.race = race                    # True: a race order is on (no contact so far)
         self.occ = set()                    # tile index with a building seen
         self.blk = set()                    # tile index with a blocking building seen
+        if race and sched_blk:
+            self.blk |= {y * W + x for x, y in _sched_blk(name)}
         excl = _sched_tiles(name) if race else set()
         self.ore = [y * W + x for y in range(H) for x in range(W) if tiles[y * W + x] in "24" and (x, y) not in excl]
         self.half = None
@@ -236,7 +253,7 @@ class Dumper:
     def _board(self, ct, race):
         if self.board is None or self.board.race != race:
             old = self.board
-            self.board = Board(ct, self.name, race)
+            self.board = Board(ct, self.name, race, self.ec["sched_blk"])
             if old is not None:
                 self.board.occ |= old.occ
                 self.board.blk |= old.blk

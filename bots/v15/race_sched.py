@@ -282,6 +282,10 @@ class RaceBuilder:
                 self.i += 1
                 self.stuck = 0
             break
+        if self.i >= n and self.death is not None and r >= self.death and self.cfg["race"]["die_now"]:
+            # race.die_now (v77): the order ended this turn and its death round has come: go now, as TF does (one
+            # builder less alive one round earlier: every later build is cheaper)
+            ct.self_destruct()
 
 
 KEEP_KINDS = (EntityType.HARVESTER, EntityType.CONVEYOR, EntityType.SPLITTER)
