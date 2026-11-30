@@ -54,6 +54,7 @@ V65의 경제와 지도 정석(gotland는 Clankers의 순서 그대로) + CUTT�
 - 이 짓기의 판 384개(`res_c1`, `res_r2`, `res_r3`, `res_fix`, `res_fin`): EXIT 0, Traceback 0, V3 errors 0, over10 0. 시간 초과 둘: sognefjord CLXT 대 V65(우리 판 아님), aland CUTT 대 V69log 자리 B 1턴 → 같은 판을 다시 돌리니 0, 결과 같음(`res_fix.jsonl`).
 - 같은 수 확인(`res_fix.jsonl`): 고친 코드의 V65(계획 꺼짐)가 고치기 전(커밋 8d009b8) V65와 fano·lofoten·tjorn·heimaey에서 승자·라운드·Ti까지 같다.
 - 최종 폴더 확인(`res_fin.jsonl`): fano B 대 CLXT W r286 Ti 890, tjorn A 대 V65 W r590 Ti 4,090 — `res_r3`와 같다.
+- 합친 뒤(v67 throw-map 덮어쓰기, 활성 v51 포함) 확인 8판(`res_m.jsonl`): andoya·sognefjord 두 자리에서 V69는 계획이 켜지지 않고 V65와 같은 수, fano B·tjorn A·samso A 대 CLXT·lofoten A 대 RUSHT는 `res_r3`와 같은 수. 합친 올림 폴더 `v69` 42 파일, hash **9d3c3a9fcd214093**.
 - `tools/upload_lint.py` 0 문제, `tools/params_lint.py` EXIT 0. 올리지 않음.
 
 ## 6. 서버에서 볼 것(예측, 틀릴 수 있게)

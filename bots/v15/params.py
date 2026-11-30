@@ -80,6 +80,8 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
+    ("land", ("mines", "watch", "n", "keep")),
+    ("throw", ("raid", "keep")),
 )
 
 
@@ -256,6 +258,13 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("rewatch", "reopen"): (227, 40, 77),
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
+    ("land.mines", "mine"): (229, 40, 77),
+    ("land.mines", "seen"): (229, 80, 77),
+    ("land.mines", "rest"): (229, 120, 77),
+    ("throw.raid", "spawn"): (230, 40, 77),
+    ("throw.raid", "launcher"): (230, 80, 77),
+    ("throw.raid", "throw"): (230, 120, 77),
+    ("throw.raid", "spike"): (230, 160, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1736,3 +1745,50 @@ _g("choke")
 _p("choke.mines", False, SWITCH)
 # choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
 _p("choke.n", 1, UNDECIDED)
+
+# =====================================================================================================================
+# land (v67, docs/build-v67-throwmaps-2026-11-30.md): mines on the enemy's landing tiles on the width-2 pit maps.
+# landmine.py (Builder.turn branch, after choke)
+# =====================================================================================================================
+_g("land")
+
+# land.mines — v67 (False = off, the base): False or (r_end, ((core_x, core_y), tiles), ...): per seat, the top-left of
+#   that seat's core and its landing tiles in priority order (engine coordinates). Until r_end the builder numbered
+#   land.n (not the raider, not in the squad, not on an economy map) lays a mine on each listed tile (and each watched
+#   one, land.watch) that has no building of mine, again after the mine went off, while the stock after the mine keeps
+#   land.keep; the nearest of the first three such tiles goes first; a tile not done within 30 rounds rests 60.
+#   Titanium ore, wall and pit tiles are left out (Voltium ore is not). Meant only for MAPCFG (per-map tiles), never for an entry set.
+#   Marks: DL land.mines mine / seen / rest.
+#   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
+#   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
+#   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP
+#   (R-MIN-06); Merch Trader beats Clankers on andoya with one mine on (10,2), laid again after each kill.
+#   출처: experiments/2026-11-30-v67-throw/README.md. 상태: switch (False; per-map overrides only).
+_p("land.mines", False, SWITCH)
+# land.watch — with land.mines: an enemy builder seen on my side within this many tiles of the pit puts its tile first
+#   in the list (0 = off). 왜: the enemy throws onto the same tiles again (above). 상태: switch (0).
+_p("land.watch", 0, SWITCH)
+# land.n — the builder number (0-3 of the opening four) that lays the landing mines. 상태: undecided.
+_p("land.n", 0, UNDECIDED)
+# land.keep — the stock a landing mine must leave (Ti). 왜: one mine (6 Ti) averts a landed builder's spikes (20 Ti each,
+#   2-3 conveyors each); the harvester price gate of choke.mines held them back while the stock was low. 상태: undecided.
+_p("land.keep", 10, UNDECIDED)
+
+# =====================================================================================================================
+# throw (v67, docs/build-v67-throwmaps-2026-11-30.md): the launcher raid on the width-2 pit maps. throwraid.py (botcore
+# unit dispatch: Raider, ThrowLauncher; CoreHook on the core)
+# =====================================================================================================================
+_g("throw")
+
+# throw.raid — v67 (False = off, the base): False or (first, period, cap, ((core_x, core_y), L, Q, T), ...): from round
+#   first, every period rounds, cap times, the core spawns a raider (when the stock pays a builder + throw.keep); a
+#   builder born on such a round walks to Q (orthogonal neighbour of L), builds the launcher on L when there is none,
+#   is thrown onto the next tile of T (round the list) and, landed, builds spikes beside the enemy lines it sees (else
+#   walks to the enemy core). Per seat: the top-left of that seat's core, L, Q, T (engine coordinates). Meant only for
+#   MAPCFG. Marks: DL throw.raid spawn / launcher / throw / spike.
+#   왜: on andoya / sognefjord every top team throws builders that spike the enemy lines (decoded top-vs-top: the
+#   winner built 10-20 spikes on the loser's side by r200; we threw 0-2); its local copy (thx) beat V65 16 of 16.
+#   출처: experiments/2026-11-30-v67-throw/README.md. 상태: switch (False; per-map overrides only).
+_p("throw.raid", False, SWITCH)
+# throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
+_p("throw.keep", 40, UNDECIDED)
