@@ -4,14 +4,11 @@
 
 | 우리 판(진) | 상대 | 지도 | 전에 이긴 판 |
 |---|---|---|---|
-| v54 | TF | senja | v50 |
-| v54 | Merch Trader | tjorn | v49 |
-| v54 | Coreflood | andoya | v49 |
-| v54 | Clankers | aland | v53 |
-| v53 | TF | samso | v50 |
+| v61 | Merch Trader | tjorn | v60 |
+| v61 | Merch Trader | oresund | v60 |
+| v59 | Merch Trader | andoya | v58 |
+| v59 | Fable Maximus | fano | v58 |
 | v53 | O(1) | senja | v50 |
-| v44 | Pantheon | hallands | v43 |
-| v43 | Merch Trader | fano | v40 |
 | v39 | Juusto | dovre | v36 |
 | v39 | 404NameNotFound | senja | v35 |
 | v35 | jazz 2 | hallands | v32 |
