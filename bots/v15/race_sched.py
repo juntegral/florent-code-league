@@ -20,12 +20,15 @@ from race_sched_v70 import SCHEDS_V70
 from race_open_data import OPENS
 from race_sched_v74 import SCHEDS_V74
 from race_sched_v78 import SCHEDS_V78
+from race_sched_v80 import SCHEDS_V80
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
 # v70 (docs/build-v70-tf-seatb-2026-11-30.md): the hand order for tjorn seat B (seat A has no entry: normal play).
 # v78 (docs/build-v78-cells-2026-11-30.md): TF's senja orders (seat orders of a contested map, played with hold + adopt).
 SCHEDS = dict(_SCHEDS, **SCHEDS_V66, **SCHEDS_V70, **SCHEDS_V78)
+# v80 (docs/build-v80-tjorn-2026-11-30.md): tjorn seat A plays Clankers' seat-A opening (seat B: the v70 order).
+SCHEDS.update(SCHEDS_V80)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit

@@ -1,0 +1,83 @@
+# v80 짓기: tjorn — 자리 A에 이긴 팀의 정석 (2026-11-30)
+
+올리지 않음. 활성 입구 그대로(`main_v75.py`, V75 + MAPCFG). 실험 폴더 `experiments/2026-11-30-v80-tjorn/`. 최종 폴더 `mkup.py --src bots/v15`의 v75 hash `269b40dfbcfebfc8`(49 파일; 시험한 폴더 K70과 `diff -rq` 같음).
+
+## 결과 한 줄
+
+**동작 변화 1개(tjorn 자리 A만): 자리 A(코어 (3,13))가 보통 놀이 대신 Clankers의 자리 A 순서(서버 558aed11 game 3, 우리 v60을 13,380 Ti로 이긴 판)를 r70까지 따르고(`race_sched_v80.py`, 자리 설정 sched_cap 70·sched_hold 70), 그 뒤 race.adopt가 이어받는다.** 자리 B는 v70 손 순서 그대로(같은 판: 승자·라운드·Ti까지 같음). 다른 지도는 코드 길이 닿지 않음(aland·senja·fano 대 RUSHT 두 자리 6쌍 같음).
+
+| 칸(tjorn, 우리 자리 A) | V75(전) 씨앗 1 / 2 | v80(후) 씨앗 1 / 2 |
+|---|---|---|
+| V75 거울(상대 V75 자리 B) | L 5,050/5,790 Ti · L r430 코어 2,240/1,770 | L r921 코어 8,440/1,840 · **W r881 8,410/530** |
+| RUSHT | L r267 0/140 · L r303 0/200 | L r526 0/3,970 · L r993 0/9,810 |
+| CUTT | W r382 2,860/760 · W r291 1,690/870 | W r1000 4,460/2,390 · W r1000 2,740/2,390 |
+| 인형 tf_tjorn_A(충실, v58 373100f4_g4) | L 4,280/8,930 · L 3,750/8,930 | **W r344 2,090/370 · W r347 2,120/370** |
+| 인형 pantheon_tjorn_A(v59 f43b96eb_g6) | L 3,020/4,340 · W r915 | L 60/6,630 · W r892 |
+| 인형 o1_tjorn_A(약함, v59 35213180_g3) | W r391 · W r391 | **L 0/2,120** · W 3,250/40 |
+| 인형 clankers_tjorn_A(약함, v58 20cebd2e_g7) | W r589 · W r589 | **L 290/3,470** · W r846 |
+| 인형 coreflood / fable / merch _tjorn_A | W ×6 | W ×6 |
+
+- 받아들인 기준(맡긴 일의 규칙): tjorn에서 지금보다 낫고(거울 0/2 → 1/2, TF 인형 0/2 → 2/2), RUSHT·CUTT·거울에 새 패 없음(RUSHT는 전에도 0/2). 자리 B 6판(RUSHT·CUTT·거울)은 V75와 승자·라운드·Ti까지 같음.
+- **위험(숨기지 않음):** 약한 인형 둘(o1·clankers, 관문 README 3절 "miss" 꼴)에서 씨앗 1이 W → L. 둘 다 상대가 r17–22에 우리 가운데 광석 곁에 가시·거너를 세워 순서의 가운데 줄이 막히고(b1 `race-drop … i=44/67`), 순서가 STUCK 25로 늦어진 판이다. 서버의 그 팀이 이렇게 놀면 v80이 V75보다 나쁠 수 있다. V75도 서버에서 이 둘에게 0 Ti로 졌으므로(아래 표) 잃을 것은 적다고 보지만, 이것은 추론이다.
+- 거울 씨앗 1의 r921 패는 V75 B의 tl.plan(끝내기 센티넬 r888–913)이 포탑 없는 우리 코어를 깬 것이다 — 순서가 끝난 지 850라운드 뒤의 보통 놀이(양쪽 V75) 문제이고, 이 짓기 밖.
+- 예외·시간 초과: 이 짓기의 판(rungames 59판, 인형 42판) Traceback 0, V3 errors 0, over10 0, tled 0, 인형 오류 0. `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 위반 0.
+
+## 1. 해독 (서버 tjorn 패, v55–v60 대 상위 팀 19판; `server_table.md`, `table.py`, `summ.py`)
+
+리플레이는 `fcode match replay`로 받아 `tools/replay/decode.py --entities`로 풀었다(holdout 아님: tjorn의 held-out 짝 넷은 상위 7팀이 아님). 지도: 22×18, 코어 A (3,13)·B (17,13), x 거울 대칭. Ti 광석은 한쪽에 7칸 — 가운데 아래 1칸(A (8,16), B (13,16); 곁의 (9,15)(9,16)/(12,15)(12,16)은 Voltium)과 **위쪽 구석 6칸**(A (0,0)(0,1)(5,0)(5,1)(6,0)(6,1), B는 x 거울).
+
+| 자리 | 판 | Ti r200 우리/그들 | 첫 Ti 하베스터 우리/그들 | 첫 위쪽 광석 하베스터 우리/그들 |
+|---|---|---|---|---|
+| A | 11판(TF 3, O(1) 2, Clankers 2, Pantheon, Fable, Merch, Coreflood) | **0 (7판)**, 50, 280, 790 / 430–1,640 | r56–r992 또는 없음 / r7–23 | r56(Fable), r71(Coreflood), r208, 나머지 없음 / r17–100 |
+| B | 8판(TF 3, Clankers, Coreflood, Fable, O(1), Merch W) | 0–460 / 250–1,710 | r12–14(v70 손 순서) / r7–20 | **없음 또는 r762 이상** / r35–72 |
+
+### 공통 원인이 있나 — 있다: 위쪽 구석 Ti에 가지 않는다
+
+- 상위 팀은 우리를 이긴 18판 가운데 17판에서 자기 쪽 위쪽 구석 Ti를 r17–r100에 하베스터로 잡고(예외: Fable 자리 A가 r120에 코어를 깬 판) 줄을 코어로 잇는다. 우리는 19판 중 r100 전에 잡은 판이 하나(Fable 자리 A r56)이고, 그 판은 우리 Ti가 3,030 > 1,160이었다(센티넬로 r438 코어 잃음).
+- 자리 A는 손 순서가 없어(v70 문서: "Seat A has no entry") 보통 놀이를 하고, 그 보통 놀이가 첫 하베스터를 Voltium (9,15)에 둔다(r35–r96). Ti는 r200까지 11판 중 7판 0. 이것이 자리 A 패의 공통 원인이다.
+- 자리 B는 v70 손 순서로 가운데 Ti (13,16)를 r12에 잡지만 그 하나뿐이고, Clankers (11,16) r13·(12,17) r16, O(1) (11,16) r17·(14,16) r24, Fable (15,14) r8·(13,14) r12 가시가 그것을 r22–r100에 끊는다.
+- 진 꼴은 둘이다: 경제 경주(Clankers·Coreflood·Merch, r1000 Ti 9,870–13,380 대 50–3,170)와 코어 파괴(TF r154–554: 던진 센티넬 (7,10)/(14,10) r9가 r17부터 코어를 쏨; O(1)·Pantheon·Fable r120–780: 센티넬·거너). Ti 동점 깨기(r1000 동점)는 0판. 착지 지뢰·줄 끊기만으로 진 판은 없다(끊긴 줄은 경제 패의 한 부분).
+
+### 이긴 팀에게서 옮길 것 — Clankers 자리 A 순서(조건과 함께)
+
+- 서버에서 우리를 이긴 자리 A 경제 가운데 가장 큰 것: Clankers 558aed11_g3(13,380). 빌더 4(r0–3). b2가 가운데 줄 (5,14)W…(8,14)W·(8,15)N r9–17, b1이 상대 가운데 광석 곁 가시 (11,16) r13·(12,17) r16(우리 B 하베스터를 r22·r85에 죽인 것) 뒤 Ti (8,16) r20, b3가 x=0 줄 (3,12)S…(0,2)S r24–45, b1·b2가 위쪽 Ti (0,1) r48·(0,0) r55·(5,0) r62·(5,1) r63. 
+- 옮긴 것: 이 순서를 r70까지(위쪽 하베스터 넷이 서는 라운드 뒤), 자리 설정 cap·hold 70(자리 B의 40과 같은 꼴). 켜는 조건: tjorn 자리 A(코어 (3,13))뿐. 벗어나는 조건: 코어는 적을 보면(r² 36) 바로, 빌더는 r70 뒤 또는 hold 뒤 적을 보면; 그 뒤 race.adopt가 빌더·하베스터를 이어받는다. 순서가 막힌 동작은 25라운드 뒤 건너뜀(race_sched STUCK).
+- 켜졌나(표시): `race tjorn core r0 src=558aed11…`, `race-drop tjorn core r10–12 enemy`, `race-drop tjorn b<k> r71 end|enemy`, `race-adopt …` — v80 자리 A 판 모두에 있음(`res_a1.jsonl`의 marks). 자리 B 판의 표시는 예전 `src=v70 hand order` 그대로.
+- 노린 숫자를 했나: 거울 대 자리 A Ti 5,050 / 2,240(V75) → 8,440 / 8,410; CUTT 2,860 / 1,690 → 4,460 / 2,740; TF 인형 4,280 / 3,750 → 2,090 / 2,120이지만 r344에 TF 코어를 깸. RUSHT에게는 0 Ti 그대로(가운데가 r17 가시에 막힘).
+
+## 2. 해 본 팔 (자리 A, 씨앗 1·2; `mk80.py`의 V)
+
+| 팔 | 거울 | RUSHT | CUTT | 판정 |
+|---|---|---|---|---|
+| V75 | 0/2 | 0/2 | 2/2 | 기준 |
+| K40(cap 40) | 2/2 | 0/2 | **0/2** | CUTT 새 패 → 안 넣음 |
+| **K70(cap 70)** | **1/2** | 0/2 | 2/2 | 넣음 |
+| K100(cap 100) | 2/2 | 0/2 | **0/2** | CUTT 새 패 → 안 넣음 |
+| K70n(가시 뺌) | 0/2 | 0/2 | 0/2 | 안 넣음 |
+| F70(Coreflood 3a4404ec_g6 순서) | 0/2 | 0/2 | 0/2 | 안 넣음 |
+
+- K70 대 RUSHT 씨앗 1은 따로 한 판(`t1`): L r526 0/3,970(V75 L r267 0/140).
+- 자리 B 손 순서를 Clankers 순서의 x 거울로 바꾸는 팔(K70m)은 지었지만 시간 안에 돌리지 않았다(자리 B land.mines의 x=21 지뢰가 거울 줄과 겹침 — 다음 짓기 후보).
+
+## 3. 바꾼 것
+
+| 파일 | 내용 |
+|---|---|
+| `bots/v15/race_sched_v80.py` | `SCHEDS_V80["tjorn"]`: (3,13) = Clankers 자리 A 순서 r0–70 + `race: {sched_cap: 70, sched_hold: 70}`; (17,13) = `SCHEDS_V70`의 것 그대로 |
+| `bots/v15/race_sched.py` | `from race_sched_v80 import SCHEDS_V80`, `SCHEDS.update(SCHEDS_V80)`(같은 지도 열쇠라 dict(**)로 못 합침) |
+| `mapcfg.py` | 바꾸지 않음(tjorn은 이미 race.sched "tjorn"·race.adopt) |
+
+## 4. 명령 (레포 뿌리, S = 스크래치, E = experiments/2026-11-30-v80-tjorn)
+
+```
+.venv/bin/fcode match replay <match> --game N --output $S/rep/<match>_game_N.replay26     # 19판
+python3 -I tools/replay/decode.py REPLAY --out $S/dec/<gid>.json --entities
+python3 -I $E/table.py $S/dec; python3 -I $E/summ.py [팀]                               # 1절 (summ.py는 경로가 스크래치에 박힘)
+python3 -I experiments/2026-11-29-v61-race/extract_sched.py REPLAY A OUT.json; .../make_data.py $E/data/tjorn_<g>_A_data.py tjorn:OUT.json
+python3 -I $E/mkpup80.py $S/rep                                                          # 인형 13칸 → $E/puppets
+python3 -I experiments/2026-11-29-v37/mkup.py $S/up --src bots/v15; python3 -I $E/mk80.py $S/up/v75 $S/up K40 K70 K100 K70n F70 K70m
+PAR=4 python3 -I experiments/2026-11-30-v74-enddump/rungames.py $S/up $S/rep_a1 $E/jobs_a1.txt > res_a1.jsonl   # jobs_b.txt 같음
+python3 -I experiments/2026-11-30-v78-cells/agg.py res_a1.jsonl v75 K70
+bash $E/pup.sh A "1 2" v75 K70                                                           # 인형 (gauntlet run.py --base v75 --pupdir $E/puppets)
+python3 -I $E/mk80.py --write K70                                                        # bots/v15/race_sched_v80.py + race_sched.py
+```
