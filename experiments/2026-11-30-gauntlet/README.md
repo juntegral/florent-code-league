@@ -144,3 +144,19 @@ python3 -I $E/mkpup.py                                                    # 인�
 - 전체: `python3 -I experiments/2026-11-30-gauntlet/run.py $S/up v65 $S/full2 --fid --par 4 --seeds 1 2`(252판, 이 컨테이너에서 다른 짓기와 CPU를 나눠 약 45분), `python3 -I experiments/2026-11-30-gauntlet/summ.py $S/full2/res.jsonl v65`. 결과 줄은 `res_v65.jsonl`(리플레이는 스크래치에만, 커밋하지 않음).
 - 한 칸만: `run.py $S/up v65 $S/x --teams tf --maps heimaey --seats A`(몇 초–1분).
 - 한계(미확인 포함): 인형은 그 팀의 서버 판 하나만 안다(그 팀이 판을 바꾸면 다시 `mkpup.py`); 반응 수비·재건이 없어 경제 칸의 인형은 약하다; 서버 판 끝 뒤와 대본이 끝난 빌더는 V65다.
+
+## v58 (server version 58)
+
+활성 입구 v75(`mkup.py --src bots/v15`, `--base v75`, 시드 1·2, `--tle 10`, 동시 3판)로 인형 관문 전부를 돌림: 기존 63칸(126판) + 새 TF 인형 12칸(24판, `experiments/2026-11-30-v77-newtf/puppets`). 결과 줄: `res_v58.jsonl`(`src` = old/newtf). **전체 139승 / 150판**, 진 칸 6. 예외·시간 초과는 각 줄의 `our_tb`·`our_tle`(0이 아닌 줄 0).
+
+충실한 칸 표시(O) = 위 3절의 믿을 만한 21칸(기존 인형) 또는 새 TF 인형(서버 수치와 같음; oresund는 인형 결함이라 X). 진 칸 순위(충실한 칸 먼저, 진 씨앗 수 순):
+
+| 순위 | 칸 | 충실 | 인형 | 진 판(씨앗: 코어 파괴 라운드/종료, 우리 Ti 대 그들) |
+|---|---|---|---|---|
+| 1 | clankers_aland_A | O | old | s1: r1000 titani 2680/13960; s2: r1000 titani 2680/13960 |
+| 2 | tf_hallands_B | O | newtf | s1: r506 core_d 1420/6360; s2: r506 core_d 1420/6360 |
+| 3 | tf_senja_A | O | old | s1: r1000 titani 13760/17710; s2: r1000 titani 13760/17710 |
+| 4 | tf_senja_B | O | old | s1: r1000 titani 8860/20120; s2: r1000 titani 11330/20100 |
+| 5 | clankers_heimaey_B | X | old | s1: r1000 titani 1090/9310; s2: r1000 titani 1260/9310 |
+| 6 | merch_hallands_A | X | old | s2: r1000 titani 710/3260 |
+
