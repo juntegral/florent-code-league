@@ -175,10 +175,13 @@ MAPCFG["senja"] = dict(MAPCFG["senja"], **{
 #   15.4-17.5k (11.6-12.2k); puppet clankers_hallands_A 2/2 (V75 0/2, 320-900 Ti), merch_hallands_A 1/2 (1/2). Seat B
 #   left out: every seat-B list that beat the puppets (clankers / tf_hallands_B 0/2 -> 2/2) lost one more RUSHT game
 #   (best: builder 1 from r46, RUSHT 3/6 vs 4/6).
+# hallands seat B (main session 2026-11-30: real-team puppets outweigh the synthetic RUSHT): builder 1 from r46 (htB146),
+#   build note table: CLXB B 2/2 (0/2), CUTT 6/6, puppets clankers / merch / tf_hallands_B 6/6 (V75 2/6), RUSHT B 3/6 (4/6).
 MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{
     "land.mines": (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)),
                           {"n": 3}),
                          ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)),
                           {"n": 2}))})
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
-    "land.mines": (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42}))})
+    "land.mines": (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42}),
+                         ((28, 28), ((20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {"n": 1, "from": 46}))})
