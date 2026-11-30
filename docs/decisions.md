@@ -1716,3 +1716,8 @@
 ## 2026-11-30 00:3x UTC — gotland·dovre: 넣은 것 없음
 
 - `docs/build-v66-gotland-dovre-2026-11-30.md`(0c3fc81): 덮어쓰기 14가지 모두 V65를 못 넘음. Clankers gotland: 빌더 4–6, 하베스터 16–20 유지, 죽은 하베스터는 같은 칸에 7–15라운드 뒤 다시 지음, 적 코어 곁 가시 10–25(그들도 견제받으면 28–41k). Merch dovre: 빌더 5, 발사대로 던진 원정꾼, r13–23 미로 지뢰, 코어 둘레 지뢰, 자리 A r89까지 하베스터 6. 고친 결함: `race.adopt`+`race.sched_hold` 함께일 때 빌더 번호 재사용(`CoreUnit.adopt`). gotland는 r150–400에 하베스터 14–16에서 멈춤 — 남은 열쇠.
+
+## 2026-11-30 00:4x UTC — 지도별 승률(상위 7팀 상대): v38–43 → v46–49
+
+- 버전: v43 18–52(26%), v44 8–27, v45 7–21, v46 38–39(49%), v47 5–9, v48 47–58(45%), v49 21–35(38%).
+- 지도(v46–49): inari 12–0, varanger 11–2, oresund 10–2, aland 10–5, dovre 9–5, heimaey 10–6, hallands 6–8, senja 4–8, samso 3–7, lofoten 2–11, tjorn 2–14, fano 0–12, sognefjord 0–14, gotland 0–15, andoya 0–15. 정석을 넣은 경주 지도 셋은 거의 확정. 다음 표적: andoya·sognefjord(던지기 싸움), gotland, fano·tjorn(가까운 러시), lofoten.
