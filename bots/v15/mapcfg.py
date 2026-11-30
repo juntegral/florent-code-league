@@ -77,6 +77,20 @@ MAPCFG = {
     "fano": {"choke.mines": (200, ((3, 3), ((9, 4), (8, 4), (9, 3), (10, 4)))), "choke.n": 0},
 }
 
+# v68 (docs/build-v68-fano-tjorn-lofoten-2026-11-30.md, experiments/2026-11-30-v68-ftl/): our server losses here (v46-49,
+# top 7: fano 0-12, tjorn 2-14, lofoten 2-11) are Clankers Ti races (20 of 37; our Ti collected by r200: fano 0-280,
+# tjorn 0-40, lofoten 160-1510, Clankers 10.9k-26.4k by r1000) and TF seat-A sentinel kills of seat B (12). Clankers' siege
+# spikes stand beside our first harvester / its belt by r11-45 (fano (8,10) (10,9), tjorn (9,16) (11,16), lofoten (24,21)).
+# fano / lofoten: titanium ores before Voltium (volt.first off; the first harvester was a Voltium one on fano (9,8)).
+#   Local, both seats, seeds 1-2: fano vs V65 4/4 (base 2/4), RUSHT 4/4 (2/4), CUTT 2/4 (1/4), TFX 0/4 (1/4); lofoten the
+#   same wins as the base on every opponent, mean Ti vs V65 6,625 (3,800), vs TFX 8,512 (1,715).
+# tjorn: a mine on the first harvester's 8-tile ring (chain.ring "mine"; an enemy cannot build a spike on a mined tile,
+#   R-MIN-07) and the cover mines out of the lambda gate (as hallands / lofoten). Local: vs V65 4/4 (2/4), CUTT 4/4 (3/4),
+#   RUSHT 2/4 (2/4), TFX 2/4 (3/4; seat B, the server's TF seat, won as before).
+MAPCFG["fano"] = dict(MAPCFG["fano"], **{"volt.first": False})
+MAPCFG["lofoten"] = dict(MAPCFG["lofoten"], **{"volt.first": False})
+MAPCFG["tjorn"] = {"chain.ring": "mine", "lam.gate": ("pulse", "raid")}
+
 # v63 adopt, five maps run by the main session (scratchpad v63five, 8 games per map vs base V60 / RUSHT / CUTT, both seats):
 # aland new 6/8, mean Ti 5,414 vs base mirror 3,552; andoya new 6/8, 18,479 vs 17,465. Kept: opening to r14 + race.adopt.
 # Dropped: sognefjord (5/8, Ti equal), lofoten (4/8, Ti lower), samso (2/8, Ti lower). (docs/decisions.md 2026-11-29 20:5x)
