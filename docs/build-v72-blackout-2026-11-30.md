@@ -73,7 +73,7 @@ senja, 우리 승 / 판 (괄호 안 기준 V65; V65 상대 기준은 거울판�
 
 - 이 짓기의 판 436개: Traceback 0, V3 errors 0, over10 0, 시간 초과 0.
 - 같은 수 확인: 바꾼 코드(옵션 없는 목록)가 고치기 전(커밋 7ecda75)과 andoya·sognefjord 대 RUSHT·CUTT(8판, `res_s1`), gotland 대 CLXT·TFP(8판, `res_fin`), samso·hallands·fano·heimaey 대 RUSHT·CUTT(10판, `res_z.jsonl`)에서 승자·라운드·Ti까지 같음. 최종 폴더 senja 대 CLXB 2판도 v72f와 같음.
-- `tools/upload_lint.py` v65·v69 0 문제, `tools/params_lint.py` 위반 0. 올림 폴더(`mkup.py OUT --src bots/v15`) v65 hash **ae0fd1f0d5e4c081**, v69 **b2faaec550f1ffa8**(42 파일).
+- `tools/upload_lint.py` v65·v69 0 문제, `tools/params_lint.py` 위반 0. 올림 폴더(`mkup.py OUT --src bots/v15`) v65 hash **ae0fd1f0d5e4c081**, v69 **b2faaec550f1ffa8**(42 파일). 합친 뒤(v70 fano·tjorn·lofoten 포함, 43 파일) v65 **09083eb206d669ea**, v69 **e02ab4fa8304deac**: senja 대 CLXB 2판은 v72f와 같고, fano·tjorn·lofoten 대 RUSHT·CUTT 6판은 합치기 전 그쪽 판(264675f)과 같음(`res_m.jsonl`); lint 0.
 
 ## 7. 서버에서 볼 서명(예측)
 
