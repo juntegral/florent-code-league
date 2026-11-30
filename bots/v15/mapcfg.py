@@ -98,6 +98,33 @@ MAPCFG["tjorn"] = {"chain.ring": "mine", "lam.gate": ("pulse", "raid")}
 for _m in ("aland",):
     MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"race.sched": _m, "race.sched_cap": 14, "race.adopt": True})
 
+# v70 (docs/build-v70-tf-seatb-2026-11-30.md, experiments/2026-11-30-v70-tfb/): TF beat seat B here 12 of 12 (server
+# v40-v49), the same game every time: its builders walk fixed routes into my side and build sentinels whose line reaches
+# my core (fano (8,9) r9, (11,6) r20, (15,7) r47, ...; lofoten spikes on my ores (22,21) r43, (21,22) r46, sentinels
+# r188-224; tjorn a thrown sentinel (14,10) r9 and walkers down the east edge x=21 from r55); my titanium collected by
+# the kill round was 0 (fano r118, tjorn r434) / 350 (lofoten r232). TFP, a puppet that plays TF's decoded seat-A game
+# back (v the server's version of us it repeats the server game: fano core r118, TF Ti 250), beat my v68 MAPCFG on all
+# three maps. Seat B only (the lists name my seat-B core; seat A keeps its play).
+# fano: a mine on each tile TF's builders stepped on just before building, (8,8) r7 and (11,4) r18 (its sentinel
+#   walker), then its later stand tiles (land.mines by the first builder; a mine kills a builder, 40 = its HP, R-MIN-06;
+#   hidden, so TF's walk does not change). TFP: both walkers die r7 / r18, no TF sentinel; I win r114 (v68: lost r563).
+MAPCFG["fano"] = dict(MAPCFG["fano"], **{
+    "land.mines": (400, ((11, 11), ((8, 8), (11, 4), (12, 5), (13, 10), (14, 8), (8, 12), (11, 14), (14, 14)))),
+    "land.n": 0})
+# tjorn: the hand order race_sched_v70 (the line (17,15)..(13,15) and the harvesters (12,15) Voltium / (13,16) titanium
+#   by r12; the core back to normal play at the first enemy seen, the builder's order kept to r40), mines on the south
+#   edge in front of that line ((14,17), (12,17): without them a walking raider's spike (14,16) cut it, local v RUSHT /
+#   CUTT / TFX seat B 0/6) and on TF's east-edge route (x=21). TFP: I win 4/4 (v68: lost; Ti r434 1,870 vs 0-300).
+MAPCFG["tjorn"] = dict(MAPCFG["tjorn"], **{
+    "land.mines": (500, ((17, 13), ((14, 17), (12, 17), (21, 5), (21, 3), (21, 7), (20, 8), (19, 8), (21, 10),
+                                    (21, 12), (19, 17)))),
+    "land.n": 1, "race.sched": "tjorn", "race.sched_cap": 40, "race.sched_hold": 40, "race.adopt": True})
+# lofoten: mines on the five ways into my corner (x=22 / x=25 down the east, y=22 / y=25 along the south, the centre
+#   channel (19,20)) and two tiles further out on TF's walks ((22,17), (17,22)). TFP: 5 TF builders killed, no TF
+#   sentinel by r232, my titanium collected at r232 2,080 (v68: 650-760).
+MAPCFG["lofoten"] = dict(MAPCFG["lofoten"], **{
+    "land.mines": (600, ((25, 25), ((22, 19), (19, 22), (25, 19), (19, 25), (19, 20), (22, 17), (17, 22)))),
+    "land.n": 2})
 # v71 (docs/build-v71-midmaps-2026-11-30.md, experiments/2026-11-30-v71-midmaps/): gotland server v46-49 vs the top 7
 # 0-15 (Ti losses: TF 9 without contact, Clankers / Fable / O(1) 6 by siege spikes at d2-8 of my core from r45-75; our
 # harvesters 17 -> 0-6 by r400, collected Ti flat from r200 at 2.6-6.7k). TF never gets reached: by r9-75 it seals the
