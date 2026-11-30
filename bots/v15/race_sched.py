@@ -19,14 +19,17 @@ from race_sched_v66 import SCHEDS_V66
 from race_sched_v70 import SCHEDS_V70
 from race_open_data import OPENS
 from race_sched_v74 import SCHEDS_V74
+from race_sched_v78 import SCHEDS_V78
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
 # v70 (docs/build-v70-tf-seatb-2026-11-30.md): the hand order for tjorn seat B (seat A has no entry: normal play).
-SCHEDS = dict(_SCHEDS, **SCHEDS_V66, **SCHEDS_V70)
+# v78 (docs/build-v78-cells-2026-11-30.md): TF's senja orders (seat orders of a contested map, played with hold + adopt).
+SCHEDS = dict(_SCHEDS, **SCHEDS_V66, **SCHEDS_V70, **SCHEDS_V78)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
+FORCE = 0x7ACE0D21  # v78 S_CTRL value: the seat's ident builder saw no sign of the team the order was copied from
 
 STUCK = 25
 ENEMY_R2 = 20
@@ -48,6 +51,35 @@ def seat_for_cfg(cfg, name, cx, cy):
         if m and (cx, cy) in m:
             return m[(cx, cy)]
     return seat_for(name, cx, cy)
+
+
+def rp(seat, cfg, key):
+    """v78 (docs/build-v78-cells-2026-11-30.md): a seat's own race setting (seat["race"][key]: sched_cap, sched_hold,
+    sched_fallback) over the map's (cfg race.<key>); one seat of a map can play an order to the end while the other's
+    opening stops at its cap."""
+    o = seat.get("race") if seat else None
+    if o and key in o:
+        return o[key]
+    return cfg["race"][key]
+
+
+def ident_of(seat):
+    """v78 (docs/build-v78-cells-2026-11-30.md): seat["race"]["ident"] = (R, k, kind): the order is copied from a team
+    that builds a `kind` building (EntityType value, e.g. "barrier") where race builder k sees it by round R (TF seals its
+    senja gaps with barriers r14-17). When builder k has not seen one by R - 1 it writes FORCE: every race unit plays on as
+    a normal unit (the core one round later, so that every builder reads FORCE before the normal core writes S_CTRL), and
+    the core keeps its order (no drop) before R. Mark: "race-ident <map> b<k> r<round> seen|force"."""
+    o = seat.get("race") if seat else None
+    return o.get("ident") if o else None
+
+
+def _seen_kind(ct, kind):
+    me = ct.get_team()
+    et = EntityType(kind)
+    for i in ct.get_nearby_buildings():
+        if ct.get_team(i) != me and ct.get_entity_type(i) == et:
+            return True
+    return False
 
 
 def _expand(ops):
@@ -85,6 +117,8 @@ class RaceCore:
         self.born = []
         self.end = max([a[2] if a[0] in ("p", "q") else a[1] for ops in seat["ops"].values() for a in ops[-1:]], default=0)
         self.mark = cfg["debug"]["mark"]
+        self.ident = ident_of(seat)
+        self.pend = False
         pos = ct.get_position()
         ns = NAMES.get((ct.get_map_width(), ct.get_map_height(), pos.x, pos.y), ())
         self.head = comms.pack_head(pos.x, pos.y, 0, RACE_MODE, 0, ns.index(name) if name in ns else 0, 0)
@@ -105,19 +139,32 @@ class RaceCore:
                 self.ids.append(ct.spawn_builder(p))
                 self.born.append(r)
                 self.next += 1
-        cap = self.cfg["race"]["sched_cap"]
+        cap = rp(self.seat, self.cfg, "sched_cap")
         if cap and r > cap:
             ct.write_store(comms.S_CTRL, DROP)
             if self.mark:
                 print("race-drop %s core r%d cap" % (self.name, r))
             self.fb = self.make_fallback(ct, self.adopt_info())
             return
-        fbm = self.cfg["race"]["sched_fallback"]
-        if fbm and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, 36)
+        fbm = rp(self.seat, self.cfg, "sched_fallback")
+        ctrl = ct.read_store(comms.S_CTRL)
+        if self.ident:
+            if self.pend:
+                if self.mark:
+                    print("race-drop %s core r%d ident" % (self.name, r))
+                self.fb = self.make_fallback(ct, self.adopt_info())
+                return
+            if ctrl == FORCE:
+                self.pend = True        # drop next round: this round every builder still reads FORCE
+                return
+            if r < self.ident[0]:
+                return
+        if fbm and (ctrl == DROP or _enemy_near(ct, 36)
                     or (fbm == "end" and r > self.end and self.next >= len(sp))):
             if self.mark:
                 print("race-drop %s core r%d %s" % (self.name, r, "end" if r > self.end else "enemy"))
-            ct.write_store(comms.S_CTRL, DROP)
+            if ctrl != FORCE:
+                ct.write_store(comms.S_CTRL, DROP)
             self.fb = self.make_fallback(ct, self.adopt_info())
 
     def adopt_info(self):
@@ -148,6 +195,8 @@ class RaceBuilder:
         self.layout = {}   # race.keep: (x, y) -> (kind, dir) of the harvesters / conveyors / splitters this builder built
         self.trail = [(pos.x, pos.y)]   # race.keep: the tiles this builder stood on, in order
         self.mark = cfg["debug"]["mark"]
+        self.ident = ident_of(seat)
+        self.sig = False
         if self.mark:
             print("race %s b%s r%d" % (name, best, r))
         if best is None:
@@ -180,14 +229,32 @@ class RaceBuilder:
             self.trail.append((pos.x, pos.y))
         ops = self.ops
         n = len(ops)
-        cap = self.cfg["race"]["sched_cap"]
-        fbm = self.cfg["race"]["sched_fallback"]
-        hold = self.cfg["race"]["sched_hold"]
+        cap = rp(self.seat, self.cfg, "sched_cap")
+        fbm = rp(self.seat, self.cfg, "sched_fallback")
+        hold = rp(self.seat, self.cfg, "sched_hold")
+        if self.ident:
+            R, k, kind = self.ident
+            if ct.read_store(comms.S_CTRL) == FORCE:
+                self.drop(ct, "ident")
+                self.fb.turn(ct)
+                return
+            if self.k == k and r < R:
+                if not self.sig and _seen_kind(ct, kind):
+                    self.sig = True
+                    if self.mark:
+                        print("race-ident %s b%d r%d seen" % (self.name, k, r))
+                if r >= R - 1 and not self.sig:
+                    ct.write_store(comms.S_CTRL, FORCE)
+                    if self.mark:
+                        print("race-ident %s b%d r%d force" % (self.name, k, r))
+                    self.drop(ct, "ident")
+                    self.fb.turn(ct)
+                    return
         done_end = hold and fbm == "end" and self.i >= n and self.death is None
         if hold and fbm and r <= hold and not (cap and r > cap) and not done_end:
             # v63 (race.sched_hold, docs/build-v62-race-opt-2026-11-29.md, gotland): up to round `hold` an enemy seen
             # ends the core's order only (DROP); the builder keeps its own order
-            if _enemy_near(ct, ENEMY_R2):
+            if _enemy_near(ct, ENEMY_R2) and ct.read_store(comms.S_CTRL) != FORCE:
                 ct.write_store(comms.S_CTRL, DROP)
         elif (cap and r > cap) or (fbm and (ct.read_store(comms.S_CTRL) == DROP or _enemy_near(ct, ENEMY_R2)
                                             or done_end)):
@@ -529,14 +596,17 @@ def make_unit(ct, cfg, make_fallback):
         # race.adopt / race.keep (v66: on gotland a normal core's builder born on a race spawn tile took that race
         # index and played its order again from the start, r70-r101): a builder the normal core spawned (it names the new id in S_NEWID; a race core never does) or one
         # born after the cap is a normal builder, even on a race spawn tile (else it took a race index as its number)
-        cap = cfg["race"]["sched_cap"]
-        if ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32) or (cap and ct.get_current_round() > cap):
+        if ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32):
             return None
     me = ct.get_team()
     for i in ct.get_nearby_buildings():
         if ct.get_entity_type(i) == EntityType.CORE and ct.get_team(i) == me:
             p = ct.get_position(i)
             seat = seat_for_cfg(cfg, name, p.x, p.y)
+            if seat and (cfg["race"]["adopt"] or cfg["race"]["keep"]):
+                cap = rp(seat, cfg, "sched_cap")    # v78: the seat's own cap
+                if cap and ct.get_current_round() > cap:
+                    return None
             return RaceBuilder(ct, cfg, seat, name, make_fallback) if seat else None
     return None
 

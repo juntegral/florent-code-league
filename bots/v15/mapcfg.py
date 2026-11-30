@@ -202,3 +202,13 @@ MAPCFG["heimaey"] = dict(MAPCFG.get("heimaey", {}), **{
     "land.mines": (1000, ((3, 5), ((10, 4), (9, 4), (10, 3), (8, 4), (8, 6), (8, 7)), {"n": 1}))})
 MAPCFG["gotland"] = {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100, "race.die_now": True,
                      "end.sched_blk": True}
+
+# v78 (docs/build-v78-cells-2026-11-30.md, experiments/2026-11-30-v78-cells/): seat-only openings, no MAPCFG key changes.
+# The orders and their own race settings live in race_sched_v78.SCHEDS_V78 (seat["race"], race_sched.rp) and play under
+# each map's existing race.sched "aland" / "hallands" + race.adopt; the other seat keeps its v62 opening.
+# aland seat A (core (3,3)): Clankers' seat-B order (server 7184a3a4_g1, 17,810 Ti), point mirror, to r14, then adopt.
+#   Local, seeds 1-2: puppets clankers_aland_A old + new 4/4 (V75 0/4: 2,680 v 13,960 Ti), merch_aland_A 2/2 (2/2);
+#   seat A v RUSHT 2/2 (2/2), CUTT 2/2 (2/2), V75 mirror 1/2 (0/2).
+# hallands seat B (core (28,28)): the new TF's seat-A order (server f6a1591d_g4), point mirror, to r14 (cap 14 for that
+#   seat). Local, seeds 1-2: puppet tf_hallands_B (new TF) 2/2, TF core killed r292 (V75 0/2, our core lost r506);
+#   clankers / merch / old tf hallands_B 6/6 (6/6); seat B v RUSHT 1/2 (1/2), CUTT 2/2 (2/2), V75 mirror 2/2 (0/2).
