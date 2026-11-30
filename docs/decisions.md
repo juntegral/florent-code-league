@@ -1725,3 +1725,8 @@
 ## 2026-11-30 01:xx UTC — v50(= V65 + fano·lofoten Ti 먼저, tjorn 첫 하베스터 지뢰 고리) 활성
 
 - `docs/build-v68-fano-tjorn-lofoten-2026-11-30.md`(8e3d209): 서버 진 판 — Clankers 20판은 모두 Ti 승부(우리 0–3,390 대 10.9k–26.4k; r11–45에 첫 하베스터·벨트 곁 가시, 뒤에 광맥을 빼앗음), TF 12판은 늘 우리가 자리 B, 센티넬이 우리 Ti 광맥 곁 칸을 옮겨 다님(코어 fano r117, tjorn r434–453, lofoten r232). 고침: fano·lofoten `volt.first` 끔, tjorn `chain.ring "mine"` + 덮개 지뢰를 λ 거름에서 뺌. 로컬 fano +5/−1, tjorn +3/−1, lofoten 같은 승수에 Ti 높음. 203판 예외 0. TF 자리 B 패배는 못 고침, 로컬 상대는 Clankers의 Ti 압박을 재현 못 함.
+
+## 2026-11-30 01:3x UTC — v51(= V65 + andoya·sognefjord 착지 지뢰·우리 던지기 원정) 활성
+
+- `docs/build-v67-throwmaps-2026-11-30.md`(합침 1feb691): 서버 진 판 46판 — 상위 팀은 구덩이 곁 발사대 하나로 빌더를 우리 쪽 몇 칸에 계속 던짐(andoya A 착지 259 중 110이 (10,2), sognefjord A 149 중 53이 (16,8)), 착지한 빌더가 줄을 끊음(r200까지 벨트 7–33 잃음, r150 하베스터 0–6), 우리는 하나도 못 죽임. TF는 센티넬로 r136–221에 코어를 깸. 이기는 팀은 상대 쪽으로 가시를 던지고(중앙 8–9) 자기 쪽 착지 칸에 지뢰 8–14개(Merch는 (10,2) 착지 6/6을 죽이고 다시 깖).
+- 고침(MAPCFG, 두 지도): `land.mines`(착지 칸 지뢰, 터지면 다시 깖), `throw.raid`(우리 발사대 원정), andoya 정석 뺌. 대리 상대 THX(Clankers식·TF/Pantheon식 던지기) 대 14/16(전 0/16), RUSHT/CUTT/V65 대 24/24(전 18/24). 예외 0. 위험: sognefjord A는 안 던지는 상대에게 경제가 약함, THX는 TF 센티넬을 흉내 내지 않음.
