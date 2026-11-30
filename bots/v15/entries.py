@@ -129,6 +129,7 @@ V59 = dict(V58, **{"push.busy": (400, 900), "race.pit_explore": True})  # v59: v
 V60 = V59  # v60: v59 + map identification with per-map overrides (mapcfg.MAPCFG), main_v60.py
 V65 = dict(V60, **{"cpu.hard_us": 6000})  # v65: v60 + a walk that gives way past 6 ms of the turn (docs/build-v65-cpu-2026-11-29.md), main_v65.py
 V74 = dict(V65, **{"end.dump": True})  # v74: v65 + end.dump, the endgame harvester dump (docs/build-v74-endgame-harvesters-2026-11-30.md), main_v74.py
+V75 = dict(V74, **{"tl.plan": (30, 120, 3, 10, 400)})  # v75: v74 (end.dump) + v69 tl.plan (anti-turretless finish)
 V69 = dict(V65, **{"tl.plan": (30, 120, 3, 10, 400)})  # v69: v65 + tl.plan, the anti-turretless plan (from r30 while no enemy sentinel / gunner is known: Voltium first to 400 ammo, the raider's finishing sentinels at ammo 120, up to 3; docs/build-v69-anticlankers-2026-11-30.md), main_v69.py
 V54R = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v56 component check
 V54S = dict(V54, **{"lau.snatch": (3, 20, 2)})  # v56 component check
