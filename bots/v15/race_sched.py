@@ -14,8 +14,13 @@ from fcode import Direction, EntityType, Environment, Position
 
 import comms
 from mapid_data import NAMES
-from race_sched_data import SCHEDS
+from race_sched_data import SCHEDS as _SCHEDS
+from race_sched_v66 import SCHEDS_V66
 from race_open_data import OPENS
+
+# v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
+# orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
+SCHEDS = dict(_SCHEDS, **SCHEDS_V66)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -126,6 +131,8 @@ class RaceBuilder:
         self.i = 0
         self.stuck = 0
         self.built_h = []  # race.adopt: (x, y, kind 0 Ti / 1 Voltium) of the harvesters this builder built
+        self.layout = {}   # race.keep: (x, y) -> (kind, dir) of the harvesters / conveyors / splitters this builder built
+        self.trail = [(pos.x, pos.y)]   # race.keep: the tiles this builder stood on, in order
         self.mark = cfg["debug"]["mark"]
         if self.mark:
             print("race %s b%s r%d" % (name, best, r))
@@ -138,6 +145,9 @@ class RaceBuilder:
         adopt = None
         if self.cfg["race"]["adopt"]:
             adopt = {"k": self.k, "harv": list(self.built_h), "name": self.name}
+        if self.cfg["race"]["keep"] and why != "unmatched" and self.layout:
+            self.fb = Keeper(ct, self, adopt)
+            return
         self.fb = self.make_fallback(ct, adopt)
 
     def turn(self, ct):
@@ -145,6 +155,9 @@ class RaceBuilder:
             self.fb.turn(ct)
             return
         r = ct.get_current_round()
+        pos = ct.get_position()
+        if self.trail[-1] != (pos.x, pos.y):
+            self.trail.append((pos.x, pos.y))
         ops = self.ops
         n = len(ops)
         cap = self.cfg["race"]["sched_cap"]
@@ -194,6 +207,8 @@ class RaceBuilder:
                     ok = True
                 elif ct.get_tile_building_id(p) is None:
                     ok = True
+                if ok:
+                    self.layout.pop((a[2], a[3]), None)
             elif acted:
                 break
             elif op == "q":
@@ -235,6 +250,8 @@ class RaceBuilder:
                     ct.build(et, p, ex)
                     if kind is not None:
                         self.built_h.append((p.x, p.y, kind))
+                    if et in KEEP_KINDS:
+                        self.layout[(p.x, p.y)] = (a[2], a[5])
                     ok = acted = True
             if ok:
                 self.i += 1
@@ -245,6 +262,194 @@ class RaceBuilder:
                 self.i += 1
                 self.stuck = 0
             break
+
+
+KEEP_KINDS = (EntityType.HARVESTER, EntityType.CONVEYOR, EntityType.SPLITTER)
+KEEP_STUCK = 6      # rounds a keeper waits on a blocked step before it turns round
+KEEP_GIVEUP = 80    # blocked rounds in a row before the keeper gives up and plays on as a normal unit
+
+
+def _simple_path(trail):
+    """The trail without its loops (a tile seen again cuts the walk between): a walk of orthogonal steps from the
+    first tile to the last one."""
+    out, at = [], {}
+    for t in trail:
+        if t in at:
+            for u in out[at[t] + 1:]:
+                del at[u]
+            del out[at[t] + 1:]
+            continue
+        at[t] = len(out)
+        out.append(t)
+    return out
+
+
+class Keeper:
+    """race.keep (v66, docs/build-v66-gotland-dovre-2026-11-30.md): a race builder whose order ends (done, contact or
+    the hold round) stays on the lines it built. It walks back and forth along the tiles it stood on (its trail without
+    loops, between the first and the last tile beside a piece) and builds again any harvester, conveyor or splitter of
+    its own that is gone (the same tile, kind and direction), one per round, when the stock pays for it. Copied from
+    Clankers' gotland wins (experiments/2026-11-30-v66-gotland-dovre/): a harvester killed by a siege spike is built
+    again on the same tile 7-15 rounds later and the count stays 16-20 to r1000. Exit: a walk blocked KEEP_GIVEUP rounds
+    in a row (no detour, both ways) hands the builder to normal play (the fallback, with race.adopt its adopt info).
+    Marks: "race-keep <map> b<k> r<round> pieces=<n> path=<n>" once, "race-keep ... rebuild <kind> x,y" per piece."""
+
+    def __init__(self, ct, rb, adopt):
+        self.rb = rb
+        self.adopt = adopt
+        self.fb = None
+        self.path = _simple_path(rb.trail)
+        self.pieces = dict(rb.layout)
+        self.near = []
+        for (x, y) in self.path:
+            self.near.append([t for t in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if t in self.pieces])
+        idx = [i for i, v in enumerate(self.near) if v]
+        self.lo = idx[0] if idx else 0
+        self.hi = idx[-1] if idx else 0
+        pos = ct.get_position()
+        self.c = self.path.index((pos.x, pos.y)) if (pos.x, pos.y) in self.path else len(self.path) - 1
+        self.step = -1
+        self.stuck = 0
+        self.blocked = 0
+        self.n = 0
+        if rb.mark:
+            print("race-keep %s b%s r%d pieces=%d path=%d span=%d-%d" % (rb.name, rb.k, ct.get_current_round(),
+                                                                       len(self.pieces), len(self.path), self.lo, self.hi))
+
+    def give_up(self, ct):
+        if self.rb.mark:
+            print("race-keep %s b%s r%d stop rebuilt=%d" % (self.rb.name, self.rb.k, ct.get_current_round(), self.n))
+        self.fb = self.rb.make_fallback(ct, self.adopt)
+        self.fb.turn(ct)
+
+    def _blocked(self, ct, pos):
+        """A blocked step (a builder, or a building on a walk tile): after KEEP_STUCK rounds a detour to a later walk
+        tile (a short search over the passable tiles in sight), else the other way; KEEP_GIVEUP blocked rounds in a row
+        hand the builder to normal play."""
+        self.stuck += 1
+        self.blocked += 1
+        if self.blocked >= KEEP_GIVEUP:
+            self.give_up(ct)
+            return
+        if self.stuck < KEEP_STUCK:
+            return
+        if self._detour(ct, pos):
+            return
+        self.stuck = 0
+        if self.lo < self.c < self.hi or (self.c <= self.lo and self.step < 0) or (self.c >= self.hi and self.step > 0):
+            self.step = -self.step
+
+    def _detour(self, ct, pos):
+        goal = {}
+        for j in range(2, 12):
+            k = self.c + self.step * j
+            if 0 <= k < len(self.path):
+                goal.setdefault(self.path[k], k)
+        if not goal:
+            return False
+        start = (pos.x, pos.y)
+        prev = {start: None}
+        q = [start]
+        hit = None
+        while q and hit is None:
+            nq = []
+            for t in q:
+                for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                    u = (t[0] + dx, t[1] + dy)
+                    if u in prev or max(abs(u[0] - start[0]), abs(u[1] - start[1])) > 4:
+                        continue
+                    try:
+                        ok = ct.is_tile_passable(Position(u[0], u[1]))
+                    except Exception:
+                        ok = False
+                    if not ok:
+                        continue
+                    prev[u] = t
+                    if u in goal:
+                        hit = u
+                        break
+                    nq.append(u)
+                if hit is not None:
+                    break
+            q = nq
+        if hit is None:
+            return False
+        u = hit
+        while prev[u] != start:
+            u = prev[u]
+        d = pos.direction_to(Position(u[0], u[1]))
+        if not ct.can_move(d):
+            return False
+        ct.move(d)
+        self.stuck = 0
+        self.blocked = 0
+        return True
+
+    def _moved(self, c):
+        self.c = c
+        self.stuck = 0
+        self.blocked = 0
+
+    def turn(self, ct):
+        if self.fb is not None:
+            self.fb.turn(ct)
+            return
+        pos = ct.get_position()
+        here = (pos.x, pos.y)
+        on = here in self.path
+        if on:
+            self.c = self.path.index(here)
+        for (x, y) in ((pos.x + 1, pos.y), (pos.x - 1, pos.y), (pos.x, pos.y + 1), (pos.x, pos.y - 1)):
+            if (x, y) not in self.pieces:
+                continue
+            p = Position(x, y)
+            if ct.get_tile_building_id(p) is not None:
+                continue
+            kind, d = self.pieces[(x, y)]
+            et = EntityType(kind)
+            ex = Direction(d) if d else None
+            cost = ct.get_harvester_cost() if et == EntityType.HARVESTER else (
+                ct.get_splitter_cost() if et == EntityType.SPLITTER else ct.get_conveyor_cost())
+            if ct.get_global_resources() >= cost and ct.can_build(et, p, ex):
+                ct.build(et, p, ex)
+                self.n += 1
+                if self.rb.mark:
+                    print("race-keep %s b%s r%d rebuild %s %d,%d" % (self.rb.name, self.rb.k, ct.get_current_round(),
+                                                                   kind, x, y))
+                return
+        if not on:
+            # off the walk (a step around a blocked tile, or thrown): one step back toward the last walk tile
+            t = self.path[self.c]
+            here_d = abs(t[0] - pos.x) + abs(t[1] - pos.y)
+            for d in (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST):
+                q = pos.add(d)
+                if abs(t[0] - q.x) + abs(t[1] - q.y) < here_d and ct.can_move(d):
+                    ct.move(d)
+                    self.stuck = 0
+                    self.blocked = 0
+                    return
+            self._blocked(ct, pos)
+            return
+        if self.hi <= self.lo and self.c == self.lo:
+            return                      # one stand tile: stay
+        if self.c >= self.hi and self.step > 0:
+            self.step = -1
+        elif self.c <= self.lo and self.step < 0:
+            self.step = 1
+        # the next walk tile, or a later one (up to 8 on) that is next to me: a step past a tile now blocked
+        for j in range(1, 9):
+            k = self.c + self.step * j
+            if not (0 <= k < len(self.path)) or (j > 1 and not (self.lo <= k <= self.hi)):
+                break
+            t = self.path[k]
+            if abs(t[0] - pos.x) + abs(t[1] - pos.y) != 1:
+                continue
+            d = pos.direction_to(Position(t[0], t[1]))
+            if ct.can_move(d):
+                ct.move(d)
+                self._moved(k)
+                return
+        self._blocked(ct, pos)
 
 
 def make_unit(ct, cfg, make_fallback):
@@ -260,8 +465,9 @@ def make_unit(ct, cfg, make_fallback):
         return RaceCore(ct, cfg, seat, name, make_fallback) if seat else None
     if et != EntityType.BUILDER_BOT:
         return None
-    if cfg["race"]["adopt"]:
-        # race.adopt: a builder the normal core spawned (it names the new id in S_NEWID; a race core never does) or one
+    if cfg["race"]["adopt"] or cfg["race"]["keep"]:
+        # race.adopt / race.keep (v66: on gotland a normal core's builder born on a race spawn tile took that race
+        # index and played its order again from the start, r70-r101): a builder the normal core spawned (it names the new id in S_NEWID; a race core never does) or one
         # born after the cap is a normal builder, even on a race spawn tile (else it took a race index as its number)
         cap = cfg["race"]["sched_cap"]
         if ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32) or (cap and ct.get_current_round() > cap):

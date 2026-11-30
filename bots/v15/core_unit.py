@@ -173,11 +173,19 @@ class CoreUnit:
         r = ct.get_current_round()
         ids = a.get("ids", ())
         born = a.get("born", ())
+        # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): with race.sched_hold the race builders keep their orders (and
+        # send no reports) up to the hold round; before, liveness dropped them after dead_after rounds, the core spawned
+        # new workers on the same numbers and the race builders took those numbers again when they adopted (two builders
+        # on one number). The race builders count as alive until the hold round.
+        hold = self.cfg["race"]["sched_hold"]
+        last = max(r, hold) + 2 if hold and r <= hold else r + 2
         for k, bid in enumerate(ids):
             if k >= self.n_max:
                 break
-            self.workers[k] = {"id": bid, "last": r + 2, "idle": -1, "born": born[k] if k < len(born) else r}
+            self.workers[k] = {"id": bid, "last": last, "idle": -1, "born": born[k] if k < len(born) else r}
             dec_claim.core_worker_new(self, k, r)
+            if hold and r <= hold:
+                self.penalty[k] = hold + 1      # v66: no ore is given to a builder that is still playing its order
         self.n_spawned = len(ids)
         if born:
             self.last_spawn = max(born)

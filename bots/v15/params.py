@@ -75,7 +75,7 @@ CFG_LAYOUT = (
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen")),
-    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1518,6 +1518,16 @@ _p("race.sched_cap", 0, SWITCH)
 #   and the new core spawned others; Ti income stayed near 0 (fano r100 connected Ti 0 v 3, docs/build-v62-openings-2026-11-29.md).
 #   출처: docs/build-v63-adopt-2026-11-29.md (재현). Marks: "race-adopt ...". 상태: switch.
 _p("race.adopt", False, SWITCH)
+# race.keep — v66 (False = off, the base): a race builder whose order ends (done, contact, the hold round) becomes a keeper
+#   (race_sched.Keeper): it walks back and forth along the tiles it stood on and builds again, on the same tile with the
+#   same kind and direction, any harvester / conveyor / splitter of its own order that is gone, one per round, when the
+#   stock pays. Exit: a walk blocked 80 rounds in a row (no detour) hands it to normal play. Set only per map (mapcfg.MAPCFG).
+#   왜: on gotland the order's 17 near harvesters were cut by siege spikes r150-r260 and normal play, which never had
+#   their ores on its board, laid them again only after r420 (V65 mirror seat B: 17 -> 5 connected, 3,500-4,100 Ti
+#   unspent r200-r420); Clankers builds a killed harvester again on the same tile 7-15 rounds later and keeps 16-20
+#   (experiments/2026-11-30-v66-gotland-dovre/, docs/build-v66-gotland-dovre-2026-11-30.md). 출처: 모방 (Clankers).
+#   Marks: "race-keep ...". 상태: switch.
+_p("race.keep", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1612,7 +1622,7 @@ _p("lam.rush_seen", 0, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14), "race.adopt": (False, True), "race.sched_hold": (0, 100, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14), "race.adopt": (False, True), "race.keep": (False, True), "race.sched_hold": (0, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
