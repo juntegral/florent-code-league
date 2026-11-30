@@ -128,6 +128,7 @@ V58 = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": Tr
 V59 = dict(V58, **{"push.busy": (400, 900), "race.pit_explore": True})  # v59: v58 (rewatch + snatch) + v55 race switches
 V60 = V59  # v60: v59 + map identification with per-map overrides (mapcfg.MAPCFG), main_v60.py
 V65 = dict(V60, **{"cpu.hard_us": 6000})  # v65: v60 + a walk that gives way past 6 ms of the turn (docs/build-v65-cpu-2026-11-29.md), main_v65.py
+V69 = dict(V65, **{"tl.plan": (30, 120, 3, 10, 400)})  # v69: v65 + tl.plan, the anti-turretless plan (from r30 while no enemy sentinel / gunner is known: Voltium first to 400 ammo, the raider's finishing sentinels at ammo 120, up to 3; docs/build-v69-anticlankers-2026-11-30.md), main_v69.py
 V54R = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v56 component check
 V54S = dict(V54, **{"lau.snatch": (3, 20, 2)})  # v56 component check
 V54F = dict(V54, **{"raid.ferry": 60})  # v56 component check
@@ -136,6 +137,7 @@ V52 = dict(V50, **{"raid.ferry": 60, "lau.snatch": (3, 20, 2)})  # v52: v50 + ra
 V53 = dict(V50, **{"lam.rush_volt": True})  # v53: v50 + the answer's ammo (lam.rush_volt: under a threat with ammo + 2 V < 60 and no Voltium ore claimed, one Voltium ore first on the board, no adjacency wait, and its line keeps no R*) (docs/build-v53-2026-11-29.md)
 V53S = dict(V53, **{"lam.rush_seen": 80})  # tried, not in v53: + lam.rush_seen (an enemy sentinel/gunner seen by r80 latches the threat R*): local vs rusht heimaey A core lost r888 / r339 (v50: none / r500)
 CUTT = dict(V39, **{"raid.pick": "spawn", "raid.order": "core"})  # local test opponent only: v39 whose spawned raider walks to my core and spikes my entrance lines first (server cut shape r4-70, docs/build-v40-2026-11-29.md); never an upload
+CLXT = dict(V65, **{"raid.pick": "spawn", "raid.order": "core", "strike.finish": False, "siege.keep": False, "strike.depart_volt": 100000, "volt.first": False})  # local test opponent only: the Clankers proxy (c_log_clxt.py: no sentinel / gunner ever built, CUTT's spawned raider spiking my lines nearest my core, no squad departure); never an upload
 RUSHT = dict(V33X, **{"strike.depart_volt": 10, "strike.fire_volt": 25, "strike.fire_ti": 140, "strike.arrive_wait": 30})  # local test opponent only: v33x whose sentinel squad leaves and places early (a rusher); never an upload
 # package 4 "코어 입구 지킴" (docs/selection-argument-13.md 3, 12.10, 13, 14; docs/build-pkg4-2026-11-27.md): K1 ring.cover "mine_any"
 # (one cover tile at a time at Chebyshev 2 of my core beside a line delivering titanium, the nearest home builder lays my mine)

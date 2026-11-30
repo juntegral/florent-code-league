@@ -463,8 +463,9 @@ def _siege_now(b, ct, rd):
         gate = finish_gate(b, ct, en)
         alive = finish_alive(b, en)
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
-        ok = gate != "closed" and bool(alive or (ammo >= (fin[1] if gate == "tl" else fin[0]) and
-                                                 ct.get_global_resources() >= ct.get_sentinel_cost() + fin[3]))
+        need, cap, keep = fin_need(b, gate, fin)
+        ok = gate != "closed" and bool(alive or (ammo >= need and
+                                                 ct.get_global_resources() >= ct.get_sentinel_cost() + keep))
     # the siege after 3 rounds in a row of ok (a gate seen open for one round, a turret of theirs out of my sight for
     # one round, does not move the raider); back to the ring raid at once. Each mode keeps its own target.
     rd["ok_n"] = rd.get("ok_n", 0) + 1 if ok else 0
@@ -483,6 +484,16 @@ def _siege_now(b, ct, rd):
     return m == "siege"
 
 
+def fin_need(b, gate, fin):
+    """(ammo + 2 V needed, cap, Ti keep) of a finishing sentinel: strike.finish's (ammo_open or ammo_tl, cap, keep), or
+    with tl.plan (v69), the gate "tl" and the core's plan bit on (no enemy sentinel / gunner known to the team) the plan's
+    (ammo, cap, keep)."""
+    tl = b.cfg["tl"]["plan"]
+    if gate == "tl" and tl and getattr(b, "tl_bit", 0):
+        return tl[1], tl[2], tl[3]
+    return (fin[1] if gate == "tl" else fin[0]), fin[2], fin[3]
+
+
 def finish_gate(b, ct, en):
     """The raider has seen the enemy core block en: "closed" while it knows an enemy sentinel or gunner within r2 64 of
     a core tile; else "tl" (turretless) when it has never known one anywhere (b.fin_gs, sticky), else "open". Each
@@ -499,6 +510,10 @@ def finish_gate(b, ct, en):
             near = True
             break
     g = "closed" if near else ("open" if getattr(b, "fin_gs", False) else "tl")
+    if g == "tl" and b.cfg["tl"]["plan"] and not getattr(b, "tl_sent", False):
+        # tl.plan (v69): tell the core (R_ENEMY_CORE with stamp TL_STAMP), resent until its plan bit is on
+        b.tl_sent = True
+        b.queue.append({"typ": comms.R_ENEMY_CORE, "x": en[0], "y": en[1], "sent": 0, "st": comms.TL_STAMP, "tl": 1})
     if g != getattr(b, "fin_gate", None):
         b.fin_gate = g
         st = b.stats
@@ -577,14 +592,15 @@ def _finish_step(b, ct, r, rd, en, sp, gate, fin):
     alive = finish_alive(b, en)
     if alive and _siege_heal(b, ct, here, alive):
         return True
-    if len(alive) >= fin[2]:
+    need, cap, keep = fin_need(b, gate, fin)
+    if len(alive) >= cap:
         rd["ft"] = None
         return False
     ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
-    if ammo < (fin[1] if gate == "tl" else fin[0]):
+    if ammo < need:
         return False
     scost = ct.get_sentinel_cost()
-    if ct.get_global_resources() < scost + fin[3]:
+    if ct.get_global_resources() < scost + keep:
         return False
     ft = rd.get("ft")
     if ft is not None and (mem.bkind[ft[0]] != 0 or ft[0] in mem.mines or in_reach(W, ft[0], sp)):

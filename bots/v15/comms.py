@@ -296,3 +296,16 @@ def pack_lam(lvl, threat):
 
 def unpack_lam(v):
     return (v >> 12) & 7, (v >> 15) & 1
+
+
+# tl.plan (v69): the anti-turretless plan is on (core_unit.tl_step), bit 31 of the S_ENEMY word (bits 0-28 pack_enemy,
+# 29-30 posture.split). Off: 0, the base's word.
+TL_STAMP = 511     # the stamp of the raider's R_ENEMY_CORE report "the enemy core seen, no enemy sentinel / gunner known"
+
+
+def pack_tl(on):
+    return (1 << 31) if on else 0
+
+
+def unpack_tl(v):
+    return (v >> 31) & 1

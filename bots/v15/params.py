@@ -79,6 +79,7 @@ CFG_LAYOUT = (
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
+    ("tl", ("plan",)),
 )
 
 
@@ -204,6 +205,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("turret.rotate", "cover"): (207, 120, 77),
     ("turret.face_multi", "pick"): (207, 160, 77),
     ("strike.finish", "gate"): (220, 40, 77),
+    ("tl.plan", "on"): (221, 40, 77),
+    ("tl.plan", "off"): (221, 80, 77),
+    ("tl.plan", "volt"): (221, 120, 77),
     ("strike.finish", "sentinel"): (220, 80, 77),
     ("strike.finish", "fire"): (220, 120, 77),
     ("strike.finish", "light"): (220, 160, 77),
@@ -1617,6 +1621,22 @@ _p("lam.rush_volt", False, SWITCH)
 #   왜: fluid-strategy 2.2 (S1): seen by r80, the core is hit by r400 in 57% of games vs 18%; the core's threat bit lapses
 #   100 rounds after the last sighting (local V50 vs rusht heimaey A: thr 0 at r250-270, stock 20-28). 상태: switch.
 _p("lam.rush_seen", 0, SWITCH)
+
+# tl.plan — v69 (docs/build-v69-anticlankers-2026-11-30.md; False = off, the base): the anti-turretless plan, (r0, ammo,
+#   cap, keep, vgoal). Detection: a raider whose finish gate reads "tl" at the enemy core (it saw the core and never knew an
+#   enemy sentinel / gunner) tells the core (R_ENEMY_CORE, stamp comms.TL_STAMP); with the plan on builders report every
+#   enemy sentinel / gunner they see (R_ETURRET, not only those within r2 100 of my core). Core (core_unit.tl_step): from
+#   round r0, once told and while no enemy sentinel / gunner was ever known (my sight or any report), not on an economy
+#   map, the plan is on (S_ENEMY bit 31; off for good at the first sighting). While on and ammo + 2 V < vgoal an open
+#   Voltium ore goes first on the board (dec_claim.key0, no adjacency wait); while on and ammo + 2 V >= ammo a task build
+#   leaves a sentinel's price + keep (world_econ.b_reserve; not the raider). Raider (spikes.fin_need): while its gate is
+#   "tl" and the bit is on, finishing sentinels need ammo + 2 V >= ammo and Ti >= sentinel + keep, up to cap of them.
+#   왜: Clankers (#4) builds no turret in 134/134 decoded games (experiments/2026-11-29-fluid-strategy/fluid_sides.jsonl)
+#   and loses only to core kills (14/134, every one by sentinels at Chebyshev 2-5 with 90-1,850 ammo,
+#   experiments/2026-11-29-top7-study/killers.jsonl); our server games vs Clankers had ammo 0 on 9 of 15 maps
+#   (experiments/2026-11-30-v69-anticlankers/ourgames.txt). 상태: switch.
+_g("core_unit")
+_p("tl.plan", False, SWITCH)
 
 # duel keys that remain take these values:
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),

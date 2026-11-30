@@ -131,6 +131,13 @@ class CoreUnit:
         self.raid_k = 0
         self.raid_past = set()
         self.raid_next = 0
+        # v69 tl.plan (r0, ammo, cap, keep, vgoal): the anti-turretless plan (tl_step); tl_seen sticky at the first enemy
+        # sentinel / gunner known (my sight or an R_ETURRET report), tl_on the plan this round, tl_volt Voltium first
+        self.tl = cfg["tl"]["plan"]
+        self.tl_seen = False
+        self.tl_conf = False        # a raider saw the enemy core with no enemy sentinel / gunner ever known (its R_ENEMY_CORE, stamp TL_STAMP)
+        self.tl_on = False
+        self.tl_volt = False
         # v14 (docs/selection-argument-7.md 5.3 as amended in 13.2 O3, O11): posture.split, gate.ahead (claim.contest:
         # dec_claim.core_init)
         self.split = bool(cfg["posture"]["split"])
@@ -375,6 +382,7 @@ class CoreUnit:
                 et = ct.get_entity_type(b)
                 if et == EntityType.SENTINEL or et == EntityType.GUNNER:
                     self.alarm_until = r + dc["alarm_hold"]
+                    self.tl_seen = True
                     p = ct.get_position(b)
                     tur.append((p.x, p.y))
                     continue
@@ -519,6 +527,8 @@ class CoreUnit:
                 elif e is None:
                     self.add_ore(ct, x, y, 0)
             elif typ == comms.R_ENEMY_CORE:
+                if self.tl and stamp == comms.TL_STAMP:
+                    self.tl_conf = True     # tl.plan (v69): the raider's finish gate read "tl" at the enemy core
                 if self.eknown == 0:
                     self.eknown = 1
                     self.ex, self.ey = x, y
@@ -536,10 +546,29 @@ class CoreUnit:
             elif typ == comms.R_THREAT and self.hs.on:
                 self.hs.remote_report(x, y, sender, stamp & 7, r)
             elif typ == comms.R_ETURRET:
+                self.tl_seen = True
                 if (x - self.cx) ** 2 + (y - self.cy) ** 2 <= dc["alarm_r2"]:
                     self.alarm_until = r + dc["alarm_hold"]
                     self.alarm = 1
         self.expand_sym(ct)
+
+    def tl_step(self, ct, r):
+        """tl.plan (v69, params.py): on from round r0 once a raider saw the enemy core turretless (tl_conf) while no enemy
+        sentinel or gunner was ever known, not on an economy map; Voltium first on the board (tl_volt) while on and
+        ammo + 2 V < vgoal. `DL tl.plan on|off|volt` at changes."""
+        if not self.tl or self.eco:
+            return
+        on = r >= self.tl[0] and self.tl_conf and not self.tl_seen
+        av = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+        if on != self.tl_on:
+            self.stats["tl_" + ("on" if on else "off")] = r
+            dl(self.cfg, ct, "tl.plan", "on" if on else "off", "r%d ammo%d ti%d" % (r, av, ct.get_global_resources()),
+               (self.cx, self.cy))
+        self.tl_on = on
+        v = on and av < self.tl[4]
+        if v != self.tl_volt:
+            dl(self.cfg, ct, "tl.plan", "volt", "%d ammo%d" % (v, av), (self.cx, self.cy))
+        self.tl_volt = v
 
     def clock_rho(self):
         """gate.clock (5.3 item 1 as amended in 13.2 O8): the net HP my core lost over the last alarm_hold rounds (heals
@@ -1234,7 +1263,7 @@ class CoreUnit:
                        | self.hs.head_bits())
         pv = comms.pack_posture(1, self.near) if (self.split and self.near is not None) else 0
         ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, self.tx, self.ty, self.tvalid,
-                                                       self.tkind) | pv)
+                                                       self.tkind) | pv | comms.pack_tl(self.tl_on))
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
         opens = sorted([e for e in self.ores.values() if e["state"] == comms.ST_OPEN],
                        key=lambda e: dec_claim.key(self, e))
@@ -1343,6 +1372,7 @@ class CoreUnit:
         self.measure_rate(ct)
         self.rewatch_step(ct, r)
         self.process_reports(ct, r)
+        self.tl_step(ct, r)
         dec_line.core_relay_tick(self.line, self, r)        # line.relay True: a held reopen whose builder died or whose W ran out
         dec_claim.core_contest_step(self, r)
         el = [0.0] * 8

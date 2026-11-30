@@ -280,7 +280,9 @@ class Builder:
     def read_comms(self, ct):
         self.head_raw = ct.read_store(comms.S_HEAD)
         self.head = comms.unpack_head(self.head_raw)
-        self.enemy = comms.unpack_enemy(ct.read_store(comms.S_ENEMY))
+        ew = ct.read_store(comms.S_ENEMY)
+        self.enemy = comms.unpack_enemy(ew)
+        self.tl_bit = comms.unpack_tl(ew)       # tl.plan (v69): the core's anti-turretless plan is on
         raw = ct.read_store(comms.S_CTRL)
         self.ctrl = comms.unpack_ctrl(raw)
         self.lamw = comms.unpack_lam(raw)       # econ.lambda (v48): lambda's level, the threat bit
@@ -380,6 +382,8 @@ class Builder:
             return (it["x"], it["y"]) in self.board_pos
         if typ == comms.R_DONE or typ == comms.R_BLOCKED:
             return (it["x"], it["y"]) in self.board_closed
+        if it.get("tl"):
+            return bool(getattr(self, "tl_bit", 0))    # tl.plan (v69): until the core's plan bit is on
         if typ == comms.R_ENEMY_CORE:
             return self.enemy[2] == 1
         if typ == comms.R_SYM:
@@ -1635,8 +1639,11 @@ class Builder:
 
     def report_turrets(self):
         c = self.core_xy()
+        tl = self.cfg["tl"]["plan"]
         for x, y, et in self.mem.new_eturrets:
             if c is not None and (x - c[0]) ** 2 + (y - c[1]) ** 2 > 100:
+                if tl and (et == EntityType.SENTINEL or et == EntityType.GUNNER):
+                    self.queue_report(comms.R_ETURRET, x, y)     # tl.plan (v69): any enemy sentinel / gunner closes it
                 continue
             if et == EntityType.SENTINEL or et == EntityType.GUNNER:
                 self.queue_report(comms.R_ETURRET, x, y)

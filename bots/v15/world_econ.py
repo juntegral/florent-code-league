@@ -248,6 +248,11 @@ def b_reserve(b, ct, r, bank, relink):
     rush turret: bank > 0) keeps the full answer; else a relink build (my harvester stands on the ore) keeps nothing."""
     lvl, thr = getattr(b, "lamw", (0, 0))
     threat = thr or bank > 0 or getattr(b, "gs_early", False)
+    tl = b.cfg["tl"]["plan"]
+    if tl and getattr(b, "tl_bit", 0) and not getattr(b, "rd", None) and \
+            ct.get_global_ammo() + 2 * ct.get_global_voltium() >= tl[1]:
+        # tl.plan (v69): the plan is on and the finishing sentinel's ammo is there: a task build leaves its price
+        return max(reserve(b.cfg, r, threat, ct.get_spike_cost()), ct.get_sentinel_cost() + tl[3])
     if relink and not threat and b.cfg["lam"]["relink"]:
         return 0
     return reserve(b.cfg, r, threat, ct.get_spike_cost())

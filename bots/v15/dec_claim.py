@@ -227,6 +227,8 @@ def key0(c, e):
         return (-2, c.dist_to_core(e["x"], e["y"]))      # lam.relink (v48): a cut line first (rho 54)
     if e["kind"] == 1 and c.lam_on and c.lam.vrush:
         return (-1, c.dist_to_core(e["x"], e["y"]))      # lam.rush_volt (v53): the answer's ammo under a threat
+    if e["kind"] == 1 and getattr(c, "tl_volt", False):
+        return (-1, c.dist_to_core(e["x"], e["y"]))      # tl.plan (v69): the finishing sentinels' ammo
     if c.cp.volt_first and not dec_strike.folded(c):    # strike.depart = fold (E3 + A3): titanium first while folded
         return (0 if e["kind"] == 1 else 1, c.dist_to_core(e["x"], e["y"]))
     return (e["kind"], c.dist_to_core(e["x"], e["y"]))
@@ -404,7 +406,7 @@ def assign_greedy(c, ct, r, free, opens, claimed):
         # (lam.rush_volt, v53: not the Voltium ore the answer's ammo waits for: local v53log vs rusht heimaey A, (9,2)
         # open from r62 waited beside a claimed titanium ore until r161)
         if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1 and \
-                not (e["kind"] == 1 and c.lam_on and c.lam.vrush):
+                not (e["kind"] == 1 and ((c.lam_on and c.lam.vrush) or getattr(c, "tl_volt", False))):
             continue
         gh = c.ghost.get((e["x"], e["y"])) if c.cp.ghost == "core" else None
         best = None
