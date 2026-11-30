@@ -1734,3 +1734,7 @@
 ## 2026-11-30 02:0x UTC — V69 반-Clankers(`tl.plan`) 지어 둠, v51이 판을 받은 뒤 올림
 
 - `docs/build-v69-anticlankers-2026-11-30.md`(44f0587): Clankers 상위 판 134판 모두 포탑 0, 깨진 14판은 모두 Chebyshev 2–5 센티넬(탄 90–1,850). 우리 탄은 Clankers 상대 15개 지도 중 9개에서 0 → 마무리가 못 켜졌음. `tl.plan`: 원정꾼이 포탑 없는 적 코어를 보면 켜지고 적 포탑이 보이면 꺼짐; 켜지면 Voltium 먼저·과제 준비금·탄 120에 마무리 센티넬 최대 3. 로컬: 대리 Clankers 23/30(같음, 코어 처치 14 대 12), V65 대 16/30(15), RUSHT·CUTT 같음 — 새 패배 0. 대리 상대가 진짜보다 약해 효과는 서버에서만 앎. 켜지는 조건이 좁아 손해가 작으므로 v51이 35판을 받으면 올림.
+
+## 2026-11-30 02:xx UTC — v52(= V65 + gotland 자리 A 통로 봉쇄) 활성
+
+- `docs/build-v71-midmaps-2026-11-30.md`(03d8933): gotland 0–15는 모두 Ti — TF(9판)는 우리를 안 건드리고 너비 3 통로 둘을 r9–75에 봉쇄(장벽 둘 사이 가시, 지뢰 줄)해 44.5k 대 우리 39.4–41.1k; Clankers·Fable·O(1)(6판)는 r45–75에 우리 코어 d2–8에 가시 → 하베스터 0–6, Ti 2.6–6.7k. samso·senja·hallands는 Clankers·Coreflood가 같은 정전을 만듦. 고침: `land.mines`가 장벽·가시도 깔고 `land.first`로 자리 A 빌더 0이 봉쇄 목록을 먼저(TF 봉쇄를 따옴). 대리 Clankers(CLXT) 대 자리 A 0/2(21–22k) → 4/4(42.4k), V65·RUSHT·CUTT·TF 대리 대 모두 이김(+6–16k Ti). 자리 B는 그대로(봉쇄가 손해). samso·senja·hallands는 바꾼 것 없음.

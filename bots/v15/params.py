@@ -80,7 +80,7 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
-    ("land", ("mines", "watch", "n", "keep")),
+    ("land", ("mines", "watch", "n", "keep", "first")),
     ("throw", ("raid", "keep")),
 )
 
@@ -1759,6 +1759,8 @@ _g("land")
 #   land.keep; the nearest of the first three such tiles goes first; a tile not done within 30 rounds rests 60.
 #   Titanium ore, wall and pit tiles are left out (Voltium ore is not). Meant only for MAPCFG (per-map tiles), never for an entry set.
 #   Marks: DL land.mines mine / seen / rest.
+#   v71: a tile may be (x, y, "b") or (x, y, "s"): a barrier or a spike there instead of a mine (the gotland seal,
+#   docs/build-v71-midmaps-2026-11-30.md); a seat the set leaves out lays nothing.
 #   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
 #   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
 #   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP
@@ -1773,6 +1775,11 @@ _p("land.n", 0, UNDECIDED)
 # land.keep — the stock a landing mine must leave (Ti). 왜: one mine (6 Ti) averts a landed builder's spikes (20 Ti each,
 #   2-3 conveyors each); the harvester price gate of choke.mines held them back while the stock was low. 상태: undecided.
 _p("land.keep", 10, UNDECIDED)
+# land.first — v71 (False = off, the base): with land.mines and an observed order (race.sched), the builder numbered
+#   land.n leaves the order at its first turn and works its list from the normal branches (the seal of gotland:
+#   docs/build-v71-midmaps-2026-11-30.md; TF seals both 3-wide corridors by r51-75 with spike + barriers + mines and is
+#   never reached). Meant only for MAPCFG. 상태: switch.
+_p("land.first", False, SWITCH)
 
 # =====================================================================================================================
 # throw (v67, docs/build-v67-throwmaps-2026-11-30.md): the launcher raid on the width-2 pit maps. throwraid.py (botcore

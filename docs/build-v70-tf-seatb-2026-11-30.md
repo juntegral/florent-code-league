@@ -60,7 +60,7 @@
 | 자리 A 전부 | 0 (목록이 자리 B 코어만 이름: 같은 승패) |
 | senja·gotland·heimaey·oresund(씨앗 1, 두 자리 대 V65) | 승자·라운드·Ti가 모두 같음 |
 
-- 예외 0, Traceback 0, 시간 초과 0(우리 쪽, 모든 판). `tools/upload_lint.py` 0 문제(v65·v69 폴더), `tools/params_lint.py` EXIT 0. 마지막 폴더(`mkup.py --src bots/v15`, v65 hash 082375f970454868, v69 58da923f996a40f0) 확인 8판(`res_fin.jsonl`): 팔의 같은 판과 승자·라운드·Ti가 같음; v69 입구도 TFP fano r105·tjorn r215 이김. 올리지 않음.
+- 예외 0, Traceback 0, 시간 초과 0(우리 쪽, 모든 판). `tools/upload_lint.py` 0 문제(v65·v69 폴더), `tools/params_lint.py` EXIT 0. 마지막 폴더(`mkup.py --src bots/v15`, v65 hash aaf6226994d7c4f5, v69 a6fbc705ad597254, v71 병합 뒤) 확인 8판(`res_fin.jsonl`, 병합 전과 같음): 팔의 같은 판과 승자·라운드·Ti가 같음; v69 입구도 TFP fano r105·tjorn r215 이김. 올리지 않음.
 
 ## 5. 서버에서 볼 것 (틀릴 수 있게)
 
