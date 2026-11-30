@@ -1777,3 +1777,7 @@
 - `docs/build-v77-new-tf-2026-11-30.md`(4499f18, 합침 9c51fca): 새 TF 인형 12칸 × 시드 2 대 22/24(전 10/24). gotland 두 자리 새 TF 순서(자리 A는 점대칭, 마지막 일 뒤 남는 빌더 없앰, r400 뒤 펄스 예산) — Ti 45,550 대 TF 44,810/44,530(전 40,650/41,020 짐). heimaey A: TF가 센티넬로 걷는 길에 지뢰 → r135에 TF 코어를 깸(전에는 r152에 우리가 깨짐). inari·oresund: 새 TF 순서 + `race.die_now` → 결정적 패(Ti −10, 재고 −5)가 세 기준 모두 같음(서버에선 동전). hallands B 못 고침. 옛 인형 30→37/40, 거울·RUSHT·CUTT 53→59/60, 새 패배 0.
 - 서버 경기 기능이 06:07 UTC쯤부터 "Error: True"로 막혀 정찰 판이 들어오지 않음(올리기는 됨).
 - 08:xx UTC 인형 모의고사 v58(= V75 + MAPCFG): 139/150, 예외 0. 지는 칸: clankers aland A(Ti 2,680 대 13,960), tf hallands B(r506), tf senja A(13,760 대 17,710), tf senja B(8.9–11.3k 대 20.1k); 믿기 어려운 칸 clankers heimaey B, merch hallands A.
+
+## 2026-11-30 09:xx UTC — v59(= V75 + aland A·hallands B 정석) 활성
+
+- `docs/build-v78-cells-2026-11-30.md`(8f80a30): aland 자리 A 첫 14라운드는 Clankers 자리 B 순서를 점대칭으로 — clankers_aland_A 옛·새 인형 4/4(인형 코어를 r235–440에 깸; V75 0/4), RUSHT 2/2, CUTT 2/2, 거울 1/2(V75 2/2, 2/2, 0/2). hallands 자리 B 첫 14라운드는 새 TF 자리 A 순서를 점대칭으로 — tf_hallands_B 2/2(TF 코어 r292; V75는 우리 코어 r506), 다른 인형 6/6, RUSHT 1/2, CUTT 2/2, 거울 2/2. senja는 TF 순서가 TF 칸은 이기나 거울·RUSHT·CUTT 3/12(V75 12/12)라 뺌.
