@@ -138,3 +138,22 @@ MAPCFG["gotland"] = dict(MAPCFG["gotland"], **{
                                    (2, 13, 'b'), (11, 0, 'b'), (0, 13, 'b'), (0, 12), (2, 12), (1, 12), (11, 2, 'b'),
                                    (10, 1), (10, 0), (10, 2)))),
     "land.first": True, "land.n": 0, "land.keep": 0})
+
+
+# v72 (docs/build-v72-blackout-2026-11-30.md, experiments/2026-11-30-v72-blackout/): the senja blackout. Clankers /
+# Coreflood builders walk to my core and spike my first harvesters / lines from r21-75 (server v46+: senja seat B lost 6
+# of 8; our harvesters r400 0-2). Every walk between senja's cores crosses the wall band y12-13 at x 0, 22, 23 or 25
+# (cuts.py), and the server entries of their builders are there (blk.py: seat B (22,13) 13 + (25,13) 11 + (23,13) 4 of
+# 29). land.mines keeps a mine on each of those tiles, two rows (laid again after it goes off): Clankers / Coreflood step
+# on our mines (69 went off under them on the server, minefate.py), 40 damage = a builder's HP. Seat A: builder 1; seat B:
+# builder 3 (its own option, landmine.seat_opts; builder 1 / 2 there lost to RUSHT / CUTT / V65 games the base won).
+# Local, seeds 1-2: v the Clankers proxy CLXB (CLXT that answers turrets with spikes and steps on mines) with the
+# squad-off device (without it our squad kills the proxy's core by r91-163, unlike the server): seat B 2/2, 17.5-20.7k
+# (base 0/2, 2.96k, harvesters r400 1), seat A 2/2, 23.2k (base 1/2); with the squad v V65 / CLXT / CLXB / RUSHT / CUTT /
+# TF proxy 24/24 (base 19/24, the V65 mirror counted 2/4). Tried and left out (TF proxy / RUSHT / CUTT losses the
+# base did not have): samso both gaps (seat B builder 3: TF proxy -2), gotland seat B corridors (TF proxy -2, CUTT -1).
+MAPCFG["senja"] = dict(MAPCFG["senja"], **{
+    "land.mines": (1000, ((18, 3), ((22, 12), (23, 12), (25, 12), (22, 13), (23, 13), (25, 13), (0, 12), (0, 13))),
+                         ((18, 21), ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12)),
+                          {"n": 3})),
+    "land.n": 1})

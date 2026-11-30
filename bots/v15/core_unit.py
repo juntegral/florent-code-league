@@ -103,7 +103,8 @@ class CoreUnit:
         self.raid_cfg = bool(cfg["raid"]["dry"])
         self.raid_num = None      # the raider's worker number
         # land.first (v71): the land builder (land.n) keeps its list and is never named the raider; None when off
-        self.land_first = cfg["land"]["n"] if cfg["land"]["first"] and race_sched.land_seat(ct, cfg) else None
+        _ln, _lf = race_sched.land_opt(ct, cfg)     # v72: a seat's own options (landmine.seat_opts)
+        self.land_first = _ln if _lf else None
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
         self.raid_block = False   # the raider died: no raider again (13.2 O2; the unblock by a reopened closed ore went with chain.avoid)
         # package 3 C1 raid.off (docs/selection-argument-12.md 3.1, 12.10 C1-1..C1-4): raid_num / raid_block are shared with
