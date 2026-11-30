@@ -35,8 +35,10 @@ def _init(b):
     if c is None:
         return None
     W, H = b.W, b.mem.H
-    for core, tiles in b.lm_cfg[1:]:
+    for e in b.lm_cfg[1:]:
+        core, tiles = e[0], e[1]
         if tuple(core) == tuple(c):
+            b.lm_n = seat_opts(b.cfg, e)[0]
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -46,6 +48,14 @@ def _init(b):
                         b.lm_kind[y * W + x] = t[2]
             return out
     return []
+
+
+def seat_opts(cfg, e):
+    """v72 (docs/build-v72-blackout-2026-11-30.md): a seat entry may carry a third element, a dict of options for that
+    seat: "n" (the land builder's number) and "first" (land.first for that seat); missing ones take land.n / land.first.
+    Lets one map keep seat A's seal (builder 0, land.first) and give seat B another builder."""
+    o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
+    return int(o.get("n", cfg["land"]["n"])), bool(o.get("first", cfg["land"]["first"]))
 
 
 def _cost(ct, k):
@@ -99,13 +109,15 @@ def _watch(b, ct, r):
 def step(b, ct, r):
     """The land builder's turn: True when the turn is used (a mine laid, a step taken or a wait beside the tile)."""
     cfg = b.lm_cfg
-    if r > cfg[0] or (b.num != b.cfg["land"]["n"] and not b.lm_force):
+    if r > cfg[0]:
         return False
     if b.lm_list is None:
-        b.lm_list = _init(b)
+        b.lm_list = _init(b)        # also sets b.lm_n from my seat's options (v72)
         if b.lm_list is None:
             return False
         b.lm_strip = _strip(ct, int(b.cfg["land"]["watch"] or 0), ct.get_position()) if b.lm_list is not None else None
+    if b.num != b.lm_n and not b.lm_force:
+        return False
     _watch(b, ct, r)
     mem = b.mem
     W = b.W
