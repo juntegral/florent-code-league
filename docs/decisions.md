@@ -1721,3 +1721,7 @@
 
 - 버전: v43 18–52(26%), v44 8–27, v45 7–21, v46 38–39(49%), v47 5–9, v48 47–58(45%), v49 21–35(38%).
 - 지도(v46–49): inari 12–0, varanger 11–2, oresund 10–2, aland 10–5, dovre 9–5, heimaey 10–6, hallands 6–8, senja 4–8, samso 3–7, lofoten 2–11, tjorn 2–14, fano 0–12, sognefjord 0–14, gotland 0–15, andoya 0–15. 정석을 넣은 경주 지도 셋은 거의 확정. 다음 표적: andoya·sognefjord(던지기 싸움), gotland, fano·tjorn(가까운 러시), lofoten.
+
+## 2026-11-30 01:xx UTC — v50(= V65 + fano·lofoten Ti 먼저, tjorn 첫 하베스터 지뢰 고리) 활성
+
+- `docs/build-v68-fano-tjorn-lofoten-2026-11-30.md`(8e3d209): 서버 진 판 — Clankers 20판은 모두 Ti 승부(우리 0–3,390 대 10.9k–26.4k; r11–45에 첫 하베스터·벨트 곁 가시, 뒤에 광맥을 빼앗음), TF 12판은 늘 우리가 자리 B, 센티넬이 우리 Ti 광맥 곁 칸을 옮겨 다님(코어 fano r117, tjorn r434–453, lofoten r232). 고침: fano·lofoten `volt.first` 끔, tjorn `chain.ring "mine"` + 덮개 지뢰를 λ 거름에서 뺌. 로컬 fano +5/−1, tjorn +3/−1, lofoten 같은 승수에 Ti 높음. 203판 예외 0. TF 자리 B 패배는 못 고침, 로컬 상대는 Clankers의 Ti 압박을 재현 못 함.
