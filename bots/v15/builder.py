@@ -21,6 +21,7 @@ import mines
 import spikes
 import unspike
 import choke
+import landmine
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, K_TUR, MapMem)
@@ -38,7 +39,7 @@ from nav import walk_bfs
 #   guard      nothing else, not on an economy map (Builder.guard)          idle       nothing else, economy map
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
-          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke")
+          "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land")
 
 
 class Builder:
@@ -185,6 +186,12 @@ class Builder:
         self.ch_cfg = cfg["choke"]["mines"]   # choke.mines (v61): (r_end, tiles) or False (choke.py)
         self.ch_todo = None       # choke.mines: my side's tile indices still to mine (None until the cores are known)
         self.ch_first = {}        # choke.mines: tile index -> the round I first went for it (choke.TRY)
+        self.lm_cfg = cfg["land"]["mines"]    # land.mines (v67): (r_end, tiles) or False (landmine.py)
+        self.lm_list = None       # land.mines: my seat's listed tile indices (None until the cores are known)
+        self.lm_seen = []         # land.mines: tiles where I saw an enemy builder in my side's band by the pit (land.watch)
+        self.lm_strip = None      # land.mines: (axis, lo, hi) of that band, or None
+        self.lm_first = {}        # land.mines: tile index -> the round I first went for it (landmine.TRY)
+        self.lm_rest = {}         # land.mines: tile index -> the round it may be tried again (landmine.REST)
         self.sn_r = -99
         self.sn_k = 0             # snatch launchers I built (cap: lau.snatch[2])
         self.sn_prev = set()      # enemy builder tiles near my core in my last turn, and that turn's round
@@ -1814,6 +1821,9 @@ class Builder:
         elif self.ch_cfg and not in_squad and not self.eco and self.rd is None and self._br("choke") and \
                 choke.step(self, ct, r):
             st = br = "choke"    # choke.mines (v61): mines on the map's narrowest crossing, after core healing
+        elif self.lm_cfg and not in_squad and not self.eco and self.rd is None and self._br("land") and \
+                landmine.step(self, ct, r):
+            st = br = "land"     # land.mines (v67): mines on the enemy's landing tiles, after core healing
         elif self.sn_cfg and not in_squad and not self.eco and self.rd is None and self._br("snatch") and \
                 lau.snatch_step(self, ct, r):
             st = br = "snatch"   # lau.snatch (v52): a launcher beside an enemy builder near my core, after core healing

@@ -1,0 +1,138 @@
+"""land.mines (v67, docs/build-v67-throwmaps-2026-11-30.md; params.py "land"): mines on the tiles where the enemy's
+launchers land its builders, on the width-2 pit maps (andoya, sognefjord).
+
+Why: on those maps the top teams keep a launcher beside the pit and throw builder after builder onto my side; each
+landed builder builds spikes beside my conveyors and harvesters (server v43-v49 against the top 7: 30-40 conveyors lost
+by r200, 0-2 harvesters at r150, 0 games won). They land on a few tiles again and again (andoya seat A: 110 of 259
+landings on (10,2); sognefjord seat A: 53 of 149 on (16,8)). A bot thrown onto an enemy mine sets it off (doc: Launcher)
+and a mine does 40 = a builder's HP (R-MIN-06); Merch Trader beats Clankers on andoya by keeping one mine on (10,2) and
+laying it again after each kill (decoded: 6 of 6 Clankers landings there died on arrival).
+
+What: the builder numbered land.n (not the raider, not in the squad, not on an economy map) keeps a list of landing
+tiles: the map's set for my seat (mapcfg.MAPCFG, ordered by how often the top teams landed there) and, with land.watch
+> 0, every tile where it sees an enemy builder on my side within land.watch tiles of the pit (put first: the enemy
+throws there). Until r_end, whenever a listed tile has no building of mine (never mined, or the mine went off), it walks
+to an orthogonal neighbour of the nearest of the first three such tiles and lays a mine while the stock after the mine
+keeps land.keep. A tile it cannot reach or build on within TRY rounds rests REST rounds. Titanium ore, wall and pit
+tiles are left out (Voltium ore is not: the top teams land on it beside the pit, e.g. sognefjord (16,10), (15,12)). Marks: dl land.mines mine / seen / rest."""
+from fcode import EntityType, Position
+
+from mapmem import K_MINE
+from run_dlog import dl
+
+TRY = 30        # rounds a tile may take (walk + build) before it rests
+REST = 60       # rounds a tile that took too long waits before it is tried again
+HEAD = 3        # the nearest of the first HEAD tiles in priority order is taken
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def _init(b):
+    """The tile indices listed for my core (land.mines[1:] = ((core x, core y), tiles) per seat), or None while my core is
+    not known. A core position the map's set does not list keeps nothing (the watch still adds tiles)."""
+    c = b.core_xy()
+    if c is None:
+        return None
+    W, H = b.W, b.mem.H
+    for core, tiles in b.lm_cfg[1:]:
+        if tuple(core) == tuple(c):
+            return [y * W + x for x, y in tiles if 0 <= x < W and 0 <= y < H]
+    return []
+
+
+def _strip(ct, band, me_pos):
+    """(axis, lo, hi) of my side's band of `band` tiles next to the pit, or None (no pit, or watch off)."""
+    if band <= 0:
+        return None
+    try:
+        pit = ct.get_pit()
+    except Exception:
+        return None
+    if not pit:
+        return None
+    axis, at, w = pit
+    c = me_pos.x if axis == "x" else me_pos.y
+    if c < at:
+        return (axis, at - band, at - 1)
+    return (axis, at + w, at + w + band - 1)
+
+
+def _watch(b, ct, r):
+    """Enemy builders I see in my side's band next to the pit: their tiles go to the front of the list."""
+    st = b.lm_strip
+    if st is None:
+        return
+    axis, lo, hi = st
+    me = ct.get_team()
+    W = b.W
+    try:
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) == me or ct.get_entity_type(u) != EntityType.BUILDER_BOT:
+                continue
+            q = ct.get_position(u)
+            c = q.x if axis == "x" else q.y
+            if lo <= c <= hi:
+                v = q.y * W + q.x
+                if v not in b.lm_seen:
+                    b.lm_seen.append(v)
+                    dl(b.cfg, ct, "land.mines", "seen", "at=%d,%d" % (q.x, q.y), None, b)
+    except Exception:
+        return
+
+
+def step(b, ct, r):
+    """The land builder's turn: True when the turn is used (a mine laid, a step taken or a wait beside the tile)."""
+    cfg = b.lm_cfg
+    if r > cfg[0] or b.num != b.cfg["land"]["n"]:
+        return False
+    if b.lm_list is None:
+        b.lm_list = _init(b)
+        if b.lm_list is None:
+            return False
+        b.lm_strip = _strip(ct, int(b.cfg["land"]["watch"] or 0), ct.get_position()) if b.lm_list is not None else None
+    _watch(b, ct, r)
+    mem = b.mem
+    W = b.W
+    todo = []
+    for v in b.lm_seen + b.lm_list:
+        if v in todo or b.lm_rest.get(v, -1) > r:
+            continue
+        if mem.env[v] in (2, 3, 5) or (mem.bkind[v] == K_MINE and mem.bteam[v] == 1):
+            continue
+        if mem.bkind[v] != 0:
+            continue                    # a building stands there (mine or enemy): nothing to lay
+        todo.append(v)
+    if not todo:
+        return False
+    if ct.get_global_resources() - ct.get_mine_cost() < b.cfg["land"]["keep"]:
+        return False
+    pos = ct.get_position()
+    v = min(todo[:HEAD], key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
+    r0 = b.lm_first.setdefault(v, r)
+    P = Position(v % W, v // W)
+    if r - r0 > TRY:
+        b.lm_rest[v] = r + REST
+        b.lm_first.pop(v, None)
+        dl(b.cfg, ct, "land.mines", "rest", "at=%d,%d" % (P.x, P.y), None, b)
+        return False
+    if abs(P.x - pos.x) + abs(P.y - pos.y) == 1:
+        if not ct.can_act():
+            return True
+        if ct.can_build_mine(P):
+            ct.build_mine(P)
+            mem.set_building(v, -1, K_MINE, 1, 0)
+            b.did = True
+            b.lm_first.pop(v, None)
+            b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
+            dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d ti=%d" % (P.x, P.y, ct.get_global_resources()), None, b)
+            return True
+        return False            # a bot or an unseen building stands on it: other work this turn (TRY rests it)
+    stands = set()
+    for dx, dy in N4:
+        x, y = P.x + dx, P.y + dy
+        if 0 <= x < W and 0 <= y < mem.H and mem.env[y * W + x] not in (2, 5):
+            stands.add(y * W + x)
+    if not stands:
+        b.lm_rest[v] = r + REST
+        return False
+    res = b.go(ct, stands, ("land", v))
+    return res in ("moved", "wait")

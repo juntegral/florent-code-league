@@ -7,6 +7,7 @@ from fcode import EntityType, Team
 import builder
 import core_unit
 import race_sched
+import throwraid
 import turret
 
 
@@ -90,11 +91,17 @@ def make_player(cfg):
             if self.kind is None:
                 et = ct.get_entity_type()
                 race = race_sched.make_unit(ct, cfg, _fallback)
-                if race is not None:
+                thr = throwraid.make_unit(ct, cfg) if race is None else None
+                if thr is not None:
+                    self.unit = thr      # throw.raid (v67): a raider born on a scheduled round, or my launcher on L
+                    self.kind = "throw"
+                elif race is not None:
                     self.unit = race
                     self.kind = "race"
                 elif et == EntityType.CORE:
                     self.unit = core_unit.CoreUnit(ct, cfg)
+                    if cfg["throw"]["raid"]:
+                        self.unit = throwraid.CoreHook(self.unit, ct, cfg)   # throw.raid (v67): the raider spawns
                     self.kind = "core"
                 elif et == EntityType.BUILDER_BOT:
                     self.unit = builder.Builder(ct, cfg)

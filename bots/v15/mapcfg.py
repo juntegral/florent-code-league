@@ -10,8 +10,34 @@ MAPCFG = {
     # 26-3 on andoya, the winners throw); raid.ferry (v52) throws the raider across instead of no crossing at all. Off
     # globally (it lost the core vs RUSHT on heimaey / samso, V58), here only. The ferry now takes a side neighbour when
     # the facing one cannot hold the launcher (lau.ferry_step; before, it never fired on andoya).
-    "andoya": {"raid.ferry": 60},
-    "sognefjord": {"raid.ferry": 60},
+    # v67 (docs/build-v67-throwmaps-2026-11-30.md): server v43-v49 vs the top 7 lost every game here (andoya 0-15,
+    # sognefjord 0-14): the top teams throw builder after builder onto a few tiles of my side and the landed builders
+    # spike my lines (30-40 conveyors lost by r200, 0-2 harvesters at r150). land.mines keeps a mine on each landing tile
+    # (ordered by how often the top teams landed there, decoded server games; again after it goes off; land.watch adds
+    # the tiles it sees enemy builders land on); throw.raid throws raiders of mine the same way (their copy, thx, beat
+    # V65 16 of 16 locally). Local, both seats, seeds 1-2: v the thx copies 14/16 (this map set before: 0/16), v RUSHT /
+    # CUTT / V65 24/24 (before 18/24). The andoya opening (race.sched + race.adopt, v63) is dropped: its r1 launchers
+    # died to the first landed builder on the server, and locally the mines without it won 2/8 v thx (with it 0/8).
+    "andoya": {"raid.ferry": 60, "land.watch": 3,
+               "land.mines": (1000, ((2, 5), ((9, 5), (10, 5), (10, 2), (10, 6), (9, 4), (10, 4), (8, 4), (10, 9), (9, 3),
+                                              (10, 8), (9, 6), (9, 7), (8, 7), (10, 12))),
+                              ((20, 5), ((14, 5), (13, 5), (13, 2), (13, 6), (14, 4), (13, 4), (15, 4), (13, 9), (14, 3),
+                                         (13, 8), (14, 6), (14, 7), (15, 7), (13, 12)))),
+               "throw.raid": (40, 40, 10,
+                              ((2, 5), (10, 10), (9, 10), ((14, 10), (13, 10), (14, 8), (13, 12), (14, 11), (13, 8), (14, 9),
+                                                           (15, 10))),
+                              ((20, 5), (13, 10), (14, 10), ((9, 10), (10, 10), (9, 8), (10, 12), (9, 11), (10, 8), (9, 9),
+                                                             (8, 10))))},
+    "sognefjord": {"raid.ferry": 60, "land.watch": 3,
+                   "land.mines": (1000, ((2, 11), ((14, 11), (14, 12), (14, 10), (16, 8), (16, 11), (16, 10), (15, 11),
+                                                   (15, 12), (15, 10), (15, 13), (15, 9), (16, 9), (16, 13), (14, 8))),
+                                  ((32, 11), ((21, 11), (21, 12), (21, 10), (19, 8), (19, 11), (19, 10), (20, 11), (20, 12),
+                                              (20, 10), (20, 13), (20, 9), (19, 9), (19, 13), (21, 8)))),
+                   "throw.raid": (40, 40, 10,
+                                  ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14),
+                                                                 (20, 15), (19, 14))),
+                                  ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14),
+                                                                  (15, 15), (16, 14))))},
     # v61: aland's narrowest crossing is two 1-wide corridors 3-6 steps from each core (map-plans mapfeat cut 2); the
     # enemy siege spikes that killed seat B's two pocket harvesters (r93 / r112, local V60 self-play) came through them.
     # A mine on each corridor tile (choke.mines; builder 3, the last of the opening four: builder 1 cost seat A its
@@ -54,5 +80,6 @@ MAPCFG = {
 # v63 adopt, five maps run by the main session (scratchpad v63five, 8 games per map vs base V60 / RUSHT / CUTT, both seats):
 # aland new 6/8, mean Ti 5,414 vs base mirror 3,552; andoya new 6/8, 18,479 vs 17,465. Kept: opening to r14 + race.adopt.
 # Dropped: sognefjord (5/8, Ti equal), lofoten (4/8, Ti lower), samso (2/8, Ti lower). (docs/decisions.md 2026-11-29 20:5x)
-for _m in ("aland", "andoya"):
+# v67: andoya's opening dropped (above).
+for _m in ("aland",):
     MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"race.sched": _m, "race.sched_cap": 14, "race.adopt": True})
