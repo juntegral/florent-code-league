@@ -138,6 +138,12 @@ class RaceBuilder:
             print("race %s b%s r%d" % (name, best, r))
         if best is None:
             self.drop(ct, "unmatched")
+        elif cfg["land"]["first"] and cfg["land"]["mines"] and best == cfg["land"]["n"] and land_seat(ct, cfg):
+            # land.first (v71, docs/build-v71-midmaps-2026-11-30.md): this race builder leaves its order at birth and
+            # works the land.mines list (the gotland seal) as a normal builder; the others keep the order
+            self.drop(ct, "land")
+            if hasattr(self.fb, "lm_force"):
+                self.fb.lm_force = True
 
     def drop(self, ct, why):
         if self.mark:
@@ -450,6 +456,25 @@ class Keeper:
                 self._moved(k)
                 return
         self._blocked(ct, pos)
+
+
+def land_seat(ct, cfg):
+    """land.first (v71): True when land.mines lists tiles for my core (a seat the map's set leaves out plays the base)."""
+    lm = cfg["land"]["mines"]
+    if not lm:
+        return False
+    me = ct.get_team()
+    c = None
+    if ct.get_entity_type() == EntityType.CORE:
+        p = ct.get_position()
+        c = (p.x, p.y)
+    else:
+        for i in ct.get_nearby_buildings():
+            if ct.get_entity_type(i) == EntityType.CORE and ct.get_team(i) == me:
+                p = ct.get_position(i)
+                c = (p.x, p.y)
+                break
+    return c is not None and any(tuple(e[0]) == c for e in lm[1:])
 
 
 def make_unit(ct, cfg, make_fallback):

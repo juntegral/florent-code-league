@@ -97,3 +97,17 @@ MAPCFG["tjorn"] = {"chain.ring": "mine", "lam.gate": ("pulse", "raid")}
 # v67: andoya's opening dropped (above).
 for _m in ("aland",):
     MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"race.sched": _m, "race.sched_cap": 14, "race.adopt": True})
+
+# v71 (docs/build-v71-midmaps-2026-11-30.md, experiments/2026-11-30-v71-midmaps/): gotland server v46-49 vs the top 7
+# 0-15 (Ti losses: TF 9 without contact, Clankers / Fable / O(1) 6 by siege spikes at d2-8 of my core from r45-75; our
+# harvesters 17 -> 0-6 by r400, collected Ti flat from r200 at 2.6-6.7k). TF never gets reached: by r9-75 it seals the
+# two 3-wide corridors of its triangle (17 Ti ores inside) with a spike between two barriers and a row of mines on each
+# side (decoded, tfmines.py). Seat A (core (2,2)) copies that seal: land.mines with kinds; land.first: race builder 0
+# (a raider walk in Clankers' order) leaves the order at birth for the list and is never named the raider. Local,
+# seeds 1-2, seat A: v CLXT 4/4 (base 0/4; Ti 42.4k vs 21.4-22.5k), v V65 / RUSHT / CUTT / TF proxy 4/4 each as before,
+# Ti +6-16k. Seat B keeps the base: its seal (builder 0 has 34 scheduled builds there) cost 7-20k Ti and lost to CUTT.
+MAPCFG["gotland"] = dict(MAPCFG["gotland"], **{
+    "land.mines": (1000, ((2, 2), ((12, 0), (2, 14), (1, 14), (12, 1), (0, 14), (12, 2), (1, 13, 's'), (11, 1, 's'),
+                                   (2, 13, 'b'), (11, 0, 'b'), (0, 13, 'b'), (0, 12), (2, 12), (1, 12), (11, 2, 'b'),
+                                   (10, 1), (10, 0), (10, 2)))),
+    "land.first": True, "land.n": 0, "land.keep": 0})

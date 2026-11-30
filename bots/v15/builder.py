@@ -192,6 +192,8 @@ class Builder:
         self.lm_strip = None      # land.mines: (axis, lo, hi) of that band, or None
         self.lm_first = {}        # land.mines: tile index -> the round I first went for it (landmine.TRY)
         self.lm_rest = {}         # land.mines: tile index -> the round it may be tried again (landmine.REST)
+        self.lm_kind = {}         # land.mines (v71): tile index -> "b" barrier / "s" spike (else a mine)
+        self.lm_force = False     # land.first (v71): the race builder land.n left its order for the list (race_sched)
         self.sn_r = -99
         self.sn_k = 0             # snatch launchers I built (cap: lau.snatch[2])
         self.sn_prev = set()      # enemy builder tiles near my core in my last turn, and that turn's round

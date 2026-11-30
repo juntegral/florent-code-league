@@ -17,7 +17,7 @@ keeps land.keep. A tile it cannot reach or build on within TRY rounds rests REST
 tiles are left out (Voltium ore is not: the top teams land on it beside the pit, e.g. sognefjord (16,10), (15,12)). Marks: dl land.mines mine / seen / rest."""
 from fcode import EntityType, Position
 
-from mapmem import K_MINE
+from mapmem import K_BARR, K_MINE, K_TUR
 from run_dlog import dl
 
 TRY = 30        # rounds a tile may take (walk + build) before it rests
@@ -28,15 +28,32 @@ N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 def _init(b):
     """The tile indices listed for my core (land.mines[1:] = ((core x, core y), tiles) per seat), or None while my core is
-    not known. A core position the map's set does not list keeps nothing (the watch still adds tiles)."""
+    not known. A core position the map's set does not list keeps nothing (the watch still adds tiles).
+    v71: a tile may be (x, y, kind) with kind "b" (barrier) or "s" (spike) instead of a mine (b.lm_kind; the seal of
+    docs/build-v71-midmaps-2026-11-30.md). Such a tile is built once more after it is gone, like a mine."""
     c = b.core_xy()
     if c is None:
         return None
     W, H = b.W, b.mem.H
     for core, tiles in b.lm_cfg[1:]:
         if tuple(core) == tuple(c):
-            return [y * W + x for x, y in tiles if 0 <= x < W and 0 <= y < H]
+            out = []
+            for t in tiles:
+                x, y = t[0], t[1]
+                if 0 <= x < W and 0 <= y < H:
+                    out.append(y * W + x)
+                    if len(t) > 2 and t[2] in ("b", "s"):
+                        b.lm_kind[y * W + x] = t[2]
+            return out
     return []
+
+
+def _cost(ct, k):
+    if k == "b":
+        return ct.get_barrier_cost()
+    if k == "s":
+        return ct.get_spike_cost()
+    return ct.get_mine_cost()
 
 
 def _strip(ct, band, me_pos):
@@ -82,7 +99,7 @@ def _watch(b, ct, r):
 def step(b, ct, r):
     """The land builder's turn: True when the turn is used (a mine laid, a step taken or a wait beside the tile)."""
     cfg = b.lm_cfg
-    if r > cfg[0] or b.num != b.cfg["land"]["n"]:
+    if r > cfg[0] or (b.num != b.cfg["land"]["n"] and not b.lm_force):
         return False
     if b.lm_list is None:
         b.lm_list = _init(b)
@@ -103,10 +120,11 @@ def step(b, ct, r):
         todo.append(v)
     if not todo:
         return False
-    if ct.get_global_resources() - ct.get_mine_cost() < b.cfg["land"]["keep"]:
-        return False
     pos = ct.get_position()
     v = min(todo[:HEAD], key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
+    kd = b.lm_kind.get(v)
+    if ct.get_global_resources() - _cost(ct, kd) < b.cfg["land"]["keep"]:
+        return False
     r0 = b.lm_first.setdefault(v, r)
     P = Position(v % W, v // W)
     if r - r0 > TRY:
@@ -117,14 +135,22 @@ def step(b, ct, r):
     if abs(P.x - pos.x) + abs(P.y - pos.y) == 1:
         if not ct.can_act():
             return True
-        if ct.can_build_mine(P):
+        if kd == "b" and ct.can_build_barrier(P):
+            ct.build_barrier(P)
+            mem.set_building(v, -1, K_BARR, 1, 0)
+        elif kd == "s" and ct.can_build_spike(P):
+            ct.build_spike(P)
+            mem.set_building(v, -1, K_TUR, 1, 0)
+        elif kd is None and ct.can_build_mine(P):
             ct.build_mine(P)
             mem.set_building(v, -1, K_MINE, 1, 0)
-            b.did = True
-            b.lm_first.pop(v, None)
-            b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
-            dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d ti=%d" % (P.x, P.y, ct.get_global_resources()), None, b)
-            return True
+        else:
+            return False        # a bot or an unseen building stands on it: other work this turn (TRY rests it)
+        b.did = True
+        b.lm_first.pop(v, None)
+        b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
+        dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d k=%s ti=%d" % (P.x, P.y, kd or "m", ct.get_global_resources()), None, b)
+        return True
         return False            # a bot or an unseen building stands on it: other work this turn (TRY rests it)
     stands = set()
     for dx, dy in N4:

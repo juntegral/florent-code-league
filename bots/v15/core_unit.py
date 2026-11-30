@@ -4,6 +4,7 @@ import sys
 from fcode import EntityType, Position, ResourceType
 
 import comms
+import race_sched
 import dec_claim
 import eco_sched
 import eco_script
@@ -101,6 +102,8 @@ class CoreUnit:
         # v13 add-on raid.dry (docs/selection-argument-6.md 5.1 as amended in 13.2-13.3)
         self.raid_cfg = bool(cfg["raid"]["dry"])
         self.raid_num = None      # the raider's worker number
+        # land.first (v71): the land builder (land.n) keeps its list and is never named the raider; None when off
+        self.land_first = cfg["land"]["n"] if cfg["land"]["first"] and race_sched.land_seat(ct, cfg) else None
         self.raid_dry_n = 0       # rounds in a row with no inflow, counted once a touch is known
         self.raid_block = False   # the raider died: no raider again (13.2 O2; the unblock by a reopened closed ore went with chain.avoid)
         # package 3 C1 raid.off (docs/selection-argument-12.md 3.1, 12.10 C1-1..C1-4): raid_num / raid_block are shared with
@@ -704,7 +707,7 @@ class CoreUnit:
         idle = sorted((0 if w["idle"] >= 0 else 1, n) for n, w in self.workers.items()
                       if (w["idle"] >= 0 or w.get("roam")) and n not in self.pulsers and
                       n not in self.cull and n not in self.strike.squad and n not in hold and n not in busy and
-                      n not in self.raid_past)
+                      n not in self.raid_past and not (n == self.land_first))
         if not idle:
             fail.append("noidle")
         if self.raid_ever:
