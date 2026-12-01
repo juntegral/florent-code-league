@@ -22,6 +22,7 @@ from race_sched_v74 import SCHEDS_V74
 from race_sched_v78 import SCHEDS_V78
 from race_sched_v80 import SCHEDS_V80
 from race_sched_v82 import SCHEDS_V82
+from race_sched_v83 import SCHEDS_V83
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -32,6 +33,8 @@ SCHEDS = dict(_SCHEDS, **SCHEDS_V66, **SCHEDS_V70, **SCHEDS_V78)
 SCHEDS.update(SCHEDS_V80)
 # v82 (docs/build-v82-sognefjord-2026-12-01.md): sognefjord, both seats, Fable Maximus' economy builders.
 SCHEDS.update(SCHEDS_V82)
+# v83 (docs/build-v83-tf-races-2026-12-01.md): TF's 11-30 race orders on varanger / inari / oresund (+10 Ti).
+SCHEDS.update(SCHEDS_V83)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -52,6 +55,8 @@ def seat_for(name, cx, cy):
 def seat_for_cfg(cfg, name, cx, cy):
     """seat_for, with end.dump (v74, docs/build-v74-endgame-harvesters-2026-11-30.md) TF's newer varanger order
     (race_sched_v74.SCHEDS_V74: builder 4 lives after its last pulse r975 for the dump) in place of the v63 one."""
+    if name in SCHEDS_V83:  # v83: the newer TF order of the map wins over the v74 one
+        return seat_for(name, cx, cy)
     if cfg["end"]["dump"]:
         m = SCHEDS_V74.get(name)
         if m and (cx, cy) in m:
