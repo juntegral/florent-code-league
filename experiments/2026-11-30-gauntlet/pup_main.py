@@ -579,7 +579,8 @@ class Player:
                     return
                 t = Position(s[2], s[3])
                 self.k += 1
-                if abs(pos.x - s[2]) + abs(pos.y - s[3]) > 1 or not ct.is_in_vision(t):
+                far = op == "destroy" and len(s) > 4 and s[4] == "far"   # v86: a destroy of a non-adjacent own building
+                if (abs(pos.x - s[2]) + abs(pos.y - s[3]) > 1 and not far) or not ct.is_in_vision(t):
                     continue
                 if op == "heal" and ct.can_heal(t):
                     bid = ct.get_tile_building_id(t)
