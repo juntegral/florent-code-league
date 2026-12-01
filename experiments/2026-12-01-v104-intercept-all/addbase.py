@@ -5,7 +5,7 @@ import sys
 
 res = [json.loads(x) for x in open(sys.argv[1])]
 jobs = open(sys.argv[2]).read().splitlines()
-have = set(jobs)
+have = set(jobs) | {"%s %s %s %s %d" % (d["us"], d["opp"], d["map"], d["seat"], d["seed"]) for d in res}
 new = []
 for d in res:
     if d["us"] != "v75" and d.get("ic_spike", 0) + d.get("ic_go", 0) > 0:
