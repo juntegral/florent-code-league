@@ -27,23 +27,78 @@ import comms
 import world_threat
 from mapmem import K_CONV, K_CORE, K_HARV
 from nav import walk_bfs
-from params import D8, WATCH_WALK
+from params import D8, SPIKE_DMG, SPIKE_RELOAD, WATCH_WALK
 from run_dlog import dl
 
 
-def threats(b):
+# defense.stale (v118): the most rounds an enemy spike needs to destroy a building of mine beside it from full HP, with no
+# heal: ceil(max HP / SPIKE_DMG) shots, one every SPIKE_RELOAD rounds (a spike hits every enemy on the 8 tiles around it,
+# R-SPK-01; fcode GameConstants HARVESTER_MAX_HP 30, CONVEYOR_MAX_HP 20): harvester 12, conveyor 8.
+STALE_KILL = {K_HARV: -(-30 // SPIKE_DMG) * SPIKE_RELOAD, K_CONV: -(-20 // SPIKE_DMG) * SPIKE_RELOAD}
+
+
+def _stale(b, mem, t, j, r):
+    """defense.stale: my memory's building on tile j beside the enemy spike t is outlived.
+    True ("kill"): the tile has not been in my vision (mem.seen) for longer than STALE_KILL rounds, counted from the later
+    of its last sight and the round I first held the spike (mem.tur_first): with no heal it is gone by then.
+    "core": the core has told me (S_ENEMY threat kind 3, core_dead_word) that it saw the tile empty, after my last sight
+    of it (b.dead_news[j] > mem.seen[j]): a building my core watches die is gone whoever heals what."""
+    if b.cfg["defense"]["stale"] in ("core", "core_far"):
+        return b.dead_news.get(j, -1) > mem.seen[j]
+    k = STALE_KILL.get(mem.bkind[j])
+    if k is None or mem.seen[j] < 0:
+        return False
+    return r - max(mem.seen[j], mem.tur_first.get(t, r)) > k
+
+
+def read_dead(b, en, r):
+    """defense.stale "core" (Builder.read_comms): the core's kind-3 threat word names a tile where it saw my conveyor /
+    harvester gone (written last round, R-STORE-03); kept per tile with that round."""
+    if en[5] and en[6] == 3:
+        j = en[4] * b.W + en[3]
+        if 0 <= j < b.mem.N:
+            b.dead_news[j] = r - 1
+
+
+def core_dead_word(core, r):
+    """defense.stale "core" (CoreUnit.write_all, only on a round the threat fields are free): the next tile, in turn, of
+    those where my core's memory saw my conveyor or harvester disappear (mapmem.lost) and holds no building now; None
+    when there is none."""
+    mem = core.mem
+    key = (len(mem.lost), r // 10)          # the core's memory changes only at its sense (every 10 rounds)
+    if getattr(core, "dead_key", None) != key:
+        core.dead_key = key
+        core.dead_tiles = sorted(set(i for k, tm, i in mem.lost if tm == 1 and k in (K_CONV, K_HARV) and mem.bkind[i] == 0))
+    tiles = core.dead_tiles
+    if not tiles:
+        return None
+    k = getattr(core, "dead_k", 0)          # in turn over the free rounds (r % n would skip tiles: odd rounds are free)
+    core.dead_k = k + 1
+    i = tiles[k % len(tiles)]
+    return i % mem.W, i // mem.W
+
+
+def threats(b, ct=None):
     """Enemy turrets this builder should answer: sentinels/gunners within turret_r2 of my core, and any enemy turret
-    touching one of my conveyors, harvesters or my core."""
+    touching one of my conveyors, harvesters or my core. defense.stale (v118): an enemy spike's touch counts only the
+    buildings my memory has not outlived (_stale); a spike whose touches are all stale is left out (mark DL defense.stale
+    drop, once per spike and builder)."""
     mem = b.mem
     W = b.W
     dc = b.cfg["defense"]
     c = b.core_xy()
+    st = dc["stale"] and mem.seen is not None and ct is not None
+    r = ct.get_current_round() if st else 0
+    keep = st and dc["stale"] == "core_far"
+    if keep:
+        b.dead_tgts = set()
     out = []
     for t, (et, dr) in mem.eturrets.items():
         x = t % W
         y = t // W
         near = c is not None and (x - c[0]) ** 2 + (y - c[1]) ** 2 <= dc["turret_r2"]
         touch = False
+        old = None
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 nx = x + dx
@@ -51,9 +106,25 @@ def threats(b):
                 if 0 <= nx < W and 0 <= ny < b.H:
                     j = ny * W + nx
                     if mem.bteam[j] == 1 and mem.bkind[j] in (K_CONV, K_HARV, K_CORE):
+                        if st and et == EntityType.SPIKE and _stale(b, mem, t, j, r):
+                            old = j
+                            continue
                         touch = True
         if (near and et in (EntityType.SENTINEL, EntityType.GUNNER)) or touch:
             out.append((t, et))
+        elif old is not None:
+            if keep:
+                # "core_far": the spike stays a target (it still bars the ore of the dead building), but only an answer
+                # reached inside defend's circle is taken (defend: the far_walk pick for this target)
+                out.append((t, et))
+                b.dead_tgts.add(t)
+            lg = getattr(b, "stale_logged", None)
+            if lg is None:
+                lg = b.stale_logged = set()
+            if t not in lg:
+                lg.add(t)
+                dl(b.cfg, ct, "defense.stale", "dead" if keep else "drop", "t=%d,%d age=%d" % (x, y, r - mem.seen[old]),
+                   (old % W, old // W), b)
     return out
 
 
@@ -373,7 +444,7 @@ def defend(b, ct, r):
     if c is not None and b.dist_core(pos.y * b.W + pos.x) > dc["heal_radius"] + 6:
         _why(b, "far", None)
         return False
-    allth = threats(b)
+    allth = threats(b, ct)
     th = [(t, et) for (t, et) in allth if not covered(mem, t)]
     if not th:
         _why(b, "covered" if allth else "none", None, allth)
@@ -413,6 +484,8 @@ def defend(b, ct, r):
     dist_box = [None]
     best, anystand = _pick(b, pos, spots, keep, lr, dist_box) if spots else (None, False)
     fw = dc["far_walk"]
+    if dc["stale"] == "core_far" and t in getattr(b, "dead_tgts", ()):
+        fw = True           # defense.stale "core_far" (v118): a spike by dead buildings only is answered inside the circle
     if fw and spots and best is not None and _fw_on(fw, et, ct):
         # defense.far_walk (v116): a stand tile reached only by leaving the circle of the "far" gate above is never
         # reached (that gate ends the walk at the edge): pick again among the spots reachable inside the circle
