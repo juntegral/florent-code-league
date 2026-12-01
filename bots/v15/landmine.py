@@ -41,6 +41,7 @@ def _init(b):
             b.lm_n = seat_opts(b.cfg, e)[0]
             b.lm_from = int(e[2].get("from", 0)) if len(e) > 2 and isinstance(e[2], dict) else 0   # v76: seat start round
             b.lm_trig = tuple(e[2]["trig"]) if len(e) > 2 and isinstance(e[2], dict) and e[2].get("trig") else None  # v86
+            b.lm_relay = e[2].get("relay") if len(e) > 2 and isinstance(e[2], dict) else None  # v96: "sent"
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -78,6 +79,20 @@ def _trig(b, ct, r):
         if et == EntityType.SENTINEL and (x - c[0]) ** 2 + (y - c[1]) ** 2 <= r2:
             b.lm_trig_on = True
             dl(b.cfg, ct, "land.mines", "trig", "sentinel=%d,%d" % (x, y), None, b)
+            return True
+    return False
+
+
+def _relay(b, ct):
+    """v96 seat option "relay": "sent": True once this builder knows an enemy sentinel (anywhere). Stays on.
+    Mark: DL land.mines relay."""
+    if getattr(b, "lm_relay_on", False):
+        return True
+    W = b.W
+    for t, (et, _dr) in b.mem.eturrets.items():
+        if et == EntityType.SENTINEL:
+            b.lm_relay_on = True
+            dl(b.cfg, ct, "land.mines", "relay", "sentinel=%d,%d" % (t % W, t // W), None, b)
             return True
     return False
 
@@ -150,9 +165,13 @@ def step(b, ct, r):
     mem = b.mem
     W = b.W
     todo = []
+    once = getattr(b, "lm_relay", None) == "sent" and not _relay(b, ct)
+    done = getattr(b, "lm_done", ())
     for v in b.lm_seen + b.lm_list:
         if v in todo or b.lm_rest.get(v, -1) > r:
             continue
+        if once and v in done:
+            continue                    # v96: laid once already; again only after an enemy sentinel is known
         if mem.env[v] in (2, 3, 5) or (mem.bkind[v] == K_MINE and mem.bteam[v] == 1):
             continue
         if mem.bkind[v] != 0:
@@ -188,6 +207,7 @@ def step(b, ct, r):
             return False        # a bot or an unseen building stands on it: other work this turn (TRY rests it)
         b.did = True
         b.lm_first.pop(v, None)
+        b.lm_done = getattr(b, "lm_done", set()) | {v}     # v96 relay
         b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
         dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d k=%s ti=%d" % (P.x, P.y, kd or "m", ct.get_global_resources()), None, b)
         return True
