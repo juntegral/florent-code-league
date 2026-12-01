@@ -36,11 +36,9 @@ for arg in sys.argv[1:]:
                      spawns=[tuple(x) for x in s["spawns"]], src="v90 opt90 " + str(s.get("src")))
             c = tuple(int(t) for t in core.split(","))
             nx, ny = MIRROR[m]
-            other = (nx - c[0] - 1, ny - c[1] - 1) if m == "varanger" else (nx - c[0] - 1, ny - c[1] - 1)
+            other = (nx - c[0] - 1, ny - c[1] - 1)  # a 2x2 core: its top-left tile mirrors one tile over
             sc.setdefault(m, {})[c] = s
             notes.append("  %s core %s: opt90 climb %s -> %s" % (m, c, " / ".join(v["hist"]), v["key"]))
-            for oc in list(sc.get(m, {})):
-                pass
             sc[m][other] = mirror_seat(s, m)
             notes.append("  %s core %s: point mirror of the above" % (m, other))
         continue
