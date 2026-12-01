@@ -454,5 +454,7 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # no puppet the base loses to triggers it. Not taken: tjorn A (CUTT s1 W->L), fano B (CUTT s2 W->L), samso B (RUSHT
 # s10 / s11 W->L with no guard action; guard alone never fires there), dovre B (never fires).
 # Marks: DL guard.zone spike / mine / go / hold / line.
-MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
-                                                         "track.share": (100, 3)})
+# main 2026-12-01 19:4x: held. dovre A vs TF is 5-0 on the server since v70; the guard showed no gain on any faithful
+# puppet (0 kills, mines only), so a small new-loss risk on a won cell buys nothing proven.
+# MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+#                                                          "track.share": (100, 3)})
