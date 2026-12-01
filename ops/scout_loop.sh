@@ -11,6 +11,9 @@ mkdir -p "$S"
 LOG=${SCOUT_LOG:-$S/scout_loop.log}
 IDX=$S/scout_idx
 ALLMAPS=(senja oresund fano dovre hallands tjorn heimaey sognefjord aland andoya gotland varanger lofoten samso inari)  # 2026-11-29: whole rotation; 7 per ticket, rotating
+# 2026-12-01 (self-check: verify changed cells before stacking): ops/verify_maps.txt, if present and non-empty, replaces the rotation.
+[ -s ops/verify_maps.txt ] && read -r -a ALLMAPS < ops/verify_maps.txt
+NM=${#ALLMAPS[@]}
 EXP=docs/scout-expect-2026-11-26.md
 last_commit=0
 targets() {
@@ -56,9 +59,9 @@ while true; do
   if [ "$n" -eq 0 ]; then echo "$(date -u +%FT%T) no targets" >> "$LOG"; sleep 600; continue; fi
   i=$(cat "$IDX" 2>/dev/null || echo 0); i=$(( i % n ))
   IFS='|' read TID NAME <<< "${T[$i]}"
-  k=$(cat "$S/scout_mapk" 2>/dev/null || echo 0); MAPS=$(for j in 0 1 2 3 4 5 6; do echo -n "${ALLMAPS[$(( (k*7+j) % 15 ))]},"; done); MAPS=${MAPS%,}
+  k=$(cat "$S/scout_mapk" 2>/dev/null || echo 0); MAPS=$(for j in 0 1 2 3 4 5 6; do echo -n "${ALLMAPS[$(( (k*7+j) % NM ))]},"; done); MAPS=${MAPS%,}
   out=$(timeout 300 python3 -I ops/challenge.py dissect --team-id "$TID" --team "$NAME" --maps $MAPS --expect $EXP 2>&1)
-  echo "$out" | grep -q "sent " && echo $(( (k + 1) % 15 )) > "$S/scout_mapk"
+  echo "$out" | grep -q "sent " && echo $(( (k + 1) % NM )) > "$S/scout_mapk"
   echo "$(date -u +%FT%T) [$i/$n] $NAME :: $(echo "$out" | tr '\n' ' ' | cut -c1-220)" >> "$LOG"
   if echo "$out" | grep -q "sent "; then
     echo $(( i + 1 )) > "$IDX"; sleep 5
