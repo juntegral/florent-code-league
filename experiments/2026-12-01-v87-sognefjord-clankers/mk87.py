@@ -11,10 +11,17 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ARMS = {
     "S2": {"lam.starve": (2, ())},
     "S3": {"lam.starve": (3, ())},
+    "S4": {"lam.starve": (4, ())},
     "S2h": {"lam.starve": (2, ()), "lam.hold_all": ("throw_spike", "throw_spawn", "throw_lau", "raid", "raid_heal")},
     "S2r": {"lam.starve": (2, ()), "throw.raid": False},
     "R0": {"throw.raid": False},
 }
+# C3: starve + the throw.raid cap 10 -> 3 raiders (r40, r80, r120); the tuple is the v82 one with only the cap changed
+_TR = (40, 40, 3,
+       ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))),
+       ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))
+ARMS["C3"] = {"lam.starve": (2, ()), "throw.raid": _TR}
+ARMS["S3c"] = {"lam.starve": (3, ()), "throw.raid": _TR}
 
 
 def line(arm):

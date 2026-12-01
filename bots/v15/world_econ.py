@@ -418,6 +418,8 @@ def b_starved(b, ct, r):
         return False
     if b.cfg["debug"]["mark"] and r - getattr(b, "starve_mark", -999) >= 50:
         b.starve_mark = r
+        # v87: also the decision-log line + indicator dot (the dot is the server channel; stdout is local only)
+        dl(b.cfg, ct, "econ.lambda", "starve", "hv=%d ti=%d" % (b.starve_n, ct.get_global_resources()), None, b)
         print("starve-build b%s r%d hv=%d ti=%d" % (getattr(b, "num", None), r, b.starve_n, ct.get_global_resources()))
     return True
 

@@ -245,6 +245,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "tier"): (223, 80, 77),
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
+    ("econ.lambda", "starve"): (223, 200, 77),   # v87: lam.starve fired (a harvester / chain build kept no R*)
     ("raid.ferry", "build"): (224, 40, 77),
     ("raid.ferry", "throw"): (224, 80, 77),
     ("raid.ferry", "landed"): (224, 120, 77),
