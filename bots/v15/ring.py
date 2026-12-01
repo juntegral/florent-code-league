@@ -14,7 +14,9 @@ after a scripted order ends) builds the seat's listed tiles: (x, y) or (x, y, "s
 nearest of the first HEAD tiles that have no building goes first; it builds from any tile within Chebyshev 1 (not its
 own), else walks to a neighbour of the tile. Each build leaves the stock at least `keep` (seat option, default 0).
 A tile not done within TRY rounds rests REST rounds. Seat option "gate": r2 (v94 sognefjord): wait until an enemy builder
-is seen within r2 of my core. Marks: DL land.ring spike / mine / rest / gate.
+is seen within r2 of my core. v101 (hallands B, docs/build-v101-hallands-b-ring-2026-12-01.md): "gate_by": only a
+sighting up to that round opens the gate (later: the ring stays off); "from": the first round the ring builder acts.
+Marks: DL land.ring spike / mine / rest / gate.
 Setting: land.ring = (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...) or False."""
 from fcode import EntityType, Position
 
@@ -42,6 +44,8 @@ def _init(b):
         b.rg_n = int(o.get("n", 0))
         b.rg_keep = int(o.get("keep", 0))
         b.rg_gate = o.get("gate")       # None, or r2: wait until an enemy builder is seen within r2 of my core
+        b.rg_gate_by = o.get("gate_by")  # v101: None, or the last round a gate sighting counts (no sighting: never on)
+        b.rg_from = int(o.get("from", 0))  # v101: the first round the ring builder may act
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -80,8 +84,14 @@ def step(b, ct, r):
             return False
     if not b.rg_list or b.num != b.rg_n:
         return False
-    if getattr(b, "rg_gate", None) is not None and not getattr(b, "rg_on", False) and not _gate(b, ct, r):
+    if r < getattr(b, "rg_from", 0):
         return False
+    if getattr(b, "rg_gate", None) is not None and not getattr(b, "rg_on", False):
+        gb = getattr(b, "rg_gate_by", None)
+        if gb is not None and r > gb:
+            return False            # v101: no enemy builder came close by the seat's "gate_by" round: the ring stays off
+        if not _gate(b, ct, r):
+            return False
     mem = b.mem
     W, H = b.W, mem.H
     todo = []

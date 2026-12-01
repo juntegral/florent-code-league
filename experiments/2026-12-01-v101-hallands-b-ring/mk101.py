@@ -1,0 +1,54 @@
+"""v101 arms: hallands seat B land.ring gated (docs/build-v101-hallands-b-ring-2026-12-01.md). A copy of an upload folder
+(BASE = mkup.py of bots/v15) with one MAPCFG line appended to its mapcfg.py (as v94 mk94.py). Only seat B's core (28,28)
+is listed, so seat A and every other map play the base.
+  python3 -I mk101.py BASEDIR OUTROOT ARM ...     (OUTROOT/ARM is (re)made)
+  python3 -I mk101.py --print ARM
+Arms:
+  R    = v94 ring as it was (r2 on, builder 0): spikes (27,27) (30,27) (27,30), mine (24,25)
+  ARMS[...] below: gates / late / cheaper variants."""
+import os
+import shutil
+import sys
+
+CORE_B = (28, 28)
+FULL = ((27, 27), (30, 27), (27, 30), (24, 25, "m"))
+R_END = 1000
+
+NOC = ((30, 27), (27, 30), (24, 25, "m"))      # without (27,27): the base's north-entrance line runs (26,27)-(27,27)-(28,27)
+ARMS = {
+    "R": (FULL, {}),
+    "G50": (FULL, {"gate": 50}),                 # v94 gate: an enemy builder seen by the ring builder within r2 50 of my core
+    "N": (NOC, {}),
+    "G50N": (NOC, {"gate": 50}),
+}
+
+
+def arm_cfg(arm):
+    tiles, opt = ARMS[arm]
+    e = (CORE_B, tiles, dict(opt)) if opt else (CORE_B, tiles)
+    return {"hallands": {"land.ring": (R_END, e)}}
+
+
+def text(arm):
+    s = "\n# v101 arm %s (experiments/2026-12-01-v101-hallands-b-ring/mk101.py)\n" % arm
+    for m, o in arm_cfg(arm).items():
+        s += "MAPCFG[%r] = dict(MAPCFG.get(%r, {}), **%r)\n" % (m, m, o)
+    return s
+
+
+def main():
+    if sys.argv[1] == "--print":
+        print(text(sys.argv[2]))
+        return
+    base, out = sys.argv[1], sys.argv[2]
+    for arm in sys.argv[3:]:
+        d = os.path.join(out, arm)
+        if os.path.exists(d):
+            shutil.rmtree(d)
+        shutil.copytree(base, d)
+        open(os.path.join(d, "mapcfg.py"), "a").write(text(arm))
+        print(arm, arm_cfg(arm))
+
+
+if __name__ == "__main__":
+    main()
