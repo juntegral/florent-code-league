@@ -444,7 +444,8 @@ MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.stale": 
 MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lofoten", "race.adopt": True,
                                                                "race.sched_hold": 100})
 MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
-MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
+# main 2026-12-01 23:2x: off with the v115 aland B order (race_sched_v115.py).
+# MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
 
 # v117 (docs/build-v117-zone-guard-rollout-2026-12-01.md, experiments/2026-12-01-v117-zone-guard-rollout/): the line-safe
 # distance-edge guard (guard.zone ninth element safe = 1) + track.share (100, 3), dovre seat A only (core (2,2)).
@@ -548,3 +549,15 @@ MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"race.alt": "v123
 # HB5 raiders start when the core drops the order, r26-r101, not r15). Marks: "race hallands core r0 src=v125
 # 9b7bcbfe_g1 Fable seat B x to r100 (Fx100)", "race-alt v125 hallands core r0".
 MAPCFG['hallands@28,28'] = dict(MAPCFG.get('hallands@28,28', {}), **{'race.alt': 'v125', 'race.sched_hold': 100})
+
+# v124 arm DA1 (docs/build-v124-clankers-crossing-mines-2026-12-01.md, experiments/2026-12-01-v124-clankers-crossing/):
+# dovre seat A only (core (2,2)) - the v120 pattern on the other seat. Server v70-v88 vs Clankers 1-16: its r0 / r3
+# builder crosses the column-17 corridor (17,5..8) at r45-50, then (14,5) r51-55 and (13,5) r52-56 (13 of 17 games),
+# reaches my core r58-75 and builds 6-10 spikes round it (first r68-72); my Ti collected 390 at r100 and r300 (10/17).
+# Clankers never attacks a mine (v120). choke.mines lays one mine on (13,5) by builder 3 from r40, only from within
+# Manhattan 6 of it (builder 3 stands at (9,5) r44-48 in server and local games) and not after r52 (laid r48 locally).
+# TF's walkers step on (13,5) at r86 / r97 (all 22 decoded TF games v70+), after the mine: they attack it (mine-aware
+# TF puppet: no loss). Marks: the mine at (13,5) in the replay; a kill = an enemy builder dying on (13,5). Exit: a tile
+# not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
+MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, ((2, 2), ((13, 5),),
+                                                                            {"n": 3, "from": 40, "near": 6}))})
