@@ -4,6 +4,8 @@
 Arms (docs/build-v112-track-share-2026-12-01.md):
   A1  track.share (r2, 3) alone on every walkable / throw map (r2 = the land.intercept r2: aland 64, the others 50)
   A2  A1 + land.intercept (r2, 10, 3, 6) on every walkable / throw map, both seats (as v104 arm I)
+  A1s / A2s / A4s  the same with track.share (r2, 3, "still"): land.intercept answers a board intruder only while it stands
+      on one tile (foetrack.still), not any intruder seen two rounds in a row (foetrack.lingered)
 The sealed maps (inari, oresund, varanger) are not touched. Both switches are per map (both seats); the seat a game is
 played on is the cell. --write uses the seat key (map@x,y) so only that seat changes."""
 import os
@@ -24,10 +26,10 @@ def arm(name):
     out = {}
     for m in MAPS:
         r2 = R2.get(m, 50)
-        o = {"track.share": (r2, 3)}
-        if name in ("A2", "A4"):
+        o = {"track.share": (r2, 3, "still") if name.endswith("s") else (r2, 3)}
+        if name.rstrip("s") in ("A2", "A4"):
             o["land.intercept"] = (r2, 10, 3, 6)
-        if name == "A4":
+        if name.rstrip("s") == "A4":
             o["guard.zone"] = ZONE
         out[m] = o
     return out

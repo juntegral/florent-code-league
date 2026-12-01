@@ -162,6 +162,22 @@ def lingered(e):
     return c[2] - a[2] <= 3 and _cheb((a[0], a[1]), (c[0], c[1])) <= 1
 
 
+def still(e):
+    """Its last two sightings are the same tile, 1-3 rounds apart: it stands (builds / mends), not walks. v112: a builder
+    walks one tile a round, so lingered() holds for any intruder seen two rounds in a row; a rusher walking past my core
+    (RUSHT, aland A seed 1: go 34) drew my builders out (docs/build-v112-track-share-2026-12-01.md)."""
+    h = e["h"]
+    if len(h) < 2:
+        return False
+    a, c = h[-2], h[-1]
+    return 1 <= c[2] - a[2] <= 3 and (a[0], a[1]) == (c[0], c[1])
+
+
+def held(b, e):
+    """The board's test for land.intercept: still() with a third setting element "still", else lingered()."""
+    return still(e) if len(b.trk_cfg) > 2 and b.trk_cfg[2] == "still" else lingered(e)
+
+
 def _dist(b, src, r):
     """Walking distances from tile src within Chebyshev BOX (cached per round). Walls, the pit and buildings other than
     conveyors / splitters stop a walk; unknown tiles are open."""

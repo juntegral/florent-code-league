@@ -2054,7 +2054,9 @@ _p("throw.siege", False, SWITCH)
 # =====================================================================================================================
 _g("foetrack")
 
-# track.share — P1 (False = off, the base): (r2, stale). The core writes the enemy builder it sees within r2 of my core on
+# track.share — P1 (False = off, the base): (r2, stale[, "still"]). With "still" (v112) land.intercept answers a board
+#   intruder only while it stands on one tile (two sightings on the same tile: building / mending), not one walking past
+#   (a rusher drew my builders out: aland A RUSHT, docs/build-v112-track-share-2026-12-01.md). The core writes the enemy builder it sees within r2 of my core on
 #   my side of the map (the nearest to my core) into the S_ENEMY threat tile as kind 2 when it writes no other threat (on
 #   odd rounds over a turret); builders put it on a board with their own sightings (dropped after `stale` rounds unseen)
 #   and land.intercept answers a lingering intruder of the board that the builder does not see itself. foetrack.cands
