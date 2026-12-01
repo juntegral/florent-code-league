@@ -1913,3 +1913,9 @@
 - SPIKER(Clankers 꼴)·SENTRY(TF 꼴)·FASTECO(Merch 꼴), V75를 감싸 자기 유닛만 다르게. V75 자체는 그대로(해시 308c4f5be8e284c8).
 - 충실도 6칸 중 2칸: SPIKER hallands B(3/3 재현), SENTRY samso A(승자 3/3). 나머지는 "그 꼴 상대로 해 없음" 확인용으로만. 경제가 V75라 상위 팀 Ti(15–18k)를 못 냄.
 - 판정 도구 `tools/gate.py`(변화×상대 표, 최악 칸 비교). 예: hallands B v88 — RUSHT 4/6→6/6, 최악(SPIKER 0/6)은 같음 → 나빠지지 않음. hallands B의 남은 구멍은 Clankers 꼴 굶기.
+
+## 2026-12-01 10:2x UTC — v72 올림(inari·varanger TF 최신 순서 + 두 스위치 끔)
+- 무엇: inari·varanger 두 자리에 TF의 v70 무렵 새 순서(A 자리 순서 + B 자리 점대칭), 검증으로 끈 두 스위치(samso v86, sognefjord starve), oresund 끝 표시만.
+- 근거: 서버 v70·v71 TF 상대 보유 Ti로 짐 — inari 우리 73,236 대 TF 73,240, varanger 231 대 236. TF 일꾼 4가 끝까지 살아 r983–992에 죽은 컨베이어 11개를 치우고 r997·r999에 일꾼 2개. 로컬에서 두 자리 모두 TF와 정확히 같은 값. oresund는 어느 팀도 25,340/8/214를 넘지 못함(240개 변화 0번) → 바꾸지 않음. 옛 TF·Clankers·Coreflood 인형 48/48, 다른 지도 같음, 예외 0. 메인 점검 inari·varanger·sognefjord 두 자리 RUSHT 6승(us).
+- 발견: `extract_sched.py`가 상대의 철거(destroy)를 빠뜨림(inari 11개 중 6개) — 다른 지도의 추출 순서에도 영향 가능 → 감사 필요.
+- 예측(K5): inari·varanger 대 TF 0.45, oresund 대 TF 0.48·다른 팀 0.95.
