@@ -66,7 +66,30 @@ python3 -I $E/run103.py $S/r3 $E/jobs_hb5.txt $S/r3/res_hb.jsonl --par 3 [--max 
 4. sognefjord: 남은 씨앗(`jobs_sog2.txt`의 씨앗 3–9)과 tf_sognefjord_B. `run103.py $S $E/jobs_sog2.txt $S/res_sog.jsonl --par 3`(이어 돌림).
 5. 과제 2(가시 치우기)는 sognefjord에서 v99F가 맡음. 다른 지도 radius는 v99에서 hallands B 전역 8이 RUSHT·거울을 졌으므로(W→L 2) 지도별로만 — 미시험.
 
-### 4. sognefjord v99F 줄 판정 — TF 자리 B 인형 점검 (2026-12-01 15:49 UTC, 이 커밋의 bots/v15 main_v75 해시 b4f7665186914fb8)
+## 4. 이어 하기(2026-12-01 15:xx UTC, 짓기 에이전트) — 받아들인 칸
+
+기준 = 지금 `bots/v15`(서버 v78: v75 + inari·varanger TF B 순서 + hallands B 조건부 직교 고리 `land.ring`). 스크래치 폴더 이름은 그대로 `v75`(mkup의 `v75` 입구 + MAPCFG = v78). 거울 상대도 이것. 결과 `res_hb5.jsonl`(`jobs_hb5.txt`). 습격자가 이기는 판은 바탕 짝을 돌리지 않았다(이기면 새 패가 될 수 없음); 바탕은 인형·SPIKER·SENTRY에서만 돌림.
+
+### 4.1 hallands B HB5 — 받아들임(MAPCFG에 넣음)
+
+| 칸 (씨앗) | 바탕 v78 | HB5 |
+|---|---|---|
+| 충실 인형 clk69_hallands_B (1–12) | 0/1 (Ti 370 / 4,080) | **12/12** (r683–688 코어, 판이 씨앗마다 거의 같음 — 독립 표본 아님) |
+| RUSHT B (1–12) | (v101: 12/12) | 12/12 |
+| CUTT B (1–12) | (v101: 12/12) | 12/12 |
+| 거울 B (1–12) | (v101: 12/12) | 12/12 |
+| SPIKER B (1–3, 7–12) | 1/3 | **9/9** (L→W 2) |
+| SENTRY B (1–3, 7–12) | 3/3 | 9/9 |
+| 인형 clm71b·tf67 (1) | 0/1·0/1 | **W·W** |
+| 인형 pan69·tf70·tf_hallands_B (1) | W·W·W | W·W·W |
+| 인형 clk62_hallands_B (1) | L | L (그대로) |
+| 자리 A RUSHT·거울, fano A RUSHT, andoya B CUTT (1) | – | 바탕과 판까지 같음(턴·Ti·지뢰 수 같음) |
+
+- 시험 상대(RUSHT·CUTT·거울) 새 패 0, 인형 새 패 0, 예외 0, 시간 초과 0(부하 평균 13–16, 다른 에이전트와 같은 기계). 켜짐: 모든 HB5 판에서 `DL throw.raid walk` r9, `throw.siege spike` 첫 r55–59.
+- 넣은 줄: `bots/v15/mapcfg.py` 끝 "v103 arm HB5". `upload_lint` 0, `params_lint` 위반 0. **올리지 않음**(메인이 mkup·안전 점검 뒤 올림).
+- K5: hallands B 대 Clankers 0-18 → p(서버 6판 안에 우리 승 ≥ 1) = 0.35(충실 인형 0→12, clm71b 인형도 뒤집힘; 단 인형 판은 씨앗마다 같은 판이라 사실상 1–2개 표본).
+
+## 5. sognefjord v99F 줄 판정 — TF 자리 B 인형 점검 (2026-12-01 15:49 UTC)
 
 **판정: v99F 줄(`mines.react (8,10,3,1)` + `unspike.radius 8`)을 sognefjord 자리 A에만 켠다.** 자리 B는 S(포위만, 서버 v78과 같음). 자리 옵션이 없어서 새로 지었다: `MAPCFG["<지도>@<코어 x>,<코어 y>"]` = 그 자리의 키만, 그 지도의 설정 위에 얹음(`bots/v15/mapid.py` `make_map_player`; 코어는 제 위치, 다른 유닛은 머리 워드의 코어 위치로 같은 자리를 고름). 줄: `MAPCFG["sognefjord@2,11"]`. 올리지 않음.
 
@@ -97,7 +120,7 @@ S = 지금 `bots/v15`(서버 v78, 해시 4b9a89273b98e0b4), C = S + v99F 줄(두
 
 | 자리 | S | C | 뒤집힘 |
 |---|---|---|---|
-| A | 2/6 (W s1, s4) | 3/6 (W s2, s4, s5) | L→W 2 (s2, s5), W→L 1 (s1); 씨앗 7–9는 5절 |
+| A | 2/6 (W s1, s4) | 3/6 (W s2, s4, s5) | L→W 2 (s2, s5), W→L 1 (s1); 씨앗 7–9는 아래 5 |
 | B | 4/6 (L s1, s4) | **6/6** | L→W 2, W→L 0 |
 
 4. **판정의 이유.** C의 새 패는 자리 B 대 TF 인형 3판, 자리 A 거울 1판(같은 자리 거울에서 2판을 뒤집어 합은 +1). 맡은 일의 규칙("자리 B 대 TF에서만 지면 자리 A만")을 따랐다. 자리 B에서 C를 빼면 거울 B +2판도 버린다; 인형이 불충실하므로 자리 B를 끄는 근거는 약하다(서버 sognefjord B 대 TF는 v61–v71 모두 패라 그 칸에서 잃을 것도 적음). 다음 서버 판에서 자리 B를 다시 볼 것.

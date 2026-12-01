@@ -310,7 +310,7 @@ MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
 # Faithful Clankers puppet clk62a sognefjord A: V75 0/12 -> 9/9 (fresh seeds 7-12: 6/6); mirror A L->W; RUSHT / CUTT /
 # SPIKER both seats the same games. Not global: hallands B lost to RUSHT and the mirror (W->L 2). Tested without the v95
 # mines.raid line above (built before it was merged), nor with the v98 G2 line below.
-# 2026-12-01 v103 TF seat-B puppet check (docs/build-v103-siege-rollout-2026-12-01.md 4): seat A only (core (2,11)), via
+# 2026-12-01 v103 TF seat-B puppet check (docs/build-v103-siege-rollout-2026-12-01.md 5): seat A only (core (2,11)), via
 # the seat set "<map>@<core x>,<core y>" (mapid.py, laid on the map's set). Paired with the siege-only set, seeds 1-6:
 # tf_sognefjord_B (seat B) 6/6 -> 3/6 (in the 3 losses siege spikes 8-12 -> 1; inferred: the stock went to react mines /
 # far unspikes); seat B mirror 4/6 -> 6/6. Seat A: mirror seeds 1-9 4/9 -> 5/9 (L->W 3, W->L 2), TF / Clankers puppets all W both,
@@ -332,3 +332,12 @@ MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4)
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
     "land.ring": (1000, ((28, 28), ((27, 27), (30, 27), (27, 30), (24, 25, "m")),
                          {"orth": True, "gate_tur": (3, 4), "gate_by": 150}))})
+
+# v103 arm HB5 (experiments/2026-12-01-v103-siege-rollout/mk103.py, docs/build-v103-siege-rollout-2026-12-01.md):
+# hallands seat B only (core (28,28)) - walking siege raiders (throwraid.py L None: no launcher, straight to the enemy
+# core's Chebyshev-3 ring, then throw.siege), first r8, every 30, at most 4, spawned only when the stock leaves 150 above a
+# builder (keep; without it HB lost the mirror: two raiders died at the core with no stock for a spike). On top of the v101
+# gated ring (server v78). Local us-W/L, seeds 1-12: faithful clk69_hallands_B 0/1 -> 12/12 (puppet games are near
+# identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
+# / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
+MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
