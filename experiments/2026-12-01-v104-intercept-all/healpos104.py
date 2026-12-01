@@ -2,7 +2,7 @@
 with heals from heal104.py's output). Per builder_heal of an enemy builder on a tile that holds an enemy building in our
 half: the healer's r^2 to our core's top-left tile (the tile icpt.py measures from, b.core_xy()), and the stands (same
 healer, same tile, heals no more than 4 rounds apart) with their length in rounds.
-  python3 -I healpos104.py HEAL.jsonl [--par N]"""
+  python3 -I healpos104.py HEAL.jsonl [--par N] [--cell MAP:SEAT]"""
 import json
 import os
 import sys
@@ -84,6 +84,9 @@ def one(d):
 def main():
     rows = [json.loads(x) for x in open(sys.argv[1])]
     rows = [d for d in rows if d["steps"] and not d["us_w"]]
+    if "--cell" in sys.argv:                      # one map and seat, e.g. --cell sognefjord:B
+        m, st = sys.argv[sys.argv.index("--cell") + 1].split(":")
+        rows = [d for d in rows if d["map"] == m and d["seat"] == st]
     par = int(sys.argv[sys.argv.index("--par") + 1]) if "--par" in sys.argv else 2
     allr2, lens, sr2 = [], [], []
     with ProcessPoolExecutor(par) as ex:
