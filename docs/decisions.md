@@ -2167,3 +2167,11 @@
 - 메인 점검: dovre A RUSHT·CUTT 승, dovre B RUSHT 승, 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): dovre A 대 Clankers 6판 중 1승 이상 0.25; 대 TF 새 패 0.1.
 - 서버 첫 신호(23:4x): v93 tjorn A 대 TF 승(2bda05fc g5, race.tree 끈 뒤 첫 판), v93 sognefjord A 대 TF 승(a602e411 g6, 착지 지뢰). 각 1판뿐.
+
+## 2026-12-01 23:5x UTC — 서버 v96 올림(hallands B v125 Fable B 경제 순서)
+- 서버 hallands B v78 뒤 1–33. 우리 B 자리는 하베스터 r16·r16·r34, r60 연결 약 1, r200 Ti 약 245. 상위 팀 135판 중 가장 빠른 B 자리 순서: TF 05e236fe g1(r60 5, r100 8), Cookie, Fable 9b7bcbfe g1(r60 4, r100 6).
+- 고른 갈래 Fx100: Fable 순서에서 발사대 습격자(일꾼 0) 빼고 일꾼 1–3을 r100까지, cap=hold=100, reroute, 그 뒤 race-adopt. TF 순서(Tx100)는 거울 s6 새 패, Cookie는 RUSHT/CUTT 새 패로 거부.
+- 로컬(씨앗 1–12): 서버를 재현하는 fab87 0/12→12/12(r200 Ti 130→1,285), tf88 0/12→12/12, clankers_hallands_B 0/12→12/12, 거울 4/12→7/12, RUSHT·CUTT 그대로, SPIKER·SENTRY 0/12 그대로(이 둘엔 r100까지 연결 5줄이 다 끊김 — 가시 습격 위험). L→W 39, W→L 0, 410판 예외·시간 초과 0.
+- 위험: HB5 걷는 포위 습격자가 r15가 아니라 순서가 끝난 뒤(r26–r101)에 나옴; 일꾼 셋이 r100까지 순서에 묶임; 복사한 순서는 답해질 수 있음(v94 aland B).
+- 메인 점검: hallands 네 판(두 자리 RUSHT·CUTT) 승, fano B 승, tjorn A RUSHT 패(바탕도 늘 짐), 우리 쪽 예외·시간 초과 0, lint 0.
+- 예측(K5): hallands B 대 상위 팀 6판 중 1승 이상 0.4.
