@@ -81,9 +81,9 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
-    ("land", ("mines", "watch", "n", "keep", "first", "intercept")),
+    ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
     ("antilau", ("tiles", "keep", "mode")),
-    ("throw", ("raid", "keep")),
+    ("throw", ("raid", "keep", "siege")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -266,12 +266,19 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("rewatch", "reopen"): (227, 40, 77),
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
+    ("choke.mines", "gate"): (228, 120, 77),
     ("land.mines", "mine"): (229, 40, 77),
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
     ("land.mines", "trig"): (229, 160, 77),
+    ("land.mines", "post"): (229, 220, 77),
+    ("land.mines", "relay"): (229, 200, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.ring", "spike"): (239, 40, 77),
+    ("land.ring", "mine"): (239, 80, 77),
+    ("land.ring", "rest"): (239, 120, 77),
+    ("land.ring", "gate"): (239, 160, 77),
     ("antilau.sentinel", "seen"): (233, 40, 77),
     ("antilau.sentinel", "build"): (233, 80, 77),
     ("antilau.sentinel", "rest"): (233, 120, 77),
@@ -280,6 +287,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
     ("throw.raid", "spike"): (230, 160, 77),
+    ("throw.siege", "spike"): (236, 40, 120),
+    ("throw.siege", "barrier"): (236, 80, 120),
+    ("throw.siege", "wait"): (236, 120, 120),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1863,6 +1873,9 @@ _g("land")
 #   land.first), seat B mines its corridors with builder 1 (docs/build-v72-blackout-2026-11-30.md).
 #   v76: the seat options may also carry "from": that seat's land builder starts at this round (default 0); used where
 #   the mines must wait until my first harvesters stand (docs/build-v76-hallands-samso-2026-11-30.md).
+#   v96: the seat options may also carry "relay": "sent": each listed tile is mined once; a tile whose mine went off is
+#   laid again only after this builder has known an enemy sentinel (TF's signature on fano; Clankers / RUSHT build none).
+#   Mark: DL land.mines relay. (docs/build-v96-fano-2-2026-12-01.md)
 #   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
 #   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
 #   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP
@@ -1894,6 +1907,17 @@ _p("land.first", False, SWITCH)
 #   출처: experiments/2026-12-01-v91-claim/intr91.py, docs/build-v91-claim-intercept-2026-12-01.md. 가설(출처: 사용자
 #   2026-12-01). 상태: switch (False; per-map overrides only).
 _p("land.intercept", False, SWITCH)
+# land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
+#   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
+#   the builder numbered n (default 0; not the raider, not in the squad, not on an economy map) builds each tile that
+#   has no building, again after it is gone, while the stock after it keeps `keep` (default 0); the nearest of the
+#   first four such tiles goes first; a tile not done within 20 rounds rests 40 (ring.py). Marks: DL land.ring.
+#   왜: Pantheon's builder stands by my core from r8-13 and spikes its entrance band (Chebyshev 2) from r9-14 (server:
+#   we 8-165 on the six open maps, 120 core kills); "we eat rocks" spikes its core's four diagonal corners at r2-6 and
+#   beats Pantheon fano 16/18, hallands 7/8: the corner spikes' reach covers the whole entrance band (R-SPK-01).
+#   출처: docs/pantheon-center-2026-12-01.md (R1-R7), docs/build-v94-ring-intercept-2026-12-01.md.
+#   상태: switch (False; per-map overrides only).
+_p("land.ring", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
@@ -1943,6 +1967,19 @@ _g("throw")
 _p("throw.raid", False, SWITCH)
 # throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
 _p("throw.keep", 40, UNDECIDED)
+# throw.siege — v98 (False = off, the base): False or (dmax, bar, hvd): a landed throw.raid raider works the enemy core's
+#   ring instead of any line it sees. Spike spots are free tiles at Chebyshev 2..dmax of the enemy core block, scored
+#   2 x enemy conveyors / splitters / harvesters touching it + the enemy core entrances (the 8 tiles orthogonally touching
+#   the core block) touching it that no spike of mine covers yet; enemy harvesters within Chebyshev hvd of the core count
+#   at any distance <= dmax + 1. With nothing to spike and bar True, it puts a barrier on a free entrance tile or a free
+#   Ti ore tile within Chebyshev 3 of the enemy core (a tile a line or a harvester needs); bar 2 puts the barrier on a
+#   free core-side Ti ore tile (Chebyshev <= 3) before any spike. Then it waits on the Chebyshev 3 ring. Marks: DL throw.siege spike / barrier / wait.
+#   왜: O(1) beat Clankers on sognefjord (48a73b2b g1, core kill r553) by two builders thrown at r17/r19 that stayed
+#   at Clankers' core all game: spike (28,12) r27 killed the two core-side harvesters, 4 spikes at Chebyshev 2 covering
+#   all 8 entrances ((30,12)(32,9)(35,11)(33,14)), barriers on 3 entrances and the 2 core-side ore tiles; Clankers'
+#   collected Ti stopped at 440 from r100. Our raiders (same landing (19,13)) spiked mid-map lines: 0-2 spikes near
+#   Clankers' core, Clankers 16-19k. 출처: docs/build-v98-others-defence-2026-12-01.md. 상태: switch (False; MAPCFG only).
+_p("throw.siege", False, SWITCH)
 
 
 # =====================================================================================================================

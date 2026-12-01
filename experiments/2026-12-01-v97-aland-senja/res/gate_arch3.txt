@@ -1,0 +1,20 @@
+base v spiker aland A s1: W titanium_collected r1000 Ti 8320/1550 
+var v spiker aland A s1: W titanium_collected r1000 Ti 9840/4070 
+base v sentry aland A s1: W core_destroyed r534 Ti 3170/2790 
+var v sentry aland A s1: W core_destroyed r511 Ti 4750/1010 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    spiker                        sentry                        
+base      1/1  8320/ 1550 +0-0          1/1  3170/ 2790 +1-0          
+var       1/1  9840/ 4070 +0-0          1/1  4750/ 1010 +1-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+spiker     pairs=1 L->W 0  W->L 0
+sentry     pairs=1 L->W 0  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = sentry 1.00 (1/1), Ti margin +380
+var        worst = sentry 1.00 (1/1), Ti margin +3740
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 4

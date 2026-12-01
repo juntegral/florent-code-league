@@ -4,8 +4,15 @@ The tiles come from the map's override set (mapcfg.MAPCFG, engine coordinates, b
 choke.n, not the raider, not in the squad, not on an economy map) lays them until r_end: it keeps the tiles listed for my
 core's position (the map's set lists each seat), walks to an orthogonal neighbour of the nearest one still without a building of mine and
 lays a mine there while the stock after the mine still pays a harvester (dec_claim.mine_gate's rule). A tile it cannot
-reach or build on within TRY rounds of its first try is skipped. Marks: dl choke.mines mine / skip."""
-from fcode import Position
+reach or build on within TRY rounds of its first try is skipped. Marks: dl choke.mines mine / skip.
+v96 gate: a seat entry may carry a third element {"gate": (r_by, r2)}; its tiles written (x, y, "S") (a spike) or
+(x, y, "M") (a mine) are kept out of the list until this builder has seen an enemy builder within r2 of a tile of my core
+(2x2 from core_xy) by round r_by (then they stay in; never seen by r_by: never laid). Mark: dl choke.mines gate.
+The same dict may carry "n": that seat's choke builder (else choke.n) and "nosent": True (the gated tiles not yet laid are
+dropped for good once this builder knows an enemy sentinel: TF builds one by my core at r9 on fano A, Pantheon /
+Clankers none by r60). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
+v64 TF tiles (9,3) (9,4) (10,4) on fano A stand beside the way east to the Ti ore (11,5); off in fano MAPCFG)."""
+from fcode import EntityType, Position
 
 from mapmem import K_MINE, K_TUR
 from run_dlog import dl
@@ -21,32 +28,87 @@ def _init(b):
     if c is None:
         return None
     W, H = b.W, b.mem.H
-    for core, tiles in b.ch_cfg[1:]:
+    for e in b.ch_cfg[1:]:
+        core, tiles = e[0], e[1]
         if tuple(core) == tuple(c):
+            if len(e) > 2 and isinstance(e[2], dict) and e[2].get("gate"):
+                b.ch_gate = tuple(e[2]["gate"])           # v96
+                b.ch_nosent = bool(e[2].get("nosent"))    # v96: no gated tile once an enemy sentinel is known
+            if len(e) > 2 and isinstance(e[2], dict) and "n" in e[2]:
+                b.ch_n = int(e[2]["n"])                   # v96: this seat's choke builder (else choke.n)
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
                 if 0 <= x < W and 0 <= y < H:
                     out.append(y * W + x)
-                    if len(t) > 2 and t[2] == "s":     # v93: (x, y, "s") = a spike there instead of a mine
+                    if len(t) > 2 and t[2] in ("s", "S"):     # v93: (x, y, "s") = a spike there instead of a mine
                         b.ch_spike = getattr(b, "ch_spike", set()) | {y * W + x}
+                    if len(t) > 2 and t[2] in ("S", "M"):     # v96: gated tile
+                        b.ch_gated = getattr(b, "ch_gated", set()) | {y * W + x}
+                    if len(t) > 2 and t[2] == "T":            # v96: a mine laid only once an enemy sentinel is known
+                        b.ch_tf = getattr(b, "ch_tf", set()) | {y * W + x}
             return out
     return []
+
+
+def _gate(b, ct, r):
+    """v96: True once an enemy builder was seen within r2 of my core's 2x2 by round r_by (checked on this builder's turns)."""
+    if getattr(b, "ch_gate_on", False):
+        return True
+    r_by, r2 = b.ch_gate
+    if r > r_by:
+        return False
+    c = b.core_xy()
+    if c is None:
+        return False
+    core = [(c[0] + i, c[1] + k) for i in (0, 1) for k in (0, 1)]
+    try:
+        me = ct.get_team()
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) == me or ct.get_entity_type(u) != EntityType.BUILDER_BOT:
+                continue
+            q = ct.get_position(u)
+            if min((q.x - x) ** 2 + (q.y - y) ** 2 for x, y in core) <= r2:
+                b.ch_gate_on = True
+                b.stats["choke_gate"] = 1
+                dl(b.cfg, ct, "choke.mines", "gate", "foe=%d,%d" % (q.x, q.y), None, b)
+                return True
+    except Exception:
+        return False
+    return False
 
 
 def step(b, ct, r):
     """The choke builder's turn: True when the turn is used (a mine laid, a step taken or a wait beside the tile)."""
     cfg = b.ch_cfg
-    if r > cfg[0] or b.num != b.cfg["choke"]["n"]:
+    if r > cfg[0]:
         return False
     if b.ch_todo is None:
         b.ch_todo = _init(b)
         if b.ch_todo is None:
             return False
+    if b.num != getattr(b, "ch_n", b.cfg["choke"]["n"]):
+        return False
     mem = b.mem
     W = b.W
     todo = [v for v in b.ch_todo if mem.bkind[v] == 0 and mem.env[v] != 2]
     b.ch_todo = todo
+    gated = getattr(b, "ch_gated", None)
+    if gated and getattr(b, "ch_nosent", False) and any(et == EntityType.SENTINEL for et, _d in mem.eturrets.values()):
+        b.ch_gated = None                               # v96 "nosent": TF's signature; the gated tiles are dropped for good
+        b.ch_todo = [v for v in b.ch_todo if v not in gated]
+        todo = [v for v in todo if v not in gated]
+        dl(b.cfg, ct, "choke.mines", "gate", "off=sentinel", None, b)
+        gated = None
+    tf = getattr(b, "ch_tf", None)
+    if tf:
+        if any(et == EntityType.SENTINEL for et, _d in mem.eturrets.values()):
+            b.ch_tf = None                              # v96 "T": TF's signature seen; its tiles join the list
+            dl(b.cfg, ct, "choke.mines", "gate", "tf=sentinel", None, b)
+        else:
+            todo = [v for v in todo if v not in tf]
+    if gated and getattr(b, "ch_gate", None) is not None and not _gate(b, ct, r):
+        todo = [v for v in todo if v not in gated]     # v96: gated tiles wait for the gate (dropped for good after r_by)
     if not todo:
         return False
     spk = getattr(b, "ch_spike", ())
@@ -60,7 +122,7 @@ def step(b, ct, r):
     r0 = b.ch_first.setdefault(v, r)
     P = Position(v % W, v // W)
     if r - r0 > TRY:
-        b.ch_todo = [i for i in todo if i != v]
+        b.ch_todo = [i for i in b.ch_todo if i != v]
         dl(b.cfg, ct, "choke.mines", "skip", "at=%d,%d why=time" % (P.x, P.y), None, b)
         return False
     if abs(P.x - pos.x) + abs(P.y - pos.y) == 1:
@@ -77,7 +139,7 @@ def step(b, ct, r):
         b.did = True
         b.stats["choke_mines"] = b.stats.get("choke_mines", 0) + 1
         dl(b.cfg, ct, "choke.mines", "mine", "at=%d,%d ti=%d" % (P.x, P.y, ct.get_global_resources()), None, b)
-        b.ch_todo = [i for i in todo if i != v]
+        b.ch_todo = [i for i in b.ch_todo if i != v]
         return True
     stands = set()
     for dx, dy in N4:
@@ -85,7 +147,7 @@ def step(b, ct, r):
         if 0 <= x < W and 0 <= y < mem.H and mem.env[y * W + x] not in (2, 5):
             stands.add(y * W + x)
     if not stands:
-        b.ch_todo = [i for i in todo if i != v]
+        b.ch_todo = [i for i in b.ch_todo if i != v]
         return False
     res = b.go(ct, stands, ("choke", v))
     return res in ("moved", "wait")
