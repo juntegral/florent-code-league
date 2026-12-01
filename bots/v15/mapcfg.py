@@ -284,3 +284,6 @@ MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 
 # walks check the next tile for a hidden enemy mine and attack it instead of stepping on it. sognefjord vs the V75 mirror
 # seat A 0/7 -> 6/7 (fresh seeds 7-12: 5 of 6 flipped), builders killed by mines 41 -> 0; RUSHT / CUTT / SPIKER no new loss.
 MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
+
+# v98 arm G2 (experiments/2026-12-01-v98-others-defence/mk98.py)
+MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4), 'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))})
