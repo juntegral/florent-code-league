@@ -313,3 +313,15 @@ MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.react": (8, 10, 3, 1
 
 # v98 arm G2 (experiments/2026-12-01-v98-others-defence/mk98.py)
 MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4), 'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))})
+
+# v101 arm T (experiments/2026-12-01-v101-hallands-b-ring/mk101.py, docs/build-v101-hallands-b-ring-2026-12-01.md):
+# hallands seat B only (core (28,28)) - land.ring (ring.py) behind a gate. The v94 ring from r16 beat the TF / Clankers
+# puppets but lost RUSHT and the V75 mirror: every ring built in r16-40 (one spike, three tiles, keep 120) leaves no stock
+# for the r50-100 counter-spikes and relinks against their early raider (local 12 of 12 lost). gate_tur (3, 4): builder 0
+# opens the ring once it knows an enemy turret within Chebyshev 3 of my core block, or a sentinel / gunner within 4, by
+# r150 (gate_by); RUSHT / CUTT / the mirror never do that (their games are the base's, game for game); TF r104 (sentinel
+# (24,24)), Clankers r100, SPIKER r69, SENTRY r105. "orth": build only from an orthogonal neighbour (the engine rule; the
+# v94 code stepped back and forth on a diagonal). Marks: DL land.ring gate / spike / mine.
+MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
+    "land.ring": (1000, ((28, 28), ((27, 27), (30, 27), (27, 30), (24, 25, "m")),
+                         {"orth": True, "gate_tur": (3, 4), "gate_by": 150}))})
