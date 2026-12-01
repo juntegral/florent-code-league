@@ -23,6 +23,9 @@ TREE_TJORN_A = [
 ]
 
 _A = dict(SCHEDS_V80["tjorn"][(3, 13)])
-_A["race"] = dict(_A["race"], tree=True)
+# main 2026-12-01 23:0x: race.tree OFF on tjorn A. On the server our first two tjorn A builders take 0 steps before r40
+# and start at r71-74 in all 48 games v66-v90 (every opponent), against 5 TF wins when they moved (v61-v63); the
+# branches end "by" r50/r70 (docs/fable-o1-losses-2026-12-01.md). tjorn A is 0-37 vs top teams since v75.
+# _A["race"] = dict(_A["race"], tree=True)
 _A["tree"] = TREE_TJORN_A
 SCHEDS_V84 = {"tjorn": {(3, 13): _A, (17, 13): SCHEDS_V80["tjorn"][(17, 13)]}}
