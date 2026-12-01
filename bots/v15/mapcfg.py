@@ -279,3 +279,12 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # V75 mirror seat A 2/4 -> 4/4; RUSHT / CUTT seat A identical. Seat B left out: there the switch lost mirror games
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
+
+# v94 arm R, seat A only (experiments/2026-12-01-v94-ring/mk94.py, docs/build-v94-ring-intercept-2026-12-01.md):
+# heimaey seat A (core (3,5)) - land.ring (ring.py): builder 0 spikes the four diagonal corners of my core from r2
+# ((5,4) (2,7) (5,7) (2,4)), then a mine on (7,6); laid again when gone. Pantheon's builder stands by my core from
+# r8-13 and spikes the entrance band (server v67 L r129; "we eat rocks" wins heimaey A 12/14 with this ring). Local paired
+# seeds: faithful Pantheon puppet pan67_heimaey_A (v75 L r144-160, server r129) 0/6 -> 6/6, fresh seeds 7-12 0/6 -> 6/6;
+# V75 mirror / RUSHT / CUTT / clankers / o1 heimaey A puppets: no new loss. Seat B left out (pan68_heimaey_B 0/6 -> 0/6).
+MAPCFG["heimaey"] = dict(MAPCFG.get("heimaey", {}), **{"land.ring": (1000, ((3, 5), ((5, 4), (2, 7), (5, 7), (2, 4),
+                                                                                    (7, 6, "m"))))})

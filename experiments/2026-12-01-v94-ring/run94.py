@@ -27,7 +27,8 @@ exec(compile(src, "run.py", "exec"), G)
 build_puppet, FCODE, MAPS = G["build_puppet"], G["FCODE"], G["MAPS"]
 import decode  # noqa: E402
 
-PUPDIRS = [os.path.join(HERE, "puppets"), os.path.join(GA, "puppets")]
+PUPDIRS = [os.path.join(HERE, "puppets"), os.path.join(GA, "puppets"),
+           os.path.join(ROOT, "experiments", "2026-12-01-v87-sognefjord-clankers", "puppets")]
 up, scr, jf = sys.argv[1:4]
 par = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 os.makedirs(os.path.join(scr, "rep"), exist_ok=True)
