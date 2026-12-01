@@ -1825,6 +1825,12 @@ _g("choke")
 _p("choke.mines", False, SWITCH)
 # choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
 _p("choke.n", 1, UNDECIDED)
+# choke.order — v93 (False = off, the base: the nearest kept tile first): True = the kept tiles in their listed order
+#   (the first one still without a building of mine). Marks as choke.mines.
+#   왜: fano seat A (docs/build-v93-fano-2026-12-01.md): the first walker of Clankers / Coreflood / Fable / Pantheon
+#   crosses (6,6) r8-12 and (5,6) r12-13 in every server game v61-v69, but nearest-first laid the v64 TF tiles
+#   (8,4)-(10,4) r6-11 first and (6,6) only r32 (local, puppet clk69_fano_A seed 1). 출처: 자체 관측. 상태: switch.
+_p("choke.order", False, SWITCH)
 
 # =====================================================================================================================
 # land (v67, docs/build-v67-throwmaps-2026-11-30.md): mines on the enemy's landing tiles on the width-2 pit maps.

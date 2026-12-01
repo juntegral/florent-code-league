@@ -1897,3 +1897,25 @@
 
 ## 2026-12-01 10:0x UTC — TF inari·varanger: v70 뒤에도 B 자리에서 보유 Ti(3순위)로 짐
 - 서버 v70·v71 TF 상대 inari B·varanger B 4판 모두 `titanium_stored`로 짐 = 모은 Ti·일꾼 수는 같고 보유 Ti에서 갈림(사용자도 "말도 안 되게 근소"를 봄). v90 로컬 측정(보유 Ti 같음)과 다름. oresund 짓기에 범위를 더해 해독·고침(지도만, 따로 커밋).
+
+## 2026-12-01 10:0x UTC — 검증으로 두 스위치 끔(올리기는 다음 묶음과 함께)
+- v86 samso A 걷는 일꾼 지뢰: TF 상대 0–10 → 0–10(같음) → 끔(v76 samso 목록으로 돌아감, 옛 판 되돌리기가 아니라 덮어쓰기 한 줄 끄기).
+- v87 sognefjord `lam.starve`: Clankers 상대 0–17 → 0–9 → 끔.
+- 교환비 표(docs/exchange-2026-12-01.md): Clankers는 교환비 ≈3·코어 피해 0·Ti 경주 패(우리 패 1,000판 중 623판이 모은 Ti), TF·Pantheon·Merch·Fable은 코어 피해. 막힌 지도는 침입 0(322판).
+- 사용자 관찰(출처: 사용자): Clankers는 지뢰를 놓는 자리 규칙("지뢰 정석")이 있다 — v95 짓기로 해독·대응.
+
+## 2026-12-01 10:1x UTC — v93 fano: 바꾼 것 없음, 2차(v96)로
+- 원인(서버 85판): Clankers 상대 Ti 경주 0–31(우리 10–230 Ti 대 10–13k). Clankers 첫 일꾼이 매 판 같은 길로 와서 첫 가시 6개 중 5개를 우리 쪽에(A: (6,6) r11·(5,6) r12, B: (9,7) r12·(10,7) r13). B 자리는 v70 TF 지뢰 목록을 14–78번 다시 깔아 스스로 굶음.
+- 네 갈래 모두 새 패(RUSHT·거울·CUTT)로 탈락. 대각 가시 고리는 충실한 판테온 인형 A를 L r131→W r314로 뒤집지만 조건 없이 켜면 RUSHT·거울에 짐 → v96: 조건(r12까지 코어 근처 적 일꾼) 붙인 고리, B 자리 TF 지뢰는 TF일 때만, (10,7)/(9,7) 지뢰.
+- 결정성 확인: 부하 18에서 aland 대 RUSHT 같은 시드 두 번 같은 결과(W r1000 Ti 10,390). 에이전트가 본 r841/r769 차이는 이것으로는 재현 안 됨(v96이 낮은 부하로 다시 확인).
+
+## 2026-12-01 10:1x UTC — 상대 꼴 봇(docs/archetypes-2026-12-01.md)
+- SPIKER(Clankers 꼴)·SENTRY(TF 꼴)·FASTECO(Merch 꼴), V75를 감싸 자기 유닛만 다르게. V75 자체는 그대로(해시 308c4f5be8e284c8).
+- 충실도 6칸 중 2칸: SPIKER hallands B(3/3 재현), SENTRY samso A(승자 3/3). 나머지는 "그 꼴 상대로 해 없음" 확인용으로만. 경제가 V75라 상위 팀 Ti(15–18k)를 못 냄.
+- 판정 도구 `tools/gate.py`(변화×상대 표, 최악 칸 비교). 예: hallands B v88 — RUSHT 4/6→6/6, 최악(SPIKER 0/6)은 같음 → 나빠지지 않음. hallands B의 남은 구멍은 Clankers 꼴 굶기.
+
+## 2026-12-01 10:2x UTC — v72 올림(inari·varanger TF 최신 순서 + 두 스위치 끔)
+- 무엇: inari·varanger 두 자리에 TF의 v70 무렵 새 순서(A 자리 순서 + B 자리 점대칭), 검증으로 끈 두 스위치(samso v86, sognefjord starve), oresund 끝 표시만.
+- 근거: 서버 v70·v71 TF 상대 보유 Ti로 짐 — inari 우리 73,236 대 TF 73,240, varanger 231 대 236. TF 일꾼 4가 끝까지 살아 r983–992에 죽은 컨베이어 11개를 치우고 r997·r999에 일꾼 2개. 로컬에서 두 자리 모두 TF와 정확히 같은 값. oresund는 어느 팀도 25,340/8/214를 넘지 못함(240개 변화 0번) → 바꾸지 않음. 옛 TF·Clankers·Coreflood 인형 48/48, 다른 지도 같음, 예외 0. 메인 점검 inari·varanger·sognefjord 두 자리 RUSHT 6승(us).
+- 발견: `extract_sched.py`가 상대의 철거(destroy)를 빠뜨림(inari 11개 중 6개) — 다른 지도의 추출 순서에도 영향 가능 → 감사 필요.
+- 예측(K5): inari·varanger 대 TF 0.45, oresund 대 TF 0.48·다른 팀 0.95.
