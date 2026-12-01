@@ -500,6 +500,22 @@ MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (10
 MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"track.word": "free"})
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free"})
 
+# v120 (docs/build-v120-dovre-b-ore-2026-12-01.md, experiments/2026-12-01-v120-dovre-b-ore/): dovre seat B (core (27,27)).
+# Server dovre B v Clankers fell from 15-9 (v60-v68) to 1-13 (v69-v80): in 13 of 14 games since v69 Clankers' r1 walker
+# crosses the row-21 corridor (18..20,21) (walls above and below) at r37-67 (median r55), walks my north line into my
+# corner and builds 6-9 spikes round my core at r67-103; my Ti collected stops at 390-450 from r93-97 for 425-903 rounds.
+# Clankers never took one of my side's ores (0 of 38 games); the 4 games where that walker died before r200 were all won.
+# Clankers never attacks a mine (0 of 465 steps beside one, 17 deaths on one; TF attacks them). choke.mines lays one mine
+# on (19,21) by builder 3 from r36 (laid r42 locally: after TF's r36 corridor walker, before Clankers' r45+ crossing in 37
+# of 38 server games). Marks: DL choke.mines mine at=19,21 (and the mine at (19,21) in the replay); a kill = an enemy
+# builder dying on (19,21). Exit: a tile not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
+# Local us-W/L (arm C8, seeds 1-12 paired): faithful Clankers puppets L->W; RUSHT / CUTT / mirror / SENTRY / SPIKER / TF
+# puppets no new loss (doc tables).
+# Builder 3 starts the tile only from within Manhattan 6 of it ("near") and not after r70 (the raider is through by r67):
+# without the gate it walked 30+ rounds round the corridor v SENTRY (s8 / s10 W->L on the merged base).
+MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (70, ((27, 27), ((19, 21),),
+                                                                                {"n": 3, "from": 36, "near": 6}))})
+
 # v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
 # samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
 # (8,1) r44, (4,0) r52, (6,4) r92 ...) onto (9,10) at r8 in all 12 decoded server games v66-v88; a thrown bot cannot
