@@ -1,0 +1,23 @@
+base v rusht hallands A s1: W core_destroyed r833 Ti 4110/90 
+var v rusht hallands A s1: W core_destroyed r833 Ti 4110/90 
+base v rusht tjorn B s1: W core_destroyed r95 Ti 200/60 
+var v rusht tjorn B s1: W core_destroyed r95 Ti 200/60 
+base v rusht senja A s1: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s1: W core_destroyed r146 Ti 610/150 
+base v rusht aland B s1: W core_destroyed r769 Ti 1770/2490 
+var v rusht aland B s1: W core_destroyed r769 Ti 1770/2490 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    rusht                         
+base      4/4  1672/  698 +4-0          
+var       4/4  1672/  698 +4-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+rusht      pairs=4 L->W 0  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = rusht 1.00 (4/4), Ti margin +975
+var        worst = rusht 1.00 (4/4), Ti margin +975
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 8

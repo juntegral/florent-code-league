@@ -11,7 +11,7 @@ v96 gate: a seat entry may carry a third element {"gate": (r_by, r2)}; its tiles
 The same dict may carry "n": that seat's choke builder (else choke.n) and "nosent": True (the gated tiles not yet laid are
 dropped for good once this builder knows an enemy sentinel: TF builds one by my core at r9 on fano A, Pantheon /
 Clankers none by r60). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
-v64 TF tiles (9,3) (9,4) (10,4) on fano A closed my builders' way east to the Ti ore (11,5) in the Clankers games)."""
+v64 TF tiles (9,3) (9,4) (10,4) on fano A stand beside the way east to the Ti ore (11,5); off in fano MAPCFG)."""
 from fcode import EntityType, Position
 
 from mapmem import K_MINE, K_TUR

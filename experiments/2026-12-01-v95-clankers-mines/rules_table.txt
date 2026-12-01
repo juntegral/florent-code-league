@@ -1,0 +1,83 @@
+games 474  mines 376 (0.79/game, games with >=1: 207)  spikes 9542 (20.1/game)
+
+== MINES ==
+half {'them': 368, 'us': 8}
+fate {'triggered': 242, 'removed': 133, 'alive': 1} victims {'B:builder_bot': 69, 'B:builder_bot:thrown': 47, 'A:builder_bot': 63, 'A:builder_bot:thrown': 63}
+round min 30 p10 68 p25 93 med 141 p75 228 max 535
+cheb to THEIR core min 1.0 p10 3.0 p25 4.0 med 6.0 p75 8.0 max 19.0 | to OUR core min 5.0 p10 10.0 p25 14.0 med 20.0 p75 23.0 max 30.0
+  their_belt_adj  266/376 (71%)
+  their_harv_adj  86/376 (23%)
+  ore_adj         121/376 (32%)
+  walked40        93/376 (25%)
+  walked_ever     150/376 (40%)
+  landing         2/376 (1%)
+  our_any_adj     30/376 (8%)
+  placer_thrown   3/376 (1%)
+trigger delay (rounds after laying) min 0 p10 2 p25 2 med 4 p75 7 max 113
+our builders killed by Clankers mines: 242 in 184 games; per map:
+  aland      games 24 W 10  mines/g 1.3  our builders killed by mine/g 0.71  their spikes in our half/g 21.9
+  andoya     games 20 W 13  mines/g 1.1  our builders killed by mine/g 0.70  their spikes in our half/g 11.3
+  dovre      games 43 W 16  mines/g 0.4  our builders killed by mine/g 0.26  their spikes in our half/g 20.0
+  fano       games 39 W  0  mines/g 1.3  our builders killed by mine/g 0.82  their spikes in our half/g 15.9
+  gotland    games 24 W  3  mines/g 0.1  our builders killed by mine/g 0.08  their spikes in our half/g 2.4
+  hallands   games 37 W  1  mines/g 1.8  our builders killed by mine/g 1.22  their spikes in our half/g 19.2
+  heimaey    games 22 W  3  mines/g 2.2  our builders killed by mine/g 1.45  their spikes in our half/g 17.2
+  inari      games 41 W 41  mines/g 0.0  our builders killed by mine/g 0.00  their spikes in our half/g 0.0
+  lofoten    games 29 W  5  mines/g 1.2  our builders killed by mine/g 0.59  their spikes in our half/g 17.7
+  oresund    games 39 W 39  mines/g 0.0  our builders killed by mine/g 0.00  their spikes in our half/g 0.0
+  samso      games 35 W  1  mines/g 1.3  our builders killed by mine/g 1.06  their spikes in our half/g 19.9
+  senja      games 34 W 17  mines/g 0.2  our builders killed by mine/g 0.06  their spikes in our half/g 5.3
+  sognefjord games 26 W  0  mines/g 1.6  our builders killed by mine/g 0.88  their spikes in our half/g 26.1
+  tjorn      games 35 W  1  mines/g 0.4  our builders killed by mine/g 0.29  their spikes in our half/g 13.4
+  varanger   games 26 W 26  mines/g 0.0  our builders killed by mine/g 0.00  their spikes in our half/g 0.0
+  most repeated mine tiles sognefjord [(('A', 24, 18), 2), (('A', 31, 9), 2), (('B', 8, 10), 2), (('B', 10, 10), 2), (('B', 9, 9), 2), (('B', 7, 11), 2)]
+  most repeated mine tiles fano [(('B', 1, 10), 6), (('B', 10, 2), 4), (('B', 4, 13), 4), (('A', 11, 8), 3), (('A', 8, 14), 3), (('A', 12, 4), 2)]
+  most repeated mine tiles hallands [(('B', 8, 5), 5), (('B', 9, 2), 4), (('A', 25, 22), 3), (('B', 8, 9), 3), (('B', 14, 5), 2), (('A', 25, 20), 2)]
+  most repeated mine tiles gotland [(('B', 4, 6), 1), (('B', 8, 5), 1)]
+
+== SPIKES in OUR half ==
+n 5915 (12.5/game); killed something 5767; kills {'conveyor': 10433, 'mine': 6939, 'spike': 1497, 'builder_bot': 445, 'harvester': 1233, 'gunner': 122, 'launcher': 147, 'barrier': 111}
+round min 8 p10 58 p25 95 med 177 p75 357 max 934
+cheb to OUR core min 2.0 p10 2.0 p25 3.0 med 5.0 p75 7.0 max 23.0
+  our_belt_adj   all 5246/5915 (89%)    killers 5149/5767 (89%)
+  our_harv_adj   all 1125/5915 (19%)    killers 1092/5767 (19%)
+  our_any_adj    all 5915/5915 (100%)   killers 5767/5767 (100%)
+  ore_adj        all 1906/5915 (32%)    killers 1845/5767 (32%)
+  landing        all 1/5915 (0%)        killers 1/5767 (0%)
+  walked40       all 2094/5915 (35%)    killers 2039/5767 (35%)
+  placer_thrown  all 926/5915 (16%)     killers 905/5767 (16%)
+  1 next to our harvester                n  1125  kills  4723  harvesters 1223  belts  1469
+  2 next to our conveyor                 n  4506  kills 15718  harvesters    2  belts  8960
+  3 next to ore (no building of ours)    n   143  kills   282  harvesters    8  belts     2
+  4 none of these                        n   141  kills   204  harvesters    0  belts     2
+first-kill delay min 1 p10 1 p25 5 med 5 p75 5 max 281
+life (rounds to removal, 1000 if alive) min 2 p10 12 p25 24 med 59 p75 234 max 970
+by round bin [(0, 419), (50, 1155), (100, 967), (150, 689), (200, 497), (250, 354), (300, 302), (350, 271), (400, 1261)]
+
+== JOSEKI TEST: are the tiles fixed per (map, our seat)? ==
+fixed tile = a tile used in >= 50% of that cell's games (cells with >= 6 games)
+mine (them half): 0/368 (0%) on fixed tiles
+  spike aland      A games 10  per game 23.2  first r med 43  on fixed tiles 101/232  fixed [(3, 1), (3, 6), (3, 8), (4, 7), (5, 11), (5, 12), (6, 13), (6, 16)]
+  spike aland      B games 14  per game 21.0  first r med 43  on fixed tiles 125/294  fixed [(17, 19), (17, 24), (17, 25), (18, 22), (18, 26), (19, 23), (19, 25), (20, 26)]
+  spike andoya     A games  9  per game 19.1  first r med 90  on fixed tiles 46/172  fixed [(1, 8), (2, 2), (2, 9), (2, 10), (5, 5), (6, 6), (7, 13), (8, 8)]
+  spike andoya     B games 11  per game 4.9  first r med 232  on fixed tiles 0/54  fixed []
+  spike dovre      A games 12  per game 19.8  first r med 57  on fixed tiles 142/237  fixed [(0, 2), (2, 0), (2, 5), (3, 0), (3, 6), (4, 5), (5, 4), (6, 1)]
+  spike dovre      B games 31  per game 20.1  first r med 59  on fixed tiles 257/624  fixed [(20, 23), (21, 22), (22, 17), (24, 21), (25, 16), (25, 18), (25, 26), (26, 17)]
+  spike fano       A games 12  per game 20.0  first r med 8  on fixed tiles 135/240  fixed [(0, 7), (1, 5), (1, 8), (3, 6), (3, 8), (4, 6), (6, 4), (6, 5)]
+  spike fano       B games 27  per game 14.1  first r med 14  on fixed tiles 197/381  fixed [(5, 11), (6, 11), (8, 13), (9, 12), (9, 13), (11, 7), (13, 9), (14, 6)]
+  spike gotland    B games 11  per game 5.2  first r med 243  on fixed tiles 0/57  fixed []
+  spike hallands   A games 11  per game 23.3  first r med 54  on fixed tiles 86/256  fixed [(3, 4), (4, 2), (5, 3), (5, 6), (5, 8), (5, 10), (6, 2), (6, 9)]
+  spike hallands   B games 26  per game 17.5  first r med 48  on fixed tiles 179/456  fixed [(18, 24), (21, 27), (22, 26), (23, 25), (24, 24), (24, 26), (25, 20), (26, 27)]
+  spike heimaey    A games  8  per game 14.5  first r med 22  on fixed tiles 51/116  fixed [(4, 3), (4, 8), (4, 9), (6, 1), (6, 6), (7, 3), (8, 2), (9, 1)]
+  spike heimaey    B games 14  per game 18.7  first r med 23  on fixed tiles 154/262  fixed [(16, 16), (17, 15), (19, 13), (19, 14), (19, 15), (21, 7), (21, 8), (21, 11)]
+  spike lofoten    A games 15  per game 19.7  first r med 42  on fixed tiles 51/296  fixed [(3, 4), (4, 3), (5, 6), (6, 3)]
+  spike lofoten    B games 14  per game 15.5  first r med 118  on fixed tiles 7/217  fixed [(20, 24)]
+  spike samso      A games 16  per game 17.7  first r med 48  on fixed tiles 134/283  fixed [(3, 8), (4, 8), (5, 8), (5, 9), (6, 10), (7, 4), (7, 7), (7, 9)]
+  spike samso      B games 19  per game 21.7  first r med 47  on fixed tiles 113/412  fixed [(17, 20), (18, 17), (18, 19), (19, 18), (20, 14), (22, 14), (22, 17), (24, 19)]
+  spike senja      A games 12  per game 8.9  first r med 26  on fixed tiles 7/107  fixed [(23, 8)]
+  spike senja      B games 22  per game 3.3  first r med 326  on fixed tiles 0/72  fixed []
+  spike sognefjord A games  9  per game 25.7  first r med 59  on fixed tiles 113/231  fixed [(0, 12), (2, 9), (3, 9), (3, 14), (4, 9), (4, 14), (5, 11), (5, 13)]
+  spike sognefjord B games 17  per game 26.4  first r med 47  on fixed tiles 155/448  fixed [(26, 7), (26, 8), (28, 9), (29, 10), (29, 12), (30, 11), (30, 13), (31, 14)]
+  spike tjorn      A games 10  per game 20.1  first r med 22  on fixed tiles 82/201  fixed [(1, 11), (2, 11), (5, 16), (6, 13), (6, 15), (7, 15), (8, 16), (9, 15)]
+  spike tjorn      B games 25  per game 10.7  first r med 13  on fixed tiles 156/267  fixed [(11, 16), (12, 17), (14, 15), (15, 14), (17, 16), (18, 16)]
+spike (us half): 2291/5915 (39%) on fixed tiles
