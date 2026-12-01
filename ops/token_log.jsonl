@@ -101,3 +101,50 @@
 {"t":"2026-11-26T07:48Z","agent":"review-arg11b","kind":"review","model":"opus","stage":"4 independent review","tokens":213337,"tool_uses":26,"ms":511937}
 {"t":"2026-11-26T08:15Z","agent":"build-pkg2","kind":"build","model":"opus","stage":"5 build (PKG2)","tokens":452672,"tool_uses":115,"ms":2174531}
 {"t":"2026-11-26T08:54Z","agent":"topteam-count","kind":"probe","model":"sonnet","stage":"2 count first","tokens":272008,"tool_uses":42,"ms":962940}
+{"t":"2026-11-27T16:24Z","agent":"arg11-material","kind":"probe","model":"sonnet","stage":"1 material (v27 verdict)","tokens":365856,"tool_uses":73,"ms":1587329}
+{"t":"2026-11-27T16:58Z","agent":"arg12-argument","kind":"argument","model":"opus","stage":"3 bundle argument (offensive spikes)","tokens":520509,"tool_uses":122,"ms":2122376}
+{"t":"2026-11-27T17:20Z","agent":"m1prime-argument","kind":"argument","model":"opus","stage":"3 argument (arg11 §15 M1-prime)","tokens":334077,"tool_uses":67,"ms":1365383}
+{"t":"2026-11-27T17:10Z","agent":"review-arg12","kind":"review","model":"opus","stage":"4 independent review (arg12)","tokens":304389,"tool_uses":77,"ms":1274555}
+{"t":"2026-11-27T17:15Z","agent":"cut-count","kind":"probe","model":"sonnet","stage":"2 count first (chain cuts)","tokens":293735,"tool_uses":47,"ms":860611}
+{"t":"2026-11-27T17:45Z","agent":"arg12-fix","kind":"argument","model":"opus","stage":"3 argument fix (arg12 §12)","tokens":347420,"tool_uses":69,"ms":1250335}
+{"t":"2026-11-27T17:24Z","agent":"review-arg12b","kind":"review","model":"sonnet","stage":"4 second-round review (arg12 §12)","tokens":206343,"tool_uses":28,"ms":358698}
+{"t":"2026-11-27T17:55Z","agent":"arg13-argument","kind":"argument","model":"opus","stage":"3 bundle argument (chain cover near core)","tokens":457806,"tool_uses":81,"ms":1793948}
+{"t":"2026-11-27T18:05Z","agent":"review-arg13","kind":"review","model":"opus","stage":"4 independent review (arg13)","tokens":323982,"tool_uses":73,"ms":1258946}
+{"t":"2026-11-27T18:20Z","agent":"build-pkg3","kind":"build","model":"opus","stage":"5 build (PKG3)","tokens":572251,"tool_uses":147,"ms":2536338}
+{"t":"2026-11-27T18:30Z","agent":"build-pkg3-r2","kind":"build","model":"opus","stage":"5 build (PKG3 §14, resumed; harness count may be cumulative)","tokens":616849,"tool_uses":29,"ms":1248505}
+{"t":"2026-11-27T18:30Z","agent":"arg13-fix","kind":"argument","model":"opus","stage":"3 argument fix (arg13 §12)","tokens":473705,"tool_uses":136,"ms":1754281}
+{"t":"2026-11-27T18:45Z","agent":"review-arg13b","kind":"review","model":"sonnet","stage":"4 second-round review (arg13 §12-13)","tokens":199994,"tool_uses":21,"ms":248840}
+{"t":"2026-11-27T19:30Z","agent":"build-pkg4","kind":"build","model":"opus","stage":"5 build (PKG4)","tokens":578013,"tool_uses":167,"ms":2709382}
+{"t":"2026-11-27T20:05Z","agent":"arg12-material","kind":"probe","model":"sonnet","stage":"1 material (v28 verdict)","tokens":437027,"tool_uses":101,"ms":1648097}
+{"t":"2026-11-27T20:08Z","agent":"c1p-argument","kind":"argument","model":"opus","stage":"3 argument (arg12 §15 C1-prime)","tokens":395506,"tool_uses":66,"ms":1471987}
+{"t":"2026-11-27T20:25Z","agent":"review-arg12c","kind":"review","model":"opus","stage":"4 independent review (arg12 §15)","tokens":271300,"tool_uses":53,"ms":835557}
+{"t":"2026-11-27T20:45Z","agent":"arg13-material","kind":"probe","model":"sonnet","stage":"1 material (v29 verdict)","tokens":485428,"tool_uses":118,"ms":1953657}
+{"t":"2026-11-27T20:45Z","agent":"arg12-s16","kind":"argument","model":"opus","stage":"3 argument fix (arg12 §16)","tokens":300764,"tool_uses":56,"ms":1207012}
+{"t":"2026-11-29T11:30Z","agent":"build-v32","kind":"build","model":"opus","stage":"build (free hand)","tokens":259124,"tool_uses":75,"ms":1012386}
+{"t":"2026-11-29T10:30Z","agent":"build-v33","kind":"build","model":"opus","stage":"build (free hand)","tokens":215692,"tool_uses":48,"ms":479268}
+{"t":"2026-11-29T10:50Z","agent":"build-v33b","kind":"build","model":"opus","stage":"build (free hand, resumed; may be cumulative)","tokens":235732,"tool_uses":65,"ms":665239}
+{"t":"2026-11-29T10:40Z","agent":"server-v31v32","kind":"probe","model":"sonnet","stage":"server check","tokens":209168,"tool_uses":39,"ms":914146}
+{"t":"2026-11-29T11:00Z","agent":"zero-conn","kind":"probe","model":"sonnet","stage":"diagnosis","tokens":194965,"tool_uses":28,"ms":277470}
+{"t":"2026-11-29T11:20Z","agent":"build-v33r","kind":"build","model":"opus","stage":"build (free hand)","tokens":258127,"tool_uses":74,"ms":796327}
+{"t":"2026-11-29T13:30Z","agent":"build-v33x","kind":"build","model":"opus","stage":"build (free hand)","tokens":154340,"tool_uses":37,"ms":378828}
+{"t":"2026-11-29T13:10Z","agent":"v32-losses","kind":"probe","model":"sonnet","stage":"server loss anatomy","tokens":156087,"tool_uses":35,"ms":650736}
+{"t":"2026-11-29T13:45Z","agent":"build-v34e","kind":"build","model":"opus","stage":"build (free hand)","tokens":253602,"tool_uses":87,"ms":924345}
+{"t":"2026-11-29T14:00Z","agent":"build-v34d","kind":"build","model":"opus","stage":"build (free hand)","tokens":267314,"tool_uses":110,"ms":996289}
+{"t":"2026-11-29T14:20Z","agent":"build-v34d-r2","kind":"build","model":"opus","stage":"build (free hand, rebase on V34E; increment)","tokens":35254}
+{"t":"2026-11-29T14:30Z","agent":"scoreboard","kind":"probe","model":"sonnet","stage":"tooling","tokens":127298,"tool_uses":11,"ms":608226}
+{"t":"2026-11-29T15:00Z","agent":"build-v35b","kind":"build","model":"opus","stage":"build (free hand)","tokens":247836,"tool_uses":98,"ms":1201242}
+{"t":"2026-11-29T14:10Z","agent":"build-v36","kind":"build","model":"opus","stage":"build (free hand)","tokens":203457,"tool_uses":56,"ms":731908}
+{"t":"2026-11-29T14:35Z","agent":"v35-losses","kind":"probe","model":"sonnet","stage":"server loss read","tokens":133971,"note":"from task notification"}
+{"t":"2026-11-29T14:11Z","agent":"v35t","kind":"build","model":"opus","stage":"late Ti push build","tokens":233905,"note":"from task notification"}
+{"t":"2026-11-29T14:25:01Z","agent":"v37","kind":"build","model":"opus","stage":"turret answer + early cover build","tokens":234616,"note":"from task notification"}
+{"t":"2026-11-29T14:37:14Z","agent":"v39","kind":"build","model":"opus","stage":"voltium line build","tokens":208190,"note":"from task notification"}
+{"t":"2026-11-29T15:02Z","agent":"v40","kind":"build","model":"opus","stage":"early spike-cut resilience + CUTT","tokens":208350,"note":"from task notification"}
+{"t":"2026-11-29T15:03Z","agent":"v41","kind":"build","model":"opus","stage":"rush defence bank","tokens":228482,"note":"from task notification"}
+{"t":"2026-11-29T15:18Z","agent":"v43","kind":"build","model":"opus","stage":"v42 interaction fix","tokens":244720,"note":"from task notification"}
+{"t":"2026-11-29T15:21Z","agent":"v38-losses","kind":"probe","model":"sonnet","stage":"server loss read","tokens":119705,"note":"from task notification"}
+{"t":"2026-11-29T15:36Z","agent":"v44","kind":"build","model":"opus","stage":"fano rush regression","tokens":209761,"note":"from task notification"}
+{"t":"2026-11-29T16:06Z","agent":"v45","kind":"build","model":"opus","stage":"heal vs counter-turret; turret.rotate","tokens":201136,"note":"from task notification"}
+{"t":"2026-11-29T16:08Z","agent":"top7-study","kind":"study","model":"opus","stage":"top-7 winning play, 330 games","tokens":374038,"note":"from task notification"}
+{"t":"2026-11-29T16:32Z","agent":"v47","kind":"build","model":"opus","stage":"core-entrance siege","tokens":263284,"note":"from task notification"}
+{"t": "2026-11-29T16:5xZ", "agent": "v46", "kind": "build", "model": "opus", "stage": "econ.regrow", "tokens": 312953, "note": "notification count; real usage in ops/cost_log.jsonl"}
+{"t": "2026-11-29T16:5xZ", "agent": "alex-imitate", "kind": "study", "model": "opus", "stage": "Alex battlecode26 imitation specs", "tokens": 207860, "note": "notification count; real usage in ops/cost_log.jsonl"}

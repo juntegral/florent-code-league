@@ -1,0 +1,105 @@
+{
+ "gid": "5ef186c0-99e4-49e6-baad-0526eff0cb1b_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 1364986540,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 394
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 394
+    }
+   ],
+   "rounds": [
+    394,
+    394
+   ],
+   "cpu": {
+    "turns": 4162,
+    "p50": 33,
+    "p99": 675,
+    "max": 1841,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   394,
+   394
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 4,
+  "noc2log": 159
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 4,
+   "react_from": 3,
+   "arm_react": "react_pkg3log_3",
+   "cf_react": "react_noc1log_3",
+   "r_part": 4,
+   "arm_react_vs_server_first_div": 378,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 394
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 394,
+    "cf": 1000
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": 159,
+   "react_from": 158,
+   "arm_react": "react_pkg3log_158",
+   "cf_react": "react_noc2log_158",
+   "r_part": 159,
+   "arm_react_vs_server_first_div": 378,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 394
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 394,
+    "cf": 1000
+   }
+  }
+ }
+}

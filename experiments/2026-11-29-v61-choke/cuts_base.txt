@@ -1,0 +1,15 @@
+aland1    B r= 69 h=25,17    cause=harv+spike d=10 spike=25,16    entry=28,26    back=-    near=0/4 prior=0 same=0 spike_end=0 harv_end=0 sdead=15 plans=0 first_plan=- fin=0 ti~380
+aland1    B r= 93 h=29,24    cause=spike      d= 3 spike=27,25    entry=28,26    back=-    near=1/4 prior=0 same=0 spike_end=0 harv_end=0 sdead=19 plans=1 first_plan=182 fin=0 ti~413
+aland1    B r=112 h=24,29    cause=spike      d= 2 spike=24,28    entry=27,29    back=252  near=1/4 prior=0 same=0 spike_back=0 sdead=14 plans=1 first_plan=229 fin=1 ti~301
+hallands1 A r= 52 h=9,5      cause=spike      d= 7 spike=10,4     entry=2,3      back=-    near=1/4 prior=0 same=0 spike_end=0 harv_end=0 sdead=45 plans=0 first_plan=- fin=0 ti~104
+hallands1 A r= 60 h=9,9      cause=spike      d= 7 spike=8,8      entry=2,3      back=328  near=1/4 prior=0 same=0 spike_back=0 sdead=18 plans=1 first_plan=245 fin=1 ti~104
+hallands1 A r= 68 h=5,9      cause=spike      d= 6 spike=4,9      entry=2,3      back=-    near=0/4 prior=0 same=0 spike_end=0 harv_end=0 sdead=89 plans=2 first_plan=237 fin=0 ti~24
+lofoten1  A r= 45 h=6,5      cause=spike      d= 4 spike=7,5      entry=3,2      back=140  near=2/4 prior=0 same=0 spike_back=0 sdead=13 plans=1 first_plan=137 fin=1 ti~330
+lofoten1  A r= 90 h=5,6      cause=spike      d= 4 spike=4,7      entry=3,2      back=-    near=3/4 prior=0 same=0 spike_end=0 harv_end=0 sdead=11 plans=0 first_plan=- fin=0 ti~183
+lofoten1  A r= 95 h=5,5      cause=spike      d= 1 spike=4,3      entry=3,2      back=71   near=3/4 prior=0 same=0 spike_back=0 sdead=14 plans=1 first_plan=18 fin=1 ti~128
+lofoten1  A r=196 h=6,5      cause=spike      d= 4 spike=7,6      entry=2,3      back=-    near=0/4 prior=1 same=0 spike_end=0 harv_end=0 sdead=38 plans=0 first_plan=- fin=0 ti~71
+
+cuts 10  back 4 (40%)  med_back 196.0  recut(prior>0) 1  same_entry 0
+cause {'harv+spike': 1, 'spike': 9}
+never back 6: harvester gone 6, spike still standing 0, by cause {'harv+spike': 1, 'spike': 5}
+back share by cause {'harv+spike': '0/1', 'spike': '4/9'}

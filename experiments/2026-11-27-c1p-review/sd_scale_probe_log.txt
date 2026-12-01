@@ -1,0 +1,30 @@
+$ fcode run sd_scale_probe.py sd_scale_probe.py rules/probes/maps/dev_open12.map26 --seed 1 --tle 10 --json --mark 0 --replay <tmp>   (fcode fcode, version 2.6.0)
+SD r=0 A core scale=100.0 builder_cost=30 units=1 ti=500
+SD r=0 A core spawned at (4,3) scale now 120.0
+SD r=0 B core scale=100.0 builder_cost=30 units=1 ti=500
+SD r=1 A core scale=120.0 builder_cost=36 units=2 ti=470
+SD r=1 A core spawned at (4,2) scale now 140.0
+SD r=1 B core scale=100.0 builder_cost=30 units=1 ti=500
+SD r=2 A core scale=140.0 builder_cost=42 units=3 ti=434
+SD r=2 B core scale=100.0 builder_cost=30 units=1 ti=500
+SD r=3 A core scale=140.0 builder_cost=42 units=3 ti=434
+SD r=3 B core scale=100.0 builder_cost=30 units=1 ti=500
+SD r=3 A builder (4,3) self_destruct; scale before 140.0
+SD r=4 A core scale=120.0 builder_cost=36 units=2 ti=444
+SD r=4 B core scale=100.0 builder_cost=30 units=1 ti=510
+SD r=5 A core scale=120.0 builder_cost=36 units=2 ti=444
+SD r=5 B core scale=100.0 builder_cost=30 units=1 ti=510
+SD r=6 A core scale=120.0 builder_cost=36 units=2 ti=444
+SD r=6 B core scale=100.0 builder_cost=30 units=1 ti=510
+SD r=7 A core scale=120.0 builder_cost=36 units=2 ti=444
+SD r=7 B core scale=100.0 builder_cost=30 units=1 ti=510
+SD r=8 A core scale=120.0 builder_cost=36 units=2 ti=454
+SD r=8 B core scale=100.0 builder_cost=30 units=1 ti=520
+SD r=9 A core scale=120.0 builder_cost=36 units=2 ti=454
+SD r=9 B core scale=100.0 builder_cost=30 units=1 ti=520
+SD r=10 A core scale=120.0 builder_cost=36 units=2 ti=454
+SD r=10 B core scale=100.0 builder_cost=30 units=1 ti=520
+SD r=11 A core scale=120.0 builder_cost=36 units=2 ti=454
+SD r=11 B core scale=100.0 builder_cost=30 units=1 ti=520
+SD r=12 A core scale=120.0 builder_cost=36 units=2 ti=464
+SD r=12 B core scale=100.0 builder_cost=30 units=1 ti=530

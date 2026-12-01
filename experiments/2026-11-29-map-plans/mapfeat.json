@@ -1,0 +1,588 @@
+[
+{
+"map": "senja",
+"W": 26,
+"H": 26,
+"sym": "my",
+"eco": false,
+"pit": null,
+"coreA": [
+18,
+21
+],
+"coreB": [
+18,
+3
+],
+"dM": 18.0,
+"dC": 18.0,
+"walk": 21,
+"walls": 146,
+"void": 0,
+"ti": 20,
+"volt": 6,
+"ti_own": 10.0,
+"v_own": 3.0,
+"ti_le8": 5,
+"ti_le12": 7,
+"ti_le16": 9,
+"ti1": 4,
+"ti3": 6,
+"ti6": 9,
+"v1": 3,
+"v_le12": 2,
+"ti_reach": 20,
+"cut": 4,
+"cut_d": [
+5,
+20
+]
+},
+{
+"map": "oresund",
+"W": 30,
+"H": 20,
+"sym": "mx",
+"eco": true,
+"pit": {
+"axis": "x",
+"at": 13,
+"width": 4
+},
+"coreA": [
+25,
+9
+],
+"coreB": [
+3,
+9
+],
+"dM": 22.0,
+"dC": 22.0,
+"walk": null,
+"walls": 8,
+"void": 80,
+"ti": 16,
+"volt": 12,
+"ti_own": 8.0,
+"v_own": 6.0,
+"ti_le8": 6,
+"ti_le12": 8,
+"ti_le16": 8,
+"ti1": 4,
+"ti3": 6,
+"ti6": 8,
+"v1": 6,
+"v_le12": 6,
+"ti_reach": 8,
+"cut": 0,
+"cut_d": null
+},
+{
+"map": "fano",
+"W": 16,
+"H": 16,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+11,
+11
+],
+"coreB": [
+3,
+3
+],
+"dM": 16.0,
+"dC": 8.0,
+"walk": 12,
+"walls": 10,
+"void": 0,
+"ti": 6,
+"volt": 8,
+"ti_own": 3.0,
+"v_own": 4.0,
+"ti_le8": 3,
+"ti_le12": 3,
+"ti_le16": 3,
+"ti1": 5,
+"ti3": 5,
+"ti6": null,
+"v1": 4,
+"v_le12": 6,
+"ti_reach": 6,
+"cut": 11,
+"cut_d": [
+1,
+2
+]
+},
+{
+"map": "dovre",
+"W": 31,
+"H": 31,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+27,
+27
+],
+"coreB": [
+2,
+2
+],
+"dM": 50.0,
+"dC": 25.0,
+"walk": 46,
+"walls": 402,
+"void": 0,
+"ti": 14,
+"volt": 8,
+"ti_own": 7.0,
+"v_own": 4.0,
+"ti_le8": 2,
+"ti_le12": 2,
+"ti_le16": 3,
+"ti1": 2,
+"ti3": 15,
+"ti6": 21,
+"v1": 20,
+"v_le12": 0,
+"ti_reach": 14,
+"cut": 4,
+"cut_d": [
+1,
+3
+]
+},
+{
+"map": "hallands",
+"W": 31,
+"H": 31,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+28,
+28
+],
+"coreB": [
+1,
+1
+],
+"dM": 54.0,
+"dC": 27.0,
+"walk": 50,
+"walls": 46,
+"void": 0,
+"ti": 14,
+"volt": 8,
+"ti_own": 7.0,
+"v_own": 4.0,
+"ti_le8": 0,
+"ti_le12": 2,
+"ti_le16": 5,
+"ti1": 9,
+"ti3": 13,
+"ti6": 21,
+"v1": 23,
+"v_le12": 0,
+"ti_reach": 14,
+"cut": 7,
+"cut_d": [
+1,
+1
+]
+},
+{
+"map": "tjorn",
+"W": 22,
+"H": 18,
+"sym": "mx",
+"eco": false,
+"pit": null,
+"coreA": [
+17,
+13
+],
+"coreB": [
+3,
+13
+],
+"dM": 14.0,
+"dC": 14.0,
+"walk": 15,
+"walls": 58,
+"void": 0,
+"ti": 14,
+"volt": 4,
+"ti_own": 7.0,
+"v_own": 2.0,
+"ti_le8": 1,
+"ti_le12": 1,
+"ti_le16": 3,
+"ti1": 5,
+"ti3": 15,
+"ti6": 20,
+"v1": 5,
+"v_le12": 2,
+"ti_reach": 14,
+"cut": 3,
+"cut_d": [
+6,
+11
+]
+},
+{
+"map": "heimaey",
+"W": 26,
+"H": 20,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+21,
+13
+],
+"coreB": [
+3,
+5
+],
+"dM": 26.0,
+"dC": 18.0,
+"walk": 22,
+"walls": 74,
+"void": 0,
+"ti": 20,
+"volt": 8,
+"ti_own": 10.0,
+"v_own": 4.0,
+"ti_le8": 2,
+"ti_le12": 6,
+"ti_le16": 10,
+"ti1": 6,
+"ti3": 9,
+"ti6": 12,
+"v1": 7,
+"v_le12": 3,
+"ti_reach": 20,
+"cut": 6,
+"cut_d": [
+8,
+16
+]
+},
+{
+"map": "sognefjord",
+"W": 36,
+"H": 24,
+"sym": "mx",
+"eco": false,
+"pit": {
+"axis": "x",
+"at": 17,
+"width": 2
+},
+"coreA": [
+32,
+11
+],
+"coreB": [
+2,
+11
+],
+"dM": 30.0,
+"dC": 30.0,
+"walk": null,
+"walls": 120,
+"void": 48,
+"ti": 16,
+"volt": 8,
+"ti_own": 8.0,
+"v_own": 4.0,
+"ti_le8": 2,
+"ti_le12": 6,
+"ti_le16": 6,
+"ti1": 2,
+"ti3": 9,
+"ti6": 10,
+"v1": 11,
+"v_le12": 2,
+"ti_reach": 8,
+"cut": 0,
+"cut_d": null
+},
+{
+"map": "aland",
+"W": 32,
+"H": 32,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+27,
+27
+],
+"coreB": [
+3,
+3
+],
+"dM": 48.0,
+"dC": 24.0,
+"walk": 44,
+"walls": 574,
+"void": 0,
+"ti": 22,
+"volt": 8,
+"ti_own": 11.0,
+"v_own": 4.0,
+"ti_le8": 2,
+"ti_le12": 6,
+"ti_le16": 6,
+"ti1": 3,
+"ti3": 11,
+"ti6": 12,
+"v1": 20,
+"v_le12": 0,
+"ti_reach": 22,
+"cut": 2,
+"cut_d": [
+3,
+3
+]
+},
+{
+"map": "andoya",
+"W": 24,
+"H": 18,
+"sym": "mx",
+"eco": false,
+"pit": {
+"axis": "x",
+"at": 11,
+"width": 2
+},
+"coreA": [
+20,
+5
+],
+"coreB": [
+2,
+5
+],
+"dM": 18.0,
+"dC": 18.0,
+"walk": null,
+"walls": 18,
+"void": 36,
+"ti": 14,
+"volt": 6,
+"ti_own": 7.0,
+"v_own": 3.0,
+"ti_le8": 5,
+"ti_le12": 7,
+"ti_le16": 7,
+"ti1": 3,
+"ti3": 4,
+"ti6": 10,
+"v1": 2,
+"v_le12": 3,
+"ti_reach": 7,
+"cut": 0,
+"cut_d": null
+},
+{
+"map": "gotland",
+"W": 36,
+"H": 36,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+32,
+32
+],
+"coreB": [
+2,
+2
+],
+"dM": 60.0,
+"dC": 30.0,
+"walk": 58,
+"walls": 90,
+"void": 0,
+"ti": 44,
+"volt": 12,
+"ti_own": 22.0,
+"v_own": 6.0,
+"ti_le8": 17,
+"ti_le12": 17,
+"ti_le16": 17,
+"ti1": 3,
+"ti3": 4,
+"ti6": 4,
+"v1": 27,
+"v_le12": 0,
+"ti_reach": 44,
+"cut": 6,
+"cut_d": [
+7,
+7
+]
+},
+{
+"map": "varanger",
+"W": 36,
+"H": 36,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+32,
+32
+],
+"coreB": [
+2,
+2
+],
+"dM": 60.0,
+"dC": 30.0,
+"walk": null,
+"walls": 304,
+"void": 0,
+"ti": 48,
+"volt": 20,
+"ti_own": 24.0,
+"v_own": 10.0,
+"ti_le8": 12,
+"ti_le12": 14,
+"ti_le16": 22,
+"ti1": 3,
+"ti3": 4,
+"ti6": 5,
+"v1": 21,
+"v_le12": 0,
+"ti_reach": 24,
+"cut": 0,
+"cut_d": null
+},
+{
+"map": "lofoten",
+"W": 28,
+"H": 28,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+25,
+25
+],
+"coreB": [
+1,
+1
+],
+"dM": 48.0,
+"dC": 24.0,
+"walk": 44,
+"walls": 350,
+"void": 0,
+"ti": 18,
+"volt": 6,
+"ti_own": 9.0,
+"v_own": 3.0,
+"ti_le8": 3,
+"ti_le12": 3,
+"ti_le16": 3,
+"ti1": 5,
+"ti3": 6,
+"ti6": 21,
+"v1": 21,
+"v_le12": 0,
+"ti_reach": 18,
+"cut": 5,
+"cut_d": [
+4,
+7
+]
+},
+{
+"map": "samso",
+"W": 26,
+"H": 26,
+"sym": "rot",
+"eco": false,
+"pit": null,
+"coreA": [
+21,
+19
+],
+"coreB": [
+3,
+5
+],
+"dM": 32.0,
+"dC": 18.0,
+"walk": 35,
+"walls": 42,
+"void": 0,
+"ti": 20,
+"volt": 6,
+"ti_own": 10.0,
+"v_own": 3.0,
+"ti_le8": 4,
+"ti_le12": 7,
+"ti_le16": 10,
+"ti1": 5,
+"ti3": 7,
+"ti6": 12,
+"v1": 9,
+"v_le12": 3,
+"ti_reach": 20,
+"cut": 6,
+"cut_d": [
+12,
+20
+]
+},
+{
+"map": "inari",
+"W": 44,
+"H": 24,
+"sym": "rot",
+"eco": true,
+"pit": {
+"axis": "x",
+"at": 19,
+"width": 6
+},
+"coreA": [
+40,
+11
+],
+"coreB": [
+2,
+11
+],
+"dM": 38.0,
+"dC": 38.0,
+"walk": null,
+"walls": 0,
+"void": 144,
+"ti": 80,
+"volt": 20,
+"ti_own": 40.0,
+"v_own": 10.0,
+"ti_le8": 10,
+"ti_le12": 26,
+"ti_le16": 38,
+"ti1": 3,
+"ti3": 3,
+"ti6": 4,
+"v1": 12,
+"v_le12": 2,
+"ti_reach": 40,
+"cut": 0,
+"cut_d": null
+}
+]

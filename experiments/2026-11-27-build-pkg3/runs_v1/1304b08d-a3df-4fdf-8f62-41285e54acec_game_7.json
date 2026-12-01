@@ -1,0 +1,127 @@
+{
+ "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_7",
+ "team": "Pantheon",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 1503257460,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 467
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 467
+   }
+  ],
+  "rounds": [
+   467,
+   467
+  ],
+  "cpu": {
+   "turns": 2726,
+   "p50": 175,
+   "p99": 569,
+   "max": 838,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 467
+  },
+  "c1log": {
+   "r_div": 236,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 236,
+    "raid start": 237,
+    "raid target": 238,
+    "raid pause": 266,
+    "raid spike": 328
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": 284,
+   "first": {
+    "pass enter": 27,
+    "pass none": 150,
+    "pass spike": 284
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 467
+  },
+  "pkg3log": {
+   "r_div": 236,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 27,
+    "raid waitsum": 99,
+    "pass none": 150,
+    "raid name": 236,
+    "raid start": 237,
+    "raid target": 238,
+    "raid pause": 266,
+    "pass spike": 284,
+    "raid spike": 348
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_235",
+  "react_from": 235,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 27,
+   "raid waitsum": 99,
+   "pass none": 150,
+   "raid name": 236,
+   "raid start": 237,
+   "raid target": 238,
+   "raid pause": 266,
+   "pass spike": 284,
+   "raid spike": 364
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 14268,
+   "p50": 16,
+   "p99": 406,
+   "max": 1252,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

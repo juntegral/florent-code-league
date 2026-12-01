@@ -1,0 +1,6 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-review/raidlife.py
+raids 59 | no end line in the game: 8 | end after close: 25
+  why=dead: 10, rounds [93, 156, 164, 168, 179, 186, 203, 330, 381, 447]
+  why=hit: 20, rounds [25, 42, 54, 56, 57, 60, 77, 87, 109, 120, 151, 164, 207, 218, 232, 240, 245, 318, 364, 611]
+  why=nocand: 20, rounds [32, 37, 42, 42, 86, 107, 136, 178, 199, 235, 242, 260, 288, 299, 355, 412, 462, 563, 868, 914]
+  why=nopath: 1, rounds [215]

@@ -1,0 +1,29 @@
+base v rusht senja B s1: W core_destroyed r93 Ti 640/670 
+var v rusht senja B s1: W core_destroyed r93 Ti 640/670 
+base v cutt senja B s1: W core_destroyed r104 Ti 790/860 
+var v cutt senja B s1: W core_destroyed r104 Ti 790/860 
+base v mirror senja B s1: W core_destroyed r196 Ti 1120/470 
+var v mirror senja B s1: W core_destroyed r196 Ti 1120/470 
+base v rusht senja B s2: W core_destroyed r93 Ti 640/670 
+var v rusht senja B s2: W core_destroyed r93 Ti 640/670 
+base v cutt senja B s2: W core_destroyed r104 Ti 790/860 
+var v cutt senja B s2: W core_destroyed r104 Ti 790/860 
+base v mirror senja B s2: W core_destroyed r196 Ti 1120/470 
+var v mirror senja B s2: W core_destroyed r196 Ti 1120/470 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    rusht                         cutt                          mirror                        
+base      2/2   640/  670 +2-0          2/2   790/  860 +2-0          2/2  1120/  470 +2-0          
+var       2/2   640/  670 +2-0          2/2   790/  860 +2-0          2/2  1120/  470 +2-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+rusht      pairs=2 L->W 0  W->L 0
+cutt       pairs=2 L->W 0  W->L 0
+mirror     pairs=2 L->W 0  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = cutt 1.00 (2/2), Ti margin -70
+var        worst = cutt 1.00 (2/2), Ti margin -70
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 12

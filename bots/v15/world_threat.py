@@ -22,6 +22,8 @@ A turret known only from the core's report (Builder.read_comms: kind unknown, no
 debug.threat_check (diagnosis only) compares the masks with MapMem's own counts on every builder turn (check)."""
 from fcode import EntityType, Position
 
+from mapmem import K_CONV as K_CONV_, K_HARV as K_HARV_
+
 
 class Threat:
     __slots__ = ("ver", "spikes", "sentinels", "gunners", "spike_reach", "line_reach", "lines")
@@ -137,3 +139,61 @@ def check(b, ct):
     st["threat_checks"] = st.get("threat_checks", 0) + 1
     if bad:
         st["threat_mismatch"] = st.get("threat_mismatch", 0) + 1
+
+
+# ---- claim.backoff (v33r, docs/build-v33r-2026-11-29.md 2)
+def backoff_note(b, ct, r):
+    """claim.backoff: each harvester / conveyor of mine my map saw disappear this round (MapMem.lost) on a tile inside a
+    known enemy spike's or turret's reach is kept in b.bo_kill with the round."""
+    th = threat(b.mem, ct)
+    reach = th.spike_reach | th.line_reach
+    if not reach:
+        return
+    for k, tm, i in b.mem.lost:
+        if tm == 1 and k in (K_HARV_, K_CONV_) and has(reach, i):
+            b.bo_kill[i] = r
+
+
+def backoff_on(b, ct, i, r):
+    """claim.backoff: tile i is kept (a building of mine died there fewer than claim.backoff rounds ago) and still inside a
+    known enemy reach."""
+    k = b.bo_kill.get(i)
+    if k is None:
+        return False
+    if r - k >= b.cp.backoff:
+        del b.bo_kill[i]
+        return False
+    th = threat(b.mem, ct)
+    return has(th.spike_reach | th.line_reach, i)
+
+
+# ---- v49 turret.face_multi: threat tiles on a hypothetical turret's raw line (facts only; the choice is the caller's)
+def threat_tiles(mem, ct):
+    """The tiles (i = y * W + x) of the enemy turrets this unit knows and of the enemy builders in its sight, cached for
+    the round on mem (mem.ft_r, mem.ft)."""
+    r = ct.get_current_round()
+    if getattr(mem, "ft_r", None) == r:
+        return mem.ft
+    W = mem.W
+    out = set(mem.eturrets.keys())
+    try:
+        me = ct.get_team()
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                q = ct.get_position(u)
+                out.add(q.y * W + q.x)
+    except Exception:
+        pass
+    mem.ft_r = r
+    mem.ft = out
+    return out
+
+
+def line_k(mem, ct, g, d, typ, tiles):
+    """How many of tiles lie on the raw line of a turret of kind typ on tile g facing d (ct.get_attackable_tiles_from:
+    R-TUR-02, gunner 3 / 2, sentinel 5 / 4). 0 on an engine error."""
+    W = mem.W
+    try:
+        return sum(1 for q in ct.get_attackable_tiles_from(Position(g % W, g // W), d, typ) if q.y * W + q.x in tiles)
+    except Exception:
+        return 0

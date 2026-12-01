@@ -1,0 +1,64 @@
+$ (2026-11-29, rebuilt on V34E) S=<S> bash experiments/2026-11-29-v34d/all.sh; python3 -I experiments/2026-11-29-v34d/summ.py <S>   (tested snapshot v34d hash 3049fb24e064121b; v34e = the active folder 0632cdf7b8f991ef; seed 1, --tle 10)
+v34d_dovre_A_s1              L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+v34d_dovre_B_s1              W 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+v34d_fano_A_s1               L  184 core_destroyed     DLrush={'open': 2, 'spike': 1, 'sentinel': 1} enemy_turrets_placed=9
+v34d_fano_B_s1               W  194 core_destroyed     DLrush={'sentinel': 2, 'open': 10, 'spike': 2} enemy_turrets_placed=8
+v34d_hallands_A_s1           L 1000 titanium_collected DLrush={'open': 3, 'spike': 1} enemy_turrets_placed=7
+v34d_hallands_B_s1           W  484 core_destroyed     DLrush={} enemy_turrets_placed=4
+v34d_heimaey_A_s1            L  242 core_destroyed     DLrush={'open': 3, 'sentinel': 1} enemy_turrets_placed=8
+v34d_heimaey_B_s1            W  224 core_destroyed     DLrush={} enemy_turrets_placed=4
+v34d_senja_A_s1              W  176 core_destroyed     DLrush={'open': 5, 'sentinel': 3} enemy_turrets_placed=5
+v34d_senja_B_s1              W  157 core_destroyed     DLrush={} enemy_turrets_placed=1
+v34d_tjorn_A_s1              L  202 core_destroyed     DLrush={'open': 4, 'sentinel': 3, 'spike': 2} enemy_turrets_placed=6
+v34d_tjorn_B_s1              W  227 core_destroyed     DLrush={} enemy_turrets_placed=3
+v34dlog_dovre_A_s1           L 1000 titanium_collected err=0 max_us=1309 over10=0 tmo_lines=0 rush={}
+v34dlog_dovre_B_s1           W 1000 titanium_collected err=0 max_us=1591 over10=0 tmo_lines=0 rush={}
+v34dlog_fano_A_s1            L  184 core_destroyed     err=0 max_us=929 over10=0 tmo_lines=0 rush={'spike': 1, 'sentinel': 1}
+v34dlog_fano_B_s1            W  194 core_destroyed     err=0 max_us=690 over10=0 tmo_lines=0 rush={'sentinel': 2, 'spike': 2}
+v34dlog_hallands_A_s1        L 1000 titanium_collected err=0 max_us=2102 over10=0 tmo_lines=0 rush={'spike': 1}
+v34dlog_hallands_B_s1        W  484 core_destroyed     err=0 max_us=1136 over10=0 tmo_lines=0 rush={}
+v34dlog_heimaey_A_s1         L  242 core_destroyed     err=0 max_us=657 over10=0 tmo_lines=0 rush={'sentinel': 1}
+v34dlog_heimaey_B_s1         W  224 core_destroyed     err=0 max_us=1015 over10=0 tmo_lines=0 rush={}
+v34dlog_senja_A_s1           W  176 core_destroyed     err=0 max_us=763 over10=0 tmo_lines=0 rush={'sentinel': 3}
+v34dlog_senja_B_s1           W  157 core_destroyed     err=0 max_us=797 over10=0 tmo_lines=0 rush={}
+v34dlog_tjorn_A_s1           L  202 core_destroyed     err=0 max_us=773 over10=0 tmo_lines=0 rush={'sentinel': 3, 'spike': 2}
+v34dlog_tjorn_B_s1           W  227 core_destroyed     err=0 max_us=959 over10=0 tmo_lines=0 rush={}
+rusht:v34d_dovre             L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+rusht:v34d_fano              L  145 core_destroyed     DLrush={'open': 1, 'spike': 1} enemy_turrets_placed=8
+rusht:v34d_hallands          W  731 core_destroyed     DLrush={} enemy_turrets_placed=4
+rusht:v34d_heimaey           L  194 core_destroyed     DLrush={'open': 8, 'attack': 1, 'spike': 3} enemy_turrets_placed=8
+rusht:v34d_senja             W  179 core_destroyed     DLrush={'open': 9, 'sentinel': 6} enemy_turrets_placed=10
+rusht:v34d_tjorn             L  242 core_destroyed     DLrush={'open': 5, 'spike': 2} enemy_turrets_placed=6
+rusht:v34e_dovre             L 1000 titanium_collected DLrush={} enemy_turrets_placed=0
+rusht:v34e_fano              L  156 core_destroyed     DLrush={} enemy_turrets_placed=9
+rusht:v34e_hallands          W  731 core_destroyed     DLrush={} enemy_turrets_placed=4
+rusht:v34e_heimaey           L  276 core_destroyed     DLrush={} enemy_turrets_placed=9
+rusht:v34e_senja             L  103 core_destroyed     DLrush={} enemy_turrets_placed=5
+rusht:v34e_tjorn             L  446 core_destroyed     DLrush={} enemy_turrets_placed=9
+
+$ v34e vs v34e mirror, seed 1
+senja B 157 core_destroyed
+fano B 188 core_destroyed
+dovre B 1000 titanium_collected
+hallands B 484 core_destroyed
+tjorn B 227 core_destroyed
+heimaey B 224 core_destroyed
+EXIT 0
+
+$ python3 -I experiments/2026-11-29-v34d/mkup.py <S>/upc HEAD (d1eb6ea)
+rev HEAD d1eb6ea212200d344af5a7f3df702083c6d526c5
+v33x       main_v33x.py           files=29 hash=092b1f4bc4ac0d3d
+v34e       main_v34e.py           files=29 hash=b5cc69a709f51f22
+v34elog    c_log_v34e.py          files=29 hash=a17d54e02de656d0
+v34d       main_v34d.py           files=29 hash=3049fb24e064121b
+v34dlog    c_log_v34d.py          files=29 hash=d9158007d6b77e0a
+v33xlog    c_log_v33x.py          files=29 hash=2b4a02438cf4f52f
+rusht      c_log_rusht.py         files=29 hash=6876f42a3e1e9f16
+$ identity: committed folder vs tested snapshot
+committed senja A 176 1450 1260
+committed fano B 194 700 1300
+committed hallands B 1000 440 6710
+tested v34d_senja_A_s1 A 176 1450 1260
+tested v34d_fano_B_s1 B 194 700 1300
+tested v34d_hallands_A_s1 B 1000 440 6710
+EXIT 0

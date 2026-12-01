@@ -1,0 +1,86 @@
+{
+ "gid": "6fb6ec3e-ba3c-4afa-afcc-5fc80ad4dbec_game_7",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "A",
+ "seed": 1431054102,
+ "version": 27,
+ "identity_pkg2": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 306
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 306
+    }
+   ],
+   "rounds": [
+    306,
+    306
+   ],
+   "cpu": {
+    "turns": 2001,
+    "p50": 165,
+    "p99": 686,
+    "max": 950,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg2log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg2": null,
+  "result_same": true,
+  "rounds": [
+   306,
+   306
+  ]
+ },
+ "r_div": {
+  "pkg2log": null,
+  "nom1log": 15,
+  "nom2log": null
+ },
+ "pairs": {
+  "nom1": {
+   "r_div_arm": null,
+   "r_div_cf": 15,
+   "react_from": 14,
+   "arm_react_replay": "react_pkg2log_14.replay26",
+   "cf_react_replay": "react_nom1log_14.replay26",
+   "r_part": 15,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 306
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 306,
+    "cf": 1000
+   }
+  },
+  "nom2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

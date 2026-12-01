@@ -1,0 +1,112 @@
+{
+ "gid": "9d60371b-a4ba-4122-9eb1-2261ebc5fb3a_game_7",
+ "team": "Torsko",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 214889732,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 160
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 160
+    }
+   ],
+   "rounds": [
+    160,
+    160
+   ],
+   "cpu": {
+    "turns": 971,
+    "p50": 165,
+    "p99": 745,
+    "max": 941,
+    "tle": 0,
+    "core_p99": 710,
+    "core_max": 812
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   160,
+   160
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 20,
+  "nok2log": 124
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": 124,
+   "react_from": 123,
+   "arm_react": "react_pkg4log_123",
+   "cf_react": "react_nok2log_123",
+   "r_part": 124,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 160
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 161
+    }
+   },
+   "rounds": {
+    "arm": 160,
+    "cf": 161
+   }
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 20,
+   "react_from": 19,
+   "arm_react": "react_pkg4log_19",
+   "cf_react": "react_nok1log_19",
+   "r_part": 20,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 160
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 169
+    }
+   },
+   "rounds": {
+    "arm": 160,
+    "cf": 169
+   }
+  }
+ }
+}

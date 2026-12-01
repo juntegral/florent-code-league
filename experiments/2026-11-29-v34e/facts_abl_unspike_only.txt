@@ -1,0 +1,14 @@
+$ python3 -I experiments/2026-11-29-v34e/facts.py /tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v34e v34eu v33x 1
+senja     seat A L r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 4 them 2 | clast us 0 them 2 | tle 0 max_us 921
+senja     seat B W r157  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 2 them 4 | clast us 2 them 0 | tle 0 max_us 781
+fano      seat A L r165  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 26 | c150 us 0 them 3 | clast us 0 them 3 | tle 0 max_us 620
+fano      seat B W r243  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 0 | c150 us 3 them 0 | clast us 3 them 0 | tle 0 max_us 846
+dovre     seat A L r1000 titanium_collected   err 0 | spike-killed builders us 4 them 4 | unspike dots 20 | c150 us 2 them 2 | clast us 0 them 2 | tle 0 max_us 1173
+dovre     seat B W r1000 titanium_collected   err 0 | spike-killed builders us 1 them 12 | unspike dots 10 | c150 us 2 them 3 | clast us 3 them 0 | tle 0 max_us 1782
+hallands  seat A W r731  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 13 | c150 us 0 them 0 | clast us 3 them 0 | tle 0 max_us 1672
+hallands  seat B L r891  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 39 | c150 us 0 them 0 | clast us 0 them 3 | tle 0 max_us 1745
+tjorn     seat A L r343  core_destroyed       err 0 | spike-killed builders us 0 them 5 | unspike dots 25 | c150 us 4 them 3 | clast us 0 them 2 | tle 0 max_us 736
+tjorn     seat B L r529  core_destroyed       err 0 | spike-killed builders us 0 them 5 | unspike dots 23 | c150 us 4 them 2 | clast us 0 them 1 | tle 0 max_us 787
+heimaey   seat A L r224  core_destroyed       err 0 | spike-killed builders us 0 them 1 | unspike dots 24 | c150 us 4 them 7 | clast us 0 them 5 | tle 0 max_us 1145
+heimaey   seat B W r241  core_destroyed       err 0 | spike-killed builders us 0 them 0 | unspike dots 2 | c150 us 7 them 1 | clast us 7 them 0 | tle 0 max_us 815
+TOTAL {'W': 5, 'err': 0, 'sk_us': 5, 'sk_them': 28, 'tle': 0, 'c150_us': 32, 'c150_them': 27, 'us_dots': 184, 'max_us': 1782}

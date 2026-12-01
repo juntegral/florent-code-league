@@ -1,0 +1,73 @@
+cores {'A': (2, 11), 'B': (32, 11)} winner A core_destroyed 553
+==== core A (2, 11)
+   y 8 x-1..  .......
+   y 9 x-1..  .......
+   y10 x-1..  .......
+   y11 x-1..  ..CC..T
+   y12 x-1..  ..CC..T
+   y13 x-1..  .......
+   y14 x-1..  .......
+   y15 x-1..  .......
+  d1 (4,11)[.] oconv4-end
+  d1 (4,12)[.] oconv2-end
+  d2 (4,9)[.] omine153-end
+  d2 (4,14)[.] omine122-end
+  d2 (5,9)[.] omine151-end
+  d2 (5,10)[.] oconv31-end
+  d2 (5,11)[.] oconv33-end
+  d2 (5,12)[.] oconv7-444 ospik444-466 oconv469-end
+  d2 (5,13)[.] oconv30-442 ospik442-467 oconv470-end
+  d2 (5,14)[.] omine120-442 omine453-end
+  d3 (6,8)[.] omine298-end
+  d3 (6,9)[.] ogunn496-517
+  d3 (6,10)[.] oconv31-79 oconv100-210 ospik210-237 oconv251-476 oconv487-end
+  d3 (6,11)[T] oharv30-401 oharv401-end
+  d3 (6,12)[T] oharv6-405 oharv405-410 oharv410-446 oharv461-end
+  d3 (6,13)[.] oconv27-278 oconv289-428 Espik441-447 oconv468-end
+  enemy builders entering ring (round, x, y, thrown?) born died: [((249, 6, 8, False), 3, 282), ((498, 6, 10, False), 2, None)]
+==== core B (32, 11)
+   y 8 x29.. ....... 
+   y 9 x29.. ....... 
+   y10 x29.. ....... 
+   y11 x29.. T..CC.. 
+   y12 x29.. T..CC.. 
+   y13 x29.. ....... 
+   y14 x29.. ....... 
+   y15 x29.. ....... 
+  d1 (31,11)[.] oconv1-75 Ebarr90-181
+  d1 (31,12)[.] oconv5-130
+  d1 (31,13)[.] ospik504-513 ospik528-538
+  d1 (32,10)[.] oconv7-49 Ebarr100-121 oconv300-309
+  d1 (32,13)[.] oconv13-117
+  d1 (33,10)[.] Ebarr98-121 Ebarr502-end
+  d1 (34,10)[.] oconv120-187
+  d1 (34,11)[.] oconv116-183
+  d1 (34,13)[.] Egunn483-end
+  d2 (30,9)[.] ospik46-60
+  d2 (30,10)[.] Espik70-88 ospik172-297
+  d2 (30,11)[.] oconv3-75
+  d2 (30,12)[.] oconv6-83 Espik125-533
+  d2 (31,9)[.] Espik44-59
+  d2 (32,9)[.] oconv9-49 Espik304-end
+  d2 (32,14)[.] oconv15-95 ospik548-end
+  d2 (33,9)[.] ospik112-175
+  d2 (33,14)[.] Espik112-end
+  d2 (34,9)[.] oconv122-167
+  d2 (35,9)[.] oconv150-167
+  d2 (35,11)[.] Espik178-end
+  d2 (35,14)[.] Esent500-end
+  d3 (29,9)[.] ospik75-89
+  d3 (29,11)[T] oharv5-36 oharv63-79 Ebarr83-181
+  d3 (29,12)[T] oharv8-36 Ebarr74-end
+  d3 (29,13)[.] ospik28-46 Espik78-end
+  d3 (31,8)[.] Espik60-end
+  d3 (32,8)[.] oconv17-49 Esent500-end
+  d3 (32,15)[.] oconv17-95
+  d3 (33,15)[.] Espik90-end
+  d3 (34,8)[.] oconv124-140 Espik162-end
+  d3 (35,8)[.] oconv152-167
+  enemy builders entering ring (round, x, y, thrown?) born died: [((34, 29, 9, False), 3, None), ((75, 29, 14, False), 4, None)]
+deaths of A by shooter: [(('spike', 'self/none'), 19), (('conveyor', 'self/none'), 14), (('conveyor', 'spike@(7,11)'), 6), (('conveyor', 'spike@(7,12)'), 5), (('harvester', 'self/none'), 4), (('conveyor', 'spike@(7,9)'), 4), (('conveyor', 'spike@(14,12)'), 3), (('conveyor', 'spike@(8,12)'), 3), (('conveyor', 'spike@(8,10)'), 3), (('conveyor', 'spike@(6,13)'), 2), (('conveyor', 'spike@(8,8)'), 2), (('harvester', 'spike@(14,12)'), 2), (('conveyor', 'spike@(8,9)'), 2), (('gunner', 'self/none'), 2), (('barrier', 'spike@(30,10)'), 2), (('barrier', 'spike@(33,9)'), 2), (('spike', 'spike@(29,9)'), 1), (('mine', 'spike@(6,13)'), 1), (('spike', 'spike@(31,13)'), 1), (('mine', 'spike@(8,9)'), 1), (('spike', 'spike@(30,9)'), 1), (('harvester', 'spike@(6,13)'), 1), (('spike', 'spike@(29,13)'), 1)]
+deaths of B by shooter: [(('conveyor', 'spike@(34,8)'), 4), (('conveyor', 'spike@(33,7)'), 4), (('spike', 'self/none'), 4), (('conveyor', 'spike@(31,9)'), 3), (('conveyor', 'spike@(31,8)'), 3), (('launcher', 'self/none'), 3), (('conveyor', 'spike@(33,15)'), 3), (('harvester', 'spike@(28,12)'), 2), (('spike', 'spike@(7,10)'), 2), (('conveyor', 'spike@(26,15)'), 2), (('conveyor', 'spike@(30,10)'), 2), (('conveyor', 'spike@(35,11)'), 2), (('conveyor', 'spike@(28,15)'), 2), (('spike', 'spike@(8,12)'), 1), (('conveyor', 'spike@(29,13)'), 1), (('spike', 'gunner@(34,13)'), 1), (('spike', 'spike@(9,11)'), 1), (('conveyor', 'spike@(33,14)'), 1), (('harvester', 'spike@(30,10)'), 1), (('spike', 'spike@(34,8)'), 1), (('spike', 'spike@(5,13)'), 1), (('spike', 'spike@(8,10)'), 1), (('spike', 'spike@(7,13)'), 1), (('spike', 'spike@(7,12)'), 1), (('spike', 'builder@(None,None)'), 1)]
+Ticol per 100 A [0, 740, 1240, 2050, 3560, 4720]
+Ticol per 100 B [0, 440, 440, 440, 440, 440]

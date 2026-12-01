@@ -1,0 +1,867 @@
+{
+ "throw_range": 2,
+ "choke_max": 4,
+ "maps": {
+  "aland": {
+   "size": [
+    32,
+    32
+   ],
+   "pit": null,
+   "core0": [
+    3,
+    3
+   ],
+   "core1": [
+    27,
+    27
+   ],
+   "walk_dist": 46,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 2,
+   "any_gap_at": [
+    [
+     8,
+     5
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 2,
+   "ti": {
+    "total": 22,
+    "side0": 6,
+    "side1": 6,
+    "central": 10,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "volt": {
+    "total": 8,
+    "side0": 1,
+    "side1": 1,
+    "central": 6,
+    "unreach_both": 0,
+    "nearest0": 21,
+    "nearest1": 21
+   },
+   "central_ore": 16,
+   "class": "walkable-choke",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "andoya": {
+   "size": [
+    24,
+    18
+   ],
+   "pit": {
+    "axis": "x",
+    "at": 11,
+    "width": 2
+   },
+   "core0": [
+    2,
+    5
+   ],
+   "core1": [
+    20,
+    5
+   ],
+   "walk_dist": null,
+   "throw_range": 2,
+   "pit_gap": 2,
+   "pit_gap_at": [
+    [
+     10,
+     0
+    ],
+    [
+     13,
+     0
+    ]
+   ],
+   "any_gap": 2,
+   "any_gap_at": [
+    [
+     10,
+     0
+    ],
+    [
+     13,
+     0
+    ]
+   ],
+   "throw_ok": true,
+   "choke_cut": null,
+   "ti": {
+    "total": 14,
+    "side0": 7,
+    "side1": 7,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "volt": {
+    "total": 6,
+    "side0": 3,
+    "side1": 3,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 3,
+    "nearest1": 3
+   },
+   "central_ore": 0,
+   "class": "throw-only",
+   "flags": []
+  },
+  "dovre": {
+   "size": [
+    31,
+    31
+   ],
+   "pit": null,
+   "core0": [
+    2,
+    2
+   ],
+   "core1": [
+    27,
+    27
+   ],
+   "walk_dist": 48,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     9,
+     1
+    ],
+    [
+     11,
+     1
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 4,
+   "ti": {
+    "total": 14,
+    "side0": 6,
+    "side1": 6,
+    "central": 2,
+    "unreach_both": 0,
+    "nearest0": 3,
+    "nearest1": 3
+   },
+   "volt": {
+    "total": 8,
+    "side0": 2,
+    "side1": 2,
+    "central": 4,
+    "unreach_both": 0,
+    "nearest0": 21,
+    "nearest1": 21
+   },
+   "central_ore": 6,
+   "class": "walkable-choke",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "fano": {
+   "size": [
+    16,
+    16
+   ],
+   "pit": null,
+   "core0": [
+    3,
+    3
+   ],
+   "core1": [
+    11,
+    11
+   ],
+   "walk_dist": 14,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     8,
+     2
+    ],
+    [
+     10,
+     2
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 8,
+   "ti": {
+    "total": 6,
+    "side0": 2,
+    "side1": 2,
+    "central": 2,
+    "unreach_both": 0,
+    "nearest0": 6,
+    "nearest1": 6
+   },
+   "volt": {
+    "total": 8,
+    "side0": 1,
+    "side1": 1,
+    "central": 6,
+    "unreach_both": 0,
+    "nearest0": 5,
+    "nearest1": 5
+   },
+   "central_ore": 8,
+   "class": "walkable-open",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "gotland": {
+   "size": [
+    36,
+    36
+   ],
+   "pit": null,
+   "core0": [
+    2,
+    2
+   ],
+   "core1": [
+    32,
+    32
+   ],
+   "walk_dist": 61,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     2,
+     13
+    ],
+    [
+     4,
+     13
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 6,
+   "ti": {
+    "total": 44,
+    "side0": 22,
+    "side1": 22,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "volt": {
+    "total": 12,
+    "side0": 3,
+    "side1": 3,
+    "central": 6,
+    "unreach_both": 0,
+    "nearest0": 28,
+    "nearest1": 28
+   },
+   "central_ore": 6,
+   "class": "walkable-open",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "hallands": {
+   "size": [
+    31,
+    31
+   ],
+   "pit": null,
+   "core0": [
+    1,
+    1
+   ],
+   "core1": [
+    28,
+    28
+   ],
+   "walk_dist": 52,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     6,
+     3
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 6,
+   "ti": {
+    "total": 14,
+    "side0": 7,
+    "side1": 7,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 10,
+    "nearest1": 10
+   },
+   "volt": {
+    "total": 8,
+    "side0": 3,
+    "side1": 3,
+    "central": 2,
+    "unreach_both": 0,
+    "nearest0": 24,
+    "nearest1": 24
+   },
+   "central_ore": 2,
+   "class": "walkable-open",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "heimaey": {
+   "size": [
+    26,
+    20
+   ],
+   "pit": null,
+   "core0": [
+    3,
+    5
+   ],
+   "core1": [
+    21,
+    13
+   ],
+   "walk_dist": 24,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     15,
+     2
+    ],
+    [
+     17,
+     2
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 6,
+   "ti": {
+    "total": 20,
+    "side0": 9,
+    "side1": 9,
+    "central": 2,
+    "unreach_both": 0,
+    "nearest0": 7,
+    "nearest1": 7
+   },
+   "volt": {
+    "total": 8,
+    "side0": 4,
+    "side1": 4,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 8,
+    "nearest1": 8
+   },
+   "central_ore": 2,
+   "class": "walkable-open",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "inari": {
+   "size": [
+    44,
+    24
+   ],
+   "pit": {
+    "axis": "x",
+    "at": 19,
+    "width": 6
+   },
+   "core0": [
+    2,
+    11
+   ],
+   "core1": [
+    40,
+    11
+   ],
+   "walk_dist": null,
+   "throw_range": 2,
+   "pit_gap": 6,
+   "pit_gap_at": [
+    [
+     18,
+     0
+    ],
+    [
+     25,
+     0
+    ]
+   ],
+   "any_gap": 6,
+   "any_gap_at": [
+    [
+     18,
+     0
+    ],
+    [
+     25,
+     0
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": null,
+   "ti": {
+    "total": 80,
+    "side0": 40,
+    "side1": 40,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "volt": {
+    "total": 20,
+    "side0": 10,
+    "side1": 10,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 13,
+    "nearest1": 13
+   },
+   "central_ore": 0,
+   "class": "sealed",
+   "flags": []
+  },
+  "lofoten": {
+   "size": [
+    28,
+    28
+   ],
+   "pit": null,
+   "core0": [
+    1,
+    1
+   ],
+   "core1": [
+    25,
+    25
+   ],
+   "walk_dist": 46,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 5,
+   "ti": {
+    "total": 18,
+    "side0": 3,
+    "side1": 3,
+    "central": 12,
+    "unreach_both": 0,
+    "nearest0": 6,
+    "nearest1": 6
+   },
+   "volt": {
+    "total": 6,
+    "side0": 0,
+    "side1": 0,
+    "central": 6,
+    "unreach_both": 0,
+    "nearest0": 22,
+    "nearest1": 22
+   },
+   "central_ore": 18,
+   "class": "walkable-open",
+   "flags": [
+    "center-contest"
+   ]
+  },
+  "oresund": {
+   "size": [
+    30,
+    20
+   ],
+   "pit": {
+    "axis": "x",
+    "at": 13,
+    "width": 4
+   },
+   "core0": [
+    3,
+    9
+   ],
+   "core1": [
+    25,
+    9
+   ],
+   "walk_dist": null,
+   "throw_range": 2,
+   "pit_gap": 4,
+   "pit_gap_at": [
+    [
+     12,
+     0
+    ],
+    [
+     17,
+     0
+    ]
+   ],
+   "any_gap": 4,
+   "any_gap_at": [
+    [
+     12,
+     0
+    ],
+    [
+     17,
+     0
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": null,
+   "ti": {
+    "total": 16,
+    "side0": 8,
+    "side1": 8,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 5,
+    "nearest1": 5
+   },
+   "volt": {
+    "total": 12,
+    "side0": 6,
+    "side1": 6,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 7,
+    "nearest1": 7
+   },
+   "central_ore": 0,
+   "class": "sealed",
+   "flags": []
+  },
+  "samso": {
+   "size": [
+    26,
+    26
+   ],
+   "pit": null,
+   "core0": [
+    3,
+    5
+   ],
+   "core1": [
+    21,
+    19
+   ],
+   "walk_dist": 37,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     21
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 6,
+   "ti": {
+    "total": 20,
+    "side0": 10,
+    "side1": 10,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 6,
+    "nearest1": 6
+   },
+   "volt": {
+    "total": 6,
+    "side0": 3,
+    "side1": 3,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 10,
+    "nearest1": 10
+   },
+   "central_ore": 0,
+   "class": "walkable-open",
+   "flags": []
+  },
+  "senja": {
+   "size": [
+    26,
+    26
+   ],
+   "pit": null,
+   "core0": [
+    18,
+    3
+   ],
+   "core1": [
+    18,
+    21
+   ],
+   "walk_dist": 24,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 4,
+   "ti": {
+    "total": 20,
+    "side0": 10,
+    "side1": 10,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 5,
+    "nearest1": 5
+   },
+   "volt": {
+    "total": 6,
+    "side0": 3,
+    "side1": 3,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "central_ore": 0,
+   "class": "walkable-choke",
+   "flags": []
+  },
+  "sognefjord": {
+   "size": [
+    36,
+    24
+   ],
+   "pit": {
+    "axis": "x",
+    "at": 17,
+    "width": 2
+   },
+   "core0": [
+    2,
+    11
+   ],
+   "core1": [
+    32,
+    11
+   ],
+   "walk_dist": null,
+   "throw_range": 2,
+   "pit_gap": 2,
+   "pit_gap_at": [
+    [
+     16,
+     1
+    ],
+    [
+     19,
+     1
+    ]
+   ],
+   "any_gap": 2,
+   "any_gap_at": [
+    [
+     16,
+     1
+    ],
+    [
+     19,
+     1
+    ]
+   ],
+   "throw_ok": true,
+   "choke_cut": null,
+   "ti": {
+    "total": 16,
+    "side0": 8,
+    "side1": 8,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 3,
+    "nearest1": 3
+   },
+   "volt": {
+    "total": 8,
+    "side0": 4,
+    "side1": 4,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 12,
+    "nearest1": 12
+   },
+   "central_ore": 0,
+   "class": "throw-only",
+   "flags": []
+  },
+  "tjorn": {
+   "size": [
+    22,
+    18
+   ],
+   "pit": null,
+   "core0": [
+    3,
+    13
+   ],
+   "core1": [
+    17,
+    13
+   ],
+   "walk_dist": 18,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 1,
+   "any_gap_at": [
+    [
+     6,
+     11
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": 3,
+   "ti": {
+    "total": 14,
+    "side0": 7,
+    "side1": 7,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 6,
+    "nearest1": 6
+   },
+   "volt": {
+    "total": 4,
+    "side0": 2,
+    "side1": 2,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 6,
+    "nearest1": 6
+   },
+   "central_ore": 0,
+   "class": "walkable-choke",
+   "flags": []
+  },
+  "varanger": {
+   "size": [
+    36,
+    36
+   ],
+   "pit": null,
+   "core0": [
+    2,
+    2
+   ],
+   "core1": [
+    32,
+    32
+   ],
+   "walk_dist": null,
+   "throw_range": 2,
+   "pit_gap": null,
+   "pit_gap_at": null,
+   "any_gap": 9,
+   "any_gap_at": [
+    [
+     25,
+     5
+    ],
+    [
+     35,
+     5
+    ]
+   ],
+   "throw_ok": false,
+   "choke_cut": null,
+   "ti": {
+    "total": 48,
+    "side0": 24,
+    "side1": 24,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 4,
+    "nearest1": 4
+   },
+   "volt": {
+    "total": 20,
+    "side0": 10,
+    "side1": 10,
+    "central": 0,
+    "unreach_both": 0,
+    "nearest0": 22,
+    "nearest1": 22
+   },
+   "central_ore": 0,
+   "class": "sealed",
+   "flags": []
+  }
+ }
+}

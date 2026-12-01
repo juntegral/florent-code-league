@@ -1,0 +1,82 @@
+{
+ "date": "2026-11-27",
+ "stage": "4 (independent review of selection argument 13, first round)",
+ "model": "Opus (reviewer)",
+ "sample": "70 server games of experiments/2026-11-27-arg13-count (PKG2 v27 35 + v20 holdn 35); tables on the 60 non-oresund games",
+ "commands": [
+  "FLORENT_SCRATCH=... bash experiments/2026-11-27-arg13-review/rerun13.sh > rerun13_log.txt",
+  "FLORENT_SCRATCH=... python3 -I experiments/2026-11-27-arg13-review/k1review.py > k1review_log.txt",
+  "python3 -I experiments/2026-11-27-arg13-review/h150shift.py > h150shift_log.txt",
+  "python3 -I experiments/2026-11-27-arg13-review/k1perwin.py > k1perwin_log.txt",
+  "python3 -I experiments/2026-11-27-arg13-review/k2dead.py > k2dead_log.txt",
+  "python3 -I experiments/2026-11-27-arg13-review/reg13.py > reg13_log.txt"
+ ],
+ "failed_commands": 0,
+ "no_bot_change": true,
+ "no_server_call": true,
+ "match_info_printed": false,
+ "replays_in_repo": false,
+ "scoring_or_verdict_maps_opened": false,
+ "files": {
+  "README.md": {
+   "bytes": 2800,
+   "sha256_16": "9940ad80ade966d3"
+  },
+  "code_log.txt": {
+   "bytes": 4462,
+   "sha256_16": "83b21cc8f9d53e2d"
+  },
+  "h150shift.py": {
+   "bytes": 2920,
+   "sha256_16": "5a9b535e3ff69965"
+  },
+  "h150shift_log.txt": {
+   "bytes": 810,
+   "sha256_16": "7f9a462470f95d32"
+  },
+  "k1perwin.py": {
+   "bytes": 2336,
+   "sha256_16": "dcf45dba2cf489a6"
+  },
+  "k1perwin_log.txt": {
+   "bytes": 694,
+   "sha256_16": "0952f7eed65be099"
+  },
+  "k1review.py": {
+   "bytes": 13030,
+   "sha256_16": "0fc6d58d61e618e1"
+  },
+  "k1review_log.txt": {
+   "bytes": 3601,
+   "sha256_16": "41639060dd5ebf27"
+  },
+  "k1review_rows.jsonl.gz": {
+   "bytes": 4239,
+   "sha256_16": "7ecee1fb6d12c556"
+  },
+  "k2dead.py": {
+   "bytes": 1819,
+   "sha256_16": "8fc80a2667ae85f5"
+  },
+  "k2dead_log.txt": {
+   "bytes": 296,
+   "sha256_16": "9f7341dc8b5c15ea"
+  },
+  "reg13.py": {
+   "bytes": 1062,
+   "sha256_16": "3d7aa25feadf15ee"
+  },
+  "reg13_log.txt": {
+   "bytes": 751,
+   "sha256_16": "e5c4149d4b735634"
+  },
+  "rerun13.sh": {
+   "bytes": 2286,
+   "sha256_16": "4da9d7edf6b343ac"
+  },
+  "rerun13_log.txt": {
+   "bytes": 463,
+   "sha256_16": "6ed6c7a311bc4e78"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-build-pkg4/pre4.py (35 games)
+
+(라) knowledge of the cover tiles, arm PKG4_K1B26, 30 non-oresund games (oresund truth tiles with >= 16 rounds: 30, never named by design):
+  precision: alerts on a cover tile at r-1/r 200 / 221 = 90.5% (window r-8..r: 200 = 90.5%); stop if < 90%: pass
+  recall: tiles with >= 16 cover rounds (<= r300) named while a cover tile 83 / 94 = 88.3%; stop if < 81%: pass
+  oresund alerts: 0 (must be 0)
+  m4 (balance after the mine < harvester price, DL after): 0
+
+(ㄱ) frame, 30 non-oresund games, 12 with a dividing spike:
+  Cookie   senja    rp= 25 tile=(21, 19) H=1 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=15.0 cost=33.8 window=[23, 24] heard=[(24, '3')] skips=[] waits=[] retry=0
+  EMPEROR  dovre    rp= 61 tile=(28, 25) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=582.5 cost=198.1 
+  EMPEROR  fano     rp= 33 tile=(9, 12) H=1 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=0.0 cost=91.4 window=[32, 32] heard=[] skips=[] waits=[] retry=1
+  EMPEROR  heimaey  rp= 22 tile=(21, 11) H=1 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=0.0 window=[20, 21] heard=[(21, '12')] skips=[] waits=[] retry=0
+  Erebus   dovre    rp= 45 tile=(28, 25) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=627.5 cost=190.4 
+  Erebus   hallands rp= 52 tile=(27, 26) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=45.0 cost=61.8 
+  Erebus   heimaey  rp= 30 tile=(21, 11) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=17.5 cost=60.5 
+  Pantheon hallands rp= 48 tile=(27, 26) H=2 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=0.0 cost=70.2 window=[43, 47] heard=[(44, '6'), (46, '2')] skips=[] waits=[] retry=1
+  Pantheon tjorn    rp= 54 tile=(15, 16) H=1 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=51.0 window=[49, 53] heard=[(50, '8')] skips=[] waits=[] retry=0
+  Torsko   dovre    rp= 76 tile=(5, 2) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=550.0 cost=190.4 
+  Torsko   hallands rp=105 tile=(4, 1) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=247.5 cost=91.2 
+  Torsko   heimaey  rp= 63 tile=(6, 5) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=-305.0 cost=48.9 
+  classes: {'a2': 3, 'hit': 7, 'a1': 2}
+  hits per opponent: {'EMPEROR': 1, 'Erebus': 3, 'Torsko': 3}
+
+stops (12.1):
+  (가) cost misses among hit games 3 / 7 -> pass
+  (나) hit opponents 3 -> pass
+  (다) unexplained misses 0 -> pass
+  (라) see above
+
+mines <= r300 per non-oresund game: [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 7, 9, 9, 10, 10, 10, 10, 11, 12, 13]

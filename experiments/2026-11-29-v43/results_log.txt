@@ -1,0 +1,26 @@
+$ S=/tmp/claude-0/-home-user-florent-code-league/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/v43 bash experiments/2026-11-29-v43/all.sh
+ALLDONE
+$ python3 -I experiments/2026-11-29-v43/summ.py $S
+cutt-v43-fano          v43=B L  196 core_destroyed   err=0 coredead=196 c150=0/4
+rusht-v43-fano         v43=B W  416 core_destroyed   err=0 coredead=- c150=2/1
+rusht-v43-hallands     v43=B W  697 core_destroyed   err=0 coredead=- c150=0/0
+rusht-v43-heimaey      v43=B L  551 core_destroyed   err=0 coredead=551 c150=0/3
+v39-v43-dovre          v43=B L 1000 titanium_collected err=0 coredead=- c150=1/1
+v39-v43-fano           v43=B L 1000 titanium_collected err=0 coredead=- c150=1/3
+v39-v43-hallands       v43=B W  521 core_destroyed   err=0 coredead=- c150=0/0
+v39-v43-heimaey        v43=B W  198 core_destroyed   err=0 coredead=- c150=6/0
+v39-v43-senja          v43=B W  199 core_destroyed   err=0 coredead=- c150=4/4
+v39-v43-tjorn          v43=B W  288 core_destroyed   err=0 coredead=- c150=3/0
+v43-cutt-fano          v43=A W  341 core_destroyed   err=0 coredead=- c150=4/0
+v43-rusht-fano         v43=A L  174 core_destroyed   err=0 coredead=174 c150=0/3
+v43-rusht-hallands     v43=A W 1000 titanium_collected err=0 coredead=- c150=0/0
+v43-rusht-heimaey      v43=A W  745 core_destroyed   err=0 coredead=- c150=1/0
+v43-v39-dovre          v43=A W 1000 titanium_collected err=0 coredead=- c150=2/1
+v43-v39-fano           v43=A L  172 core_destroyed   err=0 coredead=172 c150=0/3
+v43-v39-hallands       v43=A L  412 core_destroyed   err=0 coredead=412 c150=0/0
+v43-v39-heimaey        v43=A L  335 core_destroyed   err=0 coredead=335 c150=1/3
+v43-v39-senja          v43=A L  350 core_destroyed   err=0 coredead=350 c150=2/5
+v43-v39-tjorn          v43=A L 1000 titanium_collected err=0 coredead=- c150=1/4
+# extra (v43log/v42/v40 vs rusht fano, seat A, same command form): v42 B 196 core_destroyed; v43log B 174 core_destroyed; v40 B 461 core_destroyed
+# step chain rusht heimaey seat A (v43log copies during the build): v42log r116 L; +heal_free part 1 r108 L; +part 2 r122 L; +rush_free W r745
+EXIT 0

@@ -23,10 +23,12 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 (turret.py); turrets damage our own buildings (R-TUR-01); attack lines reach 5 tiles straight and 4 diagonally
 (R-TUR-02); the core converts ammo at most once per turn, 2 ammo per Voltium (R-AMMO-01, doc:1713)."""
 import sys
+import world_econ
 
 from fcode import EntityType, Position
 
 import comms
+import spikes
 from mapmem import K_HARV
 from run_dlog import dl
 import world_home
@@ -125,6 +127,12 @@ def fold_heartbeat(b, r, ne):
             b.mem.bkind[t["O"]] == K_HARV and b.mem.bteam[t["O"]] == 1:
         sender |= comms.HB_PEND
     return sender, comms.pack_hb_stamp(r, ne)
+
+
+def finish_on(cfg):
+    """strike.finish (v49): the finish gate's settings (ammo_open, ammo_tl, cap, keep), or False (spikes._siege_off,
+    turret.sentinel_turn)."""
+    return cfg["strike"]["finish"]
 
 
 def holds_fire(cfg):
@@ -301,7 +309,8 @@ class StrikeCtl:
             # the squad: workers not pulsing, those without a claim first, then the lowest numbers
             claimed = set(e["asg"] for e in core.ores.values() if e["state"] == comms.ST_CLAIMED)
             reserve = pressed and self.cfg["gate"]["reserve2"]
-            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull),
+            cands = sorted((n for n in workers if n not in core.pulsers and n not in core.cull
+                            and not (core.raid_off and n == core.raid_num)),       # raid.off (C1-2): not the raider
                            key=lambda n: (1 if n in claimed else 0, n))
             if reserve:
                 # gate.reserve2 (5.4 items 1-2): max(1, min(g_need, home_keep)) builders stay home, and the builders
@@ -438,6 +447,24 @@ def cheb_block(x, y, ex, ey):
     return max(dx, dy)
 
 
+def line_score(mem, W, H, x, y, dx, dy, reach, e):
+    """turret.face_multi (v49) for a sentinel on (x, y) facing (dx, dy) toward the enemy core block e: the tiles of its
+    line (reach tiles; R-SEN-03, a sentinel line is not stopped) on the core's Chebyshev-1 ring (where its healers and
+    last conveyors stand) plus 2 x the known enemy buildings on it (map memory)."""
+    n = 0
+    for k in range(1, reach + 1):
+        qx = x + k * dx
+        qy = y + k * dy
+        if not (0 <= qx < W and 0 <= qy < H):
+            break
+        j = qy * W + qx
+        if cheb_block(qx, qy, e[0], e[1]) == 1 and mem.env[j] not in (2, 5):
+            n += 1
+        if mem.bteam[j] == 2:
+            n += 2
+    return n
+
+
 def spike_near(mem, i):
     W = mem.W
     x = i % W
@@ -491,6 +518,8 @@ class Squad:
         lo = sc["ring_min"]
         hi = sc["ring_max"]
         core = set((e[0] + a, e[1] + c) for a in (0, 1) for c in (0, 1))
+        multi = b.cfg["turret"]["face_multi"]
+        self.face_k = {}
         out = []
         for y in range(max(0, e[1] - hi), min(H, e[1] + 2 + hi)):
             for x in range(max(0, e[0] - hi), min(W, e[0] + 2 + hi)):
@@ -503,16 +532,30 @@ class Squad:
                 if sc["avoid_spike"] and spike_near(mem, i):
                     continue
                 face = None
+                fk = None           # turret.face_multi: (k, k of the base face)
                 for dx, dy, dr in D8:
                     reach = 5 if (dx == 0 or dy == 0) else 4
+                    hit = False
                     for k in range(1, reach + 1):
                         if (x + k * dx, y + k * dy) in core:
-                            face = dr
+                            hit = True
                             break
-                    if face is not None:
+                    if not hit:
+                        continue
+                    if not multi:
+                        face = dr
                         break
+                    kk = line_score(mem, W, H, x, y, dx, dy, reach, e)
+                    if face is None:
+                        face = dr
+                        fk = (kk, kk)
+                    elif kk > fk[0]:
+                        face = dr
+                        fk = (kk, fk[1])
                 if face is None:
                     continue
+                if fk is not None and fk[0] > fk[1]:
+                    self.face_k[i] = fk
                 stand = [v for v, dd in mem.nbrs(i) if b.standable(v) and v not in mem.mines]
                 if not stand:
                     continue
@@ -535,6 +578,8 @@ class Squad:
                     self.arrived_sent = True
                     b.queue.append({"typ": comms.R_SQUAD, "x": 1, "y": 0, "sent": 0})
                     b.ev("go arrived at (%d,%d) cheb=%d" % (pos.x, pos.y, cheb_block(pos.x, pos.y, e[0], e[1])))
+                elif b.pass_on:
+                    spikes.passing(b, ct, r, "squad")    # raid.pass (C2-2): a spike beside me while the squad waits
                 return True
             if not goals:
                 b.ev("go nogoals e=(%d,%d)" % e)          # diagnosis 1 (5.5): the turn falls to the home actions
@@ -590,14 +635,21 @@ class Squad:
         P = Position(i % b.W, i // b.W)
         if ct.get_global_resources() < ct.get_sentinel_cost():
             return True
+        if world_econ.hold(b, ct, "strike", ct.get_sentinel_cost()):
+            return True
         if ct.can_build_sentinel(P, face):
             ct.build_sentinel(P, face)
             mem.set_building(i, -1, 6, 1, 0)
             mem.myturrets[i] = EntityType.SENTINEL
+            mem.mysdir[i] = face
             self.built += 1
             b.did = True
             b.queue.append({"typ": comms.R_SQUAD, "x": 2, "y": self.built, "sent": 0})
             b.ev("sentinel at (%d,%d) facing %s" % (P.x, P.y, face))
+            fk = getattr(self, "face_k", {}).get(i)
+            if fk is not None:
+                b.stats["face_multi"] = b.stats.get("face_multi", 0) + 1
+                dl(b.cfg, ct, "turret.face_multi", "pick", "squad k%d>%d" % fk, (P.x, P.y), b)
             self.target = None
         else:
             self.fails += 1

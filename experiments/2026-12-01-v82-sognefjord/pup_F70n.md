@@ -1,0 +1,49 @@
+cells 11 games 22 base /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/sg/up/v75
+{"cell": "clankers_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 11510, "ti_them": 18690, "exit": null, "core_hp_end": 500, "st_us": 216, "st_them": 17298, "hv_us": 8, "hv_them": 13, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "clankers_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 13030, "ti_them": 18690, "exit": null, "core_hp_end": 500, "st_us": 1326, "st_them": 17248, "hv_us": 10, "hv_them": 12, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "coreflood_sognefjord_A", "bot": "F70n", "seed": 1, "us": "A", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 11400, "ti_them": 14300, "exit": null, "core_hp_end": 500, "st_us": 11788, "st_them": 420, "hv_us": 9, "hv_them": 8, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "coreflood_sognefjord_A", "bot": "F70n", "seed": 2, "us": "A", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 11400, "ti_them": 14300, "exit": null, "core_hp_end": 500, "st_us": 11788, "st_them": 420, "hv_us": 9, "hv_them": 8, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "coreflood_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 11440, "ti_them": 1320, "exit": null, "core_hp_end": 500, "st_us": 9507, "st_them": 456, "hv_us": 10, "hv_them": 2, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "coreflood_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 11340, "ti_them": 470, "exit": null, "core_hp_end": 500, "st_us": 9406, "st_them": 65, "hv_us": 9, "hv_them": 4, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "fable_sognefjord_A", "bot": "F70n", "seed": 1, "us": "A", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 18510, "ti_them": 18690, "exit": null, "core_hp_end": 500, "st_us": 1432, "st_them": 14658, "hv_us": 12, "hv_them": 12, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "fable_sognefjord_A", "bot": "F70n", "seed": 2, "us": "A", "winner": "them", "turns": 1000, "cond": "titanium_collected", "ti_us": 16520, "ti_them": 18690, "exit": null, "core_hp_end": 500, "st_us": 10871, "st_them": 16528, "hv_us": 9, "hv_them": 15, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "fable_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 14660, "ti_them": 2470, "exit": null, "core_hp_end": 500, "st_us": 251, "st_them": 1315, "hv_us": 11, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "fable_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 14680, "ti_them": 2470, "exit": null, "core_hp_end": 500, "st_us": 512, "st_them": 1312, "hv_us": 11, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "merch_sognefjord_A", "bot": "F70n", "seed": 1, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 15270, "ti_them": 9610, "exit": null, "core_hp_end": 500, "st_us": 10561, "st_them": 3713, "hv_us": 11, "hv_them": 12, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "merch_sognefjord_A", "bot": "F70n", "seed": 2, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 15270, "ti_them": 9610, "exit": null, "core_hp_end": 500, "st_us": 10561, "st_them": 3713, "hv_us": 11, "hv_them": 12, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "merch_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 14860, "ti_them": 8780, "exit": null, "core_hp_end": 500, "st_us": 200, "st_them": 2038, "hv_us": 10, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "merch_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 14860, "ti_them": 8780, "exit": null, "core_hp_end": 500, "st_us": 200, "st_them": 2038, "hv_us": 10, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "o1_sognefjord_A", "bot": "F70n", "seed": 1, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 12320, "ti_them": 3190, "exit": null, "core_hp_end": 500, "st_us": 11108, "st_them": 3262, "hv_us": 12, "hv_them": 1, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "o1_sognefjord_A", "bot": "F70n", "seed": 2, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 12320, "ti_them": 3190, "exit": null, "core_hp_end": 500, "st_us": 11108, "st_them": 3262, "hv_us": 12, "hv_them": 1, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "o1_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 15110, "ti_them": 14360, "exit": null, "core_hp_end": 500, "st_us": 718, "st_them": 6009, "hv_us": 12, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "o1_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 15110, "ti_them": 14370, "exit": null, "core_hp_end": 500, "st_us": 718, "st_them": 6019, "hv_us": 12, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "tf_sognefjord_A", "bot": "F70n", "seed": 1, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 17910, "ti_them": 9570, "exit": null, "core_hp_end": 500, "st_us": 5517, "st_them": 117, "hv_us": 12, "hv_them": 10, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "tf_sognefjord_A", "bot": "F70n", "seed": 2, "us": "A", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 16800, "ti_them": 8370, "exit": null, "core_hp_end": 500, "st_us": 564, "st_them": 481, "hv_us": 12, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "tf_sognefjord_B", "bot": "F70n", "seed": 1, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 16680, "ti_them": 7480, "exit": null, "core_hp_end": 500, "st_us": 801, "st_them": 5854, "hv_us": 11, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+{"cell": "tf_sognefjord_B", "bot": "F70n", "seed": 2, "us": "B", "winner": "us", "turns": 1000, "cond": "titanium_collected", "ti_us": 15870, "ti_them": 11250, "exit": null, "core_hp_end": 500, "st_us": 545, "st_them": 9674, "hv_us": 12, "hv_them": 11, "first_core_hit": null, "pup_err": 0, "our_tb": 0, "our_tle": 0}
+| 칸 | 원판 | 서버 (v원판) | 로컬 v원판 대 인형 | 충실도 | F70n 대 인형 | 인형 오류 / 우리 TB·TLE |
+|---|---|---|---|---|---|---|
+| clankers_sognefjord_B s1 | v61 884c5a09_g2 | L r1000 titani Ti 950/18690 | - | - | L r1000 titani Ti 11510/18690 | 0/0/0 |
+| clankers_sognefjord_B s2 | v61 884c5a09_g2 | L r1000 titani Ti 950/18690 | - | - | L r1000 titani Ti 13030/18690 | 0/0/0 |
+| coreflood_sognefjord_A s1 | v61 7cbefafc_g3 | L r1000 titani Ti 12120/14460 | - | - | L r1000 titani Ti 11400/14300 | 0/0/0 |
+| coreflood_sognefjord_A s2 | v61 7cbefafc_g3 | L r1000 titani Ti 12120/14460 | - | - | L r1000 titani Ti 11400/14300 | 0/0/0 |
+| coreflood_sognefjord_B s1 | v61 0f97d8b8_g1 | L r1000 titani Ti 9470/17920 | - | - | W r1000 titani Ti 11440/1320 | 0/0/0 |
+| coreflood_sognefjord_B s2 | v61 0f97d8b8_g1 | L r1000 titani Ti 9470/17920 | - | - | W r1000 titani Ti 11340/470 | 0/0/0 |
+| fable_sognefjord_A s1 | v59 ca6e028a_g6 | L r1000 titani Ti 160/18710 | - | - | L r1000 titani Ti 18510/18690 | 0/0/0 |
+| fable_sognefjord_A s2 | v59 ca6e028a_g6 | L r1000 titani Ti 160/18710 | - | - | L r1000 titani Ti 16520/18690 | 0/0/0 |
+| fable_sognefjord_B s1 | v61 3118cb40_g5 | L r1000 titani Ti 440/18630 | - | - | W r1000 titani Ti 14660/2470 | 0/0/0 |
+| fable_sognefjord_B s2 | v61 3118cb40_g5 | L r1000 titani Ti 440/18630 | - | - | W r1000 titani Ti 14680/2470 | 0/0/0 |
+| merch_sognefjord_A s1 | v58 70fe43ff_g5 | L r1000 titani Ti 8710/16520 | - | - | W r1000 titani Ti 15270/9610 | 0/0/0 |
+| merch_sognefjord_A s2 | v58 70fe43ff_g5 | L r1000 titani Ti 8710/16520 | - | - | W r1000 titani Ti 15270/9610 | 0/0/0 |
+| merch_sognefjord_B s1 | v60 ee7c3508_g7 | L r1000 titani Ti 7170/16790 | - | - | W r1000 titani Ti 14860/8780 | 0/0/0 |
+| merch_sognefjord_B s2 | v60 ee7c3508_g7 | L r1000 titani Ti 7170/16790 | - | - | W r1000 titani Ti 14860/8780 | 0/0/0 |
+| o1_sognefjord_A s1 | v59 35213180_g5 | L r1000 titani Ti 340/14770 | - | - | W r1000 titani Ti 12320/3190 | 0/0/0 |
+| o1_sognefjord_A s2 | v59 35213180_g5 | L r1000 titani Ti 340/14770 | - | - | W r1000 titani Ti 12320/3190 | 0/0/0 |
+| o1_sognefjord_B s1 | v58 2991586a_g3 | L r294 Ti 0/3830 | - | - | W r1000 titani Ti 15110/14360 | 0/0/0 |
+| o1_sognefjord_B s2 | v58 2991586a_g3 | L r294 Ti 0/3830 | - | - | W r1000 titani Ti 15110/14370 | 0/0/0 |
+| tf_sognefjord_A s1 | v61 6ae784ed_g2 | L r185 Ti 0/1370 | - | - | W r1000 titani Ti 17910/9570 | 0/0/0 |
+| tf_sognefjord_A s2 | v61 6ae784ed_g2 | L r185 Ti 0/1370 | - | - | W r1000 titani Ti 16800/8370 | 0/0/0 |
+| tf_sognefjord_B s1 | v61 5fa0e69a_g6 | L r172 Ti 50/1410 | - | - | W r1000 titani Ti 16680/7480 | 0/0/0 |
+| tf_sognefjord_B s2 | v61 5fa0e69a_g6 | L r172 Ti 50/1410 | - | - | W r1000 titani Ti 15870/11250 | 0/0/0 |
+
+F70n 진 칸 6 / 22

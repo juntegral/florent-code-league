@@ -1,0 +1,40 @@
+# final V39 (ring.cover_volt off): S=<scratch> RA=v39log bash experiments/2026-11-29-v39/all.sh; python3 -I experiments/2026-11-29-v39/summ.py S
+v39:dovre_A            L 1000 titanium_collected  tb/tmo=0 volt1=None armed1=None coredead=- c150=1/2 tic300=1040
+  v38:dovre_A          W 1000 titanium_collected  tb/tmo=0 volt1=None armed1=None coredead=- c150=2/1 tic300=1480
+v39:dovre_B            W 1000 titanium_collected  tb/tmo=0 volt1=None armed1=None coredead=- c150=2/1 tic300=1480
+  v38:dovre_B          L 1000 titanium_collected  tb/tmo=0 volt1=None armed1=None coredead=- c150=1/2 tic300=1040
+v39:fano_A             L  331 core_destroyed      tb/tmo=0 volt1=22 armed1=36 coredead=331 c150=0/2 tic300=380
+  v38:fano_A           W  331 core_destroyed      tb/tmo=0 volt1=14 armed1=46 coredead=- c150=2/0 tic300=1510
+v39:fano_B             W  208 core_destroyed      tb/tmo=0 volt1=14 armed1=42 coredead=- c150=3/1 tic300=-
+  v38:fano_B           L  208 core_destroyed      tb/tmo=0 volt1=22 armed1=32 coredead=208 c150=1/3 tic300=-
+v39:hallands_A         L 1000 titanium_collected  tb/tmo=0 volt1=295 armed1=338 coredead=- c150=0/0 tic300=190
+  v38:hallands_A       W 1000 titanium_collected  tb/tmo=0 volt1=259 armed1=877 coredead=- c150=0/0 tic300=320
+v39:hallands_B         W  415 core_destroyed      tb/tmo=0 volt1=259 armed1=None coredead=- c150=0/0 tic300=290
+  v38:hallands_B       L  415 core_destroyed      tb/tmo=0 volt1=295 armed1=318 coredead=415 c150=0/0 tic300=190
+v39:heimaey_A          L  178 core_destroyed      tb/tmo=0 volt1=22 armed1=30 coredead=178 c150=0/8 tic300=-
+  v38:heimaey_A        W  178 core_destroyed      tb/tmo=0 volt1=22 armed1=None coredead=- c150=8/0 tic300=-
+v39:heimaey_B          W  178 core_destroyed      tb/tmo=0 volt1=22 armed1=None coredead=- c150=8/0 tic300=-
+  v38:heimaey_B        L  178 core_destroyed      tb/tmo=0 volt1=22 armed1=30 coredead=178 c150=0/8 tic300=-
+v39:senja_A            L  135 core_destroyed      tb/tmo=0 volt1=13 armed1=64 coredead=135 c150=None/None tic300=-
+  v38:senja_A          W  135 core_destroyed      tb/tmo=0 volt1=11 armed1=None coredead=- c150=None/None tic300=-
+v39:senja_B            W  135 core_destroyed      tb/tmo=0 volt1=11 armed1=None coredead=- c150=None/None tic300=-
+  v38:senja_B          L  135 core_destroyed      tb/tmo=0 volt1=13 armed1=64 coredead=135 c150=None/None tic300=-
+v39:tjorn_A            L  336 core_destroyed      tb/tmo=0 volt1=104 armed1=129 coredead=336 c150=0/5 tic300=280
+  v38:tjorn_A          W  336 core_destroyed      tb/tmo=0 volt1=19 armed1=None coredead=- c150=5/0 tic300=2660
+v39:tjorn_B            W  232 core_destroyed      tb/tmo=0 volt1=19 armed1=144 coredead=- c150=4/3 tic300=-
+  v38:tjorn_B          L  232 core_destroyed      tb/tmo=0 volt1=123 armed1=210 coredead=232 c150=3/4 tic300=-
+v39log:fano_A          W  230 core_destroyed      tb/tmo=0 err=0 max_us=855 over10=0 retry=1 volt1=22 armed1=35 coredead=- c150=3/0 tic300=-
+v39log:fano_B          W  193 core_destroyed      tb/tmo=0 err=0 max_us=714 over10=0 retry=1 volt1=14 armed1=35 coredead=- c150=3/0 tic300=-
+v39log:heimaey_A       L  345 core_destroyed      tb/tmo=0 err=0 max_us=618 over10=0 retry=1 volt1=22 armed1=30 coredead=345 c150=0/0 tic300=130
+v39log:heimaey_B       L  220 core_destroyed      tb/tmo=0 err=0 max_us=1032 over10=0 retry=0 volt1=22 armed1=52 coredead=220 c150=3/3 tic300=-
+v39log:senja_A         L 1000 titanium_collected  tb/tmo=0 err=0 max_us=2418 over10=0 retry=0 volt1=13 armed1=57 coredead=- c150=2/5 tic300=1120
+v39log:senja_B         W  104 core_destroyed      tb/tmo=0 err=0 max_us=783 over10=0 retry=0 volt1=11 armed1=None coredead=- c150=None/None tic300=-
+
+# v38log vs rusht (same script, first run, v38log = V38+LOG from the working tree, new switches at their off values)
+v38log:fano_A          L 1000 titanium_collected  tb/tmo=0 err=0 max_us=1270 over10=0 retry=0 volt1=22 armed1=34 coredead=- c150=0/3 tic300=480
+v38log:fano_A          L 1000 titanium_collected  tb/tmo=0 err=0 max_us=932 over10=0 retry=0 volt1=22 armed1=34 coredead=- c150=0/3 tic300=480
+v38log:fano_B          W  191 core_destroyed      tb/tmo=0 err=0 max_us=640 over10=0 retry=0 volt1=14 armed1=35 coredead=- c150=3/0 tic300=-
+v38log:heimaey_A       L  345 core_destroyed      tb/tmo=0 err=0 max_us=808 over10=0 retry=0 volt1=22 armed1=30 coredead=345 c150=0/0 tic300=130
+v38log:heimaey_B       L  220 core_destroyed      tb/tmo=0 err=0 max_us=941 over10=0 retry=0 volt1=22 armed1=52 coredead=220 c150=3/3 tic300=-
+v38log:senja_A         L 1000 titanium_collected  tb/tmo=0 err=0 max_us=1656 over10=0 retry=0 volt1=13 armed1=57 coredead=- c150=2/5 tic300=1110
+v38log:senja_B         W  104 core_destroyed      tb/tmo=0 err=0 max_us=773 over10=0 retry=0 volt1=11 armed1=None coredead=- c150=None/None tic300=-

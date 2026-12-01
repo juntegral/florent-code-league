@@ -1,0 +1,112 @@
+$ FLORENT_SCRATCH=... PKG3SRV=... python3 -I experiments/2026-11-27-arg13-fix/fix13.py > experiments/2026-11-27-arg13-fix/fix13_log.txt
+
+## A. K1 model `fixed` (the design of 12.3: one tile at a time, workers without a task, FLOW_WINDOW smoothing, a worker given a task hands the tile over), v20 holdn window, 30 non-oresund games
+
+games with a model mine <= r150: 17 / 30; per opponent: EMPEROR 3/6, Pantheon 3/6, Torsko 5/6, Cookie 3/6, Erebus 3/6
+mines <= r150 per game: 1.0 (0.0-3.0); first mine round: 21 (11.0-34.0); mines <= r300 per game: 1.0 (0.0-3.0)
+jobs <= r300: 172; ends {'untarget': 16, 'handover': 100, 'mine': 55, 'open': 1}
+lay delay (laid - first target round): 24 (10.0-47.0); named -> laid: 7 (5.0-12.0); wait rounds: 0 (0.0-0.0)
+worker rounds in jobs per game (<= r150): 19.0 (9.75-44.75); rounds with an open target and no free worker: 18.0 (6.0-53.5); Ti gate closed: 0.0 (0.0-1.0)
+task rounds diverted to a cover job (<= r150) per game: 0.0 (0.0-0.0)
+recall: target tiles with >= 16 target rounds 147, named while a target 101 (69%)
+blocked first spike cuts <= r150: 4 / 47; per opponent EMPEROR 3/10, Pantheon 0/6, Torsko 0/9, Cookie 0/9, Erebus 1/13
+cost mirror (FIRST, r300, model mines <= r300): D never: 1/4 misses (pass); D 40: 1/4 misses (pass); D 20: 1/4 misses (pass)
+cost per game (Ti + scale term): 16.1 (0.0-46.325)
+
+## A. K1 model `raw` (the first run: no smoothing, no hand-over), v20 holdn window, 30 non-oresund games
+
+games with a model mine <= r150: 17 / 30; per opponent: EMPEROR 3/6, Pantheon 3/6, Torsko 4/6, Cookie 4/6, Erebus 3/6
+mines <= r150 per game: 1.0 (0.0-2.25); first mine round: 21 (11.0-32.5); mines <= r300 per game: 1.0 (0.0-2.25)
+jobs <= r300: 82; ends {'untarget': 33, 'mine': 45, 'open': 4}
+lay delay (laid - first target round): 16 (7.0-40.5); named -> laid: 7 (5.0-16.0); wait rounds: 0 (0.0-1.5)
+worker rounds in jobs per game (<= r150): 43.0 (12.0-107.75); rounds with an open target and no free worker: 1.0 (0.0-5.25); Ti gate closed: 0.0 (0.0-0.0)
+task rounds diverted to a cover job (<= r150) per game: 0.0 (0.0-0.0)
+recall: target tiles with >= 16 target rounds 143, named while a target 72 (50%)
+blocked first spike cuts <= r150: 2 / 47; per opponent EMPEROR 1/10, Pantheon 0/6, Torsko 0/9, Cookie 0/9, Erebus 1/13
+cost mirror (FIRST, r300, model mines <= r300): D never: 0/2 misses (pass); D 40: 0/2 misses (pass); D 20: 0/2 misses (pass)
+cost per game (Ti + scale term): 14.5 (0.0-46.6)
+
+## A. K1 model `near` (as fixed, but the (tile, worker) pair with the fewest moves first), v20 holdn window, 30 non-oresund games
+
+games with a model mine <= r150: 17 / 30; per opponent: EMPEROR 3/6, Pantheon 3/6, Torsko 5/6, Cookie 3/6, Erebus 3/6
+mines <= r150 per game: 1.0 (0.0-4.0); first mine round: 19 (10.0-32.0); mines <= r300 per game: 1.0 (0.0-4.0)
+jobs <= r300: 177; ends {'untarget': 13, 'handover': 98, 'mine': 65, 'open': 1}
+lay delay (laid - first target round): 14 (7.0-30.5); named -> laid: 5 (3.0-10.0); wait rounds: 0 (0.0-0.0)
+worker rounds in jobs per game (<= r150): 19.0 (8.75-42.0); rounds with an open target and no free worker: 18.0 (4.25-53.5); Ti gate closed: 0.0 (0.0-1.0)
+task rounds diverted to a cover job (<= r150) per game: 0.0 (0.0-0.0)
+recall: target tiles with >= 16 target rounds 147, named while a target 110 (75%)
+blocked first spike cuts <= r150: 6 / 47; per opponent EMPEROR 4/10, Pantheon 0/6, Torsko 1/9, Cookie 0/9, Erebus 1/13
+cost mirror (FIRST, r300, model mines <= r300): D never: 2/4 misses (pass); D 40: 2/4 misses (pass); D 20: 3/4 misses (FAIL)
+cost per game (Ti + scale term): 16.1 (0.0-63.925)
+
+## A. K1 model `multi` (not the design: every target tile at once, still only workers without a task), v20 holdn window, 30 non-oresund games
+
+games with a model mine <= r150: 17 / 30; per opponent: EMPEROR 3/6, Pantheon 3/6, Torsko 5/6, Cookie 3/6, Erebus 3/6
+mines <= r150 per game: 1.0 (0.0-5.0); first mine round: 21 (11.0-34.0); mines <= r300 per game: 1.0 (0.0-5.0)
+jobs <= r300: 216; ends {'untarget': 17, 'handover': 129, 'mine': 69, 'open': 1}
+lay delay (laid - first target round): 16 (7.0-28.0); named -> laid: 7 (6.0-11.0); wait rounds: 0 (0.0-0.0)
+worker rounds in jobs per game (<= r150): 24.5 (13.5-61.75); rounds with an open target and no free worker: 31.0 (18.5-80.25); Ti gate closed: 0.0 (0.0-0.0)
+task rounds diverted to a cover job (<= r150) per game: 0.0 (0.0-0.0)
+recall: target tiles with >= 16 target rounds 147, named while a target 121 (82%)
+blocked first spike cuts <= r150: 5 / 47; per opponent EMPEROR 4/10, Pantheon 0/6, Torsko 0/9, Cookie 0/9, Erebus 1/13
+cost mirror (FIRST, r300, model mines <= r300): D never: 0/4 misses (pass); D 40: 0/4 misses (pass); D 20: 1/4 misses (pass)
+cost per game (Ti + scale term): 16.1 (0.0-75.47500000000001)
+
+## A. K1 model `any1` (not the design: one tile at a time, any home worker (a task holder too; its task waits)), v20 holdn window, 30 non-oresund games
+
+games with a model mine <= r150: 27 / 30; per opponent: EMPEROR 5/6, Pantheon 5/6, Torsko 6/6, Cookie 6/6, Erebus 5/6
+mines <= r150 per game: 4.0 (2.0-6.0); first mine round: 20 (16.0-37.0); mines <= r300 per game: 4.0 (2.0-6.0)
+jobs <= r300: 153; ends {'mine': 134, 'untarget': 17, 'open': 2}
+lay delay (laid - first target round): 13.0 (7.0-25.0); named -> laid: 5.5 (3.75-8.25); wait rounds: 0.0 (0.0-0.0)
+worker rounds in jobs per game (<= r150): 26.5 (16.5-41.25); rounds with an open target and no free worker: 0.0 (0.0-0.0); Ti gate closed: 0.0 (0.0-2.25)
+task rounds diverted to a cover job (<= r150) per game: 12.5 (6.5-26.75)
+recall: target tiles with >= 16 target rounds 147, named while a target 134 (91%)
+blocked first spike cuts <= r150: 20 / 47; per opponent EMPEROR 6/10, Pantheon 3/6, Torsko 5/9, Cookie 1/9, Erebus 5/13
+cost mirror (FIRST, r300, model mines <= r300): D never: 3/13 misses (pass); D 40: 4/13 misses (pass); D 20: 6/13 misses (pass)
+cost per game (Ti + scale term): 72.6 (31.049999999999997-109.4)
+
+reference on the same 30 games: pre2 (all tiles at their first EL2 round, any builder) blocks 22 / 47 at L = 0, 18 at L = 8
+
+
+## B. n6 base rate and the (ii) facts on the K1 model `fixed` mines (v20 window, scenes <= r150)
+
+| | EMPEROR | Pantheon | Torsko | Cookie | Erebus | all |
+|---|---|---|---|---|---|---|
+| scenes (enemy builder beside a standing model mine) | 8 | 5 | 5 | 0 | 12 | 30 |
+|   with the approach form (>= 5 rounds within Chebyshev 3) | 4 | 4 | 5 | 0 | 9 | 22 |
+|   approach form, tile on a delivering entry | 1 | 2 | 2 | 0 | 2 | 7 |
+|   approach form, entry: n6 (re-cut of the entry <= 40 rounds) | 0 | 0 | 2 | 0 | 1 | 3 |
+|   approach form, entry: (ii) fact (no cut of the entry <= 10 rounds) | 0 | 2 | 1 | 0 | 0 | 3 |
+|   without the approach form, entry: (ii) fact | 0 | 1 | 0 | 0 | 0 | 1 |
+|   without the approach form, entry: all | 3 | 1 | 0 | 0 | 0 | 4 |
+games with an approach-form scene on an entry: 5 / 30
+
+## B. n6 base rate and the (ii) facts on the K1 model `any1` mines (v20 window, scenes <= r150)
+
+| | EMPEROR | Pantheon | Torsko | Cookie | Erebus | all |
+|---|---|---|---|---|---|---|
+| scenes (enemy builder beside a standing model mine) | 15 | 17 | 20 | 2 | 33 | 87 |
+|   with the approach form (>= 5 rounds within Chebyshev 3) | 8 | 12 | 8 | 0 | 22 | 50 |
+|   approach form, tile on a delivering entry | 4 | 6 | 4 | 0 | 5 | 19 |
+|   approach form, entry: n6 (re-cut of the entry <= 40 rounds) | 1 | 0 | 3 | 0 | 2 | 6 |
+|   approach form, entry: (ii) fact (no cut of the entry <= 10 rounds) | 2 | 4 | 2 | 0 | 1 | 9 |
+|   without the approach form, entry: (ii) fact | 2 | 4 | 2 | 0 | 0 | 8 |
+|   without the approach form, entry: all | 5 | 4 | 4 | 2 | 2 | 17 |
+games with an approach-form scene on an entry: 14 / 30
+
+## C. K2 cases (60 non-oresund games, both windows): first spike cuts <= r150 whose spike died
+
+cases 83; spike died while the harvester stood 54, harvester died first 29
+free (every removed tile empty, no enemy spike beside, in core vision) 48: live upstream 36 (games 25), harvester dead first 12 (games 9)
+  EMPEROR   live 11, dead-first 3
+  Pantheon  live 3, dead-first 1
+  Torsko    live 8, dead-first 2
+  Cookie    live 5, dead-first 2
+  Erebus    live 9, dead-first 4
+knowledge probes, nearest builder at sd+1: live cases with the harvester seen alive in [cut, sd+1] 22 / 36; dead-first cases with the harvester seen gone in [death, sd+1] 10 / 12
+live free cases left under the fixed K1 (v20: model; pkg2: pre2 at L = 24): 29, games 22 (v20 10, pkg2 12), opponents {'EMPEROR': 9, 'Pantheon': 3, 'Torsko': 4, 'Cookie': 5, 'Erebus': 8}
+dead-first free cases (K2 would fire out of condition without the gate): 12, games 9
+
+## D. w1: removed tiles of the free cases with an 8-neighbour out of core vision
+
+free cases 48, removed tiles 126, tiles with an out-of-vision neighbour 7, an enemy spike standing on such a neighbour at sd+1 0

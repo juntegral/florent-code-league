@@ -22,14 +22,15 @@ Builder side (b = the Builder):
   plan                     the job list of a chain: script, contest (harvester only), direct, the chain path method
                            (chain.path), the length limits, far_ore, the build order (claim.first)"""
 import sys
+import world_econ
 
 from fcode import EntityType, Position
 
 import comms
 import dec_strike
 import world_threat
-from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT
-from nav import chain_bfs, chain_risk, walk_bfs
+from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT, K_TUR
+from nav import chain_bfs, chain_cost, chain_risk, walk_bfs
 from run_dlog import dl
 
 NAME = "claim"
@@ -54,9 +55,9 @@ def path_method(name):
 
 class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
-    __slots__ = ("first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
+    __slots__ = ("cut_idle", "first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost", "mine", "rekill")
+                 "ring", "path", "shield", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate", "reuse")
 
 
 def bind(cfg):
@@ -76,9 +77,16 @@ def bind(cfg):
     p.ring = rv is True           # B1: barriers on the first titanium plan's ring
     p.mine = rv == "mine"         # M1 (argument 11 3.1, 12, 13): mines on the ring of every titanium task
     p.rekill = cl["rekill"]
+    p.chain_only = cl["chain_only"] is True        # v32 step 1: no harvester without a planned chain (plan)
+    p.backoff = int(cl["backoff"] or 0)            # v33r: rounds a tile where my building died in enemy reach is left
+    p.far_gate = cl["far_gate"] is True            # v33r: no chainless claim_only harvester on the enemy's half (plan)
     if not (p.rekill is False or p.rekill == "open"):
         raise ValueError("claim.rekill")
     p.path = PATHS[ch["path"]]
+    sh = ch["shield"]
+    if not (sh is False or (isinstance(sh, tuple) and len(sh) == 4 and all(isinstance(v, int) and v >= 0 for v in sh))):
+        raise ValueError("chain.shield")
+    p.shield = sh                 # chain.shield (Z, w, slack, r0) or False (shield_path)
     p.volt_first = bool(vo["first"])
     p.volt_n = vo["harvesters"]
     p.volt_max_chain = vo["max_chain"]
@@ -91,6 +99,8 @@ def bind(cfg):
     p.ties = cfg["rng"]["ties"]
     p.assign_name = cl["assign"]
     p.assign = METHODS[p.assign_name]
+    p.cut_idle = bool(cl["cut_idle"])      # claim.cut_idle (v51): a cut line goes only to an idle builder
+    p.reuse = bool(cfg["regrow"]["on"]) and bool(cfg["regrow"]["reuse"])     # v46 regrow.reuse (plan, builder.do_task)
     return p
 
 
@@ -218,6 +228,12 @@ def key0(c, e):
     the distance to my core."""
     if "order" in e:
         return (0, e["order"])
+    if e.get("cut") is not None and c.lam_on and c.cfg["lam"]["relink"]:
+        return (-2, c.dist_to_core(e["x"], e["y"]))      # lam.relink (v48): a cut line first (rho 54)
+    if e["kind"] == 1 and c.lam_on and c.lam.vrush:
+        return (-1, c.dist_to_core(e["x"], e["y"]))      # lam.rush_volt (v53): the answer's ammo under a threat
+    if e["kind"] == 1 and getattr(c, "tl_volt", False):
+        return (-1, c.dist_to_core(e["x"], e["y"]))      # tl.plan (v69): the finishing sentinels' ammo
     if c.cp.volt_first and not dec_strike.folded(c):    # strike.depart = fold (E3 + A3): titanium first while folded
         return (0 if e["kind"] == 1 else 1, c.dist_to_core(e["x"], e["y"]))
     return (e["kind"], c.dist_to_core(e["x"], e["y"]))
@@ -346,7 +362,8 @@ def assign(c, r, ct=None):
                 busy.add(e["asg"])
     free = sorted(w for w in c.workers if w not in busy and w not in c.pulsers and w not in c.cull
                   and w not in c.strike.squad
-                  and c.penalty.get(w, -1) <= r)
+                  and c.penalty.get(w, -1) <= r
+                  and not (c.raid_off and w == c.raid_num))     # raid.off (C1-2): the raider gets no ore
     if not free:
         return
     opens = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN]
@@ -391,12 +408,26 @@ def assign_greedy(c, ct, r, free, opens, claimed):
             break
         # an ore next to one another worker is on waits: the same worker can chain both (no parallel lines)
         # (claim.contest: not the named contested ore, 5.3 / O3)
-        if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1:
+        # (lam.rush_volt, v53: not the Voltium ore the answer's ammo waits for: local v53log vs rusht heimaey A, (9,2)
+        # open from r62 waited beside a claimed titanium ore until r161)
+        if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed) and e.get("contest") != 1 and \
+                not (e["kind"] == 1 and ((c.lam_on and c.lam.vrush) or getattr(c, "tl_volt", False))):
             continue
         gh = c.ghost.get((e["x"], e["y"])) if c.cp.ghost == "core" else None
         best = None
         bd = 0
-        for w in free:
+        cand = free
+        if c.cp.cut_idle and "cut" in e:
+            # claim.cut_idle (v51): a cut line waits for a builder that reported idle (R_IDLE) rather than going to one
+            # busy in ld / unspike / raid that holds it unplanned (v50 local: cut ores given and never planned)
+            cand = [w for w in free if c.workers[w]["idle"] >= 0]
+            if not cand:
+                c.stats["cut_wait"] = c.stats.get("cut_wait", 0) + 1
+                continue
+            c.stats["cut_idle_give"] = c.stats.get("cut_idle_give", 0) + 1
+            if c.cfg["debug"]["log"]:
+                print("V3CLOG r=%d cut_idle give ore=(%d,%d) cand=%s" % (r, e["x"], e["y"], cand), file=sys.stderr)
+        for w in cand:
             lo = c.last_ore.get(w)
             d = 1000 + w if lo is None else abs(lo[0] - e["x"]) + abs(lo[1] - e["y"])
             if best is None or d < bd:
@@ -468,6 +499,18 @@ def builder_finished(b, t, typ):
         b.co_fin.add(t["O"])
 
 
+def _enemy_near(mem, W, i, d):
+    """regrow.reuse (v46): an enemy building on a tile within Chebyshev d of tile i in this memory."""
+    x0 = i % W
+    y0 = i // W
+    for y in range(max(0, y0 - d), min(mem.H, y0 + d + 1)):
+        for x in range(max(0, x0 - d), min(W, x0 + d + 1)):
+            j = y * W + x
+            if mem.bteam[j] == 2 and mem.bkind[j] != 0:
+                return True
+    return False
+
+
 def plan(b, ct, t, r):
     """The job list of task t (v14 Builder.plan; called from Builder.do_task when the task has none)."""
     mem = b.mem
@@ -521,24 +564,64 @@ def plan(b, ct, t, r):
     # chain.ring "mine" (argument 11 12.3): my own mine is a free tile for the chain (do_task destroys it and builds, R-MIN-09);
     # with no mine of mine on the map (M1 off) this is the base's test
     goals = set(v for v, d in mem.nbrs(O) if mem.env[v] in (0, 1) and (mem.bkind[v] == 0 or mem.own_mine(v)))
+    if b.cfg["race"]["adopt"]:
+        tips = chain_tips(mem, O, conn)
+        if tips:
+            goals |= tips       # race.adopt (v63): the line ends on the open tip of my half-built chain from this ore
+            b.stats["adopt_tips"] = b.stats.get("adopt_tips", 0) + 1
     sources = b.sources(conn, r)
     lim = p.max_chain
     if mem.env[O] == 4:
         lim = min(lim, p.volt_max_chain)
     core = b.core_xy()
     en = mem.enemy_guess(core)
+    far_half = False
     if not b.eco and core is not None and en is not None:
         ox = O % b.W
         oy = O // b.W
         if abs(ox - core[0]) + abs(oy - core[1]) > abs(ox - en[0]) + abs(oy - en[1]):
             lim = p.max_chain_far
+            far_half = True
     path = None
+    if p.reuse:
+        # regrow.reuse (v46): my conveyors not connected to my core in my memory are free tiles for this plan, less those
+        # this task found still live (t["noreuse"], builder.reuse_ok)
+        mem.reuse = set(i for i in mem.conv if i not in conn and mem.bteam[i] == 1 and mem.bkind[i] == K_CONV)
+        # ... and my spikes with no enemy building within Chebyshev 2 in my memory (a duel / unspike spike whose target is
+        # gone: on a maze map such spikes beside my core close the corridors, docs/build-v46-2026-11-29.md 1); a gunner or
+        # sentinel on the tile is found at the build (builder.reuse_ok: spikes only) and the task replans without it
+        W = b.W
+        for i in range(mem.N):
+            if mem.bkind[i] == K_TUR and mem.bteam[i] == 1 and not _enemy_near(mem, W, i, 2):
+                mem.reuse.add(i)
+        mem.reuse -= t.get("noreuse", set())
+        goals |= set(v for v, d in mem.nbrs(O) if v in mem.reuse and mem.env[v] in (0, 1))
     if goals and sources:
         path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
+        if p.shield:
+            path = shield_path(b, ct, t, sources, goals, lim, path)     # chain.shield (trunk design 4)
+    if p.reuse:
+        t["reuse"] = set(i for i, d in path if i in mem.reuse) if path is not None else set()
+        if t["reuse"]:
+            b.stats["regrow_reuse"] = b.stats.get("regrow_reuse", 0) + 1
+            dl(b.cfg, ct, "regrow", "reuse", "n=%d" % len(t["reuse"]), (t["x"], t["y"]), b)
+            b.ev("regrow reuse ore=(%d,%d) n=%d len=%d" % (t["x"], t["y"], len(t["reuse"]), len(path)))
+        mem.reuse = set()
     if path is None or len(path) > lim:
+        if b.logon:
+            print("DL plan_far r%d ore=%d,%d d=%d goals=%d sources=%d path=%s lim=%d ti=%d h=%d" % (
+                r, O % b.W, O // b.W, b.dist_core(O), len(goals), len(sources), "-" if path is None else len(path), lim,
+                ct.get_global_resources(), 1 if has_h else 0), file=sys.stderr)
         # a harvester without a chain only counts for the second tiebreak (R-TIE-02) and denies the ore; a
         # Voltium one gives no ammo, and titanium is short before the salvo, so only claim when rich
-        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti:
+        gated = False
+        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti and \
+                not p.chain_only and p.far_gate and far_half and not has_h:
+            gated = True                # claim.far_gate (v33r): no chainless harvester on the enemy's half
+            dl(b.cfg, ct, "claim.far_gate", "skip", "plan_far", (t["x"], t["y"]), b)
+            b.ev("far_gate skip ore=(%d,%d) path=%s lim=%d" % (t["x"], t["y"], "-" if path is None else len(path), lim))
+        if p.far_ore == "claim_only" and mem.env[O] != 4 and ct.get_global_resources() >= p.claim_only_min_ti and \
+                not p.chain_only and not gated:
             t["claim_only"] = True
             t["jobs"] = [] if has_h else [("h", O)]
         else:
@@ -581,6 +664,30 @@ def plan(b, ct, t, r):
     ring_step(b, ct, t, O)
     if b.logon:
         b.ev("plan ore=(%d,%d) mode=%s jobs=%s" % (t["x"], t["y"], mode, [(j[0], j[1] % b.W, j[1] // b.W) for j in t["jobs"]]))
+
+
+def chain_tips(mem, O, conn):
+    """race.adopt (v63, race_sched.py): the open tips of my conveyor chains that leave ore O and do not reach my core:
+    from each conveyor of mine beside O that does not face O and is not connected, follow the facings over my conveyors;
+    the tile the last one faces, when it is free (empty or my mine, not walled), is a tip. A chain plan that ends there
+    joins the half-built line (a harvester on O feeds the conveyor beside it, R-HAR-03) instead of laying a second one
+    around it."""
+    out = set()
+    for v, d in mem.nbrs(O):
+        if mem.bkind[v] != K_CONV or mem.bteam[v] != 1 or v in conn:
+            continue
+        qd = mem.bdir[v] - 1
+        if qd < 0 or mem.step(v, qd) == O:
+            continue
+        j = v
+        seen = set()
+        while j >= 0 and j not in seen and mem.bkind[j] == K_CONV and mem.bteam[j] == 1 and len(seen) < 64:
+            seen.add(j)
+            qd = mem.bdir[j] - 1
+            j = mem.step(j, qd) if qd >= 0 else -1
+        if j >= 0 and j not in seen and j != O and mem.env[j] in (0, 1) and (mem.bkind[j] == 0 or mem.own_mine(j)):
+            out.add(j)
+    return out
 
 
 def ring_task_init(b, t):
@@ -787,6 +894,8 @@ def ring_early(b, ct, t, O, here, stand):
         P = Position(v % W, v // W)
         if not ct.can_build_barrier(P):
             continue
+        if world_econ.hold(b, ct, "ring_barrier", ct.get_barrier_cost()):
+            return False
         ct.build_barrier(P)
         mem.set_building(v, -1, K_BARR, 1, 0)
         b.did = True
@@ -889,6 +998,8 @@ def path_risk(b, ct, t, sources, goals, lim):
         return None
     th = world_threat.threat(mem, ct)
     risk = th.spike_reach
+    if b.cp.backoff:
+        risk |= th.line_reach        # claim.backoff (v33r): a known turret's firing tiles are reach too
     if not risk:
         return path
     hit = sum(1 for i, d in path if (risk >> i) & 1)
@@ -904,6 +1015,108 @@ def path_risk(b, ct, t, sources, goals, lim):
     dl(b.cfg, ct, "chain.plan", "risk", "detour", (t["x"], t["y"]), b)
     b.ev("risk detour ore=(%d,%d) len %d -> %d reach %d -> %d" % (t["x"], t["y"], len(path), len(p2), hit, hit2))
     return p2
+
+
+def shield_path(b, ct, t, sources, goals, lim, path):
+    """chain.shield (docs/trunk-line-design-2026-12-01.md 4; off = False): after the chain.path method, near my core the
+    chain prefers tiles with few open neighbours. A spike strikes its 8 neighbours (R-SPK-01) and cannot stand on a
+    building, wall or void tile (R-BLD-04), so a line tile whose 8 neighbours are walls, void or buildings (my other lane,
+    a barrier, a mine) has no spike spot beside it; two lanes laid side by side have no tile that touches both except at
+    their ends (the trunk rule the winners follow: O(1) 48a73b2b, docs/build-v98-others-defence-2026-12-01.md 3b).
+    Value (Z, w, slack, r0), from round r0 on (before it `path` stands: the opening's Ti is the scarce thing; a fano smoke
+    game with r0 = 0 laid 4 more conveyors by r11 and had 2 connected harvesters at r60, the base 4): inside Chebyshev Z of my core block a free tile costs 1 + (w x open neighbours) // 8 (an open
+    neighbour = walkable, no building known, unknown tiles count as open); a tile in a known enemy spike's reach costs
+    1 + lim more (as chain.path risk). The cheaper path is taken when it is at most `slack` tiles longer than `path`,
+    within lim, and has fewer open neighbours along it; else `path` stands. Decision log: `chain.shield take` (dot on
+    the ore). No random draw (the bfs draws of `path` stay as they were)."""
+    sh = b.cp.shield
+    if not sh or path is None:
+        return path
+    Z, w, slack, r0 = sh
+    if ct.get_current_round() < r0:
+        return path
+    core = b.core_xy()
+    if core is None:
+        return path
+    mem = b.mem
+    W = b.W
+    H = b.H
+    cx, cy = core
+    env = mem.env
+    bk = mem.bkind
+    mines = mem.mines
+    extra = {}
+    for y in range(max(0, cy - Z), min(H, cy + 2 + Z)):
+        for x in range(max(0, cx - Z), min(W, cx + 2 + Z)):
+            i = y * W + x
+            if env[i] not in (0, 1) or (cx <= x <= cx + 1 and cy <= y <= cy + 1):
+                continue
+            n = 0
+            for dy in (-1, 0, 1):
+                yy = y + dy
+                if yy < 0 or yy >= H:
+                    continue
+                for dx in (-1, 0, 1):
+                    xx = x + dx
+                    if (dx == 0 and dy == 0) or xx < 0 or xx >= W:
+                        continue
+                    j = yy * W + xx
+                    if env[j] in (2, 5) or bk[j] != 0 or j in mines:
+                        continue
+                    n += 1
+            c = (w * n) // 8
+            if c:
+                extra[i] = c
+    th = world_threat.threat(mem, ct)
+    risk = th.spike_reach
+    if risk:
+        for i in range(mem.N):
+            if (risk >> i) & 1:
+                extra[i] = extra.get(i, 0) + lim
+    if not extra:
+        return path
+    p2 = chain_cost(mem, sources, goals, extra)
+    if p2 is None or len(p2) > lim or len(p2) > len(path) + slack:
+        return path
+    e1 = sum(extra.get(i, 0) for i, d in path)
+    e2 = sum(extra.get(i, 0) for i, d in p2)
+    if e2 >= e1:
+        return path
+    b.stats["shield_take"] = b.stats.get("shield_take", 0) + 1
+    dl(b.cfg, ct, "chain.shield", "take", "len %d->%d open %d->%d" % (len(path), len(p2), e1, e2), (t["x"], t["y"]), b)
+    b.ev("shield ore=(%d,%d) len %d -> %d open %d -> %d" % (t["x"], t["y"], len(path), len(p2), e1, e2))
+    return p2
+
+
+def backoff_gate(b, ct, t, O, job, r):
+    """claim.backoff (v33r, docs/build-v33r-2026-11-29.md 2), before the walk to a harvester or conveyor job of task t on
+    ore O. The harvester of O not standing, and O inside a known enemy turret's firing tiles (line_reach) or kept by
+    world_threat.backoff_on: the task ends R_BLOCKED `backoff` (before more of its chain is laid). A conveyor job on a kept
+    tile: one replan (chain.path "risk" counts the reach); the same tile again means no other path, and it is built.
+    True: the task ended or was replanned this turn."""
+    mem = b.mem
+    if not (mem.bkind[O] == K_HARV and mem.bteam[O] == 1):
+        th = world_threat.threat(mem, ct)
+        if world_threat.has(th.line_reach, O) or world_threat.backoff_on(b, ct, O, r):
+            dl(b.cfg, ct, "claim.backoff", "skip", "h", (t["x"], t["y"]), b)
+            b.ev("backoff skip h ore=(%d,%d)" % (t["x"], t["y"]))
+            b.stats["backoff_h"] = b.stats.get("backoff_h", 0) + 1
+            b.finish(t, comms.R_BLOCKED, "backoff")
+            return True
+    if job[0] != "c":
+        return False
+    tile = job[1]
+    if not world_threat.backoff_on(b, ct, tile, r):
+        return False
+    tried = t.setdefault("bo_tried", set())
+    if tile in tried:
+        return False                    # replanned once and the planner kept the tile: no other path
+    tried.add(tile)
+    dl(b.cfg, ct, "claim.backoff", "skip", "c", (tile % b.W, tile // b.W), b)
+    b.ev("backoff replan c=(%d,%d) ore=(%d,%d)" % (tile % b.W, tile // b.W, t["x"], t["y"]))
+    b.stats["backoff_c"] = b.stats.get("backoff_c", 0) + 1
+    b.replan(t, "backoff")
+    return True
 
 
 def enemy_conv_beside(b, O):
@@ -1128,6 +1341,8 @@ def mine_lay(b, ct, t, mr, v, early):
     """M1: lay my mine on ring tile v (orthogonally beside me, I can act, the gate passed). Returns True when built."""
     P = Position(v % b.W, v // b.W)
     if not ct.can_build_mine(P):
+        return False
+    if world_econ.hold(b, ct, "cover_mine", ct.get_mine_cost()):
         return False
     ct.build_mine(P)
     b.mem.set_building(v, -1, K_MINE, 1, 0)

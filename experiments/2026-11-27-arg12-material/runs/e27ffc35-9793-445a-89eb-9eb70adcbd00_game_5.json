@@ -1,0 +1,86 @@
+{
+ "gid": "e27ffc35-9793-445a-89eb-9eb70adcbd00_game_5",
+ "team": "Cookie SE",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 1585686639,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 318
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 318
+    }
+   ],
+   "rounds": [
+    318,
+    318
+   ],
+   "cpu": {
+    "turns": 2803,
+    "p50": 118,
+    "p99": 626,
+    "max": 2029,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   318,
+   318
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 3,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 3,
+   "react_from": 2,
+   "arm_react": "react_pkg3log_2",
+   "cf_react": "react_noc1log_2",
+   "r_part": 3,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 318
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 258
+    }
+   },
+   "rounds": {
+    "arm": 318,
+    "cf": 258
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_4",
+ "team": "Merch Trader",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 556679360,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 442
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 442
+    }
+   ],
+   "rounds": [
+    442,
+    442
+   ],
+   "cpu": {
+    "turns": 3406,
+    "p50": 140,
+    "p99": 728,
+    "max": 2153,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   442,
+   442
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 4,
+  "noc2log": 264
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 4,
+   "react_from": 3,
+   "arm_react": "react_pkg3log_3",
+   "cf_react": "react_noc1log_3",
+   "r_part": 4,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 442
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 750
+    }
+   },
+   "rounds": {
+    "arm": 442,
+    "cf": 750
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": 264,
+   "react_from": 263,
+   "arm_react": "react_pkg3log_263",
+   "cf_react": "react_noc2log_263",
+   "r_part": 264,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 442
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 442,
+    "cf": 1000
+   }
+  }
+ }
+}

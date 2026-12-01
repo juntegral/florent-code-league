@@ -1,0 +1,9 @@
+K1 any1 band 49: P(X<49 | 60, 27/30) = 0.0146
+K2 any1 band 11: P(X<11 | 60, 18/60) = 0.0139
+pooled b 0.316 thr 0.566
+EMPEROR 1 4 share 0.25 n6-void on base alone: False P(X>=n6|pooled b) = 0.781
+Pantheon 0 6 share 0.00 n6-void on base alone: False P(X>=n6|pooled b) = 1.0
+Torsko 3 4 share 0.75 n6-void on base alone: True P(X>=n6|pooled b) = 0.096
+Cookie 0 0 - n6-void on base alone: False P(X>=n6|pooled b) = None
+Erebus 2 5 share 0.40 n6-void on base alone: False P(X>=n6|pooled b) = 0.504
+fixed: b 0.429 thr 0.679; Torsko 2/2 -> True

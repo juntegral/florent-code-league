@@ -43,12 +43,14 @@ from fcode import EntityType, Environment, Position
 
 import answer
 from run_dlog import dl
+from run_dlog import p4 as p4log
 import comms
 import dec_strike
 import spikes
+import world_econ
 import world_home
 import world_threat
-from mapmem import DIDX, DIRS, K_CONV, K_HARV, K_SPLIT
+from mapmem import DIDX, DIRS, K_CONV, K_HARV, K_MINE, K_SPLIT
 from nav import walk_bfs
 
 from params import FLOW_WINDOW, HEAL_HP, HIT_DMG, LINEK, SPIKE_DMG, SPIKE_RELOAD, STORE_LAG  # noqa: F401 (world_rules)
@@ -63,7 +65,8 @@ RELAY = (False, "shadow", True, "act")
 class LineP:
     """The bound settings of dec_line (read once per unit, bind): the only reader of the line.* and ring.* keys
     (architecture 12 F1)."""
-    __slots__ = ("heal", "rebuild", "out_vision", "guard", "ring_hold", "ring2", "corners", "out_on", "ring", "relay")
+    __slots__ = ("heal", "rebuild", "out_vision", "guard", "ring_hold", "ring2", "corners", "out_on", "ring", "relay",
+                 "cover", "relink", "kon", "live", "rfix")
 
 
 def bind(cfg):
@@ -82,6 +85,14 @@ def bind(cfg):
     p.relay = ln["relay"]                       # R3: False / "shadow" (relay_*, log only) / True (acting R3) / "act"
     if not (p.relay is False or p.relay is True or p.relay == "shadow" or p.relay == "act"):    # RELAY, by identity (1 == True)
         raise ValueError("line.relay")
+    # package 4 (docs/selection-argument-13.md 12.10, 14.3): K1 ring.cover ("mine_any"), K2 line.relink ("core")
+    p.cover = rg["cover"] == "mine_any" and rg["cover"] is not True
+    p.relink = ln["relink"] == "core" and ln["relink"] is not True
+    p.kon = p.cover or p.relink
+    p.live = ln["live"] == "stack"                # v32 step 2: the core's live-line knowledge for K1 / K2 (world_home)
+    p.rfix = bool(ln["relink_fix"]) and p.relink   # v33r: K2 on the facts before the cut (world_home, track_delivered)
+    if not (ln["live"] is False or p.live):
+        raise ValueError("line.live")
     return p
 
 
@@ -138,6 +149,18 @@ def take(b, T, r, src):
         was = (mem.bkind[T], mem.bdir[T])
     b.ld = {"T": T, "src": src, "since": r, "was": was, "g": None}
     b.path = None
+    if b.lp.kon and src == "core":
+        # package 4 (12.10 3, 6): the kind of the alert the core carried this round (S_NEWNUM bits 8-11, read_comms)
+        k = b.k_kind
+        kind = "cover" if (k == comms.KA_COVER and b.lp.cover) else "relink" if (k == comms.KA_RELINK and b.lp.relink) else None
+        if kind is not None:
+            b.ld["kind"] = kind
+            b.ld["kdir"] = b.k_dir
+            b.ld["kw"] = None
+            pos = b.ct.get_position()
+            p4(b, "%s heard" % kind, T, "m=%d" % (abs(pos.x - T % b.W) + abs(pos.y - T // b.W)))
+            if kind == "relink":
+                b.relink_heard.add(T)
     st = _st(b)
     st["ld_take_core" if src == "core" else "ld_take_self"] += 1
     b.ev("ld take %s (%d,%d) was=%s" % (src, T % b.W, T // b.W, was))
@@ -160,7 +183,10 @@ def release(b, r, why="", refuse=False):
         # diagnosis 2 (docs/selection-argument-2.md 5.5, report lines only): refusals by reason (nostand, nopath, ...)
         k = "ld_refuse_" + "".join(c if c.isalnum() else "_" for c in why)
         b.stats[k] = b.stats.get(k, 0) + 1
+    if ld.get("kind") == "relink":
+        b.relink_heard.discard(T)
     b.ld_rel = (T, r)
+    b.ld_why = why
     b.ld = None
     b.path = None
     _st(b)["ld_release"] += 1
@@ -1249,6 +1275,15 @@ def builder_respond(b, ct, r):
     _st(b)["ld_rounds"] += 1
     if ld.get("hold"):
         return hold(b, ct, r)
+    kind = ld.get("kind")
+    if kind == "cover" or kind == "relink":
+        # K1 (package 4, the "mine_any" form answers on the alert branch) / K2; an exception gives the turn on (12.10 11)
+        try:
+            return cover_respond(b, ct, r) if kind == "cover" else relink_respond(b, ct, r)
+        except Exception:
+            _st(b)["k_errors"] = _st(b).get("k_errors", 0) + 1
+            p4(b, "%s error" % kind, T)
+            return False
     pos = ct.get_position()
     here = pos.y * W + pos.x
     adj = mem.dir_between(here, T) >= 0
@@ -1302,6 +1337,215 @@ def builder_respond(b, ct, r):
     return _drop(b, r, "occupied")
 
 
+# ---- package 4 (docs/selection-argument-13.md 12.10 6, 7, 9; 14.2): K1 cover and K2 relink, builder side
+def p4(b, what, T, rest=""):
+    """`DL pkg4 <what> ...` (run_dlog.p4) for builder b at tile index T (None: its own tile)."""
+    p4log(b.cfg, b.ct, b, what, None if T is None else (T % b.W, T // b.W), rest)
+
+
+def _k_refuse(b, r, kind, why):
+    p4(b, "%s refuse" % kind, b.ld["T"], "why=%s" % why)
+    return _drop(b, r, "%s %s" % (kind, why))
+
+
+def _mine_hv_after(ct):
+    """The harvester price once my mine stands: a mine adds 1% to the team scale (R-SCALE-01, doc:1395, doc:1688); the
+    price is floor(20 x scale) (R-SCALE-01). Never below the engine's price now."""
+    hv = ct.get_harvester_cost()
+    try:
+        sc = float(ct.get_scale_percent())
+        if sc <= 10:
+            sc *= 100.0                   # a percentage (R-SCALE-02); a factor is read as one
+        hv1 = int(20 * (sc + 1.0) / 100.0 + 1e-9)
+    except Exception:
+        hv1 = hv
+    return max(hv, hv1)
+
+
+def _k_spikes_by(b, T):
+    """Enemy spikes of my map among the 8 neighbours of T, and whether every one of them is in my vision now."""
+    W = b.W
+    sp = [s for s in spikes.enemy_spikes(b.mem) if _cheb1(W, s, T)]
+    seen = all(b.ct.is_in_vision(Position(s % W, s // W)) for s in sp)
+    return sp, seen
+
+
+def cover_respond(b, ct, r):
+    """K1 (12.10 6): lay my mine on the cover tile T the core named. Ends: a building on T (my mine: `done`, else
+    `occupied`), an enemy spike beside T (`spiked`), no line tile of mine beside T while I see all of its 8 neighbours
+    (`untarget`), no stand / no path. A bot on T or a stock short of mine + the harvester at the raised scale: the turn goes
+    back to the chain (the alert stays; DL `wait`, commit_step). Returns True when the turn was used."""
+    mem = b.mem
+    W = b.W
+    ld = b.ld
+    T = ld["T"]
+    P = Position(T % W, T // W)
+    if not ct.is_in_vision(P):
+        # my map may be stale there: walk until I see the tile, then read it on the spot (as builder_respond does)
+        st = _stand(b, T)
+        if not st:
+            return _k_refuse(b, r, "cover", "nostand")
+        if b.go(ct, set(st), ("ldc", T)) == "nopath":
+            return _k_refuse(b, r, "cover", "nopath")
+        return True
+    if mem.bkind[T] != 0:
+        if mem.bkind[T] == K_MINE and mem.bteam[T] == 1:
+            p4(b, "cover end", T, "why=done")
+            release(b, r, "cover done")
+            return False
+        return _k_refuse(b, r, "cover", "occupied")
+    sp, seen = _k_spikes_by(b, T)
+    if sp and seen:
+        return _k_refuse(b, r, "cover", "spiked")
+    x, y = T % W, T // W
+    nb = [(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and 0 <= x + dx < W and 0 <= y + dy < b.H]
+    if all(ct.is_in_vision(Position(a, c)) for a, c in nb) and \
+            not any(mem.bteam[c * W + a] == 1 and mem.bkind[c * W + a] in LINEK for a, c in nb):
+        return _k_refuse(b, r, "cover", "untarget")
+    pos = ct.get_position()
+    here = pos.y * W + pos.x
+    if mem.dir_between(here, T) < 0 or sp:
+        st = _stand(b, T)
+        if not st:
+            return _k_refuse(b, r, "cover", "nostand")
+        res = b.go(ct, set(st), ("ldc", T))
+        if res == "nopath":
+            return _k_refuse(b, r, "cover", "nopath")
+        return True
+    if not ct.can_act():
+        return True
+    try:
+        bot = ct.get_tile_builder_bot_id(P)
+    except Exception:
+        bot = None
+    if bot is not None:
+        ld["kw"] = "bot"
+        return False                            # nothing can be built under a bot but a conveyor (R-BLD-02)
+    ti0 = ct.get_global_resources()
+    mc = ct.get_mine_cost()
+    hv1 = _mine_hv_after(ct)
+    if ti0 - mc < hv1:
+        ld["kw"] = "ti"
+        return False
+    if not ct.can_build_mine(P):
+        return _k_refuse(b, r, "cover", "occupied")      # something stands there that my map does not show
+    if world_econ.hold(b, ct, "cover_mine", mc):
+        ld["kw"] = "ti"
+        return False
+    ct.build_mine(P)
+    mem.set_building(T, -1, K_MINE, 1, 0)
+    b.did = True
+    _st(b)["k1_mines"] = _st(b).get("k1_mines", 0) + 1
+    p4(b, "cover mine", T, "ti0=%d mc=%d hv=%d" % (ti0, mc, hv1))
+    p4(b, "cover after", T, "ti=%d hv=%d" % (ct.get_global_resources(), ct.get_harvester_cost()))
+    dl(b.cfg, ct, "ring.cover", "mine", "mine", (P.x, P.y), b)
+    release(b, r, "cover mine")
+    return True
+
+
+def _up_harv_gone(b, T, d):
+    """K2's gate G1 (12.5): follow my map up the line that fed T (a conveyor of mine facing the tile, 64 tiles at most);
+    True when the end of it is beside a tile where I saw my harvester die (mem.harv_gone) and no harvester of mine stands
+    beside the traced tiles. Unknown (no such end): False (relink)."""
+    mem = b.mem
+    cur = T
+    seen = {T}
+    for _ in range(64):
+        nxt = None
+        for v, dd in mem.nbrs(cur):
+            if mem.bkind[v] == K_HARV and mem.bteam[v] == 1:
+                return False
+            if v not in seen and mem.bkind[v] == K_CONV and mem.bteam[v] == 1 and mem.bdir[v] > 0 and \
+                    mem.step(v, mem.bdir[v] - 1) == cur:
+                nxt = v
+        if nxt is None:
+            return any(v in mem.harv_gone for v, dd in mem.nbrs(cur))
+        seen.add(nxt)
+        cur = nxt
+    return False
+
+
+def relink_respond(b, ct, r):
+    """K2 (12.10 6): re-lay the conveyor the core named, in the lost direction (the alert's), by dec_line.rebuild. Ends: my
+    conveyor on T (`done`), another building (`occupied`), my map saw the line's harvester die (G1 `noharv`), an enemy
+    spike I see beside T (`spike`; one my map holds out of my sight: walk until I see the tile), no stand / no path."""
+    mem = b.mem
+    W = b.W
+    ld = b.ld
+    T = ld["T"]
+    if not ct.is_in_vision(Position(T % W, T // W)):
+        # my map may be stale there (the conveyor the spike killed): walk until I see the tile
+        st = _stand(b, T)
+        if not st:
+            return _k_refuse(b, r, "relink", "nostand")
+        if b.go(ct, set(st), ("ldr", T)) == "nopath":
+            return _k_refuse(b, r, "relink", "nopath")
+        return True
+    if mem.bkind[T] == K_CONV and mem.bteam[T] == 1:
+        p4(b, "relink end", T, "why=done")
+        release(b, r, "relink done")
+        return False
+    if mem.bkind[T] != 0:
+        return _k_refuse(b, r, "relink", "occupied")
+    d = ld.get("kdir") or 0
+    if _up_harv_gone(b, T, d):
+        return _k_refuse(b, r, "relink", "noharv")
+    sp, seen = _k_spikes_by(b, T)
+    if sp and seen:
+        return _k_refuse(b, r, "relink", "spike")
+    pos = ct.get_position()
+    adj = mem.dir_between(pos.y * W + pos.x, T) >= 0
+    if sp or not adj:
+        st = _stand(b, T)
+        if not st:
+            return _k_refuse(b, r, "relink", "nostand")
+        res = b.go(ct, set(st), ("ldr", T))
+        if res == "nopath":
+            return _k_refuse(b, r, "relink", "nopath")
+        return True
+    ld["was"] = (K_CONV, d + 1)
+    ti0 = ct.get_global_resources()
+    used = rebuild(b, ct, r, adj)
+    if b.ld is None:
+        why = getattr(b, "ld_why", "") or ""
+        p4(b, "relink refuse", T, "why=%s" % ("spike" if "spike" in why else "occupied" if "cannot" in why else "nodir"))
+        return used
+    if b.did and mem.bkind[T] == K_CONV and mem.bteam[T] == 1:
+        p4(b, "relink build", T, "dir=%d ti0=%d ti=%d" % (d, ti0, ct.get_global_resources()))
+        dl(b.cfg, ct, "line.relink", "build", "conv", (T % W, T // W), b)
+        p4(b, "relink end", T, "why=done")
+        release(b, r, "relink built")
+    elif used and not b.did:
+        ld["kw"] = "ti" if ct.get_global_resources() < ct.get_conveyor_cost() else "act"
+    return used
+
+
+def k_wait(b, ct, r, st):
+    """commit_step (12.10 6): the builder holding a K alert gave this turn to another branch: `DL pkg4 cover|relink wait`
+    once per change of the branch (st) or of the reason the alert gave the turn back (bot, ti)."""
+    ld = b.ld
+    if ld is None or ld.get("kind") is None:
+        b.k_wait_last = None
+        return
+    key = (ld["T"], st, ld.get("kw"))
+    if st == "ld" and ld.get("kw") is None:
+        return                                  # the alert had the turn (a walk, a wait for the cooldown): no line
+    if key != b.k_wait_last:
+        b.k_wait_last = key
+        p4(b, "%s wait" % ld["kind"], ld["T"], "st=%s%s" % (st, "" if ld.get("kw") is None else " kw=" + ld["kw"]))
+    ld["kw"] = None
+
+
+def _own_mine_spot(b, g, en):
+    """K1 (12.10 7): tile g holds my mine and would be a spike spot without it (spikes.spot_ok's other conditions)."""
+    mem = b.mem
+    if not mem.own_mine(g) or g in mem.mines:
+        return False
+    if en is not None and spikes.cheb_block(g % b.W, g // b.W, en) <= 1:
+        return False        # R-SPK-02
+    return True
+
+
 def _is_corner(b, T):
     c = b.core_xy()
     if c is None:
@@ -1340,6 +1584,9 @@ def rebuild(b, ct, r, adj):
     P = Position(T % W, T // W)
     if _spiked(b, T):
         return _drop(b, r, "spike reach")
+    if b.cp.backoff and world_threat.backoff_on(b, ct, T, r):
+        dl(b.cfg, ct, "claim.backoff", "skip", "rebuild", (T % W, T // W), b)
+        return _drop(b, r, "backoff")      # claim.backoff (v33r): a tile where my building died in enemy reach, kept
     if not adj:
         return _walk(b, ct, r, T, ("ldr", T))
     kind, dr = ld["was"]
@@ -1503,7 +1750,10 @@ def duel(b, ct, r):
                     continue            # line.duel2 (5.4 item 1): n_e = 1 only; with n_e >= 2 one healer loses (P18)
                 if d3 and world_home.core_vision(b, gx, gy):
                     continue            # line.duel3: its spikes stand out of the core's vision (in it: line.duel2's share)
-                if gi not in ld.get("bad", ()) and spikes.spot_ok(b, gi, en):
+                if p.relink and gi in b.relink_heard:
+                    continue            # K2 (12.10 7): a lost line tile the core named for re-laying is no duel spot
+                if gi not in ld.get("bad", ()) and (spikes.spot_ok(b, gi, en) or
+                                                     (p.cover and _own_mine_spot(b, gi, en))):
                     sd = spikes.stands(b, gi, sp)
                     if sd:
                         d = min(abs(v % W - pos.x) + abs(v // W - pos.y) for v in sd)
@@ -1529,6 +1779,14 @@ def duel(b, ct, r):
         # an enemy spike placed since; added after the scene games found two placements with n_e = 2)
         ld.setdefault("bad", set()).add(gi)
         return True
+    if p.cover and mem.own_mine(gi):
+        # K1 (12.10 7): my cover mine on the duel spot is destroyed and the spike built in the same round (R-MIN-09)
+        if not ct.can_destroy(P):
+            ld.setdefault("bad", set()).add(gi)
+            return True
+        ct.destroy(P)
+        mem.clear_building(gi)
+        p4(b, "cover yield", gi, "why=duel")
     if ct.can_build_spike(P):
         ct.build_spike(P)
         mem.set_building(gi, -1, 6, 1, 0)
@@ -1633,6 +1891,185 @@ class CoreLine:
         # line.hold (hypotheses 2026-11-25 C1): (x, y) of my harvester -> worker numbers that told me they hold it
         # (R_THREAT_HOLD); they are named for no other alert and count as alert holders (gate.reserve2) while it lasts
         self.holds = {}
+        # package 4 (docs/selection-argument-13.md 12.10 4-5, 14): K1 one cover tile at a time (cov_cur, its responder
+        # cov_n), K2 the lost tiles named; the DL bookkeeping of what was last said per tile (a line when it changes)
+        hs = core.hs
+        hs.cov_on = bool(p.cover and hs.on)
+        hs.rel_on = bool(p.relink and hs.on)
+        hs.live_on = bool(p.live and p.kon and hs.on)
+        hs.rfix = bool(p.rfix and hs.rel_on)
+        self.rel_fixdl = set()       # line.relink_fix: tiles whose alert the fix let through (one DL dot each)
+        self.cov_cur = None
+        self.cov_n = None
+        self.cov_al = False          # cov_cur is in the alert list (`cover alert` said for it)
+        self.cov_skip = {}           # tile -> the last skip reason said
+        self.cov_queued = set()      # tiles said `queue` while they wait
+        self.rel_named = {}          # relink tile -> the worker number last said in `relink alert` (None: none named)
+        self.rel_skip = {}
+        self.k_nobody = {}           # (kind, tile) -> the last "nobody" reason said (noidle / outranked / refuse)
+
+
+def _k_core_dl(core, ct, what, xy, rest=""):
+    p4log(core.cfg, ct, None, what, xy, rest)
+
+
+def _k_cover_alerts(ln, core, ct, r, al, kinds):
+    """K1, core side (12.10 5, 14.2, 14.3): one cover tile at a time; its alert is the lightest of all (-0.5: every other
+    alert weighs 1 or more). Every skip reason is said once per tile when it changes: queue (another tile has the turn),
+    ti (no tile opened: stock < harvester + mine), wait (the open tile's alert held back: stock < harvester + mine),
+    spiked (a delivering tile with an enemy spike beside it), untarget (a waiting tile left the targets), and from the
+    responder loop noidle / outranked / refuse."""
+    hs = core.hs
+    tg = hs.cover_targets
+    for xy in hs.cov_clear:
+        _k_core_dl(core, ct, "cover clear", xy)
+    cur = ln.cov_cur
+    if cur is not None and cur not in tg:
+        if cur in hs.cov_mines or cur in hs.mine_at or cur in hs.enemy_at:
+            why = "done bld=%s" % ("mine" if cur in hs.cov_mines else "line" if cur in hs.mine_at else "enemy")
+        elif hs.cover_why.get(cur) == "spiked":
+            why = "spiked"
+        else:
+            why = "untarget"
+        _k_core_dl(core, ct, "cover end", cur, "why=%s n=%s" % (why, "-" if ln.cov_n is None else ln.cov_n))
+        ln.cov_cur = None
+        ln.cov_n = None
+        ln.cov_al = False
+        ln.cov_skip.pop(cur, None)
+        ln.k_nobody.pop(("cover", cur), None)
+    if ln.cov_n is not None and ln.cov_cur is not None:
+        if ln.cov_n not in core.workers:
+            _k_core_dl(core, ct, "cover end", ln.cov_cur, "why=dead n=%d" % ln.cov_n)
+            ln.cov_n = None
+        elif core.raid_off and ln.cov_n == core.raid_num:
+            _k_core_dl(core, ct, "cover end", ln.cov_cur, "why=raider n=%d" % ln.cov_n)
+            ln.cov_n = None
+    for xy, w in sorted(hs.cover_why.items()):
+        if w == "spiked" and ln.cov_skip.get(xy) != "spiked":
+            ln.cov_skip[xy] = "spiked"
+            _k_core_dl(core, ct, "cover skip", xy, "why=spiked")
+    for xy in [xy for xy, w in ln.cov_skip.items() if w == "spiked" and hs.cover_why.get(xy) != "spiked"]:
+        del ln.cov_skip[xy]                     # no longer spiked: a new spike says it again
+    for xy in sorted(xy for xy in ln.cov_queued if xy not in tg):
+        ln.cov_queued.discard(xy)
+        if xy != ln.cov_cur:
+            _k_core_dl(core, ct, "cover skip", xy, "why=untarget")
+            ln.cov_skip.pop(xy, None)
+    gate = ct.get_global_resources() >= ct.get_harvester_cost() + ct.get_mine_cost()
+    if gate and tg and core.lam.gated("cover", world_econ.RHO_MINE):
+        gate = False        # econ.lambda (v48): a K1 cover mine (rho 1.3) waits while titanium buys more elsewhere
+    if ln.cov_cur is None and tg:
+        if hs.cov_near:
+            best = min(tg, key=lambda t: (hs._dcore(t), -tg[t], t))   # v44 ring.cover_near: the nearest band first
+        else:
+            best = min(tg, key=lambda t: (-tg[t], hs._dcore(t), t))   # v40 ring.cover_band: the nearer band first on a tie (band 2: v39)
+        if gate:
+            ln.cov_cur = best
+            ln.cov_queued.discard(best)
+        elif ln.cov_skip.get(best) != "ti":
+            ln.cov_skip[best] = "ti"
+            _k_core_dl(core, ct, "cover skip", best, "why=ti ti=%d" % ct.get_global_resources())
+    for xy in sorted(tg):
+        if xy != ln.cov_cur and xy not in ln.cov_queued and ln.cov_cur is not None:
+            ln.cov_queued.add(xy)
+            ln.cov_skip[xy] = "queue"
+            _k_core_dl(core, ct, "cover skip", xy, "why=queue cur=%d,%d" % ln.cov_cur)
+    if ln.cov_cur is None:
+        return
+    if not gate:
+        if ln.cov_skip.get(ln.cov_cur) != "wait":
+            ln.cov_skip[ln.cov_cur] = "wait"
+            _k_core_dl(core, ct, "cover skip", ln.cov_cur, "why=wait ti=%d" % ct.get_global_resources())
+        return
+    if ln.cov_skip.get(ln.cov_cur) == "wait":
+        ln.cov_skip.pop(ln.cov_cur, None)
+    al.append((-0.5, ln.cov_cur, "cover", 1))
+    kinds[ln.cov_cur] = (comms.KA_COVER, 0)
+
+
+def _k_relink_weight(hs, core, xy, d, mine_at):
+    """The flow a re-laid conveyor on xy (direction d) would carry: hs.weight from the tile it points to (xy itself when it
+    is an entrance)."""
+    if xy in hs.eset:
+        return hs.weight(core, xy, mine_at)
+    nx = (xy[0] + world_home.DXY[d][0], xy[1] + world_home.DXY[d][1])
+    return hs.weight(core, nx, mine_at)
+
+
+def _k_relink_alerts(ln, core, ct, r, al, kinds, mine_at):
+    """K2, core side (12.10 5): each lost tile of relink_lost that this round's sensing shows empty, no enemy spike beside
+    (espikes_all), in my vision, a conveyor paid for, and a standing feeder up its line. Skip reasons said once per tile when
+    they change: vision, occupied (a building of mine that is no line tile, e.g. my duel spike), spike, ti, nofeed."""
+    hs = core.hs
+    for xy, why, e in hs.relink_ends:
+        _k_core_dl(core, ct, "relink end", xy, "why=%s lost_r=%d" % (why, e["r"]))
+        ln.rel_named.pop(xy, None)
+        ln.rel_skip.pop(xy, None)
+        ln.k_nobody.pop(("relink", xy), None)
+    cheb1 = world_home.cheb1
+    for xy in sorted(hs.relink_lost):
+        e = hs.relink_lost[xy]
+        P = Position(xy[0], xy[1])
+        why = None
+        if not (hs.in_core_vision(xy[0], xy[1]) and ct.is_in_vision(P)):
+            why = "vision"
+        elif ct.get_tile_building_id(P) is not None:
+            why = "occupied"
+        elif any(cheb1(xy, sp) for sp in hs.espikes_all):
+            why = "spike"
+        elif ct.get_global_resources() < ct.get_conveyor_cost():
+            why = "ti"
+        else:
+            g = hs.relink_live(xy, mine_at)
+            if g is None:
+                why = "nofeed"
+            elif hs.rfix and xy not in ln.rel_fixdl and (e.get("why") == "hit" or g == xy or
+                                                        (hs.live_on and g not in hs.live)):
+                # line.relink_fix let this alert through (a builder's hit, an unseen feeder, a feeder live before the cut)
+                ln.rel_fixdl.add(xy)
+                _k_core_dl(core, ct, "relink fix", xy, "why=%s g=%d,%d lost_r=%d" % (e.get("why"), g[0], g[1], e["r"]))
+                dl(core.cfg, ct, "line.relink", "fix", e.get("why") or "-", xy)
+        if why is not None:
+            if ln.rel_skip.get(xy) != why:
+                ln.rel_skip[xy] = why
+                _k_core_dl(core, ct, "relink skip", xy, "why=%s lost_r=%d" % (why, e["r"]))
+            if xy in ln.rel_named:
+                del ln.rel_named[xy]
+            continue
+        ln.rel_skip.pop(xy, None)
+        w = _k_relink_weight(hs, core, xy, e["d"], mine_at)
+        al.append((-w, xy, "relink", 1))
+        kinds[xy] = (comms.KA_RELINK, e["d"])
+
+
+def _k_named(ln, core, ct, r, xy, kind, got, why_none):
+    """The DL of a K alert's responder (12.10 5): `alert` when the alert enters the list or its responder changes
+    (n=- : nobody); with nobody, `skip why=noidle|outranked|refuse` once per change."""
+    hs = core.hs
+    n = got[0] if got else None
+    if kind == "cover":
+        if not ln.cov_al or n != ln.cov_n:
+            ln.cov_al = True
+            _k_core_dl(core, ct, "cover alert", xy, "n=%s w=%d" % ("-" if n is None else n, hs.cover_targets.get(xy, 0)))
+            dl(core.cfg, ct, "ring.cover", "alert", "n%s" % ("-" if n is None else n), xy)
+            ln.cov_n = n
+        if n is None and ln.k_nobody.get((kind, xy)) != why_none:
+            ln.k_nobody[(kind, xy)] = why_none
+            _k_core_dl(core, ct, "cover skip", xy, "why=%s" % why_none)
+        elif n is not None:
+            ln.k_nobody.pop((kind, xy), None)
+    else:
+        e = hs.relink_lost.get(xy)
+        if xy not in ln.rel_named or ln.rel_named[xy] != n:
+            ln.rel_named[xy] = n
+            _k_core_dl(core, ct, "relink alert", xy, "n=%s lost_r=%d dir=%d" % ("-" if n is None else n,
+                                                                              e["r"] if e else -1, e["d"] if e else -1))
+            dl(core.cfg, ct, "line.relink", "alert", "n%s" % ("-" if n is None else n), xy)
+        if n is None and ln.k_nobody.get((kind, xy)) != why_none:
+            ln.k_nobody[(kind, xy)] = why_none
+            _k_core_dl(core, ct, "relink skip", xy, "why=%s" % why_none)
+        elif n is not None:
+            ln.k_nobody.pop((kind, xy), None)
 
 
 def _core_events(ln, hs):
@@ -1812,6 +2249,22 @@ def make_alerts(ln, core, ct, r, mine_at):
         al.append((-100.0, ln.free_entr[0], "ring", 1))
         if p.ring2:
             ln.ring_sent.add(ln.free_entr[0])
+    kinds = {}
+    if p.kon:
+        # package 4 (12.10 5): with both switches off not one line of this function changes
+        try:
+            if hs.rel_on:
+                _k_relink_alerts(ln, core, ct, r, al, kinds, mine_at)
+            if hs.cov_on:
+                _k_cover_alerts(ln, core, ct, r, al, kinds)
+        except Exception:
+            al = [a for a in al if a[2] not in ("cover", "relink")]
+            kinds = {}
+            hs.stats["k_errors"] = hs.stats.get("k_errors", 0) + 1
+            _k_core_dl(core, ct, "k error", (hs.cx, hs.cy), "where=alerts")
+        if kinds:
+            hs.k_ever = True
+    hs.kinds = kinds
     al.sort()
     hs.alerts = [(xy, kind, need) for w, xy, kind, need in al]
     live = set(xy for xy, kind, need in hs.alerts)
@@ -1825,6 +2278,8 @@ def make_alerts(ln, core, ct, r, mine_at):
     for ns in ln.holds.values():
         held |= ns
     bad |= held                               # line.hold: a holder is named for nothing else
+    if core.raid_off and core.raid_num is not None:
+        bad.add(core.raid_num)                # raid.off (C1-2): the raider answers no home alert
     old = hs.asg
     asg = {}
     used = set()
@@ -1864,6 +2319,22 @@ def make_alerts(ln, core, ct, r, mine_at):
         alone = kind == "heal" and need >= 2 and len(got) < need
         if alone:
             got = []                          # k >= 3: nobody goes alone (the tile is left to the rebuild)
+        if kind == "cover" or kind == "relink":
+            why_none = None
+            if not got:
+                free = [n for n, w in core.workers.items() if n not in bad and w.get("pos") is not None]
+                if not free:
+                    why_none = "noidle"
+                elif all(n in used for n in free):
+                    why_none = "outranked"
+                elif all(n in used or n in no for n in free):
+                    why_none = "refuse"
+                else:
+                    why_none = "noidle"
+            try:
+                _k_named(ln, core, ct, r, xy, kind, got, why_none)
+            except Exception:
+                pass                          # bookkeeping lines only (12.10 11)
         if not got and hs.dbg:
             # diagnosis 2 (docs/selection-argument-2.md 5.5, report lines only): why this alert got nobody this round
             if alone:

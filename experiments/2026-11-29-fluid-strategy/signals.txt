@@ -1,0 +1,43 @@
+rows 594
+
+== S1. signal -> P(HIT), P(ECO) with / without the signal
+signal                                share  HIT|sig        HIT|not         ECO|sig        ECO|not       
+turret seen by r80                       8%   57% (n= 49)    18% (n=545)     29% (n= 49)    48% (n=545)  
+turret seen by r50                       6%   50% (n= 36)    19% (n=558)     22% (n= 36)    48% (n=558)  
+O builder on my side by r15             55%   28% (n=328)    13% (n=266)     46% (n=328)    47% (n=266)  
+O spike near my core/lines by r20       43%   29% (n=257)    15% (n=337)     44% (n=257)    48% (n=337)  
+O spikes near me >= 4 by r80            32%   22% (n=191)    21% (n=403)     60% (n=191)    40% (n=403)  
+my line losses >= 8 by r80              29%   22% (n=173)    21% (n=421)     60% (n=173)    41% (n=421)  
+>= 3 O builders at once on my side      17%   19% (n=101)    22% (n=493)     38% (n=101)    48% (n=493)  
+launcher seen by r80                    23%   17% (n=135)    22% (n=459)     61% (n=135)    42% (n=459)  
+O harvesters seen >= 3 by r80           34%   25% (n=199)    19% (n=395)     54% (n=199)    43% (n=395)  
+no O spike near me by r80               12%    8% (n= 73)    23% (n=521)     34% (n= 73)    48% (n=521)  
+
+== S2. answers by opponent signal (T's win share; T = top-7 or us)
+O typed rush (turret seen by r80): T built own gunner/sentinel by r150?
+   own turret by r150 = True  win  50% (n= 12)
+   own turret by r150 = False win  59% (n= 37)
+O not rush: T built own gunner/sentinel by r150?
+   own turret by r150 = True  win  55% (n= 64)
+   own turret by r150 = False win  49% (n=481)
+O not rush: T's connected Ti harvesters at r200 (graphfeat)
+   conn200 0-0  win  11% (n=203)
+   conn200 1-2  win  51% (n=134)
+   conn200 3-4  win  76% (n=103)
+   conn200 5-99 win  95% (n=105)
+O rush: T's connected Ti harvesters at r200
+   conn200 0-0  win   6% (n= 18)
+   conn200 1-2  win  82% (n= 11)
+   conn200 3-99 win  90% (n= 20)
+
+== S3. our rows only (T = us): signals and outcome
+turret seen by r80                   with:  3 win  33% (n=  3)
+turret seen by r50                   with:  3 win  33% (n=  3)
+O builder on my side by r15          with: 23 win  26% (n= 23)
+O spike near my core/lines by r20    with: 23 win  22% (n= 23)
+O spikes near me >= 4 by r80         with: 20 win  15% (n= 20)
+my line losses >= 8 by r80           with: 16 win   6% (n= 16)
+>= 3 O builders at once on my side   with:  8 win  38% (n=  8)
+launcher seen by r80                 with:  4 win  50% (n=  4)
+O harvesters seen >= 3 by r80        with: 18 win  17% (n= 18)
+no O spike near me by r80            with:  3 win  67% (n=  3)

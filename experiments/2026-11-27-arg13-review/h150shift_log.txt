@@ -1,0 +1,12 @@
+$ python3 -I experiments/2026-11-27-arg13-review/h150shift.py > experiments/2026-11-27-arg13-review/h150shift_log.txt
+
+H=r150 ALL D=never: games with a block 31, cost misses 10 (32%) -> pass
+H=r150 ALL D=40: games with a block 31, cost misses 13 (42%) -> pass
+H=r150 ALL D=20: games with a block 31, cost misses 19 (61%) -> FAIL
+H=r150 ALL D=10: games with a block 31, cost misses 30 (97%) -> FAIL
+H=r150 FIRST D=never: games with a block 31, cost misses 11 (35%) -> pass
+H=r150 FIRST D=40: games with a block 31, cost misses 14 (45%) -> pass
+H=r150 FIRST D=20: games with a block 31, cost misses 19 (61%) -> FAIL
+H=r150 FIRST D=10: games with a block 31, cost misses 30 (97%) -> FAIL
+
+game length N (last round), 60 non-oresund games: median 393 (Q1 199.5, Q3 999), min 100, max 999; games ending <= r300: 23

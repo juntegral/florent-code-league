@@ -1,0 +1,82 @@
+
+### inari 44x24 cores [(0, 2, 11), (1, 40, 11)]
+sentinel side0->side1: TF builds 174 econ tiles (50 harvesters); sentinel reachable tiles 0: {}
+gunner side0->side1: TF builds 174 econ tiles (50 harvesters); gunner reachable tiles 0: {}
+sentinel side1->side0: TF builds 174 econ tiles (50 harvesters); sentinel reachable tiles 0: {}
+gunner side1->side0: TF builds 174 econ tiles (50 harvesters); gunner reachable tiles 0: {}
+
+### oresund 30x20 cores [(0, 3, 9), (1, 25, 9)]
+sentinel side0->side1: TF builds 37 econ tiles (8 harvesters); sentinel reachable tiles 4: {'v_ore': 4}
+   turret (12,13) dir (1, 0) hits [((17, 13), 'v_ore')]
+   turret (12,6) dir (1, 0) hits [((17, 6), 'v_ore')]
+   turret (12,8) dir (1, 0) hits [((17, 8), 'v_ore')]
+   tiles: [((17, 6), 'v_ore'), ((17, 8), 'v_ore'), ((17, 11), 'v_ore'), ((17, 13), 'v_ore')]
+   turret tile range: [(12, 6), (12, 8), (12, 11), (12, 13)] n= 4
+gunner side0->side1: TF builds 37 econ tiles (8 harvesters); gunner reachable tiles 0: {}
+sentinel side1->side0: TF builds 37 econ tiles (8 harvesters); sentinel reachable tiles 4: {'v_ore': 4}
+   turret (17,11) dir (-1, 0) hits [((12, 11), 'v_ore')]
+   turret (17,13) dir (-1, 0) hits [((12, 13), 'v_ore')]
+   turret (17,6) dir (-1, 0) hits [((12, 6), 'v_ore')]
+   tiles: [((12, 6), 'v_ore'), ((12, 8), 'v_ore'), ((12, 11), 'v_ore'), ((12, 13), 'v_ore')]
+   turret tile range: [(17, 6), (17, 8), (17, 11), (17, 13)] n= 4
+gunner side1->side0: TF builds 37 econ tiles (8 harvesters); gunner reachable tiles 0: {}
+
+### varanger 36x36 cores [(0, 2, 2), (1, 32, 32)]
+sentinel side0->side1: TF builds 131 econ tiles (27 harvesters); sentinel reachable tiles 0: {}
+gunner side0->side1: TF builds 131 econ tiles (27 harvesters); gunner reachable tiles 0: {}
+sentinel side1->side0: TF builds 131 econ tiles (27 harvesters); sentinel reachable tiles 0: {}
+gunner side1->side0: TF builds 131 econ tiles (27 harvesters); gunner reachable tiles 0: {}
+
+=== cost ===
+inari r50: conv/spl 54 harv 17 builders 4 scale 3.19 -> sentinel 95 Ti, gunner 63 Ti, next-sentinel scale +20%
+inari r100: conv/spl 124 harv 32 builders 5 scale 4.84 -> sentinel 145 Ti, gunner 96 Ti, next-sentinel scale +20%
+inari r200: conv/spl 124 harv 44 builders 5 scale 5.44 -> sentinel 163 Ti, gunner 108 Ti, next-sentinel scale +20%
+oresund r50: conv/spl 29 harv 8 builders 4 scale 2.49 -> sentinel 74 Ti, gunner 49 Ti, next-sentinel scale +20%
+oresund r100: conv/spl 29 harv 8 builders 4 scale 2.49 -> sentinel 74 Ti, gunner 49 Ti, next-sentinel scale +20%
+oresund r200: conv/spl 29 harv 8 builders 4 scale 2.49 -> sentinel 74 Ti, gunner 49 Ti, next-sentinel scale +20%
+varanger r50: conv/spl 60 harv 18 builders 3 scale 3.10 -> sentinel 93 Ti, gunner 62 Ti, next-sentinel scale +20%
+varanger r100: conv/spl 96 harv 40 builders 4 scale 4.76 -> sentinel 142 Ti, gunner 95 Ti, next-sentinel scale +20%
+varanger r200: conv/spl 96 harv 140 builders 4 scale 9.76 -> sentinel 292 Ti, gunner 195 Ti, next-sentinel scale +20%
+
+=== economy ===
+v40 uploaded None v70 2026-12-01T09:11:35Z
+
+## inari decoded games 414 rows(sides)
+  TF                     col  75200 harv 50 (max 50) v49   2026-11-24 2c330a48
+  Merch Trader           col  75190 harv 50 (max 50) v203  2026-11-21 49457c6e
+  we eat rocks           col  75190 harv 50 (max 50) v392  2026-11-20 dcd38065
+  Coreflood              col  75190 harv 50 (max 50) v158  2026-11-20 e8ee59f0
+  Erebus                 col  75190 harv 50 (max 50) v267  2026-11-24 0a90bb8c
+  Pantheon               col  75190 harv 50 (max 50) v23   2026-11-22 2c9d278f
+  Cookie SE              col  75110 harv 50 (max 50) v28   2026-11-20 a06221cb
+  kladde chatte tville (och oss) col  75100 harv 36 (max 36) v250  2026-11-21 cedbd7bc
+
+## oresund decoded games 1014 rows(sides)
+  Merch Trader           col  25110 harv 10 (max 10) v237  2026-11-25 a84eaae6
+  EMPEROR Tung           col  25110 harv 10 (max 10) v972  2026-11-27 ea974095
+  TF                     col  25110 harv 10 (max 10) v146  2026-11-27 17e531c2
+  Erebus                 col  25100 harv 10 (max 10) v267  2026-11-25 97f56ca1
+  Coreflood              col  25100 harv 10 (max 10) v183  2026-11-24 6df20e6e
+  we eat rocks           col  25100 harv 10 (max 10) v503  2026-11-21 c44bbd69
+  meowsaurus             col  25080 harv 10 (max 10) v16   2026-11-25 97f56ca1
+  Cookie SE              col  25070 harv 10 (max 10) v28   2026-11-25 848bfd7b
+
+## varanger decoded games 0 rows(sides)
+
+## challenge_ti oresund n=257
+  Erebus                 (25100, 25080, 'titanium_collected', '2026-11-25')
+  EMPEROR Tung           (25100, 25080, 'titanium_collected', '2026-11-25')
+  meowsaurus             (25080, 25100, 'titanium_collected', '2026-11-25')
+  Merch Trader           (25070, 25080, 'titanium_collected', '2026-11-20')
+  Cookie SE              (25070, 25080, 'titanium_collected', '2026-11-25')
+  Pantheon               (25070, 25080, 'titanium_collected', '2026-11-25')
+
+## challenge_ti inari n=102
+  Merch Trader           (75190, 71610, 'titanium_collected', '2026-11-25')
+  we eat rocks           (75190, 71560, 'titanium_collected', '2026-11-20')
+  EMPEROR Tung           (75190, 71530, 'titanium_collected', '2026-11-25')
+  Cookie SE              (75110, 71440, 'titanium_collected', '2026-11-20')
+  meowsaurus             (71810, 13530, 'titanium_collected', '2026-11-20')
+  Pantheon               (56790, 71580, 'titanium_collected', '2026-11-20')
+
+win conditions all cached games: [(('inari', 'coinflip', True), 12), (('inari', 'titanium_collected', True), 591), (('inari', 'titanium_stored', True), 13), (('oresund', 'coinflip', True), 44), (('oresund', 'harvesters', True), 1), (('oresund', 'titanium_collected', True), 959), (('oresund', 'titanium_stored', True), 5), (('varanger', 'coinflip', True), 7), (('varanger', 'harvesters', True), 39), (('varanger', 'titanium_collected', True), 480), (('varanger', 'titanium_stored', True), 7)]

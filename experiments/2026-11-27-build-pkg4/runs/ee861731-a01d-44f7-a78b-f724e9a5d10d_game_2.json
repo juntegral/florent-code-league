@@ -1,0 +1,119 @@
+{
+ "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_2",
+ "team": "Erebus",
+ "map": "oresund",
+ "seat": "B",
+ "seed": 142337372,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 33,
+   "p99": 84,
+   "max": 490,
+   "tle": 0,
+   "core_p99": 84,
+   "core_max": 490
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "k1b26log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "nok1log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "pkg4log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000,
+   "vs_old_tree": null
+  },
+  "pkg4on3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 1000,
+   "r_div_vs_pkg3": null
+  }
+ },
+ "counted": {
+  "run": "rec_pkg4log",
+  "react_from": null,
+  "first": {}
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 2053,
+   "p50": 42,
+   "p99": 92,
+   "max": 567,
+   "tle": 0,
+   "core_p99": 95,
+   "core_max": 456
+  },
+  "v3err_plain": 0
+ },
+ "giyeok": {
+  "react_from": null,
+  "arm": "rec_k1b26log",
+  "base": "rec_baselog"
+ },
+ "on3": {
+  "run": "rec_pkg4on3log",
+  "react_from": null
+ }
+}

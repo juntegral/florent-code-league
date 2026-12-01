@@ -1,0 +1,54 @@
+# S=<scratch>/v40; python3 -I experiments/2026-11-29-v37/mkup.py $S/up --src bots/v15 (v40 hash 2c8941e1cd02f24f, v39 11f21b7d1e6e7b12, cutt 4011cfe4311c19bb at the run start); S=$S bash experiments/2026-11-29-v40/all.sh
+ALLDONE
+# python3 -I experiments/2026-11-29-v40/summ.py $S
+v40:dovre_A              W 1000 titanium_collected tb/tmo=0 turret1=None lineloss1=71 c150=2/1
+v40:dovre_B              L 1000 titanium_collected tb/tmo=0 turret1=None lineloss1=69 c150=1/1
+v40:fano_A               L  275 core_destroyed     tb/tmo=0 turret1=35 lineloss1=39 c150=0/3
+v40:fano_B               W  436 core_destroyed     tb/tmo=0 turret1=42 lineloss1=42 c150=1/3
+v40:hallands_A           L  412 core_destroyed     tb/tmo=0 turret1=318 lineloss1=52 c150=0/0
+v40:hallands_B           W  521 core_destroyed     tb/tmo=0 turret1=294 lineloss1=49 c150=0/0
+v40:heimaey_A            W  425 core_destroyed     tb/tmo=0 turret1=30 lineloss1=28 c150=3/3
+v40:heimaey_B            W  198 core_destroyed     tb/tmo=0 turret1=None lineloss1=None c150=6/0
+v40:senja_A              L  291 core_destroyed     tb/tmo=0 turret1=73 lineloss1=74 c150=2/5
+v40:senja_B              W  201 core_destroyed     tb/tmo=0 turret1=82 lineloss1=74 c150=4/4
+v40:tjorn_A              L  230 core_destroyed     tb/tmo=0 turret1=207 lineloss1=21 c150=1/5
+v40:tjorn_B              W  288 core_destroyed     tb/tmo=0 turret1=None lineloss1=111 c150=3/0
+v39log:fano_A            W  452 core_destroyed     tb/tmo=0 err=0 max_us=776 over10=0 turret1=33 lineloss1=37 c150=3/1
+v39log:fano_B            W  308 core_destroyed     tb/tmo=0 err=0 max_us=683 over10=0 turret1=19 lineloss1=21 c150=3/0
+v39log:hallands_A        L  344 core_destroyed     tb/tmo=0 err=0 max_us=1347 over10=0 turret1=None lineloss1=53 c150=1/4
+v39log:hallands_B        W  268 core_destroyed     tb/tmo=0 err=0 max_us=1027 over10=0 turret1=None lineloss1=None c150=5/2
+v39log:senja_A           W  152 core_destroyed     tb/tmo=0 err=0 max_us=799 over10=0 turret1=84 lineloss1=79 c150=1/3
+v39log:senja_B           W  332 core_destroyed     tb/tmo=0 err=0 max_us=1285 over10=0 turret1=60 lineloss1=83 c150=2/0
+v40log:fano_A            W  341 core_destroyed     tb/tmo=0 err=0 max_us=810 over10=0 turret1=33 lineloss1=37 c150=4/0
+v40log:fano_B            W  261 core_destroyed     tb/tmo=0 err=0 max_us=865 over10=0 turret1=19 lineloss1=21 c150=3/1
+v40log:hallands_A        L  344 core_destroyed     tb/tmo=0 err=0 max_us=1201 over10=0 turret1=None lineloss1=53 c150=1/4
+v40log:hallands_B        W  438 core_destroyed     tb/tmo=0 err=0 max_us=1129 over10=0 turret1=None lineloss1=None c150=1/0
+v40log:senja_A           W  144 core_destroyed     tb/tmo=0 err=0 max_us=795 over10=0 turret1=None lineloss1=84 c150=None/None
+v40log:senja_B           W  177 core_destroyed     tb/tmo=0 err=0 max_us=1126 over10=0 turret1=None lineloss1=79 c150=4/2
+# cd $S/cut; python3 -I experiments/2026-11-29-v40/cutfacts.py <each replay> <our seat>
+v39log_fano_A.replay         T=A cut1=37 c150=3/1 losses<100=11 first=[(37, 'conv', 'spike', 2), (37, 'conv', 'spike', 2), (41, 'conv', 'spike', 3)] | espikes<100 [(32, 3), (44, 4), (52, 4), (63, 3), (68, 5), (80, 8)]
+v39log_fano_B.replay         T=B cut1=21 c150=3/0 losses<100=16 first=[(21, 'conv', 'spike', 1), (21, 'conv', 'spike', 2), (21, 'conv', 'spike', 2)] | espikes<100 [(16, 2), (19, 4), (50, 7), (70, 3), (93, 3)]
+v39log_hallands_A.replay     T=A cut1=53 c150=1/4 losses<100=12 first=[(53, 'conv', 'spike', 5), (53, 'conv', 'spike', 6), (53, 'conv', 'spike', 7)] | espikes<100 [(48, 6), (53, 2), (64, 2), (75, 23)]
+v39log_hallands_B.replay     T=B cut1=None c150=5/2 losses<100=0 first=[] | espikes<100 [(62, 24), (74, 22), (78, 20), (88, 24)]
+v39log_senja_A.replay        T=A cut1=79 c150=1/3 losses<100=8 first=[(79, 'conv', 'spike', 5), (79, 'conv', 'spike', 5), (79, 'conv', 'spike', 6)] | espikes<100 [(74, 6), (80, 4), (85, 4), (96, 3), (99, 5)]
+v39log_senja_B.replay        T=B cut1=83 c150=2/0 losses<100=7 first=[(83, 'conv', 'spike', 1), (83, 'conv', 'spike', 1), (83, 'conv', 'spike', 2)] | espikes<100 [(73, 16), (78, 2), (83, 2), (87, 19)]
+v40log_fano_A.replay         T=A cut1=37 c150=4/0 losses<100=3 first=[(37, 'conv', 'spike', 2), (37, 'conv', 'spike', 2), (65, 'harv', 'spike', 3)] | espikes<100 [(32, 3), (44, 6), (64, 4)]
+v40log_fano_B.replay         T=B cut1=21 c150=3/1 losses<100=11 first=[(21, 'conv', 'spike', 1), (21, 'conv', 'spike', 2), (21, 'conv', 'spike', 2)] | espikes<100 [(16, 2), (19, 4), (68, 5), (78, 2), (86, 8)]
+v40log_hallands_A.replay     T=A cut1=53 c150=1/4 losses<100=12 first=[(53, 'conv', 'spike', 5), (53, 'conv', 'spike', 6), (53, 'conv', 'spike', 7)] | espikes<100 [(48, 6), (53, 2), (64, 2), (75, 23)]
+v40log_hallands_B.replay     T=B cut1=None c150=1/0 losses<100=0 first=[] | espikes<100 [(62, 24), (74, 22), (78, 20), (88, 24)]
+v40log_senja_A.replay        T=A cut1=84 c150=None/None losses<100=10 first=[(84, 'conv', 'spike', 3), (84, 'conv', 'spike', 3), (84, 'conv', 'spike', 3)] | espikes<100 [(79, 4), (86, 4), (93, 2), (96, 2)]
+v40log_senja_B.replay        T=B cut1=79 c150=4/2 losses<100=7 first=[(79, 'conv', 'spike', 5), (79, 'conv', 'spike', 6), (79, 'conv', 'spike', 6)] | espikes<100 [(74, 6), (83, 16)]
+# cover mines laid by our side (DL pkg4 cover mine), total / before r150
+v39log_fano_A.err 10 / 7
+v39log_fano_B.err 11 / 9
+v39log_hallands_A.err 0 / 0
+v39log_hallands_B.err 7 / 5
+v39log_senja_A.err 11 / 11
+v39log_senja_B.err 9 / 6
+v40log_fano_A.err 24 / 18
+v40log_fano_B.err 10 / 8
+v40log_hallands_A.err 0 / 0
+v40log_hallands_B.err 10 / 6
+v40log_senja_A.err 12 / 12
+v40log_senja_B.err 16 / 10
+EXIT 0

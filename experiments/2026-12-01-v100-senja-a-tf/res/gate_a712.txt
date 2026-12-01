@@ -1,0 +1,53 @@
+base v rusht senja A s7: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s7: W core_destroyed r191 Ti 830/290 
+base v cutt senja A s7: W core_destroyed r458 Ti 3890/4410 
+var v cutt senja A s7: W core_destroyed r301 Ti 1690/840 
+base v mirror senja A s7: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s7: L core_destroyed r166 Ti 460/1370 
+base v rusht senja A s8: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s8: W core_destroyed r192 Ti 830/280 
+base v cutt senja A s8: W core_destroyed r230 Ti 1620/610 
+var v cutt senja A s8: W core_destroyed r129 Ti 420/440 
+base v mirror senja A s8: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s8: L core_destroyed r166 Ti 460/1370 
+base v rusht senja A s9: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s9: W core_destroyed r193 Ti 840/290 
+base v cutt senja A s9: W core_destroyed r229 Ti 1580/730 
+var v cutt senja A s9: W core_destroyed r142 Ti 280/700 
+base v mirror senja A s9: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s9: L core_destroyed r166 Ti 460/1370 
+base v rusht senja A s10: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s10: W core_destroyed r191 Ti 830/290 
+base v cutt senja A s10: W titanium_collected r1000 Ti 13570/620 
+var v cutt senja A s10: W core_destroyed r129 Ti 420/440 
+base v mirror senja A s10: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s10: L core_destroyed r166 Ti 460/1370 
+base v rusht senja A s11: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s11: W core_destroyed r191 Ti 830/290 
+base v cutt senja A s11: W core_destroyed r229 Ti 1580/730 
+var v cutt senja A s11: W core_destroyed r382 Ti 930/1320 
+base v mirror senja A s11: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s11: L core_destroyed r166 Ti 460/1370 
+base v rusht senja A s12: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s12: W core_destroyed r192 Ti 830/280 
+base v cutt senja A s12: W titanium_collected r1000 Ti 13570/620 
+var v cutt senja A s12: W core_destroyed r142 Ti 280/700 
+base v mirror senja A s12: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s12: L core_destroyed r166 Ti 460/1370 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    rusht                         cutt                          mirror                        
+base      6/6   610/  150 +6-0          6/6  5968/ 1287 +4-0          0/6   470/ 1120 +0-6          
+var       6/6   832/  287 +6-0          6/6   670/  740 +6-0          0/6   460/ 1370 +0-6          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+rusht      pairs=6 L->W 0  W->L 0
+cutt       pairs=6 L->W 0  W->L 0
+mirror     pairs=6 L->W 0  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = mirror 0.00 (0/6), Ti margin -650
+var        worst = mirror 0.00 (0/6), Ti margin -910
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 36

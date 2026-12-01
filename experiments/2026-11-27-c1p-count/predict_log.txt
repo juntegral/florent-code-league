@@ -1,0 +1,11 @@
+$ python3 -I experiments/2026-11-27-c1p-count/predict.py
+G-conditional us medians (v28 raids): {1: -27.0, 0: 0, 6: -199, 4: -64, 2: -4.5, 5: -50.0, 3: -65.0}
+counted-hit raids 23
+L0: raids with a value 23, cost miss 11 (share 0.48), L median 10.599999999999994, L sum -1867; no spike <= r150 under the rule: 0
+LRC: raids with a value 18, cost miss 10 (share 0.56), L median -24.853767123287625, L sum -580; no spike <= r150 under the rule: 5
+Lsp: raids with a value 23, cost miss 12 (share 0.52), L median -23.69999999999999, L sum -261; no spike <= r150 under the rule: 0
+
+ring-first (model): extra gain per raid = 60.9 x cut spikes with a ring spot in sight
+L0 + ring-first: raids 23, cost miss 9 (share 0.39), L median 40.2, L sum 325
+LRC + ring-first: raids 18, cost miss 7 (share 0.39), L median 142.60176056338025, L sum 881
+Lsp + ring-first: raids 23, cost miss 9 (share 0.39), L median 98.10000000000001, L sum 1931

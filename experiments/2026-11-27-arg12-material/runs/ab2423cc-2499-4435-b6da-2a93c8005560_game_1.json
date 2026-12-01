@@ -1,0 +1,86 @@
+{
+ "gid": "ab2423cc-2499-4435-b6da-2a93c8005560_game_1",
+ "team": "Merch Trader",
+ "map": "senja",
+ "seat": "A",
+ "seed": 878384397,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 223
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 223
+    }
+   ],
+   "rounds": [
+    223,
+    223
+   ],
+   "cpu": {
+    "turns": 2064,
+    "p50": 114,
+    "p99": 606,
+    "max": 2214,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   223,
+   223
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 4,
+  "noc2log": null
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 4,
+   "react_from": 3,
+   "arm_react": "react_pkg3log_3",
+   "cf_react": "react_noc1log_3",
+   "r_part": 4,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 223
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 579
+    }
+   },
+   "rounds": {
+    "arm": 223,
+    "cf": 579
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  }
+ }
+}

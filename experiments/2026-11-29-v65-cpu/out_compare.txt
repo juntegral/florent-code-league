@@ -1,0 +1,20 @@
+$ python3 -I compare.py <sweep v60 replays> <sweep v65 replays> v60log v65log jobs_sweep.txt
+DIFF gotland_s2_cutt_v60log first round 395 (rounds 1000 / 614) tled<=first: [321]
+same games 224, different 1
+map             max0     max1  n6_0  n6_1  tle0  tle1     work  work at (seed, game, round, kind, us0, us1)
+aland           3768     3344     0     0     0     0     2260  ('2', 'v60log-v60log', 496, 'builder_bot', 2389, 2260)
+andoya          5514     7718     0     1     0     0     1182  ('3', 'v60log-rusht', 600, 'core', 1182, 1195)
+dovre           3966     3466     0     0     0     0     1560  ('3', 'v60log-v60log', 536, 'builder_bot', 1560, 2187)
+fano            2484     3881     0     0     0     0     1041  ('3', 'v60log-cutt', 70, 'core', 1390, 1041)
+gotland        15854     3738     6     0     3     0     2902  ('3', 'v60log-cutt', 839, 'builder_bot', 2902, 3410)
+hallands        1855     3373     0     0     0     0     1855  ('2', 'v60log-rusht', 803, 'builder_bot', 1855, 3373)
+heimaey         2197     4403     0     0     0     0     1169  ('3', 'v60log-v60log', 262, 'builder_bot', 1169, 1190)
+inari            314      296     0     0     0     0      221  ('1', 'cutt-v60log', 0, 'core', 236, 221)
+lofoten         2261     3211     0     0     0     0     1605  ('3', 'v60log-cutt', 576, 'builder_bot', 1605, 1710)
+oresund          801      386     0     0     0     0      249  ('3', 'v60log-cutt', 2, 'builder_bot', 249, 258)
+samso           4689     2532     0     0     0     0     1826  ('3', 'rusht-v60log', 331, 'builder_bot', 1826, 1830)
+senja           2003     2311     0     0     0     0     1650  ('3', 'v60log-v60log', 828, 'builder_bot', 1650, 1692)
+sognefjord      3084     3632     0     0     0     0     1389  ('2', 'v60log-v60log', 133, 'builder_bot', 1389, 2107)
+tjorn           3231     1568     0     0     0     0     1412  ('2', 'cutt-v60log', 410, 'builder_bot', 2747, 1412)
+varanger         382      579     0     0     0     0      359  ('1', 'v60log-v60log', 54, 'builder_bot', 382, 359)
+EXIT 0

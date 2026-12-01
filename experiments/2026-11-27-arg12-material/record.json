@@ -1,0 +1,11 @@
+{
+ "task": "arg12 server-game material (selection-argument-12 7, 12-14), facts and counts only, no verdict",
+ "sample": {"tickets": 10, "games": 70, "maps": ["senja","oresund","fano","dovre","hallands","tjorn","heimaey"], "held_out": 0, "forbidden_map_games": 0},
+ "upload": {"code": "9c3b0b9", "pkg3_hash": "3cb0dfb6a75c2a8e", "off": "68b5bbd540bdd7cb", "pkg3log": "b381ea44d9b8594f", "noc1log": "77fbbcda6ba0e007", "noc2log": "ef889e57e9dfa96d", "baselog": "bfe57b769d33b4e2", "c3log": "563da8e5354d166d"},
+ "commands": [
+  "python3 -I experiments/2026-11-27-arg12-material/mkup28.py $S/arg12mat/up 9c3b0b9",
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/dl28.py",
+  "FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/run28.py --jobs 4",
+  "python3 -I experiments/2026-11-27-arg12-material/ident28.py", "fired28.py", "cf28.py", "cfsum28.py", "c3n28.py", "c3a28.py select|run|analyze", "lausum28.py", "react28.py", "lever28.py", "readme28.py"],
+ "failed_commands": 0
+}

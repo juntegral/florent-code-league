@@ -1,0 +1,105 @@
+{
+ "gid": "c639f412-6f18-4927-9def-ad1f4a1020ea_game_3",
+ "team": "The Flotte Experience",
+ "map": "fano",
+ "seat": "A",
+ "seed": 956336263,
+ "version": 28,
+ "identity_pkg3": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 337
+    },
+    {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 337
+    }
+   ],
+   "rounds": [
+    337,
+    337
+   ],
+   "cpu": {
+    "turns": 3971,
+    "p50": 24,
+    "p99": 452,
+    "max": 913,
+    "tle": 0
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg3log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg3": null,
+  "result_same": true,
+  "rounds": [
+   337,
+   337
+  ]
+ },
+ "r_div": {
+  "pkg3log": null,
+  "noc1log": 51,
+  "noc2log": 41
+ },
+ "pairs": {
+  "C1": {
+   "r_div_arm": null,
+   "r_div_cf": 51,
+   "react_from": 50,
+   "arm_react": "react_pkg3log_50",
+   "cf_react": "react_noc1log_50",
+   "r_part": 51,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 337
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 327
+    }
+   },
+   "rounds": {
+    "arm": 337,
+    "cf": 327
+   }
+  },
+  "C2": {
+   "r_div_arm": null,
+   "r_div_cf": 41,
+   "react_from": 40,
+   "arm_react": "react_pkg3log_40",
+   "cf_react": "react_noc2log_40",
+   "r_part": 41,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 337
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "core_destroyed",
+     "turns": 193
+    }
+   },
+   "rounds": {
+    "arm": 337,
+    "cf": 193
+   }
+  }
+ }
+}
