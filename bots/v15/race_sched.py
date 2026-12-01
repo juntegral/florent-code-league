@@ -29,6 +29,7 @@ from race_sched_v90 import SCHEDS_V90
 from race_sched_v92 import SCHEDS_V92
 from race_sched_v93 import SCHEDS_V93
 from race_sched_v100t import SCHEDS_V100T
+from race_sched_v100u import SCHEDS_V100U
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -51,6 +52,9 @@ SCHEDS.update(SCHEDS_V93)
 # v100t (docs/build-v100t-tf-seatb-orders-2026-12-01.md): TF's seat-B orders of match b2425190 and their point mirrors
 # (inari 73,253 / varanger 248 stored, +13 / +12 over v93's seat-A orders; collected Ti and harvesters the same).
 SCHEDS.update(SCHEDS_V100T)
+# v100u (docs/build-v100-senja-a-tf-2026-12-01.md, v100u section): TF's newest varanger seat-B order (server v78 matches
+# 1b4483b5 / 5c790319, collected 64,470 v our 64,440) and its point mirror; the whole varanger entry (both seats).
+SCHEDS.update(SCHEDS_V100U)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit

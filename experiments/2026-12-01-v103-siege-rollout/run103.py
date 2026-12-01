@@ -30,7 +30,8 @@ MAPS = "/home/user/florent-code-league/maps"
 PUPS = ["experiments/2026-12-01-v87-sognefjord-clankers/puppets", "experiments/2026-12-01-v93-fano/puppets",
         "experiments/2026-12-01-v91-claim/puppets", "experiments/2026-12-01-v88-hallands-b/puppets",
         "experiments/2026-12-01-v95-clankers-mines/puppets", "experiments/2026-11-30-gauntlet/puppets",
-        "experiments/2026-12-01-v98-others-defence/puppets", "experiments/2026-12-01-v94-ring/puppets"]
+        "experiments/2026-12-01-v98-others-defence/puppets", "experiments/2026-12-01-v94-ring/puppets",
+        "experiments/2026-12-01-v103-siege-rollout/puppets"]
 
 
 def build_puppet(sc, basedir, dst):
