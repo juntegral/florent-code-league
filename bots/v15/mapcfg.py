@@ -280,6 +280,8 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
 
+# v96 arm RGS (experiments/2026-12-01-v96-fano2/mk96.py)
+MAPCFG['fano'] = dict(MAPCFG.get('fano', {}), **{'choke.mines': (200, ((3, 3), ((5, 5, 'S'), (2, 5, 'S'), (5, 2, 'S'), (2, 2, 'S'), (9, 4), (8, 4), (9, 3), (10, 4)), {'gate': (15, 18), 'nosent': True}), ((11, 11), ((10, 10, 'S'), (13, 10, 'S'), (10, 13, 'S'), (13, 13, 'S'), (10, 7, 'M'), (9, 7, 'M')), {'gate': (15, 18), 'n': 1, 'nosent': True})), 'choke.n': 0, 'choke.order': True})
 # v94 arm R, seat A only (experiments/2026-12-01-v94-ring/mk94.py, docs/build-v94-ring-intercept-2026-12-01.md):
 # heimaey seat A (core (3,5)) - land.ring (ring.py): builder 0 spikes the four diagonal corners of my core from r2
 # ((5,4) (2,7) (5,7) (2,4)), then a mine on (7,6); laid again when gone. Pantheon's builder stands by my core from
@@ -301,6 +303,16 @@ MAPCFG['aland'] = dict(MAPCFG.get('aland', {}), **{'land.intercept': (64, 10, 3,
 # walks check the next tile for a hidden enemy mine and attack it instead of stepping on it. sognefjord vs the V75 mirror
 # seat A 0/7 -> 6/7 (fresh seeds 7-12: 5 of 6 flipped), builders killed by mines 41 -> 0; RUSHT / CUTT / SPIKER no new loss.
 MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
+
+# v99 arm V99F on sognefjord only (docs/build-v99-reactive-mines-2026-12-01.md): mines.react (a mine on the next tile of an
+# enemy builder within Chebyshev 8 of my core) + unspike.radius 8 (my spike beside enemy spikes within Chebyshev 8, not 5).
+# Faithful Clankers puppet clk62a sognefjord A: V75 0/12 -> 9/9 (fresh seeds 7-12: 6/6); mirror A L->W; RUSHT / CUTT /
+# SPIKER both seats the same games. Not global: hallands B lost to RUSHT and the mirror (W->L 2). Tested without the v95
+# mines.raid line above (built before it was merged), nor with the v98 G2 line below.
+MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.react": (8, 10, 3, 1), "unspike.radius": 8})
+
+# v98 arm G2 (experiments/2026-12-01-v98-others-defence/mk98.py)
+MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4), 'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))})
 
 # v101 arm T (experiments/2026-12-01-v101-hallands-b-ring/mk101.py, docs/build-v101-hallands-b-ring-2026-12-01.md):
 # hallands seat B only (core (28,28)) - land.ring (ring.py) behind a gate. The v94 ring from r16 beat the TF / Clankers

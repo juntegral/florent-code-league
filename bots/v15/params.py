@@ -266,10 +266,13 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("rewatch", "reopen"): (227, 40, 77),
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
+    ("choke.mines", "gate"): (228, 120, 77),
     ("land.mines", "mine"): (229, 40, 77),
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
     ("land.mines", "trig"): (229, 160, 77),
+    ("land.mines", "post"): (229, 220, 77),
+    ("land.mines", "relay"): (229, 200, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
     ("land.ring", "spike"): (239, 40, 77),
@@ -1870,6 +1873,9 @@ _g("land")
 #   land.first), seat B mines its corridors with builder 1 (docs/build-v72-blackout-2026-11-30.md).
 #   v76: the seat options may also carry "from": that seat's land builder starts at this round (default 0); used where
 #   the mines must wait until my first harvesters stand (docs/build-v76-hallands-samso-2026-11-30.md).
+#   v96: the seat options may also carry "relay": "sent": each listed tile is mined once; a tile whose mine went off is
+#   laid again only after this builder has known an enemy sentinel (TF's signature on fano; Clankers / RUSHT build none).
+#   Mark: DL land.mines relay. (docs/build-v96-fano-2-2026-12-01.md)
 #   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
 #   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
 #   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP
