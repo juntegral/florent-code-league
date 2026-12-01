@@ -39,3 +39,7 @@
 6. gotland·lofoten(열림, ⑤ 판테온 권고 적용) — Opus.
 7. 전 지도 회귀 문(15지도 × 두 자리 × RUSHT·CUTT·거울·상대 꼴 봇, 올리기 묶음마다) — Sonnet.
 8. ④ 검증에서 "끄기"가 나온 스위치 끄기 — 메인이 바로.
+
+## 주력(2026-12-01 10:4x UTC, 사용자): 지뢰 수비
+- 원리: 적 일꾼이 밟아야 하는 칸(착지·다가오는 길·길목·우리 코어 둘레 입구로 가는 칸)에, 적이 처음 오는 라운드보다 먼저, 그 순서대로. 아무도 안 밟는 칸에 다시 까는 것은 낭비(fano B 굶음).
+- 맡은 칸: v97 지뢰 수비 정석(aland·senja·tjorn·dovre·gotland·lofoten·andoya B), v94 고리·요격(heimaey·hallands·samso·sognefjord), v95 Clankers 지뢰 규칙, v96 fano, v98 다른 팀 수비·코어 둘레 입구(48a73b2b).
