@@ -41,6 +41,12 @@ THROWS = SC.get("throws", [])
 # script to build a counter-spike on a free tile within r^2 2 of it (server Clankers sognefjord killed our raid spikes
 # with counter-spikes in 10-20 rounds; the fixed script did not, so our raid alone broke the puppet's economy).
 REACT = SC.get("react")
+# v108 (docs/build-v108-samso-fano-a-tf-2026-12-01.md): "mineaware" = True or absent (off: every older puppet). Server TF
+# senses our hidden mines on the tile it is about to step onto (R-MIN-01: a builder's can_fire is True on a mine tile,
+# False on an empty one): samso A v69 its walker left x=4 at (4,12) beside our mine (4,11) and walked x=3 past the
+# mines (4,11) (4,10) (4,9); fano A v78 it attacked our mine (3,9) from (2,9) r38-43 (event 'attack'). On, the next
+# step's tile is checked: a mine there is attacked when it is the scripted tile, else walked round.
+MINEAWARE = bool(SC.get("mineaware"))
 ORES = {tuple(t) for t in CFG.get("ores", [])}
 OHALF = (lambda x: x < MW // 2) if OWN[0] < MW // 2 else (lambda x: x >= MW // 2)
 LAST_SPAWN = max([b["born"][0] for b in BOTS] or [0])
@@ -462,8 +468,37 @@ class Player:
                     q.append(m)
         return None
 
+    def hidden_mine(self, ct, d):
+        """v108 MINEAWARE: the tile one step in direction d holds a hidden enemy mine (R-MIN-01)."""
+        try:
+            if ct.get_action_cooldown() > 0:
+                return None
+            pos = ct.get_position()
+            P = pos.add(d)
+            if not ct.is_tile_empty(P) or ct.get_tile_builder_bot_id(P) is not None:
+                return None
+            return P if ct.can_fire(P) else None
+        except Exception:
+            return None
+
     def step_to(self, ct, goals):
         d = self.bfs(ct, goals)
+        if MINEAWARE and d not in (None, "there"):
+            for _ in range(3):
+                P = self.hidden_mine(ct, d)
+                if P is None:
+                    break
+                if (P.x, P.y) in goals and len(goals) == 1:
+                    if not self.acted:
+                        ct.fire(P)
+                        self.acted = True
+                        self.say("mine r%d attack %d,%d" % (ct.get_current_round(), P.x, P.y))
+                    return "wait"
+                self.block[(P.x, P.y)] = 1
+                self.say("mine r%d round %d,%d" % (ct.get_current_round(), P.x, P.y))
+                d = self.bfs(ct, goals)
+                if d in (None, "there"):
+                    break
         if d == "there":
             return "there"
         if d is not None and ct.can_move(d):

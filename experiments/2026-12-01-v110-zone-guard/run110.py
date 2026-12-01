@@ -103,7 +103,7 @@ def play(job):
     if opp.startswith("pup:"):
         od = pup_dir(S, opp[4:])
     elif opp == "mirror":
-        od = os.path.join(S, "up", "v75")
+        od = os.path.join(S, "up", os.environ.get("MIRROR", "v75"))   # MIRROR: the base folder the mirror plays
     else:
         od = os.path.join(S, "arch", opp)
     a, b = (usdir, od) if seat == "A" else (od, usdir)

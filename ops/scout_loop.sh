@@ -61,6 +61,21 @@ while true; do
   i=$(cat "$IDX" 2>/dev/null || echo 0); i=$(( i % n ))
   IFS='|' read TID NAME <<< "${T[$i]}"
   k=$(cat "$S/scout_mapk" 2>/dev/null || echo 0); MAPS=$(for j in 0 1 2 3 4 5 6; do echo -n "${ALLMAPS[$(( (k*7+j) % NM ))]},"; done); MAPS=${MAPS%,}
+  # 2026-12-01 main: drop this opponent's held-out (opponent, map) pairs instead of refusing the whole ticket (since the
+  # verify_maps list held samso / inari, every ticket to Merch / O(1) / Pantheon / Fable was refused: no data after v69).
+  MAPS=$(python3 -I - "$TID" "$MAPS" <<'PY'
+import json, sys
+tid, maps = sys.argv[1], sys.argv[2].split(",")
+held = set()
+for name, s in json.load(open("ops/gauntlets.json"))["sets"].items():
+    if name.endswith("_holdout") or "band_b" in name:
+        for e in s.get("entries", []):
+            if e.get("team_id") == tid:
+                held.update(e.get("maps", []))
+print(",".join(m for m in maps if m not in held))
+PY
+)
+  [ -z "$MAPS" ] && { echo $(( i + 1 )) > "$IDX"; sleep 30; continue; }
   out=$(timeout 300 python3 -I ops/challenge.py dissect --team-id "$TID" --team "$NAME" --maps $MAPS --expect $EXP 2>&1)
   echo "$out" | grep -q "sent " && echo $(( (k + 1) % NM )) > "$S/scout_mapk"
   echo "$(date -u +%FT%T) [$i/$n] $NAME :: $(echo "$out" | tr '\n' ' ' | cut -c1-220)" >> "$LOG"

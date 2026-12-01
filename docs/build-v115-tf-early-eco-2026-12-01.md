@@ -109,7 +109,8 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 
 ## 3. 시험(마지막, `final.sh`, `final2.jsonl`)
 
-- 폴더: 바탕 = 이 짓기 직전의 `bots/v15`(v81과 같은 놀이; v81 hash a97c507c373792cf). v115 = `mkup.py --src bots/v15`, `v75` 입구, hash **d9d13b3c1a8e030d**(마지막 짓기). `upload_lint` 0, `params_lint` 0.
+- 폴더: 바탕 = 이 짓기 직전의 `bots/v15`(v81과 같은 놀이; v81 hash a97c507c373792cf). v115 = `mkup.py --src bots/v15`, `v75` 입구, hash d9d13b3c1a8e030d(합치기 전 마지막 짓기). `upload_lint` 0, `params_lint` 0.
+- **origin 합친 뒤**(v111·v112·v113·v110·v108 MAPCFG 포함, `v75` hash **0c1f3a2cf52ddffc**, `upload_lint` 0): lofoten A·aland A·aland B 인형 s7, aland B 대 CUTT s3, lofoten A 대 RUSHT s3, aland A 거울 s3 — 6판 모두 합치기 전과 라운드·Ti가 같다(`results/merged.jsonl`). `race_sched.py`에서 v115 합치기는 v111·v113 뒤에 둔다(v111은 hallands, v113은 inari만 바꿈).
 - 스위치가 켜졌나: v115의 대상 칸 54판(칸마다 18판) 모두 `race <map> core r0 src=v115 …`. 코어가 정석을 놓은 라운드는 lofoten A r23–25(적을 봄), aland A r29–39, aland B r35–41이다. 빌더는 lofoten에서 r101까지 줄을 잇고, aland에서는 그때 함께 놓는다.
 - 노린 숫자(1쪽 표): lofoten A 5번째 하베스터 485 → 60, Ti r200 508 → 1,570(인형 9판). aland B Ti r200 550 → 1,110. aland A Ti r200 1,177 → 1,360이고 10번째 하베스터가 처음 생긴다(r151). 대신 aland A의 5번째는 늦어졌다(63 → 83). Clankers 정석의 r12 먼 하베스터(줄 없이 50라운드)를 TF의 r32 줄 달린 하베스터와 바꾼 값이다.
 - 승패(같은 시드 짝, 바꾼 세 칸, 판 54쌍): L→W 10(aland B 인형 5, CUTT 2, 거울 2; aland A 거울 1), **W→L 0**. 표 전체: `results/summary.md`.
