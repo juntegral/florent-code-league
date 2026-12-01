@@ -1796,7 +1796,7 @@ _p("tl.plan", False, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40, 60, 70, 80, 90, 100, 110, 120), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 60, 70, 80, 90, 100, 110, 120, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):

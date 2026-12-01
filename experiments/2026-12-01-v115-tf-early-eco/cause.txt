@@ -1,0 +1,22 @@
+v115 cause table (server replays, scratch florent/hops; python3 -I experiments/2026-12-01-v115-tf-early-eco/eco_open.py REPLAY 120)
+
+cell (our seat)        game          side  builders<=r10  harvester rounds (1st..)          Ti on hand r10/20/40/60/80      econ builders r15-60
+lofoten A (TF B)       ad1e1519_g6   us    4 (0,1,2,3)    16, 80, 98, 107                    350/322/351/374/320             1 (b0; b1 none, b2 from r68, b3 from r49)
+                                     TF    5 (+r28)       9, 12, 14, 36V, 39, 40V, 56        220/129/79/18/41                4 (b0, b1, b4 + b3 late)
+lofoten B (TF A)       df0aa6d7_g5   us    4 (+r90)       12, 30, 42, 80, 118V               330/262/281/339/339             2 (b0 home, b3 SW corner from r42); b2 14 mines r7-96, b1 none, died r89
+                                     TF    5 (+r28)       9, 14, 20, 23V, 60                 232/189/54/0/92                 3 (b0, b1 centre V line r23-51, b3 NE line)
+aland A (TF B)         ad1e1519_g2   us    4              7, 10, 12, 66, 74, 85V             270/271/349/381/365             2 (b2, b3 from r43); (6,14) built r12, line to it only r43-62; b3 4 choke mines r15-32; b1 raid
+                                     TF    5 (r7) +r83    11, 14, 32, 56, 57V, 62, 88        263/166/212/54/89               4 (b0, b3, b4 born r7: 11-tile line r10-32)
+aland B (TF A)         df0aa6d7_g1   us    4              7, 8, 50, 53, 78                   231/287/335/225/76              2 (b2 line r23-50, b0 from r21: r1 launcher, gap r23-39); b3 4 choke mines then raid
+                                     TF    5 (r7) +r56    11, 14, 32, 60, 76, 91, 115        263/166/212/14/64               4 (b4 born r7: line r10-32 to (6,14))
+
+Local (fcode 2.6.0, --tle 10, v81 = a97c507c373792cf, v69 = 60a900edba1a6d29) vs the TF puppets of the same server games:
+our harvester rounds reproduce the server's to the round in the opening (aland B 7, 8, 50, 53, 78 = server; lofoten B
+12, 30, 42, 80 = server; lofoten A 16, 76 (server 80); aland A 7, 10, 12, 53, 63 (server 66, 74)).
+
+Builds to r120 (extract_sched.py output of the same games; non-econ = spike/sentinel/gunner/launcher/mine/barrier):
+lofoten A  us conv 37 harv 4 conv/harv 9.2 non-econ 16 | TF conv 66 harv 7 conv/harv 9.4 non-econ 17
+lofoten B  us conv 74 harv 5 conv/harv 14.8 non-econ 21 | TF conv 64 harv 5 conv/harv 12.8 non-econ 13
+aland A    us conv 44 harv 6 conv/harv 7.3 non-econ 7   | TF conv 41 harv 7 conv/harv 5.9 non-econ 27
+aland B    us conv 41 harv 5 conv/harv 8.2 non-econ 12  | TF conv 41 harv 7 conv/harv 5.9 non-econ 18
+(conveyor length per harvester and non-econ count are alike: the difference is when each line starts and by whom)

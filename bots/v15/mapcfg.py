@@ -353,3 +353,18 @@ MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4
 # losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
 # (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
 MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v115 (docs/build-v115-tf-early-eco-2026-12-01.md, experiments/2026-12-01-v115-tf-early-eco/): TF reaches its 5th
+# harvester far earlier on these walkable maps without launcher hops (server lofoten TF r39-60 v ours r118 or never,
+# aland TF r57 / 76 v ours r74 / 78) because its 5 builders (by r5-7) each lay one line from the start; our 4 lay mines / raid / walk in
+# r15-60 with 230-380 Ti unspent. Each seat plays TF's own order from a server game where TF sat in that seat
+# (race_sched_v115.SCHEDS_V115, "full": every TF op up to the cap), then normal play adopts it (race-drop -> race-adopt).
+# lofoten: hold = cap (an enemy seen ends the core's order only; each builder keeps its line to the cap, reroute on).
+# aland: hold 0 (the first enemy seen drops the whole team; with the hold RUSHT / CUTT beat both seats, seat B also needs
+# the short cap 40 against the mirror's r140 sentinels). Marks: "race <map> core r0 src=v115 ...", race-drop /
+# race-adopt / race-reroute. Local paired seeds (us W/L) in the doc. lofoten seat B (TF's seat-B order, cap 80) was
+# tried and left out: 5th harvester r39 (base 87-145) but Ti r200 v the TF puppet 1,380 (base 1,600), v CUTT 1,180 (1,670).
+MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lofoten", "race.adopt": True,
+                                                               "race.sched_hold": 100})
+MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
+MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
