@@ -48,7 +48,25 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 
 **최종 코드, 합친 바탕**(origin 합친 뒤 = 서버 v87의 코드, `mkup` 폴더 N87): **Hv** = v110 값의 수비(`safe` 없음), **Hx** = `safe` 수비 — 둘 다 v108 `land.intercept`를 samso A에서 끈 바탕 **B0n**(v110을 잴 때의 samso A 바탕; 충실한 TF 인형 tfn_samso_A에 짐) 위; **Hs** = 지금 바탕 N87(samso A intercept 켜짐) 위 `safe` 수비. us W/L, 씨앗 1–3(인형 1–6), 쌍 비교(`summ117.py`), 거울 상대 = N87.
 
-@@SAMSO_H@@
+| 팔 대 바탕 | 상대 | 판 | 전 W → 후 W | L→W / W→L | 켜진 판 | 가시/지뢰/go/hold/줄 거절 | 곁에서 죽은 적 빌더 | 적 해로운 짓기 전→후 | 잃은 하베스터 전→후 | 씨앗(전후, * = 켜짐) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Hv 대 B0n** (v110 수비) | RUSHT | 3 | 3 → 0 | 0 / **3** | 3 | 6/0/0/0/0 | 0 | 0→28 | 0→12 | 1:WL* 2:WL* 3:WL* |
+| | 거울 | 2 | 2 → 0 | 0 / **2** | 2 | 6/0/0/0/0 | 0 | 2→18 | 4→11 | 1:WL* 2:WL* |
+| | CUTT | 3 | 3 → 3 | 0 / 0 | 3 | 3/0/0/0/0 | 3 | 18→3 | 3→0 | 1:WW* 2:WW* 3:WW* |
+| | tfn_samso_A 인형 | 5 | 0 → 4 | **4** / 0 | 5 | 5/0/0/0/0 | 0 | 37→6 | 15→7 | 1:LW* 2:LW* 4:LW* 5:LW* 6:LL* |
+| **Hx 대 B0n** (`safe`) | RUSHT | 3 | 3 → 3 | 0 / 0 | 2 | 0/4/0/0/0 | 0 | 0→0 | 0→0 | 1:WW 2:WW* 3:WW* |
+| | 거울 | 3 | 3 → 3 | 0 / 0 | 0 | — | | 3→3 | 6→6 | 1:WW 2:WW 3:WW |
+| | CUTT | 3 | 3 → 3 | 0 / 0 | 3 | 3/0/0/0/0 | **3** | 18→3 | 3→0 | 1:WW* 2:WW* 3:WW* |
+| | tfn_samso_A 인형 | 5 | 0 → 0 | 0 / 0 | 0 | — | | 37→33 | 15→12 | 1:LL 2:LL 4:LL 5:LL 6:LL |
+| **Hs 대 N87** (지금 바탕 + `safe`) | RUSHT | 3 | 3 → 3 | 0 / 0 | 2 | 0/4/0/0/0 | 0 | 0→0 | 0→0 | 1:WW 2:WW* 3:WW* |
+| | 거울 | 3 | 3 → 3 | 0 / 0 | 0 | — | | 3→3 | 6→6 | 1:WW 2:WW 3:WW |
+| | CUTT | 2 | 2 → 2 | 0 / 0 | 2 | 2/0/0/0/0 | 2 | 12→2 | 2→0 | 2:WW* 3:WW* |
+| | tfn_samso_A 인형 | 6 | 6 → 6 | 0 / 0 | 0 | — | | 6→6 | 0→0 | 1–6 WW |
+
+(빈 씨앗: 다른 세션이 같은 스크래치 경로의 `fcode run`을 함께 끊어 결과 없이 죽은 판 — Hv 거울 3, B0n 인형 3, Hs CUTT 1. @@RERUN_SAMSO@@)
+
+- **samso A RUSHT·거울은 W로 돌아왔다**(Hx·Hs 6/6 = 바탕, v110 수비 Hv는 같은 판 5/5를 잃음 — 지시 1의 시험). 줄 칸 거절은 이 판들에서 0번이고 RUSHT의 지뢰 넷은 걷는 침입자의 다음 걸음이다. CUTT의 수비 가시(공격 중인 줄 끊기꾼 곁)는 세 판 모두 적 일꾼을 죽이고 적의 해로운 짓기를 18 → 3으로 줄인다 — `safe`가 남긴 가시가 하는 일이 이것이다.
+
 
 **만드는 동안의 팔**(옛 바탕 v75 = 서버 v84, `res0`–`res4`): G0x = v110 수비, G1x = "멈춘 침입자에게만 가시", G2x = + "곁의 내 건물이 깎이는 중"(공격 중), 모두 B0 위. `place`의 `near` 규칙(2절 3)은 G2x 뒤에 넣었다.
 
@@ -74,6 +92,8 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 ## 4. 넓히기 — 지는 걷는 칸
 
 **칸 고르기**(`ops/scoreboard_rows.jsonl`, 스크래치 `cells.py`): 상위 팀(Clankers, Merch Trader, Fable Maximus, Pantheon, TF) 상대 v70 이상 서버 결과가 있는 걷는 칸 중 진 칸 — tjorn A(Clankers 0/5, TF 0/4), tjorn B(Clankers 0/10, TF 0/4), dovre A(Clankers 0/5), dovre B(Clankers 1/10), fano B(Clankers 0/10, TF 0/6), samso B(Clankers 0/7). 지시의 aland·senja·lofoten·gotland·heimaey B는 마지막 상위 팀 패가 v67–v69이고 v70 이후 상위 팀 판이 없어 지금 지는지 모른다. 그 칸들의 옛 인형(gauntlet·v78·v94·v95·v97)은 바탕이 거의 다 이긴다(씨앗 1 스캔: aland A 8개 중 8승, aland B 5개 중 4승) — 이득을 보일 인형이 없고 기계가 붐벼(동시 2판) 이번에는 돌리지 않았다(6절). 뺀 칸: heimaey A(고리 대각 버그에 기대는 승), 봉인 지도(inari·oresund·varanger), sognefjord, fano A(서버 v84에 v110이 이미 켜짐), samso A(지시), hallands B(v81 채점 전), hallands A(v82에 v111이 막 올라감 — 한 칸에 채점 전 겹치지 않음).
+
+**바탕이 바뀜**: 이 짓기 중에 브랜치에 v112(tjorn A·dovre B에 `track.share` (50, 3, "still") + `land.intercept`, 서버 v85), v115(lofoten A·aland 순서, v86), v116(tjorn B `defense.far_walk`, v87)가 들어왔다. 그래서 최종 시험은 합친 코드(N87 = 서버 v87의 코드)와 그 위의 팔 H로 다시 했다. v112 칸(tjorn A·dovre B)은 그 자리의 `track.share` (50, 3, "still")를 그대로 두고 `guard.zone`만 더했다(`NOTRK117`); 나머지 칸은 fano A처럼 `track.share` (100, 3)를 함께 켰다. tjorn B는 옛 바탕에서 clk78b 인형 씨앗 1을 W r954 → L(최종 규칙에서도 L)로 잃었고 v116이 막 바뀐 칸이라 합친 바탕에서는 돌리지 않았다(그 W는 바탕이 Ti 1,550 대 11,160으로 지다가 r898 보초 하나로 r954에 코어를 깬 판 — 팔에서는 수비 지뢰 넷(r666–r822, 곁에서 적 일꾼 4명 죽음) 뒤 그 보초가 서지 않았다 — 지뢰 값 때문인지 나비 효과인지는 미확인; 서버 판 6ffd100a g3은 L이므로 바탕이 서버를 재현하지 못한 인형이지만, 규칙대로 새 패로 센다).
 
 **인형**: 새 Clankers 인형 9개를 서버 패 리플레이로 지었다(`mkpup117.py`, `mkpup_new.script`): dovre A clk78·clk78b, dovre B clk79·clk80, tjorn B clk79·clk80, samso B clk78·clk78b·clk79. 충실도(바탕 v75 폴더 = 서버 v84가 그 인형에게 지나, 씨앗 1–2): tjorn B clk78·clk80 2/2 패, samso B clm70b 2/2 패, clk78·clk79 1/2 패(씨앗마다 다름). 나머지(dovre 넷 전부, tjorn A·fano B 전부, samso B clk78b·clk68)는 바탕이 이긴다 → 그 줄은 "해 없음, 이득 미증명"만 말한다. 인형은 반응하지 않아 우리 습격이 그 코어를 깨는 일이 잦다(서버의 Clankers는 막는다).
 
