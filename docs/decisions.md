@@ -2035,3 +2035,39 @@
 - 거부(v102): FB3·HA1·SA1·SB1·HB1·AL1·SN1(새 패). HA2(hallands A 지뢰 목록 끔)는 보류 — 새 패 0, 이긴 판 36→47이나 끝 Ti 2317→2117, clm70a 인형 충실도 미확인.
 - 메인 점검: hallands·sognefjord·andoya 두 자리 RUSHT 6승(us), 예외 0, 시간 초과 0. lint 0.
 - 예측(K5): hallands B 대 Clankers 서버 6판 중 1승 이상 0.25.
+
+## 2026-12-01 18:xx UTC — 서버 v82 올림(samso A v108 S5 + hallands A v111)
+- samso A(v108 S5, `land.intercept` 일꾼별 무장 r14, 재고 150 유지): TF의 (8,10) 가시꾼(r8 던져짐 → 우리 코어 옆 → r44부터 보초)을 r20·r24 가시로 r33에 죽임. 서버를 재현하는 tf78·tf78b 인형 5/24→24/24, v86 인형 0/4→4/4. RUSHT·CUTT·거울·SPIKER·SENTRY 씨앗 1–6 판마다 같음, 7–12 18/18.
+- 발견: TF는 곁에 선 우리 숨은 지뢰를 알아채 돌아가거나 친다(서버 9판, 곁 109걸음 중 밟음 0, 지뢰 공격 62) → v86 실패 이유. senja A T2 지뢰도 같은 위험(미확인, v80 senja 서버 판 대기).
+- hallands A(v111): Clankers B 자리 순서(89cd9dda g4, 점대칭) 경제 일꾼 셋만, r40까지, 한 라운드 걸음+짓기, 뒤는 race.adopt. 충실 clk68 0/11→11/11, 거울 0/12→5/12, RUSHT·CUTT 12/12 그대로. 위험: SPIKER 3/9→0/9, SENTRY 1/3→0/3.
+- 거부: fano A(v108 I1·I3 새 패), hallands B v111(이득 없음), fano v111(RUSHT·CUTT 새 패).
+- 메인 점검: samso·hallands·fano RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): samso A 대 TF 6판 중 1승 이상 0.45; hallands A 대 Clankers 0.35; 지금 이기는 칸에서 새 패 0.2.
+
+## 2026-12-01 18:2x UTC — v113 막힌 지도 판정: inari +4 저장 Ti, 동결 직전까지 보류
+- inari 두 자리 `race.alt v113`(TF 순서와 같은 칸·종류, 일꾼 나눔만 바꿈 → 일꾼 생존 4라운드 줄어 저장 Ti 73,253→73,257). 거울(=TF) 6/12 동전 → 12/12, RUSHT·CUTT 12/12 그대로, 새 패 0.
+- 반증: 서쪽 입구 일찍 열기(규칙 캐기 1안 "+200")는 안 됨 — r101부터 코어 80/라운드를 하베스터 32개가 꼭 채움, 일찍 깔면 r101–113 틈. varanger·oresund는 이길 변화 없음.
+- 판정: 지금 올리지 않는다(스위치 주석). TF는 12-01에 순서를 세 번 바꿨고 우리 첫 inari 승리 15분 뒤 바꾼 적 있음, 차이는 +4뿐. 동결 직전(12-04 마지막 올림)에 tf_watch로 TF inari 순서가 v100t와 같은지 확인한 뒤 켠다. 달라졌으면 `mk113.py`로 다시 만든다.
+- 곁가지: `race.skip_mines`가 CFG_LAYOUT에 없음(MAPCFG에서 안 쓰여 영향 없음).
+
+## 2026-12-01 18:4x UTC — 서버 v83 올림(sognefjord 두 자리 v109 습격자 템포)
+- sognefjord A·B `throw.raid` 자리 옵션 `hop`(짝수 칸 발사대 → 던짐 → 자폭, TF 박자)·`avoid`(본 적 가시 8이웃·포대 사선 피함)·`nostall`(포위 자리에서 값 모자라도 서지 않음). 사용자 리뷰 16:1x #1("통통 튀어서 옴, 우리는 걸어감·두리번")의 짓기.
+- 로컬: 고리 도착 A r37–41→r29, B r48–110→r24–27; 포위 가시 2–8→10–12; 거울 4/10→10/10(W→L 0), RUSHT·CUTT·SPIKER·SENTRY 승. hallands B·andoya hop은 새 패로 거부.
+- 위험: tf_sognefjord_B 인형(충실 아님)에서 TF 모은 Ti 6,340→11,130.
+- 메인 점검: sognefjord 네 판(RUSHT·CUTT 두 자리)·andoya A·hallands B 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): sognefjord A 대 TF 6판 중 1승 이상 0.3, B 0.2. 채점: 습격자 r35까지 고리, 50라운드 이상 생존, 포위 가시 ≥5.
+- 콩콩이 경제 가설(사용자): TF 60판의 던지기 69개 모두 습격, 경제 0(docs/tf-hops-economy-2026-12-01.md). TF 초반 경제 우위의 원인은 v115가 찾는 중.
+
+## 2026-12-01 18:5x UTC — 서버 v84 올림(fano A v110 거리 경비, 사용자 택시거리 아이디어)
+- 출처: 사용자 아이디어 #5(16:1x, 하베스터·코어 길 둘레 칸에서 우리 수비의 택시거리 ≤ 적 일꾼) + 격자 조사 T_us ≤ T_e − 1 + NYPC(침입자당 경비 1, 최대 2; 우리 칸 둘 이상에 닿는 가시 자리만 급함). `guard.zone` + `track.share`, fano A만.
+- 서버 근거(패 527판): 핵심 칸 곁 적의 해로운 짓기 5,634 중 5,213(93%)이 우리 일꾼 누구도 ≤ 규칙을 못 맞출 때; 그 적의 88%는 5라운드 전 이미 보이던 침입자; 침입자 라운드 35%가 2명 이상.
+- 로컬: fano A RUSHT·CUTT·거울 씨앗 1–9 27판 뒤집힘 0, RUSHT 상대 적 일꾼 죽임 18→36. 이득 미증명(충실한 패 인형에서 켜지지 않음) — 서버 판으로 판정하려고 올림(사용자 가설 → 서버, 출처별로 셈).
+- 보류: hallands B(v81 N1 채점 전 겹치지 않음), samso A(tfn 0/6→4/6이나 RUSHT·거울 W→L — 경비 가시가 우리 줄을 막음; 다음 후보), sognefjord(거울 W→L).
+- 메인 점검: fano 두 자리·거울·hallands B·samso A 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): fano A 상위 팀 상대 6판 중 새 1승 이상 0.10. 채점: `DL guard.zone` 켜짐 수, 켜진 판에서 침입자 죽임·잃은 하베스터.
+
+## 2026-12-01 18:4x UTC — 서버 v85 올림(tjorn A·dovre B v112 track.share "still" + 요격)
+- v112(NYPC P1, 코어의 눈으로 침입자 나눔): 24칸 시험. `foetrack.lingered`(두 라운드 보임)가 걷는 러시에도 켜져 aland A·andoya A에서 새 패 → `"still"`(같은 칸에 선 침입자만; 서버 패 569판 해로운 짓기의 99.7%) 추가. A2s도 13칸에서 새 패 → 거부.
+- 켠 칸: tjorn A(서버 v70 뒤 Clankers·TF 0–9, 로컬 RUSHT·CUTT·거울 1–12 새 패 0, 거울 L→W 2, SPIKER s1·s2 W→L), dovre B(Clankers 1–9, 로컬 뒤집힘 0, CUTT 승 차이 +1,380→+240). 판정 근거: 지는 칸이라 잃을 것이 작음. 보류: heimaey B(v70 뒤 서버 패 없음, 이득 없음). tjorn A 결정(에이전트가 사용자 판단으로 넘김)은 메인이 위 근거로 내림.
+- 메인 점검: tjorn 두 자리·dovre B 두 판·heimaey A 6판 — tjorn A RUSHT s1은 L이나 v84 바탕도 같은 판(B r905 105 Ti), 나머지 승; heimaey A W r537(같은 판). 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): tjorn A 대 상위 팀 6판 중 1승 이상 0.10, dovre B 0.10.

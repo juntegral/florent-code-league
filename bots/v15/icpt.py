@@ -77,7 +77,7 @@ def step(b, ct, r):
         foetrack.note(b, r, sorted(seen))
         for e in foetrack.foes(b, r):
             q = e["p"]
-            if q not in seen and (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= r2 and foetrack.lingered(e) and \
+            if q not in seen and (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= r2 and foetrack.held(b, e) and \
                     not ct.is_in_vision(Position(q[0], q[1])):
                 shared.add(q)
         seen = seen | shared

@@ -1,0 +1,17 @@
+base v cutt inari A s8: W titanium_collected r1000 Ti 75310/71610 
+var v cutt inari A s8: W titanium_collected r1000 Ti 75310/71610 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    cutt                          
+base      1/1 75310/71610 +0-0          
+var       1/1 75310/71610 +0-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+cutt       pairs=1 L->W 0  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = cutt 1.00 (1/1), Ti margin +3700
+var        worst = cutt 1.00 (1/1), Ti margin +3700
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 2
