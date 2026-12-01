@@ -7,6 +7,10 @@ file order)."""
 import json
 import sys
 
+# cells where land.intercept is live in the base (mapcfg.py v91 / v97): there the arm's intercept is the base's, so the
+# arm differs only where a builder used the board (DL track.share use); a game with picks and no use was checked to be the
+# base game (aland A mirror s2: 1,080 / 2,840 both; andoya A mirror s1-s3)
+LIVE = {("andoya", "A"), ("aland", "A")}
 res, jobs = sys.argv[1], sys.argv[2]
 skip = set(tuple(c.split(":")) for c in sys.argv[3:])     # MAP:SEAT cells already decided (no more base games)
 done = set()
@@ -15,7 +19,9 @@ for line in open(res):
     o = json.loads(line)
     k = (o["us"], o["opp"], o["map"], o["seat"], int(o["seed"]))
     done.add(k)
-    if (o["map"], o["seat"]) not in skip and o["us"] not in ("v75", "A1", "A2", "A4") and (o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0)):
+    live = (o["map"], o["seat"]) in LIVE and not o["us"].startswith("A4")
+    acted = o.get("tr_use", 0) if live else (o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0))
+    if (o["map"], o["seat"]) not in skip and o["us"] not in ("v75", "A1", "A2", "A4") and acted:
         need.append(("v75",) + k[1:])
 lines = open(jobs).read().splitlines()
 have = set(tuple(l.split()[:4]) + (int(l.split()[4]),) for l in lines if len(l.split()) == 5 and not l.startswith("#"))

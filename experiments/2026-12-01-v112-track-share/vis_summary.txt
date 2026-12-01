@@ -50,3 +50,19 @@ sognefjord B 12 6424 677 579 168 17 10 16 11 17
 tjorn      A 12 11537 620 279 213 9 3 9 3 9
 tjorn      B 12 5331 6230 1170 60 37 3 22 37 36
 total      seen=112758 core=31744 none=10682 harm_seen=2606 harm_core=592 harm_none=131 hc_near6=309 hc_lead3=497 hc_still=590
+
+$ python3 -I experiments/2026-12-01-v112-track-share/vis112.py <server replays> 12 75   (losses since v75: the maps the server plays now)
+map seat games seen core none harm_seen harm_core harm_none hc_near6 hc_lead3 hc_still
+dovre      A 3 751 656 59 18 22 3 12 20 22
+dovre      B 5 449 404 182 30 15 4 4 14 15
+fano       A 7 3974 2461 282 55 2 7 2 2 2
+fano       B 7 9370 2301 1001 116 3 2 3 3 3
+hallands   A 1 971 34 22 4 0 0 0 0 0
+hallands   B 6 2406 183 99 57 3 1 2 2 3
+samso      A 8 4118 664 198 80 2 1 2 1 2
+samso      B 3 1996 776 183 33 6 0 6 4 6
+sognefjord A 8 3318 392 247 86 7 4 6 6 7
+sognefjord B 5 3016 351 315 67 6 1 6 5 6
+tjorn      A 6 7362 491 164 117 7 2 7 3 7
+tjorn      B 6 1846 4007 551 19 20 0 10 20 19
+total      seen=39577 core=12720 none=3303 harm_seen=682 harm_core=93 harm_none=25 hc_near6=60 hc_lead3=80 hc_still=92
