@@ -18,7 +18,7 @@ spikes beside their centre ore with a spike of theirs beside each, r22-36, and o
 on a tile beside the enemy spike E (the fewest other enemy spikes beside it, not ore, not a tile of my order), from a
 stand tile orthogonally beside it and out of every known enemy spike's reach; heal it (+4 HP, 1 Ti) from the stand while
 E stands. The two spikes strike each other (12 HP every 4 rounds, 40 HP each); the heal keeps mine alive. Ends: E gone
-("gone"), DUEL_CLOCK rounds after the branch fired ("clock"), no spot / no stand / no way there ("nospot"), my spike
+("gone"), DUEL_CLOCK rounds after the branch fired or DUEL_AFTER after my spike went up ("clock"), no spot / no stand / no way there ("nospot"), my spike
 lost twice ("lost"). Then the builder walks back to the tile its order expects (the last move tile before its index)
 and goes on with the order late (after the cap: normal play, race.adopt). Marks: "race-branch <name> r<round> b<k>
 E=x,y", "race-duel b<k> r<round> build|end <why> ..."."""
