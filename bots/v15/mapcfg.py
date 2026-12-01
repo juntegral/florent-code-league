@@ -265,3 +265,8 @@ MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{'land.mines': (1000, ((1, 1), (
 # (laid r19, mark DL land.mines mine at=24,29). Seat A not listed (unchanged). (26,25) (TF r48, Merch r81) left out: my
 # western lines enter the corner there (7 of 16 local games) and with that mine CUTT beat seat B 2 of 3 (arm K2).
 MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"land.mines": (1000, ((27, 27), ((24, 29),), {"n": 1, "from": 10}))})
+
+# v90 (docs/build-v90-tf-inari-varanger-2026-12-01.md): varanger plays TF's newest order (race_sched_v90) and, as TF,
+# a builder whose order ended goes in the same turn (race.die_now): our copy's stock 226 -> 231 = TF's, so the r1000
+# tiebreak (64,440 / 27 harvesters / 231) is a coin flip instead of a sure stock loss.
+MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})

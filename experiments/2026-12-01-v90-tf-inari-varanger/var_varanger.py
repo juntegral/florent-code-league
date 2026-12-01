@@ -56,10 +56,45 @@ VARIANTS = {"tf": lambda s: s}
 for _k in range(3, 9):
     VARIANTS["four%d" % _k] = (lambda kk: (lambda s: four(s, kk)))(_k)
 
+def death(seat, k, d):
+    s = dict(seat, deaths=list(seat["deaths"]))
+    s["deaths"][k] = s["deaths"][k] - d
+    s["src"] = "%s death%d-%d" % (seat.get("src"), k, d)
+    return s
+
+
+for _d in (1, 2, 3):
+    VARIANTS["d3m%d" % _d] = (lambda dd: (lambda s: death(s, 3, dd)))(_d)
+
+
+def pulse_end(seat, k, d):
+    """builder k's last pulse range ends d rounds later (d < 0: earlier); the death round moves with it when it was the end."""
+    s = dict(seat, ops={kk: list(v) for kk, v in seat["ops"].items()}, deaths=list(seat["deaths"]))
+    ops = [tuple(o) for o in s["ops"][k]]
+    i = max(j for j, o in enumerate(ops) if o[0] in ("p", "q"))
+    s["ops"][k] = ops[:i] + [ops[i][:2] + (ops[i][2] + d,) + ops[i][3:]] + ops[i + 1:]
+    if s["deaths"][k] is not None and s["deaths"][k] == ops[i][2] + 1:
+        s["deaths"][k] += d
+    s["src"] = "%s pulse%d%+d" % (seat.get("src"), k, d)
+    return s
+
+
+for _d in (-3, -2, -1, 1, 2):
+    VARIANTS["p3%+d" % _d] = (lambda dd: (lambda s: pulse_end(s, 3, dd)))(_d)
+
+
+def extra_files(base):
+    """DIE=1: the copy's mapcfg.py also sets race.die_now on varanger (as inari / oresund)."""
+    if os.environ.get("DIE") != "1":
+        return {}
+    txt = open(os.path.join(base, "mapcfg.py")).read()
+    return {"mapcfg.py": txt + '\nMAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})\n'}
+
+
 if __name__ == "__main__":
     base, scr, fa, fb = sys.argv[1:5]
     A = load(fa)["varanger"][(2, 2)]
-    if len(sys.argv) > 6:
+    if len(sys.argv) > 6 and sys.argv[5] != "-":
         out, name = sys.argv[5], sys.argv[6]
         sa = VARIANTS[name](A)
         sb = mirror_seat(sa)
@@ -69,7 +104,7 @@ if __name__ == "__main__":
         sys.exit()
     B = load(fb)["varanger"][(32, 32)]
     print("mirror(A) == extracted B ops:", mirror_seat(A)["ops"] == {k: [tuple(o) for o in v] for k, v in B["ops"].items()})
-    ev = Ev(base, scr, par=int(os.environ.get("PAR", "1")))
+    ev = Ev(base, scr, par=int(os.environ.get("PAR", "1")), extra=extra_files(base))
     names = sys.argv[7:] or list(VARIANTS)
     cands = []
     for n in names:
