@@ -48,9 +48,21 @@ def sog_cfg(arm):
     return {"sognefjord": o}
 
 
+# arm M3 (user notes 2026-12-01, source: user, on 708fcbb3 g4 / 59235f4e g5): mines on 3 of the 4 core corners, all but
+# the corner nearest the map centre (decoded: in those games the corner builds are spikes, and the skipped corner is the
+# map-edge one; tested as the user described).
+M3 = {
+    "heimaey": (((3, 5), ((5, 4, "m"), (2, 7, "m"), (2, 4, "m"))), ((21, 13), ((23, 12, "m"), (20, 15, "m"), (23, 15, "m")))),
+    "hallands": (((1, 1), ((0, 0, "m"), (3, 0, "m"), (0, 3, "m"))), ((28, 28), ((30, 27, "m"), (27, 30, "m"), (30, 30, "m")))),
+    "samso": (((3, 5), ((5, 4, "m"), (2, 7, "m"), (2, 4, "m"))), ((21, 19), ((23, 18, "m"), (20, 21, "m"), (23, 21, "m")))),
+}
+
+
 def arm_cfg(arm, maps=None):
     if arm.startswith("S"):
         return sog_cfg(arm[1:])
+    if arm == "M3":
+        return {m: {"land.ring": (R_END,) + M3[m]} for m in M3}
     out = {}
     for m in (maps or RING):
         o = {}
