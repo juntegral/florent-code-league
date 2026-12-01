@@ -239,6 +239,62 @@ def chain_risk(mem, sources, goals, risk, w):
     return None
 
 
+def chain_cost(mem, sources, goals, extra):
+    """chain.shield (docs/trunk-line-design-2026-12-01.md 4): the cheapest conveyor path where a tile costs
+    1 + extra.get(tile, 0) (extra: tile -> small non-negative int). Dijkstra on (cost, unknown tiles, order pushed), no
+    random tie-break. Same sources, goals, blocked tiles and result form as chain_bfs / chain_risk."""
+    env = mem.env
+    bk = mem.bkind
+    bt = mem.bteam
+    nbrs = mem.nbrs
+    N = mem.N
+    mines = mem.mines
+    reuse = mem.reuse
+    if mines:
+        goals = set(g for g in goals if g not in mines)
+    dist = [-1] * N
+    par = [-1] * N
+    unk = [0] * N
+    outd = [0] * N
+    done = bytearray(N)
+    hp = []
+    k = 0
+    for s, dr in sources:
+        if dist[s] < 0 and env[s] in (0, 1) and (bk[s] == 0 or (bk[s] == K_MINE and bt[s] == 1) or s in reuse) and s not in mines:
+            c = 1 + extra.get(s, 0)
+            dist[s] = c
+            unk[s] = 1 if env[s] == 0 else 0
+            outd[s] = dr
+            heapq.heappush(hp, (c, unk[s], k, s))
+            k += 1
+    while hp:
+        c, u_unk, _, u = heapq.heappop(hp)
+        if done[u] or c != dist[u] or u_unk != unk[u]:
+            continue
+        done[u] = 1
+        if u in goals:
+            path = []
+            while u != -1:
+                path.append((u, outd[u]))
+                u = par[u]
+            return path
+        for v, d in nbrs(u):
+            if done[v]:
+                continue
+            e = env[v]
+            if (e == 0 or e == 1) and (bk[v] == 0 or (bk[v] == K_MINE and bt[v] == 1) or v in reuse) and v not in mines:
+                nc = c + 1 + extra.get(v, 0)
+                nu = u_unk + (1 if e == 0 else 0)
+                if dist[v] < 0 or nc < dist[v] or (nc == dist[v] and nu < unk[v]):
+                    dist[v] = nc
+                    unk[v] = nu
+                    par[v] = u
+                    outd[v] = (d + 2) % 4
+                    heapq.heappush(hp, (nc, nu, k, v))
+                    k += 1
+    return None
+
+
 def walk_cost(mem, start, goals, tmpb):
     env = mem.env
     bk = mem.bkind

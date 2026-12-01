@@ -1968,3 +1968,23 @@
 - sognefjord v99F 줄은 TF B 인형 확인 전까지 막아 둠(포위 S만, 서버 v77과 같음).
 - 메인 점검: inari·varanger·hallands 두 자리 RUSHT 6승(us), 보유 Ti 73,253·248 확인, 예외 0.
 - 예측(K5): inari·varanger 대 TF 0.5(같은 판이면 동전), hallands B 대 TF·Clankers 0.15.
+
+## 2026-12-01 15:1x UTC — 서버 v78 첫 결과(우리 A 자리, TF·Clankers)
+- inari 대 TF 4판 모두 동전(1승 3패) — 의도대로 같은 판정값. varanger 대 TF 1승 2패, 진 두 판은 모은 Ti(64,440 대 64,470, TF 컨베이어 86·일꾼 1,001·분배기 23 대 우리 83·992·22) → TF가 또 순서를 바꿈 → 다시 따라가기(돌고 있음).
+- dovre A·hallands A 대 TF 4–0씩. sognefjord A 대 TF 0–5(r166–170 코어; v58부터 계속 짐 — 새 손해 아님), samso A 대 TF 0–5, fano A 대 TF 0–4. Clankers 상대는 막힌 지도만 이김.
+
+## 2026-12-01 15:4x UTC — 서버 v79 올림(varanger TF 새 순서 + hallands B 걷는 포위)
+- varanger(v100u): TF 새 순서(일꾼 1 r103까지 살아 컨베이어 5개 철거, 일꾼 4 r894 생성) → 두 자리 64,470/28/253 = 서버 TF. 추출 고침 둘(제 칸 건물 철거는 걸음 뒤, 잘린 r103 걸음 복원). RUSHT·CUTT 6/6 그대로, 거울 3/6→6/6, 다른 지도 같음, 예외 0.
+- hallands B(v103 HB5): 걷는 포위 습격자(r8, 30마다, 최대 4, 재고 150 남길 때만), v101 조건부 고리 위에. 시드 1–12: 충실한 clk69 0/1→12/12, SPIKER 1/3→9/9, RUSHT·CUTT·거울·SENTRY 손실 0, A 자리·다른 지도 같음.
+- 메인 점검: varanger·hallands 두 자리 RUSHT 4승(us), varanger 모은 Ti 64,470, 예외 0.
+- 도구: `ops/tf_watch.py`(정찰 고리에 붙음) — TF 판정값이 우리보다 높거나 건물 수가 다르면 경보(ops/tf_watch.md). 첫 실행에서 varanger 두 패를 정확히 잡음.
+- 예측(K5): varanger 대 TF 0.5(동전), hallands B 대 Clankers 0.4.
+
+## 2026-12-01 15:5x UTC — sognefjord C 판정: A 자리만(브랜치, 다음 올리기에 묶음)
+- TF B 인형 셋 모두 충실하지 않음(서버 v71은 TF에게 sognefjord B를 졌는데 로컬은 6–0). 그 인형에서 C 3–3, S 6–0 — C는 포위 가시를 1개만 세움(재고를 반응 지뢰·먼 가시 치우기가 먼저 씀, 추정).
+- 결정: v99F 줄을 A 자리만(`MAPCFG["sognefjord@2,11"]`, 새 자리 키 — mapid.py). B는 포위만. 근거 약함(A 자리 이득 미증명: S가 이미 clk62a A 4–0), 해 없음은 확인(RUSHT·CUTT 8–0 같음, 거울 A 5–4 대 4–5, 다른 지도 같음). 단독으로 올리지 않고 다음 검증된 변화와 묶는다.
+
+## 2026-12-01 16:0x UTC — 줄기 설계 연구(docs/trunk-line-design-2026-12-01.md)
+- 사용자 가설 "이긴 팀은 두꺼운 줄기"를 잼: 이긴 쪽도 분배기 0, 일꾼마다 끊으면 떨어지는 칸이 하나씩 있음 → 여분 있는 줄기는 아님. 나란한 줄 비율은 높음(r60 0.31 대 우리 0.08 sognefjord, 0.40 대 0.00 gotland).
+- 진짜 차이: 코어 체비쇼프 4 안 r400 전 끊긴 벨트 우리 14.1/판 대 4.0(98% 가시), 끊은 가시가 곁에 남는 시간 68 대 17라운드, 다시 잇기 105 대 38라운드(우리 71% 끝내 못 이음). hallands·heimaey·fano는 r60 이은 일꾼부터 0–1 대 2–4(여는 수 문제).
+- 다음: v106 — 끊긴 줄기 칸 위 가시를 먼저 치우고 바로 다시 잇기(N1) + `chain.shield` 갈래.

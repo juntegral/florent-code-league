@@ -64,7 +64,7 @@ CFG_LAYOUT = (
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
     ("turret", ("hold", "rotate", "face_multi", "rotate_cover")),
-    ("chain", ("ring", "path")),
+    ("chain", ("ring", "path", "shield")),
     ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep", "ferry")),
     ("siege", ("keep",)),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate", "cut_idle")),
@@ -200,6 +200,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("line.heal", "harvester_hold"): (208, 40, 77),
     ("chain.plan", "ring"): (201, 80, 77),
     ("chain.plan", "risk"): (201, 120, 77),
+    ("chain.shield", "take"): (245, 40, 77),     # chain.shield took a path with fewer spike spots (trunk design 4.1)
     ("turret.answer", "offline"): (209, 40, 77),
     ("defense.rush", "spike"): (219, 40, 77),
     ("defense.rush", "attack"): (219, 80, 77),
@@ -509,6 +510,17 @@ _p("chain.ring", False, SWITCH)
 #   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
 #   v32 (docs/build-v32-2026-11-29.md 3): "risk" in entries.V32 (a re-planned chain after a cut goes round the spike that cut it).
 _p("chain.path", "bfs", SWITCH)
+# chain.shield — near my core the chain plan takes the path with fewer open neighbours (spike spots) when it is at most
+#   `slack` tiles longer, from round r0 on (dec_claim.shield_path, nav.chain_cost). Value False (off, the base) or
+#   (Z, w, slack, r0): inside
+#   Chebyshev Z of my core block a free tile costs 1 + (w x open 8-neighbours) // 8; a known enemy spike's reach tile
+#   costs 1 + lim more (as chain.path risk). Decision log `chain.shield take`.
+#   왜: our belts die near our core (r400 전 코어 체비셰프 4 안 판당 우리 패 14.1 대 이긴 팀 4.0, docs/trunk-line-design-2026-12-01.md
+#   1); a spike strikes its 8 neighbours (R-SPK-01) and needs a free tile (R-BLD-04), so a line hugging walls or my other
+#   lane has fewer spots to be struck from; two lanes side by side share no spike spot but their ends (O(1)'s twin lanes,
+#   docs/build-v98-others-defence-2026-12-01.md 3b). 출처: docs/trunk-line-design-2026-12-01.md 4 (가설, 1단계).
+#   상태: switch (off; the test arms are in the design doc 5).
+_p("chain.shield", False, SWITCH)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
 #   대신하지 않는다"; arm C turns it off (13.2 O11, I7 H4 mirror, G3 (d), 가설).

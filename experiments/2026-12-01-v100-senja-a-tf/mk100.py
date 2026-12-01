@@ -17,8 +17,10 @@ SJ_A = ((22, 12), (23, 12), (25, 12), (22, 13), (23, 13), (25, 13), (0, 12), (0,
 SJ_B = ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12))
 WPS = ((21, 7), (22, 7), (22, 10), (19, 10))
 WPS0 = ((21, 4), (21, 7), (22, 7), (22, 10), (19, 10))
+WPSW = ((16, 4), (16, 6), (17, 6), (17, 7), (21, 7), (22, 7), (22, 10), (19, 10))   # v100b: from (17,4), west of the core
 SEAL = ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (21, 14))
 LAND = ((18, 10),)
+ZONE = ((18, 10), (19, 10), (17, 10), (18, 11), (17, 11), (18, 9))   # v100b: where TF's thrown builders stand r17-26
 
 
 def senja(post, spawn=((1, (20, 5)),)):
@@ -41,6 +43,24 @@ ARMS = {
     "P3": senja((WPS, 16, SEAL, LAND, 40, 1000, True), ((1, (20, 4)),)),
     # P2 + builder 2 on its V75 tile (18,5) (P2 / P3: builder 2 took the freed (17,4) and walked round by (17,2))
     "P4": senja((WPS, 16, SEAL, LAND, 40, 1000, True), ((1, (20, 5)), (2, (18, 5)))),
+    # v100b: no spawn tile (builder 1 born on its V75 tile (17,4), so builders 0 / 2 / 3 spawn and step as in V75); the
+    # walk goes west of the core and along y7 (16 steps: (19,10) r17) instead of V75's way round by (22,2) (r20 (22,10))
+    "W1": senja((WPSW, 16, SEAL, LAND, 40, 1000, True), None),
+    # W1 with r_by 17 (the seal may be seen first on the r17 step)
+    "W2": senja((WPSW, 17, SEAL, LAND, 40, 1000, True), None),
+    # W1 with builder 1 born on (16,4) (one step less: (19,10) r16; W1 tf68 s1 arrived r17 and the r17 throw was first)
+    "W3": senja((WPSW[1:], 16, SEAL, LAND, 40, 1000, True), ((1, (16, 4)),)),
+    # W1 + the landed builder's ways out: with an enemy builder on (18,10) (the r17 throw lands one round before W1's
+    # builder can lay), its sentinel tile (18,9) and its other exits (18,11) / (17,10) are mined (landmine._enemy_bot_on)
+    "W4": senja((WPSW, 16, SEAL, ((18, 10), (18, 9), (18, 11), (17, 10)), 40, 1000, True), None),
+    # v100b T1: no walk, no spawn tile (builder 1 exactly as V75 until the trigger). Trigger by r20 (V75's builder 1 is at
+    # (22,8)-(22,10) r18-20): the seal, or an enemy builder on the landing zone. Then mine the thrown builders' ways out:
+    # (20,10) (the r17 builder waits on (19,10) and steps there r26, then builds sentinels (24,3) r46 / (19,0) r58 by my
+    # core), (18,11) (the r20 builder's step r27 after its (18,9) sentinel), then (18,10) / (17,10) for later throws.
+    "T1": senja(((), 20, SEAL + ZONE, ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True), None),
+    # T1 with the builder trigger on the landing zone only (T1 v SENTRY: its walker on the seal tile (23,13) r20 turned
+    # T1 on in all 12 games, s12 W->L); the seal tiles still trigger on enemy barriers / turrets
+    "T2": senja(((), 20, SEAL, ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True, ZONE), None),
 }
 
 
