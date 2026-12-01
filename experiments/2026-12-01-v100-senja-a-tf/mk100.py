@@ -58,6 +58,9 @@ ARMS = {
     # (20,10) (the r17 builder waits on (19,10) and steps there r26, then builds sentinels (24,3) r46 / (19,0) r58 by my
     # core), (18,11) (the r20 builder's step r27 after its (18,9) sentinel), then (18,10) / (17,10) for later throws.
     "T1": senja(((), 20, SEAL + ZONE, ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True), None),
+    # T1 with the builder trigger on the landing zone only (T1 v SENTRY: its walker on the seal tile (23,13) r20 turned
+    # T1 on in all 12 games, s12 W->L); the seal tiles still trigger on enemy barriers / turrets
+    "T2": senja(((), 20, SEAL, ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True, ZONE), None),
 }
 
 
