@@ -8,7 +8,10 @@ reach or build on within TRY rounds of its first try is skipped. Marks: dl choke
 v96 gate: a seat entry may carry a third element {"gate": (r_by, r2)}; its tiles written (x, y, "S") (a spike) or
 (x, y, "M") (a mine) are kept out of the list until this builder has seen an enemy builder within r2 of a tile of my core
 (2x2 from core_xy) by round r_by (then they stay in; never seen by r_by: never laid). Mark: dl choke.mines gate.
-The same dict may carry "n": that seat's choke builder (else choke.n)."""
+The same dict may carry "n": that seat's choke builder (else choke.n) and "nosent": True (the gated tiles not yet laid are
+dropped for good once this builder knows an enemy sentinel: TF builds one by my core at r9 on fano A, Pantheon /
+Clankers none by r60). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
+v64 TF tiles (9,3) (9,4) (10,4) on fano A closed my builders' way east to the Ti ore (11,5) in the Clankers games)."""
 from fcode import EntityType, Position
 
 from mapmem import K_MINE, K_TUR
@@ -30,6 +33,7 @@ def _init(b):
         if tuple(core) == tuple(c):
             if len(e) > 2 and isinstance(e[2], dict) and e[2].get("gate"):
                 b.ch_gate = tuple(e[2]["gate"])           # v96
+                b.ch_nosent = bool(e[2].get("nosent"))    # v96: no gated tile once an enemy sentinel is known
             if len(e) > 2 and isinstance(e[2], dict) and "n" in e[2]:
                 b.ch_n = int(e[2]["n"])                   # v96: this seat's choke builder (else choke.n)
             out = []
@@ -41,6 +45,8 @@ def _init(b):
                         b.ch_spike = getattr(b, "ch_spike", set()) | {y * W + x}
                     if len(t) > 2 and t[2] in ("S", "M"):     # v96: gated tile
                         b.ch_gated = getattr(b, "ch_gated", set()) | {y * W + x}
+                    if len(t) > 2 and t[2] == "T":            # v96: a mine laid only once an enemy sentinel is known
+                        b.ch_tf = getattr(b, "ch_tf", set()) | {y * W + x}
             return out
     return []
 
@@ -88,6 +94,19 @@ def step(b, ct, r):
     todo = [v for v in b.ch_todo if mem.bkind[v] == 0 and mem.env[v] != 2]
     b.ch_todo = todo
     gated = getattr(b, "ch_gated", None)
+    if gated and getattr(b, "ch_nosent", False) and any(et == EntityType.SENTINEL for et, _d in mem.eturrets.values()):
+        b.ch_gated = None                               # v96 "nosent": TF's signature; the gated tiles are dropped for good
+        b.ch_todo = [v for v in b.ch_todo if v not in gated]
+        todo = [v for v in todo if v not in gated]
+        dl(b.cfg, ct, "choke.mines", "gate", "off=sentinel", None, b)
+        gated = None
+    tf = getattr(b, "ch_tf", None)
+    if tf:
+        if any(et == EntityType.SENTINEL for et, _d in mem.eturrets.values()):
+            b.ch_tf = None                              # v96 "T": TF's signature seen; its tiles join the list
+            dl(b.cfg, ct, "choke.mines", "gate", "tf=sentinel", None, b)
+        else:
+            todo = [v for v in todo if v not in tf]
     if gated and getattr(b, "ch_gate", None) is not None and not _gate(b, ct, r):
         todo = [v for v in todo if v not in gated]     # v96: gated tiles wait for the gate (dropped for good after r_by)
     if not todo:

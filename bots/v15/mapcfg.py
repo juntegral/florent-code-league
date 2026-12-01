@@ -279,3 +279,6 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # V75 mirror seat A 2/4 -> 4/4; RUSHT / CUTT seat A identical. Seat B left out: there the switch lost mirror games
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
+
+# v96 arm RGS (experiments/2026-12-01-v96-fano2/mk96.py)
+MAPCFG['fano'] = dict(MAPCFG.get('fano', {}), **{'choke.mines': (200, ((3, 3), ((5, 5, 'S'), (2, 5, 'S'), (5, 2, 'S'), (2, 2, 'S'), (9, 4), (8, 4), (9, 3), (10, 4)), {'gate': (15, 18), 'nosent': True}), ((11, 11), ((10, 10, 'S'), (13, 10, 'S'), (10, 13, 'S'), (13, 13, 'S'), (10, 7, 'M'), (9, 7, 'M')), {'gate': (15, 18), 'n': 1, 'nosent': True})), 'choke.n': 0, 'choke.order': True})

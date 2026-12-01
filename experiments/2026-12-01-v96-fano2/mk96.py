@@ -44,6 +44,15 @@ ARMS = {
     "RGB1": {"fano": {"choke.mines": (200, ((3, 3), A_RING_G + A_TF, {"gate": GATE}),
                                       ((11, 11), B_RING_G + B_CLK_G, {"gate": GATE, "n": 1})),
                       "choke.n": 0, "choke.order": True}},
+    # RGB1 with "nosent" in both seats' gates (tf68 A: the ring at r19 after TF's sentinel (7,6) r9 lost 2 of 4 wins)
+    "RGS": {"fano": {"choke.mines": (200, ((3, 3), A_RING_G + A_TF, {"gate": GATE, "nosent": True}),
+                                     ((11, 11), B_RING_G + B_CLK_G, {"gate": GATE, "n": 1, "nosent": True})),
+                     "choke.n": 0, "choke.order": True}},
+    # RGS with seat A's v64 TF tiles laid only after an enemy sentinel is known (server 93673d06 g7: those mines closed
+    # x=9 at y=3-4, the way east to the Ti ore (11,5); Clankers took it)
+    "RGT": {"fano": {"choke.mines": (200, ((3, 3), A_RING_G + tuple(t + ("T",) for t in A_TF), {"gate": GATE, "nosent": True}),
+                                     ((11, 11), B_RING_G + B_CLK_G, {"gate": GATE, "n": 1, "nosent": True})),
+                     "choke.n": 0, "choke.order": True}},
 }
 
 
