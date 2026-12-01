@@ -1874,3 +1874,12 @@
 - 무엇: inari·varanger 두 자리에 TF의 12-01 새 순서(race_sched_v90), varanger에 `race.die_now`.
 - 근거: TF가 12-01 02:35–02:50Z 사이 새 판. 서버 38판 모두 같은 숫자 — inari는 TF 초반이 1–2라운드 빨라 Ti +30(r101부터 양쪽 코어 상한 80/라운드라 첫 100라운드만 중요), varanger는 TF 일꾼 4가 r996–999에 Voltium에 일꾼 3개(우리 1) → 일꾼 수 판정. 바꾼 뒤 모은 Ti·일꾼·보유 Ti가 서버 TF와 똑같음 → 동전. 습격 불가(걷는 길 없음, inari 틈 6칸 > 발사 5칸). 거울·RUSHT·CUTT 168판 새 패 0(거울 동전 12판→승), 옛 TF·Clankers·Coreflood 인형 90/96→96/96, 다른 지도 같음, 예외 0. 메인 점검 inari·varanger 두 자리 RUSHT 4승(us 기준).
 - 예측(K5): TF 상대 inari·varanger 판당 승률 ≈ 0.5(TF가 다시 바꾸지 않으면). 서버 6판 뒤 채점. 동결 뒤에는 양쪽 다 바뀌지 않으므로 마지막 순간 TF 판을 다시 확인할 가치가 있음.
+
+## 2026-12-01 09:2x UTC — 지도 꼴(docs/mapclass-2026-12-01.md, tools/mapclass.py)
+- 막힘(걷기·던지기 둘 다 안 됨): inari(틈 6), oresund(틈 4), varanger → 경제·판정 경주만. 던지기만: andoya, sognefjord(틈 2) → 착지 칸 요격. 걸음+좁은 길목(폭 ≤4): aland(2), tjorn(3), dovre(4), senja(4) → 길목 지뢰. 걸음+열림: fano(폭 8), gotland, hallands, heimaey, lofoten, samso(6) → 가운데 선점·칸 차지(samso 빼고 모두 가운데 다툴 광맥 있음).
+- 고침: 발사대가 넘기는 구덩이 폭은 2칸(`_types.py:116` PIT_CROSSABLE_TILES=2). v90 문서의 "5칸 던지기"는 틀린 수치이나 결론(inari 6칸 못 넘음)은 같다. 걸을 수 있는 지도(samso·fano)의 던지기는 지름길로 쓰인다.
+
+## 2026-12-01 09:3x UTC — 막힌 지도 결론(docs/mapclass-2026-12-01.md "막힌 지도")
+- 경제 기준 팀 = TF(어느 팀도 세 막힌 지도에서 TF의 모은 Ti를 넘은 적 없음). v70으로 inari·varanger는 TF와 같은 값, oresund는 원래 같은 값(25,340 / 8 / 214).
+- 구덩이 너머 사격: inari·varanger 불가, oresund는 가장자리 열 Voltium 일꾼만 맞힘(TF는 거기 안 지음) → TF 상대 지렛대 없음. 막힌 지도의 천장은 TF와 동전.
+- 그러므로 막힌 지도에서 더 쓸 일은 TF가 동결 전에 또 바꾸는지 지켜보고 같은 값을 유지하는 것뿐(oresund 짓기는 하드코딩 마무리).
