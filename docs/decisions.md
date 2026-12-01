@@ -2017,3 +2017,21 @@
 
 ## 2026-12-01 17:0x UTC — v103 포위 넓히기 마감
 - hallands B HB5만 받아들임(이미 서버 v79). hallands A·fano B·andoya A 갈래는 모두 RUSHT·거울·인형에 새 패로 거부 — 일찍 습격자를 빼는 수는 러시에 짐(v107과 같은 교훈). 다음 후보: 러시를 본 뒤에만 나가는 습격자(새 코드, 미시험).
+
+## 2026-12-01 17:1x UTC — NYPC 이식 계획(docs/nypc-port-plan-2026-12-01.md) + 늦은 반응의 코드 원인
+- 원인(코드): 코어는 자기가 맞을 때만 적 일꾼 칸을 공유 칸에 쓰고(core_unit.py:384–413), 일꾼은 그 칸을 안 읽음(builder.py:339) → 수비는 일꾼 자기 시야(r² 20)의 침입자에만 반응, 코어 시야(r² 36)는 버려짐. 사용자의 "왜 안보는겨"의 한 원인.
+- P1 `track.share`(foetrack.py, 꺼짐): 코어가 보이는 가장 가까운 침입자를 매 라운드 알림, 요격이 그것에 답함, 침입자의 갈 곳 후보(NYPC mybot.cpp 685–760식). 꺼진 채 판 같음 확인. 맛보기 samso A TF 인형: 요격만 0/3 → +track.share 2/3(인형 불충실 → 이득 미증명).
+- 다음 순위: P2 `guard.assign`(최소 비용 배정), P3 `race.first`(걷는 거리 경주), P4 `raid.safe`(v109에 넘김). v110 거리 경비에 P1을 꽂게 함, 전 지도 시험은 v112로.
+
+## 2026-12-01 17:xx UTC — 포위 습격자 시간 초과 고침(docs/build-siege-tle-2026-12-01.md)
+- v106 발견(hallands B 걷는 포위 습격자 r623–999 매 턴 시간 초과)의 원인: `siege_turn` 방벽 고리가 갈 수 없는 목표 칸마다 `step_to` BFS를 처음부터 다시 돌림(한 번 ≈ 940칸 ≈ 2 ms, r623에 넷). 시간 초과 턴은 움직임이 버려져 같은 판이 되풀이.
+- 고침: 한 턴의 `step_to`가 BFS 하나를 나눠 쓰고 이어 펼침(답 같음: 무작위 판 호출 27,201번 차이 0). 습격자 턴 8.9 → 2.7 ms.
+- 짝 비교 par 2, hallands·andoya·sognefjord 57짝: 모두 같은 판, 시간 초과 20 → 0, 예외 0. 받음(동작 그대로). 올리지 않음(다음 올리기에 실림).
+
+## 2026-12-01 17:2x UTC — 서버 v81 올림(hallands B N1 + 포위 습격자 시간 초과 고침)
+- hallands B(v106 N1, `unspike.trunk 4`): 코어 체비셰프 4 안의 끊긴 줄 칸 위·곁 적 가시를 첫 표적으로, 죽으면 같은 일꾼이 다시 잇기. 굳힌 Clankers 일꾼(6ffd100a g6 꼴, 판 8/18)에는 그 일꾼을 치는 칸에 우리 가시. 서버를 재현하는 clk78 인형 2/6→6/6이지만 약한 증거(원판 패는 모두 아래 시간 초과, 인형은 코어를 안 지킴). RUSHT·CUTT·거울·SENTRY 판마다 같음.
+- throwraid `step_to`: 한 턴 BFS 공유(답 같음, 무작위 3,000판 차이 0). 활성 v79/v80에서 hallands B 습격자가 r623–999 매 턴 시간 초과(부하 기계)하던 원인 제거.
+- 거부(v106): hallands A·heimaey A·sognefjord A의 N1(새 패), N1b, chain.shield(새 시드 미시험).
+- 거부(v102): FB3·HA1·SA1·SB1·HB1·AL1·SN1(새 패). HA2(hallands A 지뢰 목록 끔)는 보류 — 새 패 0, 이긴 판 36→47이나 끝 Ti 2317→2117, clm70a 인형 충실도 미확인.
+- 메인 점검: hallands·sognefjord·andoya 두 자리 RUSHT 6승(us), 예외 0, 시간 초과 0. lint 0.
+- 예측(K5): hallands B 대 Clankers 서버 6판 중 1승 이상 0.25.

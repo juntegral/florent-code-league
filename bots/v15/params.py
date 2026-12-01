@@ -71,7 +71,7 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
-    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
@@ -82,6 +82,7 @@ CFG_LAYOUT = (
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring", "deny", "deny_n")),
+    ("guard", ("zone",)),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share",)),
@@ -236,6 +237,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("claim.backoff", "skip"): (216, 40, 77),
     ("claim.far_gate", "skip"): (217, 40, 77),
     ("spike.unspike", "on"): (218, 40, 77),
+    ("spike.unspike", "trunk"): (218, 80, 77),   # unspike.trunk (v106): took an enemy spike beside a cut trunk tile
+    ("spike.unspike", "relay"): (218, 120, 77),  # unspike.trunk (v106): re-laid the cut trunk tile once the spike went
     ("push", "run"): (220, 40, 77),
     ("push", "reopen"): (220, 80, 77),
     ("push", "busy"): (221, 161, 78),
@@ -278,6 +281,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
+    ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
+    ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
+    ("guard.zone", "hold"): (120, 160, 255),   # v110: a guard holds its tile (no better tile within Manhattan 5)
     ("land.deny", "build"): (241, 40, 77),
     ("land.deny", "drop"): (241, 80, 77),
     ("land.deny", "go"): (241, 120, 77),
@@ -1376,6 +1383,17 @@ _p("unspike.bad", 150, UNDECIDED)
 _p("unspike.max_ne", 2, UNDECIDED)
 # unspike.reserve — titanium kept above the spike's price before building it. 상태: undecided.
 _p("unspike.reserve", 5, UNDECIDED)
+# unspike.trunk — Z (0 = off): a known enemy spike on or beside a tile where my conveyor / splitter was lost within
+#   Chebyshev Z of my core block (a cut trunk tile) is the first target of unspike, before job / ld / zone, with a short bad
+#   mark (unspike.wait rounds, not unspike.bad); when it is gone the same builder re-lays the cut conveyors beside it in
+#   their old direction (upstream first: a tile with a standing feeder of mine or a harvester beside it). Dots / DL
+#   `spike.unspike trunk take|relay`.
+#   왜: server games of 2026-12-01 (docs/trunk-line-design-2026-12-01.md 1.2): our belts destroyed within Chebyshev 4 of
+#   our core before r400 14.1 a game (winners 4.0), 98% beside an enemy spike; that spike stays 68 rounds (winners 17);
+#   we re-lay after 105 rounds and 71% never (winners 38, 17%). line.relink waits for the spike to go (dec_line
+#   _k_relink_alerts `spike`) and drops the tile when its feeder is gone too; unspike's zone source sorts by distance and
+#   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
+_p("unspike.trunk", 0, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -1962,6 +1980,24 @@ _p("land.ring", False, SWITCH)
 _p("land.deny", False, SWITCH)
 # land.deny_n — the default builder number of land.deny. 상태: undecided.
 _p("land.deny_n", 2, UNDECIDED)
+
+# =====================================================================================================================
+# guard (v110, docs/build-v110-zone-guard-2026-12-01.md): the distance-edge guard of my harvesters and core-side line.
+# zguard.py (Builder.turn branch, after land.intercept)
+# =====================================================================================================================
+_g("zguard")
+
+# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z]). While an enemy builder is seen within r2 of my
+#   core, the n of my builders I see with the lowest score max_t(|me - t|_1 - |enemy - t|_1) over the critical tiles t
+#   within Manhattan h of it (free tiles beside my harvesters, and beside my line within Chebyshev z of my core block)
+#   guard: a spike beside an urgent intruder (within Manhattan 2 of a critical tile, or standing still), else a mine on
+#   its next step, else a walk to a better-scoring tile within Manhattan 5, else hold. A guard with its own task guards
+#   only while urgent. Spends keep `keep`, obey the threat R* (world_econ.hold "zguard"), at most cap per builder.
+#   Marks: DL guard.zone spike / mine / go / hold.
+#   왜: 사용자 아이디어 "거리 우위 수비"(출처: 사용자, docs/RULINGS.md 2026-12-01 16:1x): our builders did not answer
+#   enemy builders on our side (fano A sentinel (3,7), samso A tempo, hallands B (23,26) spike fort). Builders move only
+#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. 상태: switch (False; per-map overrides only).
+_p("guard.zone", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
