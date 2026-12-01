@@ -23,6 +23,7 @@ from race_sched_v78 import SCHEDS_V78
 from race_sched_v80 import SCHEDS_V80
 from race_sched_v82 import SCHEDS_V82
 from race_sched_v83 import SCHEDS_V83
+from race_sched_v84 import SCHEDS_V84
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -35,6 +36,8 @@ SCHEDS.update(SCHEDS_V80)
 SCHEDS.update(SCHEDS_V82)
 # v83 (docs/build-v83-tf-races-2026-12-01.md): TF's 11-30 race orders on varanger / inari / oresund (+10 Ti).
 SCHEDS.update(SCHEDS_V83)
+# v84 (docs/build-v84-joseki-tree-2026-12-01.md): tjorn seat A, the v80 order with a joseki tree (race_tree.py).
+SCHEDS.update(SCHEDS_V84)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -286,6 +289,10 @@ class RaceBuilder:
         self.sig = False
         self.rr = None     # race.reroute (v81): [rejoin op index, start round, last round it got closer]
         self.half = (ct.get_map_width(), seat["spawns"][0][1] < ct.get_map_width() / 2) if seat["spawns"] else (0, True)
+        self.tree = None   # race.tree (v84): the seat order's branches (race_tree.Tree)
+        if best is not None and seat.get("tree") and rp(seat, cfg, "tree"):
+            import race_tree
+            self.tree = race_tree.Tree(self, seat["tree"])
         if self.mark:
             print("race %s b%s r%d" % (name, best, r))
         if best is None:
@@ -399,6 +406,15 @@ class RaceBuilder:
                     self.drop(ct, "ident")
                     self.fb.turn(ct)
                     return
+        if self.tree is not None and (self.i < n or self.tree.duel is not None or self.tree.back is not None):
+            # race.tree (v84, race_tree.py): a branch that fired plays its reply (a duel, then the walk back to the
+            # order); a duel goes on past the cap and the cap drop waits for its end
+            if self.tree.turn(ct, r, cap):
+                return
+            if self.fb is not None:
+                return
+            n = len(self.ops)   # a branch "ops" reply replaces the order
+            ops = self.ops
         done_end = hold and fbm == "end" and self.i >= n and self.death is None
         if hold and fbm and r <= hold and not (cap and r > cap) and not done_end:
             # v63 (race.sched_hold, docs/build-v62-race-opt-2026-11-29.md, gotland): up to round `hold` an enemy seen

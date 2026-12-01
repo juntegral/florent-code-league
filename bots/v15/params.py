@@ -76,7 +76,7 @@ CFG_LAYOUT = (
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute")),
+              "reroute", "tree")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1565,6 +1565,15 @@ _p("race.keep", False, SWITCH)
 #   builders into them (2 of 4 dead by r40) and every later step waited STUCK 25 rounds
 #   (docs/build-v80-tjorn-2026-11-30.md "v81 다시 잡기"). 출처: 자체 가설. 상태: switch.
 _p("race.reroute", False, SWITCH)
+# race.tree — v84 (False = off, the base; set per seat in the seat's "race" dict, race_sched.rp): the seat order's joseki
+#   tree (seat["tree"], race_tree.py): a branch whose predicate fires (an enemy spike / gunner beside a listed tile or my
+#   next order tiles, by a round) switches the builder to its reply (a counter-spike duel, then back to the order; or a
+#   replacement order); a deviation no branch covers plays as before (STUCK skip, race-drop -> adopt). Set on tjorn
+#   seat A (race_sched_v84). Marks "race-branch <name> r<round> b<k> spike=x,y", "race-duel b<k> r<round> build|end".
+#   왜: server v61 tjorn seat A 0/3, the order cut by enemy spikes r14-63 beside its centre line, lanes and top corner
+#   (docs/build-v80-tjorn-2026-11-30.md "서버 v61 결과"); the duel is Coreflood's / Clankers' own reply to our spikes
+#   beside their centre ore (server v61 seat B). 출처: 모방 (Coreflood, Clankers). 상태: switch.
+_p("race.tree", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
