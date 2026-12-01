@@ -76,7 +76,7 @@ CFG_LAYOUT = (
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute", "tree")),
+              "reroute", "tree", "alt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -239,11 +239,11 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("spike.unspike", "on"): (218, 40, 77),
     ("spike.unspike", "trunk"): (218, 80, 77),   # unspike.trunk (v106): took an enemy spike beside a cut trunk tile
     ("spike.unspike", "relay"): (218, 120, 77),  # unspike.trunk (v106): re-laid the cut trunk tile once the spike went
-    ("push", "run"): (220, 40, 77),
-    ("push", "reopen"): (220, 80, 77),
+    ("push", "run"): (220, 40, 84),
+    ("push", "reopen"): (220, 80, 84),
     ("push", "busy"): (221, 161, 78),
-    ("push", "raid_stop"): (220, 120, 77),
-    ("volt.retry", "open"): (221, 40, 77),
+    ("push", "raid_stop"): (220, 120, 84),
+    ("volt.retry", "open"): (221, 40, 84),
     ("regrow", "reopen"): (222, 40, 77),
     ("regrow", "reuse"): (222, 120, 77),
     ("econ.lambda", "lam"): (223, 40, 77),
@@ -265,7 +265,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("lau.snatch", "push"): (225, 160, 77),
     ("lau.snatch", "retire"): (225, 200, 77),
     ("raid.off", "half"): (211, 120, 77),
-    ("econ.lambda", "rvolt"): (223, 200, 77),
+    ("econ.lambda", "rvolt"): (223, 200, 84),
     ("econ.lambda", "rseen"): (223, 240, 77),
     ("medic", "on"): (226, 40, 77),
     ("rewatch", "reopen"): (227, 40, 77),
@@ -281,6 +281,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.intercept", "arm"): (234, 120, 77),
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -1651,6 +1652,13 @@ _p("race.reroute", False, SWITCH)
 #   (docs/build-v80-tjorn-2026-11-30.md "서버 v61 결과"); the duel is Coreflood's / Clankers' own reply to our spikes
 #   beside their centre ore (server v61 seat B). 출처: 모방 (Coreflood, Clankers). 상태: switch.
 _p("race.tree", False, SWITCH)
+# race.alt — v113 (False = off, the base): a data set name ("v113"); the seat's order is race_sched_v113.SCHEDS_V113
+#   [name][my core position] instead of the active one (race_sched.seat_for_cfg), when that set has one. Set only per seat
+#   (mapcfg "<map>@<core x>,<core y>"). Mark: "race-alt <set> <map> core r<round>" (and the order's src in "race ... src=").
+#   왜: on the sealed maps the active orders copy TF's and tie on all three r1000 tiebreaks (collected Ti, harvesters,
+#   stored Ti); the v113 order is the same order with Ti-neutral reassignments that end with more stored Ti
+#   (docs/build-v113-sealed-intake-2026-12-01.md). 출처: v113 local search. 상태: switch.
+_p("race.alt", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1954,6 +1962,9 @@ _p("land.first", False, SWITCH)
 #   orthogonally beside a damaged enemy building (heal +4/round beats one counter-spike's -3: Pantheon 550 heals on 3 of 5
 #   spikes, Clankers 542 on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) is a target even outside r2 and before
 #   it was seen twice, and is served first (icpt.py). 출처: docs/build-v104-intercept-all-2026-12-01.md.
+#   v108: a seventh element r_from (0 / absent = from the start): off before that round; an eighth r_arm: a builder
+#   intercepts only after it saw an enemy builder within r2 by round r_arm itself (DL land.intercept arm). 출처:
+#   docs/build-v108-samso-fano-a-tf-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
@@ -1987,16 +1998,20 @@ _p("land.deny_n", 2, UNDECIDED)
 # =====================================================================================================================
 _g("zguard")
 
-# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z]). While an enemy builder is seen within r2 of my
-#   core, the n of my builders I see with the lowest score max_t(|me - t|_1 - |enemy - t|_1) over the critical tiles t
-#   within Manhattan h of it (free tiles beside my harvesters, and beside my line within Chebyshev z of my core block)
-#   guard: a spike beside an urgent intruder (within Manhattan 2 of a critical tile, or standing still), else a mine on
-#   its next step, else a walk to a better-scoring tile within Manhattan 5, else hold. A guard with its own task guards
-#   only while urgent. Spends keep `keep`, obey the threat R* (world_econ.hold "zguard"), at most cap per builder.
+# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z[, m[, busy_walk]]]). Intruders = enemy builders
+#   within r2 of my core on my side (seen, plus the track.share board's); threatened tiles = free tiles touching >= m of my
+#   harvesters / near-core (Chebyshev z) line tiles, within Manhattan h of an intruder (and among foetrack.cands when
+#   known). Each intruder (up to n) gets the lowest-scoring free builder of mine I see, score max_t(|me - t|_1 -
+#   (|intruder - t|_1 - 1)) (my build takes a round). A guard spikes beside an urgent intruder (Manhattan 2 of a
+#   threatened tile, or standing still; not within Chebyshev 2 of my core block), else mines its next step; only a spare
+#   builder (no task, idle or guarding last turn) takes a greedy step / holds. Spends keep `keep` (+ the threat R* while a
+#   turret threat is seen), at most cap per builder; skipped once the turn used 4 ms (zguard.py).
 #   Marks: DL guard.zone spike / mine / go / hold.
 #   왜: 사용자 아이디어 "거리 우위 수비"(출처: 사용자, docs/RULINGS.md 2026-12-01 16:1x): our builders did not answer
 #   enemy builders on our side (fano A sentinel (3,7), samso A tempo, hallands B (23,26) spike fort). Builders move only
-#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. 상태: switch (False; per-map overrides only).
+#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. Server losses: 93% of the enemy harmful
+#   builds beside our critical tiles came while no builder of ours kept the user's inequality (edge110.py, 527 games).
+#   출처: docs/build-v110-zone-guard-2026-12-01.md. 상태: switch (False; MAPCFG fano@3,3 and hallands@28,28 only).
 _p("guard.zone", False, SWITCH)
 
 # =====================================================================================================================

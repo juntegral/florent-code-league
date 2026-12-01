@@ -344,6 +344,13 @@ MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3)
 # identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
 # / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
 MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
+# v109 (docs/build-v109-raider-tempo-2026-12-01.md; user review of 7d1d4735 g3: our raider walked, landed r27 and walked
+# into TF's spikes (28,11)(28,12) at r36-r42 with nothing built, while TF hopped launchers r1-r8): sognefjord both seats,
+# the v98 entries plus throwraid v109 "hop" (launcher hopping at TF's cadence: build, thrown the next round, the launcher
+# self-destructs; landing at Chebyshev >= 6 of the enemy core), "avoid" (no walk or stand beside a seen enemy spike or
+# in a seen turret line) and "nostall" (short of a spike: barriers instead of waiting). Local us-W/L in the build doc.
+# Marks: DL throw.hop build / throw / land / stop.
+MAPCFG['sognefjord'] = dict(MAPCFG.get('sognefjord', {}), **{'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14)), {'hop': (40, 6), 'avoid': True, 'nostall': True}), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14)), {'hop': (40, 6), 'avoid': True, 'nostall': True}))})
 
 # v106 N1 (docs/build-v106-trunk-defence-2026-12-01.md, experiments/2026-12-01-v106-trunk-defence/): hallands seat B only
 # (core (28,28)) - unspike.trunk 4: the enemy spike on / beside a cut trunk tile (my belt lost within Chebyshev 4 of my core)
@@ -353,6 +360,41 @@ MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4
 # losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
 # (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
 MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v110 guard.zone + track.share, fano seat A (core (3,3)) and hallands seat B (core (28,28)) only
+# (docs/build-v110-zone-guard-2026-12-01.md, experiments/2026-12-01-v110-zone-guard/mk110.py arms Z13 / Z14).
+# The user's distance-edge guard (source: user, docs/RULINGS.md 2026-12-01 16:1x): while an enemy builder is on my side
+# within r2 100 of my core, up to 2 guards (one per intruder) keep max_t(|me - t|_1 - (|enemy - t|_1 - 1)) low over the
+# spike stands that touch 2+ of my harvester / near-core line tiles, spike beside an urgent intruder (not within
+# Chebyshev 2 of my core block) or mine its next step; only spare builders walk / hold. The core shares the intruder it
+# sees (track.share). Local us-W/L: fano A RUSHT / CUTT / mirror seeds 1-9, 27 games, 0 flips; hallands B 26 games on
+# the pre-v81 base + 18 on the v81 base (seeds 1-6), 0 flips. Gain unproven: no faithful puppet the base loses to fires
+# here. Not taken: samso A (faithful TF puppet 0/6 -> 4/6 but RUSHT / mirror seed 1 W -> L), sognefjord B (mirror W -> L
+# 2). Marks: DL guard.zone spike / mine / go / hold, DL track.share pick.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
+                                                        "track.share": (100, 3)})
+# 2026-12-01 18:5x main: hallands B v110 held until the v81 N1 server games on that cell are scored (no stacking on one
+# cell before its last change is judged; gain unproven: the faithful clankers_hallands_B puppet never triggers the guard).
+# MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
+#                                                                     "track.share": (100, 3)})
+# v108 arm S5 (experiments/2026-12-01-v108-samso-fano-a-tf/mk108.py, docs/build-v108-samso-fano-a-tf-2026-12-01.md):
+# samso seat A only (core (3,5)) - land.intercept (icpt.py, v91) armed per builder (eighth element r_arm 14, v108): a
+# builder that saw an enemy builder within r2 64 of my core by r14 spikes beside it whenever it lingers there, while the
+# stock keeps 150 after the spike. TF throws one builder to (9,10) r8 (spike (8,10) r9) that walks past my core and
+# builds every core-killing sentinel ((8,1) r44, (4,0) r52, (3,4) r60 ...; server v44-v78 all lost). It senses my hidden
+# mines beside it (server v69: walked round (4,11); 9 TF games: 109 steps beside a live mine, 0 walked onto one, 62
+# attacks on mines), so the v86 walk-path mines never hit it on the server; a spike does. Unarmed (S1) it lost the
+# mirror 6/6 and SPIKER 6/6 (it chased their r41+ builders); keep 10 (S3) lost the old v48 TF puppet 2/2 (the r15-20
+# spikes took builder 2 off my first Ti harvester). Local us-W/L: new mine-aware TF puppets (V75 L = server L)
+# 5/24 -> 24/24 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY seeds 1-6 the base games, no W->L in 7-12.
+MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3, 6, (3, 5), None, 0, 14)})
+
+# v113 (docs/build-v113-sealed-intake-2026-12-01.md): inari both seats - race.alt "v113" plays race_sched_v113's order
+# (the active TF copy with b0 ending after (0,4) and b1 laying (0,5)..(1,11) from r80): 75,310 / 50 / 73,257 against an
+# idle bot in both seats, TF's server tuple 75,310 / 50 / 73,253 (third tiebreak +4). OFF here: the main session turns it
+# on just before the freeze (TF answered our first inari win within 15 minutes) by un-commenting the two lines below.
+# MAPCFG["inari@2,11"] = {"race.alt": "v113"}
+# MAPCFG["inari@40,11"] = {"race.alt": "v113"}
 
 # v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
