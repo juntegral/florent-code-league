@@ -90,7 +90,7 @@ PY
   # 2026-12-01: TF build-order watch (ops/tf_watch.py), once per 20-minute window; a failure or hang never stops the loop.
   if [ $(( now - last_tfw )) -ge 1200 ]; then
     last_tfw=$now
-    tfw=$(timeout 600 python3 -I ops/tf_watch.py 2>&1 | tail -12) || true
+    tfw=$(timeout 600 python3 -I ops/tf_watch.py --minv 79 2>&1 | tail -12) || true
     [ -n "$tfw" ] && echo "$(date -u +%FT%T) tf_watch :: $(echo "$tfw" | tr '\n' ' ' | cut -c1-300)" >> "$LOG"
   fi
   if [ $(( now - last_commit )) -ge 3600 ] && ! git diff --quiet -- ops/challenges.jsonl; then

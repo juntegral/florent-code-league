@@ -9,6 +9,8 @@ ARMS (all on the seat key "dovre@27,27"; seat A and other maps untouched):
   C5   C1 with from 20
   C6   C1 with from 22 (builder 3 stands at (21,21) r23 in the server losses and the local base)
   C7   C1 with from 36 (after TF's r36 corridor walker; Clankers' raider crosses r37-67, 37 of 38 games r45+)
+  C8   C7 + r_end 70 + near 6 (choke.py v120 "near": the tile is started only within Manhattan 6 of builder 3)
+  C9   C7 + r_end 70 + near 8
   R0   no (24,29) land mine on seat B (the v89 line off: land.mines False on the seat key) - the pre-v69 layout
 """
 import os
@@ -24,6 +26,8 @@ ARMS = {
     "C5": {"choke.mines": (200, ((27, 27), ((19, 21),), {"n": 3, "from": 20}))},
     "C6": {"choke.mines": (200, ((27, 27), ((19, 21),), {"n": 3, "from": 22}))},
     "C7": {"choke.mines": (200, ((27, 27), ((19, 21),), {"n": 3, "from": 36}))},
+    "C8": {"choke.mines": (70, ((27, 27), ((19, 21),), {"n": 3, "from": 36, "near": 6}))},
+    "C9": {"choke.mines": (70, ((27, 27), ((19, 21),), {"n": 3, "from": 36, "near": 8}))},
     "R0": {"land.mines": False},
 }
 

@@ -86,7 +86,7 @@ CFG_LAYOUT = (
     ("guard", ("zone",)),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
-    ("track", ("share",)),
+    ("track", ("share", "word")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -1936,7 +1936,8 @@ _g("choke")
 #   mined tile (R-MIN-07). aland: cut 2 at walk 3 of each core, the enemy siege spikes that cut seat B's two pocket
 #   harvesters r93 / r112 (local V60 self-play) came through it. 출처: experiments/2026-11-29-map-plans/README.md 7, 11;
 #   experiments/2026-11-29-v61-choke/README.md. 상태: switch (False; per-map overrides only).
-#   v120: a seat entry's dict may carry "from": that seat's choke builder starts at that round (dovre B 36, choke.py).
+#   v120: a seat entry's dict may carry "from": that seat's choke builder starts at that round (dovre B 36), and "near":
+#   a tile is started only from within that Manhattan distance of it (dovre B 6) (choke.py).
 _p("choke.mines", False, SWITCH)
 # choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
 _p("choke.n", 1, UNDECIDED)
@@ -2141,6 +2142,17 @@ _g("foetrack")
 #   OPP_TRACKING.md / mybot.cpp 685-760 (destination sets) and 3842-3870 (attribution); docs/nypc-port-plan-2026-12-01.md
 #   3 item 1. 가설. 상태: switch (False).
 _p("track.share", False, SWITCH)
+
+# track.word — v119 (False = off, the v110-v118 rule): which rounds the core's S_ENEMY threat word carries the shared
+#   intruder (track.share). False: every round it writes no threat of its own, and on odd rounds also over a turret
+#   (kind 1). "free": only on rounds it writes no threat of its own - a turret it reports (kind 1, the one word that
+#   tells builders out of sight of an enemy sentinel / gunner where it stands, Builder.read_comms) is never displaced.
+#   왜: samso B RUSHT seeds 10 / 11 (docs/build-v119-samso-b-clankers-2026-12-01.md): RUSHT's turrets hit my core r96+;
+#   the core, being hit, reports them every round, and track.share put the walking intruder over them on odd rounds.
+#   Builders learn a turret only from a kind-1 word; with half the reports gone a builder learned / refreshed the turret
+#   tiles at other rounds, its danger map and path changed (r108 first different move) and the game was lost (W r492 ->
+#   L r975 / L r1000) with no guard.zone mark. 출처: replay diff (experiments/2026-12-01-v119-samso-b/). 상태: switch.
+_p("track.word", False, SWITCH)
 
 
 # =====================================================================================================================

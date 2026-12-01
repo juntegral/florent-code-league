@@ -97,8 +97,8 @@ def core_word(core, r, tx, ty, tv, tk):
         return tx, ty, tv, tk
     if tv and tk == 2:
         return tx, ty, tv, tk
-    if tv and tk == 1 and r % 2 == 0:
-        return tx, ty, tv, tk
+    if tv and tk == 1 and (r % 2 == 0 or core.cfg["track"]["word"] == "free"):
+        return tx, ty, tv, tk         # track.word "free" (v119): a reported turret is never displaced
     return p[0], p[1], 1, 2
 
 

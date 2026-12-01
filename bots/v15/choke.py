@@ -11,7 +11,8 @@ v96 gate: a seat entry may carry a third element {"gate": (r_by, r2)}; its tiles
 The same dict may carry "n": that seat's choke builder (else choke.n) and "nosent": True (the gated tiles not yet laid are
 dropped for good once this builder knows an enemy sentinel: TF builds one by my core at r9 on fano A, Pantheon /
 Clankers none by r60). v120: "from": the round that seat's choke builder starts (default 0; dovre B 36, after that
-builder's own opening work, docs/build-v120-dovre-b-ore-2026-12-01.md). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
+builder's own opening work, docs/build-v120-dovre-b-ore-2026-12-01.md); "near": a tile is started only while the builder is within this
+Manhattan distance of it (no long detour; never started = never laid). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
 v64 TF tiles (9,3) (9,4) (10,4) on fano A stand beside the way east to the Ti ore (11,5); off in fano MAPCFG)."""
 from fcode import EntityType, Position
 
@@ -39,6 +40,8 @@ def _init(b):
                 b.ch_n = int(e[2]["n"])                   # v96: this seat's choke builder (else choke.n)
             if len(e) > 2 and isinstance(e[2], dict) and "from" in e[2]:
                 b.ch_from = int(e[2]["from"])             # v120: this seat's choke builder starts at this round (else 0)
+            if len(e) > 2 and isinstance(e[2], dict) and "near" in e[2]:
+                b.ch_near = int(e[2]["near"])             # v120: start a tile only from within this Manhattan distance
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -124,8 +127,11 @@ def step(b, ct, r):
         v = todo[0]
     else:
         v = min(todo, key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
-    r0 = b.ch_first.setdefault(v, r)
     P = Position(v % W, v // W)
+    near = getattr(b, "ch_near", None)
+    if near is not None and v not in b.ch_first and abs(P.x - pos.x) + abs(P.y - pos.y) > near:
+        return False        # v120 seat option "near": start a tile only from within this Manhattan distance (no long detour)
+    r0 = b.ch_first.setdefault(v, r)
     if r - r0 > TRY:
         b.ch_todo = [i for i in b.ch_todo if i != v]
         dl(b.cfg, ct, "choke.mines", "skip", "at=%d,%d why=time" % (P.x, P.y), None, b)

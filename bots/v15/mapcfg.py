@@ -398,7 +398,9 @@ MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3
 
 # v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
-MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
+# main 2026-12-01 20:2x: OFF. Server v85/v87/v88 dovre B vs TF 0-3 (before 9-0): intercept spiked (24,25) at r52 on our
+# conveyor path, Ti r200 1,470 -> 1,110, core killed r551 (docs/server-check-v81-v88-2026-12-01.md).
+# MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
 
 # v112 arm A2s, accepted cells heimaey:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
@@ -459,6 +461,23 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
 
+# v119 (docs/build-v119-samso-b-clankers-2026-12-01.md, experiments/2026-12-01-v119-samso-b/): samso seat B only (core
+# (21,19)) - the v117 line-safe guard.zone + track.share (100, 3) + track.word "free". v117 left this cell out because
+# track.share lost RUSHT seeds 10 / 11 (W -> L) with no guard action: on odd rounds foetrack.core_word wrote the shared
+# intruder over the turret the core reports (S_ENEMY kind 1); RUSHT's sentinel (21,15) (r74-80) was reported only on
+# odd rounds, so no builder learned it and the game turned at r108. "free" writes the intruder only on rounds the core
+# reports no threat of its own. Local us-W/L (seeds 1-12 paired): faithful clm70b puppet 0/12 -> 12/12 (12 intruders
+# killed beside guard mines), 0 W->L over the 6 samso B Clankers puppets, RUSHT, CUTT, mirror, SPIKER (120 pairs).
+# Marks: DL guard.zone spike / mine / go / hold / line, DL track.share pick.
+MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+                                                               "track.share": (100, 3), "track.word": "free"})
+
+# main 2026-12-01 20:5x: v119 track.word "free" also on the other live track.share cells (fano A, tjorn A): core_word no
+# longer displaces a turret report on odd rounds (the samso B RUSHT s10/s11 cause). Locally fano A 12/12 identical games,
+# tjorn A same wins (mirror rounds / Ti differ). A bug fix, not a tuning.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"track.word": "free"})
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free"})
+
 # v120 (docs/build-v120-dovre-b-ore-2026-12-01.md, experiments/2026-12-01-v120-dovre-b-ore/): dovre seat B (core (27,27)).
 # Server dovre B v Clankers fell from 15-9 (v60-v68) to 1-13 (v69-v80): in 13 of 14 games since v69 Clankers' r1 walker
 # crosses the row-21 corridor (18..20,21) (walls above and below) at r37-67 (median r55), walks my north line into my
@@ -468,6 +487,9 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # on (19,21) by builder 3 from r36 (laid r42 locally: after TF's r36 corridor walker, before Clankers' r45+ crossing in 37
 # of 38 server games). Marks: DL choke.mines mine at=19,21 (and the mine at (19,21) in the replay); a kill = an enemy
 # builder dying on (19,21). Exit: a tile not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
-# Local us-W/L (arm C7): faithful Clankers puppets L->W; RUSHT / CUTT / mirror / TF puppets no new loss (doc tables).
-MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (200, ((27, 27), ((19, 21),),
-                                                                                 {"n": 3, "from": 36}))})
+# Local us-W/L (arm C8, seeds 1-12 paired): faithful Clankers puppets L->W; RUSHT / CUTT / mirror / SENTRY / SPIKER / TF
+# puppets no new loss (doc tables).
+# Builder 3 starts the tile only from within Manhattan 6 of it ("near") and not after r70 (the raider is through by r67):
+# without the gate it walked 30+ rounds round the corridor v SENTRY (s8 / s10 W->L on the merged base).
+MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (70, ((27, 27), ((19, 21),),
+                                                                                {"n": 3, "from": 36, "near": 6}))})
