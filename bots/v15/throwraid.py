@@ -248,6 +248,8 @@ class Raider:
                 return
             self.step_to(ct, {self.Q})
             return
+        if self.cfg["throw"]["siege"]:
+            return self.siege_turn(ct, pos, keep)
         me = ct.get_team()
         lines = set()
         for bid in ct.get_nearby_buildings():
@@ -287,3 +289,103 @@ class Raider:
         goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)
                  if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H}
         self.step_to(ct, goals)
+
+    # ---- v98 throw.siege: the landed raider works the enemy core's ring (O(1) vs Clankers, 48a73b2b g1)
+    def entrances(self):
+        E = self.E
+        return ((E[0] - 1, E[1]), (E[0] - 1, E[1] + 1), (E[0] + 2, E[1]), (E[0] + 2, E[1] + 1),
+                (E[0], E[1] - 1), (E[0] + 1, E[1] - 1), (E[0], E[1] + 2), (E[0] + 1, E[1] + 2))
+
+    def _free(self, ct, s, me_xy):
+        W, H = ct.get_map_width(), ct.get_map_height()
+        if not (0 <= s[0] < W and 0 <= s[1] < H):
+            return False
+        sp = Position(s[0], s[1])
+        if not ct.is_in_vision(sp) or ct.get_tile_building_id(sp) is not None:
+            return False
+        if ct.get_tile_builder_bot_id(sp) is not None and s != me_xy:
+            return False
+        return True
+
+    def _place(self, ct, pos, s, kind, keep, why):
+        """Walk to an orthogonal stand of s and build kind (spike / barrier) there. True when the turn is used."""
+        sp = Position(s[0], s[1])
+        stands = {(s[0] + a, s[1] + b) for a, b in N4 if self.passable(ct, s[0] + a, s[1] + b, (pos.x, pos.y))}
+        if (pos.x, pos.y) in stands:
+            if kind == "spike":
+                cost, can, do = ct.get_spike_cost(), ct.can_build_spike, ct.build_spike
+            else:
+                cost, can, do = ct.get_barrier_cost(), ct.can_build_barrier, ct.build_barrier
+            if ct.can_act() and ct.get_global_resources() >= cost + keep and can(sp) and \
+                    not world_econ.hold(self, ct, "throw_spike", cost):
+                do(sp)
+                self.stats["siege_" + kind] = self.stats.get("siege_" + kind, 0) + 1
+                dl(self.cfg, ct, "throw.siege", kind, "at=%d,%d d=%d %s" % (s[0], s[1], self.cheb_core(*s), why))
+            return True
+        if not stands:
+            return False
+        return self.step_to(ct, stands) in ("moved", "wait", "blocked")
+
+    def siege_turn(self, ct, pos, keep):
+        dmax, bar, hvd = self.cfg["throw"]["siege"]
+        me = ct.get_team()
+        me_xy = (pos.x, pos.y)
+        lines, hv, mine_sp = set(), set(), set()
+        for bid in ct.get_nearby_buildings():
+            k = ct.get_entity_type(bid)
+            q = ct.get_position(bid)
+            if ct.get_team(bid) != me:
+                if k in LINE:
+                    lines.add((q.x, q.y))
+                    if k == EntityType.HARVESTER and self.cheb_core(q.x, q.y) <= hvd:
+                        hv.add((q.x, q.y))
+            elif k == EntityType.SPIKE:
+                mine_sp.add((q.x, q.y))
+        ent = self.entrances()
+        covered = {(a[0] + dx, a[1] + dy) for a in mine_sp for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        cand = set()
+        E = self.E
+        for a in range(-dmax - 1, dmax + 3):
+            for b in range(-dmax - 1, dmax + 3):
+                s = (E[0] + a, E[1] + b)
+                if 2 <= self.cheb_core(*s) <= dmax + 1:
+                    cand.add(s)
+        best = None
+        for s in cand:
+            d = self.cheb_core(*s)
+            if not self._free(ct, s, me_xy) or ct.get_tile_env(Position(s[0], s[1])).name != "EMPTY":
+                continue
+            nb = [(s[0] + ex, s[1] + ey) for ex, ey in N8]
+            nh = sum(1 for t in nb if t in hv)
+            if d > dmax and not nh:
+                continue
+            sc = 3 * nh + 2 * sum(1 for t in nb if t in lines) + sum(1 for t in nb if t in ent and t not in covered)
+            if sc <= 0:
+                continue
+            key = (-sc, d, abs(s[0] - pos.x) + abs(s[1] - pos.y), s)
+            if best is None or key < best[0]:
+                best = (key, s)
+        if best is not None and self._place(ct, pos, best[1], "spike", keep, "sc=%d" % -best[0][0]):
+            return
+        if bar:
+            bt = []
+            for t in ent:
+                if self._free(ct, t, me_xy) and ct.get_tile_env(Position(t[0], t[1])).name == "EMPTY":
+                    bt.append((0, abs(t[0] - pos.x) + abs(t[1] - pos.y), t))
+            for a in range(-3, 5):
+                for b in range(-3, 5):
+                    t = (E[0] + a, E[1] + b)
+                    if 1 <= self.cheb_core(*t) <= 3 and self._free(ct, t, me_xy) and \
+                            ct.get_tile_env(Position(t[0], t[1])).name == "ORE_TITANIUM":
+                        bt.append((1, abs(t[0] - pos.x) + abs(t[1] - pos.y), t))
+            for _, _, t in sorted(bt):
+                if self._place(ct, pos, t, "barrier", keep, "ent" if t in ent else "ore"):
+                    return
+        W, H = ct.get_map_width(), ct.get_map_height()
+        goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)
+                 if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H}
+        if me_xy not in goals:
+            self.step_to(ct, goals)
+        elif not self.stats.get("waited"):
+            self.stats["waited"] = 1
+            dl(self.cfg, ct, "throw.siege", "wait", "at=%d,%d" % me_xy)
