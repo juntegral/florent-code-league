@@ -1,0 +1,28 @@
+game                               win  turns  cond                 Ti A/B        marks  mineKO A/B tb/tled/err
+sognefjord_s1_m95_spiker           A    1000   titanium_collected   13470/720     3      0/1       0/0/0
+sognefjord_s1_v75_spiker           A    1000   titanium_collected   5350/1640     0      2/0       0/0/0
+sognefjord_s1_spiker_m95           B    1000   titanium_collected   1290/15060    0      5/0       0/0/0
+sognefjord_s1_spiker_v75           B    1000   titanium_collected   1290/15060    0      5/0       0/0/0
+sognefjord_s2_m95_spiker           A    1000   titanium_collected   13470/720     3      0/1       0/0/0
+sognefjord_s2_v75_spiker           A    1000   titanium_collected   9730/1180     0      1/1       0/0/0
+sognefjord_s2_spiker_m95           B    1000   titanium_collected   1290/15060    0      5/0       0/0/0
+sognefjord_s2_spiker_v75           B    1000   titanium_collected   1290/15060    0      5/0       0/0/0
+hallands_s1_m95_spiker             A    292    core_destroyed       2980/500      0      0/1       0/0/0
+hallands_s1_v75_spiker             A    292    core_destroyed       2980/500      0      0/1       0/0/0
+hallands_s1_spiker_m95             A    1000   titanium_collected   3610/1290     0      7/0       0/0/0
+hallands_s1_spiker_v75             A    1000   titanium_collected   3610/1290     0      7/0       0/0/0
+hallands_s2_m95_spiker             A    280    core_destroyed       2830/500      0      0/1       0/0/0
+hallands_s2_v75_spiker             A    280    core_destroyed       2830/500      0      0/1       0/0/0
+hallands_s2_spiker_m95             A    1000   titanium_collected   1770/980      0      1/0       0/0/0
+hallands_s2_spiker_v75             A    1000   titanium_collected   1770/980      0      1/0       0/0/0
+
+pairs (us = the tested side; W/L in our seat; v75 -> m95):
+  hallands   s1  seat A vs spiker  W -> W  same game  marks 0  our mine KO 0 -> 0
+  hallands   s1  seat B vs spiker  L -> L  same game  marks 0  our mine KO 0 -> 0
+  hallands   s2  seat A vs spiker  W -> W  same game  marks 0  our mine KO 0 -> 0
+  hallands   s2  seat B vs spiker  L -> L  same game  marks 0  our mine KO 0 -> 0
+  sognefjord s1  seat A vs spiker  W -> W  differs  marks 3  our mine KO 2 -> 0
+  sognefjord s1  seat B vs spiker  W -> W  same game  marks 0  our mine KO 0 -> 0
+  sognefjord s2  seat A vs spiker  W -> W  differs  marks 3  our mine KO 1 -> 0
+  sognefjord s2  seat B vs spiker  W -> W  same game  marks 0  our mine KO 0 -> 0
+L->W 0  W->L 0
