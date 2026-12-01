@@ -2077,3 +2077,10 @@
 - 인형 충실도: TF 인형 6개 모두 서버 패를 재현 못 함 → 이득 미증명.
 - 후보로만 남김: HBB2(hallands B, 해 없음, v81 채점 전 겹치지 않음), TJA(tjorn A, 거울 6/12→12/12이나 TF 상대 이득 미증명, v85 채점 전 겹치지 않음).
 - 교훈(판단 노드 후보): 적응하는 상대에게 고정 칸 막기는 상대를 옮길 뿐이며, 옮긴 자리가 더 나쁠 수 있다 → 칸이 아니라 위협하는 일꾼(v108 S5처럼)을 겨냥한다.
+
+## 2026-12-01 18:5x UTC — 서버 v86 올림(lofoten A·aland A·B, v115 TF 자리 순서)
+- 원인(서버 해독, 첫 120라운드 양쪽): TF는 r5–7에 일꾼 5, 그중 3–4가 바로 경제 줄 하나씩. 우리 4 중 r15–60 경제는 1–2(나머지는 덮개 지뢰·land.mines·choke.mines, 습격자 b1 짓기 0, aland B b0 r1 발사대 뒤 r21까지 놂, aland A (6,14) 하베스터 r12인데 줄은 r62). Ti(r10–80 230–380 남음)·광석 선택·줄 길이는 원인 아님. 콩콩이 경제 가설 기각과 맞음.
+- 고침: 그 자리에 앉았던 TF의 서버 순서를 통째로(대칭 없이) → race-drop/adopt/reroute. lofoten A cap 100 hold 100, aland A cap 80 hold 0(v78 Clankers 순서 대체), aland B cap 40 hold 0(v62 대체).
+- 로컬: L→W 10, W→L 0. aland B 충실한 TF 인형 4/9→9/9; lofoten A 5번째 하베스터 r485→r60, r200 Ti 508→1,570; aland A·lofoten A는 바탕도 인형을 이겨 "해 없음, 이득 미증명"(경제 숫자만 근거). 다른 팀 인형(Merch·Fable·Clankers·Pantheon·Cookie) 16/16 그대로. 거부: eco만 갈래, aland hold=cap, aland B cap 60/90, lofoten B.
+- 메인 점검: lofoten 두 자리·aland 두 자리 RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): aland B 대 TF 6판 중 1승 이상 0.5; lofoten A·aland A 대 상위 팀 새 패 0.15. 위험: TF 순서의 습격 걸음(우리 쪽 가시·지뢰) 길에 적 지뢰.
