@@ -291,6 +291,12 @@ class RaceBuilder:
         self.make_fallback = make_fallback
         self.fb = None
         self.ops = _expand(seat["ops"].get(best, [])) if best is not None else []
+        skip = cfg["race"].get("skip_mines")
+        if skip:
+            # v102 (docs/build-v102-mine-cuts-2026-12-01.md): the order's mines on these tiles are not laid (0 kills in
+            # 48-58 server games each; a mine is 6 Ti x scale and +1 % cost scale while it stands)
+            sk = set((t[0], t[1]) for t in skip)
+            self.ops = [a for a in self.ops if not (a[0] == "b" and a[2] == "mine" and (a[3], a[4]) in sk)]
         self.death = seat["deaths"][best] if best is not None else None
         self.i = 0
         self.stuck = 0

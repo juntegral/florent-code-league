@@ -273,6 +273,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "trig"): (229, 160, 77),
     ("land.mines", "post"): (229, 220, 77),
     ("land.mines", "relay"): (229, 200, 77),
+    ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
     ("land.ring", "spike"): (239, 40, 77),
@@ -287,6 +288,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
     ("throw.raid", "spike"): (230, 160, 77),
+    ("throw.raid", "walk"): (230, 200, 77),
     ("throw.siege", "spike"): (236, 40, 120),
     ("throw.siege", "barrier"): (236, 80, 120),
     ("throw.siege", "wait"): (236, 120, 120),
@@ -1569,6 +1571,11 @@ _p("race.sched_cap", 0, SWITCH)
 #   builder alive raises the build price, so its stock ended 225 vs TF's 231 - the third tiebreak (stock) that TF won
 #   (docs/build-v77-new-tf-2026-11-30.md). 출처: 모방 (TF). 상태: switch.
 _p("race.die_now", False, SWITCH)
+# race.skip_mines — v102 (False = off, the base): a tuple of (x, y) tiles; the race order's mine builds on them are left out
+#   of each race builder's ops (the other ops keep their rounds). 왜: gotland's TF order lays 19 mines a seat; on the server
+#   (v55-71, 48 / 58 games) 16 / 13 of those tiles never killed a builder, while each stands as +1 % cost scale
+#   (docs/build-v102-mine-cuts-2026-12-01.md). 출처: experiments/2026-12-01-v102-mine-cuts/audit102.txt (재현). 상태: switch.
+_p("race.skip_mines", False, SWITCH)
 # race.adopt — v63 (False = off, the base): when a race order ends (contact, cap, or the end), the normal units take over what
 #   it made: the core takes the race builders as workers (number = spawn index) and puts the ores under my harvesters in
 #   sight on its board, each race builder keeps that number and reports the ores of the harvesters it built, and the chain
