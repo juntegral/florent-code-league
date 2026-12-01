@@ -40,7 +40,7 @@ CFG_LAYOUT = (
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
     ("volt", ("harvesters", "max_chain", "first", "retry", "keep")),
-    ("mines", ("detect", "clear")),
+    ("mines", ("detect", "clear", "raid")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
                 "reburst_shots", "depart", "finish")),
@@ -246,6 +246,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
     ("econ.lambda", "starve"): (223, 200, 77),   # v87: lam.starve fired (a harvester / chain build kept no R*)
+    ("mines.raid", "hit"): (231, 40, 77),   # v95: a walk without map memory found an enemy mine on its next tile
     ("raid.ferry", "build"): (224, 40, 77),
     ("raid.ferry", "throw"): (224, 80, 77),
     ("raid.ferry", "landed"): (224, 120, 77),
@@ -1181,6 +1182,13 @@ _p("mines.detect", True, DEFAULT)
 # mines.clear — a found enemy mine is removed.
 #   왜: docs/strategy-v2.md 다-3. 출처: docs/strategy-v2.md:303. 상태: default.
 _p("mines.clear", True, DEFAULT)
+# mines.raid (v95) — the walks that had no mine check (race orders and their keepers, race trees, throw.raid raiders) check
+#   the next tile the same way (mines.step_guard): an enemy mine there is attacked, not stepped on.
+#   왜: Clankers lays its mines in its own half (368 of 376 in 474 server games v60-v71), 64% of them kill one of my
+#   builders within a median 4 rounds of laying (242 builders); 132 of those were walking, not landing
+#   (docs/build-v95-clankers-mines-2026-12-01.md 1). 출처: experiments/2026-12-01-v95-clankers-mines/rules_table.txt.
+#   상태: switch.
+_p("mines.raid", False, SWITCH)
 
 # =====================================================================================================================
 # dec_raid: one idle home builder spikes the enemy's lines when my inflow is dry (spikes.raid, core_unit.raid_step)
