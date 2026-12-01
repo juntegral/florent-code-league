@@ -4,7 +4,13 @@
 
 ## 결과 한 줄
 
-@@RESULT@@
+**활성 봇에 들어가는 동작 변화 1개: dovre 자리 A(코어 (2,2))에 `safe` 수비 `guard.zone` (100, 6, 30, 4, 2, 3, 2, 0, **1**) + `track.share` (100, 3).** 이득은 미증명(그 칸에서 바탕이 지는 인형에게 수비가 켜진 판 없음), 합친 바탕에서 52쌍 새 패 0.
+
+- **지시 1의 진단은 틀렸다.** samso A RUSHT·거울 씨앗 1의 W→L에서 v110 수비 가시 다섯 개 중 바탕 판이 줄을 놓은 칸에 선 것은 0개다(`onbase117.py`). 원인은 **걷는 침입자 곁의 쓸모없는 가시**(곁에서 죽은 적 0)가 r46–r72에 재고를 먹어 끝내기 보초(RUSHT)·습격자 가시(거울)를 못 지은 것이다. 줄 칸 거절은 그래도 지었다(아래 2절 1).
+- **고침 = `guard.zone` 아홉째 값 `safe`**(없거나 0이면 v110과 판마다 같음 — fano A 확인): (1) 수비 가시·지뢰는 내 계획 줄 칸·잃은 컨베이어 칸·줄 끝·코어 입구 8칸·하베스터 마지막 출구에 두지 않음, (2) 가시는 멈춰서 내 깎인 건물 곁에 선(치는 중인) 침입자에게만, 걷는 침입자에게는 다음 걸음 지뢰만, (3) 남는 빌더의 걷기·서기는 침입자가 위협 칸 맨해튼 2 안일 때만.
+- **samso A 시험(MAPCFG는 끈 채)**: v110 수비 Hv는 RUSHT·거울 6/6 W→L, `safe` Hx·Hs는 12/12 바탕과 같음(W). tfn 인형 0/6 → 4/6 "이득"은 지키지 못했다 — 그것은 곁에서 0명 죽인 가시 하나가 다른 모듈의 칸·차례를 민 나비 효과였고, 지금 바탕(v108 intercept)은 그 인형을 6/6 이긴다.
+- **넓히기**: 지는 걷는 칸 6개 중 dovre A만 받음. tjorn A(CUTT s1 W→L), fano B(CUTT s2 W→L), samso B(충실한 clm70b 인형 **0/6 → 6/6**이지만 RUSHT s10·11 W→L — 그 두 판에 수비 표시 0; 수비만 켜면 clm70b에서 안 켜짐), dovre B(16판 수비 표시 0)는 받지 않음. tjorn B는 옛 바탕 clk78b 인형 W→L + 바탕이 v116→v118로 바뀌는 중이라 돌리지 않음. aland·senja·lofoten·gotland·heimaey B는 v70 이후 상위 팀 판이 없고 옛 인형을 바탕이 이겨 돌리지 않음.
+- 수비가 켜졌을 때 센 것(합친 바탕 H, 받은·안 받은 칸 합): 곁에서 죽은 적 일꾼은 clm70b samso B 6명 + 옛 판들뿐, 적 해로운 짓기는 칸마다 엇갈림(dovre A SPIKER 139 → 102, 잃은 하베스터 31 → 12; samso B CUTT 48 → 74). "막은 짓기"는 로컬에서 일관되게 서지 않는다.
 
 ## 1. samso A에서 무엇이 졌나 — "줄을 막음"은 원인이 아니었다
 
@@ -25,7 +31,7 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 | `bots/v15/zguard.py` | `_safe`, `_line_keep`, `_outlet_cut`; `act`의 `free()`에 줄 칸 거절, 가시 조건(`hurt`); `place`의 `near` 조건; `_ctx`에 `zg_still`; 표시 `DL guard.zone line` |
 | `bots/v15/builder.py` | `zg_still` 상태 한 줄 |
 | `bots/v15/params.py` | `guard.zone` 설명에 아홉째 값, `DL_COLOURS` (`guard.zone`, `line`) |
-| `bots/v15/mapcfg.py` | @@MAPCFG_ROWS@@ |
+| `bots/v15/mapcfg.py` | 끝에 v117: `MAPCFG["dovre@2,2"]` = `guard.zone` (100, 6, 30, 4, 2, 3, 2, 0, 1) + `track.share` (100, 3) 한 줄 |
 
 `safe` 1일 때:
 
@@ -63,7 +69,7 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 | | CUTT | 2 | 2 → 2 | 0 / 0 | 2 | 2/0/0/0/0 | 2 | 12→2 | 2→0 | 2:WW* 3:WW* |
 | | tfn_samso_A 인형 | 6 | 6 → 6 | 0 / 0 | 0 | — | | 6→6 | 0→0 | 1–6 WW |
 
-(빈 씨앗: 다른 세션이 같은 스크래치 경로의 `fcode run`을 함께 끊어 결과 없이 죽은 판 — Hv 거울 3, B0n 인형 3, Hs CUTT 1. @@RERUN_SAMSO@@)
+(빈 씨앗: 다른 세션이 같은 스크래치 경로의 `fcode run`을 함께 끊어 결과 없이 죽은 판 — Hv 거울 3, B0n 인형 3, Hs CUTT 1. 다시 돌린 판(같은 폴더 복사본 Hv2·Hx2·Hs2·B0n2): Hv 거울 3 W → L(r601), B0n 인형 3 L, Hx 인형 3 L, Hs CUTT 1 W — 위 결론 그대로)
 
 - **samso A RUSHT·거울은 W로 돌아왔다**(Hx·Hs 6/6 = 바탕, v110 수비 Hv는 같은 판 5/5를 잃음 — 지시 1의 시험). 줄 칸 거절은 이 판들에서 0번이고 RUSHT의 지뢰 넷은 걷는 침입자의 다음 걸음이다. CUTT의 수비 가시(공격 중인 줄 끊기꾼 곁)는 세 판 모두 적 일꾼을 죽이고 적의 해로운 짓기를 18 → 3으로 줄인다 — `safe`가 남긴 가시가 하는 일이 이것이다.
 
@@ -93,9 +99,9 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 
 **칸 고르기**(`ops/scoreboard_rows.jsonl`, 스크래치 `cells.py`): 상위 팀(Clankers, Merch Trader, Fable Maximus, Pantheon, TF) 상대 v70 이상 서버 결과가 있는 걷는 칸 중 진 칸 — tjorn A(Clankers 0/5, TF 0/4), tjorn B(Clankers 0/10, TF 0/4), dovre A(Clankers 0/5), dovre B(Clankers 1/10), fano B(Clankers 0/10, TF 0/6), samso B(Clankers 0/7). 지시의 aland·senja·lofoten·gotland·heimaey B는 마지막 상위 팀 패가 v67–v69이고 v70 이후 상위 팀 판이 없어 지금 지는지 모른다. 그 칸들의 옛 인형(gauntlet·v78·v94·v95·v97)은 바탕이 거의 다 이긴다(씨앗 1 스캔: aland A 8개 중 8승, aland B 5개 중 4승) — 이득을 보일 인형이 없고 기계가 붐벼(동시 2판) 이번에는 돌리지 않았다(6절). 뺀 칸: heimaey A(고리 대각 버그에 기대는 승), 봉인 지도(inari·oresund·varanger), sognefjord, fano A(서버 v84에 v110이 이미 켜짐), samso A(지시), hallands B(v81 채점 전), hallands A(v82에 v111이 막 올라감 — 한 칸에 채점 전 겹치지 않음).
 
-**바탕이 바뀜**: 이 짓기 중에 브랜치에 v112(tjorn A·dovre B에 `track.share` (50, 3, "still") + `land.intercept`, 서버 v85), v115(lofoten A·aland 순서, v86), v116(tjorn B `defense.far_walk`, v87)가 들어왔다. 그래서 최종 시험은 합친 코드(N87 = 서버 v87의 코드)와 그 위의 팔 H로 다시 했다. v112 칸(tjorn A·dovre B)은 그 자리의 `track.share` (50, 3, "still")를 그대로 두고 `guard.zone`만 더했다(`NOTRK117`); 나머지 칸은 fano A처럼 `track.share` (100, 3)를 함께 켰다. tjorn B는 옛 바탕에서 clk78b 인형 씨앗 1을 W r954 → L(최종 규칙에서도 L)로 잃었고 v116이 막 바뀐 칸이라 합친 바탕에서는 돌리지 않았다(그 W는 바탕이 Ti 1,550 대 11,160으로 지다가 r898 보초 하나로 r954에 코어를 깬 판 — 팔에서는 수비 지뢰 넷(r666–r822, 곁에서 적 일꾼 4명 죽음) 뒤 그 보초가 서지 않았다 — 지뢰 값 때문인지 나비 효과인지는 미확인; 서버 판 6ffd100a g3은 L이므로 바탕이 서버를 재현하지 못한 인형이지만, 규칙대로 새 패로 센다).
+**바탕이 바뀜**: 이 짓기 중에 브랜치에 v112(tjorn A·dovre B에 `track.share` (50, 3, "still") + `land.intercept`, 서버 v85), v115(lofoten A·aland 순서, v86), v116(tjorn B `defense.far_walk`, v87)가 들어왔고, 끝무렵 v118(tjorn B `defense.stale`, v88)이 들어왔다(최종 확인은 v118까지 합친 폴더로 함, 4절 dovre A). 그래서 최종 시험은 합친 코드(N87 = 서버 v87의 코드)와 그 위의 팔 H로 다시 했다. v112 칸(tjorn A·dovre B)은 그 자리의 `track.share` (50, 3, "still")를 그대로 두고 `guard.zone`만 더했다(`NOTRK117`); 나머지 칸은 fano A처럼 `track.share` (100, 3)를 함께 켰다. tjorn B는 옛 바탕에서 clk78b 인형 씨앗 1을 W r954 → L(최종 규칙에서도 L)로 잃었고 v116이 막 바뀐 칸이라 합친 바탕에서는 돌리지 않았다(그 W는 바탕이 Ti 1,550 대 11,160으로 지다가 r898 보초 하나로 r954에 코어를 깬 판 — 팔에서는 수비 지뢰 넷(r666–r822, 곁에서 적 일꾼 4명 죽음) 뒤 그 보초가 서지 않았다 — 지뢰 값 때문인지 나비 효과인지는 미확인; 서버 판 6ffd100a g3은 L이므로 바탕이 서버를 재현하지 못한 인형이지만, 규칙대로 새 패로 센다).
 
-**인형**: 새 Clankers 인형 9개를 서버 패 리플레이로 지었다(`mkpup117.py`, `mkpup_new.script`): dovre A clk78·clk78b, dovre B clk79·clk80, tjorn B clk79·clk80, samso B clk78·clk78b·clk79. 충실도(바탕 v75 폴더 = 서버 v84가 그 인형에게 지나, 씨앗 1–2): tjorn B clk78·clk80 2/2 패, samso B clm70b 2/2 패, clk78·clk79 1/2 패(씨앗마다 다름). 나머지(dovre 넷 전부, tjorn A·fano B 전부, samso B clk78b·clk68)는 바탕이 이긴다 → 그 줄은 "해 없음, 이득 미증명"만 말한다. 인형은 반응하지 않아 우리 습격이 그 코어를 깨는 일이 잦다(서버의 Clankers는 막는다).
+**인형**: 새 Clankers 인형 9개를 서버 패 리플레이로 지었다(`mkpup117.py`, `mkpup_new.script`): dovre A clk78·clk78b, dovre B clk79·clk80, tjorn B clk79·clk80, samso B clk78·clk78b·clk79. 충실도(바탕 v75 폴더 = 서버 v84가 그 인형에게 지나, 씨앗 1–2): tjorn B clk78·clk80 2/2 패, samso B clm70b 2/2 패, clk78·clk79 1/2 패(씨앗마다 다름), dovre A clk78b 1/2 패(씨앗 2), 합친 바탕에서 dovre B clk79 씨앗 1 패. 나머지(dovre A clk78, dovre B clk80, tjorn A·fano B 전부, samso B clk78b·clk68)는 바탕이 이긴다 → 그 줄은 "해 없음, 이득 미증명"만 말한다. 인형은 반응하지 않아 우리 습격이 그 코어를 깨는 일이 잦다(서버의 Clankers는 막는다).
 
 **판정 규칙**: 칸마다 인형(씨앗 1–2, clm70b samso B는 1–6)·RUSHT·CUTT·거울(= 바탕 N87)·SPIKER 씨앗 1–6을 짝지어 돌리고, 새 패(바탕 W → 팔 L)가 없을 때만 씨앗 7–12를 더 본다. 받아들이는 칸은 1–12 전부에서 새 패 0, 예외·시간 초과 0. "켜짐"은 `DL guard.zone spike / mine / go / hold` 표시가 한 번이라도 나온 판. 세는 것(`run117.py`): 수비 가시·지뢰 곁(체비셰프 1)에서 20라운드 안에 죽은 적 일꾼(`zg_kills`), 우리 하베스터·줄 곁에 선 적의 해로운 건물(`e_harm`, 막은 짓기의 대리량) 바탕 → 팔, 잃은 하베스터 바탕 → 팔.
 
@@ -108,13 +114,70 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 - **samso B, `guard.zone`만(Hn) — 받지 않음(효과 없음).** `track.share` 없이는 clm70b 인형에서 수비가 한 번도 켜지지 않는다(씨앗 1–5, 표시 0, 판이 바탕과 같음: 5/5 L). clm70b의 이득은 코어가 본 침입자를 빌더 판에 올리는 `track.share`가 있어야 서는 것이었다 — 수비수의 시야 밖 침입자. 나머지 Hn 판은 돌리지 않았다.
 - **수비가 아무것도 안 해도 판이 바뀌는 길**(미확인 — 둘 중 어느 것인지 가르는 팔(`track.share`만)은 돌리지 않음): (1) `track.share`의 코어 쓰기 — 코어는 공유할 침입자가 있으면 자기 위협 칸(`S_ENEMY`)에 kind 2로 쓰고, 포탑 위협(kind 1)이 있는 라운드에도 홀수 라운드에는 침입자를 쓴다(`foetrack.core_word`: `if tv and tk == 1 and r % 2 == 0`일 때만 포탑을 둠); 빌더는 kind 1일 때만 적 포탑을 기억에 올린다(`builder.py` 363행). (2) `zguard._ctx`가 매 차례 침입자 판(`foetrack.note`)을 갱신하고 그만큼 CPU를 쓴다 — `do_task`는 `cpu.soft_us`를 넘으면 계획을 미룬다. 같은 판을 같은 폴더 복사본으로 다시 돌리면 같은 결과다(H2 L r975 / L r1000, N87b W r492 ×2) — 잡음이 아니다.
 
-@@ROLLOUT@@
+- **dovre A — 받음.** RUSHT·CUTT·거울·SPIKER 씨앗 1–12와 clk78·clk78b 인형 씨앗 1–2, **52쌍 새 패 0, L→W 0**. 수비는 14판에서 켜졌고 모두 지뢰(곁에서 죽은 적 0). SPIKER 12판에서 적 해로운 짓기 139 → 102, 잃은 하베스터 31 → 12(승패는 그대로 W). CUTT 12판에서는 줄 칸 거절이 판마다 1번 있었고 짓기는 0 — 거절한 칸에 짓지 않은 것 말고는 바탕과 같은 판. 인형 clk78 씨앗 1 쌍의 수비 쪽 판에 시간 초과 1턴이 있었는데(기계에 다른 세션의 판 2개가 함께 돌던 때), 같은 폴더 복사본으로 다시 돌리니 TLE 0, 같은 결과(W r259 대 바탕 W r545)였다. 충실도: clk78b 씨앗 2만 바탕이 지고(L), 그 판에서 수비는 켜지지 않았다 → **이득 미증명, 해 없음**.
+- 최종 폴더(이 커밋의 `bots/v15`, `mkup` v75 hash 7e24c65102e244e3 — origin v118까지 합친 코드)로 확인: dovre A SPIKER·RUSHT·clk78 인형 씨앗 1이 팔 H와 라운드·Ti까지 같고(r638 2,770/1,720, r1000 6,600/3,190, r259 2,050/1,760), dovre A 줄을 끈 같은 폴더(N88)와 fano A RUSHT·tjorn B RUSHT·samso A CUTT 씨앗 1이 같다(예외·시간 초과 0, `res/resF.jsonl`).
+
+**표 — dovre A(받음)**, H 대 N87:
+
+| 칸 | 상대 | 씨앗 | 판 | 전 W → 후 W | L→W / W→L | 켜진 판 | 가시/지뢰/go/hold/줄 거절 | 곁에서 죽은 적 | 적 해로운 짓기 전→후 | 잃은 하베스터 전→후 | 예외·TLE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dovre A | clk78_dovre_A | 인형 | 2 | 2 → 2 | 0 / 0 | 2 | 0/2/0/0/0 | 0 | 4→4 | 2→2 | 1 |
+| dovre A | clk78b_dovre_A | 인형 | 2 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 26→26 | 4→4 | 0 |
+| dovre A | rusht | 1–6 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 126→126 | 24→24 | 0 |
+| dovre A | rusht | 7–12 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 126→126 | 24→24 | 0 |
+| dovre A | cutt | 1–6 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/6 | 0 | 42→42 | 6→6 | 0 |
+| dovre A | cutt | 7–12 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/6 | 0 | 42→42 | 6→6 | 0 |
+| dovre A | mirror | 1–6 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 90→90 | 12→12 | 0 |
+| dovre A | mirror | 7–12 | 6 | 6 → 6 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 90→90 | 12→12 | 0 |
+| dovre A | spiker | 1–6 | 6 | 6 → 6 | 0 / 0 | 6 | 0/6/0/0/0 | 0 | 72→50 | 15→6 | 0 |
+| dovre A | spiker | 7–12 | 6 | 6 → 6 | 0 / 0 | 6 | 0/6/0/0/0 | 0 | 67→52 | 16→6 | 0 |
+
+**표 — 받지 않은 칸**, H 대 N87(씨앗이 덜 찬 줄은 판정 뒤 멈춘 것):
+
+| 칸 | 상대 | 씨앗 | 판 | 전 W → 후 W | L→W / W→L | 켜진 판 | 가시/지뢰/go/hold/줄 거절 | 곁에서 죽은 적 | 적 해로운 짓기 전→후 | 잃은 하베스터 전→후 | 예외·TLE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dovre B | clk79_dovre_B | 인형 | 1 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 15→15 | 1→1 | 0 |
+| dovre B | clk80_dovre_B | 인형 | 1 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 14→14 | 2→2 | 0 |
+| dovre B | rusht | 1–6 | 4 | 4 → 4 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 72→72 | 12→12 | 0 |
+| dovre B | cutt | 1–6 | 4 | 4 → 4 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 52→52 | 20→20 | 0 |
+| dovre B | mirror | 1–6 | 3 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 57→57 | 12→12 | 0 |
+| dovre B | spiker | 1–6 | 3 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 66→66 | 4→4 | 0 |
+| fano B | clk69_fano_B | 인형 | 1 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 8→8 | 4→4 | 0 |
+| fano B | tfn_fano_B | 인형 | 1 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 5→5 | 0→0 | 0 |
+| fano B | rusht | 1–6 | 4 | 4 → 4 | 0 / 0 | 4 | 0/4/0/0/0 | 0 | 20→8 | 12→8 | 0 |
+| fano B | cutt | 1–6 | 3 | 2 → 1 | 0 / **1** | 3 | 0/5/0/0/3 | 0 | 32→35 | 11→6 | 0 |
+| fano B | mirror | 1–6 | 3 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 30→32 | 11→9 | 0 |
+| fano B | spiker | 1–6 | 3 | 0 → 0 | 0 / 0 | 3 | 0/3/0/0/0 | 0 | 53→42 | 12→10 | 0 |
+| samso B | clk78_samso_B | 인형 | 2 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/2 | 0 | 21→21 | 5→5 | 0 |
+| samso B | clk78b_samso_B | 인형 | 2 | 2 → 2 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 32→32 | 6→6 | 0 |
+| samso B | clk79_samso_B | 인형 | 2 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 29→29 | 10→10 | 0 |
+| samso B | clm70b_samso_B | 인형 | 6 | 0 → 6 | 6 / 0 | 6 | 0/6/16/4/0 | 6 | 96→46 | 24→10 | 0 |
+| samso B | rusht | 1–6 | 6 | 4 → 4 | 0 / 0 | 1 | 0/1/0/0/0 | 0 | 58→48 | 16→14 | 0 |
+| samso B | rusht | 7–12 | 6 | 4 → 2 | 0 / **2** | 2 | 0/2/0/0/0 | 0 | 72→82 | 28→24 | 0 |
+| samso B | cutt | 1–6 | 6 | 6 → 6 | 0 / 0 | 6 | 0/6/0/0/0 | 0 | 24→38 | 6→6 | 0 |
+| samso B | cutt | 7–12 | 6 | 6 → 6 | 0 / 0 | 6 | 0/6/0/0/0 | 0 | 24→36 | 6→6 | 0 |
+| samso B | mirror | 1–6 | 6 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 81→81 | 24→24 | 0 |
+| samso B | mirror | 7–12 | 6 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 79→79 | 24→24 | 0 |
+| samso B | spiker | 1–6 | 6 | 6 → 6 | 0 / 0 | 6 | 6/6/0/0/0 | 0 | 12→12 | 0→0 | 0 |
+| samso B | spiker | 7–12 | 6 | 6 → 6 | 0 / 0 | 6 | 6/6/0/0/0 | 0 | 12→12 | 0→0 | 0 |
+| tjorn A | clk78_tjorn_A | 인형 | 1 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 2→2 | 0→0 | 0 |
+| tjorn A | tf78_tjorn_A | 인형 | 1 | 1 → 1 | 0 / 0 | 1 | 0/1/0/0/0 | 0 | 4→4 | 0→0 | 0 |
+| tjorn A | rusht | 1–6 | 1 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 7→7 | 1→1 | 0 |
+| tjorn A | cutt | 1–6 | 1 | 1 → 0 | 0 / **1** | 1 | 0/1/5/3/0 | 0 | 10→7 | 4→2 | 0 |
+| tjorn A | mirror | 1–6 | 1 | 1 → 1 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 5→5 | 0→0 | 0 |
+| tjorn A | spiker | 1–6 | 1 | 0 → 0 | 0 / 0 | 0 | 0/0/0/0/0 | 0 | 14→14 | 4→4 | 0 |
+
 
 ## 5. K5
 
 서버에서 수비가 켜질 조건은 로컬 인형보다 훨씬 자주 선다(`intr117.py`, 그 칸의 v70 이상 상위 팀 패 리플레이, 실제 위치로 `_ctx`의 침입자 조건): 침입자가 하나 이상인 라운드 — samso B 3판 2,414/3,000, tjorn A 8판 5,803/6,611, dovre A 3판 1,653/3,000, dovre B 9판 4,271/9,000, fano B 16판 11,018/11,817. 로컬 인형 판에서 수비가 켜진 판은 그보다 드물다(4절 표의 "켜진 판") — 서버 결과가 로컬보다 수비의 손익을 더 크게 드러낼 것이다(양쪽 모두).
 
-@@K5@@
+| 칸 | 서버 지금(v70 이상, 상위 팀) | 뒤집힐 확률 p(다음 6판에 새 1승 이상) | 근거 |
+|---|---|---|---|
+| dovre A 대 Clankers | 0/5(Ti 경주 패, 우리 줄을 적이 끊음 — 해로운 짓기 3판 평균 23) | **0.05** | 로컬 52쌍 해 없음·L→W 0; 바탕이 지는 인형에게 수비가 켜진 판 0. 서버에서는 침입자가 있는 라운드가 55%(1,653/3,000)라 로컬보다 자주 켜진다 — 걷는 침입자 지뢰가 SPIKER 상대처럼 하베스터 손실을 줄이면 Ti 경주 차이가 줄 수 있으나, 패 차이(Ti 수천)를 넘기기엔 작다(추론) |
+| dovre A, 지금 이기는 판(TF 5/5)에서 새 패 | — | 0.05 | track.share가 수비 없이 판을 바꾸는 길(4절)이 samso B에서 새 씨앗 2판을 잃게 했다; dovre A는 12씨앗 0 |
+
+채점: 서버 6판 뒤 `ops/scoreboard.py`의 dovre A 칸, 그 판의 `DL guard.zone` 표시 수(0이면 "조건 밖"), 켜진 판의 `zg_kills`·`harv_lost`.
 
 ## 6. 남은 위험
 
@@ -125,19 +188,26 @@ v110 문서와 이번 지시는 samso A의 RUSHT·거울 씨앗 1 W→L을 "수�
 - **TF는 숨은 지뢰를 알아챈다**(v108 서버 판: 곁 109걸음 중 밟음 0). 걷는 TF 침입자에게 `safe`가 주는 답은 지뢰뿐이라 TF 상대로는 수비의 짓기가 거의 일을 못 할 것이다(추론).
 - **인형은 반응하지 않는다.** 진짜 Clankers는 우리 수비수를 보고 다른 칸에 설 수 있다.
 - **돌리지 않은 칸**: aland A·B, senja A·B, lofoten A·B, gotland A·B, heimaey B(4절 칸 고르기). 거기 켜려면 같은 시험(인형 충실도 확인, RUSHT·CUTT·거울·SPIKER 씨앗 1–6, 7–12)을 먼저 돌려야 한다.
+- **dovre A의 `track.share` (100, 3)**: samso B에서는 같은 값이 수비 행동 없이 새 씨앗 RUSHT 2판을 잃게 했다(4절). dovre A는 12씨앗 0이지만 서버 상대는 다르다.
 - fano A(서버 v84)는 `safe` 없이 v110 그대로다(같은 판 확인 2절). fano A에 `safe`를 켤지는 따로 재야 한다(v110의 fano A 수비 가시도 걷는 침입자 곁일 수 있음 — 미확인).
 
 
 ## 7. 명령 (레포 뿌리, S = 스크래치 `v117`, E = experiments/2026-12-01-v117-zone-guard-rollout)
 
 ```
-python3 -I experiments/2026-11-29-v37/mkup.py $S/up --src <v110 code>     # base folder v75 (hash c27c4e7dcc3b8b59)
+python3 -I experiments/2026-11-29-v37/mkup.py $S/up5 --src bots/v15                 # merged code (N87 = up5/v75)
 python3 -I bots/arch/mk.py $S/arch
-python3 -I experiments/2026-11-29-v37/mkup.py $S/up2 --src bots/v15       # v117 code (v75 hash 1f23f4b6f2608bc6)
-SAFE117=1 python3 -I $E/mk117.py $S/up2/v75 $S/up G3 tjorn:A,...           # arm: guard.zone (..., 0, 1) + track.share
-X117="samso@3,5|land.intercept|False" python3 -I $E/mk117.py $S/up/v75 $S/up B0 -   # samso A base without v108
-python3 -I $E/jobs117.py pups|arch G3 v75 SEED... > $S/jobs.txt
-python3 -I $E/run117.py $S $S/jobs.txt $S/res.jsonl --par 2                 # KEEP=1 keeps the replays
-python3 -I $E/summ117.py G3 v75 $S/res*.jsonl [--md] [--seeds 1-6]
+python3 -I $E/mk117.py $S/up5/v75 $S/up N87 -                                         # base
+SAFE117=1 NOTRK117=tjorn:A,dovre:B python3 -I $E/mk117.py $S/up5/v75 $S/up H tjorn:A,dovre:B,samso:B,fano:B,dovre:A
+SAFE117=1 X117="samso@3,5|land.intercept|False" python3 -I $E/mk117.py $S/up5/v75 $S/up Hx samso:A   # (Hv: no SAFE117; B0n: "-")
+python3 -I $E/mkpup117.py $FLORENT_REPLAYS                                            # the 9 new Clankers puppets
+python3 -I $E/jobs117.py arch H N87 1 2 3 4 5 6 --cells samso:B,... > $S/jobs.txt
+MIRROR=N87 python3 -I $E/run117.py $S $S/jobs.txt $S/res7.jsonl --par 2              # KEEP=regex keeps replays
+python3 -I $E/cells117.py H N87 $E/res/res7.jsonl $E/res/resU.jsonl                  # per-cell verdict
+python3 -I $E/table117.py H N87 $E/res/res7.jsonl $E/res/resU.jsonl                  # section-4 tables
+python3 -I $E/summ117.py Hx B0n $E/res/res7.jsonl --md                               # samso A
 python3 -I $E/onbase117.py ARM.replay26 BASE.replay26 A ; python3 -I $E/board117.py REPLAY A 45 60 --box 0,0,16,16 --dl
+python3 -I $E/still117.py REPLAY:SEAT ... ; python3 -I $E/intr117.py REPLAY:SEAT ... ; python3 -I $E/harm117.py REPLAY:SEAT ...
+.venv/bin/python -I $E/t_line117.py bots/v15                                          # line helpers unit check
 ```
+결과 파일 `experiments/2026-12-01-v117-zone-guard-rollout/res/`: res0–res4(옛 바탕 samso A 팔), res5(옛 바탕 G4·G5 넓히기, 멈춤), res7(합친 바탕 H·Hv·Hx·Hs, 다시 돌린 판 H2·N87b·Hv2·Hx2·Hs2·B0n2), resU(samso B·fano B·dovre A의 옛 바탕 v75 판을 N87로 씀 — 그 칸들에서 두 바탕은 표본 판마다 같았음, 스크래치 `same.py`: 같음 14, 다름 0), resF(최종 폴더 확인), resK(진단 판). 다른 세션이 같은 스크래치 경로의 `fcode run`을 끊어 결과 없이 죽은 판 4개는 복사본 이름으로 다시 돌렸다.

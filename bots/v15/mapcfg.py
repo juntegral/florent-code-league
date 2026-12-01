@@ -443,3 +443,16 @@ MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lo
                                                                "race.sched_hold": 100})
 MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
 MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
+
+# v117 (docs/build-v117-zone-guard-rollout-2026-12-01.md, experiments/2026-12-01-v117-zone-guard-rollout/): the line-safe
+# distance-edge guard (guard.zone ninth element safe = 1) + track.share (100, 3), dovre seat A only (core (2,2)).
+# safe: no guard spike / mine on my planned / lost / tip line tiles, my core's 8 entrance tiles or a harvester's last
+# outlet; a guard spike only beside an intruder that stood still beside a damaged building of mine (attacking it); a
+# spare builder walks / holds only while its intruder is within Manhattan 2 of a threatened tile. Local us-W/L on the
+# merged base (server v87 code): RUSHT / CUTT / mirror / SPIKER seeds 1-12 and the clk78 / clk78b dovre A puppets s1-2,
+# 52 pairs, 0 W->L, 0 L->W; the guard acted in 14 (mines only; v SPIKER our harvesters lost 31 -> 12). Gain unproven:
+# no puppet the base loses to triggers it. Not taken: tjorn A (CUTT s1 W->L), fano B (CUTT s2 W->L), samso B (RUSHT
+# s10 / s11 W->L with no guard action; guard alone never fires there), dovre B (never fires).
+# Marks: DL guard.zone spike / mine / go / hold / line.
+MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+                                                         "track.share": (100, 3)})
