@@ -21,7 +21,7 @@ import sys
 CORE = {"andoya": ((2, 5), (20, 5)), "fano": ((3, 3), (11, 11)), "gotland": ((2, 2), (32, 32)),
         "hallands": ((1, 1), (28, 28)), "heimaey": ((3, 5), (21, 13)), "samso": ((3, 5), (21, 19)),
         "sognefjord": ((2, 11), (32, 11)), "tjorn": ((3, 13), (17, 13))}   # from v104 mk104.py (mapid_build.board)
-VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2)}
+VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2), "Z8": (100, 6, 30, 4, 2, 3, 2, 0)}
 
 
 def text(name, cells=None):
@@ -42,7 +42,7 @@ def main():
         shutil.rmtree(d, ignore_errors=True)
         shutil.copytree(base, d)
         if os.environ.get("ZG_SRC"):
-            for f in ("zguard.py", "builder.py"):
+            for f in ("zguard.py", "builder.py", "params.py", "deny.py"):
                 shutil.copy(os.path.join(os.environ["ZG_SRC"], f), os.path.join(d, f))
         open(os.path.join(d, "mapcfg.py"), "a").write(text(a))
         print(a, d)

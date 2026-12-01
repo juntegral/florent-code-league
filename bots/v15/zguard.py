@@ -37,8 +37,9 @@ mines.react), and obey world_econ.hold (kind "zguard"); at most `cap` spikes + m
 turret threat is seen, place does nothing (the rush answer and the economy keep the builders: fano A v RUSHT seed 1 went
 W -> L with it). Nothing changes while no intruder is seen. Marks: DL guard.zone spike / mine / go / hold
 (go and hold once per intruder tile change, with the score).
-Setting: guard.zone = (r2, h, keep, cap, n[, z[, m]]) or False (z default 3; m default 1: a critical tile must touch at least
-m of those buildings of mine; m 2 keeps only the spike stands one healer cannot outlast, docs/nypc-2nd-analysis-2026-12-01.md)."""
+Setting: guard.zone = (r2, h, keep, cap, n[, z[, m[, busy_walk]]]) or False (z default 3; m default 1: a critical tile must touch at least
+m of those buildings of mine; m 2 keeps only the spike stands one healer cannot outlast, docs/nypc-2nd-analysis-2026-12-01.md;
+the eighth element 0 = a builder with a task of its own never walks for the guard, only acts)."""
 from fcode import EntityType, Position
 
 import world_econ
@@ -130,7 +131,8 @@ def _ctx(b, ct, r):
     dE = {}
     own = {}                        # threatened tile -> its nearest intruder (ties: the lower tile)
     for t in crit:
-        d, f = min((_man(f, t), f[1], f[0]) for f in foes)[0], min(foes, key=lambda f: (_man(f, t), f[1], f[0]))
+        d, fy, fx = min((_man(f, t), f[1], f[0]) for f in foes)
+        f = (fx, fy)
         if d <= h:
             dE[t] = d
             own[t] = f
@@ -297,7 +299,7 @@ def place(b, ct, r):
     urgent = urgent & {f0}
     near = near & {f0}
     busy = b.task is not None
-    if busy and not near:
+    if busy and (not near or (len(b.zg_cfg) > 7 and not b.zg_cfg[7])):
         return False
     try:
         if world_econ.b_threat_cls(b, ct, r) >= 2:
