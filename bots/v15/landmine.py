@@ -119,6 +119,12 @@ def _post(b, ct, r):
                 b.lm_post_on = True
                 dl(b.cfg, ct, "land.mines", "post", "seal=%d,%d" % (x, y), None, b)
                 break
+            if not wps and _enemy_bot_on(b, ct, Position(x, y)):
+                b.lm_post_on = True     # v100b: no walk - a thrown builder already on a watched tile
+                dl(b.cfg, ct, "land.mines", "post", "bot=%d,%d" % (x, y), None, b)
+                break
+        if not wps and not getattr(b, "lm_post_on", False):
+            return None             # v100b: no walk: until the trigger the seat's list goes on exactly as before
         if not getattr(b, "lm_post_on", False):
             pos = ct.get_position()
             k = getattr(b, "lm_post_k", 0)
@@ -136,6 +142,8 @@ def _post(b, ct, r):
             continue
         P = Position(x, y)
         pos = ct.get_position()
+        if len(land) > 1 and _enemy_bot_on(b, ct, P):
+            continue                # v100b: a thrown builder stands on it: the next landing tile (its way out)
         if abs(x - pos.x) + abs(y - pos.y) != 1:
             stands = set()
             for dx, dy in N4:
@@ -157,11 +165,22 @@ def _post(b, ct, r):
             return True
         if r <= r_hold:
             return True             # beside it: wait for the cooldown / the landed bot to step off
-    if r <= r_hold:
+    if r <= r_hold and wps:
         x, y = wps[-1]
         res = b.go(ct, {y * W + x}, ("post", -1))
         return res in ("moved", "wait", "here")
     return None
+
+
+def _enemy_bot_on(b, ct, P):
+    """v100b: True when an enemy builder bot stands on P (in my vision)."""
+    try:
+        if not ct.is_in_vision(P):
+            return False
+        i = ct.get_tile_builder_bot_id(P)
+        return i is not None and ct.get_team(i) != ct.get_team()
+    except Exception:
+        return False
 
 
 def post_first(b, ct, r):
