@@ -45,7 +45,10 @@ def step(b, ct, r):
     if ct.get_global_resources() - ct.get_mine_cost() < ct.get_harvester_cost():
         return False
     pos = ct.get_position()
-    v = min(todo, key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
+    if b.cfg["choke"].get("order"):     # choke.order (v93): the listed order, not the nearest tile
+        v = todo[0]
+    else:
+        v = min(todo, key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
     r0 = b.ch_first.setdefault(v, r)
     P = Position(v % W, v // W)
     if r - r0 > TRY:
