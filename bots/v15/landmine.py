@@ -46,6 +46,13 @@ def _init(b):
             # first still without a building of mine), not the nearest of the first three; tools/minelist.py orders the
             # list by the enemy's first-visit round (deadline)
             b.lm_order = bool(e[2].get("order")) if len(e) > 2 and isinstance(e[2], dict) else False
+            # v102 (docs/build-v102-mine-cuts-2026-12-01.md): seat option "cap": N - a listed tile is laid at most N times a
+            # game (a tile my own lines build over or the enemy's spikes clear is re-laid 5-13 times a game on the server
+            # with 0-1 kills: each lay is 6 Ti x scale and +1 % cost scale while it stands). "capx": tiles exempt from it
+            # (tiles with kill evidence). Default: no cap (other maps unchanged).
+            o2 = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
+            b.lm_cap = int(o2["cap"]) if o2.get("cap") else 0
+            b.lm_capx = set(y * W + x for x, y in o2.get("capx", ()))
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -180,6 +187,12 @@ def step(b, ct, r):
             continue
         if mem.bkind[v] != 0:
             continue                    # a building stands there (mine or enemy): nothing to lay
+        cap = getattr(b, "lm_cap", 0)
+        if cap and v not in b.lm_capx and b.lm_cnt.get(v, 0) >= cap:
+            if v not in b.lm_capped:
+                b.lm_capped.add(v)
+                dl(b.cfg, ct, "land.mines", "cap", "at=%d,%d n=%d" % (v % W, v // W, b.lm_cnt[v]), None, b)
+            continue                    # v102: laid `cap` times already this game
         todo.append(v)
     if not todo:
         return False
@@ -215,6 +228,7 @@ def step(b, ct, r):
         b.did = True
         b.lm_first.pop(v, None)
         b.lm_done = getattr(b, "lm_done", set()) | {v}     # v96 relay
+        b.lm_cnt[v] = b.lm_cnt.get(v, 0) + 1                # v102 cap
         b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
         dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d k=%s ti=%d" % (P.x, P.y, kd or "m", ct.get_global_resources()), None, b)
         return True

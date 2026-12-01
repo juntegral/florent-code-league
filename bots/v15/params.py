@@ -272,6 +272,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "rest"): (229, 120, 77),
     ("land.mines", "trig"): (229, 160, 77),
     ("land.mines", "relay"): (229, 200, 77),
+    ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
     ("land.ring", "spike"): (239, 40, 77),
