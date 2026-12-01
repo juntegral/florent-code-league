@@ -42,10 +42,11 @@ TABLES = [("race_sched_data", "SCHEDS"), ("race_sched_v66", "SCHEDS_V66"), ("rac
           ("race_sched_v74", "SCHEDS_V74"), ("race_sched_v78", "SCHEDS_V78"), ("race_sched_v80", "SCHEDS_V80"),
           ("race_sched_v82", "SCHEDS_V82"), ("race_sched_v83", "SCHEDS_V83"), ("race_sched_v84", "SCHEDS_V84"),
           ("race_sched_v90", "SCHEDS_V90"), ("race_sched_v92", "SCHEDS_V92"), ("race_sched_v93", "SCHEDS_V93"),
-          ("race_sched_v100t", "SCHEDS_V100T")]
+          ("race_sched_v100t", "SCHEDS_V100T"), ("race_sched_v100u", "SCHEDS_V100U")]
 # srcs that do not carry the replay name (docs/build-v100-senja-a-tf-2026-12-01.md v100t: match b2425190, TF = B)
 HAND = {"v100t TF12-01 seatB g3": "b2425190-8b6b-412f-989d-a34c20b4abf0_game_3.replay26",
-        "v100t TF12-01 seatB g4": "b2425190-8b6b-412f-989d-a34c20b4abf0_game_4.replay26"}
+        "v100t TF12-01 seatB g4": "b2425190-8b6b-412f-989d-a34c20b4abf0_game_4.replay26",
+        "v100u TF12-01 seatB varanger": "1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_2.replay26"}
 BIG = 10 ** 9
 AT = (10, 14, 40, 70, 100, 500)      # rounds of the tuple snapshots (play.py AT)
 FLIPX = {"east": "west", "west": "east", "northeast": "northwest", "northwest": "northeast",

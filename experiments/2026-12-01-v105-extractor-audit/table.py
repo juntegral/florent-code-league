@@ -14,7 +14,8 @@ from mapcfg import MAPCFG  # noqa: E402
 # race_sched.py: SCHEDS = dict(data, **v66, **v70, **v78), then update v80, v82, v83, v84, v90, v92, v93, v100t (a
 # later table replaces the whole map)
 MERGE = ["race_sched_data", "race_sched_v66", "race_sched_v70", "race_sched_v78", "race_sched_v80", "race_sched_v82",
-         "race_sched_v83", "race_sched_v84", "race_sched_v90", "race_sched_v92", "race_sched_v93", "race_sched_v100t"]
+         "race_sched_v83", "race_sched_v84", "race_sched_v90", "race_sched_v92", "race_sched_v93", "race_sched_v100t",
+         "race_sched_v100u"]
 SEAT = {"varanger": {(2, 2): "A", (32, 32): "B"}, "inari": {(2, 11): "A", (40, 11): "B"},
         "oresund": {(3, 9): "A", (25, 9): "B"}, "gotland": {(2, 2): "A", (32, 32): "B"},
         "aland": {(3, 3): "A", (27, 27): "B"}, "hallands": {(1, 1): "A", (28, 28): "B"},
