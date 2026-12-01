@@ -2144,3 +2144,11 @@
 - 메인 점검: dovre 네 판·sognefjord A·samso B 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): dovre B 대 Clankers 6판 중 1승 이상 0.55; 대 TF 새 패 0.1(TF는 지뢰를 침, 늦게 오는 TF 일꾼이 칠 수 있음).
 - 교훈: 우리 빌더가 적 습격자를 우리 구석으로 끌고 오는 꼴(다른 지도에도 있을 수 있음, 미확인). 이른 새 일은 라운드와 거리로 문을 걸 것(r10–22 시작이 RUSHT/CUTT 판을 뒤집음).
+
+## 2026-12-01 23:1x UTC — Fable·O(1) 패 해독(docs/fable-o1-losses-2026-12-01.md), 서버 v93 올림
+- v84 뒤 Fable 5–30, O(1) 9–23(53패, 서로 다른 판 약 30). 기제: A 작은 지도 러시(tjorn·fano 19패; v75 뒤 tjorn A 0–37, tjorn B 1–51, fano A 4–37, fano B 0–48), B 가시 습격으로 경제 멈춤(20패; hallands B는 가시 전 r36에 이미 뒤짐, 0–32), C sognefjord Fable 착지(착지 칸이 판마다 달라 v91 지뢰로 못 막음, Fable·O(1)은 곁 지뢰를 침), D dovre A Fable 보초 r223, E varanger 동전.
+- 발견: 서버 tjorn A에서 우리 첫 일꾼 둘이 v66–v90 48판 모두 r40까지 0걸음, r71–74에 움직임(v61–v63은 움직였고 TF 5승). 로컬에서는 같은 폴더가 움직임; 시간 초과 아님(서버 판 tle 0, 최대 1.8 ms). 용의자: v84 `race.tree`(branches "by" r50/r70). tjorn A는 잃을 것이 없어 v93에서 끔 — 서버에서 r40 전에 움직이는지로 판정(`experiments/2026-12-01-fable-o1-losses/frozen.py`).
+- v123 tjorn B: 서버 Fable 3판 모두 r0 일꾼이 r4에 (13,15)로 던져져 혼자 가시·장벽·보초를 다 지음(우리 Ti 0, 코어 r132). 일꾼 0이 r4에 (14,15)에서 (13,15)에 지뢰, 아무도 안 내리면 r9에 철거, 하베스터 3라운드 늦음. 서버 재현 Fable 인형 0/12→12/12, 84짝 L→W 39 W→L 0. 판정: Fable에 맞춘 카운터지만 tjorn B는 모든 상위 팀에 1–51이라 잃을 것이 없음 → 지금 올림.
+- 메인 점검: tjorn A RUSHT 바탕·새 판 모두 패(r905→r526, 둘 다 모은 Ti 0), CUTT 같은 판 승, tjorn B RUSHT·CUTT 승, 예외 0, lint 0.
+- 예측(K5): tjorn B 대 Fable 6판 중 1승 이상 0.5; tjorn A 서버에서 첫 일꾼이 r40 전에 움직임 0.6.
+- 다음 후보: dovre A 대 Fable 늦은 요격, hallands B에 Fable A 순서 복사, varanger Fable v90 순서.

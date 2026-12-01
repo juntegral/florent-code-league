@@ -531,6 +531,14 @@ MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (7
 # minutes of our first win; this one hinges on TF landing on (9,10) at r8). Un-comment in the final upload.
 # MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
 
+# v123 (docs/build-v123-tjorn-b-landing-mine-2026-12-01.md, experiments/2026-12-01-v123-tjorn-fable/): tjorn seat B
+# (core (17,13)) - race.alt "v123": the v70 hand order with one mine on (13,15) laid by builder 0 at r4. Fable Maximus'
+# r0 builder is thrown onto (13,15) at r4 in all 3 server games since v87 and alone does all its damage (spikes (15,14)
+# r9 on my line, (16,16) r13, (14,16) r16; barriers round my core r37-77; sentinels r84-108; my Ti collected 0, core dead
+# r132, 3 of 3). Builder 0 destroys the mine at r9 if no throw came (the tile is on my line). Marks: "race tjorn core r0
+# src=v123 ...", "race-alt v123 tjorn core r0"; a kill = a Fable builder dying on (13,15) at r4 (mine event).
+MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"race.alt": "v123"})
+
 # v124 arm DA1 (docs/build-v124-clankers-crossing-mines-2026-12-01.md, experiments/2026-12-01-v124-clankers-crossing/):
 # dovre seat A only (core (2,2)) - the v120 pattern on the other seat. Server v70-v88 vs Clankers 1-16: its r0 / r3
 # builder crosses the column-17 corridor (17,5..8) at r45-50, then (14,5) r51-55 and (13,5) r52-56 (13 of 17 games),

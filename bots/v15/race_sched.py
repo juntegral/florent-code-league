@@ -68,6 +68,10 @@ ALT_SETS = {"v113": SCHEDS_V113}
 # landing tile laid by builder 0 in its idle steps (race_sched_v122)
 from race_sched_v122 import SCHEDS_V122  # noqa: E402
 ALT_SETS["v122"] = SCHEDS_V122
+# v123 (docs/build-v123-tjorn-b-landing-mine-2026-12-01.md): tjorn seat B - the v70 hand order with a mine on Fable
+# Maximus' r4 landing tile (13,15) laid by builder 0 at r4 (race_sched_v123)
+from race_sched_v123 import SCHEDS_V123  # noqa: E402
+ALT_SETS["v123"] = SCHEDS_V123
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md): TF's own-seat economy openings, merged per seat (a seat not listed
 # keeps the map's SCHEDS entry; a map without one gets only the listed seats, never its race_open_data.OPENS opening).
 for _m, _seats in SCHEDS_V115.items():
