@@ -1836,3 +1836,7 @@
 - 무엇: `lam.size`(R*를 보인 위협이 부술 수 있는 만큼, 켜고 끄는 문턱 다름)를 MAPCFG tjorn에만 켬. `lam.hold_all`(위협 중 대응 아닌 지출 모두 R* 지키기)은 지어 두고 끔.
 - 근거: 쓰는 곳 18곳 중 R*를 지키던 곳은 2곳뿐(표: docs/build-v85-rstar-2026-12-01.md). 짝 시드 6개: tjorn A 대 CUTT — 바탕 6/6·끝 Ti 4,170, hold+size 0/6, size만 6/6·7,193. hold는 CUTT 줄을 끊던 습격 가시를 막아서 짐. size는 거울 B 자리 hallands 6/6→0/6, andoya 2/6→0/6이라 tjorn만. 메인 점검 tjorn·hallands 두 자리 CUTT: 예외 0, tjorn B 결과 v64와 같음.
 - 배운 것: "R*가 샌다"는 공부 1위는 맞았지만 막으면 공격이 죽는다 — 이 게임에서는 습격 가시가 수비 겸 경제(상대 줄 끊기)다.
+
+## 2026-12-01 04:4x UTC — 서버 v62–v64 첫 결과, 다음 짓기
+- 새 TF가 samso A(r140·r202 코어 잃음, 4판)와 fano A(r188, 4판), fano B(v63 r438)에서 초반에 코어를 친다. v55–v61 TF samso는 W W W였다 → 새 TF의 러시. 짓기: docs/build-v86-tf-rush-2026-12-01.md(돌고 있음).
+- sognefjord(v62 정석): Clankers 5판·Fable 1판은 r1000 Ti 경주로 짐, Pantheon r322 코어. 로컬 인형 22/22가 서버로 옮겨 가지 않음(Clankers 인형이 약하다는 것과 맞음). 다음 후보.
