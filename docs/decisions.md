@@ -2166,3 +2166,4 @@
 - 곁가지: run120 등 여러 run 스크립트가 인형 mineaware/spikeaware를 떨어뜨렸음 → v120(서버 v92)을 지뢰 아는 TF 인형으로 다시 잼: 12/12 같음(해 없음).
 - 메인 점검: dovre A RUSHT·CUTT 승, dovre B RUSHT 승, 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): dovre A 대 Clankers 6판 중 1승 이상 0.25; 대 TF 새 패 0.1.
+- 서버 첫 신호(23:4x): v93 tjorn A 대 TF 승(2bda05fc g5, race.tree 끈 뒤 첫 판), v93 sognefjord A 대 TF 승(a602e411 g6, 착지 지뢰). 각 1판뿐.
