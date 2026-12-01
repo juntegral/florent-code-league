@@ -444,7 +444,8 @@ MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.stale": 
 MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lofoten", "race.adopt": True,
                                                                "race.sched_hold": 100})
 MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
-MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
+# main 2026-12-01 23:2x: off with the v115 aland B order (race_sched_v115.py).
+# MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
 
 # v117 (docs/build-v117-zone-guard-rollout-2026-12-01.md, experiments/2026-12-01-v117-zone-guard-rollout/): the line-safe
 # distance-edge guard (guard.zone ninth element safe = 1) + track.share (100, 3), dovre seat A only (core (2,2)).
@@ -538,6 +539,18 @@ MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (7
 # r132, 3 of 3). Builder 0 destroys the mine at r9 if no throw came (the tile is on my line). Marks: "race tjorn core r0
 # src=v123 ...", "race-alt v123 tjorn core r0"; a kill = a Fable builder dying on (13,15) at r4 (mine event).
 MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"race.alt": "v123"})
+
+# v124 arm DA1 (docs/build-v124-clankers-crossing-mines-2026-12-01.md, experiments/2026-12-01-v124-clankers-crossing/):
+# dovre seat A only (core (2,2)) - the v120 pattern on the other seat. Server v70-v88 vs Clankers 1-16: its r0 / r3
+# builder crosses the column-17 corridor (17,5..8) at r45-50, then (14,5) r51-55 and (13,5) r52-56 (13 of 17 games),
+# reaches my core r58-75 and builds 6-10 spikes round it (first r68-72); my Ti collected 390 at r100 and r300 (10/17).
+# Clankers never attacks a mine (v120). choke.mines lays one mine on (13,5) by builder 3 from r40, only from within
+# Manhattan 6 of it (builder 3 stands at (9,5) r44-48 in server and local games) and not after r52 (laid r48 locally).
+# TF's walkers step on (13,5) at r86 / r97 (all 22 decoded TF games v70+), after the mine: they attack it (mine-aware
+# TF puppet: no loss). Marks: the mine at (13,5) in the replay; a kill = an enemy builder dying on (13,5). Exit: a tile
+# not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
+MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, ((2, 2), ((13, 5),),
+                                                                            {"n": 3, "from": 40, "near": 6}))})
 
 # v126 (docs/build-v126-fano-rush-2026-12-01.md, experiments/2026-12-01-v126-fano-rush/): fano seat B only (core (11,11)).
 # Fable Maximus throws its r0 builder from a launcher (6,4) r1 onto (9,8) at r2 in all 4 server games since v87; that one
