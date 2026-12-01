@@ -63,6 +63,7 @@ RESULT_LINE
 ### 5.2 A2s: `track.share` (r2, 3, "still") — 서 있는 침입자만
 
 - 코드(`foetrack.still`, `foetrack.held`, `icpt.step`): 셋째 값 `"still"`이면 공유된 침입자는 **마지막 두 번 본 칸이 같고 1–3라운드 사이**일 때만 요격 대상이다(짓기·고치기 중). 빌더 자기 시야의 침입자 규칙(`icpt`의 `prev`)은 그대로다. 둘째 값까지만 주면 옛 동작(`lingered`)과 같다.
+- 미리 뺀 칸: **sognefjord A**(v105: `land.intercept`만 켠 SI도 SENTRY 씨앗 6을 짐 — A2s의 자기 시야 요격은 SI와 같으므로 같은 해를 안음), **hallands B**(v104: 요격 팔이 RUSHT·거울 씨앗 1에서 새로 짐). 이 둘은 A2s도 돌리지 않았다(추론: 공유는 요격을 더할 뿐 빼지 않음).
 - 근거: foetrack 문서의 "멈춘 침입자 = 짓는 중"(`cands`), v104 셈의 "고치는 빌더는 같은 칸에 머묾 가운데 11라운드"(`docs/build-v104-intercept-all-2026-12-01.md` 1절). 수치 문턱은 새로 넣지 않았다(같은 칸 두 번).
 
 RESULTS
