@@ -209,7 +209,7 @@ A4s(A2s + `guard.zone`, 씨앗 1–3만):
 {'games': 18, 'new_l': 3, 'l2w': 4, 'err': 1, 'paired': 17, 'same_ti': 2}
 
 - A4s: tjorn A CUTT s2·s3 W→L(가드가 경제 빌더를 빼냄, zg 27), dovre B 거울 s1·s2 L→W(zg 36). dovre B의 A4s는 다음 짓기 후보(씨앗 3–12, SPIKER·SENTRY 필요).
-- 마지막 확인(커밋한 코드로 `mkup.py`, `v75f`): dovre B CUTT s1 = A2s 판(3,120 / 2,880), heimaey B CUTT s1 = A2s 판(2,370 / 510), **heimaey A RUSHT s1 = 바탕 판(W r537, 4,560 / 50)** — 다른 자리는 판마다 같다.
+- 마지막 확인(커밋한 코드로 `mkup.py`, `v75f`): dovre B CUTT s1 = A2s 판(3,120 / 2,880), heimaey B CUTT s1 = A2s 판(2,370 / 510), **heimaey A RUSHT s1 = 바탕 판(W r537, 4,560 / 50)** — 다른 자리는 판마다 같다. 브랜치 머지(v108 `land.intercept` 여덟째 값, v110 fano A `guard.zone`, v113) 뒤 다시 만든 폴더로도 dovre B·heimaey B CUTT s1이 같은 판(B W r1000 3,120 / 2,880, B W r211 2,370 / 510)이었고, `upload_lint` 0, `params_lint --owners foetrack` 위반 0.
 
 ## 6. K5
 
