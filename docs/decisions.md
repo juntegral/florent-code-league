@@ -1894,3 +1894,12 @@
 - 가운데 선점은 결정적이지 않다(사용자 관찰을 시험한 결과): fano·hallands·heimaey에서 r200 모은 Ti가 많은 쪽이 146/148 이김. 가운데는 이긴 결과로 늦게 먹힘.
 - 서버에서 판테온을 이기는 수: "we eat rocks" — r2–6 자기 코어 대각 네 칸 가시 + 다가오는 길 지뢰 1–2개(fano 16/18, hallands 7/8).
 - 짓기: fano는 fano 칸에 전달, heimaey·hallands·samso·sognefjord는 v94(고리 + 요격 넓히기)로.
+
+## 2026-12-01 10:0x UTC — TF inari·varanger: v70 뒤에도 B 자리에서 보유 Ti(3순위)로 짐
+- 서버 v70·v71 TF 상대 inari B·varanger B 4판 모두 `titanium_stored`로 짐 = 모은 Ti·일꾼 수는 같고 보유 Ti에서 갈림(사용자도 "말도 안 되게 근소"를 봄). v90 로컬 측정(보유 Ti 같음)과 다름. oresund 짓기에 범위를 더해 해독·고침(지도만, 따로 커밋).
+
+## 2026-12-01 10:0x UTC — 검증으로 두 스위치 끔(올리기는 다음 묶음과 함께)
+- v86 samso A 걷는 일꾼 지뢰: TF 상대 0–10 → 0–10(같음) → 끔(v76 samso 목록으로 돌아감, 옛 판 되돌리기가 아니라 덮어쓰기 한 줄 끄기).
+- v87 sognefjord `lam.starve`: Clankers 상대 0–17 → 0–9 → 끔.
+- 교환비 표(docs/exchange-2026-12-01.md): Clankers는 교환비 ≈3·코어 피해 0·Ti 경주 패(우리 패 1,000판 중 623판이 모은 Ti), TF·Pantheon·Merch·Fable은 코어 피해. 막힌 지도는 침입 0(322판).
+- 사용자 관찰(출처: 사용자): Clankers는 지뢰를 놓는 자리 규칙("지뢰 정석")이 있다 — v95 짓기로 해독·대응.
