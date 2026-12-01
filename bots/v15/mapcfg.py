@@ -344,3 +344,12 @@ MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3)
 # identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
 # / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
 MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
+
+# v106 N1 (docs/build-v106-trunk-defence-2026-12-01.md, experiments/2026-12-01-v106-trunk-defence/): hallands seat B only
+# (core (28,28)) - unspike.trunk 4: the enemy spike on / beside a cut trunk tile (my belt lost within Chebyshev 4 of my core)
+# is unspike's first target, a spot beside the builder that heals it first (the fortified post of 6ffd100a g6: a Clankers
+# builder at (23,26) against a wall, its spikes on the other three sides), then the cut conveyors are re-laid.
+# Local us-W/L: clk78_hallands_B puppet (from 6ffd100a g6; the v78 folder reproduces the server loss) C0 2/6 -> 6/6 (the C0
+# losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
+# (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
+MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})

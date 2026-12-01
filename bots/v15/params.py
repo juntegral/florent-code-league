@@ -71,7 +71,7 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
-    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
@@ -237,6 +237,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("claim.backoff", "skip"): (216, 40, 77),
     ("claim.far_gate", "skip"): (217, 40, 77),
     ("spike.unspike", "on"): (218, 40, 77),
+    ("spike.unspike", "trunk"): (218, 80, 77),   # unspike.trunk (v106): took an enemy spike beside a cut trunk tile
+    ("spike.unspike", "relay"): (218, 120, 77),  # unspike.trunk (v106): re-laid the cut trunk tile once the spike went
     ("push", "run"): (220, 40, 77),
     ("push", "reopen"): (220, 80, 77),
     ("push", "busy"): (221, 161, 78),
@@ -1381,6 +1383,17 @@ _p("unspike.bad", 150, UNDECIDED)
 _p("unspike.max_ne", 2, UNDECIDED)
 # unspike.reserve — titanium kept above the spike's price before building it. 상태: undecided.
 _p("unspike.reserve", 5, UNDECIDED)
+# unspike.trunk — Z (0 = off): a known enemy spike on or beside a tile where my conveyor / splitter was lost within
+#   Chebyshev Z of my core block (a cut trunk tile) is the first target of unspike, before job / ld / zone, with a short bad
+#   mark (unspike.wait rounds, not unspike.bad); when it is gone the same builder re-lays the cut conveyors beside it in
+#   their old direction (upstream first: a tile with a standing feeder of mine or a harvester beside it). Dots / DL
+#   `spike.unspike trunk take|relay`.
+#   왜: server games of 2026-12-01 (docs/trunk-line-design-2026-12-01.md 1.2): our belts destroyed within Chebyshev 4 of
+#   our core before r400 14.1 a game (winners 4.0), 98% beside an enemy spike; that spike stays 68 rounds (winners 17);
+#   we re-lay after 105 rounds and 71% never (winners 38, 17%). line.relink waits for the spike to go (dec_line
+#   _k_relink_alerts `spike`) and drops the tile when its feeder is gone too; unspike's zone source sorts by distance and
+#   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
+_p("unspike.trunk", 0, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
