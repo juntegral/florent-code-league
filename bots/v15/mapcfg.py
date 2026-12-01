@@ -458,3 +458,14 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # puppet (0 kills, mines only), so a small new-loss risk on a won cell buys nothing proven.
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
+
+# v119 (docs/build-v119-samso-b-clankers-2026-12-01.md, experiments/2026-12-01-v119-samso-b/): samso seat B only (core
+# (21,19)) - the v117 line-safe guard.zone + track.share (100, 3) + track.word "free". v117 left this cell out because
+# track.share lost RUSHT seeds 10 / 11 (W -> L) with no guard action: on odd rounds foetrack.core_word wrote the shared
+# intruder over the turret the core reports (S_ENEMY kind 1); RUSHT's sentinel (21,15) (r74-80) was reported only on
+# odd rounds, so no builder learned it and the game turned at r108. "free" writes the intruder only on rounds the core
+# reports no threat of its own. Local us-W/L (seeds 1-12 paired): faithful clm70b puppet 0/12 -> 12/12 (12 intruders
+# killed beside guard mines), 0 W->L over the 6 samso B Clankers puppets, RUSHT, CUTT, mirror, SPIKER (120 pairs).
+# Marks: DL guard.zone spike / mine / go / hold / line, DL track.share pick.
+MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+                                                               "track.share": (100, 3), "track.word": "free"})
