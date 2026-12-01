@@ -398,7 +398,9 @@ MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3
 
 # v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
-MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
+# main 2026-12-01 20:2x: OFF. Server v85/v87/v88 dovre B vs TF 0-3 (before 9-0): intercept spiked (24,25) at r52 on our
+# conveyor path, Ti r200 1,470 -> 1,110, core killed r551 (docs/server-check-v81-v88-2026-12-01.md).
+# MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
 
 # v112 arm A2s, accepted cells heimaey:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
