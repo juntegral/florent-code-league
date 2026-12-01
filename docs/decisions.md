@@ -1979,3 +1979,7 @@
 - 메인 점검: varanger·hallands 두 자리 RUSHT 4승(us), varanger 모은 Ti 64,470, 예외 0.
 - 도구: `ops/tf_watch.py`(정찰 고리에 붙음) — TF 판정값이 우리보다 높거나 건물 수가 다르면 경보(ops/tf_watch.md). 첫 실행에서 varanger 두 패를 정확히 잡음.
 - 예측(K5): varanger 대 TF 0.5(동전), hallands B 대 Clankers 0.4.
+
+## 2026-12-01 15:5x UTC — sognefjord C 판정: A 자리만(브랜치, 다음 올리기에 묶음)
+- TF B 인형 셋 모두 충실하지 않음(서버 v71은 TF에게 sognefjord B를 졌는데 로컬은 6–0). 그 인형에서 C 3–3, S 6–0 — C는 포위 가시를 1개만 세움(재고를 반응 지뢰·먼 가시 치우기가 먼저 씀, 추정).
+- 결정: v99F 줄을 A 자리만(`MAPCFG["sognefjord@2,11"]`, 새 자리 키 — mapid.py). B는 포위만. 근거 약함(A 자리 이득 미증명: S가 이미 clk62a A 4–0), 해 없음은 확인(RUSHT·CUTT 8–0 같음, 거울 A 5–4 대 4–5, 다른 지도 같음). 단독으로 올리지 않고 다음 검증된 변화와 묶는다.
