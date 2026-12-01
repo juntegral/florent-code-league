@@ -10,7 +10,8 @@ v96 gate: a seat entry may carry a third element {"gate": (r_by, r2)}; its tiles
 (2x2 from core_xy) by round r_by (then they stay in; never seen by r_by: never laid). Mark: dl choke.mines gate.
 The same dict may carry "n": that seat's choke builder (else choke.n) and "nosent": True (the gated tiles not yet laid are
 dropped for good once this builder knows an enemy sentinel: TF builds one by my core at r9 on fano A, Pantheon /
-Clankers none by r60). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
+Clankers none by r60). v120: "from": the round that seat's choke builder starts (default 0; dovre B 36, after that
+builder's own opening work, docs/build-v120-dovre-b-ore-2026-12-01.md). A tile written (x, y, "T") is a mine laid only once this builder knows an enemy sentinel (v96: the
 v64 TF tiles (9,3) (9,4) (10,4) on fano A stand beside the way east to the Ti ore (11,5); off in fano MAPCFG)."""
 from fcode import EntityType, Position
 
@@ -36,6 +37,8 @@ def _init(b):
                 b.ch_nosent = bool(e[2].get("nosent"))    # v96: no gated tile once an enemy sentinel is known
             if len(e) > 2 and isinstance(e[2], dict) and "n" in e[2]:
                 b.ch_n = int(e[2]["n"])                   # v96: this seat's choke builder (else choke.n)
+            if len(e) > 2 and isinstance(e[2], dict) and "from" in e[2]:
+                b.ch_from = int(e[2]["from"])             # v120: this seat's choke builder starts at this round (else 0)
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -89,6 +92,8 @@ def step(b, ct, r):
             return False
     if b.num != getattr(b, "ch_n", b.cfg["choke"]["n"]):
         return False
+    if r < getattr(b, "ch_from", 0):
+        return False        # v120 seat option "from": the builder's own opening work first (dovre B: its r10 mine)
     mem = b.mem
     W = b.W
     todo = [v for v in b.ch_todo if mem.bkind[v] == 0 and mem.env[v] != 2]

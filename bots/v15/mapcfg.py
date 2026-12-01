@@ -458,3 +458,16 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # puppet (0 kills, mines only), so a small new-loss risk on a won cell buys nothing proven.
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
+
+# v120 (docs/build-v120-dovre-b-ore-2026-12-01.md, experiments/2026-12-01-v120-dovre-b-ore/): dovre seat B (core (27,27)).
+# Server dovre B v Clankers fell from 15-9 (v60-v68) to 1-13 (v69-v80): in 13 of 14 games since v69 Clankers' r1 walker
+# crosses the row-21 corridor (18..20,21) (walls above and below) at r37-67 (median r55), walks my north line into my
+# corner and builds 6-9 spikes round my core at r67-103; my Ti collected stops at 390-450 from r93-97 for 425-903 rounds.
+# Clankers never took one of my side's ores (0 of 38 games); the 4 games where that walker died before r200 were all won.
+# Clankers never attacks a mine (0 of 465 steps beside one, 17 deaths on one; TF attacks them). choke.mines lays one mine
+# on (19,21) by builder 3 from r36 (laid r42 locally: after TF's r36 corridor walker, before Clankers' r45+ crossing in 37
+# of 38 server games). Marks: DL choke.mines mine at=19,21 (and the mine at (19,21) in the replay); a kill = an enemy
+# builder dying on (19,21). Exit: a tile not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
+# Local us-W/L (arm C7): faithful Clankers puppets L->W; RUSHT / CUTT / mirror / TF puppets no new loss (doc tables).
+MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (200, ((27, 27), ((19, 21),),
+                                                                                 {"n": 3, "from": 36}))})

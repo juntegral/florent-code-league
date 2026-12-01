@@ -1936,6 +1936,7 @@ _g("choke")
 #   mined tile (R-MIN-07). aland: cut 2 at walk 3 of each core, the enemy siege spikes that cut seat B's two pocket
 #   harvesters r93 / r112 (local V60 self-play) came through it. 출처: experiments/2026-11-29-map-plans/README.md 7, 11;
 #   experiments/2026-11-29-v61-choke/README.md. 상태: switch (False; per-map overrides only).
+#   v120: a seat entry's dict may carry "from": that seat's choke builder starts at that round (dovre B 36, choke.py).
 _p("choke.mines", False, SWITCH)
 # choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
 _p("choke.n", 1, UNDECIDED)
