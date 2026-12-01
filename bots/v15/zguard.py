@@ -25,7 +25,8 @@ the tiles that intruder is nearest to, up to n guards.
 Near = an intruder within Manhattan 2 of a threatened tile; urgent = near, or standing still since my last turn within 4.
   act (Builder.turn, right after land.intercept; a guard with a task of its own acts only while urgent):
   1. spike: an urgent intruder with no spike of mine within Chebyshev 1: a spike on a free tile Chebyshev 1 of it and
-     orthogonally beside me (not ore, not in my core block);
+     orthogonally beside me (not ore, not within Chebyshev CORE_BAND of my core block: a spike blocks my own walks and
+     line entrances);
   2. mine: an orthogonal neighbour of an urgent intruder that is nearer to its nearest threatened tile than it is (its next
      step), free and orthogonally beside me (at most 2 per intruder tile per guard);
   place (Builder.turn, after the home alerts and the raid, before the pulse / task branches):
@@ -42,6 +43,7 @@ m of those buildings of mine; m 2 keeps only the spike stands one healer cannot 
 the eighth element 0 = a builder with a task of its own never walks for the guard, only acts)."""
 from fcode import EntityType, Position
 
+import foetrack
 import world_econ
 from mapmem import K_CONV, K_SPLIT, K_HARV, K_TUR, K_MINE
 from run_dlog import dl
@@ -50,6 +52,9 @@ N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
 RAD = 5          # positions considered for the walk (Manhattan from me)
 SIDE = 2         # an intruder is nearer my core than the enemy core by at least this (Manhattan)
+CORE_BAND = 2    # no guard spike within this Chebyshev distance of my core block: a spike blocks both teams' walks and my
+                 # lines' entrance tiles (samso A v CUTT seed 1: guard spikes at (5,6) (4,8) (3,7) beside core (3,5), harvesters
+                 # lost 1 -> 5, W -> L; docs/grid-games-research-2026-12-01.md 6)
 
 
 def _cheb(a, b):
@@ -58,6 +63,13 @@ def _cheb(a, b):
 
 def _man(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+def _band(c, p):
+    """Chebyshev distance from p to my 2x2 core block (top-left c)."""
+    dx = 0 if c[0] <= p[0] <= c[0] + 1 else min(abs(p[0] - c[0]), abs(p[0] - c[0] - 1))
+    dy = 0 if c[1] <= p[1] <= c[1] + 1 else min(abs(p[1] - c[1]), abs(p[1] - c[1] - 1))
+    return max(dx, dy)
 
 
 def _critical(b, c, z, m=1):
@@ -117,6 +129,20 @@ def _ctx(b, ct, r):
                 foes.append((q.x, q.y))     # an intruder: near my core and on my side of the map
     except Exception:
         return None
+    ent = {}                        # track.share (P1): intruder tile -> its board entry
+    lin = set()                     # board-only intruders (not in my sight) that stood still: urgent like a seen one
+    if b.trk_cfg:
+        seen = set(foes)
+        foetrack.note(b, r, sorted(seen))
+        for e in foetrack.foes(b, r):
+            q = e["p"]
+            if q in seen:
+                ent[q] = e
+            elif (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= r2 and                     (ec is None or _man(q, c) + SIDE <= _man(q, ec)) and not ct.is_in_vision(Position(q[0], q[1])):
+                foes.append(q)      # the core's (or my earlier) sighting of an intruder I do not see now
+                ent[q] = e
+                if foetrack.lingered(e):
+                    lin.add(q)
     prev = b.zg_prev if b.zg_prev_r == r - 1 else set()
     b.zg_prev = set(foes)
     b.zg_prev_r = r
@@ -128,10 +154,19 @@ def _ctx(b, ct, r):
     crit = b.zg_crit
     if not crit:
         return None
+    head = {}                       # track.share: intruder -> the critical tiles it heads to (foetrack.cands; None = any)
+    for f, e in ent.items():
+        try:
+            head[f] = foetrack.cands(b, e, crit, r)
+        except Exception:
+            head[f] = None
     dE = {}
     own = {}                        # threatened tile -> its nearest intruder (ties: the lower tile)
     for t in crit:
-        d, fy, fx = min((_man(f, t), f[1], f[0]) for f in foes)
+        ds = [(_man(f, t), f[1], f[0]) for f in foes if head.get(f) is None or t in head[f]]
+        if not ds:
+            continue
+        d, fy, fx = min(ds)
         f = (fx, fy)
         if d <= h:
             dE[t] = d
@@ -143,7 +178,7 @@ def _ctx(b, ct, r):
     if here not in mine_b:
         mine_b.append(here)
     near = {f for f in foes if min(_man(f, t) for t in dE) <= 2}
-    urgent = near | {f for f in foes if f in prev and min(_man(f, t) for t in dE) <= 4}
+    urgent = near | {f for f in foes if (f in prev or f in lin) and min(_man(f, t) for t in dE) <= 4}
     b.zg_ctx = (foes, mine_b, here, dE, urgent, near, c, own)
     return b.zg_ctx
 
@@ -232,7 +267,7 @@ def act(b, ct, r):
                 continue
             for dx, dy in N4:
                 x, y = here[0] + dx, here[1] + dy
-                if _cheb((x, y), f) <= 1 and free(x, y):
+                if _cheb((x, y), f) <= 1 and free(x, y) and _band(c, (x, y)) > CORE_BAND:
                     k = sum(1 for g in foes if _cheb(g, (x, y)) <= 1)
                     kc = sum(1 for t in dE if _cheb(t, (x, y)) <= 1)
                     opts.append((-k, -kc, y * W + x, x, y, f))

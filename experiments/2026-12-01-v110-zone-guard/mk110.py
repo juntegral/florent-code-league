@@ -13,6 +13,12 @@ Arms (docs/build-v110-zone-guard-2026-12-01.md):
      cannot outlast them; docs/nypc-2nd-analysis-2026-12-01.md 1). With m 1 the code is Z4's.
   Z4 / Z5 folders were broken (builder.py of the base folder without the zg_asg state: every guard turn raised and was
      swallowed by the turn guard) - their games are void. Z6 = Z4 and Z7 = Z5 with builder.py copied too (ZG_SRC).
+  Z8 = Z7 + busy_walk 0 (a builder with its own task never walks for the guard)
+  Z9 = Z8 values + track.share (100, 3) on the same seats (the core shares the intruder it sees; zguard adds the board's
+     intruders and keeps only the tiles foetrack.cands says they head to); built from a fresh mkup of the merged code
+  Z10 = Z8 values, code with no guard spike within Chebyshev 2 of my core block (CORE_BAND; samso A diagnosis)
+  Z11 = Z10 + track.share (100, 3)  (Z10 / Z11 built from a fresh mkup of the merged code: python3 -I mkup.py UP2 --src
+     bots/v15; python3 -I mk110.py UP2/v75 UP Z10 Z11)
 The sealed maps (inari, oresund, varanger) are not touched."""
 import os
 import shutil
@@ -21,7 +27,9 @@ import sys
 CORE = {"andoya": ((2, 5), (20, 5)), "fano": ((3, 3), (11, 11)), "gotland": ((2, 2), (32, 32)),
         "hallands": ((1, 1), (28, 28)), "heimaey": ((3, 5), (21, 13)), "samso": ((3, 5), (21, 19)),
         "sognefjord": ((2, 11), (32, 11)), "tjorn": ((3, 13), (17, 13))}   # from v104 mk104.py (mapid_build.board)
-VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2), "Z8": (100, 6, 30, 4, 2, 3, 2, 0)}
+VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2), "Z8": (100, 6, 30, 4, 2, 3, 2, 0), "Z9": (100, 6, 30, 4, 2, 3, 2, 0),
+       "Z10": (100, 6, 30, 4, 2, 3, 2, 0), "Z11": (100, 6, 30, 4, 2, 3, 2, 0)}
+EXTRA = {"Z9": {"track.share": (100, 3)}, "Z11": {"track.share": (100, 3)}}   # merged code (foetrack): build Z9 from a fresh mkup of the merged bots/v15
 
 
 def text(name, cells=None):
@@ -31,7 +39,8 @@ def text(name, cells=None):
             if cells is not None and "%s:%s" % (m, seat) not in cells:
                 continue
             k = "%s@%d,%d" % (m, c[0], c[1])
-            s += "MAPCFG[%r] = dict(MAPCFG.get(%r, {}), **%r)\n" % (k, k, {"guard.zone": VAL[name]})
+            s += "MAPCFG[%r] = dict(MAPCFG.get(%r, {}), **%r)\n" % (k, k, dict({"guard.zone": VAL[name]},
+                                                                                **EXTRA.get(name, {})))
     return s
 
 
