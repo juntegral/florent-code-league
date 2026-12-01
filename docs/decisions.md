@@ -2157,3 +2157,12 @@
 - 서버 aland B 대 TF: v86 전 17–3, v86 뒤 0–2(v89 뒤 aland B 전체 0–6). 옛 비율이면 0–2가 나올 확률 약 2% → v115 aland B 순서(TF B 순서 r40까지)와 hold 0 줄을 끔(옛 판으로 돌리지 않고 순서 데이터·스위치만 끔). aland A·lofoten A의 v115는 판 부족으로 그대로.
 - 메인 점검: aland B RUSHT 승, CUTT s2 패(v115 문서의 바탕 CUTT 1/3과 같은 옛 동작), aland A 승, 예외 0, 시간 초과 0.
 - v89 뒤 서버(23:14): Fable 2–22, O(1) 5–16, TF 8–24, Clankers 9–19, Pantheon 2–8, Cookie 5–5, Merch 2–3. 순위 8위 2733(오늘 낮 10위 2695).
+
+## 2026-12-01 23:3x UTC — 서버 v95 올림(dovre A v124 길목 지뢰)
+- v124: Clankers 서버 205판(v70+) 해독. 고정 길목+시간이 우리 일꾼으로 닿는 칸은 dovre A((17,5..8) r45–50 → (13,5) r52–56, 17판 중 13)와 samso A((11,2) r31–34)뿐. samso A(SA1)는 SENTRY 6/6→1/6으로 거부. tjorn B·fano·tjorn A·hallands·samso B는 시간이 흩어지거나 너무 이름(r6–15).
+- dovre A DA1: `choke.mines` (13,5) r40부터 맨해튼 6 안, r52까지. 충실한 Clankers 인형 2/24→24/24(습격자 r52/55 죽음, r150 Ti 390→750), 부분 충실 5/12→12/12, RUSHT·CUTT·거울·SPIKER·SENTRY 60/60 같음, 지뢰 아는 TF 인형 12/12 같음. 새 패 0.
+- 판정: dovre A는 대 TF 5–0인 이긴 칸이라 위험이 있으나(일꾼 3 걸음으로 r150 Ti −150), 충실한 인형 이득이 증명됐고 TF 인형 해 없음 → 올림(아까 v117 경비는 이득이 증명되지 않아 보류했던 것과 다름).
+- 반증: "r200 전 습격자 죽음 = 승"은 dovre B만(4–1), 다른 9칸 0–26. "우리 일꾼이 적을 끌고 옴"은 dovre에서만 약하게 성립.
+- 곁가지: run120 등 여러 run 스크립트가 인형 mineaware/spikeaware를 떨어뜨렸음 → v120(서버 v92)을 지뢰 아는 TF 인형으로 다시 잼: 12/12 같음(해 없음).
+- 메인 점검: dovre A RUSHT·CUTT 승, dovre B RUSHT 승, 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): dovre A 대 Clankers 6판 중 1승 이상 0.25; 대 TF 새 패 0.1.
