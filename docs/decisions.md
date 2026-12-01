@@ -2043,3 +2043,9 @@
 - 거부: fano A(v108 I1·I3 새 패), hallands B v111(이득 없음), fano v111(RUSHT·CUTT 새 패).
 - 메인 점검: samso·hallands·fano RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): samso A 대 TF 6판 중 1승 이상 0.45; hallands A 대 Clankers 0.35; 지금 이기는 칸에서 새 패 0.2.
+
+## 2026-12-01 18:2x UTC — v113 막힌 지도 판정: inari +4 저장 Ti, 동결 직전까지 보류
+- inari 두 자리 `race.alt v113`(TF 순서와 같은 칸·종류, 일꾼 나눔만 바꿈 → 일꾼 생존 4라운드 줄어 저장 Ti 73,253→73,257). 거울(=TF) 6/12 동전 → 12/12, RUSHT·CUTT 12/12 그대로, 새 패 0.
+- 반증: 서쪽 입구 일찍 열기(규칙 캐기 1안 "+200")는 안 됨 — r101부터 코어 80/라운드를 하베스터 32개가 꼭 채움, 일찍 깔면 r101–113 틈. varanger·oresund는 이길 변화 없음.
+- 판정: 지금 올리지 않는다(스위치 주석). TF는 12-01에 순서를 세 번 바꿨고 우리 첫 inari 승리 15분 뒤 바꾼 적 있음, 차이는 +4뿐. 동결 직전(12-04 마지막 올림)에 tf_watch로 TF inari 순서가 v100t와 같은지 확인한 뒤 켠다. 달라졌으면 `mk113.py`로 다시 만든다.
+- 곁가지: `race.skip_mines`가 CFG_LAYOUT에 없음(MAPCFG에서 안 쓰여 영향 없음).
