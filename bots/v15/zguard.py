@@ -30,8 +30,7 @@ Near = an intruder within Manhattan 2 of a threatened tile; urgent = near, or st
   2. mine: an orthogonal neighbour of an urgent intruder that is nearer to its nearest threatened tile than it is (its next
      step), free and orthogonally beside me (at most 2 per intruder tile per guard);
   place (Builder.turn, after the home alerts and the raid, before the pulse / task branches):
-  3. walk to the best-scoring standable tile within Manhattan 5 (ties: nearest to me), or hold when no tile scores
-     better than mine. A guard with a task of its own walks only while an intruder is near and my score is above 0, and
+  3. one step to the best-scoring standable orthogonal neighbour, or hold when none scores better than my tile. A guard with a task of its own walks only while an intruder is near and my score is above 0, and
      never holds (the economy keeps its builders; the user's "spare builders").
 Spends keep `keep` after the price, plus the threat R* while a turret threat (class 2) is seen (world_econ.b_threat_r, as
 mines.react), and obey world_econ.hold (kind "zguard"); at most `cap` spikes + mines per builder, one per 2 rounds. While a
@@ -50,7 +49,8 @@ from run_dlog import dl
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
-RAD = 5          # positions considered for the walk (Manhattan from me)
+CPU_US = 4000    # skip the guard when this turn has already used this much CPU (us; the turn limit is 10 ms)
+NT = 40          # at most this many threatened tiles (the nearest to an intruder)
 SIDE = 2         # an intruder is nearer my core than the enemy core by at least this (Manhattan)
 CORE_BAND = 2    # no guard spike within this Chebyshev distance of my core block: a spike blocks both teams' walks and my
                  # lines' entrance tiles (samso A v CUTT seed 1: guard spikes at (5,6) (4,8) (3,7) beside core (3,5), harvesters
@@ -107,6 +107,11 @@ def _ctx(b, ct, r):
         return b.zg_ctx
     b.zg_ctx_r = r
     b.zg_ctx = None
+    try:
+        if ct.get_cpu_time_elapsed() > CPU_US:
+            return None             # the turn is already long (10 ms limit): skip the guard this turn
+    except Exception:
+        pass
     cfg = b.zg_cfg
     c = b.core_xy()
     if c is None:
@@ -173,6 +178,10 @@ def _ctx(b, ct, r):
             own[t] = f
     if not dE:
         return None
+    if len(dE) > NT:                # the NT threatened tiles nearest an intruder (they decide the max in the score)
+        keep_t = sorted(dE, key=lambda t: (dE[t], t[1], t[0]))[:NT]
+        dE = {t: dE[t] for t in keep_t}
+        own = {t: own[t] for t in keep_t}
     pos = ct.get_position()
     here = (pos.x, pos.y)
     if here not in mine_b:
@@ -181,6 +190,13 @@ def _ctx(b, ct, r):
     urgent = near | {f for f in foes if (f in prev or f in lin) and min(_man(f, t) for t in dE) <= 4}
     b.zg_ctx = (foes, mine_b, here, dE, urgent, near, c, own)
     return b.zg_ctx
+
+
+def _spare(b):
+    """A spare builder: no task of its own, and its last turn went to nothing (idle_n) or to this guard. A builder that
+    merely has no task this turn is about to pick one (dec_claim.pick_task runs after this branch): guarding it would
+    take it off the economy (samso A v RUSHT / mirror seed 1: 'go' 18-34, harvesters lost 0-2 -> 4-6, W -> L)."""
+    return b.task is None and (b.idle_n >= 1 or b.state == "zguard")
 
 
 def _score(dE, p):
@@ -230,7 +246,7 @@ def act(b, ct, r):
     near = near & {f0}
     cfg = b.zg_cfg
     keep, cap = cfg[2], cfg[3]
-    if b.task is not None and not urgent:
+    if not _spare(b) and not urgent:
         return False
     if not ct.can_act() or b.zg_k >= cap or r - b.zg_r < 2:
         return False
@@ -333,7 +349,7 @@ def place(b, ct, r):
     f0, dE = g                      # my intruder and its threatened tiles
     urgent = urgent & {f0}
     near = near & {f0}
-    busy = b.task is not None
+    busy = not _spare(b)
     if busy and (not near or (len(b.zg_cfg) > 7 and not b.zg_cfg[7])):
         return False
     try:
@@ -347,17 +363,16 @@ def place(b, ct, r):
     if busy and s0 <= 0:
         return False
     best = None
-    for dx in range(-RAD, RAD + 1):
-        for dy in range(-(RAD - abs(dx)), RAD - abs(dx) + 1):
-            x, y = here[0] + dx, here[1] + dy
-            if not (0 <= x < W and 0 <= y < H) or (dx == 0 and dy == 0):
-                continue
-            v = y * W + x
-            if not b.stand_ok(v) or (x, y) in foes or (x, y) in mine_b:
-                continue
-            k = (_score(dE, (x, y)), abs(dx) + abs(dy), mem.env[v] in (3, 4), v)
-            if best is None or k < best[0]:
-                best = (k, v, x, y)
+    for dx, dy in N4:               # one greedy step a turn (a wider search cost 60 x |tiles| scores: TLE on hallands B)
+        x, y = here[0] + dx, here[1] + dy
+        if not (0 <= x < W and 0 <= y < H):
+            continue
+        v = y * W + x
+        if not b.stand_ok(v) or (x, y) in foes or (x, y) in mine_b:
+            continue
+        k = (_score(dE, (x, y)), mem.env[v] in (3, 4), v)
+        if best is None or k < best[0]:
+            best = (k, v, x, y)
     key = tuple(sorted(foes))
     if best is None or best[0][0] >= s0:
         if busy:

@@ -50,6 +50,7 @@ def main():
         print(key[0], key[1], *t)
         s = [a + b for a, b in zip(s, t)]
     print("ALL", *s)
+    print("rounds with 2+ intruders each owning a threatened tile:", edge110.MULTI[0])
 
 
 if __name__ == "__main__":
