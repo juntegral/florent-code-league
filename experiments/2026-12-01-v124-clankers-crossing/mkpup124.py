@@ -56,6 +56,7 @@ def main():
         sc = script(p, seat)
         if aware:
             sc["mineaware"] = True
+            sc["spikeaware"] = True     # v121: TF does not step into / stand in our spikes' reach
         sc.update({"team": slug.split("_")[0], "map": slug.split("_")[1], "seat": seat, "version": ver,
                    "src": g[:8] + "_g" + g[-1]})
         z = gzip.compress(json.dumps(sc, separators=(",", ":")).encode(), 9, mtime=0)

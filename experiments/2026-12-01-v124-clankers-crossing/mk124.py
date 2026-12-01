@@ -35,6 +35,8 @@ ARMS = {
     "SA1": ("samso@3,5", {"choke.mines": (30, ((3, 5), ((11, 2),), {"n": 3, "from": 20, "near": 6}))}),
     "SA2": ("samso@3,5", {"choke.mines": (30, ((3, 5), ((12, 2),), {"n": 3, "from": 20, "near": 6}))}),
     "SA3": ("samso@3,5", {"choke.mines": (30, ((3, 5), ((11, 2),), {"n": 1, "from": 20, "near": 6}))}),
+    # the held v121 samso A line (bots/v15/mapcfg.py, commented out until the final upload), to test SA1 beside it
+    "V121": ("samso@3,5", {'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)}),
 }
 
 

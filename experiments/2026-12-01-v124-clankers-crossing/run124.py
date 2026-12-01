@@ -46,7 +46,8 @@ def build_puppet(sc, basedir, dst):
     shutil.copy(os.path.join(ROOT, "experiments", "2026-11-30-gauntlet", "pup_main.py"), os.path.join(dst, "main.py"))
     w, h, rows, _ = board(mapcodec.read(os.path.join(MAPS, sc["map"] + ".map26")))
     walls = [[x, y] for y in range(h) for x in range(w) if rows[y][x] in (1, 5)]
-    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react") if k in sc}
+    # v124 fix (as experiments/2026-11-30-gauntlet/run.py since 21:00 UTC): pass "mineaware" / "spikeaware" on to pup_main
+    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react", "mineaware", "spikeaware") if k in sc}
     ores = [[x, y] for y in range(h) for x in range(w) if rows[y][x] in (2, 4)]
     json.dump({"w": w, "h": h, "walls": walls, "ores": ores, "script": keep}, open(os.path.join(dst, "pup_cfg.json"), "w"),
               separators=(",", ":"))
@@ -112,7 +113,8 @@ def counts(rep, us):
 
 CORR = {("dovre", "B"): ((18, 21), (19, 21), (20, 21)),          # v120
         ("dovre", "A"): ((13, 5), (14, 5), (15, 5), (16, 5), (17, 5), (17, 6), (17, 7), (17, 8)),   # v124 candidates
-        ("tjorn", "B"): ((21, 2), (21, 3), (21, 4), (21, 5), (21, 6), (21, 9))}                      # v124 candidates
+        ("tjorn", "B"): ((21, 2), (21, 3), (21, 4), (21, 5), (21, 6), (21, 9)),                      # v124 candidates
+        ("samso", "A"): ((11, 2), (12, 2))}                                                            # v124 candidates
 
 
 def v120(dd, us, mp=None):

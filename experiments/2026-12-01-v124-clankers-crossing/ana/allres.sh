@@ -37,4 +37,4 @@ for c in "dovre A" "tjorn B" "samso A"; do
   echo "== $c" >> $E/res/ourmines.txt
   python3 -I $E/ana/ourmines.py $E/games.txt $S/dec $c 70 >> $E/res/ourmines.txt
 done
-python3 -I $E/ana/survival.py $S/raiders.jsonl 70 > $E/res/survival.txt  # (+ 60)
+(echo "== v70+"; python3 -I $E/ana/survival.py $S/raiders.jsonl 70; echo "== v60+"; python3 -I $E/ana/survival.py $S/raiders.jsonl 60) > $E/res/survival.txt

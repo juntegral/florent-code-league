@@ -530,3 +530,15 @@ MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (7
 # main 2026-12-01 21:2x: HELD for the last upload before freeze (TF-specific hard counter: TF changed inari within 15
 # minutes of our first win; this one hinges on TF landing on (9,10) at r8). Un-comment in the final upload.
 # MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
+
+# v124 arm DA1 (docs/build-v124-clankers-crossing-mines-2026-12-01.md, experiments/2026-12-01-v124-clankers-crossing/):
+# dovre seat A only (core (2,2)) - the v120 pattern on the other seat. Server v70-v88 vs Clankers 1-16: its r0 / r3
+# builder crosses the column-17 corridor (17,5..8) at r45-50, then (14,5) r51-55 and (13,5) r52-56 (13 of 17 games),
+# reaches my core r58-75 and builds 6-10 spikes round it (first r68-72); my Ti collected 390 at r100 and r300 (10/17).
+# Clankers never attacks a mine (v120). choke.mines lays one mine on (13,5) by builder 3 from r40, only from within
+# Manhattan 6 of it (builder 3 stands at (9,5) r44-48 in server and local games) and not after r52 (laid r48 locally).
+# TF's walkers step on (13,5) at r86 / r97 (all 22 decoded TF games v70+), after the mine: they attack it (mine-aware
+# TF puppet: no loss). Marks: the mine at (13,5) in the replay; a kill = an enemy builder dying on (13,5). Exit: a tile
+# not laid within 30 rounds is skipped (choke.TRY); my lines may build over it.
+MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, ((2, 2), ((13, 5),),
+                                                                            {"n": 3, "from": 40, "near": 6}))})
