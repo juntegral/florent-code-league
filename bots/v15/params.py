@@ -83,7 +83,7 @@ CFG_LAYOUT = (
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept")),
     ("antilau", ("tiles", "keep", "mode")),
-    ("throw", ("raid", "keep")),
+    ("throw", ("raid", "keep", "siege")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -280,6 +280,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
     ("throw.raid", "spike"): (230, 160, 77),
+    ("throw.siege", "spike"): (236, 40, 120),
+    ("throw.siege", "barrier"): (236, 80, 120),
+    ("throw.siege", "wait"): (236, 120, 120),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1943,6 +1946,19 @@ _g("throw")
 _p("throw.raid", False, SWITCH)
 # throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
 _p("throw.keep", 40, UNDECIDED)
+# throw.siege — v98 (False = off, the base): False or (dmax, bar, hvd): a landed throw.raid raider works the enemy core's
+#   ring instead of any line it sees. Spike spots are free tiles at Chebyshev 2..dmax of the enemy core block, scored
+#   2 x enemy conveyors / splitters / harvesters touching it + the enemy core entrances (the 8 tiles orthogonally touching
+#   the core block) touching it that no spike of mine covers yet; enemy harvesters within Chebyshev hvd of the core count
+#   at any distance <= dmax + 1. With nothing to spike and bar True, it puts a barrier on a free entrance tile or a free
+#   Ti ore tile within Chebyshev 3 of the enemy core (a tile a line or a harvester needs); bar 2 puts the barrier on a
+#   free core-side Ti ore tile (Chebyshev <= 3) before any spike. Then it waits on the Chebyshev 3 ring. Marks: DL throw.siege spike / barrier / wait.
+#   왜: O(1) beat Clankers on sognefjord (48a73b2b g1, core kill r553) by two builders thrown at r17/r19 that stayed
+#   at Clankers' core all game: spike (28,12) r27 killed the two core-side harvesters, 4 spikes at Chebyshev 2 covering
+#   all 8 entrances ((30,12)(32,9)(35,11)(33,14)), barriers on 3 entrances and the 2 core-side ore tiles; Clankers'
+#   collected Ti stopped at 440 from r100. Our raiders (same landing (19,13)) spiked mid-map lines: 0-2 spikes near
+#   Clankers' core, Clankers 16-19k. 출처: docs/build-v98-others-defence-2026-12-01.md. 상태: switch (False; MAPCFG only).
+_p("throw.siege", False, SWITCH)
 
 
 # =====================================================================================================================

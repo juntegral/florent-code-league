@@ -41,7 +41,7 @@ def one(path):
                 ents[e["id"]] = (t, k, x, y)
                 if k != "builder_bot":
                     occ[(x, y)] = e["id"]
-                if new and k in ("mine", "spike") and half(x, y) != t:
+                if new and k in ("mine", "spike", "barrier") and half(x, y) != t:
                     nb = Counter(ents[occ[(x + dx, y + dy)]][1] for dx, dy in N8
                                  if (x + dx, y + dy) in occ and ents.get(occ[(x + dx, y + dy)], ("",))[0] not in ("", t))
                     recs[e["id"]] = {"t": t, "k": k, "r": r, "xy": (x, y), "nb": nb, "fate": "alive", "life": None, "hits": 0,
@@ -64,7 +64,7 @@ def one(path):
                     recs[i]["fate"], recs[i]["life"] = "triggered", r - recs[i]["r"]
     print("==", os.path.basename(path), "rounds", len(rp.get("turns", [])))
     for t in ("A", "B"):
-        for k in ("mine", "spike"):
+        for k in ("mine", "spike", "barrier"):
             xs = [v for v in recs.values() if v["t"] == t and v["k"] == k]
             if not xs:
                 continue
@@ -79,6 +79,9 @@ def one(path):
             dls = sum((v.get("dl", Counter()) for v in xs if v["fate"] == "removed"), Counter())
             print("   damage steps on the removed ones (delta: count; -2 builder, -12 spike, gunner/sentinel others): %s"
                   % dict(dls.most_common(6)))
+            rep = [v for v in xs if v.get("dl", {}).get(4)]
+            print("   repaired by the owner (+4 heal steps): %d of %d, heal steps %d; damage steps taken by those %d" % (
+                len(rep), len(xs), sum(v["dl"][4] for v in rep), sum(n for v in rep for dd, n in v["dl"].items() if dd < 0)))
             first = sorted(xs, key=lambda v: v["r"])[:6]
             print("   first: " + "; ".join("r%d %s d%.0f nb=%s %s%s" % (v["r"], v["xy"], v["dcore"], dict(v["nb"]), v["fate"],
                                                                    "" if v["life"] is None else "+%d" % v["life"]) for v in first))
