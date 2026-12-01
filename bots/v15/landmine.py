@@ -97,7 +97,9 @@ def _trig(b, ct, r):
 
 
 def _post(b, ct, r):
-    """v100 (docs/build-v100-senja-a-tf-2026-12-01.md): seat option "post": (waypoints, r_by, seal, land, r_hold, r_end).
+    """v100 (docs/build-v100-senja-a-tf-2026-12-01.md): seat option "post": (waypoints, r_by, seal, land, r_hold, r_end
+    [, first, zone]). v100b: empty waypoints = no walk (until on, None: the seat's list as before); "zone": tiles where an
+    enemy builder (one thrown in) turns the post on too (a builder walking through the seal tiles does not).
     senja seat A v TF (server 0-16, one game): TF seals its side of the y12-13 gap (spike (22,13) r12, barrier (23,13) r14)
     and throws two builders onto (18,10) at r17 and r20; they build the sentinels that kill my core r156-164. A mine there
     kills a thrown builder on arrival (doc: Mine; v97 S4), but only a builder already beside it by r16 is in time.
@@ -119,6 +121,15 @@ def _post(b, ct, r):
                 b.lm_post_on = True
                 dl(b.cfg, ct, "land.mines", "post", "seal=%d,%d" % (x, y), None, b)
                 break
+        zone = b.lm_post[7] if len(b.lm_post) > 7 else ()
+        if not getattr(b, "lm_post_on", False):
+            for x, y in zone:
+                if _enemy_bot_on(b, ct, Position(x, y)):
+                    b.lm_post_on = True     # v100b: an enemy builder on the landing zone (8th element; a thrown one)
+                    dl(b.cfg, ct, "land.mines", "post", "bot=%d,%d" % (x, y), None, b)
+                    break
+        if not wps and not getattr(b, "lm_post_on", False):
+            return None             # v100b: no walk: until the trigger the seat's list goes on exactly as before
         if not getattr(b, "lm_post_on", False):
             pos = ct.get_position()
             k = getattr(b, "lm_post_k", 0)
@@ -136,6 +147,8 @@ def _post(b, ct, r):
             continue
         P = Position(x, y)
         pos = ct.get_position()
+        if len(land) > 1 and _enemy_bot_on(b, ct, P):
+            continue                # v100b: a thrown builder stands on it: the next landing tile (its way out)
         if abs(x - pos.x) + abs(y - pos.y) != 1:
             stands = set()
             for dx, dy in N4:
@@ -157,11 +170,22 @@ def _post(b, ct, r):
             return True
         if r <= r_hold:
             return True             # beside it: wait for the cooldown / the landed bot to step off
-    if r <= r_hold:
+    if r <= r_hold and wps:
         x, y = wps[-1]
         res = b.go(ct, {y * W + x}, ("post", -1))
         return res in ("moved", "wait", "here")
     return None
+
+
+def _enemy_bot_on(b, ct, P):
+    """v100b: True when an enemy builder bot stands on P (in my vision)."""
+    try:
+        if not ct.is_in_vision(P):
+            return False
+        i = ct.get_tile_builder_bot_id(P)
+        return i is not None and ct.get_team(i) != ct.get_team()
+    except Exception:
+        return False
 
 
 def post_first(b, ct, r):

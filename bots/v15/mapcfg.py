@@ -2,6 +2,7 @@
 laid on the entry's sets once mapid.py has identified the map (mapid.make_map_player: as_cfg(*sets, MAPCFG[name])).
 A map not listed here, or an unidentified map, plays the entry's own settings. Names are the rotation's 15 map names
 (mapid_data.FP). Each override line says why and where its evidence is (an experiment folder or a decision entry).
+A key "<map>@<core x>,<core y>" (v103) holds one seat's keys, laid on that map's set for the seat whose core is there.
 
   aland andoya dovre fano gotland hallands heimaey inari lofoten oresund samso senja sognefjord tjorn varanger"""
 
@@ -309,7 +310,13 @@ MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
 # Faithful Clankers puppet clk62a sognefjord A: V75 0/12 -> 9/9 (fresh seeds 7-12: 6/6); mirror A L->W; RUSHT / CUTT /
 # SPIKER both seats the same games. Not global: hallands B lost to RUSHT and the mirror (W->L 2). Tested without the v95
 # mines.raid line above (built before it was merged), nor with the v98 G2 line below.
-# 2026-12-01 held until the TF seat-B puppet check (docs/handoff-2026-12-01.md, v103 conditional GO): MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.react": (8, 10, 3, 1), "unspike.radius": 8})
+# 2026-12-01 v103 TF seat-B puppet check (docs/build-v103-siege-rollout-2026-12-01.md 5): seat A only (core (2,11)), via
+# the seat set "<map>@<core x>,<core y>" (mapid.py, laid on the map's set). Paired with the siege-only set, seeds 1-6:
+# tf_sognefjord_B (seat B) 6/6 -> 3/6 (in the 3 losses siege spikes 8-12 -> 1; inferred: the stock went to react mines /
+# far unspikes); seat B mirror 4/6 -> 6/6. Seat A: mirror seeds 1-9 4/9 -> 5/9 (L->W 3, W->L 2), TF / Clankers puppets all W both,
+# RUSHT / CUTT seeds 1-6 the same games. No TF seat-B puppet is faithful (v71, which lost r165 / r529 there on the server,
+# beat all three 6/6), so seat B stays siege-only on the puppet losses alone (the task's rule).
+MAPCFG["sognefjord@2,11"] = {"mines.react": (8, 10, 3, 1), "unspike.radius": 8}
 
 # v98 arm G2 (experiments/2026-12-01-v98-others-defence/mk98.py)
 MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4), 'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))})
@@ -325,6 +332,9 @@ MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4)
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
     "land.ring": (1000, ((28, 28), ((27, 27), (30, 27), (27, 30), (24, 25, "m")),
                          {"orth": True, "gate_tur": (3, 4), "gate_by": 150}))})
+
+# v100 arm T2 (experiments/2026-12-01-v100-senja-a-tf/mk100.py)
+MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3), ((22, 12), (23, 12), (25, 12), (22, 13), (23, 13), (25, 13), (0, 12), (0, 13)), {'post': ((), 20, ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (21, 14)), ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True, ((18, 10), (19, 10), (17, 10), (18, 11), (17, 11), (18, 9)))}), ((18, 21), ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12)), {'n': 3}))})
 
 # v103 arm HB5 (experiments/2026-12-01-v103-siege-rollout/mk103.py, docs/build-v103-siege-rollout-2026-12-01.md):
 # hallands seat B only (core (28,28)) - walking siege raiders (throwraid.py L None: no launcher, straight to the enemy
