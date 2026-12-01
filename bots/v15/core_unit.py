@@ -13,6 +13,7 @@ import dec_line
 import dec_strike
 import defend
 import landmine
+import foetrack
 import world_econ
 import world_home
 from run_dlog import dl, p3
@@ -411,6 +412,7 @@ class CoreUnit:
         self.tvalid = 1 if near else 0
         self.tx, self.ty = tx, ty
         self.tkind = tk
+        foetrack.core_pick(self, ct, r)      # track.share (P1): the intruder to share this round (no-op when off)
 
     def find_entrances(self, ct):
         """My conveyors on core-side tiles that point into the core, and harvesters next to the core."""
@@ -1289,8 +1291,9 @@ class CoreUnit:
                                                      self.n_max, hurt, 1, 1 if self.script is not None else 0)
                        | self.hs.head_bits())
         pv = comms.pack_posture(1, self.near) if (self.split and self.near is not None) else 0
-        ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, self.tx, self.ty, self.tvalid,
-                                                       self.tkind) | pv | comms.pack_tl(self.tl_on))
+        tx, ty, tv, tk = foetrack.core_word(self, r, self.tx, self.ty, self.tvalid, self.tkind)   # track.share (P1)
+        ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, tx, ty, tv, tk) | pv |
+                       comms.pack_tl(self.tl_on))
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]
         opens = sorted([e for e in self.ores.values() if e["state"] == comms.ST_OPEN],
                        key=lambda e: dec_claim.key(self, e))
