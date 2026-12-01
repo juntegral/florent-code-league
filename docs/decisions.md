@@ -2084,3 +2084,10 @@
 - 로컬: L→W 10, W→L 0. aland B 충실한 TF 인형 4/9→9/9; lofoten A 5번째 하베스터 r485→r60, r200 Ti 508→1,570; aland A·lofoten A는 바탕도 인형을 이겨 "해 없음, 이득 미증명"(경제 숫자만 근거). 다른 팀 인형(Merch·Fable·Clankers·Pantheon·Cookie) 16/16 그대로. 거부: eco만 갈래, aland hold=cap, aland B cap 60/90, lofoten B.
 - 메인 점검: lofoten 두 자리·aland 두 자리 RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): aland B 대 TF 6판 중 1승 이상 0.5; lofoten A·aland A 대 상위 팀 새 패 0.15. 위험: TF 순서의 습격 걸음(우리 쪽 가시·지뢰) 길에 적 지뢰.
+
+## 2026-12-01 18:5x UTC — 서버 v87 올림(tjorn B v116 defense.far_walk)
+- 원인(서버 v70–v80 196판, 쌓임 78판): tjorn B 대 Clankers 10판 모두 수비 가지가 죽은 하베스터 곁 적 가시 (12,17)의 포수 자리 (9,17)로 가다 자기 far 문(코어 걸음 > 14)에서 놓고, 작업 가지가 되돌림 → 일꾼이 라운드의 55–94%를 코어 거리 14–15에서 보냄(선 넘기 521–3,387회/판, 다른 지도 0.00–0.05). lam.gate·defense.bank·keep 등은 원인 아님. 그 밖: 가져갈 광석 없음 12판(dovre B 9 등), 경주 지도 설계상 46판.
+- 고침: `defense.far_walk ("s",0,0)` — 원 밖으로 나가지 않고 닿는 자리만 다시 고르고, 없으면 그 턴은 다음 가지로. tjorn B만.
+- 로컬: 충실한 clk80 0/9→9/9(모은 Ti 150→2,876), clk78 0/5→5/5, RUSHT·CUTT 판마다 같음. 거울(우리 봇) 3/9→0/9 — "새 패 0" 규칙을 어김. 판정(메인): 서버 tjorn B는 v70 뒤 Clankers 0–10, TF 0–4로 잃을 것이 작고 원인이 이 루프로 확인됨 → 켬. 거울 손실의 원인(쌓인 Ti가 r212–238 tl.plan 습격의 수비 예금이었음)은 v118(죽은 표적 정리)이 뿌리에서 고치는 중.
+- 메인 점검: tjorn 두 자리·dovre B·fano A·hallands B 6판 — tjorn A RUSHT는 L r905(바탕과 같은 판, RUSHT는 tjorn A에서 늘 이김), 나머지 승, 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): tjorn B 대 Clankers 6판 중 1승 이상 0.35; 늦게 치는 팀(Pantheon·Cookie) 상대 새 패 위험 0.25.
