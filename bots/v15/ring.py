@@ -20,6 +20,8 @@ sighting up to that round opens the gate (later: the ring stays off); "from": th
 k_gun (_gate_tur); "orth": True builds only from an orthogonal neighbour and walks only to one (can_build_spike / can_build_mine take an
 orthogonally adjacent tile; without it a builder standing diagonally to its tile steps back and forth until TRY ends:
 hallands B v RUSHT, r17-38 between (25,26) and (25,27) for (24,25)). Off by default (heimaey A plays as v94).
+v105 (docs/build-v105-heimaey-orth-sogn-h-2026-12-01.md): "then": R - after this builder's first ring build, no ring turn
+before round R (heimaey A: "orth" alone builds all five tiles by r32 and loses RUSHT / the mirror with Ti collected 0).
 Marks: DL land.ring spike / mine / rest / gate.
 Setting: land.ring = (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...) or False."""
 from fcode import EntityType, Position
@@ -52,6 +54,7 @@ def _init(b):
         b.rg_gate_by = o.get("gate_by")  # v101: None, or the last round a gate sighting counts (no sighting: never on)
         b.rg_from = int(o.get("from", 0))  # v101: the first round the ring builder may act
         b.rg_orth = bool(o.get("orth", False))  # v101: build from / walk to orthogonal neighbours only (engine rule)
+        b.rg_then = int(o.get("then", 0))  # v105: after my first ring build, no ring turn before this round
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -110,6 +113,8 @@ def step(b, ct, r):
         return False
     if r < getattr(b, "rg_from", 0):
         return False
+    if r < getattr(b, "rg_then", 0) and b.stats.get("ring", 0) >= 1:
+        return False                # v105 "then": the first tile now, the rest only from that round (builder 0's line first)
     gt = getattr(b, "rg_gate_tur", None)
     if (getattr(b, "rg_gate", None) is not None or gt is not None) and not getattr(b, "rg_on", False):
         gb = getattr(b, "rg_gate_by", None)

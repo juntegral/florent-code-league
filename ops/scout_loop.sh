@@ -16,6 +16,7 @@ ALLMAPS=(senja oresund fano dovre hallands tjorn heimaey sognefjord aland andoya
 NM=${#ALLMAPS[@]}
 EXP=docs/scout-expect-2026-11-26.md
 last_commit=0
+last_tfw=0
 targets() {
   python3 -I - <<'PY'
 import glob, json
@@ -71,6 +72,12 @@ while true; do
     echo $(( i + 1 )) > "$IDX"; sleep 30      # refused (held-out pair, platform error): next target
   fi
   now=$(date +%s)
+  # 2026-12-01: TF build-order watch (ops/tf_watch.py), once per 20-minute window; a failure or hang never stops the loop.
+  if [ $(( now - last_tfw )) -ge 1200 ]; then
+    last_tfw=$now
+    tfw=$(timeout 600 python3 -I ops/tf_watch.py 2>&1 | tail -12) || true
+    [ -n "$tfw" ] && echo "$(date -u +%FT%T) tf_watch :: $(echo "$tfw" | tr '\n' ' ' | cut -c1-300)" >> "$LOG"
+  fi
   if [ $(( now - last_commit )) -ge 3600 ] && ! git diff --quiet -- ops/challenges.jsonl; then
     for k in 1 2 3 4 5 6; do [ -e .git/index.lock ] || break; sleep 10; done
     git -c user.name=juntegral -c user.email=jun0829park@gmail.com commit -qm "Scout tickets: ledger update" -- ops/challenges.jsonl >> "$LOG" 2>&1 \

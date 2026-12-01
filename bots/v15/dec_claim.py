@@ -30,7 +30,7 @@ import comms
 import dec_strike
 import world_threat
 from mapmem import K_BARR, K_CONV, K_HARV, K_CORE, K_MINE, K_SPLIT, K_TUR
-from nav import chain_bfs, chain_risk, walk_bfs
+from nav import chain_bfs, chain_cost, chain_risk, walk_bfs
 from run_dlog import dl
 
 NAME = "claim"
@@ -57,7 +57,7 @@ class ClaimP:
     """The bound settings of dec_claim (read once per unit, bind): the only reader of its keys (architecture 12 F1)."""
     __slots__ = ("cut_idle", "first", "contest", "volt_first", "volt_n", "timeout", "assign", "assign_name",
                  "max_chain", "max_chain_far", "volt_max_chain", "far_ore", "claim_only_min_ti", "build_order", "ties",
-                 "ring", "path", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate", "reuse")
+                 "ring", "path", "shield", "ghost", "mine", "rekill", "chain_only", "backoff", "far_gate", "reuse")
 
 
 def bind(cfg):
@@ -83,6 +83,10 @@ def bind(cfg):
     if not (p.rekill is False or p.rekill == "open"):
         raise ValueError("claim.rekill")
     p.path = PATHS[ch["path"]]
+    sh = ch["shield"]
+    if not (sh is False or (isinstance(sh, tuple) and len(sh) == 4 and all(isinstance(v, int) and v >= 0 for v in sh))):
+        raise ValueError("chain.shield")
+    p.shield = sh                 # chain.shield (Z, w, slack, r0) or False (shield_path)
     p.volt_first = bool(vo["first"])
     p.volt_n = vo["harvesters"]
     p.volt_max_chain = vo["max_chain"]
@@ -594,6 +598,8 @@ def plan(b, ct, t, r):
         goals |= set(v for v, d in mem.nbrs(O) if v in mem.reuse and mem.env[v] in (0, 1))
     if goals and sources:
         path = p.path(b, ct, t, sources, goals, lim)        # the chain path method (chain.path: bfs / risk)
+        if p.shield:
+            path = shield_path(b, ct, t, sources, goals, lim, path)     # chain.shield (trunk design 4)
     if p.reuse:
         t["reuse"] = set(i for i, d in path if i in mem.reuse) if path is not None else set()
         if t["reuse"]:
@@ -1008,6 +1014,77 @@ def path_risk(b, ct, t, sources, goals, lim):
     b.stats["risk_detours"] = b.stats.get("risk_detours", 0) + 1
     dl(b.cfg, ct, "chain.plan", "risk", "detour", (t["x"], t["y"]), b)
     b.ev("risk detour ore=(%d,%d) len %d -> %d reach %d -> %d" % (t["x"], t["y"], len(path), len(p2), hit, hit2))
+    return p2
+
+
+def shield_path(b, ct, t, sources, goals, lim, path):
+    """chain.shield (docs/trunk-line-design-2026-12-01.md 4; off = False): after the chain.path method, near my core the
+    chain prefers tiles with few open neighbours. A spike strikes its 8 neighbours (R-SPK-01) and cannot stand on a
+    building, wall or void tile (R-BLD-04), so a line tile whose 8 neighbours are walls, void or buildings (my other lane,
+    a barrier, a mine) has no spike spot beside it; two lanes laid side by side have no tile that touches both except at
+    their ends (the trunk rule the winners follow: O(1) 48a73b2b, docs/build-v98-others-defence-2026-12-01.md 3b).
+    Value (Z, w, slack, r0), from round r0 on (before it `path` stands: the opening's Ti is the scarce thing; a fano smoke
+    game with r0 = 0 laid 4 more conveyors by r11 and had 2 connected harvesters at r60, the base 4): inside Chebyshev Z of my core block a free tile costs 1 + (w x open neighbours) // 8 (an open
+    neighbour = walkable, no building known, unknown tiles count as open); a tile in a known enemy spike's reach costs
+    1 + lim more (as chain.path risk). The cheaper path is taken when it is at most `slack` tiles longer than `path`,
+    within lim, and has fewer open neighbours along it; else `path` stands. Decision log: `chain.shield take` (dot on
+    the ore). No random draw (the bfs draws of `path` stay as they were)."""
+    sh = b.cp.shield
+    if not sh or path is None:
+        return path
+    Z, w, slack, r0 = sh
+    if ct.get_current_round() < r0:
+        return path
+    core = b.core_xy()
+    if core is None:
+        return path
+    mem = b.mem
+    W = b.W
+    H = b.H
+    cx, cy = core
+    env = mem.env
+    bk = mem.bkind
+    mines = mem.mines
+    extra = {}
+    for y in range(max(0, cy - Z), min(H, cy + 2 + Z)):
+        for x in range(max(0, cx - Z), min(W, cx + 2 + Z)):
+            i = y * W + x
+            if env[i] not in (0, 1) or (cx <= x <= cx + 1 and cy <= y <= cy + 1):
+                continue
+            n = 0
+            for dy in (-1, 0, 1):
+                yy = y + dy
+                if yy < 0 or yy >= H:
+                    continue
+                for dx in (-1, 0, 1):
+                    xx = x + dx
+                    if (dx == 0 and dy == 0) or xx < 0 or xx >= W:
+                        continue
+                    j = yy * W + xx
+                    if env[j] in (2, 5) or bk[j] != 0 or j in mines:
+                        continue
+                    n += 1
+            c = (w * n) // 8
+            if c:
+                extra[i] = c
+    th = world_threat.threat(mem, ct)
+    risk = th.spike_reach
+    if risk:
+        for i in range(mem.N):
+            if (risk >> i) & 1:
+                extra[i] = extra.get(i, 0) + lim
+    if not extra:
+        return path
+    p2 = chain_cost(mem, sources, goals, extra)
+    if p2 is None or len(p2) > lim or len(p2) > len(path) + slack:
+        return path
+    e1 = sum(extra.get(i, 0) for i, d in path)
+    e2 = sum(extra.get(i, 0) for i, d in p2)
+    if e2 >= e1:
+        return path
+    b.stats["shield_take"] = b.stats.get("shield_take", 0) + 1
+    dl(b.cfg, ct, "chain.shield", "take", "len %d->%d open %d->%d" % (len(path), len(p2), e1, e2), (t["x"], t["y"]), b)
+    b.ev("shield ore=(%d,%d) len %d -> %d open %d -> %d" % (t["x"], t["y"], len(path), len(p2), e1, e2))
     return p2
 
 
