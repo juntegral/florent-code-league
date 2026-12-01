@@ -4,7 +4,17 @@
 
 ## 결과 한 줄
 
-@@RESULT@@
+- **활성 봇 동작 변화 1개(dovre 자리 A만): `choke.mines` 지뢰 하나 (13,5), 빌더 3, r40부터 r52까지, 그 칸에서 맨해튼 6 안에 있을 때만 시작**(로컬에서 놓인 때 r48). `bots/v15/mapcfg.py` 끝 v124 줄, 코드 바뀜 없음(v120의 `from`·`near` 그대로).
+  ```
+  MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, ((2, 2), ((13, 5),),
+                                                                              {"n": 3, "from": 40, "near": 6}))})
+  ```
+- 해독(서버 Clankers 대 걸어서 닿는 지는 10칸, v70+ 205판·v60+ 376판, 1절): **정해진 1칸 길·정해진 때·우리 일꾼이 먼저 닿음**이 함께 서는 칸은 dovre A(v120의 거울 꼴: r0/r3 일꾼이 열 17 복도 r45–50 → (13,5) r52–56 → 코어 곁 r58–75에 가시 6–10, 우리 Ti r100 390에서 멈춤)와 samso A(행 2 (11,2) r31–34)뿐이다. fano A·B·tjorn A는 습격자가 r6–15에 코어에 닿아 여는 수를 바꿔야 하고, hallands A·B·samso B는 라운드가 40–80라운드 흩어지며, tjorn B는 (21,3) r53–57이 정해져 있으나 그 앞에 닿는 우리 일꾼이 모두 습격자라 choke가 쓰지 못한다(팔 4개 모두 안 놓임).
+- r200 생존은 승패를 가르지 못한다(v60+에서 주 습격자가 r200 전에 죽은 판이 dovre B 밖 9칸 합 0-26, dovre B만 4-1). v120 추론 "우리 일꾼이 데려온다"는 dovre에서만 끝 구간(걸음의 12–29 %)에 맞고 다른 지도에서는 받쳐지지 않는다(1.2).
+- 로컬(짝 씨앗 1–12, us-W/L): 충실한 Clankers 인형 k78a·k87 **2/24 → 24/24**(복도 처치 24/24, r52·r55; 우리 Ti r150 390 → 750–770, 코어 곁 적 가시 6–7 → 1–2), 반쯤 충실한 k78b·clk78b 5/12 → 12/12. RUSHT·CUTT·거울·SPIKER·SENTRY 60/60 = 60/60(SENTRY 판까지 같음), 알아채는 TF 인형 12/12 = 12/12, 충실하지 않은 Clankers·Merch 인형 4개(k80·clk78·clankers·merch) 24/24 = 24/24. **새 패 0**, 다른 지도·dovre B는 설정이 같음(`cfgdiff.py`), 예외 0, 시간 초과 0.
+- **한계(가장 중요):** 인형 이김의 대부분은 인형 코어 깸이고 인형은 서버 Clankers의 1/3도 못 모은다. 서버에서 첫 습격자가 일찍 죽은 dovre A 판(0-6)과 우리 수입이 멈추지 않은 판(1-3)도 졌다 — 뒤 일꾼과 Ti 경주. 그래서 올려도 "6판 안 1승" 0.25로 본다(3절).
+- 부수 발견: `run120.py`(그리고 v103–v116 실험의 run 스크립트들)는 인형 대본의 `mineaware`·`spikeaware`를 넘기지 않는다 — v120의 "TF 인형 36/36"은 알아채지 못하는 TF 인형의 결과다. `run124.py`는 고쳤다(2.2 끝).
+- samso A(팔 SA1): 시험 중 — 끝나면 2.4절과 이 줄을 채운다.<!--SA1R-->
 
 ## 1. 해독 — 서버 판, Clankers 대 걸어서 닿는 지도의 지는 칸
 
@@ -102,7 +112,7 @@
 | dovre B RUSHT·CUTT s1 | | 1 | 2/2 | 2/2 | – | – | | | | **판까지 같음** |
 
 - 예외(Traceback) 0, 시간 초과 0, 인형 오류 0(바탕과 팔 모두, `--tle 10`).
-- 스위치 작동 확인: 리플레이의 (13,5) 우리 지뢰 개체(놓인 때 r48, CUTT·SENTRY·merch·clk78에서는 안 놓임 — 빌더 3이 r40–52에 맨해튼 6 안에 오지 않음) → "제 몫" = 그 칸에서 적 일꾼이 죽음: 그 길로 오는 Clankers 인형 42/42판(r52·r55). RUSHT·거울·SPIKER·TF는 그 칸을 지나지 않음(처치 0).
+- 스위치 작동 확인: 리플레이의 (13,5) 우리 지뢰 개체(놓인 때 r48, CUTT·SENTRY·merch·clk78에서는 안 놓임 — 빌더 3이 r40–52에 맨해튼 6 안에 오지 않음) → "제 몫" = 그 칸에서 적 일꾼이 죽음: 그 길로 오는 Clankers 인형 42/42판(r52·r55). RUSHT·거울·SPIKER·clankers 인형은 그 칸을 지나지 않음(처치 0), 알아채는 TF 인형은 그 지뢰에 죽지 않음(2.3).
 - 다른 칸: `cfgdiff.py`로 바탕과 DA1의 MAPCFG 차이가 `dovre@2,2` 하나뿐이고 다른 파일은 바이트까지 같음 → 다른 지도와 dovre B는 만들 때부터 같은 설정(`mapid.make_map_player`가 지도·자리 열쇠로만 고름). dovre B RUSHT·CUTT s1은 판까지 같음.
 - 최종 폴더(커밋한 `bots/v15`의 `mkup.py` v75)의 MAPCFG는 DA1과 같고(`cfgdiff.py` 차이 없음), k78a s1·RUSHT s1·CUTT s1·SENTRY s1(자리 A)·RUSHT s1(자리 B)이 DA1과 승자·라운드·두 Ti까지 같음(`fin` 줄).
 - **인형의 이김은 서버 이김이 아니다.** DA1이 Clankers 인형을 이긴 판은 대부분 인형 코어를 깬 판(k87·k78b·clk78b r257–551; 인형은 코어를 막지 않는다)이고, Ti로 이긴 k78a·k80은 우리 10.5–11.1k 대 인형 1.3–1.7k다. 인형은 서버보다 훨씬 덜 모은다(바탕 판에서도 k78a 인형 3.8–6.3k, 그 서버 판의 Clankers는 16.0k). 서버 dovre A에서 우리 Ti가 멈추지 않은(r300 모은 Ti ≥ 1,000) v70+ 4판(04657006·65f87ae0·64b681ae·6190dcc7)도 우리 끝 Ti 1.2–5.7k 대 Clankers 4.0–13.9k로 3판을 졌다(`res/tis.txt`). 그러니 인형이 보여 주는 것은 **r52 처치 → r150 코어 곁 가시 7 → 1, 우리 Ti r150 390 → 750–790(수입 정지가 풀림)**까지이고, 그 뒤 Ti 경주는 미확인이다.
@@ -114,9 +124,9 @@
 |---|---|---|---|---|---|---|---|
 | t88 (TF v88 dovre A, `mineaware`·`spikeaware`) | 1–12 | 12/12 | 12/12 | – | r48 / 0 | 780 → 650 | 바탕은 Ti로 이김(9,170/1,050), DA1은 r369에 TF 인형 코어를 깸(1,760/1,250) |
 
-- 병합 뒤 폴더(origin `8264566` v123까지 합친 `bots/v15`, `mkup.py` v75 hash `c3a3229384125d9e`): MAPCFG는 DA1과 `tjorn@17,13`(v123) 하나만 다르고 다른 파일은 `race_sched.py`·`race_sched_v84.py`(tjorn만)·`race_sched_v123.py`뿐. 자리 A 여덟 판(k78a·k87·t88·RUSHT·CUTT·SENTRY·거울·SPIKER s1)이 DA1과 승자·라운드·두 Ti까지 같음(`mfin` 줄). `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 값 규칙 위반 0.
+- 병합 뒤 폴더(origin `8264566` v123까지 합친 `bots/v15`, `mkup.py` v75 hash `c3a3229384125d9e`): MAPCFG는 DA1과 `tjorn@17,13`(v123) 하나만 다르고 다른 파일은 `race_sched.py`·`race_sched_v84.py`(tjorn만)·`race_sched_v123.py`뿐. 자리 A 여덟 판(k78a·k87·t88·RUSHT·CUTT·SENTRY·거울·SPIKER s1)이 DA1과 승자·라운드·두 Ti까지 같음(`mfin` 줄). `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 값 규칙 위반 0. 그 뒤 origin `d328ed4`(v94 aland B)까지 다시 합친 폴더(hash `5afb8999538ac35a`)는 MAPCFG가 `aland@27,27` 하나, 파일이 `race_sched_v115.py` 하나 더 다를 뿐이다(dovre A의 설정·코드 길은 같음).
 
-@@SA1@@
+### 2.4 samso A — 시험 중<!--SA1T-->
 
 ## 3. 위험과 남은 일
 
@@ -134,7 +144,7 @@
 # $E/games.txt = ops/scoreboard_rows.jsonl의 Clankers 행(v60+, dovre fano hallands samso tjorn), 줄 꼴 `gid seat result ver map`
 # $E/tfgames.txt = 같은 꼴, TF 행 v70+ (dovre A, fano A/B, tjorn A/B, samso A) 중 리플레이 캐시에 있던 126판
 python3 -I $E/ana/heldcheck.py $E/games.txt $E/tfgames.txt  # holdout 0판
-.venv/bin/fcode match replay <match> --game <n> --output $S/srv/<gid>.replay26     # 캐시에 없던 v70+ 17판
+.venv/bin/fcode match replay <match> --game <n> --output $S/srv/<gid>.replay26     # 캐시에 없던 100판
 python3 -I tools/replay/decode.py $S/srv/<gid>.replay26 --out $S/dec/<gid>.json --entities
 bash $E/ana/allres.sh $S                                  # res/*.txt 전부 (raiders, summary, crossing, lead, pergame, tilepass, tis, ourmines, survival)
 python3 -I $E/mkpup124.py $S/srv                          # puppets/
