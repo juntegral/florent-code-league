@@ -345,6 +345,27 @@ MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3)
 # / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
 MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
 
+# v106 N1 (docs/build-v106-trunk-defence-2026-12-01.md, experiments/2026-12-01-v106-trunk-defence/): hallands seat B only
+# (core (28,28)) - unspike.trunk 4: the enemy spike on / beside a cut trunk tile (my belt lost within Chebyshev 4 of my core)
+# is unspike's first target, a spot beside the builder that heals it first (the fortified post of 6ffd100a g6: a Clankers
+# builder at (23,26) against a wall, its spikes on the other three sides), then the cut conveyors are re-laid.
+# Local us-W/L: clk78_hallands_B puppet (from 6ffd100a g6; the v78 folder reproduces the server loss) C0 2/6 -> 6/6 (the C0
+# losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
+# (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
+MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v108 arm S5 (experiments/2026-12-01-v108-samso-fano-a-tf/mk108.py, docs/build-v108-samso-fano-a-tf-2026-12-01.md):
+# samso seat A only (core (3,5)) - land.intercept (icpt.py, v91) armed per builder (eighth element r_arm 14, v108): a
+# builder that saw an enemy builder within r2 64 of my core by r14 spikes beside it whenever it lingers there, while the
+# stock keeps 150 after the spike. TF throws one builder to (9,10) r8 (spike (8,10) r9) that walks past my core and
+# builds every core-killing sentinel ((8,1) r44, (4,0) r52, (3,4) r60 ...; server v44-v78 all lost). It senses my hidden
+# mines beside it (server v69: walked round (4,11); 9 TF games: 109 steps beside a live mine, 0 walked onto one, 62
+# attacks on mines), so the v86 walk-path mines never hit it on the server; a spike does. Unarmed (S1) it lost the
+# mirror 6/6 and SPIKER 6/6 (it chased their r41+ builders); keep 10 (S3) lost the old v48 TF puppet 2/2 (the r15-20
+# spikes took builder 2 off my first Ti harvester). Local us-W/L: new mine-aware TF puppets (V75 L = server L)
+# 5/24 -> 24/24 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY seeds 1-6 the base games, no W->L in 7-12.
+MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3, 6, (3, 5), None, 0, 14)})
+
 # v113 (docs/build-v113-sealed-intake-2026-12-01.md): inari both seats - race.alt "v113" plays race_sched_v113's order
 # (the active TF copy with b0 ending after (0,4) and b1 laying (0,5)..(1,11) from r80): 75,310 / 50 / 73,257 against an
 # idle bot in both seats, TF's server tuple 75,310 / 50 / 73,253 (third tiebreak +4). OFF here: the main session turns it
