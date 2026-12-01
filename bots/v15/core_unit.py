@@ -1025,7 +1025,8 @@ class CoreUnit:
             keep = bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
             if self.lam_on and self.cfg["lam"]["tier"]:
                 keep = max(bc["reserve_ti"], self.lam.rstar)    # econ.tier (v48): R* replaces the spawn keeps
-                if self.cfg["lam"]["hold_all"] and self.n_eco(ct) >= 2 and \
+                ha = self.cfg["lam"]["hold_all"]
+                if ha and (ha is True or "respawn" in ha) and self.n_eco(ct) >= 2 and \
                         ct.get_global_resources() - ct.get_builder_bot_cost() < self.lam.spk_rstar:
                     # lam.hold_all + lam.size (v85): a respawn above two builders also keeps the class-1 R*
                     world_econ.hold(self, ct, "respawn", ct.get_builder_bot_cost())

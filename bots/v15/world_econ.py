@@ -360,7 +360,8 @@ def hold(u, ct, kind, cost):
     kind per unit (debug.mark)."""
     cfg = u.cfg
     lc = cfg["lam"]
-    if not lc["hold_all"] or not lc["tier"]:
+    ha = lc["hold_all"]
+    if not ha or not lc["tier"] or (ha is not True and kind not in ha):
         return False
     r = ct.get_current_round()
     if r >= 990:

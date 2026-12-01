@@ -1682,6 +1682,11 @@ _p("lam.starve", 0, SWITCH)
 #   왜: local v80 vs the server v61 tjorn puppets: R* (104-128) held every harvester build while raids / unspike spikes /
 #   launchers / respawns spent the stock (5-106), no titanium harvester r72-r330: R* was a tax on harvesters only
 #   (AlexT study 7.1: Apollo's reserved ships count as spent for every later choice, strategy.rs:1849-1852).
+#   True holds every kind above; a tuple holds only the kinds named (the mark's <kind>: raid, raid_heal, siege, siege_heal,
+#   passing, finish, strike, throw_spawn, throw_lau, throw_spike, ferry_lau, snatch_lau, ring_barrier, cover_mine,
+#   unspike, sweep, raid_spawn, respawn). Not set anywhere: local tjorn seat A vs CUTT (6 paired seeds) 6/6 -> 0/6 with
+#   lam.size, 3/6 alone, 5/6 without the raid spikes and respawns (held raid / passing spikes let CUTT keep 28-34
+#   conveyors at r150-450 against 14 and build 4 sentinels; the v84 tree already ends the tjorn puppets' starvation).
 #   출처: 상위 팀 모방(AlexT) + 자체 관측. 상태: switch.
 _p("lam.hold_all", False, SWITCH)
 # lam.size — v85 (0 = off, the base): (spk_n, r2_on, r2_off, off_spike, off_core): the threat R* by what the threat can

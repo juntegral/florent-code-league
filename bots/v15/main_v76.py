@@ -1,4 +1,4 @@
-"""V76 + MARK: v75 + lam.hold_all + lam.size (build v85)."""
+"""V76 + MARK: v75 + lam.size (build v85; lam.hold_all off)."""
 from botcore import make_player
 from mapid import make_map_player
 from params import as_cfg

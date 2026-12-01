@@ -130,9 +130,15 @@ V60 = V59  # v60: v59 + map identification with per-map overrides (mapcfg.MAPCFG
 V65 = dict(V60, **{"cpu.hard_us": 6000})  # v65: v60 + a walk that gives way past 6 ms of the turn (docs/build-v65-cpu-2026-11-29.md), main_v65.py
 V74 = dict(V65, **{"end.dump": True})  # v74: v65 + end.dump, the endgame harvester dump (docs/build-v74-endgame-harvesters-2026-11-30.md), main_v74.py
 V75 = dict(V74, **{"tl.plan": (30, 120, 3, 10, 400)})  # v75: v74 (end.dump) + v69 tl.plan (anti-turretless finish)
-V76 = dict(V75, **{"lam.hold_all": True, "lam.size": (1, 64, 100, 40, 100)})  # v76 (build v85): v75 + R* kept by every non-answer spend while a threat is seen + R* sized by the threat (spikes only: 1 spike; sentinel / gunner / core bit: 2) with on r2 64 / keep-on r2 100 / off 40 rounds after the last spike (docs/build-v85-rstar-2026-12-01.md), main_v76.py
-V76H = dict(V75, **{"lam.hold_all": True})  # tried with v76: the hold alone (R* two spikes for any threat)
-V76S = dict(V75, **{"lam.size": (1, 64, 100, 40, 100)})  # tried with v76: the sizing alone
+V76 = dict(V75, **{"lam.size": (1, 64, 100, 40, 100)})  # v76 (build v85): v75 + lam.size, R* sized by the threat (only enemy spikes near my core: 1 spike; an enemy sentinel / gunner or the core's threat bit: 2) with on r2 64 / keep-on r2 100 / off 40 rounds after the last spike; lam.hold_all built but off (tjorn A vs CUTT 6/6 -> 0-5/6 in every form) (docs/build-v85-rstar-2026-12-01.md), main_v76.py
+V76H = dict(V75, **{"lam.hold_all": True})  # tried, not in v76: the hold alone (tjorn A vs CUTT 6/6 -> 3/6)
+V76S = dict(V75, **{"lam.size": (1, 64, 100, 40, 100)})  # = V76 (the sizing alone)
+HOLD_NORAID = ("raid_heal", "siege_heal", "finish", "strike", "throw_spawn", "throw_lau", "throw_spike", "ferry_lau",
+               "snatch_lau", "ring_barrier", "cover_mine", "unspike", "sweep", "raid_spawn", "respawn")
+V76N = dict(V75, **{"lam.hold_all": tuple(k for k in HOLD_NORAID if k != "respawn")})  # tried, not in v76: hold without raid spikes and respawns (CUTT 6/6 -> 5/6, clankers61 end Ti 2,725 -> 1,875)
+V76R = dict(V75, **{"lam.hold_all": HOLD_NORAID})  # tried, not in v76: = V76N without lam.size (no class-1 R*, so no respawn hold): the same games
+V76A = dict(V76S, **{"lam.hold_all": HOLD_NORAID})  # built, not run
+V76B = dict(V76S, **{"lam.hold_all": tuple(k for k in HOLD_NORAID if k != "respawn")})  # built, not run
 V69 = dict(V65, **{"tl.plan": (30, 120, 3, 10, 400)})  # v69: v65 + tl.plan, the anti-turretless plan (from r30 while no enemy sentinel / gunner is known: Voltium first to 400 ammo, the raider's finishing sentinels at ammo 120, up to 3; docs/build-v69-anticlankers-2026-11-30.md), main_v69.py
 V54R = dict(V54, **{"rewatch.on": True, "rewatch.drop": 4, "rewatch.unmapped": True})  # v56 component check
 V54S = dict(V54, **{"lau.snatch": (3, 20, 2)})  # v56 component check
