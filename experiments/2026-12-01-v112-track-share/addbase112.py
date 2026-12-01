@@ -14,7 +14,7 @@ for line in open(res):
     o = json.loads(line)
     k = (o["us"], o["opp"], o["map"], o["seat"], int(o["seed"]))
     done.add(k)
-    if o["us"] != "v75" and (o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0)):
+    if o["us"] != "v75" and (o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0)):
         need.append(("v75",) + k[1:])
 lines = open(jobs).read().splitlines()
 have = set(tuple(l.split()[:4]) + (int(l.split()[4]),) for l in lines if len(l.split()) == 5 and not l.startswith("#"))

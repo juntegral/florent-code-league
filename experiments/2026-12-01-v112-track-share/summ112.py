@@ -32,7 +32,7 @@ for k, o in sorted(R.items()):
     if k[0] != arm:
         continue
     b = R.get(("v75",) + k[1:])
-    acted = o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0)
+    acted = o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0)
     bw = wl(b) if b is not None else ("=" if not acted else "?")
     aw = wl(o)
     flag = ""
@@ -50,6 +50,27 @@ for c in sorted(cells):
     print("== %s %s" % c)
     for r in cells[c]:
         print("  %-22s s%-2d %s/%s r%-4s Ti %s/%s pick %d use %d sp %d go %d kill %d harvL %s/%s %s" % r)
+if "--md" in sys.argv:
+    # one row per (cell, opponent): arm wins / base wins over the seeds, the seeds, flips, marks summed, harvesters lost
+    print("\n| 칸 | 상대 | 씨앗 | 팔 W | 바탕 W | 뒤집힘 | pick / use | 요격 가시 / go / 죽인 적 | 하베스터 잃음 팔 / 바탕 |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for c in sorted(cells):
+        by = defaultdict(list)
+        for r in cells[c]:
+            by[r[0]].append(r)
+        for opp in sorted(by):
+            rs = by[opp]
+            n = len(rs)
+            aw = sum(r[2] == "W" for r in rs)
+            bw = sum((r[2] if r[3] == "=" else r[3]) == "W" for r in rs)
+            unk = sum(r[3] == "?" for r in rs)
+            fl = ", ".join("s%d %s" % (r[1], r[-1].strip()) for r in rs if r[-1].strip())
+            hl = "%s / %s" % (sum(r[12] or 0 for r in rs), sum((r[12] if r[3] == "=" else r[13]) or 0 for r in rs))
+            sd = ",".join(str(r[1]) for r in rs)
+            print("| %s %s | %s | %s | %d/%d | %d/%d%s | %s | %d / %d | %d / %d / %d | %s |" % (
+                c[0], c[1], opp, sd, aw, n, bw, n, " (?%d)" % unk if unk else "", fl or "-",
+                sum(r[7] for r in rs), sum(r[8] for r in rs), sum(r[9] for r in rs), sum(r[10] for r in rs),
+                sum(r[11] for r in rs), hl))
 tot = defaultdict(int)
 for c in cells.values():
     for r in c:

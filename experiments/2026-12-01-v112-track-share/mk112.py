@@ -13,6 +13,7 @@ import sys
 MAPS = ("aland", "andoya", "dovre", "fano", "gotland", "hallands", "heimaey", "lofoten", "samso", "senja", "sognefjord",
         "tjorn")
 R2 = {"aland": 64}
+ZONE = (100, 6, 30, 4, 2, 3, 2, 0)   # guard.zone = v110 Z8/Z10 values (experiments/2026-12-01-v110-zone-guard/mk110.py VAL)
 CORE = {"aland": ((3, 3), (27, 27)), "andoya": ((2, 5), (20, 5)), "dovre": ((2, 2), (27, 27)), "fano": ((3, 3), (11, 11)),
         "gotland": ((2, 2), (32, 32)), "hallands": ((1, 1), (28, 28)), "heimaey": ((3, 5), (21, 13)),
         "lofoten": ((1, 1), (25, 25)), "samso": ((3, 5), (21, 19)), "senja": ((18, 3), (18, 21)),
@@ -24,8 +25,10 @@ def arm(name):
     for m in MAPS:
         r2 = R2.get(m, 50)
         o = {"track.share": (r2, 3)}
-        if name == "A2":
+        if name in ("A2", "A4"):
             o["land.intercept"] = (r2, 10, 3, 6)
+        if name == "A4":
+            o["guard.zone"] = ZONE
         out[m] = o
     return out
 

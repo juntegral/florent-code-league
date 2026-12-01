@@ -124,7 +124,7 @@ def play(job):
     tle = pe = 0
     sp, go, hs, hg = [], 0, 0, 0
     kills = 0
-    tp = tu = 0
+    tp = tu = zg = 0
     tp0 = tu0 = None
     try:
         dd = D.decode(rep, with_entities=True)
@@ -146,6 +146,8 @@ def play(job):
                         elif ln.startswith("DL track.share pick"):
                             tp += 1
                             tp0 = tp0 if tp0 is not None else e[0]
+                        elif ln.startswith("DL guard.zone"):
+                            zg += 1
                         elif ln.startswith("DL track.share use"):
                             tu += 1
                             tu0 = tu0 if tu0 is not None else e[0]
@@ -162,7 +164,7 @@ def play(job):
         d["decode"] = str(ex)[:80]
     d.update({"tle": tle, "pup_err": pe, "ic_spike": len(sp), "ic_heal": hs, "ic_go": go, "ic_hgo": hg,
               "ic_first": sp[0][0] if sp else None, "ic_kills": kills,
-              "tr_pick": tp, "tr_pick0": tp0, "tr_use": tu, "tr_use0": tu0})
+              "tr_pick": tp, "tr_pick0": tp0, "tr_use": tu, "tr_use0": tu0, "zg": zg})
     try:
         os.remove(rep)
     except OSError:

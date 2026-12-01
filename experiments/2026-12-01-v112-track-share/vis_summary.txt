@@ -1,0 +1,51 @@
+$ python3 -I experiments/2026-12-01-v112-track-share/vis112.py <server replays> 4 55
+map seat games seen core none harm_seen harm_core harm_none hc_near6 hc_lead3
+aland      A 4 1288 123 90 50 9 1 5 7
+aland      B 4 1372 779 283 58 31 4 17 25
+andoya     A 4 4529 505 286 70 6 5 6 5
+andoya     B 4 536 0 0 48 0 0 0 0
+dovre      A 4 931 691 60 25 25 3 13 23
+dovre      B 4 253 299 99 19 18 2 6 18
+fano       A 4 2276 2245 163 35 1 3 1 1
+fano       B 4 5785 958 563 66 3 1 3 1
+hallands   A 4 2200 286 57 35 13 0 6 10
+hallands   B 4 1727 168 35 36 3 0 0 3
+heimaey    A 4 702 193 169 32 14 1 11 12
+heimaey    B 4 1463 503 112 81 12 2 11 7
+lofoten    A 4 1957 73 39 43 2 0 2 0
+lofoten    B 4 1019 352 160 12 18 2 3 18
+samso      A 4 2394 492 121 42 2 0 2 1
+samso      B 4 1370 386 112 34 7 3 7 6
+senja      A 4 707 94 108 42 9 3 7 5
+senja      B 4 843 49 71 37 2 4 1 0
+sognefjord A 4 1913 309 191 40 3 2 3 2
+sognefjord B 4 2370 181 197 52 4 2 4 3
+tjorn      A 4 5231 357 111 68 5 2 5 2
+tjorn      B 4 1360 2137 301 14 11 0 5 11
+total      seen=42226 core=11180 none=3328 harm_seen=939 harm_core=198 harm_none=40 hc_near6=118 hc_lead3=160
+
+$ python3 -I experiments/2026-12-01-v112-track-share/vis112.py <server replays> 12 55
+map seat games seen core none harm_seen harm_core harm_none hc_near6 hc_lead3
+aland      A 5 1882 463 109 55 19 1 14 15
+aland      B 7 2325 1661 336 91 59 4 29 52
+andoya     A 12 9368 2337 783 177 20 9 14 18
+andoya     B 12 2680 74 111 162 2 3 2 0
+dovre      A 12 3516 1811 1062 77 139 9 38 129
+dovre      B 12 4104 3800 309 74 49 6 16 45
+fano       A 12 9358 3283 873 107 5 11 5 5
+fano       B 12 14730 2849 1188 167 14 6 12 7
+hallands   A 12 5444 1198 263 150 27 9 18 19
+hallands   B 12 3491 598 59 105 21 3 4 17
+heimaey    A 12 2386 593 526 117 29 12 25 23
+heimaey    B 12 4584 1355 407 234 23 5 22 13
+lofoten    A 4 1957 73 39 43 2 0 2 0
+lofoten    B 12 1882 1592 660 28 86 10 14 86
+samso      A 12 5099 790 258 112 5 2 5 4
+samso      B 4 1370 386 112 34 7 3 7 6
+senja      A 12 2102 244 356 92 17 11 15 5
+senja      B 12 3764 417 318 122 13 8 3 7
+sognefjord A 12 6592 599 382 165 18 5 17 16
+sognefjord B 12 4711 415 445 153 14 17 13 9
+tjorn      A 12 10853 640 309 203 8 3 8 3
+tjorn      B 12 5303 5321 1169 69 36 4 21 36
+total      seen=107501 core=30499 none=10074 harm_seen=2537 harm_core=613 harm_none=141 hc_near6=304 hc_lead3=515

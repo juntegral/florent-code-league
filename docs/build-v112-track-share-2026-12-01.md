@@ -1,0 +1,72 @@
+# v112 짓기: P1 `track.share` 지도·자리별 시험 (2026-12-01)
+
+실험 폴더 `experiments/2026-12-01-v112-track-share/`. 올리지 않음(메인 세션이 정함). 출발: `docs/nypc-port-plan-2026-12-01.md` P1(`bots/v15/foetrack.py`), 스모크 `experiments/2026-12-01-nypc-port/smoke.txt`.
+
+## 결과 한 줄
+
+RESULT_LINE
+
+## 1. 왜 (코드에서 찾은 원인)
+
+- 코어는 적 빌더 칸을 저장소(`S_ENEMY` kind 2)에 **자기가 맞는 동안에만** 쓴다(`bots/v15/core_unit.py` `sense`: `hp < max or r < threat_until`일 때만 `tk = 2`).
+- 빌더는 kind 2를 읽지 않는다(`Builder.read_comms`는 kind 1 포탑만 처리).
+- 그래서 `land.intercept`(`icpt.step`)는 **빌더 자기 시야(r² 20)의 침입자에게만** 반응하고, 코어가 보는 것(r² 36)에는 반응하지 않는다.
+- P1 `track.share`: 코어가 매 라운드 우리 쪽 반에서 가장 가까운 침입자를 kind 2로 쓰고(포탑과 겹치면 홀수 라운드만), 빌더가 판(`b.trk`)에 넣어, `land.intercept`가 자기가 못 보는 "머무는" 침입자에게도 가시를 짓거나 걸어간다(표시 `DL track.share use`).
+
+## 2. 팔 (`mk112.py`)
+
+| 팔 | 내용 | 비고 |
+|---|---|---|
+| 바탕 v75 | 이 짓기 시작 때의 `bots/v15`(`mkup.py`) | `land.intercept`는 andoya A·aland A에만 켜져 있음 |
+| A1 | `track.share` (r2, 3)만, 12개 지도 | 소비자는 `icpt.step`뿐 → `land.intercept`가 꺼진 칸에서는 저장소의 홀수 라운드 포탑 칸만 바뀜. andoya A·aland A에서는 A2와 같은 설정 |
+| A2 | A1 + `land.intercept` (r2, 10, 3, 6) 두 자리, 12개 지도 | r2 = aland 64, 나머지 50 (v104 팔 I와 같은 값) |
+| A4 | A2 + `guard.zone` (100, 6, 30, 4, 2, 3, 2, 0) | v110 Z8/Z10 값, 머지된 코드(zguard가 `foetrack.foes`·`cands`를 먹음)로 만든 폴더 |
+| A3 | A2 + P2 `guard.assign` | **짓지 않음**: 계획 추정 1일(헝가리안 배정 + `dec_line.make_alerts` 교체). 이 짓기 시간(2.5시간) 안에 시험까지 못 함 |
+
+봉인 지도(inari·oresund·varanger)는 건드리지 않는다. 받아들인 칸은 자리 열쇠(`map@x,y`, `mapid.py`)로만 써서 다른 자리는 판마다 같다.
+
+## 3. 시험 방법
+
+- 로컬 `--tle 10`, 동시 2판(`run112.py --par 2`), 리플레이는 읽은 뒤 지움.
+- 판마다(우리 자리 기준): 승패, Ti, `track.share pick`(코어가 새 칸을 쓴 수)·`use`(빌더가 판의 침입자로 가시·걷기를 한 수), 요격 가시·go 수, 요격 가시 곁 20라운드 안에 죽은 적 빌더(`ic_kills`), 우리 하베스터 잃은 수(`harv_lost`), 예외·시간 초과·인형 오류.
+- **켜지지 않은 판은 바탕 판이다**(v104와 같은 논리): 코어가 한 번도 고르지 않았고(`pick` 0) 요격이 한 번도 움직이지 않았으면(가시 0, go 0) 저장소와 모든 빌더의 차례가 바탕과 같다. 그런 판은 `=`로 적고, 바탕은 팔이 움직인 판에만 돌린다(`addbase112.py`).
+- 받는 기준(과제): 그 칸에서 RUSHT·CUTT·거울에 새 패 0, 예외 0, 시간 초과 0, 두 린트 0.
+
+## 4. 서버 판에서 조건이 얼마나 서나 (`vis112.py`, `vis_summary.txt`, 재현)
+
+서버 패(v55 이상, 지도·자리마다 가장 새 4판, 리플레이가 있는 것; gotland는 해당 판 없음). 라운드마다 우리 쪽 반·우리 코어 r² 50(aland 64) 안의 적 빌더를 셋으로 나눴다: **seen** = 우리 빌더 하나라도 r² 20 안(지금도 `icpt`가 봄), **core** = 코어 r² 36 안인데 우리 빌더 누구도 r² 20 안에 없음(**`track.share`만 더하는 경우**), none = 둘 다 아님. 그리고 그 판에서 우리 코어 r² 50 안 우리 쪽에 선 적 가시·포탑·발사대·장벽을, 지은 빌더(체비셰프 2 안의 가장 가까운 침입자)가 어느 경우였는지로 셌다.
+
+칸마다 가장 새 12판(모자라면 있는 만큼, 239판; 처음 4판짜리 셈도 같은 파일에 있음). core 짓기에는 두 가지를 더 셌다: **near6** = 그 라운드에 우리 빌더 하나가 그 침입자에서 체비셰프 6 안(= `land.intercept`의 `walk`, 이 안이어야 걸어감), **lead3** = 그 침입자가 짓기 전 3라운드 이상 이어서 core 경우였음(공유가 앞서 알려 줄 수 있었던 시간).
+
+- 합: 침입자 라운드 seen 107,501 / **core 30,499 (20%)** / none 10,074. 해로운 짓기 seen 2,537 / **core 613 (19%)** / none 141. core 613 중 near6 304(50%), lead3 515(84%).
+- core 짓기가 많은 칸(core / near6): dovre A 139/38, lofoten B 86/14, aland B 59/29, dovre B 49/16, tjorn B 36/21, heimaey A 29/25, hallands A 27/18, heimaey B 23/22, hallands B 21/4, andoya A 20/14, aland A 19/14, sognefjord A 18/17, senja A 17/15.
+- 적은 칸: fano A 5, samso A 5, lofoten A 2, andoya B 2, tjorn A 8 — 이 칸들은 침입자가 **이미 빌더 시야 안에서** 짓는다(fano A seen 107 대 core 5).
+- 뜻: P1이 노린 칸(계획 4절의 samso A·fano A)은 공유가 더할 정보가 거의 없다. 코어만 본 짓기는 dovre·lofoten B·aland B·tjorn B·heimaey·hallands A에 몰려 있고, 그중 dovre A·lofoten B는 우리 빌더가 6칸 밖이라 요격이 걸어가지도 못한다. 그래서 시험의 뒷순위를 aland B·dovre·lofoten B·heimaey·hallands A·tjorn B로 옮겼다(추론: 서버 **패**만 셌고, 이긴 판은 세지 않았다. 지은 빌더는 체비셰프 2 안의 가장 가까운 침입자로 근사).
+- 주의: icpt의 "머묾"(직전 라운드에 본 칸과 체비셰프 1)은 한 칸씩 걷는 빌더면 늘 참이다. 그래서 "머무는 침입자"는 사실상 "두 라운드 이어 보인 침입자"다(`icpt.py` `foes`, `foetrack.lingered`). 셈에서 따로 나누지 않았다.
+
+## 5. 결과 (us W/L)
+
+RESULTS
+
+## 6. K5
+
+K5_SECTION
+
+## 7. 남은 위험·미확인
+
+- **`use` 표시는 행동이 아니다.** `icpt.step`은 `go` 표시를 남긴 뒤 `b.go`가 "moved"/"wait"이 아니면 차례를 돌려준다. 그래서 `use`가 있어도 판이 바탕과 같을 수 있다(andoya A 거울 씨앗 1: use 7, go 8인데 Ti 13,200 = 13,200, 하베스터 잃음 3 = 3).
+- **A1만으로는 소비자가 없다.** `land.intercept`(또는 `guard.zone`)가 꺼진 칸에서 `track.share`는 저장소의 위협 칸만 바꾼다(포탑과 겹치는 라운드의 홀수 라운드). 빌더가 그 칸을 쓰는 곳은 `icpt.step`·`zguard`뿐이다(`builder.py` `read_comms`, grep `en[5]`).
+- **인형은 반응하지 않는다.** 바탕이 이미 이기는 인형(tf66_andoya_A 등)은 서버 패를 재현하지 못하므로 "해 없음, 이득 미증명"만 말한다.
+- 바탕은 이 짓기 시작 때의 코드다. 그 뒤 브랜치에 들어온 `throwraid.py`(포위 습격자 TLE 고침, 57/57 같은 판)와 v110 `zguard.py`(꺼짐)는 받아들인 칸의 설정과 겹치지 않는다(추론).
+
+## 8. 명령 (레포 뿌리, S = 스크래치 `v112`, E = experiments/2026-12-01-v112-track-share)
+
+```
+python3 -I experiments/2026-11-29-v37/mkup.py $S/up --src bots/v15 ; python3 -I bots/arch/mk.py $S/arch
+python3 -I $E/mk112.py $S/up/v75 $S/up A1 A2          # A4: mkup of the merged code into $S/up2, then mk112.py $S/up2/v75 $S/up A4
+python3 -I $E/run112.py $S $E/jobs112.txt $S/res.jsonl --par 2     # re-reads the jobs file; replays deleted after decoding
+python3 -I $E/addbase112.py $S/res.jsonl $E/jobs112.txt             # base games for the arm games where a switch acted
+python3 -I $E/summ112.py $S/res.jsonl A2 [--md]
+python3 -I $E/vis112.py <server replays> 12 55                       # section 4
+python3 -I $E/mk112.py --write A2 MAP:SEAT                           # accepted cells only (seat key)
+```
