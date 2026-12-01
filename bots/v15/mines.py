@@ -26,3 +26,31 @@ def hit(ct, P):
         ct.fire(P)
         return True
     return False
+
+
+# mines.raid (v95, docs/build-v95-clankers-mines-2026-12-01.md): the walks without map memory (race_sched RaceBuilder /
+# Keeper, race_tree, throwraid Raider) check the next tile before a step. Set per unit (botcore, at the unit's creation).
+_RAID = {"on": False, "cfg": None}
+
+
+def configure(cfg):
+    _RAID["on"] = bool(cfg["mines"]["raid"])
+    _RAID["cfg"] = cfg
+
+
+def step_guard(ct, d):
+    """True when the step in direction d may be taken. With mines.raid on, an empty next tile the builder can fire at
+    holds a hidden enemy mine (as probe): it is attacked instead (hit) and the step is not taken. When the check cannot be
+    made this turn (no action, Ti < 2) the step is taken as before the switch. Never raises."""
+    if not _RAID["on"]:
+        return True
+    try:
+        P = ct.get_position().add(d)
+        if not ct.is_tile_empty(P) or not ct.can_act() or ct.get_global_resources() < 2 or not ct.can_fire(P):
+            return True
+        did = hit(ct, P)
+        from run_dlog import dl
+        dl(_RAID["cfg"], ct, "mines.raid", "hit", "at=%d,%d fired=%d" % (P.x, P.y, int(did)), (P.x, P.y))
+        return False
+    except Exception:
+        return True

@@ -23,6 +23,7 @@ lost twice ("lost"). Then the builder walks back to the tile its order expects (
 and goes on with the order late (after the cap: normal play, race.adopt). Marks: "race-branch <name> r<round> b<k>
 E=x,y", "race-duel b<k> r<round> build|end <why> ..."."""
 from fcode import Direction, EntityType, Environment, Position
+import mines
 
 DUEL_CLOCK = 45     # rounds a duel may last after its branch fired
 DUEL_WAIT = 22      # rounds to reach the stand and build the spike before giving up
@@ -351,7 +352,7 @@ class Tree:
         while prev[u] != start:
             u = prev[u]
         dd = pos.direction_to(Position(u[0], u[1]))
-        if ct.can_move(dd):
+        if ct.can_move(dd) and mines.step_guard(ct, dd):
             ct.move(dd)
         return True
 

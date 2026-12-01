@@ -40,7 +40,7 @@ CFG_LAYOUT = (
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
     ("volt", ("harvesters", "max_chain", "first", "retry", "keep")),
-    ("mines", ("detect", "clear")),
+    ("mines", ("detect", "clear", "raid", "react")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
                 "reburst_shots", "depart", "finish")),
@@ -83,7 +83,7 @@ CFG_LAYOUT = (
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
     ("antilau", ("tiles", "keep", "mode")),
-    ("throw", ("raid", "keep")),
+    ("throw", ("raid", "keep", "siege")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -246,6 +246,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "heal"): (223, 120, 77),
     ("econ.lambda", "volt"): (223, 160, 77),
     ("econ.lambda", "starve"): (223, 200, 77),   # v87: lam.starve fired (a harvester / chain build kept no R*)
+    ("mines.raid", "hit"): (231, 40, 77),
+    ("mines.react", "lay"): (240, 160, 40),   # v99: a reactive mine on an enemy builder's next tile
+    ("mines.react", "kill"): (240, 60, 40),   # v99: my reactive mine vanished and its enemy builder is no longer seen
+    ("mines.react", "gone"): (200, 200, 40),  # v99: my reactive mine vanished, its enemy builder still seen   # v95: a walk without map memory found an enemy mine on its next tile
     ("raid.ferry", "build"): (224, 40, 77),
     ("raid.ferry", "throw"): (224, 80, 77),
     ("raid.ferry", "landed"): (224, 120, 77),
@@ -280,6 +284,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
     ("throw.raid", "spike"): (230, 160, 77),
+    ("throw.siege", "spike"): (236, 40, 120),
+    ("throw.siege", "barrier"): (236, 80, 120),
+    ("throw.siege", "wait"): (236, 120, 120),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1185,6 +1192,21 @@ _p("mines.detect", True, DEFAULT)
 # mines.clear — a found enemy mine is removed.
 #   왜: docs/strategy-v2.md 다-3. 출처: docs/strategy-v2.md:303. 상태: default.
 _p("mines.clear", True, DEFAULT)
+# mines.raid (v95) — the walks that had no mine check (race orders and their keepers, race trees, throw.raid raiders) check
+#   the next tile the same way (mines.step_guard): an enemy mine there is attacked, not stepped on.
+#   왜: Clankers lays its mines in its own half (368 of 376 in 474 server games v60-v71), 64% of them kill one of my
+#   builders within a median 4 rounds of laying (242 builders); 132 of those were walking, not landing
+#   (docs/build-v95-clankers-mines-2026-12-01.md 1). 출처: experiments/2026-12-01-v95-clankers-mines/rules_table.txt.
+#   상태: switch.
+_p("mines.raid", False, SWITCH)
+# mines.react (v99) — (rad, keep, cap, walk): a home builder that sees an enemy builder within Chebyshev rad of my core
+#   block lays a mine on its next tile (heading, then nearer my network, then the other empty orthogonal neighbours) when
+#   it stands beside that tile (walk 1: after one step), at most cap mines per enemy builder per builder of mine, keeping
+#   keep Ti and, under a turret threat, the threat R* (rmine.py).
+#   왜: Clankers' mines are reactive: 242 of 376 killed our builder, 160 laid beside a standing victim that stepped on it
+#   a median 4 rounds later; our pre-laid mines kill 2 % (docs/build-v99-reactive-mines-2026-12-01.md 1).
+#   출처: experiments/2026-12-01-v99-reactive-mines/study_summary.txt. 상태: switch.
+_p("mines.react", False, SWITCH)
 
 # =====================================================================================================================
 # dec_raid: one idle home builder spikes the enemy's lines when my inflow is dry (spikes.raid, core_unit.raid_step)
@@ -1821,6 +1843,12 @@ _g("choke")
 _p("choke.mines", False, SWITCH)
 # choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
 _p("choke.n", 1, UNDECIDED)
+# choke.order — v93 (False = off, the base: the nearest kept tile first): True = the kept tiles in their listed order
+#   (the first one still without a building of mine). Marks as choke.mines.
+#   왜: fano seat A (docs/build-v93-fano-2026-12-01.md): the first walker of Clankers / Coreflood / Fable / Pantheon
+#   crosses (6,6) r8-12 and (5,6) r12-13 in every server game v61-v69, but nearest-first laid the v64 TF tiles
+#   (8,4)-(10,4) r6-11 first and (6,6) only r32 (local, puppet clk69_fano_A seed 1). 출처: 자체 관측. 상태: switch.
+_p("choke.order", False, SWITCH)
 
 # =====================================================================================================================
 # land (v67, docs/build-v67-throwmaps-2026-11-30.md): mines on the enemy's landing tiles on the width-2 pit maps.
@@ -1933,6 +1961,19 @@ _g("throw")
 _p("throw.raid", False, SWITCH)
 # throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
 _p("throw.keep", 40, UNDECIDED)
+# throw.siege — v98 (False = off, the base): False or (dmax, bar, hvd): a landed throw.raid raider works the enemy core's
+#   ring instead of any line it sees. Spike spots are free tiles at Chebyshev 2..dmax of the enemy core block, scored
+#   2 x enemy conveyors / splitters / harvesters touching it + the enemy core entrances (the 8 tiles orthogonally touching
+#   the core block) touching it that no spike of mine covers yet; enemy harvesters within Chebyshev hvd of the core count
+#   at any distance <= dmax + 1. With nothing to spike and bar True, it puts a barrier on a free entrance tile or a free
+#   Ti ore tile within Chebyshev 3 of the enemy core (a tile a line or a harvester needs); bar 2 puts the barrier on a
+#   free core-side Ti ore tile (Chebyshev <= 3) before any spike. Then it waits on the Chebyshev 3 ring. Marks: DL throw.siege spike / barrier / wait.
+#   왜: O(1) beat Clankers on sognefjord (48a73b2b g1, core kill r553) by two builders thrown at r17/r19 that stayed
+#   at Clankers' core all game: spike (28,12) r27 killed the two core-side harvesters, 4 spikes at Chebyshev 2 covering
+#   all 8 entrances ((30,12)(32,9)(35,11)(33,14)), barriers on 3 entrances and the 2 core-side ore tiles; Clankers'
+#   collected Ti stopped at 440 from r100. Our raiders (same landing (19,13)) spiked mid-map lines: 0-2 spikes near
+#   Clankers' core, Clankers 16-19k. 출처: docs/build-v98-others-defence-2026-12-01.md. 상태: switch (False; MAPCFG only).
+_p("throw.siege", False, SWITCH)
 
 
 # =====================================================================================================================

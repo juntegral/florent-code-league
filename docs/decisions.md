@@ -1903,3 +1903,25 @@
 - v87 sognefjord `lam.starve`: Clankers 상대 0–17 → 0–9 → 끔.
 - 교환비 표(docs/exchange-2026-12-01.md): Clankers는 교환비 ≈3·코어 피해 0·Ti 경주 패(우리 패 1,000판 중 623판이 모은 Ti), TF·Pantheon·Merch·Fable은 코어 피해. 막힌 지도는 침입 0(322판).
 - 사용자 관찰(출처: 사용자): Clankers는 지뢰를 놓는 자리 규칙("지뢰 정석")이 있다 — v95 짓기로 해독·대응.
+
+## 2026-12-01 10:1x UTC — v93 fano: 바꾼 것 없음, 2차(v96)로
+- 원인(서버 85판): Clankers 상대 Ti 경주 0–31(우리 10–230 Ti 대 10–13k). Clankers 첫 일꾼이 매 판 같은 길로 와서 첫 가시 6개 중 5개를 우리 쪽에(A: (6,6) r11·(5,6) r12, B: (9,7) r12·(10,7) r13). B 자리는 v70 TF 지뢰 목록을 14–78번 다시 깔아 스스로 굶음.
+- 네 갈래 모두 새 패(RUSHT·거울·CUTT)로 탈락. 대각 가시 고리는 충실한 판테온 인형 A를 L r131→W r314로 뒤집지만 조건 없이 켜면 RUSHT·거울에 짐 → v96: 조건(r12까지 코어 근처 적 일꾼) 붙인 고리, B 자리 TF 지뢰는 TF일 때만, (10,7)/(9,7) 지뢰.
+- 결정성 확인: 부하 18에서 aland 대 RUSHT 같은 시드 두 번 같은 결과(W r1000 Ti 10,390). 에이전트가 본 r841/r769 차이는 이것으로는 재현 안 됨(v96이 낮은 부하로 다시 확인).
+
+## 2026-12-01 10:1x UTC — 상대 꼴 봇(docs/archetypes-2026-12-01.md)
+- SPIKER(Clankers 꼴)·SENTRY(TF 꼴)·FASTECO(Merch 꼴), V75를 감싸 자기 유닛만 다르게. V75 자체는 그대로(해시 308c4f5be8e284c8).
+- 충실도 6칸 중 2칸: SPIKER hallands B(3/3 재현), SENTRY samso A(승자 3/3). 나머지는 "그 꼴 상대로 해 없음" 확인용으로만. 경제가 V75라 상위 팀 Ti(15–18k)를 못 냄.
+- 판정 도구 `tools/gate.py`(변화×상대 표, 최악 칸 비교). 예: hallands B v88 — RUSHT 4/6→6/6, 최악(SPIKER 0/6)은 같음 → 나빠지지 않음. hallands B의 남은 구멍은 Clankers 꼴 굶기.
+
+## 2026-12-01 10:2x UTC — v72 올림(inari·varanger TF 최신 순서 + 두 스위치 끔)
+- 무엇: inari·varanger 두 자리에 TF의 v70 무렵 새 순서(A 자리 순서 + B 자리 점대칭), 검증으로 끈 두 스위치(samso v86, sognefjord starve), oresund 끝 표시만.
+- 근거: 서버 v70·v71 TF 상대 보유 Ti로 짐 — inari 우리 73,236 대 TF 73,240, varanger 231 대 236. TF 일꾼 4가 끝까지 살아 r983–992에 죽은 컨베이어 11개를 치우고 r997·r999에 일꾼 2개. 로컬에서 두 자리 모두 TF와 정확히 같은 값. oresund는 어느 팀도 25,340/8/214를 넘지 못함(240개 변화 0번) → 바꾸지 않음. 옛 TF·Clankers·Coreflood 인형 48/48, 다른 지도 같음, 예외 0. 메인 점검 inari·varanger·sognefjord 두 자리 RUSHT 6승(us).
+- 발견: `extract_sched.py`가 상대의 철거(destroy)를 빠뜨림(inari 11개 중 6개) — 다른 지도의 추출 순서에도 영향 가능 → 감사 필요.
+- 예측(K5): inari·varanger 대 TF 0.45, oresund 대 TF 0.48·다른 팀 0.95.
+
+## 2026-12-01 11:0x UTC — v73 올림(sognefjord 지뢰 확인 걸음) + Clankers "지뢰 정석" 판정
+- Clankers 지뢰는 고정 정석이 아님(서버 474판): 376개 중 368개가 자기 쪽, 우리 침입 일꾼이 밟기 중앙값 4라운드 전에 그 칸에, 64%가 죽임, 판 사이 같은 칸 0% → 반응형 지뢰. 우리 진영을 부수는 것은 가시(우리 쪽 5,915개, 판당 12.5, sognefjord 26, 89%가 우리 컨베이어 옆). 우리 미리 깐 지뢰는 판당 23.5개 중 2.0%만 죽임(samso 3,295개에 2).
+- 무엇: `mines.raid`를 sognefjord에만(정석·나무·던지기 습격 걸음이 다음 칸의 숨은 지뢰를 확인하고 치움). 근거: 거울 A 0/7→6/7(새 시드 5/6 뒤집힘), 지뢰에 죽은 우리 일꾼 41→0, RUSHT·CUTT·SPIKER 새 패 0. 메인 점검: v72와 짝 2판 1승 1패, RUSHT 두 자리 승, 예외 0.
+- 다음: 반응형 지뢰(보이는 적 일꾼이 밟을 칸에) v99, 지뢰 수비 정석 v97은 고정 경로 칸만 + 낭비 줄이기로 고침.
+- 예측(K5): Clankers sognefjord 0.05, 지뢰를 쓰는 상대 sognefjord 0.3.

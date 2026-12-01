@@ -7,6 +7,7 @@ from fcode import EntityType, Team
 import builder
 import core_unit
 import enddump
+import mines
 import race_sched
 import throwraid
 import turret
@@ -101,6 +102,7 @@ def make_player(cfg):
                 if self.dump is not None:
                     self.kind = "dump"
             if self.kind is None:
+                mines.configure(cfg)     # mines.raid (v95): this unit's setting for the walks without map memory
                 et = ct.get_entity_type()
                 # v82 (docs/build-v82-sognefjord-2026-12-01.md): a raider born on a throw.raid round and my launcher on
                 # its L tile go first, so throw.raid also runs beside a race order (sognefjord); off-raid maps: unchanged

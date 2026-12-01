@@ -41,6 +41,10 @@ def _init(b):
             b.lm_n = seat_opts(b.cfg, e)[0]
             b.lm_from = int(e[2].get("from", 0)) if len(e) > 2 and isinstance(e[2], dict) else 0   # v76: seat start round
             b.lm_trig = tuple(e[2]["trig"]) if len(e) > 2 and isinstance(e[2], dict) and e[2].get("trig") else None  # v86
+            # v97 (docs/build-v97-mine-doctrine-2026-12-01.md): seat option "order": the listed tiles in list order (the
+            # first still without a building of mine), not the nearest of the first three; tools/minelist.py orders the
+            # list by the enemy's first-visit round (deadline)
+            b.lm_order = bool(e[2].get("order")) if len(e) > 2 and isinstance(e[2], dict) else False
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -161,7 +165,10 @@ def step(b, ct, r):
     if not todo:
         return False
     pos = ct.get_position()
-    v = min(todo[:HEAD], key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
+    if getattr(b, "lm_order", False):
+        v = todo[0]                 # v97: list order (deadline order)
+    else:
+        v = min(todo[:HEAD], key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
     kd = b.lm_kind.get(v)
     if ct.get_global_resources() - _cost(ct, kd) < b.cfg["land"]["keep"]:
         return False
