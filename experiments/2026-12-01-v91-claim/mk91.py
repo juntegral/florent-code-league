@@ -21,6 +21,7 @@ ARMS = {
     "I": {"andoya": {"land.intercept": ICPT}},
     "IC": {"andoya": {"land.intercept": ICPT,
                       "land.mines": (1000, ((2, 5), A_LIST), ((20, 5), B_LIST + B_CLAIM))}},
+    "IA": {"andoya": {"land.intercept": ICPT + ((2, 5),)}},
     "C": {"andoya": {"land.mines": (1000, ((2, 5), A_LIST), ((20, 5), B_LIST + B_CLAIM))}},
 }
 

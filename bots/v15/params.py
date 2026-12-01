@@ -1857,7 +1857,8 @@ _p("land.keep", 10, UNDECIDED)
 #   docs/build-v71-midmaps-2026-11-30.md; TF seals both 3-wide corridors by r51-75 with spike + barriers + mines and is
 #   never reached). Meant only for MAPCFG. 상태: switch.
 _p("land.first", False, SWITCH)
-# land.intercept — v91 (False = off, the base): (r2, keep, cap, walk). A home builder that sees an enemy builder
+# land.intercept — v91 (False = off, the base): (r2, keep, cap, walk[, core tile]); with a fifth element only the seat
+#   whose core stands there. A home builder that sees an enemy builder
 #   lingering within r2 of my core (it stood within Chebyshev 1 of a tile seen there last turn), with no spike of mine
 #   beside it, builds a spike on a free tile beside it while the stock keeps `keep` after the spike; else the nearest of
 #   my builders within `walk` (Chebyshev) walks there. At most `cap` spikes per builder, one per 4 rounds (icpt.py).

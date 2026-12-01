@@ -15,7 +15,7 @@ mine within Chebyshev 1 of it, and the stock keeping `keep` after a spike: build
 it that it can build on now; else, when it is the nearest of my builders it sees and within `walk` steps (Chebyshev), it
 walks to an orthogonal neighbour of such a tile. At most `cap` spikes per builder, one per 4 rounds. A spike that cannot
 be placed within TRY rounds of going for it is given up. Marks: DL land.intercept spike / go.
-Setting: land.intercept = (r2, keep, cap, walk) or False."""
+Setting: land.intercept = (r2, keep, cap, walk[, my core tile: that seat only]) or False."""
 from fcode import EntityType, Position
 
 from mapmem import K_TUR
@@ -35,6 +35,8 @@ def step(b, ct, r):
     c = b.core_xy()
     if c is None:
         return False
+    if len(cfg) > 4 and cfg[4] is not None and tuple(cfg[4]) != tuple(c):
+        return False                # a fifth element names the one seat (my core tile) it is on for
     r2, keep, cap, walk = cfg[0], cfg[1], cfg[2], cfg[3]
     me = ct.get_team()
     seen = set()

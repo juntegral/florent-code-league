@@ -270,3 +270,12 @@ MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"land.mines": (1000, ((27, 27
 # a builder whose order ended goes in the same turn (race.die_now): our copy's stock 226 -> 231 = TF's, so the r1000
 # tiebreak (64,440 / 27 harvesters / 231) is a coin flip instead of a sure stock loss.
 MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
+
+# v91 arm IA (experiments/2026-12-01-v91-claim/mk91.py, docs/build-v91-claim-intercept-2026-12-01.md): andoya seat A only
+# (core (2,5)) - land.intercept (icpt.py): a home builder builds a spike beside an enemy builder that lingers within r2 50
+# of my core (TF's thrown builders stand 5-80 rounds by my core and build the sentinels that kill it: server v58-v66 L
+# r127 core, never hit before their first build in 98 % of andoya A losses, ammo 0). Local paired seeds: faithful TF
+# puppet tf66_andoya_A (v75 reproduces the server r128 core loss in seeds 1 / 3) 4/6 -> 6/6, fresh seeds 7-12 6/6;
+# V75 mirror seat A 2/4 -> 4/4; RUSHT / CUTT seat A identical. Seat B left out: there the switch lost mirror games
+# (seat B 2/4 -> 0/4 alone, two r287 core losses).
+MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
