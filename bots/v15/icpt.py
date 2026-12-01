@@ -43,6 +43,9 @@ def step(b, ct, r):
         return False
     if len(cfg) > 4 and cfg[4] is not None and tuple(cfg[4]) != tuple(c):
         return False                # a fifth element names the one seat (my core tile) it is on for
+    if len(cfg) > 6 and cfg[6] and r < cfg[6]:
+        return False                # v108: a seventh element r_from - off before that round (fano A: TF's r5-11 spiker
+        #                             is already met by my opening spikes; the target is its r18+ walker)
     r2, keep, cap, walk = cfg[0], cfg[1], cfg[2], cfg[3]
     h2 = cfg[5] if len(cfg) > 5 and cfg[5] else 0
     me = ct.get_team()
@@ -67,6 +70,18 @@ def step(b, ct, r):
     prev = b.ic_prev if b.ic_prev_r == r - 1 else set()
     b.ic_prev = seen
     b.ic_prev_r = r
+    if len(cfg) > 7 and cfg[7]:
+        # v108: an eighth element r_arm - this builder intercepts only after it has itself seen an enemy builder within
+        # r2 of my core by round r_arm (samso A: TF's thrown builder lands (9,10) r8 and walks past my core r19-27; the
+        # V75 mirror's / SPIKER's builders come in r41+ / r56+, and intercepting them lost 6/6 and 6/6). Mark: DL
+        # land.intercept arm.
+        if not getattr(b, "ic_armed", False):
+            if seen and r <= cfg[7]:
+                b.ic_armed = True
+                q = min(seen)
+                dl(b.cfg, ct, "land.intercept", "arm", "foe=%d,%d" % (q[0], q[1]), q, b)
+            else:
+                return False
     if b.ic_k >= cap or r - b.ic_r < 4:
         return False
     foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev)]
