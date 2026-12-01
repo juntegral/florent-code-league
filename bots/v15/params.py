@@ -82,6 +82,7 @@ CFG_LAYOUT = (
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
+    ("guard", ("zone",)),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
@@ -277,6 +278,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
+    ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
+    ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
+    ("guard.zone", "hold"): (120, 160, 255),   # v110: a guard holds its tile (no better tile within Manhattan 5)
     ("land.ring", "spike"): (239, 40, 77),
     ("land.ring", "mine"): (239, 80, 77),
     ("land.ring", "rest"): (239, 120, 77),
@@ -1941,6 +1946,24 @@ _p("land.intercept", False, SWITCH)
 #   출처: docs/pantheon-center-2026-12-01.md (R1-R7), docs/build-v94-ring-intercept-2026-12-01.md.
 #   상태: switch (False; per-map overrides only).
 _p("land.ring", False, SWITCH)
+
+# =====================================================================================================================
+# guard (v110, docs/build-v110-zone-guard-2026-12-01.md): the distance-edge guard of my harvesters and core-side line.
+# zguard.py (Builder.turn branch, after land.intercept)
+# =====================================================================================================================
+_g("zguard")
+
+# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z]). While an enemy builder is seen within r2 of my
+#   core, the n of my builders I see with the lowest score max_t(|me - t|_1 - |enemy - t|_1) over the critical tiles t
+#   within Manhattan h of it (free tiles beside my harvesters, and beside my line within Chebyshev z of my core block)
+#   guard: a spike beside an urgent intruder (within Manhattan 2 of a critical tile, or standing still), else a mine on
+#   its next step, else a walk to a better-scoring tile within Manhattan 5, else hold. A guard with its own task guards
+#   only while urgent. Spends keep `keep`, obey the threat R* (world_econ.hold "zguard"), at most cap per builder.
+#   Marks: DL guard.zone spike / mine / go / hold.
+#   왜: 사용자 아이디어 "거리 우위 수비"(출처: 사용자, docs/RULINGS.md 2026-12-01 16:1x): our builders did not answer
+#   enemy builders on our side (fano A sentinel (3,7), samso A tempo, hallands B (23,26) spike fort). Builders move only
+#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. 상태: switch (False; per-map overrides only).
+_p("guard.zone", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.

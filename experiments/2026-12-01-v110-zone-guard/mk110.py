@@ -1,0 +1,52 @@
+"""v110 arms: a copy of the base upload folder (mkup.py of bots/v15 -> v75) with guard.zone MAPCFG overrides appended.
+  python3 -I mk110.py BASEDIR OUTROOT ARM ...      (OUTROOT/ARM is (re)made)
+Arms (docs/build-v110-zone-guard-2026-12-01.md):
+  Z  guard.zone (100, 6, 10, 6, 1) on the eight target maps, both seats (per-seat keys "<map>@x,y"); first code (mines on
+     any intruder) - dropped after fano A clk69 (W -> L, 16 spends from r8)
+  Z2 guard.zone (100, 6, 30, 4, 1): keep 30, cap 4; mines only on an urgent intruder (zguard.py of the commit; with
+     ZG_SRC=bots/v15 set, that zguard.py is copied into the arm folder) - dropped after fano A RUSHT seed 1 (W -> L)
+  Z3 = Z2 values; the spends keep the threat R* while a turret threat is seen, and place is off during it (zguard.py of
+     the commit)
+  Z4 guard.zone (100, 6, 30, 4, 2): Z3 + one guard per intruder (up to 2) + the build round in the score (research doc
+     docs/grid-games-research-2026-12-01.md 2 / 7; zguard.py of the commit)
+  Z5 guard.zone (100, 6, 30, 4, 2, 3, 2): Z4 with only the spike stands that touch two or more of my tiles (one healer
+     cannot outlast them; docs/nypc-2nd-analysis-2026-12-01.md 1). With m 1 the code is Z4's.
+  Z4 / Z5 folders were broken (builder.py of the base folder without the zg_asg state: every guard turn raised and was
+     swallowed by the turn guard) - their games are void. Z6 = Z4 and Z7 = Z5 with builder.py copied too (ZG_SRC).
+The sealed maps (inari, oresund, varanger) are not touched."""
+import os
+import shutil
+import sys
+
+CORE = {"andoya": ((2, 5), (20, 5)), "fano": ((3, 3), (11, 11)), "gotland": ((2, 2), (32, 32)),
+        "hallands": ((1, 1), (28, 28)), "heimaey": ((3, 5), (21, 13)), "samso": ((3, 5), (21, 19)),
+        "sognefjord": ((2, 11), (32, 11)), "tjorn": ((3, 13), (17, 13))}   # from v104 mk104.py (mapid_build.board)
+VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2)}
+
+
+def text(name, cells=None):
+    s = "\n# v110 arm %s (experiments/2026-12-01-v110-zone-guard/mk110.py)\n" % name
+    for m, (a, b) in CORE.items():
+        for seat, c in (("A", a), ("B", b)):
+            if cells is not None and "%s:%s" % (m, seat) not in cells:
+                continue
+            k = "%s@%d,%d" % (m, c[0], c[1])
+            s += "MAPCFG[%r] = dict(MAPCFG.get(%r, {}), **%r)\n" % (k, k, {"guard.zone": VAL[name]})
+    return s
+
+
+def main():
+    base, out = sys.argv[1], sys.argv[2]
+    for a in sys.argv[3:]:
+        d = os.path.join(out, a)
+        shutil.rmtree(d, ignore_errors=True)
+        shutil.copytree(base, d)
+        if os.environ.get("ZG_SRC"):
+            for f in ("zguard.py", "builder.py"):
+                shutil.copy(os.path.join(os.environ["ZG_SRC"], f), os.path.join(d, f))
+        open(os.path.join(d, "mapcfg.py"), "a").write(text(a))
+        print(a, d)
+
+
+if __name__ == "__main__":
+    main()

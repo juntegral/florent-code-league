@@ -23,6 +23,7 @@ import unspike
 import choke
 import antilau
 import icpt
+import zguard
 import ring
 import rmine
 import landmine
@@ -44,7 +45,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt", "ring", "rmine")
+          "icpt", "ring", "rmine", "zguard")
 
 
 class Builder:
@@ -213,6 +214,19 @@ class Builder:
         self.ic_r = -99           # land.intercept: my last spike's round, my spike count, (foe tile, round I went for it)
         self.ic_k = 0
         self.ic_go = None
+        self.zg_cfg = cfg["guard"]["zone"]  # guard.zone (v110): (r2, h, keep, cap, n[, z]) or False (zguard.py)
+        self.zg_prev = set()      # guard.zone: intruder tiles in my last turn, and that turn's round
+        self.zg_prev_r = -1
+        self.zg_crit = None       # guard.zone: critical tiles (cached 5 rounds) and the round they were computed
+        self.zg_crit_r = -99
+        self.zg_k = 0             # guard.zone: my spikes + mines, the round of the last, mines per intruder tile, last mark
+        self.zg_r = -99
+        self.zg_mines = {}
+        self.zg_mark = None
+        self.zg_ctx = None        # guard.zone: this turn's view (zguard._ctx) and its round
+        self.zg_ctx_r = -1
+        self.zg_asg = None        # guard.zone: my (intruder, its threatened tiles) as a guard this turn, and its round
+        self.zg_asg_r = -2
         self.rg_cfg = cfg["land"]["ring"]  # land.ring (v94): (r_end, (core, tiles[, opts]), ...) or False (ring.py)
         self.rg_list = None       # land.ring: my seat's [(tile index, kind)] (None until my core is known)
         self.rg_n = 0             # land.ring: the seat's ring builder number, the stock a build must leave
@@ -1882,6 +1896,9 @@ class Builder:
         elif self.ic_cfg and not in_squad and not self.eco and self.rd is None and self._br("icpt") and \
                 icpt.step(self, ct, r):
             st = br = "icpt"     # land.intercept (v91): a spike beside a lingering enemy builder near my core, after core healing
+        elif self.zg_cfg and not in_squad and not self.eco and self.rd is None and self._br("zguard") and \
+                zguard.act(self, ct, r):
+            st = br = "zguard"   # guard.zone (v110): a spike / mine on an intruder near my harvesters / line
         elif getattr(self, "lm_post_on", False) and not in_squad and not self.eco and self.rd is None and \
                 self._br("land") and landmine.post_first(self, ct, r):
             st = br = "land"     # land.mines seat option "post" (v100): the landing tile again before the antilau sentinel
@@ -1911,6 +1928,9 @@ class Builder:
             st = br = "raid"     # raid.ferry (v52): the raider builds its launcher and waits to be thrown, before its raid turn
         elif self.rd is not None and not in_squad and not self.eco and self._br("raid") and spikes.raid_off(self, ct, r):
             st = br = "raid"     # raid.off (C1-6): the raider's turn, after defend, emergency and ld, before pulse
+        elif self.zg_cfg and not in_squad and not self.eco and self.rd is None and self._br("zguard") and \
+                zguard.place(self, ct, r):
+            st = br = "zguard"   # guard.zone (v110): keep the distance edge over an intruder, after the home alerts
         else:
             used = False
             if self.num is not None and self.num in ctl["pulsers"]:
