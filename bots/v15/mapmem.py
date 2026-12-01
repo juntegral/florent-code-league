@@ -46,6 +46,7 @@ class MapMem:
         self.nb = [None] * n
         self.reg = {}             # building id -> (tiles, kind, team, dir)
         self.lost = []            # (kind, team, tile) of buildings seen disappearing (debug)
+        self.lost_cd = {}         # unspike.trunk (v106): tile -> facing (bdir) of my conveyor last seen lost there
         # line.relay (R3, dec_line.relay_note; off unless the builder sets r3): (tile, direction 1..4, F1) of my conveyors
         # seen disappearing, copied before clear_building wipes them; F1 = an enemy spike this memory held stood within
         # Chebyshev 1 of the tile at that turn (the spikes held before any tile of this sweep was cleared)
@@ -314,6 +315,8 @@ class MapMem:
                     self.harv_gone.add(i)         # package 4 G1: I saw my harvester go
                 if b > 0:
                     self.lost.append((bkind[i], self.bteam[i], i))
+                    if bkind[i] == K_CONV and self.bteam[i] == 1:
+                        self.lost_cd[i] = self.bdir[i]    # unspike.trunk (v106): the lost conveyor's facing (re-lay)
                     if sp3 is not None and bkind[i] == K_CONV and self.bteam[i] == 1:
                         x = i % W
                         y = i // W

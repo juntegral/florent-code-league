@@ -71,12 +71,12 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
-    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute", "tree")),
+              "reroute", "tree", "alt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -237,11 +237,13 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("claim.backoff", "skip"): (216, 40, 77),
     ("claim.far_gate", "skip"): (217, 40, 77),
     ("spike.unspike", "on"): (218, 40, 77),
-    ("push", "run"): (220, 40, 77),
-    ("push", "reopen"): (220, 80, 77),
+    ("spike.unspike", "trunk"): (218, 80, 77),   # unspike.trunk (v106): took an enemy spike beside a cut trunk tile
+    ("spike.unspike", "relay"): (218, 120, 77),  # unspike.trunk (v106): re-laid the cut trunk tile once the spike went
+    ("push", "run"): (220, 40, 84),
+    ("push", "reopen"): (220, 80, 84),
     ("push", "busy"): (221, 161, 78),
-    ("push", "raid_stop"): (220, 120, 77),
-    ("volt.retry", "open"): (221, 40, 77),
+    ("push", "raid_stop"): (220, 120, 84),
+    ("volt.retry", "open"): (221, 40, 84),
     ("regrow", "reopen"): (222, 40, 77),
     ("regrow", "reuse"): (222, 120, 77),
     ("econ.lambda", "lam"): (223, 40, 77),
@@ -263,7 +265,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("lau.snatch", "push"): (225, 160, 77),
     ("lau.snatch", "retire"): (225, 200, 77),
     ("raid.off", "half"): (211, 120, 77),
-    ("econ.lambda", "rvolt"): (223, 200, 77),
+    ("econ.lambda", "rvolt"): (223, 200, 84),
     ("econ.lambda", "rseen"): (223, 240, 77),
     ("medic", "on"): (226, 40, 77),
     ("rewatch", "reopen"): (227, 40, 77),
@@ -279,6 +281,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.intercept", "arm"): (234, 120, 77),
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -1381,6 +1384,17 @@ _p("unspike.bad", 150, UNDECIDED)
 _p("unspike.max_ne", 2, UNDECIDED)
 # unspike.reserve — titanium kept above the spike's price before building it. 상태: undecided.
 _p("unspike.reserve", 5, UNDECIDED)
+# unspike.trunk — Z (0 = off): a known enemy spike on or beside a tile where my conveyor / splitter was lost within
+#   Chebyshev Z of my core block (a cut trunk tile) is the first target of unspike, before job / ld / zone, with a short bad
+#   mark (unspike.wait rounds, not unspike.bad); when it is gone the same builder re-lays the cut conveyors beside it in
+#   their old direction (upstream first: a tile with a standing feeder of mine or a harvester beside it). Dots / DL
+#   `spike.unspike trunk take|relay`.
+#   왜: server games of 2026-12-01 (docs/trunk-line-design-2026-12-01.md 1.2): our belts destroyed within Chebyshev 4 of
+#   our core before r400 14.1 a game (winners 4.0), 98% beside an enemy spike; that spike stays 68 rounds (winners 17);
+#   we re-lay after 105 rounds and 71% never (winners 38, 17%). line.relink waits for the spike to go (dec_line
+#   _k_relink_alerts `spike`) and drops the tile when its feeder is gone too; unspike's zone source sorts by distance and
+#   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
+_p("unspike.trunk", 0, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -1638,6 +1652,13 @@ _p("race.reroute", False, SWITCH)
 #   (docs/build-v80-tjorn-2026-11-30.md "서버 v61 결과"); the duel is Coreflood's / Clankers' own reply to our spikes
 #   beside their centre ore (server v61 seat B). 출처: 모방 (Coreflood, Clankers). 상태: switch.
 _p("race.tree", False, SWITCH)
+# race.alt — v113 (False = off, the base): a data set name ("v113"); the seat's order is race_sched_v113.SCHEDS_V113
+#   [name][my core position] instead of the active one (race_sched.seat_for_cfg), when that set has one. Set only per seat
+#   (mapcfg "<map>@<core x>,<core y>"). Mark: "race-alt <set> <map> core r<round>" (and the order's src in "race ... src=").
+#   왜: on the sealed maps the active orders copy TF's and tie on all three r1000 tiebreaks (collected Ti, harvesters,
+#   stored Ti); the v113 order is the same order with Ti-neutral reassignments that end with more stored Ti
+#   (docs/build-v113-sealed-intake-2026-12-01.md). 출처: v113 local search. 상태: switch.
+_p("race.alt", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -1941,6 +1962,9 @@ _p("land.first", False, SWITCH)
 #   orthogonally beside a damaged enemy building (heal +4/round beats one counter-spike's -3: Pantheon 550 heals on 3 of 5
 #   spikes, Clankers 542 on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) is a target even outside r2 and before
 #   it was seen twice, and is served first (icpt.py). 출처: docs/build-v104-intercept-all-2026-12-01.md.
+#   v108: a seventh element r_from (0 / absent = from the start): off before that round; an eighth r_arm: a builder
+#   intercepts only after it saw an enemy builder within r2 by round r_arm itself (DL land.intercept arm). 출처:
+#   docs/build-v108-samso-fano-a-tf-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
