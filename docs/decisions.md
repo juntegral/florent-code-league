@@ -2110,3 +2110,11 @@
 - K5: v85 tjorn A p=0.10, 8판 0승 → 맞음. 나머지 표본 부족.
 - 다음: samso A는 TF 일꾼이 서는 곳((3–7,1), r40–52)을 노리게 고침; sognefjord는 Ti 없을 때 습격자 왕복 고침 + 집 수비(TF 던진 일꾼이 r26까지 (6–7,11–12) 하베스터에 가시).
 - 교훈: 지나가는 적에 반응하는 요격은 이긴 칸을 깰 수 있다(v112 "still"을 넣었는데도 dovre B에서 켜짐 — 머무름 판정이 r48–50 두 라운드로 충족).
+
+## 2026-12-01 20:3x UTC — 서버 v90 올림(samso B v119 거리 경비 + track.word "free")
+- 원인(v117 samso B RUSHT s10/s11 새 패): `foetrack.core_word`가 홀수 라운드에 코어의 포대 보고(kind 1)를 침입자(kind 2)로 덮음 → RUSHT의 (21,15) 보초(r74–80)를 일꾼이 끝내 모름 → r108부터 갈림. guard·_ctx 탓 아님(guard 없는 T 갈래도 같은 패).
+- 고침: `track.word "free"` — 포대 보고는 절대 덮지 않고, 코어가 제 위협이 없는 라운드에만 침입자를 씀. samso B: guard.zone(safe=1)+track.share+track.word.
+- 로컬(씨앗 1–12): 서버를 재현하는 clm70b 0/12→12/12(적 일꾼 12 죽임, 적 해로운 짓기 192→90, 잃은 하베스터 48→18), 다른 Clankers 인형 판마다 같음, RUSHT 8/12 그대로(s10/s11 다시 W r492), CUTT·SPIKER 그대로, 240판 예외·시간 초과 0. 위험: clm70b 승리는 모두 코어를 안 지키는 인형의 코어 죽임 — 서버에서는 Ti 경주가 될 것. TF samso B 인형 없음(서버 v81·v87 samso B 대 TF 2–0, 잃을 수 있는 칸).
+- 같은 버그 고침을 track.share가 켜진 fano A·tjorn A에도 켬(fano A 12/12 같은 판, tjorn A 같은 승).
+- 메인 점검: samso 네 판(RUSHT s10·s11 포함)·fano A·tjorn A 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): samso B 대 Clankers 6판 중 1승 이상 0.25; samso B 대 TF 새 패 0.15.

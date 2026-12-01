@@ -461,6 +461,23 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
 
+# v119 (docs/build-v119-samso-b-clankers-2026-12-01.md, experiments/2026-12-01-v119-samso-b/): samso seat B only (core
+# (21,19)) - the v117 line-safe guard.zone + track.share (100, 3) + track.word "free". v117 left this cell out because
+# track.share lost RUSHT seeds 10 / 11 (W -> L) with no guard action: on odd rounds foetrack.core_word wrote the shared
+# intruder over the turret the core reports (S_ENEMY kind 1); RUSHT's sentinel (21,15) (r74-80) was reported only on
+# odd rounds, so no builder learned it and the game turned at r108. "free" writes the intruder only on rounds the core
+# reports no threat of its own. Local us-W/L (seeds 1-12 paired): faithful clm70b puppet 0/12 -> 12/12 (12 intruders
+# killed beside guard mines), 0 W->L over the 6 samso B Clankers puppets, RUSHT, CUTT, mirror, SPIKER (120 pairs).
+# Marks: DL guard.zone spike / mine / go / hold / line, DL track.share pick.
+MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+                                                               "track.share": (100, 3), "track.word": "free"})
+
+# main 2026-12-01 20:5x: v119 track.word "free" also on the other live track.share cells (fano A, tjorn A): core_word no
+# longer displaces a turret report on odd rounds (the samso B RUSHT s10/s11 cause). Locally fano A 12/12 identical games,
+# tjorn A same wins (mirror rounds / Ti differ). A bug fix, not a tuning.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"track.word": "free"})
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free"})
+
 # v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
 # samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
 # (8,1) r44, (4,0) r52, (6,4) r92 ...) onto (9,10) at r8 in all 12 decoded server games v66-v88; a thrown bot cannot
