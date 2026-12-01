@@ -38,6 +38,7 @@ def one(us, path, R2):
     seen_ids = set()
     last = {}
     run = {}                        # enemy builder id -> rounds in a row it was in the core-only case
+    stood = {}                      # enemy builder id -> rounds in a row on the same tile
     n = defaultdict(int)
     for st in G.iter_states(path):
         if st.core[us] is None or st.core[th] is None:
@@ -61,6 +62,7 @@ def one(us, path, R2):
                 k = "none"
             q = last.get(e["id"])
             lin = q is not None and max(abs(p[0] - q[0]), abs(p[1] - q[1])) <= 1
+            stood[e["id"]] = stood.get(e["id"], 0) + 1 if q == p else 0
             n[k] += 1
             if lin:
                 n[k + "_lin"] += 1
@@ -84,6 +86,7 @@ def one(us, path, R2):
                     dm = min((max(abs(q[0] - b[0]), abs(q[1] - b[1])) for q in mine), default=99)
                     n["hc_near6"] += dm <= 6          # a builder of mine within land.intercept's walk (Chebyshev 6)
                     n["hc_lead3"] += run.get(ids[b], 0) >= 3   # core-only for 3+ rounds before it built
+                    n["hc_still"] += stood.get(ids[b], 0) >= 1  # stood on its tile a round before (foetrack.still)
     return n
 
 
@@ -98,7 +101,7 @@ def main():
         p = os.path.join(rd, o["gid"] + ".replay26")
         if os.path.exists(p):
             by[(o["map"], o["seat"])].append((o["version"], o["gid"], o["opp"], p))
-    keys = ("seen", "core", "none", "harm_seen", "harm_core", "harm_none", "hc_near6", "hc_lead3")
+    keys = ("seen", "core", "none", "harm_seen", "harm_core", "harm_none", "hc_near6", "hc_lead3", "hc_still")
     print("map seat games " + " ".join(keys))
     tot = defaultdict(int)
     for key in sorted(by):

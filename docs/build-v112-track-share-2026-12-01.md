@@ -36,11 +36,11 @@ RESULT_LINE
 
 서버 패(v55 이상, 지도·자리마다 가장 새 4판, 리플레이가 있는 것; gotland는 해당 판 없음). 라운드마다 우리 쪽 반·우리 코어 r² 50(aland 64) 안의 적 빌더를 셋으로 나눴다: **seen** = 우리 빌더 하나라도 r² 20 안(지금도 `icpt`가 봄), **core** = 코어 r² 36 안인데 우리 빌더 누구도 r² 20 안에 없음(**`track.share`만 더하는 경우**), none = 둘 다 아님. 그리고 그 판에서 우리 코어 r² 50 안 우리 쪽에 선 적 가시·포탑·발사대·장벽을, 지은 빌더(체비셰프 2 안의 가장 가까운 침입자)가 어느 경우였는지로 셌다.
 
-칸마다 가장 새 12판(모자라면 있는 만큼, 239판; 처음 4판짜리 셈도 같은 파일에 있음). core 짓기에는 두 가지를 더 셌다: **near6** = 그 라운드에 우리 빌더 하나가 그 침입자에서 체비셰프 6 안(= `land.intercept`의 `walk`, 이 안이어야 걸어감), **lead3** = 그 침입자가 짓기 전 3라운드 이상 이어서 core 경우였음(공유가 앞서 알려 줄 수 있었던 시간).
+칸마다 가장 새 12판(모자라면 있는 만큼, 244판; 정찰이 판을 더 받아 오는 중이라 앞선 셈과 몇 판 다름. 4판짜리 셈도 같은 파일에 있음). core 짓기에는 두 가지를 더 셌다: **near6** = 그 라운드에 우리 빌더 하나가 그 침입자에서 체비셰프 6 안(= `land.intercept`의 `walk`, 이 안이어야 걸어감), **lead3** = 그 침입자가 짓기 전 3라운드 이상 이어서 core 경우였음(공유가 앞서 알려 줄 수 있었던 시간).
 
-- 합: 침입자 라운드 seen 107,501 / **core 30,499 (20%)** / none 10,074. 해로운 짓기 seen 2,537 / **core 613 (19%)** / none 141. core 613 중 near6 304(50%), lead3 515(84%).
-- core 짓기가 많은 칸(core / near6): dovre A 139/38, lofoten B 86/14, aland B 59/29, dovre B 49/16, tjorn B 36/21, heimaey A 29/25, hallands A 27/18, heimaey B 23/22, hallands B 21/4, andoya A 20/14, aland A 19/14, sognefjord A 18/17, senja A 17/15.
-- 적은 칸: fano A 5, samso A 5, lofoten A 2, andoya B 2, tjorn A 8 — 이 칸들은 침입자가 **이미 빌더 시야 안에서** 짓는다(fano A seen 107 대 core 5).
+- 합: 침입자 라운드 seen 112,758 / **core 31,744 (21%)** / none 10,682. 해로운 짓기 seen 2,606 / **core 592 (18%)** / none 131. core 592 중 near6 309(52%), lead3 497(84%), **still 590(99.7%)** = 짓기 전 라운드에 같은 칸에 서 있었음(5.2의 A2s 조건이 이 짓기들을 놓치지 않는다).
+- core 짓기가 많은 칸(core / near6): dovre A 139/38, lofoten B 86/14, aland B 59/29, tjorn B 37/22, dovre B 34/15, heimaey A 29/25, hallands A 27/18, heimaey B 23/22, andoya A 20/14, aland A 19/14, sognefjord A 18/17, senja A 17/15, sognefjord B 17/16.
+- 적은 칸: fano A 5, samso A 5, lofoten A 2, andoya B 2, tjorn A 9, hallands B 9 — 이 칸들은 침입자가 **이미 빌더 시야 안에서** 짓는다(fano A seen 107 대 core 5).
 - 뜻: P1이 노린 칸(계획 4절의 samso A·fano A)은 공유가 더할 정보가 거의 없다. 코어만 본 짓기는 dovre·lofoten B·aland B·tjorn B·heimaey·hallands A에 몰려 있고, 그중 dovre A·lofoten B는 우리 빌더가 6칸 밖이라 요격이 걸어가지도 못한다. 그래서 시험의 뒷순위를 aland B·dovre·lofoten B·heimaey·hallands A·tjorn B로 옮겼다(추론: 서버 **패**만 셌고, 이긴 판은 세지 않았다. 지은 빌더는 체비셰프 2 안의 가장 가까운 침입자로 근사).
 - 주의: icpt의 "머묾"(직전 라운드에 본 칸과 체비셰프 1)은 한 칸씩 걷는 빌더면 늘 참이다. 그래서 "머무는 침입자"는 사실상 "두 라운드 이어 보인 침입자"다(`icpt.py` `foes`, `foetrack.lingered`). 셈에서 따로 나누지 않았다.
 
