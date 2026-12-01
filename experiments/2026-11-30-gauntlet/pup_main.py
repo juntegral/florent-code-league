@@ -36,6 +36,13 @@ OCORE = {(OWN[0] + i, OWN[1] + j) for i in (0, 1) for j in (0, 1)}
 WALLS = {tuple(t) for t in CFG.get("walls", [])}
 BOTS = SC["bots"]
 THROWS = SC.get("throws", [])
+# v87 (experiments/2026-12-01-v87-sognefjord-clankers/): "react" = (reach, max_enemy_beside) or absent (off: every older
+# puppet). On, a scripted builder within `reach` steps of an enemy spike standing on the puppet's own half leaves its
+# script to build a counter-spike on a free tile within r^2 2 of it (server Clankers sognefjord killed our raid spikes
+# with counter-spikes in 10-20 rounds; the fixed script did not, so our raid alone broke the puppet's economy).
+REACT = SC.get("react")
+ORES = {tuple(t) for t in CFG.get("ores", [])}
+OHALF = (lambda x: x < MW // 2) if OWN[0] < MW // 2 else (lambda x: x >= MW // 2)
 LAST_SPAWN = max([b["born"][0] for b in BOTS] or [0])
 END = max(LAST_SPAWN + 1, SC.get("rounds", 0))
 # Units share no Python state (each unit loads its own modules), so the core and its scripted builders talk through the
@@ -161,7 +168,7 @@ class Player:
                 self.sense(ct)
                 self.moved = self.acted = False
                 if self.mode == "script":
-                    if not self.guard(ct, r):
+                    if not self.guard(ct, r) and not self.react(ct, r):
                         self.script(ct, r)
                     if self.slot is not None:
                         ct.write_store(self.slot, heartbeat(self.i, r, self.k if self.mode == "script" else KDONE))
@@ -376,6 +383,40 @@ class Player:
             return True
         stands = {(t[0] + a, t[1] + b) for a, b in N4 if self.passable((t[0] + a, t[1] + b))}
         return bool(stands) and self.step_to(ct, stands) == "moved"
+
+    def react(self, ct, r):
+        """v87 REACT: counter-spike an enemy spike on my own half (see REACT). True when it used this turn."""
+        if not REACT:
+            return False
+        pos = ct.get_position()
+        sp = [t for t, v in self.block.items() if v == 2 and OHALF(t[0]) and abs(t[0] - pos.x) + abs(t[1] - pos.y) <= REACT[0]]
+        if not sp:
+            return False
+        me = ct.get_team()
+        mine = set()
+        for i in ct.get_nearby_entities():
+            if ct.get_entity_type(i) == EntityType.SPIKE and ct.get_team(i) == me:
+                p = ct.get_position(i)
+                mine.add((p.x, p.y))
+        # one counter-spike per enemy spike: skip a target that already has one of mine within r^2 2
+        sp = [t for t in sp if not any((q[0] - t[0]) ** 2 + (q[1] - t[1]) ** 2 <= 2 for q in mine)]
+        if not sp:
+            return False
+        s = min(sp, key=lambda q: abs(q[0] - pos.x) + abs(q[1] - pos.y))
+        allsp = [t for t, v in self.block.items() if v == 2]
+        cand = [(s[0] + a, s[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a, b) != (0, 0)]
+        cand = [c for c in cand if self.free_tile(c) and c not in ORES and
+                sum(1 for q in allsp if (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= 2) <= REACT[1]]
+        if not cand:
+            return False
+        c = min(cand, key=lambda q: abs(q[0] - pos.x) + abs(q[1] - pos.y))
+        res = self.do_build(ct, "spike", c, None)
+        if res == "built":
+            self.say("react r%d spike %d,%d vs %d,%d" % (r, c[0], c[1], s[0], s[1]))
+        if res == "bad":
+            self.wait = 0
+            return False
+        return True
 
     def dodge(self, ct):
         """Waiting next to an enemy spike: step to a side tile out of its reach (a script does not see the spike)."""
