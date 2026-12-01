@@ -84,6 +84,7 @@ CFG_LAYOUT = (
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
+    ("track", ("share",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -293,6 +294,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.siege", "spike"): (236, 40, 120),
     ("throw.siege", "barrier"): (236, 80, 120),
     ("throw.siege", "wait"): (236, 120, 120),
+    ("track.share", "pick"): (241, 40, 160),
+    ("track.share", "use"): (241, 120, 160),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -2003,6 +2006,23 @@ _p("throw.keep", 40, UNDECIDED)
 #   collected Ti stopped at 440 from r100. Our raiders (same landing (19,13)) spiked mid-map lines: 0-2 spikes near
 #   Clankers' core, Clankers 16-19k. 출처: docs/build-v98-others-defence-2026-12-01.md. 상태: switch (False; MAPCFG only).
 _p("throw.siege", False, SWITCH)
+
+
+# =====================================================================================================================
+# track (docs/nypc-port-plan-2026-12-01.md P1): foetrack.py (core_unit.sense / write_all, Builder.read_comms, icpt.step)
+# =====================================================================================================================
+_g("foetrack")
+
+# track.share — P1 (False = off, the base): (r2, stale). The core writes the enemy builder it sees within r2 of my core on
+#   my side of the map (the nearest to my core) into the S_ENEMY threat tile as kind 2 when it writes no other threat (on
+#   odd rounds over a turret); builders put it on a board with their own sightings (dropped after `stale` rounds unseen)
+#   and land.intercept answers a lingering intruder of the board that the builder does not see itself. foetrack.cands
+#   narrows where an intruder is heading (for guard.zone). Marks: DL track.share pick / use.
+#   왜: builders answer only intruders in their own sight (r2 20); the core (r2 36) shares an enemy builder only while it
+#   is being hit (core_unit.sense) and builders do not read kind 2 (Builder.read_comms). 출처: NYPC 2026 2nd place
+#   OPP_TRACKING.md / mybot.cpp 685-760 (destination sets) and 3842-3870 (attribution); docs/nypc-port-plan-2026-12-01.md
+#   3 item 1. 가설. 상태: switch (False).
+_p("track.share", False, SWITCH)
 
 
 # =====================================================================================================================

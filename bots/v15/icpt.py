@@ -24,6 +24,7 @@ sognefjord 542 heals on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) 
 or has not yet been seen twice, and its tiles are tried first. Mark: DL land.intercept spike ... h=1 / go ... h=1."""
 from fcode import EntityType, Position
 
+import foetrack
 from mapmem import K_TUR
 from run_dlog import dl
 
@@ -67,9 +68,18 @@ def step(b, ct, r):
     prev = b.ic_prev if b.ic_prev_r == r - 1 else set()
     b.ic_prev = seen
     b.ic_prev_r = r
+    shared = set()                  # track.share (P1): lingering intruders of the board I do not see myself
+    if b.trk_cfg:
+        foetrack.note(b, r, sorted(seen))
+        for e in foetrack.foes(b, r):
+            q = e["p"]
+            if q not in seen and (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= r2 and foetrack.lingered(e) and \
+                    not ct.is_in_vision(Position(q[0], q[1])):
+                shared.add(q)
+        seen = seen | shared
     if b.ic_k >= cap or r - b.ic_r < 4:
         return False
-    foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev)]
+    foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev) or q in shared]
     if not foes and not (h2 and (seen or far)):
         return False
     try:
@@ -140,6 +150,8 @@ def step(b, ct, r):
                         b.stats["icpt_heal"] = b.stats.get("icpt_heal", 0) + 1
                     dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d h=%d" % (
                         x, y, q[0], q[1], ct.get_global_resources(), 1 if q in heal else 0), (x, y), b)
+                    if q in shared:
+                        dl(b.cfg, ct, "track.share", "use", "spike foe=%d,%d" % q, (x, y), b)
                     return True
     # walk: only the nearest of my builders I see, within `walk` (Chebyshev) of the foe
     tgt = min(foes, key=lambda q: (0 if q in heal else 1, _cheb(here, q)))
@@ -151,6 +163,9 @@ def step(b, ct, r):
     if b.ic_go is None or b.ic_go[0] != tgt:
         b.ic_go = (tgt, r)
         dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d h=%d" % (tgt[0], tgt[1], 1 if tgt in heal else 0), tgt, b)
+        if tgt in shared:
+            b.stats["trk_use"] = b.stats.get("trk_use", 0) + 1
+            dl(b.cfg, ct, "track.share", "use", "go foe=%d,%d" % tgt, tgt, b)
     stands = set()
     for (_h, _n, x, y, q) in cands:
         if q != tgt:
