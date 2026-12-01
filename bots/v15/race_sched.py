@@ -24,6 +24,7 @@ from race_sched_v80 import SCHEDS_V80
 from race_sched_v82 import SCHEDS_V82
 from race_sched_v83 import SCHEDS_V83
 from race_sched_v84 import SCHEDS_V84
+from race_sched_v90 import SCHEDS_V90
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -38,6 +39,7 @@ SCHEDS.update(SCHEDS_V82)
 SCHEDS.update(SCHEDS_V83)
 # v84 (docs/build-v84-joseki-tree-2026-12-01.md): tjorn seat A, the v80 order with a joseki tree (race_tree.py).
 SCHEDS.update(SCHEDS_V84)
+SCHEDS.update(SCHEDS_V90)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -58,7 +60,7 @@ def seat_for(name, cx, cy):
 def seat_for_cfg(cfg, name, cx, cy):
     """seat_for, with end.dump (v74, docs/build-v74-endgame-harvesters-2026-11-30.md) TF's newer varanger order
     (race_sched_v74.SCHEDS_V74: builder 4 lives after its last pulse r975 for the dump) in place of the v63 one."""
-    if name in SCHEDS_V83:  # v83: the newer TF order of the map wins over the v74 one
+    if name in SCHEDS_V83 or name in SCHEDS_V90:  # v83/v90: the newer TF order of the map wins over the v74 one
         return seat_for(name, cx, cy)
     if cfg["end"]["dump"]:
         m = SCHEDS_V74.get(name)
