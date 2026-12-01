@@ -45,6 +45,8 @@ def _init(b):
             # first still without a building of mine), not the nearest of the first three; tools/minelist.py orders the
             # list by the enemy's first-visit round (deadline)
             b.lm_order = bool(e[2].get("order")) if len(e) > 2 and isinstance(e[2], dict) else False
+            # v100 (docs/build-v100-senja-a-tf-2026-12-01.md): seat option "post" (see _post)
+            b.lm_post = tuple(e[2]["post"]) if len(e) > 2 and isinstance(e[2], dict) and e[2].get("post") else None
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -84,6 +86,102 @@ def _trig(b, ct, r):
             dl(b.cfg, ct, "land.mines", "trig", "sentinel=%d,%d" % (x, y), None, b)
             return True
     return False
+
+
+def _post(b, ct, r):
+    """v100 (docs/build-v100-senja-a-tf-2026-12-01.md): seat option "post": (waypoints, r_by, seal, land, r_hold, r_end).
+    senja seat A v TF (server 0-16, one game): TF seals its side of the y12-13 gap (spike (22,13) r12, barrier (23,13) r14)
+    and throws two builders onto (18,10) at r17 and r20; they build the sentinels that kill my core r156-164. A mine there
+    kills a thrown builder on arrival (doc: Mine; v97 S4), but only a builder already beside it by r16 is in time.
+    Until r_by the land builder walks the waypoints (fixed: my builders walk unknown tiles as open and went round by
+    (22,2) in V75) to the last one, a neighbour of the landing tile that sees the seal; a game where it sees an enemy
+    barrier / turret on a seal tile by r_by turns the post on (mark DL land.mines post), else the seat's list goes on as
+    before after r_by. On: the landing tiles are mined again whenever the mine is gone (both throws, and any later one)
+    until r_end; until r_hold the builder waits beside them. Returns True / False (turn used or not) or None (the normal
+    list decides)."""
+    wps, r_by, seal, land, r_hold, r_end = b.lm_post[:6]
+    W = b.W
+    mem = b.mem
+    if not getattr(b, "lm_post_on", False):
+        if r > r_by:
+            return None
+        for x, y in seal:
+            v = y * W + x
+            if mem.bteam[v] == 2 and mem.bkind[v] in (K_BARR, K_TUR):
+                b.lm_post_on = True
+                dl(b.cfg, ct, "land.mines", "post", "seal=%d,%d" % (x, y), None, b)
+                break
+        if not getattr(b, "lm_post_on", False):
+            pos = ct.get_position()
+            k = getattr(b, "lm_post_k", 0)
+            while k < len(wps) - 1 and (pos.x, pos.y) == tuple(wps[k]):
+                k += 1
+            b.lm_post_k = k
+            x, y = wps[k]
+            res = b.go(ct, {y * W + x}, ("post", k))
+            return res in ("moved", "wait", "here")
+    if r > r_end:
+        return None
+    for x, y in land:
+        v = y * W + x
+        if mem.bkind[v] != 0 or ct.get_global_resources() - ct.get_mine_cost() < b.cfg["land"]["keep"]:
+            continue
+        P = Position(x, y)
+        pos = ct.get_position()
+        if abs(x - pos.x) + abs(y - pos.y) != 1:
+            stands = set()
+            for dx, dy in N4:
+                sx, sy = x + dx, y + dy
+                if 0 <= sx < W and 0 <= sy < mem.H and mem.env[sy * W + sx] not in (2, 5):
+                    stands.add(sy * W + sx)
+            res = b.go(ct, stands, ("post", v)) if stands else "nopath"
+            if res not in ("moved", "wait"):
+                continue
+            pos = ct.get_position()
+            if abs(x - pos.x) + abs(y - pos.y) != 1:
+                return True
+        if ct.can_act() and ct.can_build_mine(P):
+            ct.build_mine(P)        # (also in the turn I stepped beside it)
+            mem.set_building(v, -1, K_MINE, 1, 0)
+            b.did = True
+            b.stats["land_mines"] = b.stats.get("land_mines", 0) + 1
+            dl(b.cfg, ct, "land.mines", "mine", "at=%d,%d k=post ti=%d" % (x, y, ct.get_global_resources()), None, b)
+            return True
+        if r <= r_hold:
+            return True             # beside it: wait for the cooldown / the landed bot to step off
+    if r <= r_hold:
+        x, y = wps[-1]
+        res = b.go(ct, {y * W + x}, ("post", -1))
+        return res in ("moved", "wait", "here")
+    return None
+
+
+def post_first(b, ct, r):
+    """v100: with the post on and its 7th element true, until r_hold a landing tile without my mine goes ahead of the
+    antilau sentinel (Builder.turn calls this before antilau.step): TF's second builder lands r20, 3 rounds after the
+    first set the mine off, and the sentinel walk took those rounds (P1: the second builder lived)."""
+    p = getattr(b, "lm_post", None)
+    if p is None or len(p) < 7 or not p[6] or not getattr(b, "lm_post_on", False) or b.num != b.lm_n or r > p[4]:
+        return False
+    W = b.W
+    if not any(b.mem.bkind[y * W + x] == 0 for x, y in p[3]):
+        return False
+    return bool(_post(b, ct, r))
+
+
+def spawn_tile(cfg, cx, cy, num):
+    """v100: seat option "spawn": (number, (x, y)) - the core spawns that builder on that ring tile (when free), the
+    nearest one to the land builder's post (senja A: (20,5), 10 steps from (19,10); its V75 tile (17,4) is 14 steps with
+    the conveyor builder in the way). None when no seat option says so."""
+    lm = cfg["land"]["mines"]
+    if not lm:
+        return None
+    for e in lm[1:]:
+        if tuple(e[0]) == (cx, cy) and len(e) > 2 and isinstance(e[2], dict) and e[2].get("spawn"):
+            for n, xy in e[2]["spawn"]:     # ((number, (x, y)), ...)
+                if n == num:
+                    return xy
+    return None
 
 
 def _cost(ct, k):
@@ -137,7 +235,11 @@ def _watch(b, ct, r):
 def step(b, ct, r):
     """The land builder's turn: True when the turn is used (a mine laid, a step taken or a wait beside the tile)."""
     cfg = b.lm_cfg
-    if r > cfg[0]:
+    if getattr(b, "lm_post_on", False) and b.num == b.lm_n:
+        res = _post(b, ct, r)       # v100: on after the seal was seen; stays on when antilau.mode turns land.mines off
+        if res is not None or not cfg:
+            return bool(res)
+    if not cfg or r > cfg[0]:
         return False
     if b.lm_list is None:
         b.lm_list = _init(b)        # also sets b.lm_n from my seat's options (v72)
@@ -150,6 +252,10 @@ def step(b, ct, r):
         return False                # v76: the seat's "from" option (hallands: after my first harvesters are built)
     if getattr(b, "lm_trig", None) is not None and not getattr(b, "lm_trig_on", False) and not _trig(b, ct, r):
         return False                # v86: the seat's "trig" option (fano A: TF's early sentinel by my core)
+    if getattr(b, "lm_post", None) is not None:
+        res = _post(b, ct, r)       # v100: the seat's "post" option (senja A: TF's gap seal, its landing tile)
+        if res is not None:
+            return res
     _watch(b, ct, r)
     mem = b.mem
     W = b.W

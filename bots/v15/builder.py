@@ -1873,13 +1873,17 @@ class Builder:
         elif self.ic_cfg and not in_squad and not self.eco and self.rd is None and self._br("icpt") and \
                 icpt.step(self, ct, r):
             st = br = "icpt"     # land.intercept (v91): a spike beside a lingering enemy builder near my core, after core healing
+        elif getattr(self, "lm_post_on", False) and not in_squad and not self.eco and self.rd is None and \
+                self._br("land") and landmine.post_first(self, ct, r):
+            st = br = "land"     # land.mines seat option "post" (v100): the landing tile again before the antilau sentinel
         elif self.al_cfg and not in_squad and not self.eco and self.rd is None and self._br("antilau") and \
                 antilau.step(self, ct, r):
             st = br = "antilau"  # antilau.tiles (v79): a sentinel on the enemy wall launcher's line, after core healing
         elif self.ch_cfg and not in_squad and not self.eco and self.rd is None and self._br("choke") and \
                 choke.step(self, ct, r):
             st = br = "choke"    # choke.mines (v61): mines on the map's narrowest crossing, after core healing
-        elif self.lm_cfg and not in_squad and not self.eco and self.rd is None and self._br("land") and \
+        elif (self.lm_cfg or getattr(self, "lm_post_on", False)) and not in_squad and not self.eco and self.rd is None \
+                and self._br("land") and \
                 landmine.step(self, ct, r):
             st = br = "land"     # land.mines (v67): mines on the enemy's landing tiles, after core healing
         elif self.sn_cfg and not in_squad and not self.eco and self.rd is None and self._br("snatch") and \

@@ -12,6 +12,7 @@ import eco_script
 import dec_line
 import dec_strike
 import defend
+import landmine
 import world_econ
 import world_home
 from run_dlog import dl, p3
@@ -1077,6 +1078,10 @@ class CoreUnit:
                 if best is None or d < bd:
                     best = p
                     bd = d
+        if raid is None:
+            xy = landmine.spawn_tile(self.cfg, self.cx, self.cy, num)    # v100: land.mines seat option "spawn"
+            if xy is not None and ct.can_spawn(Position(xy[0], xy[1])) and tuple(xy) not in reach:
+                best = Position(xy[0], xy[1])
         if best is None:
             if reach:
                 self.stats["safe_held"] = self.stats.get("safe_held", 0) + 1
