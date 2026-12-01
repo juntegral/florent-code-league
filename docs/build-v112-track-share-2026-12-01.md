@@ -93,7 +93,7 @@ K5_SECTION
 - **시간 초과(TLE)는 부하에서 났다(추론, 확인 일부).** 바탕 v75도 aland B RUSHT·CUTT에서 TLE 1번씩 났다. A2s dovre A의 TLE 4판(거울 s2·s3·s4, CUTT s4)은 내가 서버 리플레이 셈(`vis112.py`)을 같은 4코어에서 함께 돌린 시간에 몰렸다. CUTT s4는 TLE 말고는 s1·s2·s5·s6과 같은 판(r269, Ti 2,350)이었고, 셈 없이 다시 돌린 거울 s2(`A2sr`)는 TLE 0이었으며, 바탕 v75 dovre A 거울 s3도 TLE 1번이 났다. 다만 dovre A의 A2s TLE 판(5/11)이 바탕(1/8)보다 많아 요격 걷기(go 17–18, 30×30 지도)의 CPU 몫을 배제하지 못한다(미확인). dovre A는 어차피 거울 s3 새 패로 넣지 않는다.
 - **A1만으로는 소비자가 없다.** `land.intercept`(또는 `guard.zone`)가 꺼진 칸에서 `track.share`는 저장소의 위협 칸만 바꾼다(포탑과 겹치는 라운드의 홀수 라운드). 빌더가 그 칸을 쓰는 곳은 `icpt.step`·`zguard`뿐이다(`builder.py` `read_comms`, grep `en[5]`).
 - **인형은 반응하지 않는다.** 바탕이 이미 이기는 인형(tf66_andoya_A 등)은 서버 패를 재현하지 못하므로 "해 없음, 이득 미증명"만 말한다.
-- 바탕은 이 짓기 시작 때의 코드다. 그 뒤 브랜치에 들어온 `throwraid.py`(포위 습격자 TLE 고침, 57/57 같은 판)와 v110 `zguard.py`(꺼짐)는 받아들인 칸의 설정과 겹치지 않는다(추론).
+- 바탕: A2 판(5.1)은 이 짓기 시작 때 코드(`up_old`), A2s·A4s 판은 17:02 UTC에 다시 만든 폴더다(v110 `zguard` 꺼짐, `throwraid.py` 포위 습격자 TLE 고침, 이 짓기의 `still` 코드 포함). andoya A·aland A 바탕 판 몇은 옛 폴더 것인데, 두 폴더의 차이는 던지기 지도 습격자와 꺼진 스위치뿐이라 같은 판으로 본다(확인: A2s andoya A 거울 s1·s3이 옛 바탕 판과 Ti까지 같음). 그 뒤 브랜치에 들어온 v106 `unspike.trunk`(hallands B 자리 열쇠)은 받아들인 칸과 겹치지 않는다.
 
 ## 8. 명령 (레포 뿌리, S = 스크래치 `v112`, E = experiments/2026-12-01-v112-track-share)
 
