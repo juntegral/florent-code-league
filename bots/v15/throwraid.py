@@ -20,6 +20,7 @@ What (config per seat: (core_x, core_y), launcher tile L, wait tile Q (orthogona
   experiments/2026-11-30-v67-throw/README.md), though each live spike adds 10% and a builder 20% to my cost scale.
 Marks: dl throw.raid spawn / launcher / throw / spike."""
 from fcode import EntityType, Position
+import mines
 import world_econ
 
 from run_dlog import dl
@@ -228,7 +229,7 @@ class Raider:
         while prev[n] != start:
             n = prev[n]
         d = pos.cardinal_direction_to(Position(n[0], n[1]))
-        if ct.can_move(d):
+        if ct.can_move(d) and mines.step_guard(ct, d):
             ct.move(d)
             return "moved"
         return "blocked"

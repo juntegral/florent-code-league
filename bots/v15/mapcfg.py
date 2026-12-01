@@ -279,3 +279,8 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # V75 mirror seat A 2/4 -> 4/4; RUSHT / CUTT seat A identical. Seat B left out: there the switch lost mirror games
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
+
+# v95 mines.raid on sognefjord only (docs/build-v95-clankers-mines-2026-12-01.md): the race-order / race-tree / throw.raid
+# walks check the next tile for a hidden enemy mine and attack it instead of stepping on it. sognefjord vs the V75 mirror
+# seat A 0/7 -> 6/7 (fresh seeds 7-12: 5 of 6 flipped), builders killed by mines 41 -> 0; RUSHT / CUTT / SPIKER no new loss.
+MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})

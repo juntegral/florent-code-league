@@ -1,0 +1,14 @@
+games 476 mines 376 their-half 368 killed ours 242
+lay->trigger rounds n=242 p25=2 med=4 p75=7
+Manhattan victim->mine at lay [(1, 160), (2, 2), (3, 76), (4, 3), (28, 1)]
+moves victim made to reach it [(0, 212), (1, 6), (2, 12), (3, 3), (4, 1), (5, 2), (6, 2), (7, 2), (8, 1), (54, 1)]
+shortest walk Counter({False: 239, True: 3})
+on straight heading Counter({False: 186, True: 56}) ahead (dot>0) Counter({False: 160, True: 82})
+victim moved in last 2 rounds Counter({False: 210, True: 32})
+rounds since victim entered their half n=241 p25=40 med=73 p75=134
+victim thrown: rounds since landing n=23 p25=24 med=41 p75=77 not thrown 219
+d=1 kills: (steppable exits, empty exits) of the victim's tile at lay [((4, 3), 43), ((4, 2), 42), ((4, 4), 22), ((3, 3), 20), ((3, 2), 18), ((2, 2), 15)]
+d=1 untriggered: exits [((4, 3), 22), ((4, 4), 17), ((4, 2), 11), ((3, 3), 9), ((3, 2), 8), ((2, 2), 7)]
+d=1 kills: rank of the mine tile among the victim's 4 neighbours by distance to THEIR core (0 nearest) [(0, 49), (1, 39), (2, 45), (3, 27)] to OUR core [(0, 46), (1, 30), (2, 54), (3, 30)]
+placers adjacent Counter({1: 225, 2: 17})
+not killing ours, their half: 132 nearest ours Manhattan [(1, 74), (2, 1), (3, 57)]

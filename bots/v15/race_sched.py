@@ -13,6 +13,7 @@ conveyor chain beside the ore (dec_claim.plan). Mark: "race-adopt ..."."""
 from fcode import Direction, EntityType, Environment, Position
 
 import comms
+import mines
 from mapid_data import NAMES
 from race_sched_data import SCHEDS as _SCHEDS
 from race_sched_v66 import SCHEDS_V66
@@ -362,6 +363,8 @@ class RaceBuilder:
             k = (max(abs(gx - q.x), abs(gy - q.y)), (gx - q.x) ** 2 + (gy - q.y) ** 2)
             if best is None or k < best[0]:
                 best = (k, d)
+        if best is not None and not mines.step_guard(ct, best[1]):
+            best = None                          # mines.raid (v95): an enemy mine on that tile was attacked instead
         if best is not None and best[0][0] < d0:
             ct.move(best[1])
             g[2] = r
@@ -496,7 +499,7 @@ class RaceBuilder:
                     ok = True
                 elif abs(pos.x - a[2]) + abs(pos.y - a[3]) == 1:
                     d = pos.direction_to(Position(a[2], a[3]))
-                    if ct.can_move(d):
+                    if ct.can_move(d) and mines.step_guard(ct, d):
                         ct.move(d)
                         ok = acted = True
             else:
@@ -649,7 +652,7 @@ class Keeper:
         while prev[u] != start:
             u = prev[u]
         d = pos.direction_to(Position(u[0], u[1]))
-        if not ct.can_move(d):
+        if not ct.can_move(d) or not mines.step_guard(ct, d):
             return False
         ct.move(d)
         self.stuck = 0
@@ -694,7 +697,7 @@ class Keeper:
             here_d = abs(t[0] - pos.x) + abs(t[1] - pos.y)
             for d in (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST):
                 q = pos.add(d)
-                if abs(t[0] - q.x) + abs(t[1] - q.y) < here_d and ct.can_move(d):
+                if abs(t[0] - q.x) + abs(t[1] - q.y) < here_d and ct.can_move(d) and mines.step_guard(ct, d):
                     ct.move(d)
                     self.stuck = 0
                     self.blocked = 0
@@ -716,7 +719,7 @@ class Keeper:
             if abs(t[0] - pos.x) + abs(t[1] - pos.y) != 1:
                 continue
             d = pos.direction_to(Position(t[0], t[1]))
-            if ct.can_move(d):
+            if ct.can_move(d) and mines.step_guard(ct, d):
                 ct.move(d)
                 self._moved(k)
                 return
