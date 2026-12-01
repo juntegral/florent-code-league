@@ -42,8 +42,33 @@ ARMS["S2"] = {"senja": {"land.mines": (1000, ((18, 3), ((18, 10),) + SJ_A, {"n":
 SJ_LAND_ONLY_A = (1000, ((18, 3), ((18, 10),), {"n": 0}))
 ARMS["S3"] = {"senja": {"land.mines": (1000, ((18, 3), ((18, 10),) + SJ_A, {"n": 0}), ((18, 21), SJ_B, {"n": 3})),
                         "antilau.mode": SJ_MODE + (("land.mines", SJ_LAND_ONLY_A),)}}
-ARMS["X"] = dict(ARMS["S3"], **ARMS["A1"])
+# S4: S2/S3 laid no mine on (18,10) (local replay p_S2 tf68 s1: builder 0 walked west to (15,10) r7 - the x=16 wall is
+# out of sight - turned back, reached (22,10) r24, then built the antilau sentinel r26). tools/minelist.py's first senja A
+# tile is (22,10) (39 lost games, deadline r13, reach 7): list order (land.mines "order", v97) (22,10) -> (18,10) takes
+# the builder round the east side first, 3 steps from (18,10)'s neighbour (19,10).
+SJ_LAND_ONLY_A4 = (1000, ((18, 3), ((22, 10), (18, 10)), {"n": 0, "order": True}))
+ARMS["S4"] = {"senja": {"land.mines": (1000, ((18, 3), ((22, 10), (18, 10)) + SJ_A, {"n": 0, "order": True}),
+                                       ((18, 21), SJ_B, {"n": 3})),
+                        "antilau.mode": SJ_MODE + (("land.mines", SJ_LAND_ONLY_A4),)}}
+ARMS["X"] = dict(ARMS["S4"], **ARMS["A1"])
 ARMS["S1A1"] = dict(ARMS["S1"], **ARMS["A1"])
+# A1a / XS (the shipped arm): aland seat A only. X's seat-B half lost the tf69_aland_B puppet seed 1 that the base won
+# (W r1000 4,400/3,180 -> L r1000 3,950/4,620) and flipped no seat-B puppet game to a win (p_X vs p_v75).
+ARMS["A1a"] = {"aland": {"land.mines": (1000, ((3, 3), AL_A, {"n": 3, "from": 20})), "land.intercept": ICPT + ((3, 3),)}}
+ARMS["XS"] = dict(ARMS["S4"], **ARMS["A1a"])
+# Y: tools/minelist.py lists (minelist_*.txt; only tiles whose deadline >= reach, ordered by deadline) on tjorn, dovre,
+# lofoten, prepended in list order ("order") to each seat's existing list; a seat with none gets its own entry.
+# gotland (5-7 lost games covered) and andoya B (new tiles cover 2-5 games; (14,5) / (13,4) already listed) left out.
+TJ_B_OLD = ((14, 17), (12, 17), (21, 5), (21, 3), (21, 7), (20, 8), (19, 8), (21, 10), (21, 12), (19, 17))
+LO_B_OLD = ((22, 19), (19, 22), (25, 19), (19, 25), (19, 20), (22, 17), (17, 22))
+ARMS["Y"] = {
+    "tjorn": {"land.mines": (500, ((3, 13), ((10, 16), (10, 17)), {"n": 1, "order": True, "first": True}),
+                             ((17, 13), ((11, 17), (15, 2)) + TJ_B_OLD, {"n": 1, "order": True, "first": True}))},
+    "dovre": {"land.mines": (1000, ((2, 2), ((17, 9),), {"n": 1, "from": 10}),
+                             ((27, 27), ((24, 29), (17, 14), (13, 19)), {"n": 1, "from": 10, "order": True}))},
+    "lofoten": {"land.mines": (600, ((1, 1), ((5, 13), (8, 5)), {"n": 2, "order": True}),
+                               ((25, 25), ((21, 13),) + LO_B_OLD, {"n": 2, "order": True}))},
+}
 
 
 def text(arm):
