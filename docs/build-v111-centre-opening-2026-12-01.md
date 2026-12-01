@@ -135,3 +135,7 @@ $PY -I $E/run111.py $S $E/jobs_screen2.txt $S/res_screen.jsonl --par 2
 $PY -I $E/summ111.py $S/res_*.jsonl
 $PY -I $E/mk111.py $E/res --write HA40x                    # bots/v15/race_sched_v111.py ($E/res에 뽑은 순서 셋: 89cd9dda_B, fano 2f87da7b_A·8ee99da6g5_B)
 ```
+
+## 8. 합친 뒤 확인
+
+`claude/vibrant-noether-frsy52`를 합친 뒤(v106 hallands B `unspike.trunk` 등 다른 짓기 포함) 다시 만든 폴더: `upload_lint` 0, `params_lint` 0 위반. 자리 A RUSHT s1·clk68 s1·CUTT s2는 합치기 전 HA40x와 같은 판(Ti 350/750/910, 580/1,730/2,370, 530/660/2,680), 거울 s2 W(`res/res_merged.jsonl`, 거울 상대는 합치기 전 바탕).
