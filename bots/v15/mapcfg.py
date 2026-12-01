@@ -353,3 +353,7 @@ MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4
 # losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
 # (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
 MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
+# docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
+MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
