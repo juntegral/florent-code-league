@@ -249,3 +249,10 @@ MAPCFG["fano"] = dict(MAPCFG["fano"], **{"land.mines": (400, ((11, 11), ((8, 8),
 # 0-3 for hundreds of rounds (builders held the relink for R* 122-158 while raid / unspike spikes spent the stock).
 # Local paired seeds 1-6, the 14 new puppet cells: 42/84 -> 59/84 (L->W 17, W->L 0); old puppets, RUSHT, CUTT, mirror same.
 MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{'lam.starve': (3, ())})
+
+# v88 arm K (experiments/2026-12-01-v88-hallands-b/mk88.py, docs/build-v88-hallands-b-2026-12-01.md): hallands seat B
+# land.mines puts the enemy siege-sentinel tiles north of my core first ((28,24) (28,25) (29,24) (28,23) (29,25) (29,26):
+# server TF r225-250 core kill 6eb1edb4, TF v55 r93-106, local v75 seat A r222-249); same builder 1 from r46, then the
+# v76 list. Seat A unchanged (its tuple copied). Local paired seeds 1-6, seat B: new v60-v63 puppets 19/54 -> 29/54
+# (L->W 10, W->L 0), RUSHT 4/6 -> 6/6, CUTT / V75 mirror / old and new-TF puppets same wins; seat A games identical.
+MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{'land.mines': (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {'n': 2, 'from': 42}), ((28, 28), ((28, 24), (28, 25), (29, 24), (28, 23), (29, 25), (29, 26), (20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {'n': 1, 'from': 46}))})
