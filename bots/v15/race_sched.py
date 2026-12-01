@@ -30,6 +30,7 @@ from race_sched_v92 import SCHEDS_V92
 from race_sched_v93 import SCHEDS_V93
 from race_sched_v100t import SCHEDS_V100T
 from race_sched_v100u import SCHEDS_V100U
+from race_sched_v113 import SCHEDS_V113
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -56,6 +57,9 @@ SCHEDS.update(SCHEDS_V100T)
 # 1b4483b5 / 5c790319, collected 64,470 v our 64,440) and its point mirror; the whole varanger entry (both seats).
 SCHEDS.update(SCHEDS_V100U)
 
+# v113 (docs/build-v113-sealed-intake-2026-12-01.md): alternative seat orders, chosen per seat by race.alt (a set name)
+ALT_SETS = {"v113": SCHEDS_V113}
+
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
 FORCE = 0x7ACE0D21  # v78 S_CTRL value: the seat's ident builder saw no sign of the team the order was copied from
@@ -74,7 +78,13 @@ def seat_for(name, cx, cy):
 
 def seat_for_cfg(cfg, name, cx, cy):
     """seat_for, with end.dump (v74, docs/build-v74-endgame-harvesters-2026-11-30.md) TF's newer varanger order
-    (race_sched_v74.SCHEDS_V74: builder 4 lives after its last pulse r975 for the dump) in place of the v63 one."""
+    (race_sched_v74.SCHEDS_V74: builder 4 lives after its last pulse r975 for the dump) in place of the v63 one.
+    race.alt (v113, a per-seat set name): that set's order of this seat first (ALT_SETS[set][name][(cx, cy)])."""
+    alt = cfg["race"]["alt"]
+    if alt:
+        m = ALT_SETS.get(alt, {}).get(name)
+        if m and (cx, cy) in m:
+            return m[(cx, cy)]
     if name in SCHEDS_V83 or name in SCHEDS_V90:  # v83/v90: the newer TF order of the map wins over the v74 one
         return seat_for(name, cx, cy)
     if cfg["end"]["dump"]:
@@ -231,6 +241,8 @@ class RaceCore:
         self.head = comms.pack_head(pos.x, pos.y, 0, RACE_MODE, 0, ns.index(name) if name in ns else 0, 0)
         if self.mark:
             print("race %s core r%d src=%s" % (name, ct.get_current_round(), seat["src"]))
+            if seat.get("alt"):
+                print("race-alt %s %s core r%d" % (seat["alt"], name, ct.get_current_round()))
 
     def turn(self, ct):
         if self.fb is not None:

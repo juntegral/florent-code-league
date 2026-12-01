@@ -344,3 +344,10 @@ MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3)
 # identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
 # / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
 MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
+
+# v113 (docs/build-v113-sealed-intake-2026-12-01.md): inari both seats - race.alt "v113" plays race_sched_v113's order
+# (the active TF copy with b0 ending after (0,4) and b1 laying (0,5)..(1,11) from r80): 75,310 / 50 / 73,257 against an
+# idle bot in both seats, TF's server tuple 75,310 / 50 / 73,253 (third tiebreak +4). OFF here: the main session turns it
+# on just before the freeze (TF answered our first inari win within 15 minutes) by un-commenting the two lines below.
+# MAPCFG["inari@2,11"] = {"race.alt": "v113"}
+# MAPCFG["inari@40,11"] = {"race.alt": "v113"}

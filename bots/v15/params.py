@@ -76,7 +76,7 @@ CFG_LAYOUT = (
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute", "tree")),
+              "reroute", "tree", "alt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1638,6 +1638,13 @@ _p("race.reroute", False, SWITCH)
 #   (docs/build-v80-tjorn-2026-11-30.md "서버 v61 결과"); the duel is Coreflood's / Clankers' own reply to our spikes
 #   beside their centre ore (server v61 seat B). 출처: 모방 (Coreflood, Clankers). 상태: switch.
 _p("race.tree", False, SWITCH)
+# race.alt — v113 (False = off, the base): a data set name ("v113"); the seat's order is race_sched_v113.SCHEDS_V113
+#   [name][my core position] instead of the active one (race_sched.seat_for_cfg), when that set has one. Set only per seat
+#   (mapcfg "<map>@<core x>,<core y>"). Mark: "race-alt <set> <map> core r<round>" (and the order's src in "race ... src=").
+#   왜: on the sealed maps the active orders copy TF's and tie on all three r1000 tiebreaks (collected Ti, harvesters,
+#   stored Ti); the v113 order is the same order with Ti-neutral reassignments that end with more stored Ti
+#   (docs/build-v113-sealed-intake-2026-12-01.md). 출처: v113 local search. 상태: switch.
+_p("race.alt", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
