@@ -24,7 +24,33 @@ R_END = 1000
 ICPT = (50, 10, 3, 6)
 
 
+# sognefjord (main session 12-01: top priority): the v67 landing-tile lists (mapcfg.py base dict, ordered by how often the
+# top teams landed there, v43-v49) that v82 turned off for its r0-r70 economic opening. Thrown intruders enter my side at
+# r53 (seat A) / r78 (seat B) median (experiments/2026-12-01-v91-claim/intruders_summary.txt), so the list starts at r40
+# with builder 2 (the v82 opening's two economy builders keep their order).
+SOG_A = ((14, 11), (14, 12), (14, 10), (16, 8), (16, 11), (16, 10), (15, 11), (15, 12), (15, 10), (15, 13), (15, 9), (16, 9),
+         (16, 13), (14, 8))
+SOG_B = ((21, 11), (21, 12), (21, 10), (19, 8), (19, 11), (19, 10), (20, 11), (20, 12), (20, 10), (20, 13), (20, 9), (19, 9),
+         (19, 13), (21, 8))
+SOG_OPT = {"n": 2, "from": 40}
+GATE = 50
+
+
+def sog_cfg(arm):
+    """Arms S<letters>: M = landing mines back, I = intercept, G = corner ring gated on an enemy builder within r2 50."""
+    o = {}
+    if "M" in arm:
+        o["land.mines"] = (1000, ((2, 11), SOG_A, dict(SOG_OPT)), ((32, 11), SOG_B, dict(SOG_OPT)))
+    if "I" in arm:
+        o["land.intercept"] = ICPT
+    if "G" in arm:
+        o["land.ring"] = (R_END,) + tuple((c, t, {"n": 3, "gate": GATE}) for c, t in RING["sognefjord"])
+    return {"sognefjord": o}
+
+
 def arm_cfg(arm, maps=None):
+    if arm.startswith("S"):
+        return sog_cfg(arm[1:])
     out = {}
     for m in (maps or RING):
         o = {}

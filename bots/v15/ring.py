@@ -13,9 +13,10 @@ What: the builder numbered by the seat's "n" option (default 0; not the raider, 
 after a scripted order ends) builds the seat's listed tiles: (x, y) or (x, y, "s") a spike, (x, y, "m") a mine. The
 nearest of the first HEAD tiles that have no building goes first; it builds from any tile within Chebyshev 1 (not its
 own), else walks to a neighbour of the tile. Each build leaves the stock at least `keep` (seat option, default 0).
-A tile not done within TRY rounds rests REST rounds. Marks: DL land.ring spike / mine / rest.
+A tile not done within TRY rounds rests REST rounds. Seat option "gate": r2 (v94 sognefjord): wait until an enemy builder
+is seen within r2 of my core. Marks: DL land.ring spike / mine / rest / gate.
 Setting: land.ring = (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...) or False."""
-from fcode import Position
+from fcode import EntityType, Position
 
 from mapmem import K_MINE, K_TUR
 from run_dlog import dl
@@ -40,6 +41,7 @@ def _init(b):
         o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
         b.rg_n = int(o.get("n", 0))
         b.rg_keep = int(o.get("keep", 0))
+        b.rg_gate = o.get("gate")       # None, or r2: wait until an enemy builder is seen within r2 of my core
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -47,6 +49,25 @@ def _init(b):
                 out.append((y * W + x, t[2] if len(t) > 2 else "s"))
         return out
     return []
+
+
+def _gate(b, ct, r):
+    """Seat option "gate": r2. The ring starts once this builder sees an enemy builder within r2 of my core (a raider on
+    its way in); a game with no such visit pays nothing. Stays on. Mark: DL land.ring gate."""
+    c = b.core_xy()
+    me = ct.get_team()
+    try:
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) == me or ct.get_entity_type(u) != EntityType.BUILDER_BOT:
+                continue
+            q = ct.get_position(u)
+            if (q.x - c[0]) ** 2 + (q.y - c[1]) ** 2 <= b.rg_gate:
+                b.rg_on = True
+                dl(b.cfg, ct, "land.ring", "gate", "foe=%d,%d" % (q.x, q.y), (q.x, q.y), b)
+                return True
+    except Exception:
+        return False
+    return False
 
 
 def step(b, ct, r):
@@ -58,6 +79,8 @@ def step(b, ct, r):
         if b.rg_list is None:
             return False
     if not b.rg_list or b.num != b.rg_n:
+        return False
+    if getattr(b, "rg_gate", None) is not None and not getattr(b, "rg_on", False) and not _gate(b, ct, r):
         return False
     mem = b.mem
     W, H = b.W, mem.H

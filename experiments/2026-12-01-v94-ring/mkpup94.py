@@ -32,10 +32,21 @@ CELLS = {
     "clk69_hallands_B": ("5fae7dea-4064-44c8-8336-c1f14f2abebb_game_4", "B", 69),
     "clk69_heimaey_B": ("5fae7dea-4064-44c8-8336-c1f14f2abebb_game_6", "B", 69),
     "clk69_sognefjord_B": ("5fae7dea-4064-44c8-8336-c1f14f2abebb_game_7", "B", 69),
+    # sognefjord (main session 12-01 ~10:25 UTC: top priority; the newest losses, v69-v71)
+    "tf71_sognefjord_B": ("c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_1", "B", 71),
+    "tf70_sognefjord_B": ("2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_7", "B", 70),
+    "tf70f_sognefjord_B": ("fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_5", "B", 70),
+    "clk71_sognefjord_B": ("fb39a75e-2548-4891-8cc4-dab6a2a78bc3_game_2", "B", 71),
+    "tf69_sognefjord_A": ("ad1e1519-e855-4bdc-b450-e313272b8aba_game_1", "A", 69),
+    "fab69_sognefjord_A": ("9b180a0a-337e-4d6a-888e-8b8d324ce4f4_game_5", "A", 69),
+    "clk67_sognefjord_A": ("dbf31a7a-0db1-4273-8a3e-cbc5b471da0a_game_1", "A", 67),
 }
+ONLY = sys.argv[2:]     # optional slugs to (re)build
 rep = sys.argv[1]
 os.makedirs(os.path.join(HERE, "puppets"), exist_ok=True)
 for slug, (g, seat, ver) in sorted(CELLS.items()):
+    if ONLY and slug not in ONLY:
+        continue
     p = os.path.join(rep, g + ".replay26")
     sc = script(p, seat)
     sc.update({"team": slug.split("_")[0], "map": slug.split("_")[1], "seat": seat, "version": ver, "src": g[:8] + "_g" + g[-1]})
