@@ -538,3 +538,15 @@ MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (7
 # r132, 3 of 3). Builder 0 destroys the mine at r9 if no throw came (the tile is on my line). Marks: "race tjorn core r0
 # src=v123 ...", "race-alt v123 tjorn core r0"; a kill = a Fable builder dying on (13,15) at r4 (mine event).
 MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"race.alt": "v123"})
+
+# v126 (docs/build-v126-fano-rush-2026-12-01.md, experiments/2026-12-01-v126-fano-rush/): fano seat B only (core (11,11)).
+# Fable Maximus throws its r0 builder from a launcher (6,4) r1 onto (9,8) at r2 in all 4 server games since v87; that one
+# builder walks my side for 35 rounds (mines (8,6) r5, (7,6) r7, (7,9) r12; (9,11) r17 beside my core) and builds the
+# spikes (9,13) r37, (11,9) r54, (13,6) r60, (8,10) r99 that kill my three Ti harvesters by r121 (Ti collected 270-310 at
+# r100, then flat; 0-4). A landing mine cannot be in time: a builder acts from the round after its spawn, so the
+# earliest mine on (9,8) is r3 (spawned on (10,10) r0, steps r1-r2; tested). Seat A's mirror game (Fable lands (6,7) r2)
+# is 4-1: my spikes kill that builder by r41. Here land.intercept arms only a builder that sees an enemy builder within
+# r2 36 of my core by r3 - only a thrown builder can be there (walkers are 7+ tiles out at r3: TF / O(1) / Clankers
+# puppets, RUSHT / CUTT / mirror / SPIKER / SENTRY play the base game) - and then spikes beside it (no `still`: that
+# builder stops one round in four). Marks: DL land.intercept arm (r3) / spike / go; replay: my spike (10,7) at r4.
+MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
