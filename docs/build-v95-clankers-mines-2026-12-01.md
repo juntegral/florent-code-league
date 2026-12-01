@@ -78,7 +78,7 @@
 
 ## 4. 시험
 
-로컬 `--tle 10`. 결과 파일: `pn_res/v75.jsonl`·`pn_res/m95.jsonl`(인형), `res_games.jsonl`·`res_games2.jsonl`·`res_rerun.jsonl`(시험 상대), 요약 `summary.txt`(`summ95.py`: 우리 자리 기준 W/L, 표시 수, 각 편이 지뢰로 잃은 빌더). 기계 부하(load 15–25, 다른 에이전트와 함께)로 판 수를 줄였다 — 줄인 것은 아래에 적는다.
+로컬 `--tle 10`. 결과 파일: `pn_res/v75.jsonl`·`pn_res/m95.jsonl`(인형), `res_games.jsonl`·`res_games2.jsonl`·`res_rerun.jsonl`·`res_spiker.jsonl`(시험 상대), 요약 `summary.txt`·`summary_spiker.txt`(`summ95.py`: 우리 자리 기준 W/L, 표시 수, 각 편이 지뢰로 잃은 빌더). 기계 부하(load 15–25, 다른 에이전트와 함께)로 판 수를 줄였다 — 줄인 것은 아래에 적는다.
 
 ### 4.1 Clankers 인형 (`mkpup95.py`: v66–v71 진 판 중 Clankers 지뢰가 우리 빌더를 죽인 판; 14칸을 만들고 6칸을 돌림, 씨앗 1)
 
@@ -105,11 +105,15 @@
 | sognefjord | 거울 자리 B (씨앗 1, 7–12) | 없음 (7/7 W → W) | 0/7 | 3–6/판 | 10 → 0 |
 | **sognefjord** | **거울 자리 A (씨앗 1, 7–12)** | **L → W 6, W → L 0 (v75 0/7 → m95 6/7)** | 0/7 | 3–13/판 | **22 → 0** |
 
+| sognefjord | SPIKER(`bots/arch`, Clankers 꼴) 두 자리 × 씨앗 1–2 | 없음 (4/4 W → W) | 자리 B 2/2, 자리 A 0/2 | A 3/판, B 0 | 3 → 0 (자리 A 끝 Ti 5,350·9,730 → 13,470·13,470) |
+| hallands | SPIKER 두 자리 × 씨앗 1–2 | 없음 (A W W, B L L 그대로) | 4/4 | 0 | 0 → 0 |
+
+- SPIKER는 머지 뒤 레포의 `bots/arch/mk.py`로 지었다(hash cff35329b29a69fb). v75·m95 폴더는 머지 전 `bots/v15`(이 짓기 커밋)에서 지었다 — 둘은 같은 바탕이라 짝 비교는 그대로다. hallands B 대 SPIKER 0/2는 v75에서도 같은 패(새 패 아님, archetypes 문서의 "hallands B 남은 구멍").
 - 비대상 지도 4개(hallands·samso·fano·heimaey)는 **20판 모두 판마다 같다**(승자·Ti·라운드). 스위치가 켜지지 않았기 때문이다.
 - sognefjord에서는 매 판 켜졌고(표시 2–13), **우리 빌더의 지뢰 사망이 판당 2.0 → 0**(38 → 0, 18판). "켜졌나 → 노린 숫자를 했나" 둘 다 맞다.
 - 거울 자리 A: 고를 때 쓴 씨앗 1에서 L → W, **고를 때 안 쓴 씨앗 7–12에서 5/6 L → W**(씨앗 8만 L 그대로). 예: 씨앗 9 v75 2,880 / 15,540 패 → m95 r445 코어 승리, 씨앗 12 4,930 / 7,960 패 → 10,920 / 1,050 승.
-- 새 패(RUSHT·CUTT·거울): **0**.
-- 안전: 시험 상대 65판 + 인형 12판 Traceback 0·오류 0. 시간 초과 1턴씩 2판(samso m95 대 RUSHT — 스위치가 안 켜져 v75와 같은 판; sognefjord 씨앗 8 v75 대 m95 B). 두 판을 다시 돌려 결과 같음·시간 초과 0(`res_rerun.jsonl`) — 부하로 봄(미확인). `tools/upload_lint.py` 0 문제(`$S/up/m95`), `tools/params_lint.py` 위반 0.
+- 새 패(RUSHT·CUTT·거울·SPIKER): **0**.
+- 안전: 시험 상대 65판 + SPIKER 16판 + 인형 12판 Traceback 0·오류 0. 시간 초과 1턴씩 2판(samso m95 대 RUSHT — 스위치가 안 켜져 v75와 같은 판; sognefjord 씨앗 8 v75 대 m95 B). 두 판을 다시 돌려 결과 같음·시간 초과 0(`res_rerun.jsonl`) — 부하로 봄(미확인). `tools/upload_lint.py` 0 문제(`$S/up/m95`), `tools/params_lint.py` 위반 0.
 - 돌리지 않은 것: 인형 씨앗 2–6, 인형 8칸(aland·lofoten·heimaey·gotland·samso A·fano B), RUSHT·CUTT 씨앗 2 이상, 스위치가 켜지지 않는 지도의 씨앗 2 이상.
 
 ## 5. 전/후와 K5
