@@ -1894,3 +1894,6 @@
 - 가운데 선점은 결정적이지 않다(사용자 관찰을 시험한 결과): fano·hallands·heimaey에서 r200 모은 Ti가 많은 쪽이 146/148 이김. 가운데는 이긴 결과로 늦게 먹힘.
 - 서버에서 판테온을 이기는 수: "we eat rocks" — r2–6 자기 코어 대각 네 칸 가시 + 다가오는 길 지뢰 1–2개(fano 16/18, hallands 7/8).
 - 짓기: fano는 fano 칸에 전달, heimaey·hallands·samso·sognefjord는 v94(고리 + 요격 넓히기)로.
+
+## 2026-12-01 10:0x UTC — TF inari·varanger: v70 뒤에도 B 자리에서 보유 Ti(3순위)로 짐
+- 서버 v70·v71 TF 상대 inari B·varanger B 4판 모두 `titanium_stored`로 짐 = 모은 Ti·일꾼 수는 같고 보유 Ti에서 갈림(사용자도 "말도 안 되게 근소"를 봄). v90 로컬 측정(보유 Ti 같음)과 다름. oresund 짓기에 범위를 더해 해독·고침(지도만, 따로 커밋).
