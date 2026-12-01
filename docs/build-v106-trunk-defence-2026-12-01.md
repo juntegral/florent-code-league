@@ -149,6 +149,7 @@ S2 hallands A 안전(씨앗 1–2; C0는 `res_n1.jsonl`·`res_hsafe.jsonl`):
 | 거울 | L r377 / L r710 | L r371 / L r589 |
 | SPIKER s1 | W r292 | W r292 2,980/500 |
 
+- S1 hallands A(씨앗 1–2): RUSHT W r560 2,240/90 ×2, CUTT W r418 5,490/390 · W r303 2,750/770. 새 패 0이고, RUSHT Ti 감소는 S2보다 작다(4,110 → 2,240).
 - S2는 hallands A에서 RUSHT·CUTT·거울 새 패가 0이다(씨앗 1–2). 그러나 RUSHT에서 우리 수집 Ti가 4,110 → 1,550으로 줄었다. 이득은 승자만 충실한 인형 하나(clk68)에서만 났고, 가장 충실한 clm70a는 못 뒤집었다. 새 씨앗(7–12) 확인도 하지 못했다. 그래서 **넣지 않았다. 다음 후보다**(hallands A에 S2 또는 S1, 씨앗 3과 7–9를 더 재고 서버 clk68 꼴 판을 해독할 것).
 
 ### 3.6 커밋한 판 확인 (`F` = 지금 `bots/v15`, hash ba7c14ff793c07ac, `res_final.jsonl`)
