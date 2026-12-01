@@ -104,11 +104,20 @@ def make_map_player(make_player, as_cfg, sets, mapcfg):
     bad = []
     for name in mapcfg:                 # built at import: a bad override set (unknown key, refused value) plays the base
         try:
-            players[name] = make_player(as_cfg(*(tuple(sets) + (mapcfg[name],))))
+            # v103: "<map>@<core x>,<core y>" = one seat's keys, laid on that map's set (both read at import, so a later
+            # line for the map still reaches the seat's set)
+            lay = (mapcfg.get(name.split("@")[0], {}), mapcfg[name]) if "@" in name else (mapcfg[name],)
+            players[name] = make_player(as_cfg(*(tuple(sets) + lay)))
         except Exception:
             bad.append(name)
 
-    def player_for(name):
+    def player_for(name, key=None):
+        # v103: the seat's set (MAPCFG["<name>@<core x>,<core y>"]) before the map's; key is (w, h, my core x, my core y),
+        # the core's own position or the head word's, so the core and every unit pick the same seat.
+        if name is not None and key is not None:
+            s = players.get("%s@%d,%d" % (name, key[2], key[3]))
+            if s is not None:
+                return s
         return players.get(name, players[None])
 
     class Player:
@@ -139,7 +148,7 @@ def make_map_player(make_player, as_cfg, sets, mapcfg):
                                 src += "+race"
                         if mark:
                             print("mapid-u %s src=%s r%d" % (name, src, ct.get_current_round()))
-                    cls = player_for(name)
+                    cls = player_for(name, key)
                 except Exception:
                     cls = players[None]
                 self.inner = cls()

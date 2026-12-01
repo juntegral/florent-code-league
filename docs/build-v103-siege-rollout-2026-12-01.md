@@ -66,6 +66,49 @@ python3 -I $E/run103.py $S/r3 $E/jobs_hb5.txt $S/r3/res_hb.jsonl --par 3 [--max 
 4. sognefjord: 남은 씨앗(`jobs_sog2.txt`의 씨앗 3–9)과 tf_sognefjord_B. `run103.py $S $E/jobs_sog2.txt $S/res_sog.jsonl --par 3`(이어 돌림).
 5. 과제 2(가시 치우기)는 sognefjord에서 v99F가 맡음. 다른 지도 radius는 v99에서 hallands B 전역 8이 RUSHT·거울을 졌으므로(W→L 2) 지도별로만 — 미시험.
 
+### 4. sognefjord v99F 줄 판정 — TF 자리 B 인형 점검 (2026-12-01 15:49 UTC, 이 커밋의 bots/v15 main_v75 해시 b4f7665186914fb8)
+
+**판정: v99F 줄(`mines.react (8,10,3,1)` + `unspike.radius 8`)을 sognefjord 자리 A에만 켠다.** 자리 B는 S(포위만, 서버 v78과 같음). 자리 옵션이 없어서 새로 지었다: `MAPCFG["<지도>@<코어 x>,<코어 y>"]` = 그 자리의 키만, 그 지도의 설정 위에 얹음(`bots/v15/mapid.py` `make_map_player`; 코어는 제 위치, 다른 유닛은 머리 워드의 코어 위치로 같은 자리를 고름). 줄: `MAPCFG["sognefjord@2,11"]`. 올리지 않음.
+
+S = 지금 `bots/v15`(서버 v78, 해시 4b9a89273b98e0b4), C = S + v99F 줄(두 자리), CA = 이 커밋(자리 A만). 결과 `res_sog3.jsonl`·`res_sog4.jsonl`(`jobs_sog3.txt`·`jobs_sog4.txt`, `run103.py`, `--tle 10`, 병렬 3, 기계 부하 평균 14–17). 우리 자리 기준 us-W/L. 씨앗 1은 앞 절(`res_sogtf.jsonl`·`res_sog.jsonl`).
+
+1. **충실도: TF 자리 B 인형은 셋 다 불충실.** 서버에서 sognefjord B를 TF에 진 v71(df1be71에서 다시 지음, 해시 f1881bfdca240302 = 서버 기록)이 인형마다 2/2 이김:
+
+| 인형 (원판) | 서버 | v71 로컬 (씨앗 1–2) |
+|---|---|---|
+| tf_sognefjord_B (gauntlet, v48 b88d249a_g6) | L r193 | W 13,520/2,330 · W 16,740/1,260 |
+| tf71a_sognefjord_B (새로, v71 87ed7706_g5) | L r165 | W 12,900/3,300 · W 12,960/2,210 |
+| tf71b_sognefjord_B (새로, v71 c632af82_g1) | L r529 | W 18,090/630 · W 18,100/630 |
+
+   새 인형 둘은 `experiments/2026-12-01-v103-siege-rollout/puppets/`(gauntlet `mkpup.py`의 `script()`를 판 하나에 적용; `run103.py` PUPS에 폴더를 더함). 인형 바탕은 v78이다(대본이 끝난 뒤의 놀이). → LOOP.md 규칙대로 이 인형들의 결과는 "해 없음, 이득 미증명"의 근거일 뿐, 서버 예측이 아니다.
+
+2. **C 대 S, TF 인형(짝 씨앗):**
+
+| 칸 (씨앗) | S | C |
+|---|---|---|
+| tf_sognefjord_B (1–6) | **6/6** | **3/6** (L s1 9,870/12,690, s3 10,450/13,380, s4 9,830/11,370) |
+| tf71a_sognefjord_B (1–3) | 3/3 (r1000 Ti) | 3/3 (코어 파괴 r301–308) |
+| tf71b_sognefjord_B (1–3) | 3/3 | 3/3 |
+| tf_sognefjord_A (1–3) | 3/3 | 3/3 |
+
+   C가 진 세 판은 모두 `throw.siege spike`가 1개(S는 같은 씨앗에서 8–12). C가 이긴 판은 3–5개. 추론(미확인): 반응 지뢰와 먼 맞가시가 재고를 먼저 써서 포위 가시가 늦어졌다(씨앗 1: 첫 포위 가시 C r309 / S r114).
+
+3. **시험 상대(씨앗 3–6, 두 자리):** RUSHT C 8/8 = S 8/8, CUTT C 8/8 = S 8/8, 모두 판까지 같음(시간 초과는 S cutt B s3 1턴뿐, 같은 판). 거울(상대 = S), 씨앗 1–6:
+
+| 자리 | S | C | 뒤집힘 |
+|---|---|---|---|
+| A | 2/6 (W s1, s4) | 3/6 (W s2, s4, s5) | L→W 2 (s2, s5), W→L 1 (s1); 씨앗 7–9는 5절 |
+| B | 4/6 (L s1, s4) | **6/6** | L→W 2, W→L 0 |
+
+4. **판정의 이유.** C의 새 패는 자리 B 대 TF 인형 3판, 자리 A 거울 1판(같은 자리 거울에서 2판을 뒤집어 합은 +1). 맡은 일의 규칙("자리 B 대 TF에서만 지면 자리 A만")을 따랐다. 자리 B에서 C를 빼면 거울 B +2판도 버린다; 인형이 불충실하므로 자리 B를 끄는 근거는 약하다(서버 sognefjord B 대 TF는 v61–v71 모두 패라 그 칸에서 잃을 것도 적음). 다음 서버 판에서 자리 B를 다시 볼 것.
+
+5. **CA 확인(자리 옵션이 맞게 켜졌나):** CA는 자리 A에서 C와, 자리 B에서 S와 판까지 같음 — 거울 A s5 W r348(= C), 거울 B s4 L 11,070/14,310(= S), tf_sognefjord_B s3 W 11,880/5,210(= S, 반응 지뢰 0), tf_sognefjord_A s2 W 15,280/380(= C, 반응 지뢰 17). hallands A·andoya B 대 RUSHT도 S와 같은 판. 예외 0, 시간 초과 0.
+   거울 자리 A 새 씨앗 7–9(고를 때 안 쓴 씨앗)와 s1 재실행: s1 CA L / S W(재현), s7 W/W, s8 **CA L** / S W, s9 **CA W** / S L. **자리 A 거울 씨앗 1–9 합: S 4/9 → CA 5/9(L→W 3, W→L 2)** — 거울에서는 사실상 같다. C·CA가 진 거울 A 판(s1·s3·s8)도 포위 가시가 2개뿐(S 4–9). 자리 A의 이득은 v99의 충실한 Clankers 인형(clk62a A, 포위 없는 바탕에서 0/12 → 9/9)에 기대는데, 포위가 들어간 S도 그 인형을 4/4 이기므로(앞 절) **포위 위에 얹은 이득은 미증명**이다. 해는 로컬에서 보이지 않음(새 패 2 = 거울, 뒤집은 3과 상쇄)
+
+6. **다른 지도 같음:** hallands A·B, andoya A·B 대 RUSHT 씨앗 1에서 C·S 판까지 같음(4/4 짝, 모두 W). 린트: `upload_lint` 0건(C·CA 폴더), `params_lint` 위반 0.
+
+동작 변화(활성 판이 아닌 `bots/v15`): **1개 — sognefjord 자리 A에 `mines.react`+`unspike.radius 8`**(+ 그것을 켜는 `mapid.py`의 자리 설정; 다른 지도·자리는 설정이 같아 판이 같음).
+
 ## K5 (지금까지)
 
 | 칸 | 지금(서버) | p(서버 6판 안에 우리 승 ≥ 1) | 근거 |
