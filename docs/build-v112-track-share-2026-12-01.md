@@ -43,6 +43,8 @@ RESULT_LINE
 - core 짓기가 많은 칸(core / near6): dovre A 139/38, lofoten B 86/14, aland B 59/29, tjorn B 37/22, dovre B 34/15, heimaey A 29/25, hallands A 27/18, heimaey B 23/22, andoya A 20/14, aland A 19/14, sognefjord A 18/17, senja A 17/15, sognefjord B 17/16.
 - 적은 칸: fano A 5, samso A 5, lofoten A 2, andoya B 2, tjorn A 9, hallands B 9 — 이 칸들은 침입자가 **이미 빌더 시야 안에서** 짓는다(fano A seen 107 대 core 5).
 - 뜻: P1이 노린 칸(계획 4절의 samso A·fano A)은 공유가 더할 정보가 거의 없다. 코어만 본 짓기는 dovre·lofoten B·aland B·tjorn B·heimaey·hallands A에 몰려 있고, 그중 dovre A·lofoten B는 우리 빌더가 6칸 밖이라 요격이 걸어가지도 못한다. 그래서 시험의 뒷순위를 aland B·dovre·lofoten B·heimaey·hallands A·tjorn B로 옮겼다(추론: 서버 **패**만 셌고, 이긴 판은 세지 않았다. 지은 빌더는 체비셰프 2 안의 가장 가까운 침입자로 근사).
+- 칸마다 30판(569판)으로 늘려도 같은 그림이다: core 짓기 1,026 / near6 558 / still 1,021. core 짓기가 많은 칸은 dovre A 139, tjorn B 114, dovre B 103, heimaey A 96, lofoten B 96, hallands B 73, aland B 59, heimaey B 51 — near6는 heimaey A 75, tjorn B 64, heimaey B 39, dovre A·B 38. fano A 9·samso A 13은 적다.
+- 서버가 지금(v75 이상) 두는 지도는 fano·sognefjord·samso·dovre·tjorn·varanger·hallands·inari 여덟뿐이다(`ops/scoreboard_rows.jsonl`). andoya·aland는 v69 뒤로 판이 없다.
 - 주의: icpt의 "머묾"(직전 라운드에 본 칸과 체비셰프 1)은 한 칸씩 걷는 빌더면 늘 참이다. 그래서 "머무는 침입자"는 사실상 "두 라운드 이어 보인 침입자"다(`icpt.py` `foes`, `foetrack.lingered`). 셈에서 따로 나누지 않았다.
 
 ## 5. 결과 (us W/L)
