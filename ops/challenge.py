@@ -259,11 +259,17 @@ class Ops:
     def server_recent(self):
         """(id, createdAt) of our recent unrated matches and remote test runs (the platform's own record)."""
         times = []
-        d = self.fc.json(["match", "list", "--team", self.our, "--type", "unrated", "--limit", "20"])
+        try:
+            d = self.fc.json(["match", "list", "--team", self.our, "--type", "unrated", "--limit", "20"])
+        except RuntimeError:
+            d = []  # 2026-11-30: `fcode match list` answers "Error: True" (server side); the local send log still counts the window
         for m in (d.get("matches", []) if isinstance(d, dict) else d):
             if m.get("createdAt"):
                 times.append((m.get("id"), parse_t(m["createdAt"])))
-        d = self.fc.json(["match", "tests", "--limit", "20"])
+        try:
+            d = self.fc.json(["match", "tests", "--limit", "20"])
+        except RuntimeError:
+            d = []
         items = d if isinstance(d, list) else (d.get("matches") or d.get("tests") or [])
         for m in items:
             if isinstance(m, dict) and m.get("createdAt"):

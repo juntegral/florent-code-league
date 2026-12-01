@@ -1,0 +1,93 @@
+{
+ "gid": "b8fb2a94-bd30-4b9b-a9d2-744f077d3633_game_4",
+ "team": "EMPEROR Tung",
+ "map": "dovre",
+ "seat": "A",
+ "seed": 444519552,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 362
+    },
+    {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 362
+    }
+   ],
+   "rounds": [
+    362,
+    362
+   ],
+   "cpu": {
+    "turns": 2084,
+    "p50": 197,
+    "p99": 799,
+    "max": 1530,
+    "tle": 0,
+    "core_p99": 672,
+    "core_max": 714
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   362,
+   362
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 7,
+  "nok2log": null
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": null,
+   "r_part": null,
+   "note": "neither arm leaves the server game"
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 7,
+   "react_from": 6,
+   "arm_react": "react_pkg4log_6",
+   "cf_react": "react_nok1log_6",
+   "r_part": 7,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 362
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 362,
+    "cf": 1000
+   }
+  }
+ }
+}

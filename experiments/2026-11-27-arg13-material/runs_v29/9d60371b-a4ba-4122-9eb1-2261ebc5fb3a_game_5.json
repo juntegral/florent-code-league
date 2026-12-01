@@ -1,0 +1,112 @@
+{
+ "gid": "9d60371b-a4ba-4122-9eb1-2261ebc5fb3a_game_5",
+ "team": "Torsko",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 1875947272,
+ "version": 29,
+ "identity_pkg4": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 11621,
+    "p50": 24,
+    "p99": 736,
+    "max": 1649,
+    "tle": 0,
+    "core_p99": 593,
+    "core_max": 728
+   },
+   "v3err": 0
+  }
+ ],
+ "identity_pkg4log": {
+  "first_divergence_vs_server": null,
+  "first_divergence_vs_pkg4": null,
+  "result_same": true,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "v3err": 0
+ },
+ "r_div": {
+  "pkg4log": null,
+  "nok1log": 43,
+  "nok2log": 238
+ },
+ "pairs": {
+  "K2": {
+   "arm": "pkg4log",
+   "cf": "nok2log",
+   "r_div_arm": null,
+   "r_div_cf": 238,
+   "react_from": 237,
+   "arm_react": "react_pkg4log_237",
+   "cf_react": "react_nok2log_237",
+   "r_part": 238,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 1000
+   }
+  },
+  "K1harm": {
+   "arm": "pkg4log",
+   "cf": "nok1log",
+   "r_div_arm": null,
+   "r_div_cf": 43,
+   "react_from": 42,
+   "arm_react": "react_pkg4log_42",
+   "cf_react": "react_nok1log_42",
+   "r_part": 43,
+   "arm_react_vs_server_first_div": null,
+   "result": {
+    "arm": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    "cf": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 649
+    }
+   },
+   "rounds": {
+    "arm": 1000,
+    "cf": 649
+   }
+  }
+ }
+}

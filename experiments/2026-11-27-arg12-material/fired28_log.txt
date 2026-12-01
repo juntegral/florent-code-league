@@ -1,0 +1,128 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg12-material/fired28.py (70 games)
+games with a cut (record run left the server game): []
+
+### pinned five: 35 games, 30 non-oresund
+
+| opponent | non-oresund games | C1 `raid name` (any round) | C1 name <= r150 | C1 raid spike <= r150 | C2 `pass spike` <= r300 | C2 pass spike <= r150 | C3 avoid/stepoff/stand_drop | C3 `lau known` games |
+|---|---|---|---|---|---|---|---|---|
+| total | 30 | 30 | 30 | 23 | 18 | 12 | 14 | 15 |
+| EMPEROR Tung | 6 | 6 | 6 | 4 | 4 | 2 | 2 | 2 |
+| Pantheon | 6 | 6 | 6 | 3 | 2 | 2 | 3 | 3 |
+| Torsko | 6 | 6 | 6 | 5 | 4 | 4 | 3 | 4 |
+| Cookie SE | 6 | 6 | 6 | 6 | 4 | 3 | 0 | 0 |
+| Erebus | 6 | 6 | 6 | 5 | 4 | 1 | 6 | 6 |
+
+### other five: 35 games, 30 non-oresund
+
+| opponent | non-oresund games | C1 `raid name` (any round) | C1 name <= r150 | C1 raid spike <= r150 | C2 `pass spike` <= r300 | C2 pass spike <= r150 | C3 avoid/stepoff/stand_drop | C3 `lau known` games |
+|---|---|---|---|---|---|---|---|---|
+| total | 30 | 29 | 29 | 23 | 14 | 9 | 4 | 4 |
+| Merch Trader | 6 | 6 | 6 | 4 | 3 | 1 | 2 | 2 |
+| TF | 6 | 5 | 5 | 4 | 4 | 2 | 0 | 0 |
+| O(1) | 6 | 6 | 6 | 6 | 4 | 3 | 0 | 0 |
+| The Flotte Experience | 6 | 6 | 6 | 5 | 2 | 2 | 2 | 2 |
+| AlphaDuck | 6 | 6 | 6 | 4 | 1 | 1 | 0 | 0 |
+
+### all ten: 70 games, 60 non-oresund
+
+| opponent | non-oresund games | C1 `raid name` (any round) | C1 name <= r150 | C1 raid spike <= r150 | C2 `pass spike` <= r300 | C2 pass spike <= r150 | C3 avoid/stepoff/stand_drop | C3 `lau known` games |
+|---|---|---|---|---|---|---|---|---|
+| total | 60 | 59 | 59 | 46 | 32 | 21 | 18 | 19 |
+| EMPEROR Tung | 6 | 6 | 6 | 4 | 4 | 2 | 2 | 2 |
+| Pantheon | 6 | 6 | 6 | 3 | 2 | 2 | 3 | 3 |
+| Torsko | 6 | 6 | 6 | 5 | 4 | 4 | 3 | 4 |
+| Cookie SE | 6 | 6 | 6 | 6 | 4 | 3 | 0 | 0 |
+| Erebus | 6 | 6 | 6 | 5 | 4 | 1 | 6 | 6 |
+| Merch Trader | 6 | 6 | 6 | 4 | 3 | 1 | 2 | 2 |
+| TF | 6 | 5 | 5 | 4 | 4 | 2 | 0 | 0 |
+| O(1) | 6 | 6 | 6 | 6 | 4 | 3 | 0 | 0 |
+| The Flotte Experience | 6 | 6 | 6 | 5 | 2 | 2 | 2 | 2 |
+| AlphaDuck | 6 | 6 | 6 | 4 | 1 | 1 | 0 | 0 |
+
+### games with no C1 name (non-oresund): last `raid waitsum`, first `raid wait` reasons
+[other] TF fano f52210c0_3 waitsum={'noidle': '100', 'hit': '38', 'noenemy': '0'} waits=[(0, 'noidle', '0')]
+
+### games with no C2 `pass spike` <= r300 (non-oresund): `pass skip` (first), `pass none reach`, `pass enter` (first), C1 name round
+[pinned] Erebus senja 0509df49_1 skip=[] none=[(150, '0'), (150, '0'), (150, '19'), (157, '0'), (307, '0'), (450, '0'), (477, '0')] enter=[29] first pass spike (any round)=None
+[pinned] Erebus hallands 0509df49_5 skip=[] none=[(150, '0'), (150, '9'), (150, '0'), (150, '13')] enter=[36] first pass spike (any round)=463
+[pinned] Torsko dovre 197b9976_4 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0'), (337, '0')] enter=[160] first pass spike (any round)=None
+[pinned] Torsko heimaey 197b9976_7 skip=[] none=[(150, '6'), (150, '26'), (150, '0'), (150, '55')] enter=[22] first pass spike (any round)=None
+[pinned] EMPEROR Tung senja 5ef186c0_1 skip=[] none=[] enter=[] first pass spike (any round)=None
+[pinned] EMPEROR Tung hallands 5ef186c0_5 skip=[] none=[(150, '0'), (150, '6'), (150, '0'), (150, '16')] enter=[115] first pass spike (any round)=None
+[other] O(1) hallands 70340610_5 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0')] enter=[222] first pass spike (any round)=None
+[other] O(1) heimaey 70340610_7 skip=[(630, 'defend')] none=[(150, '0'), (150, '0'), (150, '19'), (165, '0'), (209, '0'), (253, '0'), (307, '0'), (373, '0'), (401, '0'), (421, '0'), (444, '0'), (461, '0'), (481, '0'), (501, '0'), (521, '0'), (545, '0'), (561, '0'), (581, '0'), (603, '0')] enter=[22] first pass spike (any round)=None
+[other] AlphaDuck senja a2a1a6f3_1 skip=[] none=[(150, '0'), (150, '29'), (150, '27'), (150, '0'), (150, '0')] enter=[29] first pass spike (any round)=None
+[other] AlphaDuck fano a2a1a6f3_3 skip=[] none=[(150, '19'), (150, '1'), (150, '36'), (150, '8'), (265, '0')] enter=[13] first pass spike (any round)=None
+[other] AlphaDuck dovre a2a1a6f3_4 skip=[] none=[(150, '11'), (150, '13'), (150, '0'), (150, '4'), (437, '0'), (677, '0'), (733, '0')] enter=[77] first pass spike (any round)=481
+[other] AlphaDuck hallands a2a1a6f3_5 skip=[] none=[(150, '0'), (150, '9'), (150, '0'), (150, '13')] enter=[36] first pass spike (any round)=360
+[other] AlphaDuck heimaey a2a1a6f3_7 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0')] enter=[197] first pass spike (any round)=359
+[other] Merch Trader senja ab2423cc_1 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0')] enter=[194] first pass spike (any round)=None
+[other] Merch Trader hallands ab2423cc_5 skip=[] none=[(150, '0'), (150, '62'), (150, '0'), (150, '0'), (237, '0'), (285, '0'), (377, '0'), (405, '0'), (450, '0'), (505, '0'), (663, '0')] enter=[89] first pass spike (any round)=316
+[other] Merch Trader tjorn ab2423cc_6 skip=[(22, 'ld')] none=[(150, '31'), (150, '0'), (150, '64'), (165, '0'), (193, '0'), (213, '0'), (229, '0'), (249, '0')] enter=[22] first pass spike (any round)=None
+[other] The Flotte Experience senja c639f412_1 skip=[(75, 'task')] none=[] enter=[74] first pass spike (any round)=None
+[other] The Flotte Experience dovre c639f412_4 skip=[] none=[(150, '0'), (150, '15'), (150, '0'), (150, '0')] enter=[126] first pass spike (any round)=None
+[other] The Flotte Experience hallands c639f412_5 skip=[] none=[(150, '0'), (150, '9'), (150, '19'), (150, '14')] enter=[99] first pass spike (any round)=None
+[other] The Flotte Experience heimaey c639f412_7 skip=[] none=[(150, '0'), (150, '0'), (150, '14'), (150, '18'), (150, '0'), (150, '0')] enter=[22] first pass spike (any round)=None
+[pinned] Pantheon senja d0f00702_1 skip=[] none=[(150, '58'), (150, '36'), (150, '0'), (150, '47'), (150, '0'), (150, '0')] enter=[81] first pass spike (any round)=None
+[pinned] Pantheon hallands d0f00702_5 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0'), (306, '0')] enter=[202] first pass spike (any round)=570
+[pinned] Pantheon tjorn d0f00702_6 skip=[(50, 'ld')] none=[(150, '42'), (150, '0'), (150, '68'), (150, '18'), (197, '0')] enter=[48] first pass spike (any round)=None
+[pinned] Pantheon heimaey d0f00702_7 skip=[] none=[(150, '0'), (150, '0'), (150, '30'), (150, '2')] enter=[22] first pass spike (any round)=None
+[pinned] Cookie SE hallands e27ffc35_5 skip=[(301, 'task')] none=[(150, '0'), (150, '9'), (150, '0'), (150, '13')] enter=[36] first pass spike (any round)=None
+[pinned] Cookie SE heimaey e27ffc35_7 skip=[] none=[(150, '0'), (150, '0'), (150, '0'), (150, '0'), (449, '0'), (541, '0'), (589, '0'), (641, '0'), (693, '0'), (737, '0'), (781, '0'), (821, '0'), (861, '0'), (901, '0'), (937, '0'), (977, '0')] enter=[210] first pass spike (any round)=None
+[other] TF fano f52210c0_3 skip=[] none=[] enter=[31] first pass spike (any round)=None
+[other] TF heimaey f52210c0_7 skip=[] none=[(150, '0'), (150, '0'), (150, '17')] enter=[36] first pass spike (any round)=None
+
+### games with no C3 avoid/stepoff/stand_drop (non-oresund): `lau known` games and other lau lines
+[pinned] Torsko dovre 197b9976_4 {}
+[pinned] Torsko hallands 197b9976_5 {}
+[pinned] Torsko heimaey 197b9976_7 {'lau known': 9}
+[pinned] EMPEROR Tung senja 5ef186c0_1 {}
+[pinned] EMPEROR Tung fano 5ef186c0_3 {}
+[pinned] EMPEROR Tung hallands 5ef186c0_5 {}
+[pinned] EMPEROR Tung tjorn 5ef186c0_6 {}
+[other] O(1) senja 70340610_1 {}
+[other] O(1) fano 70340610_3 {}
+[other] O(1) dovre 70340610_4 {}
+[other] O(1) hallands 70340610_5 {}
+[other] O(1) tjorn 70340610_6 {}
+[other] O(1) heimaey 70340610_7 {}
+[other] AlphaDuck senja a2a1a6f3_1 {}
+[other] AlphaDuck fano a2a1a6f3_3 {}
+[other] AlphaDuck dovre a2a1a6f3_4 {}
+[other] AlphaDuck hallands a2a1a6f3_5 {}
+[other] AlphaDuck tjorn a2a1a6f3_6 {}
+[other] AlphaDuck heimaey a2a1a6f3_7 {}
+[other] Merch Trader senja ab2423cc_1 {}
+[other] Merch Trader fano ab2423cc_3 {}
+[other] Merch Trader dovre ab2423cc_4 {}
+[other] Merch Trader heimaey ab2423cc_7 {}
+[other] The Flotte Experience senja c639f412_1 {}
+[other] The Flotte Experience fano c639f412_3 {}
+[other] The Flotte Experience dovre c639f412_4 {}
+[other] The Flotte Experience heimaey c639f412_7 {}
+[pinned] Pantheon senja d0f00702_1 {}
+[pinned] Pantheon hallands d0f00702_5 {}
+[pinned] Pantheon heimaey d0f00702_7 {}
+[pinned] Cookie SE senja e27ffc35_1 {}
+[pinned] Cookie SE fano e27ffc35_3 {}
+[pinned] Cookie SE dovre e27ffc35_4 {}
+[pinned] Cookie SE hallands e27ffc35_5 {}
+[pinned] Cookie SE tjorn e27ffc35_6 {}
+[pinned] Cookie SE heimaey e27ffc35_7 {}
+[other] TF senja f52210c0_1 {}
+[other] TF fano f52210c0_3 {}
+[other] TF dovre f52210c0_4 {}
+[other] TF hallands f52210c0_5 {}
+[other] TF tjorn f52210c0_6 {}
+[other] TF heimaey f52210c0_7 {}
+
+lines checked: {'raid_spikes': 323, 'names': 59, 'lau_lines': 183, 'pass_spikes': 195}
+wrong-fire counts over all games: {'z1_know': 4, 'info_pass_outside_raid_interval': 12}
+Erebus hallands {'z1_know': [('lau stand_drop', 591, [7, 5]), ('lau stand_drop', 592, [7, 5])]}
+Torsko hallands {'info_pass_outside_raid_interval': [(190, 467504147, [5, 178]), (198, 467504147, [5, 178])]}
+Torsko tjorn {'z1_know': [('lau refuse', 151, [16, 15]), ('lau refuse', 151, [16, 15])]}
+O(1) fano {'info_pass_outside_raid_interval': [(78, 300218162, [84, 152]), (81, 300218162, [84, 152])]}
+O(1) dovre {'info_pass_outside_raid_interval': [(203, 509108672, [6, 86]), (207, 509108672, [6, 86]), (678, 509108672, [6, 86])]}
+AlphaDuck tjorn {'info_pass_outside_raid_interval': [(995, 221917181, [5, 42]), (996, 221917181, [5, 42])]}
+Cookie SE tjorn {'info_pass_outside_raid_interval': [(145, 107203426, [5, 136]), (171, 107203426, [5, 136])]}
+TF senja {'info_pass_outside_raid_interval': [(56, 58789866, [6, 55])]}

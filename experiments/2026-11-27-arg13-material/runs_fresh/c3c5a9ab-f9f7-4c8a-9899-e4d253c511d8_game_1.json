@@ -1,0 +1,77 @@
+{
+ "gid": "c3c5a9ab-f9f7-4c8a-9899-e4d253c511d8_game_1",
+ "team": "EMPEROR Tung",
+ "map": "senja",
+ "seat": "B",
+ "seed": 1077373839,
+ "version": 20,
+ "identity_off": [
+  {
+   "attempt": 1,
+   "first_divergence": null,
+   "diff": null,
+   "result": [
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    },
+    {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   ],
+   "rounds": [
+    1000,
+    1000
+   ],
+   "cpu": {
+    "turns": 13200,
+    "p50": 15,
+    "p99": 468,
+    "max": 1109,
+    "tle": 0,
+    "core_p99": 529,
+    "core_max": 1080
+   },
+   "v3err": 0
+  }
+ ],
+ "r_div": {
+  "baselog": null,
+  "k1b26log": 23
+ },
+ "identity_baselog": {
+  "first_divergence_vs_server": null
+ },
+ "pairs": {
+  "giyeok": {
+   "arm": "k1b26log",
+   "cf": "baselog",
+   "r_div_arm": 23,
+   "r_div_cf": null,
+   "react_from": 22,
+   "arm_react": "react_k1b26log_22",
+   "cf_react": "react_baselog_22",
+   "r_part": 23,
+   "arm_react_vs_server_first_div": 23,
+   "result": {
+    "arm": {
+     "winner": "B",
+     "win_condition": "core_destroyed",
+     "turns": 546
+    },
+    "cf": {
+     "winner": "A",
+     "win_condition": "titanium_collected",
+     "turns": 1000
+    }
+   },
+   "rounds": {
+    "arm": 546,
+    "cf": 1000
+   }
+  }
+ }
+}

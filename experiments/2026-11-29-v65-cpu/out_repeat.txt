@@ -1,0 +1,48 @@
+$ python3 -I repeat.py 2500 @grp_mirror.txt   (dovre/fano/senja s1 V60 mirror, 3-4 runs each: jobs_repro.txt, c_gc.py twice, the par-8 load run)
+dovre_s1_v60log_v60log.replay26 rounds [567, 567, 567, 567]
+  run0 r422 builder_bot id53080087 us=8328 others=[144, 201, 193] ALONE
+  run3 r376 builder_bot id973993395 us=6814 others=[312, 274, 269] ALONE
+fano_s1_v60log_v60log.replay26 rounds [234, 234, 234, 234]
+  run0 r57 core id1 us=7113 others=[400, 458, 461] ALONE
+  run0 r57 builder_bot id370780532 us=3226 others=[174, 201, 183] ALONE
+senja_s1_gc_gc.replay26 rounds [1000, 1000, 1000]
+  run0 r545 builder_bot id811504114 us=6459 others=[270, 336] ALONE
+  run1 r528 core id1 us=3927 others=[435, 807] ALONE
+  run1 r777 builder_bot id655434623 us=3429 others=[182, 262] ALONE
+turns >= 2500 us: 7, slow in this run only (>3x the others' median): 7
+EXIT 0
+
+$ python3 -I repeat.py 4500 @grp_gotland.txt   (gotland, the 15 games of jobs_gotland.txt, 3 runs each: sweep before, res_gotland_v60_run1/2; both sides counted)
+gotland_s1_cutt_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r73 builder_bot id252105567 us=15854 others=[1020, 859] ALONE
+gotland_s1_rusht_v60log.replay26 rounds [1000, 1000, 1000]
+  run2 r695 builder_bot id594983943 us=5055 others=[4178, 3442] 
+gotland_s1_v60log_cutt.replay26 rounds [1000, 1000, 1000]
+  run0 r80 builder_bot id672780873 us=5526 others=[274, 243] ALONE
+  run0 r260 builder_bot id924787801 us=4652 others=[279, 288] ALONE
+  run0 r260 builder_bot id672780873 us=10132 others=[386, 338] ALONE
+gotland_s1_v60log_rusht.replay26 rounds [1000, 1000, 1000]
+  run2 r44 builder_bot id185254775 us=4926 others=[187, 188] ALONE
+gotland_s1_v60log_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r551 builder_bot id33966120 us=6649 others=[243, 226] ALONE
+  run1 r889 core id1 us=7460 others=[543, 492] ALONE
+gotland_s2_cutt_v60log.replay26 rounds [1000, 614, 614]
+  run0 r321 builder_bot id957469420 us=11048 others=[225, 184] ALONE
+gotland_s2_rusht_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r278 core id2 us=7849 others=[458, 550] ALONE
+  run1 r568 builder_bot id987605286 us=4588 others=[2607, 2588] 
+  run1 r695 builder_bot id26667562 us=4970 others=[3641, 3692] 
+gotland_s2_v60log_cutt.replay26 rounds [1000, 1000, 1000]
+gotland_s2_v60log_rusht.replay26 rounds [1000, 1000, 1000]
+  run0 r561 builder_bot id847864223 us=8701 others=[224, 253] ALONE
+gotland_s2_v60log_v60log.replay26 rounds [1000, 1000, 1000]
+gotland_s3_cutt_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r932 core id1 us=8531 others=[456, 449] ALONE
+gotland_s3_rusht_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r231 builder_bot id835868074 us=6569 others=[234, 212] ALONE
+gotland_s3_v60log_cutt.replay26 rounds [1000, 1000, 1000]
+gotland_s3_v60log_rusht.replay26 rounds [1000, 1000, 1000]
+gotland_s3_v60log_v60log.replay26 rounds [1000, 1000, 1000]
+  run0 r103 builder_bot id974855780 us=10868 others=[373, 378] ALONE
+turns >= 4500 us: 16, slow in this run only (>3x the others' median): 13
+EXIT 0

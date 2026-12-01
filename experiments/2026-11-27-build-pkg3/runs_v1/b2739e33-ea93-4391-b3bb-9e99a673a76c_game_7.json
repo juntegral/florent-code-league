@@ -1,0 +1,112 @@
+{
+ "gid": "b2739e33-ea93-4391-b3bb-9e99a673a76c_game_7",
+ "team": "Cookie SE",
+ "map": "heimaey",
+ "seat": "B",
+ "seed": 397220261,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 380
+   },
+   {
+    "winner": "A",
+    "win_condition": "core_destroyed",
+    "turns": 380
+   }
+  ],
+  "rounds": [
+   380,
+   380
+  ],
+  "cpu": {
+   "turns": 2640,
+   "p50": 150,
+   "p99": 537,
+   "max": 873,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 380
+  },
+  "c1log": {
+   "r_div": null,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 380
+  },
+  "c2log": {
+   "r_div": 159,
+   "first": {
+    "pass enter": 27,
+    "pass none": 150,
+    "pass spike": 159
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 366
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 380
+  },
+  "pkg3log": {
+   "r_div": 159,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 27,
+    "raid waitsum": 99,
+    "pass none": 150,
+    "pass spike": 159
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 366
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_158",
+  "react_from": 158,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 27,
+   "raid waitsum": 99,
+   "pass none": 150,
+   "pass spike": 159
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 13041,
+   "p50": 17,
+   "p99": 447,
+   "max": 2710,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}

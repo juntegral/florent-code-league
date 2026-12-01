@@ -35,17 +35,19 @@ _G = [None]    # the current group while this file is read (import time only)
 # the section/key order of bots/v14/config.py DEFAULT, kept so that as_cfg's dict iterates as merged's did
 CFG_LAYOUT = (
     ("bots", ("n_open", "n_max", "respawn", "spawn_gap", "reserve_ti", "cull_idle", "idle_rounds", "eco_n_max",
-              "eco_more_from", "eco_n_open")),
+              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam")),
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
-    ("volt", ("harvesters", "max_chain", "first")),
+    ("volt", ("harvesters", "max_chain", "first", "retry", "keep")),
     ("mines", ("detect", "clear")),
     ("strike", ("mode", "squad", "guns", "depart_volt", "fire_volt", "fire_ti", "ring_min", "ring_max", "avoid_spike",
                 "hold_fire", "reinforce", "rally_dist", "arrive_wait", "hold_max", "retry_gap", "home_keep",
-                "reburst_shots", "depart")),
+                "reburst_shots", "depart", "finish")),
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
-                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first")),
+                 "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
+                 "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free", "heal_budget")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -53,19 +55,36 @@ CFG_LAYOUT = (
     ("eco", ("v4_script_only", "stale", "yield", "conv_first", "stand", "end_tb", "step_off", "generic_keep_ti",
              "generic_start_slack")),
     ("explore", ("grid",)),
-    ("cpu", ("soft_us",)),
+    ("cpu", ("soft_us", "hard_us")),
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
     ("home", ("sense",)),
-    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay")),
-    ("ring", ("hold", "hold2", "corners")),
+    ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
+    ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
     ("spawn", ("safe",)),
-    ("turret", ("hold",)),
+    ("turret", ("hold", "rotate", "face_multi", "rotate_cover")),
     ("chain", ("ring", "path")),
-    ("raid", ("dry", "keep")),
-    ("claim", ("first", "contest", "ghost", "rekill", "assign")),
+    ("raid", ("dry", "keep", "off", "pass", "pick", "order", "sd", "spawn_after", "again", "eco_keep", "ferry")),
+    ("siege", ("keep",)),
+    ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate", "cut_idle")),
     ("posture", ("split", "near_d")),
+    ("nav", ("launcher",)),
+    ("lau", ("snatch",)),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
+    ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
+    ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve")),
+    ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
+              "reroute")),
+    ("medic", ("on", "n", "ti", "from", "hold", "wait")),
+    ("rewatch", ("on", "quiet", "drop", "unmapped")),
+    ("choke", ("mines", "n")),
+    ("tl", ("plan",)),
+    ("land", ("mines", "watch", "n", "keep", "first")),
+    ("antilau", ("tiles", "keep", "mode")),
+    ("throw", ("raid", "keep")),
+    ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
 
@@ -102,6 +121,18 @@ _g("run")
 #   The identity test fixes it at 0 and 10^9 in both bots (architecture 12 F4).
 #   상태: undecided (work-count budget instead of time is architecture 8 step 6).
 _p("cpu.soft_us", 5000, UNDECIDED)
+# cpu.hard_us — a walk of Builder.go_inner (nav.walk_bfs: nav._walk / nav.walk_cost) stops once the turn has used this much
+#   CPU (us, the engine's clock ct.get_cpu_time_elapsed, checked every 64 tiles of the BFS and at every cost level of the
+#   Dial walk); the builder then takes go_simple's step, as go_inner does when soft_us is passed before the walk, and walks
+#   again next turn. 0 = off (no check: the base's walk).
+#   왜: a slow turn here was never the bot's work. The 7 tled turns of the v64 build and the 3 of the v65 sweep were turns
+#   that cost 0.2-1 ms in a rerun of the same game (the same seed gives the same game); the machine adds 3-15 ms to a
+#   random unit's thread clock now and then (experiments/2026-11-29-v65-cpu/repeat.py, docs/build-v65-cpu-2026-11-29.md).
+#   Such an added stall plus a long walk is what passes 10 ms; the check makes the walk, the turn's largest part (nav, the
+#   profile of c_prof.py), give way. Below hard_us nothing changes (the bot's own largest turn: about 4 ms locally).
+#   출처: the 6 ms of the v65 order (main session) — a design value, no count behind it.
+#   상태: undecided.
+_p("cpu.hard_us", 0, UNDECIDED)
 # rng.seed, rng.yield — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no keys any more).
 #   rng.seed = spawn: a builder's tie-break generator (random_step's shuffle, chain_bfs ties) is seeded from the map width and
 #   height, its birth tile and birth round (builder.Builder.__init__), not from its unit id (v14). rng.yield = tile: of two of
@@ -170,8 +201,77 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("chain.plan", "ring"): (201, 80, 77),
     ("chain.plan", "risk"): (201, 120, 77),
     ("turret.answer", "offline"): (209, 40, 77),
+    ("defense.rush", "spike"): (219, 40, 77),
+    ("defense.rush", "attack"): (219, 80, 77),
+    ("defense.rush", "open"): (219, 120, 77),
+    ("defense.rush", "sentinel"): (219, 160, 77),
+    ("defense.heal_budget", "hold"): (219, 200, 77),
+    ("turret.rotate", "turn"): (207, 80, 77),
+    ("turret.rotate", "cover"): (207, 120, 77),
+    ("turret.face_multi", "pick"): (207, 160, 77),
+    ("strike.finish", "gate"): (220, 40, 77),
+    ("tl.plan", "on"): (221, 40, 77),
+    ("tl.plan", "off"): (221, 80, 77),
+    ("tl.plan", "volt"): (221, 120, 77),
+    ("strike.finish", "sentinel"): (220, 80, 77),
+    ("strike.finish", "fire"): (220, 120, 77),
+    ("strike.finish", "light"): (220, 160, 77),
     ("line", "relay"): (210, 40, 77),
     ("line", "relay_hold"): (210, 80, 77),
+    ("raid.off", "name"): (211, 40, 77),
+    ("raid.off", "spike"): (211, 80, 77),
+    ("raid.pass", "spike"): (212, 40, 77),
+    ("nav.launcher", "known"): (213, 40, 77),
+    ("nav.launcher", "avoid"): (213, 80, 77),
+    ("nav.launcher", "forced"): (213, 120, 77),
+    ("nav.launcher", "stepoff"): (213, 160, 77),
+    ("nav.launcher", "stand_drop"): (213, 200, 77),
+    ("ring.cover", "mine"): (214, 40, 77),
+    ("ring.cover", "alert"): (214, 80, 77),
+    ("line.relink", "build"): (215, 40, 77),
+    ("line.relink", "alert"): (215, 80, 77),
+    ("line.relink", "fix"): (215, 120, 77),
+    ("claim.backoff", "skip"): (216, 40, 77),
+    ("claim.far_gate", "skip"): (217, 40, 77),
+    ("spike.unspike", "on"): (218, 40, 77),
+    ("push", "run"): (220, 40, 77),
+    ("push", "reopen"): (220, 80, 77),
+    ("push", "busy"): (221, 161, 78),
+    ("push", "raid_stop"): (220, 120, 77),
+    ("volt.retry", "open"): (221, 40, 77),
+    ("regrow", "reopen"): (222, 40, 77),
+    ("regrow", "reuse"): (222, 120, 77),
+    ("econ.lambda", "lam"): (223, 40, 77),
+    ("econ.lambda", "tier"): (223, 80, 77),
+    ("econ.lambda", "heal"): (223, 120, 77),
+    ("econ.lambda", "volt"): (223, 160, 77),
+    ("raid.ferry", "build"): (224, 40, 77),
+    ("raid.ferry", "throw"): (224, 80, 77),
+    ("raid.ferry", "landed"): (224, 120, 77),
+    ("raid.ferry", "timeout"): (224, 160, 77),
+    ("lau.snatch", "build"): (225, 40, 77),
+    ("lau.snatch", "kill_mine"): (225, 80, 77),
+    ("lau.snatch", "kill_pit"): (225, 120, 77),
+    ("lau.snatch", "push"): (225, 160, 77),
+    ("lau.snatch", "retire"): (225, 200, 77),
+    ("raid.off", "half"): (211, 120, 77),
+    ("econ.lambda", "rvolt"): (223, 200, 77),
+    ("econ.lambda", "rseen"): (223, 240, 77),
+    ("medic", "on"): (226, 40, 77),
+    ("rewatch", "reopen"): (227, 40, 77),
+    ("choke.mines", "mine"): (228, 40, 77),
+    ("choke.mines", "skip"): (228, 80, 77),
+    ("land.mines", "mine"): (229, 40, 77),
+    ("land.mines", "seen"): (229, 80, 77),
+    ("land.mines", "rest"): (229, 120, 77),
+    ("antilau.sentinel", "seen"): (233, 40, 77),
+    ("antilau.sentinel", "build"): (233, 80, 77),
+    ("antilau.sentinel", "rest"): (233, 120, 77),
+    ("antilau.mode", "on"): (233, 160, 77),
+    ("throw.raid", "spawn"): (230, 40, 77),
+    ("throw.raid", "launcher"): (230, 80, 77),
+    ("throw.raid", "throw"): (230, 120, 77),
+    ("throw.raid", "spike"): (230, 160, 77),
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -228,6 +328,22 @@ _p("bots.cull_idle", True, UNDECIDED)
 #   왜: config.py comment. 출처: no argument section (argument 7 P5 counts idle walking but does not set this).
 #   상태: undecided.
 _p("bots.idle_rounds", 6, UNDECIDED)
+# bots.lean — v36 (0 = off, the base). Off an economy map, from round lean_from, while there is no alarm, no strike away,
+#   no HP loss (clock_rho 0), full core HP and no rush threat (defend.core_reserve 0): the builder target is the builders
+#   with work (not idle) plus one when open ores outnumber the idle builders, never below `lean` and never above the base
+#   target (core_unit.target_builders). So a dead builder is respawned only for queued work no idle builder can take, and
+#   the cull (bots.cull_idle) removes idle surplus. A builder whose turns went to explore / guard / sweep for lean_roam
+#   rounds with no task, no alert and no raid reports idle (Builder.lean_idle) and takes the cull. The raider, the squad,
+#   pulsers and home-alert holders are never culled. The cull waits while the cost-scale saving to round 1000
+#   (0.2 x income / scale per round) is below a later respawn's price (30 x scale; CoreUnit.lean_worth).
+#   왜: a living builder adds +20% to every later price (R-SCALE-06, doc:1395); the v35b ledger put builders at +80-120%
+#   of the r150 scale, the largest part (docs/build-v35b-2026-11-29.md); local v34d census: 7-30% of builder turns r60-400
+#   went to explore (docs/build-v36-2026-11-29.md). 출처: docs/florent-docs.md:1050, 1395 (계산). 상태: switch.
+_p("bots.lean", 0, SWITCH)
+# bots.lean_from — v36: the first round of bots.lean (the opening's four builders stay).
+_p("bots.lean_from", 80, SWITCH)
+# bots.lean_roam — v36: rounds of explore / guard / sweep turns after which a builder counts as idle under bots.lean.
+_p("bots.lean_roam", 20, SWITCH)
 # eco_mode.pulse — on an economy map one builder destroys and rebuilds the harvester nearest the core every round.
 #   왜: docs/strategy-v2.md 다-7 item 3 (the top teams' end game on oresund/inari, 관측). 출처: docs/strategy-v2.md:382.
 #   상태: undecided.
@@ -300,6 +416,36 @@ _p("claim.ghost", False, SWITCH)
 #   출처: docs/selection-argument-11.md 3.2, 8 item 5, 12, 13 (verdict-arg10 V4: this turn's sensing only).
 #   상태: switch (False in the base; "open" in entries.PKG2).
 _p("claim.rekill", False, SWITCH)
+# claim.chain_only — True (v32, docs/build-v32-2026-11-29.md 1): a titanium ore whose chain cannot be planned now (no path from
+#   a source of mine to the ore within econ.max_chain / max_chain_far) gets no harvester at all: the task ends R_BLOCKED
+#   (plan_far) instead of the econ.far_ore "claim_only" harvester. Off: the base (claim_only when the stock >= 300).
+#   왜: a harvester raises every build cost by 5% (R-SCALE-01, doc:1334) and gives nothing without a chain (R-HAR-01/02);
+#   of 309 of our Ti harvesters (60 server games) 93 were never connected, 73 of them with no chain started, median 12
+#   tiles from our core (experiments/2026-11-27-cut-count/README.md 3); claim_only is the plan path that builds exactly
+#   those (dec_claim.plan). The builder is free for the next ore at once. 상태: switch (off in BASE26; True in V32).
+_p("claim.chain_only", False, SWITCH)
+# claim.backoff — N rounds (0 off; v33r 30, docs/build-v33r-2026-11-29.md 2): a builder that sees a harvester or conveyor of
+#   mine disappear on a tile inside the reach of a known enemy turret or spike (world_threat spike_reach | line_reach) keeps
+#   the tile for N rounds; while it is kept and still in a known reach, the task does not build there again (a harvester:
+#   the task ends R_BLOCKED `backoff`; a conveyor: one replan, and the same tile again means no other path: built) and
+#   line.rebuild drops it. A harvester job on an ore inside a known turret's firing tiles (line_reach) is not built at all.
+#   The chain.path "risk" planner then counts turret firing tiles as reach too.
+#   왜: one builder rebuilt the same harvester five times under an enemy turret, each killed 5-9 rounds later
+#   (experiments/2026-11-29-zero-conn/README.md M2, 81ea9_game_1); N = 30 = the longest spike life in that sample (8-30).
+#   상태: switch (0 in V32B; 30 in V33R).
+_p("claim.backoff", 0, SWITCH)
+# claim.far_gate — True (v33r, docs/build-v33r-2026-11-29.md 3): the econ.far_ore "claim_only" harvester (no chain) is not
+#   built on an ore nearer the enemy core than mine (the plan's max_chain_far case); our half keeps the base's claim_only.
+#   왜: on hallands every never-connected harvester of the zero-connected games came from this path (local DL plan_far
+#   lines: ore 17,9 / 21,5, path 28 / 20 > lim 12, ti >= 300), none was ever connected and two died to enemy builders
+#   (experiments/2026-11-29-zero-conn/README.md M3); claim.chain_only gates our half too (it lowered local Ti built).
+#   상태: switch (False in V32B; True in V33R).
+_p("claim.far_gate", False, SWITCH)
+# claim.cut_idle — v51 (False = off): assign_greedy gives a cut titanium line (an ore lam.on_cut marked) only to a free
+#   builder that reported idle (R_IDLE); with none it stays open (medic "cut" then asks for a builder).
+#   왜: v51 local cutt senja B: ore (22,17) cut r135, given r139 to a builder busy in another branch, never planned; 21 of
+#   40 cuts with the spike gone and >= 150 Ti were never planned (experiments/2026-11-29-v51/cutan.py). 상태: switch.
+_p("claim.cut_idle", False, SWITCH)
 # chain.ring — the chain plan's step `ring` (dec_claim.ring_step): for the first titanium ore of the board only, after
 #   its harvester and chain the builder puts a barrier on every empty tile among the harvester's 8 neighbours (ore
 #   tiles, found mines and my core's ring tiles left open), when all of them can be covered and k x barrier price <=
@@ -341,6 +487,7 @@ _p("chain.ring", False, SWITCH)
 #   bfs method is bots/v14 builder.plan's chain_bfs call.
 #   상태: switch (판정 보류: bfs is the base; risk = A2, "스위치로 둠, 더 필요", docs/verdict-arg8.md:19; the status was
 #   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
+#   v32 (docs/build-v32-2026-11-29.md 3): "risk" in entries.V32 (a re-planned chain after a cut goes round the spike that cut it).
 _p("chain.path", "bfs", SWITCH)
 # volt.first — Voltium ores sort before titanium ores (off: titanium first, arm C).
 #   왜: the salvo needs ammo (docs/strategy-v2.md 다-5 rows 1-15, stage B "voltium first"). Argument 7 0: "티타늄 먼저:
@@ -369,6 +516,19 @@ _p("econ.max_chain_far", 12, UNDECIDED)
 #   왜: docs/strategy-v2.md 다-5 ("사슬이 volt.max_chain보다 길면 건너뛴다"). 출처: docs/strategy-v2.md:230, :336; 다-1 had
 #   22, the change to 60 is not recorded here (unverified). 상태: undecided.
 _p("volt.max_chain", 60, UNDECIDED)
+# volt.retry — (start, gap, n): the core opens its closed and blocked Voltium ores again when no new Voltium (stock 2 x
+#   Voltium + ammo + ammo spent) came for gap rounds, from round start, at most n times (core_unit.volt_retry). Base
+#   (100, 60, 3) is v14's rule; v39 (20, 20, 8) with volt.keep.
+#   왜: fano v35 losses 4 of 5 built no Voltium harvester at all, 404 hallands/heimaey none either: the enemy's spikes at
+#   r4-r11 beside my core cut the first Voltium chain while it was laid (its conveyors died r14-r16), the ore went to
+#   volt_blocked on that R_BLOCKED, and the first reopen was at r100 at the earliest. No ammo, no gunner or sentinel shot
+#   (doc:1320, doc:1070). A spike stands 15-30 rounds there (vh.py), so a try every 20 rounds meets a gone or known spike
+#   (chain.path "risk" detours a known spike's reach). 출처: docs/build-v39-2026-11-29.md. 상태: switch (base rule; V39).
+_p("volt.retry", (100, 60, 3), SWITCH)
+# volt.keep — with volt.retry: no retry while ammo + 2 x Voltium is at least this (0 = no such gate, the base). The value
+#   is defense.rush_ammo (the stock a counter-sentinel waits for), so the retries stop once one home turret can be armed.
+#   출처: docs/build-v39-2026-11-29.md. 상태: switch (0; 40 in V39).
+_p("volt.keep", 0, SWITCH)
 # econ.far_ore — "claim_only": an ore with no chain within max_chain gets a harvester only.
 #   왜: docs/design-v0.md (마) axis 5, 라-5. 출처: docs/design-v0.md:303, :338, :381. 상태: undecided.
 _p("econ.far_ore", "claim_only", UNDECIDED)
@@ -520,6 +680,53 @@ _p("ring.hold2", False, SWITCH)
 #   왜: docs/selection-argument-4.md 5.3 (with the trigger of argument 5 5.4). 출처: docs/selection-argument-5.md 5.4, 7
 #   (an add-on, not uploaded). 상태: switch (off).
 _p("ring.corners", False, SWITCH)
+# ring.cover — K1 "입구 고리 덮개" (package 4 "코어 입구 지킴", docs/selection-argument-13.md 3.1, 12.3, 12.10, 13, 14):
+#   the core names, one tile at a time (CoreLine.cov_cur, the heaviest first), an empty tile at Chebyshev 2 of its 2x2 block
+#   that touches (8 neighbours) a line tile of mine delivering titanium now (world_home.HomeState: an entrance conveyor that
+#   held a titanium stack in the last FLOW_WINDOW rounds, or an entrance harvester on titanium, and the line tiles that
+#   feed it, traced up from it in the core's vision), with no enemy spike among its 8 neighbours (I8 H2) and not a tile the
+#   core keeps for K2 (relink_lost); the nearest home builder (any, a builder with a task too: its task waits) answers on
+#   the alert branch: stands orthogonally beside it and lays my mine, when after the mine the stock still pays a harvester
+#   at the scale the mine raises (R-SCALE-01). An enemy builder cannot build on my mine tile (R-MIN-07); ending a turn on
+#   it costs it 40 HP (R-MIN-08); my builders walk it (R-MIN-05), my builds there destroy it first (R-MIN-09). The core
+#   names a tile again whenever it is empty again (no timer).
+#   Values: False | "mine_any" (§13, §14.3: the only form; the "mine" form, idle workers only, is not built).
+#   왜: the d = 2 band is the nearest band an enemy spike may take (R-SPK-02) and the smallest cut set of every titanium
+#   line at the core (I8 H3, I6 5절 요새화, 1단계 가설); 47/89 first spike cuts <= r150 were at d = 2 beside a live line.
+#   출처: docs/selection-argument-13.md 3.1, 12.3 (라), 12.10, 13, 14.3. 상태: switch (off in BASE26; "mine_any" in PKG4).
+_p("ring.cover", False, SWITCH)
+# ring.cover_early — K1's cover also counts the line tiles of a standing line of mine into the core whose upstream holds a
+#   titanium harvester, before it delivers (the line tiles traced from my entrance conveyors facing the core, and
+#   entrance harvesters, with no line.live filter; only traces that reach a titanium harvester).
+#   왜: the first line tile lost to the enemy dies at r11-r99 (13 of 18 by r50), mostly to enemy spikes at Chebyshev 2-4 of my core (v35 losses: 17 of the first three
+#   lost line tiles at d 1, 13 at d 2), and K1 waits for the first delivered stack (local fano V34D seed 1: first cover mine
+#   r23); an enemy builder cannot build on my mine (R-MIN-07) and one that ends a turn on it loses 40 HP (R-MIN-08).
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (off; on in V37). Needs ring.cover.
+_p("ring.cover_early", False, SWITCH)
+# ring.cover_volt — with ring.cover_early: a standing line whose trace reaches a Voltium harvester (and an entrance
+#   harvester on Voltium) is covered too. 왜: the six server losses with no turret had no Voltium by r150; the enemy's
+#   early spikes stood at Chebyshev 2-4 of my core on the Voltium side (fano (5,6) (4,6) (4,7), r4-r11). 출처:
+#   docs/build-v39-2026-11-29.md. 상태: switch (off; built for v39, off: local seat-B losses fano, heimaey against v38 that nocov won). Needs ring.cover and ring.cover_early.
+_p("ring.cover_volt", False, SWITCH)
+# ring.cover_band — v40: K1's cover tiles are the tiles at Chebyshev 2..band of my core block (2 = v39: the d = 2 band only),
+#   beside a covered line tile (deliv, and with ring.cover_early the standing Ti lines); one tile at a time as before, the
+#   heaviest first, then the nearest band. 왜: the server cuts of the v35 losses (experiments/2026-11-29-v37/cuts_log.txt)
+#   took my line tiles at d 1-4 (43 of the first 46 losses) to enemy spikes born at d 2-4; the local cutter CUTT spikes at
+#   d 2-6 (experiments/2026-11-29-v40). An enemy builder cannot build on my mine and one that ends a turn on it loses 40 HP
+#   (R-MIN-07, R-MIN-08), so a mined tile beside my line is no spike spot (locally CUTT placed 23 spikes before r150
+#   against v40log, 39 against v39log, in 6 games each; no CUTT builder died on a mine). 출처:
+#   docs/build-v40-2026-11-29.md. 상태: switch (2; 4 in V40). Needs ring.cover.
+_p("ring.cover_band", 2, SWITCH)
+# ring.cover_near — v44: K1 names its cover tiles nearest band first (Chebyshev 2 of my core block, then 3, then 4), the
+#   heaviest first inside a band (v40 cover_band: the heaviest first over the whole band 2..4, the nearer band only on a tie).
+#   왜: the d = 2 band is the smallest cut set of every titanium line at the core (I8 H3, the ring.cover note above); the
+#   outer band is added cover, not a replacement. With cover_band 4 and the heaviest-first order the d = 3 tiles (5,7) (2,7)
+#   took the cover turns r18-22 and the d = 2 tile (6,4) came up only at r29 (local fano, rusht, our seat A, seed 1); its
+#   alert took the builder whose task had just dropped on the enemy side, and the raid.pass spike (10,7) r34 plus sentinel
+#   (8,7) r35 that v41 built with it (and that pulled rusht's builders into a gunner fight, spending its Ti) never came;
+#   rusht pass-spiked my lines at (7,4) r35, (8,2) r40, (5,7) r49, (6,5) r54 and my core died r174 (v41 won r276, seeds 1-4:
+#   v43 0 of 4, V43 with band 2 4 of 4). 출처: docs/build-v44-2026-11-29.md. 상태: switch (off; on in V44). Needs ring.cover.
+_p("ring.cover_near", False, SWITCH)
 # line.hold — baked in (the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 1; no key any more): C1n, "chain". An enemy
 #   spike stands beside a harvester of mine that a builder sees: that builder, when one healer holds it and it reaches a stand
 #   tile out of the spike's reach in time, heals the harvester there until the spike or the harvester is gone (dec_line.hold_sense,
@@ -578,6 +785,45 @@ _p("ring.corners", False, SWITCH)
 #   상태: switch (False in the base; "shadow" in entries.RELAY_SHADOW; True in entries.RELAY20, main_ship3d_relay20.py;
 #   "act" in entries.PKG1).
 _p("line.relay", False, SWITCH)
+# line.relink — K2 "잃은 입구 칸 하나 다시 잇기" (package 4, docs/selection-argument-13.md 3.2, 12.5, 12.10): a conveyor of
+#   mine the core saw lost beside an enemy spike (world_home.HomeState.relink_lost, its direction and the line tiles that fed
+#   it) is named by the core for re-laying once this round's sensing shows it empty, no enemy spike among its 8 neighbours
+#   (espikes_all), in its vision, a conveyor paid for, and a feeder still standing (or a feeder that is itself such a lost
+#   tile with a standing feeder up its line); the answering builder lays the conveyor in the lost direction (dec_line.rebuild)
+#   unless its own map saw the line's harvester die (G1, `noharv`). The base never names these tiles: a spike-touched tile
+#   is no heal alert (make_alerts: "a spike-touched tile dies before an answer arrives") and the rebuild needs the
+#   answering builder's memory of the tile (ld["was"]).
+#   Values: False | "core".
+#   왜: I6 H11 (다시 잇는 때 = 위협이 떠남 + 생산자가 삶, 1단계 가설); 36 empty cases with a live upstream in 60 games.
+#   출처: docs/selection-argument-13.md 3.2, 12.5, 12.10. 상태: switch (off in BASE26; "core" in PKG4).
+_p("line.relink", False, SWITCH)
+# line.live — "stack" (v32, docs/build-v32-2026-11-29.md 2): the core knows which of its line tiles carry titanium from a live
+#   harvester: every conveyor / splitter of mine in the core's vision that holds a titanium stack this round is marked
+#   (get_stored_resource), and a line tile is live while its last titanium stack is at most LIVE_WINDOW rounds old (a
+#   titanium harvester of mine in vision is live while it stands). K1's delivering tiles (HomeState.deliv) are then traced
+#   up from the delivering entrances through live tiles only (no dead side branch), and K2 names a lost conveyor only when
+#   it was live when lost (no dead line is re-laid). LIVE_WINDOW = 4 x FLOW_WINDOW: a harvester outputs one stack every 4
+#   rounds to the least recently used of up to 4 accepting neighbours (doc:1223), so a fed tile holds titanium at least
+#   once in 16 rounds. Values: False | "stack". Needs home.sense and K1 or K2 to act.
+#   왜: K1 laid 28/326 mines beside dead side branches and K2 re-laid 111 dead-line tiles (751 Ti): the core did not know
+#   which entrance lines have a live titanium harvester upstream (docs/verdict-arg13.md 14, 22, 34).
+#   상태: switch (off in BASE26; "stack" in V32).
+_p("line.live", False, SWITCH)
+# line.relink_fix — True (v33r, docs/build-v33r-2026-11-29.md 1): K2 with the facts as of before the cut. (a) a conveyor
+#   lost to an enemy builder's hit (no spike beside) is kept for re-laying too; (b) a lost conveyor that was in last round's
+#   delivering set (HomeState.deliv) counts as live; (c) a feeder that was live in the round before the cut stays a feeder
+#   for RELINK_LIVE0 rounds (the line upstream of a cut may stop carrying titanium); a lost tile whose feeders the core did
+#   not see is relinked on its own liveness for that time instead of ending `gone` at once; (d) builders record the
+#   harvesters that deliver every round with no loss in sight (line.rebuild's reopen also covers a harvester cut before
+#   the first output-period check). Needs line.relink.
+#   왜: 23 cuts within 5 of our core, 4 relinked, 10 with no conveyor laid again (experiments/2026-11-29-zero-conn M1).
+#   상태: switch (False in V32B; True in V33R).
+_p("line.relink_fix", False, SWITCH)
+# line.live_volt — line.live counts a Voltium stack (and a harvester on Voltium) as live, as titanium. Without it a
+#   Voltium line is a dead branch for line.live: its conveyor lost beside an enemy spike is never re-laid by K2 (dead_skip)
+#   and its feeders do not count as standing. 출처: docs/build-v39-2026-11-29.md (world_home._live_sense / _live_set read
+#   only ResourceType.TITANIUM). 상태: switch (off; on in V39).
+_p("line.live_volt", False, SWITCH)
 
 # =====================================================================================================================
 # dec_strike: the sentinel salvo, both sides: when to leave, who goes, when to place and fire (StrikeCtl), the rally
@@ -623,6 +869,19 @@ _p("strike.depart_volt", 60, UNDECIDED)
 #   상태: switch (판정 보류: threshold is the base; fold = E3, FOLD20 "스위치로 둠", docs/verdict-arg9b.md 3절; the status was
 #   default until the cleanup of 2026-11-26, docs/cleanup-r1-2026-11-26.md 3).
 _p("strike.depart", "threshold", SWITCH)
+# strike.finish — v49 (False = off, the base). Needs raid.order "entrance". (ammo_open, ammo_tl, cap, keep): the finish gate
+#   is open while the raider has seen the enemy core (not a mirror guess) and knows no enemy sentinel or gunner within
+#   r2 64 of a core tile; "tl" (turretless) when it has never known an enemy sentinel or gunner at all. While open and
+#   ammo + 2 Voltium >= ammo_open (ammo_tl when tl) and Ti >= sentinel + keep, the raider builds a finishing sentinel at
+#   Chebyshev 3-4 of the enemy core block (a core tile on its line, out of enemy spike reach), up to cap of them, and
+#   heals it. While closed the siege is light: siege.keep (1, r0, r1, 1, 1) unless Ti >= sentinel + harvester + 2
+#   spikes (slack). A sentinel whose line holds an enemy core tile fires without the squad's fire bit while no squad
+#   is placing (phase PREP or GO), and shoots a builder beside that core first when the core did not lose HP over the
+#   last 4 rounds (a healer: 40 HP = 3 shots; 18 - 8b per 2 rounds, experiments/2026-11-29-econ-theory).
+#   왜: experiments/2026-11-29-fluid-strategy/README.md 2.3: we hit the enemy core in 9/49 games vs top teams and
+#   converted 8; the window signal is no enemy turret by the core; Clankers builds no turrets and was core-killed in
+#   14/134. 출처: same, R-SEN-01, doc:1706. 상태: switch.
+_p("strike.finish", False, SWITCH)
 # strike.fire_volt — Voltium (plus ammo / 2) needed to place.
 #   왜: docs/strategy-v2.md 다-6. 출처: docs/strategy-v2.md:438 (a 라-3 axis 100/140/220, not raced). 상태: undecided.
 _p("strike.fire_volt", 140, UNDECIDED)
@@ -699,6 +958,26 @@ _g("dec_turret_fire")
 #   왜: rule count P4 (no card). 출처: docs/selection-argument-3.md 5.2, 7; server verdict docs/decisions.md 2026-11-22
 #   05:xx (SHIP default); 16:5x (fired in 4 games only, no material, kept). 상태: default.
 _p("turret.hold", True, DEFAULT)
+# turret.rotate — v45 (False = off, the base). A gunner whose facing line holds no enemy turns (ct.rotate, 10 Ti, doc:1147)
+#   to a line on which an enemy turret in its vision is its first target (ct.can_fire_from), sentinels first, then
+#   gunners, spikes, launchers, the nearest to me first. 왜: local v44 vs rusht heimaey seat B (docs/build-v45-2026-11-29.md):
+#   my gunner (19,11) faced south from r136 while the enemy sentinel (17,9), two diagonal steps away (r2 8 <= 13), shot
+#   my core r141-551 (63 shots); my gunner (22,8) faced east while the enemy sentinel (21,8) beside it shot my core from
+#   r185. Ammo stood at 812. A turn costs 10 Ti against a counter-sentinel's 87 (scale 2.9) and kills a 40 HP sentinel in
+#   6 shots of 7 (doc:1080). No gunner in the code ever rotated. 출처: docs/florent-docs.md:1080, 1147, 1430 (규칙). 상태: switch.
+_p("turret.rotate", False, SWITCH)
+# turret.face_multi — v49 (False = off). At build time a turret's (tile, facing) among those that still cover the
+#   original target is the one whose raw line (ct.get_attackable_tiles_from) holds the most threat tiles (known enemy
+#   turrets, enemy builders in sight; for the strike sentinels also the enemy core's Chebyshev-1 ring); ties keep the
+#   base choice. A sentinel cannot rotate (R-SEN-01) and a gunner turn costs 10 Ti (doc:1147), so the build is the free
+#   choice. 왜: experiments/2026-11-29-alex-imitate/README.md 2.3 (his calculateDefensiveDirection); v45 heimaey B: the
+#   enemy sentinel (17,10) on no gunner's line shot 33 times. 상태: switch.
+_p("turret.face_multi", False, SWITCH)
+# turret.rotate_cover — v49 (False = off). turret.rotate's turn only toward an enemy sentinel or gunner that no other
+#   sentinel or gunner of mine in my sight has on its line, while Ti >= 10 + a sentinel's price, at most once per 25
+#   rounds per gunner. 왜: v45's rotate turned 11 times a game (110 Ti) toward any turret, spikes included, and lost
+#   earlier (docs/build-v45-2026-11-29.md). 상태: switch.
+_p("turret.rotate_cover", False, SWITCH)
 
 # =====================================================================================================================
 # dec_turret_answer: answers to enemy turrets and threats at home (defend.py, answer.py)
@@ -747,6 +1026,62 @@ _g("defend")
 #   R-TUR-01, against +4 a heal per builder, R-HEAL-01). 출처: docs/hypotheses-2026-11-25.md A4, C5 (top-6 table rank
 #   4); cards I6 H1, I7 H2, I4 H5 (1단계 가설). 상태: switch (off in the base; entries.SENTINEL; its entry file main_ship3d_sentinel.py was removed 2026-11-26).
 _p("defense.sentinel_first", False, SWITCH)
+# defense.rush — the anti-sentinel-rush answer (v34d, docs/build-v34d-2026-11-29.md): an enemy sentinel or gunner within
+#   rush_r2 of my core is answered first by a counter-sentinel on its line (with rush_ammo in stock; the home sentinel
+#   fires at once, defend.home_fire) or spikes beside it (rush_spikes of them), whichever the walk plus the kill time
+#   makes sooner, each on a tile off every known enemy firing line and spike reach, then by home builders attacking it from
+#   an orthogonal neighbour while titanium keeps a spike's price + rush_keep; the eco gate (b.eco) does not stop it, and
+#   a builder that started the answer keeps it (promise slot Builder.rush, opened and closed in commit_step) ahead of
+#   line.hold until the target is gone or rush_idle rounds pass without a step of it; while my core sees such a turret
+#   within rush_r2, its builder spawn keeps a sentinel's price in the stock (defend.core_reserve).
+#   왜: a spike strikes every enemy building on its 8 neighbours for 12 every 4 rounds with no ammo (R-SPK-01, R-SPK-03,
+#   doc:1708), so two spikes kill a 40-HP sentinel (doc:1706) in 2 strikes (first strike the round after the build,
+#   R-SPK-05), for 2 x 20 Ti; a sentinel hits only the tile it aims at, on its fixed line (R-SEN-01, R-TUR-02), so a spike
+#   off that line is not shot by it; a gunner needs ammo (4 a shot, doc:1070; we often have none) and has 25 HP; a builder
+#   hit is 2 dmg for 2 Ti (doc:1016, R-ATK-02). v32 server losses: 13 of 33 by sentinels 2-5 tiles from the core
+#   (experiments/2026-11-29-v32-losses/README.md M1). 상태: switch (V34D).
+_p("defense.rush", False, SWITCH)
+# defense.rush_r2 — squared radius round my core (its corner tile) within which an enemy sentinel/gunner is a rush target.
+#   왜: a sentinel reaches 5 straight / 4 diagonal (R-TUR-02): from the far core tile, diagonal 4 is r2 50 from the corner,
+#   so 64 holds every sentinel that can reach the core and a tile more. 출처: R-TUR-02 (계산). 상태: undecided.
+_p("defense.rush_r2", 64, UNDECIDED)
+# defense.rush_spikes — my spikes beside a rush target before it counts as answered.
+#   왜: 40 HP / 12 a strike: 4 strikes for one spike (13 rounds), 2 strikes for two (5 rounds); a third adds no strike
+#   saved. 출처: doc:1706, doc:1708 (계산). 상태: undecided.
+_p("defense.rush_spikes", 2, UNDECIDED)
+# defense.rush_keep — titanium above a spike's price below which a builder does not attack a rush target (the spike first).
+#   왜: the spike does 12 / 4 rounds for one payment, the attack 2 for 2 Ti each turn: the stock goes to the spike first.
+#   출처: doc:1016, doc:1708 (계산). 상태: undecided.
+_p("defense.rush_keep", 10, UNDECIDED)
+# defense.rush_idle — rounds without a turn of the answer after which the promise slot closes.
+#   왜: a slot no turn feeds must not hold the builder from line.hold. 출처: none (bookkeeping). 상태: undecided.
+_p("defense.rush_idle", 6, UNDECIDED)
+# defense.rush_ammo — ammo in stock before the rush answer builds a counter-sentinel (on the target's line, walls do not
+#   stop it: R-SEN-03), and the home sentinel fires at once (defend.home_fire, not the salvo's hold).
+#   왜: 3 shots of 10 kill a 40-HP sentinel (doc:1070, doc:1706); 40 leaves one shot to spare. 출처: same (계산).
+#   상태: undecided.
+_p("defense.rush_ammo", 40, UNDECIDED)
+# defense.rush_heal_keep — while my core is hurt, titanium left above the price of a rush spike or sentinel (for heals).
+#   왜: a heal is +4 HP for 1 Ti (R-HEAL-01), an answer takes its walk plus 5-13 rounds against 9 a round per sentinel
+#   (doc:1706): 30 Ti heals 120 HP, about that time against one sentinel. v34d vs rusht heimaey (2026-11-29): with
+#   ~60 Ti every builder walked to a spike and the core, healed in v34e, died at r94 (v34e r276). 출처: same (계산, 관측).
+#   상태: undecided.
+_p("defense.rush_heal_keep", 30, UNDECIDED)
+# defense.bank — v41 (0 = off). With defense.rush on: while my memory holds an enemy spike, sentinel or gunner within
+#   rush_r2 of my core, and for this many rounds after the last such sighting, a task build (Builder.do_task) leaves the
+#   rush answer's price in the stock (a sentinel's while the ammo is >= rush_ammo, else a spike's; defend.rush_bank), and
+#   the rush counter-sentinel is built at its own price while the core is hurt (no rush_heal_keep on top).
+#   왜: local v39 vs rusht heimaey (docs/build-v41-2026-11-29.md): the second wave found Ti 9-28 against a sentinel price
+#   near 90 (scale about 3: 50 conveyors, 7 harvesters, 4 builders, 2 gunners, doc:1334) with 1152 ammo in stock; every
+#   Ti had gone to task conveyors while enemy spikes stood at Chebyshev 2-4 of the core (r137-178). With no enemy turret
+#   near my core it is 0, so a game without a rush is unchanged. 출처: same (관측, 계산). 상태: switch.
+_p("defense.bank", 0, SWITCH)
+# defense.rush_free — v43 (False = off, the base). The rush answer (defend.rush) leaves out of its spike and
+#   counter-sentinel tiles those that hold a builder bot I see (either team, defend._bot_held). 왜: no building goes on a
+#   tile with a unit on it; local v43log vs rusht heimaey A (docs/build-v43-2026-11-29.md): an enemy builder mending its
+#   sentinel stood on the chosen spike tile (7,11) r88-107 and two of my builders waited at its stand tiles with 100-190
+#   Ti (can_build_spike False every turn) while that sentinel shot my core. 출처: same (관측). 상태: switch.
+_p("defense.rush_free", False, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)
@@ -759,6 +1094,57 @@ _p("defense.heal", True, DEFAULT)
 # defense.heal_radius — walking distance to the core within which a builder answers the alarm.
 #   왜: docs/strategy-v2.md 다-4 item 2. 출처: docs/strategy-v2.md:311 (design). 상태: undecided.
 _p("defense.heal_radius", 8, UNDECIDED)
+# defense.heal_hold — v35b (0 = off, the base). With defense.rush on: a builder beside my core does not heal it while the
+#   core has >= heal_hold HP, a rush target is known (defend.rush_targets) and the stock is below spike + rush_heal_keep;
+#   it stays beside the core (Builder.heal_hold, asked by emergency and the turn-end heal_adjacent). 왜: a heal is +4 HP for 1 Ti at any HP (R-HEAL-01, not scaled), so the
+#   heals spent each Ti as it came and the rush answer (spike at Ti >= spike + rush_heal_keep while the core is hurt)
+#   never paid: local v34d vs rusht tjorn 453 Ti of heals by r242, Ti 11-20 from r90 (experiments/2026-11-29-v35b).
+#   An earlier v35b arm that cleared the hurt bit instead (the builders left the core) lost heimaey r96 against r194.
+#   출처: docs/florent-docs.md:1028, R-HEAL-01 (계산). 상태: switch.
+_p("defense.heal_hold", 0, SWITCH)
+# defense.heal_free — v43 (False = off, the base). Builder.emergency walks a builder to the core's ring tiles that hold
+#   none of my other builders (and around them), not to the nearest ring tile. 왜: local v42 vs rusht heimaey seat A
+#   (docs/build-v43-2026-11-29.md): the walk with danger costs sent all three builders to the one ring tile (5,5) out of
+#   the enemy sentinel lines; the first stood there and healed, the other two waited behind it (go_inner's yield, which
+#   never ends while the first stays) for r67-96, so one builder healed (+4 a round, R-HEAL-01) against three sentinels
+#   (27 a round, doc:1706) and the core fell from 446 to 110 by r84 (v41 at the same rounds: three healers).
+#   Second part: an even-numbered builder that the rush answer keeps for the heal (defend.rush heal_first, half and
+#   half) is not taken by the base answer in defend.defend (it walked every builder off the core r85-104, no heal).
+#   출처: same (관측, 계산). 상태: switch.
+_p("defense.heal_free", False, SWITCH)
+# defense.heal_budget — v45 (False = off, the base). With defense.rush on: while an enemy sentinel/gunner that reaches my
+#   core (attack r2 from a core tile: sentinel 32, gunner 13, doc:1370) is a rush target and the stock is below the rush
+#   answer's price (a counter-sentinel while the ammo is >= rush_ammo, else a spike + rush_heal_keep; the same choice
+#   as defend.rush), a builder does not heal my core while its HP is above what it needs to live until that price is
+#   paid from the passive income alone and the answer has killed: dps x ((price - Ti) / 2.5 + walk + kill), dps 9 a
+#   sentinel and 7 a gunner, walk isqrt(rush_r2), kill 5 rounds for a sentinel (3 shots, reload 2) and 13 for a spike
+#   (Builder.heal_hold, defend.heal_budget). 왜: local v44 vs rusht heimaey seat B (docs/build-v45-2026-11-29.md): one
+#   enemy sentinel (17,9) shot my core from r141, the heals took 152 Ti in r150-200 against the 125 of passive income
+#   (Ti 3-52 to the end) and the counter-sentinel (87 Ti at scale 2.9, ammo 812 in stock) was never paid; each heal
+#   buys 4/9 of a round, the answer ends the 9 a round. A rule from the game's rates (doc:943, 1028, 1092), no tuned
+#   number. 출처: docs/florent-docs.md:943, 1028, 1092, 1370 (계산). 상태: switch.
+_p("defense.heal_budget", False, SWITCH)
+# defense.sen_face — the rush answer counts a target as answered by my sentinel only when the target is on that
+#   sentinel's facing line within reach (5 straight, 4 diagonal); a sentinel whose facing my memory lacks counts on any line
+#   (the v34d check).
+#   왜: a sentinel hits only the tiles of its facing line and cannot rotate (R-SEN-01, doc:1092, doc:1147); v34d counted a
+#   target on any of a sentinel's 8 lines as answered, so a second rush sentinel beside a home sentinel facing elsewhere
+#   got no answer (The Flotte senja v35: six enemy sentinels r82-93, two of ours, Ti 474 and ammo 600 at r79).
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (off; on in V37).
+_p("defense.sen_face", False, SWITCH)
+# defense.watch — the approach answer: a home builder (within heal_radius + 6 of my core) that sees an enemy builder within
+#   rush_r2 of my core, not on a home sentinel's facing line, builds a sentinel whose facing line holds that builder's
+#   tile, while my home sentinels (within rush_r2 + 16) number fewer than this value, the ammo is at least rush_ammo and the
+#   stock keeps a harvester's price after it (no core reserve: tried, no change). 0: off. The sentinel tile is at Chebyshev 2 or more from the core block,
+#   off every known enemy firing line and spike reach, and at most WATCH_WALK steps away.
+#   왜: a rush sentinel fires the round it is placed (core damage the next round in 8 of the 13 v35 core losses) and kills
+#   a 40 HP sentinel or builder in 3 shots (18 a shot, reload 2, doc:1706); an answer that starts after the enemy turret
+#   stands is late (R3: 4 losses, ours 1-17 rounds after theirs). A sentinel standing on the approach line shoots the
+#   builder that carries the rush, and the turret it places on that line in the round it is placed. A gunner or sentinel
+#   with no ammo does nothing (doc:1320), hence the ammo gate.
+#   출처: docs/build-v37-2026-11-29.md. 상태: switch (0; tried 1 locally: B-seat heimaey lost to v34d with Ti 860/4440, so
+#   off in V37).
+_p("defense.watch", 0, SWITCH)
 
 # =====================================================================================================================
 # act_move: the path costs and the narrow walk (builder.go*, nav)
@@ -805,6 +1191,137 @@ _p("raid.dry", False, SWITCH)
 # raid.keep — the raider stays healing its spike.
 #   왜: I8 H1 mirror (가설). 출처: docs/selection-argument-6.md 5.3, 7. 상태: switch (off).
 _p("raid.keep", False, SWITCH)
+# raid.off — package 3 part C1 "원정 가시": the core names one idle worker the raider (not a board claim owner, pulser,
+#   cull, squad or home holder; argument 12 14.1: also a worker whose last busy heartbeat came from an explore, guard or
+#   sweep turn, flagged by comms.HB_ROAM, written only with raid.off on; R_IDLE first, then the lowest number) on the
+#   first round with no economy map, an enemy core known or guessed
+#   and my core not losing HP over alarm_hold (clock_rho 0); one raider a game, never again after its end (dead, hit,
+#   nocand, nopath). The raider's promise slot (Builder.rd) opens and closes only in Builder.commit_step; its turn comes
+#   after defend, emergency and ld and before pulse in the builder's chain (state "raid"); it finds its targets by its
+#   own sight (spikes.raid_off: _raid_find when its sense added an enemy chain tile, every 5 rounds, or within Chebyshev 3
+#   of the enemy core) and places a spike when Ti >= spike + harvester (engine prices). The core gives it no ore, no
+#   squad seat, no home alert. Logs: `DL pkg3 raid ...` (debug.log), decision-log dots raid.off name / spike.
+#   왜: the top teams place attack spikes beside our economy in 93% of non-oresund games, we in 3% (I6 2 interdiction
+#   proxy, I8 H1 exchange; all stage-1 hypotheses). 출처: docs/selection-argument-12.md 3.1, 12.2, 12.6, 12.8-12.10, 13.1,
+#   13.3, 14.1; docs/build-pkg3-2026-11-27.md. 상태: switch (off; never on together with raid.dry: as_cfg and
+#   tools/params_lint.py refuse it).
+_p("raid.off", False, SWITCH)
+# raid.pass — package 3 part C2 "지나가며 가시": a builder that is not the raider, in the enemy half (nearer the enemy core
+#   block than mine), on an explore, guard or sweep step or the squad's rally wait, places a spike on an orthogonal
+#   neighbour that keeps spikes.raid_rule when Ti >= spike + harvester (+ the salvo's titanium when it is a squad member in
+#   GO or later) instead of that step. Task, defend and ld turns are left alone (`pkg3 pass skip`). Logs `DL pkg3 pass ...`,
+#   dot raid.pass spike.
+#   왜: our builders that reach the enemy half stand beside a raid tile with the Ti gate open in 62% of games and place
+#   nothing (argument 12 count 3c). 출처: docs/selection-argument-12.md 3.2, 12.6, 12.8, 12.10 C2, 13.3.
+#   상태: switch (off).
+_p("raid.pass", False, SWITCH)
+# raid.pick — v33 (C1' of argument 12 15.1, 16.3; docs/build-v33-2026-11-29.md): "roam" = v31's C1 (the core names an idle
+#   or exploring founding builder); "spawn" = the core spawns a dedicated raider once the C1 conditions hold, the economy
+#   builders (n_eco, the raider left out) are at target_builders, a free number < n_max exists and Ti >= builder +
+#   harvester + reserve_ti (the next harvester is not starved); the raider is named the round it is born.
+#   왜: the roam raider was a founding builder that would soon get ore work (counterfactual G median 4); its economy delay
+#   was most of C1's cost (docs/verdict-arg12.md). 출처: docs/selection-argument-12.md 15.1, 16.3, 16.9 B2. 상태: switch.
+_p("raid.pick", "roam", SWITCH)
+# raid.order — "core" = v31 (nearest the enemy core block first); "ring" = enemy harvesters beside the tile first, then
+#   enemy chain tiles beside it, then nearest me (argument 12 15.2: gain per spike ring 107 vs cut 46). 상태: switch.
+_p("raid.order", "core", SWITCH)
+#   "entrance" (v47, spec B of experiments/2026-11-29-top7-study/README.md 5): the raider's spots are the enemy core
+#   block's Chebyshev-2 ring (then 3), the tile covering the most spawn-ring tiles not yet covered plus enemy chain
+#   tiles first, inside enemy spike reach too (spikes._siege_off / _siege_find; raid.pass keeps raid_rule).
+#   왜: top-7 games, r200 siege spikes (r2 <= 64 of the enemy core) winner > loser 194 vs 51; Clankers 6.7 a game, we
+#   2.3; far enemy-line spikes do not separate (paired_sides.txt, spike_split.txt). 상태: switch.
+# siege.keep — v47, with raid.order "entrance": False or (n, r0, r1, cap, hv): while r0 <= r < r1 the raider keeps >= n
+#   siege spikes (mine, Chebyshev <= 3 of the enemy core block) alive, re-placing a killed one, and places more up to
+#   cap when Ti >= 3 spikes + harvester (below n: spike + hv x harvester; a hurt siege spike beside the raider is healed
+#   first; no spot under two enemy spikes); with raid.pick "spawn" a dead raider is spawned again 20 rounds later while
+#   r < r1, and a hit on my core does not end the raid inside the window. 출처: the same study (M2; siege_defense.txt:
+#   the siege spikes die to the defender's spikes 66-77%, the side that re-places wins). 상태: switch (False).
+_p("siege.keep", False, SWITCH)
+# raid.sd — with raid.pick "spawn": the raider self-destructs at the first of its raid's end (hit, nocand, nopath) and
+#   this round (0 = only at the raid's end), removing its +20 from our cost scale (R-SCALE-06, P47).
+#   출처: docs/selection-argument-12.md 16.3. 상태: switch (0).
+_p("raid.sd", 0, SWITCH)
+# raid.spawn_after — v33b, with raid.pick "spawn": False (spawn as soon as v33's conditions hold, r4 in the 12 local games)
+#   or (n, R): the raider is spawned only once the core sees >= n of my Ti lines delivering into it (HomeState.n_live_in:
+#   entrance conveyors with a titanium stack within FLOW_WINDOW, entrance Ti harvesters; needs ring.cover or line.relink)
+#   or at round R, whichever first. 왜: v33's r4 spawn took a builder's cost and +20 scale from the opening (local r150
+#   connected Ti 1.90 vs v32b 2.90, docs/build-v33-2026-11-29.md). 상태: switch (False).
+_p("raid.spawn_after", False, SWITCH)
+# raid.again — v33x, with raid.pick "roam": False (v31: one raider a game) or R: after a raider's end (dead; hit: the name
+#   went back; its own nocand / nopath) another raider is named by the same C1 conditions while r < R, never a worker
+#   that already raided (its rd_done), at least 40 rounds after a nocand / nopath end, and only when >= 2 other
+#   workers stay home (not the candidate, not pulsing, not in the squad; the home-defence guard: the raider is never the
+#   last home builder). Each re-name logs `raid name ... again=k`.
+#   왜: v32's one roam raider killed 516 enemy buildings by b+9 in 35 server games (experiments/2026-11-29-server-v31v32);
+#   argument 12 12.9 left a second raider as a hypothesis. 출처: docs/build-v33x-2026-11-29.md. 상태: switch (False).
+_p("raid.again", False, SWITCH)
+# raid.eco_keep — v35b: titanium a C1 raider's spike (spikes._raid_off) and a C2 pass spike (spikes._pass_spot) leave
+#   above spike + harvester (0 = v33x). 왜: the home economy builders pay a harvester or a conveyor from the same stock;
+#   with the v33x gate a raid spike is bought the round the stock reaches spike + harvester, so our lines wait. Local
+#   ledger (experiments/2026-11-29-v35b/ledger.py, v34d seat A, 12 games, r<300): raid spikes 2465 Ti (11% of all
+#   spending, +10% cost scale each while alive), 793 Ti of them destroyed within 40 rounds; enemy entities they killed
+#   713 Ti at base cost. 출처: 계산 (ledger_log.txt). 상태: switch (0).
+_p("raid.eco_keep", 0, SWITCH)
+# nav.launcher — package 3 part C3 "런처 곁 피하기": a known enemy Launcher's 8 neighbours (MapMem.lau_adj) get the spike
+#   path cost; the walk (nav.walk_bfs) leaves them out while another walk exists (with c3.narrow's spike reach first,
+#   then alone) and takes the forced walk through them only on a mandatory branch (task, defend, emergency, ld, hold,
+#   squad; the optional raid, pass, explore, sweep and guard get no walk); the stand sets (Builder.narrow, spikes.stands,
+#   defend's walk distances) drop them; a builder that starts its turn on one steps off first (state "stepoff"). Not on
+#   economy maps. Logs `DL pkg3 lau known|avoid|forced|refuse|stepoff|noexit|stand_drop`, dots nav.launcher *.
+#   왜: 149 of the 162 enemy-mine deaths of our builders in the count sample were throws, 131 from beside a live enemy
+#   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
+#   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
+_p("nav.launcher", False, SWITCH)
+# raid.ferry — v52 (spec D of experiments/2026-11-29-top7-study/README.md 5, 2.4 of experiments/2026-11-29-alex-imitate/
+#   README.md): False or R. With raid.off, a raider named at r <= R builds, within 8 rounds of its name and once per raid,
+#   a launcher on the neighbour facing the enemy core (an even tile: lau.py's parity rule) when it stands more than 8 from
+#   the enemy core block and Ti >= launcher + harvester + reserve_ti, and waits beside it; the launcher's first run throws
+#   it to the tile in r2 26 nearest the enemy core block (off visible enemy spike / launcher reach and turret lines, never
+#   across a pit too wide to clear) and self-destructs in the same turn (its +10 off the scale; probe ferry_q). Lines: dl
+#   raid.ferry build / throw / landed / timeout; dl raid.off half (the raider's first round in the enemy half, every
+#   raid.off raider, a count line). 왜: first arrival in the enemy half Fable r7, Pantheon r12, we r37; top teams throw
+#   their own builders 1.3-1.7 a game before r30, we 0 (top7-study M5, throws.txt). 출처: the two specs; R-LAU-02..06,
+#   R-PIT-03/04, probe rules/probes/bots/ferry_q (docs/build-v52-2026-11-29.md). 상태: switch (False).
+_p("raid.ferry", False, SWITCH)
+# lau.snatch — v52 (2.2 of experiments/2026-11-29-alex-imitate/README.md, his ratnap + throw): False or (cheb_r, retire,
+#   cap). A home builder (not the raider, not in the squad) that sees an enemy builder within Chebyshev cheb_r of my core
+#   block, lingering (one stood within Chebyshev 1 of it in my last turn), with no launcher of mine within Chebyshev 2 of
+#   it builds a launcher on an odd neighbour Chebyshev 1 of it (Ti >= launcher + harvester + reserve_ti, one build in 10
+#   rounds, at most cap builds per builder; the nearest of my builders walks up to 5 to such a stand); the launcher
+#   throws an enemy builder beside it onto a mine of mine (it dies, R-MIN-06), else across a pit too wide to clear (lost,
+#   R-PIT-04), else to the tile farthest from my core (>= 3 farther), and self-destructs after retire rounds with no enemy
+#   builder within Chebyshev 2. Lines: dl lau.snatch build / kill_mine / kill_pit / push / retire.
+#   왜: top teams throw enemy builders 0.6 a game (Clankers 0.61, Fable 0.65), we 0 (top7-study throws.txt); the siege
+#   (M2) is done by enemy builders beside my core. 출처: the spec; probe ferry_q (a launcher sees its own mine and may
+#   throw onto it). 상태: switch (False).
+_p("lau.snatch", False, SWITCH)
+# unspike.on — spike.unspike (v34e): a builder whose next conveyor/harvester tile or home-alert tile is in a known enemy
+#   spike's reach, or that is the nearest builder it sees to a known enemy spike within unspike.radius of my core, builds a
+#   spike of mine beside it from a stand out of every known enemy spike's reach and heals it while the enemy one stands
+#   (unspike.py; branch after emergency, before the home alert; never on economy maps, in the squad or as the raider).
+#   Logs `DL pkg4 unspike take|build|end`, dots spike.unspike on.
+#   왜: two spikes beside each other hit each other (R-SPK-01, R-SPK-03; 40 HP, 12 per 4 rounds); a heal gives 16 per 4
+#   rounds from Chebyshev 2 (R-HEAL-01), so mine outlasts one or two enemy spikes. v32 server losses: 66 of 75 spike
+#   deaths of our builders walked into the reach of a spike that already stood; 44 died to 9 spikes that killed again
+#   (experiments/2026-11-29-v34e/README.md). 출처: same; docs/build-v34e-2026-11-29.md. 상태: switch (off; on in V34E).
+_p("unspike.on", False, SWITCH)
+# unspike.radius — Chebyshev distance from my core block within which a known enemy spike is a target without blocking a
+#   job of mine. 왜: cuts are enemy spikes within about 5 of my core (experiments/2026-11-27-cut-count). 상태: undecided.
+_p("unspike.radius", 5, UNDECIDED)
+# unspike.wait — rounds after the target was taken within which my spike must go up, else I let it go and go back to my
+#   work. 왜: local games (experiments/2026-11-29-v34e) showed three takes that ran the whole clock (41 rounds) unbuilt.
+#   상태: undecided.
+_p("unspike.wait", 20, UNDECIDED)
+# unspike.clock — rounds after my spike went up before I let the target go.
+#   왜: 4 strikes of mine take 13-16 rounds; past 40 the enemy spike is healed or out-hits mine. 상태: undecided.
+_p("unspike.clock", 40, UNDECIDED)
+# unspike.bad — rounds a target that was let go is not taken again by this builder. 상태: undecided.
+_p("unspike.bad", 150, UNDECIDED)
+# unspike.max_ne — most known enemy spikes beside my spike's spot (two: 24 a cycle against a heal's 16, mine still lasts
+#   5 cycles, more than the 4 strikes it needs). 상태: undecided.
+_p("unspike.max_ne", 2, UNDECIDED)
+# unspike.reserve — titanium kept above the spike's price before building it. 상태: undecided.
+_p("unspike.reserve", 5, UNDECIDED)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -881,6 +1398,10 @@ D8 = _c("D8", ((0, -1, Direction.NORTH), (1, -1, Direction.NORTHEAST), (1, 0, Di
                (-1, 0, Direction.WEST), (-1, -1, Direction.NORTHWEST)), DEFAULT)
 # HEAL_HP — a heal gives +4 HP to my entities on one orthogonal tile for 1 Ti.
 #   왜: the healer count g = ceil(k x HIT_DMG / HEAL_HP) (homestate.py). 출처: R-HEAL-01, doc:1028. 상태: default (rule).
+# WATCH_WALK — the farthest walk (steps) to a defense.watch sentinel tile.
+#   왜: the approach answer is for a home builder; a longer walk leaves its task for a builder that may be gone (no basis
+#   for the number beyond "home": heal_radius is 8). 출처: docs/build-v37-2026-11-29.md. 상태: undecided.
+WATCH_WALK = _c("WATCH_WALK", 8, UNDECIDED)
 HEAL_HP = _c("HEAL_HP", 4, DEFAULT)
 # HIT_DMG — a builder hit does 2 damage for 2 Ti.
 #   왜: homestate.py. 출처: R-SCALE-03, R-ATK-02, doc:1016. 상태: default (rule).
@@ -927,8 +1448,243 @@ _G[0] = None
 
 # The v14 duel switch names (line.duel, line.duel2, line.duel3) and the key line.duel.in_vision are gone (the cleanup of
 # 2026-11-26: in_vision is plain clocked code; the alias layer that laid the v14 names on the duel keys went with it). The
+# =====================================================================================================================
+# push (v35t): the late titanium push, core_unit.push_on / control / push_step, spikes.passing
+# =====================================================================================================================
+_g("push")
+
+# push.from — v35t (0 = off, the base). Off an economy map, from this round, collected titanium is the only thing the
+#   stock still buys before round 1000 (the first tiebreak counts delivered titanium, not the stock: R-TIE-01), so the
+#   switches below turn the stock into deliveries.
+#   왜: v32+v35 server Ti-tiebreak losses (experiments/2026-11-29-v35t/tb_count_log.txt, late_probe_log.txt): our stock at
+#   r950 median 680 and >= 2000 in 8 of 35, nothing built after r600 in 7; the late pulse ran in 4 of 35 (3 oresund).
+#   출처: those logs (재현). 상태: switch.
+_p("push.from", 0, SWITCH)
+# push.pulse_from — v35t: the push pulse's first round. The gate is "my core lost no HP for alarm_hold rounds" (the
+#   base's late pulse waits for no alarm, and the alarm stays on while any enemy gunner / sentinel is in the core's view:
+#   400 of 400 rounds in 4 of those losses), and a run starts whenever the stock pays one pulse over keep_ti (the base
+#   asks the stock to carry the run to round 994: a stock unspent at 1000 is worth 0, each pulse adds 7.5 delivered for
+#   one harvester price, experiments/2026-11-26-topteam-count/README.md B). Only idle workers become push pulsers.
+_p("push.pulse_from", 650, SWITCH)
+# push.pulsers — v35t: builders that may pulse in the push (the line rule of builder.pulse still picks a line with room).
+_p("push.pulsers", 2, SWITCH)
+# push.keep_ti — v35t: titanium the push pulse leaves for defence and line repairs.
+_p("push.keep_ti", 250, SWITCH)
+# push.reopen — v35t (0 = off): every this many rounds in the push, while the stock is >= reopen_ti, every closed
+#   titanium ore goes back on the board as open (the R_REOPEN form), so idle builders try its harvester and chain again
+#   (a standing delivering harvester ends at once as "delivered"). 왜: 4 builders idle from r254 with 2050 Ti (v32 dovre
+#   jazz 2), lines near the core cut r125-150 and never relaid (late_probe_log.txt and the probe in the build note).
+_p("push.reopen", 0, SWITCH)
+# push.reopen_ti — v35t: the stock from which push.reopen reopens.
+_p("push.reopen_ti", 200, SWITCH)
+# push.raid_stop — v35t: in the push the raider's name goes back (it returns to the base's work) and no raid or raid.pass
+#   spike is placed (enemy buildings killed after the push no longer change their collected titanium much: 전부 추론).
+_p("push.raid_stop", False, SWITCH)
+# push.busy — v55 (None = off, the base; (margin, from)): in the push pulse from round `from`, while the stock is >= keep_ti
+#   + margin + one harvester price per pulser, a worker with a task may be named a pulser when too few are idle (idle ones first; never the squad, the raider
+#   or a culled one). 왜: V54 v V54 dovre seed 1 ended at r1000 with 5874 and 4130 Ti unspent (k=2, kk=2, pulsers=[] from
+#   r650: push.reopen keeps every worker on a task, so the idle-only rule names none); a stock unspent at r1000 is worth 0
+#   to the first tiebreak (docs/florent-docs.md:21, experiments/2026-11-29-econ-theory/README.md 0), each pulse adds 7.5
+#   delivered (docs/florent-docs.md:1223). busy keeps two late harvester-and-line packages (2 x (C + 10 conveyors) ≈ 400
+#   at C ≈ 70) for the tasks the pulser leaves. 출처: docs/build-v55-2026-11-29.md. 상태: switch.
+_p("push.busy", None, SWITCH)
+
+# =====================================================================================================================
+# race (v55, docs/build-v55-2026-11-29.md): the economy race on a map whose pit no thrown bot clears (core_unit.eco, the
+# observable trigger at round 0: ct.get_pit() and not ct.pit_crossable()) when no stored plan matched (eco_script), i.e.
+# every economy map we have not seen. builder.explore
+# =====================================================================================================================
+_g("race")
+
+# race.pit_explore — v55: on an economy map the exploration grid (explore.grid) drops the points in the pit and across
+#   it, where no builder can stand (doc:1692: a void tile is not passable and the pit splits the board).
+#   왜: the base walks a builder toward such a point until nopath or six blocked steps put it in `unreach`, one point at
+#   a time; V54 v V54 b149_rot_16x22_isl seat B saw its four nearest ores at rows 20-21 only after r90 and built two
+#   harvesters all game (7400 Ti v 17670). On 28 bank island maps (pit width >= 3), both seats, v V54: +1.2% Ti on the 20
+#   not looked at first, +4.2% on the first 8 (docs/build-v55-2026-11-29.md). 출처: same (재현). 상태: switch.
+_p("race.pit_explore", False, SWITCH)
+
+_g("race_sched")
+
+# race.sched — v61 (False = off, the base): a map name; on that map, when race_sched_data.SCHEDS has an observed build
+#   order for our seat (key: our core position), the core and builders play it round by round (race_sched.py), late but
+#   never early, an action stuck 25 rounds skipped. Set only per map (mapcfg.MAPCFG), never in an entry set.
+#   왜: on the race maps (varanger, oresund, inari) nothing of the enemy reaches us and the winner is the titanium
+#   delivered by r1000 (doc:21); the best team's order is the best known plan and is deterministic (the same 64,430 /
+#   25,330 / 75,260 in both seats over many games, experiments/2026-11-29-map-plans/sides_new.jsonl), while ours ends at
+#   25,900 / 25,080 / 71,500 (docs/build-v61-race-2026-11-29.md). 출처: 모방 (TF). Marks: "race <map> ...". 상태: switch.
+_p("race.sched", False, SWITCH)
+# race.sched_fallback — v61: "enemy": a race unit that sees an enemy unit (builder r² 20, core r² 36) sets S_CTRL to
+#   race_sched.DROP and every race unit of the team plays on as a normal unit; "end": that, and also once the last
+#   order of the seat is done (a contested map: normal play keeps the lines); False: never (the order to the end);
+#   왜: an order taken from another game is no plan once the enemy is here (gotland, a thrown builder). 상태: switch.
+_p("race.sched_fallback", "enemy", SWITCH)
+# race.sched_hold — v63: 0 = off; N > 0 (with sched_fallback): up to round N an enemy seen ends the core's order only (it
+#   plays on as a normal core and spawns normal builders); each race builder keeps its own order to round N and then
+#   falls back as sched_fallback says ("end": also once its order is done). 왜: gotland seat A met the enemy at r49 and
+#   every order ended at ~1/5, 15,960 Ti, while seat B met it at r98 and kept 34,350 (vs V60 a70af8b, seed 1;
+#   docs/build-v62-race-opt-2026-11-29.md). 출처: 자체 가설. Marks: "race-drop ... end|enemy". 상태: switch.
+_p("race.sched_hold", 0, SWITCH)
+# race.sched_cap — v62: 0 = off; N > 0: from round N + 1 the team plays on as normal units even if the order is not done
+#   (an OPENING: race_open_data.OPENS holds the first 14 rounds of the strongest team of a contact map, copied builder by
+#   builder; with sched_fallback "enemy" the first enemy seen ends it earlier). 왜: the first ~10 builds of a top team repeat
+#   across games (experiments/2026-11-29-opening-determinism), contact comes after. 출처: 모방. Marks as race.sched. 상태: switch.
+_p("race.sched_cap", 0, SWITCH)
+# race.die_now — v77 (False = off, the base): a race builder whose order is done and whose death round has come
+#   self-destructs in the same turn as its last op (before: the next turn). 왜: TF's new oresund order (server
+#   2026-11-30) removes builder 0 in the round of its last harvester (r13); our copy lived one more round, and every
+#   builder alive raises the build price, so its stock ended 225 vs TF's 231 - the third tiebreak (stock) that TF won
+#   (docs/build-v77-new-tf-2026-11-30.md). 출처: 모방 (TF). 상태: switch.
+_p("race.die_now", False, SWITCH)
+# race.adopt — v63 (False = off, the base): when a race order ends (contact, cap, or the end), the normal units take over what
+#   it made: the core takes the race builders as workers (number = spawn index) and puts the ores under my harvesters in
+#   sight on its board, each race builder keeps that number and reports the ores of the harvesters it built, and the chain
+#   plan may end a line on the open tip of my own conveyor chain beside the ore (dec_claim.chain_tips). Set only per map
+#   with an opening (mapcfg.MAPCFG). 왜: v62's openings left the race builders with no worker number (no task, no report)
+#   and the new core spawned others; Ti income stayed near 0 (fano r100 connected Ti 0 v 3, docs/build-v62-openings-2026-11-29.md).
+#   출처: docs/build-v63-adopt-2026-11-29.md (재현). Marks: "race-adopt ...". 상태: switch.
+_p("race.adopt", False, SWITCH)
+# race.keep — v66 (False = off, the base): a race builder whose order ends (done, contact, the hold round) becomes a keeper
+#   (race_sched.Keeper): it walks back and forth along the tiles it stood on and builds again, on the same tile with the
+#   same kind and direction, any harvester / conveyor / splitter of its own order that is gone, one per round, when the
+#   stock pays. Exit: a walk blocked 80 rounds in a row (no detour) hands it to normal play. Set only per map (mapcfg.MAPCFG).
+#   왜: on gotland the order's 17 near harvesters were cut by siege spikes r150-r260 and normal play, which never had
+#   their ores on its board, laid them again only after r420 (V65 mirror seat B: 17 -> 5 connected, 3,500-4,100 Ti
+#   unspent r200-r420); Clankers builds a killed harvester again on the same tile 7-15 rounds later and keeps 16-20
+#   (experiments/2026-11-30-v66-gotland-dovre/, docs/build-v66-gotland-dovre-2026-11-30.md). 출처: 모방 (Clankers).
+#   Marks: "race-keep ...". 상태: switch.
+_p("race.keep", False, SWITCH)
+# race.reroute — v81 (False = off, the base; set per seat in the seat's "race" dict, race_sched.rp): a race builder whose
+#   next order steps (the next REROUTE_LOOK move / build tiles) or own tile lie on an enemy building or within an enemy
+#   spike's reach (r^2 2), or whose move is blocked by an enemy unit, skips those steps (no STUCK wait) and walks round
+#   the blocked tiles to the first later move tile that is clear, then goes on with the order; none, or no closer for
+#   12 rounds: normal play (race.adopt) takes it over (marks "race-reroute <map> b<k> r<round> <why> x,y i=../.. -> j",
+#   "... rejoin"). Not set anywhere (v81: tjorn seat A CUTT 2/2 -> 0/2 with it on).
+#   왜: server v61 tjorn seat A 0/3 (Clankers, Coreflood, Merch; r1000 Ti 160 / 310 / 0 vs 11,720 / 450 / 11,180):
+#   enemy spikes r14-65 beside the order's centre ore, on the x=0 line and in the top corner; the order walked its
+#   builders into them (2 of 4 dead by r40) and every later step waited STUCK 25 rounds
+#   (docs/build-v80-tjorn-2026-11-30.md "v81 다시 잡기"). 출처: 자체 가설. 상태: switch.
+_p("race.reroute", False, SWITCH)
+
+# =====================================================================================================================
+# regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
+# connected titanium harvester all game long, and a cut line laid again. core_unit.regrow_step, dec_claim.plan, builder.do_task
+# =====================================================================================================================
+_g("regrow")
+
+# regrow.on — v46 (False = off, the base): the master switch of the keys below (each acts only with it on).
+#   왜: the top-7 study (330 server games): winners have more connected Ti harvesters at r100 (174 vs 29 games) and r200
+#   (215 vs 22); Clankers 1.5 -> 4.0 (r50 -> r200), we 0.7 -> 0.9; after a drop we get back 21% of the time (Clankers
+#   70%), 80% of our games have a 50+ round blackout. Local v44 dovre (docs/build-v46-2026-11-29.md 1): a line cut r80 near
+#   the core is never laid again in 920 rounds, the stock reaches 3700, and every new plan fails (plan_far, path none)
+#   because the cut line's own dead conveyors and a duel spike close the maze's corridors. 상태: switch.
+_p("regrow.on", False, SWITCH)
+# regrow.reuse — the chain plan (nav.chain_bfs / chain_risk) may run over my own conveyors that are not connected to my
+#   core in the builder's memory (a cut line's dead half); the build destroys such a conveyor and lays the new one in the
+#   same round (destroy is free and takes no cooldown, doc "Destroy"), only when the conveyor is still not connected and
+#   the break of its old line is in the builder's vision now (so a line another builder laid again is not taken). A dead
+#   conveyor already facing the planned way is kept as it is (job_done).
+#   왜: Clankers place 13.2 conveyors per 100 blackout rounds, we 7.5 (blackout.txt); the dovre scene above. 상태: switch.
+_p("regrow.reuse", True, SWITCH)
+# regrow.reopen — every this many rounds (0 = off), while the core's titanium inflow (rate / 2.5 = harvesters delivering,
+#   R-HAR-02) is below the target 1 + r / 40 (at most regrow.cap), every closed titanium ore goes back on the board as open
+#   (push.reopen's form, from round 0): a standing delivering harvester ends at once as delivered, a cut one gets its chain
+#   planned again (with reuse), a blocked ore is tried again (its corridor may be free now).
+#   왜: an ore that ended R_BLOCKED (plan_far) stays closed for the game (core_unit.close) until push.reopen at r600;
+#   target 1 + r / 40 is the study's spec A (Clankers' r50..r200 curve). 상태: switch.
+_p("regrow.reopen", 20, SWITCH)
+# regrow.reopen_ti — the stock from which regrow.reopen reopens (one harvester and a few conveyors).
+_p("regrow.reopen_ti", 40, SWITCH)
+# regrow.cap — the most connected titanium harvesters the target asks for.
+_p("regrow.cap", 8, SWITCH)
+
+# =====================================================================================================================
+# lam (v48, "econ.lambda"; experiments/2026-11-29-econ-theory/README.md 1, 2, 4, 5, docs/build-v48-2026-11-29.md): one
+# shadow price of titanium for the optional uses, one reserve R* (econ.tier), relink first, Voltium just in time.
+# world_econ.LamState (core), world_econ.b_reserve / b_gated (builders), comms.pack_lam (S_CTRL bits 12-15)
+# =====================================================================================================================
+_g("world_econ")
+
+# lam.on — v48 (False = off, the base): the core computes lambda each round = the rho (value / price) of the first use, in
+#   rho order, that the stock less R* cannot pay (0 when every candidate is paid): cut lines (rho 54), a siege spike while a
+#   raider is named (12), the open titanium ores (2.5 A(h, q, 30, 1000 - r - lag) / (harvester + n conveyors), h the
+#   gamma-Poisson cut hazard, q the share of cut lines laid again), a K1 cover mine (1.3), a late pulse (0.14), and
+#   publishes its level and the threat bit. Marks: DL econ.lambda lam (a level change), V3CLOG lam (every 10 rounds).
+#   왜: our stock median 48 < a 131 harvester package: titanium is bound mid-game (lambda ~ 4.4), and the fixed keeps of
+#   each module do not compare uses (theory 1). 상태: switch.
+_p("lam.on", False, SWITCH)
+# lam.gate — the optional uses that wait while their rho < lambda: "cover" (K1 cover mines, dec_line), "pulse" (the late
+#   and push pulses, core_unit.control), "raid" (no raider named, core_unit.raid_off_step), "heal" (a core heal above half
+#   HP, rho 2: Builder.heal_hold). Relink and new harvesters are not gated (they define lambda).
+#   왜: theory 1 table (mines on all 8 tiles rho 1.3, a late pulse 0.14 < lambda ~ 4.4). 상태: switch.
+_p("lam.gate", (), SWITCH)
+# lam.tier — econ.tier: a task build (Builder.do_task) and a spawn (core_unit.spawn) leave R* (world_econ.reserve) in the
+#   stock, in place of defense.bank's rush price and bots.reserve_ti + core_reserve: from lam.r_from two spikes less
+#   lam.r_less, the full two spikes while a threat is seen (an enemy turret or builder at my core within 100 rounds, or a
+#   rush turret in the builder's memory), 0 from r990.
+#   왜: theory 4 (newsvendor quantile 0.81 at p_rush 0.04: R* ~ 70 at r200, 110-120 under threat; we lost 14 cores with a
+#   median stock of 34.5). 상태: switch.
+_p("lam.tier", False, SWITCH)
+# lam.r_from — the round from which the calm R* is kept (theory P4.1: r80).
+_p("lam.r_from", 80, SWITCH)
+# lam.r_less — the calm R* is two spikes less this (the income over the answer's lead time, I x tau = 4 x 10).
+_p("lam.r_less", 40, SWITCH)
+# lam.relink — relink first: a cut line (an R_REOPEN of an ore of mine that had delivered) goes first in the board order
+#   (dec_claim.key0) and its build keeps no calm R* (world_econ.b_reserve). With regrow.on (reuse, reopen) of v46.
+#   왜: relink is rho 54 and 4x any economic use per builder-round; our recovery 21% vs Clankers 70% (theory 1, 2). 상태: switch.
+_p("lam.relink", False, SWITCH)
+# lam.volt — Voltium just in time: Voltium ores are held closed on the board until 2 titanium harvesters deliver (rate / 2.5)
+#   or a threat is seen, and again while ammo + 2 V >= lam.volt_k (core LamState.volt_step; volt_retry is off with it).
+#   Standing Voltium harvesters are kept. 왜: theory 5 (we fire 32% of the ammo made; P5.1 +0.5 connected Ti at r100).
+#   상태: switch.
+_p("lam.volt", False, SWITCH)
+# lam.volt_k — K, the ammo (+ 2 V) at which no new Voltium line opens: two threats' kill (30 ammo each, theory 5).
+_p("lam.volt_k", 60, SWITCH)
+# lam.rush_volt — (v53, docs/build-v53-2026-11-29.md) the answer's ammo: while a threat is seen (the core's threat bit) and
+#   ammo + 2 V < lam.volt_k and none of my Voltium ores is claimed, an open Voltium ore goes ahead of titanium on the board
+#   (dec_claim.key0, below a cut line; no adjacency wait in assign_greedy), and
+#   a builder's Voltium line build keeps no R* while ammo + 2 V < lam.volt_k (world_econ.b_rush_volt): without ammo no
+#   counter-sentinel can be built (defense.rush_ammo), so the R* that waits for one only starves the line that arms it.
+#   왜: server v41 (V48) TF senja: enemy sentinel r26, our ammo 0 until r80, 0 sentinels by r60 (v40: 4); local V50 vs
+#   rusht heimaey A: Voltium reopened r70 but never named, ammo 0 all game, core lost r500. 이론: fluid-strategy 2.4 규칙 1의
+#   예외(돌격형이면 집 센티넬 하나 몫의 탄약은 포탑을 본 턴부터). 상태: switch.
+_p("lam.rush_volt", False, SWITCH)
+# lam.rush_seen — (v53) a builder that sees an enemy sentinel or gunner anywhere up to this round latches the threat for the
+#   rest of the game (its R* is the full answer, world_econ.b_reserve); 0 = off.
+#   왜: fluid-strategy 2.2 (S1): seen by r80, the core is hit by r400 in 57% of games vs 18%; the core's threat bit lapses
+#   100 rounds after the last sighting (local V50 vs rusht heimaey A: thr 0 at r250-270, stock 20-28). 상태: switch.
+_p("lam.rush_seen", 0, SWITCH)
+# lam.starve — v81 (0 = off, the base): (N, cores): while a builder knows fewer than N of my titanium harvesters (its
+#   map memory) its harvester / chain builds keep no R* (world_econ.b_reserve), on the seats whose core position is in
+#   `cores` (() = every seat). Mark "starve-build b<k> r<round> hv=<n> R*=<kept before>" (debug.mark, once per 50 rounds).
+#   왜: local v80 vs the server v61 tjorn puppets (seat A): after the order the builders held every harvester build for
+#   R* = 2 spikes (104-128 Ti, the enemy spikes by my core set the threat) while raids / spikes / respawns spent the
+#   stock first, so the stock stayed 5-106 and no titanium harvester stood r72-r330 (Ti collected 0-160 by r300).
+#   With no titanium income the reserve only fills from the passive 2.5 a round. Not set anywhere (v81: tjorn seat A
+#   CUTT 2/2 -> 0/2 with it on). 출처: 자체 가설. 상태: switch.
+_p("lam.starve", 0, SWITCH)
+
+# tl.plan — v69 (docs/build-v69-anticlankers-2026-11-30.md; False = off, the base): the anti-turretless plan, (r0, ammo,
+#   cap, keep, vgoal). Detection: a raider whose finish gate reads "tl" at the enemy core (it saw the core and never knew an
+#   enemy sentinel / gunner) tells the core (R_ENEMY_CORE, stamp comms.TL_STAMP); with the plan on builders report every
+#   enemy sentinel / gunner they see (R_ETURRET, not only those within r2 100 of my core). Core (core_unit.tl_step): from
+#   round r0, once told and while no enemy sentinel / gunner was ever known (my sight or any report), not on an economy
+#   map, the plan is on (S_ENEMY bit 31; off for good at the first sighting). While on and ammo + 2 V < vgoal an open
+#   Voltium ore goes first on the board (dec_claim.key0, no adjacency wait); while on and ammo + 2 V >= ammo a task build
+#   leaves a sentinel's price + keep (world_econ.b_reserve; not the raider). Raider (spikes.fin_need): while its gate is
+#   "tl" and the bit is on, finishing sentinels need ammo + 2 V >= ammo and Ti >= sentinel + keep, up to cap of them.
+#   왜: Clankers (#4) builds no turret in 134/134 decoded games (experiments/2026-11-29-fluid-strategy/fluid_sides.jsonl)
+#   and loses only to core kills (14/134, every one by sentinels at Chebyshev 2-5 with 90-1,850 ammo,
+#   experiments/2026-11-29-top7-study/killers.jsonl); our server games vs Clankers had ammo 0 on 9 of 15 maps
+#   (experiments/2026-11-30-v69-anticlankers/ourgames.txt). 상태: switch.
+_g("core_unit")
+_p("tl.plan", False, SWITCH)
+
 # duel keys that remain take these values:
-VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False)}
+VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
+          "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
+          "raid.pick": ("roam", "spawn"),
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
@@ -944,4 +1700,199 @@ def as_cfg(*sets):
     for k, vals in VALUES.items():
         if flat[k] not in vals:
             raise ValueError(k)
+    for k in ("ring.cover", "line.relink"):
+        if flat[k] is True or (flat[k] is not False and not isinstance(flat[k], str)):
+            raise ValueError(k)                        # a str value or False only (1 == True would pass the tuple test)
+    if (flat["ring.cover"] or flat["line.relink"]) and not flat["home.sense"]:
+        raise ValueError("ring.cover / line.relink need home.sense")   # HomeState is off without it (world_home.py:90)
+    if flat["raid.dry"] and flat["raid.off"]:
+        raise ValueError("raid.dry and raid.off")      # two raid triggers on one raider slot (argument 12 12.10 item 1)
+    if (flat["raid.pick"] != "roam" or flat["raid.order"] != "core" or flat["raid.sd"] or flat["raid.spawn_after"]) \
+            and not flat["raid.off"]:
+        raise ValueError("raid.pick / raid.order / raid.sd need raid.off")
     return {sec: {key: flat[sec + "." + key] for key in keys} for sec, keys in CFG_LAYOUT}
+
+# =====================================================================================================================
+# medic (v51, "econ.medic"; docs/build-v51-2026-11-29.md): hands for the cut lines. core_unit.medic_extra
+# =====================================================================================================================
+_g("core_unit")
+
+# medic.on — v51 (False = off, the base): target_builders asks medic.n more builders (at most bots.n_max) while the core's
+#   titanium inflow (rate / 2.5) is below regrow's target (1 + r / 40, at most regrow.cap) less 0.5 and the stock pays a
+#   builder plus medic.ti; then for medic.hold rounds. Marks: DL medic on, V3CLOG medic on.
+#   왜: v50 local (experiments/2026-11-29-v51/cutan.py on 24 games): of 80 cuts 21 laid again by r400; in 46 of the 59
+#   others no plan for the ore at all while the builders were in ld / unspike / raid (task 30-40% of builder rounds), with
+#   300-1100 Ti in stock and 4 builders (n_open). Theory 2 (experiments/2026-11-29-econ-theory/README.md): q is the lever.
+#   상태: switch.
+#   "cut" (v51): only while a cut titanium line (an ore lam.on_cut marked, from rewatch or a builder's R_REOPEN) waits on
+#   the board untaken medic.wait rounds; True = the inflow form above (tried: local recovery 23-26% vs v50 35-38%).
+_p("medic.on", False, SWITCH)
+# medic.n — the extra builders (one more than the ld + unspike share of 4 builders takes on average, about 1.2).
+_p("medic.n", 2, UNDECIDED)
+# medic.ti — the stock above a builder's cost from which the extra builders are spawned (a harvester and a short chain).
+_p("medic.ti", 60, UNDECIDED)
+# medic.from — the first round (the opening's own builders are out by then).
+_p("medic.from", 60, UNDECIDED)
+# medic.hold — rounds the extra builders stay wanted after the last round the condition held.
+_p("medic.hold", 60, UNDECIDED)
+# rewatch.on — v51 (False = off, the base): the core watches its entrance tiles; an entrance that delivered titanium and
+#   then held none for rewatch.quiet rounds reopens the closed titanium ores whose chain joined there, as cut lines (first
+#   on the board with lam.relink). Marks: DL rewatch reopen, V3CLOG rewatch reopen.
+#   왜: v50 local (experiments/2026-11-29-v51/cutan.py, 24 games): in 46 of 59 cuts never laid again by r400 the ore was
+#   not planned again at all; the core counted cut=0 (no builder saw the loss), e.g. cutt-v50 dovre B: a line cut r67 at
+#   d = 1, its spike dead 16 rounds later, 410 Ti, the ore given again only at r441 (regrow's guard: other work open).
+#   상태: switch.
+_p("rewatch.on", False, SWITCH)
+# rewatch.quiet — rounds without titanium on a delivering entrance before it counts as cut (a harvester's stack comes
+#   every 4 rounds, R-HAR-02; three missed stacks).
+_p("rewatch.quiet", 12, UNDECIDED)
+# medic.wait — rounds a cut line waits on the board untaken before medic "cut" asks for its builder.
+_p("medic.wait", 5, UNDECIDED)
+# rewatch.drop — 0 = off; else an entrance whose titanium rounds in the last 20 are this many fewer than in the 20 before
+#   (one harvester is 5 stacks in 20 rounds, R-HAR-02) fires too, at most once in 40 rounds: a cut in a merged line.
+#   왜: v51 local (rewatch quiet only): the r67 dovre cut fed entrance (27,26) with two other chains, which never went
+#   quiet. 상태: undecided.
+_p("rewatch.drop", 0, UNDECIDED)
+# rewatch.unmapped — a fire also reopens the delivered titanium ores (lam.done) that no R_JOIN mapped to any entrance
+#   (29 of 47 fires reopened nothing: the ore's entrance was never reported). 상태: switch.
+_p("rewatch.unmapped", False, SWITCH)
+
+# =====================================================================================================================
+# choke (v61, docs/build-v61-choke-2026-11-29.md): mines on a map's narrowest crossing. choke.py (Builder.turn branch)
+# =====================================================================================================================
+_g("choke")
+
+# choke.mines — v61 (False = off, the base): False or (r_end, ((core_x, core_y), tiles), ...): per seat, the top-left of
+#   that seat's core and its tiles ((x, y), ...) in engine coordinates (a builder keeps the tiles of its own core's
+#   entry: the map is known from mapid.py, its seats from the map file). Until r_end the builder
+#   numbered choke.n (not the raider, not in the squad, not on an economy map) walks to each kept tile still without a
+#   building of mine and lays a mine on it from an orthogonal neighbour while the stock after the mine still pays a
+#   harvester (dec_claim.mine_gate's rule); a tile it cannot reach or build on within 30 rounds of its first try is skipped. A conveyor of mine
+#   may later be built over the mine (R-MIN-09), so the mines never close my own lines. Marks: DL choke.mines mine / skip.
+#   Meant only for MAPCFG (per-map tiles), never for an entry set.
+#   왜: every walking enemy builder that enters my side crosses the narrowest cut (max flow = the cut width, map-plans
+#   mapfeat.py `cut`); one mine kills one builder (MINE_DAMAGE 40 = builder HP, R-MIN-06) and an enemy cannot build on a
+#   mined tile (R-MIN-07). aland: cut 2 at walk 3 of each core, the enemy siege spikes that cut seat B's two pocket
+#   harvesters r93 / r112 (local V60 self-play) came through it. 출처: experiments/2026-11-29-map-plans/README.md 7, 11;
+#   experiments/2026-11-29-v61-choke/README.md. 상태: switch (False; per-map overrides only).
+_p("choke.mines", False, SWITCH)
+# choke.n — the builder number (0-3 of the opening four) that lays the choke mines. 상태: undecided.
+_p("choke.n", 1, UNDECIDED)
+
+# =====================================================================================================================
+# land (v67, docs/build-v67-throwmaps-2026-11-30.md): mines on the enemy's landing tiles on the width-2 pit maps.
+# landmine.py (Builder.turn branch, after choke)
+# =====================================================================================================================
+_g("land")
+
+# land.mines — v67 (False = off, the base): False or (r_end, ((core_x, core_y), tiles), ...): per seat, the top-left of
+#   that seat's core and its landing tiles in priority order (engine coordinates). Until r_end the builder numbered
+#   land.n (not the raider, not in the squad, not on an economy map) lays a mine on each listed tile (and each watched
+#   one, land.watch) that has no building of mine, again after the mine went off, while the stock after the mine keeps
+#   land.keep; the nearest of the first three such tiles goes first; a tile not done within 30 rounds rests 60.
+#   Titanium ore, wall and pit tiles are left out (Voltium ore is not). Meant only for MAPCFG (per-map tiles), never for an entry set.
+#   Marks: DL land.mines mine / seen / rest.
+#   v71: a tile may be (x, y, "b") or (x, y, "s"): a barrier or a spike there instead of a mine (the gotland seal,
+#   docs/build-v71-midmaps-2026-11-30.md); a seat the set leaves out lays nothing.
+#   v72: a seat entry may be ((core_x, core_y), tiles, {"n": k, "first": bool}): that seat's land builder and land.first
+#   (missing keys take land.n / land.first; landmine.seat_opts). Used on gotland: seat A keeps its seal (builder 0,
+#   land.first), seat B mines its corridors with builder 1 (docs/build-v72-blackout-2026-11-30.md).
+#   v76: the seat options may also carry "from": that seat's land builder starts at this round (default 0); used where
+#   the mines must wait until my first harvesters stand (docs/build-v76-hallands-samso-2026-11-30.md).
+#   왜: on andoya / sognefjord the top teams throw builder after builder onto a few tiles of my side and the landed
+#   builders spike my lines (server v43-v49 vs the top 7: 0 wins, 30-40 conveyors lost by r200; andoya seat A 110 of
+#   259 landings on (10,2)); a bot thrown onto an enemy mine sets it off (doc: Launcher), 40 damage = a builder's HP
+#   (R-MIN-06); Merch Trader beats Clankers on andoya with one mine on (10,2), laid again after each kill.
+#   출처: experiments/2026-11-30-v67-throw/README.md. 상태: switch (False; per-map overrides only).
+_p("land.mines", False, SWITCH)
+# land.watch — with land.mines: an enemy builder seen on my side within this many tiles of the pit puts its tile first
+#   in the list (0 = off). 왜: the enemy throws onto the same tiles again (above). 상태: switch (0).
+_p("land.watch", 0, SWITCH)
+# land.n — the builder number (0-3 of the opening four) that lays the landing mines. 상태: undecided.
+_p("land.n", 0, UNDECIDED)
+# land.keep — the stock a landing mine must leave (Ti). 왜: one mine (6 Ti) averts a landed builder's spikes (20 Ti each,
+#   2-3 conveyors each); the harvester price gate of choke.mines held them back while the stock was low. 상태: undecided.
+_p("land.keep", 10, UNDECIDED)
+# land.first — v71 (False = off, the base): with land.mines and an observed order (race.sched), the builder numbered
+#   land.n leaves the order at its first turn and works its list from the normal branches (the seal of gotland:
+#   docs/build-v71-midmaps-2026-11-30.md; TF seals both 3-wide corridors by r51-75 with spike + barriers + mines and is
+#   never reached). Meant only for MAPCFG. 상태: switch.
+_p("land.first", False, SWITCH)
+
+# =====================================================================================================================
+# antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
+# antilau.py (Builder.turn branch, after core healing, before choke)
+# =====================================================================================================================
+_g("antilau")
+
+# antilau.tiles — v79 (False = off, the base): False or (((core_x, core_y), (sx, sy, facing)[, {"until": r}]), ...): per
+#   seat, the top-left of that seat's core, a sentinel tile of my side and its facing ("north", ...). When a builder
+#   knows an enemy launcher on that sentinel's line (get_attackable_tiles_from) and the tile is empty, it walks beside it
+#   and builds the sentinel (again after it is gone, while the launcher is still known) while the stock keeps
+#   antilau.keep above the price. A game without such a launcher is unchanged. Meant only for MAPCFG.
+#   Seat options: "until" (last round), "more" ((sx, sy, facing), ...) further sentinels built once the team is switched
+#   (antilau.mode) from round "more_from" while the stock keeps "more_keep" over the price (tried, not used: build note 3).
+#   Marks: DL antilau.sentinel seen / build / rest.
+#   왜: senja TF seals its side of the wall gaps and throws builder after builder from one launcher by the wall
+#   ((21,14) / (21,11)); the thrown builders' sentinels tie my builders to the rush answer and their harvesters take my
+#   side's ores (V75 v the TF senja puppets: 13,760 / 17,710 and 8,860 / 20,120 Ti). A sentinel's line passes walls
+#   (R-SEN-03), 5 straight (R-TUR-02); 18 a shot v a launcher's 30 HP (doc constants). 출처: experiments/2026-11-30-v79-senja-tf/
+#   (관측: puppet throws, 계산). 상태: switch (False; per-map overrides only).
+_p("antilau.tiles", False, SWITCH)
+# antilau.keep — the stock the anti-launcher sentinel must leave (Ti). 상태: undecided.
+_p("antilau.keep", 10, UNDECIDED)
+# antilau.mode — v79 (False = off): False or (("<section>.<key>", value), ...): the settings every unit of my team
+#   switches to once the enemy launcher on my seat's antilau line is known (a builder sees it and reports it as
+#   R_ETURRET; the core then sets S_NEWNUM bit 12, antilau.AL_BIT, every builder switches when it reads it). The opening
+#   before that is the base's own. Meant only for MAPCFG. Mark: DL antilau.mode on.
+#   왜: an opponent's opening is told by that launcher (senja TF r16, seen r21); what beats it (its economy race) loses
+#   to the other opponents when played from round 0 (docs/build-v78-cells-2026-11-30.md 4). 상태: switch (False).
+_p("antilau.mode", False, SWITCH)
+
+# =====================================================================================================================
+# throw (v67, docs/build-v67-throwmaps-2026-11-30.md): the launcher raid on the width-2 pit maps. throwraid.py (botcore
+# unit dispatch: Raider, ThrowLauncher; CoreHook on the core)
+# =====================================================================================================================
+_g("throw")
+
+# throw.raid — v67 (False = off, the base): False or (first, period, cap, ((core_x, core_y), L, Q, T), ...): from round
+#   first, every period rounds, cap times, the core spawns a raider (when the stock pays a builder + throw.keep); a
+#   builder born on such a round walks to Q (orthogonal neighbour of L), builds the launcher on L when there is none,
+#   is thrown onto the next tile of T (round the list) and, landed, builds spikes beside the enemy lines it sees (else
+#   walks to the enemy core). Per seat: the top-left of that seat's core, L, Q, T (engine coordinates). Meant only for
+#   MAPCFG. Marks: DL throw.raid spawn / launcher / throw / spike.
+#   왜: on andoya / sognefjord every top team throws builders that spike the enemy lines (decoded top-vs-top: the
+#   winner built 10-20 spikes on the loser's side by r200; we threw 0-2); its local copy (thx) beat V65 16 of 16.
+#   출처: experiments/2026-11-30-v67-throw/README.md. 상태: switch (False; per-map overrides only).
+_p("throw.raid", False, SWITCH)
+# throw.keep — the stock a raider spawn, its launcher and each of its spikes must leave (Ti). 상태: undecided.
+_p("throw.keep", 40, UNDECIDED)
+
+
+# =====================================================================================================================
+# end (v74, docs/build-v74-endgame-harvesters-2026-11-30.md): the endgame harvester dump for the second tiebreak.
+# enddump.py (botcore: Dumper.pre before a builder's turn, Dumper.post after the core's)
+# =====================================================================================================================
+_g("enddump")
+
+# end.dump — v74 (False = off, the base): in the last rounds builders walk to free ore they reach by r999 and spend the
+#   stock on harvesters (any ore, connected or not); on a race map only after the seat order's last op, and the
+#   varanger order is TF's newer one whose builder 4 lives after r975 (race_sched_v74). The core spawns one dump builder
+#   when none can (oresund: r994, 6 steps). Contact maps: a builder leaves its job only from end.contact_from, just in
+#   time for its walk. Marks: "end-dump ...".
+#   왜: the r1000 tiebreak is titanium collected, then live harvesters, then stock (doc:21); spent titanium is not taken
+#   off. Varanger seat A lost to TF 24 v 25 harvesters (TF builds one at r999), oresund A and the mirrors were coin flips
+#   with the same harvesters (experiments/2026-11-30-tiebreak/README.md). 출처: 모방 (TF, varanger r999) + 자체 가설. 상태: switch.
+_p("end.dump", False, SWITCH)
+# end.contact_from — v74: with no race order on, no builder leaves its job for the dump before this round, and the core's
+#   dump spawn waits for it. 왜: defence before ~r980 stays as it was (a 500 HP core is not lost in 20 rounds). 상태: undecided.
+_p("end.contact_from", 980, UNDECIDED)
+# end.keep — v74: on contact maps a dump build before r996 and the dump spawn leave this much titanium (repairs). 상태: undecided.
+_p("end.keep", 30, UNDECIDED)
+# end.spawn — v74: the core's dump spawn (True) or builders only (False). 상태: switch.
+_p("end.spawn", True, SWITCH)
+# end.sched_blk — v77 (False = off, the base): in race mode the dump's board counts the blocking buildings of both seats'
+#   race orders (barriers, spikes, turrets, harvesters) as walls before it has seen them. 왜: on gotland with TF's order
+#   the seal's barrier stood on the planned walk (r900 plan d=38, stuck at (7,0) from r918, no harvester; collected
+#   and harvesters tied with TF, stock 973 v 985 lost; docs/build-v77-new-tf-2026-11-30.md). 상태: switch.
+_p("end.sched_blk", False, SWITCH)

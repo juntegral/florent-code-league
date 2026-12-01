@@ -10,7 +10,7 @@ S=${FLORENT_SCRATCH:-/tmp/claude-0/-home-user/eda0b06a-f435-56be-b795-87df6edf3f
 mkdir -p "$S"
 LOG=${SCOUT_LOG:-$S/scout_loop.log}
 IDX=$S/scout_idx
-MAPS=senja,oresund,fano,dovre,hallands,tjorn,heimaey
+ALLMAPS=(senja oresund fano dovre hallands tjorn heimaey sognefjord aland andoya gotland varanger lofoten samso inari)  # 2026-11-29: whole rotation; 7 per ticket, rotating
 EXP=docs/scout-expect-2026-11-26.md
 last_commit=0
 targets() {
@@ -21,8 +21,30 @@ teams = json.load(open(lad))["teams"]
 us = json.load(open("ops/config.json"))["our_team_id"]
 r = [t["rank"] for t in teams if t["team_id"] == us]
 r = r[0] if r else 20
-pick = [t for t in teams if t["team_id"] != us and not t.get("ladder_banned") and (abs(t["rank"] - r) <= 8 or t["rank"] <= 10)]
+# User 2026-11-29: study only the top 7 of the ladder.
+pick = [t for t in teams if t["team_id"] != us and not t.get("ladder_banned") and t["rank"] <= 7]
 pick.sort(key=lambda t: (abs(t["rank"] - r) > 8, t["rank"]))
+# User 2026-11-29: progress = a map we lost to an opponent before is now won. Opponents with an open loss
+# (ops/rechallenge.txt from ops/flips.py) that the active version has not met yet go first.
+import os
+act = json.load(open("ops/state.json")).get("expected_active")
+met = set()
+for l in open("ops/challenges.jsonl"):
+    try:
+        c = json.loads(l)
+    except ValueError:
+        continue
+    if c.get("our_version_at_send") == act and c.get("outcome") == "sent":
+        met.add(c.get("team_id"))
+first = []
+if os.path.exists("ops/rechallenge.txt"):
+    for l in open("ops/rechallenge.txt"):
+        if "|" in l:
+            tid, nm = l.strip().split("|", 1)
+            if tid not in met and tid != us and tid in {t["team_id"] for t in pick}:
+                first.append({"team_id": tid, "team_name": nm})
+ids = {t["team_id"] for t in first}
+pick = first + [t for t in pick if t["team_id"] not in ids]
 for t in pick:
     print("%s|%s" % (t["team_id"], t["team_name"].replace("|", "/")))
 PY
@@ -34,7 +56,9 @@ while true; do
   if [ "$n" -eq 0 ]; then echo "$(date -u +%FT%T) no targets" >> "$LOG"; sleep 600; continue; fi
   i=$(cat "$IDX" 2>/dev/null || echo 0); i=$(( i % n ))
   IFS='|' read TID NAME <<< "${T[$i]}"
+  k=$(cat "$S/scout_mapk" 2>/dev/null || echo 0); MAPS=$(for j in 0 1 2 3 4 5 6; do echo -n "${ALLMAPS[$(( (k*7+j) % 15 ))]},"; done); MAPS=${MAPS%,}
   out=$(timeout 300 python3 -I ops/challenge.py dissect --team-id "$TID" --team "$NAME" --maps $MAPS --expect $EXP 2>&1)
+  echo "$out" | grep -q "sent " && echo $(( (k + 1) % 15 )) > "$S/scout_mapk"
   echo "$(date -u +%FT%T) [$i/$n] $NAME :: $(echo "$out" | tr '\n' ' ' | cut -c1-220)" >> "$LOG"
   if echo "$out" | grep -q "sent "; then
     echo $(( i + 1 )) > "$IDX"; sleep 5

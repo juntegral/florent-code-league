@@ -1,0 +1,17 @@
+{
+ "experiment": "2026-11-27-arg12-fix",
+ "stage": "3 argument fix after the independent review (Opus), before results: docs/selection-argument-12.md section 12",
+ "env": "P replays: <scratch eda0b06a>/florent/replays; windows: <scratch f0480472>/florent/replays; our local logs: <scratch f0480472>/arg11mat/g/*/rec_baselog.err",
+ "commands": [
+  "FLORENT_SCRATCH=<P replays> python3 -I experiments/2026-11-27-arg12-fix/costfix.py > experiments/2026-11-27-arg12-fix/costfix_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/delay.py <scratch f0480472>/arg11mat/g > experiments/2026-11-27-arg12-fix/delay_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/predict.py > experiments/2026-11-27-arg12-fix/predict_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/keep.py > experiments/2026-11-27-arg12-fix/keep_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/c3base.py experiments/2026-11-27-arg12-review/games_windows.json > experiments/2026-11-27-arg12-fix/c3base_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/c3throw.py experiments/2026-11-27-arg12-review/games_windows.json windows > experiments/2026-11-27-arg12-fix/c3throw_log.txt",
+  "python3 -I experiments/2026-11-27-arg12-fix/c3throw.py experiments/2026-11-27-arg12-count/games.json P >> experiments/2026-11-27-arg12-fix/c3throw_log.txt"
+ ],
+ "failed_commands": 0,
+ "filters": "refuse_holdout with both team ids before each decode; sealed / verdict maps refused by name; match_info never opened",
+ "bot_changes": 0, "server_calls": 0, "downloads": 0
+}

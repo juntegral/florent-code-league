@@ -1,0 +1,9 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-c1p-count/ringcut.py
+| kind | spikes | K median | killed mean | killed value mean | cut rounds mean | gain mean (value + 2.5 cut) | life median (died) | died < 40 | d to enemy core block median |
+|---|---|---|---|---|---|---|---|---|---|
+| ring | 35 | 3 | 3.06 | 67.1 | 16.0 | 107.1 | 55 | 10 | 4 |
+| cut | 140 | 3.0 | 2.98 | 19.2 | 10.8 | 46.2 | 35.5 | 53 | 3.0 |
+
+cut spikes with a ring spot in truth within the raider's sight (r^2 <= 20) at b: 86 / 140
+ring spikes: 35 of 175 raid spikes (share 0.20)
+raids 46; raids with >= 1 ring spike 23; raids where a cut spike had a ring option in sight 32

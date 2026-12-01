@@ -1,0 +1,233 @@
+"""Per-map override sets (v57, docs/build-v57-2026-11-29.md): map name -> a flat params set {"<section>.<key>": value},
+laid on the entry's sets once mapid.py has identified the map (mapid.make_map_player: as_cfg(*sets, MAPCFG[name])).
+A map not listed here, or an unidentified map, plays the entry's own settings. Names are the rotation's 15 map names
+(mapid_data.FP). Each override line says why and where its evidence is (an experiment folder or a decision entry).
+
+  aland andoya dovre fano gotland hallands heimaey inari lofoten oresund samso senja sognefjord tjorn varanger"""
+
+MAPCFG = {
+    # v61 (docs/build-v61-choke-2026-11-29.md): the width-2 pit maps are a throwing war (map-plans README 5, 6: Pantheon
+    # 26-3 on andoya, the winners throw); raid.ferry (v52) throws the raider across instead of no crossing at all. Off
+    # globally (it lost the core vs RUSHT on heimaey / samso, V58), here only. The ferry now takes a side neighbour when
+    # the facing one cannot hold the launcher (lau.ferry_step; before, it never fired on andoya).
+    # v67 (docs/build-v67-throwmaps-2026-11-30.md): server v43-v49 vs the top 7 lost every game here (andoya 0-15,
+    # sognefjord 0-14): the top teams throw builder after builder onto a few tiles of my side and the landed builders
+    # spike my lines (30-40 conveyors lost by r200, 0-2 harvesters at r150). land.mines keeps a mine on each landing tile
+    # (ordered by how often the top teams landed there, decoded server games; again after it goes off; land.watch adds
+    # the tiles it sees enemy builders land on); throw.raid throws raiders of mine the same way (their copy, thx, beat
+    # V65 16 of 16 locally). Local, both seats, seeds 1-2: v the thx copies 14/16 (this map set before: 0/16), v RUSHT /
+    # CUTT / V65 24/24 (before 18/24). The andoya opening (race.sched + race.adopt, v63) is dropped: its r1 launchers
+    # died to the first landed builder on the server, and locally the mines without it won 2/8 v thx (with it 0/8).
+    "andoya": {"raid.ferry": 60, "land.watch": 3,
+               "land.mines": (1000, ((2, 5), ((9, 5), (10, 5), (10, 2), (10, 6), (9, 4), (10, 4), (8, 4), (10, 9), (9, 3),
+                                              (10, 8), (9, 6), (9, 7), (8, 7), (10, 12))),
+                              ((20, 5), ((14, 5), (13, 5), (13, 2), (13, 6), (14, 4), (13, 4), (15, 4), (13, 9), (14, 3),
+                                         (13, 8), (14, 6), (14, 7), (15, 7), (13, 12)))),
+               "throw.raid": (40, 40, 10,
+                              ((2, 5), (10, 10), (9, 10), ((14, 10), (13, 10), (14, 8), (13, 12), (14, 11), (13, 8), (14, 9),
+                                                           (15, 10))),
+                              ((20, 5), (13, 10), (14, 10), ((9, 10), (10, 10), (9, 8), (10, 12), (9, 11), (10, 8), (9, 9),
+                                                             (8, 10))))},
+    "sognefjord": {"raid.ferry": 60, "land.watch": 3, "race.sched": "sognefjord", "race.adopt": True,
+                   "land.mines": (1000, ((2, 11), ((14, 11), (14, 12), (14, 10), (16, 8), (16, 11), (16, 10), (15, 11),
+                                                   (15, 12), (15, 10), (15, 13), (15, 9), (16, 9), (16, 13), (14, 8))),
+                                  ((32, 11), ((21, 11), (21, 12), (21, 10), (19, 8), (19, 11), (19, 10), (20, 11), (20, 12),
+                                              (20, 10), (20, 13), (20, 9), (19, 9), (19, 13), (21, 8)))),
+                   "throw.raid": (40, 40, 10,
+                                  ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14),
+                                                                 (20, 15), (19, 14))),
+                                  ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14),
+                                                                  (15, 15), (16, 14))))},
+    # v61: aland's narrowest crossing is two 1-wide corridors 3-6 steps from each core (map-plans mapfeat cut 2); the
+    # enemy siege spikes that killed seat B's two pocket harvesters (r93 / r112, local V60 self-play) came through them.
+    # A mine on each corridor tile (choke.mines; builder 3, the last of the opening four: builder 1 cost seat A its
+    # opening lines). Per seat: the core's top-left, then its corridor tiles.
+    "aland": {"choke.mines": (150, ((3, 3), ((9, 4), (10, 4), (4, 9), (4, 10))),
+                              ((27, 27), ((22, 27), (21, 27), (27, 22), (27, 21)))), "choke.n": 3},
+    # v61: hallands / lofoten blackout (r100-r450 income 0): the enemy's siege and raid spikes within Chebyshev 2-5 of my
+    # core cut each line within ~20 rounds; the lambda gate then skipped every K1 cover mine (DL cover skip; no
+    # ring.cover mine at all on hallands in V60 self-play), while the stock went to counter spikes and half chains.
+    # The cover mines (6 Ti, an enemy cannot build a spike on them, R-MIN-07) leave the gate here: lam.gate keeps
+    # pulse and raid only.
+    # v63 (docs/build-v63-adopt-2026-11-29.md): + the v62 opening (race_open_data.OPENS) to round 10, then normal play
+    # adopts what it built (race.adopt). Local, both seats v V60: r50 connected Ti 8/4 (A) and 6/2 (B), r100 0/0 and 4/0;
+    # v RUSHT / CUTT no game lost that V60 won (seat A won two V60 lost). Cap 14 and the other contact maps: dropped.
+    "hallands": {"lam.gate": ("pulse", "raid"), "race.sched": "hallands", "race.sched_cap": 10, "race.adopt": True},
+    "lofoten": {"lam.gate": ("pulse", "raid")},
+    # v61 race maps (docs/build-v61-race-2026-11-29.md): no enemy reaches us; play the best team's observed order for our
+    # seat (race.sched, race_sched_data.SCHEDS from experiments/2026-11-29-v61-race/). TF: varanger 64,430, oresund
+    # 25,330, inari 75,260 delivered in both seats; ours before 25,900 / 25,080 / 71,500.
+    "varanger": {"race.sched": "varanger"},
+    "oresund": {"race.sched": "oresund"},
+    "inari": {"race.sched": "inari"},
+    # gotland is contested (106 top games, 10 core kills): Clankers' order (46,910 / 45,950, pure harvester + conveyor),
+    # the whole team back to normal play at the first enemy seen or when the order is done.
+    # v63 (docs/build-v62-race-opt-2026-11-29.md): race.sched_hold 100 - up to r100 an enemy seen ends the core's order
+    # only; the builders keep theirs (seat A met the enemy at r49: 15,960 -> 29,360 vs V60 a70af8b, seed 1).
+    "gotland": {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100},
+    # v64 (docs/build-v64-close-maps-2026-11-29.md): TF's first core-hitting sentinel stands on the same tile in every TF
+    # core-kill win of a map and seat (decoded, experiments/2026-11-29-v64-close/mkproxy.py SPOTS). choke.mines lays a mine
+    # on that tile (no enemy building on a mined tile, R-MIN-07; hidden, so TF's choice does not change) and on its
+    # orthogonal non-wall neighbours, the only tiles a builder can build it from (40 = a builder's HP, R-MIN-06). Per seat:
+    # my core's top-left, then the tiles; a seat not listed plays the base. Kept only where the local test (both seats,
+    # seeds 1-2 vs the TF proxy, RUSHT, CUTT, V60) lost no game more than V60: senja seat B (builder 3; TF's sentinel
+    # there r63) and fano seat A (builder 0; TF's r23-46, the mines by r8). Dropped: heimaey, samso, fano seat B (more
+    # losses to RUSHT / the proxy / V60), tjorn and senja seat A (the tile is behind a wall: choke skip r35, no mine).
+    "senja": {"choke.mines": (200, ((18, 21), ((22, 25), (22, 24), (21, 25), (23, 25)))), "choke.n": 3},
+    "fano": {"choke.mines": (200, ((3, 3), ((9, 4), (8, 4), (9, 3), (10, 4)))), "choke.n": 0},
+}
+
+# v68 (docs/build-v68-fano-tjorn-lofoten-2026-11-30.md, experiments/2026-11-30-v68-ftl/): our server losses here (v46-49,
+# top 7: fano 0-12, tjorn 2-14, lofoten 2-11) are Clankers Ti races (20 of 37; our Ti collected by r200: fano 0-280,
+# tjorn 0-40, lofoten 160-1510, Clankers 10.9k-26.4k by r1000) and TF seat-A sentinel kills of seat B (12). Clankers' siege
+# spikes stand beside our first harvester / its belt by r11-45 (fano (8,10) (10,9), tjorn (9,16) (11,16), lofoten (24,21)).
+# fano / lofoten: titanium ores before Voltium (volt.first off; the first harvester was a Voltium one on fano (9,8)).
+#   Local, both seats, seeds 1-2: fano vs V65 4/4 (base 2/4), RUSHT 4/4 (2/4), CUTT 2/4 (1/4), TFX 0/4 (1/4); lofoten the
+#   same wins as the base on every opponent, mean Ti vs V65 6,625 (3,800), vs TFX 8,512 (1,715).
+# tjorn: a mine on the first harvester's 8-tile ring (chain.ring "mine"; an enemy cannot build a spike on a mined tile,
+#   R-MIN-07) and the cover mines out of the lambda gate (as hallands / lofoten). Local: vs V65 4/4 (2/4), CUTT 4/4 (3/4),
+#   RUSHT 2/4 (2/4), TFX 2/4 (3/4; seat B, the server's TF seat, won as before).
+MAPCFG["fano"] = dict(MAPCFG["fano"], **{"volt.first": False})
+MAPCFG["lofoten"] = dict(MAPCFG["lofoten"], **{"volt.first": False})
+MAPCFG["tjorn"] = {"chain.ring": "mine", "lam.gate": ("pulse", "raid")}
+
+# v63 adopt, five maps run by the main session (scratchpad v63five, 8 games per map vs base V60 / RUSHT / CUTT, both seats):
+# aland new 6/8, mean Ti 5,414 vs base mirror 3,552; andoya new 6/8, 18,479 vs 17,465. Kept: opening to r14 + race.adopt.
+# Dropped: sognefjord (5/8, Ti equal), lofoten (4/8, Ti lower), samso (2/8, Ti lower). (docs/decisions.md 2026-11-29 20:5x)
+# v67: andoya's opening dropped (above).
+for _m in ("aland",):
+    MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"race.sched": _m, "race.sched_cap": 14, "race.adopt": True})
+
+# v70 (docs/build-v70-tf-seatb-2026-11-30.md, experiments/2026-11-30-v70-tfb/): TF beat seat B here 12 of 12 (server
+# v40-v49), the same game every time: its builders walk fixed routes into my side and build sentinels whose line reaches
+# my core (fano (8,9) r9, (11,6) r20, (15,7) r47, ...; lofoten spikes on my ores (22,21) r43, (21,22) r46, sentinels
+# r188-224; tjorn a thrown sentinel (14,10) r9 and walkers down the east edge x=21 from r55); my titanium collected by
+# the kill round was 0 (fano r118, tjorn r434) / 350 (lofoten r232). TFP, a puppet that plays TF's decoded seat-A game
+# back (v the server's version of us it repeats the server game: fano core r118, TF Ti 250), beat my v68 MAPCFG on all
+# three maps. Seat B only (the lists name my seat-B core; seat A keeps its play).
+# fano: a mine on each tile TF's builders stepped on just before building, (8,8) r7 and (11,4) r18 (its sentinel
+#   walker), then its later stand tiles (land.mines by the first builder; a mine kills a builder, 40 = its HP, R-MIN-06;
+#   hidden, so TF's walk does not change). TFP: both walkers die r7 / r18, no TF sentinel; I win r114 (v68: lost r563).
+MAPCFG["fano"] = dict(MAPCFG["fano"], **{
+    "land.mines": (400, ((11, 11), ((8, 8), (11, 4), (12, 5), (13, 10), (14, 8), (8, 12), (11, 14), (14, 14)))),
+    "land.n": 0})
+# tjorn: the hand order race_sched_v70 (the line (17,15)..(13,15) and the harvesters (12,15) Voltium / (13,16) titanium
+#   by r12; the core back to normal play at the first enemy seen, the builder's order kept to r40), mines on the south
+#   edge in front of that line ((14,17), (12,17): without them a walking raider's spike (14,16) cut it, local v RUSHT /
+#   CUTT / TFX seat B 0/6) and on TF's east-edge route (x=21). TFP: I win 4/4 (v68: lost; Ti r434 1,870 vs 0-300).
+MAPCFG["tjorn"] = dict(MAPCFG["tjorn"], **{
+    "land.mines": (500, ((17, 13), ((14, 17), (12, 17), (21, 5), (21, 3), (21, 7), (20, 8), (19, 8), (21, 10),
+                                    (21, 12), (19, 17)))),
+    "land.n": 1, "race.sched": "tjorn", "race.sched_cap": 40, "race.sched_hold": 40, "race.adopt": True})
+# lofoten: mines on the five ways into my corner (x=22 / x=25 down the east, y=22 / y=25 along the south, the centre
+#   channel (19,20)) and two tiles further out on TF's walks ((22,17), (17,22)). TFP: 5 TF builders killed, no TF
+#   sentinel by r232, my titanium collected at r232 2,080 (v68: 650-760).
+MAPCFG["lofoten"] = dict(MAPCFG["lofoten"], **{
+    "land.mines": (600, ((25, 25), ((22, 19), (19, 22), (25, 19), (19, 25), (19, 20), (22, 17), (17, 22)))),
+    "land.n": 2})
+# v71 (docs/build-v71-midmaps-2026-11-30.md, experiments/2026-11-30-v71-midmaps/): gotland server v46-49 vs the top 7
+# 0-15 (Ti losses: TF 9 without contact, Clankers / Fable / O(1) 6 by siege spikes at d2-8 of my core from r45-75; our
+# harvesters 17 -> 0-6 by r400, collected Ti flat from r200 at 2.6-6.7k). TF never gets reached: by r9-75 it seals the
+# two 3-wide corridors of its triangle (17 Ti ores inside) with a spike between two barriers and a row of mines on each
+# side (decoded, tfmines.py). Seat A (core (2,2)) copies that seal: land.mines with kinds; land.first: race builder 0
+# (a raider walk in Clankers' order) leaves the order at birth for the list and is never named the raider. Local,
+# seeds 1-2, seat A: v CLXT 4/4 (base 0/4; Ti 42.4k vs 21.4-22.5k), v V65 / RUSHT / CUTT / TF proxy 4/4 each as before,
+# Ti +6-16k. Seat B keeps the base: its seal (builder 0 has 34 scheduled builds there) cost 7-20k Ti and lost to CUTT.
+MAPCFG["gotland"] = dict(MAPCFG["gotland"], **{
+    "land.mines": (1000, ((2, 2), ((12, 0), (2, 14), (1, 14), (12, 1), (0, 14), (12, 2), (1, 13, 's'), (11, 1, 's'),
+                                   (2, 13, 'b'), (11, 0, 'b'), (0, 13, 'b'), (0, 12), (2, 12), (1, 12), (11, 2, 'b'),
+                                   (10, 1), (10, 0), (10, 2)))),
+    "land.first": True, "land.n": 0, "land.keep": 0})
+
+
+# v72 (docs/build-v72-blackout-2026-11-30.md, experiments/2026-11-30-v72-blackout/): the senja blackout. Clankers /
+# Coreflood builders walk to my core and spike my first harvesters / lines from r21-75 (server v46+: senja seat B lost 6
+# of 8; our harvesters r400 0-2). Every walk between senja's cores crosses the wall band y12-13 at x 0, 22, 23 or 25
+# (cuts.py), and the server entries of their builders are there (blk.py: seat B (22,13) 13 + (25,13) 11 + (23,13) 4 of
+# 29). land.mines keeps a mine on each of those tiles, two rows (laid again after it goes off): Clankers / Coreflood step
+# on our mines (69 went off under them on the server, minefate.py), 40 damage = a builder's HP. Seat A: builder 1; seat B:
+# builder 3 (its own option, landmine.seat_opts; builder 1 / 2 there lost to RUSHT / CUTT / V65 games the base won).
+# Local, seeds 1-2: v the Clankers proxy CLXB (CLXT that answers turrets with spikes and steps on mines) with the
+# squad-off device (without it our squad kills the proxy's core by r91-163, unlike the server): seat B 2/2, 17.5-20.7k
+# (base 0/2, 2.96k, harvesters r400 1), seat A 2/2, 23.2k (base 1/2); with the squad v V65 / CLXT / CLXB / RUSHT / CUTT /
+# TF proxy 24/24 (base 19/24, the V65 mirror counted 2/4). Tried and left out (TF proxy / RUSHT / CUTT losses the
+# base did not have): samso both gaps (seat B builder 3: TF proxy -2), gotland seat B corridors (TF proxy -2, CUTT -1).
+MAPCFG["senja"] = dict(MAPCFG["senja"], **{
+    "land.mines": (1000, ((18, 3), ((22, 12), (23, 12), (25, 12), (22, 13), (23, 13), (25, 13), (0, 12), (0, 13))),
+                         ((18, 21), ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12)),
+                          {"n": 3})),
+    "land.n": 1})
+
+# v76 (docs/build-v76-hallands-samso-2026-11-30.md, experiments/2026-11-30-v76-hallands-samso/): the hallands / samso
+# blackout. Server v46+ vs the top 7 (dec76.py, dec_server.txt): Clankers / Coreflood / Merch / TF builders stand beside
+# my first harvesters and spike their rings by r30-45 (samso B: Coreflood (17,17) r36 kills (17,16) r45, Clankers stand
+# (18,13) -> (18,14) r36-44; samso A: Coreflood stand (8,11) -> spike on my Voltium ore (9,11) r30, Clankers (9,4) /
+# (10,4) / (11,4) r67-88; hallands A: Clankers (9,3) r64, Merch (6,13) r36). land.mines keeps a mine on those stand /
+# spike tiles (laid again after it goes off; Clankers step on mines, v72 minefate.py), none on a tile my own lines use in
+# >= 5 of ~17 base games (lines76.py: a mine there sent my chain plan round it; every hr1 / hr3 game lost to V75 / RUSHT /
+# CUTT), plus on samso seat A TF's core-hitting sentinel tile (8,1) and its neighbours (mkproxy SPOTS).
+# samso: seat A builder 3, seat B builder 2 (builder 2 in seat A lost the V75 mirror twice; builder 3 in seat B lost
+#   RUSHT twice). Local, seeds 1-4: v CLXB 6/8 (V75 4/8), CLXB + squad-off device 4/4 20.7-23.1k (V75 1/4, 0.9-15.7k),
+#   RUSHT 6/8 (2/8), CUTT 8/8 (8/8), TF proxy 8/8 (4/8: seat A 0/4 -> 4/4), the V75 mirror 8/8 (V75: seat A only, 4/8);
+#   puppets clankers_samso_A 2/2, clankers_samso_B 2/2 (1/2), tf_samso_A 2/2.
+# hallands seat A only: builder 2 from r42 (landmine "from": after my first harvesters; from r12 it cost the (13,5) line
+#   and lost CUTT / V75 games). Local, seeds 1-6, seat A: v CLXB / CUTT / RUSHT / V75 24/24 as V75; squad-off v CLXB
+#   15.4-17.5k (11.6-12.2k); puppet clankers_hallands_A 2/2 (V75 0/2, 320-900 Ti), merch_hallands_A 1/2 (1/2). Seat B
+#   left out: every seat-B list that beat the puppets (clankers / tf_hallands_B 0/2 -> 2/2) lost one more RUSHT game
+#   (best: builder 1 from r46, RUSHT 3/6 vs 4/6).
+# hallands seat B (main session 2026-11-30: real-team puppets outweigh the synthetic RUSHT): builder 1 from r46 (htB146),
+#   build note table: CLXB B 2/2 (0/2), CUTT 6/6, puppets clankers / merch / tf_hallands_B 6/6 (V75 2/6), RUSHT B 3/6 (4/6).
+MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{
+    "land.mines": (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)),
+                          {"n": 3}),
+                         ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)),
+                          {"n": 2}))})
+MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
+    "land.mines": (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42}),
+                         ((28, 28), ((20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {"n": 1, "from": 46}))})
+
+# v77 (docs/build-v77-new-tf-2026-11-30.md, experiments/2026-11-30-v77-newtf/): the new TF (server from 2026-11-29
+# 22:58 UTC). inari / oresund: race_sched_data takes the new TF orders, and race.die_now (a builder whose order ended
+# goes in that turn, as TF does: oresund stock 225 -> 231 = TF). The server losses by collected +10 (inari) / stock +5
+# (oresund) become ties on all three tiebreaks (a coin flip; nothing beyond found, opt2.py). heimaey seat A: TF
+# builders 2 / 4 walk (10,3)-(10,4)-(9,4)-(8,4) r26-31 to the r47 sentinel (8,6) that killed our core at r152 in every
+# server game; mines there (builder 1) kill both (r26, r30): puppet tf_heimaey_A 2/2 (r135 core kill; V75 0/2),
+# clankers / o1 heimaey A puppets 4/4 (4/4), V75 mirror 2/2 (0/2), RUSHT / CUTT 4/4 (4/4). gotland: TF's new order
+# (44,810 collected, 17 harvesters, pulse) in both seats (seat A its point mirror), its idle builders gone after their
+# last op, the late pulse budgeted: 45,550 v the new TF puppets 4/4 (V75 40.7-41.0k, 0/4), the old gotland puppets 12/12
+# (9/12), V75 mirror / RUSHT / CUTT both seats 12/12 (10/12). It replaces the v71 seal of seat A (TF's order has its own).
+MAPCFG["oresund"] = dict(MAPCFG["oresund"], **{"race.die_now": True})
+MAPCFG["inari"] = dict(MAPCFG["inari"], **{"race.die_now": True})
+MAPCFG["heimaey"] = dict(MAPCFG.get("heimaey", {}), **{
+    "land.mines": (1000, ((3, 5), ((10, 4), (9, 4), (10, 3), (8, 4), (8, 6), (8, 7)), {"n": 1}))})
+MAPCFG["gotland"] = {"race.sched": "gotland", "race.sched_fallback": "end", "race.sched_hold": 100, "race.die_now": True,
+                     "end.sched_blk": True}
+
+# v78 (docs/build-v78-cells-2026-11-30.md, experiments/2026-11-30-v78-cells/): seat-only openings, no MAPCFG key changes.
+# The orders and their own race settings live in race_sched_v78.SCHEDS_V78 (seat["race"], race_sched.rp) and play under
+# each map's existing race.sched "aland" / "hallands" + race.adopt; the other seat keeps its v62 opening.
+# aland seat A (core (3,3)): Clankers' seat-B order (server 7184a3a4_g1, 17,810 Ti), point mirror, to r14, then adopt.
+#   Local, seeds 1-2: puppets clankers_aland_A old + new 4/4 (V75 0/4: 2,680 v 13,960 Ti), merch_aland_A 2/2 (2/2);
+#   seat A v RUSHT 2/2 (2/2), CUTT 2/2 (2/2), V75 mirror 1/2 (0/2).
+# hallands seat B (core (28,28)): the new TF's seat-A order (server f6a1591d_g4), point mirror, to r14 (cap 14 for that
+#   seat). Local, seeds 1-2: puppet tf_hallands_B (new TF) 2/2, TF core killed r292 (V75 0/2, our core lost r506);
+#   clankers / merch / old tf hallands_B 6/6 (6/6); seat B v RUSHT 1/2 (1/2), CUTT 2/2 (2/2), V75 mirror 2/2 (0/2).
+
+# v79 (docs/build-v79-senja-tf-2026-11-30.md, experiments/2026-11-30-v79-senja-tf/): senja v TF. TF seals its side of the
+# y12-13 gaps by r12-17 and throws builders from one launcher by the wall ((21,14) as seat B, (21,11) as seat A) onto my
+# side; the thrown builders' sentinels tie my builders to the rush answer and their harvesters take my side's ores.
+# antilau.tiles: once a builder knows an enemy launcher on the line of (21,9) facing south (seat A) / (21,16) facing north
+# (seat B), it builds a sentinel there (seen r21, built r21-22; the launcher dies r24-25 in the puppet games).
+# antilau.mode: the same sighting switches the team (S_NEWNUM bit 12): no econ.tier reserve, no more landing mines (TF's
+# gaps are sealed), the rush answer by spikes only (no counter-sentinel), the squad never departs (no way through).
+# A game with no enemy launcher on that line plays as V75 (the opening up to the sighting is V75's own).
+# Local, seeds 1-2: old TF puppets (experiments/2026-11-30-gauntlet) tf_senja_B 2/2 (20,410 v 20,110; V75 0/2),
+# tf_senja_A 0/2 (17,150 v 17,780; V75 13,760 v 17,710); new TF puppets (experiments/2026-11-30-v78-cells) A 2/2
+# (17,6xx v 17,580; V75 0/2), B 2/2 (V75 0/2); clankers_senja_B as V75; senja v V75 / RUSHT / CUTT 12 games equal to V75's.
+MAPCFG["senja"] = dict(MAPCFG["senja"], **{
+    "antilau.tiles": (((18, 3), (21, 9, "south")), ((18, 21), (21, 16, "north"))),
+    "antilau.mode": (("lam.tier", False), ("land.mines", False), ("defense.rush_ammo", 10 ** 6),
+                     ("strike.depart_volt", 10 ** 6))})
+
+# v82 variant G70n (experiments/2026-12-01-v82-sognefjord/mk82.py)
+MAPCFG["sognefjord"].update({'land.mines': False})

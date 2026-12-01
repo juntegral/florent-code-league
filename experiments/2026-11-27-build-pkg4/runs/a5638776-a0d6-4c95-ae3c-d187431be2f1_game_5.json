@@ -1,0 +1,197 @@
+{
+ "gid": "a5638776-a0d6-4c95-ae3c-d187431be2f1_game_5",
+ "team": "Torsko",
+ "map": "hallands",
+ "seat": "A",
+ "seed": 730232402,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 654
+   },
+   {
+    "winner": "B",
+    "win_condition": "core_destroyed",
+    "turns": 654
+   }
+  ],
+  "rounds": [
+   654,
+   654
+  ],
+  "cpu": {
+   "turns": 6065,
+   "p50": 71,
+   "p99": 687,
+   "max": 1418,
+   "tle": 0,
+   "core_p99": 395,
+   "core_max": 507
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 654
+  },
+  "k1b26log": {
+   "r_div": 48,
+   "first": {
+    "cover skip": 48,
+    "cover alert": 48,
+    "cover heard": 49,
+    "cover mine": 54,
+    "cover after": 54,
+    "cover end": 55,
+    "cover clear": 88
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 178
+  },
+  "nok1log": {
+   "r_div": 188,
+   "first": {
+    "relink skip": 111,
+    "relink end": 164,
+    "relink alert": 188,
+    "relink heard": 189,
+    "relink build": 192
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 543
+  },
+  "pkg4log": {
+   "r_div": 48,
+   "first": {
+    "cover skip": 48,
+    "cover alert": 48,
+    "cover heard": 49,
+    "cover mine": 54,
+    "cover after": 54,
+    "cover end": 55,
+    "cover clear": 88
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 178
+  },
+  "pkg3log": {
+   "r_div": 3,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 279,
+   "vs_old_tree": null
+  },
+  "pkg4on3log": {
+   "r_div": 3,
+   "first": {
+    "cover skip": 52,
+    "cover alert": 52,
+    "cover heard": 53,
+    "cover mine": 57,
+    "cover after": 57,
+    "cover end": 58,
+    "cover yield": 76
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "k_errors": 0,
+   "rounds": 291,
+   "r_div_vs_pkg3": 52
+  }
+ },
+ "counted": {
+  "run": "react_pkg4log_47",
+  "react_from": 47,
+  "first": {
+   "cover skip": 48,
+   "cover alert": 48,
+   "cover heard": 49,
+   "cover mine": 54,
+   "cover after": 54,
+   "cover end": 55,
+   "cover clear": 88
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   178,
+   178
+  ],
+  "cpu": {
+   "turns": 1009,
+   "p50": 133,
+   "p99": 640,
+   "max": 1204,
+   "tle": 0,
+   "core_p99": 473,
+   "core_max": 535
+  },
+  "v3err_plain": 0
+ },
+ "giyeok": {
+  "react_from": 47,
+  "arm": "react_k1b26log_47",
+  "base": "react_baselog_47",
+  "arm_first": {
+   "cover skip": 48,
+   "cover alert": 48,
+   "cover heard": 49,
+   "cover mine": 54,
+   "cover after": 54,
+   "cover end": 55,
+   "cover clear": 88
+  },
+  "arm_v3err": 0,
+  "base_v3err": 0,
+  "arm_errors": [
+   0,
+   0
+  ]
+ },
+ "on3": {
+  "run": "react_pkg4on3log_2",
+  "react_from": 2,
+  "first": {
+   "cover skip": 52,
+   "cover alert": 52,
+   "cover heard": 53,
+   "cover mine": 57,
+   "cover after": 57,
+   "cover end": 58,
+   "cover yield": 76,
+   "relink skip": 111
+  },
+  "v3err": 0,
+  "report_errors": 0,
+  "k_errors": 0,
+  "cpu": {
+   "turns": 4861,
+   "p50": 17,
+   "p99": 530,
+   "max": 1141,
+   "tle": 0,
+   "core_p99": 548,
+   "core_max": 754
+  }
+ }
+}

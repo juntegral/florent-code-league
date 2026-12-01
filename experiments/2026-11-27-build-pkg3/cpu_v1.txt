@@ -1,0 +1,6 @@
+$ python3 -I experiments/2026-11-27-build-pkg3/cpugrid.py
+off      games 48 bad 0 unit-turns 163877: p50 117 p99 520 p99.9 947 max 2840 us; per-game p99 median 586 max 829; per-game max median 1078; timed-out turns 0
+pkg3     games 48 bad 0 unit-turns 201283: p50 22 p99 501 p99.9 929 max 2844 us; per-game p99 median 576 max 899; per-game max median 1123; timed-out turns 0
+pkg3log  games 48 bad 0 unit-turns 201283: p50 26 p99 525 p99.9 956 max 4582 us; per-game p99 median 598 max 964; per-game max median 1063; timed-out turns 0
+per-game p99 pkg3 - off: median -10, min -250, max 351 us (48 games)
+pkg3log grid: caught errors (V3 report `errors`, both seats) 0, stderr tracebacks 0

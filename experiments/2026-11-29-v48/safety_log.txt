@@ -1,0 +1,108 @@
+# v48 safety set (upload copy v48 = V48), seed 1, --tle 10
+$ S=$S BOT=v48 G=g bash experiments/2026-11-29-v48/all.sh; python3 -I experiments/2026-11-29-v48/summ.py $S g v48
+cutt-v48-fano        W162  core_destroyed      ti= 1050/100   tle=0 slow5=0 maxus=808 err=0 ev_err=0
+cutt-v48-hallands    W831  core_destroyed      ti= 6970/1330  tle=0 slow5=0 maxus=2422 err=0 ev_err=0
+cutt-v48-heimaey     W340  core_destroyed      ti= 3570/50    tle=0 slow5=0 maxus=1201 err=0 ev_err=0
+rusht-v48-fano       W154  core_destroyed      ti= 1070/190   tle=0 slow5=0 maxus=834 err=0 ev_err=0
+rusht-v48-hallands   W528  core_destroyed      ti= 4180/300   tle=0 slow5=0 maxus=1863 err=0 ev_err=0
+rusht-v48-heimaey    W453  core_destroyed      ti= 3010/50    tle=0 slow5=0 maxus=1006 err=0 ev_err=0
+v44-v48-dovre        W1000 titanium_collected  ti= 5700/3970  tle=0 slow5=0 maxus=3333 err=0 ev_err=0
+v44-v48-fano         W168  core_destroyed      ti= 1190/200   tle=0 slow5=0 maxus=861 err=0 ev_err=0
+v44-v48-hallands     W1000 titanium_collected  ti=13380/2210  tle=0 slow5=0 maxus=1817 err=0 ev_err=0
+v44-v48-heimaey      W411  core_destroyed      ti= 2090/1140  tle=0 slow5=0 maxus=982 err=0 ev_err=0
+v44-v48-senja        W1000 titanium_collected  ti=11360/5820  tle=0 slow5=0 maxus=1535 err=0 ev_err=0
+v44-v48-tjorn        W447  core_destroyed      ti= 2420/150   tle=0 slow5=0 maxus=1226 err=0 ev_err=0
+v48-cutt-fano        W155  core_destroyed      ti= 1030/220   tle=0 slow5=0 maxus=914 err=0 ev_err=0
+v48-cutt-hallands    L415  core_destroyed      ti=  900/3810  tle=0 slow5=0 maxus=1478 err=0 ev_err=0
+v48-cutt-heimaey     W238  core_destroyed      ti= 2090/50    tle=0 slow5=0 maxus=959 err=0 ev_err=0
+v48-rusht-fano       W218  core_destroyed      ti= 1760/180   tle=0 slow5=0 maxus=892 err=0 ev_err=0
+v48-rusht-hallands   W1000 titanium_collected  ti= 3770/240   tle=0 slow5=0 maxus=1295 err=0 ev_err=0
+v48-rusht-heimaey    L1000 titanium_collected  ti= 1880/2690  tle=0 slow5=0 maxus=1040 err=0 ev_err=0
+v48-v44-dovre        W1000 titanium_collected  ti= 5670/3940  tle=0 slow5=0 maxus=1820 err=0 ev_err=0
+v48-v44-fano         W157  core_destroyed      ti= 1320/240   tle=0 slow5=0 maxus=1547 err=0 ev_err=0
+v48-v44-hallands     L474  core_destroyed      ti=   80/2290  tle=0 slow5=0 maxus=1102 err=0 ev_err=0
+v48-v44-heimaey      L658  core_destroyed      ti= 1200/3160  tle=0 slow5=0 maxus=994 err=0 ev_err=0
+v48-v44-senja        L176  core_destroyed      ti= 1370/1340  tle=0 slow5=0 maxus=1088 err=0 ev_err=0
+v48-v44-tjorn        W1000 titanium_collected  ti= 4830/2400  tle=0 slow5=0 maxus=898 err=0 ev_err=0
+error/timeout count: 0
+
+$ python3 -I experiments/2026-11-29-v46/measure.py $S/g
+cutt   vs v48    fano      A c50=0 c100=0 c200=0 c300=0 drops=3 rec=1 bo=100 won=False rounds=161
+v48    vs cutt   fano      B c50=3 c100=3 c200=0 c300=0 drops=1 rec=1 bo=0 won=True rounds=161
+cutt   vs v48    hallands  A c50=2 c100=1 c200=4 c300=0 drops=5 rec=1 bo=120 won=False rounds=830
+v48    vs cutt   hallands  B c50=2 c100=1 c200=0 c300=2 drops=4 rec=4 bo=30 won=True rounds=830
+cutt   vs v48    heimaey   A c50=0 c100=0 c200=0 c300=0 drops=1 rec=0 bo=290 won=False rounds=339
+v48    vs cutt   heimaey   B c50=0 c100=2 c200=8 c300=9 drops=1 rec=1 bo=30 won=True rounds=339
+rusht  vs v48    fano      A c50=1 c100=0 c200=0 c300=0 drops=2 rec=0 bo=90 won=False rounds=153
+v48    vs rusht  fano      B c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=153
+rusht  vs v48    hallands  A c50=2 c100=0 c200=1 c300=0 drops=3 rec=1 bo=150 won=False rounds=527
+v48    vs rusht  hallands  B c50=2 c100=0 c200=2 c300=4 drops=2 rec=2 bo=100 won=True rounds=527
+rusht  vs v48    heimaey   A c50=0 c100=0 c200=0 c300=0 drops=1 rec=0 bo=360 won=False rounds=452
+v48    vs rusht  heimaey   B c50=1 c100=1 c200=1 c300=4 drops=0 rec=0 bo=0 won=True rounds=452
+v44    vs v48    dovre     A c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v48    vs v44    dovre     B c50=2 c100=2 c200=4 c300=1 drops=2 rec=0 bo=0 won=True rounds=999
+v44    vs v48    fano      A c50=1 c100=0 c200=0 c300=0 drops=3 rec=0 bo=110 won=False rounds=167
+v48    vs v44    fano      B c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=167
+v44    vs v48    hallands  A c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=340 won=False rounds=999
+v48    vs v44    hallands  B c50=2 c100=0 c200=2 c300=5 drops=2 rec=2 bo=100 won=True rounds=999
+v44    vs v48    heimaey   A c50=0 c100=0 c200=2 c300=1 drops=4 rec=3 bo=60 won=False rounds=410
+v48    vs v44    heimaey   B c50=0 c100=0 c200=5 c300=3 drops=2 rec=1 bo=100 won=True rounds=410
+v44    vs v48    senja     A c50=4 c100=2 c200=2 c300=2 drops=2 rec=1 bo=0 won=False rounds=999
+v48    vs v44    senja     B c50=4 c100=2 c200=2 c300=2 drops=1 rec=1 bo=0 won=True rounds=999
+v44    vs v48    tjorn     A c50=0 c100=1 c200=0 c300=0 drops=1 rec=0 bo=290 won=False rounds=446
+v48    vs v44    tjorn     B c50=1 c100=1 c200=1 c300=3 drops=2 rec=2 bo=80 won=True rounds=446
+v48    vs cutt   fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=154
+cutt   vs v48    fano      B c50=0 c100=0 c200=0 c300=0 drops=3 rec=1 bo=70 won=False rounds=154
+v48    vs cutt   hallands  A c50=2 c100=3 c200=1 c300=0 drops=4 rec=0 bo=200 won=False rounds=414
+cutt   vs v48    hallands  B c50=3 c100=4 c200=5 c300=4 drops=3 rec=1 bo=0 won=True rounds=414
+v48    vs cutt   heimaey   A c50=1 c100=3 c200=8 c300=0 drops=0 rec=0 bo=0 won=True rounds=237
+cutt   vs v48    heimaey   B c50=1 c100=0 c200=0 c300=0 drops=2 rec=1 bo=180 won=False rounds=237
+v48    vs rusht  fano      A c50=3 c100=3 c200=4 c300=0 drops=0 rec=0 bo=0 won=True rounds=217
+rusht  vs v48    fano      B c50=1 c100=0 c200=0 c300=0 drops=3 rec=0 bo=160 won=False rounds=217
+v48    vs rusht  hallands  A c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=340 won=True rounds=999
+rusht  vs v48    hallands  B c50=1 c100=0 c200=0 c300=0 drops=1 rec=0 bo=350 won=False rounds=999
+v48    vs rusht  heimaey   A c50=1 c100=1 c200=1 c300=0 drops=2 rec=1 bo=190 won=False rounds=999
+rusht  vs v48    heimaey   B c50=1 c100=0 c200=2 c300=1 drops=2 rec=1 bo=90 won=True rounds=999
+v48    vs v44    dovre     A c50=2 c100=4 c200=2 c300=2 drops=2 rec=0 bo=0 won=True rounds=999
+v44    vs v48    dovre     B c50=2 c100=2 c200=1 c300=1 drops=1 rec=0 bo=0 won=False rounds=999
+v48    vs v44    fano      A c50=3 c100=3 c200=0 c300=0 drops=0 rec=0 bo=0 won=True rounds=156
+v44    vs v48    fano      B c50=2 c100=0 c200=0 c300=0 drops=3 rec=0 bo=80 won=False rounds=156
+v48    vs v44    hallands  A c50=2 c100=0 c200=0 c300=0 drops=2 rec=0 bo=340 won=False rounds=473
+v44    vs v48    hallands  B c50=1 c100=0 c200=1 c300=2 drops=1 rec=1 bo=130 won=True rounds=473
+v48    vs v44    heimaey   A c50=1 c100=1 c200=3 c300=0 drops=4 rec=2 bo=150 won=False rounds=657
+v44    vs v48    heimaey   B c50=2 c100=0 c200=2 c300=2 drops=2 rec=1 bo=10 won=True rounds=657
+v48    vs v44    senja     A c50=4 c100=4 c200=0 c300=0 drops=1 rec=0 bo=0 won=False rounds=175
+v44    vs v48    senja     B c50=4 c100=4 c200=0 c300=0 drops=1 rec=0 bo=0 won=True rounds=175
+v48    vs v44    tjorn     A c50=0 c100=0 c200=1 c300=2 drops=0 rec=0 bo=60 won=True rounds=999
+v44    vs v48    tjorn     B c50=2 c100=1 c200=1 c300=1 drops=2 rec=1 bo=10 won=False rounds=999
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+cutt/v48         6   0.83   1.50   0.67      29%    83%     1
+rusht/v48        6   0.00   0.50   0.17      17%   100%     1
+v44/v48         12   1.00   0.83   0.83      30%    50%     3
+v48/cutt         6   2.50   2.83   1.83      60%    17%     5
+v48/rusht        6   1.33   1.33   1.33      50%    50%     5
+v48/v44         12   1.67   1.67   1.50      44%    50%     9
+
+# v44 reference vs cutt / rusht (same maps, seats, seed): python3 -I experiments/2026-11-29-v48/summ.py $S gb v44; measure.py $S/gb
+cutt-v44-fano        L185  core_destroyed      ti=  190/1140  tle=0 slow5=0 maxus=684 err=0 ev_err=0
+cutt-v44-hallands    W280  core_destroyed      ti= 2290/720   tle=0 slow5=0 maxus=1070 err=0 ev_err=0
+cutt-v44-heimaey     W176  core_destroyed      ti= 1210/570   tle=0 slow5=0 maxus=722 err=0 ev_err=0
+rusht-v44-fano       W316  core_destroyed      ti= 2160/740   tle=0 slow5=0 maxus=1418 err=0 ev_err=0
+rusht-v44-hallands   W655  core_destroyed      ti= 2880/340   tle=0 slow5=0 maxus=1760 err=0 ev_err=0
+rusht-v44-heimaey    L551  core_destroyed      ti=  260/8610  tle=0 slow5=0 maxus=845 err=0 ev_err=0
+v44-cutt-fano        W479  core_destroyed      ti= 3080/820   tle=0 slow5=0 maxus=1752 err=0 ev_err=0
+v44-cutt-hallands    L344  core_destroyed      ti=  190/2800  tle=0 slow5=0 maxus=1197 err=0 ev_err=0
+v44-cutt-heimaey     W362  core_destroyed      ti= 2090/230   tle=0 slow5=0 maxus=1149 err=0 ev_err=0
+v44-rusht-fano       W463  core_destroyed      ti= 3280/870   tle=0 slow5=0 maxus=1867 err=0 ev_err=0
+v44-rusht-hallands   W1000 titanium_collected  ti= 1670/260   tle=0 slow5=0 maxus=1690 err=0 ev_err=0
+v44-rusht-heimaey    W756  core_destroyed      ti= 4320/50    tle=0 slow5=0 maxus=1007 err=0 ev_err=0
+error/timeout count: 0
+rusht  vs v44    heimaey   B c50=0 c100=0 c200=0 c300=0 drops=1 rec=0 bo=360 won=False rounds=755
+
+bot/opp          n   c100   c200   c300   recov%  bo50%  wins
+cutt/v44         6   1.33   1.17   1.00      46%    50%     2
+rusht/v44        6   1.00   1.33   1.83      33%    83%     1
+v44/cutt         6   1.50   2.17   1.00      29%    33%     4
+v44/rusht        6   1.33   1.50   1.33      64%    50%     5
+EXIT 0

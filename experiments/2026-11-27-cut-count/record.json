@@ -1,0 +1,24 @@
+{
+ "date": "2026-11-27",
+ "kind": "count (stage 2), no verdict",
+ "commands": [
+  "FLORENT_SCRATCH=... python3 -I experiments/2026-11-27-cut-count/run_ours.py",
+  "python3 -I experiments/2026-11-27-cut-count/tables.py > tables.md",
+  "python3 -I experiments/2026-11-27-cut-count/mirror.py > mirror.md",
+  "python3 -I experiments/2026-11-27-cut-count/extra.py > extra.md"
+ ],
+ "sample": {
+  "games": 70,
+  "non_oresund_games": 60,
+  "top_vs_top_replays_on_disk": 0
+ },
+ "headline": {
+  "ti_connected_le150": 182,
+  "first_cuts_le150": 101,
+  "first_cuts_by_spike_le150": 89,
+  "first_cuts_all": 151,
+  "never_connected": 93,
+  "never_no_chain_started": 73,
+  "spike_to_cut_rounds": 5
+ }
+}

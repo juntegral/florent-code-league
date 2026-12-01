@@ -1,0 +1,2391 @@
+[
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "src": "window",
+  "thrown": [
+   [
+    27,
+    29626538
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 27
+  },
+  "react_from": 26,
+  "arm_react": "react_c3log_26.replay26",
+  "ref_react": "react_baselog_26.replay26",
+  "arm": "react_c3log_26.replay26",
+  "ref": "react_baselog_26.replay26",
+  "scene": [
+   27,
+   29626538
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 47,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 47,
+   "died": 27,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 62,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 27,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     26
+    ],
+    [
+     "lau known",
+     27
+    ],
+    [
+     "lau stepoff",
+     27
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 1,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 13,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 57,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 3,
+   "lau stepoff": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    27,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    27,
+    null,
+    "(7,8)"
+   ]
+  ]
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "src": "window",
+  "thrown": [
+   [
+    209,
+    843394233
+   ],
+   [
+    301,
+    92937918
+   ],
+   [
+    306,
+    885855667
+   ],
+   [
+    333,
+    249287636
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 209
+  },
+  "react_from": 208,
+  "arm_react": "react_c3log_208.replay26",
+  "ref_react": "react_baselog_208.replay26",
+  "arm": "react_c3log_208.replay26",
+  "ref": "react_baselog_208.replay26",
+  "scene": [
+   209,
+   843394233
+  ],
+  "n_thrown": 4,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 229,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 229,
+   "died": 209,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 209,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     209
+    ],
+    [
+     "lau noexit",
+     209
+    ],
+    [
+     "lau forced",
+     209
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 1,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 5,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 8,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 5,
+   "lau noexit": 2,
+   "lau forced": 2,
+   "lau stepoff": 2
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    209,
+    null,
+    null
+   ],
+   [
+    "lau noexit",
+    209,
+    null,
+    "(13,12)"
+   ],
+   [
+    "lau forced",
+    209,
+    "task",
+    "(13,12)"
+   ],
+   [
+    "lau noexit",
+    210,
+    null,
+    "(13,12)"
+   ],
+   [
+    "lau forced",
+    210,
+    "task",
+    "(13,12)"
+   ],
+   [
+    "lau stepoff",
+    211,
+    null,
+    "(13,12)"
+   ]
+  ]
+ },
+ {
+  "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_4",
+  "team": "EMPEROR Tung",
+  "map": "dovre",
+  "src": "window",
+  "thrown": [
+   [
+    123,
+    969860595
+   ],
+   [
+    292,
+    27857048
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 93
+  },
+  "react_from": 92,
+  "arm_react": "react_c3log_92.replay26",
+  "ref_react": "react_baselog_92.replay26",
+  "arm": "react_c3log_92.replay26",
+  "ref": "react_baselog_92.replay26",
+  "scene": [
+   123,
+   969860595
+  ],
+  "n_thrown": 2,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 143,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 143,
+   "died": 123,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 93,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     93
+    ],
+    [
+     "lau stand_drop",
+     93
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "stand_drop": 1,
+    "defend_lines": 35,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 41,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 10,
+   "lau stand_drop": 1,
+   "lau avoid": 6
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    105,
+    null,
+    null
+   ],
+   [
+    "lau known",
+    124,
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "src": "window",
+  "thrown": [
+   [
+    165,
+    347759140
+   ],
+   [
+    294,
+    299041632
+   ],
+   [
+    734,
+    770939752
+   ],
+   [
+    839,
+    406222447
+   ],
+   [
+    961,
+    978083740
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 164
+  },
+  "react_from": 163,
+  "arm_react": "react_c3log_163.replay26",
+  "ref_react": "react_baselog_163.replay26",
+  "arm": "react_c3log_163.replay26",
+  "ref": "react_baselog_163.replay26",
+  "scene": [
+   165,
+   347759140
+  ],
+  "n_thrown": 5,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 185,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 185,
+   "died": 165,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 164,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     164
+    ],
+    [
+     "lau stepoff",
+     164
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 16,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 7,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 7,
+   "lau stepoff": 60,
+   "lau refuse": 2,
+   "lau forced": 64
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    164,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    164,
+    null,
+    "(4,5)"
+   ]
+  ]
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "src": "window",
+  "thrown": [
+   [
+    188,
+    267184526
+   ],
+   [
+    215,
+    297854783
+   ],
+   [
+    222,
+    290248089
+   ],
+   [
+    230,
+    372119157
+   ],
+   [
+    260,
+    956452232
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 187
+  },
+  "react_from": 186,
+  "arm_react": "react_c3log_186.replay26",
+  "ref_react": "react_baselog_186.replay26",
+  "arm": "react_c3log_186.replay26",
+  "ref": "react_baselog_186.replay26",
+  "scene": [
+   188,
+   267184526
+  ],
+  "n_thrown": 5,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 208,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 208,
+   "died": 188,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 290,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 187,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     187
+    ],
+    [
+     "lau stepoff",
+     187
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 5,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 70,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 3
+   },
+   "ref_counts": {
+    "defend_lines": 26,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 8,
+   "lau stepoff": 2,
+   "lau stand_drop": 3
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    187,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    187,
+    null,
+    "(3,8)"
+   ]
+  ]
+ },
+ {
+  "gid": "ee861731-a01d-44f7-a78b-f724e9a5d10d_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "src": "window",
+  "thrown": [
+   [
+    265,
+    135679640
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 264
+  },
+  "react_from": 263,
+  "arm_react": "react_c3log_263.replay26",
+  "ref_react": "react_baselog_263.replay26",
+  "arm": "react_c3log_263.replay26",
+  "ref": "react_baselog_263.replay26",
+  "scene": [
+   265,
+   135679640
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 285,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 285,
+   "died": 265,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 272,
+   "ok": true
+  },
+  "f2": {
+   "ok": false,
+   "counted": [
+    "PUPPET_FAIL r265 id410665393 ['spike'] no legal target"
+   ],
+   "n_counted": 1,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 264,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     264
+    ],
+    [
+     "lau noexit",
+     264
+    ],
+    [
+     "lau known",
+     264
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 7,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 7,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 2,
+   "lau noexit": 143,
+   "lau stepoff": 2,
+   "lau refuse": 1,
+   "lau avoid": 1,
+   "lau forced": 2
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    264,
+    null,
+    null
+   ],
+   [
+    "lau noexit",
+    264,
+    null,
+    "(3,1)"
+   ],
+   [
+    "lau noexit",
+    265,
+    null,
+    "(3,1)"
+   ],
+   [
+    "lau refuse",
+    265,
+    "guard",
+    "(3,1)"
+   ],
+   [
+    "lau noexit",
+    266,
+    null,
+    "(3,1)"
+   ],
+   [
+    "lau noexit",
+    267,
+    null,
+    "(3,1)"
+   ]
+  ]
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_4",
+  "team": "Pantheon",
+  "map": "dovre",
+  "src": "window",
+  "thrown": [
+   [
+    416,
+    408896448
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 339
+  },
+  "react_from": 338,
+  "arm_react": "react_c3log_338.replay26",
+  "ref_react": "react_baselog_338.replay26",
+  "arm": "react_c3log_338.replay26",
+  "ref": "react_baselog_338.replay26",
+  "scene": [
+   416,
+   408896448
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 436,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 436,
+   "died": 416,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 2,
+   "ref_ti": 2,
+   "less": false,
+   "r_part": 339,
+   "first_div_c3": false,
+   "c3_lines_at_part": [],
+   "deaths_arm": 0,
+   "deaths_ref": 0,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 192,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 8
+   },
+   "ref_counts": {
+    "defend_lines": 152,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 2,
+   "lau noexit": 1,
+   "lau forced": 1,
+   "lau stepoff": 1,
+   "lau stand_drop": 8
+  },
+  "arm_c3_lines_u": []
+ },
+ {
+  "gid": "1304b08d-a3df-4fdf-8f62-41285e54acec_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "src": "window",
+  "thrown": [
+   [
+    157,
+    362054726
+   ],
+   [
+    184,
+    319177628
+   ],
+   [
+    244,
+    85122903
+   ],
+   [
+    295,
+    718938929
+   ],
+   [
+    323,
+    30277646
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 212
+  },
+  "react_from": 211,
+  "arm_react": "react_c3log_211.replay26",
+  "ref_react": "react_baselog_211.replay26",
+  "arm": "react_c3log_211.replay26",
+  "ref": "react_baselog_211.replay26",
+  "scene": [
+   157,
+   362054726
+  ],
+  "n_thrown": 5,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 177,
+   "died": 157,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 177,
+   "died": 157,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": false,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 0
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 212,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     212
+    ],
+    [
+     "lau avoid",
+     212
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 92,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 55,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 5,
+   "lau noexit": 2,
+   "lau forced": 5,
+   "lau stepoff": 1,
+   "lau avoid": 2,
+   "lau refuse": 2
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    157,
+    null,
+    null
+   ],
+   [
+    "lau noexit",
+    157,
+    null,
+    "(1,7)"
+   ],
+   [
+    "lau forced",
+    157,
+    "squad",
+    "(1,7)"
+   ]
+  ]
+ },
+ {
+  "gid": "a9d83e7c-1ac2-4cd7-9f8b-8c3d10377f2b_game_1",
+  "team": "Pantheon",
+  "map": "senja",
+  "src": "P",
+  "thrown": [
+   [
+    204,
+    494828537
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 204
+  },
+  "react_from": 203,
+  "arm_react": "react_c3log_203.replay26",
+  "ref_react": "react_baselog_203.replay26",
+  "arm": "react_c3log_203.replay26",
+  "ref": "react_baselog_203.replay26",
+  "scene": [
+   204,
+   494828537
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 224,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 224,
+   "died": 204,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 270,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 204,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     204
+    ],
+    [
+     "lau known",
+     204
+    ],
+    [
+     "lau stepoff",
+     204
+    ]
+   ],
+   "deaths_arm": 1,
+   "deaths_ref": 3,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 622,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 1
+   },
+   "ref_counts": {
+    "defend_lines": 9,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 2,
+   "lau stepoff": 395,
+   "lau stand_drop": 1,
+   "lau forced": 395
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    204,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    204,
+    null,
+    "(22,10)"
+   ],
+   [
+    "lau stand_drop",
+    205,
+    "squad",
+    "(22,10)"
+   ]
+  ]
+ },
+ {
+  "gid": "1bcaa315-9595-4750-b8f0-ca5b8c4530f6_game_5",
+  "team": "Erebus",
+  "map": "dovre",
+  "src": "P",
+  "thrown": [
+   [
+    162,
+    531633700
+   ],
+   [
+    251,
+    149314689
+   ],
+   [
+    313,
+    540235878
+   ],
+   [
+    374,
+    252890697
+   ],
+   [
+    390,
+    74238958
+   ],
+   [
+    463,
+    560359448
+   ],
+   [
+    485,
+    469450739
+   ],
+   [
+    492,
+    269282409
+   ],
+   [
+    601,
+    557895933
+   ],
+   [
+    618,
+    97167061
+   ],
+   [
+    639,
+    805358587
+   ],
+   [
+    657,
+    527274313
+   ],
+   [
+    753,
+    466404017
+   ],
+   [
+    828,
+    749900386
+   ],
+   [
+    855,
+    419488552
+   ],
+   [
+    864,
+    890280217
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 162
+  },
+  "react_from": 161,
+  "arm_react": "react_c3log_161.replay26",
+  "ref_react": "react_baselog_161.replay26",
+  "arm": "react_c3log_161.replay26",
+  "ref": "react_baselog_161.replay26",
+  "scene": [
+   162,
+   531633700
+  ],
+  "n_thrown": 16,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 182,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 182,
+   "died": 162,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 340,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 162,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     162
+    ],
+    [
+     "lau stepoff",
+     162
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 5,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 12,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 16,
+   "lau stepoff": 1,
+   "lau avoid": 5
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    162,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    162,
+    null,
+    "(16,27)"
+   ]
+  ]
+ },
+ {
+  "gid": "a9d83e7c-1ac2-4cd7-9f8b-8c3d10377f2b_game_3",
+  "team": "Pantheon",
+  "map": "fano",
+  "src": "P",
+  "thrown": [
+   [
+    52,
+    528007430
+   ],
+   [
+    77,
+    100017882
+   ],
+   [
+    81,
+    375003691
+   ],
+   [
+    100,
+    829845046
+   ],
+   [
+    145,
+    626552843
+   ],
+   [
+    183,
+    79220524
+   ],
+   [
+    189,
+    422776037
+   ],
+   [
+    273,
+    502047642
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 49
+  },
+  "react_from": 48,
+  "arm_react": "react_c3log_48.replay26",
+  "ref_react": "react_baselog_48.replay26",
+  "arm": "react_c3log_48.replay26",
+  "ref": "react_baselog_48.replay26",
+  "scene": [
+   52,
+   528007430
+  ],
+  "n_thrown": 8,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 72,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 72,
+   "died": 52,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": false,
+   "counted": [
+    "PUPPET_REPATH r51 id392310376 move",
+    "PUPPET_FAIL r52 id392310376 ['move'] no path"
+   ],
+   "n_counted": 2,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 283,
+   "arm_ti": 2,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 49,
+   "first_div_c3": false,
+   "c3_lines_at_part": [],
+   "deaths_arm": 0,
+   "deaths_ref": 9,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 18,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 1
+   },
+   "ref_counts": {
+    "defend_lines": 25,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 4,
+   "lau stepoff": 1,
+   "lau stand_drop": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    41,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    41,
+    null,
+    "(5,7)"
+   ]
+  ]
+ },
+ {
+  "gid": "1bcaa315-9595-4750-b8f0-ca5b8c4530f6_game_3",
+  "team": "Erebus",
+  "map": "hallands",
+  "src": "P",
+  "thrown": [
+   [
+    125,
+    309837833
+   ],
+   [
+    200,
+    554734694
+   ],
+   [
+    278,
+    459350625
+   ],
+   [
+    311,
+    732589220
+   ],
+   [
+    407,
+    316223178
+   ],
+   [
+    457,
+    949522095
+   ],
+   [
+    499,
+    791443930
+   ],
+   [
+    569,
+    11929404
+   ],
+   [
+    625,
+    979385749
+   ],
+   [
+    688,
+    213736448
+   ],
+   [
+    725,
+    804329845
+   ],
+   [
+    794,
+    817122719
+   ],
+   [
+    828,
+    374401757
+   ],
+   [
+    896,
+    748080882
+   ],
+   [
+    919,
+    983977801
+   ],
+   [
+    973,
+    683159401
+   ],
+   [
+    999,
+    233865491
+   ],
+   [
+    999,
+    844326176
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 124
+  },
+  "react_from": 123,
+  "arm_react": "react_c3log_123.replay26",
+  "ref_react": "react_baselog_123.replay26",
+  "arm": "react_c3log_123.replay26",
+  "ref": "react_baselog_123.replay26",
+  "scene": [
+   125,
+   309837833
+  ],
+  "n_thrown": 18,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 145,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 145,
+   "died": 125,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 547,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 124,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     124
+    ],
+    [
+     "lau stepoff",
+     124
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 3,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 55,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 7
+   },
+   "ref_counts": {
+    "defend_lines": 29,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 12,
+   "lau stepoff": 1,
+   "lau stand_drop": 7
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    124,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    124,
+    null,
+    "(25,27)"
+   ]
+  ]
+ },
+ {
+  "gid": "a9d83e7c-1ac2-4cd7-9f8b-8c3d10377f2b_game_6",
+  "team": "Pantheon",
+  "map": "tjorn",
+  "src": "P",
+  "thrown": [
+   [
+    53,
+    868823061
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 52
+  },
+  "react_from": 51,
+  "arm_react": "react_c3log_51.replay26",
+  "ref_react": "react_baselog_51.replay26",
+  "arm": "react_c3log_51.replay26",
+  "ref": "react_baselog_51.replay26",
+  "scene": [
+   53,
+   868823061
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 73,
+   "died": 182,
+   "mine_death_in_scene": false,
+   "cause": "other"
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 73,
+   "died": 53,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 226,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 52,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     52
+    ],
+    [
+     "lau stepoff",
+     52
+    ]
+   ],
+   "deaths_arm": 2,
+   "deaths_ref": 5,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 44,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 19,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 3,
+   "lau stepoff": 1,
+   "lau avoid": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    52,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    52,
+    null,
+    "(10,16)"
+   ]
+  ]
+ },
+ {
+  "gid": "bb838015-d76a-4041-9e79-1e50c395e34b_game_3",
+  "team": "Erebus",
+  "map": "fano",
+  "src": "P",
+  "thrown": [
+   [
+    46,
+    159214315
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 22
+  },
+  "react_from": 21,
+  "arm_react": "react_c3log_21.replay26",
+  "ref_react": "react_baselog_21.replay26",
+  "arm": "react_c3log_21.replay26",
+  "ref": "react_baselog_21.replay26",
+  "scene": [
+   46,
+   159214315
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 66,
+   "died": 112,
+   "mine_death_in_scene": false,
+   "cause": "other"
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 66,
+   "died": 46,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 292,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 22,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     21
+    ],
+    [
+     "lau known",
+     22
+    ],
+    [
+     "lau stepoff",
+     22
+    ]
+   ],
+   "deaths_arm": 1,
+   "deaths_ref": 1,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 10,
+    "nostand": 0,
+    "built": 0,
+    "stand_drop": 8
+   },
+   "ref_counts": {
+    "defend_lines": 32,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 4,
+   "lau stepoff": 1,
+   "lau stand_drop": 8
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    21,
+    null,
+    null
+   ]
+  ]
+ },
+ {
+  "gid": "bb838015-d76a-4041-9e79-1e50c395e34b_game_4",
+  "team": "Erebus",
+  "map": "dovre",
+  "src": "P",
+  "thrown": [
+   [
+    162,
+    351358786
+   ],
+   [
+    251,
+    234507708
+   ],
+   [
+    313,
+    772791332
+   ],
+   [
+    370,
+    731500509
+   ],
+   [
+    400,
+    67614137
+   ],
+   [
+    503,
+    465730990
+   ],
+   [
+    594,
+    425083541
+   ],
+   [
+    609,
+    816157470
+   ],
+   [
+    611,
+    500452971
+   ],
+   [
+    893,
+    4043314
+   ],
+   [
+    896,
+    825323303
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 162
+  },
+  "react_from": 161,
+  "arm_react": "react_c3log_161.replay26",
+  "ref_react": "react_baselog_161.replay26",
+  "arm": "react_c3log_161.replay26",
+  "ref": "react_baselog_161.replay26",
+  "scene": [
+   162,
+   351358786
+  ],
+  "n_thrown": 11,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 182,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 182,
+   "died": 162,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 922,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 162,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     162
+    ],
+    [
+     "lau stepoff",
+     162
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 17,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 23,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 11,
+   "lau stepoff": 1,
+   "lau avoid": 4,
+   "lau refuse": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    162,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    162,
+    null,
+    "(16,27)"
+   ]
+  ]
+ },
+ {
+  "gid": "bb838015-d76a-4041-9e79-1e50c395e34b_game_6",
+  "team": "Erebus",
+  "map": "tjorn",
+  "src": "P",
+  "thrown": [
+   [
+    99,
+    228811465
+   ],
+   [
+    202,
+    678821636
+   ],
+   [
+    238,
+    578603254
+   ],
+   [
+    370,
+    56556326
+   ],
+   [
+    374,
+    452362876
+   ],
+   [
+    449,
+    398424457
+   ],
+   [
+    558,
+    200384552
+   ],
+   [
+    619,
+    217580385
+   ],
+   [
+    692,
+    315541600
+   ],
+   [
+    723,
+    91342302
+   ],
+   [
+    755,
+    838668314
+   ],
+   [
+    798,
+    916614413
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 98
+  },
+  "react_from": 97,
+  "arm_react": "react_c3log_97.replay26",
+  "ref_react": "react_baselog_97.replay26",
+  "arm": "react_c3log_97.replay26",
+  "ref": "react_baselog_97.replay26",
+  "scene": [
+   99,
+   228811465
+  ],
+  "n_thrown": 12,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 119,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 119,
+   "died": 99,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 196,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 98,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     98
+    ],
+    [
+     "lau stepoff",
+     98
+    ]
+   ],
+   "deaths_arm": 1,
+   "deaths_ref": 4,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 63,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 60,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 12,
+   "lau stepoff": 11,
+   "lau avoid": 3,
+   "lau forced": 11,
+   "lau noexit": 2,
+   "lau refuse": 2
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    98,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    98,
+    null,
+    "(16,12)"
+   ]
+  ]
+ },
+ {
+  "gid": "bb838015-d76a-4041-9e79-1e50c395e34b_game_5",
+  "team": "Erebus",
+  "map": "hallands",
+  "src": "P",
+  "thrown": [
+   [
+    125,
+    442226083
+   ],
+   [
+    200,
+    600310063
+   ],
+   [
+    312,
+    914475997
+   ],
+   [
+    336,
+    942162415
+   ],
+   [
+    394,
+    231677628
+   ],
+   [
+    443,
+    425172039
+   ],
+   [
+    604,
+    903547151
+   ],
+   [
+    649,
+    902631743
+   ],
+   [
+    714,
+    364469865
+   ],
+   [
+    781,
+    363223405
+   ],
+   [
+    845,
+    64190176
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 124
+  },
+  "react_from": 123,
+  "arm_react": "react_c3log_123.replay26",
+  "ref_react": "react_baselog_123.replay26",
+  "arm": "react_c3log_123.replay26",
+  "ref": "react_baselog_123.replay26",
+  "scene": [
+   125,
+   442226083
+  ],
+  "n_thrown": 11,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 145,
+   "died": 660,
+   "mine_death_in_scene": false,
+   "cause": "other"
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 145,
+   "died": 125,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 124,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     124
+    ],
+    [
+     "lau stepoff",
+     124
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 16,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 15,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 16,
+   "lau stepoff": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    124,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    124,
+    null,
+    "(25,27)"
+   ]
+  ]
+ },
+ {
+  "gid": "bb838015-d76a-4041-9e79-1e50c395e34b_game_7",
+  "team": "Erebus",
+  "map": "heimaey",
+  "src": "P",
+  "thrown": [
+   [
+    200,
+    113016643
+   ],
+   [
+    226,
+    695036358
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 200
+  },
+  "react_from": 199,
+  "arm_react": "react_c3log_199.replay26",
+  "ref_react": "react_baselog_199.replay26",
+  "arm": "react_c3log_199.replay26",
+  "ref": "react_baselog_199.replay26",
+  "scene": [
+   200,
+   113016643
+  ],
+  "n_thrown": 2,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 220,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": false,
+   "check_round": 220,
+   "died": 200,
+   "mine_death_in_scene": true,
+   "cause": "mine"
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": null,
+   "ok": true
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 1
+  },
+  "harm": {
+   "r": 273,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 200,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     200
+    ],
+    [
+     "lau stepoff",
+     200
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 2,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 11,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 9,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 2,
+   "lau stepoff": 1
+  },
+  "arm_c3_lines_u": [
+   [
+    "lau known",
+    200,
+    null,
+    null
+   ],
+   [
+    "lau stepoff",
+    200,
+    null,
+    "(17,13)"
+   ]
+  ]
+ },
+ {
+  "gid": "89fcd6c2-4b1e-4cda-8559-beba6d4bdeee_game_7",
+  "team": "EMPEROR Tung",
+  "map": "senja",
+  "src": "P",
+  "thrown": [
+   [
+    555,
+    223526182
+   ]
+  ],
+  "r_div": {
+   "baselog": null,
+   "c3log": 109
+  },
+  "react_from": 108,
+  "arm_react": "react_c3log_108.replay26",
+  "ref_react": "react_baselog_108.replay26",
+  "arm": "react_c3log_108.replay26",
+  "ref": "react_baselog_108.replay26",
+  "scene": [
+   555,
+   223526182
+  ],
+  "n_thrown": 1,
+  "arm_fate": {
+   "exists": true,
+   "thrown": [],
+   "alive_end": true,
+   "check_round": 575,
+   "died": null,
+   "mine_death_in_scene": false
+  },
+  "ref_fate": {
+   "exists": false
+  },
+  "hit": true,
+  "indistinct": false,
+  "f1": {
+   "first_divergence": 150,
+   "ok": false
+  },
+  "f2": {
+   "ok": true,
+   "counted": [],
+   "n_counted": 0,
+   "n_launch_exempt": 0
+  },
+  "harm": {
+   "r": 300,
+   "arm_ti": 0,
+   "ref_ti": 0,
+   "less": false,
+   "r_part": 109,
+   "first_div_c3": true,
+   "c3_lines_at_part": [
+    [
+     "lau known",
+     109
+    ]
+   ],
+   "deaths_arm": 0,
+   "deaths_ref": 3,
+   "harm": false,
+   "arm_counts": {
+    "defend_lines": 30,
+    "nostand": 0,
+    "built": 0
+   },
+   "ref_counts": {
+    "defend_lines": 19,
+    "nostand": 0,
+    "built": 0
+   }
+  },
+  "arm_c3_lines": {
+   "lau known": 3
+  },
+  "arm_c3_lines_u": []
+ }
+]

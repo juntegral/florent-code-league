@@ -1,0 +1,12 @@
+our sides (non-oresund): 60
+Ti harvesters: 309 connected at some round <= r150: 182
+cut entry keys: ['age', 'bid', 'built', 'cause', 'chain_len', 'cut_r', 'd_core', 'd_harv', 'harv_age', 'harv_conn_rounds_before', 'idx', 'kind', 'n_chain', 'n_critical', 'n_removed', 'n_removed_other_causes', 'n_rotated', 'path_pos', 'r', 'removed_causes', 'spike', 'tile']
+first cuts all / <=r150: 146 101
+cause <=r150: {'spike': 89, 'turret': 6, 'builder': 6}
+cut building d_core median 3, share <=4 89%
+spike first cuts with spike info: 89 spike keys: ['bld_age_at_spike', 'bld_built_before_spike', 'born', 'cover', 'd_core', 'first_seen_any', 'first_seen_bot', 'how', 'id', 'lead_any', 'n_belt_nbrs_at_cut', 'n_path_nbrs_at_cut', 'placer', 'placer_born', 'seen_at_place_any', 'seen_before_any', 'seen_before_bot', 'spike_to_cut', 'tile_at_build', 'tile_vis_window_any', 'tile_vis_window_bot', 'vis10_any', 'vis10_bot', 'x', 'y']
+seen_before_any 89 / 89
+seen_before_bot 87 / 89
+seen_at_place_any 89 / 89
+spike core_d median 2, <=4: 77/89
+placement->cut rounds: [(5, 85), (1, 1), (3, 1)]

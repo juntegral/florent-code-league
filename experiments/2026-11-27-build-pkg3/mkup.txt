@@ -1,0 +1,24 @@
+$ python3 -I experiments/2026-11-27-build-pkg3/mkup.py $S/upc 03c577b
+rev 03c577b 03c577ba1c63881f521572571b82f1ee9cd2bc8e
+off      main_base26.py       files=28 hash=f63b407b512c95b9
+pkg3     main_pkg3.py         files=28 hash=76e6896d9acd2a58
+pkg3log  c_log_pkg3.py        files=28 hash=e0182236e28ddd1b
+baselog  c_log_pkg3_base.py   files=28 hash=4952e30d34799338
+noc1log  c_log_pkg3_noc1.py   files=28 hash=eb90f1417f450d4d
+noc2log  c_log_pkg3_noc2.py   files=28 hash=0b58e566eee105ba
+noc3log  c_log_pkg3_noc3.py   files=28 hash=1268e67a337aeb74
+c1log    gen:raid.off         files=28 hash=f436bc195e2d9002
+c2log    gen:raid.pass        files=28 hash=fb212e25e1543cf5
+c3log    gen:nav.launcher     files=28 hash=3954d49f37333b2d
+$ python3 -I experiments/2026-11-27-build-pkg3/mkup.py $S/up --src $S/tree/v15   (the folders every run of this build used)
+src $S/tree/v15
+off      main_base26.py       files=28 hash=f63b407b512c95b9
+pkg3     main_pkg3.py         files=28 hash=76e6896d9acd2a58
+pkg3log  c_log_pkg3.py        files=28 hash=e0182236e28ddd1b
+baselog  c_log_pkg3_base.py   files=28 hash=4952e30d34799338
+noc1log  c_log_pkg3_noc1.py   files=28 hash=eb90f1417f450d4d
+noc2log  c_log_pkg3_noc2.py   files=28 hash=0b58e566eee105ba
+noc3log  c_log_pkg3_noc3.py   files=28 hash=1268e67a337aeb74
+c1log    gen:raid.off         files=28 hash=f436bc195e2d9002
+c2log    gen:raid.pass        files=28 hash=fb212e25e1543cf5
+c3log    gen:nav.launcher     files=28 hash=3954d49f37333b2d

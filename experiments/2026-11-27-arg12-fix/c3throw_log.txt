@@ -1,0 +1,12 @@
+$ python3 -I experiments/2026-11-27-arg12-fix/c3throw.py experiments/2026-11-27-arg12-review/games_windows.json windows
+EMPEROR Tung v20 thrown deaths 2 | new 0 (builder older than them 0) | known 1 (older 0) | unseen 0 (older 0) | none 1 | <=r150: {'none': 1}
+Erebus v20    thrown deaths 11 | new 6 (builder older than them 6) | known 3 (older 0) | unseen 0 (older 0) | none 2 | <=r150: {'new': 1}
+Erebus v27    thrown deaths 65 | new 11 (builder older than them 11) | known 40 (older 0) | unseen 0 (older 0) | none 14 | <=r150: {'new': 2}
+Pantheon v20  thrown deaths 11 | new 3 (builder older than them 3) | known 2 (older 0) | unseen 0 (older 0) | none 6 | <=r150: {}
+Pantheon v27  thrown deaths 8 | new 4 (builder older than them 4) | known 2 (older 0) | unseen 0 (older 0) | none 2 | <=r150: {'new': 1, 'none': 2}
+$ python3 -I experiments/2026-11-27-arg12-fix/c3throw.py experiments/2026-11-27-arg12-count/games.json P
+EMPEROR Tung v20 thrown deaths 1 | new 1 (builder older than them 1) | known 0 (older 0) | unseen 0 (older 0) | none 0 | <=r150: {}
+Erebus v20    thrown deaths 71 | new 13 (builder older than them 13) | known 45 (older 0) | unseen 0 (older 0) | none 13 | <=r150: {'new': 3, 'none': 1}
+Erebus v27    thrown deaths 59 | new 10 (builder older than them 10) | known 38 (older 0) | unseen 0 (older 0) | none 11 | <=r150: {'new': 1}
+Pantheon v20  thrown deaths 10 | new 2 (builder older than them 2) | known 4 (older 0) | unseen 0 (older 0) | none 4 | <=r150: {'none': 3, 'known': 2, 'new': 1}
+Pantheon v27  thrown deaths 8 | new 4 (builder older than them 4) | known 2 (older 0) | unseen 0 (older 0) | none 2 | <=r150: {'new': 1, 'none': 2}

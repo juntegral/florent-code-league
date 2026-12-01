@@ -1,0 +1,34 @@
+$ FLORENT_SCRATCH=$F python3 -I experiments/2026-11-27-arg13-material/pre13.py (48 of 56 games: finished, readable map, not held out, identity off = server, non-oresund)
+
+knowledge of the cover tiles (arm PKG4_K1B26), 48 games: precision 304 / 339 = 89.7% (window r-8..r 306 = 90.3%); recall16 122 / 132 = 92.4%; m4 0
+
+(ㄱ) frame, 48 games, 24 with a dividing spike:
+  Cookie   dovre    262544b2_4 rp=104 tile=(5, 2) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=480.0 cost=147.2 mine_kill=False 
+  Cookie   dovre    72d8c19f_4 rp= 53 tile=(2, 5) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=367.5 cost=188.3 mine_kill=False 
+  Cookie   hallands 72d8c19f_5 rp= 64 tile=(4, 3) H=2 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=-5.0 cost=33.4 mine_kill=False window=[63, 63] heard=[] skips=[] waits=[] retry=1
+  Cookie   senja    262544b2_1 rp= 23 tile=(21, 6) H=1 class=q_queue                spike_in_arm=True H_arm=False H_base=False gain=70.0 cost=167.8 mine_kill=False window=[22, 22] heard=[] skips=['queue'] waits=[] retry=0
+  Cookie   senja    72d8c19f_1 rp= 29 tile=(21, 1) H=2 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=0.0 cost=77.7 mine_kill=False window=[28, 28] heard=[] skips=[] waits=[] retry=1
+  EMPEROR  dovre    c3c5a9ab_4 rp= 60 tile=(28, 25) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=590.0 cost=186.9 mine_kill=True 
+  EMPEROR  dovre    ea974095_4 rp= 44 tile=(2, 5) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=630.0 cost=159.9 mine_kill=False 
+  EMPEROR  fano     c3c5a9ab_3 rp= 36 tile=(9, 12) H=1 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=0.0 cost=57.6 mine_kill=False window=[35, 35] heard=[] skips=[] waits=[] retry=1
+  EMPEROR  fano     ea974095_3 rp= 36 tile=(6, 3) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=200.0 cost=128.7 mine_kill=True 
+  EMPEROR  hallands c3c5a9ab_5 rp= 47 tile=(27, 26) H=3 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=0.0 mine_kill=False window=[43, 46] heard=[(44, '6')] skips=[] waits=[] retry=0
+  EMPEROR  heimaey  c3c5a9ab_7 rp= 22 tile=(21, 11) H=1 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=77.5 mine_kill=False window=[20, 21] heard=[(21, '12')] skips=[] waits=[] retry=0
+  EMPEROR  heimaey  ea974095_7 rp= 26 tile=(4, 8) H=1 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=15.1 mine_kill=False window=[20, 25] heard=[(24, '4')] skips=['queue'] waits=[] retry=0
+  EMPEROR  senja    c3c5a9ab_1 rp= 32 tile=(18, 19) H=1 class=q_queue                spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=16.1 mine_kill=False window=[30, 31] heard=[] skips=['queue'] waits=[] retry=0
+  EMPEROR  senja    ea974095_1 rp= 28 tile=(21, 1) H=2 class=a1                     spike_in_arm=False H_arm=False H_base=False gain=0.0 cost=35.1 mine_kill=False window=[27, 27] heard=[] skips=[] waits=[] retry=1
+  EMPEROR  tjorn    ea974095_6 rp= 76 tile=(1, 12) H=2 class=a2                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=28.5 mine_kill=False window=[69, 75] heard=[(70, '5')] skips=[] waits=[] retry=0
+  Erebus   dovre    bb152508_4 rp= 45 tile=(28, 25) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=627.5 cost=190.4 mine_kill=True 
+  Erebus   hallands bb152508_5 rp= 52 tile=(27, 26) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=567.5 cost=116.7 mine_kill=False 
+  Erebus   heimaey  bb152508_7 rp= 30 tile=(21, 11) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=17.5 cost=72.1 mine_kill=False 
+  Erebus   senja    bb152508_1 rp=122 tile=(21, 24) H=2 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=200.0 cost=142.2 mine_kill=False 
+  Pantheon dovre    2e768752_4 rp= 85 tile=(4, 5) H=1 class=nt                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=155.3 mine_kill=False window=[84, 84] heard=[] skips=[] waits=[] retry=0
+  Pantheon tjorn    2e768752_6 rp= 83 tile=(1, 11) H=2 class=a4                     spike_in_arm=True H_arm=False H_base=False gain=0.0 cost=0.0 mine_kill=False window=[76, 82] heard=[] skips=[] waits=[(81, 'emergency', None)] retry=0
+  Torsko   dovre    79374a83_4 rp= 91 tile=(30, 26) H=1 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=512.5 cost=197.2 mine_kill=False 
+  Torsko   hallands 79374a83_5 rp= 87 tile=(28, 26) H=2 class=U_other_cut            spike_in_arm=False H_arm=False H_base=False gain=62.5 cost=88.6 mine_kill=True window=[86, 86] heard=[] skips=[] waits=[] retry=0
+  Torsko   heimaey  79374a83_7 rp= 66 tile=(21, 11) H=3 class=hit                    spike_in_arm=False H_arm=True H_base=False gain=267.5 cost=150.6 mine_kill=True 
+  classes: {'hit': 11, 'a1': 4, 'q_queue': 2, 'a2': 4, 'nt': 1, 'a4': 1, 'U_other_cut': 1}
+  hits per opponent: {'Cookie': 2, 'EMPEROR': 3, 'Erebus': 4, 'Torsko': 2}
+  cost rule (FIRST, r300): hit games 11, gain < cost in 1
+
+mines <= r300 per game: [0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 11, 11, 11, 11, 11, 13, 13]

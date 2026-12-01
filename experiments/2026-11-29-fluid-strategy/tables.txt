@@ -1,0 +1,104 @@
+rows 660 games 330
+
+== T1. What T sees of the opponent O by r80 (rows grouped by O; medians; oresund out)
+O                 n   bot  harv   spk  spkN   tur launch  bOwnS   loss  1bOwn  1spkN
+Clankers        126   4.0   3.0   6.0   3.0    0%    31%    1.0    5.0   24.0   34.0
+Pantheon         65     4     2     5     2    9%    25%      1      4      9   14.0
+Merch Trader     98   4.0   2.0   6.0   3.0    0%    22%    1.0    5.0   14.0   21.5
+Fable Maximus   124   3.0   2.0   5.0   3.0    1%    27%    1.0    6.0    6.0   15.0
+TF               32   5.0   2.0   4.0   1.0   38%    28%    2.0    2.0     14   28.0
+O(1)             45     5     2     4     2   38%     0%      2      4     25   40.0
+Erebus           63     5     1     5     4    0%    24%      3      5     10     18
+us               41     4     2     4     2   32%     0%      1      3     41     33
+cols: bot/harv/spk = distinct O builders/harvesters/spikes T has seen by r80; spkN = O spikes seen near T's core or lines;
+      tur = share of games T saw an O gunner/sentinel by r80; launch = saw an O launcher; bOwnS = max O builders seen at once
+      on T's side; loss = T line tiles (conveyor/splitter/harvester) killed by r80; 1bOwn/1spkN = first round seen
+
+== T2. r80 rule type x O (counts), then what each type predicts (O's later behaviour; oresund out)
+O                eco harass  rush
+Clankers          35    91     0
+Pantheon          15    44     6
+Merch Trader       9    89     0
+Fable Maximus     30    93     1
+TF                 9    11    12
+O(1)               4    24    17
+Erebus             6    57     0
+us                10    18    13
+type        n   O_hitsCore  O_hit<=r300      O_Ti200        O_won  O_wonKill
+eco       118          17%           8%        550.0          31%         7%
+harass    427          33%          13%          680          56%        26%
+rush       49          61%          55%          380          43%        39%
+O_hitsCore = O damaged T's core at some round; O_Ti200 = O titanium collected by r200; O_won = T lost.
+
+   same, only the rows where T is us (what our bot would have seen)
+eco         4           0%           0%        420.0          25%         0%
+harass     34          44%          32%        955.0          76%        35%
+rush        3         100%         100%         1180          67%        67%
+
+   when O is typed rush/harass/eco by r80: T's win share by T (top-7 + us as T; oresund out)
+T                  vs eco  vs harass    vs rush
+Clankers            10/12     73/103       8/11
+Pantheon            16/18      25/43        4/4
+Merch Trader        21/30      20/61        4/7
+Fable Maximus       16/26      29/90        7/8
+TF                    3/3       6/27        1/2
+O(1)                  5/5      14/34        0/6
+Erebus               8/20      12/35        3/8
+us                    3/4       8/34        1/3
+
+== T3. Hitting windows: T as defender (all maps)
+T(def)            n winFrac    hit  onsWin  onsGrd    onsTi   onsPct   wave15
+Clankers        134     0.1     31     39%      0%      229      0.4      48%
+Pantheon         72     0.3     19     74%     11%       49      0.6      32%
+Merch Trader    107     0.4     30     57%     10%     48.5      0.4      40%
+Fable Maximus   133     0.4     29     55%      0%       47      0.4      31%
+TF               39     0.6     19     63%     11%       53      0.6      26%
+O(1)             52     0.6     17     94%      0%       34      0.4      18%
+Erebus           74     0.2     29     21%      0%      105      0.6      17%
+us               49     0.0     18     39%     44%     34.5      0.3      33%
+winFrac = median share of rounds r100-r600 with Ti < 70 and no own gunner/sentinel r2<=64 of the core;
+onsWin/onsGrd = at the onset T was in that window / had a guard; onsTi = T's Ti at onset; onsPct = share of the
+100 rounds before the onset with Ti below the onset Ti (0 = poorest of the last 100 rounds); wave15 = T spent >= 60
+net over 3 rounds within the 15 rounds before the onset.  Baseline for wave15 (model): 1-(1-w)^16, w = wave_rounds_frac
+   Clankers       baseline wave15 0.4
+   Pantheon       baseline wave15 0.7
+   Merch Trader   baseline wave15 0.6
+   Fable Maximus  baseline wave15 0.6
+   TF             baseline wave15 0.6
+   O(1)           baseline wave15 0.5
+   Erebus         baseline wave15 0.3
+   us             baseline wave15 0.4
+onset -> core lost: n=140 onsWin 62% onsGrd 6% onsPct 0.4 | onset survived: n=52 onsWin 25% onsGrd 13% onsPct 0.7
+
+== T4. Reaction: first O gunner/sentinel r2<=100 of T's core -> T's first own turret/spike r2<=100 of own core
+T                 n  lat_med  lat<=10    never  lost_kill
+Clankers         36        4      72%       3%        39%
+Pantheon         22        7      68%       5%        68%
+Merch Trader     33     12.5      36%       9%        55%
+Fable Maximus    34       18      32%      21%        62%
+TF               19     11.5      37%      16%        74%
+O(1)             18       13      33%      28%        94%
+Erebus           32       21      19%      41%        84%
+us               19      2.0      53%      26%        74%
+
+== T5. Ammo pool use (T as attacker; oresund out)
+T                 n  ammoMax  voltMax     idle  ammoEnd  turMaxAl   firers  fireRds
+Clankers        126      0.0      0.0      0.0      0.0       0.0     None     None
+Pantheon         65      260       10       63      100         2        3       35
+Merch Trader     98    375.0     10.0     69.5    285.0       1.0      3.0     23.5
+Fable Maximus   124      0.0      0.0      0.0      0.0       0.0      3.0     28.5
+TF               32    250.0     10.0     40.5     45.0       2.0      3.0     40.5
+O(1)             45      206       10       20       40         1      3.0     67.0
+Erebus           63        0        0        0        0         0        4       30
+us               41      340       10       65      130         2      4.0     13.5
+idle = rounds r50+ with ammo >= 100 and no shot; turMaxAl = most own gunners+sentinels alive at once;
+firers/fireRds (core-kill wins only) = distinct turret tiles that hit the enemy core / rounds with core fire.
+core lost (n=140): T's own ammo at end median 0.0, Voltium at end 0.0, share with ammo_end >= 100: 22%
+   Clankers       n=14 ammo_end med 0.0, >=100 0%
+   Pantheon       n=15 ammo_end med 20, >=100 47%
+   Merch Trader   n=18 ammo_end med 40.0, >=100 39%
+   Fable Maximus  n=21 ammo_end med 0, >=100 14%
+   TF             n=14 ammo_end med 0.0, >=100 29%
+   O(1)           n=17 ammo_end med 0, >=100 35%
+   Erebus         n=27 ammo_end med 0, >=100 7%
+   us             n=14 ammo_end med 0.0, >=100 14%

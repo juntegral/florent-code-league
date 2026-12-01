@@ -1,0 +1,121 @@
+{
+ "gid": "539a6e1a-6e63-46ca-ac66-b7b7ade68051_game_5",
+ "team": "EMPEROR Tung",
+ "map": "hallands",
+ "seat": "B",
+ "seed": 579300153,
+ "off": {
+  "first_divergence": null,
+  "result": [
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   },
+   {
+    "winner": "A",
+    "win_condition": "titanium_collected",
+    "turns": 1000
+   }
+  ],
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 11828,
+   "p50": 21,
+   "p99": 609,
+   "max": 1825,
+   "tle": 0
+  },
+  "v3err": 0
+ },
+ "rec": {
+  "baselog": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c1log": {
+   "r_div": 790,
+   "first": {
+    "raid wait": 0,
+    "raid waitsum": 99,
+    "raid name": 790,
+    "raid start": 791,
+    "raid target": 792,
+    "raid pause": 838
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c2log": {
+   "r_div": null,
+   "first": {
+    "pass enter": 36,
+    "pass none": 150
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "c3log": {
+   "r_div": null,
+   "first": {},
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  },
+  "pkg3log": {
+   "r_div": 790,
+   "first": {
+    "raid wait": 0,
+    "pass enter": 36,
+    "raid waitsum": 99,
+    "pass none": 150,
+    "raid name": 790,
+    "raid start": 791,
+    "raid target": 792,
+    "raid pause": 838
+   },
+   "v3err": 0,
+   "report_errors": 0,
+   "rounds": 1000
+  }
+ },
+ "counted": {
+  "run": "react_pkg3log_789",
+  "react_from": 789,
+  "first": {
+   "raid wait": 0,
+   "pass enter": 36,
+   "raid waitsum": 99,
+   "pass none": 150,
+   "raid name": 790,
+   "raid start": 791,
+   "raid target": 792,
+   "raid pause": 839
+  },
+  "v3err": 0,
+  "report_errors": 0
+ },
+ "on": {
+  "plain_vs_log_first_divergence": null,
+  "rounds": [
+   1000,
+   1000
+  ],
+  "cpu": {
+   "turns": 11703,
+   "p50": 19,
+   "p99": 623,
+   "max": 1940,
+   "tle": 0
+  },
+  "v3err_plain": 0
+ }
+}
