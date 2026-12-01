@@ -222,7 +222,8 @@ class Builder:
         self.zg_cfg = cfg["guard"]["zone"]  # guard.zone (v110): (r2, h, keep, cap, n[, z]) or False (zguard.py)
         self.zg_prev = set()      # guard.zone: intruder tiles in my last turn, and that turn's round
         self.zg_prev_r = -1
-        self.zg_crit = None       # guard.zone: critical tiles (cached 5 rounds) and the round they were computed
+        self.zg_still = set()     # guard.zone (v117): intruders on the same tile as in my last turn
+        self.zg_crit = None      # guard.zone: critical tiles (cached 5 rounds) and the round they were computed
         self.zg_crit_r = -99
         self.zg_k = 0             # guard.zone: my spikes + mines, the round of the last, mines per intruder tile, last mark
         self.zg_r = -99

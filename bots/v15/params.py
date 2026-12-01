@@ -286,6 +286,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
     ("guard.zone", "hold"): (120, 160, 255),   # v110: a guard holds its tile (no better tile within Manhattan 5)
+    ("guard.zone", "line"): (170, 110, 250),   # v117: the line-safe guard refused a line tile for a spike / mine
     ("land.deny", "build"): (241, 40, 77),
     ("land.deny", "drop"): (241, 80, 77),
     ("land.deny", "go"): (241, 120, 77),
@@ -1998,7 +1999,7 @@ _p("land.deny_n", 2, UNDECIDED)
 # =====================================================================================================================
 _g("zguard")
 
-# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z[, m[, busy_walk]]]). Intruders = enemy builders
+# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z[, m[, busy_walk[, safe]]]]). Intruders = enemy builders
 #   within r2 of my core on my side (seen, plus the track.share board's); threatened tiles = free tiles touching >= m of my
 #   harvesters / near-core (Chebyshev z) line tiles, within Manhattan h of an intruder (and among foetrack.cands when
 #   known). Each intruder (up to n) gets the lowest-scoring free builder of mine I see, score max_t(|me - t|_1 -
@@ -2007,6 +2008,11 @@ _g("zguard")
 #   builder (no task, idle or guarding last turn) takes a greedy step / holds. Spends keep `keep` (+ the threat R* while a
 #   turret threat is seen), at most cap per builder; skipped once the turn used 4 ms (zguard.py).
 #   Marks: DL guard.zone spike / mine / go / hold.
+#   v117 ninth element safe (default 0 = v110): 1 = the line-safe guard: no spike / mine on my task's planned tiles, my
+#   lost conveyors' tiles, my lines' tips, my core's 8 entrance tiles, nor on a harvester's last outlet; a spike only
+#   beside an intruder that stood still beside a damaged building of mine (attacking it), a walking one gets the mine;
+#   a spare builder walks / holds only while its intruder is within Manhattan 2 of a threatened tile
+#   (docs/build-v117-zone-guard-rollout-2026-12-01.md). Mark DL guard.zone line (a refused line tile).
 #   왜: 사용자 아이디어 "거리 우위 수비"(출처: 사용자, docs/RULINGS.md 2026-12-01 16:1x): our builders did not answer
 #   enemy builders on our side (fano A sentinel (3,7), samso A tempo, hallands B (23,26) spike fort). Builders move only
 #   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. Server losses: 93% of the enemy harmful

@@ -37,14 +37,19 @@ Spends keep `keep` after the price, plus the threat R* while a turret threat (cl
 mines.react), and obey world_econ.hold (kind "zguard"); at most `cap` spikes + mines per builder, one per 2 rounds. While a
 turret threat is seen, place does nothing (the rush answer and the economy keep the builders: fano A v RUSHT seed 1 went
 W -> L with it). Nothing changes while no intruder is seen. Marks: DL guard.zone spike / mine / go / hold
-(go and hold once per intruder tile change, with the score).
-Setting: guard.zone = (r2, h, keep, cap, n[, z[, m[, busy_walk]]]) or False (z default 3; m default 1: a critical tile must touch at least
+(go and hold once per intruder tile change, with the score); v117 safe: DL guard.zone line (a line tile refused, once per
+builder and tile).
+Setting: guard.zone = (r2, h, keep, cap, n[, z[, m[, busy_walk[, safe]]]]) or False (z default 3; m default 1: a critical tile must touch at least
 m of those buildings of mine; m 2 keeps only the spike stands one healer cannot outlast, docs/nypc-2nd-analysis-2026-12-01.md;
-the eighth element 0 = a builder with a task of its own never walks for the guard, only acts)."""
+the eighth element 0 = a builder with a task of its own never walks for the guard, only acts; the ninth element safe 1 =
+the v117 line-safe guard, docs/build-v117-zone-guard-rollout-2026-12-01.md: no spike / mine on a line tile (_line_keep) or
+a harvester's last outlet (_outlet_cut), a spike only beside an intruder that stood still beside a damaged building
+of mine, and a spare builder walks / holds only while its intruder is near; 0 / absent = v110, game for game)."""
 from fcode import EntityType, Position
 
 import foetrack
 import world_econ
+import comms
 from mapmem import K_CONV, K_SPLIT, K_HARV, K_TUR, K_MINE
 from run_dlog import dl
 
@@ -152,6 +157,7 @@ def _ctx(b, ct, r):
     prev = b.zg_prev if b.zg_prev_r == r - 1 else set()
     b.zg_prev = set(foes)
     b.zg_prev_r = r
+    b.zg_still = (set(foes) & prev) | lin     # v117: intruders on the same tile as my last turn (or lingering on the board)
     if not foes:
         return None
     if b.zg_crit is None or r - b.zg_crit_r >= 5 or b.mem.lost3:
@@ -232,6 +238,69 @@ def _guard(b, ctx):
     return None
 
 
+def _safe(b):
+    """guard.zone ninth element (v117): 1 = the line-safe guard (docs/build-v117-zone-guard-rollout-2026-12-01.md)."""
+    cfg = b.zg_cfg
+    return len(cfg) > 8 and bool(cfg[8])
+
+
+def _line_keep(b, c):
+    """v117: tiles a guard spike / mine must not take (a spike or a mine is a building: no builder walks on it and no line
+    can be laid on it, fcode is_tile_passable). The tile indices of
+      1. my task's planned jobs (dec_claim.plan: the chain's conveyors and the harvester of my ore, receiver end first);
+      2. my lost conveyors (mapmem.lost_cd: relink / regrow / unspike.trunk lay them again on the same tile);
+      3. my lines' tips: the free tile a conveyor / splitter of mine faces (the line goes on there);
+      4. my core's 8 entrance tiles (comms.entrance_tiles: every line ends on one).
+    Recomputed only when a spend is tried (act), not every turn."""
+    mem = b.mem
+    W, H = b.W, b.H
+    out = set()
+    t = b.task
+    if t is not None and t.get("jobs"):
+        for j in t["jobs"]:
+            if len(j) > 1 and isinstance(j[1], int):
+                out.add(j[1])
+    out.update(mem.lost_cd.keys())
+    bk, bt, bd = mem.bkind, mem.bteam, mem.bdir
+    for v in mem.conv:
+        if bt[v] == 1 and bk[v] in (K_CONV, K_SPLIT) and bd[v] > 0:
+            u = mem.step(v, bd[v] - 1)
+            if u >= 0 and bk[u] == 0:
+                out.add(u)
+    for (x, y) in comms.entrance_tiles(c[0], c[1]):
+        if 0 <= x < W and 0 <= y < H:
+            out.add(y * W + x)
+    return out
+
+
+def _outlet_cut(b, x, y):
+    """v117: True when a building on (x, y) would leave a harvester of mine orthogonally beside it with no orthogonal
+    neighbour that is free (not wall / pit / ore, no building) or a conveyor / splitter of mine: the harvester could then
+    deliver nowhere (its last outlet)."""
+    mem = b.mem
+    W, H = b.W, b.H
+    bk, bt, env = mem.bkind, mem.bteam, mem.env
+    for dx, dy in N4:
+        hx, hy = x + dx, y + dy
+        if not (0 <= hx < W and 0 <= hy < H):
+            continue
+        h = hy * W + hx
+        if bk[h] != K_HARV or bt[h] != 1:
+            continue
+        ok = False
+        for ex, ey in N4:
+            qx, qy = hx + ex, hy + ey
+            if (qx, qy) == (x, y) or not (0 <= qx < W and 0 <= qy < H):
+                continue
+            q = qy * W + qx
+            if (bk[q] == 0 and env[q] not in (2, 3, 4, 5)) or (bt[q] == 1 and bk[q] in (K_CONV, K_SPLIT)):
+                ok = True
+                break
+        if not ok:
+            return True
+    return False
+
+
 def act(b, ct, r):
     """Phase 1 (after land.intercept): a spike beside an urgent intruder, else a mine on an intruder's next step. True
     when built."""
@@ -255,13 +324,25 @@ def act(b, ct, r):
     W, H = b.W, b.H
     me = ct.get_team()
     fp = set((c[0] + dx, c[1] + dy) for dx in (0, 1) for dy in (0, 1))
+    safe = _safe(b)
+    keep_t = _line_keep(b, c) if safe else ()
 
     def free(x, y):
         if not (0 <= x < W and 0 <= y < H):
             return False
         v = y * W + x
-        return mem.env[v] not in (2, 3, 4, 5) and mem.bkind[v] == 0 and (x, y) not in fp and \
-            (x, y) not in foes and (x, y) not in mine_b
+        if not (mem.env[v] not in (2, 3, 4, 5) and mem.bkind[v] == 0 and (x, y) not in fp and
+                (x, y) not in foes and (x, y) not in mine_b):
+            return False
+        if safe and (v in keep_t or _outlet_cut(b, x, y)):
+            b.stats["zg_lineskip"] = b.stats.get("zg_lineskip", 0) + 1     # v117: a line tile refused
+            lm = b.__dict__.setdefault("zg_lmark", set())
+            if v not in lm:
+                lm.add(v)
+                dl(b.cfg, ct, "guard.zone", "line", "at=%d,%d why=%s" % (x, y, "keep" if v in keep_t else "outlet"),
+                   (x, y), b)
+            return False
+        return True
 
     try:
         stock = ct.get_global_resources()
@@ -269,17 +350,31 @@ def act(b, ct, r):
         if world_econ.b_threat_cls(b, ct, r) >= 2:
             need = max(need, keep + world_econ.b_threat_r(b, ct, r))    # R*: the counter-sentinel money (as mines.react)
         sp = []
+        hurt = set()                # v117 safe: my damaged buildings in sight (an intruder beside one is attacking it)
         for bid in ct.get_nearby_buildings():
             if ct.get_team(bid) == me and ct.get_entity_type(bid) == EntityType.SPIKE:
                 q = ct.get_position(bid)
                 sp.append((q.x, q.y))
+            elif safe and ct.get_team(bid) == me and ct.get_hp(bid) < ct.get_max_hp(bid):
+                q = ct.get_position(bid)
+                hurt.add((q.x, q.y))
     except Exception:
         return False
-    # 1. a spike beside an urgent intruder with no spike of mine beside it
+    # 1. a spike beside an urgent intruder with no spike of mine beside it. v117 safe: only an intruder that stood still
+    #    since my last turn orthogonally beside a damaged building of mine - it is attacking it (a builder's attack is 2 a
+    #    hit on an orthogonal neighbour, fcode can_fire) and stays. A spike hits 12 every 4 rounds (SPIKE_DAMAGE /
+    #    SPIKE_FIRE_COOLDOWN): 13 rounds beside a 40-HP builder to kill it; a walking one passes its 3x3 in 1-3 rounds
+    #    and takes at most one hit, so the spike's 20 Ti buy nothing then (samso A v RUSHT / mirror seed 1: spikes beside
+    #    walking intruders, 0 killed, the stock our raider's spikes and the finishing sentinel needed went, W -> L). The
+    #    walking intruder gets the mine on its next step instead (6 Ti, 40 = a builder's HP).
     cost = ct.get_spike_cost()
-    if urgent and stock - cost >= need and not world_econ.hold(b, ct, "zguard", cost):
+    if safe:
+        sp_on = {f for f in urgent & b.zg_still if any(_man(f, q) == 1 for q in hurt)}
+    else:
+        sp_on = urgent
+    if sp_on and stock - cost >= need and not world_econ.hold(b, ct, "zguard", cost):
         opts = []
-        for f in urgent:
+        for f in sp_on:
             if any(_cheb(f, s) <= 1 for s in sp):
                 continue
             for dx, dy in N4:
@@ -352,6 +447,12 @@ def place(b, ct, r):
     near = near & {f0}
     busy = not _spare(b)
     if busy and (not near or (len(b.zg_cfg) > 7 and not b.zg_cfg[7])):
+        return False
+    if not near and _safe(b):
+        # v117 safe: a spare builder walks / holds for the guard only while its intruder is within Manhattan 2 of a
+        # threatened tile (its build can come in the next round or two, and my answer - the mine on its next step - needs
+        # me within Manhattan 2 of it). Farther off the builder goes back to the economy (tjorn A v CUTT seed 1: go 12 /
+        # hold 8 marks, no build, W -> L; tjorn B v the clk78b puppet: go 6 / hold 8, W -> L).
         return False
     try:
         if world_econ.b_threat_cls(b, ct, r) >= 2:
