@@ -32,7 +32,10 @@ for k, o in sorted(R.items()):
     if k[0] != arm:
         continue
     b = R.get(("v75",) + k[1:])
-    acted = o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0)
+    if (k[2], k[3]) in (("andoya", "A"), ("aland", "A")) and not arm.startswith("A4"):
+        acted = o.get("tr_use", 0)      # land.intercept is live in the base there (addbase112.py LIVE)
+    else:
+        acted = o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0)
     bw = wl(b) if b is not None else ("=" if not acted else "?")
     aw = wl(o)
     flag = ""
