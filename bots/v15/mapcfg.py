@@ -231,3 +231,10 @@ MAPCFG["senja"] = dict(MAPCFG["senja"], **{
 
 # v82 variant G70n (experiments/2026-12-01-v82-sognefjord/mk82.py)
 MAPCFG["sognefjord"].update({'land.mines': False})
+
+# v85 (docs/build-v85-rstar-2026-12-01.md, experiments/2026-12-01-v85-rstar/): lam.size on tjorn only — R* by what the
+# threat can destroy (only enemy spikes near my core: one spike; a sentinel / gunner or the core's threat bit: two), on
+# at a spike within r2 64 of my core, kept on within r2 100, off 40 rounds after the last. Local paired seeds, seat A:
+# CUTT 6/6 both, end Ti 4,170 -> 7,193; clankers_tjorn_A puppet 5/6 -> 6/6; mirror / RUSHT / other puppets same. Not on
+# every map: hallands B mirror 6/6 -> 0/6, andoya B mirror 2/6 -> 0/6.
+MAPCFG["tjorn"] = dict(MAPCFG["tjorn"], **{"lam.size": (1, 64, 100, 40, 100)})
