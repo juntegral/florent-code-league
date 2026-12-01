@@ -408,3 +408,12 @@ MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (5
 # v112 arm A2s on tjorn A (main 2026-12-01 18:3x): server tjorn A since v70 is 0-9 vs Clankers / TF, so the downside is
 # small; locally no new loss vs RUSHT / CUTT / mirror seeds 1-12, mirror L->W 2; SPIKER s1/s2 W->L (archetype, not a team).
 MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (3, 13))})
+
+# v116 (docs/build-v116-ti-hoard-2026-12-01.md, experiments/2026-12-01-v116-ti-hoard/): NOT ON. tjorn seat B (core
+# (17,13)) - defense.far_walk ("s", 0, 0): an enemy-spike answer whose stand tiles are reached only by leaving defend's
+# own circle (core walk distance <= heal_radius + 6) is skipped, so the four builders leave the defend / task loop at
+# core distance 14 <-> 15 behind every server v70-v80 tjorn B loss to Clankers (10/10, 500-2,800 Ti idle from r79).
+# Local us-W/L: faithful clk80 / clk78 puppets L -> W, RUSHT / CUTT the base games, but the mirror W -> L 3/6 (the hoard
+# was the bank that paid for the answer to the mirror's r212 tl.plan strike). Left off under the "no new loss" rule; the
+# line that turns it on:
+# MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
