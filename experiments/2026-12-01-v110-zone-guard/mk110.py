@@ -23,6 +23,7 @@ Arms (docs/build-v110-zone-guard-2026-12-01.md):
   Z13 = Z12, code with a one-step greedy walk, at most 40 threatened tiles and no guard once the turn used 4 ms
      (Z7 hallands B CUTT 156 and Z12 hallands B puppet 187 turns over the 10 ms limit)
   S0 = Z13 with cap 0 (no guard spike or mine; only the spare builders' walk / hold) - samso A check
+  Z14 = Z13 on the merged base after v81 (v106 unspike.trunk on hallands B); base folder n75 = mkup of that code
 The sealed maps (inari, oresund, varanger) are not touched."""
 import os
 import shutil
@@ -33,9 +34,9 @@ CORE = {"andoya": ((2, 5), (20, 5)), "fano": ((3, 3), (11, 11)), "gotland": ((2,
         "sognefjord": ((2, 11), (32, 11)), "tjorn": ((3, 13), (17, 13))}   # from v104 mk104.py (mapid_build.board)
 VAL = {"Z": (100, 6, 10, 6, 1), "Z2": (100, 6, 30, 4, 1), "Z3": (100, 6, 30, 4, 1), "Z4": (100, 6, 30, 4, 2), "Z5": (100, 6, 30, 4, 2, 3, 2), "Z6": (100, 6, 30, 4, 2), "Z7": (100, 6, 30, 4, 2, 3, 2), "Z8": (100, 6, 30, 4, 2, 3, 2, 0), "Z9": (100, 6, 30, 4, 2, 3, 2, 0),
        "Z10": (100, 6, 30, 4, 2, 3, 2, 0), "Z11": (100, 6, 30, 4, 2, 3, 2, 0), "Z12": (100, 6, 30, 4, 2, 3, 2, 0),
-       "Z13": (100, 6, 30, 4, 2, 3, 2, 0), "S0": (100, 6, 30, 0, 2, 3, 2, 0)}
+       "Z13": (100, 6, 30, 4, 2, 3, 2, 0), "S0": (100, 6, 30, 0, 2, 3, 2, 0), "Z14": (100, 6, 30, 4, 2, 3, 2, 0)}
 EXTRA = {"Z9": {"track.share": (100, 3)}, "Z11": {"track.share": (100, 3)}, "Z12": {"track.share": (100, 3)},
-         "Z13": {"track.share": (100, 3)}, "S0": {"track.share": (100, 3)}}   # merged code (foetrack): build Z9 from a fresh mkup of the merged bots/v15
+         "Z13": {"track.share": (100, 3)}, "S0": {"track.share": (100, 3)}, "Z14": {"track.share": (100, 3)}}   # merged code (foetrack): build Z9 from a fresh mkup of the merged bots/v15
 
 
 def text(name, cells=None):

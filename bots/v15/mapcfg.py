@@ -353,3 +353,18 @@ MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4
 # losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
 # (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
 MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v110 guard.zone + track.share, fano seat A (core (3,3)) and hallands seat B (core (28,28)) only
+# (docs/build-v110-zone-guard-2026-12-01.md, experiments/2026-12-01-v110-zone-guard/mk110.py arms Z13 / Z14).
+# The user's distance-edge guard (source: user, docs/RULINGS.md 2026-12-01 16:1x): while an enemy builder is on my side
+# within r2 100 of my core, up to 2 guards (one per intruder) keep max_t(|me - t|_1 - (|enemy - t|_1 - 1)) low over the
+# spike stands that touch 2+ of my harvester / near-core line tiles, spike beside an urgent intruder (not within
+# Chebyshev 2 of my core block) or mine its next step; only spare builders walk / hold. The core shares the intruder it
+# sees (track.share). Local us-W/L: fano A RUSHT / CUTT / mirror seeds 1-9, 27 games, 0 flips; hallands B 26 games on
+# the pre-v81 base + 18 on the v81 base (seeds 1-6), 0 flips. Gain unproven: no faithful puppet the base loses to fires
+# here. Not taken: samso A (faithful TF puppet 0/6 -> 4/6 but RUSHT / mirror seed 1 W -> L), sognefjord B (mirror W -> L
+# 2). Marks: DL guard.zone spike / mine / go / hold, DL track.share pick.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
+                                                        "track.share": (100, 3)})
+MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
+                                                                    "track.share": (100, 3)})

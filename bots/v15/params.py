@@ -1987,16 +1987,20 @@ _p("land.deny_n", 2, UNDECIDED)
 # =====================================================================================================================
 _g("zguard")
 
-# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z]). While an enemy builder is seen within r2 of my
-#   core, the n of my builders I see with the lowest score max_t(|me - t|_1 - |enemy - t|_1) over the critical tiles t
-#   within Manhattan h of it (free tiles beside my harvesters, and beside my line within Chebyshev z of my core block)
-#   guard: a spike beside an urgent intruder (within Manhattan 2 of a critical tile, or standing still), else a mine on
-#   its next step, else a walk to a better-scoring tile within Manhattan 5, else hold. A guard with its own task guards
-#   only while urgent. Spends keep `keep`, obey the threat R* (world_econ.hold "zguard"), at most cap per builder.
+# guard.zone — v110 (False = off, the base): (r2, h, keep, cap, n[, z[, m[, busy_walk]]]). Intruders = enemy builders
+#   within r2 of my core on my side (seen, plus the track.share board's); threatened tiles = free tiles touching >= m of my
+#   harvesters / near-core (Chebyshev z) line tiles, within Manhattan h of an intruder (and among foetrack.cands when
+#   known). Each intruder (up to n) gets the lowest-scoring free builder of mine I see, score max_t(|me - t|_1 -
+#   (|intruder - t|_1 - 1)) (my build takes a round). A guard spikes beside an urgent intruder (Manhattan 2 of a
+#   threatened tile, or standing still; not within Chebyshev 2 of my core block), else mines its next step; only a spare
+#   builder (no task, idle or guarding last turn) takes a greedy step / holds. Spends keep `keep` (+ the threat R* while a
+#   turret threat is seen), at most cap per builder; skipped once the turn used 4 ms (zguard.py).
 #   Marks: DL guard.zone spike / mine / go / hold.
 #   왜: 사용자 아이디어 "거리 우위 수비"(출처: 사용자, docs/RULINGS.md 2026-12-01 16:1x): our builders did not answer
 #   enemy builders on our side (fano A sentinel (3,7), samso A tempo, hallands B (23,26) spike fort). Builders move only
-#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. 상태: switch (False; per-map overrides only).
+#   cardinally (Direction.is_cardinal) so Manhattan is the walking distance. Server losses: 93% of the enemy harmful
+#   builds beside our critical tiles came while no builder of ours kept the user's inequality (edge110.py, 527 games).
+#   출처: docs/build-v110-zone-guard-2026-12-01.md. 상태: switch (False; MAPCFG fano@3,3 and hallands@28,28 only).
 _p("guard.zone", False, SWITCH)
 
 # =====================================================================================================================

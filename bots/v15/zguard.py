@@ -23,15 +23,16 @@ orthogonal neighbour, one step short of t. Guards (several intruders get one eac
 the intruders by their nearness to a threatened tile each take the lowest-scoring free builder of mine I see, scored on
 the tiles that intruder is nearest to, up to n guards.
 Near = an intruder within Manhattan 2 of a threatened tile; urgent = near, or standing still since my last turn within 4.
-  act (Builder.turn, right after land.intercept; a guard with a task of its own acts only while urgent):
+  act (Builder.turn, right after land.intercept; a guard that is not spare (_spare) acts only while urgent):
   1. spike: an urgent intruder with no spike of mine within Chebyshev 1: a spike on a free tile Chebyshev 1 of it and
      orthogonally beside me (not ore, not within Chebyshev CORE_BAND of my core block: a spike blocks my own walks and
      line entrances);
   2. mine: an orthogonal neighbour of an urgent intruder that is nearer to its nearest threatened tile than it is (its next
      step), free and orthogonally beside me (at most 2 per intruder tile per guard);
   place (Builder.turn, after the home alerts and the raid, before the pulse / task branches):
-  3. one step to the best-scoring standable orthogonal neighbour, or hold when none scores better than my tile. A guard with a task of its own walks only while an intruder is near and my score is above 0, and
-     never holds (the economy keeps its builders; the user's "spare builders").
+  3. one step to the best-scoring standable orthogonal neighbour, or hold when none scores better than my tile. Only a
+     spare builder (no task, its last turn idle or guarding) walks or holds when busy_walk is 0; with busy_walk 1 a busy one
+     walks while an intruder is near and my score is above 0, and never holds (the user's "spare builders").
 Spends keep `keep` after the price, plus the threat R* while a turret threat (class 2) is seen (world_econ.b_threat_r, as
 mines.react), and obey world_econ.hold (kind "zguard"); at most `cap` spikes + mines per builder, one per 2 rounds. While a
 turret threat is seen, place does nothing (the rush answer and the economy keep the builders: fano A v RUSHT seed 1 went
