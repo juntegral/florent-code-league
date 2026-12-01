@@ -1,0 +1,473 @@
+$ /home/user/florent-code-league/.venv/bin/fcode run /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/up/v75 rules/probes/bots/f2_idle maps/inari.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/inari_v75.replay26
+[idle] team=Team.B CORE id=2 round=0 alive
+[idle] team=Team.B CORE id=2 round=1 alive
+[idle] team=Team.B BUILDER id=185254775 round=1 alive
+[idle] team=Team.B CORE id=2 round=2 alive
+[idle] team=Team.B BUILDER id=185254775 round=2 alive
+[idle] team=Team.B CORE id=2 round=3 alive
+[idle] team=Team.B BUILDER id=185254775 round=3 alive
+[idle] team=Team.B CORE id=2 round=4 alive
+[idle] team=Team.B BUILDER id=185254775 round=4 alive
+[idle] team=Team.B CORE id=2 round=5 alive
+[idle] team=Team.B BUILDER id=185254775 round=5 alive
+[idle] team=Team.B CORE id=2 round=6 alive
+[idle] team=Team.B BUILDER id=185254775 round=6 alive
+[idle] team=Team.B BUILDER id=185254775 round=7 alive
+[idle] team=Team.B BUILDER id=185254775 round=8 alive
+Completed turn 100
+[idle] team=Team.B CORE id=2 round=100 alive
+[idle] team=Team.B BUILDER id=185254775 round=100 alive
+Completed turn 200
+[idle] team=Team.B CORE id=2 round=200 alive
+[idle] team=Team.B BUILDER id=185254775 round=200 alive
+Completed turn 300
+[idle] team=Team.B CORE id=2 round=300 alive
+[idle] team=Team.B BUILDER id=185254775 round=300 alive
+Completed turn 400
+[idle] team=Team.B CORE id=2 round=400 alive
+[idle] team=Team.B BUILDER id=185254775 round=400 alive
+Completed turn 500
+[idle] team=Team.B CORE id=2 round=500 alive
+[idle] team=Team.B BUILDER id=185254775 round=500 alive
+Completed turn 600
+[idle] team=Team.B CORE id=2 round=600 alive
+[idle] team=Team.B BUILDER id=185254775 round=600 alive
+Completed turn 700
+[idle] team=Team.B CORE id=2 round=700 alive
+[idle] team=Team.B BUILDER id=185254775 round=700 alive
+Completed turn 800
+[idle] team=Team.B CORE id=2 round=800 alive
+[idle] team=Team.B BUILDER id=185254775 round=800 alive
+Completed turn 900
+[idle] team=Team.B CORE id=2 round=900 alive
+[idle] team=Team.B BUILDER id=185254775 round=900 alive
+Completed turn 1000
+{"replay": "/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/inari_v75.replay26", "winner": "A", "turns": 1000, "win_condition": "titanium_collected", "resign_message": null, "a_titanium": 73253, "a_titanium_collected": 75310, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 164, "b_units": 1, "b_buildings": 1}
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/schedcost.py bots/v15/race_sched_v90.py SCHEDS_V90
+inari (40, 11) final 75310 spend 5079 base 1534 scale_end 474 last_build_r 271
+   ops {'b': 174, 'm': 359} types {'conveyor': 120, 'harvester': 50, 'splitter': 4}
+   spend by type {'builder': 278, 'conveyor': 1122, 'harvester': 3605, 'splitter': 74}  part paid for live builders ~ 910
+   spawns [(0, 40, 10), (1, 39, 13), (2, 41, 10), (14, 40, 13), (67, 41, 10)] deaths [94, 98, 89, 89, 272]
+inari (2, 11) final 75310 spend 5079 base 1534 scale_end 474 last_build_r 271
+   ops {'b': 174, 'm': 359} types {'conveyor': 120, 'harvester': 50, 'splitter': 4}
+   spend by type {'builder': 278, 'conveyor': 1122, 'harvester': 3605, 'splitter': 74}  part paid for live builders ~ 910
+   spawns [(0, 3, 13), (1, 4, 10), (2, 2, 13), (14, 3, 10), (67, 2, 13)] deaths [94, 98, 89, 89, 272]
+varanger (32, 32) final 64440 spend 2802 base 1071 scale_end 359 last_build_r 999
+   ops {'b': 132, 'm': 163, 'p': 3, 'd': 1} types {'conveyor': 83, 'harvester': 27, 'splitter': 22}
+   spend by type {'builder': 301, 'conveyor': 654, 'harvester': 1480, 'splitter': 367}  part paid for live builders ~ 558
+   spawns [(0, 31, 31), (1, 31, 34), (2, 34, 32), (53, 32, 31), (904, 34, 34)] deaths [71, 75, 85, 996, None]
+varanger (2, 2) final 64440 spend 2802 base 1071 scale_end 359 last_build_r 999
+   ops {'b': 132, 'm': 163, 'p': 3, 'd': 1} types {'conveyor': 83, 'harvester': 27, 'splitter': 22}
+   spend by type {'builder': 301, 'conveyor': 654, 'harvester': 1480, 'splitter': 367}  part paid for live builders ~ 558
+   spawns [(0, 4, 4), (1, 4, 1), (2, 1, 3), (53, 3, 4), (904, 1, 1)] deaths [71, 75, 85, 996, None]
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/sat.py /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/inari_v75.json A
+collected end 75310 stored end 73253 resources_collected 75310 voltium_collected 0 first round with 80/round to the end 101 max rate 80
+mean rate per 50 rounds: [16.0, 50.4, 79.8, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0, 80.0]
+sim spend 5059 by type {'builder_bot': 279, 'conveyor': 1130, 'harvester': 3602, 'splitter': 48} end scale 483
+built at/after round 101 {'harvester': 18} cost {'harvester': 1589}
+harvesters 50 born rounds [6, 7, 8, 12, 13, 15, 17, 19, 24, 27, 30, 34, 36, 39, 43, 46, 48, 52, 55, 58, 59, 62, 68, 72, 75, 77, 82, 82, 86, 86, 89, 89, 122, 124, 129, 131, 133, 135, 137, 139, 156, 162, 180, 186, 215, 223, 241, 249, 997, 999]
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/dump.py /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/inari_v75.json A 101
+live belts at end 113 chain distance quantiles 1 4 8 11 19 unreachable 0
+as played: spend 5059 count-only harvesters 18 their cost 1589
+  b=1 builders kept to the end, purchases in last 18 rounds: cost 1405  saving 184  (minus keeping/spawning builders; a builder spawned late costs 30*scale)
+  b=2 builders kept to the end, purchases in last 9 rounds: cost 1369  saving 220  (minus keeping/spawning builders; a builder spawned late costs 30*scale)
+  b=3 builders kept to the end, purchases in last 6 rounds: cost 1398  saving 191  (minus keeping/spawning builders; a builder spawned late costs 30*scale)
+  b=4 builders kept to the end, purchases in last 5 rounds: cost 1463  saving 126  (minus keeping/spawning builders; a builder spawned late costs 30*scale)
+  b=6 builders kept to the end, purchases in last 3 rounds: cost 1569  saving 20  (minus keeping/spawning builders; a builder spawned late costs 30*scale)
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/inlets.py /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/inari_v75.replay26 A 60 110
+team A core (2, 11); window r60-109
+inlet (1, 11) conveyor/east built r97 first delivery r101 empty rounds in window 41 (last empty r100)
+     upstream harvesters (tile, chain distance to core, built r): [((4, 2), 14, 77), ((4, 2), 16, 77), ((5, 2), 17, 89), ((6, 2), 18, 86), ((7, 2), 19, 82)]
+inlet (1, 12) conveyor/east built r69 first delivery r99 empty rounds in window 39 (last empty r98)
+     upstream harvesters (tile, chain distance to core, built r): [((4, 21), 14, 75), ((4, 21), 16, 75), ((5, 21), 17, 82), ((6, 21), 18, 86), ((7, 21), 19, 89)]
+inlet (2, 10) conveyor/south built r22 first delivery r23 empty rounds in window 0 (last empty r-)
+     upstream harvesters (tile, chain distance to core, built r): [((2, 7), 3, 19), ((2, 7), 5, 19), ((2, 6), 6, 17), ((4, 3), 11, 34), ((5, 3), 12, 46)]
+inlet (2, 13) conveyor/north built r4 first delivery r11 empty rounds in window 0 (last empty r-)
+     upstream harvesters (tile, chain distance to core, built r): [((2, 16), 3, 7), ((2, 16), 5, 7), ((2, 17), 6, 15), ((4, 20), 11, 36), ((5, 20), 12, 30)]
+inlet (3, 10) conveyor/south built r2 first delivery r11 empty rounds in window 1 (last empty r60)
+     upstream harvesters (tile, chain distance to core, built r): [((3, 7), 3, 8), ((3, 7), 5, 8), ((3, 6), 6, 12), ((6, 3), 10, 43), ((7, 3), 11, 52)]
+inlet (3, 13) conveyor/north built r3 first delivery r9 empty rounds in window 0 (last empty r-)
+     upstream harvesters (tile, chain distance to core, built r): [((3, 16), 3, 6), ((3, 16), 5, 6), ((3, 17), 6, 13), ((6, 20), 10, 24), ((7, 20), 11, 27)]
+inlet (4, 11) conveyor/west built r73 first delivery r78 empty rounds in window 18 (last empty r77)
+     upstream harvesters (tile, chain distance to core, built r): [((8, 3), 12, 55), ((8, 3), 14, 55), ((13, 5), 15, 72), ((8, 2), 15, 58), ((13, 4), 16, 68)]
+inlet (4, 12) conveyor/west built r65 first delivery r66 empty rounds in window 6 (last empty r65)
+     upstream harvesters (tile, chain distance to core, built r): [((8, 20), 12, 39), ((8, 20), 14, 39), ((13, 18), 15, 59), ((8, 21), 15, 48), ((13, 19), 16, 62)]
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/tax.py /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/tax.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/04657006-90e0-4070-9220-8aa811de7af7_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/05c591b2-5580-4559-ae84-0e81fd5c24f9_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/05c591b2-5580-4559-ae84-0e81fd5c24f9_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/05c591b2-5580-4559-ae84-0e81fd5c24f9_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1b4483b5-0c3d-44c8-adfd-43f25b4dd877_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1ef28708-e83c-4405-9bd4-05c9c0af5111_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1ef28708-e83c-4405-9bd4-05c9c0af5111_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1ef28708-e83c-4405-9bd4-05c9c0af5111_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1ef28708-e83c-4405-9bd4-05c9c0af5111_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/1ef28708-e83c-4405-9bd4-05c9c0af5111_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/262055f9-5804-4974-aae3-19e9fc594a0e_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2b207881-bf02-45ac-be36-c5f03fd70de2_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2b207881-bf02-45ac-be36-c5f03fd70de2_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2de7f478-ede2-44e6-9ae0-a01a95b6fa62_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2f87da7b-22be-49d4-ad56-0f9ac081b0b0_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2f87da7b-22be-49d4-ad56-0f9ac081b0b0_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2f87da7b-22be-49d4-ad56-0f9ac081b0b0_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2f87da7b-22be-49d4-ad56-0f9ac081b0b0_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/2f87da7b-22be-49d4-ad56-0f9ac081b0b0_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3822476f-8bfa-493c-a00b-31412fd27647_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3822476f-8bfa-493c-a00b-31412fd27647_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3822476f-8bfa-493c-a00b-31412fd27647_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3822476f-8bfa-493c-a00b-31412fd27647_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3822476f-8bfa-493c-a00b-31412fd27647_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3da65e98-4869-4332-89d8-58f8549d0479_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3da65e98-4869-4332-89d8-58f8549d0479_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3da65e98-4869-4332-89d8-58f8549d0479_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3da65e98-4869-4332-89d8-58f8549d0479_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3e3b6184-70b6-494e-b98c-3cb67bb1616a_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3e3b6184-70b6-494e-b98c-3cb67bb1616a_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/3e3b6184-70b6-494e-b98c-3cb67bb1616a_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/46aa3808-2c1b-4a16-ae7e-edabcce3edb5_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/46aa3808-2c1b-4a16-ae7e-edabcce3edb5_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/46aa3808-2c1b-4a16-ae7e-edabcce3edb5_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/46aa3808-2c1b-4a16-ae7e-edabcce3edb5_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/46aa3808-2c1b-4a16-ae7e-edabcce3edb5_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50c3acfc-63ed-45e8-9670-219ebba223a3_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50c3acfc-63ed-45e8-9670-219ebba223a3_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50c3acfc-63ed-45e8-9670-219ebba223a3_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50c3acfc-63ed-45e8-9670-219ebba223a3_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50c3acfc-63ed-45e8-9670-219ebba223a3_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/50ea09c3-5227-4013-be35-4db29f55ce55_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/5c790319-756f-4877-a131-e46d53c8865f_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/5c790319-756f-4877-a131-e46d53c8865f_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/5c790319-756f-4877-a131-e46d53c8865f_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/5c790319-756f-4877-a131-e46d53c8865f_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/5c790319-756f-4877-a131-e46d53c8865f_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/65f87ae0-15d0-4081-9372-e0948c7b0336_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/65f87ae0-15d0-4081-9372-e0948c7b0336_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/65f87ae0-15d0-4081-9372-e0948c7b0336_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/65f87ae0-15d0-4081-9372-e0948c7b0336_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/65f87ae0-15d0-4081-9372-e0948c7b0336_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6f866e8f-b3a2-496f-bc93-29b67c8d532c_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6ffd100a-bff9-420d-800c-cc6e39cfd8e5_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6ffd100a-bff9-420d-800c-cc6e39cfd8e5_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6ffd100a-bff9-420d-800c-cc6e39cfd8e5_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6ffd100a-bff9-420d-800c-cc6e39cfd8e5_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/6ffd100a-bff9-420d-800c-cc6e39cfd8e5_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7beac490-a056-4d68-8377-367aa56fa0cc_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7beac490-a056-4d68-8377-367aa56fa0cc_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7beac490-a056-4d68-8377-367aa56fa0cc_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7beac490-a056-4d68-8377-367aa56fa0cc_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7beac490-a056-4d68-8377-367aa56fa0cc_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7d1d4735-6e9d-497a-9173-a915c3461232_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7d1d4735-6e9d-497a-9173-a915c3461232_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/7d1d4735-6e9d-497a-9173-a915c3461232_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/87ed7706-995b-41bd-87f6-bfa458f813ed_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/87ed7706-995b-41bd-87f6-bfa458f813ed_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/87ed7706-995b-41bd-87f6-bfa458f813ed_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/87ed7706-995b-41bd-87f6-bfa458f813ed_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/87ed7706-995b-41bd-87f6-bfa458f813ed_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/93673d06-ab57-4a64-8fa0-dee955f895c2_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/93673d06-ab57-4a64-8fa0-dee955f895c2_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_6.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/c632af82-dae4-4d41-b9d8-ed7cfc118d9f_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fb39a75e-2548-4891-8cc4-dab6a2a78bc3_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fb39a75e-2548-4891-8cc4-dab6a2a78bc3_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fb39a75e-2548-4891-8cc4-dab6a2a78bc3_game_7.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_1.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_2.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_3.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_4.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_5.json /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec/fe309192-1fdb-4c94-8aed-301dffd1bb3a_game_6.json
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/taxsum.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/tax.jsonl
+Clankers: games 41, mean rounds 992, spend 3507, base 1317, total tax 2243
+   mine        built    1.0  own price    17.4  tax on later buys     0.3  alive at end   0.0
+   barrier     built    0.1  own price     0.6  tax on later buys     0.2  alive at end   0.0
+   conveyor    built   72.8  own price   572.9  tax on later buys   452.6  alive at end  56.5
+   launcher    built    2.2  own price   130.5  tax on later buys     1.2  alive at end   0.0
+   spike       built   21.9  own price  1267.4  tax on later buys   362.9  alive at end   2.9
+   builder_bot built   10.5  own price   710.4  tax on later buys  1142.8  alive at end   5.6
+   harvester   built   14.8  own price   808.0  tax on later buys   282.8  alive at end   6.2
+TF: games 64, mean rounds 410, spend 3693, base 1236, total tax 2505
+   mine        built    1.8  own price    33.1  tax on later buys     3.8  alive at end   0.6
+   barrier     built    1.5  own price    14.0  tax on later buys     9.6  alive at end   1.0
+   conveyor    built   61.4  own price   497.6  tax on later buys   386.5  alive at end  49.0
+   launcher    built    1.8  own price    68.5  tax on later buys    21.4  alive at end   0.2
+   spike       built    9.1  own price   551.5  tax on later buys   471.2  alive at end   6.4
+   builder_bot built    9.6  own price   718.2  tax on later buys  1081.6  alive at end   5.5
+   harvester   built   14.3  own price   944.0  tax on later buys   254.9  alive at end   6.6
+   sentinel    built    8.1  own price   865.8  tax on later buys   276.4  alive at end   3.0
+us vs Clankers: games 41, mean rounds 992, spend 2797, base 1131, total tax 1718
+   mine        built   30.4  own price   420.9  tax on later buys    37.4  alive at end   4.6
+   barrier     built    0.7  own price     4.6  tax on later buys     5.1  alive at end   0.2
+   conveyor    built   44.9  own price   354.5  tax on later buys   132.9  alive at end  17.1
+   launcher    built    2.2  own price   108.6  tax on later buys    26.4  alive at end   0.2
+   spike       built   18.9  own price   999.8  tax on later buys   532.4  alive at end   7.7
+   builder_bot built    6.7  own price   372.9  tax on later buys   842.6  alive at end   4.5
+   harvester   built    8.2  own price   451.1  tax on later buys    76.0  alive at end   2.8
+   gunner      built    0.9  own price    51.9  tax on later buys    63.0  alive at end   0.8
+   sentinel    built    0.3  own price    32.4  tax on later buys     2.4  alive at end   0.0
+us vs TF: games 64, mean rounds 410, spend 2608, base 911, total tax 1736
+   mine        built    9.9  own price   152.7  tax on later buys    38.2  alive at end   5.6
+   barrier     built    0.3  own price     1.2  tax on later buys     1.1  alive at end   0.1
+   conveyor    built   43.6  own price   342.5  tax on later buys   271.4  alive at end  34.8
+   launcher    built    0.8  own price    42.2  tax on later buys    10.9  alive at end   0.1
+   spike       built   11.6  own price   702.4  tax on later buys   428.8  alive at end   6.3
+   builder_bot built    5.9  own price   326.0  tax on later buys   727.5  alive at end   3.3
+   harvester   built    9.7  own price   683.7  tax on later buys   135.2  alive at end   3.5
+   gunner      built    0.9  own price    54.7  tax on later buys    27.7  alive at end   0.6
+   sentinel    built    2.8  own price   303.0  tax on later buys    94.6  alive at end   1.9
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/coredmg.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec
+('Clankers', 'L', 'titanium_collected') games 39
+    {'our_sentinel_shots_on_their_core': 1.3, 'their_core_dmg': -22.6, 'their_heals_on_their_core': 5.9, 'their_tle': 1.6}
+('Clankers', 'W', 'core_destroyed') games 1
+    {'our_sentinel_shots_on_their_core': 35.0, 'their_core_dmg': -630.0, 'their_heals_on_their_core': 30.0}
+('Clankers', 'W', 'titanium_collected') games 1
+    {}
+('TF', 'L', 'core_destroyed') games 43
+    {'enemy_sentinel_shots_on_our_core': 93.9, 'our_core_dmg': -1690.3, 'our_heals_on_our_core': 298.4, 'our_sentinel_shots_on_their_core': 0.7, 'their_core_dmg': -12.6, 'their_heals_on_their_core': 2.8}
+('TF', 'L', 'titanium_collected') games 2
+    {}
+('TF', 'W', 'core_destroyed') games 12
+    {'enemy_sentinel_shots_on_our_core': 7.2, 'our_core_dmg': -129.0, 'our_heals_on_our_core': 32.7, 'our_sentinel_shots_on_their_core': 37.3, 'their_core_dmg': -672.0, 'their_heals_on_their_core': 41.5}
+('TF', 'W', 'titanium_collected') games 7
+    {}
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/sentspots.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec TF
+('dovre', 'A') games 5 W 5 no sentinel shots on our core
+('dovre', 'B') games 4 W 2 no sentinel shots on our core
+('fano', 'A') games 6 W 0
+    tile (8, 0): in 3 games, born r106..r106 (median r106), shots on core 75
+    tile (4, 9): in 3 games, born r20..r20 (median r20), shots on core 3
+    tile (3, 8): in 3 games, born r155..r155 (median r155), shots on core 3
+    tile (9, 4): in 3 games, born r141..r141 (median r141), shots on core 24
+    tile (9, 3): in 3 games, born r79..r79 (median r79), shots on core 78
+    tile (0, 8): in 3 games, born r47..r47 (median r47), shots on core 6
+    tile (3, 7): in 3 games, born r73..r73 (median r73), shots on core 66
+    tile (2, 3): in 3 games, born r83..r83 (median r83), shots on core 42
+('fano', 'B') games 5 W 0
+    tile (14, 12): in 8 games, born r143..r185 (median r175), shots on core 56
+    tile (11, 6): in 6 games, born r40..r424 (median r40), shots on core 26
+    tile (15, 7): in 5 games, born r31..r31 (median r31), shots on core 17
+    tile (14, 9): in 4 games, born r59..r62 (median r62), shots on core 22
+    tile (12, 6): in 4 games, born r49..r49 (median r49), shots on core 22
+    tile (13, 9): in 4 games, born r71..r384 (median r364), shots on core 56
+    tile (8, 15): in 4 games, born r126..r272 (median r161), shots on core 24
+    tile (15, 14): in 3 games, born r100..r125 (median r100), shots on core 17
+('hallands', 'A') games 6 W 6 no sentinel shots on our core
+('hallands', 'B') games 6 W 0
+    tile (29, 25): in 6 games, born r472..r472 (median r472), shots on core 90
+    tile (29, 24): in 6 games, born r457..r457 (median r457), shots on core 48
+    tile (24, 24): in 6 games, born r80..r80 (median r80), shots on core 36
+    tile (29, 23): in 6 games, born r439..r439 (median r439), shots on core 42
+    tile (28, 26): in 6 games, born r307..r307 (median r307), shots on core 90
+    tile (26, 25): in 6 games, born r284..r284 (median r284), shots on core 66
+('samso', 'A') games 7 W 0
+    tile (4, 0): in 8 games, born r52..r416 (median r52), shots on core 133
+    tile (8, 1): in 7 games, born r44..r44 (median r44), shots on core 26
+    tile (5, 8): in 4 games, born r166..r307 (median r166), shots on core 60
+    tile (0, 10): in 4 games, born r178..r351 (median r178), shots on core 37
+    tile (9, 6): in 4 games, born r119..r164 (median r119), shots on core 4
+    tile (4, 11): in 4 games, born r163..r292 (median r163), shots on core 10
+    tile (0, 2): in 3 games, born r90..r258 (median r90), shots on core 59
+    tile (3, 3): in 3 games, born r77..r77 (median r77), shots on core 18
+('samso', 'B') games 6 W 6
+    tile (22, 25): in 4 games, born r159..r197 (median r197), shots on core 18
+    tile (17, 23): in 4 games, born r93..r102 (median r102), shots on core 14
+    tile (25, 24): in 4 games, born r167..r174 (median r174), shots on core 22
+    tile (25, 17): in 2 games, born r205..r205 (median r205), shots on core 8
+    tile (21, 15): in 2 games, born r140..r140 (median r140), shots on core 2
+    tile (20, 18): in 2 games, born r128..r128 (median r128), shots on core 4
+    tile (17, 24): in 2 games, born r102..r102 (median r102), shots on core 10
+    tile (19, 23): in 2 games, born r120..r120 (median r120), shots on core 8
+('sognefjord', 'A') games 7 W 0
+    tile (3, 15): in 6 games, born r128..r549 (median r130), shots on core 66
+    tile (2, 16): in 5 games, born r149..r254 (median r150), shots on core 49
+    tile (2, 17): in 5 games, born r155..r160 (median r155), shots on core 26
+    tile (7, 16): in 5 games, born r138..r140 (median r140), shots on core 72
+    tile (3, 17): in 4 games, born r154..r161 (median r161), shots on core 22
+    tile (6, 7): in 2 games, born r351..r526 (median r526), shots on core 6
+    tile (7, 7): in 2 games, born r321..r493 (median r493), shots on core 6
+    tile (8, 11): in 2 games, born r341..r425 (median r425), shots on core 8
+('sognefjord', 'B') games 5 W 0
+    tile (33, 17): in 3 games, born r159..r160 (median r160), shots on core 17
+    tile (32, 17): in 3 games, born r134..r154 (median r154), shots on core 30
+    tile (30, 9): in 3 games, born r145..r208 (median r208), shots on core 19
+    tile (29, 9): in 2 games, born r136..r636 (median r636), shots on core 17
+    tile (28, 15): in 2 games, born r356..r485 (median r485), shots on core 24
+    tile (33, 16): in 2 games, born r100..r100 (median r100), shots on core 18
+    tile (29, 15): in 2 games, born r195..r195 (median r195), shots on core 24
+    tile (32, 15): in 2 games, born r104..r153 (median r153), shots on core 11
+('tjorn', 'A') games 3 W 0
+    tile (7, 10): in 6 games, born r9..r62 (median r62), shots on core 150
+    tile (0, 9): in 3 games, born r101..r108 (median r108), shots on core 19
+    tile (3, 8): in 3 games, born r116..r117 (median r117), shots on core 337
+    tile (3, 11): in 2 games, born r179..r179 (median r179), shots on core 2
+    tile (3, 12): in 2 games, born r185..r185 (median r185), shots on core 2
+    tile (4, 10): in 2 games, born r181..r181 (median r181), shots on core 4
+    tile (3, 9): in 2 games, born r172..r172 (median r172), shots on core 274
+    tile (4, 8): in 1 games, born r109..r109 (median r109), shots on core 106
+('tjorn', 'B') games 4 W 0
+    tile (18, 8): in 7 games, born r53..r158 (median r105), shots on core 38
+    tile (17, 8): in 4 games, born r131..r137 (median r131), shots on core 287
+    tile (14, 10): in 4 games, born r9..r9 (median r9), shots on core 19
+    tile (17, 10): in 4 games, born r108..r140 (median r108), shots on core 16
+    tile (13, 10): in 3 games, born r116..r116 (median r116), shots on core 402
+    tile (17, 9): in 3 games, born r124..r124 (median r124), shots on core 48
+    tile (17, 12): in 1 games, born r114..r114 (median r114), shots on core 19
+    tile (18, 9): in 1 games, born r148..r148 (median r148), shots on core 2
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/tilehist.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec hallands B TF 29,25 29,24 24,24 29,23 28,26 26,25
+== 3da65e98-4869-4332-89d8-58f8549d0479_game_7 ver 70 result 0.0 core_destroyed 502
+    B spike (28, 26) born 480 died None hp_min 40
+    A sentinel (29, 25) born 472 died None hp_min 28
+    A sentinel (29, 24) born 457 died 475 hp_min -8
+    A sentinel (24, 24) born 80 died 108 hp_min -8
+    A sentinel (29, 23) born 439 died 453 hp_min -8
+    B mine (29, 24) born 56 died 453 hp_min -1
+    B mine (29, 25) born 53 died 465 hp_min -1
+    B mine (26, 25) born 70 died 70 hp_min 5
+    A sentinel (28, 26) born 307 died 342 hp_min -8
+    B spike (29, 23) born 462 died None hp_min 40
+    A sentinel (26, 25) born 284 died 306 hp_min -8
+      ev [444, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [445, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [446, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [447, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [448, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [449, 'heal', 886320482, 'A', 30, 23, 29, 23]
+      ev [451, 'attack', 886320482, 'A', 30, 24, 29, 24]
+      ev [452, 'attack', 886320482, 'A', 30, 24, 29, 24]
+      ev [453, 'attack', 886320482, 'A', 30, 24, 29, 24]
+      ev [463, 'attack', 886320482, 'A', 30, 25, 29, 25]
+      ev [464, 'attack', 886320482, 'A', 30, 25, 29, 25]
+      ev [465, 'attack', 886320482, 'A', 30, 25, 29, 25]
+      ev [482, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [483, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [484, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [486, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [487, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [488, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [490, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [491, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [492, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [494, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [495, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [496, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [498, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [499, 'heal', 886320482, 'A', 30, 25, 29, 25]
+      ev [500, 'heal', 886320482, 'A', 30, 25, 29, 25]
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/pitfire.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec sognefjord
+sognefjord {'launchers': 123, 'throws': 0, 'sentinel_reach': 88, 'throws_sentinel_reach': 0, 'gunner_reach': 88, 'throws_gunner_reach': 0, ('opp', 'TF'): 60, ('opp', 'Clankers'): 63}
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/seatseries.py ops/scoreboard_rows.jsonl 55
+TF (645 games, v>=55)
+    A: p=0.37 over 15 maps (no data -), series 0.24, +0.1 on one cell -> +12.0/1000 series
+    B: p=0.37 over 15 maps (no data -), series 0.23, +0.1 on one cell -> +11.9/1000 series
+Clankers (593 games, v>=55)
+    A: p=0.29 over 15 maps (no data -), series 0.11, +0.1 on one cell -> +8.2/1000 series
+    B: p=0.41 over 15 maps (no data -), series 0.30, +0.1 on one cell -> +13.2/1000 series
+Coreflood (266 games, v>=55)
+    A: p=0.56 over 15 maps (no data -), series 0.64, +0.1 on one cell -> +13.8/1000 series
+    B: p=0.51 over 15 maps (no data -), series 0.52, +0.1 on one cell -> +14.6/1000 series
+Merch Trader (132 games, v>=55)
+    A: p=0.24 over 11 maps (no data inari,lofoten,samso,senja), series 0.06, +0.1 on one cell -> +5.6/1000 series
+    B: p=0.30 over 11 maps (no data inari,lofoten,samso,senja), series 0.13, +0.1 on one cell -> +9.0/1000 series
+Pantheon (41 games, v>=55)
+    A: p=0.21 over 7 maps (no data aland,andoya,gotland,inari,lofoten,samso,sognefjord,varanger), series 0.04, +0.1 on one cell -> +4.6/1000 series
+    B: p=0.11 over 11 maps (no data inari,lofoten,samso,varanger), series 0.00, +0.1 on one cell -> +1.0/1000 series
+Fable Maximus (49 games, v>=55)
+    A: p=0.00 over 9 maps (no data inari,lofoten,oresund,samso,senja,varanger), series 0.00, +0.1 on one cell -> +0.0/1000 series
+    B: p=0.44 over 9 maps (no data gotland,inari,lofoten,samso,senja,varanger), series 0.38, +0.1 on one cell -> +14.1/1000 series
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/seatseries.py ops/scoreboard_rows.jsonl 70
+TF (85 games, v>=70)
+    A: p=0.30 over 8 maps (no data aland,andoya,gotland,heimaey,lofoten,oresund,senja), series 0.12, +0.1 on one cell -> +8.6/1000 series
+    B: p=0.19 over 8 maps (no data aland,andoya,gotland,heimaey,lofoten,oresund,senja), series 0.03, +0.1 on one cell -> +3.4/1000 series
+Clankers (82 games, v>=70)
+    A: p=0.25 over 8 maps (no data aland,andoya,gotland,heimaey,lofoten,oresund,senja), series 0.07, +0.1 on one cell -> +6.3/1000 series
+    B: p=0.29 over 8 maps (no data aland,andoya,gotland,heimaey,lofoten,oresund,senja), series 0.11, +0.1 on one cell -> +8.2/1000 series
+Coreflood (0 games, v>=70)
+Merch Trader (0 games, v>=70)
+Pantheon (0 games, v>=70)
+Fable Maximus (0 games, v>=70)
+EXIT 0
+
+$ python3 -I experiments/2026-12-01-rule-mining/misc.py experiments/2026-12-01-rule-mining/out/sel_v70_open.jsonl /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/dec ops/scoreboard_rows.jsonl
+## 1. tiebreak conditions of server games (version >= 55), by (cond, result)
+[(('titanium_collected', 0.0), 683), (('titanium_collected', 1.0), 397), (('core_destroyed', 0.0), 371), (('core_destroyed', 1.0), 237), (('coinflip', 1.0), 27), (('harvesters', 0.0), 22), (('coinflip', 0.0), 19), (('titanium_stored', 0.0), 14), (('harvesters', 1.0), 12)]
+harvesters [(('varanger', 'TF', 0.0), 22), (('varanger', 'TF', 1.0), 7), (('varanger', 'Merch Trader', 1.0), 5)]
+coinflip [(('oresund', 'TF', 1.0), 12), (('oresund', 'TF', 0.0), 8), (('inari', 'TF', 0.0), 5), (('inari', 'TF', 1.0), 4), (('oresund', 'Merch Trader', 1.0), 4), (('oresund', 'Merch Trader', 0.0), 3), (('varanger', 'Coreflood', 1.0), 3), (('inari', 'Coreflood', 0.0), 2), (('inari', 'Coreflood', 1.0), 1), (('oresund', 'Coreflood', 0.0), 1), (('oresund', 'Coreflood', 1.0), 1), (('oresund', 'Cookie SE', 1.0), 1)]
+titanium_stored [(('inari', 'TF', 0.0), 7), (('varanger', 'TF', 0.0), 6), (('oresund', 'TF', 0.0), 1)]
+
+## 2. seat per series: number of distinct seats per match id
+Counter({1: 592})
+
+## 3. our mines vs kills (rows, version >= 70, open maps)
+Clankers games 63 mines/game 38.2 mines that killed/game 0.35
+TF games 65 mines/game 9.7 mines that killed/game 0.55
+
+## 4. TF Voltium harvesters and Voltium collected vs our result (map, our seat, result)
+('dovre', 'A', 'W') games 5 TF V harvesters [3, 3, 3, 3, 3] TF V collected [0, 0, 0, 0, 0] first V harvester r [38, 38, 38, 38, 38]
+('dovre', 'B', 'L') games 2 TF V harvesters [5, 5] TF V collected [0, 0] first V harvester r [105, 105]
+('dovre', 'B', 'W') games 2 TF V harvesters [3, 3] TF V collected [0, 0] first V harvester r [113, 113]
+('fano', 'A', 'L') games 6 TF V harvesters [3, 3, 3, 3, 3, 3] TF V collected [830, 630, 630, 830, 830, 630] first V harvester r [11, 11, 11, 11, 11, 11]
+('fano', 'B', 'L') games 5 TF V harvesters [3, 13, 3, 13, 3] TF V collected [1070, 1360, 1670, 1360, 1070] first V harvester r [11, 11, 11, 11, 11]
+('hallands', 'A', 'W') games 6 TF V harvesters [1, 1, 1, 1, 1, 1] TF V collected [0, 0, 0, 0, 0, 0] first V harvester r [25, 25, 25, 25, 25, 25]
+('hallands', 'B', 'L') games 6 TF V harvesters [3, 3, 3, 3, 3, 3] TF V collected [950, 950, 950, 950, 950, 950] first V harvester r [29, 29, 29, 29, 29, 29]
+('samso', 'A', 'L') games 7 TF V harvesters [2, 5, 2, 2, 2, 2, 2] TF V collected [540, 930, 510, 840, 840, 840, 540] first V harvester r [20, 20, 20, 20, 20, 20, 20]
+('samso', 'B', 'W') games 6 TF V harvesters [3, 3, 3, 3, 3, 3] TF V collected [1110, 670, 940, 940, 1110, 670] first V harvester r [20, 20, 20, 20, 20, 20]
+('sognefjord', 'A', 'L') games 7 TF V harvesters [3, 3, 2, 2, 2, 2, 2] TF V collected [1830, 260, 520, 530, 540, 530, 540] first V harvester r [44, 44, 46, 46, 46, 46, 46]
+('sognefjord', 'B', 'L') games 5 TF V harvesters [3, 2, 3, 2, 2] TF V collected [1310, 480, 1030, 510, 480] first V harvester r [36, 48, 36, 48, 48]
+('tjorn', 'A', 'L') games 3 TF V harvesters [1, 1, 1] TF V collected [1730, 1730, 1200] first V harvester r [4, 4, 4]
+('tjorn', 'B', 'L') games 4 TF V harvesters [1, 1, 1, 1] TF V collected [1350, 1350, 1350, 350] first V harvester r [4, 4, 4, 4]
+
+## 5. enemy launchers on sognefjord: birth and life
+TF launchers 60 born median 5.0 life median 2.0
+Clankers launchers 63 born median 317 life median 1
+
+## 6. games decided by titanium collected: margin, our stored at end and 50 rounds before
+fano B L margin(them-us) 13040 our stored r999 26 r950 45
+fano B L margin(them-us) 13320 our stored r999 48 r950 59
+tjorn B L margin(them-us) 13260 our stored r999 2044 r950 2074
+tjorn A L margin(them-us) 12580 our stored r999 57 r950 120
+fano A L margin(them-us) 13310 our stored r999 10 r950 76
+fano B L margin(them-us) 13270 our stored r999 18 r950 99
+tjorn B L margin(them-us) 12520 our stored r999 2107 r950 2230
+dovre B L margin(them-us) 3000 our stored r999 579 r950 910
+fano A L margin(them-us) 9340 our stored r999 31 r950 95
+tjorn B L margin(them-us) 10950 our stored r999 48 r950 75
+dovre B L margin(them-us) 2650 our stored r999 712 r950 868
+fano B L margin(them-us) 12180 our stored r999 34 r950 76
+fano B L margin(them-us) 12510 our stored r999 35 r950 60
+tjorn B L margin(them-us) 12790 our stored r999 2000 r950 2147
+dovre B L margin(them-us) 3160 our stored r999 603 r950 907
+fano B L margin(them-us) 13410 our stored r999 16 r950 22
+samso B L margin(them-us) 29050 our stored r999 40 r950 9
+sognefjord B L margin(them-us) 16000 our stored r999 12 r950 245
+tjorn B L margin(them-us) 13210 our stored r999 2675 r950 2680
+dovre A L margin(them-us) 5630 our stored r999 332 r950 955
+fano A L margin(them-us) 14200 our stored r999 647 r950 618
+samso A L margin(them-us) 28470 our stored r999 20 r950 23
+sognefjord A L margin(them-us) 17300 our stored r999 64 r950 197
+tjorn A L margin(them-us) 11790 our stored r999 39 r950 87
+hallands A L margin(them-us) 19240 our stored r999 16 r950 36
+dovre A L margin(them-us) 310 our stored r999 71 r950 239
+samso A L margin(them-us) 29150 our stored r999 69 r950 163
+fano A L margin(them-us) 13090 our stored r999 33 r950 74
+tjorn A L margin(them-us) 11970 our stored r999 63 r950 62
+sognefjord A L margin(them-us) 17240 our stored r999 73 r950 189
+fano B L margin(them-us) 12800 our stored r999 31 r950 57
+sognefjord B W margin(them-us) -7890 our stored r999 1793 r950 2447
+tjorn B L margin(them-us) 11310 our stored r999 2200 r950 1886
+dovre B L margin(them-us) 3730 our stored r999 830 r950 762
+hallands B L margin(them-us) 16340 our stored r999 52 r950 34
+dovre A L margin(them-us) 15560 our stored r999 35 r950 259
+samso A L margin(them-us) 25740 our stored r999 42 r950 21
+fano A L margin(them-us) 12010 our stored r999 42 r950 27
+tjorn A L margin(them-us) 13050 our stored r999 16 r950 204
+sognefjord A L margin(them-us) 17010 our stored r999 41 r950 323
+
+## 7. idle hoard: games with >= 300 rounds at >= 500 Ti stored, by (result, win condition)
+[(('L', 'core_destroyed', False), 43), (('L', 'titanium_collected', False), 32), (('L', 'titanium_collected', True), 9), (('W', 'core_destroyed', False), 12), (('W', 'core_destroyed', True), 1), (('W', 'titanium_collected', False), 2), (('W', 'titanium_collected', True), 6)]
+Counter({('Clankers', 'tjorn', 'B'): 6, ('Clankers', 'dovre', 'B'): 2, ('Clankers', 'dovre', 'A'): 1})
+tjorn B v Clankers 2b207881 ver 70 [(100, 558, 150, 0, 510), (300, 1058, 150, 0, 3010), (500, 1558, 150, 0, 5980), (900, 1954, 150, 1, 11920), (999, 2044, 150, 3, 13410)]
+tjorn B v Clankers fb39a75e ver 71 [(100, 558, 150, 0, 400), (300, 1058, 150, 0, 2900), (500, 1558, 150, 0, 5850), (900, 2132, 150, 0, 11380), (999, 2107, 150, 4, 12670)]
+tjorn B v Clankers 05c591b2 ver 72 [(100, 600, 210, 1, 400), (300, 910, 270, 0, 2740), (500, 65, 270, 1, 4670), (900, 48, 270, 1, 9970), (999, 48, 270, 1, 11220)]
+tjorn B v Clankers 3e3b6184 ver 71 [(100, 558, 150, 0, 490), (300, 1058, 150, 0, 3100), (500, 1558, 150, 0, 6100), (900, 2063, 150, 0, 11620), (999, 2000, 150, 4, 12940)]
+tjorn B v Clankers 2f87da7b ver 78 [(100, 560, 150, 0, 440), (300, 1060, 150, 0, 2940), (500, 1560, 150, 0, 5870), (900, 2560, 150, 0, 11870), (999, 2675, 150, 2, 13360)]
+tjorn B v Clankers 6ffd100a ver 78 [(100, 558, 150, 0, 530), (300, 1058, 150, 0, 3030), (500, 1558, 150, 0, 6010), (900, 1471, 700, 4, 11560), (999, 2200, 1590, 6, 12900)]
+
+## 8. Voltium is not in titanium_collected (server result JSON vs replay rows)
+3da65e98-4869 A result 2690 rows titanium 2690 resources 3800 voltium 1110
+3da65e98-4869 B result 3130 rows titanium 3130 resources 4200 voltium 1070
+3da65e98-4869 A result 800 rows titanium 800 resources 1870 voltium 1070
+3da65e98-4869 B result 1040 rows titanium 1040 resources 1600 voltium 560
+EXIT 0
+
+$ /home/user/florent-code-league/.venv/bin/fcode run experiments/2026-12-01-rule-mining/probe_movedestroy rules/probes/bots/f2_idle maps/dev/dev_open12.map26 --seed 1 --tle 10 --json --replay /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/rm1.replay26
+[idle] team=Team.B CORE id=2 round=0 alive
+[idle] team=Team.B CORE id=2 round=1 alive
+RM1 r1 built conveyor Position(x=1, y=0) scale 121.0
+[idle] team=Team.B BUILDER id=185254775 round=1 alive
+[idle] team=Team.B CORE id=2 round=2 alive
+[idle] team=Team.B BUILDER id=185254775 round=2 alive
+[idle] team=Team.B CORE id=2 round=3 alive
+RM1 r3 built conveyor Position(x=2, y=0) scale 122.0
+[idle] team=Team.B BUILDER id=185254775 round=3 alive
+[idle] team=Team.B CORE id=2 round=4 alive
+RM1 r4 after move: can_destroy(Position(x=1, y=0))=True can_act=True scale=122.0
+RM1 r4 destroy after move OK; scale now 121.0 can_build_barrier(other)=False
+[idle] team=Team.B BUILDER id=185254775 round=4 alive
+[idle] team=Team.B CORE id=2 round=5 alive
+RM1 r5 next round: scale 121.0 building at Position(x=1, y=0) = None
+[idle] team=Team.B BUILDER id=185254775 round=5 alive
+[idle] team=Team.B CORE id=2 round=6 alive
+[idle] team=Team.B BUILDER id=185254775 round=6 alive
+[idle] team=Team.B BUILDER id=185254775 round=7 alive
+[idle] team=Team.B BUILDER id=185254775 round=8 alive
+Completed turn 100
+[idle] team=Team.B CORE id=2 round=100 alive
+[idle] team=Team.B BUILDER id=185254775 round=100 alive
+Completed turn 200
+[idle] team=Team.B CORE id=2 round=200 alive
+[idle] team=Team.B BUILDER id=185254775 round=200 alive
+Completed turn 300
+[idle] team=Team.B CORE id=2 round=300 alive
+[idle] team=Team.B BUILDER id=185254775 round=300 alive
+Completed turn 400
+[idle] team=Team.B CORE id=2 round=400 alive
+[idle] team=Team.B BUILDER id=185254775 round=400 alive
+Completed turn 500
+[idle] team=Team.B CORE id=2 round=500 alive
+[idle] team=Team.B BUILDER id=185254775 round=500 alive
+Completed turn 600
+[idle] team=Team.B CORE id=2 round=600 alive
+[idle] team=Team.B BUILDER id=185254775 round=600 alive
+Completed turn 700
+[idle] team=Team.B CORE id=2 round=700 alive
+[idle] team=Team.B BUILDER id=185254775 round=700 alive
+Completed turn 800
+[idle] team=Team.B CORE id=2 round=800 alive
+[idle] team=Team.B BUILDER id=185254775 round=800 alive
+Completed turn 900
+[idle] team=Team.B CORE id=2 round=900 alive
+[idle] team=Team.B BUILDER id=185254775 round=900 alive
+Completed turn 1000
+{"replay": "/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/rm/rm1.replay26", "winner": "B", "turns": 1000, "win_condition": "titanium_stored", "resign_message": null, "a_titanium": 2964, "a_titanium_collected": 0, "b_titanium": 2970, "b_titanium_collected": 0, "a_units": 1, "a_buildings": 2, "b_units": 1, "b_buildings": 1}
+EXIT 0
+
