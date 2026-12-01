@@ -31,6 +31,10 @@ ARMS = {
     # gate_tur (ring.py v101): an enemy turret within Chebyshev 3 of my core block, or a sentinel / gunner within 4, by r150
     "T": (FULL, {"orth": True, "gate_tur": (3, 4), "gate_by": 150}),
     "TN": (NOC, {"orth": True, "gate_tur": (3, 4), "gate_by": 150}),
+    "TK": (FULL, {"orth": True, "gate_tur": (3, 4), "gate_by": 150, "keep": 100}),   # T, each build leaves >= 100 Ti
+    "R1O": (((27, 27),), {"orth": True}),
+    "ROK": (FULL, {"orth": True, "keep": 200}),
+    "MO": (((27, 27, "m"), (30, 27, "m"), (27, 30, "m"), (24, 25, "m")), {"orth": True}),   # cheap: mines only (6 Ti base)
 }
 
 
