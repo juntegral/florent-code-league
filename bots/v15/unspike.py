@@ -16,6 +16,7 @@ Sources of a target (an enemy spike E in my memory, not held bad):
   zone  E stands within `radius` (Chebyshev) of my core block, and no friendly builder I see is nearer to E
 State on the builder: b.us (None or {"E", "G", "since", "gr", "src", "badg"}), b.us_bad (E -> round its bad mark ends)."""
 from fcode import EntityType, Position
+import world_econ
 import spikes
 from run_dlog import dl, p4
 from params import HEAL_HP  # noqa: E402
@@ -205,6 +206,10 @@ def step(b, ct, r):
     if us["G"] is None:
         if ct.get_global_resources() < ct.get_spike_cost() + cf["reserve"]:
             return True             # beside the spot, waiting for the titanium (the clock runs)
+        c = b.core_xy() if us["src"] == "job" else None
+        if c is not None and (E % W - c[0]) ** 2 + (E // W - c[1]) ** 2 > b.cfg["defense"]["rush_r2"] and \
+                world_econ.hold(b, ct, "unspike", ct.get_spike_cost()):
+            return True             # lam.hold_all (v85): a work-blocking enemy spike away from my core is not the answer
         if ct.can_build_spike(P):
             ct.build_spike(P)
             mem.set_building(G, -1, K_SPIKE, 1, 0)

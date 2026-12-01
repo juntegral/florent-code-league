@@ -23,6 +23,7 @@ an empty tile, where a shot still spends 10 ammo (R-SEN-02), so sentinels shoot 
 (turret.py); turrets damage our own buildings (R-TUR-01); attack lines reach 5 tiles straight and 4 diagonally
 (R-TUR-02); the core converts ammo at most once per turn, 2 ammo per Voltium (R-AMMO-01, doc:1713)."""
 import sys
+import world_econ
 
 from fcode import EntityType, Position
 
@@ -633,6 +634,8 @@ class Squad:
             return True
         P = Position(i % b.W, i // b.W)
         if ct.get_global_resources() < ct.get_sentinel_cost():
+            return True
+        if world_econ.hold(b, ct, "strike", ct.get_sentinel_cost()):
             return True
         if ct.can_build_sentinel(P, face):
             ct.build_sentinel(P, face)

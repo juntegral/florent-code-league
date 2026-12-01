@@ -105,6 +105,8 @@ class LamState:
         self.stats = {}
         self.last_lvl = -1
         self.done = set()       # ores closed by R_DONE (a later R_REOPEN of one is a cut line)
+        self.spk_r = -10 ** 6   # lam.size (v85): the last round the core saw an enemy spike near it (class 1)
+        self.spk_rstar = 0      # lam.size: the class-1 R* (lam.size[0] spikes) while that holds, else 0
 
     def h(self):
         return (1.0 + self.cuts) / (250.0 + self.hr)
@@ -161,6 +163,19 @@ class LamState:
         cc = ct.get_conveyor_cost()
         hc = ct.get_harvester_cost()
         self.rstar = reserve(cfg, r, self.threat, sc)
+        sz = cfg["lam"]["size"]
+        if sz and r % 2 == 0:
+            # lam.size (v85): an enemy spike in my core's sight (r2 36 <= r2_on) is a class-1 threat (spawn keep, hold)
+            me = ct.get_team()
+            on = r - self.spk_r <= sz[3]
+            for e in ct.get_nearby_buildings():
+                if ct.get_team(e) != me and ct.get_entity_type(e) == EntityType.SPIKE:
+                    q = ct.get_position(e)
+                    d2 = (q.x - cu.cx) ** 2 + (q.y - cu.cy) ** 2
+                    if d2 <= sz[1] or (on and d2 <= sz[2]):
+                        self.spk_r = r
+                        break
+        self.spk_rstar = sz[0] * sc if sz and r < 990 and r - self.spk_r <= sz[3] else 0
         B = S - self.rstar
         cands = []
         for e in cu.ores.values():
@@ -248,16 +263,139 @@ def b_reserve(b, ct, r, bank, relink):
     rush turret: bank > 0) keeps the full answer; else a relink build (my harvester stands on the ore) keeps nothing."""
     lvl, thr = getattr(b, "lamw", (0, 0))
     threat = thr or bank > 0 or getattr(b, "gs_early", False)
+    rt = None
+    if b.cfg["lam"]["size"]:
+        # lam.size (v85): the threat's R* by what it can destroy (b_threat_r), not two spikes for any threat
+        rt = b_threat_r(b, ct, r)
+        threat = rt > 0
     if b_starved(b, ct, r):
         return 0
     tl = b.cfg["tl"]["plan"]
     if tl and getattr(b, "tl_bit", 0) and not getattr(b, "rd", None) and \
             ct.get_global_ammo() + 2 * ct.get_global_voltium() >= tl[1]:
         # tl.plan (v69): the plan is on and the finishing sentinel's ammo is there: a task build leaves its price
-        return max(reserve(b.cfg, r, threat, ct.get_spike_cost()), ct.get_sentinel_cost() + tl[3])
+        base = rt if threat and rt is not None else reserve(b.cfg, r, threat, ct.get_spike_cost())
+        return max(base, ct.get_sentinel_cost() + tl[3])
     if relink and not threat and b.cfg["lam"]["relink"]:
         return 0
+    if threat and rt is not None:
+        return rt
     return reserve(b.cfg, r, threat, ct.get_spike_cost())
+
+
+# =====================================================================================================================
+# v85 (docs/build-v85-rstar-2026-12-01.md): R* kept by every spend that is not the threat's answer (lam.hold_all), and
+# R* sized by what the seen threat can destroy with separate on / off thresholds (lam.size).
+# =====================================================================================================================
+
+def b_threat_cls(b, ct, r):
+    """The threat class a builder sees this round: 2 = a threat that can hit my core (the core's threat bit: an enemy
+    sentinel / gunner it saw or was told of, or HP lost; the lam.rush_seen latch; an enemy sentinel / gunner in my memory
+    within defense.rush_r2 of my core in the last lam.size[4] rounds), 1 = only enemy spikes near my core (a spike cannot
+    strike the core, R-SPK-02: it threatens builders and lines), 0 = none. Hysteresis (lam.size = (spk_n, r2_on, r2_off,
+    off_spike, off_core)): a spike within r2_on turns class 1 on; while on, any spike within r2_off keeps it on; it goes
+    off off_spike rounds after the last such spike. Without lam.size: 2 for any threat (thr, defense.bank, latch).
+    Marks a class change "rstar-cls b<k> r<R> c=<old>-><new> R*=<kept>" (debug.mark)."""
+    if getattr(b, "tc_r", -1) == r:
+        return b.tc_c
+    lc = b.cfg["lam"]
+    sz = lc["size"]
+    thr = getattr(b, "lamw", (0, 0))[1] or getattr(b, "gs_early", False)
+    if not sz:
+        from defend import rush_bank
+        c = 2 if (thr or rush_bank(b, ct, r) > 0) else 0
+    else:
+        spk_n, r2_on, r2_off, off_spike, off_core = sz
+        core = b.core_xy()
+        if core is not None:
+            W = b.W
+            on = r - getattr(b, "tc_spk", -10 ** 6) <= off_spike
+            rr = b.cfg["defense"]["rush_r2"]
+            for t, (et, dr) in b.mem.eturrets.items():
+                d2 = (t % W - core[0]) ** 2 + (t // W - core[1]) ** 2
+                if et == EntityType.SPIKE:
+                    if d2 <= r2_on or (on and d2 <= r2_off):
+                        b.tc_spk = r
+                elif (et == EntityType.SENTINEL or et == EntityType.GUNNER) and d2 <= rr:
+                    b.tc_core = r
+        if thr or r - getattr(b, "tc_core", -10 ** 6) <= off_core:
+            c = 2
+        elif r - getattr(b, "tc_spk", -10 ** 6) <= off_spike:
+            c = 1
+        else:
+            c = 0
+    old = getattr(b, "tc_c", 0)
+    b.tc_r = r
+    b.tc_c = c
+    if c != old and b.cfg["debug"]["mark"]:
+        print("rstar-cls b%s r%d c=%d->%d R*=%d ti=%d" % (getattr(b, "num", None), r, old, c,
+                                                          _cls_r(b.cfg, c, ct.get_spike_cost()),
+                                                          ct.get_global_resources()))
+    return c
+
+
+def _cls_r(cfg, c, sc):
+    if c >= 2:
+        return 2 * sc
+    if c == 1:
+        sz = cfg["lam"]["size"]
+        return (sz[0] if sz else 2) * sc
+    return 0
+
+
+def b_threat_r(b, ct, r):
+    """The threat R* a builder keeps (0 with no threat, from r990: a reserve unspent at r1000 is worth 0)."""
+    if r >= 990:
+        return 0
+    return _cls_r(b.cfg, b_threat_cls(b, ct, r), ct.get_spike_cost())
+
+
+def hold(u, ct, kind, cost):
+    """lam.hold_all (v85): True when a spend of `cost` titanium that is not the threat's answer (a raid / siege / finish
+    spike, sentinel or heal, a launcher, a cover mine or ring barrier, an attack on an enemy line, a raid spawn, an unspike
+    away from my core) must wait: a threat is seen and the stock less this cost is below the threat R*. Answers (the
+    counter-sentinel and rush spikes of defend, the duel / unspike spikes on the threatening spike, relinks and the core
+    heals) do not ask. `u` is a builder (b_threat_r), the core (its LamState R*) or another unit (the core's threat bit
+    in S_CTRL: two spikes). Marks "rstar-hold <kind> b<k> r<R> ti=<stock> R*=<kept> c=<class>" once per 10 rounds per
+    kind per unit (debug.mark)."""
+    cfg = u.cfg
+    lc = cfg["lam"]
+    if not lc["hold_all"] or not lc["tier"]:
+        return False
+    r = ct.get_current_round()
+    if r >= 990:
+        return False
+    sc = ct.get_spike_cost()
+    if hasattr(u, "mem") and hasattr(u, "core_xy"):
+        c = b_threat_cls(u, ct, r)
+        R = _cls_r(cfg, c, sc)
+    else:
+        ls = getattr(u, "lam", None)
+        if ls is not None and getattr(ls, "on", False):
+            R = ls.rstar if ls.threat else getattr(ls, "spk_rstar", 0)
+            c = 2 if ls.threat else (1 if R else 0)
+        else:
+            c = 2 if comms.unpack_lam(ct.read_store(comms.S_CTRL))[1] else 0
+            R = _cls_r(cfg, c, sc)
+    if R <= 0:
+        return False
+    ti = ct.get_global_resources()
+    if ti - cost >= R:
+        return False
+    st = getattr(u, "stats", None)
+    if isinstance(st, dict):
+        st["rstar_hold_" + kind] = st.get("rstar_hold_" + kind, 0) + 1
+    hm = getattr(u, "hold_mark", None)
+    if hm is None:
+        hm = {}
+        try:
+            u.hold_mark = hm
+        except Exception:
+            pass
+    if cfg["debug"]["mark"] and r - hm.get(kind, -999) >= 10:
+        hm[kind] = r
+        print("rstar-hold %s b%s r%d ti=%d R*=%d c=%d" % (kind, getattr(u, "num", "c"), r, ti, R, c))
+    return True
 
 
 def b_starved(b, ct, r):

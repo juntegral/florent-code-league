@@ -22,6 +22,7 @@ Builder side (b = the Builder):
   plan                     the job list of a chain: script, contest (harvester only), direct, the chain path method
                            (chain.path), the length limits, far_ore, the build order (claim.first)"""
 import sys
+import world_econ
 
 from fcode import EntityType, Position
 
@@ -887,6 +888,8 @@ def ring_early(b, ct, t, O, here, stand):
         P = Position(v % W, v // W)
         if not ct.can_build_barrier(P):
             continue
+        if world_econ.hold(b, ct, "ring_barrier", ct.get_barrier_cost()):
+            return False
         ct.build_barrier(P)
         mem.set_building(v, -1, K_BARR, 1, 0)
         b.did = True
@@ -1261,6 +1264,8 @@ def mine_lay(b, ct, t, mr, v, early):
     """M1: lay my mine on ring tile v (orthogonally beside me, I can act, the gate passed). Returns True when built."""
     P = Position(v % b.W, v // b.W)
     if not ct.can_build_mine(P):
+        return False
+    if world_econ.hold(b, ct, "cover_mine", ct.get_mine_cost()):
         return False
     ct.build_mine(P)
     b.mem.set_building(v, -1, K_MINE, 1, 0)

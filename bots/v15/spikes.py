@@ -5,6 +5,7 @@ the enemy building only when no enemy bot stands on that tile (R-SPK-03); one st
 tiles (R-MIN-03); no spike may stand on the 4x4 block around the enemy core (R-SPK-02); my spikes never hit my own
 units. A heal gives +4 HP for 1 Ti to my entities on one orthogonal tile (R-HEAL-01)."""
 import sys
+import world_econ
 
 import comms
 from fcode import EntityType, Position
@@ -195,7 +196,8 @@ def raid(b, ct, r):
                 if mem.dir_between(here, g) >= 0 and not in_reach(W, here, sp):
                     P = Position(g % W, g // W)
                     bid = ct.get_tile_building_id(P)
-                    if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - 4 and ct.can_heal(P):
+                    if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - 4 and ct.can_heal(P) and \
+                            not world_econ.hold(b, ct, "raid_heal", 1):
                         ct.heal(P)          # +4 a heal (R-HEAL-01)
                         b.did = True
                     return True
@@ -252,6 +254,8 @@ def raid(b, ct, r):
     P = Position(t % W, t // W)
     if not ct.can_build_spike(P):
         b.raid_t = None
+        return True
+    if world_econ.hold(b, ct, "raid", ct.get_spike_cost()):
         return True
     ti0 = ct.get_global_resources()
     hv = ct.get_harvester_cost()
@@ -408,7 +412,8 @@ def _siege_heal(b, ct, here, alive):
         if b.mem.dir_between(here, g) >= 0:
             P = Position(g % W, g // W)
             bid = ct.get_tile_building_id(P)
-            if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - 4 and ct.can_heal(P):
+            if bid is not None and ct.get_hp(bid) <= ct.get_max_hp(bid) - 4 and ct.can_heal(P) and \
+                    not world_econ.hold(b, ct, "siege_heal", 1):
                 ct.heal(P)
                 b.did = True
                 b.stats["siege_heal"] = b.stats.get("siege_heal", 0) + 1
@@ -631,6 +636,8 @@ def _finish_step(b, ct, r, rd, en, sp, gate, fin):
         rd["ft"] = None
         rd["ft_r"] = -100
         return True
+    if world_econ.hold(b, ct, "finish", ct.get_sentinel_cost()):
+        return True
     ct.build_sentinel(P, face)
     mem.set_building(i, -1, 6, 1, 0)
     mem.myturrets[i] = EntityType.SENTINEL
@@ -753,6 +760,8 @@ def _siege_off(b, ct, r, rd):
         rd["t"] = None
         rd["look"] = r
         return True
+    if world_econ.hold(b, ct, "siege", ct.get_spike_cost()):
+        return True
     ti0 = ct.get_global_resources()
     ct.build_spike(P)
     mem.set_building(t, -1, 6, 1, 0)
@@ -827,6 +836,8 @@ def _raid_off(b, ct, r, rd):
             rd["bad"].add(t)    # the engine refuses it with no bot on it (an enemy mine I cannot see, R-MIN-07)
         rd["t"] = None
         rd["look"] = r
+        return True
+    if world_econ.hold(b, ct, "raid", ct.get_spike_cost()):
         return True
     ti0 = ct.get_global_resources()
     kind = _kind(b, t)
@@ -972,6 +983,8 @@ def passing(b, ct, r, st):
             return False
         mem = b.mem
         en = mem.enemy_guess(b.core_xy())
+        if world_econ.hold(b, ct, "passing", ct.get_spike_cost()):
+            return False
         ti0 = ct.get_global_resources()
         hv = ct.get_harvester_cost()
         kind = _kind(b, t)

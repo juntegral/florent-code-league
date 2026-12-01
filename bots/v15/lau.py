@@ -6,6 +6,7 @@ in r2 26 (R-LAU-02) and a builder thrown onto its team's mine dies (R-MIN-06); a
 built and an older bot beside it can step off before its first turn (R-LAU-06, P46). MapMem.lau_adj holds the 8 neighbours
 of every known enemy launcher (empty when the switch is off or on economy maps), so every function here is a no-op then."""
 from fcode import EntityType, Position, Team
+import world_econ
 
 import comms
 from mapmem import DIRS, DX, DY
@@ -253,6 +254,8 @@ def ferry_step(b, ct, r):
                 break
         if L is None:
             return False
+        if world_econ.hold(b, ct, "ferry_lau", ct.get_launcher_cost()):
+            return False
         ct.build_launcher(lp)
     except Exception:
         return False
@@ -351,7 +354,7 @@ def snatch_step(b, ct, r):
         nm = _own_mines_near(b, x, y)
         if best is None or nm > best[0]:
             best = (nm, x, y)
-    if best is not None:
+    if best is not None and not world_econ.hold(b, ct, "snatch_lau", ct.get_launcher_cost()):
         try:
             ct.build_launcher(Position(best[1], best[2]))
         except Exception:

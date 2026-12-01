@@ -1011,6 +1011,8 @@ class CoreUnit:
         the conditions; the builder is born on the ring side facing it; returns its number or None)."""
         bc = self.cfg["bots"]
         fail = False if raid is None else None
+        if raid is not None and world_econ.hold(self, ct, "raid_spawn", ct.get_builder_bot_cost()):
+            return None
         if raid is None:
             if not bc["respawn"] and self.n_spawned >= self.n_open:
                 return False
@@ -1023,6 +1025,11 @@ class CoreUnit:
             keep = bc["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
             if self.lam_on and self.cfg["lam"]["tier"]:
                 keep = max(bc["reserve_ti"], self.lam.rstar)    # econ.tier (v48): R* replaces the spawn keeps
+                if self.cfg["lam"]["hold_all"] and self.n_eco(ct) >= 2 and \
+                        ct.get_global_resources() - ct.get_builder_bot_cost() < self.lam.spk_rstar:
+                    # lam.hold_all + lam.size (v85): a respawn above two builders also keeps the class-1 R*
+                    world_econ.hold(self, ct, "respawn", ct.get_builder_bot_cost())
+                    return False
             if ct.get_global_resources() < ct.get_builder_bot_cost() + keep:
                 return False
         free = [n for n in range(self.n_max) if n not in self.workers]

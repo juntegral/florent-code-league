@@ -1429,6 +1429,9 @@ def cover_respond(b, ct, r):
         return False
     if not ct.can_build_mine(P):
         return _k_refuse(b, r, "cover", "occupied")      # something stands there that my map does not show
+    if world_econ.hold(b, ct, "cover_mine", mc):
+        ld["kw"] = "ti"
+        return False
     ct.build_mine(P)
     mem.set_building(T, -1, K_MINE, 1, 0)
     b.did = True

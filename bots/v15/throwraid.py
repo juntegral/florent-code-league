@@ -20,6 +20,7 @@ What (config per seat: (core_x, core_y), launcher tile L, wait tile Q (orthogona
   experiments/2026-11-30-v67-throw/README.md), though each live spike adds 10% and a builder 20% to my cost scale.
 Marks: dl throw.raid spawn / launcher / throw / spike."""
 from fcode import EntityType, Position
+import world_econ
 
 from run_dlog import dl
 
@@ -107,6 +108,8 @@ class CoreHook:
 
     def spawn(self, ct, r):
         if ct.get_global_resources() < ct.get_builder_bot_cost() + self.cfg["throw"]["keep"]:
+            return
+        if world_econ.hold(self, ct, "throw_spawn", ct.get_builder_bot_cost()):
             return
         c = ct.get_position()
         Q = self.e[2]
@@ -238,7 +241,8 @@ class Raider:
             lp = Position(self.L[0], self.L[1])
             if ct.is_in_vision(lp) and ct.get_tile_building_id(lp) is None:
                 if self.step_to(ct, {self.Q}) == "there" and ct.can_act() and \
-                        ct.get_global_resources() >= ct.get_launcher_cost() + keep and ct.can_build_launcher(lp):
+                        ct.get_global_resources() >= ct.get_launcher_cost() + keep and ct.can_build_launcher(lp) and \
+                        not world_econ.hold(self, ct, "throw_lau", ct.get_launcher_cost()):
                     ct.build_launcher(lp)
                     dl(self.cfg, ct, "throw.raid", "launcher", "at=%d,%d" % (lp.x, lp.y))
                 return
@@ -270,7 +274,8 @@ class Raider:
             sp = Position(s[0], s[1])
             stands = {(s[0] + a, s[1] + b) for a, b in N4 if self.passable(ct, s[0] + a, s[1] + b, (pos.x, pos.y))}
             if (pos.x, pos.y) in stands:
-                if ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() + keep and ct.can_build_spike(sp):
+                if ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() + keep and ct.can_build_spike(sp) \
+                        and not world_econ.hold(self, ct, "throw_spike", ct.get_spike_cost()):
                     ct.build_spike(sp)
                     self.stats["spikes"] = self.stats.get("spikes", 0) + 1
                     dl(self.cfg, ct, "throw.raid", "spike", "at=%d,%d" % (s[0], s[1]))

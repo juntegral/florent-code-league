@@ -1656,7 +1656,7 @@ class Builder:
             return False
         if res == "here":
             P = Position(t % W, t // W)
-            if ct.can_fire(P):
+            if ct.can_fire(P) and not world_econ.hold(self, ct, "sweep", 2):
                 ct.fire(P)
                 self.did = True
         return True

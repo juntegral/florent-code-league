@@ -74,7 +74,7 @@ CFG_LAYOUT = (
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
-    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve")),
+    ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
               "reroute", "tree")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
@@ -1672,6 +1672,27 @@ _p("lam.rush_seen", 0, SWITCH)
 #   With no titanium income the reserve only fills from the passive 2.5 a round. Not set anywhere (v81: tjorn seat A
 #   CUTT 2/2 -> 0/2 with it on). 출처: 자체 가설. 상태: switch.
 _p("lam.starve", 0, SWITCH)
+# lam.hold_all — v85 (False = off, the base; docs/build-v85-rstar-2026-12-01.md): with lam.tier, while a threat is seen
+#   every titanium spend that is not the threat's answer also keeps R* (world_econ.hold): raid / siege / passing spikes and
+#   their heals, finishing and strike sentinels, launchers (lau ferry / snatch, throw.raid), throw.raid spawns, cover
+#   mines (dec_claim.mine_lay, dec_line.cover_respond) and ring barriers, a sweep attack on an enemy line, an unspike of
+#   an enemy spike away from my core (src "job" outside defense.rush_r2), and a respawn above two builders (the class-1
+#   R* of lam.size). Answers do not ask: defend (counter-sentinel, rush spikes, gunners), antilau, the duel / race.tree
+#   spikes, unspike near my core, relinks, core heals. Mark "rstar-hold <kind> b<k> r<R> ti=.. R*=.. c=<class>".
+#   왜: local v80 vs the server v61 tjorn puppets: R* (104-128) held every harvester build while raids / unspike spikes /
+#   launchers / respawns spent the stock (5-106), no titanium harvester r72-r330: R* was a tax on harvesters only
+#   (AlexT study 7.1: Apollo's reserved ships count as spent for every later choice, strategy.rs:1849-1852).
+#   출처: 상위 팀 모방(AlexT) + 자체 관측. 상태: switch.
+_p("lam.hold_all", False, SWITCH)
+# lam.size — v85 (0 = off, the base): (spk_n, r2_on, r2_off, off_spike, off_core): the threat R* by what the threat can
+#   destroy (world_econ.b_threat_cls): class 2 (the core's threat bit, the rush_seen latch, an enemy sentinel / gunner in
+#   my memory within defense.rush_r2 of my core in the last off_core rounds) keeps two spikes; class 1 (only enemy spikes:
+#   a spike cannot strike the core, R-SPK-02) keeps spk_n spikes; on at a spike within r2_on of my core, kept on by a
+#   spike within r2_off, off off_spike rounds after the last. Replaces defense.bank's "any turret = two spikes" in
+#   b_reserve. Mark "rstar-cls b<k> r<R> c=<old>-><new> R*=..".
+#   왜: AlexT study 7.3 (Apollo's defence value = what the threat takes, strategy.rs:895-960; cambc on 150 / off 100,
+#   comeback.cc:23-29); tjorn: spikes alone set the full two-spike R*. 출처: 상위 팀 모방(AlexT). 상태: switch.
+_p("lam.size", 0, SWITCH)
 
 # tl.plan — v69 (docs/build-v69-anticlankers-2026-11-30.md; False = off, the base): the anti-turretless plan, (r0, ammo,
 #   cap, keep, vgoal). Detection: a raider whose finish gate reads "tl" at the enemy core (it saw the core and never knew an
