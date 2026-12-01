@@ -280,6 +280,25 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
 
+# v96 arm RGS (experiments/2026-12-01-v96-fano2/mk96.py)
+MAPCFG['fano'] = dict(MAPCFG.get('fano', {}), **{'choke.mines': (200, ((3, 3), ((5, 5, 'S'), (2, 5, 'S'), (5, 2, 'S'), (2, 2, 'S'), (9, 4), (8, 4), (9, 3), (10, 4)), {'gate': (15, 18), 'nosent': True}), ((11, 11), ((10, 10, 'S'), (13, 10, 'S'), (10, 13, 'S'), (13, 13, 'S'), (10, 7, 'M'), (9, 7, 'M')), {'gate': (15, 18), 'n': 1, 'nosent': True})), 'choke.n': 0, 'choke.order': True})
+# v94 arm R, seat A only (experiments/2026-12-01-v94-ring/mk94.py, docs/build-v94-ring-intercept-2026-12-01.md):
+# heimaey seat A (core (3,5)) - land.ring (ring.py): builder 0 spikes the four diagonal corners of my core from r2
+# ((5,4) (2,7) (5,7) (2,4)), then a mine on (7,6); laid again when gone. Pantheon's builder stands by my core from
+# r8-13 and spikes the entrance band (server v67 L r129; "we eat rocks" wins heimaey A 12/14 with this ring). Local paired
+# seeds: faithful Pantheon puppet pan67_heimaey_A (v75 L r144-160, server r129) 0/6 -> 6/6, fresh seeds 7-12 0/6 -> 6/6;
+# V75 mirror / RUSHT / CUTT / clankers / o1 heimaey A puppets: no new loss. Seat B left out (pan68_heimaey_B 0/6 -> 0/6).
+MAPCFG["heimaey"] = dict(MAPCFG.get("heimaey", {}), **{"land.ring": (1000, ((3, 5), ((5, 4), (2, 7), (5, 7), (2, 4),
+                                                                                    (7, 6, "m"))))})
+
+# v97 arm A2a (experiments/2026-12-01-v97-aland-senja/mk97.py, docs/build-v97-mine-doctrine-2026-12-01.md): aland seat A
+# only (core (3,3)) - land.intercept (icpt.py, v91): enemy builders walk in over my own corridor conveyors (my v61
+# corridor mines are built over by my lines r39-49; server v60-69 aland A 14-25) and stand by my lines r29-70. A spike
+# beside a lingering one within r2 64 of my core. Local: faithful puppets mer61 / fab69 aland A L->W (s1 / s2), fresh
+# seeds 7-12 mer61 3/6 -> 6/6, fab69 6/6 = 6/6; RUSHT / CUTT / mirror seeds 1-3 the base's W/L game for game. Mark:
+# DL land.intercept spike / go. The stand-tile mines tried with it (A1 / A3a) lost CUTT and the mirror: dropped.
+MAPCFG['aland'] = dict(MAPCFG.get('aland', {}), **{'land.intercept': (64, 10, 3, 6, (3, 3))})
+
 # v95 mines.raid on sognefjord only (docs/build-v95-clankers-mines-2026-12-01.md): the race-order / race-tree / throw.raid
 # walks check the next tile for a hidden enemy mine and attack it instead of stepping on it. sognefjord vs the V75 mirror
 # seat A 0/7 -> 6/7 (fresh seeds 7-12: 5 of 6 flipped), builders killed by mines 41 -> 0; RUSHT / CUTT / SPIKER no new loss.
