@@ -56,6 +56,13 @@ ARMS["S1A1"] = dict(ARMS["S1"], **ARMS["A1"])
 # (W r1000 4,400/3,180 -> L r1000 3,950/4,620) and flipped no seat-B puppet game to a win (p_X vs p_v75).
 ARMS["A1a"] = {"aland": {"land.mines": (1000, ((3, 3), AL_A, {"n": 3, "from": 20})), "land.intercept": ICPT + ((3, 3),)}}
 ARMS["XS"] = dict(ARMS["S4"], **ARMS["A1a"])
+# gate_rcm: X lost aland A to CUTT 3/3 and the V75 mirror 3/3 (base W 3/3 and 2/3) -> split seat A into its two parts
+ARMS["A2a"] = {"aland": {"land.intercept": ICPT + ((3, 3),)}}
+ARMS["A3a"] = {"aland": {"land.mines": (1000, ((3, 3), AL_A, {"n": 3, "from": 20}))}}
+# gate_split (aland A, seeds 1-2): A3a (the stand-tile mines) lost CUTT 2/2 and the mirror 2/2 where the base won 2/2 and
+# 1/2; A2a (intercept only) had the base's results (CUTT W W, mirror W L). The stand tiles are not a fixed enemy path
+# (tools/mineaudit.py: aland's pre-laid mines kill 2.6-5.2 % per mine) -> dropped. Shipped arm XS2 = S4 + A2a.
+ARMS["XS2"] = dict(ARMS["S4"], **ARMS["A2a"])
 # Y: tools/minelist.py lists (minelist_*.txt; only tiles whose deadline >= reach, ordered by deadline) on tjorn, dovre,
 # lofoten, prepended in list order ("order") to each seat's existing list; a seat with none gets its own entry.
 # gotland (5-7 lost games covered) and andoya B (new tiles cover 2-5 games; (14,5) / (13,4) already listed) left out.
