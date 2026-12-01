@@ -444,7 +444,8 @@ MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.stale": 
 MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lofoten", "race.adopt": True,
                                                                "race.sched_hold": 100})
 MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
-MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
+# main 2026-12-01 23:2x: off with the v115 aland B order (race_sched_v115.py).
+# MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})
 
 # v117 (docs/build-v117-zone-guard-rollout-2026-12-01.md, experiments/2026-12-01-v117-zone-guard-rollout/): the line-safe
 # distance-edge guard (guard.zone ninth element safe = 1) + track.share (100, 3), dovre seat A only (core (2,2)).

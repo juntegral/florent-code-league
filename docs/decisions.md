@@ -2152,3 +2152,8 @@
 - 메인 점검: tjorn A RUSHT 바탕·새 판 모두 패(r905→r526, 둘 다 모은 Ti 0), CUTT 같은 판 승, tjorn B RUSHT·CUTT 승, 예외 0, lint 0.
 - 예측(K5): tjorn B 대 Fable 6판 중 1승 이상 0.5; tjorn A 서버에서 첫 일꾼이 r40 전에 움직임 0.6.
 - 다음 후보: dovre A 대 Fable 늦은 요격, hallands B에 Fable A 순서 복사, varanger Fable v90 순서.
+
+## 2026-12-01 23:2x UTC — 서버 v94 올림(aland B v115 끔)
+- 서버 aland B 대 TF: v86 전 17–3, v86 뒤 0–2(v89 뒤 aland B 전체 0–6). 옛 비율이면 0–2가 나올 확률 약 2% → v115 aland B 순서(TF B 순서 r40까지)와 hold 0 줄을 끔(옛 판으로 돌리지 않고 순서 데이터·스위치만 끔). aland A·lofoten A의 v115는 판 부족으로 그대로.
+- 메인 점검: aland B RUSHT 승, CUTT s2 패(v115 문서의 바탕 CUTT 1/3과 같은 옛 동작), aland A 승, 예외 0, 시간 초과 0.
+- v89 뒤 서버(23:14): Fable 2–22, O(1) 5–16, TF 8–24, Clankers 9–19, Pantheon 2–8, Cookie 5–5, Merch 2–3. 순위 8위 2733(오늘 낮 10위 2695).
