@@ -1925,3 +1925,9 @@
 - 무엇: `mines.raid`를 sognefjord에만(정석·나무·던지기 습격 걸음이 다음 칸의 숨은 지뢰를 확인하고 치움). 근거: 거울 A 0/7→6/7(새 시드 5/6 뒤집힘), 지뢰에 죽은 우리 일꾼 41→0, RUSHT·CUTT·SPIKER 새 패 0. 메인 점검: v72와 짝 2판 1승 1패, RUSHT 두 자리 승, 예외 0.
 - 다음: 반응형 지뢰(보이는 적 일꾼이 밟을 칸에) v99, 지뢰 수비 정석 v97은 고정 경로 칸만 + 낭비 줄이기로 고침.
 - 예측(K5): Clankers sognefjord 0.05, 지뢰를 쓰는 상대 sognefjord 0.3.
+
+## 2026-12-01 11:3x UTC — v74 올림(aland A 요격) + 지뢰 수비 정석 결과
+- 무엇: `land.intercept` aland A만(64,10,3,6,(3,3)). 근거: 충실한 칸 mer61·fab69 L→W, 새 시드 mer61 3/6→6/6, RUSHT·CUTT·거울 승패 같음, SPIKER·SENTRY 해 없음, 다른 지도 같음, 예외 0. 메인 점검 aland A RUSHT·CUTT 승.
+- 지뢰: 넣은 것 없음 — 시험한 지뢰 갈래 모두 RUSHT·CUTT·거울에 새 패. aland는 우리 일꾼이 길목 지뢰 위에 컨베이어를 깔아(r39–49) 적이 그 위로 걸어 들어옴. 서버 지뢰 1개당 죽임: gotland 1–2%, aland 3–5%, tjorn 4–6%, dovre 6–10%, lofoten 10–18%, andoya 17–27%, senja 24–31%.
+- senja A 대 TF 0–16(같은 판): (18,10) 착지 지뢰가 통하지만 여는 수 일꾼을 빼면 RUSHT·CUTT에 짐 → v100(조건부)로.
+- 예측(K5): aland A 대 Merch 0.45, Fable 0.35, Clankers 0.15, TF 0.05.
