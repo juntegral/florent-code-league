@@ -199,6 +199,8 @@ class Builder:
         self.lm_rest = {}         # land.mines: tile index -> the round it may be tried again (landmine.REST)
         self.lm_kind = {}         # land.mines (v71): tile index -> "b" barrier / "s" spike (else a mine)
         self.lm_force = False     # land.first (v71): the race builder land.n left its order for the list (race_sched)
+        self.lm_cnt = {}          # land.mines (v102): tile index -> mines I laid there this game (seat option "cap")
+        self.lm_capped = set()    # land.mines (v102): tiles that reached the cap (DL mark once)
         self.lm_n = cfg["land"]["n"]  # land.mines (v72): the land builder's number for my seat (a seat's own "n" option)
         self.rm_cfg = cfg["mines"]["react"]  # mines.react (v99): (rad, keep, cap, walk) or False (rmine.py)
         self.rm_prev = {}         # mines.react: enemy builder id -> tile near my core in my last turn, and that turn's round
