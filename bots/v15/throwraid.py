@@ -205,17 +205,20 @@ class HopLauncher:
             return False
         src = sorted(srcs, key=lambda s: (s[0], s[1].x, s[1].y))[0][1]
         d0 = cheb_block(src.x, src.y, E)
+        cands = []
+        for q in ct.get_nearby_tiles(26):
+            d = cheb_block(q.x, q.y, E)
+            if self.land_min <= d <= d0 - 2:
+                cands.append((d + ((q.x + q.y) % 2 == 0), abs(q.x - src.x) + abs(q.y - src.y), q.x, q.y, q))
+        if not cands:
+            return False
+        cands.sort(key=lambda c: c[:4])
         bad = lau._danger(ct, me)
         wide = wide_pit(ct)
         best = None
-        for q in ct.get_nearby_tiles(26):
+        for c in cands:         # nearest first: the first legal one
+            q = c[4]
             if (q.x, q.y) in bad:
-                continue
-            d = cheb_block(q.x, q.y, E)
-            if d < self.land_min or d > d0 - 2:
-                continue
-            k = (d + ((q.x + q.y) % 2 == 0), abs(q.x - src.x) + abs(q.y - src.y), q.x, q.y)
-            if best is not None and k >= best[0]:
                 continue
             try:
                 bid = ct.get_tile_building_id(q)
@@ -224,7 +227,8 @@ class HopLauncher:
                 if wide and ct.pit_separates(src, q):
                     continue
                 if ct.can_launch(src, q):
-                    best = (k, q)
+                    best = (c[:4], q)
+                    break
             except Exception:
                 continue
         if best is None:
