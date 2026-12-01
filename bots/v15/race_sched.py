@@ -55,6 +55,10 @@ SCHEDS.update(SCHEDS_V100T)
 # v100u (docs/build-v100-senja-a-tf-2026-12-01.md, v100u section): TF's newest varanger seat-B order (server v78 matches
 # 1b4483b5 / 5c790319, collected 64,470 v our 64,440) and its point mirror; the whole varanger entry (both seats).
 SCHEDS.update(SCHEDS_V100U)
+# v111 (docs/build-v111-centre-opening-2026-12-01.md): contact-map economy openings (hallands ...) copied from the
+# fastest top-team opening by r60 / r100 connected harvesters, both seats of a map in one entry.
+from race_sched_v111 import SCHEDS_V111  # noqa: E402
+SCHEDS.update(SCHEDS_V111)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
@@ -320,6 +324,10 @@ class RaceBuilder:
             print("race %s b%s r%d" % (name, best, r))
         if best is None:
             self.drop(ct, "unmatched")
+        elif best in seat.get("free", ()):
+            # v111: a seat's "free" builders are spawned by the order but play as normal units from birth (the copied
+            # team's raider left out: the opening keeps its home builder for the rush answer)
+            self.drop(ct, "free")
         elif cfg["land"]["mines"] and land_opt(ct, cfg) == (best, True):
             # land.first (v71, docs/build-v71-midmaps-2026-11-30.md): this race builder leaves its order at birth and
             # works the land.mines list (the gotland seal) as a normal builder; the others keep the order
@@ -476,10 +484,16 @@ class RaceBuilder:
                         break
             return
         acted = False
+        # v111 seat["both"]: one step and one build in the same round, as the copied team did (the move and action
+        # cooldowns are separate, fcode _types get_move_cooldown / get_action_cooldown); otherwise one of them per round
+        both = self.seat.get("both", False)
+        moved = built = False
         while self.i < n and ops[self.i][1] <= r:
             a = ops[self.i]
             op = a[0]
             ok = False
+            if both and acted and ((op == "m" and moved) or (op not in ("m", "d") and built) or op in ("q", "p")):
+                break
             if op == "d":
                 p = Position(a[2], a[3])
                 if ct.can_destroy(p):
@@ -489,7 +503,7 @@ class RaceBuilder:
                     ok = True
                 if ok:
                     self.layout.pop((a[2], a[3]), None)
-            elif acted:
+            elif acted and not both:
                 break
             elif op == "q":
                 # budgeted pulse (v62): every round r0..r1, destroy and rebuild the harvester on (x, y) only when the
@@ -515,7 +529,7 @@ class RaceBuilder:
                     d = pos.direction_to(Position(a[2], a[3]))
                     if ct.can_move(d) and mines.step_guard(ct, d):
                         ct.move(d)
-                        ok = acted = True
+                        ok = acted = moved = True
             else:
                 p = Position(a[3], a[4])
                 et = EntityType(a[2])
@@ -532,7 +546,7 @@ class RaceBuilder:
                         self.built_h.append((p.x, p.y, kind))
                     if et in KEEP_KINDS:
                         self.layout[(p.x, p.y)] = (a[2], a[5])
-                    ok = acted = True
+                    ok = acted = built = True
             if ok:
                 self.i += 1
                 self.stuck = 0
