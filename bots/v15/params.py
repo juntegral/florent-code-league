@@ -81,7 +81,7 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
-    ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
+    ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring", "deny", "deny_n")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share",)),
@@ -278,6 +278,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.deny", "build"): (241, 40, 77),
+    ("land.deny", "drop"): (241, 80, 77),
+    ("land.deny", "go"): (241, 120, 77),
+    ("land.deny", "gate"): (241, 160, 77),
     ("land.ring", "spike"): (239, 40, 77),
     ("land.ring", "mine"): (239, 80, 77),
     ("land.ring", "rest"): (239, 120, 77),
@@ -1944,6 +1948,20 @@ _p("land.intercept", False, SWITCH)
 #   출처: docs/pantheon-center-2026-12-01.md (R1-R7), docs/build-v94-ring-intercept-2026-12-01.md.
 #   상태: switch (False; per-map overrides only).
 _p("land.ring", False, SWITCH)
+# land.deny — v107 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "from": r, "keep": t}]), ...):
+#   per seat, the top-left of that seat's core and its tiles in order, (x, y, kind, give_up[, gate]) with kind "b"
+#   barrier, "s" spike, "m" mine. Until r_end the builder numbered n (default land.deny_n; not the raider, not in the
+#   squad, not on an economy map, after a scripted order) builds each tile once, in list order, from an orthogonal
+#   neighbour; a tile is dropped when it holds a building, after its give_up round, or 40 rounds after the first try.
+#   Gates: None, "nosent" (dropped once an enemy sentinel is known), "sent" (only once one is known); seat option
+#   "gate_tur": (r_by, tiles) - nothing until the builder knows an enemy turret on a listed tile by r_by. Marks: DL land.deny.
+#   왜: the top teams expand in a fixed order (72 map x team cells, first three harvesters repeat at median 1.00): a tile
+#   they always take can be taken first (barrier on the ore / the 1-wide corridor to it, spike beside the line).
+#   출처: docs/expansion-targets-2026-12-01.md, docs/build-v107-deny-targets-2026-12-01.md. 가설(출처: 사용자
+#   2026-12-01). 상태: switch (False; per-map overrides only).
+_p("land.deny", False, SWITCH)
+# land.deny_n — the default builder number of land.deny. 상태: undecided.
+_p("land.deny_n", 2, UNDECIDED)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
