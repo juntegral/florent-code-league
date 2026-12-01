@@ -1,0 +1,39 @@
+base v rusht senja A s5: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s5: W core_destroyed r191 Ti 830/290 
+base v cutt senja A s5: W core_destroyed r792 Ti 7550/4460 
+var v cutt senja A s5: W core_destroyed r291 Ti 1030/780 
+base v mirror senja A s5: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s5: L core_destroyed r166 Ti 460/1370 
+base v spiker senja A s5: W core_destroyed r159 Ti 450/870 
+var v spiker senja A s5: L titanium_collected r1000 Ti 6110/8130 
+base v sentry senja A s5: W core_destroyed r135 Ti 560/800 
+var v sentry senja A s5: L titanium_collected r1000 Ti 2730/18540 
+base v rusht senja A s6: W core_destroyed r146 Ti 610/150 
+var v rusht senja A s6: W core_destroyed r193 Ti 840/290 
+base v cutt senja A s6: W core_destroyed r229 Ti 1580/730 
+var v cutt senja A s6: W core_destroyed r131 Ti 340/430 
+base v mirror senja A s6: L core_destroyed r196 Ti 470/1120 
+var v mirror senja A s6: L core_destroyed r166 Ti 460/1370 
+base v spiker senja A s6: W core_destroyed r159 Ti 450/870 
+var v spiker senja A s6: W titanium_collected r1000 Ti 13090/640 
+base v sentry senja A s6: W core_destroyed r139 Ti 570/760 
+var v sentry senja A s6: L titanium_collected r1000 Ti 5960/14720 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    rusht                         cutt                          mirror                        spiker                        sentry                        
+base      6/6   610/  150 +6-0          6/6  5568/ 1955 +5-0          0/6   470/ 1120 +0-6          6/6   450/  870 +6-0          6/6   793/  928 +6-0          
+var       6/6   832/  287 +6-0          6/6   955/  853 +6-0          0/6   460/ 1370 +0-6          5/6 11153/ 2523 +0-0          2/6  7092/13320 +1-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+rusht      pairs=6 L->W 0  W->L 0
+cutt       pairs=6 L->W 0  W->L 0
+mirror     pairs=6 L->W 0  W->L 0
+spiker     pairs=6 L->W 0  W->L 1
+sentry     pairs=6 L->W 0  W->L 4
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = mirror 0.00 (0/6), Ti margin -650
+var        worst = mirror 0.00 (0/6), Ti margin -910
+variant worst - base worst = +0.00 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 2} games: 60

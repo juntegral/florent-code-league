@@ -80,3 +80,11 @@ python3 -I bots/arch/mk.py $S/ar2; python3 -I $E/mk100.py $S/ar2/v75 $S/ar P4   
 bash $E/batch.sh $S 4                                             # 인형 씨앗 1–12, gate senja A 1–6 / 7–12, senja B, 다른 지도
 python3 -I $E/postchk.py REPLAY ...                               # 스위치 표시·(18,10) 지뢰·터진 라운드
 ```
+
+## 인계 뒤 끝난 판 (batch.sh 마지막 단계, 12-01)
+
+- senja A 관문 씨앗 1–6(`res/gate_a.txt`): RUSHT·CUTT·거울 뒤집힘 0, SPIKER W→L 1, SENTRY W→L 4. 새 씨앗 7–12(`res/gate_a712.txt`): RUSHT·CUTT·거울 뒤집힘 0.
+- senja 자리 B(RUSHT·CUTT·거울 씨앗 1–2) 6/6, 다른 지도(hallands A, tjorn B, aland A, andoya B, fano A, samso B 대 RUSHT 씨앗 1) 6/6: 승자·라운드·Ti까지 같음.
+- 오류: 우리 Traceback 0·시간 초과 0(상대 SENTRY 시간 초과 2턴, 기계 부하).
+- v100t 안전(`experiments/2026-12-01-v100t-tf-seatb/res/safety.txt`, 씨앗 1): inari·varanger 두 자리 RUSHT 4/4·CUTT 4/4 그대로, 거울 2/4 → 4/4(재고 승), 오류 0.
+- 결론 그대로: v100은 RUSHT·CUTT·거울·인형 새 패 0이나 SENTRY·SPIKER 꼴 봇 W→L(합 씨앗 1–10에서 SENTRY 7, SPIKER 3) — 넣을지는 메인 세션 판단.
