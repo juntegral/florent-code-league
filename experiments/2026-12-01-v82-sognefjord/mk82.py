@@ -33,6 +33,9 @@ V = {
     # H*: as G70 but the land builder is the last of the order's spawns (r3, k = 2, land.n 2): in G70 / F70 the land
     # builder born r0 beside the core stood in the way of the order's builders (seat B: Ti harvester r31, not r10-13)
     "H70": (70, {"sched_cap": 70, "sched_hold": 70}, "last", {}),
+    # G70s: G70n + lam.starve (2, ()): local G70n seat B vs the V75 mirror lost every Ti harvester to thrown spikes r266-r346
+    # and stood none r346-r689 (Ti collected flat at 3,710 for 340 rounds; the tjorn starvation of v81)
+    "G70s": (70, {"sched_cap": 70, "sched_hold": 70}, False, {"land.mines": False, "lam.starve": (2, ())}),
 }
 
 BC = ("""                race = race_sched.make_unit(ct, cfg, _fallback)
@@ -96,7 +99,11 @@ SCHEDS_V82 = {"sognefjord": %r}
 
 def text(n):
     upto, race, land, _ = V[n]
-    return HEAD % (n, {c: seat_order(c, upto, race, land) for c in SRC})
+    t = HEAD % (n, {c: seat_order(c, upto, race, land) for c in SRC})
+    if not land:
+        t = t.replace("order builder 0 is the land.mines builder (land.first)",
+                      "land.mines is off on sognefjord (no landing mines)")
+    return t
 
 
 PATCH = ("from race_sched_v80 import SCHEDS_V80\n",

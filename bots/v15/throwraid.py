@@ -91,6 +91,7 @@ class CoreHook:
         self.sched = sched(cfg)
         p = ct.get_position()
         self.e = seat_of(cfg, (p.x, p.y))
+        self.race_mark = False      # v82: set by botcore on a race core; a mark per raider spawned beside the race order
 
     def __getattr__(self, k):
         return getattr(self.inner, k)
@@ -120,6 +121,8 @@ class CoreHook:
         if best is not None:
             ct.spawn_builder(best[1])
             dl(self.cfg, ct, "throw.raid", "spawn", "at=%d,%d" % (best[1].x, best[1].y))
+            if self.race_mark and self.cfg["debug"]["mark"]:
+                print("raid-race core r%d spawn %d,%d" % (r, best[1].x, best[1].y))
 
 
 class ThrowLauncher:

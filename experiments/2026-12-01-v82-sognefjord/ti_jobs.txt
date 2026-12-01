@@ -1,0 +1,43 @@
+G70n s1_A_vs_cutt                        W tita r1000 Ti r100   880/  850 r200  2450/ 1880 end 18680/ 7220 pair1 10 hv1 10
+G70n s1_A_vs_rusht                       W tita r1000 Ti r100   880/  860 r200  2430/ 1640 end 18010/ 1640 pair1 10 hv1 10
+G70n s1_A_vs_v75                         W tita r1000 Ti r100   880/  600 r200  2030/ 1680 end 16070/14630 pair1 10 hv1 10
+G70n s1_B_vs_cutt                        W tita r1000 Ti r100   890/  690 r200  2390/ 1020 end 15420/ 1020 pair1 10 hv1 10
+G70n s1_B_vs_rusht                       W tita r1000 Ti r100   890/  600 r200  2390/  600 end 14680/  610 pair1 10 hv1 10
+G70n s1_B_vs_v75                         L tita r1000 Ti r100   890/  590 r200  2340/ 2100 end  5350/13170 pair1 10 hv1 10
+G70n s2_A_vs_cutt                        W tita r1000 Ti r100   880/  850 r200  2440/ 1570 end 18170/ 4110 pair1 10 hv1 10
+G70n s2_A_vs_rusht                       W tita r1000 Ti r100   880/  860 r200  2430/ 1640 end 17970/ 1640 pair1 10 hv1 10
+G70n s2_A_vs_v75                         W tita r1000 Ti r100   880/  600 r200  2030/ 1680 end 16070/14630 pair1 10 hv1 10
+G70n s2_B_vs_cutt                        W tita r1000 Ti r100   890/  690 r200  2390/ 1020 end 15390/ 1020 pair1 10 hv1 10
+G70n s2_B_vs_rusht                       W tita r1000 Ti r100   890/  600 r200  2390/  600 end 14680/  610 pair1 10 hv1 10
+G70n s2_B_vs_v75                         L tita r1000 Ti r100   890/  590 r200  2340/ 2100 end 10610/14730 pair1 10 hv1 10
+SUM G70n n=12 W=10 r100 885 r200 2337 end 15091 pair1-median 10
+G70 s1_A_vs_cutt                         W tita r1000 Ti r100   880/  850 r200  2380/ 1570 end 18400/10680 pair1 10 hv1 10
+G70 s1_A_vs_rusht                        W tita r1000 Ti r100   880/  860 r200  2380/ 1550 end 18670/ 1550 pair1 10 hv1 10
+G70 s1_A_vs_v75                          W tita r1000 Ti r100   880/  600 r200  2370/ 1680 end 15260/ 7940 pair1 10 hv1 10
+G70 s1_B_vs_cutt                         W tita r1000 Ti r100   770/  660 r200  2270/ 1350 end 16740/ 4920 pair1 35 hv1 32
+G70 s1_B_vs_rusht                        W tita r1000 Ti r100   770/  630 r200  2260/ 1600 end 16960/ 4090 pair1 35 hv1 32
+G70 s1_B_vs_v75                          W tita r1000 Ti r100   770/  610 r200  2260/ 2170 end 17410/16710 pair1 35 hv1 32
+G70 s2_A_vs_cutt                         W tita r1000 Ti r100   880/  850 r200  2380/ 1560 end 18340/11320 pair1 10 hv1 10
+G70 s2_A_vs_rusht                        W tita r1000 Ti r100   880/  860 r200  2380/ 1550 end 18670/ 1550 pair1 10 hv1 10
+G70 s2_A_vs_v75                          W tita r1000 Ti r100   880/  600 r200  2370/ 1680 end 15260/ 7940 pair1 10 hv1 10
+G70 s2_B_vs_cutt                         W tita r1000 Ti r100   770/  660 r200  2270/ 1160 end 16280/ 2000 pair1 35 hv1 32
+G70 s2_B_vs_rusht                        W tita r1000 Ti r100   770/  630 r200  2260/  810 end 16880/  830 pair1 35 hv1 32
+G70 s2_B_vs_v75                          W tita r1000 Ti r100   770/  610 r200  2260/ 2170 end 17420/16720 pair1 35 hv1 32
+SUM G70 n=12 W=12 r100 825 r200 2320 end 17190 pair1-median 35
+v75 s1_B_vs_G70                          L tita r1000 Ti r100   600/  880 r200  1680/ 2370 end  7940/15260 pair1 60 hv1 27
+v75 s1_B_vs_G70n                         L tita r1000 Ti r100   600/  880 r200  1680/ 2030 end 14630/16070 pair1 60 hv1 27
+v75 s1_B_vs_cutt                         W tita r1000 Ti r100   600/  910 r200  2100/ 2440 end 14060/ 5630 pair1 60 hv1 27
+v75 s1_B_vs_rusht                        W tita r1000 Ti r100   600/  740 r200  2100/ 1900 end 14070/ 2020 pair1 60 hv1 27
+v75 s1_A_vs_G70                          L tita r1000 Ti r100   610/  770 r200  2170/ 2260 end 16710/17410 pair1 72 hv1 30
+v75 s1_A_vs_G70n                         W tita r1000 Ti r100   590/  890 r200  2100/ 2340 end 13170/ 5350 pair1 75 hv1 30
+v75 s1_A_vs_cutt                         W tita r1000 Ti r100   500/  850 r200  1510/ 2080 end 17390/11830 pair1 270 hv1 30
+v75 s1_A_vs_rusht                        W core r335  Ti r100   500/  860 r200  1510/ 2130 end  3480/ 3130 pair1 256 hv1 30
+v75 s2_B_vs_G70                          L tita r1000 Ti r100   600/  880 r200  1680/ 2370 end  7940/15260 pair1 60 hv1 27
+v75 s2_B_vs_G70n                         L tita r1000 Ti r100   600/  880 r200  1680/ 2030 end 14630/16070 pair1 60 hv1 27
+v75 s2_B_vs_cutt                         W tita r1000 Ti r100   600/  910 r200  2100/ 2440 end 14070/ 5630 pair1 60 hv1 27
+v75 s2_B_vs_rusht                        W tita r1000 Ti r100   610/  740 r200  2110/ 1900 end 14300/ 2020 pair1 60 hv1 27
+v75 s2_A_vs_G70                          L tita r1000 Ti r100   610/  770 r200  2170/ 2260 end 16720/17420 pair1 72 hv1 30
+v75 s2_A_vs_G70n                         W tita r1000 Ti r100   590/  890 r200  2100/ 2340 end 14730/10610 pair1 75 hv1 30
+v75 s2_A_vs_cutt                         W core r360  Ti r100   500/  850 r200  1510/ 2080 end  4160/ 2290 pair1 270 hv1 30
+v75 s2_A_vs_rusht                        W core r335  Ti r100   500/  860 r200  1510/ 2130 end  3480/ 3130 pair1 256 hv1 30
+SUM v75 n=16 W=10 r100 575 r200 1856 end 11967 pair1-median 72

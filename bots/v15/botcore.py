@@ -102,13 +102,18 @@ def make_player(cfg):
                     self.kind = "dump"
             if self.kind is None:
                 et = ct.get_entity_type()
-                race = race_sched.make_unit(ct, cfg, _fallback)
-                thr = throwraid.make_unit(ct, cfg) if race is None else None
+                # v82 (docs/build-v82-sognefjord-2026-12-01.md): a raider born on a throw.raid round and my launcher on
+                # its L tile go first, so throw.raid also runs beside a race order (sognefjord); off-raid maps: unchanged
+                thr = throwraid.make_unit(ct, cfg) if et != EntityType.CORE else None
+                race = race_sched.make_unit(ct, cfg, _fallback) if thr is None else None
                 if thr is not None:
                     self.unit = thr      # throw.raid (v67): a raider born on a scheduled round, or my launcher on L
                     self.kind = "throw"
                 elif race is not None:
                     self.unit = race
+                    if et == EntityType.CORE and cfg["throw"]["raid"]:
+                        self.unit = throwraid.CoreHook(race, ct, cfg)   # v82: the raider spawns beside the race core
+                        self.unit.race_mark = True
                     self.kind = "race"
                 elif et == EntityType.CORE:
                     self.unit = core_unit.CoreUnit(ct, cfg)

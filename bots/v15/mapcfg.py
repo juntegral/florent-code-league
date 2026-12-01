@@ -28,7 +28,7 @@ MAPCFG = {
                                                            (15, 10))),
                               ((20, 5), (13, 10), (14, 10), ((9, 10), (10, 10), (9, 8), (10, 12), (9, 11), (10, 8), (9, 9),
                                                              (8, 10))))},
-    "sognefjord": {"raid.ferry": 60, "land.watch": 3,
+    "sognefjord": {"raid.ferry": 60, "land.watch": 3, "race.sched": "sognefjord", "race.adopt": True,
                    "land.mines": (1000, ((2, 11), ((14, 11), (14, 12), (14, 10), (16, 8), (16, 11), (16, 10), (15, 11),
                                                    (15, 12), (15, 10), (15, 13), (15, 9), (16, 9), (16, 13), (14, 8))),
                                   ((32, 11), ((21, 11), (21, 12), (21, 10), (19, 8), (19, 11), (19, 10), (20, 11), (20, 12),
@@ -228,3 +228,6 @@ MAPCFG["senja"] = dict(MAPCFG["senja"], **{
     "antilau.tiles": (((18, 3), (21, 9, "south")), ((18, 21), (21, 16, "north"))),
     "antilau.mode": (("lam.tier", False), ("land.mines", False), ("defense.rush_ammo", 10 ** 6),
                      ("strike.depart_volt", 10 ** 6))})
+
+# v82 variant G70n (experiments/2026-12-01-v82-sognefjord/mk82.py)
+MAPCFG["sognefjord"].update({'land.mines': False})
