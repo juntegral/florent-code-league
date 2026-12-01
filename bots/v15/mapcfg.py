@@ -344,3 +344,10 @@ MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3)
 # identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
 # / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
 MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
+# v109 (docs/build-v109-raider-tempo-2026-12-01.md; user review of 7d1d4735 g3: our raider walked, landed r27 and walked
+# into TF's spikes (28,11)(28,12) at r36-r42 with nothing built, while TF hopped launchers r1-r8): sognefjord both seats,
+# the v98 entries plus throwraid v109 "hop" (launcher hopping at TF's cadence: build, thrown the next round, the launcher
+# self-destructs; landing at Chebyshev >= 6 of the enemy core), "avoid" (no walk or stand beside a seen enemy spike or
+# in a seen turret line) and "nostall" (short of a spike: barriers instead of waiting). Local us-W/L in the build doc.
+# Marks: DL throw.hop build / throw / land / stop.
+MAPCFG['sognefjord'] = dict(MAPCFG.get('sognefjord', {}), **{'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14)), {'hop': (40, 6), 'avoid': True, 'nostall': True}), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14)), {'hop': (40, 6), 'avoid': True, 'nostall': True}))})

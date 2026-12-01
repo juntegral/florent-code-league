@@ -26,8 +26,24 @@ v103 (docs/build-v103-siege-rollout-2026-12-01.md): a seat entry may carry a 5th
   "E": (x, y)  the enemy core's top-left (else the mirror of mine across the pit).
   "keep": Ti  the stock a raider spawn must leave above the builder's cost (else throw.keep).
 L None (and Q any tile toward the enemy) is a walking raider: no launcher, it walks to the enemy core's ring at once
-(the walkable maps). Mark: dl throw.raid walk (its first turn)."""
+(the walkable maps). Mark: dl throw.raid walk (its first turn).
+
+v109 (docs/build-v109-raider-tempo-2026-12-01.md; user review of 7d1d4735 g3 sognefjord, docs/RULINGS.md 2026-12-01 16:4x):
+more per-seat options, each off when absent (the seat plays as before):
+  "hop": (keep, land_min)  launcher hopping, TF's cadence (7d1d4735 g3: launchers r1/r3/r5/r7, thrown r2/r4/r6/r8, each
+        gone two rounds after it was built; 31,11 -> 8,12 in 8 rounds): a raider on an odd tile with stock >= launcher +
+        keep builds a launcher on an orthogonal (even) neighbour and waits; that launcher (HopLauncher: any launcher of
+        mine on an even tile on such a seat, never an L tile) throws it, next round, to the free tile in r2 26 nearest the
+        enemy core block at Chebyshev >= land_min (off enemy spike / launcher / turret-line tiles and my own mines, odd
+        tiles first so the next hop needs no step), then self-destructs (no refund, but its +10% leaves the cost scale).
+        An even tile takes one step toward the enemy first. A raider with no hop worth 3 tiles walks. Marks: dl throw.hop
+        build / throw / land / stop.
+  "avoid": True  the raider's walks keep off the 8 neighbours of every enemy spike it has seen (a spike hits r2 2 for 12,
+        world_threat's spike_reach) and the firing tiles of the enemy gunners / sentinels it sees (line_reach); a walk with
+        no such path keeps off the spikes only, then takes any path when its own tile is in reach. Its siege stands too.
+  "nostall": True  a siege raider short of a spike's Ti does not wait on the stand: it goes on to the barriers (3 Ti)."""
 from fcode import EntityType, Position
+import comms
 import mines
 import world_econ
 
@@ -37,6 +53,8 @@ N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = tuple((a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b)
 LINE = (EntityType.CONVEYOR, EntityType.SPLITTER, EntityType.HARVESTER)
 BFS_CAP = 1200
+BFS_TURN = 2            # v109 avoid: at most this many step_to searches per turn
+HOP_BFS_CAP = 300       # v109 hop_walk's search for the reachable tile nearest the enemy
 
 
 def opts(e):
@@ -94,7 +112,126 @@ def make_unit(ct, cfg):
         for e in cfg["throw"]["raid"][3:]:
             if e[1] is not None and tuple(e[1]) == (p.x, p.y):
                 return ThrowLauncher(ct, cfg, e)
+        if (p.x + p.y) % 2 == 0 and any(opts(e).get("hop") for e in cfg["throw"]["raid"][3:]):
+            try:
+                hv = comms.unpack_head(ct.read_store(comms.S_HEAD))
+                e = seat_of(cfg, (hv[0], hv[1])) if hv[2] else None
+            except Exception:
+                e = None
+            if e is not None and opts(e).get("hop"):
+                return HopLauncher(ct, cfg, e)
     return None
+
+
+def enemy_core(ct, core, e):
+    """The enemy core's top-left for my seat entry: its "E" option, else the mirror of mine across the pit."""
+    o = opts(e)
+    if "E" in o:
+        return tuple(o["E"])
+    W, H = ct.get_map_width(), ct.get_map_height()
+    pit = ct.get_pit()
+    ex = W - 2 - core[0] if pit and pit[0] == "x" else core[0]
+    ey = H - 2 - core[1] if pit and pit[0] == "y" else core[1]
+    return (ex, ey)
+
+
+def pos_key(ct):
+    p = ct.get_position()
+    return (p.x, p.y)
+
+
+def cheb_block(x, y, E):
+    return max(max(E[0] - x, 0, x - (E[0] + 1)), max(E[1] - y, 0, y - (E[1] + 1)))
+
+
+def wide_pit(ct):
+    try:
+        return ct.get_pit() is not None and not ct.pit_crossable()
+    except Exception:
+        return False
+
+
+def in_pit(p, x, y):
+    """(x, y) on the pit p (ct.get_pit(), read once per unit)."""
+    if not p:
+        return False
+    v = x if p[0] == "x" else y
+    return p[1] <= v < p[1] + p[2]
+
+
+class HopLauncher:
+    """v109 throw hop: a launcher of mine on an even tile on a hop seat. Its first run (the round after the build): the
+    builder of mine on an orthogonal neighbour (the farthest from the enemy when two) is thrown to the free tile in r2 26 nearest the enemy core block at Chebyshev >=
+    land_min, at least 2 nearer than the builder stands, off danger tiles (lau._danger: Chebyshev 1 of an enemy spike or
+    launcher, enemy turret lines), off my own mines and across no pit too wide; odd tiles first (cost +1). Then it
+    self-destructs; with no builder to throw for 2 rounds it self-destructs too. Exceptions end the turn only."""
+
+    def __init__(self, ct, cfg, e):
+        self.cfg = cfg
+        self.E = enemy_core(ct, tuple(e[0]), e)
+        self.land_min = opts(e)["hop"][1]
+        self.r0 = None
+
+    def turn(self, ct):
+        try:
+            r = ct.get_current_round()
+            if self.r0 is None:
+                self.r0 = r
+            if ct.can_act() and self.throw(ct):
+                ct.self_destruct()
+                return
+            if r - self.r0 >= 2:
+                dl(self.cfg, ct, "throw.hop", "stop", "launcher")
+                ct.self_destruct()
+        except Exception:
+            return
+
+    def throw(self, ct):
+        import lau
+        me = ct.get_team()
+        p = ct.get_position()
+        E = self.E
+        srcs = []
+        for a, b in N4:     # the raider stands on an orthogonal neighbour (it built me there); a diagonal one is a
+            q = Position(p.x + a, p.y + b)  # home builder passing by (local tf_sognefjord_A s1: two thrown that way)
+            try:
+                u = ct.get_tile_builder_bot_id(q)
+            except Exception:
+                continue
+            if u is not None and ct.get_team(u) == me:
+                srcs.append((-cheb_block(q.x, q.y, E), q))
+        if not srcs:
+            return False
+        src = sorted(srcs, key=lambda s: (s[0], s[1].x, s[1].y))[0][1]
+        d0 = cheb_block(src.x, src.y, E)
+        bad = lau._danger(ct, me)
+        wide = wide_pit(ct)
+        best = None
+        for q in ct.get_nearby_tiles(26):
+            if (q.x, q.y) in bad:
+                continue
+            d = cheb_block(q.x, q.y, E)
+            if d < self.land_min or d > d0 - 2:
+                continue
+            k = (d + ((q.x + q.y) % 2 == 0), abs(q.x - src.x) + abs(q.y - src.y), q.x, q.y)
+            if best is not None and k >= best[0]:
+                continue
+            try:
+                bid = ct.get_tile_building_id(q)
+                if bid is not None and ct.get_team(bid) == me and ct.get_entity_type(bid) == EntityType.MINE:
+                    continue
+                if wide and ct.pit_separates(src, q):
+                    continue
+                if ct.can_launch(src, q):
+                    best = (k, q)
+            except Exception:
+                continue
+        if best is None:
+            return False
+        q = best[1]
+        ct.launch(src, q)
+        dl(self.cfg, ct, "throw.hop", "throw", "to=%d,%d d=%d>%d" % (q.x, q.y, d0, cheb_block(q.x, q.y, E)))
+        return True
 
 
 class CoreHook:
@@ -181,14 +318,27 @@ class Raider:
         self.walk = e[1] is None    # v103: a walking raider (no launcher, no throw)
         self.L = tuple(e[1]) if e[1] is not None else None
         self.Q = tuple(e[2])
-        W, H = ct.get_map_width(), ct.get_map_height()
-        ex = W - 2 - self.core[0] if ct.get_pit() and ct.get_pit()[0] == "x" else self.core[0]
-        ey = H - 2 - self.core[1] if ct.get_pit() and ct.get_pit()[0] == "y" else self.core[1]
         o = opts(e)
-        self.E = tuple(o["E"]) if "E" in o else (ex, ey)   # the enemy core: the mirror of mine across the pit
+        self.E = enemy_core(ct, self.core, e)   # the enemy core: "E", else the mirror of mine across the pit
         self.siege = o["siege"] if "siege" in o else cfg["throw"]["siege"]
         self.stats = {}
         self.n_mines = 0
+        # v109 options (module docstring)
+        self.hop = o.get("hop")
+        self.hop_on = bool(self.hop)
+        try:
+            self.pit = ct.get_pit()
+        except Exception:
+            self.pit = None
+        self.hop_wait = None        # (round built, my tile) while my hop launcher stands
+        self.hop_fail = {}          # tile -> round a hop launcher of mine did not throw me from it (6 rounds off)
+        self.avoid = bool(o.get("avoid"))
+        self.nostall = bool(o.get("nostall"))
+        self.esp = set()            # enemy spikes seen (until seen gone)
+        self.etur = {}              # enemy gunner / sentinel tile -> its firing tiles
+        self.dsp = set()            # the 8 neighbours of those spikes
+        self.dln = set()            # those turrets' firing tiles
+        self.dmode = 0              # 0 off, 1 spikes + lines, 2 spikes only, 3 none (step_to's fallbacks)
 
     def reset_soft(self):
         pass
@@ -200,6 +350,8 @@ class Raider:
     def passable(self, ct, x, y, me):
         W, H = ct.get_map_width(), ct.get_map_height()
         if not (0 <= x < W and 0 <= y < H) or self.cheb_core(x, y) == 0:
+            return False
+        if self.dmode and (x, y) != me and ((x, y) in self.dsp or (self.dmode == 1 and (x, y) in self.dln)):
             return False
         p = Position(x, y)
         if ct.is_in_vision(p):
@@ -216,7 +368,74 @@ class Raider:
             return True
         return True
 
+    def sense(self, ct):
+        """v109 avoid: refresh the enemy spikes / gunners / sentinels I have seen and their reach (world_threat's
+        spike_reach and line_reach, kept on this raider: it has no MapMem)."""
+        me = ct.get_team()
+        seen_sp, seen_tur = set(), {}
+        for bid in ct.get_nearby_buildings():
+            try:
+                if ct.get_team(bid) == me:
+                    continue
+                k = ct.get_entity_type(bid)
+                if k == EntityType.SPIKE:
+                    q = ct.get_position(bid)
+                    seen_sp.add((q.x, q.y))
+                elif k in (EntityType.GUNNER, EntityType.SENTINEL):
+                    q = ct.get_position(bid)
+                    if (q.x, q.y) in self.etur:
+                        seen_tur[(q.x, q.y)] = self.etur[(q.x, q.y)]
+                    else:
+                        seen_tur[(q.x, q.y)] = {(t.x, t.y) for t in ct.get_attackable_tiles_from(q, ct.get_direction(bid), k)}
+            except Exception:
+                continue
+        for t in list(self.esp):
+            if t not in seen_sp and ct.is_in_vision(Position(t[0], t[1])):
+                self.esp.discard(t)
+        for t in list(self.etur):
+            if t not in seen_tur and ct.is_in_vision(Position(t[0], t[1])):
+                del self.etur[t]
+        self.esp |= seen_sp
+        self.etur.update(seen_tur)
+        self.dsp = {(a + dx, b + dy) for a, b in self.esp for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        self.dln = set()
+        for v in self.etur.values():
+            self.dln |= v
+
     def step_to(self, ct, goals):
+        if not self.avoid:
+            return self._step_to(ct, goals)
+        r = ct.get_current_round()
+        if self.stats.get("bfs_r") != r:
+            self.stats["bfs_r"] = r
+            self.stats["bfs_n"] = 0
+        if self.stats["bfs_n"] >= BFS_TURN:
+            return "nopath"         # v109: the turn's search budget is spent (avoid makes many goals unreachable)
+        key = (pos_key(ct), frozenset(goals))
+        nop = self.stats.setdefault("nopath", {})
+        if r - nop.get(key, -99) < 5:
+            return "nopath"         # v109: the same search from the same tile found no path within 5 rounds
+        pos = ct.get_position()
+        me = (pos.x, pos.y)
+        for m in (1, 2, 3):
+            if m == 2 and not self.dln:
+                continue        # the same search as mode 1
+            if m == 3 and me not in self.dsp and me not in self.dln:
+                break
+            self.dmode = m if m < 3 else 0
+            self.stats["bfs_n"] += 1
+            res = self._step_to(ct, goals)
+            self.dmode = 0
+            if res != "nopath":
+                if m > 1:
+                    self.stats["avoid_relax"] = self.stats.get("avoid_relax", 0) + 1
+                return res
+        if len(nop) > 64:
+            nop.clear()
+        nop[key] = r
+        return "nopath"
+
+    def _step_to(self, ct, goals):
         pos = ct.get_position()
         start = (pos.x, pos.y)
         if start in goals:
@@ -254,6 +473,10 @@ class Raider:
         r = ct.get_current_round()
         pos = ct.get_position()
         keep = self.cfg["throw"]["keep"]
+        if self.avoid:
+            self.sense(ct)
+        if self.hop_on and self.hop_turn(ct, r, pos):
+            return
         if self.walk:
             if not self.stats.get("walk"):
                 self.stats["walk"] = 1
@@ -311,6 +534,143 @@ class Raider:
                  if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H}
         self.step_to(ct, goals)
 
+    # ---- v109 throw.hop: the raider's side of the launcher hop (module docstring; HopLauncher throws)
+    def hop_turn(self, ct, r, pos):
+        """True when the turn is used (a hop launcher built, the wait beside it, or a step toward the enemy)."""
+        P = (pos.x, pos.y)
+        E = self.E
+        keep, land_min = self.hop
+        if self.hop_wait is not None:
+            r0, P0 = self.hop_wait
+            if P != P0:
+                self.hop_wait = None
+                self.stats["hops"] = self.stats.get("hops", 0) + 1
+                dl(self.cfg, ct, "throw.hop", "land", "at=%d,%d d=%d" % (P[0], P[1], cheb_block(P[0], P[1], E)))
+            elif r - r0 <= 2:
+                return True
+            else:
+                self.hop_wait = None
+                self.hop_fail[P] = r
+        d0 = cheb_block(P[0], P[1], E)
+        if d0 < land_min + 3 and not in_pit(self.pit, P[0], P[1]) and \
+                (self.pit is None or ct.pit_separates(Position(P[0], P[1]), self.home)):
+            self.hop_on = False
+            dl(self.cfg, ct, "throw.hop", "stop", "at=%d,%d d=%d hops=%d" % (P[0], P[1], d0, self.stats.get("hops", 0)))
+            return False
+        if (P[0] + P[1]) % 2 == 1 and r - self.hop_fail.get(P, -99) > 6 and ct.can_act():
+            L = self.hop_pick(ct, P, d0, land_min)
+            if L is not None:
+                cost = ct.get_launcher_cost()
+                lp = Position(L[0], L[1])
+                if ct.get_global_resources() >= cost + keep and ct.can_build_launcher(lp) and \
+                        not world_econ.hold(self, ct, "throw_lau", cost):
+                    ct.build_launcher(lp)
+                    self.hop_wait = (r, P)
+                    dl(self.cfg, ct, "throw.hop", "build", "at=%d,%d d=%d" % (L[0], L[1], d0))
+                    return True
+        return self.hop_walk(ct, P)
+
+    def hop_pick(self, ct, P, d0, land_min):
+        """The orthogonal neighbour to build my hop launcher on: the one whose throw (r2 26 from it) can land nearest
+        the enemy core block (Chebyshev >= land_min; unseen tiles count as free, pit tiles never), at least 3 nearer
+        than I stand. None when no neighbour gains 3."""
+        W, H = ct.get_map_width(), ct.get_map_height()
+        E = self.E
+        wide = wide_pit(ct)
+        best = None
+        for a, b in N4:
+            L = (P[0] + a, P[1] + b)
+            try:
+                if not ct.can_build_launcher(Position(L[0], L[1])):
+                    continue
+            except Exception:
+                continue
+            est = None
+            for x in range(L[0] - 5, L[0] + 6):
+                for y in range(L[1] - 5, L[1] + 6):
+                    if (x - L[0]) ** 2 + (y - L[1]) ** 2 > 26 or not (0 <= x < W and 0 <= y < H) or in_pit(self.pit, x, y):
+                        continue
+                    d = cheb_block(x, y, E)
+                    if d < land_min:
+                        continue
+                    k = d + ((x + y) % 2 == 0)
+                    if est is not None and k >= est:
+                        continue
+                    if (x, y) in self.dsp or (x, y) in self.dln:
+                        continue
+                    t = Position(x, y)
+                    try:
+                        if wide and ct.pit_separates(Position(P[0], P[1]), t):
+                            continue
+                        if ct.is_in_vision(t):
+                            if ct.get_tile_env(t).name in ("WALL", "VOID") or ct.get_tile_builder_bot_id(t) is not None:
+                                continue
+                            bid = ct.get_tile_building_id(t)
+                            if bid is not None and ct.get_entity_type(bid) not in (EntityType.CONVEYOR, EntityType.SPLITTER):
+                                continue
+                    except Exception:
+                        continue
+                    est = k
+            if est is None or est > d0 - 3:
+                continue
+            key = (est, -(a * (E[0] - P[0]) + b * (E[1] - P[1])), L)
+            if best is None or key < best[0]:
+                best = (key, L)
+        return best[1] if best else None
+
+    def hop_walk(self, ct, P):
+        """One step toward the reachable tile nearest the enemy core block. A BFS over the tiles I can walk (unseen ones
+        free; the pit and walls stop it; at most HOP_BFS_CAP tiles) gives that tile and the path to it; the path is
+        walked step by step and searched again when a step is blocked, I stand at its end, or 8 rounds passed (one search
+        per turn at most). True when the turn is used (a step or a wait)."""
+        if ct.get_move_cooldown() > 0:
+            return True
+        r = ct.get_current_round()
+        path = self.stats.get("hw_path")
+        if path and path[0] == P:
+            path = path[1:]
+        if not path or r >= self.stats.get("hw_r", 0) + 8 or \
+                not self.passable(ct, path[0][0], path[0][1], P) or abs(path[0][0] - P[0]) + abs(path[0][1] - P[1]) != 1:
+            E = self.E
+            prev = {P: None}
+            q = [P]
+            i = 0
+            best = (cheb_block(P[0], P[1], E), 0, P)
+            dist = {P: 0}
+            if self.avoid:
+                self.dmode = 1
+            while i < len(q) and i < HOP_BFS_CAP:
+                c = q[i]
+                i += 1
+                k = (cheb_block(c[0], c[1], E), dist[c], c)
+                if k < best:
+                    best = k
+                for a, b in N4:
+                    n = (c[0] + a, c[1] + b)
+                    if n in prev or in_pit(self.pit, n[0], n[1]) or not self.passable(ct, n[0], n[1], P):
+                        continue
+                    prev[n] = c
+                    dist[n] = dist[c] + 1
+                    q.append(n)
+            self.dmode = 0
+            n = best[2]
+            path = []
+            while n != P:
+                path.append(n)
+                n = prev[n]
+            path.reverse()
+            self.stats["hw_r"] = r
+        self.stats["hw_path"] = path
+        if not path:
+            return True
+        d = Position(P[0], P[1]).cardinal_direction_to(Position(path[0][0], path[0][1]))
+        if ct.can_move(d) and mines.step_guard(ct, d):
+            ct.move(d)
+            self.stats["hw_path"] = path[1:]
+        else:
+            self.stats["hw_path"] = None
+        return True
+
     # ---- v98 throw.siege: the landed raider works the enemy core's ring (O(1) vs Clankers, 48a73b2b g1)
     def entrances(self):
         E = self.E
@@ -332,6 +692,8 @@ class Raider:
         """Walk to an orthogonal stand of s and build kind (spike / barrier) there. True when the turn is used."""
         sp = Position(s[0], s[1])
         stands = {(s[0] + a, s[1] + b) for a, b in N4 if self.passable(ct, s[0] + a, s[1] + b, (pos.x, pos.y))}
+        if self.avoid:      # v109 avoid: no stand in an enemy spike's reach or a turret line
+            stands = {t for t in stands if t not in self.dsp and t not in self.dln}
         if (pos.x, pos.y) in stands:
             if kind == "spike":
                 cost, can, do = ct.get_spike_cost(), ct.can_build_spike, ct.build_spike
@@ -342,6 +704,8 @@ class Raider:
                 do(sp)
                 self.stats["siege_" + kind] = self.stats.get("siege_" + kind, 0) + 1
                 dl(self.cfg, ct, "throw.siege", kind, "at=%d,%d d=%d %s" % (s[0], s[1], self.cheb_core(*s), why))
+            elif self.nostall and ct.get_global_resources() < cost + keep:
+                return False        # v109 nostall: short of Ti, go on to the cheaper jobs
             return True
         if not stands:
             return False
