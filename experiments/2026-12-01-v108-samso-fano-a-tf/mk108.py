@@ -25,6 +25,12 @@ ARMS = {
     # it chased their r41+ / r56+ builders)
     "S2": {"samso": {"land.intercept": (64, 10, 3, 6, SA, None, 0, 30)}},
     "S3": {"samso": {"land.intercept": (64, 10, 3, 6, SA, None, 0, 14)}},
+    # S4: S3 + r_from 28 (S3 lost the old v48 TF puppet 2/2, V75 2/2 W: its r15-20 spikes beside the walking builder
+    # took builder 2 off my first Ti harvester (7,9), Ti collected 0)
+    "S4": {"samso": {"land.intercept": (64, 10, 3, 6, SA, None, 28, 14)}},
+    # S5: S3 with keep 150 (a spike only while the stock keeps 150 after it; S4 = V75 game for game: nobody armed sees it
+    # at (7,1))
+    "S5": {"samso": {"land.intercept": (64, 150, 3, 6, SA, None, 0, 14)}},
     "I3": {"samso": {"land.intercept": (64, 10, 3, 6, SA)}, "fano": {"land.intercept": (64, 10, 3, 6, FA, None, 15)}},
 }
 
