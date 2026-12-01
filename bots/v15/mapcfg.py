@@ -471,3 +471,9 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # Marks: DL guard.zone spike / mine / go / hold / line, DL track.share pick.
 MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
                                                                "track.share": (100, 3), "track.word": "free"})
+
+# main 2026-12-01 20:5x: v119 track.word "free" also on the other live track.share cells (fano A, tjorn A): core_word no
+# longer displaces a turret report on odd rounds (the samso B RUSHT s10/s11 cause). Locally fano A 12/12 identical games,
+# tjorn A same wins (mirror rounds / Ti differ). A bug fix, not a tuning.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"track.word": "free"})
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free"})
