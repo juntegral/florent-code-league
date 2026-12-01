@@ -1,0 +1,23 @@
+# P1 track.share smoke (docs/nypc-port-plan-2026-12-01.md 5). One game at a time. Not a verdict.
+# S = scratch nypc (new code: mkup.py S/up --src bots/v15, v75 hash 5b8f7555d8f75665)
+# S2 = scratch nypc_old (old code: mkup.py S2/up HEAD 1e65bb99, v75 hash a7af46d6c8af198e = the active upload's hash)
+$ python3 -I experiments/2026-12-01-nypc-port/run_p1.py S ICS pup:tfn_samso_A samso A 1
+{"arm": "ICS", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 1, "us_w": true, "cond": "core_destroyed", "turns": 321, "us_ti": 2650, "op_ti": 4500, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [3, 20], "land.intercept go": [2, 31], "track.share pick": [1, 74], "track.share use": [1, 76]}}
+$ ... S IC pup:tfn_samso_A samso A 1
+{"arm": "IC", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 1, "us_w": false, "cond": "core_destroyed", "turns": 919, "us_ti": 2720, "op_ti": 17070, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [4, 20], "land.intercept go": [2, 31]}}
+$ ... S off pup:tfn_samso_A samso A 1
+{"arm": "off", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 1, "us_w": false, "cond": "core_destroyed", "turns": 349, "us_ti": 400, "op_ti": 5710, "tb": 0, "tle": 0, "pup_err": 0, "marks": {}}
+$ ... S IC pup:tfn_samso_A samso A 2
+{"arm": "IC", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 2, "us_w": false, "cond": "core_destroyed", "turns": 403, "us_ti": 940, "op_ti": 5850, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [3, 20], "land.intercept go": [1, 31]}}
+$ ... S ICS pup:tfn_samso_A samso A 2
+{"arm": "ICS", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 2, "us_w": true, "cond": "core_destroyed", "turns": 321, "us_ti": 2650, "op_ti": 4500, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [3, 20], "land.intercept go": [2, 31], "track.share pick": [1, 74], "track.share use": [1, 76]}}
+$ ... S IC pup:tfn_samso_A samso A 3
+{"arm": "IC", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 3, "us_w": false, "cond": "core_destroyed", "turns": 521, "us_ti": 570, "op_ti": 9570, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [6, 20], "land.intercept go": [8, 25]}}
+$ ... S ICS pup:tfn_samso_A samso A 3
+{"arm": "ICS", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 3, "us_w": false, "cond": "core_destroyed", "turns": 521, "us_ti": 570, "op_ti": 9570, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [6, 20], "land.intercept go": [11, 25], "track.share pick": [26, 30], "track.share use": [3, 32]}}
+# identity (switch off = old code, same game):
+$ ... S2 IC pup:tfn_samso_A samso A 1
+{"arm": "IC", "opp": "pup:tfn_samso_A", "map": "samso", "seat": "A", "seed": 1, "us_w": false, "cond": "core_destroyed", "turns": 919, "us_ti": 2720, "op_ti": 17070, "tb": 0, "tle": 0, "pup_err": 0, "marks": {"land.intercept spike": [4, 20], "land.intercept go": [2, 31]}}
+$ python3 -I tools/upload_lint.py S/arm/ICS_samso_A   -> 0 problem(s)
+$ python3 -I tools/params_lint.py bots/v15 --owners foetrack   -> 0 settings read outside the owner, 0 violation(s)
+# EXIT failures: 0
