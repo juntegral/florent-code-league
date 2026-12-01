@@ -25,6 +25,8 @@ for line in open(res):
         need.append(("v75",) + k[1:])
 lines = open(jobs).read().splitlines()
 have = set(tuple(l.split()[:4]) + (int(l.split()[4]),) for l in lines if len(l.split()) == 5 and not l.startswith("#"))
+# "#= v75 OPP MAP SEAT SEED": a base game not run because the base is seed-invariant there (same game on seeds 1-3)
+have |= set(tuple(l.split()[1:5]) + (int(l.split()[5]),) for l in lines if l.startswith("#= ") and len(l.split()) == 6)
 add = [b for b in need if b not in done and b not in have]
 open(jobs, "w").write("".join("%s %s %s %s %d\n" % b for b in add) + "\n".join(lines) + "\n")
 print("queued", len(add), add)

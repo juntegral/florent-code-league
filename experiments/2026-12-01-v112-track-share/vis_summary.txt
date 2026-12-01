@@ -117,3 +117,29 @@ sognefjord B 1 379 69 25 10 5 0 4 5 5
 tjorn      A 7 495 234 7 4 6 0 6 0 6
 tjorn      B 12 906 47 18 0 0 0 0 0 0
 total      seen=29544 core=12187 none=5430 harm_seen=651 harm_core=223 harm_none=25 hc_near6=110 hc_lead3=194 hc_still=222
+
+$ python3 -I experiments/2026-12-01-v112-track-share/vis112.py <server replays> 8 40
+map seat games seen core none harm_seen harm_core harm_none hc_near6 hc_lead3 hc_still
+aland      A 8 2664 685 121 83 38 3 24 30 36
+aland      B 8 2505 2004 424 99 71 6 33 63 71
+andoya     A 8 7373 2149 621 119 11 5 11 10 11
+andoya     B 8 1072 0 0 96 0 0 0 0 0
+dovre      A 8 2209 800 121 46 40 7 20 34 40
+dovre      B 8 1653 1133 270 52 24 6 8 22 24
+fano       A 8 4018 2466 336 59 3 10 3 3 3
+fano       B 8 11290 2645 1161 131 5 2 5 3 5
+hallands   A 8 3307 402 109 74 15 6 8 12 15
+hallands   B 8 2958 289 101 73 5 1 2 4 5
+heimaey    A 8 1660 366 345 86 20 10 17 15 20
+heimaey    B 8 2752 832 171 163 17 2 16 10 16
+lofoten    A 8 3388 201 84 74 8 3 4 4 7
+lofoten    B 8 1482 804 296 20 46 6 10 46 46
+samso      A 8 4118 664 198 80 2 1 2 1 2
+samso      B 7 2832 1021 267 66 14 3 14 12 14
+senja      A 8 1405 170 224 66 13 7 11 5 13
+senja      B 8 1598 146 135 67 7 7 1 3 7
+sognefjord A 8 3318 392 247 86 7 4 6 6 7
+sognefjord B 8 5550 627 490 117 11 5 10 8 11
+tjorn      A 8 9329 584 222 161 8 3 8 3 8
+tjorn      B 8 3071 5074 711 28 27 0 15 27 26
+total      seen=79552 core=23454 none=6654 harm_seen=1846 harm_core=392 harm_none=97 hc_near6=228 hc_lead3=321 hc_still=387

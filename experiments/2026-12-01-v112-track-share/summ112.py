@@ -27,11 +27,19 @@ def err(o):
     return o is not None and (o.get("fail") or o.get("tb") or o.get("tle") or o.get("pup_err"))
 
 
+import os
+SAME = set()     # "#= v75 OPP MAP SEAT SEED" in jobs112.txt: the base is seed-invariant there; read its seed-1 game
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jobs112.txt")):
+    f = l.split()
+    if l.startswith("#= ") and len(f) == 6:
+        SAME.add((f[2], f[3], f[4], int(f[5])))
 cells = defaultdict(list)
 for k, o in sorted(R.items()):
     if k[0] != arm:
         continue
     b = R.get(("v75",) + k[1:])
+    if b is None and k[1:] in SAME:
+        b = R.get(("v75",) + k[1:4] + (1,))
     if (k[2], k[3]) in (("andoya", "A"), ("aland", "A")) and not arm.startswith("A4"):
         acted = o.get("tr_use", 0)      # land.intercept is live in the base there (addbase112.py LIVE)
     else:
