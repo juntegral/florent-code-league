@@ -18,7 +18,15 @@ What (config per seat: (core_x, core_y), launcher tile L, wait tile Q (orthogona
   self-destructs: a cap of 3 spikes per raider then self-destruct, and a self-destruct after 60 idle rounds, each won
   fewer local games (thx copy 12 of 16 against 14 of 16; sognefjord seat B against V65 lost 2 of 2 against won 2 of 2;
   experiments/2026-11-30-v67-throw/README.md), though each live spike adds 10% and a builder 20% to my cost scale.
-Marks: dl throw.raid spawn / launcher / throw / spike."""
+Marks: dl throw.raid spawn / launcher / throw / spike.
+
+v103 (docs/build-v103-siege-rollout-2026-12-01.md): a seat entry may carry a 5th element, a dict of per-seat options:
+  "sched": (first, period, cap)  this seat's raider rounds (else the tuple's own three),
+  "siege": False | (dmax, bar, hvd)  this seat's throw.siege (else the map's throw.siege),
+  "E": (x, y)  the enemy core's top-left (else the mirror of mine across the pit).
+  "keep": Ti  the stock a raider spawn must leave above the builder's cost (else throw.keep).
+L None (and Q any tile toward the enemy) is a walking raider: no launcher, it walks to the enemy core's ring at once
+(the walkable maps). Mark: dl throw.raid walk (its first turn)."""
 from fcode import EntityType, Position
 import mines
 import world_econ
@@ -31,8 +39,13 @@ LINE = (EntityType.CONVEYOR, EntityType.SPLITTER, EntityType.HARVESTER)
 BFS_CAP = 1200
 
 
-def sched(cfg):
-    t = cfg["throw"]["raid"]
+def opts(e):
+    """The per-seat options of a seat entry (v103), {} when it has none."""
+    return e[4] if e is not None and len(e) > 4 else {}
+
+
+def sched(cfg, e=None):
+    t = opts(e).get("sched") or cfg["throw"]["raid"]
     return set(range(t[0], t[0] + t[1] * t[2], t[1]))
 
 
@@ -71,15 +84,15 @@ def make_unit(ct, cfg):
         return None
     et = ct.get_entity_type()
     r = ct.get_current_round()
-    if et == EntityType.BUILDER_BOT and (r - 1) in sched(cfg):
+    if et == EntityType.BUILDER_BOT and any((r - 1) in sched(cfg, e) for e in cfg["throw"]["raid"][3:]):
         c = _my_core(ct)
         e = seat_of(cfg, c) if c is not None else None
-        if e is not None:
+        if e is not None and (r - 1) in sched(cfg, e):
             return Raider(ct, cfg, e)
     elif et == EntityType.LAUNCHER:
         p = ct.get_position()
         for e in cfg["throw"]["raid"][3:]:
-            if tuple(e[1]) == (p.x, p.y):
+            if e[1] is not None and tuple(e[1]) == (p.x, p.y):
                 return ThrowLauncher(ct, cfg, e)
     return None
 
@@ -90,9 +103,9 @@ class CoreHook:
     def __init__(self, inner, ct, cfg):
         self.inner = inner
         self.cfg = cfg
-        self.sched = sched(cfg)
         p = ct.get_position()
         self.e = seat_of(cfg, (p.x, p.y))
+        self.sched = sched(cfg, self.e)
         self.race_mark = False      # v82: set by botcore on a race core; a mark per raider spawned beside the race order
 
     def __getattr__(self, k):
@@ -108,7 +121,7 @@ class CoreHook:
         self.inner.turn(ct)
 
     def spawn(self, ct, r):
-        if ct.get_global_resources() < ct.get_builder_bot_cost() + self.cfg["throw"]["keep"]:
+        if ct.get_global_resources() < ct.get_builder_bot_cost() + opts(self.e).get("keep", self.cfg["throw"]["keep"]):
             return
         if world_econ.hold(self, ct, "throw_spawn", ct.get_builder_bot_cost()):
             return
@@ -165,12 +178,15 @@ class Raider:
         self.cfg = cfg
         self.home = ct.get_position()
         self.core = tuple(e[0])
-        self.L = tuple(e[1])
+        self.walk = e[1] is None    # v103: a walking raider (no launcher, no throw)
+        self.L = tuple(e[1]) if e[1] is not None else None
         self.Q = tuple(e[2])
         W, H = ct.get_map_width(), ct.get_map_height()
         ex = W - 2 - self.core[0] if ct.get_pit() and ct.get_pit()[0] == "x" else self.core[0]
         ey = H - 2 - self.core[1] if ct.get_pit() and ct.get_pit()[0] == "y" else self.core[1]
-        self.E = (ex, ey)       # the enemy core: the mirror of mine across the pit (both pit maps are mirror maps)
+        o = opts(e)
+        self.E = tuple(o["E"]) if "E" in o else (ex, ey)   # the enemy core: the mirror of mine across the pit
+        self.siege = o["siege"] if "siege" in o else cfg["throw"]["siege"]
         self.stats = {}
         self.n_mines = 0
 
@@ -238,7 +254,11 @@ class Raider:
         r = ct.get_current_round()
         pos = ct.get_position()
         keep = self.cfg["throw"]["keep"]
-        if not ct.pit_separates(pos, self.home):
+        if self.walk:
+            if not self.stats.get("walk"):
+                self.stats["walk"] = 1
+                dl(self.cfg, ct, "throw.raid", "walk", "to=%d,%d" % self.E)
+        elif not ct.pit_separates(pos, self.home):
             lp = Position(self.L[0], self.L[1])
             if ct.is_in_vision(lp) and ct.get_tile_building_id(lp) is None:
                 if self.step_to(ct, {self.Q}) == "there" and ct.can_act() and \
@@ -249,7 +269,7 @@ class Raider:
                 return
             self.step_to(ct, {self.Q})
             return
-        if self.cfg["throw"]["siege"]:
+        if self.siege:
             return self.siege_turn(ct, pos, keep)
         me = ct.get_team()
         lines = set()
@@ -328,7 +348,7 @@ class Raider:
         return self.step_to(ct, stands) in ("moved", "wait", "blocked")
 
     def siege_turn(self, ct, pos, keep):
-        dmax, bar, hvd = self.cfg["throw"]["siege"]
+        dmax, bar, hvd = self.siege
         me = ct.get_team()
         me_xy = (pos.x, pos.y)
         lines, hv, mine_sp = set(), set(), set()
