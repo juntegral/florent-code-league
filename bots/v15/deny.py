@@ -12,9 +12,12 @@ by the seat's "n" option (not the raider, not in the squad, not on an economy ma
 tiles in list order: it walks to an orthogonal neighbour and builds the tile once (not again after it is gone). A tile is
 dropped when it already holds a building (mine: done; the enemy's: too late), when the round passes its give_up round, or
 when it was not done within TRY of my land.deny turns on it. Seat options: "n" (builder number, default land.deny_n), "from"
-(first round), "keep" (the stock the build must leave, default 0). Tile gates (5th element): None = always; "nosent" =
+(first round), "keep" (the stock the build must leave, default 0), "gate_tur": (r_by, tiles) - nothing until this
+builder knows an enemy turret on one of the tiles, and the whole list dropped if none by r_by (tjorn B: Clankers' spikes
+(11,16) r13 / (12,17) r16 by my opening ores; TF / RUSHT / CUTT build none there). Tile gates (5th element): None = always; "nosent" =
 dropped once this builder knows an enemy sentinel; "sent" = only once it knows one.
-Marks: DL land.deny build / drop / go (the first walk turn of a tile, then every 8th with my position).
+Marks: DL land.deny build / drop / gate / go (the first walk turn of a tile, then every 8th with my position).
+A seat may have several entries (same core), one per builder number: each builder takes the entry with its number.
 Setting: land.deny = (r_end, ((core_x, core_y), tiles[, opts]), ...) or False."""
 from fcode import EntityType, Position
 
@@ -29,14 +32,19 @@ def _init(b):
     c = b.core_xy()
     if c is None:
         return None
+    if b.num is None:
+        return None
     W, H = b.W, b.mem.H
     for e in b.dn_cfg[1:]:
         if tuple(e[0]) != tuple(c):
             continue
         o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
-        b.dn_n = int(o.get("n", b.cfg["land"]["deny_n"]))
+        if int(o.get("n", b.cfg["land"]["deny_n"])) != b.num:
+            continue            # a seat may list several entries, one per builder
+        b.dn_n = b.num
         b.dn_from = int(o.get("from", 0))
         b.dn_keep = int(o.get("keep", 0))
+        b.dn_gate = tuple(o["gate_tur"]) if o.get("gate_tur") else None
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -69,6 +77,17 @@ def step(b, ct, r):
         return False
     mem = b.mem
     W, H = b.W, mem.H
+    if b.dn_gate is not None and not getattr(b, "dn_open", False):
+        r_by, gts = b.dn_gate[0], b.dn_gate[1]
+        hit = [(x, y) for x, y in gts if y * W + x in mem.eturrets]
+        if hit:
+            b.dn_open = True
+            dl(b.cfg, ct, "land.deny", "gate", "open tur=%d,%d" % hit[0], hit[0], b)
+        else:
+            if r > r_by:
+                b.dn_list = []
+                dl(b.cfg, ct, "land.deny", "gate", "off r_by=%d" % r_by, None, b)
+            return False
     sent = None
     for t in list(b.dn_list):
         v, k, gu, g = t

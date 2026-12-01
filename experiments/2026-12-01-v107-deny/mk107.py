@@ -19,6 +19,23 @@ ARMS = {
     "TBC": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 90), (1, 8, "s", 90)), {"n": 2}))}),
     # both: the barrier first, then the spikes
     "TBX": ("tjorn", {"land.deny": (300, ((17, 13), ((0, 4, "b", 70), (1, 6, "s", 90), (1, 8, "s", 90)), {"n": 2}))}),
+    # gated: the tiles dropped once an enemy sentinel is known (TF's signature on tjorn B: a thrown sentinel (14,10) r9;
+    # TF puppets: builder 2 away from home lost tf77 / tfx (TB2 W->L), base builder 2 holds TF to 1,130 Ti)
+    "TBCg": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 90, "nosent"), (1, 8, "s", 90, "nosent")), {"n": 2}))}),
+    "TBXg": ("tjorn", {"land.deny": (300, ((17, 13), ((0, 4, "b", 70, "nosent"), (1, 6, "s", 90, "nosent"),
+                                                       (1, 8, "s", 90, "nosent")), {"n": 2}))}),
+    # late start: the spikes cut a line already built (the share of r<200 left), so builder 2 first plays the opening
+    # (TBX lost CUTT s1 W->L with builder 2 leaving at r14); from r60 / r90
+    "TBC60": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 200, "nosent"), (1, 8, "s", 200, "nosent")),
+                                            {"n": 2, "from": 60}))}),
+    "TBC90": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 220, "nosent"), (1, 8, "s", 220, "nosent")),
+                                            {"n": 2, "from": 90}))}),
+    # TBC behind Clankers' signature: builder 2 leaves home only once it knows an enemy turret on (11,16) / (12,17) (both
+    # Clankers v78 puppets spike there r13 / r16; TF r6-11 spikes (9,16) / (8,17); RUSHT / CUTT ?), by r30 / r40
+    "TBCt": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 120, "nosent"), (1, 8, "s", 120, "nosent")),
+                                           {"n": 2, "gate_tur": (30, ((11, 16), (12, 17)))}))}),
+    "TBCt40": ("tjorn", {"land.deny": (300, ((17, 13), ((1, 6, "s", 120, "nosent"), (1, 8, "s", 120, "nosent")),
+                                             {"n": 2, "gate_tur": (40, ((11, 16), (12, 17)))}))}),
     # tjorn seat A (core (3,13)): the mirror tile (21,4)
     "TA2": ("tjorn", {"land.deny": (300, ((3, 13), ((21, 4, "b", 70),), {"n": 2}))}),
     "TA3": ("tjorn", {"land.deny": (300, ((3, 13), ((21, 4, "b", 70),), {"n": 3}))}),

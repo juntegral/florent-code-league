@@ -280,6 +280,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.deny", "build"): (241, 40, 77),
     ("land.deny", "drop"): (241, 80, 77),
     ("land.deny", "go"): (241, 120, 77),
+    ("land.deny", "gate"): (241, 160, 77),
     ("land.ring", "spike"): (239, 40, 77),
     ("land.ring", "mine"): (239, 80, 77),
     ("land.ring", "rest"): (239, 120, 77),
@@ -1949,7 +1950,8 @@ _p("land.ring", False, SWITCH)
 #   barrier, "s" spike, "m" mine. Until r_end the builder numbered n (default land.deny_n; not the raider, not in the
 #   squad, not on an economy map, after a scripted order) builds each tile once, in list order, from an orthogonal
 #   neighbour; a tile is dropped when it holds a building, after its give_up round, or 40 rounds after the first try.
-#   Gates: None, "nosent" (dropped once an enemy sentinel is known), "sent" (only once one is known). Marks: DL land.deny.
+#   Gates: None, "nosent" (dropped once an enemy sentinel is known), "sent" (only once one is known); seat option
+#   "gate_tur": (r_by, tiles) - nothing until the builder knows an enemy turret on a listed tile by r_by. Marks: DL land.deny.
 #   왜: the top teams expand in a fixed order (72 map x team cells, first three harvesters repeat at median 1.00): a tile
 #   they always take can be taken first (barrier on the ore / the 1-wide corridor to it, spike beside the line).
 #   출처: docs/expansion-targets-2026-12-01.md, docs/build-v107-deny-targets-2026-12-01.md. 가설(출처: 사용자

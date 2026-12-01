@@ -137,6 +137,8 @@ def play(job):
                             dn.append("%d:%s" % (e[0], ln.split("at=")[1].split()[0] if "at=" in ln else "?"))
                         elif "DL land.deny go" in ln and "pos=" in ln:
                             dn.append("%d:go:%s" % (e[0], ln.split("pos=")[1].split()[0]))
+                        elif "DL land.deny gate" in ln:
+                            dn.append("%d:gate:%s" % (e[0], ln.split("gate ")[-1][:24]))
                         elif "DL land.deny drop" in ln:
                             dn.append("%d:drop:%s" % (e[0], ln.split("at=")[1][:20] if "at=" in ln else "?"))
                     for k in ("throw.raid walk", "throw.raid throw", "throw.siege spike", "throw.siege barrier"):
