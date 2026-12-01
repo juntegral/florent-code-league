@@ -1,0 +1,7 @@
+$ .venv/bin/fcode run experiments/2026-12-01-rule-mining/probe_movedestroy rules/probes/bots/f2_idle maps/dev/dev_open12.map26 --seed 1 --tle 10 --json --replay <scratch>/rm1.replay26 2>&1 | grep RM1
+RM1 r1 built conveyor Position(x=1, y=0) scale 121.0
+RM1 r3 built conveyor Position(x=2, y=0) scale 122.0
+RM1 r4 after move: can_destroy(Position(x=1, y=0))=True can_act=True scale=122.0
+RM1 r4 destroy after move OK; scale now 121.0 can_build_barrier(other)=False
+RM1 r5 next round: scale 121.0 building at Position(x=1, y=0) = None
+EXIT 0

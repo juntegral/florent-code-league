@@ -2,7 +2,8 @@
 """Write bots/v15/race_sched_data.py from extract_sched.py outputs (docs/build-v61-race-2026-11-29.md).
 Each input is MAP:FILE.json (one seat of one map); the seat is the extracted team's core position.
 A destroy and a harvester build on the same tile in the same round, in consecutive rounds, fold into a pulse range
-("p", r0, r1, x, y): destroy and rebuild that harvester every round r0..r1.
+("p", r0, r1, x, y): destroy and rebuild that harvester every round r0..r1. Ops keep extract_sched.py's order inside a
+round (v105, docs/build-v105-extractor-audit-2026-12-01.md; the old destroy < build < step sort is gone).
   python3 -I make_data.py OUT.py MAP:FILE.json ..."""
 import json
 import sys
@@ -40,8 +41,24 @@ def fold(lst):
             out.append(("d", r, a[2], a[3]))
     if pulse:
         out.append(tuple(pulse))
-    out.sort(key=lambda a: (a[1], {"d": 0, "p": 1, "b": 1, "m": 2}[a[0]]))
+    out.sort(key=lambda a: a[1])     # v105: by round only (stable): the replay's order inside a round
     return out
+
+
+def seat_of(s):
+    """one seat of SCHEDS from an extract_sched.py output dict"""
+    ops = {int(k): fold(v) for k, v in s["sched"].items()}
+    for k in ops:                   # walking after a builder's last build / destroy brings no titanium: cut it
+        last = max([i for i, a in enumerate(ops[k]) if a[0] != "m"], default=-1)
+        ops[k] = ops[k][:last + 1]
+    spawns = [tuple(x) for x in s["spawns"]]
+    deaths = list(s["deaths"])
+    while spawns and not ops.get(len(spawns) - 1):   # the last builders that never build: not spawned
+        ops.pop(len(spawns) - 1, None)
+        spawns.pop()
+        deaths.pop()
+    return {"src": s["replay"], "team": s["team"], "final": s["final"]["collected"],
+            "spawns": spawns, "deaths": deaths, "ops": ops}
 
 
 def main():
@@ -51,18 +68,8 @@ def main():
     for arg in sys.argv[2:]:
         name, f = arg.split(":", 1)
         s = json.load(open(f))
-        ops = {int(k): fold(v) for k, v in s["sched"].items()}
-        for k in ops:                   # walking after a builder's last build / destroy brings no titanium: cut it
-            last = max([i for i, a in enumerate(ops[k]) if a[0] != "m"], default=-1)
-            ops[k] = ops[k][:last + 1]
-        spawns = [tuple(x) for x in s["spawns"]]
-        deaths = list(s["deaths"])
-        while spawns and not ops.get(len(spawns) - 1):   # the last builders that never build: not spawned
-            ops.pop(len(spawns) - 1, None)
-            spawns.pop()
-            deaths.pop()
-        seat = {"src": s["replay"], "team": s["team"], "final": s["final"]["collected"],
-                "spawns": spawns, "deaths": deaths, "ops": ops}
+        seat = seat_of(s)
+        ops = seat["ops"]
         data.setdefault(name, {})[tuple(s["core"])] = seat
         lines.append("%s core %s: %s seat %s, collected %d" % (name, tuple(s["core"]), s["replay"], s["team"],
                                                                  s["final"]["collected"]))
@@ -77,4 +84,5 @@ def main():
         fo.write("SCHEDS = %r\n" % data)
 
 
-main()
+if __name__ == "__main__":
+    main()

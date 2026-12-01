@@ -164,3 +164,7 @@ python3 -I tools/upload_lint.py $W/upM/T && python3 -I tools/params_lint.py
 - tf70 인형 씨앗 1–3: v75 1/3 → T **3/3** (L→W 2, W→L 0; 문 3/3).
 - v88 인형 씨앗 1: tf63(서버 판을 라운드·Ti까지 재현하던 인형) L Ti → L r816 코어(둘 다 패, 문 열림), mer61k W r558 = W r558(문 닫힘, 같은 판), clk60 L = L(문 열림). 오류 0.
 - 남은 일: 둘째 합치기(icpt.py v104)의 hallands B 영향 확인뿐(위 명령의 r9 재확인을 지금 bots/v15로 다시).
+
+### v105 (2026-12-01 16:0x UTC): heimaey A `orth` 후보 시험 — 받지 않음
+
+`docs/build-v105-heimaey-orth-sogn-h-2026-12-01.md` 1절: `orth`를 켠 여섯 팔(재고·문·`then` 갈래 포함)이 모두 heimaey A 대 RUSHT 씨앗 1을 Ti 0으로 짐(바탕 W r537). 고리를 끄면(NR) RUSHT·거울은 이기지만 pan67에 짐. heimaey A의 지금 승리는 대각 결함의 부수 효과(빌더 0이 r3–31 코어 곁에 묶임)에 기댄다 — heimaey A를 같은 판 확인 칸에 넣을 것.

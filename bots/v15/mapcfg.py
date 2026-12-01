@@ -333,6 +333,9 @@ MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
     "land.ring": (1000, ((28, 28), ((27, 27), (30, 27), (27, 30), (24, 25, "m")),
                          {"orth": True, "gate_tur": (3, 4), "gate_by": 150}))})
 
+# v100 arm T2 (experiments/2026-12-01-v100-senja-a-tf/mk100.py)
+MAPCFG['senja'] = dict(MAPCFG.get('senja', {}), **{'land.mines': (1000, ((18, 3), ((22, 12), (23, 12), (25, 12), (22, 13), (23, 13), (25, 13), (0, 12), (0, 13)), {'post': ((), 20, ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (21, 14)), ((20, 10), (18, 11), (18, 10), (17, 10)), 40, 1000, True, ((18, 10), (19, 10), (17, 10), (18, 11), (17, 11), (18, 9)))}), ((18, 21), ((22, 13), (23, 13), (25, 13), (22, 12), (23, 12), (25, 12), (0, 13), (0, 12)), {'n': 3}))})
+
 # v103 arm HB5 (experiments/2026-12-01-v103-siege-rollout/mk103.py, docs/build-v103-siege-rollout-2026-12-01.md):
 # hallands seat B only (core (28,28)) - walking siege raiders (throwraid.py L None: no launcher, straight to the enemy
 # core's Chebyshev-3 ring, then throw.siege), first r8, every 30, at most 4, spawned only when the stock leaves 150 above a
