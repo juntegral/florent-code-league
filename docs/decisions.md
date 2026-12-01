@@ -2000,3 +2000,7 @@
 - 거부: heimaey A 고리 orth 고침(v105) — 모든 갈래가 RUSHT s1에 짐. heimaey A의 지금 승리는 대각 버그에 기대고 있음 → ring.py·일꾼 0 순서를 바꾸는 모든 변화는 heimaey A 같은 판 확인 필수. sognefjord A 요격 H — SENTRY 새 패 3.
 - 메인 점검: senja·sognefjord·heimaey 두 자리 RUSHT 6승(us), heimaey A는 기준과 같은 판(W r537 4,560), 예외 0.
 - 예측(K5): senja A 대 TF 서버 6판 중 1승 이상 0.6.
+
+## 2026-12-01 16:3x UTC — 순서 추출 도구 고침·감사(docs/build-v105-extractor-audit-2026-12-01.md)
+- extract_sched.py: 행동을 그 턴의 유닛에게 돌림(턴은 bot_output으로 닫힘) → 철거 귀속 누락 0, 시험 4개 통과. 지금 쓰는 15자리 순서에 빠진 짓기·철거·생성 0 → 새 순서 없음. inari·varanger·oresund는 원본 서버 값 그대로 재현.
+- 남은 의문: hallands B는 r8에 순서에 없는 일꾼을 하나 더 뽑아 r14 보유 Ti −56(고리 스위치 탓 추정, 미확인).
