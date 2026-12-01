@@ -154,3 +154,7 @@ python3 -I $E/run101.py $W/up5 $W/r10 $W/j10.txt 4 > $W/r10.jsonl && python3 -I 
 python3 -I tools/upload_lint.py $W/upM/T && python3 -I tools/params_lint.py
 ```
 합친 뒤 hallands 기반 판이 바뀌었는지(v100 `landmine.py` "post"/"spawn" 옵션은 hallands에 없음 — 바뀌지 않을 것으로 봄, 미확인): r9의 RUSHT B 씨앗 1이 W r584 / Ti 3,500이면 같음.
+
+### 인계 갱신 (12:22 UTC): 저부하 `--tle 10` 재확인 끝
+
+합친 빌드 `upM`(첫 합치기 c4d942d 뒤, 둘째 합치기 전)에서 병렬 1, 기계 부하 31–32: hallands B 대 RUSHT W r584 Ti 3,500(합치기 전과 같음, 문 닫힘), 대 SPIKER W r542(문 r69, 고리 4), 대 V75 거울 W r366(같음), hallands A 대 RUSHT W r833(같음). **시간 초과 0, 예외 0.** 둘째 합치기(icpt.py v104)의 영향은 미확인. 남은 일: tf70 씨앗 2–3, v88 인형 3칸(위 명령).
