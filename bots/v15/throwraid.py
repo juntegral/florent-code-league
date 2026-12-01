@@ -39,8 +39,9 @@ more per-seat options, each off when absent (the seat plays as before):
         An even tile takes one step toward the enemy first. A raider with no hop worth 3 tiles walks. Marks: dl throw.hop
         build / throw / land / stop.
   "avoid": True  the raider's walks keep off the 8 neighbours of every enemy spike it has seen (a spike hits r2 2 for 12,
-        world_threat's spike_reach) and the firing tiles of the enemy gunners / sentinels it sees (line_reach); a walk with
-        no such path keeps off the spikes only, then takes any path when its own tile is in reach. Its siege stands too.
+        world_threat's spike_reach) and the firing tiles of the enemy gunners / sentinels it sees (line_reach); with no
+        such path it stays, unless its own tile is in reach: then it keeps off the spikes only, then takes any path. Its
+        siege stands too. One flood a turn when off the danger tiles (the turn's BFS is shared, siege-tle fix).
   "nostall": True  a siege raider short of a spike's Ti does not wait on the stand: it goes on to the barriers (3 Ti)."""
 from fcode import EntityType, Position
 import comms
@@ -53,7 +54,7 @@ N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = tuple((a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b)
 LINE = (EntityType.CONVEYOR, EntityType.SPLITTER, EntityType.HARVESTER)
 BFS_CAP = 1200
-BFS_TURN = 2            # v109 avoid: at most this many step_to searches per turn
+BFS_TURN = 3            # v109 avoid: at most this many step_to searches per turn
 HOP_BFS_CAP = 300       # v109 hop_walk's search for the reachable tile nearest the enemy
 
 
@@ -392,11 +393,17 @@ class Raider:
         for t in list(self.esp):
             if t not in seen_sp and ct.is_in_vision(Position(t[0], t[1])):
                 self.esp.discard(t)
+                self.stats["dirty"] = 1
         for t in list(self.etur):
             if t not in seen_tur and ct.is_in_vision(Position(t[0], t[1])):
                 del self.etur[t]
+                self.stats["dirty"] = 1
+        n0 = (len(self.esp), len(self.etur))
         self.esp |= seen_sp
         self.etur.update(seen_tur)
+        if (len(self.esp), len(self.etur)) == n0 and not self.stats.get("dirty"):
+            return              # nothing new: the reach sets stand
+        self.stats["dirty"] = 0
         self.dsp = {(a + dx, b + dy) for a, b in self.esp for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
         self.dln = set()
         for v in self.etur.values():
@@ -417,11 +424,12 @@ class Raider:
             return "nopath"         # v109: the same search from the same tile found no path within 5 rounds
         pos = ct.get_position()
         me = (pos.x, pos.y)
+        hot = me in self.dsp or me in self.dln
         for m in (1, 2, 3):
+            if m > 1 and not hot:
+                break           # off the danger tiles: no path that keeps off them = stay (one flood a turn, as before)
             if m == 2 and not self.dln:
                 continue        # the same search as mode 1
-            if m == 3 and me not in self.dsp and me not in self.dln:
-                break
             self.dmode = m if m < 3 else 0
             self.stats["bfs_n"] += 1
             res = self._step_to(ct, goals)
@@ -570,13 +578,13 @@ class Raider:
             self.hop_on = False
             dl(self.cfg, ct, "throw.hop", "stop", "at=%d,%d d=%d hops=%d" % (P[0], P[1], d0, self.stats.get("hops", 0)))
             return False
-        if (P[0] + P[1]) % 2 == 1 and r - self.hop_fail.get(P, -99) > 6 and ct.can_act():
+        cost = ct.get_launcher_cost()
+        if (P[0] + P[1]) % 2 == 1 and r - self.hop_fail.get(P, -99) > 6 and ct.can_act() and \
+                ct.get_global_resources() >= cost + keep:      # the Ti first: hop_pick is the costly part of a turn
             L = self.hop_pick(ct, P, d0, land_min)
             if L is not None:
-                cost = ct.get_launcher_cost()
                 lp = Position(L[0], L[1])
-                if ct.get_global_resources() >= cost + keep and ct.can_build_launcher(lp) and \
-                        not world_econ.hold(self, ct, "throw_lau", cost):
+                if ct.can_build_launcher(lp) and not world_econ.hold(self, ct, "throw_lau", cost):
                     ct.build_launcher(lp)
                     self.hop_wait = (r, P)
                     dl(self.cfg, ct, "throw.hop", "build", "at=%d,%d d=%d" % (L[0], L[1], d0))
@@ -598,32 +606,35 @@ class Raider:
                     continue
             except Exception:
                 continue
-            est = None
+            cands = []
             for x in range(L[0] - 5, L[0] + 6):
                 for y in range(L[1] - 5, L[1] + 6):
                     if (x - L[0]) ** 2 + (y - L[1]) ** 2 > 26 or not (0 <= x < W and 0 <= y < H) or in_pit(self.pit, x, y):
                         continue
                     d = cheb_block(x, y, E)
-                    if d < land_min:
+                    if d >= land_min:
+                        cands.append((d + ((x + y) % 2 == 0), x, y))
+            cands.sort()
+            est = None
+            for k, x, y in cands:       # nearest first: the first free one is this neighbour's estimate
+                if best is not None and k > best[0][0]:
+                    break
+                if (x, y) in self.dsp or (x, y) in self.dln:
+                    continue
+                t = Position(x, y)
+                try:
+                    if wide and ct.pit_separates(Position(P[0], P[1]), t):
                         continue
-                    k = d + ((x + y) % 2 == 0)
-                    if est is not None and k >= est:
-                        continue
-                    if (x, y) in self.dsp or (x, y) in self.dln:
-                        continue
-                    t = Position(x, y)
-                    try:
-                        if wide and ct.pit_separates(Position(P[0], P[1]), t):
+                    if ct.is_in_vision(t):
+                        if ct.get_tile_env(t).name in ("WALL", "VOID") or ct.get_tile_builder_bot_id(t) is not None:
                             continue
-                        if ct.is_in_vision(t):
-                            if ct.get_tile_env(t).name in ("WALL", "VOID") or ct.get_tile_builder_bot_id(t) is not None:
-                                continue
-                            bid = ct.get_tile_building_id(t)
-                            if bid is not None and ct.get_entity_type(bid) not in (EntityType.CONVEYOR, EntityType.SPLITTER):
-                                continue
-                    except Exception:
-                        continue
-                    est = k
+                        bid = ct.get_tile_building_id(t)
+                        if bid is not None and ct.get_entity_type(bid) not in (EntityType.CONVEYOR, EntityType.SPLITTER):
+                            continue
+                except Exception:
+                    continue
+                est = k
+                break
             if est is None or est > d0 - 3:
                 continue
             key = (est, -(a * (E[0] - P[0]) + b * (E[1] - P[1])), L)

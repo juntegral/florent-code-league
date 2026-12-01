@@ -31,7 +31,8 @@ def tempo(rep, seat):
     cores = {c["team"]: tuple(c["pos"]) for c in d["header"]["cores"]}
     them = "B" if seat == "A" else "A"
     E = cores[them]
-    out = {"arr1": None, "n_arr": 0, "rdr": [], "lau": 0, "lau_end": 0}
+    out = {"arr1": None, "n_arr": 0, "rdr": [], "lau": 0, "lau_end": 0,
+           "slow5": d["result"]["slow_turns_5ms"][seat], "max_us": d["result"]["max_exec_us"][seat]}
     for l in d["lifetimes"]:
         if l["team"] != seat:
             continue
@@ -64,8 +65,8 @@ def play(job):
     usdir = os.path.join(S, "up", us)
     if opp.startswith("pup:"):
         od = R.pup_dir(S, opp[4:])
-    elif opp == "mirror":
-        od = os.path.join(S, "up", "v75")
+    elif opp == "mirror":       # SCRATCH/up/mirror when it exists (the branch head before v109), else the old base
+        od = os.path.join(S, "up", "mirror") if os.path.isdir(os.path.join(S, "up", "mirror")) else os.path.join(S, "up", "v75")
     else:
         od = os.path.join(S, "arch", opp)
     a, b = (usdir, od) if seat == "A" else (od, usdir)
@@ -133,7 +134,7 @@ def main():
             f.write(json.dumps(d) + "\n")
             f.flush()
             print(json.dumps({k: d.get(k) for k in ("us", "opp", "map", "seat", "seed", "us_w", "turns", "us_ti", "op_ti",
-                                                    "arr1", "n_arr", "lau", "lau_end", "tb", "tle")}), flush=True)
+                                                    "arr1", "n_arr", "lau", "lau_end", "tb", "tle", "slow5")}), flush=True)
 
 
 if __name__ == "__main__":
