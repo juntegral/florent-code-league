@@ -60,7 +60,9 @@ def build_puppet(slug, sc, basedir, dst):
     shutil.copy(os.path.join(HERE, "pup_main.py"), os.path.join(dst, "main.py"))
     w, h, rows, _ = board(mapcodec.read(os.path.join(MAPS, sc["map"] + ".map26")))
     walls = [[x, y] for y in range(h) for x in range(w) if rows[y][x] in (1, 5)]
-    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react") if k in sc}
+    # v121: "mineaware" (v108) and "spikeaware" (v121) were not passed on before 2026-12-01 21:00 UTC: the v108 puppets
+    # played without mine sense (docs/build-v121-samso-a-tf-stop-2026-12-01.md)
+    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react", "mineaware", "spikeaware") if k in sc}
     ores = [[x, y] for y in range(h) for x in range(w) if rows[y][x] in (2, 4)]  # v87 react: no counter-spike on an ore
     json.dump({"w": w, "h": h, "walls": walls, "ores": ores, "script": keep},open(os.path.join(dst, "pup_cfg.json"), "w"), separators=(",", ":"))
 

@@ -86,7 +86,7 @@ CFG_LAYOUT = (
     ("guard", ("zone",)),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
-    ("track", ("share",)),
+    ("track", ("share", "word")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -2007,12 +2007,17 @@ _p("land.first", False, SWITCH)
 #   v108: a seventh element r_from (0 / absent = from the start): off before that round; an eighth r_arm: a builder
 #   intercepts only after it saw an enemy builder within r2 by round r_arm itself (DL land.intercept arm). 출처:
 #   docs/build-v108-samso-fano-a-tf-2026-12-01.md.
+#   v121: a ninth element `still` (truthy): a foe only where it stops - an enemy builder seen on the very same tile in
+#   this builder's last turn too (a walker moves a tile a round, so the Chebyshev-1 rule holds all along its walk; server
+#   TF samso A v84-v88 stepped out of every new spike's reach and walked round, and the r20-26 spikes cost my (7,9) Ti
+#   harvester). Mark detail ` st=1`. 출처: docs/build-v121-samso-a-tf-stop-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
 #   the builder numbered n (default 0; not the raider, not in the squad, not on an economy map) builds each tile that
 #   has no building, again after it is gone, while the stock after it keeps `keep` (default 0); the nearest of the
 #   first four such tiles goes first; a tile not done within 20 rounds rests 40 (ring.py). Marks: DL land.ring.
+#   v121 seat option "now": True builds in the same turn as the step that reaches the stand (mark detail ` now=1`).
 #   왜: Pantheon's builder stands by my core from r8-13 and spikes its entrance band (Chebyshev 2) from r9-14 (server:
 #   we 8-165 on the six open maps, 120 core kills); "we eat rocks" spikes its core's four diagonal corners at r2-6 and
 #   beats Pantheon fano 16/18, hallands 7/8: the corner spikes' reach covers the whole entrance band (R-SPK-01).
@@ -2141,6 +2146,17 @@ _g("foetrack")
 #   OPP_TRACKING.md / mybot.cpp 685-760 (destination sets) and 3842-3870 (attribution); docs/nypc-port-plan-2026-12-01.md
 #   3 item 1. 가설. 상태: switch (False).
 _p("track.share", False, SWITCH)
+
+# track.word — v119 (False = off, the v110-v118 rule): which rounds the core's S_ENEMY threat word carries the shared
+#   intruder (track.share). False: every round it writes no threat of its own, and on odd rounds also over a turret
+#   (kind 1). "free": only on rounds it writes no threat of its own - a turret it reports (kind 1, the one word that
+#   tells builders out of sight of an enemy sentinel / gunner where it stands, Builder.read_comms) is never displaced.
+#   왜: samso B RUSHT seeds 10 / 11 (docs/build-v119-samso-b-clankers-2026-12-01.md): RUSHT's turrets hit my core r96+;
+#   the core, being hit, reports them every round, and track.share put the walking intruder over them on odd rounds.
+#   Builders learn a turret only from a kind-1 word; with half the reports gone a builder learned / refreshed the turret
+#   tiles at other rounds, its danger map and path changed (r108 first different move) and the game was lost (W r492 ->
+#   L r975 / L r1000) with no guard.zone mark. 출처: replay diff (experiments/2026-12-01-v119-samso-b/). 상태: switch.
+_p("track.word", False, SWITCH)
 
 
 # =====================================================================================================================

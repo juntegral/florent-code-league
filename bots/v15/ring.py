@@ -55,6 +55,7 @@ def _init(b):
         b.rg_from = int(o.get("from", 0))  # v101: the first round the ring builder may act
         b.rg_orth = bool(o.get("orth", False))  # v101: build from / walk to orthogonal neighbours only (engine rule)
         b.rg_then = int(o.get("then", 0))  # v105: after my first ring build, no ring turn before this round
+        b.rg_now = bool(o.get("now", False))  # v121: build in the same turn as the step that reaches the stand
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -135,35 +136,9 @@ def step(b, ct, r):
     head = todo[:HEAD]
     orth = getattr(b, "rg_orth", False)
     # build now: any head tile within Chebyshev 1 (not my own tile)
-    if ct.can_act():
-        for v, k in head:
-            x, y = v % W, v // W
-            if (x, y) == (pos.x, pos.y) or _cheb(x, y, pos.x, pos.y) > 1:
-                continue
-            if orth and abs(x - pos.x) + abs(y - pos.y) != 1:
-                continue        # v101 "orth": the engine builds a spike / mine only on an orthogonal neighbour
-            c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
-            if ct.get_global_resources() - c < b.rg_keep:
-                return False
-            P = Position(x, y)
-            try:
-                ok = ct.can_build_spike(P) if k == "s" else ct.can_build_mine(P)
-            except Exception:
-                ok = False
-            if not ok:
-                continue
-            if k == "s":
-                ct.build_spike(P)
-                mem.set_building(v, -1, K_TUR, 1, 0)
-            else:
-                ct.build_mine(P)
-                mem.set_building(v, -1, K_MINE, 1, 0)
-            b.did = True
-            b.rg_first.pop(v, None)
-            b.stats["ring"] = b.stats.get("ring", 0) + 1
-            dl(b.cfg, ct, "land.ring", "spike" if k == "s" else "mine",
-               "at=%d,%d ti=%d" % (x, y, ct.get_global_resources()), (x, y), b)
-            return True
+    got = _build_now(b, ct, head, orth, pos)
+    if got is not None:
+        return got
     v, k = min(head, key=lambda t: (_cheb(t[0] % W, t[0] // W, pos.x, pos.y), t[0]))
     c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
     if ct.get_global_resources() - c < b.rg_keep:
@@ -187,4 +162,46 @@ def step(b, ct, r):
         b.rg_rest[v] = r + REST
         return False
     res = b.go(ct, stands, ("ring", v))
+    if res == "moved" and getattr(b, "rg_now", False):
+        # v121 seat option "now": the step and the build in one turn (the move and the action are separate cooldowns;
+        # samso A: TF's launcher, built r7, acts after my builders in r8 and lands its walker on (9,10))
+        _build_now(b, ct, head, orth, ct.get_position(), " now=1")
     return res in ("moved", "wait")
+
+
+def _build_now(b, ct, head, orth, pos, tag=""):
+    """Build a head tile within Chebyshev 1 of pos (orthogonal with orth): True when built, False when the stock is short
+    (the turn is not used), None when no tile can be built now."""
+    if not ct.can_act():
+        return None
+    mem = b.mem
+    W = b.W
+    for v, k in head:
+        x, y = v % W, v // W
+        if (x, y) == (pos.x, pos.y) or _cheb(x, y, pos.x, pos.y) > 1:
+            continue
+        if orth and abs(x - pos.x) + abs(y - pos.y) != 1:
+            continue        # v101 "orth": the engine builds a spike / mine only on an orthogonal neighbour
+        c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
+        if ct.get_global_resources() - c < b.rg_keep:
+            return False
+        P = Position(x, y)
+        try:
+            ok = ct.can_build_spike(P) if k == "s" else ct.can_build_mine(P)
+        except Exception:
+            ok = False
+        if not ok:
+            continue
+        if k == "s":
+            ct.build_spike(P)
+            mem.set_building(v, -1, K_TUR, 1, 0)
+        else:
+            ct.build_mine(P)
+            mem.set_building(v, -1, K_MINE, 1, 0)
+        b.did = True
+        b.rg_first.pop(v, None)
+        b.stats["ring"] = b.stats.get("ring", 0) + 1
+        dl(b.cfg, ct, "land.ring", "spike" if k == "s" else "mine",
+           "at=%d,%d ti=%d%s" % (x, y, ct.get_global_resources(), tag), (x, y), b)
+        return True
+    return None

@@ -482,3 +482,35 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt
 #                                                           else e for e in _TR[3:])
 # MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR[:3] + tuple(
 #     e[:4] + (dict(e[4], commit=True),) if tuple(e[0]) == (32, 11) else e for e in _TR[3:])})
+
+# v119 (docs/build-v119-samso-b-clankers-2026-12-01.md, experiments/2026-12-01-v119-samso-b/): samso seat B only (core
+# (21,19)) - the v117 line-safe guard.zone + track.share (100, 3) + track.word "free". v117 left this cell out because
+# track.share lost RUSHT seeds 10 / 11 (W -> L) with no guard action: on odd rounds foetrack.core_word wrote the shared
+# intruder over the turret the core reports (S_ENEMY kind 1); RUSHT's sentinel (21,15) (r74-80) was reported only on
+# odd rounds, so no builder learned it and the game turned at r108. "free" writes the intruder only on rounds the core
+# reports no threat of its own. Local us-W/L (seeds 1-12 paired): faithful clm70b puppet 0/12 -> 12/12 (12 intruders
+# killed beside guard mines), 0 W->L over the 6 samso B Clankers puppets, RUSHT, CUTT, mirror, SPIKER (120 pairs).
+# Marks: DL guard.zone spike / mine / go / hold / line, DL track.share pick.
+MAPCFG["samso@21,19"] = dict(MAPCFG.get("samso@21,19", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
+                                                               "track.share": (100, 3), "track.word": "free"})
+
+# main 2026-12-01 20:5x: v119 track.word "free" also on the other live track.share cells (fano A, tjorn A): core_word no
+# longer displaces a turret report on odd rounds (the samso B RUSHT s10/s11 cause). Locally fano A 12/12 identical games,
+# tjorn A same wins (mirror rounds / Ti differ). A bug fix, not a tuning.
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"track.word": "free"})
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free"})
+
+# v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
+# samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
+# (8,1) r44, (4,0) r52, (6,4) r92 ...) onto (9,10) at r8 in all 12 decoded server games v66-v88; a thrown bot cannot
+# pick its tile, and a hidden mine is 40 = its HP. It walks round every spike (server v84-v88: 8 of 794 rounds in our
+# spikes' reach, each left the next round) and senses mines beside it (v108), so (1) land.ring: builder 0 lays a mine on
+# (9,10) by r7 (local: r7 every game, TF walker dead r8); (2) land.mines seat A in list order (builder 0 away r1-r12
+# moves builder 3's spawn; nearest-of-three then picked (9,4) over (8,11): RUSHT 6/6 W->L without it); (3) S5
+# land.intercept only on a foe standing on the same tile two turns (ninth element: the v82 S5 spikes on its walk killed
+# nobody on the server and cost the (7,9) Ti harvester: Ti collected 0 to r150 in 4/4). Local us-W/L: spike-aware TF
+# puppets 0/48 -> 48/48 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY 30/30 = 30/30 (s1-6), 18/18 = 18/18
+# (s7-12). Marks: DL land.ring mine at=9,10, DL land.intercept spike / go ... st=1.
+# main 2026-12-01 21:2x: HELD for the last upload before freeze (TF-specific hard counter: TF changed inari within 15
+# minutes of our first win; this one hinges on TF landing on (9,10) at r8). Un-comment in the final upload.
+# MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
