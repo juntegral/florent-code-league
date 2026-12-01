@@ -78,4 +78,7 @@ for c in cells.values():
         tot["new_l"] += "NEW-L" in r[-1]
         tot["l2w"] += "L->W" in r[-1]
         tot["err"] += "ERR" in r[-1]
+        if r[3] in ("W", "L"):
+            tot["paired"] += 1
+            tot["same_ti"] += r[5] == r[6]      # the arm game and the base game ended with the same Ti (same game)
 print(dict(tot))
