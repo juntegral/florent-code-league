@@ -47,6 +47,14 @@ REACT = SC.get("react")
 # mines (4,11) (4,10) (4,9); fano A v78 it attacked our mine (3,9) from (2,9) r38-43 (event 'attack'). On, the next
 # step's tile is checked: a mine there is attacked when it is the scripted tile, else walked round.
 MINEAWARE = bool(SC.get("mineaware"))
+# v121 (docs/build-v121-samso-a-tf-stop-2026-12-01.md): "spikeaware" = True or absent (off: every older puppet). Server
+# TF never walks into or stands in our spikes' reach (Chebyshev 1): samso A v84-v88 (4 games) its walker at (4,11) r19
+# saw our new spike (4,10) r20, stepped back to (4,12) and walked x=2 / x=1 round all our spikes to (7,1) r40. On, (1) a
+# scripted move whose tile is in reach is skipped (with every following such move) and the builder walks on at once to
+# the next scripted tile out of reach, or to the stand of the next build; (2) build stands in reach are not used while
+# another is free, and a turret whose tile is in reach goes to the nearest free tile out of reach with a line to our
+# core (turret_alt); (3) a builder standing in reach steps out first. Marks: `pup spike r.. skip x,y` / `alt` / `dodge`.
+SPIKEAWARE = bool(SC.get("spikeaware"))
 ORES = {tuple(t) for t in CFG.get("ores", [])}
 OHALF = (lambda x: x < MW // 2) if OWN[0] < MW // 2 else (lambda x: x >= MW // 2)
 LAST_SPAWN = max([b["born"][0] for b in BOTS] or [0])
@@ -436,6 +444,8 @@ class Player:
                 if ct.can_move(d):
                     ct.move(d)
                     self.moved = True
+                    if SPIKEAWARE:
+                        self.say("spike r%d dodge %d,%d -> %d,%d" % (ct.get_current_round(), pos.x, pos.y, t[0], t[1]))
                     return
 
     def passable(self, t):
@@ -537,7 +547,7 @@ class Player:
         for x in range(t[0] - 6, t[0] + 7):
             for y in range(t[1] - 6, t[1] + 7):
                 u = (x, y)
-                if u == t or not self.free_tile(u):
+                if u == t or not self.free_tile(u) or (SPIKEAWARE and u in self.danger):
                     continue
                 if core_line:
                     f = facing_for(u, d)
@@ -558,9 +568,16 @@ class Player:
         """'built' / 'wait' (walking or saving) / 'bad' (cannot be built there)."""
         pos = ct.get_position()
         T = Position(t[0], t[1])
-        if abs(pos.x - t[0]) + abs(pos.y - t[1]) != 1:
+        if SPIKEAWARE and kind in TURRETS and t in self.danger:
+            return "bad"            # v121: a turret is not put in our spikes' reach (turret_alt finds another tile)
+        if SPIKEAWARE and (pos.x, pos.y) in self.danger and abs(pos.x - t[0]) + abs(pos.y - t[1]) == 1:
+            pos = None              # v121: do not build from a stand in reach while another stand is free
+        if pos is None or abs(pos.x - t[0]) + abs(pos.y - t[1]) != 1:
+            pos = ct.get_position()
             stands = {(t[0] + a, t[1] + b) for a, b in N4 if self.passable((t[0] + a, t[1] + b)) or
                       (t[0] + a, t[1] + b) == (pos.x, pos.y)}
+            if SPIKEAWARE and any(s not in self.danger for s in stands):
+                stands = {s for s in stands if s not in self.danger}
             if not stands:
                 return "bad"
             if ct.get_move_cooldown() > 0 or self.moved:
@@ -596,9 +613,12 @@ class Player:
 
     def script(self, ct, r):
         steps = BOTS[self.i]["steps"]
+        if SPIKEAWARE:
+            self.dodge(ct)          # v121: out of our spikes' reach first
         while self.k < len(steps):
             s = steps[self.k]
-            if s[0] > r:  # (no unscripted heals here: they would spend Ti the server game did not)
+            if s[0] > r and not (SPIKEAWARE and self.k == getattr(self, "hurry", -1) and s[1] == "move"):
+                # (no unscripted heals here: they would spend Ti the server game did not)
                 if s[0] > r + 1:
                     self.dodge(ct)
                 return
@@ -608,6 +628,26 @@ class Player:
                 t = (s[2], s[3])
                 if (pos.x, pos.y) == t:
                     self.k += 1
+                    self.wait = 0
+                    continue
+                if SPIKEAWARE and t in self.danger:
+                    # v121: skip every scripted move in our spikes' reach; walk on at once to the next tile out of
+                    # reach (or to the next build's stand)
+                    n = self.k
+                    while n < len(steps) and steps[n][1] == "move" and (steps[n][2], steps[n][3]) in self.danger:
+                        n += 1
+                    if n < len(steps) and steps[n][1] == "build" and steps[n][0] > r:
+                        # the next build is not due yet: walk now to its nearest stand out of reach (a step of this
+                        # unit's own copy of the script)
+                        bt = (steps[n][3], steps[n][4])
+                        st = [(bt[0] + a, bt[1] + b) for a, b in N4]
+                        st = [q for q in st if self.passable(q) and q not in self.danger]
+                        if st:
+                            q = min(st, key=lambda q: abs(q[0] - pos.x) + abs(q[1] - pos.y))
+                            steps.insert(n, [r, "move", q[0], q[1]])
+                    self.say("spike r%d skip %d,%d (%d steps)" % (r, t[0], t[1], n - self.k))
+                    self.k = n
+                    self.hurry = n
                     self.wait = 0
                     continue
                 if s[0] < r - 3:  # late: when the next build is due, walk straight to it

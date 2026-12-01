@@ -133,7 +133,7 @@
 | dovre A RUSHT·CUTT·거울 s1, fano A·samso B·tjorn B·hallands B·sognefjord A·dovre A CUTT s1 | | | | – | – | | | | **판마다 같음** |
 
 - 합친 바탕은 v85 요격이 꺼진 덕에 옛 바탕보다 Clankers 인형을 자주 이긴다(clk79 0/12 → 12/12, clk69 0/12 → 8/12). 그래도 충실한 둘(clk71·clk78c)에는 여전히 우리 Ti가 410에서 멈추고 진다 — v120이 그 둘을 뒤집는다.
-- 최종 폴더(커밋한 `bots/v15`, `mkup.py` v75 hash `884fee535a0bd5ae`): clk71 s1, SENTRY s8, CUTT s1, tf71 s1, 거울 s2(자리 B)가 C8과, dovre A RUSHT s1이 mbase와 승자·라운드·두 Ti까지 같음(`res/res120.jsonl`의 `fin2` 줄), 시간 초과 0. `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 값 규칙 위반 0. 로그 확인: 최종 폴더 대 clk69 s1(옛 C7 줄) `DL choke.mines mine r42 b3@4 u889640730 20,21 at=19,21 ti=407`.
+- 최종 폴더(커밋한 `bots/v15`, `mkup.py` v75 hash `884fee535a0bd5ae`): clk71 s1, SENTRY s8, CUTT s1, tf71 s1, 거울 s2(자리 B)가 C8과, dovre A RUSHT s1이 mbase와 승자·라운드·두 Ti까지 같음(`res/res120.jsonl`의 `fin2` 줄), 시간 초과 0. origin `2844d30`(v121·v122, ring.py·throwraid.py 바뀜)까지 다시 합친 폴더(hash `9667d70a19c92f21`)도 자리 B 여섯 판(clk71 s1, SENTRY s8, CUTT s1, tf71 s1, 거울 s2, RUSHT s1)이 C8과 같음(`fin3` 줄). `tools/upload_lint.py` 0 문제, `tools/params_lint.py` 값 규칙 위반 0. 로그 확인: 최종 폴더 대 clk69 s1(옛 C7 줄) `DL choke.mines mine r42 b3@4 u889640730 20,21 at=19,21 ti=407`.
 
 ## 4. 위험과 남은 일
 

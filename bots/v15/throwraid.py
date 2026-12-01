@@ -42,7 +42,24 @@ more per-seat options, each off when absent (the seat plays as before):
         world_threat's spike_reach) and the firing tiles of the enemy gunners / sentinels it sees (line_reach); with no
         such path it stays, unless its own tile is in reach: then it keeps off the spikes only, then takes any path. Its
         siege stands too. One flood a turn when off the danger tiles (the turn's BFS is shared, siege-tle fix).
-  "nostall": True  a siege raider short of a spike's Ti does not wait on the stand: it goes on to the barriers (3 Ti)."""
+  "nostall": True  a siege raider short of a spike's Ti does not wait on the stand: it goes on to the barriers (3 Ti).
+
+v122 (docs/build-v122-sognefjord-tf-2026-12-01.md; server v83-v88 sognefjord A vs TF: the raider went (32,9)<->(33,9) and
+(30,11)<->(30,12) for 100+ rounds with nothing built; local tf84a puppet: (31,13)<->(31,14) r58-r70, (32,8)<->(33,8)
+r104-r160+). Cause (debug print of the local game): each turn picks its siege job afresh from where it stands. (a) A
+spike target is walked to whatever the stock; on its stand, nostall finds the stock short and moves on to a barrier,
+whose stand is one step back, where the spike target is the best again. (b) A target whose stand the avoid search
+reaches from one tile but not from the next (the failed search is remembered there for 5 rounds) alternates with the
+next job. Seat option, off when absent:
+  "commit": True  the job (kind, tile) I walk to is kept until it is built, its tile is taken, the stock no longer pays
+        it or 25 rounds pass; a job whose stand I cannot reach (that search did not run out of the turn's budget) is not
+        picked again for 15 rounds; no spike job is picked while the stock is short of a spike + keep. Broke (short of a
+        barrier + keep): no walk to any build site (hold_turn): I stay, or stand on a free Ti ore tile of the enemy within
+        Chebyshev 3 of its core (its harvester cannot be rebuilt under me), or step off a danger tile to the ring.
+        (c) found after (a)/(b) were fixed (local tf85b s2, later raiders (8,14)<->(9,14) 100+ rounds): passable()
+        knew only what is in sight, so a building seen from one tile was forgotten one step back and the path swung;
+        with commit the raider remembers the tiles it saw blocked (walls, buildings but conveyors / splitters / my
+        mines) until it sees them free. Mark: dl throw.raid broke."""
 from fcode import EntityType, Position
 import comms
 import mines
@@ -339,6 +356,12 @@ class Raider:
         self.hop_fail = {}          # tile -> round a hop launcher of mine did not throw me from it (6 rounds off)
         self.avoid = bool(o.get("avoid"))
         self.nostall = bool(o.get("nostall"))
+        # v122 "commit" (module docstring): the siege job I walk to, the targets I gave up on, the broke spell's start
+        self.commit = bool(o.get("commit"))
+        self.job = None             # (kind, tile, round chosen)
+        self.ban = {}               # tile -> round until which it is not picked again
+        self.broke_r = None
+        self.blk = set()            # v122 commit: tiles I saw a wall / blocking building on (until seen free)
         self.esp = set()            # enemy spikes seen (until seen gone)
         self.etur = {}              # enemy gunner / sentinel tile -> its firing tiles
         self.dsp = set()            # the 8 neighbours of those spikes
@@ -364,14 +387,18 @@ class Raider:
                 return False
             env = ct.get_tile_env(p)
             if env.name in ("WALL", "VOID"):
-                return False
-            bid = ct.get_tile_building_id(p)
-            if bid is not None:
-                k = ct.get_entity_type(bid)
-                return k in (EntityType.CONVEYOR, EntityType.SPLITTER) or \
-                    (k == EntityType.MINE and ct.get_team(bid) == ct.get_team())
-            return True
-        return True
+                ok = False
+            else:
+                bid = ct.get_tile_building_id(p)
+                ok = bid is None or ct.get_entity_type(bid) in (EntityType.CONVEYOR, EntityType.SPLITTER) or \
+                    (ct.get_entity_type(bid) == EntityType.MINE and ct.get_team(bid) == ct.get_team())
+            if self.commit:     # v122 commit: remember what blocks a tile once it leaves my sight (no walk-and-forget swing)
+                if ok:
+                    self.blk.discard((x, y))
+                else:
+                    self.blk.add((x, y))
+            return ok
+        return not self.commit or (x, y) not in self.blk
 
     def sense(self, ct):
         """v109 avoid: refresh the enemy spikes / gunners / sentinels I have seen and their reach (world_threat's
@@ -739,10 +766,76 @@ class Raider:
             return False
         return self.step_to(ct, stands) in ("moved", "wait", "blocked")
 
+    def hold_turn(self, ct, pos, r):
+        """v122 commit, broke (the stock pays not even a barrier + keep): no walk to a build site. Off a danger tile I
+        stand on a free Ti ore tile of the enemy's within Chebyshev 3 of its core (its harvester cannot be rebuilt
+        under me) when one is reachable off the danger tiles, else I stay; on a danger tile I step to the ring.
+        Mark: dl throw.raid broke (once per spell)."""
+        me_xy = (pos.x, pos.y)
+        if self.broke_r is None:
+            self.broke_r = r
+            dl(self.cfg, ct, "throw.raid", "broke", "at=%d,%d ti=%d" % (me_xy[0], me_xy[1], ct.get_global_resources()))
+        E = self.E
+        if me_xy in self.dsp or me_xy in self.dln:
+            W, H = ct.get_map_width(), ct.get_map_height()
+            goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)
+                     if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H
+                     and (E[0] + a, E[1] + b) not in self.dsp and (E[0] + a, E[1] + b) not in self.dln}
+            if goals:
+                self.step_to(ct, goals)
+            return
+        if ct.get_tile_env(pos).name == "ORE_TITANIUM" and self.cheb_core(*me_xy) <= 3:
+            return
+        ore = set()
+        for a in range(-3, 5):
+            for b in range(-3, 5):
+                t = (E[0] + a, E[1] + b)
+                if 1 <= self.cheb_core(*t) <= 3 and t not in self.dsp and t not in self.dln and \
+                        self.ban.get(t, -1) < r and self._free(ct, t, me_xy) and \
+                        ct.get_tile_env(Position(t[0], t[1])).name == "ORE_TITANIUM":
+                    ore.add(t)
+        if ore and self.step_to(ct, ore) == "nopath":
+            for t in ore:
+                self.ban[t] = r + 20
+
     def siege_turn(self, ct, pos, keep):
         dmax, bar, hvd = self.siege
         me = ct.get_team()
         me_xy = (pos.x, pos.y)
+        r = ct.get_current_round()
+        can_sp = True
+        if self.commit:
+            # v122 commit (module docstring): keep walking to the job I picked until it is built, gone, unaffordable or
+            # 25 rounds old; a job I cannot reach is not picked again for 15 rounds; broke: hold_turn, no walk.
+            ti = ct.get_global_resources()
+            can_sp = ti >= ct.get_spike_cost() + keep
+            can_bar = ti >= ct.get_barrier_cost() + keep
+            if self.job is not None:
+                kind, s, r0 = self.job
+                n0 = self.stats.get("siege_" + kind, 0)
+                if r - r0 <= 25 and self._free(ct, s, me_xy) and (can_sp if kind == "spike" else can_bar) and \
+                        self._place(ct, pos, s, kind, keep, "job"):
+                    if self.stats.get("siege_" + kind, 0) > n0:
+                        self.job = None
+                    return
+                self.ban[s] = r + 15
+                self.job = None
+            if not can_bar:
+                self.hold_turn(ct, pos, r)
+                return
+            self.broke_r = None
+
+        def place(s, kind, why):
+            if self.commit and self.ban.get(s, -1) >= r:
+                return False
+            n0 = self.stats.get("siege_" + kind, 0)
+            if self._place(ct, pos, s, kind, keep, why):
+                if self.commit and self.stats.get("siege_" + kind, 0) == n0:
+                    self.job = (kind, s, r)
+                return True
+            if self.commit and (self.stats.get("bfs_r") != r or self.stats.get("bfs_n", 0) < BFS_TURN):
+                self.ban[s] = r + 15    # (not when this turn's search budget ran out: that says nothing of s)
+            return False
         lines, hv, mine_sp = set(), set(), set()
         for bid in ct.get_nearby_buildings():
             k = ct.get_entity_type(bid)
@@ -772,11 +865,13 @@ class Raider:
                             ct.get_tile_env(Position(t[0], t[1])).name == "ORE_TITANIUM":
                         ore.append((abs(t[0] - pos.x) + abs(t[1] - pos.y), t))
             for _, t in sorted(ore):
-                if self._place(ct, pos, t, "barrier", keep, "ore"):
+                if place(t, "barrier", "ore"):
                     return
         best = None
         for s in cand:
             d = self.cheb_core(*s)
+            if self.commit and (not can_sp or self.ban.get(s, -1) >= r):
+                continue                # v122 commit: no spike walk short of a spike's Ti; given-up targets wait
             if not self._free(ct, s, me_xy) or ct.get_tile_env(Position(s[0], s[1])).name != "EMPTY":
                 continue
             nb = [(s[0] + ex, s[1] + ey) for ex, ey in N8]
@@ -789,7 +884,7 @@ class Raider:
             key = (-sc, d, abs(s[0] - pos.x) + abs(s[1] - pos.y), s)
             if best is None or key < best[0]:
                 best = (key, s)
-        if best is not None and self._place(ct, pos, best[1], "spike", keep, "sc=%d" % -best[0][0]):
+        if best is not None and place(best[1], "spike", "sc=%d" % -best[0][0]):
             return
         if bar:
             bt = []
@@ -803,7 +898,7 @@ class Raider:
                             ct.get_tile_env(Position(t[0], t[1])).name == "ORE_TITANIUM":
                         bt.append((1, abs(t[0] - pos.x) + abs(t[1] - pos.y), t))
             for _, _, t in sorted(bt):
-                if self._place(ct, pos, t, "barrier", keep, "ent" if t in ent else "ore"):
+                if place(t, "barrier", "ent" if t in ent else "ore"):
                     return
         W, H = ct.get_map_width(), ct.get_map_height()
         goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)

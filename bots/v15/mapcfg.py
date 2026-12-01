@@ -461,6 +461,28 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
 
+# v122 (docs/build-v122-sognefjord-tf-2026-12-01.md, experiments/2026-12-01-v122-sognefjord-tf/): sognefjord both seats -
+# race.alt "v122": the v82 order with builder 0's idle steps r4-r7 replaced by a walk that lays a mine on TF's first
+# landing tile ((8,12) r6 seat A, (27,12) r6 seat B; TF's r0 builder hops r1-r7 and lands there at r8 in all 7 server
+# games since v83, then spikes (7,12) / (28,12) at r9 and kills both core-side harvesters by r26). Marks: "race
+# sognefjord core r0 src=v122 ...", "race-alt v122 sognefjord core r0".
+MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt": "v122"})
+# Seat B is held (the order is in race_sched_v122): faithful TF puppet tf85b_B L r158 -> W 3/3 (TF Ti 660 -> 70) and
+# tf88b_B TF Ti 4,860 -> 70, but the V75 mirror in seat A beats it 3/3 (base W 3/3): the mirror raider's mines.raid
+# probe digs the mine (27,12) out at r24, stands by my core-side harvesters and spikes (28,12) at r26 (doc 4.3). No new
+# loss rule -> off; the main session may turn it on with this line:
+# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
+# v122 throwraid "commit" (same doc, built and held): the siege raider keeps the job it walks to (no spike <-> barrier
+# stand swing, no job it cannot reach picked again for 15 rounds, blocked tiles remembered) and, short of a barrier's
+# Ti, holds instead of walking back and forth (server v83-v88 A vs TF: 100+ rounds of it, nothing built). Back-and-forth
+# steps fall 10x locally and the TF / Clankers puppets are not hurt, but SENTRY seat B seeds 2 / 5 and SPIKER seat A
+# seed 5 go W -> L with it (commit-only arm too, doc 4.4). Off under the no-new-loss rule; per-seat lines to turn it on:
+# _TR = MAPCFG["sognefjord"]["throw.raid"]
+# MAPCFG["sognefjord@2,11"]["throw.raid"] = _TR[:3] + tuple(e[:4] + (dict(e[4], commit=True),) if tuple(e[0]) == (2, 11)
+#                                                           else e for e in _TR[3:])
+# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR[:3] + tuple(
+#     e[:4] + (dict(e[4], commit=True),) if tuple(e[0]) == (32, 11) else e for e in _TR[3:])})
+
 # v119 (docs/build-v119-samso-b-clankers-2026-12-01.md, experiments/2026-12-01-v119-samso-b/): samso seat B only (core
 # (21,19)) - the v117 line-safe guard.zone + track.share (100, 3) + track.word "free". v117 left this cell out because
 # track.share lost RUSHT seeds 10 / 11 (W -> L) with no guard action: on odd rounds foetrack.core_word wrote the shared
@@ -493,3 +515,18 @@ MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free
 # without the gate it walked 30+ rounds round the corridor v SENTRY (s8 / s10 W->L on the merged base).
 MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (70, ((27, 27), ((19, 21),),
                                                                                 {"n": 3, "from": 36, "near": 6}))})
+
+# v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
+# samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
+# (8,1) r44, (4,0) r52, (6,4) r92 ...) onto (9,10) at r8 in all 12 decoded server games v66-v88; a thrown bot cannot
+# pick its tile, and a hidden mine is 40 = its HP. It walks round every spike (server v84-v88: 8 of 794 rounds in our
+# spikes' reach, each left the next round) and senses mines beside it (v108), so (1) land.ring: builder 0 lays a mine on
+# (9,10) by r7 (local: r7 every game, TF walker dead r8); (2) land.mines seat A in list order (builder 0 away r1-r12
+# moves builder 3's spawn; nearest-of-three then picked (9,4) over (8,11): RUSHT 6/6 W->L without it); (3) S5
+# land.intercept only on a foe standing on the same tile two turns (ninth element: the v82 S5 spikes on its walk killed
+# nobody on the server and cost the (7,9) Ti harvester: Ti collected 0 to r150 in 4/4). Local us-W/L: spike-aware TF
+# puppets 0/48 -> 48/48 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY 30/30 = 30/30 (s1-6), 18/18 = 18/18
+# (s7-12). Marks: DL land.ring mine at=9,10, DL land.intercept spike / go ... st=1.
+# main 2026-12-01 21:2x: HELD for the last upload before freeze (TF-specific hard counter: TF changed inari within 15
+# minutes of our first win; this one hinges on TF landing on (9,10) at r8). Un-comment in the final upload.
+# MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
