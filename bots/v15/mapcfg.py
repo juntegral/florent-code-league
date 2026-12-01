@@ -353,3 +353,15 @@ MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4
 # losses coincide with the siege raider's 10 ms TLE, see the doc), RUSHT / CUTT / mirror seeds 1-3 and SENTRY 1: 0 flips
 # (trunk taken only in mirror s2-3, same games), SPIKER s1 W = W. Seat A: not taken (RUSHT s2-3 and CUTT s2 W -> L).
 MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.trunk": 4})
+
+# v108 arm S5 (experiments/2026-12-01-v108-samso-fano-a-tf/mk108.py, docs/build-v108-samso-fano-a-tf-2026-12-01.md):
+# samso seat A only (core (3,5)) - land.intercept (icpt.py, v91) armed per builder (eighth element r_arm 14, v108): a
+# builder that saw an enemy builder within r2 64 of my core by r14 spikes beside it whenever it lingers there, while the
+# stock keeps 150 after the spike. TF throws one builder to (9,10) r8 (spike (8,10) r9) that walks past my core and
+# builds every core-killing sentinel ((8,1) r44, (4,0) r52, (3,4) r60 ...; server v44-v78 all lost). It senses my hidden
+# mines beside it (server v69: walked round (4,11); 9 TF games: 109 steps beside a live mine, 0 walked onto one, 62
+# attacks on mines), so the v86 walk-path mines never hit it on the server; a spike does. Unarmed (S1) it lost the
+# mirror 6/6 and SPIKER 6/6 (it chased their r41+ builders); keep 10 (S3) lost the old v48 TF puppet 2/2 (the r15-20
+# spikes took builder 2 off my first Ti harvester). Local us-W/L: new mine-aware TF puppets (V75 L = server L)
+# 5/24 -> 24/24 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY seeds 1-6 the base games, no W->L in 7-12.
+MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3, 6, (3, 5), None, 0, 14)})

@@ -281,6 +281,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "cap"): (229, 240, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.intercept", "arm"): (234, 120, 77),
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -1954,6 +1955,9 @@ _p("land.first", False, SWITCH)
 #   orthogonally beside a damaged enemy building (heal +4/round beats one counter-spike's -3: Pantheon 550 heals on 3 of 5
 #   spikes, Clankers 542 on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) is a target even outside r2 and before
 #   it was seen twice, and is served first (icpt.py). 출처: docs/build-v104-intercept-all-2026-12-01.md.
+#   v108: a seventh element r_from (0 / absent = from the start): off before that round; an eighth r_arm: a builder
+#   intercepts only after it saw an enemy builder within r2 by round r_arm itself (DL land.intercept arm). 출처:
+#   docs/build-v108-samso-fano-a-tf-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
