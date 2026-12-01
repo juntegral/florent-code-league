@@ -4,7 +4,7 @@
 
 ## 결과 한 줄
 
-RESULT_LINE
+**받아들인 칸 0 — `mapcfg.py`에 넣은 것 없음, 활성 봇 동작 변화 0개.** 계획대로의 P1(공유된 침입자를 `lingered`로 읽음)은 요격이 이미 켜진 두 칸에서 새로 졌다(aland A RUSHT s1·s2 W→L r466, go 34; CUTT s1 W→L; andoya A 거울 s3 W→L). 원인은 걷기만 하는 침입자도 "머문다"로 읽혀 우리 빌더가 끌려 나간 것이다 → 셋째 값 `"still"`(같은 칸에 선 침입자만)을 지어 A2s로 다시 쟀다. A2s도 받는 기준(RUSHT·CUTT·거울 새 패 0)을 넘은 칸이 없다: 12개 지도 24칸 중 14칸에서 새 패(aland A CUTT s5, senja A CUTT s7, hallands A CUTT s3, samso A·B, fano A·B, heimaey A RUSHT r80, tjorn B, aland B, senja B, dovre A 거울 s3, 미리 뺀 sognefjord A·hallands B), andoya A는 공유가 한 번도 행동이 되지 않아(use 0) 바탕과 판마다 같고, gotland A·B는 조건 밖(pick 0). 씨앗 1–3에서 새 패가 없던 칸(tjorn A, dovre B, heimaey B, lofoten A·B, andoya B, sognefjord B)은 씨앗 수가 받는 기준에 모자라 넣지 않았다. 가장 큰 이득은 senja A 거울 0/8 → 8/8이었으나 CUTT s7을 새로 져서 넣지 않았다. A3(P2) 짓지 않음, A4s(+`guard.zone`)는 andoya A 두 판만(바탕과 같은 판). 판 수: 팔 138, 바탕 80, 예외 0, TLE 판 A2s 12/114·바탕 5/80(부하, 7절).
 
 ## 1. 왜 (코드에서 찾은 원인)
 
@@ -20,7 +20,8 @@ RESULT_LINE
 | 바탕 v75 | 이 짓기 시작 때의 `bots/v15`(`mkup.py`) | `land.intercept`는 andoya A·aland A에만 켜져 있음 |
 | A1 | `track.share` (r2, 3)만, 12개 지도 | 소비자는 `icpt.step`뿐 → `land.intercept`가 꺼진 칸에서는 저장소의 홀수 라운드 포탑 칸만 바뀜. andoya A·aland A에서는 A2와 같은 설정 |
 | A2 | A1 + `land.intercept` (r2, 10, 3, 6) 두 자리, 12개 지도 | r2 = aland 64, 나머지 50 (v104 팔 I와 같은 값) |
-| A4 | A2 + `guard.zone` (100, 6, 30, 4, 2, 3, 2, 0) | v110 Z8/Z10 값, 머지된 코드(zguard가 `foetrack.foes`·`cands`를 먹음)로 만든 폴더 |
+| A2s | A2, 단 `track.share` (r2, 3, "still") | 5.2. A2가 andoya A·aland A에서 진 뒤 지음 |
+| A4s | A2s + `guard.zone` (100, 6, 30, 4, 2, 3, 2, 0) | v110 Z8/Z10 값, 머지된 코드(zguard가 `foetrack.foes`·`cands`를 먹음; zguard의 공유 침입자 급함도 `foetrack.held`로 바꿈). A4("still" 없는 것)는 A2가 진 뒤라 돌리지 않음 |
 | A3 | A2 + P2 `guard.assign` | **짓지 않음**: 계획 추정 1일(헝가리안 배정 + `dec_line.make_alerts` 교체). 이 짓기 시간(2.5시간) 안에 시험까지 못 함 |
 
 봉인 지도(inari·oresund·varanger)는 건드리지 않는다. 받아들인 칸은 자리 열쇠(`map@x,y`, `mapid.py`)로만 써서 다른 자리는 판마다 같다.
@@ -80,11 +81,35 @@ RESULT_LINE
 
 - 진 판의 `use`는 0–1이다. 지는 것은 공유가 아니라 **요격(자기 시야) 자체**가 여는 수에서 빌더와 Ti(가시 20씩)를 빼는 것이다 — "여는 수에서 빌더를 빼는 팔은 RUSHT·CUTT에 진다"(v103·v107)와 같은 꼴. 판정: samso A·fano A 넣지 않음, 남은 씨앗·A4s는 돌리지 않음.
 
+### 5.4 A2s 칸별 판정 (12개 지도 × 두 자리)
+
+| 칸 | 판정 | 근거(us W/L, 팔/바탕) |
+|---|---|---|
+| andoya A | 넣지 않음(효과 없음) | 씨앗 1–3 RUSHT·CUTT·거울 모두 바탕 판과 같음. 공유를 행동으로 쓴 판 0(use 0). 계획대로의 A2는 거울 s3 W→L |
+| aland A | 넣지 않음 | CUTT s5 W→L(바탕 W r275 → L r1000 Ti 7,290 / 9,100). 계획대로의 A2는 RUSHT s1·s2, CUTT s1 W→L |
+| senja A | 넣지 않음 | 거울 s1–8 **L→W 8번**(바탕 L r196, 씨앗과 상관없이 같은 판), 그러나 CUTT s7 W→L(바탕 W r458 → L) |
+| hallands A | 넣지 않음 | CUTT s3 W→L |
+| dovre A | 넣지 않음 | 거울 s3 W→L(s4 L→W). TLE 판이 바탕보다 많음(7절) |
+| samso A·B, fano A·B, heimaey A, tjorn B, aland B, senja B | 넣지 않음 | 씨앗 1에서 RUSHT·CUTT·거울 중 하나 W→L(5.3, 아래 표) |
+| sognefjord A, hallands B | 돌리지 않음 | v105·v104의 요격 시험이 이미 새 패를 냄(5.2) |
+| gotland A·B | 조건 밖 | 씨앗 1 세 상대 모두 pick 0(우리 쪽 코어 곁에 적 빌더가 안 옴) → 바탕 판 |
+| tjorn A, dovre B, heimaey B, lofoten A·B, andoya B, sognefjord B | 넣지 않음(씨앗 모자람) | 돌린 씨앗(1–4)에서 새 패 0. 받는 기준의 씨앗 1–6 + 7–12를 채우지 못함. tjorn A 거울 s3 L→W 1 |
+
+인형: 이 짓기 동안 바탕이 서버 패를 재현하는 인형을 찾지 못했다. tf66_andoya_A는 지금 바탕이 이긴다(옛 바탕 s1 W 17,840 / 16,440) → "해 없음, 이득 미증명". 남은 시간을 RUSHT·CUTT·거울 새 패 찾기에 썼다(받는 기준이 그 셋이므로).
+
+전체 표(`summ112.py RES A2s --md`, `=`는 팔이 움직이지 않아 바탕 판으로 본 것, `#=` 줄은 씨앗과 상관없이 같은 바탕 판으로 본 것):
+
 RESULTS
 
 ## 6. K5
 
-K5_SECTION
+바꾼 칸이 없으므로 서버 6판 뒤 채점할 예측은 "뒤집힘 0"뿐이다. 다음 짓기를 위한 조건부 예측(같은 기준으로 채점):
+
+| 칸 | 서버 지금 | 이 짓기로 바뀐 것 | 뒤집힐 확률 p | 근거 |
+|---|---|---|---|---|
+| 12개 지도 24칸 전부 | (`ops/scoreboard_rows.jsonl`, v75 이상: dovre A 4–3, dovre B 1–5, hallands A 4–1, hallands B 0–6, fano·samso·sognefjord·tjorn 대부분 패) | 없음 | **0** | `mapcfg.py` 그대로, `track.share`·`still`은 꺼진 스위치 |
+| (조건부) senja A에 A2s를 넣는다면 | v69 뒤 서버 판 없음 | 거울 0/8 → 8/8, CUTT s7 W→L | 0.15 | 거울(우리 꼴 침입)에는 크게 듣지만 서버의 senja 상대는 TF·Clankers이고(vis112: senja A 서버 패 core 짓기 34, near6 26), CUTT 꼴 줄 끊기에 한 판 졌다 |
+| (조건부) P2 단일 배정 + A2s | — | — | 0.2 (andoya A·aland A) | 진 판의 공통 꼴은 "여럿이 걸어 나감"(go 수: andoya A 거울 바탕 1 → A2 8–9, aland A RUSHT 바탕 15 → A2 34). 단일 배정은 그 수를 줄이는 바로 그 장치(NYPC N2)지만 지금 바탕이 이미 이기는 칸이라 뒤집을 패가 적다 |
 
 ## 7. 남은 위험·미확인
 
