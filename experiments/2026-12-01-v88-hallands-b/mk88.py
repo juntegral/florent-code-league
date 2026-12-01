@@ -15,6 +15,11 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 B = (28, 28)
 MINES_A = ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {"n": 2, "from": 42})   # mapcfg.py v76, seat A unchanged
 
+# seat B land.mines (mapcfg.py v76 htB146) with the enemy siege-sentinel tiles north of my core first: the sentinels that
+# killed our core in the server TF games (6eb1edb4 (28,23) r225 / (29,24) r250; 0fc9e9ae (28,23) r93, (29,26) r106) and in
+# the local S3 mirror (v75 seat A: (28,25) r222, (28,24) r228, (29,24) r249). An enemy cannot build on a mined tile.
+SIEGE_B = ((28, 24), (28, 25), (29, 24), (28, 23), (29, 25), (29, 26))
+MINES_BK = ((28, 28), SIEGE_B + ((20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {"n": 1, "from": 46})
 ARMS = {
     "S2": ({"lam.starve": (2, (B,))}, None),
     "S3": ({"lam.starve": (3, (B,))}, None),
@@ -27,6 +32,11 @@ ARMS = {
     "c14S3": ({"lam.starve": (3, (B,))}, "clk14"),
     "c30S3": ({"lam.starve": (3, (B,))}, "clk30"),
     "o62S3": ({"lam.starve": (3, (B,))}, "o62"),
+    "M0S3": ({"land.mines": (1000, MINES_A), "lam.starve": (3, (B,))}, None),
+    "c30M0": ({"land.mines": (1000, MINES_A)}, "clk30"),
+    "o62M0": ({"land.mines": (1000, MINES_A)}, "o62"),
+    "K": ({"land.mines": (1000, MINES_A, MINES_BK)}, None),
+    "S3K": ({"land.mines": (1000, MINES_A, MINES_BK), "lam.starve": (3, (B,))}, None),
 }
 
 
