@@ -141,7 +141,7 @@ def _ctx(b, ct, r):
             elif (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 <= r2 and                     (ec is None or _man(q, c) + SIDE <= _man(q, ec)) and not ct.is_in_vision(Position(q[0], q[1])):
                 foes.append(q)      # the core's (or my earlier) sighting of an intruder I do not see now
                 ent[q] = e
-                if foetrack.lingered(e):
+                if foetrack.held(b, e):
                     lin.add(q)
     prev = b.zg_prev if b.zg_prev_r == r - 1 else set()
     b.zg_prev = set(foes)
