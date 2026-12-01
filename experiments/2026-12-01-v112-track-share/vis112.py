@@ -1,5 +1,5 @@
 """How often the core sees an intruder that no builder of ours sees (the condition track.share acts on), on server losses.
-  python3 -I vis112.py REPLAYDIR K [MINVER]
+  python3 -I vis112.py REPLAYDIR K [MINVER [RESULT]]     (RESULT 0 = our losses, the default; 1 = our wins)
 Rows: ops/scoreboard_rows.jsonl, result 0 (our loss), version >= MINVER (default 70), replay REPLAYDIR/<gid>.replay26
 present, the K newest per (map, our seat), the 12 walkable / throw maps. Per round (graphfeat.iter_states): intruders =
 enemy builders within r^2 R2 (50; aland 64) of our core's top-left tile and on our side (Manhattan to our core + 2 <= to
@@ -93,10 +93,11 @@ def one(us, path, R2):
 def main():
     rd, k = sys.argv[1], int(sys.argv[2])
     mv = int(sys.argv[3]) if len(sys.argv) > 3 else 70
+    want = int(sys.argv[4]) if len(sys.argv) > 4 else 0      # 0 = our losses, 1 = our wins
     by = defaultdict(list)
     for line in open(os.path.join(ROOT, "ops", "scoreboard_rows.jsonl")):
         o = json.loads(line)
-        if o.get("result") != 0 or o.get("map") not in MAPS or (o.get("version") or 0) < mv:
+        if o.get("result") != want or o.get("map") not in MAPS or (o.get("version") or 0) < mv:
             continue
         p = os.path.join(rd, o["gid"] + ".replay26")
         if os.path.exists(p):
