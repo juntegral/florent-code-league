@@ -416,7 +416,10 @@ MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50,
 # Local us-W/L: faithful clk80 / clk78 puppets L -> W, RUSHT / CUTT the base games, but the mirror W -> L 3/9 (the hoard
 # was the bank that paid for the answer to the mirror's r212 tl.plan strike). Left off under the "no new loss" rule; the
 # line that turns it on:
-# MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
+# main 2026-12-01 19:0x: on. Server tjorn B since v70 is 0-10 vs Clankers and 0-4 vs TF; all 10 Clankers losses are this
+# defend far-edge loop (builders at core distance 14-15 for 55-94% of rounds). Faithful clk80 0/9->9/9, clk78 0/5->5/5;
+# RUSHT / CUTT unchanged; the mirror (our own bot) 3/9->0/9 is the accepted cost (the hoard was its defence bank).
+MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
 
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md, experiments/2026-12-01-v115-tf-early-eco/): TF reaches its 5th
 # harvester far earlier on these walkable maps without launcher hops (server lofoten TF r39-60 v ours r118 or never,
