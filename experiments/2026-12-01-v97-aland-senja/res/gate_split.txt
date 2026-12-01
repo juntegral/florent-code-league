@@ -1,0 +1,24 @@
+a2a v cutt aland A s1: W core_destroyed r310 Ti 1610/1030 
+a3a v cutt aland A s1: L core_destroyed r346 Ti 740/2600 
+a2a v mirror aland A s1: W titanium_collected r1000 Ti 5290/1360 
+a3a v mirror aland A s1: L core_destroyed r238 Ti 580/1800 
+a2a v cutt aland A s2: W titanium_collected r1000 Ti 7970/2280 
+a3a v cutt aland A s2: L core_destroyed r327 Ti 740/2270 
+a2a v mirror aland A s2: L core_destroyed r592 Ti 1080/2840 
+a3a v mirror aland A s2: L core_destroyed r238 Ti 580/1800 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    cutt                          mirror                        
+a2a       2/2  4790/ 1655 +1-0          1/2  3185/ 2100 +0-1          
+a3a       0/2   740/ 2435 +0-2          0/2   580/ 1800 +0-2          
+
+== paired flips a2a -> a3a (same opponent, cell, seed) ==
+cutt       pairs=2 L->W 0  W->L 2
+mirror     pairs=2 L->W 0  W->L 1
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+a2a        worst = mirror 0.50 (1/2), Ti margin +1085
+a3a        worst = cutt 0.00 (0/2), Ti margin -1695
+variant worst - base worst = -0.50 (VARIANT WORSE)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 8

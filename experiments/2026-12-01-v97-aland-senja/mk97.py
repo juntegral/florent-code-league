@@ -63,6 +63,13 @@ ARMS["A3a"] = {"aland": {"land.mines": (1000, ((3, 3), AL_A, {"n": 3, "from": 20
 # 1/2; A2a (intercept only) had the base's results (CUTT W W, mirror W L). The stand tiles are not a fixed enemy path
 # (tools/mineaudit.py: aland's pre-laid mines kill 2.6-5.2 % per mine) -> dropped. Shipped arm XS2 = S4 + A2a.
 ARMS["XS2"] = dict(ARMS["S4"], **ARMS["A2a"])
+# gate_rcm senja A: S4 (builder 0 off the opening) lost RUSHT 3/3 and CUTT 2/3 where the base won them all. S5 keeps the
+# base's land builder (1) and only puts (22,10) -> (18,10) first in list order.
+SJ_LAND_ONLY_A5 = (1000, ((18, 3), ((22, 10), (18, 10)), {"order": True}))
+ARMS["S5"] = {"senja": {"land.mines": (1000, ((18, 3), ((22, 10), (18, 10)) + SJ_A, {"order": True}),
+                                       ((18, 21), SJ_B, {"n": 3})),
+                        "antilau.mode": SJ_MODE + (("land.mines", SJ_LAND_ONLY_A5),)}}
+ARMS["XS3"] = dict(ARMS["S5"], **ARMS["A2a"])
 # Y: tools/minelist.py lists (minelist_*.txt; only tiles whose deadline >= reach, ordered by deadline) on tjorn, dovre,
 # lofoten, prepended in list order ("order") to each seat's existing list; a seat with none gets its own entry.
 # gotland (5-7 lost games covered) and andoya B (new tiles cover 2-5 games; (14,5) / (13,4) already listed) left out.

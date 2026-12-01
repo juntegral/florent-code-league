@@ -149,8 +149,6 @@ def apply_mode(cfg, ct, who, xy, unit=None):
         sec, key = k.split(".", 1)
         cfg[sec][key] = v
     if unit is not None:                # the builder's cached copies of the branch settings (Builder.__init__)
-        if unit.lm_cfg is not cfg["land"]["mines"]:
-            unit.lm_list = None         # v97: a mode that swaps land.mines for another list re-reads it (landmine._init)
         unit.lm_cfg = cfg["land"]["mines"]
         unit.ch_cfg = cfg["choke"]["mines"]
     dl(cfg, ct, "antilau.mode", "on", who, xy, unit)

@@ -279,3 +279,11 @@ MAPCFG["varanger"] = dict(MAPCFG["varanger"], **{"race.die_now": True})
 # V75 mirror seat A 2/4 -> 4/4; RUSHT / CUTT seat A identical. Seat B left out: there the switch lost mirror games
 # (seat B 2/4 -> 0/4 alone, two r287 core losses).
 MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 3, 6, (2, 5))})
+
+# v97 arm A2a (experiments/2026-12-01-v97-aland-senja/mk97.py, docs/build-v97-mine-doctrine-2026-12-01.md): aland seat A
+# only (core (3,3)) - land.intercept (icpt.py, v91): enemy builders walk in over my own corridor conveyors (my v61
+# corridor mines are built over by my lines r39-49; server v60-69 aland A 14-25) and stand by my lines r29-70. A spike
+# beside a lingering one within r2 64 of my core. Local: faithful puppets mer61 / fab69 aland A L->W (s1 / s2), fresh
+# seeds 7-12 mer61 3/6 -> 6/6, fab69 6/6 = 6/6; RUSHT / CUTT / mirror seeds 1-3 the base's W/L game for game. Mark:
+# DL land.intercept spike / go. The stand-tile mines tried with it (A1 / A3a) lost CUTT and the mirror: dropped.
+MAPCFG['aland'] = dict(MAPCFG.get('aland', {}), **{'land.intercept': (64, 10, 3, 6, (3, 3))})
