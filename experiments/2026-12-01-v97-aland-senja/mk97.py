@@ -31,6 +31,18 @@ ARMS = {
     "A2": {"aland": {"land.intercept": ICPT}},
     "A3": {"aland": {"land.mines": (1000, ((3, 3), AL_A, {"n": 3, "from": 20}), ((27, 27), AL_B, {"n": 3, "from": 20}))}},
 }
+# S2: as S1 but builder 0 (born r0, 13 steps to the landing tile's neighbour: mine by ~r14 < TF's r17 landing) is each
+# seat's land builder (S1: builder 1 reached it r17+, local replay s1tf; it then built the antilau sentinel instead)
+SJ_LAND_ONLY0 = (1000, ((18, 3), ((18, 10),), {"n": 0}), ((18, 21), ((18, 15),), {"n": 0}))
+ARMS["S2"] = {"senja": {"land.mines": (1000, ((18, 3), ((18, 10),) + SJ_A, {"n": 0}),
+                                       ((18, 21), ((18, 15),) + SJ_B, {"n": 0})),
+                        "antilau.mode": SJ_MODE + (("land.mines", SJ_LAND_ONLY0),)}}
+# S3: seat A as S2 (builder 0, landing tile first, list order); seat B left as the base (S2 seat B lost the tf68 senja B
+# puppet r558 / r637 where S1 won r1000: builder 0 taken from seat B's opening costs more than it saves there)
+SJ_LAND_ONLY_A = (1000, ((18, 3), ((18, 10),), {"n": 0}))
+ARMS["S3"] = {"senja": {"land.mines": (1000, ((18, 3), ((18, 10),) + SJ_A, {"n": 0}), ((18, 21), SJ_B, {"n": 3})),
+                        "antilau.mode": SJ_MODE + (("land.mines", SJ_LAND_ONLY_A),)}}
+ARMS["X"] = dict(ARMS["S3"], **ARMS["A1"])
 ARMS["S1A1"] = dict(ARMS["S1"], **ARMS["A1"])
 
 
