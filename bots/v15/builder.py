@@ -23,6 +23,7 @@ import unspike
 import choke
 import antilau
 import icpt
+import rmine
 import landmine
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
@@ -42,7 +43,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt")
+          "icpt", "rmine")
 
 
 class Builder:
@@ -198,6 +199,11 @@ class Builder:
         self.lm_kind = {}         # land.mines (v71): tile index -> "b" barrier / "s" spike (else a mine)
         self.lm_force = False     # land.first (v71): the race builder land.n left its order for the list (race_sched)
         self.lm_n = cfg["land"]["n"]  # land.mines (v72): the land builder's number for my seat (a seat's own "n" option)
+        self.rm_cfg = cfg["mines"]["react"]  # mines.react (v99): (rad, keep, cap, walk) or False (rmine.py)
+        self.rm_prev = {}         # mines.react: enemy builder id -> tile near my core in my last turn, and that turn's round
+        self.rm_prev_r = -9
+        self.rm_n = {}            # mines.react: enemy builder id -> mines I laid for it
+        self.rm_laid = {}         # mines.react: my laid tile -> (round, enemy builder id), for the kill / gone marks
         self.ic_cfg = cfg["land"]["intercept"]  # land.intercept (v91): (r2, keep, cap, walk) or False (icpt.py)
         self.ic_prev = set()      # land.intercept: enemy builder tiles near my core in my last turn, and that turn's round
         self.ic_prev_r = -1
@@ -1861,6 +1867,9 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
+        elif self.rm_cfg and not in_squad and not self.eco and self.rd is None and self._br("rmine") and \
+                rmine.step(self, ct, r):
+            st = br = "rmine"    # mines.react (v99): a mine on the next tile of an enemy builder near my core, after core healing
         elif self.ic_cfg and not in_squad and not self.eco and self.rd is None and self._br("icpt") and \
                 icpt.step(self, ct, r):
             st = br = "icpt"     # land.intercept (v91): a spike beside a lingering enemy builder near my core, after core healing

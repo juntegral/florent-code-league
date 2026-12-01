@@ -287,3 +287,8 @@ MAPCFG["andoya"] = dict(MAPCFG.get("andoya", {}), **{"land.intercept": (50, 10, 
 # seeds 7-12 mer61 3/6 -> 6/6, fab69 6/6 = 6/6; RUSHT / CUTT / mirror seeds 1-3 the base's W/L game for game. Mark:
 # DL land.intercept spike / go. The stand-tile mines tried with it (A1 / A3a) lost CUTT and the mirror: dropped.
 MAPCFG['aland'] = dict(MAPCFG.get('aland', {}), **{'land.intercept': (64, 10, 3, 6, (3, 3))})
+
+# v95 mines.raid on sognefjord only (docs/build-v95-clankers-mines-2026-12-01.md): the race-order / race-tree / throw.raid
+# walks check the next tile for a hidden enemy mine and attack it instead of stepping on it. sognefjord vs the V75 mirror
+# seat A 0/7 -> 6/7 (fresh seeds 7-12: 5 of 6 flipped), builders killed by mines 41 -> 0; RUSHT / CUTT / SPIKER no new loss.
+MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
