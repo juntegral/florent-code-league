@@ -11,8 +11,10 @@ import sys
 # arm differs only where a builder used the board (DL track.share use); a game with picks and no use was checked to be the
 # base game (aland A mirror s2: 1,080 / 2,840 both; andoya A mirror s1-s3)
 LIVE = {("andoya", "A"), ("aland", "A")}
-res, jobs = sys.argv[1], sys.argv[2]
-skip = set(tuple(c.split(":")) for c in sys.argv[3:])     # MAP:SEAT cells already decided (no more base games)
+ONLY_L = "--only-l" in sys.argv
+args = [a for a in sys.argv if a != "--only-l"]
+res, jobs = args[1], args[2]
+skip = set(tuple(c.split(":")) for c in args[3:])     # MAP:SEAT cells already decided (no more base games)
 done = set()
 need = []
 for line in open(res):
@@ -21,6 +23,8 @@ for line in open(res):
     done.add(k)
     live = (o["map"], o["seat"]) in LIVE and not o["us"].startswith("A4")
     acted = o.get("tr_use", 0) if live else (o.get("tr_pick", 0) or o.get("ic_spike", 0) or o.get("ic_go", 0) or o.get("zg", 0))
+    if ONLY_L and o.get("us_w"):
+        continue                    # --only-l: an arm win cannot be a new loss; its base game is not needed for the verdict
     if (o["map"], o["seat"]) not in skip and o["us"] not in ("v75", "A1", "A2", "A4") and acted:
         need.append(("v75",) + k[1:])
 lines = open(jobs).read().splitlines()
