@@ -240,7 +240,7 @@ MAPCFG["sognefjord"].update({'land.mines': False})
 MAPCFG["tjorn"] = dict(MAPCFG["tjorn"], **{"lam.size": (1, 64, 100, 40, 100)})
 
 # v86 arm S1F3t (experiments/2026-12-01-v86-tf-rush/mk86.py)
-MAPCFG["samso"] = dict(MAPCFG["samso"], **{"land.mines": (1000, ((3, 5), ((4, 10), (4, 11), (4, 9), (8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {"n": 3}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {"n": 2}))})
+# 2026-12-01 off (docs/self-check-2026-12-01.md 검증: samso A vs TF 0-10 before and after): MAPCFG["samso"] = dict(MAPCFG["samso"], **{"land.mines": (1000, ((3, 5), ((4, 10), (4, 11), (4, 9), (8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {"n": 3}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {"n": 2}))})
 MAPCFG["fano"] = dict(MAPCFG["fano"], **{"land.mines": (400, ((11, 11), ((8, 8), (11, 4), (12, 5), (13, 10), (14, 8), (8, 12), (11, 14), (14, 14))), ((3, 3), ((4, 11), (5, 11), (6, 11), (3, 10), (3, 9), (7, 1), (6, 1), (9, 1), (5, 1)), {"n": 3, "trig": (20, 36)}))})
 
 # v87 arm S3 (experiments/2026-12-01-v87-sognefjord-clankers/mk87.py, docs/build-v87-sognefjord-clankers-2026-12-01.md):
@@ -248,7 +248,7 @@ MAPCFG["fano"] = dict(MAPCFG["fano"], **{"land.mines": (400, ((11, 11), ((8, 8),
 # R*. Server v62-64: Clankers' thrown-builder spikes killed every Ti harvester by r500 in all 7 losses and we stayed at
 # 0-3 for hundreds of rounds (builders held the relink for R* 122-158 while raid / unspike spikes spent the stock).
 # Local paired seeds 1-6, the 14 new puppet cells: 42/84 -> 59/84 (L->W 17, W->L 0); old puppets, RUSHT, CUTT, mirror same.
-MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{'lam.starve': (3, ())})
+# 2026-12-01 off (docs/self-check-2026-12-01.md 검증: sognefjord vs Clankers 0-17 before, 0-9 after): MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{'lam.starve': (3, ())})
 
 # v88 arm K (experiments/2026-12-01-v88-hallands-b/mk88.py, docs/build-v88-hallands-b-2026-12-01.md): hallands seat B
 # land.mines puts the enemy siege-sentinel tiles north of my core first ((28,24) (28,25) (29,24) (28,23) (29,25) (29,26):
