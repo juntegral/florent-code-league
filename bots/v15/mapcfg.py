@@ -373,8 +373,10 @@ MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.tr
 # 2). Marks: DL guard.zone spike / mine / go / hold, DL track.share pick.
 MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
                                                         "track.share": (100, 3)})
-MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
-                                                                    "track.share": (100, 3)})
+# 2026-12-01 18:5x main: hallands B v110 held until the v81 N1 server games on that cell are scored (no stacking on one
+# cell before its last change is judged; gain unproven: the faithful clankers_hallands_B puppet never triggers the guard).
+# MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0),
+#                                                                     "track.share": (100, 3)})
 # v108 arm S5 (experiments/2026-12-01-v108-samso-fano-a-tf/mk108.py, docs/build-v108-samso-fano-a-tf-2026-12-01.md):
 # samso seat A only (core (3,5)) - land.intercept (icpt.py, v91) armed per builder (eighth element r_arm 14, v108): a
 # builder that saw an enemy builder within r2 64 of my core by r14 spikes beside it whenever it lingers there, while the
