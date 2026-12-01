@@ -2065,3 +2065,9 @@
 - 보류: hallands B(v81 N1 채점 전 겹치지 않음), samso A(tfn 0/6→4/6이나 RUSHT·거울 W→L — 경비 가시가 우리 줄을 막음; 다음 후보), sognefjord(거울 W→L).
 - 메인 점검: fano 두 자리·거울·hallands B·samso A 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): fano A 상위 팀 상대 6판 중 새 1승 이상 0.10. 채점: `DL guard.zone` 켜짐 수, 켜진 판에서 침입자 죽임·잃은 하베스터.
+
+## 2026-12-01 19:1x UTC — 서버 v85 올림(tjorn A·dovre B v112 track.share "still" + 요격)
+- v112(NYPC P1, 코어의 눈으로 침입자 나눔): 24칸 시험. `foetrack.lingered`(두 라운드 보임)가 걷는 러시에도 켜져 aland A·andoya A에서 새 패 → `"still"`(같은 칸에 선 침입자만; 서버 패 569판 해로운 짓기의 99.7%) 추가. A2s도 13칸에서 새 패 → 거부.
+- 켠 칸: tjorn A(서버 v70 뒤 Clankers·TF 0–9, 로컬 RUSHT·CUTT·거울 1–12 새 패 0, 거울 L→W 2, SPIKER s1·s2 W→L), dovre B(Clankers 1–9, 로컬 뒤집힘 0, CUTT 승 차이 +1,380→+240). 판정 근거: 지는 칸이라 잃을 것이 작음. 보류: heimaey B(v70 뒤 서버 패 없음, 이득 없음). tjorn A 결정(에이전트가 사용자 판단으로 넘김)은 메인이 위 근거로 내림.
+- 메인 점검: tjorn 두 자리·dovre B 두 판·heimaey A 6판 — tjorn A RUSHT s1은 L이나 v84 바탕도 같은 판(B r905 105 Ti), 나머지 승; heimaey A W r537(같은 판). 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): tjorn A 대 상위 팀 6판 중 1승 이상 0.10, dovre B 0.10.
