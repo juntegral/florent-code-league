@@ -21,8 +21,8 @@ def samso(head, n=3):
             % (head, SAMSO_A_V75, n, SAMSO_B_V75))
 
 
-def fano(tiles, n, frm=0):
-    o = '{"n": %d%s}' % (n, (', "from": %d' % frm) if frm else "")
+def fano(tiles, n, frm=0, trig=None):
+    o = '{"n": %d%s%s}' % (n, (', "from": %d' % frm) if frm else "", (', "trig": %r' % (trig,)) if trig else "")
     return ('MAPCFG["fano"] = dict(MAPCFG["fano"], **{"land.mines": (400, %s, ((3, 3), (%s), %s))})\n'
             % (FANO_B_V75, tiles, o))
 
@@ -37,6 +37,11 @@ ARMS = {
     "F2": fano(FT, 2),
     "F3": fano(FT, 3),
 }
+FS = "(4, 11), (5, 11), (7, 1), (6, 1)"
+ARMS.update({"F0": fano(FT, 0), "F2s": fano(FS, 2), "F3s": fano(FS, 3), "F1s": fano(FS, 1)})
+ARMS.update({"F2t": fano(FT, 2, trig=(20, 36)), "F3t": fano(FT, 3, trig=(20, 36))})
+for _f in ("F0", "F3", "F2s", "F3s", "F1s", "F2t", "F3t"):
+    ARMS["S1" + _f] = ARMS["S1"] + ARMS[_f]
 ARMS["S1F1"] = ARMS["S1"] + ARMS["F1"]
 ARMS["S1F2"] = ARMS["S1"] + ARMS["F2"]
 ARMS["S1F3"] = ARMS["S1"] + ARMS["F3"]

@@ -40,6 +40,7 @@ def _init(b):
         if tuple(core) == tuple(c):
             b.lm_n = seat_opts(b.cfg, e)[0]
             b.lm_from = int(e[2].get("from", 0)) if len(e) > 2 and isinstance(e[2], dict) else 0   # v76: seat start round
+            b.lm_trig = tuple(e[2]["trig"]) if len(e) > 2 and isinstance(e[2], dict) and e[2].get("trig") else None  # v86
             out = []
             for t in tiles:
                 x, y = t[0], t[1]
@@ -58,6 +59,27 @@ def seat_opts(cfg, e):
     v76: "from" (the round that seat's land builder starts, default 0) is read in _init (b.lm_from)."""
     o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
     return int(o.get("n", cfg["land"]["n"])), bool(o.get("first", cfg["land"]["first"]))
+
+
+def _trig(b, ct, r):
+    """v86 (docs/build-v86-tf-rush-2026-12-01.md): seat option "trig": (r_by, r2). The seat's list is laid only once this
+    builder has known an enemy sentinel within r2 of my core by round r_by (TF on fano seat A: a sentinel (7,6) at r9, then
+    a walker past (4,11) at r18 that builds five more by my core; RUSHT / CUTT / V75 build no sentinel there). Stays on.
+    Mark: DL land.mines trig."""
+    r_by, r2 = b.lm_trig[0], b.lm_trig[1]
+    if r > r_by:
+        return False
+    c = b.core_xy()
+    if c is None:
+        return False
+    W = b.W
+    for t, (et, _dr) in b.mem.eturrets.items():
+        x, y = t % W, t // W
+        if et == EntityType.SENTINEL and (x - c[0]) ** 2 + (y - c[1]) ** 2 <= r2:
+            b.lm_trig_on = True
+            dl(b.cfg, ct, "land.mines", "trig", "sentinel=%d,%d" % (x, y), None, b)
+            return True
+    return False
 
 
 def _cost(ct, k):
@@ -122,6 +144,8 @@ def step(b, ct, r):
         return False
     if r < getattr(b, "lm_from", 0):
         return False                # v76: the seat's "from" option (hallands: after my first harvesters are built)
+    if getattr(b, "lm_trig", None) is not None and not getattr(b, "lm_trig_on", False) and not _trig(b, ct, r):
+        return False                # v86: the seat's "trig" option (fano A: TF's early sentinel by my core)
     _watch(b, ct, r)
     mem = b.mem
     W = b.W

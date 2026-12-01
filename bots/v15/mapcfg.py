@@ -238,3 +238,7 @@ MAPCFG["sognefjord"].update({'land.mines': False})
 # CUTT 6/6 both, end Ti 4,170 -> 7,193; clankers_tjorn_A puppet 5/6 -> 6/6; mirror / RUSHT / other puppets same. Not on
 # every map: hallands B mirror 6/6 -> 0/6, andoya B mirror 2/6 -> 0/6.
 MAPCFG["tjorn"] = dict(MAPCFG["tjorn"], **{"lam.size": (1, 64, 100, 40, 100)})
+
+# v86 arm S1F3t (experiments/2026-12-01-v86-tf-rush/mk86.py)
+MAPCFG["samso"] = dict(MAPCFG["samso"], **{"land.mines": (1000, ((3, 5), ((4, 10), (4, 11), (4, 9), (8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {"n": 3}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {"n": 2}))})
+MAPCFG["fano"] = dict(MAPCFG["fano"], **{"land.mines": (400, ((11, 11), ((8, 8), (11, 4), (12, 5), (13, 10), (14, 8), (8, 12), (11, 14), (14, 14))), ((3, 3), ((4, 11), (5, 11), (6, 11), (3, 10), (3, 9), (7, 1), (6, 1), (9, 1), (5, 1)), {"n": 3, "trig": (20, 36)}))})

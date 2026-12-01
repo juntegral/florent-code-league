@@ -264,6 +264,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "mine"): (229, 40, 77),
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
+    ("land.mines", "trig"): (229, 160, 77),
     ("antilau.sentinel", "seen"): (233, 40, 77),
     ("antilau.sentinel", "build"): (233, 80, 77),
     ("antilau.sentinel", "rest"): (233, 120, 77),
