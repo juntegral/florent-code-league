@@ -1878,3 +1878,8 @@
 ## 2026-12-01 09:2x UTC — 지도 꼴(docs/mapclass-2026-12-01.md, tools/mapclass.py)
 - 막힘(걷기·던지기 둘 다 안 됨): inari(틈 6), oresund(틈 4), varanger → 경제·판정 경주만. 던지기만: andoya, sognefjord(틈 2) → 착지 칸 요격. 걸음+좁은 길목(폭 ≤4): aland(2), tjorn(3), dovre(4), senja(4) → 길목 지뢰. 걸음+열림: fano(폭 8), gotland, hallands, heimaey, lofoten, samso(6) → 가운데 선점·칸 차지(samso 빼고 모두 가운데 다툴 광맥 있음).
 - 고침: 발사대가 넘기는 구덩이 폭은 2칸(`_types.py:116` PIT_CROSSABLE_TILES=2). v90 문서의 "5칸 던지기"는 틀린 수치이나 결론(inari 6칸 못 넘음)은 같다. 걸을 수 있는 지도(samso·fano)의 던지기는 지름길로 쓰인다.
+
+## 2026-12-01 09:3x UTC — 막힌 지도 결론(docs/mapclass-2026-12-01.md "막힌 지도")
+- 경제 기준 팀 = TF(어느 팀도 세 막힌 지도에서 TF의 모은 Ti를 넘은 적 없음). v70으로 inari·varanger는 TF와 같은 값, oresund는 원래 같은 값(25,340 / 8 / 214).
+- 구덩이 너머 사격: inari·varanger 불가, oresund는 가장자리 열 Voltium 일꾼만 맞힘(TF는 거기 안 지음) → TF 상대 지렛대 없음. 막힌 지도의 천장은 TF와 동전.
+- 그러므로 막힌 지도에서 더 쓸 일은 TF가 동결 전에 또 바꾸는지 지켜보고 같은 값을 유지하는 것뿐(oresund 짓기는 하드코딩 마무리).
