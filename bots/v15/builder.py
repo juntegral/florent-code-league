@@ -122,6 +122,8 @@ class Builder:
         self.us_on = bool(cfg["unspike"]["on"])   # spike.unspike (v34e): my spike + heal beside a blocking enemy spike
         self.us = None            # spike.unspike: the target (unspike.py)
         self.us_bad = {}          # spike.unspike: enemy spike tile -> round its bad mark ends
+        self.us_cut = {}          # unspike.trunk (v106): cut trunk tile -> (round, facing)
+        self.us_relay = None      # unspike.trunk (v106): {"E", "r", "tiles"} re-lay after the trunk target went
         self.ld_rel = None        # (tile, round) of the alert last released (dec_line.builder_observe)
         self.ld_hp = {}           # building id -> hp last seen (world_home.hp_drops)
         self.ld_deliv = set()     # harvesters that delivered at the last output-period check (world_home.track_delivered)
@@ -1813,6 +1815,8 @@ class Builder:
             if self.mem.lost:
                 dec_claim.rekill_lost(self, self.mem.lost)
             dec_claim.rekill_step(self, ct, r)
+        if self.us_on and self.mem.lost:
+            unspike.note_lost(self, r)           # unspike.trunk (v106): my cut trunk tiles (no-op with trunk 0)
         if self.mem.lost:
             if self.logon:
                 self.ev("lost %s" % [(x[0], x[1], x[2] % self.W, x[2] // self.W) for x in self.mem.lost])
