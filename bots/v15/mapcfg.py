@@ -489,4 +489,6 @@ MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free
 # nobody on the server and cost the (7,9) Ti harvester: Ti collected 0 to r150 in 4/4). Local us-W/L: spike-aware TF
 # puppets 0/48 -> 48/48 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY 30/30 = 30/30 (s1-6), 18/18 = 18/18
 # (s7-12). Marks: DL land.ring mine at=9,10, DL land.intercept spike / go ... st=1.
-MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
+# main 2026-12-01 21:2x: HELD for the last upload before freeze (TF-specific hard counter: TF changed inari within 15
+# minutes of our first win; this one hinges on TF landing on (9,10) at r8). Un-comment in the final upload.
+# MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
