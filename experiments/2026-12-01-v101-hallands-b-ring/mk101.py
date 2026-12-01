@@ -20,6 +20,17 @@ ARMS = {
     "G50": (FULL, {"gate": 50}),                 # v94 gate: an enemy builder seen by the ring builder within r2 50 of my core
     "N": (NOC, {}),
     "G50N": (NOC, {"gate": 50}),
+    # "orth" (ring.py v101): build / stand only orthogonally (the engine rule); without it the builder thrashes
+    "RO": (FULL, {"orth": True}),
+    "NO": (NOC, {"orth": True}),
+    "G50O": (FULL, {"gate": 50, "orth": True}),
+    "R1": (((27, 27),), {}),                     # the r16 corner spike alone (the only ring build before r89 in v94's wins)
+    "G50NO": (NOC, {"gate": 50, "orth": True}),
+    "NOK": (NOC, {"orth": True, "keep": 120}),   # cheaper: each build leaves the stock >= 120
+    "N2O": (((30, 27), (27, 30)), {"orth": True}),  # the two spikes, no mine
+    # gate_tur (ring.py v101): an enemy turret within Chebyshev 3 of my core block, or a sentinel / gunner within 4, by r150
+    "T": (FULL, {"orth": True, "gate_tur": (3, 4), "gate_by": 150}),
+    "TN": (NOC, {"orth": True, "gate_tur": (3, 4), "gate_by": 150}),
 }
 
 

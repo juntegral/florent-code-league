@@ -15,7 +15,11 @@ nearest of the first HEAD tiles that have no building goes first; it builds from
 own), else walks to a neighbour of the tile. Each build leaves the stock at least `keep` (seat option, default 0).
 A tile not done within TRY rounds rests REST rounds. Seat option "gate": r2 (v94 sognefjord): wait until an enemy builder
 is seen within r2 of my core. v101 (hallands B, docs/build-v101-hallands-b-ring-2026-12-01.md): "gate_by": only a
-sighting up to that round opens the gate (later: the ring stays off); "from": the first round the ring builder acts.
+sighting up to that round opens the gate (later: the ring stays off); "from": the first round the ring builder acts;
+"gate_tur": (k_any, k_gun) waits for an enemy turret within Chebyshev k_any of my core block, or a sentinel / gunner within
+k_gun (_gate_tur); "orth": True builds only from an orthogonal neighbour and walks only to one (can_build_spike / can_build_mine take an
+orthogonally adjacent tile; without it a builder standing diagonally to its tile steps back and forth until TRY ends:
+hallands B v RUSHT, r17-38 between (25,26) and (25,27) for (24,25)). Off by default (heimaey A plays as v94).
 Marks: DL land.ring spike / mine / rest / gate.
 Setting: land.ring = (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...) or False."""
 from fcode import EntityType, Position
@@ -44,8 +48,10 @@ def _init(b):
         b.rg_n = int(o.get("n", 0))
         b.rg_keep = int(o.get("keep", 0))
         b.rg_gate = o.get("gate")       # None, or r2: wait until an enemy builder is seen within r2 of my core
+        b.rg_gate_tur = o.get("gate_tur")  # v101: None, or (k_any, k_gun): wait for an enemy turret near my core
         b.rg_gate_by = o.get("gate_by")  # v101: None, or the last round a gate sighting counts (no sighting: never on)
         b.rg_from = int(o.get("from", 0))  # v101: the first round the ring builder may act
+        b.rg_orth = bool(o.get("orth", False))  # v101: build from / walk to orthogonal neighbours only (engine rule)
         out = []
         for t in e[1]:
             x, y = t[0], t[1]
@@ -74,6 +80,24 @@ def _gate(b, ct, r):
     return False
 
 
+def _gate_tur(b, ct, r):
+    """Seat option "gate_tur": (k_any, k_gun) (v101). The ring starts once this builder knows (mapmem.eturrets: seen, not
+    seen gone) an enemy turret within Chebyshev k_any of my core block, or an enemy sentinel / gunner within k_gun: an
+    intruder already building at my core (hallands B: Clankers' line spikes at Chebyshev 2-3 r95-106, TF's sentinel at
+    Chebyshev 4 r80; RUSHT / the V75 mirror: spikes at Chebyshev 4-6 and sentinels only from r190). Mark: DL land.ring gate."""
+    c = b.core_xy()
+    ka, kg = b.rg_gate_tur
+    W = b.W
+    for i, (et, _dr) in b.mem.eturrets.items():
+        x, y = i % W, i // W
+        d = max(c[0] - x, x - c[0] - 1, c[1] - y, y - c[1] - 1, 0)
+        if d <= ka or (d <= kg and et in (EntityType.SENTINEL, EntityType.GUNNER)):
+            b.rg_on = True
+            dl(b.cfg, ct, "land.ring", "gate", "tur=%s at=%d,%d d=%d" % (str(et).split(".")[-1], x, y, d), (x, y), b)
+            return True
+    return False
+
+
 def step(b, ct, r):
     """True when the turn is used (a spike / mine built or a step toward its tile)."""
     if r > b.rg_cfg[0]:
@@ -86,11 +110,12 @@ def step(b, ct, r):
         return False
     if r < getattr(b, "rg_from", 0):
         return False
-    if getattr(b, "rg_gate", None) is not None and not getattr(b, "rg_on", False):
+    gt = getattr(b, "rg_gate_tur", None)
+    if (getattr(b, "rg_gate", None) is not None or gt is not None) and not getattr(b, "rg_on", False):
         gb = getattr(b, "rg_gate_by", None)
         if gb is not None and r > gb:
-            return False            # v101: no enemy builder came close by the seat's "gate_by" round: the ring stays off
-        if not _gate(b, ct, r):
+            return False            # v101: no sighting by the seat's "gate_by" round: the ring stays off
+        if not ((gt is not None and _gate_tur(b, ct, r)) or (b.rg_gate is not None and _gate(b, ct, r))):
             return False
     mem = b.mem
     W, H = b.W, mem.H
@@ -103,12 +128,15 @@ def step(b, ct, r):
         return False
     pos = ct.get_position()
     head = todo[:HEAD]
+    orth = getattr(b, "rg_orth", False)
     # build now: any head tile within Chebyshev 1 (not my own tile)
     if ct.can_act():
         for v, k in head:
             x, y = v % W, v // W
             if (x, y) == (pos.x, pos.y) or _cheb(x, y, pos.x, pos.y) > 1:
                 continue
+            if orth and abs(x - pos.x) + abs(y - pos.y) != 1:
+                continue        # v101 "orth": the engine builds a spike / mine only on an orthogonal neighbour
             c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
             if ct.get_global_resources() - c < b.rg_keep:
                 return False
@@ -146,6 +174,8 @@ def step(b, ct, r):
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             sx, sy = x + dx, y + dy
+            if orth and dx and dy:
+                continue        # v101 "orth": stand only on the tile's orthogonal neighbours
             if (dx or dy) and 0 <= sx < W and 0 <= sy < H and mem.env[sy * W + sx] not in (2, 5):
                 stands.add(sy * W + sx)
     if not stands:
