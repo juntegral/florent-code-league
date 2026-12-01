@@ -5,7 +5,7 @@ An archetype plays V75 (bots/v15, the entry's sets with mapcfg.MAPCFG) for every
 - the core spawns archetype builders on its schedule (before V75's own core turn; the new id XOR (MAGIC + k) goes in
   S_NEWID, the enddump trick, so the builder knows it is archetype builder number k at its first turn);
 - those builders run the archetype's behaviour (Spiker / Sentry below);
-- my launchers that are not V75's (V75 V75 has raid.ferry off, lau.snatch builds only on odd tiles within Chebyshev 4 of my
+- my launchers that are not V75's (V75 has raid.ferry off, lau.snatch builds only on odd tiles within Chebyshev 4 of my
   core, throw.raid only on its MAPCFG L tiles) throw the archetype builder beside them toward the enemy core (Hop);
 - SENTRY: my sentinels within Chebyshev 6 of the enemy core fire at the core first (ArchSentinel), never holding fire.
 Nothing of bots/v15 is changed: V75 itself plays as before.
