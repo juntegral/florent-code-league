@@ -1961,3 +1961,10 @@
 ## 2026-12-01 12:1x UTC — b2425190(v76 대 TF) inari 해독: 보유 Ti 13 차
 - 우리 A, TF B. 모은 Ti 75,310 = 75,310, 일꾼 50 = 50, 보유 Ti 73,240 대 73,253(판정 3순위로 짐). 지은 것: 우리 컨베이어 120·분배기 4, TF 컨베이어 121·분배기 3 — TF의 B 자리 순서가 분배기 하나만큼 쌈. 우리 순서는 TF A 자리 판(v70·v71) + 점대칭이었음. varanger도 같은 판에서 보유 Ti로 짐.
 - 고침: TF B 자리 순서를 뽑아 자리마다 (TF 자기 순서, 반대 자리 점대칭) 중 판정값이 큰 쪽 — v100(senja A TF) 칸에 둘째 일로.
+
+## 2026-12-01 12:2x UTC — 서버 v78 올림(inari·varanger TF B 자리 순서 + hallands B 조건부 고리)
+- inari·varanger(v100t): TF B 자리 순서+점대칭 → 로컬 inari 75,310/50/73,253, varanger 64,440/27/248 = b2425190의 TF 값. 안전(시드 1): RUSHT·CUTT 그대로, 거울 2/4→4/4, 예외 0.
+- hallands B(v101 arm T): 직교 고리, 적 포탑이 코어 체비쇼프 3·보초/포수 4 안에 r150까지 보이면. RUSHT·CUTT·거울 시드 1–12 조건 0번(같음), SPIKER 0/6→4/6.
+- sognefjord v99F 줄은 TF B 인형 확인 전까지 막아 둠(포위 S만, 서버 v77과 같음).
+- 메인 점검: inari·varanger·hallands 두 자리 RUSHT 6승(us), 보유 Ti 73,253·248 확인, 예외 0.
+- 예측(K5): inari·varanger 대 TF 0.5(같은 판이면 동전), hallands B 대 TF·Clankers 0.15.

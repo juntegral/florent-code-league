@@ -309,7 +309,7 @@ MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.raid": True})
 # Faithful Clankers puppet clk62a sognefjord A: V75 0/12 -> 9/9 (fresh seeds 7-12: 6/6); mirror A L->W; RUSHT / CUTT /
 # SPIKER both seats the same games. Not global: hallands B lost to RUSHT and the mirror (W->L 2). Tested without the v95
 # mines.raid line above (built before it was merged), nor with the v98 G2 line below.
-MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.react": (8, 10, 3, 1), "unspike.radius": 8})
+# 2026-12-01 held until the TF seat-B puppet check (docs/handoff-2026-12-01.md, v103 conditional GO): MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{"mines.react": (8, 10, 3, 1), "unspike.radius": 8})
 
 # v98 arm G2 (experiments/2026-12-01-v98-others-defence/mk98.py)
 MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4), 'throw.raid': (12, 30, 10, ((2, 11), (16, 15), (15, 15), ((19, 13), (20, 14), (19, 12), (20, 13), (19, 15), (21, 14), (20, 15), (19, 14))), ((32, 11), (19, 15), (20, 15), ((16, 13), (15, 14), (16, 12), (15, 13), (16, 15), (14, 14), (15, 15), (16, 14))))})
