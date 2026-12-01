@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
 import graphfeat as G  # noqa: E402
 
+MULTI = [0]      # rounds with two or more intruders each nearest to some threatened tile (summed over calls)
 HARM = ("spike", "sentinel", "gunner", "launcher", "barrier")
 
 
@@ -64,6 +65,8 @@ def one(us, path):
         if not dE:
             continue
         n_in += 1
+        owners = set(min(foes, key=lambda f: man(f, t)) for t in dE)
+        MULTI[0] += len(owners) >= 2
         mine = [(e["x"], e["y"]) for e in st.bots[us]]
         gap = min((max(man(p, t) - d for t, d in dE.items()) for p in mine), default=99)
         bad = gap > 0
