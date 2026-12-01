@@ -26,6 +26,7 @@ from race_sched_v83 import SCHEDS_V83
 from race_sched_v84 import SCHEDS_V84
 from race_sched_v90 import SCHEDS_V90
 from race_sched_v92 import SCHEDS_V92
+from race_sched_v93 import SCHEDS_V93
 
 # v66 (docs/build-v66-gotland-dovre-2026-11-30.md): Merch Trader's dovre order to r140 (both seats) joins the race maps'
 # orders; a map in both SCHEDS and OPENS plays the SCHEDS order (dovre's v62 opening is no longer reached).
@@ -43,6 +44,8 @@ SCHEDS.update(SCHEDS_V84)
 SCHEDS.update(SCHEDS_V90)
 # v92 (docs/build-v92-oresund-2026-12-01.md): oresund, the same TF order with race-done marks (mark_done).
 SCHEDS.update(SCHEDS_V92)
+# v93 (docs/build-v92-oresund-2026-12-01.md, v93 section): TF's server v70-v71 orders on inari / varanger (+4 / +5 stored).
+SCHEDS.update(SCHEDS_V93)
 
 RACE_MODE = 7      # mapid.RACE_MODE: the head word tells the builders the map on a key two maps share
 DROP = 0x7ACE0D20  # S_CTRL value: a race unit met the enemy; every race unit of the team plays on as a normal unit
