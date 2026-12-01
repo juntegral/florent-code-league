@@ -88,3 +88,29 @@ print("first-kill delay", q([o["first_kill_r"] - o["r"] for o in K]))
 print("life (rounds to removal, 1000 if alive)", q([(o["fate_r"] or 1000) - o["r"] for o in U]))
 rb = Counter(min(o["r"] // 50, 8) * 50 for o in U)
 print("by round bin", sorted(rb.items()))
+
+print("\n== JOSEKI TEST: are the tiles fixed per (map, our seat)? ==")
+print("fixed tile = a tile used in >= 50% of that cell's games (cells with >= 6 games)")
+cells = defaultdict(set)
+for g in G.values():
+    cells[(g["map"], g["us"])].add(g["gid"])
+for kind, half in (("mine", "them"), ("spike", "us")):
+    tot_fixed = tot = 0
+    for (m, s), gids in sorted(cells.items()):
+        if len(gids) < 6:
+            continue
+        xs = [o for o in L if o["kind"] == kind and o["half"] == half and o["map"] == m and o["us"] == s]
+        if not xs:
+            continue
+        per = defaultdict(set)
+        for o in xs:
+            per[(o["x"], o["y"])].add(o["gid"])
+        fixed = {t for t, gs in per.items() if len(gs) >= 0.5 * len(gids)}
+        nf = sum(1 for o in xs if (o["x"], o["y"]) in fixed)
+        tot_fixed += nf
+        tot += len(xs)
+        firsts = sorted(min(o["r"] for o in xs if o["gid"] == g) for g in gids if any(o["gid"] == g for o in xs))
+        if kind == "spike":
+            print("  spike %-10s %s games %2d  per game %.1f  first r med %s  on fixed tiles %d/%d  fixed %s" % (
+                m, s, len(gids), len(xs) / len(gids), firsts[len(firsts) // 2], nf, len(xs), sorted(fixed)[:8]))
+    print("%s (%s half): %d/%d (%.0f%%) on fixed tiles" % (kind, half, tot_fixed, tot, 100.0 * tot_fixed / max(1, tot)))
