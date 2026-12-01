@@ -48,7 +48,7 @@ CFG_LAYOUT = (
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
                  "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free", "heal_budget",
-                 "far_walk")),
+                 "far_walk", "stale")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -311,6 +311,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("track.share", "use"): (241, 120, 160),
     ("defense.far", "skip"): (242, 40, 77),     # v116: defense.far_walk left an answer whose walk leaves defend's circle
     ("defense.far", "spot"): (242, 80, 77),     # v116: defense.far_walk walked to another spot than the base's
+    ("defense.stale", "drop"): (242, 160, 77),  # v118: defense.stale left out an enemy spike whose touched buildings are gone
+    ("defense.stale", "dead"): (242, 200, 77),  # v118: defense.stale "core_far": a spike by gone buildings only (answered inside the circle)
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1145,6 +1147,28 @@ _p("defense.rush_free", False, SWITCH)
 #   spike by our dead first harvester) whose only walk goes round the north of the map.
 #   출처: docs/build-v116-ti-hoard-2026-12-01.md 1–2 (관측). 상태: switch (per-map overrides only).
 _p("defense.far_walk", False, SWITCH)
+# defense.stale — v118 (False = off, the base). The anti-turret answer's target list (defend.threats) counts an enemy
+#   spike's touch of my conveyor / harvester only while that building is not known to be gone (defend._stale). A spike
+#   whose every touch is gone is no target (sentinels / gunners near the core and touches of the core are the base's).
+#   "core": the core names, in turn, the tiles where its own memory saw my conveyor / harvester disappear and holds no
+#   building now (S_ENEMY threat fields, kind 3, only on a round they are free: no threat of its own, no track.share
+#   tile); a builder drops a touch of such a tile when that word is newer than its own last sight of the tile.
+#   "core_far": as "core", but such a spike stays a target (it still bars the ore of the dead building) and is answered
+#   only from a stand tile reached inside defend's circle (the defense.far_walk pick for that target alone; mark
+#   `DL defense.stale dead` once, then `DL defense.far skip|spot` when the pick differs from the base's).
+#   True ("kill", tried and not adopted): the tile has not been in this builder's vision for longer than ceil(max HP / 12)
+#   x 4 rounds (harvester 12, conveyor 8; SPIKE_DMG every SPIKE_RELOAD, R-SPK-01), counted from the later of that sight
+#   and the round the builder first held the spike (wrong while another builder heals it: the v118 mirror).
+#   Mark: `DL defense.stale drop r<R> b<k>@<birth> u<id> <building tile> t=<spike> age=<rounds unseen>` once per spike and
+#   builder.
+#   왜: a builder's memory clears a building only when it sees the tile empty (mapmem.sense), so a builder that walked
+#   away keeps answering a spike beside a harvester that died long ago. Local clk80_tjorn_B (faithful, seed 1): every
+#   builder's target r20-r999 is the spike (12,17) by its memory's harvester (13,16) (id 545313927), which the replay
+#   shows destroyed at r85; the walk to that answer is the v116 far-edge loop. With no heal (a healer sees the
+#   building), a spike destroys it within the kill time, so an answer from a builder that has not seen it for longer
+#   comes after it is gone.
+#   출처: docs/build-v118-stale-defend-2026-12-01.md (관측, 계산). 상태: switch (per-map overrides only).
+_p("defense.stale", False, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)

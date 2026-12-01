@@ -1292,6 +1292,10 @@ class CoreUnit:
                        | self.hs.head_bits())
         pv = comms.pack_posture(1, self.near) if (self.split and self.near is not None) else 0
         tx, ty, tv, tk = foetrack.core_word(self, r, self.tx, self.ty, self.tvalid, self.tkind)   # track.share (P1)
+        if not tv and self.cfg["defense"]["stale"] in ("core", "core_far"):
+            dw = defend.core_dead_word(self, r)     # defense.stale "core" (v118): a free threat word names a dead tile
+            if dw is not None:
+                tx, ty, tv, tk = dw[0], dw[1], 1, 3
         ct.write_store(comms.S_ENEMY, comms.pack_enemy(self.ex, self.ey, self.eknown, tx, ty, tv, tk) | pv |
                        comms.pack_tl(self.tl_on))
         claimed = [e for e in self.ores.values() if e["state"] == comms.ST_CLAIMED]

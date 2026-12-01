@@ -169,6 +169,9 @@ class Builder:
         self.k_wait_last = None
         self.ld_why = ""
         self.mem.k2 = bool(self.lp.relink)
+        self.dead_news = {}                     # defense.stale "core" (v118): tile -> round the core said it saw it empty
+        if cfg["defense"]["stale"]:
+            self.mem.seen = [-1] * self.mem.N      # defense.stale (v118, defend.threats): mapmem stamps the rounds
         # claim.*, chain.*, volt.first: dec_claim (its settings, the contested ore)
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
@@ -359,6 +362,8 @@ class Builder:
         en = self.enemy
         r0 = ct.get_current_round()
         foetrack.read_core(self, r0, en)        # track.share (P1): the core's kind-2 tile onto the board
+        if self.mem.seen is not None:
+            defend.read_dead(self, en, r0)      # defense.stale "core" (v118): the core's kind-3 dead tile
         if en[5] and en[6] == 1:
             # the core sees an enemy sentinel or gunner here (kind unknown to me: treated as a sentinel, no line)
             ti = en[4] * self.W + en[3]

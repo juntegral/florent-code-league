@@ -419,7 +419,15 @@ MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50,
 # main 2026-12-01 19:0x: on. Server tjorn B since v70 is 0-10 vs Clankers and 0-4 vs TF; all 10 Clankers losses are this
 # defend far-edge loop (builders at core distance 14-15 for 55-94% of rounds). Faithful clk80 0/9->9/9, clk78 0/5->5/5;
 # RUSHT / CUTT unchanged; the mirror (our own bot) 3/9->0/9 is the accepted cost (the hoard was its defence bank).
-MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
+# v118 (docs/build-v118-stale-defend-2026-12-01.md, experiments/2026-12-01-v118-stale-defend/): REPLACES the v116 far_walk line
+# above (kept here as a comment: MAPCFG["tjorn@17,13"] ... {"defense.far_walk": ("s", 0, 0)}). Root cause of the loop: the
+# target spike (12,17) touches only our first harvester (13,16), dead at r81-85 in all 10 server losses; builders never see
+# that tile again, so their memory keeps it. defense.stale "core": the core names the tiles where it saw my conveyor /
+# harvester disappear (S_ENEMY threat kind 3) and a spike touching only such tiles is no defend target. Local us-W/L, seeds
+# 1-12: faithful clk80 / clk78 0/12 -> 12/12 (as far_walk), RUSHT / CUTT 12/12 the base games, mirror 1/12 -> 0/12 (as
+# far_walk), but the mirror's core falls at r472-869 (base r554-785) instead of far_walk's r245 in 7/12: the hoard that
+# answers the mirror's r212 strike is kept, because the mirror's harvester is alive (healed) until that strike.
+MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.stale": "core"})
 
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md, experiments/2026-12-01-v115-tf-early-eco/): TF reaches its 5th
 # harvester far earlier on these walkable maps without launcher hops (server lofoten TF r39-60 v ours r118 or never,

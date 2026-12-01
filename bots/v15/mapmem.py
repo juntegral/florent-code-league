@@ -91,6 +91,11 @@ class MapMem:
         self.lau_known = set()
         self.lau_new = []
         self.lau_last = None
+        # defense.stale (v118): with the switch on the builder sets seen = [-1] * N; sense then stamps every tile in my
+        # vision with the round (seen[i]) and every enemy turret with the round I first held it (tur_first). None: off,
+        # nothing is stamped (the base)
+        self.seen = None
+        self.tur_first = {}
         # cpu.hard_us (v65): the clock and the limit of the walk Builder.go_inner runs now (walk_clock None: no check, every
         # other walk) and whether that walk stopped at the limit (walk_cut; nav._walk / nav.walk_cost return None then)
         self.walk_clock = None
@@ -218,6 +223,7 @@ class MapMem:
             self.eharv.discard(i)
 
     def clear_building(self, i):
+        self.tur_first.pop(i, None)
         self.myturrets.pop(i, None)
         self.mysdir.pop(i, None)
         if i in self.eturrets:
@@ -295,9 +301,16 @@ class MapMem:
                     if et == EntityType.SENTINEL or et == EntityType.GUNNER:
                         dr = ct.get_direction(b)
                     self.eturrets[p.y * W + p.x] = (et, dr)
+                    if self.seen is not None and (p.y * W + p.x) not in self.tur_first:
+                        self.tur_first[p.y * W + p.x] = ct.get_current_round()     # defense.stale (v118)
                     self.danger_dirty = True
                     self.tver += 1
                     self.new_eturrets.append((p.x, p.y, et))
+        if self.seen is not None:
+            r = ct.get_current_round()          # defense.stale (v118): the round each tile was last in my vision
+            seen = self.seen
+            for i in vis:
+                seen[i] = r
         if self.blocked_on and self.eturrets:
             r = ct.get_current_round()
             for i in vis:
