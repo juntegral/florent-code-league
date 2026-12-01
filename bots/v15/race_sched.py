@@ -64,6 +64,10 @@ SCHEDS.update(SCHEDS_V111)
 
 # v113 (docs/build-v113-sealed-intake-2026-12-01.md): alternative seat orders, chosen per seat by race.alt (a set name)
 ALT_SETS = {"v113": SCHEDS_V113}
+# v122 (docs/build-v122-sognefjord-tf-2026-12-01.md): sognefjord, both seats - the v82 order with a mine on TF's r8
+# landing tile laid by builder 0 in its idle steps (race_sched_v122)
+from race_sched_v122 import SCHEDS_V122  # noqa: E402
+ALT_SETS["v122"] = SCHEDS_V122
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md): TF's own-seat economy openings, merged per seat (a seat not listed
 # keeps the map's SCHEDS entry; a map without one gets only the listed seats, never its race_open_data.OPENS opening).
 for _m, _seats in SCHEDS_V115.items():
