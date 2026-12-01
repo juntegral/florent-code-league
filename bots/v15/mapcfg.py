@@ -325,3 +325,12 @@ MAPCFG['sognefjord'] = dict(MAPCFG['sognefjord'], **{'throw.siege': (3, True, 4)
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{
     "land.ring": (1000, ((28, 28), ((27, 27), (30, 27), (27, 30), (24, 25, "m")),
                          {"orth": True, "gate_tur": (3, 4), "gate_by": 150}))})
+
+# v103 arm HB5 (experiments/2026-12-01-v103-siege-rollout/mk103.py, docs/build-v103-siege-rollout-2026-12-01.md):
+# hallands seat B only (core (28,28)) - walking siege raiders (throwraid.py L None: no launcher, straight to the enemy
+# core's Chebyshev-3 ring, then throw.siege), first r8, every 30, at most 4, spawned only when the stock leaves 150 above a
+# builder (keep; without it HB lost the mirror: two raiders died at the core with no stock for a spike). On top of the v101
+# gated ring (server v78). Local us-W/L, seeds 1-12: faithful clk69_hallands_B 0/1 -> 12/12 (puppet games are near
+# identical across seeds), clm71b / tf67 puppets L->W, SPIKER 1/3 -> 9/9, RUSHT / CUTT / mirror / SENTRY 12/12 / 12/12 / 12/12
+# / 9/9 (no loss), clk62 L = L; seat A and other maps game for game the same. Marks: DL throw.raid walk, DL throw.siege.
+MAPCFG['hallands'] = dict(MAPCFG.get('hallands', {}), **{'throw.raid': (8, 30, 4, ((28, 28), None, (27, 27), (), {'E': (1, 1), 'siege': (3, True, 4), 'sched': (8, 30, 4), 'keep': 150}))})
