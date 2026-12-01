@@ -31,7 +31,7 @@ fano B (`res/tab_fano_B.txt`): 관문+인형 23짝.
 | FB1 ((13,10)(12,5) 뺌, 나머지 cap 2, (8,8)(11,4) 면제) | 15/23 | 627 | 14.5 | 0 | 2 (CUTT s3, clk69 s2) |
 | FB2 (FB1 + (11,4)도 뺌) | 17/23 | **775** | 14.0 | 1 (CUTT s1) | 1 (CUTT s2: base W r1000 → L r199) |
 
-FB2: 지뢰 −6.3/판, r200 Ti +17 %, 인형 12/12 그대로(clk69만 승자 충실, v93). 판정 기준(새 패 0)에 **CUTT s2 하나가 걸려 아직 통과 못 함** — 부하 아래 갈라짐인지 혼자 다시 돌리는 중이었다(`rerun_fanoB.jsonl`). hallands A는 관문 일부만 돌았다(`res/gate_hallands_A.jsonl`). 나머지 칸은 안 돌았다. 예외·시간 초과 0, `params_lint`·`upload_lint` 0.
+FB2: 지뢰 −6.3/판, r200 Ti +17 %, 인형 12/12 그대로(clk69만 승자 충실, v93). 판정 기준(새 패 0)에 **CUTT s2 하나가 걸려 아직 통과 못 함** — 다시 돌려도 같았다(s1 base L r296 / FB2 W r235, s2 base W r1000 / FB2 L r199): **결정적인 새 패, FB2는 지금 꼴로는 불합격.** 다음 후보: FB2에서 (8,12)·(14,8) cap을 빼고 (13,10)·(12,5)·(11,4) 빼기만 남긴 변형. hallands A는 관문 일부만 돌았다(`res/gate_hallands_A.jsonl`). 나머지 칸은 안 돌았다. 예외·시간 초과 0, `params_lint`·`upload_lint` 0.
 
 ## 4. 인계(handoff)
 
