@@ -1809,3 +1809,8 @@
 - 무엇: sognefjord 두 자리가 Fable의 경제 일꾼 둘 정석을 r70까지(코어 옆 Ti 쌍 r10·r13), 정석 중에도 던지기 습격, 착지 지뢰 끔. 벗어나면 `race-drop`→`race.adopt`.
 - 근거: 서버 30판(29패) 해독 — 우리 코어 옆 Ti 쌍 첫 일꾼 중앙값 r76(이긴 쪽 r4–16), 처음 Ti 470을 일꾼 4·발사대·지뢰 14개에 씀. 로컬 인형 15/22→22/22, r100 Ti 243→645, RUSHT·CUTT 8/8 그대로, 거울 같음. 메인 점검 sognefjord·aland 두 자리 RUSHT 4승, 예외 0.
 - 위험: TF 인형이 보초 코어 킬(서버 TF 10/11)을 재현하지 못해 TF 상대 수비는 미시험. 서버 TF sognefjord 판을 본다.
+
+## 2026-12-01 02:3x UTC — v63 올림(v83 TF Ti 경주)
+- 무엇: varanger·inari·oresund 두 자리 초반을 TF의 11-30 새 순서로 바꿈(race_sched_v83).
+- 근거: 새 TF가 한 라운드 일찍 지어 세 지도에서 정확히 10 Ti 차로 이김(docs/tf-regression-2026-12-01.md). 바꾼 뒤 새 TF와 모은 Ti·일꾼·보유 Ti가 같아져 동전 던지기, 옛 TF 상대는 +10 승. 1,981+431개 변화로 더 많이 모으는 순서는 못 찾음. 거울·RUSHT·CUTT 36/36, Clankers·Coreflood 인형 24/24, 다른 지도 같음, 예외 0. 메인 점검 inari·varanger 두 자리 RUSHT 4승.
+- 남은 것: 확실한 차이는 TF 줄을 흔드는 쪽이 필요(이번 변화 밖). varanger 끝 일꾼 26→25(검증 안 된 손해).
