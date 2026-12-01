@@ -15,7 +15,13 @@ mine within Chebyshev 1 of it, and the stock keeping `keep` after a spike: build
 it that it can build on now; else, when it is the nearest of my builders it sees and within `walk` steps (Chebyshev), it
 walks to an orthogonal neighbour of such a tile. At most `cap` spikes per builder, one per 4 rounds. A spike that cannot
 be placed within TRY rounds of going for it is given up. Marks: DL land.intercept spike / go.
-Setting: land.intercept = (r2, keep, cap, walk[, my core tile: that seat only]) or False."""
+Setting: land.intercept = (r2, keep, cap, walk[, my core tile: that seat only (None = both)[, heal r2]]) or False.
+
+Healer first (v104, docs/build-v104-intercept-all-2026-12-01.md): with a sixth element h2, an enemy builder within h2 of
+my core that stands orthogonally beside a damaged enemy building (heal reaches only the 4 orthogonal tiles; it mends 4 HP
+a round where one counter-spike takes 3: Pantheon 6f255f50 g7 gotland 550 heals on 3 of 5 spikes, Clankers fb39a75e g2
+sognefjord 542 heals on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) is a target even when it is outside r2
+or has not yet been seen twice, and its tiles are tried first. Mark: DL land.intercept spike ... h=1 / go ... h=1."""
 from fcode import EntityType, Position
 
 from mapmem import K_TUR
@@ -38,8 +44,10 @@ def step(b, ct, r):
     if len(cfg) > 4 and cfg[4] is not None and tuple(cfg[4]) != tuple(c):
         return False                # a fifth element names the one seat (my core tile) it is on for
     r2, keep, cap, walk = cfg[0], cfg[1], cfg[2], cfg[3]
+    h2 = cfg[5] if len(cfg) > 5 and cfg[5] else 0
     me = ct.get_team()
     seen = set()
+    far = set()                     # enemy builders within h2 but outside r2 (healer candidates only)
     mine_b = []
     try:
         for u in ct.get_nearby_units():
@@ -48,8 +56,12 @@ def step(b, ct, r):
             q = ct.get_position(u)
             if ct.get_team(u) == me:
                 mine_b.append((q.x, q.y))
-            elif (q.x - c[0]) ** 2 + (q.y - c[1]) ** 2 <= r2:
-                seen.add((q.x, q.y))
+            else:
+                d2 = (q.x - c[0]) ** 2 + (q.y - c[1]) ** 2
+                if d2 <= r2:
+                    seen.add((q.x, q.y))
+                elif d2 <= h2:
+                    far.add((q.x, q.y))
     except Exception:
         return False
     prev = b.ic_prev if b.ic_prev_r == r - 1 else set()
@@ -58,14 +70,27 @@ def step(b, ct, r):
     if b.ic_k >= cap or r - b.ic_r < 4:
         return False
     foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev)]
-    if not foes:
+    if not foes and not (h2 and (seen or far)):
         return False
     try:
         sp = []
+        dmg = set()                 # damaged enemy buildings (h2 only)
         for bid in ct.get_nearby_buildings():
-            if ct.get_team(bid) == me and ct.get_entity_type(bid) == EntityType.SPIKE:
+            t = ct.get_team(bid)
+            if t == me:
+                if ct.get_entity_type(bid) == EntityType.SPIKE:
+                    q = ct.get_position(bid)
+                    sp.append((q.x, q.y))
+            elif h2 and ct.get_hp(bid) < ct.get_max_hp(bid):
                 q = ct.get_position(bid)
-                sp.append((q.x, q.y))
+                dmg.add((q.x, q.y))
+        heal = set()
+        if dmg:
+            for q in seen | far:
+                if any((q[0] + dx, q[1] + dy) in dmg for dx, dy in N4):
+                    heal.add(q)
+        if heal:
+            foes = foes + [q for q in heal if q not in foes]
         foes = [q for q in foes if not any(_cheb(q, s) <= 1 for s in sp)]
         if not foes:
             return False
@@ -82,20 +107,21 @@ def step(b, ct, r):
                 x, y = q[0] + dx, q[1] + dy
                 if (dx or dy) and 0 <= x < W and 0 <= y < H:
                     v = y * W + x
-                    if mem.env[v] in (2, 3, 4, 5) or mem.bkind[v] != 0 or (x, y) in seen or (x, y) in mine_b:
+                    if mem.env[v] in (2, 3, 4, 5) or mem.bkind[v] != 0 or (x, y) in seen or (x, y) in far or \
+                            (x, y) in mine_b:
                         continue
                     # not inside my 2x2 core block
                     if c[0] <= x <= c[0] + 1 and c[1] <= y <= c[1] + 1:
                         continue
                     n = sum(1 for f in foes if _cheb(f, (x, y)) <= 1)
-                    cands.append((-n, x, y, q))
+                    cands.append((0 if q in heal else 1, -n, x, y, q))
     if not cands:
         return False
     cands.sort()
     pos = ct.get_position()
     here = (pos.x, pos.y)
     if ct.can_act():
-        for (_n, x, y, q) in cands:
+        for (_h, _n, x, y, q) in cands:
             if _cheb(here, (x, y)) <= 1:
                 P = Position(x, y)
                 try:
@@ -110,11 +136,13 @@ def step(b, ct, r):
                     b.ic_r = r
                     b.ic_go = None
                     b.stats["icpt_spike"] = b.stats.get("icpt_spike", 0) + 1
-                    dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d" % (
-                        x, y, q[0], q[1], ct.get_global_resources()), (x, y), b)
+                    if q in heal:
+                        b.stats["icpt_heal"] = b.stats.get("icpt_heal", 0) + 1
+                    dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d h=%d" % (
+                        x, y, q[0], q[1], ct.get_global_resources(), 1 if q in heal else 0), (x, y), b)
                     return True
     # walk: only the nearest of my builders I see, within `walk` (Chebyshev) of the foe
-    tgt = min(foes, key=lambda q: _cheb(here, q))
+    tgt = min(foes, key=lambda q: (0 if q in heal else 1, _cheb(here, q)))
     d = _cheb(here, tgt)
     if d > walk or any(_cheb(o, tgt) < d for o in mine_b if o != here):
         return False
@@ -122,14 +150,15 @@ def step(b, ct, r):
         return False
     if b.ic_go is None or b.ic_go[0] != tgt:
         b.ic_go = (tgt, r)
-        dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d" % tgt, tgt, b)
+        dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d h=%d" % (tgt[0], tgt[1], 1 if tgt in heal else 0), tgt, b)
     stands = set()
-    for (_n, x, y, q) in cands:
+    for (_h, _n, x, y, q) in cands:
         if q != tgt:
             continue
         for dx, dy in N4:
             sx, sy = x + dx, y + dy
-            if 0 <= sx < W and 0 <= sy < H and mem.env[sy * W + sx] not in (2, 5) and (sx, sy) not in seen:
+            if 0 <= sx < W and 0 <= sy < H and mem.env[sy * W + sx] not in (2, 5) and (sx, sy) not in seen \
+                    and (sx, sy) not in far:
                 stands.add(sy * W + sx)
     if not stands:
         return False

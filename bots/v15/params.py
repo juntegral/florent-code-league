@@ -1906,6 +1906,10 @@ _p("land.first", False, SWITCH)
 #   every enemy beside it 12 per 4 rounds (R-SPK-01) from the next round (R-SPK-05): 4 strikes > 40 HP.
 #   출처: experiments/2026-12-01-v91-claim/intr91.py, docs/build-v91-claim-intercept-2026-12-01.md. 가설(출처: 사용자
 #   2026-12-01). 상태: switch (False; per-map overrides only).
+#   v104: a sixth element h2 (fifth None = both seats) puts healers first: an enemy builder within h2 of my core standing
+#   orthogonally beside a damaged enemy building (heal +4/round beats one counter-spike's -3: Pantheon 550 heals on 3 of 5
+#   spikes, Clankers 542 on 9 of 22, docs/build-v99-reactive-mines-2026-12-01.md 6) is a target even outside r2 and before
+#   it was seen twice, and is served first (icpt.py). 출처: docs/build-v104-intercept-all-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
