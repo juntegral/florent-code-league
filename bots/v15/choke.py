@@ -7,7 +7,7 @@ lays a mine there while the stock after the mine still pays a harvester (dec_cla
 reach or build on within TRY rounds of its first try is skipped. Marks: dl choke.mines mine / skip."""
 from fcode import Position
 
-from mapmem import K_MINE
+from mapmem import K_MINE, K_TUR
 from run_dlog import dl
 
 TRY = 30        # rounds a tile may take (walk + build) before it is skipped
@@ -23,7 +23,14 @@ def _init(b):
     W, H = b.W, b.mem.H
     for core, tiles in b.ch_cfg[1:]:
         if tuple(core) == tuple(c):
-            return [y * W + x for x, y in tiles if 0 <= x < W and 0 <= y < H]
+            out = []
+            for t in tiles:
+                x, y = t[0], t[1]
+                if 0 <= x < W and 0 <= y < H:
+                    out.append(y * W + x)
+                    if len(t) > 2 and t[2] == "s":     # v93: (x, y, "s") = a spike there instead of a mine
+                        b.ch_spike = getattr(b, "ch_spike", set()) | {y * W + x}
+            return out
     return []
 
 
@@ -42,10 +49,14 @@ def step(b, ct, r):
     b.ch_todo = todo
     if not todo:
         return False
+    spk = getattr(b, "ch_spike", ())
     if ct.get_global_resources() - ct.get_mine_cost() < ct.get_harvester_cost():
         return False
     pos = ct.get_position()
-    v = min(todo, key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
+    if b.cfg["choke"].get("order"):     # choke.order (v93): the listed order, not the nearest tile
+        v = todo[0]
+    else:
+        v = min(todo, key=lambda i: (abs(i % W - pos.x) + abs(i // W - pos.y), i))
     r0 = b.ch_first.setdefault(v, r)
     P = Position(v % W, v // W)
     if r - r0 > TRY:
@@ -55,15 +66,19 @@ def step(b, ct, r):
     if abs(P.x - pos.x) + abs(P.y - pos.y) == 1:
         if not ct.can_act():
             return True
-        if ct.can_build_mine(P):
+        if v in spk and ct.can_build_spike(P):      # v93 spike tile (the corner ring)
+            ct.build_spike(P)
+            mem.set_building(v, -1, K_TUR, 1, 0)
+        elif v not in spk and ct.can_build_mine(P):
             ct.build_mine(P)
             mem.set_building(v, -1, K_MINE, 1, 0)
-            b.did = True
-            b.stats["choke_mines"] = b.stats.get("choke_mines", 0) + 1
-            dl(b.cfg, ct, "choke.mines", "mine", "at=%d,%d ti=%d" % (P.x, P.y, ct.get_global_resources()), None, b)
-            b.ch_todo = [i for i in todo if i != v]
-            return True
-        return False            # a bot or a building stands on it: other work this turn (TRY skips it in the end)
+        else:
+            return False            # a bot or a building stands on it: other work this turn (TRY skips it in the end)
+        b.did = True
+        b.stats["choke_mines"] = b.stats.get("choke_mines", 0) + 1
+        dl(b.cfg, ct, "choke.mines", "mine", "at=%d,%d ti=%d" % (P.x, P.y, ct.get_global_resources()), None, b)
+        b.ch_todo = [i for i in todo if i != v]
+        return True
     stands = set()
     for dx, dy in N4:
         x, y = P.x + dx, P.y + dy
