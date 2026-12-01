@@ -2035,3 +2035,17 @@
 - 거부(v102): FB3·HA1·SA1·SB1·HB1·AL1·SN1(새 패). HA2(hallands A 지뢰 목록 끔)는 보류 — 새 패 0, 이긴 판 36→47이나 끝 Ti 2317→2117, clm70a 인형 충실도 미확인.
 - 메인 점검: hallands·sognefjord·andoya 두 자리 RUSHT 6승(us), 예외 0, 시간 초과 0. lint 0.
 - 예측(K5): hallands B 대 Clankers 서버 6판 중 1승 이상 0.25.
+
+## 2026-12-01 18:xx UTC — 서버 v82 올림(samso A v108 S5 + hallands A v111)
+- samso A(v108 S5, `land.intercept` 일꾼별 무장 r14, 재고 150 유지): TF의 (8,10) 가시꾼(r8 던져짐 → 우리 코어 옆 → r44부터 보초)을 r20·r24 가시로 r33에 죽임. 서버를 재현하는 tf78·tf78b 인형 5/24→24/24, v86 인형 0/4→4/4. RUSHT·CUTT·거울·SPIKER·SENTRY 씨앗 1–6 판마다 같음, 7–12 18/18.
+- 발견: TF는 곁에 선 우리 숨은 지뢰를 알아채 돌아가거나 친다(서버 9판, 곁 109걸음 중 밟음 0, 지뢰 공격 62) → v86 실패 이유. senja A T2 지뢰도 같은 위험(미확인, v80 senja 서버 판 대기).
+- hallands A(v111): Clankers B 자리 순서(89cd9dda g4, 점대칭) 경제 일꾼 셋만, r40까지, 한 라운드 걸음+짓기, 뒤는 race.adopt. 충실 clk68 0/11→11/11, 거울 0/12→5/12, RUSHT·CUTT 12/12 그대로. 위험: SPIKER 3/9→0/9, SENTRY 1/3→0/3.
+- 거부: fano A(v108 I1·I3 새 패), hallands B v111(이득 없음), fano v111(RUSHT·CUTT 새 패).
+- 메인 점검: samso·hallands·fano RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): samso A 대 TF 6판 중 1승 이상 0.45; hallands A 대 Clankers 0.35; 지금 이기는 칸에서 새 패 0.2.
+
+## 2026-12-01 18:2x UTC — v113 막힌 지도 판정: inari +4 저장 Ti, 동결 직전까지 보류
+- inari 두 자리 `race.alt v113`(TF 순서와 같은 칸·종류, 일꾼 나눔만 바꿈 → 일꾼 생존 4라운드 줄어 저장 Ti 73,253→73,257). 거울(=TF) 6/12 동전 → 12/12, RUSHT·CUTT 12/12 그대로, 새 패 0.
+- 반증: 서쪽 입구 일찍 열기(규칙 캐기 1안 "+200")는 안 됨 — r101부터 코어 80/라운드를 하베스터 32개가 꼭 채움, 일찍 깔면 r101–113 틈. varanger·oresund는 이길 변화 없음.
+- 판정: 지금 올리지 않는다(스위치 주석). TF는 12-01에 순서를 세 번 바꿨고 우리 첫 inari 승리 15분 뒤 바꾼 적 있음, 차이는 +4뿐. 동결 직전(12-04 마지막 올림)에 tf_watch로 TF inari 순서가 v100t와 같은지 확인한 뒤 켠다. 달라졌으면 `mk113.py`로 다시 만든다.
+- 곁가지: `race.skip_mines`가 CFG_LAYOUT에 없음(MAPCFG에서 안 쓰여 영향 없음).
