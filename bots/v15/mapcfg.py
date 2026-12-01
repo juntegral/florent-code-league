@@ -357,3 +357,7 @@ MAPCFG["hallands@28,28"] = dict(MAPCFG.get("hallands@28,28", {}), **{"unspike.tr
 # v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
 MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
+
+# v112 arm A2s, accepted cells heimaey:B (experiments/2026-12-01-v112-track-share/mk112.py,
+# docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
+MAPCFG['heimaey@21,13'] = dict(MAPCFG.get('heimaey@21,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (21, 13))})
