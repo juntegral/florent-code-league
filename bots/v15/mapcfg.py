@@ -256,3 +256,12 @@ MAPCFG["sognefjord"] = dict(MAPCFG["sognefjord"], **{'lam.starve': (3, ())})
 # v76 list. Seat A unchanged (its tuple copied). Local paired seeds 1-6, seat B: new v60-v63 puppets 19/54 -> 29/54
 # (L->W 10, W->L 0), RUSHT 4/6 -> 6/6, CUTT / V75 mirror / old and new-TF puppets same wins; seat A games identical.
 MAPCFG["hallands"] = dict(MAPCFG["hallands"], **{'land.mines': (1000, ((1, 1), ((9, 3), (6, 13), (6, 14), (4, 12), (5, 3)), {'n': 2, 'from': 42}), ((28, 28), ((28, 24), (28, 25), (29, 24), (28, 23), (29, 25), (29, 26), (20, 24), (26, 18), (26, 17), (24, 16), (20, 25)), {'n': 1, 'from': 46}))})
+
+# v89 arm K1 (experiments/2026-12-01-v89-dovre/mk89.py, docs/build-v89-dovre-2026-12-01.md): dovre seat B (core (27,27))
+# keeps a mine on (24,29), the corridor-mouth tile west of my opening harvester (25,29) (walls above and below it: the
+# only tile outside my corner from which a spike reaches that harvester, R-SPK-01; an enemy cannot build on a mined
+# tile, R-MIN-07). Server v55-v63 seat B: TF (9 games, r51; the harvester died r60) and Merch (8 games, r93) built a
+# spike there; my own lines used it in 0 of 36 server and 0 of 16 local games (spk89.py, use89.py). Builder 1 from r10
+# (laid r19, mark DL land.mines mine at=24,29). Seat A not listed (unchanged). (26,25) (TF r48, Merch r81) left out: my
+# western lines enter the corner there (7 of 16 local games) and with that mine CUTT beat seat B 2 of 3 (arm K2).
+MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"land.mines": (1000, ((27, 27), ((24, 29),), {"n": 1, "from": 10}))})
