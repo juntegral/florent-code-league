@@ -287,6 +287,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "launcher"): (230, 80, 77),
     ("throw.raid", "throw"): (230, 120, 77),
     ("throw.raid", "spike"): (230, 160, 77),
+    ("throw.raid", "walk"): (230, 200, 77),
     ("throw.siege", "spike"): (236, 40, 120),
     ("throw.siege", "barrier"): (236, 80, 120),
     ("throw.siege", "wait"): (236, 120, 120),

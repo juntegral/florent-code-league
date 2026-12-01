@@ -1,0 +1,94 @@
+cores {'A': (2, 11), 'B': (32, 11)} keys ['header', 'result', 'rounds', 'lifetimes']
+enemy launcher on my side r7 (13, 12)
+enemy barrier on my side r56 (15, 11)
+enemy sentinel on my side r64 (7, 10)
+enemy sentinel on my side r106 (7, 10)
+enemy sentinel on my side r129 (7, 10)
+enemy barrier on my side r137 (9, 6)
+enemy barrier on my side r139 (15, 11)
+enemy barrier on my side r141 (15, 12)
+enemy sentinel on my side r194 (8, 12)
+enemy barrier on my side r218 (8, 17)
+enemy barrier on my side r247 (9, 17)
+enemy sentinel on my side r286 (7, 15)
+enemy sentinel on my side r295 (3, 16)
+enemy sentinel on my side r304 (1, 11)
+enemy sentinel on my side r312 (0, 14)
+enemy sentinel on my side r325 (2, 6)
+enemy sentinel on my side r337 (6, 7)
+enemy sentinel on my side r352 (2, 17)
+enemy sentinel on my side r378 (6, 16)
+enemy sentinel on my side r388 (10, 13)
+enemy sentinel on my side r398 (2, 15)
+enemy sentinel on my side r407 (0, 8)
+enemy sentinel on my side r423 (2, 16)
+enemy sentinel on my side r432 (10, 9)
+enemy sentinel on my side r456 (7, 12)
+enemy sentinel on my side r465 (6, 8)
+enemy sentinel on my side r475 (1, 14)
+enemy sentinel on my side r525 (4, 10)
+enemy sentinel on my side r535 (4, 12)
+enemy sentinel on my side r546 (7, 8)
+enemy sentinel on my side r558 (11, 13)
+enemy sentinel on my side r585 (6, 9)
+enemy sentinel on my side r610 (8, 13)
+enemy sentinel on my side r621 (6, 16)
+enemy sentinel on my side r628 (0, 15)
+enemy sentinel on my side r674 (3, 5)
+enemy sentinel on my side r710 (2, 6)
+enemy sentinel on my side r735 (5, 18)
+enemy sentinel on my side r749 (6, 14)
+enemy sentinel on my side r791 (2, 13)
+enemy barrier on my side r946 (15, 11)
+enemy sentinel on my side r979 (5, 3)
+enemy sentinel on my side r998 (5, 13)
+
+# 1. enemy spikes on my side: r tile d(core) died answer(my spike Cheb1)
+  r9 (7, 12) d=5 died=29 ans=16
+  r20 (7, 11) d=5 died=273 ans=260
+  r72 (7, 12) d=5 died=88 ans=201
+  r88 (5, 15) d=4 died=105 ans=92
+  r92 (9, 14) d=7 died=None ans=None
+  r112 (7, 12) d=5 died=128 ans=201
+  r144 (15, 14) d=13 died=None ans=None
+  r172 (7, 7) d=5 died=None ans=934
+  r486 (6, 10) d=4 died=497 ans=919
+  r490 (6, 13) d=4 died=558 ans=578
+  r520 (5, 11) d=3 died=None ans=None
+
+# 1b. enemy builders on my side: first round, id, born, died, rounds on my side
+  r6 id866059730 born r0 died 251 on=14
+  r53 id555950627 born r3 died None on=676
+  r54 id915385545 born r1 died None on=584
+  r286 id783501132 born r262 died 617 on=62
+  r466 id877092591 born r451 died None on=230
+  r594 id820040040 born r580 died None on=358
+  r656 id109984418 born r642 died None on=297
+
+# my builders lost (round, tile): [(109, 5, 12), (462, 6, 13), (550, 5, 9), (557, 5, 9), (569, 5, 9), (740, 3, 9), (797, 5, 13)]
+
+# 2. my builders on the enemy side (first round, id, born, died): [(55, 936248169, 40, None)]
+launchers A: [(54, 16, 15)]
+launchers B: [(1, 30, 11), (3, 24, 11), (5, 19, 12), (7, 13, 12), (52, 19, 11)]
+
+# 3. harvesters B (first 16): [(9, (29, 11)), (36, (29, 12)), (44, (20, 11)), (80, (27, 6)), (98, (26, 6)), (152, (19, 13)), (160, (27, 17)), (248, (19, 10)), (271, (19, 21)), (359, (19, 2)), (649, (29, 12)), (655, (29, 12)), (663, (29, 12)), (669, (29, 12)), (686, (29, 12)), (691, (29, 12))]
+
+# 3. harvesters A (first 16): [(10, (6, 11)), (13, (6, 12)), (26, (6, 12))]
+
+# 4. A live at r:
+  r50 {'conveyor': 5, 'harvester': 1, 'spike': 1, 'builder_bot': 7, 'barrier': 1, 'mine': 0, 'launcher': 0}
+  r100 {'conveyor': 5, 'harvester': 0, 'spike': 5, 'builder_bot': 7, 'barrier': 1, 'mine': 0, 'launcher': 1}
+  r150 {'conveyor': 5, 'harvester': 0, 'spike': 6, 'builder_bot': 6, 'barrier': 1, 'mine': 0, 'launcher': 1}
+  r200 {'conveyor': 5, 'harvester': 0, 'spike': 6, 'builder_bot': 6, 'barrier': 1, 'mine': 0, 'launcher': 0}
+  r300 {'conveyor': 5, 'harvester': 0, 'spike': 10, 'builder_bot': 6, 'barrier': 1, 'mine': 0, 'launcher': 0}
+  r500 {'conveyor': 2, 'harvester': 0, 'spike': 11, 'builder_bot': 5, 'barrier': 1, 'mine': 0, 'launcher': 0}
+  built by r200: {'builder_bot': 7, 'conveyor': 7, 'barrier': 2, 'harvester': 3, 'spike': 7, 'launcher': 1}
+
+# 4. B live at r:
+  r50 {'conveyor': 16, 'harvester': 3, 'spike': 3, 'builder_bot': 4, 'barrier': 0, 'mine': 0, 'launcher': 0}
+  r100 {'conveyor': 16, 'harvester': 4, 'spike': 5, 'builder_bot': 4, 'barrier': 0, 'mine': 0, 'launcher': 1}
+  r150 {'conveyor': 26, 'harvester': 4, 'spike': 5, 'builder_bot': 5, 'barrier': 3, 'mine': 1, 'launcher': 1}
+  r200 {'conveyor': 48, 'harvester': 6, 'spike': 7, 'builder_bot': 5, 'barrier': 3, 'mine': 1, 'launcher': 1}
+  r300 {'conveyor': 92, 'harvester': 8, 'spike': 6, 'builder_bot': 5, 'barrier': 4, 'mine': 2, 'launcher': 1}
+  r500 {'conveyor': 116, 'harvester': 9, 'spike': 8, 'builder_bot': 5, 'barrier': 2, 'mine': 2, 'launcher': 1}
+  built by r200: {'builder_bot': 5, 'launcher': 5, 'conveyor': 57, 'spike': 11, 'harvester': 7, 'barrier': 4, 'sentinel': 4, 'mine': 6}
