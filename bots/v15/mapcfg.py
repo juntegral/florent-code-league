@@ -395,3 +395,43 @@ MAPCFG["samso"] = dict(MAPCFG.get("samso", {}), **{"land.intercept": (64, 150, 3
 # on just before the freeze (TF answered our first inari win within 15 minutes) by un-commenting the two lines below.
 # MAPCFG["inari@2,11"] = {"race.alt": "v113"}
 # MAPCFG["inari@40,11"] = {"race.alt": "v113"}
+
+# v112 arm A2s, accepted cells dovre:B (experiments/2026-12-01-v112-track-share/mk112.py,
+# docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
+MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (27, 27))})
+
+# v112 arm A2s, accepted cells heimaey:B (experiments/2026-12-01-v112-track-share/mk112.py,
+# docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
+# 2026-12-01 18:3x main: heimaey B held (no server losses there since v70 to win back, no local gain).
+# MAPCFG['heimaey@21,13'] = dict(MAPCFG.get('heimaey@21,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (21, 13))})
+
+# v112 arm A2s on tjorn A (main 2026-12-01 18:3x): server tjorn A since v70 is 0-9 vs Clankers / TF, so the downside is
+# small; locally no new loss vs RUSHT / CUTT / mirror seeds 1-12, mirror L->W 2; SPIKER s1/s2 W->L (archetype, not a team).
+MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (3, 13))})
+
+# v116 (docs/build-v116-ti-hoard-2026-12-01.md, experiments/2026-12-01-v116-ti-hoard/): NOT ON. tjorn seat B (core
+# (17,13)) - defense.far_walk ("s", 0, 0): an enemy-spike answer whose stand tiles are reached only by leaving defend's
+# own circle (core walk distance <= heal_radius + 6) is skipped, so the four builders leave the defend / task loop at
+# core distance 14 <-> 15 behind every server v70-v80 tjorn B loss to Clankers (10/10, 500-2,800 Ti idle from r79).
+# Local us-W/L: faithful clk80 / clk78 puppets L -> W, RUSHT / CUTT the base games, but the mirror W -> L 3/9 (the hoard
+# was the bank that paid for the answer to the mirror's r212 tl.plan strike). Left off under the "no new loss" rule; the
+# line that turns it on:
+# main 2026-12-01 19:0x: on. Server tjorn B since v70 is 0-10 vs Clankers and 0-4 vs TF; all 10 Clankers losses are this
+# defend far-edge loop (builders at core distance 14-15 for 55-94% of rounds). Faithful clk80 0/9->9/9, clk78 0/5->5/5;
+# RUSHT / CUTT unchanged; the mirror (our own bot) 3/9->0/9 is the accepted cost (the hoard was its defence bank).
+MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
+
+# v115 (docs/build-v115-tf-early-eco-2026-12-01.md, experiments/2026-12-01-v115-tf-early-eco/): TF reaches its 5th
+# harvester far earlier on these walkable maps without launcher hops (server lofoten TF r39-60 v ours r118 or never,
+# aland TF r57 / 76 v ours r74 / 78) because its 5 builders (by r5-7) each lay one line from the start; our 4 lay mines / raid / walk in
+# r15-60 with 230-380 Ti unspent. Each seat plays TF's own order from a server game where TF sat in that seat
+# (race_sched_v115.SCHEDS_V115, "full": every TF op up to the cap), then normal play adopts it (race-drop -> race-adopt).
+# lofoten: hold = cap (an enemy seen ends the core's order only; each builder keeps its line to the cap, reroute on).
+# aland: hold 0 (the first enemy seen drops the whole team; with the hold RUSHT / CUTT beat both seats, seat B also needs
+# the short cap 40 against the mirror's r140 sentinels). Marks: "race <map> core r0 src=v115 ...", race-drop /
+# race-adopt / race-reroute. Local paired seeds (us W/L) in the doc. lofoten seat B (TF's seat-B order, cap 80) was
+# tried and left out: 5th harvester r39 (base 87-145) but Ti r200 v the TF puppet 1,380 (base 1,600), v CUTT 1,180 (1,670).
+MAPCFG["lofoten@1,1"] = dict(MAPCFG.get("lofoten@1,1", {}), **{"race.sched": "lofoten", "race.adopt": True,
+                                                               "race.sched_hold": 100})
+MAPCFG["aland@3,3"] = dict(MAPCFG.get("aland@3,3", {}), **{"race.sched_hold": 0})
+MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold": 0})

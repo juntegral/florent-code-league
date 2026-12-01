@@ -47,7 +47,8 @@ CFG_LAYOUT = (
     ("defense", ("heal", "heal_radius", "threat_r2", "alarm_r2", "alarm_hold", "anti_turret", "turret_r2",
                  "ammo_reserve", "max_gunners", "retire_gunner", "spike_cost", "turret_line_cost", "sentinel_first",
                  "rush", "rush_r2", "rush_spikes", "rush_keep", "rush_idle", "rush_ammo",
-                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free", "heal_budget")),
+                 "rush_heal_keep", "heal_hold", "sen_face", "watch", "bank", "heal_free", "rush_free", "heal_budget",
+                 "far_walk")),
     ("sweep", ("on", "min_ti")),
     ("eco_mode", ("script", "pulse", "pulsers", "keep_ti", "start_slack")),
     ("late", ("pulse_from", "pulse_keep_ti", "pulsers", "tiebreak_harvesters_at")),
@@ -309,6 +310,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.siege", "wait"): (236, 120, 120),
     ("track.share", "pick"): (241, 40, 160),
     ("track.share", "use"): (241, 120, 160),
+    ("defense.far", "skip"): (242, 40, 77),     # v116: defense.far_walk left an answer whose walk leaves defend's circle
+    ("defense.far", "spot"): (242, 80, 77),     # v116: defense.far_walk walked to another spot than the base's
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1130,6 +1133,19 @@ _p("defense.bank", 0, SWITCH)
 #   sentinel stood on the chosen spike tile (7,11) r88-107 and two of my builders waited at its stand tiles with 100-190
 #   Ti (can_build_spike False every turn) while that sentinel shot my core. 출처: same (관측). 상태: switch.
 _p("defense.rush_free", False, SWITCH)
+# defense.far_walk — v116 (False = off, the base). The anti-turret answer (defend.defend) counts a gunner / spike spot
+#   only when one of its stand tiles is reachable by a walk that stays inside defend's own circle (core walk distance
+#   <= heal_radius + 6, the "far" gate of the same function); with no such spot the builder does not take the answer
+#   (way out "unreach") and the turn goes to the next branch. Mark: `DL defense.far skip|spot` when the choice differs
+#   from the base's (the base would walk / would walk to another spot).
+#   왜: defend returns "far" for a builder outside that circle, so a walk that leaves it can never reach its stand tile:
+#   the builder steps out (defend), the next branch steps it back in, defend steps it out again. Server v70-v80 tjorn B
+#   vs Clankers (10 games, all lost on Ti collected): our builders spent 55-94 % of their rounds at core distance 14/15
+#   and crossed that edge 521-3,387 times a game, while the stock sat at 500-2,800 Ti for 255-925 rounds (150 Ti
+#   collected); locally the faithful clk78_tjorn_B game shows every builder in `defend go (12,17) to (9,17)` (an enemy
+#   spike by our dead first harvester) whose only walk goes round the north of the map.
+#   출처: docs/build-v116-ti-hoard-2026-12-01.md 1–2 (관측). 상태: switch (per-map overrides only).
+_p("defense.far_walk", False, SWITCH)
 
 # =====================================================================================================================
 # dec_core_heal: builders heal the core (builder.emergency, heal_adjacent)
@@ -1805,7 +1821,7 @@ _p("tl.plan", False, SWITCH)
 VALUES = {"line.duel.out_vision": ("off", "clocked"), "line.duel.guard": (True, False),
           "ring.cover": (False, "mine_any"), "line.relink": (False, "core"),
           "raid.pick": ("roam", "spawn"),
-          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 100, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
+          "race.sched": (False, "varanger", "oresund", "inari", "gotland", "senja", "fano", "dovre", "hallands", "tjorn", "heimaey", "sognefjord", "aland", "andoya", "lofoten", "samso"), "race.sched_cap": (0, 6, 10, 14, 40, 60, 70, 80, 90, 100, 110, 120), "race.adopt": (False, True), "race.keep": (False, True), "race.die_now": (False, True), "race.sched_hold": (0, 40, 60, 70, 80, 90, 100, 110, 120, 140, 150, 250, 1000), "race.sched_fallback": (False, "enemy", "end"), "raid.order": ("core", "ring", "entrance")}       # package 4 (argument 13 12.10 2, 14.3)
 
 
 def as_cfg(*sets):
@@ -2088,7 +2104,9 @@ _p("throw.siege", False, SWITCH)
 # =====================================================================================================================
 _g("foetrack")
 
-# track.share — P1 (False = off, the base): (r2, stale). The core writes the enemy builder it sees within r2 of my core on
+# track.share — P1 (False = off, the base): (r2, stale[, "still"]). With "still" (v112) land.intercept answers a board
+#   intruder only while it stands on one tile (two sightings on the same tile: building / mending), not one walking past
+#   (a rusher drew my builders out: aland A RUSHT, docs/build-v112-track-share-2026-12-01.md). The core writes the enemy builder it sees within r2 of my core on
 #   my side of the map (the nearest to my core) into the S_ENEMY threat tile as kind 2 when it writes no other threat (on
 #   odd rounds over a turret); builders put it on a board with their own sightings (dropped after `stale` rounds unseen)
 #   and land.intercept answers a lingering intruder of the board that the builder does not see itself. foetrack.cands
