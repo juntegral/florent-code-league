@@ -26,6 +26,7 @@ from fcode import Direction, EntityType, Environment, Position
 
 DUEL_CLOCK = 45     # rounds a duel may last after its branch fired
 DUEL_WAIT = 22      # rounds to reach the stand and build the spike before giving up
+DUEL_AFTER = 20     # rounds a duel may last after my spike went up (two spikes kill each other in 4 strikes, 13-16)
 BACK_WAIT = 14      # rounds the walk back to the order may go without getting closer
 BFS_R = 7           # the walk's search box (Chebyshev from me)
 ORTH = ((0, -1), (1, 0), (0, 1), (-1, 0))
@@ -58,6 +59,11 @@ class Tree:
         self.duel = None
         self.back = None     # [tile, start round, last round closer, best distance]
         self.fired = []
+        # the seat order's build tiles (every builder's): never a duel spot (a spike of mine on (3,12) cut the core
+        # feed of the x=0 line in the first test); its move tiles: a spot only when no other is left
+        ops = [a for v in rb.seat["ops"].values() for a in v]
+        self.keep = {(a[3], a[4]) for a in ops if a[0] == "b"} | {(a[3], a[4]) for a in ops if a[0] == "p"}
+        self.walk = {(a[2], a[3]) for a in ops if a[0] == "m"}
 
     # ---------------------------------------------------------------- sensing
     def _sense(self, ct, r):
@@ -194,7 +200,7 @@ class Tree:
         me = ct.get_team()
         spk = list(self.espk)
         pos = ct.get_position()
-        order = set(self._next_tiles(40))
+        order = set(self._next_tiles(40)) | self.walk
         best = None
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
@@ -208,7 +214,7 @@ class Tree:
                 except Exception:
                     continue
                 mine = bid is not None and ct.get_team(bid) == me and ct.get_entity_type(bid) == EntityType.SPIKE
-                if not mine and (env != Environment.EMPTY or bid is not None):
+                if not mine and (env != Environment.EMPTY or bid is not None or g in self.keep):
                     continue
                 ne = sum(1 for s in spk if cheb(s, g) <= 1)
                 stands = []
@@ -240,7 +246,7 @@ class Tree:
         if E not in self.espk:
             self._end(ct, r, "gone")
             return
-        if r - d["since"] > DUEL_CLOCK:
+        if r - d["since"] > DUEL_CLOCK or (d["built"] is not None and r - d["built"] > DUEL_AFTER):
             self._end(ct, r, "clock")
             return
         if d["built"] is None and r - d["since"] > DUEL_WAIT:
