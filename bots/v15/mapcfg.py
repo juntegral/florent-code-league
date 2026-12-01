@@ -402,9 +402,9 @@ MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (5
 
 # v112 arm A2s, accepted cells heimaey:B (experiments/2026-12-01-v112-track-share/mk112.py,
 # docs/build-v112-track-share-2026-12-01.md): track.share (+ land.intercept) on that map and seat only.
-# 2026-12-01 19:0x main: heimaey B held (no server losses there since v70 to win back, no local gain).
+# 2026-12-01 18:3x main: heimaey B held (no server losses there since v70 to win back, no local gain).
 # MAPCFG['heimaey@21,13'] = dict(MAPCFG.get('heimaey@21,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (21, 13))})
 
-# v112 arm A2s on tjorn A (main 2026-12-01 19:0x): server tjorn A since v70 is 0-9 vs Clankers / TF, so the downside is
+# v112 arm A2s on tjorn A (main 2026-12-01 18:3x): server tjorn A since v70 is 0-9 vs Clankers / TF, so the downside is
 # small; locally no new loss vs RUSHT / CUTT / mirror seeds 1-12, mirror L->W 2; SPIKER s1/s2 W->L (archetype, not a team).
 MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (3, 13))})
