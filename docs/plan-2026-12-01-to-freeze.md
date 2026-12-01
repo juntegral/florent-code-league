@@ -24,3 +24,18 @@
 **D. 걸음 + 열림 — fano, gotland, hallands, heimaey, lofoten, samso.** 가운데 선점·칸 차지(큐 2), 반응하는 상대 꼴 봇으로 판정. 지도마다 따로 본다.
 
 공통 도구(B–D에 걸침, 지금 짓는 중): 결정 자리 미리 차지(2) + 침입 요격(2b). 상대 공격 교환비(2c, 리플레이). 검증 고리(3). 칸 하나씩 짓기는 꼴 안에서.
+
+## 오늘 밤 줄(2026-12-01 09:4x UTC, 다섯 칸을 비우지 않음) — 끝나는 칸에 위에서부터 넣는다
+
+돌고 있음: ① 자리 차지+요격(2·2b) ② oresund 하드코딩(A) ③ 상대 꼴 봇+판정 도구(4) ④ 교환비+v64–v70 검증(2c·3) ⑤ 판테온·가운데 분석(D 근거).
+
+다음(겹치지 않게 지도로 나눔; 09:5x UTC 고침 — fano는 돌고 있음, v91 요격이 andoya A에서 통해 넓히기를 올림):
+0. 요격 넓히기: `land.intercept`를 침입한 적 일꾼이 머무는 다른 칸에 — samso A·hallands B(TF 보초), sognefjord(Clankers 가시), heimaey — 칸마다 충실한 인형으로 시험(fano는 fano 칸이 맡음) — Opus.
+1. fano(열림, Clankers 0–14·TF 코어) — Opus.
+2. heimaey(열림, Merch·Clankers·O(1)·Coreflood에 LLL) — Opus.
+3. 오프라인 평가 함수(r100/r200 → 최종 승패, 지도 꼴별; 먼저 "r200이 좋으면 이겼나" 검증) — Sonnet.
+4. aland·senja(좁은 길목: 길목 고정 수비 + 경제 하드코딩) — Opus. ①과 같은 지도면 ①의 결과 위에 쌓는다.
+5. andoya(던지기만) — ①의 요격 결과를 받아 지도 맞춤 — Opus.
+6. gotland·lofoten(열림, ⑤ 판테온 권고 적용) — Opus.
+7. 전 지도 회귀 문(15지도 × 두 자리 × RUSHT·CUTT·거울·상대 꼴 봇, 올리기 묶음마다) — Sonnet.
+8. ④ 검증에서 "끄기"가 나온 스위치 끄기 — 메인이 바로.
