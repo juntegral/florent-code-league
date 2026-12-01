@@ -5,7 +5,8 @@ Arms (sognefjord; throw.siege = (dmax, barrier, harvester reach), throw.raid tup
   G1  throw.siege (3, True, 4) on the current schedule (r40, every 40, 10 raiders)
   G2  G1 + early schedule: first raider r12, then every 30 (O(1) threw its two at r17/r19)
   G3  early schedule alone (no siege; isolates the timing)
-  G4  G2 without barriers"""
+  G4  G2 without barriers
+  G5  G2 with the core-side ore barrier first (bar 2)"""
 import os
 import shutil
 import sys
@@ -21,6 +22,7 @@ ARMS = {
     "G2": {"throw.siege": SG, "throw.raid": EARLY},
     "G3": {"throw.raid": EARLY},
     "G4": {"throw.siege": (3, False, 4), "throw.raid": EARLY},
+    "G5": {"throw.siege": (3, 2, 4), "throw.raid": EARLY},
 }
 MAP = "sognefjord"
 

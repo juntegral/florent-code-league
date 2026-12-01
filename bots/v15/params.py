@@ -1932,8 +1932,8 @@ _p("throw.keep", 40, UNDECIDED)
 #   2 x enemy conveyors / splitters / harvesters touching it + the enemy core entrances (the 8 tiles orthogonally touching
 #   the core block) touching it that no spike of mine covers yet; enemy harvesters within Chebyshev hvd of the core count
 #   at any distance <= dmax + 1. With nothing to spike and bar True, it puts a barrier on a free entrance tile or a free
-#   Ti ore tile within Chebyshev 3 of the enemy core (a tile a line or a harvester needs). Then it waits on the Chebyshev
-#   3 ring. Marks: DL throw.siege spike / barrier / wait.
+#   Ti ore tile within Chebyshev 3 of the enemy core (a tile a line or a harvester needs); bar 2 puts the barrier on a
+#   free core-side Ti ore tile (Chebyshev <= 3) before any spike. Then it waits on the Chebyshev 3 ring. Marks: DL throw.siege spike / barrier / wait.
 #   왜: O(1) beat Clankers on sognefjord (48a73b2b g1, core kill r553) by two builders thrown at r17/r19 that stayed
 #   at Clankers' core all game: spike (28,12) r27 killed the two core-side harvesters, 4 spikes at Chebyshev 2 covering
 #   all 8 entrances ((30,12)(32,9)(35,11)(33,14)), barriers on 3 entrances and the 2 core-side ore tiles; Clankers'

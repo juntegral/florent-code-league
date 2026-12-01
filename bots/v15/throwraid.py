@@ -350,6 +350,17 @@ class Raider:
                 s = (E[0] + a, E[1] + b)
                 if 2 <= self.cheb_core(*s) <= dmax + 1:
                     cand.add(s)
+        if bar == 2:        # O(1) (48a73b2b g1 r74/r83, 0c420e6e g5 r80/r82): a barrier on the core-side ore first
+            ore = []
+            for a in range(-3, 5):
+                for b in range(-3, 5):
+                    t = (E[0] + a, E[1] + b)
+                    if 1 <= self.cheb_core(*t) <= 3 and self._free(ct, t, me_xy) and \
+                            ct.get_tile_env(Position(t[0], t[1])).name == "ORE_TITANIUM":
+                        ore.append((abs(t[0] - pos.x) + abs(t[1] - pos.y), t))
+            for _, t in sorted(ore):
+                if self._place(ct, pos, t, "barrier", keep, "ore"):
+                    return
         best = None
         for s in cand:
             d = self.cheb_core(*s)
