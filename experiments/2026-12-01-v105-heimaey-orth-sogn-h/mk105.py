@@ -32,6 +32,9 @@ ARMS = {
     # win v RUSHT / the mirror carried by the ring builder's thrash (builder 0 kept by my core r3-31)?
     "NR": {"heimaey": {"land.ring": False}},
     "SH": {"sognefjord": {"land.intercept": (50, 10, 3, 6, (2, 11), 98)}},
+    # SH lost SENTRY s6 where the base won, and SENTRY collected 17.4k against SH vs 12.0-16.4k against the base;
+    # SI = v104 arm I on sognefjord A (no healer first): is the harm from h2?
+    "SI": {"sognefjord": {"land.intercept": (50, 10, 3, 6, (2, 11))}},
 }
 
 

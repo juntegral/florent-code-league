@@ -158,6 +158,10 @@ def play(job):
             if ov["team"].get(uid) != seat:
                 continue
             for ln in txt.splitlines():
+                if ln.startswith("DL land.intercept "):    # uncapped (the ic_* counts above read decode()'s first 200 texts)
+                    k = "icx_" + ln.split()[2]
+                    d[k] = d.get(k, 0) + 1
+                    d["icx_h"] = d.get("icx_h", 0) + (" h=1" in ln)
                 if ln.startswith("DL land.ring "):
                     k = ln.split()[2]
                     if k in rg:

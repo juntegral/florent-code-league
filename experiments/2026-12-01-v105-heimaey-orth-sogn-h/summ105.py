@@ -21,7 +21,7 @@ for d in rows:
 
 def acted(d):
     if arm == "SH":
-        return d.get("ic_spike", 0) + d.get("ic_go", 0) > 0
+        return d.get("ic_spike", 0) + d.get("ic_go", 0) + d.get("icx_spike", 0) + d.get("icx_go", 0) > 0
     return d.get("rg_spike", 0) + d.get("rg_mine", 0) > 0
 
 
@@ -47,7 +47,7 @@ for (m, s, opp) in sorted(cells):
         c["tle"] += d.get("tle", 0)
         c["pe"] += d.get("pup_err", 0)
         c["ic"] += d.get("ic_spike", 0)
-        c["ich"] += d.get("ic_heal", 0)
+        c["ich"] += d.get("icx_h", d.get("ic_heal", 0))
         c["kills"] += d.get("ic_kills", 0)
         if b is not None:
             bw = "W" if b["us_w"] else "L"
@@ -63,11 +63,11 @@ for (m, s, opp) in sorted(cells):
                 c["lw"] += 1
             out.append("s%d %s%s/%s %d/%d%s" % (seed, w, "*" if a else "", bw, d.get("us_ti") or 0, b.get("us_ti") or 0, fl))
         else:
-            if arm == "SH" and not a:
+            if arm == "SH" and not a and d["us_w"]:
                 out.append("s%d %s=" % (seed, w))
             else:
                 out.append("s%d %s%s/? %d" % (seed, w, "*" if a else "", d.get("us_ti") or 0))
-                if (arm == "HO" and not d["us_w"]) or (arm == "SH" and a):
+                if (arm == "HO" and not d["us_w"]) or (arm == "SH" and (a or not d["us_w"])):
                     miss.append("v75 %s %s %s %d" % (opp, m, s, seed))
     tot.update(c)
     print("%s %s %-26s arm %d/%d base %d/%d new-L %d L->W %d acted %d dTi_sum %+d | %s" % (
