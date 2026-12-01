@@ -33,6 +33,8 @@ def main():
                 continue
             if o.get("fail") or o.get("tb") or o.get("tle") or o.get("pup_err"):
                 err.append((o["us"], k, {x: o.get(x) for x in ("fail", "tb", "tle", "pup_err")}))
+            if o.get("fail"):
+                continue                # no result (the run died): rerun it, it is not paired
             (A if o["us"] == arm else B)[k] = o
     cells = defaultdict(list)
     for k, a in sorted(A.items()):
