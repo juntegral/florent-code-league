@@ -6,7 +6,7 @@
 
 ### 0. sognefjord 합친 판 go/no-go (먼저)
 
-**판정: GO — 합친 판 C(= 지금 `bots/v15`의 sognefjord MAPCFG: `mines.raid` + `mines.react (8,10,3,1)` + `unspike.radius 8` + `throw.siege`)를 올린다.** 근거(우리 자리 us-W/L, `res_sog.jsonl`, `res_sogtf.jsonl`):
+**판정: 조건부 GO — 합친 판 C(= 지금 `bots/v15`의 sognefjord MAPCFG: `mines.raid` + `mines.react (8,10,3,1)` + `unspike.radius 8` + `throw.siege`)를 올린다.** 근거(우리 자리 us-W/L, `res_sog.jsonl`, `res_sogtf.jsonl`):
 
 | 칸 (씨앗) | C 합친 판 | S 포위만(서버 v77) | F V99F만(포위 없음) |
 |---|---|---|---|
@@ -16,8 +16,10 @@
 | CUTT A·B (1–2) | 4/4 | 4/4 (판까지 같음) | – |
 | 거울(상대 = S) A·B (1–2) | 3/4 (A s1 L) | S 대 S는 자리별 1승 1패 | – |
 | TF 인형 tf_sognefjord_A (1) | W (Ti 17,780 / 3,250) | W (r350 코어) | W |
+| **TF 인형 tf_sognefjord_B (1)** | **L (9,870 / 12,690)** | W (12,820 / 6,340) | W (14,310 / 3,550) |
 
-- C 대 S 맞대결 3승 1패, 시험 상대 새 패 0, 인형 패 0. F(포위 없음)는 clk69b B를 진다 → 포위는 빼면 안 된다.
+- C 대 S 맞대결 3승 1패, 시험 상대(RUSHT·CUTT·거울) 새 패 0, Clankers 인형 패 0. F(포위 없음)는 clk69b B를 진다 → 포위는 빼면 안 된다.
+- **주의: TF 인형 tf_sognefjord_B 1판에서 C만 졌다(S·F는 이김) — C의 유일한 새 패.** 이 인형의 충실도는 재지 않았다(미확인), 씨앗 1판뿐. 서버 sognefjord B 대 TF는 0-8이라 잃을 것이 적다. 판정은 GO를 유지하되 조건부: 올리기 전에 C·S 대 tf_sognefjord_B 씨앗 2–3과 V75(서버 패 판) 충실도를 먼저 돌려, C가 다시 지면 sognefjord B만 S(포위만)로 두는 것을 고려(MAPCFG는 지도 단위라 `mines.react`·`unspike.radius`를 자리별로 나누는 코드가 필요).
 - 예외 0, Traceback 0. 시간 초과 1턴 1판(S, clk62a s3; 부하 평균 20–33).
 - 덜 된 것: 씨앗 3–9 인형·씨앗 3 시험 상대, tf_sognefjord_B (배경 실행 중이던 것). 인형은 씨앗이 달라도 거의 같은 판이 나온다(clk62a·clk69b·clk69_hallands_B에서 씨앗 1–4 결과가 같음) — 씨앗 수는 독립 표본이 아니다.
 
