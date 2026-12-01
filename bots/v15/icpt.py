@@ -30,6 +30,7 @@ from run_dlog import dl
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 TRY = 12
+ST = ("", " st=1")             # v121: the mark's detail when the ninth element `still` is on
 
 
 def _cheb(a, b):
@@ -95,7 +96,16 @@ def step(b, ct, r):
                 return False
     if b.ic_k >= cap or r - b.ic_r < 4:
         return False
-    foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev) or q in shared]
+    still = len(cfg) > 8 and cfg[8]
+    if still:
+        # v121: a ninth element `still` - a foe only where it STOPS: an enemy builder this builder saw on the very same
+        # tile in its last turn too (a walker moves a tile a round, so "Chebyshev 1 of last turn's tile" holds all along
+        # its walk). samso A v84-v88 (server, 4 games): TF's walker saw the r20 spikes on its walk and went round them
+        # (the spikes and the chase cost my (7,9) Ti harvester: Ti collected 0 to r150), then stood (7,1) r40-44,
+        # (4,1) r47-52, (5,4) r86-96 to build its sentinels. Mark: the spike / go detail says st=1.
+        foes = [q for q in own if q in prev]
+    else:
+        foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev) or q in shared]
     if not foes and not (h2 and (seen or far)):
         return False
     try:
@@ -164,8 +174,8 @@ def step(b, ct, r):
                     b.stats["icpt_spike"] = b.stats.get("icpt_spike", 0) + 1
                     if q in heal:
                         b.stats["icpt_heal"] = b.stats.get("icpt_heal", 0) + 1
-                    dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d h=%d" % (
-                        x, y, q[0], q[1], ct.get_global_resources(), 1 if q in heal else 0), (x, y), b)
+                    dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d h=%d%s" % (
+                        x, y, q[0], q[1], ct.get_global_resources(), 1 if q in heal else 0, ST[bool(still)]), (x, y), b)
                     if q in shared:
                         dl(b.cfg, ct, "track.share", "use", "spike foe=%d,%d" % q, (x, y), b)
                     return True
@@ -178,7 +188,8 @@ def step(b, ct, r):
         return False
     if b.ic_go is None or b.ic_go[0] != tgt:
         b.ic_go = (tgt, r)
-        dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d h=%d" % (tgt[0], tgt[1], 1 if tgt in heal else 0), tgt, b)
+        dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d h=%d%s" % (tgt[0], tgt[1], 1 if tgt in heal else 0, ST[bool(still)]),
+           tgt, b)
         if tgt in shared:
             b.stats["trk_use"] = b.stats.get("trk_use", 0) + 1
             dl(b.cfg, ct, "track.share", "use", "go foe=%d,%d" % tgt, tgt, b)

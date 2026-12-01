@@ -2006,12 +2006,17 @@ _p("land.first", False, SWITCH)
 #   v108: a seventh element r_from (0 / absent = from the start): off before that round; an eighth r_arm: a builder
 #   intercepts only after it saw an enemy builder within r2 by round r_arm itself (DL land.intercept arm). 출처:
 #   docs/build-v108-samso-fano-a-tf-2026-12-01.md.
+#   v121: a ninth element `still` (truthy): a foe only where it stops - an enemy builder seen on the very same tile in
+#   this builder's last turn too (a walker moves a tile a round, so the Chebyshev-1 rule holds all along its walk; server
+#   TF samso A v84-v88 stepped out of every new spike's reach and walked round, and the r20-26 spikes cost my (7,9) Ti
+#   harvester). Mark detail ` st=1`. 출처: docs/build-v121-samso-a-tf-stop-2026-12-01.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
 #   the builder numbered n (default 0; not the raider, not in the squad, not on an economy map) builds each tile that
 #   has no building, again after it is gone, while the stock after it keeps `keep` (default 0); the nearest of the
 #   first four such tiles goes first; a tile not done within 20 rounds rests 40 (ring.py). Marks: DL land.ring.
+#   v121 seat option "now": True builds in the same turn as the step that reaches the stand (mark detail ` now=1`).
 #   왜: Pantheon's builder stands by my core from r8-13 and spikes its entrance band (Chebyshev 2) from r9-14 (server:
 #   we 8-165 on the six open maps, 120 core kills); "we eat rocks" spikes its core's four diagonal corners at r2-6 and
 #   beats Pantheon fano 16/18, hallands 7/8: the corner spikes' reach covers the whole entrance band (R-SPK-01).

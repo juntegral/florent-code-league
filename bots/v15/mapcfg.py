@@ -460,3 +460,16 @@ MAPCFG["aland@27,27"] = dict(MAPCFG.get("aland@27,27", {}), **{"race.sched_hold"
 # puppet (0 kills, mines only), so a small new-loss risk on a won cell buys nothing proven.
 # MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"guard.zone": (100, 6, 30, 4, 2, 3, 2, 0, 1),
 #                                                          "track.share": (100, 3)})
+
+# v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
+# samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
+# (8,1) r44, (4,0) r52, (6,4) r92 ...) onto (9,10) at r8 in all 12 decoded server games v66-v88; a thrown bot cannot
+# pick its tile, and a hidden mine is 40 = its HP. It walks round every spike (server v84-v88: 8 of 794 rounds in our
+# spikes' reach, each left the next round) and senses mines beside it (v108), so (1) land.ring: builder 0 lays a mine on
+# (9,10) by r7 (local: r7 every game, TF walker dead r8); (2) land.mines seat A in list order (builder 0 away r1-r12
+# moves builder 3's spawn; nearest-of-three then picked (9,4) over (8,11): RUSHT 6/6 W->L without it); (3) S5
+# land.intercept only on a foe standing on the same tile two turns (ninth element: the v82 S5 spikes on its walk killed
+# nobody on the server and cost the (7,9) Ti harvester: Ti collected 0 to r150 in 4/4). Local us-W/L: spike-aware TF
+# puppets 0/48 -> 48/48 (seeds 1-12), RUSHT / CUTT / mirror / SPIKER / SENTRY 30/30 = 30/30 (s1-6), 18/18 = 18/18
+# (s7-12). Marks: DL land.ring mine at=9,10, DL land.intercept spike / go ... st=1.
+MAPCFG['samso@3,5'] = dict(MAPCFG.get('samso@3,5', {}), **{'land.ring': (8, ((3, 5), ((9, 10, 'm'),), {'n': 0, 'orth': True})), 'land.mines': (1000, ((3, 5), ((8, 11), (9, 4), (10, 4), (11, 4), (7, 6), (5, 8), (6, 5), (8, 1), (7, 1), (9, 1), (8, 0)), {'n': 3, 'order': True}), ((21, 19), ((17, 17), (18, 13), (18, 14), (18, 21), (18, 20), (19, 20), (24, 18), (20, 17), (22, 15)), {'n': 2})), 'land.intercept': (64, 150, 3, 6, (3, 5), None, 0, 14, 1)})
