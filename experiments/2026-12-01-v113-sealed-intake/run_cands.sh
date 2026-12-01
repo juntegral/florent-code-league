@@ -5,7 +5,7 @@
 #   SCRATCH/up0/v75 must be an mkup.py folder of the active bot (python3 -I experiments/2026-11-29-v37/mkup.py SCRATCH/up0 --src bots/v15)
 set -u
 E=experiments/2026-12-01-v113-sealed-intake; V=${PY:-/home/user/florent-code-league/.venv/bin/python}
-S=$1; O=$E/res/cands.txt; : > "$O"
+S=$1; O=$(pwd)/$E/res/cands.txt; : > "$O"
 run() { echo "\$ $*" >> "$O"; "$@" >> "$O" 2>&1; echo "EXIT $?" >> "$O"; echo >> "$O"; }
 cd $E
 T="11,10;11,9;12,11;12,8;12,13;12,6"
