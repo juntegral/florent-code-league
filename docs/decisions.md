@@ -1931,3 +1931,10 @@
 - 지뢰: 넣은 것 없음 — 시험한 지뢰 갈래 모두 RUSHT·CUTT·거울에 새 패. aland는 우리 일꾼이 길목 지뢰 위에 컨베이어를 깔아(r39–49) 적이 그 위로 걸어 들어옴. 서버 지뢰 1개당 죽임: gotland 1–2%, aland 3–5%, tjorn 4–6%, dovre 6–10%, lofoten 10–18%, andoya 17–27%, senja 24–31%.
 - senja A 대 TF 0–16(같은 판): (18,10) 착지 지뢰가 통하지만 여는 수 일꾼을 빼면 RUSHT·CUTT에 짐 → v100(조건부)로.
 - 예측(K5): aland A 대 Merch 0.45, Fable 0.35, Clankers 0.15, TF 0.05.
+
+## 2026-12-01 11:3x UTC — 서버 v75 올림(v94 heimaey A 코어 모서리 고리)
+- 무엇: `land.ring` heimaey A만 — 일꾼 0이 r2에 (5,4) 가시, r39쯤 (7,6) 지뢰, r59–273에 나머지 모서리 가시 셋, 부서지면 다시.
+- 근거: 충실한 판테온 인형 pan67(V75가 r144–160 코어 잃음, 서버 r129) 0/6→6/6, 새 시드 0/6→6/6. 거울·RUSHT·CUTT·Clankers·O(1) 새 패 0, 스위치 매 판 켜짐. 메인 점검 heimaey·sognefjord·aland 두 자리 RUSHT 6승, 예외·시간 초과 0.
+- 안 넣은 것: hallands B 고리(TF·Clankers 인형 크게 이기지만 RUSHT·거울 r263–277 코어) → v101 조건부. sognefjord 착지 지뢰(Clankers 새 패). samso A·hallands B 판테온·sognefjord TF는 인형이 서버를 재현 못 함.
+- 사용자 관찰 확인: we eat rocks는 모서리에 가시(지뢰 아님) — fano 넷, hallands 셋(빠진 건 지도 가장자리 쪽). 8개 바깥 컨베이어는 판테온의 것. hallands 지뢰 둘은 r37–40, 코어에서 4칸.
+- 예측(K5): heimaey A 대 판테온 0.45, 다른 팀 0.05.
