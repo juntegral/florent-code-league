@@ -24,6 +24,7 @@ import choke
 import antilau
 import icpt
 import zguard
+import foetrack
 import ring
 import deny
 import rmine
@@ -212,6 +213,7 @@ class Builder:
         self.ic_cfg = cfg["land"]["intercept"]  # land.intercept (v91): (r2, keep, cap, walk) or False (icpt.py)
         self.ic_prev = set()      # land.intercept: enemy builder tiles near my core in my last turn, and that turn's round
         self.ic_prev_r = -1
+        foetrack.init(self, cfg)  # track.share (P1): the intruder board (b.trk), empty and unused when off
         self.ic_r = -99           # land.intercept: my last spike's round, my spike count, (foe tile, round I went for it)
         self.ic_k = 0
         self.ic_go = None
@@ -354,6 +356,7 @@ class Builder:
         self.sq = comms.unpack_squad(self.sq_raw)
         en = self.enemy
         r0 = ct.get_current_round()
+        foetrack.read_core(self, r0, en)        # track.share (P1): the core's kind-2 tile onto the board
         if en[5] and en[6] == 1:
             # the core sees an enemy sentinel or gunner here (kind unknown to me: treated as a sentinel, no line)
             ti = en[4] * self.W + en[3]
