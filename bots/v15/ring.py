@@ -1,0 +1,122 @@
+"""land.ring (v94, docs/build-v94-ring-intercept-2026-12-01.md): spikes on the four diagonal corner tiles of my core at
+the start, then a few approach mines; laid again when gone, until r_end.
+
+Why: Pantheon (ladder #3) sends one builder to my core by r8-13; it stands there and puts spikes on my core's entrance
+band (Chebyshev 2) by r9-14, later sentinels that kill my core (server: we 8-165 on the six open maps, 120 core kills;
+docs/pantheon-center-2026-12-01.md). "we eat rocks" builds a spike on each diagonal corner of its own core at r2-6 and
+1-2 mines on the approach, and beats Pantheon on fano 16/18 and hallands 7/8. A spike needs no ammo and hits every enemy
+on its 8 neighbours for 12 every 4 rounds (R-SPK-01), bots first (R-SPK-03): four corner spikes cover all 8 tiles of the
+entrance ring and the band around the corners, where Pantheon's builder stands to build. Corner tiles are not core
+entrances (not orthogonally beside the core), so my conveyors still reach the core.
+
+What: the builder numbered by the seat's "n" option (default 0; not the raider, not in the squad, not on an economy map,
+after a scripted order ends) builds the seat's listed tiles: (x, y) or (x, y, "s") a spike, (x, y, "m") a mine. The
+nearest of the first HEAD tiles that have no building goes first; it builds from any tile within Chebyshev 1 (not its
+own), else walks to a neighbour of the tile. Each build leaves the stock at least `keep` (seat option, default 0).
+A tile not done within TRY rounds rests REST rounds. Marks: DL land.ring spike / mine / rest.
+Setting: land.ring = (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...) or False."""
+from fcode import Position
+
+from mapmem import K_MINE, K_TUR
+from run_dlog import dl
+
+TRY = 20
+REST = 40
+HEAD = 4
+
+
+def _cheb(ax, ay, bx, by):
+    return max(abs(ax - bx), abs(ay - by))
+
+
+def _init(b):
+    c = b.core_xy()
+    if c is None:
+        return None
+    W, H = b.W, b.mem.H
+    for e in b.rg_cfg[1:]:
+        if tuple(e[0]) != tuple(c):
+            continue
+        o = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
+        b.rg_n = int(o.get("n", 0))
+        b.rg_keep = int(o.get("keep", 0))
+        out = []
+        for t in e[1]:
+            x, y = t[0], t[1]
+            if 0 <= x < W and 0 <= y < H:
+                out.append((y * W + x, t[2] if len(t) > 2 else "s"))
+        return out
+    return []
+
+
+def step(b, ct, r):
+    """True when the turn is used (a spike / mine built or a step toward its tile)."""
+    if r > b.rg_cfg[0]:
+        return False
+    if b.rg_list is None:
+        b.rg_list = _init(b)
+        if b.rg_list is None:
+            return False
+    if not b.rg_list or b.num != b.rg_n:
+        return False
+    mem = b.mem
+    W, H = b.W, mem.H
+    todo = []
+    for v, k in b.rg_list:
+        if b.rg_rest.get(v, -1) > r or mem.env[v] in (2, 3, 5) or mem.bkind[v] != 0:
+            continue
+        todo.append((v, k))
+    if not todo:
+        return False
+    pos = ct.get_position()
+    head = todo[:HEAD]
+    # build now: any head tile within Chebyshev 1 (not my own tile)
+    if ct.can_act():
+        for v, k in head:
+            x, y = v % W, v // W
+            if (x, y) == (pos.x, pos.y) or _cheb(x, y, pos.x, pos.y) > 1:
+                continue
+            c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
+            if ct.get_global_resources() - c < b.rg_keep:
+                return False
+            P = Position(x, y)
+            try:
+                ok = ct.can_build_spike(P) if k == "s" else ct.can_build_mine(P)
+            except Exception:
+                ok = False
+            if not ok:
+                continue
+            if k == "s":
+                ct.build_spike(P)
+                mem.set_building(v, -1, K_TUR, 1, 0)
+            else:
+                ct.build_mine(P)
+                mem.set_building(v, -1, K_MINE, 1, 0)
+            b.did = True
+            b.rg_first.pop(v, None)
+            b.stats["ring"] = b.stats.get("ring", 0) + 1
+            dl(b.cfg, ct, "land.ring", "spike" if k == "s" else "mine",
+               "at=%d,%d ti=%d" % (x, y, ct.get_global_resources()), (x, y), b)
+            return True
+    v, k = min(head, key=lambda t: (_cheb(t[0] % W, t[0] // W, pos.x, pos.y), t[0]))
+    c = ct.get_spike_cost() if k == "s" else ct.get_mine_cost()
+    if ct.get_global_resources() - c < b.rg_keep:
+        return False
+    r0 = b.rg_first.setdefault(v, r)
+    x, y = v % W, v // W
+    if r - r0 > TRY:
+        b.rg_rest[v] = r + REST
+        b.rg_first.pop(v, None)
+        dl(b.cfg, ct, "land.ring", "rest", "at=%d,%d" % (x, y), (x, y), b)
+        return False
+    stands = set()
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            sx, sy = x + dx, y + dy
+            if (dx or dy) and 0 <= sx < W and 0 <= sy < H and mem.env[sy * W + sx] not in (2, 5):
+                stands.add(sy * W + sx)
+    if not stands:
+        b.rg_rest[v] = r + REST
+        return False
+    res = b.go(ct, stands, ("ring", v))
+    return res in ("moved", "wait")

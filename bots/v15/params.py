@@ -81,7 +81,7 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
-    ("land", ("mines", "watch", "n", "keep", "first", "intercept")),
+    ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
@@ -268,6 +268,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "trig"): (229, 160, 77),
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
+    ("land.ring", "spike"): (239, 40, 77),
+    ("land.ring", "mine"): (239, 80, 77),
+    ("land.ring", "rest"): (239, 120, 77),
     ("antilau.sentinel", "seen"): (233, 40, 77),
     ("antilau.sentinel", "build"): (233, 80, 77),
     ("antilau.sentinel", "rest"): (233, 120, 77),
@@ -1869,6 +1872,17 @@ _p("land.first", False, SWITCH)
 #   출처: experiments/2026-12-01-v91-claim/intr91.py, docs/build-v91-claim-intercept-2026-12-01.md. 가설(출처: 사용자
 #   2026-12-01). 상태: switch (False; per-map overrides only).
 _p("land.intercept", False, SWITCH)
+# land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
+#   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
+#   the builder numbered n (default 0; not the raider, not in the squad, not on an economy map) builds each tile that
+#   has no building, again after it is gone, while the stock after it keeps `keep` (default 0); the nearest of the
+#   first four such tiles goes first; a tile not done within 20 rounds rests 40 (ring.py). Marks: DL land.ring.
+#   왜: Pantheon's builder stands by my core from r8-13 and spikes its entrance band (Chebyshev 2) from r9-14 (server:
+#   we 8-165 on the six open maps, 120 core kills); "we eat rocks" spikes its core's four diagonal corners at r2-6 and
+#   beats Pantheon fano 16/18, hallands 7/8: the corner spikes' reach covers the whole entrance band (R-SPK-01).
+#   출처: docs/pantheon-center-2026-12-01.md (R1-R7), docs/build-v94-ring-intercept-2026-12-01.md.
+#   상태: switch (False; per-map overrides only).
+_p("land.ring", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.

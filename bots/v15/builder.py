@@ -23,6 +23,7 @@ import unspike
 import choke
 import antilau
 import icpt
+import ring
 import landmine
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
@@ -42,7 +43,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt")
+          "icpt", "ring")
 
 
 class Builder:
@@ -204,6 +205,12 @@ class Builder:
         self.ic_r = -99           # land.intercept: my last spike's round, my spike count, (foe tile, round I went for it)
         self.ic_k = 0
         self.ic_go = None
+        self.rg_cfg = cfg["land"]["ring"]  # land.ring (v94): (r_end, (core, tiles[, opts]), ...) or False (ring.py)
+        self.rg_list = None       # land.ring: my seat's [(tile index, kind)] (None until my core is known)
+        self.rg_n = 0             # land.ring: the seat's ring builder number, the stock a build must leave
+        self.rg_keep = 0
+        self.rg_first = {}        # land.ring: tile index -> the round I first went for it (ring.TRY)
+        self.rg_rest = {}         # land.ring: tile index -> the round it may be tried again (ring.REST)
         self.al_cfg = cfg["antilau"]["tiles"]  # antilau.tiles (v79): per-seat sentinel tile on the enemy launcher's line
         self.al = None            # antilau: (tile, Direction, line, options), False (seat not listed) or None (core unknown)
         self.al_seen = False      # antilau: the "seen" mark printed
@@ -1864,6 +1871,9 @@ class Builder:
         elif self.ic_cfg and not in_squad and not self.eco and self.rd is None and self._br("icpt") and \
                 icpt.step(self, ct, r):
             st = br = "icpt"     # land.intercept (v91): a spike beside a lingering enemy builder near my core, after core healing
+        elif self.rg_cfg and not in_squad and not self.eco and self.rd is None and self._br("ring") and \
+                ring.step(self, ct, r):
+            st = br = "ring"     # land.ring (v94): spikes on my core's corner tiles + approach mines, after the intercept
         elif self.al_cfg and not in_squad and not self.eco and self.rd is None and self._br("antilau") and \
                 antilau.step(self, ct, r):
             st = br = "antilau"  # antilau.tiles (v79): a sentinel on the enemy wall launcher's line, after core healing
