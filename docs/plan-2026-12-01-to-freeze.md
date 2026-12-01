@@ -29,7 +29,8 @@
 
 돌고 있음: ① 자리 차지+요격(2·2b) ② oresund 하드코딩(A) ③ 상대 꼴 봇+판정 도구(4) ④ 교환비+v64–v70 검증(2c·3) ⑤ 판테온·가운데 분석(D 근거).
 
-다음(겹치지 않게 지도로 나눔):
+다음(겹치지 않게 지도로 나눔; 09:5x UTC 고침 — fano는 돌고 있음, v91 요격이 andoya A에서 통해 넓히기를 올림):
+0. 요격 넓히기: `land.intercept`를 침입한 적 일꾼이 머무는 다른 칸에 — samso A·hallands B(TF 보초), sognefjord(Clankers 가시), heimaey — 칸마다 충실한 인형으로 시험(fano는 fano 칸이 맡음) — Opus.
 1. fano(열림, Clankers 0–14·TF 코어) — Opus.
 2. heimaey(열림, Merch·Clankers·O(1)·Coreflood에 LLL) — Opus.
 3. 오프라인 평가 함수(r100/r200 → 최종 승패, 지도 꼴별; 먼저 "r200이 좋으면 이겼나" 검증) — Sonnet.
