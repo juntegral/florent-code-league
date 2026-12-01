@@ -144,6 +144,37 @@ def walk_dist(b, pos, cap):
     return dist
 
 
+def _fw_on(fw, et, ct):
+    """defense.far_walk's gates: True = every target; (kinds, n_sent, n_bot): only targets of those kinds ("s" spike,
+    "t" sentinel / gunner) and only while the stock keeps n_sent sentinels and n_bot builder bots at today's price (the
+    base's answer to a strike: v116 doc 3)."""
+    if fw is True:
+        return True
+    kinds, ns, nb = fw
+    if ("s" if et == EntityType.SPIKE else "t") not in kinds:
+        return False
+    return ct.get_global_resources() >= ns * ct.get_sentinel_cost() + nb * ct.get_builder_bot_cost()
+
+
+def home_dist(b, pos, R):
+    """defense.far_walk (v116): walk_dist from pos over the tiles inside defend's circle only (core walk distance
+    Builder.dist_core <= R, the "far" gate of defend()), the same standable / mine / launcher rules, no tile cap (the
+    circle bounds it)."""
+    from collections import deque
+    mem = b.mem
+    la = mem.lau_adj
+    s0 = pos.y * b.W + pos.x
+    dist = {s0: 0}
+    dq = deque([s0])
+    while dq:
+        u = dq.popleft()
+        for v, d in mem.nbrs(u):
+            if v not in dist and b.dist_core(v) <= R and b.standable(v) and v not in mem.mines and v not in la:
+                dist[v] = dist[u] + 1
+                dq.append(v)
+    return dist
+
+
 def _spots(b, ct, t, et, use_gunner, ti):
     """The candidate spots (gunner tiles lined up on t, else spike tiles beside it when the stock pays) of target t:
     [(tile, gunner direction or None, "g" | "s")]."""
@@ -381,6 +412,22 @@ def defend(b, ct, r):
     keep = getattr(b, "def_target", None)
     dist_box = [None]
     best, anystand = _pick(b, pos, spots, keep, lr, dist_box) if spots else (None, False)
+    fw = dc["far_walk"]
+    if fw and spots and best is not None and _fw_on(fw, et, ct):
+        # defense.far_walk (v116): a stand tile reached only by leaving the circle of the "far" gate above is never
+        # reached (that gate ends the walk at the edge): pick again among the spots reachable inside the circle
+        hbox = [home_dist(b, pos, dc["heal_radius"] + 6)]
+        if dist_box[0] is None:
+            dist_box[0] = walk_dist(b, pos, 400)
+        # only a spot the base can walk to (some stand tile in its walking search) but not inside the circle: a spot
+        # it cannot reach at all is left to the base's own ways out (nopath / blocked)
+        if not any(v in hbox[0] for v in best[3]) and any(v in dist_box[0] for v in best[3]):
+            base_g = best[0]
+            best, anystand = _pick(b, pos, spots, None, lr, hbox)
+            mk = "skip" if best is None else ("spot" if best[0] != base_g else None)
+            if mk is not None and getattr(b, "fw_logged", None) != (t, mk):
+                b.fw_logged = (t, mk)
+                dl(b.cfg, ct, "defense.far", mk, "t=%d,%d" % (t % b.W, t // b.W), (base_g % b.W, base_g // b.W), b)
     sf_chg = None
     if sf is not None:
         # the decision log only when the switch changed the choice (target, spot or stand tiles) against the base's pick

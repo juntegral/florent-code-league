@@ -409,6 +409,15 @@ MAPCFG['dovre@27,27'] = dict(MAPCFG.get('dovre@27,27', {}), **{'track.share': (5
 # small; locally no new loss vs RUSHT / CUTT / mirror seeds 1-12, mirror L->W 2; SPIKER s1/s2 W->L (archetype, not a team).
 MAPCFG['tjorn@3,13'] = dict(MAPCFG.get('tjorn@3,13', {}), **{'track.share': (50, 3, 'still'), 'land.intercept': (50, 10, 3, 6, (3, 13))})
 
+# v116 (docs/build-v116-ti-hoard-2026-12-01.md, experiments/2026-12-01-v116-ti-hoard/): NOT ON. tjorn seat B (core
+# (17,13)) - defense.far_walk ("s", 0, 0): an enemy-spike answer whose stand tiles are reached only by leaving defend's
+# own circle (core walk distance <= heal_radius + 6) is skipped, so the four builders leave the defend / task loop at
+# core distance 14 <-> 15 behind every server v70-v80 tjorn B loss to Clankers (10/10, 500-2,800 Ti idle from r79).
+# Local us-W/L: faithful clk80 / clk78 puppets L -> W, RUSHT / CUTT the base games, but the mirror W -> L 3/9 (the hoard
+# was the bank that paid for the answer to the mirror's r212 tl.plan strike). Left off under the "no new loss" rule; the
+# line that turns it on:
+# MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"defense.far_walk": ("s", 0, 0)})
+
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md, experiments/2026-12-01-v115-tf-early-eco/): TF reaches its 5th
 # harvester far earlier on these walkable maps without launcher hops (server lofoten TF r39-60 v ours r118 or never,
 # aland TF r57 / 76 v ours r74 / 78) because its 5 builders (by r5-7) each lay one line from the start; our 4 lay mines / raid / walk in
