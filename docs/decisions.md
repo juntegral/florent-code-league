@@ -1968,3 +1968,7 @@
 - sognefjord v99F 줄은 TF B 인형 확인 전까지 막아 둠(포위 S만, 서버 v77과 같음).
 - 메인 점검: inari·varanger·hallands 두 자리 RUSHT 6승(us), 보유 Ti 73,253·248 확인, 예외 0.
 - 예측(K5): inari·varanger 대 TF 0.5(같은 판이면 동전), hallands B 대 TF·Clankers 0.15.
+
+## 2026-12-01 15:1x UTC — 서버 v78 첫 결과(우리 A 자리, TF·Clankers)
+- inari 대 TF 4판 모두 동전(1승 3패) — 의도대로 같은 판정값. varanger 대 TF 1승 2패, 진 두 판은 모은 Ti(64,440 대 64,470, TF 컨베이어 86·일꾼 1,001·분배기 23 대 우리 83·992·22) → TF가 또 순서를 바꿈 → 다시 따라가기(돌고 있음).
+- dovre A·hallands A 대 TF 4–0씩. sognefjord A 대 TF 0–5(r166–170 코어; v58부터 계속 짐 — 새 손해 아님), samso A 대 TF 0–5, fano A 대 TF 0–4. Clankers 상대는 막힌 지도만 이김.
