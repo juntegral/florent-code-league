@@ -81,7 +81,7 @@ CFG_LAYOUT = (
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
-    ("land", ("mines", "watch", "n", "keep", "first")),
+    ("land", ("mines", "watch", "n", "keep", "first", "intercept")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
@@ -266,6 +266,8 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
     ("land.mines", "trig"): (229, 160, 77),
+    ("land.intercept", "spike"): (234, 40, 77),
+    ("land.intercept", "go"): (234, 80, 77),
     ("antilau.sentinel", "seen"): (233, 40, 77),
     ("antilau.sentinel", "build"): (233, 80, 77),
     ("antilau.sentinel", "rest"): (233, 120, 77),
@@ -1855,6 +1857,17 @@ _p("land.keep", 10, UNDECIDED)
 #   docs/build-v71-midmaps-2026-11-30.md; TF seals both 3-wide corridors by r51-75 with spike + barriers + mines and is
 #   never reached). Meant only for MAPCFG. 상태: switch.
 _p("land.first", False, SWITCH)
+# land.intercept — v91 (False = off, the base): (r2, keep, cap, walk). A home builder that sees an enemy builder
+#   lingering within r2 of my core (it stood within Chebyshev 1 of a tile seen there last turn), with no spike of mine
+#   beside it, builds a spike on a free tile beside it while the stock keeps `keep` after the spike; else the nearest of
+#   my builders within `walk` (Chebyshev) walks there. At most `cap` spikes per builder, one per 4 rounds (icpt.py).
+#   왜: server losses v55-v69 vs the top teams: the enemy builders that built turrets on my half were hit by nothing of
+#   mine before their first build in 86-100 % of games on most maps and stood still 5-80 rounds while building / mending
+#   (TF andoya B: one builder held (18,10) r23-79, 9 sentinels, core lost r151 with ammo 0); a spike needs no ammo, hits
+#   every enemy beside it 12 per 4 rounds (R-SPK-01) from the next round (R-SPK-05): 4 strikes > 40 HP.
+#   출처: experiments/2026-12-01-v91-claim/intr91.py, docs/build-v91-claim-intercept-2026-12-01.md. 가설(출처: 사용자
+#   2026-12-01). 상태: switch (False; per-map overrides only).
+_p("land.intercept", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.

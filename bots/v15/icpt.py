@@ -1,0 +1,135 @@
+"""land.intercept (v91, docs/build-v91-claim-intercept-2026-12-01.md): a spike beside an enemy builder that lingers on my
+side near my core.
+
+Why: in the decoded server losses vs the top teams (v55-v69, experiments/2026-12-01-v91-claim/intr91.py) the enemy
+builders that built a turret on my half were hit by nothing of mine before their first build in 86-100 % of the games
+on most maps, and they stand still for 5-80 rounds while they build and mend (TF andoya B: one thrown builder held (18,10)
+r23-r79 and built 9 sentinels + 3 spikes, core lost r151 with 0 ammo; samso A: (3,1) r83-r129; senja A: (22,8) r58-96).
+A spike needs no ammo (doc: spikes use no ammo), hits every enemy on its 8 neighbours for 12 every 4 rounds (R-SPK-01) and
+strikes the round after it is built (R-SPK-05): 4 strikes = 48 > 40 = a builder's HP. It costs 20 Ti; the intruder's
+builds cost its team 60-170 Ti a game (intr91.py) plus the launcher chain or the walk.
+
+What: a home builder (not the raider, not in the squad, not on an economy map) that sees an enemy builder within r2 of my
+core which stood within Chebyshev 1 of a tile it saw there in its last turn (lingering, as lau.snatch), with no spike of
+mine within Chebyshev 1 of it, and the stock keeping `keep` after a spike: builds a spike on a free tile Chebyshev 1 of
+it that it can build on now; else, when it is the nearest of my builders it sees and within `walk` steps (Chebyshev), it
+walks to an orthogonal neighbour of such a tile. At most `cap` spikes per builder, one per 4 rounds. A spike that cannot
+be placed within TRY rounds of going for it is given up. Marks: DL land.intercept spike / go.
+Setting: land.intercept = (r2, keep, cap, walk) or False."""
+from fcode import EntityType, Position
+
+from mapmem import K_TUR
+from run_dlog import dl
+
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+TRY = 12
+
+
+def _cheb(a, b):
+    return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+
+
+def step(b, ct, r):
+    """True when the turn is used (a spike built or a step toward its tile)."""
+    cfg = b.ic_cfg
+    c = b.core_xy()
+    if c is None:
+        return False
+    r2, keep, cap, walk = cfg[0], cfg[1], cfg[2], cfg[3]
+    me = ct.get_team()
+    seen = set()
+    mine_b = []
+    try:
+        for u in ct.get_nearby_units():
+            if ct.get_entity_type(u) != EntityType.BUILDER_BOT:
+                continue
+            q = ct.get_position(u)
+            if ct.get_team(u) == me:
+                mine_b.append((q.x, q.y))
+            elif (q.x - c[0]) ** 2 + (q.y - c[1]) ** 2 <= r2:
+                seen.add((q.x, q.y))
+    except Exception:
+        return False
+    prev = b.ic_prev if b.ic_prev_r == r - 1 else set()
+    b.ic_prev = seen
+    b.ic_prev_r = r
+    if b.ic_k >= cap or r - b.ic_r < 4:
+        return False
+    foes = [q for q in seen if any(_cheb(q, o) <= 1 for o in prev)]
+    if not foes:
+        return False
+    try:
+        sp = []
+        for bid in ct.get_nearby_buildings():
+            if ct.get_team(bid) == me and ct.get_entity_type(bid) == EntityType.SPIKE:
+                q = ct.get_position(bid)
+                sp.append((q.x, q.y))
+        foes = [q for q in foes if not any(_cheb(q, s) <= 1 for s in sp)]
+        if not foes:
+            return False
+        if ct.get_global_resources() - ct.get_spike_cost() < keep:
+            return False
+    except Exception:
+        return False
+    mem = b.mem
+    W, H = b.W, b.H
+    cands = []
+    for q in foes:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                x, y = q[0] + dx, q[1] + dy
+                if (dx or dy) and 0 <= x < W and 0 <= y < H:
+                    v = y * W + x
+                    if mem.env[v] in (2, 3, 4, 5) or mem.bkind[v] != 0 or (x, y) in seen or (x, y) in mine_b:
+                        continue
+                    # not inside my 2x2 core block
+                    if c[0] <= x <= c[0] + 1 and c[1] <= y <= c[1] + 1:
+                        continue
+                    n = sum(1 for f in foes if _cheb(f, (x, y)) <= 1)
+                    cands.append((-n, x, y, q))
+    if not cands:
+        return False
+    cands.sort()
+    pos = ct.get_position()
+    here = (pos.x, pos.y)
+    if ct.can_act():
+        for (_n, x, y, q) in cands:
+            if _cheb(here, (x, y)) <= 1:
+                P = Position(x, y)
+                try:
+                    ok = ct.can_build_spike(P)
+                except Exception:
+                    ok = False
+                if ok:
+                    ct.build_spike(P)
+                    mem.set_building(y * W + x, -1, K_TUR, 1, 0)
+                    b.did = True
+                    b.ic_k += 1
+                    b.ic_r = r
+                    b.ic_go = None
+                    b.stats["icpt_spike"] = b.stats.get("icpt_spike", 0) + 1
+                    dl(b.cfg, ct, "land.intercept", "spike", "at=%d,%d foe=%d,%d ti=%d" % (
+                        x, y, q[0], q[1], ct.get_global_resources()), (x, y), b)
+                    return True
+    # walk: only the nearest of my builders I see, within `walk` (Chebyshev) of the foe
+    tgt = min(foes, key=lambda q: _cheb(here, q))
+    d = _cheb(here, tgt)
+    if d > walk or any(_cheb(o, tgt) < d for o in mine_b if o != here):
+        return False
+    if b.ic_go is not None and b.ic_go[0] == tgt and r - b.ic_go[1] > TRY:
+        return False
+    if b.ic_go is None or b.ic_go[0] != tgt:
+        b.ic_go = (tgt, r)
+        dl(b.cfg, ct, "land.intercept", "go", "foe=%d,%d" % tgt, tgt, b)
+    stands = set()
+    for (_n, x, y, q) in cands:
+        if q != tgt:
+            continue
+        for dx, dy in N4:
+            sx, sy = x + dx, y + dy
+            if 0 <= sx < W and 0 <= sy < H and mem.env[sy * W + sx] not in (2, 5) and (sx, sy) not in seen:
+                stands.add(sy * W + sx)
+    if not stands:
+        return False
+    res = b.go(ct, stands, ("icpt", tgt[1] * W + tgt[0]))
+    return res in ("moved", "wait")
