@@ -66,6 +66,29 @@ python3 -I $E/run103.py $S/r3 $E/jobs_hb5.txt $S/r3/res_hb.jsonl --par 3 [--max 
 4. sognefjord: 남은 씨앗(`jobs_sog2.txt`의 씨앗 3–9)과 tf_sognefjord_B. `run103.py $S $E/jobs_sog2.txt $S/res_sog.jsonl --par 3`(이어 돌림).
 5. 과제 2(가시 치우기)는 sognefjord에서 v99F가 맡음. 다른 지도 radius는 v99에서 hallands B 전역 8이 RUSHT·거울을 졌으므로(W→L 2) 지도별로만 — 미시험.
 
+## 4. 이어 하기(2026-12-01 15:xx UTC, 짓기 에이전트) — 받아들인 칸
+
+기준 = 지금 `bots/v15`(서버 v78: v75 + inari·varanger TF B 순서 + hallands B 조건부 직교 고리 `land.ring`). 스크래치 폴더 이름은 그대로 `v75`(mkup의 `v75` 입구 + MAPCFG = v78). 거울 상대도 이것. 결과 `res_hb5.jsonl`(`jobs_hb5.txt`). 습격자가 이기는 판은 바탕 짝을 돌리지 않았다(이기면 새 패가 될 수 없음); 바탕은 인형·SPIKER·SENTRY에서만 돌림.
+
+### 4.1 hallands B HB5 — 받아들임(MAPCFG에 넣음)
+
+| 칸 (씨앗) | 바탕 v78 | HB5 |
+|---|---|---|
+| 충실 인형 clk69_hallands_B (1–12) | 0/1 (Ti 370 / 4,080) | **12/12** (r683–688 코어, 판이 씨앗마다 거의 같음 — 독립 표본 아님) |
+| RUSHT B (1–12) | (v101: 12/12) | 12/12 |
+| CUTT B (1–12) | (v101: 12/12) | 12/12 |
+| 거울 B (1–12) | (v101: 12/12) | 12/12 |
+| SPIKER B (1–3, 7–12) | 1/3 | **9/9** (L→W 2) |
+| SENTRY B (1–3, 7–12) | 3/3 | 9/9 |
+| 인형 clm71b·tf67 (1) | 0/1·0/1 | **W·W** |
+| 인형 pan69·tf70·tf_hallands_B (1) | W·W·W | W·W·W |
+| 인형 clk62_hallands_B (1) | L | L (그대로) |
+| 자리 A RUSHT·거울, fano A RUSHT, andoya B CUTT (1) | – | 바탕과 판까지 같음(턴·Ti·지뢰 수 같음) |
+
+- 시험 상대(RUSHT·CUTT·거울) 새 패 0, 인형 새 패 0, 예외 0, 시간 초과 0(부하 평균 13–16, 다른 에이전트와 같은 기계). 켜짐: 모든 HB5 판에서 `DL throw.raid walk` r9, `throw.siege spike` 첫 r55–59.
+- 넣은 줄: `bots/v15/mapcfg.py` 끝 "v103 arm HB5". `upload_lint` 0, `params_lint` 위반 0. **올리지 않음**(메인이 mkup·안전 점검 뒤 올림).
+- K5: hallands B 대 Clankers 0-18 → p(서버 6판 안에 우리 승 ≥ 1) = 0.35(충실 인형 0→12, clm71b 인형도 뒤집힘; 단 인형 판은 씨앗마다 같은 판이라 사실상 1–2개 표본).
+
 ## K5 (지금까지)
 
 | 칸 | 지금(서버) | p(서버 6판 안에 우리 승 ≥ 1) | 근거 |
