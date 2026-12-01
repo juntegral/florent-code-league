@@ -38,7 +38,7 @@ DIRS = tuple(Direction)
 BFS_CAP = 2600
 
 ARCH = {
-    "spiker": {"sched": tuple(range(25, 305, 20)), "keep": 40, "hop_min": 24, "hop_keep": 60},
+    "spiker": {"sched": tuple(range(25, 305, 20)), "keep": 20, "hop_min": 24, "hop_keep": 60},
     "sentry": {"sched": (2, 45, 90, 140, 190, 260), "keep": 10, "hop_min": 6, "hop_keep": 10, "cap": 5},
 }
 
