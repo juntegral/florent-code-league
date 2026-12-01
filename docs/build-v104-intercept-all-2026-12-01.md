@@ -90,3 +90,7 @@ python3 -I experiments/2026-12-01-v104-intercept-all/summ104.py $S/res.jsonl H ;
 python3 -I experiments/2026-12-01-v104-intercept-all/mk104.py --write H sognefjord:A    # 받아들일 때만(씨앗 6 + 새 씨앗 7–12, 새 패 0)
 ```
 주의: 바탕이 v101(hallands B `land.ring`) 머지로 바뀌었다 — 새 스크래치에서 다시 만들면 hallands B 판은 새 바탕이다(이전 hallands 결과와 섞지 말 것). 받기 후보 1순위: sognefjord A H(거울 L→W, 새 패 0 — 씨앗 2–6·7–12 필요). hallands B는 H 금지, X만 후보.
+
+### v105 (2026-12-01 16:0x UTC, docs/build-v105-heimaey-orth-sogn-h-2026-12-01.md)
+
+sognefjord A H(SH, 씨앗 2–12): 거울 4/11 → 11/11, RUSHT·CUTT·clk62a 같은 판, SPIKER 11/11 = 11/11(Ti 판당 −3.7k), **SENTRY 5/11 → 3/11(W→L 3)** → MAPCFG에 넣지 않음. `h2` 없는 SI도 SENTRY 씨앗 6을 짐(요격 자체의 해). 서버 sognefjord A 12판 모두에 고치는 빌더가 시야에 들지만 TF 빌더는 r8부터 r² 50 안이라 `h2`의 몫은 순서뿐(`srvheal.txt`, `srvheal_all.txt`).

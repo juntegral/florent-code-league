@@ -24,6 +24,7 @@ import choke
 import antilau
 import icpt
 import ring
+import deny
 import rmine
 import landmine
 from dec_strike import Squad
@@ -214,6 +215,9 @@ class Builder:
         self.ic_k = 0
         self.ic_go = None
         self.rg_cfg = cfg["land"]["ring"]  # land.ring (v94): (r_end, (core, tiles[, opts]), ...) or False (ring.py)
+        self.dn_cfg = cfg["land"]["deny"]  # land.deny (v107): (r_end, (core, tiles[, opts]), ...) or False (deny.py)
+        self.dn_list = None       # land.deny: my seat's [(tile index, kind, give_up, gate)] (None until my core is known)
+        self.dn_first = {}        # land.deny: tile index -> my land.deny turns on it (deny.TRY)
         self.rg_list = None       # land.ring: my seat's [(tile index, kind)] (None until my core is known)
         self.rg_n = 0             # land.ring: the seat's ring builder number, the stock a build must leave
         self.rg_keep = 0
@@ -1891,6 +1895,9 @@ class Builder:
         elif self.al_cfg and not in_squad and not self.eco and self.rd is None and self._br("antilau") and \
                 antilau.step(self, ct, r):
             st = br = "antilau"  # antilau.tiles (v79): a sentinel on the enemy wall launcher's line, after core healing
+        elif self.dn_cfg and not in_squad and not self.eco and self.rd is None and self._br("deny") and \
+                deny.step(self, ct, r):
+            st, br = "land", "deny"  # land.deny (v107): a barrier / spike on the enemy's fixed expansion, after core healing
         elif self.ch_cfg and not in_squad and not self.eco and self.rd is None and self._br("choke") and \
                 choke.step(self, ct, r):
             st = br = "choke"    # choke.mines (v61): mines on the map's narrowest crossing, after core healing

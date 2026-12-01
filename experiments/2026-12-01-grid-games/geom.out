@@ -1,0 +1,12 @@
+spike tiles that hit a harvester: 8
+stand tiles (orth neighbour of such a spike tile, not H): 20 | max taxicab 3 | max chebyshev 2
+stand tiles that are also spike tiles: 8
+spike at (1, 0) -> heal stands (orth of H) outside its reach: [(-1, 0)]
+spike at (1, 1) -> heal stands (orth of H) outside its reach: [(-1, 0), (0, -1)]
+conveyor 20 HP: one spike kills at build+5, two spikes at build+1
+harvester 30 HP: one spike kills at build+9, two spikes at build+5
+builder 40 HP: one spike kills at build+13, two spikes at build+5
+spike 40 HP: one spike kills at build+13, two spikes at build+5
+harvester + one healer (4/round) vs one spike: None
+harvester + one healer vs two spikes: 5
+parity: d_u(t)-d_e(t) = colour difference (mod 2) on a random walled 12x12, 22040 checks, 0 violations

@@ -1,0 +1,53 @@
+base v rusht varanger A s1: W titanium_collected r1000 Ti 64440/24630 
+var v rusht varanger A s1: W titanium_collected r1000 Ti 64470/24630 
+base v cutt varanger A s1: W titanium_collected r1000 Ti 64440/30020 
+var v cutt varanger A s1: W titanium_collected r1000 Ti 64470/32570 
+base v mirror varanger A s1: L coinflip r1000 Ti 64440/64440 
+var v mirror varanger A s1: W titanium_collected r1000 Ti 64470/64440 
+base v rusht varanger A s2: W titanium_collected r1000 Ti 64440/24630 
+var v rusht varanger A s2: W titanium_collected r1000 Ti 64470/24630 
+base v cutt varanger A s2: W titanium_collected r1000 Ti 64440/32610 
+var v cutt varanger A s2: W titanium_collected r1000 Ti 64470/32520 
+base v mirror varanger A s2: W coinflip r1000 Ti 64440/64440 
+var v mirror varanger A s2: W titanium_collected r1000 Ti 64470/64440 
+base v rusht varanger A s3: W titanium_collected r1000 Ti 64440/24630 
+var v rusht varanger A s3: W titanium_collected r1000 Ti 64470/24630 
+base v cutt varanger A s3: W titanium_collected r1000 Ti 64440/32570 
+var v cutt varanger A s3: W titanium_collected r1000 Ti 64470/30000 
+base v mirror varanger A s3: W coinflip r1000 Ti 64440/64440 
+var v mirror varanger A s3: W titanium_collected r1000 Ti 64470/64440 
+base v rusht varanger B s1: W titanium_collected r1000 Ti 64440/29410 
+var v rusht varanger B s1: W titanium_collected r1000 Ti 64470/29410 
+base v cutt varanger B s1: W titanium_collected r1000 Ti 64440/28710 
+var v cutt varanger B s1: W titanium_collected r1000 Ti 64470/28690 
+base v mirror varanger B s1: W coinflip r1000 Ti 64440/64440 
+var v mirror varanger B s1: W titanium_collected r1000 Ti 64470/64440 
+base v rusht varanger B s2: W titanium_collected r1000 Ti 64440/29400 
+var v rusht varanger B s2: W titanium_collected r1000 Ti 64470/29400 
+base v cutt varanger B s2: W titanium_collected r1000 Ti 64440/28730 
+var v cutt varanger B s2: W titanium_collected r1000 Ti 64470/28700 
+base v mirror varanger B s2: L coinflip r1000 Ti 64440/64440 
+var v mirror varanger B s2: W titanium_collected r1000 Ti 64470/64440 
+base v rusht varanger B s3: W titanium_collected r1000 Ti 64440/29410 
+var v rusht varanger B s3: W titanium_collected r1000 Ti 64470/29410 
+base v cutt varanger B s3: W titanium_collected r1000 Ti 64440/28680 
+var v cutt varanger B s3: W titanium_collected r1000 Ti 64470/28660 
+base v mirror varanger B s3: L coinflip r1000 Ti 64440/64440 
+var v mirror varanger B s3: W titanium_collected r1000 Ti 64470/64440 
+
+== matrix (us W / games, mean Ti us / opp, core: games ended by a core kill, + us killed / - us lost) ==
+us\opp    rusht                         cutt                          mirror                        
+base      6/6 64440/27018 +0-0          6/6 64440/30220 +0-0          3/6 64440/64440 +0-0          
+var       6/6 64470/27018 +0-0          6/6 64470/30190 +0-0          6/6 64470/64440 +0-0          
+
+== paired flips base -> var (same opponent, cell, seed) ==
+rusht      pairs=6 L->W 0  W->L 0
+cutt       pairs=6 L->W 0  W->L 0
+mirror     pairs=6 L->W 3  W->L 0
+
+== worst case over opponents (min win rate; ties by mean Ti margin) ==
+base       worst = mirror 0.50 (3/6), Ti margin +0
+var        worst = mirror 1.00 (6/6), Ti margin +30
+variant worst - base worst = +0.50 (variant not worse)
+
+errors: {'tb': 0, 'archerr': 0, 'tle_us': 0, 'tle_op': 0} games: 36
