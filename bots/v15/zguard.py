@@ -451,8 +451,8 @@ def place(b, ct, r):
     if not near and _safe(b):
         # v117 safe: a spare builder walks / holds for the guard only while its intruder is within Manhattan 2 of a
         # threatened tile (its build can come in the next round or two, and my answer - the mine on its next step - needs
-        # me within Manhattan 2 of it). Farther off the builder goes back to the economy (tjorn A v CUTT seed 1: go 12 /
-        # hold 8 marks, no build, W -> L; tjorn B v the clk78b puppet: go 6 / hold 8, W -> L).
+        # me within Manhattan 2 of it). Farther off the builder goes back to the economy (tjorn A v CUTT seed 1 without
+        # this rule: go 12 / hold 8 marks, no build, W r1000 -> L r497; with it W r523).
         return False
     try:
         if world_econ.b_threat_cls(b, ct, r) >= 2:
