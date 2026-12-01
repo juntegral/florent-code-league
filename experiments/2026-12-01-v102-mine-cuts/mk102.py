@@ -33,6 +33,8 @@ ARMS = {
     # FB2: FB1 and (11,4) out too (with (12,5) it held 2 of the 3 open tiles beside the centre Ti (11,5), v96 7)
     "FB2": {"fano": {LM: (400, ((11, 11), ((8, 8), (14, 8), (8, 12), (11, 14), (14, 14)),
                                {"cap": 2, "capx": ((8, 8),)}), FANO_A)}},
+    # FB3 (drop only, no cap): the three tiles FB2 dropped, (13,10) (12,5) (11,4); the rest of the seat-B list as it is
+    "FB3": {"fano": {LM: (400, ((11, 11), ((8, 8), (14, 8), (8, 12), (11, 14), (14, 14))), FANO_A)}},
     # hallands seat A: 1,274 mines on the 5 tiles, 4 kills (0.3 %); (4,12) 428 / 0, (6,13) 70 / 0 dropped, the rest capped
     "HA1": {"hallands": {LM: (1000, drop(HAL_A, {(4, 12), (6, 13)}, cap=2), HAL_B)}},
     # HA2: no seat-A list at all

@@ -217,30 +217,43 @@ class Raider:
         return True
 
     def step_to(self, ct, goals):
+        """siege-tle fix (docs/build-siege-tle-2026-12-01.md): the BFS of one turn is shared by every step_to of that turn
+        (same start, same board: a turn ends at its first move / build) and resumed, not restarted. The answer is the
+        one a fresh BFS gives (same expansion order, the first goal dequeued within BFS_CAP); the cost is one flood a
+        turn at most. Before, siege_turn's barrier loop flooded the map once per unreachable target (~940 nodes, ~2 ms
+        each): hallands B, the walled-in siege raider, 4 floods a turn r623 -> 377 TLE turns (clk78 puppet)."""
         pos = ct.get_position()
         start = (pos.x, pos.y)
         if start in goals:
             return "there"
         if ct.get_move_cooldown() > 0:
             return "wait"
-        prev = {start: None}
-        q = [start]
-        i = 0
+        r = ct.get_current_round()
+        B = self.__dict__.get("_bfs")
+        if B is None or B[0] != r or B[1] != start:
+            B = self._bfs = [r, start, [start], {start: None}, 0]
+        q, prev = B[2], B[3]
         found = None
-        while i < len(q) and i < BFS_CAP:
+        for j in range(B[4]):           # goals this turn's BFS has already dequeued: the first one in order
+            if q[j] in goals:
+                found = q[j]
+                break
+        i = B[4]
+        while found is None and i < len(q) and i < BFS_CAP:
             c = q[i]
             i += 1
-            if c in goals:
-                found = c
-                break
             for a, b in N4:
                 n = (c[0] + a, c[1] + b)
                 if n in prev or not self.passable(ct, n[0], n[1], start):
                     continue
                 prev[n] = c
                 q.append(n)
+            if c in goals:
+                found = c
+        B[4] = i
         if found is None:
             return "nopath"
+        self._bfs = None
         n = found
         while prev[n] != start:
             n = prev[n]
