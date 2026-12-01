@@ -17,6 +17,8 @@ A_TF = ((9, 4), (8, 4), (9, 3), (10, 4))          # v64 choke.mines seat A (TF's
 A_CLK = ((5, 6), (6, 6))
 B_CLK = ((10, 7), (9, 7))
 ICPT = (50, 10, 3, 6)
+A_RING = ((5, 5, "s"), (2, 5, "s"), (5, 2, "s"), (2, 2, "s"))      # spikes on the core's four diagonal corners (WER)
+B_RING = ((10, 10, "s"), (13, 10, "s"), (10, 13, "s"), (13, 13, "s"))
 ARMS = {
     # mines on Clankers' first walker's path, both seats; builder 0 (seat B: choke first, then the v70 land list)
     "M": {"fano": {"choke.mines": (200, ((3, 3), A_CLK + A_TF), ((11, 11), B_CLK)), "choke.n": 0}},
@@ -27,6 +29,13 @@ ARMS = {
                     "land.intercept": ICPT}},
     "I": {"fano": {"land.intercept": ICPT}},
     # M with the listed order (choke.order, v93): the path tiles first, then the TF tiles
+    # seat B only (seat A keeps the v64 list): the two path tiles
+    "MB": {"fano": {"choke.mines": (200, ((3, 3), A_TF), ((11, 11), B_CLK)), "choke.n": 0}},
+    # seat B only: we-eat-rocks corner ring (docs/pantheon-center-2026-12-01.md R1) then the path tiles, listed order
+    "MBR": {"fano": {"choke.mines": (200, ((3, 3), A_TF), ((11, 11), B_RING + B_CLK)), "choke.n": 0, "choke.order": True}},
+    # seat A: corner ring + Clankers path mines, then the v64 TF tiles, listed order (seat B as MBR)
+    "MOR": {"fano": {"choke.mines": (200, ((3, 3), A_RING + A_CLK + A_TF), ((11, 11), B_RING + B_CLK)), "choke.n": 0,
+                     "choke.order": True}},
     "MO": {"fano": {"choke.mines": (200, ((3, 3), A_CLK + A_TF), ((11, 11), B_CLK)), "choke.n": 0, "choke.order": True}},
 }
 
