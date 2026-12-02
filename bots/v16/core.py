@@ -6,11 +6,12 @@ from fcode import Position
 
 import log
 from comms import Board
-from const import (DEFEND, EXPAND, K_BAR, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
+from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
                    TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
+HEAL_SPAWN = False      # spawn healers when the core is under fire: off (dev e29: 11/96 against 19/96 without)
 
 
 class Core:
@@ -92,7 +93,7 @@ class Core:
         if phase == OPEN and (r >= 30 or threat):
             phase = EXPAND
         ammo = ct.get_global_ammo()
-        if phase == EXPAND and r >= 30 and ammo >= 30 and not self.island:
+        if phase == EXPAND and r >= 50 and ammo >= 120 and not self.island:
             phase = SIEGE        # our own sentinels on the enemy core's lines once ammo is in hand
         if phase == EXPAND and r >= 940:
             phase = RACE
@@ -113,13 +114,20 @@ class Core:
             self.last_hit = r
         elif hp < 500 and r - self.last_hit < 12:
             heal = 2
+        # enemy sentinels / gunners on a line into the core (R-TUR-02): two healers each before the hits pile up
+        nsent = 0
+        for i, (k, rr) in m.eturret.items():
+            if rr == r and k in (K_SENT, K_GUN) and self.hits_core(i, k):
+                nsent += 1
+        if nsent:
+            heal = max(heal, min(7, 2 * nsent + 1))
         if heal != self.heal:
             log.dl(ct, "HEAL.need", heal, "hp=%d" % hp, "rate=%.1f" % rate)
             self.heal = heal
         # ---- pulse: titanium in stock turned into titanium collected (the first tiebreak, R-TIE-01) by building a
         # harvester again beside a receiver (its first stack goes out the round it is built, R-HAR-02; destroy is free
         # and takes its scale share off, R-DES-01). Pulsers = how many builders may do it now.
-        keep = 0 if self.island else (150 if r < 900 else 40)
+        keep = 0 if self.island else (260 if r < 900 else 40)
         hc = ct.get_harvester_cost()
         pulse = 0
         if r >= 120 and ti >= keep + hc + 60:
@@ -129,7 +137,7 @@ class Core:
         if pulse != self.pulse:
             log.dl(ct, "PULSE.need", pulse, "ti=%d" % ti, "cost=%d" % hc)
             self.pulse = pulse
-        b.put_stance(ct, phase, self.since, home, heal, pulse)
+        b.put_stance(ct, phase, self.since, home, heal, pulse, 1 if self.first_threat is not None else 0)
         if m.ecore is not None and b.ecore() is None:
             b.put_ecore(ct, m.ecore)
         # ---- spawn
@@ -141,6 +149,20 @@ class Core:
                 ct.convert_ammo(v)
         except Exception:
             pass
+
+    def hits_core(self, t, k):
+        m = self.mem
+        tx, ty = m.xy(t)
+        st, dg = (5, 4) if k == K_SENT else (3, 2)
+        for c in m.core_tiles(m.core):
+            cx, cy = m.xy(c)
+            dx, dy = cx - tx, cy - ty
+            if dx == 0 or dy == 0:
+                if max(abs(dx), abs(dy)) <= st:
+                    return True
+            elif abs(dx) == abs(dy) and abs(dx) <= dg:
+                return True
+        return False
 
     def alive(self, r):
         recent = sum(1 for s in self.spawn_rounds if r - s <= 2)
@@ -159,6 +181,8 @@ class Core:
             want = True                                   # opening / replacement
         elif threat and alive < b0 + 2 and ti >= cost + 30:
             want = True                                   # defenders
+        elif HEAL_SPAWN and self.heal >= 3 and alive < 10 and ti >= cost + 10:
+            want = True                                   # healers: born on the ring, heal from the next round
         elif r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and self.board.idle_claims(r) == 0 \
                 and not self.island:
             want = True                                   # unspent titanium: more hands
@@ -167,6 +191,8 @@ class Core:
         m = self.mem
         cx, cy = m.core
         tgt = m.enemy_core_guess() or (m.W // 2, m.H // 2)
+        if self.heal >= 3:
+            tgt = (m.core[0], m.core[1])     # any ring tile will do
         best, bd = None, 1 << 30
         for dx in range(-1, 3):
             for dy in range(-1, 3):

@@ -81,7 +81,9 @@ def _sentinel(ct):
         v = -1
         if bb is not None and ct.get_team(bb) != me:
             et = ct.get_entity_type(bb)
-            v = 10 if et == EntityType.CORE else 9 if et in (EntityType.SENTINEL, EntityType.GUNNER) \
+            # an enemy gunner / sentinel in our line shoots back: it goes first (dev b201: an enemy gunner killed our
+            # siege sentinel at r95-120 while it fired at the core)
+            v = 12 if et in (EntityType.SENTINEL, EntityType.GUNNER) else 10 if et == EntityType.CORE \
                 else 6 if et == EntityType.SPIKE else 4
         if b is not None and ct.get_team(b) != me:
             v = max(v, 8)

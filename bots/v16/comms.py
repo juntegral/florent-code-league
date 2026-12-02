@@ -33,11 +33,11 @@ class Board:
     # stance
     def stance(self):
         v = self.words[S_STANCE]
-        return v & 7, (v >> 3) & 1023, (v >> 13) & 1, (v >> 14) & 7, (v >> 17) & 7
+        return v & 7, (v >> 3) & 1023, (v >> 13) & 1, (v >> 14) & 7, (v >> 17) & 7, (v >> 20) & 1
 
-    def put_stance(self, ct, st, since, home, heal=0, pulse=0):
+    def put_stance(self, ct, st, since, home, heal=0, pulse=0, contact=0):
         self.put(ct, S_STANCE, (st & 7) | ((since & 1023) << 3) | ((home & 1) << 13) | ((min(heal, 7) & 7) << 14)
-                 | ((min(pulse, 7) & 7) << 17))
+                 | ((min(pulse, 7) & 7) << 17) | ((contact & 1) << 20))
 
     # spawn counter
     def spawn(self):
