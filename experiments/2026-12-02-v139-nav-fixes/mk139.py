@@ -11,6 +11,7 @@ ARMS = {
     "KT": {"nav.known_terrain": True},
     "BW": {"nav.bump_wait": 2},
     "BW1": {"nav.bump_wait": 1},
+    "KR": {"nav.known_terrain": "raid"},
 }
 
 

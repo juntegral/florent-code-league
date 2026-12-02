@@ -1407,6 +1407,9 @@ _p("nav.launcher", False, SWITCH)
 #   preset back out. Off the 15 maps (no name) nothing changes. Mark `DL nav.known_terrain load map=<name> walls=<n>`.
 #   왜: dovre B d85551c5 g6 (docs/review-dovre-b-d85551c5-2026-12-02.md 2): the raid.off raider picked the wall (14,8) as
 #   its target and walked into the dead end (11,1); the maps are fixed and fully known (maps/*.map26).
+#   "raid": only a raid.off raider, from its first raid turn (spikes.raid_off), and the throw.raid raider; every other
+#   builder keeps the base's memory (v139 4: with True the home builders' job choice moved too - dovre B ring.cover
+#   mines, SPIKER s1-2 W->L).
 #   출처: docs/build-v139-nav-fixes-2026-12-02.md. 상태: switch (off).
 _p("nav.known_terrain", False, SWITCH)
 # nav.bump_wait — v139: False or W (rounds). When a builder bot (either team) stands on the next tile of my walk, the base

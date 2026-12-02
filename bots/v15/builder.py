@@ -120,7 +120,7 @@ class Builder:
         self.logon = cfg["debug"]["log"]
         self.events = []
         # nav.known_terrain (v139, kterr.py): the map's static walls / pit preset in this builder's map memory
-        if cfg["nav"].get("known_terrain"):
+        if cfg["nav"].get("known_terrain") is True:
             got = kterr.preload(self.mem, ct)
             if got is not None:
                 dl(cfg, ct, "nav.known_terrain", "load", "map=%s walls=%d" % got, unit=self)
