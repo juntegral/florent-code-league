@@ -120,7 +120,7 @@
 
 ## 5. 시험
 
-`run137.py`(v128의 `run128.py` 인형 짓기 — "patient" 인형 포함 — + 판마다 decode 한 번: 승패, 양쪽 모은 Ti, 우리 일꾼 최대, 코어가 깎인 라운드, `siege-spawn` 표시(리플레이 전체 stdout을 `decode.overlays`로 읽음), 점 수, 예외, 시간 초과). 모든 판 `--tle 10`, 동시에 두 판. **바탕 = origin 머리 ec75635**(`mkup.py` hash `d6e40b5a411a5ee8` = v128 최종 폴더 = 서버 v101), N137 = 이 짓기의 코드에 스위치 꺼짐, 팔 S3 = 이 짓기의 코드 + 위 MAPCFG 줄(`mk137.py`). 최종 폴더(이 커밋의 `bots/v15`, hash `d651c64e7fd5e555`)는 S3과 mapcfg 주석만 다르다. `upload_lint` 0, `params_lint` 위반 0.
+`run137.py`(v128의 `run128.py` 인형 짓기 — "patient" 인형 포함 — + 판마다 decode 한 번: 승패, 양쪽 모은 Ti, 우리 일꾼 최대, 코어가 깎인 라운드, `siege-spawn` 표시(리플레이 전체 stdout을 `decode.overlays`로 읽음), 점 수, 예외, 시간 초과). 모든 판 `--tle 10`, 동시에 두 판. **바탕 = origin 머리 ec75635**(`mkup.py` hash `d6e40b5a411a5ee8` = v128 최종 폴더 = 서버 v101), N137 = 이 짓기의 코드에 스위치 꺼짐, 팔 S3 = 이 짓기의 코드 + 위 MAPCFG 줄(`mk137.py`). 최종 폴더(합치기 전 `bots/v15`, hash `d651c64e7fd5e555`)는 S3과 mapcfg 주석만 다르다. origin을 다시 합친 폴더(hash `424095488846bd1e`; 들어온 것은 throwraid.py·params.py 한 줄)는 `upload_lint` 0, `params_lint` 위반 0이고, 거울 dovre B·CUTT dovre B 씨앗 1에서 S3과 승자·라운드·두 Ti까지 같다(`res_merged137.jsonl`).
 
 먼저 팔을 모두 돌리고, 바탕은 스위치가 켜진 판 전부와 안 켜진 판 표본에서 돌렸다(안 켜진 판은 코드상 바탕과 같은 판이어야 하므로 표본으로 확인). 표 전체 `sum137.md`, 결과 줄 `res_arm137.jsonl`·`res_base137.jsonl`·`res_fresh137.jsonl`.
 
