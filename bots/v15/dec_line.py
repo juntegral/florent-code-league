@@ -47,6 +47,7 @@ from run_dlog import p4 as p4log
 import comms
 import dec_strike
 import spikes
+import reconnect
 import world_econ
 import world_home
 import world_threat
@@ -1753,7 +1754,8 @@ def duel(b, ct, r):
                 if p.relink and gi in b.relink_heard:
                     continue            # K2 (12.10 7): a lost line tile the core named for re-laying is no duel spot
                 if gi not in ld.get("bad", ()) and (spikes.spot_ok(b, gi, en) or
-                                                     (p.cover and _own_mine_spot(b, gi, en))):
+                                                     (p.cover and _own_mine_spot(b, gi, en))) and \
+                        not reconnect.seals(b, ct, gi):   # reconnect.seal (v135): no duel spike that shuts my walk
                     sd = spikes.stands(b, gi, sp)
                     if sd:
                         d = min(abs(v % W - pos.x) + abs(v // W - pos.y) for v in sd)

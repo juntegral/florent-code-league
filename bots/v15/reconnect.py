@@ -1,0 +1,144 @@
+"""reconnect (v135, docs/build-v135-relink-2026-12-02.md): an abandoned harvester's line is re-laid before the home-guard
+branches, and my home spikes never shut a builder's walk.
+
+reconnect.on = (D, left, free) — Builder.turn branch "reconnect", after defend / emergency (core heal), before rmine /
+  icpt / sidespike / zguard / land / ring / antilau / deny / choke / snatch / unspike / ld / raid. My task of this round
+  (dec_claim.pick_task: the ore the core gave me on the board) is done here when
+    - a titanium harvester of mine stands on its ore (my map) and that harvester was not built by this task (it stood
+      before: a cut line the core reopened, or a harvester whose chain was never finished),
+    - it does not deliver (Builder.delivered_on over my connected set),
+    - the ore is within Chebyshev D of my core block, and at least `left` rounds remain.
+  free = 1: the task's builds keep no R* (world_econ.b_reserve) while promoted.
+  Marks (debug.mark): DL line.reconnect take (first promoted turn on an ore), done (the ore delivers again; chosen
+  "after=<rounds since take>").
+  Why (server games v90+ against the top five, experiments/2026-12-02-v135-relink): in our losses a cut titanium ore is
+  back after a median 237 rounds and 36% come back by r500 (the opponents in the same games: 58 rounds, 96%); the local
+  diagnosis games show the reopened task assigned but its builder's turns taken by unspike / defend for 100+ rounds and
+  its conveyors held for R* (bank_hold).
+
+reconnect.seal = R (0 = off) — a spike spot of unspike, the duel (dec_line) or side.spike within Chebyshev R of my core
+  block is refused when the spike there would cut the walk between its orthogonal neighbours (a bounded search around
+  the tile finds no way round). Mark: DL line.reconnect seal (once per tile).
+  Why: in 24 of 134 server losses (dovre B 9 of 14) my own buildings, mostly spikes, shut every builder of mine out of
+  my core's area for a while (seal.py); in the dovre B diagnosis game four spikes of unspike sealed the core from r300 to
+  the end and three harvesters stayed cut for 860 rounds (replan_nopath)."""
+from mapmem import K_CONV, K_HARV, K_MINE, K_SPLIT
+from run_dlog import dl
+
+SEAL_BOX = 5      # the bounded search around a spike spot: Chebyshev box radius
+
+
+def on(b):
+    return b.cfg["reconnect"]["on"]
+
+
+def _cheb_core(b, i):
+    c = b.core_xy()
+    if c is None:
+        return 99
+    W = b.W
+    x, y = i % W, i // W
+    return max(max(c[0] - x, 0, x - (c[0] + 1)), max(c[1] - y, 0, y - (c[1] + 1)))
+
+
+def want(b, ct, r, t):
+    """True when task t is a reconnect (see the module doc)."""
+    cf = on(b)
+    if not cf or t is None:
+        return False
+    D, left = cf[0], cf[1]
+    if 1000 - r < left:
+        return False
+    mem = b.mem
+    O = t["O"]
+    if mem.bkind[O] != K_HARV or mem.bteam[O] != 1 or mem.env[O] != 3:
+        return False
+    if O in t.get("placed", ()):
+        return False
+    if _cheb_core(b, O) > D:
+        return False
+    return not b.delivered_on(O, b.connected_peek(r))
+
+
+def step(b, ct, r):
+    """The branch: True when my task of this round is a reconnect and this turn went to it."""
+    b.rc_now = None
+    last = getattr(b, "rc_last", None)
+    if last is not None:
+        O0, r0 = last
+        if b.delivered_on(O0, b.connected_peek(r)):
+            dl(b.cfg, ct, "line.reconnect", "done", "after=%d" % (r - r0), (O0 % b.W, O0 // b.W), b)
+            b.stats["rc_done"] = b.stats.get("rc_done", 0) + 1
+            b.rc_last = None
+        elif r - r0 > 300:
+            b.rc_last = None
+    import dec_claim
+    t = dec_claim.pick_task(b)
+    if not want(b, ct, r, t):
+        return False
+    O = t["O"]
+    if t.get("rc") is None:
+        t["rc"] = r
+        b.rc_last = (O, r)
+        dl(b.cfg, ct, "line.reconnect", "take", "d=%d" % _cheb_core(b, O), (O % b.W, O // b.W), b)
+        b.stats["rc_take"] = b.stats.get("rc_take", 0) + 1
+    b.rc_now = O
+    b.branch_now = "task"
+    b.do_task(ct, t, r)
+    b.rc_now = None
+    b.stats["rc_turns"] = b.stats.get("rc_turns", 0) + 1
+    return True
+
+
+def free(b, O):
+    """do_task: the build of a promoted reconnect keeps no R* (reconnect.on free = 1)."""
+    cf = on(b)
+    return bool(cf) and len(cf) > 2 and bool(cf[2]) and getattr(b, "rc_now", None) == O
+
+
+def _pass(mem, v):
+    e = mem.env[v]
+    if e == 2 or e == 5:
+        return False
+    k = mem.bkind[v]
+    return k == 0 or k == K_CONV or k == K_SPLIT or (k == K_MINE and mem.bteam[v] == 1)
+
+
+def seals(b, ct, g):
+    """reconnect.seal: True when tile g is within R of my core block and a building on g cuts the walk between its
+    passable orthogonal neighbours (no way round inside the box of Chebyshev SEAL_BOX around g; unknown tiles pass)."""
+    R = b.cfg["reconnect"]["seal"]
+    if not R or _cheb_core(b, g) > R:
+        return False
+    mem = b.mem
+    W, H = b.W, b.H
+    gx, gy = g % W, g // W
+    nb = [v for v, d in mem.nbrs(g) if _pass(mem, v)]
+    if len(nb) < 2:
+        return False
+    seen = {nb[0]}
+    todo = [nb[0]]
+    want_ = set(nb[1:])
+    while todo and want_:
+        u = todo.pop()
+        for v, d in mem.nbrs(u):
+            if v == g or v in seen:
+                continue
+            vx, vy = v % W, v // W
+            if abs(vx - gx) > SEAL_BOX or abs(vy - gy) > SEAL_BOX:
+                continue
+            if not _pass(mem, v):
+                continue
+            seen.add(v)
+            want_.discard(v)
+            todo.append(v)
+    if want_:
+        s = getattr(b, "rc_sealdl", None)
+        if s is None:
+            s = b.rc_sealdl = set()
+        if g not in s:
+            s.add(g)
+            dl(b.cfg, ct, "line.reconnect", "seal", "n=%d" % len(nb), (gx, gy), b)
+        b.stats["rc_seal"] = b.stats.get("rc_seal", 0) + 1
+        return True
+    return False

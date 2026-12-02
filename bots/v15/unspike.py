@@ -22,6 +22,7 @@ State on the builder: b.us (None or {"E", "G", "since", "gr", "src", "badg"}), b
 from fcode import EntityType, Position
 import world_econ
 import spikes
+import reconnect
 from run_dlog import dl, p4
 from params import HEAL_HP  # noqa: E402
 
@@ -193,6 +194,8 @@ def _spot(b, ct, E, sp, badg, heal=()):
                     continue
                 if _n_e(W, g, sp) > _cfg(b)["max_ne"]:
                     continue
+                if reconnect.seals(b, ct, g):
+                    continue            # reconnect.seal (v135): my spike here would shut a builder's walk near my core
             sd = spikes.stands(b, g, sp)
             if not sd:
                 continue

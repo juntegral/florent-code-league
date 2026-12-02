@@ -40,6 +40,7 @@ Setting: side.spike = (r2, keep, wait, clock[, my core tile: that seat only]) or
 from fcode import EntityType, Position
 
 import spikes
+import reconnect
 import zguard
 from mapmem import K_CONV, K_MINE, K_SPLIT, K_TUR
 from params import HEAL_HP
@@ -124,6 +125,8 @@ def _tile(b, B, S, sp, bad, here):
             mine = mem.myturrets.get(g) == EntityType.SPIKE
             if not mine and (not spikes.spot_ok(b, g, en) or mem.env[g] in (3, 4)):
                 continue
+            if not mine and reconnect.seals(b, getattr(b, "ct", None), g):
+                continue            # reconnect.seal (v135): my spike here would shut a builder's walk near my core
             if not mine and (g in keep_t or zguard._outlet_cut(b, x, y)):
                 b.stats["ss_lineskip"] = b.stats.get("ss_lineskip", 0) + 1
                 continue

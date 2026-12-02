@@ -89,6 +89,7 @@ CFG_LAYOUT = (
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
     ("side", ("spike",)),
+    ("reconnect", ("on", "seal")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -330,6 +331,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
     ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
     ("side.spike", "end"): (243, 160, 200),     # v130: the target ended (why=gone / wait / clock / mine_lost / no_tile / ...)
+    ("line.reconnect", "take"): (232, 40, 77),  # v135: a task on an abandoned harvester's ore promoted before the home guards
+    ("line.reconnect", "done"): (232, 80, 77),  # v135: that ore delivers again (chosen after=<rounds since take>)
+    ("line.reconnect", "seal"): (232, 120, 77), # v135: a home spike spot refused: it would cut a builder's walk
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -2255,3 +2259,29 @@ _g("sidespike")
 #   heals v 99 mine; experiments/2026-12-02-v130-side-spike/pattern.py). 출처: 사용자 2026-12-02 00:2x UTC 기보 리뷰
 #   (docs/RULINGS.md), 가설. 상태: switch (False; per-map overrides only).
 _p("side.spike", False, SWITCH)
+
+# =====================================================================================================================
+# reconnect (v135, docs/build-v135-relink-2026-12-02.md): the abandoned harvester's line first, and home spikes that never
+# shut a builder's walk. reconnect.py (Builder.turn branch "reconnect", after defend / emergency, before rmine and the
+# other home guards; spike spots of unspike, the duel and side.spike)
+# =====================================================================================================================
+_g("reconnect")
+
+# reconnect.on — v135 (False = off, the base): (D, left, free). My task of the round (the ore the core gave me on the
+#   board) goes before rmine / icpt / sidespike / zguard / land / ring / antilau / deny / choke / snatch / unspike / ld /
+#   raid when a titanium harvester of mine stands on its ore, was not built by this task, does not deliver, is within
+#   Chebyshev D of my core block, and at least `left` rounds remain; free = 1: its builds keep no R*. Marks: DL
+#   line.reconnect take / done.
+#   왜: server games v90+ against Clankers, TF, Fable, O(1), Pantheon (181 games, experiments/2026-12-02-v135-relink
+#   measure.py / ores.py): in our 134 losses a cut titanium ore comes back in 36% by r500, median 237 rounds (the opponent
+#   in the same games 96%, 58 rounds); 76% of our cut harvesters die before any relink (opponent 28%). Local diagnosis
+#   (clk79 samso B, clk71 dovre B): the reopened task was assigned, its builder's turns went to unspike / defend for 100+
+#   rounds and its conveyors waited for R* (bank_hold). 출처: 사용자 2026-12-02 02:4x UTC ③ (docs/RULINGS.md). 상태: switch.
+_p("reconnect.on", False, SWITCH)
+# reconnect.seal — v135 (0 = off): R. A spike spot of unspike, the duel or side.spike within Chebyshev R of my core block
+#   is refused when a building there cuts the walk between its passable orthogonal neighbours (no way round within
+#   Chebyshev 5 of the tile; unknown tiles pass). Mark: DL line.reconnect seal (once per tile).
+#   왜: 24 of 134 server losses had my core's area shut to every builder of mine by my own building (dovre B 9 of 14,
+#   mostly unspike spikes; seal.py); dovre B clk71 local: four unspike spikes sealed the core r300-r1000 and three
+#   harvesters stayed cut 860 rounds. 상태: switch.
+_p("reconnect.seal", 0, SWITCH)
