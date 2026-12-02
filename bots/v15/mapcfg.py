@@ -575,3 +575,24 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
+
+# v127 (docs/build-v127-fano-clankers-o1-2026-12-02.md, experiments/2026-12-02-v127-fano-clankers-o1/): a gated snatch
+# launcher beside the tile where the early raider always stands (choke.mines "L" tile, v127 choke.py). Clankers' r0
+# raider stands (10,7) r13 on seat B (23/23 server games since v75) and (8,5) r7-8 on seat A (16/16); O(1)'s r3 builder
+# stands (10,7) r12 on seat B (6/6). That one builder builds the early spikes that cut my lines (seat B (11,7) r14,
+# (9,12) r22, (11,14) r31 ...; seat A (7,5) r8, (3,6) r14-16, ...): my Ti collected stops at 50 / 10 by r30 and the
+# rest of my passive income goes to the spike war (Ti r1000 50 / 10 against 12,900). Clankers does not walk onto my
+# mines (7 walked deaths in 344 games) but is thrown onto them (56 on the server), O(1) too (42).
+# Seat B: builder 0 (on (11,5) laying (11,4) / (12,5)) opens a gate on an enemy builder within r2 2 of (10,7) in r10-13
+# (server: Clankers (9,6) r11 23/23, O(1) (9,7) r11 6/6; TF first r30, Pantheon r15, Fable's thrown builder r2 < r10)
+# and builds a launcher on (11,6); the v96 seat-B entry (builder 1) is kept as it was.
+# Seat A: builder 3 (born on (5,5), at (6,4) by r6) opens a gate on an enemy builder within r2 2 of (8,6) by r6
+# (server: Clankers (9,7) r4 16/16; TF, Fable, O(1), Cookie never) and builds a launcher on (7,4) (beside (8,5)).
+# Marks: DL choke.mines gate / launcher, DL lau.snatch kill_mine.
+MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"choke.mines": (200, (
+    (11, 11), ((10, 10, "S"), (13, 10, "S"), (10, 13, "S"), (13, 13, "S"), (10, 7, "M"), (9, 7, "M")),
+    {"gate": (15, 18), "n": 1, "nosent": True}), ((11, 11), ((11, 6, "L"),), {"gate": (13, 2), "at": (10, 7), "n": 0,
+                                                                            "from": 10}))})
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"choke.mines": (200, (
+    (3, 3), ((5, 5, "S"), (2, 5, "S"), (5, 2, "S"), (2, 2, "S"), (9, 4), (8, 4), (9, 3), (10, 4)),
+    {"gate": (15, 18), "nosent": True}), ((3, 3), ((7, 4, "L"),), {"gate": (6, 2), "at": (8, 6), "n": 3, "from": 4}))})
