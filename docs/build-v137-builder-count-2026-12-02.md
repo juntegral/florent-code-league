@@ -4,11 +4,11 @@
 
 ## 0. 요약
 
-- **활성 봇(`bots/v15`)에 넣은 동작 변화: RESULT_COUNT** — RESULT_LINE
+- **활성 봇(`bots/v15`)에 넣은 동작 변화: 1개** — dovre(두 자리)의 `bots.siege` 3(포위 때 상한 위 치유 일꾼). 다른 지도는 건드리지 않았다. 일꾼 수의 기본값(`bots.n_open` 4, `bots.n_max` 6)은 바꾸지 않았다 — 아래 세기가 그 근거다.
 - **세기(서버 v85 이상, 상위 6팀, 300판 = 서로 다른 판 224, 보류 짝 0):** 우리 일꾼 수는 거의 늘 4(코드의 목표 `bots.n_open` = 4)이고, 상대는 r200 뒤 5–14로 는다. 그러나 **일꾼 수가 묶는 한계였던 때는 거의 없다.** 걷는 지도(봉인 지도 뺌)의 r100 뒤 25라운드 창 4,848개 중: 재고 < 100으로 가난함 **68%**, 재고 ≥ 300인데 일꾼 절반 넘게 손을 놂 **19%**(평균 일꾼 5.6 중 0.8만 손을 씀), 일꾼 모두가 바쁘고 재고가 있음(= 한 명 더 낳으면 쓸 데가 있었음) **0%**.
 - **수가 막은 단 하나의 꼴: 재고가 있는 채로 코어가 깎이는 포위.** 우리 패 166판에서 "코어 HP가 3라운드 전보다 낮고 재고가 일꾼 둘 + 40을 낸다"인 라운드 605, 그중 452가 상한 `bots.n_max` = 6에 닿은 채였고, 그 6명 중 코어 곁(치유가 닿는 칸)에 선 것은 0.3–3.1명이었다. 코어는 Ti 1,108–1,481을 쥔 채 깨졌다(dovre A Fable 두 대본·dovre B TF·aland B TF; dovre 두 판은 모은 Ti에서 앞서 있었다). 같은 처지(재고 있음, 우리에게 포위됨)의 상대는 일꾼 5.7–12명을 두었고 서로 다른 5판 모두 코어가 r1000까지 살았다(Clankers 4, TF 1). 사용자가 본 Clankers의 r450 "수리 역할 + 일꾼 모으기"가 이 꼴이다.
 - 고친 것: 스위치 `bots.siege`(기본 꺼짐; 새 코드 `core_unit.CoreUnit.siege_step`). 코어가 순손실로 HP를 잃고 재고가 일꾼 둘 + 40을 내며, 고리의 직교 8칸에 선 우리 일꾼(치유가 닿는 유일한 칸)이 피해를 메우는 데 모자라면, 번호 없는 일꾼 하나를 직교 고리 칸에 낳는다(상한 6을 넘어서; 한 판에 예산 3). 표시 `siege-spawn r.. at=x,y n=.. ti=.. hp=.. drop3=.. healers=.. need=..`(stdout, 상한 없음)와 `DL bots.siege spawn`(점 (226,120,77)).
-- 시험: TEST_LINE
+- 시험(바탕 = origin 머리 = 서버 v101 코드, `--tle 10`): dovre A·B 대 RUSHT·CUTT·거울·SPIKER·SENTRY 씨앗 1–6 + 새 씨앗 7–9, 인형 7개 씨앗 1–3, 다른 칸(hallands B, fano A·B, tjorn A·B, samso A·B) 14짝 — **W→L 0, L→W 0**, 다른 칸 14/14 판까지 같음, 꺼진 코드 6/6 판까지 같음, 예외 0, 시간 초과 0. 켜진 판은 거울 dovre B(r867–869, 재고 2,993) 하나의 꼴뿐이고 승패·Ti는 거의 그대로(L, 우리 +20). **이득은 로컬에서 증명되지 않았다**: 서버의 재고 있는 포위를 다시 내는 인형이 없다. 첫 꼴(재고 문에 keep 없음)은 CUTT dovre B에서 돌격 답의 가시 값을 먹어 모은 Ti 7,470 → 2,690로 망쳤고, keep을 더해 고쳤다(4.1절).
 
 ## 1. 엔진: 일꾼 값과 낳기
 
@@ -111,15 +111,51 @@
 - 무엇: 적 가시가 닿지 않는(`spawn.safe`와 같은 셈) 빈 직교 고리 칸에 일꾼 하나. `S_NEWID`를 쓰지 않으므로 번호 없는 일꾼(v129·v134의 자유 일꾼과 같은 길): `builder.Builder`로 돌며 defend → 코어 치유(`emergency`) → … 순서. 보드 과제를 맡지 않고, 솎기 대상도 아니다(번호가 없음). 경주 순서가 이어받지 않는 지도(race.sched 켜짐 + adopt·keep 꺼짐)에서는 낳지 않는다(그 일꾼이 경주 번호를 잡음, `race_sched.make_unit`).
 - 수치: 문은 모두 이미 있는 규칙(경보 목표의 재고 문, 치유 4 HP)과 관측 순손실에서 나온다. 예산 3만 이번 숫자다: dovre A Fable에서 모자란 치유 일꾼 수(6 − 3).
 - 표시: `siege-spawn r<R> at=<x>,<y> n=<k> ti=<재고> cost=<일꾼 값> hp=<코어 HP> drop3=<3라운드 순손실> healers=<h> need=<필요>`(`debug.mark`일 때, 상한 없음 — 코어의 DL 줄은 `DL_CAP_UNIT` 100에서 끊겨 늦은 판에는 안 보였다), `DL bots.siege spawn …`, 점 (226, 120, 77).
-- 켜는 줄(`bots/v15/mapcfg.py` 끝): MAPCFG_LINE
+- 켜는 줄(`bots/v15/mapcfg.py` 끝): `MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"bots.siege": 3})` — 두 자리 모두(자리 집합 `dovre@2,2`·`dovre@27,27`이 지도 집합 위에 얹히므로 둘 다 3; `cfgdump.py`로 확인, 다른 24키는 0).
+- 왜 dovre만: 재고 있는 포위로 코어를 잃은 서로 다른 판 5개(3.4절 표) 중 넷이 dovre다(aland B 하나는 경주 순서 지도라 번호 없는 일꾼의 길을 따로 확인해야 해서 뺌). dovre A 대 Fable은 그 사이 v128(`home.guard`, 서버 v101)이 앞단에서 막는다 — 이 스위치는 그 지킴이가 못 막은 포위의 뒷단이다.
+
+### 4.1 첫 꼴에서 고친 것 (keep)
+
+첫 꼴은 재고 문이 "일꾼 둘 + 40"뿐이었다. 로컬 CUTT dovre B 씨앗 1(옛 바탕과 새 바탕 둘 다)에서 판이 나빠졌다: 바탕은 적 보초 (23,23) r323에 돌격 답으로 가시 (22,23) r329·(24,23) r340을 지어 보초를 부수고 끝(포위 13라운드, 모은 Ti 7,470 / 2,090). 첫 꼴은 r333에 치유 일꾼(121 Ti)을 낳아 둘째 가시 값을 먹었고, (24,23)이 비자 CUTT가 r360에 그 칸에 보초를 세워 250라운드 코어를 쐈다(포위 135라운드, 모은 Ti **2,690** / 930, 승패는 그대로 W; `res_diag_nokeep.jsonl`, `res_s3a_nokeep.jsonl`). 치유로 포탑을 이기려는 것은 지는 셈이다(보초 하나 9 HP/라운드를 막으려면 치유 일꾼 2–3명) — 쏘는 것을 부수는 답이 먼저다. 그래서 재고 문에 바탕 낳기의 keep(`reserve_ti` + `defend.core_reserve` = 돌격 범위 안 적 보초·포수가 보이면 맞보초 값, `lam.tier`면 R*가 더 클 때 R*)를 더했다. 고친 뒤 같은 판은 바탕과 판까지 같다(켜지지 않음).
 
 ## 5. 시험
 
-TESTS
+`run137.py`(v128의 `run128.py` 인형 짓기 — "patient" 인형 포함 — + 판마다 decode 한 번: 승패, 양쪽 모은 Ti, 우리 일꾼 최대, 코어가 깎인 라운드, `siege-spawn` 표시(리플레이 전체 stdout을 `decode.overlays`로 읽음), 점 수, 예외, 시간 초과). 모든 판 `--tle 10`, 동시에 두 판. **바탕 = origin 머리 ec75635**(`mkup.py` hash `d6e40b5a411a5ee8` = v128 최종 폴더 = 서버 v101), N137 = 이 짓기의 코드에 스위치 꺼짐, 팔 S3 = 이 짓기의 코드 + 위 MAPCFG 줄(`mk137.py`). 최종 폴더(이 커밋의 `bots/v15`, hash `d651c64e7fd5e555`)는 S3과 mapcfg 주석만 다르다. `upload_lint` 0, `params_lint` 위반 0.
+
+먼저 팔을 모두 돌리고, 바탕은 스위치가 켜진 판 전부와 안 켜진 판 표본에서 돌렸다(안 켜진 판은 코드상 바탕과 같은 판이어야 하므로 표본으로 확인). 표 전체 `sum137.md`, 결과 줄 `res_arm137.jsonl`·`res_base137.jsonl`·`res_fresh137.jsonl`.
+
+| 시험 | 판 | 켜짐 | 짝 | L→W | W→L | 판까지 같음 | 예외 / 시간 초과 |
+|---|---|---|---|---|---|---|---|
+| N137 대 바탕(스위치 꺼짐), 씨앗 1: RUSHT dovre A, CUTT dovre B, fab92am dovre A, CUTT fano B, RUSHT tjorn A, SPIKER hallands B | 6짝 | – | 6 | 0 | 0 | **6/6** | 0 / 0 |
+| S3 dovre A·B: RUSHT CUTT 거울 SPIKER SENTRY 씨앗 1–6, 인형(A: fab92am fab88a tf88a clk78b, B: tf78 clk79 fab61) 씨앗 1–3 | 81판 | **6**(거울 dovre B 씨앗 1–6, 같은 판) | 18 | 0 | 0 | 14/18 | 0 / 0 |
+| 다른 칸(S3 대 바탕, 씨앗 1): RUSHT·CUTT × hallands B, fano A·B, tjorn A·B, samso A·B | 28판 | 0 | 14 | 0 | 0 | **14/14** | 0 / 0 |
+| 새 씨앗 7–9(S3): CUTT SPIKER SENTRY RUSHT dovre A·B, 거울 씨앗 7 | 26판 | 1(거울 dovre B 7, 씨앗 1–6과 같은 판) | 바탕을 따로 돌리지 않음(아래) | 0 | 0 | 18판이 같은 상대·자리의 바탕 판과 숫자까지 같음 | 0 / 0 |
+
+- 같지 않은 4짝: 켜진 거울 dovre B 3짝(아래)과 CUTT dovre B 씨앗 4 하나. 그 하나는 켜지지 않은 판인데 팔 8,340 / 1,650, 바탕 7,470 / 2,090였다. 같은 짝을 다시 돌리니 둘 다 7,470 / 2,090(판까지 같음; 그때 기계 부하 평균 11.6). 첫 판의 차이는 부하에 따라 걸음을 양보하는 `cpu.hard_us`(v65) 탓으로 본다(켜짐 표시 0, 스위치가 아무것도 하지 않은 판).
+- **켜진 판(거울 dovre B):** r867 (26,28), r868 (26,27), r869 (29,27)에 셋(재고 2,993 → 2,768, 일꾼 값 123–135, 코어 HP 458–468, 3라운드 손실 14–36, 고리의 치유 일꾼 2–4명, 필요 4–6). 일꾼 최대 6 → 9. 결과: 바탕 L 5,630 / 5,920 → 팔 L 5,650 / 5,940(둘 다 Ti 판정 패, 우리 +20, 상대 +20), 코어가 깎인 라운드 19 → 18. 판의 끝(r867)이라 바꾼 것이 거의 없다. 거울은 씨앗에 따라 판이 달라지지 않는다(팔 6판·바탕 3판 모두 같은 숫자).
+- **새 씨앗 7–9:** 기계가 붐벼(부하 평균 8–12) 팔만 돌렸다. 켜진 판은 거울 dovre B 7 하나(씨앗 1–6과 같은 판, 같은 L). 켜지지 않은 25판은 코드상 바탕과 같은 판이다(스위치는 켜지기 전 아무 행동도 하지 않음 — 위 N137 6/6, 다른 칸 14/14, dovre 안 켜진 15짝 중 14 + 다시 돌린 1). 그중 18판은 같은 상대·자리의 바탕 판과 숫자까지 같다(RUSHT·CUTT·거울은 이 지도에서 씨앗을 타지 않음). 나머지 7판(SPIKER·SENTRY 씨앗 7–9)은 씨앗을 타서 맞댈 바탕 판이 없지만 모두 팔 W라 "새 우리 패"가 될 수 없다. 예외 0, 시간 초과 0.
+- 이 시험 전체: 팔 121판(dovre 81, 새 씨앗 26, 다른 칸 14), 바탕 짝 32(dovre 18, 다른 칸 14) + 꺼진 코드 짝 6, **W→L 0, L→W 0**, 예외 0, 시간 초과 0, 실패 0. 켜진 판 7(모두 거울 dovre B의 같은 판).
+- **인형:** 이 칸의 충실 인형은 서버의 "재고 있는 포위"를 다시 내지 못한다. fab92am(v128의 충실 인형)은 v128 지킴이가 r195에 포위를 미리 막아 바탕·팔 모두 W r1000(포위 0); tf78 dovre B(서버 r551 판의 상대 TF, 옛 v78 판에서 만든 인형)은 r426 코어 승. 그래서 **이득은 로컬에서 보이지 않았다**("해 없음, 이득 미증명").
 
 ## 6. 판정, K5, 위험
 
-VERDICT
+**일꾼 수에 대한 판정(사용자 물음 "빌더봇 생산대수").** 기본 수를 늘리지 않는다. 근거: (1) 진 판의 r100 뒤 창 68%가 가난(재고 < 100) — 더 낳을 돈이 없다. 일꾼 하나는 30×배율에 뒤의 모든 값을 20% 올린다. (2) 돈이 남는 창 19%에서는 있는 일꾼 5.6명 중 0.8명만 손을 쓴다 — 더 낳아도 할 일이 없다. 이 두 꼴의 답은 끊긴 줄 다시 잇기(v135)와 남는 Ti 쓰기(v136)다. (3) 열기의 수 차이(O(1) r4까지 5, TF aland·dovre·lofoten 5 대 우리 4)는 v115에서 수보다 배치로 판정되었고, 이번 숫자(dovre·aland 처음 100라운드 경제 짓기는 우리가 더 많음)도 같은 쪽이다. 상대가 늦게 늘린 일꾼은 90%가 20라운드 넘게 행동이 없다. (4) 수가 실제로 막은 것은 "재고 있는 포위에서 상한 6"뿐이다 → 그 꼴에만 낳는 `bots.siege`.
+
+**`bots.siege` 판정: dovre 켬.** 기준 "새 우리 패 0, 다른 칸 판까지 같음, 예외·시간 초과 0"을 넘었다(위 표). 이득은 로컬에서 증명되지 않았다(인형이 서버의 재고 있는 포위를 다시 내지 못함). 켠 근거는 서버 기전이다: dovre에서 재고 1,240–1,481 Ti와 일꾼 6(상한)을 쥔 채 코어를 잃은 판(dovre B TF r551, 우리 모은 Ti 3,820 / 3,010 앞섬), 그리고 같은 처지의 상대 다섯 판이 일꾼을 5.7–12로 늘려 모두 코어를 지킨 것.
+
+K5 예측(메인이 올리면): dovre 서버 판에서 (1) 켜짐은 드물다 — 우리 코어가 재고 ≥ keep + 2×일꾼 + 40인 채로 깎일 때만(v85 이후 서로 다른 dovre 판 29개 중 재고 있는 포위 ≥ 30라운드는 6판 — A 2(Fable), B 4(TF·Fable·Merch·O(1)), 모두 우리 패). 켜진 판은 `siege-spawn` 표시와 r150 뒤 코어 고리 칸에 태어난 번호 없는 일꾼(일꾼 최대 7 이상)으로 보인다. (2) 켜진 판에서 그 뒤 60라운드의 코어 순손실/라운드가 켜기 전 60라운드보다 4 이상 줄어든다(치유 일꾼 하나에 4 HP). (3) 승패: dovre B 대 TF 6판 중 코어 파괴 패 수가 지금보다 늘지 않는다(서버 v90 뒤 1–0). 뒤집힐 확률 p는 낮게 본다(≈ 0.1): 켜질 판이 드물고, dovre A Fable 포위는 v128이 먼저 막는다.
+
+위험:
+1. **답보다 치유가 앞설 위험** — 첫 꼴이 CUTT에서 그랬다(4.1). keep으로 막았으나 keep은 "코어가 돌격 범위 안에서 보는 적 보초·포수"만 센다. 범위 밖 보초나 가시·지뢰가 일으킨 손실에는 keep이 0이라 치유가 먼저 나간다(미확인).
+2. **번호 없는 일꾼은 솎이지 않는다.** 포위가 끝나도 남아 배율을 +20%씩(셋이면 +60%) 올린 채로 둔다(그 일꾼이 죽으면 빠짐). 포위 뒤에는 탐색·지킴(`builder.Builder` 번호 없는 길)으로 돈다. 거울 판에서는 끝 무렵이라 값이 작았다.
+3. **고리 직교 8칸은 코어 입구 칸이기도 하다.** 치유 일꾼이 서 있는 동안 그 칸의 컨베이어를 다시 놓지 못한다(v135 다시 잇기와 겹칠 수 있음, 미확인).
+4. 예산 3은 dovre A Fable의 한 판 셈(필요 6 − 곁 3)에서 왔다. 상대가 보초를 계속 더하면(그 판은 6개) 모자라다. 치유는 포탑을 이기지 못하는 셈이므로(보초 하나 9 HP/라운드 ≈ 치유 일꾼 2.25명) 예산을 키우기보다 답(부수기)이 먼저다.
+5. 경주 순서 지도에서는 번호 없는 일꾼이 경주 번호를 잡을 수 있어 race.sched + adopt·keep 꺼짐이면 낳지 않게 막았다. 다른 지도로 넓힐 때는 그 지도의 `race.sched_cap`(adopt 지도에서 cap 뒤 태어난 일꾼만 보통 일꾼)을 확인해야 한다.
+
+**다음 짓기에 넘기는 것(이번 세기에서 나온 것).**
+- v136(코어 앞, 남는 Ti 쓰기): 재고 있는 포위 판에서 우리 일꾼 6명 중 코어 곁 0.3–3.1명, 코어 치유 0.02–2.9/라운드(3.4절 표). dovre B TF r486–551은 일꾼 6명 중 곁 0.7명. 다른 일꾼을 곁으로 부르는 것이 새 일꾼을 낳는 것보다 싸다(값과 배율 0).
+- v135(다시 잇기): 진 판의 돈 남는 창(19%)에서 하베스터는 3–5개에 묶이고 일꾼은 놀았다(dovre B 대 Clankers d85551c5 g6: r400–r1000 재고 850–1,750, 하베스터 4, 일꾼-라운드 95% 행동 없음).
+- 낳을 수 있는데 4 아래로 머문 판 13개(3.3절)의 원인(spawn.safe인지 R* keep인지)은 로컬 로그로 확인하지 않았다.
 
 ## 7. 다시 돌리는 법
 
@@ -128,12 +164,13 @@ S=<스크래치>; E=experiments/2026-12-02-v137-builder-count
 python3 -I $E/games.py <리플레이 캐시> $S/games.json && bash $E/fetch.sh $S/games.json $S/rep     # 300판, 보류 0
 python3 -I $E/bcount.py $S/games.json $S/rep $S/bc.jsonl
 python3 -I $E/table.py $S/bc.jsonl > $E/table.out; python3 -I $E/bound.py $S/bc.jsonl > $E/bound.out
+python3 -I $E/dedupe.py $S/bc.jsonl $S/bcd.jsonl; python3 -I $E/table.py $S/bcd.jsonl > $E/table_distinct.out; python3 -I $E/bound.py $S/bcd.jsonl > $E/bound_distinct.out
 python3 -I $E/siege.py $S/games.json $S/rep 60 > $E/siege.out; python3 -I $E/timeline.py <리플레이> 25
 .venv/bin/python -I $E/cfgdump.py                                                          # 지도·자리별 일꾼 설정
-python3 -I experiments/2026-11-29-v37/mkup.py $S/b ce16cda && cp -r $S/b/v75 $S/up/v75    # 바탕 = 이 짓기 전 머리
+python3 -I experiments/2026-11-29-v37/mkup.py $S/bo ec75635 && cp -r $S/bo/v75 $S/up/v75   # 바탕 = origin 머리(서버 v101 코드)
 python3 -I experiments/2026-11-29-v37/mkup.py $S/b4 --src bots/v15 && python3 -I $E/mk137.py $S/b4/v75 $S/up S3
 python3 -I bots/arch/mk.py $S/arch --src bots/v15; python3 -I $E/mkjobs137.py $S
-.venv/bin/python -I $E/run137.py $S $S/jobs_p1.txt $S/res_p1.jsonl --par 2
-python3 -I $E/pairs137.py $S/res_p1.jsonl --jobs $S/jobs_base137.txt; .venv/bin/python -I $E/run137.py $S $S/jobs_base137.txt $S/res_base.jsonl --par 2
-python3 -I $E/pairs137.py $S/res_p1.jsonl $S/res_base.jsonl
+cat $S/jobs_arm137.txt $S/jobs_other137.txt > $S/jobs_p2.txt; .venv/bin/python -I $E/run137.py $S $S/jobs_p2.txt $S/res_p2.jsonl --par 2
+python3 -I $E/pairs137.py $S/res_p2.jsonl --jobs $S/jobs_base137.txt; .venv/bin/python -I $E/run137.py $S $S/jobs_base137.txt $S/res_base.jsonl --par 2
+python3 -I $E/pairs137.py $S/res_p2.jsonl $S/res_base.jsonl    # = sum137.md
 ```
