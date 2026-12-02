@@ -89,6 +89,10 @@ ALT_SETS["v125"] = SCHEDS_V125
 # searched for a strict tiebreak edge (race_sched_v142; on only via the held mapcfg lines)
 from race_sched_v142 import SCHEDS_V142  # noqa: E402
 ALT_SETS["v142"] = SCHEDS_V142
+# own (docs/build-own-econ-plan-2026-12-02.md): orders made by our own economy planner from the map alone
+# (tools/econ_plan/, no copied replay); played only with race.alt "own" (no mapcfg line switches it on)
+from race_sched_own import SCHEDS_OWN  # noqa: E402
+ALT_SETS["own"] = SCHEDS_OWN
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md): TF's own-seat economy openings, merged per seat (a seat not listed
 # keeps the map's SCHEDS entry; a map without one gets only the listed seats, never its race_open_data.OPENS opening).
 for _m, _seats in SCHEDS_V115.items():
