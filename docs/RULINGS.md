@@ -550,3 +550,8 @@
 > ㅇㅋ 아니면 차라리 지금까지의 모든 결정과정을 우리 레포에 저장을 해 둔거면 아예 새로운 코드를 하나 짤까? alext 느낌으로. 리팩터링을 거치면서 더 효율적으로 진행하는거지. cli 기반으로 작업한 이론들만 쌓이게. 이미 배경지식으로 축적된 바는 그대로 진행을 하는거고.
 - 처리(메인): 스프린트는 새 지도일 가능성이 큼(운영자 "typo", 사용자가 공지 원문 확인 예정). `bots/v16` 새 코드(알렉스 팀 구조: 고정 우선순위 사슬 + 문턱 태도 + 약속 + 치우침 계획, `docs/reference-alex-structure.md`), 결정층 새로, 검증된 기본 부품(길 찾기·짓기·통신)은 옮겨 씀, 지도 표 없음. 판정은 생성 지도(`maps/bank`, `maps/dev`)에서 v15 일반 로직 대비 승패 + 판 그림 확인. v15(서버 v110)는 그대로; v16은 이길 때만 올림, 최종 판단 12-04 18:00 UTC. CLAUDE.md "코드 구조 유지"(v15 모듈)는 이 지시로 v16에 대해 풀림.
 - 생성 지도 맨실력(v110, 8지도 × 두 자리 × RUSHT/CUTT 씨앗 1): 19–13(RUSHT 6–10, CUTT 13–3); front.auto+fill+reconnect dead 켬: 20–12.
+
+## 2026-12-02 15:xx UTC — 공지 원문(사용자 확인)
+> ⚔️ Format: Single elimination, Best of 7 per match, on new maps.
+> 🔒 Submission freeze: Friday, December 4th, 23:59 CET. The bot you have active at that time is the one that plays.
+- 처리: 스프린트는 새 지도로 확정. CLAUDE.md 지도 줄 고침. v16(지도 표 없는 새 코드)이 본선 후보, 생성 지도로 판정.
