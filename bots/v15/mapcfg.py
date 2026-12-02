@@ -668,3 +668,16 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v135 (docs/build-v135-relink-2026-12-02.md, experiments/2026-12-02-v135-relink/): the abandoned harvester's line first,
+# dovre seat B (core (27,27)) and samso seat B (core (21,19)) only. reconnect.on: my board task whose Ti ore holds my
+# standing harvester (not built by this task) that does not deliver goes before rmine / icpt / sidespike / zguard / land /
+# ring / antilau / deny / choke / snatch / unspike / ld / raid, and its builds keep no R*; reconnect.retake: an ore I
+# ended with R_DONE that the core gives me again (a reopened cut line) is taken after 20 rounds (no ghost claim);
+# reconnect.preempt: a fresh cut Ti line nobody free can take takes an expansion claim; reconnect.seal: home spike spots
+# (unspike, duel, side.spike) within Chebyshev 8 of my core never shut a builder's walk. Server v90+ (181 games):
+# our cut Ti ores come back in 36% by r500 (opponent 96%); dovre B had my own spikes sealing my core in 9 of 14 losses.
+# Local base -> v135 (seeds 1-3, 5 archetypes + 11 puppets): dovre B L->W 1, W->L 0; samso B L->W 7, W->L 1.
+for _k in ("dovre@27,27", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20,
+                                             "reconnect.preempt": True})
