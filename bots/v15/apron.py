@@ -15,13 +15,17 @@ core.apron = (r_from, ch, keep, cap, gap[, opts]) or False (MAPCFG "<map>@<core>
   ore), no building, no unit, and NOT
   * one of `ring_keep` (opts, default 2) free ring tiles kept for my core's spawns (those farthest from the enemy core),
   * an entrance tile (comms.entrance_tiles: every line of mine ends on one) unless opts "ent" is True or the tile is hot,
-  * the tile a conveyor / splitter of mine faces (a line tip),
+  * the tile a conveyor / splitter of mine faces (a line tip), or an orthogonal neighbour of a harvester of mine (its
+    outlets: local dovre A v Fable puppet, a barrier on (2,5) beside harvester (1,5) cost the line laid there later),
   * a tile whose fill would cut a passable tile of the area (Chebyshev ch + 2) off from its rim (my builders' ways out
     and in: a 4-way flood from the rim over tiles without a building other than conveyor / splitter / my mine).
   Hot tile: within Chebyshev 2 of an enemy builder seen, or within Chebyshev 1 of an enemy building (not a conveyor /
   splitter) standing within Chebyshev 2 of my core block (the barriers stacked on my ring). Hot tiles come first (nearest
-  the enemy first) and take my spike; the others take my barrier (3 Ti, +1% scale; an enemy builder needs 15 hits of 2 to
-  dig one out), front first (nearest the enemy core).
+  the enemy first) and take my spike; the others front first (nearest the enemy core): my spike while fewer than opts
+  "spikes" (default 2) spikes of mine stand within Chebyshev ch of my core block, then my barrier (3 Ti, +1% scale; an
+  enemy builder needs 15 hits of 2 to dig one out). Why spikes first: with barriers only, the dovre A v Fable puppet game
+  lost the spike spots land.intercept needs ((4,3): v128's guard spike) and went W -> L on Ti; a spike on a front tile
+  both takes the tile and strikes the builders that stand beside it.
 - Proactive: from r_from, when the core sees an apron tile, the stock pays a builder + min(tiles, fill) barriers + keep,
   no apron builder of mine was spawned within `gap` rounds and fewer than `cap` were spawned: the core spawns one apron
   builder (a worker number, S_NEWNUM bit 13) on the free ring tile nearest the first apron tile. Reactive (opts "react",
@@ -271,8 +275,10 @@ def core_step(core, ct, r):
     core.last_spawn = r
     core.ap_n += 1
     core.ap_last = r
-    dl(core.cfg, ct, "core.apron", why, "n=%d at=%d,%d first=%d,%d tiles=%d hot=%d ti=%d" % (
-        num, best.x, best.y, t0[0], t0[1], len(todo), len(hot), ti), (best.x, best.y))
+    te = min((abs(f[0] - t0[0]) + abs(f[1] - t0[1]) for f in core.ap_foes), default=-1)
+    tu = abs(best.x - t0[0]) + abs(best.y - t0[1])    # walk to a stand beside t0 (dist - 1) + the build round
+    dl(core.cfg, ct, "core.apron", why, "n=%d at=%d,%d first=%d,%d tiles=%d hot=%d ti=%d tu=%d te=%d" % (
+        num, best.x, best.y, t0[0], t0[1], len(todo), len(hot), ti, tu + 1, te), (best.x, best.y))
     return True
 
 

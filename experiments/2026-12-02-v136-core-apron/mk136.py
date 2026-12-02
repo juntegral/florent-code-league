@@ -26,6 +26,8 @@ ARMS = {
     "T": every('{"apron.trap": True}'),
     "F": every('{"unspike.finish": (24, 3)}'),
     "A": every('{"apron.core": (150, 2, 200, 3, 60, {"ent": True})}'),
+    # S: apron.siege 2 alone (heal-first off with 2+ enemy turrets on my core)
+    "S": every('{"apron.siege": 2}'),
 }
 
 

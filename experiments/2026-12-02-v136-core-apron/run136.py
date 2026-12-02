@@ -27,6 +27,9 @@ run122 = run129.run122
 _R = run129._R
 KEEP = "--keep" in sys.argv
 MKS = ("core.apron", "spike.duel", "spike.trap", "core.unbar")
+for _d in ("experiments/2026-12-01-v116-ti-hoard/puppets", "experiments/2026-12-01-v117-zone-guard-rollout/puppets",
+           "experiments/2026-12-01-v121-samso-a-tf-stop/puppets", "experiments/2026-12-01-v125-hallands-b-opening/puppets"):
+    _R.PUPS.append(_d)
 _R.PUPS.insert(0, "experiments/2026-12-02-v136-core-apron/puppets")
 
 

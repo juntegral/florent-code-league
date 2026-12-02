@@ -927,6 +927,13 @@ def rush(b, ct, r):
     # 1 Ti a turn (R-HEAL-01) against an attack's 2 for 2 Ti (doc:1016) and a sentinel's 9 a round (18 / reload 2,
     # doc:1706): no attack then, and only odd-numbered builders walk to answer (the even ones heal): half and half
     heal_first = hurt and b.dist_core(here) <= dc["heal_radius"]
+    sg = b.cfg["apron"]["siege"]
+    if heal_first and sg and len(rt) >= sg:
+        # apron.siege (v136): with sg or more enemy sentinels / gunners on my core (9 a round each) heals (+4 a builder)
+        # only lose slower; every builder fights (attack beside it, else walks beside a target): dovre A server
+        # 8eb799a5 g3 r230-r329, 3 healers 100% heals, 0 attacks, sentinels (4,5) (5,3) (2,5) untouched
+        heal_first = False
+        dl(b.cfg, ct, "core.siege", "fight", "n=%d" % len(rt), None, b)
     if heal_first and b.num is not None and b.num % 2 == 0:
         b.rush_healer = r       # defense.heal_free (v43): defend() then leaves this turn to the heal (Builder.emergency)
         return None

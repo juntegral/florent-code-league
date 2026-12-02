@@ -239,6 +239,18 @@ def _finish(b, ct, r, us, why):
         return False
     if hp > fin[0]:
         return False
+    try:
+        # winning the heal race: no enemy builder on an orthogonal neighbour of the target (the only tiles it is healed
+        # from, R-HEAL-01) in my sight; with one there a heal +4 a round outruns my spike's 3 a round
+        me = ct.get_team()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            Q = Position(P.x + dx, P.y + dy)
+            if 0 <= Q.x < b.W and 0 <= Q.y < b.H and ct.is_in_vision(Q):
+                u = ct.get_tile_builder_bot_id(Q)
+                if u is not None and ct.get_team(u) != me:
+                    return False
+    except Exception:
+        return False
     us["fin"] = us.get("fin", 0) + 1
     dl(b.cfg, ct, "spike.duel", "finish", "%s hp=%d n=%d" % (why, hp, us["fin"]), (P.x, P.y), b)
     return True

@@ -88,7 +88,7 @@ CFG_LAYOUT = (
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
-    ("apron", ("core", "trap")),
+    ("apron", ("core", "trap", "siege")),
     ("side", ("spike",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
@@ -299,6 +299,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("core.apron", "skip"): (253, 150, 150),   # v136: no spawn (hguard answers / a builder home / no number / no ring)
     ("spike.trap", "refuse"): (253, 180, 150),  # v136: a build that would wall the builder in was refused
     ("spike.duel", "finish"): (253, 210, 150),  # v136: unspike rebuilt / kept its spike on a nearly dead enemy one
+    ("core.siege", "fight"): (253, 240, 150),   # v136: heal-first off, every builder fights the turrets on my core
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -1466,7 +1467,8 @@ _p("unspike.reserve", 5, UNDECIDED)
 #   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
 _p("unspike.trunk", 0, SWITCH)
 # unspike.finish — v136 (False = off, the base): (hp, tries). When my unspike spike is lost (mine_lost) or its clock runs out
-#   while the target enemy spike / building is in my sight with at most `hp` HP, the builder does not let it go (no bad
+#   while the target enemy spike / building is in my sight with at most `hp` HP and no enemy builder on an orthogonal
+#   neighbour of it (nobody heals it: my strikes win the heal race), the builder does not let it go (no bad
 #   mark): it builds my spike beside it again (another spot when that one is taken), at most `tries` times per target.
 #   Mark: DL spike.duel finish.
 #   왜: user review 2026-12-02 02:4x ⑤ (docs/RULINGS.md): tjorn B vs O(1) (3a8dc32c g2) my spike (15,16) r53-65 against
@@ -2146,8 +2148,10 @@ _g("apron")
 #   empty tiles within Chebyshev ch of my core block (not ore, not two kept ring tiles, not a line tip, not an entrance
 #   unless opts "ent", never one that cuts the area's ways out) through one apron builder it spawns when the stock pays a
 #   builder + the barriers + keep (at most cap, gap rounds apart); a hot tile (an enemy builder within Chebyshev 2, or an
-#   enemy building stacked within Chebyshev 2 of my core beside it) spawns it at once and takes my spike. opts: ring_keep
-#   (2), ent (False), react (True), keep_r (30), gap_r (6), fill (8), for (80), sd (False), seat ((x, y): that seat only).
+#   enemy building stacked within Chebyshev 2 of my core beside it) spawns it at once and takes my spike; the front tiles
+#   take my spike while fewer than `spikes` of mine stand in the apron, then barriers; my harvesters' outlets stay open.
+#   opts: ring_keep (2), ent (False), react (True), keep_r (30), gap_r (6), fill (8), for (80), spikes (2), sd (False),
+#   seat ((x, y): that seat only).
 #   Coordination: no reactive spawn while home.guard is set for the seat and an enemy builder is in sight. Marks: DL
 #   core.apron spawn / react / fill / done / skip.
 #   왜: user review 2026-12-02 02:4x ④ (docs/RULINGS.md): dovre A vs Fable (8eb799a5 g3) my stock 1,075-1,365 Ti r190-r224
@@ -2160,6 +2164,13 @@ _p("apron.core", False, SWITCH)
 #   왜: user review ⑤: tjorn B (3a8dc32c g2) my builder built spikes (13,15) r72 and (14,14) r76 around its stand (13,14)
 #   (walls on the other two sides) and stood there to the end. 상태: switch.
 _p("apron.trap", False, SWITCH)
+# apron.siege — v136 (False = off): n. defense.rush's heal-first rule (a builder within heal_radius of my hurt core heals
+#   it and even-numbered builders never walk to answer, defend.rush) is off while n or more enemy sentinels / gunners are
+#   rush targets: every builder attacks one beside it, else walks beside one (or builds the rush spike). Mark: DL
+#   core.siege fight. 왜: user review ④: dovre A (8eb799a5 g3) r230-r329 my builders' actions by my core were 100% core
+#   heals (17-30 a 10-round band), 0 attacks, while sentinels (4,5) r274, (5,3) r286/294, (2,5) r303 (no free spike tile
+#   beside any: my conveyors and walls) shot 27 a round against 12 of heals. 상태: switch.
+_p("apron.siege", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
