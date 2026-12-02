@@ -104,6 +104,39 @@ class RaidMixin:
                     n += 1
         return n
 
+    def raid_flow(self, ebs):
+        """Enemy line graph from my map: conveyor tile -> harvesters whose stacks pass through it (each harvester's
+        output followed along the seen conveyor arrows, mem.bdir). Cutting a conveyor stops every harvester upstream
+        (a harvester outputs only into an adjacent building, docs Harvester; a conveyor 20 HP, two spike strikes)."""
+        m = self.mem
+        W = m.W
+        u = {}
+        for h in ebs:
+            if m.bk[h] != K_HARV:
+                continue
+            w = 2 if m.env[h] == E_VOLT else 1
+            seen = set()
+            for c, d in m.nb4(h):
+                t = c
+                n = 0
+                while m.bt[t] == T_ENEMY and m.bk[t] == K_CONV and t not in seen and n < 60:
+                    seen.add(t)
+                    n += 1
+                    dd = m.bdir[t] - 1
+                    if dd < 0:
+                        break
+                    dx, dy = CD[dd]
+                    x, y = t % W + dx, t // W + dy
+                    if not m.inb(x, y):
+                        break
+                    nt = m.idx(x, y)
+                    if nt == h:
+                        break
+                    t = nt
+            for t in seen:
+                u[t] = u.get(t, 0) + w
+        return u
+
     def raid_cands(self, ec, here, rj, r, ban):
         """[(score, tile, kind, face)] for RAID_MODE. R1: the accepted rule (spike, harvesters and lines). Study arms
         (one rule at a time, docs/build-v16-2026-12-02.md 8 study): SH spike by harvesters only, SL spike by lines
@@ -116,6 +149,32 @@ class RaidMixin:
             return out
         stick = rj["t"] if rj is not None else None
         ebs = [i for i, (k, rr) in m.ebuild.items() if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY]
+        if mode == "LG":
+            u = self.raid_flow(ebs)
+            cands = set()
+            for i in ebs:
+                cands.update(m.nb8(i))
+            for t in cands:
+                if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
+                    continue
+                mu, nh, nc = 0, 0, 0
+                for j in m.nb8(t):
+                    if m.bt[j] == T_ENEMY:
+                        if m.bk[j] == K_HARV:
+                            nh += 6 if m.env[j] == E_VOLT else 3
+                        elif m.bk[j] in (K_CONV, K_SPLIT):
+                            nc += 1
+                            mu = max(mu, u.get(j, 0))
+                n = 3 * mu + nh + nc
+                if n < 3:
+                    continue
+                st = self.stand_tiles(t)
+                if not st:
+                    continue
+                d = min(m.man(here, v) for v in st)
+                sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if t == stick else 0)
+                out.append((sc, t, "spike", None))
+            return out
         if mode in ("R1", "SH", "SL"):
             cands = set()
             for i in ebs:
