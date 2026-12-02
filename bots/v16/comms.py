@@ -109,6 +109,15 @@ class Board:
             out.append(((v >> 1) & 63, (v >> 7) & 63, (v >> 23) & 7))
         return out
 
+    def claim_slots(self, r, max_age=2):
+        """[(slot, job)] of the fresh claim words (the sector rank of the home builders)."""
+        out = []
+        for k in range(N_CLAIM):
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and age(r, (v >> 13) & 1023) <= max_age:
+                out.append((k, (v >> 23) & 7))
+        return out
+
     def alive_claims(self, r):
         n = 0
         for k in range(N_CLAIM):
