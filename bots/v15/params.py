@@ -87,6 +87,7 @@ CFG_LAYOUT = (
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
+    ("pocket", ("spike",)),
     ("side", ("spike",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
@@ -317,6 +318,14 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("defense.far", "spot"): (242, 80, 77),     # v116: defense.far_walk walked to another spot than the base's
     ("defense.stale", "drop"): (242, 160, 77),  # v118: defense.stale left out an enemy spike whose touched buildings are gone
     ("defense.stale", "dead"): (242, 200, 77),  # v118: defense.stale "core_far": a spike by gone buildings only (answered inside the circle)
+    ("pocket.spike", "spawn"): (246, 30, 200),     # v129 pocket.spike (pocket.py): the pocket builder's spawn on s
+    ("pocket.spike", "launcher"): (246, 60, 200),  # its launcher on L
+    ("pocket.spike", "throw"): (246, 90, 200),     # the launcher threw it onto T
+    ("pocket.spike", "land"): (246, 120, 200),     # it stands on T
+    ("pocket.spike", "spike"): (246, 150, 200),    # my spike on S
+    ("pocket.spike", "heal"): (246, 180, 200),     # it heals that spike
+    ("pocket.spike", "free"): (246, 210, 200),     # it leaves (self-destruct) after the quiet spell
+    ("pocket.spike", "skip"): (246, 240, 200),     # spawn / launch / throw not done, or trapped
     ("side.spike", "take"): (243, 40, 200),     # v130: a builder took an enemy builder posted beside its own spike on my side
     ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
     ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
@@ -2174,6 +2183,23 @@ _p("track.share", False, SWITCH)
 #   tiles at other rounds, its danger map and path changed (r108 first different move) and the game was lost (W r492 ->
 #   L r975 / L r1000) with no guard.zone mark. 출처: replay diff (experiments/2026-12-01-v119-samso-b/). 상태: switch.
 _p("track.word", False, SWITCH)
+
+# =====================================================================================================================
+# pocket (v129, docs/build-v129-tjorn-choke-2026-12-02.md): my spike on the door of a walled pocket by my core, put there
+# by a builder my own launcher throws in at once. pocket.py (botcore: Hook on the core, PocketBuilder, PocketLauncher)
+# =====================================================================================================================
+_g("pocket")
+
+# pocket.spike — v129 (False = off, the base): False or (R, s, L, T, S, opts): the core spawns a builder on ring tile s
+#   at round R (stock >= builder + launcher + spike + keep) - or, opts "racer", the builder of mine on s at R..by that
+#   sees an enemy builder in opts "zone" - it builds my launcher on L, is thrown onto T, builds my
+#   spike on S and stays on T healing it (pocket.py docstring). Meant only for a seat set MAPCFG["<map>@<core x>,<core y>"].
+#   Marks: DL pocket.spike spawn / launcher / throw / land / spike / heal / free / skip.
+#   왜: tjorn (7,10) / (14,10): a sentinel there shoots the seat's core and only a builder on (8,10) / (13,10) reaches
+#   it (tools/chokes.py: deg4 1); TF throws a builder there by r8 and builds that sentinel at r9 in every server tjorn
+#   game since v76 (A 19/19, B 19/19). User review 2026-12-02 00:2x ("스파이크를 먼저 그 길목에 배치").
+#   출처: user + server decode (docs/build-v129-tjorn-choke-2026-12-02.md 2). 상태: switch (False; per-seat overrides only).
+_p("pocket.spike", False, SWITCH)
 
 
 # =====================================================================================================================
