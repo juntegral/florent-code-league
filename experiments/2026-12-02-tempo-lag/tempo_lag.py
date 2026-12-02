@@ -129,6 +129,8 @@ def analyse(path):
         s["first_harv"] = hv[0][0] if hv else None
         s["first_ti_harv"] = next((b for b, t in hv if t == "2"), None)
         s["first_ti_coll"] = next((r["r"] for r in d["rounds"] if r[X]["titanium_collected"] > 0), None)
+        s["harv_at"] = {str(R): sum(1 for x in lt if x["team"] == X and x["kind"] == "harvester" and alive(x, R)) for R in (20, 40, 60, 100)}
+        s["ti_at"] = {str(R): d["rounds"][R][X]["titanium_collected"] if R < T else None for R in (30, 50, 100, 200)}
         s["first_res_coll"] = next((r["r"] for r in d["rounds"] if r[X]["resources_collected"] > 0), None)
         # ---- intrusion episodes (Y builders near X pieces)
         harv = [x for x in lt if x["team"] == X and x["kind"] == "harvester"]
@@ -141,7 +143,8 @@ def analyse(path):
                 p = pos[r]
                 near = any(cheb(p, c) <= 4 for c in core[X]) or any(alive(h, r) and cheb(p, (h["x"], h["y"])) <= 4 for h in harv)
                 if near and not inside:
-                    ep = {"r0": r, "r1": r, "id": b["id"], "p0": p, "track": {r: p}}
+                    dd = [cheb(p, bpos[o["id"]][r]) for o in builders[X] if r in bpos[o["id"]]]
+                    ep = {"r0": r, "r1": r, "id": b["id"], "p0": p, "track": {r: p}, "ddef": min(dd) if dd else None}
                     eps.append(ep)
                 elif near:
                     ep["r1"] = r
@@ -149,7 +152,9 @@ def analyse(path):
                 inside = near
         A_ = sorted(acts[X])
         for ep in eps:
-            ep["any"] = ep["host"] = None
+            ep["fire"] = next((r - ep["r0"] for (r, tx, ty) in shots[X]
+                               if ep["r0"] <= r <= ep["r1"] and ep["track"].get(r) == (tx, ty)), None)
+            ep["any"] = ep["host"] = ep["what"] = None
             for (r, k, tx, ty, bk) in A_:
                 if r < ep["r0"] or r > ep["r1"]:
                     continue
@@ -158,13 +163,14 @@ def analyse(path):
                     continue
                 if ep["any"] is None:
                     ep["any"] = r - ep["r0"]
+                    ep["what"] = bk or k
                 if ep["host"] is None and (k == "attack" or bk in TURRET):
                     ep["host"] = r - ep["r0"]
                 if ep["any"] is not None and ep["host"] is not None:
                     break
             ep["dur"] = ep["r1"] - ep["r0"] + 1
             del ep["track"]
-        s["intr"] = [{k: ep[k] for k in ("r0", "dur", "any", "host", "p0")} for ep in eps]
+        s["intr"] = [{k: ep[k] for k in ("r0", "dur", "any", "host", "fire", "what", "ddef", "p0")} for ep in eps]
         # ---- enemy spike / sentinel plants near X pieces
         mine = [x for x in lt if x["team"] == X and x["kind"] in ("harvester", "conveyor", "splitter")]
         ctiles = set(core[X])
@@ -195,7 +201,8 @@ def analyse(path):
             if z["died"] is not None and z["died"] < last:
                 ans.append((z["died"], "died"))
             ans.sort()
-            plants.append({"kind": z["kind"], "r0": r0, "p": zp,
+            dd = [cheb(zp, bpos[o["id"]][r0]) for o in builders[X] if r0 in bpos[o["id"]]]
+            plants.append({"kind": z["kind"], "r0": r0, "p": zp, "ddef": min(dd) if dd else None,
                            "lag": (ans[0][0] - r0) if ans else None, "how": ans[0][1] if ans else None,
                            "left": last - r0})
         s["plant"] = plants
@@ -205,15 +212,20 @@ def analyse(path):
             if h["died"] is None or h["died"] >= last or h["hp_last"] > 0:
                 continue
             t = (h["x"], h["y"])
+            thr = [x for x in lt if x["team"] == Y and x["kind"] in TURRET and cheb(t, (x["x"], x["y"])) <= (1 if x["kind"] == "spike" else 3)
+                   and alive(x, h["died"])]
+            clear = max((x["died"] if x["died"] is not None else last for x in thr), default=h["died"])
             nxt = min((x["born"] for x in harv if (x["x"], x["y"]) == t and x["born"] >= h["died"]), default=None)
             blk = min((x["born"] for x in lt if x["team"] == Y and x["kind"] != "builder_bot" and (x["x"], x["y"]) == t
                        and x["born"] >= h["died"]), default=None)
             if nxt is not None and (blk is None or nxt <= blk):
-                reb.append({"r": h["died"], "lag": nxt - h["died"], "st": "rebuilt"})
+                reb.append({"r": h["died"], "lag": nxt - h["died"], "st": "rebuilt", "thr": len(thr),
+                            "lag_clear": nxt - clear if clear <= nxt else None})
             elif blk is not None:
                 reb.append({"r": h["died"], "lag": None, "st": "blocked", "blk": blk - h["died"]})
             else:
-                reb.append({"r": h["died"], "lag": None, "st": "none", "left": last - h["died"]})
+                reb.append({"r": h["died"], "lag": None, "st": "none", "left": last - h["died"], "thr": len(thr),
+                            "clear_left": (last - clear) if clear < last else 0})
         s["rebuild"] = reb
         out["sides"][X] = s
     return out
