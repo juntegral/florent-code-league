@@ -35,7 +35,7 @@ _G = [None]    # the current group while this file is read (import time only)
 # the section/key order of bots/v14/config.py DEFAULT, kept so that as_cfg's dict iterates as merged's did
 CFG_LAYOUT = (
     ("bots", ("n_open", "n_max", "respawn", "spawn_gap", "reserve_ti", "cull_idle", "idle_rounds", "eco_n_max",
-              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam")),
+              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam", "siege")),
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
@@ -59,7 +59,7 @@ CFG_LAYOUT = (
     ("cpu", ("soft_us", "hard_us")),
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
-    ("home", ("sense",)),
+    ("home", ("sense", "guard")),
     ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
     ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
@@ -72,7 +72,7 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
-    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk", "finish")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
@@ -88,6 +88,7 @@ CFG_LAYOUT = (
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
+    ("apron", ("core", "trap", "siege")),
     ("side", ("spike",)),
     ("reconnect", ("on", "seal", "retake", "preempt")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
@@ -272,6 +273,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "rvolt"): (223, 200, 84),
     ("econ.lambda", "rseen"): (223, 240, 77),
     ("medic", "on"): (226, 40, 77),
+    ("bots.siege", "spawn"): (226, 120, 77),
     ("rewatch", "reopen"): (227, 40, 77),
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
@@ -287,6 +289,19 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
     ("land.intercept", "arm"): (234, 120, 77),
+    ("land.intercept", "hold"): (234, 160, 77),   # v128: a builder stays home after seeing an intruder
+    ("home.guard", "see"): (250, 140, 20),     # v128: the core saw an enemy builder lingering by it late
+    ("home.guard", "spawn"): (250, 90, 20),    # v128: the core spawned a home guard toward it
+    ("home.guard", "hold"): (250, 190, 20),    # v128: a builder of mine was home (no guard spawned)
+    ("home.guard", "full"): (250, 40, 20),     # v128: no free worker number for a guard
+    ("core.apron", "spawn"): (253, 30, 150),   # v136: the core spawned its apron builder (surplus Ti, empty apron)
+    ("core.apron", "react"): (253, 60, 150),   # v136: the same at once for a hot tile (an enemy builder / building by it)
+    ("core.apron", "fill"): (253, 90, 150),    # v136: the apron builder built my barrier / spike on an apron tile
+    ("core.apron", "done"): (253, 120, 150),   # v136: the apron builder plays on as a normal builder
+    ("core.apron", "skip"): (253, 150, 150),   # v136: no spawn (hguard answers / a builder home / no number / no ring)
+    ("spike.trap", "refuse"): (253, 180, 150),  # v136: a build that would wall the builder in was refused
+    ("spike.duel", "finish"): (253, 210, 150),  # v136: unspike rebuilt / kept its spike on a nearly dead enemy one
+    ("core.siege", "fight"): (253, 240, 150),   # v136: heal-first off, every builder fights the turrets on my core
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -310,6 +325,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "spike"): (230, 160, 77),
     ("throw.raid", "walk"): (230, 200, 77),
     ("throw.raid", "broke"): (230, 240, 77),   # v122 commit: the siege raider holds (stock short of a barrier)
+    ("throw.raid", "heal"): (230, 250, 160),   # v132 heal: the raider tends / heals / gives up its spike
     ("throw.siege", "spike"): (236, 40, 120),
     ("throw.siege", "barrier"): (236, 80, 120),
     ("throw.siege", "wait"): (236, 120, 120),
@@ -408,6 +424,25 @@ _p("bots.lean", 0, SWITCH)
 _p("bots.lean_from", 80, SWITCH)
 # bots.lean_roam — v36: rounds of explore / guard / sweep turns after which a builder counts as idle under bots.lean.
 _p("bots.lean_roam", 20, SWITCH)
+# bots.siege — v137 (0 = off, the base): siege healers above bots.n_max. Off an economy map, every round the core's HP is
+#   below its maximum and below the HP 3 rounds before (it loses HP net of this round's heals) and the stock pays two
+#   builders + 40 (the same "the stock also pays for the heals" test as the alarm target in target_builders) on top of
+#   the base spawn's keep (reserve_ti + defend.core_reserve, the counter-sentinel's price while an enemy sentinel /
+#   gunner is within rush_r2; econ.tier's R* when larger: the answer that kills the shooter goes first), the core
+#   counts my builders on its 8 orthogonal ring tiles (the only tiles a heal of the core reaches: heal is orthogonal,
+#   fcode _types.py heal) as healers h, estimates the damage per round as the net loss per round + 4 h (HEAL_AMOUNT per
+#   healer) and, when h < ceil(damage / 4), spawns one builder on a free orthogonal ring tile out of the reach of an
+#   enemy spike it sees (spawn.safe's reach) - without a worker number (it plays as a builder.Builder with no number,
+#   the v129 / v134 free builder: defend, then the core heal, then explore; it never takes the board's tasks and never
+#   takes the cull). Value: the most such builders spawned in a game (a budget, not a live count).
+#   왜: server v85+ (docs/build-v137-builder-count-2026-12-02.md 3절): in our losses, rounds of "core losing HP while the
+#   stock pays two builders" 605 (distinct games), 452 of them at the bots.n_max = 6 cap, with 0.3-3.1 of those builders
+#   on the core's ring; our core died with 1,108-1,481 Ti in stock (dovre A Fable 2,510/1,990 Ti collected ahead, dovre
+#   B TF 3,820/3,010 ahead, aland B TF). Opponents in the same state (rich, sieged by us) held 5.7-12 builders and
+#   their cores lived to r1000 in 5/5 distinct games (Clankers tjorn B x2, lofoten A, samso B; TF dovre B).
+#   The budget 3: dovre A Fable r278-338, damage ~22 HP/r (net 10.7 + 2.9 heals x 4) needs 6 healers, 3 stood there.
+#   Marks: DL bots.siege spawn. 상태: switch.
+_p("bots.siege", 0, SWITCH)
 # eco_mode.pulse — on an economy map one builder destroys and rebuilds the harvester nearest the core every round.
 #   왜: docs/strategy-v2.md 다-7 item 3 (the top teams' end game on oresund/inari, 관측). 출처: docs/strategy-v2.md:382.
 #   상태: undecided.
@@ -1458,6 +1493,15 @@ _p("unspike.reserve", 5, UNDECIDED)
 #   _k_relink_alerts `spike`) and drops the tile when its feeder is gone too; unspike's zone source sorts by distance and
 #   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
 _p("unspike.trunk", 0, SWITCH)
+# unspike.finish — v136 (False = off, the base): (hp, tries). When my unspike spike is lost (mine_lost) or its clock runs out
+#   while the target enemy spike / building is in my sight with at most `hp` HP and no enemy builder on an orthogonal
+#   neighbour of it (nobody heals it: my strikes win the heal race), the builder does not let it go (no bad
+#   mark): it builds my spike beside it again (another spot when that one is taken), at most `tries` times per target.
+#   Mark: DL spike.duel finish.
+#   왜: user review 2026-12-02 02:4x ⑤ (docs/RULINGS.md): tjorn B vs O(1) (3a8dc32c g2) my spike (15,16) r53-65 against
+#   O(1)'s healed spike (14,17), which was down to 4 HP; my spike died r65 and the builder left - unspike's mine_lost drop
+#   marks the target bad for unspike.bad = 150 rounds. 출처: docs/build-v136-core-apron-2026-12-02.md. 상태: switch.
+_p("unspike.finish", False, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -2034,6 +2078,9 @@ _p("land.first", False, SWITCH)
 #   this builder's last turn too (a walker moves a tile a round, so the Chebyshev-1 rule holds all along its walk; server
 #   TF samso A v84-v88 stepped out of every new spike's reach and walked round, and the r20-26 spikes cost my (7,9) Ti
 #   harvester). Mark detail ` st=1`. 출처: docs/build-v121-samso-a-tf-stop-2026-12-01.md.
+#   v128: a tenth element `hold` (rounds; 0 / absent = off): a builder born at or after r_from that saw an enemy builder within r2 itself in the
+#   last `hold` rounds (from r_from, below its cap) stays within Chebyshev 2 of my core block instead of other work (mark
+#   DL land.intercept hold). 출처: docs/build-v128-dovre-a-fable-2026-12-02.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
@@ -2097,6 +2144,60 @@ _p("guard.zone", False, SWITCH)
 #   tjorn r2-r8, predicted to the round by the graph: docs/build-v131-movegraph-2026-12-02.md 3). 출처: 같은 문서.
 #   가설 (no server or puppet evidence that the guard loses to a hopping intruder yet). 상태: switch (False, no MAPCFG).
 _p("guard.hop", False, SWITCH)
+
+# =====================================================================================================================
+# home guard (v128, docs/build-v128-dovre-a-fable-2026-12-02.md): the core spawns a guard when an enemy builder lingers by
+# it late and no builder of mine is home. hguard.py (core_unit.turn, before the base's spawn)
+# =====================================================================================================================
+_g("hguard")
+
+# home.guard — v128 (False = off, the base): (r_from, cheb, stand, keep, cap, gap[, my core tile: that seat only]). From
+#   round r_from the core watches enemy builders within Chebyshev cheb of my core block; one that stays within Chebyshev
+#   1 of a tile seen in the core's last turn for `stand` turns in a row is an intruder. With an intruder, no builder of
+#   mine within Chebyshev cheb + 1 of the block, a free worker number and the stock keeping `keep` after the price, the
+#   core spawns one builder on the free ring tile nearest it (not in an enemy spike's reach), at most cap guards, one per
+#   gap rounds. The guard is an ordinary worker; land.intercept (same MAPCFG cell) makes it spike beside the intruder.
+#   Marks: DL home.guard see / spawn / hold / full.
+#   왜: server dovre A vs Fable Maximus v87-v92 (5 games, core lost r330-r338 while we led on Ti): its r80 builder stands
+#   by my core from r190 and builds the sentinel (4,5) r223; no builder of mine is within Chebyshev 5 of my core r190-r224
+#   and the core answers only after the first hit (r225-226). 출처: docs/fable-o1-losses-2026-12-01.md 1 (D),
+#   docs/build-v128-dovre-a-fable-2026-12-02.md. 상태: switch (False; MAPCFG dovre@2,2 only).
+_p("home.guard", False, SWITCH)
+
+# =====================================================================================================================
+# core apron (v136, docs/build-v136-core-apron-2026-12-02.md): no empty tile in front of my core when Ti is surplus, and a
+# spike at once on the tile an enemy builder walks up to. apron.py (core_unit.turn after home.guard; Builder branch
+# "apron" before the core heal; botcore wraps the builder controller for spike.trap)
+# =====================================================================================================================
+_g("apron")
+
+# apron.core — v136 (False = off, the base): (r_from, ch, keep, cap, gap[, opts]). From round r_from the core fills the
+#   empty tiles within Chebyshev ch of my core block (not ore, not two kept ring tiles, not a line tip, not an entrance
+#   unless opts "ent", never one that cuts the area's ways out) through one apron builder it spawns when the stock pays a
+#   builder + the barriers + keep (at most cap, gap rounds apart); a hot tile (an enemy builder within Chebyshev 2, or an
+#   enemy building stacked within Chebyshev 2 of my core beside it) spawns it at once and takes my spike; the front tiles
+#   take my spike while fewer than `spikes` of mine stand in the apron, then barriers; my harvesters' outlets stay open.
+#   opts: ring_keep (2), ent (False), react (True), keep_r (30), gap_r (6), fill (8), for (80), spikes (2), sd (False),
+#   seat ((x, y): that seat only).
+#   Coordination: no reactive spawn while home.guard is set for the seat and an enemy builder is in sight. Marks: DL
+#   core.apron spawn / react / fill / done / skip.
+#   왜: user review 2026-12-02 02:4x ④ (docs/RULINGS.md): dovre A vs Fable (8eb799a5 g3) my stock 1,075-1,365 Ti r190-r224
+#   with no builder home while Fable barriered my free entrances (4,3) r197 / (2,4) r199 and put sentinels on (4,5) r223,
+#   (5,3) r237, (2,5) r303 (tiles held only by my 5-HP mines): "do not leave empty space in front of our ground". 출처:
+#   docs/build-v136-core-apron-2026-12-02.md. 상태: switch (False; MAPCFG cells only).
+_p("apron.core", False, SWITCH)
+# apron.trap — v136 (False = off): a builder's can_build_* is False for a tile orthogonally beside it whose building would
+#   leave it no passable orthogonal neighbour (apron.TrapCT). Mark: DL spike.trap refuse.
+#   왜: user review ⑤: tjorn B (3a8dc32c g2) my builder built spikes (13,15) r72 and (14,14) r76 around its stand (13,14)
+#   (walls on the other two sides) and stood there to the end. 상태: switch.
+_p("apron.trap", False, SWITCH)
+# apron.siege — v136 (False = off): n. defense.rush's heal-first rule (a builder within heal_radius of my hurt core heals
+#   it and even-numbered builders never walk to answer, defend.rush) is off while n or more enemy sentinels / gunners are
+#   rush targets: every builder attacks one beside it, else walks beside one (or builds the rush spike). Mark: DL
+#   core.siege fight. 왜: user review ④: dovre A (8eb799a5 g3) r230-r329 my builders' actions by my core were 100% core
+#   heals (17-30 a 10-round band), 0 attacks, while sentinels (4,5) r274, (5,3) r286/294, (2,5) r303 (no free spike tile
+#   beside any: my conveyors and walls) shot 27 a round against 12 of heals. 상태: switch.
+_p("apron.siege", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.

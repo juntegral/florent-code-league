@@ -25,6 +25,7 @@ import antilau
 import icpt
 import sidespike
 import zguard
+import apron
 import foetrack
 import ring
 import deny
@@ -49,7 +50,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt", "ring", "rmine", "zguard", "sidespike")
+          "icpt", "ring", "rmine", "zguard", "sidespike", "apron")
 
 
 class Builder:
@@ -178,6 +179,9 @@ class Builder:
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
         self.raid_cfg = bool(cfg["raid"]["dry"])
+        self.ap_role = False      # core.apron (v136): the core spawned me as its apron builder (S_NEWNUM bit 13)
+        self.ap = None
+        self.ap_sd = False
         self.raider = False       # the core names me the raider (S_NEWNUM bits 21-24)
         self.raid_duel = 0        # a duel target is known at home (bit 25)
         self.raid_t = None        # the locked target tile (13.2 O9)
@@ -432,6 +436,8 @@ class Builder:
         self.board_closed = bclosed
         if self.num is None and ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32):
             self.num = ct.read_store(comms.S_NEWNUM) & 63
+            if self.cfg["apron"]["core"] and ct.read_store(comms.S_NEWNUM) & apron.APRON_BIT:
+                self.ap_role = True     # core.apron (v136): I am the core's apron builder
         if self.raid_cfg:
             on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
             self.raider = bool(on and self.num is not None and rn == self.num and self.head[2])
@@ -1809,6 +1815,10 @@ class Builder:
         self.ct = ct       # for run_dlog.py
         self.did = False
         self.read_comms(ct)
+        if self.ap_sd:
+            self.flush_log(ct, r)
+            ct.self_destruct()          # core.apron opts "sd" (v136): my apron work is done, no enemy builder in sight
+            return
         bo = bool(self.cfg["c3"]["narrow"] and self.head[2] and not self.eco)
         if bo != self.mem.blocked_on:
             self.mem.blocked_on = bo
@@ -1917,6 +1927,8 @@ class Builder:
                         # still comes first (emergency_due)
         elif not in_squad and self.rush is None and self._br("defend") and defend.defend(self, ct, r):
             st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
+        elif self.ap_role and not in_squad and not self.eco and self._br("apron") and apron.step(self, ct, r):
+            st = br = "apron"    # core.apron (v136): the apron builder fills the empty tiles in front of my core first
         elif self._br("emergency") and self.emergency(ct):
             st = br = "emergency"
             if self.mem.eturrets and not in_squad:
