@@ -6,6 +6,7 @@
 
 - **활성 봇(`bots/v15`)에 들어간 동작 변화 1개: `throw.raid` 자리 옵션 `"side"` = (10, 12, 0) — sognefjord 자리 A·B 두 칸에서만 켬**(자리 키 `sognefjord@2,11`, `sognefjord@32,11`). 새 메서드 `Raider.side_turn`/`side_tile`/`side_trapped`(`bots/v15/throwraid.py`). hallands B는 끔(주석 줄). 올리지 않음.
 - 서버(1절): Clankers 맞가시 198짝 중 192짝에 고치는 일꾼이 S 다음 라운드부터 붙고, 140짝은 습격자 4칸 안·T 칸 있음 — 방아쇠가 서버의 가장 흔한 꼴과 같다. 그 일꾼은 20라운드 안에 죽은 적이 거의 없다(4 / 198).
+- origin(서버 v105) 합친 뒤 sognefjord 두 자리 씨앗 1–3 53짝 다시: L→W 0, W→L 0, 예외·시간 초과 0(3.4절).
 - 시험(3절, 우리 자리 기준, 씨앗 1–6 짝 + 새 씨앗 7–12): 304짝 **L→W 3, W→L 3 — 모두 거울 hallands B**(바탕끼리도 12판 중 6승인 칸). **sognefjord A 108짝·B 96짝: W→L 0, L→W 0.** 다른 지도는 판까지 같음, 마지막 트리는 팔과 판까지 같음. 예외 0, 시간 초과 S0 1턴(다시 돌리니 0) / 바탕 2턴.
 - 켜졌나 → 노린 숫자(sognefjord A / B): T 248 / 137개, 그중 S가 T 뒤 20라운드 안에 죽음 225 / 107; 산 습격 가시 r500 5.6→6.9 / 2.3→3.9; 적 Ti 수집 r500 760→467 / 1,865→1,808; 맞가시 수명 중앙 323→240 / 692→360. 고치는 일꾼 B가 20라운드 안에 죽은 것은 A 12 / B 0 — 대개 떠난다(207 / 111). 인형 clk88a는 적 Ti r300 380→860로 나빠졌다(승패 같음).
 - v122 `commit` 다시 평가(4절): **켜지 않는다.** 자리 A: 거울 W→L 3/6(우리가 이기는 칸 → 새 패 0 규칙). 자리 B(TF 0–11 칸): 충실한 tf85b 인형 1→2 / 12(L→W 2, W→L 1)이지만 실제 팀 인형 clk71b가 W→L 2(씨앗 1·8) → 새 규칙의 "실제 팀 인형 새 패 0"을 못 지킴; SENTRY 자리 B W→L 5/6.
@@ -100,6 +101,14 @@
 | sognefjord A | TF 3–10, Clankers 4–4 (이기는 칸) | 새 패 0 | W→L 0 / 108 | **켬** |
 | sognefjord B | TF 0–11, Clankers 3–9, Fable 0–5, O(1) 4–0 | 새 패 0(충실 인형 이득이 없으면 완화 없음) | W→L 0 / 96 | **켬** |
 | hallands B | TF 0–12, Clankers 0–12, Fable 0–4, O(1) 0–5 (≤10%) | 완화 조건: 충실 인형 이득 + 실제 팀 인형 새 패 0 | 거울 W→L 3 / L→W 3; hallands B 충실 인형 없음(바탕이 세 인형 모두 이김) | **끔**(줄은 주석) |
+
+### 3.4 origin 합침 뒤 확인 (`jobs_merge.txt` → `res_merge.jsonl`, 표 `sum_merge.md`)
+
+origin(`bb03247`, 서버 v105: v140 sognefjord A 착지 구역 방어, v102 sognefjord B 착지 지뢰, v136 apron, v135 reconnect 등)을 합쳤다. `mapcfg.py`는 끝 덧붙임끼리 겹쳐 origin 덩이 뒤에 v141 줄을 두었다(`sognefjord@2,11`의 race.alt v140·land.intercept는 그대로, 그 위에 throw.raid만 얹힘). 바탕 = origin 머리(`mkup.py bb03247`, hash 2b754f4f8d6c3afc), 팔 = 합친 트리(hash f7e6a4f34285617b), 거울·인형 바탕도 origin 머리. sognefjord 두 자리 17상대 × 씨앗 1–3 + hallands B 거울·dovre B RUSHT 씨앗 1:
+
+- 53짝 **L→W 0, W→L 0**, 판 같음 14(hallands B·dovre B 포함), 예외 0, 시간 초과 0. `params_lint` 0, `upload_lint` 0.
+- 자리 A(27짝): T 42개, S가 20라운드 안에 죽음 35; 산 습격 가시 r300 5.0→6.7; 적 Ti r500 1,530→1,153; 맞가시 수명 중앙 397→152.
+- 자리 B(24짝, 합친 바탕은 24/24 승): T 42개, S 죽음 32; 산 가시 r500 4.7→6.6; 적 Ti r500 451→483(SENTRY B 540→1,647이 끌어올림, 승패 같음); 맞가시 수명 중앙 684→287.
 
 ## 4. v122 `commit` 다시 평가 (`sum_CM_s1-6.md`·`sum_CM_all.md`)
 
