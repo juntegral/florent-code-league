@@ -28,6 +28,10 @@ ARMS = {
            '(4, (5, 14), (5, 13), (7, 10), (8, 10), {"gate": "drop", "by": 6, "quiet": 5})})'],
     "QB": ['MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"pocket.spike": '
            '(4, (16, 14), (16, 13), (14, 10), (13, 10), {"gate": "drop", "by": 6, "quiet": 5})})'],
+    # LA: "late" - the core spawns on (5,14) at r6 only when S_CTRL holds DROP and it sees no enemy builder; launcher
+    #   (5,13) r7, thrown onto (7,10) r8 (even with an enemy on (8,10): the body blocks (7,10)), spike (8,10) when free.
+    "LA": ['MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": '
+           '(6, (5, 14), (5, 13), (7, 10), (8, 10), {"late": True, "by": 8, "quiet": 5})})'],
     # SA / SB: ungated (always thrown at r6), quiet 5.
     "SA": ['MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": '
            '(4, (5, 14), (5, 13), (7, 10), (8, 10), {"by": 6, "quiet": 5})})'],

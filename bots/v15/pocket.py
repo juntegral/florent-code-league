@@ -25,7 +25,13 @@ What (the seat's value, MAPCFG "<map>@<core>" only): (R, s, L, T, S, opts)
   its door (8,10), so nobody can build on T again while my spike stands, and S itself is taken). Then it stays on T
   and heals the spike when it is hurt, and builds it again when it is gone and S is free. With no spike built within
   10 rounds of landing (S taken) it self-destructs (the +20% builder scale goes).
-opts "racer" (seat A of tjorn, the shipped form): no spawn and no gate; the builder of mine that stands on s on a round
+opts "late" (v129, the shipped form on tjorn A: R 6): the spawn happens only when S_CTRL holds race_sched.DROP and the
+core sees no enemy builder (no blind spawn: a game without that is the base's game, bit for bit); no gate on the launcher,
+which throws without looking at S (T must be free): landed on the dead end T, the builder blocks T with its body while an
+enemy stands on S (a building needs a tile with no bot on it), and builds the spike on S once S is free. The trap rule
+waits while an enemy stands on S. On tjorn A: DROP r5, spawn r6, launcher r7, thrown r8 (TF is on (8,10) since r8 but
+builds on (7,10) at r9), spike (8,10) when TF steps off.
+opts "racer" (tested on tjorn A, left off): no spawn and no gate; the builder of mine that stands on s on a round
 R..by and sees an enemy builder inside "zone" (x0, y0, x1, y1) builds the launcher on L itself (Racer class); with no
 such enemy it plays its own turn, so the game is the base's game.
 opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
@@ -126,6 +132,13 @@ class Hook:
         R, s, L, T, S, o = self.st
         need = ct.get_builder_bot_cost() + ct.get_launcher_cost() + ct.get_spike_cost() + o.get("keep", 20)
         q = _P(s)
+        if o.get("late"):
+            # v129 "late": only once a race unit of mine has met an enemy unit (S_CTRL DROP, written last round) and my
+            # core sees no enemy builder (a landing by my core is answered at home); otherwise nothing at all happens
+            me = ct.get_team()
+            if ct.read_store(comms.S_CTRL) != race_sched.DROP or any(
+                    ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT for u in ct.get_nearby_units()):
+                return
         if ct.get_global_resources() < need or not ct.can_spawn(q):
             dl(self.cfg, ct, "pocket.spike", "skip", "spawn ti=%d" % ct.get_global_resources(), s)
             return
@@ -156,7 +169,7 @@ class PocketLauncher:
             if ct.can_act():
                 me = ct.get_team()
                 u = ct.get_tile_builder_bot_id(_P(s))
-                if u is not None and ct.get_team(u) == me and not _enemy_on(ct, S) and self.gate(ct, me) \
+                if u is not None and ct.get_team(u) == me and (o.get("late") or (not _enemy_on(ct, S) and self.gate(ct, me))) \
                         and ct.can_launch(_P(s), _P(T)):
                     ct.launch(_P(s), _P(T))
                     dl(self.cfg, ct, "pocket.spike", "throw", "to=%d,%d" % T, T)
@@ -336,7 +349,7 @@ class PocketBuilder:
             self.spiked = True
             dl(self.cfg, ct, "pocket.spike", "spike", "at=%d,%d ti=%d" % (S[0], S[1], ct.get_global_resources()), S)
             return
-        if not self.spiked and self.land_r is not None and r - self.land_r > TRAP:
+        if not self.spiked and self.land_r is not None and r - self.land_r > TRAP and not _enemy_on(ct, S):
             dl(self.cfg, ct, "pocket.spike", "skip", "trapped", T)
             self.bye = True
 
