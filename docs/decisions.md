@@ -2258,3 +2258,9 @@
 - 로컬: dovre B 72짝 L→W 2 W→L 0(다시 이음 134→193, 중앙 시간 269→111, 끝 Ti 3,863→4,431); samso B 54짝 L→W 13 W→L 1(RUSHT s3)(끝 Ti 2,533→3,077). 다른 칸 판마다 같음(heimaey A 포함). hallands B·sognefjord B는 새 패로 끔, 모든 지도 켜기는 L→W 6 W→L 10.
 - 메인 점검(bots.siege와 겹침 포함): dovre·samso 두 자리 RUSHT·CUTT 6승(us), 예외 0, 시간 초과 0(최대 2.7 ms), lint 0.
 - 예측(K5): dovre B·samso B 상위 팀 상대 6판 중 새 1승 이상 0.3; 채점은 광석 회복 비율(바탕 0.36).
+
+## 2026-12-02 05:5x UTC — v139 길 찾기 고침: 켜지 않음
+- 결함 확인: (a) 안 본 칸을 통과 가능으로 읽음(nav._walk·walk_cost, spikes.spot_ok — 습격자가 벽 (14,8)을 고른 까닭 — 서는 칸 12곳, foetrack._dist, chain_bfs, throwraid.passable); (b) 부딪힘 때 3라운드 막고 8라운드 우회 유지.
+- `nav.known_terrain`(맵 벽·구덩이를 미리 씀): 리뷰 인형 clk85_dovre_B에서 첫 습격 가시 r72→r35, 적 코어 도착 r180→r58, 되돌기 40→10. 그러나 습격자가 일찍 Ti를 써서 집 지뢰(ring.cover)가 안 깔림 → heimaey·samso B·dovre A/B·andoya A 등 이기는 칸에서 새 패. 이득은 대부분 거울뿐. `nav.bump_wait`·"raid" 꼴은 새 패 더 많음 → 거부.
+- 판정: 꺼 둠(새 규칙에서도 이기는 칸 새 패, 지는 칸은 인형 이득 없음). lofoten A·senja A는 거울 이득뿐이라 증거 부족.
+- 교훈: 길 찾기를 빠르게 하면 Ti를 쓰는 시점이 바뀌어 다른 일(집 지뢰)이 굶는다 — 길 찾기와 돈 배분은 함께 봐야 함. 길목 지뢰를 r38 전에 깔려면 choke "from"을 앞당기는 별도 설정이 필요.
