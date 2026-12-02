@@ -13,8 +13,7 @@ from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
 HEAL_SPAWN = False      # spawn healers when the core is under fire: off (dev e29: 11/96 against 19/96 without)
-B0_BIG4 = False         # 4 opening builders on big maps: rejected (seed-2 pairs vs e33: +4 -6, b161 economy)
-SIEGE_AMMO = 120         # 60 (r40): +5 -4 alone, +8 -8 with LEVER (seed-2 pairs vs e33): not accepted
+SIEGE_AMMO = 120
 SIEGE_R = 50
 
 
@@ -51,7 +50,7 @@ class Core:
             return 3
         if a < 560:
             return 4
-        return 4 if B0_BIG4 else 5
+        return 5
 
     def turn(self, ct):
         r = ct.get_current_round()
