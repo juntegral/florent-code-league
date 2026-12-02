@@ -34,6 +34,17 @@ builds on (7,10) at r9), spike (8,10) when TF steps off.
 opts "racer" (tested on tjorn A, left off): no spawn and no gate; the builder of mine that stands on s on a round
 R..by and sees an enemy builder inside "zone" (x0, y0, x1, y1) builds the launcher on L itself (Racer class); with no
 such enemy it plays its own turn, so the game is the base's game.
+opts "eye" (v146, docs/build-v146-tjorn-b-pocket-2026-12-02.md): value R1 (a round). The launcher form without the blind
+spawn at R: on the first core turn of rounds R..R1 on which my core sees an enemy builder or S_CTRL holds race_sched.DROP,
+the Hook spawns the pocket builder on s (stock >= builder + launcher + spike + keep, else again next round; once a game).
+Every later step counts from that spawn round X instead of R: launcher on L at X + 1, throw at X + 2 (last try X + 3; no
+gate and no look at S, as "late": landed on the dead end T the builder blocks T with its body while an enemy stands on
+S), spike on S once S is free. Why: the blind r1 form costs ~100 Ti at r1 and +30 % cost scale (a builder 20 % + a spike
+10 %) for the whole game; with that, the base's strike / raid.pass spikes come late and RUSHT s1-2 / CUTT s2 were lost
+(the core's own spawns kept their rounds: r15-17 with RUSHT / CUTT, r7-9 with the TF puppet, with the line on or off).
+A game in which no enemy builder comes into my core's sight by R1 (RUSHT, CUTT) is the base's game, bit for bit. The
+pocket builder is the builder on s whose first turn is in R + 1..R1 + 1 and whose id the normal core did not name in
+S_NEWID. Mark: spawn "eye at=... ti=...".
 opts "walk" (v134, docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md): seat B's own answer for seat A. No launcher, no
 throw: the value is (R, s, None, T, S, {"walk": (g1, g2, ...), "by": R1, "for": N}). On each core turn of rounds R..R1
 the core looks at T; the first round it sees an enemy building on T (a builder only passing over S does not count: the
@@ -49,6 +60,10 @@ healer on (8,10) gives back (R-SPK-01, R-HEAL-01). Seat B does it already throug
 builder spawned r8-10 after the race drop, counter-sentinel r25); seat A has no free builder then (its four race
 builders keep their order to r71) and no ammo (no Voltium harvester before r60), so its first spike came at r50.
 A game in which nobody holds T or S by R1 is the base's game, bit for bit.
+opts "pre" with "walk" (v145, docs/build-v145-front-defense-2026-12-02.md): the same walker without waiting for the
+enemy: the core spawns it on the first round R..R1 the stock pays (no look at T / S), and it spikes the listed tiles
+whether or not the pocket is held (no "clear" end) - my spikes stand on the pocket's side before the enemy's builder
+comes (user 2026-12-02: "스파이크를 먼저 그 길목에 배치"). Mark: spawn "walk pre at=...".
 opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
 launcher may throw, default R + 3); "quiet" (once the spike stands whole and no enemy builder has been in sight for this
 many rounds, the pocket builder self-destructs: its +20% scale and its builder slot go back; None = it stays).
@@ -140,14 +155,42 @@ def make_unit(ct, cfg, make_fallback):
     p = ct.get_position()
     if o.get("walk"):
         # v134: a builder on its first turn on s in rounds R+1..by+1 while the pocket is held is the one the Hook spawned
-        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= o.get("by", R) + 1 and held(ct, T, S):
+        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= o.get("by", R) + 1 and (o.get("pre") or held(ct, T, S)):
             return PocketWalker(ct, cfg, st, make_fallback)
+        return None
+    if o.get("eye") is not None:
+        # v146 "eye": the spawn round X is not fixed; the builder (first turn X + 1) and the launcher (first turn X + 2)
+        # count from it
+        R1 = o["eye"]
+        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= R1 + 1 and \
+                ct.read_store(comms.S_NEWID) != (ct.get_id() & comms.M32):
+            return PocketBuilder(ct, cfg, _at(st, r - 1), make_fallback)
+        if et == EntityType.LAUNCHER and (p.x, p.y) == L and R + 2 <= r <= R1 + 2:
+            return PocketLauncher(ct, cfg, _at(st, r - 2))
         return None
     if et == EntityType.BUILDER_BOT and r == R + 1 and (p.x, p.y) == s and not o.get("racer"):
         return PocketBuilder(ct, cfg, st, make_fallback)
     if et == EntityType.LAUNCHER and (p.x, p.y) == L and R + 1 <= r <= R + 4:
         return PocketLauncher(ct, cfg, st)
     return None
+
+
+def _at(st, X):
+    """v146 "eye": the seat value with R set to the actual spawn round X (launcher X + 1, last throw X + 3)."""
+    R, s, L, T, S, o = st
+    return X, s, L, T, S, dict(o, by=X + 3, late=True)
+
+
+def _eye_seen(ct):
+    """v146 "eye": my core sees an enemy builder, or a race unit of mine met an enemy unit (S_CTRL DROP)."""
+    try:
+        if ct.read_store(comms.S_CTRL) == race_sched.DROP:
+            return True
+        me = ct.get_team()
+        return any(ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT
+                   for u in ct.get_nearby_units())
+    except Exception:
+        return False
 
 
 class Hook:
@@ -166,9 +209,19 @@ class Hook:
         if self.st is not None and self.st[5].get("walk"):
             R, s, L, T, S, o = self.st
             r = ct.get_current_round()
-            if not self.walked and R <= r <= o.get("by", R) and held(ct, T, S, built=True):
+            if not self.walked and R <= r <= o.get("by", R) and (o.get("pre") or held(ct, T, S, built=True)):
                 try:
                     self.spawn_walker(ct)
+                except Exception:
+                    pass
+            self.inner.turn(ct)
+            return
+        if self.st is not None and self.st[5].get("eye") is not None:
+            R, s, L, T, S, o = self.st
+            r = ct.get_current_round()
+            if not self.walked and R <= r <= o["eye"] and _eye_seen(ct):
+                try:
+                    self.spawn_eye(ct)
                 except Exception:
                     pass
             self.inner.turn(ct)
@@ -197,16 +250,29 @@ class Hook:
         ct.spawn_builder(q)
         dl(self.cfg, ct, "pocket.spike", "spawn", "at=%d,%d" % s, s)
 
-    def spawn_walker(self, ct):
-        """v134 "walk": the walker on s, once, when the stock pays a builder and one spike per listed tile (+ keep)."""
+    def spawn_eye(self, ct):
+        """v146 "eye": the pocket builder on s, once, when the stock pays a builder + a launcher + a spike + keep."""
         R, s, L, T, S, o = self.st
-        need = ct.get_builder_bot_cost() + len(o["walk"]) * ct.get_spike_cost() + o.get("keep", 20)
+        need = ct.get_builder_bot_cost() + ct.get_launcher_cost() + ct.get_spike_cost() + o.get("keep", 20)
         q = _P(s)
         if ct.get_global_resources() < need or not ct.can_spawn(q):
             return              # tried again next round while the window lasts
         ct.spawn_builder(q)
         self.walked = True
-        dl(self.cfg, ct, "pocket.spike", "spawn", "walk at=%d,%d ti=%d" % (s[0], s[1], ct.get_global_resources()), s)
+        dl(self.cfg, ct, "pocket.spike", "spawn", "eye at=%d,%d ti=%d" % (s[0], s[1], ct.get_global_resources()), s)
+
+    def spawn_walker(self, ct):
+        """v134 "walk": the walker on s, once, when the stock pays a builder and one spike per listed tile (+ keep)."""
+        R, s, L, T, S, o = self.st
+        each = ct.get_mine_cost() if o.get("kind") == "mine" else ct.get_spike_cost()   # v146 "kind": "mine"
+        need = ct.get_builder_bot_cost() + len(o["walk"]) * each + o.get("keep", 20)
+        q = _P(s)
+        if ct.get_global_resources() < need or not ct.can_spawn(q):
+            return              # tried again next round while the window lasts
+        ct.spawn_builder(q)
+        self.walked = True
+        dl(self.cfg, ct, "pocket.spike", "spawn", "walk%s at=%d,%d ti=%d" % (" pre" if o.get("pre") else "", s[0], s[1],
+                                                                     ct.get_global_resources()), s)
 
 
 class PocketWalker:
@@ -220,6 +286,7 @@ class PocketWalker:
         self.inner = None
         self.r0 = ct.get_current_round()
         self.todo = [tuple(g) for g in st[5]["walk"]]
+        self.mine = st[5].get("kind") == "mine"   # v146: the walker lays mines, not spikes (user: one mine on the door)
         self.t0 = None              # round the head of todo became the head
         self.stats = {}
         self.n_mines = 0
@@ -251,7 +318,7 @@ class PocketWalker:
         r = ct.get_current_round()
         if r > self.r0 + o.get("for", 25):
             return "time"
-        if not held(ct, self.st[3], self.st[4]):
+        if not o.get("pre") and not held(ct, self.st[3], self.st[4]):
             return "clear"          # no enemy building on T, no enemy builder on S: the next spike is not needed
         me = ct.get_team()
         while self.todo:
@@ -279,9 +346,17 @@ class PocketWalker:
         pos = ct.get_position()
         if abs(pos.x - g[0]) + abs(pos.y - g[1]) == 1:
             P = _P(g)
-            if ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P):
-                ct.build_spike(P)
-                dl(self.cfg, ct, "pocket.spike", "spike", "walk at=%d,%d ti=%d" % (g[0], g[1], ct.get_global_resources()), g)
+            if getattr(self, "mine", False):
+                ok = ct.can_act() and ct.get_global_resources() >= ct.get_mine_cost() and ct.can_build_mine(P)
+                if ok:
+                    ct.build_mine(P)
+            else:
+                ok = ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P)
+                if ok:
+                    ct.build_spike(P)
+            if ok:
+                dl(self.cfg, ct, "pocket.spike", "spike", "walk%s at=%d,%d ti=%d" % (" mine" if self.mine else "", g[0], g[1],
+                                                                                    ct.get_global_resources()), g)
                 self.todo.pop(0)
                 self.t0 = None
             return None             # built, or wait beside it (a bot on g, the stock, the cooldown)

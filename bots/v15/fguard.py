@@ -51,13 +51,28 @@ What (setting (R, s, walls, zone, cap, wait_by, quiet, by), one seat's MAPCFG ce
   has come by round wait_by ("none"), when `quiet` rounds passed with nothing for it after it saw one ("quiet"), or at
   round `by` ("time"). The end mark is printed the turn before (a unit's output of the turn it self-destructs is not
   kept in the replay; "... next"); a later mark of the guard means that end did not come.
-Marks: DL front.guard spawn / wall / spike / counter / heal / attack / rebuild / see (the first intruder) / end."""
+Marks: DL front.guard spawn / wall / spike / counter / heal / attack / rebuild / see (the first intruder) / end.
+
+v145 (docs/build-v145-front-defense-2026-12-02.md): front.auto (a dict of options, AUTO) is the same guard with no listed
+tiles: the core spawns it (Hook.auto_spawn) on a scripted seat in rounds 0..until when the script spawns nothing that
+round and the stock pays a builder + reserve, on a free ring tile the script does not use then, nearest the map centre
+first, and names its id XOR GMAGIC in S_NEWID (make_unit). It also blocks a walking intruder (my mine on its next tile
+when I stand beside it, else it stands by it: DL front.guard mine / shadow) and attacks an enemy barrier on my core ring,
+an ore or beside my line; its intruder spikes / mines / fills leave `keep` Ti to the economy. front.fill n (with either
+guard): my barrier on up to n empty tiles within Chebyshev 1 (diagonals too) of a core-side harvester that delivers, not
+an ore's outlet, not the ring, not the order's tiles, never cutting the walk round it (DL front.guard fill)."""
 from fcode import EntityType, Environment, Position
 
+import comms
 import mines
 import race_sched
 from run_dlog import dl
 
+GMAGIC = 0x6A4D0145  # v145 front.auto: the core names the guard's id XOR GMAGIC in S_NEWID (enddump has its own MAGIC)
+ORE = (Environment.ORE_TITANIUM, Environment.ORE_VOLTIUM)
+LINE = (EntityType.CONVEYOR, EntityType.SPLITTER, EntityType.CORE)
+AUTO = {"n": 1, "scripted": True, "keep": 60, "gap": 3, "until": 30, "reserve": 100, "zone": 3, "cap": 4, "mines": 2,
+        "wait_by": 80, "quiet": 15, "by": 250}
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 N8 = tuple((dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)
 FRONT = 6           # Chebyshev from my core block: the core-side pieces (the counts' radius, run143.py)
@@ -69,11 +84,18 @@ PIECES = (EntityType.HARVESTER, EntityType.CONVEYOR, EntityType.SPLITTER, Entity
 
 def seat(cfg):
     v = cfg["front"]["guard"]
+    fill = cfg["front"]["fill"]
     if not v:
-        return None
+        a = cfg["front"]["auto"]
+        if a is False or a is None:
+            return None
+        o = dict(AUTO, **(a if isinstance(a, dict) else {}))
+        # v145 front.auto: no listed tiles; the spawn round and tile are the core's choice (Hook.auto_spawn)
+        return {"R": None, "s": None, "walls": [], "zone": o["zone"], "cap": o["cap"], "wait_by": o["wait_by"],
+                "quiet": o["quiet"], "by": o["by"], "auto": o, "fill": fill, "mines": o["mines"]}
     R, s, walls, zone, cap, wait_by, quiet, by = v[:8]
     return {"R": R, "s": tuple(s), "walls": [tuple(w) for w in walls], "zone": zone, "cap": cap,
-            "wait_by": wait_by, "quiet": quiet, "by": by}
+            "wait_by": wait_by, "quiet": quiet, "by": by, "auto": None, "fill": fill, "mines": 0}
 
 
 TAKE = (EntityType.MINE, EntityType.BARRIER)    # order builds a guard's spike may take the tile of (not its line)
@@ -83,7 +105,7 @@ def built_already(cfg, ct, et, p):
     """race_sched: True when front.guard is on and my building already holds p for the order's build of kind et: the
     same kind (the guard's wall), or a spike of mine on the tile of an order mine / barrier (the guard's spike there
     does that tile's defence): the order's build counts as done instead of waiting STUCK rounds."""
-    if not cfg["front"]["guard"]:
+    if not cfg["front"]["guard"] and cfg["front"]["auto"] is False:
         return False
     try:
         i = ct.get_tile_building_id(p)
@@ -99,10 +121,28 @@ def make_unit(ct, cfg, make_fallback):
     st = seat(cfg)
     if st is None or ct.get_entity_type() != EntityType.BUILDER_BOT:
         return None
+    if st["auto"] is not None:
+        try:
+            if ct.read_store(comms.S_NEWID) == (ct.get_id() ^ GMAGIC) & comms.M32:
+                return Guard(ct, cfg, st)
+        except Exception:
+            pass
+        return None
     r = ct.get_current_round()
     p = ct.get_position()
     if st["R"] <= r <= st["R"] + 1 and (p.x, p.y) == st["s"]:
         return Guard(ct, cfg, st)
+    return None
+
+
+def _core_inner(u):
+    """The scripted core under the hooks (pocket / throw.raid wrappers keep it as .inner)."""
+    for _ in range(8):
+        if u is None:
+            return None
+        if isinstance(u, race_sched.RaceCore) or "sched_on" in u.__dict__:
+            return u
+        u = u.__dict__.get("inner")
     return None
 
 
@@ -113,13 +153,97 @@ class Hook:
         self.inner = inner
         self.cfg = cfg
         self.st = seat(cfg)
+        self.spawned = 0          # v145 front.auto: guards spawned (at most n, gap rounds apart)
+        self.next_r = 0
+        self.use = {}
+        self.ring = []          # v145 front.auto: ring tiles the guard may be born on, best first
+        if self.st is not None and self.st["auto"] is not None:
+            try:
+                self.ring = self.auto_ring(ct)
+            except Exception:
+                self.ring = []
 
     def __getattr__(self, k):
         return getattr(self.__dict__["inner"], k)
 
+    def auto_ring(self, ct):
+        """Ring tiles of my core (Chebyshev 1 of its 2x2 block) that no script spawns on, the tile nearest the map centre
+        first (the side the enemy comes from); self.use = the script's walk / build tiles -> rounds (a tile in use
+        within a few rounds of the spawn is passed over in auto_spawn)."""
+        p = ct.get_position()
+        cx, cy = p.x, p.y
+        W, H = ct.get_map_width(), ct.get_map_height()
+        busy = set()
+        self.use = {}
+        try:
+            name = self.cfg["race"]["sched"]
+            o = race_sched.seat_for_cfg(self.cfg, name, cx, cy) if name else None
+        except Exception:
+            o = None
+        if o:
+            for _r, x, y in o["spawns"]:
+                busy.add((x, y))
+            for ops in o["ops"].values():
+                for a in race_sched._expand(ops):
+                    if a[0] == "m":
+                        self.use.setdefault((a[2], a[3]), []).append(a[1])
+                    elif a[0] == "b":
+                        self.use.setdefault((a[3], a[4]), []).append(a[1])
+        out = []
+        for x in range(cx - 1, cx + 3):
+            for y in range(cy - 1, cy + 3):
+                if cx <= x <= cx + 1 and cy <= y <= cy + 1:
+                    continue
+                if not (0 <= x < W and 0 <= y < H) or (x, y) in busy:
+                    continue
+                out.append(((x - (W - 1) / 2.0) ** 2 + (y - (H - 1) / 2.0) ** 2, (x, y)))
+        out.sort()
+        return [t for _d, t in out]
+
+    def auto_spawn(self, ct, r):
+        """v145 front.auto: the guard's spawn (once a game): rounds 0..until, no script spawn due this round, the stock
+        pays a builder + reserve, a ring tile is free."""
+        a = self.st["auto"]
+        if self.spawned >= a["n"] or r > a["until"] or r < self.next_r:
+            return
+        u = _core_inner(self.inner)
+        if isinstance(u, race_sched.RaceCore) and u.fb is None:
+            sp = u.seat["spawns"]
+            if u.next < len(sp) and sp[u.next][0] <= r:
+                return          # the order's spawn is due: it goes first
+        elif u is not None and u.__dict__.get("sched_on") and u.__dict__.get("sched"):
+            if any(sr == r for sr, _x, _y in u.sched["spawns"]):
+                return
+        elif a["scripted"]:
+            return              # a normal core spends its own stock on builders: only a scripted core's stock lies idle
+        cost = ct.get_builder_bot_cost()
+        ti = ct.get_global_resources()
+        if ti < cost + a["reserve"]:
+            return
+        for t in self.ring:
+            if any(r - LAG <= ru <= r + 2 * AHEAD for ru in self.use.get(t, ())):
+                continue            # the script walks or builds there now
+            q = Position(t[0], t[1])
+            try:
+                if not ct.can_spawn(q):
+                    continue
+                nid = ct.spawn_builder(q)
+            except Exception:
+                continue
+            ct.write_store(comms.S_NEWID, (nid ^ GMAGIC) & comms.M32)
+            self.spawned += 1
+            self.next_r = r + a["gap"]
+            dl(self.cfg, ct, "front.guard", "spawn", "auto at=%d,%d ti=%d" % (t[0], t[1], ti), t)
+            return
+
     def turn(self, ct):
         st = self.st
-        if st is not None and ct.get_current_round() == st["R"]:
+        if st is not None and st["auto"] is not None:
+            try:
+                self.auto_spawn(ct, ct.get_current_round())
+            except Exception:
+                pass
+        elif st is not None and ct.get_current_round() == st["R"]:
             try:
                 q = Position(st["s"][0], st["s"][1])
                 if ct.get_global_resources() >= ct.get_builder_bot_cost() and ct.can_spawn(q):
@@ -156,6 +280,8 @@ class Guard:
         self.moves = {}         # order: tile -> rounds a race builder steps there
         self.builds = {}        # order: tile -> round a race builder builds there
         self.done = set()       # walls built
+        self.fill_bad = set()   # v145 front.fill: tiles it could not reach
+        self.keep = st["auto"]["keep"] if st.get("auto") else 0   # v145: Ti the intercept / fill / mine leave
         self.prev, self.prev_r = set(), -9
         try:
             me = ct.get_team()
@@ -414,12 +540,157 @@ class Guard:
             b = min(still, key=lambda q: min([_cheb(q, t) for t in live] or [9]))
             if self.intercept(ct, r, b, intr, live):
                 return None
+        auto = st["auto"] is not None
+        if auto:
+            # v145 front.auto: a walking intruder - my mine on its next tile when I stand beside that tile, else I walk
+            # to stand by it (Chebyshev 2, out of enemy spike reach, on my pieces' side) so the spike goes in at once
+            # when it stops; an enemy builder a few tiles further out is shadowed the same way
+            near = [b for b in self.en_b if b not in still and
+                    (any(_cheb(b, t) <= zone + 3 for t in live) or self.core_d(b) <= zone + 3)]
+            if near:
+                self.busy = r
+                if self.walk_block(ct, r, near, prev, live):
+                    return None
         if self.rebuild(ct, r):
             return None
         if self.walls(ct, r):
             return None
+        if st["fill"] and self.fill(ct, r, live):
+            return None
+        if auto and self.enemy_walls(ct, r, live):
+            return None
         self.idle(ct, r, live)
         return None
+
+    # ------------------------------------------------------------------ v145 front.auto / front.fill
+    def walk_block(self, ct, r, near, prev, live):
+        b = min(near, key=lambda q: min([_cheb(q, t) for t in live] or [self.core_d(q)]))
+        # its last step: a tile it stood on last turn, orthogonally beside it
+        pb = [p for p in prev if abs(p[0] - b[0]) + abs(p[1] - b[1]) == 1]
+        if pb and self.n_mines < self.st["mines"]:
+            nxt = (2 * b[0] - pb[0][0], 2 * b[1] - pb[0][1])
+            if abs(nxt[0] - self.here[0]) + abs(nxt[1] - self.here[1]) == 1 and self.free_spot(ct, nxt, r):
+                P = Position(nxt[0], nxt[1])
+                try:
+                    if ct.can_act() and self.can_pay(ct, ct.get_mine_cost() + self.keep) and ct.can_build_mine(P):
+                        ct.build_mine(P)
+                        self.n_mines += 1
+                        self.bld[nxt] = (True, EntityType.MINE)
+                        dl(self.cfg, ct, "front.guard", "mine", "at=%d,%d foe=%d,%d ti=%d" % (
+                            nxt[0], nxt[1], b[0], b[1], ct.get_global_resources()), nxt, self)
+                        return True
+                except Exception:
+                    pass
+        if _cheb(b, self.here) == 2 and not any(_cheb(self.here, e) <= 1 for e in self.en_sp):
+            return True         # standing by it already: wait here
+        goals = set()
+        for dx in range(-2, 3):
+            for dy in range(-2, 3):
+                t = (b[0] + dx, b[1] + dy)
+                if max(abs(dx), abs(dy)) != 2 or not self.walkable(ct, t) or self.order_soon(t, r):
+                    continue
+                if any(_cheb(t, e) <= 1 for e in self.en_sp) or self.bld.get(t) == (True, EntityType.MINE):
+                    continue
+                goals.add(t)
+        if not goals:
+            return False
+        # the stands on my pieces' side first
+        dmin = min(min([_cheb(t, q) for q in live] or [self.core_d(t)]) for t in goals)
+        goals = set(t for t in goals if min([_cheb(t, q) for q in live] or [self.core_d(t)]) <= dmin + 1)
+        p = self.path_len(ct, goals, 200)
+        if p is None or p[0] > 8:
+            return False
+        if self.step_to(ct, p[1]):
+            dl(self.cfg, ct, "front.guard", "shadow", "foe=%d,%d" % b, b, self)
+        return True
+
+    def fill_ok(self, ct, t, r):
+        """t may take my barrier: empty plain ground in sight, not my core ring, not a tile the order uses, not an
+        ore's outlet, and its passable orthogonal neighbours stay joined without it (a walk within 3 tiles)."""
+        if self.core_d(t) <= 1 or t == self.here or not self.free_spot(ct, t, r) or self.order_steps(t, r):
+            return False
+        nb = []
+        for dx, dy in N4:
+            n = (t[0] + dx, t[1] + dy)
+            if not self.inb(n):
+                continue
+            e = self.env.get(n)
+            if e in ORE and self.bld.get(n) is None:
+                return False    # a free ore beside it: its harvester's outlet may need t
+            if n == self.here or self.walkable(ct, n):
+                nb.append(n)
+        if len(nb) <= 1:
+            return True
+        seen = {nb[0]}
+        q = [nb[0]]
+        i = 0
+        while i < len(q):
+            c = q[i]
+            i += 1
+            for dx, dy in N4:
+                n = (c[0] + dx, c[1] + dy)
+                if n in seen or n == t or _cheb(n, t) > 3:
+                    continue
+                if n != self.here and not self.walkable(ct, n):
+                    continue
+                seen.add(n)
+                q.append(n)
+        return all(n in seen for n in nb)
+
+    def fill(self, ct, r, live):
+        if len(self.done) >= self.st["fill"] + len(self.st["walls"]):
+            return False
+        cands = []
+        for h in live:
+            if self.front.get(h) != EntityType.HARVESTER:
+                continue
+            # it delivers: an orthogonal conveyor / splitter / core of mine beside it
+            if not any(self.bld.get((h[0] + dx, h[1] + dy), (None, None))[0] is True and
+                       self.bld[(h[0] + dx, h[1] + dy)][1] in LINE for dx, dy in N4):
+                continue
+            for dx, dy in N8:
+                t = (h[0] + dx, h[1] + dy)
+                if t in self.done or t in self.fill_bad:
+                    continue
+                cands.append((_cheb(t, self.here), t))
+        cands.sort()
+        for _d, t in cands[:6]:
+            if not self.fill_ok(ct, t, r):
+                continue
+            res = self.go_act(ct, r, t, "fill")
+            if res == "at":
+                P = Position(t[0], t[1])
+                if ct.can_act() and self.can_pay(ct, ct.get_barrier_cost() + self.keep) and ct.can_build_barrier(P):
+                    ct.build_barrier(P)
+                    self.done.add(t)
+                    self.bld[t] = (True, EntityType.BARRIER)
+                    dl(self.cfg, ct, "front.guard", "fill", "at=%d,%d ti=%d" % (t[0], t[1], ct.get_global_resources()),
+                       t, self)
+                return True
+            if res == "moved":
+                return True
+            self.fill_bad.add(t)
+        return False
+
+    def enemy_walls(self, ct, r, live):
+        """An enemy barrier on my core ring (Chebyshev 2 of my block), on an ore by my core side, or orthogonally
+        beside a front piece of mine: attack it (2 Ti a hit)."""
+        best = None
+        for t, et in self.en_bld.items():
+            if et != EntityType.BARRIER or self.core_d(t) > FRONT:
+                continue
+            on_ore = self.env.get(t) in ORE
+            by_line = any(abs(t[0] - q[0]) + abs(t[1] - q[1]) == 1 for q in live)
+            if not (self.core_d(t) <= 2 or on_ore or by_line):
+                continue
+            if any(_cheb(t, e) <= 1 for e in self.en_sp):
+                continue
+            k = (_cheb(t, self.here), t)
+            if best is None or k < best:
+                best = k
+        if best is None:
+            return False
+        return self.hit_building(ct, r, best[1])
 
     # ------------------------------------------------------------------ actions
     def can_pay(self, ct, cost):
@@ -431,7 +702,7 @@ class Guard:
             res = self.go_act(ct, r, t, mark)
             if res == "at":
                 P = Position(t[0], t[1])
-                if ct.can_act() and self.can_pay(ct, ct.get_spike_cost()) and ct.can_build_spike(P):
+                if ct.can_act() and self.can_pay(ct, ct.get_spike_cost() + (self.keep if mark != "counter" else 0)) and ct.can_build_spike(P):
                     ct.build_spike(P)
                     self.n_sp += 1
                     self.bld[t] = (True, EntityType.SPIKE)

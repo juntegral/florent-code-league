@@ -77,7 +77,7 @@ CFG_LAYOUT = (
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute", "tree", "alt", "own_rt")),
+              "reroute", "tree", "alt", "detach", "own_rt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -88,7 +88,7 @@ CFG_LAYOUT = (
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
-    ("front", ("guard",)),
+    ("front", ("guard", "auto", "fill")),
     ("apron", ("core", "trap", "siege")),
     ("side", ("spike",)),
     ("reconnect", ("on", "seal", "retake", "preempt")),
@@ -354,6 +354,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("front.guard", "attack"): (249, 140, 160),   # it attacks an enemy spike / an enemy building on my line tile
     ("front.guard", "rebuild"): (249, 160, 160),  # it builds a lost core-side harvester again
     ("front.guard", "end"): (249, 180, 160),      # it self-destructs (why=none / quiet / time)
+    ("front.guard", "fill"): (249, 200, 160),     # v145 front.fill: my barrier on an empty tile beside a core-side harvester
+    ("front.guard", "mine"): (249, 220, 160),     # v145 front.auto: my mine on the walking intruder's next tile
+    ("front.guard", "shadow"): (249, 240, 160),   # v145 front.auto: it walks to stand by a walking intruder
+    ("race.detach", "drop"): (230, 60, 60),       # v145 race.detach: a race builder left its order on contact
     ("side.spike", "take"): (243, 40, 200),     # v130: a builder took an enemy builder posted beside its own spike on my side
     ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
     ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
@@ -1809,6 +1813,13 @@ _p("race.alt", False, SWITCH)
 #   왜: the sprint may be played on unseen maps; the copied race orders cover only known boards (user, 2026-12-02:
 #   "우리만의 로직으로도 같은 무브가 가능하게"). 출처: 자체 (tools/econ_plan, docs/build-own-econ-plan-2026-12-02.md). 상태: switch.
 _p("race.own_rt", False, SWITCH)
+# race.detach — v145 (False = off, the base): (d_bot, d_turret). A race builder leaves its order (race_sched.drop
+#   "contact", the normal builder takes over; the other race units keep theirs) when an enemy builder stands within
+#   Chebyshev d_bot of it or of a core-side piece of mine it sees (my harvester / conveyor within Chebyshev 6 of my core
+#   block), or an enemy spike / sentinel / gunner within Chebyshev d_turret of it. Mark: DL race.detach drop.
+#   왜: hardcode audit 2026-12-02 공통 수정 2 (22 / 43 / 13 scripted deaths on sognefjord A / tjorn A / sognefjord B: a
+#   scripted builder walks into enemy spikes); user 2026-12-02: move toward an attack at once. 상태: switch.
+_p("race.detach", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more
@@ -2378,6 +2389,29 @@ _g("fguard")
 #   counter-spike r38 (local) / r84 (server). User review F1 2026-12-02 11:xx ("처음만 막으면 될것 같아").
 #   출처: user + docs/review-f1-sognefjord-a-fable-2026-12-02.md. 상태: switch (False; per-seat overrides only).
 _p("front.guard", False, SWITCH)
+# front.auto — v145 (False = off, the base): False or a dict of options. The generalised front.guard
+#   (docs/build-v145-front-defense-2026-12-02.md): the core (fguard.Hook) spawns ONE guard builder in rounds 0..until
+#   (default 30) on the first round its script spawns nothing, the stock pays a builder + `reserve` (default 100) and a
+#   ring tile is free (not a script spawn tile, not on the script's walk; the ring tile nearest the map centre first);
+#   it names the new id XOR fguard.GMAGIC in S_NEWID. The guard plays fguard.Guard with no listed tiles: the core-side
+#   pieces are my harvesters / conveyors / splitters / barriers within Chebyshev 6 of my core block as it sees them;
+#   counter (enemy spike on them: my spike on the free tile beside it that reaches most of its heal tiles and its
+#   healers, my stand out of its reach; heal; attack while it stands), intercept (an enemy builder within `zone` of them
+#   that stopped: my spike beside it; a walking one: my mine on its next tile when I stand beside that tile, else I walk
+#   to stand by it), rebuild a lost harvester once no enemy spike reaches it, attack an enemy barrier on my line / ore /
+#   core ring. Options: until, reserve, zone (3), cap (4 spikes), mines (2), wait_by (80), quiet (15), by (250).
+#   It self-destructs as front.guard (none / quiet / time).
+#   왜: user review 2026-12-02 (docs/RULINGS.md): empty tiles by my harvesters, the first rusher, opening Ti idle (Ti
+#   430-470 r2-r11 on scripted seats), the enemy spike first then the harvester, enemy walls on my line. v143 did it for
+#   one seat with listed tiles; this is the same rules with tiles found at run time. 상태: switch (per-map MAPCFG).
+_p("front.auto", False, SWITCH)
+# front.fill — v145 (0 = off): n. With front.auto (or front.guard) the guard puts my barrier on up to n empty tiles
+#   within Chebyshev 1 of a core-side harvester of mine that already delivers (an orthogonal conveyor / splitter / core
+#   of mine), not an ore's outlet (no free ore orthogonally beside it), not my core ring, not a tile my race order still
+#   uses, and only when its passable orthogonal neighbours stay joined without it (a walk round within 3 tiles).
+#   Mark: DL front.guard fill. 왜: user 2026-12-02 "하베스터 옆 빈칸을 비워 두지 말고 벽이나 지뢰로 채워라": an enemy
+#   spike is built only on an empty tile, and the tiles within its reach of a harvester are those. 상태: switch.
+_p("front.fill", 0, SWITCH)
 
 
 # =====================================================================================================================
@@ -2447,6 +2481,10 @@ _g("reconnect")
 #   in the same games 96%, 58 rounds); 76% of our cut harvesters die before any relink (opponent 28%). Local diagnosis
 #   (clk79 samso B, clk71 dovre B): the reopened task was assigned, its builder's turns went to unspike / defend for 100+
 #   rounds and its conveyors waited for R* (bank_hold). 출처: 사용자 2026-12-02 02:4x UTC ③ (docs/RULINGS.md). 상태: switch.
+#   v145: (D, left, free, dead): dead = 1 also promotes my task on a titanium ore whose harvester of mine died (my map
+#   showed it standing; now the tile is empty) once no enemy spike I know reaches it (the spike first). Mark: DL
+#   line.reconnect take "... dead". 왜: server dovre B v107 vs Clankers, harvesters (25,29) dead r90 rebuilt r712,
+#   (29,25) dead r101 rebuilt r860 (docs/build-v145-front-defense-2026-12-02.md).
 _p("reconnect.on", False, SWITCH)
 # reconnect.seal — v135 (0 = off): R. A spike spot of unspike, the duel or side.spike within Chebyshev R of my core block
 #   is refused when a building there cuts the walk between its passable orthogonal neighbours (no way round within

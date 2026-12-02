@@ -842,3 +842,45 @@ _lm_edit("hallands", (1, 1), keep={(5, 3)})
 _lm_edit("hallands", (28, 28))
 _lm_edit("samso", (3, 5))
 _lm_edit("tjorn", (17, 13), keep={(14, 17), (12, 17), (19, 17)})
+
+# v145 (docs/build-v145-front-defense-2026-12-02.md, experiments/2026-12-02-v145-front-defense/; user review 2026-12-02,
+# docs/RULINGS.md): the defence rules made general. Turned on only where the paired local games (base = 3823626, same
+# seeds) gave no new loss and the switch fired:
+# (1) reconnect.on "dead" (4th value 1): a core-side titanium ore whose harvester of mine died (my map showed it standing,
+#     now empty) is rebuilt by its task before the home-guard branches once no known enemy spike reaches it (the spike
+#     first). Server dovre B v107 vs Clankers: (25,29) dead r90 rebuilt r712, (29,25) dead r101 rebuilt r860 - v135
+#     reconnect covers only a standing harvester that does not deliver. Mark: DL line.reconnect take "d=<n> dead".
+for _k in ("dovre@27,27", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG[_k], **{"reconnect.on": (99, 60, 1, 1)})
+# (2) race.detach (2, 1): a race builder leaves its order when an enemy builder is within Chebyshev 2 of it or of my
+#     core-side line, or an enemy turret within 1 of it (hardcode audit 공통 수정 2: scripted builders walk into enemy
+#     spikes). Not on tjorn (W->L CUTT, TF puppet), gotland (W->L RUSHT on the Ti race) or sognefjord A (W->L moved TF
+#     landing puppet seed 2; L->W mirror seeds 1-2); hallands A never fired. Mark: DL race.detach drop.
+for _k in ("lofoten@1,1", "hallands@28,28"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"race.detach": (2, 1)})
+# (3) main 2026-12-02: pocket.spike launcher form on tjorn seat B only: core spawns on (16,12) r1, launcher (16,11), the
+#     builder is thrown onto the pocket (14,10) and builds my spike on the door (13,10) (user: "길목에 (13,10) 아니면 (14,10)";
+#     walking there is impossible early: the walker's BFS from (16,12) found no path in 43 seen tiles; two walked spikes
+#     lost RUSHT and CUTT locally). (the user's 00:2x review: "스파이크를 먼저 그 길목에 배치",
+#     "이 자리는 선대칭인 영역에도 해당"; seat B mirror x' = 21 - x: pocket (14,10), door (13,10), spikes (15,11)/(15,9)).
+#     Server tjorn B vs TF 0-12 (TF's r9 sentinel on (14,10)); v145 board: tfr puppet never gets its sentinel up. Local
+#     W->L tfr / RUSHT on seat B accepted under the v102 rule (a cell we win <= ~10 % vs the top teams: test-bot losses do
+#     not block). Seat A keeps its reactive v134 walk (TF 4/4 there on the server). Mark: DL pocket.spike spawn "walk pre".
+#     OFF after the main safety check: the launcher form lost RUSHT s1/s2 and CUTT s2 on the core (Ti collected 200-230),
+#     the walked mine never moved, two walked spikes lost RUSHT/CUTT. An extra early builder on this scripted seat breaks
+#     the economy; fix that first (core spawn while the v123 order runs). The line to turn it on:
+# MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10),
+#                                                                                (13, 10), {'by': 8})})
+# v146 (docs/build-v146-tjorn-b-pocket-2026-12-02.md, experiments/2026-12-02-v146-tjorn-b-pocket/): ON in the "eye" form.
+#     Cause of the losses above: not the core's spawn rounds (r15-17 with RUSHT / CUTT, r7-9 with the TF puppet, line on or
+#     off) but the stock: the blind r1 spawn costs ~100 Ti at r1 and +30 % cost scale (builder + spike) all game, so the
+#     base's raid.pass spike (9,16) r46 / strike sentinels r73-92 never came. "eye" 6: the spawn waits for my core to see an
+#     enemy builder (or S_CTRL DROP) in r1-r6 (TF's thrown builder: r6), launcher r7, thrown onto (14,10) r8 (TF on the door
+#     r8, its sentinel r9 finds the tile taken), spike (13,10) once TF steps off (r12). Paired with base 7d913a8: RUSHT 1-3,
+#     CUTT 1-3, mirror 1-2 and tjorn A / sognefjord A / fano A vs RUSHT s1 game for game equal (no spawn); TF puppet W->L
+#     s1-2 (base 2/3, eye 0/3: the puppet's script moves its sentinel elsewhere and its own economy then wins on Ti;
+#     server tjorn B vs TF is 0-12). Mark: DL pocket.spike spawn "eye at=16,12".
+# main 2026-12-02: OFF - against the only TF stand-in it went 2/3 -> 0/3 (the sentinel moves, not stops), and the sprint is
+# likely on unseen maps (organiser, 2026-12-02), so a tjorn-only line buys little. The line:
+# MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10),
+#                                                                                (13, 10), {'eye': 6})})

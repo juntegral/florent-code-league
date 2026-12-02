@@ -61,6 +61,14 @@ def want(b, ct, r, t):
         return False
     mem = b.mem
     O = t["O"]
+    if len(cf) > 3 and cf[3] and mem.bkind[O] == 0 and mem.env[O] == 3 and O in getattr(b, "rc_lost", ()):
+        # v145 reconnect.on (D, left, free, dead=1): the ore of a harvester of mine that died (I saw it standing, now
+        # the tile is empty) is rebuilt before the home-guard branches - once no enemy spike I know reaches it (the
+        # spike first: unspike / side.spike / the duel answer it)
+        import spikes
+        if _cheb_core(b, O) > D or spikes.in_reach(b.W, O, spikes.enemy_spikes(mem)):
+            return False
+        return True
     if mem.bkind[O] != K_HARV or mem.bteam[O] != 1 or mem.env[O] != 3:
         return False
     if O in t.get("placed", ()):
@@ -97,6 +105,17 @@ def _peek(b, r):
 def step(b, ct, r):
     """The branch: True when my task of this round is a reconnect and this turn went to it."""
     b.rc_now = None
+    cf = on(b)
+    if cf and len(cf) > 3 and cf[3] and r % 5 == 0:
+        # v145 "dead": the titanium ores my map shows holding a harvester of mine (a later empty tile there is a loss)
+        mem = b.mem
+        lost = getattr(b, "rc_lost", None)
+        if lost is None:
+            lost = b.rc_lost = set()
+        bk, bt, ev = mem.bkind, mem.bteam, mem.env
+        for i in range(len(bk)):
+            if bk[i] == K_HARV and bt[i] == 1 and ev[i] == 3:
+                lost.add(i)
     last = getattr(b, "rc_last", None)
     if last is not None:
         O0, r0 = last
@@ -122,7 +141,8 @@ def step(b, ct, r):
     if t.get("rc") is None:
         t["rc"] = r
         b.rc_last = (O, r)
-        dl(b.cfg, ct, "line.reconnect", "take", "d=%d" % _cheb_core(b, O), (O % b.W, O // b.W), b)
+        dl(b.cfg, ct, "line.reconnect", "take", "d=%d%s" % (_cheb_core(b, O), " dead" if b.mem.bkind[O] == 0 else ""),
+           (O % b.W, O // b.W), b)
         b.stats["rc_take"] = b.stats.get("rc_take", 0) + 1
     b.rc_now = O
     b.branch_now = "task"
