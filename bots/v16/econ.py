@@ -1,0 +1,367 @@
+"""Economy domain of the v16 builder (EconMixin): ore choice, harvester + conveyor chain, repair of cut lines,
+pulse, retiring idle builders. Owned store use: claim jobs J_ORE / J_FIX / J_PULSE (claim slots 8-15 are per
+builder, shared by all domains). Titanium: spends only above reserve() (defence share). Spawn budget: core.py calls
+spawn_want() here. Order in the chain: s_repair, s_econ, s_pulse, s_retire. docs/build-v16-2026-12-02.md 7."""
+from fcode import EntityType  # noqa: F401
+
+import log  # noqa: F401
+import nav  # noqa: F401
+from const import *  # noqa: F401,F403
+
+# siege builders take Voltium ore first: off (seed-2 pairs e33 -> e34: 6 games won, 8 lost)
+VOLT_SEEK = False
+
+
+def spawn_want(core, r, ti, threat, cost, alive):
+    """The builder budget (called by core.Core.spawn): opening builders first (user F1 #2), defenders while a threat
+    is at home, more hands only with unspent titanium and no idle builder."""
+    b0 = core.b0()
+    if alive < b0:
+        return True                                   # opening / replacement
+    if threat and alive < b0 + 2 and ti >= cost + 30:
+        return True                                   # defenders
+    if core.HEAL_SPAWN and core.heal >= 3 and alive < 10 and ti >= cost + 10:
+        return True                                   # healers: born on the ring, heal from the next round
+    if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
+            and not core.island:
+        return True                                   # unspent titanium: more hands
+    return False
+
+
+class EconMixin:
+    def busy_chain(self):
+        j = self.job
+        return j is not None and j["k"] == "ore" and j.get("h")
+
+    # ================================================================ 5 repair
+    def s_repair(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        cands = {}
+        for i, (kind, d, rr) in m.broken.items():
+            cands[i] = (kind, d)
+        for kind, t, d in self.threats(r):
+            if kind == TH_LINE and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("c", d)
+            elif kind == TH_HARV and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("h", 0)
+        if not cands:
+            return False
+        best, bd = None, 99
+        for i, (kind, d) in cands.items():
+            if m.spike_danger(i):
+                continue                      # kill the enemy spike first, then rebuild (user F1 #3)
+            if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] == K_MINE and m.bt[i] == T_OWN):
+                if m.bt[i] == T_OWN and ((kind == "c" and m.bk[i] == K_CONV) or (kind == "h" and m.bk[i] == K_HARV)):
+                    m.broken.pop(i, None)
+                continue
+            if self.ban.get(("fix", i), -1) > r:
+                continue
+            dd = m.man(here, i)
+            if dd < bd:
+                best, bd = i, dd
+        if best is None or bd > 16:
+            return False
+        if self.busy_chain() and bd > 6:
+            return False
+        i = best
+        kind, d = cands[i]
+        p = m.pos(i)
+        if self.adjacent(here, i):
+            if m.bk[i] == K_MINE and m.bt[i] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            ok = False
+            if kind == "c":
+                if ct.can_build_conveyor(p, CARD[d]):
+                    ct.build_conveyor(p, CARD[d])
+                    ok = True
+            else:
+                if ct.can_build_harvester(p):
+                    ct.build_harvester(p)
+                    ok = True
+            if ok:
+                m.broken.pop(i, None)
+                self.fixed += 1
+                self.board.clear_threat(ct, p.x, p.y)
+                self.mark(ct, "FIX", kind, m.xy(i))
+                return (i, J_FIX)
+            if ct.get_global_resources() < 40:
+                return (i, J_FIX)
+            self.ban[("fix", i)] = r + 15
+            return False
+        stands = self.stand_tiles(i)
+        if here == i:
+            stands = self.stand_tiles(i)
+        if self.go(ct, stands):
+            return (i, J_FIX)
+        self.ban[("fix", i)] = r + 10
+        return False
+
+    def s_pulse(self, ct, r):
+        """No ore left to take and titanium in stock: destroy and build again a Ti harvester beside a receiver, one
+        stack collected per build (docs/build-own-econ-plan-2026-12-02.md 1: how the copied orders end with ~0 stock;
+        v15 ends b160 with 186 in stock and 36,490 collected, v16 with 21,977 and 21,880)."""
+        n = self.pulse_need
+        if not n:
+            if self.djob is not None and self.djob.get("k") == "pulse":
+                self.djob = None
+            return False
+        m = self.mem
+        here = self.me(ct)
+        job = self.djob if (self.djob is not None and self.djob.get("k") == "pulse") else None
+        if job is None:
+            taken = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_PULSE and m.inb(x, y)]
+            if len(taken) >= n:
+                return False
+            foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+            conn = m.connected()
+            load, inlet = m.loads()
+            best, bd = None, None
+            for h in m.harv:
+                if h in taken or h in m.broken or m.env[h] != E_TI:
+                    continue
+                if not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
+                    continue
+                rec = 0
+                bad = False
+                for v, d in m.nb4(h):
+                    if v in foot:
+                        rec = 2
+                    elif v in conn:
+                        if load.get(inlet.get(v), 9) <= 1:
+                            rec = max(rec, 1)
+                        else:
+                            bad = True        # a shared line is full of other stacks: the first stack would wait
+                if not rec or bad:
+                    continue
+                st = self.stand_tiles(h)
+                if not st:
+                    continue
+                dd = min(m.man(here, v) for v in st) - 6 * rec
+                if bd is None or dd < bd:
+                    best, bd = h, dd
+            if best is None:
+                return False
+            job = {"k": "pulse", "h": best, "t0": r}
+            self.djob = job
+            self.mark(ct, "PULSE.take", m.xy(best))
+        h = job["h"]
+        if m.env[h] != E_TI or (h in m.vis and m.bk[h] not in (K_HARV, K_NONE)):
+            self.djob = None
+            return False
+        p = m.pos(h)
+        if self.adjacent(here, h):
+            cost = ct.get_harvester_cost()
+            if ct.get_global_resources() < cost:
+                return (h, J_PULSE)
+            if m.bk[h] == K_HARV and m.bt[h] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            if ct.can_build_harvester(p):
+                ct.build_harvester(p)
+                self.stats["pulse"] = self.stats.get("pulse", 0) + 1
+                if self.stats["pulse"] % 50 == 1:
+                    self.mark(ct, "PULSE.n", self.stats["pulse"], m.xy(h))
+            return (h, J_PULSE)
+        if self.go(ct, self.stand_tiles(h)):
+            return (h, J_PULSE)
+        self.djob = None
+        return False
+
+    # ================================================================ 7 economy
+    def s_econ(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        job = self.job
+        if job is not None and job["k"] != "ore":
+            self.job = job = None
+        if job is None:
+            job = self.pick_ore(ct, r)
+            if job is None:
+                return False
+            self.job = job
+        o = job["o"]
+        p = m.pos(o)
+        # ---- harvester
+        if not job["h"]:
+            if m.bk[o] == K_HARV and m.bt[o] == T_OWN:
+                job["h"] = True
+            elif m.bk[o] != K_NONE or m.spike_danger(o) or (o in m.ebot):
+                self.drop(ct, r, "taken")
+                return False
+            elif r - job["t0"] > 60:
+                self.drop(ct, r, "slow")
+                return False
+            else:
+                if self.adjacent(here, o):
+                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r):
+                        return (o, J_ORE)        # titanium kept for the answer to a turret on our core
+                    if ct.can_build_harvester(p):
+                        ct.build_harvester(p)
+                        m.harv.add(o)
+                        job["h"] = True
+                        self.mark(ct, "ECON.harv", m.xy(o), "L=%d" % job["L"])
+                        return (o, J_ORE)
+                    return (o, J_ORE)            # wait for titanium beside the ore
+                stands = self.stand_tiles(o)
+                if self.go(ct, stands):
+                    return (o, J_ORE)
+                job["fail"] = job.get("fail", 0) + 1
+                if job["fail"] > 4:
+                    self.drop(ct, r, "unreachable")
+                return (o, J_ORE)
+        # ---- chain
+        if job.get("path") is None:
+            self.plan_chain(job)
+        path = job["path"]
+        while path:
+            t, d = path[0]
+            if m.bk[t] == K_CONV and m.bt[t] == T_OWN and m.bdir[t] == d + 1:
+                path.pop(0)
+                continue
+            break
+        if not path:
+            if not self.linked(o) and job.get("verify", 0) < 3:
+                job["verify"] = job.get("verify", 0) + 1
+                job["path"] = None
+                self.mark(ct, "ECON.relink", m.xy(o))
+                return (o, J_ORE)
+            self.mark(ct, "ECON.linked", m.xy(o))
+            self.job = None
+            return (o, J_ORE)
+        t, d = path[0]
+        if m.bk[t] != K_NONE and not (m.bk[t] == K_MINE and m.bt[t] == T_OWN) and \
+                not (m.bk[t] == K_CONV and m.bt[t] == T_OWN):
+            job["path"] = None
+            job["replan"] = job.get("replan", 0) + 1
+            if job["replan"] > 5:
+                self.drop(ct, r, "blocked")
+            return (o, J_ORE)
+        if m.spike_danger(t):
+            job["path"] = None
+            return (o, J_ORE)
+        q = m.pos(t)
+        if self.adjacent(here, t):
+            if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
+                ct.destroy(q)
+            if ct.get_global_resources() >= ct.get_conveyor_cost() + self.reserve(ct, r) and \
+                    ct.can_build_conveyor(q, CARD[d]):
+                ct.build_conveyor(q, CARD[d])
+                m.net[t] = d
+                path.pop(0)
+                return (o, J_ORE)
+            return (o, J_ORE)
+        # stand on the next tile of the chain when we can (we walk home while building)
+        dx, dy = CD[d]
+        nxt = t + dy * m.W + dx
+        stands = self.stand_tiles(t)
+        if nxt in stands:
+            pref = {nxt}
+            if self.go(ct, pref):
+                return (o, J_ORE)
+        if self.go(ct, stands):
+            return (o, J_ORE)
+        job["fail"] = job.get("fail", 0) + 1
+        if job["fail"] > 8:
+            job["path"] = None
+            job["fail"] = 0
+        return (o, J_ORE)
+
+    def linked(self, o):
+        """Harvester tile o touches the core or a conveyor whose arrows reach the core (as remembered)."""
+        m = self.mem
+        conn = m.connected()
+        foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+        for v, d in m.nb4(o):
+            if v in foot or v in conn:
+                return True
+        return False
+
+    def drop(self, ct, r, why):
+        j = self.job
+        if j is not None and j["k"] == "ore":
+            self.ban[("ore", j["o"])] = r + 80
+            self.mark(ct, "ECON.drop", self.mem.xy(j["o"]), why)
+        self.job = None
+
+    def plan_chain(self, job):
+        m = self.mem
+        field = nav.chain_field(m, 40, self.danger)
+        L, start = nav.ore_cost(m, field, job["o"])
+        if start is None or L >= nav.INF:
+            job["path"] = []
+            return
+        job["path"] = nav.chain_path(m, field, start)
+
+    def volt_seeker(self, ct):
+        if not VOLT_SEEK:
+            return False
+        if self.idx is None or self.idx % 2 != 0 or (self.mem.pit is not None and not self._crossable):
+            return False
+        if ct.get_global_ammo() + 2 * ct.get_global_voltium() >= 300:
+            return False
+        m = self.mem
+        return sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken) < 1
+
+    def pick_ore(self, ct, r):
+        m = self.mem
+        if m.core is None:
+            return None
+        here = self.me(ct)
+        claimed = set()
+        for (x, y, j) in self.board.claims(r, 3, self.slot):
+            if j == J_ORE and m.inb(x, y):
+                claimed.add(m.idx(x, y))
+        cands = []
+        ec = m.enemy_core_guess()
+        for o in m.ore:
+            if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
+                continue
+            if m.spike_danger(o):
+                continue
+            if ec is not None and m.ecore is not None:
+                if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
+                    continue
+            cands.append(o)
+        # the siege builders bring Voltium home first: no ammo, no siege (dev e33: 41 of 96 games never reached the
+        # SIEGE stance, 0 Voltium collected on b34 / b082 / b097)
+        if self.volt_seeker(ct):
+            vc = [o for o in cands if m.env[o] == E_VOLT]
+            if vc:
+                cands = vc
+            else:
+                return None            # explore toward the middle for Voltium (s_explore)
+        if not cands:
+            return None
+        field = nav.chain_field(m, 40, self.danger)
+        nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
+        ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+        best, bsc, bL = None, None, 0
+        for o in cands:
+            L, start = nav.ore_cost(m, field, o)
+            if L >= nav.INF:
+                continue
+            vpen = -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
+            sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
+            if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
+                sc += 8
+            if bsc is None or sc < bsc:
+                best, bsc, bL = o, sc, L
+        if best is None:
+            return None
+        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
+        return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def s_retire(self, ct, r):
+        """Nothing to do for 30 rounds where no enemy can reach us (an uncrossable pit) or late in the game: the builder
+        leaves (self_destruct takes its +20% off the cost scale at once, R-SCALE-06), so pulses and repairs cost less.
+        Two builders always stay."""
+        if self.idle_n < 30:
+            return False
+        island = self.mem.pit is not None and not getattr(self, "_crossable", True)
+        if not (island or r >= 800):
+            return False
+        if self.board.alive_claims(r) <= 2 or self.home or self.heal_need:
+            return False
+        self.mark(ct, "RETIRE", "idle=%d" % self.idle_n)
+        ct.self_destruct()
+        return True

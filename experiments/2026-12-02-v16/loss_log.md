@@ -1,0 +1,106 @@
+# v16 손실 기록 (자동 분류 + 판 위 확인)
+
+만드는 법: `python3 -I experiments/2026-12-02-v16/classify.py OUT > C.txt`(진 판마다 코어 선 위 첫 적 센티넬·거너, 그때 우리 탄약·Ti, 30라운드 안 우리 답의 DL 표시, 그 포탑이 산 라운드), `python3 -I experiments/2026-12-02-v16/losslog.py C.txt 제목 >> 이 파일`. 그림은 `losses.py OUT --render`(첫 해로운 장면 앞뒤 4라운드, 스크래치).
+
+분류: `no-ammo`/`no-ti` = 규칙이 안 켜짐(탄약 또는 Ti 모자람), `late` = 늦게 켜짐(16라운드 넘어), `fired` = 켜졌으나 모자람(15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음), `econ` = 규칙 없음(닿지 않는 지도에서 경제로 짐).
+
+판 위로 본 것(그림 확인):
+- b151 A 대 v75 씨앗 2 r56–120: 반격 센티넬이 첫 적 센티넬 (10,16)을 지움, 코어 336 → 432 회복; r120에 대각 (12,15)(13,15) 둘이 새로 와서 짐(`fired`, 소모전).
+- b201 B 대 v75 씨앗 1 r62–96: 세로 센티넬 셋 (16,10..12) + 치유자, 우리 Ti 0–62(`no-ti` 꼴).
+- b072 B 대 v75 씨앗 1 r150–240: 하베스터 17 대 9로 앞서도 Ti 122 대 센티넬 값 138 → 반격 몫(reserve)을 넣은 까닭.
+- b34 A 대 v75 r60–100: 치유받는 센티넬을 일꾼이 46번 침(2 Ti에 2, 치유 4) → 치유받는 포탑은 치지 않고 가시 둘로 고침.
+
+## 받아들인 / 버린 바꿈 (같은 지도·자리·씨앗 2의 짝)
+
+| 바꿈 | 합 | 새로 이김 / 새로 짐 | 판정 |
+|---|---|---|---|
+| 기준 e33 = fdedddf | 18–78 | – | 기준 |
+| VOLT_SEEK (공성 일꾼이 볼티움부터) | 16–80 | 6 / 8 | 버림 |
+| B0_BIG4 (큰 지도 열기 일꾼 4) | 16–80 | 4 / 6 | 버림 |
+| LEVER (띠 안 적 일꾼 가로막기 + 코어 선 센티넬 곁 가시 먼저) | 16–80 | 8 / 8 | 버림(첫 포탑 제거 41/63 → 39/67, 평균 19 → 16라운드) |
+## e33 = fdedddf, 씨앗 2 (진 판 78)
+
+| 판 | 분류 | 내용 |
+|---|---|---|
+| b062_rot_27x27_A_rusht_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@12,21 r45 lived=24 (3 on core lines) ammo=340 ti=27 answers=19 heal_joins=4 end=87 |
+| b062_rot_27x27_A_v75_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@12,21 r43 lived=30 (3 on core lines) ammo=320 ti=26 answers=25 heal_joins=4 end=80 |
+| b062_rot_27x27_B_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@14,4 r48 lived=12 (4 on core lines) ammo=420 ti=46 answers=7 heal_joins=5 end=98 |
+| b062_rot_27x27_B_v75_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@19,6 r50 lived=-1 (3 on core lines) ammo=460 ti=52 answers=- heal_joins=2 end=82 |
+| b072_my_30x30_A_cutt_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@12,3 r251 lived=-1 (5 on core lines) ammo=0 ti=113 answers=- heal_joins=6 end=283 |
+| b072_my_30x30_A_rusht_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@7,8 r325 lived=-1 (5 on core lines) ammo=80 ti=58 answers=- heal_joins=1 end=342 |
+| b072_my_30x30_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@11,6 r90 lived=9 (7 on core lines) ammo=280 ti=125 answers=2 heal_joins=2 end=643 |
+| b072_my_30x30_B_cutt_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@10,22 r302 lived=-1 (5 on core lines) ammo=140 ti=19 answers=- heal_joins=2 end=321 |
+| b072_my_30x30_B_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@7,21 r230 lived=3 (24 on core lines) ammo=780 ti=165 answers=0,1,7,14 heal_joins=3 end=1000 |
+| b082_rot_44x28_A_cutt_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@7,15 r239 lived=-1 (4 on core lines) ammo=0 ti=140 answers=- heal_joins=5 end=274 |
+| b082_rot_44x28_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@7,15 r209 lived=9 (5 on core lines) ammo=0 ti=68 answers=3 heal_joins=9 end=271 |
+| b082_rot_44x28_A_v75_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@7,20 r208 lived=33 (4 on core lines) ammo=0 ti=161 answers=- heal_joins=6 end=253 |
+| b082_rot_44x28_B_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@35,8 r229 lived=13 (6 on core lines) ammo=0 ti=34 answers=0 heal_joins=8 end=256 |
+| b082_rot_44x28_B_rusht_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@36,12 r162 lived=-1 (4 on core lines) ammo=0 ti=105 answers=- heal_joins=6 end=196 |
+| b082_rot_44x28_B_v75_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@38,11 r167 lived=-1 (2 on core lines) ammo=0 ti=61 answers=- heal_joins=5 end=256 |
+| b088_mx_28x28_A_cutt_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@10,13 r239 lived=-1 (6 on core lines) ammo=140 ti=31 answers=- heal_joins=2 end=259 |
+| b088_mx_28x28_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@9,9 r273 lived=6 (7 on core lines) ammo=720 ti=101 answers=1 heal_joins=3 end=629 |
+| b088_mx_28x28_B_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@17,14 r205 lived=-1 (5 on core lines) ammo=290 ti=53 answers=11 heal_joins=2 end=225 |
+| b088_mx_28x28_B_rusht_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@18,17 r307 lived=-1 (5 on core lines) ammo=210 ti=35 answers=- heal_joins=3 end=326 |
+| b088_mx_28x28_B_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@23,17 r77 lived=7 (7 on core lines) ammo=320 ti=65 answers=2 heal_joins=2 end=518 |
+| b097_rot_30x20_A_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@11,16 r114 lived=11 (9 on core lines) ammo=80 ti=109 answers=6,14,30 heal_joins=5 end=1000 |
+| b097_rot_30x20_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@11,8 r98 lived=3 (10 on core lines) ammo=100 ti=100 answers=0,0,4 heal_joins=15 end=346 |
+| b097_rot_30x20_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@11,8 r115 lived=9 (8 on core lines) ammo=0 ti=629 answers=1,11 heal_joins=8 end=308 |
+| b097_rot_30x20_B_cutt_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@18,3 r151 lived=-1 (6 on core lines) ammo=20 ti=17 answers=- heal_joins=3 end=175 |
+| b097_rot_30x20_B_rusht_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@18,2 r72 lived=13 (7 on core lines) ammo=0 ti=329 answers=- heal_joins=7 end=1000 |
+| b097_rot_30x20_B_v75_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@18,2 r87 lived=13 (9 on core lines) ammo=0 ti=612 answers=- heal_joins=6 end=1000 |
+| b101_rot_30x24_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@10,15 r103 lived=-1 (6 on core lines) ammo=420 ti=42 answers=9 heal_joins=2 end=130 |
+| b101_rot_30x24_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@13,20 r43 lived=14 (6 on core lines) ammo=340 ti=45 answers=9 heal_joins=4 end=207 |
+| b101_rot_30x24_B_cutt_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@15,7 r165 lived=-1 (3 on core lines) ammo=480 ti=50 answers=- heal_joins=2 end=190 |
+| b101_rot_30x24_B_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@14,3 r44 lived=13 (10 on core lines) ammo=320 ti=58 answers=15,28 heal_joins=4 end=216 |
+| b151_rot_30x24_A_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@14,16 r281 lived=12 (12 on core lines) ammo=6780 ti=51 answers=7,19 heal_joins=4 end=604 |
+| b151_rot_30x24_A_rusht_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@9,14 r125 lived=-1 (4 on core lines) ammo=350 ti=22 answers=28 heal_joins=2 end=157 |
+| b151_rot_30x24_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@10,16 r53 lived=12 (7 on core lines) ammo=380 ti=32 answers=7,20 heal_joins=2 end=148 |
+| b151_rot_30x24_B_cutt_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@15,7 r184 lived=14 (4 on core lines) ammo=1660 ti=37 answers=24 heal_joins=2 end=223 |
+| b151_rot_30x24_B_rusht_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@15,8 r36 lived=146 (15 on core lines) ammo=420 ti=13 answers=24 heal_joins=4 end=390 |
+| b151_rot_30x24_B_v75_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@19,0 r51 lived=-1 (3 on core lines) ammo=420 ti=26 answers=- heal_joins=2 end=89 |
+| b160_mx_26x26_isl_A_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b160_mx_26x26_isl_A_rusht_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b160_mx_26x26_isl_A_v75_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b160_mx_26x26_isl_B_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b160_mx_26x26_isl_B_rusht_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b160_mx_26x26_isl_B_v75_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b201_mx_23x23_A_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@7,12 r130 lived=14 (6 on core lines) ammo=0 ti=122 answers=6,12,16 heal_joins=7 end=157 |
+| b201_mx_23x23_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@8,8 r171 lived=-1 (6 on core lines) ammo=80 ti=146 answers=12 heal_joins=5 end=196 |
+| b201_mx_23x23_A_v75_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@6,4 r75 lived=-1 (2 on core lines) ammo=80 ti=14 answers=- heal_joins=5 end=171 |
+| b201_mx_23x23_B_cutt_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@19,2 r140 lived=-1 (6 on core lines) ammo=100 ti=61 answers=- heal_joins=4 end=157 |
+| b201_mx_23x23_B_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@19,12 r119 lived=6 (6 on core lines) ammo=100 ti=81 answers=1 heal_joins=4 end=141 |
+| b201_mx_23x23_B_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@16,10 r57 lived=14 (6 on core lines) ammo=80 ti=43 answers=9 heal_joins=5 end=170 |
+| b208_my_24x18_A_cutt_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@5,8 r123 lived=12 (5 on core lines) ammo=20 ti=128 answers=19 heal_joins=18 end=157 |
+| b208_my_24x18_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@9,0 r146 lived=14 (5 on core lines) ammo=0 ti=106 answers=9 heal_joins=2 end=170 |
+| b208_my_24x18_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@9,6 r64 lived=10 (7 on core lines) ammo=200 ti=271 answers=5,10,20 heal_joins=2 end=348 |
+| b208_my_24x18_B_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@5,9 r119 lived=6 (7 on core lines) ammo=110 ti=136 answers=1,9,21 heal_joins=2 end=174 |
+| b208_my_24x18_B_rusht_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@5,9 r96 lived=-1 (6 on core lines) ammo=100 ti=16 answers=17 heal_joins=4 end=116 |
+| b214_rot_16x16_A_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b214_rot_16x16_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@6,9 r90 lived=14 (4 on core lines) ammo=200 ti=82 answers=9 heal_joins=2 end=393 |
+| b214_rot_16x16_B_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b214_rot_16x16_B_rusht_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b214_rot_16x16_B_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@7,6 r117 lived=10 (7 on core lines) ammo=0 ti=179 answers=1 heal_joins=10 end=1000 |
+| b226_rot_16x16_A_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@2,7 r109 lived=3 (7 on core lines) ammo=620 ti=558 answers=0,2,12 heal_joins=8 end=1000 |
+| b226_rot_16x16_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@2,7 r50 lived=3 (12 on core lines) ammo=360 ti=265 answers=0,1,11,19 heal_joins=4 end=275 |
+| b226_rot_16x16_B_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@9,6 r112 lived=3 (6 on core lines) ammo=740 ti=594 answers=0,1 heal_joins=3 end=161 |
+| b226_rot_16x16_B_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@9,6 r46 lived=5 (5 on core lines) ammo=260 ti=259 answers=0,5,8 heal_joins=11 end=95 |
+| b26_my_22x22_A_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@7,12 r77 lived=8 (4 on core lines) ammo=540 ti=67 answers=3,15,25 heal_joins=3 end=112 |
+| b26_my_22x22_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@4,9 r75 lived=8 (3 on core lines) ammo=160 ti=76 answers=1 heal_joins=2 end=128 |
+| b26_my_22x22_A_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@12,10 r39 lived=86 (3 on core lines) ammo=160 ti=121 answers=12 heal_joins=6 end=226 |
+| b26_my_22x22_B_v75_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@11,11 r51 lived=39 (6 on core lines) ammo=0 ti=103 answers=- heal_joins=14 end=182 |
+| b34_mx_30x30_A_cutt_2 | 규칙이 안 켜짐: 탄약은 있으나 Ti가 센티넬 값 아래 | turret=sentinel@11,19 r136 lived=-1 (5 on core lines) ammo=240 ti=77 answers=- heal_joins=2 end=155 |
+| b34_mx_30x30_A_rusht_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@13,15 r100 lived=11 (14 on core lines) ammo=0 ti=60 answers=3,16 heal_joins=5 end=262 |
+| b34_mx_30x30_A_v75_2 | 늦게 켜짐: 반격이 16라운드 넘어 나감 | turret=sentinel@7,10 r59 lived=86 (5 on core lines) ammo=0 ti=28 answers=25 heal_joins=5 end=193 |
+| b34_mx_30x30_B_cutt_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@17,19 r186 lived=-1 (6 on core lines) ammo=40 ti=67 answers=10 heal_joins=5 end=205 |
+| b34_mx_30x30_B_rusht_2 | 규칙이 안 켜짐: 탄약 < 30이라 반격 센티넬을 못 냄 | turret=sentinel@17,19 r199 lived=-1 (7 on core lines) ammo=0 ti=11 answers=- heal_joins=5 end=222 |
+| b34_mx_30x30_B_v75_2 | 켜졌으나 모자람: 15라운드 안에 반격, 적이 코어 선 위에 센티넬을 더 놓음(소모전) | turret=sentinel@22,10 r65 lived=19 (10 on core lines) ammo=0 ti=54 answers=11,21 heal_joins=5 end=187 |
+| b48_rot_20x14_isl_A_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b48_rot_20x14_isl_A_rusht_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b48_rot_20x14_isl_A_v75_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b48_rot_20x14_isl_B_cutt_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b48_rot_20x14_isl_B_rusht_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+| b48_rot_20x14_isl_B_v75_2 | 규칙 없음: 닿지 않는 지도에서 모은 Ti로 짐(경제) | end=1000 |
+
+합: econ=15 fired=35 late=8 no-ammo=10 no-ti=10
+FIRST_CORE_LINE_TURRET lived: killed 41 / 63, mean rounds 19.0
+
