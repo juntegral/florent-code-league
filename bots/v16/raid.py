@@ -16,13 +16,14 @@ RAID_IDX = 2          # the second opening builder (the first one starts the eco
 RAID_END = 400        # no raid after this round (the siege stance takes the enemy side)
 RAID_WALL = False     # R3 (off): barriers on free enemy-side ore beside the raider; dev pairs vs R1 +8 -13 (net -5)
 RAID_WALL_MAX = 8
-RAID_HEALERS = False
-RAID_HEIR = False     # R4 (not yet measured): a builder born after the raider died (before RAID_HEIR_END) takes the raid and its claim slot
+RAID_HEALERS = False  # R2 (off): spots with enemy builders within 2 score lower; dev pairs vs R1 +6 -4 (net +2)
+RAID_MODE = "R1"      # study arms (raid_cands): R1 accepted; NONE, SH, SL, SO, WO, TB one rule each
+RAID_HEIR = False     # R4 (not measured): a builder born after the raider died takes the raid and its claim slot
 RAID_HEIR_END = 250
 # R5: the siege and the raid spend above the defence share only (reserve(): one counter-sentinel). Defence finding on
 # e41 (= R1): Ti / ammo ~0 when the first enemy sentinel reached our core line, b072 A seed 2: 9 siege sentinels ~900 Ti
 # then 5 enemy sentinels in 20 rounds with our Ti ~60.
-SIEGE_KEEP = True  # R2 (off): spots with enemy builders within 2 score lower; dev pairs vs R1 +6 -4 (net +2)
+SIEGE_KEEP = False    # R5 (off): dev pairs vs R1 +2 -12 (net -10)
 
 
 class RaidMixin:
@@ -80,6 +81,116 @@ class RaidMixin:
                 elif k in (K_CONV, K_SPLIT):
                     n += 1
         return n
+
+    def raid_line_prey(self, t, k):
+        """Enemy pieces on the facing line k (D8 index) of a sentinel on t (5 straight / 4 diagonal, R-TUR-02):
+        Voltium harvester 6, Ti harvester 3, conveyor / splitter 1."""
+        m = self.mem
+        dx, dy = D8[k]
+        reach = 4 if dx and dy else 5
+        x, y = m.xy(t)
+        n = 0
+        for j in range(1, reach + 1):
+            xx, yy = x + dx * j, y + dy * j
+            if not m.inb(xx, yy):
+                break
+            i = m.idx(xx, yy)
+            if m.bt[i] == T_ENEMY:
+                kk = m.bk[i]
+                if kk == K_HARV:
+                    n += 6 if m.env[i] == E_VOLT else 3
+                elif kk in (K_CONV, K_SPLIT):
+                    n += 1
+        return n
+
+    def raid_cands(self, ec, here, rj, r, ban):
+        """[(score, tile, kind, face)] for RAID_MODE. R1: the accepted rule (spike, harvesters and lines). Study arms
+        (one rule at a time, docs/build-v16-2026-12-02.md 8 study): SH spike by harvesters only, SL spike by lines
+        only, SO spike on free enemy-half ore, WO wall on free enemy-half ore, TB sentinel whose line holds the most
+        enemy pieces, NONE build nothing."""
+        m = self.mem
+        mode = RAID_MODE
+        out = []
+        if mode == "NONE":
+            return out
+        stick = rj["t"] if rj is not None else None
+        ebs = [i for i, (k, rr) in m.ebuild.items() if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY]
+        if mode in ("R1", "SH", "SL"):
+            cands = set()
+            for i in ebs:
+                cands.update(m.nb8(i))
+            for t in cands:
+                if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
+                    continue
+                if mode == "R1":
+                    n = self.raid_prey(t)
+                    if n < 3:
+                        continue
+                else:
+                    nh = nc = 0
+                    for j in m.nb8(t):
+                        if m.bt[j] == T_ENEMY:
+                            if m.bk[j] == K_HARV:
+                                nh += 6 if m.env[j] == E_VOLT else 3
+                            elif m.bk[j] in (K_CONV, K_SPLIT):
+                                nc += 1
+                    n = nh if mode == "SH" else nc
+                    if n < (3 if mode == "SH" else 2):
+                        continue
+                st = self.stand_tiles(t)
+                if not st:
+                    continue
+                d = min(m.man(here, v) for v in st)
+                sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if t == stick else 0)
+                if RAID_HEALERS:
+                    sc -= 6 * sum(1 for b in m.ebot if m.cheb(b, t) <= 2)
+                out.append((sc, t, "spike", None))
+            return out
+        if mode in ("SO", "WO"):
+            for t in m.ore:
+                if ban.get(t, -1) > r or m.bk[t] != K_NONE or not self.raid_spot_ok(t, ec):
+                    continue
+                if m.core_d2(t, ec) >= m.core_d2(t, m.core):
+                    continue
+                if mode == "WO" and self.cuts(t):
+                    continue
+                near = min([m.cheb(t, i) for i in ebs] + [m.core_cheb(t, ec)])
+                if near > 6:
+                    continue
+                st = self.stand_tiles(t)
+                if not st:
+                    continue
+                d = min(m.man(here, v) for v in st)
+                v = (6 if m.env[t] == E_VOLT else 3) + (self.raid_prey(t) if mode == "SO" else 0)
+                sc = 4 * v - d - near + (3 if t == stick else 0)
+                out.append((sc, t, "spike" if mode == "SO" else "wall", None))
+            return out
+        if mode == "TB":
+            cands = set()
+            for i in ebs:
+                x0, y0 = m.xy(i)
+                for dx in range(-5, 6):
+                    for dy in range(-5, 6):
+                        if m.inb(x0 + dx, y0 + dy):
+                            cands.add(m.idx(x0 + dx, y0 + dy))
+            for t in cands:
+                if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec) or m.env[t] in (E_TI, E_VOLT):
+                    continue
+                bk, bn = None, 0
+                for k in range(8):
+                    n = self.raid_line_prey(t, k)
+                    if n > bn:
+                        bk, bn = k, n
+                if bn < 4:
+                    continue
+                st = self.stand_tiles(t)
+                if not st:
+                    continue
+                d = min(m.man(here, v) for v in st)
+                sc = 4 * bn - d + min(m.core_cheb(t, ec), 8) + (3 if t == stick else 0)
+                out.append((sc, t, "sent", bk))
+            return out
+        return out
 
     def raid_spot_ok(self, t, ec):
         m = self.mem
@@ -140,14 +251,16 @@ class RaidMixin:
         rj = getattr(self, "rj", None)
         if RAID_WALL and self.raid_wall(ct, r, ec, rj is not None and rj["s"] == "hold"):
             return (here, J_SIEGE)
-        # 1 hold: stand by our spike and heal it while it still has prey
+        # 1 hold: stand by our spike / sentinel and heal it while it still has prey
         if rj is not None and rj["s"] == "hold":
             t = rj["t"]
-            gone = t in m.vis and not (m.bt[t] == T_OWN and m.bk[t] == K_SPIKE)
+            kk = K_SENT if rj.get("kind") == "sent" else K_SPIKE
+            gone = t in m.vis and not (m.bt[t] == T_OWN and m.bk[t] == kk)
+            prey = self.raid_line_prey(t, rj["face"]) if kk == K_SENT else self.raid_prey(t)
             if gone:
                 self.mark(ct, "RAID.lost", m.xy(t), "held=%d" % (r - rj["t0"]))
                 rj = self.rj = None
-            elif t in m.vis and self.raid_prey(t) == 0:
+            elif t in m.vis and prey == 0:
                 self.mark(ct, "RAID.clear", m.xy(t), "held=%d" % (r - rj["t0"]))
                 rj = self.rj = None
             else:
@@ -166,48 +279,46 @@ class RaidMixin:
                 if st and self.go(ct, st):
                     return (t, J_SIEGE)
                 rj = self.rj = None
-        # 2 the best spot by enemy harvesters / lines (my own map)
-        cost = ct.get_spike_cost()
-        best, bsc, bst = None, None, None
-        cands = set()
-        for i, (k, rr) in m.ebuild.items():
-            if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
-                cands.update(m.nb8(i))
+        # 2 the best spot (my own map; what counts depends on RAID_MODE)
         ban = getattr(self, "raid_ban", None)
         if ban is None:
             ban = self.raid_ban = {}
-        for t in cands:
-            if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
-                continue
-            n = self.raid_prey(t)
-            if n < 3:
-                continue
-            st = self.stand_tiles(t)
-            if not st:
-                continue
-            d = min(m.man(here, v) for v in st)
-            # farther from the enemy core = fewer of their healers and turrets near (dev b101: two healers out-healed a
-            # spike by their core at r30-37)
-            sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if (rj is not None and rj["t"] == t) else 0)
-            if RAID_HEALERS:
-                # enemy builders by the prey heal it (4 HP for 1 Ti a round against the spike's 12 every 4 rounds) and
-                # answer with a side spike (dev b101 A seed 2 r28-38: two healers, side spike (14,6), spike lost)
-                sc -= 6 * sum(1 for b in m.ebot if m.cheb(b, t) <= 2)
+        best, bsc, bst, bkind, bface = None, None, None, None, None
+        for sc, t, kind, face in self.raid_cands(ec, here, rj, r, ban):
             if bsc is None or sc > bsc:
-                best, bsc, bst = t, sc, st
+                best, bsc, bkind, bface = t, sc, kind, face
         if best is not None:
+            bst = self.stand_tiles(best)
             if rj is None or rj["t"] != best:
-                rj = self.rj = {"s": "go", "t": best, "t0": r}
-                self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
+                rj = self.rj = {"s": "go", "t": best, "t0": r, "kind": bkind, "face": bface}
+                self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc,
+                          "kind=%s" % bkind)
             if here in bst:
                 p = m.pos(best)
+                cost = ct.get_spike_cost() if bkind == "spike" else ct.get_barrier_cost() if bkind == "wall" \
+                    else ct.get_sentinel_cost()
                 if ct.get_global_resources() >= cost + self.reserve(ct, r):
-                    if ct.can_build_spike(p):
+                    ok = False
+                    if bkind == "spike" and ct.can_build_spike(p):
                         ct.build_spike(p)
-                        self.mark(ct, "RAID.spike", m.xy(best), "prey=%d" % self.raid_prey(best), "cost=%d" % cost)
+                        ok = True
+                    elif bkind == "wall" and ct.can_build_barrier(p):
+                        ct.build_barrier(p)
+                        ok = True
+                    elif bkind == "sent" and ct.can_build_sentinel(p, DIR8[bface]):
+                        ct.build_sentinel(p, DIR8[bface])
+                        ok = True
+                    if ok:
+                        tag = {"spike": "RAID.spike", "wall": "RAID.wall", "sent": "RAID.sent"}[bkind]
+                        self.mark(ct, tag, m.xy(best), "prey=%d" % self.raid_prey(best), "cost=%d" % cost,
+                                  "mode=%s" % RAID_MODE)
                         log.dot(ct, p, (255, 255, 0))
-                        rj["s"] = "hold"
-                        rj["t0"] = r
+                        if bkind == "wall":
+                            ban[best] = r + 1000
+                            self.rj = None
+                        else:
+                            rj["s"] = "hold"
+                            rj["t0"] = r
                     else:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
