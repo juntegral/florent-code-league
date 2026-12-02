@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v133 paired table: per opponent (map, seat), base vs each arm on the same seeds, in OUR seat's terms (us W/L).
-Usage: python3 -I sum133.py RES.jsonl [RES2.jsonl ...] [--base v75]"""
+Usage: python3 -I sum133.py RES.jsonl [RES2.jsonl ...] [--base v75] [--seeds LO-HI]"""
 import json
 import sys
 from collections import defaultdict
@@ -9,11 +9,13 @@ from collections import defaultdict
 def main():
     files = [a for a in sys.argv[1:] if not a.startswith("--") and a.endswith(".jsonl")]
     base = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "v75"
+    lo, hi = map(int, sys.argv[sys.argv.index("--seeds") + 1].split("-")) if "--seeds" in sys.argv else (0, 99)
     g = {}
     for f in files:
         for line in open(f):
             d = json.loads(line)
-            g[(d["us"], d["opp"], d["map"], d["seat"], int(d["seed"]))] = d
+            if lo <= int(d["seed"]) <= hi and "fail" not in d:
+                g[(d["us"], d["opp"], d["map"], d["seat"], int(d["seed"]))] = d
     arms = sorted({k[0] for k in g} - {base})
     cells = sorted({k[1:4] for k in g})
     tot = defaultdict(lambda: [0, 0, 0])
