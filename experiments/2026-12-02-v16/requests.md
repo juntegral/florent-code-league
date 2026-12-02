@@ -12,3 +12,11 @@
 ## econ → 메인 세션 (builder.py, 2026-12-03 경제 에이전트)
 
 1. (처리됨 b9ce719, econ의 `volt_seeker()`도 지움) `builder.py` `s_explore`의 `self.volt_seeker(ct)` 가지를 지워 주세요(볼티움 먼저 시험은 버렸고 econ 쪽 코드는 지움; `volt_seeker()`는 늘 False를 돌려주는 자리로만 남음, import는 이미 지워짐).
+
+## nav → 메인·방어·raid (2026-12-02, nav 에이전트; `docs/build-v16-2026-12-02.md` 10절)
+
+1. **발사대 뛰기를 쓰려면 고리 셋이 필요하다(지금 bots/v16에는 없음).** 셋 다 발사대를 짓기 전에는 판을 바꾸지 않는다: v16은 지금 발사대를 짓지 않고, 요청 비트도 0이다. 정확한 고침은 `experiments/2026-12-02-v16/nav_arm.py`의 `ed(...)` 앞 넷이다.
+   - (메인, `builder.py`) `go(self, ct, goals, avoid_danger=True, hop_ti=0)`: `hop_ti > 0`이거나 진행 중인 뛰기(`mem._hop`)가 있으면 먼저 `hop.step(ct, m, self.board, here, goals, hop_ti, danger, self.mark, lam)`를 부른다.
+   - (방어, `turret.py`) 발사대 갈래의 맨 앞: `if hop.launcher_turn(ct): return`. 요청한 우리 빌더를 던진 뒤 스스로 부수고, 요청 없이 4턴이 지나면 스스로 부순다. 방어가 따로 발사대를 짓게 되면 이 4턴 규칙을 그 발사대와 구별해야 한다.
+   - (메인, `comms.py`) `put_ecore`가 2번 칸의 13–31비트(뛰기 요청)를 지킨다.
+2. **raid: 쓸 수 있는 함수.** `hop.route(mem, start, goals, budget, price, danger, cpu, lam)`는 다음 행동과 ETA를 준다. `hop.step(...)`은 그 행동을 실제로 한다(짓기·요청·기다리기·포기). `hop.sight_value(mem, T)`·`hop.sight_marks(mem)`는 착지 시야를 라운드로 준다(대칭 판별 칸·예측 적 줄은 두 배). `hop.eta_field(mem, [(tile, t0)], hops=True)`는 적 도착의 아래 한계다. "빨리 도착" 규칙은 두 번 졌다(H1 순 −6, H3 51판 순 −10). 메인 19:xx 흐름대로 목표를 "시야(판별 칸, 예측 적 줄)"로 바꾸어 시험할 일이다. 값은 첫 10라운드의 경제에서 나간다(H3 b072 B: r10 Ti 94 대 168).

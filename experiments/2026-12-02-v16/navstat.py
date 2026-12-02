@@ -93,10 +93,11 @@ def game(rp, seat):
 out = sys.argv[1]
 pat = sys.argv[2] if len(sys.argv) > 2 else "*.r26"
 res = {}
-for ln in open(os.path.join(out, "results.txt")):
-    f = ln.split()
-    if f:
-        res[f[0]] = f[1]
+if os.path.exists(os.path.join(out, "results.txt")):
+    for ln in open(os.path.join(out, "results.txt")):
+        f = ln.split()
+        if f:
+            res[f[0]] = f[1]
 agg = {"arrive": [], "delay": [], "hops": 0, "lands": 0, "hopgames": 0}
 for rp in sorted(glob.glob(os.path.join(out, pat))):
     name = os.path.basename(rp)[:-4]

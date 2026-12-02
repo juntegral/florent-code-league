@@ -177,10 +177,22 @@ check("7 eta with hops to the far side", eh.get(gl), hop.hop_lb(6.0))
 e5 = hop.eta_field(m5, [T(m5, 1, 2)], hops=True)
 check("7 eta over a wide pit: unreachable", T(m5, 8, 2) in e5, False)
 
-# 8 unseen landing tiles are not used; a seen wall is never a landing
+# 8 unseen landing tiles may be used (the launcher sees its range); a known wall never is
 m8 = mk(rows6, seen={(x, y) for x in range(6) for y in range(10)})
 res = hop.route(m8, st, {gl}, 100, 20)
-check("8 landing only on seen tiles", res is None or res["act"] != "build" or m8.env[res["land"]] != E_UNK, True)
+check("8 hop over the wall with the far side unseen", res and res["act"], "build")
+m9 = mk(["....#....", "....#....", "....#.##.", "....#.##.", "....#...."])
+L9 = hop.best_hop(m9, T(m9, 3, 1), nav.goal_field(m9, {T(m9, 8, 0)}), None)
+check("8 landing never on a known wall", L9 is not None and m9.env[L9[2]] != E_WALL, True)
+
+# 9 sight: a landing among unseen tiles shows more; decisive tiles (the symmetries disagree on them) count twice
+m10 = mk(["#........."] + ["." * 10 for _ in range(9)], seen={(x, y) for x in range(5) for y in range(10)},
+         syms=["rot", "mx", "my"])
+check("9 sight deep in the unseen half > at its edge",
+      hop.sight_value(m10, T(m10, 8, 5)) > hop.sight_value(m10, T(m10, 4, 5)), True)
+marks = hop.sight_marks(m10)
+check("9 the mirror of the seen corner wall under mx is decisive", T(m10, 9, 0) in marks, True)
+check("9 an unseen tile all symmetries agree on is not", T(m10, 6, 4) in marks, False)
 
 print("ALL OK" if not FAIL else "FAILED: %s" % ", ".join(FAIL))
 sys.exit(1 if FAIL else 0)
