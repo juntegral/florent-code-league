@@ -2190,7 +2190,8 @@ _p("track.word", False, SWITCH)
 _g("pocket")
 
 # pocket.spike — v129 (False = off, the base): False or (R, s, L, T, S, opts): the core spawns a builder on ring tile s
-#   at round R (stock >= builder + launcher + spike + keep); it builds my launcher on L, is thrown onto T, builds my
+#   at round R (stock >= builder + launcher + spike + keep) - or, opts "racer", the builder of mine on s at R..by that
+#   sees an enemy builder in opts "zone" - it builds my launcher on L, is thrown onto T, builds my
 #   spike on S and stays on T healing it (pocket.py docstring). Meant only for a seat set MAPCFG["<map>@<core x>,<core y>"].
 #   Marks: DL pocket.spike spawn / launcher / throw / land / spike / heal / free / skip.
 #   왜: tjorn (7,10) / (14,10): a sentinel there shoots the seat's core and only a builder on (8,10) / (13,10) reaches

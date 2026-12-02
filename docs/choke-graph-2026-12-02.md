@@ -2,6 +2,8 @@
 
 도구 `tools/chokes.py`(이 문서와 같은 커밋). 출처: 사용자 기보 리뷰 2026-12-02 00:2x UTC(`docs/RULINGS.md` "2026-12-02 00:2x UTC" 절, 말 그대로) — tjorn (7,10)은 이웃 8칸 중 (8,10) (8,11) (6,9) (6,11) 말고는 고정벽이고, 이웃이 3–4칸인 칸을 잘 쓰면 부서지지 않는 벽으로 겐세이를 넣을 수 있다는 관찰. 이 문서는 그 관찰을 모든 지도에 대해 기계로 세고, tjorn 짓기(`docs/build-v129-tjorn-choke-2026-12-02.md`)의 근거와 다른 지도의 다음 후보를 적는다.
 
+v131 이동 그래프(`tools/movegraph.py`, `bots/v15/mgraph.py`)의 길목 출처는 `chokes.chokes_for(name)`이다(자리마다 F 칸, 늦게 닿는 보초 자리, S 칸, 전선 절단 ≤ 4 칸을 두 자리 번갈아 최대 8개; 없는 지도는 movegraph 자체의 최소 절단). 이 짓기에서 표를 다시 만들었다(aland dovre heimaey senja tjorn의 k 출처가 바뀜, `test_mgraph.py` 실패 0).
+
 다시 만드는 법: `python3 -I tools/chokes.py all --top 6 --json experiments/2026-12-02-v129-tjorn-choke/chokes_all.json > experiments/2026-12-02-v129-tjorn-choke/chokes_all.md` (지도 파일과 엔진 상수만 읽음, 3초). 한 지도: `python3 -I tools/chokes.py tjorn`. 문턱을 넓힐 때 `--deg8 5`.
 
 ## 1. 무엇을 세나 (규칙은 `docs/florent-docs.md`)

@@ -137,6 +137,8 @@ def make_player(cfg):
                     self.kind = "turret"
                 if et == EntityType.CORE and pocket.seat(cfg):
                     self.unit = pocket.Hook(self.unit, ct, cfg)   # v129: the pocket builder spawns before the core's turn
+                if et == EntityType.BUILDER_BOT and self.kind in ("race", "builder") and pocket.racer(cfg):
+                    self.unit = pocket.Racer(self.unit, ct, cfg, pocket.seat(cfg), _fallback)  # v129 "racer"
             if self.kind == "turret":
                 turret.turret_turn(ct, self.unit, cfg)
                 return

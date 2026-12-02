@@ -25,6 +25,9 @@ What (the seat's value, MAPCFG "<map>@<core>" only): (R, s, L, T, S, opts)
   its door (8,10), so nobody can build on T again while my spike stands, and S itself is taken). Then it stays on T
   and heals the spike when it is hurt, and builds it again when it is gone and S is free. With no spike built within
   10 rounds of landing (S taken) it self-destructs (the +20% builder scale goes).
+opts "racer" (seat A of tjorn, the shipped form): no spawn and no gate; the builder of mine that stands on s on a round
+R..by and sees an enemy builder inside "zone" (x0, y0, x1, y1) builds the launcher on L itself (Racer class); with no
+such enemy it plays its own turn, so the game is the base's game.
 opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
 launcher may throw, default R + 3); "quiet" (once the spike stands whole and no enemy builder has been in sight for this
 many rounds, the pocket builder self-destructs: its +20% scale and its builder slot go back; None = it stays).
@@ -46,6 +49,12 @@ def seat(cfg):
     R, s, L, T, S = v[0], tuple(v[1]), tuple(v[2]), tuple(v[3]), tuple(v[4])
     o = v[5] if len(v) > 5 else {}
     return R, s, L, T, S, o
+
+
+def racer(cfg):
+    """True when the seat's pocket.spike uses a builder of mine already on s (opts "racer"), no spawn."""
+    st = seat(cfg)
+    return bool(st and st[5].get("racer"))
 
 
 def _P(t):
@@ -87,7 +96,7 @@ def make_unit(ct, cfg, make_fallback):
     r = ct.get_current_round()
     et = ct.get_entity_type()
     p = ct.get_position()
-    if et == EntityType.BUILDER_BOT and r == R + 1 and (p.x, p.y) == s:
+    if et == EntityType.BUILDER_BOT and r == R + 1 and (p.x, p.y) == s and not o.get("racer"):
         return PocketBuilder(ct, cfg, st, make_fallback)
     if et == EntityType.LAUNCHER and (p.x, p.y) == L and R + 1 <= r <= R + 4:
         return PocketLauncher(ct, cfg, st)
@@ -106,7 +115,7 @@ class Hook:
         return getattr(self.inner, k)
 
     def turn(self, ct):
-        if self.st is not None and ct.get_current_round() == self.st[0]:
+        if self.st is not None and ct.get_current_round() == self.st[0] and not self.st[5].get("racer"):
             try:
                 self.spawn(ct)
             except Exception:
@@ -176,6 +185,66 @@ class PocketLauncher:
         if g == "drop_unseen":
             return drop and not seen
         return drop or seen
+
+
+class Racer:
+    """opts "racer" (v129 seat A): no spawn. A builder of mine (any: on tjorn A it is race builder 1, whose order has it
+    on s = (6,12) at the start of r5) that stands on s on a round R..by and sees an enemy builder inside opts "zone"
+    (x0, y0, x1, y1: the walled middle) builds my launcher on L at once and becomes the pocket builder (thrown the next
+    round by PocketLauncher, no gate). Otherwise it plays its own unit's turn: with no enemy builder in the zone nothing of
+    the game changes (game for game the same as with the switch off)."""
+
+    def __init__(self, inner, ct, cfg, st, make_fallback):
+        self.inner = inner
+        self.cfg = cfg
+        self.st = st
+        self.mk = make_fallback
+        self.pb = None
+
+    def __getattr__(self, k):
+        return getattr(self.__dict__["inner"], k)
+
+    def reset_soft(self):
+        if hasattr(self.inner, "reset_soft"):
+            self.inner.reset_soft()
+
+    def turn(self, ct):
+        if self.pb is not None:
+            self.pb.turn(ct)
+            return
+        R, s, L, T, S, o = self.st
+        r = ct.get_current_round()
+        if R <= r <= o.get("by", R):
+            try:
+                if self.fire(ct, r):
+                    return
+            except Exception:
+                pass
+        self.inner.turn(ct)
+
+    def fire(self, ct, r):
+        R, s, L, T, S, o = self.st
+        p = ct.get_position()
+        if (p.x, p.y) != s or not ct.can_act():
+            return False
+        me = ct.get_team()
+        x0, y0, x1, y1 = o["zone"]
+        foe = None
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                q = ct.get_position(u)
+                if x0 <= q.x <= x1 and y0 <= q.y <= y1:
+                    foe = q
+                    break
+        if foe is None or not _free(ct, T) or _enemy_on(ct, S):
+            return False
+        if ct.get_global_resources() < ct.get_launcher_cost() + ct.get_spike_cost() or not ct.can_build_launcher(_P(L)):
+            return False
+        ct.build_launcher(_P(L))
+        dl(self.cfg, ct, "pocket.spike", "launcher", "racer foe=%d,%d at=%d,%d" % (foe.x, foe.y, L[0], L[1]), L)
+        self.pb = PocketBuilder(ct, self.cfg, self.st, self.mk)
+        self.pb.phase = "wait"
+        return True
 
 
 class PocketBuilder:

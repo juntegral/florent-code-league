@@ -580,13 +580,14 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # tjorn seat A only (core (3,13)). (7,10) is a walled dead end (tools/chokes.py: deg8 4, deg4 1, door (8,10)); a sentinel
 # there faces south-west onto my core and only a builder on (8,10) can build, heal or hit it. TF throws its r2 builder
 # from (15,13) r3 onto (10,12) r4, stands on (8,10) r8 and builds that sentinel r9 in 19/19 server tjorn A games since
-# v76 (alive r9-r60, again r62); Fable 2/2 at r152. Walking to (8,10) takes my builders 30 rounds; pocket.spike: the core
-# spawns a builder on (5,14) r4, it builds a launcher on (5,13) r5; at r6 that launcher throws it onto (7,10) when a
-# race builder of mine has met an enemy unit (S_CTRL DROP: TF's thrown builder lands in sight of my builder 1 at r4-5)
-# and the launcher sees no enemy builder (Fable lands by my core, (7,14) r6: shut), else the launcher goes and the
-# builder plays on as a normal worker. Landed, it
-# builds my spike on the door (8,10) r7 (nobody can build on (7,10) again while it stands; TF steps there at r8), heals
-# it, and self-destructs once no enemy builder was in sight for 5 rounds. Seat B is left off: there my spike (15,9) r16
+# v76 (alive r9-r60, again r62, 25 shots on my core); Fable 2/2 at r152. Walking to (8,10) takes my builders 30 rounds.
+# pocket.spike: the core spawns a builder on (5,14) r4, it builds a launcher on (5,13) r5; at r6 that launcher throws it
+# onto the dead end (7,10) when a race builder of mine has met an enemy unit by r5 (S_CTRL DROP: my builder 1 on (6,12)
+# sees TF's builder landed at (10,12)) and the launcher sees no enemy builder (Fable lands by my core, (7,14) r6: shut);
+# else the launcher goes and the builder plays on as a normal worker. Landed, it builds my spike on the door (8,10) at r7
+# (nobody can build on (7,10) again while it stands; TF steps there at r8), heals it, and self-destructs once no enemy
+# builder was in sight for 5 rounds. ("racer" - builder 1 itself, no spawn - was tested and left off: without builder 1's
+# order my Ti collected stayed 0 against the TF puppet.) Seat B is left off: there my spike (15,9) r16
 # and sentinel (17,10) kill TF's (14,10) sentinel by r25 in 19/19 server games (the B losses come from the north,
 # sentinels (17,8)-(18,9) r105-148), and the mirror arm lost local games the base won. Marks: DL pocket.spike
 # spawn / launcher / throw / land / spike / heal / free / skip; replay: my spike (8,10) from r7, no enemy building on (7,10).
