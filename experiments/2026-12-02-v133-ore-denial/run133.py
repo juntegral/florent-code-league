@@ -19,6 +19,7 @@ import run122 as P  # noqa: E402
 
 D = P.D
 P.KEEP = True
+P.R.PUPS.append("experiments/2026-12-01-v82-sognefjord/puppets")     # fable / o1 _sognefjord_B
 KEEP = "--keep" in sys.argv
 PATH = "--path" in sys.argv
 
@@ -45,6 +46,10 @@ def extra(rep, seat):
                 if c:
                     dn[k] = dn.get(k, 0) + c
                     dn.setdefault(k + "_r", e[0])
+            for ln in e[5].split("\n"):
+                if "DL throw.deny gate" in ln:
+                    k = "gate_open" if " open at=" in ln else "gate_off"
+                    dn[k] = dn.get(k, 0) + 1
     out["deny"] = dn
     if PATH:
         bl = [l for l in d["lifetimes"] if l["team"] == seat and l["kind"] == "builder_bot" and 8 <= l["born"] <= 20]
