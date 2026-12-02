@@ -122,7 +122,7 @@ MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.
 
 ### 4.4 다른 칸 (판까지 같아야 함; `res_ident.jsonl`)
 
-(채움)
+바탕 `v75` / `new`(코드만, 줄 없음) / GS4, 씨앗 1: sognefjord A 대 거울·RUSHT·tf84a 인형, andoya A·B 대 RUSHT, tjorn B 대 RUSHT, fano A 대 CUTT, hallands B 대 거울 — **8칸 모두 세 판이 승패·라운드·Ti 양쪽·`DL throw.deny`(0)까지 같다.** 예외 0, 시간 초과 0. (이 판들은 컨테이너 재시작으로 한 번 끊겨 남은 14판을 다시 돌렸다; 앞의 10판과 같은 폴더·같은 씨앗.) 자리 B의 다른 상대 19판도 관문이 꺼져 바탕과 판까지 같다(4.1–4.2).
 
 ## 5. 위험과 판단
 
