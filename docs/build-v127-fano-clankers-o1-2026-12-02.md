@@ -140,6 +140,7 @@
 - F가 팔과 판까지 같다(`res_fin.jsonl`, 7판): fano B clk92b 1 W r105 520/640, o192c 1 W r384 2,010/860, fab92b 1 W r93 470/390, RUSHT 1 W r233 1,690/680, CUTT 2 W r1000 4,220/3,350; fano A clk90a 1 W r208 840/740, RUSHT 1 W r296 2,220/210.
 - 다른 지도는 F = N(합치기 전 바탕) = NM, 판까지 같다: tjorn B RUSHT 1 W r101, samso A RUSHT 1 W r222, hallands B RUSHT 1 W r361, dovre A RUSHT 1 W r1000 5,880/3,520. NM 대 clk92b fano B 1 = 바탕 N(W r371 360/3,900) — 합친 코드는 놀이를 바꾸지 않음.
 - 시간 초과 0(`--tle 10`, 21판).
+- **그 사이 올라간 v98(v130 `side.spike`, fano A 포함)과 겹침 확인.** 두 번째 합치기 뒤(origin 590496a, `mapcfg.py` 충돌은 v127 줄과 v130·v129 줄을 둘 다 두어 풂) F2(hash `4ae73027bdd08832`, 89 파일; `upload_lint` 0, `params_lint` 0)와 N2 = F2에서 v127 두 줄만 뺀 것(= v98 놀이)으로 fano A를 다시 쟀다(`res_v98.jsonl`, `val_v98.md`, 31짝): Clankers clk90a 1–6 바탕 6/6 → 6/6, 우리 Ti r100 31 → 380, r200 65 → 810(그들 1,898 → 720), 우리 쪽 그들 가시 r60 5.7 → 1.0, 하베스터 r150 0 → 4 — v98 위에서도 AL74 숫자가 그대로다(`side.spike`는 습격꾼이 r7에 죽으면 켜질 일이 없음). Pantheon pan67a 0/3 → 1/3(L→W 씨앗 2). Fable fab92a 1–3·TF tf90a 1–3·O(1) o188a 1–3·RUSHT·CUTT·거울 1–3·SPIKER·SENTRY 1–2: 판까지 같음(23짝). W→L 0. 자리 B: F2가 KB6과 판까지 같음(clk92b·o192c·fab92b 씨앗 1). 시간 초과 0, 예외 0(F·F2 리플레이 45개). **겹침 없음 → v126(fano B)·fano A 서버 설정(guard.zone·track.*·side.spike)은 그대로 둔다.**
 
 ## 9. 다시 돌리는 법
 
