@@ -118,7 +118,7 @@ Clankers도 같다(S 곁만 224꼴: 적 일꾼 죽음 3%, 꼴 중앙 52라운드
 
 ### 3.3 안전(`--tle 10`, 모든 판)
 
-예외 0, 시간 초과 0, 인형 오류 0(위 표의 마지막 열과 원형 판). 꺼진 자리(sognefjord B·hallands A·samso A, RUSHT 씨앗 1): W r1000 / W r225 / W r222, 예외·시간 초과 0. `tools/params_lint.py` 0, `tools/upload_lint.py` 0 문제.
+예외 0, 시간 초과 0, 인형 오류 0(위 표의 마지막 열과 원형 판). 꺼진 자리(sognefjord B·hallands A·samso A, RUSHT 씨앗 1): W r1000 / W r225 / W r222, 예외·시간 초과 0. `tools/params_lint.py` 0, `tools/upload_lint.py` 0 문제. origin을 합친 뒤의 트리(v129 pocket.spike·v131 guard.hop 등 꺼진 스위치 포함, hash 3c7ba69eb44ee325)로 두 판을 다시 돌려 C와 같은 판을 확인(fano B RUSHT W r235 Ti 1,730; sognefjord A clk87a 씨앗 6 W r1000 Ti 16,110; `res_T.jsonl`).
 
 ## 4. 넣은 줄 (`bots/v15/mapcfg.py` 끝)
 
