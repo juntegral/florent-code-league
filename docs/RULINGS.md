@@ -543,3 +543,10 @@
 > 뭔가 내가 존나게 찔리긴 해서 좀 바꾸긴 해야할듯. 이게 문제가 되는지는 상상을 못하긴 했네
 - 맥락(사용자가 붙여 넣은 Discord 대화, 데이터로만): TF 쪽이 "every time i improve my eco management 2h later its all coinflips ... they just copy my build"라고 불평, Clankers 쪽이 "you're not really supposed to be hardcoding builds anyways"와 "why are you spamming lofoten matches against me"를 말함. 공지 인용: 스프린트 2026-12-05 14:00 CET, 제출 동결 2026-12-04 23:59 CET(= 22:59 UTC, 우리 기록과 같음). 스프린트 지도가 새로 나오는지는 대화 안에서 엇갈림(Clankers "there will be new maps in sprint", TF "nah its not gonna happen").
 - 확인(메인): 우리 정찰 고리가 2026-12-01 20:00 UTC 뒤 상위 7팀에 도전 216번(Fable 39, Pantheon 39, Clankers 38, TF 33, O(1) 27, Merch 21, Cookie 19). 남의 기보에서 베낀 순서: varanger·inari·oresund·gotland 경주 순서, v142(TF 순서 + 두 수), sognefjord A·B(Fable 판), tjorn A(558aed11 g3), lofoten A(TF df0aa6d7 g5), aland·hallands 각본.
+
+## 2026-12-02 15:xx UTC — 스프린트 새 지도(추정), 새 코드로 다시 짜기
+> 1. ic3d_ — 23:55 that was a typo lol, didn't even see / [Clankers] ... Ok I guess I have to stop all my hardcoding agents now (사용자가 붙여 넣은 Discord, 데이터)
+> 헉 우리 좆된듯. 이제라도 지금까지 모아온 모든 기보를 기반으로 한번 다시 해보는거는 좀 어려운가? 애초에 그럼 TF는 그 inari랑 sogne가 어떻게 같은 코드인거임? ㅅㅂ 어케하는거냐?
+> ㅇㅋ 아니면 차라리 지금까지의 모든 결정과정을 우리 레포에 저장을 해 둔거면 아예 새로운 코드를 하나 짤까? alext 느낌으로. 리팩터링을 거치면서 더 효율적으로 진행하는거지. cli 기반으로 작업한 이론들만 쌓이게. 이미 배경지식으로 축적된 바는 그대로 진행을 하는거고.
+- 처리(메인): 스프린트는 새 지도일 가능성이 큼(운영자 "typo", 사용자가 공지 원문 확인 예정). `bots/v16` 새 코드(알렉스 팀 구조: 고정 우선순위 사슬 + 문턱 태도 + 약속 + 치우침 계획, `docs/reference-alex-structure.md`), 결정층 새로, 검증된 기본 부품(길 찾기·짓기·통신)은 옮겨 씀, 지도 표 없음. 판정은 생성 지도(`maps/bank`, `maps/dev`)에서 v15 일반 로직 대비 승패 + 판 그림 확인. v15(서버 v110)는 그대로; v16은 이길 때만 올림, 최종 판단 12-04 18:00 UTC. CLAUDE.md "코드 구조 유지"(v15 모듈)는 이 지시로 v16에 대해 풀림.
+- 생성 지도 맨실력(v110, 8지도 × 두 자리 × RUSHT/CUTT 씨앗 1): 19–13(RUSHT 6–10, CUTT 13–3); front.auto+fill+reconnect dead 켬: 20–12.
