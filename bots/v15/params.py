@@ -87,6 +87,7 @@ CFG_LAYOUT = (
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
+    ("side", ("spike",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -315,6 +316,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("defense.far", "spot"): (242, 80, 77),     # v116: defense.far_walk walked to another spot than the base's
     ("defense.stale", "drop"): (242, 160, 77),  # v118: defense.stale left out an enemy spike whose touched buildings are gone
     ("defense.stale", "dead"): (242, 200, 77),  # v118: defense.stale "core_far": a spike by gone buildings only (answered inside the circle)
+    ("side.spike", "take"): (243, 40, 200),     # v130: a builder took an enemy builder posted beside its own spike on my side
+    ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
+    ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
+    ("side.spike", "end"): (243, 160, 200),     # v130: the target ended (why=gone / wait / clock / mine_lost / no_tile / ...)
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -2188,3 +2193,25 @@ _p("end.spawn", True, SWITCH)
 #   the seal's barrier stood on the planned walk (r900 plan d=38, stuck at (7,0) from r918, no harvester; collected
 #   and harvesters tied with TF, stock 973 v 985 lost; docs/build-v77-new-tf-2026-11-30.md). 상태: switch.
 _p("end.sched_blk", False, SWITCH)
+
+
+# =====================================================================================================================
+# side (v130, docs/build-v130-side-spike-2026-12-02.md): the side spike on a posted enemy builder and its spike.
+# sidespike.py (Builder.turn branch "sidespike", after land.intercept, before guard.zone and unspike)
+# =====================================================================================================================
+_g("sidespike")
+
+# side.spike — v130 (False = off, the base): (r2, keep, wait, clock[, my core tile: that seat only]). An enemy builder B
+#   I see on the same tile as in my last turn (or a lingering one on the track.share board), Chebyshev 1 from a known enemy
+#   spike S within r2 of my core corner and on my side, with no spike of mine beside both: the nearest builder of mine I
+#   see walks to a stand out of every known enemy spike's reach and builds a spike on a tile Chebyshev 1 from B and from S
+#   (a tile diagonal to B first: B builds only on its orthogonal tiles), keeping `keep` after it; then heals it from that
+#   stand while S stands. Gives up after `wait` rounds without a build or `clock` rounds after it (S not taken again for
+#   `clock` rounds). Marks: DL side.spike take / build / hit / end.
+#   왜: a spike hits every enemy on its 8 neighbours 12 per 4 rounds and a bot on a tile takes the hit there (R-SPK-01,
+#   R-SPK-03); a builder heals only an orthogonal neighbour, never itself (R-HEAL-01): the posted builder dies in 4 strikes
+#   while it mends its spike, which then goes unmended; the enemy spike strikes my spike, not my healer at Chebyshev 2.
+#   My base answered beside the spike only and held a heal duel (server a602e411 g6 sognefjord A: 328 rounds, 125 enemy
+#   heals v 99 mine; experiments/2026-12-02-v130-side-spike/pattern.py). 출처: 사용자 2026-12-02 00:2x UTC 기보 리뷰
+#   (docs/RULINGS.md), 가설. 상태: switch (False; per-map overrides only).
+_p("side.spike", False, SWITCH)
