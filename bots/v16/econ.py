@@ -8,38 +8,39 @@ import log  # noqa: F401
 import nav  # noqa: F401
 from const import *  # noqa: F401,F403
 
-# siege builders take Voltium ore first: off (seed-2 pairs e33 -> e34: 6 games won, 8 lost)
+# builder.py still imports this name (s_explore asks volt_seeker()); the siege-builders-take-Voltium-first trial was
+# rejected (seed-2 pairs e33 -> e34: 6 games won, 8 lost) and its code removed. Request: drop the import in builder.py.
 VOLT_SEEK = False
-# race mode where no enemy can reach us (uncrossable pit): the score is titanium collected (R-TIE-01) and every pulse
-# costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done, retired
-# builders are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken.
-RACE_ON = True
-# No extra builders while a threat is at home (they were up to b0 + 2): each costs the builder price and +20% on every
-# later build while it lives, and the titanium is what the counter-sentinel / spikes / harvesters need then (E4: dev set
-# 46-50 -> 54-42; b072 A CUTT: two defenders r60/r67 left Ti 40 and 9 harvesters at r100, without them 158 and 11).
-# Killed builders are still replaced (alive < b0).
-DEF_SPAWN = False
+# Race maps, where no enemy can reach us (uncrossable pit, race()): the score is titanium collected (R-TIE-01) and
+# every pulse costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done,
+# builders that left are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken (E1).
 RACE_IDLE = 6        # idle rounds before a builder leaves on a race map (30 elsewhere)
 RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # A rebuilt harvester gives its stack at once but starts its 4-round clock again (R-HAR-02), so a pulse every round
 # nets +7.5 per pulse while scattered pulses mostly shift the clock (b48 A: 465 pulses, 700 Ti less than v75's 489 in
 # one burst at the same scale). Race maps start a burst only when the stock lasts to r1000 (burst_start), then pulse
 # every round until the stock is gone; from r900 any stock starts one.
+# No harvester beside the core or alone on its line: pulse one on a line shared with at most PULSE_SHARED - 1 others.
+# Its stacks queue behind the others (a conveyor moves one a round), so a pulse there gains about 5 instead of 7.5,
+# but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
+# 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
+PULSE_SHARED = 3
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
 
 def spawn_want(core, r, ti, threat, cost, alive):
-    """The builder budget (called by core.Core.spawn): opening builders first (user F1 #2), defenders while a threat
-    is at home, more hands only with unspent titanium and no idle builder."""
+    """The builder budget (called by core.Core.spawn): opening builders first (user F1 #2), killed ones replaced, more
+    hands only with unspent titanium and no idle builder.
+
+    No extra builders while a threat is at home (E4, once up to b0 + 2): each costs the builder price and +20% on every
+    later build while it lives, and the titanium is what the counter-sentinel / spikes / harvesters need then (dev set
+    46-50 -> 54-42; b072 A CUTT: two defenders r60/r67 left Ti 40 and 9 harvesters at r100, without them 158 and 11).
+    Killed builders are still replaced (alive < b0)."""
     b0 = core.b0()
-    if RACE_ON and core.island:
+    if core.island:
         return alive < b0 and core.spawned < b0       # opening only: a builder that left on purpose is not replaced
     if alive < b0:
         return True                                   # opening / replacement
-    if DEF_SPAWN and threat and alive < b0 + 2 and ti >= cost + 30:
-        return True                                   # defenders
-    if core.HEAL_SPAWN and core.heal >= 3 and alive < 10 and ti >= cost + 10:
-        return True                                   # healers: born on the ring, heal from the next round
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
             and not core.island:
         return True                                   # unspent titanium: more hands
@@ -145,7 +146,7 @@ class EconMixin:
         v15 ends b160 with 186 in stock and 36,490 collected, v16 with 21,977 and 21,880)."""
         n = self.pulse_need
         job = self.djob if (self.djob is not None and self.djob.get("k") == "pulse") else None
-        burst = RACE_ON and self.race()
+        burst = self.race()
         if not n:
             if not (burst and job is not None and ct.get_global_resources() >= ct.get_harvester_cost()):
                 if job is not None:
@@ -176,6 +177,7 @@ class EconMixin:
             conn = m.connected()
             load, inlet = m.loads()
             best, bd = None, None
+            alt, ad = None, None
             for h in m.harv:
                 if h in taken or h in m.broken or m.env[h] != E_TI:
                     continue
@@ -183,22 +185,29 @@ class EconMixin:
                     continue
                 rec = 0
                 bad = False
+                shared = 0
                 for v, d in m.nb4(h):
                     if v in foot:
                         rec = 2
                     elif v in conn:
-                        if load.get(inlet.get(v), 9) <= 1:
+                        ld = load.get(inlet.get(v), 9)
+                        if ld <= 1:
                             rec = max(rec, 1)
                         else:
                             bad = True        # a shared line is full of other stacks: the first stack would wait
-                if not rec or bad:
-                    continue
+                            shared = max(shared, ld)
                 st = self.stand_tiles(h)
                 if not st:
                     continue
                 dd = min(m.man(here, v) for v in st) - 6 * rec
+                if not rec or bad:
+                    if rec != 2 and 0 < shared <= PULSE_SHARED and (ad is None or dd < ad):
+                        alt, ad = h, dd
+                    continue
                 if bd is None or dd < bd:
                     best, bd = h, dd
+            if best is None:
+                best = alt
             if best is None:
                 return False
             job = {"k": "pulse", "h": best, "t0": r}
@@ -355,14 +364,8 @@ class EconMixin:
         job["path"] = nav.chain_path(m, field, start)
 
     def volt_seeker(self, ct):
-        if not VOLT_SEEK:
-            return False
-        if self.idx is None or self.idx % 2 != 0 or (self.mem.pit is not None and not self._crossable):
-            return False
-        if ct.get_global_ammo() + 2 * ct.get_global_voltium() >= 300:
-            return False
-        m = self.mem
-        return sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken) < 1
+        """Kept for builder.s_explore's call only (the trial is removed): always False."""
+        return False
 
     def pick_ore(self, ct, r):
         m = self.mem
@@ -380,20 +383,12 @@ class EconMixin:
                 continue
             if m.spike_danger(o):
                 continue
-            if RACE_ON and m.env[o] == E_VOLT and self.race():
+            if m.env[o] == E_VOLT and self.race():
                 continue                      # race map: Voltium only buys ammo, the harvester only raises the scale
             if ec is not None and m.ecore is not None:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
             cands.append(o)
-        # the siege builders bring Voltium home first: no ammo, no siege (dev e33: 41 of 96 games never reached the
-        # SIEGE stance, 0 Voltium collected on b34 / b082 / b097)
-        if self.volt_seeker(ct):
-            vc = [o for o in cands if m.env[o] == E_VOLT]
-            if vc:
-                cands = vc
-            else:
-                return None            # explore toward the middle for Voltium (s_explore)
         if not cands:
             return None
         field = nav.chain_field(m, 40, self.danger)
@@ -420,14 +415,14 @@ class EconMixin:
         leaves (self_destruct takes its +20% off the cost scale at once, R-SCALE-06), so pulses and repairs cost less.
         Two builders always stay."""
         island = self.race()
-        if self.idle_n < (RACE_IDLE if (RACE_ON and island) else 30):
+        if self.idle_n < (RACE_IDLE if island else 30):
             return False
         if not (island or r >= 800):
             return False
-        keep = RACE_KEEP if (RACE_ON and island) else 2
+        keep = RACE_KEEP if island else 2
         if self.board.alive_claims(r) <= keep or self.home or self.heal_need:
             return False
-        if RACE_ON and island and not self.lower_alive(r):
+        if island and not self.lower_alive(r):
             return False                      # the lowest live slot always stays (two may leave in the same round)
         self.mark(ct, "RETIRE", "idle=%d" % self.idle_n)
         ct.self_destruct()

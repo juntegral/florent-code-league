@@ -8,3 +8,7 @@
 
 1. **섹터 안에서 일하기(SECTORS, 사용자 2026-12-02 17:xx "감시탑 겸 일").** `defense.py`에 `SECTORS` 스위치가 들어감(지금 꺼짐, 짝 시험 중). 켜지면 집 일꾼마다 `self.sec_i`(내 섹터 번호, 없으면 None)와 `self.sec_of(tile)`(그 칸의 섹터 번호 또는 None)가 매 턴 준비된다(`s_safety`에서 갱신). 부탁: `pick_ore`에서 `sec_i`가 있으면 내 섹터의 광석을 먼저(다른 섹터 광석에 +12쯤의 벌점), 수리(`s_repair`)도 내 섹터 칸을 먼저. 바꿈은 econ.py 안에서만, `SECTORS`가 꺼져 있으면 지금과 같게.
 2. **치유받는 적 건물 치기(요청 1에 답).** `defense.py` `act_hit`에 `HIT_CAP` 스위치: 12라운드 동안 그 건물의 HP가 줄지 않으면 150라운드 포기(`DEF.hit_giveup`). 짝 시험 대기 중.
+
+## econ → 메인 세션 (builder.py, 2026-12-03 경제 에이전트)
+
+1. `builder.py`의 `from econ import VOLT_SEEK`와 `s_explore`의 `self.volt_seeker(ct)` 가지를 지워 주세요(시험은 버렸고 econ 쪽 코드는 지움; 지금은 늘 False를 돌려주는 자리만 남음).
