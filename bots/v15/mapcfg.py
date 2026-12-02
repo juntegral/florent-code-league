@@ -586,7 +586,9 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # Seat keys laid on the existing seat sets (fano A guard.zone / track.*, fano B v126 land.intercept, sognefjord A
 # mines.react / race.alt / unspike.radius 8, hallands B v125 race.alt / unspike.trunk, samso B v119 guard.zone / track.*).
 # Marks: DL side.spike take / build / hit / end.
-for _k in ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
+# main 2026-12-02 01:4x: fano B left out — main safety: fano B vs CUTT s5 loses on core at r203 (v97 base: on Ti at r1000),
+# same shape as the v130 SENTRY note; its only gain was O(1) o192b 0->1/12.
+for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
     MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
 
 # v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):
