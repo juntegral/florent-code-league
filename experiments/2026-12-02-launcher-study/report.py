@@ -70,6 +70,54 @@ def main():
         print("| %s | %d | %d | %d | %d |" % (team, len(L), sum(1 for l in L if l["enemy_adjacent_rounds"]),
                                             sum(l["enemy_adjacent_bots"] for l in L),
                                             sum(l["n_enemy_throws"] for l in L)))
+    print("\nrule test: an enemy builder adjacent to our launcher (end of round r-1) -> thrown in round r?")
+    print("split by whether one of our mines (alive) lies within throw range r^2<=26 of that launcher")
+    print("| team | adjacent, mine in range | thrown | adjacent, no mine in range | thrown |")
+    print("|---|---|---|---|---|")
+    for team in TOP:
+        L = [l for l in launchers if l["team_name"] == team]
+        a = [sum(l["opp"]["mine"][i] for l in L) for i in (0, 1)]
+        b = [sum(l["opp"]["nomine"][i] for l in L) for i in (0, 1)]
+        print("| %s | %d | %d | %d | %d |" % (team, a[0], a[1], b[0], b[1]))
+    print("\ntiming of enemy throws (distinct scenes)")
+    print("| thrower | trap launchers (born <=2 r before throw) | of which removed by owner (hp>0) | median rounds throw->removal | median mine age at throw | mine laid <=3 r before launcher | median launcher->own core (Chebyshev) | landing far from thrower core (best of legal) | landing nearest victim home (best of legal) |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for team in TOP:
+        L = [v[0] for _, v in by_team.get(team, [])]
+        if not L:
+            print("| %s | 0 |" % team)
+            continue
+        trap = [t for t in L if t["r"] - t["launcher_born"] <= 2]
+        rem = [t for t in trap if t["launcher_died"] is not None and (t["launcher_removed_hp"] or 0) > 0]
+        mk = [t for t in L if t["mine_kill"] and t.get("mine")]
+        print("| %s | %d/%d | %d | %s | %s | %d/%d | %s | %d/%d | %d/%d |" % (
+            team, len(trap), len(L), len(rem),
+            statistics.median([t["launcher_died"] - t["r"] for t in rem]) if rem else "-",
+            statistics.median([t["r"] - t["mine"]["born"] for t in mk]) if mk else "-",
+            sum(1 for t in mk if t["launcher_born"] - t["mine"]["born"] <= 3), len(mk),
+            statistics.median([t["launcher_core_dist"] for t in L]),
+            sum(1 for t in L if "ranks" in t and t["ranks"]["neg_enemycore_walk"][0] == 0), len(L),
+            sum(1 for t in L if "ranks" in t and t["ranks"]["owncore_walk"][0] == 0), len(L)))
+    print("\nmine-kill scenes: same builder laid the mine and built the launcher; victim attacked/built in the 10 rounds before")
+    for team in TOP:
+        L = [v[0] for _, v in by_team.get(team, []) if v[0]["mine_kill"] and v[0].get("mine")]
+        if not L:
+            continue
+        same = sum(1 for t in L if t["mine"].get("builder") == t.get("launcher_builder"))
+        print("- %s: %d mine kills, same builder %d, victim attacked %d, victim built %d, victim adjacent >=3 rounds before throw %d" % (
+            team, len(L), same, sum(1 for t in L if t["attacks_before10"]), sum(1 for t in L if t["builds_before10"]),
+            sum(1 for t in L if t.get("adjacent_since") is not None and t["r"] - t["adjacent_since"] >= 3)))
+    print("\nnon-mine enemy throws (distinct scenes): throw length and direction")
+    for team in TOP:
+        L = [v[0] for _, v in by_team.get(team, []) if not v[0]["mine_kill"]]
+        if not L:
+            continue
+        far = sum(1 for t in L if t["throw_d2"] >= 20)
+        home = sum(1 for t in L if t["to_owncore_walk"] is not None and t["from_owncore_walk"] is not None
+                   and t["to_owncore_walk"] < t["from_owncore_walk"])
+        away_thr = sum(1 for t in L if t["ranks"]["neg_enemycore_walk"][0] == 0)
+        print("- %s: %d scenes, throw d2>=20: %d, victim nearer its own core after: %d, landing = farthest legal tile from thrower core (walk): %d, died<=5r: %d" % (
+            team, len(L), far, home, away_thr, sum(1 for t in L if t["died_within5"])))
     print("\nscene list (one line per distinct scene; games = how many games repeat it)")
     for team in TOP:
         for k, v in sorted(by_team.get(team, []), key=lambda kv: (kv[0][0], kv[0][2])):
@@ -140,7 +188,7 @@ def main():
             sum(1 for l in L if l["died"] is not None and (l["removed_hp"] or 0) > 0),
             statistics.median(life_after) if life_after else "-"))
 
-    feats = ["enemycore_walk", "enemycore_d2", "centre_d2", "neg_owncore_walk", "neg_launcher_d2", "ore_cheb", "volt_cheb"]
+    feats = ["enemycore_walk", "enemycore_manh", "rot180core_manh", "enemycore_d2", "rot180core_d2", "centre_d2", "neg_owncore_walk", "neg_launcher_d2", "ore_cheb", "volt_cheb"]
     print("\nlanding choice among all legal tiles (r^2<=26 of the launcher, passable, empty at the end of the previous round).")
     print("best = no legal tile strictly better; pct = mean share of legal tiles strictly better (0 = best).")
     print("Opening = r<=40; distinct scenes only.")

@@ -140,6 +140,13 @@ def analyse(path, mid, game, mapname, teams):
         if e[1] == "mine":
             mines_ev.setdefault(e[3], []).append(e)
     falls = {e[2]: e[0] for e in d["events"] if e[1] == "pit_fall"}
+    attacks = {}
+    builds_by = {}
+    for e in d["events"]:
+        if e[1] == "attack":
+            attacks.setdefault(e[2], []).append(e)
+        elif e[1] == "build_action":
+            builds_by.setdefault(e[2], []).append(e)
     removed_hp = {}
     for e in d["events"]:
         if e[1] == "remove":
@@ -224,6 +231,8 @@ def analyse(path, mid, game, mapname, teams):
                 if to not in cands:
                     cands.append(to)
                 my = b["team"]
+                # enemy core guessed by point symmetry from our own core (what a bot can compute without scouting)
+                rot_guess = (W - 2 - cores[my][0], H - 2 - cores[my][1])
                 feats = {
                     "enemycore_d2": lambda q: core_d2(q, cores[other[my]]),
                     "enemycore_walk": lambda q: walk_to_core[other[my]].get(q, 999),
@@ -231,6 +240,12 @@ def analyse(path, mid, game, mapname, teams):
                     "neg_launcher_d2": lambda q: -d2(q, lp),
                     "neg_owncore_d2": lambda q: -core_d2(q, cores[my]),
                     "neg_owncore_walk": lambda q: -walk_to_core[my].get(q, 0),
+                    "enemycore_manh": lambda q: min(abs(q[0] - t[0]) + abs(q[1] - t[1]) for t in core_tiles(cores[other[my]])),
+                    "rot180core_manh": lambda q: min(abs(q[0] - t[0]) + abs(q[1] - t[1]) for t in core_tiles(rot_guess)),
+                    "rot180core_d2": lambda q: core_d2(q, rot_guess),
+                    "neg_enemycore_walk": lambda q: -walk_to_core[other[my]].get(q, 0),
+                    "owncore_walk": lambda q: walk_to_core[my].get(q, 999),
+                    "neg_enemycore_d2": lambda q: -core_d2(q, cores[other[my]]),
                     "ore_cheb": lambda q: min([cheb(q, o) for o in ores["ti"] + ores["vo"]] or [99]),
                     "volt_cheb": lambda q: min([cheb(q, o) for o in ores["vo"]] or [99]),
                 }
@@ -264,6 +279,8 @@ def analyse(path, mid, game, mapname, teams):
                     mb = builder_of.get(mid_)
                     row["mine"] = {"id": mid_, "pos": [ml["x"], ml["y"]], "born": ml["born"], "team": ml["team"],
                                    "builder": mb[0] if mb else None, "builder_pos": list(mb[1]) if mb else None}
+            row["attacks_before10"] = sum(1 for e in attacks.get(b["id"], []) if r1 - 10 <= e[0] <= r1)
+            row["builds_before10"] = sum(1 for e in builds_by.get(b["id"], []) if r1 - 10 <= e[0] <= r1)
             row["pit_fall"] = falls.get(b["id"]) == r1
             row["died_within5"] = b["died"] is not None and b["died"] <= r1 + 5
             # enemy (relative to the thrown bot) turrets that reach the landing tile at that round
@@ -324,6 +341,10 @@ def analyse(path, mid, game, mapname, teams):
         lp = (l["x"], l["y"])
         opp_rounds = 0
         opp_bots = set()
+        opp = {"mine": [0, 0], "nomine": [0, 0]}   # [opportunities, thrown next round]
+        own_mines = [m for m in buildings if m["kind"] == "mine" and m["team"] == l["team"]
+                     and d2((m["x"], m["y"]), lp) <= THROW_R2]
+        thrown_set = enemy_thrown.get(l["id"], set())
         end = nr - 1 if l["died"] is None else min(nr - 1, l["died"])
         for r in range(l["born"] + 1, end + 1):
             adj = [b["id"] for b in builders if b["team"] != l["team"] and track[b["id"]][r - 1] is not None
@@ -331,6 +352,11 @@ def analyse(path, mid, game, mapname, teams):
             if adj:
                 opp_rounds += 1
                 opp_bots.update(adj)
+                has_mine = any(m["born"] <= r - 1 and (m["died"] is None or m["died"] >= r) for m in own_mines)
+                for bid in adj:
+                    k = "mine" if has_mine else "nomine"
+                    opp[k][0] += 1
+                    opp[k][1] += 1 if (bid, r) in thrown_set else 0
         rows_out.append({"kind": "launcher", "match": mid, "game": game, "map": mapname, "id": l["id"],
                          "team": l["team"], "team_name": teams[l["team"]], "pos": [l["x"], l["y"]], "born": l["born"],
                          "died": l["died"], "removed_hp": removed_hp.get(l["id"]),
@@ -342,7 +368,7 @@ def analyse(path, mid, game, mapname, teams):
                          "n_throws": len(throws_by_launcher.get(l["id"], [])),
                          "n_own_throws": sum(1 for x in throws_by_launcher.get(l["id"], []) if not x["enemy"]),
                          "n_enemy_throws": len(enemy_thrown.get(l["id"], ())),
-                         "enemy_adjacent_rounds": opp_rounds, "enemy_adjacent_bots": len(opp_bots),
+                         "enemy_adjacent_rounds": opp_rounds, "enemy_adjacent_bots": len(opp_bots), "opp": opp,
                          "near_ti": nearest((l["x"], l["y"]), "ti"), "near_vo": nearest((l["x"], l["y"]), "vo"),
                          "walls8": sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy)
                                        and 0 <= l["x"] + dx < W and 0 <= l["y"] + dy < H
@@ -378,7 +404,12 @@ def main():
                 p = os.path.join(rep_dir, "%s_g%d.replay26" % (mid, g))
                 if not os.path.exists(p) or os.path.getsize(p) == 0:
                     continue
-                for row in analyse(p, mid, g, maps[g], teams):
+                try:
+                    got = analyse(p, mid, g, maps[g], teams)
+                except (IndexError, ValueError) as ex:   # truncated download
+                    print("skip", os.path.basename(p), type(ex).__name__)
+                    continue
+                for row in got:
                     fo.write(json.dumps(row) + "\n")
                 n += 1
     print("games", n)
