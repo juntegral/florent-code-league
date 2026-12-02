@@ -335,6 +335,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("line.reconnect", "done"): (232, 80, 77),  # v135: that ore delivers again (chosen after=<rounds since take>)
     ("line.reconnect", "seal"): (232, 120, 77), # v135: a home spike spot refused: it would cut a builder's walk
     ("line.reconnect", "retake"): (232, 160, 77),  # v135: a builder took again an ore it had ended (the core's re-give)
+    ("line.reconnect", "preempt"): (232, 200, 77), # v135: the core gave a fresh cut line to a builder that held an expansion
 }, DEFAULT)
 
 # =====================================================================================================================

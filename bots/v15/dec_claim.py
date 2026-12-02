@@ -365,7 +365,7 @@ def assign(c, r, ct=None):
                   and c.penalty.get(w, -1) <= r
                   and not (c.raid_off and w == c.raid_num))     # raid.off (C1-2): the raider gets no ore
     if not free:
-        rc_preempt(c, r, busy)
+        rc_preempt(c, r, busy, ct)
         return
     opens = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN]
     if any(e["kind"] == 1 for e in opens):
@@ -378,17 +378,21 @@ def assign(c, r, ct=None):
     opens.sort(key=lambda e: key(c, e))
     claimed = [(e["x"], e["y"]) for e in c.ores.values() if e["state"] == comms.ST_CLAIMED]
     c.cp.assign(c, ct, r, free, opens, claimed)
-    rc_preempt(c, r, busy)
+    rc_preempt(c, r, busy, ct)
 
 
 RC_PRE_AGE = 10     # reconnect.on: a claim younger than this is not taken back
 RC_PRE_GAP = 30     # reconnect.on: a worker is preempted at most once in this many rounds
+RC_PRE_FRESH = 40   # reconnect.on: only a cut at most this old (half of the cut harvesters die within 17 rounds, a
+                    # quarter after 74: experiments/2026-12-02-v135-relink, server losses) and once per cut
 
 
-def rc_preempt(c, r, busy):
+def rc_preempt(c, r, busy, ct=None):
     """reconnect.on (v135), core side: a cut titanium line (an ore lam.on_cut marked: rewatch or a builder's R_REOPEN)
     still open after the assignment takes the claim of a working builder whose own claim is no cut line, held at least
-    RC_PRE_AGE rounds (the nearest by its last ore); that claim reopens. Not on a scripted economy map, not the raider,
+    RC_PRE_AGE rounds (the nearest by its last ore); that claim reopens. Only a cut at most RC_PRE_FRESH rounds old, once
+    per cut (a dead harvester's ore preempted again and again took a builder off its expansion every 150 rounds:
+    clm70b sognefjord B local). Not on a scripted economy map, not the raider,
     the squad, pulsers or culled builders; one preemption per worker per RC_PRE_GAP rounds. Mark: V3CLOG / DL
     line.reconnect preempt (debug)."""
     if not c.cfg["reconnect"]["on"] or c.eco or (c.script is not None and c.script.get("owners")):
@@ -400,7 +404,12 @@ def rc_preempt(c, r, busy):
     pre = getattr(c, "rc_pre", None)
     if pre is None:
         pre = c.rc_pre = {}
+    done = getattr(c, "rc_pre_ore", None)
+    if done is None:
+        done = c.rc_pre_ore = {}
     for e in cuts:
+        if r - e["cut"] > RC_PRE_FRESH or done.get((e["x"], e["y"])) == e["cut"]:
+            continue            # only a fresh cut (its harvester is likely alive), and once per cut
         claimed = [(o["x"], o["y"]) for o in c.ores.values() if o["state"] == comms.ST_CLAIMED]
         if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed):
             continue            # the worker on the ore beside it chains both (assign_greedy's rule)
@@ -426,6 +435,9 @@ def rc_preempt(c, r, busy):
         if c.cfg["debug"]["log"]:
             print("V3CLOG r=%d rc preempt ore=(%d,%d) w=%d from=(%d,%d)" % (r, e["x"], e["y"], w, o["x"], o["y"]),
                   file=sys.stderr)
+        done[(e["x"], e["y"])] = e["cut"]
+        if ct is not None:
+            dl(c.cfg, ct, "line.reconnect", "preempt", "w%d from=%d,%d" % (w, o["x"], o["y"]), (e["x"], e["y"]))
         give(c, e, w, r, [])
 
 

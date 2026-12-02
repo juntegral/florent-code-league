@@ -31,8 +31,8 @@ MAPS = "/home/user/florent-code-league/maps"
 PUPS = sorted(glob.glob(os.path.join(ROOT, "experiments", "*", "puppets")), reverse=True)
 KEEP = "--keep" in sys.argv
 KEYS = ("E", "own", "rounds", "bots", "throws", "react", "lsd", "mineaware", "spikeaware")
-MARKS = ("line.reconnect take", "line.reconnect build", "line.reconnect done", "line.reconnect drop",
-         "line.reconnect spike", "line.relink build", "spike.unspike trunk", "spike.unspike relay")
+MARKS = ("line.reconnect take", "line.reconnect done", "line.reconnect seal", "line.reconnect retake",
+         "line.reconnect preempt", "line.relink build", "spike.unspike trunk", "spike.unspike relay")
 
 
 def board(path):

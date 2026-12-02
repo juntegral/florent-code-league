@@ -42,6 +42,14 @@ def _cheb_core(b, i):
     return max(max(c[0] - x, 0, x - (c[0] + 1)), max(c[1] - y, 0, y - (c[1] + 1)))
 
 
+def _conn(b, r):
+    """My connected set for this round's checks, one walk per turn (Builder.connected_peek, the round cache untouched)."""
+    c = getattr(b, "rc_cn", None)
+    if c is None or c[0] != r:
+        c = b.rc_cn = (r, b.connected_peek(r))
+    return c[1]
+
+
 def want(b, ct, r, t):
     """True when task t is a reconnect (see the module doc)."""
     cf = on(b)
@@ -58,7 +66,7 @@ def want(b, ct, r, t):
         return False
     if _cheb_core(b, O) > D:
         return False
-    return not b.delivered_on(O, b.connected_peek(r))
+    return not b.delivered_on(O, _conn(b, r))
 
 
 def step(b, ct, r):
@@ -67,7 +75,7 @@ def step(b, ct, r):
     last = getattr(b, "rc_last", None)
     if last is not None:
         O0, r0 = last
-        if b.delivered_on(O0, b.connected_peek(r)):
+        if b.delivered_on(O0, _conn(b, r)):
             dl(b.cfg, ct, "line.reconnect", "done", "after=%d" % (r - r0), (O0 % b.W, O0 // b.W), b)
             b.stats["rc_done"] = b.stats.get("rc_done", 0) + 1
             b.rc_last = None
