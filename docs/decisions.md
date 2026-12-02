@@ -2294,3 +2294,10 @@
 - 판정: v142(64,480/172)가 Pantheon에도 저장 3 차이로 이김(추론: 같은 튜플이므로, Pantheon 상대로 직접 돌리지는 않음). 그래도 보류 유지 — 두 팀이 이 지도 순서를 보고 맞추고 있어서, 지금 켜면 동결 전에 +3을 메울 시간을 준다. 지는 것은 사다리 판뿐.
 - 할 일: 마지막 올림 직전 TF·Pantheon 둘의 varanger 튜플을 확인(plan 목록에 적음).
 - v107 서버 106판 중: fano A 대 Fable 1–0(v104 0–2 뒤), dovre B 대 TF 아직 0판. 새 W→L 둘(samso A 대 TF는 v101부터 계속 지는 칸, hallands A 대 Cookie 0–1은 v107이 안 건드린 칸이라 한 판으로는 판정 안 함).
+
+## 2026-12-02T14:02:45Z — 서버 v108 올림(sognefjord A v143 front.guard + 이른 벽)
+- 출처: 사용자 리뷰 F1(RULINGS 2026-12-02 11:xx), 확인 `docs/review-f1-sognefjord-a-fable-2026-12-02.md`, 짓기 `docs/build-v143-sognefjord-a-fable-2026-12-02.md`.
+- 넣음(sognefjord A만): 각본 일꾼 0이 (7,11) r8·(7,12) r10 벽(전 r32·r20); r0 놀던 Ti로 수비 일꾼 하나(침입자 옆 가시·맞가시·가시 먼저 치우고 다시 짓기·우리 줄 위 적 벽 치기, r40/조용 8라운드/r150 끝).
+- 로컬: 156짝 W→L 0, L→W 31(모두 옮긴 착지 TF 인형). Fable 인형 r100 코어 곁 하베스터 잃음 1.5→0.
+- 메인 점검: sognefjord A RUSHT·CUTT 승, 거울 패(바탕도 0/6), sognefjord B RUSHT 승, tjorn A RUSHT 패(바탕도 짐), fano A CUTT 승, 예외 0, 시간 초과 0(최대 5.1 ms), lint 0.
+- 서버 확인(그림): 벽 (7,11) r8·(7,12) r10, 수비 일꾼 r0 (4,12), Fable 첫 가시 칸.
