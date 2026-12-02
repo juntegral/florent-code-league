@@ -23,6 +23,7 @@ import unspike
 import choke
 import antilau
 import icpt
+import sidespike
 import zguard
 import foetrack
 import ring
@@ -47,7 +48,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt", "ring", "rmine", "zguard")
+          "icpt", "ring", "rmine", "zguard", "sidespike")
 
 
 class Builder:
@@ -222,6 +223,11 @@ class Builder:
         self.ic_r = -99           # land.intercept: my last spike's round, my spike count, (foe tile, round I went for it)
         self.ic_k = 0
         self.ic_go = None
+        self.ss_cfg = cfg["side"]["spike"]  # side.spike (v130): (r2, keep, wait, clock[, core]) or False (sidespike.py)
+        self.ss = None            # side.spike: the target {"B", "S", "G", "since", "gr", "bad", "hit"} or None
+        self.ss_bad = {}          # side.spike: enemy spike tile -> round until which I do not take it again
+        self.ss_prev = set()      # side.spike: enemy builder tiles I saw in my last pair check, and that check's round
+        self.ss_prev_r = -1
         self.zg_cfg = cfg["guard"]["zone"]  # guard.zone (v110): (r2, h, keep, cap, n[, z]) or False (zguard.py)
         self.zg_hop = bool(cfg["guard"].get("hop"))  # guard.hop (v131): dE counts one launcher hop (mgraph.hop1)
         self.zg_prev = set()      # guard.zone: intruder tiles in my last turn, and that turn's round
@@ -1914,6 +1920,9 @@ class Builder:
         elif self.ic_cfg and not in_squad and not self.eco and self.rd is None and self._br("icpt") and \
                 icpt.step(self, ct, r):
             st = br = "icpt"     # land.intercept (v91): a spike beside a lingering enemy builder near my core, after core healing
+        elif self.ss_cfg and not in_squad and not self.eco and self.rd is None and self._br("sidespike") and \
+                sidespike.step(self, ct, r):
+            st = br = "sidespike"  # side.spike (v130): my spike beside a posted enemy builder and its spike, after the intercept
         elif self.zg_cfg and not in_squad and not self.eco and self.rd is None and self._br("zguard") and \
                 zguard.act(self, ct, r):
             st = br = "zguard"   # guard.zone (v110): a spike / mine on an intruder near my harvesters / line
