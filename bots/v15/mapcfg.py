@@ -799,3 +799,47 @@ for _k, _c in (("sognefjord@2,11", (2, 11)), ("sognefjord@32,11", (32, 11))):
 # L->W 11, guard alone G L->W 13, both L->W 17, W->L 0 each (doc 4).
 MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"front.guard": (0, (4, 12), ((7, 11), (7, 12)), 3, 4, 40, 8,
                                                                                150), "race.alt": "v143w"})
+
+# v144 hardcode cleanup (docs/hardcode-audit-2026-12-02.md, server v100-v107 replays; user 2026-12-02: "하드코딩이 지금
+# 레전드 병목", remove what has no reason). Each removed item laid often and killed nothing, or blocked our own line:
+#   aland A/B choke.mines: 181 lays, 0 kills, 179 cleared by our own lines.
+#   fano A launcher gate L (7,4): 0 enemy builders thrown; fano A trig land.mines: 46 lays, 0 kills.
+#   fano B launcher gate L (11,6): 0 thrown; fano B land.mines (11,14) 77 lays / (14,14) / (11,4): 0 kills (kept (8,8) 8 kills).
+#   hallands A land.mines: kept (5,3) (all 3 kills); (9,3) 108 / (4,12) 140 / (6,13) / (6,14) lays, 0 kills.
+#   hallands B land.mines: 708 lays, 0 kills (566 died beside enemy spikes).
+#   lofoten B land.mines: 36 lays, 0 kills, 33 covered by our own lines.
+#   samso A land.mines: 518 lays, 1 kill; TF 72 lays 0 kills.
+#   tjorn B x=21 mines: 125 lays, 0 kills; (21,3) is our own line tile (user review 2026-12-02 tjorn B).
+def _lm_edit(m, core, keep=None):
+    """Drop the seat entry of land.mines on map m for my core (keep=None), or keep only the listed tiles."""
+    v = MAPCFG.get(m, {}).get("land.mines")
+    if not v:
+        return
+    ents = []
+    for e in v[1:]:
+        if tuple(e[0]) != core:
+            ents.append(e)
+        elif keep:
+            ents.append((e[0], tuple(t for t in e[1] if tuple(t[:2]) in keep)) + tuple(e[2:]))
+    MAPCFG[m] = dict(MAPCFG[m], **{"land.mines": (v[0],) + tuple(ents) if ents else False})
+
+
+def _choke_drop(key, tile):
+    """Drop the choke.mines entry whose tiles include `tile` (a launcher gate) from MAPCFG[key]."""
+    v = MAPCFG.get(key, {}).get("choke.mines")
+    if not v:
+        return
+    ents = tuple(e for e in v[1:] if not any(tuple(t[:2]) == tile for t in e[1]))
+    MAPCFG[key] = dict(MAPCFG[key], **{"choke.mines": (v[0],) + ents if ents else False})
+
+
+MAPCFG["aland"] = dict(MAPCFG["aland"], **{"choke.mines": False})
+_choke_drop("fano@3,3", (7, 4))
+_choke_drop("fano@11,11", (11, 6))
+_lm_edit("fano", (3, 3))
+_lm_edit("fano", (11, 11), keep={(8, 8), (12, 5), (13, 10), (14, 8), (8, 12)})
+_lm_edit("hallands", (1, 1), keep={(5, 3)})
+_lm_edit("hallands", (28, 28))
+_lm_edit("lofoten", (25, 25))
+_lm_edit("samso", (3, 5))
+_lm_edit("tjorn", (17, 13), keep={(14, 17), (12, 17), (19, 17)})

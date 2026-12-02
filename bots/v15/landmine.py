@@ -317,6 +317,12 @@ def step(b, ct, r):
             continue
         if mem.bkind[v] != 0:
             continue                    # a building stands there (mine or enemy): nothing to lay
+        vx, vy = v % W, v // W
+        if any(mem.bkind[(vy + dy) * W + vx + dx] == K_TUR and mem.bteam[(vy + dy) * W + vx + dx] == 2
+               for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+               if (dx or dy) and 0 <= vx + dx < W and 0 <= vy + dy < mem.H):
+            continue                    # v144: an enemy turret beside the tile kills the mine (audit 2026-12-02: 2,221
+            #                             listed mines re-laid beside enemy spikes, about 13,300 Ti, 0 kills)
         cap = getattr(b, "lm_cap", 0)
         if cap and v not in b.lm_capx and b.lm_cnt.get(v, 0) >= cap:
             if v not in b.lm_capped:
