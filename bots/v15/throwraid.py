@@ -61,6 +61,27 @@ next job. Seat option, off when absent:
         with commit the raider remembers the tiles it saw blocked (walls, buildings but conveyors / splitters / my
         mines) until it sees them free. Mark: dl throw.raid broke.
 
+v132 (docs/build-v132-raider-heal-2026-12-02.md; user review docs/RULINGS.md 2026-12-02 00:2x, TF's "sacrifice" builder:
+it heals its spike until it dies). Server v80+ (experiments/2026-12-02-v132-raider-heal/sum_srv132.md): our enemy-side
+spikes die to ONE enemy counter-spike (nearly all: at most one enemy spike reaches them), built 4-35 rounds after ours and
+healed by the enemy; we healed them 0 times. A builder heals 4 HP for 1 Ti a round (orthogonal neighbour, not itself);
+a spike deals 12 every 4 rounds to all within r2 2 (3 a round): one healer beats one counter-spike, not two. Seat option,
+off when absent:
+  "heal": (near, hp_leave, keep, side, ban[, cap])  the landed raider tends the spikes it built. A spike of mine is engaged
+        when it is damaged or an enemy spike I know reaches it (r2 2). Each turn, before the siege job: the engaged spike
+        I tend (kept while engaged and 8 rounds after, so no swing between it and the siege jobs), else the most damaged
+        engaged one within Chebyshev `near` of me. Two or more enemy spikes reach it: I give it up for good and go on
+        (the siege places the next spike elsewhere). Stand tiles: its orthogonal neighbours I see free, off every known
+        enemy spike's reach (r2 2) and enemy turret lines, and not "exposed": a free tile in reach of both the stand and
+        the spike (where an enemy side-spike would hit both) with a build tile (its walkable orthogonal neighbour) within
+        Manhattan `side` - 1 of an enemy builder I see (side 1: it can build there now; 2: after one step). No stand:
+        I do not stand by it (given up for `ban` rounds). On a stand: heal it when damaged and the stock keeps `keep`
+        after the heal, else wait there. My HP <= hp_leave: no more tending (I cannot heal myself), the siege goes on.
+        cap (optional): after `cap` rounds of tending one spike I give it up for good (drop why=cap) - local v132 runs:
+        with no cap the raider stood by one spike for hundreds of rounds against a healed counter-spike and built 7.5
+        spikes instead of 38.8 (mirror, sognefjord A); an unhealed counter-spike dies to my healed spike in 4 hits.
+        Marks: dl throw.raid heal tend / act (first heal of a spike) / drop why=... / leave.
+
 v133 (docs/build-v133-ore-denial-2026-12-02.md; user review docs/RULINGS.md 2026-12-02 00:2x: the top teams, TF first,
 deny the ore of ours they reach first - spikes and barriers). Decoded rule (114 distinct TF games v80+): a TF barrier
 stands ON the ore tile (296 of 297), a TF spike stands NEXT TO the ore (171 of 215). On sognefjord every side has only 4
@@ -390,6 +411,13 @@ class Raider:
         self.dsp = set()            # the 8 neighbours of those spikes
         self.dln = set()            # those turrets' firing tiles
         self.dmode = 0              # 0 off, 1 spikes + lines, 2 spikes only, 3 none (step_to's fallbacks)
+        # v132 "heal" (module docstring): the spikes I built, the one I tend, the ones I gave up on
+        self.heal = o.get("heal")
+        self.own = set()            # tiles of the spikes I built
+        self.htgt = None            # [spike tile, last round it was engaged, heals]
+        self.hban = {}              # spike tile -> round until which I do not tend it
+        self.hoff = False           # my HP fell to hp_leave: no more tending
+        self.htime = {}             # spike tile -> rounds I have tended it (the cap)
         dn = o.get("deny")          # v133 (module docstring)
         self.deny = (dn[0], [tuple(t) for t in dn[1]]) if dn else None
         self.deny_keep = o.get("deny_keep", 0)
@@ -582,6 +610,8 @@ class Raider:
                 return
             self.step_to(ct, {self.Q})
             return
+        if self.heal and self.heal_turn(ct, pos, r):
+            return
         if self.siege:
             return self.siege_turn(ct, pos, keep)
         me = ct.get_team()
@@ -614,6 +644,8 @@ class Raider:
                         and not world_econ.hold(self, ct, "throw_spike", ct.get_spike_cost()):
                     ct.build_spike(sp)
                     self.stats["spikes"] = self.stats.get("spikes", 0) + 1
+                    if self.heal:
+                        self.own.add(s)
                     dl(self.cfg, ct, "throw.raid", "spike", "at=%d,%d" % (s[0], s[1]))
                 return
             self.step_to(ct, stands)
@@ -623,6 +655,149 @@ class Raider:
         goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)
                  if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H}
         self.step_to(ct, goals)
+
+    # ---- v132 heal: tend the spikes I built (module docstring)
+    def heal_turn(self, ct, pos, r):
+        """True when the turn is used (a heal, the wait on a stand, a step to a stand)."""
+        if self.hoff or not (self.own or self.htgt):
+            return False
+        near, hp_leave, hkeep, side, ban = self.heal[:5]
+        cap = self.heal[5] if len(self.heal) > 5 else None
+        me = ct.get_team()
+        me_xy = (pos.x, pos.y)
+        if not self.avoid:
+            self.sense(ct)          # the enemy spikes / turret lines I know (avoid seats did this at the turn's start)
+        live = {}
+        for t in list(self.own):
+            tp = Position(t[0], t[1])
+            if not ct.is_in_vision(tp):
+                continue
+            bid = ct.get_tile_building_id(tp)
+            if bid is None or ct.get_team(bid) != me or ct.get_entity_type(bid) != EntityType.SPIKE:
+                self.own.discard(t)
+                continue
+            live[t] = bid
+        cur = self.htgt
+        if cur is not None and cur[0] not in live:
+            dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=%s heals=%d" % (
+                cur[0][0], cur[0][1], "lost" if cur[0] not in self.own else "unseen", cur[2]))
+            self.htgt = cur = None
+        if ct.get_hp() <= hp_leave:
+            self.hoff = True
+            dl(self.cfg, ct, "throw.raid", "heal", "leave hp=%d heals=%d" % (ct.get_hp(), self.stats.get("heals", 0)))
+            self.htgt = None
+            return False
+
+        def hits(t):
+            return [e for e in self.esp if (e[0] - t[0]) ** 2 + (e[1] - t[1]) ** 2 <= 2]
+
+        def engaged(t):
+            b = live[t]
+            return bool(hits(t)) or ct.get_hp(b) < ct.get_max_hp(b)
+        if cur is not None:
+            if engaged(cur[0]):
+                cur[1] = r
+            elif r - cur[1] > 8:
+                self.htgt = cur = None
+        if cur is None:
+            best = None
+            for t, b in live.items():
+                if self.hban.get(t, -1) >= r or max(abs(t[0] - me_xy[0]), abs(t[1] - me_xy[1])) > near or not engaged(t):
+                    continue
+                k = (ct.get_hp(b), abs(t[0] - me_xy[0]) + abs(t[1] - me_xy[1]), t)
+                if best is None or k < best:
+                    best = k
+            if best is None:
+                return False
+            cur = self.htgt = [best[2], r, 0]
+            dl(self.cfg, ct, "throw.raid", "heal", "tend at=%d,%d hp=%d n=%d" % (
+                best[2][0], best[2][1], best[0], len(hits(best[2]))))
+        S = cur[0]
+        n = len(hits(S))
+        if cap is not None:     # the duel cap: a counter-spike the enemy keeps healing pins me; go on to the next target
+            self.htime[S] = self.htime.get(S, 0) + 1
+            if self.htime[S] > cap:
+                self.hban[S] = 10 ** 6
+                dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=cap n=%d heals=%d" % (S[0], S[1], n, cur[2]))
+                self.htgt = None
+                return False
+        if n >= 2:          # rule 2: two counter-spikes out-damage one healer (6 > 4 a round)
+            self.hban[S] = 10 ** 6
+            dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=spikes%d heals=%d" % (S[0], S[1], n, cur[2]))
+            self.htgt = None
+            return False
+        ebs = []
+        for uid in ct.get_nearby_units():
+            try:
+                if ct.get_team(uid) != me and ct.get_entity_type(uid) == EntityType.BUILDER_BOT:
+                    q = ct.get_position(uid)
+                    ebs.append((q.x, q.y))
+            except Exception:
+                continue
+        W, H = ct.get_map_width(), ct.get_map_height()
+        stands = set()
+        for a, b in N4:
+            t = (S[0] + a, S[1] + b)
+            if not (0 <= t[0] < W and 0 <= t[1] < H) or not ct.is_in_vision(Position(t[0], t[1])):
+                continue
+            if t in self.dsp or t in self.dln or not self.passable(ct, t[0], t[1], me_xy):
+                continue
+            bad = False
+            if ebs:         # rule 5: a free tile in reach of both t and S that an enemy builder near it could spike
+                for x in range(min(t[0], S[0]) - 1, max(t[0], S[0]) + 2):
+                    for y in range(min(t[1], S[1]) - 1, max(t[1], S[1]) + 2):
+                        X = (x, y)
+                        if X == t or X == S or (x - t[0]) ** 2 + (y - t[1]) ** 2 > 2 or \
+                                (x - S[0]) ** 2 + (y - S[1]) ** 2 > 2 or not (0 <= x < W and 0 <= y < H):
+                            continue
+                        xp = Position(x, y)
+                        if not ct.is_in_vision(xp) or ct.get_tile_env(xp).name in ("WALL", "VOID") or \
+                                ct.get_tile_building_id(xp) is not None:
+                            continue
+                        for c, d in N4:     # X's build tiles an enemy builder could stand on, `side` - 1 steps away
+                            nx, ny = x + c, y + d
+                            if (nx, ny) in (t, S) or not (0 <= nx < W and 0 <= ny < H):
+                                continue
+                            npos = Position(nx, ny)
+                            if ct.is_in_vision(npos):
+                                if ct.get_tile_env(npos).name in ("WALL", "VOID"):
+                                    continue
+                                nb = ct.get_tile_building_id(npos)
+                                if nb is not None and ct.get_entity_type(nb) not in (EntityType.CONVEYOR,
+                                                                                    EntityType.SPLITTER):
+                                    continue
+                            if any(abs(e[0] - nx) + abs(e[1] - ny) <= side - 1 for e in ebs):
+                                bad = True
+                                break
+                        if bad:
+                            break
+                    if bad:
+                        break
+            if not bad:
+                stands.add(t)
+        if not stands:      # rule 3: no stand off the enemy spikes' reach and the side-spike tiles
+            self.hban[S] = r + ban
+            dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=nostand heals=%d" % (S[0], S[1], cur[2]))
+            self.htgt = None
+            return False
+        if me_xy in stands:
+            b = live[S]
+            sp = Position(S[0], S[1])
+            if ct.get_hp(b) < ct.get_max_hp(b) and ct.can_act() and ct.get_global_resources() >= 1 + hkeep and \
+                    ct.can_heal(sp):
+                ct.heal(sp)
+                cur[2] += 1
+                self.stats["heals"] = self.stats.get("heals", 0) + 1
+                if cur[2] == 1:
+                    dl(self.cfg, ct, "throw.raid", "heal", "act at=%d,%d hp=%d n=%d" % (S[0], S[1], ct.get_hp(b), n))
+            return True
+        res = self.step_to(ct, stands)
+        if res == "nopath":
+            self.hban[S] = r + ban
+            dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=nopath heals=%d" % (S[0], S[1], cur[2]))
+            self.htgt = None
+            return False
+        return True
 
     # ---- v133 throw.deny: barriers on / spikes beside the enemy's ore before its harvesters (module docstring)
     def deny_turn(self, ct, r, pos):
@@ -887,6 +1062,8 @@ class Raider:
                     not world_econ.hold(self, ct, "throw_spike", cost):
                 do(sp)
                 self.stats["siege_" + kind] = self.stats.get("siege_" + kind, 0) + 1
+                if self.heal and kind == "spike":
+                    self.own.add(tuple(s))
                 dl(self.cfg, ct, "throw.siege", kind, "at=%d,%d d=%d %s" % (s[0], s[1], self.cheb_core(*s), why))
             elif self.nostall and ct.get_global_resources() < cost + keep:
                 return False        # v109 nostall: short of Ti, go on to the cheaper jobs

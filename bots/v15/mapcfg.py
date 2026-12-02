@@ -472,7 +472,9 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt
 # tf88b_B TF Ti 4,860 -> 70, but the V75 mirror in seat A beats it 3/3 (base W 3/3): the mirror raider's mines.raid
 # probe digs the mine (27,12) out at r24, stands by my core-side harvesters and spikes (28,12) at r26 (doc 4.3). No new
 # loss rule -> off; the main session may turn it on with this line:
-# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
+# main 2026-12-02 04:2x: ON under the new rule (sognefjord B vs TF 0-19 on the server; faithful tf85b 0/3->3/3; the only new loss
+# new loss was the mirror). The seat-A twin (v91) killed TF's r8 builder in every v92-v93 server game: 3/3 wins after 0/10.
+MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
 # v122 throwraid "commit" (same doc, built and held): the siege raider keeps the job it walks to (no spike <-> barrier
 # stand swing, no job it cannot reach picked again for 15 rounds, blocked tiles remembered) and, short of a barrier's
 # Ti, holds instead of walking back and forth (server v83-v88 A vs TF: 100+ rounds of it, nothing built). Back-and-forth
@@ -683,3 +685,69 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v135 (docs/build-v135-relink-2026-12-02.md, experiments/2026-12-02-v135-relink/): the abandoned harvester's line first,
+# dovre seat B (core (27,27)) and samso seat B (core (21,19)) only. reconnect.on: my board task whose Ti ore holds my
+# standing harvester (not built by this task) that does not deliver goes before rmine / icpt / sidespike / zguard / land /
+# ring / antilau / deny / choke / snatch / unspike / ld / raid, and its builds keep no R*; reconnect.retake: an ore I
+# ended with R_DONE that the core gives me again (a reopened cut line) is taken after 20 rounds (no ghost claim);
+# reconnect.preempt: a fresh cut Ti line nobody free can take takes an expansion claim; reconnect.seal: home spike spots
+# (unspike, duel, side.spike) within Chebyshev 8 of my core never shut a builder's walk. Server v90+ (181 games):
+# our cut Ti ores come back in 36% by r500 (opponent 96%); dovre B had my own spikes sealing my core in 9 of 14 losses.
+# Local base -> v135 (seeds 1-3, 5 archetypes + 11 puppets): dovre B L->W 1, W->L 0; samso B L->W 7, W->L 1.
+for _k in ("dovre@27,27", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20,
+                                             "reconnect.preempt": True})
+# v136 (docs/build-v136-core-apron-2026-12-02.md, experiments/2026-12-02-v136-core-apron/): user review 2026-12-02 02:4x
+# (4) (5). On the five seats we lose by core kill (dovre A, tjorn B, hallands B, samso A, fano A):
+# - apron.trap: no build that walls the builder in (tjorn B server 3a8dc32c g2: spikes (13,15) r72 / (14,14) r76 around
+#   its stand (13,14), stuck there to r186).
+# - apron.siege 2: defense.rush's heal-first rule is off while 2+ enemy sentinels / gunners shoot my core (dovre A server
+#   8eb799a5 g3 r230-r329: my builders by the core did 100% heals, 0 attacks, against 3 sentinels).
+# Local (us-W/L, 121 pairs: puppets of the core-kill cells + RUSHT / CUTT / SPIKER / SENTRY / mirror seeds 1-2 and fresh
+# 7-8): L->W 2 (O(1) puppet fano A, mirror tjorn B s8), W->L 0, 103 identical; fano B was dropped (CUTT s2 W->L).
+# Marks: DL spike.trap refuse, DL core.siege fight.
+for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"apron.trap": True, "apron.siege": 2})
+# v136 apron.core, NOT ON (main session decides): dovre A only, from r150 my spikes / barriers on the empty tiles in front
+# of my core (entrances allowed, 2 front spikes, 3 apron builders 60 rounds apart). Local dovre A (26 pairs): W->L 0,
+# L->W 0; Ti vs the Fable puppets +680 / +3,380 / +720, mirror +450, RUSHT -1,760, SPIKER -1,090..+770; Clankers clk78
+# won by Ti at r1000 instead of by core kill at r238.
+# MAPCFG["dovre@2,2"] = dict(MAPCFG["dovre@2,2"], **{"apron.core": (150, 2, 200, 3, 60, {"ent": True})})
+
+# v137 (docs/build-v137-builder-count-2026-12-02.md, experiments/2026-12-02-v137-builder-count/): dovre, both seats.
+# bots.siege 3: while my core loses HP net, the stock pays the base spawn's keep + two builders + 40 and the builders on
+# its 8 orthogonal ring tiles are fewer than the damage needs (loss / 3 + 4 per healer, 4 HP a heal), the core spawns a
+# healer without a worker number on a free orthogonal ring tile, above bots.n_max (at most 3 a game). Server v85+ (224
+# distinct games): our core died on dovre with 1,240-1,481 Ti in stock while 6 builders (the n_max cap) lived and 0.7-3.1
+# of them stood where a heal reaches (dovre B TF r551; dovre A Fable r330-338, now v128's cell). Local: fires only where
+# the stock is that rich (mirror dovre B r867-869); W->L 0, the other cells the same game.
+# Marks: stdout "siege-spawn r.. at=x,y n=.. ti=.. ...", DL bots.siege spawn, dot (226, 120, 77).
+MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"bots.siege": 3})
+
+# v140 (docs/build-v140-landing-zone-2026-12-02.md, experiments/2026-12-02-v140-landing-zone/): the landing-tile mines
+# were single-tile counters (user 2026-12-02: a TF that lands one tile beside the mine is not stopped). Threat sets from
+# the v131 movement graph (threat140.py): every tile an r0 builder can stand on by the observed landing round + 2 with
+# 1-4 hops, from which a spike reaches my core-side harvesters / lines. Shifted-landing puppets (the server script with
+# the throw moved to a neighbouring threat tile, mine- and spike-aware) beat the live single mine.
+# sognefjord seat A: (1) race.alt "v140" = the v122 order with a second mine on (8,11), the other r8 landing of TF's r7
+# launcher (13,12) and the most harmful one (its spike (7,11) reaches both core-side harvesters); builder 0 lays (8,11)
+# r5 and (8,12) r7, the order one round later than v122. (2) land.intercept armed only by an enemy builder seen within
+# r2 53 of my core by r12 (only a thrown builder is there that early; the v126 fano B form): spikes beside the landed
+# builder wherever it landed. Marks: "race-alt v140 sognefjord core r0", DL land.intercept arm / spike / go; replay: my
+# mines (8,11) r5, (8,12) r7. Results: the doc, section 5.
+MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140",
+                                                                "land.intercept": (53, 150, 3, 6, (2, 11), None, 0, 12)})
+# tjorn seat B: the v123 mine (13,15) r4 stays; land.intercept armed only by an enemy builder seen within r2 45 of my
+# core (17,13) by r8 (Fable's thrown builder lands r4; walkers come r30+). Fable does not step out of a spike's reach
+# (v126): the intercept spikes kill a builder landed on (13,14) / (13,16) / (12,15) / (12,16) by r26-33. Marks: DL
+# land.intercept arm / spike / go. Results: the doc, section 6.
+MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"land.intercept": (45, 150, 3, 6, (17, 13), None, 0, 8)})
+# v140, held cells (docs/build-v140-landing-zone-2026-12-02.md 6-7; still for the final upload, lines unchanged):
+# - samso A: the v121 line above stays the line to un-comment. No robust variant found: a second ring mine (9,11) lost
+#   RUSHT / mirror / SENTRY 6 of 6 (builder 0's opening), v121 without `still` changed nothing that mattered. Shift risk:
+#   against TF puppets landed on (9,11) / (9,12) instead of (9,10) the v121 line loses 2 of 2 games the base wins.
+# - sognefjord B: the v133 GS4 lines above stay as they are - their gate is "an enemy spike on my side by r13", not a
+#   landing tile: it opened in 5 of 5 TF puppets landed on (27,11) / (27,12) / (27,13) / (26,12) / (26,10) and won 5/5
+#   (base 2/5). The v122 seat-B mine stays off (won only the observed landing). Fable / Pantheon seat B: no cover found.
+# - sognefjord A alternative, off: race.alt "v140e" (an r0 runner builder that also mines (8,13) r5 and (9,12) r8).

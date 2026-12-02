@@ -72,6 +72,11 @@ ALT_SETS["v122"] = SCHEDS_V122
 # Maximus' r4 landing tile (13,15) laid by builder 0 at r4 (race_sched_v123)
 from race_sched_v123 import SCHEDS_V123  # noqa: E402
 ALT_SETS["v123"] = SCHEDS_V123
+# v140 (docs/build-v140-landing-zone-2026-12-02.md): sognefjord seat A - the v122 order with a second mine on (8,11), the
+# other r8 landing tile of TF's r7 launcher (race_sched_v140)
+from race_sched_v140 import SCHEDS_V140, SCHEDS_V140E  # noqa: E402
+ALT_SETS["v140"] = SCHEDS_V140
+ALT_SETS["v140e"] = SCHEDS_V140E   # v140 + an r0 runner builder for (8,13) / (9,12) (race_sched_v140; not on)
 # v125 (docs/build-v125-hallands-b-opening-2026-12-01.md): hallands seat B - a top team's own seat-B economy opening
 # (same seat, no mirror) to its cap, then race-drop -> race-adopt (race_sched_v125)
 from race_sched_v125 import SCHEDS_V125  # noqa: E402

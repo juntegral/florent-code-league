@@ -25,10 +25,12 @@ import antilau
 import icpt
 import sidespike
 import zguard
+import apron
 import foetrack
 import ring
 import deny
 import rmine
+import reconnect
 import landmine
 import kterr
 from dec_strike import Squad
@@ -49,7 +51,7 @@ from nav import walk_bfs
 #   stepoff    nav.launcher: stepped off a launcher-adjacent tile (lau.stepoff); raid is also raid.off's turn (spikes.raid_off)
 STATES = ("script", "cull", "squad", "hold", "defend", "emergency", "ld", "pulse", "tiebreak", "site", "task",
           "explore", "raid", "sweep", "guard", "idle", "stepoff", "unspike", "snatch", "choke", "land", "antilau",
-          "icpt", "ring", "rmine", "zguard", "sidespike")
+          "icpt", "ring", "rmine", "zguard", "sidespike", "apron")
 
 
 class Builder:
@@ -188,6 +190,9 @@ class Builder:
         dec_claim.builder_init(self, cfg)
         # v13 add-on raid.dry / raid.keep (docs/selection-argument-6.md 5.2-5.3 as amended in 13.2): spikes.raid
         self.raid_cfg = bool(cfg["raid"]["dry"])
+        self.ap_role = False      # core.apron (v136): the core spawned me as its apron builder (S_NEWNUM bit 13)
+        self.ap = None
+        self.ap_sd = False
         self.raider = False       # the core names me the raider (S_NEWNUM bits 21-24)
         self.raid_duel = 0        # a duel target is known at home (bit 25)
         self.raid_t = None        # the locked target tile (13.2 O9)
@@ -235,6 +240,10 @@ class Builder:
         self.ic_k = 0
         self.ic_go = None
         self.ss_cfg = cfg["side"]["spike"]  # side.spike (v130): (r2, keep, wait, clock[, core]) or False (sidespike.py)
+        self.rc_cfg = cfg["reconnect"]["on"]   # reconnect.on (v135): (D, left, free) or False (reconnect.py)
+        self.rc_now = None                     # reconnect: the ore of the promoted task while do_task runs (R* exemption)
+        self.rc_last = None                    # reconnect: (ore, take round) of the last promoted task, for the done mark
+        self.fin_done = {}                     # reconnect.retake: ore -> round of my R_DONE on it
         self.ss = None            # side.spike: the target {"B", "S", "G", "since", "gr", "bad", "hit"} or None
         self.ss_bad = {}          # side.spike: enemy spike tile -> round until which I do not take it again
         self.ss_prev = set()      # side.spike: enemy builder tiles I saw in my last pair check, and that check's round
@@ -438,6 +447,8 @@ class Builder:
         self.board_closed = bclosed
         if self.num is None and ct.read_store(comms.S_NEWID) == (ct.get_id() & comms.M32):
             self.num = ct.read_store(comms.S_NEWNUM) & 63
+            if self.cfg["apron"]["core"] and ct.read_store(comms.S_NEWNUM) & apron.APRON_BIT:
+                self.ap_role = True     # core.apron (v136): I am the core's apron builder
         if self.raid_cfg:
             on, rn, du = comms.unpack_raid(ct.read_store(comms.S_NEWNUM))
             self.raider = bool(on and self.num is not None and rn == self.num and self.head[2])
@@ -1082,6 +1093,8 @@ class Builder:
                                                   else str(typ), (":" + why) if why else ""))
         self.queue_report(typ, t["x"], t["y"])
         self.finished.add(t["O"])
+        if typ == comms.R_DONE and self.cfg["reconnect"]["retake"]:
+            self.fin_done[t["O"]] = self.ct.get_current_round()   # reconnect.retake (v135): when my R_DONE went out
         dec_claim.builder_finished(self, t, typ)
         self.task = None
         self.path = None
@@ -1248,6 +1261,9 @@ class Builder:
                 bank = 0
             if rl:
                 self.stats["lam_relink"] = self.stats.get("lam_relink", 0) + 1
+        if bank and self.rc_now is not None and reconnect.free(self, O):
+            bank = 0                             # reconnect.on free (v135): the promoted reconnect keeps no R*
+            self.stats["rc_free"] = self.stats.get("rc_free", 0) + 1
         if bank and ct.get_global_resources() < cost + bank:
             if self.logon:
                 self.ev("bank hold %d+%d ti=%d" % (cost, bank, ct.get_global_resources()))
@@ -1869,6 +1885,10 @@ class Builder:
         self.ct = ct       # for run_dlog.py
         self.did = False
         self.read_comms(ct)
+        if self.ap_sd:
+            self.flush_log(ct, r)
+            ct.self_destruct()          # core.apron opts "sd" (v136): my apron work is done, no enemy builder in sight
+            return
         bo = bool(self.cfg["c3"]["narrow"] and self.head[2] and not self.eco)
         if bo != self.mem.blocked_on:
             self.mem.blocked_on = bo
@@ -1977,6 +1997,8 @@ class Builder:
                         # still comes first (emergency_due)
         elif not in_squad and self.rush is None and self._br("defend") and defend.defend(self, ct, r):
             st = br = "defend"   # killing the turret that shoots the core comes before healing it (defend acts only when affordable)
+        elif self.ap_role and not in_squad and not self.eco and self._br("apron") and apron.step(self, ct, r):
+            st = br = "apron"    # core.apron (v136): the apron builder fills the empty tiles in front of my core first
         elif self._br("emergency") and self.emergency(ct):
             st = br = "emergency"
             if self.mem.eturrets and not in_squad:
@@ -1984,6 +2006,9 @@ class Builder:
                 self.stats["def_then_heal"] = self.stats.get("def_then_heal", 0) + 1
                 if self.cfg["debug"]["defx"]:
                     self.ev("defx then_heal - th=")
+        elif self.rc_cfg and not in_squad and not self.eco and self.rd is None and self._br("reconnect") and \
+                reconnect.step(self, ct, r):
+            st = br = "task"     # reconnect.on (v135): my task re-lays an abandoned harvester's line, after core healing
         elif self.rm_cfg and not in_squad and not self.eco and self.rd is None and self._br("rmine") and \
                 rmine.step(self, ct, r):
             st = br = "rmine"    # mines.react (v99): a mine on the next tile of an enemy builder near my core, after core healing
