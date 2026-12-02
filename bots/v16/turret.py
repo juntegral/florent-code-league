@@ -5,6 +5,7 @@ the 8 tiles (R-MIN-03), so an idle strike is never wasted. Gunner / Sentinel: fi
 Launcher: throw an adjacent enemy builder as far from our core as it can reach (a pit too wide to clear when there is one)."""
 from fcode import EntityType, Position
 
+import hop
 from const import D8
 
 
@@ -19,6 +20,10 @@ def turn(ct):
     elif t == EntityType.SENTINEL:
         _sentinel(ct)
     elif t == EntityType.LAUNCHER:
+        # every launcher we build is a hop launcher (hop.py: throws the builder that asked, destroys itself after the
+        # throw or after 4 turns without a request); a defence launcher would need its own mark to be told apart
+        if hop.launcher_turn(ct):
+            return
         _launcher(ct)
 
 
