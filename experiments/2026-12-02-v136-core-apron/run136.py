@@ -26,7 +26,7 @@ import run129  # noqa: E402
 run122 = run129.run122
 _R = run129._R
 KEEP = "--keep" in sys.argv
-MKS = ("core.apron", "spike.duel", "spike.trap", "core.unbar")
+MKS = ("core.apron", "spike.duel", "spike.trap", "core.siege")
 for _d in ("experiments/2026-12-01-v116-ti-hoard/puppets", "experiments/2026-12-01-v117-zone-guard-rollout/puppets",
            "experiments/2026-12-01-v121-samso-a-tf-stop/puppets", "experiments/2026-12-01-v125-hallands-b-opening/puppets"):
     _R.PUPS.append(_d)
