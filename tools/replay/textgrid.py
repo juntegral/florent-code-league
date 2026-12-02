@@ -63,8 +63,37 @@ def grid(g, r, box, lower):
     return t, units, hurt, facing
 
 
-def show(g, r, box, lower):
+VISION = {"core": 36, "builder_bot": 20, "gunner": 13, "sentinel": 32, "launcher": 26, "spike": 8}   # docs/florent-docs.md:1366-1370
+
+
+def seen(g, r, team):
+    """Tiles inside the vision radius of at least one unit of `team` this round (radius only; the core measures from its
+    nearest tile). Buildings without a vision value in the rules table (harvester, conveyor, barrier, mine) see nothing."""
+    out = set()
+    for e in g.entities(r):
+        if e["team"] != team or e["kind"] not in VISION:
+            continue
+        r2 = VISION[e["kind"]]
+        src = [(e["x"] + a, e["y"] + b) for a in (0, 1) for b in (0, 1)] if e["kind"] == "core" else [(e["x"], e["y"])]
+        for y in range(g.h):
+            for x in range(g.w):
+                if (x, y) not in out and any((x - sx) ** 2 + (y - sy) ** 2 <= r2 for sx, sy in src):
+                    out.add((x, y))
+    return out
+
+
+def show(g, r, box, lower, fog=None):
     t, units, hurt, facing = grid(g, r, box, lower)
+    if fog:
+        vis = seen(g, r, fog)
+        for k in list(t):
+            if k not in vis:
+                t[k] = "?"
+        import re
+        keep = lambda u: (lambda m: m is None or (int(m.group(1)), int(m.group(2))) in vis)(re.search(r"\((\d+),(\d+)\)", u))
+        units = [u for u in units if keep(u)]
+        hurt = [u for u in hurt if keep(u)]
+        facing = [u for u in facing if keep(u)]
     x0, y0, x1, y1 = box
     row = g.d["rounds"][r]
     out = ["round %d" % r]
@@ -90,12 +119,13 @@ def main():
     ap.add_argument("--rounds")
     ap.add_argument("--crop")
     ap.add_argument("--us", choices=("A", "B"))
+    ap.add_argument("--fog", choices=("A", "B"), help="hide (?) every tile outside that team's vision this round")
     a = ap.parse_args()
     g = Game(a.replay)
     box = [int(v) for v in a.crop.split(",")] if a.crop else [0, 0, g.w - 1, g.h - 1]
     box = [max(0, box[0]), max(0, box[1]), min(g.w - 1, box[2]), min(g.h - 1, box[3])]
     rounds = [int(s) for s in a.rounds.split(",")] if a.rounds else [a.round]
-    print("\n\n".join(show(g, r, box, a.us) for r in rounds))
+    print("\n\n".join(show(g, r, box, a.us, a.fog) for r in rounds))
 
 
 if __name__ == "__main__":
