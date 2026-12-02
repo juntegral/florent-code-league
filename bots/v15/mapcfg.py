@@ -871,3 +871,14 @@ for _k in ("lofoten@1,1", "hallands@28,28"):
 #     the economy; fix that first (core spawn while the v123 order runs). The line to turn it on:
 # MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10),
 #                                                                                (13, 10), {'by': 8})})
+# v146 (docs/build-v146-tjorn-b-pocket-2026-12-02.md, experiments/2026-12-02-v146-tjorn-b-pocket/): ON in the "eye" form.
+#     Cause of the losses above: not the core's spawn rounds (r15-17 with RUSHT / CUTT, r7-9 with the TF puppet, line on or
+#     off) but the stock: the blind r1 spawn costs ~100 Ti at r1 and +30 % cost scale (builder + spike) all game, so the
+#     base's raid.pass spike (9,16) r46 / strike sentinels r73-92 never came. "eye" 6: the spawn waits for my core to see an
+#     enemy builder (or S_CTRL DROP) in r1-r6 (TF's thrown builder: r6), launcher r7, thrown onto (14,10) r8 (TF on the door
+#     r8, its sentinel r9 finds the tile taken), spike (13,10) once TF steps off (r12). Paired with base 7d913a8: RUSHT 1-3,
+#     CUTT 1-3, mirror 1-2 and tjorn A / sognefjord A / fano A vs RUSHT s1 game for game equal (no spawn); TF puppet W->L
+#     s1-2 (base 2/3, eye 0/3: the puppet's script moves its sentinel elsewhere and its own economy then wins on Ti;
+#     server tjorn B vs TF is 0-12). Mark: DL pocket.spike spawn "eye at=16,12".
+MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10), (13, 10),
+                                                                               {'eye': 6})})
