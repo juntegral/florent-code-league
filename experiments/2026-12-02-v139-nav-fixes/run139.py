@@ -2,7 +2,7 @@
 """Paired local games for v139 (docs/build-v139-nav-fixes-2026-12-02.md): run128.py's game, counts and puppets (v120 /
 v117 / v123 / v124 / v128 puppet folders; pup:<slug> built on SCRATCH/up/v75), plus the navigation numbers:
   spk1   first round a spike of ours stands on the enemy half (nearer the enemy core block than ours, Chebyshev)
-  mine1  [round, x, y] of our first mine;  cmine = first round of our mine on the tile given by --cmine X,Y (or None)
+  mine1  [round, x, y] of our first mine; mines = every mine of ours born before r120 [round, x, y];  cmine = first round of our mine on the tile given by --cmine X,Y (or None)
   rev    rounds (r < 400) in which one of our builders stepped back onto the tile it held two rounds before (any half;
          run122's osc = the same on the enemy half only)
   nav    counts and first rounds of the v139 marks (DL nav.bump_wait wait / detour, DL nav.known_terrain load)
@@ -17,6 +17,9 @@ import run128  # noqa: E402
 
 run122 = run128.run122
 _R = run128._R
+for _d in sorted(os.listdir(os.path.join(ROOT, "experiments"))):    # every puppet folder (newest first after the inserts)
+    if os.path.isdir(os.path.join(ROOT, "experiments", _d, "puppets")) and "experiments/%s/puppets" % _d not in _R.PUPS:
+        _R.PUPS.append("experiments/%s/puppets" % _d)
 _R.PUPS.insert(0, "experiments/2026-12-02-v139-nav-fixes/puppets")
 CM = None
 if "--cmine" in sys.argv:
@@ -36,6 +39,7 @@ def extra(rep, seat):
     mine1 = None
     cmine = None
     rev = 0
+    mines = []
     for l in dd["lifetimes"]:
         if l["team"] != seat:
             continue
@@ -44,6 +48,8 @@ def extra(rep, seat):
             if spk1 is None or l["born"] < spk1:
                 spk1 = l["born"]
         elif k == "mine":
+            if l["born"] < 120:
+                mines.append([l["born"], l["x"], l["y"]])
             if mine1 is None or l["born"] < mine1[0]:
                 mine1 = [l["born"], l["x"], l["y"]]
             if CM is not None and (l["x"], l["y"]) == CM and (cmine is None or l["born"] < cmine):
@@ -63,7 +69,7 @@ def extra(rep, seat):
                 if c:
                     nav[k] = nav.get(k, 0) + c
                     nav.setdefault(k + "_r", e[0])
-    return {"spk1": spk1, "mine1": mine1, "cmine": cmine, "rev": rev, "nav": nav}
+    return {"spk1": spk1, "mine1": mine1, "cmine": cmine, "mines": sorted(mines), "rev": rev, "nav": nav}
 
 
 _inner = run128.play
