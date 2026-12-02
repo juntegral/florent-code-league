@@ -1,0 +1,181 @@
+{
+ "games": [
+  {
+   "createdAt": "2026-12-02T10:51:37.486Z",
+   "gameNumber": 1,
+   "id": "9d3cb123-5f46-4e1a-942d-a450e20a40aa",
+   "mapName": "sognefjord",
+   "mapSeed": 1160985001,
+   "matchId": "889f852f-2604-45a8-a023-0eb71b94ac37",
+   "replayS3Key": "889f852f-2604-45a8-a023-0eb71b94ac37_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "launcher": 8,
+    "spike": 22
+   },
+   "turretsB": {
+    "launcher": 1,
+    "spike": 27
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-12-02T10:51:51.860Z",
+   "gameNumber": 2,
+   "id": "5a94cd68-99f2-4a39-b082-bf467951bfee",
+   "mapName": "hallands",
+   "mapSeed": 1119788361,
+   "matchId": "889f852f-2604-45a8-a023-0eb71b94ac37",
+   "replayS3Key": "889f852f-2604-45a8-a023-0eb71b94ac37_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "spike": 28
+   },
+   "turretsB": {
+    "sentinel": 1,
+    "spike": 28
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-12-02T10:52:16.078Z",
+   "gameNumber": 3,
+   "id": "531fa573-7980-455a-b152-b74a378ec5d7",
+   "mapName": "tjorn",
+   "mapSeed": 1255499162,
+   "matchId": "889f852f-2604-45a8-a023-0eb71b94ac37",
+   "replayS3Key": "889f852f-2604-45a8-a023-0eb71b94ac37_game_3.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "gunner": 2,
+    "spike": 20
+   },
+   "turretsB": {
+    "spike": 17
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-12-02T10:52:43.452Z",
+   "gameNumber": 4,
+   "id": "f18fdd7a-96b3-4c5a-9868-5053754c98c7",
+   "mapName": "aland",
+   "mapSeed": 98323739,
+   "matchId": "889f852f-2604-45a8-a023-0eb71b94ac37",
+   "replayS3Key": "889f852f-2604-45a8-a023-0eb71b94ac37_game_4.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "launcher": 2,
+    "sentinel": 7,
+    "spike": 36
+   },
+   "turretsB": {
+    "gunner": 3,
+    "sentinel": 1,
+    "spike": 46
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+   "winnerSide": "b"
+  },
+  {
+   "createdAt": "2026-12-02T10:52:52.883Z",
+   "gameNumber": 5,
+   "id": "5278154b-d345-43d1-b670-3496afdb4668",
+   "mapName": "fano",
+   "mapSeed": 964392172,
+   "matchId": "889f852f-2604-45a8-a023-0eb71b94ac37",
+   "replayS3Key": "889f852f-2604-45a8-a023-0eb71b94ac37_game_5.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 309,
+   "turretsA": {
+    "gunner": 1,
+    "launcher": 1,
+    "sentinel": 1,
+    "spike": 13
+   },
+   "turretsB": {
+    "sentinel": 7,
+    "spike": 15
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+   "winnerSide": "b"
+  }
+ ],
+ "match": {
+  "completedAt": "2026-12-02T10:52:52.898Z",
+  "createdAt": "2026-12-02T10:50:12.103Z",
+  "eloDeltaA": null,
+  "eloDeltaB": null,
+  "errorMessage": null,
+  "id": "889f852f-2604-45a8-a023-0eb71b94ac37",
+  "mapConfig": [
+   {
+    "mapName": "sognefjord",
+    "mapSeed": 1160985001,
+    "s3Key": "maps/c17dffc03c866e409e89f42bb87cdcdd555df840becb2714f6db7ed5056ce5ce.map26"
+   },
+   {
+    "mapName": "hallands",
+    "mapSeed": 1119788361,
+    "s3Key": "maps/2d10f952d8e7ebd1269e2c3d029f65c6e91959ca7f1a37f086aadeefeeb9d088.map26"
+   },
+   {
+    "mapName": "tjorn",
+    "mapSeed": 1255499162,
+    "s3Key": "maps/c10fa504de51dfcc31083d7afb6a562571a43f4bba3d693cf602d6dec757f515.map26"
+   },
+   {
+    "mapName": "aland",
+    "mapSeed": 98323739,
+    "s3Key": "maps/8273becea12cc4045a0b792229c218d828719ad7b4ac1665b37fc539d46fc872.map26"
+   },
+   {
+    "mapName": "fano",
+    "mapSeed": 964392172,
+    "s3Key": "maps/db4084c25077e5719ab1919e5bd199420780a88fa2f069154e7f4f974ff573c6.map26"
+   }
+  ],
+  "rated": false,
+  "ratingABefore": 2721.2759331001007,
+  "ratingBBefore": 2693.542878677005,
+  "scoreA": 0,
+  "scoreB": 5,
+  "sourceMatchAId": null,
+  "sourceMatchBId": null,
+  "stage": null,
+  "startedAt": "2026-12-02T10:51:08.116Z",
+  "status": "complete",
+  "submissionAS3Key": null,
+  "submissionBS3Key": null,
+  "teamAId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+  "teamAMatchesPlayed": 930,
+  "teamAName": "meowsaurus",
+  "teamANameStyle": null,
+  "teamARating": 2732.961722583503,
+  "teamAVersion": 107,
+  "teamBId": "de8e7efa-3bf8-4552-86be-b67f462b6e99",
+  "teamBMatchesPlayed": 9735,
+  "teamBName": "Cookie SE",
+  "teamBNameStyle": null,
+  "teamBRating": 2709.220548398744,
+  "teamBVersion": null,
+  "testBotAName": null,
+  "testBotAS3Key": null,
+  "testBotBName": null,
+  "testBotBS3Key": null,
+  "triggeredBy": "unrated",
+  "winnerId": "de8e7efa-3bf8-4552-86be-b67f462b6e99"
+ }
+}
