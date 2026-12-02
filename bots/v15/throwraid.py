@@ -115,6 +115,7 @@ one spike T within Chebyshev 1 of both S and its healer B - T strikes B (a build
         build / end why=built|tend|gone|wait|nostand|nopath|lost|trap."""
 from fcode import EntityType, Position
 import comms
+import kterr
 import mines
 import world_econ
 
@@ -415,6 +416,13 @@ class Raider:
         self.ban = {}               # tile -> round until which it is not picked again
         self.broke_r = None
         self.blk = set()            # v122 commit: tiles I saw a wall / blocking building on (until seen free)
+        # nav.known_terrain (v139, kterr.py): the map's static board; an unseen wall / void tile is not passable
+        self.kb = None
+        if cfg["nav"].get("known_terrain"):
+            got = kterr.board(ct)
+            if got is not None:
+                self.kb = got[1]
+                dl(cfg, ct, "nav.known_terrain", "load", "map=%s raider" % got[0])
         self.esp = set()            # enemy spikes seen (until seen gone)
         self.etur = {}              # enemy gunner / sentinel tile -> its firing tiles
         self.dsp = set()            # the 8 neighbours of those spikes
@@ -468,6 +476,8 @@ class Raider:
                 else:
                     self.blk.add((x, y))
             return ok
+        if self.kb is not None and kterr.wall_xy(self.kb, W, x, y):
+            return False
         return not self.commit or (x, y) not in self.blk
 
     def sense(self, ct):

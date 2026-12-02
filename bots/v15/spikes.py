@@ -8,6 +8,7 @@ import sys
 import world_econ
 
 import comms
+import kterr
 from fcode import EntityType, Position
 from mapmem import K_CORE, K_HARV
 from run_dlog import dl, p3
@@ -313,6 +314,11 @@ def raid_off(b, ct, r):
     raid branch (False), not the unit."""
     rd = b.rd
     rd["pnow"] = None
+    if b.cfg["nav"].get("known_terrain") == "raid" and b.mem.kt is None and not getattr(b, "kt_tried", False):
+        b.kt_tried = True       # nav.known_terrain "raid" (v139): the raider's map memory gets the static walls / pit
+        got = kterr.preload(b.mem, ct)
+        if got is not None:
+            dl(b.cfg, ct, "nav.known_terrain", "load", "map=%s walls=%d raid" % got, None, b)
     try:
         if b.cfg["raid"]["order"] == "entrance":
             if b.cfg["strike"]["finish"] and not _siege_now(b, ct, rd):

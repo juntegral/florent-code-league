@@ -101,6 +101,12 @@ class MapMem:
         self.walk_clock = None
         self.walk_limit = 0
         self.walk_cut = False
+        # nav.known_terrain (v139, kterr.py): kt = None (off), else 1 on every wall / void tile preset from the map's static
+        # board and not yet seen; kt_seen counts preset tiles seen since, kt_bad the tiles seen that were not what the
+        # board said (then every unseen preset is taken back out: the base's "unknown")
+        self.kt = None
+        self.kt_seen = 0
+        self.kt_bad = 0
         pit = ct.get_pit()
         if pit is not None:
             axis, at, width = pit
@@ -193,6 +199,17 @@ class MapMem:
             if keep:
                 self.cands = keep
 
+    def unload_kt(self):
+        """nav.known_terrain: take every preset wall / void not yet seen back to unknown (the board did not match)."""
+        kt = self.kt
+        if kt is None:
+            return
+        env = self.env
+        for i in range(self.N):
+            if kt[i]:
+                env[i] = 0
+        self.kt = None
+
     # ---- buildings
     def own_mine(self, i):
         """A mine of my team stands on tile i (argument 11 12.3, R-MIN-05: my builders walk and stand on it; a build of mine
@@ -251,6 +268,17 @@ class MapMem:
             vis.append(i)
             if env[i] == 0:
                 env[i] = ENVMAP.get(ct.get_tile_env(t), 1)
+                new_env.append(i)
+            elif self.kt is not None and self.kt[i]:
+                # nav.known_terrain: a preset wall / void seen for the first time - the base learns it here, so it joins
+                # new_env (symmetry vote, same order); a tile that is not what the board said ends the preset
+                self.kt[i] = 0
+                self.kt_seen += 1
+                e = ENVMAP.get(ct.get_tile_env(t), 1)
+                if e != env[i]:
+                    env[i] = e
+                    self.kt_bad += 1
+                    self.unload_kt()
                 new_env.append(i)
         self.new_eturrets = []
         ids = ct.get_nearby_buildings()
@@ -344,11 +372,12 @@ class MapMem:
                     continue
                 x = i % W
                 y = i // W
+                kt = self.kt
                 for c in list(self.cands):
                     px, py = self.partner_xy(c, x, y)
                     j = py * W + px
-                    if pre[j]:
-                        continue
+                    if pre[j] or (kt is not None and kt[j]):
+                        continue        # (kt: a preset tile not yet seen is "unknown" to the vote, as in the base)
                     e2 = env[j]
                     if e2 != 0 and e2 != env[i] and len(self.cands) > 1:
                         self.cands.remove(c)
