@@ -21,6 +21,8 @@ ARMS = {
     "H2": arm("(4, 16, 10, 2, 30)"),
     # H1: the same with side 1 (a side-spike tile counts only when an enemy builder can build it without a step)
     "H1": arm("(4, 16, 10, 1, 30)"),
+    # C1: H1 with the tending cap 24 (a counter-spike our healed spike out-damages dies in 4 hits, <= 16 rounds, + 8)
+    "C1": arm("(4, 16, 10, 1, 30, 24)"),
 }
 
 

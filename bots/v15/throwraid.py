@@ -67,7 +67,7 @@ spikes die to ONE enemy counter-spike (nearly all: at most one enemy spike reach
 healed by the enemy; we healed them 0 times. A builder heals 4 HP for 1 Ti a round (orthogonal neighbour, not itself);
 a spike deals 12 every 4 rounds to all within r2 2 (3 a round): one healer beats one counter-spike, not two. Seat option,
 off when absent:
-  "heal": (near, hp_leave, keep, side, ban)  the landed raider tends the spikes it built. A spike of mine is engaged
+  "heal": (near, hp_leave, keep, side, ban[, cap])  the landed raider tends the spikes it built. A spike of mine is engaged
         when it is damaged or an enemy spike I know reaches it (r2 2). Each turn, before the siege job: the engaged spike
         I tend (kept while engaged and 8 rounds after, so no swing between it and the siege jobs), else the most damaged
         engaged one within Chebyshev `near` of me. Two or more enemy spikes reach it: I give it up for good and go on
@@ -77,6 +77,9 @@ off when absent:
         Manhattan `side` - 1 of an enemy builder I see (side 1: it can build there now; 2: after one step). No stand:
         I do not stand by it (given up for `ban` rounds). On a stand: heal it when damaged and the stock keeps `keep`
         after the heal, else wait there. My HP <= hp_leave: no more tending (I cannot heal myself), the siege goes on.
+        cap (optional): after `cap` rounds of tending one spike I give it up for good (drop why=cap) - local v132 runs:
+        with no cap the raider stood by one spike for hundreds of rounds against a healed counter-spike and built 7.5
+        spikes instead of 38.8 (mirror, sognefjord A); an unhealed counter-spike dies to my healed spike in 4 hits.
         Marks: dl throw.raid heal tend / act (first heal of a spike) / drop why=... / leave."""
 from fcode import EntityType, Position
 import comms
@@ -391,6 +394,7 @@ class Raider:
         self.htgt = None            # [spike tile, last round it was engaged, heals]
         self.hban = {}              # spike tile -> round until which I do not tend it
         self.hoff = False           # my HP fell to hp_leave: no more tending
+        self.htime = {}             # spike tile -> rounds I have tended it (the cap)
 
     def reset_soft(self):
         pass
@@ -619,7 +623,8 @@ class Raider:
         """True when the turn is used (a heal, the wait on a stand, a step to a stand)."""
         if self.hoff or not (self.own or self.htgt):
             return False
-        near, hp_leave, hkeep, side, ban = self.heal
+        near, hp_leave, hkeep, side, ban = self.heal[:5]
+        cap = self.heal[5] if len(self.heal) > 5 else None
         me = ct.get_team()
         me_xy = (pos.x, pos.y)
         if not self.avoid:
@@ -671,6 +676,13 @@ class Raider:
                 best[2][0], best[2][1], best[0], len(hits(best[2]))))
         S = cur[0]
         n = len(hits(S))
+        if cap is not None:     # the duel cap: a counter-spike the enemy keeps healing pins me; go on to the next target
+            self.htime[S] = self.htime.get(S, 0) + 1
+            if self.htime[S] > cap:
+                self.hban[S] = 10 ** 6
+                dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=cap n=%d heals=%d" % (S[0], S[1], n, cur[2]))
+                self.htgt = None
+                return False
         if n >= 2:          # rule 2: two counter-spikes out-damage one healer (6 > 4 a round)
             self.hban[S] = 10 ** 6
             dl(self.cfg, ct, "throw.raid", "heal", "drop at=%d,%d why=spikes%d heals=%d" % (S[0], S[1], n, cur[2]))
