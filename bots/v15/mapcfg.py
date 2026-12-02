@@ -561,5 +561,7 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # is 4-1: my spikes kill that builder by r41. Here land.intercept arms only a builder that sees an enemy builder within
 # r2 36 of my core by r3 - only a thrown builder can be there (walkers are 7+ tiles out at r3: TF / O(1) / Clankers
 # puppets, RUSHT / CUTT / mirror / SPIKER / SENTRY play the base game) - and then spikes beside it (no `still`: that
-# builder stops one round in four). Marks: DL land.intercept arm (r3) / spike / go; replay: my spike (10,7) at r4.
+# builder stops one round in four). Locally (faithful-to-r150 Fable puppets, 48 games) the spike (10,7) r4 hits it once
+# and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
+# Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
