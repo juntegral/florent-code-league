@@ -1,0 +1,44 @@
+"""v16 constants: tile and building codes, directions, store slots. No map data (docs/build-v16-2026-12-02.md 2)."""
+from fcode import Direction, EntityType, Environment
+
+# environment codes (mem.env)
+E_UNK, E_EMPTY, E_WALL, E_TI, E_VOLT, E_VOID = 0, 1, 2, 3, 4, 5
+ENV_CODE = {Environment.EMPTY: E_EMPTY, Environment.WALL: E_WALL, Environment.ORE_TITANIUM: E_TI,
+            Environment.ORE_VOLTIUM: E_VOLT, Environment.VOID: E_VOID}
+
+# building codes (mem.bk)
+K_NONE, K_CORE, K_CONV, K_SPLIT, K_HARV, K_BAR, K_MINE, K_SPIKE, K_SENT, K_GUN, K_LAU = range(11)
+KIND_CODE = {EntityType.CORE: K_CORE, EntityType.CONVEYOR: K_CONV, EntityType.SPLITTER: K_SPLIT,
+             EntityType.HARVESTER: K_HARV, EntityType.BARRIER: K_BAR, EntityType.MINE: K_MINE,
+             EntityType.SPIKE: K_SPIKE, EntityType.SENTINEL: K_SENT, EntityType.GUNNER: K_GUN,
+             EntityType.LAUNCHER: K_LAU}
+TURRETS = (K_SPIKE, K_SENT, K_GUN, K_LAU)
+WALKABLE_B = (K_NONE, K_CONV, K_SPLIT)
+
+# teams (mem.bt)
+T_NONE, T_OWN, T_ENEMY = 0, 1, 2
+
+# cardinal directions: index 0..3 = N, E, S, W
+CARD = (Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)
+CD = ((0, -1), (1, 0), (0, 1), (-1, 0))
+OPP = (2, 3, 0, 1)
+D8 = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
+
+# stances (team-wide, computed by the core; docs/build-v16-2026-12-02.md 3)
+OPEN, EXPAND, DEFEND, SIEGE, RACE = 0, 1, 2, 3, 4
+STANCE_NAME = ("OPEN", "EXPAND", "DEFEND", "SIEGE", "RACE")
+
+# store slots
+S_STANCE = 0      # stance(3) | since(10) <<3 | home_threat(1) <<13
+S_SPAWN = 1       # count(8) | round(10) <<8
+S_ECORE = 2       # valid(1) | x(6) <<1 | y(6) <<7
+S_THREAT0 = 3     # 3..7: threat words kind(3) | x(6)<<3 | y(6)<<9 | round(10)<<15 | dir(2)<<25
+N_THREAT = 5
+S_CLAIM0 = 8      # 8..15: claim words valid(1) | x(6)<<1 | y(6)<<7 | round(10)<<13 | job(3)<<23 (heartbeat too)
+N_CLAIM = 8
+
+# threat kinds
+TH_BOT, TH_SPIKE, TH_TURRET, TH_WALL, TH_LINE, TH_HARV = 1, 2, 3, 4, 5, 6
+
+# claim jobs
+J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE = 1, 2, 3, 4, 5

@@ -1,0 +1,331 @@
+"""Per-unit map memory, built only from what this unit has sensed (docs/build-v16-2026-12-02.md 2.1).
+
+Flat arrays indexed i = y*W + x. Static terrain is read once per tile; buildings and bots are refreshed for every tile in
+vision each turn. Symmetry (rotation / mirror x / mirror y) is narrowed from seen terrain and used only to guess where the
+enemy core is."""
+from fcode import EntityType, Position
+
+from const import (CD, D8, E_UNK, E_WALL, E_VOID, ENV_CODE, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
+                   KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS)
+
+
+class Mem:
+    def __init__(self, ct):
+        self.W = W = ct.get_map_width()
+        self.H = H = ct.get_map_height()
+        self.N = N = W * H
+        self.team = ct.get_team()
+        self.env = bytearray(N)
+        self.bk = bytearray(N)
+        self.bt = bytearray(N)
+        self.bdir = bytearray(N)          # conveyor/splitter facing as card index + 1 (0 = none / not cardinal)
+        self.bid = {}                     # tile -> entity id of buildings seen this turn
+        self.ebot = {}                    # tile -> id of enemy builder seen this turn
+        self.obot = set()                 # tiles of own builders seen this turn (others)
+        self.vis = []                     # tiles in vision this turn
+        self.net = {}                     # own conveyor tile -> card dir (ever seen / built); repair memory
+        self.harv = set()                 # own harvester tiles ever seen / built
+        self.broken = {}                  # tile -> ('c', dir) | ('h', 0): own piece seen missing, round
+        self.eturret = {}                 # enemy turret tile -> (kind, round last seen)
+        self.ebuild = {}                  # enemy non-turret building tile -> (kind, round)  (barriers, conveyors, harv)
+        self.core = None                  # own core top-left (x, y)
+        self.ecore = None                 # enemy core top-left when seen
+        self.syms = ["rot", "mx", "my"]
+        self.round = 0
+        self.ore = set()                  # ore tiles known (Ti and Voltium)
+        self.pit = None
+        try:
+            self.pit = ct.get_pit()
+        except Exception:
+            self.pit = None
+
+    # ---------------------------------------------------------------- geometry
+    def idx(self, x, y):
+        return y * self.W + x
+
+    def xy(self, i):
+        return i % self.W, i // self.W
+
+    def inb(self, x, y):
+        return 0 <= x < self.W and 0 <= y < self.H
+
+    def nb4(self, i):
+        x, y = i % self.W, i // self.W
+        out = []
+        for d, (dx, dy) in enumerate(CD):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < self.W and 0 <= ny < self.H:
+                out.append((ny * self.W + nx, d))
+        return out
+
+    def nb8(self, i):
+        x, y = i % self.W, i // self.W
+        out = []
+        for dx, dy in D8:
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < self.W and 0 <= ny < self.H:
+                out.append(ny * self.W + nx)
+        return out
+
+    def cheb(self, a, b):
+        W = self.W
+        return max(abs(a % W - b % W), abs(a // W - b // W))
+
+    def man(self, a, b):
+        W = self.W
+        return abs(a % W - b % W) + abs(a // W - b // W)
+
+    def d2(self, a, b):
+        W = self.W
+        dx, dy = a % W - b % W, a // W - b // W
+        return dx * dx + dy * dy
+
+    def pos(self, i):
+        return Position(i % self.W, i // self.W)
+
+    def core_tiles(self, c):
+        if c is None:
+            return []
+        x, y = c
+        return [self.idx(x + a, y + b) for b in (0, 1) for a in (0, 1) if self.inb(x + a, y + b)]
+
+    def core_cheb(self, i, c):
+        """Chebyshev distance from tile i to the 2x2 core with top-left c."""
+        x, y = i % self.W, i // self.W
+        dx = 0 if c[0] <= x <= c[0] + 1 else min(abs(x - c[0]), abs(x - c[0] - 1))
+        dy = 0 if c[1] <= y <= c[1] + 1 else min(abs(y - c[1]), abs(y - c[1] - 1))
+        return max(dx, dy)
+
+    def core_d2(self, i, c):
+        x, y = i % self.W, i // self.W
+        dx = 0 if c[0] <= x <= c[0] + 1 else min(abs(x - c[0]), abs(x - c[0] - 1))
+        dy = 0 if c[1] <= y <= c[1] + 1 else min(abs(y - c[1]), abs(y - c[1] - 1))
+        return dx * dx + dy * dy
+
+    # ---------------------------------------------------------------- symmetry
+    def image(self, i, s):
+        x, y = i % self.W, i // self.W
+        if s == "rot":
+            return (self.H - 1 - y) * self.W + (self.W - 1 - x)
+        if s == "mx":
+            return y * self.W + (self.W - 1 - x)
+        return (self.H - 1 - y) * self.W + x
+
+    def core_image(self, s):
+        x, y = self.core
+        if s == "rot":
+            return (self.W - 2 - x, self.H - 2 - y)
+        if s == "mx":
+            return (self.W - 2 - x, y)
+        return (x, self.H - 2 - y)
+
+    def _sym_check(self, i):
+        e = self.env[i]
+        keep = []
+        for s in self.syms:
+            j = self.image(i, s)
+            ej = self.env[j]
+            if ej == E_UNK or ej == e:
+                keep.append(s)
+        if keep and len(keep) != len(self.syms):
+            self.syms = keep
+
+    def enemy_core_guess(self):
+        """Known enemy core, else the image of ours under the first symmetry still standing."""
+        if self.ecore is not None:
+            return self.ecore
+        if self.core is None:
+            return None
+        for s in self.syms:
+            c = self.core_image(s)
+            if c != self.core:
+                return c
+        return None
+
+    # ---------------------------------------------------------------- sensing
+    def sense(self, ct, r):
+        self.round = r
+        W = self.W
+        env, bk, bt, bdir = self.env, self.bk, self.bt, self.bdir
+        vis = []
+        for p in ct.get_nearby_tiles():
+            i = p.y * W + p.x
+            vis.append(i)
+            if env[i] == E_UNK:
+                try:
+                    e = ENV_CODE.get(ct.get_tile_env(p), 1)
+                except Exception:
+                    continue
+                env[i] = e
+                if e == 3 or e == 4:
+                    self.ore.add(i)
+                if len(self.syms) > 1:
+                    self._sym_check(i)
+        self.vis = vis
+        # remember what stood here before, to see own pieces go missing
+        prev_own = {}
+        for i in vis:
+            if bt[i] == T_OWN and (bk[i] == K_CONV or bk[i] == K_HARV):
+                prev_own[i] = bk[i]
+            bk[i] = K_NONE
+            bt[i] = T_NONE
+            bdir[i] = 0
+        bid = {}
+        me = self.team
+        for b in ct.get_nearby_buildings():
+            try:
+                p = ct.get_position(b)
+                et = ct.get_entity_type(b)
+                tm = ct.get_team(b)
+            except Exception:
+                continue
+            k = KIND_CODE.get(et, 0)
+            t = T_OWN if tm == me else T_ENEMY
+            if k == K_CORE:
+                if t == T_OWN:
+                    self.core = (p.x, p.y)
+                else:
+                    self.ecore = (p.x, p.y)
+                for j in self.core_tiles((p.x, p.y)):
+                    bk[j] = K_CORE
+                    bt[j] = t
+                    bid[j] = b
+                continue
+            i = p.y * W + p.x
+            bk[i] = k
+            bt[i] = t
+            bid[i] = b
+            if k == K_CONV:
+                try:
+                    d = ct.get_direction(b)
+                    for c in range(4):
+                        if CARD_DIRS[c] == d:
+                            bdir[i] = c + 1
+                except Exception:
+                    pass
+        self.bid = bid
+        # own pieces: memory and missing pieces
+        for i in vis:
+            k = bk[i]
+            if bt[i] == T_OWN:
+                if k == K_CONV and bdir[i]:
+                    self.net[i] = bdir[i] - 1
+                    self.broken.pop(i, None)
+                elif k == K_HARV:
+                    self.harv.add(i)
+                    self.broken.pop(i, None)
+            elif bt[i] == T_ENEMY:
+                if k in TURRETS:
+                    self.eturret[i] = (k, r)
+                elif k != K_MINE:
+                    self.ebuild[i] = (k, r)
+            if bt[i] != T_ENEMY:
+                self.eturret.pop(i, None)
+                self.ebuild.pop(i, None)
+            if k == K_NONE or bt[i] == T_ENEMY:
+                if i in self.net:
+                    self.broken[i] = ("c", self.net[i], r)
+                if i in self.harv:
+                    self.broken[i] = ("h", 0, r)
+        # bots
+        ebot = {}
+        obot = set()
+        myid = ct.get_id()
+        for u in ct.get_nearby_units():
+            try:
+                if ct.get_entity_type(u) != EntityType.BUILDER_BOT or u == myid:
+                    continue
+                p = ct.get_position(u)
+                tm = ct.get_team(u)
+            except Exception:
+                continue
+            i = p.y * W + p.x
+            if tm == me:
+                obot.add(i)
+            else:
+                ebot[i] = u
+        self.ebot = ebot
+        self.obot = obot
+
+    # ---------------------------------------------------------------- tile questions
+    def walkable(self, i):
+        e = self.env[i]
+        if e == E_WALL or e == E_VOID:
+            return False
+        k = self.bk[i]
+        if k == K_NONE or k == K_CONV or k == 3:
+            return True
+        return k == K_MINE and self.bt[i] == T_OWN
+
+    def buildable(self, i):
+        """Empty of buildings (own mine counts as free: destroy is free) and not wall/void."""
+        e = self.env[i]
+        if e == E_WALL or e == E_VOID:
+            return False
+        k = self.bk[i]
+        return k == K_NONE or (k == K_MINE and self.bt[i] == T_OWN)
+
+    def spike_danger(self, i):
+        """Tile within Chebyshev 1 of a known enemy spike."""
+        if not self.eturret:
+            return False
+        for j, (k, _) in self.eturret.items():
+            if k == K_SPIKE and self.cheb(i, j) <= 1:
+                return True
+        return False
+
+    def connected(self):
+        """Own conveyors whose arrows lead into the own core (as remembered), computed once per round."""
+        if getattr(self, "_conn_r", -1) == self.round:
+            return self._conn
+        W, H = self.W, self.H
+        coreset = set(self.core_tiles(self.core)) if self.core is not None else set()
+        ok = {}
+        for c in self.net:
+            if c in ok:
+                continue
+            trail = []
+            t = c
+            res = False
+            while True:
+                if t in coreset:
+                    res = True
+                    break
+                if t in ok:
+                    res = ok[t]
+                    break
+                if self.bk[t] != K_CONV or self.bt[t] != T_OWN or t in trail:
+                    res = False
+                    break
+                trail.append(t)
+                d = self.bdir[t] - 1 if self.bdir[t] else self.net.get(t, -1)
+                if d < 0:
+                    break
+                dx, dy = CD[d]
+                x, y = t % W + dx, t // W + dy
+                if not (0 <= x < W and 0 <= y < H):
+                    break
+                t = y * W + x
+            for u in trail:
+                ok[u] = res
+        self._conn = {c for c, v in ok.items() if v}
+        self._conn_r = self.round
+        return self._conn
+
+    def own_assets(self):
+        """Tiles of own harvesters and conveyors that are believed standing, plus the core."""
+        out = [i for i in self.net if i not in self.broken]
+        out += [i for i in self.harv if i not in self.broken]
+        return out
+
+
+CARD_DIRS = None
+
+
+def _init():
+    global CARD_DIRS
+    from const import CARD
+    CARD_DIRS = CARD
+
+
+_init()

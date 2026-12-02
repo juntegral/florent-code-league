@@ -1,0 +1,120 @@
+"""The 16-slot team store (docs/build-v16-2026-12-02.md 2.3). Writes show from the next round (R-STORE-03)."""
+from const import (N_CLAIM, N_THREAT, S_CLAIM0, S_ECORE, S_SPAWN, S_STANCE, S_THREAT0)
+
+
+def age(r, stamp):
+    return (r - stamp) & 1023
+
+
+class Board:
+    """One unit's view of the store this round."""
+
+    def __init__(self):
+        self.words = [0] * 16
+        self.writes = {}
+
+    def read(self, ct):
+        w = self.words
+        for k in range(16):
+            try:
+                w[k] = ct.read_store(k)
+            except Exception:
+                w[k] = 0
+        self.writes = {}
+
+    def put(self, ct, k, v):
+        v = int(v) & 0xFFFFFFFF
+        try:
+            ct.write_store(k, v)
+            self.writes[k] = v
+        except Exception:
+            pass
+
+    # stance
+    def stance(self):
+        v = self.words[S_STANCE]
+        return v & 7, (v >> 3) & 1023, (v >> 13) & 1
+
+    def put_stance(self, ct, st, since, home):
+        self.put(ct, S_STANCE, (st & 7) | ((since & 1023) << 3) | ((home & 1) << 13))
+
+    # spawn counter
+    def spawn(self):
+        v = self.words[S_SPAWN]
+        return v & 255, (v >> 8) & 1023
+
+    def put_spawn(self, ct, n, r):
+        self.put(ct, S_SPAWN, (n & 255) | ((r & 1023) << 8))
+
+    # enemy core
+    def ecore(self):
+        v = self.words[S_ECORE]
+        if v & 1:
+            return ((v >> 1) & 63, (v >> 7) & 63)
+        return None
+
+    def put_ecore(self, ct, c):
+        self.put(ct, S_ECORE, 1 | ((c[0] & 63) << 1) | ((c[1] & 63) << 7))
+
+    # threats
+    def threats(self, r, max_age):
+        out = []
+        for k in range(N_THREAT):
+            v = self.words[S_THREAT0 + k]
+            kind = v & 7
+            if not kind:
+                continue
+            a = age(r, (v >> 15) & 1023)
+            if a > max_age:
+                continue
+            out.append((kind, (v >> 3) & 63, (v >> 9) & 63, a, (v >> 25) & 3))
+        return out
+
+    def put_threat(self, ct, r, kind, x, y, d=0):
+        """Refresh the slot holding the same tile, else take the oldest slot."""
+        best, best_age = None, -1
+        for k in range(N_THREAT):
+            v = self.writes.get(S_THREAT0 + k, self.words[S_THREAT0 + k])
+            if (v & 7) and ((v >> 3) & 63) == x and ((v >> 9) & 63) == y:
+                best = k
+                break
+            a = 9999 if not (v & 7) else age(r, (v >> 15) & 1023)
+            if S_THREAT0 + k in self.writes:
+                a = -1
+            if a > best_age:
+                best, best_age = k, a
+        if best is None:
+            return
+        self.put(ct, S_THREAT0 + best, (kind & 7) | ((x & 63) << 3) | ((y & 63) << 9) | ((r & 1023) << 15)
+                 | ((d & 3) << 25))
+
+    def clear_threat(self, ct, x, y):
+        for k in range(N_THREAT):
+            v = self.words[S_THREAT0 + k]
+            if (v & 7) and ((v >> 3) & 63) == x and ((v >> 9) & 63) == y:
+                self.put(ct, S_THREAT0 + k, 0)
+
+    # claims
+    def claims(self, r, max_age, skip=-1):
+        out = []
+        for k in range(N_CLAIM):
+            if k == skip:
+                continue
+            v = self.words[S_CLAIM0 + k]
+            if not (v & 1):
+                continue
+            if age(r, (v >> 13) & 1023) > max_age:
+                continue
+            out.append(((v >> 1) & 63, (v >> 7) & 63, (v >> 23) & 7))
+        return out
+
+    def alive_claims(self, r):
+        n = 0
+        for k in range(N_CLAIM):
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and age(r, (v >> 13) & 1023) <= 2:
+                n += 1
+        return n
+
+    def put_claim(self, ct, slot, r, x, y, job):
+        self.put(ct, S_CLAIM0 + slot, 1 | ((x & 63) << 1) | ((y & 63) << 7) | ((r & 1023) << 13) | ((job & 7) << 23))

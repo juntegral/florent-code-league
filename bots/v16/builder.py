@@ -1,0 +1,1021 @@
+"""Builder turn: one fixed-order priority chain (alex form, docs/reference-alex-structure.md 1.1); the team stance changes
+values inside the links, never their order (docs/build-v16-2026-12-02.md 4.2).
+
+  1 safety       step out of a known enemy spike's reach when no fight needs us there
+  2 spike fight  enemy spike by our pieces: our spike on the side tile that hits it (and its healer), we stand outside
+                 its reach and heal ours until it is gone (user rulings 2026-12-02 00:2x #2, 02:4x #5)
+  3 building fight  enemy sentinel / gunner / launcher by our pieces, enemy wall on our line / ore / core ring: hit it
+  4 intercept    enemy builder by our pieces: spike next to it, between it and what it attacks (user: stop the first rusher)
+  5 repair       a cut conveyor or lost harvester of ours: build it again (user 02:4x #3: always reconnect)
+  6 siege        SIEGE stance, siege builders: spike enemy lines and harvesters, hit the enemy core
+  7 economy      harvester on the best ore and its conveyor chain home
+  8 holes        mine the empty tiles around our harvesters and core ring (user F1 #1: empty tiles there are bad)
+  9 explore / idle
+Commitments (self.job) carry over turns with stickiness: a job is kept until done, broken or banned."""
+from fcode import EntityType
+
+import log
+import nav
+from comms import Board
+from const import (CARD, CD, D8, DEFEND, E_EMPTY, E_TI, E_UNK, E_VOLT, J_DEF, J_FIX, J_MINE, J_ORE, J_SIEGE,
+                   K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, OPEN, RACE, SIEGE,
+                   T_ENEMY, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
+from mem import Mem
+from fcode import Direction
+
+DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
+        Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
+
+GOLDEN = 2.399963
+
+
+class Builder:
+    def __init__(self, ct):
+        self.mem = Mem(ct)
+        self.board = Board()
+        self.idx = None
+        self.slot = 0
+        self.job = None
+        self.djob = None
+        self.ban = {}
+        self.born = ct.get_current_round()
+        self.expl = None
+        self.stats = {}
+        self.fixed = 0
+        self.last_pos = None
+        self.stuck = 0
+
+    # ================================================================ helpers
+    def me(self, ct):
+        p = ct.get_position()
+        return p.y * self.mem.W + p.x
+
+    def mark(self, ct, tag, *a):
+        self.stats[tag] = self.stats.get(tag, 0) + 1
+        log.dl(ct, tag, *a)
+
+    def go(self, ct, goals, avoid_danger=True):
+        """One step toward the nearest goal. True when a move was made."""
+        if not goals:
+            return False
+        m = self.mem
+        here = self.me(ct)
+        res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None)
+        if res is None or res[0] < 0:
+            return False
+        d = CARD[res[0]]
+        if ct.can_move(d):
+            ct.move(d)
+            return True
+        # blocked by a unit: try the other cardinal steps that do not increase the distance much
+        for k in range(4):
+            if k != res[0] and ct.can_move(CARD[k]):
+                dx, dy = CD[k]
+                v = here + dy * m.W + dx
+                if v not in self.danger:
+                    if self.stuck >= 2:
+                        ct.move(CARD[k])
+                        return True
+        return False
+
+    def cuts(self, s, limit=80):
+        """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
+        base in: game b226 r100, docs/build-v16-2026-12-02.md 5)."""
+        m = self.mem
+        nbs = [v for v, d in m.nb4(s) if m.walkable(v)]
+        if len(nbs) <= 1:
+            return False
+        from collections import deque
+        seen = {nbs[0]}
+        dq = deque([nbs[0]])
+        want = set(nbs[1:])
+        n = 0
+        while dq and want and n < limit:
+            u = dq.popleft()
+            n += 1
+            for v, d in m.nb4(u):
+                if v == s or v in seen or not m.walkable(v):
+                    continue
+                seen.add(v)
+                want.discard(v)
+                dq.append(v)
+        return bool(want)
+
+    def stand_tiles(self, t, danger_ok=False, away_from=None):
+        """Tiles orthogonally next to t a builder can stand on."""
+        m = self.mem
+        out = set()
+        for v, d in m.nb4(t):
+            if not m.walkable(v):
+                continue
+            if not danger_ok and v in self.danger:
+                continue
+            if away_from is not None and m.cheb(v, away_from) <= 1:
+                continue
+            out.add(v)
+        return out
+
+    def adjacent(self, here, t):
+        return self.mem.man(here, t) == 1
+
+    def can_spend(self, ct, cost, keep=0):
+        return ct.get_global_resources() >= cost + keep
+
+    # ================================================================ turn
+    def turn(self, ct):
+        r = ct.get_current_round()
+        m = self.mem
+        b = self.board
+        b.read(ct)
+        if self.idx is None:
+            n, rr = b.spawn()
+            self.idx = n if ((r - 1 - rr) & 1023) <= 1 and n > 0 else (ct.get_id() % 8) + 1
+            self.slot = (self.idx - 1) % 8
+        m.sense(ct, r)
+        self._ct = ct
+        here = self.me(ct)
+        self.stuck = self.stuck + 1 if here == self.last_pos else 0
+        self.last_pos = here
+        self.phase, self.since, self.home = b.stance()
+        ec = b.ecore()
+        if m.ecore is None and ec is not None:
+            m.ecore = ec
+        if m.ecore is not None and ec is None:
+            b.put_ecore(ct, m.ecore)
+        # danger: the reach of known enemy spikes
+        dz = set()
+        for i, (k, rr) in m.eturret.items():
+            if k == K_SPIKE:
+                dz.add(i)
+                dz.update(m.nb8(i))
+        self.danger = dz
+        self.report(ct, r)
+        claim = (here, J_ORE)
+        done = False
+        for step in (self.s_safety, self.s_defend, self.s_repair, self.s_deny,
+                     self.s_siege, self.s_econ, self.s_holes, self.s_explore):
+            res = step(ct, r)
+            if res:
+                if isinstance(res, tuple):
+                    claim = res
+                done = True
+                break
+        if not done:
+            self.s_idle(ct, r)
+        x, y = m.xy(claim[0])
+        b.put_claim(ct, self.slot, r, x, y, claim[1])
+
+    # ================================================================ reports
+    def report(self, ct, r):
+        """Enemy units by our pieces and our missing pieces go to the store for the team."""
+        m = self.mem
+        b = self.board
+        assets = None
+        n = 0
+        for i in m.ebot:
+            if assets is None:
+                assets = self.asset_set()
+            if self.near_assets(i, assets, 2):
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_BOT, x, y)
+                n += 1
+                if n >= 2:
+                    break
+        for i, (k, rr) in m.eturret.items():
+            if rr != r:
+                continue
+            if assets is None:
+                assets = self.asset_set()
+            if self.near_assets(i, assets, 2):
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_SPIKE if k == K_SPIKE else TH_TURRET, x, y)
+        for i, (kind, d, rr) in list(m.broken.items())[:2]:
+            if rr == r:
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_LINE if kind == "c" else TH_HARV, x, y, d)
+
+    def asset_set(self):
+        m = self.mem
+        s = set(m.own_assets())
+        if m.core is not None:
+            s.update(m.core_tiles(m.core))
+        return s
+
+    def near_assets(self, i, assets, rad):
+        m = self.mem
+        if m.core is not None and m.core_cheb(i, m.core) <= rad + 2:
+            return True
+        for a in assets:
+            if m.cheb(i, a) <= rad:
+                return True
+        return False
+
+    def threats(self, r):
+        """Known threats: own sight this turn plus fresh store reports. [(kind, tile)]"""
+        m = self.mem
+        out = []
+        for (kind, x, y, a, d) in self.board.threats(r, 4):
+            if not m.inb(x, y):
+                continue
+            t = m.idx(x, y)
+            if t in m.vis:
+                # a report our own eyes contradict: drop it for the team (stale reports pulled 5 builders onto a gone
+                # spike in game b088, docs/build-v16-2026-12-02.md 5)
+                if kind in (TH_SPIKE, TH_TURRET, TH_WALL) and m.bt[t] != T_ENEMY:
+                    self.board.clear_threat(self._ct, x, y)
+                    continue
+                if kind == TH_BOT and t not in m.ebot:
+                    continue
+                if kind in (TH_LINE, TH_HARV) and m.bt[t] == T_OWN:
+                    continue
+            out.append((kind, t, d))
+        return out
+
+    # ================================================================ 1 safety
+    def s_safety(self, ct, r):
+        here = self.me(ct)
+        if here not in self.danger:
+            return False
+        if self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike":
+            return False
+        m = self.mem
+        goals = set()
+        for v, d in m.nb4(here):
+            if m.walkable(v) and v not in self.danger:
+                goals.add(v)
+        if goals:
+            for v in goals:
+                for k, (dx, dy) in enumerate(CD):
+                    if here + dy * m.W + dx == v and ct.can_move(CARD[k]):
+                        ct.move(CARD[k])
+                        self.mark(ct, "SAFE.out")
+                        return (v, J_DEF)
+        return False
+
+    # ================================================================ 2 defence: one ranked list of threats
+    def busy_chain(self):
+        j = self.job
+        return j is not None and j["k"] == "ore" and j.get("h")
+
+    def near_core(self, i, rad):
+        m = self.mem
+        return m.core is not None and m.core_cheb(i, m.core) <= rad
+
+    def hits_core(self, t, k):
+        """An enemy sentinel / gunner on a line that reaches one of our core tiles (R-TUR-02)."""
+        m = self.mem
+        if m.core is None:
+            return False
+        tx, ty = m.xy(t)
+        st, dg = (5, 4) if k == K_SENT else (3, 2)
+        for c in m.core_tiles(m.core):
+            cx, cy = m.xy(c)
+            dx, dy = cx - tx, cy - ty
+            if dx == 0 or dy == 0:
+                if max(abs(dx), abs(dy)) <= st:
+                    return True
+            elif abs(dx) == abs(dy) and abs(dx) <= dg:
+                return True
+        return False
+
+    def threat_list(self, r):
+        """[(urgency, tile, kind)] kind in spike / turret / wall / bot."""
+        m = self.mem
+        assets = self.asset_set()
+        out = {}
+
+        def add(t, kind, u):
+            if t not in out or out[t][0] < u:
+                out[t] = (u, kind)
+        for i, (k, rr) in m.eturret.items():
+            if r - rr > 25:
+                continue
+            if k == K_SPIKE:
+                if self.near_assets(i, assets, 1) or self.near_core(i, 3):
+                    add(i, "spike", 50)
+                elif self.near_assets(i, assets, 2):
+                    add(i, "spike", 30)
+            elif k == K_LAU:
+                if self.near_assets(i, assets, 3):
+                    add(i, "turret", 30)
+            else:
+                if self.hits_core(i, k):
+                    add(i, "turret", 100)
+                elif self.near_assets(i, assets, 3):
+                    add(i, "turret", 60)
+        for i, (k, rr) in m.ebuild.items():
+            if r - rr > 30:
+                continue
+            if i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
+                add(i, "wall", 25)
+        for i in m.ebot:
+            if self.near_core(i, 2):
+                add(i, "bot", 55)
+            elif self.near_assets(i, assets, 1):
+                add(i, "bot", 35)
+        for kind, t, d in self.threats(r):
+            if t in out:
+                continue
+            if kind == TH_SPIKE:
+                add(t, "spike", 45)
+            elif kind == TH_TURRET:
+                k = m.bk[t] if m.bt[t] == T_ENEMY else K_SENT
+                add(t, "turret", 100 if self.hits_core(t, k) else 55)
+            elif kind == TH_WALL:
+                add(t, "wall", 25)
+            elif kind == TH_BOT and self.near_core(t, 2):
+                add(t, "bot", 50)
+        return [(u, t, kind) for t, (u, kind) in out.items()]
+
+    CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1}
+
+    def s_defend(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        tl = self.threat_list(r)
+        if not tl:
+            if self.djob is not None and self.djob["k"] == "def":
+                self.djob = None
+            return False
+        dclaims = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
+        cur = self.djob["t"] if (self.djob is not None and self.djob["k"] == "def") else None
+        best, bsc, bk = None, None, None
+        for u, t, kind in tl:
+            dd = m.man(here, t)
+            if dd > (22 if u >= 50 else 12):
+                continue
+            if self.busy_chain() and u < 50 and dd > 6:
+                continue
+            cap = 5 if u >= 100 else self.CAP.get(kind, 2)
+            if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
+                continue
+            sc = u - dd + (15 if t == cur else 0)
+            if bsc is None or sc > bsc:
+                best, bsc, bk = t, sc, kind
+        if best is None:
+            return False
+        if best != cur:
+            self.djob = {"k": "def", "t": best, "kind": bk, "t0": r}
+            self.mark(ct, "DEF.pick", bk, m.xy(best), "score=%d" % bsc)
+        t = best
+        if bk == "spike":
+            return self.act_spike(ct, r, t)
+        if bk == "turret":
+            return self.act_turret(ct, r, t)
+        if bk == "bot":
+            return self.act_bot(ct, r, t)
+        return self.act_hit(ct, r, t)
+
+    def act_hit(self, ct, r, t):
+        m = self.mem
+        here = self.me(ct)
+        p = m.pos(t)
+        if self.adjacent(here, t):
+            if t in m.vis and m.bt[t] != T_ENEMY:
+                m.eturret.pop(t, None)
+                m.ebuild.pop(t, None)
+                return False
+            if ct.can_fire(p):
+                ct.fire(p)
+                self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
+            return (t, J_DEF)
+        if self.go(ct, self.stand_tiles(t)):
+            return (t, J_DEF)
+        return False
+
+    def act_turret(self, ct, r, t):
+        """Enemy sentinel / gunner / launcher: our sentinel on its line when we hold ammo, our spike beside it, hits."""
+        m = self.mem
+        here = self.me(ct)
+        if t in m.vis and m.bt[t] != T_ENEMY:
+            m.eturret.pop(t, None)
+            return False
+        cs = self.counter_sentinel(ct, r, t)
+        if cs:
+            return cs
+        if self.adjacent(here, t):
+            if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) \
+                    and ct.get_global_resources() >= ct.get_spike_cost() + 10:
+                for v, d in m.nb4(here):
+                    if m.cheb(v, t) == 1 and m.buildable(v) and v not in m.ebot and v not in m.obot \
+                            and m.env[v] not in (E_TI, E_VOLT) and not self.cuts(v):
+                        q = m.pos(v)
+                        if ct.can_build_spike(q):
+                            ct.build_spike(q)
+                            self.mark(ct, "DEF.spike_by_turret", m.xy(v), "vs", m.xy(t))
+                            log.dot(ct, q, (255, 0, 0))
+                            return (t, J_DEF)
+            p = m.pos(t)
+            if ct.can_fire(p):
+                ct.fire(p)
+                self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
+            return (t, J_DEF)
+        if self.go(ct, self.stand_tiles(t)):
+            return (t, J_DEF)
+        return False
+
+    def act_spike(self, ct, r, e):
+        """Enemy spike by our pieces: our spike on the side tile (Chebyshev 1 of it and of its healer), our builder
+        outside its reach; then heal ours until theirs is gone (user rulings 2026-12-02 00:2x #2, 02:4x #5)."""
+        m = self.mem
+        here = self.me(ct)
+        if e in m.vis and not (m.bk[e] == K_SPIKE and m.bt[e] == T_ENEMY):
+            m.eturret.pop(e, None)
+            self.mark(ct, "DEF.spike_gone", m.xy(e))
+            self.djob = None
+            return False
+        ours = [j for j in m.nb8(e) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN]
+        if ours:
+            s = ours[0]
+            stand = self.stand_tiles(s, away_from=e)
+            if here in stand:
+                bid = m.bid.get(s)
+                try:
+                    if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(m.pos(s)):
+                        ct.heal(m.pos(s))
+                        self.mark(ct, "DEF.heal", m.xy(s))
+                except Exception:
+                    pass
+                return (e, J_DEF)
+            if stand and self.go(ct, stand):
+                return (e, J_DEF)
+            return (e, J_DEF)
+        healers = [i for i in m.ebot if m.man(i, e) == 1]
+        best, bscore, bstand = None, None, None
+        for s in m.nb8(e):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s):
+                continue
+            if m.env[s] in (E_TI, E_VOLT):
+                continue
+            stands = self.stand_tiles(s, away_from=e)
+            stands = {v for v in stands if not any(m.cheb(v, j) <= 1 for j in m.eturret if m.eturret[j][0] == K_SPIKE)}
+            if not stands:
+                continue
+            hit_h = sum(1 for h in healers if m.cheb(s, h) <= 1)
+            dist = min(m.man(here, v) for v in stands)
+            sc = (-hit_h, dist)
+            if bscore is None or sc < bscore:
+                best, bscore, bstand = s, sc, stands
+        if best is None:
+            return False
+        if here in bstand:
+            p = m.pos(best)
+            if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            if ct.can_build_spike(p):
+                ct.build_spike(p)
+                self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[0]))
+                log.dot(ct, p, (255, 0, 255))
+            return (e, J_DEF)        # wait for titanium where we stand
+        if self.go(ct, bstand):
+            return (e, J_DEF)
+        return False
+
+    def act_bot(self, ct, r, e):
+        """Enemy builder by our pieces: one spike beside it, on the side of what it would attack (user: stop the first
+        rusher; spike when an enemy approaches)."""
+        m = self.mem
+        here = self.me(ct)
+        for j in m.nb8(e):
+            if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN:
+                return False
+        if ct.get_global_resources() < ct.get_spike_cost():
+            return False
+        best_s, bsc, bst = None, None, None
+        for s in m.nb8(e):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or s == here or self.cuts(s):
+                continue
+            if m.env[s] in (E_TI, E_VOLT):
+                continue
+            stands = self.stand_tiles(s)
+            if not stands:
+                continue
+            guard = sum(1 for j in m.nb8(s) if m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_HARV, K_CORE))
+            dist = min(m.man(here, v) for v in stands)
+            sc = dist - 2 * min(guard, 3)
+            if bsc is None or sc < bsc:
+                best_s, bsc, bst = s, sc, stands
+        if best_s is None:
+            return False
+        if here in bst:
+            p = m.pos(best_s)
+            if m.bk[best_s] == K_MINE and m.bt[best_s] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            if ct.can_build_spike(p):
+                ct.build_spike(p)
+                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e))
+                log.dot(ct, p, (255, 128, 0))
+                return (e, J_DEF)
+            return False
+        if self.go(ct, bst):
+            return (e, J_DEF)
+        return False
+
+    def counter_sentinel(self, ct, r, t):
+        """An enemy sentinel / gunner by our pieces with our ammo in hand: our own sentinel on a tile whose line reaches
+        it (5 straight, 4 diagonal: R-TUR-02; the line is not blocked: R-SEN-03), facing it. Once per target."""
+        m = self.mem
+        if m.bk[t] not in (K_SENT, K_GUN) or ct.get_global_ammo() < 30:
+            return False
+        # one of ours already aims at it?
+        if self.ban.get(("cs", t), -1) > r:
+            return False
+        tx, ty = m.xy(t)
+        here = self.me(ct)
+        cost = ct.get_sentinel_cost()
+        if ct.get_global_resources() < cost:
+            return False
+        best, bsc, bstand, bdir = None, None, None, None
+        for k, (dx, dy) in enumerate(D8):
+            reach = 4 if dx and dy else 5
+            for n in range(1, reach + 1):
+                sx, sy = tx - dx * n, ty - dy * n
+                if not m.inb(sx, sy):
+                    break
+                s = m.idx(sx, sy)
+                if not m.buildable(s) or s in m.ebot or s in m.obot or s in self.danger or self.cuts(s):
+                    continue
+                if m.env[s] in (E_TI, E_VOLT):
+                    continue
+                stands = self.stand_tiles(s)
+                if not stands:
+                    continue
+                dist = min(m.man(here, v) for v in stands)
+                if bsc is None or dist < bsc:
+                    best, bsc, bstand, bdir = s, dist, stands, DIR8[k]
+        if best is None or bsc > 12:
+            return False
+        if here in bstand:
+            p = m.pos(best)
+            if ct.can_build_sentinel(p, bdir):
+                ct.build_sentinel(p, bdir)
+                self.ban[("cs", t)] = r + 40
+                self.mark(ct, "HIT.sentinel", m.xy(best), "vs", m.xy(t))
+                log.dot(ct, p, (128, 0, 255))
+                return (t, J_DEF)
+            return False
+        if self.go(ct, bstand):
+            return (t, J_DEF)
+        return False
+
+    # ================================================================ 5 repair
+    def s_repair(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        cands = {}
+        for i, (kind, d, rr) in m.broken.items():
+            cands[i] = (kind, d)
+        for kind, t, d in self.threats(r):
+            if kind == TH_LINE and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("c", d)
+            elif kind == TH_HARV and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("h", 0)
+        if not cands:
+            return False
+        best, bd = None, 99
+        for i, (kind, d) in cands.items():
+            if m.spike_danger(i):
+                continue                      # kill the enemy spike first, then rebuild (user F1 #3)
+            if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] == K_MINE and m.bt[i] == T_OWN):
+                if m.bt[i] == T_OWN and ((kind == "c" and m.bk[i] == K_CONV) or (kind == "h" and m.bk[i] == K_HARV)):
+                    m.broken.pop(i, None)
+                continue
+            if self.ban.get(("fix", i), -1) > r:
+                continue
+            dd = m.man(here, i)
+            if dd < bd:
+                best, bd = i, dd
+        if best is None or bd > 16:
+            return False
+        if self.busy_chain() and bd > 6:
+            return False
+        i = best
+        kind, d = cands[i]
+        p = m.pos(i)
+        if self.adjacent(here, i):
+            if m.bk[i] == K_MINE and m.bt[i] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            ok = False
+            if kind == "c":
+                if ct.can_build_conveyor(p, CARD[d]):
+                    ct.build_conveyor(p, CARD[d])
+                    ok = True
+            else:
+                if ct.can_build_harvester(p):
+                    ct.build_harvester(p)
+                    ok = True
+            if ok:
+                m.broken.pop(i, None)
+                self.fixed += 1
+                self.board.clear_threat(ct, p.x, p.y)
+                self.mark(ct, "FIX", kind, m.xy(i))
+                return (i, J_FIX)
+            if ct.get_global_resources() < 40:
+                return (i, J_FIX)
+            self.ban[("fix", i)] = r + 15
+            return False
+        stands = self.stand_tiles(i)
+        if here == i:
+            stands = self.stand_tiles(i)
+        if self.go(ct, stands):
+            return (i, J_FIX)
+        self.ban[("fix", i)] = r + 10
+        return False
+
+    # ================================================================ 6 siege
+    def siege_member(self):
+        return self.phase == SIEGE and self.idx is not None and self.idx % 3 == 0
+
+    def s_siege(self, ct, r):
+        if not self.siege_member():
+            return False
+        m = self.mem
+        here = self.me(ct)
+        ec = m.enemy_core_guess()
+        if ec is None:
+            return False
+        ectiles = set(m.core_tiles(ec))
+        # 1 next to the enemy core: hit it
+        for t in ectiles:
+            if self.adjacent(here, t) and m.bk[t] == K_CORE and m.bt[t] == T_ENEMY:
+                p = m.pos(t)
+                if ct.can_fire(p):
+                    ct.fire(p)
+                    self.mark(ct, "SIEGE.core")
+                    return (t, J_SIEGE)
+        # 2 a spike where it reaches the most enemy pieces (lines and harvesters)
+        if ct.get_global_resources() >= ct.get_spike_cost() + 10:
+            best, bsc = None, 0
+            for i in m.vis:
+                if not m.buildable(i) or i in m.ebot or i in m.obot or i == here or i in self.danger:
+                    continue
+                if m.core_cheb(i, ec) <= 1:
+                    continue
+                n = 0
+                for j in m.nb8(i):
+                    if m.bt[j] == T_ENEMY and m.bk[j] in (K_CONV, K_HARV, 3):
+                        n += 2 if m.bk[j] == K_HARV else 1
+                    elif m.bk[j] == K_SPIKE and m.bt[j] == T_OWN:
+                        n -= 3
+                if n > bsc:
+                    best, bsc = i, n
+            if best is not None and bsc >= 2:
+                stands = self.stand_tiles(best)
+                if here in stands:
+                    p = m.pos(best)
+                    if ct.can_build_spike(p):
+                        ct.build_spike(p)
+                        self.mark(ct, "SIEGE.spike", m.xy(best), "n=%d" % bsc)
+                        return (best, J_SIEGE)
+                elif stands and self.go(ct, stands):
+                    return (best, J_SIEGE)
+        # 3 hit an adjacent enemy conveyor / harvester
+        for v, d in m.nb4(here):
+            if m.bt[v] == T_ENEMY and m.bk[v] in (K_CONV, K_HARV, 3):
+                p = m.pos(v)
+                if ct.can_fire(p):
+                    ct.fire(p)
+                    self.mark(ct, "SIEGE.hit", m.xy(v))
+                    return (v, J_SIEGE)
+        # 4 walk to the enemy core ring
+        goals = set()
+        for t in ectiles:
+            for v, d in m.nb4(t):
+                if v not in ectiles:
+                    goals.add(v)
+        if self.go(ct, goals):
+            return (here, J_SIEGE)
+        return False
+
+    # ================================================================ 7 economy
+    def s_econ(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        job = self.job
+        if job is not None and job["k"] != "ore":
+            self.job = job = None
+        if job is None:
+            job = self.pick_ore(ct, r)
+            if job is None:
+                return False
+            self.job = job
+        o = job["o"]
+        p = m.pos(o)
+        # ---- harvester
+        if not job["h"]:
+            if m.bk[o] == K_HARV and m.bt[o] == T_OWN:
+                job["h"] = True
+            elif m.bk[o] != K_NONE or m.spike_danger(o) or (o in m.ebot):
+                self.drop(ct, r, "taken")
+                return False
+            elif r - job["t0"] > 60:
+                self.drop(ct, r, "slow")
+                return False
+            else:
+                if self.adjacent(here, o):
+                    if ct.can_build_harvester(p):
+                        ct.build_harvester(p)
+                        m.harv.add(o)
+                        job["h"] = True
+                        self.mark(ct, "ECON.harv", m.xy(o), "L=%d" % job["L"])
+                        return (o, J_ORE)
+                    return (o, J_ORE)            # wait for titanium beside the ore
+                stands = self.stand_tiles(o)
+                if self.go(ct, stands):
+                    return (o, J_ORE)
+                job["fail"] = job.get("fail", 0) + 1
+                if job["fail"] > 4:
+                    self.drop(ct, r, "unreachable")
+                return (o, J_ORE)
+        # ---- chain
+        if job.get("path") is None:
+            self.plan_chain(job)
+        path = job["path"]
+        while path:
+            t, d = path[0]
+            if m.bk[t] == K_CONV and m.bt[t] == T_OWN and m.bdir[t] == d + 1:
+                path.pop(0)
+                continue
+            break
+        if not path:
+            self.mark(ct, "ECON.linked", m.xy(o))
+            self.job = None
+            return (o, J_ORE)
+        t, d = path[0]
+        if m.bk[t] != K_NONE and not (m.bk[t] == K_MINE and m.bt[t] == T_OWN) and \
+                not (m.bk[t] == K_CONV and m.bt[t] == T_OWN):
+            job["path"] = None
+            job["replan"] = job.get("replan", 0) + 1
+            if job["replan"] > 5:
+                self.drop(ct, r, "blocked")
+            return (o, J_ORE)
+        if m.spike_danger(t):
+            job["path"] = None
+            return (o, J_ORE)
+        q = m.pos(t)
+        if self.adjacent(here, t):
+            if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
+                ct.destroy(q)
+            if ct.can_build_conveyor(q, CARD[d]):
+                ct.build_conveyor(q, CARD[d])
+                m.net[t] = d
+                path.pop(0)
+                if not path:
+                    self.mark(ct, "ECON.linked", m.xy(o))
+                    self.job = None
+                return (o, J_ORE)
+            return (o, J_ORE)
+        # stand on the next tile of the chain when we can (we walk home while building)
+        dx, dy = CD[d]
+        nxt = t + dy * m.W + dx
+        stands = self.stand_tiles(t)
+        if nxt in stands:
+            pref = {nxt}
+            if self.go(ct, pref):
+                return (o, J_ORE)
+        if self.go(ct, stands):
+            return (o, J_ORE)
+        job["fail"] = job.get("fail", 0) + 1
+        if job["fail"] > 8:
+            job["path"] = None
+            job["fail"] = 0
+        return (o, J_ORE)
+
+    def drop(self, ct, r, why):
+        j = self.job
+        if j is not None and j["k"] == "ore":
+            self.ban[("ore", j["o"])] = r + 80
+            self.mark(ct, "ECON.drop", self.mem.xy(j["o"]), why)
+        self.job = None
+
+    def plan_chain(self, job):
+        m = self.mem
+        field = nav.chain_field(m, 40, self.danger)
+        L, start = nav.ore_cost(m, field, job["o"])
+        if start is None or L >= nav.INF:
+            job["path"] = []
+            return
+        job["path"] = nav.chain_path(m, field, start)
+
+    def pick_ore(self, ct, r):
+        m = self.mem
+        if m.core is None:
+            return None
+        here = self.me(ct)
+        claimed = set()
+        for (x, y, j) in self.board.claims(r, 3, self.slot):
+            if j == J_ORE and m.inb(x, y):
+                claimed.add(m.idx(x, y))
+        cands = []
+        ec = m.enemy_core_guess()
+        for o in m.ore:
+            if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
+                continue
+            if m.spike_danger(o):
+                continue
+            if ec is not None and m.ecore is not None:
+                if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
+                    continue
+            cands.append(o)
+        if not cands:
+            return None
+        field = nav.chain_field(m, 40, self.danger)
+        best, bsc, bL = None, None, 0
+        for o in cands:
+            L, start = nav.ore_cost(m, field, o)
+            if L >= nav.INF:
+                continue
+            sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (10 if m.env[o] == E_VOLT else 0)
+            if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
+                sc += 8
+            if bsc is None or sc < bsc:
+                best, bsc, bL = o, sc, L
+        if best is None:
+            return None
+        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
+        return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    # ================================================================ 8 holes
+    def s_deny(self, ct, r):
+        """Mines on the tiles from which an enemy sentinel would reach our core, before more economy: the sentinel
+        squads of v15 / RUSHT killed our core by r75-r160 from such tiles (dev games, docs/build-v16-2026-12-02.md 5)."""
+        if r < 20 or (self.job is not None and self.job["k"] == "ore"):
+            return False
+        m = self.mem
+        if m.core is None:
+            return False
+        if sum(1 for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_MINE) >= 2:
+            if not (self.job is not None and self.job["k"] == "hole"):
+                return False
+        return self.holes(ct, r, True)
+
+    def s_holes(self, ct, r):
+        if self.phase == OPEN or r < 60:
+            return False
+        return self.holes(ct, r, False)
+
+    def holes(self, ct, r, lines_only):
+        m = self.mem
+        if m.core is None:
+            return False
+        cost = ct.get_mine_cost()
+        if ct.get_global_resources() < cost + (25 if lines_only else 100):
+            return False
+        here = self.me(ct)
+        job = self.job
+        if job is not None and job["k"] == "hole":
+            t = job["t"]
+            if not self.hole_ok(t) or r - job["t0"] > 25:
+                self.job = None
+            else:
+                return self.do_hole(ct, r, t)
+        best, bd = None, 99
+        seen = set()
+        cands = []
+        ec = m.enemy_core_guess()
+        for t in self.core_lines():
+            if m.core_cheb(t, m.core) < 2:
+                continue
+            w = m.core_cheb(t, m.core)
+            if ec is not None:
+                w += 0.3 * (m.core_d2(t, ec) ** 0.5)
+            cands.append((t, w))
+        if not lines_only:
+            conn = m.connected()
+            anchors = [h for h in m.harv if h not in m.broken and any(v in conn for v, d in m.nb4(h))]
+            for a in anchors:
+                for t in m.nb8(a):
+                    cands.append((t, 6))
+        for t, w in cands:
+            if t in seen:
+                continue
+            seen.add(t)
+            if not self.hole_ok(t):
+                continue
+            if self.ban.get(("hole", t), -1) > r:
+                continue
+            dd = m.man(here, t) + w
+            if dd < bd:
+                best, bd = t, dd
+        if best is None or bd > 22:
+            return False
+        claimed = [(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_MINE]
+        if m.xy(best) in claimed:
+            return False
+        self.job = {"k": "hole", "t": best, "t0": r}
+        return self.do_hole(ct, r, best)
+
+    def core_lines(self):
+        """Tiles from which an enemy sentinel (5 straight, 4 diagonal: R-TUR-02) or gunner reaches our core. Our mine
+        there stops any enemy build on the tile (R-MIN-07) and kills a builder that steps on it (R-MIN-06)."""
+        if getattr(self, "_lines", None) is not None:
+            return self._lines
+        m = self.mem
+        foot = set(m.core_tiles(m.core))
+        out = set()
+        for c in foot:
+            cx, cy = m.xy(c)
+            for dx, dy in D8:
+                reach = 4 if dx and dy else 5
+                for n in range(1, reach + 1):
+                    x, y = cx + dx * n, cy + dy * n
+                    if not m.inb(x, y):
+                        break
+                    t = m.idx(x, y)
+                    if t not in foot:
+                        out.add(t)
+        self._lines = out
+        return out
+
+    def hole_ok(self, t):
+        m = self.mem
+        if m.env[t] != E_EMPTY or m.bk[t] != K_NONE:
+            return False
+        if t in m.net or t in m.broken or t in self.danger:
+            return False
+        if t in m.ebot or t in m.obot:
+            return False
+        return True
+
+    def do_hole(self, ct, r, t):
+        m = self.mem
+        here = self.me(ct)
+        p = m.pos(t)
+        if self.adjacent(here, t):
+            if ct.can_build_mine(p):
+                ct.build_mine(p)
+                self.mark(ct, "HOLE.mine", m.xy(t))
+                self.job = None
+                return (t, J_MINE)
+            self.ban[("hole", t)] = r + 40
+            self.job = None
+            return False
+        stands = self.stand_tiles(t)
+        if here == t:
+            stands = {v for v in stands}
+        if self.go(ct, stands):
+            return (t, J_MINE)
+        self.ban[("hole", t)] = r + 30
+        self.job = None
+        return False
+
+    # ================================================================ 9 explore / idle
+    def s_explore(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        tgt = self.expl
+        if tgt is not None and (m.env[tgt[0]] != E_UNK or r - tgt[1] > 25):
+            tgt = None
+        if tgt is None:
+            dist = nav.walk_dist_field(m, here, 2500, self.danger)
+            ang = (self.idx or 1) * GOLDEN
+            import math
+            ux, uy = math.cos(ang), math.sin(ang)
+            cx, cy = m.core if m.core is not None else m.xy(here)
+            best, bsc = None, None
+            W = m.W
+            for v, dv in dist.items():
+                if dv == 0:
+                    continue
+                vx, vy = v % W, v // W
+                unk = 0
+                for dx, dy in CD:
+                    nx, ny = vx + dx * 2, vy + dy * 2
+                    if 0 <= nx < W and 0 <= ny < m.H and m.env[ny * W + nx] == E_UNK:
+                        unk += 1
+                if not unk:
+                    continue
+                rx, ry = vx - cx, vy - cy
+                n = (rx * rx + ry * ry) ** 0.5 or 1.0
+                sc = dv - 4.0 * (rx * ux + ry * uy) / n - unk
+                if bsc is None or sc < bsc:
+                    best, bsc = v, sc
+            if best is None:
+                return False
+            tgt = (best, r)
+            self.expl = tgt
+        if self.go(ct, {tgt[0]}):
+            return (tgt[0], J_ORE)
+        self.expl = None
+        return False
+
+    def s_idle(self, ct, r):
+        """Nothing to do: wait near the core on a conveyor-free spot (a body there protects nothing; keep moving out of
+        the spawn ring so spawns are not blocked)."""
+        m = self.mem
+        here = self.me(ct)
+        if m.core is None:
+            return
+        if self.home:
+            goals = set()
+            for kind, t, d in self.threats(r):
+                if kind in (TH_BOT, TH_TURRET, TH_SPIKE, TH_WALL) and m.core_cheb(t, m.core) <= 8:
+                    goals.update(self.stand_tiles(t))
+            if goals and self.go(ct, goals):
+                return
+        if m.core_cheb(here, m.core) <= 1:
+            goals = set()
+            for i in m.vis:
+                if m.walkable(i) and 2 <= m.core_cheb(i, m.core) <= 3 and i not in self.danger:
+                    goals.add(i)
+            self.go(ct, goals)
