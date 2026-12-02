@@ -11,7 +11,7 @@ the symmetry vote and everything that counts unknown tiles work as before.
   board(ct)              (map name, board string) of this unit's map, or None (unknown map, size mismatch)
   preload(mem, ct)       writes the walls / voids into mem.env and marks them in mem.kt (1 = preset, not yet seen);
                          MapMem.sense clears the mark when the tile is first seen and, on a tile that is not what the
-                         board says, takes every unseen preset back out (mem.kt_bad, `DL nav.known_terrain bad`)
+                         board says, takes every unseen preset back out (mem.kt_bad counts it; no mark)
   wall_xy(kb, W, x, y)   True when the board kb (the string) has a wall or void on (x, y) (throwraid: no MapMem)
 
 Nothing here runs with the switch off."""
