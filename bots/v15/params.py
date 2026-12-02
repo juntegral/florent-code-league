@@ -77,7 +77,7 @@ CFG_LAYOUT = (
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
     ("race", ("pit_explore", "sched", "sched_fallback", "sched_cap", "sched_hold", "adopt", "keep", "die_now",
-              "reroute", "tree", "alt")),
+              "reroute", "tree", "alt", "own_rt")),
     ("medic", ("on", "n", "ti", "from", "hold", "wait")),
     ("rewatch", ("on", "quiet", "drop", "unmapped")),
     ("choke", ("mines", "n")),
@@ -1802,6 +1802,13 @@ _p("race.tree", False, SWITCH)
 #   stored Ti); the v113 order is the same order with Ti-neutral reassignments that end with more stored Ti
 #   (docs/build-v113-sealed-intake-2026-12-01.md). 출처: v113 local search. 상태: switch.
 _p("race.alt", False, SWITCH)
+# race.own_rt — own economy planner (False = off, the base): 1 = on a map mapid does not know (no map table: the
+#   map's name is None), 2 = on every map (the mapcfg-free test path). The core and its builders read the board as they
+#   see it, pick ores and conveyor routes by BFS and lay them (bots/v15/econ_rt.py); contact hands every unit to normal
+#   play (race.sched's DROP). Marks "own-rt core ...", "own-rt pick ...", "own-rt drop ...".
+#   왜: the sprint may be played on unseen maps; the copied race orders cover only known boards (user, 2026-12-02:
+#   "우리만의 로직으로도 같은 무브가 가능하게"). 출처: 자체 (tools/econ_plan, docs/build-own-econ-plan-2026-12-02.md). 상태: switch.
+_p("race.own_rt", False, SWITCH)
 
 # =====================================================================================================================
 # regrow (v46, "econ.regrow"; experiments/2026-11-29-top7-study/README.md 5 A, docs/build-v46-2026-11-29.md): one more

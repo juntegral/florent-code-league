@@ -7,6 +7,7 @@ from fcode import EntityType, Team
 import apron
 import builder
 import core_unit
+import econ_rt
 import enddump
 import fguard
 import mines
@@ -117,6 +118,10 @@ def make_player(cfg):
                 # v143 front.guard (fguard.py): the guard the core spawned at round R on s, before any race unit
                 fg = fguard.make_unit(ct, cfg, _fallback) if (thr is None and pk is None) else None
                 race = race_sched.make_unit(ct, cfg, _fallback) if (thr is None and pk is None and fg is None) else None
+                own = cfg["race"]["own_rt"]
+                if race is None and own and (own == 2 or self.map_name is None) and thr is None and pk is None \
+                        and fg is None:
+                    race = econ_rt.make_unit(ct, cfg, _fallback)    # race.own_rt: our own planner (econ_rt.py)
                 if fg is not None:
                     self.unit = fg
                     self.kind = "throw"   # its own turn only (no dump, no trap wrapper)
