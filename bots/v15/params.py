@@ -315,6 +315,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("throw.raid", "walk"): (230, 200, 77),
     ("throw.raid", "broke"): (230, 240, 77),   # v122 commit: the siege raider holds (stock short of a barrier)
     ("throw.raid", "heal"): (230, 250, 160),   # v132 heal: the raider tends / heals / gives up its spike
+    ("throw.raid", "side"): (250, 130, 30),    # v141 side: the raider's spike beside an enemy counter-spike and its healer
     ("throw.siege", "spike"): (236, 40, 120),
     ("throw.siege", "barrier"): (236, 80, 120),
     ("throw.siege", "wait"): (236, 120, 120),
