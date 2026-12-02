@@ -17,6 +17,7 @@ ARMS = {
     "nomTB": 'MAPCFG["tjorn@17,13"] = {k: v for k, v in MAPCFG["tjorn@17,13"].items() if k != "race.alt"}\n',
     "icTB": 'MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"land.intercept": (45, 150, 3, 6, (17, 13), None, 0, 8)})\n',
     "snTB": 'MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"lau.snatch": (6, 20, 2)})\n',
+    "eA": 'MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140e"})\n',
     "m2A": 'MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140"})\n',
     # sognefjord B (core (32,11)): the held v133 GS4 lines, and the off v122 seat-B mine
     "v133B": ('_TR133 = MAPCFG["sognefjord"]["throw.raid"]\n'

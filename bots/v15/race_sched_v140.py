@@ -28,3 +28,20 @@ def _seat_a(s):
 
 
 SCHEDS_V140 = {"sognefjord": {(2, 11): _seat_a(SCHEDS_V82["sognefjord"][(2, 11)])}}
+
+
+def _seat_a_runner(s):
+    """v140e: the v140 order plus one extra builder spawned at r0 on (4,12) (spawn index 0; the two order builders become
+    1 and 2) that lays the mines (8,13) r5 from (7,13) and (9,12) r8 from (9,13) - the two r8 landings of TF's r7
+    launcher that still beat the two-mine order with a mine-sensing puppet (doc 4.2) - stands on (9,13) at r8 and
+    self-destructs at r9 (its +20 % cost scale goes with it)."""
+    s = dict(s, ops=dict(s["ops"]), alt="v140e", src="v140e runner (8,13) r5 (9,12) r8 + " + s["src"])
+    s["spawns"] = [(0, 4, 12)] + list(s["spawns"])
+    run = [("m", 1, 5, 12), ("m", 2, 6, 12), ("m", 3, 6, 13), ("m", 4, 7, 13), ("b", 5, "mine", 8, 13, None),
+           ("m", 6, 8, 13), ("m", 7, 9, 13), ("b", 8, "mine", 9, 12, None)]
+    s["ops"] = {0: run, 1: s["ops"][0], 2: s["ops"][1]}
+    s["deaths"] = [9] + list(s["deaths"])
+    return s
+
+
+SCHEDS_V140E = {"sognefjord": {(2, 11): _seat_a_runner(SCHEDS_V140["sognefjord"][(2, 11)])}}
