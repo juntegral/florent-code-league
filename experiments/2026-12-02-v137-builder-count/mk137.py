@@ -14,6 +14,7 @@ LINES = {
     "S3": 'MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"bots.siege": 3})\n',
     "S3A": 'MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"bots.siege": 3})\n',
     "S3B": 'MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"bots.siege": 3})\n',
+    "SALL": 'for _m in list(MAPCFG):\n    MAPCFG[_m] = dict(MAPCFG[_m], **{"bots.siege": 3})\n',
 }
 
 

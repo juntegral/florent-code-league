@@ -21,6 +21,11 @@ import decode as D  # noqa: E402
 
 _R = run129._R
 KEEP = "--keep" in sys.argv
+# every puppet folder of the repository, after run129's own list (its folders first)
+for _d in sorted(os.listdir(os.path.join(ROOT, "experiments"))):
+    _p = os.path.join("experiments", _d, "puppets")
+    if os.path.isdir(os.path.join(ROOT, _p)) and _p not in _R.PUPS:
+        _R.PUPS.append(_p)
 
 
 def play(job):
@@ -59,9 +64,16 @@ def play(job):
                     pe += e[5].count("pup err")
                     continue
                 d["tb"] += e[5].count("Traceback") + e[5].count("V3ERR")
-                for ln in e[5].splitlines():
-                    if ln.startswith("DL bots.siege "):
-                        marks.append(" ".join(ln.split()[3:4] + ln.split()[7:]))
+        ov = D.overlays(rep)        # full stdout (decode() keeps 160 characters of a turn's stdout)
+        for c in dd["header"]["cores"]:
+            ov["team"].setdefault(c["id"], c["team"])
+        for r, uid, so in ov["stdout"]:
+            if ov["team"].get(uid) != seat:
+                continue
+            for ln in so.splitlines():
+                if ln.startswith("siege-spawn "):
+                    marks.append(ln[len("siege-spawn "):])
+        d["dots"] = sum(1 for q in ov["dots"] if ov["team"].get(q[1]) == seat and tuple(q[4:7]) == (226, 120, 77))
         rows = dd["rounds"]
         d["max_b"] = max(rw[seat]["kinds"].get("builder_bot", 0) for rw in rows)
         d["lose_r"] = sum(1 for r in range(3, len(rows)) if rows[r][seat]["core_hp"] < rows[r - 3][seat]["core_hp"])

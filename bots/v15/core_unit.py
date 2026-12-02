@@ -1113,6 +1113,9 @@ class CoreUnit:
             h.pop(0)
         if self.eco or self.sg_n >= self.cfg["bots"]["siege"] or len(h) < 4:
             return
+        rc = self.cfg["race"]
+        if rc["sched"] and not (rc["adopt"] or rc["keep"]):
+            return      # a builder born without S_NEWID would take a race index there (race_sched.make_unit)
         if hp >= ct.get_max_hp() or hp >= h[0]:
             return
         cost = ct.get_builder_bot_cost()
@@ -1149,8 +1152,12 @@ class CoreUnit:
             ct.spawn_builder(p)
             self.sg_n += 1
             self.stats["siege_spawn"] = self.stats.get("siege_spawn", 0) + 1
-            dl(self.cfg, ct, "bots.siege", "spawn", "n=%d ti=%d cost=%d hp=%d drop3=%d healers=%d need=%d" % (
-                self.sg_n, ti, cost, hp, h[0] - hp, healers, need), (x, y))
+            txt = "n=%d ti=%d cost=%d hp=%d drop3=%d healers=%d need=%d" % (self.sg_n, ti, cost, hp, h[0] - hp,
+                                                                            healers, need)
+            dl(self.cfg, ct, "bots.siege", "spawn", txt, (x, y))
+            if self.cfg["debug"]["mark"]:
+                # the core's DL lines stop at DL_CAP_UNIT per unit; this mark is the switch's own and is never capped
+                print("siege-spawn r%d at=%d,%d %s" % (r, x, y, txt))
             return
 
     # ---- pulse (destroy and rebuild a harvester every round) and culling
