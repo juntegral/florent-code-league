@@ -4,10 +4,8 @@
 
 | 우리 판(진) | 상대 | 지도 | 전에 이긴 판 |
 |---|---|---|---|
-| v61 | Merch Trader | tjorn | v60 |
-| v61 | Merch Trader | oresund | v60 |
-| v59 | Merch Trader | andoya | v58 |
-| v59 | Fable Maximus | fano | v58 |
+| v107 | TF | samso | v106 |
+| v107 | Cookie SE | hallands | v106 |
 | v53 | O(1) | senja | v50 |
 | v39 | Juusto | dovre | v36 |
 | v39 | 404NameNotFound | senja | v35 |
