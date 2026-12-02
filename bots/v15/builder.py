@@ -30,6 +30,7 @@ import ring
 import deny
 import rmine
 import landmine
+import kterr
 from dec_strike import Squad
 from eco_mode import Loads, pulse_candidates
 from mapmem import (DIRS, DX, DY, K_BARR, K_CONV, K_CORE, K_HARV, K_MINE, K_SPLIT, K_TUR, MapMem)
@@ -118,6 +119,16 @@ class Builder:
         self._cs = set()
         self.logon = cfg["debug"]["log"]
         self.events = []
+        # nav.known_terrain (v139, kterr.py): the map's static walls / pit preset in this builder's map memory
+        if cfg["nav"].get("known_terrain"):
+            got = kterr.preload(self.mem, ct)
+            if got is not None:
+                dl(cfg, ct, "nav.known_terrain", "load", "map=%s walls=%d" % got, unit=self)
+        # nav.bump_wait (v139): the tile of the last bump answered by waiting and how many rounds were waited on it
+        self.bw_t = -1
+        self.bw_n = 0
+        self.bw_id = None
+        self.bw_re = -1
         self.stats = {}
         # v10 home-cut answer (dec_line.py): needs home.sense (the core's alerts)
         self.lp = dec_line.bind(cfg)
@@ -652,6 +663,9 @@ class Builder:
             return "here"
         path = self.path
         wl = self.logon and key and key[0] == "rally"      # diagnosis 1 (docs/selection-argument-2.md 5.5): log only
+        if self.bw_re >= 0 and r >= self.bw_re:
+            self.bw_re = -1         # nav.bump_wait: the enemy-bump tile is free again in the walk: walk again now
+            path = None
         if self.path_key != key or not path or self.path_age >= 8 or mem.dir_between(i, path[0]) < 0:
             if wl:
                 why = "key" if self.path_key != key else "none" if not path else "age" if self.path_age >= 8 else "off"
@@ -716,6 +730,7 @@ class Builder:
             path.pop(0)
             self.path_age += 1
             self.did = True
+            self.bw_n = 0
             return "moved"
         if ct.get_move_cooldown() > 0 or not ct.can_act():
             return "wait"
@@ -734,13 +749,68 @@ class Builder:
             # the other one goes round
             return "wait"
         self.yield_n = 0        # (not for ever: the other one may be idle and never move)
+        bwo = bot is not None and self.cfg["nav"].get("bump_wait")
+        if bwo and self.bump_wait(ct, i, nxt, goals, path, bot, r):
+            return "wait"
         if wl:
             self.ev("walk bump (%d,%d) bot=%s" % (nxt % W, nxt // W, "mine" if bot is not None and
                                                    ct.get_team(bot) == ct.get_team() else "enemy" if bot is not None
                                                    else "none"))
-        self.tmpb[nxt] = r + 3
+        if bwo and ct.get_team(bot) != ct.get_team():
+            # nav.bump_wait: an enemy builder moves on - its tile is left out of the next walk only, and the walk after
+            # that is made again (bw_re) instead of keeping the way round for 8 steps
+            self.tmpb[nxt] = r + 2
+            self.bw_re = r + 2
+        else:
+            self.tmpb[nxt] = r + 3
         self.path = None
         return "blocked"
+
+    def bump_wait(self, ct, i, nxt, goals, path, bot, r):
+        """nav.bump_wait (v139, docs/build-v139-nav-fixes-2026-12-02.md): a builder bot (mine or the enemy's) stands on the
+        next tile of my path. The base blocks that tile for 3 rounds and walks again (go_inner's bump below), and the way
+        round is then kept for 8 steps (dovre B d85551c5 g6: 7 steps, the corridor mine r48; the raider's 8-step way
+        east round (13,5)). Here the way round without that tile is measured first: when it is longer than my path by
+        more than the rounds I may still wait (budget = the switch's value W, counted per tile, reset by a step), wait
+        this round (True). A blocker that is still the same bot after one wait is not moving on (it stands, builds, or
+        wants my tile: head-on in a corridor): no second wait for it. Otherwise, or past cpu.soft_us, the base's bump
+        (False; go_inner then blocks an enemy's tile for one walk only and walks again after it, bw_re).
+        Marks `DL nav.bump_wait wait|detour` (the blocker's team, the waits, the extra steps of the way round)."""
+        cfg = self.cfg
+        bw = int(cfg["nav"]["bump_wait"])
+        n = self.bw_n if self.bw_t == nxt else 0
+        if n >= bw or (n and bot == self.bw_id) or ct.get_cpu_time_elapsed() > cfg["cpu"]["soft_us"]:
+            return False
+        mem = self.mem
+        tmp = set(k for k, v in self.tmpb.items() if v > r)
+        tmp.add(nxt)
+        hard = cfg["cpu"]["hard_us"]
+        if hard:
+            mem.walk_clock = ct.get_cpu_time_elapsed
+            mem.walk_limit = hard
+            mem.walk_cut = False
+        la = mem.lau_last
+        alt = walk_bfs(mem, i, goals, tmp, self.branch_now)
+        cut = mem.walk_cut
+        mem.walk_clock = None
+        mem.walk_cut = False
+        mem.lau_last = la
+        if cut:
+            return False
+        W = self.W
+        team = "mine" if ct.get_team(bot) == ct.get_team() else "enemy"
+        extra = None if alt is None else len(alt) - len(path)
+        if alt is not None and extra <= bw - n:
+            dl(cfg, ct, "nav.bump_wait", "detour", "%s extra=%d" % (team, extra), (nxt % W, nxt // W), self)
+            return False
+        self.bw_t = nxt
+        self.bw_n = n + 1
+        self.bw_id = bot
+        dl(cfg, ct, "nav.bump_wait", "wait", "%s n=%d extra=%s" % (team, n + 1, "none" if extra is None else extra),
+           (nxt % W, nxt // W), self)
+        if self.logon:
+            self.ev("walk bump-wait (%d,%d) bot=%s n=%d extra=%s" % (nxt % W, nxt // W, team, n + 1, extra))
+        return True
 
     def walk_log(self, why, path):
         """Diagnosis 1 (docs/selection-argument-2.md 5.5, debug.log only): a recomputed walk to the rally ring. unk = tiles

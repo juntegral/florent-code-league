@@ -70,7 +70,7 @@ CFG_LAYOUT = (
     ("siege", ("keep",)),
     ("claim", ("first", "contest", "ghost", "rekill", "assign", "chain_only", "backoff", "far_gate", "cut_idle")),
     ("posture", ("split", "near_d")),
-    ("nav", ("launcher",)),
+    ("nav", ("launcher", "known_terrain", "bump_wait")),
     ("lau", ("snatch",)),
     ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
@@ -335,6 +335,9 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
     ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
     ("side.spike", "end"): (243, 160, 200),     # v130: the target ended (why=gone / wait / clock / mine_lost / no_tile / ...)
+    ("nav.known_terrain", "load"): (248, 40, 120),   # v139: a builder's map memory got the map's static walls / pit
+    ("nav.bump_wait", "wait"): (248, 120, 120),      # v139: a builder bot on my next tile, the way round is long: waited
+    ("nav.bump_wait", "detour"): (248, 200, 120),    # v139: the way round is short: the base's bump (block + walk again)
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -1396,6 +1399,25 @@ _p("raid.eco_keep", 0, SWITCH)
 #   launcher; a Launcher picks up only from Chebyshev 1 (R-LAU-05, P45) and does not run in its build round (R-LAU-06, P46).
 #   출처: docs/selection-argument-12.md 3.3, 12.4, 12.5, 12.10 C3, 13.2. 상태: switch (off).
 _p("nav.launcher", False, SWITCH)
+# nav.known_terrain — v139: a builder's map memory starts with the static walls and pit of the rotation map (kterr.py:
+#   mapid's map name -> enddump_data.BOARD), so every search that read an unseen tile as open ground (nav walks,
+#   spikes.spot_ok, Builder.standable, foetrack._dist, chain plans, defend's walk distances) and the throw.raid raider's
+#   passable (no map memory: the board itself) no longer plan through or onto a wall it has not seen. Empty and ore tiles
+#   stay unknown (ore discovery and the symmetry vote as before); a seen tile that differs from the board takes the
+#   preset back out. Off the 15 maps (no name) nothing changes. Mark `DL nav.known_terrain load map=<name> walls=<n>`.
+#   왜: dovre B d85551c5 g6 (docs/review-dovre-b-d85551c5-2026-12-02.md 2): the raid.off raider picked the wall (14,8) as
+#   its target and walked into the dead end (11,1); the maps are fixed and fully known (maps/*.map26).
+#   출처: docs/build-v139-nav-fixes-2026-12-02.md. 상태: switch (off).
+_p("nav.known_terrain", False, SWITCH)
+# nav.bump_wait — v139: False or W (rounds). When a builder bot (either team) stands on the next tile of my walk, the base
+#   blocks that tile for 3 rounds and walks again (Builder.go_inner's bump); with W the way round without that tile is
+#   measured first and, when it is longer than the path by more than the rounds still allowed on that tile (W minus the
+#   rounds already waited there), the builder waits this round instead (Builder.bump_wait). After W waits, or with a short
+#   way round, the base's bump. Marks `DL nav.bump_wait wait|detour`.
+#   왜: dovre B d85551c5 g6: the choke builder bumped an enemy builder crossing (21,21) at r39 and took a 7-step way round
+#   (the corridor mine r48, the raider had crossed at r38-40); the raid.off raider bumped one at (13,5) r56 and went round
+#   to the east for 8 steps. 출처: docs/build-v139-nav-fixes-2026-12-02.md. 상태: switch (False).
+_p("nav.bump_wait", False, SWITCH)
 # raid.ferry — v52 (spec D of experiments/2026-11-29-top7-study/README.md 5, 2.4 of experiments/2026-11-29-alex-imitate/
 #   README.md): False or R. With raid.off, a raider named at r <= R builds, within 8 rounds of its name and once per raid,
 #   a launcher on the neighbour facing the enemy core (an even tile: lau.py's parity rule) when it stands more than 8 from
