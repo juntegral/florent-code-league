@@ -116,6 +116,10 @@ KT(씨앗 1–2 전 지도, 16칸 씨앗 3–6, lofoten A·senja A 씨앗 7–12
 
 모든 팔 예외 0(`tb`), 시간 초과 0(`tle`). 가장 긴 턴: v75 5.8 ms, KT 8.8 ms(andoya B 거울 s1, 다시 돌리니 1.7 ms), KB 6.8 ms, KR 8.1 ms. `upload_lint` 0(KR·KB 폴더).
 
+### 4.6 origin 합친 뒤 (`res_post.jsonl`)
+
+origin `bb03247`(v135 등 76커밋)을 합친 코드로 다시 빌드(`mkup.py` v75 hash `2b754f4f8d6c3afc`, `upload_lint` 0, `params_lint` 위반 0): 꺼짐 = origin 머리(ORIG2) **5/5 같은 판**(heimaey A RUSHT W r537 4,560 · CUTT W r262 · 거울 W r259, dovre B RUSHT, lofoten B RUSHT). KT 효과는 그대로: clk85 dovre B spk1 72 → 35, arr1 180 → 58, 지뢰 r48 → r44; lofoten A·senja A 거울 L → W. 예외 0, 시간 초과 0.
+
 ## 5. 판정과 권고
 
 - 결정 규칙(메인 2026-12-02): 서버에서 상위 팀에 10% 이하로 이기는 칸은 원형 봇(RUSHT/CUTT/SPIKER/SENTRY/거울) 새 패가 막지 않되 충실 인형이 이득을 보고 진짜 팀 인형이 새로 지지 않아야 하고, 이기는 칸은 새 패 0, heimaey A는 같은 판. 서버 칸 기록(v75+, `server_cells_v75.txt`; v75+ 판이 없는 지도는 v40+).
