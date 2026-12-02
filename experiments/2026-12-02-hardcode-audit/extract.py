@@ -23,7 +23,8 @@ for g in idx:
     ents = []
     byid = {}
     for e in d["lifetimes"]:
-        row = {"id": e["id"], "t": e["team"], "k": e["kind"], "b": e["born"], "d": e["died"], "x": e["x"], "y": e["y"]}
+        row = {"id": e["id"], "t": e["team"], "k": e["kind"], "b": e["born"], "d": e["died"], "x": e["x"], "y": e["y"],
+               "hm": e["hp_min"], "hx": e["max_hp"]}
         if e["kind"] == "builder_bot":
             row["p"] = [p for p in e.get("path", []) if p[0] <= 400]
         if e["kind"] == "conveyor" and e["born"] > 200:
