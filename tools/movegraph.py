@@ -341,7 +341,8 @@ def chokes(g, d0, d1, ring0, ring1):
         fn = getattr(CH, "chokes_for", None)
         if fn is not None:
             got = fn(g.name)
-            return [y * g.W + x for x, y in got][:2 * CHOKES], "tools/chokes.py"
+            if got:     # v129: an empty list (no choke tile on that map) falls back to the min cut below
+                return [y * g.W + x for x, y in got][:2 * CHOKES], "tools/chokes.py"
     except ImportError:
         pass
     if g.pit is not None:

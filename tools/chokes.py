@@ -412,6 +412,30 @@ def report(B, top=12):
     return "\n".join(lines), res
 
 
+def chokes_for(name, n=8):
+    """The choke tiles of a map for tools/movegraph.py (v131 asks for chokes_for(name) -> [(x, y), ...]): per seat, in
+    this order, the F tiles (enemy sentinel on that seat's core, deg4 <= 2), the late sentinel spots (fortresses()), the
+    S tiles, the min vertex cut ring -> front when it has <= 4 tiles; the two seats interleaved (A, B, A, B, ...), no
+    repeats, at most n. [] when the map has none (movegraph then uses its own min cut)."""
+    B = Board(name)
+    per = []
+    for seat in (0, 1):
+        S = analyse_seat(B, seat)
+        lst = [r["t"] for k, r in candidates(S, 50) if k == "F"]
+        lst += [r["t"] for r in fortresses(S)]
+        lst += [r["t"] for k, r in candidates(S, 50) if k == "S"]
+        fc = S["front_cut"]
+        if fc["flow"] is not None and fc["flow"] <= 4 and fc["cut"]:
+            lst += list(fc["cut"])
+        per.append(lst)
+    out = []
+    for i in range(max(len(per[0]), len(per[1]))):
+        for lst in per:
+            if i < len(lst) and tuple(lst[i]) not in out:
+                out.append(tuple(lst[i]))
+    return out[:n]
+
+
 def main(argv):
     top = 12
     out_json = None
