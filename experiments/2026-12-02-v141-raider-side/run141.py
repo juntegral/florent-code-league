@@ -255,8 +255,29 @@ def main():
         if j[1][1].startswith("pup:"):
             pup_dir(S, j[1][1][4:])
     print("games", len(jobs), flush=True)
-    with ThreadPoolExecutor(par) as ex, open(out, "a") as f:
-        for d in ex.map(play, jobs):
+    import time
+    from concurrent.futures import FIRST_COMPLETED, wait
+    dead = time.time() + float(sys.argv[sys.argv.index("--deadline") + 1]) if "--deadline" in sys.argv else None
+
+    def results():
+        """Finished games in completion order; no new game starts after the deadline (in-flight ones finish)."""
+        it = iter(jobs)
+        with ThreadPoolExecutor(par) as ex:
+            run = set()
+            for j in it:
+                run.add(ex.submit(play, j))
+                if len(run) >= par:
+                    break
+            while run:
+                fin, run = wait(run, return_when=FIRST_COMPLETED)
+                for x in fin:
+                    yield x.result()
+                    if dead is None or time.time() < dead:
+                        j = next(it, None)
+                        if j is not None:
+                            run.add(ex.submit(play, j))
+    with open(out, "a") as f:
+        for d in results():
             f.write(json.dumps(d) + "\n")
             f.flush()
             print(json.dumps({k: d.get(k) for k in ("us", "opp", "map", "seat", "seed", "us_w", "cond", "turns", "us_ti",
