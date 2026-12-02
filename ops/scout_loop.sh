@@ -80,9 +80,9 @@ PY
   echo "$out" | grep -q "sent " && echo $(( (k + 1) % NM )) > "$S/scout_mapk"
   echo "$(date -u +%FT%T) [$i/$n] $NAME :: $(echo "$out" | tr '\n' ' ' | cut -c1-220)" >> "$LOG"
   if echo "$out" | grep -q "sent "; then
-    echo $(( i + 1 )) > "$IDX"; sleep 2700   # user 2026-12-02: cut challenges hard (Clankers called it spam): one per 45 min
+    echo $(( i + 1 )) > "$IDX"; sleep 20     # user 2026-12-02 20:1x: use every ticket in one go (burst), then rest
   elif echo "$out" | grep -q "0 free slots"; then
-    sleep 240
+    sleep 2700                                # user 2026-12-02: one burst per ~45 min (spam complaint)
   else
     echo $(( i + 1 )) > "$IDX"; sleep 30      # refused (held-out pair, platform error): next target
   fi
