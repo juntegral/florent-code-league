@@ -24,9 +24,6 @@ from mem import Mem
 from defense import DefenseMixin
 from econ import EconMixin
 from raid import RaidMixin
-from defense import DENY_ON, POST_ON, LEVER  # noqa: F401
-from econ import VOLT_SEEK  # noqa: F401
-from raid import RAID_ON  # noqa: F401
 from fcode import Direction
 
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
@@ -165,8 +162,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         claim = (here, 0)
         done = False
         for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_repair, self.s_siege, self.s_raid,
-                     self.s_deny,
-                     self.s_econ, self.s_post, self.s_pulse, self.s_holes, self.s_explore):
+                     self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
                 if isinstance(res, tuple):
@@ -191,11 +187,10 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         b = self.board
         assets = None
         n = 0
-        band = self.band() if (LEVER and m.core is not None) else set()
         for i in m.ebot:
             if assets is None:
                 assets = self.asset_set()
-            if self.near_assets(i, assets, 2) or i in band:
+            if self.near_assets(i, assets, 2):
                 x, y = m.xy(i)
                 b.put_threat(ct, r, TH_BOT, x, y)
                 n += 1
@@ -264,10 +259,6 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             import math
             ux, uy = math.cos(ang), math.sin(ang)
             cx, cy = m.core if m.core is not None else m.xy(here)
-            if self.volt_seeker(ct) and m.core is not None:
-                vx, vy = m.W / 2.0 - cx, m.H / 2.0 - cy       # Voltium sits near the middle (docs: Resources)
-                nn = (vx * vx + vy * vy) ** 0.5 or 1.0
-                ux, uy = vx / nn, vy / nn
             best, bsc = None, None
             W = m.W
             for v, dv in dist.items():
@@ -301,8 +292,6 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         m = self.mem
         here = self.me(ct)
         if m.core is None:
-            return
-        if self.s_watch(ct, r):          # defence: back to the sector post (SECTORS)
             return
         if self.home:
             goals = set()

@@ -7,9 +7,6 @@ from fcode import EntityType, Position
 
 from const import D8
 
-# defence domain switch (docs/build-v16-2026-12-02.md 7): 0 = off
-AMMO_FLOOR = 0
-
 
 def turn(ct):
     t = ct.get_entity_type()
@@ -93,11 +90,6 @@ def _sentinel(ct):
         if v > bestv and ct.can_fire(q):
             best, bestv = q, v
     if best is not None:
-        # ammo floor: below AMMO_FLOOR only turrets shoot (an enemy sentinel / gunner); the siege's core shots and the
-        # rest wait, so a counter-sentinel at home still has ammo (loss log e41: 13 losses with ammo 0 when the first
-        # enemy sentinel reached our core line)
-        if AMMO_FLOOR and bestv < 12 and ct.get_global_ammo() < AMMO_FLOOR:
-            return
         ct.fire(best)
 
 

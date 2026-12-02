@@ -31,7 +31,7 @@ def grid(g, r, box, lower):
             t[(x, y)] = TER.get(rw[x] if x < len(rw) else "0", "?")
     ents = g.entities(r)
     bld = set()
-    units, hurt = [], []
+    units, hurt, facing = [], [], []
     for e in sorted(ents, key=lambda e: e["kind"] == "builder_bot"):
         x, y, k, tm = e["x"], e["y"], e["kind"], e["team"]
         tiles = [(x + a, y + b) for a in (0, 1) for b in (0, 1)] if k == "core" else [(x, y)]
@@ -58,11 +58,13 @@ def grid(g, r, box, lower):
                 bld.add((tx, ty))
         if e["hp"] < e["max_hp"]:
             hurt.append("%s(%d,%d) hp%d/%d" % (ch, x, y, e["hp"], e["max_hp"]))
-    return t, units, hurt
+        if k in ("sentinel", "gunner") and e.get("dir"):
+            facing.append("%s(%d,%d) faces %s" % (ch, x, y, str(e["dir"]).lower()))
+    return t, units, hurt, facing
 
 
 def show(g, r, box, lower):
-    t, units, hurt = grid(g, r, box, lower)
+    t, units, hurt, facing = grid(g, r, box, lower)
     x0, y0, x1, y1 = box
     row = g.d["rounds"][r]
     out = ["round %d" % r]
@@ -77,6 +79,7 @@ def show(g, r, box, lower):
         out.append("  %3d " % y + "".join(t[(x, y)] for x in range(x0, x1 + 1)))
     out.append("  units: " + (" ".join(units) or "-"))
     out.append("  hurt:  " + (" ".join(hurt) or "-"))
+    out.append("  facing: " + (" ".join(facing) or "-"))
     return "\n".join(out)
 
 

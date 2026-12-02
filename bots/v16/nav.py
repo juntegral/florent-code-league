@@ -1,14 +1,104 @@
-"""Searches on Mem: walking (cardinal steps) and the conveyor field (docs/build-v16-2026-12-02.md 2.2).
+"""Searches on Mem: walking (cardinal steps) and the conveyor field (docs/build-v16-2026-12-02.md 2.2, 10 "nav").
 
-walk(): breadth-first over tiles a builder can stand on; unknown tiles count as open; tiles next to a known enemy spike
-are left out while another walk exists (the spike's 8-tile reach, docs/florent-docs.md "Spike").
+Walking (docs/florent-docs.md 960-990): a builder moves one tile N/E/S/W per round; it can stand on empty, ore,
+conveyor / splitter (either team) and mine tiles; walls, void, harvesters, barriers, turrets, cores and other builders
+block. The walking distance is the 4-neighbour breadth-first distance over those tiles (Manhattan only without walls).
+
+walk() / walk_dist_field(): unseen tiles (terrain outside vision cannot be read, R-VIS-02) count as open; every call
+plans again from the current memory, so a wall found on the way changes the next step and a tile known blocked is never
+passed (checked on hand maps, experiments/2026-12-02-v16/nav_test.py). The mirror / pit fill below did not change
+results there (dev pairs, docs/build-v16-2026-12-02.md 10), so these two keep the plain rule.
+goal_field() / open_tile() (the launcher planner, hop.py) also read the terrain guess mem._nf, never written into
+mem.env (writing the pit into mem.env changed what builders explore: dev island games 4 lost):
+  1 the pit is known from round 0 (ct.get_pit()): its void tiles;
+  2 once the map's symmetry is known (one of mem.syms left, or the enemy core seen) an unseen tile takes the terrain of
+    its mirror tile when that one has been seen.
+Tiles next to a known enemy spike are left out while another walk exists (the spike's 8-tile reach, "Spike").
+
 chain_field(): multi-source breadth-first from every receiver (own conveyors, the own core) outward over tiles a conveyor
 can be built on; each tile gets the direction its conveyor would face (toward the receiver it came from)."""
 from collections import deque
 
-from const import CD, E_TI, E_VOLT, E_VOID, E_WALL, K_CONV, K_CORE, K_MINE, K_NONE, T_OWN
+from const import CD, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_CONV, K_CORE, K_MINE, K_NONE, T_OWN
 
 INF = 9999
+
+
+# ---------------------------------------------------------------- terrain memory with the pit and the mirror
+def prep(mem):
+    """The terrain guess mem._nf for unseen tiles: the pit's void tiles (once), the mirror fill (once per round)."""
+    if not hasattr(mem, "_nf"):
+        mem._nf = bytearray(mem.N)
+        mem._nf_sym = None
+        mem._nf_r = -1
+        _pit_fill(mem)
+    if mem._nf_r == mem.round:
+        return
+    mem._nf_r = mem.round
+    s = sym_of(mem)
+    if s is None:
+        return
+    env, nf = mem.env, mem._nf
+    tiles = range(mem.N) if mem._nf_sym != s else mem.vis
+    if mem._nf_sym != s:
+        for i in range(mem.N):
+            nf[i] = 0
+        _pit_fill(mem)
+        mem._nf_sym = s
+    image = mem.image
+    for i in tiles:
+        e = env[i]
+        if e:
+            j = image(i, s)
+            if not env[j]:
+                nf[j] = e
+
+
+def _pit_fill(mem):
+    pit = mem.pit
+    if pit is None:
+        return
+    try:
+        axis, at, w = pit
+        for k in range(at, at + w):
+            if axis == "x":
+                for y in range(mem.H):
+                    mem._nf[y * mem.W + k] = E_VOID
+            else:
+                for x in range(mem.W):
+                    mem._nf[k * mem.W + x] = E_VOID
+    except Exception:
+        pass
+
+
+def sym_of(mem):
+    """The map's symmetry when it is known: the only one left in mem.syms, or the one that maps our core onto the seen
+    enemy core (maps are point- or line-symmetric, user ruling 2026-12-02 18:xx)."""
+    if len(mem.syms) == 1:
+        return mem.syms[0]
+    if mem.ecore is not None and mem.core is not None:
+        hit = [s for s in mem.syms if mem.core_image(s) == mem.ecore]
+        if len(hit) == 1:
+            return hit[0]
+    return None
+
+
+def terrain(mem, i):
+    """Terrain code of tile i: seen, else the mirror's (E_UNK when neither)."""
+    e = mem.env[i]
+    if e:
+        return e
+    nf = getattr(mem, "_nf", None)
+    return nf[i] if nf is not None else E_UNK
+
+
+def open_tile(mem, v):
+    """A builder may stand on v as far as this unit knows (unseen and unmirrored tiles count as open)."""
+    e = mem.env[v] or mem._nf[v]
+    if e == E_WALL or e == E_VOID:
+        return False
+    k = mem.bk[v]
+    return k == K_NONE or k == K_CONV or k == 3 or (k == K_MINE and mem.bt[v] == T_OWN)
 
 
 def walk(mem, start, goals, avoid=None, limit=4000, danger=None):
@@ -23,7 +113,7 @@ def walk(mem, start, goals, avoid=None, limit=4000, danger=None):
 
 
 def _walk(mem, start, goals, avoid, limit, danger):
-    W, H, N = mem.W, mem.H, mem.N
+    W, H = mem.W, mem.H
     env, bk, bt = mem.env, mem.bk, mem.bt
     first = {start: -1}
     dist = {start: 0}
@@ -94,6 +184,48 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
             if danger is not None and v in danger:
                 continue
             dist[v] = dist[u] + 1
+            dq.append(v)
+    return dist
+
+
+def goal_field(mem, goals, start=None, limit=3000, danger=None):
+    """Walking rounds from every tile to the nearest goal (reverse breadth-first from the goals; dict). Builders standing
+    within Manhattan 2 of start block (they may still be there next round); goals are kept even in danger."""
+    prep(mem)
+    W, H = mem.W, mem.H
+    env, nf, bk, bt = mem.env, mem._nf, mem.bk, mem.bt
+    occ = ()
+    if start is not None:
+        sx0, sy0 = start % W, start // W
+        occ = {o for o in (mem.obot | set(mem.ebot)) if abs(o % W - sx0) + abs(o // W - sy0) <= 2}
+    dist = {}
+    dq = deque()
+    for g in goals:
+        dist[g] = 0
+        dq.append(g)
+    n = 0
+    while dq and n < limit:
+        u = dq.popleft()
+        n += 1
+        ux, uy = u % W, u // W
+        du = dist[u] + 1
+        for dx, dy in CD:
+            vx, vy = ux + dx, uy + dy
+            if vx < 0 or vy < 0 or vx >= W or vy >= H:
+                continue
+            v = vy * W + vx
+            if v in dist:
+                continue
+            e = env[v] or nf[v]
+            if e == E_WALL or e == E_VOID:
+                continue
+            k = bk[v]
+            if not (k == K_NONE or k == K_CONV or k == 3 or (k == K_MINE and bt[v] == T_OWN)):
+                if v != start:
+                    continue
+            if v in occ or (danger is not None and v in danger and v != start):
+                continue
+            dist[v] = du
             dq.append(v)
     return dist
 
