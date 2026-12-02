@@ -538,6 +538,26 @@ def _refuse_holdout(path):
             if w:
                 raise SystemExit("render: refused, " + w)
 
+def _crop(img, g, c, box):
+    """--crop: keep the header, the coordinate label strips and the map tiles x0..x1, y0..y1 of a frame()."""
+    if not box:
+        return img
+    x0, y0, x1, y1 = [int(v) for v in box.split(",")]
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(g.w - 1, x1), min(g.h - 1, y1)
+    mx, my = int(c * 1.1), int(c * 1.0)
+    hdr = int(c * 3.6) + 6
+    ox, oy = mx, hdr + my
+    mw, mh = (x1 - x0 + 1) * c, (y1 - y0 + 1) * c
+    hw = min(img.width, max(mx + mw, 21 * c))       # header text needs about 21 cells of width
+    out = Image.new("RGB", (max(hw, mx + mw), hdr + my + mh), BG)
+    out.paste(img.crop((0, 0, hw, hdr)), (0, 0))                                         # header
+    out.paste(img.crop((ox + x0 * c, hdr, ox + (x1 + 1) * c, oy)), (mx, hdr))            # top labels
+    out.paste(img.crop((0, oy + y0 * c, mx, oy + (y1 + 1) * c)), (0, oy))                # left labels
+    out.paste(img.crop((ox + x0 * c, oy + y0 * c, ox + (x1 + 1) * c, oy + (y1 + 1) * c)), (mx, oy))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("replay")
@@ -547,6 +567,8 @@ def main():
     ap.add_argument("--window", type=int, default=5)
     ap.add_argument("--cell", type=int)
     ap.add_argument("--cols", type=int)
+    ap.add_argument("--crop", help="x0,y0,x1,y1 (tiles, inclusive): draw only this box (header and coordinate labels kept)")
+    ap.add_argument("--nolegend", action="store_true", help="leave the legend out (smaller image)")
     a = ap.parse_args()
     _refuse_holdout(a.replay if hasattr(a, 'replay') else a.REPLAY)
     if a.round is None and not a.rounds:
@@ -559,14 +581,14 @@ def main():
         rounds = [int(s) for s in a.rounds.split(",") if s.strip()]
         for r in rounds:
             check_round(g, r)
-        frames = [frame(g, r, a.window, c) for r in rounds]
+        frames = [_crop(frame(g, r, a.window, c), g, c, a.crop) for r in rounds]
         fw = max(f.width for f in frames)
         fh = max(f.height for f in frames)
         gap = 10
         cols = a.cols or max(1, min(math.ceil(math.sqrt(len(frames))), 2600 // (fw + gap)))
         nrows = math.ceil(len(frames) / cols)
         gw = cols * (fw + gap) + gap
-        lg = legend(c, ncols=max(1, min(4, gw // (c * 13 + 12))))
+        lg = legend(c, ncols=max(1, min(4, gw // (c * 13 + 12)))) if not a.nolegend else Image.new("RGB", (1, 1), BG)
         out = Image.new("RGB", (max(gw, lg.width), nrows * (fh + gap) + gap + lg.height), (170, 170, 170))
         for i, f in enumerate(frames):
             rr, cc = divmod(i, cols)
@@ -574,8 +596,8 @@ def main():
         out.paste(lg, (0, nrows * (fh + gap) + gap))
     else:
         check_round(g, a.round)
-        f = frame(g, a.round, a.window, c)
-        lg = legend(c)
+        f = _crop(frame(g, a.round, a.window, c), g, c, a.crop)
+        lg = legend(c) if not a.nolegend else Image.new("RGB", (1, 1), BG)
         top = int(c * 3.6) + 6
         out = Image.new("RGB", (f.width + lg.width, max(f.height, top + lg.height)), BG)
         out.paste(f, (0, 0))
