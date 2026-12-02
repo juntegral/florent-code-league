@@ -157,7 +157,40 @@ def summarize(path, seat_us):
         ti = {ra: rows[ra][tm]["titanium"] if ra < T else None for ra in R_AT}
         tic = {ra: rows[ra][tm]["titanium_collected"] if ra < T else None for ra in R_AT}
         s500 = sum(1 for row in rows[50:] if row[tm]["titanium"] >= 500)
+        # short: rounds from r30 with fewer than 4 builders alive; afford: of those, stock >= builder cost + 10
+        # (bots.reserve_ti) where cost = floor(30 x scale), scale from the standing entities (florent-docs.md:1395:
+        # +1% conveyor/splitter/barrier/mine, +5% harvester, +10% launcher/spike, +20% builder/gunner/sentinel)
+        spawned = set(x["born"] for x in L)
+        short = afford = 0
+        for r in range(30, T):
+            kd = rows[r][tm]["kinds"]
+            n_al = kd.get("builder_bot", 0)
+            if n_al >= 4:
+                continue
+            short += 1
+            sc = 1.0 + 0.01 * sum(kd.get(k, 0) for k in ("conveyor", "splitter", "barrier", "mine")) + \
+                0.05 * kd.get("harvester", 0) + 0.1 * sum(kd.get(k, 0) for k in ("launcher", "spike")) + \
+                0.2 * sum(kd.get(k, 0) for k in ("builder_bot", "gunner", "sentinel"))
+            if rows[r][tm]["titanium"] >= int(30 * sc) + 10 and r not in spawned:
+                afford += 1
+        # siege: rounds whose core HP is below the HP 3 rounds before; rich: of those, stock >= 2 x builder cost + 40
+        # (core_unit.target_builders' alarm condition); capped: of the rich, 6+ builders alive (bots.n_max = 6)
+        siege = rich = capped = rich_alive = 0
+        for r in range(3, T):
+            if rows[r][tm]["core_hp"] >= rows[r - 3][tm]["core_hp"]:
+                continue
+            siege += 1
+            kd = rows[r][tm]["kinds"]
+            sc = 1.0 + 0.01 * sum(kd.get(k, 0) for k in ("conveyor", "splitter", "barrier", "mine")) + \
+                0.05 * kd.get("harvester", 0) + 0.1 * sum(kd.get(k, 0) for k in ("launcher", "spike")) + \
+                0.2 * sum(kd.get(k, 0) for k in ("builder_bot", "gunner", "sentinel"))
+            if rows[r][tm]["titanium"] >= 2 * int(30 * sc) + 40:
+                rich += 1
+                rich_alive += kd.get("builder_bot", 0)
+                capped += kd.get("builder_bot", 0) >= 6
         out["us" if tm == seat_us else "op"] = {
+            "siege": siege, "siege_rich": rich, "siege_capped": capped, "siege_rich_alive": rich_alive,
+            "short": short, "short_afford": afford,
             "alive": alive, "spawns": sorted(x["born"] for x in L), "deaths": sorted(deaths),
             "home150": round(home_sum / home_n, 2) if home_n else None, "ti": ti, "tic": tic,
             "tic_end": rows[-1][tm]["titanium_collected"], "act": act, "stock500": s500, "wins": wins,

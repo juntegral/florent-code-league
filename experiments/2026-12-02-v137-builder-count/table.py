@@ -136,6 +136,29 @@ def econ_rows(G, key):
         print("| %s | %d | %d | %s |" % (k, len(gs), w, " | ".join(cells)))
 
 
+def siege_rows(G, key):
+    groups = collections.defaultdict(list)
+    for g in G:
+        groups[key(g)].append(g)
+    print("| group | n | short rounds us/op | short & affordable us/op | siege rounds us/op | siege & rich us/op | "
+          "rich: builders alive us/op | rich & 6+ alive us/op | games with rich siege ≥ 30 us |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for k in sorted(groups, key=str):
+        gs = groups[k]
+
+        def s(side, f):
+            return sum(f(g[side]) for g in gs)
+        ra_us = s("us", lambda t: t["siege_rich_alive"]) / max(1, s("us", lambda t: t["siege_rich"]))
+        ra_op = s("op", lambda t: t["siege_rich_alive"]) / max(1, s("op", lambda t: t["siege_rich"]))
+        print("| %s | %d | %d / %d | %d / %d | %d / %d | %d / %d | %.1f / %.1f | %d / %d | %d |" % (
+            k, len(gs), s("us", lambda t: t["short"]), s("op", lambda t: t["short"]),
+            s("us", lambda t: t["short_afford"]), s("op", lambda t: t["short_afford"]),
+            s("us", lambda t: t["siege"]), s("op", lambda t: t["siege"]),
+            s("us", lambda t: t["siege_rich"]), s("op", lambda t: t["siege_rich"]), ra_us, ra_op,
+            s("us", lambda t: t["siege_capped"]), s("op", lambda t: t["siege_capped"]),
+            sum(1 for g in gs if g["us"]["siege_rich"] >= 30)))
+
+
 def main():
     G = [json.loads(l) for l in open(sys.argv[1])]
     mc = mapclass()
@@ -153,6 +176,9 @@ def main():
     for title, f in (("opponent", by_opp), ("our result", by_res)):
         print("\n## activity by", title)
         act_rows(G, f)
+    for title, f in (("opponent", by_opp), ("our result", by_res), ("map seat", by_map_seat)):
+        print("\n## short and siege by", title)
+        siege_rows(G, f)
     for title, f in (("opponent", by_opp), ("map class", by_cls), ("our result", by_res)):
         print("\n## economy by", title)
         econ_rows(G, f)

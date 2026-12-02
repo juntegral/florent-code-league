@@ -59,6 +59,8 @@ class CoreUnit:
         self.pulsers = []
         self.pulse_on = 0
         self.cull = set()         # worker numbers told to self-destruct
+        self.sg_hp = []           # bots.siege (v137): my core's HP of the last 4 rounds
+        self.sg_n = 0             # bots.siege: siege healers spawned this game
         self.pulse_run = 0        # pulsers in the current unbroken run (0: no run)
         self.cull_since = -1
         self.rate = 0.0           # estimated titanium per round arriving at the core through its entrances
@@ -1101,6 +1103,56 @@ class CoreUnit:
         self.last_spawn = r
         return True if raid is None else num
 
+    def siege_step(self, ct, r):
+        """bots.siege (v137, params.py): one healer without a worker number on a free orthogonal ring tile while my core
+        loses HP net, the stock pays two builders + 40 and the healers on the ring are fewer than the damage needs."""
+        hp = ct.get_hp()
+        h = self.sg_hp
+        h.append(hp)
+        if len(h) > 4:
+            h.pop(0)
+        if self.eco or self.sg_n >= self.cfg["bots"]["siege"] or len(h) < 4:
+            return
+        if hp >= ct.get_max_hp() or hp >= h[0]:
+            return
+        cost = ct.get_builder_bot_cost()
+        ti = ct.get_global_resources()
+        if ti < 2 * cost + 40:
+            return
+        cx, cy = self.cx, self.cy
+        ortho = [(cx - 1, cy), (cx - 1, cy + 1), (cx + 2, cy), (cx + 2, cy + 1),
+                 (cx, cy - 1), (cx + 1, cy - 1), (cx, cy + 2), (cx + 1, cy + 2)]
+        me = ct.get_team()
+        mine = set()
+        reach = set()
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) == me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                q = ct.get_position(u)
+                mine.add((q.x, q.y))
+        for b in ct.get_nearby_buildings():
+            if ct.get_team(b) != me and ct.get_entity_type(b) == EntityType.SPIKE:
+                q = ct.get_position(b)
+                for ax in (-1, 0, 1):
+                    for ay in (-1, 0, 1):
+                        reach.add((q.x + ax, q.y + ay))
+        healers = sum(1 for t in ortho if t in mine)
+        dmg = (h[0] - hp) / 3.0 + 4.0 * healers
+        need = int(-(-dmg // 4.0))
+        if healers >= need:
+            return
+        for x, y in ortho:
+            if (x, y) in reach or not (0 <= x < self.W and 0 <= y < self.H):
+                continue
+            p = Position(x, y)
+            if not ct.can_spawn(p):
+                continue
+            ct.spawn_builder(p)
+            self.sg_n += 1
+            self.stats["siege_spawn"] = self.stats.get("siege_spawn", 0) + 1
+            dl(self.cfg, ct, "bots.siege", "spawn", "n=%d ti=%d cost=%d hp=%d drop3=%d healers=%d need=%d" % (
+                self.sg_n, ti, cost, hp, h[0] - hp, healers, need), (x, y))
+            return
+
     # ---- pulse (destroy and rebuild a harvester every round) and culling
     def push_on(self, r):
         """push.from (v35t): the late titanium push is on (off an economy map, from push.from)."""
@@ -1443,4 +1495,6 @@ class CoreUnit:
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
         if self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
+        elif self.cfg["bots"]["siege"]:
+            self.siege_step(ct, r)
         self.write_all(ct, r)
