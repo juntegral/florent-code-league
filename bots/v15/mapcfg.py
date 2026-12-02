@@ -880,5 +880,7 @@ for _k in ("lofoten@1,1", "hallands@28,28"):
 #     CUTT 1-3, mirror 1-2 and tjorn A / sognefjord A / fano A vs RUSHT s1 game for game equal (no spawn); TF puppet W->L
 #     s1-2 (base 2/3, eye 0/3: the puppet's script moves its sentinel elsewhere and its own economy then wins on Ti;
 #     server tjorn B vs TF is 0-12). Mark: DL pocket.spike spawn "eye at=16,12".
-MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10), (13, 10),
-                                                                               {'eye': 6})})
+# main 2026-12-02: OFF - against the only TF stand-in it went 2/3 -> 0/3 (the sentinel moves, not stops), and the sprint is
+# likely on unseen maps (organiser, 2026-12-02), so a tjorn-only line buys little. The line:
+# MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10),
+#                                                                                (13, 10), {'eye': 6})})
