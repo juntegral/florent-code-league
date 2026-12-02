@@ -28,6 +28,10 @@ class Mem:
         self.mines = set()
         self.lau_adj = set()
         self.en = None
+        self.lost_cd = {}
+        self.conv = []
+        self.bdir = [0] * (w * h)
+        self.stats = {}
 
     def nbrs(self, g):
         x, y = g % self.W, g // self.W
@@ -47,6 +51,8 @@ class Bot:
         self.mem.en = en
         self.W, self.H = self.mem.W, self.mem.H
         self.core = core
+        self.task = None
+        self.stats = {}
 
     def core_xy(self):
         return self.core
