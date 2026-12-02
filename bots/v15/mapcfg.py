@@ -472,7 +472,9 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt
 # tf88b_B TF Ti 4,860 -> 70, but the V75 mirror in seat A beats it 3/3 (base W 3/3): the mirror raider's mines.raid
 # probe digs the mine (27,12) out at r24, stands by my core-side harvesters and spikes (28,12) at r26 (doc 4.3). No new
 # loss rule -> off; the main session may turn it on with this line:
-# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
+# main 2026-12-02 04:2x: ON under the new rule (sognefjord B vs TF 0-19 on the server; faithful tf85b 0/3->3/3; the only new loss
+# new loss was the mirror). The seat-A twin (v91) killed TF's r8 builder in every v92-v93 server game: 3/3 wins after 0/10.
+MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
 # v122 throwraid "commit" (same doc, built and held): the siege raider keeps the job it walks to (no spike <-> barrier
 # stand swing, no job it cannot reach picked again for 15 rounds, blocked tiles remembered) and, short of a barrier's
 # Ti, holds instead of walking back and forth (server v83-v88 A vs TF: 100+ rounds of it, nothing built). Back-and-forth
@@ -683,6 +685,23 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v136 (docs/build-v136-core-apron-2026-12-02.md, experiments/2026-12-02-v136-core-apron/): user review 2026-12-02 02:4x
+# (4) (5). On the five seats we lose by core kill (dovre A, tjorn B, hallands B, samso A, fano A):
+# - apron.trap: no build that walls the builder in (tjorn B server 3a8dc32c g2: spikes (13,15) r72 / (14,14) r76 around
+#   its stand (13,14), stuck there to r186).
+# - apron.siege 2: defense.rush's heal-first rule is off while 2+ enemy sentinels / gunners shoot my core (dovre A server
+#   8eb799a5 g3 r230-r329: my builders by the core did 100% heals, 0 attacks, against 3 sentinels).
+# Local (us-W/L, 121 pairs: puppets of the core-kill cells + RUSHT / CUTT / SPIKER / SENTRY / mirror seeds 1-2 and fresh
+# 7-8): L->W 2 (O(1) puppet fano A, mirror tjorn B s8), W->L 0, 103 identical; fano B was dropped (CUTT s2 W->L).
+# Marks: DL spike.trap refuse, DL core.siege fight.
+for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"apron.trap": True, "apron.siege": 2})
+# v136 apron.core, NOT ON (main session decides): dovre A only, from r150 my spikes / barriers on the empty tiles in front
+# of my core (entrances allowed, 2 front spikes, 3 apron builders 60 rounds apart). Local dovre A (26 pairs): W->L 0,
+# L->W 0; Ti vs the Fable puppets +680 / +3,380 / +720, mirror +450, RUSHT -1,760, SPIKER -1,090..+770; Clankers clk78
+# won by Ti at r1000 instead of by core kill at r238.
+# MAPCFG["dovre@2,2"] = dict(MAPCFG["dovre@2,2"], **{"apron.core": (150, 2, 200, 3, 60, {"ent": True})})
 
 # v137 (docs/build-v137-builder-count-2026-12-02.md, experiments/2026-12-02-v137-builder-count/): dovre, both seats.
 # bots.siege 3: while my core loses HP net, the stock pays the base spawn's keep + two builders + 40 and the builders on

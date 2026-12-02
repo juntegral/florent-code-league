@@ -15,6 +15,7 @@ import defend
 import landmine
 import foetrack
 import hguard
+import apron
 import world_econ
 import world_home
 from run_dlog import dl, p3
@@ -104,6 +105,7 @@ class CoreUnit:
         dec_claim.core_init(self, cfg)
         self.newnum = 0           # the worker-number bits of S_NEWNUM last written
         hguard.init(self, cfg)    # home.guard (v128): a guard spawn when an enemy builder lingers by my core late
+        apron.init(self, cfg)     # core.apron (v136): my barriers / spikes on the empty tiles in front of my core
         self.al_on = False        # antilau.mode (v79): switched (S_NEWNUM bit 12 from then on)
         self.al_line = None       # antilau.mode: my seat's sentinel line (tile set)
         # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
@@ -1512,6 +1514,8 @@ class CoreUnit:
                 self.sg_hp.pop(0)
         if self.hg_cfg and hguard.core_step(self, ct, r):
             dec_claim.assign(self, r, ct)      # home.guard (v128): a guard spawned this turn, no other spawn
+        elif self.ap_cfg and apron.core_step(self, ct, r):
+            dec_claim.assign(self, r, ct)      # core.apron (v136): the apron builder spawned this turn, no other spawn
         elif self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
         elif self.cfg["bots"]["siege"]:
