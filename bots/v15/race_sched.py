@@ -77,6 +77,10 @@ ALT_SETS["v123"] = SCHEDS_V123
 from race_sched_v140 import SCHEDS_V140, SCHEDS_V140E  # noqa: E402
 ALT_SETS["v140"] = SCHEDS_V140
 ALT_SETS["v140e"] = SCHEDS_V140E   # v140 + an r0 runner builder for (8,13) / (9,12) (race_sched_v140; not on)
+# v143 (docs/build-v143-sognefjord-a-fable-2026-12-02.md): sognefjord seat A - the v140 order with builder 0's walls
+# (7,11) / (7,12) at r8 / r10 instead of r32 / r20 (race_sched_v143)
+from race_sched_v143 import SCHEDS_V143W  # noqa: E402
+ALT_SETS["v143w"] = SCHEDS_V143W
 # v125 (docs/build-v125-hallands-b-opening-2026-12-01.md): hallands seat B - a top team's own seat-B economy opening
 # (same seat, no mirror) to its cap, then race-drop -> race-adopt (race_sched_v125)
 from race_sched_v125 import SCHEDS_V125  # noqa: E402
@@ -197,6 +201,23 @@ def _threat(ct):
     return occ, spikes
 
 
+def _fg():
+    import fguard       # v143: imported on use (fguard imports this module)
+    return fguard
+
+
+def _threat_own(ct):
+    """v143 front.guard: (tiles of my spikes in sight, no reach) - a spike stands for good (the guard's, unspike's);
+    my launchers come and go (throw.raid hops: waiting one round is the base's play)."""
+    me = ct.get_team()
+    occ = set()
+    for b in ct.get_nearby_buildings():
+        if ct.get_team(b) == me and ct.get_entity_type(b) == EntityType.SPIKE:
+            p = ct.get_position(b)
+            occ.add((p.x, p.y))
+    return occ, []
+
+
 def _blocked(thr, x, y):
     occ, spikes = thr
     if (x, y) in occ:
@@ -207,7 +228,7 @@ def _blocked(thr, x, y):
     return False
 
 
-def _reroute_why(ct, ops, i, stuck, thr, half):
+def _reroute_why(ct, ops, i, stuck, thr, half, own=False):
     """race.reroute (v81): (why, x, y, op index) when the order's way ahead on my half (half = (W, my side is x < W/2))
     is blocked by the enemy, else None: my tile or one of the next REROUTE_LOOK move / build tiles holds an enemy
     building ("bld") or lies within an enemy spike's reach (r^2 2, "spike"), or the current move has waited REROUTE_UNIT
@@ -219,7 +240,7 @@ def _reroute_why(ct, ops, i, stuck, thr, half):
         a = ops[k]
         if a[0] == "m":
             tiles.append((a[2], a[3], k))
-        elif a[0] == "b":
+        elif a[0] == "b" and not own:
             tiles.append((a[3], a[4], k))
         if len(tiles) > REROUTE_LOOK:
             break
@@ -233,6 +254,8 @@ def _reroute_why(ct, ops, i, stuck, thr, half):
         if last is not None:
             return ("spike" if last[:2] not in thr[0] else "bld", last[0], last[1], last[2])
     a = ops[i]
+    if own:
+        return None
     if a[0] == "m" and stuck >= REROUTE_UNIT and ((a[2] < W / 2) == west):
         u = ct.get_tile_builder_bot_id(Position(a[2], a[3]))
         if u is not None and ct.get_team(u) != me_team(ct):
@@ -374,15 +397,15 @@ class RaceBuilder:
             if hasattr(self.fb, "lm_force"):
                 self.fb.lm_force = True
 
-    def reroute_turn(self, ct, r, ops, n):
+    def reroute_turn(self, ct, r, ops, n, own=False):
         """race.reroute (v81): True when this turn went to the re-route (a walk round the enemy, or a drop). When a
         step ahead on my half is blocked (_reroute_why), the steps up to the first later move whose tile is clear are
         skipped and the builder walks there round the blocked tiles (greedy, 8 directions), then goes on with the
         order; no such move, or a walk stuck REROUTE_WAIT rounds: the order is left (race-drop ... reroute)."""
-        thr = _threat(ct)
+        thr = _threat_own(ct) if own else _threat(ct)
         g = self.rr
         if g is None:
-            why = _reroute_why(ct, ops, self.i, self.stuck, thr, self.half)
+            why = _reroute_why(ct, ops, self.i, self.stuck, thr, self.half, own)
             if why is None:
                 return False
             j = _rejoin(ops, self.i, thr, why[3])
@@ -502,6 +525,11 @@ class RaceBuilder:
         if self.i < n and rp(self.seat, self.cfg, "reroute"):
             if self.reroute_turn(ct, r, ops, n):
                 return
+        elif self.i < n and _fg().seat(self.cfg) is not None:
+            # v143 front.guard: a step of the order onto a tile a building of mine now blocks (the guard's spike) is
+            # walked round as race.reroute does, with my blocking buildings only (no enemy threat read)
+            if self.reroute_turn(ct, r, ops, n, own=True):
+                return
         if self.i >= n:
             if self.death is not None and r >= self.death:
                 ct.self_destruct()
@@ -586,6 +614,8 @@ class RaceBuilder:
                     if et in KEEP_KINDS:
                         self.layout[(p.x, p.y)] = (a[2], a[5])
                     ok = acted = built = True
+                elif self.cfg["race"]["sched"] and _fg().built_already(self.cfg, ct, et, p):
+                    ok = True       # v143 front.guard: the guard's wall / spike already holds the tile
             if ok:
                 self.i += 1
                 self.stuck = 0
