@@ -593,5 +593,9 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # and sentinel (17,10) kill TF's (14,10) sentinel by r25 in 19/19 server games (the B losses come from the north,
 # sentinels (17,8)-(18,9) r105-148), and the mirror arm lost local games the base won. Marks: DL pocket.spike
 # spawn / launcher / throw / land / spike / heal / free / skip; replay: my builder on (7,10) from r8, my spike (8,10), no enemy building on (7,10).
-MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 14), (5, 13), (7, 10), (8, 10),
-                                                                             {"late": True, "by": 8, "quiet": 5})})
+# NOT ON (v129 test, docs/build-v129-tjorn-choke-2026-12-02.md 4): with the line below on, the SENTRY archetype (a
+# TF-like thrower) won 3 of 3 (seeds 1-3) games the base won - its thrown builder, finding (7,10)/(8,10) taken, hops over
+# the wall with a launcher (8,8) r13 and builds sentinels on (5,12) r16 / (4,12) r22 by my core (base: it never gets
+# there); TF puppets 16/16 won by both; every game without the r5 DROP was the base's game. Kept as a comment:
+# MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 14), (5, 13), (7, 10), (8, 10),
+#                                                                              {"late": True, "by": 8, "quiet": 5})})

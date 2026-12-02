@@ -25,7 +25,7 @@ What (the seat's value, MAPCFG "<map>@<core>" only): (R, s, L, T, S, opts)
   its door (8,10), so nobody can build on T again while my spike stands, and S itself is taken). Then it stays on T
   and heals the spike when it is hurt, and builds it again when it is gone and S is free. With no spike built within
   10 rounds of landing (S taken) it self-destructs (the +20% builder scale goes).
-opts "late" (v129, the shipped form on tjorn A: R 6): the spawn happens only when S_CTRL holds race_sched.DROP and the
+opts "late" (v129, tested on tjorn A with R 6 and left off - SENTRY W->L 3/3, docs/build-v129-...md 4): the spawn happens only when S_CTRL holds race_sched.DROP and the
 core sees no enemy builder (no blind spawn: a game without that is the base's game, bit for bit); no gate on the launcher,
 which throws without looking at S (T must be free): landed on the dead end T, the builder blocks T with its body while an
 enemy stands on S (a building needs a tile with no bot on it), and builds the spike on S once S is free. The trap rule
