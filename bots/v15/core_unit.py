@@ -1119,7 +1119,14 @@ class CoreUnit:
             return
         cost = ct.get_builder_bot_cost()
         ti = ct.get_global_resources()
-        if ti < 2 * cost + 40:
+        # the answer first: the base spawn's keep (reserve_ti + defend.core_reserve = a counter-sentinel's price while
+        # my core sees an enemy sentinel / gunner within rush_r2; econ.tier's R* when larger) stays in the stock
+        # (local CUTT dovre B s1 without it: the healer at r333 took the price of the second rush spike (24,23), CUTT
+        # put a sentinel on that tile at r360 and it shot my core 250 rounds)
+        keep = self.cfg["bots"]["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
+        if self.lam_on and self.cfg["lam"]["tier"]:
+            keep = max(keep, self.lam.rstar)
+        if ti < 2 * cost + 40 + keep:
             return
         cx, cy = self.cx, self.cy
         ortho = [(cx - 1, cy), (cx - 1, cy + 1), (cx + 2, cy), (cx + 2, cy + 1),

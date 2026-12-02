@@ -410,7 +410,9 @@ _p("bots.lean_from", 80, SWITCH)
 _p("bots.lean_roam", 20, SWITCH)
 # bots.siege — v137 (0 = off, the base): siege healers above bots.n_max. Off an economy map, every round the core's HP is
 #   below its maximum and below the HP 3 rounds before (it loses HP net of this round's heals) and the stock pays two
-#   builders + 40 (the same "the stock also pays for the heals" test as the alarm target in target_builders), the core
+#   builders + 40 (the same "the stock also pays for the heals" test as the alarm target in target_builders) on top of
+#   the base spawn's keep (reserve_ti + defend.core_reserve, the counter-sentinel's price while an enemy sentinel /
+#   gunner is within rush_r2; econ.tier's R* when larger: the answer that kills the shooter goes first), the core
 #   counts my builders on its 8 orthogonal ring tiles (the only tiles a heal of the core reaches: heal is orthogonal,
 #   fcode _types.py heal) as healers h, estimates the damage per round as the net loss per round + 4 h (HEAL_AMOUNT per
 #   healer) and, when h < ceil(damage / 4), spawns one builder on a free orthogonal ring tile out of the reach of an
