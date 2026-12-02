@@ -36,3 +36,9 @@ TUPLE = TF beat us in the tiebreak tuple (collected Ti, harvesters, stored Ti); 
 | c7172bb1-c29a-4f7b-b17f-585fd134addc_6:TUPLE | 2026-12-01 23:47 | inari | B | 92 | 0.0 | 75310/50/73254 | 75310/50/73253 | TUPLE | TF wins on harvesters/stored |
 | c7172bb1-c29a-4f7b-b17f-585fd134addc_7:TUPLE,COUNTS | 2026-12-01 23:47 | varanger | B | 92 | 0.0 | 64480/27/169 | 64470/28/253 | TUPLE,COUNTS | TF beats us by 10 Ti collected; TF vs ours harvester+1 |
 | e979ee98-0fe8-4297-91dc-5842186df3e3_6:TUPLE | 2026-12-01 23:47 | inari | B | 90 | 0.0 | 75310/50/73254 | 75310/50/73253 | TUPLE | TF wins on harvesters/stored |
+| 011520f2-de1a-4918-bb57-dbbd99d12acf_7:TUPLE | 2026-12-02 08:11 | inari | A | 97 | 0.0 | 75310/50/73254 | 75310/50/73253 | TUPLE | TF wins on harvesters/stored |
+| 1dc6882e-4767-4e63-9491-1813cf91f40e_3:TUPLE,COUNTS | 2026-12-02 08:11 | varanger | A | 101 | 0.0 | 64480/27/169 | 64470/28/253 | TUPLE,COUNTS | TF beats us by 10 Ti collected; TF vs ours harvester+1 |
+| 1dc6882e-4767-4e63-9491-1813cf91f40e_2:TUPLE | 2026-12-02 08:11 | inari | A | 101 | 0.0 | 75310/50/73254 | 75310/50/73253 | TUPLE | TF wins on harvesters/stored |
+| 2a3e522d-fb5a-4ba2-95ea-721fc156c00f_6:TUPLE,COUNTS | 2026-12-02 08:11 | varanger | A | 97 | 0.0 | 64480/27/169 | 64470/28/253 | TUPLE,COUNTS | TF beats us by 10 Ti collected; TF vs ours harvester+1 |
+| 2a3e522d-fb5a-4ba2-95ea-721fc156c00f_5:TUPLE | 2026-12-02 08:11 | inari | A | 97 | 0.0 | 75310/50/73254 | 75310/50/73253 | TUPLE | TF wins on harvesters/stored |
+| 3a886a2a-77f7-40fd-ae75-9a6c4094ba77_1:TUPLE,COUNTS | 2026-12-02 08:11 | varanger | A | 101 | 0.0 | 64480/27/169 | 64470/28/253 | TUPLE,COUNTS | TF beats us by 10 Ti collected; TF vs ours harvester+1 |
