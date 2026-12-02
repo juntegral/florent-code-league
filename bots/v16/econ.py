@@ -14,6 +14,11 @@ VOLT_SEEK = False
 # costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done, retired
 # builders are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken.
 RACE_ON = True
+# No extra builders while a threat is at home (they were up to b0 + 2): each costs the builder price and +20% on every
+# later build while it lives, and the titanium is what the counter-sentinel / spikes / harvesters need then (E4: dev set
+# 46-50 -> 54-42; b072 A CUTT: two defenders r60/r67 left Ti 40 and 9 harvesters at r100, without them 158 and 11).
+# Killed builders are still replaced (alive < b0).
+DEF_SPAWN = False
 RACE_IDLE = 6        # idle rounds before a builder leaves on a race map (30 elsewhere)
 RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # A rebuilt harvester gives its stack at once but starts its 4-round clock again (R-HAR-02), so a pulse every round
@@ -31,7 +36,7 @@ def spawn_want(core, r, ti, threat, cost, alive):
         return alive < b0 and core.spawned < b0       # opening only: a builder that left on purpose is not replaced
     if alive < b0:
         return True                                   # opening / replacement
-    if threat and alive < b0 + 2 and ti >= cost + 30:
+    if DEF_SPAWN and threat and alive < b0 + 2 and ti >= cost + 30:
         return True                                   # defenders
     if core.HEAL_SPAWN and core.heal >= 3 and alive < 10 and ti >= cost + 10:
         return True                                   # healers: born on the ring, heal from the next round
@@ -162,7 +167,6 @@ class EconMixin:
                     self.mark(ct, "RETIRE", "race-wait=%d" % self.rwait)
                     ct.self_destruct()
                     return True
-            return res if res else (here, 0)
             return res if res else (here, 0)
         if job is None:
             taken = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_PULSE and m.inb(x, y)]
