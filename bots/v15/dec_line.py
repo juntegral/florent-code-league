@@ -1690,6 +1690,30 @@ def _live_enemy_spikes(b, ct, gi, T):
     return n
 
 
+def _finish(b, ct, ld, T, why):
+    """unspike.finish (v136, read here too): True when the enemy spike T is in my sight with at most `hp` HP and this duel
+    was finished fewer than `tries` times (each True counts one)."""
+    fin = b.cfg["unspike"]["finish"]
+    if not fin or ld.get("fin", 0) >= fin[1]:
+        return False
+    W = b.W
+    P = Position(T % W, T // W)
+    try:
+        if not ct.is_in_vision(P):
+            return False
+        bid = ct.get_tile_building_id(P)
+        if bid is None or ct.get_team(bid) == ct.get_team():
+            return False
+        hp = ct.get_hp(bid)
+    except Exception:
+        return False
+    if hp > fin[0]:
+        return False
+    ld["fin"] = ld.get("fin", 0) + 1
+    dl(b.cfg, ct, "spike.duel", "finish", "duel %s hp=%d n=%d" % (why, hp, ld["fin"]), (P.x, P.y), b)
+    return True
+
+
 def duel(b, ct, r):
     mem = b.mem
     W = b.W
@@ -1705,9 +1729,15 @@ def duel(b, ct, r):
         release(b, r, "enemy spike gone", refuse=d3 or cn)
         return False
     g = ld.get("g")
+    if g is not None and g not in mem.myturrets and _finish(b, ct, ld, T, "lost"):
+        ld.pop("g", None)               # unspike.finish (v136): the enemy spike is nearly dead: my spike goes up again
+        ld.pop("gr", None)
+        g = None
     if g is not None:
         if g not in mem.myturrets:
             return _drop(b, r, "duel2 my spike gone")   # a refusal: the core ends this target (HomeState.duel_done)
+        if r - ld["gr"] >= answer.spike_clock(EntityType.SPIKE) and _finish(b, ct, ld, T, "clock"):
+            ld["gr"] = r                # unspike.finish (v136): keep healing my spike, the enemy spike is nearly dead
         if r - ld["gr"] >= answer.spike_clock(EntityType.SPIKE):
             # v12 line.duel2 (docs/selection-argument-3.md 5.4 item 3): the spike clock (14) has run since my spike went
             # up and the enemy spike still stands: it is being healed or out-hit (P18); let it go, my spike stays (the

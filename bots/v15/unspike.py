@@ -219,6 +219,31 @@ def _drop(b, ct, r, why, bad=True):
     b.path = None
 
 
+def _finish(b, ct, r, us, why):
+    """unspike.finish (v136): True when the target E is in my sight with at most `hp` HP and this target was finished fewer
+    than `tries` times (each True counts one)."""
+    fin = _cfg(b)["finish"]
+    if not fin or us.get("fin", 0) >= fin[1]:
+        return False
+    W = b.W
+    E = us["E"]
+    P = Position(E % W, E // W)
+    try:
+        if not ct.is_in_vision(P):
+            return False
+        bid = ct.get_tile_building_id(P)
+        if bid is None or ct.get_team(bid) == ct.get_team():
+            return False
+        hp = ct.get_hp(bid)
+    except Exception:
+        return False
+    if hp > fin[0]:
+        return False
+    us["fin"] = us.get("fin", 0) + 1
+    dl(b.cfg, ct, "spike.duel", "finish", "%s hp=%d n=%d" % (why, hp, us["fin"]), (P.x, P.y), b)
+    return True
+
+
 def step(b, ct, r):
     """The unspike branch (after emergency, before the home alert). True: it took this turn."""
     mem = b.mem
@@ -238,14 +263,20 @@ def step(b, ct, r):
             return False
         G = us.get("G")
         if G is not None and mem.myturrets.get(G) != EntityType.SPIKE:
-            _drop(b, ct, r, "mine_lost")
-            return False
+            if not _finish(b, ct, r, us, "lost"):
+                _drop(b, ct, r, "mine_lost")
+                return False
+            us["G"] = None              # unspike.finish (v136): build my spike beside it again, the target is nearly dead
+            us["gr"] = None
+            us["since"] = r
         if us["gr"] is None and r - us["since"] > cf["wait"]:
             _drop(b, ct, r, "wait")         # not built in time (no way to a stand, or no titanium): back to my work
             return False
         if us["gr"] is not None and r - us["gr"] > cf["clock"]:
-            _drop(b, ct, r, "clock")
-            return False
+            if not _finish(b, ct, r, us, "clock"):
+                _drop(b, ct, r, "clock")
+                return False
+            us["gr"] = r                # unspike.finish (v136): keep healing my spike, the target is nearly dead
     else:
         if b.us_relay is not None and relay(b, ct, r, sp):
             return True

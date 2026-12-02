@@ -4,6 +4,7 @@ import sys
 
 from fcode import EntityType, Team
 
+import apron
 import builder
 import core_unit
 import enddump
@@ -17,6 +18,7 @@ import turret
 def make_player(cfg):
     report = cfg["debug"]["report"]
     dump_on = cfg["end"]["dump"]
+    trap_on = bool(cfg["apron"]["trap"])
 
     def _fallback(ct, adopt=None):
         """The normal unit for a race unit that leaves its order (race_sched.py); with race.adopt (adopt not None) it
@@ -156,6 +158,8 @@ def make_player(cfg):
                             print("V3ERR dump " + type(e).__name__ + ":" + str(e)[:80], file=sys.stderr)
             if self.kind == "dump":
                 return
+            if trap_on and self.kind in ("builder", "race") and ct.get_entity_type() == EntityType.BUILDER_BOT:
+                ct = apron.TrapCT(ct, cfg)     # spike.trap (v136): no build that walls this builder in
             self.unit.turn(ct)
             if self.dump is not None and not self.dump.off and self.kind in ("core", "race"):
                 try:

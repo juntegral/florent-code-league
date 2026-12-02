@@ -72,7 +72,7 @@ CFG_LAYOUT = (
     ("posture", ("split", "near_d")),
     ("nav", ("launcher",)),
     ("lau", ("snatch",)),
-    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk")),
+    ("unspike", ("on", "radius", "wait", "clock", "bad", "max_ne", "reserve", "trunk", "finish")),
     ("push", ("from", "pulse_from", "pulsers", "keep_ti", "reopen", "reopen_ti", "raid_stop", "busy")),
     ("regrow", ("on", "reuse", "reopen", "reopen_ti", "cap")),
     ("lam", ("on", "gate", "tier", "r_from", "r_less", "relink", "volt", "volt_k", "rush_volt", "rush_seen", "starve", "hold_all", "size")),
@@ -88,6 +88,7 @@ CFG_LAYOUT = (
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
+    ("apron", ("core", "trap")),
     ("side", ("spike",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
@@ -291,6 +292,13 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("home.guard", "spawn"): (250, 90, 20),    # v128: the core spawned a home guard toward it
     ("home.guard", "hold"): (250, 190, 20),    # v128: a builder of mine was home (no guard spawned)
     ("home.guard", "full"): (250, 40, 20),     # v128: no free worker number for a guard
+    ("core.apron", "spawn"): (253, 30, 150),   # v136: the core spawned its apron builder (surplus Ti, empty apron)
+    ("core.apron", "react"): (253, 60, 150),   # v136: the same at once for a hot tile (an enemy builder / building by it)
+    ("core.apron", "fill"): (253, 90, 150),    # v136: the apron builder built my barrier / spike on an apron tile
+    ("core.apron", "done"): (253, 120, 150),   # v136: the apron builder plays on as a normal builder
+    ("core.apron", "skip"): (253, 150, 150),   # v136: no spawn (hguard answers / a builder home / no number / no ring)
+    ("spike.trap", "refuse"): (253, 180, 150),  # v136: a build that would wall the builder in was refused
+    ("spike.duel", "finish"): (253, 210, 150),  # v136: unspike rebuilt / kept its spike on a nearly dead enemy one
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -1457,6 +1465,14 @@ _p("unspike.reserve", 5, UNDECIDED)
 #   _k_relink_alerts `spike`) and drops the tile when its feeder is gone too; unspike's zone source sorts by distance and
 #   its 150-round bad mark (a `wait` drop for want of titanium) outlives the whole cut window. 상태: switch (0, v106).
 _p("unspike.trunk", 0, SWITCH)
+# unspike.finish — v136 (False = off, the base): (hp, tries). When my unspike spike is lost (mine_lost) or its clock runs out
+#   while the target enemy spike / building is in my sight with at most `hp` HP, the builder does not let it go (no bad
+#   mark): it builds my spike beside it again (another spot when that one is taken), at most `tries` times per target.
+#   Mark: DL spike.duel finish.
+#   왜: user review 2026-12-02 02:4x ⑤ (docs/RULINGS.md): tjorn B vs O(1) (3a8dc32c g2) my spike (15,16) r53-65 against
+#   O(1)'s healed spike (14,17), which was down to 4 HP; my spike died r65 and the builder left - unspike's mine_lost drop
+#   marks the target bad for unspike.bad = 150 rounds. 출처: docs/build-v136-core-apron-2026-12-02.md. 상태: switch.
+_p("unspike.finish", False, SWITCH)
 
 # =====================================================================================================================
 # dec_sweep: idle builders remove enemy buildings that take our output or sit on ore of our half (builder.sweep)
@@ -2118,6 +2134,32 @@ _g("hguard")
 #   and the core answers only after the first hit (r225-226). 출처: docs/fable-o1-losses-2026-12-01.md 1 (D),
 #   docs/build-v128-dovre-a-fable-2026-12-02.md. 상태: switch (False; MAPCFG dovre@2,2 only).
 _p("home.guard", False, SWITCH)
+
+# =====================================================================================================================
+# core apron (v136, docs/build-v136-core-apron-2026-12-02.md): no empty tile in front of my core when Ti is surplus, and a
+# spike at once on the tile an enemy builder walks up to. apron.py (core_unit.turn after home.guard; Builder branch
+# "apron" before the core heal; botcore wraps the builder controller for spike.trap)
+# =====================================================================================================================
+_g("apron")
+
+# apron.core — v136 (False = off, the base): (r_from, ch, keep, cap, gap[, opts]). From round r_from the core fills the
+#   empty tiles within Chebyshev ch of my core block (not ore, not two kept ring tiles, not a line tip, not an entrance
+#   unless opts "ent", never one that cuts the area's ways out) through one apron builder it spawns when the stock pays a
+#   builder + the barriers + keep (at most cap, gap rounds apart); a hot tile (an enemy builder within Chebyshev 2, or an
+#   enemy building stacked within Chebyshev 2 of my core beside it) spawns it at once and takes my spike. opts: ring_keep
+#   (2), ent (False), react (True), keep_r (30), gap_r (6), fill (8), for (80), sd (False), seat ((x, y): that seat only).
+#   Coordination: no reactive spawn while home.guard is set for the seat and an enemy builder is in sight. Marks: DL
+#   core.apron spawn / react / fill / done / skip.
+#   왜: user review 2026-12-02 02:4x ④ (docs/RULINGS.md): dovre A vs Fable (8eb799a5 g3) my stock 1,075-1,365 Ti r190-r224
+#   with no builder home while Fable barriered my free entrances (4,3) r197 / (2,4) r199 and put sentinels on (4,5) r223,
+#   (5,3) r237, (2,5) r303 (tiles held only by my 5-HP mines): "do not leave empty space in front of our ground". 출처:
+#   docs/build-v136-core-apron-2026-12-02.md. 상태: switch (False; MAPCFG cells only).
+_p("apron.core", False, SWITCH)
+# apron.trap — v136 (False = off): a builder's can_build_* is False for a tile orthogonally beside it whose building would
+#   leave it no passable orthogonal neighbour (apron.TrapCT). Mark: DL spike.trap refuse.
+#   왜: user review ⑤: tjorn B (3a8dc32c g2) my builder built spikes (13,15) r72 and (14,14) r76 around its stand (13,14)
+#   (walls on the other two sides) and stood there to the end. 상태: switch.
+_p("apron.trap", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
