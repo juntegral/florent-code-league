@@ -683,3 +683,23 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v141 (docs/build-v141-raider-side-2026-12-02.md, experiments/2026-12-02-v141-raider-side/): throw.raid "side" on both
+# sognefjord seats. Server v80+ (srv141.py): our enemy-side spike R dies to ONE enemy counter-spike S with a builder on its
+# heal tile from the round after S stands (Clankers 192 of 198 pairs; R dead a median 13 rounds after S; that healer died
+# within 20 rounds in 4 of 198 - no spike of ours reaches it). The landed raider builds one spike T at Chebyshev 1 from
+# both the healer and S (v130 sidespike order: fewest heal tiles of S left out of reach, diagonal to the healer, shortest
+# walk), from a stand out of every enemy spike's reach that cannot shut it in, then goes on (tend 0). Local us-W/L
+# (seeds 1-6 paired, 7-12 fresh; TF / Clankers puppets, RUSHT, CUTT, mirror, SPIKER, SENTRY): sognefjord A 108 pairs and
+# B 96 pairs, 0 W->L, 0 L->W; other maps game for game the same. Marks: DL throw.raid side take / build / end why=...
+for _k, _c in (("sognefjord@2,11", (2, 11)), ("sognefjord@32,11", (32, 11))):
+    _tr = MAPCFG.get(_k, {}).get("throw.raid", MAPCFG["sognefjord"]["throw.raid"])
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"throw.raid": _tr[:3] + tuple(
+        tuple(e[:4]) + (dict(e[4] if len(e) > 4 else {}, side=(10, 12, 0)),) if tuple(e[0]) == _c else e
+        for e in _tr[3:])})
+# hallands B (HB5 walking raider) left off: mirror hallands B flips both ways (seeds 1-12: L->W 1/3/4, W->L 6/8/11; the
+# base itself wins 6 of 12 there), the v125 puppets show no flip (tf88: 18 builds, 12/12 = 12/12; clk85 / fab87 never
+# trigger it), and no faithful hallands B puppet exists to show a gain. The line to turn it on:
+# _tr = MAPCFG["hallands@28,28"].get("throw.raid", MAPCFG["hallands"]["throw.raid"])
+# MAPCFG["hallands@28,28"] = dict(MAPCFG["hallands@28,28"], **{"throw.raid": _tr[:3] + tuple(
+#     tuple(e[:4]) + (dict(e[4] if len(e) > 4 else {}, side=(10, 12, 0)),) for e in _tr[3:])})
