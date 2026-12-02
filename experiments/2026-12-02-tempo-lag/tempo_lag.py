@@ -115,7 +115,8 @@ def analyse(path):
             acts[tm].append((e[0], e[1], tx, ty, bk))
         elif e[1] == "fire" and e[2]:
             shots[e[2]].append((e[0], e[6], e[7]))
-    out = {"turns": T, "winner": d["result"]["winner"], "sides": {}}
+    out = {"turns": T, "winner": d["result"]["winner"], "sides": {},
+           "cores": {c["team"]: c["pos"] for c in d["header"]["cores"]}, "W": d["header"]["width"], "H": d["header"]["height"]}
     builders = {t: [x for x in lt if x["team"] == t and x["kind"] == "builder_bot"] for t in "AB"}
     bpos = {x["id"]: positions(x, last) for t in "AB" for x in builders[t]}
     for X in "AB":
@@ -128,6 +129,7 @@ def analyse(path):
         s["spawns_r20"] = sp
         s["first_harv"] = hv[0][0] if hv else None
         s["harv_k"] = [b for b, t in hv[:6]]
+        s["harv_list"] = sorted([x["born"], x["x"], x["y"], x["died"]] for x in lt if x["team"] == X and x["kind"] == "harvester")
         s["first_ti_harv"] = next((b for b, t in hv if t == "2"), None)
         s["first_ti_coll"] = next((r["r"] for r in d["rounds"] if r[X]["titanium_collected"] > 0), None)
         s["harv_at"] = {str(R): sum(1 for x in lt if x["team"] == X and x["kind"] == "harvester" and alive(x, R)) for R in (20, 40, 60, 100)}
