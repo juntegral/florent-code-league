@@ -591,3 +591,62 @@ MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.
                                    ("b", 16, 13, (15, 13)))), deny_gate=(16, "spike")),)
     if tuple(e[0]) == (32, 11) else e for e in _TR133[3:])})
 
+# v127 (docs/build-v127-fano-clankers-o1-2026-12-02.md, experiments/2026-12-02-v127-fano-clankers-o1/): a gated snatch
+# launcher beside the tile where the early raider always stands (choke.mines "L" tile, v127 choke.py). Clankers' r0
+# raider stands (10,7) r13 on seat B (23/23 server games since v75) and (8,5) r7-8 on seat A (16/16); O(1)'s r3 builder
+# stands (10,7) r12 on seat B (6/6). That one builder builds the early spikes that cut my lines (seat B (11,7) r14,
+# (9,12) r22, (11,14) r31 ...; seat A (7,5) r8, (3,6) r14-16, ...): my Ti collected stops at 50 / 10 by r30 and the
+# rest of my passive income goes to the spike war (Ti r1000 50 / 10 against 12,900). Clankers does not walk onto my
+# mines (7 walked deaths in 344 games) but is thrown onto them (56 on the server), O(1) too (42).
+# Seat B: builder 0 (on (11,5) laying (11,4) / (12,5)) opens a gate on an enemy builder within r2 2 of (10,7) in r10-13
+# (server: Clankers (9,6) r11 23/23, O(1) (9,7) r11 6/6; TF first r30, Pantheon r15, Fable's thrown builder r2 < r10)
+# and builds a launcher on (11,6); the v96 seat-B entry (builder 1) is kept as it was.
+# Seat A: builder 3 (born on (5,5), at (6,4) by r6) opens a gate on an enemy builder within r2 2 of (8,6) by r6
+# (server: Clankers (9,7) r4 16/16; TF, Fable, O(1), Cookie never) and builds a launcher on (7,4) (beside (8,5)).
+# Marks: DL choke.mines gate / launcher, DL lau.snatch kill_mine.
+MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"choke.mines": (200, (
+    (11, 11), ((10, 10, "S"), (13, 10, "S"), (10, 13, "S"), (13, 13, "S"), (10, 7, "M"), (9, 7, "M")),
+    {"gate": (15, 18), "n": 1, "nosent": True}), ((11, 11), ((11, 6, "L"),), {"gate": (13, 2), "at": (10, 7), "n": 0,
+                                                                            "from": 10}))})
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"choke.mines": (200, (
+    (3, 3), ((5, 5, "S"), (2, 5, "S"), (5, 2, "S"), (2, 2, "S"), (9, 4), (8, 4), (9, 3), (10, 4)),
+    {"gate": (15, 18), "nosent": True}), ((3, 3), ((7, 4, "L"),), {"gate": (6, 2), "at": (8, 6), "n": 3, "from": 4}))})
+
+# v130 (docs/build-v130-side-spike-2026-12-02.md, experiments/2026-12-02-v130-side-spike/): side.spike on five seat cells.
+# User review 2026-12-02 00:2x UTC (a602e411 g6 sognefjord A): an enemy builder posts beside its own spike on my side and
+# mends it while it strikes my lines; my spike goes on the tile that strikes both the builder and its spike, the tile that
+# leaves the fewest of the spike's heal tiles (its orthogonal neighbours) out of my reach (the user's (7,10) / (7,8)), my
+# healer stands out of the enemy spike's reach, a second spike if the builder steps to an uncovered heal tile; never on a
+# line tile of mine (the v117 line-safe set). Server v75+: the post is in 77 of 228 TF losses and 174 of 219 Clankers
+# losses. Locally (Clankers / O(1) puppets, seeds 1-12; RUSHT / CUTT / mirror / SPIKER / SENTRY seed 1): 0 new losses.
+# Seat keys laid on the existing seat sets (fano A guard.zone / track.*, fano B v126 land.intercept, sognefjord A
+# mines.react / race.alt / unspike.radius 8, hallands B v125 race.alt / unspike.trunk, samso B v119 guard.zone / track.*).
+# Marks: DL side.spike take / build / hit / end.
+# main 2026-12-02 01:4x: fano B left out — main safety: fano B vs CUTT s5 loses on core at r203 (v97 base: on Ti at r1000),
+# same shape as the v130 SENTRY note; its only gain was O(1) o192b 0->1/12.
+for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
+
+# v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):
+# tjorn seat A only (core (3,13)). (7,10) is a walled dead end (tools/chokes.py: deg8 4, deg4 1, door (8,10)); a sentinel
+# there faces south-west onto my core and only a builder on (8,10) can build, heal or hit it. TF throws its r2 builder
+# from (15,13) r3 onto (10,12) r4, stands on (8,10) r8 and builds that sentinel r9 in 19/19 server tjorn A games since
+# v76 (alive r9-r60, again r62, 25 shots on my core); Fable 2/2 at r152. Walking to (8,10) takes my builders 30 rounds.
+# pocket.spike "late": my race builder 1 on (6,12) sees TF's builder landed at (10,12) at r5 and writes S_CTRL DROP (race
+# hold). Only then (DROP read at r6 and my core sees no enemy builder - Fable lands by my core: no) the core spawns a
+# builder on (5,14) r6, it builds a launcher on (5,13) r7, is thrown onto the dead end (7,10) r8 - TF is on (8,10) by
+# then, but (7,10) is its sentinel tile and only (8,10) touches it: my builder's body takes the tile - and builds my
+# spike on the door (8,10) as soon as TF steps off (local TF puppet: r12), heals it, and self-destructs once no enemy
+# builder was in sight for 5 rounds. Without DROP nothing happens (game for game the base). Tested and left off: a
+# blind r4 spawn with the throw at r6 (flipped CUTT / Fable puppet games the base won: the early builder alone moves
+# the game) and "racer" (builder 1 itself: without builder 1's
+# order my Ti collected stayed 0 against the TF puppet.) Seat B is left off: there my spike (15,9) r16
+# and sentinel (17,10) kill TF's (14,10) sentinel by r25 in 19/19 server games (the B losses come from the north,
+# sentinels (17,8)-(18,9) r105-148), and the mirror arm lost local games the base won. Marks: DL pocket.spike
+# spawn / launcher / throw / land / spike / heal / free / skip; replay: my builder on (7,10) from r8, my spike (8,10), no enemy building on (7,10).
+# NOT ON (v129 test, docs/build-v129-tjorn-choke-2026-12-02.md 4): with the line below on, the SENTRY archetype (a
+# TF-like thrower) won 3 of 3 (seeds 1-3) games the base won - its thrown builder, finding (7,10)/(8,10) taken, hops over
+# the wall with a launcher (8,8) r13 and builds sentinels on (5,12) r16 / (4,12) r22 by my core (base: it never gets
+# there); TF puppets 16/16 won by both; every game without the r5 DROP was the base's game. Kept as a comment:
+# MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 14), (5, 13), (7, 10), (8, 10),
+#                                                                              {"late": True, "by": 8, "quiet": 5})})

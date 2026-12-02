@@ -1,0 +1,110 @@
+== O(1) fano B v90 3a81d4fa g5: us L core_destroyed r190
+  Ti us/them: r50 60/170 r100 60/510 r150 60/890 end 60/1180
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 6 (by r50 5, r100 6, r200 6) first [0, 1, 2, 3, 4, 81] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 152, 168]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r36(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 10 (our half 10): r13(11,7)d4, r15(7,10)d4x48, r30(8,15)d3, r45(7,8)d4, r74(11,14)d2, r105(9,10)d2, r113(8,11)d3x118, r171(12,8)d3, r177(10,9)d2, r185(8,11)d3
+  them gunner 5 (our half 5): r21(8,13)d3x27, r50(13,13)d1, r66(12,8)d3x102, r97(10,10)d1x179, r174(15,6)d5
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 16, launcher 1, spike 6, mine 7
+  their landings on our half 1: r21(8,8)d3
+  their builders within 6 of our core: 6, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r73(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 11, builder_bot<-gunner 5, conveyor<-gunner 4, spike<-gunner 2, mine<-spike 2, spike<-spike 2, mine<-mine 1, builder_bot<-gunner/spike 1, harvester<-gunner 1, harvester<-spike 1
+  our lost by r100 {'launcher': 1, 'spike': 3, 'conveyor': 11, 'mine': 3, 'builder_bot': 1, 'harvester': 1} | r200 {'launcher': 1, 'builder_bot': 6, 'spike': 4, 'conveyor': 15, 'mine': 3, 'harvester': 2}
+  our harvesters died: r31(7,14)<-spike, r186(14,7)<-gunner
+  first core damage r51 by gunner; core hp r189 0
+  their sentinel/gunner within 6 of our core: 5, born [(21, 'g', 8, 13), (50, 'g', 13, 13), (66, 'g', 12, 8), (97, 'g', 10, 10), (174, 'g', 15, 6)]
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (35, 'sp', 8, 9)]
+== O(1) fano B v90 82b25052 g4: us L core_destroyed r134
+  Ti us/them: r50 100/200 r100 110/580 end 110/830
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 5 (by r50 5, r100 5, r200 5) first [0, 1, 2, 3, 4] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r30(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 6 (our half 6): r13(11,7)d4, r15(7,10)d4, r49(11,14)d2, r63(8,10)d3, r77(8,12)d3, r112(13,8)d3
+  them sentinel 2 (our half 2): r69(10,13)d1x84, r91(6,12)d5x124
+  them gunner 7 (our half 6): r22(9,12)d2x34, r54(6,15)d5x68, r92(14,5)d6x101, r100(10,13)d1, r118(12,8)d3, r130(10,10)d1
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 16, launcher 1, spike 9, mine 6
+  their builders within 6 of our core: 5, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r53(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 10, conveyor<-gunner 4, spike<-gunner 3, harvester<-gunner 2, spike<-spike 2, builder_bot<-spike 1, launcher<-spike 1, mine<-spike 1, spike<-sentinel 1, builder_bot<-gunner 1
+  our lost by r100 {'conveyor': 8, 'harvester': 2, 'spike': 5, 'launcher': 1, 'builder_bot': 1} | r200 {'conveyor': 14, 'builder_bot': 2, 'harvester': 2, 'spike': 6, 'launcher': 1, 'mine': 1}
+  our harvesters died: r59(7,14)<-gunner, r98(14,7)<-gunner
+  first core damage r76 by sentinel; core hp r133 0
+  their sentinel/gunner within 6 of our core: 9, born [(22, 'g', 9, 12), (44, 'g', 8, 6), (54, 'g', 6, 15), (69, 's', 10, 13), (91, 's', 6, 12), (92, 'g', 14, 5), (100, 'g', 10, 13), (118, 'g', 12, 8)]
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (40, 'sp', 10, 8)]
+== O(1) fano B v90 cd41f77b g2: us L core_destroyed r173
+  Ti us/them: r50 60/170 r100 110/550 r150 110/920 end 110/1090
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 6 (by r50 5, r100 6, r200 6) first [0, 1, 2, 3, 4, 98] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r44(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 7 (our half 6): r13(11,7)d4x48, r15(7,10)d4, r30(8,15)d3, r68(11,7)d4, r74(10,9)d2, r126(9,13)d2
+  them sentinel 1 (our half 1): r140(8,12)d3
+  them gunner 8 (our half 5): r21(8,13)d3x27, r37(9,14)d2x73, r80(12,15)d3x107, r86(13,13)d1, r109(10,13)d1x140
+  them mine 1 (our half 1): r65(9,7)d4
+  our builds: harvester 2, conveyor 19, launcher 1, spike 11, mine 6
+  their landings on our half 1: r21(8,8)d3
+  their builders within 6 of our core: 6, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r97(8,5)']
+  our lost (enemy-attributed only shown with killer): spike<-gunner 9, conveyor<-spike 9, conveyor<-gunner 4, builder_bot<-gunner 3, spike<-gunner/spike 1, mine<-mine 1, harvester<-spike 1, builder_bot<-gunner/spike 1, mine<-spike 1, spike<-spike 1
+  our lost by r100 {'launcher': 1, 'spike': 7, 'conveyor': 12, 'mine': 1, 'harvester': 1} | r200 {'launcher': 1, 'spike': 11, 'conveyor': 13, 'mine': 2, 'harvester': 1, 'builder_bot': 4}
+  our harvesters died: r31(7,14)<-spike
+  first core damage r59 by gunner; core hp r172 0
+  their sentinel/gunner within 6 of our core: 9, born [(21, 'g', 8, 13), (37, 'g', 9, 14), (58, 'g', 8, 6), (80, 'g', 12, 15), (86, 'g', 13, 13), (109, 'g', 10, 13), (140, 's', 8, 12), (144, 'g', 7, 6)]
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (35, 'sp', 10, 8), (145, 'sp', 7, 5), (150, 'sp', 8, 5)]
+== O(1) fano B v92 55da9aeb g3: us L core_destroyed r134
+  Ti us/them: r50 100/200 r100 110/580 end 110/830
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 5 (by r50 5, r100 5, r200 5) first [0, 1, 2, 3, 4] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r30(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 6 (our half 6): r13(11,7)d4, r15(7,10)d4, r49(11,14)d2, r63(8,10)d3, r77(8,12)d3, r112(13,8)d3
+  them sentinel 2 (our half 2): r69(10,13)d1x84, r91(6,12)d5x124
+  them gunner 7 (our half 6): r22(9,12)d2x34, r54(6,15)d5x68, r92(14,5)d6x101, r100(10,13)d1, r118(12,8)d3, r130(10,10)d1
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 16, launcher 1, spike 9, mine 6
+  their builders within 6 of our core: 5, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r53(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 10, conveyor<-gunner 4, spike<-gunner 3, harvester<-gunner 2, spike<-spike 2, launcher<-spike 1, builder_bot<-spike 1, spike<-sentinel 1, builder_bot<-gunner 1, mine<-spike 1
+  our lost by r100 {'launcher': 1, 'conveyor': 8, 'spike': 5, 'builder_bot': 1, 'harvester': 2} | r200 {'launcher': 1, 'builder_bot': 2, 'conveyor': 14, 'spike': 6, 'harvester': 2, 'mine': 1}
+  our harvesters died: r59(7,14)<-gunner, r98(14,7)<-gunner
+  first core damage r76 by sentinel; core hp r133 0
+  their sentinel/gunner within 6 of our core: 9, born [(22, 'g', 9, 12), (44, 'g', 8, 6), (54, 'g', 6, 15), (69, 's', 10, 13), (91, 's', 6, 12), (92, 'g', 14, 5), (100, 'g', 10, 13), (118, 'g', 12, 8)]
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (40, 'sp', 10, 8)]
+== O(1) fano B v92 bb619363 g5: us L core_destroyed r190
+  Ti us/them: r50 60/170 r100 60/510 r150 60/890 end 60/1180
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 6 (by r50 5, r100 6, r200 6) first [0, 1, 2, 3, 4, 81] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 152, 168]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r36(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 10 (our half 10): r13(11,7)d4, r15(7,10)d4x48, r30(8,15)d3, r45(7,8)d4, r74(11,14)d2, r105(9,10)d2, r113(8,11)d3x118, r171(12,8)d3, r177(10,9)d2, r185(8,11)d3
+  them gunner 5 (our half 5): r21(8,13)d3x27, r50(13,13)d1, r66(12,8)d3x102, r97(10,10)d1x179, r174(15,6)d5
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 16, launcher 1, spike 6, mine 7
+  their landings on our half 1: r21(8,8)d3
+  their builders within 6 of our core: 6, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r73(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 11, builder_bot<-gunner 5, conveyor<-gunner 4, mine<-spike 2, spike<-spike 2, spike<-gunner 2, mine<-mine 1, harvester<-gunner 1, builder_bot<-gunner/spike 1, harvester<-spike 1
+  our lost by r100 {'mine': 3, 'conveyor': 11, 'spike': 3, 'builder_bot': 1, 'launcher': 1, 'harvester': 1} | r200 {'builder_bot': 6, 'mine': 3, 'conveyor': 15, 'spike': 4, 'harvester': 2, 'launcher': 1}
+  our harvesters died: r31(7,14)<-spike, r186(14,7)<-gunner
+  first core damage r51 by gunner; core hp r189 0
+  their sentinel/gunner within 6 of our core: 5, born [(21, 'g', 8, 13), (50, 'g', 13, 13), (66, 'g', 12, 8), (97, 'g', 10, 10), (174, 'g', 15, 6)]
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (35, 'sp', 8, 9)]
+== O(1) fano B v93 3a8dc32c g4: us L core_destroyed r211
+  Ti us/them: r50 60/170 r100 110/550 r150 110/920 r200 110/1300 end 110/1370
+  they lead >=50 for good from r37 (us 60 / them 110)
+  builders them 6 (by r50 5, r100 6, r200 6) first [0, 1, 2, 3, 4, 90] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 184]
+  their harvesters 4 (r100 4, r200 4) first ['r7(8,1)', 'r11(6,7)', 'r14(1,8)', 'r44(4,10)']; on our half []
+  our harvesters 2 (r100 2, r200 2) first ['r12(14,7)', 'r13(7,14)']
+  them spike 7 (our half 7): r13(11,7)d4x48, r15(7,10)d4, r30(8,15)d3, r68(11,7)d4, r81(11,14)d2, r106(9,9)d2, r124(13,8)d3
+  them sentinel 1 (our half 1): r142(12,8)d3
+  them gunner 8 (our half 7): r21(8,13)d3x27, r37(9,14)d2x76, r75(13,13)d1, r97(13,6)d5x105, r116(10,8)d3x147, r149(10,10)d1, r162(13,10)d1x183
+  them mine 4 (our half 1): r65(9,7)d4
+  our builds: harvester 2, conveyor 19, launcher 1, spike 8, mine 6
+  their landings on our half 1: r21(8,8)d3
+  their builders within 6 of our core: 6, first ['r5(5,5)', 'r6(5,6)', 'r8(5,5)', 'r22(7,5)', 'r97(6,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 11, conveyor<-gunner 7, builder_bot<-gunner 4, spike<-gunner 4, mine<-spike 2, mine<-mine 1, spike<-gunner/spike 1, spike<-spike 1, harvester<-gunner 1, harvester<-spike 1
+  our lost by r100 {'mine': 1, 'conveyor': 12, 'spike': 4, 'launcher': 1, 'harvester': 1} | r200 {'mine': 3, 'builder_bot': 4, 'conveyor': 18, 'spike': 6, 'launcher': 1, 'harvester': 2}
+  our harvesters died: r31(7,14)<-spike, r102(14,7)<-gunner
+  first core damage r59 by gunner; core hp r210 0
+  their sentinel/gunner within 6 of our core: 9, born [(21, 'g', 8, 13), (37, 'g', 9, 14), (58, 'g', 8, 6), (75, 'g', 13, 13), (97, 'g', 13, 6), (116, 'g', 10, 8), (142, 's', 12, 8), (149, 'g', 10, 10)]
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (35, 'sp', 10, 8)]
