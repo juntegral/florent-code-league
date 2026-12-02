@@ -2194,6 +2194,10 @@ _g("pocket")
 #   sees an enemy builder in opts "zone" - it builds my launcher on L, is thrown onto T, builds my
 #   spike on S and stays on T healing it (pocket.py docstring). Meant only for a seat set MAPCFG["<map>@<core x>,<core y>"].
 #   Marks: DL pocket.spike spawn / launcher / throw / land / spike / heal / free / skip.
+#   v134 opts "walk" (L None): no launcher - the first core turn of rounds R..by on which my core sees an enemy building
+#   on T or an enemy builder on S, it spawns one builder on s that walks to and spikes each listed tile in turn, then
+#   plays on as a normal builder (docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md; marks "spawn walk", "spike walk",
+#   "free walk done|clear|time").
 #   왜: tjorn (7,10) / (14,10): a sentinel there shoots the seat's core and only a builder on (8,10) / (13,10) reaches
 #   it (tools/chokes.py: deg4 1); TF throws a builder there by r8 and builds that sentinel at r9 in every server tjorn
 #   game since v76 (A 19/19, B 19/19). User review 2026-12-02 00:2x ("스파이크를 먼저 그 길목에 배치").

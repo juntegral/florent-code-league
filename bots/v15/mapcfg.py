@@ -612,3 +612,19 @@ for _k in ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso
 # there); TF puppets 16/16 won by both; every game without the r5 DROP was the base's game. Kept as a comment:
 # MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 14), (5, 13), (7, 10), (8, 10),
 #                                                                              {"late": True, "by": 8, "quiet": 5})})
+
+# v134 (docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md, experiments/2026-12-02-v134-tjorn-a-pocket-spike/): tjorn seat A
+# only (core (3,13)) - seat B's own answer to the (7,10) pocket sentinel, given to seat A. Seat B kills TF's mirror
+# sentinel (14,10) by r25 in 19/19 server games through defense.rush: a builder the core spawns at r8-10 after the race
+# drop opens the rush on it (r9), spikes (15,9) r16 and builds a counter-sentinel (local (16,8) r25). Seat A has neither
+# a free builder then (its four race builders keep the v84 order to r71) nor ammo (no Voltium harvester before r60): its
+# first spike there came at r50 (server 2bda05fc g5: (6,9) r51), and TF's (7,10) sentinel lived r9-60 in all 18 server
+# losses (25 shots, 450 damage on my core, my Ti collected at r100 0). pocket.spike "walk": the first core turn of r6-r30
+# on which my core sees an enemy building on (7,10) (TF: its r9 sentinel), it spawns one builder on (5,12); it spikes
+# (6,11) from (5,11) / (6,12), then (6,9) from (5,9) - the two tiles of my side that strike (7,10) (r2 2; 6 a round
+# against one healer's 4) - unless the pocket is already clear, then plays on as a normal builder. A game with no enemy
+# building on (7,10) by r30 is the base's game (RUSHT r77, CUTT r445+, Fable r151 come later; SENTRY's builder only
+# passes (8,10) at r25). Marks: DL
+# pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
+                                                                             {"walk": ((6, 11), (6, 9)), "by": 30})})

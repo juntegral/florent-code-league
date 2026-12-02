@@ -34,6 +34,21 @@ builds on (7,10) at r9), spike (8,10) when TF steps off.
 opts "racer" (tested on tjorn A, left off): no spawn and no gate; the builder of mine that stands on s on a round
 R..by and sees an enemy builder inside "zone" (x0, y0, x1, y1) builds the launcher on L itself (Racer class); with no
 such enemy it plays its own turn, so the game is the base's game.
+opts "walk" (v134, docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md): seat B's own answer for seat A. No launcher, no
+throw: the value is (R, s, None, T, S, {"walk": (g1, g2, ...), "by": R1, "for": N}). On each core turn of rounds R..R1
+the core looks at T; the first round it sees an enemy building on T (a builder only passing over S does not count: the
+SENTRY archetype's stands on (8,10) at r25 and builds nothing there) it spawns one builder on ring tile s (stock >=
+builder + one spike per listed tile + keep, else again next round; once a game). That builder (first turn on s, rounds
+R+1..R1+1, an enemy building on T or an enemy builder on S in its sight) walks to an orthogonal neighbour of each listed tile g in turn and builds my spike on
+g (a tile that already holds my spike or any other building is passed over; a tile not built within TRY_WALK rounds is
+passed over), then plays on as a normal builder (builder.Builder); it plays on as a normal builder at once when it sees
+neither an enemy building on T nor an enemy builder on S ("clear": the next spike is not needed), and after N rounds
+("for", default 25) whatever is left. On tjorn A (core (3,13)) the tiles are (6,11) and (6,9), the two of my side that strike
+(7,10) (r2 2; (7,10)'s other two, (8,10) (8,11), lie behind the wall): with both, 6 a round against the 4 a round one
+healer on (8,10) gives back (R-SPK-01, R-HEAL-01). Seat B does it already through defense.rush (spike (15,9) r16 by a
+builder spawned r8-10 after the race drop, counter-sentinel r25); seat A has no free builder then (its four race
+builders keep their order to r71) and no ammo (no Voltium harvester before r60), so its first spike came at r50.
+A game in which nobody holds T or S by R1 is the base's game, bit for bit.
 opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
 launcher may throw, default R + 3); "quiet" (once the spike stands whole and no enemy builder has been in sight for this
 many rounds, the pocket builder self-destructs: its +20% scale and its builder slot go back; None = it stays).
@@ -46,15 +61,36 @@ from run_dlog import dl
 
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 TRAP = 10           # rounds after landing without my spike on S before the builder self-destructs
+TRY_WALK = 12       # v134 "walk": rounds one listed tile may take (walk + build) before it is passed over
+BFS_CAP = 300       # v134 "walk": tiles one walk flood may visit
 
 
 def seat(cfg):
     v = cfg["pocket"]["spike"]
     if not v:
         return None
-    R, s, L, T, S = v[0], tuple(v[1]), tuple(v[2]), tuple(v[3]), tuple(v[4])
+    R, s, T, S = v[0], tuple(v[1]), tuple(v[3]), tuple(v[4])
+    L = tuple(v[2]) if v[2] is not None else None     # v134 "walk": no launcher
     o = v[5] if len(v) > 5 else {}
     return R, s, L, T, S, o
+
+
+def held(ct, T, S, built=False):
+    """v134 "walk": True when I see an enemy building on T or (built False) an enemy builder on S."""
+    me = ct.get_team()
+    try:
+        pt, ps = _P(T), _P(S)
+        if ct.is_in_vision(pt):
+            i = ct.get_tile_building_id(pt)
+            if i is not None and ct.get_team(i) != me:
+                return True
+        if not built and ct.is_in_vision(ps):
+            i = ct.get_tile_builder_bot_id(ps)
+            if i is not None and ct.get_team(i) != me:
+                return True
+    except Exception:
+        return False
+    return False
 
 
 def racer(cfg):
@@ -102,6 +138,11 @@ def make_unit(ct, cfg, make_fallback):
     r = ct.get_current_round()
     et = ct.get_entity_type()
     p = ct.get_position()
+    if o.get("walk"):
+        # v134: a builder on its first turn on s in rounds R+1..by+1 while the pocket is held is the one the Hook spawned
+        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= o.get("by", R) + 1 and held(ct, T, S):
+            return PocketWalker(ct, cfg, st, make_fallback)
+        return None
     if et == EntityType.BUILDER_BOT and r == R + 1 and (p.x, p.y) == s and not o.get("racer"):
         return PocketBuilder(ct, cfg, st, make_fallback)
     if et == EntityType.LAUNCHER and (p.x, p.y) == L and R + 1 <= r <= R + 4:
@@ -116,11 +157,22 @@ class Hook:
         self.inner = inner
         self.cfg = cfg
         self.st = seat(cfg)
+        self.walked = False         # v134 "walk": the walker was spawned (once a game)
 
     def __getattr__(self, k):
-        return getattr(self.inner, k)
+        return getattr(self.__dict__["inner"], k)
 
     def turn(self, ct):
+        if self.st is not None and self.st[5].get("walk"):
+            R, s, L, T, S, o = self.st
+            r = ct.get_current_round()
+            if not self.walked and R <= r <= o.get("by", R) and held(ct, T, S, built=True):
+                try:
+                    self.spawn_walker(ct)
+                except Exception:
+                    pass
+            self.inner.turn(ct)
+            return
         if self.st is not None and ct.get_current_round() == self.st[0] and not self.st[5].get("racer"):
             try:
                 self.spawn(ct)
@@ -144,6 +196,145 @@ class Hook:
             return
         ct.spawn_builder(q)
         dl(self.cfg, ct, "pocket.spike", "spawn", "at=%d,%d" % s, s)
+
+    def spawn_walker(self, ct):
+        """v134 "walk": the walker on s, once, when the stock pays a builder and one spike per listed tile (+ keep)."""
+        R, s, L, T, S, o = self.st
+        need = ct.get_builder_bot_cost() + len(o["walk"]) * ct.get_spike_cost() + o.get("keep", 20)
+        q = _P(s)
+        if ct.get_global_resources() < need or not ct.can_spawn(q):
+            return              # tried again next round while the window lasts
+        ct.spawn_builder(q)
+        self.walked = True
+        dl(self.cfg, ct, "pocket.spike", "spawn", "walk at=%d,%d ti=%d" % (s[0], s[1], ct.get_global_resources()), s)
+
+
+class PocketWalker:
+    """v134 "walk": walks to each listed tile's orthogonal neighbour and builds my spike there, then plays on as a normal
+    builder (module docstring)."""
+
+    def __init__(self, ct, cfg, st, make_fallback):
+        self.cfg = cfg
+        self.st = st
+        self.mk = make_fallback
+        self.inner = None
+        self.r0 = ct.get_current_round()
+        self.todo = [tuple(g) for g in st[5]["walk"]]
+        self.t0 = None              # round the head of todo became the head
+        self.stats = {}
+        self.n_mines = 0
+
+    def reset_soft(self):
+        if self.inner is not None and hasattr(self.inner, "reset_soft"):
+            self.inner.reset_soft()
+
+    def __getattr__(self, k):
+        inner = self.__dict__.get("inner")
+        if inner is None:
+            raise AttributeError(k)
+        return getattr(inner, k)
+
+    def turn(self, ct):
+        if self.inner is not None:
+            self.inner.turn(ct)
+            return
+        try:
+            done = self.step(ct)
+        except Exception:
+            done = "error"
+        if done:
+            self.leave(ct, done)
+
+    def step(self, ct):
+        """None while walking or building; else the reason to play on as a normal builder."""
+        o = self.st[5]
+        r = ct.get_current_round()
+        if r > self.r0 + o.get("for", 25):
+            return "time"
+        if not held(ct, self.st[3], self.st[4]):
+            return "clear"          # no enemy building on T, no enemy builder on S: the next spike is not needed
+        me = ct.get_team()
+        while self.todo:
+            g = self.todo[0]
+            if self.t0 is None:
+                self.t0 = r
+            P = _P(g)
+            if ct.is_in_vision(P):
+                b = ct.get_tile_building_id(P)
+                if b is not None:
+                    if ct.get_team(b) != me or ct.get_entity_type(b) != EntityType.SPIKE:
+                        dl(self.cfg, ct, "pocket.spike", "skip", "walk taken", g)
+                    self.todo.pop(0)
+                    self.t0 = None
+                    continue
+            if r - self.t0 > TRY_WALK:
+                dl(self.cfg, ct, "pocket.spike", "skip", "walk late", g)
+                self.todo.pop(0)
+                self.t0 = None
+                continue
+            break
+        if not self.todo:
+            return "done"
+        g = self.todo[0]
+        pos = ct.get_position()
+        if abs(pos.x - g[0]) + abs(pos.y - g[1]) == 1:
+            P = _P(g)
+            if ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P):
+                ct.build_spike(P)
+                dl(self.cfg, ct, "pocket.spike", "spike", "walk at=%d,%d ti=%d" % (g[0], g[1], ct.get_global_resources()), g)
+                self.todo.pop(0)
+                self.t0 = None
+            return None             # built, or wait beside it (a bot on g, the stock, the cooldown)
+        self.walk(ct, pos, g)
+        return None
+
+    def walk(self, ct, pos, g):
+        """One step on a shortest path (4-neighbour, tiles I see as passable) to a free orthogonal neighbour of g."""
+        if ct.get_move_cooldown() > 0:
+            return
+        W, H = ct.get_map_width(), ct.get_map_height()
+
+        def ok(x, y):
+            if not (0 <= x < W and 0 <= y < H):
+                return False
+            P = Position(x, y)
+            try:
+                return ct.is_in_vision(P) and ct.is_tile_passable(P)
+            except Exception:
+                return False
+
+        goals = set((g[0] + a, g[1] + b) for a, b in N4 if ok(g[0] + a, g[1] + b))
+        if not goals:
+            return
+        start = (pos.x, pos.y)
+        prev = {start: None}
+        q = [start]
+        i = 0
+        found = None
+        while i < len(q) and i < BFS_CAP:
+            c = q[i]
+            i += 1
+            if c in goals:
+                found = c
+                break
+            for a, b in N4:
+                n = (c[0] + a, c[1] + b)
+                if n not in prev and ok(n[0], n[1]):
+                    prev[n] = c
+                    q.append(n)
+        if found is None or found == start:
+            return
+        n = found
+        while prev[n] != start:
+            n = prev[n]
+        d = pos.cardinal_direction_to(Position(n[0], n[1]))
+        if ct.can_move(d):
+            ct.move(d)
+
+    def leave(self, ct, why):
+        dl(self.cfg, ct, "pocket.spike", "free", "walk %s" % why, None)
+        self.inner = self.mk(ct)
+        self.inner.turn(ct)
 
 
 class PocketLauncher:
