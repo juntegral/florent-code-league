@@ -60,6 +60,8 @@ class CoreUnit:
         self.pulsers = []
         self.pulse_on = 0
         self.cull = set()         # worker numbers told to self-destruct
+        self.sg_hp = []           # bots.siege (v137): my core's HP of the last 4 rounds
+        self.sg_n = 0             # bots.siege: siege healers spawned this game
         self.pulse_run = 0        # pulsers in the current unbroken run (0: no run)
         self.cull_since = -1
         self.rate = 0.0           # estimated titanium per round arriving at the core through its entrances
@@ -1103,6 +1105,67 @@ class CoreUnit:
         self.last_spawn = r
         return True if raid is None else num
 
+    def siege_step(self, ct, r):
+        """bots.siege (v137, params.py): one healer without a worker number on a free orthogonal ring tile while my core
+        loses HP net, the stock pays two builders + 40 and the healers on the ring are fewer than the damage needs."""
+        hp = ct.get_hp()
+        h = self.sg_hp          # this round's HP is h[-1] (turn appends it), h[0] the HP 3 rounds before
+        if self.eco or self.sg_n >= self.cfg["bots"]["siege"] or len(h) < 4:
+            return
+        rc = self.cfg["race"]
+        if rc["sched"] and not (rc["adopt"] or rc["keep"]):
+            return      # a builder born without S_NEWID would take a race index there (race_sched.make_unit)
+        if hp >= ct.get_max_hp() or hp >= h[0]:
+            return
+        cost = ct.get_builder_bot_cost()
+        ti = ct.get_global_resources()
+        # the answer first: the base spawn's keep (reserve_ti + defend.core_reserve = a counter-sentinel's price while
+        # my core sees an enemy sentinel / gunner within rush_r2; econ.tier's R* when larger) stays in the stock
+        # (local CUTT dovre B s1 without it: the healer at r333 took the price of the second rush spike (24,23), CUTT
+        # put a sentinel on that tile at r360 and it shot my core 250 rounds)
+        keep = self.cfg["bots"]["reserve_ti"] + defend.core_reserve(self.cfg, self, ct)
+        if self.lam_on and self.cfg["lam"]["tier"]:
+            keep = max(keep, self.lam.rstar)
+        if ti < 2 * cost + 40 + keep:
+            return
+        cx, cy = self.cx, self.cy
+        ortho = [(cx - 1, cy), (cx - 1, cy + 1), (cx + 2, cy), (cx + 2, cy + 1),
+                 (cx, cy - 1), (cx + 1, cy - 1), (cx, cy + 2), (cx + 1, cy + 2)]
+        me = ct.get_team()
+        mine = set()
+        reach = set()
+        for u in ct.get_nearby_units():
+            if ct.get_team(u) == me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
+                q = ct.get_position(u)
+                mine.add((q.x, q.y))
+        for b in ct.get_nearby_buildings():
+            if ct.get_team(b) != me and ct.get_entity_type(b) == EntityType.SPIKE:
+                q = ct.get_position(b)
+                for ax in (-1, 0, 1):
+                    for ay in (-1, 0, 1):
+                        reach.add((q.x + ax, q.y + ay))
+        healers = sum(1 for t in ortho if t in mine)
+        dmg = (h[0] - hp) / 3.0 + 4.0 * healers
+        need = int(-(-dmg // 4.0))
+        if healers >= need:
+            return
+        for x, y in ortho:
+            if (x, y) in reach or not (0 <= x < self.W and 0 <= y < self.H):
+                continue
+            p = Position(x, y)
+            if not ct.can_spawn(p):
+                continue
+            ct.spawn_builder(p)
+            self.sg_n += 1
+            self.stats["siege_spawn"] = self.stats.get("siege_spawn", 0) + 1
+            txt = "n=%d ti=%d cost=%d hp=%d drop3=%d healers=%d need=%d" % (self.sg_n, ti, cost, hp, h[0] - hp,
+                                                                            healers, need)
+            dl(self.cfg, ct, "bots.siege", "spawn", txt, (x, y))
+            if self.cfg["debug"]["mark"]:
+                # the core's DL lines stop at DL_CAP_UNIT per unit; this mark is the switch's own and is never capped
+                print("siege-spawn r%d at=%d,%d %s" % (r, x, y, txt))
+            return
+
     # ---- pulse (destroy and rebuild a harvester every round) and culling
     def push_on(self, r):
         """push.from (v35t): the late titanium push is on (off an economy map, from push.from)."""
@@ -1443,8 +1506,14 @@ class CoreUnit:
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
+        if self.cfg["bots"]["siege"]:
+            self.sg_hp.append(ct.get_hp())      # bots.siege (v137): every round, whichever spawn takes the turn
+            if len(self.sg_hp) > 4:
+                self.sg_hp.pop(0)
         if self.hg_cfg and hguard.core_step(self, ct, r):
             dec_claim.assign(self, r, ct)      # home.guard (v128): a guard spawned this turn, no other spawn
         elif self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
+        elif self.cfg["bots"]["siege"]:
+            self.siege_step(ct, r)
         self.write_all(ct, r)

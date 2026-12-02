@@ -684,6 +684,16 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
 
+# v137 (docs/build-v137-builder-count-2026-12-02.md, experiments/2026-12-02-v137-builder-count/): dovre, both seats.
+# bots.siege 3: while my core loses HP net, the stock pays the base spawn's keep + two builders + 40 and the builders on
+# its 8 orthogonal ring tiles are fewer than the damage needs (loss / 3 + 4 per healer, 4 HP a heal), the core spawns a
+# healer without a worker number on a free orthogonal ring tile, above bots.n_max (at most 3 a game). Server v85+ (224
+# distinct games): our core died on dovre with 1,240-1,481 Ti in stock while 6 builders (the n_max cap) lived and 0.7-3.1
+# of them stood where a heal reaches (dovre B TF r551; dovre A Fable r330-338, now v128's cell). Local: fires only where
+# the stock is that rich (mirror dovre B r867-869); W->L 0, the other cells the same game.
+# Marks: stdout "siege-spawn r.. at=x,y n=.. ti=.. ...", DL bots.siege spawn, dot (226, 120, 77).
+MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"bots.siege": 3})
+
 # v140 (docs/build-v140-landing-zone-2026-12-02.md, experiments/2026-12-02-v140-landing-zone/): the landing-tile mines
 # were single-tile counters (user 2026-12-02: a TF that lands one tile beside the mine is not stopped). Threat sets from
 # the v131 movement graph (threat140.py): every tile an r0 builder can stand on by the observed landing round + 2 with
