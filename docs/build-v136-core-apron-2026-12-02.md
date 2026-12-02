@@ -103,6 +103,7 @@ fano B도 처음엔 넣었으나 CUTT 씨앗 2가 W→L(siege가 늦게 켜짐)�
 
 - 다른 칸이 판까지 같은지: FINA(apron 포함)로 dovre B·tjorn A·aland A·senja B·fano B 5판, 모두 같은 판(`res_ident.jsonl`). 머리 빌드(`mkup.py --src bots/v15`, 최종 mapcfg)로 6판 다시 돌려 FIN 팔과 판까지 같음(`res_final.jsonl`; fano B CUTT 2는 머리와 같아짐).
 - 예외 0, 시간 초과 0, 인형 오류 0, 실패 0 (이 짓기의 판 477개 전부).
+- v137(dovre `bots.siege` 3, 일꾼 수)를 합친 뒤 다시 잼(`res_merge.jsonl`, 합친 머리 893ddf1 대 합친 최종): dovre A 9쌍 모두 같은 판, O(1) fano A L→W 그대로, tjorn B o193b 같은 변화. 두 siege(v137 수리꾼 낳기, v136 heal-first 끄기)는 dovre A 시험 판에서 함께 켜지지 않았다(코어가 보초 둘 이상에 맞은 판이 없음) — 서버에서 함께 켜질 때의 맞물림은 미확인.
 - 켜짐: `core.siege fight`는 보초 포위 판(fano A 인형 둘, tjorn B o193b·mirror, fano A SENTRY)에서 켜짐. `spike.trap refuse`는 samso A SPIKER 1판, AP o188a 2회(r180). 표시는 DL 상한(유닛당) 뒤에는 찍히지 않는다.
 - 진 칸이 그대로인 것: tjorn B o193b(L, 코어 r719 → r558: 더 일찍 짐), samso A TF 둘(L), fano A SENTRY(L, Ti 숫자만 바뀜).
 
