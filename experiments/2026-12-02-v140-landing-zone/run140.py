@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "2026-12-01-v122-sognefjord
 import run122  # noqa: E402
 
 _R = run122.R
-for _d in ("experiments/2026-12-01-v120-dovre-b-ore/puppets", "experiments/2026-12-01-v117-zone-guard-rollout/puppets",
+for _d in ("experiments/2026-11-30-v80-tjorn/puppets", "experiments/2026-12-01-v107-deny/puppets",
+           "experiments/2026-12-01-v116-ti-hoard/puppets", "experiments/2026-12-01-v120-dovre-b-ore/puppets", "experiments/2026-12-01-v117-zone-guard-rollout/puppets",
            "experiments/2026-12-01-v126-fano-rush/puppets", "experiments/2026-12-01-v121-samso-a-tf-stop/puppets",
            "experiments/2026-12-01-v123-tjorn-fable/puppets", "experiments/2026-12-02-v130-side-spike/puppets",
            "experiments/2026-12-02-v133-ore-denial/puppets", "experiments/2026-12-02-v128-dovre-a-fable/puppets",

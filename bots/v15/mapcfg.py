@@ -683,3 +683,22 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v140 (docs/build-v140-landing-zone-2026-12-02.md, experiments/2026-12-02-v140-landing-zone/): the landing-tile mines
+# were single-tile counters (user 2026-12-02: a TF that lands one tile beside the mine is not stopped). Threat sets from
+# the v131 movement graph (threat140.py): every tile an r0 builder can stand on by the observed landing round + 2 with
+# 1-4 hops, from which a spike reaches my core-side harvesters / lines. Shifted-landing puppets (the server script with
+# the throw moved to a neighbouring threat tile, mine- and spike-aware) beat the live single mine.
+# sognefjord seat A: (1) race.alt "v140" = the v122 order with a second mine on (8,11), the other r8 landing of TF's r7
+# launcher (13,12) and the most harmful one (its spike (7,11) reaches both core-side harvesters); builder 0 lays (8,11)
+# r5 and (8,12) r7, the order one round later than v122. (2) land.intercept armed only by an enemy builder seen within
+# r2 53 of my core by r12 (only a thrown builder is there that early; the v126 fano B form): spikes beside the landed
+# builder wherever it landed. Marks: "race-alt v140 sognefjord core r0", DL land.intercept arm / spike / go; replay: my
+# mines (8,11) r5, (8,12) r7. Results: the doc, section 5.
+MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140",
+                                                                "land.intercept": (53, 150, 3, 6, (2, 11), None, 0, 12)})
+# tjorn seat B: the v123 mine (13,15) r4 stays; land.intercept armed only by an enemy builder seen within r2 45 of my
+# core (17,13) by r8 (Fable's thrown builder lands r4; walkers come r30+). Fable does not step out of a spike's reach
+# (v126): the intercept spikes kill a builder landed on (13,14) / (13,16) / (12,15) / (12,16) by r26-33. Marks: DL
+# land.intercept arm / spike / go. Results: the doc, section 6.
+MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"land.intercept": (45, 150, 3, 6, (17, 13), None, 0, 8)})
