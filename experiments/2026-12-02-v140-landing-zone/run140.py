@@ -34,15 +34,22 @@ KEEP = "--keep" in sys.argv
 MARKS = ("land.intercept", "side.spike", "land.ring", "lau.snatch", "land.zone", "land.mines", "throw.deny")
 
 
-def _build(sc, basedir, dst, force_ms=False):
+# a slug ending in "+av": the puppet never walks onto these tiles (our landing-mine tiles of the cell; pup_main140 AVOID)
+AVOID_BY = {("sognefjord", "A"): [(8, 11), (8, 12), (8, 13)], ("samso", "A"): [(9, 10), (9, 11)],
+            ("tjorn", "B"): [(13, 15)], ("sognefjord", "B"): [(27, 12)]}
+
+
+def _build(sc, basedir, dst, force_ms=False, avoid=False):
+    if avoid:
+        sc = dict(sc, avoid=AVOID_BY.get((sc["map"], sc["seat"]), []))
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(basedir, dst)
     os.rename(os.path.join(dst, "main.py"), os.path.join(dst, "real_main.py"))
     shutil.copy(os.path.join(HERE, "pup_main140.py"), os.path.join(dst, "main.py"))
     w, h, rows, _ = _R.board(_R.mapcodec.read(os.path.join(_R.MAPS, sc["map"] + ".map26")))
     walls = [[x, y] for y in range(h) for x in range(w) if rows[y][x] in (1, 5)]
-    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react", "lsd", "mineaware", "spikeaware", "patient")
-            if k in sc}
+    keep = {k: sc[k] for k in ("E", "own", "rounds", "bots", "throws", "react", "lsd", "mineaware", "spikeaware", "patient",
+                               "avoid") if k in sc}
     if force_ms:
         keep["mineaware"] = True
         keep["spikeaware"] = True
@@ -53,12 +60,15 @@ def _build(sc, basedir, dst, force_ms=False):
 
 def _pd(S, slug):
     dst = os.path.join(S, "pup140", slug)
-    base = slug[:-3] if slug.endswith("+ms") else slug
+    av = slug.endswith("+av")
+    base = slug[:-3] if av else slug
+    ms = base.endswith("+ms")
+    base = base[:-3] if ms else base
     if not os.path.exists(os.path.join(dst, "pup_cfg.json")):
         for d in _R.PUPS:
             p = os.path.join(ROOT, d, base + ".json.gz")
             if os.path.exists(p):
-                _build(json.loads(gzip.open(p).read()), os.path.join(S, "up", "v75"), dst, slug.endswith("+ms"))
+                _build(json.loads(gzip.open(p).read()), os.path.join(S, "up", "v75"), dst, ms, av)
                 break
     return dst
 

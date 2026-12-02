@@ -51,6 +51,10 @@ REACT = SC.get("react")
 # mines (4,11) (4,10) (4,9); fano A v78 it attacked our mine (3,9) from (2,9) r38-43 (event 'attack'). On, the next
 # step's tile is checked: a mine there is attacked when it is the scripted tile, else walked round.
 MINEAWARE = bool(SC.get("mineaware"))
+# v140: "avoid" = tiles the puppet never walks onto (our landing-mine tiles of the cell). The puppet's mine sense needs
+# action cooldown 0 and missed a mine one step after a throw; server TF built its spike the round after landing (cooldown
+# 0, so it can sense, R-MIN-01). A landing ON the tile (a throw) is not a walk and still sets the mine off.
+AVOID = {tuple(t) for t in SC.get("avoid", [])}
 # v121 (docs/build-v121-samso-a-tf-stop-2026-12-01.md): "spikeaware" = True or absent (off: every older puppet). Server
 # TF never walks into or stands in our spikes' reach (Chebyshev 1): samso A v84-v88 (4 games) its walker at (4,11) r19
 # saw our new spike (4,10) r20, stepped back to (4,12) and walked x=2 / x=1 round all our spikes to (7,1) r40. On, (1) a
@@ -472,7 +476,7 @@ class Player:
 
     def passable(self, t):
         return 0 <= t[0] < MW and 0 <= t[1] < MH and t not in WALLS and t not in ECORE and t not in self.block \
-            and t not in self.bots
+            and t not in self.bots and t not in AVOID
 
     def free_tile(self, t):
         return self.passable(t) and t not in OCORE and t not in self.soft
