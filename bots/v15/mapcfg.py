@@ -576,6 +576,44 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
 
+# v133 arm GS4 (docs/build-v133-ore-denial-2026-12-02.md, experiments/2026-12-02-v133-ore-denial/): sognefjord seat B
+# only (core (32,11)). Learned from TF (user review docs/RULINGS.md 2026-12-02 00:2x; decoded over 114 distinct TF games
+# v80+: a TF barrier stands ON the ore tile, 296 of 297). Every side of sognefjord has only 4 voltium ores, all on the pit
+# edge; in the server games v TF here every core loss (37 of 37) had TF V harvesters from r46-54 (V 380-540 -> 53-117
+# sentinel / gunner shots) and no game with TF V 0 lost the core (6 of 6). Armed only when my first raider, at its first
+# turn (r13), sees an enemy spike on my side of the pit (TF's r9 spike beside my core Ti, every server game since v83);
+# then that hop raider, landed on (14,11) about r21, barriers the four V ore tiles from the stands (15,10) and (15,13)
+# (never from (16,11)/(16,12): the four barriers close those two tiles against the pit) and hops on; nothing after r46.
+# Marks: DL throw.deny gate open|off / build / taken / late; replay: my barriers on (15,11)(16,10)(15,12)(16,13).
+# main 2026-12-02 02:3x: v133 GS4 HELD for the last upload before freeze (TF-only counter, gate = TF r9 spike;
+# TF adapts fast). Un-comment then.
+# _TR133 = MAPCFG["sognefjord"]["throw.raid"]
+# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR133[:3] + tuple(
+#     e[:4] + (dict(e[4], deny=(46, (("b", 16, 10, (15, 10)), ("b", 15, 11, (15, 10)), ("b", 15, 12, (15, 13)),
+#                                    ("b", 16, 13, (15, 13)))), deny_gate=(16, "spike")),)
+#     if tuple(e[0]) == (32, 11) else e for e in _TR133[3:])})
+
+# v127 (docs/build-v127-fano-clankers-o1-2026-12-02.md, experiments/2026-12-02-v127-fano-clankers-o1/): a gated snatch
+# launcher beside the tile where the early raider always stands (choke.mines "L" tile, v127 choke.py). Clankers' r0
+# raider stands (10,7) r13 on seat B (23/23 server games since v75) and (8,5) r7-8 on seat A (16/16); O(1)'s r3 builder
+# stands (10,7) r12 on seat B (6/6). That one builder builds the early spikes that cut my lines (seat B (11,7) r14,
+# (9,12) r22, (11,14) r31 ...; seat A (7,5) r8, (3,6) r14-16, ...): my Ti collected stops at 50 / 10 by r30 and the
+# rest of my passive income goes to the spike war (Ti r1000 50 / 10 against 12,900). Clankers does not walk onto my
+# mines (7 walked deaths in 344 games) but is thrown onto them (56 on the server), O(1) too (42).
+# Seat B: builder 0 (on (11,5) laying (11,4) / (12,5)) opens a gate on an enemy builder within r2 2 of (10,7) in r10-13
+# (server: Clankers (9,6) r11 23/23, O(1) (9,7) r11 6/6; TF first r30, Pantheon r15, Fable's thrown builder r2 < r10)
+# and builds a launcher on (11,6); the v96 seat-B entry (builder 1) is kept as it was.
+# Seat A: builder 3 (born on (5,5), at (6,4) by r6) opens a gate on an enemy builder within r2 2 of (8,6) by r6
+# (server: Clankers (9,7) r4 16/16; TF, Fable, O(1), Cookie never) and builds a launcher on (7,4) (beside (8,5)).
+# Marks: DL choke.mines gate / launcher, DL lau.snatch kill_mine.
+MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"choke.mines": (200, (
+    (11, 11), ((10, 10, "S"), (13, 10, "S"), (10, 13, "S"), (13, 13, "S"), (10, 7, "M"), (9, 7, "M")),
+    {"gate": (15, 18), "n": 1, "nosent": True}), ((11, 11), ((11, 6, "L"),), {"gate": (13, 2), "at": (10, 7), "n": 0,
+                                                                            "from": 10}))})
+MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"choke.mines": (200, (
+    (3, 3), ((5, 5, "S"), (2, 5, "S"), (5, 2, "S"), (2, 2, "S"), (9, 4), (8, 4), (9, 3), (10, 4)),
+    {"gate": (15, 18), "nosent": True}), ((3, 3), ((7, 4, "L"),), {"gate": (6, 2), "at": (8, 6), "n": 3, "from": 4}))})
+
 # v130 (docs/build-v130-side-spike-2026-12-02.md, experiments/2026-12-02-v130-side-spike/): side.spike on five seat cells.
 # User review 2026-12-02 00:2x UTC (a602e411 g6 sognefjord A): an enemy builder posts beside its own spike on my side and
 # mends it while it strikes my lines; my spike goes on the tile that strikes both the builder and its spike, the tile that
@@ -586,7 +624,9 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # Seat keys laid on the existing seat sets (fano A guard.zone / track.*, fano B v126 land.intercept, sognefjord A
 # mines.react / race.alt / unspike.radius 8, hallands B v125 race.alt / unspike.trunk, samso B v119 guard.zone / track.*).
 # Marks: DL side.spike take / build / hit / end.
-for _k in ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
+# main 2026-12-02 01:4x: fano B left out — main safety: fano B vs CUTT s5 loses on core at r203 (v97 base: on Ti at r1000),
+# same shape as the v130 SENTRY note; its only gain was O(1) o192b 0->1/12.
+for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
     MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
 
 # v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):

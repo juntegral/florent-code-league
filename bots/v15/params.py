@@ -275,6 +275,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
     ("choke.mines", "gate"): (228, 120, 77),
+    ("choke.mines", "launcher"): (228, 160, 77),
     ("land.mines", "mine"): (229, 40, 77),
     ("land.mines", "seen"): (229, 80, 77),
     ("land.mines", "rest"): (229, 120, 77),
