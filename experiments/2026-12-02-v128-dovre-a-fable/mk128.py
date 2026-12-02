@@ -28,6 +28,10 @@ ARMS = {
     "G2s": ['MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"home.guard": (150, 4, 3, 10, 2, 30, (2, 2)), '
             '"land.intercept": (50, 10, 3, 6, (2, 2), None, 150, 0, 1, 30)})'],
 }
+# OFF: the merged final folder with the v128 cell taken back out (home.guard / land.intercept off on dovre A) - the
+#    paired base of the final-folder check.
+ARMS["OFF"] = ['MAPCFG["dovre@2,2"] = {k: v for k, v in MAPCFG.get("dovre@2,2", {}).items() '
+               'if k not in ("home.guard", "land.intercept")}']
 ARMS["G3"] = ARMS["G2"]       # same lines, built after the born-from-r_from hold restriction
 ARMS["G3s"] = ARMS["G2s"]
 

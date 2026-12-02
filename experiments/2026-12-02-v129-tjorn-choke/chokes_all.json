@@ -1,0 +1,8568 @@
+{
+ "aland": {
+  "A": {
+   "core": [
+    3,
+    3
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 2,
+    "cut": [
+     [
+      4,
+      8
+     ],
+     [
+      8,
+      4
+     ]
+    ],
+    "front_tiles": 36
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       2,
+       7
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 2,
+     "we": 44
+    },
+    {
+     "cluster": [
+      [
+       5,
+       24
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 22,
+     "we": 24
+    },
+    {
+     "cluster": [
+      [
+       6,
+       14
+      ],
+      [
+       6,
+       15
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 11,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       7,
+       2
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 2,
+     "we": 44
+    },
+    {
+     "cluster": [
+      [
+       14,
+       6
+      ],
+      [
+       15,
+       6
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 11,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       14,
+       16
+      ],
+      [
+       15,
+       14
+      ],
+      [
+       15,
+       15
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 20,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       24,
+       5
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 22,
+     "we": 24
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      9,
+      4
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       10,
+       4
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 4,
+     "we": 40,
+     "tu": 2,
+     "te": 34,
+     "ru": 2,
+     "re": 34,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      4,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       4,
+       10
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "wu": 4,
+     "we": 40,
+     "tu": 2,
+     "te": 34,
+     "ru": 2,
+     "re": 34,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      27,
+      22
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       27,
+       23
+      ],
+      [
+       27,
+       21
+      ]
+     ],
+     "wu": 40,
+     "we": 4,
+     "tu": 34,
+     "te": 2,
+     "ru": 34,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 39,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      22,
+      27
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       27
+      ],
+      [
+       21,
+       27
+      ]
+     ],
+     "wu": 40,
+     "we": 4,
+     "tu": 34,
+     "te": 2,
+     "ru": 34,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 39,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      4
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       11,
+       4
+      ],
+      [
+       9,
+       4
+      ]
+     ],
+     "wu": 5,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      4,
+      10
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       4,
+       11
+      ],
+      [
+       4,
+       9
+      ]
+     ],
+     "wu": 5,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    27,
+    27
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 2,
+    "cut": [
+     [
+      23,
+      27
+     ],
+     [
+      27,
+      23
+     ]
+    ],
+    "front_tiles": 36
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       7,
+       26
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       23,
+       27
+      ],
+      [
+       27,
+       23
+      ]
+     ],
+     "wu": 22,
+     "we": 24
+    },
+    {
+     "cluster": [
+      [
+       16,
+       16
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       17,
+       15
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       23,
+       27
+      ],
+      [
+       27,
+       23
+      ]
+     ],
+     "wu": 20,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       16,
+       25
+      ],
+      [
+       17,
+       25
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       23,
+       27
+      ],
+      [
+       27,
+       23
+      ]
+     ],
+     "wu": 11,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       24,
+       29
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 2,
+     "we": 44
+    },
+    {
+     "cluster": [
+      [
+       25,
+       16
+      ],
+      [
+       25,
+       17
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       23,
+       27
+      ],
+      [
+       27,
+       23
+      ]
+     ],
+     "wu": 11,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       26,
+       7
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       23,
+       27
+      ],
+      [
+       27,
+       23
+      ]
+     ],
+     "wu": 22,
+     "we": 24
+    },
+    {
+     "cluster": [
+      [
+       29,
+       24
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 2,
+     "we": 44
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      27,
+      22
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       27,
+       23
+      ],
+      [
+       27,
+       21
+      ]
+     ],
+     "wu": 4,
+     "we": 40,
+     "tu": 2,
+     "te": 34,
+     "ru": 2,
+     "re": 34,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      22,
+      27
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       27
+      ],
+      [
+       21,
+       27
+      ]
+     ],
+     "wu": 4,
+     "we": 40,
+     "tu": 2,
+     "te": 34,
+     "ru": 2,
+     "re": 34,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      9,
+      4
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       10,
+       4
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "wu": 40,
+     "we": 4,
+     "tu": 34,
+     "te": 2,
+     "ru": 34,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 39,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      4,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       4,
+       10
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "wu": 40,
+     "we": 4,
+     "tu": 34,
+     "te": 2,
+     "ru": 34,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 39,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      27,
+      21
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       27,
+       22
+      ],
+      [
+       27,
+       20
+      ]
+     ],
+     "wu": 5,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      21,
+      27
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       22,
+       27
+      ],
+      [
+       20,
+       27
+      ]
+     ],
+     "wu": 5,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "andoya": {
+  "A": {
+   "core": [
+    2,
+    5
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       0
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       11
+      ],
+      [
+       2,
+       10
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       6,
+       5
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "wu": 2,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       6,
+       14
+      ],
+      [
+       7,
+       14
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 9,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       9,
+       6
+      ],
+      [
+       9,
+       7
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      1,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 3,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      4,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       9,
+       0
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "wu": 10,
+     "we": 1000000,
+     "tu": 4,
+     "te": 1000000,
+     "ru": 4,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 9,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       10,
+       10
+      ],
+      [
+       10,
+       8
+      ]
+     ],
+     "wu": 8,
+     "we": 1000000,
+     "tu": 3,
+     "te": 1000000,
+     "ru": 3,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      8
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 3,
+     "orth": [
+      [
+       9,
+       8
+      ],
+      [
+       10,
+       9
+      ],
+      [
+       10,
+       7
+      ]
+     ],
+     "wu": 7,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 3,
+     "orth": [
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       11
+      ],
+      [
+       10,
+       9
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000,
+     "tu": 3,
+     "te": 1000000,
+     "ru": 3,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 8,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    20,
+    5
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       14,
+       6
+      ],
+      [
+       14,
+       7
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       16,
+       14
+      ],
+      [
+       17,
+       14
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 9,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       5
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       17,
+       4
+      ],
+      [
+       17,
+       6
+      ],
+      [
+       18,
+       5
+      ]
+     ],
+     "wu": 2,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       21,
+       10
+      ],
+      [
+       21,
+       11
+      ],
+      [
+       22,
+       10
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       22,
+       0
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       22,
+       2
+      ],
+      [
+       23,
+       3
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      19,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       0
+      ],
+      [
+       19,
+       1
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      22,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       0
+      ],
+      [
+       22,
+       1
+      ]
+     ],
+     "wu": 4,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 3,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      13,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       14,
+       0
+      ],
+      [
+       13,
+       1
+      ]
+     ],
+     "wu": 10,
+     "we": 1000000,
+     "tu": 4,
+     "te": 1000000,
+     "ru": 4,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 9,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      13,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       13,
+       10
+      ],
+      [
+       13,
+       8
+      ]
+     ],
+     "wu": 8,
+     "we": 1000000,
+     "tu": 3,
+     "te": 1000000,
+     "ru": 3,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      13,
+      8
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 3,
+     "orth": [
+      [
+       14,
+       8
+      ],
+      [
+       13,
+       9
+      ],
+      [
+       13,
+       7
+      ]
+     ],
+     "wu": 7,
+     "we": 1000000,
+     "tu": 2,
+     "te": 1000000,
+     "ru": 2,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      13,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 3,
+     "orth": [
+      [
+       14,
+       10
+      ],
+      [
+       13,
+       11
+      ],
+      [
+       13,
+       9
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000,
+     "tu": 3,
+     "te": 1000000,
+     "ru": 3,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 8,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "dovre": {
+  "A": {
+   "core": [
+    2,
+    2
+   ],
+   "aps": [
+    {
+     "t": [
+      1,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 45,
+     "we": 43
+    },
+    {
+     "t": [
+      1,
+      24
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 46,
+     "we": 44
+    },
+    {
+     "t": [
+      2,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 44,
+     "we": 42
+    },
+    {
+     "t": [
+      3,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 43,
+     "we": 41
+    },
+    {
+     "t": [
+      3,
+      24
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 42,
+     "we": 40
+    },
+    {
+     "t": [
+      3,
+      25
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 6,
+     "ore_lost": 1,
+     "wu": 41,
+     "we": 39
+    },
+    {
+     "t": [
+      3,
+      26
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 7,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 38
+    },
+    {
+     "t": [
+      3,
+      27
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 8,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 37
+    },
+    {
+     "t": [
+      3,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 15,
+     "ore_lost": 1,
+     "wu": 37,
+     "we": 35
+    },
+    {
+     "t": [
+      4,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 16,
+     "ore_lost": 1,
+     "wu": 36,
+     "we": 34
+    },
+    {
+     "t": [
+      5,
+      27
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 19,
+     "ore_lost": 1,
+     "wu": 33,
+     "we": 31
+    },
+    {
+     "t": [
+      5,
+      28
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 18,
+     "ore_lost": 1,
+     "wu": 34,
+     "we": 32
+    },
+    {
+     "t": [
+      5,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 17,
+     "ore_lost": 1,
+     "wu": 35,
+     "we": 33
+    },
+    {
+     "t": [
+      7,
+      13
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 13,
+     "we": 39
+    },
+    {
+     "t": [
+      7,
+      14
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 14,
+     "we": 40
+    },
+    {
+     "t": [
+      11,
+      12
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 29
+    },
+    {
+     "t": [
+      12,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 39
+    },
+    {
+     "t": [
+      13,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 38
+    },
+    {
+     "t": [
+      15,
+      8
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 29
+    },
+    {
+     "t": [
+      15,
+      9
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 16,
+     "we": 28
+    },
+    {
+     "t": [
+      15,
+      21
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 28,
+     "we": 16
+    },
+    {
+     "t": [
+      15,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 29,
+     "we": 17
+    },
+    {
+     "t": [
+      17,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 38,
+     "we": 17
+    },
+    {
+     "t": [
+      18,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 18
+    },
+    {
+     "t": [
+      19,
+      18
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 29,
+     "we": 19
+    },
+    {
+     "t": [
+      23,
+      16
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 14
+    },
+    {
+     "t": [
+      23,
+      17
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 13
+    },
+    {
+     "t": [
+      25,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 17,
+     "ore_lost": 1,
+     "wu": 33,
+     "we": 35
+    },
+    {
+     "t": [
+      25,
+      2
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 18,
+     "ore_lost": 1,
+     "wu": 32,
+     "we": 34
+    },
+    {
+     "t": [
+      25,
+      3
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 19,
+     "ore_lost": 1,
+     "wu": 31,
+     "we": 33
+    },
+    {
+     "t": [
+      26,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 16,
+     "ore_lost": 1,
+     "wu": 34,
+     "we": 36
+    },
+    {
+     "t": [
+      27,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 15,
+     "ore_lost": 1,
+     "wu": 35,
+     "we": 37
+    },
+    {
+     "t": [
+      27,
+      3
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 8,
+     "ore_lost": 1,
+     "wu": 37,
+     "we": 39
+    },
+    {
+     "t": [
+      27,
+      4
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 7,
+     "ore_lost": 1,
+     "wu": 38,
+     "we": 40
+    },
+    {
+     "t": [
+      27,
+      5
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 6,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 41
+    },
+    {
+     "t": [
+      27,
+      6
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 42
+    },
+    {
+     "t": [
+      27,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 41,
+     "we": 43
+    },
+    {
+     "t": [
+      28,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 42,
+     "we": 44
+    },
+    {
+     "t": [
+      29,
+      6
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 44,
+     "we": 46
+    },
+    {
+     "t": [
+      29,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 43,
+     "we": 45
+    }
+   ],
+   "front_cut": {
+    "flow": 4,
+    "cut": null,
+    "front_tiles": 23
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       5
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 1,
+     "we": 46
+    },
+    {
+     "cluster": [
+      [
+       5,
+       1
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 1,
+     "we": 46
+    },
+    {
+     "cluster": [
+      [
+       7,
+       15
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       7,
+       13
+      ]
+     ],
+     "wu": 15,
+     "we": 41
+    },
+    {
+     "cluster": [
+      [
+       11,
+       1
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       13,
+       1
+      ]
+     ],
+     "wu": 19,
+     "we": 40
+    },
+    {
+     "cluster": [
+      [
+       11,
+       11
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       11,
+       12
+      ]
+     ],
+     "wu": 20,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       13,
+       14
+      ],
+      [
+       13,
+       16
+      ],
+      [
+       14,
+       14
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 19,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       15,
+       7
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       15,
+       9
+      ]
+     ],
+     "wu": 18,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       29,
+       5
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       25,
+       3
+      ]
+     ],
+     "wu": 45,
+     "we": 47
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      7,
+      3
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "wu": 5,
+     "we": 42,
+     "tu": 2,
+     "te": 36,
+     "ru": 2,
+     "re": 36,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      6,
+      7
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       7,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "wu": 6,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      7,
+      7
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       8,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "wu": 7,
+     "we": 38,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      7,
+      2
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "wu": 4,
+     "we": 43,
+     "tu": 2,
+     "te": 37,
+     "ru": 2,
+     "re": 37,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      6,
+      5
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       7,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "wu": 3,
+     "we": 41,
+     "tu": 2,
+     "te": 35,
+     "ru": 2,
+     "re": 35,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 2,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      3,
+      8
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       3,
+       9
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "wu": 4,
+     "we": 41,
+     "tu": 2,
+     "te": 35,
+     "ru": 2,
+     "re": 35,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    27,
+    27
+   ],
+   "aps": [
+    {
+     "t": [
+      1,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 43,
+     "we": 45
+    },
+    {
+     "t": [
+      1,
+      24
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 44,
+     "we": 46
+    },
+    {
+     "t": [
+      2,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 42,
+     "we": 44
+    },
+    {
+     "t": [
+      3,
+      23
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 41,
+     "we": 43
+    },
+    {
+     "t": [
+      3,
+      24
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 42
+    },
+    {
+     "t": [
+      3,
+      25
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 6,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 41
+    },
+    {
+     "t": [
+      3,
+      26
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 7,
+     "ore_lost": 1,
+     "wu": 38,
+     "we": 40
+    },
+    {
+     "t": [
+      3,
+      27
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 8,
+     "ore_lost": 1,
+     "wu": 37,
+     "we": 39
+    },
+    {
+     "t": [
+      3,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 15,
+     "ore_lost": 1,
+     "wu": 35,
+     "we": 37
+    },
+    {
+     "t": [
+      4,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 16,
+     "ore_lost": 1,
+     "wu": 34,
+     "we": 36
+    },
+    {
+     "t": [
+      5,
+      27
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 19,
+     "ore_lost": 1,
+     "wu": 31,
+     "we": 33
+    },
+    {
+     "t": [
+      5,
+      28
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 18,
+     "ore_lost": 1,
+     "wu": 32,
+     "we": 34
+    },
+    {
+     "t": [
+      5,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 17,
+     "ore_lost": 1,
+     "wu": 33,
+     "we": 35
+    },
+    {
+     "t": [
+      7,
+      13
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 13
+    },
+    {
+     "t": [
+      7,
+      14
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 14
+    },
+    {
+     "t": [
+      11,
+      12
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 29,
+     "we": 19
+    },
+    {
+     "t": [
+      12,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 18
+    },
+    {
+     "t": [
+      13,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 38,
+     "we": 17
+    },
+    {
+     "t": [
+      15,
+      8
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 29,
+     "we": 17
+    },
+    {
+     "t": [
+      15,
+      9
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 28,
+     "we": 16
+    },
+    {
+     "t": [
+      15,
+      21
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 16,
+     "we": 28
+    },
+    {
+     "t": [
+      15,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 29
+    },
+    {
+     "t": [
+      17,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 38
+    },
+    {
+     "t": [
+      18,
+      29
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 39
+    },
+    {
+     "t": [
+      19,
+      18
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 29
+    },
+    {
+     "t": [
+      23,
+      16
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 14,
+     "we": 40
+    },
+    {
+     "t": [
+      23,
+      17
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 13,
+     "we": 39
+    },
+    {
+     "t": [
+      25,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 17,
+     "ore_lost": 1,
+     "wu": 35,
+     "we": 33
+    },
+    {
+     "t": [
+      25,
+      2
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 18,
+     "ore_lost": 1,
+     "wu": 34,
+     "we": 32
+    },
+    {
+     "t": [
+      25,
+      3
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 19,
+     "ore_lost": 1,
+     "wu": 33,
+     "we": 31
+    },
+    {
+     "t": [
+      26,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 16,
+     "ore_lost": 1,
+     "wu": 36,
+     "we": 34
+    },
+    {
+     "t": [
+      27,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 15,
+     "ore_lost": 1,
+     "wu": 37,
+     "we": 35
+    },
+    {
+     "t": [
+      27,
+      3
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 8,
+     "ore_lost": 1,
+     "wu": 39,
+     "we": 37
+    },
+    {
+     "t": [
+      27,
+      4
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 7,
+     "ore_lost": 1,
+     "wu": 40,
+     "we": 38
+    },
+    {
+     "t": [
+      27,
+      5
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 6,
+     "ore_lost": 1,
+     "wu": 41,
+     "we": 39
+    },
+    {
+     "t": [
+      27,
+      6
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 42,
+     "we": 40
+    },
+    {
+     "t": [
+      27,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 43,
+     "we": 41
+    },
+    {
+     "t": [
+      28,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 44,
+     "we": 42
+    },
+    {
+     "t": [
+      29,
+      6
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 46,
+     "we": 44
+    },
+    {
+     "t": [
+      29,
+      7
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 45,
+     "we": 43
+    }
+   ],
+   "front_cut": {
+    "flow": 4,
+    "cut": null,
+    "front_tiles": 23
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       25
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       5,
+       27
+      ]
+     ],
+     "wu": 45,
+     "we": 47
+    },
+    {
+     "cluster": [
+      [
+       15,
+       23
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       15,
+       21
+      ]
+     ],
+     "wu": 18,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       16,
+       15
+      ],
+      [
+       16,
+       16
+      ],
+      [
+       17,
+       14
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 19,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       19,
+       19
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       19,
+       18
+      ]
+     ],
+     "wu": 20,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       19,
+       29
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       17,
+       29
+      ]
+     ],
+     "wu": 19,
+     "we": 40
+    },
+    {
+     "cluster": [
+      [
+       23,
+       15
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       23,
+       17
+      ]
+     ],
+     "wu": 15,
+     "we": 41
+    },
+    {
+     "cluster": [
+      [
+       25,
+       29
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 1,
+     "we": 46
+    },
+    {
+     "cluster": [
+      [
+       29,
+       25
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 1,
+     "we": 46
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      23,
+      23
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       24,
+       23
+      ],
+      [
+       22,
+       23
+      ]
+     ],
+     "wu": 7,
+     "we": 38,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      24,
+      23
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       23
+      ],
+      [
+       23,
+       23
+      ]
+     ],
+     "wu": 6,
+     "we": 39,
+     "tu": 2,
+     "te": 33,
+     "ru": 2,
+     "re": 33,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      23,
+      27
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       26
+      ]
+     ],
+     "wu": 5,
+     "we": 42,
+     "tu": 2,
+     "te": 36,
+     "ru": 2,
+     "re": 36,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      27,
+      22
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       27,
+       23
+      ],
+      [
+       27,
+       21
+      ]
+     ],
+     "wu": 4,
+     "we": 41,
+     "tu": 2,
+     "te": 35,
+     "ru": 2,
+     "re": 35,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      24,
+      25
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       25
+      ],
+      [
+       23,
+       25
+      ]
+     ],
+     "wu": 3,
+     "we": 41,
+     "tu": 2,
+     "te": 35,
+     "ru": 2,
+     "re": 35,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 2,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      23,
+      28
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       29
+      ],
+      [
+       23,
+       27
+      ]
+     ],
+     "wu": 4,
+     "we": 43,
+     "tu": 2,
+     "te": 37,
+     "ru": 2,
+     "re": 37,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 3,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "fano": {
+  "A": {
+   "core": [
+    3,
+    3
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 44
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       8
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 11
+    },
+    {
+     "cluster": [
+      [
+       4,
+       10
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       4,
+       11
+      ]
+     ],
+     "wu": 5,
+     "we": 7
+    },
+    {
+     "cluster": [
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 3,
+     "we": 6
+    },
+    {
+     "cluster": [
+      [
+       8,
+       1
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 11
+    }
+   ],
+   "candidates": []
+  },
+  "B": {
+   "core": [
+    11,
+    11
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 44
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       7,
+       14
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 11
+    },
+    {
+     "cluster": [
+      [
+       8,
+       8
+      ],
+      [
+       9,
+       8
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 3,
+     "we": 6
+    },
+    {
+     "cluster": [
+      [
+       11,
+       5
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       11,
+       4
+      ],
+      [
+       11,
+       6
+      ],
+      [
+       12,
+       5
+      ]
+     ],
+     "wu": 5,
+     "we": 7
+    },
+    {
+     "cluster": [
+      [
+       14,
+       7
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 11
+    }
+   ],
+   "candidates": []
+  }
+ },
+ "gotland": {
+  "A": {
+   "core": [
+    2,
+    2
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 6,
+    "cut": null,
+    "front_tiles": 46
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 53
+    },
+    {
+     "cluster": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 59
+    },
+    {
+     "cluster": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 53
+    },
+    {
+     "cluster": [
+      [
+       12,
+       12
+      ],
+      [
+       13,
+       12
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 21,
+     "we": 39
+    },
+    {
+     "cluster": [
+      [
+       15,
+       18
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       17,
+       16
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 27,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       25,
+       6
+      ],
+      [
+       25,
+       7
+      ],
+      [
+       26,
+       6
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 25,
+     "we": 32
+    }
+   ],
+   "candidates": []
+  },
+  "B": {
+   "core": [
+    32,
+    32
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 6,
+    "cut": null,
+    "front_tiles": 46
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       9,
+       29
+      ],
+      [
+       10,
+       28
+      ],
+      [
+       10,
+       29
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 25,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       16,
+       20
+      ],
+      [
+       17,
+       19
+      ],
+      [
+       18,
+       18
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 27,
+     "we": 30
+    },
+    {
+     "cluster": [
+      [
+       22,
+       23
+      ],
+      [
+       23,
+       23
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 21,
+     "we": 39
+    },
+    {
+     "cluster": [
+      [
+       25,
+       32
+      ],
+      [
+       26,
+       33
+      ],
+      [
+       26,
+       34
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 53
+    },
+    {
+     "cluster": [
+      [
+       28,
+       29
+      ],
+      [
+       29,
+       28
+      ],
+      [
+       29,
+       29
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 59
+    },
+    {
+     "cluster": [
+      [
+       32,
+       25
+      ],
+      [
+       33,
+       26
+      ],
+      [
+       33,
+       27
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 53
+    }
+   ],
+   "candidates": []
+  }
+ },
+ "hallands": {
+  "A": {
+   "core": [
+    1,
+    1
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 37
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       5,
+       9
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 40
+    },
+    {
+     "cluster": [
+      [
+       5,
+       13
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       9,
+       5
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 40
+    },
+    {
+     "cluster": [
+      [
+       9,
+       9
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       13,
+       5
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       13,
+       15
+      ],
+      [
+       14,
+       14
+      ],
+      [
+       15,
+       13
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 22,
+     "we": 25
+    },
+    {
+     "cluster": [
+      [
+       17,
+       9
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       21,
+       5
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 28
+    }
+   ],
+   "candidates": []
+  },
+  "B": {
+   "core": [
+    28,
+    28
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 37
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       9,
+       25
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       13,
+       21
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       15,
+       16
+      ],
+      [
+       15,
+       17
+      ],
+      [
+       16,
+       16
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 22,
+     "we": 25
+    },
+    {
+     "cluster": [
+      [
+       17,
+       25
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       21,
+       21
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       21,
+       25
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 40
+    },
+    {
+     "cluster": [
+      [
+       25,
+       17
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 12,
+     "we": 36
+    },
+    {
+     "cluster": [
+      [
+       25,
+       21
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 40
+    }
+   ],
+   "candidates": []
+  }
+ },
+ "heimaey": {
+  "A": {
+   "core": [
+    3,
+    5
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 38
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       0,
+       10
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       11
+      ],
+      [
+       1,
+       10
+      ]
+     ],
+     "wu": 6,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       1,
+       18
+      ],
+      [
+       2,
+       18
+      ],
+      [
+       3,
+       17
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 12,
+     "we": 16
+    },
+    {
+     "cluster": [
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 6,
+     "we": 20
+    },
+    {
+     "cluster": [
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       1
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 10,
+     "we": 19
+    },
+    {
+     "cluster": [
+      [
+       15,
+       2
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       14,
+       2
+      ],
+      [
+       15,
+       3
+      ]
+     ],
+     "wu": 12,
+     "we": 15
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      1,
+      8
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       2,
+       8
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "wu": 2,
+     "we": 24,
+     "tu": 2,
+     "te": 20,
+     "ru": 2,
+     "re": 20,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 1,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      0,
+      10
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       11
+      ]
+     ],
+     "wu": 6,
+     "we": 23,
+     "tu": 2,
+     "te": 19,
+     "ru": 2,
+     "re": 19,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 5,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      25,
+      9
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       24,
+       9
+      ],
+      [
+       25,
+       8
+      ]
+     ],
+     "wu": 23,
+     "we": 6,
+     "tu": 19,
+     "te": 2,
+     "ru": 19,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 22,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      24,
+      11
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       11
+      ],
+      [
+       24,
+       12
+      ]
+     ],
+     "wu": 24,
+     "we": 2,
+     "tu": 20,
+     "te": 2,
+     "ru": 20,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      5,
+      14
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       5,
+       13
+      ]
+     ],
+     "wu": 7,
+     "we": 20,
+     "tu": 3,
+     "te": 16,
+     "ru": 3,
+     "re": 16,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      9,
+      11
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       8,
+       11
+      ],
+      [
+       9,
+       12
+      ]
+     ],
+     "wu": 8,
+     "we": 13,
+     "tu": 2,
+     "te": 9,
+     "ru": 2,
+     "re": 9,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    21,
+    13
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 38
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       10,
+       17
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       10,
+       16
+      ],
+      [
+       11,
+       17
+      ]
+     ],
+     "wu": 12,
+     "we": 15
+    },
+    {
+     "cluster": [
+      [
+       13,
+       18
+      ],
+      [
+       13,
+       19
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 10,
+     "we": 19
+    },
+    {
+     "cluster": [
+      [
+       15,
+       17
+      ],
+      [
+       15,
+       18
+      ],
+      [
+       16,
+       17
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 6,
+     "we": 20
+    },
+    {
+     "cluster": [
+      [
+       19,
+       2
+      ],
+      [
+       20,
+       2
+      ],
+      [
+       21,
+       2
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 12,
+     "we": 16
+    },
+    {
+     "cluster": [
+      [
+       25,
+       9
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       24,
+       9
+      ],
+      [
+       25,
+       8
+      ]
+     ],
+     "wu": 6,
+     "we": 23
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      25,
+      9
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       24,
+       9
+      ],
+      [
+       25,
+       8
+      ]
+     ],
+     "wu": 6,
+     "we": 23,
+     "tu": 2,
+     "te": 19,
+     "ru": 2,
+     "re": 19,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 5,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      24,
+      11
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       23,
+       11
+      ],
+      [
+       24,
+       12
+      ]
+     ],
+     "wu": 2,
+     "we": 24,
+     "tu": 2,
+     "te": 20,
+     "ru": 2,
+     "re": 20,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 1,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      1,
+      8
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       2,
+       8
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "wu": 24,
+     "we": 2,
+     "tu": 20,
+     "te": 2,
+     "ru": 20,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      0,
+      10
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       11
+      ]
+     ],
+     "wu": 23,
+     "we": 6,
+     "tu": 19,
+     "te": 2,
+     "ru": 19,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 22,
+     "ore": true,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      20,
+      5
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       20,
+       6
+      ]
+     ],
+     "wu": 7,
+     "we": 20,
+     "tu": 3,
+     "te": 16,
+     "ru": 3,
+     "re": 16,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      16,
+      8
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       17,
+       8
+      ],
+      [
+       16,
+       7
+      ]
+     ],
+     "wu": 8,
+     "we": 13,
+     "tu": 2,
+     "te": 9,
+     "ru": 2,
+     "re": 9,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "inari": {
+  "A": {
+   "core": [
+    2,
+    11
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       2,
+       16
+      ],
+      [
+       2,
+       17
+      ],
+      [
+       3,
+       16
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       4,
+       20
+      ],
+      [
+       4,
+       21
+      ],
+      [
+       5,
+       20
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       13,
+       4
+      ],
+      [
+       13,
+       5
+      ],
+      [
+       14,
+       4
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 14,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       13,
+       18
+      ],
+      [
+       13,
+       19
+      ],
+      [
+       14,
+       18
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 14,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       16,
+       9
+      ],
+      [
+       16,
+       10
+      ],
+      [
+       16,
+       11
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 12,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       1
+      ],
+      [
+       17,
+       2
+      ],
+      [
+       18,
+       1
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       21
+      ],
+      [
+       17,
+       22
+      ],
+      [
+       18,
+       21
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      18,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       17,
+       0
+      ],
+      [
+       18,
+       1
+      ]
+     ],
+     "wu": 24,
+     "we": 1000000,
+     "tu": 18,
+     "te": 1000000,
+     "ru": 18,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 2,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      18,
+      23
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       17,
+       23
+      ],
+      [
+       18,
+       22
+      ]
+     ],
+     "wu": 24,
+     "we": 1000000,
+     "tu": 18,
+     "te": 1000000,
+     "ru": 18,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 2,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    40,
+    11
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       25,
+       1
+      ],
+      [
+       25,
+       2
+      ],
+      [
+       26,
+       1
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       25,
+       21
+      ],
+      [
+       25,
+       22
+      ],
+      [
+       26,
+       21
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       27,
+       9
+      ],
+      [
+       27,
+       10
+      ],
+      [
+       27,
+       11
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 12,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       29,
+       4
+      ],
+      [
+       29,
+       5
+      ],
+      [
+       30,
+       4
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 14,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       29,
+       18
+      ],
+      [
+       29,
+       19
+      ],
+      [
+       30,
+       18
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 14,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       35,
+       2
+      ],
+      [
+       35,
+       3
+      ],
+      [
+       36,
+       2
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       35,
+       20
+      ],
+      [
+       35,
+       21
+      ],
+      [
+       36,
+       20
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       40,
+       6
+      ],
+      [
+       40,
+       7
+      ],
+      [
+       41,
+       6
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       40,
+       16
+      ],
+      [
+       40,
+       17
+      ],
+      [
+       41,
+       16
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      25,
+      0
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       26,
+       0
+      ],
+      [
+       25,
+       1
+      ]
+     ],
+     "wu": 24,
+     "we": 1000000,
+     "tu": 18,
+     "te": 1000000,
+     "ru": 18,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 2,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      23
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       26,
+       23
+      ],
+      [
+       25,
+       22
+      ]
+     ],
+     "wu": 24,
+     "we": 1000000,
+     "tu": 18,
+     "te": 1000000,
+     "ru": 18,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 23,
+     "ore": false,
+     "ore8": 2,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "lofoten": {
+  "A": {
+   "core": [
+    1,
+    1
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 5,
+    "cut": null,
+    "front_tiles": 40
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       3,
+       23
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 21,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 37
+    },
+    {
+     "cluster": [
+      [
+       11,
+       15
+      ],
+      [
+       12,
+       14
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 22
+    },
+    {
+     "cluster": [
+      [
+       15,
+       11
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 22
+    },
+    {
+     "cluster": [
+      [
+       23,
+       3
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 21,
+     "we": 23
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      9,
+      2
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       10,
+       2
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "wu": 6,
+     "we": 37,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      2,
+      9
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       2,
+       10
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "wu": 6,
+     "we": 37,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      10,
+      2
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       11,
+       2
+      ],
+      [
+       9,
+       2
+      ]
+     ],
+     "wu": 7,
+     "we": 36,
+     "tu": 3,
+     "te": 31,
+     "ru": 3,
+     "re": 31,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      9,
+      5
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       10,
+       5
+      ],
+      [
+       8,
+       5
+      ]
+     ],
+     "wu": 8,
+     "we": 34,
+     "tu": 3,
+     "te": 29,
+     "ru": 3,
+     "re": 29,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      5,
+      9
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       5,
+       10
+      ],
+      [
+       5,
+       8
+      ]
+     ],
+     "wu": 8,
+     "we": 34,
+     "tu": 3,
+     "te": 28,
+     "ru": 3,
+     "re": 28,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      2,
+      10
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       2,
+       11
+      ],
+      [
+       2,
+       9
+      ]
+     ],
+     "wu": 7,
+     "we": 36,
+     "tu": 3,
+     "te": 31,
+     "ru": 3,
+     "re": 31,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    25,
+    25
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 5,
+    "cut": null,
+    "front_tiles": 40
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       4,
+       24
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 21,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       12,
+       16
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 22
+    },
+    {
+     "cluster": [
+      [
+       14,
+       14
+      ],
+      [
+       15,
+       13
+      ],
+      [
+       16,
+       12
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 22
+    },
+    {
+     "cluster": [
+      [
+       21,
+       22
+      ],
+      [
+       22,
+       21
+      ],
+      [
+       22,
+       22
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 37
+    },
+    {
+     "cluster": [
+      [
+       24,
+       4
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 21,
+     "we": 23
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      25,
+      18
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       19
+      ],
+      [
+       25,
+       17
+      ]
+     ],
+     "wu": 6,
+     "we": 37,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      18,
+      25
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       19,
+       25
+      ],
+      [
+       17,
+       25
+      ]
+     ],
+     "wu": 6,
+     "we": 37,
+     "tu": 2,
+     "te": 32,
+     "ru": 2,
+     "re": 32,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      17
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       18
+      ],
+      [
+       25,
+       16
+      ]
+     ],
+     "wu": 7,
+     "we": 36,
+     "tu": 3,
+     "te": 31,
+     "ru": 3,
+     "re": 31,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      22,
+      18
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       22,
+       19
+      ],
+      [
+       22,
+       17
+      ]
+     ],
+     "wu": 8,
+     "we": 34,
+     "tu": 3,
+     "te": 28,
+     "ru": 3,
+     "re": 28,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      18,
+      22
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       19,
+       22
+      ],
+      [
+       17,
+       22
+      ]
+     ],
+     "wu": 8,
+     "we": 34,
+     "tu": 3,
+     "te": 29,
+     "ru": 3,
+     "re": 29,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      17,
+      25
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       25
+      ],
+      [
+       16,
+       25
+      ]
+     ],
+     "wu": 7,
+     "we": 36,
+     "tu": 3,
+     "te": 31,
+     "ru": 3,
+     "re": 31,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "oresund": {
+  "A": {
+   "core": [
+    3,
+    9
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       4
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       1,
+       15
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       6,
+       17
+      ],
+      [
+       7,
+       17
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       11,
+       9
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       12,
+       8
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 6,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       12,
+       6
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       11,
+       6
+      ],
+      [
+       12,
+       5
+      ],
+      [
+       12,
+       7
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       12,
+       13
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       11,
+       13
+      ],
+      [
+       12,
+       12
+      ],
+      [
+       12,
+       14
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000
+    }
+   ],
+   "candidates": []
+  },
+  "B": {
+   "core": [
+    25,
+    9
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       17,
+       6
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       17,
+       5
+      ],
+      [
+       17,
+       7
+      ],
+      [
+       18,
+       6
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       8
+      ],
+      [
+       17,
+       11
+      ],
+      [
+       18,
+       9
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 6,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       13
+      ]
+     ],
+     "flow": 3,
+     "cut": [
+      [
+       17,
+       12
+      ],
+      [
+       17,
+       14
+      ],
+      [
+       18,
+       13
+      ]
+     ],
+     "wu": 9,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       20,
+       9
+      ],
+      [
+       20,
+       10
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 4,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       22,
+       2
+      ],
+      [
+       23,
+       2
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       22,
+       17
+      ],
+      [
+       23,
+       17
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 7,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       28,
+       4
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       28,
+       15
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 1000000
+    }
+   ],
+   "candidates": []
+  }
+ },
+ "samso": {
+  "A": {
+   "core": [
+    3,
+    5
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 28
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       0,
+       15
+      ],
+      [
+       0,
+       16
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 10,
+     "we": 29
+    },
+    {
+     "cluster": [
+      [
+       1,
+       18
+      ],
+      [
+       2,
+       18
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 11,
+     "we": 25
+    },
+    {
+     "cluster": [
+      [
+       1,
+       20
+      ],
+      [
+       1,
+       21
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 14,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       7,
+       9
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 4,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       9,
+       11
+      ],
+      [
+       10,
+       10
+      ],
+      [
+       10,
+       11
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 27
+    },
+    {
+     "cluster": [
+      [
+       10,
+       2
+      ],
+      [
+       10,
+       3
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 6,
+     "we": 26
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      12,
+      12
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       11,
+       12
+      ]
+     ],
+     "wu": 12,
+     "we": 29,
+     "tu": 6,
+     "te": 24,
+     "ru": 6,
+     "re": 24,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      14,
+      16
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       13,
+       16
+      ]
+     ],
+     "wu": 18,
+     "we": 27,
+     "tu": 12,
+     "te": 22,
+     "ru": 12,
+     "re": 22,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 17,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    21,
+    19
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 8,
+    "cut": null,
+    "front_tiles": 28
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       15,
+       14
+      ],
+      [
+       15,
+       15
+      ],
+      [
+       16,
+       14
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 27
+    },
+    {
+     "cluster": [
+      [
+       15,
+       22
+      ],
+      [
+       15,
+       23
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 6,
+     "we": 26
+    },
+    {
+     "cluster": [
+      [
+       17,
+       16
+      ],
+      [
+       18,
+       16
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 4,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       23,
+       7
+      ],
+      [
+       24,
+       7
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 11,
+     "we": 25
+    },
+    {
+     "cluster": [
+      [
+       24,
+       4
+      ],
+      [
+       24,
+       5
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 14,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       25,
+       9
+      ],
+      [
+       25,
+       10
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 10,
+     "we": 29
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      13,
+      13
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       14,
+       13
+      ]
+     ],
+     "wu": 12,
+     "we": 29,
+     "tu": 6,
+     "te": 24,
+     "ru": 6,
+     "re": 24,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      11,
+      9
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       12,
+       9
+      ]
+     ],
+     "wu": 18,
+     "we": 27,
+     "tu": 12,
+     "te": 22,
+     "ru": 12,
+     "re": 22,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 17,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "senja": {
+  "A": {
+   "core": [
+    18,
+    3
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 4,
+    "cut": null,
+    "front_tiles": 8
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 14,
+     "we": 33
+    },
+    {
+     "cluster": [
+      [
+       14,
+       5
+      ],
+      [
+       15,
+       5
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 2,
+     "we": 24
+    },
+    {
+     "cluster": [
+      [
+       22,
+       1
+      ],
+      [
+       23,
+       1
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 3,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       22,
+       8
+      ],
+      [
+       23,
+       7
+      ],
+      [
+       23,
+       8
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 14
+    },
+    {
+     "cluster": [
+      [
+       23,
+       10
+      ],
+      [
+       24,
+       10
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 13
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      19,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       9
+      ],
+      [
+       19,
+       10
+      ]
+     ],
+     "wu": 11,
+     "we": 16,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 10,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      19,
+      16
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       16
+      ],
+      [
+       19,
+       15
+      ]
+     ],
+     "wu": 16,
+     "we": 11,
+     "tu": 11,
+     "te": 2,
+     "ru": 11,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 15,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      4
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       5
+      ],
+      [
+       25,
+       3
+      ]
+     ],
+     "wu": 6,
+     "we": 21,
+     "tu": 2,
+     "te": 15,
+     "ru": 2,
+     "re": 15,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      5
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       6
+      ],
+      [
+       25,
+       4
+      ]
+     ],
+     "wu": 7,
+     "we": 20,
+     "tu": 2,
+     "te": 14,
+     "ru": 2,
+     "re": 14,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      8
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       9
+      ],
+      [
+       25,
+       7
+      ]
+     ],
+     "wu": 8,
+     "we": 17,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      9
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       10
+      ],
+      [
+       25,
+       8
+      ]
+     ],
+     "wu": 9,
+     "we": 16,
+     "tu": 3,
+     "te": 10,
+     "ru": 3,
+     "re": 10,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 8,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    18,
+    21
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 4,
+    "cut": null,
+    "front_tiles": 8
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       2,
+       19
+      ],
+      [
+       3,
+       19
+      ],
+      [
+       4,
+       18
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 14,
+     "we": 33
+    },
+    {
+     "cluster": [
+      [
+       14,
+       20
+      ],
+      [
+       15,
+       20
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 2,
+     "we": 24
+    },
+    {
+     "cluster": [
+      [
+       22,
+       17
+      ],
+      [
+       23,
+       17
+      ],
+      [
+       23,
+       18
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 5,
+     "we": 14
+    },
+    {
+     "cluster": [
+      [
+       22,
+       24
+      ],
+      [
+       23,
+       24
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 3,
+     "we": 23
+    },
+    {
+     "cluster": [
+      [
+       23,
+       15
+      ],
+      [
+       24,
+       15
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 8,
+     "we": 13
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      19,
+      16
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       16
+      ],
+      [
+       19,
+       15
+      ]
+     ],
+     "wu": 11,
+     "we": 16,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 10,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      19,
+      9
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       18,
+       9
+      ],
+      [
+       19,
+       10
+      ]
+     ],
+     "wu": 16,
+     "we": 11,
+     "tu": 11,
+     "te": 2,
+     "ru": 11,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 15,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      17
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       18
+      ],
+      [
+       25,
+       16
+      ]
+     ],
+     "wu": 8,
+     "we": 17,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      20
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       21
+      ],
+      [
+       25,
+       19
+      ]
+     ],
+     "wu": 7,
+     "we": 20,
+     "tu": 2,
+     "te": 14,
+     "ru": 2,
+     "re": 14,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 6,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      25,
+      21
+     ],
+     "deg8": 3,
+     "w8": 2,
+     "deg4": 2,
+     "orth": [
+      [
+       25,
+       22
+      ],
+      [
+       25,
+       20
+      ]
+     ],
+     "wu": 6,
+     "we": 21,
+     "tu": 2,
+     "te": 15,
+     "ru": 2,
+     "re": 15,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 5,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      15,
+      14
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       14,
+       14
+      ],
+      [
+       15,
+       15
+      ]
+     ],
+     "wu": 8,
+     "we": 28,
+     "tu": 3,
+     "te": 23,
+     "ru": 3,
+     "re": 23,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 7,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "sognefjord": {
+  "A": {
+   "core": [
+    2,
+    11
+   ],
+   "aps": [
+    {
+     "t": [
+      12,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 1000000
+    },
+    {
+     "t": [
+      12,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 1000000
+    },
+    {
+     "t": [
+      13,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 1000000
+    },
+    {
+     "t": [
+      13,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 1000000
+    },
+    {
+     "t": [
+      14,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 1000000
+    },
+    {
+     "t": [
+      14,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 1000000
+    },
+    {
+     "t": [
+      15,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "t": [
+      15,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "t": [
+      16,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "t": [
+      16,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 21,
+     "we": 1000000
+    }
+   ],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       6,
+       11
+      ],
+      [
+       6,
+       12
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 2,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       8,
+       6
+      ],
+      [
+       9,
+       6
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       8,
+       17
+      ],
+      [
+       9,
+       17
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       15,
+       11
+      ],
+      [
+       15,
+       12
+      ],
+      [
+       16,
+       10
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 11,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       16,
+       2
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       12,
+       1
+      ]
+     ],
+     "wu": 22,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       16,
+       21
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       12,
+       22
+      ]
+     ],
+     "wu": 22,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      7,
+      1
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       8,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "wu": 12,
+     "we": 1000000,
+     "tu": 7,
+     "te": 1000000,
+     "ru": 7,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      7,
+      22
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       8,
+       22
+      ],
+      [
+       6,
+       22
+      ]
+     ],
+     "wu": 12,
+     "we": 1000000,
+     "tu": 7,
+     "te": 1000000,
+     "ru": 7,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      16,
+      1
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       15,
+       1
+      ],
+      [
+       16,
+       2
+      ]
+     ],
+     "wu": 21,
+     "we": 1000000,
+     "tu": 15,
+     "te": 1000000,
+     "ru": 15,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 20,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      16,
+      22
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       15,
+       22
+      ],
+      [
+       16,
+       21
+      ]
+     ],
+     "wu": 21,
+     "we": 1000000,
+     "tu": 15,
+     "te": 1000000,
+     "ru": 15,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 20,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      15,
+      1
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       16,
+       1
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "wu": 20,
+     "we": 1000000,
+     "tu": 14,
+     "te": 1000000,
+     "ru": 14,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 19,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      15,
+      22
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       16,
+       22
+      ],
+      [
+       14,
+       22
+      ]
+     ],
+     "wu": 20,
+     "we": 1000000,
+     "tu": 14,
+     "te": 1000000,
+     "ru": 14,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 19,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    32,
+    11
+   ],
+   "aps": [
+    {
+     "t": [
+      19,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "t": [
+      19,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 1,
+     "ore_lost": 1,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "t": [
+      20,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "t": [
+      20,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 2,
+     "ore_lost": 1,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "t": [
+      21,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 1000000
+    },
+    {
+     "t": [
+      21,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 3,
+     "ore_lost": 1,
+     "wu": 19,
+     "we": 1000000
+    },
+    {
+     "t": [
+      22,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 1000000
+    },
+    {
+     "t": [
+      22,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 4,
+     "ore_lost": 1,
+     "wu": 18,
+     "we": 1000000
+    },
+    {
+     "t": [
+      23,
+      1
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 1000000
+    },
+    {
+     "t": [
+      23,
+      22
+     ],
+     "cuts_enemy": false,
+     "tiles_lost": 5,
+     "ore_lost": 1,
+     "wu": 17,
+     "we": 1000000
+    }
+   ],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       19,
+       2
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       23,
+       1
+      ]
+     ],
+     "wu": 22,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       19,
+       10
+      ],
+      [
+       19,
+       13
+      ],
+      [
+       20,
+       11
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 11,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       19,
+       21
+      ]
+     ],
+     "flow": 1,
+     "cut": [
+      [
+       23,
+       22
+      ]
+     ],
+     "wu": 22,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       26,
+       6
+      ],
+      [
+       27,
+       6
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       26,
+       17
+      ],
+      [
+       27,
+       17
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       29,
+       11
+      ],
+      [
+       29,
+       12
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 2,
+     "we": 1000000
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "D",
+     "t": [
+      28,
+      1
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       29,
+       1
+      ],
+      [
+       27,
+       1
+      ]
+     ],
+     "wu": 12,
+     "we": 1000000,
+     "tu": 7,
+     "te": 1000000,
+     "ru": 7,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      28,
+      22
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       29,
+       22
+      ],
+      [
+       27,
+       22
+      ]
+     ],
+     "wu": 12,
+     "we": 1000000,
+     "tu": 7,
+     "te": 1000000,
+     "ru": 7,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 11,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      19,
+      1
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       20,
+       1
+      ],
+      [
+       19,
+       2
+      ]
+     ],
+     "wu": 21,
+     "we": 1000000,
+     "tu": 15,
+     "te": 1000000,
+     "ru": 15,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 20,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      19,
+      22
+     ],
+     "deg8": 2,
+     "w8": 6,
+     "deg4": 2,
+     "orth": [
+      [
+       20,
+       22
+      ],
+      [
+       19,
+       21
+      ]
+     ],
+     "wu": 21,
+     "we": 1000000,
+     "tu": 15,
+     "te": 1000000,
+     "ru": 15,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 20,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      20,
+      1
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       21,
+       1
+      ],
+      [
+       19,
+       1
+      ]
+     ],
+     "wu": 20,
+     "we": 1000000,
+     "tu": 14,
+     "te": 1000000,
+     "ru": 14,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 19,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      20,
+      22
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 2,
+     "orth": [
+      [
+       21,
+       22
+      ],
+      [
+       19,
+       22
+      ]
+     ],
+     "wu": 20,
+     "we": 1000000,
+     "tu": 14,
+     "te": 1000000,
+     "ru": 14,
+     "re": 1000000,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 19,
+     "ore": false,
+     "ore8": 1,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "tjorn": {
+  "A": {
+   "core": [
+    3,
+    13
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 3,
+    "cut": [
+     [
+      0,
+      4
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      16
+     ]
+    ],
+    "front_tiles": 30
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       4
+      ],
+      [
+       21,
+       4
+      ]
+     ],
+     "wu": 13,
+     "we": 32
+    },
+    {
+     "cluster": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       4
+      ],
+      [
+       21,
+       4
+      ]
+     ],
+     "wu": 18,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       8,
+       16
+      ],
+      [
+       9,
+       15
+      ],
+      [
+       9,
+       16
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 8
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      7,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 1,
+     "orth": [
+      [
+       8,
+       10
+      ]
+     ],
+     "wu": 31,
+     "we": 34,
+     "tu": 2,
+     "te": 6,
+     "ru": 2,
+     "re": 6,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 30,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      6,
+      11
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       5,
+       11
+      ],
+      [
+       6,
+       12
+      ]
+     ],
+     "wu": 2,
+     "we": 16,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 1,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      14,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 1,
+     "orth": [
+      [
+       13,
+       10
+      ]
+     ],
+     "wu": 34,
+     "we": 31,
+     "tu": 6,
+     "te": 2,
+     "ru": 6,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 33,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      15,
+      11
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       16,
+       11
+      ],
+      [
+       15,
+       12
+      ]
+     ],
+     "wu": 16,
+     "we": 2,
+     "tu": 11,
+     "te": 2,
+     "ru": 11,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 15,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      6,
+      9
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       5,
+       9
+      ]
+     ],
+     "wu": 5,
+     "we": 22,
+     "tu": 2,
+     "te": 17,
+     "ru": 2,
+     "re": 17,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  },
+  "B": {
+   "core": [
+    17,
+    13
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": 3,
+    "cut": [
+     [
+      12,
+      16
+     ],
+     [
+      13,
+      17
+     ],
+     [
+      21,
+      4
+     ]
+    ],
+    "front_tiles": 30
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       12,
+       15
+      ],
+      [
+       12,
+       16
+      ],
+      [
+       13,
+       16
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 4,
+     "we": 8
+    },
+    {
+     "cluster": [
+      [
+       15,
+       0
+      ],
+      [
+       15,
+       1
+      ],
+      [
+       16,
+       0
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       4
+      ],
+      [
+       21,
+       4
+      ]
+     ],
+     "wu": 18,
+     "we": 28
+    },
+    {
+     "cluster": [
+      [
+       21,
+       0
+      ],
+      [
+       21,
+       1
+      ]
+     ],
+     "flow": 2,
+     "cut": [
+      [
+       0,
+       4
+      ],
+      [
+       21,
+       4
+      ]
+     ],
+     "wu": 13,
+     "we": 32
+    }
+   ],
+   "candidates": [
+    {
+     "kind": "F",
+     "t": [
+      14,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 1,
+     "orth": [
+      [
+       13,
+       10
+      ]
+     ],
+     "wu": 31,
+     "we": 34,
+     "tu": 2,
+     "te": 6,
+     "ru": 2,
+     "re": 6,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 30,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "F",
+     "t": [
+      15,
+      11
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       16,
+       11
+      ],
+      [
+       15,
+       12
+      ]
+     ],
+     "wu": 2,
+     "we": 16,
+     "tu": 2,
+     "te": 11,
+     "ru": 2,
+     "re": 11,
+     "first": "u",
+     "sentC": true,
+     "sentE": false,
+     "aorth": 1,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      7,
+      10
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 1,
+     "orth": [
+      [
+       8,
+       10
+      ]
+     ],
+     "wu": 34,
+     "we": 31,
+     "tu": 6,
+     "te": 2,
+     "ru": 6,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 33,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "X",
+     "t": [
+      6,
+      11
+     ],
+     "deg8": 4,
+     "w8": 4,
+     "deg4": 2,
+     "orth": [
+      [
+       5,
+       11
+      ],
+      [
+       6,
+       12
+      ]
+     ],
+     "wu": 16,
+     "we": 2,
+     "tu": 11,
+     "te": 2,
+     "ru": 11,
+     "re": 2,
+     "first": "e",
+     "sentC": false,
+     "sentE": true,
+     "aorth": 15,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    },
+    {
+     "kind": "D",
+     "t": [
+      15,
+      9
+     ],
+     "deg8": 3,
+     "w8": 5,
+     "deg4": 1,
+     "orth": [
+      [
+       16,
+       9
+      ]
+     ],
+     "wu": 5,
+     "we": 22,
+     "tu": 2,
+     "te": 17,
+     "ru": 2,
+     "re": 17,
+     "first": "u",
+     "sentC": false,
+     "sentE": false,
+     "aorth": 4,
+     "ore": false,
+     "ore8": 0,
+     "sealC": false,
+     "sealO": 0
+    }
+   ]
+  }
+ },
+ "varanger": {
+  "A": {
+   "core": [
+    2,
+    2
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "flow": 7,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       2,
+       12
+      ],
+      [
+       2,
+       13
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       4,
+       17
+      ],
+      [
+       5,
+       18
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 13,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 2,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ]
+     ],
+     "flow": 7,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       8,
+       20
+      ],
+      [
+       8,
+       21
+      ],
+      [
+       9,
+       20
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       10,
+       10
+      ],
+      [
+       10,
+       11
+      ],
+      [
+       11,
+       10
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 12,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       12,
+       2
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       12,
+       16
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       14,
+       15
+      ],
+      [
+       15,
+       14
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       16,
+       12
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       4
+      ],
+      [
+       18,
+       5
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 13,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       20,
+       8
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       21,
+       8
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    }
+   ],
+   "candidates": []
+  },
+  "B": {
+   "core": [
+    32,
+    32
+   ],
+   "aps": [],
+   "front_cut": {
+    "flow": null,
+    "cut": null,
+    "front_tiles": 0
+   },
+   "ore_cuts": [
+    {
+     "cluster": [
+      [
+       14,
+       26
+      ],
+      [
+       14,
+       27
+      ],
+      [
+       15,
+       26
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       17,
+       30
+      ],
+      [
+       18,
+       31
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 13,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       19,
+       23
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       20,
+       21
+      ],
+      [
+       21,
+       20
+      ]
+     ],
+     "flow": 5,
+     "cut": null,
+     "wu": 21,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       22,
+       33
+      ],
+      [
+       23,
+       33
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       23,
+       19
+      ]
+     ],
+     "flow": 4,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       24,
+       24
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       24
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 12,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       26,
+       14
+      ],
+      [
+       26,
+       15
+      ],
+      [
+       27,
+       14
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 20,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       26,
+       34
+      ],
+      [
+       27,
+       34
+      ],
+      [
+       28,
+       34
+      ]
+     ],
+     "flow": 7,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       29,
+       29
+      ],
+      [
+       29,
+       30
+      ],
+      [
+       30,
+       29
+      ]
+     ],
+     "flow": 8,
+     "cut": null,
+     "wu": 2,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       30,
+       17
+      ],
+      [
+       31,
+       18
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 13,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       33,
+       22
+      ],
+      [
+       33,
+       23
+      ]
+     ],
+     "flow": 6,
+     "cut": null,
+     "wu": 8,
+     "we": 1000000
+    },
+    {
+     "cluster": [
+      [
+       34,
+       26
+      ],
+      [
+       34,
+       27
+      ],
+      [
+       34,
+       28
+      ]
+     ],
+     "flow": 7,
+     "cut": null,
+     "wu": 3,
+     "we": 1000000
+    }
+   ],
+   "candidates": []
+  }
+ }
+}

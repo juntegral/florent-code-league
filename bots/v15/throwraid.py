@@ -59,7 +59,22 @@ next job. Seat option, off when absent:
         (c) found after (a)/(b) were fixed (local tf85b s2, later raiders (8,14)<->(9,14) 100+ rounds): passable()
         knew only what is in sight, so a building seen from one tile was forgotten one step back and the path swung;
         with commit the raider remembers the tiles it saw blocked (walls, buildings but conveyors / splitters / my
-        mines) until it sees them free. Mark: dl throw.raid broke."""
+        mines) until it sees them free. Mark: dl throw.raid broke.
+
+v133 (docs/build-v133-ore-denial-2026-12-02.md; user review docs/RULINGS.md 2026-12-02 00:2x: the top teams, TF first,
+deny the ore of ours they reach first - spikes and barriers). Decoded rule (114 distinct TF games v80+): a TF barrier
+stands ON the ore tile (296 of 297), a TF spike stands NEXT TO the ore (171 of 215). On sognefjord every side has only 4
+voltium ores, all on the pit edge, and TF's sentinel ammo is their voltium (tf85b source game b5faf1f2 g2: V harvesters
+(15,11) r48 / (16,10) r52 -> 480 V -> 57 sentinel shots -> our core r157). Seat option, off when absent:
+  "deny": (r_end, ((kind, x, y[, (sx, sy)]), ...))  once the raider stands past the pit (any tile on a map without
+        one) and is not waiting to be thrown, it builds a target within Manhattan 6 that is free in sight (kind "b"
+        barrier, "s" spike; stock >= cost + "deny_keep" (default 0)) - the one whose stand is nearest - walking to its
+        stand (sx, sy) when given, else to any orthogonal neighbour, before its hop / siege. "deny_gate": (r_by,) arms the list only when
+        the raider, at its first turn (<= r_by), sees an enemy builder or turret on its side of the pit
+        (deny_intruder; mark dl throw.deny gate open|off). The stand matters: barriers
+        on all four sognefjord V ores close the two tiles between them and the pit, and a raider that built from there
+        stayed shut in for the rest of the game (local SENTRY s1, first cut of this option); a target with a building on it is dropped (taken), one with no stand is dropped (skip), all left at r_end
+        are dropped (late; silently by a raider whose first turn came after r_end). Then the raider goes on as before. Marks: dl throw.deny build / taken / skip / late."""
 from fcode import EntityType, Position
 import comms
 import mines
@@ -367,6 +382,12 @@ class Raider:
         self.dsp = set()            # the 8 neighbours of those spikes
         self.dln = set()            # those turrets' firing tiles
         self.dmode = 0              # 0 off, 1 spikes + lines, 2 spikes only, 3 none (step_to's fallbacks)
+        dn = o.get("deny")          # v133 (module docstring)
+        self.deny = (dn[0], [tuple(t) for t in dn[1]]) if dn else None
+        self.deny_keep = o.get("deny_keep", 0)
+        self.deny_from = o.get("deny_from", 0)  # v133: the deny list waits until this round (the early siege first)
+        self.deny_near = o.get("deny_near", 6)  # v133: Manhattan reach of a deny target from where I stand
+        self.deny_gate = o.get("deny_gate")     # None, or (r_by,): only after an early enemy on my side (docstring)
 
     def reset_soft(self):
         pass
@@ -527,6 +548,13 @@ class Raider:
         keep = self.cfg["throw"]["keep"]
         if self.avoid:
             self.sense(ct)
+        if self.deny is not None:
+            if self.hop_wait is not None and (pos.x, pos.y) != self.hop_wait[1]:
+                self.hop_wait = None            # landed (hop_turn's own landing bookkeeping)
+                self.stats["hops"] = self.stats.get("hops", 0) + 1
+                dl(self.cfg, ct, "throw.hop", "land", "at=%d,%d d=%d" % (pos.x, pos.y, cheb_block(pos.x, pos.y, self.E)))
+            if self.hop_wait is None and self.deny_turn(ct, r, pos):
+                return
         if self.hop_on and self.hop_turn(ct, r, pos):
             return
         if self.walk:
@@ -585,6 +613,94 @@ class Raider:
         goals = {(E[0] + a, E[1] + b) for a in range(-3, 5) for b in range(-3, 5)
                  if self.cheb_core(E[0] + a, E[1] + b) == 3 and 0 <= E[0] + a < W and 0 <= E[1] + b < H}
         self.step_to(ct, goals)
+
+    # ---- v133 throw.deny: barriers on / spikes beside the enemy's ore before its harvesters (module docstring)
+    def deny_turn(self, ct, r, pos):
+        """True when the turn is used (a deny build or the walk to its stand)."""
+        r_end, left = self.deny
+        if r > r_end:
+            if self.stats.get("deny_r0", r) <= r_end:     # a raider born after r_end drops the list silently
+                for t in left:
+                    dl(self.cfg, ct, "throw.deny", "late", "at=%d,%d" % (t[1], t[2]))
+            self.deny = None
+            return False
+        if "deny_r0" not in self.stats:
+            self.stats["deny_r0"] = r
+            if self.deny_gate and not self.deny_intruder(ct, r):
+                self.deny = None
+                return False
+        if r < self.deny_from or (self.pit is not None and not ct.pit_separates(pos, self.home)):
+            return False
+        me_xy = (pos.x, pos.y)
+        cand = []
+        for i, t in enumerate(list(left)):
+            kind, x, y = t[:3]
+            if abs(x - pos.x) + abs(y - pos.y) > self.deny_near:
+                continue
+            tp = Position(x, y)
+            if not ct.is_in_vision(tp):
+                if len(t) > 3:      # out of sight: walk to its given stand anyway (deny_near beyond my vision)
+                    st = tuple(t[3])
+                    cand.append((abs(st[0] - pos.x) + abs(st[1] - pos.y), i, t))
+                continue
+            if ct.get_tile_building_id(tp) is not None:
+                left.remove(t)
+                dl(self.cfg, ct, "throw.deny", "taken", "at=%d,%d" % (x, y))
+                continue
+            if not self._free(ct, (x, y), me_xy):
+                continue
+            st = tuple(t[3]) if len(t) > 3 else (x, y)
+            cand.append((abs(st[0] - pos.x) + abs(st[1] - pos.y), i, t))
+        for _, _, t in sorted(cand):
+            kind, x, y = t[:3]
+            only = {tuple(t[3])} if len(t) > 3 else None
+            k = "spike" if kind == "s" else "barrier"
+            cost = ct.get_spike_cost() if k == "spike" else ct.get_barrier_cost()
+            if ct.get_global_resources() < cost + self.deny_keep:
+                return False
+            n0 = self.stats.get("siege_" + k, 0)
+            if self._place(ct, pos, (x, y), k, self.deny_keep, "deny", only):
+                if self.stats.get("siege_" + k, 0) > n0:
+                    left.remove(t)
+                    dl(self.cfg, ct, "throw.deny", "build", "%s at=%d,%d" % (k, x, y))
+                return True
+            if only is not None:
+                continue        # its one stand is held or out of reach now: try again next turn (late at r_end)
+            left.remove(t)
+            dl(self.cfg, ct, "throw.deny", "skip", "at=%d,%d" % (x, y))
+        if not left:
+            self.deny = None
+        return False
+
+    def deny_intruder(self, ct, r):
+        """v133 deny_gate (r_by[, "spike"]): at my first turn (no later than r_by) I see an enemy builder or turret (with
+        "spike": an enemy spike) on my side of
+        the pit (on a map without a pit: on my half). TF lands its r0 builder beside my core at r8 and spikes at r9 on
+        sognefjord (every server game since v83, docs/build-v122); the test opponents and my own mirror do not.
+        Mark: dl throw.deny gate open|off."""
+        r_by = self.deny_gate[0]
+        kinds = (EntityType.SPIKE,) if "spike" in self.deny_gate[1:] else (
+            EntityType.BUILDER_BOT, EntityType.SPIKE, EntityType.LAUNCHER, EntityType.GUNNER, EntityType.SENTINEL)
+        me = ct.get_team()
+        hit = None
+        if r <= r_by:
+            for eid in ct.get_nearby_entities():
+                try:
+                    if ct.get_team(eid) == me or ct.get_entity_type(eid) not in kinds:
+                        continue
+                    q = ct.get_position(eid)
+                    if self.pit is not None:
+                        mine = not ct.pit_separates(q, self.home)
+                    else:
+                        mine = abs(q.x - self.home.x) + abs(q.y - self.home.y) < \
+                            abs(q.x - self.E[0]) + abs(q.y - self.E[1])
+                    if mine:
+                        hit = (q.x, q.y)
+                        break
+                except Exception:
+                    continue
+        dl(self.cfg, ct, "throw.deny", "gate", ("open at=%d,%d" % hit) if hit else "off")
+        return hit is not None
 
     # ---- v109 throw.hop: the raider's side of the launcher hop (module docstring; HopLauncher throws)
     def hop_turn(self, ct, r, pos):
@@ -743,10 +859,13 @@ class Raider:
             return False
         return True
 
-    def _place(self, ct, pos, s, kind, keep, why):
-        """Walk to an orthogonal stand of s and build kind (spike / barrier) there. True when the turn is used."""
+    def _place(self, ct, pos, s, kind, keep, why, only=None):
+        """Walk to an orthogonal stand of s and build kind (spike / barrier) there. True when the turn is used.
+        only: the stands allowed (v133 deny), else any orthogonal neighbour."""
         sp = Position(s[0], s[1])
         stands = {(s[0] + a, s[1] + b) for a, b in N4 if self.passable(ct, s[0] + a, s[1] + b, (pos.x, pos.y))}
+        if only is not None:
+            stands &= only
         if self.avoid:      # v109 avoid: no stand in an enemy spike's reach or a turret line
             stands = {t for t in stands if t not in self.dsp and t not in self.dln}
         if (pos.x, pos.y) in stands:

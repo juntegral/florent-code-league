@@ -1,0 +1,572 @@
+== Clankers fano A v77 7beac490 g3: us L titanium_collected r1000
+  Ti us/them: r50 10/220 r100 10/690 r150 10/1260 r200 10/1770 r300 10/2810 r500 10/5330 r750 10/8720 end 10/12020
+  they lead >=50 for good from r29 (us 10 / them 60)
+  builders them 12 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 267, 319] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 316, 360]
+  their harvesters 25 (r100 4, r200 6) first ['r13(14,7)', 'r14(11,5)', 'r25(7,14)', 'r45(8,1)', 'r117(4,10)', 'r179(1,8)']; on our half ['r45(8,1)', 'r179(1,8)', 'r379(1,8)', 'r397(8,1)', 'r416(8,1)', 'r443(8,1)']
+  our harvesters 1 (r100 1, r200 1) first ['r12(1,8)']
+  them launcher 4 (our half 0): r185(12,7)d8x193, r250(13,5)d9x253, r276(6,12)d8x277, r336(12,5)d8x337
+  them spike 24 (our half 14): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x135, r29(0,7)d3x281, r40(3,9)d5x545, r121(1,6)d2x147, r483(5,6)d2x671, r560(3,9)d5x698, r693(7,2)d3x721
+  them mine 4 (our half 0): 
+  our builds: harvester 1, conveyor 24, launcher 2, spike 30, mine 4
+  their landings on our half 1: r664(9,3)d5
+  their builders within 6 of our core: 12, first ['r0(10,10)', 'r2(10,10)', 'r5(10,8)', 'r17(10,7)', 'r202(10,10)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 22, conveyor<-spike 20, builder_bot<-spike 2, mine<-spike 1, mine<-mine 1, builder_bot<-builder_attack/mine 1, builder_bot<-mine 1, harvester<-spike 1
+  our lost by r100 {'conveyor': 10, 'spike': 2, 'launcher': 1, 'mine': 1, 'harvester': 1} | r200 {'conveyor': 11, 'spike': 4, 'launcher': 1, 'mine': 1, 'harvester': 1}
+  our harvesters died: r38(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 14, first [(29, 'sp', 5, 5), (176, 'sp', 12, 6), (196, 'sp', 13, 8), (214, 'sp', 8, 14), (233, 'sp', 9, 7), (254, 'sp', 15, 8)]
+== Clankers fano A v78 65f87ae0 g3: us L titanium_collected r1000
+  Ti us/them: r50 10/250 r100 10/930 r150 10/1600 r200 10/2350 r300 10/3720 r500 10/6710 r750 10/10470 end 10/14210
+  they lead >=50 for good from r25 (us 10 / them 60)
+  builders them 10 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 269, 289] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 320]
+  their harvesters 9 (r100 5, r200 6) first ['r10(11,5)', 'r12(14,7)', 'r20(7,14)', 'r36(4,10)', 'r54(8,1)', 'r120(1,8)']; on our half ['r54(8,1)', 'r120(1,8)', 'r237(8,1)', 'r281(1,8)', 'r362(8,1)']
+  our harvesters 2 (r100 1, r200 1) first ['r12(1,8)', 'r366(6,7)']
+  them launcher 1 (our half 0): r273(11,9)d7x277
+  them spike 14 (our half 13): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x167, r29(0,7)d3x61, r66(0,6)d3x115, r74(0,9)d5x145, r85(3,8)d4x97, r110(2,6)d2x137, r263(5,6)d2x304
+  them mine 2 (our half 0): 
+  our builds: harvester 2, conveyor 16, launcher 3, spike 13, gunner 1, mine 4
+  their builders within 6 of our core: 9, first ['r0(10,10)', 'r2(10,10)', 'r6(10,10)', 'r15(10,10)', 'r204(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 16, spike<-spike 7, mine<-spike 1, harvester<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'mine': 1, 'harvester': 1, 'conveyor': 11, 'launcher': 1, 'spike': 3} | r200 {'mine': 1, 'harvester': 1, 'conveyor': 11, 'launcher': 1, 'spike': 4}
+  our harvesters died: r83(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(29, 'sp', 5, 5), (256, 'sp', 9, 9), (295, 'sp', 5, 5), (988, 'gu', 5, 8)]
+== Clankers fano A v78 6f866e8f g5: us L titanium_collected r1000
+  Ti us/them: r50 10/240 r100 10/940 r150 10/1680 r200 10/2400 r300 10/3570 r500 10/6340 r750 10/9640 end 10/13100
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 14 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 115, 200, 220, 392] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 176, 360]
+  their harvesters 34 (r100 5, r200 5) first ['r10(14,7)', 'r13(11,5)', 'r28(7,14)', 'r33(8,1)', 'r42(4,10)', 'r222(1,8)']; on our half ['r33(8,1)', 'r222(1,8)', 'r316(1,8)', 'r429(8,1)', 'r452(1,8)', 'r475(8,1)']
+  our harvesters 4 (r100 1, r200 1) first ['r12(1,8)', 'r722(6,7)', 'r992(6,7)', 'r993(1,8)']
+  them launcher 2 (our half 0): r117(8,12)d8x118, r284(12,7)d8x286
+  them spike 19 (our half 16): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x134, r29(0,7)d3x61, r81(3,6)d2x121, r125(1,6)d2x134, r160(3,8)d4x173, r167(1,6)d2x247, r168(0,7)d3x285
+  them mine 2 (our half 0): 
+  our builds: harvester 4, conveyor 24, launcher 4, spike 18, gunner 1, mine 4
+  their builders within 6 of our core: 14, first ['r0(10,10)', 'r2(10,10)', 'r20(10,10)', 'r25(10,1)', 'r120(10,9)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 22, spike<-spike 8, harvester<-spike 2, builder_bot<-builder_attack/mine 1, mine<-spike 1, launcher<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 10, 'spike': 2, 'mine': 1, 'launcher': 1} | r200 {'conveyor': 14, 'spike': 4, 'builder_bot': 1, 'mine': 1, 'harvester': 1, 'launcher': 1}
+  our harvesters died: r177(1,8)<-spike, r745(6,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 5, first [(29, 'sp', 5, 5), (245, 'sp', 11, 6), (247, 'sp', 6, 6), (441, 'sp', 6, 6), (936, 'sp', 6, 6)]
+== Clankers fano A v78 8404d3f9 g1: us L titanium_collected r1000
+  Ti us/them: r50 10/240 r100 10/880 r150 10/1480 r200 10/1870 r300 10/2760 r500 10/5060 r750 10/7930 end 10/10720
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 10 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 223, 262, 537] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 192, 393]
+  their harvesters 28 (r100 5, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r28(7,14)', 'r33(8,1)', 'r48(4,10)', 'r189(8,1)']; on our half ['r33(8,1)', 'r189(8,1)', 'r227(1,8)', 'r313(8,1)', 'r331(1,8)', 'r571(1,8)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r952(7,7)', 'r992(6,7)']
+  them launcher 2 (our half 0): r171(6,12)d8x172, r374(13,6)d9x375
+  them spike 22 (our half 18): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x93, r29(0,7)d3x61, r63(0,9)d5x117, r84(1,8)d4x221, r126(3,6)d2x448, r144(8,0)d4x209, r217(8,1)d4x265
+  them mine 2 (our half 0): 
+  our builds: harvester 3, conveyor 26, launcher 6, spike 23, mine 4
+  their builders within 6 of our core: 10, first ['r0(10,10)', 'r2(10,10)', 'r20(10,10)', 'r25(10,1)', 'r202(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 19, spike<-spike 15, builder_bot<-mine 2, mine<-spike 2, harvester<-spike 1
+  our lost by r100 {'conveyor': 11, 'launcher': 1, 'spike': 2, 'mine': 1, 'harvester': 1} | r200 {'conveyor': 13, 'launcher': 1, 'builder_bot': 1, 'spike': 6, 'mine': 1, 'harvester': 1}
+  our harvesters died: r72(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 3, first [(29, 'sp', 5, 5), (519, 'sp', 7, 10), (782, 'sp', 6, 5)]
+== Clankers fano A v78 8922c67e g3: us L titanium_collected r1000
+  Ti us/them: r50 10/270 r100 10/950 r150 10/1570 r200 10/2200 r300 10/3410 r500 10/6060 r750 10/9570 end 10/13190
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 12 (by r50 4, r100 5, r200 5) first [0, 1, 2, 3, 84, 220, 240, 310] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 352, 844]
+  their harvesters 30 (r100 5, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r24(7,14)', 'r28(8,1)', 'r40(4,10)', 'r189(1,8)']; on our half ['r28(8,1)', 'r189(1,8)', 'r233(8,1)', 'r291(8,1)', 'r297(1,8)', 'r418(1,8)']
+  our harvesters 4 (r100 1, r200 1) first ['r12(1,8)', 'r620(7,7)', 'r991(6,7)', 'r993(7,7)']
+  them launcher 1 (our half 0): r321(11,6)d7x322
+  them spike 23 (our half 18): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x313, r35(1,6)d2x73, r63(2,7)d3x79, r90(1,8)d4x160, r106(4,8)d4x143, r173(2,8)d4x187, r215(8,0)d4x253
+  them mine 1 (our half 0): 
+  our builds: harvester 4, conveyor 22, launcher 2, spike 24, gunner 1, mine 4
+  their builders within 6 of our core: 12, first ['r0(10,10)', 'r2(10,10)', 'r16(10,10)', 'r25(10,1)', 'r86(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 16, spike<-spike 15, harvester<-spike 2, mine<-spike 2, launcher<-spike 1, builder_bot<-spike 1, builder_bot<-builder_attack/mine 1
+  our lost by r100 {'conveyor': 11, 'spike': 3, 'launcher': 1, 'mine': 1, 'harvester': 1} | r200 {'conveyor': 11, 'spike': 6, 'launcher': 1, 'mine': 1, 'harvester': 1}
+  our harvesters died: r76(1,8)<-spike, r670(7,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(29, 'sp', 5, 5), (296, 'sp', 8, 14), (526, 'sp', 9, 8), (644, 'gu', 5, 6), (685, 'sp', 8, 5), (740, 'sp', 8, 5)]
+== Clankers fano A v78 89cd9dda g7: us L titanium_collected r1000
+  Ti us/them: r50 10/250 r100 10/890 r150 10/1640 r200 10/2330 r300 10/3650 r500 10/6370 r750 10/10010 end 10/13460
+  they lead >=50 for good from r25 (us 10 / them 60)
+  builders them 17 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 183, 200, 220, 283] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 464]
+  their harvesters 28 (r100 5, r200 6) first ['r10(11,5)', 'r12(14,7)', 'r20(7,14)', 'r37(4,10)', 'r63(8,1)', 'r188(1,8)']; on our half ['r63(8,1)', 'r188(1,8)', 'r249(8,1)', 'r312(8,1)', 'r387(8,1)', 'r414(1,8)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r991(7,7)', 'r997(6,7)']
+  them launcher 4 (our half 0): r379(13,7)d9x399, r429(13,7)d9x446, r443(14,6)d10x444, r444(15,5)d11x446
+  them spike 25 (our half 22): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x89, r29(0,7)d3x61, r135(1,6)d2x142, r142(3,8)d4x154, r146(5,7)d3x161, r151(2,8)d4x341, r170(5,7)d3x186
+  them mine 2 (our half 0): 
+  our builds: harvester 3, conveyor 29, launcher 5, spike 21, mine 4
+  their builders within 6 of our core: 17, first ['r0(10,10)', 'r2(10,10)', 'r6(10,10)', 'r15(10,10)', 'r193(10,8)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, spike<-spike 14, harvester<-spike 1, launcher<-spike 1, mine<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 9, 'launcher': 1, 'mine': 1, 'spike': 1} | r200 {'conveyor': 13, 'harvester': 1, 'spike': 3, 'launcher': 2, 'mine': 1}
+  our harvesters died: r160(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 5, first [(29, 'sp', 5, 5), (148, 'sp', 6, 6), (192, 'sp', 12, 6), (223, 'sp', 9, 6), (332, 'sp', 8, 14)]
+== Clankers fano A v78 8ee99da6 g5: us L titanium_collected r1000
+  Ti us/them: r50 10/270 r100 10/980 r150 10/1620 r200 10/2390 r300 10/3750 r500 10/6150 r750 10/9100 end 10/12420
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 13 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 213, 233, 365, 431] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 144, 440]
+  their harvesters 24 (r100 5, r200 7) first ['r10(14,7)', 'r13(11,5)', 'r24(7,14)', 'r28(8,1)', 'r40(4,10)', 'r105(1,8)']; on our half ['r28(8,1)', 'r105(1,8)', 'r219(1,8)', 'r229(8,1)', 'r348(1,8)', 'r364(8,1)']
+  our harvesters 4 (r100 1, r200 1) first ['r12(1,8)', 'r773(9,6)', 'r990(6,7)', 'r998(1,8)']
+  them launcher 2 (our half 0): r411(13,6)d9x412, r412(12,7)d8x414
+  them spike 24 (our half 15): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x173, r35(0,7)d3x64, r57(3,8)d4x217, r101(2,8)d4x199, r200(0,6)d3x237, r301(8,2)d4x658, r387(6,5)d2x436
+  them mine 1 (our half 0): 
+  our builds: harvester 4, conveyor 23, launcher 6, spike 25, gunner 1, mine 4
+  their landings on our half 1: r426(9,4)d5
+  their builders within 6 of our core: 13, first ['r0(10,10)', 'r2(10,10)', 'r16(10,10)', 'r25(10,1)', 'r214(10,10)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 19, conveyor<-spike 18, mine<-spike 3, harvester<-spike 2, builder_bot<-builder_attack/mine 1, builder_bot<-spike 1, mine<-mine 1
+  our lost by r100 {'conveyor': 11, 'launcher': 1, 'spike': 1, 'mine': 1} | r200 {'conveyor': 11, 'launcher': 1, 'spike': 5, 'builder_bot': 1, 'harvester': 1, 'mine': 1}
+  our harvesters died: r102(1,8)<-spike, r814(9,6)<-spike
+  our spike/sentinel/gunner within 6 of their core: 10, first [(28, 'sp', 7, 6), (29, 'sp', 5, 5), (128, 'sp', 13, 8), (356, 'sp', 8, 14), (388, 'sp', 12, 8), (558, 'sp', 13, 5)]
+== Clankers fano A v78 8f1159dd g1: us L titanium_collected r1000
+  Ti us/them: r50 10/220 r100 10/710 r150 10/1450 r200 10/2080 r300 10/3090 r500 10/5240 r750 10/8340 end 10/11560
+  they lead >=50 for good from r29 (us 10 / them 60)
+  builders them 11 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 178, 200, 220, 270] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 37 (r100 6, r200 7) first ['r13(14,7)', 'r14(11,5)', 'r25(7,14)', 'r44(8,1)', 'r84(4,10)', 'r87(1,8)']; on our half ['r44(8,1)', 'r87(1,8)', 'r202(1,8)', 'r272(1,8)', 'r317(8,1)', 'r347(8,1)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r854(7,7)', 'r991(7,8)']
+  them launcher 2 (our half 0): r248(12,7)d8x258, r253(14,9)d10x256
+  them spike 25 (our half 17): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x34, r23(1,5)d2x65, r29(0,7)d3x43, r52(0,6)d3x174, r56(4,8)d4x72, r68(2,6)d2x77, r75(2,7)d3x160, r134(6,5)d2x146
+  them mine 1 (our half 0): 
+  our builds: harvester 3, conveyor 17, launcher 5, spike 27, mine 4
+  their builders within 6 of our core: 11, first ['r0(10,10)', 'r2(10,10)', 'r5(10,8)', 'r17(10,7)', 'r182(10,8)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 20, conveyor<-spike 12, mine<-builder_attack 2, mine<-spike 1, harvester<-spike 1
+  our lost by r100 {'conveyor': 11, 'spike': 3, 'mine': 1, 'harvester': 1} | r200 {'conveyor': 12, 'spike': 5, 'mine': 1, 'harvester': 1, 'launcher': 2}
+  our harvesters died: r38(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 8, first [(29, 'sp', 5, 5), (224, 'sp', 12, 6), (264, 'sp', 8, 14), (292, 'sp', 14, 8), (312, 'sp', 12, 6), (400, 'sp', 8, 14)]
+== Clankers fano A v79 dee31fb4 g5: us L titanium_collected r1000
+  Ti us/them: r50 10/270 r100 10/910 r150 10/1660 r200 10/2370 r300 10/3360 r500 10/5720 r750 10/8370 end 10/11460
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 21 (by r50 4, r100 6, r200 7) first [0, 1, 2, 3, 63, 64, 200, 220] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 508]
+  their harvesters 19 (r100 6, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r24(7,14)', 'r28(8,1)', 'r40(4,10)', 'r87(1,8)']; on our half ['r28(8,1)', 'r87(1,8)', 'r257(8,1)', 'r297(1,8)', 'r616(1,8)', 'r722(1,8)']
+  our harvesters 2 (r100 1, r200 1) first ['r12(1,8)', 'r996(1,8)']
+  them launcher 2 (our half 0): r345(6,14)d10x346, r346(5,15)d11x348
+  them spike 22 (our half 20): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x61, r35(0,7)d3x161, r57(1,6)d2x85, r69(3,8)d4x81, r193(5,8)d4x425, r236(8,0)d4x286, r274(1,9)d5
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 20, launcher 1, spike 31, mine 4
+  their builders within 6 of our core: 21, first ['r0(10,10)', 'r2(10,10)', 'r16(10,10)', 'r25(10,1)', 'r68(10,9)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 21, conveyor<-spike 19, builder_bot<-mine 1, harvester<-spike 1, mine<-spike 1
+  our lost by r100 {'conveyor': 11, 'launcher': 1, 'harvester': 1, 'mine': 1, 'spike': 1} | r200 {'conveyor': 11, 'launcher': 1, 'harvester': 1, 'mine': 1, 'spike': 1}
+  our harvesters died: r56(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 5, first [(28, 'sp', 7, 6), (29, 'sp', 5, 5), (362, 'sp', 6, 5), (416, 'sp', 5, 7), (602, 'sp', 5, 6)]
+== Clankers fano A v80 93c558cc g1: us L titanium_collected r1000
+  Ti us/them: r50 10/270 r100 10/930 r150 10/1560 r200 10/2220 r300 10/3480 r500 10/5870 r750 10/9160 end 10/12600
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 13 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 218, 254, 399, 419] | us 9 (r50 4, r100 4) first [0, 1, 2, 3, 156, 484]
+  their harvesters 17 (r100 5, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r24(7,14)', 'r28(8,1)', 'r40(4,10)', 'r172(1,8)']; on our half ['r28(8,1)', 'r172(1,8)', 'r276(1,8)', 'r289(8,1)', 'r545(1,8)', 'r670(1,8)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r990(6,7)', 'r990(7,7)']
+  them launcher 4 (our half 0): r129(11,6)d7x130, r130(10,7)d6x132, r332(11,6)d7x374, r371(14,5)d10x372
+  them spike 19 (our half 17): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x181, r35(0,7)d3x64, r55(3,8)d4x115, r72(1,8)d4x125, r133(3,8)d4x201, r160(1,9)d5x577, r228(4,8)d4x304
+  them mine 3 (our half 0): 
+  our builds: harvester 3, conveyor 25, launcher 3, spike 25, mine 4
+  their builders within 6 of our core: 13, first ['r0(10,10)', 'r2(10,10)', 'r16(10,10)', 'r25(10,1)', 'r232(10,2)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 19, conveyor<-spike 19, builder_bot<-spike 3, mine<-spike 1, builder_bot<-builder_attack/mine 1, harvester<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'mine': 1, 'spike': 2, 'conveyor': 11, 'launcher': 1, 'harvester': 1} | r200 {'mine': 1, 'spike': 5, 'conveyor': 11, 'launcher': 1, 'builder_bot': 1, 'harvester': 1}
+  our harvesters died: r64(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 3, first [(28, 'sp', 7, 6), (29, 'sp', 5, 5), (348, 'sp', 14, 6)]
+== Clankers fano A v83 8dfc4c50 g2: us L titanium_collected r1000
+  Ti us/them: r50 10/270 r100 10/930 r150 10/1560 r200 10/2180 r300 10/3170 r500 10/5850 r750 10/8710 end 10/10890
+  they lead >=50 for good from r27 (us 10 / them 60)
+  builders them 9 (by r50 4, r100 5, r200 5) first [0, 1, 2, 3, 66, 259, 280, 525] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 372]
+  their harvesters 12 (r100 5, r200 5) first ['r10(14,7)', 'r13(11,5)', 'r24(7,14)', 'r28(8,1)', 'r40(4,10)', 'r291(14,7)']; on our half ['r28(8,1)', 'r313(1,8)', 'r319(8,1)', 'r354(8,1)', 'r374(8,1)', 'r492(8,1)']
+  our harvesters 2 (r100 1, r200 1) first ['r12(1,8)', 'r800(6,7)']
+  them launcher 1 (our half 0): r318(8,12)d8x319
+  them spike 16 (our half 15): r8(7,5)d3x23, r14(3,6)d2x28, r17(6,5)d2x30, r23(1,5)d2x217, r35(1,6)d2x73, r44(3,9)d5x178, r59(2,8)d4x187, r86(1,8)d4x277, r297(1,6)d2x401, r429(6,1)d2x588
+  them mine 1 (our half 0): 
+  our builds: harvester 2, conveyor 19, launcher 5, spike 28, mine 4
+  their builders within 6 of our core: 9, first ['r0(10,10)', 'r2(10,10)', 'r16(10,10)', 'r25(10,1)', 'r70(10,10)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 19, conveyor<-spike 15, mine<-builder_attack 2, builder_bot<-mine 1, launcher<-spike 1, harvester<-spike 1, mine<-spike 1
+  our lost by r100 {'launcher': 1, 'conveyor': 11, 'spike': 3, 'harvester': 1, 'mine': 1} | r200 {'launcher': 2, 'conveyor': 11, 'spike': 4, 'harvester': 1, 'mine': 1}
+  our harvesters died: r72(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 3, first [(29, 'sp', 5, 5), (252, 'sp', 11, 7), (272, 'sp', 14, 6)]
+== Clankers fano A v84 64b681ae g6: us L titanium_collected r1000
+  Ti us/them: r50 20/190 r100 20/710 r150 20/1450 r200 20/2150 r300 20/3620 r500 20/6260 r750 20/9890 end 20/13110
+  they lead >=50 for good from r32 (us 20 / them 70)
+  builders them 14 (by r50 4, r100 5, r200 6) first [0, 1, 2, 3, 85, 200, 313, 335] | us 10 (r50 4, r100 4) first [0, 1, 2, 3, 120, 216]
+  their harvesters 22 (r100 6, r200 6) first ['r13(14,7)', 'r14(11,5)', 'r32(4,10)', 'r50(8,1)', 'r75(7,14)', 'r91(1,8)']; on our half ['r50(8,1)', 'r91(1,8)', 'r345(1,8)', 'r679(1,8)', 'r729(8,1)', 'r741(1,8)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r992(6,7)', 'r993(7,7)']
+  them launcher 2 (our half 0): r157(12,6)d8x158, r451(8,10)d6x455
+  them spike 22 (our half 20): r8(7,5)d3x21, r16(3,6)d2x31, r22(7,5)d3x193, r24(1,3)d2x57, r36(6,3)d2x363, r42(3,8)d4x168, r57(1,7)d3x105, r114(3,6)d2x149, r272(2,9)d5x310, r312(2,10)d6
+  them mine 2 (our half 0): 
+  our builds: harvester 3, conveyor 37, launcher 2, spike 21, mine 4
+  their builders within 6 of our core: 14, first ['r0(10,10)', 'r2(10,10)', 'r5(10,8)', 'r17(10,7)', 'r87(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, spike<-spike 12, builder_bot<-spike 5, builder_bot<-mine 1, launcher<-spike 1, harvester<-spike 1, mine<-spike 1
+  our lost by r100 {'conveyor': 12, 'spike': 2, 'harvester': 1, 'mine': 1, 'launcher': 1, 'builder_bot': 1} | r200 {'builder_bot': 2, 'conveyor': 13, 'spike': 3, 'harvester': 1, 'mine': 1, 'launcher': 1}
+  our harvesters died: r66(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 5, first [(11, 'sp', 5, 7), (26, 'sp', 5, 5), (180, 'sp', 6, 6), (324, 'sp', 10, 14), (484, 'sp', 5, 7)]
+== Clankers fano A v87 e2a75bea g3: us L titanium_collected r1000
+  Ti us/them: r50 20/240 r100 20/890 r150 20/1640 r200 20/2390 r300 20/3610 r500 20/6450 r750 20/9840 end 20/13440
+  they lead >=50 for good from r28 (us 20 / them 70)
+  builders them 9 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 260, 280, 300, 534] | us 8 (r50 4, r100 4) first [0, 1, 2, 3, 180, 396]
+  their harvesters 31 (r100 6, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r28(7,14)', 'r33(4,10)', 'r50(8,1)', 'r63(1,8)']; on our half ['r50(8,1)', 'r63(1,8)', 'r264(1,8)', 'r302(8,1)', 'r313(8,1)', 'r329(8,1)']
+  our harvesters 4 (r100 1, r200 1) first ['r12(1,8)', 'r944(8,7)', 'r968(7,8)', 'r991(6,7)']
+  them launcher 1 (our half 0): r386(8,13)d9x522
+  them spike 17 (our half 11): r8(7,5)d3x21, r16(3,6)d2x31, r24(1,3)d2x61, r36(6,3)d2x209, r40(3,9)d5x105, r49(1,7)d3x157, r272(3,6)d2x282, r317(6,3)d2x362, r334(6,7)d3x818, r369(4,6)d2x425
+  them mine 1 (our half 0): 
+  our builds: harvester 4, conveyor 30, launcher 2, spike 21, mine 4
+  their builders within 6 of our core: 9, first ['r0(10,10)', 'r2(10,10)', 'r20(10,10)', 'r31(10,1)', 'r264(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 18, spike<-spike 12, builder_bot<-spike 4, harvester<-spike 1, mine<-spike 1
+  our lost by r100 {'harvester': 1, 'conveyor': 12, 'mine': 1, 'launcher': 1, 'spike': 2, 'builder_bot': 1} | r200 {'harvester': 1, 'conveyor': 12, 'mine': 1, 'spike': 3, 'launcher': 1, 'builder_bot': 1}
+  our harvesters died: r58(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 12, first [(11, 'sp', 5, 7), (26, 'sp', 5, 5), (268, 'sp', 6, 12), (288, 'sp', 7, 15), (356, 'sp', 7, 12), (360, 'sp', 6, 6)]
+== Clankers fano A v88 29cac426 g7: us L titanium_collected r1000
+  Ti us/them: r50 20/250 r100 20/920 r150 20/1560 r200 20/2070 r300 20/3350 r500 20/5790 r750 20/9280 end 20/12550
+  they lead >=50 for good from r27 (us 20 / them 70)
+  builders them 7 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 877] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 316]
+  their harvesters 24 (r100 6, r200 6) first ['r10(11,5)', 'r12(14,7)', 'r20(7,14)', 'r36(4,10)', 'r48(8,1)', 'r74(1,8)']; on our half ['r48(8,1)', 'r74(1,8)', 'r213(1,8)', 'r638(1,8)', 'r663(8,1)', 'r692(8,1)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r993(1,8)', 'r994(9,6)']
+  them launcher 1 (our half 0): r178(13,8)d9x179
+  them spike 16 (our half 13): r8(7,5)d3x21, r16(3,6)d2x31, r24(1,3)d2x558, r36(6,3)d2x47, r53(1,7)d3x191, r59(1,6)d2x544, r67(4,9)d5x97, r161(6,4)d2x220, r201(2,9)d5x413, r221(3,6)d2x393
+  them mine 1 (our half 0): 
+  our builds: harvester 3, conveyor 23, launcher 1, spike 27, mine 4
+  their builders within 6 of our core: 7, first ['r0(10,10)', 'r2(10,10)', 'r6(10,10)', 'r15(10,10)', 'r215(10,7)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 18, conveyor<-spike 16, mine<-spike 1, builder_bot<-builder_attack/mine 1, harvester<-spike 1
+  our lost by r100 {'mine': 1, 'conveyor': 13, 'launcher': 1, 'spike': 1, 'harvester': 1} | r200 {'mine': 1, 'spike': 5, 'conveyor': 13, 'launcher': 1, 'builder_bot': 1, 'harvester': 1}
+  our harvesters died: r62(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(11, 'sp', 5, 7), (26, 'sp', 5, 5), (161, 'sp', 8, 14), (207, 'sp', 7, 5), (639, 'sp', 6, 6), (831, 'sp', 6, 6)]
+== Clankers fano A v88 f853df5a g2: us L titanium_collected r1000
+  Ti us/them: r50 20/240 r100 20/890 r150 20/1640 r200 20/2390 r300 20/3770 r500 20/6610 r750 20/10090 end 20/13600
+  they lead >=50 for good from r28 (us 20 / them 70)
+  builders them 11 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 248, 273, 343, 364] | us 9 (r50 4, r100 4) first [0, 1, 2, 3, 180, 297]
+  their harvesters 32 (r100 6, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r28(7,14)', 'r33(4,10)', 'r50(8,1)', 'r63(1,8)']; on our half ['r50(8,1)', 'r63(1,8)', 'r247(8,1)', 'r267(1,8)', 'r288(8,1)', 'r458(8,1)']
+  our harvesters 3 (r100 1, r200 1) first ['r12(1,8)', 'r832(6,7)', 'r998(1,8)']
+  them launcher 2 (our half 0): r276(11,6)d7x277, r358(13,6)d9x359
+  them spike 16 (our half 14): r8(7,5)d3x21, r16(3,6)d2x31, r24(1,3)d2x61, r36(6,3)d2x216, r40(3,9)d5x105, r49(1,7)d3x165, r309(4,6)d2x318, r316(6,3)d2x328, r320(8,4)d4x395, r342(5,6)d2x354
+  them mine 2 (our half 0): 
+  our builds: harvester 3, conveyor 29, launcher 3, spike 17, mine 4
+  their builders within 6 of our core: 11, first ['r0(10,10)', 'r2(10,10)', 'r20(10,10)', 'r31(10,1)', 'r250(10,10)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 23, spike<-spike 7, mine<-spike 3, builder_bot<-spike 3, harvester<-spike 1, builder_bot<-mine 1, builder_bot<-builder_attack/mine 1
+  our lost by r100 {'conveyor': 12, 'mine': 1, 'spike': 2, 'launcher': 1, 'builder_bot': 1, 'harvester': 1} | r200 {'conveyor': 12, 'mine': 1, 'spike': 3, 'launcher': 1, 'builder_bot': 1, 'harvester': 1}
+  our harvesters died: r58(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(11, 'sp', 5, 7), (26, 'sp', 5, 5), (264, 'sp', 5, 12), (330, 'sp', 7, 5), (452, 'sp', 7, 10), (921, 'sp', 7, 6)]
+== Clankers fano A v90 7b920e9c g4: us L titanium_collected r1000
+  Ti us/them: r50 20/240 r100 20/830 r150 20/1480 r200 20/2240 r300 20/3740 r500 20/6510 r750 20/10150 end 20/13760
+  they lead >=50 for good from r28 (us 20 / them 70)
+  builders them 12 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 447, 467, 487, 507] | us 8 (r50 4, r100 4) first [0, 1, 2, 3, 213, 246]
+  their harvesters 17 (r100 5, r200 6) first ['r10(14,7)', 'r13(11,5)', 'r28(7,14)', 'r30(8,1)', 'r56(4,10)', 'r124(1,8)']; on our half ['r30(8,1)', 'r124(1,8)', 'r574(1,8)', 'r639(1,8)', 'r648(8,1)', 'r734(8,1)']
+  our harvesters 2 (r100 1, r200 1) first ['r12(1,8)', 'r990(6,7)']
+  them launcher 3 (our half 0): r192(11,6)d7x193, r236(13,8)d9x237, r280(11,6)d7x281
+  them spike 12 (our half 8): r8(7,5)d3x21, r16(3,6)d2x31, r24(1,3)d2x61, r36(6,3)d2x197, r40(3,9)d5x940, r52(1,7)d3x281, r80(2,6)d2x273, r511(6,3)d2x523
+  them mine 3 (our half 0): 
+  our builds: harvester 2, conveyor 25, launcher 1, spike 24, mine 4
+  their builders within 6 of our core: 12, first ['r0(10,10)', 'r2(10,10)', 'r20(10,10)', 'r27(10,1)', 'r478(10,8)']
+  our lost (enemy-attributed only shown with killer): spike<-spike 17, conveyor<-spike 17, builder_bot<-mine 3, mine<-spike 1, builder_bot<-spike 1, harvester<-spike 1
+  our lost by r100 {'conveyor': 12, 'mine': 1, 'launcher': 1, 'spike': 3, 'harvester': 1} | r200 {'spike': 5, 'conveyor': 12, 'builder_bot': 1, 'mine': 1, 'launcher': 1, 'harvester': 1}
+  our harvesters died: r61(1,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 8, first [(11, 'sp', 5, 7), (26, 'sp', 5, 5), (440, 'sp', 8, 11), (461, 'sp', 9, 12), (465, 'sp', 7, 6), (596, 'sp', 10, 9)]
+== Clankers fano B v77 d9c7917a g1: us L titanium_collected r1000
+  Ti us/them: r50 50/230 r100 50/900 r150 50/1640 r200 50/2310 r300 50/3740 r500 50/6410 r750 50/9520 end 50/13010
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 10 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 240, 650] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 244]
+  their harvesters 26 (r100 4, r200 6) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r49(14,7)', 'r130(7,14)', 'r135(4,10)']; on our half ['r28(11,5)', 'r49(14,7)', 'r130(7,14)', 'r311(11,5)', 'r407(11,5)', 'r622(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(9,8)', 'r994(8,7)']
+  them spike 18 (our half 17): r14(11,7)d4x100, r22(9,12)d2x41, r31(11,14)d2x633, r41(15,7)d4x89, r45(13,8)d3x100, r51(12,9)d2x701, r60(7,10)d4x127, r66(10,15)d3x114, r72(9,13)d2x189, r111(6,12)d5x165
+  our builds: harvester 5, conveyor 20, launcher 1, spike 22, mine 23
+  their builders within 6 of our core: 10, first ['r6(5,5)', 'r20(7,5)', 'r35(12,5)', 'r45(5,11)', 'r204(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 19, conveyor<-spike 18, spike<-spike 13, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-spike 1
+  our lost by r100 {'conveyor': 15, 'launcher': 1, 'mine': 10, 'builder_bot': 1, 'spike': 1, 'harvester': 1} | r200 {'conveyor': 17, 'launcher': 1, 'mine': 10, 'builder_bot': 1, 'harvester': 3, 'spike': 2}
+  our harvesters died: r46(14,7)<-spike, r126(7,14)<-spike, r130(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (114, 'sp', 7, 9), (284, 'sp', 10, 4), (288, 'sp', 8, 9)]
+== Clankers fano B v78 18d441b7 g5: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 130/720 r150 190/1390 r200 250/2060 r300 320/3440 r500 320/6390 r750 320/9690 end 320/13000
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 11 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 243, 249, 269, 669] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 32 (r100 4, r200 5) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r76(7,14)', 'r102(4,10)', 'r303(14,7)']; on our half ['r44(11,5)', 'r76(7,14)', 'r303(14,7)', 'r534(14,7)', 'r538(11,5)', 'r577(14,7)']
+  our harvesters 6 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r460(8,8)', 'r992(11,5)', 'r996(8,8)']
+  them spike 26 (our half 22): r14(11,7)d4x41, r22(9,12)d2x217, r31(11,14)d2x269, r35(8,12)d3x349, r37(8,13)d3x66, r41(7,11)d4x68, r55(6,11)d5x95, r76(15,8)d3x251, r85(5,11)d6, r252(13,9)d2x259
+  our builds: harvester 6, conveyor 35, launcher 3, spike 17, mine 31
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r247(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 34, mine<-spike 25, spike<-spike 9, harvester<-spike 4, mine<-builder_attack 2, launcher<-spike 1
+  our lost by r100 {'conveyor': 14, 'mine': 8, 'harvester': 2} | r200 {'launcher': 1, 'conveyor': 14, 'mine': 25, 'harvester': 2}
+  our harvesters died: r46(7,14)<-spike, r94(4,10)<-spike, r268(14,7)<-spike, r479(8,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 9, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (70, 'sp', 7, 10), (484, 'sp', 8, 6), (556, 'sp', 10, 4)]
+== Clankers fano B v78 2f87da7b g3: us L titanium_collected r1000
+  Ti us/them: r50 50/230 r100 50/850 r150 50/1470 r200 50/2080 r300 50/3500 r500 50/6450 r750 50/9950 end 50/13460
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 11 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 217, 237, 547, 551] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 280, 328]
+  their harvesters 24 (r100 5, r200 5) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r50(14,7)', 'r98(4,10)', 'r223(7,14)']; on our half ['r28(11,5)', 'r50(14,7)', 'r223(7,14)', 'r363(7,14)', 'r460(14,7)', 'r497(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(7,14)', 'r997(8,8)']
+  them launcher 1 (our half 1): r312(4,11)d7x313
+  them spike 19 (our half 19): r14(11,7)d4x100, r22(9,12)d2x41, r31(11,14)d2x265, r41(15,7)d4x105, r45(13,8)d3x114, r51(12,9)d2x241, r60(7,10)d4x148, r64(6,15)d5x103, r71(6,11)d5x125, r78(7,14)d4x205
+  them mine 1 (our half 1): r311(6,11)d5x313
+  our builds: harvester 5, conveyor 25, launcher 3, spike 18, mine 44
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r33(8,5)', 'r49(5,11)', 'r221(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 39, conveyor<-spike 24, spike<-spike 8, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-spike 2, builder_bot<-mine 1, mine<-mine 1
+  our lost by r100 {'conveyor': 16, 'mine': 15, 'launcher': 1, 'spike': 1, 'harvester': 3} | r200 {'mine': 31, 'conveyor': 17, 'launcher': 1, 'spike': 3, 'harvester': 3, 'builder_bot': 2}
+  our harvesters died: r46(14,7)<-spike, r73(7,14)<-spike, r91(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (460, 'sp', 7, 9), (552, 'sp', 10, 7), (728, 'sp', 9, 10)]
+== Clankers fano B v78 6ffd100a g1: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/740 r150 50/1460 r200 50/2200 r300 50/3610 r500 50/6310 r750 50/9540 end 50/12850
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 17 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 255, 270, 275, 297] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 196, 276]
+  their harvesters 31 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r46(11,5)', 'r82(7,14)', 'r95(14,7)', 'r116(4,10)']; on our half ['r46(11,5)', 'r82(7,14)', 'r95(14,7)', 'r323(14,7)', 'r463(14,7)', 'r486(11,5)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(14,7)']
+  them spike 23 (our half 20): r14(11,7)d4x129, r22(9,12)d2x173, r31(11,14)d2x377, r35(8,12)d3x177, r37(8,13)d3x66, r41(7,11)d4x73, r59(12,8)d3x317, r65(6,11)d5x105, r80(15,8)d3x257, r84(13,9)d2x149
+  our builds: harvester 4, conveyor 26, launcher 2, spike 25, mine 14
+  their builders within 6 of our core: 17, first ['r6(5,5)', 'r20(7,5)', 'r31(5,5)', 'r36(11,5)', 'r262(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, spike<-spike 15, mine<-spike 9, builder_bot<-spike 3, harvester<-spike 3, mine<-builder_attack 2
+  our lost by r100 {'conveyor': 17, 'mine': 3, 'spike': 2, 'harvester': 2} | r200 {'conveyor': 17, 'mine': 5, 'launcher': 1, 'spike': 2, 'harvester': 3, 'builder_bot': 2}
+  our harvesters died: r46(7,14)<-spike, r89(14,7)<-spike, r101(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 9, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 10), (92, 'sp', 7, 10), (120, 'sp', 10, 7), (461, 'sp', 10, 4)]
+== Clankers fano B v78 98e5aa8e g7: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/640 r150 50/1340 r200 50/2090 r300 50/3590 r500 50/6380 r750 50/10160 end 50/13720
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 10 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 622, 642] | us 8 (r50 4, r100 4) first [0, 1, 2, 3, 220, 368]
+  their harvesters 22 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r50(11,5)', 'r86(14,7)', 'r93(4,10)', 'r106(7,14)']; on our half ['r50(11,5)', 'r86(14,7)', 'r106(7,14)', 'r390(11,5)', 'r739(7,14)', 'r752(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r824(9,8)', 'r993(11,5)']
+  them spike 12 (our half 11): r14(11,7)d4x108, r22(9,12)d2x637, r31(11,14)d2x669, r35(8,12)d3x227, r37(8,13)d3x66, r41(7,10)d4x65, r50(6,11)d5x705, r60(5,11)d6x189, r79(15,7)d4x164, r83(13,8)d3x453
+  them mine 1 (our half 1): r86(4,13)d7x88
+  our builds: harvester 5, conveyor 24, launcher 1, spike 17, mine 45
+  their builders within 6 of our core: 10, first ['r6(5,5)', 'r20(7,5)', 'r35(5,11)', 'r36(11,5)', 'r204(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 41, conveyor<-spike 17, spike<-spike 10, builder_bot<-spike 4, harvester<-spike 3, mine<-builder_attack 2
+  our lost by r100 {'mine': 8, 'conveyor': 16, 'harvester': 3, 'spike': 1} | r200 {'mine': 17, 'conveyor': 17, 'harvester': 3, 'builder_bot': 1, 'spike': 2, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r69(4,10)<-spike, r84(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 9, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 9), (176, 'sp', 10, 8), (356, 'sp', 10, 4), (492, 'sp', 7, 10)]
+== Clankers fano B v78 c3e021e6 g7: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 90/790 r150 90/1530 r200 90/2190 r300 90/3700 r500 90/5840 r750 90/9010 end 90/12570
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 12 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 316, 336] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 513]
+  their harvesters 34 (r100 4, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r55(7,14)', 'r121(4,10)', 'r178(14,7)']; on our half ['r44(11,5)', 'r55(7,14)', 'r178(14,7)', 'r347(11,5)', 'r450(14,7)', 'r454(11,5)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r993(9,8)']
+  them launcher 1 (our half 0): r492(10,2)d9x493
+  them spike 21 (our half 18): r14(11,7)d4x41, r22(9,12)d2x221, r31(11,14)d2x149, r35(8,12)d3x221, r37(8,13)d3x66, r41(7,11)d4x160, r61(12,6)d5x77, r96(6,11)d5x193, r107(5,11)d6, r135(13,6)d5x667
+  them mine 1 (our half 0): 
+  our builds: harvester 4, conveyor 26, launcher 1, spike 20, mine 11
+  their builders within 6 of our core: 12, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r204(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 23, spike<-spike 11, mine<-spike 4, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-builder_attack/mine 1
+  our lost by r100 {'conveyor': 14, 'mine': 2, 'harvester': 1} | r200 {'spike': 1, 'conveyor': 20, 'mine': 2, 'harvester': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r116(4,10)<-spike, r144(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (180, 'sp', 7, 10), (308, 'sp', 10, 4), (416, 'sp', 2, 9)]
+== Clankers fano B v78 c491f2be g1: us L titanium_collected r1000
+  Ti us/them: r50 50/220 r100 50/820 r150 50/1440 r200 50/2180 r300 50/3670 r500 50/6220 r750 50/9830 end 50/13400
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 6 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 349, 369] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 26 (r100 4, r200 6) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r51(14,7)', 'r102(4,10)', 'r140(7,14)']; on our half ['r28(11,5)', 'r51(14,7)', 'r140(7,14)', 'r409(14,7)', 'r425(11,5)', 'r441(14,7)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r872(6,9)', 'r991(9,6)']
+  them spike 17 (our half 15): r14(11,7)d4x89, r22(9,12)d2x41, r31(11,14)d2, r41(15,7)d4x162, r45(13,8)d3x175, r52(12,9)d2x577, r64(7,10)d4x297, r68(6,15)d5x112, r72(6,12)d5x136, r81(5,11)d6x114
+  our builds: harvester 5, conveyor 25, launcher 1, spike 21, mine 31
+  their builders within 6 of our core: 6, first ['r6(5,5)', 'r20(7,5)', 'r34(5,5)', 'r35(12,5)', 'r353(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 24, conveyor<-spike 19, spike<-spike 16, mine<-builder_attack 5, harvester<-spike 3
+  our lost by r100 {'mine': 12, 'harvester': 3, 'conveyor': 16, 'launcher': 1} | r200 {'mine': 26, 'harvester': 3, 'conveyor': 18, 'spike': 2, 'launcher': 1}
+  our harvesters died: r46(14,7)<-spike, r77(7,14)<-spike, r90(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (284, 'sp', 8, 10), (404, 'sp', 10, 4), (476, 'sp', 9, 1)]
+== Clankers fano B v78 ea007f8e g5: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 80/750 r150 140/1390 r200 200/1910 r300 330/3300 r500 580/5780 r750 580/9040 end 580/12140
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 11 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 372, 534, 562] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 513]
+  their harvesters 26 (r100 4, r200 5) first ['r14(8,1)', 'r16(1,8)', 'r42(11,5)', 'r76(7,14)', 'r190(4,10)', 'r388(11,5)']; on our half ['r42(11,5)', 'r76(7,14)', 'r388(11,5)', 'r550(14,7)', 'r564(7,14)', 'r651(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r920(8,8)', 'r994(6,9)']
+  them launcher 1 (our half 0): r491(2,10)d9x493
+  them spike 23 (our half 18): r14(11,7)d4x41, r22(9,12)d2x293, r31(11,14)d2x716, r35(8,12)d3x333, r37(8,13)d3x66, r41(7,11)d4x391, r56(12,6)d5x81, r73(6,11)d5x121, r93(15,7)d4x468, r121(4,12)d7x133
+  them mine 1 (our half 0): 
+  our builds: harvester 5, conveyor 30, launcher 3, spike 24, mine 23
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r58(15,5)', 'r221(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 21, mine<-spike 16, spike<-spike 16, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 15, 'harvester': 1, 'mine': 3} | r200 {'conveyor': 16, 'mine': 5, 'harvester': 2, 'launcher': 1, 'spike': 3}
+  our harvesters died: r46(7,14)<-spike, r179(4,10)<-spike, r512(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 10, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (56, 'sp', 8, 10), (177, 'sp', 8, 10), (322, 'sp', 8, 10), (364, 'sp', 10, 4)]
+== Clankers fano B v78 f0ce15d1 g7: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 70/730 r150 70/1450 r200 70/2110 r300 70/3320 r500 70/6240 r750 70/9230 end 70/12890
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 8 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 166, 200, 226, 630] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 508]
+  their harvesters 21 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r42(11,5)', 'r83(7,14)', 'r97(4,10)', 'r163(14,7)']; on our half ['r42(11,5)', 'r83(7,14)', 'r163(14,7)', 'r251(11,5)', 'r692(7,14)', 'r713(14,7)']
+  our harvesters 6 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r816(8,8)', 'r994(9,8)', 'r997(9,6)']
+  them launcher 1 (our half 0): r264(10,4)d7x265
+  them spike 20 (our half 18): r14(11,7)d4x41, r22(9,12)d2x113, r31(11,14)d2x509, r35(8,12)d3x153, r37(8,13)d3x66, r41(7,11)d4x173, r56(12,6)d5x81, r74(6,11)d5x193, r85(5,11)d6x162, r113(13,6)d5x253
+  them mine 2 (our half 0): 
+  our builds: harvester 6, conveyor 26, launcher 5, spike 20, mine 30
+  their landings on our half 2: r625(14,14)d2, r782(5,14)d6
+  their builders within 6 of our core: 8, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r58(15,5)', 'r172(7,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 26, conveyor<-spike 21, spike<-spike 11, harvester<-spike 3, mine<-builder_attack 3, mine<-mine 1, launcher<-spike 1, builder_bot<-builder_attack/mine 1
+  our lost by r100 {'harvester': 2, 'conveyor': 16, 'mine': 2, 'launcher': 1} | r200 {'harvester': 3, 'conveyor': 20, 'mine': 2, 'spike': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r94(4,10)<-spike, r122(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (56, 'sp', 8, 10), (144, 'sp', 8, 10), (180, 'sp', 7, 10), (224, 'sp', 10, 4)]
+== Clankers fano B v79 15479002 g7: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/740 r150 50/1460 r200 50/2200 r300 50/3700 r500 50/6700 r750 50/9830 end 50/13280
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 11 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 528, 548] | us 8 (r50 4, r100 4) first [0, 1, 2, 3, 212, 312]
+  their harvesters 23 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r46(11,5)', 'r82(7,14)', 'r95(14,7)', 'r116(4,10)']; on our half ['r46(11,5)', 'r82(7,14)', 'r95(14,7)', 'r687(11,5)', 'r691(14,7)', 'r722(7,14)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r990(9,8)', 'r997(11,5)']
+  them spike 16 (our half 15): r14(11,7)d4x129, r22(9,12)d2x173, r31(11,14)d2x433, r35(8,12)d3x633, r37(8,13)d3x66, r41(7,11)d4x73, r59(12,8)d3x409, r65(6,11)d5x105, r80(15,8)d3x513, r84(13,9)d2x149
+  our builds: harvester 5, conveyor 22, launcher 4, spike 18, mine 20
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r31(5,5)', 'r36(11,5)', 'r206(7,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 17, mine<-spike 14, spike<-spike 9, builder_bot<-spike 4, harvester<-spike 3, mine<-builder_attack 2
+  our lost by r100 {'conveyor': 17, 'spike': 2, 'mine': 3, 'harvester': 2} | r200 {'conveyor': 17, 'mine': 5, 'spike': 2, 'harvester': 3, 'launcher': 1, 'builder_bot': 1}
+  our harvesters died: r46(7,14)<-spike, r89(14,7)<-spike, r101(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 10), (92, 'sp', 7, 10), (120, 'sp', 10, 7), (568, 'sp', 2, 9)]
+== Clankers fano B v79 e0464a81 g3: us L titanium_collected r1000
+  Ti us/them: r50 50/220 r100 50/860 r150 50/1600 r200 50/2240 r300 50/3750 r500 50/6640 r750 50/9990 end 50/13500
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 10 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 109, 200, 322, 504] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 436]
+  their harvesters 29 (r100 4, r200 6) first ['r10(8,1)', 'r16(1,8)', 'r27(11,5)', 'r49(14,7)', 'r110(4,10)', 'r174(7,14)']; on our half ['r27(11,5)', 'r49(14,7)', 'r174(7,14)', 'r345(7,14)', 'r601(11,5)', 'r671(7,14)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r994(9,6)', 'r997(8,7)']
+  them spike 22 (our half 19): r14(11,7)d4x100, r22(9,12)d2x41, r31(11,14)d2x392, r41(15,7)d4x138, r45(13,8)d3x141, r51(12,9)d2x365, r60(7,10)d4x305, r81(6,11)d5x264, r86(6,15)d5x371, r90(5,11)d6x148
+  our builds: harvester 5, conveyor 24, launcher 3, spike 15, mine 57
+  their landings on our half 1: r611(14,8)d3
+  their builders within 6 of our core: 10, first ['r6(5,5)', 'r19(7,5)', 'r31(5,8)', 'r34(12,5)', 'r113(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 52, conveyor<-spike 21, spike<-spike 11, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-spike 1, launcher<-spike 1, mine<-mine 1
+  our lost by r100 {'spike': 1, 'mine': 15, 'conveyor': 15, 'launcher': 1, 'harvester': 2} | r200 {'spike': 1, 'mine': 27, 'conveyor': 17, 'harvester': 3, 'launcher': 1}
+  our harvesters died: r46(14,7)<-spike, r99(4,10)<-spike, r135(7,14)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (520, 'sp', 2, 9), (552, 'sp', 3, 9), (580, 'sp', 10, 4)]
+== Clankers fano B v80 2ad616b8 g5: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/640 r150 50/1340 r200 50/2090 r300 50/3590 r500 50/6440 r750 50/9680 end 50/12600
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 10 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 338, 358, 649, 655] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 240, 359]
+  their harvesters 29 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r50(11,5)', 'r86(14,7)', 'r93(4,10)', 'r106(7,14)']; on our half ['r50(11,5)', 'r86(14,7)', 'r106(7,14)', 'r444(14,7)', 'r473(11,5)', 'r476(14,7)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r932(9,8)']
+  them launcher 2 (our half 0): r310(2,9)d9x327, r338(2,9)d9x339
+  them spike 20 (our half 18): r14(11,7)d4x108, r22(9,12)d2x269, r31(11,14)d2x504, r35(8,12)d3x269, r37(8,13)d3x66, r41(7,10)d4x65, r50(6,11)d5x297, r60(5,11)d6x230, r79(15,7)d4x176, r83(13,8)d3x221
+  them mine 2 (our half 1): r86(4,13)d7x88
+  our builds: harvester 4, conveyor 27, launcher 2, spike 19, mine 21
+  their landings on our half 1: r973(14,14)d2
+  their builders within 6 of our core: 10, first ['r6(5,5)', 'r20(7,5)', 'r35(5,11)', 'r36(11,5)', 'r342(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 23, mine<-spike 17, spike<-spike 9, harvester<-spike 3, mine<-builder_attack 2, mine<-mine 1, builder_bot<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 16, 'mine': 8, 'harvester': 3, 'spike': 1} | r200 {'conveyor': 17, 'mine': 18, 'harvester': 3, 'launcher': 1, 'builder_bot': 1, 'spike': 1}
+  our harvesters died: r46(7,14)<-spike, r69(4,10)<-spike, r84(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 9), (160, 'sp', 7, 10), (288, 'sp', 7, 10), (392, 'sp', 9, 9)]
+== Clankers fano B v80 50a66cef g3: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 50/740 r150 50/1390 r200 50/2040 r300 50/3500 r500 50/5930 r750 50/9300 end 50/12700
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 17 (by r50 4, r100 4, r200 7) first [0, 1, 2, 3, 126, 127, 200, 309] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 240, 462]
+  their harvesters 42 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r42(11,5)', 'r81(4,10)', 'r96(7,14)', 'r148(14,7)']; on our half ['r42(11,5)', 'r96(7,14)', 'r148(14,7)', 'r201(14,7)', 'r420(14,7)', 'r424(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r993(9,8)', 'r993(14,7)']
+  them launcher 2 (our half 0): r188(10,4)d7x189, r441(2,10)d9x443
+  them spike 23 (our half 17): r14(11,7)d4x41, r22(9,12)d2x205, r31(11,14)d2x342, r35(8,12)d3x209, r37(8,13)d3x66, r41(7,11)d4x65, r55(12,7)d4x188, r75(6,12)d5x269, r93(15,8)d3x137, r96(13,8)d3x137
+  them mine 2 (our half 0): 
+  our builds: harvester 5, conveyor 26, launcher 4, spike 17, mine 8
+  their builders within 6 of our core: 17, first ['r6(5,5)', 'r20(7,5)', 'r21(6,5)', 'r30(5,7)', 'r129(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 22, spike<-spike 10, harvester<-spike 3, builder_bot<-mine 2, mine<-builder_attack 2, mine<-spike 1
+  our lost by r100 {'conveyor': 15, 'harvester': 3, 'mine': 3, 'spike': 1, 'launcher': 1} | r200 {'conveyor': 18, 'builder_bot': 1, 'harvester': 3, 'spike': 5, 'mine': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r76(4,10)<-spike, r98(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 10), (300, 'sp', 3, 9), (372, 'sp', 9, 4), (421, 'sp', 2, 8)]
+== Clankers fano B v80 58cae630 g1: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 90/790 r150 90/1460 r200 90/2170 r300 90/3630 r500 90/6550 r750 90/10100 end 90/13500
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 11 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 124, 279, 299, 530] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 380, 408]
+  their harvesters 30 (r100 4, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r55(7,14)', 'r126(14,7)', 'r198(4,10)']; on our half ['r44(11,5)', 'r55(7,14)', 'r126(14,7)', 'r306(14,7)', 'r308(11,5)', 'r484(11,5)']
+  our harvesters 6 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r748(8,8)', 'r991(8,8)', 'r993(7,8)']
+  them launcher 1 (our half 0): r256(2,9)d9x258
+  them spike 19 (our half 19): r14(11,7)d4x41, r22(9,12)d2x265, r31(11,14)d2x437, r35(8,12)d3x265, r37(8,13)d3x66, r41(7,11)d4x220, r61(12,6)d5x77, r74(6,11)d5x153, r82(13,7)d4x285, r110(11,8)d3x122
+  them mine 2 (our half 0): 
+  our builds: harvester 6, conveyor 37, launcher 3, spike 16, mine 26
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r130(7,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 26, mine<-spike 23, spike<-spike 9, harvester<-spike 4, builder_bot<-spike 2, mine<-builder_attack 2, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 16, 'harvester': 2, 'mine': 6} | r200 {'conveyor': 19, 'mine': 20, 'harvester': 3, 'spike': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r91(14,7)<-spike, r195(4,10)<-spike, r850(8,8)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (579, 'sp', 8, 10)]
+== Clankers fano B v80 5eb01fa2 g7: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 90/790 r150 90/1470 r200 90/2210 r300 90/3700 r500 90/6440 r750 90/9520 end 90/12660
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 8 (by r50 4, r100 4, r200 7) first [0, 1, 2, 3, 151, 188, 200, 220] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 38 (r100 4, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r55(7,14)', 'r137(14,7)', 'r182(4,10)']; on our half ['r44(11,5)', 'r55(7,14)', 'r137(14,7)', 'r422(11,5)', 'r478(11,5)', 'r487(14,7)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r990(9,8)']
+  them launcher 1 (our half 0): r194(2,9)d9x198
+  them spike 21 (our half 16): r14(11,7)d4x41, r22(9,12)d2x245, r31(11,14)d2x400, r35(8,12)d3x417, r37(8,13)d3x66, r41(7,11)d4x146, r61(12,6)d5x77, r95(13,6)d5x185, r106(12,7)d4x213, r108(6,11)d5x177
+  them mine 1 (our half 0): 
+  our builds: harvester 4, conveyor 34, launcher 2, spike 21, mine 6
+  their builders within 6 of our core: 8, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r156(6,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, spike<-spike 12, harvester<-spike 3, mine<-builder_attack 3
+  our lost by r100 {'conveyor': 15, 'harvester': 1, 'mine': 2} | r200 {'conveyor': 20, 'spike': 3, 'launcher': 1, 'harvester': 3, 'mine': 2}
+  our harvesters died: r46(7,14)<-spike, r104(14,7)<-spike, r180(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 11, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (137, 'sp', 8, 10), (160, 'sp', 7, 10), (351, 'sp', 4, 6)]
+== Clankers fano B v81 30a0b75e g7: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/750 r150 50/1480 r200 50/2220 r300 50/3540 r500 50/5920 r750 50/8920 end 50/11830
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 9 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 220, 240, 265, 288] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 194, 568]
+  their harvesters 19 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r78(7,14)', 'r87(14,7)', 'r108(4,10)']; on our half ['r44(11,5)', 'r78(7,14)', 'r87(14,7)', 'r237(7,14)', 'r422(14,7)', 'r648(14,7)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r995(9,8)', 'r998(7,8)']
+  them spike 19 (our half 16): r14(11,7)d4x194, r22(9,12)d2x225, r31(11,14)d2x554, r35(8,12)d3, r37(8,13)d3x66, r41(7,11)d4x65, r57(6,11)d5x281, r75(15,7)d4x194, r81(12,8)d3x313, r88(5,11)d6x216
+  our builds: harvester 5, conveyor 28, launcher 3, spike 22, mine 27
+  their builders within 6 of our core: 9, first ['r6(5,5)', 'r20(7,5)', 'r31(5,5)', 'r36(11,5)', 'r224(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, mine<-spike 23, spike<-spike 16, builder_bot<-spike 3, harvester<-spike 3, mine<-builder_attack 2, launcher<-spike 1
+  our lost by r100 {'mine': 9, 'conveyor': 16, 'spike': 1, 'harvester': 3} | r200 {'mine': 24, 'conveyor': 17, 'builder_bot': 1, 'launcher': 1, 'spike': 1, 'harvester': 3}
+  our harvesters died: r46(7,14)<-spike, r84(14,7)<-spike, r97(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 7, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 10), (348, 'sp', 2, 9), (424, 'sp', 10, 4), (440, 'sp', 2, 9)]
+== Clankers fano B v81 43af11f0 g3: us L titanium_collected r1000
+  Ti us/them: r50 50/220 r100 50/850 r150 50/1610 r200 50/2350 r300 50/3850 r500 50/6850 r750 50/10530 end 50/13940
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 10 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 109, 137, 212, 233] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 352, 484]
+  their harvesters 23 (r100 4, r200 6) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r52(14,7)', 'r101(4,10)', 'r140(7,14)']; on our half ['r28(11,5)', 'r52(14,7)', 'r140(7,14)', 'r607(11,5)', 'r612(7,14)', 'r636(11,5)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(14,7)']
+  them launcher 1 (our half 1): r291(4,11)d7x292
+  them spike 13 (our half 13): r14(11,7)d4x100, r22(9,12)d2x41, r31(11,14)d2x241, r41(15,7)d4x138, r45(13,8)d3x212, r51(12,9)d2, r60(7,10)d4x261, r81(6,11)d5x524, r86(6,15)d5x226, r90(5,11)d6x148
+  them mine 1 (our half 1): r290(4,13)d7x292
+  our builds: harvester 4, conveyor 20, launcher 3, spike 15, mine 53
+  their builders within 6 of our core: 10, first ['r6(5,5)', 'r20(7,5)', 'r34(5,5)', 'r35(12,5)', 'r113(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 47, conveyor<-spike 18, spike<-spike 9, harvester<-spike 3, mine<-builder_attack 2, launcher<-spike 2, builder_bot<-mine 1, builder_bot<-spike 1
+  our lost by r100 {'conveyor': 15, 'mine': 15, 'launcher': 1, 'harvester': 2, 'spike': 1} | r200 {'mine': 29, 'conveyor': 17, 'launcher': 1, 'harvester': 3, 'spike': 1}
+  our harvesters died: r46(14,7)<-spike, r99(4,10)<-spike, r135(7,14)<-spike
+  our spike/sentinel/gunner within 6 of their core: 2, first [(21, 'sp', 10, 10), (248, 'sp', 8, 9)]
+== Clankers fano B v81 b9d73ae1 g5: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 90/790 r150 90/1460 r200 90/2060 r300 90/3550 r500 90/6220 r750 90/9370 end 90/12830
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 14 (by r50 4, r100 4, r200 6) first [0, 1, 2, 3, 152, 200, 303, 323] | us 7 (r50 4, r100 4) first [0, 1, 2, 3, 364, 528]
+  their harvesters 26 (r100 4, r200 5) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r55(7,14)', 'r180(14,7)', 'r204(4,10)']; on our half ['r44(11,5)', 'r55(7,14)', 'r180(14,7)', 'r330(11,5)', 'r360(14,7)', 'r512(7,14)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r880(8,8)', 'r997(9,8)']
+  them launcher 1 (our half 0): r315(3,8)d8x316
+  them spike 18 (our half 16): r14(11,7)d4x41, r22(9,12)d2x230, r31(11,14)d2x137, r35(8,12)d3x436, r37(8,13)d3x66, r41(7,11)d4x169, r61(12,6)d5x77, r94(13,6)d5x109, r111(13,6)d5x586, r116(6,11)d5x199
+  them mine 1 (our half 0): 
+  our builds: harvester 5, conveyor 29, launcher 3, spike 20, mine 5
+  their builders within 6 of our core: 14, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r156(5,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 24, spike<-spike 9, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-spike 2, mine<-spike 1, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 14, 'mine': 2, 'harvester': 1} | r200 {'conveyor': 20, 'mine': 3, 'harvester': 3, 'spike': 2, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r103(14,7)<-spike, r185(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 8, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (160, 'sp', 8, 10), (186, 'sp', 7, 10), (295, 'sp', 4, 8)]
+== Clankers fano B v81 ff943e9e g5: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/640 r150 50/1340 r200 50/2090 r300 50/3540 r500 50/6420 r750 50/9700 end 50/12650
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 14 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 225, 249, 457, 543] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 408, 748]
+  their harvesters 18 (r100 5, r200 6) first ['r14(8,1)', 'r16(1,8)', 'r50(11,5)', 'r86(14,7)', 'r93(4,10)', 'r107(7,14)']; on our half ['r50(11,5)', 'r86(14,7)', 'r107(7,14)', 'r240(14,7)', 'r421(14,7)', 'r537(14,7)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r990(9,8)', 'r992(11,5)']
+  them spike 18 (our half 17): r14(11,7)d4x108, r22(9,12)d2x437, r31(11,14)d2x97, r35(8,12)d3x215, r37(8,13)d3x66, r41(7,10)d4x65, r50(6,11)d5x619, r60(5,11)d6x161, r79(15,7)d4x633, r83(13,8)d3x173
+  them mine 1 (our half 1): r86(4,13)d7x88
+  our builds: harvester 5, conveyor 26, launcher 1, spike 21, mine 40
+  their builders within 6 of our core: 14, first ['r6(5,5)', 'r20(7,5)', 'r35(5,11)', 'r36(11,5)', 'r230(6,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 35, conveyor<-spike 20, spike<-spike 13, harvester<-spike 3, builder_bot<-spike 2, mine<-builder_attack 2
+  our lost by r100 {'mine': 3, 'conveyor': 16, 'harvester': 3, 'spike': 1} | r200 {'mine': 13, 'conveyor': 17, 'harvester': 3, 'spike': 2, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r69(4,10)<-spike, r84(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 9), (572, 'sp', 10, 10), (610, 'sp', 7, 10), (696, 'sp', 9, 7)]
+== Clankers fano B v84 a72de22d g4: us L titanium_collected r1000
+  Ti us/them: r50 50/200 r100 50/720 r150 50/1210 r200 50/1740 r300 50/3050 r500 50/5650 r750 50/9070 end 50/12060
+  they lead >=50 for good from r35 (us 50 / them 100)
+  builders them 7 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 284, 304, 520] | us 5 (r50 4, r100 4) first [0, 1, 2, 3, 580]
+  their harvesters 30 (r100 4, r200 7) first ['r14(8,1)', 'r16(1,8)', 'r39(11,5)', 'r81(7,14)', 'r132(14,7)', 'r156(4,10)']; on our half ['r39(11,5)', 'r81(7,14)', 'r132(14,7)', 'r158(11,5)', 'r250(14,7)', 'r350(11,5)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(7,7)']
+  them launcher 3 (our half 1): r125(11,2)d9x135, r229(2,9)d9x234, r479(4,11)d7x480
+  them spike 17 (our half 14): r14(11,7)d4x53, r22(9,12)d2x193, r31(11,14)d2x125, r35(8,12)d3x193, r37(8,13)d3x66, r41(7,11)d4x65, r50(12,8)d3x175, r63(13,6)d5x93, r67(13,9)d2x79, r94(13,6)d5x928
+  them mine 3 (our half 1): r478(4,13)d7x480
+  our builds: harvester 4, conveyor 25, launcher 4, spike 20, mine 23
+  their builders within 6 of our core: 7, first ['r6(5,5)', 'r20(7,5)', 'r21(6,5)', 'r34(5,5)', 'r299(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 19, mine<-spike 16, spike<-spike 12, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-mine 1
+  our lost by r100 {'conveyor': 15, 'harvester': 2, 'mine': 3, 'launcher': 1} | r200 {'conveyor': 17, 'harvester': 3, 'spike': 2, 'mine': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r72(14,7)<-spike, r131(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (52, 'sp', 8, 10), (154, 'sp', 7, 4), (242, 'sp', 7, 0), (448, 'sp', 2, 9)]
+== Clankers fano B v90 64a59a97 g6: us L titanium_collected r1000
+  Ti us/them: r50 50/220 r100 50/860 r150 50/1580 r200 50/2310 r300 50/3820 r500 50/6820 r750 50/10340 end 50/13890
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 11 (by r50 4, r100 4, r200 7) first [0, 1, 2, 3, 110, 127, 200, 220] | us 8 (r50 4, r100 4) first [0, 1, 2, 3, 292, 432]
+  their harvesters 10 (r100 4, r200 6) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r49(14,7)', 'r120(4,10)', 'r140(7,14)']; on our half ['r28(11,5)', 'r49(14,7)', 'r140(7,14)', 'r570(14,7)', 'r661(11,5)', 'r922(14,7)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r880(8,8)', 'r992(9,8)']
+  them spike 15 (our half 15): r14(11,7)d4x100, r22(9,12)d2x41, r31(11,14)d2x789, r41(15,7)d4x138, r45(13,8)d3x295, r51(12,9)d2x565, r60(7,10)d4x274, r81(6,11)d5x274, r86(6,15)d5x262, r91(5,11)d6x148
+  our builds: harvester 5, conveyor 32, launcher 4, spike 19, mine 74
+  their landings on our half 2: r657(8,8)d3, r673(14,14)d2
+  their builders within 6 of our core: 11, first ['r6(5,5)', 'r20(7,5)', 'r34(5,7)', 'r35(12,5)', 'r114(5,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 70, conveyor<-spike 20, spike<-spike 13, builder_bot<-spike 4, harvester<-spike 3, mine<-mine 2, mine<-builder_attack 2, launcher<-spike 1
+  our lost by r100 {'conveyor': 15, 'mine': 15, 'spike': 1, 'harvester': 2, 'launcher': 1} | r200 {'conveyor': 18, 'mine': 30, 'spike': 2, 'builder_bot': 1, 'harvester': 3, 'launcher': 1}
+  our harvesters died: r46(14,7)<-spike, r100(4,10)<-spike, r135(7,14)<-spike
+  our spike/sentinel/gunner within 6 of their core: 3, first [(21, 'sp', 10, 10), (720, 'sp', 10, 9), (852, 'sp', 10, 10)]
+== Clankers fano B v90 bdb55165 g1: us L titanium_collected r1000
+  Ti us/them: r50 50/230 r100 50/880 r150 50/1530 r200 50/2280 r300 50/3760 r500 50/6760 r750 50/9890 end 50/13230
+  they lead >=50 for good from r37 (us 50 / them 110)
+  builders them 9 (by r50 4, r100 4, r200 4) first [0, 1, 2, 3, 495, 515, 654, 715] | us 6 (r50 4, r100 4) first [0, 1, 2, 3, 448, 940]
+  their harvesters 18 (r100 4, r200 5) first ['r10(8,1)', 'r16(1,8)', 'r28(11,5)', 'r74(7,14)', 'r127(14,7)', 'r226(4,10)']; on our half ['r28(11,5)', 'r74(7,14)', 'r127(14,7)', 'r507(7,14)', 'r550(11,5)', 'r590(11,5)']
+  our harvesters 5 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r994(9,6)', 'r997(9,8)']
+  them launcher 1 (our half 0): r337(2,9)d9x345
+  them spike 21 (our half 20): r14(11,7)d4x121, r22(9,12)d2x41, r31(11,14)d2x70, r45(9,13)d2x430, r51(9,12)d2x93, r55(8,14)d3x156, r88(7,10)d4x190, r96(12,8)d3x509, r102(13,6)d5x135, r104(13,9)d2x405
+  them mine 1 (our half 0): 
+  our builds: harvester 5, conveyor 27, launcher 4, spike 16, mine 73
+  their landings on our half 1: r704(14,14)d2
+  their builders within 6 of our core: 9, first ['r6(5,5)', 'r18(7,5)', 'r29(5,5)', 'r37(12,5)', 'r502(8,5)']
+  our lost (enemy-attributed only shown with killer): mine<-spike 69, conveyor<-spike 24, spike<-spike 10, harvester<-spike 3, mine<-builder_attack 2, builder_bot<-spike 2, mine<-mine 1
+  our lost by r100 {'mine': 2, 'conveyor': 13, 'harvester': 1, 'spike': 2, 'launcher': 1, 'builder_bot': 1} | r200 {'mine': 22, 'conveyor': 18, 'harvester': 2, 'spike': 4, 'launcher': 1, 'builder_bot': 1}
+  our harvesters died: r72(7,14)<-spike, r111(14,7)<-spike, r221(4,10)<-spike
+  our spike/sentinel/gunner within 6 of their core: 4, first [(21, 'sp', 10, 10), (548, 'sp', 2, 9), (646, 'sp', 9, 9), (961, 'sp', 9, 9)]
+== Clankers fano B v92 d85551c5 g3: us L titanium_collected r1000
+  Ti us/them: r50 50/180 r100 90/790 r150 90/1500 r200 90/2100 r300 90/3360 r500 90/5970 r750 90/9090 end 90/11900
+  they lead >=50 for good from r37 (us 50 / them 100)
+  builders them 8 (by r50 4, r100 4, r200 5) first [0, 1, 2, 3, 200, 220, 351, 849] | us 4 (r50 4, r100 4) first [0, 1, 2, 3]
+  their harvesters 22 (r100 4, r200 5) first ['r14(8,1)', 'r16(1,8)', 'r44(11,5)', 'r55(7,14)', 'r161(4,10)', 'r201(14,7)']; on our half ['r44(11,5)', 'r55(7,14)', 'r201(14,7)', 'r712(7,14)', 'r726(11,5)', 'r745(7,14)']
+  our harvesters 4 (r100 3, r200 3) first ['r12(14,7)', 'r13(7,14)', 'r18(4,10)', 'r992(9,8)']
+  them spike 14 (our half 14): r14(11,7)d4x41, r22(9,12)d2x297, r31(11,14)d2x789, r35(8,12)d3x571, r37(8,13)d3x66, r41(7,11)d4x425, r61(12,6)d5x355, r109(6,11)d5x209, r117(5,11)d6x151, r138(13,7)d4x241
+  our builds: harvester 4, conveyor 19, launcher 2, spike 24, mine 16
+  their builders within 6 of our core: 8, first ['r6(5,5)', 'r20(7,5)', 'r22(7,5)', 'r52(12,5)', 'r207(8,5)']
+  our lost (enemy-attributed only shown with killer): conveyor<-spike 19, spike<-spike 15, mine<-spike 12, harvester<-spike 3, mine<-builder_attack 2
+  our lost by r100 {'conveyor': 14, 'mine': 2, 'harvester': 1} | r200 {'conveyor': 19, 'mine': 3, 'harvester': 3, 'spike': 3, 'launcher': 1}
+  our harvesters died: r46(7,14)<-spike, r126(4,10)<-spike, r147(14,7)<-spike
+  our spike/sentinel/gunner within 6 of their core: 6, first [(21, 'sp', 10, 10), (28, 'sp', 10, 8), (55, 'sp', 8, 10), (138, 'sp', 8, 10), (260, 'sp', 7, 10), (416, 'sp', 8, 10)]
