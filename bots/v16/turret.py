@@ -81,8 +81,8 @@ def _sentinel(ct):
         v = -1
         if bb is not None and ct.get_team(bb) != me:
             et = ct.get_entity_type(bb)
-            v = 10 if et == EntityType.CORE else 6 if et in (EntityType.SPIKE, EntityType.SENTINEL,
-                                                               EntityType.GUNNER) else 4
+            v = 10 if et == EntityType.CORE else 9 if et in (EntityType.SENTINEL, EntityType.GUNNER) \
+                else 6 if et == EntityType.SPIKE else 4
         if b is not None and ct.get_team(b) != me:
             v = max(v, 8)
         if v > bestv and ct.can_fire(q):

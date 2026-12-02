@@ -312,6 +312,51 @@ class Mem:
         self._conn_r = self.round
         return self._conn
 
+    def loads(self):
+        """inlet tile -> harvesters feeding its line, and conveyor -> inlet, for conveyors that reach the core. A
+        conveyor moves one stack a round and a harvester gives one every 4 rounds (R-HAR-02), so one line carries at
+        most 4 harvesters (docs/build-own-econ-plan-2026-12-02.md 1)."""
+        if getattr(self, "_load_r", -1) == self.round:
+            return self._load, self._inlet
+        conn = self.connected()
+        W = self.W
+        coreset = set(self.core_tiles(self.core)) if self.core is not None else set()
+        inlet = {}
+        for c in conn:
+            if c in inlet:
+                continue
+            trail = []
+            t = c
+            res = None
+            n = 0
+            while t in conn and n < 200:
+                if t in inlet:
+                    res = inlet[t]
+                    break
+                trail.append(t)
+                d = self.bdir[t] - 1 if self.bdir[t] else self.net.get(t, 0)
+                dx, dy = CD[d]
+                nt = (t // W + dy) * W + (t % W + dx)
+                if nt in coreset:
+                    res = t
+                    break
+                t = nt
+                n += 1
+            for u in trail:
+                inlet[u] = res
+        load = {}
+        for h in self.harv:
+            if h in self.broken:
+                continue
+            seen = set()
+            for v, d in self.nb4(h):
+                i = inlet.get(v)
+                if i is not None and i not in seen:
+                    seen.add(i)
+                    load[i] = load.get(i, 0) + 1
+        self._load, self._inlet, self._load_r = load, inlet, self.round
+        return load, inlet
+
     def own_assets(self):
         """Tiles of own harvesters and conveyors that are believed standing, plus the core."""
         out = [i for i in self.net if i not in self.broken]

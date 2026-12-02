@@ -103,7 +103,7 @@ def chain_ok(mem, v, danger):
     if e == E_WALL or e == E_VOID or e == E_TI or e == E_VOLT:
         return False
     k = mem.bk[v]
-    if not (k == K_NONE or (mem.bt[v] == T_OWN and (k == K_MINE or k == K_CONV))):
+    if not (k == K_NONE or (mem.bt[v] == T_OWN and (k == K_MINE or (k == K_CONV and v not in mem.connected())))):
         return False
     if danger is not None and v in danger:
         return False
@@ -125,8 +125,9 @@ def chain_field(mem, cap=30, danger=None):
             out[j] = -1
             dq.append(j)
     conn = mem.connected()
+    load, inlet = mem.loads()
     for c, d in mem.net.items():
-        if c in conn and c not in mem.broken:
+        if c in conn and c not in mem.broken and load.get(inlet.get(c), 0) < 4:
             dist[c] = 0
             dx, dy = CD[d]
             cx, cy = c % W + dx, c // W + dy
@@ -168,7 +169,7 @@ def ore_cost(mem, field, o):
                     return 0, None
                 # an own conveyor touching o receives the harvester's stacks unless it faces o
                 cd = mem.net.get(v)
-                if cd is not None and mem.bk[v] == K_CONV:
+                if cd is not None and mem.bk[v] == K_CONV and v in dist and dist[v] == 0:
                     dx, dy = CD[cd]
                     if (v % W + dx, v // W + dy) != (o % W, o // W):
                         return 0, None

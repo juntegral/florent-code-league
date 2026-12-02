@@ -28,6 +28,15 @@ class Core:
         self.area = self.mem.W * self.mem.H
         self.ti_hist = []
         self.first_threat = None
+        self.hp_hist = []
+        self.last_hit = -100
+        self.heal = 0
+        self.pulse = 0
+        self.island = False
+        try:
+            self.island = ct.get_pit() is not None and not ct.pit_crossable()
+        except Exception:
+            self.island = False
 
     def b0(self):
         """Opening builders: the opening titanium goes into builders first (user ruling 2026-12-02 F1 #2)."""
@@ -82,18 +91,45 @@ class Core:
         phase = self.phase
         if phase == OPEN and (r >= 30 or threat):
             phase = EXPAND
-        if phase == EXPAND and r >= 220 and ti >= 200 and not home:
-            phase = SIEGE
-        if phase == SIEGE and (ti < 40 and r - self.since > 60):
-            phase = EXPAND
-        if phase in (EXPAND, SIEGE) and r >= 940:
+        ammo = ct.get_global_ammo()
+        if phase == EXPAND and r >= 30 and ammo >= 30 and not self.island:
+            phase = SIEGE        # our own sentinels on the enemy core's lines once ammo is in hand
+        if phase == EXPAND and r >= 940:
             phase = RACE
         if phase != self.phase:
             self.since = r
         self.phase, self.home = phase, home
         if (phase, home) != old:
             log.dl(ct, "STANCE", STANCE_NAME[phase] + ("+DEFEND" if home else ""), "threat=%d" % threat, "ti=%d" % ti)
-        b.put_stance(ct, phase, self.since, home)
+        # ---- core under fire: how many builders should heal it (4 HP per heal for 1 Ti, R-HEAL-01)
+        hp = ct.get_hp()
+        self.hp_hist.append(hp)
+        self.hp_hist = self.hp_hist[-7:]
+        drop = max(0, self.hp_hist[0] - hp)
+        rate = drop / float(len(self.hp_hist) - 1 or 1)
+        heal = 0
+        if drop > 0:
+            heal = min(7, int(rate / 4.0) + 2)
+            self.last_hit = r
+        elif hp < 500 and r - self.last_hit < 12:
+            heal = 2
+        if heal != self.heal:
+            log.dl(ct, "HEAL.need", heal, "hp=%d" % hp, "rate=%.1f" % rate)
+            self.heal = heal
+        # ---- pulse: titanium in stock turned into titanium collected (the first tiebreak, R-TIE-01) by building a
+        # harvester again beside a receiver (its first stack goes out the round it is built, R-HAR-02; destroy is free
+        # and takes its scale share off, R-DES-01). Pulsers = how many builders may do it now.
+        keep = 0 if self.island else (150 if r < 900 else 40)
+        hc = ct.get_harvester_cost()
+        pulse = 0
+        if r >= 120 and ti >= keep + hc + 60:
+            pulse = max(1, min(4, (ti - keep) // 300 + 1))
+        if r >= 960 and ti >= hc:
+            pulse = 4
+        if pulse != self.pulse:
+            log.dl(ct, "PULSE.need", pulse, "ti=%d" % ti, "cost=%d" % hc)
+            self.pulse = pulse
+        b.put_stance(ct, phase, self.since, home, heal, pulse)
         if m.ecore is not None and b.ecore() is None:
             b.put_ecore(ct, m.ecore)
         # ---- spawn
@@ -123,7 +159,8 @@ class Core:
             want = True                                   # opening / replacement
         elif threat and alive < b0 + 2 and ti >= cost + 30:
             want = True                                   # defenders
-        elif r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive:
+        elif r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and self.board.idle_claims(r) == 0 \
+                and not self.island:
             want = True                                   # unspent titanium: more hands
         if not want:
             return

@@ -41,4 +41,4 @@ N_CLAIM = 8
 TH_BOT, TH_SPIKE, TH_TURRET, TH_WALL, TH_LINE, TH_HARV = 1, 2, 3, 4, 5, 6
 
 # claim jobs
-J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE = 1, 2, 3, 4, 5
+J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE, J_HEAL, J_PULSE = 1, 2, 3, 4, 5, 6, 7

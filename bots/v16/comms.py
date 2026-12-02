@@ -33,10 +33,11 @@ class Board:
     # stance
     def stance(self):
         v = self.words[S_STANCE]
-        return v & 7, (v >> 3) & 1023, (v >> 13) & 1
+        return v & 7, (v >> 3) & 1023, (v >> 13) & 1, (v >> 14) & 7, (v >> 17) & 7
 
-    def put_stance(self, ct, st, since, home):
-        self.put(ct, S_STANCE, (st & 7) | ((since & 1023) << 3) | ((home & 1) << 13))
+    def put_stance(self, ct, st, since, home, heal=0, pulse=0):
+        self.put(ct, S_STANCE, (st & 7) | ((since & 1023) << 3) | ((home & 1) << 13) | ((min(heal, 7) & 7) << 14)
+                 | ((min(pulse, 7) & 7) << 17))
 
     # spawn counter
     def spawn(self):
@@ -113,6 +114,14 @@ class Board:
         for k in range(N_CLAIM):
             v = self.words[S_CLAIM0 + k]
             if (v & 1) and age(r, (v >> 13) & 1023) <= 2:
+                n += 1
+        return n
+
+    def idle_claims(self, r):
+        n = 0
+        for k in range(N_CLAIM):
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and age(r, (v >> 13) & 1023) <= 2 and ((v >> 23) & 7) == 0:
                 n += 1
         return n
 
