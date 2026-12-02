@@ -683,3 +683,20 @@ for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
 # pocket.spike spawn "walk at=5,12", spike "walk at=6,11" / "walk at=6,9", free "walk done|clear|time".
 MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 12), None, (7, 10), (8, 10),
                                                                              {"walk": ((6, 11), (6, 9)), "by": 30})})
+
+# v136 (docs/build-v136-core-apron-2026-12-02.md, experiments/2026-12-02-v136-core-apron/): user review 2026-12-02 02:4x
+# (4) (5). On the five seats we lose by core kill (dovre A, tjorn B, hallands B, samso A, fano A):
+# - apron.trap: no build that walls the builder in (tjorn B server 3a8dc32c g2: spikes (13,15) r72 / (14,14) r76 around
+#   its stand (13,14), stuck there to r186).
+# - apron.siege 2: defense.rush's heal-first rule is off while 2+ enemy sentinels / gunners shoot my core (dovre A server
+#   8eb799a5 g3 r230-r329: my builders by the core did 100% heals, 0 attacks, against 3 sentinels).
+# Local (us-W/L, 121 pairs: puppets of the core-kill cells + RUSHT / CUTT / SPIKER / SENTRY / mirror seeds 1-2 and fresh
+# 7-8): L->W 2 (O(1) puppet fano A, mirror tjorn B s8), W->L 0, 103 identical; fano B was dropped (CUTT s2 W->L).
+# Marks: DL spike.trap refuse, DL core.siege fight.
+for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"apron.trap": True, "apron.siege": 2})
+# v136 apron.core, NOT ON (main session decides): dovre A only, from r150 my spikes / barriers on the empty tiles in front
+# of my core (entrances allowed, 2 front spikes, 3 apron builders 60 rounds apart). Local dovre A (26 pairs): W->L 0,
+# L->W 0; Ti vs the Fable puppets +680 / +3,380 / +720, mirror +450, RUSHT -1,760, SPIKER -1,090..+770; Clankers clk78
+# won by Ti at r1000 instead of by core kill at r238.
+# MAPCFG["dovre@2,2"] = dict(MAPCFG["dovre@2,2"], **{"apron.core": (150, 2, 200, 3, 60, {"ent": True})})

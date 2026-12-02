@@ -36,9 +36,9 @@ ARMS = {
                 '"apron.core": (150, 2, 200, 2, 60, {"fill": 6})}'),
     # round 3: R = the apron's reactive form only (keep 99999: the proactive spawn never pays) from r20, every map
     "R": every('{"apron.core": (20, 2, 99999, 3, 60, {"fill": 4})}'),
-    # FIN: the candidate - spike.trap + apron.siege 2 on the six seats we lose by core kill (dovre A, tjorn B, hallands
-    #      B, samso A, fano A and B); nothing anywhere else
-    "FIN": ['for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3", "fano@11,11"):\n'
+    # FIN: the candidate - spike.trap + apron.siege 2 on five seats we lose by core kill (dovre A, tjorn B, hallands
+    #      B, samso A, fano A; fano B was in the first main run and dropped: CUTT s2 W->L); nothing anywhere else
+    "FIN": ['for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3"):\n'
             '    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"apron.trap": True, "apron.siege": 2})'],
 }
 # FINA: FIN + the screen's AP apron (r150, entrances allowed, 2 front spikes) on dovre A only
