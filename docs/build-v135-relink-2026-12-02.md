@@ -167,4 +167,5 @@ for _k in ("dovre@27,27", "samso@21,19"):
   - 죽은 하베스터 광석의 우선: 승격은 하베스터가 서 있을 때만. 끊긴 하베스터의 76%가 먼저 죽는다(1.3절) — 그 몫은 unspike·side.spike(가시 치우기)와 regrow의 일로 남는다.
   - 볼티움 줄: Ti만 승격한다(dovre의 (16,16)(17,16) 볼티움 줄은 여전히 R* 보류).
   - clk78c dovre B: `take` 20번에 버려진 라운드가 늘었다. 승격된 일이 막혀(`replan_nopath`) 되풀이되는 것으로 보이나 해독하지 않았다(미확인).
+- **origin과 합친 뒤(v136 core.apron, `MAPCFG["dovre"]` `bots.siege` 3 등).** 위 시험은 합치기 전 판이다. 합친 판(hash `2b754f4f8d6c3afc`, `upload_lint` 0)으로는 안전 점검 4판만 돌렸다(dovre B RUSHT·clk71, samso B RUSHT·clk79 씨앗 1): 예외 0, 시간 초과 0, 3 W / 1 L(clk79 씨앗 1은 합치기 전 v135도 L). dovre의 `bots.siege` 3과 reconnect의 겹침은 시험하지 않았다(미확인). 올리기 전 메인이 두 자리 안전 점검을 다시 할 것.
 - "누가 다시 이었나"(서버)는 리플레이의 놓기에 짓는 일꾼이 없어 세지 못했다. 같은 칸을 다시 깐 몫(0.9)만 셌다.
