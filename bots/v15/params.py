@@ -83,10 +83,11 @@ CFG_LAYOUT = (
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring", "deny", "deny_n")),
-    ("guard", ("zone",)),
+    ("guard", ("zone", "hop")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
+    ("side", ("spike",)),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -316,6 +317,10 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("defense.far", "spot"): (242, 80, 77),     # v116: defense.far_walk walked to another spot than the base's
     ("defense.stale", "drop"): (242, 160, 77),  # v118: defense.stale left out an enemy spike whose touched buildings are gone
     ("defense.stale", "dead"): (242, 200, 77),  # v118: defense.stale "core_far": a spike by gone buildings only (answered inside the circle)
+    ("side.spike", "take"): (243, 40, 200),     # v130: a builder took an enemy builder posted beside its own spike on my side
+    ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
+    ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
+    ("side.spike", "end"): (243, 160, 200),     # v130: the target ended (why=gone / wait / clock / mine_lost / no_tile / ...)
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -2068,6 +2073,15 @@ _g("zguard")
 #   builds beside our critical tiles came while no builder of ours kept the user's inequality (edge110.py, 527 games).
 #   출처: docs/build-v110-zone-guard-2026-12-01.md. 상태: switch (False; MAPCFG fano@3,3 and hallands@28,28 only).
 _p("guard.zone", False, SWITCH)
+# guard.hop — v131 (False = off, the base): with guard.zone on, an intruder's distance to a threatened tile dE(t) counts
+#   one launcher hop: mgraph.hop1(intruder, t) = min(|intruder - t|_1, 2 + the walk from the throw disc of a launcher on
+#   a cardinal neighbour of the intruder) instead of |intruder - t|_1 (walls and the pit ignored: a lower bound, so the
+#   guard keeps its edge against a builder that can hop). Off: zguard does not import mgraph, game for game the same.
+#   왜: 사용자 아이디어 "이동 그래프"(출처: 사용자, docs/RULINGS.md 2026-12-02 00:3x UTC): a step is 1 round, a hop 2
+#   rounds + one launcher's Ti; TF / Fable throw builders 5-7 tiles per 2 rounds (server chains sognefjord / samso /
+#   tjorn r2-r8, predicted to the round by the graph: docs/build-v131-movegraph-2026-12-02.md 3). 출처: 같은 문서.
+#   가설 (no server or puppet evidence that the guard loses to a hopping intruder yet). 상태: switch (False, no MAPCFG).
+_p("guard.hop", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
@@ -2189,3 +2203,25 @@ _p("end.spawn", True, SWITCH)
 #   the seal's barrier stood on the planned walk (r900 plan d=38, stuck at (7,0) from r918, no harvester; collected
 #   and harvesters tied with TF, stock 973 v 985 lost; docs/build-v77-new-tf-2026-11-30.md). 상태: switch.
 _p("end.sched_blk", False, SWITCH)
+
+
+# =====================================================================================================================
+# side (v130, docs/build-v130-side-spike-2026-12-02.md): the side spike on a posted enemy builder and its spike.
+# sidespike.py (Builder.turn branch "sidespike", after land.intercept, before guard.zone and unspike)
+# =====================================================================================================================
+_g("sidespike")
+
+# side.spike — v130 (False = off, the base): (r2, keep, wait, clock[, my core tile: that seat only]). An enemy builder B
+#   I see on the same tile as in my last turn (or a lingering one on the track.share board), Chebyshev 1 from a known enemy
+#   spike S within r2 of my core corner and on my side, with no spike of mine beside both: the nearest builder of mine I
+#   see walks to a stand out of every known enemy spike's reach and builds a spike on a tile Chebyshev 1 from B and from S
+#   (a tile diagonal to B first: B builds only on its orthogonal tiles), keeping `keep` after it; then heals it from that
+#   stand while S stands. Gives up after `wait` rounds without a build or `clock` rounds after it (S not taken again for
+#   `clock` rounds). Marks: DL side.spike take / build / hit / end.
+#   왜: a spike hits every enemy on its 8 neighbours 12 per 4 rounds and a bot on a tile takes the hit there (R-SPK-01,
+#   R-SPK-03); a builder heals only an orthogonal neighbour, never itself (R-HEAL-01): the posted builder dies in 4 strikes
+#   while it mends its spike, which then goes unmended; the enemy spike strikes my spike, not my healer at Chebyshev 2.
+#   My base answered beside the spike only and held a heal duel (server a602e411 g6 sognefjord A: 328 rounds, 125 enemy
+#   heals v 99 mine; experiments/2026-12-02-v130-side-spike/pattern.py). 출처: 사용자 2026-12-02 00:2x UTC 기보 리뷰
+#   (docs/RULINGS.md), 가설. 상태: switch (False; per-map overrides only).
+_p("side.spike", False, SWITCH)

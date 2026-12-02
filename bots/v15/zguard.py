@@ -174,8 +174,12 @@ def _ctx(b, ct, r):
             head[f] = None
     dE = {}
     own = {}                        # threatened tile -> its nearest intruder (ties: the lower tile)
+    dist = _man
+    if getattr(b, "zg_hop", False):     # guard.hop (v131): count one launcher hop (mgraph.hop1, a lower bound)
+        import mgraph
+        dist = mgraph.hop1
     for t in crit:
-        ds = [(_man(f, t), f[1], f[0]) for f in foes if head.get(f) is None or t in head[f]]
+        ds = [(dist(f, t), f[1], f[0]) for f in foes if head.get(f) is None or t in head[f]]
         if not ds:
             continue
         d, fy, fx = min(ds)
