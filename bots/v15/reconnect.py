@@ -26,6 +26,7 @@ from mapmem import K_CONV, K_HARV, K_MINE, K_SPLIT
 from run_dlog import dl
 
 SEAL_BOX = 5      # the bounded search around a spike spot: Chebyshev box radius
+POCKET = 4        # a side of at most this many tiles that does not reach the box edge is a dead-end pocket
 
 
 def on(b):
@@ -75,6 +76,11 @@ def step(b, ct, r):
     import dec_claim
     t = dec_claim.pick_task(b)
     if not want(b, ct, r, t):
+        if b.logon and t is not None and r % 10 == 0:
+            mem = b.mem
+            O = t["O"]
+            b.ev("rc no ore=(%d,%d) k=%d tm=%d env=%d placed=%d d=%d" % (
+                O % b.W, O // b.W, mem.bkind[O], mem.bteam[O], mem.env[O], O in t.get("placed", ()), _cheb_core(b, O)))
         return False
     O = t["O"]
     if t.get("rc") is None:
@@ -104,41 +110,53 @@ def _pass(mem, v):
     return k == 0 or k == K_CONV or k == K_SPLIT or (k == K_MINE and mem.bteam[v] == 1)
 
 
+def _comp(mem, W, g, gx, gy, start, cap):
+    """Tiles reached from start without stepping on g, inside the box of Chebyshev SEAL_BOX around g (at most cap), and
+    whether the search touched the box edge."""
+    seen = {start}
+    todo = [start]
+    edge = False
+    while todo and len(seen) < cap:
+        u = todo.pop()
+        for v, d in mem.nbrs(u):
+            if v == g or v in seen or not _pass(mem, v):
+                continue
+            vx, vy = v % W, v // W
+            if abs(vx - gx) > SEAL_BOX or abs(vy - gy) > SEAL_BOX:
+                edge = True
+                continue
+            seen.add(v)
+            todo.append(v)
+    return seen, edge
+
+
 def seals(b, ct, g):
-    """reconnect.seal: True when tile g is within R of my core block and a building on g cuts the walk between its
-    passable orthogonal neighbours (no way round inside the box of Chebyshev SEAL_BOX around g; unknown tiles pass)."""
+    """reconnect.seal: True when tile g is within R of my core block and a building on g cuts the walk between two of
+    its passable orthogonal neighbours: no way round inside the box of Chebyshev SEAL_BOX around g (unknown tiles pass),
+    and each side is a passage (its search reaches the box edge or holds more than POCKET tiles), not a dead-end pocket."""
     R = b.cfg["reconnect"]["seal"]
     if not R or _cheb_core(b, g) > R:
         return False
     mem = b.mem
-    W, H = b.W, b.H
+    W = b.W
     gx, gy = g % W, g // W
     nb = [v for v, d in mem.nbrs(g) if _pass(mem, v)]
     if len(nb) < 2:
         return False
-    seen = {nb[0]}
-    todo = [nb[0]]
-    want_ = set(nb[1:])
-    while todo and want_:
-        u = todo.pop()
-        for v, d in mem.nbrs(u):
-            if v == g or v in seen:
-                continue
-            vx, vy = v % W, v // W
-            if abs(vx - gx) > SEAL_BOX or abs(vy - gy) > SEAL_BOX:
-                continue
-            if not _pass(mem, v):
-                continue
-            seen.add(v)
-            want_.discard(v)
-            todo.append(v)
-    if want_:
-        s = getattr(b, "rc_sealdl", None)
-        if s is None:
-            s = b.rc_sealdl = set()
-        if g not in s:
-            s.add(g)
-            dl(b.cfg, ct, "line.reconnect", "seal", "n=%d" % len(nb), (gx, gy), b)
-        b.stats["rc_seal"] = b.stats.get("rc_seal", 0) + 1
-        return True
-    return False
+    parts = []
+    left = list(nb)
+    while left:
+        v0 = left.pop(0)
+        seen, edge = _comp(mem, W, g, gx, gy, v0, 200)
+        left = [v for v in left if v not in seen]
+        parts.append(edge or len(seen) > POCKET)
+    if sum(1 for p in parts if p) < 2:
+        return False
+    s = getattr(b, "rc_sealdl", None)
+    if s is None:
+        s = b.rc_sealdl = set()
+    if g not in s:
+        s.add(g)
+        dl(b.cfg, ct, "line.reconnect", "seal", "n=%d parts=%d" % (len(nb), len(parts)), (gx, gy), b)
+    b.stats["rc_seal"] = b.stats.get("rc_seal", 0) + 1
+    return True

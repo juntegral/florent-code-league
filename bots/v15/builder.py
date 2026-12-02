@@ -228,6 +228,7 @@ class Builder:
         self.rc_cfg = cfg["reconnect"]["on"]   # reconnect.on (v135): (D, left, free) or False (reconnect.py)
         self.rc_now = None                     # reconnect: the ore of the promoted task while do_task runs (R* exemption)
         self.rc_last = None                    # reconnect: (ore, take round) of the last promoted task, for the done mark
+        self.fin_done = {}                     # reconnect.retake: ore -> round of my R_DONE on it
         self.ss = None            # side.spike: the target {"B", "S", "G", "since", "gr", "bad", "hit"} or None
         self.ss_bad = {}          # side.spike: enemy spike tile -> round until which I do not take it again
         self.ss_prev = set()      # side.spike: enemy builder tiles I saw in my last pair check, and that check's round
@@ -1016,6 +1017,8 @@ class Builder:
                                                   else str(typ), (":" + why) if why else ""))
         self.queue_report(typ, t["x"], t["y"])
         self.finished.add(t["O"])
+        if typ == comms.R_DONE and self.cfg["reconnect"]["retake"]:
+            self.fin_done[t["O"]] = self.ct.get_current_round()   # reconnect.retake (v135): when my R_DONE went out
         dec_claim.builder_finished(self, t, typ)
         self.task = None
         self.path = None

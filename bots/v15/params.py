@@ -89,7 +89,7 @@ CFG_LAYOUT = (
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
     ("side", ("spike",)),
-    ("reconnect", ("on", "seal")),
+    ("reconnect", ("on", "seal", "retake")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -334,6 +334,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("line.reconnect", "take"): (232, 40, 77),  # v135: a task on an abandoned harvester's ore promoted before the home guards
     ("line.reconnect", "done"): (232, 80, 77),  # v135: that ore delivers again (chosen after=<rounds since take>)
     ("line.reconnect", "seal"): (232, 120, 77), # v135: a home spike spot refused: it would cut a builder's walk
+    ("line.reconnect", "retake"): (232, 160, 77),  # v135: a builder took again an ore it had ended (the core's re-give)
 }, DEFAULT)
 
 # =====================================================================================================================
@@ -2285,3 +2286,12 @@ _p("reconnect.on", False, SWITCH)
 #   mostly unspike spikes; seal.py); dovre B clk71 local: four unspike spikes sealed the core r300-r1000 and three
 #   harvesters stayed cut 860 rounds. 상태: switch.
 _p("reconnect.seal", 0, SWITCH)
+# reconnect.retake — v135 (0 = off): L. A builder takes an ore the core gave it again (board: claimed by me) although it
+#   ended that ore with R_DONE, once more than L rounds passed since that R_DONE (the core closes a done ore within a few
+#   rounds; a claim by me after that is the core's re-give of a cut line). Mark: DL line.reconnect retake.
+#   왜: builder.finished makes such a re-give a ghost claim for econ.assign_timeout (150) rounds, then the core holds that
+#   builder out 100 rounds (claim.ghost's finding: 53 in 16 of 35 games). In the samso B clk79 diagnosis game the cut
+#   (18,16) went back to its first builder at r64 and was first worked at r258, and with every worker holding a claim the
+#   three cut north ores (rewatch r96) went to nobody until r305. claim.ghost "core" (off in V75) skips that builder
+#   instead; here the nearest builder keeps it. 상태: switch.
+_p("reconnect.retake", 0, SWITCH)

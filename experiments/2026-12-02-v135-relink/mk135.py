@@ -18,10 +18,12 @@ def every(d):
 
 
 ARMS = {
-    "RC": every({"reconnect.on": (99, 60, 1), "reconnect.seal": 8}),      # promote + free R* + seal, every map and seat
+    # promote + free R* + seal + retake, every map and seat
+    "RC": every({"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20}),
     "RCP": every({"reconnect.on": (99, 60, 1)}),                          # promote + free R* only
     "RCQ": every({"reconnect.on": (99, 60, 0)}),                          # promote, R* kept
     "RCS": every({"reconnect.seal": 8}),                                  # seal only
+    "RCT": every({"reconnect.retake": 20}),                               # retake only
 }
 
 
