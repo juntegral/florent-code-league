@@ -395,7 +395,7 @@ def rc_preempt(c, r, busy, ct=None):
     clm70b sognefjord B local). Not on a scripted economy map, not the raider,
     the squad, pulsers or culled builders; one preemption per worker per RC_PRE_GAP rounds. Mark: V3CLOG / DL
     line.reconnect preempt (debug)."""
-    if not c.cfg["reconnect"]["on"] or c.eco or (c.script is not None and c.script.get("owners")):
+    if not c.cfg["reconnect"]["preempt"] or c.eco or (c.script is not None and c.script.get("owners")):
         return
     cuts = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN and e["kind"] == 0 and e.get("cut") is not None]
     if not cuts:

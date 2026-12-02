@@ -21,6 +21,8 @@ ARMS = {
     # promote + free R* + seal + retake, every map and seat
     "RC": every({"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20}),
     "RC2": every({"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20}),  # = RC, rebuilt after the preempt fix
+    "RC3": every({"reconnect.on": (99, 60, 1), "reconnect.seal": 8, "reconnect.retake": 20, "reconnect.preempt": True}),
+    "RCX": every({"reconnect.preempt": True}),                           # preempt only
     "RCP": every({"reconnect.on": (99, 60, 1)}),                          # promote + free R* only
     "RCQ": every({"reconnect.on": (99, 60, 0)}),                          # promote, R* kept
     "RCS": every({"reconnect.seal": 8}),                                  # seal only

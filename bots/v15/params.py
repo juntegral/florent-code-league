@@ -89,7 +89,7 @@ CFG_LAYOUT = (
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
     ("side", ("spike",)),
-    ("reconnect", ("on", "seal", "retake")),
+    ("reconnect", ("on", "seal", "retake", "preempt")),
     ("end", ("dump", "contact_from", "keep", "spawn", "sched_blk")),
 )
 
@@ -2296,3 +2296,13 @@ _p("reconnect.seal", 0, SWITCH)
 #   three cut north ores (rewatch r96) went to nobody until r305. claim.ghost "core" (off in V75) skips that builder
 #   instead; here the nearest builder keeps it. 상태: switch.
 _p("reconnect.retake", 0, SWITCH)
+# reconnect.preempt — v135 (False = off): core side (dec_claim.rc_preempt). A cut titanium line (an ore lam.on_cut marked:
+#   rewatch or a builder's R_REOPEN) still open after the assignment, cut at most 40 rounds ago and not yet preempted for
+#   this cut, takes the claim of a builder whose claim is no cut line, held >= 10 rounds (the nearest by its last ore;
+#   not the raider, squad, pulsers, culled; one preemption per builder per 30 rounds); that claim reopens. Mark: DL
+#   line.reconnect preempt.
+#   왜: the core gives only to free builders; with every builder holding an expansion claim while it guards home, the
+#   three cut north ores of samso B clk79 (rewatch r96) went to nobody until r305. The first form (any cut, again and
+#   again) took a builder off its expansion every 150 rounds for a dead harvester's ore (clm70b sognefjord B).
+#   상태: switch.
+_p("reconnect.preempt", False, SWITCH)

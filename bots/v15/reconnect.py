@@ -22,6 +22,7 @@ reconnect.seal = R (0 = off) — a spike spot of unspike, the duel (dec_line) or
   Why: in 24 of 134 server losses (dovre B 9 of 14) my own buildings, mostly spikes, shut every builder of mine out of
   my core's area for a while (seal.py); in the dovre B diagnosis game four spikes of unspike sealed the core from r300 to
   the end and three harvesters stayed cut for 860 rounds (replan_nopath)."""
+import comms
 from mapmem import K_CONV, K_HARV, K_MINE, K_SPLIT
 from run_dlog import dl
 
@@ -69,6 +70,30 @@ def want(b, ct, r, t):
     return not b.delivered_on(O, _conn(b, r))
 
 
+def _peek(b, r):
+    """The task dec_claim.pick_task would return this round, read from the board without its side effects (a new
+    task, the walk reset, the retake bookkeeping): my task when it is that ore, else a stub {"O": ore}. None on a
+    scripted map with owners (no promotion there) or with no claim of mine."""
+    if b.num is None:
+        return None
+    sc = b.script
+    if sc is not None and sc.get("owners") and not b.eco_off:
+        return None
+    rt = b.cfg["reconnect"]["retake"]
+    t = b.task
+    for x, y, kind, state, asg in b.board:
+        if state == comms.ST_CLAIMED and asg == b.num:
+            i = y * b.W + x
+            if i in b.finished:
+                fr = b.fin_done.get(i) if rt else None
+                if fr is None or r - fr <= rt:
+                    continue
+            if t is not None and t["O"] == i:
+                return t
+            return {"O": i}
+    return None
+
+
 def step(b, ct, r):
     """The branch: True when my task of this round is a reconnect and this turn went to it."""
     b.rc_now = None
@@ -81,14 +106,17 @@ def step(b, ct, r):
             b.rc_last = None
         elif r - r0 > 300:
             b.rc_last = None
-    import dec_claim
-    t = dec_claim.pick_task(b)
+    t = _peek(b, r)
     if not want(b, ct, r, t):
         if b.logon and t is not None and r % 10 == 0:
             mem = b.mem
             O = t["O"]
             b.ev("rc no ore=(%d,%d) k=%d tm=%d env=%d placed=%d d=%d" % (
                 O % b.W, O // b.W, mem.bkind[O], mem.bteam[O], mem.env[O], O in t.get("placed", ()), _cheb_core(b, O)))
+        return False
+    import dec_claim
+    t = dec_claim.pick_task(b)      # the same task as the peek (now made, with pick_task's own bookkeeping)
+    if t is None or not want(b, ct, r, t):
         return False
     O = t["O"]
     if t.get("rc") is None:
