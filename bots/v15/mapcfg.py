@@ -472,7 +472,9 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt
 # tf88b_B TF Ti 4,860 -> 70, but the V75 mirror in seat A beats it 3/3 (base W 3/3): the mirror raider's mines.raid
 # probe digs the mine (27,12) out at r24, stands by my core-side harvesters and spikes (28,12) at r26 (doc 4.3). No new
 # loss rule -> off; the main session may turn it on with this line:
-# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
+# main 2026-12-02 04:2x: ON under the new rule (sognefjord B vs TF 0-19 on the server; faithful tf85b 0/3->3/3; the only new loss
+# new loss was the mirror). The seat-A twin (v91) killed TF's r8 builder in every v92-v93 server game: 3/3 wins after 0/10.
+MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
 # v122 throwraid "commit" (same doc, built and held): the siege raider keeps the job it walks to (no spike <-> barrier
 # stand swing, no job it cannot reach picked again for 15 rounds, blocked tiles remembered) and, short of a barrier's
 # Ti, holds instead of walking back and forth (server v83-v88 A vs TF: 100+ rounds of it, nothing built). Back-and-forth
@@ -700,3 +702,13 @@ for _k in ("dovre@2,2", "tjorn@17,13", "hallands@28,28", "samso@3,5", "fano@3,3"
 # L->W 0; Ti vs the Fable puppets +680 / +3,380 / +720, mirror +450, RUSHT -1,760, SPIKER -1,090..+770; Clankers clk78
 # won by Ti at r1000 instead of by core kill at r238.
 # MAPCFG["dovre@2,2"] = dict(MAPCFG["dovre@2,2"], **{"apron.core": (150, 2, 200, 3, 60, {"ent": True})})
+
+# v137 (docs/build-v137-builder-count-2026-12-02.md, experiments/2026-12-02-v137-builder-count/): dovre, both seats.
+# bots.siege 3: while my core loses HP net, the stock pays the base spawn's keep + two builders + 40 and the builders on
+# its 8 orthogonal ring tiles are fewer than the damage needs (loss / 3 + 4 per healer, 4 HP a heal), the core spawns a
+# healer without a worker number on a free orthogonal ring tile, above bots.n_max (at most 3 a game). Server v85+ (224
+# distinct games): our core died on dovre with 1,240-1,481 Ti in stock while 6 builders (the n_max cap) lived and 0.7-3.1
+# of them stood where a heal reaches (dovre B TF r551; dovre A Fable r330-338, now v128's cell). Local: fires only where
+# the stock is that rich (mirror dovre B r867-869); W->L 0, the other cells the same game.
+# Marks: stdout "siege-spawn r.. at=x,y n=.. ti=.. ...", DL bots.siege spawn, dot (226, 120, 77).
+MAPCFG["dovre"] = dict(MAPCFG.get("dovre", {}), **{"bots.siege": 3})
