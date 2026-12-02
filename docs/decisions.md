@@ -2232,3 +2232,10 @@
 - v137 결론: 빌더 수는 거의 묶이지 않음(r100 뒤 25라운드 창: 돈 없음 68%, 돈 있는데 일 없음 19%, 손 모자람 0%) → 일거리(다시 잇기 v135, 남는 Ti 쓰기 v136) 문제.
 - 메인 점검: sognefjord 두 자리 RUSHT·CUTT, dovre 두 자리, andoya B 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): sognefjord B 대 TF 6판 중 1승 이상 0.5.
+
+## 2026-12-02 04:4x UTC — 서버 v103 올림(v136 스스로 갇힘 막기 + 포위 중 공격, 다섯 칸)
+- 출처: 사용자 리뷰 ④⑤(RULINGS 2026-12-02 02:4x). 원인(코드): ④ 집 지킴 규칙 없음(v128이 고침), defend.rush의 "고치기 먼저"가 코어가 다쳤을 때 공격을 멈춤(r230–329 고치기 100%, 공격 0, 보초 셋 27/라운드 대 고치기 12); ⑤ 가시 싸움 포기는 unspike `mine_lost` 150라운드 bad·dec_line.duel "my spike gone" 영구 제외, (13,14) 갇힘은 `spikes.stands`가 지은 뒤 나갈 칸을 확인 안 함, 적 장벽을 겨누는 규칙 없음.
+- 켬(dovre A, tjorn B, hallands B, samso A, fano A): `apron.trap`(지으면 나갈 칸이 없어지는 짓기 거부), `apron.siege 2`(적 보초·포대 둘 이상이 수비 표적이면 고치기 먼저 규칙을 끔). 121짝 L→W 2, W→L 0, 같은 판 103; 477판 예외·시간 초과 0. fano B는 CUTT s2 새 패로 뺌.
+- 지어 두고 끔: `apron.core`(코어 앞 빈칸 채우기 — dovre A에서 승패 변화 없고 Ti 들쭉날쭉: Fable 인형 +680~+3,380, RUSHT −1,760), `unspike.finish`(가시 싸움 끝까지 — TF 인형 fano A W→L).
+- 메인 점검: 다섯 칸 RUSHT·CUTT·거울 6승(us), 예외 0, 시간 초과 0, lint 0.
+- 예측(K5): 다섯 칸 상위 팀 상대 새 1승 이상 0.15.
