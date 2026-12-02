@@ -21,6 +21,8 @@ Rounds are decode.py turn indices (state after turn r).
   python3 -I experiments/2026-12-02-tempo-lag/tempo_lag.py server  OUT.jsonl  [--n-per-opp 8 | --all]
   python3 -I experiments/2026-12-02-tempo-lag/tempo_lag.py local   OUT.jsonl  DIR   # run_set.py folder (*_SEAT_OPP_SEED.r26)
   python3 -I experiments/2026-12-02-tempo-lag/tempo_lag.py table   OUT.jsonl  [--by opp|ver]
+  python3 -I experiments/2026-12-02-tempo-lag/tempo_lag.py split   OUT.jsonl  SLIP.json   # sched_slip.py output
+  python3 -I experiments/2026-12-02-tempo-lag/tempo_lag.py brief   OUT.jsonl                # the report's per-opponent rows
 """
 import glob
 import json
@@ -129,7 +131,7 @@ def analyse(path):
         s["spawns_r20"] = sp
         s["first_harv"] = hv[0][0] if hv else None
         s["harv_k"] = [b for b, t in hv[:6]]
-        s["harv_list"] = sorted([x["born"], x["x"], x["y"], x["died"]] for x in lt if x["team"] == X and x["kind"] == "harvester")
+        s["harv_list"] = sorted(([x["born"], x["x"], x["y"], x["died"]] for x in lt if x["team"] == X and x["kind"] == "harvester"), key=lambda v: v[0])
         s["first_ti_harv"] = next((b for b, t in hv if t == "2"), None)
         s["first_ti_coll"] = next((r["r"] for r in d["rounds"] if r[X]["titanium_collected"] > 0), None)
         s["harv_at"] = {str(R): sum(1 for x in lt if x["team"] == X and x["kind"] == "harvester" and alive(x, R)) for R in (20, 40, 60, 100)}
@@ -413,6 +415,84 @@ def table(inp, by):
                 len(nn), med([x.get("clear_left") for x in nn])))
 
 
+def split(inp, slipp):
+    """The same numbers split by whether our seat played a copied race order (sched_slip.py output) and, for events,
+    whether the event fell inside the order's window (round <= the seat's sched_cap, or <= sched_hold when larger)."""
+    G = [json.loads(ln) for ln in open(inp)]
+    sl = {r["gid"]: r for r in json.load(open(slipp))}
+    print("\n#### 5. split: our seat with a copied race order (window = r <= max(cap, hold)) vs without\n")
+    print("| class | games | paired harv #1 | #2 | #3 | #4 | #5 | #6 | our plants (builder <=3): n, answered, lag | theirs | our intrusions (builder <=3): n, answered, lag | theirs |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for cls in ("race, in window", "race, after window", "no race"):
+        gs = [g for g in G if sl.get(g["gid"], {}).get("race") == (cls != "no race")]
+        def win(g):
+            r = sl[g["gid"]]
+            return max(r.get("cap") or 0, r.get("hold") or 0) if r.get("race") else -1
+        def keep(g, r0):
+            w = win(g)
+            if cls == "race, in window":
+                return r0 <= w
+            if cls == "race, after window":
+                return r0 > w
+            return True
+        cells = []
+        for k in (0, 1, 2, 3, 4, 5):
+            if cls == "race, after window":
+                cells.append("")
+                continue
+            d = [g["sides"][g["us"]]["harv_k"][k] - g["sides"][other(g["us"])]["harv_k"][k] for g in gs
+                 if len(g["sides"][g["us"]]["harv_k"]) > k and len(g["sides"][other(g["us"])]["harv_k"]) > k]
+            cells.append("%s (n=%d)" % (med(d), len(d)))
+        for kind in ("plant", "intr"):
+            for who in ("us", "them"):
+                E = []
+                for g in gs:
+                    X = g["us"] if who == "us" else other(g["us"])
+                    for e in g["sides"][X][kind]:
+                        if e["ddef"] is None or e["ddef"] > 3 or not keep(g, e["r0"]):
+                            continue
+                        if kind == "intr" and e["dur"] < 2:
+                            continue
+                        E.append(e.get("lag") if kind == "plant" else e.get("any"))
+                cells.append("%d, %s, %s" % (len(E), pct(sum(x is not None for x in E), len(E)), iqr(E)))
+        print("| %s | %d | %s |" % (cls, len(gs), " | ".join(cells)))
+
+
+def brief(inp):
+    """One row per opponent and side: the numbers the report quotes (median; paired = per-game us - them)."""
+    G = [json.loads(ln) for ln in open(inp)]
+    groups = defaultdict(list)
+    for g in G:
+        groups[g["opp"]].append(g)
+    groups["ALL"] = G
+    print("| opp (games) | side | 1st harv | 1st Ti in | harv #3 | harv #4 | paired #3 / #4 | intr., own builder <=3: answered, lag | plants: answered, lag | plants, own builder <=3: lag | harv. killed -> rebuilt | lag from kill / from threat gone |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for key in sorted(groups, key=lambda k: (k == "ALL", k)):
+        gs = groups[key]
+        for who in ("us", "them"):
+            S = [g["sides"][g["us"] if who == "us" else other(g["us"])] for g in gs]
+            hk = lambda k: [s["harv_k"][k] if len(s["harv_k"]) > k else None for s in S]  # noqa: E731
+            pd = ""
+            if who == "us":
+                pr = []
+                for k in (2, 3):
+                    d = [g["sides"][g["us"]]["harv_k"][k] - g["sides"][other(g["us"])]["harv_k"][k] for g in gs
+                         if len(g["sides"][g["us"]]["harv_k"]) > k and len(g["sides"][other(g["us"])]["harv_k"]) > k]
+                    pr.append(med(d))
+                pd = " / ".join(pr)
+            E = [e for s in S for e in s["intr"] if e["dur"] >= 2 and e["ddef"] is not None and e["ddef"] <= 3]
+            P = [x for s in S for x in s["plant"]]
+            Pn = [x for x in P if x["ddef"] is not None and x["ddef"] <= 3]
+            R = [x for s in S for x in s["rebuild"]]
+            print("| %s (%d) | %s | %s | %s | %s | %s | %s | %s, %s | %s, %s | %s | %d/%d (%s) | %s / %s |" % (
+                key, len(gs), who, med([s["first_harv"] for s in S]), med([s["first_ti_coll"] for s in S]),
+                med(hk(2)), med(hk(3)), pd,
+                pct(sum(e["any"] is not None for e in E), len(E)), med([e["any"] for e in E]),
+                pct(sum(x["lag"] is not None for x in P), len(P)), med([x["lag"] for x in P]), med([x["lag"] for x in Pn]),
+                sum(x["st"] == "rebuilt" for x in R), len(R), pct(sum(x["st"] == "rebuilt" for x in R), len(R)),
+                med([x["lag"] for x in R]), med([x.get("lag_clear") for x in R])))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "server":
@@ -420,5 +500,9 @@ if __name__ == "__main__":
         run_server(a[1], n, "--all" in a)
     elif a[0] == "local":
         run_local(a[1], a[2])
+    elif a[0] == "brief":
+        brief(a[1])
+    elif a[0] == "split":
+        split(a[1], a[2])
     elif a[0] == "table":
         table(a[1], a[a.index("--by") + 1] if "--by" in a else "opp")
