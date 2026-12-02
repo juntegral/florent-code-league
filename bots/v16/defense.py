@@ -20,7 +20,12 @@ LEVER = False
 # spikes beside a core-line sentinel when our own sentinel cannot answer (no ammo / Ti below its price): trial
 # the counter-sentinel reserve from r35 once the core has seen an enemy (loss log e33: 10 no-ti losses at r50-75)
 RESERVE_EARLY = False   # seed-2 pairs vs e33: +3 -4 (17-79): not accepted
-FALLBACK_SPIKE = False   # seed-2 pairs vs e33: +2 -2 (18-78): not accepted
+# enemy spikes anywhere on our half are threats for builders without an economy job (b072 A seed 2 r600: 12 enemy
+# spikes round our base, 3 harvesters, 12 builders): trial
+HALF_SPIKES = False   # vs base e41 (40-56): +3 -4: not accepted
+# give up hitting an enemy building whose HP does not drop in 12 rounds (econ request 2026-12-03): trial
+HIT_CAP = False
+FALLBACK_SPIKE = False   # trial on R1 base pending
 
 class DefenseMixin:
     # ================================================================ 1b heal the core under fire
@@ -136,6 +141,8 @@ class DefenseMixin:
                     add(i, "spike", 50)
                 elif self.near_assets(i, assets, 2):
                     add(i, "spike", 30)
+                elif HALF_SPIKES and self.our_half(i):
+                    add(i, "spike", 20)      # an enemy spike holding our half of the map (b072 A r600: 12 of them)
             elif k == K_LAU:
                 if self.near_assets(i, assets, 3):
                     add(i, "turret", 30)
@@ -175,6 +182,13 @@ class DefenseMixin:
 
     CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1}
 
+    def our_half(self, i):
+        m = self.mem
+        ec = m.enemy_core_guess()
+        if m.core is None or ec is None:
+            return False
+        return m.core_d2(i, m.core) < m.core_d2(i, ec)
+
     def band(self):
         """Tiles from which an enemy builder could build a sentinel that reaches our core: within Chebyshev 1 of a
         core-line tile (R-TUR-02: 5 straight / 4 diagonal). Cached."""
@@ -213,10 +227,13 @@ class DefenseMixin:
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
             # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12)
-            if not self.guard() and u < 55 and dd > 5:
+            free = HALF_SPIKES and self.job is None and not self.busy_chain()
+            if not self.guard() and not free and u < 55 and dd > 5:
                 continue
             cap = 5 if u >= 100 else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
+                continue
+            if kind == "wall" and self.ban.get(("hit", t), -1) > r:
                 continue
             sc = u - dd + (15 if t == cur else 0)
             if bsc is None or sc > bsc:
@@ -244,6 +261,27 @@ class DefenseMixin:
                 m.eturret.pop(t, None)
                 m.ebuild.pop(t, None)
                 return False
+            # a target healed as fast as we hit it is a Ti sink (econ request: b214 B vs CUTT, ~900 rounds of hits on a
+            # healed enemy harvester, 50 Ti collected): give it up for 150 rounds when its HP has not dropped in 12
+            bid = m.bid.get(t)
+            if HIT_CAP and bid is not None:
+                try:
+                    hp = ct.get_hp(bid)
+                except Exception:
+                    hp = None
+                h = getattr(self, "_hitlog", None)
+                if h is None:
+                    h = self._hitlog = {}
+                if hp is not None:
+                    r0, hp0 = h.get(t, (r, hp))
+                    if t not in h or hp < hp0:
+                        h[t] = (r, hp)
+                    elif r - r0 >= 12:
+                        self.ban[("hit", t)] = r + 150
+                        h.pop(t, None)
+                        self.mark(ct, "DEF.hit_giveup", m.xy(t), "hp=%d" % hp)
+                        self.djob = None
+                        return False
             if ct.can_fire(p):
                 ct.fire(p)
                 self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
