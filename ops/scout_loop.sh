@@ -80,7 +80,7 @@ PY
   echo "$out" | grep -q "sent " && echo $(( (k + 1) % NM )) > "$S/scout_mapk"
   echo "$(date -u +%FT%T) [$i/$n] $NAME :: $(echo "$out" | tr '\n' ' ' | cut -c1-220)" >> "$LOG"
   if echo "$out" | grep -q "sent "; then
-    echo $(( i + 1 )) > "$IDX"; sleep 5
+    echo $(( i + 1 )) > "$IDX"; sleep 2700   # user 2026-12-02: cut challenges hard (Clankers called it spam): one per 45 min
   elif echo "$out" | grep -q "0 free slots"; then
     sleep 240
   else
