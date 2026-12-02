@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Paired local games for v137 (bots.siege). Puppets and their builder: experiments/2026-12-02-v129-tjorn-choke/run129.py
-(pup_dir under SCRATCH/pup129, base SCRATCH/up/v75). One fcode game and one decode per job.
+"""Paired local games for v137 (bots.siege). Puppets and their builder: experiments/2026-12-02-v128-dovre-a-fable/run128.py
+(pup_dir under SCRATCH/pup128, base SCRATCH/up/v75; "patient" v128 puppets). One fcode game and one decode per job.
   python3 -I run137.py SCRATCH JOBS.txt OUT.jsonl [--par N] [--keep]    (job lines: US OPP MAP SEAT SEED)
 US = a folder under SCRATCH/up; OPP = pup:<slug> | mirror (SCRATCH/up/v75) | an archetype under SCRATCH/arch.
 Per game: us_w (our seat won), cond, turns, us_ti / op_ti (Ti collected), siege marks of our seat (DL bots.siege spawn:
@@ -14,14 +14,14 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "experiments", "2026-12-02-v129-tjorn-choke"))
+sys.path.insert(0, os.path.join(ROOT, "experiments", "2026-12-02-v128-dovre-a-fable"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
-import run129  # noqa: E402
+import run128  # noqa: E402
 import decode as D  # noqa: E402
 
-_R = run129._R
+_R = run128._R
 KEEP = "--keep" in sys.argv
-# every puppet folder of the repository, after run129's own list (its folders first)
+# every puppet folder of the repository, after run128's own list (its folders first)
 for _d in sorted(os.listdir(os.path.join(ROOT, "experiments"))):
     _p = os.path.join("experiments", _d, "puppets")
     if os.path.isdir(os.path.join(ROOT, _p)) and _p not in _R.PUPS:

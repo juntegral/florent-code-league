@@ -1109,10 +1109,7 @@ class CoreUnit:
         """bots.siege (v137, params.py): one healer without a worker number on a free orthogonal ring tile while my core
         loses HP net, the stock pays two builders + 40 and the healers on the ring are fewer than the damage needs."""
         hp = ct.get_hp()
-        h = self.sg_hp
-        h.append(hp)
-        if len(h) > 4:
-            h.pop(0)
+        h = self.sg_hp          # this round's HP is h[-1] (turn appends it), h[0] the HP 3 rounds before
         if self.eco or self.sg_n >= self.cfg["bots"]["siege"] or len(h) < 4:
             return
         rc = self.cfg["race"]
@@ -1502,6 +1499,10 @@ class CoreUnit:
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
+        if self.cfg["bots"]["siege"]:
+            self.sg_hp.append(ct.get_hp())      # bots.siege (v137): every round, whichever spawn takes the turn
+            if len(self.sg_hp) > 4:
+                self.sg_hp.pop(0)
         if self.hg_cfg and hguard.core_step(self, ct, r):
             dec_claim.assign(self, r, ct)      # home.guard (v128): a guard spawned this turn, no other spawn
         elif self.spawn(ct, r):
