@@ -15,15 +15,17 @@ What (the seat's value, MAPCFG "<map>@<core>" only): (R, s, L, T, S, opts)
 - A builder whose first turn is R + 1 on s is the pocket builder: it builds my launcher on L (an orthogonal neighbour of
   s) when T is free, then waits on s. Not thrown by `by` + 1: it plays on as a normal builder (builder.Builder).
 - My launcher on L (born R + 1) throws the builder on s onto T on its first turn on which the gate is open, T is free
-  and no enemy unit or building stands on S, then self-destructs on its next turn (its +10% cost scale goes; HopLauncher's rule). Gate
-  "drop": a race unit of mine has met an enemy unit (S_CTRL = race_sched.DROP: a thrown enemy builder lands beside my
-  race builders by r5 on tjorn) or the launcher sees an enemy builder; no gate: always open. Not thrown by round `by`:
+  and no enemy unit or building stands on S, then self-destructs on its next turn (its +10% cost scale goes;
+  HopLauncher's rule). Gate "drop": a race unit of mine has met an enemy unit (S_CTRL = race_sched.DROP: a thrown enemy
+  builder lands beside my race builders by r5 on tjorn) or the launcher sees an enemy builder; "drop_unseen": DROP and
+  the launcher sees no enemy builder (the one met is in the walled middle, not landed by my core); no gate: always
+  open. Not thrown by round `by`:
   it self-destructs and the builder plays on (cost when the gate stays shut: the launcher's Ti; the builder works).
 - Landed on T, the builder builds my spike on S (an orthogonal neighbour of T; on tjorn T is the dead end (7,10) and S
   its door (8,10), so nobody can build on T again while my spike stands, and S itself is taken). Then it stays on T
   and heals the spike when it is hurt, and builds it again when it is gone and S is free. With no spike built within
   10 rounds of landing (S taken) it self-destructs (the +20% builder scale goes).
-opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop" or None); "by" (last round the
+opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
 launcher may throw, default R + 3); "quiet" (once the spike stands whole and no enemy builder has been in sight for this
 many rounds, the pocket builder self-destructs: its +20% scale and its builder slot go back; None = it stays).
 Marks: dl pocket.spike spawn / launcher / throw / land / spike / heal / free / skip, at the tile."""
@@ -158,18 +160,22 @@ class PocketLauncher:
             return
 
     def gate(self, ct, me):
-        """Gate "drop": S_CTRL holds race_sched.DROP (a race unit of mine met an enemy unit) or I see an enemy builder."""
-        if self.st[5].get("gate") != "drop":
+        """Gate "drop": S_CTRL holds race_sched.DROP (a race unit of mine met an enemy unit) or I see an enemy builder.
+        Gate "drop_unseen" (v129 seat A): S_CTRL holds DROP and I see no enemy builder - the builder my race builders met
+        is out of my sight (r2 26 from (5,13)), i.e. in the walled middle (TF on tjorn: (10,10) at r6), not a landing by
+        my core (Fable on tjorn A: (7,14) at r6, server 4370b997 g4), which my builders at home answer."""
+        g = self.st[5].get("gate")
+        if g not in ("drop", "drop_unseen"):
             return True
         try:
-            if ct.read_store(comms.S_CTRL) == race_sched.DROP:
-                return True
-            for u in ct.get_nearby_units():
-                if ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT:
-                    return True
+            seen = any(ct.get_team(u) != me and ct.get_entity_type(u) == EntityType.BUILDER_BOT
+                       for u in ct.get_nearby_units())
+            drop = ct.read_store(comms.S_CTRL) == race_sched.DROP
         except Exception:
             return False
-        return False
+        if g == "drop_unseen":
+            return drop and not seen
+        return drop or seen
 
 
 class PocketBuilder:
