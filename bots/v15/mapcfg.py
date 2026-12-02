@@ -843,3 +843,19 @@ _lm_edit("hallands", (28, 28))
 _lm_edit("lofoten", (25, 25))
 _lm_edit("samso", (3, 5))
 _lm_edit("tjorn", (17, 13), keep={(14, 17), (12, 17), (19, 17)})
+
+# v145 (docs/build-v145-front-defense-2026-12-02.md, experiments/2026-12-02-v145-front-defense/; user review 2026-12-02,
+# docs/RULINGS.md): the defence rules made general. Turned on only where the paired local games (base = 3823626, same
+# seeds) gave no new loss and the switch fired:
+# (1) reconnect.on "dead" (4th value 1): a core-side titanium ore whose harvester of mine died (my map showed it standing,
+#     now empty) is rebuilt by its task before the home-guard branches once no known enemy spike reaches it (the spike
+#     first). Server dovre B v107 vs Clankers: (25,29) dead r90 rebuilt r712, (29,25) dead r101 rebuilt r860 - v135
+#     reconnect covers only a standing harvester that does not deliver. Mark: DL line.reconnect take "d=<n> dead".
+for _k in ("dovre@27,27", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG[_k], **{"reconnect.on": (99, 60, 1, 1)})
+# (2) race.detach (2, 1): a race builder leaves its order when an enemy builder is within Chebyshev 2 of it or of my
+#     core-side line, or an enemy turret within 1 of it (hardcode audit 공통 수정 2: scripted builders walk into enemy
+#     spikes). Not on tjorn (W->L CUTT, TF puppet), gotland (W->L RUSHT on the Ti race) or sognefjord A (W->L moved TF
+#     landing puppet seed 2; L->W mirror seeds 1-2); hallands A never fired. Mark: DL race.detach drop.
+for _k in ("lofoten@1,1", "hallands@28,28"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"race.detach": (2, 1)})

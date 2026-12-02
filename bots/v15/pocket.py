@@ -49,6 +49,10 @@ healer on (8,10) gives back (R-SPK-01, R-HEAL-01). Seat B does it already throug
 builder spawned r8-10 after the race drop, counter-sentinel r25); seat A has no free builder then (its four race
 builders keep their order to r71) and no ammo (no Voltium harvester before r60), so its first spike came at r50.
 A game in which nobody holds T or S by R1 is the base's game, bit for bit.
+opts "pre" with "walk" (v145, docs/build-v145-front-defense-2026-12-02.md): the same walker without waiting for the
+enemy: the core spawns it on the first round R..R1 the stock pays (no look at T / S), and it spikes the listed tiles
+whether or not the pocket is held (no "clear" end) - my spikes stand on the pocket's side before the enemy's builder
+comes (user 2026-12-02: "스파이크를 먼저 그 길목에 배치"). Mark: spawn "walk pre at=...".
 opts: "keep" (Ti the spawn leaves after the three costs, default 20); "gate" ("drop", "drop_unseen" or None); "by" (last round the
 launcher may throw, default R + 3); "quiet" (once the spike stands whole and no enemy builder has been in sight for this
 many rounds, the pocket builder self-destructs: its +20% scale and its builder slot go back; None = it stays).
@@ -140,7 +144,7 @@ def make_unit(ct, cfg, make_fallback):
     p = ct.get_position()
     if o.get("walk"):
         # v134: a builder on its first turn on s in rounds R+1..by+1 while the pocket is held is the one the Hook spawned
-        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= o.get("by", R) + 1 and held(ct, T, S):
+        if et == EntityType.BUILDER_BOT and (p.x, p.y) == s and R + 1 <= r <= o.get("by", R) + 1 and (o.get("pre") or held(ct, T, S)):
             return PocketWalker(ct, cfg, st, make_fallback)
         return None
     if et == EntityType.BUILDER_BOT and r == R + 1 and (p.x, p.y) == s and not o.get("racer"):
@@ -166,7 +170,7 @@ class Hook:
         if self.st is not None and self.st[5].get("walk"):
             R, s, L, T, S, o = self.st
             r = ct.get_current_round()
-            if not self.walked and R <= r <= o.get("by", R) and held(ct, T, S, built=True):
+            if not self.walked and R <= r <= o.get("by", R) and (o.get("pre") or held(ct, T, S, built=True)):
                 try:
                     self.spawn_walker(ct)
                 except Exception:
@@ -206,7 +210,8 @@ class Hook:
             return              # tried again next round while the window lasts
         ct.spawn_builder(q)
         self.walked = True
-        dl(self.cfg, ct, "pocket.spike", "spawn", "walk at=%d,%d ti=%d" % (s[0], s[1], ct.get_global_resources()), s)
+        dl(self.cfg, ct, "pocket.spike", "spawn", "walk%s at=%d,%d ti=%d" % (" pre" if o.get("pre") else "", s[0], s[1],
+                                                                     ct.get_global_resources()), s)
 
 
 class PocketWalker:
@@ -251,7 +256,7 @@ class PocketWalker:
         r = ct.get_current_round()
         if r > self.r0 + o.get("for", 25):
             return "time"
-        if not held(ct, self.st[3], self.st[4]):
+        if not o.get("pre") and not held(ct, self.st[3], self.st[4]):
             return "clear"          # no enemy building on T, no enemy builder on S: the next spike is not needed
         me = ct.get_team()
         while self.todo:

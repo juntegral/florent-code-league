@@ -267,6 +267,45 @@ def me_team(ct):
     return ct.get_team()
 
 
+_TURRETS = (EntityType.SPIKE, EntityType.SENTINEL, EntityType.GUNNER)
+_PIECES = (EntityType.HARVESTER, EntityType.CONVEYOR, EntityType.SPLITTER)
+
+
+def _contact(ct, det):
+    """v145 race.detach (d_bot, d_turret): ("turret"|"bot", tile) of the first threat, else None: an enemy spike /
+    sentinel / gunner within Chebyshev d_turret of me; an enemy builder within Chebyshev d_bot of me or of a piece of my
+    line (harvester / conveyor / splitter) within Chebyshev 6 of my core block that I see."""
+    db, dt = det[0], det[1]
+    me = ct.get_team()
+    pos = ct.get_position()
+    hx, hy = pos.x, pos.y
+    core = None
+    pieces = []
+    for i in ct.get_nearby_buildings():
+        et = ct.get_entity_type(i)
+        q = ct.get_position(i)
+        if ct.get_team(i) == me:
+            if et == EntityType.CORE:
+                core = (q.x, q.y)
+            elif et in _PIECES:
+                pieces.append((q.x, q.y))
+        elif et in _TURRETS and max(abs(q.x - hx), abs(q.y - hy)) <= dt:
+            return ("turret", (q.x, q.y))
+    if core is not None:
+        cx, cy = core
+        pieces = [p for p in pieces if max(max(cx - p[0], p[0] - cx - 1, 0), max(cy - p[1], p[1] - cy - 1, 0)) <= 6]
+    else:
+        pieces = []
+    for u in ct.get_nearby_units():
+        if ct.get_team(u) == me or ct.get_entity_type(u) != EntityType.BUILDER_BOT:
+            continue
+        q = ct.get_position(u)
+        if max(abs(q.x - hx), abs(q.y - hy)) <= db or \
+                any(max(abs(q.x - p[0]), abs(q.y - p[1])) <= db for p in pieces):
+            return ("bot", (q.x, q.y))
+    return None
+
+
 def _rejoin(ops, i, thr, after):
     """race.reroute (v81): the first move after op index `after` (and from i) whose tile is not blocked, or None."""
     for k in range(max(i, after + 1), len(ops)):
@@ -465,7 +504,7 @@ class RaceBuilder:
         adopt = None
         if self.cfg["race"]["adopt"]:
             adopt = {"k": self.k, "harv": list(self.built_h), "name": self.name}
-        if self.cfg["race"]["keep"] and why != "unmatched" and self.layout:
+        if self.cfg["race"]["keep"] and why not in ("unmatched", "contact") and self.layout:
             self.fb = Keeper(ct, self, adopt)
             return
         self.fb = self.make_fallback(ct, adopt)
@@ -501,6 +540,18 @@ class RaceBuilder:
                     self.drop(ct, "ident")
                     self.fb.turn(ct)
                     return
+        det = self.cfg["race"]["detach"]
+        if det and self.i < n:
+            # v145 race.detach: an enemy builder by me or by my core-side pieces, or an enemy turret by me: this builder
+            # leaves its order and plays on as a normal builder (the other race units keep theirs)
+            c = _contact(ct, det)
+            if c is not None:
+                from run_dlog import dl
+                dl(self.cfg, ct, "race.detach", "drop", "%s foe=%d,%d b%s i=%d/%d" % (
+                    c[0], c[1][0], c[1][1], self.k, self.i, n), c[1])
+                self.drop(ct, "contact")
+                self.fb.turn(ct)
+                return
         if self.tree is not None and (self.i < n or self.tree.duel is not None or self.tree.back is not None):
             # race.tree (v84, race_tree.py): a branch that fired plays its reply (a duel, then the walk back to the
             # order); a duel goes on past the cap and the cap drop waits for its end
