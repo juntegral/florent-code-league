@@ -8,93 +8,163 @@ import log  # noqa: F401
 import nav  # noqa: F401
 from const import *  # noqa: F401,F403
 
-# one builder spikes enemy harvesters and lines: off (dev e28: 13 against 19 games won, same seed)
-RAID_ON = False
+# the early rusher (raid change R1, 2026-12-02): opening builder number RAID_IDX walks to the enemy side at once and
+# spikes beside the enemy's harvesters / lines, then stays by its spike healing it (TF's "sacrifice" post, user review
+# 2026-12-02 00:2x). Earlier form (idx % 4 == 1, from r40 after contact): dev e28 13 against 19 games won.
+RAID_ON = True
+RAID_IDX = 2          # the second opening builder (the first one starts the economy)
+RAID_END = 400        # no raid after this round (the siege stance takes the enemy side)
 
 
 class RaidMixin:
     def raider(self):
-        return RAID_ON and self.idx is not None and self.idx % 4 == 1 and self.idx > 1
+        """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only)."""
+        if not RAID_ON or self.idx != RAID_IDX or getattr(self, "raid_over", False):
+            return False
+        return self.mem.pit is None
+
+    def raid_prey(self, t):
+        """Enemy pieces a spike on t would hit (its 8 tiles; R-SPK-03), weighted: Voltium harvester 6 (their only ammo
+        source: v15 held 1,000-1,500 ammo from r140 in the dev losses), Ti harvester 3, conveyor / splitter 1."""
+        m = self.mem
+        n = 0
+        for j in m.nb8(t):
+            if m.bt[j] == T_ENEMY:
+                k = m.bk[j]
+                if k == K_HARV:
+                    n += 6 if m.env[j] == E_VOLT else 3
+                elif k in (K_CONV, K_SPLIT):
+                    n += 1
+        return n
+
+    def raid_spot_ok(self, t, ec):
+        m = self.mem
+        if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
+            return False
+        if m.core_cheb(t, ec) <= 1:
+            return False                      # no spike touching the enemy core (R-SPK-02)
+        for j in m.nb8(t):
+            if m.bt[j] == T_OWN and m.bk[j] == K_SPIKE:
+                return False                  # one spike per spot
+        return True
 
     def s_raid(self, ct, r):
-        """One builder cuts the enemy economy: a spike where it reaches the most enemy harvesters and conveyors (it hits
-        every enemy building on its 8 tiles with no enemy builder on them, R-SPK-03; a harvester has 30 HP, a conveyor
-        20). v15 does this to us in every contact game (dev e25: our harvesters stop at ~6 while theirs reach 8-12)."""
-        if not self.raider() or r < 40 or not self.contact or self.mem.core is None:
+        """The rusher: (1) hold by our raid spike and heal it while it has prey, (2) walk to the best spike spot by the
+        enemy's harvesters and lines and build there, (3) with none known walk the ring around the enemy core."""
+        if not self.raider():
             return False
         m = self.mem
+        if m.core is None:
+            return False
+        if r >= RAID_END:
+            self.raid_over = True
+            self.mark(ct, "RAID.end", "round")
+            return False
         here = self.me(ct)
         ec = m.enemy_core_guess()
         if ec is None:
             return False
-        cost = ct.get_spike_cost()
-        rich = ct.get_global_resources() >= cost + self.reserve(ct, r)
-        job = self.djob if (self.djob is not None and self.djob.get("k") == "raid") else None
-        if job is not None and (r - job["t0"] > 40 or not m.buildable(job["s"])):
-            job = self.djob = None
-        if job is None and rich:
-            best, bsc = None, 0
-            cands = set()
-            for i, (k, rr) in m.ebuild.items():
-                if k in (K_HARV, K_CONV) and r - rr < 60:
-                    cands.update(m.nb8(i))
-            for t in cands:
-                if not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger or m.env[t] == E_UNK:
-                    continue
-                if m.env[t] in (E_TI, E_VOLT) or m.core_cheb(t, ec) <= 1:
-                    continue
-                n = 0
-                for j in m.nb8(t):
-                    if m.bt[j] == T_ENEMY and m.bk[j] == K_HARV:
-                        n += 3
-                    elif m.bt[j] == T_ENEMY and m.bk[j] == K_CONV:
-                        n += 1
-                    elif m.bt[j] == T_OWN and m.bk[j] == K_SPIKE:
-                        n -= 5
-                if n < 3:
-                    continue
+        rj = getattr(self, "rj", None)
+        # 1 hold: stand by our spike and heal it while it still has prey
+        if rj is not None and rj["s"] == "hold":
+            t = rj["t"]
+            gone = t in m.vis and not (m.bt[t] == T_OWN and m.bk[t] == K_SPIKE)
+            if gone:
+                self.mark(ct, "RAID.lost", m.xy(t), "held=%d" % (r - rj["t0"]))
+                rj = self.rj = None
+            elif t in m.vis and self.raid_prey(t) == 0:
+                self.mark(ct, "RAID.clear", m.xy(t), "held=%d" % (r - rj["t0"]))
+                rj = self.rj = None
+            else:
+                if self.adjacent(here, t):
+                    bid = m.bid.get(t)
+                    p = m.pos(t)
+                    try:
+                        if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(p):
+                            ct.heal(p)
+                            self.stats["raid_heal"] = self.stats.get("raid_heal", 0) + 1
+                    except Exception:
+                        pass
+                    return (t, J_SIEGE)
                 st = self.stand_tiles(t)
-                if not st:
-                    continue
-                sc = n * 3 - min(m.man(here, v) for v in st)
-                if best is None or sc > bsc:
-                    best, bsc = t, sc
-            if best is not None:
-                job = self.djob = {"k": "raid", "s": best, "t0": r}
-                self.mark(ct, "RAID.pick", m.xy(best), "score=%d" % bsc)
-        if job is not None:
-            t = job["s"]
+                if st and self.go(ct, st):
+                    return (t, J_SIEGE)
+                rj = self.rj = None
+        # 2 the best spot by enemy harvesters / lines (my own map)
+        cost = ct.get_spike_cost()
+        best, bsc, bst = None, None, None
+        cands = set()
+        for i, (k, rr) in m.ebuild.items():
+            if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
+                cands.update(m.nb8(i))
+        ban = getattr(self, "raid_ban", None)
+        if ban is None:
+            ban = self.raid_ban = {}
+        for t in cands:
+            if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
+                continue
+            n = self.raid_prey(t)
+            if n < 3:
+                continue
             st = self.stand_tiles(t)
-            if here in st:
-                p = m.pos(t)
-                if rich and ct.can_build_spike(p):
-                    ct.build_spike(p)
-                    self.mark(ct, "RAID.spike", m.xy(t))
-                    log.dot(ct, p, (255, 255, 0))
-                    self.djob = None
-                return (t, J_SIEGE)
-            if st and self.go(ct, st):
-                return (t, J_SIEGE)
-            self.djob = None
-            return False
-        # walk toward the enemy side to find their lines (through the middle)
+            if not st:
+                continue
+            d = min(m.man(here, v) for v in st)
+            # farther from the enemy core = fewer of their healers and turrets near (dev b101: two healers out-healed a
+            # spike by their core at r30-37)
+            sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if (rj is not None and rj["t"] == t) else 0)
+            if bsc is None or sc > bsc:
+                best, bsc, bst = t, sc, st
+        if best is not None:
+            if rj is None or rj["t"] != best:
+                rj = self.rj = {"s": "go", "t": best, "t0": r}
+                self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
+            if here in bst:
+                p = m.pos(best)
+                if ct.get_global_resources() >= cost + self.reserve(ct, r):
+                    if ct.can_build_spike(p):
+                        ct.build_spike(p)
+                        self.mark(ct, "RAID.spike", m.xy(best), "prey=%d" % self.raid_prey(best), "cost=%d" % cost)
+                        log.dot(ct, p, (255, 255, 0))
+                        rj["s"] = "hold"
+                        rj["t0"] = r
+                    else:
+                        ban[best] = r + 30        # refused (a hidden mine or a bot on it)
+                        self.rj = None
+                return (best, J_SIEGE)
+            if self.go(ct, bst):
+                return (best, J_SIEGE)
+            ban[best] = r + 10
+            self.rj = None
+        # 3 no spot known: walk the ring around the enemy core (their first harvesters sit there)
         goals = set()
-        cx, cy = m.core
-        for i in m.vis:
-            if m.walkable(i) and i not in self.danger and m.core_d2(i, ec) < m.core_d2(i, m.core) \
-                    and m.core_cheb(i, ec) >= 4:
-                goals.add(i)
+        for dx in range(-5, 7):
+            for dy in range(-5, 7):
+                x, y = ec[0] + dx, ec[1] + dy
+                if not m.inb(x, y):
+                    continue
+                t = m.idx(x, y)
+                if 3 <= m.core_cheb(t, ec) <= 4 and m.walkable(t) and t not in self.danger and t not in m.vis:
+                    goals.add(t)
         if not goals:
-            ex, ey = ec
-            mx, my = (cx + ex) // 2, (cy + ey) // 2
-            if m.inb(mx, my):
-                goals = {m.idx(mx, my)}
+            for dx in range(-5, 7):
+                for dy in range(-5, 7):
+                    x, y = ec[0] + dx, ec[1] + dy
+                    if m.inb(x, y):
+                        t = m.idx(x, y)
+                        if 3 <= m.core_cheb(t, ec) <= 5 and m.walkable(t) and t not in self.danger and t != here:
+                            goals.add(t)
         if goals and self.go(ct, goals):
             return (here, J_SIEGE)
         return False
 
+    def siege_role(self):
+        return self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0 and not self.raider()
+
     def siege_member(self):
-        return self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0
+        """Builders on enemy-side duty (the defence reads this: they answer only threats on our core): the siege
+        builders and the raider."""
+        return self.siege_role() or self.raider()
 
     def siege_tiles(self, ec):
         """Tiles on a line into the enemy core within a sentinel's reach (5 straight, 4 diagonal: R-TUR-02), with the
@@ -120,7 +190,7 @@ class RaidMixin:
     def s_siege(self, ct, r):
         """SIEGE stance, siege builders: sentinels on the enemy core's lines, healed by us (the RUSHT / v15 strike form
         that beat our defence in every dev game; docs/build-v16-2026-12-02.md 4.3)."""
-        if not self.siege_member():
+        if not self.siege_role():
             return False
         m = self.mem
         here = self.me(ct)

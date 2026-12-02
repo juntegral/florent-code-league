@@ -104,3 +104,4 @@
 합: econ=15 fired=35 late=8 no-ammo=10 no-ti=10
 FIRST_CORE_LINE_TURRET lived: killed 41 / 63, mean rounds 19.0
 
+| E1 경주 꼴(econ `RACE_ON`, 건널 수 없는 구덩이 지도), 기준 8507388 | 40–56 → 46–50 | 6 / 0 | 받음(b160 6판; b48 6판은 30–60 Ti 차이로 여전히 짐) |

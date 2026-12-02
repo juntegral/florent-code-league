@@ -10,12 +10,25 @@ from const import *  # noqa: F401,F403
 
 # siege builders take Voltium ore first: off (seed-2 pairs e33 -> e34: 6 games won, 8 lost)
 VOLT_SEEK = False
+# race mode where no enemy can reach us (uncrossable pit): the score is titanium collected (R-TIE-01) and every pulse
+# costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done, retired
+# builders are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken.
+RACE_ON = True
+RACE_IDLE = 6        # idle rounds before a builder leaves on a race map (30 elsewhere)
+RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
+# A rebuilt harvester gives its stack at once but starts its 4-round clock again (R-HAR-02), so a pulse every round
+# nets +7.5 per pulse while scattered pulses mostly shift the clock (b48 A: 465 pulses, 700 Ti less than v75's 489 in
+# one burst at the same scale). Race maps start a burst only when the stock lasts to r1000 (burst_start), then pulse
+# every round until the stock is gone; from r900 any stock starts one.
+PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
 
 def spawn_want(core, r, ti, threat, cost, alive):
     """The builder budget (called by core.Core.spawn): opening builders first (user F1 #2), defenders while a threat
     is at home, more hands only with unspent titanium and no idle builder."""
     b0 = core.b0()
+    if RACE_ON and core.island:
+        return alive < b0 and core.spawned < b0       # opening only: a builder that left on purpose is not replaced
     if alive < b0:
         return True                                   # opening / replacement
     if threat and alive < b0 + 2 and ti >= cost + 30:
@@ -29,6 +42,30 @@ def spawn_want(core, r, ti, threat, cost, alive):
 
 
 class EconMixin:
+    def race(self):
+        """No enemy can reach us: a pit no launcher can throw over (get_pit / pit_crossable)."""
+        return self.mem.pit is not None and not getattr(self, "_crossable", True)
+
+    def burst_start(self, ct, r):
+        """Stock that lasts one pulse every round from now to r1000: per round the pulse costs the harvester price,
+        gives a stack (10) and takes that harvester's own 2.5 / round, while the passive 2.5 and the other Ti
+        harvesters (2.5 each) come in. One burst to the end has one clock shift instead of many (PULSE_BURST)."""
+        hc = ct.get_harvester_cost()
+        m = self.mem
+        nh = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
+        d = hc - 10 + 2.5 - 2.5 * nh - 2.5
+        # x0.85: an early start only splits the burst once more; a late one leaves stock at r1000 (b48 A: 522 left)
+        return max(hc, min(PULSE_BURST * hc, 0.85 * (1000 - r) * d)) if d > 0 else hc
+
+    def lower_alive(self, r):
+        """Another builder with a fresh claim in a lower slot than ours."""
+        w = self.board.words
+        for k in range(self.slot):
+            v = w[S_CLAIM0 + k]
+            if (v & 1) and ((r - ((v >> 13) & 1023)) & 1023) <= 2:
+                return True
+        return False
+
     def busy_chain(self):
         j = self.job
         return j is not None and j["k"] == "ore" and j.get("h")
@@ -102,13 +139,31 @@ class EconMixin:
         stack collected per build (docs/build-own-econ-plan-2026-12-02.md 1: how the copied orders end with ~0 stock;
         v15 ends b160 with 186 in stock and 36,490 collected, v16 with 21,977 and 21,880)."""
         n = self.pulse_need
+        job = self.djob if (self.djob is not None and self.djob.get("k") == "pulse") else None
+        burst = RACE_ON and self.race()
         if not n:
-            if self.djob is not None and self.djob.get("k") == "pulse":
-                self.djob = None
-            return False
+            if not (burst and job is not None and ct.get_global_resources() >= ct.get_harvester_cost()):
+                if job is not None:
+                    self.djob = None
+                return False
         m = self.mem
         here = self.me(ct)
-        job = self.djob if (self.djob is not None and self.djob.get("k") == "pulse") else None
+        if job is None and burst and r < 900 and ct.get_global_resources() < self.burst_start(ct, r):
+            # race map: pulse in long bursts only (see PULSE_BURST). The keeper (lowest live slot) waits here, after
+            # exploring, so the stock is not spent on mines (+1% scale each, b48 A: pulse 29 -> 32) meanwhile. The
+            # others leave after RACE_IDLE such rounds (b160 A: 3 extra builders laid 9 mines and stayed to r600).
+            res = self.s_explore(ct, r)
+            if res:
+                return res
+            if self.lower_alive(r):
+                self.rwait = getattr(self, "rwait", 0) + 1
+                if self.rwait >= RACE_IDLE and self.board.alive_claims(r) > RACE_KEEP and not self.home \
+                        and not self.heal_need:
+                    self.mark(ct, "RETIRE", "race-wait=%d" % self.rwait)
+                    ct.self_destruct()
+                    return True
+            return res if res else (here, 0)
+            return res if res else (here, 0)
         if job is None:
             taken = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_PULSE and m.inb(x, y)]
             if len(taken) >= n:
@@ -153,6 +208,9 @@ class EconMixin:
         if self.adjacent(here, h):
             cost = ct.get_harvester_cost()
             if ct.get_global_resources() < cost:
+                if burst and r < 900:
+                    self.djob = None          # burst over: wait for the next one off the job
+                    return False
                 return (h, J_PULSE)
             if m.bk[h] == K_HARV and m.bt[h] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
@@ -318,6 +376,8 @@ class EconMixin:
                 continue
             if m.spike_danger(o):
                 continue
+            if RACE_ON and m.env[o] == E_VOLT and self.race():
+                continue                      # race map: Voltium only buys ammo, the harvester only raises the scale
             if ec is not None and m.ecore is not None:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
@@ -355,13 +415,16 @@ class EconMixin:
         """Nothing to do for 30 rounds where no enemy can reach us (an uncrossable pit) or late in the game: the builder
         leaves (self_destruct takes its +20% off the cost scale at once, R-SCALE-06), so pulses and repairs cost less.
         Two builders always stay."""
-        if self.idle_n < 30:
+        island = self.race()
+        if self.idle_n < (RACE_IDLE if (RACE_ON and island) else 30):
             return False
-        island = self.mem.pit is not None and not getattr(self, "_crossable", True)
         if not (island or r >= 800):
             return False
-        if self.board.alive_claims(r) <= 2 or self.home or self.heal_need:
+        keep = RACE_KEEP if (RACE_ON and island) else 2
+        if self.board.alive_claims(r) <= keep or self.home or self.heal_need:
             return False
+        if RACE_ON and island and not self.lower_alive(r):
+            return False                      # the lowest live slot always stays (two may leave in the same round)
         self.mark(ct, "RETIRE", "idle=%d" % self.idle_n)
         ct.self_destruct()
         return True
