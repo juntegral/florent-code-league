@@ -6,8 +6,9 @@ import shutil
 import sys
 
 ARMS = {
-    # W1: tjorn seat A "walk" - while my core sees an enemy building on (7,10) or an enemy builder on (8,10) in rounds
-    #   6..30, one builder on (5,12): spike (6,11) from (5,11) or (6,12), then spike (6,9) from (5,9), then normal play.
+    # W1: tjorn seat A "walk" - the first core turn of rounds 6..30 on which my core sees an enemy building on (7,10),
+    #   one builder on (5,12): spike (6,11) from (5,11) or (6,12), then spike (6,9) from (5,9), then normal play. This is
+    #   the head's MAPCFG line; the tested W1 is the head folder itself (mkup.py --src bots/v15), not this copy.
     "W1": ['MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": '
            '(6, (5, 12), None, (7, 10), (8, 10), {"walk": ((6, 11), (6, 9)), "by": 30})})'],
     # W2: as W1, (6,9) first (off the (7,10) sentinel's south-west line), spawned on (4,12).
