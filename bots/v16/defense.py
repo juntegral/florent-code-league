@@ -17,6 +17,10 @@ POST_ON = False
 # the sentinel lever (band intercept + spikes beside a core-line sentinel first, main session 2026-12-03): off.
 # Seed-2 pairs e33 -> e36: +8 -8; first core-line turret killed 41/63 -> 39/67, mean 19 -> 16 rounds.
 LEVER = False
+# spikes beside a core-line sentinel when our own sentinel cannot answer (no ammo / Ti below its price): trial
+# the counter-sentinel reserve from r35 once the core has seen an enemy (loss log e33: 10 no-ti losses at r50-75)
+RESERVE_EARLY = False   # seed-2 pairs vs e33: +3 -4 (17-79): not accepted
+FALLBACK_SPIKE = False   # seed-2 pairs vs e33: +2 -2 (18-78): not accepted
 
 class DefenseMixin:
     # ================================================================ 1b heal the core under fire
@@ -88,7 +92,7 @@ class DefenseMixin:
     def reserve(self, ct, r):
         """Titanium the economy leaves untouched while enemies are at home: the price of one counter-sentinel. Without
         it the sentinel squads of v15/RUSHT met us with 19-50 Ti in hand (dev games b062/b101, build doc 5)."""
-        if r < 80 and self.alarm < 100:
+        if r < 80 and self.alarm < 100 and not (RESERVE_EARLY and r >= 35 and self.contact):
             return 0
         # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters to
         # 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 sentinel)
@@ -255,10 +259,14 @@ class DefenseMixin:
         if t in m.vis and m.bt[t] != T_ENEMY:
             m.eturret.pop(t, None)
             return False
-        if LEVER and m.bk[t] in (K_SENT, K_GUN) and self.hits_core(t, m.bk[t]):
-            sp = self.spike_beside(ct, r, t)
-            if sp:
-                return sp
+        if m.bk[t] in (K_SENT, K_GUN) and self.hits_core(t, m.bk[t]):
+            # spikes first when our sentinel cannot answer: no ammo, or titanium below a sentinel (loss log e33:
+            # 10 + 10 losses where the counter-sentinel never came and its builder waited by an empty tile)
+            no_cs = ct.get_global_ammo() < 30 or ct.get_global_resources() < ct.get_sentinel_cost()
+            if LEVER or (FALLBACK_SPIKE and no_cs):
+                sp = self.spike_beside(ct, r, t)
+                if sp:
+                    return sp
         cs = self.counter_sentinel(ct, r, t)
         if cs:
             return cs
