@@ -55,7 +55,9 @@ class Board:
         return None
 
     def put_ecore(self, ct, c):
-        self.put(ct, S_ECORE, 1 | ((c[0] & 63) << 1) | ((c[1] & 63) << 7))
+        """Bits 13-31 hold the hop request (hop.py); keep them."""
+        keep = self.writes.get(S_ECORE, self.words[S_ECORE]) & 0xFFFFE000
+        self.put(ct, S_ECORE, keep | 1 | ((c[0] & 63) << 1) | ((c[1] & 63) << 7))
 
     # threats
     def threats(self, r, max_age):

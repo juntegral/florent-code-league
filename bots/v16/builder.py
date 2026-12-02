@@ -14,6 +14,7 @@ values inside the links, never their order (docs/build-v16-2026-12-02.md 4.2).
 Commitments (self.job) carry over turns with stickiness: a job is kept until done, broken or banned."""
 from fcode import EntityType
 
+import hop
 import log
 import nav
 from comms import Board
@@ -62,12 +63,18 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.stats[tag] = self.stats.get(tag, 0) + 1
         log.dl(ct, tag, *a)
 
-    def go(self, ct, goals, avoid_danger=True):
-        """One step toward the nearest goal. True when a move was made."""
+    def go(self, ct, goals, avoid_danger=True, hop_ti=0, hop_lam=None):
+        """One step toward the nearest goal. True when a move was made. hop_ti > 0: launcher hops may spend up to that
+        much Ti when they reach the goal sooner (hop.route, hop_lam its round price); a hop in progress (mem._hop) is
+        carried on first."""
         if not goals:
             return False
         m = self.mem
         here = self.me(ct)
+        if hop_ti > 0 or getattr(m, "_hop", None) is not None:
+            if hop.step(ct, m, self.board, here, goals, hop_ti, self.danger if avoid_danger else None, self.mark,
+                        hop_lam):
+                return True
         res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None)
         if res is None or res[0] < 0:
             return False
