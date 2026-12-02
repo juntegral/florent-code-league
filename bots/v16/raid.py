@@ -15,7 +15,7 @@ from const import *  # noqa: F401,F403
 
 # the early raider (raid R1, 2026-12-02): opening builder RAID_IDX walks to the enemy side at once and spikes beside the
 # enemy's harvesters / lines, then stays by its spike healing it (TF's "sacrifice" post, user review 2026-12-02 00:2x).
-RAID_IDX = 2          # the second opening builder (the first one starts the economy)
+RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid (user 2026-12-02 21:xx, 22:xx)
 RAID_END = 400        # no raid after this round (the siege stance takes the enemy side)
 
 
