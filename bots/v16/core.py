@@ -4,6 +4,7 @@ The stance is the one predicate every builder reads (alex 'cooked' form, docs/re
 (OPEN / EXPAND / SIEGE / RACE) plus a home-threat flag (DEFEND). Entry and exit thresholds differ."""
 from fcode import Position
 
+import econ
 import log
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
@@ -12,9 +13,12 @@ from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
 HEAL_SPAWN = False      # spawn healers when the core is under fire: off (dev e29: 11/96 against 19/96 without)
+B0_BIG4 = False         # 4 opening builders on big maps: rejected (seed-2 pairs vs e33: +4 -6, b161 economy)
+SIEGE_AMMO = 120         # siege at ammo 60: seed-2 pairs vs e33 +5 -4 (19-77), not accepted
 
 
 class Core:
+    HEAL_SPAWN = HEAL_SPAWN
     def __init__(self, ct):
         self.mem = Mem(ct)
         self.board = Board()
@@ -46,7 +50,7 @@ class Core:
             return 3
         if a < 560:
             return 4
-        return 5
+        return 4 if B0_BIG4 else 5
 
     def turn(self, ct):
         r = ct.get_current_round()
@@ -93,7 +97,7 @@ class Core:
         if phase == OPEN and (r >= 30 or threat):
             phase = EXPAND
         ammo = ct.get_global_ammo()
-        if phase == EXPAND and r >= 50 and ammo >= 120 and not self.island:
+        if phase == EXPAND and r >= 50 and ammo >= SIEGE_AMMO and not self.island:
             phase = SIEGE        # our own sentinels on the enemy core's lines once ammo is in hand
         if phase == EXPAND and r >= 940:
             phase = RACE
@@ -175,18 +179,7 @@ class Core:
         if ti < cost:
             return
         alive = self.alive(r)
-        want = False
-        b0 = self.b0()
-        if alive < b0:
-            want = True                                   # opening / replacement
-        elif threat and alive < b0 + 2 and ti >= cost + 30:
-            want = True                                   # defenders
-        elif HEAL_SPAWN and self.heal >= 3 and alive < 10 and ti >= cost + 10:
-            want = True                                   # healers: born on the ring, heal from the next round
-        elif r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and self.board.idle_claims(r) == 0 \
-                and not self.island:
-            want = True                                   # unspent titanium: more hands
-        if not want:
+        if not econ.spawn_want(self, r, ti, threat, cost, alive):
             return
         m = self.mem
         cx, cy = m.core

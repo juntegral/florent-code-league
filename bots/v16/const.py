@@ -42,3 +42,7 @@ TH_BOT, TH_SPIKE, TH_TURRET, TH_WALL, TH_LINE, TH_HARV = 1, 2, 3, 4, 5, 6
 
 # claim jobs
 J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE, J_HEAL, J_PULSE = 1, 2, 3, 4, 5, 6, 7
+
+# the 8 directions in D8 order (turret facings)
+DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
+        Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
