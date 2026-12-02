@@ -78,7 +78,7 @@ class DefenseMixin:
     def reserve(self, ct, r):
         """Titanium the economy leaves untouched while enemies are at home: the price of one counter-sentinel. Without
         it the sentinel squads of v15/RUSHT met us with 19-50 Ti in hand (dev games b062/b101, build doc 5)."""
-        if r < 80 and self.alarm < 100:
+        if self.alarm < 100 and (r < 80 or not self.race()):
             return 0
         # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters to
         # 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 sentinel)
@@ -172,13 +172,17 @@ class DefenseMixin:
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
-            if self.busy_chain() and u < 50 and dd > 6:
+            # an enemy spike or turret by our pieces that nobody answers yet goes to the nearest free builder
+            free = kind in ("spike", "turret") and t != cur and dd <= 22 \
+                and not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)
+            if self.busy_chain() and u < 50 and dd > 6 and not free:
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
-            # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12)
-            if not self.guard() and u < 55 and dd > 5:
+            # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12), or one that
+            # nobody answers and they are the nearest free builder to
+            if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
             cap = 5 if u >= 100 else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
@@ -199,6 +203,15 @@ class DefenseMixin:
         if bk == "bot":
             return self.act_bot(ct, r, t)
         return self.act_hit(ct, r, t)
+
+    def nearest_free(self, r, t, dd):
+        """No other free builder (idle, or on an ore / pulse / repair job; its claimed tile as where it is, one round
+        old: the store is read a round late, docs/turn-order-probe-2026-12-02.md) is nearer to t by 2 or more."""
+        m = self.mem
+        for (x, y, j) in self.board.claims(r, 2, self.slot):
+            if j in (0, J_ORE, J_PULSE, J_FIX) and m.inb(x, y) and m.man(m.idx(x, y), t) < dd - 1:
+                return False
+        return True
 
     def act_hit(self, ct, r, t):
         m = self.mem
@@ -271,18 +284,22 @@ class DefenseMixin:
         if ours:
             s = ours[0]
             stand = self.stand_tiles(s, away_from=e)
+            bid = m.bid.get(s)
+            hurt = False
+            try:
+                hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
+            except Exception:
+                hurt = False
+            if not hurt:
+                return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
             if here in stand:
-                bid = m.bid.get(s)
-                try:
-                    if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(m.pos(s)):
-                        ct.heal(m.pos(s))
-                        self.mark(ct, "DEF.heal", m.xy(s))
-                except Exception:
-                    pass
+                if ct.can_heal(m.pos(s)):
+                    ct.heal(m.pos(s))
+                    self.mark(ct, "DEF.heal", m.xy(s))
                 return (e, J_DEF)
             if stand and self.go(ct, stand):
                 return (e, J_DEF)
-            return (e, J_DEF)
+            return False
         healers = [i for i in m.ebot if m.man(i, e) == 1]
         best, bscore, bstand = None, None, None
         for s in m.nb8(e):
@@ -301,11 +318,13 @@ class DefenseMixin:
                 best, bscore, bstand = s, sc, stands
         if best is None:
             return False
+        if ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r):
+            return False           # no titanium for the side spike yet: work meanwhile instead of waiting by the tile
         if here in bstand:
             p = m.pos(best)
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
-            if ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r) and ct.can_build_spike(p):
+            if ct.can_build_spike(p):
                 ct.build_spike(p)
                 self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[0]))
                 log.dot(ct, p, (255, 0, 255))
