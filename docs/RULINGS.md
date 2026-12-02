@@ -555,3 +555,7 @@
 > ⚔️ Format: Single elimination, Best of 7 per match, on new maps.
 > 🔒 Submission freeze: Friday, December 4th, 23:59 CET. The bot you have active at that time is the one that plays.
 - 처리: 스프린트는 새 지도로 확정. CLAUDE.md 지도 줄 고침. v16(지도 표 없는 새 코드)이 본선 후보, 생성 지도로 판정.
+
+## 2026-12-02 16:xx UTC — 영역별 에이전트 병렬
+> 그럼 혹시 에이전트를 병렬로 돌리는거는 좀 어려운가? 뭔가 지금 코드 구조가 영역별로 분리가 된 상태면 빌더봇 배치, 스파이크 배치, 수비, 빌더봇의 상대진영 분탕, 경제 따로. 어떻게 생각해?
+- 처리(메인): v16 결정을 econ.py / defense.py / raid.py로 먼저 나눔(행동 같음 확인) → 영역마다 에이전트 하나(수비 = 기존 v16 에이전트, 경제·분탕 새로), 각자 자기 파일만, 합친 머리에서 같은 지도·씨앗으로 다시 확인, 에이전트당 동시 판 2. 판단 노드 트리 레포의 "에이전트 동시 둘까지"(2026-11-22)는 이 지시로 v16 기간에 셋까지 풀림.
