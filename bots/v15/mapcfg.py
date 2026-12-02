@@ -588,3 +588,27 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # Marks: DL side.spike take / build / hit / end.
 for _k in ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
     MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
+
+# v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):
+# tjorn seat A only (core (3,13)). (7,10) is a walled dead end (tools/chokes.py: deg8 4, deg4 1, door (8,10)); a sentinel
+# there faces south-west onto my core and only a builder on (8,10) can build, heal or hit it. TF throws its r2 builder
+# from (15,13) r3 onto (10,12) r4, stands on (8,10) r8 and builds that sentinel r9 in 19/19 server tjorn A games since
+# v76 (alive r9-r60, again r62, 25 shots on my core); Fable 2/2 at r152. Walking to (8,10) takes my builders 30 rounds.
+# pocket.spike "late": my race builder 1 on (6,12) sees TF's builder landed at (10,12) at r5 and writes S_CTRL DROP (race
+# hold). Only then (DROP read at r6 and my core sees no enemy builder - Fable lands by my core: no) the core spawns a
+# builder on (5,14) r6, it builds a launcher on (5,13) r7, is thrown onto the dead end (7,10) r8 - TF is on (8,10) by
+# then, but (7,10) is its sentinel tile and only (8,10) touches it: my builder's body takes the tile - and builds my
+# spike on the door (8,10) as soon as TF steps off (local TF puppet: r12), heals it, and self-destructs once no enemy
+# builder was in sight for 5 rounds. Without DROP nothing happens (game for game the base). Tested and left off: a
+# blind r4 spawn with the throw at r6 (flipped CUTT / Fable puppet games the base won: the early builder alone moves
+# the game) and "racer" (builder 1 itself: without builder 1's
+# order my Ti collected stayed 0 against the TF puppet.) Seat B is left off: there my spike (15,9) r16
+# and sentinel (17,10) kill TF's (14,10) sentinel by r25 in 19/19 server games (the B losses come from the north,
+# sentinels (17,8)-(18,9) r105-148), and the mirror arm lost local games the base won. Marks: DL pocket.spike
+# spawn / launcher / throw / land / spike / heal / free / skip; replay: my builder on (7,10) from r8, my spike (8,10), no enemy building on (7,10).
+# NOT ON (v129 test, docs/build-v129-tjorn-choke-2026-12-02.md 4): with the line below on, the SENTRY archetype (a
+# TF-like thrower) won 3 of 3 (seeds 1-3) games the base won - its thrown builder, finding (7,10)/(8,10) taken, hops over
+# the wall with a launcher (8,8) r13 and builds sentinels on (5,12) r16 / (4,12) r22 by my core (base: it never gets
+# there); TF puppets 16/16 won by both; every game without the r5 DROP was the base's game. Kept as a comment:
+# MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (6, (5, 14), (5, 13), (7, 10), (8, 10),
+#                                                                              {"late": True, "by": 8, "quiet": 5})})
