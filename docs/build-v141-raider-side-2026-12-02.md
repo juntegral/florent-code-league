@@ -108,6 +108,7 @@ origin(`bb03247`, 서버 v105: v140 sognefjord A 착지 구역 방어, v102 sogn
 
 - 53짝 **L→W 0, W→L 0**, 판 같음 14(hallands B·dovre B 포함), 예외 0, 시간 초과 0. `params_lint` 0, `upload_lint` 0.
 - 자리 A(27짝): T 42개, S가 20라운드 안에 죽음 35; 산 습격 가시 r300 5.0→6.7; 적 Ti r500 1,530→1,153; 맞가시 수명 중앙 397→152.
+- 그 뒤 origin `0f1be06`(v139 nav 고침, 꺼짐; `throwraid.py`에 `nav.known_terrain` 10줄)을 한 번 더 합침: 충돌 없음, 합친 트리(hash 50579718d1e142d8) 4판(CUTT A 1, RUSHT B 1, clk87a A 1, SENTRY B 2)이 위 팔과 판까지 같음, `upload_lint` 0(`res_final2.jsonl`).
 - 자리 B(24짝, 합친 바탕은 24/24 승): T 42개, S 죽음 32; 산 가시 r500 4.7→6.6; 적 Ti r500 451→483(SENTRY B 540→1,647이 끌어올림, 승패 같음); 맞가시 수명 중앙 684→287.
 
 ## 4. v122 `commit` 다시 평가 (`sum_CM_s1-6.md`·`sum_CM_all.md`)
