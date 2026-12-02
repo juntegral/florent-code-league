@@ -360,10 +360,6 @@ class EconMixin:
             return
         job["path"] = nav.chain_path(m, field, start)
 
-    def volt_seeker(self, ct):
-        """Kept for builder.s_explore's call only (the trial is removed): always False."""
-        return False
-
     def pick_ore(self, ct, r):
         m = self.mem
         if m.core is None:
