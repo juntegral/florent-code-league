@@ -83,7 +83,7 @@ CFG_LAYOUT = (
     ("choke", ("mines", "n")),
     ("tl", ("plan",)),
     ("land", ("mines", "watch", "n", "keep", "first", "intercept", "ring", "deny", "deny_n")),
-    ("guard", ("zone",)),
+    ("guard", ("zone", "hop")),
     ("antilau", ("tiles", "keep", "mode")),
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
@@ -2072,6 +2072,15 @@ _g("zguard")
 #   builds beside our critical tiles came while no builder of ours kept the user's inequality (edge110.py, 527 games).
 #   출처: docs/build-v110-zone-guard-2026-12-01.md. 상태: switch (False; MAPCFG fano@3,3 and hallands@28,28 only).
 _p("guard.zone", False, SWITCH)
+# guard.hop — v131 (False = off, the base): with guard.zone on, an intruder's distance to a threatened tile dE(t) counts
+#   one launcher hop: mgraph.hop1(intruder, t) = min(|intruder - t|_1, 2 + the walk from the throw disc of a launcher on
+#   a cardinal neighbour of the intruder) instead of |intruder - t|_1 (walls and the pit ignored: a lower bound, so the
+#   guard keeps its edge against a builder that can hop). Off: zguard does not import mgraph, game for game the same.
+#   왜: 사용자 아이디어 "이동 그래프"(출처: 사용자, docs/RULINGS.md 2026-12-02 00:3x UTC): a step is 1 round, a hop 2
+#   rounds + one launcher's Ti; TF / Fable throw builders 5-7 tiles per 2 rounds (server chains sognefjord / samso /
+#   tjorn r2-r8, predicted to the round by the graph: docs/build-v131-movegraph-2026-12-02.md 3). 출처: 같은 문서.
+#   가설 (no server or puppet evidence that the guard loses to a hopping intruder yet). 상태: switch (False, no MAPCFG).
+_p("guard.hop", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.

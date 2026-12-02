@@ -229,6 +229,7 @@ class Builder:
         self.ss_prev = set()      # side.spike: enemy builder tiles I saw in my last pair check, and that check's round
         self.ss_prev_r = -1
         self.zg_cfg = cfg["guard"]["zone"]  # guard.zone (v110): (r2, h, keep, cap, n[, z]) or False (zguard.py)
+        self.zg_hop = bool(cfg["guard"].get("hop"))  # guard.hop (v131): dE counts one launcher hop (mgraph.hop1)
         self.zg_prev = set()      # guard.zone: intruder tiles in my last turn, and that turn's round
         self.zg_prev_r = -1
         self.zg_still = set()     # guard.zone (v117): intruders on the same tile as in my last turn
