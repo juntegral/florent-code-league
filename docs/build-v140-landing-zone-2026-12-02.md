@@ -8,8 +8,9 @@
 - **활성 봇(`bots/v15`)에 넣은 동작 변화 2개(올리지 않음):**
   1. **sognefjord A:** `race.alt` "v122" → **"v140"**(지뢰 둘: (8,11) r5, (8,12) r7) + **`land.intercept` (53, 150, 3, 6, (2,11), None, 0, 12)**(r12까지 코어 r² 53 안에서 적 빌더를 본 빌더만 무장 = 던져진 빌더만).
   2. **tjorn B:** v123 지뢰 그대로 + **`land.intercept` (45, 150, 3, 6, (17,13), None, 0, 8)**.
-- 보류 칸은 `mapcfg.py`에 주석으로만(7·8절): samso A, sognefjord B.
-- 결과 요약(우리 자리 기준 us W/L): 6–8절 표.
+- 보류 칸은 `mapcfg.py`에 주석으로만(6·7절): samso A(v121 줄 그대로 — 강건한 판 없음, 옮긴 착지에서 바탕보다 나쁨), sognefjord B(v133 줄 그대로 — 문이 착지와 무관해 이미 강건).
+- 결과(us W/L, 바탕 = 살아 있는 봇): sognefjord A 57짝 L→W 2·W→L 0, (8,11) 착지 TF 빌더가 착지에서 죽음 0/3 → 3/3, 우리 Ti r100 220 → 840; **(8,13)·(9,12) 착지는 여전히 0/6**. tjorn B 56짝 L→W 10·W→L 1(가설 인형), 옮긴 Fable 9/20 → 18/20. 예외·시간 초과 0. 다른 칸 판까지 같음.
+- 코디네이터 전달(Fable F1·F2, Pantheon P1)을 넣어 Fable·Pantheon 인형 넷을 만들었다: sognefjord A Fable 3/4 → 4/4(기전은 지뢰가 아님), sognefjord B Fable·Pantheon는 어떤 팔도 판을 바꾸지 못함(덮개 없음).
 
 ## 1. 위협 칸 (threat set) 세기 — `threat140.py`
 
@@ -149,4 +150,68 @@ figure (x 9..21, y 13..17)
 
 - 결론: v133은 착지 이동에 강건하다(TF 옮긴 인형 4/4). 착지 지뢰는 자리 B에서도 한 칸짜리라 버린다. Fable F2·Pantheon P1(걸어 와 r13–18 가시)은 이번 팔 어느 것도 바꾸지 못했다 — **덮개 없음**으로 남긴다(인형도 바탕이 이겨 이득을 잴 수 없음).
 - 줄: `mapcfg.py`의 v133 주석 그대로(바꾸지 않음).
+
+## 7. samso A (보류, 넣지 않음) — 강건한 판을 찾지 못함
+
+`+av` 인형(옮긴 걸음꾼은 우리 착지 지뢰 칸으로 걷지 않음), 씨앗 1(원형은 1·2; `res_run4.jsonl`, `res_run7.jsonl`). 바탕 = 살아 있는 봇(samso A는 v121 주석, 지도 키 S5 가로막기).
+
+| 상대 (자리 A) | 바탕 | v121(보류 줄) | v121 + 둘째 지뢰 (9,11) | v121 `still` 없음 |
+|---|---|---|---|---|
+| 관측 착지 (9,10): tf84 · tf88 · tf78s · tf78bs | 2/4 | **4/4**(착지에서 죽음 4/4) | 4/4 | 4/4 |
+| 옮긴 (10,10) tf84 · tf78s | 1/2 | 2/2 | 2/2 | 1/2 |
+| 옮긴 (9,11) tf84 · tf78s | 2/2 | **1/2** | 2/2 | 1/2 |
+| 옮긴 (9,12) tf84 | 1/1 | **0/1** | 1/1 | 0/1 |
+| RUSHT · CUTT · 거울 · SENTRY (1·2) | 8/8 | 8/8 | **2/8, W→L 6**(CUTT만 이김) | 4/4 |
+| SPIKER (1·2) | 0/2 | 2/2 | 2/2 | 1/1 |
+
+- v121은 관측 착지에는 맞고(+2) 옮긴 (9,11)·(9,12) 착지에서 바탕이 이긴 2판을 진다(−2). 걸음꾼이 살아남으면 v121의 열기(빌더 0이 r1–r12 자리를 비움)와 `still` 가로막기가 바탕 S5보다 약하다.
+- 둘째 지뢰는 옮긴 착지를 모두 이기지만 RUSHT·거울·SENTRY를 6/6 잃는다(v121 3절 L0의 교훈 그대로: 빌더 0의 열기가 한 칸 더 늦으면 코어가 다른 칸에 빌더를 낳는다).
+- 판정: 보류 줄(v121)은 그대로 두되, **TF가 (9,10)에서 옮기면 바탕보다 나쁠 수 있다**는 위험을 붙인다. 강건한 줄은 이번에 없음.
+
+## 8. 넣은 줄과 보류 줄 (정확히)
+
+`bots/v15/mapcfg.py` 끝(v140 블록):
+
+```python
+MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140",
+                                                                "land.intercept": (53, 150, 3, 6, (2, 11), None, 0, 12)})
+MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"land.intercept": (45, 150, 3, 6, (17, 13), None, 0, 8)})
+```
+
+- `race.alt` "v140" = `bots/v15/race_sched_v140.py` `SCHEDS_V140`(v122 순서 + (8,11) 지뢰; `race_sched.ALT_SETS["v140"]`). "v140e"(달리기 빌더)도 같은 파일에 있으나 쓰지 않음.
+- 보류 칸(주석, 바꾸지 않음): samso A v121 줄(`mapcfg.py` v121 주석), sognefjord B v133 GS4 줄(v133 주석). v140 블록 끝에 두 칸의 v140 판정을 주석으로 남겼다.
+- 점검: 최종 폴더(`mkup.py --src bots/v15`, hash `a59360e18c0cf7a7`, 머지 앞) `upload_lint` 0, `params_lint` 위반 0. 최종 폴더 대 v140 팔(sognefjord A 옮긴 인형 s1, tjorn B 옮긴 인형 s1)과 samso A · fano B 대 RUSHT s1(바탕) 판까지 같음.
+
+## 9. 위험
+
+1. **sognefjord A의 (8,13)·(9,12) 착지는 여전히 진다**(옮긴 TF 인형 0/6, 바탕도 0/6). 같은 발사대에서 TF가 공짜로 고를 수 있는 칸이다. 막는 길은 r0 달리기 빌더(v140e)뿐이었는데 (8,11) 착지 2판을 잃고 경제를 깎았다(4.3).
+2. 이른 가로막기는 race 순서 빌더가 돌지 않는다(순서 안 빌더는 가지를 타지 않음). sognefjord A에서는 r12 전에 무장하는 것이 순서 밖 빌더뿐이라 실제 가시는 드물었다. tjorn B에서는 r5–8 무장 뒤 가시 2–3개로 Fable 착지 빌더를 r26–33에 죽였다(Fable은 가시 사거리에 서 있음 — TF였다면 비켜 섰을 것: tjorn B 착지 상대가 TF로 바뀌면 이 몫은 약하다).
+3. 옮긴 인형은 서버 판이 없는 가설 인형이다(2절). `+av`(걸어서 지뢰 밟지 않음)는 TF·Fable이 다음 칸 지뢰를 알아챈다는 관측(v108·v126)을 강하게 읽은 것이다.
+4. Fable F1(sognefjord A, 걸어서 r15–18)은 v140 지뢰와 무관하다; v140 판 Fable 인형 4/4 승은 열기 박자 차이일 수 있다(착지 빌더는 산다, 잃은 하베스터 5–6 그대로). Fable F2·Pantheon P1(sognefjord B)은 덮개 없음.
+5. tjorn B 옮긴 Fable (12,16) `+av` s1 W→L 1(가설 인형). 원형·다른 실팀 인형 새 패 0.
+
+## 10. K5
+
+| 칸 | 지금(서버) | p(서버 6판 안 우리 승 ≥ 1) | 근거 |
+|---|---|---|---|
+| sognefjord A 대 TF | 0–3 | 0.45(v122와 같음) | 관측 착지면 v122와 같은 결과(지뢰 (8,12) 그대로). (8,11)로 옮기면 v122는 반반, v140은 착지에서 죽임. (8,13)·(9,12)로 옮기면 둘 다 짐 |
+| tjorn B 대 Fable | 0–3 | 0.5(v123과 같음) + 옮긴 착지 덮음 | 관측 착지면 판까지 같음; 옮기면 0–3/5 → 4–5/5(인형) |
+
+채점: sognefjord A 서버 판에서 (1) 우리 지뢰 (8,11) r5·(8,12) r7, (2) TF 착지 칸과 그 빌더의 죽음 라운드(`mine` 사건), (3) `DL land.intercept arm`; tjorn B에서 `DL land.intercept arm`이 r8 전에 찍혔나와 착지 빌더 죽음. 켜짐과 제 몫 먼저, 승패는 그다음.
+
+## 11. 다시 돌리는 법
+
+```
+S=<스크래치>; E=experiments/2026-12-02-v140-landing-zone
+python3 -I experiments/2026-11-29-v37/mkup.py $S/b --src bots/v15          # $S/b/v75 -> $S/up/v75 (인형 몸), $S/up/base (바탕)
+python3 -I bots/arch/mk.py $S/arch --src bots/v15                          # RUSHT·CUTT·SPIKER·SENTRY
+python3 -I $E/threat140.py sognefjordA <바탕 대 tf84a 리플레이>             # 위협 칸 표와 그림 (tjornB · samsoA · sognefjordB)
+python3 -I $E/mkpup140.py                                                  # 옮긴 인형
+python3 -I $E/mkpup140b.py <fcode match replay 폴더>                        # Fable·Pantheon sognefjord 인형
+python3 -I $E/mk140.py $S/up/base $S/up m2A+icA icTB v133B v121A v121A2 v121Ans eA ...
+python3 -I $E/run140.py $S <jobs.txt> <out.jsonl> --par 2                  # 판 줄: US OPP MAP SEAT SEED (OPP pup:<slug>[+av])
+python3 -I $E/sum140.py $E/res_run2.jsonl $E/res_run4.jsonl [--ref base]
+```
+
+결과 파일: `res_sa1.jsonl`(sognefjord A 첫 묶음), `res_run2.jsonl`(tjorn B 첫 묶음 + sognefjord A 2단계), `res_run3.jsonl`(sognefjord B · samso A 첫 묶음 + tjorn B 2단계), `res_run4.jsonl`(`+av` · 새 씨앗 · 최종 폴더 확인), `res_run56.jsonl`(v140e · Fable · Pantheon), `res_run7.jsonl`(samso A 관문).
 

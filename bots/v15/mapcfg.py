@@ -712,3 +712,11 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"race.alt": "v140
 # (v126): the intercept spikes kill a builder landed on (13,14) / (13,16) / (12,15) / (12,16) by r26-33. Marks: DL
 # land.intercept arm / spike / go. Results: the doc, section 6.
 MAPCFG["tjorn@17,13"] = dict(MAPCFG["tjorn@17,13"], **{"land.intercept": (45, 150, 3, 6, (17, 13), None, 0, 8)})
+# v140, held cells (docs/build-v140-landing-zone-2026-12-02.md 6-7; still for the final upload, lines unchanged):
+# - samso A: the v121 line above stays the line to un-comment. No robust variant found: a second ring mine (9,11) lost
+#   RUSHT / mirror / SENTRY 6 of 6 (builder 0's opening), v121 without `still` changed nothing that mattered. Shift risk:
+#   against TF puppets landed on (9,11) / (9,12) instead of (9,10) the v121 line loses 2 of 2 games the base wins.
+# - sognefjord B: the v133 GS4 lines above stay as they are - their gate is "an enemy spike on my side by r13", not a
+#   landing tile: it opened in 5 of 5 TF puppets landed on (27,11) / (27,12) / (27,13) / (26,12) / (26,10) and won 5/5
+#   (base 2/5). The v122 seat-B mine stays off (won only the observed landing). Fable / Pantheon seat B: no cover found.
+# - sognefjord A alternative, off: race.alt "v140e" (an r0 runner builder that also mines (8,13) r5 and (9,12) r8).
