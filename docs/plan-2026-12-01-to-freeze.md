@@ -52,3 +52,4 @@
 - inari `race.alt v113`(두 자리, 저장 Ti +4): 올리기 직전 tf_watch로 TF inari 순서가 v100t와 같은지 확인, 다르면 `experiments/2026-12-01-v113-sealed-intake/mk113.py`로 다시 만든 뒤 켠다. `--tle 10` 안전 점검은 한가한 기계에서.
 - samso A v121(착지 지뢰 (9,10) r7 + 목록 순서 + S5 `still`): bots/v15/mapcfg.py의 `samso@3,5` 줄 주석을 푼다. 올리기 전 TF samso A 서버 판에서 착지가 여전히 (9,10) r8인지 확인(docs/build-v121-samso-a-tf-stop-2026-12-01.md).
 - sognefjord B v133 GS4(TF 볼타 광석 장벽, 문 = TF r9 가시): mapcfg.py의 `_TR133` 줄 주석을 푼다. 서버 TF sognefjord B 0–19, 충실한 tf85b 1/12→12/12(docs/build-v133-ore-denial-2026-12-02.md).
+- varanger `race.alt v142`(두 자리, 저장 Ti +3: 64,480/27/172 대 TF 64,480/27/169): mapcfg.py 끝의 `# v142 HELD` 두 줄 주석을 푼다. 올리기 직전 ops/tf_watch.md의 TF varanger 튜플이 여전히 64,480/27/169인지 확인(docs/build-v142-varanger-tf-2026-12-02.md). 메인 재확인 12-02 09:0x: 켠 사본 빈 봇 상대 A·B 64,480 / 172, 예외 0.
