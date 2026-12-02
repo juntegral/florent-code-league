@@ -16,6 +16,12 @@ it that it can build on now; else, when it is the nearest of my builders it sees
 walks to an orthogonal neighbour of such a tile. At most `cap` spikes per builder, one per 4 rounds. A spike that cannot
 be placed within TRY rounds of going for it is given up. Marks: DL land.intercept spike / go.
 Setting: land.intercept = (r2, keep, cap, walk[, my core tile: that seat only (None = both)[, heal r2]]) or False.
+v128 tenth element `hold` (rounds; 0 / absent = off): a builder born at or after r_from (home.guard's guards and late
+respawns; the opening builders keep their work) that saw an enemy builder within r2 of my core itself in the last `hold`
+rounds (before its cap) stays home - within Chebyshev 2 of my core block, walking back there
+first - instead of its other work, so it is there when the intruder stops (dovre A: Fable's builder walks among my
+conveyors r272-r288 and stops 2-3 rounds to build each sentinel; the guard that chased it left for work at r281). Mark:
+DL land.intercept hold (once per builder).
 
 Healer first (v104, docs/build-v104-intercept-all-2026-12-01.md): with a sixth element h2, an enemy builder within h2 of
 my core that stands orthogonally beside a damaged enemy building (heal reaches only the 4 orthogonal tiles; it mends 4 HP
@@ -37,7 +43,7 @@ def _cheb(a, b):
     return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
 
-def step(b, ct, r):
+def _step(b, ct, r):
     """True when the turn is used (a spike built or a step toward its tile)."""
     cfg = b.ic_cfg
     c = b.core_xy()
@@ -73,6 +79,8 @@ def step(b, ct, r):
     b.ic_prev = seen
     b.ic_prev_r = r
     own = seen                      # v108: my own sight (before track.share adds shared foes)
+    if own and len(cfg) > 9 and cfg[9]:
+        b.ic_seen = r                # v128 hold: the last round I saw an enemy builder within r2 myself
     shared = set()                  # track.share (P1): lingering intruders of the board I do not see myself
     if b.trk_cfg:
         foetrack.note(b, r, sorted(seen))
@@ -205,4 +213,39 @@ def step(b, ct, r):
     if not stands:
         return False
     res = b.go(ct, stands, ("icpt", tgt[1] * W + tgt[0]))
+    return res in ("moved", "wait")
+
+
+def step(b, ct, r):
+    """True when the turn is used: _step (a spike or a step toward its tile), else the v128 hold (tenth element)."""
+    if _step(b, ct, r):
+        return True
+    cfg = b.ic_cfg
+    if len(cfg) <= 9 or not cfg[9]:
+        return False
+    if len(cfg) > 6 and cfg[6] and b.start_round < cfg[6]:
+        return False                # only builders born from r_from on (home.guard's guards, late respawns) hold
+    seen_r = getattr(b, "ic_seen", None)
+    if seen_r is None or r - seen_r > cfg[9] or b.ic_k >= cfg[2]:
+        return False
+    c = b.core_xy()
+    if c is None:
+        return False
+    pos = ct.get_position()
+    d = max(max(c[0] - pos.x, pos.x - c[0] - 1, 0), max(c[1] - pos.y, pos.y - c[1] - 1, 0))
+    if not getattr(b, "ic_hold_mk", False):
+        b.ic_hold_mk = True
+        dl(b.cfg, ct, "land.intercept", "hold", "seen=r%d d=%d k=%d" % (seen_r, d, b.ic_k), None, b)
+    if d <= 2:
+        return True                 # home: the turn is kept for the intercept (no work branch)
+    W, H = b.W, b.H
+    goals = set()
+    for x in range(c[0] - 2, c[0] + 4):
+        for y in range(c[1] - 2, c[1] + 4):
+            if 0 <= x < W and 0 <= y < H and not (c[0] <= x <= c[0] + 1 and c[1] <= y <= c[1] + 1) and \
+                    b.mem.env[y * W + x] not in (2, 5):
+                goals.add(y * W + x)
+    if not goals:
+        return False
+    res = b.go(ct, goals, ("ichold", 0))
     return res in ("moved", "wait")

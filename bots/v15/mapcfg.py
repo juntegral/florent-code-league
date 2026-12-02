@@ -575,3 +575,18 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
+
+# v128 (docs/build-v128-dovre-a-fable-2026-12-02.md, experiments/2026-12-02-v128-dovre-a-fable/): dovre seat A only (core
+# (2,2)). Fable Maximus, server v87-v92 (5 games, 0-5): its r80 builder crosses the map and stands by my core from r190
+# ((8,5) r190, (3,5) r200, (5,5) r220), builds barriers (4,3) r197 / (2,4) r199 and the sentinel (4,5) r223 that hits my
+# core from r224, then sentinels (5,3) r237-294, (4,5) r274, (2,5) r311: core lost r330-r338 while I led on Ti (2,450-2,510
+# vs 1,930-1,990). None of my builders is within Chebyshev 5 of my core block r190-r224. home.guard: from r150 the core
+# spawns a builder on the ring tile nearest an enemy builder that lingered within Chebyshev 4 of my core block 3 turns
+# while no builder of mine is within 5 (at most 2, 30 rounds apart); land.intercept from r150 (lingering foes within r2 50
+# of my core, cap 3, walk 6) with the tenth element hold 30: a builder born from r150 that saw the intruder stays within
+# Chebyshev 2 of my core block up to 30 rounds after it last saw it. Locally (Fable puppets whose base repeats the server's
+# sentinel r223 / first hit r224) the guard is born r195 on (4,4), spikes (4,3) r197, the r80 builder dies r200; enemy
+# sentinels by my core 3-5 -> 0. Marks: DL home.guard see / spawn / hold, DL land.intercept hold / spike / go; replay: my
+# builder born on a ring tile at r150+ while my core is at full HP, then my spike beside the intruder.
+MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"home.guard": (150, 4, 3, 10, 2, 30, (2, 2)),
+                                                            "land.intercept": (50, 10, 3, 6, (2, 2), None, 150, 0, 0, 30)})

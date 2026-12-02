@@ -59,7 +59,7 @@ CFG_LAYOUT = (
     ("cpu", ("soft_us", "hard_us")),
     ("rng", ("ties",)),
     ("debug", ("report", "log", "defx", "mark", "placebo_from", "threat_check")),
-    ("home", ("sense",)),
+    ("home", ("sense", "guard")),
     ("line", ("heal", "rebuild", "duel.out_vision", "duel.guard", "relay", "relink", "live", "relink_fix", "live_volt")),
     ("ring", ("hold", "hold2", "corners", "cover", "cover_early", "cover_volt", "cover_band", "cover_near")),
     ("gate", ("flow", "reserve2", "recall", "clock", "ahead")),
@@ -283,6 +283,11 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("land.intercept", "spike"): (234, 40, 77),
     ("land.intercept", "go"): (234, 80, 77),
     ("land.intercept", "arm"): (234, 120, 77),
+    ("land.intercept", "hold"): (234, 160, 77),   # v128: a builder stays home after seeing an intruder
+    ("home.guard", "see"): (250, 140, 20),     # v128: the core saw an enemy builder lingering by it late
+    ("home.guard", "spawn"): (250, 90, 20),    # v128: the core spawned a home guard toward it
+    ("home.guard", "hold"): (250, 190, 20),    # v128: a builder of mine was home (no guard spawned)
+    ("home.guard", "full"): (250, 40, 20),     # v128: no free worker number for a guard
     ("guard.zone", "spike"): (60, 200, 230),   # v110: a guard's spike beside an intruder near my harvesters / line
     ("guard.zone", "mine"): (60, 140, 230),    # v110: a guard's mine on an intruder's next step
     ("guard.zone", "go"): (120, 200, 255),     # v110: a guard walks to keep the distance edge
@@ -2013,6 +2018,9 @@ _p("land.first", False, SWITCH)
 #   this builder's last turn too (a walker moves a tile a round, so the Chebyshev-1 rule holds all along its walk; server
 #   TF samso A v84-v88 stepped out of every new spike's reach and walked round, and the r20-26 spikes cost my (7,9) Ti
 #   harvester). Mark detail ` st=1`. 출처: docs/build-v121-samso-a-tf-stop-2026-12-01.md.
+#   v128: a tenth element `hold` (rounds; 0 / absent = off): a builder born at or after r_from that saw an enemy builder within r2 itself in the
+#   last `hold` rounds (from r_from, below its cap) stays within Chebyshev 2 of my core block instead of other work (mark
+#   DL land.intercept hold). 출처: docs/build-v128-dovre-a-fable-2026-12-02.md.
 _p("land.intercept", False, SWITCH)
 # land.ring — v94 (False = off, the base): (r_end, ((core_x, core_y), tiles[, {"n": k, "keep": t}]), ...): per seat, the
 #   top-left of that seat's core and its tiles in order, (x, y) / (x, y, "s") a spike, (x, y, "m") a mine. Until r_end
@@ -2067,6 +2075,25 @@ _g("zguard")
 #   builds beside our critical tiles came while no builder of ours kept the user's inequality (edge110.py, 527 games).
 #   출처: docs/build-v110-zone-guard-2026-12-01.md. 상태: switch (False; MAPCFG fano@3,3 and hallands@28,28 only).
 _p("guard.zone", False, SWITCH)
+
+# =====================================================================================================================
+# home guard (v128, docs/build-v128-dovre-a-fable-2026-12-02.md): the core spawns a guard when an enemy builder lingers by
+# it late and no builder of mine is home. hguard.py (core_unit.turn, before the base's spawn)
+# =====================================================================================================================
+_g("hguard")
+
+# home.guard — v128 (False = off, the base): (r_from, cheb, stand, keep, cap, gap[, my core tile: that seat only]). From
+#   round r_from the core watches enemy builders within Chebyshev cheb of my core block; one that stays within Chebyshev
+#   1 of a tile seen in the core's last turn for `stand` turns in a row is an intruder. With an intruder, no builder of
+#   mine within Chebyshev cheb + 1 of the block, a free worker number and the stock keeping `keep` after the price, the
+#   core spawns one builder on the free ring tile nearest it (not in an enemy spike's reach), at most cap guards, one per
+#   gap rounds. The guard is an ordinary worker; land.intercept (same MAPCFG cell) makes it spike beside the intruder.
+#   Marks: DL home.guard see / spawn / hold / full.
+#   왜: server dovre A vs Fable Maximus v87-v92 (5 games, core lost r330-r338 while we led on Ti): its r80 builder stands
+#   by my core from r190 and builds the sentinel (4,5) r223; no builder of mine is within Chebyshev 5 of my core r190-r224
+#   and the core answers only after the first hit (r225-226). 출처: docs/fable-o1-losses-2026-12-01.md 1 (D),
+#   docs/build-v128-dovre-a-fable-2026-12-02.md. 상태: switch (False; MAPCFG dovre@2,2 only).
+_p("home.guard", False, SWITCH)
 
 # =====================================================================================================================
 # antilau (v79, docs/build-v79-senja-tf-2026-11-30.md): a sentinel on the line of the enemy's wall launcher.
