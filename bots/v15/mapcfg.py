@@ -540,6 +540,16 @@ MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (7
 # src=v123 ...", "race-alt v123 tjorn core r0"; a kill = a Fable builder dying on (13,15) at r4 (mine event).
 MAPCFG["tjorn@17,13"] = dict(MAPCFG.get("tjorn@17,13", {}), **{"race.alt": "v123"})
 
+# v125 (docs/build-v125-hallands-b-opening-2026-12-01.md, experiments/2026-12-01-v125-hallands-b-opening/): hallands seat B
+# (core (28,28)) - race.alt "v125": Fable Maximus' own seat-B economy opening (server 9b7bcbfe g1: connected harvesters
+# 4 at r60, 6 at r100, Ti 610 / 2,320 at r100 / r200; first harvester r10), its launcher raider (b0) left out, builders
+# b1-b3 to r100 (cap = hold 100), then race-drop -> race-adopt. Our seat B since server v80: 0-32, harvesters r16 / r16 /
+# r34 in every game (connected 1 at r60, 0-1 at r100). Chosen over TF's faster order (05e236fe g1, arm Tx100: mirror
+# s6 W->L) and Cookie SE's (RUSHT / clk78 W->L). Keeps v81 unspike.trunk, HB5 walking siege, v88 mines, v101 ring (the
+# HB5 raiders start when the core drops the order, r26-r101, not r15). Marks: "race hallands core r0 src=v125
+# 9b7bcbfe_g1 Fable seat B x to r100 (Fx100)", "race-alt v125 hallands core r0".
+MAPCFG['hallands@28,28'] = dict(MAPCFG.get('hallands@28,28', {}), **{'race.alt': 'v125', 'race.sched_hold': 100})
+
 # v124 arm DA1 (docs/build-v124-clankers-crossing-mines-2026-12-01.md, experiments/2026-12-01-v124-clankers-crossing/):
 # dovre seat A only (core (2,2)) - the v120 pattern on the other seat. Server v70-v88 vs Clankers 1-16: its r0 / r3
 # builder crosses the column-17 corridor (17,5..8) at r45-50, then (14,5) r51-55 and (13,5) r52-56 (13 of 17 games),
