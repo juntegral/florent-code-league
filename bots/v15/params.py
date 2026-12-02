@@ -35,7 +35,7 @@ _G = [None]    # the current group while this file is read (import time only)
 # the section/key order of bots/v14/config.py DEFAULT, kept so that as_cfg's dict iterates as merged's did
 CFG_LAYOUT = (
     ("bots", ("n_open", "n_max", "respawn", "spawn_gap", "reserve_ti", "cull_idle", "idle_rounds", "eco_n_max",
-              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam")),
+              "eco_more_from", "eco_n_open", "lean", "lean_from", "lean_roam", "siege")),
     ("econ", ("ti_harvesters_early", "ti_harvesters_max", "max_chain", "max_chain_far", "build_order",
               "expand_after_strike", "claim_enemy_side", "far_ore", "claim_only_min_ti", "assign_timeout", "line_cap",
               "voltium")),
@@ -271,6 +271,7 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("econ.lambda", "rvolt"): (223, 200, 84),
     ("econ.lambda", "rseen"): (223, 240, 77),
     ("medic", "on"): (226, 40, 77),
+    ("bots.siege", "spawn"): (226, 120, 77),
     ("rewatch", "reopen"): (227, 40, 77),
     ("choke.mines", "mine"): (228, 40, 77),
     ("choke.mines", "skip"): (228, 80, 77),
@@ -408,6 +409,25 @@ _p("bots.lean", 0, SWITCH)
 _p("bots.lean_from", 80, SWITCH)
 # bots.lean_roam — v36: rounds of explore / guard / sweep turns after which a builder counts as idle under bots.lean.
 _p("bots.lean_roam", 20, SWITCH)
+# bots.siege — v137 (0 = off, the base): siege healers above bots.n_max. Off an economy map, every round the core's HP is
+#   below its maximum and below the HP 3 rounds before (it loses HP net of this round's heals) and the stock pays two
+#   builders + 40 (the same "the stock also pays for the heals" test as the alarm target in target_builders) on top of
+#   the base spawn's keep (reserve_ti + defend.core_reserve, the counter-sentinel's price while an enemy sentinel /
+#   gunner is within rush_r2; econ.tier's R* when larger: the answer that kills the shooter goes first), the core
+#   counts my builders on its 8 orthogonal ring tiles (the only tiles a heal of the core reaches: heal is orthogonal,
+#   fcode _types.py heal) as healers h, estimates the damage per round as the net loss per round + 4 h (HEAL_AMOUNT per
+#   healer) and, when h < ceil(damage / 4), spawns one builder on a free orthogonal ring tile out of the reach of an
+#   enemy spike it sees (spawn.safe's reach) - without a worker number (it plays as a builder.Builder with no number,
+#   the v129 / v134 free builder: defend, then the core heal, then explore; it never takes the board's tasks and never
+#   takes the cull). Value: the most such builders spawned in a game (a budget, not a live count).
+#   왜: server v85+ (docs/build-v137-builder-count-2026-12-02.md 3절): in our losses, rounds of "core losing HP while the
+#   stock pays two builders" 605 (distinct games), 452 of them at the bots.n_max = 6 cap, with 0.3-3.1 of those builders
+#   on the core's ring; our core died with 1,108-1,481 Ti in stock (dovre A Fable 2,510/1,990 Ti collected ahead, dovre
+#   B TF 3,820/3,010 ahead, aland B TF). Opponents in the same state (rich, sieged by us) held 5.7-12 builders and
+#   their cores lived to r1000 in 5/5 distinct games (Clankers tjorn B x2, lofoten A, samso B; TF dovre B).
+#   The budget 3: dovre A Fable r278-338, damage ~22 HP/r (net 10.7 + 2.9 heals x 4) needs 6 healers, 3 stood there.
+#   Marks: DL bots.siege spawn. 상태: switch.
+_p("bots.siege", 0, SWITCH)
 # eco_mode.pulse — on an economy map one builder destroys and rebuilds the harvester nearest the core every round.
 #   왜: docs/strategy-v2.md 다-7 item 3 (the top teams' end game on oresund/inari, 관측). 출처: docs/strategy-v2.md:382.
 #   상태: undecided.
