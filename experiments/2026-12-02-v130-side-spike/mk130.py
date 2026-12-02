@@ -9,7 +9,11 @@ import sys
 MAPS = ("aland", "andoya", "dovre", "fano", "gotland", "hallands", "heimaey", "inari", "lofoten", "oresund", "samso",
         "senja", "sognefjord", "tjorn", "varanger")
 ON = "(100, 10, 20, 40)"
+CELLS = ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso@21,19")
 ARMS = {
+    # C: the candidate cells only, seat keys laid on the existing per-seat sets (sidespike.py with the v117 line-safe
+    # tile filter)
+    "C": ['MAPCFG[%r] = dict(MAPCFG.get(%r, {}), **{"side.spike": %s})' % (k, k, ON) for k in CELLS],
     # SS2: side.spike on every map, both seats (the general switch, for finding the cells; "SS" was the same with the
     # first sidespike.py, before one builder a target: res_s1.jsonl)
     "SS2": ['for _m in %r:\n    MAPCFG[_m] = dict(MAPCFG.get(_m, {}), **{"side.spike": %s})' % (MAPS, ON)],

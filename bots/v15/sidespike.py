@@ -20,7 +20,9 @@ mines.react / land.intercept, before guard.zone and unspike):
          Chebyshev 1 from a known enemy spike S (mem.eturrets) that is within r2 of my core corner and on my side
          (Chebyshev to my core block < to the enemy's), with no spike of mine reaching B, no friendly builder I see
          nearer to B, and S not given up by me.
-  tile   T with Chebyshev 1 to B and to S, free (spikes.spot_ok, not ore), with a stand (orthogonal neighbour) out of
+  tile   T with Chebyshev 1 to B and to S, free (spikes.spot_ok, not ore), not a line tile of mine (zguard._line_keep /
+         _outlet_cut, the v117 line-safe set: planned jobs, lost conveyors, line tips, core entrances, a harvester's
+         last outlet), with a stand (orthogonal neighbour) out of
          reach of every known enemy spike (spikes.stands). Order: a spike of mine already there; the fewest heal tiles of
          S (its orthogonal neighbours a builder can stand on: a heal reaches only those) left out of my spikes' reach -
          a T orthogonal to S fills one and reaches two more, which is the user's (7,10) / (7,8); a T diagonal to B (B
@@ -38,6 +40,7 @@ Setting: side.spike = (r2, keep, wait, clock[, my core tile: that seat only]) or
 from fcode import EntityType, Position
 
 import spikes
+import zguard
 from mapmem import K_CONV, K_MINE, K_SPLIT, K_TUR
 from params import HEAL_HP
 from run_dlog import dl
@@ -108,7 +111,8 @@ def _tile(b, B, S, sp, bad, here):
     mem = b.mem
     W, H = b.W, b.H
     en = mem.enemy_guess(b.core_xy())
-    best = None
+    keep_t = zguard._line_keep(b, b.core_xy())   # v117 line-safe tiles: my planned jobs, lost conveyors, line tips,
+    best = None                                  # core entrances (and below, a harvester's last outlet)
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             x, y = B[0] + dx, B[1] + dy
@@ -119,6 +123,9 @@ def _tile(b, B, S, sp, bad, here):
                 continue
             mine = mem.myturrets.get(g) == EntityType.SPIKE
             if not mine and (not spikes.spot_ok(b, g, en) or mem.env[g] in (3, 4)):
+                continue
+            if not mine and (g in keep_t or zguard._outlet_cut(b, x, y)):
+                b.stats["ss_lineskip"] = b.stats.get("ss_lineskip", 0) + 1
                 continue
             sd = [v for v in spikes.stands(b, g, sp) if _xy(W, v) != B]
             if not sd:

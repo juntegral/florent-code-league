@@ -575,3 +575,16 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
+
+# v130 (docs/build-v130-side-spike-2026-12-02.md, experiments/2026-12-02-v130-side-spike/): side.spike on five seat cells.
+# User review 2026-12-02 00:2x UTC (a602e411 g6 sognefjord A): an enemy builder posts beside its own spike on my side and
+# mends it while it strikes my lines; my spike goes on the tile that strikes both the builder and its spike, the tile that
+# leaves the fewest of the spike's heal tiles (its orthogonal neighbours) out of my reach (the user's (7,10) / (7,8)), my
+# healer stands out of the enemy spike's reach, a second spike if the builder steps to an uncovered heal tile; never on a
+# line tile of mine (the v117 line-safe set). Server v75+: the post is in 77 of 228 TF losses and 174 of 219 Clankers
+# losses. Locally (Clankers / O(1) puppets, seeds 1-12; RUSHT / CUTT / mirror / SPIKER / SENTRY seed 1): 0 new losses.
+# Seat keys laid on the existing seat sets (fano A guard.zone / track.*, fano B v126 land.intercept, sognefjord A
+# mines.react / race.alt / unspike.radius 8, hallands B v125 race.alt / unspike.trunk, samso B v119 guard.zone / track.*).
+# Marks: DL side.spike take / build / hit / end.
+for _k in ("fano@3,3", "fano@11,11", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
+    MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
