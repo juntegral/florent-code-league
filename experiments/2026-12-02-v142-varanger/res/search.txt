@@ -1,0 +1,112 @@
+# v142 search, seat B against an idle bot, seed 1 (deterministic: the sides never meet). (collected Ti, harvesters, stored Ti)
+# TF server tuple 64480/27/169; active v100u (cur) 64470/28/253. Names = ev142.py cands() or S:name=spec (spec()).
+
+## batch 1: ev142.py BASE SCR --seats B (built-in: g+R a b4 pulse added at R, g-R removed, m975>R the r975 pulse moved to R)
+B_tf [64480, 27, 169]
+B_g+969 [64260, 24, 89]
+B_g+970 [64250, 23, 148]
+B_g+971 [64330, 24, 161]
+B_g+972 [64330, 24, 160]
+B_g+973 [64370, 24, 203]
+B_g+974 [64370, 24, 202]
+B_g-968 [64470, 27, 230]
+B_g-967 [64470, 27, 230]
+B_g-966 [64470, 27, 230]
+B_g-975 [64470, 27, 230]
+B_m975>969 [64250, 25, 81]
+B_m975>970 [64240, 25, 70]
+B_m975>971 [64370, 26, 133]
+B_m975>972 [64370, 26, 132]
+B_m975>973 [64480, 27, 171]
+B_m975>974 [64480, 27, 170]
+B_cur [64470, 28, 253]
+
+## batch 2: qaK=b4=p905-968+q969-975kK; qbK=b4=p905-968+q969-974kK+p975; vK=b4=p905-968+q969-972kK,walk=cur; vpR=b4=p905-968+pR,walk=cur; t0=(empty spec = TF)  [name tuple tracebacks tle]
+B_qa0 [64480, 27, 169] 0 0
+B_qb0 [64480, 27, 169] 0 0
+B_v0 [64470, 28, 158] 0 0
+B_qa20 [64470, 27, 230] 0 0
+B_qb20 [64480, 27, 169] 0 0
+B_v20 [64470, 28, 158] 0 0
+B_qa40 [64470, 27, 230] 0 0
+B_qb40 [64480, 27, 169] 0 0
+B_v40 [64470, 28, 158] 0 0
+B_qa60 [64470, 27, 230] 0 0
+B_qb60 [64480, 27, 169] 0 0
+B_v60 [64470, 28, 158] 0 0
+B_qa80 [64470, 27, 230] 0 0
+B_qb80 [64480, 27, 169] 0 0
+B_v80 [64470, 28, 158] 0 0
+B_qa100 [64470, 27, 230] 0 0
+B_qb100 [64480, 27, 169] 0 0
+B_v100 [64470, 28, 158] 0 0
+B_vp969 [64250, 25, 83] 0 0
+B_vp970 [64240, 25, 72] 0 0
+B_vp971 [64370, 26, 133] 0 0
+B_vp972 [64370, 26, 132] 0 0
+B_t0 [64480, 27, 169] 0 0
+
+## batch 3: c4dX=b4=p905-968+dX+b972,walk=cur; c4qX=b4=p905-968+dX+q972k0,walk=cur; c3dX=b4=p905-968+dX+b975; c3d969bY=b4=p905-968+d969+bY; c4b971=b4=p905-968+d969+b971,walk=cur
+B_c4d969 [64250, 25, 83] 0 0
+B_c4q969 [64250, 25, 83] 0 0
+B_c3d969 [64380, 26, 145] 0 0
+B_c4d970 [64240, 25, 72] 0 0
+B_c4q970 [64240, 25, 72] 0 0
+B_c3d970 [64370, 26, 134] 0 0
+B_c4d971 [64370, 26, 133] 0 0
+B_c4q971 [64420, 26, 210] 0 0
+B_c3d971 [64370, 26, 133] 0 0
+B_c3d969b974 [64370, 26, 134] 0 0
+B_c3d969b973 [64470, 27, 163] 0 0
+B_c4b971 [64250, 25, 83] 0 0
+
+## batch 4: hX_Y=b4=p905-968+dX+bY (builder 4's last pulse split: remove at X, rebuild at Y)
+B_h969_973 [64470, 27, 163] 0 0
+B_h969_974 [64370, 26, 134] 0 0
+B_h969_975 [64380, 26, 145] 0 0
+B_h970_973 [64250, 25, 81] 0 0
+B_h970_974 [64370, 26, 133] 0 0
+B_h970_975 [64370, 26, 134] 0 0
+B_h971_973 [64370, 26, 133] 0 0
+B_h971_974 [64370, 26, 133] 0 0
+B_h971_975 [64370, 26, 133] 0 0
+B_h972_973 [64370, 26, 132] 0 0
+B_h972_974 [64370, 26, 132] 0 0
+B_h972_975 [64370, 26, 132] 0 0
+B_h973_974 [64480, 27, 171] 0 0
+B_h973_975 [64480, 27, 171] 0 0
+B_h974_975 [64480, 27, 170] 0 0
+
+## batches 5-7 and final (both seats): w2/w3 = walk=w2/w3; h3w2/h3w3 = b4=p905-968+d973+b974,walk=w2/w3; h35w3 = b4=p905-968+d973+b975,walk=w3; h973_974 = b4=p905-968+d973+b974
+## lc = line=conv; ns = sw3=none; lcns both; lc4v = line=conv,b4=p905-968+p972,walk=cur; lc4v2 ..+p971; lc4q ..+q969-972k0; ns4v = sw3=none,b4=p905-968+p972,walk=cur; lch3w3 = line=conv + h3w3
+## e1 = b4=p906-968+p972,walk=cur; e2 ..p906-968+p971; e3 ..p906-968+p970; e4 = p905-967+p972,walk=cur; e5 = p907-968+p971-972,walk=cur; e6 = p906-968+p969,walk=cur
+batch5.jsonl   B_w2           (64480, 27, 169) tb=0 tle={'A': 0, 'B': 0}
+batch5.jsonl   B_w3           (64480, 27, 170) tb=0 tle={'A': 0, 'B': 0}
+batch5.jsonl   B_h3w2         (64480, 27, 171) tb=0 tle={'A': 0, 'B': 0}
+batch5.jsonl   B_h3w3         (64480, 27, 172) tb=0 tle={'A': 0, 'B': 0}
+batch5.jsonl   B_h35w3        (64480, 27, 172) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lc           (64150, 24, 158) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_ns           (64360, 24, 290) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lcns         (64260, 24, 280) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lc4v         (64150, 24, 158) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lc4v2        (64150, 24, 158) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lc4q         (64150, 24, 225) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_ns4v         (64350, 24, 283) tb=0 tle={'A': 0, 'B': 0}
+batch6.jsonl   B_lch3w3       (64150, 24, 158) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e1           (64460, 27, 223) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e2           (64470, 27, 233) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e3           (64470, 27, 229) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e4           (64470, 28, 158) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e5           (64460, 27, 223) tb=0 tle={'A': 0, 'B': 0}
+batch7.jsonl   B_e6           (64470, 28, 158) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_tf           (64480, 27, 169) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_cur          (64470, 28, 253) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_h3w3         (64480, 27, 172) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_h973_974     (64480, 27, 171) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_w3           (64480, 27, 170) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl A_own          (64480, 27, 169) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl B_tf           (64480, 27, 169) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl B_cur          (64470, 28, 253) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl B_h3w3         (64480, 27, 172) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl B_h973_974     (64480, 27, 171) tb=0 tle={'A': 0, 'B': 0}
+final_ab.jsonl B_w3           (64480, 27, 170) tb=0 tle={'A': 0, 'B': 0}

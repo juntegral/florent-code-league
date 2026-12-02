@@ -771,3 +771,13 @@ for _k, _c in (("sognefjord@2,11", (2, 11)), ("sognefjord@32,11", (32, 11))):
 # _tr = MAPCFG["hallands@28,28"].get("throw.raid", MAPCFG["hallands"]["throw.raid"])
 # MAPCFG["hallands@28,28"] = dict(MAPCFG["hallands@28,28"], **{"throw.raid": _tr[:3] + tuple(
 #     tuple(e[:4]) + (dict(e[4] if len(e) > 4 else {}, side=(10, 12, 0)),) for e in _tr[3:])})
+
+# v142 (docs/build-v142-varanger-tf-2026-12-02.md, experiments/2026-12-02-v142-varanger/): varanger both seats - race.alt
+# "v142" plays race_sched_v142: TF's order since 2026-12-01 23:26 UTC (server 4d4f8383 g2 ...: 64,480 / 27 / 169; our
+# active v100u copy 64,470 / 28 / 253 = a sure loss on collected Ti) with two Ti-neutral changes to builder 4: its r975
+# pulse split (remove (27,34) r973, rebuild r974: builder 3's r974 pulse pays 1 less) and its end walk by column 20
+# (also removes (20,31) r985 and (21,31) r986, after the last stack that reaches the core left them: scale -1 earlier).
+# Against an idle bot, both seats: 64,480 / 27 / 172 (third tiebreak +3 over TF). TF-only hard counter, HELD for the
+# final upload: un-comment the two lines below. Marks: "race-alt v142 varanger core r0", "race varanger core r0 src=v142".
+# MAPCFG["varanger@2,2"] = dict(MAPCFG.get("varanger@2,2", {}), **{"race.alt": "v142"})  # v142 HELD for final upload
+# MAPCFG["varanger@32,32"] = dict(MAPCFG.get("varanger@32,32", {}), **{"race.alt": "v142"})  # v142 HELD for final upload

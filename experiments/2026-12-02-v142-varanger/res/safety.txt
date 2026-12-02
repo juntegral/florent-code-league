@@ -1,0 +1,22 @@
+OFF identity seat A: base [64470, 28, 253] off [64470, 28, 253], per-round curve identical
+OFF identity seat B: base [64470, 28, 253] off [64470, 28, 253], per-round curve identical
+opp     seat seed | base cond/tuple                 | on   cond/tuple                 | flip
+rusht   A    1    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+rusht   A    2    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+rusht   A    3    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+rusht   B    1    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+rusht   B    2    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+rusht   B    3    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    A    1    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    A    2    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    A    3    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    B    1    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    B    2    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+cutt    B    3    | W    titanium_c (64470, 28, 253) | W    titanium_c (64480, 27, 172) | 
+mirror  A    1    | W    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | 
+mirror  A    2    | L    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | L->W
+mirror  A    3    | L    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | L->W
+mirror  B    1    | L    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | L->W
+mirror  B    2    | W    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | 
+mirror  B    3    | W    coinflip (64470, 28, 253)  | W    titanium_c (64480, 27, 172) | 
+flips 3 tracebacks 0 TLE turns 0 on games with race-alt v142 mark 18 of 18 base/off games with a race-alt mark 0

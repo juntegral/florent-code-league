@@ -81,6 +81,10 @@ ALT_SETS["v140e"] = SCHEDS_V140E   # v140 + an r0 runner builder for (8,13) / (9
 # (same seat, no mirror) to its cap, then race-drop -> race-adopt (race_sched_v125)
 from race_sched_v125 import SCHEDS_V125  # noqa: E402
 ALT_SETS["v125"] = SCHEDS_V125
+# v142 (docs/build-v142-varanger-tf-2026-12-02.md): varanger both seats - TF's 12-01 23:26Z order (64,480 / 27 / 169)
+# searched for a strict tiebreak edge (race_sched_v142; on only via the held mapcfg lines)
+from race_sched_v142 import SCHEDS_V142  # noqa: E402
+ALT_SETS["v142"] = SCHEDS_V142
 # v115 (docs/build-v115-tf-early-eco-2026-12-01.md): TF's own-seat economy openings, merged per seat (a seat not listed
 # keeps the map's SCHEDS entry; a map without one gets only the listed seats, never its race_open_data.OPENS opening).
 for _m, _seats in SCHEDS_V115.items():
