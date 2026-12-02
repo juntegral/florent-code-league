@@ -2314,3 +2314,14 @@
 - 끔(지었지만 새 패): front.auto+fill(각본 자리 W→L 9/89), pocket "pre"(W→L 4/17), race.detach tjorn·gotland·sognefjord A.
 - tjorn B 주머니(사용자 리뷰): 걸어서는 길이 없음(시야 43칸 BFS 0), 걷는 가시 둘·발사대 꼴 모두 RUSHT/CUTT 새 패(발사대 꼴 Ti 200–230) → 끔. 원인 추정: v123 각본 자리에 이른 일꾼 하나가 경제를 깸(확인 필요).
 - 점검: 켠 칸·tjorn B RUSHT/CUTT 6승, 예외 0, 시간 초과 0(hallands B 한 번 10.7 ms는 부하 — 혼자 다시 0, 최대 4.5 ms), lint 0.
+
+## 2026-12-02T20:08:44Z — 서버에 v16 첫 올림 (v111 = v16-generic-r13)
+- 사용자 결정(RULINGS 2026-12-02 22:xx): v16을 바로 올려 상위 팀 판으로 평가, 되돌리기 허용.
+- 내용: bots/v16 d434821 — R1(습격 가시+치료), E1(경주 모드), E4(위협 때 추가 생산 없음), E5(공유 줄 펄스), R13(습격자 = r0 빌더). 지도 표 없음.
+- 점검: upload_lint 0, 안전 6판(samso/tjorn/sognefjord/dovre/inari + b082, RUSHT·CUTT·v15) 예외 0, 시간 초과 0(최대 5.9 ms). 승패는 1/6(지도 15개 위에서 v16은 아직 약함) — 서버 사다리 점수가 내려갈 것을 알고 올림.
+- 판정: 서버 판으로 상위 팀 상대 v16의 약점을 본다. 동결 전 최종 판은 v15(v110)와 v16 중 서버·로컬 근거로 고른다.
+
+## 2026-12-02 20:15 UTC — 활성 v111(v16) → v110 되돌림
+- 사용자: "unrated match 하고 그냥 바로 v110으로 바꿔 스위칭 하는거임. 아직 안정성 평가 안되었으니까."
+- v111로 비공식 도전 표를 다 씀(Cookie SE, Merch ×2, Pantheon; 판은 만들 때의 판 번호에 묶임: `teamAVersion 111` 확인). 그 뒤 `fcode submission activate 110`, `ops/state.json` expected_active 110.
+- 정찰 고리: 표가 바닥날 때까지 이어 보낸 뒤 45분 쉼(사용자 "티켓 아끼지 말고 그냥 다 사용해").
