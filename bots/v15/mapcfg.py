@@ -575,3 +575,16 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
+
+# v133 arm B4 (docs/build-v133-ore-denial-2026-12-02.md, experiments/2026-12-02-v133-ore-denial/): sognefjord seat B only
+# (core (32,11)). Learned from TF (user review docs/RULINGS.md 2026-12-02 00:2x; decoded rule over 114 distinct TF games
+# v80+: a TF barrier stands ON the ore tile, 296 of 297). Every side of sognefjord has only 4 voltium ores, all on the pit
+# edge; TF harvests its (15,11) r46-48 / (16,10) r52-54 in every server game that killed my core here (37 of 37, V 380-540
+# -> 53-117 sentinel / gunner shots), and no game with TF V 0 lost the core (6 of 6). My hop raider (v109) lands on
+# (14,11) at r19: throw.raid "deny" barriers the four ore tiles (15,11)(16,10)(15,12)(16,13) before it hops on (r19-r25,
+# 4 barriers at 3 Ti x scale), nothing after r46. Marks: DL throw.deny build / taken / skip / late; replay: my barriers
+# on those four V tiles.
+_TR133 = MAPCFG["sognefjord"]["throw.raid"]
+MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR133[:3] + tuple(
+    e[:4] + (dict(e[4], deny=(46, (("b", 15, 11), ("b", 16, 10), ("b", 15, 12), ("b", 16, 13)))),)
+    if tuple(e[0]) == (32, 11) else e for e in _TR133[3:])})
