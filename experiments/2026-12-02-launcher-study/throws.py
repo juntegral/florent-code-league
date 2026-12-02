@@ -226,6 +226,29 @@ def analyse(path, mid, game, mapname, teams):
                             "launcher_enemycore_dist": core_dist(lp, cores[other[tteam]]),
                             "throw_d2": d2(lp, to)})
                 throws_by_launcher.setdefault(thrower["id"], []).append(row)
+                row["self_launch"] = bool(tb) and tb[0] == b["id"]
+                # where the launcher went among the builder's free orthogonal neighbours (state before it was built)
+                if tb:
+                    bp = tb[1]
+                    occ0 = occupied_buildings(thrower["born"] - 1)
+                    bots0 = {pos_at(l, thrower["born"] - 1) for l in builders if l["id"] != tb[0]}
+                    opts = []
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        q = (bp[0] + dx, bp[1] + dy)
+                        if 0 <= q[0] < W and 0 <= q[1] < H and rows[q[1]][q[0]] not in "15" \
+                                and q not in core_block["A"] and q not in core_block["B"] \
+                                and (q not in occ0 or occ0[q]["kind"] == "mine") and q not in bots0:
+                            opts.append(q)
+                    if lp not in opts:
+                        opts.append(lp)
+                    tm_ = thrower["team"]
+                    rg = (W - 2 - cores[tm_][0], H - 2 - cores[tm_][1])
+                    fm = lambda q: min(abs(q[0] - t[0]) + abs(q[1] - t[1]) for t in core_tiles(rg))  # noqa: E731
+                    fw = lambda q: walk_to_core[other[tm_]].get(q, 999)  # noqa: E731
+                    row["lpos_opts"] = len(opts)
+                    row["lpos_rank_rot180_manh"] = [sum(1 for q in opts if fm(q) < fm(lp)), sum(1 for q in opts if fm(q) == fm(lp))]
+                    row["lpos_rank_enemy_walk"] = [sum(1 for q in opts if fw(q) < fw(lp)), sum(1 for q in opts if fw(q) == fw(lp))]
+                    row["lpos_rel_builder"] = [lp[0] - bp[0], lp[1] - bp[1]]
                 # landing-choice features over all legal tiles
                 cands = candidates(lp, r1, b["id"], b["team"])
                 if to not in cands:

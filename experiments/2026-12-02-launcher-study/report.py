@@ -213,6 +213,43 @@ def main():
                 cells.append("%d/%d best, %.0f%%" % (best, len(T), 100 * pct))
             print("| %s | %d | %s |" % (team, len(T), " | ".join(cells)))
 
+    print("\nopening r<=40 split by map symmetry: on mirror-only maps (andoya, senja, tjorn) the point-mirror guess of the")
+    print("enemy core is wrong; which target do the landings follow there? (best counts)")
+    print("| team | point-symmetric maps: scenes / best rot180-guess manh / best true-core manh / best true-core walk | mirror-only maps: scenes / rot180-guess / true-core manh / true-core walk |")
+    print("|---|---|---|")
+    for team in TOP:
+        cells = []
+        for mirror in (False, True):
+            seen = {}
+            for t in own:
+                if t["bot_team_name"] != team or t["r"] > 40 or "ranks" not in t:
+                    continue
+                g = games[(t["match"], t["game"])]
+                if ("rot180" not in g["sym"]) != mirror:
+                    continue
+                seen[(t["map"], t["r"], tuple(t["from"]), tuple(t["to"]))] = t
+            T = list(seen.values())
+            cells.append("%d / %d / %d / %d" % (len(T), sum(1 for t in T if t["ranks"]["rot180core_manh"][0] == 0),
+                                                sum(1 for t in T if t["ranks"]["enemycore_manh"][0] == 0),
+                                                sum(1 for t in T if t["ranks"]["enemycore_walk"][0] == 0)))
+        print("| %s | %s |" % (team, " | ".join(cells)))
+    print("\nopening r<=40: who is thrown and where the launcher goes (distinct scenes)")
+    print("| team | scenes | thrown bot built the launcher itself | thrown bot spawn order (counts) | launcher tile = builder's free orth. neighbour nearest guessed enemy core (manh) | ... nearest by true walk | free options (median) |")
+    print("|---|---|---|---|---|---|---|")
+    for team in TOP:
+        seen = {}
+        for t in own:
+            if t["bot_team_name"] != team or t["r"] > 40:
+                continue
+            seen[(t["map"], t["r"], tuple(t["from"]), tuple(t["to"]))] = t
+        T = [t for t in seen.values() if "lpos_rank_rot180_manh" in t]
+        if not T:
+            print("| %s | 0 |" % team)
+            continue
+        print("| %s | %d | %d | %s | %d | %d | %s |" % (
+            team, len(T), sum(1 for t in T if t["self_launch"]), dict(Counter(t["bot_order"] for t in T).most_common(4)),
+            sum(1 for t in T if t["lpos_rank_rot180_manh"][0] == 0), sum(1 for t in T if t["lpos_rank_enemy_walk"][0] == 0),
+            statistics.median(t["lpos_opts"] for t in T)))
     print("\nopening hops r<=40, distinct scenes (map, team): bot #order born r -> launcher (built by #order) -> landing")
     for team in TOP:
         seen = {}
