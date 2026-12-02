@@ -88,6 +88,7 @@ CFG_LAYOUT = (
     ("throw", ("raid", "keep", "siege")),
     ("track", ("share", "word")),
     ("pocket", ("spike",)),
+    ("front", ("guard",)),
     ("apron", ("core", "trap", "siege")),
     ("side", ("spike",)),
     ("reconnect", ("on", "seal", "retake", "preempt")),
@@ -344,6 +345,15 @@ DL_COLOURS = _c("DL_COLOURS", {
     ("pocket.spike", "heal"): (246, 180, 200),     # it heals that spike
     ("pocket.spike", "free"): (246, 210, 200),     # it leaves (self-destruct) after the quiet spell
     ("pocket.spike", "skip"): (246, 240, 200),     # spawn / launch / throw not done, or trapped
+    ("front.guard", "spawn"): (249, 20, 160),     # v143 front.guard (fguard.py): the guard's spawn on s
+    ("front.guard", "wall"): (249, 40, 160),      # its barrier on a wall tile beside my core-side harvesters
+    ("front.guard", "see"): (249, 60, 160),       # the first enemy builder within `zone` of my core-side pieces
+    ("front.guard", "spike"): (249, 80, 160),     # my spike beside that enemy builder
+    ("front.guard", "counter"): (249, 100, 160),  # my spike beside an enemy spike that reaches my core-side pieces
+    ("front.guard", "heal"): (249, 120, 160),     # it heals my spike
+    ("front.guard", "attack"): (249, 140, 160),   # it attacks an enemy spike / an enemy building on my line tile
+    ("front.guard", "rebuild"): (249, 160, 160),  # it builds a lost core-side harvester again
+    ("front.guard", "end"): (249, 180, 160),      # it self-destructs (why=none / quiet / time)
     ("side.spike", "take"): (243, 40, 200),     # v130: a builder took an enemy builder posted beside its own spike on my side
     ("side.spike", "build"): (243, 80, 200),    # v130: my spike on the tile that strikes both the posted builder and its spike
     ("side.spike", "hit"): (243, 120, 200),     # v130: the posted builder left its tile (dead or gone) while my side spike stood
@@ -2337,6 +2347,30 @@ _g("pocket")
 #   game since v76 (A 19/19, B 19/19). User review 2026-12-02 00:2x ("스파이크를 먼저 그 길목에 배치").
 #   출처: user + server decode (docs/build-v129-tjorn-choke-2026-12-02.md 2). 상태: switch (False; per-seat overrides only).
 _p("pocket.spike", False, SWITCH)
+
+# =====================================================================================================================
+# fguard (v143, docs/build-v143-sognefjord-a-fable-2026-12-02.md): a builder born in the first round outside the race
+# order that walls the empty tiles beside my core-side harvesters and answers the first enemy builder at my core-side
+# lines. fguard.py (botcore: Hook on the core, Guard; race_sched: built_already, the own-building reroute)
+# =====================================================================================================================
+_g("fguard")
+
+# front.guard — v143 (False = off, the base): False or (R, s, walls, zone, cap, wait_by, quiet, by). The core spawns one
+#   builder on ring tile s at round R; it never takes a worker number, keeps off the race order's tiles, and each turn
+#   (1) counter-spikes an enemy spike that reaches a core-side piece of mine (Chebyshev 6 of my core block) on the tile
+#   that reaches most of its heal tiles, heals that spike, attacks the enemy spike; (2) spikes beside an enemy builder
+#   within Chebyshev `zone` of such a piece, on the tile that reaches most of the tiles from which a spike could be built
+#   onto my pieces; (3) rebuilds a lost core-side harvester whose ore no enemy spike reaches, attacks an enemy building on
+#   a tile of my line; (4) builds my barrier on each tile of `walls` once the order no longer stands there; at most
+#   `cap` spikes; it self-destructs (its +20 % cost scale) at round wait_by if no enemy builder came, `quiet` rounds
+#   after the last one, or at round `by` (fguard.py docstring). Per seat set MAPCFG["<map>@<core x>,<core y>"] only.
+#   Marks: DL front.guard spawn / wall / spike / counter / heal / attack / rebuild / see / end.
+#   왜: sognefjord A vs Fable Maximus 0-13 on the server: my first two builders play a scripted copy of Fable's opening
+#   to r70 and the core spawns nothing else, 434-444 Ti idle r2-r11; Fable's r0 builder walks to (9,11) r18-20, spikes
+#   (7,11) (the only empty tile beside both core-side harvesters) r23-25 and kills them r32 / r40, never rebuilt; my first
+#   counter-spike r38 (local) / r84 (server). User review F1 2026-12-02 11:xx ("처음만 막으면 될것 같아").
+#   출처: user + docs/review-f1-sognefjord-a-fable-2026-12-02.md. 상태: switch (False; per-seat overrides only).
+_p("front.guard", False, SWITCH)
 
 
 # =====================================================================================================================

@@ -8,6 +8,7 @@ import apron
 import builder
 import core_unit
 import enddump
+import fguard
 import mines
 import pocket
 import race_sched
@@ -113,8 +114,13 @@ def make_player(cfg):
                 # v129 pocket.spike (pocket.py): the pocket builder and its launcher before any race unit
                 pk = pocket.make_unit(ct, cfg, _fallback) if (thr is None and et != EntityType.CORE
                                                               and pocket.seat(cfg)) else None
-                race = race_sched.make_unit(ct, cfg, _fallback) if (thr is None and pk is None) else None
-                if pk is not None:
+                # v143 front.guard (fguard.py): the guard the core spawned at round R on s, before any race unit
+                fg = fguard.make_unit(ct, cfg, _fallback) if (thr is None and pk is None) else None
+                race = race_sched.make_unit(ct, cfg, _fallback) if (thr is None and pk is None and fg is None) else None
+                if fg is not None:
+                    self.unit = fg
+                    self.kind = "throw"   # its own turn only (no dump, no trap wrapper)
+                elif pk is not None:
                     self.unit = pk
                     self.kind = "throw"   # not a dump unit, not a turret: its own turn only
                 elif thr is not None:
@@ -139,6 +145,8 @@ def make_player(cfg):
                     self.kind = "turret"
                 if et == EntityType.CORE and pocket.seat(cfg):
                     self.unit = pocket.Hook(self.unit, ct, cfg)   # v129: the pocket builder spawns before the core's turn
+                if et == EntityType.CORE and fguard.seat(cfg) is not None:
+                    self.unit = fguard.Hook(self.unit, ct, cfg)   # v143: the front guard spawns before the core's turn
                 if et == EntityType.BUILDER_BOT and self.kind in ("race", "builder") and pocket.racer(cfg):
                     self.unit = pocket.Racer(self.unit, ct, cfg, pocket.seat(cfg), _fallback)  # v129 "racer"
             if self.kind == "turret":

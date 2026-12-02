@@ -786,3 +786,16 @@ for _k, _c in (("sognefjord@2,11", (2, 11)), ("sognefjord@32,11", (32, 11))):
 # final upload: un-comment the two lines below. Marks: "race-alt v142 varanger core r0", "race varanger core r0 src=v142".
 # MAPCFG["varanger@2,2"] = dict(MAPCFG.get("varanger@2,2", {}), **{"race.alt": "v142"})  # v142 HELD for final upload
 # MAPCFG["varanger@32,32"] = dict(MAPCFG.get("varanger@32,32", {}), **{"race.alt": "v142"})  # v142 HELD for final upload
+
+# v143 (docs/build-v143-sognefjord-a-fable-2026-12-02.md, experiments/2026-12-02-v143-sognefjord-a-fable/; user review F1
+# 2026-12-02 11:xx): sognefjord seat A only - (1) front.guard (fguard.py): the core spawns one builder on (4,12) at r0 (434-444
+# Ti lay idle r2-r11 while the race order runs) that walls (7,11) / (7,12) - the only empty tiles within spike reach of
+# the core-side harvesters (6,11) / (6,12) that my line does not use (the order walled them r20 / r32; Fable spikes (7,11)
+# r23-25) - and answers the first enemy builder within Chebyshev 3 of my core-side pieces (a spike beside it, heal),
+# counter-spikes an enemy spike that reaches them, rebuilds a lost core-side harvester, then self-destructs (none by r40 /
+# 8 quiet rounds / r150). Marks: DL front.guard spawn / wall / see / spike / counter / heal / attack / rebuild / end.
+# (2) race.alt "v143w" (race_sched_v143): the v140 order with builder 0's walls (7,11) r8 / (7,12) r10 (v140: r32 / r20);
+# the guard's own wall list is the fallback when the order cannot build them. Arms (seeds 1-6): order walls alone W
+# L->W 11, guard alone G L->W 13, both L->W 17, W->L 0 each (doc 4).
+MAPCFG["sognefjord@2,11"] = dict(MAPCFG["sognefjord@2,11"], **{"front.guard": (0, (4, 12), ((7, 11), (7, 12)), 3, 4, 40, 8,
+                                                                               150), "race.alt": "v143w"})
