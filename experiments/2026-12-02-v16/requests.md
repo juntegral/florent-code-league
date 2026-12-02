@@ -11,4 +11,4 @@
 
 ## econ → 메인 세션 (builder.py, 2026-12-03 경제 에이전트)
 
-1. `builder.py`의 `from econ import VOLT_SEEK`와 `s_explore`의 `self.volt_seeker(ct)` 가지를 지워 주세요(시험은 버렸고 econ 쪽 코드는 지움; 지금은 늘 False를 돌려주는 자리만 남음).
+1. `builder.py` `s_explore`의 `self.volt_seeker(ct)` 가지를 지워 주세요(볼티움 먼저 시험은 버렸고 econ 쪽 코드는 지움; `volt_seeker()`는 늘 False를 돌려주는 자리로만 남음, import는 이미 지워짐).

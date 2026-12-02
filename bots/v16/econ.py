@@ -8,9 +8,6 @@ import log  # noqa: F401
 import nav  # noqa: F401
 from const import *  # noqa: F401,F403
 
-# builder.py still imports this name (s_explore asks volt_seeker()); the siege-builders-take-Voltium-first trial was
-# rejected (seed-2 pairs e33 -> e34: 6 games won, 8 lost) and its code removed. Request: drop the import in builder.py.
-VOLT_SEEK = False
 # Race maps, where no enemy can reach us (uncrossable pit, race()): the score is titanium collected (R-TIE-01) and
 # every pulse costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done,
 # builders that left are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken (E1).
