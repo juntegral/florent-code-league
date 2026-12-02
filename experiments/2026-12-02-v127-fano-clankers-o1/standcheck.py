@@ -15,6 +15,7 @@ import decode as D  # noqa: E402
 rep, opp, seat = sys.argv[1], sys.argv[2], sys.argv[3]
 X, Y, R2 = int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
 RBY = int(sys.argv[7]) if len(sys.argv) > 7 else 1000
+RFROM = int(sys.argv[8]) if len(sys.argv) > 8 else 0     # count only rounds >= RFROM (the gate's "from")
 seen = set()
 c = Counter()
 for l in open(os.path.join(ROOT, "ops", "scoreboard_rows.jsonl")):
@@ -35,7 +36,7 @@ for l in open(os.path.join(ROOT, "ops", "scoreboard_rows.jsonl")):
         if lt["team"] != th or lt["kind"] != "builder_bot":
             continue
         for t, x, y in [(lt["born"], lt["x"], lt["y"])] + [tuple(q) for q in lt.get("path", [])]:
-            if (x - X) ** 2 + (y - Y) ** 2 <= R2 and (first is None or t < first[0]):
+            if t >= RFROM and (x - X) ** 2 + (y - Y) ** 2 <= R2 and (first is None or t < first[0]):
                 first = (t, x, y, lt["born"])
     sp = sorted((lt["born"], lt["x"], lt["y"]) for lt in d["lifetimes"] if lt["team"] == th and lt["kind"] == "spike" and
                 abs(lt["x"] - C[0]) + abs(lt["y"] - C[1]) < abs(lt["x"] - E[0]) + abs(lt["y"] - E[1]))

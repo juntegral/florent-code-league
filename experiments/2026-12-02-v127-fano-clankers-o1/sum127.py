@@ -63,7 +63,7 @@ for r in rows:
     by[(r["opp"], r["map"], r["seat"])].setdefault(r["us"], {})[r["seed"]] = r
 md = "--md" in sys.argv
 if md:
-    print("| opp | map seat | arm | seeds | W | L->W | W->L | same | Ti r100 us/them | r300 us/them | harv r150 | early raiders dead<=r60 | foe spikes my half <=r60 | my launchers <=r40 |")
+    print("| opp | map seat | arm | seeds | W | L->W | W->L | same | Ti r100 us/them | r200 · r300 us/them | harv r150 | early raiders dead<=r60 | foe spikes my half <=r60 | my launchers <=r40 |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for key in sorted(by):
     g = by[key]
@@ -87,7 +87,7 @@ for key in sorted(by):
             return sum(f[name][i] for f in fs) / k
 
         t100 = "%d/%d" % (av("t100", 0), av("t100", 1))
-        t300 = "%d/%d" % (av("t300", 0), av("t300", 1))
+        t300 = "%d/%d" % (av("t200", 0), av("t200", 1)) + " " + "%d/%d" % (av("t300", 0), av("t300", 1))
         hv = "%.1f" % (sum(f["hv150"] for f in fs) / k)
         er = "%d/%d" % (sum(1 for f in fs if f["early"]), len(fs))
         sp = "%.1f" % (sum(f["sp60"] for f in fs) / k)
@@ -97,5 +97,5 @@ for key in sorted(by):
                 key[0], key[1], key[2], arm, "%d-%d" % (seeds[0], seeds[-1]), w, len(seeds), lw or "-", wl or "-",
                 same, t100, t300, hv, er, sp, la))
         else:
-            print("%-22s %s %s %-6s seeds %s W %d/%d L->W %s W->L %s same %d | Ti100 %s Ti300 %s hv150 %s early %s sp60 %s lau %s" % (
+            print("%-22s %s %s %-6s seeds %s W %d/%d L->W %s W->L %s same %d | Ti100 %s Ti200/300 %s hv150 %s early %s sp60 %s lau %s" % (
                 key[0], key[1], key[2], arm, seeds, w, len(seeds), lw, wl, same, t100, t300, hv, er, sp, la))
