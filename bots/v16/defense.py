@@ -25,7 +25,9 @@ RESERVE_EARLY = False   # seed-2 pairs vs e33: +3 -4 (17-79): not accepted
 HALF_SPIKES = False   # vs base e41 (40-56): +3 -4: not accepted
 # give up hitting an enemy building whose HP does not drop in 12 rounds (econ request 2026-12-03): trial
 HIT_CAP = False
-FALLBACK_SPIKE = False   # trial on R1 base pending
+# sectors: each home builder watches and answers its own part of our side (user ruling 2026-12-02 17:xx)
+SECTORS = False
+FALLBACK_SPIKE = False   # vs R1 base e41 (40-56): +4 -3 (41-55): not accepted
 
 class DefenseMixin:
     # ================================================================ 1b heal the core under fire
@@ -73,7 +75,100 @@ class DefenseMixin:
         return False
 
     # ================================================================ 1 safety
+    # ================================================================ sectors (user ruling 2026-12-02 17:xx)
+    def sector_update(self, ct, r):
+        """Home builders split our side into sectors, one each, by walking distance from one post per sector (Voronoi
+        on the movement graph). Posts: k directions spread from the enemy's direction, about R tiles out from our core,
+        on a walkable tile. Rank = order of the fresh claim slots of the home builders (all read the same store), so
+        builders agree on k and their index without talking. Recomputed every 10 rounds or when k / rank change."""
+        m = self.mem
+        self.sec_i = None
+        if not SECTORS or m.core is None or self.siege_member() or self.raider():
+            return
+        home = sorted(k for (k, j) in self.board.claim_slots(r) if j != J_SIEGE and k != self.slot)
+        slots = sorted(home + [self.slot])
+        k = len(slots)
+        i = slots.index(self.slot)
+        key = (k, i)
+        if getattr(self, "_sec_key", None) == key and r - getattr(self, "_sec_r", -99) < 10:
+            self.sec_i = i
+            return
+        import math
+        from collections import deque
+        ec = m.enemy_core_guess()
+        cx, cy = m.core[0] + 0.5, m.core[1] + 0.5
+        a0 = math.atan2((ec[1] + 0.5 - cy), (ec[0] + 0.5 - cx)) if ec is not None else 0.0
+        R = 4 if m.W * m.H < 600 else 5
+        posts = []
+        for j in range(k):
+            a = a0 + 2 * math.pi * j / k
+            tx, ty = cx + R * math.cos(a), cy + R * math.sin(a)
+            best, bd = None, None
+            for yy in range(max(0, int(ty) - 3), min(m.H, int(ty) + 4)):
+                for xx in range(max(0, int(tx) - 3), min(m.W, int(tx) + 4)):
+                    t = m.idx(xx, yy)
+                    if not m.walkable(t) or m.core_cheb(t, m.core) < 2:
+                        continue
+                    d = (xx + 0.5 - tx) ** 2 + (yy + 0.5 - ty) ** 2
+                    if bd is None or d < bd:
+                        best, bd = t, d
+            if best is None:
+                best = m.idx(min(m.W - 1, max(0, int(tx))), min(m.H - 1, max(0, int(ty))))
+            posts.append(best)
+        owner = {}
+        dq = deque()
+        for j, p in enumerate(posts):
+            if p not in owner:
+                owner[p] = j
+                dq.append((p, 0))
+        while dq:
+            u, du = dq.popleft()
+            if du >= 25:
+                continue
+            for v, d in m.nb4(u):
+                if v in owner or not (m.walkable(v) or m.bt[v] == T_OWN):
+                    continue
+                if ec is not None and m.core_d2(v, ec) < m.core_d2(v, m.core):
+                    continue
+                owner[v] = owner[u]
+                dq.append((v, du + 1))
+        self.sec_owner, self.sec_posts, self.sec_k, self.sec_i = owner, posts, k, i
+        self._sec_key, self._sec_r = key, r
+        if getattr(self, "_sec_marked", None) != key:
+            self._sec_marked = key
+            self.mark(ct, "SECT", "k=%d" % k, "i=%d" % i, "post=%s" % (m.xy(posts[i]),), "tiles=%d" % sum(
+                1 for v in owner.values() if v == i))
+
+    def sec_of(self, t):
+        if not SECTORS or getattr(self, "sec_i", None) is None:
+            return None
+        m = self.mem
+        o = self.sec_owner.get(t)
+        if o is None:
+            # a tile off the walked field (a building, unknown): the sector of its nearest owned neighbour
+            for v in m.nb8(t):
+                o = self.sec_owner.get(v)
+                if o is not None:
+                    break
+        return o
+
+    def s_watch(self, ct, r):
+        """Quiet times: the home builder waits at its post (a watch tower that also works)."""
+        if not SECTORS or getattr(self, "sec_i", None) is None or r < 40:
+            return False
+        m = self.mem
+        here = self.me(ct)
+        post = self.sec_posts[self.sec_i]
+        if m.man(here, post) <= 2:
+            return False
+        goals = {post} | {v for v, d in m.nb4(post) if m.walkable(v)}
+        if self.go(ct, goals):
+            self.stats["watch"] = self.stats.get("watch", 0) + 1
+            return True
+        return False
+
     def s_safety(self, ct, r):
+        self.sector_update(ct, r)
         here = self.me(ct)
         if here not in self.danger:
             return False
@@ -158,6 +253,8 @@ class DefenseMixin:
                 add(i, "wall", 25)
         band = self.band() if LEVER else set()
         for i in m.ebot:
+            if SECTORS and self.sec_of(i) is not None and (self.near_assets(i, assets, 3) or self.near_core(i, 6)):
+                add(i, "bot", 40)            # an enemy builder by our pieces on our side: its sector owner watches it
             if self.near_core(i, 2):
                 add(i, "bot", 55)
             elif i in band:
@@ -225,6 +322,19 @@ class DefenseMixin:
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
+            if SECTORS and getattr(self, "sec_i", None) is not None:
+                o = self.sec_of(t)
+                if o == self.sec_i:
+                    if dd <= 30:
+                        sc = u + 30 - dd + (15 if t == cur else 0)       # my sector: I answer, at once
+                        if bsc is None or sc > bsc:
+                            best, bsc, bk = t, sc, kind
+                    continue
+                if o is not None and u < 100 and dd > 3:
+                    # another owner's sector: help only when one builder is not enough there (a turret, or 2+ intruders)
+                    nb = sum(1 for e in m.ebot if self.sec_of(e) == o)
+                    if kind != "turret" and nb < 2:
+                        continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
             # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12)
             free = HALF_SPIKES and self.job is None and not self.busy_chain()
@@ -443,6 +553,21 @@ class DefenseMixin:
         here = self.me(ct)
         for j in m.nb8(e):
             if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN:
+                return False
+        if SECTORS:
+            # a moving intruder is shadowed (a spike would land behind it); one that stops (to build) gets the spike
+            eid = m.ebot.get(e)
+            ep = getattr(self, "_epos", None)
+            if ep is None:
+                ep = self._epos = {}
+            prev = ep.get(eid)
+            ep[eid] = (e, r)
+            if prev is None or prev[0] != e or r - prev[1] > 1:
+                near = {v for v in m.nb8(e) if m.walkable(v) and v not in self.danger}
+                if here in near or m.cheb(here, e) <= 2:
+                    return (e, J_DEF)
+                if near and self.go(ct, near):
+                    return (e, J_DEF)
                 return False
         if ct.get_global_resources() < ct.get_spike_cost():
             return False

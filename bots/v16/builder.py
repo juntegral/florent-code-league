@@ -302,6 +302,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         here = self.me(ct)
         if m.core is None:
             return
+        if self.s_watch(ct, r):          # defence: back to the sector post (SECTORS)
+            return
         if self.home:
             goals = set()
             for kind, t, d in self.threats(r):
