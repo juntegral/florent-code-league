@@ -14,6 +14,7 @@ import dec_strike
 import defend
 import landmine
 import foetrack
+import hguard
 import world_econ
 import world_home
 from run_dlog import dl, p3
@@ -102,6 +103,7 @@ class CoreUnit:
         # claim.*, chain.*, volt.first and the assignment: dec_claim (its settings, the contested ore)
         dec_claim.core_init(self, cfg)
         self.newnum = 0           # the worker-number bits of S_NEWNUM last written
+        hguard.init(self, cfg)    # home.guard (v128): a guard spawn when an enemy builder lingers by my core late
         self.al_on = False        # antilau.mode (v79): switched (S_NEWNUM bit 12 from then on)
         self.al_line = None       # antilau.mode: my seat's sentinel line (tile set)
         # v13 gate.clock (5.3 as amended in 13.2 O8): my HP over the last alarm_hold rounds (net loss, heals included)
@@ -1500,7 +1502,9 @@ class CoreUnit:
         dec_claim.assign(self, r, ct)
         self.raid_step(ct, r)
         self.raid_off_step(ct, r)       # raid.off (C1-1): after assign, so a worker given an ore this round is not idle
-        if self.spawn(ct, r):
+        if self.hg_cfg and hguard.core_step(self, ct, r):
+            dec_claim.assign(self, r, ct)      # home.guard (v128): a guard spawned this turn, no other spawn
+        elif self.spawn(ct, r):
             dec_claim.assign(self, r, ct)
         elif self.cfg["bots"]["siege"]:
             self.siege_step(ct, r)
