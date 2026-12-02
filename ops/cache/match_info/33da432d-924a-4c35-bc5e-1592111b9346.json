@@ -1,0 +1,148 @@
+{
+ "games": [
+  {
+   "createdAt": "2026-12-02T07:38:22.713Z",
+   "gameNumber": 1,
+   "id": "20019516-44c9-4295-8e93-a2fcb8043999",
+   "mapName": "aland",
+   "mapSeed": 253528989,
+   "matchId": "33da432d-924a-4c35-bc5e-1592111b9346",
+   "replayS3Key": "33da432d-924a-4c35-bc5e-1592111b9346_game_1.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {
+    "launcher": 2,
+    "spike": 38
+   },
+   "turretsB": {
+    "launcher": 3,
+    "spike": 18
+   },
+   "winCondition": "titanium_collected",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "a"
+  },
+  {
+   "createdAt": "2026-12-02T07:38:32.014Z",
+   "gameNumber": 2,
+   "id": "7af5f748-2a9f-45eb-9c79-bf445bc50d0e",
+   "mapName": "fano",
+   "mapSeed": 438155597,
+   "matchId": "33da432d-924a-4c35-bc5e-1592111b9346",
+   "replayS3Key": "33da432d-924a-4c35-bc5e-1592111b9346_game_2.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 307,
+   "turretsA": {
+    "launcher": 2,
+    "sentinel": 6,
+    "spike": 13
+   },
+   "turretsB": {
+    "launcher": 3,
+    "spike": 10
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "a"
+  },
+  {
+   "createdAt": "2026-12-02T07:38:35.464Z",
+   "gameNumber": 3,
+   "id": "b882620b-9a51-4c2a-897a-79f9c2a4e4b2",
+   "mapName": "varanger",
+   "mapSeed": 1188320935,
+   "matchId": "33da432d-924a-4c35-bc5e-1592111b9346",
+   "replayS3Key": "33da432d-924a-4c35-bc5e-1592111b9346_game_3.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 1000,
+   "turretsA": {},
+   "turretsB": {},
+   "winCondition": "titanium_collected",
+   "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+   "winnerSide": "a"
+  },
+  {
+   "createdAt": "2026-12-02T07:38:45.489Z",
+   "gameNumber": 4,
+   "id": "8550eeee-e4c0-4d18-953a-0512ccd9f514",
+   "mapName": "dovre",
+   "mapSeed": 1016164288,
+   "matchId": "33da432d-924a-4c35-bc5e-1592111b9346",
+   "replayS3Key": "33da432d-924a-4c35-bc5e-1592111b9346_game_4.replay26",
+   "resignMessage": null,
+   "turnsPlayed": 325,
+   "turretsA": {
+    "launcher": 3,
+    "spike": 16
+   },
+   "turretsB": {
+    "launcher": 5,
+    "sentinel": 3,
+    "spike": 14
+   },
+   "winCondition": "core_destroyed",
+   "winnerId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+   "winnerSide": "b"
+  }
+ ],
+ "match": {
+  "completedAt": "2026-12-02T07:38:45.499Z",
+  "createdAt": "2026-12-02T07:37:14.729Z",
+  "eloDeltaA": null,
+  "eloDeltaB": null,
+  "errorMessage": null,
+  "id": "33da432d-924a-4c35-bc5e-1592111b9346",
+  "mapConfig": [
+   {
+    "mapName": "aland",
+    "mapSeed": 253528989,
+    "s3Key": "maps/8273becea12cc4045a0b792229c218d828719ad7b4ac1665b37fc539d46fc872.map26"
+   },
+   {
+    "mapName": "fano",
+    "mapSeed": 438155597,
+    "s3Key": "maps/db4084c25077e5719ab1919e5bd199420780a88fa2f069154e7f4f974ff573c6.map26"
+   },
+   {
+    "mapName": "varanger",
+    "mapSeed": 1188320935,
+    "s3Key": "maps/0e2d9e65200edb5759f63427861bbb442be8f5a704da4f2133e573f1b0cbb6d4.map26"
+   },
+   {
+    "mapName": "dovre",
+    "mapSeed": 1016164288,
+    "s3Key": "maps/9c8cee3c8a9636ec43033d4d1348c3a78dbc615b4f836d4f780f9ab548d064a4.map26"
+   }
+  ],
+  "rated": false,
+  "ratingABefore": 3097.4917598805523,
+  "ratingBBefore": 2723.2025515094456,
+  "scoreA": 3,
+  "scoreB": 1,
+  "sourceMatchAId": null,
+  "sourceMatchBId": null,
+  "stage": null,
+  "startedAt": "2026-12-02T07:37:44.168Z",
+  "status": "complete",
+  "submissionAS3Key": null,
+  "submissionBS3Key": null,
+  "teamAId": "4691bd56-45c2-460c-a5a5-eb7563c594cb",
+  "teamAMatchesPlayed": 8433,
+  "teamAName": "Merch Trader",
+  "teamANameStyle": null,
+  "teamARating": 3095.2462557926133,
+  "teamAVersion": null,
+  "teamBId": "58d68446-8985-42f0-bf52-362e697f0fbb",
+  "teamBMatchesPlayed": 912,
+  "teamBName": "meowsaurus",
+  "teamBNameStyle": null,
+  "teamBRating": 2702.648962108578,
+  "teamBVersion": 106,
+  "testBotAName": null,
+  "testBotAS3Key": null,
+  "testBotBName": null,
+  "testBotBS3Key": null,
+  "triggeredBy": "unrated",
+  "winnerId": "4691bd56-45c2-460c-a5a5-eb7563c594cb"
+ }
+}

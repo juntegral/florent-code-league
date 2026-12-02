@@ -2272,3 +2272,12 @@
 - v122 `commit` 재평가: 둘 다 끔(A 거울 새 패 3/6; B Clankers clk71b 새 패).
 - 메인 점검: sognefjord 두 자리 RUSHT·CUTT·hallands A·andoya B 6승(us), 예외 0, 시간 초과 0, lint 0.
 - 예측(K5): sognefjord 승패를 뒤집을 확률 0.15(이득은 목표 숫자로 셈).
+
+## 2026-12-02 08:33 UTC — v107 올림(서버 점검으로 두 스위치 끔)
+- 근거: `docs/server-check-v94-v106-2026-12-02.md`(v94–v106 뒤 195판, 시간 초과 0).
+- 끔 1: fano A `side.spike`(v98). 대 Fable 7–1 → 0–3. 우리 행동이 r31에 처음 갈림(옆 가시 (1,10), 앞 8판은 (3,8) 가시가 r41에 Fable 습격자를 죽임).
+- 끔 2: dovre B v120 `choke.mines` (19,21)(v92). 대 TF 같은 판 3승 → v98 L. r39 지뢰 깔러 나가며 갈림, TF 일꾼이 살아 (28,25) 가시 r113, 줄 끊김 r118. 지뢰 25/25 깔고 죽인 것 0, 노린 Clankers 상대 1–4.
+- 그대로: v105 reconnect(같은 갈린 TF 판을 v106에서 이김), v99 snatch(해 확인 안 됨, 약한 끔 권고는 보류).
+- 점검: params_lint 0, upload_lint 0, hash 123e9a8cdae882fe. 안전 6판(fano A RUSHT s1·CUTT s2·v106 거울 s3, dovre B 같은 셋) 6승, 예외 0, 시간 초과 0(최대 2.7 ms).
+- 알려진 것: varanger 대 TF 패는 TF가 12-01 23:2x에 순서를 바꿈(64,480/27/169 대 우리 64,470/28/253) → v142 짓는 중, 마지막 올림까지 보류.
+- 예측(K5): fano A 대 Fable 승률 0.6, dovre B 대 TF 0.7.

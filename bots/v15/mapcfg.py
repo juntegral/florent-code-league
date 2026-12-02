@@ -516,8 +516,11 @@ MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"track.word": "free
 # puppets no new loss (doc tables).
 # Builder 3 starts the tile only from within Manhattan 6 of it ("near") and not after r70 (the raider is through by r67):
 # without the gate it walked 30+ rounds round the corridor v SENTRY (s8 / s10 W->L on the merged base).
-MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (70, ((27, 27), ((19, 21),),
-                                                                                {"n": 3, "from": 36, "near": 6}))})
+# main 2026-12-02 09:xx: off (docs/server-check-v94-v106-2026-12-02.md: TF won cell 3/3 identical -> v98 L, first
+# divergence r39 walking out to lay this mine; TF's builder lives, spike (28,25) r113; mine 25/25 laid, 0 kills,
+# v Clankers 1-4).
+# MAPCFG["dovre@27,27"] = dict(MAPCFG.get("dovre@27,27", {}), **{"choke.mines": (70, ((27, 27), ((19, 21),),
+#                                                                                 {"n": 3, "from": 36, "near": 6}))})
 
 # v121 arm L0oa1 (docs/build-v121-samso-a-tf-stop-2026-12-01.md, experiments/2026-12-01-v121-samso-a-tf-stop/mk121.py):
 # samso seat A only (core (3,5)). TF throws the builder that does all its samso A damage (spike (8,10) r9, sentinels
@@ -643,7 +646,9 @@ MAPCFG["fano@3,3"] = dict(MAPCFG.get("fano@3,3", {}), **{"choke.mines": (200, (
 # Marks: DL side.spike take / build / hit / end.
 # main 2026-12-02 01:4x: fano B left out — main safety: fano B vs CUTT s5 loses on core at r203 (v97 base: on Ti at r1000),
 # same shape as the v130 SENTRY note; its only gain was O(1) o192b 0->1/12.
-for _k in ("fano@3,3", "sognefjord@2,11", "hallands@28,28", "samso@21,19"):
+# main 2026-12-02 09:xx: fano A off (docs/server-check-v94-v106-2026-12-02.md: v Fable 7-1 -> 0-3, our play first
+# differs at r31 - side spike (1,10) instead of the (3,8) spike that killed Fable's raider r41 in all 8 earlier games).
+for _k in ("sognefjord@2,11", "hallands@28,28", "samso@21,19"):
     MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"side.spike": (100, 10, 20, 40)})
 
 # v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):
