@@ -472,7 +472,9 @@ MAPCFG["sognefjord@2,11"] = dict(MAPCFG.get("sognefjord@2,11", {}), **{"race.alt
 # tf88b_B TF Ti 4,860 -> 70, but the V75 mirror in seat A beats it 3/3 (base W 3/3): the mirror raider's mines.raid
 # probe digs the mine (27,12) out at r24, stands by my core-side harvesters and spikes (28,12) at r26 (doc 4.3). No new
 # loss rule -> off; the main session may turn it on with this line:
-# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
+# main 2026-12-02 04:2x: ON under the new rule (sognefjord B vs TF 0-19 on the server; faithful tf85b 0/3->3/3; the only new loss
+# new loss was the mirror). The seat-A twin (v91) killed TF's r8 builder in every v92-v93 server game: 3/3 wins after 0/10.
+MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"race.alt": "v122"})
 # v122 throwraid "commit" (same doc, built and held): the siege raider keeps the job it walks to (no spike <-> barrier
 # stand swing, no job it cannot reach picked again for 15 rounds, blocked tiles remembered) and, short of a barrier's
 # Ti, holds instead of walking back and forth (server v83-v88 A vs TF: 100+ rounds of it, nothing built). Back-and-forth
