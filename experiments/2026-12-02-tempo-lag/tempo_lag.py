@@ -127,6 +127,7 @@ def analyse(path):
                     for x in lt if x["team"] == X and x["kind"] == "harvester")
         s["spawns_r20"] = sp
         s["first_harv"] = hv[0][0] if hv else None
+        s["harv_k"] = [b for b, t in hv[:6]]
         s["first_ti_harv"] = next((b for b, t in hv if t == "2"), None)
         s["first_ti_coll"] = next((r["r"] for r in d["rounds"] if r[X]["titanium_collected"] > 0), None)
         s["harv_at"] = {str(R): sum(1 for x in lt if x["team"] == X and x["kind"] == "harvester" and alive(x, R)) for R in (20, 40, 60, 100)}
@@ -311,35 +312,103 @@ def bins(v, edges=(0, 1, 2, 5, 10)):
     return " ".join(lab)
 
 
+def med(v):
+    v = sorted(x for x in v if x is not None)
+    return fmt(statistics.median(v)) if v else "-"
+
+
+def iqr(v):
+    v = sorted(x for x in v if x is not None)
+    if not v:
+        return "-"
+    return "%s (%s–%s)" % (fmt(statistics.median(v)), fmt(v[len(v) // 4]), fmt(v[(3 * len(v)) // 4]))
+
+
+def pct(a, b):
+    return "%d%%" % round(100 * a / b) if b else "-"
+
+
 def table(inp, by):
     G = [json.loads(ln) for ln in open(inp)]
     groups = defaultdict(list)
     for g in G:
-        groups[g[by] if by in g else "all"].append(g)
+        groups[str(g.get(by, "all"))].append(g)
+    order = sorted(groups) + ["ALL"]
     groups["ALL"] = G
-    for key in sorted(groups, key=lambda k: (k == "ALL", str(k))):
+
+    def sides(gs, who):
+        return [g["sides"][g["us"] if who == "us" else other(g["us"])] for g in gs]
+
+    print("\n#### 1. opening (median (IQR) round; paired = median of per-game us - them)\n")
+    print("| %s | side | builders by r20 | 4th builder | 1st harvester | 1st Ti harvester | 1st Ti delivered | harv@40 | harv@100 | Ti coll@100 | Ti coll@200 |" % by)
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for key in order:
         gs = groups[key]
-        print("\n### %s (%d games)" % (key, len(gs)))
+        for who in ("us", "them", "paired"):
+            if who == "paired":
+                U, H = sides(gs, "us"), sides(gs, "them")
+                dif = lambda f: [f(u) - f(h) if f(u) is not None and f(h) is not None else None for u, h in zip(U, H)]  # noqa: E731
+                cells = [med(dif(lambda s: len(s["spawns_r20"]))),
+                         med(dif(lambda s: s["spawns_r20"][3] if len(s["spawns_r20"]) > 3 else None)),
+                         med(dif(lambda s: s["first_harv"])), med(dif(lambda s: s["first_ti_harv"])),
+                         med(dif(lambda s: s["first_ti_coll"])), med(dif(lambda s: s["harv_at"]["40"])),
+                         med(dif(lambda s: s["harv_at"]["100"])), med(dif(lambda s: s["ti_at"]["100"])),
+                         med(dif(lambda s: s["ti_at"]["200"]))]
+            else:
+                S = sides(gs, who)
+                cells = [iqr([len(s["spawns_r20"]) for s in S]),
+                         iqr([s["spawns_r20"][3] if len(s["spawns_r20"]) > 3 else None for s in S]),
+                         iqr([s["first_harv"] for s in S]), iqr([s["first_ti_harv"] for s in S]),
+                         iqr([s["first_ti_coll"] for s in S]), iqr([s["harv_at"]["40"] for s in S]),
+                         iqr([s["harv_at"]["100"] for s in S]), iqr([s["ti_at"]["100"] for s in S]),
+                         iqr([s["ti_at"]["200"] for s in S])]
+            print("| %s (%d) | %s | %s |" % (key, len(gs), who, " | ".join(cells)))
+
+    print("\n#### 2. intrusion -> first response (defending side; episodes lasting >= 2 rounds)\n")
+    print("| %s | defender | episodes | any action: answered, lag | hostile (attack/turret): answered, lag | turret shot: answered, lag | own builder <=3 at entry: n, answered, lag | any-lag bins |" % by)
+    print("|---|---|---|---|---|---|---|---|")
+    for key in order:
+        gs = groups[key]
         for who in ("us", "them"):
-            S = [g["sides"][g["us"] if who == "us" else other(g["us"])] for g in gs]
-            k = lambda i: [s["spawns_r20"][i] if len(s["spawns_r20"]) > i else None for s in S]  # noqa: E731
-            nsp = [len(s["spawns_r20"]) for s in S]
-            intr = [e for s in S for e in s["intr"]]
-            intr2 = [e for e in intr if e["dur"] >= 2]
-            pl = [p for s in S for p in s["plant"]]
-            rb = [x for s in S for x in s["rebuild"]]
-            print("| %s | spawns<=r20 %s | b1 %s | b2 %s | b3 %s | b4 %s | harv %s | Ti harv %s | Ti coll %s | res coll %s |" % (
-                who, q(nsp), q(k(0)), q(k(1)), q(k(2)), q(k(3)), q([s["first_harv"] for s in S]),
-                q([s["first_ti_harv"] for s in S]), q([s["first_ti_coll"] for s in S]), q([s["first_res_coll"] for s in S])))
-            print("|   intr(defending) eps=%d (dur>=2: %d) | any: %s | %s | host: %s | %s |" % (
-                len(intr), len(intr2), q([e["any"] for e in intr2]), bins([e["any"] for e in intr2]),
-                q([e["host"] for e in intr2]), bins([e["host"] for e in intr2])))
-            print("|   plants faced n=%d (spike %d, sentinel %d) | lag %s | %s |" % (
-                len(pl), sum(p["kind"] == "spike" for p in pl), sum(p["kind"] == "sentinel" for p in pl),
-                q([p["lag"] for p in pl]), bins([p["lag"] for p in pl])))
-            print("|   harv killed n=%d | rebuilt %d lag %s | blocked %d | none %d |" % (
-                len(rb), sum(x["st"] == "rebuilt" for x in rb), q([x["lag"] for x in rb]),
-                sum(x["st"] == "blocked" for x in rb), sum(x["st"] == "none" for x in rb)))
+            E = [e for s in sides(gs, who) for e in s["intr"] if e["dur"] >= 2]
+            Nn = [e for e in E if e["ddef"] is not None and e["ddef"] <= 3]
+            cnt = lambda L, k: sum(1 for e in L if e[k] is not None)  # noqa: E731
+            print("| %s | %s | %d | %s, %s | %s, %s | %s, %s | %d, %s, %s | %s |" % (
+                key, who, len(E), pct(cnt(E, "any"), len(E)), iqr([e["any"] for e in E]),
+                pct(cnt(E, "host"), len(E)), iqr([e["host"] for e in E]),
+                pct(cnt(E, "fire"), len(E)), iqr([e["fire"] for e in E]),
+                len(Nn), pct(cnt(Nn, "any"), len(Nn)), iqr([e["any"] for e in Nn]), bins([e["any"] for e in E])))
+
+    print("\n#### 3. enemy spike/sentinel planted at our pieces -> first answer (defending side)\n")
+    print("| %s | defender | plants (spike/sentinel) | answered | lag | how (spike/attack/shot/died) | own builder <=3 at plant: n, lag | lag bins |" % by)
+    print("|---|---|---|---|---|---|---|---|")
+    for key in order:
+        gs = groups[key]
+        for who in ("us", "them"):
+            P = [x for s in sides(gs, who) for x in s["plant"]]
+            Nn = [x for x in P if x["ddef"] is not None and x["ddef"] <= 3]
+            hw = defaultdict(int)
+            for x in P:
+                hw[x["how"]] += 1
+            print("| %s | %s | %d (%d/%d) | %s | %s | %d/%d/%d/%d | %d, %s | %s |" % (
+                key, who, len(P), sum(x["kind"] == "spike" for x in P), sum(x["kind"] == "sentinel" for x in P),
+                pct(sum(x["lag"] is not None for x in P), len(P)), iqr([x["lag"] for x in P]),
+                hw["spike"], hw["attack"], hw["shot"], hw["died"], len(Nn), iqr([x["lag"] for x in Nn]),
+                bins([x["lag"] for x in P])))
+
+    print("\n#### 4. own harvester killed -> rebuilt on the same ore\n")
+    print("| %s | side | killed | rebuilt | lag from kill | lag from threat gone | enemy turret still on it at kill | blocked by enemy building | never (threat gone, rounds left med) |" % by)
+    print("|---|---|---|---|---|---|---|---|---|")
+    for key in order:
+        gs = groups[key]
+        for who in ("us", "them"):
+            R = [x for s in sides(gs, who) for x in s["rebuild"]]
+            nn = [x for x in R if x["st"] == "none"]
+            print("| %s | %s | %d | %d (%s) | %s | %s | %d | %d | %d (%s) |" % (
+                key, who, len(R), sum(x["st"] == "rebuilt" for x in R), pct(sum(x["st"] == "rebuilt" for x in R), len(R)),
+                iqr([x["lag"] for x in R]), iqr([x.get("lag_clear") for x in R]),
+                sum(1 for x in R if x.get("thr")), sum(x["st"] == "blocked" for x in R),
+                len(nn), med([x.get("clear_left") for x in nn])))
 
 
 if __name__ == "__main__":
