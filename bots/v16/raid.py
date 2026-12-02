@@ -17,7 +17,6 @@ from const import *  # noqa: F401,F403
 # enemy's harvesters / lines, then stays by its spike healing it (TF's "sacrifice" post, user review 2026-12-02 00:2x).
 RAID_IDX = 2          # the second opening builder (the first one starts the economy)
 RAID_END = 400        # no raid after this round (the siege stance takes the enemy side)
-RAID_ON = True        # not a switch: only builder.py's import line still names it (remove both together)
 
 
 class RaidMixin:
