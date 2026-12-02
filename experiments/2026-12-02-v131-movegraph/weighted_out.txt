@@ -1,0 +1,33 @@
+price 24 Ti (scale 1.20); lam {'early': 4.3, 'mid': 8.0, 'late': 11.4}
+aland       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/34, c0/late 0/73, c0/mid 0/69, c1/early 0/34, c1/late 0/73, c1/mid 0/69
+andoya      tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+dovre       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/48, c0/late 0/92, c0/mid 0/77, c1/early 0/48, c1/late 0/92, c1/mid 0/77
+fano        tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+gotland     tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/186, c0/late 0/412, c0/mid 0/335, c1/early 0/186, c1/late 0/412, c1/mid 0/335
+hallands    tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/103, c0/late 0/174, c0/mid 0/150, c1/early 0/103, c1/late 0/174, c1/mid 0/150
+heimaey     tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+inari       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+lofoten     tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/33, c0/late 0/61, c0/mid 0/53, c1/early 0/33, c1/late 0/61, c1/mid 0/53
+oresund     tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+samso       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/3, c0/mid 0/1, c1/early 0/0, c1/late 0/3, c1/mid 0/1
+senja       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/1, c0/mid 0/0, c1/early 0/0, c1/late 0/1, c1/mid 0/0
+sognefjord  tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/94, c0/mid 0/48, c1/early 0/0, c1/late 0/94, c1/mid 0/48
+tjorn       tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+varanger    tiles != full Dijkstra (stored plane / K-bounded formula): c0/early 0/0, c0/late 0/0, c0/mid 0/0, c1/early 0/0, c1/late 0/0, c1/mid 0/0
+TOTAL mismatches: stored planes 0, K-bounded formula 4094
+
+== sognefjord, source c0 (core (2, 11)), price 24 Ti
+| choice | lam (Ti/round) | tiles that hop | mean rounds | mean Ti |
+|---|---|---|---|---|
+| walk | - | 0 / 344 | 8.3 | 0.0 |
+| early | 4.3 | 100 / 344 | 6.2 | 8.5 |
+| mid | 8.0 | 262 / 344 | 3.5 | 23.9 |
+| late | 11.4 | 262 / 344 | 3.5 | 23.9 |
+| K-hop | inf | 300 / 344 | 3.0 | 31.1 |
+
+| tile | walk | Pareto front (rounds, Ti) | early | mid | late |
+|---|---|---|---|---|---|
+| (31, 11) | None | [(23, 24), (19, 48), (15, 72), (11, 96)] | 23 r, 1 hop | 11 r, 4 hop | 11 r, 4 hop |
+| (21, 9) | None | [(13, 24), (9, 48), (6, 72)] | 13 r, 1 hop | 6 r, 3 hop | 6 r, 3 hop |
+| (32, 3) | None | [(29, 24), (23, 48), (18, 72), (14, 96)] | 23 r, 2 hop | 10 r, 5 hop | 10 r, 5 hop |
+| (3, 20) | 7 | [(7, 0), (3, 24)] | 7 r, 0 hop | 3 r, 1 hop | 3 r, 1 hop |
