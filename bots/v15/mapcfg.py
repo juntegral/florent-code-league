@@ -833,14 +833,13 @@ def _choke_drop(key, tile):
     MAPCFG[key] = dict(MAPCFG[key], **{"choke.mines": (v[0],) + ents if ents else False})
 
 
-MAPCFG["aland"] = dict(MAPCFG["aland"], **{"choke.mines": False})
+# Kept after the paired safety check (v144 vs v108, same seeds): dropping aland B choke.mines lost RUSHT s1, the fano B
+# items lost CUTT s2, lofoten B land.mines lost CUTT s2 (the turret-beside rule alone won all three) - those stay.
+_choke_drop("aland", (4, 9))            # aland A entry only (its tiles (9,4)(10,4)(4,9)(4,10))
 _choke_drop("fano@3,3", (7, 4))
-_choke_drop("fano@11,11", (11, 6))
 _lm_edit("fano", (3, 3))
-_lm_edit("fano", (11, 11), keep={(8, 8), (12, 5), (13, 10), (14, 8), (8, 12)})
 _lm_edit("hallands", (1, 1), keep={(5, 3)})
 _lm_edit("hallands", (28, 28))
-_lm_edit("lofoten", (25, 25))
 _lm_edit("samso", (3, 5))
 _lm_edit("tjorn", (17, 13), keep={(14, 17), (12, 17), (19, 17)})
 

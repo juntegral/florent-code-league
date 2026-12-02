@@ -538,3 +538,8 @@
 > 일단, 난 지뢰가 들어가면 가장 좋은만한 구간은 (11,16)이랑 (11,17)인것 같아. 일단 이쪽으로 오지는 않았지만 가장 가성비가 좋고, 상대도 그래서 지금 보면 (9,16),(8,17)에 같은 이유로 스파이크를 심어놨어. 더 장기적으로 방어를 하겠다 이거지. 둘다 공격을 안해서 이유 자체는 좀 무색해졌지만. 우리는 종반, 중반 후반의 싸움 로직이 좀 명확하지가 않고, 페이즈가 나눠져있는거도 아니고, 지금 뭔가 태도가 갈아끼워지는거도 아니야. 전에 그런 얘기 했었잖아. 특정한 상황에 맞춰서 태도를 갈아끼워야 한다. 그런거도 안되고 있음. 결국 에인코어로 이어지지도 않는 자원수급로 (21,3) 다시 열었다가 상대한테 본진 털려서 죽음. 이게 뭐하는짓이야.
 > (첨부: 2026-12-02 00:2x 리뷰 ① 원문 — tjorn (7,10) 주머니, 선대칭)
 - 처리(메인): 확인 중 — ① 리뷰의 (7,10) 대응(v129/v134 주머니 가시)을 A 자리에만 넣고 선대칭 B 자리 (14,10)에는 안 넣은 것을 인정·확인, 초반 생산, 보초 뒤 대응 속도, 지뢰 (14,17)(19,17)(21,12)·(21,3)의 까닭, (21,3) 다시 열고 본진 털림, 페이즈·태도 바꾸기 부재.
+
+## 2026-12-02 15:xx UTC — 남의 빌드 베끼기를 바꾸기
+> 뭔가 내가 존나게 찔리긴 해서 좀 바꾸긴 해야할듯. 이게 문제가 되는지는 상상을 못하긴 했네
+- 맥락(사용자가 붙여 넣은 Discord 대화, 데이터로만): TF 쪽이 "every time i improve my eco management 2h later its all coinflips ... they just copy my build"라고 불평, Clankers 쪽이 "you're not really supposed to be hardcoding builds anyways"와 "why are you spamming lofoten matches against me"를 말함. 공지 인용: 스프린트 2026-12-05 14:00 CET, 제출 동결 2026-12-04 23:59 CET(= 22:59 UTC, 우리 기록과 같음). 스프린트 지도가 새로 나오는지는 대화 안에서 엇갈림(Clankers "there will be new maps in sprint", TF "nah its not gonna happen").
+- 확인(메인): 우리 정찰 고리가 2026-12-01 20:00 UTC 뒤 상위 7팀에 도전 216번(Fable 39, Pantheon 39, Clankers 38, TF 33, O(1) 27, Merch 21, Cookie 19). 남의 기보에서 베낀 순서: varanger·inari·oresund·gotland 경주 순서, v142(TF 순서 + 두 수), sognefjord A·B(Fable 판), tjorn A(558aed11 g3), lofoten A(TF df0aa6d7 g5), aland·hallands 각본.
