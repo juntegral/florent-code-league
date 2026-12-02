@@ -47,13 +47,13 @@ def main():
         r["tb"] += d.get("tb") or 0
         r["tle"] += d.get("tle") or 0
         r["fail"] += bool(d.get("fail"))
-        r["lose_arm"] += d.get("lose_r") or 0
         if b is None:
             r["unpaired"] += 1
             continue
         r["paired"] += 1
         r["base_w"] += bool(b.get("us_w"))
         r["lose_base"] += b.get("lose_r") or 0
+        r["lose_arm"] += d.get("lose_r") or 0
         same = all(b.get(x) == d.get(x) for x in ("us_w", "turns", "us_ti", "op_ti"))
         r["same"] += same
         if b.get("us_w") and not d.get("us_w"):

@@ -12,7 +12,7 @@ from params import as_cfg  # noqa: E402
 from entries import V75, MARK, MAPCFG  # noqa: E402
 
 KEYS = [("bots", "n_open"), ("bots", "n_max"), ("bots", "lean"), ("bots", "respawn"), ("bots", "cull_idle"),
-        ("medic", "on"), ("lam", "on"), ("lam", "tier"), ("lam", "hold_all"), ("lam", "size"), ("lam", "gate"),
+        ("bots", "siege"), ("medic", "on"), ("lam", "on"), ("lam", "tier"), ("lam", "hold_all"), ("lam", "size"), ("lam", "gate"),
         ("race", "sched"), ("race", "adopt")]
 
 
