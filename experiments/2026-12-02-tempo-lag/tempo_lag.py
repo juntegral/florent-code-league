@@ -129,7 +129,7 @@ def analyse(path):
         s["spawns_r20"] = sp
         s["first_harv"] = hv[0][0] if hv else None
         s["harv_k"] = [b for b, t in hv[:6]]
-        s["harv_list"] = sorted([x["born"], x["x"], x["y"], x["died"]] for x in lt if x["team"] == X and x["kind"] == "harvester")
+        s["harv_list"] = sorted(([x["born"], x["x"], x["y"], x["died"]] for x in lt if x["team"] == X and x["kind"] == "harvester"), key=lambda v: v[0])
         s["first_ti_harv"] = next((b for b, t in hv if t == "2"), None)
         s["first_ti_coll"] = next((r["r"] for r in d["rounds"] if r[X]["titanium_collected"] > 0), None)
         s["harv_at"] = {str(R): sum(1 for x in lt if x["team"] == X and x["kind"] == "harvester" and alive(x, R)) for R in (20, 40, 60, 100)}
