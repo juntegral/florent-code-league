@@ -259,10 +259,6 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             import math
             ux, uy = math.cos(ang), math.sin(ang)
             cx, cy = m.core if m.core is not None else m.xy(here)
-            if self.volt_seeker(ct) and m.core is not None:
-                vx, vy = m.W / 2.0 - cx, m.H / 2.0 - cy       # Voltium sits near the middle (docs: Resources)
-                nn = (vx * vx + vy * vy) ** 0.5 or 1.0
-                ux, uy = vx / nn, vy / nn
             best, bsc = None, None
             W = m.W
             for v, dv in dist.items():

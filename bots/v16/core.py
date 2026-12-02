@@ -12,13 +12,11 @@ from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SI
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
-HEAL_SPAWN = False      # spawn healers when the core is under fire: off (dev e29: 11/96 against 19/96 without)
 SIEGE_AMMO = 120
 SIEGE_R = 50
 
 
 class Core:
-    HEAL_SPAWN = HEAL_SPAWN
     def __init__(self, ct):
         self.mem = Mem(ct)
         self.board = Board()
