@@ -585,11 +585,13 @@ MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (
 # then that hop raider, landed on (14,11) about r21, barriers the four V ore tiles from the stands (15,10) and (15,13)
 # (never from (16,11)/(16,12): the four barriers close those two tiles against the pit) and hops on; nothing after r46.
 # Marks: DL throw.deny gate open|off / build / taken / late; replay: my barriers on (15,11)(16,10)(15,12)(16,13).
-_TR133 = MAPCFG["sognefjord"]["throw.raid"]
-MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR133[:3] + tuple(
-    e[:4] + (dict(e[4], deny=(46, (("b", 16, 10, (15, 10)), ("b", 15, 11, (15, 10)), ("b", 15, 12, (15, 13)),
-                                   ("b", 16, 13, (15, 13)))), deny_gate=(16, "spike")),)
-    if tuple(e[0]) == (32, 11) else e for e in _TR133[3:])})
+# main 2026-12-02 02:3x: v133 GS4 HELD for the last upload before freeze (TF-only counter, gate = TF r9 spike;
+# TF adapts fast). Un-comment then.
+# _TR133 = MAPCFG["sognefjord"]["throw.raid"]
+# MAPCFG["sognefjord@32,11"] = dict(MAPCFG.get("sognefjord@32,11", {}), **{"throw.raid": _TR133[:3] + tuple(
+#     e[:4] + (dict(e[4], deny=(46, (("b", 16, 10, (15, 10)), ("b", 15, 11, (15, 10)), ("b", 15, 12, (15, 13)),
+#                                    ("b", 16, 13, (15, 13)))), deny_gate=(16, "spike")),)
+#     if tuple(e[0]) == (32, 11) else e for e in _TR133[3:])})
 
 # v127 (docs/build-v127-fano-clankers-o1-2026-12-02.md, experiments/2026-12-02-v127-fano-clankers-o1/): a gated snatch
 # launcher beside the tile where the early raider always stands (choke.mines "L" tile, v127 choke.py). Clankers' r0
