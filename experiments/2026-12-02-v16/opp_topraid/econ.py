@@ -1,0 +1,422 @@
+"""Economy domain of the v16 builder (EconMixin): ore choice, harvester + conveyor chain, repair of cut lines,
+pulse, retiring idle builders. Owned store use: claim jobs J_ORE / J_FIX / J_PULSE (claim slots 8-15 are per
+builder, shared by all domains). Titanium: spends only above reserve() (defence share). Spawn budget: core.py calls
+spawn_want() here. Order in the chain: s_repair, s_econ, s_pulse, s_retire. docs/build-v16-2026-12-02.md 7."""
+from fcode import EntityType  # noqa: F401
+
+import log  # noqa: F401
+import nav  # noqa: F401
+from const import *  # noqa: F401,F403
+
+# Race maps, where no enemy can reach us (uncrossable pit, race()): the score is titanium collected (R-TIE-01) and
+# every pulse costs the harvester price at our scale, so builders (+20% each) leave as soon as the build-out is done,
+# builders that left are not replaced, and Voltium ore (ammo only, no siege across a pit) is not taken (E1).
+RACE_IDLE = 6        # idle rounds before a builder leaves on a race map (30 elsewhere)
+RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
+# A rebuilt harvester gives its stack at once but starts its 4-round clock again (R-HAR-02), so a pulse every round
+# nets +7.5 per pulse while scattered pulses mostly shift the clock (b48 A: 465 pulses, 700 Ti less than v75's 489 in
+# one burst at the same scale). Race maps start a burst only when the stock lasts to r1000 (burst_start), then pulse
+# every round until the stock is gone; from r900 any stock starts one.
+# No harvester beside the core or alone on its line: pulse one on a line shared with at most PULSE_SHARED - 1 others.
+# Its stacks queue behind the others (a conveyor moves one a round), so a pulse there gains about 5 instead of 7.5,
+# but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
+# 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
+PULSE_SHARED = 3
+PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
+
+
+def spawn_want(core, r, ti, threat, cost, alive):
+    """The builder budget (called by core.Core.spawn): opening builders first (user F1 #2), killed ones replaced, more
+    hands only with unspent titanium and no idle builder.
+
+    No extra builders while a threat is at home (E4, once up to b0 + 2): each costs the builder price and +20% on every
+    later build while it lives, and the titanium is what the counter-sentinel / spikes / harvesters need then (dev set
+    46-50 -> 54-42; b072 A CUTT: two defenders r60/r67 left Ti 40 and 9 harvesters at r100, without them 158 and 11).
+    Killed builders are still replaced (alive < b0)."""
+    b0 = core.b0()
+    if core.island:
+        return alive < b0 and core.spawned < b0       # opening only: a builder that left on purpose is not replaced
+    if alive < b0:
+        return True                                   # opening / replacement
+    if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
+            and not core.island:
+        return True                                   # unspent titanium: more hands
+    return False
+
+
+class EconMixin:
+    def race(self):
+        """No enemy can reach us: a pit no launcher can throw over (get_pit / pit_crossable)."""
+        return self.mem.pit is not None and not getattr(self, "_crossable", True)
+
+    def burst_start(self, ct, r):
+        """Stock that lasts one pulse every round from now to r1000: per round the pulse costs the harvester price,
+        gives a stack (10) and takes that harvester's own 2.5 / round, while the passive 2.5 and the other Ti
+        harvesters (2.5 each) come in. One burst to the end has one clock shift instead of many (PULSE_BURST)."""
+        hc = ct.get_harvester_cost()
+        m = self.mem
+        nh = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
+        d = hc - 10 + 2.5 - 2.5 * nh - 2.5
+        # x0.85: an early start only splits the burst once more; a late one leaves stock at r1000 (b48 A: 522 left)
+        return max(hc, min(PULSE_BURST * hc, 0.85 * (1000 - r) * d)) if d > 0 else hc
+
+    def lower_alive(self, r):
+        """Another builder with a fresh claim in a lower slot than ours."""
+        w = self.board.words
+        for k in range(self.slot):
+            v = w[S_CLAIM0 + k]
+            if (v & 1) and ((r - ((v >> 13) & 1023)) & 1023) <= 2:
+                return True
+        return False
+
+    def busy_chain(self):
+        j = self.job
+        return j is not None and j["k"] == "ore" and j.get("h")
+
+    # ================================================================ 5 repair
+    def s_repair(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        cands = {}
+        for i, (kind, d, rr) in m.broken.items():
+            cands[i] = (kind, d)
+        for kind, t, d in self.threats(r):
+            if kind == TH_LINE and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("c", d)
+            elif kind == TH_HARV and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
+                cands[t] = ("h", 0)
+        if not cands:
+            return False
+        best, bd = None, 99
+        for i, (kind, d) in cands.items():
+            if m.spike_danger(i):
+                continue                      # kill the enemy spike first, then rebuild (user F1 #3)
+            if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] == K_MINE and m.bt[i] == T_OWN):
+                if m.bt[i] == T_OWN and ((kind == "c" and m.bk[i] == K_CONV) or (kind == "h" and m.bk[i] == K_HARV)):
+                    m.broken.pop(i, None)
+                continue
+            if self.ban.get(("fix", i), -1) > r:
+                continue
+            dd = m.man(here, i)
+            if dd < bd:
+                best, bd = i, dd
+        if best is None or bd > 16:
+            return False
+        if self.busy_chain() and bd > 6:
+            return False
+        i = best
+        kind, d = cands[i]
+        p = m.pos(i)
+        if self.adjacent(here, i):
+            if m.bk[i] == K_MINE and m.bt[i] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            ok = False
+            if kind == "c":
+                if ct.can_build_conveyor(p, CARD[d]):
+                    ct.build_conveyor(p, CARD[d])
+                    ok = True
+            else:
+                if ct.can_build_harvester(p):
+                    ct.build_harvester(p)
+                    ok = True
+            if ok:
+                m.broken.pop(i, None)
+                self.fixed += 1
+                self.board.clear_threat(ct, p.x, p.y)
+                self.mark(ct, "FIX", kind, m.xy(i))
+                return (i, J_FIX)
+            if ct.get_global_resources() < 40:
+                return (i, J_FIX)
+            self.ban[("fix", i)] = r + 15
+            return False
+        stands = self.stand_tiles(i)
+        if here == i:
+            stands = self.stand_tiles(i)
+        if self.go(ct, stands):
+            return (i, J_FIX)
+        self.ban[("fix", i)] = r + 10
+        return False
+
+    def s_pulse(self, ct, r):
+        """No ore left to take and titanium in stock: destroy and build again a Ti harvester beside a receiver, one
+        stack collected per build (docs/build-own-econ-plan-2026-12-02.md 1: how the copied orders end with ~0 stock;
+        v15 ends b160 with 186 in stock and 36,490 collected, v16 with 21,977 and 21,880)."""
+        n = self.pulse_need
+        job = self.djob if (self.djob is not None and self.djob.get("k") == "pulse") else None
+        burst = self.race()
+        if not n:
+            if not (burst and job is not None and ct.get_global_resources() >= ct.get_harvester_cost()):
+                if job is not None:
+                    self.djob = None
+                return False
+        m = self.mem
+        here = self.me(ct)
+        if job is None and burst and r < 900 and ct.get_global_resources() < self.burst_start(ct, r):
+            # race map: pulse in long bursts only (see PULSE_BURST). The keeper (lowest live slot) waits here, after
+            # exploring, so the stock is not spent on mines (+1% scale each, b48 A: pulse 29 -> 32) meanwhile. The
+            # others leave after RACE_IDLE such rounds (b160 A: 3 extra builders laid 9 mines and stayed to r600).
+            res = self.s_explore(ct, r)
+            if res:
+                return res
+            if self.lower_alive(r):
+                self.rwait = getattr(self, "rwait", 0) + 1
+                if self.rwait >= RACE_IDLE and self.board.alive_claims(r) > RACE_KEEP and not self.home \
+                        and not self.heal_need:
+                    self.mark(ct, "RETIRE", "race-wait=%d" % self.rwait)
+                    ct.self_destruct()
+                    return True
+            return res if res else (here, 0)
+        if job is None:
+            taken = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_PULSE and m.inb(x, y)]
+            if len(taken) >= n:
+                return False
+            foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+            conn = m.connected()
+            load, inlet = m.loads()
+            best, bd = None, None
+            alt, ad = None, None
+            for h in m.harv:
+                if h in taken or h in m.broken or m.env[h] != E_TI:
+                    continue
+                if not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
+                    continue
+                rec = 0
+                bad = False
+                shared = 0
+                for v, d in m.nb4(h):
+                    if v in foot:
+                        rec = 2
+                    elif v in conn:
+                        ld = load.get(inlet.get(v), 9)
+                        if ld <= 1:
+                            rec = max(rec, 1)
+                        else:
+                            bad = True        # a shared line is full of other stacks: the first stack would wait
+                            shared = max(shared, ld)
+                st = self.stand_tiles(h)
+                if not st:
+                    continue
+                dd = min(m.man(here, v) for v in st) - 6 * rec
+                if not rec or bad:
+                    if rec != 2 and 0 < shared <= PULSE_SHARED and (ad is None or dd < ad):
+                        alt, ad = h, dd
+                    continue
+                if bd is None or dd < bd:
+                    best, bd = h, dd
+            if best is None:
+                best = alt
+            if best is None:
+                return False
+            job = {"k": "pulse", "h": best, "t0": r}
+            self.djob = job
+            self.mark(ct, "PULSE.take", m.xy(best))
+        h = job["h"]
+        if m.env[h] != E_TI or (h in m.vis and m.bk[h] not in (K_HARV, K_NONE)):
+            self.djob = None
+            return False
+        p = m.pos(h)
+        if self.adjacent(here, h):
+            cost = ct.get_harvester_cost()
+            if ct.get_global_resources() < cost:
+                if burst and r < 900:
+                    self.djob = None          # burst over: wait for the next one off the job
+                    return False
+                return (h, J_PULSE)
+            if m.bk[h] == K_HARV and m.bt[h] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            if ct.can_build_harvester(p):
+                ct.build_harvester(p)
+                self.stats["pulse"] = self.stats.get("pulse", 0) + 1
+                if self.stats["pulse"] % 50 == 1:
+                    self.mark(ct, "PULSE.n", self.stats["pulse"], m.xy(h))
+            return (h, J_PULSE)
+        if self.go(ct, self.stand_tiles(h)):
+            return (h, J_PULSE)
+        self.djob = None
+        return False
+
+    # ================================================================ 7 economy
+    def s_econ(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        job = self.job
+        if job is not None and job["k"] != "ore":
+            self.job = job = None
+        if job is None:
+            job = self.pick_ore(ct, r)
+            if job is None:
+                return False
+            self.job = job
+        o = job["o"]
+        p = m.pos(o)
+        # ---- harvester
+        if not job["h"]:
+            if m.bk[o] == K_HARV and m.bt[o] == T_OWN:
+                job["h"] = True
+            elif m.bk[o] != K_NONE or m.spike_danger(o) or (o in m.ebot):
+                self.drop(ct, r, "taken")
+                return False
+            elif r - job["t0"] > 60:
+                self.drop(ct, r, "slow")
+                return False
+            else:
+                if self.adjacent(here, o):
+                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r):
+                        return (o, J_ORE)        # titanium kept for the answer to a turret on our core
+                    if ct.can_build_harvester(p):
+                        ct.build_harvester(p)
+                        m.harv.add(o)
+                        job["h"] = True
+                        self.mark(ct, "ECON.harv", m.xy(o), "L=%d" % job["L"])
+                        return (o, J_ORE)
+                    return (o, J_ORE)            # wait for titanium beside the ore
+                stands = self.stand_tiles(o)
+                if self.go(ct, stands):
+                    return (o, J_ORE)
+                job["fail"] = job.get("fail", 0) + 1
+                if job["fail"] > 4:
+                    self.drop(ct, r, "unreachable")
+                return (o, J_ORE)
+        # ---- chain
+        if job.get("path") is None:
+            self.plan_chain(job)
+        path = job["path"]
+        while path:
+            t, d = path[0]
+            if m.bk[t] == K_CONV and m.bt[t] == T_OWN and m.bdir[t] == d + 1:
+                path.pop(0)
+                continue
+            break
+        if not path:
+            if not self.linked(o) and job.get("verify", 0) < 3:
+                job["verify"] = job.get("verify", 0) + 1
+                job["path"] = None
+                self.mark(ct, "ECON.relink", m.xy(o))
+                return (o, J_ORE)
+            self.mark(ct, "ECON.linked", m.xy(o))
+            self.job = None
+            return (o, J_ORE)
+        t, d = path[0]
+        if m.bk[t] != K_NONE and not (m.bk[t] == K_MINE and m.bt[t] == T_OWN) and \
+                not (m.bk[t] == K_CONV and m.bt[t] == T_OWN):
+            job["path"] = None
+            job["replan"] = job.get("replan", 0) + 1
+            if job["replan"] > 5:
+                self.drop(ct, r, "blocked")
+            return (o, J_ORE)
+        if m.spike_danger(t):
+            job["path"] = None
+            return (o, J_ORE)
+        q = m.pos(t)
+        if self.adjacent(here, t):
+            if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
+                ct.destroy(q)
+            if ct.get_global_resources() >= ct.get_conveyor_cost() + self.reserve(ct, r) and \
+                    ct.can_build_conveyor(q, CARD[d]):
+                ct.build_conveyor(q, CARD[d])
+                m.net[t] = d
+                path.pop(0)
+                return (o, J_ORE)
+            return (o, J_ORE)
+        # stand on the next tile of the chain when we can (we walk home while building)
+        dx, dy = CD[d]
+        nxt = t + dy * m.W + dx
+        stands = self.stand_tiles(t)
+        if nxt in stands:
+            pref = {nxt}
+            if self.go(ct, pref):
+                return (o, J_ORE)
+        if self.go(ct, stands):
+            return (o, J_ORE)
+        job["fail"] = job.get("fail", 0) + 1
+        if job["fail"] > 8:
+            job["path"] = None
+            job["fail"] = 0
+        return (o, J_ORE)
+
+    def linked(self, o):
+        """Harvester tile o touches the core or a conveyor whose arrows reach the core (as remembered)."""
+        m = self.mem
+        conn = m.connected()
+        foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+        for v, d in m.nb4(o):
+            if v in foot or v in conn:
+                return True
+        return False
+
+    def drop(self, ct, r, why):
+        j = self.job
+        if j is not None and j["k"] == "ore":
+            self.ban[("ore", j["o"])] = r + 80
+            self.mark(ct, "ECON.drop", self.mem.xy(j["o"]), why)
+        self.job = None
+
+    def plan_chain(self, job):
+        m = self.mem
+        field = nav.chain_field(m, 40, self.danger)
+        L, start = nav.ore_cost(m, field, job["o"])
+        if start is None or L >= nav.INF:
+            job["path"] = []
+            return
+        job["path"] = nav.chain_path(m, field, start)
+
+    def pick_ore(self, ct, r):
+        m = self.mem
+        if m.core is None:
+            return None
+        here = self.me(ct)
+        claimed = set()
+        for (x, y, j) in self.board.claims(r, 3, self.slot):
+            if j == J_ORE and m.inb(x, y):
+                claimed.add(m.idx(x, y))
+        cands = []
+        ec = m.enemy_core_guess()
+        for o in m.ore:
+            if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
+                continue
+            if m.spike_danger(o):
+                continue
+            if m.env[o] == E_VOLT and self.race():
+                continue                      # race map: Voltium only buys ammo, the harvester only raises the scale
+            if ec is not None and m.ecore is not None:
+                if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
+                    continue
+            cands.append(o)
+        if not cands:
+            return None
+        field = nav.chain_field(m, 40, self.danger)
+        nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
+        ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+        best, bsc, bL = None, None, 0
+        for o in cands:
+            L, start = nav.ore_cost(m, field, o)
+            if L >= nav.INF:
+                continue
+            vpen = -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
+            sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
+            if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
+                sc += 8
+            if bsc is None or sc < bsc:
+                best, bsc, bL = o, sc, L
+        if best is None:
+            return None
+        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
+        return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def s_retire(self, ct, r):
+        """Nothing to do for 30 rounds where no enemy can reach us (an uncrossable pit) or late in the game: the builder
+        leaves (self_destruct takes its +20% off the cost scale at once, R-SCALE-06), so pulses and repairs cost less.
+        Two builders always stay."""
+        island = self.race()
+        if self.idle_n < (RACE_IDLE if island else 30):
+            return False
+        if not (island or r >= 800):
+            return False
+        keep = RACE_KEEP if island else 2
+        if self.board.alive_claims(r) <= keep or self.home or self.heal_need:
+            return False
+        if island and not self.lower_alive(r):
+            return False                      # the lowest live slot always stays (two may leave in the same round)
+        self.mark(ct, "RETIRE", "idle=%d" % self.idle_n)
+        ct.self_destruct()
+        return True

@@ -1,0 +1,315 @@
+"""Builder turn: one fixed-order priority chain (alex form, docs/reference-alex-structure.md 1.1); the team stance changes
+values inside the links, never their order (docs/build-v16-2026-12-02.md 4.2).
+
+  1 safety       step out of a known enemy spike's reach when no fight needs us there
+  2 spike fight  enemy spike by our pieces: our spike on the side tile that hits it (and its healer), we stand outside
+                 its reach and heal ours until it is gone (user rulings 2026-12-02 00:2x #2, 02:4x #5)
+  3 building fight  enemy sentinel / gunner / launcher by our pieces, enemy wall on our line / ore / core ring: hit it
+  4 intercept    enemy builder by our pieces: spike next to it, between it and what it attacks (user: stop the first rusher)
+  5 repair       a cut conveyor or lost harvester of ours: build it again (user 02:4x #3: always reconnect)
+  6 siege        SIEGE stance, siege builders: spike enemy lines and harvesters, hit the enemy core
+  7 economy      harvester on the best ore and its conveyor chain home
+  8 holes        mine the empty tiles around our harvesters and core ring (user F1 #1: empty tiles there are bad)
+  9 explore / idle
+Commitments (self.job) carry over turns with stickiness: a job is kept until done, broken or banned."""
+from fcode import EntityType
+
+import hop
+import log
+import nav
+from comms import Board
+from const import (CARD, CD, D8, DEFEND, E_EMPTY, E_TI, E_UNK, E_VOLT, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
+                   K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, OPEN, RACE, SIEGE,
+                   T_ENEMY, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
+from mem import Mem
+from defense import DefenseMixin
+from econ import EconMixin
+from raid import RaidMixin
+from fcode import Direction
+
+DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
+        Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
+
+GOLDEN = 2.399963
+
+
+class Builder(DefenseMixin, EconMixin, RaidMixin):
+    def __init__(self, ct):
+        self.mem = Mem(ct)
+        self.board = Board()
+        try:
+            self._crossable = ct.pit_crossable()
+        except Exception:
+            self._crossable = True
+        self.idx = None
+        self.slot = 0
+        self.job = None
+        self.djob = None
+        self.ban = {}
+        self.born = ct.get_current_round()
+        self.expl = None
+        self.stats = {}
+        self.fixed = 0
+        self.last_pos = None
+        self.idle_n = 0
+        self.stuck = 0
+
+    # ================================================================ helpers
+    def me(self, ct):
+        p = ct.get_position()
+        return p.y * self.mem.W + p.x
+
+    def mark(self, ct, tag, *a):
+        self.stats[tag] = self.stats.get(tag, 0) + 1
+        log.dl(ct, tag, *a)
+
+    def go(self, ct, goals, avoid_danger=True, hop_ti=0, hop_lam=None):
+        """One step toward the nearest goal. True when a move was made. hop_ti > 0: launcher hops may spend up to that
+        much Ti when they reach the goal sooner (hop.route, hop_lam its round price); a hop in progress (mem._hop) is
+        carried on first."""
+        if not goals:
+            return False
+        m = self.mem
+        here = self.me(ct)
+        if hop_ti > 0 or getattr(m, "_hop", None) is not None:
+            if hop.step(ct, m, self.board, here, goals, hop_ti, self.danger if avoid_danger else None, self.mark,
+                        hop_lam):
+                return True
+        res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None)
+        if res is None or res[0] < 0:
+            return False
+        d = CARD[res[0]]
+        if ct.can_move(d):
+            ct.move(d)
+            return True
+        # blocked by a unit: try the other cardinal steps that do not increase the distance much
+        for k in range(4):
+            if k != res[0] and ct.can_move(CARD[k]):
+                dx, dy = CD[k]
+                v = here + dy * m.W + dx
+                if v not in self.danger:
+                    if self.stuck >= 2:
+                        ct.move(CARD[k])
+                        return True
+        return False
+
+    def cuts(self, s, limit=80):
+        """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
+        base in: game b226 r100, docs/build-v16-2026-12-02.md 5)."""
+        m = self.mem
+        nbs = [v for v, d in m.nb4(s) if m.walkable(v)]
+        if len(nbs) <= 1:
+            return False
+        from collections import deque
+        seen = {nbs[0]}
+        dq = deque([nbs[0]])
+        want = set(nbs[1:])
+        n = 0
+        while dq and want and n < limit:
+            u = dq.popleft()
+            n += 1
+            for v, d in m.nb4(u):
+                if v == s or v in seen or not m.walkable(v):
+                    continue
+                seen.add(v)
+                want.discard(v)
+                dq.append(v)
+        return bool(want)
+
+    def stand_tiles(self, t, danger_ok=False, away_from=None):
+        """Tiles orthogonally next to t a builder can stand on."""
+        m = self.mem
+        out = set()
+        for v, d in m.nb4(t):
+            if not m.walkable(v):
+                continue
+            if not danger_ok and v in self.danger:
+                continue
+            if away_from is not None and m.cheb(v, away_from) <= 1:
+                continue
+            out.add(v)
+        return out
+
+    def adjacent(self, here, t):
+        return self.mem.man(here, t) == 1
+
+    def can_spend(self, ct, cost, keep=0):
+        return ct.get_global_resources() >= cost + keep
+
+    # ================================================================ turn
+    def turn(self, ct):
+        r = ct.get_current_round()
+        m = self.mem
+        b = self.board
+        b.read(ct)
+        if self.idx is None:
+            n, rr = b.spawn()
+            self.idx = n if ((r - 1 - rr) & 1023) <= 1 and n > 0 else (ct.get_id() % 8) + 1
+            self.slot = (self.idx - 1) % 8
+        m.sense(ct, r)
+        self._ct = ct
+        self.alarm = 0
+        here = self.me(ct)
+        self.stuck = self.stuck + 1 if here == self.last_pos else 0
+        self.last_pos = here
+        self.phase, self.since, self.home, self.heal_need, self.pulse_need, self.contact = b.stance()
+        ec = b.ecore()
+        if m.ecore is None and ec is not None:
+            m.ecore = ec
+        if m.ecore is not None and ec is None:
+            b.put_ecore(ct, m.ecore)
+        # danger: the reach of known enemy spikes
+        dz = set()
+        for i, (k, rr) in m.eturret.items():
+            if k == K_SPIKE:
+                dz.add(i)
+                dz.update(m.nb8(i))
+        self.danger = dz
+        self.report(ct, r)
+        claim = (here, 0)
+        done = False
+        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_repair, self.s_siege, self.s_raid,
+                     self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
+            res = step(ct, r)
+            if res:
+                if isinstance(res, tuple):
+                    claim = res
+                done = True
+                break
+        if not done or claim[1] == 0:
+            self.idle_n += 1
+        else:
+            self.idle_n = 0
+        if not done:
+            if self.s_retire(ct, r):
+                return
+            self.s_idle(ct, r)
+        x, y = m.xy(claim[0])
+        b.put_claim(ct, self.slot, r, x, y, claim[1])
+
+    # ================================================================ reports
+    def report(self, ct, r):
+        """Enemy units by our pieces and our missing pieces go to the store for the team."""
+        m = self.mem
+        b = self.board
+        assets = None
+        n = 0
+        for i in m.ebot:
+            if assets is None:
+                assets = self.asset_set()
+            if self.near_assets(i, assets, 2):
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_BOT, x, y)
+                n += 1
+                if n >= 2:
+                    break
+        for i, (k, rr) in m.eturret.items():
+            if rr != r:
+                continue
+            if assets is None:
+                assets = self.asset_set()
+            if self.near_assets(i, assets, 2):
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_SPIKE if k == K_SPIKE else TH_TURRET, x, y)
+        for i, (kind, d, rr) in list(m.broken.items())[:2]:
+            if rr == r:
+                x, y = m.xy(i)
+                b.put_threat(ct, r, TH_LINE if kind == "c" else TH_HARV, x, y, d)
+
+    def asset_set(self):
+        m = self.mem
+        s = set(m.own_assets())
+        if m.core is not None:
+            s.update(m.core_tiles(m.core))
+        return s
+
+    def near_assets(self, i, assets, rad):
+        m = self.mem
+        if m.core is not None and m.core_cheb(i, m.core) <= rad + 2:
+            return True
+        for a in assets:
+            if m.cheb(i, a) <= rad:
+                return True
+        return False
+
+    def threats(self, r):
+        """Known threats: own sight this turn plus fresh store reports. [(kind, tile)]"""
+        m = self.mem
+        out = []
+        for (kind, x, y, a, d) in self.board.threats(r, 4):
+            if not m.inb(x, y):
+                continue
+            t = m.idx(x, y)
+            if t in m.vis:
+                # a report our own eyes contradict: drop it for the team (stale reports pulled 5 builders onto a gone
+                # spike in game b088, docs/build-v16-2026-12-02.md 5)
+                if kind in (TH_SPIKE, TH_TURRET, TH_WALL) and m.bt[t] != T_ENEMY:
+                    self.board.clear_threat(self._ct, x, y)
+                    continue
+                if kind == TH_BOT and t not in m.ebot:
+                    continue
+                if kind in (TH_LINE, TH_HARV) and m.bt[t] == T_OWN:
+                    continue
+            out.append((kind, t, d))
+        return out
+
+    # ================================================================ 9 explore / idle
+    def s_explore(self, ct, r):
+        m = self.mem
+        here = self.me(ct)
+        tgt = self.expl
+        if tgt is not None and (m.env[tgt[0]] != E_UNK or r - tgt[1] > 25):
+            tgt = None
+        if tgt is None:
+            dist = nav.walk_dist_field(m, here, 2500, self.danger)
+            ang = (self.idx or 1) * GOLDEN
+            import math
+            ux, uy = math.cos(ang), math.sin(ang)
+            cx, cy = m.core if m.core is not None else m.xy(here)
+            best, bsc = None, None
+            W = m.W
+            for v, dv in dist.items():
+                if dv == 0:
+                    continue
+                vx, vy = v % W, v // W
+                unk = 0
+                for dx, dy in CD:
+                    nx, ny = vx + dx * 2, vy + dy * 2
+                    if 0 <= nx < W and 0 <= ny < m.H and m.env[ny * W + nx] == E_UNK:
+                        unk += 1
+                if not unk:
+                    continue
+                rx, ry = vx - cx, vy - cy
+                n = (rx * rx + ry * ry) ** 0.5 or 1.0
+                sc = dv - 4.0 * (rx * ux + ry * uy) / n - unk
+                if bsc is None or sc < bsc:
+                    best, bsc = v, sc
+            if best is None:
+                return False
+            tgt = (best, r)
+            self.expl = tgt
+        if self.go(ct, {tgt[0]}):
+            return (tgt[0], 0)
+        self.expl = None
+        return False
+
+    def s_idle(self, ct, r):
+        """Nothing to do: wait near the core on a conveyor-free spot (a body there protects nothing; keep moving out of
+        the spawn ring so spawns are not blocked)."""
+        m = self.mem
+        here = self.me(ct)
+        if m.core is None:
+            return
+        if self.home:
+            goals = set()
+            for kind, t, d in self.threats(r):
+                if kind in (TH_BOT, TH_TURRET, TH_SPIKE, TH_WALL) and m.core_cheb(t, m.core) <= 8:
+                    goals.update(self.stand_tiles(t))
+            if goals and self.go(ct, goals):
+                return
+        if m.core_cheb(here, m.core) <= 1:
+            goals = set()
+            for i in m.vis:
+                if m.walkable(i) and 2 <= m.core_cheb(i, m.core) <= 3 and i not in self.danger:
+                    goals.add(i)
+            self.go(ct, goals)
