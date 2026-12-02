@@ -365,6 +365,7 @@ def assign(c, r, ct=None):
                   and c.penalty.get(w, -1) <= r
                   and not (c.raid_off and w == c.raid_num))     # raid.off (C1-2): the raider gets no ore
     if not free:
+        rc_preempt(c, r, busy, ct)
         return
     opens = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN]
     if any(e["kind"] == 1 for e in opens):
@@ -377,6 +378,67 @@ def assign(c, r, ct=None):
     opens.sort(key=lambda e: key(c, e))
     claimed = [(e["x"], e["y"]) for e in c.ores.values() if e["state"] == comms.ST_CLAIMED]
     c.cp.assign(c, ct, r, free, opens, claimed)
+    rc_preempt(c, r, busy, ct)
+
+
+RC_PRE_AGE = 10     # reconnect.on: a claim younger than this is not taken back
+RC_PRE_GAP = 30     # reconnect.on: a worker is preempted at most once in this many rounds
+RC_PRE_FRESH = 40   # reconnect.on: only a cut at most this old (half of the cut harvesters die within 17 rounds, a
+                    # quarter after 74: experiments/2026-12-02-v135-relink, server losses) and once per cut
+
+
+def rc_preempt(c, r, busy, ct=None):
+    """reconnect.on (v135), core side: a cut titanium line (an ore lam.on_cut marked: rewatch or a builder's R_REOPEN)
+    still open after the assignment takes the claim of a working builder whose own claim is no cut line, held at least
+    RC_PRE_AGE rounds (the nearest by its last ore); that claim reopens. Only a cut at most RC_PRE_FRESH rounds old, once
+    per cut (a dead harvester's ore preempted again and again took a builder off its expansion every 150 rounds:
+    clm70b sognefjord B local). Not on a scripted economy map, not the raider,
+    the squad, pulsers or culled builders; one preemption per worker per RC_PRE_GAP rounds. Mark: V3CLOG / DL
+    line.reconnect preempt (debug)."""
+    if not c.cfg["reconnect"]["preempt"] or c.eco or (c.script is not None and c.script.get("owners")):
+        return
+    cuts = [e for e in c.ores.values() if e["state"] == comms.ST_OPEN and e["kind"] == 0 and e.get("cut") is not None]
+    if not cuts:
+        return
+    cuts.sort(key=lambda e: key(c, e))
+    pre = getattr(c, "rc_pre", None)
+    if pre is None:
+        pre = c.rc_pre = {}
+    done = getattr(c, "rc_pre_ore", None)
+    if done is None:
+        done = c.rc_pre_ore = {}
+    for e in cuts:
+        if r - e["cut"] > RC_PRE_FRESH or done.get((e["x"], e["y"])) == e["cut"]:
+            continue            # only a fresh cut (its harvester is likely alive), and once per cut
+        claimed = [(o["x"], o["y"]) for o in c.ores.values() if o["state"] == comms.ST_CLAIMED]
+        if any(abs(e["x"] - cx) + abs(e["y"] - cy) <= 2 for cx, cy in claimed):
+            continue            # the worker on the ore beside it chains both (assign_greedy's rule)
+        best = None
+        for o in c.ores.values():
+            w = o["asg"]
+            if o["state"] != comms.ST_CLAIMED or o.get("cut") is not None or w not in c.workers or \
+                    r - o["since"] < RC_PRE_AGE or r - pre.get(w, -10 ** 6) < RC_PRE_GAP or \
+                    w in c.pulsers or w in c.cull or w in c.strike.squad or (c.raid_off and w == c.raid_num):
+                continue
+            lo = c.last_ore.get(w) or (o["x"], o["y"])
+            d = abs(lo[0] - e["x"]) + abs(lo[1] - e["y"])
+            if best is None or d < best[0]:
+                best = (d, w, o)
+        if best is None:
+            return
+        d, w, o = best
+        ring_claim_left(c, o)
+        o["state"] = comms.ST_OPEN
+        o["asg"] = comms.ASG_NONE
+        pre[w] = r
+        c.stats["rc_preempt"] = c.stats.get("rc_preempt", 0) + 1
+        if c.cfg["debug"]["log"]:
+            print("V3CLOG r=%d rc preempt ore=(%d,%d) w=%d from=(%d,%d)" % (r, e["x"], e["y"], w, o["x"], o["y"]),
+                  file=sys.stderr)
+        done[(e["x"], e["y"])] = e["cut"]
+        if ct is not None:
+            dl(c.cfg, ct, "line.reconnect", "preempt", "w%d from=%d,%d" % (w, o["x"], o["y"]), (e["x"], e["y"]))
+        give(c, e, w, r, [])
 
 
 def give(c, e, w, r, claimed):
@@ -1173,7 +1235,16 @@ def pick_task(b):
                                                                and it["y"] == y)]
                 b.stats["contest_rechain"] = b.stats.get("contest_rechain", 0) + 1
             if i in b.finished:
-                continue
+                rt = b.cfg["reconnect"]["retake"]
+                fr = b.fin_done.get(i) if rt else None
+                if fr is None or b.ct.get_current_round() - fr <= rt:
+                    continue
+                # reconnect.retake (v135): the core gave me again an ore I ended with R_DONE (a cut line it reopened):
+                # take it (without this the claim is a ghost until econ.assign_timeout, then a 100-round penalty)
+                b.finished.discard(i)
+                del b.fin_done[i]
+                b.stats["rc_retake"] = b.stats.get("rc_retake", 0) + 1
+                dl(b.cfg, b.ct, "line.reconnect", "retake", "fin=%d" % fr, (x, y), b)
             t = b.task
             if t is not None and t["O"] == i:
                 return t
