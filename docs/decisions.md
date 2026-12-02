@@ -2308,3 +2308,9 @@
 - 공통: 목록 지뢰를 적 포탑 바로 곁 칸에는 다시 깔지 않음(감사: 2,221번 다시 깔기, Ti 약 13,300, 0킬).
 - 되살림(짝 점검 v144 대 v108, 같은 씨앗): aland B 길목 지뢰(RUSHT s1 W→L), fano B 지뢰·발사대 문(CUTT s2 W→L), lofoten B 지뢰(CUTT s2 W→L) — 공통 규칙만 넣은 판은 셋 다 이김.
 - 점검: 바뀐 18칸 RUSHT·CUTT 짝 W→L 0(되살린 뒤), 예외 0, 시간 초과 0(최대 3.4 ms), lint 0.
+
+## 2026-12-02T14:50:36Z — 서버 v110 올림(v145 중 통과한 둘)
+- 켬: `reconnect.on` "dead"(죽은 코어 곁 하베스터를 적 가시가 닿지 않으면 다시 지음; dovre B·samso B — 서버 dovre B v107 (25,29) r90→r712), `race.detach (2,1)`(각본 일꾼이 적과 닿으면 각본을 떠남; lofoten A·hallands B).
+- 끔(지었지만 새 패): front.auto+fill(각본 자리 W→L 9/89), pocket "pre"(W→L 4/17), race.detach tjorn·gotland·sognefjord A.
+- tjorn B 주머니(사용자 리뷰): 걸어서는 길이 없음(시야 43칸 BFS 0), 걷는 가시 둘·발사대 꼴 모두 RUSHT/CUTT 새 패(발사대 꼴 Ti 200–230) → 끔. 원인 추정: v123 각본 자리에 이른 일꾼 하나가 경제를 깸(확인 필요).
+- 점검: 켠 칸·tjorn B RUSHT/CUTT 6승, 예외 0, 시간 초과 0(hallands B 한 번 10.7 ms는 부하 — 혼자 다시 0, 최대 4.5 ms), lint 0.

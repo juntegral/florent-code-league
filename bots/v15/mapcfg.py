@@ -858,3 +858,16 @@ for _k in ("dovre@27,27", "samso@21,19"):
 #     landing puppet seed 2; L->W mirror seeds 1-2); hallands A never fired. Mark: DL race.detach drop.
 for _k in ("lofoten@1,1", "hallands@28,28"):
     MAPCFG[_k] = dict(MAPCFG.get(_k, {}), **{"race.detach": (2, 1)})
+# (3) main 2026-12-02: pocket.spike launcher form on tjorn seat B only: core spawns on (16,12) r1, launcher (16,11), the
+#     builder is thrown onto the pocket (14,10) and builds my spike on the door (13,10) (user: "길목에 (13,10) 아니면 (14,10)";
+#     walking there is impossible early: the walker's BFS from (16,12) found no path in 43 seen tiles; two walked spikes
+#     lost RUSHT and CUTT locally). (the user's 00:2x review: "스파이크를 먼저 그 길목에 배치",
+#     "이 자리는 선대칭인 영역에도 해당"; seat B mirror x' = 21 - x: pocket (14,10), door (13,10), spikes (15,11)/(15,9)).
+#     Server tjorn B vs TF 0-12 (TF's r9 sentinel on (14,10)); v145 board: tfr puppet never gets its sentinel up. Local
+#     W->L tfr / RUSHT on seat B accepted under the v102 rule (a cell we win <= ~10 % vs the top teams: test-bot losses do
+#     not block). Seat A keeps its reactive v134 walk (TF 4/4 there on the server). Mark: DL pocket.spike spawn "walk pre".
+#     OFF after the main safety check: the launcher form lost RUSHT s1/s2 and CUTT s2 on the core (Ti collected 200-230),
+#     the walked mine never moved, two walked spikes lost RUSHT/CUTT. An extra early builder on this scripted seat breaks
+#     the economy; fix that first (core spawn while the v123 order runs). The line to turn it on:
+# MAPCFG['tjorn@17,13'] = dict(MAPCFG.get('tjorn@17,13', {}), **{'pocket.spike': (1, (16, 12), (16, 11), (14, 10),
+#                                                                                (13, 10), {'by': 8})})

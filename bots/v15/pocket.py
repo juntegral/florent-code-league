@@ -204,7 +204,8 @@ class Hook:
     def spawn_walker(self, ct):
         """v134 "walk": the walker on s, once, when the stock pays a builder and one spike per listed tile (+ keep)."""
         R, s, L, T, S, o = self.st
-        need = ct.get_builder_bot_cost() + len(o["walk"]) * ct.get_spike_cost() + o.get("keep", 20)
+        each = ct.get_mine_cost() if o.get("kind") == "mine" else ct.get_spike_cost()   # v146 "kind": "mine"
+        need = ct.get_builder_bot_cost() + len(o["walk"]) * each + o.get("keep", 20)
         q = _P(s)
         if ct.get_global_resources() < need or not ct.can_spawn(q):
             return              # tried again next round while the window lasts
@@ -225,6 +226,7 @@ class PocketWalker:
         self.inner = None
         self.r0 = ct.get_current_round()
         self.todo = [tuple(g) for g in st[5]["walk"]]
+        self.mine = st[5].get("kind") == "mine"   # v146: the walker lays mines, not spikes (user: one mine on the door)
         self.t0 = None              # round the head of todo became the head
         self.stats = {}
         self.n_mines = 0
@@ -284,9 +286,17 @@ class PocketWalker:
         pos = ct.get_position()
         if abs(pos.x - g[0]) + abs(pos.y - g[1]) == 1:
             P = _P(g)
-            if ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P):
-                ct.build_spike(P)
-                dl(self.cfg, ct, "pocket.spike", "spike", "walk at=%d,%d ti=%d" % (g[0], g[1], ct.get_global_resources()), g)
+            if getattr(self, "mine", False):
+                ok = ct.can_act() and ct.get_global_resources() >= ct.get_mine_cost() and ct.can_build_mine(P)
+                if ok:
+                    ct.build_mine(P)
+            else:
+                ok = ct.can_act() and ct.get_global_resources() >= ct.get_spike_cost() and ct.can_build_spike(P)
+                if ok:
+                    ct.build_spike(P)
+            if ok:
+                dl(self.cfg, ct, "pocket.spike", "spike", "walk%s at=%d,%d ti=%d" % (" mine" if self.mine else "", g[0], g[1],
+                                                                                    ct.get_global_resources()), g)
                 self.todo.pop(0)
                 self.t0 = None
             return None             # built, or wait beside it (a bot on g, the stock, the cooldown)
