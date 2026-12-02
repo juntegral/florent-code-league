@@ -575,3 +575,19 @@ MAPCFG["dovre@2,2"] = dict(MAPCFG.get("dovre@2,2", {}), **{"choke.mines": (52, (
 # and my lau.snatch launcher, now on (8,9) r19 (base: (9,12) r17, out of reach), throws it onto my (8,8) mine at r20.
 # Marks: DL land.intercept arm (r3) / spike / go, DL lau.snatch kill_mine; replay: my spike (10,7) at r4.
 MAPCFG["fano@11,11"] = dict(MAPCFG.get("fano@11,11", {}), **{"land.intercept": (36, 150, 3, 6, (11, 11), None, 0, 3)})
+
+# v129 (docs/build-v129-tjorn-choke-2026-12-02.md, experiments/2026-12-02-v129-tjorn-choke/; user review 2026-12-02 00:2x):
+# tjorn seat A only (core (3,13)). (7,10) is a walled dead end (tools/chokes.py: deg8 4, deg4 1, door (8,10)); a sentinel
+# there faces south-west onto my core and only a builder on (8,10) can build, heal or hit it. TF throws its r2 builder
+# from (15,13) r3 onto (10,12) r4, stands on (8,10) r8 and builds that sentinel r9 in 19/19 server tjorn A games since
+# v76 (alive r9-r60, again r62); Fable 2/2 at r152. Walking to (8,10) takes my builders 30 rounds; pocket.spike: the core
+# spawns a builder on (5,14) r4, it builds a launcher on (5,13) r5; at r6 that launcher throws it onto (7,10) when a
+# race builder of mine has met an enemy unit (S_CTRL DROP: TF's thrown builder lands in sight of my builder 1 at r4-5)
+# or the launcher sees an enemy builder, else the launcher goes and the builder plays on as a normal worker. Landed, it
+# builds my spike on the door (8,10) r7 (nobody can build on (7,10) again while it stands; TF steps there at r8), heals
+# it, and self-destructs once no enemy builder was in sight for 5 rounds. Seat B is left off: there my spike (15,9) r16
+# and sentinel (17,10) kill TF's (14,10) sentinel by r25 in 19/19 server games (the B losses come from the north,
+# sentinels (17,8)-(18,9) r105-148), and the mirror arm lost local games the base won. Marks: DL pocket.spike
+# spawn / launcher / throw / land / spike / heal / free / skip; replay: my spike (8,10) from r7, no enemy building on (7,10).
+MAPCFG["tjorn@3,13"] = dict(MAPCFG.get("tjorn@3,13", {}), **{"pocket.spike": (4, (5, 14), (5, 13), (7, 10), (8, 10),
+                                                                             {"gate": "drop", "by": 6, "quiet": 5})})

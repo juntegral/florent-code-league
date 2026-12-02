@@ -8,6 +8,7 @@ import builder
 import core_unit
 import enddump
 import mines
+import pocket
 import race_sched
 import throwraid
 import turret
@@ -107,8 +108,14 @@ def make_player(cfg):
                 # v82 (docs/build-v82-sognefjord-2026-12-01.md): a raider born on a throw.raid round and my launcher on
                 # its L tile go first, so throw.raid also runs beside a race order (sognefjord); off-raid maps: unchanged
                 thr = throwraid.make_unit(ct, cfg) if et != EntityType.CORE else None
-                race = race_sched.make_unit(ct, cfg, _fallback) if thr is None else None
-                if thr is not None:
+                # v129 pocket.spike (pocket.py): the pocket builder and its launcher before any race unit
+                pk = pocket.make_unit(ct, cfg, _fallback) if (thr is None and et != EntityType.CORE
+                                                              and pocket.seat(cfg)) else None
+                race = race_sched.make_unit(ct, cfg, _fallback) if (thr is None and pk is None) else None
+                if pk is not None:
+                    self.unit = pk
+                    self.kind = "throw"   # not a dump unit, not a turret: its own turn only
+                elif thr is not None:
                     self.unit = thr      # throw.raid (v67): a raider born on a scheduled round, or my launcher on L
                     self.kind = "throw"
                 elif race is not None:
@@ -128,6 +135,8 @@ def make_player(cfg):
                 else:
                     self.unit = turret.TurretState()
                     self.kind = "turret"
+                if et == EntityType.CORE and pocket.seat(cfg):
+                    self.unit = pocket.Hook(self.unit, ct, cfg)   # v129: the pocket builder spawns before the core's turn
             if self.kind == "turret":
                 turret.turret_turn(ct, self.unit, cfg)
                 return
