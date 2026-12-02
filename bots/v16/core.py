@@ -14,7 +14,8 @@ from mem import Mem
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
 HEAL_SPAWN = False      # spawn healers when the core is under fire: off (dev e29: 11/96 against 19/96 without)
 B0_BIG4 = False         # 4 opening builders on big maps: rejected (seed-2 pairs vs e33: +4 -6, b161 economy)
-SIEGE_AMMO = 120         # siege at ammo 60: seed-2 pairs vs e33 +5 -4 (19-77), not accepted
+SIEGE_AMMO = 120         # 60 (r40): +5 -4 alone, +8 -8 with LEVER (seed-2 pairs vs e33): not accepted
+SIEGE_R = 50
 
 
 class Core:
@@ -97,7 +98,7 @@ class Core:
         if phase == OPEN and (r >= 30 or threat):
             phase = EXPAND
         ammo = ct.get_global_ammo()
-        if phase == EXPAND and r >= 50 and ammo >= SIEGE_AMMO and not self.island:
+        if phase == EXPAND and r >= SIEGE_R and ammo >= SIEGE_AMMO and not self.island:
             phase = SIEGE        # our own sentinels on the enemy core's lines once ammo is in hand
         if phase == EXPAND and r >= 940:
             phase = RACE
