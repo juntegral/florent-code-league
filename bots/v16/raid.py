@@ -9,8 +9,10 @@ heal 4 HP for 1 Ti (Builder Bot); harvester 30 HP, conveyor 20 HP (unit table); 
 (Resources); a sentinel fires a 1-wide line along its facing, 5 straight / 4 diagonal (Sentinel)."""
 from fcode import EntityType  # noqa: F401
 
+import hop
 import log  # noqa: F401
 import nav  # noqa: F401
+import tmpl
 from const import *  # noqa: F401,F403
 
 # the early raider (raid R1, 2026-12-02): opening builder RAID_IDX walks to the enemy side at once and spikes beside the
@@ -65,14 +67,21 @@ class RaidMixin:
             self.mark(ct, "RAID.end", "round")
             return False
         here = self.me(ct)
+        if hop.settle(ct, m, self.board, here, self.mark):
+            return True                       # waiting beside our launcher for the throw
         ec = m.enemy_core_guess()
         if ec is None:
-            # symmetry not settled (symm.py): look, do not assume - walk to the nearest tile whose sight drops a candidate
-            probe = m.sym_probe()
-            if probe and self.go(ct, probe):
-                self.mark(ct, "RAID.probe", len(m.syms))
-                return True
-            return False
+            return self.raid_probe(ct, r, here)
+        if not getattr(self, "sym_done", False):
+            self.sym_done = True
+            self.mark(ct, "RAID.sym", ",".join(m.syms), "ec=%d,%d" % ec, "hops=%d" % getattr(self, "probe_hops", 0))
+        trail = getattr(self, "etrail", None)
+        if trail is None:
+            trail = self.etrail = set()
+        for i in m.ebot:
+            if 2 <= m.core_cheb(i, ec) <= 3:
+                trail.add(i)                  # R19: tiles enemy builders walked near their core
+        keep = ct.get_spike_cost() + self.reserve(ct, r)
         rj = getattr(self, "rj", None)
         # 1 hold: stand by our spike and heal it while it still has prey
         if rj is not None and rj["s"] == "hold":
@@ -92,8 +101,11 @@ class RaidMixin:
                         if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(p):
                             ct.heal(p)
                             self.stats["raid_heal"] = self.stats.get("raid_heal", 0) + 1
+                            return (t, J_SIEGE)
                     except Exception:
                         pass
+                    if not self.raid_mine(ct, here, keep, {t}):
+                        self.raid_bar(ct, here, ec, keep, {t})
                     return (t, J_SIEGE)
                 st = self.stand_tiles(t)
                 if st and self.go(ct, st):
@@ -102,6 +114,7 @@ class RaidMixin:
         # 2 the best spot by enemy harvesters / lines (my own map)
         cost = ct.get_spike_cost()
         best, bsc, bst = None, None, None
+        second, ssc = None, None
         cands = set()
         for i, (k, rr) in m.ebuild.items():
             if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
@@ -123,7 +136,11 @@ class RaidMixin:
             # spike by their core at r30-37)
             sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if (rj is not None and rj["t"] == t) else 0)
             if bsc is None or sc > bsc:
+                second, ssc = best, bsc
                 best, bsc, bst = t, sc, st
+            elif ssc is None or sc > ssc:
+                second, ssc = t, sc
+        resv = {t for t in (best, second) if t is not None}   # spike tiles kept free of mines / barriers (R11: -9)
         if best is not None:
             if rj is None or rj["t"] != best:
                 rj = self.rj = {"s": "go", "t": best, "t0": r}
@@ -141,12 +158,27 @@ class RaidMixin:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
                 return (best, J_SIEGE)
+            if self.raid_mine(ct, here, keep, resv):
+                return (best, J_SIEGE)
             if self.go(ct, bst):
                 return (best, J_SIEGE)
             ban[best] = r + 10
             self.rj = None
-        # 3 no spot known: walk the ring around the enemy core (their first harvesters sit there)
+        # 3 no spot known. R6 (user 2026-12-02 21:0x): with the symmetry confirmed (one candidate), the images of the ore
+        # by our core are the enemy's first harvester sites - look there first. Else the ring around the enemy core.
+        if self.raid_mine(ct, here, keep, resv):
+            return (here, J_SIEGE)
         goals = set()
+        if len(m.syms) == 1:
+            for o in m.ore:
+                if m.core_cheb(o, m.core) <= 6:
+                    j = m.image(o, m.syms[0])
+                    if m.env[j] == E_UNK:
+                        goals.add(j)
+            if goals and self.go(ct, goals):
+                self.mark(ct, "RAID.r6", len(goals))
+                return (here, J_SIEGE)
+            goals = set()
         for dx in range(-5, 7):
             for dy in range(-5, 7):
                 x, y = ec[0] + dx, ec[1] + dy
@@ -165,6 +197,116 @@ class RaidMixin:
                             goals.add(t)
         if goals and self.go(ct, goals):
             return (here, J_SIEGE)
+        if self.raid_bar(ct, here, ec, keep, resv):
+            return (here, J_SIEGE)
+        return False
+
+    def raid_probe(self, ct, r, here):
+        """Symmetry not settled (symm.py): hop toward tiles whose sight drops a candidate (user 2026-12-02 21:0x: the
+        raider jumps until the symmetry is confirmed; experiments/2026-12-03-v16/symhop.py, official maps: median 5 /
+        max 17 rounds against 11 / 44 walking). Landing: a seen tile within the throw that sees the most probe tiles;
+        with none, the one nearest a probe tile if nearer than here. Without Ti or a launcher spot: walk to a tile that
+        sees one."""
+        m = self.mem
+        probe = m.sym_probe()
+        if not probe:
+            return False
+        nav.prep(m)                          # hop.land_ok reads mem._nf (the pit tiles)
+        W = m.W
+        vis = tmpl.VISION[20]
+        try:
+            price = ct.get_launcher_cost()
+            rich = ct.get_global_resources() >= price + ct.get_spike_cost() + self.reserve(ct, r)
+        except Exception:
+            rich = False
+        if rich:
+            hx, hy = here % W, here // W
+            best = None
+            seen = {}
+            for L, d in m.nb4(here):
+                if not hop.launch_ok(m, L, here):
+                    continue
+                for T in hop.landings(m, L, self.danger):
+                    if T in seen or T == here or m.env[T] == E_UNK or not m.walkable(T) or not hop.pit_ok(m, L, T):
+                        continue
+                    n = 0
+                    for q in tmpl.tiles(W, m.H, T, vis):
+                        if q in probe:
+                            n += 1
+                    seen[T] = L
+                    if best is None or n > best[0]:
+                        best = (n, T, L)
+            if best is not None and best[0] == 0:
+                # no landing sees a probe tile: the landing nearest one, if nearer than here
+                pl = list(probe)
+                cur = min((hx - p % W) ** 2 + (hy - p // W) ** 2 for p in pl)
+                bd = None
+                for T, L in seen.items():
+                    tx, ty = T % W, T // W
+                    dd = min((tx - p % W) ** 2 + (ty - p // W) ** 2 for p in pl)
+                    if bd is None or dd < bd[0]:
+                        bd = (dd, T, L)
+                best = (0, bd[1], bd[2]) if bd is not None and bd[0] < cur else None
+            if best is not None:
+                n, T, L = best
+                p = m.pos(L)
+                if ct.can_build_launcher(p):
+                    ct.build_launcher(p)
+                    hop.put_request(ct, self.board, T, W)
+                    m._hop = (L, T, r)
+                    self.probe_hops = getattr(self, "probe_hops", 0) + 1
+                    self.mark(ct, "RAID.hop", m.xy(L), "land=%d,%d" % m.xy(T), "sees=%d" % n, "cands=%d" % len(m.syms),
+                              "price=%d" % price)
+                    return True
+        sees = set()
+        for p in probe:
+            sees.update(tmpl.tiles(W, m.H, p, vis))
+        if self.go(ct, sees):
+            self.mark(ct, "RAID.probe", len(m.syms))
+            return True
+        return False
+
+    def raid_mine(self, ct, here, keep, resv):
+        """R19 (C order 4th, user 2026-12-02 21:0x): a mine on a tile next to us that enemy builders walked, 2-3 tiles
+        from their core; never on a reserved spike tile; only with the spike price and the reserve left (R3: -5)."""
+        m = self.mem
+        trail = getattr(self, "etrail", None)
+        if not trail:
+            return False
+        try:
+            if ct.get_global_resources() < ct.get_mine_cost() + keep:
+                return False
+        except Exception:
+            return False
+        for v, d in m.nb4(here):
+            if v in trail and v not in resv and m.env[v] == E_EMPTY and m.bk[v] == K_NONE and v not in m.ebot \
+                    and v not in m.obot:
+                p = m.pos(v)
+                if ct.can_build_mine(p):
+                    ct.build_mine(p)
+                    trail.discard(v)
+                    self.mark(ct, "RAID.mine", m.xy(v))
+                    return True
+        return False
+
+    def raid_bar(self, ct, here, ec, keep, resv):
+        """R18 (C order last, user 2026-12-02 21:0x): only beside the enemy core, a barrier on an empty tile touching it."""
+        m = self.mem
+        if m.core_cheb(here, ec) > 2:
+            return False
+        try:
+            if ct.get_global_resources() < ct.get_barrier_cost() + keep:
+                return False
+        except Exception:
+            return False
+        for v, d in m.nb4(here):
+            if m.core_cheb(v, ec) == 1 and v not in resv and m.env[v] == E_EMPTY and m.bk[v] == K_NONE \
+                    and v not in m.ebot and v not in m.obot:
+                p = m.pos(v)
+                if ct.can_build_barrier(p):
+                    ct.build_barrier(p)
+                    self.mark(ct, "RAID.bar", m.xy(v))
+                    return True
         return False
 
     def siege_role(self):

@@ -340,10 +340,9 @@ def _scout_pick(mem, L, T, D, danger):
 
 
 # ---------------------------------------------------------------- builder side: one call per turn
-def step(ct, mem, board, here, goals, budget, danger=None, log=None, lam=None):
-    """Carry out route() for a builder: move, build a launcher and ask for the throw, or wait beside the launcher.
-    True when the turn was used (moved, built, or waiting for a throw). Hop state lives on mem._hop."""
-    from const import CARD
+def settle(ct, mem, board, here, log=None):
+    """A hop in progress (mem._hop = (L, T, round built)): True while the builder still waits beside its launcher (the
+    request is re-sent); on landing, or when the launcher never threw, the hop is closed and False is returned."""
     W = mem.W
     r = mem.round
     hp = getattr(mem, "_hop", None)
@@ -370,6 +369,17 @@ def step(ct, mem, board, here, goals, budget, danger=None, log=None, lam=None):
                 pass
             if log is not None:
                 log(ct, "HOP.giveup", mem.xy(L))
+    return False
+
+
+def step(ct, mem, board, here, goals, budget, danger=None, log=None, lam=None):
+    """Carry out route() for a builder: move, build a launcher and ask for the throw, or wait beside the launcher.
+    True when the turn was used (moved, built, or waiting for a throw). Hop state lives on mem._hop."""
+    from const import CARD
+    W = mem.W
+    r = mem.round
+    if settle(ct, mem, board, here, log):
+        return True
     price = None
     if budget:
         try:
