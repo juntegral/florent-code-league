@@ -33,8 +33,13 @@ class DefenseMixin:
         # (hits 2 a round each, a spike beside it 3) instead of healing (4 a round against its 9). Local 186 games:
         # we killed 33% of enemy sentinels aimed at our core with 67.7 core heals and 0.6 builder hits each, 51 of 83
         # losses by core kill; server Clankers killed 26 of 26 with 8.7 hits each, 92% hit (sentinel_kill_how.py).
+        # Only with the titanium for a spike beside it now (act_turret's first answer): without it the builder stood by
+        # the sentinel doing nothing while the core died, healing none (server v118 Fable fano r275-299: 2 builders 3-7
+        # tiles from the core, Ti 10-50, 0 heals, 0 hits; Cookie aland/fano, Merch tjorn the same, 28 shots = 500 HP).
+        # A heal (4 HP for 1 Ti) holds one sentinel (9 a round) on the passive income alone.
+        hurt_now = ct.get_global_resources() >= ct.get_spike_cost() + 10
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
-        for i, (k, rr) in m.eturret.items():
+        for i, (k, rr) in (m.eturret.items() if hurt_now else ()):
             if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
                     and sum(1 for c in dcl if m.cheb(c, i) <= 1) < 3:
                 if am_healer:
