@@ -29,6 +29,17 @@ class DefenseMixin:
         am_healer = self.djob is not None and self.djob.get("k") == "heal"
         if self.guard():
             return False                      # the guard kills what shoots; healers only buy time
+        # a sentinel or gunner on a line into the core and near this builder: up to three builders go and kill it
+        # (hits 2 a round each, a spike beside it 3) instead of healing (4 a round against its 9). Local 186 games:
+        # we killed 33% of enemy sentinels aimed at our core with 67.7 core heals and 0.6 builder hits each, 51 of 83
+        # losses by core kill; server Clankers killed 26 of 26 with 8.7 hits each, 92% hit (sentinel_kill_how.py).
+        dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
+        for i, (k, rr) in m.eturret.items():
+            if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
+                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < 3:
+                if am_healer:
+                    self.djob = None
+                return False
         need = min(need, max(1, self.board.alive_claims(r) - 1))
         if not am_healer:
             n = sum(1 for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_HEAL)
