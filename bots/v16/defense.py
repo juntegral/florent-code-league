@@ -237,24 +237,41 @@ class DefenseMixin:
         if t in m.vis and m.bt[t] != T_ENEMY:
             m.eturret.pop(t, None)
             return False
+        healed = any(m.man(i, t) == 1 for i in m.ebot)
+        nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
+        # a spike on any tile beside it (Chebyshev 1), built from a safe tile orthogonally next to that tile (builds are
+        # orthogonal only, docs/florent-docs.md 1004); two beside it: 6 a round on it and 12 every 4 on each healer,
+        # where builder hits (2 for 2 Ti) are lost against a healer's 4 a heal (dev b34 A: 46 hits on a healed
+        # sentinel). Top teams' server games: Clankers puts a spike beside 73% of enemy sentinels aimed at its core,
+        # the first within 5 rounds; v16 needed to stand orthogonally next to the sentinel and did 9% locally
+        # (experiments/2026-12-03-v16/sentinel_answer.py).
+        if nspk < 2 and ct.get_global_resources() >= ct.get_spike_cost() + 10:
+            best, bsc, bstand = None, None, None
+            for s in m.nb8(t):
+                if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
+                    continue
+                stands = self.stand_tiles(s)
+                if not stands:
+                    continue
+                dist = min(m.man(here, v) for v in stands)
+                if bsc is None or dist < bsc:
+                    best, bsc, bstand = s, dist, stands
+            if best is not None and bsc <= 12:
+                if here in bstand:
+                    q = m.pos(best)
+                    if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(q):
+                        ct.destroy(q)
+                    if ct.can_build_spike(q):
+                        ct.build_spike(q)
+                        self.mark(ct, "DEF.spike_by_turret", m.xy(best), "vs", m.xy(t))
+                        log.dot(ct, q, (255, 0, 0))
+                        return (t, J_DEF)
+                elif self.go(ct, bstand):
+                    return (t, J_DEF)
         cs = self.counter_sentinel(ct, r, t)
         if cs:
             return cs
-        healed = any(m.man(i, t) == 1 for i in m.ebot)
-        nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
         if self.adjacent(here, t):
-            # two spikes beside it: 6 a round on it and 12 every 4 on each healer next to them; builder hits (2 for
-            # 2 Ti) are lost against a healer's 4 a heal (dev b34 A: 46 hits on a healed sentinel)
-            if nspk < 2 and ct.get_global_resources() >= ct.get_spike_cost() + 10:
-                for v, d in m.nb4(here):
-                    if m.cheb(v, t) == 1 and m.buildable(v) and v not in m.ebot and v not in m.obot \
-                            and m.env[v] not in (E_TI, E_VOLT) and not self.cuts(v):
-                        q = m.pos(v)
-                        if ct.can_build_spike(q):
-                            ct.build_spike(q)
-                            self.mark(ct, "DEF.spike_by_turret", m.xy(v), "vs", m.xy(t))
-                            log.dot(ct, q, (255, 0, 0))
-                            return (t, J_DEF)
             p = m.pos(t)
             saving = ct.get_global_ammo() >= 30 and ct.get_global_resources() < ct.get_sentinel_cost() + 20
             if healed and nspk >= 1:
