@@ -314,7 +314,14 @@ class DefenseMixin:
         # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
         if ours and (len(ours) >= 2 or not healers):
             return self.tend_spike(ct, e, ours[0])
-        best, bscore, bstand = None, None, None
+        afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+        # a stand inside an enemy spike's reach is taken only when no safe one exists, the titanium is there now (the
+        # builder builds on arrival and leaves) and it can take two hits (12 each, 40 HP: docs/florent-docs.md 1703).
+        # Server v116: 45% of 716 enemy spikes by our pieces got a spike of ours beside them (top teams 81% of 249),
+        # 471 of the 565 others while we could pay one; top teams build 117 of 493 side spikes from inside an enemy
+        # spike's reach, v116 10 of 492 (scratchpad netspk2.py, 2026-12-03).
+        risky_ok = afford and ct.get_hp() >= 28
+        best, bscore, bstand, risky = None, None, None, False
         for s in m.nb8(e):
             if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s):
                 continue
@@ -322,14 +329,17 @@ class DefenseMixin:
                 continue
             stands = self.stand_tiles(s, away_from=e)
             stands = {v for v in stands if not any(m.cheb(v, j) <= 1 for j in m.eturret if m.eturret[j][0] == K_SPIKE)}
+            rk = not stands
+            if rk and risky_ok:
+                stands = {v for v in self.stand_tiles(s, danger_ok=True) if v not in m.ebot}
             if not stands:
                 continue
             hit_h = sum(1 for h in healers if m.cheb(s, h) <= 1)
             dist = min(m.man(here, v) for v in stands)
-            sc = (-hit_h, dist)
+            sc = (rk, -hit_h, dist)
             if bscore is None or sc < bscore:
-                best, bscore, bstand = s, sc, stands
-        if best is None or ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r, spike=True):
+                best, bscore, bstand, risky = s, sc, stands, rk
+        if best is None or not afford:
             if ours:
                 return self.tend_spike(ct, e, ours[0])
             return False           # no titanium for the side spike yet: work meanwhile instead of waiting by the tile
@@ -339,10 +349,11 @@ class DefenseMixin:
                 ct.destroy(p)
             if ct.can_build_spike(p):
                 ct.build_spike(p)
-                self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[0]))
+                self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[1]),
+                          "risky=%d" % risky)
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
-        if self.go(ct, bstand):
+        if self.go(ct, bstand, avoid_danger=not risky):
             return (e, J_DEF)
         return False
 
