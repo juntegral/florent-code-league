@@ -322,8 +322,12 @@ class DefenseMixin:
         # spike's reach, v116 10 of 492 (scratchpad netspk2.py, 2026-12-03).
         risky_ok = afford and ct.get_hp() >= 28
         best, bscore, bstand, risky = None, None, None, False
+        # a lost line tile beside the enemy spike is a site too (line=False): the enemy spike is what keeps that line
+        # dead, and repair clears our spike off the tile once no enemy spike reaches it (econ.s_repair). v75 local 62
+        # games: 2629 builder rounds with titanium and no site, 1813 of them with a lost line tile free beside the
+        # enemy spike (2026-12-03, debug marks).
         for s in m.nb8(e):
-            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s, line=False):
                 continue
             if m.env[s] in (E_TI, E_VOLT):
                 continue
