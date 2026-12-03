@@ -102,6 +102,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         m = self.mem
         if s in m.broken or (s in m.net and not (m.bk[s] == K_CONV and m.bt[s] == T_OWN)):
             return True
+        # the 8 tiles beside our core are its inlets (one stack a round each): server v113/v114 put own turrets there
+        # by r300 in 63-71% of games, top teams 0-5% (experiments/2026-12-03-v16/core_side.py); fano v114 vs
+        # Clankers: own spike on (3,5) at r40 stopped our only line, 20 Ti in 1000 rounds
+        if m.core is not None and m.core_cheb(s, m.core) == 1:
+            ct_ = m.core_tiles(m.core)
+            if any(v in ct_ for v, d in m.nb4(s)):
+                return True
         nbs = [v for v, d in m.nb4(s) if m.walkable(v)]
         if len(nbs) <= 1:
             return False
