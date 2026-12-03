@@ -309,10 +309,12 @@ class EconMixin:
             return (o, J_ORE)
         q = m.pos(t)
         if self.adjacent(here, t):
+            if ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r):
+                return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
+                # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
             if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
                 ct.destroy(q)
-            if ct.get_global_resources() >= ct.get_conveyor_cost() + self.reserve(ct, r) and \
-                    ct.can_build_conveyor(q, CARD[d]):
+            if ct.can_build_conveyor(q, CARD[d]):
                 ct.build_conveyor(q, CARD[d])
                 m.net[t] = d
                 path.pop(0)

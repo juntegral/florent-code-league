@@ -10,7 +10,8 @@ situation, instead of spending matches). Per team, over all its games in the giv
   spikes   enemy spikes that killed at least one own piece: rounds they lived after the first kill and how they ended:
            counter = removed at hp <= 0 with an own spike on its 8 tiles, bots = removed at hp <= 0 with an own
            builder on its 4 sides (and no own spike), other = removed otherwise, alive = stood to the end
-Inputs: --study DIR (launch_study: one.jsonl game rows + rep/<match>_g<n>.replay26)
+Inputs: --local DIR[,DIR] (run_set.py replays MAP_SEAT_OPP_SEED.r26; our side named 'US <dir name>')
+        --study DIR (launch_study: one.jsonl game rows + rep/<match>_g<n>.replay26)
         --ours INFO_GLOB REPLAY_DIR (fcode match info json + <match id[:8]>_<n>.r26; our team prefix 'meow')
   python3 cut_recovery.py --study DIR --ours 'GLOB' DIR [--rows rows.tsv]"""
 import glob
@@ -52,6 +53,15 @@ def games(argv):
                     na = "US v%s" % m["teamAVersion"] if m["teamAName"].startswith("meow") else m["teamAName"]
                     nb = "US v%s" % m["teamBVersion"] if m["teamBName"].startswith("meow") else m["teamBName"]
                     out.append((p, na, nb, gm["mapName"]))
+    if "--local" in argv:
+        for d in argv[argv.index("--local") + 1].split(","):
+            tag = os.path.basename(d.rstrip("/"))
+            for p in sorted(glob.glob(os.path.join(d, "*.r26"))):
+                parts = os.path.basename(p)[:-4].split("_")
+                seat = next(x for x in parts if x in ("A", "B"))
+                opp = parts[parts.index(seat) + 1]
+                us = "US " + tag
+                out.append((p, us if seat == "A" else opp, opp if seat == "A" else us, parts[0]))
     return out
 
 
