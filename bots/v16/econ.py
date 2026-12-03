@@ -22,6 +22,7 @@ RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
 # 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
 PULSE_SHARED = 3
+PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
 
@@ -35,7 +36,9 @@ def spawn_want(core, r, ti, threat, cost, alive):
     Killed builders are still replaced (alive < b0)."""
     b0 = core.b0()
     if core.island:
-        return alive < b0 and core.spawned < b0       # opening only: a builder that left on purpose is not replaced
+        # opening only: a builder that left on purpose is not replaced. With none left (the keeper walled itself in
+        # and left, s_pulse TRAPPED) one more comes: the stock is only worth something once pulsed (R-TIE-01).
+        return alive < b0 and (core.spawned < b0 or alive == 0)
     if alive < b0:
         return True                                   # opening / replacement
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
@@ -220,6 +223,7 @@ class EconMixin:
             return False
         p = m.pos(h)
         if self.adjacent(here, h):
+            self.pfail = 0
             cost = ct.get_harvester_cost()
             if ct.get_global_resources() < cost + self.reserve(ct, r):
                 if burst and r < 900:
@@ -235,8 +239,19 @@ class EconMixin:
                     self.mark(ct, "PULSE.n", self.stats["pulse"], m.xy(h))
             return (h, J_PULSE)
         if self.go(ct, self.stand_tiles(h)):
+            self.pfail = 0
             return (h, J_PULSE)
         self.djob = None
+        # race map, no way to the pulse harvester for PULSE_TRAPPED rounds in a row: this builder is walled in by its
+        # own harvesters (they block movement; b126 seed 1: the keeper shut itself in at r78 with 3 harvesters on a
+        # dead-end line, the others had left, 9,787 Ti unspent and 7,290 vs 10,020 collected). It leaves so the core
+        # sends a free one (spawn_want: island with no builder alive).
+        self.pfail = getattr(self, "pfail", 0) + 1
+        if burst and self.pfail >= PULSE_TRAPPED and r < 960 \
+                and ct.get_global_resources() >= ct.get_builder_bot_cost() + ct.get_harvester_cost():
+            self.mark(ct, "TRAPPED", "fail=%d" % self.pfail, m.xy(h))
+            ct.self_destruct()
+            return True
         return False
 
     # ================================================================ 7 economy
@@ -393,6 +408,7 @@ class EconMixin:
             if j == J_ORE and m.inb(x, y):
                 claimed.add(m.idx(x, y))
         cands = []
+        best, bsc, bL = None, None, 0
         ec = m.enemy_core_guess()
         # An own harvester cut off from the core, while a cut link waits behind an enemy spike (s_repair skips those
         # tiles) or has waited 20+ rounds, gets a new chain around the danger (chain_field avoids it). Without this
@@ -416,9 +432,39 @@ class EconMixin:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
             cands.append(o)
-        if not cands and not orphans:
+        # No ore left and an own Ti harvester whose every line already carries 5+ harvesters (a line takes one stack a
+        # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet,
+        # its stacks go to the line that has room (R-HAR-02 round robin), and that line takes the pulses (s_pulse wants
+        # a line with room). b083 seed 1: 13 harvesters on 2 inlets (loads 9 and 7), 5 inlets free, 20 Ti/round
+        # collected before and during a 200-pulse burst, 11,611 Ti unspent, 18,810 vs 19,750 collected; varanger
+        # loads 3-11, 34,279 unspent; rob sweep: 7 of 23 tiebreak losses with 2,000+ Ti unspent.
+        crowded = []
+        if not cands and not orphans and getattr(self, "relieve_r", -1) <= r:
+            conn = m.connected()
+            load, inlet = m.loads()
+            for o in m.harv:
+                if m.env[o] != E_TI or m.bk[o] != K_HARV or m.bt[o] != T_OWN or o in claimed or o in m.broken:
+                    continue
+                if self.ban.get(("ore", o), -1) > r or m.spike_danger(o):
+                    continue
+                lds = [load.get(inlet.get(v), 0) for v, d in m.nb4(o) if v in conn]
+                if lds and min(lds) > 4:
+                    crowded.append(o)
+        if not cands and not orphans and not crowded:
             return None
         field = nav.chain_field(m, 40, self.danger)
+        for o in crowded:
+            L, start = nav.ore_cost(m, field, o)
+            if L >= nav.INF or start is None:
+                continue
+            sc = 3 * L + m.man(here, o)
+            if bsc is None or sc < bsc:
+                best, bsc, bL = o, sc, L
+        if best is not None:
+            self.mark(ct, "ECON.relieve", m.xy(best), "L=%d" % bL)
+            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL}
+        if crowded:
+            self.relieve_r = r + 20           # no free inlet within reach: look again later (chain_field is not cheap)
         best, bsc, bL = None, None, 0
         for o in orphans:                     # the harvester is paid for: the shortest relink comes first
             L, start = nav.ore_cost(m, field, o)
