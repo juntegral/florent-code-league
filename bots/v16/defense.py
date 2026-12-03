@@ -37,7 +37,10 @@ class DefenseMixin:
         # the sentinel doing nothing while the core died, healing none (server v118 Fable fano r275-299: 2 builders 3-7
         # tiles from the core, Ti 10-50, 0 heals, 0 hits; Cookie aland/fano, Merch tjorn the same, 28 shots = 500 HP).
         # A heal (4 HP for 1 Ti) holds one sentinel (9 a round) on the passive income alone.
-        hurt_now = ct.get_global_resources() >= ct.get_spike_cost() + 10
+        # Nor while the core loses 12+ a round (the core's need >= 5: dead within ~40 rounds): then heals buy the time
+        # (local fano B v75 r105-141: Ti 160-260, the one builder near went for the sentinel, reached a hit at r136,
+        # no healer joined, the core died in 36 rounds).
+        hurt_now = ct.get_global_resources() >= ct.get_spike_cost() + 10 and need < 5
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         for i, (k, rr) in (m.eturret.items() if hurt_now else ()):
             if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
