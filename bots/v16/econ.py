@@ -291,6 +291,23 @@ class EconMixin:
                 path.pop(0)
                 continue
             break
+        if path and job.get("refull", 0) < 6:
+            # the line this chain joins filled up while we built (other builders' chains, merged lines): local inari
+            # v75, links joined lines already carrying 5-10 harvesters (inlets 15/14/3/3/2.5/1.5/1 at r600 against
+            # 4 each for Clankers, experiments/2026-12-03-v16/inlet_loads.py); plan again onto a line with room
+            lt, ldir = path[-1]
+            dx, dy = CD[ldir]
+            rx, ry = lt % m.W + dx, lt // m.W + dy
+            if m.inb(rx, ry):
+                rcv = m.idx(rx, ry)
+                if m.bk[rcv] == K_CONV and m.bt[rcv] == T_OWN:
+                    load, inl = m.loads()
+                    i = inl.get(rcv)
+                    if i is not None and load.get(i, 0) >= 4:
+                        job["refull"] = job.get("refull", 0) + 1
+                        job["path"] = None
+                        self.mark(ct, "ECON.full", m.xy(rcv), load.get(i, 0))
+                        return (o, J_ORE)
         if not path:
             if not self.linked(o) and job.get("verify", 0) < 3:
                 job["verify"] = job.get("verify", 0) + 1
