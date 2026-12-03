@@ -161,6 +161,9 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         m.sense(ct, r)
         self._ct = ct
         self.alarm = 0
+        self.spike_need = getattr(self, "spike_need", False)
+        if not hasattr(self, "eprev"):
+            self.eprev = {}
         here = self.me(ct)
         self.stuck = self.stuck + 1 if here == self.last_pos else 0
         self.last_pos = here
@@ -181,7 +184,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.report(ct, r)
         claim = (here, 0)
         done = False
-        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
+        for step in (self.s_safety, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
                      self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
@@ -227,6 +230,39 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                 m.bk[v] = K_MINE
                 m.bt[v] = T_ENEMY
                 self.mark(ct, "MINE.seen", *m.xy(v))
+
+    def s_trap(self, ct, r):
+        """A mine on the tile a moving enemy builder reaches next if it keeps its step (seen one tile away last turn).
+        Clankers lay 81% of their killing mines with an enemy builder within 2 and it steps on them in a median 2
+        rounds; our ring mines killed 0 builders in 105 server games (experiments/2026-12-03-v16/mine_kills.py). A
+        mine kills a builder (40 = its HP), costs 6 Ti and adds 1% to every cost: mines on any tile next to a nearby
+        enemy builder (first try) laid 36 a game against CUTT and killed none (its builders stand and cut)."""
+        m = self.mem
+        prev = self.eprev
+        self.eprev = {u: i for i, u in m.ebot.items()}
+        if not m.ebot or not ct.can_act() or ct.get_global_resources() < ct.get_mine_cost():
+            return False
+        here = self.me(ct)
+        W = m.W
+        for e, u in m.ebot.items():
+            q = prev.get(u)
+            if q is None or q == e or m.man(q, e) != 1:
+                continue
+            ex, ey = e % W, e // W
+            nx, ny = 2 * ex - q % W, 2 * ey - q // W
+            if not m.inb(nx, ny):
+                continue
+            t = m.idx(nx, ny)
+            if m.man(here, t) != 1 or m.bk[t] != K_NONE or t in m.ebot or t in m.obot or t in m.emine or not m.walkable(t):
+                continue
+            p = m.pos(t)
+            if ct.can_build_mine(p):
+                ct.build_mine(p)
+                m.bk[t] = K_MINE
+                m.bt[t] = T_OWN
+                self.mark(ct, "TRAP", *m.xy(t))
+                return (t, J_DEF)
+        return False
 
     def s_unmine(self, ct, r):
         """Hit a found enemy mine beside us (5 HP, 2 per hit: 3 rounds, 6 Ti) when it sits where we build or walk home:

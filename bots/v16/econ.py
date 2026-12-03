@@ -221,7 +221,7 @@ class EconMixin:
         p = m.pos(h)
         if self.adjacent(here, h):
             cost = ct.get_harvester_cost()
-            if ct.get_global_resources() < cost:
+            if ct.get_global_resources() < cost + self.reserve(ct, r):
                 if burst and r < 900:
                     self.djob = None          # burst over: wait for the next one off the job
                     return False

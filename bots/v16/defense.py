@@ -75,14 +75,21 @@ class DefenseMixin:
         return False
 
     # ================================================================ 2 defence: one ranked list of threats
-    def reserve(self, ct, r):
+    def reserve(self, ct, r, spike=False):
         """Titanium the economy leaves untouched while enemies are at home: the price of one counter-sentinel. Without
-        it the sentinel squads of v15/RUSHT met us with 19-50 Ti in hand (dev games b062/b101, build doc 5)."""
-        if self.alarm < 100 and (r < 80 or not self.race()):
-            return 0
-        # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters to
-        # 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 sentinel)
-        return min(220, ct.get_sentinel_cost() + 10)
+        it the sentinel squads of v15/RUSHT met us with 19-50 Ti in hand (dev games b062/b101, build doc 5).
+        While an enemy spike on our pieces has no spike of ours beside it, the price of one spike stays too (spike=True:
+        the spike answer itself does not keep it): server v114/v115 could pay that spike in 0.67/0.53 of the rounds
+        it waited, top teams 0.91-1.00, and spent most of the wait on harvesters (212 per 100 rounds, v115;
+        experiments/2026-12-03-v16/answer_wait.py)."""
+        base = 0
+        if self.alarm >= 100 or (r >= 80 and self.race()):
+            # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters
+            # to 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 one)
+            base = min(220, ct.get_sentinel_cost() + 10)
+        if not spike and self.spike_need:
+            base += ct.get_spike_cost()
+        return base
 
     def near_core(self, i, rad):
         m = self.mem
@@ -161,6 +168,8 @@ class DefenseMixin:
         here = self.me(ct)
         tl = self.threat_list(r)
         self.alarm = max([u for u, t, kind in tl] or [0])
+        self.spike_need = any(kind == "spike" and u >= 45 and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN
+                                                                     for j in m.nb8(t)) for u, t, kind in tl)
         if not tl:
             if self.djob is not None and self.djob["k"] == "def":
                 self.djob = None
@@ -320,7 +329,7 @@ class DefenseMixin:
             sc = (-hit_h, dist)
             if bscore is None or sc < bscore:
                 best, bscore, bstand = s, sc, stands
-        if best is None or ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r):
+        if best is None or ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r, spike=True):
             if ours:
                 return self.tend_spike(ct, e, ours[0])
             return False           # no titanium for the side spike yet: work meanwhile instead of waiting by the tile
@@ -389,7 +398,7 @@ class DefenseMixin:
             p = m.pos(best_s)
             if m.bk[best_s] == K_MINE and m.bt[best_s] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
-            if ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r) and ct.can_build_spike(p):
+            if ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True) and ct.can_build_spike(p):
                 ct.build_spike(p)
                 self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e))
                 log.dot(ct, p, (255, 128, 0))
