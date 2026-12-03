@@ -225,54 +225,76 @@ def chain_ok(mem, v, danger):
 
 def chain_field(mem, cap=30, danger=None):
     """dist: dict tile -> conveyors needed from that tile to a receiver (0 = the tile is a receiver);
-    face: dict tile -> card dir index its conveyor faces. Receivers: own conveyors and the own core's tiles."""
+    face: dict tile -> card dir index its conveyor faces; cost: dict tile -> dist plus the price of the receiver it
+    reaches. Receivers: the own core's tiles (price 0) and own conveyors on a line with spare room (price 2 per
+    harvester already on that line). A core inlet takes one stack a round (income <= 10 x inlets: server 74 games, 0
+    over; docs/decisions.md 2026-12-03), four harvesters fill it; v16 on varanger joined new ore to the nearest line,
+    filled 4 inlets by r200 (39 Ti a round) and walled in its other 4 core sides with its own lines, 6 Ti ore left
+    unbuilt with 33k in stock (experiments/2026-12-03-v16 ECON.none: every ore 'inf'). Top teams fill 7-8 inlets
+    (64,480 on varanger)."""
     W, H = mem.W, mem.H
-    bk, bt, bdir = mem.bk, mem.bt, mem.bdir
     dist = {}
     face = {}
+    cost = {}
     out = {}
-    dq = deque()
+    buckets = {}
     if mem.core is not None:
         for j in mem.core_tiles(mem.core):
             dist[j] = 0
+            cost[j] = 0
             out[j] = -1
-            dq.append(j)
+            buckets.setdefault(0, []).append(j)
     conn = mem.connected()
     load, inlet = mem.loads()
     for c, d in mem.net.items():
-        if c in conn and c not in mem.broken and load.get(inlet.get(c), 0) < 4:
+        ld = load.get(inlet.get(c), 0)
+        if c in conn and c not in mem.broken and ld < 4 and c not in dist:
             dist[c] = 0
+            cost[c] = 2 * ld
             dx, dy = CD[d]
             cx, cy = c % W + dx, c // W + dy
             out[c] = cy * W + cx if (0 <= cx < W and 0 <= cy < H) else -1
-            dq.append(c)
-    while dq:
-        u = dq.popleft()
-        du = dist[u]
-        if du >= cap:
+            buckets.setdefault(2 * ld, []).append(c)
+    k = 0
+    top = cap + 8
+    while k <= top:
+        lst = buckets.pop(k, None)
+        if not lst:
+            k += 1
             continue
-        ux, uy = u % W, u // W
-        ou = out.get(u, -1)
-        for d in range(4):
-            dx, dy = CD[d]
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
+        for u in lst:
+            if cost.get(u) != k:
                 continue
-            v = vy * W + vx
-            if v in dist or v == ou:
+            du = dist[u]
+            if du >= cap:
                 continue
-            if not chain_ok(mem, v, danger):
-                continue
-            dist[v] = du + 1
-            face[v] = (d + 2) % 4          # v faces back toward u
-            dq.append(v)
-    return dist, face
+            ux, uy = u % W, u // W
+            ou = out.get(u, -1)
+            for d in range(4):
+                dx, dy = CD[d]
+                vx, vy = ux + dx, uy + dy
+                if vx < 0 or vy < 0 or vx >= W or vy >= H:
+                    continue
+                v = vy * W + vx
+                if v == ou or (v in cost and cost[v] <= k + 1):
+                    continue
+                if v in dist and dist[v] == 0:
+                    continue
+                if not chain_ok(mem, v, danger):
+                    continue
+                dist[v] = du + 1
+                cost[v] = k + 1
+                face[v] = (d + 2) % 4          # v faces back toward u
+                buckets.setdefault(k + 1, []).append(v)
+        k += 1
+    return dist, face, cost
 
 
 def ore_cost(mem, field, o):
-    """Conveyors needed to bring ore tile o home, and the tile its chain starts on (None when a receiver touches o)."""
-    dist, face = field
-    best, start = INF, None
+    """Conveyors needed to bring ore tile o home, and the tile its chain starts on (None when a receiver touches o).
+    Among chains the one of least cost (conveyors plus the receiver's price, chain_field) is taken."""
+    dist, face, cost = field
+    best, bc, start = INF, None, None
     W = mem.W
     for v, d in mem.nb4(o):
         if v in dist:
@@ -282,19 +304,19 @@ def ore_cost(mem, field, o):
                     return 0, None
                 # an own conveyor touching o receives the harvester's stacks unless it faces o
                 cd = mem.net.get(v)
-                if cd is not None and mem.bk[v] == K_CONV and v in dist and dist[v] == 0:
+                if cd is not None and mem.bk[v] == K_CONV:
                     dx, dy = CD[cd]
                     if (v % W + dx, v // W + dy) != (o % W, o // W):
                         return 0, None
                 continue
-            if dv < best:
-                best, start = dv, v
+            if bc is None or cost[v] < bc:
+                best, bc, start = dv, cost[v], v
     return best, start
 
 
 def chain_path(mem, field, v):
     """[(tile, dir)] from v toward its receiver, the tiles that still need a conveyor."""
-    dist, face = field
+    dist, face = field[0], field[1]
     W = mem.W
     out = []
     n = 0
