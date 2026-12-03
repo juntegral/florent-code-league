@@ -168,7 +168,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.report(ct, r)
         claim = (here, 0)
         done = False
-        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_repair, self.s_siege, self.s_raid,
+        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
                      self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:

@@ -425,14 +425,36 @@ class DefenseMixin:
             return False
         return self.holes(ct, r)
 
-    def holes(self, ct, r):
+    def s_ring(self, ct, r):
+        """Before r150 the guard lays mines on the walking ring 2-6 tiles out from our core, ahead of the economy.
+        Top teams' server games (162 matches 2026-12-03, experiments/2026-12-03-v16/mine_use.py): 1.9-2.9 mines by
+        r30 and 3.8-8.1 by r100, median Chebyshev 3-5 from their core, 0.6-1.2 enemy builders killed by mines a game;
+        v16: 0.1 by r30, median 14 tiles out, 0.18 kills. On sognefjord the enemy walks up and spikes the core entrance
+        from r9-r19 (Merch, TF, Pantheon); Fable and Merch at home mine that ring from r8 and are not spiked. A mine
+        is 6 Ti, hidden, and kills the first enemy builder on it (docs/florent-docs.md 1270-1290)."""
+        if r >= 150 or not self.contact or not self.guard() or self.busy_chain():
+            # only once an enemy has been at our home (core stance contact): laid from the start on every map the
+            # guard's lost economy cost 13,990 -> 13,377 Ti a game on the 90 local games (gotland r30: 6 -> 3
+            # harvesters); a chain half laid is finished first
+            return False
+        return self.holes(ct, r, early=True)
+
+    def holes(self, ct, r, early=False):
         m = self.mem
         if m.core is None:
             return False
         cost = ct.get_mine_cost()
-        if ct.get_global_resources() < cost + max(300, self.reserve(ct, r)):
+        if ct.get_global_resources() < cost + max(0 if early else 300, self.reserve(ct, r)):
             return False
-        if sum(1 for i in m.vis if m.bk[i] == K_MINE and m.bt[i] == T_OWN) >= 8:
+        if early:
+            cap = 3 if r < 60 else 6
+            n = 0
+            for i in range(m.N):
+                if m.bk[i] == K_MINE and m.bt[i] == T_OWN and m.core_cheb(i, m.core) <= 6:
+                    n += 1
+            if n >= cap:
+                return False
+        elif sum(1 for i in m.vis if m.bk[i] == K_MINE and m.bt[i] == T_OWN) >= 8:
             return False
         here = self.me(ct)
         job = self.job
@@ -470,6 +492,8 @@ class DefenseMixin:
             if t in seen:
                 continue
             seen.add(t)
+            if early and not 2 <= m.core_cheb(t, m.core) <= 6:
+                continue
             if not self.hole_ok(t):
                 continue
             if self.ban.get(("hole", t), -1) > r:
