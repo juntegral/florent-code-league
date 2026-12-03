@@ -281,26 +281,13 @@ class DefenseMixin:
             self.djob = None
             return False
         ours = [j for j in m.nb8(e) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN]
-        if ours:
-            s = ours[0]
-            stand = self.stand_tiles(s, away_from=e)
-            bid = m.bid.get(s)
-            hurt = False
-            try:
-                hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
-            except Exception:
-                hurt = False
-            if not hurt:
-                return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
-            if here in stand:
-                if ct.can_heal(m.pos(s)):
-                    ct.heal(m.pos(s))
-                    self.mark(ct, "DEF.heal", m.xy(s))
-                return (e, J_DEF)
-            if stand and self.go(ct, stand):
-                return (e, J_DEF)
-            return False
         healers = [i for i in m.ebot if m.man(i, e) == 1]
+        # one spike of ours deals 12 every 4 rounds (3 a round) and one enemy healer gives 4 a round (1 Ti a heal,
+        # docs/florent-docs.md 1708, 1430): a healed enemy spike outlives one side spike, so a second goes beside it.
+        # Top teams' server games on fano (scratchpad knife/duel.txt): one side spike kills 55-80% of enemy spikes,
+        # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
+        if ours and (len(ours) >= 2 or not healers):
+            return self.tend_spike(ct, e, ours[0])
         best, bscore, bstand = None, None, None
         for s in m.nb8(e):
             if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s):
@@ -316,9 +303,9 @@ class DefenseMixin:
             sc = (-hit_h, dist)
             if bscore is None or sc < bscore:
                 best, bscore, bstand = s, sc, stands
-        if best is None:
-            return False
-        if ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r):
+        if best is None or ct.get_global_resources() < ct.get_spike_cost() + self.reserve(ct, r):
+            if ours:
+                return self.tend_spike(ct, e, ours[0])
             return False           # no titanium for the side spike yet: work meanwhile instead of waiting by the tile
         if here in bstand:
             p = m.pos(best)
@@ -330,6 +317,28 @@ class DefenseMixin:
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
         if self.go(ct, bstand):
+            return (e, J_DEF)
+        return False
+
+    def tend_spike(self, ct, e, s):
+        """Our side spike s against enemy spike e: heal it from outside e's reach while it is hurt."""
+        m = self.mem
+        here = self.me(ct)
+        stand = self.stand_tiles(s, away_from=e)
+        bid = m.bid.get(s)
+        hurt = False
+        try:
+            hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
+        except Exception:
+            hurt = False
+        if not hurt:
+            return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
+        if here in stand:
+            if ct.can_heal(m.pos(s)):
+                ct.heal(m.pos(s))
+                self.mark(ct, "DEF.heal", m.xy(s))
+            return (e, J_DEF)
+        if stand and self.go(ct, stand):
             return (e, J_DEF)
         return False
 
