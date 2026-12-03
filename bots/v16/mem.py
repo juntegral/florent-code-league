@@ -40,6 +40,7 @@ class Mem:
         self.evid = set()                 # seen wall / ore tiles (symmetry evidence, symm.py)
         self.round = 0
         self.ore = set()                  # ore tiles known (Ti and Voltium)
+        self.emine = {}                   # tile -> round: hidden enemy mine found by a failed build check (builder.probe)
         self.pit = None
         try:
             self.pit = ct.get_pit()
@@ -189,6 +190,13 @@ class Mem:
                 except Exception:
                     pass
         self.bid = bid
+        # hidden enemy mines stay marked until a seen building stands there or a probe finds the tile free
+        for i in list(self.emine):
+            if bk[i] == K_NONE:
+                bk[i] = K_MINE
+                bt[i] = T_ENEMY
+            elif not (bk[i] == K_MINE and bt[i] == T_ENEMY):
+                del self.emine[i]
         # own pieces: memory and missing pieces
         for i in vis:
             k = bk[i]

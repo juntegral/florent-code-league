@@ -18,9 +18,9 @@ import hop
 import log
 import nav
 from comms import Board
-from const import (CARD, CD, D8, DEFEND, E_EMPTY, E_TI, E_UNK, E_VOLT, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
+from const import (CARD, CD, D8, DEFEND, E_EMPTY, E_TI, E_UNK, E_VOID, E_VOLT, E_WALL, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
                    K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, OPEN, RACE, SIEGE,
-                   T_ENEMY, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
+                   T_ENEMY, T_NONE, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
 from mem import Mem
 from defense import DefenseMixin
 from econ import EconMixin
@@ -87,7 +87,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             if k != res[0] and ct.can_move(CARD[k]):
                 dx, dy = CD[k]
                 v = here + dy * m.W + dx
-                if v not in self.danger:
+                if v not in self.danger and v not in m.emine:
                     if self.stuck >= 2:
                         ct.move(CARD[k])
                         return True
@@ -157,6 +157,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         here = self.me(ct)
         self.stuck = self.stuck + 1 if here == self.last_pos else 0
         self.last_pos = here
+        self.probe_mines(ct, r, here)
         self.phase, self.since, self.home, self.heal_need, self.pulse_need, self.contact = b.stance()
         ec = b.ecore()
         if m.ecore is None and ec is not None:
@@ -173,7 +174,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.report(ct, r)
         claim = (here, 0)
         done = False
-        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
+        for step in (self.s_safety, self.s_healcore, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
                      self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
@@ -191,6 +192,55 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             self.s_idle(ct, r)
         x, y = m.xy(claim[0])
         b.put_claim(ct, self.slot, r, x, y, claim[1])
+
+    # ================================================================ hidden enemy mines
+    def probe_mines(self, ct, r, here):
+        """Enemy mines are hidden (is_tile_empty says empty) but take the tile: with the action ready and Ti for a
+        barrier, a seen-empty, bot-free side tile where can_build_barrier fails holds one (probe 2026-12-03,
+        scratchpad mtest on b108: the mine tile read empty/passable/unbuildable, all others buildable). We lose ~2
+        builders a game to them, top teams ~0. Before any action of this turn, so the cooldown does not fake it."""
+        m = self.mem
+        if not ct.can_act() or ct.get_global_resources() < ct.get_barrier_cost():
+            return
+        for v, d in m.nb4(here):
+            e = m.env[v]
+            if e == E_WALL or e == E_VOID or v in m.ebot or v in m.obot:
+                continue
+            if m.bk[v] != K_NONE and v not in m.emine:
+                continue
+            p = m.pos(v)
+            if ct.can_build_barrier(p):
+                if v in m.emine:
+                    del m.emine[v]
+                    m.bk[v] = K_NONE
+                    m.bt[v] = T_NONE
+                continue
+            if v not in m.emine and ct.is_tile_empty(p) and ct.is_tile_passable(p):
+                m.emine[v] = r
+                m.bk[v] = K_MINE
+                m.bt[v] = T_ENEMY
+                self.mark(ct, "MINE.seen", *m.xy(v))
+
+    def s_unmine(self, ct, r):
+        """Hit a found enemy mine beside us (5 HP, 2 per hit: 3 rounds, 6 Ti) when it sits where we build or walk home:
+        ore, our line or harvester tiles, or the core's ring. Elsewhere walking around it is enough."""
+        m = self.mem
+        if not m.emine or not ct.can_act():
+            return False
+        here = self.me(ct)
+        for v, d in m.nb4(here):
+            if v not in m.emine:
+                continue
+            useful = (m.env[v] in (E_TI, E_VOLT) or v in m.net or v in m.harv or v in m.broken
+                      or (m.core is not None and m.core_cheb(v, m.core) <= 3))
+            if not useful:
+                continue
+            p = m.pos(v)
+            if ct.can_fire(p):
+                ct.fire(p)
+                self.mark(ct, "MINE.hit", *m.xy(v))
+                return (v, J_FIX)
+        return False
 
     # ================================================================ reports
     def report(self, ct, r):
