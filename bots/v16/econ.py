@@ -371,6 +371,17 @@ class EconMixin:
                 claimed.add(m.idx(x, y))
         cands = []
         ec = m.enemy_core_guess()
+        # An own harvester cut off from the core, while a cut link waits behind an enemy spike (s_repair skips those
+        # tiles) or has waited 20+ rounds, gets a new chain around the danger (chain_field avoids it). Without this
+        # nothing relinks a standing harvester: v16 on the server lost all income in 37% of rounds after r100 against
+        # 0-2% for the top teams, with harvesters alive (experiments/2026-12-03-v16/cut_recovery.py, cut_where.py).
+        stuck = any(kind == "c" and (m.spike_danger(i) or r - rr > 20) for i, (kind, d, rr) in m.broken.items())
+        orphans = []
+        if stuck:
+            for o in m.harv:
+                if m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
+                        self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
+                    orphans.append(o)
         for o in m.ore:
             if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
                 continue
@@ -382,9 +393,20 @@ class EconMixin:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
             cands.append(o)
-        if not cands:
+        if not cands and not orphans:
             return None
         field = nav.chain_field(m, 40, self.danger)
+        best, bsc, bL = None, None, 0
+        for o in orphans:                     # the harvester is paid for: the shortest relink comes first
+            L, start = nav.ore_cost(m, field, o)
+            if L >= nav.INF or start is None:
+                continue
+            sc = 3 * L + m.man(here, o)
+            if bsc is None or sc < bsc:
+                best, bsc, bL = o, sc, L
+        if best is not None:
+            self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
+            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         best, bsc, bL = None, None, 0
