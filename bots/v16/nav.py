@@ -223,7 +223,7 @@ def chain_ok(mem, v, danger):
     return True
 
 
-def chain_field(mem, cap=30, danger=None):
+def chain_field(mem, cap=30, danger=None, lines=True):
     """dist: dict tile -> conveyors needed from that tile to a receiver (0 = the tile is a receiver);
     face: dict tile -> card dir index its conveyor faces; cost: dict tile -> dist plus the price of the receiver it
     reaches. Receivers: the own core's tiles (price 0) and own conveyors on a line with spare room (price 2 per
@@ -231,7 +231,7 @@ def chain_field(mem, cap=30, danger=None):
     over; docs/decisions.md 2026-12-03), four harvesters fill it; v16 on varanger joined new ore to the nearest line,
     filled 4 inlets by r200 (39 Ti a round) and walled in its other 4 core sides with its own lines, 6 Ti ore left
     unbuilt with 33k in stock (experiments/2026-12-03-v16 ECON.none: every ore 'inf'). Top teams fill 7-8 inlets
-    (64,480 on varanger)."""
+    (64,480 on varanger). lines=False: the core's tiles only (econ.pick_ore relieve: a line of its own)."""
     W, H = mem.W, mem.H
     dist = {}
     face = {}
@@ -246,7 +246,7 @@ def chain_field(mem, cap=30, danger=None):
             buckets.setdefault(0, []).append(j)
     conn = mem.connected()
     load, inlet = mem.loads()
-    for c, d in mem.net.items():
+    for c, d in (mem.net.items() if lines else ()):
         ld = load.get(inlet.get(c), 0)
         if c in conn and c not in mem.broken and ld < 4 and c not in dist:
             dist[c] = 0

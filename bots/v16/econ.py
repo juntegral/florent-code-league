@@ -213,6 +213,7 @@ class EconMixin:
             if best is None:
                 best = alt
             if best is None:
+                self.pulse_none = r           # pick_ore: crowded lines get a line of their own
                 return False
             job = {"k": "pulse", "h": best, "t0": r}
             self.djob = job
@@ -391,7 +392,7 @@ class EconMixin:
 
     def plan_chain(self, job):
         m = self.mem
-        field = nav.chain_field(m, 40, self.danger)
+        field = nav.chain_field(m, 40, self.danger, lines=not job.get("own"))
         L, start = nav.ore_cost(m, field, job["o"])
         if start is None or L >= nav.INF:
             job["path"] = []
@@ -433,13 +434,17 @@ class EconMixin:
                     continue
             cands.append(o)
         # No ore left and an own Ti harvester whose every line already carries 5+ harvesters (a line takes one stack a
-        # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet,
+        # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet
+        # (core tiles only as receivers: joining a line with room filled the lines the pulses used, b123 B seed 1:
+        # 0 pulses, 34,399 unspent, 44,250 -> 34,450 collected). Only once s_pulse found no line with room to pulse
+        # on (pulse_none): relieving earlier took the inlets and the scale the pulses would use (b077 A 31,220 ->
+        # 28,980),
         # its stacks go to the line that has room (R-HAR-02 round robin), and that line takes the pulses (s_pulse wants
         # a line with room). b083 seed 1: 13 harvesters on 2 inlets (loads 9 and 7), 5 inlets free, 20 Ti/round
         # collected before and during a 200-pulse burst, 11,611 Ti unspent, 18,810 vs 19,750 collected; varanger
         # loads 3-11, 34,279 unspent; rob sweep: 7 of 23 tiebreak losses with 2,000+ Ti unspent.
         crowded = []
-        if not cands and not orphans and getattr(self, "relieve_r", -1) <= r:
+        if not cands and not orphans and getattr(self, "relieve_r", -1) <= r and r - getattr(self, "pulse_none", -99) <= 3:
             conn = m.connected()
             load, inlet = m.loads()
             for o in m.harv:
@@ -453,8 +458,9 @@ class EconMixin:
         if not cands and not orphans and not crowded:
             return None
         field = nav.chain_field(m, 40, self.danger)
+        ofield = nav.chain_field(m, 40, self.danger, lines=False) if crowded else None
         for o in crowded:
-            L, start = nav.ore_cost(m, field, o)
+            L, start = nav.ore_cost(m, ofield, o)
             if L >= nav.INF or start is None:
                 continue
             sc = 3 * L + m.man(here, o)
@@ -462,7 +468,7 @@ class EconMixin:
                 best, bsc, bL = o, sc, L
         if best is not None:
             self.mark(ct, "ECON.relieve", m.xy(best), "L=%d" % bL)
-            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL}
+            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "own": True}
         if crowded:
             self.relieve_r = r + 20           # no free inlet within reach: look again later (chain_field is not cheap)
         best, bsc, bL = None, None, 0
