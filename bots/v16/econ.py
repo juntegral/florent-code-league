@@ -410,13 +410,19 @@ class EconMixin:
             self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
+        nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         best, bsc, bL = None, None, 0
         for o in cands:
             L, start = nav.ore_cost(m, field, o)
             if L >= nav.INF:
                 continue
-            vpen = -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
+            # Titanium first: until 3 Ti harvesters stand, Voltium (ammo only, usually mid-map) gets no bonus. Server
+            # 2026-12-03 (scratchpad knife/first_hv.txt, voltguard.txt): v16's first harvester was Voltium in 6/6
+            # fano and 5/6 tjorn games (r5-r7), spiked within 15 rounds in 83% / 60%, first Ti harvester r44 on fano;
+            # top teams build Ti first (median r7-r17), and the one that goes Voltium first on fano (TF) has 2 own
+            # spikes beside it (18% spiked).
+            vpen = 12 if nti < 3 else -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
