@@ -8,7 +8,7 @@ import econ
 import log
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
-                   TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
+                   T_OWN, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
@@ -26,6 +26,7 @@ class Core:
         self.since = 0
         self.home = 0
         self.last_threat = -100
+        self.spike_open = False
         self.spawned = 0
         self.spawn_rounds = []
         self.area = self.mem.W * self.mem.H
@@ -84,6 +85,14 @@ class Core:
             self.last_threat = r
             if self.first_threat is None:
                 self.first_threat = r
+        # ---- an enemy spike at home with none of our spikes beside it (seen now, or reported in the last 3 rounds)
+        spk = [i for i, (k, rr) in m.eturret.items() if k == K_SPIKE and r - rr <= 3 and m.core_d2(i, m.core) <= HOME_D2]
+        spk += [m.idx(x, y) for (kind, x, y, a, d) in b.threats(r, 3) if kind == TH_SPIKE
+                and m.core_d2(m.idx(x, y), m.core) <= HOME_D2]
+        so = any(not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) for i in spk)
+        if so != self.spike_open:
+            log.dl(ct, "SPAWN.hold" if so else "SPAWN.free", "spikes=%d" % len(set(spk)), "ti=%d" % ti)
+            self.spike_open = so
         # ---- stance
         old = (self.phase, self.home)
         home = self.home
@@ -177,6 +186,12 @@ class Core:
         if ti < cost:
             return
         alive = self.alive(r)
+        # an unanswered enemy spike at home: the side spike is paid before a new builder (server v113, the rounds
+        # from an enemy spike's first kill to our side spike: we could pay a spike in 36% of them and spent most on
+        # new builders, 151 Ti per 100 rounds; v111 96%, top teams 90-100%; experiments/2026-12-03-v16/answer_wait.py).
+        # Builders killed by the spike were replaced at once; each also adds 20% to the spike's price.
+        if self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
+            return
         if not econ.spawn_want(self, r, ti, threat, cost, alive):
             return
         m = self.mem
