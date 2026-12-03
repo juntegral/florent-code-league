@@ -95,8 +95,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
 
     def cuts(self, s, limit=80):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
-        base in: game b226 r100, docs/build-v16-2026-12-02.md 5)."""
+        base in: game b226 r100, docs/build-v16-2026-12-02.md 5), or s is a tile our own line ran over and lost (it
+        waits for repair: an own spike there kept the line dead; server v113 vs Clankers lofoten: north line cut at
+        r87, own spike on (6,2) at r273, 500 Ti collected by r100 and none after; own spikes or barriers on a former
+        own line tile in 18 of 35 v113 games, experiments/2026-12-03-v16/own_block.py)."""
         m = self.mem
+        if s in m.broken or (s in m.net and not (m.bk[s] == K_CONV and m.bt[s] == T_OWN)):
+            return True
         nbs = [v for v, d in m.nb4(s) if m.walkable(v)]
         if len(nbs) <= 1:
             return False

@@ -91,7 +91,7 @@ class EconMixin:
         for i, (kind, d) in cands.items():
             if m.spike_danger(i):
                 continue                      # kill the enemy spike first, then rebuild (user F1 #3)
-            if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] == K_MINE and m.bt[i] == T_OWN):
+            if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] in (K_MINE, K_SPIKE, K_BAR) and m.bt[i] == T_OWN):
                 if m.bt[i] == T_OWN and ((kind == "c" and m.bk[i] == K_CONV) or (kind == "h" and m.bk[i] == K_HARV)):
                     m.broken.pop(i, None)
                 continue
@@ -108,8 +108,12 @@ class EconMixin:
         kind, d = cands[i]
         p = m.pos(i)
         if self.adjacent(here, i):
-            if m.bk[i] == K_MINE and m.bt[i] == T_OWN and ct.can_destroy(p):
+            # our own mine, spike or barrier on the lost line tile: free to destroy (R-DES-01), the line comes first
+            # (repair only runs here once no enemy spike reaches the tile, spike_danger above)
+            if m.bk[i] in (K_MINE, K_SPIKE, K_BAR) and m.bt[i] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
+                if m.bk[i] != K_MINE:
+                    self.mark(ct, "FIX.clear", m.xy(i), "k=%d" % m.bk[i])
             ok = False
             if kind == "c":
                 if ct.can_build_conveyor(p, CARD[d]):
