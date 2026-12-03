@@ -2514,3 +2514,9 @@
 ## 2026-12-03 22:35 UTC — 버림: 우리 하베스터 곁을 지나는 줄에 벌점
 - 기보(로컬 inari seed 1, v16 vs v75): 입구 8개를 r150부터 쓰지만 줄 짐 [2, 4, 4, 4, 4, 5, 8, 10](한 줄은 4개분), 라운드당 68 vs v75 80(하베스터 48).
 - 시도(`nav.chain_field`): 서 있는 우리 하베스터 곁 칸마다 줄 값 +3. 단판(seed 1): inari A 62,700 → 48,250, inari B → 46,390, varanger A 44,060 → 37,770, b083 A 19,420 → 19,380. 되돌림(넓은 세트 안 돌림).
+
+## 2026-12-03 22:55 UTC — v118 비공식 결과와 그 판들에서 본 것
+- v118(bots/v16 @ 0bcbb9b = v117 + 보초에 고치기 대신 치러 감 + 갇힌 지킴이 교체 + 넘친 줄 새 줄), 같은 다섯 팀·일곱 지도: 3/35(Clankers 0-7, Cookie SE 1-6, Fable 1-6, Merch 0-7, TF 1-6). v117 5/35, v116 6/35. 활성은 v110으로 되돌림.
+- 진 판 종류(v117, 30패): 수집량 22, 코어 파괴 8(모두 적 보초). 경합 지도의 수집량 패는 r200–400 수입이 거의 0(예: Clankers tjorn 70 → 70, lofoten 500 → 500).
+- Clankers 상대 상위팀끼리 기보(`scratchpad/ck/spkans.py`, 상위팀끼리 315판): 우리 망 곁 Clankers 가시 수명 중앙 Fable 42, Pantheon 41, Merch 49, Cookie 122, TF 127, 우리(v117) 66; 곁 가시까지 지연 중앙 Fable 8, Pantheon 7, Merch 18, 우리 24; r100–400 수입 라운드당 0.8–5.0, 우리 1.6. 모두가 Clankers에 수입이 거의 멈춤.
+- Cookie SE 상대 뒤집힌 판(aland·fano·tjorn W → L)은 코어 파괴. 코어를 겨눈 보초 28발(= 500 HP)에 죽는 동안 고치기 0인 판이 v117 Merch tjorn·aland, v118 Cookie aland·Merch tjorn·aland·fano·Fable fano. v118 Fable fano r275–299: 우리 일꾼 둘이 코어 3–7칸(보초 곁), Ti 10–50, 고치기 0·치기 0.
