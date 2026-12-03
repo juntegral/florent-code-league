@@ -3,7 +3,7 @@
 For every RAID.spike mark of our bot (DL line in local replays from run_set.py, file name MAP_SEAT_OPP_SEED.r26):
   at placement (replay truth): enemy Ti / V harvesters and conveyors/splitters on its 8 tiles, enemy builders within
   Chebyshev 2 (healers), the most such builders over the next 8 rounds, Chebyshev distance to the enemy core;
-  outcome: rounds alive, enemy pieces on its 8 tiles removed while it stood (kills by kind), Ti value of the kills
+  outcome: rounds alive, enemy pieces on its 8 tiles removed at hp <= 0 (damage, not an owner's destroy) while it stood (kills by kind), Ti value of the kills
   (base price: harvester 20, conveyor 3, splitter 6, builder 30) and income denied (2.5 Ti/round per killed harvester
   until the game ended; a rebuild is not seen here, so this is an upper bound).
   python3 -I spike_value.py RUN_DIR [RUN_DIR...] > rows.tsv   (summary on stderr)"""
@@ -81,8 +81,8 @@ def rows_of(path):
         for rr in range(rs, min(re_ + 1, n - 1)):
             nxt = g._snap[rr + 1]
             for i, k, x, y in around(rr, ("harvester", "conveyor", "splitter", "builder_bot"), 1):
-                if i not in nxt:
-                    kills[i] = (k, rr + 1)
+                if i not in nxt and g.removed_hp.get((rr + 1, i), 1) <= 0:
+                    kills[i] = (k, rr + 1)          # removed by damage (hp <= 0), not taken down by its owner
         kk = [k for k, _ in kills.values()]
         val = sum(PRICE[k] for k in kk)
         denied = sum(2.5 * (n - rr) for k, rr in kills.values() if k == "harvester")
