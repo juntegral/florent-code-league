@@ -1,22 +1,25 @@
-aland 32x32 truth=rot w0:18/one h0:11/one w1:19/one h1:11/one
-andoya 22x18 truth=mx w0:5/one h0:3/one w1:5/one h1:3/one
-dovre 31x31 truth=rot w0:19/one h0:9/one w1:26/one h1:9/one
-fano 16x16 truth=rot w0:1/one h0:1/one w1:1/one h1:1/one
-gotland 36x36 truth=rot w0:42/one h0:15/one w1:44/one h1:17/one
-hallands 31x31 truth=rot w0:23/one h0:13/one w1:21/one h1:11/one
-heimaey 26x20 truth=rot w0:5/one h0:5/one w1:5/one h1:3/one
-inari 38x24 truth=rot,mx,my w0:1/agree h0:1/agree w1:1/agree h1:1/agree
-lofoten 28x28 truth=rot w0:29/one h0:12/one w1:34/one h1:9/one
-oresund 26x20 truth=rot,mx,my w0:1/agree h0:1/agree w1:1/agree h1:1/agree
-samso 26x26 truth=rot w0:8/one h0:5/one w1:10/one h1:5/one
-senja 26x26 truth=my w0:11/one h0:7/one w1:11/one h1:7/one
-sognefjord 34x24 truth=rot,mx,my w0:1/agree h0:1/agree w1:1/agree h1:1/agree
-tjorn 22x18 truth=mx w0:14/seen h0:3/one w1:14/seen h1:3/one
-varanger 36x36 truth=rot w0:24/one h0:15/one w1:22/one h1:13/one
+aland 32x32 truth=rot w0:18/one h0:11/one o0:15/one w1:19/one h1:11/one o1:15/one
+andoya 22x18 truth=mx w0:5/one h0:3/one o0:9/one w1:5/one h1:3/one o1:9/one
+dovre 31x31 truth=rot w0:19/one h0:9/one o0:19/one w1:26/one h1:9/one o1:13/one
+fano 16x16 truth=rot w0:1/one h0:1/one o0:1/one w1:1/one h1:1/one o1:1/one
+gotland 36x36 truth=rot w0:42/one h0:15/one o0:27/one w1:44/one h1:17/one o1:25/one
+hallands 31x31 truth=rot w0:23/one h0:13/one o0:13/one w1:21/one h1:11/one o1:13/one
+heimaey 26x20 truth=rot w0:5/one h0:5/one o0:7/one w1:5/one h1:3/one o1:3/one
+inari 38x24 truth=rot,mx,my w0:1/agree h0:1/agree o0:1/agree w1:1/agree h1:1/agree o1:1/agree
+lofoten 28x28 truth=rot w0:29/one h0:12/one o0:19/one w1:34/one h1:9/one o1:9/one
+oresund 26x20 truth=rot,mx,my w0:1/agree h0:1/agree o0:1/agree w1:1/agree h1:1/agree o1:1/agree
+samso 26x26 truth=rot w0:8/one h0:5/one o0:5/one w1:10/one h1:5/one o1:5/one
+senja 26x26 truth=my w0:11/one h0:7/one o0:7/one w1:11/one h1:7/one o1:7/one
+sognefjord 34x24 truth=rot,mx,my w0:1/agree h0:1/agree o0:1/agree w1:1/agree h1:1/agree o1:1/agree
+tjorn 22x18 truth=mx w0:14/seen h0:3/one o0:3/one w1:14/seen h1:3/one o1:3/one
+varanger 36x36 truth=rot w0:24/one h0:15/one o0:23/one w1:22/one h1:13/one o1:20/one
 
 walk: sides 30, confirmed 30, never by r300 0, WRONG 0
   rounds: median 11.0, p75 21, p90 29, max 44, mean 13.9
 
 hop: sides 30, confirmed 30, never by r300 0, WRONG 0
   rounds: median 5.0, p75 11, p90 13, max 17, mean 6.6
+
+ore: sides 30, confirmed 30, never by r300 0, WRONG 0
+  rounds: median 7.0, p75 13, p90 20, max 27, mean 9.2
 hops used: median 2.0, max 8 (launcher 20 Ti base each)

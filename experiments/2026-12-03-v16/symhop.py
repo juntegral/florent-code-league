@@ -7,6 +7,7 @@ hop, landing only on tiles the raider has seen; a pit wider than 2 cannot be thr
     plus our core; symmetry rules are bots/v16/symm.py (same functions as the bot)
   - goal each round: see a probe tile (symm.probe_tiles: unseen tiles whose sight can drop a candidate)
   - WALK: one step along the shortest path (unknown tiles counted open) to a tile that sees a probe tile
+  - ORE : as HOP, but the landing looks at unseen tiles within Chebyshev 2 of seen ore (V2 option (가), "광석 방향")
   - HOP : every 2 rounds a throw to the seen landing tile that sees the most probe tiles; if none sees one, the landing
           nearest a probe tile; if no launcher spot, walk
   - confirmed = one candidate left, or every candidate left puts the enemy core on the same tiles, or the enemy core
@@ -83,7 +84,22 @@ def run(W, H, full, core, ecore_true, pit, mode):
         sees = set()
         for p in probe:
             sees.update(tmpl.tiles(W, H, p, VIS))
-        if mode == "hop":
+        if mode in ("hop", "ore"):
+            if mode == "ore":
+                # V2 (가) "광석 방향" as read here: unseen tiles within Chebyshev 2 of a seen ore tile (ore comes in fields,
+                # and an ore tile is evidence) are what a landing should look at
+                ores = [j for j in evid if env[j] in (3, 4)]
+                near_ore = set()
+                for o in ores:
+                    ox, oy = o % W, o // W
+                    for ddx in range(-2, 3):
+                        for ddy in range(-2, 3):
+                            a, b = ox + ddx, oy + ddy
+                            if 0 <= a < W and 0 <= b < H and env[b * W + a] == 0:
+                                near_ore.add(b * W + a)
+                look = near_ore if near_ore else probe
+            else:
+                look = probe
             best = None
             x, y = pos % W, pos // W
             for dx, dy in tmpl.ORTHO:
@@ -101,13 +117,13 @@ def run(W, H, full, core, ecore_true, pit, mode):
                         s, t = (x, tx) if pit[0] == "x" else (y, ty)
                         if (s < pit[1] and t > pit[1] + pit[2] - 1) or (t < pit[1] and s > pit[1] + pit[2] - 1):
                             continue
-                    n = sum(1 for q in tmpl.tiles(W, H, T, VIS) if q in probe)
+                    n = sum(1 for q in tmpl.tiles(W, H, T, VIS) if q in look)
                     tx, ty = T % W, T // W
-                    dmin = min(((tx - p % W) ** 2 + (ty - p // W) ** 2 for p in probe), default=0)
+                    dmin = min(((tx - p % W) ** 2 + (ty - p // W) ** 2 for p in look), default=0)
                     key = (n, -dmin)
                     if best is None or key > best[0]:
                         best = (key, T)
-            cur = min(((x - p % W) ** 2 + (y - p // W) ** 2 for p in probe), default=0)
+            cur = min(((x - p % W) ** 2 + (y - p // W) ** 2 for p in look), default=0)
             if best is not None and (best[0][0] > 0 or -best[0][1] < cur):
                 hops += 1
                 landing = best[1]
@@ -140,9 +156,10 @@ def run(W, H, full, core, ecore_true, pit, mode):
 
 def main():
     files = sys.argv[1:]
-    res = {"walk": [], "hop": []}
-    never = {"walk": 0, "hop": 0}
-    wrong = {"walk": 0, "hop": 0}
+    MODES = ("walk", "hop", "ore")
+    res = {k: [] for k in MODES}
+    never = {k: 0 for k in MODES}
+    wrong = {k: 0 for k in MODES}
     hopn = []
     for f in files:
         m = mc.read(f)
@@ -153,7 +170,7 @@ def main():
         pit = (p["axis"], p["at"], p["width"]) if p else None
         line = [os.path.basename(f)[:-6], "%dx%d" % (W, H), "truth=" + ",".join(truth_syms(W, H, full, cores))]
         for team in (0, 1):
-            for mode in ("walk", "hop"):
+            for mode in MODES:
                 r, how, hops, ok = run(W, H, full, cores[team], cores[1 - team], pit, mode)
                 if r is None:
                     never[mode] += 1
@@ -164,7 +181,7 @@ def main():
                     hopn.append(hops)
                 line.append("%s%d:%s/%s%s" % (mode[0], team, r, how, "" if ok else "!WRONG"))
         print(" ".join(line))
-    for mode in ("walk", "hop"):
+    for mode in MODES:
         q = sorted(res[mode])
         print("\n%s: sides %d, confirmed %d, never by r%d %d, WRONG %d" % (mode, len(q) + never[mode], len(q), RMAX,
                                                                           never[mode], wrong[mode]))
