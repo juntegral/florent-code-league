@@ -11,8 +11,7 @@ results there (dev pairs, docs/build-v16-2026-12-02.md 10), so these two keep th
 goal_field() / open_tile() (the launcher planner, hop.py) also read the terrain guess mem._nf, never written into
 mem.env (writing the pit into mem.env changed what builders explore: dev island games 4 lost):
   1 the pit is known from round 0 (ct.get_pit()): its void tiles;
-  2 once the map's symmetry is known (one of mem.syms left, or the enemy core seen) an unseen tile takes the terrain of
-    its mirror tile when that one has been seen.
+  (the mirror fill of unseen tiles was removed 2026-12-03: recorded tiles only, user ruling)
 Tiles next to a known enemy spike are left out while another walk exists (the spike's 8-tile reach, "Spike").
 
 chain_field(): multi-source breadth-first from every receiver (own conveyors, the own core) outward over tiles a conveyor
@@ -24,34 +23,16 @@ from const import CD, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_CONV, K_CORE, K_MIN
 INF = 9999
 
 
-# ---------------------------------------------------------------- terrain memory with the pit and the mirror
+# ---------------------------------------------------------------- terrain memory with the pit (recorded tiles only)
 def prep(mem):
-    """The terrain guess mem._nf for unseen tiles: the pit's void tiles (once), the mirror fill (once per round)."""
+    """mem._nf for unseen tiles: the pit's void tiles from ct.get_pit() (once). No mirror fill (2026-12-03)."""
     if not hasattr(mem, "_nf"):
         mem._nf = bytearray(mem.N)
         mem._nf_sym = None
         mem._nf_r = -1
         _pit_fill(mem)
-    if mem._nf_r == mem.round:
-        return
-    mem._nf_r = mem.round
-    s = sym_of(mem)
-    if s is None:
-        return
-    env, nf = mem.env, mem._nf
-    tiles = range(mem.N) if mem._nf_sym != s else mem.vis
-    if mem._nf_sym != s:
-        for i in range(mem.N):
-            nf[i] = 0
-        _pit_fill(mem)
-        mem._nf_sym = s
-    image = mem.image
-    for i in tiles:
-        e = env[i]
-        if e:
-            j = image(i, s)
-            if not env[j]:
-                nf[j] = e
+    # 2026-12-03 user ruling: planning uses recorded tiles only - the mirror fill is gone, the pit stays (ct.get_pit()
+    # is a fact given at round 0, not a guess).
 
 
 def _pit_fill(mem):

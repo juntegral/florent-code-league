@@ -67,6 +67,11 @@ class RaidMixin:
         here = self.me(ct)
         ec = m.enemy_core_guess()
         if ec is None:
+            # symmetry not settled (symm.py): look, do not assume - walk to the nearest tile whose sight drops a candidate
+            probe = m.sym_probe()
+            if probe and self.go(ct, probe):
+                self.mark(ct, "RAID.probe", len(m.syms))
+                return True
             return False
         rj = getattr(self, "rj", None)
         # 1 hold: stand by our spike and heal it while it still has prey

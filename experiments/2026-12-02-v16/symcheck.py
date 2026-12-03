@@ -43,14 +43,29 @@ def truth(g, k, cs):
     return {n for n, f in cs.items() if all(k.get(t) == k.get(f(*t)) for t in tiles)}
 
 
-def run(path, pit, rmax):
+ENVC = {"0": 1, "1": 2, "2": 3, "4": 4, "5": 5}
+
+
+def run_bot_rule(path, rmax):
+    """Same rules as the bot (bots/v16/symm.py): replay each team's vision into an env array and call symm."""
+    import importlib
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../bots/v16"))
+    symm = importlib.import_module("symm")
     g = Game(path)
-    cs = cands(g.w, g.h)
-    k = kinds(g, pit)
-    tr = truth(g, k, cs)
+    W, H = g.w, g.h
+    full = bytearray(W * H)
+    for y, row in enumerate(g.rows):
+        for x, c in enumerate(row):
+            full[y * W + x] = ENVC.get(c, 1)
+    cores = {e["team"]: (e["x"], e["y"]) for e in g.entities(0) if e["kind"] == "core"}
+    k = kinds(g, False)
+    tr = truth(g, k, cands(W, H))
     out = []
     for team in ("A", "B"):
-        seen, alive, conf = set(), set(cs), None
+        other = "B" if team == "A" else "A"
+        env = bytearray(W * H)
+        syms, core, ecore, conf = list(symm.SYMS), cores[team], None, None
+        etiles = {(cores[other][1] + b) * W + cores[other][0] + a for a in (0, 1) for b in (0, 1)}
         for r in range(min(rmax, len(g.d["rounds"]))):
             for e in g.entities(r):
                 if e["team"] != team or e["kind"] not in VISION:
@@ -59,27 +74,49 @@ def run(path, pit, rmax):
                 src = [(e["x"] + a, e["y"] + b) for a in (0, 1) for b in (0, 1)] if e["kind"] == "core" else [(e["x"], e["y"])]
                 for sx, sy in src:
                     d = int(r2 ** 0.5)
-                    for y in range(max(0, sy - d), min(g.h, sy + d + 1)):
-                        for x in range(max(0, sx - d), min(g.w, sx + d + 1)):
-                            if (x - sx) ** 2 + (y - sy) ** 2 <= r2:
-                                seen.add((x, y))
-            for n in list(alive):
-                f = cs[n]
-                for t in seen:
-                    if t in k:
-                        u = f(*t)
-                        if u in seen and k.get(u) != k[t]:
-                            alive.discard(n)
-                            break
-            if len(alive) == 1 and conf is None:
-                conf = (r, next(iter(alive)))
+                    for y in range(max(0, sy - d), min(H, sy + d + 1)):
+                        for x in range(max(0, sx - d), min(W, sx + d + 1)):
+                            i = y * W + x
+                            if (x - sx) ** 2 + (y - sy) ** 2 <= r2 and env[i] == 0:
+                                env[i] = full[i]
+                                if i in etiles:
+                                    ecore = cores[other]
+                                if len(syms) > 1:
+                                    syms = symm.check_tile(syms, env, W, H, i)
+            if len(syms) > 1:
+                syms = symm.check_core(syms, env, W, H, core, ecore)
+            agreed = symm.agreed_core(syms, W, H, core, ecore)
+            if conf is None and (len(syms) == 1 or agreed is not None):
+                conf = (r, ",".join(syms), agreed)
                 break
-        out.append((team, conf, alive, len(seen)))
+        # correct: every candidate left holds on the whole map, or the agreed core is the real enemy core
+        ok = conf is not None and (all(s2 in tr for s2 in conf[1].split(",")) or conf[2] == cores[other])
+        out.append((team, conf, ok))
     return g, tr, out
 
 
 def main():
     a = sys.argv[1:]
+    if "--bot-rule" in a:
+        files = [f for f in a if f.endswith(".replay26")]
+        rmax = int(a[a.index("--max-round") + 1]) if "--max-round" in a else 200
+        rounds, never, false = [], 0, 0
+        for f in files:
+            g, tr, out = run_bot_rule(f, rmax)
+            for team, conf, ok in out:
+                if conf is None:
+                    never += 1
+                else:
+                    rounds.append(conf[0])
+                    false += (not ok)
+                print("%s %dx%d %s truth=%s use=%s %s" % (os.path.basename(f)[:20], g.w, g.h, team, ",".join(sorted(tr)), conf,
+                                                         "OK" if ok else ("WRONG" if conf else "-")))
+        q = sorted(rounds)
+        print("\nbot rule summary: team-games %d, usable %d, never by r%d %d, FALSE %d" % (len(q) + never, len(q), rmax, never, false))
+        if q:
+            print("round usable: median %s, p90 %s, max %s, mean %.1f" % (statistics.median(q), q[int(0.9 * (len(q) - 1))], q[-1],
+                                                                          statistics.mean(q)))
+        return
     pit = "--pit" in a
     rmax = 200
     if "--max-round" in a:

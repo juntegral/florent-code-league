@@ -1,12 +1,18 @@
 """Per-unit map memory, built only from what this unit has sensed (docs/build-v16-2026-12-02.md 2.1).
 
 Flat arrays indexed i = y*W + x. Static terrain is read once per tile; buildings and bots are refreshed for every tile in
-vision each turn. Symmetry (rotation / mirror x / mirror y) is narrowed from seen terrain and used only to guess where the
-enemy core is."""
+vision each turn. Symmetry (rotation / mirror x / mirror y) is narrowed from seen core, wall and ore only (symm.py) and gives the enemy
+core only once every candidate left agrees. tmpl.board(mem) turns these arrays into the template board (tmpl.py)."""
 from fcode import EntityType, Position
 
+import symm
+import tmpl
 from const import (CD, D8, E_UNK, E_WALL, E_VOID, ENV_CODE, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
                    KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS)
+
+
+assert (symm.E_UNK, symm.E_WALL, symm.E_TI, symm.E_VOLT) == (E_UNK, E_WALL, 3, 4)
+assert (tmpl.K_CORE, tmpl.K_HARV, tmpl.K_MINE, tmpl.E_VOID) == (K_CORE, K_HARV, K_MINE, E_VOID)
 
 
 class Mem:
@@ -30,7 +36,8 @@ class Mem:
         self.ebuild = {}                  # enemy non-turret building tile -> (kind, round)  (barriers, conveyors, harv)
         self.core = None                  # own core top-left (x, y)
         self.ecore = None                 # enemy core top-left when seen
-        self.syms = ["rot", "mx", "my"]
+        self.syms = list(symm.SYMS)
+        self.evid = set()                 # seen wall / ore tiles (symmetry evidence, symm.py)
         self.round = 0
         self.ore = set()                  # ore tiles known (Ti and Voltium)
         self.pit = None
@@ -104,43 +111,19 @@ class Mem:
 
     # ---------------------------------------------------------------- symmetry
     def image(self, i, s):
-        x, y = i % self.W, i // self.W
-        if s == "rot":
-            return (self.H - 1 - y) * self.W + (self.W - 1 - x)
-        if s == "mx":
-            return y * self.W + (self.W - 1 - x)
-        return (self.H - 1 - y) * self.W + x
+        return symm.image(self.W, self.H, i, s)
 
     def core_image(self, s):
-        x, y = self.core
-        if s == "rot":
-            return (self.W - 2 - x, self.H - 2 - y)
-        if s == "mx":
-            return (self.W - 2 - x, y)
-        return (x, self.H - 2 - y)
-
-    def _sym_check(self, i):
-        e = self.env[i]
-        keep = []
-        for s in self.syms:
-            j = self.image(i, s)
-            ej = self.env[j]
-            if ej == E_UNK or ej == e:
-                keep.append(s)
-        if keep and len(keep) != len(self.syms):
-            self.syms = keep
+        return symm.core_image(self.W, self.H, self.core, s)
 
     def enemy_core_guess(self):
-        """Known enemy core, else the image of ours under the first symmetry still standing."""
-        if self.ecore is not None:
-            return self.ecore
-        if self.core is None:
-            return None
-        for s in self.syms:
-            c = self.core_image(s)
-            if c != self.core:
-                return c
-        return None
+        """The enemy core when seen, or when every symmetry candidate left agrees on it (symm.py); else None.
+        Nothing is assumed while the candidates disagree (user ruling 2026-12-02 21:0x)."""
+        return symm.agreed_core(self.syms, self.W, self.H, self.core, self.ecore)
+
+    def sym_probe(self):
+        """Unseen tiles whose sight would drop a symmetry candidate (symm.probe_tiles)."""
+        return symm.probe_tiles(self.syms, self.env, self.W, self.H, self.evid, self.core)
 
     # ---------------------------------------------------------------- sensing
     def sense(self, ct, r):
@@ -159,8 +142,10 @@ class Mem:
                 env[i] = e
                 if e == 3 or e == 4:
                     self.ore.add(i)
+                if e == E_WALL or e == 3 or e == 4:
+                    self.evid.add(i)
                 if len(self.syms) > 1:
-                    self._sym_check(i)
+                    self.syms = symm.check_tile(self.syms, env, W, self.H, i)
         self.vis = vis
         # remember what stood here before, to see own pieces go missing
         prev_own = {}
@@ -246,6 +231,8 @@ class Mem:
                 ebot[i] = u
         self.ebot = ebot
         self.obot = obot
+        if len(self.syms) > 1:
+            self.syms = symm.check_core(self.syms, env, W, self.H, self.core, self.ecore)
 
     # ---------------------------------------------------------------- tile questions
     def walkable(self, i):
