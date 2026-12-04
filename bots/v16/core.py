@@ -10,7 +10,7 @@ import raid
 import sentry
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
-                   T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
+                   N_CLAIM, T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
@@ -324,6 +324,12 @@ class Core:
         m = self.mem
         alone = self.heal >= 3 and r - self.last_hit < 6 and ti >= cost + 10 and \
             not any(m.core_cheb(i, m.core) <= 3 for i in m.obot)
+        # one claim word per builder (N_CLAIM = 8, comms): with every claim slot live a new builder shares a slot with a
+        # live one (its claims, heartbeat and the alive count all merge), and alive() (claims + recent spawns) never
+        # reaches sentry.SENTRY_MAX = 12, so sentries and reinforcement raiders were spawned past it (local gotland A
+        # vs v75 seed 1: 17 builders, 357 slot-sharing samples). No spawn then, but for a core under fire alone
+        if alive >= N_CLAIM and not alone:
+            return
         # a sentry asked for by a builder whose ledger says it pays (sentry.py)
         post = None
         if not alone and not (self.spike_open and ti < cost + ct.get_spike_cost()):
