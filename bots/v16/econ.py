@@ -676,18 +676,6 @@ class EconMixin:
             if any(v in conn or v in foot for v, d in m.nb4(h)):
                 ok = True
                 break
-        if not ok and self.cut_only():
-            # a cut, not a dead economy: a standing harvester of ours waits behind a lost conveyor (3 Ti from feeding
-            # the core again). Read as earning, so the cut does not switch every builder to the zero-income mode
-            # (defense.hold keeps a harvester's price from every other spend, first-ore priorities): that hold would
-            # keep back the spike answer that frees the line. Server v150 vs v149 same seats: Merch A 4 -> 0, TF A
-            # 6 -> 3 after the hold (9a87dc4) went in; local v150 set: zero-income marks in 56 of 62 games, most
-            # after the first line stood (scratchpad rr/zi.py on E36).
-            ok = True
-            if getattr(self, "_cut_mk", -99) <= m.round - 25:
-                self._cut_mk = m.round
-                if getattr(self, "ct", None) is not None:
-                    self.mark(self.ct, "ECON.cutonly", "n=%d" % len(m.broken))
         self._earn, self._earn_r = ok, m.round
         return ok
 

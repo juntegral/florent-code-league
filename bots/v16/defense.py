@@ -302,6 +302,15 @@ class DefenseMixin:
         the game at once, an empty economy only loses the tiebreak at r1000."""
         if self.earning() or self.core_fire() or (self.alarm >= 100 and self.gun_now(r)):
             return 0
+        if self.cut_only():
+            # a cut, not a dead economy: a standing harvester of ours waits behind a lost conveyor (3 Ti from feeding
+            # the core again), so the hold would keep back the spike answer that frees the line (user 2026-12-04 19:0x
+            # "버퍼링"). Server v150 vs v149 same seats after the hold went in: Merch A 4 -> 0, TF A 6 -> 3. Only here:
+            # read into econ.earning() for every caller it flipped 4 local games W -> L, 0 L -> W (sE37 vs sE39).
+            if getattr(self, "_cut_mk", -99) <= r - 25:
+                self._cut_mk = r
+                self.mark(ct, "ECON.cutonly", "n=%d" % len(self.mem.broken))
+            return 0
         h = ct.get_harvester_cost()
         if getattr(self, "_zi_r", -99) <= r - 25:
             self._zi_r = r
