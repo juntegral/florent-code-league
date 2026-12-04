@@ -265,6 +265,13 @@ class DefenseMixin:
         # N/E/S/W, docs 990), up to 4 steps, known walkable tiles with no builder; then the same with our own barriers
         # passable, the one on the first step destroyed (free, no action cooldown, docs 1040). Run each round in
         # reach, so the walk goes on from where it stands. Never a spike / harvester / launcher of ours.
+        # only in an enemy spike's reach (the 14 deaths): a launcher's pick-up tiles or a turret's line do not strike
+        # a builder standing still the same way, and a raider holding by its raid spike there walked off into a dead
+        # end the enemy closed with a spike (local aland A vs v75 seed 1, r50-55: our raid spike then destroyed)
+        et = m.eturret
+        if not any(et[j][0] == K_SPIKE for j in m.nb8(here) if j in et) and \
+                not (here in et and et[here][0] == K_SPIKE):
+            return False
         occ = m.obot | set(m.ebot)
         dz = self.danger
         env, bk, bt = m.env, m.bk, m.bt
