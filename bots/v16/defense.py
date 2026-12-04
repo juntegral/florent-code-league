@@ -108,7 +108,17 @@ class DefenseMixin:
         ring = set()
         for t in foot:
             ring |= {v for v in self.stand_tiles(t) if v not in foot}
-        if self.go(ct, ring):
+        # The core is being shot (need >= 3: 4+ HP a round) and the only walk to a safe ring tile crosses an enemy
+        # spike's reach: the healer crosses (a spike hits 12 every 4 rounds; a builder with 28+ HP takes at most two
+        # of them on a walk of a few tiles) and s_safety does not step it back while it does (djob "cross"). The goal
+        # stays a safe ring tile, so it heals out of reach once there. Without this no healer came: server v137 Merch
+        # dovre A r332-386, sentinel (3,8) on core (2,2), the safe ring tiles (2,1)/(3,1) reachable only through the
+        # reach of enemy spikes (2,5)/(0,3); our builder at (1,7) 6 steps off walked away, 0 heals, 28 shots, core 500
+        # -> 0 with 75-108 Ti in hand (go() refused the first step into a reach from a safe tile; s_safety).
+        cross = self.heal_need >= 3 and ct.get_hp() >= 28
+        if self.go(ct, ring, cross=cross):
+            if cross and self.me(ct) in self.danger:
+                self.djob["cross"] = r
             return (c0, J_HEAL)
         return False
 
@@ -117,6 +127,10 @@ class DefenseMixin:
         if here not in self.danger:
             return False
         if self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike":
+            return False
+        # a healer crossing a spike's reach to a safe ring tile of the shot core (s_healcore) walks on
+        if self.djob is not None and self.djob.get("k") == "heal" and self.djob.get("cross", -9) >= r - 1 \
+                and self.heal_need >= 3:
             return False
         m = self.mem
         goals = set()

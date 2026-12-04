@@ -69,10 +69,11 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         self.stats[tag] = self.stats.get(tag, 0) + 1
         log.dl(ct, tag, *a)
 
-    def go(self, ct, goals, avoid_danger=True, hop_ti=0, hop_lam=None):
+    def go(self, ct, goals, avoid_danger=True, hop_ti=0, hop_lam=None, cross=False):
         """One step toward the nearest goal. True when a move was made. hop_ti > 0: launcher hops may spend up to that
         much Ti when they reach the goal sooner (hop.route, hop_lam its round price); a hop in progress (mem._hop) is
-        carried on first."""
+        carried on first. cross: the goals are safe but the only walk to them crosses an enemy spike's reach, and the
+        caller takes that walk (the first step into the reach is not refused; s_healcore)."""
         if not goals:
             return False
         m = self.mem
@@ -94,7 +95,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         # scratchpad agC/losses.md 5). Not out in the field: local aland v75 seed 1, our raider held at (19,27) at r75
         # lost its raid spike and the game (core killed r667; won r367 when it crossed)
         fight = self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike"
-        stay = not fight and m.core is not None and m.core_cheb(here, m.core) <= HOME_POCKET
+        stay = not fight and not cross and m.core is not None and m.core_cheb(here, m.core) <= HOME_POCKET
         res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None, stay=stay)
         if res is None or res[0] < 0:
             return False
@@ -116,7 +117,9 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         if avoid_danger and res[0] >= 0 and here not in self.danger:
             dx, dy = CD[res[0]]
             if m.spike_danger(here + dy * m.W + dx):
-                return False
+                if not cross:
+                    return False
+                self.mark(ct, "GO.cross", m.xy(here + dy * m.W + dx))
         d = CARD[res[0]]
         if ct.can_move(d):
             ct.move(d)
