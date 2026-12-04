@@ -970,6 +970,9 @@ class DefenseMixin:
         # r811-818, a tile 5 away by Manhattan stood behind both sentinels' fire lines, our builder walked off to it
         field = self.walk_field(here) if own else None
         cands = {}
+        covs = {}
+        oncore = [i for i, (k, rr) in m.eturret.items() if k in (K_SENT, K_GUN) and m.round - rr <= 5
+                  and self.hits_core(i, k)] if own else []
         for s in m.nb8(t):
             mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
             # not the tile we stand on (no build there, act_bot alike): stepping off to a stand of it made another
@@ -1008,8 +1011,16 @@ class DefenseMixin:
             # that also reaches the healer's tile comes before a shorter walk (server d147-d152: 41 of 140 sentinels
             # on our core healed, 336 heals, every healer Chebyshev 1 from its sentinel; experiments/2026-12-04-sentdef)
             hh = sum(1 for j in healers if m.cheb(j, s) <= 1)
-            sc = (0, int(inl), -hh, steps, -hits) if field is not None else (int(mine), int(inl), -hits, steps)
+            # H10 (user 2026-12-04 21:2x): v75 stands its sentinels on our core in waves of 3-8 within 10-20 rounds; in
+            # all 13 core-kill losses of local E48 (HEAD 92827ee) a free tile touched 2-3 of them at the wave's peak,
+            # our spike touched 1 in 12 (experiments/2026-12-04-ideas/batch7.md). One spike strikes all 8 tiles
+            # (docs/florent-docs.md 1092), so a site touching one more turret on our core is worth 4 steps: a live
+            # sentinel puts 9 a round on the core, 36 over 4 rounds, against one more spike's price and scale step.
+            # Only turrets shooting our core count (walls / conveyors do not: the senja B r173 lesson above holds).
+            cov = max(1, sum(1 for j in oncore if m.cheb(j, s) <= 1))
+            sc = (0, int(inl), -hh, steps - 4 * (cov - 1), -hits) if field is not None else (int(mine), int(inl), -hits, steps)
             cands[s] = (sc, stands, steps)
+            covs[s] = cov
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
         keep = self.keep_pick(("spk", t), m.round, {s: v[0] for s, v in cands.items() if v[2] <= 12})
@@ -1025,7 +1036,8 @@ class DefenseMixin:
             if ct.can_build_spike(q):
                 ct.build_spike(q)
                 self.mark(ct, tag, m.xy(best), "vs", m.xy(t), "healers=%d/%d" % (
-                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)), *getattr(self, "_wnote", ()))
+                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)), "cov=%d" % covs.get(best, 1),
+                    *getattr(self, "_wnote", ()))
                 log.dot(ct, q, (255, 0, 0))
                 return (t, J_DEF)
             return False
