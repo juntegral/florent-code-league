@@ -419,6 +419,12 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             # at r344 on the gap (18,13) of our line kept harvesters (23,4),(24,4) cut to r996 (agent agE chainend)
             if t in m.net or t in m.broken:
                 continue
+            # nor on ore (only an empty tile, as holes / raid_mine): a mine there takes the tile our harvester needs.
+            # Server v147 Coreflood B samso: our trap mine on our Voltium ore (16,14) at r34 where v145 built the
+            # harvester that fed 4 sentinels and the core kill at r103; v147 had no second Voltium harvester and 0
+            # sentinels (experiments/2026-12-04-v147diag/results.txt 2)
+            if m.env[t] != E_EMPTY:
+                continue
             # nor on our core's ring (its inlets: a mine there takes the tile a conveyor needs) or a tile whose block
             # cuts our walks or lies on our line (cuts): local b081_mx_25x25 A, our trap mines on (10,7) r71, (10,8)
             # r74 and an own mine on inlet (8,6) of core (8,7) (health check 2026-12-04)

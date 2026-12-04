@@ -805,7 +805,10 @@ class EconMixin:
         if best is not None:
             self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
-        nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
+        # a Voltium harvester with no path to the core delivers nothing: it does not count against volt_need (its
+        # relink is the orphan step above). Server v147 Coreflood B samso: one Voltium harvester (15,15) from r26,
+        # 30 Voltium collected in the game, 0 sentinels (results.txt 2)
+        nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken and self.linked(h))
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
         self.ammo_stock = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         vneed = self.volt_need()
