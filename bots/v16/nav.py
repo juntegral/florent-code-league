@@ -283,7 +283,13 @@ def expose_ctx(mem, hc, cc):
     if getattr(mem, "_expo_fkey", None) == fkey:
         ours, theirs = mem._expo_f
     else:
-        ours = walk_dist_field(mem, mem.idx(*mem.core), W * H)
+        # ours is kept as soon as it is done (_expo_fpart), so a turn cut off in theirs does not walk ours again
+        fp = getattr(mem, "_expo_fpart", None)
+        if fp is not None and fp[0] == fkey:
+            ours = fp[1]
+        else:
+            ours = walk_dist_field(mem, mem.idx(*mem.core), W * H)
+            mem._expo_fpart = (fkey, ours)
         theirs = walk_dist_field(mem, mem.idx(*ec), W * H) if ec is not None and mem.inb(*ec) else {}
         mem._expo_fkey, mem._expo_f = fkey, (ours, theirs)
     RT = ledger.RATE * (ledger.RESPONSE + ledger.SPIKE_LIFE)
