@@ -812,6 +812,8 @@ class EconMixin:
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
         self.ammo_stock = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         vneed = self.volt_need()
+        vf = getattr(self, "vflow", None)
+        vflow = self.phase == SIEGE and vf is not None and vf[0] > 0 and nvolt < min(vneed, vf[1])
         best, bsc, bL = None, None, 0
         # ore left by plan_chain because every route to it closes a free inlet (ban "seal") comes only after the rest
         sealed = {o for o in cands if self.ban.get(("seal", o), -1) > r}
@@ -837,13 +839,15 @@ class EconMixin:
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
-            sc = (o in sealed, sc)
+            # short of the Voltium flow that beats the enemy core's heal (volt_need, ECON.vflow): Voltium first
+            sc = (o in sealed, not (vflow and m.env[o] == E_VOLT), sc)
             if bsc is None or sc < bsc:
                 best, bsc, bL = o, sc, L
         if best is None:
             return None
         seal_ok = best in sealed
-        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc[1], "seal" if seal_ok else "")
+        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc[2], "seal" if seal_ok else "",
+                  "vflow" if vflow and m.env[best] == E_VOLT else "")
         return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL, "seal_ok": seal_ok}
 
     def reaim(self, ct, r, ofield, claimed):
@@ -924,6 +928,44 @@ class EconMixin:
                     "path": path[::-1] + [(c, d)]}
         return None
 
+    def note_heal(self, ct, r):
+        """SIEGE, every turn the enemy core is in sight: its healers, in builders' worth of HEAL_AMOUNT a round (a
+        builder heals one orthogonally adjacent tile once a round, docs/florent-docs.md heal). Two readings, the larger
+        kept for this SIEGE period: (a) enemy builders on or orthogonally beside a core tile now; (b) the core's HP rise
+        since the last sight, a round's worth (a rise is heal minus our damage, so this reads low while we hit it).
+        Server v147 Fable B fano r118-r176: the core gained 40 every 2 rounds with no shot of ours = 20 a round = 5
+        builders (experiments/2026-12-04-v147diag/siege.py)."""
+        m = self.mem
+        hb = getattr(self, "hb", None)
+        if hb is None or hb[0] != self.since or self.phase != SIEGE:
+            hb = self.hb = (self.since, 0)
+        ec = m.ecore
+        if self.phase != SIEGE or ec is None:
+            return
+        foot = [t for t in m.core_tiles(ec) if m.bk[t] == K_CORE and m.bt[t] == T_ENEMY]
+        bid = next((m.bid[t] for t in foot if t in m.bid), None)
+        if bid is None:
+            return                            # not in sight this turn
+        reach = set(foot)
+        for t in foot:
+            reach.update(v for v, _ in m.nb4(t))
+        n = sum(1 for i in m.ebot if i in reach)
+        try:
+            hp = ct.get_hp(bid)
+        except Exception:
+            return
+        prev = getattr(self, "ehp", None)
+        meas = 0
+        if prev is not None and prev[2] == self.since and hp > prev[1] and r > prev[0]:
+            meas = -(-(hp - prev[1]) // ((r - prev[0]) * GameConstants.HEAL_AMOUNT))
+        self.ehp = (r, hp, self.since)
+        self.hb = (self.since, max(hb[1], n, meas))
+
+    def heal_word(self):
+        """The enemy core's healers this builder has seen in this SIEGE period (note_heal), for its claim word."""
+        hb = getattr(self, "hb", None)
+        return min(31, hb[1]) if hb is not None and hb[0] == self.since else 0
+
     def volt_need(self):
         """Voltium harvesters worth having: what our standing ammo turrets burn, at least one off race maps (the ammo
         for one sentinel counter, defense). A harvester gives 10 Voltium every 4 rounds (R-HAR-02) = 5 ammo a round
@@ -958,6 +1000,30 @@ class EconMixin:
             flags = self.board.siege_flags(m.round)
             if flags:
                 burn += sent * max(0, max(hw[1], flags) - stand)
+            # flow beats heal: the siege kills only if our sustained fire outruns the enemy builders' heals, n sentinels
+            # doing SENTINEL_DAMAGE every SENTINEL_FIRE_COOLDOWN rounds against HEAL_AMOUNT per healer a round. The
+            # smallest such n: SENTINEL_DAMAGE * n > HEAL_AMOUNT * healers * SENTINEL_FIRE_COOLDOWN. A harvester's
+            # ammo (per, below) feeds exactly one sentinel's fire (sent), so n sentinels want n harvesters' worth.
+            # Capped at the sentinels standing or committed plus the next one (siege_pick builds it from the surplus
+            # with 30 ammo in hand) and at the Voltium ore we know. Server v147 Fable B fano: 5 healers (+20 a round)
+            # against 1 Voltium harvester (9 damage a round): the core went 56 -> 500 r123-r171 and our siege died;
+            # v146 with 3 Voltium harvesters killed it at r346 (user 2026-12-04 18:1x: Voltium counts only when spent)
+            vhb = getattr(self, "vhb", None)
+            if vhb is None or vhb[0] != self.since:
+                vhb, self.vflow = (self.since, 0), None
+            heal = max(vhb[1], self.board.siege_heal(m.round), self.heal_word())
+            self.vhb = (self.since, heal)
+            if heal:
+                G = GameConstants
+                nf = G.HEAL_AMOUNT * heal * G.SENTINEL_FIRE_COOLDOWN // G.SENTINEL_DAMAGE + 1
+                vore = sum(1 for o in m.ore if m.env[o] == E_VOLT)
+                nv = min(nf, max(hw[1], flags, stand) + 1, vore)
+                burn = max(burn, sent * nv)
+                last = getattr(self, "vflow", None)
+                if last != (heal, nv):
+                    self.vflow = (heal, nv)
+                    self.mark(self._ct, "ECON.vflow", "heal=%d" % heal, "nf=%d" % nf, "n=%d" % nv,
+                              "stand=%d" % stand, "flags=%d" % flags)
         per = 2 * GameConstants.STACK_SIZE // 4   # ammo a round from one Voltium harvester (a stack every 4 rounds)
         need = max(1, -(-burn // per))
         # until the stock holds one counter-sentinel kill per known enemy ammo turret (at least one), a second

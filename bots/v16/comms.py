@@ -1,5 +1,5 @@
 """The 16-slot team store (docs/build-v16-2026-12-02.md 2.3). Writes show from the next round (R-STORE-03)."""
-from const import (N_CLAIM, N_THREAT, S_CLAIM0, S_ECORE, S_SPAWN, S_STANCE, S_THREAT0)
+from const import (J_SIEGE, N_CLAIM, N_THREAT, S_CLAIM0, S_ECORE, S_SPAWN, S_STANCE, S_THREAT0)
 
 
 def age(r, stamp):
@@ -165,20 +165,31 @@ class Board:
 
     def put_claim(self, ct, slot, r, x, y, job, hint=0, siege=False):
         """Bit 26: siege work in SIEGE, a buildable siege tile held outside it (raid.py s_siege; core.py stance).
-        Bits 27-31: ore hint cell (hint_grid)."""
+        Bits 27-31: ore hint cell (hint_grid), or in a siege word (siege_word) the enemy core's healers (siege_heal)."""
         self.put(ct, S_CLAIM0 + slot, 1 | ((x & 63) << 1) | ((y & 63) << 7) | ((r & 1023) << 13) | ((job & 7) << 23)
                  | ((1 if siege else 0) << 26) | ((hint & 31) << 27))
 
     def hints(self, r, max_age, skip=-1):
-        """Ore-hint cell codes (hint_grid) carried by the fresh claim words of the other builders."""
+        """Ore-hint cell codes (hint_grid) carried by the fresh claim words of the other builders (not siege words:
+        their bits 27-31 carry the enemy core's heal, siege_heal)."""
         out = []
         for k in range(N_CLAIM):
             if k == skip:
                 continue
             v = self.words[S_CLAIM0 + k]
-            if (v & 1) and (v >> 27) & 31 and age(r, (v >> 13) & 1023) <= max_age:
+            if (v & 1) and (v >> 27) & 31 and age(r, (v >> 13) & 1023) <= max_age and not siege_word(v):
                 out.append((v >> 27) & 31)
         return out
+
+    def siege_heal(self, r, max_age=2):
+        """The most enemy-core healers (builders' worth of HEAL_AMOUNT a round, econ.note_heal) any fresh siege claim
+        word reports (bits 27-31 of a word with job J_SIEGE or the siege bit 26)."""
+        n = 0
+        for k in range(N_CLAIM):
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and siege_word(v) and age(r, (v >> 13) & 1023) <= max_age:
+                n = max(n, (v >> 27) & 31)
+        return n
 
     def siege_flags(self, r, max_age=2):
         n = 0
@@ -187,6 +198,11 @@ class Board:
             if (v & 1) and (v >> 26) & 1 and age(r, (v >> 13) & 1023) <= max_age:
                 n += 1
         return n
+
+
+def siege_word(v):
+    """A claim word of siege work: job J_SIEGE or the siege bit 26. Its bits 27-31 hold the heal count, not a hint."""
+    return ((v >> 23) & 7) == J_SIEGE or (v >> 26) & 1
 
 
 # ---------------------------------------------------------------- ore hints (claim word bits 27-31; bit 26 is the siege flag)

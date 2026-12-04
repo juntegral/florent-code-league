@@ -252,6 +252,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         self.last_pos = here
         self.probe_mines(ct, r, here)
         self.phase, self.since, self.home, self.heal_need, self.pulse_need, self.contact = b.stance()
+        self.note_heal(ct, r)         # econ.py: the enemy core's healers, when it is in sight in SIEGE
         ec = b.ecore()
         if m.ecore is None and ec is not None:
             m.ecore = ec
@@ -334,7 +335,10 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             self.djob = None
             self.mark(ct, "RECALL", "d=%d" % m.core_cheb(here, m.core))
         x, y = m.xy(claim[0])
-        b.put_claim(ct, self.slot, r, x, y, claim[1], hint, getattr(self, "sflag", -1) == r)
+        sw = getattr(self, "sflag", -1) == r
+        if sw or claim[1] == J_SIEGE:
+            hint = self.heal_word()       # a siege word carries the enemy core's healers (comms.siege_heal), not a hint
+        b.put_claim(ct, self.slot, r, x, y, claim[1], hint, sw)
 
     def note_throw(self, ct, r, src):
         """We jumped more than one step without a hop of our own: an enemy launcher beside src threw us. The tiles
