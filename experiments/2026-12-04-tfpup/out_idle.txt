@@ -1,0 +1,33 @@
+# run_tf.py idle (fidelity, unobstructed)
+games 14 bot /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/tfpup/idle/idle base /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/tfpup/idle/up/v75
+aland     A tf130_aland_A     L titanium_collected r1000 us     0 pup 12210 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1020/1110 4740/6130 12210/15160 | srv them titanium_collected r1000 pup_err 0
+dovre     A tf130_dovre_A     L core_destroyed     r460  us     0 pup  4920 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1680/1780 4920/5720 4920/12370 | srv them titanium_collected r1000 pup_err 0
+fano      A tf130_fano_A      L core_destroyed     r70   us     0 pup   130 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 130/240 130/240 130/240 | srv them core_destroyed r112 pup_err 0
+hallands  A tf130_hallands_A  L core_destroyed     r557  us     0 pup  4160 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1260/400 3550/590 4160/590 | srv us core_destroyed r336 pup_err 0
+lofoten   A tf130_lofoten_A   L core_destroyed     r444  us     0 pup  5370 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 2010/1960 5370/6310 5370/16770 | srv them titanium_collected r1000 pup_err 0
+samso     A tf130_samso_A     L core_destroyed     r72   us     0 pup   350 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 350/400 350/400 350/400 | srv them core_destroyed r79 pup_err 0
+tjorn     A tf130_tjorn_A     L core_destroyed     r72   us     0 pup   140 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 140/1040 140/1550 140/2800 | srv us titanium_collected r1000 pup_err 0
+aland     B tf133_aland_B     L titanium_collected r1000 us     0 pup 10750 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1020/500 4500/3340 10750/5930 | srv us core_destroyed r743 pup_err 0
+dovre     B tf133_dovre_B     L core_destroyed     r455  us     0 pup  3810 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1280/760 3810/760 3810/760 | srv us core_destroyed r259 pup_err 0
+fano      B tf133_fano_B      L core_destroyed     r77   us     0 pup   150 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 150/170 150/170 150/170 | srv them core_destroyed r146 pup_err 0
+hallands  B tf133_hallands_B  L core_destroyed     r572  us     0 pup  4290 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/130 3520/130 4290/130 | srv us core_destroyed r285 pup_err 0
+lofoten   B tf133_lofoten_B   L titanium_collected r1000 us     0 pup  7190 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1370/150 3620/150 7190/3310 | srv us titanium_collected r1000 pup_err 0
+samso     B tf133_samso_B     L core_destroyed     r149  us     0 pup  1140 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1140/1790 1140/2890 1140/2890 | srv us core_destroyed r296 pup_err 0
+tjorn     B tf133_tjorn_B     L core_destroyed     r72   us     0 pup   140 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 140/1310 140/1680 140/1680 | srv them core_destroyed r238 pup_err 0
+SUMMARY bot idle: wins 0/14, sum(our Ti - puppet Ti) -54750, tracebacks 0, tle 0
+
+# fid.py
+tf130_aland_A     idle   100:430/410 200:1020/1110 300:2230/2750 500:4740/6130 1000:12210/15160 ratio 0.81 | skip 41 (eco 9) late 7 (327 r) nothrow 0 | local L r1000
+tf130_dovre_A     idle   100:590/590 200:1680/1780 300:2930/3090 500:- 1000:- ratio 0.95 | skip 7 (eco 1) late 5 (22 r) nothrow 0 | local L r460
+tf130_fano_A      idle   100:- 200:- 300:- 500:- 1000:- ratio - | skip 0 (eco 0) late 0 (0 r) nothrow 0 | local L r70
+tf130_hallands_A  idle   100:500/370 200:1260/400 300:1950/500 500:- 1000:- ratio 3.90 | skip 4 (eco 3) late 0 (0 r) nothrow 0 | local L r557
+tf130_lofoten_A   idle   100:750/750 200:2010/1960 300:3260/3210 500:- 1000:- ratio 1.02 | skip 3 (eco 1) late 1 (10 r) nothrow 0 | local L r444
+tf130_samso_A     idle   100:- 200:- 300:- 500:- 1000:- ratio - | skip 0 (eco 0) late 0 (0 r) nothrow 0 | local L r72
+tf130_tjorn_A     idle   100:- 200:- 300:- 500:- 1000:- ratio - | skip 0 (eco 0) late 0 (0 r) nothrow 0 | local L r72
+tf133_aland_B     idle   100:430/310 200:1020/500 300:2000/1340 500:4500/3340 1000:- ratio 1.35 | skip 57 (eco 19) late 9 (270 r) nothrow 0 | local L r1000
+tf133_dovre_B     idle   100:460/460 200:1280/760 300:- 500:- 1000:- ratio 1.68 | skip 0 (eco 0) late 0 (0 r) nothrow 0 | local L r455
+tf133_fano_B      idle   100:- 200:- 300:- 500:- 1000:- ratio - | skip 1 (eco 0) late 0 (0 r) nothrow 0 | local L r77
+tf133_hallands_B  idle   100:190/130 200:870/130 300:- 500:- 1000:- ratio 6.69 | skip 5 (eco 4) late 0 (0 r) nothrow 0 | local L r572
+tf133_lofoten_B   idle   100:620/150 200:1370/150 300:2120/150 500:3620/150 1000:7190/3310 ratio 2.17 | skip 25 (eco 21) late 1 (1 r) nothrow 0 | local L r1000
+tf133_samso_B     idle   100:640/640 200:- 300:- 500:- 1000:- ratio 1.00 | skip 2 (eco 0) late 2 (38 r) nothrow 0 | local L r149
+tf133_tjorn_B     idle   100:- 200:- 300:- 500:- 1000:- ratio - | skip 0 (eco 0) late 0 (0 r) nothrow 0 | local L r72
