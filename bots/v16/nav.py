@@ -285,7 +285,7 @@ def chain_field(mem, cap=30, danger=None, lines=True):
             # core tile within cap conveyors: a full line has no slot left for a pulse (econ.s_pulse) and its next
             # harvester only queues, while a free inlet is a line of its own. Local gotland / varanger / b076 v75
             # (experiments/2026-12-04-health/results.txt 1): our joins and lines closed 3-6 of 8 inlets.
-            cost[c] = 2 * ld if ld + 1 < LINE_CAP else cap
+            cost[c] = int(round(2 * ld)) if ld + 1 < LINE_CAP else cap   # buckets are whole steps
             dx, dy = CD[d]
             cx, cy = c % W + dx, c // W + dy
             out[c] = cy * W + cx if (0 <= cx < W and 0 <= cy < H) else -1

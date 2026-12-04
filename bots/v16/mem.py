@@ -568,6 +568,9 @@ class Mem:
                 n += 1
             for u in trail:
                 inlet[u] = res
+        # a harvester beside several lines gives its stacks to them in turn (round robin, R-HAR-02): each line gets
+        # its share, 1 / (lines it touches). Counted whole on every line before, so local varanger A vs v75 read
+        # lines of 2.5 and 3.5 (replay) as 4+: no pulse site and no receiver all game, 40,280 Ti unspent at r1000.
         load = {}
         for h in self.harv:
             if h in self.broken:
@@ -575,9 +578,10 @@ class Mem:
             seen = set()
             for v, d in self.nb4(h):
                 i = inlet.get(v)
-                if i is not None and i not in seen:
+                if i is not None:
                     seen.add(i)
-                    load[i] = load.get(i, 0) + 1
+            for i in seen:
+                load[i] = load.get(i, 0) + 1.0 / len(seen)
         for i, rr in self.full.items():
             if self.round - rr <= 150:
                 load[i] = max(load.get(i, 0), LINE_CAP)
