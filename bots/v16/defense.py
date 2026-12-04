@@ -100,6 +100,13 @@ class DefenseMixin:
                 except Exception:
                     pass
                 keep = ct.get_spike_cost() if owed and hp >= 250 else 0
+                # ... and the 2 Ti of each builder of ours on the kill of a sentinel on our core (claims a round old):
+                # a hit takes 2 of its 40 HP for good, a heal gives back 4 of the 9 it takes each round. Server v139
+                # TF fano A r60-r212: four builders 2-4 tiles from sentinels (1,3)/(1,4), 675 core heals, Ti 0-15
+                # all the while, neither sentinel hit once (20 hits of 2 Ti kill one)
+                if hp >= 150:
+                    keep = max(keep, 2 * sum(1 for c in dcl if c in m.eturret and m.eturret[c][0] == K_SENT
+                                             and r - m.eturret[c][1] <= 5))
                 try:
                     if ct.get_global_resources() - 1 >= keep and ct.can_heal(p):
                         ct.heal(p)
@@ -489,8 +496,13 @@ class DefenseMixin:
             cut = self.cuts(s, line=not mine)
             if cut and not own:
                 continue
-            if self.inlet(s):
-                continue                      # our own spike would close the inlet it is there to open
+            # our own spike would close the inlet it is there to open; for a turret on our core (own) an inlet is the
+            # last choice, not none: a sentinel beside the core often has inlets as its only free neighbours. Server
+            # v141 TF hallands A r265-293: sentinel (2,0) on core (1,1), its free neighbours (1,0)/(3,1) both inlets,
+            # Ti over the spike price in 28 of 28 rounds, no spike, core 382 -> 0 (one inlet closed, destroy is free)
+            inl = self.inlet(s)
+            if inl and not own:
+                continue
             stands = self.stand_tiles(s)
             if not stands:
                 continue
@@ -501,10 +513,10 @@ class DefenseMixin:
             # a tile that splits our walks only for a turret on our core, and only when no other is within 4 steps: local
             # lofoten B vs v75 (1e783ba) r811-818, the tiles by (20,25) beside both sentinels split a corridor, the one
             # left had its only stand round their fire lines, our builder walked past them to heal
-            sc = (int(mine) if field is None else 0, -hits, dist + (4 if cut else 0) + (3 if mine else 0))
+            sc = (int(mine) if field is None else 0, int(inl), -hits, dist + (4 if cut else 0) + (3 if mine else 0))
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
-        if best is None or bsc[2] > 12:
+        if best is None or bsc[3] > 12:
             return False
         if here in bstand:
             q = m.pos(best)
@@ -562,7 +574,7 @@ class DefenseMixin:
             return self._site[1]
         goals = set()
         for s in m.nb8(t):
-            if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT) or not m.buildable(s) or self.inlet(s):
+            if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT) or not m.buildable(s):
                 continue
             goals |= self.stand_tiles(s)
         ok = False
@@ -593,6 +605,12 @@ class DefenseMixin:
         # or over it in 53 of the 117 rounds, over it + 10 in 6) while sentinel (14,10) shot our core; Fable fano B
         # (11,15) Ti reached the ~47 price at r195, + 10 only at r203 (the core died at r205). Prices estimated from
         # the replay's building counts (scratchpad agA/save.py).
+        # a healed one gets our gunner first (7 a round against a healer's 4; a spike's 3 a round loses to one heal):
+        # server v141 TF dovre A (4,5) r550-584, two spikes of ours beside it, 21 TF heals on it, alive at the core kill
+        if healed and m.bk[t] == K_SENT and self.gun_ok(ct, ti):
+            cs = self.counter_sentinel(ct, r, t, gun_only=True)
+            if cs:
+                return cs
         if nspk < 2 and ti >= ct.get_spike_cost():
             res = self.spike_beside(ct, t, "DEF.spike_by_turret", own=self.hits_core(t, m.bk[t]))
             if res:
@@ -607,7 +625,7 @@ class DefenseMixin:
         # the counter-sentinel is waited for (in place, for its titanium) only while the core is not being shot: local
         # fano B vs v75 seed 1 r88-104, the guard and the siege builder stood 16 rounds at their counter-sentinel tiles
         # 1-2 steps from two sentinels on our core with 48-72 Ti and 280 ammo, the core 284 -> 88, dead at r115
-        if (not strict and not self.heal_need) or ti >= ct.get_sentinel_cost():
+        if (not strict and not self.heal_need) or ti >= ct.get_sentinel_cost() or self.gun_ok(ct, ti):
             cs = self.counter_sentinel(ct, r, t)
             if cs:
                 return cs
@@ -892,9 +910,22 @@ class DefenseMixin:
             return (e, J_DEF)
         return False
 
-    def counter_sentinel(self, ct, r, t):
+    GUN_AMMO = 28          # 7 gunner shots of 4: 49 damage, a sentinel's 40 HP unhealed
+
+    def gun_ok(self, ct, ti):
+        """A gunner of ours is in reach of the purse: ammo for a kill and the gunner's price (base 20, a spike's)."""
+        return ct.get_global_ammo() >= self.GUN_AMMO and ti >= ct.get_gunner_cost()
+
+    def counter_sentinel(self, ct, r, t, gun_only=False):
         """An enemy sentinel / gunner by our pieces with our ammo in hand: our own sentinel on a tile whose line reaches
-        it (5 straight, 4 diagonal: R-TUR-02; the line is not blocked: R-SEN-03), facing it. Once per target."""
+        it (5 straight, 4 diagonal: R-TUR-02; the line is not blocked: R-SEN-03), facing it. Once per target.
+        Short of the sentinel's price (30 base) but with the gunner's (20 base, the same as a spike) and its ammo: our
+        gunner (7 a round, docs/florent-docs.md 1078) on a line 3 straight / 2 diagonal (radius^2 13) with nothing
+        between (walls, buildings and bots stop it), off the enemy turret's own line to our core (25 HP). A gunner
+        out-damages a healer (4 a heal) where a spike (12 every 4) does not, and it uses the ammo that otherwise lies
+        idle: server v141 vs TF A, our ammo 260-2,830 while sentinels shot our core in dovre, lofoten, samso and tjorn,
+        Ti under the sentinel price (100-115) in all of those rounds and under the spike's (63-97) in 70-95%; the
+        healed sentinels lived beside our spikes (dovre (4,5) 2 spikes, 21 TF heals; hallands (6,1) 21 heals)."""
         m = self.mem
         if m.bk[t] not in (K_SENT, K_GUN) or ct.get_global_ammo() < 30:
             return False
@@ -902,15 +933,44 @@ class DefenseMixin:
         if self.ban.get(("cs", t), -1) > r:
             return False
         tx, ty = m.xy(t)
+        # ... or one of our sentinels / gunners stands on a line in reach of it (the ban above is this builder's
+        # alone: local v16 vs puppet tf141_dovre_A r160-161, our sentinel (4,5) then our gunner (7,3) on the same
+        # enemy sentinel (7,2) in two rounds by two builders, Ti 195 -> 23)
+        for (dx, dy) in D8:
+            for n in range(1, (4 if dx and dy else 5) + 1):
+                sx, sy = tx - dx * n, ty - dy * n
+                if not m.inb(sx, sy):
+                    break
+                s = m.idx(sx, sy)
+                if m.bt[s] == T_OWN and (m.bk[s] == K_SENT or m.bk[s] == K_GUN and n <= (2 if dx and dy else 3)):
+                    return False
+        ti = ct.get_global_resources()
+        gun = gun_only or (ti < ct.get_sentinel_cost() and self.gun_ok(ct, ti))
         here = self.me(ct)
+        ray = set()                           # the enemy turret's directions that reach a core tile of ours
+        if gun and m.core is not None:
+            for c in m.core_tiles(m.core):
+                cx, cy = m.xy(c)
+                ddx, ddy = cx - tx, cy - ty
+                if ddx == 0 or ddy == 0 or abs(ddx) == abs(ddy):
+                    ray.add(((ddx > 0) - (ddx < 0), (ddy > 0) - (ddy < 0)))
         best, bsc, bstand, bdir = None, None, None, None
         for k, (dx, dy) in enumerate(D8):
-            reach = 4 if dx and dy else 5
+            if gun:
+                reach = 2 if dx and dy else 3
+                if (-dx, -dy) in ray:
+                    continue
+            else:
+                reach = 4 if dx and dy else 5
             for n in range(1, reach + 1):
                 sx, sy = tx - dx * n, ty - dy * n
                 if not m.inb(sx, sy):
                     break
                 s = m.idx(sx, sy)
+                if gun and n > 1:
+                    q = m.idx(tx - dx * (n - 1), ty - dy * (n - 1))     # the tile the shot crosses last
+                    if m.env[q] in (E_WALL, E_UNK) or m.bk[q] != K_NONE or q in m.ebot or q in m.obot:
+                        break
                 if not m.buildable(s) or s in m.ebot or s in m.obot or s in self.danger or self.cuts(s):
                     continue
                 if m.env[s] in (E_TI, E_VOLT):
@@ -921,10 +981,18 @@ class DefenseMixin:
                 dist = min(m.man(here, v) for v in stands)
                 if bsc is None or dist < bsc:
                     best, bsc, bstand, bdir = s, dist, stands, DIR8[k]
-        if best is None or bsc > 16:
+        if best is None or bsc > (8 if gun else 16):
             return False
         if here in bstand:
             p = m.pos(best)
+            if gun:
+                if ct.can_build_gunner(p, bdir):
+                    ct.build_gunner(p, bdir)
+                    self.ban[("cs", t)] = r + 20
+                    self.mark(ct, "HIT.gunner", m.xy(best), "vs", m.xy(t))
+                    log.dot(ct, p, (255, 128, 0))
+                    return (t, J_DEF)
+                return False
             if ct.can_build_sentinel(p, bdir):
                 ct.build_sentinel(p, bdir)
                 self.ban[("cs", t)] = r + 40
