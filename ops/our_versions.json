@@ -1,559 +1,559 @@
 {
- "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
- "active": null,
- "versions": {
-  "1": {
-   "bot": "bots/submit_v1",
-   "comms": "v1"
+  "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
+  "active": null,
+  "versions": {
+    "1": {
+      "bot": "bots/submit_v1",
+      "comms": "v1"
+    },
+    "2": {
+      "bot": "bots/v2",
+      "comms": "v2"
+    },
+    "3": {
+      "bot": "bots/v3",
+      "comms": "v3"
+    },
+    "5": {
+      "bot": "bots/v4d",
+      "comms": "v3"
+    },
+    "10": {
+      "bot": "bots/v11",
+      "comms": "v3"
+    },
+    "11": {
+      "bot": "bots/v12",
+      "comms": "v3",
+      "entry": "SHIP2",
+      "uploaded": "2026-11-22"
+    },
+    "12": {
+      "bot": "bots/v13",
+      "comms": "v3",
+      "entry": "SHIP3",
+      "uploaded": "2026-11-22"
+    }
   },
-  "2": {
-   "bot": "bots/v2",
-   "comms": "v2"
+  "13": "bots/v14",
+  "14": "bots/v14 (main.py = main_armC.py)",
+  "15": "bots/v15 SHIP3D+MARK (main_ship3d_mark.py)",
+  "16": "bots/v15 SHIP3D+line.hold (main_ship3d_hold.py)",
+  "17": "bots/v15 SHIP3D+chain.ring (main_ship3d_ring.py)",
+  "18": "bots/v15 SHIP3D+chain.path=risk (main_ship3d_risk.py)",
+  "19": "bots/v15 SHIP3D+MARK base, HEAD e24130f (arg9 base window)",
+  "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) — ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
+  "21": "bots/v15 SHIP3D+chain.ring fixed (main_ship3d_ring.py, 14772d1+)",
+  "22": "bots/v15 SHIP3D+strike.depart=fold installed-vs-installed (main_ship3d_fold.py)",
+  "23": "bots/v15 BASE20+chain.ring fixed (main_ship3d_ring20.py, HEAD 3d8719f code)",
+  "24": "bots/v15 BASE20+strike.depart=fold fixed (main_ship3d_fold20.py)",
+  "25": "bots/v15 BASE20+line.relay=True R3 (main_ship3d_relay20.py)",
+  "26": "bots/v15 BASE26+line.relay=act (P1) + claim.ghost=core (P5) PKG1 (main_pkg1.py, hash e10631aac0434cf3, HEAD 4a1bff0)",
+  "27": "bots/v15 BASE26 + claim.ghost=core (P5) + chain.ring=mine (M1) + claim.rekill=open (M2) PKG2 (main_pkg2.py, hash fb6bb7d646d37fc1, HEAD 645d4ed)",
+  "28": "bots/v15 BASE26 + raid.off (C1) + raid.pass (C2) + nav.launcher (C3) PKG3 (main_pkg3.py, hash 3cb0dfb6a75c2a8e, code 9c3b0b9)",
+  "29": "bots/v15 BASE26 + ring.cover=mine_any (K1) + line.relink=core (K2) PKG4 (main_pkg4.py, hash 643c39ad7441aeeb, code 4412e24)",
+  "30": "bots/v15 BASE26 + nav.launcher (C3) ACT30 (main_act30.py, hash f35987baff039162, code 2cbc09d); champion from 2026-11-27 19:4x UTC",
+  "31": "bots/v15 ACT30 + raid.off (C1) + ring.cover=mine_any (K1) + line.relink=core (K2) V31 (main_v31.py, hash 735a81f2b4abbaeb); champion from 2026-11-29 09:4x UTC",
+  "32": "bots/v15 V31 + line.live=stack + chain.path=risk V32B (main_v32b.py, hash 5c4a93c66edfcc42, code ea18a74 + entry); champion from 2026-11-29 12:xx UTC",
+  "33": "bots/v15 V32B + raid.pass (C2) + raid.order=ring + raid.again=300 V33X (main_v33x.py, hash ff17e7228ed0ba2a, code 7d605c5); champion from 2026-11-29 13:3x UTC",
+  "34": "bots/v15 V33X + unspike.on V34E (main_v34e.py, hash 0632cdf7b8f991ef, code 531177a); champion from 2026-11-29 13:4x UTC",
+  "35": "bots/v15 V34E + defense.rush + defense.sentinel_first V34D (main_v34d.py, hash 3049fb24e064121b, code d1eb6ea); champion from 2026-11-29 14:2x UTC",
+  "36": "bots/v15 V34D + late Ti push V35T (main_v35t.py, hash 094091b8ea69b3c3, code 41e3e2d); champion from 2026-11-29T14:11Z",
+  "37": "bots/v15 V35T + defense.sen_face + ring.cover_early V38 (main_v38.py, hash bb223d0bb6f95601); champion from 2026-11-29T14:25:01Z",
+  "38": "bots/v15 V38 + volt.retry + volt.keep + line.live_volt V39 (main_v39.py, hash 4935a67908496c25, code 201ddef); champion from 2026-11-29T14:37:14Z",
+  "39": "bots/v15 V39 + ring.cover_band 4 + defense.bank 100 + defense.heal_free + defense.rush_free V43 (main_v43.py, hash d16f68a1f033a761, code b39ca53); champion from 2026-11-29T15:19:19Z",
+  "40": "bots/v15 V43 + ring.cover_near V44 (main_v44.py, hash 27e8ef641708e232, code e77da15); champion from 2026-11-29T15:36:27Z",
+  "41": "bots/v15 V44 + econ.lambda (λ gate, relink first, threat reserve, Voltium just in time) V48 (main_v48.py, hash a88328ba57b262b6, code cad9820); champion from 2026-11-29T16:59:08Z",
+  "42": "bots/v15 V48 + strike.finish + siege + turret.face_multi + turret.rotate_cover V50 (main_v50.py, hash=fe61b6da365e515f); champion from 2026-11-29T17:26:41Z",
+  "43": "bots/v15 V50 + volt.first on, lam.volt off V54 (main_v54.py, hash 93cf43de8902db78, code 6f65457); champion from 2026-11-29T18:10:11Z",
+  "44": "bots/v15 V54 + rewatch + lau.snatch + push.busy + race.pit_explore V59 (main_v59.py); champion from 2026-11-29T18:49:31Z",
+  "45": "bots/v15 V60 = V59 + map identification + MAPCFG race.sched (varanger, oresund, inari, gotland) (main_v60.py, hash a32478e97f0dd0e3, code 05936ae); champion from 2026-11-29T19:07:32Z",
+  "46": "bots/v15 V60 + MAPCFG race (varanger, oresund, inari, gotland) + choke (aland mines, andoya/sognefjord ferry, hallands/lofoten cover) (main_v60.py, code 47b62a9); champion from 2026-11-29T19:21:50Z",
+  "47": "bots/v15 V60 + MAPCFG race tails (inari/varanger tiebreak-3, gotland sched_hold) + choke overrides (main_v60.py, hash 6fb8dcc774b49def, code a64ee63); champion from 2026-11-29T20:09:42Z",
+  "48": "bots/v15 V60 + race.adopt openings on hallands/aland/andoya + race tails + choke overrides (main_v60.py, hash e8b23fb43347, code 2d39b55); champion from 2026-11-29T20:23:33Z",
+  "49": "bots/v15 V65 = V60 + cpu.hard_us 6000, MAPCFG incl. fano A / senja B choke mines (main_v65.py, hash 970dec4c8544, code a3f067f); champion from 2026-11-29T22:04:11Z",
+  "50": "bots/v15 V65 + MAPCFG fano/lofoten volt.first off, tjorn mine ring (main_v65.py, code 8e3d209); champion from 2026-11-30T00:39:32Z",
+  "51": "bots/v15 V65 + MAPCFG andoya/sognefjord land.mines + throw.raid (main_v65.py, code 1feb691); champion from 2026-11-30T01:01:33Z",
+  "52": "bots/v15 V65 + MAPCFG gotland seat A corridor seal (land.first) (main_v65.py, code 03d8933); champion from 2026-11-30T01:56:50Z",
+  "53": "bots/v15 V65 + MAPCFG TF seat-B fixes on fano/tjorn/lofoten (main_v65.py, code f65d0f8); champion from 2026-11-30T02:01:35Z",
+  "54": "bots/v15 V65 + MAPCFG senja wall-gap mines both seats (main_v65.py, code 77a4816); champion from 2026-11-30T02:37:43Z",
+  "55": "bots/v15 V75 = V65 + end.dump + tl.plan, MAPCFG (main_v75.py, hash b40727849e37, code 3e88e8b); champion from 2026-11-30T04:09:50Z",
+  "56": "bots/v15 V75 + MAPCFG samso both seats / hallands A attacker-tile mines (main_v75.py, code 9896dfe); champion from 2026-11-30T06:47:37Z",
+  "57": "bots/v15 V75 + MAPCFG hallands B mines (htB146) (main_v75.py, code 27127be); champion from 2026-11-30T06:54:55Z",
+  "58": "bots/v15 V75 + MAPCFG new-TF orders (gotland both seats, inari, oresund + race.die_now) and heimaey A mines (main_v75.py, code 9c51fca); champion from 2026-11-30T07:43:45Z",
+  "59": "bots/v15 V75 + MAPCFG aland A Clankers opening, hallands B new-TF opening (race_sched_v78) (main_v75.py, code ce3718b); champion from 2026-11-30T08:50:36Z",
+  "60": {
+    "version": 60,
+    "name": "v79-senja-tf",
+    "entry": "V75+MAPCFG(v79 senja TF sentinel+switch)",
+    "hash_folder": "up_v60/v75",
+    "uploaded": "2026-11-30T11:12:08Z",
+    "note": "docs/build-v79-senja-tf-2026-11-30.md"
   },
-  "3": {
-   "bot": "bots/v3",
-   "comms": "v3"
+  "61": {
+    "version": 61,
+    "name": "v80-tjorn-a",
+    "entry": "V75+MAPCFG+race_sched_v80 (tjorn seat A Clankers opening)",
+    "hash": "269b40dfbcfebfc8",
+    "uploaded": "2026-11-30T12:12:55Z",
+    "note": "docs/build-v80-tjorn-2026-11-30.md"
   },
-  "5": {
-   "bot": "bots/v4d",
-   "comms": "v3"
+  "62": {
+    "version": 62,
+    "name": "v82-sognefjord",
+    "entry": "V75+MAPCFG+race_sched_v82 (sognefjord Fable econ opening both seats, raid during race, no land.mines)",
+    "hash": "0fd50d3d25f7b762",
+    "uploaded": "2026-12-01T01:30:17Z",
+    "note": "docs/build-v82-sognefjord-2026-12-01.md"
   },
-  "10": {
-   "bot": "bots/v11",
-   "comms": "v3"
+  "63": {
+    "version": 63,
+    "name": "v83-tf-races",
+    "entry": "V75+MAPCFG+race_sched_v83 (TF 11-30 orders on varanger/inari/oresund both seats)",
+    "hash": "440a6f011efc5c5d",
+    "uploaded": "2026-12-01T02:25:15Z",
+    "note": "docs/build-v83-tf-races-2026-12-01.md"
   },
-  "11": {
-   "bot": "bots/v12",
-   "comms": "v3",
-   "entry": "SHIP2",
-   "uploaded": "2026-11-22"
+  "64": {
+    "version": 64,
+    "name": "v84-joseki-tjorn",
+    "entry": "V75+MAPCFG+race.tree (tjorn A: mid/lane/corner spike branches -> counter-spike duel)",
+    "hash": "6a688e961afa9922",
+    "uploaded": "2026-12-01T02:42:12Z",
+    "note": "docs/build-v84-joseki-tree-2026-12-01.md"
   },
-  "12": {
-   "bot": "bots/v13",
-   "comms": "v3",
-   "entry": "SHIP3",
-   "uploaded": "2026-11-22"
+  "65": {
+    "version": 65,
+    "name": "v85-rstar-tjorn",
+    "entry": "V75+MAPCFG (tjorn lam.size threat-sized R* with hysteresis)",
+    "hash": "cb7f96c0dd153f20",
+    "uploaded": "2026-12-01T03:08:20Z",
+    "note": "docs/build-v85-rstar-2026-12-01.md"
+  },
+  "66": {
+    "version": 66,
+    "name": "v86-tf-rush-samso-fano",
+    "entry": "V75+MAPCFG (samso A early walker mines; fano A gated mines on sentinel-near-core by r20)",
+    "hash": "b1a56abfa8157ccf",
+    "uploaded": "2026-12-01T03:42:22Z",
+    "note": "docs/build-v86-tf-rush-2026-12-01.md"
+  },
+  "67": {
+    "version": 67,
+    "name": "v87-sognefjord-starve",
+    "entry": "V75+MAPCFG (sognefjord lam.starve (3,()))",
+    "hash": "879995c34b60fb74",
+    "uploaded": "2026-12-01T05:07:16Z",
+    "note": "docs/build-v87-sognefjord-clankers-2026-12-01.md"
+  },
+  "68": {
+    "version": 68,
+    "name": "v88-hallands-b",
+    "entry": "V75+MAPCFG (hallands B: land.mines list starts with 6 sentinel tiles north of core)",
+    "hash": "51639780fd714c04",
+    "uploaded": "2026-12-01T06:49:39Z",
+    "note": "docs/build-v88-hallands-b-2026-12-01.md"
+  },
+  "69": {
+    "version": 69,
+    "name": "v89-dovre-b",
+    "entry": "V75+MAPCFG (dovre B: mine on (24,29) from r10)",
+    "hash": "60a900edba1a6d29",
+    "uploaded": "2026-12-01T07:29:22Z",
+    "note": "docs/build-v89-dovre-2026-12-01.md"
+  },
+  "70": {
+    "version": 70,
+    "name": "v90-tf-inari-varanger",
+    "entry": "V75+MAPCFG+race_sched_v90 (TF 12-01 orders inari/varanger both seats; varanger race.die_now)",
+    "hash": "308c4f5be8e284c8",
+    "uploaded": "2026-12-01T09:11:35Z",
+    "note": "docs/build-v90-tf-inari-varanger-2026-12-01.md"
+  },
+  "71": {
+    "version": 71,
+    "name": "v91-andoya-intercept",
+    "entry": "V75+MAPCFG (andoya A land.intercept)",
+    "hash": "f1881bfdca240302",
+    "uploaded": "2026-12-01T09:46:49Z",
+    "note": "docs/build-v91-claim-intercept-2026-12-01.md"
+  },
+  "72": {
+    "version": 72,
+    "name": "v93-tf-stored-offs",
+    "entry": "V75+MAPCFG (inari/varanger TF newest order both seats; samso v86 off; sognefjord starve off; oresund mark)",
+    "hash": "8c86647c4f87dd6a",
+    "uploaded": "2026-12-01T10:25:08Z",
+    "note": "docs/build-v92-oresund-2026-12-01.md"
+  },
+  "73": {
+    "version": 73,
+    "name": "v95-sognefjord-mine-check",
+    "entry": "V75+MAPCFG (sognefjord mines.raid)",
+    "hash": "9f442abc9949f184",
+    "uploaded": "2026-12-01T11:03:19Z",
+    "note": "docs/build-v95-clankers-mines-2026-12-01.md"
+  },
+  "74": {
+    "version": 74,
+    "name": "v97-aland-a-intercept",
+    "entry": "V75+MAPCFG (aland A land.intercept)",
+    "hash": "67546cf3e234e563",
+    "uploaded": "2026-12-01T11:33:39Z",
+    "note": "docs/build-v97-mine-doctrine-2026-12-01.md"
+  },
+  "75": {
+    "version": 75,
+    "name": "v94-heimaey-a-ring",
+    "entry": "V75+MAPCFG (heimaey A land.ring)",
+    "hash": "22ffa05a605f0292",
+    "uploaded": "2026-12-01T11:37:17Z",
+    "note": "docs/build-v94-ring-intercept-2026-12-01.md"
+  },
+  "76": {
+    "version": 76,
+    "name": "v96-fano-gated-ring",
+    "entry": "V75+MAPCFG (fano RGS: gated 4-corner spike ring + seat B path mines)",
+    "hash": "407ffb5cb42fdd60",
+    "uploaded": "2026-12-01T11:43:18Z",
+    "note": "docs/build-v96-fano-2-2026-12-01.md"
+  },
+  "77": {
+    "version": 77,
+    "name": "v98-sognefjord-siege",
+    "entry": "V75+MAPCFG (sognefjord throw.siege: raiders at r12 spike/barrier the enemy core entrances)",
+    "hash": "8b2930a26e9a9968",
+    "uploaded": "2026-12-01T11:55:51Z",
+    "note": "docs/build-v98-others-defence-2026-12-01.md"
+  },
+  "78": {
+    "version": 78,
+    "name": "v100t-tf-seatb-hallands-ring",
+    "entry": "V75+MAPCFG (inari/varanger TF seat-B orders; hallands B gated orth ring); sognefjord v99F held",
+    "hash": "4b9a89273b98e0b4",
+    "uploaded": "2026-12-01T12:29:04Z",
+    "note": "docs/handoff-2026-12-01.md"
+  },
+  "79": {
+    "version": 79,
+    "name": "v100u-varanger-hb5",
+    "entry": "V75+MAPCFG (varanger TF newest order both seats; hallands B walking siege HB5)",
+    "hash": "7dc696147d5cffc4",
+    "uploaded": "2026-12-01T15:40:33Z",
+    "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100u; docs/build-v103-siege-rollout-2026-12-01.md HB5"
+  },
+  "80": {
+    "version": 80,
+    "name": "v100b-senja-sogn-a",
+    "entry": "V75+MAPCFG (senja A TF trigger mines T2; sognefjord A v99F seat set)",
+    "hash": "a7af46d6c8af198e",
+    "uploaded": "2026-12-01T16:07:19Z",
+    "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100b; docs/build-v103-siege-rollout-2026-12-01.md §5"
+  },
+  "81": {
+    "version": 81,
+    "name": "v106-hallandsB-n1-siegetle",
+    "entry": "V75+MAPCFG (hallands B unspike.trunk 4 = N1; throwraid step_to one BFS per turn)",
+    "hash": "a97c507c373792cf",
+    "uploaded": "2026-12-01T17:22:16Z",
+    "note": "docs/build-v106-trunk-defence-2026-12-01.md; docs/build-siege-tle-2026-12-01.md"
+  },
+  "82": {
+    "version": 82,
+    "name": "v108-samsoA-v111-hallandsA",
+    "entry": "V75+MAPCFG (samso land.intercept S5 armed r14 keep 150; hallands A Clankers seat-B order to r40 via race_sched_v111)",
+    "hash": "689867241e123a8a",
+    "uploaded": "2026-12-01T18:05:01Z",
+    "note": "docs/build-v108-samso-fano-a-tf-2026-12-01.md; docs/build-v111-centre-opening-2026-12-01.md"
+  },
+  "83": {
+    "version": 83,
+    "name": "v109-sognefjord-hop",
+    "entry": "V75+MAPCFG (sognefjord both seats throw.raid hop/avoid/nostall)",
+    "hash": "2c39c695b7d79bd8",
+    "uploaded": "2026-12-01T18:14:40Z",
+    "note": "docs/build-v109-raider-tempo-2026-12-01.md"
+  },
+  "84": {
+    "version": 84,
+    "name": "v110-fanoA-zoneguard",
+    "entry": "V75+MAPCFG (fano A guard.zone + track.share)",
+    "hash": "c27c4e7dcc3b8b59",
+    "uploaded": "2026-12-01T18:17:05Z",
+    "note": "docs/build-v110-zone-guard-2026-12-01.md"
+  },
+  "85": {
+    "version": 85,
+    "name": "v112-tjornA-dovreB-trackshare",
+    "entry": "V75+MAPCFG (tjorn A, dovre B: track.share still + land.intercept)",
+    "hash": "0bb6df0b3e58c356",
+    "uploaded": "2026-12-01T18:44:08Z",
+    "note": "docs/build-v112-track-share-2026-12-01.md"
+  },
+  "86": {
+    "version": 86,
+    "name": "v115-lofotenA-aland-tforder",
+    "entry": "V75+MAPCFG (lofoten A, aland A/B: TF's own seat order via race_sched_v115, then race.adopt)",
+    "hash": "0c1f3a2cf52ddffc",
+    "uploaded": "2026-12-01T18:54:01Z",
+    "note": "docs/build-v115-tf-early-eco-2026-12-01.md"
+  },
+  "87": {
+    "version": 87,
+    "name": "v116-tjornB-farwalk",
+    "entry": "V75+MAPCFG (tjorn B defense.far_walk s)",
+    "hash": "ce7fc22222efffbc",
+    "uploaded": "2026-12-01T18:55:29Z",
+    "note": "docs/build-v116-ti-hoard-2026-12-01.md"
+  },
+  "88": {
+    "version": 88,
+    "name": "v118-tjornB-stale-defend",
+    "entry": "V75+MAPCFG (tjorn B defense.stale core, replaces far_walk)",
+    "hash": "69dba990cc3ce073",
+    "uploaded": "2026-12-01T19:39:46Z",
+    "note": "docs/build-v118-stale-defend-2026-12-01.md"
+  },
+  "89": {
+    "version": 89,
+    "name": "v89-dovreB-intercept-off",
+    "entry": "V75+MAPCFG (v88 minus dovre B track.share/intercept)",
+    "hash": "6cce5d17b6d97e50",
+    "uploaded": "2026-12-01T20:30:18Z",
+    "note": "docs/server-check-v81-v88-2026-12-01.md"
+  },
+  "90": {
+    "version": 90,
+    "name": "v119-samsoB-guard-trackword",
+    "entry": "V75+MAPCFG (samso B guard.zone safe + track.share + track.word free; track.word free on fano A, tjorn A)",
+    "hash": "f9b1d301e57badad",
+    "uploaded": "2026-12-01T20:33:10Z",
+    "note": "docs/build-v119-samso-b-clankers-2026-12-01.md"
+  },
+  "91": {
+    "version": 91,
+    "name": "v122-sognefjordA-landing-mine",
+    "entry": "V75+MAPCFG (sognefjord A race.alt v122: builder 0 mines TF landing (8,12) r6)",
+    "hash": "eee0bbd0901a4e86",
+    "uploaded": "2026-12-01T22:18:27Z",
+    "note": "docs/build-v122-sognefjord-tf-2026-12-01.md"
+  },
+  "92": {
+    "version": 92,
+    "name": "v120-dovreB-corridor-mine",
+    "entry": "V75+MAPCFG (dovre B choke.mines (19,21) from r36 near 6 until r70)",
+    "hash": "9667d70a19c92f21",
+    "uploaded": "2026-12-01T22:27:54Z",
+    "note": "docs/build-v120-dovre-b-ore-2026-12-01.md"
+  },
+  "93": {
+    "version": 93,
+    "name": "v123-tjornB-fable-mine-tjornA-notree",
+    "entry": "V75+MAPCFG (tjorn B race.alt v123 mine (13,15) r4; tjorn A race.tree off)",
+    "hash": "da051722bc52cd54",
+    "uploaded": "2026-12-01T23:10:48Z",
+    "note": "docs/build-v123-tjorn-b-landing-mine-2026-12-01.md; docs/fable-o1-losses-2026-12-01.md"
+  },
+  "94": {
+    "version": 94,
+    "name": "v94-alandB-v115-off",
+    "entry": "V75+MAPCFG (v93 minus v115 aland B TF order)",
+    "hash": "cd1c554a60a01067",
+    "uploaded": "2026-12-01T23:20:52Z",
+    "note": "docs/decisions.md 23:2x"
+  },
+  "95": {
+    "version": 95,
+    "name": "v124-dovreA-crossing-mine",
+    "entry": "V75+MAPCFG (dovre A choke.mines (13,5) from r40 near 6 until r52)",
+    "hash": "5afb8999538ac35a",
+    "uploaded": "2026-12-01T23:34:26Z",
+    "note": "docs/build-v124-clankers-crossing-mines-2026-12-01.md"
+  },
+  "96": {
+    "version": 96,
+    "name": "v125-hallandsB-fable-opening",
+    "entry": "V75+MAPCFG (hallands B race.alt v125: Fable seat-B economy order to r100, hold 100)",
+    "hash": "5eebc37fd7d263e6",
+    "uploaded": "2026-12-01T23:59:47Z",
+    "note": "docs/build-v125-hallands-b-opening-2026-12-01.md"
+  },
+  "97": {
+    "version": 97,
+    "name": "v126-fanoB-fable-thrown",
+    "entry": "V75+MAPCFG (fano B land.intercept armed r3: builder thrown near our core by r3)",
+    "hash": "8ee6bbbaff300ea0",
+    "uploaded": "2026-12-02T00:04:35Z",
+    "note": "docs/build-v126-fano-rush-2026-12-01.md"
+  },
+  "98": {
+    "version": 98,
+    "name": "v130-side-spike-4cells",
+    "entry": "V75+MAPCFG (side.spike on fano A, sognefjord A, hallands B, samso B)",
+    "hash": "3e6b2d56966a9327",
+    "uploaded": "2026-12-02T01:38:33Z",
+    "note": "docs/build-v130-side-spike-2026-12-02.md"
+  },
+  "99": {
+    "version": 99,
+    "name": "v127-fano-snatch-raider",
+    "entry": "V75+MAPCFG (fano A/B choke.mines L launcher next to the early raider's fixed stand, gated)",
+    "hash": "4ae73027bdd08832",
+    "uploaded": "2026-12-02T02:26:59Z",
+    "note": "docs/build-v127-fano-clankers-o1-2026-12-02.md"
+  },
+  "100": {
+    "version": 100,
+    "name": "v134-tjornA-pocket-walker",
+    "entry": "V75+MAPCFG (tjorn A pocket.spike walk: spikes (6,11),(6,9) when an enemy building stands on (7,10) r6-30)",
+    "hash": "4b16497ac582bc23",
+    "uploaded": "2026-12-02T02:32:27Z",
+    "note": "docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md"
+  },
+  "101": {
+    "version": 101,
+    "name": "v128-dovreA-home-guard",
+    "entry": "V75+MAPCFG (dovre A home.guard from r150 + late land.intercept with hold)",
+    "hash": "d6e40b5a411a5ee8",
+    "uploaded": "2026-12-02T02:43:31Z",
+    "note": "docs/build-v128-dovre-a-fable-2026-12-02.md"
+  },
+  "102": {
+    "version": 102,
+    "name": "v102-sognefjordB-mine-dovre-siege",
+    "entry": "V75+MAPCFG (sognefjord B race.alt v122 landing mine (27,12); dovre bots.siege 3)",
+    "hash": "e54eb6c6fe729b80",
+    "uploaded": "2026-12-02T04:29:36Z",
+    "note": "docs/build-v122-sognefjord-tf-2026-12-01.md; docs/build-v137-builder-count-2026-12-02.md; docs/scenes-tf-2026-12-02.md"
+  },
+  "103": {
+    "version": 103,
+    "name": "v136-trap-siege-5cells",
+    "entry": "V75+MAPCFG (apron.trap + apron.siege 2 on dovre A, tjorn B, hallands B, samso A, fano A)",
+    "hash": "4c6f191c0e1015c5",
+    "uploaded": "2026-12-02T04:41:25Z",
+    "note": "docs/build-v136-core-apron-2026-12-02.md"
+  },
+  "104": {
+    "version": 104,
+    "name": "v140-landing-zone-sognA-tjornB",
+    "entry": "V75+MAPCFG (sognefjord A race.alt v140 two landing mines + early intercept; tjorn B early intercept)",
+    "hash": "874b760697a2c2e8",
+    "uploaded": "2026-12-02T04:57:19Z",
+    "note": "docs/build-v140-landing-zone-2026-12-02.md"
+  },
+  "105": {
+    "version": 105,
+    "name": "v135-reconnect-dovreB-samsoB",
+    "entry": "V75+MAPCFG (dovre B, samso B reconnect.on/seal/retake/preempt)",
+    "hash": "2b754f4f8d6c3afc",
+    "uploaded": "2026-12-02T05:34:09Z",
+    "note": "docs/build-v135-relink-2026-12-02.md"
+  },
+  "106": {
+    "version": 106,
+    "name": "v141-sognefjord-raider-side",
+    "entry": "V75+MAPCFG (sognefjord A/B throw.raid side (10,12,0))",
+    "hash": "50579718d1e142d8",
+    "uploaded": "2026-12-02T06:21:25Z",
+    "note": "docs/build-v141-raider-side-2026-12-02.md"
+  },
+  "107": {
+    "version": 107,
+    "name": "v107-fanoA-side-off-dovreB-mine-off",
+    "entry": "V75+MAPCFG (fano A side.spike off, dovre B v120 choke.mines off)",
+    "hash": "123e9a8cdae882fe",
+    "uploaded": "2026-12-02T08:33:33Z",
+    "note": "docs/server-check-v94-v106-2026-12-02.md"
+  },
+  "108": {
+    "version": 108,
+    "name": "v108-sognefjordA-frontguard",
+    "hash": "c2c93eb4d8a7f103",
+    "uploaded": "2026-12-02T14:02:45Z",
+    "note": "docs/build-v143-sognefjord-a-fable-2026-12-02.md"
+  },
+  "109": {
+    "version": 109,
+    "name": "v109-hardcode-cleanup",
+    "hash": "dc45018dd4e584b4",
+    "uploaded": "2026-12-02T14:07:26Z",
+    "note": "docs/hardcode-audit-2026-12-02.md; mapcfg v144 block"
+  },
+  "110": {
+    "version": 110,
+    "name": "v110-reconnect-dead-race-detach",
+    "hash": "3566766d40bd12db",
+    "uploaded": "2026-12-02T14:50:36Z",
+    "note": "docs/build-v145-front-defense-2026-12-02.md"
+  },
+  "111": {
+    "version": 111,
+    "name": "v16-generic-r13",
+    "hash": "63c60f7b5f767331",
+    "uploaded": "2026-12-02T20:08:44Z",
+    "note": "bots/v16 at d434821 (R1+E1+E4+E5+R13); first v16 on the server, user 2026-12-02 22:xx"
+  },
+  "112": {
+    "name": "v17-bundleI",
+    "src": "bots/v16 @ 37186ce (R1,E1,E4,E5,R13 + bundle I: R0,I1,ANS)",
+    "date": "2026-12-02",
+    "note": "unrated only; active stays v110"
+  },
+  "113": {
+    "version": 113,
+    "name": "v18-sentspike",
+    "src": "bots/v16 @ 7222039 (loop fix, ring mines, Ti first, second side spike, sentinel side spike)",
+    "uploaded": "2026-12-03T16:34:00Z",
+    "note": "unrated burst only; active back to v110"
+  },
+  "114": {
+    "version": 114,
+    "name": "v19-inlet-hold",
+    "src": "bots/v16 @ 32acf25 (v113 + inlet pricing, line-tile guard, spawn hold)",
+    "uploaded": "2026-12-03T17:03:00Z",
+    "note": "unrated burst only (Clankers, Cookie SE, Fable, Merch, TF; same 7 maps as v113); active back to v110; result 5/35 (Clankers 0-7, Cookie 1-6, Fable 1-6, Merch 0-7, TF 3-4)"
+  },
+  "115": {
+    "version": 115,
+    "name": "v20-mineprobe",
+    "src": "bots/v16 @ c2c7cd4 (v114 + hidden enemy mine probe/avoid/clear)",
+    "uploaded": "2026-12-03T18:45:00Z",
+    "note": "unrated burst only (Clankers, Cookie SE, Fable, Merch, TF; same 7 maps); result 7/35; active back to v110"
+  },
+  "116": {
+    "version": 116,
+    "name": "v21-inlet-trap",
+    "src": "bots/v16 @ 3a7b066 (v115 + core side guard, chain replan on full line, trap mines, spike reserve)",
+    "uploaded": "2026-12-03T18:33:00Z",
+    "note": "unrated burst only (Clankers 0-7, Cookie SE 2-5, Fable 1-6, Merch 0-7, TF 3-4 = 6/35; same 7 maps); active back to v110"
+  },
+  "117": {
+    "version": 117,
+    "name": "v22-sidespike",
+    "src": "bots/v16 @ f0e0f8c (v116 + side spike from risky stand when no safe one, side spike on lost line tile)",
+    "uploaded": "2026-12-03T20:10:00Z",
+    "note": "unrated burst only (Clankers 0-7, Cookie SE 3-4, Fable 1-6, Merch 0-7, TF 1-6 = 5/35; same 7 maps); active back to v110"
+  },
+  "118": {
+    "version": 118,
+    "name": "v23-relieve",
+    "src": "bots/v16 @ 0bcbb9b (v117 + sentinel kill instead of heal, trapped race keeper replaced, crowded-line relieve)",
+    "uploaded": "2026-12-03T22:50:00Z",
+    "note": "unrated burst only (Clankers 0-7, Cookie SE 1-6, Fable 1-6, Merch 0-7, TF 1-6 = 3/35; same 7 maps); active back to v110"
+  },
+  "119": {
+    "version": 119,
+    "name": "v24-healgate",
+    "src": "bots/v16 @ 0220f07 (v118 + heal gate when Ti short of a spike, survival heal gate)",
+    "uploaded": "2026-12-04T00:09:00Z",
+    "note": "unrated burst only (Clankers 0-7, Cookie SE 2-5, Fable 1-6, Merch 2-5, TF 3-4 = 8/35; same 7 maps); active back to v110"
+  },
+  "120": {
+    "version": 120,
+    "name": "v25-homespike",
+    "src": "bots/v16 @ 4df4afb (v119 + unreachable-sentinel heal fix 16cfaed + home-ore spike threat 3fdec9f + defend target flip fix 4df4afb)",
+    "uploaded": "2026-12-04T01:22:00Z",
+    "note": "bots/v16 @ 4df4afb; unrated 5 teams x 7 maps: 9/35 (Clankers 0-7, Cookie 2-5, Fable 2-5, Merch 1-6, TF 4-3)"
   }
- },
- "13": "bots/v14",
- "14": "bots/v14 (main.py = main_armC.py)",
- "15": "bots/v15 SHIP3D+MARK (main_ship3d_mark.py)",
- "16": "bots/v15 SHIP3D+line.hold (main_ship3d_hold.py)",
- "17": "bots/v15 SHIP3D+chain.ring (main_ship3d_ring.py)",
- "18": "bots/v15 SHIP3D+chain.path=risk (main_ship3d_risk.py)",
- "19": "bots/v15 SHIP3D+MARK base, HEAD e24130f (arg9 base window)",
- "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) — ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
- "21": "bots/v15 SHIP3D+chain.ring fixed (main_ship3d_ring.py, 14772d1+)",
- "22": "bots/v15 SHIP3D+strike.depart=fold installed-vs-installed (main_ship3d_fold.py)",
- "23": "bots/v15 BASE20+chain.ring fixed (main_ship3d_ring20.py, HEAD 3d8719f code)",
- "24": "bots/v15 BASE20+strike.depart=fold fixed (main_ship3d_fold20.py)",
- "25": "bots/v15 BASE20+line.relay=True R3 (main_ship3d_relay20.py)",
- "26": "bots/v15 BASE26+line.relay=act (P1) + claim.ghost=core (P5) PKG1 (main_pkg1.py, hash e10631aac0434cf3, HEAD 4a1bff0)",
- "27": "bots/v15 BASE26 + claim.ghost=core (P5) + chain.ring=mine (M1) + claim.rekill=open (M2) PKG2 (main_pkg2.py, hash fb6bb7d646d37fc1, HEAD 645d4ed)",
- "28": "bots/v15 BASE26 + raid.off (C1) + raid.pass (C2) + nav.launcher (C3) PKG3 (main_pkg3.py, hash 3cb0dfb6a75c2a8e, code 9c3b0b9)",
- "29": "bots/v15 BASE26 + ring.cover=mine_any (K1) + line.relink=core (K2) PKG4 (main_pkg4.py, hash 643c39ad7441aeeb, code 4412e24)",
- "30": "bots/v15 BASE26 + nav.launcher (C3) ACT30 (main_act30.py, hash f35987baff039162, code 2cbc09d); champion from 2026-11-27 19:4x UTC",
- "31": "bots/v15 ACT30 + raid.off (C1) + ring.cover=mine_any (K1) + line.relink=core (K2) V31 (main_v31.py, hash 735a81f2b4abbaeb); champion from 2026-11-29 09:4x UTC",
- "32": "bots/v15 V31 + line.live=stack + chain.path=risk V32B (main_v32b.py, hash 5c4a93c66edfcc42, code ea18a74 + entry); champion from 2026-11-29 12:xx UTC",
- "33": "bots/v15 V32B + raid.pass (C2) + raid.order=ring + raid.again=300 V33X (main_v33x.py, hash ff17e7228ed0ba2a, code 7d605c5); champion from 2026-11-29 13:3x UTC",
- "34": "bots/v15 V33X + unspike.on V34E (main_v34e.py, hash 0632cdf7b8f991ef, code 531177a); champion from 2026-11-29 13:4x UTC",
- "35": "bots/v15 V34E + defense.rush + defense.sentinel_first V34D (main_v34d.py, hash 3049fb24e064121b, code d1eb6ea); champion from 2026-11-29 14:2x UTC",
- "36": "bots/v15 V34D + late Ti push V35T (main_v35t.py, hash 094091b8ea69b3c3, code 41e3e2d); champion from 2026-11-29T14:11Z",
- "37": "bots/v15 V35T + defense.sen_face + ring.cover_early V38 (main_v38.py, hash bb223d0bb6f95601); champion from 2026-11-29T14:25:01Z",
- "38": "bots/v15 V38 + volt.retry + volt.keep + line.live_volt V39 (main_v39.py, hash 4935a67908496c25, code 201ddef); champion from 2026-11-29T14:37:14Z",
- "39": "bots/v15 V39 + ring.cover_band 4 + defense.bank 100 + defense.heal_free + defense.rush_free V43 (main_v43.py, hash d16f68a1f033a761, code b39ca53); champion from 2026-11-29T15:19:19Z",
- "40": "bots/v15 V43 + ring.cover_near V44 (main_v44.py, hash 27e8ef641708e232, code e77da15); champion from 2026-11-29T15:36:27Z",
- "41": "bots/v15 V44 + econ.lambda (λ gate, relink first, threat reserve, Voltium just in time) V48 (main_v48.py, hash a88328ba57b262b6, code cad9820); champion from 2026-11-29T16:59:08Z",
- "42": "bots/v15 V48 + strike.finish + siege + turret.face_multi + turret.rotate_cover V50 (main_v50.py, hash=fe61b6da365e515f); champion from 2026-11-29T17:26:41Z",
- "43": "bots/v15 V50 + volt.first on, lam.volt off V54 (main_v54.py, hash 93cf43de8902db78, code 6f65457); champion from 2026-11-29T18:10:11Z",
- "44": "bots/v15 V54 + rewatch + lau.snatch + push.busy + race.pit_explore V59 (main_v59.py); champion from 2026-11-29T18:49:31Z",
- "45": "bots/v15 V60 = V59 + map identification + MAPCFG race.sched (varanger, oresund, inari, gotland) (main_v60.py, hash a32478e97f0dd0e3, code 05936ae); champion from 2026-11-29T19:07:32Z",
- "46": "bots/v15 V60 + MAPCFG race (varanger, oresund, inari, gotland) + choke (aland mines, andoya/sognefjord ferry, hallands/lofoten cover) (main_v60.py, code 47b62a9); champion from 2026-11-29T19:21:50Z",
- "47": "bots/v15 V60 + MAPCFG race tails (inari/varanger tiebreak-3, gotland sched_hold) + choke overrides (main_v60.py, hash 6fb8dcc774b49def, code a64ee63); champion from 2026-11-29T20:09:42Z",
- "48": "bots/v15 V60 + race.adopt openings on hallands/aland/andoya + race tails + choke overrides (main_v60.py, hash e8b23fb43347, code 2d39b55); champion from 2026-11-29T20:23:33Z",
- "49": "bots/v15 V65 = V60 + cpu.hard_us 6000, MAPCFG incl. fano A / senja B choke mines (main_v65.py, hash 970dec4c8544, code a3f067f); champion from 2026-11-29T22:04:11Z",
- "50": "bots/v15 V65 + MAPCFG fano/lofoten volt.first off, tjorn mine ring (main_v65.py, code 8e3d209); champion from 2026-11-30T00:39:32Z",
- "51": "bots/v15 V65 + MAPCFG andoya/sognefjord land.mines + throw.raid (main_v65.py, code 1feb691); champion from 2026-11-30T01:01:33Z",
- "52": "bots/v15 V65 + MAPCFG gotland seat A corridor seal (land.first) (main_v65.py, code 03d8933); champion from 2026-11-30T01:56:50Z",
- "53": "bots/v15 V65 + MAPCFG TF seat-B fixes on fano/tjorn/lofoten (main_v65.py, code f65d0f8); champion from 2026-11-30T02:01:35Z",
- "54": "bots/v15 V65 + MAPCFG senja wall-gap mines both seats (main_v65.py, code 77a4816); champion from 2026-11-30T02:37:43Z",
- "55": "bots/v15 V75 = V65 + end.dump + tl.plan, MAPCFG (main_v75.py, hash b40727849e37, code 3e88e8b); champion from 2026-11-30T04:09:50Z",
- "56": "bots/v15 V75 + MAPCFG samso both seats / hallands A attacker-tile mines (main_v75.py, code 9896dfe); champion from 2026-11-30T06:47:37Z",
- "57": "bots/v15 V75 + MAPCFG hallands B mines (htB146) (main_v75.py, code 27127be); champion from 2026-11-30T06:54:55Z",
- "58": "bots/v15 V75 + MAPCFG new-TF orders (gotland both seats, inari, oresund + race.die_now) and heimaey A mines (main_v75.py, code 9c51fca); champion from 2026-11-30T07:43:45Z",
- "59": "bots/v15 V75 + MAPCFG aland A Clankers opening, hallands B new-TF opening (race_sched_v78) (main_v75.py, code ce3718b); champion from 2026-11-30T08:50:36Z",
- "60": {
-  "version": 60,
-  "name": "v79-senja-tf",
-  "entry": "V75+MAPCFG(v79 senja TF sentinel+switch)",
-  "hash_folder": "up_v60/v75",
-  "uploaded": "2026-11-30T11:12:08Z",
-  "note": "docs/build-v79-senja-tf-2026-11-30.md"
- },
- "61": {
-  "version": 61,
-  "name": "v80-tjorn-a",
-  "entry": "V75+MAPCFG+race_sched_v80 (tjorn seat A Clankers opening)",
-  "hash": "269b40dfbcfebfc8",
-  "uploaded": "2026-11-30T12:12:55Z",
-  "note": "docs/build-v80-tjorn-2026-11-30.md"
- },
- "62": {
-  "version": 62,
-  "name": "v82-sognefjord",
-  "entry": "V75+MAPCFG+race_sched_v82 (sognefjord Fable econ opening both seats, raid during race, no land.mines)",
-  "hash": "0fd50d3d25f7b762",
-  "uploaded": "2026-12-01T01:30:17Z",
-  "note": "docs/build-v82-sognefjord-2026-12-01.md"
- },
- "63": {
-  "version": 63,
-  "name": "v83-tf-races",
-  "entry": "V75+MAPCFG+race_sched_v83 (TF 11-30 orders on varanger/inari/oresund both seats)",
-  "hash": "440a6f011efc5c5d",
-  "uploaded": "2026-12-01T02:25:15Z",
-  "note": "docs/build-v83-tf-races-2026-12-01.md"
- },
- "64": {
-  "version": 64,
-  "name": "v84-joseki-tjorn",
-  "entry": "V75+MAPCFG+race.tree (tjorn A: mid/lane/corner spike branches -> counter-spike duel)",
-  "hash": "6a688e961afa9922",
-  "uploaded": "2026-12-01T02:42:12Z",
-  "note": "docs/build-v84-joseki-tree-2026-12-01.md"
- },
- "65": {
-  "version": 65,
-  "name": "v85-rstar-tjorn",
-  "entry": "V75+MAPCFG (tjorn lam.size threat-sized R* with hysteresis)",
-  "hash": "cb7f96c0dd153f20",
-  "uploaded": "2026-12-01T03:08:20Z",
-  "note": "docs/build-v85-rstar-2026-12-01.md"
- },
- "66": {
-  "version": 66,
-  "name": "v86-tf-rush-samso-fano",
-  "entry": "V75+MAPCFG (samso A early walker mines; fano A gated mines on sentinel-near-core by r20)",
-  "hash": "b1a56abfa8157ccf",
-  "uploaded": "2026-12-01T03:42:22Z",
-  "note": "docs/build-v86-tf-rush-2026-12-01.md"
- },
- "67": {
-  "version": 67,
-  "name": "v87-sognefjord-starve",
-  "entry": "V75+MAPCFG (sognefjord lam.starve (3,()))",
-  "hash": "879995c34b60fb74",
-  "uploaded": "2026-12-01T05:07:16Z",
-  "note": "docs/build-v87-sognefjord-clankers-2026-12-01.md"
- },
- "68": {
-  "version": 68,
-  "name": "v88-hallands-b",
-  "entry": "V75+MAPCFG (hallands B: land.mines list starts with 6 sentinel tiles north of core)",
-  "hash": "51639780fd714c04",
-  "uploaded": "2026-12-01T06:49:39Z",
-  "note": "docs/build-v88-hallands-b-2026-12-01.md"
- },
- "69": {
-  "version": 69,
-  "name": "v89-dovre-b",
-  "entry": "V75+MAPCFG (dovre B: mine on (24,29) from r10)",
-  "hash": "60a900edba1a6d29",
-  "uploaded": "2026-12-01T07:29:22Z",
-  "note": "docs/build-v89-dovre-2026-12-01.md"
- },
- "70": {
-  "version": 70,
-  "name": "v90-tf-inari-varanger",
-  "entry": "V75+MAPCFG+race_sched_v90 (TF 12-01 orders inari/varanger both seats; varanger race.die_now)",
-  "hash": "308c4f5be8e284c8",
-  "uploaded": "2026-12-01T09:11:35Z",
-  "note": "docs/build-v90-tf-inari-varanger-2026-12-01.md"
- },
- "71": {
-  "version": 71,
-  "name": "v91-andoya-intercept",
-  "entry": "V75+MAPCFG (andoya A land.intercept)",
-  "hash": "f1881bfdca240302",
-  "uploaded": "2026-12-01T09:46:49Z",
-  "note": "docs/build-v91-claim-intercept-2026-12-01.md"
- },
- "72": {
-  "version": 72,
-  "name": "v93-tf-stored-offs",
-  "entry": "V75+MAPCFG (inari/varanger TF newest order both seats; samso v86 off; sognefjord starve off; oresund mark)",
-  "hash": "8c86647c4f87dd6a",
-  "uploaded": "2026-12-01T10:25:08Z",
-  "note": "docs/build-v92-oresund-2026-12-01.md"
- },
- "73": {
-  "version": 73,
-  "name": "v95-sognefjord-mine-check",
-  "entry": "V75+MAPCFG (sognefjord mines.raid)",
-  "hash": "9f442abc9949f184",
-  "uploaded": "2026-12-01T11:03:19Z",
-  "note": "docs/build-v95-clankers-mines-2026-12-01.md"
- },
- "74": {
-  "version": 74,
-  "name": "v97-aland-a-intercept",
-  "entry": "V75+MAPCFG (aland A land.intercept)",
-  "hash": "67546cf3e234e563",
-  "uploaded": "2026-12-01T11:33:39Z",
-  "note": "docs/build-v97-mine-doctrine-2026-12-01.md"
- },
- "75": {
-  "version": 75,
-  "name": "v94-heimaey-a-ring",
-  "entry": "V75+MAPCFG (heimaey A land.ring)",
-  "hash": "22ffa05a605f0292",
-  "uploaded": "2026-12-01T11:37:17Z",
-  "note": "docs/build-v94-ring-intercept-2026-12-01.md"
- },
- "76": {
-  "version": 76,
-  "name": "v96-fano-gated-ring",
-  "entry": "V75+MAPCFG (fano RGS: gated 4-corner spike ring + seat B path mines)",
-  "hash": "407ffb5cb42fdd60",
-  "uploaded": "2026-12-01T11:43:18Z",
-  "note": "docs/build-v96-fano-2-2026-12-01.md"
- },
- "77": {
-  "version": 77,
-  "name": "v98-sognefjord-siege",
-  "entry": "V75+MAPCFG (sognefjord throw.siege: raiders at r12 spike/barrier the enemy core entrances)",
-  "hash": "8b2930a26e9a9968",
-  "uploaded": "2026-12-01T11:55:51Z",
-  "note": "docs/build-v98-others-defence-2026-12-01.md"
- },
- "78": {
-  "version": 78,
-  "name": "v100t-tf-seatb-hallands-ring",
-  "entry": "V75+MAPCFG (inari/varanger TF seat-B orders; hallands B gated orth ring); sognefjord v99F held",
-  "hash": "4b9a89273b98e0b4",
-  "uploaded": "2026-12-01T12:29:04Z",
-  "note": "docs/handoff-2026-12-01.md"
- },
- "79": {
-  "version": 79,
-  "name": "v100u-varanger-hb5",
-  "entry": "V75+MAPCFG (varanger TF newest order both seats; hallands B walking siege HB5)",
-  "hash": "7dc696147d5cffc4",
-  "uploaded": "2026-12-01T15:40:33Z",
-  "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100u; docs/build-v103-siege-rollout-2026-12-01.md HB5"
- },
- "80": {
-  "version": 80,
-  "name": "v100b-senja-sogn-a",
-  "entry": "V75+MAPCFG (senja A TF trigger mines T2; sognefjord A v99F seat set)",
-  "hash": "a7af46d6c8af198e",
-  "uploaded": "2026-12-01T16:07:19Z",
-  "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100b; docs/build-v103-siege-rollout-2026-12-01.md §5"
- },
- "81": {
-  "version": 81,
-  "name": "v106-hallandsB-n1-siegetle",
-  "entry": "V75+MAPCFG (hallands B unspike.trunk 4 = N1; throwraid step_to one BFS per turn)",
-  "hash": "a97c507c373792cf",
-  "uploaded": "2026-12-01T17:22:16Z",
-  "note": "docs/build-v106-trunk-defence-2026-12-01.md; docs/build-siege-tle-2026-12-01.md"
- },
- "82": {
-  "version": 82,
-  "name": "v108-samsoA-v111-hallandsA",
-  "entry": "V75+MAPCFG (samso land.intercept S5 armed r14 keep 150; hallands A Clankers seat-B order to r40 via race_sched_v111)",
-  "hash": "689867241e123a8a",
-  "uploaded": "2026-12-01T18:05:01Z",
-  "note": "docs/build-v108-samso-fano-a-tf-2026-12-01.md; docs/build-v111-centre-opening-2026-12-01.md"
- },
- "83": {
-  "version": 83,
-  "name": "v109-sognefjord-hop",
-  "entry": "V75+MAPCFG (sognefjord both seats throw.raid hop/avoid/nostall)",
-  "hash": "2c39c695b7d79bd8",
-  "uploaded": "2026-12-01T18:14:40Z",
-  "note": "docs/build-v109-raider-tempo-2026-12-01.md"
- },
- "84": {
-  "version": 84,
-  "name": "v110-fanoA-zoneguard",
-  "entry": "V75+MAPCFG (fano A guard.zone + track.share)",
-  "hash": "c27c4e7dcc3b8b59",
-  "uploaded": "2026-12-01T18:17:05Z",
-  "note": "docs/build-v110-zone-guard-2026-12-01.md"
- },
- "85": {
-  "version": 85,
-  "name": "v112-tjornA-dovreB-trackshare",
-  "entry": "V75+MAPCFG (tjorn A, dovre B: track.share still + land.intercept)",
-  "hash": "0bb6df0b3e58c356",
-  "uploaded": "2026-12-01T18:44:08Z",
-  "note": "docs/build-v112-track-share-2026-12-01.md"
- },
- "86": {
-  "version": 86,
-  "name": "v115-lofotenA-aland-tforder",
-  "entry": "V75+MAPCFG (lofoten A, aland A/B: TF's own seat order via race_sched_v115, then race.adopt)",
-  "hash": "0c1f3a2cf52ddffc",
-  "uploaded": "2026-12-01T18:54:01Z",
-  "note": "docs/build-v115-tf-early-eco-2026-12-01.md"
- },
- "87": {
-  "version": 87,
-  "name": "v116-tjornB-farwalk",
-  "entry": "V75+MAPCFG (tjorn B defense.far_walk s)",
-  "hash": "ce7fc22222efffbc",
-  "uploaded": "2026-12-01T18:55:29Z",
-  "note": "docs/build-v116-ti-hoard-2026-12-01.md"
- },
- "88": {
-  "version": 88,
-  "name": "v118-tjornB-stale-defend",
-  "entry": "V75+MAPCFG (tjorn B defense.stale core, replaces far_walk)",
-  "hash": "69dba990cc3ce073",
-  "uploaded": "2026-12-01T19:39:46Z",
-  "note": "docs/build-v118-stale-defend-2026-12-01.md"
- },
- "89": {
-  "version": 89,
-  "name": "v89-dovreB-intercept-off",
-  "entry": "V75+MAPCFG (v88 minus dovre B track.share/intercept)",
-  "hash": "6cce5d17b6d97e50",
-  "uploaded": "2026-12-01T20:30:18Z",
-  "note": "docs/server-check-v81-v88-2026-12-01.md"
- },
- "90": {
-  "version": 90,
-  "name": "v119-samsoB-guard-trackword",
-  "entry": "V75+MAPCFG (samso B guard.zone safe + track.share + track.word free; track.word free on fano A, tjorn A)",
-  "hash": "f9b1d301e57badad",
-  "uploaded": "2026-12-01T20:33:10Z",
-  "note": "docs/build-v119-samso-b-clankers-2026-12-01.md"
- },
- "91": {
-  "version": 91,
-  "name": "v122-sognefjordA-landing-mine",
-  "entry": "V75+MAPCFG (sognefjord A race.alt v122: builder 0 mines TF landing (8,12) r6)",
-  "hash": "eee0bbd0901a4e86",
-  "uploaded": "2026-12-01T22:18:27Z",
-  "note": "docs/build-v122-sognefjord-tf-2026-12-01.md"
- },
- "92": {
-  "version": 92,
-  "name": "v120-dovreB-corridor-mine",
-  "entry": "V75+MAPCFG (dovre B choke.mines (19,21) from r36 near 6 until r70)",
-  "hash": "9667d70a19c92f21",
-  "uploaded": "2026-12-01T22:27:54Z",
-  "note": "docs/build-v120-dovre-b-ore-2026-12-01.md"
- },
- "93": {
-  "version": 93,
-  "name": "v123-tjornB-fable-mine-tjornA-notree",
-  "entry": "V75+MAPCFG (tjorn B race.alt v123 mine (13,15) r4; tjorn A race.tree off)",
-  "hash": "da051722bc52cd54",
-  "uploaded": "2026-12-01T23:10:48Z",
-  "note": "docs/build-v123-tjorn-b-landing-mine-2026-12-01.md; docs/fable-o1-losses-2026-12-01.md"
- },
- "94": {
-  "version": 94,
-  "name": "v94-alandB-v115-off",
-  "entry": "V75+MAPCFG (v93 minus v115 aland B TF order)",
-  "hash": "cd1c554a60a01067",
-  "uploaded": "2026-12-01T23:20:52Z",
-  "note": "docs/decisions.md 23:2x"
- },
- "95": {
-  "version": 95,
-  "name": "v124-dovreA-crossing-mine",
-  "entry": "V75+MAPCFG (dovre A choke.mines (13,5) from r40 near 6 until r52)",
-  "hash": "5afb8999538ac35a",
-  "uploaded": "2026-12-01T23:34:26Z",
-  "note": "docs/build-v124-clankers-crossing-mines-2026-12-01.md"
- },
- "96": {
-  "version": 96,
-  "name": "v125-hallandsB-fable-opening",
-  "entry": "V75+MAPCFG (hallands B race.alt v125: Fable seat-B economy order to r100, hold 100)",
-  "hash": "5eebc37fd7d263e6",
-  "uploaded": "2026-12-01T23:59:47Z",
-  "note": "docs/build-v125-hallands-b-opening-2026-12-01.md"
- },
- "97": {
-  "version": 97,
-  "name": "v126-fanoB-fable-thrown",
-  "entry": "V75+MAPCFG (fano B land.intercept armed r3: builder thrown near our core by r3)",
-  "hash": "8ee6bbbaff300ea0",
-  "uploaded": "2026-12-02T00:04:35Z",
-  "note": "docs/build-v126-fano-rush-2026-12-01.md"
- },
- "98": {
-  "version": 98,
-  "name": "v130-side-spike-4cells",
-  "entry": "V75+MAPCFG (side.spike on fano A, sognefjord A, hallands B, samso B)",
-  "hash": "3e6b2d56966a9327",
-  "uploaded": "2026-12-02T01:38:33Z",
-  "note": "docs/build-v130-side-spike-2026-12-02.md"
- },
- "99": {
-  "version": 99,
-  "name": "v127-fano-snatch-raider",
-  "entry": "V75+MAPCFG (fano A/B choke.mines L launcher next to the early raider's fixed stand, gated)",
-  "hash": "4ae73027bdd08832",
-  "uploaded": "2026-12-02T02:26:59Z",
-  "note": "docs/build-v127-fano-clankers-o1-2026-12-02.md"
- },
- "100": {
-  "version": 100,
-  "name": "v134-tjornA-pocket-walker",
-  "entry": "V75+MAPCFG (tjorn A pocket.spike walk: spikes (6,11),(6,9) when an enemy building stands on (7,10) r6-30)",
-  "hash": "4b16497ac582bc23",
-  "uploaded": "2026-12-02T02:32:27Z",
-  "note": "docs/build-v134-tjorn-a-pocket-spike-2026-12-02.md"
- },
- "101": {
-  "version": 101,
-  "name": "v128-dovreA-home-guard",
-  "entry": "V75+MAPCFG (dovre A home.guard from r150 + late land.intercept with hold)",
-  "hash": "d6e40b5a411a5ee8",
-  "uploaded": "2026-12-02T02:43:31Z",
-  "note": "docs/build-v128-dovre-a-fable-2026-12-02.md"
- },
- "102": {
-  "version": 102,
-  "name": "v102-sognefjordB-mine-dovre-siege",
-  "entry": "V75+MAPCFG (sognefjord B race.alt v122 landing mine (27,12); dovre bots.siege 3)",
-  "hash": "e54eb6c6fe729b80",
-  "uploaded": "2026-12-02T04:29:36Z",
-  "note": "docs/build-v122-sognefjord-tf-2026-12-01.md; docs/build-v137-builder-count-2026-12-02.md; docs/scenes-tf-2026-12-02.md"
- },
- "103": {
-  "version": 103,
-  "name": "v136-trap-siege-5cells",
-  "entry": "V75+MAPCFG (apron.trap + apron.siege 2 on dovre A, tjorn B, hallands B, samso A, fano A)",
-  "hash": "4c6f191c0e1015c5",
-  "uploaded": "2026-12-02T04:41:25Z",
-  "note": "docs/build-v136-core-apron-2026-12-02.md"
- },
- "104": {
-  "version": 104,
-  "name": "v140-landing-zone-sognA-tjornB",
-  "entry": "V75+MAPCFG (sognefjord A race.alt v140 two landing mines + early intercept; tjorn B early intercept)",
-  "hash": "874b760697a2c2e8",
-  "uploaded": "2026-12-02T04:57:19Z",
-  "note": "docs/build-v140-landing-zone-2026-12-02.md"
- },
- "105": {
-  "version": 105,
-  "name": "v135-reconnect-dovreB-samsoB",
-  "entry": "V75+MAPCFG (dovre B, samso B reconnect.on/seal/retake/preempt)",
-  "hash": "2b754f4f8d6c3afc",
-  "uploaded": "2026-12-02T05:34:09Z",
-  "note": "docs/build-v135-relink-2026-12-02.md"
- },
- "106": {
-  "version": 106,
-  "name": "v141-sognefjord-raider-side",
-  "entry": "V75+MAPCFG (sognefjord A/B throw.raid side (10,12,0))",
-  "hash": "50579718d1e142d8",
-  "uploaded": "2026-12-02T06:21:25Z",
-  "note": "docs/build-v141-raider-side-2026-12-02.md"
- },
- "107": {
-  "version": 107,
-  "name": "v107-fanoA-side-off-dovreB-mine-off",
-  "entry": "V75+MAPCFG (fano A side.spike off, dovre B v120 choke.mines off)",
-  "hash": "123e9a8cdae882fe",
-  "uploaded": "2026-12-02T08:33:33Z",
-  "note": "docs/server-check-v94-v106-2026-12-02.md"
- },
- "108": {
-  "version": 108,
-  "name": "v108-sognefjordA-frontguard",
-  "hash": "c2c93eb4d8a7f103",
-  "uploaded": "2026-12-02T14:02:45Z",
-  "note": "docs/build-v143-sognefjord-a-fable-2026-12-02.md"
- },
- "109": {
-  "version": 109,
-  "name": "v109-hardcode-cleanup",
-  "hash": "dc45018dd4e584b4",
-  "uploaded": "2026-12-02T14:07:26Z",
-  "note": "docs/hardcode-audit-2026-12-02.md; mapcfg v144 block"
- },
- "110": {
-  "version": 110,
-  "name": "v110-reconnect-dead-race-detach",
-  "hash": "3566766d40bd12db",
-  "uploaded": "2026-12-02T14:50:36Z",
-  "note": "docs/build-v145-front-defense-2026-12-02.md"
- },
- "111": {
-  "version": 111,
-  "name": "v16-generic-r13",
-  "hash": "63c60f7b5f767331",
-  "uploaded": "2026-12-02T20:08:44Z",
-  "note": "bots/v16 at d434821 (R1+E1+E4+E5+R13); first v16 on the server, user 2026-12-02 22:xx"
- },
- "112": {
-  "name": "v17-bundleI",
-  "src": "bots/v16 @ 37186ce (R1,E1,E4,E5,R13 + bundle I: R0,I1,ANS)",
-  "date": "2026-12-02",
-  "note": "unrated only; active stays v110"
- },
- "113": {
-  "version": 113,
-  "name": "v18-sentspike",
-  "src": "bots/v16 @ 7222039 (loop fix, ring mines, Ti first, second side spike, sentinel side spike)",
-  "uploaded": "2026-12-03T16:34:00Z",
-  "note": "unrated burst only; active back to v110"
- },
- "114": {
-  "version": 114,
-  "name": "v19-inlet-hold",
-  "src": "bots/v16 @ 32acf25 (v113 + inlet pricing, line-tile guard, spawn hold)",
-  "uploaded": "2026-12-03T17:03:00Z",
-  "note": "unrated burst only (Clankers, Cookie SE, Fable, Merch, TF; same 7 maps as v113); active back to v110; result 5/35 (Clankers 0-7, Cookie 1-6, Fable 1-6, Merch 0-7, TF 3-4)"
- },
- "115": {
-  "version": 115,
-  "name": "v20-mineprobe",
-  "src": "bots/v16 @ c2c7cd4 (v114 + hidden enemy mine probe/avoid/clear)",
-  "uploaded": "2026-12-03T18:45:00Z",
-  "note": "unrated burst only (Clankers, Cookie SE, Fable, Merch, TF; same 7 maps); result 7/35; active back to v110"
- },
- "116": {
-  "version": 116,
-  "name": "v21-inlet-trap",
-  "src": "bots/v16 @ 3a7b066 (v115 + core side guard, chain replan on full line, trap mines, spike reserve)",
-  "uploaded": "2026-12-03T18:33:00Z",
-  "note": "unrated burst only (Clankers 0-7, Cookie SE 2-5, Fable 1-6, Merch 0-7, TF 3-4 = 6/35; same 7 maps); active back to v110"
- },
- "117": {
-  "version": 117,
-  "name": "v22-sidespike",
-  "src": "bots/v16 @ f0e0f8c (v116 + side spike from risky stand when no safe one, side spike on lost line tile)",
-  "uploaded": "2026-12-03T20:10:00Z",
-  "note": "unrated burst only (Clankers 0-7, Cookie SE 3-4, Fable 1-6, Merch 0-7, TF 1-6 = 5/35; same 7 maps); active back to v110"
- },
- "118": {
-  "version": 118,
-  "name": "v23-relieve",
-  "src": "bots/v16 @ 0bcbb9b (v117 + sentinel kill instead of heal, trapped race keeper replaced, crowded-line relieve)",
-  "uploaded": "2026-12-03T22:50:00Z",
-  "note": "unrated burst only (Clankers 0-7, Cookie SE 1-6, Fable 1-6, Merch 0-7, TF 1-6 = 3/35; same 7 maps); active back to v110"
- },
- "119": {
-  "version": 119,
-  "name": "v24-healgate",
-  "src": "bots/v16 @ 0220f07 (v118 + heal gate when Ti short of a spike, survival heal gate)",
-  "uploaded": "2026-12-04T00:09:00Z",
-  "note": "unrated burst only (Clankers 0-7, Cookie SE 2-5, Fable 1-6, Merch 2-5, TF 3-4 = 8/35; same 7 maps); active back to v110"
- },
- "120": {
-  "version": 120,
-  "name": "v25-homespike",
-  "src": "bots/v16 @ 4df4afb (v119 + unreachable-sentinel heal fix 16cfaed + home-ore spike threat 3fdec9f + defend target flip fix 4df4afb)",
-  "uploaded": "2026-12-04T01:22:00Z",
-  "note": "unrated burst only (Clankers, Cookie SE, Fable, Merch, TF; same 7 maps as v119); active back to v110"
- }
 }
