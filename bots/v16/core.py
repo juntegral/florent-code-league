@@ -43,13 +43,14 @@ class Core:
             self.island = False
 
     def b0(self):
-        """Opening builders: the opening titanium goes into builders first (user ruling 2026-12-02 F1 #2)."""
+        """Opening builders: the opening titanium goes into builders first (user ruling 2026-12-02 F1 #2), but each one
+        adds 20% to every later price. Server v124 vs the top five on 28-36 wide maps: our 5 builders left 6-72 Ti at
+        r10 and 3-4 harvesters at r20 on varanger; their 3-4 left 169-295 Ti and 7-8 harvesters (TF varanger r50 18
+        harvesters to our 12, experiments/2026-12-04-v16)."""
         a = self.area
-        if a < 260:
-            return 3
         if a < 560:
-            return 4
-        return 5
+            return 3
+        return 4
 
     def turn(self, ct):
         r = ct.get_current_round()
