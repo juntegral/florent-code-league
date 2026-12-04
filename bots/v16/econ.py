@@ -954,11 +954,11 @@ class EconMixin:
             hp = ct.get_hp(bid)
         except Exception:
             return
-        prev = getattr(self, "ehp", None)
+        prev = getattr(self, "ecore_hp", None)   # not self.ehp: defense.py keeps its own dict there
         meas = 0
         if prev is not None and prev[2] == self.since and hp > prev[1] and r > prev[0]:
             meas = -(-(hp - prev[1]) // ((r - prev[0]) * GameConstants.HEAL_AMOUNT))
-        self.ehp = (r, hp, self.since)
+        self.ecore_hp = (r, hp, self.since)
         self.hb = (self.since, max(hb[1], n, meas))
 
     def heal_word(self):
