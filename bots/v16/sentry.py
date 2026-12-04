@@ -163,7 +163,7 @@ class SentryMixin:
             res = trig(ct, r)
             if res:
                 return res
-        return (self.t_heal(ct, r, spikes) or self.t_spike(ct, r, spikes) or self.s_trap(ct, r)
+        return (self.t_heal(ct, r, spikes) or self.t_spike(ct, r, spikes) or self.s_wallsite(ct, r) or self.s_trap(ct, r)
                 or self.t_block(ct, r, prev) or self.t_release(ct, r) or self.t_return(ct, r))
 
     def _line_piece(self, m, j):
