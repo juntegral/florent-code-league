@@ -192,6 +192,7 @@ class Core:
         # Builders killed by the spike were replaced at once; each also adds 20% to the spike's price.
         if self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
             return
+        self.spike_price = ct.get_spike_cost()
         if not econ.spawn_want(self, r, ti, threat, cost, alive):
             return
         m = self.mem
