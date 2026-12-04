@@ -31,6 +31,10 @@ DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAS
         Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
 
 GOLDEN = 2.399963
+THROW_BAN = 50       # rounds the tiles by an enemy launcher that threw us stay banned (note_throw)
+IDLE_HOME = 8        # an idle builder farther than this (Chebyshev) from our core walks back (s_idle)
+HOME_POCKET = 6      # the fallback walk holds a builder this close to our core out of danger (go)
+STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
 
 
 class Builder(DefenseMixin, EconMixin, RaidMixin):
@@ -53,6 +57,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.last_pos = None
         self.idle_n = 0
         self.stuck = 0
+        self.tban = {}                    # tile -> round until which walks avoid it and go() drops it as a goal (thrown)
 
     # ================================================================ helpers
     def me(self, ct):
@@ -70,12 +75,26 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         if not goals:
             return False
         m = self.mem
+        if self.tban:
+            # a goal by the spot an enemy launcher threw us from is dropped for a while (note_throw)
+            goals = {g for g in goals if self.tban.get(g, -1) <= m.round}
+            if not goals:
+                return False
         here = self.me(ct)
         if hop_ti > 0 or getattr(m, "_hop", None) is not None:
             if hop.step(ct, m, self.board, here, goals, hop_ti, self.danger if avoid_danger else None, self.mark,
                         hop_lam):
                 return True
-        res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None)
+        # at home (HOME_POCKET of our core) with no safe walk, the fallback walk does not step from a safe tile into
+        # danger, except for the builder sent to kill an enemy spike (its side-spike stand): server v130/v133 top-5,
+        # builders spawned into a spike pocket by our core walked out into its reach, s_safety stepped them back, and
+        # they died there with no action (Merch dovre A, spike (4,0) by core (2,2): shuttles (2,1)-(3,1), deaths
+        # r631-r951 every ~60 rounds; 18-30 builders a game lost to home spikes in Merch aland B / Fable lofoten A,
+        # scratchpad agC/losses.md 5). Not out in the field: local aland v75 seed 1, our raider held at (19,27) at r75
+        # lost its raid spike and the game (core killed r667; won r367 when it crossed)
+        fight = self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike"
+        stay = not fight and m.core is not None and m.core_cheb(here, m.core) <= HOME_POCKET
+        res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None, stay=stay)
         if res is None or res[0] < 0:
             return False
         # a goal a few tiles off whose only safe walk goes round the map (detour_cap, set by s_defend / s_repair): not
@@ -186,6 +205,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             self.eprev = {}
         here = self.me(ct)
         self.stuck = self.stuck + 1 if here == self.last_pos else 0
+        if self.last_pos is not None and m.man(here, self.last_pos) > 1 and getattr(m, "_hop", None) is None:
+            self.note_throw(ct, r, self.last_pos)
         self.last_pos = here
         self.probe_mines(ct, r, here)
         self.phase, self.since, self.home, self.heal_need, self.pulse_need, self.contact = b.stance()
@@ -212,12 +233,22 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                     if not m.inb(x + dx * n, y + dy * n):
                         break
                     dz.add(m.idx(x + dx * n, y + dy * n))
+        # an enemy launcher picks up any builder on its 8 tiles (reload 1, docs/florent-docs.md 1100): those tiles are
+        # danger too. Server v130/v133 vs the top five: 437 throws of our builders in 37 games, 79 of them dead within
+        # 3 rounds; Fable aland A (lost by 140) launcher (19,27) threw 13 builders onto a mine it re-laid at (19,24),
+        # 15 dead (~1,644 Ti); Merch aland A launcher (19,26) threw three builders 282 times r213-r999 (agC/losses.md 3)
+        dz |= hop.enemy_launcher_reach(m)
+        if self.tban:
+            for t in [t for t, until in self.tban.items() if until <= r]:
+                del self.tban[t]
+            dz.update(self.tban)
         self.danger = dz
         self.report(ct, r)
         self.unblock(ct)
         claim = (here, 0)
         done = False
-        for step in (self.s_safety, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
+        could_act = ct.can_act()
+        for step in (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
                      self.s_econ, self.s_scout, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
@@ -233,8 +264,52 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             if self.s_retire(ct, r):
                 return
             self.s_idle(ct, r)
+        # neither moved nor acted (as the replays count idle) for STILL_MAX rounds far from the core: recalled home
+        if self.me(ct) == here and (ct.can_act() or not could_act):
+            self.still = getattr(self, "still", 0) + 1
+        else:
+            self.still = 0
+        # (not the raider or a siege builder: their waits are their job; local hallands topraid seed 1, the raider
+        # recalled from (26,19) at r124 left the enemy free and our core fell at r239, won at r429 without)
+        if self.still >= STILL_MAX and m.core is not None and m.core_cheb(here, m.core) > 16 and \
+                not self.siege_member():
+            self.still = 0
+            self.recall = r + 40
+            j = self.job
+            if j is not None and j.get("k") == "ore":
+                self.ban[("ore", j["o"])] = r + 80
+            self.job = None
+            self.djob = None
+            self.mark(ct, "RECALL", "d=%d" % m.core_cheb(here, m.core))
         x, y = m.xy(claim[0])
         b.put_claim(ct, self.slot, r, x, y, claim[1])
+
+    def note_throw(self, ct, r, src):
+        """We jumped more than one step without a hop of our own: an enemy launcher beside src threw us. The tiles
+        round src (and the reach of any known enemy launcher there) are avoided and dropped as goals for THROW_BAN
+        rounds, and a job whose target sits there is given up for as long, so the builder does not walk back into the
+        throw (Merch aland A: thrown 282 times walking back to (20,25); agC/losses.md 3)."""
+        m = self.mem
+        bad = set(m.nb8(src))
+        bad.add(src)
+        for L in list(bad):
+            k = m.eturret.get(L)
+            if k is not None and k[0] == K_LAU:
+                bad.update(m.nb8(L))
+        until = r + THROW_BAN
+        for t in bad:
+            self.tban[t] = until
+        j = self.job
+        if j is not None and j.get("k") == "ore" and min(m.cheb(j["o"], t) for t in bad) <= 1:
+            self.ban[("ore", j["o"])] = until
+            self.job = None
+        dj = self.djob
+        if dj is not None and dj.get("k") == "def" and min(m.cheb(dj["t"], t) for t in bad) <= 1:
+            self.ban[("far", dj["t"])] = until
+            self.djob = None
+        if self.expl is not None and self.expl[0] in bad:
+            self.expl = None
+        self.mark(ct, "THROWN", m.xy(src))
 
     # ================================================================ hidden enemy mines
     def probe_mines(self, ct, r, here):
@@ -443,6 +518,35 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.expl = None
         return False
 
+    def go_home(self, ct):
+        """A step toward the tiles 2-4 from our core, where repairs (16), defence (12-30) and core heals reach. Server
+        v130/v133 top-5: 14,311 builder-rounds idle (no move, no action, 40+ rounds) over 16 tiles from our core in 47
+        losses against 3,314 in 23 wins, 12,365 of them 9+ from the enemy core too (Merch lofoten A three builders at
+        (22,9)-(22,13) r365-r1000 with cut lines at home; Clankers lofoten B (5,9) r237-r1000; agC/losses.md 6)."""
+        m = self.mem
+        cx, cy = m.core
+        goals = set()
+        for y in range(max(0, cy - 4), min(m.H, cy + 6)):
+            for x in range(max(0, cx - 4), min(m.W, cx + 6)):
+                i = m.idx(x, y)
+                if m.core_cheb(i, m.core) >= 2 and m.walkable(i) and i not in self.danger:
+                    goals.add(i)
+        return self.go(ct, goals)
+
+    def s_recall(self, ct, r):
+        """Recalled (no move and no action for STILL_MAX rounds over 16 tiles out, turn()): walk home for up to 40
+        rounds, past every job, until within IDLE_HOME of the core."""
+        m = self.mem
+        if getattr(self, "recall", -1) <= r or m.core is None:
+            return False
+        if m.core_cheb(self.me(ct), m.core) <= IDLE_HOME:
+            self.recall = -1
+            return False
+        if self.go_home(ct):
+            return (self.me(ct), 0)
+        self.recall = -1
+        return False
+
     def s_idle(self, ct, r):
         """Nothing to do: wait near the core on a conveyor-free spot (a body there protects nothing; keep moving out of
         the spawn ring so spawns are not blocked)."""
@@ -457,6 +561,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                     goals.update(self.stand_tiles(t))
             if goals and self.go(ct, goals):
                 return
+        if m.core_cheb(here, m.core) > IDLE_HOME and self.go_home(ct):
+            return
         if m.core_cheb(here, m.core) <= 1:
             goals = set()
             for i in m.vis:

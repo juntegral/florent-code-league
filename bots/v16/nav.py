@@ -82,14 +82,20 @@ def open_tile(mem, v):
     return k == K_NONE or k == K_CONV or k == 3 or (k == K_MINE and mem.bt[v] == T_OWN)
 
 
-def walk(mem, start, goals, avoid=None, limit=4000, danger=None):
+def walk(mem, start, goals, avoid=None, limit=4000, danger=None, stay=False):
     """First cardinal direction index of a shortest walk from start to any goal, and its length; None if none.
-    goals: set of tiles. avoid: tiles treated as blocked (not the goals)."""
+    goals: set of tiles. avoid: tiles treated as blocked (not the goals). With no walk round danger the walk through
+    it is taken; stay=True: not when its first step goes from a safe tile into danger (None: stay put)."""
     if start in goals:
         return (-1, 0)
     res = _walk(mem, start, goals, avoid, limit, danger)
     if res is None and danger:
         res = _walk(mem, start, goals, avoid, limit, None)
+        if stay and res is not None and res[0] >= 0 and start not in danger:
+            dx, dy = CD[res[0]]
+            v = start + dy * mem.W + dx
+            if v in danger and v not in goals:
+                return None
     return res
 
 

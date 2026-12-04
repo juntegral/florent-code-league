@@ -14,6 +14,8 @@ from mem import Mem
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
 SIEGE_AMMO = 120
 SIEGE_R = 50
+QUICK = 20             # a spawn dead within this many rounds died young (track_spawns)
+HOLD = 80              # rounds no replacement is spawned after two young deaths in a row (spawn)
 
 
 class Core:
@@ -29,6 +31,9 @@ class Core:
         self.spike_open = False
         self.spawned = 0
         self.spawn_rounds = []
+        self.watch = {}       # unit id of a builder spawned in the last QUICK rounds -> (spawn round, last seen d2,
+        #                       99 while unhurt)
+        self.fate = []        # per resolved spawn, oldest first: death round if it died within QUICK rounds, else 0
         self.area = self.mem.W * self.mem.H
         self.ti_hist = []
         self.first_threat = None
@@ -156,6 +161,7 @@ class Core:
         if m.ecore is not None and b.ecore() is None:
             b.put_ecore(ct, m.ecore)
         # ---- spawn
+        self.track_spawns(ct, r)
         self.spawn(ct, r, ti, threat)
         # ---- ammo: Voltium only pays for ammunition; converting never costs a spawn
         try:
@@ -183,6 +189,36 @@ class Core:
         recent = sum(1 for s in self.spawn_rounds if r - s <= 2)
         return self.board.alive_claims(r) + recent
 
+    def track_spawns(self, ct, r):
+        """Which of our recent spawns died young. A builder last seen within d2 25 of the core cannot walk out of its
+        sight (d2 36) in one step, so one missing from there died; it counts only if it was last seen hurt (a spike
+        hits 12, a builder has 40: our own launcher hops from the ring are not deaths)."""
+        if not self.watch:
+            return
+        p = ct.get_position()
+        seen = {}
+        for u in ct.get_nearby_units():
+            if u in self.watch:
+                try:
+                    q = ct.get_position(u)
+                    hurt = ct.get_hp(u) < ct.get_max_hp(u)
+                    seen[u] = (q.x - p.x) ** 2 + (q.y - p.y) ** 2 if hurt else 99
+                except Exception:
+                    pass
+        for u, (s0, d2) in list(self.watch.items()):
+            if u in seen:
+                if r - s0 > QUICK:
+                    del self.watch[u]
+                    self.fate.append(0)
+                else:
+                    self.watch[u] = (s0, seen[u])
+            else:
+                del self.watch[u]
+                self.fate.append(r if d2 <= 25 else 0)
+                if d2 <= 25:
+                    log.dl(ct, "SPAWN.died", "age=%d" % (r - s0))
+        self.fate = self.fate[-4:]
+
     def spawn(self, ct, r, ti, threat):
         if not ct.can_act():
             return
@@ -190,6 +226,15 @@ class Core:
         if ti < cost:
             return
         alive = self.alive(r)
+        # the last two spawns died within QUICK rounds by the core (an enemy spike pocket on our ring): no replacement
+        # for HOLD rounds unless none is left, or an enemy spike at home still has no spike of ours beside it and the
+        # new builder can pay for one. Server v130/v133 top-5: Merch aland B spawns at (26,26)/(29,29) died after 5-6
+        # rounds every ~24 rounds r468-r986 (30 builder deaths to home spikes, 1,758 Ti on 32 builders; agC/losses.md 5)
+        f = self.fate
+        if len(f) >= 2 and f[-1] and f[-2] and r - f[-1] < HOLD and alive >= 1 and \
+                not (self.spike_open and ti >= cost + ct.get_spike_cost() + 50):
+            return
+
         # an unanswered enemy spike at home: the side spike is paid before a new builder (server v113, the rounds
         # from an enemy spike's first kill to our side spike: we could pay a spike in 36% of them and spent most on
         # new builders, 151 Ti per 100 rounds; v111 96%, top teams 90-100%; experiments/2026-12-03-v16/answer_wait.py).
@@ -225,7 +270,9 @@ class Core:
                     best, bd = q, d
         if best is None:
             return
-        ct.spawn_builder(best)
+        uid = ct.spawn_builder(best)
+        if uid is not None:
+            self.watch[uid] = (r, 99)
         self.spawned += 1
         self.spawn_rounds.append(r)
         self.spawn_rounds = self.spawn_rounds[-6:]
