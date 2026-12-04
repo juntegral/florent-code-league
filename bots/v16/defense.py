@@ -334,7 +334,14 @@ class DefenseMixin:
             # waiting for income first waits forever (local v16 vs Clankers puppet fano A: spike (2,6) on our only
             # line from r24, two builders picked it at r26-29, took ore jobs at r30 and skipped it from then on; it
             # lived to r110 on the server, 80 Ti collected in 1000 rounds)
-            if first and u < 100 and not (kind == "spike" and self.spike_holds(t)):
+            # A turret on a core line (100) that has not hit the core yet (heal need 0: the core raises it on the first
+            # hit, 4ff69d5) waits too: it fires only on Voltium ammo, and the builders off the first line answer it.
+            # Local base (ca25403) vs TF puppet tf137 fano A: the builder of (1,8) (harvester r7, chain of 5) left for
+            # the unarmed sentinel (7,6) at r11 and stood at (5,5)/(5,6) to r22 while the guard hit it; the spike (2,9)
+            # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
+            # shot r23, 10 Ti collected all game, core killed r136.
+            if first and (u < 100 or kind == "turret" and not self.heal_need) and \
+                    not (kind == "spike" and self.spike_holds(t)):
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue

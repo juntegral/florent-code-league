@@ -1,0 +1,27 @@
+# mkpup_tf.py r137top (server v137 = e8d1b07 vs TF, we A); run_tf.py seed 1, base v75 core
+# v137 = e8d1b07, base = ca25403, fix = the commit after ca25403 (defense.py first-ore turret gate)
+## v137
+dovre     A tf137_dovre_A     L core_destroyed     r550 * us  3630 pup  5490 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1600/1600 4970/3750 5490/3750 | srv them core_destroyed r392 pup_err 0
+fano      A tf137_fano_A      L core_destroyed     r339 * us   280 pup  1580 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/640 1580/640 1580/640 | srv them core_destroyed r136 pup_err 0
+hallands  A tf137_hallands_A  W core_destroyed     r305   us  3550 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/880 870/3890 870/6500 | srv them core_destroyed r675 pup_err 0
+## base
+dovre     A tf136_dovre_A     W core_destroyed     r332   us  3450 pup  3240 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 3240/5320 3240/5320 | srv them core_destroyed r474 pup_err 0
+fano      A tf136_fano_A      W core_destroyed     r345 * us  1660 pup   920 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 780/1260 920/1360 920/1360 | srv them core_destroyed r214 pup_err 0
+dovre     A tf137_dovre_A     W core_destroyed     r738 * us  5860 pup  7110 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1600/1600 4980/3750 7110/3750 | srv them core_destroyed r392 pup_err 0
+fano      A tf137_fano_A      W core_destroyed     r399 * us  2080 pup  1160 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/640 1160/640 1160/640 | srv them core_destroyed r136 pup_err 0
+hallands  A tf137_hallands_A  W core_destroyed     r383   us  4680 pup  1090 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/880 1090/3890 1090/6500 | srv them core_destroyed r675 pup_err 0
+lofoten   A tf137_lofoten_A   W titanium_collected r1000  us 16710 pup  9830 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 2110/2110 4840/6130 9830/12500 | srv them titanium_collected r1000 pup_err 0
+aland     A tf137_aland_A     W titanium_collected r1000* us 15510 pup  5410 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 330/460 450/550 5410/550 | srv us core_destroyed r241 pup_err 0
+samso     A tf137_samso_A     W core_destroyed     r317   us  3250 pup  1570 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1340/1410 1570/2600 1570/2600 | srv us core_destroyed r457 pup_err 0
+tjorn     A tf137_tjorn_A     W core_destroyed     r716 * us  3800 pup   460 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 460/480 460/560 460/590 | srv us core_destroyed r658 pup_err 0
+## fix
+dovre     A tf136_dovre_A     W core_destroyed     r332   us  3450 pup  3240 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 3240/5320 3240/5320 | srv them core_destroyed r474 pup_err 0
+fano      A tf136_fano_A      W core_destroyed     r204   us   450 pup   900 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 900/1360 900/1360 | srv them core_destroyed r214 pup_err 0
+aland     A tf137_aland_A     W titanium_collected r1000* us 15510 pup  5410 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 330/460 450/550 5410/550 | srv us core_destroyed r241 pup_err 0
+dovre     A tf137_dovre_A     W core_destroyed     r738 * us  5860 pup  7110 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1600/1600 4980/3750 7110/3750 | srv them core_destroyed r392 pup_err 0
+fano      A tf137_fano_A      W core_destroyed     r198 * us   730 pup   540 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 540/640 540/640 540/640 | srv them core_destroyed r136 pup_err 0
+hallands  A tf137_hallands_A  W core_destroyed     r383   us  4680 pup  1090 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/880 1090/3890 1090/6500 | srv them core_destroyed r675 pup_err 0
+samso     A tf137_samso_A     W core_destroyed     r317   us  3250 pup  1570 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1340/1410 1570/2600 1570/2600 | srv us core_destroyed r457 pup_err 0
+tjorn     A tf137_tjorn_A     W titanium_collected r1000* us 11730 pup   340 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 340/480 340/560 340/590 | srv us core_destroyed r658 pup_err 0
+# fano at r20/40/100 our Ti collected: base 0/0/10, fix 20/70/240 (coll.py on the replays)
+# local dev games fix vs base, seed 1: gen_rot_16x16 v75 W r500 540 both; gen_my_18x18 cutt W r437 2290 both (identical, 0 tb 0 tle)
