@@ -22,7 +22,7 @@ RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # Its stacks queue behind the others (a conveyor moves one a round), so a pulse there gains about 5 instead of 7.5,
 # but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
 # 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
-PULSE_SHARED = 3
+PULSE_SHARED = LINE_CAP - 1   # a pulsed stack needs a free slot on the line: below LINE_CAP others
 PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
@@ -409,7 +409,7 @@ class EconMixin:
                 # from (4,10) at r25, first conveyor at the core r29).
                 if job.get("out") is None:
                     if job.get("path") is None:
-                        self.plan_chain(job)
+                        self.plan_chain(ct, job)
                     pth = job["path"]
                     job["out"] = not pth or m.man(here, pth[-1][0]) <= m.man(here, o)
                     # ... but an ore an enemy builder can reach (one tile a round from its core) before our chain is
@@ -460,7 +460,7 @@ class EconMixin:
         the harvester (s_econ); returns None once every conveyor stands, so the caller builds the harvester."""
         m = self.mem
         if job.get("path") is None:
-            self.plan_chain(job)
+            self.plan_chain(ct, job)
         path = job["path"]
         end = -1 if out else 0                # the end of the plan built next
         while path:
@@ -494,7 +494,7 @@ class EconMixin:
             k = m.bk[t]
             if k == K_NONE or (m.bt[t] == T_OWN and k == K_MINE) or nav.own_clear(m, t):
                 continue
-            if m.bt[t] == T_OWN and k == K_CONV and (t not in conn or m.bdir[t] == d + 1):
+            if m.bt[t] == T_OWN and k == K_CONV and (t not in conn or m.bdir[t] == d + 1 or t == job.get("reaim")):
                 continue
             bad = t
             break
@@ -518,7 +518,7 @@ class EconMixin:
                 if m.bk[rcv] == K_CONV and m.bt[rcv] == T_OWN:
                     load, inl = m.loads()
                     i = inl.get(rcv)
-                    if i is not None and load.get(i, 0) >= 4:
+                    if i is not None and load.get(i, 0) >= LINE_CAP:
                         job["refull"] = job.get("refull", 0) + 1
                         job["path"] = None
                         self.mark(ct, "ECON.full", m.xy(rcv), load.get(i, 0))
@@ -659,15 +659,27 @@ class EconMixin:
             self.mark(ct, "ECON.drop", self.mem.xy(j["o"]), why)
         self.job = None
 
-    def plan_chain(self, job):
+    def plan_chain(self, ct, job):
         m = self.mem
+        o = job["o"]
         field = nav.chain_field(m, 40, self.danger, lines=not job.get("own"))
-        L, start = nav.ore_cost(m, field, job["o"])
+        L, start = nav.ore_cost(m, field, o)
         if start is None or L >= nav.INF:
             job["path"] = []
             job["nochain"] = L >= nav.INF
             return
-        job["path"] = nav.chain_path(m, field, start)
+        path = nav.chain_path(m, field, start)
+        # A chain that would close a free core inlet off from all ore (nav.seals) goes to the core instead when that
+        # chain closes none; else it stays (the harvester is worth its stacks now).
+        if not job.get("own") and nav.seals(m, path, o):
+            ofield = nav.chain_field(m, 40, self.danger, lines=False)
+            L2, s2 = nav.ore_cost(m, ofield, o)
+            if L2 < nav.INF and (s2 is None or not nav.seals(m, nav.chain_path(m, ofield, s2), o)):
+                path = nav.chain_path(m, ofield, s2) if s2 is not None else []
+                self.mark(ct, "ECON.unseal", m.xy(o), "L=%d" % L2)
+            else:
+                self.mark(ct, "ECON.seal", m.xy(o))
+        job["path"] = path
 
     def pick_ore(self, ct, r):
         m = self.mem
@@ -711,7 +723,7 @@ class EconMixin:
                     continue
             cands.append(o)
         cands = m.order(cands)
-        # No ore left and an own Ti harvester whose every line already carries 5+ harvesters (a line takes one stack a
+        # No ore left and an own Ti harvester whose every line already carries more than LINE_CAP harvesters (a line takes one stack a
         # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet
         # (core tiles only as receivers: joining a line with room filled the lines the pulses used, b123 B seed 1:
         # 0 pulses, 34,399 unspent, 44,250 -> 34,450 collected). Only once s_pulse found no line with room to pulse
@@ -721,8 +733,18 @@ class EconMixin:
         # a line with room). b083 seed 1: 13 harvesters on 2 inlets (loads 9 and 7), 5 inlets free, 20 Ti/round
         # collected before and during a 200-pulse burst, 11,611 Ti unspent, 18,810 vs 19,750 collected; varanger
         # loads 3-11, 34,279 unspent; rob sweep: 7 of 23 tiebreak losses with 2,000+ Ti unspent.
+        # ... and, without waiting for pulse_none, when ore is left but no chain reaches any of it (ore_cost 'inf': our
+        # own lines wall in the core sides): no new harvester can take those inlets either. Server varanger r200:
+        # 14 harvesters on 3 inlets, 39 Ti a round against 67.5 for Coreflood on 7, 28k unspent at r800
+        # (experiments/2026-12-04-weak/race.txt, chains_varanger.txt). Over LINE_CAP a line only queues stacks.
+        field = nav.chain_field(m, 40, self.danger) if (cands or orphans) else None
+        ccost = {}
+        for o in cands:
+            ccost[o] = nav.ore_cost(m, field, o)[0]
+        reach = any(L < nav.INF for L in ccost.values())
         crowded = []
-        if not cands and not orphans and getattr(self, "relieve_r", -1) <= r and r - getattr(self, "pulse_none", -99) <= 3:
+        if not reach and not orphans and getattr(self, "relieve_r", -1) <= r and \
+                (cands or r - getattr(self, "pulse_none", -99) <= 3):
             conn = m.connected()
             load, inlet = m.loads()
             for o in m.order(m.harv):
@@ -731,11 +753,10 @@ class EconMixin:
                 if self.ban.get(("ore", o), -1) > r or m.spike_danger(o):
                     continue
                 lds = [load.get(inlet.get(v), 0) for v, d in m.nb4(o) if v in conn]
-                if lds and min(lds) > 4:
+                if lds and min(lds) > LINE_CAP:
                     crowded.append(o)
-        if not cands and not orphans and not crowded:
+        if not reach and not orphans and not crowded:
             return None
-        field = nav.chain_field(m, 40, self.danger)
         ofield = nav.chain_field(m, 40, self.danger, lines=False) if crowded else None
         for o in crowded:
             L, start = nav.ore_cost(m, ofield, o)
@@ -747,7 +768,12 @@ class EconMixin:
         if best is not None:
             self.mark(ct, "ECON.relieve", m.xy(best), "L=%d" % bL)
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "own": True}
-        if crowded:
+        if crowded or (reach and not orphans and getattr(self, "relieve_r", -1) <= r):
+            # a line over LINE_CAP only queues stacks: it is split before more ore is taken (a new harvester adds 2.5
+            # Ti a round at most and raises every price 5%; a turned conveyor moves up to LINE_CAP harvesters' stacks)
+            job = self.reaim(ct, r, ofield, claimed)
+            if job is not None:
+                return job
             self.relieve_r = r + 20           # no free inlet within reach: look again later (chain_field is not cheap)
         best, bsc, bL = None, None, 0
         for o in orphans:                     # the harvester is paid for: the shortest relink comes first
@@ -767,7 +793,7 @@ class EconMixin:
         vneed = self.volt_need()
         best, bsc, bL = None, None, 0
         for o in cands:
-            L, start = nav.ore_cost(m, field, o)
+            L = ccost[o]
             if L >= nav.INF:
                 continue
             # Titanium first: until 3 Ti harvesters stand, Voltium (ammo only, usually mid-map) gets no bonus. Server
@@ -794,6 +820,64 @@ class EconMixin:
             return None
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
         return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def reaim(self, ct, r, ofield, claimed):
+        """No crowded harvester can start a line of its own (its sides are our own lines): a conveyor of a line over
+        LINE_CAP is turned instead, into a new chain to a free core tile (ofield: core tiles only), and the
+        harvesters upstream of it go with it. The conveyor picked moves the most stacks a round:
+        min(rest, LINE_CAP) + min(up, LINE_CAP) - min(load, LINE_CAP), then the shortest chain; none that would
+        close a free inlet (nav.seals). Local gotland A v75 r300 (h89/dbg_got_A.r26): 12 harvesters on 2 inlets
+        (6 + 6), 20 Ti a round, x=6 run (6,3)-(6,5) north into line 1 at (6,2) beside free inlet (4,3)."""
+        m = self.mem
+        W = m.W
+        conn = m.connected()
+        load, inlet = m.loads()
+        over = {i for i, n in load.items() if n > LINE_CAP}
+        if not over:
+            return None
+        if ofield is None:
+            ofield = nav.chain_field(m, 40, self.danger, lines=False)
+        dist = ofield[0]
+        feed = {}                             # conveyor -> conveyors whose arrow points into it
+        for t in conn:
+            d = m.bdir[t] - 1 if m.bdir[t] else m.net.get(t, 0)
+            dx, dy = CD[d]
+            nt = (t // W + dy) * W + (t % W + dx)
+            feed.setdefault(nt, []).append(t)
+        cand = []
+        for c in m.order(conn):
+            i = inlet.get(c)
+            if i not in over or c == i or c in m.broken or m.bk[c] != K_CONV or m.bt[c] != T_OWN:
+                continue
+            outs = [(v, d) for v, d in m.nb4(c) if v in dist and (dist[v] > 0 or m.bk[v] == K_CORE)]
+            if not outs:
+                continue
+            sub, st = {c}, [c]
+            while st:
+                for u in feed.get(st.pop(), ()):
+                    if u not in sub:
+                        sub.add(u)
+                        st.append(u)
+            hs = {h for u in sub for h, _ in m.nb4(u) if h in m.harv and h not in m.broken and m.bk[h] == K_HARV}
+            up = len(hs)
+            n = load[i]
+            gain = min(n - up, LINE_CAP) + min(up, LINE_CAP) - min(n, LINE_CAP)
+            if gain <= 0 or not hs:
+                continue
+            o = min(hs)
+            if o in claimed:
+                continue
+            for v, d in outs:
+                cand.append((-gain, dist[v], len(cand), c, v, d, o))
+        cand.sort()
+        for g, L, _, c, v, d, o in cand:      # the seal test floods the map: only until one passes
+            path = [] if m.bk[v] == K_CORE else nav.chain_path(m, ofield, v)
+            if nav.seals(m, path, o):
+                continue
+            self.mark(ct, "ECON.reaim", m.xy(c), "gain=%d" % -g, "L=%d" % (L + 1))
+            return {"k": "ore", "o": o, "h": True, "t0": r, "L": L + 1, "own": True, "reaim": c,
+                    "path": path[::-1] + [(c, d)]}
+        return None
 
     def volt_need(self):
         """Voltium harvesters worth having: what our standing ammo turrets burn, at least one off race maps (the ammo
