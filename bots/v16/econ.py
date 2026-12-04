@@ -25,7 +25,6 @@ RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 PULSE_SHARED = 3
 PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
-HARV_CONV = 7        # a harvester's base price in conveyors (20 / 3, rounded up): pick_ore weighs relinks against new ore
 
 
 def spawn_want(core, r, ti, threat, cost, alive):
@@ -394,10 +393,7 @@ class EconMixin:
                     if self.go(ct, dry):
                         return (o, J_ORE)
                 if self.adjacent(here, o):
-                    # ore whose line already stands (beside the core or a conveyor that reaches it) earns from its first
-                    # round: the spike's price is not kept from it either, as from a chain's conveyors (s_econ chain)
-                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(
-                            ct, r, spike=not self.earning() or self.linked(o)):
+                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r, spike=not self.earning()):
                         return (o, J_ORE)        # titanium kept for the answer to a turret on our core
                     if ct.can_build_harvester(p):
                         ct.build_harvester(p)
@@ -494,16 +490,7 @@ class EconMixin:
             # no defence share while no harvester of ours feeds the core: the passive 2.5 a round is all we get, and
             # the counter-sentinel share kept it at 36-55 Ti for 100 rounds while two healers spent it, one
             # conveyor short of the first line (server v133 vs TF tjorn B r16-r134: 0 Ti collected by r154)
-            # The spike's price is not kept from the chain either (spike=True: only the share against a turret on our
-            # core stays): the harvester at the chain's head is paid for and stands idle until its last conveyor goes
-            # in, and a conveyor (3 Ti x scale) is a tenth of a spike (20 x scale) that brings 2.5 a round back.
-            # Against Clankers spikes beside our lines the spike share is held nearly all game (spike_need), and the
-            # Ti never stood above spike + conveyor: server v137 vs Clankers 7/7 tiebreak losses, our harvesters linked
-            # to the core 0.0-1.6 on average in 6 games (0 for 330-930 rounds) against 4.5-7.5, delivery per linked
-            # harvester 0.96-1.07 of nominal for both (scratchpad econ/summ.py); local v16 vs Clankers puppet dovre A
-            # r250-r300, relink chains of standing harvesters (15,7) and (11,1) waited adjacent to their next tile
-            # with Ti 31-75 against conveyor 8 + spike share 58-61 (debug marks), no Ti collected r250-r400.
-            keep = self.reserve(ct, r, spike=True) if self.earning() else 0
+            keep = self.reserve(ct, r) if self.earning() else 0
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
@@ -697,18 +684,9 @@ class EconMixin:
             sc = 3 * L + m.man(here, o)
             if bsc is None or sc < bsc:
                 best, bsc, bL = o, sc, L
-        # A relink is weighed against the best new Ti ore by titanium per harvester brought home: a relink of L
-        # conveyors costs L conveyors, a new harvester its price (20 base, HARV_CONV conveyors of 3 base; both scale
-        # alike, docs/florent-docs.md 1219, 1169, 1388) plus its own chain. Taking any relink first sent builders onto
-        # 19-37 conveyor relinks (150+ rounds, ~300 Ti at scale 2.8) while ore beside the core whose line still stood
-        # waited: local v16 vs Clankers puppet dovre A, (5,1)/(1,5) (lines (4,2)-(5,2), (1,4)-(2,4) standing) dead from
-        # r176/r246 to r420/r401, relinks of (11,1) L=37 and (15,7) L=19 r153-r416, 630 collected r250-r325 (debug marks).
-        orphan = None
         if best is not None:
-            orphan = {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
-            if m.env[best] != E_TI or not cands:
-                self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
-                return orphan
+            self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
+            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
@@ -739,9 +717,6 @@ class EconMixin:
                 sc += 8
             if bsc is None or sc < bsc:
                 best, bsc, bL = o, sc, L
-        if orphan is not None and (best is None or m.env[best] != E_TI or orphan["L"] <= bL + HARV_CONV):
-            self.mark(ct, "ECON.reroute", m.xy(orphan["o"]), "L=%d" % orphan["L"])
-            return orphan
         if best is None:
             return None
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
