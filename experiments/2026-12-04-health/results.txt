@@ -1,0 +1,30 @@
+Health check 2026-12-04 (independent review of bots/v16, local games vs scratchpad opp/v75, --tle 10, seed 1).
+Replays are in the session scratchpad (not committed). Scripts here: marks.py (our DL tags), inlets.py (fed / sealed /
+blocked inlets), loads.py (harvesters per inlet, true state), pocket.py (builder neighbours vs enemy spike reach).
+Note: local runs of the same map/seed diverge between runs (gotland collected 19,420 in one run, 40,100 in another),
+so every number below is one game, not a rate.
+
+1 inlets sealed by our own lines
+  gotland A (code ~17:25): r100-r900 fed 2, SEALED 6 (1,2 1,3 2,1 3,1 3,4 4,3); income 20.0/r flat r100-r1000;
+    lost 19,420 vs 38,710 collected with 12,529 Ti unspent (16,801 at r800). No pulse r120-r823 (all lines loaded).
+  varanger A and B: fed 5, SEALED 3 at r100-r700, income 36-42/r vs v75 67/r; 40,190 vs 64,470.
+  b076_rot_32x24 A (all P1/P1b/P2/P3 commits in): ECON.seal marks r16,55,150,191,194 (guard fired, chain built anyway);
+    r200 fed 3, SEALED 5 (8,19 8,20 9,18 9,21 11,19), income 14.8/r.
+  b072_my_30x30 A: r200 fed 4, SEALED 4.
+2 uneven inlet loads (loads.py, r400): inari B one inlet 13.5 harvesters, others 8/5/5/4.5/1; inari A one inlet 17;
+    inari debug run: builders' own loads() view matched the true loads (39,12: 11 vs 10-10.5), so not stale memory.
+3 raider loop: gotland A raiders idx 1 and 3: 595 RAID.pick, 438 RAID.far, 0 RAID.spike in 1000 rounds.
+    Instrumented copy (raid.py after the go(bst) failure): nav.walk to the picked spot's stands is None both with and
+    without danger (no walk path at all) in every sampled failure r103-r495 (321 failures by r495).
+    b05_rot_24x24 A: 217 RAID.pick, 282 RAID.far, 5 RAID.spike.
+4 own siege sentinels on our own inlets: b081_mx_25x25 A SIEGE.sentinel (10,8) r241 and r460, (10,7) r247, core (8,7);
+    inlets.py r500: 10,7 and 10,8 blk:own-sentinel, 8,6 blk:own-mine (TRAP mines laid on (10,7) r71, (10,8) r74).
+5 s_defend holds a target it cannot act on (instrumented copy, count of consecutive non-far failures):
+    sognefjord A builder 153334590 at (7,18) 250 rounds on spike (5,14) with Ti 15-135; andoya A 100 rounds on (1,9).
+    Reason sample (DBG.spkwhy): best=None with 5 buildable non-cut sites, afford=True, risky_ok=False (builder HP < 28),
+    every safe stand inside another enemy spike's reach.
+    sognefjord A (first run): 4 builders static r500-r900 (pocket.py: 3 with a 271-tile safe region, 1 in a 2-tile
+    pocket), Ti 152 -> 1,067, 200 collected all game.
+6 retire/respawn churn late: gotland A RETIRE r800/819/821/847, spawns r821/824/849/957; the fresh builder
+    pulsed 101 times r824-r937 on a saturated line while collected stayed at 20/r.
+7 claim slot collision: andoya A builder 9 (born r688) took slot 0 while builder 1 (slot 0) was alive.
