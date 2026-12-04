@@ -388,6 +388,32 @@ class EconMixin:
             if job["wall"] > 8:
                 self.drop(ct, r, "wall")
             return (o, J_ORE)
+        # every tile still to build, not only the next one: a building that went up on the route after the plan (our
+        # own DEF spike, an enemy piece) stops the chain before more conveyors are laid into it. Server r130c5 lofoten
+        # A: our spike (12,11) at r357, then conveyors (14,11),(13,11) laid west into it at r365-367 (path[0] was
+        # checked alone). Our own spike / barrier with no enemy near (nav.own_clear) is cleared when we get there.
+        # An own conveyor on the route that now reaches the core in another direction is a working line, not the dead
+        # piece the plan took it for (nav.chain_ok overwrites only unconnected ones): turning it loops or cuts that line.
+        # Local lofoten A vs v75 r400-404 (x1 set): our spike (3,20) closed a line, a plan reversed its x=5 run; once
+        # the spike was cleared we built (5,20) north into (5,19) south, harvesters (3,23),(4,23),(3,24) in a loop.
+        bad = None
+        conn = m.connected()
+        for t, d in path:
+            k = m.bk[t]
+            if k == K_NONE or (m.bt[t] == T_OWN and k == K_MINE) or nav.own_clear(m, t):
+                continue
+            if m.bt[t] == T_OWN and k == K_CONV and (t not in conn or m.bdir[t] == d + 1):
+                continue
+            bad = t
+            break
+        if bad is not None or (path and self.loops(path)):
+            job["path"] = None
+            job["replan"] = job.get("replan", 0) + 1
+            self.mark(ct, "ECON.block" if bad is not None else "ECON.loop", m.xy(o),
+                      m.xy(bad) if bad is not None else "", job["replan"])
+            if job["replan"] > 5:
+                self.drop(ct, r, "blocked")
+            return (o, J_ORE)
         if path and job.get("refull", 0) < 6:
             # the line this chain joins filled up while we built (other builders' chains, merged lines): local inari
             # v75, links joined lines already carrying 5-10 harvesters (inlets 15/14/3/3/2.5/1.5/1 at r600 against
@@ -415,13 +441,6 @@ class EconMixin:
             self.job = None
             return (o, J_ORE)
         t, d = path[0]
-        if m.bk[t] != K_NONE and not (m.bk[t] == K_MINE and m.bt[t] == T_OWN) and \
-                not (m.bk[t] == K_CONV and m.bt[t] == T_OWN):
-            job["path"] = None
-            job["replan"] = job.get("replan", 0) + 1
-            if job["replan"] > 5:
-                self.drop(ct, r, "blocked")
-            return (o, J_ORE)
         if m.spike_danger(t):
             job["path"] = None
             return (o, J_ORE)
@@ -434,7 +453,9 @@ class EconMixin:
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
-            if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
+            if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV, K_SPIKE, K_BAR) and ct.can_destroy(q):
+                if m.bk[t] in (K_SPIKE, K_BAR):
+                    self.mark(ct, "ECON.clear", m.xy(t), "k=%d" % m.bk[t])
                 ct.destroy(q)
             if ct.can_build_conveyor(q, CARD[d]):
                 ct.build_conveyor(q, CARD[d])
@@ -457,6 +478,39 @@ class EconMixin:
             job["path"] = None
             job["fail"] = 0
         return (o, J_ORE)
+
+    def loops(self, path):
+        """The arrows from the next chain tile (planned directions on the tiles still to build, remembered ones on our
+        other conveyors) come back to a tile already passed instead of reaching the core or a gap. Server r130c5 aland
+        A r534: after TF spikes cut our line at x=5, we laid (6,16),(6,17) south into (6,18) facing north; harvesters
+        (5,24),(5,25),(6,26),(7,24) cut r536-r892 (~2.9k Ti); 464 loop samples over 70 v130 games."""
+        m = self.mem
+        W = m.W
+        plan = {u: dd for u, dd in path}
+        foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+        u = path[0][0]
+        seen = {u}
+        dd = path[0][1]
+        for _ in range(300):
+            dx, dy = CD[dd]
+            x, y = u % W + dx, u // W + dy
+            if not m.inb(x, y):
+                return False
+            u = y * W + x
+            if u in foot:
+                return False
+            if u in seen:
+                return True
+            seen.add(u)
+            if u in plan:
+                dd = plan[u]
+            elif m.bk[u] == K_CONV and m.bt[u] == T_OWN:
+                dd = m.bdir[u] - 1 if m.bdir[u] else m.net.get(u, -1)
+                if dd < 0:
+                    return False
+            else:
+                return False
+        return False
 
     def earning(self):
         """Some Ti harvester of ours feeds the core (beside it, or beside a conveyor that reaches it). With none, the

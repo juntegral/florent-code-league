@@ -18,7 +18,8 @@ chain_field(): multi-source breadth-first from every receiver (own conveyors, th
 can be built on; each tile gets the direction its conveyor would face (toward the receiver it came from)."""
 from collections import deque
 
-from const import CD, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_CONV, K_CORE, K_MINE, K_NONE, T_OWN
+from const import CD, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_MINE, K_NONE, K_SPIKE, T_ENEMY, \
+    T_OWN
 
 INF = 9999
 
@@ -217,12 +218,36 @@ def goal_field(mem, goals, start=None, limit=3000, danger=None):
     return dist
 
 
+def own_clear(mem, v):
+    """v holds our own spike or barrier that a line may take (destroy is free and gives its scale back,
+    docs/florent-docs.md 1040, 1334): no enemy building or builder within Chebyshev 2 as remembered (a spike strikes
+    its 8 neighbours, docs/florent-docs.md 1121: with an enemy 2 away it is guarding, the line goes round it).
+    Server r130c5: a harvester's chain ended in our own spike in 653 samples of 70 games (lofoten A: spike (12,11)
+    r357, conveyors (14,11),(13,11) built into it, harvester (15,11) cut r260-r996, ~1.5k Ti); local dovre A vs v75
+    r500: ores (7,15),(14,14),(16,15),(1,25) out of reach only through our DEF spikes (scratchpad expan/blockall.py)."""
+    if mem.bt[v] != T_OWN or mem.bk[v] not in (K_SPIKE, K_BAR):
+        return False
+    W, H = mem.W, mem.H
+    vx, vy = v % W, v // W
+    bk, bt, ebot = mem.bk, mem.bt, mem.ebot
+    for y in range(max(0, vy - 2), min(H, vy + 3)):
+        for x in range(max(0, vx - 2), min(W, vx + 3)):
+            j = y * W + x
+            if (bt[j] == T_ENEMY and bk[j] != K_NONE) or j in ebot:
+                return False
+    return not mem.spike_danger(v)
+
+
+CLEAR_COST = 3   # chain_field: an own spike / barrier on the way costs like 3 more conveyors (a route round it first)
+
+
 def chain_ok(mem, v, danger):
     e = mem.env[v]
     if e == E_WALL or e == E_VOID or e == E_TI or e == E_VOLT:
         return False
     k = mem.bk[v]
-    if not (k == K_NONE or (mem.bt[v] == T_OWN and (k == K_MINE or (k == K_CONV and v not in mem.connected())))):
+    if not (k == K_NONE or (mem.bt[v] == T_OWN and (k == K_MINE or (k == K_CONV and v not in mem.connected())))) \
+            and not own_clear(mem, v):
         return False
     if danger is not None and v in danger:
         return False
@@ -262,7 +287,7 @@ def chain_field(mem, cap=30, danger=None, lines=True):
             out[c] = cy * W + cx if (0 <= cx < W and 0 <= cy < H) else -1
             buckets.setdefault(2 * ld, []).append(c)
     k = 0
-    top = cap + 8
+    top = cap + 8 + 3 * CLEAR_COST
     while k <= top:
         lst = buckets.pop(k, None)
         if not lst:
@@ -288,10 +313,13 @@ def chain_field(mem, cap=30, danger=None, lines=True):
                     continue
                 if not chain_ok(mem, v, danger):
                     continue
+                kv = k + 1 + (CLEAR_COST if mem.bk[v] in (K_SPIKE, K_BAR) else 0)
+                if v in cost and cost[v] <= kv:
+                    continue
                 dist[v] = du + 1
-                cost[v] = k + 1
+                cost[v] = kv
                 face[v] = (d + 2) % 4          # v faces back toward u
-                buckets.setdefault(k + 1, []).append(v)
+                buckets.setdefault(kv, []).append(v)
         k += 1
     return dist, face, cost
 
