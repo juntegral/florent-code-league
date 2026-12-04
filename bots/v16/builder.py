@@ -138,7 +138,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         waits for repair: an own spike there kept the line dead; server v113 vs Clankers lofoten: north line cut at
         r87, own spike on (6,2) at r273, 500 Ti collected by r100 and none after; own spikes or barriers on a former
         own line tile in 18 of 35 v113 games, experiments/2026-12-03-v16/own_block.py).
-        blocked: tiles nobody walks now (an enemy spike's reach); a split that they already make is not counted."""
+        blocked: tiles nobody walks now (an enemy spike's reach); a split that they already make is not counted, nor
+        a block on a tile of blocked."""
         m = self.mem
         if line and (s in m.broken or (s in m.net and not (m.bk[s] == K_CONV and m.bt[s] == T_OWN))):
             return True
@@ -149,6 +150,15 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             ct_ = m.core_tiles(m.core)
             if any(v in ct_ for v, d in m.nb4(s)):
                 return True
+        if blocked is not None and s in blocked:
+            # s itself is in an enemy spike's reach: no builder walks it while that spike stands (go() does not step
+            # into a reach from outside it), so a block on s splits nothing that is not split already; unblock() takes
+            # our spike down once the reach is gone. Local lofoten v75 seed 1 (4ff69d5): enemy spike (6,6) beside our
+            # home ore (5,5)-(5,6) from r42; the side tile (7,5) with its safe stand (7,4) was refused as a cut of
+            # (7,4)|(8,5) (wall (8,4)), the builders picked (7,7), whose stand (8,7) has no safe walk, stepped
+            # (6,4)<->(7,4) r55-r77 with 305-343 Ti, then DEF.far; the spike lived to the core kill at r220 and the
+            # home ore had no harvester from r51 on
+            return False
         nbs = [v for v, d in m.nb4(s) if m.walkable(v) and (blocked is None or v not in blocked)]
         if len(nbs) <= 1:
             return False
