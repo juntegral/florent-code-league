@@ -572,6 +572,10 @@ class DefenseMixin:
             # at its birth in 2. It stood on its build stand a median 1 round: the answer has to come on the walk in.
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
                 add(i, "site", 60)
+                # a spiker standing on a sentinel site keeps its spiker standing (cap 2, the opening pass): batch14 I2
+                e = m.spiker.get(uid)
+                if e is not None and r - e[3] >= 2:
+                    self.spk_t[i] = e
                 continue
             # only while it stands (2+ rounds on one tile, where it builds from): a walking one was chased tile by tile
             # and the chaser left its line (local fano A vs v75 seed 1, H1 first cut 7ad48d1: builder 889640730 took
@@ -1016,6 +1020,10 @@ class DefenseMixin:
         싸면 돌아간다"). With our spike beside it already standing, the break is paid and nothing is skipped."""
         m = self.mem
         if nspk or self.near_core(t, 1):
+            return False
+        # going round needs inlets left to go round to: with 2 or fewer routes in, each wall left stands closes the
+        # next (batch14 I3, server gg 7c8d4c9a andoya A: inlets 4 at r30, 3 at r40, 1 at r60, 0 at r140, 30 Ti all game)
+        if m.inlet_routes() <= 2:
             return False
         feeders = [v for v, d in m.nb4(t) if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1]
         if not feeders:
