@@ -1,6 +1,6 @@
 {
   "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
-  "active": 150,
+  "active": "151",
   "versions": {
     "1": {
       "bot": "bots/submit_v1",
@@ -733,5 +733,17 @@
     "uploaded": "2026-12-04T18:50Z",
     "note": "v149 + mine hits held out (7341fb1) + placement exposure (b6cac51) + econ trap fixes deadline/zeroinc/noheal (32db170, 9a87dc4, 44f2f18); local v75 62: 35-27, 0 TB 0 TLE 0 V16ERR; ACTIVE from upload",
     "server_top5b": "11/35 (TF A 3, Fable A 3, Merch A 0, Coreflood A 1, jazz A 4)"
+  },
+  "151": {
+    "commit": "c249a90 minus s_unmine in the step chain",
+    "name": "v16-149h",
+    "uploaded": "2026-12-04T19:20Z",
+    "note": "server v149 with mine hits hidden (user: mine breaking only in the final upload); ACTIVE as the ladder baseline while v152 is tested"
+  },
+  "152": {
+    "commit": "20863e7",
+    "name": "v16-cutonly152",
+    "uploaded": "2026-12-04T19:21Z",
+    "note": "55aa79f (v150 + DEF.mob + threat map r2) + cut-only hold exemption + ledger repair window; local v75 62: 31-31 (55aa79f 35-27; flips W->L b151 B, b101 B, b062 A, b072 A; hold exemption off brings back 3 of 4), 0 TLE 0 ERR"
   }
 }
