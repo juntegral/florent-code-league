@@ -678,6 +678,29 @@
   "c": "118c25c",
   "name": "v16-bundle23",
   "uploaded": "2026-12-04T15:52Z",
-  "note": "v141 + harvester heal within 3 steps (3ae4e75); burst m142top queued; active stays v139"
+  "note": "v141 + harvester heal within 3 steps (3ae4e75); burst m142top queued; active stays v139",
+  "server_top5": "7/35 (TF A 0, Fable B 1, Merch A 1, Clankers B 1, Cookie A 4)"
+ },
+ "143": {
+  "commit": "086cfb4",
+  "name": "bisect-x1",
+  "note": "v139 + sentinel gunner (bisect); local v75 37-25; test burst only, never active"
+ },
+ "144": {
+  "commit": "3a612a3",
+  "name": "bisect-x2",
+  "note": "HEAD(75ec9a0) minus econ trio (bisect); local v75 34-28; test burst only, never active"
+ },
+ "145": {
+  "commit": "68dddde",
+  "name": "v16-allin1",
+  "uploaded": "2026-12-04T16:2xZ",
+  "note": "all user hypotheses H1-H6 (chain-first econ, seat frame, econ trio reverts, H6 last-harvester keep); burst m145 vs top5b; active stays v139"
+ },
+ "146": {
+  "commit": "93a0fcb",
+  "name": "v16-ledger-sentry",
+  "uploaded": "2026-12-04T16:5xZ",
+  "note": "v145 + threshold fixes (6975693 repair wait, c04fbef near-heal) + ledger (95a9255/7b88e20) + sentry builders (e689e37/f541a8c/93a0fcb); local smoke 6 0 TLE 0 tb; puppets CL 7/7 TF 7/7; burst m146 vs top5b; active stays v139"
  }
 }
