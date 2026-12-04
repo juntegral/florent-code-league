@@ -333,6 +333,15 @@ class DefenseMixin:
         j = self.job
         near_done = self.busy_chain() and j.get("path") is not None and len(j["path"]) <= 2 and \
             ct.get_global_resources() >= 2 * ct.get_conveyor_cost()
+        # ... for those two rounds only: the job stays a short chain while the builder repairs, raids or waits, and the
+        # rule then held it off every threat under 100 for good. Local v16 (af13246) vs TF / Merch puppets, 46 games
+        # (scratchpad agS, debug marks): the most common skip of an enemy spike beside our harvester before our side
+        # spike (213 builder-rounds within 8 tiles); tf136 fano A: one builder 2 tiles from spike (5,11) on our
+        # harvester skipped it 166 rounds with 20-60 Ti (side spike after 169 rounds), hallands A (10,8) 20 rounds.
+        if near_done:
+            if getattr(self, "_nd", (None, 0))[0] is not j:
+                self._nd = (j, r)
+            near_done = r - self._nd[1] <= 2
         for u, t, kind in tl:
             if near_done and u < 100:
                 continue
@@ -378,7 +387,13 @@ class DefenseMixin:
             if kind in ("spike", "wall") and u < 100 and t not in self.unseal and \
                     not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) and self.relink_first(ct, r):
                 continue
-            if self.siege_member() and (u < 100 or dd > 8):
+            # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
+            # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
+            # while ours is whole). Local v16 (af13246) vs TF puppet tf140 lofoten A: the raider stood at (5,25) with
+            # 42-170 Ti 3 tiles from enemy spike (5,22) on our harvester for 435 rounds (side spike after 435 rounds);
+            # siege skips were 1,245 of the builder-rounds within 8 tiles before our side spike in 46 puppet games.
+            if self.siege_member() and (u < 100 or dd > 8) and \
+                    not (kind == "spike" and dd <= 5 and self.spike_holds(t) >= 2):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
             # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12), or one that
@@ -730,6 +745,12 @@ class DefenseMixin:
             rk = not stands
             if rk and risky_ok:
                 stands = {v for v in self.stand_tiles(s, danger_ok=True) if v not in m.ebot}
+            # a builder already orthogonally beside a side tile builds there now, inside the reach or not, when the
+            # titanium is there and it can take two hits (risky_ok): it leaves on the next round (s_safety), and a walk
+            # out to a safe stand and back costs 2+ rounds of a harvester that dies on the third hit (9 rounds)
+            if risky_ok and m.man(here, s) == 1:
+                stands = stands | {here}
+                rk = False
             if not stands:
                 continue
             hit_h = sum(1 for h in healers if m.cheb(s, h) <= 1)
