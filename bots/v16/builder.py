@@ -195,50 +195,64 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         m = self.mem
         c = getattr(self, "_fd", None)
         if c is None or c[0] != m.round:
-            c = self._fd = (m.round, {})
+            c = self._fd = (m.round, {}, None)
         if (v, s) in c[1]:
             return c[1][(v, s)]
         if m.core is None:
             return False
-        foot = set(m.core_tiles(m.core))
-        conn = m.connected()
-        goals = set()
-        for f in foot:
-            for u, _ in m.nb4(f):
-                if u not in foot:
-                    goals.add(u)
-        goals |= conn
+        # Once per round: the goals, the tiles out of enemy spike reach and the walk with nothing blocked. Server v153
+        # (cf629ad, the first build with this check): our builders' TLE turns 648 in the 35 top-5 games against 90 for
+        # v152, one home builder 37-85 TLE rounds with 0 actions in 5 games (Merch aland r759-905 at (6,12)); the walk
+        # ran twice per candidate site with nav spike_danger looping over every remembered enemy turret per tile
+        # (experiments/2026-12-04-ideas, agent report 20:3x). Now one full walk a round and, per site, a walk that
+        # stops at the first tile beside v it reaches (breadth-first: that is the shortest).
+        base = c[2]
+        if base is None:
+            foot = set(m.core_tiles(m.core))
+            conn = m.connected()
+            goals = set()
+            for f in foot:
+                for u, _ in m.nb4(f):
+                    if u not in foot:
+                        goals.add(u)
+            goals |= conn
+            sp = [j for j, (k, _) in m.eturret.items() if k == K_SPIKE]
+            bad = set()
+            for j in sp:
+                bad.add(j)
+                bad.update(m.nb8(j))
+            starts = [g for g in m.order(goals) if g in conn or m.buildable(g)]
+            base = (foot, set(goals), bad, starts, None)
+            c = self._fd = (c[0], c[1], base)
+        foot, goals, bad, starts, full = base
 
-        def walk(block):
+        def walk(block, stop=None):
             dist = {}
             todo = []
-            for g in goals:
-                if g != block and (g in conn or m.buildable(g)):
+            for g in starts:
+                if g != block:
                     dist[g] = 0
                     todo.append(g)
+                    if stop is not None and g in stop:
+                        return dist[g]
             k = 0
             while k < len(todo) and len(dist) < cap:
                 u = todo[k]
                 k += 1
                 for w, _ in m.nb4(u):
-                    if w in dist or w == block or w in foot:
-                        continue
-                    if not m.buildable(w) or m.spike_danger(w):
+                    if w in dist or w == block or w in foot or w in bad or not m.buildable(w):
                         continue
                     dist[w] = dist[u] + 1
+                    if stop is not None and w in stop:
+                        return dist[w]
                     todo.append(w)
-            return dist
+            return None if stop is not None else dist
 
-        def via(dist, exclude):
-            best = None
-            for w, _ in m.nb4(v):
-                if w in dist and w not in exclude:
-                    best = dist[w] if best is None else min(best, dist[w])
-            return best
-
-        with_s = walk(None)
-        through = with_s.get(s)
-        alt = via(walk(s), {s})
+        if full is None:
+            full = walk(None)
+            self._fd = (c[0], c[1], (foot, goals, bad, starts, full))
+        through = full.get(s)
+        alt = walk(s, {w for w, _ in m.nb4(v) if w != s})
         ok = alt is not None and (through is None or alt <= through + 2)
         c[1][(v, s)] = ok
         return ok
