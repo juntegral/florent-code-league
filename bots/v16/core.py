@@ -10,7 +10,7 @@ import raid
 import sentry
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
-                   N_CLAIM, T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
+                   J_SIEGE, N_CLAIM, T_ENEMY, T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
@@ -260,6 +260,36 @@ class Core:
                 return True
         return False
 
+    def shooters(self, i):
+        """Known enemy sentinels / gunners whose line reaches tile i (5 straight / 4 diagonal, gunner 3 / 2: as
+        hits_core; facing unknown, so every line)."""
+        m = self.mem
+        out = []
+        ix, iy = m.xy(i)
+        for t, (k, _) in m.eturret.items():
+            if k not in (K_SENT, K_GUN) or m.bt[t] != T_ENEMY:
+                continue
+            tx, ty = m.xy(t)
+            dx, dy = ix - tx, iy - ty
+            st, dg = (5, 4) if k == K_SENT else (3, 2)
+            if (dx == 0 or dy == 0) and max(abs(dx), abs(dy)) <= st or abs(dx) == abs(dy) and abs(dx) <= dg:
+                out.append(t)
+        return out
+
+    def raiders_out(self, r):
+        """Fresh J_SIEGE claims on the enemy half (as RaidMixin.raid_out): our raiders out now."""
+        m = self.mem
+        ec = m.enemy_core_guess()
+        if ec is None or m.core is None:
+            return 0
+        n = 0
+        for (x, y, j) in self.board.claims(r, 2):
+            if j == J_SIEGE and m.inb(x, y):
+                i = m.idx(x, y)
+                if m.core_d2(i, ec) < m.core_d2(i, m.core):
+                    n += 1
+        return n
+
     def alive(self, r):
         recent = sum(1 for s in self.spawn_rounds if r - s <= 2)
         return self.board.alive_claims(r) + recent
@@ -342,7 +372,8 @@ class Core:
         reinf = None
         if not alone and post is None and not self.island and not self.home and self.heal == 0 \
                 and ti >= cost + ct.get_spike_cost():
-            reinf = raid.core_reinf(self.board, r, alive, self.last_reinf)
+            reinf = raid.core_reinf(self.board, r, alive, self.last_reinf, self.raiders_out(r),
+                                    getattr(self, "reinf_base", None))
         if alone:
             log.dl(ct, "SPAWN.alone", "ti=%d" % ti, "alive=%d" % alive)
         elif post is not None:
@@ -380,6 +411,13 @@ class Core:
                 d = (2 * x + 1 - tgt[0]) ** 2 + (2 * y + 1 - tgt[1]) ** 2
                 if (self.spawned % 2) == 1 and post is None and reinf is None:
                     d = -d if self.spawned > 2 else d
+                # never on a ring tile an enemy sentinel / gunner line reaches (R-TUR-02): server v147 Fable B dovre
+                # r538-r997, 17 builders spawned at (24,29) beside enemy sentinel (23,28) each died within 8-13 rounds
+                # (results.txt 3). Only a core under fire alone (the builder heals it) may take one, and only within
+                # 2 of the shooter: a spike the builder lays beside it strikes it (8 neighbours, R-SPK-03)
+                sh = self.shooters(m.idx(x, y))
+                if sh and not (alone and any(m.cheb(m.idx(x, y), s) <= 2 for s in sh)):
+                    continue
                 if m.spike_danger(m.idx(x, y)):
                     # a ring tile an enemy spike reaches comes last: server v133 Fable lofoten A, spike (4,2) by the
                     # core (1,1); 9 builders spawned at (3,3) from r420 each died there 12 rounds later (~300 Ti)
@@ -400,4 +438,5 @@ class Core:
             self.posts[post] = r
         if reinf is not None:
             self.last_reinf = r
+            self.reinf_base = self.raiders_out(r)
             self.board.clear_threat(ct, reinf[0][0], reinf[0][1])

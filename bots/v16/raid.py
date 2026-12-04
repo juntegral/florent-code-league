@@ -999,12 +999,18 @@ class RaidMixin:
         return False
 
 
-def core_reinf(board, r, alive, last):
+def core_reinf(board, r, alive, last, out=None, base=None):
     """The core's pick for a reinforcement raider: the freshest request word (TH_SENTRY with dir = reason, last 3
     rounds) once REINF_GAP rounds have passed since the last one, while fewer than sentry.SENTRY_MAX builders live.
+    At most one reinforcement in flight: out = our raiders out now (fresh J_SIEGE claims on the enemy half, as
+    RaidMixin.raid_out), base = the same count when the last reinforcement was spawned; while out is above base the
+    last one still raids, so none more. Server v147 Fable B dovre: spawns r48, r54, r60 (REINF_GAP apart), 7 builders
+    at r100 and Ti collected flat at 420 r100-r200 (experiments/2026-12-04-v147diag/results.txt 3).
     Returns ((x, y), reason) or None."""
     import sentry
     if alive >= sentry.SENTRY_MAX or r - last < REINF_GAP:
+        return None
+    if out is not None and base is not None and out > base:
         return None
     best = None
     for (kind, x, y, a, d) in board.threats(r, 3):
