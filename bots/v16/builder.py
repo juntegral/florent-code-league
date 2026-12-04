@@ -392,6 +392,12 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             m.ecore = ec
         if m.ecore is not None and ec is None:
             b.put_ecore(ct, m.ecore)
+        elif m.ecore is None and ec is None and len(m.syms) == 1 and m.enemy_core_guess() is not None:
+            # a symmetry settled by one builder (core / ore / wall evidence, symm.py) reaches the others through the
+            # enemy core it implies: each builder narrows the symmetry from its own sight only, and server lofoten B
+            # (1f53e278 game 2) r55-r61 two builders still walked to the mirror-x / mirror-y images while the raider
+            # had settled rot by r21 (local repro, seat B vs v75: builders 2 / 4 kept [rot, mx] / [rot, my] to r72)
+            b.put_ecore(ct, m.enemy_core_guess())
         # danger: the reach of known enemy spikes, and the fire line of enemy sentinels / gunners whose facing we saw
         # (a sentinel hits 18 every 2 rounds along one line, 5 straight / 4 diagonal; gunner 7 a round, 3 / 2; neither
         # turns: R-TUR-02). Local b226 A vs v75 (x): sentinel (2,7) on our core's column shot 150 times from r107 to
