@@ -64,7 +64,9 @@ class DefenseMixin:
         # builders took the same sentinel in one round, saw each other's claims the next and all went back to heal,
         # every other round (local TF puppet fano B (15,12) r124-r170: 0 heals, 0 spikes, the core 400 -> 0)
         cur = self.djob["t"] if (self.djob is not None and self.djob.get("k") == "def") else None
-        for i, (k, rr) in m.eturret.items():
+        # the turret this builder is already on comes first: in the map's order another turret within 8 took the
+        # builder off its site walk (local senja B vs v75 seed 1 r183-r196, (14,17) / (19,16) / (18,16) by turns)
+        for i, (k, rr) in sorted(m.eturret.items(), key=lambda kv: kv[0] != cur):
             if k not in (K_SENT, K_GUN) or r - rr > 5 or not self.hits_core(i, k):
                 continue
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.site_free(i, here):
@@ -513,6 +515,27 @@ class DefenseMixin:
             return (t, J_DEF)
         return False
 
+    def walk_field(self, here):
+        """Walked steps (safe tiles only) from here to every tile, once a round."""
+        m = self.mem
+        ck = (m.round, here)
+        if getattr(self, "_wfield", (None, None))[0] != ck:
+            self._wfield = (ck, nav.walk_dist_field(m, here, 3000, self.danger))
+        return self._wfield[1]
+
+    def keep_pick(self, key, r, cands):
+        """The site picked for key in the last two rounds, when it is still among cands, the sites still in reach (else
+        None). A site re-picked every round from the builder's current tile flips as it walks (distances tie, enemy
+        bots move), and the builder circles: local senja B vs v75 seed 1 r173-r196, a builder 1-4 steps from sentinel (14,17) on our core
+        walked (11..14,18..19) for 24 rounds, its spike / gunner site changing every step, 2 spikes and 0 gunners
+        with 1,350-1,570 ammo and 117-285 Ti, the core 464 -> 0."""
+        if not hasattr(self, "picks"):
+            self.picks = {}
+        pk = self.picks.get(key)
+        if pk is not None and r - pk[1] <= 2 and pk[0] in cands:
+            return pk[0]
+        return None
+
     def spike_beside(self, ct, t, tag, own=False):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
         line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
@@ -526,12 +549,8 @@ class DefenseMixin:
         best, bsc, bstand = None, None, None
         # for a turret on our core the steps are walked ones (round the danger), not Manhattan: local lofoten B vs v75
         # r811-818, a tile 5 away by Manhattan stood behind both sentinels' fire lines, our builder walked off to it
-        field = None
-        if own:
-            ck = (m.round, here)
-            if getattr(self, "_wfield", (None, None))[0] != ck:
-                self._wfield = (ck, nav.walk_dist_field(m, here, 3000, self.danger))
-            field = self._wfield[1]
+        field = self.walk_field(here) if own else None
+        cands = {}
         for s in m.nb8(t):
             mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
             # not the tile we stand on (no build there, act_bot alike): stepping off to a stand of it made another
@@ -560,11 +579,21 @@ class DefenseMixin:
             # a tile that splits our walks only for a turret on our core, and only when no other is within 4 steps: local
             # lofoten B vs v75 (1e783ba) r811-818, the tiles by (20,25) beside both sentinels split a corridor, the one
             # left had its only stand round their fire lines, our builder walked past them to heal
-            sc = (int(mine) if field is None else 0, int(inl), -hits, dist + (4 if cut else 0) + (3 if mine else 0))
+            # for a turret on our core the walk comes before the count of enemy pieces round the site: each round
+            # walked is a shot on the core, a second piece hit is a bonus (local senja B vs v75 seed 1 r173: our
+            # builder 1 step from a stand of (14,18) beside sentinel (14,17) walked off to (15,16), 10 steps, for its
+            # 3 neighbours against 2; it came back and built only at r180)
+            steps = dist + (4 if cut else 0) + (3 if mine else 0)
+            sc = (0, int(inl), steps, -hits) if field is not None else (int(mine), int(inl), -hits, steps)
+            cands[s] = (sc, stands, steps)
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
-        if best is None or bsc[3] > 12:
+        keep = self.keep_pick(("spk", t), m.round, {s for s, v in cands.items() if v[2] <= 12})
+        if keep is not None:
+            best, bsc, bstand = keep, cands[keep][0], cands[keep][1]
+        if best is None or cands[best][2] > 12:
             return False
+        self.picks[("spk", t)] = (best, m.round)
         if here in bstand:
             q = m.pos(best)
             if m.bk[best] != K_NONE and m.bt[best] == T_OWN and ct.can_destroy(q):
@@ -1037,7 +1066,13 @@ class DefenseMixin:
                     return False
         ti = ct.get_global_resources()
         gun = gun_only or (ti < ct.get_sentinel_cost() and self.gun_ok(ct, ti))
+        # the kind picked in the last two rounds holds while the purse still pays it: a stock crossing the sentinel
+        # price on the walk turned a gunner walk into a sentinel walk to another tile (local senja B vs v75 seed 1 r186)
+        pk = getattr(self, "picks", {}).get(("cs", t))
+        if pk is not None and r - pk[1] <= 2 and pk[2] and not gun and self.gun_ok(ct, ti):
+            gun = True
         here = self.me(ct)
+        field = self.walk_field(here)
         ray = set()                           # the enemy turret's directions that reach a core tile of ours
         if gun and m.core is not None:
             for c in m.core_tiles(m.core):
@@ -1046,6 +1081,7 @@ class DefenseMixin:
                 if ddx == 0 or ddy == 0 or abs(ddx) == abs(ddy):
                     ray.add(((ddx > 0) - (ddx < 0), (ddy > 0) - (ddy < 0)))
         best, bsc, bstand, bdir = None, None, None, None
+        cands = {}
         for k, (dx, dy) in sorted(enumerate(D8), key=lambda kd: m.d8.index(kd[1])):   # seat-frame order
             if gun:
                 reach = 2 if dx and dy else 3
@@ -1073,13 +1109,26 @@ class DefenseMixin:
                 stands = {v for v in self.stand_tiles(s) if v != q}      # not standing in its own line of fire
                 if not stands:
                     continue
-                dist = min(m.man(here, v) for v in stands)
+                # walked steps, not Manhattan: round our own spikes by the turret the Manhattan-nearest site flipped
+                # with each step (local senja B vs v75 seed 1 r183-r185, gunner site (14,16) / (13,16) by turns)
+                dist = min(field.get(v, 99) for v in stands)
+                if s not in cands or dist < cands[s][0]:
+                    cands[s] = (dist, stands, DIR8[k])
                 if bsc is None or dist < bsc:
                     best, bsc, bstand, bdir = s, dist, stands, DIR8[k]
+        keep = self.keep_pick(("cs", t), r, {s for s, v in cands.items() if v[0] <= (8 if gun else 16)})
+        if keep is not None:
+            best, (bsc, bstand, bdir) = keep, cands[keep]
         if best is None or bsc > (8 if gun else 16):
             return False
+        self.picks[("cs", t)] = (best, r, gun)
         if here in bstand:
             p = m.pos(best)
+            # our own mine on the site goes first (destroy is free, docs/florent-docs.md 1040; mem.buildable counts it
+            # free): local senja B vs v75 seed 1 r188-r196, our builder stood at (14,22) by its sentinel site (15,22)
+            # holding our mine, can_build False each round with 267 Ti and 1,550 ammo, "waiting for the titanium"
+            if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
             if gun:
                 if ct.can_build_gunner(p, bdir):
                     ct.build_gunner(p, bdir)
