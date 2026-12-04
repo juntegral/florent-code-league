@@ -146,9 +146,13 @@ class EconMixin:
         stands = self.stand_tiles(i)
         if here == i:
             stands = self.stand_tiles(i)
-        if self.go(ct, stands):
+        self.far = False
+        self.detour_cap = 10
+        moved = self.go(ct, stands)
+        self.detour_cap = None
+        if moved:
             return (i, J_FIX)
-        self.ban[("fix", i)] = r + 10
+        self.ban[("fix", i)] = r + (30 if self.far else 10)
         return False
 
     def s_pulse(self, ct, r):

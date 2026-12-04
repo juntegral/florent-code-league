@@ -78,6 +78,14 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None)
         if res is None or res[0] < 0:
             return False
+        # a goal a few tiles off whose only safe walk goes round the map (detour_cap, set by s_defend / s_repair): not
+        # taken (self.far), the caller bans it. Local tjorn v75 seed 1 r14-r60: three builders sent to the far side of
+        # an enemy spike 6 tiles from them, walks of 23-26 through the enemy half, stepped back and forth between two
+        # tiles for 45 rounds with 250-330 Ti in stock and the north ore unseen; server v122 vs 13-17: tjorn 1/5.
+        cap = getattr(self, "detour_cap", None)
+        if cap is not None and res[1] > min(m.man(here, g) for g in goals) + cap:
+            self.far = True
+            return False
         d = CARD[res[0]]
         if ct.can_move(d):
             ct.move(d)

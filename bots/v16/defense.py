@@ -212,6 +212,8 @@ class DefenseMixin:
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
+            if self.ban.get(("far", t), -1) > r:
+                continue
             # an enemy spike or turret by our pieces that nobody answers yet goes to the nearest free builder
             # the current target stays ours: with `t != cur` here a non-guard builder more than 5 away dropped its
             # target the round after picking it and took it again the round after that (local lofoten A CUTT r101-139:
@@ -240,13 +242,22 @@ class DefenseMixin:
             self.djob = {"k": "def", "t": best, "kind": bk, "t0": r}
             self.mark(ct, "DEF.pick", bk, m.xy(best), "score=%d" % bsc)
         t = best
+        self.far = False
+        self.detour_cap = 10
         if bk == "spike":
-            return self.act_spike(ct, r, t)
-        if bk == "turret":
-            return self.act_turret(ct, r, t)
-        if bk == "bot":
-            return self.act_bot(ct, r, t)
-        return self.act_hit(ct, r, t)
+            res = self.act_spike(ct, r, t)
+        elif bk == "turret":
+            res = self.act_turret(ct, r, t)
+        elif bk == "bot":
+            res = self.act_bot(ct, r, t)
+        else:
+            res = self.act_hit(ct, r, t)
+        self.detour_cap = None
+        if not res and self.far:
+            self.ban[("far", t)] = r + 30
+            self.djob = None
+            self.mark(ct, "DEF.far", bk, m.xy(t))
+        return res
 
     def nearest_free(self, r, t, dd):
         """No other free builder (idle, or on an ore / pulse / repair job; its claimed tile as where it is, one round
