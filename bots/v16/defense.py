@@ -734,7 +734,7 @@ class DefenseMixin:
                 self._wnote = ("walls=%d" % nw, "hp=%d" % whp, "price=%d" % ct.get_spike_cost(),
                                "stands=%d" % len(stands), "tended=%d" % int(tended))
                 res = self.spike_beside(ct, t, "DEF.wallspike",
-                                        inlet_ok=seal and m.inlet_routes() == 0)
+                                        inlet_ok=seal and m.inlet_routes() == 0, hop=("wall", self.wall_rate(t, seal)))
                 self._wnote = ()
                 if res:
                     return res
@@ -779,7 +779,7 @@ class DefenseMixin:
             # beside it (act_bot). Local v16 vs the ring-barrier probe (lofoten A): (1,3)'s one stand (1,4) and (0,3)'s
             # outer stand (0,4) held by parked probe builders, two of our builders walked (0,6)-(1,7) r75-r144.
             free = {v for v in stands if v not in m.ebot}
-            if free and self.go(ct, free):
+            if free and self.def_go(ct, free, "wall", self.wall_rate(t, seal), 2):
                 return (t, J_DEF)
             blk = [v for v in stands if v in m.ebot]
             if blk:
@@ -788,7 +788,8 @@ class DefenseMixin:
                     return res
             self.far = True
             return False
-        if self.go(ct, stands):
+        hp = self.WALL_HP.get(m.bk[t], GC.BARRIER_MAX_HP)
+        if self.def_go(ct, stands, "wall", self.wall_rate(t, seal), hp):
             return (t, J_DEF)
         return False
 
@@ -818,6 +819,47 @@ class DefenseMixin:
     WALL_HP = {K_BAR: GC.BARRIER_MAX_HP, K_HARV: GC.HARVESTER_MAX_HP, K_CONV: GC.CONVEYOR_MAX_HP,
                K_SPLIT: GC.SPLITTER_MAX_HP, K_SPIKE: GC.SPIKE_MAX_HP, K_SENT: GC.SENTINEL_MAX_HP,
                K_GUN: GC.GUNNER_MAX_HP, K_LAU: GC.LAUNCHER_MAX_HP}
+
+    def def_go(self, ct, goals, kind, lam, keep, **kw):
+        """A defence walk that may ride launchers (hop.route) when the rounds it saves are worth the launcher's price:
+        hop_lam = lam, the Ti a round the threat costs us while unanswered; hop_ti = the stock after the zero-income
+        hold (spare) less keep, the price of the action at the end (act_turret's rule). User 2026-12-04 20:3x: "그정도로
+        급한일 있으면 타도돼 근데 ... 비용 비교해서". Only act_turret hopped in defence before. Mark DEF.hop when a hop
+        starts (job kind, ride / build, eta, the walk's rounds when route gave them, lam)."""
+        m = self.mem
+        hop_ti = max(0, self.spare(ct, m.round) - keep) if lam and lam > 0 else 0
+        h0 = getattr(m, "_hop", None)
+        ok = self.go(ct, goals, hop_ti=hop_ti, hop_lam=lam if hop_ti else None, **kw)
+        h1 = getattr(m, "_hop", None)
+        if ok and h1 is not None and h1 is not h0:
+            res = getattr(m, "_hop_res", None) or {}
+            self.mark(ct, "DEF.hop", kind, res.get("act"), "eta=%d" % res.get("eta", -1), "walk=%d" % res.get("walk", -1),
+                      "lam=%.1f" % lam, "ti=%d" % hop_ti)
+        return ok
+
+    def cut_rate(self, e):
+        """Ti a round enemy spike e keeps from us: the standing Ti harvesters beside it plus those upstream of our belt
+        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds)."""
+        m = self.mem
+        up = set()
+        for j in m.nb8(e):
+            if m.bt[j] == T_OWN and m.bk[j] == K_HARV and j not in m.broken:
+                up.add(j)
+            elif (m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT)) or j in m.broken:
+                up |= ledger._upstream(m, j, T_OWN, lambda h: h not in m.broken)
+        return ledger.RATE * sum(1 for h in up if m.env[h] == E_TI)
+
+    def wall_rate(self, t, seal):
+        """Ti a round enemy wall t keeps from us: on a sealed core every standing Ti harvester of ours (no line reaches the
+        core), else the harvesters upstream of our conveyors pointing into t."""
+        m = self.mem
+        if seal:
+            return ledger.RATE * sum(1 for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN)
+        up = set()
+        for v, d in m.nb4(t):
+            if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1:
+                up |= ledger._upstream(m, v, T_OWN, lambda h: h not in m.broken)
+        return ledger.RATE * len(up)
 
     def wall_site_hp(self, ct, t):
         """(HP, count) of the enemy buildings one spike tile beside t touches, the best such tile: what builder hits
@@ -894,7 +936,7 @@ class DefenseMixin:
                       "harv=%d" % len(up))
         return True
 
-    def spike_beside(self, ct, t, tag, own=False, healers=(), inlet_ok=False):
+    def spike_beside(self, ct, t, tag, own=False, healers=(), inlet_ok=False, hop=None):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
         line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
         own: also on a tile holding our own conveyor / launcher / barrier / splitter, destroyed first (destroy is free,
@@ -968,7 +1010,9 @@ class DefenseMixin:
                 log.dot(ct, q, (255, 0, 0))
                 return (t, J_DEF)
             return False
-        if self.go(ct, bstand):
+        if hop is not None and self.def_go(ct, bstand, hop[0], hop[1], ct.get_spike_cost()):
+            return (t, J_DEF)
+        if hop is None and self.go(ct, bstand):
             return (t, J_DEF)
         return False
 
@@ -1213,7 +1257,7 @@ class DefenseMixin:
                           "risky=%d" % risky)
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
-        if self.go(ct, bstand, avoid_danger=not risky):
+        if self.def_go(ct, bstand, "spike", self.cut_rate(e), ct.get_spike_cost(), avoid_danger=not risky):
             return (e, J_DEF)
         return False
 
