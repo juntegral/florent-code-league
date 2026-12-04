@@ -18,6 +18,7 @@ import ledger
 import log  # noqa: F401
 import nav  # noqa: F401
 import tmpl
+from econ import RETIRE_KEEP
 from const import *  # noqa: F401,F403
 
 # the early raider (raid R1, 2026-12-02): opening builder RAID_IDX walks to the enemy side at once and spikes beside the
@@ -705,6 +706,26 @@ class RaidMixin:
         if not why:
             return
         if ct.get_global_resources() < ct.get_builder_bot_cost() + ct.get_spike_cost():
+            # no Ti for a new raider while our economy is frozen: this home builder goes itself (user 2026-12-04 19:5x
+            # E2 "얼면 분탕으로"). Frozen = the stock showed no delivery for STARVE_IN rounds (defense.note_stock), so
+            # the home work it leaves is not bringing income back. Server v152: our titanium_collected flat r200-r500 in
+            # ~10 of 35 games (Merch hallands B 130 all game, Coreflood hallands B 560), all losses; cutting theirs keeps
+            # the tiebreak. Only a builder with no chain job, never below the builders that always stay (RETIRE_KEEP)
+            # and never the raider; the calculator (reinf_pays, the new builder's price counted as 0) still decides.
+            frozen = r - getattr(self, "ti_in", r) > self.STARVE_IN
+            if frozen and not raid and self.job is None and self.board.alive_claims(r) > RETIRE_KEEP:
+                ok, dmg, price = self.reinf_pays(ct, r, max(0, n_out))
+                if ok or dmg > price - ct.get_builder_bot_cost():
+                    crowd = list(m.ebot) + tiles
+                    t = self.reinf_target(r, ec, crowd)
+                    if t is None:
+                        t = m.idx(ec[0], ec[1])
+                    self.reinf = why
+                    self.rtgt = t
+                    self.rtgt0 = r
+                    self.djob = None
+                    self.mark(ct, "RAID.convert", "why=%s" % R_NAME[why], "to=%d,%d" % m.xy(t), "dmg=%d" % dmg,
+                              "price=%d" % price)
             return
         n_eff = n_out - 1 if why == R_STUCK else n_out   # the stuck raider cuts nothing new
         ok, dmg, price = self.reinf_pays(ct, r, max(0, n_eff))
