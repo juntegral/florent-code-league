@@ -130,6 +130,14 @@ class EconMixin:
             # (the spike answer's price: without it 121-65 against 134-52 on the local 186).
             if kind == "c" and m.spike_danger(i) and not self.fix_pays(i, d):
                 continue                      # a rebuild there carries nothing before the spike takes it (fix_pays)
+            if kind == "c" and not self.carried(i):
+                # no standing harvester of ours upstream: the conveyor would carry nothing (carried). Not rebuilt, and
+                # our own spike / mine / barrier on the tile is not cleared for it (FIX.clear below). The harvester
+                # comes back first (kind "h", s_econ), then this tile is carried again.
+                if self.ban.get(("dead", i), -1) <= r:
+                    self.ban[("dead", i)] = r + 50
+                    self.mark(ct, "ECON.deadline", "fix", m.xy(i))
+                continue
             if kind == "h" and m.fire_line(i):
                 # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
                 # A, harvester (9,16) built 78 times under the sentinel at (14,16) (157 shots), lost 2,140 to 2,490
@@ -217,22 +225,46 @@ class EconMixin:
         spk = [j for j, (k, _) in m.eturret.items() if k == K_SPIKE and m.cheb(i, j) <= 1]
         if sum(1 for t in m.net if any(m.cheb(t, j) <= 1 for j in spk)) > 2:
             return False
+        return self.carried(i)
+
+    def carried(self, i):
+        """Line tile i (a conveyor / splitter of ours, standing or lost) has a standing harvester of ours upstream: walk
+        back from i over the remembered belts (m.net arrows) and standing splitters of ours that point at the tile
+        before, then look for a standing own harvester beside any of them (the walk fix_pays used, now for all line
+        work). A line with none carries nothing: its rebuilds and heals buy no income. Server v148 vs Coreflood /
+        Fable / jazz (experiments/2026-12-04-v148econ, heals.txt / trap.txt): after enemy spikes killed our first
+        harvesters at r39-65, hallands B healed such conveyors 512 times and samso B rebuilt them for 1,026 Ti, and the
+        stock reached a harvester's price plus the reserve in 14-64 of 1000 rounds; samso B collected 430 all game."""
+        m = self.mem
+        c = getattr(self, "_carry", None)
+        if c is None or c[0] != m.round:
+            c = self._carry = (m.round, {})
+        if i in c[1]:
+            return c[1][i]
+        W = m.W
         up, todo = {i}, [i]
         while todo and len(up) < 200:
             u = todo.pop()
             for v, _ in m.nb4(u):
-                if v in up or v not in m.net:
+                if v in up:
                     continue
-                ex, ey = CD[m.net[v]]
-                if (v % W + ex, v // W + ey) == (u % W, u // W):
-                    up.add(v)
-                    todo.append(v)
+                if v in m.net:
+                    ex, ey = CD[m.net[v]]
+                    if (v % W + ex, v // W + ey) != (u % W, u // W):
+                        continue
+                elif not (m.bk[v] == K_SPLIT and m.bt[v] == T_OWN):
+                    continue
+                up.add(v)
+                todo.append(v)
+        ok = False
         for h in m.harv:
             if h in m.broken or not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
                 continue
             if any(v in up for v, _ in m.nb4(h)):
-                return True
-        return False
+                ok = True
+                break
+        c[1][i] = ok
+        return ok
 
     def s_look(self, ct, r, here):
         """No repair at hand: go and see a remembered line tile behind a stalled stack (mem.see_stalls doubt) within 12

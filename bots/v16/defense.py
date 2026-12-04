@@ -991,6 +991,9 @@ class DefenseMixin:
                 continue
             if m.bk[j] != K_HARV and j not in m.net:
                 continue
+            if m.bk[j] != K_HARV and not self.carried(j):
+                self.dead_mark(ct, j)
+                continue          # a line piece with no standing harvester upstream carries nothing (econ.carried)
             bid = m.bid.get(j)
             try:
                 hp, mx = ct.get_hp(bid), ct.get_max_hp(bid)
@@ -1022,6 +1025,13 @@ class DefenseMixin:
         if self.go(ct, bstand):
             return (e, J_DEF)
         return False
+
+    def dead_mark(self, ct, j):
+        """ECON.deadline once per 50 rounds per tile: line work refused on j (econ.carried)."""
+        m = self.mem
+        if self.ban.get(("dead", j), -1) <= m.round:
+            self.ban[("dead", j)] = m.round + 50
+            self.mark(ct, "ECON.deadline", "heal", m.xy(j))
 
     def act_bot(self, ct, r, e):
         """Enemy builder by our pieces: one spike beside it, on the side of what it would attack (user: stop the first

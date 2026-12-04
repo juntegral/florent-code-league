@@ -167,8 +167,14 @@ class SentryMixin:
                 or self.t_block(ct, r, prev) or self.t_release(ct, r) or self.t_return(ct, r))
 
     def _line_piece(self, m, j):
-        """Our harvester, or our line conveyor / splitter, on tile j."""
-        return m.bt[j] == T_OWN and m.bk[j] in LINE and (m.bk[j] == K_HARV or j in m.net)
+        """Our harvester, or our line conveyor / splitter with a standing harvester of ours upstream (econ.carried:
+        a line that carries nothing is not healed), on tile j."""
+        if not (m.bt[j] == T_OWN and m.bk[j] in LINE and (m.bk[j] == K_HARV or j in m.net)):
+            return False
+        if m.bk[j] != K_HARV and not self.carried(j):
+            self.dead_mark(self._ct, j)
+            return False
+        return True
 
     def _hurt(self, ct, m, j):
         try:
