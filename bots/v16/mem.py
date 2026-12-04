@@ -50,6 +50,7 @@ class Mem:
         self.stall = {}                   # own conveyor tile in sight -> (stack id it holds, round first seen there)
         self.doubt = {}                   # remembered line tile out of sight behind a stalled stack -> round (see_stalls)
         self.spiker = {}                  # enemy builder id -> [spikes seen placed, tile, round last seen, tile held since]
+        self.epark = {}                   # enemy builder id -> [tile, round it came there] (every seen enemy builder)
         self.spk_new = []                 # this round: (builder id, its tile, new spike tile) (see_spikers)
         try:
             self.is_bot = ct.get_entity_type() == EntityType.BUILDER_BOT
@@ -511,6 +512,11 @@ class Mem:
                         e = sp[u] = [0, j, r, r]
                     e[0] += 1
                     self.spk_new.append((u, j, i))
+        ep = self.epark
+        for j, u in self.ebot.items():
+            e = ep.get(u)
+            if e is None or e[0] != j:
+                ep[u] = [j, r]
         if sp:
             for j, u in self.ebot.items():
                 e = sp.get(u)

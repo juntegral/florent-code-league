@@ -267,7 +267,7 @@ class RaidMixin:
         tiles = [h] + front[:1]
         price = ct.get_barrier_cost()
         for t in tiles:
-            if not self.adjacent(here, t):
+            if not self.adjacent(here, t) or not self.raid_bar_open(here, t):   # never box the raider (batch14 I4)
                 continue
             if ct.get_global_resources() < price + self.reserve(ct, r):
                 return (t, J_SIEGE)                   # wait a round for the 3 Ti

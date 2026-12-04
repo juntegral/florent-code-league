@@ -482,6 +482,18 @@ class DefenseMixin:
                     # expan/afterspike.py). Beside a harvester tile of ours (standing or lost) on our half it ranks with
                     # a turret by our pieces (55: any builder within reach goes, not only the nearest free one).
                     add(i, "spike", 55 if lost >= 2 else 50)
+                    # ... and one that holds our trunk -- the line tiles beside it (or under it) carry at least half of
+                    # our standing Ti harvesters -- shuts most of our income, as a spike on an inlet shuts all of it
+                    # (90 below). Server v155 lofoten B vs Merch (1f53e278 g2): spike (22,19) on our trunk r330-r373
+                    # cut 4 of 7 harvesters (collected 2,730 -> 2,940 r340-r400) while the stock (278 at r340) went to
+                    # side spikes on two spikes by single harvesters first; spikes (25,23)/(26,23) on the trunk into
+                    # the core from r619/r643 cut 6 of 7, nothing collected r650 to the core's death at r756.
+                    if lost:
+                        own = sum(1 for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN
+                                  and h not in m.broken)
+                        cut = self.cut_rate(i, under=True) // ledger.RATE
+                        if cut >= 2 and 2 * cut >= own:
+                            add(i, "spike", 90)
                 if self.near_assets(i, assets, 1) or self.near_core(i, 3):
                     add(i, "spike", 50)
                 elif self.near_assets(i, assets, 2):
@@ -564,7 +576,13 @@ class DefenseMixin:
             if self.near_core(i, 2):
                 add(i, "bot", 55)
             elif self.near_assets(i, assets, 1):
-                add(i, "bot", 35)
+                # one that has stood 2+ rounds on or beside our pieces builds from there (the spiker rule below): 55,
+                # so a builder leaves its line for it and act_bot puts a spike beside it before its first spike.
+                # Server v155 lofoten B vs Merch (1f53e278 g2): an enemy builder stood on our conveyor (22,20) by our
+                # harvester (22,21) from r278 (hp 16) while our builder laid a line beside it (r283-r289); its first
+                # spike (21,20) at r293 and (22,19) at r299 cut 4 of 7 harvesters' trunk until r401
+                pk = m.epark.get(uid)
+                add(i, "bot", 55 if pk is not None and pk[0] == i and r - pk[1] >= 2 else 35)
             # an enemy builder one step from a stand of an open sentinel site on our core (sent_sites): before, nothing
             # answered it until the sentinel stood and shot. Server d147-d152 (experiments/2026-12-04-sentdef): 140
             # enemy sentinels shot our core; their builder was in our sight a median 36 rounds before building (126 of
@@ -572,6 +590,10 @@ class DefenseMixin:
             # at its birth in 2. It stood on its build stand a median 1 round: the answer has to come on the walk in.
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
                 add(i, "site", 60)
+                # a spiker standing on a sentinel site keeps its spiker standing (cap 2, the opening pass): batch14 I2
+                e = m.spiker.get(uid)
+                if e is not None and r - e[3] >= 2:
+                    self.spk_t[i] = e
                 continue
             # only while it stands (2+ rounds on one tile, where it builds from): a walking one was chased tile by tile
             # and the chaser left its line (local fano A vs v75 seed 1, H1 first cut 7ad48d1: builder 889640730 took
@@ -955,12 +977,13 @@ class DefenseMixin:
                       "lam=%.1f" % lam, "ti=%d" % hop_ti)
         return ok
 
-    def cut_rate(self, e):
+    def cut_rate(self, e, under=False):
         """Ti a round enemy spike e keeps from us: the standing Ti harvesters beside it plus those upstream of our belt
-        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds)."""
+        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds). under: e's own tile too (a spike
+        built on a belt tile of ours it killed)."""
         m = self.mem
         up = set()
-        for j in m.nb8(e):
+        for j in (list(m.nb8(e)) + [e] if under else m.nb8(e)):
             if m.bt[j] == T_OWN and m.bk[j] == K_HARV and j not in m.broken:
                 up.add(j)
             elif (m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT)) or j in m.broken:
@@ -1383,7 +1406,25 @@ class DefenseMixin:
             # 9 rounds after it (our side spike a median 18), none healed; a builder of ours stood 2-3 steps from a safe
             # stand in 149 of them, 1 or less in 124 (experiments/2026-12-04-idle/count.py)
             waits = not self.busy_chain() or (self.spike_need and (self.earning() or self.unseal))
-            return self.heal_piece(ct, e, reach=3 if waits else 1)
+            healed = self.heal_piece(ct, e, reach=3 if waits else 1)
+            # ... and with a side site known, the builder that would only wait (no chain of its, or the spike hits one
+            # of our core inlets: ring) waits on the site's safe stand, so the spike goes up the round the titanium is
+            # there instead of a walk later (delay = max(walk, wait), not their sum). Local v75 4 games (integ2,
+            # experiments/2026-12-04-dspeed): inlet spikes picked a median 8 rounds after they appear, our side spike a
+            # median 26.5 rounds after the pick, the picker 3-10 steps off; hallands B: 267 DEF.noact on enemy spikes
+            # with a median 13-29 Ti (the builder dropped the target after a strike cycle, picked another, walked back).
+            # Stands here are safe ones only (risky_ok needs the titanium). No hop: lam 0, the hop's price is Ti.
+            if healed or best is None or not (ring or not self.busy_chain()):
+                return healed
+            if here in bstand:
+                return (e, J_DEF)
+            if self.def_go(ct, bstand, "spike", 0, 0, avoid_danger=True):
+                if self.ban.get(("prewalk", e), -1) <= m.round:
+                    self.ban[("prewalk", e)] = m.round + SPIKE_STRIKE
+                    self.mark(ct, "DEF.prewalk", m.xy(best), "vs", m.xy(e), "ti=%d" % ct.get_global_resources(),
+                              "ring=%d" % ring)
+                return (e, J_DEF)
+            return False
         if here in bstand:
             p = m.pos(best)
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
