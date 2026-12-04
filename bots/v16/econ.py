@@ -22,6 +22,8 @@ RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # On a shared line its stacks queue behind the others (a conveyor moves one a round), so a pulse there gains about 5 instead of 7.5,
 # but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
 # 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
+RETIRE_R = 800       # from this round idle builders leave off race maps too (s_retire); the core sends none after them
+RETIRE_KEEP = 2      # builders that always stay off race maps
 PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
@@ -39,6 +41,11 @@ def spawn_want(core, r, ti, threat, cost, alive):
         # opening only: a builder that left on purpose is not replaced. With none left (the keeper walled itself in
         # and left, s_pulse TRAPPED) one more comes: the stock is only worth something once pulsed (R-TIE-01).
         return alive < b0 and (core.spawned < b0 or alive == 0)
+    # late, with RETIRE_KEEP or more alive and nothing at home: a builder gone is one that retired (s_retire: idle 30
+    # rounds, it leaves to take its +20% off every price), not one to replace. Health check 2026-12-04 gotland A:
+    # RETIRE r800/819/821/847, spawns r821/824/849/957; the new one pulsed 101 times on a saturated line at 20 a round.
+    if r >= RETIRE_R and alive >= RETIRE_KEEP and not threat and getattr(core, "heal", 0) < 3:
+        return False
     if alive < b0:
         return True                                   # opening / replacement
     # the core is being shot (healers wanted >= 3: a sentinel / gunner on a core line or a fast drop, core.py) and the
@@ -963,9 +970,9 @@ class EconMixin:
         island = self.race()
         if self.idle_n < (RACE_IDLE if island else 30):
             return False
-        if not (island or r >= 800):
+        if not (island or r >= RETIRE_R):
             return False
-        keep = RACE_KEEP if island else 2
+        keep = RACE_KEEP if island else RETIRE_KEEP
         if self.board.alive_claims(r) <= keep or self.home or self.heal_need:
             return False
         if island and not self.lower_alive(r):
